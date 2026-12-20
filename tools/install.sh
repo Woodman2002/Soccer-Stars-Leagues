@@ -140,7 +140,7 @@ if [[ $mode == --test ]]; then
   zip="dist/Soccer-Stars-Leagues-$(cat VERSION)-Pages.zip"
   before=$(sha256sum "$zip")
   python3 -m unittest discover -s tests -v
-  node --test tests/engine.test.mjs
+  node --test --test-concurrency=1 tests/*.test.mjs
   python3 tests/browser.py
   python3 tools/build.py --check-release
   [[ $(sha256sum "$zip") == "$before" ]] || fail 'ZIP gewijzigd tijdens het testen.'

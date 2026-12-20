@@ -36,7 +36,7 @@ const health21=(()=>{
   p.health21=[w.year,w.day,round(100-(100-h.rhythm)*Math.exp(-minutes/185)),round(h.load+minutes),h.length,round(h.acute+effort)];
   const med=p.med12??={};
   const rows=med.recent??=[];
-  rows.unshift({year:w.year,day:w.day,minutes:round(minutes),effort:round(effort),type});
+  rows.unshift({year:w.year,day:w.day,minutes,effort:round(effort),type});
   if(rows.length>12)rows.length=12;
  }
  function injury(w,p,result,t,context='Wedstrijd'){

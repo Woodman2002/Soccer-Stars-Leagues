@@ -159,6 +159,21 @@ function collect21(m,t,a,goal,attempt){
  collect23(m,t,a,v);if(m.auditInput23)a.test23=t.test23;
  if(m.currentShot){m.currentShot.chance21=!!attempt;m.currentShot.origin21=t.xy21}
 }
+// The five game clocks have 80, 160, 240, 320 or 400 ticks per
+// football minute. Their LCM preserves every tick, including mixed lengths.
+// Snap only floating-point drift, leaving nonstandard clock values intact.
+function addMinutes21(a,b){
+ const sum=a+b,exact=Math.round(sum*4800)/4800;
+ return Math.abs(exact-sum)<1e-8?exact:sum;
+}
+function minuteText21(n,limit){
+ if(!Number.isFinite(n))return '–';
+ n=addMinutes21(n,0);
+ const shown=Math.round(n*10)/10;
+ if(n>0&&!shown)return '<0,1';
+ if((shown===limit||shown===20||shown===30||shown===45)&&n!==shown)return (n<shown?'bijna ':'ruim ')+shown;
+ return shown.toLocaleString('nl-NL',{maximumFractionDigits:1});
+}
 function minutes21(m,s,i){
  if(!m.clock?.regular)return 0;
  const old=m.time17?.sum?.[s]?.[i]||0,field=m.breakDraft?.[s]?.on||m.on[s];
@@ -221,7 +236,7 @@ function report21(m){
  m.teams.forEach((t,s)=>t.roster.forEach((p,i)=>{
   const raw=minutes21(m,s,i);if(!(raw>0||p.effort21>0||p.absence21>0)&&!m.playerEvents[s][i])return;
   const {bins21,...v}=m.playerEvents[s][i]||{};
-  const row={s,i,id:p.id,name:p.name,minutes:Math.round(raw*10)/10,grade:grade21(v,raw),parts:gradeParts23(v,raw),start:i<5,fit:Math.round(p.fit),load:Math.round((p.effort21||0)*10)/10,startFit12:Math.round(p.startFit12??v.fitStart21??p.fit),contacts12:p.contacts12||0,impacts12:Math.round((p.impacts12||0)*1000)/1000,hurt:p.hurt21||0,v};
+  const row={s,i,id:p.id,name:p.name,minutes:raw,grade:grade21(v,raw),parts:gradeParts23(v,raw),start:i<5,fit:Math.round(p.fit),load:Math.round((p.effort21||0)*10)/10,startFit12:Math.round(p.startFit12??v.fitStart21??p.fit),contacts12:p.contacts12||0,impacts12:Math.round((p.impacts12||0)*1000)/1000,hurt:p.hurt21||0,v};
   if(bins21)row.zones=bins21.flatMap((n,k)=>n?[k,n]:[]);
   rows.push(row);
  }));
@@ -373,5 +388,5 @@ function finishTracking(m,goal,valid){
 
 function validStats(s){return Array.isArray(s)&&s.length===2&&s[0]?.length===s[1]?.length&&s.every(row=>Array.isArray(row)&&[7,statNames.length].includes(row.length)&&row.every(n=>Number.isSafeInteger(n)&&n>=0)&&row[3]+row[4]===row[2])}
 
-return {packReport23,unpackReport23,report21,grade21,minutes21,ballContact,finishTracking,newStats,observeBall,startTracking,statNames,validStats};
+return {packReport23,unpackReport23,report21,grade21,minutes21,addMinutes21,minuteText21,ballContact,finishTracking,newStats,observeBall,startTracking,statNames,validStats};
 })();

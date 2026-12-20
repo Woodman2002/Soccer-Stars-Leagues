@@ -80,7 +80,7 @@ function followNote(w,owner,p){
  const last=w.watchlist?.find(q=>q.id===p.id);
  if(!last)return '';
  const rating=modUiTransferTerms.grade20(w,p,'rating'),tr=talent29.tracking(w,p);
- return '<small>★ Gevolgd'+(tr.first?' sinds S'+tr.first.year+' · '+modWorldCareer.dateLabel(tr.first,tr.first.day)+' · '+tr.minutes+' min gezien':'')+' · rating '+rating+(last.owner!==owner?' · nieuwe club':'')+'</small>';
+ return '<small>★ Gevolgd'+(tr.first?' sinds S'+tr.first.year+' · '+modWorldCareer.dateLabel(tr.first,tr.first.day)+' · '+modCoreMatchStats.minuteText21(tr.minutes)+' min gezien':'')+' · rating '+rating+(last.owner!==owner?' · nieuwe club':'')+'</small>';
 }
 
 return {activeFilters,candidateStat,detailedFilters,followNote,marketQuote,matchesDetail,matchesMinima,minimaForm,quickNeeds,readDetail,readMinima,watchedPlayers};

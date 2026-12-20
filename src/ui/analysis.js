@@ -79,7 +79,7 @@ function playerComparator(player,roster,w){
     ['Beschikbaar',...pair.map(p=>modWorldEmergency.playable(w,t,p)?'Ja':'Nee')],
     ['Blessures²',...pair.map(p=>p.med12?.injuries?.length??0)],
     ['Basisplaatsen',...totals.map(u=>u.starts)],['Ingevallen',...totals.map(u=>u.subIn)],
-    ['Minuten',...totals.map(u=>fmt(u.minutes))],['Aandeel',...totals.map(u=>u.share==null?'–':fmt(100*u.share)+'%')],
+    ['Minuten',...totals.map(u=>modCoreMatchStats.minuteText21(u.minutes))],['Aandeel',...totals.map(u=>u.share==null?'–':fmt(100*u.share)+'%')],
     ['Goals',...performance.map(u=>u.goals??'–')],['Assists',...performance.map(u=>u.assists??'–')],
     ['Gem. cijfer',...performance.map(u=>u.grade==null?'–':fmt(u.grade,2))],
     ['Ratinggroei',...pair.map(p=>modUiPlayerProfile.gain12(w,p)??'–')],['Contractrol',...roles.map(r=>r.contract)],

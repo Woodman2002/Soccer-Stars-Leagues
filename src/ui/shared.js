@@ -20,8 +20,12 @@ function modal(title,html){
 }
 if(typeof document!=='undefined')document.addEventListener('close',e=>{if(e.target.id==='sheet'&&e.target.querySelector('#toast'))document.body.append($('#toast'))},true);
 function toast(msg){const el=$('#toast');const sheet=$('#sheet');const root=sheet.open?sheet:document.body;if(el.parentElement!==root)root.append(el);el.textContent=msg;el.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.hidden=true,3200)}
+// Counts are used in both HTML and plain text. Unknown totals stay unknown.
+function quantity(n,one,many=one+'s'){
+ return (Number.isFinite(n)?n.toLocaleString('nl-NL'):'–')+' '+(n===1?one:many);
+}
 const metric=(n,v)=>'<div class="metric"><small>'+esc(n)+'</small><b>'+esc(v)+'</b></div>';
 const newSeed=()=>crypto.getRandomValues(new Uint32Array(1))[0];
 
-return {$,btn,byId,crest,esc,flag,metric,modal,newSeed,options,specs,teamSelect,toast};
+return {$,btn,byId,crest,esc,flag,metric,modal,newSeed,quantity,options,specs,teamSelect,toast};
 })();

@@ -126,14 +126,17 @@ function validPlayer(p){
  const marks24=p.life20?.marks24,block24=p.life20?.block24;
  if(marks24!=null&&(!Array.isArray(marks24)||marks24.length>16||!marks24.every(x=>Number.isFinite(x)&&Math.abs(x)<=100)))return false;
  if(block24!=null&&(!Object.hasOwn(modCorePlayers.attributes,block24.attr)||![block24.year,block24.day,block24.before,block24.after,block24.sessions,block24.rest].every(Number.isFinite)))return false;
- const m=p?.mood17;
+ const m=p?.mood17,pact=m?.promise20;
+ // Legacy promises without a kind use a share of matches, not a minute target.
+ if(pact?.kind==='minutes'&&(!amount12(pact.total)||!amount12(pact.goal)||pact.goal===0||
+    !natural10(pact.left)||pact.left===0))return false;
  if(m?.plan14!=null&&(!natural10(m.plan14)||m.plan14>7))return false;
  if(m&&(!natural10(m.chances14??0)||!natural10(m.starts14??0)||(m.starts14??0)>(m.chances14??0)))return false;
  if(m?.previous14!=null&&(!finite(m.previous14)||m.previous14<0||m.previous14>1))return false;
  if(p?.week17!=null&&(!finite(p.week17)||p.week17<=0))return false;
  if(m!=null&&(!whole(m.role)||m.role<0||m.role>7||!whole(m.state)||m.state<0||m.state>3||
   !Array.isArray(m.recent)||m.recent.length>10||!m.recent.every(x=>finite(x)&&x>=0&&x<=1)||
-  !whole(m.minutes)||m.minutes<0||!whole(m.eligible)||m.eligible<0||!whole(m.run)||m.run<0||!whole(m.year)))return false;
+  !amount12(m.minutes)||!whole(m.eligible)||m.eligible<0||!whole(m.run)||m.run<0||!whole(m.year)))return false;
  return p&&typeof p.id==='string'&&typeof p.name==='string'&&
  ['power','aim','mass','stamina','fit','potential','age','contract'].every(k=>finite(p[k]))&&
  ['power','aim','mass','stamina'].every(k=>p[k]>=1&&p[k]<=99)&&p.fit>=0&&p.fit<=100;

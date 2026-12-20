@@ -15,7 +15,7 @@ function bindFilm21(match,back){
  const verified=report?.version23&&report.actions.length===(records.shots20?.length||0)&&report.actions.every((a,k)=>records.shots20[k].number===a[0]&&records.shots20[k].digest23!=null)&&
   (records.penReplays21?.length||0)===(match.kicks?.length||match.series?.attempts?.length||0)&&(!match.phase||match.phase==='done');
  button.textContent=(verified?'▶ Wedstrijd terugkijken':'▶ Opgenomen zetten')+' · '+n;
- const film=match.film21?{...modCoreReplay.load21(match),teams:[match.h,match.a].map(id=>modUiShared.byId[id]||{id,name:id})}:match;
+ const film=match.film21?{...records,goals:match.goals,teams:[match.h,match.a].map(id=>modUiShared.byId[id]||{id,name:id})}:match;
  const restore=back||(()=>{
   const title=$('#sheet h2').textContent,nodes=[...root.childNodes];
   return ()=>{modal(title,'');$('#sheet .sheetbody').replaceChildren(...nodes)};
@@ -23,16 +23,19 @@ function bindFilm21(match,back){
  if(!back){button.onclick=()=>{const title=$('#sheet h2').textContent,nodes=[...root.childNodes];showReplay(film,0,true,1,()=>{modal(title,'');$('#sheet .sheetbody').replaceChildren(...nodes)})}}
  else button.onclick=()=>showReplay(film,0,true,1,restore);
  if(verified)button.title='Alle uitgevoerde zetten, zonder wachttijd en pauzes';
- const x=root.querySelector('.ssl-x,.ssl-goals');if(x)x.after(button);else root.prepend(button);
+ const x=root.querySelector('.ssl-x');if(x)x.after(button);else root.prepend(button);
  if(verified)button.insertAdjacentHTML('afterend','<small class="note20">Alle gespeelde zetten zonder wachttijd. In de carrière blijft na het seizoen één film bewaard.</small>');
 }
-function jump21(match,shots,go,back){
+// A replay records the initiator. Only a matching goal log can identify
+// the scorer, especially after a combination or a pushed own goal.
+function goalEvents(match,shots){
+ const goals=match.goals||[],scoring=shots.filter(x=>x.valid);
+ if(goals.length!==scoring.length||!scoring.every((x,i)=>goals[i]?.side===x.goal&&goals[i].half===x.half))return new Map();
+ return new Map(scoring.map((shot,i)=>[shot,goals[i]]));
+}
+function jump21(match,shots,events,go,back){
  const tags=[];
  const add=(title,i)=>{if(i>=0&&i<shots.length)tags.push([title,i])};
- // Only use recorded goal times when the replay and log cover the same goals.
- const goals=match.goals||[],scoring=shots.filter(x=>x.valid);
- const aligned=goals.length===scoring.length&&scoring.every((x,i)=>goals[i]?.side===x.goal&&goals[i].half===x.half);
- let goalIndex=0;
  const firstPen=shots.findIndex(x=>x.goalie!=null);
  if(firstPen>0)add('Strafschoppen',firstPen);
  for(const [i,t] of shots.entries()){
@@ -40,9 +43,8 @@ function jump21(match,shots,go,back){
   if(t.post23&&!t.valid)add('Paal · '+t.time21,i);
   if(t.bank23&&!t.valid&&t.xg21>=120)add('Band · '+t.time21,i);
   if(t.valid){
-   const time=aligned&&goals[goalIndex]?.time;
-   add(time?'Goal · '+time:t.time21?'Doelschot · '+t.time21:'Goal',i);
-   goalIndex++;
+   const event=events.get(t),time=event?.time||t.time21;
+   add((event?.own?'Eigen doelpunt':'Goal')+(time?' · '+time:''),i);
   }
   if(t.xg21>=400&&!t.valid)add('Grote kans · '+t.time21,i);
   if((match.changes||[]).some(c=>c.count21===t.number-1))add('Wissel · '+t.time21,i);
@@ -74,19 +76,22 @@ function showReplay(match,index=-1,continuous=false,rate21=1,back){
  catch{modal('Herhaling niet beschikbaar','<p>Deze opname is onvolledig of de fysica wijkt af. Er wordt geen vervangende actie getoond.</p><button id="reviewBack23">Terug</button>');$('#reviewBack23').onclick=back||(()=>$('#sheet').close());return}
  const actions={'breed leggen':'De bal naar de zijkant spelen','dieptepass':'Ruimte in de diepte zoeken','plaatsen':'Met minder kracht plaatsen','schietlijn sluiten':'De vrije schiethoek afsluiten','aansluiten':'Aansluiten achter de bal','vrijspelen':'Een medespeler vrijspelen','terugzakken':'Terugzakken richting eigen doel','netkaats':'Via het eigen net uitverdedigen','doellijn ruimen':'Wegwerken van de lijn','doel':'Doelpoging','controle':'Gedoseerde doelpoging','bal via band':'Bal via de lange band','schijf via band':'Schijf via de lange band','combinatie':'Combinatieschot','ruimen':'Bal wegspelen','dekking':'Schietlijn afdekken','hoek opzoeken':'Bal in de hoek leggen'};
  const idea=shot.intent&&actions[shot.intent.type];
- const goal=shot.goalie!=null?shot.result:shot.valid?'Doelpunt voor '+match.teams[shot.goal].name:shot.goal>=0?'Directe aftrap vervallen':'';
- modal('Schotherhaling','<label>Wedstrijdmoment<select id="history20">'+modUiShared.options(shots.map((x,i)=>[String(i),(x.goalie!=null?'Strafschop · '+x.result:'Zet '+x.number+(x.chance21?' · Schot':''))+' · '+x.player+(x.valid?' · Goal':'')]).reverse(),String(index))+'</select></label><p class="reviewline"><b>'+esc(shot.player)+'</b> · '+Math.round(shot.power*100)+'% kracht · '+freeRange(Math.hypot(shot.board[shot.slot].vx,shot.board[shot.slot].vy))+'% veldbereik'+(goal?' · '+esc(goal):'')+'</p>'+(idea?'<p class="muted">Keuze trainer · '+esc(idea)+'<br>'+esc(shot.intent.reason)+'</p>':'')+
+ const events=goalEvents(match,shots),scored=events.get(shot);
+ const credit=scored?.player?' van '+scored.player:'';
+ const label=scored?.own?'Eigen doelpunt'+credit+(scored.pushed22?' (geduwd)':''):'Doelpunt'+credit;
+ const goal=shot.goalie!=null?shot.result:shot.valid?label+' voor '+match.teams[shot.goal].name:shot.goal>=0?'Directe aftrap vervallen':'';
+ modal('Schotherhaling','<label>Wedstrijdmoment<select id="history20">'+modUiShared.options(shots.map((x,i)=>[String(i),(x.goalie!=null?'Strafschop · '+x.result:'Zet '+x.number+(x.chance21?' · Schot':''))+' · '+x.player+(events.get(x)?.own?' · Eigen doelpunt':x.valid?' · Goal':'')]).reverse(),String(index))+'</select></label><p class="reviewline">Zet van <b>'+esc(shot.player)+'</b> · '+Math.round(shot.power*100)+'% kracht · '+freeRange(Math.hypot(shot.board[shot.slot].vx,shot.board[shot.slot].vy))+'% veldbereik'+(goal?' · '+esc(goal):'')+'</p>'+(idea?'<p class="muted">Keuze trainer · '+esc(idea)+'<br>'+esc(shot.intent.reason)+'</p>':'')+
  '<canvas id="replayboard" aria-label="Herhaling van het laatste schot"></canvas>'+
  '<label class="reviewtime">Schotverloop <output id="replaytime"></output><input type="range" id="replaystep" aria-label="Tijdstip in de herhaling" min="0" max="'+(frames.length-1)+'" value="0"></label>'+
  '<div class="actions"><button id="reviewplay" class="primary">Pauzeren</button><button id="reviewrate">Snelheid 1×</button>'+ (shot.on&&shot.fitness?'<button id="practiseframe">Oefen vanuit dit beeld</button>':'')+'</div>');
  $('#history20').onchange=e=>showReplay(match,+e.target.value,continuous,speed,back);
- $('#history20').parentElement.insertAdjacentHTML('afterend','<div class="actions"><button id="from21">Vanaf aftrap</button><button id="prev21">Vorige</button><button id="next21">Volgende</button></div><p class="hint21">'+esc(shot.time21||'')+' · '+(shot.xg21!=null?'xG '+(shot.xg21/1000).toFixed(2):'')+'</p>');
+ $('#history20').parentElement.insertAdjacentHTML('afterend','<div class="actions"><button id="from21">Vanaf aftrap</button><button id="prev21">Vorige</button><button id="next21">Volgende</button></div><p class="hint21">'+esc(shot.time21||'')+' · '+(shot.xg21!=null?'xG '+(shot.xg21/1000).toFixed(2).replace('.',','):'')+'</p>');
  $('#from21').onclick=()=>showReplay(match,0,true,speed,back);
  $('#prev21').onclick=()=>showReplay(match,Math.max(0,index-1),continuous,speed,back);
  $('#next21').onclick=()=>showReplay(match,Math.min(shots.length-1,index+1),continuous,speed,back);
  const canvas=$('#replayboard'),slider=$('#replaystep'),d=$('#sheet'),play=$('#reviewplay'),rate=$('#reviewrate');
  let position=0,playing=true,speed=rate21,last=null,frame=0,timer23;
- jump21(match,shots,i=>showReplay(match,i,continuous,speed,back),back);
+ jump21(match,shots,events,i=>showReplay(match,i,continuous,speed,back),back);
  rate.textContent='Snelheid '+String(speed).replace('.',',')+'×';
  function paint(){
   const target=position*HZ;
@@ -94,7 +99,7 @@ function showReplay(match,index=-1,continuous=false,rate21=1,back){
   if(position>=seconds)idx=frames.length-1;
   slider.value=idx;
   draw(canvas,{replayRules:shot.rules??(shot.goalie!=null?4:1),board:frames[idx].board,teams:match.teams,turn:shot.turn},shot.goalie==null?{selected:shot.slot}:{selected:shot.slot,visible:[shot.slot,shot.goalie],rotate:true,spot21:true});
-  $('#replaytime').textContent=position.toFixed(1)+' / '+seconds.toFixed(1)+' s';
+  $('#replaytime').textContent=position.toFixed(1).replace('.',',')+' / '+seconds.toFixed(1).replace('.',',')+' s';
   play.textContent=playing?'Pauzeren':position>=seconds?'Opnieuw afspelen':'Afspelen';
  }
  function loop(now){

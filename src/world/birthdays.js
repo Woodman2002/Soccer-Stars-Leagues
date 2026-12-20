@@ -1,6 +1,26 @@
 // world/birthdays.js
 const modWorldBirthdays=(()=>{
 const {hash}=modCoreRandom;
+// Generator seeds can coincide across intakes. Only disambiguate a new
+// player, never rewrite a reference in an existing career. Share one index
+// across a batch, and rebuild it from the world after a save or a transfer.
+function playerRegistry(w){
+ const ids=new Set(Object.keys(w.hall32?.names||{}));
+ for(const [id] of w.globe20?.retired||[])ids.add(id);
+ for(const t of Object.values(w.teams)){
+  for(const p of t.roster)ids.add(p.id);
+  for(const p of t.intake14?.players||[])ids.add(p.id);
+ }
+ for(const n of Object.values(w.globe20?.nations||{}))for(const p of n.depth21||[])ids.add(p.id);
+ for(const p of w.free||[])ids.add(p.id);
+ for(const p of w.watchlist||[])ids.add(p.id);
+ return (p,t)=>{
+  const base=p.id;
+  for(let i=2;ids.has(p.id);i++)p.id=base+'-'+i;
+  ids.add(p.id);
+  if(p.id!==base)p.potential=modCorePlayers.estimate12(p,t);
+ };
+}
 function dateKey(date){
  return (date.getUTCMonth()+1)*100+date.getUTCDate();
 }
@@ -34,5 +54,5 @@ function birthdays(w,initial=false){
  return messages;
 }
 
-return {birthLabel,birthday,birthdays};
+return {birthLabel,birthday,birthdays,playerRegistry};
 })();

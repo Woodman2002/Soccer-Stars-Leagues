@@ -2,6 +2,38 @@
 const modUiShotInput=(()=>{
 // Distances use pitch units, including on rotated and high-DPI screens.
 const fullPull=153, engageRadius=22, minPower=.035;
+// Device preferences only affect gestures and feedback. Keep the dead zone,
+// angle and the legal power range unchanged, including during a shoot-out.
+const settings=[['normaal',1],['hoog',.75],['laag',1.25]];
+let sensitivity=0,haptics=false,lastPulse=-Infinity;
+const canVibrate=typeof navigator.vibrate==='function';
+try{
+ const stored=localStorage.getItem('ssl-sensitivity');
+ sensitivity=Math.max(0,settings.findIndex(([label])=>label===stored));
+ haptics=canVibrate&&localStorage.getItem('ssl-haptics')==='on';
+}catch{}
+function preferences(){
+ const {btn}=modUiShared;
+ return btn('sensitivity','Gevoeligheid · '+settings[sensitivity][0])+
+  (canVibrate?btn('haptics','Trillingen '+(haptics?'aan':'uit')):'');
+}
+function changePreference(key){
+ if(key==='sensitivity'){
+  sensitivity=(sensitivity+1)%settings.length;
+  try{localStorage.setItem('ssl-sensitivity',settings[sensitivity][0])}catch{}
+ }else if(key==='haptics'&&canVibrate){
+  haptics=!haptics;
+  try{localStorage.setItem('ssl-haptics',haptics?'on':'off')}catch{}
+  if(haptics)pulse('shot');
+ }
+}
+function pulse(event){
+ if(!haptics||document.hidden)return;
+ const now=performance.now();
+ if(event==='impact'&&now-lastPulse<180)return;
+ lastPulse=now;
+ try{navigator.vibrate(event==='goal'?[18,42,24]:event==='shot'?12:8)}catch{}
+}
 // A real hit always beats an adjacent disc's enlarged touch area.
 function pickDisc(board,p){
  let hit=-1,best=Infinity;
@@ -58,9 +90,9 @@ function bindShotInput(canvas,{project,select,legal,preview,submit,deselect,cent
      g.angle=wrap(g.rawAngle+ref.offset);
      const change=Math.sign(dr)*Math.max(0,Math.abs(dr)-3);
      ref.distance+=change;
-     power(g,change*(1-minPower)/(pullLimit-engageRadius));
+     power(g,change*(1-minPower)/g.span);
     }else{
-     g.power=minPower+(1-minPower)*Math.min(1,(d-engageRadius)/(pullLimit-engageRadius));
+     g.power=minPower+(1-minPower)*Math.min(1,(d-engageRadius)/g.span);
      g.angle=g.rawAngle;
     }
    }
@@ -89,7 +121,7 @@ function bindShotInput(canvas,{project,select,legal,preview,submit,deselect,cent
     a.pending+=dr;
     const change=Math.sign(a.pending)*Math.max(0,Math.abs(a.pending)-8);
     a.pending-=change;
-    power(g,change/255);
+    power(g,change/(255*g.scale));
    }
   }else return;
   g.action={slot:g.slot,angle:g.angle,power:g.power};
@@ -107,7 +139,8 @@ function bindShotInput(canvas,{project,select,legal,preview,submit,deselect,cent
    }
   }else{
    const choice=select(point);if(!choice)return;
-   grip={...choice,rect:canvas.getBoundingClientRect(),origin:point,hold:e.pointerId,pull:e.pointerId,touch:e.pointerType==='touch'};
+   const scale=settings[sensitivity][1];
+   grip={...choice,scale,span:(pullLimit-engageRadius)*scale,rect:canvas.getBoundingClientRect(),origin:point,hold:e.pointerId,pull:e.pointerId,touch:e.pointerType==='touch'};
   }
   try{canvas.setPointerCapture(e.pointerId)}catch{cancel();return}
   e.preventDefault();
@@ -164,5 +197,5 @@ function bindShotInput(canvas,{project,select,legal,preview,submit,deselect,cent
  reset.cancel=cancel;
  return reset;
 }
-return {bindShotInput,pickDisc};
+return {bindShotInput,pickDisc,preferences,changePreference,pulse};
 })();

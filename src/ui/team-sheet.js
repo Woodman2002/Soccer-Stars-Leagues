@@ -23,7 +23,7 @@ function suggest14(w,t,onDone,fixture){
  const pool=t.roster.filter(p=>modWorldEmergency.playable(w,t,p));
  const missing=absence14(w,t);
  if(pool.length<5){
-  modal('Basisadvies','<p>Je hebt '+pool.length+' inzetbare spelers. Voor een basisopstelling zijn er vijf nodig.</p>'+missing);
+  modal('Basisadvies','<p>Je hebt '+modUiShared.quantity(pool.length,'inzetbare speler')+'. Voor een basisopstelling zijn er vijf nodig.</p>'+missing);
   return;
  }
  const single=modWorldCareer.fixturePlan17(w,t,fixture);
@@ -46,7 +46,7 @@ function suggest14(w,t,onDone,fixture){
   const bench=plan.players.slice(5);
   const captain=modWorldDeals.relations21.captain(t,five);
   const title=f?dateLabel(w,f.day)+' · '+(plan.opponent?.name||fixtureName(f)):'Geen duel gepland';
-  const extra=plan.next?'Daarna '+(plan.next.day-f.day)+' dagen tot het volgende duel.':'';
+  const extra=plan.next?'Daarna '+modUiShared.quantity((plan.next.day-f.day),'dag','dagen')+' tot het volgende duel.':'';
   const person=p=>plan.rows.find(row=>row.p===p);
   const line=(p,i)=>{
    const {now,growth,tactical,rehab,promised,rotation,rest}=person(p);
@@ -216,7 +216,7 @@ function editor22(w,t,{pool,onApply,onBack,fixture=null,mount=null}){
   const assigned=isCustom()?lineupFor(w,k,pool):null;
   if(initial)five=initial.slice();else if(assigned)five=assigned.players;
   title.value=isCustom()?k:'';bind.checked=ready&&(!isCustom()||!!assigned);
-  hint.textContent=!ready?'Je kunt een vorm ontwerpen. Voor een basisploeg zijn vijf spelers nodig.':assigned?.missing?assigned.missing+' afwezige speler(s) vervangen. Controleer de vijf.':'Sleep een nummer of tik twee spelers aan om ze om te wisselen.';
+  hint.textContent=!ready?'Je kunt een vorm ontwerpen. Voor een basisploeg zijn vijf spelers nodig.':assigned?.missing?modUiShared.quantity(assigned.missing,'afwezige speler')+' vervangen. Controleer de vijf.':'Sleep een nummer of tik twee spelers aan om ze om te wisselen.';
   clean();history.clean();cards();paint();
  }
  if($('#device22'))$('#device22').onclick=e=>{

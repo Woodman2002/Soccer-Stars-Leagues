@@ -4,7 +4,7 @@
 
 De oorspronkelijke distributie bevat drie direct uitvoerbare JavaScriptbundels. De bron is hersteld op de aanwezige modulegrenzen. Hierdoor kan één aanpassing in bijvoorbeeld `src/core/physics.js` alle drie de uitvoerbestanden bereiken. De browser blijft dezelfde drie bundels op dezelfde relatieve paden laden. Er zijn geen extra netwerkverzoeken, spelafhankelijkheden of opstartstappen voor de speler.
 
-| Uitvoer | Modules in 32.1 | Rol en ingang |
+| Uitvoer | Modules in 32.2 | Rol en ingang |
 | --- | ---: | --- |
 | `ui/game.js` | 91 | Startscherm, opslag, weergave, bediening, carrière en lokale simulatie. Ingang `src/ui/app.js` |
 | `world/game-worker.js` | 44 | AI-zet en verwerking van een carrièreopdracht. Ingang `src/world/worker.js` |
@@ -36,6 +36,12 @@ Bij onderhoud aan deze bestanden controleert `tests/test_release.py` de overeenk
 | AI | `core/ai.js` kiest met tactiek, spelerprofiel en simulatie een actie. Mens en computer gebruiken dezelfde schotverwerking. `core/penalties.js` behandelt strafseries. Bewaar de volgorde van toevalsgetallen, afronding en tijdstappen. |
 | Carrière | `world/career.js` maakt de wereld, verwerkt kalenderdagen en legt uitslagen vast. Competities, interlands, financiën, licenties, faciliteiten, transfers, contracten, training en scouting hebben eigen modules in `world/`. `ui/career.js` regelt weergave en acties. |
 | Parallel werk | `world/simulation-jobs.js` stuurt `advance`, `fixture` of `season` naar de worker. `world/browser-pool.js` verdeelt onafhankelijke wedstrijden over maximaal drie werkprocessen. Bij een geblokkeerde worker is lokale simulatie beschikbaar. Test beide routes. |
+
+## Wedstrijdkeuzes en metingen in 32.2
+
+In de vrije wedstrijd en het lokale duel bepaalt `ui/app.js` de spelvorm. Bij `ko` met `goldenGoal` beëindigt `core/match.js` de verlenging na een geldig doelpunt en na registratie van de beurt en periode. De gewone verlenging en de strafserie gebruiken de bestaande route. Invoerinstellingen in `ui/shot-input.js` veranderen de afstand waarover je trekt. De trildrempel voor botsingen staat los van de fysica. De voorkeuren staan per herkomst in localStorage. Zonder tril-API blijft de bediening beschikbaar.
+
+De wedstrijdklok is de bron voor speelminuten. Gebruik `addMinutes21` voor het optellen van speeltijd en rond alleen bij presentatie af. Voor herstel van oudere loopbanen vergelijkt `usage14` de aantallen en totalen van dezelfde reeks. Historische bedragen worden niet herberekend. De extra nauwkeurigheidsproeven in `core/chance.js` werken op kopieën van een situatie, zonder de willekeur of het schot te veranderen. Houd rekening met bestaande opgeslagen schotkaarten.
 
 ## Bewaren en offline spelen
 

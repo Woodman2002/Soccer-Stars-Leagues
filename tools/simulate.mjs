@@ -1,5 +1,5 @@
 // Run the built career engine, without changing the shipped JavaScript.
-import {readFileSync, writeFileSync, mkdtempSync, unlinkSync,
+import {copyFileSync,readFileSync, writeFileSync, mkdtempSync, unlinkSync,
         rmdirSync, renameSync, mkdirSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
@@ -7,10 +7,11 @@ import {pathToFileURL} from 'node:url';
 import {serialize, deserialize} from 'node:v8';
 import {parseArgs} from 'node:util';
 import assert from 'node:assert/strict';
+import {season} from './season-audit.mjs';
 
 const {values:arg} = parseArgs({options:{
   seed:{type:'string', default:'123'}, seasons:{type:'string', default:'1'},
-  half:{type:'string'}, steps:{type:'string'}, resume:{type:'boolean'}
+  half:{type:'string'}, steps:{type:'string'}, resume:{type:'boolean'}, audit:{type:'boolean'}
 }});
 function number(key) {
   const n = Number(arg[key]);
@@ -31,15 +32,30 @@ if (process.env.SSL_SIM_LOCK !== dir) {
 }
 const target = 'world/game-worker.js';
 const code = readFileSync('dist/site/' + target, 'utf8');
-const i = JSON.parse(readFileSync('src/bundles.json'))[target].indexOf('world/career.js');
+const modules = JSON.parse(readFileSync('src/bundles.json'))[target];
+const i = modules.indexOf('world/career.js');
 assert(i >= 0, 'Carrièremodule ontbreekt');
 const hash = data => createHash('sha256').update(data).digest('hex');
 const build = hash(code);
 const temp = mkdtempSync('dist/world-'), entry = temp + '/engine.mjs';
 globalThis.self = {};
-writeFileSync(entry, code + '\nexport default module' + i + ';\n');
-let career;
-try { career = (await import(pathToFileURL(entry))).default; }
+// Expose the same validation module as the browser for the optional audit.
+// Supply references to shared modules only, without booting the UI in Node.
+function diagnostics(){
+  const refs=['core/players.js','core/match-stats.js','core/formations.js','world/deals.js','world/finance.js'];
+  const aliases=refs.map(path=>{
+    const i=modules.indexOf(path);
+    assert(i>=0,path);
+    const id=path.split('.')[0].split(/[/-]/).map(s=>s[0].toUpperCase()+s.slice(1)).join('');
+    return 'const mod'+id+'=module'+i+';';
+  });
+  return '\n'+aliases.join('\n')+'\n'+readFileSync('src/world/storage.js','utf8')+
+    '\nexport const audit={players:modCorePlayers,finance:modWorldFinance,storage:modWorldStorage};';
+}
+const auditCode=arg.audit?diagnostics():'';
+writeFileSync(entry, code + '\nexport default module' + i + ';\n'+auditCode);
+let career, audit;
+try { ({default:career,audit} = await import(pathToFileURL(entry))); }
 finally { unlinkSync(entry); rmdirSync(temp); }
 
 const file = dir + '/world.v8';
@@ -69,7 +85,24 @@ while (w.year <= seasons && steps-- > 0) {
     moves:w.moves, youth:w.youth, retired:w.retired};
   if (w.finished) {
     assert.equal(played.length, w.fixtures.length);
+    if(audit){
+      const metrics=season(w,audit,dir,build);
+      summary.valid=metrics.technical.valid;
+      summary.issues=metrics.technical.problems.length+metrics.technical.nonfinite.length;
+    }
     assert(career.newSeason(w) && w.year === year+1 && w.history[0].year === year);
+    if(audit){
+      // The annual contract review and retirement decisions happen after the last match.
+      summary.market=w.globe20.yearly[0].market;
+      summary.freeAfter=w.free.length;
+      summary.retiredAfter=w.retired;
+      summary.closures=w.estates22?.filter(e=>e.year===year).length||0;
+      summary.afterValid=audit.storage.validWorld(w);
+      const closing=Object.values(w.history[0].clubs).filter(t=>t.money);
+      summary.clubBooks=closing.length;
+      summary.paidWages=closing.reduce((s,t)=>s+t.money[1],0);
+      summary.transferDifference=Math.round(closing.reduce((s,t)=>s+t.money[3]-t.money[4],0)*1000)/1000;
+    }
   }
   const teams = Object.values(w.teams);
   assert.equal(teams.length, count);
@@ -78,6 +111,9 @@ while (w.year <= seasons && steps-- > 0) {
   const tmp = file + '.' + process.pid;
   writeFileSync(tmp, data, {flag:'wx'});
   renameSync(tmp, file);
+  if(audit&&summary.finished&&[1,5,10,25,50,100].includes(year)){
+    copyFileSync(file,dir+'/after-'+year+'.v8');
+  }
   console.log(JSON.stringify({...summary, nextYear:w.year, bytes:data.length,
     ms:Math.round(performance.now()-start), rss:process.memoryUsage().rss}));
 }

@@ -105,7 +105,9 @@ function processForward14(w){
   splitPastWages(w,seller,wage(p),buyer,x.weekly);
   seller.roster.splice(seller.roster.indexOf(p),1);
   modWorldDeals.spread20(w,buyer,seller,p,x.fee,x.options20);
-  modWorldDeals.sign17(p,buyer,w,x);
+  // The reservation stores the transfer price in fee. A player contract
+  // uses fee for the signing bonus, including a negotiated zero.
+  modWorldDeals.sign17(p,buyer,w,{...x,fee:x.signing});
   buyer.roster.push(p);
   recordDeal(w,p,x.from,x.to,x.fee,'Transfer',x.by32);
   if(x.sellOn)p.sellOn={club:x.from,holder:x.to,price:x.fee,percent:x.sellOn};
@@ -117,12 +119,13 @@ function processForward14(w){
 // A new career opens with unattached players drawn from the actual division
 // strengths. The pool is generated once and then follows ordinary contracts.
 function initialFreeAgents(w){
- const pool=[];
+ const pool=[],register=modWorldBirthdays.playerRegistry(w);
  for(const [country,tiers] of Object.entries(w.strength)){
   tiers.slice(0,4).forEach((level,division)=>{
    for(let i=0;i<2;i++){
     const seed=hash([w.seed,country,division,i,'vrije-markt'].join('/')),r=random(seed);
     const p=player({country,division},seed,level-4-r()*9,Math.floor(r()*5));
+    register(p,null);
     p.contract=0;pool.push(p);
    }
   });
@@ -491,6 +494,17 @@ function renew(w,id,years=4,role,weekly,flags={}){
  modWorldDeals.sign17(p,t,w,{...q,weekly:modWorldDeals.euros17(q.offer)});
  note(w,'Contract verlengd · '+p.name+' · '+modWorldDeals.roles17[q.role]+' · '+years+' seizoenen · '+cash(q.offer)+'/week');return true;
 }
+// A club option uses the agreed terms. Exercising it is a one-off
+// extension, without renegotiation of salary, bonuses or role.
+function extendOption(w,t,p){
+ if(!p?.terms20?.extend||p.contract<1||p.contract>=4||p.loan||!t.roster.includes(p)||
+    t.insolvent22||agreement14(w,p))return false;
+ p.terms20.extend=false;
+ p.contract++;
+ modWorldDeals.log20(w,p,'Optie gelicht',t.id);
+ modWorldDeals.relations21.check(w,t,p,'extension');
+ return true;
+}
 function saleQuote(w,id,sellOn=0){
  if(![0,10,20].includes(sellOn))return null;
  const t=w.teams[w.club],p=t.roster.find(p=>p.id===id);
@@ -551,7 +565,7 @@ function catchments25(w,cohort){
  }
  return w.catchments25={cohort,country,local};
 }
-function youth(w,t,i,r,cohort=w.year){
+function youth(w,t,i,r,cohort=w.year,register=modWorldBirthdays.playerRegistry(w)){
  const snapshot=catchments25(w,cohort),local=snapshot.local[t.country+'/'+t.division],region=snapshot.country[t.country];
  const access=w.strength[t.country][t.division];
  const regional=region?region.sum/region.count:access;
@@ -563,6 +577,7 @@ function youth(w,t,i,r,cohort=w.year){
  const prod=talent29.entry(w,t,cohort,market,individual);
  const seed=hash([w.seed,cohort,t.id,i,'youth'].join('/'));
  const p=player(t,seed,prod,Math.floor(r()*5),true);
+ register(p,t);
  // Apply this exact offer if accepted. A subsequent signing must not
  // retroactively alter the salary that passed the board's budget test.
  p.week17=modWorldDeals.initialWage12(t,p);
@@ -580,8 +595,8 @@ function youthScore14(w,t,p,forecast=modWorldRecruitment.depth12(w,t)){
    need.youth*(1-forecast.plan.youth)+Math.max(0,5-forecast.available)*2;
  return quality+upside+role+room-(need.q-3);
 }
-function intake12(w,t,cohort=w.year){
- talent29.intake(w,t,cohort,youth);
+function intake12(w,t,cohort=w.year,register=modWorldBirthdays.playerRegistry(w)){
+ talent29.intake(w,t,cohort,(world,team,i,r,year)=>youth(world,team,i,r,year,register));
 }
 function updateLeagues(w){
  // Each league revises its own commercial reference after the sporting
@@ -697,7 +712,7 @@ function annual(w,positions={},humanId=w.unemployed20?null:w.club){
   const original=t.roster.slice();
   for(const p of original){
    const rating=overall(p);
-   if((t.id!==humanId)&&p.terms20?.extend&&p.contract===1&&rating>=quality(t)&&t.cash>0&&!exposed()&&wageCover11(w,t)&&p.mood17?.state!==3){p.contract++;p.terms20.extend=false;modWorldDeals.log20(w,p,'Optie gelicht',t.id)}
+   if(t.id!==humanId&&p.terms20?.extend&&p.contract===1&&rating>=quality(t)&&t.cash>0&&!exposed()&&wageCover11(w,t)&&p.mood17?.state!==3)extendOption(w,t,p);
    p.contract--;
    if(modWorldDeals.stop12(w,t,p)){t.roster.splice(t.roster.indexOf(p),1);modWorldDeals.retire20(w,p,t);w.retired++;continue}
    if(p.contract<=0){
@@ -726,9 +741,10 @@ function annual(w,positions={},humanId=w.unemployed20?null:w.club){
  // transfer round running between the expired and new financial years.
  modWorldDeals.init17(w);
  for(const t of Object.values(w.teams))if(t.insolvent22||t.pending22)modWorldLicence.restart22(w,t);
+ const register=modWorldBirthdays.playerRegistry(w);
  for(const t of Object.values(w.teams)){
   delete t.mission29;
-  intake12(w,t,w.year,humanId);
+  intake12(w,t,w.year,register);
  }
  modWorldDeals.init17(w);
  for(const t of Object.values(w.teams)){
@@ -749,5 +765,5 @@ function annual(w,positions={},humanId=w.unemployed20?null:w.club){
  }
 }
 
-return {improve29,hold28,resolve28,live28,canBuy14,deferred14,agreement14,commitments14,schedule14,processForward14,cancelClub14,standing14,strongest14,lost14,bidDates14,intake12,youthScore14,wageCover11,canPromoteYouth11,permitBid11,survey21,scouting20,guess20,logBid,acceptCounter,annual,cash,initialFreeAgents,note,offer,renew,renewalTerms,revisedBid,saleQuote,scout,sell,settleOffers,shortlist,windowOpen,youth};
+return {improve29,hold28,resolve28,live28,canBuy14,deferred14,agreement14,commitments14,schedule14,processForward14,cancelClub14,standing14,strongest14,lost14,bidDates14,intake12,youthScore14,wageCover11,canPromoteYouth11,permitBid11,survey21,scouting20,guess20,logBid,acceptCounter,annual,cash,initialFreeAgents,note,offer,renew,renewalTerms,extendOption,revisedBid,saleQuote,scout,sell,settleOffers,shortlist,windowOpen,youth};
 })();

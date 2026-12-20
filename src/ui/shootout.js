@@ -38,8 +38,8 @@ function shootoutView(state,save){
  function bind21(){
   const side=orderSide();
   // Some touch browsers drop the click immediately after a fast drag.
-  // A separate stationary tap on either result control is required.
-  for(const next of document.querySelectorAll('#penaction [data-act="pen:next"],#app .matchtools [data-act="pause"]')){
+  // Require a separate stationary tap, also after the deciding kick.
+  for(const next of document.querySelectorAll('#penaction [data-act="pen:next"],#penaction [data-act="finish"],#app .matchtools [data-act="pause"]')){
    let tap=null;
    next.ontouchstart=e=>{tap=e.touches.length===1?e.touches[0]:null};
    next.ontouchcancel=()=>{tap=null};
@@ -49,7 +49,7 @@ function shootoutView(state,save){
     const t=e.changedTouches[0];
     const valid=!e.touches.length&&near(t)&&document.elementFromPoint(t.clientX,t.clientY)===next;
     tap=null;
-    if(valid&&e.cancelable&&p.stage==='result'){
+    if(valid&&e.cancelable&&(p.stage==='result'||p.stage==='done')){
      e.preventDefault();next.click();
     }
    };
@@ -113,7 +113,7 @@ function shootoutView(state,save){
   paintKey=stamp;lastAim=shot;
   project=draw(board,m,{selected:p.stage==='aim'?p.striker:-1,shot,visible:p.stage==='order'?[]:[p.striker,p.goalie],rotate:true,spot21:true});
  }
- function strike(a){if(penaltyShot(m,a)){modUiAudio.shotSound21(m,p.striker);save();paint()}}
+ function strike(a){if(penaltyShot(m,a)){modUiAudio.shotSound21(m,p.striker);if(hum(m.turn))modUiShotInput.pulse('shot');save();paint()}}
  const cancelGesture=bindShotInput(board,{
   project:e=>project?.(e),center:i=>m.board[i],guideLength:i=>modCorePlayers.aimRange(modCoreMatch.active(m,i)),pullLimit:98,
   legal:()=>p.stage==='aim'&&hum(m.turn)&&!document.hidden&&!$('#sheet').open,
@@ -130,6 +130,10 @@ function shootoutView(state,save){
   if(k==='next')nextAttempt(m);
   save();paint();
  }
+ function impact(kind,a,b,speed){
+  impactSound(kind,a,b,speed);
+  if(state.controls.length&&speed>350&&(kind==='disc'||kind==='post'))modUiShotInput.pulse('impact');
+ }
  function frame(ms){
   if(!$('#sheet').open&&!document.hidden){
    wait+=ms;
@@ -139,8 +143,8 @@ function shootoutView(state,save){
    else if(p.stage==='aim'&&!hum(m.turn)&&wait>620)strike(aiPenalty(m));
    else if(p.stage==='rolling'){
     acc+=Math.min(ms,120)*HZ/1000;
-    while(acc>=1&&p.stage==='rolling'){penaltyTick(m,impactSound);acc--}
-    if(p.stage!=='rolling'){acc=0;modUiAudio.penaltySound21(p);save()}
+    while(acc>=1&&p.stage==='rolling'){penaltyTick(m,impact);acc--}
+    if(p.stage!=='rolling'){acc=0;modUiAudio.penaltySound21(p);if(state.controls.length&&p.attempts.at(-1)?.result==='Raak')modUiShotInput.pulse('goal');save()}
    }
   }
   paint();

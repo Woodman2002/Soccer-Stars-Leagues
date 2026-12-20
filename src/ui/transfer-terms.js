@@ -16,8 +16,8 @@ function advice21(w,p,n,focus){
  const t=w.teams[w.club],five=t.roster.slice(0,5),need=modWorldRecruitment.recruitmentNeed(t);
  const {latest,gain,full}=survey21(w,p);
  const measurements=(p.life20?.detail21||[]).filter(row=>row[0]===w.year),sum=i=>measurements.reduce((v,row)=>v+row[i],0);
- const games=sum(3),minutes=Math.round(sum(5)/10);
- const graded=games-measurements.reduce((v,row)=>v+(row[24]||0),0),form=graded?'In '+graded+' gemeten duels dit seizoen haalde hij gemiddeld '+(sum(19)/graded/10).toFixed(1).replace('.',',')+' in '+minutes+' minuten. '+(minutes<270?'Te weinig minuten voor een oordeel over zijn vorm.':''):'Dit seizoen zijn er nog geen beoordelingen. Of hij dit niveau vasthoudt, weet ik nog niet.';
+ const games=sum(3),minutes=modCoreMatchStats.addMinutes21(0,sum(5)/10);
+ const graded=games-measurements.reduce((v,row)=>v+(row[24]||0),0),form=graded?'In '+graded+' gemeten duels dit seizoen haalde hij gemiddeld '+(sum(19)/graded/10).toFixed(1).replace('.',',')+' in '+modCoreMatchStats.minuteText21(minutes,270)+' minuten. '+(minutes<270?'Te weinig minuten voor een oordeel over zijn vorm.':''):'Dit seizoen zijn er nog geen beoordelingen. Of hij dit niveau vasthoudt, weet ik nog niet.';
  const health=w.nationalCamp?.members?.[p.id]?'Hij is op interlandreis.':p.injuredUntil>w.day?'Nog geen medische vrijgave.':'';
  const source=!latest?'Eerste indruk, nog geen opdracht afgerond.':!gain?'Ons oude rapport is verlopen.':latest.year<w.year?'Ons laatste rapport uit seizoen '+latest.year+' is verouderd.':full?'Dit seizoen persoonlijk gevolgd.':'Gevonden via een brede zoekopdracht.';
  const next=w.scout&&!w.scout.done?(w.scout.target20===p.id?'Ik volg hem nu.':'Ik ben bezig met een andere opdracht.'):full||n>=97||w.finished||w.day>=end16(w)?'':'Gericht volgen geeft een preciezere schatting.';
@@ -39,11 +39,10 @@ function knowledge20(w,p,focus){
  (own?'':'<small>Verwachte rol · '+role+'<br>Geschatte rating '+grade20(w,p,'rating')+' · potentieel '+grade20(w,p,'potential')+'</small>')+
  (own||w.unemployed20?'':advice21(w,p,n,focus))+(own&&m?.request?'<small>Verzoek · '+m.request+'</small>':'')+
  (own&&m?.raise?'<small>Wil bij verlenging een grotere rol.</small>':'')+
- (own&&m?.promise20?'<small>'+esc(modWorldDeals.relations21.label[m.promise20.kind]||'Speeltijd')+(m.promise20.left?' · nog '+m.promise20.left+' duels':'')+'</small>':'')+
+ (own&&m?.promise20?'<small>'+esc(modWorldDeals.relations21.label[m.promise20.kind]||'Speeltijd')+(m.promise20.left?' · nog '+modUiShared.quantity(m.promise20.left,'duel'):'')+'</small>':'')+
  '<div class="actions">'+(own?'':modUiShared.btn('story20:'+p.id,'Loopbaan','tiny'))+
  (!own&&!w.finished&&!w.unemployed20&&w.day<end16(w)&&(!w.scout||w.scout.done)&&n<97&&!survey21(w,p).full?modUiShared.btn('observe20:'+p.id,survey21(w,p).latest?'Opnieuw bekijken':'Laat scouten','tiny'):'')+
- (w.teams[w.club].roster.some(x=>x.id===p.id)&&!w.unemployed20?modUiShared.btn('talk20:'+esc(p.id),'Gesprek','primary'):'')+
- (own&&p.terms20?.extend&&p.contract<4&&!p.loan&&!w.finished&&!modWorldMarket.agreement14(w,p)?modUiShared.btn('extend20:'+p.id,'Optie +1 jaar','tiny'):'')+'</div></div>'
+ (w.teams[w.club].roster.some(x=>x.id===p.id)&&!w.unemployed20?modUiShared.btn('talk20:'+esc(p.id),'Gesprek','primary'):'')+'</div></div>'
 }
 
 function flags20(){
@@ -105,7 +104,7 @@ function mood17(w,p){
  const m=p.mood17;if(!m)return '';
  const rate=Math.round(rate17(p)*100),target=Math.round(100*target17[m.role]),n=m.recent.length;
  return '<div class="promise17 state17-'+m.state+'"><div><b>'+roles17[m.role]+'</b><strong>'+(n?states17[m.state]:'Nog geen duels')+'</strong></div>'+
- '<div class="track17"><span style="width:'+rate+'%"></span><i style="left:'+target+'%"></i></div><div><small>'+(n?rate+'% in '+n+(n===1?' duel':' duels'):'Nog geen meting')+'</small><small>Doel '+target+'%</small></div><small>'+(m.year===w.year?m.minutes:0)+' min dit seizoen bij deze club'+(p.loan?' · gehuurd':'')+'</small></div>';
+ '<div class="track17"><span style="width:'+rate+'%"></span><i style="left:'+target+'%"></i></div><div><small>'+(n?rate+'% in '+n+(n===1?' duel':' duels'):'Nog geen meting')+'</small><small>Doel '+target+'%</small></div><small>'+modCoreMatchStats.minuteText21(m.year===w.year?m.minutes:0)+' min dit seizoen bij deze club'+(p.loan?' · gehuurd':'')+'</small></div>';
 }
 const contractControls='<label>Contractduur<select id="deallength">'+options([1,2,3,4].map(n=>[String(n),n+(n===1?' seizoen':' seizoenen')]),'3')+'</select></label>';
 function inputs27(){
@@ -169,7 +168,7 @@ function bind27(w,parent,t,p,share,option,side,submit,blocked=false,quote=null){
     q.detail='Kas na akkoord '+cash(side===2?t.cash-total:parent.cash+deal.fee)+'. '+
      (must?'De volledige koopsom staat direct in depot. Geen tussentijdse opzegging. ':'')+
      (option&&agreed17?(must?'Overname':'Koop mogelijk')+' vanaf '+modWorldCareer.dateLabel(w,modWorldLoans.optionDay14(w))+
-      ' voor '+cash(deal.option)+' zonder extra tekengeld. Contract voor '+agreed17.years+' seizoenen als '+roles17[agreed17.role]+' voor '+cash(agreed17.weekly)+'/wk.':'');
+      ' voor '+cash(deal.option)+' zonder extra tekengeld. Contract voor '+modUiShared.quantity(agreed17.years,'seizoen','seizoenen')+' als '+roles17[agreed17.role]+' voor '+cash(agreed17.weekly)+'/wk.':'');
    }
   }
   const history=initial.count?'Eerdere huurervaring van '+parent.name+' met '+t.name+' · '+(initial.trust>.08?'positief':initial.trust<-.08?'negatief':'gemengd')+' ('+initial.count+'). ':'';

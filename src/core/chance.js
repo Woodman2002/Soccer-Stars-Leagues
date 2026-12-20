@@ -106,19 +106,34 @@ function estimate10(board,turn,a,p){
  // Two smaller errors on the same selectable aim. At either power limit
  // both offsets point inwards. Neither can be the executed launch.
  const bits=trial.pattern;
- for(const dir of [-1,1]){
-  const scale=a.power>.985?-.015*(dir===1?.5:1):a.power<.036?.015*(dir===1?.5:1):dir*.015;
+ const angle=modCorePlayers.releaseAngle(p,a.angle);
+ function probe(dir,gap){
+  const scale=a.power>.985?-gap*(dir===1?.5:1):a.power<.036?gap*(dir===1?.5:1):dir*gap;
   const copy=modCorePhysics.cloneBoard(board);
-  modCorePhysics.launch(copy,{slot:a.slot,angle:modCorePlayers.releaseAngle(p,a.angle),power:a.power*(1+scale)},test23[12]);
-  bits.push(+(modCorePhysics.settle(copy).goal===turn));
+  modCorePhysics.launch(copy,{slot:a.slot,angle,power:a.power*(1+scale)},test23[12]);
+  return +(modCorePhysics.settle(copy).goal===turn);
  }
+ bits.push(probe(-1,.015),probe(1,.015));
  const [s,o,t,w,c,distance,h,r,fit,acc,pow]=test23;
  const z=Math.log((initial23+.5)/(1000.5-initial23));
  const inputs=[z,bits[1]+bits[2],bits[1]*bits[2],bits[5]+bits[9],bits[5]*bits[9],+(s>0),+(o>0),c/12,w/12,r/840,h/240,pow,acc/100,bits[12]+bits[13],bits[12]*bits[13]];
  const weights=[0.735288556, -1.243198242, 0.24469006, 0.549774532, 0.840330373, -2.310851262, -0.483916976, -0.12809109, 0.240126391, -0.38530667, -0.191588502, 0.660799336, 0.113507902, 5.484726178, 0.60925561];
- const score=inputs.reduce((v,k,i)=>v+k*weights[i],-3.29112434);
+ let score=inputs.reduce((v,k,i)=>v+k*weights[i],-3.29112434);
+ const hits=bits[12]+bits[13];
+ result.test23.push(hits);
+ // The wider pair can straddle the minimum power needed to cross the
+ // line. At the upper limit both trials are weaker, so even two misses
+ // merit a closer check when a variant came within 20 units of goal.
+ // Only a change in the hit count updates the log-odds. Coefficient fit
+ // on seed 50936, games 0–199. Power-limit check on 883119 and 991733.
+ if(hits===1||(hits===0&&pow>.985&&c>0)){
+  const refined=probe(-1,.005)+probe(1,.005);
+  // A single success first seen at the power limit is the same evidence
+  // as one success in the regular near pair. Reuse its fitted coefficient.
+  score+=hits===0&&refined===1?weights[13]:3.5*(refined-hits);
+  result.test23.push(refined);
+ }
  result.xg=Math.round(1000/(1+Math.exp(-score)));
- result.test23.push(bits[12]+bits[13]);
  return result;
 }
 return {chanceValue,readChance,features10,ownTrial10,samples10,estimate10,value10};

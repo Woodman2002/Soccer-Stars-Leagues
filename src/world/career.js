@@ -5,9 +5,10 @@ const module14academy=(()=>{
  function open(w){
   if(w.custom||w.year!==1||!w.academy14||w.day!==1)return;
   delete w.academy14;
+  const register=modWorldBirthdays.playerRegistry(w);
   for(const t of Object.values(w.teams)){
    const size=t.roster.length;
-   modWorldMarket.intake12(w,t,0);
+   modWorldMarket.intake12(w,t,0,register);
    for(const p of t.roster.slice(size)){
     modWorldFinance.splitPastWages(w,null,0,t,modCorePlayers.wage(p));
     p.joined17=w.year;
@@ -33,6 +34,7 @@ const module14academy=(()=>{
 // Store one compact line per season, employer and competition. Match totals
 // are derived from the same clock as the live view (no invented minutes).
 const usage14=(()=>{
+ const {addMinutes21}=modCoreMatchStats;
  const fields=['starts','subIn','subOut','full','minutes','available','matches','games','injured','rest','tactical','other','streak','unused','load','forced'];
  const reasons=['Basis','Ingevallen','Blessure','Rust','Tactische keuze','Geschorst','Interland','Niet speelgerechtigd','Uitgevallen'];
  const total='*';
@@ -54,7 +56,7 @@ const usage14=(()=>{
  function add(b,row){
   for(let i=0;i<fields.length;i++){
    const k=fields[i];
-   b[k]=(k==='streak'||k==='unused'?0:b[k])+row[i+3];
+   b[k]=k==='minutes'||k==='available'?addMinutes21(b[k],row[i+3]):(k==='streak'||k==='unused'?0:b[k])+row[i+3];
   }
   b.share=b.available?Math.min(1,b.minutes/b.available):null;
  }
@@ -101,7 +103,7 @@ const usage14=(()=>{
     if(!row){row=[w.year,t.id,category,...Array(fields.length).fill(0)];u.rows.push(row)}
     row[3]+=+start;row[4]+=+(!start&&entered);row[5]+=+!!replaced;
     row[6]+=+(start&&duration>0&&Math.abs(minutes-duration)<1e-7);
-    row[7]+=minutes;row[8]+=available;row[9]++;row[10]+=+entered;
+    row[7]=addMinutes21(row[7],minutes);row[8]=addMinutes21(row[8],available);row[9]++;row[10]+=+entered;
     row[11]+=+(why===2);row[12]+=+(why===3);row[13]+=+(why===4);
     row[14]+=+(why>=5&&why<=7);
     row[15]=start?row[15]+1:0;
@@ -113,7 +115,75 @@ const usage14=(()=>{
    if(competitive(k))addLine(total);
   }
  }
- return {summary,valid,clock,record};
+ // Older careers kept unrounded clocks in usage14 alongside rounded
+ // biographies. Reconcile only the same season, employer and sample.
+ // Never infer lost minutes from results, ratings or games played.
+ function reconcile(p){
+  const u=p.usage14?.rows,l=p.life20;
+  if(!u?.length||!Array.isArray(l?.years))return;
+  const sum=(rows,k)=>rows.reduce((n,r)=>addMinutes21(n,r[k]),0);
+  // An open three-match promise has its own counter in older saves.
+  // Replay only a complete, unchanged agreement whose old total matches.
+  const mood=p.mood17,pact=mood?.promise20;
+  if(pact?.kind==='minutes'&&!pact.revised14&&[1,2].includes(pact.left)&&
+     pact.season===mood.year&&Number.isSafeInteger(pact.day14)&&Array.isArray(p.usage14.recent)){
+   const games=p.usage14.recent.filter(([year,id,k,day,,available,,why])=>
+    year===pact.season&&id===mood.club&&competitive(k)&&day>=pact.day14&&available>0&&why!==8);
+   if(games.length===3-pact.left&&games.reduce((n,r)=>n+Math.round(r[4]/r[5]*r[5]),0)===pact.total)
+    pact.total=sum(games,4);
+  }
+  const measured=(year,id,category,games,old,scale=1)=>{
+   if(!games||!Number.isSafeInteger(old))return;
+   const rows=u.filter(r=>r[0]===year&&r[1]===id&&r[2]===category);
+   if(rows.length!==1||rows[0][10]!==games)return;
+   const value=addMinutes21(0,rows[0][7]*scale);
+   if(Math.abs(value-old)<=games/2+1e-8)return value;
+  };
+  if(l.years.every(Array.isArray)&&sum(l.years,3)===l.gp&&sum(l.years,4)===l.min){
+   const corrections=new Map();
+   for(const r of l.years){
+    const [y,id,,games,old]=r,value=measured(y,id,total,games,old);
+    if(value==null||value===old)continue;
+    r[4]=value;
+    corrections.set(y,addMinutes21(corrections.get(y)||0,value-old));
+    const m=p.mood17;
+    if(m?.year===y&&m.club===id&&m.minutes===old)m.minutes=value;
+   }
+   if(corrections.size){
+    l.min=sum(l.years,4);
+    for(const d of p.development||[])if(corrections.has(d.year)&&Number.isFinite(d.minutes)){
+     const actual=sum(l.years.filter(r=>r[0]===d.year),4);
+     if(addMinutes21(d.minutes,corrections.get(d.year))===actual)d.minutes=actual;
+    }
+   }
+  }
+  const countries=u.filter(r=>isNational(r[2]));
+  const national=(rows,old)=>{
+   const games=sum(rows,10),value=sum(rows,7);
+   return games&&Number.isSafeInteger(old)&&Math.abs(value-old)<=games/2+1e-8?value:old;
+  };
+  if(countries.length&&sum(countries,10)===l.caps&&Number.isFinite(l.countryMin21)){
+   l.countryMin21=national(countries,l.countryMin21);
+   for(const d of [...p.development||[],p.growth12])if(Number.isFinite(d?.intl))
+    d.intl=national(countries.filter(r=>r[0]===d.year),d.intl);
+  }
+  if(!Array.isArray(l.detail21))return;
+  for(const r of l.detail21){
+   if(!Array.isArray(r)||typeof r[2]!=='string')continue;
+   const [type,...code]=r[2].split('/');
+   const k=competition({type,code:code.join('/')});
+   let value=measured(r[0],r[1],k,r[3],r[5],10);
+   // A tie-break is grouped with its source competition in detail21.
+   // Include it only if the whole sample uniquely matches that grouping.
+   if(value==null&&['league','wait','euro'].includes(type)&&Number.isSafeInteger(r[5])){
+    const rows=u.filter(a=>a[0]===r[0]&&a[1]===r[1]&&(a[2]===k||a[2]==='Beslissingsduel'));
+    const ticks=addMinutes21(0,sum(rows,7)*10);
+    if(rows.length===2&&sum(rows,10)===r[3]&&Math.abs(ticks-r[5])<=r[3]/2+1e-8)value=ticks;
+   }
+   if(value!=null)r[5]=value;
+  }
+ }
+ return {summary,valid,clock,record,reconcile};
 })();
 
 const modWorldCareer=(()=>{
@@ -387,7 +457,7 @@ function commitMatch(w,f,sc,winner,played=null,pool=null,prepared=null){
     if(i<5)p.starts=(p.starts||0)+1;
     if(p.seasonStats?.year!==w.year)p.seasonStats={year:w.year,games:0,goals:0,measured:0};
     p.seasonStats.games++;
-    p.seasonStats.minutes=(p.seasonStats.minutes||0)+minutes;
+    p.seasonStats.minutes=modCoreMatchStats.addMinutes21(p.seasonStats.minutes||0,minutes);
     if(played?.playerEvents){
      p.seasonStats.measured++;
      p.seasonStats.goals+=played.playerEvents[s][i]?.goals||0;

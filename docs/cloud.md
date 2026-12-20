@@ -50,3 +50,16 @@ Een stap verwerkt tot 14 dagen. Het seizoensgetal is een absoluut doel. Weglaten
 Het programma rapporteert JSON-regels met workerhash, voortgang, wedstrijdtelling, uitslaghash, tijd, procesgeheugen en omvang van het laatste controlepunt. Het controleert o.a. uitslagen, kaswaarden, clubaantal en seizoensovergang. Bewaar stdout bij langere runs in een eigen logbestand. Controleer het laatste werkelijk bereikte jaar. Bij doel 50 hoort afsluiting van jaar 50 en start van 51. Een beperkte staptest bewijst geen volledige langetermijnstabiliteit.
 
 Eén atomair vervangen controlepunt per seed en wedstrijdduur staat in `dist/sim-*/world.v8`. Gebruik alleen eigen vertrouwde controlepunten, dezelfde Node-versie en dezelfde spelworker. Bewaar ze afzonderlijk voor overdracht. Dit is geen spelbackup en deze map valt buiten Git en de publicatie. Laat dezelfde seed en duur nooit tegelijk in dezelfde map draaien. Vergelijk onafhankelijke seeds parallel binnen de gemeten CPU- en geheugenruimte. Controleer na het wijzigen van de motor opnieuw wat de runner meet.
+
+### Uitgebreide gegevens per seizoen
+
+```bash
+node tools/simulate.mjs --seed 32676 --seasons 100 --half 6 --audit --steps 2
+node tools/simulate.mjs --seed 32676 --seasons 100 --half 6 --audit --resume
+```
+
+Met `--audit` wordt vlak voor de jaarovergang een kopie doorgemeten. In `dist/sim-32676-6` staan de samenvatting `season-JAAR.json` en de team-, speler-, jeugd- en transferregels `season-JAAR-players.json.gz`. Het log na de overgang bevat onder meer het marktverslag, het aantal vrije spelers en de wereldvalidatie. Optellen van alle tussentijdse wedstrijdtellers binnen één seizoen zou wedstrijden dubbel tellen. Gebruik per jaar alleen de laatst voltooide stap. Een overgang kan een transfer of pensionering opleveren die pas zichtbaar wordt in het volgende spelersbestand.
+
+Het controlepunt `world.v8` wordt per stap atomair vervangen. De jaren 1, 5, 10, 25, 50 en 100 krijgen ook een kopie na de overgang. Herstel uitsluitend zelf gemaakte of vertrouwde controlegegevens met dezelfde worker, Node-versie, startwaarde en halfduur. Dit is een onderzoeksformaat buiten de spel-ZIP. Gebruik voor normale spelback-ups de export in het spel. Test een opgeslagen onderzoekswereld vanuit Chromium met `python3 tests/archive.py dist/sim-32676-6/after-5.v8`. De gerapporteerde V8-tijden meten alleen omzetting in het geheugen. Voor de werkelijke browseropslag geldt de aparte archiefproef.
+
+Zet de complete jaarmetingen om in een overzicht met `python3 tools/season-report.py dist/sim-32676-6 pad/naar/32676.jsonl dist/overzicht.csv`. De kolommen met achtervoegsel `_na` komen van de jaarovergang. Voor andere metingen is het meetmoment de laatste speeldag. Het exact gemeten bedrag staat in de oorspronkelijke eenheid van het spel, duizenden euro’s. Een leeg veld betekent dat de meting ontbrak of dat de groep leeg was.

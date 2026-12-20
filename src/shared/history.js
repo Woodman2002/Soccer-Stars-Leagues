@@ -156,7 +156,7 @@ const hall32=(()=>{
    r.n++;r.now=modCorePlayers.overall(p);
    const x=rows?.find(x=>x.id===p.id);
    if(!x?.minutes&&(p.injuredUntil>w.day||p.suspended20>w.day||w.nationalCamp?.members?.[p.id]))r.miss++;
-   if(x){r.m+=Math.round(x.minutes||0);r.g+=x.v?.goals||0;if(x.grade!=null){r.sum+=x.grade;r.marks++}}
+   if(x){r.m=modCoreMatchStats.addMinutes21(r.m,x.minutes||0);r.g+=x.v?.goals||0;if(x.grade!=null){r.sum+=x.grade;r.marks++}}
   }
  }
  // Reconcile the actual annual player development once it is available.
@@ -234,7 +234,7 @@ const hall32=(()=>{
     }
     const add=board=>{
      const row=board[p.id]??=[c,0,0,0,0,0,0,0,0,0,0];
-     row[0]=c;row[1]++;row[2]+=x.minutes||0;row[3]+=g;
+     row[0]=c;row[1]++;row[2]=modCoreMatchStats.addMinutes21(row[2],x.minutes||0);row[3]+=g;
      if(x.grade!=null){row[4]++;row[5]+=x.grade;row[6]+=x.grade*x.grade}
      row[7]+=(v.blocks||0)+.7*(v.cuts21||0)+.6*(v.saves21||0)-.5*(v.error21||0);
      row[8]+=(v.assists21||0)+.35*(v.created21||0);
@@ -254,7 +254,7 @@ const hall32=(()=>{
  function addRow(board,id,a){
   const r=board[id]??=Array(a.length).fill(0);
   if(a[2]>(r.best??-1)){r.best=a[2];r[0]=a[0]}
-  for(let i=1;i<a.length;i++)r[i]+=a[i]
+  for(let i=1;i<a.length;i++)r[i]=i===2?modCoreMatchStats.addMinutes21(r[i],a[i]):r[i]+a[i]
  }
  function playerScore(r){
   const [,n,min,g,marks,sum,sq,def,created,weights,star]=r;

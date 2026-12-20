@@ -1,6 +1,7 @@
 // world/deals.js
 const modWorldDeals=(()=>{
 const {flow}=modWorldFinance;
+const {minutes21,addMinutes21,minuteText21}=modCoreMatchStats;
 const {wage,value,overall}=modCorePlayers;
 // Player and club have separate decisions. The player's preferences are stable across reloads.
 // Persistent football identities. Each family of preferences has a stable initial value.
@@ -74,6 +75,14 @@ function init20(w){
  const first=!w.globe20;
  w.globe20??={news:[],coaches:[],records:{},rivals:{},bills:[],active:[],retired:[],old:[],archive:[],nations:{},icons:{},freeDeals:[],awards:[],yearly:[]};
  const g=w.globe20;
+ if(!w.clockMinutes32){
+  if(!first){
+   for(const t of Object.values(w.teams))for(const p of t.roster)usage14.reconcile(p);
+   for(const p of w.free)usage14.reconcile(p);
+   for(const n of Object.values(g.nations))for(const p of n.depth21||[])usage14.reconcile(p);
+  }
+  w.clockMinutes32=true;
+ }
  for(const t of Object.values(w.teams)){
   if(!t.board20){
    const b=board20(w,t,'Aantreden');
@@ -140,24 +149,23 @@ function year20(w,t,p){
 function record20(w,t,p,f,played,s,index,playedMinutes){
  if(!w.globe20||f.type==='friendly'||p.coverSlot!=null)return;
  const intl=f.type==='intl',ev=played?.playerEvents?.[s]?.[index],l=life20(p,t,w);
+ const minutes=playedMinutes??minutes21(played||{},s,index);
  if(intl){
-  const v=played?.time17,clock=played?.clock;
-  const elapsed=clock?(v?.sum?.[s]?.[index]||0)+(played?.on[s].includes(index)&&!played.teams[s].roster[index]?.out21?clock.elapsed-(v?.last?.[s]||0):0):0;
-  const minutes=Math.round(playedMinutes??(clock?elapsed*90/clock.regular:90));
-  cycle12(w,p).intl+=minutes;l.countryMin21=(l.countryMin21||0)+minutes;
+  const c=cycle12(w,p);
+  c.intl=addMinutes21(c.intl,minutes);l.countryMin21=addMinutes21(l.countryMin21||0,minutes);
   if(p.caps15===1)l.firstCap26=[w.year,w.day,t.id];
   l.caps=p.caps15;l.countryGoals=(l.countryGoals||0)+(ev?.goals||0);return}
- const row=year20(w,t,p),minutes=Math.round(playedMinutes??(played?.clock?modCoreMatchStats.minutes21(played,s,index):(p.mood17?.recent.at(-1)??1)*90));
+ const row=year20(w,t,p);
  observe12(w,t,p,minutes);
- const goals=ev?.goals||0;row[3]++;row[4]+=minutes;row[5]+=goals;row[6]+=ev?.blocks||0;row[8]+=played?1:0;
- l.gp++;l.min+=minutes;l.goals+=goals;
+ const goals=ev?.goals||0;row[3]++;row[4]=addMinutes21(row[4],minutes);row[5]+=goals;row[6]+=ev?.blocks||0;row[8]+=played?1:0;
+ l.gp++;l.min=addMinutes21(l.min||0,minutes);l.goals+=goals;
  talent29.firstGame(t,p);
  if(!l.debut){l.debut=w.year;l.debutAge=p.age;l.firstGame26=[w.day,t.id];best20(w,'Jongste debutant',p,-p.age,t)}
  l.form=bound20(l.form*.76+(f.sc[s]-f.sc[1-s])*.22+goals*.5+(ev?.blocks||0)*.18,-3,3);
  // A rounded minute in the legacy record does not satisfy a contract clause.
  const payer=w.teams[p.loan?.owner||t.id],terms=p.terms20;
  if(terms&&payer){
-  const payout=((playedMinutes??minutes)>=20?terms.appearance||0:0)+goals*(terms.goal28||0);
+  const payout=(minutes>=20?terms.appearance||0:0)+goals*(terms.goal28||0);
   if(payout)post20(payer,'bonus',-payout);
  }
 }
@@ -299,14 +307,14 @@ function retire20(w,p,t){
 // Positional arrays keep the active set and the archive small.
 // [name,team,id,goals,impact,age,minutes,games,sampled,marks,defence,attack,steady,assists,man,weighted,simGoals,sampledMinutes]
 function accumulate21(a,minutes,x,v,goals,weight){
- a[3]+=goals;a[6]+=minutes;a[7]++;
+ a[3]+=goals;a[6]=addMinutes21(a[6],minutes);a[7]++;
  if(x){
   const pos=(k)=>v[k]||0,stop=pos('blocks')+.75*pos('saves21')+.45*pos('cuts21')-.6*pos('error21');
   if(x.grade!=null){a[8]++;a[9]+=x.grade}a[10]+=stop*weight;
   a[11]+=(pos('assists21')*.75+pos('created21')*.32+pos('target21')*.21)*weight;
   if(x.grade>=68)a[12]++;
   a[13]+=pos('assists21');if(x.motm)a[14]++;
-  if(x.grade!=null)a[15]+=(x.grade-60)*weight/10;a[17]+=minutes;
+  if(x.grade!=null)a[15]+=(x.grade-60)*weight/10;a[17]=addMinutes21(a[17],minutes);
  }else a[16]+=goals;
  a[11]+=goals*weight;
 }
@@ -318,23 +326,17 @@ function seasonStats21(w,f,teams,played,report){
  for(let s=0;s<2;s++){
   const t=teams[s],opp=modCorePlayers.quality(teams[1-s]);
   const weight=bound20(1+(opp-70)*.009,.72,1.3)*(f.ko?1.12:1)*(f.type==='euro'||f.type==='intl'?1.06:1);
-  for(const [i,p] of t.roster.entries()){
+  for(const p of t.roster){
    if(p.coverSlot!=null)continue;
-   const x=report?.rows.find(r=>r.s===s&&r.id===p.id);
-   if(played&&!x)continue;
-   const part=f.type==='intl'?+(i<5):p.mood17?.year===w.year?p.mood17?.recent?.at(-1)??+(i<5):+(i<5);
-   const minutes=x?.minutes??Math.round(part*90);
-   // Appearances use the same exposure as commitMatch, even when the
-   // report rounds a very brief substitute appearance to 0.0 minutes.
-   if(!minutes){
-    const actor=played.teams[s].roster[x.i];
-    if(!actor||!(modCoreMatchStats.minutes21(played,s,x.i)>0||actor.effort21>0||actor.absence21>0))continue;
-   }
-   const v=x?.v||{},goals=played?(v.goals||0):f.scorers20?.filter(y=>y[0]===s&&y[1]===p.id).length||0;
+   const x=report.rows.find(r=>r.s===s&&r.id===p.id);
+   if(!x)continue;
+   const minutes=x.minutes,actor=played.teams[s].roster[x.i];
+   if(!(minutes>0||actor?.effort21>0||actor?.absence21>0))continue;
+   const v=x.v||{},goals=v.goals||0;
    const a=board[p.id]??=[p.name,t.id,p.id,0,0,hall32.age(w,p),...Array(12).fill(0)];
    a[1]=t.id;accumulate21(a,minutes,x,v,goals,weight);
-   if(x&&p.life20)modWorldPrices.measure28(w,t,p,f,x,weight);
-   if(!x||!p.life20)continue;
+   if(!p.life20)continue;
+   modWorldPrices.measure28(w,t,p,f,x,weight);
    const l=p.life20,rows=l.detail21??=[];
    l.last21={year:w.year,day:w.day,grade:x.grade,motm:!!x.motm,ko:!!f.ko};
    if(Number.isFinite(x.grade)&&x.grade>0){
@@ -343,7 +345,9 @@ function seasonStats21(w,f,teams,played,report){
    }
    let r=rows.findLast(z=>z[0]===w.year&&z[1]===t.id&&z[2]===category);
    if(!r){r=[w.year,t.id,category,...Array(20).fill(0)];rows.push(r)}
-   const add=[1,+x.start,Math.round(minutes*10),v.goals,v.assists21,v.xg21,v.xa21,v.fires,v.target21,v.bank,v.blocks,v.saves21,v.cuts21,v.error21,v.positive21,v.negative21,x.grade,+!!x.motm,x.load,v.created21];
+   // Retain the saved unit (tenths of a minute), including fractions of a tenth.
+   r[5]=addMinutes21(r[5],minutes*10);
+   const add=[1,+x.start,0,v.goals,v.assists21,v.xg21,v.xa21,v.fires,v.target21,v.bank,v.blocks,v.saves21,v.cuts21,v.error21,v.positive21,v.negative21,x.grade,+!!x.motm,x.load,v.created21];
    for(let j=0;j<add.length;j++)r[j+3]+=add[j]||0;
    // Count the appearances without xG separately (old rows have 23 fields).
    if(!played.expected)r[23]=(r[23]||0)+1;
@@ -367,7 +371,7 @@ function awards21(w,a,trainers,records){
   return q
  }
  const byImpact=(u,v)=>v[4]-u[4]||v[12]-u[12]||v[6]-u[6];
- const take=(x,limit=3)=>x.slice(0,limit).map(q=>q.slice(0,15).map(z=>typeof z==='number'?Math.round(z*100)/100:z));
+ const take=(x,limit=3)=>x.slice(0,limit).map(q=>q.slice(0,15).map((z,i)=>i!==6&&typeof z==='number'?Math.round(z*100)/100:z));
  const scorers=q=>{const max=Math.max(0,...q.map(r=>r[3]));return max?q.filter(r=>r[3]===max):[]};
  for(const [key,table] of Object.entries(g.measure21||{})){
   const rows=Object.values(table).map(score).sort(byImpact);
@@ -380,7 +384,7 @@ function awards21(w,a,trainers,records){
     b[1]=q[1];
     const c=clubGoals[q[2]]??=[q[0],q[1],q[2],0];c[1]=q[1];c[3]+=q[3];
    }
-   for(let i=3;i<18;i++)if(i!==4&&i!==5)b[i]+=q[i]
+   for(let i=3;i<18;i++)if(i!==4&&i!==5)b[i]=i===6||i===17?addMinutes21(b[i],q[i]):b[i]+q[i];
   }
  }
  const list=Object.values(all).map(score).sort(byImpact);delete w.track32.world32;
@@ -607,13 +611,13 @@ function observe12(w,t,p,minutes){
  const c=cycle12(w,p);
  if(p.loan)c.loan=t.id;
  c.coaching=(c.coaching||0)+minutes*environment12(t);
- c.coached=(c.coached||0)+minutes;
- if(p.loan)c.loanMinutes=(c.loanMinutes||0)+minutes
+ c.coached=addMinutes21(c.coached||0,minutes);
+ if(p.loan)c.loanMinutes=addMinutes21(c.loanMinutes||0,minutes)
 }
 function context12(w,t,p){
  const l=life20(p,t,w),c=cycle12(w,p),q=persona20(p);
  const rows=l.years;
- let minutes=0;for(let i=rows.length-1;i>=0&&rows[i][0]===w.year;i--)minutes+=rows[i][4];
+ let minutes=0;for(let i=rows.length-1;i>=0&&rows[i][0]===w.year;i--)minutes=addMinutes21(minutes,rows[i][4]);
  if(!minutes&&p.mood17?.year===w.year)minutes=p.mood17.minutes||0;
  const games=minutes+c.intl,exposure=1-Math.exp(-games/780);
  const instruction=c.coached?c.coaching/c.coached:c.instruction??environment12(t);
@@ -1079,7 +1083,7 @@ const relations21=(()=>{
   const a=p.mood17?.promise20;if(!a)return {goal:'',deadline:'',progress:'',canReview:false};
   const goal=label[a.kind]||'Meer speeltijd';
   const deadline=a.kind==='bid'?'Uiterlijk dag '+a.until14:a.left!=null?'Nog '+a.left+' beschikbare duel'+(a.left===1?'':'s'):'Nog '+daysLeft(w,a)+' dagen';
-  const progress=({minutes:a.total+' van '+a.goal+' minuten',start:'Eenmaal in de basis',recover:'Maximaal 45 min bij terugkeer',
+  const progress=({minutes:minuteText21(a.total,a.goal)+' van '+a.goal+' minuten',start:'Eenmaal in de basis',recover:'Maximaal 45 min bij terugkeer',
    guide:a.total+' van 2 duels begeleid of een trainingsblok',role:'Boven '+roles17[a.role],pay:'Loon bespreken, geen verhoging beloofd',
    bid:'Bod van '+(w.teams[a.buyer14]?.name||'de koper')+' aanvaarden',sale:'Plaats op de transferlijst',leave:'Definitieve overgang',loan:'Een huurclub vinden',extend:'Contract tekenen'})[a.kind]||'';
   const dueDay=a.kind==='bid'?a.until14:windows14[a.kind]&&Number.isFinite(a.start)?w.day+daysLeft(w,a):null;
@@ -1296,6 +1300,11 @@ const relations21=(()=>{
  }
  function check(w,t,p,ev,arg,details){
   const m=p.mood17,a=m?.promise20;
+  if(ev==='extension'){
+   if(p.rel21?.ask==='extend')delete p.rel21.ask;
+   if(a?.kind==='extend'&&a.coach===t.boss20?.id)verdict(w,t,p,true,'Cluboptie gelicht');
+   return;
+  }
   if((ev==='salary'||ev==='contract'&&a?.kind==='pay')&&p.rel21){p.rel21.paidTalk14=w.year;p.rel21.talkWage14=wage(p)}
   if(ev==='contract'&&['role','extend','pay'].includes(p.rel21?.ask))delete p.rel21.ask;
   if(!a?.kind)return;
@@ -1313,17 +1322,17 @@ const relations21=(()=>{
   if(k==='sale'&&(w.saleListings?.[p.id]?.owner===t.id||p.available20===w.year))return finish(true,'Beschikbaar voor biedingen');
   if(k==='guide'&&ev==='training')return finish(true,'Trainingsblok afgerond');
   if(ev==='match'&&['guide','minutes','recover','start'].includes(k)){
-   const minutes=Math.round(details?.minutes??arg*90);
+   const minutes=details?.minutes??arg*90;
    if(k==='start'&&details?.started)return finish(true,'In de basis gestart');
-   if(k==='recover')return finish(minutes<=45,minutes+' minuten gespeeld');
+   if(k==='recover')return finish(minutes<=45,minuteText21(minutes,45)+' minuten gespeeld');
    // A forced medical departure cannot consume a promised opportunity.
    if(details?.injured){a.interrupted14=true;return}
    a.left--;
    if(k==='start'){if(!a.left)return finish(false,'Geen basisplaats in de beschikbare duels');return}
-   a.total+=k==='guide'?Number(!!p.rel21?.mentor&&p.rel21.absent!==stamp(w)):minutes;
+   a.total=addMinutes21(a.total,k==='guide'?Number(!!p.rel21?.mentor&&p.rel21.absent!==stamp(w)):minutes);
    if(!a.left){
     if(k==='guide'){if(w.training?.id===p.id&&w.training?.club===t.id||t.course12?.id===p.id){a.left=1;return}return finish(a.total>=2,a.total+' duels met begeleiding')}
-    return finish(a.total>=a.goal,a.total+' van '+a.goal+' min');
+    return finish(a.total>=a.goal,minuteText21(a.total,a.goal)+' van '+a.goal+' min');
    }
   }
   if(ev==='review'){
@@ -3117,14 +3126,18 @@ function track17(w,t,p,fraction,minutes,started=false,injuredInMatch=false){
  if(p.rel21&&t.id===w.club)p.rel21.before14=relations21.satisfaction(t,p);
  m.chances14=(m.chances14||0)+1;m.starts14=(m.starts14||0)+Number(started);
 
- m.minutes+=Math.round(fraction*minutes);m.eligible++;
- m.recent.push(Math.round(1000*fraction)/1000);
+ const played=addMinutes21(0,fraction*minutes);
+ m.minutes=addMinutes21(m.minutes,played);m.eligible++;
+ m.recent.push(fraction);
  if(m.recent.length>10)m.recent.shift();
- if(w.globe20)relations21.update(w,t,p,fraction,{minutes:minutes*fraction,started,injured:injuredInMatch});
+ if(w.globe20)relations21.update(w,t,p,fraction,{minutes:played,started,injured:injuredInMatch});
  const prev=m.state,rate=rate17(p),target=target17[m.role];
  const u=persona20(p),deficit=target-rate,patience=bound20(u.patience*.6+u.resilience*.25+staff20(t).social*.002-u.minutes*.08);
  if((!m.promise20||m.promise20.kind)&&m.recent.length<(m.role===0?8:4))return;
- const thin=deficit>.055+.07*patience&&rate<target*.84&&(m.role!==0||rate===0);
+ // A youth role's entire expected share is only .055. After the longer
+ // observation window, compare missed game equivalents with patience.
+ const thin=m.role===0?rate===0&&deficit*m.recent.length>patience:
+  deficit>.055+.07*patience&&rate<target*.84;
  if(m.promise20&&!m.promise20.kind){
   const a=m.promise20;a.left--;a.total+=fraction;
   if(!a.left){

@@ -34,6 +34,8 @@ function describe23(m,f){
 }
 function context23(m){
  const fields=[fixtures23.get(m),m.occasion];
+ if(m.goldenGoal)fields.push('Golden Goal');
+ else if(m.ko&&!m.leg&&!m.directSeries&&!fields.some(Boolean))fields.push('Knock-out');
  if(m.leg)fields.push('Totaal '+m.score.map((n,s)=>n+m.agg[s]).join('–'));
  if(m.phase==='done'){
   if(m.resolution==='Verlenging')fields.push('Na verlenging');

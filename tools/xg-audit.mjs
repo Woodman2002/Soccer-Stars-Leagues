@@ -1,0 +1,190 @@
+// Test only. Run after building. Outputs JSONL, one line per completed game.
+// --reference compares the chance models on exactly the same pre-shot positions.
+// --probes adds hypothetical inputs to frozen positions. They never enter the match.
+import {readFileSync} from 'node:fs';
+import {parseArgs} from 'node:util';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {deserialize} from 'node:v8';
+
+const {values:arg} = parseArgs({options:{
+  seed:{type:'string', default:'538931'}, games:{type:'string', default:'15'},
+  site:{type:'string',default:'dist/site'}, reference:{type:'string'},
+  timing:{type:'boolean'}, study:{type:'boolean'}, boundary:{type:'boolean'}, standard:{type:'boolean'},
+  probes:{type:'boolean'}, paired:{type:'boolean'}, validate:{type:'boolean'}, world:{type:'string'}
+}});
+const seed=Number(arg.seed), games=Number(arg.games);
+assert(Number.isSafeInteger(seed) && Number.isSafeInteger(games) && games>0);
+const target='world/game-worker.js';
+const map=JSON.parse(readFileSync('src/bundles.json'))[target];
+const hash=data=>createHash('sha256').update(data).digest('hex');
+globalThis.self={};
+async function load(path) {
+  const code=readFileSync(path+'/'+target, 'utf8');
+  const modules=map.map((name,i)=>JSON.stringify(name)+':module'+i);
+  const source=code+'\nexport default {'+modules.join(',')+'};';
+  const imported=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+  return {...imported.default, hash:hash(code)};
+}
+const worker=await load(arg.site);
+const ref=arg.reference ? await load(arg.reference) : worker;
+const {'world/career.js':career,'core/match.js':M,'core/ai.js':AI,
+       'core/chance.js':chance,'core/physics.js':P,'core/players.js':players,
+       'core/match-stats.js':stats,'core/random.js':random}=worker;
+// Explore narrower legal powers on disagreements or at the power limit.
+// No result or RNG state is touched by these diagnostic trials.
+function study(board,s,a,p,result){
+  const boundary=arg.boundary && a.power>.985 && result.test23[4]>0 &&
+    (result.test23[13]===0||result.test23[13]===2);
+  if(!boundary&&(!arg.study||result.test23[13]!==1))return {};
+  const pair=gap=>[-1,1].map(dir=>{
+    const limit=a.power>.985?-1:a.power<.036?1:0;
+    const power=a.power*(1+gap*(limit?limit*(dir===1?.5:1):dir));
+    assert(power!==a.power&&power>=.035&&power<=1);
+    const copy=P.cloneBoard(board);
+    P.launch(copy,{slot:a.slot,angle:players.releaseAngle(p,a.angle),power},players.powerLimit(p));
+    return +(P.settle(copy).goal===s);
+  });
+  if(boundary)return {edge:pair(.005),outer:result.test23[13]};
+  const direction=pair(.015),inner=pair(.005);
+  return {direction,inner};
+}
+const reference=ref['core/chance.js'].estimate10;
+const current=chance.estimate10;
+// In validation mode compare physical velocities, including launch rounding.
+// Check the selected shot on a copy, without advancing it to its outcome.
+function validate(board,s,a,p){
+  const launch=P.launch,copy=P.cloneBoard(board),speed=players.powerLimit(p);
+  const key=b=>[b[a.slot].vx,b[a.slot].vy].join(',');
+  launch(copy,{...a,angle:players.releaseAngle(p,a.angle)},speed);
+  const seen=new Set([key(copy)]);
+  P.launch=(b,sample,limit)=>{
+    assert.notEqual(b,board);
+    assert.equal(sample.slot,a.slot);
+    assert.equal(limit,speed);
+    assert(sample.power>=.035&&sample.power<=1);
+    launch(b,sample,limit);
+    assert(!seen.has(key(b)));
+    seen.add(key(b));
+  };
+  try{
+    const result=current(board,s,a,p);
+    assert.equal(seen.size-1,12+2*(result.test23.length-13));
+    return result;
+  }finally{P.launch=launch}
+}
+assert(!arg.validate||!arg.timing,'Measure timing and validate in separate runs');
+const estimate=arg.validate ? validate : current;
+// Main-thread CPU time in microseconds. Alternate measurement order by game.
+const cpu=()=>{const {user,system}=process.threadCpuUsage();return user+system};
+function timed(fn,board,s,a,p){
+  const before=cpu(),result=fn(board,s,a,p);
+  return [result,cpu()-before];
+}
+const log=r=>console.log(JSON.stringify(r));
+
+function analyse(report,expected) {
+  const total=[0,0], rows=[];
+  for(const [j,a] of report.actions.entries()){
+    const data=report.extra23[j],s=a[1],x=a[7];
+    total[s]+=x;
+    if(data[4]&256){assert.equal(x,0);continue}
+    const [same,one,two,wide,close,near,refined]=data[8];
+    rows.push({s,x,y:+(a[9]===s),own:+!!(a[8]&256),bank:+!!(a[8]&4),contact:data[5].length/3,
+      pow:data[2],dist:Math.abs((s?0:P.W)-a[5]),angle:Math.abs(a[6]-P.H/2),cover:a[10],
+      open:data[10],same,one,two,wide,close,near,refined});
+  }
+  for(const s of [0,1]){
+    assert.equal(total[s],expected[s][1]);
+    assert.equal(report.rows.reduce((n,r)=>n+(r.s===s&&r.v.xg21||0),0),total[s]);
+    assert.equal(rows.reduce((n,r)=>n+(r.s!==s?r.x:0),0),expected[1-s][1]);
+  }
+  return rows;
+}
+if(arg.world){
+  // Use only trusted, local V8 checkpoints. Accept both a world and simulate.mjs format.
+  const snapshot=deserialize(readFileSync(arg.world)),w=snapshot.w||snapshot;
+  log({year:w.year,day:w.day,seed:w.seed,hash:snapshot.build,reader:worker.hash});
+  for(const f of w.fixtures.filter(f=>f.sc)){
+    if(!f.analysis21&&!f.packed23){log({id:f.id,missing:true});continue}
+    const report=f.analysis21||stats.unpackReport23(f.packed23);
+    log({id:f.id,score:f.sc,rows:analyse(report,f.expected)});
+  }
+  process.exitCode=0;
+}else{
+  log({seed,games,timing:!!arg.timing,standard:!!arg.standard,boundary:!!arg.boundary,worker:worker.hash,reference:ref.hash,paired:!!arg.paired,study:!!arg.study,synthetic:!!arg.probes,validate:!!arg.validate});
+  const teams=Object.values(career.createWorld('c0', seed).teams);
+  const next=random.random(seed);
+  for(let i=0;i<games;i++){
+    const home=Math.floor(next()*teams.length);
+    const away=(home+1+Math.floor(next()*(teams.length-1)))%teams.length;
+    const perHalf=arg.standard?20:[6,10,16,20,25][i%5],level=arg.standard?null:[40,65,92,null][i%4];
+    const game=()=>{
+      const m=M.createMatch(teams[home],teams[away],{seed:random.hash(seed+'/'+i),perHalf,ko:!arg.standard&&i%7===0});
+      m.recordReplays=!!arg.paired||!arg.boundary;
+      return m;
+    };
+    const m=game(),original=arg.paired ? game() : null;
+    const input=[],probes=[],noise=random.random(random.hash(seed+'/probes/'+i));
+    chance.estimate10=(board,s,a,p)=>{
+      let result,old,timing;
+      if(arg.timing){
+        const first=i%2 ? reference : estimate,second=i%2 ? estimate : reference;
+        const left=timed(first,board,s,a,p),right=timed(second,board,s,a,p);
+        const [current,previous]=i%2 ? [right,left] : [left,right];
+        result=current[0];old=previous[0].xg;
+        timing={newUs:current[1],oldUs:previous[1]};
+      }else{
+        result=estimate(board,s,a,p);
+        old=reference===estimate ? result.xg : reference(board,s,a,p).xg;
+      }
+      const [, , , , , , ,range,fit,precision,power,mass,speed]=result.test23;
+      input.push({...study(board,s,a,p,result),...timing,old,kind:a.type,range,fit,precision,power,mass,speed});
+      if(arg.probes){
+        const alternatives=AI.candidates(m,board,s,level??m.teams[s].manager);
+        // Legal geometric aims, without ranking them on any simulated result.
+        for(const kind of ['doel','bal via band','combinatie','dubbele band','afwijking']){
+          const action=kind==='afwijking' ? {...a,power:Math.max(.035,Math.min(1,a.power*(.91+.18*noise()))),
+            angle:a.angle+(noise()<.5?-1:1)*players.angleIncrement(p)} : alternatives.find(v=>v.type===kind);
+          if(!action)continue;
+          const actor=M.active(m,action.slot),variant=estimate(board,s,action,actor),x=variant.xg;
+          const old=reference===estimate ? x : reference(board,s,action,actor).xg;
+          const copy=P.cloneBoard(board);
+          P.launch(copy,{...action,angle:players.releaseAngle(actor,action.angle)},players.powerLimit(actor));
+          probes.push({...study(board,s,action,actor,variant),kind,x,old,y:+(P.settle(copy).goal===s)});
+        }
+      }
+      return result;
+    };
+    const levels=level ? [level,level] : null;
+    AI.simulate(m,levels);
+    assert.equal(m.phase,'done');
+    const report=stats.report21(m);
+    const rows=analyse(report,m.expected);
+    assert.equal(rows.length,input.length);
+    rows.forEach((v,j)=>Object.assign(v,input[j]));
+    const outcomes=({winner,score,seed,on,subs,stats,clock,series,goals,injuries21,shots20,board,teams})=>
+      ({winner,score,seed,on,subs,stats,clock,series,goals,injuries21,board,teams,
+        replays:(shots20||[]).map(({xg21,...shot})=>shot)});
+    const digest=hash(JSON.stringify(outcomes(m)));
+    let grades;
+    if(arg.paired){
+      // Intervention on xG only. All other code, decisions and inputs are identical.
+      chance.estimate10=arg.reference ? reference : (...args)=>({...estimate(...args),xg:0});
+      AI.simulate(original,levels);
+      assert.deepEqual(outcomes(m),outcomes(original));
+      if(!arg.reference)assert(original.expected.every(row=>row[1]===0));
+      const prev=stats.report21(original);
+      const old=analyse(prev,original.expected);
+      if(arg.reference)assert.deepEqual(old.map(a=>a.x),rows.map(a=>a.old));
+      const changed=report.rows.map(r=>{
+        const before=prev.rows.find(other=>other.s===r.s&&other.i===r.i);
+        return (r.grade??0)-(before.grade??0);
+      });
+      grades={players:changed.length,deltas:changed.filter(Boolean),
+        star:report.rows.find(r=>r.motm)?.id!==prev.rows.find(r=>r.motm)?.id};
+    }
+    chance.estimate10=estimate;
+    log({id:i,perHalf,level,score:m.score,home,away,digest,grades,rows,probes});
+  }
+}

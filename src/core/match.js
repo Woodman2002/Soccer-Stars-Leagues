@@ -16,6 +16,7 @@ function createMatch(home,away,options={}){
  const m={teams:[structuredClone(home),structuredClone(away)],seed,first,turn:first,count:0,half:1,
   perHalf:options.perHalf||20,score:[0,0],ko:!!options.ko,leg:!!options.leg,stakes:options.stakes??null,agg:options.agg||[0,0],phase:'aim',kick:true,
   subs:[0,0],used:[[],[]],on:[[],[]],winner:null,log:[],near:[Infinity,Infinity],decider:false};
+ if(m.ko&&options.goldenGoal===true)m.goldenGoal=true;
  for(const t of m.teams){
   t.staff20=modCoreStrategy.staff20(t);
   for(const p of t.roster){
@@ -143,6 +144,7 @@ function finishTurn(m,goal){
   m.turn=(m.count-m.precisionStart)%2===0?m.first:1-m.first;precisionBoard(m);return;
  }
  for(let side=0;side<2;side++)if(m.on[side].every(i=>m.teams[side].roster[i].out21)){m.resolution='Geen inzetbare spelers';endMatch(m,1-side);return}
+ if(valid&&m.goldenGoal&&m.ko&&m.half>=3){finishPeriod(m);return}
  if(m.clock.elapsed>=boundary(m)){finishPeriod(m);return}
  if(valid){
   // Both managers assess the new score before either shape becomes visible.
@@ -173,6 +175,9 @@ function finishPeriod(m){
  m.clock.aim=0;m.clock.added=0;
  if(m.half===1){m.phase='break';rest12(m);return}
  if(m.half===2&&(!m.ko||aggregate(m)!==0)){endMatch(m);return}
+ if(m.goldenGoal&&m.ko&&m.half>=3&&aggregate(m)!==0){
+  m.resolution='Golden Goal';endMatch(m);return;
+ }
  if(m.half===4){
   if(aggregate(m)!==0){m.resolution='Verlenging';endMatch(m);return}
   rest12(m);beginSeries(m);log(m,'Strafschoppen');return;

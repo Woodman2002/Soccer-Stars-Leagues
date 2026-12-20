@@ -131,7 +131,7 @@ function squadTable(w,t,sort='rating',dir='down'){
   const route=t.id===w.club?'player:'+a.index:'bid:'+t.id+':'+p.id;
   const status=w.nationalCamp?.members?.[p.id]?'Interland':p.injuredUntil>w.day?'Geblesseerd':p.loan?'Huur':a.index<5?'Basis':'Bank';
   const display={rating:modUiTransferTerms.grade20(w,p,'rating'),potential:modUiTransferTerms.grade20(w,p,'potential'),worth:cash(a.worth),salary:cash(a.salary),contract:a.contract+' jr',fit:a.fit+'%',games:a.games??'–',goals:a.goals??'–'};
-  return btn(route,'<span class="grade14">'+display.rating+'</span><span><b>'+esc(p.name)+'</b><small>'+status+' · '+p.age+' jr'+(a.fit!=null?' · '+a.fit+'% fit':'')+'</small></span><strong>'+(display[sort]??a[sort])+'</strong><span class="facts14">'+cash(a.worth)+' · '+a.contract+' jr contract · '+(a.games??'–')+' duels · '+(a.goals??'–')+' goals</span>','player14');
+  return btn(route,'<span class="grade14">'+display.rating+'</span><span><b>'+esc(p.name)+'</b><small>'+status+' · '+p.age+' jr'+(a.fit!=null?' · '+a.fit+'% fit':'')+'</small></span><strong>'+(display[sort]??a[sort])+'</strong><span class="facts14">'+cash(a.worth)+' · '+a.contract+' jr contract · '+modUiShared.quantity((a.games??'–'),'duel')+' · '+modUiShared.quantity((a.goals??'–'),'goal')+'</span>','player14');
  }).join('');
  return '<div class="tabs sort14">'+head+'</div><small>'+columns[sort]+' · '+(dir==='up'?'oplopend':'aflopend')+'</small>'+rows+'<p class="muted">Officiële clubduels dit seizoen. Ook compact opgeslagen wedstrijden tellen mee. Een streepje betekent dat de meting ontbreekt.</p>';
 }

@@ -9,6 +9,7 @@ const nationalSpec=n=>({id:'n'+n.c,nat:n.c,name:n.n,country:n.n,division:0,logo:
 // windows and seasons. A camp stores ids, never an extra writable roster.
 function depth21(w){
  const g=w.globe20;if(!g)return;
+ const register=modWorldBirthdays.playerRegistry(w);
  for(const n of nations){
   const id='n'+n.c,spec=nationalSpec(n),seed=hash([w.seed,n.c,w.year].join('/'));
   const state=g.nations[id]??={games:0,wins:0,goals:0};
@@ -19,6 +20,7 @@ function depth21(w){
   const opening=!state.depth21;
   if(opening){
    state.depth21=teamFrom(spec,seed).roster;
+   for(const p of state.depth21)register(p,null);
    state.depth21.forEach((p,i)=>{for(const a of ['power','aim','mass','stamina'])p[a]=Math.max(24,p[a]-5-i);p.potential=modCorePlayers.estimate12(p,null)});
   }
   // The initial foreign pool includes a junior class. Later cohorts
@@ -37,6 +39,7 @@ function depth21(w){
    const u=Math.max(1e-10,Math.min(1-1e-10,r()));
    const strength=spec.rating-13+Math.round(opening?(u+r()+r()-1.5)*11:3.25*Math.log(u/(1-u))+6*(r()+r()-1));
    const p=modCorePlayers.player(spec,hash([seed,'talent',i].join('/')),strength,Math.floor(r()*5),true);
+   register(p,null);
    p.age+=Math.floor(4*r());p.potential=modCorePlayers.estimate12(p,null);state.depth21.push(p);
   }
   for(const p of state.depth21)p.birth??=modWorldBirthdays.birthday(w,p);

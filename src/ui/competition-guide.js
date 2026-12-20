@@ -30,7 +30,7 @@ function waitingRoom(w,country){
   const rows=modWorldCompetitions.table(ids,w.fixtures.filter(f=>f.type==='wait'&&f.code===country),w.teams);
   return '<p>Iedereen speelt uit en thuis. De eerste promoveert. De tweede speelt een play-off. De overige clubs blijven in de wachtkamer.</p>'+ids.map((id,i)=>{
    const a=rows.find(x=>x.id===id);
-   return '<div class="row">'+(i+1)+crest(w.teams[id])+'<b class="grow">'+esc(w.teams[id].name)+'<small>'+a.gp+' duels · '+a.gf+'–'+a.ga+'</small></b><strong>'+a.pts+' pt</strong>'+btn('clubview:'+id,'Club')+'</div>';
+   return '<div class="row">'+(i+1)+crest(w.teams[id])+'<b class="grow">'+esc(w.teams[id].name)+'<small>'+modUiShared.quantity(a.gp,'duel')+' · '+a.gf+'–'+a.ga+'</small></b><strong>'+a.pts+' pt</strong>'+btn('clubview:'+id,'Club')+'</div>';
   }).join('')
  }
 
@@ -40,9 +40,9 @@ function coefficients(w){
  const rows=ranking(w),lastYear=w.year-1,played=Math.min(5,Math.max(0,lastYear-1));
  const live=europeContribution(w);
  const projected=live?ranking({co:[...w.co.slice(-4),live]}):null;
- const preview=live?'<details><summary>Lopend seizoen · voorlopige ticketverdeling</summary><p>Inclusief deelnamepunten en gespeelde Europese duels. De plaatsen die clubs dit seizoen kunnen verdienen liggen al vast.</p><table><thead><tr><th>Land</th><th>Bijdrage</th><th>Voorlopige rang</th><th>CL / EL / CO</th></tr></thead><tbody>'+projected.map((r,i)=>'<tr><td>'+flag(LEAGUE[r.country])+' '+esc(r.country)+'</td><td>'+live[r.country].toFixed(2)+'</td><td>'+(i+1)+'</td><td>'+slots[i].join(' / ')+'</td></tr>').join('')+'</tbody></table></details>':'';
- return '<table class="coef-table"><thead><tr><th>#</th><th>Land</th><th>Punten</th><th>CL / EL / CO</th></tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+flag(LEAGUE[r.country])+' '+esc(r.country)+'</td><td>'+r.points.toFixed(2)+'</td><td>'+slots[i].join(' / ')+'</td></tr>').join('')+'</tbody></table>'+
- preview+'<details class="qualification"><summary>Opbouw per land en seizoen</summary><p>De eerste reeks gebruikt de startcoëfficiënten. Elk afgerond Europees seizoen vervangt de oudste bijdrage.</p><div class="overflow"><table><thead><tr><th>Land</th>'+w.co.map((_,i)=>'<th>'+(i<w.co.length-played?'Start':'S'+(lastYear-w.co.length+1+i))+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr><td>'+flag(LEAGUE[r.country])+' '+esc(r.country)+'</td>'+w.co.map(y=>'<td>'+Number(y[r.country]||0).toFixed(2)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>';
+ const preview=live?'<details><summary>Lopend seizoen · voorlopige ticketverdeling</summary><p>Inclusief deelnamepunten en gespeelde Europese duels. De plaatsen die clubs dit seizoen kunnen verdienen liggen al vast.</p><table><thead><tr><th>Land</th><th>Bijdrage</th><th>Voorlopige rang</th><th>CL / EL / CO</th></tr></thead><tbody>'+projected.map((r,i)=>'<tr><td>'+flag(LEAGUE[r.country])+' '+esc(r.country)+'</td><td>'+live[r.country].toFixed(2).replace('.',',')+'</td><td>'+(i+1)+'</td><td>'+slots[i].join(' / ')+'</td></tr>').join('')+'</tbody></table></details>':'';
+ return '<table class="coef-table"><thead><tr><th>#</th><th>Land</th><th>Punten</th><th>CL / EL / CO</th></tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+flag(LEAGUE[r.country])+' '+esc(r.country)+'</td><td>'+r.points.toFixed(2).replace('.',',')+'</td><td>'+slots[i].join(' / ')+'</td></tr>').join('')+'</tbody></table>'+
+ preview+'<details class="qualification"><summary>Opbouw per land en seizoen</summary><p>De eerste reeks gebruikt de startcoëfficiënten. Elk afgerond Europees seizoen vervangt de oudste bijdrage.</p><div class="overflow"><table><thead><tr><th>Land</th>'+w.co.map((_,i)=>'<th>'+(i<w.co.length-played?'Start':'S'+(lastYear-w.co.length+1+i))+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr><td>'+flag(LEAGUE[r.country])+' '+esc(r.country)+'</td>'+w.co.map(y=>'<td>'+Number(y[r.country]||0).toFixed(2).replace('.',',')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></details>';
 }
 
 return {coefficients,europeanPlaces,waitingRoom,zone};

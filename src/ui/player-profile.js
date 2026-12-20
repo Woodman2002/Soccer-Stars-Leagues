@@ -1,6 +1,7 @@
 // ui/player-profile.js
 const modUiPlayerProfile=(()=>{
 const {birthLabel}=modWorldBirthdays;
+const {minuteText21}=modCoreMatchStats;
 const {freeRange,W}=modCorePhysics;
 const {insight,attributes,overall,powerLimit,angleIncrement,bodyMass,value,wage,effective12}=modCorePlayers;
 const {cash}=modWorldMarket;
@@ -23,7 +24,7 @@ const ring=n=>'<span class="ring12" style="--pct:'+Math.max(0,Math.min(100,n))+'
 const meter=(v,base=v)=>'<span class="rail12" aria-hidden="true"><i style="width:'+Math.min(base,100)+'%"></i><i style="width:'+Math.min(v,100)+'%"></i></span>';
 const clubMinutes=(w,p)=>{
  const logged=(p.life20?.years||[]).filter(row=>row[0]===w.year).reduce((sum,row)=>sum+(row[4]||0),0);
- return Math.round(Math.max(logged,p.seasonStats?.year===w.year?p.seasonStats.minutes||0:0));
+ return p.seasonStats?.year===w.year?p.seasonStats.minutes??logged:logged;
 };
 const current=(w,p)=>p.growth12?.year===w.year?p.growth12:{};
 function baseline(w,p){
@@ -90,7 +91,7 @@ function fitness(w,t,p,a){
  const h=p.med12||{},work=h.recent||[],entries=h.injuries||[];
  const stamp=x=>x.year===w.year?modWorldCareer.dateLabel(w,x.day):'S'+x.year+' · '+modWorldCareer.dateLabel({...w,year:x.year},x.day);
  const peak=Math.max(1,...work.map(x=>x.effort));
- const log=work.map(x=>'<div class="work12"><small>'+esc(stamp(x))+'</small><span>'+esc(x.type)+(x.minutes?' · '+fmt(x.minutes)+'′':'')+'</span><b>−'+fmt(x.effort,1)+'</b>'+meter(x.effort/peak*100)+'</div>').join('');
+ const log=work.map(x=>'<div class="work12"><small>'+esc(stamp(x))+'</small><span>'+esc(x.type)+(x.minutes?' · '+minuteText21(x.minutes)+'′':'')+'</span><b>−'+fmt(x.effort,1)+'</b>'+meter(x.effort/peak*100)+'</div>').join('');
  const injuries=entries.map((x,i)=>'<div class="injury12">'+line(esc(x.kind),i===0&&!a.cleared?'Lopend':x.days+(x.days===1?' dag':' dagen'))+'<small>'+[stamp(x),w.teams[x.club]?.name,x.context,x.recurrence?'Terugkerende klacht':''].filter(Boolean).map(esc).join(' · ')+'</small></div>').join('');
  return '<div class="care12'+(!a.cleared||a.warning?' watch12':'')+'">'+line('Medische staf',a.cleared?'Vrijgegeven':a.phrase)+
  (a.warning?'<strong>'+esc(a.warning)+'</strong>':'')+note(a.text)+
@@ -125,7 +126,7 @@ function season12(w,p){
  const past=rows.slice().reverse().map(v=>{
   const team=w.teams[v.loan||v.club];
   return '<div class="year12">'+line('Seizoen '+v.year,v.before+' → '+v.after)+
-  '<small>'+[v.loan?'Huur'+(v.loanMinutes!=null?' · '+fmt(v.loanMinutes)+'′ bij':''):'',team?.name,v.minutes!=null?fmt(v.minutes)+'′ club':(v.starts||0)+' deelnames',v.intl?fmt(v.intl)+'′ interland':''].filter(Boolean).map(esc).join(' · ')+'</small>'+
+  '<small>'+[v.loan?'Huur'+(v.loanMinutes!=null?' · '+minuteText21(v.loanMinutes)+'′ bij':''):'',team?.name,v.minutes!=null?minuteText21(v.minutes)+'′ club':(v.starts||0)+' deelnames',v.intl?minuteText21(v.intl)+'′ interland':''].filter(Boolean).map(esc).join(' · ')+'</small>'+
   (v.delta?'<div class="dif12">'+fields.map(([,label],i)=>'<span>'+label+' '+delta(v.delta[i])+'</span>').join('')+'</div>':'')+
   (v.reasons?.length?note(v.reasons.join(' · ')):'')+'</div>'
  }).join('');
@@ -133,8 +134,8 @@ function season12(w,p){
  fields.map(([key,label],i)=>'<span>'+label+'</span>'+meter(p[key],start?.[i])+'<span>'+p[key]+'</span>'+delta(start?p[key]-start[i]:null)).join('')+'</div>';
  return '<div class="growth12">'+line('Rating dit seizoen',overall(p)+(d==null?'':' ('+change(d)+')'))+track+
  (start?'':note('Nog geen beginmeting voor dit seizoen.'))+
- cells([['Club',fmt(clubMinutes(w,p))+'′'],['Interlands',s.intl!=null?fmt(s.intl)+'′':!w.day?'0′':'–'],['Clubduels',p.seasonStats?.year===w.year?p.seasonStats.games||0:0]])+
- (loan?note('Bij '+loan.name+' · '+fmt(s.loanMinutes||0)+' minuten op huurbasis. De totalen hierboven omvatten het hele seizoen.'):'')+
+ cells([['Club',minuteText21(clubMinutes(w,p))+'′'],['Interlands',s.intl!=null?minuteText21(s.intl)+'′':!w.day?'0′':'–'],['Clubduels',p.seasonStats?.year===w.year?p.seasonStats.games||0:0]])+
+ (loan?note('Bij '+loan.name+' · '+minuteText21(s.loanMinutes||0)+' minuten op huurbasis. De totalen hierboven omvatten het hele seizoen.'):'')+
  (mentor?line('Mentor',mentor.name):'')+
  (s.extra?.some(Boolean)?note((p.school29?'Extra training in sessies · ':'Extra sessies · ')+fields.map(([,label],i)=>s.extra[i]?label.toLowerCase()+' '+s.extra[i].toLocaleString('nl-NL',{maximumFractionDigits:1}):'').filter(Boolean).join(' · ')):'')+
  '</div>'+projection(w,p)+
@@ -145,14 +146,14 @@ function archive12(w,l){
  if(!rows?.length)return '';
  return fold('Ontwikkeling per seizoen',rows.slice().reverse().map(([year,club,loan,attrs,diff,minutes,intl])=>
   '<div class="year12">'+line('Seizoen '+year,'Rating '+Math.round(attrs.reduce((a,b)=>a+b)/4))+
-  '<small>'+[loan?'Huur':'',w.teams[loan||club]?.name,fmt(minutes||0)+'′ club',intl?fmt(intl)+'′ interland':''].filter(Boolean).map(esc).join(' · ')+'</small>'+
+  '<small>'+[loan?'Huur':'',w.teams[loan||club]?.name,minuteText21(minutes||0)+'′ club',intl?minuteText21(intl)+'′ interland':''].filter(Boolean).map(esc).join(' · ')+'</small>'+
   '<div class="dif12">'+fields.map(([,label],i)=>'<span>'+label+' '+attrs[i]+' '+delta(diff?.[i])+'</span>').join('')+'</div></div>').join(''));
 }
 function rosterRow12(w,t,p,i,mode){
  const growth=mode==='Groei',a=growth?null:modWorldTraining.health21.advice(w,t,p);
  const n=Math.round(p.fit),warn=!growth&&(!a.cleared||a.warning||n<72);
  const info=growth?modWorldDeals.potential12(w,w.teams[w.club],p):null;
- const detail=growth?'Rating '+overall(p)+' · '+p.age+' jaar · '+fmt(clubMinutes(w,p))+'′ club':'Conditie '+p.stamina+' · Ritme '+Math.round(a.rhythm)+'%';
+ const detail=growth?'Rating '+overall(p)+' · '+p.age+' jaar · '+minuteText21(clubMinutes(w,p))+'′ club':'Conditie '+p.stamina+' · Ritme '+Math.round(a.rhythm)+'%';
  const text=growth?'Potentie '+info.low+'–'+info.high+' · '+info.label:context12(w,p,a);
  return btn('player:'+i,'<span class="rosterId12"><b>'+esc(p.name)+'</b><small>'+detail+'</small><strong>'+esc(text)+'</strong></span>'+
  (growth?'<span class="gain12">'+delta(gain12(w,p))+'<small>Groei</small></span>':ring(n))+
@@ -188,10 +189,10 @@ function playerDetails(p,w,focus,manage={}){
   ...(squad?{Speeltijd:squad14.participation(w,team,p),Groep:squad14.social(w,team,p)}:{}),Beheer:contract,...(character31?{Karakter:character31}:{}),Historie:record31};
  const page={Contracten:'Beheer',Waarde:'Beheer',Prestaties:'Speeltijd',Kleedkamer:'Groep',Rollen:'Groep'}[manage.page]||manage.page;
  const selected=Object.hasOwn(panels,page)?page:'Speler';
- const story=w.globe20&&p.id?modUiShared.btn('story20:'+p.id,'Loopbaan · '+(p.life20?.gp||0)+' clubduels en '+(p.life20?.goals||0)+' goals ›','a21-film'):'';
+ const story=w.globe20&&p.id?modUiShared.btn('story20:'+p.id,'Loopbaan · '+modUiShared.quantity(p.life20?.gp||0,'clubduel')+' en '+modUiShared.quantity(p.life20?.goals||0,'goal')+' ›','a21-film'):'';
  panels.Historie=story+panels.Historie;
  if(w.globe20&&p.id)panels.Prijzen=modUiShared.btn('case32:'+esc(p.id),'Prijzenkast bekijken','a21-film');
- const snap='<div class="identity31"><div>'+modUiShared.crest(team)+'<span><b>'+esc(team.name)+'</b><small>'+esc(squad?modWorldDeals.roles17[p.mood17.role]:'')+(squad?' · '+modWorldDeals.relations21.satisfaction(team,p)+'/100 tevreden':'')+'</small></span></div><div><span><b>'+cash(value(p))+'</b><small>'+(p.loan?'Huur':p.contract+' seizoenen')+'</small></span></div></div>';
+ const snap='<div class="identity31"><div>'+modUiShared.crest(team)+'<span><b>'+esc(team.name)+'</b><small>'+esc(squad?modWorldDeals.roles17[p.mood17.role]:'')+(squad?' · '+modWorldDeals.relations21.satisfaction(team,p)+'/100 tevreden':'')+'</small></span></div><div><span><b>'+cash(value(p))+'</b><small>'+(p.loan?'Huur':modUiShared.quantity(p.contract,'seizoen','seizoenen'))+'</small></span></div></div>';
  const talk=squad&&!w.unemployed20?modUiShared.btn('talk20:'+esc(p.id),p.rel21?.ask?'Reageer op gesprek':'Gesprek starten','primary talk31'):'';
  return '<div class="player12">'+head+snap+talk+move+'<div role="group" aria-label="Spelersdossier" class="tabs12'+(squad?' sqTabs':'')+'">'+Object.keys(panels).map(k=>
  '<button type="button" aria-controls="pd12-'+k+'" aria-pressed="'+(k===selected)+'" data-player12="'+k+'">'+({Speler:'Kwaliteit',Groei:'Ontwikkeling',Groep:'Groep',Beheer:'Contract',Historie:'Cijfers & carrière'}[k]||k)+'</button>').join('')+'</div>'+

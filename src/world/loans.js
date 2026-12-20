@@ -312,11 +312,19 @@ function settle27(w,parent,t,p,end){
   const mark=Math.tanh(delivery*(q.target?1.5:1)+q.share*.52+growth+reliability*(1+style.relations)-q.gap*style.now);
   (parent.loanLinks27??={})[t.id]=[w.year,+((prior.sum||0)+weight*mark).toFixed(4),+((prior.mass||0)+weight).toFixed(4),prior.n+1];
  }
- return [a.goal,Math.round(q.minutes),Math.round(q.available),q.change,end,a.pledge?.[2]||0,q.follow==null?null:Math.round(q.follow*100)];
+ return [a.goal,q.minutes,q.available,q.change,end,a.pledge?.[2]||0,q.follow==null?null:Math.round(q.follow*100)];
 }
 function refund27(w,l){
- const left=1-modWorldDeals.portion11(w,l.start);
- return left>0?Math.round(1000*l.fee*clamp27((1-modWorldDeals.portion11(w))/left))/1000:0;
+ // Each pay week spans either d or d+1 calendar days. Both divide
+ // this time scale exactly, so a half euro survives the date ratio.
+ const d=Math.floor(end16(w)/52),scale=52*d*(d+1);
+ const ticks=day=>Math.round((1-modWorldDeals.portion11(w,day))*scale);
+ const left=ticks(l.start);
+ if(!left)return 0;
+ const remaining=Math.min(left,ticks(w.day)),euros=1000*l.fee;
+ // Split before multiplying so large valid fees stay in the safe range.
+ const rest=euros%left;
+ return ((euros-rest)/left*remaining+Math.round(rest*remaining/left))/1000;
 }
 function end27(w,t,p,side=0,closing=false){
  const l=p.loan;

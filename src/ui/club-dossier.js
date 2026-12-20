@@ -22,7 +22,7 @@ function boardDecision11(w,id){
 }
 function clubDossier(w,team,tab,fixtureRow){
  const id=team.id,teamAct='clubpage:'+id+':';
- const head='<div class="club-profile">'+crest(team,'club-emblem')+'<div>'+esc(team.country)+' · '+esc(divName(team.division))+'<br>Manager '+team.manager+' · basisrating '+quality(team).toFixed(1)+'</div></div>';
+ const head='<div class="club-profile">'+crest(team,'club-emblem')+'<div>'+esc(team.country)+' · '+esc(divName(team.division))+'<br>Manager '+team.manager+' · basisrating '+quality(team).toFixed(1).replace('.',',')+'</div></div>';
  const names={squad:'Selectie',schedule:'Wedstrijden',staff:'Trainer',money:'Financiën',history:'Clubarchief',directie:'Bestuur'};
  const nav='<div class="pills">'+Object.entries(names).map(([k,label])=>btn(teamAct+k,label,k===tab?'sel':'')).join('')+'</div>';
  let html='';

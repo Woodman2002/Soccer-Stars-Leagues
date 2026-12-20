@@ -50,6 +50,26 @@ function fitArena22(arena,canvas) {
  Object.assign(box.style,{width:bw+'px',height:bh+'px',left:(w-bw-rail)/2+'px',top:(h-bh+(side?0:header))/2+'px'});
  return portrait;
 }
+// Keep space for the possession dot, even when the other team has the ball.
+// Measure only when layout changes. The pause screen always shows both full names.
+function fitTeamNames22(arena,teams){
+ arena.querySelectorAll('.team22').forEach((badge,side)=>{
+  const label=badge.querySelector('b'),name=teams[side].name;
+  const words=name.trim().split(/[\s-]+/);
+  const initials=words.map(word=>word[0]).join('').toUpperCase();
+  const variants=[name];
+  if(words.length===2)variants.push(words[0][0]+'. '+words[1]);
+  variants.push(words.length===1?name.slice(0,3).toUpperCase():initials.slice(0,5));
+  label.title=name;
+  label.setAttribute('aria-label',name);
+  badge.classList.add('measure22');
+  for(const text of variants){
+   label.textContent=text;
+   if(label.scrollWidth<=label.clientWidth)break;
+  }
+  badge.classList.remove('measure22');
+ });
+}
 const swapIcon22='<svg aria-label="Wissels" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h17m-5-5 5 5-5 5M21 17H4l5 5m-5-5 5-5"/></svg>';
 function playerSheet22(m){
  if(selected<0||m.series)return;
@@ -77,6 +97,7 @@ function playHumanShot(a){
  if(!state||document.hidden||$('#sheet').open||$('#plan21')||celebration||!human()||state.m.phase!=='aim')return false;
  const before=state.lab?structuredClone(state.m):null;
  if(!shoot(state.m,a))return false;modUiAudio.shotSound21(state.m,a.slot);
+ modUiShotInput.pulse('shot');
  if(before)state.practiceBefore=before;
  save();return true;
 }
@@ -113,8 +134,10 @@ function startLive(s,finish,leave){
   if(!arena.isConnected)return;
   stopGesture?.cancel();project=null;
   rotate22=fitArena22(arena,board);
+  fitTeamNames22(arena,m.teams);
  });
  arenaObserver22.observe(arena);
+ document.fonts.ready.then(()=>{if(arena.isConnected)fitTeamNames22(arena,m.teams)});
  function inspect(){
   const mine=state.controls.length>0,rest=m.phase==='break',done=m.phase==='done',canMove=m.phase==='aim'&&human()&&!m.practice&&!m.decider;
   const set=(sel,html)=>{const el=$(sel);if(el.painted22===html)return;el.painted22=html;el.innerHTML=html};
@@ -122,7 +145,7 @@ function startLive(s,finish,leave){
   const review=m.lastShot&&m.phase!=='rolling'?btn('review','Herhaling'):'';
   const analysis=m.stats?btn('matchstats','Analyse'):btn('ruleslive','Bediening');
   const plan=mine&&!state.lab?btn('plan21','Tactiek'+(state.controls.some(i=>m.pending21?.[i])?' •':'')):'';
-  let tools=done?btn('finish','Uitslag','primary'):rest?btn('second',m.half===4?'2e verlenging':m.half===3?'Verlenging':'Tweede helft','primary'):state.lab?btn('labreset','Situatie'):plan+btn('lineups',swapIcon22+'<span>Wissels</span>');
+  let tools=done?btn('finish','Uitslag','primary'):rest?btn('second',m.half===4?'2e verlenging':m.half===3?(m.goldenGoal?'Golden Goal':'Verlenging'):'Tweede helft','primary'):state.lab?btn('labreset','Situatie'):plan+btn('lineups',swapIcon22+'<span>Wissels</span>');
   if(!mine&&!done&&!rest)tools='<button data-act="speed22" aria-label="Kijksnelheid wijzigen, nu '+(s.speed22||1)+' keer">'+(s.speed22||1)+'×</button>'+btn('lineups','Spelers');
   let extra=rest&&m.clubMeeting21&&state.worldId&&mine?btn('halfTalk21','Toespraak'):rest?analysis:pass||review;
   let info=rest?btn('lineups',mine?'Opstelling':'Spelers'):analysis;
@@ -326,6 +349,7 @@ function startLive(s,finish,leave){
       }else{
        if(!quietMotion())effects.contact(kind,a,b,speed);
        impactSound(kind,a,b,speed);
+       if(s.controls.length&&speed>350&&(kind==='disc'||kind==='post'))modUiShotInput.pulse('impact');
        const ballContact=kind==='disc'&&(a.side<0||b?.side<0);
        if(!m.kick&&!nearPlayed&&speed>90&&((kind==='post'&&a.side<0)||(ballContact&&(ball.x<20||ball.x>820)&&Math.abs(ball.y-240)<86))){stadium('near');nearPlayed=true}
       }
@@ -349,6 +373,7 @@ function startLive(s,finish,leave){
     if(m.score.join()!==scoreBefore){
      const side=m.score[0]>homeBefore?0:1,quiet=quietMotion();
      celebration={side,quiet,elapsed:0,duration:s.controls.length&&!s.lab&&m.kick&&m.phase==='aim'?3000:quiet?750:1550,board:playedBoard,impact:playedBoard[10].y};
+     if(s.controls.length)modUiShotInput.pulse('goal');
      if(!quiet)effects.contact('goal',playedBoard[10],null,900);
      $('#goalclubcrest').innerHTML=crest(m.teams[side]);$('#goalside').textContent=m.teams[side].name;
      $('#goalShape17').hidden=!s.controls.length||s.lab||!m.kick||m.phase!=='aim';
@@ -392,10 +417,11 @@ async function liveAction(action){
   return true;
  }
  if(key==='skipgoal'){if(celebration)endCelebration();return true}
- if(celebration&&!['pause','home','leave16','discard16','exitlive','sound','motion','terrace','ruleslive','opplive'].includes(key))return true;
+ if(celebration&&!['pause','home','leave16','discard16','exitlive','sound','sensitivity','haptics','motion','terrace','ruleslive','opplive'].includes(key))return true;
  if(['matchstats','opplive','review','lineups','team','labreset','layoutlab','ruleslive'].includes(key)){stopGesture?.();stopStadium();penView?.cancelGesture()}
  if(key==='profile22'){playerSheet22(m);return true}
  if(key==='deselect'){if(d.open)d.close();stopGesture?.();selected=-1;signature='';return true}
+ if(key==='sensitivity'||key==='haptics'){modUiShotInput.changePreference(key);return liveAction('pause')}
  if(key==='motion'){toggleMotion();return liveAction('pause')}
  if(key==='terrace'){cycleCrowd();return liveAction('pause')}
  if(key==='sound'){toggleSound();return liveAction('pause')}
@@ -410,12 +436,12 @@ async function liveAction(action){
    (selected>=0?btn('profile22','Spelerskaart'):'');
   const score=m.series?m.series.goals:m.score;
   const subtitle=m.series?'Strafschoppen'+(m.directSeries?'':' · '+m.score.join('–')+' na verlenging'):clockText(m);
-  modal('Gepauzeerd',modUiMatchEffects.context23(m)+'<div class="pauseScore21"><div>'+crest(m.teams[0])+esc(m.teams[0].name)+'</div><strong>'+score.join(' – ')+'</strong><div>'+crest(m.teams[1])+esc(m.teams[1].name)+'</div></div><p class="context23">'+esc(subtitle)+'</p><div class="pauseMenu21">'+btn('close',!state.controls.length?'Verder kijken':'Verder spelen','primary')+btn('exitlive',state.worldId?'Opslaan en naar club':state.cupSeed!=null?'Opslaan en naar toernooi':'Opslaan en naar hoofdmenu')+(!state.worldId&&state.cupSeed==null?btn('leave16','Stoppen zonder opslaan','danger'):'')+'</div>'+(more?'<h3>Wedstrijd</h3><div class="actions">'+more+'</div>':'')+'<h3>Instellingen</h3><div class="actions">'+btn('sound','Geluid '+(soundOn()?'aan':'uit'))+btn('terrace','Publiek '+crowdLabel())+btn('motion','Minder beweging '+(quietMotion()?'aan':'uit'))+btn('ruleslive','Bediening')+btn('opplive','Wedstrijdanalyse')+'</div>');return true;
+  modal('Gepauzeerd',modUiMatchEffects.context23(m)+'<div class="pauseScore21"><div>'+crest(m.teams[0])+esc(m.teams[0].name)+'</div><strong>'+score.join(' – ')+'</strong><div>'+crest(m.teams[1])+esc(m.teams[1].name)+'</div></div><p class="context23">'+esc(subtitle)+'</p><div class="pauseMenu21">'+btn('close',!state.controls.length?'Verder kijken':'Verder spelen','primary')+btn('exitlive',state.worldId?'Opslaan en naar club':state.cupSeed!=null?'Opslaan en naar toernooi':'Opslaan en naar hoofdmenu')+(!state.worldId&&state.cupSeed==null?btn('leave16','Stoppen zonder opslaan','danger'):'')+'</div>'+(more?'<h3>Wedstrijd</h3><div class="actions">'+more+'</div>':'')+'<h3>Instellingen</h3><div class="actions">'+btn('sound','Geluid '+(soundOn()?'aan':'uit'))+btn('terrace','Publiek '+crowdLabel())+btn('motion','Minder beweging '+(quietMotion()?'aan':'uit'))+(state.controls.length?modUiShotInput.preferences():'')+btn('ruleslive','Bediening')+btn('opplive','Wedstrijdanalyse')+'</div>');return true;
  }
  if(key==='matchstats'){stopGesture?.();modal('Wedstrijdcijfers',modUiMatchEffects.context23(m)+matchDetail(m,m.teams.map(t=>t.name)));modUiReview.bindFilm21(m,()=>liveAction('matchstats'));return true}
  if(key==='opplive'){opponentReport(m);return true}
  if(key==='review'){showReplay(m);return true}
- if(key==='ruleslive'){modal('Bediening','<p>Trek een eigen schijfje terug. Breng je vinger terug naar het vertrekpunt om te annuleren. Je kunt ook een schijf vasthouden en met je andere vinger elders trekken. Trek eerst de pijl tevoorschijn. Draai met je tweede vinger rond het schijfje om bij te sturen. Schuif naar buiten voor meer kracht of naar binnen voor minder. Til je tweede vinger op om met je eerste verder te richten. Laat je eerste vinger los om te schieten of schuif hem terug om te annuleren. De pijl geeft de richting en gekozen kracht aan. Tik na selectie op de spelersnaam voor alle eigenschappen. Laat los om te spelen. Bij de rand kun je eerst je schijfje aantikken en daarna elders op het veld slepen.</p><p>Je mag via je eigen doel kaatsen. Ligt het midden van de schijf na het uitrollen achter je eigen doellijn, dan komt die op een vrije plek op de eigen helft terug. Gaat de aftrap direct in een doel, dan krijgt de tegenstander een nieuwe aftrap. Na ieder schot krijgt de tegenstander een beurt. De klok loopt tijdens het richten en het bewegen van de bal op naar 45:00 en 90:00 en bij verlenging naar 105:00 en 120:00. De vijf spelers op het veld bepalen samen je bedenktijd. Als de balk leeg is, gaat de beurt over. Een al geschoten bal wordt uitgespeeld. In het pauzemenu staat de klok stil.</p>');return true}
+ if(key==='ruleslive'){modal('Bediening','<p>Trek een eigen schijfje terug. Breng je vinger terug naar het vertrekpunt om te annuleren. Je kunt ook een schijf vasthouden en met je andere vinger elders trekken. Trek eerst de pijl tevoorschijn. Draai met je tweede vinger rond het schijfje om bij te sturen. Schuif naar buiten voor meer kracht of naar binnen voor minder. Til je tweede vinger op om met je eerste verder te richten. Laat je eerste vinger los om te schieten of schuif hem terug om te annuleren. De pijl geeft de richting en gekozen kracht aan. Tik na selectie op de spelersnaam voor alle eigenschappen. Laat los om te spelen. Bij de rand kun je eerst je schijfje aantikken en daarna elders op het veld slepen.</p><p>Bij hoge gevoeligheid volstaat een kortere sleepbeweging. Een lage gevoeligheid geeft meer ruimte om de kracht te doseren. De maximale kracht blijft gelijk.</p><p>Je mag via je eigen doel kaatsen. Ligt het midden van de schijf na het uitrollen achter je eigen doellijn, dan komt die op een vrije plek op de eigen helft terug. Gaat de aftrap direct in een doel, dan krijgt de tegenstander een nieuwe aftrap. Na ieder schot krijgt de tegenstander een beurt. De klok loopt tijdens het richten en het bewegen van de bal op naar 45:00 en 90:00 en bij verlenging naar 105:00 en 120:00. De vijf spelers op het veld bepalen samen je bedenktijd. Als de balk leeg is, gaat de beurt over. Een al geschoten bal wordt uitgespeeld. In het pauzemenu staat de klok stil.</p>');return true}
  if(!state.worldId&&state.cupSeed==null&&key==='leave16'){modal('Wedstrijd beëindigen?','<p>Je kunt deze losse wedstrijd daarna niet meer hervatten.</p><div class="actions">'+btn('close','Verder spelen')+btn('discard16','Wedstrijd beëindigen','danger')+'</div>');return true}
  if(!state.worldId&&state.cupSeed==null&&key==='discard16'){const cb=startLive.leave;d.close();dispose();await modWorldStorage.remove('match/free');await cb();return true}
  if(key==='exitlive'){await put(saveKey(),state);d.close();const cb=startLive.leave;dispose();await cb();return true}

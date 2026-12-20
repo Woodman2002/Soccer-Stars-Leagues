@@ -1,6 +1,6 @@
 // ui/statistics.js
 const modUiStatistics=(()=>{
-const {validStats}=modCoreMatchStats;
+const {validStats,minutes21,minuteText21}=modCoreMatchStats;
 const {esc,crest,byId}=modUiShared;
 const {supporterColor}=modUiDiscs;
 const groups=[[2,'Doelpogingen','Aanval'],[3,'Op doel'],[4,'Buiten kader incl. paal'],[5,'Paal'],[7,'Blokkades','Verdediging'],[0,'Zetten','Samenspel'],[1,'Met balcontact'],[6,'Bal via de band'],[8,'Pogingen via de band'],[9,'Team- en balcontact'],[10,'Wissels','Selectie']];
@@ -22,21 +22,21 @@ function shootoutReport(attempts,teams){
 }
 function matchReport20(m){
  if(!m.actions20?.length||!m.playerEvents)return '';
- const rows=[],clock=m.clock;
+ const rows=[];
  const maps=m.teams.map((t,s)=>{
   const bins=m.heat20[s],max=Math.max(1,...bins);
   const a=m.actions20.filter(v=>v.s===s);
   const count=k=>a.filter(v=>v[k]).length;
   t.roster.forEach((p,i)=>{
-   const v=m.playerEvents[s][i]||{},time=(m.time17?.sum?.[s]?.[i]||0)+(m.on[s].includes(i)&&!p.out21?clock.elapsed-(m.time17?.last[s]||0):0);
+   const v=m.playerEvents[s][i]||{},time=minutes21(m,s,i);
    if(!time&&!v.turns)return;
-   const minutes=Math.round(time*90/clock.regular),score=(v.goals||0)*6+(v.blocks||0)*2+(v.direct||0)*.35+(v.fires||0)*.7-(v.ownGoals||0)*3-((v.turns||0)-(v.direct||0))*.12;
+   const minutes=minuteText21(time),score=(v.goals||0)*6+(v.blocks||0)*2+(v.direct||0)*.35+(v.fires||0)*.7-(v.ownGoals||0)*3-((v.turns||0)-(v.direct||0))*.12;
    rows.push({s,name:p.name,minutes,score,v})
   });
-  return '<div><b>'+esc(t.name)+'</b><div class="heat20" aria-label="Bal bij aanvang van de beurt">'+bins.map(v=>'<i style="--hot:'+(.035+.96*v/max)+'" title="'+v+'"></i>').join('')+'</div><p class="note20">'+(m.skips21?.[s]||0)+' keer overgeslagen<br>'+count('counter')+' counters<br>'+count('miss')+' zonder balcontact<br>'+a.filter(x=>x.attack&&x.bank).length+' bandpogingen<br>'+m.subs[s]+' / 2 wissels</p></div>'
+  return '<div><b>'+esc(t.name)+'</b><div class="heat20" aria-label="Bal bij aanvang van de beurt">'+bins.map(v=>'<i style="--hot:'+(.035+.96*v/max)+'" title="'+v+'"></i>').join('')+'</div><p class="note20">'+(m.skips21?.[s]||0)+' keer overgeslagen<br>'+modUiShared.quantity(count('counter'),'counter')+'<br>'+count('miss')+' zonder balcontact<br>'+modUiShared.quantity(a.filter(x=>x.attack&&x.bank).length,'bandpoging','bandpogingen')+'<br>'+m.subs[s]+' / 2 wissels</p></div>'
  }).join('');
  const best=rows.slice().sort((a,b)=>b.score-a.score)[0];
- const motm=best?.score>0?'<div class="hero20"><small>'+(m.phase==='done'?'Speler van de wedstrijd':'Uitblinker tot nu toe')+'</small><h3>'+esc(best.name)+'</h3>'+esc(m.teams[best.s].name)+' · '+best.minutes+' min · '+(best.v.goals||0)+' goals · '+(best.v.blocks||0)+' blokkades</div>':'';
+ const motm=best?.score>0?'<div class="hero20"><small>'+(m.phase==='done'?'Speler van de wedstrijd':'Uitblinker tot nu toe')+'</small><h3>'+esc(best.name)+'</h3>'+esc(m.teams[best.s].name)+' · '+best.minutes+' min · '+modUiShared.quantity(best.v.goals||0,'goal')+' · '+modUiShared.quantity(best.v.blocks||0,'blokkade')+'</div>':'';
  const details=m.teams.map((t,s)=>{
   const plan=modCoreStrategy.gamePlan(m,s),r=rows.filter(p=>p.s===s),against=m.actions20.filter(x=>x.s!==s&&x.on);
   return '<details><summary>'+esc(t.name)+' · analyse</summary><p>'+esc(plan.mode)+(plan.reason?' · '+esc(plan.reason):'')+'</p>'+
@@ -70,9 +70,9 @@ function careerRows21(l){
  const mark=q=>q[3]>(q[24]||0)?dec21(q[19]/(q[3]-(q[24]||0))/10,2):'–';
  const metrics=q=>'<div class="a21metrics">'+[
   ...(q[36]?[['Duels met detail',q[36]],['Eigen goals',q[25]],['Grote kansen',q[26]],['Groot gemist',q[27]],['Balcontacten',q[28]],['Paal',q[29]],['Veroverd',q[30]],['Verlies',q[31]],['Effectieve band',q[32]],['Zetten',q[33]],['Lijn geopend',q[34]],['Lijn gesloten',q[35]]]:[]),
-  ['Duels',q[3]],['Basis',q[4]],['Inval',q[3]-q[4]],['Minuten',Math.round(q[5]/10)],['Goals',q[6]],['Assists',q[7]],['xG',q[23]===q[3]?'–':value21(q[8])],['xA',q[23]===q[3]?'–':value21(q[9])],...(q[23]?[['Duels met xG',q[3]-q[23]]]:[]),['Op doel',q[11]+' / '+q[10]],['Via band',q[12]],['Blokken',q[13]],['Doelreddende blokken¹',q[14]],['Onderschept',q[15]],['Fouten',q[16]],['Geslaagd',q[17]],['Mislukt',q[18]],['Uitblinker',q[20]],['Belasting',q[21]],['Gecreëerd',q[22]],['Cijfer',mark(q)],['Goals / 90',q[5]>=900?dec21(q[6]*900/q[5]):'–']
+  ['Duels',q[3]],['Basis',q[4]],['Inval',q[3]-q[4]],['Minuten',minuteText21(q[5]/10)],['Goals',q[6]],['Assists',q[7]],['xG',q[23]===q[3]?'–':value21(q[8])],['xA',q[23]===q[3]?'–':value21(q[9])],...(q[23]?[['Duels met xG',q[3]-q[23]]]:[]),['Op doel',q[11]+' / '+q[10]],['Via band',q[12]],['Blokken',q[13]],['Doelreddende blokken¹',q[14]],['Onderschept',q[15]],['Fouten',q[16]],['Geslaagd',q[17]],['Mislukt',q[18]],['Uitblinker',q[20]],['Belasting',q[21]],['Gecreëerd',q[22]],['Cijfer',mark(q)],['Goals / 90',q[5]>=900?dec21(q[6]*900/q[5]):'–']
  ].map(([label,v])=>'<span>'+label+'<b>'+v+'</b></span>').join('')+'</div>';
- return '<details class="a21career"><summary>Fysieke duels · '+sum[3]+' · cijfer '+mark(sum)+'</summary>'+metrics(sum)+'<p class="note20">¹ Oudere duels tellen hier blokken dicht bij de lijn. De extra details en hun dekking beginnen bij testbouw 21. xG en xA gelden uitsluitend voor duels met kansanalyse. Vanaf 90 gespeelde minuten tonen we het gemiddelde aantal goals per 90 minuten.</p>'+rows.slice().reverse().map(q=>'<details><summary>S'+q[0]+' · '+esc(compName21(q[2]))+'<small>'+esc(byId[q[1]]?.name||q[1])+' · '+q[3]+' duels · '+mark(q)+'</small></summary>'+metrics(q)+'</details>').join('')+'</details>';
+ return '<details class="a21career"><summary>Fysieke duels · '+sum[3]+' · cijfer '+mark(sum)+'</summary>'+metrics(sum)+'<p class="note20">¹ Oudere duels tellen hier blokken dicht bij de lijn. De extra details en hun dekking beginnen bij testbouw 21. xG en xA gelden uitsluitend voor duels met kansanalyse. Vanaf 90 gespeelde minuten tonen we het gemiddelde aantal goals per 90 minuten.</p>'+rows.slice().reverse().map(q=>'<details><summary>S'+q[0]+' · '+esc(compName21(q[2]))+'<small>'+esc(byId[q[1]]?.name||q[1])+' · '+modUiShared.quantity(q[3],'duel')+' · '+mark(q)+'</small></summary>'+metrics(q)+'</details>').join('')+'</details>';
 }
 const panels23=new Map();
 let number23=0;
@@ -126,7 +126,7 @@ function report23(m,names,r){
  const phase=h=>['','1e helft','2e helft','1e verlenging','2e verlenging'][h];
  const fmt=n=>Math.floor(n)+':'+String(Math.round(n*10)%10*6).padStart(2,'0');
  const tapes=m.film21?modCoreReplay.load21(m):m,shots=tapes.shots20||[];
- const film={...tapes,teams:m.teams||[m.h,m.a].map((id,s)=>modUiShared.byId[id]||{id,name:names[s]})};
+ const film={...tapes,goals:m.goals,teams:m.teams||[m.h,m.a].map((id,s)=>modUiShared.byId[id]||{id,name:names[s]})};
  const replay=a=>shots.some(x=>x.number===a.n)?click23('play',a.n,'▶ Bekijk zet '+a.n,'action23'):'';
  const legend=`<div class="legend23"><b>${team(0)} →</b><b>← ${team(1)}</b></div>`;
  const detail=a=>`<small>${a.tags.join(' · ')}</small>`;
@@ -144,7 +144,7 @@ function report23(m,names,r){
  <p>Balbezit is het aandeel van alle fysieke balcontacten. Controle is het aandeel van alle beginposities waarin jouw ploeg de beste toegang tot de bal heeft. Afstand, haalbaar bereik, vrije aanloop en alternatieven tellen mee. Bij weinig verschil blijft de positie onbeslist. Terrein geeft aan hoe vaak de bal bij de start van een zet op de helft van de tegenpartij lag.</p>
  <p>Een verovering of verlies is een omslag in die toegang na een zet, buiten aftrappen en goals. Aanvallend telt een poging, geopende lijn of meer dan 12% terreinwinst met balcontact. Verdedigend telt een verovering, gesloten lijn of zo’n uitbraak vanuit het eigen derde. Bij een zet zonder balcontact moet ook de toegang gunstig zijn veranderd of gebleven.</p>
  <p>Een poging vereist een bereikbare baan richting het doelgebied in het laatste derde, paalcontact of een goal uit eigen afwerking. Op doel omvat ook geblokkeerde doelbanen. Een blok onderbreekt een centrale schotlijn. Voor een doelreddend blok moest de inkomende bal zonder verdere spelerscontacten ook echt binnenrollen. De paal blijft als contact zichtbaar bij een latere goal. Eén zet telt maximaal één poging.</p>
- <p>xG schat vóór de zet de kans op een goal voor de spelende ploeg, ook via de tegenstander. Twaalf varianten gebruiken de echte fysica. Bij dreiging volgen twee extra tests met een klein krachtverschil. De schatting combineert die uitkomsten met afstand, precisie, fitheid, massa en kracht. Getraind op AI-duels. De waarde is onzekerder bij menselijke acties en zeldzame tussenwaarden. Een grote kans begint bij 0,40. xGA is de xG van de tegenpartij. Aftrappen en series tellen niet mee.</p>
+ <p>xG schat vóór de zet de kans op een goal voor de spelende ploeg, ook via de tegenstander. Twaalf varianten gebruiken de echte fysica. Bij dreiging volgen twee extra tests met een klein krachtverschil. Vanaf Testbouw 32.2 volgen bij één treffer nog twee fijnere proeven. Bij bijna maximale kracht kan dat ook na twee missers als een variant dicht bij het doel kwam. De schatting combineert die uitkomsten met afstand, precisie, fitheid, massa en kracht. Getoetst met AI-duels en gesimuleerde invoer. De waarde is onzekerder bij menselijke acties en zeldzame tussenwaarden. Een grote kans begint bij 0,40. xGA is de xG van de tegenpartij. Aftrappen en series tellen niet mee.</p>
  <p>De starter krijgt de poging en xG. De laatste aanvallende aanraking krijgt de goal als de bal al binnen zou gaan. Een verdediger die een andere baan in eigen doel stuurt krijgt een eigen doelpunt. Een aantoonbaar geduwde verdediger krijgt daarvoor geen aftrek. Een assist vereist twee opeenvolgende verschillende ploeggenoten aan de bal in dezelfde zet, zonder eigen goal. De voorlaatste krijgt ook de kanswaarde als xA.</p>
  <p>Bandcontacten tellen fysieke balbotsingen met de boarding per zet. Effectief betekent een doelpunt, verovering of terreinwinst van meer dan 12% met controle. Een risicovolle terugspeelbal eindigt na meer dan 12% achteruitgang in het eigen derde. Alleen bij direct volgend gevaar van minstens 0,10 xG of een goal staat er een foutsignaal. Dit bewijst geen schuld.</p></details>`;
  function overview(){
@@ -154,7 +154,7 @@ function report23(m,names,r){
   const ctrl=(s,half)=>A.filter(a=>a.pre===s&&(half==null||((s?840-a.x:a.x)<420?0:1)===half&&a.x!==420)).length;
   const pairs=[['xG',s=>sum(A.filter(a=>a.s===s),'g'),value21],['xGA',s=>sum(A.filter(a=>a.s!==s),'g'),value21],['Pogingen',s=>total(s,'fires')],['Op doel',s=>total(s,'target21')],['Naast',s=>count(s,a=>a.label==='Naast')],['Paalcontact bij poging',s=>count(s,a=>a.bar&&a.shot)],['Blokken',s=>total(s,'blocks')],['Doelreddende blokken',s=>total(s,'saves21')],['Grote kansen',s=>total(s,'big21')],['Grote kansen gemist',s=>total(s,'miss23')],['Balbezit',s=>total(s,'touch23'),v=>pct(v,total(0,'touch23')+total(1,'touch23'))],['Controle',s=>ctrl(s),v=>pct(v,A.length)],['Terrein',territory,v=>pct(v,A.length)]];
   const bars=list=>list.map(([l,f,fmt])=>pair23(l,f(0),f(1),fmt)).join('');
-  return (top?`<div class="star23"><span><small>Speler van de wedstrijd</small>${name(top.s,top.i)}<small>${team(top.s)} · ${Math.round(top.minutes)} min</small></span><strong>${dec21(top.grade/10,1)}</strong></div>`:'')+bars(pairs)+`<small>Controle onbeslist bij ${A.filter(a=>a.pre<0).length} van ${A.length} zetten. De balk vergelijkt beide ploegen.</small><h4>xG door de wedstrijd</h4>`+graph()+`<h4>Grootste kansen</h4>`+(A.filter(a=>a.g).sort((a,b)=>b.g-a.g).slice(0,3).map(a=>item(a)).join('')||'<p>Geen gemeten kansen.</p>')+
+  return (top?`<div class="star23"><span><small>Speler van de wedstrijd</small>${name(top.s,top.i)}<small>${team(top.s)} · ${minuteText21(top.minutes)} min</small></span><strong>${dec21(top.grade/10,1)}</strong></div>`:'')+bars(pairs)+`<small>Controle onbeslist bij ${A.filter(a=>a.pre<0).length} van ${A.length} zetten. De balk vergelijkt beide ploegen.</small><h4>xG door de wedstrijd</h4>`+graph()+`<h4>Grootste kansen</h4>`+(A.filter(a=>a.g).sort((a,b)=>b.g-a.g).slice(0,3).map(a=>item(a)).join('')||'<p>Geen gemeten kansen.</p>')+
   `<details><summary>Meer teamcijfers</summary>${bars([['Controle eigen helft',s=>ctrl(s,0)],['Controle andere helft',s=>ctrl(s,1)],...Object.entries({touch23:'Balcontacten',turns:'Zetten',att23:'Aanvallend',def23:'Verdedigend',rails23:'Bandcontacten',board23:'Effectief via band',gain23:'Veroveringen',loss23:'Balverlies',assists21:'Assists',ownGoals:'Eigen doelpunten',pushed22:'Daarvan geduwd',created21:'Kansen gemaakt',error21:'Foutsignalen',cuts21:'Onderscheppingen',counters21:'Directe tegenpogingen',bankGoals21:'Goals via lange band'}).map(([k,l])=>[l,s=>total(s,k)]),['Wissels',s=>r.subs[s]],['Gem. fit bij zetten',s=>{const v=A.flatMap(a=>a.pack.filter(x=>Math.floor(x/1e11)===s).map(x=>x%1000));return v.length?Math.round(v.reduce((a,b)=>a+b)/v.length):0},v=>A.length?v+'%':'–']])}</details>`+foot;
  }
  function render(q){
@@ -181,7 +181,7 @@ function report23(m,names,r){
     return `<circle class="side23${Math.floor(key/100)}" cx="${x}" cy="${y}" r="27" stroke="currentColor" fill="currentColor" fill-opacity="${key===a.s*100+a.i?.5:.07}" stroke-opacity=".5" stroke-width="3"/>`
    }).join('');
    return header+pick+board23(initial+`<polyline points="${[a.x,a.y,...a.path].join(' ')}" fill="none" stroke="#fff" stroke-dasharray="11 6" stroke-width="5"/>`+list.filter(v=>v!==a).map(marker).join('')+marker(a))+
-   `<small>G goal · E eigen goal · B blok · P paal · × gemist · stip overige kans. Grootte geeft xG aan. Transparante schijven tonen de start. De stippellijn volgt de bal via de gemeten contacten.</small><div class="pick23"><strong>${single10(a.g)} xG</strong><b>${a.label} · ${esc(a.clock||a.event?.time||fmt(a.end))}</b><p>${who(a)}</p><small>Zet ${a.n} van ${name(a.s,a.i)} · ${a.pow}% kracht · bal op (${a.x}, ${a.y})</small>${detail(a)}<p>${a.probes.length?sumProbes(a)+' van '+(a.probes.length>5?14:12)+' varianten binnen · '+a.lanes+' van 5 rechte lijnen vrij bij de start.':'Geen kansmeting voor deze zet.'}</p>${a.probes.length?`<details><summary>Waarom deze xG?</summary><p>Dezelfde richting met andere kracht · ${a.probes[0]}/4 raak${a.probes.length>5?"<br>Kleine krachtfout · "+a.probes[5]+"/2 raak":""}<br>Eén richtstap ernaast · ${a.probes[1]}/6 raak<br>Twee stappen ernaast · ${a.probes[2]}/2 raak</p><p>Fit bij de zet · ${a.pack.find(z=>Math.floor(z/1e9)===100*a.s+a.i)%1000}%. De richtstap hangt af van precisie en fitheid. De varianten zijn verschillend gewogen. Ook een bijna zekere kans kan misgaan.</p></details>`:''}${replay(a)}</div><h4>${list.length} momenten · ${value21(sum(list,'g'))} xG</h4>`+list.map(v=>item(v,'pick',a===v)).join('');
+   `<small>G goal · E eigen goal · B blok · P paal · × gemist · stip overige kans. Grootte geeft xG aan. Transparante schijven tonen de start. De stippellijn volgt de bal via de gemeten contacten.</small><div class="pick23"><strong>${single10(a.g)} xG</strong><b>${a.label} · ${esc(a.clock||a.event?.time||fmt(a.end))}</b><p>${who(a)}</p><small>Zet ${a.n} van ${name(a.s,a.i)} · ${a.pow}% kracht · bal op (${a.x}, ${a.y})</small>${detail(a)}<p>${a.probes.length?sumProbes(a)+' van '+(a.probes.length>6?16:a.probes.length>5?14:12)+' varianten binnen · '+a.lanes+' van 5 rechte lijnen vrij bij de start.':'Geen kansmeting voor deze zet.'}</p>${a.probes.length?`<details><summary>Waarom deze xG?</summary><p>Dezelfde richting met andere kracht · ${a.probes[0]}/4 raak${a.probes.length>5?"<br>Kleine krachtfout · "+a.probes[5]+"/2 raak":""}${a.probes.length>6?"<br>Fijnere krachtproef · "+a.probes[6]+"/2 raak":""}<br>Eén richtstap ernaast · ${a.probes[1]}/6 raak<br>Twee stappen ernaast · ${a.probes[2]}/2 raak</p><p>Fit bij de zet · ${a.pack.find(z=>Math.floor(z/1e9)===100*a.s+a.i)%1000}%. De richtstap hangt af van precisie en fitheid. De varianten zijn verschillend gewogen. Ook een bijna zekere kans kan misgaan.</p></details>`:''}${replay(a)}</div><h4>${list.length} momenten · ${value21(sum(list,'g'))} xG</h4>`+list.map(v=>item(v,'pick',a===v)).join('');
   }
   if(tab==='Zones'){
    const points=[];
@@ -203,7 +203,7 @@ function report23(m,names,r){
   }
   if(tab==='Spelers')return header+sides.map(s=>`<h4 class="side23${s}">${team(s)}</h4>`+rows.filter(p=>p.s===s).map(p=>{
    const v=p.v,key=p.s*100+p.i,fit=A.flatMap(a=>a.pack.filter(z=>Math.floor(z/1e9)===key).map(z=>z%1000));
-   return `<details><summary><span class="mark23">${p.grade==null?'–':dec21(p.grade/10,1)}</span>${p.motm?'★ ':''}${esc(p.name)}<small>${p.start?'Basis':'Ingevallen'} · ${(p.grade==null&&p.minutes===30?'&lt;30':dec21(p.minutes,1))} min · ${v.goals||0} ${v.goals===1?'goal':'goals'} · ${v.blocks||0} ${v.blocks===1?'blok':'blokken'}${p.hurt?' · blessure':''}</small></summary>
+   return `<details><summary><span class="mark23">${p.grade==null?'–':dec21(p.grade/10,1)}</span>${p.motm?'★ ':''}${esc(p.name)}<small>${p.start?'Basis':'Ingevallen'} · ${(p.grade==null&&p.minutes===30?'&lt;30':minuteText21(p.minutes))} min · ${v.goals||0} ${v.goals===1?'goal':'goals'} · ${v.blocks||0} ${v.blocks===1?'blok':'blokken'}${p.hurt?' · blessure':''}</small></summary>
    <p>${p.grade==null?'Geen beoordeling. Voor nieuwe duels zijn 30 gespeelde minuten per speler nodig.':'Basis 6,0 · '+p.parts.map((v,i)=>['aanval','verdediging','controle en risico'][i]+' '+(v>0?'+':'')+dec21(v)).join(' · ')}</p>
    <div class="tiles23">${tile23('xG',value21(v.xg21||0))}${tile23('xA',value21(v.xa21||0))}${Object.entries({goals:'Goals',assists21:'Assists',ownGoals:'Eigen goals',pushed22:'Daarvan geduwd',turns:'Zetten',direct:'Zelf geraakt',touch23:'Balcontacten',fires:'Pogingen',target21:'Op doel',post23:'Paal',big21:'Grote kansen',miss23:'Groot gemist',created21:'Gecreëerd',gain23:'Veroveringen',loss23:'Balverlies',blocks:'Blokken',saves21:'Doelreddend',screen21:'Centrum gedekt',cuts21:'Onderschept',error21:'Foutsignalen',board23:'Band effectief',att23:'Aanvallend',def23:'Verdedigend',open23:'Ruimte geopend',close23:'Lijn gesloten',contacts12:'Botsingen',positive21:'Positief',negative21:'Negatief'}).map(([k,l])=>tile23(l,k==='contacts12'?p.contacts12:v[k]||0)).join('')}${tile23('Verbruik',dec21(p.load,1))}${tile23('Gem. kracht',v.turns?Math.round(v.power/v.turns)+'%':'–')}</div>
    <p>Fitheid · ${p.startFit12}% → ${p.fit}%</p><svg class="graph23" viewBox="0 0 300 44"><path d="M0 22H300" stroke="#698a99" stroke-dasharray="3 4"/><polyline fill="none" stroke="#76e4bf" stroke-width="2.5" points="${[p.startFit12,...fit,p.fit].map((z,j)=>j*300/(fit.length+1)+','+(42-z*.4)).join(' ')}"/></svg><small>Bij aanvang, per gespeelde zet en bij einde · schaal 0–100%</small>${click23('playerlink',key,'Bekijk posities','action23')}</details>`
@@ -237,7 +237,7 @@ function report23(m,names,r){
    return `<details><summary>${esc(a.clock||a.event?.time||fmt(a.end))} · ${who(a)}</summary>${prev.map(v=>item(v)).join('')}${item(a)}<p>${name(a.s,a.i)} startte de actie op ${a.pow}%. ${a.hits.length/3} balcontacten en ${a.rails} bandcontacten. ${a.own?'De beslissende aanraking kwam van de verdedigende ploeg.':''}</p>${replay(a)}</details>`;
   }).join('')||'<p>Geen doelpunten.</p>')+foot;
  }
- function sumProbes(a){return a.probes[0]+a.probes[1]+a.probes[2]+(a.probes[5]||0)}
+ function sumProbes(a){return a.probes[0]+a.probes[1]+a.probes[2]+(a.probes[5]||0)+(a.probes[6]||0)}
  const state={tab:'Overzicht',side:'',player:'',half:'',outcome:'',layer:'Positie',events:'Hoogtepunten'};
  state.film=n=>{
   const playlist=n===-1?shots.filter(x=>A.some(a=>a.n===x.number&&high(a))):shots;
@@ -278,7 +278,7 @@ function players23(w){
   const totals=p=>Array.from({length:37},(_,i)=>i<3?0:p.rows.reduce((s,r)=>s+(r[i]||0),0));
   const a=totals(first),b=totals(second);
   const mark=x=>x[3]>x[24]?dec21(x[19]/(x[3]-x[24])/10,2):'–';
-  const stats=[[3,'Duels'],[5,'Minuten',v=>dec21(v/10,1)],[6,'Goals'],[7,'Assists'],[10,'Pogingen'],[11,'Op doel'],[8,'xG',value21],[9,'xA',value21],[13,'Blokken'],[20,'Uitblinker']];
+  const stats=[[3,'Duels'],[5,'Minuten',v=>minuteText21(v/10)],[6,'Goals'],[7,'Assists'],[10,'Pogingen'],[11,'Op doel'],[8,'xG',value21],[9,'xA',value21],[13,'Blokken'],[20,'Uitblinker']];
   return list+`<div class="legend23"><b>${esc(first.name)} · ${mark(a)}</b><b>${esc(second.name)} · ${mark(b)}</b></div>`+stats.map(([k,label,fmt])=>pair23(label,a[k],b[k],(v,i)=>k===8||k===9?v===0&&[a,b][i][23]===[a,b][i][3]?'–':value21(v):fmt?fmt(v):v)).join('')+
    (a[5]>=900&&b[5]>=900?pair23('Goals per 90',a[6]*900/a[5],b[6]*900/b[5],dec21safe):'')+
    '<small>De cijfers naast de namen zijn gemiddelden van beoordeelde wedstrijden. Metingen volgen het spelersnummer in de database, ook na een transfer. Bij oude duels kan de xG-dekking onvolledig zijn.</small>';
@@ -316,11 +316,11 @@ function archive23(w){
   const filter=(id,label,arr,empty)=>choice23(id,empty?[['',empty],...arr]:arr,q[id],label);
   const panel=`<div class="filters23">${filter('season','Seizoen',seasons.map(n=>[n,'Seizoen '+n]),'Alle jaren')}${filter('comp','Competitie',comp,'Alle competities')}${filter('club','Ploeg',teams)}${filter('compare','Vergelijk met',teams,'Geen')}${filter('venue','Locatie',[[0,'Thuis'],[1,'Uit']],'Overal')}${filter('round','Ronde / fase',rounds.map(n=>[n,'Fase '+(Number(n)+1)]),'Alle')}</div><details><summary>Tegenstander en trainer</summary><div class="filters23">${filter('versus','Tegenstander',teams,'Iedereen')}${filter('coach','Trainer',list(coaches),'Iedereen')}${filter('style','Startvorm tegenstander',styles,'Alle vormen')}</div></details>`;
   function card(id){
-   const rows=games.filter(a=>a.id===id).sort((a,b)=>b.y-a.y||b.day-a.day),n=rows.length,title=`<h4>${esc(ids.get(id))} · ${n} duels</h4>`;
+   const rows=games.filter(a=>a.id===id).sort((a,b)=>b.y-a.y||b.day-a.day),n=rows.length,title=`<h4>${esc(ids.get(id))} · ${modUiShared.quantity(n,'duel')}</h4>`;
    if(!n)return title+'<p>Geen metingen voor deze selectie.</p>';
    const sum=k=>addUp(rows,k),best=rows.reduce((v,p)=>p.gf-p.ga>v.gf-v.ga?p:v);
    const form=rows.slice(0,5).map(a=>a.gf>a.ga?'W':a.gf<a.ga?'V':'G').join(' · ');
-   return title+`<div class="tiles23">${tile23('Goals',sum('gf')+'–'+sum('ga'))}${tile23('Goals min xG',dec21(sum('gf')-sum('x')/1000))}${tile23('xG',value21(sum('x')))}${tile23('xGA',value21(sum('a')))}${tile23('Pogingen',sum('shots'))}${tile23('Uitblinkers',rows.filter(a=>a.star).length)}</div><p>Laatste eerst · ${form}<br>Beste saldo · ${best.gf}–${best.ga} tegen ${esc(ids.get(best.opp))} in S${best.y}</p><details><summary>xG en xGA per seizoen</summary>${[...new Set(rows.map(a=>a.y))].map(y=>{const a=rows.filter(v=>v.y===y);return pair23('S'+y+' · '+a.length+' duels',addUp(a,'x'),addUp(a,'a'),value21)}).join('')}</details>`;
+   return title+`<div class="tiles23">${tile23('Goals',sum('gf')+'–'+sum('ga'))}${tile23('Goals min xG',dec21(sum('gf')-sum('x')/1000))}${tile23('xG',value21(sum('x')))}${tile23('xGA',value21(sum('a')))}${tile23('Pogingen',sum('shots'))}${tile23('Uitblinkers',rows.filter(a=>a.star).length)}</div><p>Laatste eerst · ${form}<br>Beste saldo · ${best.gf}–${best.ga} tegen ${esc(ids.get(best.opp))} in S${best.y}</p><details><summary>xG en xGA per seizoen</summary>${[...new Set(rows.map(a=>a.y))].map(y=>{const a=rows.filter(v=>v.y===y);return pair23('S'+y+' · '+modUiShared.quantity(a.length,'duel'),addUp(a,'x'),addUp(a,'a'),value21)}).join('')}</details>`;
   }
   const ranks=new Map(),stars=[];
   for(const a of games){
@@ -408,13 +408,13 @@ function reportUI21(m,teams){
  }).join('');
  const profile=r=>{
   const v=r.v;
-  return '<details class="a21row"><summary><span>'+esc(r.name)+'<small>'+(r.start?'Basis':'Ingevallen')+' · '+(r.grade==null&&r.minutes===30?'&lt;30':dec21(r.minutes,1))+' min'+(r.grade==null?' · geen beoordeling':'')+(r.hurt?' · blessure':'')+'</small></span><b>'+(r.grade==null?'–':dec21(r.grade/10,1))+'</b></summary>'+
+  return '<details class="a21row"><summary><span>'+esc(r.name)+'<small>'+(r.start?'Basis':'Ingevallen')+' · '+(r.grade==null&&r.minutes===30?'&lt;30':minuteText21(r.minutes))+' min'+(r.grade==null?' · geen beoordeling':'')+(r.hurt?' · blessure':'')+'</small></span><b>'+(r.grade==null?'–':dec21(r.grade/10,1))+'</b></summary>'+
   '<div class="a21metrics">'+[['Goals',v.goals],['Assists',v.assists21],['Eigen goals',v.ownGoals],...(v.pushed22?[['Waarvan geduwd',v.pushed22]]:[]),['xG',value21(v.xg21)],['xA',value21(v.xa21)],['Op doel',(v.target21||0)+' / '+(v.fires||0)],['Lijn gedekt',v.screen21],['Blokken',v.blocks],['Blokken bij doel',v.saves21],['Onderschept',v.cuts21],['Fouten',v.error21],['Via band',v.bank],['Gecreëerd',v.created21],['Geslaagd',v.positive21],['Mislukt',v.negative21],['Counters',v.counters21],['Fit bij start',(r.startFit12??v.fitStart21)==null?'–':(r.startFit12??v.fitStart21)+'%'],[m.phase&&m.phase!=='done'?'Nu fit':'Fit bij einde',r.fit+'%'],['Inspanning',dec21(r.load||0,1)],...(r.contacts12==null?[]:[['Contacten',r.contacts12]])].map(([k,x])=>'<span>'+k+'<b>'+(x||0)+'</b></span>').join('')+'</div>'+zones21(r.zones||[])+'</details>';
  };
  const map=groups.map((r,s)=>'<div>'+legendPart(s)+zones21(r.flatMap(x=>x.zones||[]))+'</div>').join('');
  function legendPart(s){return '<b>'+dot21(s)+esc(teams[s])+'</b>'}
  const top=rows.find(x=>x.motm);
- return '<section class="a21report">'+(top?'<div class="hero20"><small>Speler van de wedstrijd</small><h3>'+esc(top.name)+' · '+dec21(top.grade/10,1)+'</h3>'+legendPart(top.s)+' · '+Math.round(top.minutes)+' min</div>':'')+
+ return '<section class="a21report">'+(top?'<div class="hero20"><small>Speler van de wedstrijd</small><h3>'+esc(top.name)+' · '+dec21(top.grade/10,1)+'</h3>'+legendPart(top.s)+' · '+minuteText21(top.minutes)+' min</div>':'')+
  '<h3>Analyse</h3><div class="a21legend">'+legend+'</div>'+
  '<details><summary>Schotkaart en xG-verloop</summary>'+note+pitch+'<small>Thuis speelt naar rechts. De stip geeft aan waar de bal lag. Groter betekent meer xG. Een witte rand markeert een benutte kans. De tijdlijn toont wanneer de zet begon en wie hem speelde.</small>'+graph+highlights+'<h4>Alle kansen en doelpunten</h4><ol class="a21list">'+timeline+'</ol></details>'+
  '<details><summary>Verdediging en aanval</summary>'+metrics+'<h3>Veldbezetting</h3><div class="heatrow20">'+map+'</div><small>Posities bij de start van iedere zet. Het lichte vak is per kaart de meest bezochte plek.</small></details>'+
@@ -454,7 +454,7 @@ function matchDetail(match,teams){
  }).join('');
  const x=match.expected;
  const chance=x?'<div class="ssl-x">'+x.map(r=>'<strong>'+(r[1]/1000).toFixed(2).replace('.',',')+'</strong>').join('<span>xG<small>Kanskwaliteit</small></span>')+'</div>':'';
- return '<section class="ssl-report" style="--home:'+colors[0]+';--away:'+colors[1]+'">'+hero+(match.quick13&&!match.expected?'<p class="note20">Oud wedstrijdverslag · geen xG-analyse beschikbaar</p>':'')+chance+reportUI21(match,teams)+(log?'<details><summary>Scoreverloop · '+goals.length+' goals</summary>'+log+'</details>':'')+shootoutReport(match.kicks||match.series?.attempts,teams)+'<details><summary>Wedstrijdtabel en periodes</summary>'+statsTable(match.stats,teams)+halves+players+timeline+'</details></section>';
+ return '<section class="ssl-report" style="--home:'+colors[0]+';--away:'+colors[1]+'">'+hero+(match.quick13&&!match.expected?'<p class="note20">Oud wedstrijdverslag · geen xG-analyse beschikbaar</p>':'')+chance+reportUI21(match,teams)+(log?'<details><summary>Scoreverloop · '+modUiShared.quantity(goals.length,'goal')+'</summary>'+log+'</details>':'')+shootoutReport(match.kicks||match.series?.attempts,teams)+'<details><summary>Wedstrijdtabel en periodes</summary>'+statsTable(match.stats,teams)+halves+players+timeline+'</details></section>';
 }
 
 if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('click',e=>{

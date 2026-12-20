@@ -1326,7 +1326,7 @@ body[data-possession=human] #arena22 #turn{color:#8cf2c5}
 .spec22 span{display:grid;gap:4px;padding:9px 2px;background:#142b36;color:#c4d2e0;border-radius:9px;text-align:center;font-size:12px}
 .spec22 b{font-size:16px;color:#edfffa;white-space:nowrap}
 #arena22 .team22.possession{box-shadow:none}
-#arena22 .team22.possession b::before{display:inline-block;content:"";width:.44em;height:.44em;vertical-align:.12em;border-radius:100%;margin-right:5px;background:#ffdd85}
+#arena22 .team22:is(.possession,.measure22) b::before{display:inline-block;content:"";width:.44em;height:.44em;vertical-align:.12em;border-radius:100%;margin-right:5px;background:#ffdd85}
 #arena22 .turnmeter{grid-column:auto}
 #arena22[data-dock=side] .turnmeter output{bottom:8px}
 #arena22 #matchtools svg{pointer-events:none}

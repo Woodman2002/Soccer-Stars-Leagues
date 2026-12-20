@@ -30,9 +30,11 @@ De bouwstap gebruikt uitsluitend Python 3.10+ en de standaardbibliotheek. De Clo
 ```bash
 python3 tools/build.py
 python3 -m unittest discover -s tests -v
-node --test tests/engine.test.mjs
+node --test --test-concurrency=1 tests/*.test.mjs
 python3 tests/browser.py
 ```
+
+De uitgebreide browserproeven draaien afzonderlijk. Gebruik `python3 tests/mobile.py --evidence dist/mobiel` voor de uitgepakte release in Chromium, bij voorkeur zonder concurrerende simulaties. Gebruik `python3 tests/replay.py` voor de doelpuntweergave, `python3 tests/series.py` voor de uitslag na de laatste strafschop en `python3 tests/upgrade.py pad/naar/32.1-Pages.zip` voor de overgang tussen twee versies. De herhaalbare [wereldcontrole](docs/cloud.md#lange-simulatie) werkt met de gebouwde carrièreworker.
 
 Voor handmatige controle gebruik je `python3 -m http.server 3000 --bind 127.0.0.1 --directory dist/site` en open je [localhost](http://127.0.0.1:3000/). Gebruik een apart browserprofiel voor tests. Een actieve serviceworker kan een oudere versie blijven aanbieden tot het spel op het hoofdmenu staat en andere spelvensters gesloten zijn. Verwijder geen opslag van spelers om een test uit te voeren.
 
