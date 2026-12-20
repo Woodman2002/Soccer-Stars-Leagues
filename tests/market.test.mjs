@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {engine} from './bundle.mjs';
-const {world_career:C,world_deals:D,world_market:M,world_prices:P,world_recruitment:R,world_incoming:I,world_loans:L,world_finance:F,world_licence:V}=await engine();
+const {core_players:Q,world_career:C,world_deals:D,world_market:M,world_prices:P,world_recruitment:R,world_incoming:I,world_loans:L,world_finance:F,world_licence:V}=await engine();
 
 // Amounts use thousands of euros. Only tests fast-forward the calendar
 // between market events. No substitute match or transfer model is used.
@@ -410,4 +410,18 @@ test('Contracteinde – ongebruikte cluboptie vervalt, AI kan dezelfde optie ben
   assert.equal(ai.contract,1);
   assert.equal(ai.terms20.extend,false);
   assert.equal(ai.life20.events.at(-1)[2],'Optie gelicht');
+});
+
+test('Huur van een reserve – de verwachte selectiekrapte telt één keer',()=>{
+  const w=world(),p=w.teams.c0.roster[1],t=w.teams.c44;
+  t.roster=t.roster.slice(0,6);
+  const quote=L.loanDestinations(w,p.id,1,false).find(o=>o.t===t);
+  assert.equal(quote?.place,6);
+  const depth=R.view14(w,t),need=R.recruitmentNeed(t,depth),report=R.report9(w,t,p);
+  assert.ok(depth.pressure>0);
+  const estimate={...report,potential:Q.overall(report)};
+  const score=R.recruitScore(t,estimate,quote.fee,need);
+  // A reserve already benefits from shortage in coverScore14. Only
+  // the existing rank penalty remains outside the valuation.
+  assert.ok(Math.abs(quote.interest-(score-.4))<1e-8);
 });

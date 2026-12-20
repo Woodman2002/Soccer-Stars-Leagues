@@ -458,7 +458,7 @@ function recruitmentNeed(t,forecast=null){
  const attr=traits.slice().sort((a,b)=>gap(b)-gap(a))[0];
  return {q,attr,depth:forecast,best:Math.max(...five.map(p=>p[attr])),youth:t.roster.filter(p=>p.age<=22).length};
 }
-function recruitScore(buyer,p,fee,need){
+function recruitScore(buyer,p,fee,need,loan=false){
  if(p.loan||buyer.cash<fee)return -Infinity;
  const rating=overall(p),role=p[need.attr]-need.q,d=need.depth;
  if(d?.roster)buyer={...buyer,roster:d.roster};
@@ -473,7 +473,10 @@ function recruitScore(buyer,p,fee,need){
   Math.max(0,p.age-29)*(.2+policy.youth*.6);
  const competition=(1-access)*(policy.insight+policy.finance)*3;
  const cover=d?coverScore14(buyer,p,need,d): -Infinity;
- return Math.max(immediate-competition,cover)-(2+policy.finance)*fee/Math.max(1,buyer.cash);
+ // coverScore14 already values the depth shortfall. Avoid adding
+ // the same shortage a second time to a potential reserve loan.
+ const urgency=loan&&d?d.pressure*(.8+policy.rotation):0;
+ return Math.max(immediate-competition+urgency,cover)-(2+policy.finance)*fee/Math.max(1,buyer.cash);
 }
 function coverScore14(t,p,need,d){
  const {plan,pressure,workload}=d,q=need.q,r=overall(p);

@@ -205,7 +205,7 @@ function loanDestinations(w,id,share=1,withOption=false){
    const prospect=modWorldRecruitment.report9(w,t,p),depth=modWorldRecruitment.view14(w,t);
    const place=1+t.roster.filter(q=>overall(q)>overall(prospect)).length;
    const need=modWorldRecruitment.recruitmentNeed(t,depth);
-   const interest=modWorldRecruitment.recruitScore(t,{...prospect,potential:overall(prospect)},fee,need)+depth.pressure*(.8+depth.plan.rotation)-Math.max(0,place-5)*.4;
+   const interest=modWorldRecruitment.recruitScore(t,{...prospect,potential:overall(prospect)},fee,need,true)-Math.max(0,place-5)*.4;
    return {t,place,fee,share,option,interest};
   })
   .filter(x=>x&&x.interest>0&&modWorldDeals.proposal(w,x.t,p,team,2)?.willing&&!modWorldDeals.linked21(w,team.id,x.t.id)&&loanPermit11(w,x.t,p,x).ok&&(!withOption||optionDeal14(w,x.t,p,team)))

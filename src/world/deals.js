@@ -1780,8 +1780,8 @@ function rentDesk14(w){
    if(t===buyer||p.loan||buyer.offers22?.some(o=>o.id===p.id)||linked21(w,buyer.id,t.id))continue;
    const prospect=modWorldRecruitment.report9(w,buyer,p,scout,true),place=rank17(buyer,prospect);
    if(development&&place>=rank)continue;
-   const value=modWorldRecruitment.recruitScore(buyer,{...prospect,age:p.age,profile:p.profile,fit:p.fit,potential:overall(prospect)},0,need);
-   const val=value+depth.pressure*(.8+depth.plan.rotation)-Math.max(0,place-5)*.4;
+   const value=modWorldRecruitment.recruitScore(buyer,{...prospect,age:p.age,profile:p.profile,fit:p.fit,potential:overall(prospect)},0,need,true);
+   const val=value-Math.max(0,place-5)*.4;
    const affinity=modWorldLoans.memory27(w,t,buyer).trust;
    const candidate=val+affinity*(1+depth.plan.insight);
    if(candidate<=0)continue;
