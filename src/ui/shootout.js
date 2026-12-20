@@ -107,6 +107,11 @@ function shootoutView(state,save){
   preview:a=>{shot=a;const label=$('#penpower');if(label)label.textContent=a?Math.round(a.power*100)+'% · '+freeRange(a.power*powerLimit(playerAt(m,p.striker)))+'% veldbereik':''},
   submit:strike,deselect:()=>{}
  });
+ let boardLost=false;
+ board.addEventListener('contextlost',()=>{
+  boardLost=true;project=null;cancelGesture.cancel();
+ });
+ board.addEventListener('contextrestored',()=>{boardLost=false;project=null});
  function action(k,arg){
   if($('#sheet').open||document.hidden)return;
   if(k==='order'&&p.stage==='order'&&hum(orderSide()))confirmOrder(m,orderSide());
@@ -121,6 +126,7 @@ function shootoutView(state,save){
   if(state.controls.length&&speed>350&&(kind==='disc'||kind==='post'))modUiShotInput.pulse('impact');
  }
  function frame(ms){
+  if(boardLost)return;
   if(!$('#sheet').open&&!document.hidden){
    wait+=ms;
    if(p.stage==='order'&&!hum(orderSide())){confirmOrder(m,orderSide());save()}

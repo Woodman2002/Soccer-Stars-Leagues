@@ -58,7 +58,14 @@ function skin(t,s,r,im){
 }
 function drawDisc(c,p,t,s,selected,turn,rotate){
  const im=crest(t),ready=im?.complete&&im.naturalWidth, key=[im?.src||t.id||t.name,s,p.r,ready?1:0].join('/');
- if(!skins.has(key)){if(skins.size>96)skins.clear();skins.set(key,skin(t,s,p.r,ready?im:null))}
+ if(!skins.has(key)){
+  if(skins.size>96)skins.clear();
+  const layer=skin(t,s,p.r,ready?im:null);
+  layer.addEventListener('contextlost',()=>{
+   if(skins.get(key)===layer)skins.delete(key);
+  },{once:true});
+  skins.set(key,layer);
+ }
  const size=p.r*2+16;c.save();c.translate(p.x,p.y);if(rotate)c.rotate(rotate*Math.PI/2);
  if(selected){circle(c,0,0,p.r+4.5);c.strokeStyle=turn?'#fff08c':'#f3f8f2';c.lineWidth=turn?3.8:2.6;c.stroke()}
  c.drawImage(skins.get(key),-size/2,-size/2,size,size);c.restore();

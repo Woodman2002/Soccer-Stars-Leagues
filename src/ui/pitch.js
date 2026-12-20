@@ -75,6 +75,10 @@ function drawPitch(c,legacy){
  let backdrop=backdrops[+legacy];
  if(!backdrop){
   const scale=2;backdrop=document.createElement('canvas');backdrop.width=(W+144)*scale;backdrop.height=(H+64)*scale;
+  // Na grafisch herstel is het canvas nog geldig, maar zijn de pixels weg.
+  backdrop.addEventListener('contextlost',()=>{
+   if(backdrops[+legacy]===backdrop)delete backdrops[+legacy];
+  },{once:true});
   const ctx=backdrop.getContext('2d');ctx.scale(scale,scale);ctx.translate(72,32);pitch(ctx,legacy);backdrops[+legacy]=backdrop;
  }
  c.drawImage(backdrop,-72,-32,W+144,H+64);

@@ -120,6 +120,17 @@ function startLive(s,finish,leave,seats){
  modUiAudio.homeCrowd(s,seats);
  if(!m.count&&!m.clock.elapsed&&!m.series&&!s.lab)openingWhistle();
  const board=$('#board'),effects=matchEffects(),occasion=arenaOccasion(m);
+ // Bevries ook de invoerklok. De tijd zonder beeld hoort niet bij de beurt.
+ let boardLost=false;
+ board.addEventListener('contextlost',()=>{
+  if(state!==s||!board.isConnected)return;
+  boardLost=true;project=null;last=0;
+  interrupt16();stopStadium();
+ });
+ board.addEventListener('contextrestored',()=>{
+  if(state!==s||!board.isConnected)return;
+  boardLost=false;project=null;last=0;
+ });
  // Scarves advance once per 160 ms. Still frames need no other redraw
  // unless input, geometry, animation or the displayed match state changed.
  let priorBoard,priorPhase,priorSelection,priorShot,priorBeat,priorGoal,priorDpr;
@@ -311,7 +322,7 @@ function startLive(s,finish,leave,seats){
  // Pointer releases, AI decisions and menu events can arrive between
  // frames. Charge every completed aim tick before accepting the action.
  syncInput16=(now=performance.now())=>{
-  if(state!==s||m.phase!=='aim'||celebration||$('#sheet').open)return false;
+  if(state!==s||boardLost||m.phase!=='aim'||celebration||$('#sheet').open)return false;
   if(!Number.isFinite(now)||now>performance.now()+1)now=performance.now();
   const elapsed=last?Math.max(0,now-last):0;last=Math.max(last,now);
   acc+=elapsed*speed();
@@ -326,6 +337,7 @@ function startLive(s,finish,leave,seats){
  };
  function loop(now){
   if(state!==s)return;
+  if(boardLost){frame=requestAnimationFrame(loop);return}
   const ms=last?Math.max(0,now-last):0;last=Math.max(last,now);
   if(m.series){
    arenaObserver22?.disconnect();arenaObserver22=null;

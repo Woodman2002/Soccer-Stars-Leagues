@@ -56,3 +56,9 @@ De serviceworker vraagt de startpagina via `./` op om redirects te voorkomen. Hi
 De tabel `homeSounds` in `ui/audio.js` koppelt club-ID's aan chants en een optionele goaltune. De livewedstrijd gebruikt dezelfde opkomstberekening als de kaartverkoop. Alleen de afrekening boekt inkomsten. Zonder kaartverkoop geldt een volumefactor van 0,8.
 
 Tijdens het spelen groeit de kans op gezang met de rust tussen liederen en de wedstrijdspanning. Er is geen vooraf gekozen aantal of tijdschema. De aparte audiogenerator beïnvloedt de simulatie niet. De wedstrijd bewaart alleen het laatst gezongen lied in `terrace`. Hervatten negeert de oude lijst uit 32.3. De serviceworker bewaart alle fragmenten offline. Web Audio laadt per thuisclub de goaltune en telkens één kandidaat voor het volgende lied.
+
+## Herstel van het speelveld in 32.6
+
+Na verlies van een 2D-tekencontext kan de browser het canvas herstellen met volledig transparante pixels. Het veld en de spelersschijven zijn aparte canvassen. Bij `contextlost` verwijdert elke laag de eigen cachevermelding, zodat de volgende tekening de pixels opnieuw opbouwt. De bal en bewegende supporters worden al rechtstreeks per beeld getekend.
+
+Verliest het zichtbare speelveld zijn context, dan stopt de wedstrijdklok en vervalt een lopende sleepbeweging. Na `contextrestored` tekent de wedstrijd het actuele bord opnieuw zonder de verstreken hersteltijd van de beurt af te trekken. De wedstrijdstatus en opslagstructuur blijven gelijk.
