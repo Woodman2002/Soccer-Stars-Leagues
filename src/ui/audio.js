@@ -24,7 +24,7 @@ const paths={
  stands:new URL('../assets/sound/stands.mp3',import.meta.url),
  whistle:new URL('../assets/sound/whistle.mp3',import.meta.url)
 };
-const clips={roar:.80,save:.27,finish:.22,disc:.20,post:.38,miss:.28,stands:.05,bed:.13,goal:.87,awayGoal:.75,near:.33,shot:.47,ball:.72,whistle:.21,fluiten:.31};
+const clips={roar:.80,save:.27,finish:.22,disc:.20,post:.38,miss:.28,stands:.06,bed:.15,goal:.87,awayGoal:.75,near:.33,shot:.47,ball:.72,whistle:.21,fluiten:.31};
 const audience=new Set(['bed','goal','awayGoal','near','fluiten','save','roar','miss','stands']);
 let goals=0,lastGoal,chant,epoch=0;
 let engine,master,crowd,enabled=true,crowdLevel=2,lastHit=0,reaction;
@@ -160,7 +160,7 @@ function playStadiumEvent(ctx,output,event,strength=1,level=1){
    stopSong();
    quietTime=0;
    threshold=-Math.log(1-noise21());
-   if(event==='goal'&&fullness&&club.goal)tune=sample(ctx,output,club.goal,.05*volume*fullness);
+   if(event==='goal'&&fullness&&club.goal)tune=sample(ctx,output,club.goal,.06*volume*fullness);
   }
   lastGoalAt21=ctx.currentTime;const pool=event==='goal'?['goal','roar','awayGoal']:['awayGoal','goal','roar'];
   if(event==='awayGoal')strength*=.77;
@@ -170,7 +170,7 @@ function playStadiumEvent(ctx,output,event,strength=1,level=1){
  }
  const contact={rail:['disc',.16,.76]}[event];
  const [key,gain,rate]=contact||[event,clips[event],1];if(!gain)return;
- if(ambient&&ctx===engine){releaseReaction();strength*=fullness}
+ if(ambient&&ctx===engine){releaseReaction();strength*=fullness*1.1}
  const played=sample(ctx,output,key,Math.min(.99,gain*volume*Math.min(1.3,Math.max(0,strength))),false,rate);
  if(ambient&&ctx===engine)reaction=played;
  return played;
@@ -219,7 +219,7 @@ function crowdBed(active,intensity=1){
  const t=engine.currentTime,amount=audible?fullness*(crowdLevel===1?.5:1):0;
  if(club)updateSong(t,amount,intensity);
  const duck=t-lastGoalAt21<2.8;
- const stand=chant?.local?amount*.076:intensity>1.17&&!duck&&!tune?amount*clips.stands:0;
+ const stand=chant?.local?amount*.092:intensity>1.17&&!duck&&!tune?amount*clips.stands:0;
  // Een tribune valt af en toe in. Geen lus van hetzelfde korte gezang.
  if(stand&&!chant&&t>=nextStand21){
   chant=sample(engine,master,'stands',0,false,.97+noise21()*.06);

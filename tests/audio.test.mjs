@@ -42,10 +42,15 @@ test('Roda thuis, opkomst, afwisseling, tegengoal en pauze',async()=>{
  advance(1000);
  const song=local().at(-1);
  assert.equal(song.buffer.key,state.terrace.last+'.mp3');
+ assert.equal(song.amp.gain.value,.046);
+ assert.equal(started.find(s=>s.buffer.key==='bed.mp3').amp.gain.value,.075);
+ api.stadium('ball');
+ assert.equal(started.at(-1).amp.gain.value,.72);
  api.stadium('goal');
  assert.ok(song.stopped);
  const goal=local().at(-1);
  assert.equal(goal.buffer.key,'rodaGoal.mp3');
+ assert.equal(goal.amp.gain.value,.03);
  api.stadium('awayGoal');
  assert.ok(goal.stopped);
  assert.equal(local().length,2);
