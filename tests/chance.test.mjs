@@ -36,6 +36,8 @@ test('xG verfijnt een grensgeval, houdt de echte inzet buiten de proef en bewaar
         assert.equal(test23[13],1);
         assert.equal(samples.length,16);
         assert.equal(test23[14],estimates.length);
+        // Only a wider, stronger trial reaches the goal below threshold.
+        assert.equal(xg,[3,433,997][estimates.length]);
         estimates.push(xg);
       }
     }
@@ -48,6 +50,8 @@ test('xG verfijnt een grensgeval, houdt de echte inzet buiten de proef en bewaar
       const result=C.estimate10(board,0,{slot:0,angle:0,power:1},tired);
       assert.equal(result.test23[13],0);
       assert.equal(result.test23[14],i);
+      // A single success at full power has only weaker neighbours.
+      assert.equal(result.xg,[22,945,961][i]);
       assert.equal(samples.length,16);
       assert.equal(new Set(samples.map(String)).size,16);
       assert(samples.every(([angle,f])=>f>=.035&&f<=1&&(angle!==0||f<1)));

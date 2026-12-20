@@ -128,9 +128,12 @@ function estimate10(board,turn,a,p){
  // on seed 50936, games 0–199. Power-limit check on 883119 and 991733.
  if(hits===1||(hits===0&&pow>.985&&c>0)){
   const refined=probe(-1,.005)+probe(1,.005);
-  // A single success first seen at the power limit is the same evidence
-  // as one success in the regular near pair. Reuse its fitted coefficient.
+  // Residual log-odds fitted on seasons 2 and 3 of 32679 and 47989.
+  // The inward probes at full power can both fall just short. Conversely
+  // a goal on the wider pair alone provides less evidence of a chance.
   score+=hits===0&&refined===1?weights[13]:3.5*(refined-hits);
+  if(hits===0&&refined===1)score+=1.1499859816184732;
+  else if(hits===1&&refined===0)score-=1.8767218953514995;
   result.test23.push(refined);
  }
  result.xg=Math.round(1000/(1+Math.exp(-score)));
