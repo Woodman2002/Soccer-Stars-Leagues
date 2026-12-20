@@ -1,0 +1,236 @@
+"""Run real Chromium against a fresh extraction of the distribution ZIP."""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+import shutil
+import tempfile
+from threading import Thread
+from zipfile import ZipFile
+
+from playwright.sync_api import sync_playwright, expect
+
+ROOT = Path(__file__).resolve().parents[1]
+DIST = ROOT / "dist"
+VERSION = (ROOT / "VERSION").read_text().strip()
+ZIP = DIST / f"Soccer-Stars-Leagues-{VERSION}-Pages.zip"
+
+
+class Handler(SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-cache")
+        super().end_headers()
+
+
+def run(page, url, directory):
+    errors, workers = [], []
+    page.set_default_timeout(12000)
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("response", lambda r: errors.append(f"{r.status} {r.url}") if r.status >= 400 else None)
+    page.on("worker", lambda w: workers.append(w.url.split("/")[-1]))
+
+    def act(key):
+        page.locator(f'[data-act="{key}"]:visible').first.click()
+
+    def home():
+        page.locator("header.mast [data-act=home]").click()
+        expect(page.locator(".landing31")).to_be_visible()
+
+    def start(mode, penalty=False):
+        act("setup:" + mode)
+        page.select_option("#length", "6")
+        if penalty:
+            page.select_option("#dueltype", "pen")
+        act("newfree")
+        expect(page.locator("#board")).to_be_attached()
+
+    page.goto(url + "?utm_source=test")
+    expect(page).to_have_url(url)
+    expect(page.locator("#offline")).to_contain_text("Gereed voor offline spelen", timeout=60000)
+    count = page.evaluate("""async () => {
+      const names = await caches.keys();
+      const cache = await caches.open(names.find(n => n.startsWith('ssl-table-v1:'+location.href+':')));
+      return (await cache.keys()).length;
+    }""")
+    with ZipFile(ZIP) as archive:
+        assert count == len(archive.namelist()) - 2
+    assert page.evaluate("!!navigator.serviceWorker.controller")
+    assert page.locator(".modes31 button").count() == 5
+    act("help")
+    expect(page.locator("#sheet")).to_contain_text("Zo speel je")
+    act("close")
+    print(f"OK installatie, spelregels en {count} offlinebestanden", flush=True)
+
+    for width, height in [(360, 800), (844, 390), (1366, 768)]:
+        page.set_viewport_size({"width":width, "height":height})
+        page.evaluate("document.fonts.ready")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.screenshot(path=DIST / f"menu-{width}.png", full_page=True, animations="disabled")
+    start("local")
+    expect(page.locator("#score")).to_contain_text("0")
+    act("pause")
+    act("sound")
+    assert page.evaluate("localStorage.getItem('ssl-sound')") == "off"
+    act("exitlive")
+    page.reload()
+    act("resumefree")
+    expect(page.locator("#board")).to_be_visible()
+    act("pause")
+    act("leave16")
+    act("discard16")
+    expect(page.locator("[data-act=resumefree]")).to_have_count(0)
+    print("OK drie venstergroottes, pass & play, geluid, opslaan, hervatten en wissen", flush=True)
+
+    start("quick")
+    expect(page.locator("#arena22")).to_be_visible()
+    act("pause")
+    act("exitlive")
+    start("local", penalty=True)
+    act("pen:order")
+    act("pen:order")
+    expect(page.locator("#dive21")).to_be_visible()
+    act("pen:commit")
+    act("pen:ready")
+    expect(page.locator("#board")).to_be_visible()
+    act("pause")
+    act("exitlive")
+    print("OK los duel, strafschoppen, volgorde en keeper", flush=True)
+
+    act("setup:career")
+    page.locator('#sheet [data-act^="pickleague:"]').filter(has_text="Nederland").click()
+    page.locator('#sheet [data-act^="pickdivision:"]').first.click()
+    act("pickteam:c0")
+    act("newcareer")
+    expect(page.locator(".bar15")).to_contain_text("PSV")
+    for tab in ["Selectie", "Transfers", "Kalender", "Menu", "Overzicht"]:
+        page.locator(f'nav [data-act="tab:{tab}"]').click()
+        expect(page.locator("#app")).to_have_attribute("data-hub", tab)
+    act("nextday")
+    expect(page.locator("body")).not_to_have_attribute("aria-busy","true",timeout=60000)
+    assert "game-worker.js" in workers
+    home()
+    page.reload()
+    page.locator('.hero31 [data-act^="load:"]').click()
+    expect(page.locator(".bar15")).to_contain_text("PSV")
+    home()
+    print("OK clubcarrière PSV, navigatie, dagverwerking via worker en herladen", flush=True)
+
+    act("setup:custom")
+    act("newcustom")
+    act("rulesworld")
+    page.select_option("#careerlength","6")
+    act("setworld")
+    act("advance")
+    expect(page.locator('[data-act="cplay"]').first).to_be_visible(timeout=30000)
+    act("csim")
+    expect(page.locator("#sheet")).to_contain_text("Wedstrijduitslag", timeout=60000)
+    act("close")
+    expect(page.locator("body")).not_to_have_attribute("aria-busy","true",timeout=60000)
+    act("rulesworld")
+    with page.expect_download() as save:
+        act("exportworld")
+    backup = directory / "backup.json"
+    save.value.save_as(backup)
+    data = json.loads(backup.read_bytes())
+    assert data["format"] == "ssl-backup-1" and len(data["w"]["teams"]) == 4
+    assert any(f.get("sc") for f in data["w"]["fixtures"])
+    act("close")
+    home()
+    with page.expect_file_chooser() as picker:
+        act("import")
+    picker.value.set_files(backup)
+    expect(page.locator("#saves summary")).to_contain_text("3 carrières")
+    page.locator('.hero31 [data-act^="load:"]').click()
+    expect(page.locator(".bar15")).to_contain_text("Eigen competitie")
+    home()
+    print("OK eigen competitie, simulatie, export, import als aparte carrière", flush=True)
+
+    act("setup:cup16")
+    act("pickcup:2")
+    page.select_option("#time16", "6")
+    act("draw16:2")
+    act("sim16")
+    expect(page.locator(".cup16")).to_contain_text("Groepsfase · ronde 2",timeout=90000)
+    assert "game-round.js" in workers
+    home()
+    print("OK landentoernooi Copa América en gesimuleerde ronde", flush=True)
+
+    page.context.set_offline(True)
+    response = page.reload()
+    assert response.from_service_worker
+    expect(page.locator("#offline")).to_contain_text("Gereed voor offline spelen")
+    expect(page.locator("#saves summary")).to_contain_text("3 carrières")
+    act("setup:cup16")
+    expect(page.locator(".cup16")).to_contain_text("Groepsfase · ronde 2")
+    home()
+    start("training")
+    act("scenario:direct")
+    board = page.locator("#board")
+    expect(board).to_be_visible()
+    box = board.bounding_box()
+    # Direct practice preset, fifth home disc at (475, 248) on the 840 x 480 pitch.
+    scale = min(box["width"]/984, box["height"]/516)
+    x = box["x"] + box["width"]/2 + 55*scale
+    y = box["y"] + box["height"]/2 + 8*scale
+    page.mouse.move(x, y)
+    page.mouse.down()
+    page.mouse.move(x-225*scale,y,steps=10)
+    page.mouse.up()
+    act("labreset")
+    act("retrylab")
+    act("pause")
+    act("exitlive")
+    page.set_viewport_size({"width":390, "height":844})
+    start("local")
+    expect(page.locator("#arena22")).to_have_attribute("data-dock", "portrait")
+    assert page.locator("#board").bounding_box()["height"] > 400
+    page.screenshot(path=DIST / "veld-390.png")
+    assert not errors, errors
+    print("OK offline herstart, toernooi, oefenschot, opnieuw proberen en mobiel veld", flush=True)
+
+
+def main():
+    with tempfile.TemporaryDirectory(dir=DIST) as temp, sync_playwright() as pw:
+        directory = Path(temp)
+        site = directory / "site"
+        with ZipFile(ZIP) as archive:
+            archive.extractall(site)
+        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=site))
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        browser = pw.chromium.launch(executable_path=shutil.which("google-chrome") or shutil.which("chromium"))
+        page = browser.new_page(locale="nl-NL")
+        try:
+            url = f"http://127.0.0.1:{server.server_port}/"
+            run(page, url, directory)
+            # GitHub Pages serves the same files at a project path. Isolate
+            # this second origin scope from the Cloudflare-style root test.
+            page = browser.new_page(locale="nl-NL", has_touch=True, is_mobile=True,
+                                    viewport={"width":390, "height":844})
+            shutil.copytree(site, directory / "subsite")
+            (directory / "subsite").rename(site / "Soccer-Stars-Leagues")
+            page.goto(url + "Soccer-Stars-Leagues/")
+            expect(page.locator("#offline")).to_contain_text("Gereed voor offline spelen", timeout=60000)
+            page.context.set_offline(True)
+            assert page.reload().from_service_worker
+            page.locator('[data-act="setup:training"]').tap()
+            page.locator('[data-act="newfree"]').tap()
+            page.locator('[data-act="scenario:band"]').tap()
+            expect(page.locator("#board")).to_be_visible()
+            print("OK subpad GitHub Pages, touchbediening en offline oefenveld", flush=True)
+        except Exception:
+            print(page.locator("body").inner_text()[:750])
+            page.screenshot(path=DIST / "browser-fout.png")
+            raise
+        finally:
+            browser.close()
+            server.shutdown()
+            server.server_close()
+            thread.join()
+
+
+if __name__ == "__main__":
+    main()

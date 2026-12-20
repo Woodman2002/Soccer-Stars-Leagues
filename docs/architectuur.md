@@ -1,0 +1,46 @@
+# Technische kaart van Soccer Stars Leagues
+
+## Van bron naar browser
+
+De oorspronkelijke distributie bevat drie direct uitvoerbare JavaScriptbundels. De bron is hersteld op de aanwezige modulegrenzen. Hierdoor kan één aanpassing in bijvoorbeeld `src/core/physics.js` alle drie de uitvoerbestanden bereiken. De browser blijft dezelfde drie bundels op dezelfde relatieve paden laden. Er zijn geen extra netwerkverzoeken, spelafhankelijkheden of opstartstappen voor de speler.
+
+| Uitvoer | Modules in 32.1 | Rol en ingang |
+| --- | ---: | --- |
+| `ui/game.js` | 91 | Startscherm, opslag, weergave, bediening, carrière en lokale simulatie. Ingang `src/ui/app.js` |
+| `world/game-worker.js` | 44 | AI-zet en verwerking van een carrièreopdracht. Ingang `src/world/worker.js` |
+| `world/game-round.js` | 15 | Simuleert een afzonderlijk duel voor kalender of toernooi. Ingang `src/world/round-worker.js` |
+| `sw.js` | apart | Offline-installatie, herstel en navigatie. Sjabloon in `src/sw.js` |
+
+De 150 moduleposities gebruiken samen 95 bestanden. Voor de bundels staan de gedeelde hulpfuncties uit `src/shared/`. Coaching en kalender komen overal voor, de carrièrehistorie alleen in het hoofdprogramma en de carrièreworker. De build neemt deze volgorde over. Houd initialisatie in dezelfde volgorde en let op functies die pas na het laden een later gedefinieerde module raadplegen.
+
+[tools/build.py](../tools/build.py) leest [bundles.json](../src/bundles.json) per doel van boven naar beneden. De afzonderlijke bestanden behouden hun bestaande direct uitgevoerde functie en return-object. Een verwijzing als `modCoreMatch` krijgt per bundel het oorspronkelijke nummer. De omzetting is tekstueel. Reserveer woorden die beginnen met `mod` plus hoofdletter voor deze verwijzingen, ook in commentaar of strings. Voeg een nieuwe module toe aan ieder benodigd doel en controleer de afhankelijkheden. Worker-URL’s worden relatief aan het uiteindelijke bestand gemaakt. Houd de bestaande schrijfwijze van `new URL` aan.
+
+Na het bouwen toont `dist/modules.json` per bronbestand het uitvoerpad, de beginregel, het bronpad en de expliciete moduleverwijzingen. Voor een fout op een regel in de browser zoek je in dezelfde bundel de laatste beginregel die niet hoger is dan het foutnummer. Gedeelde namen als `hall32`, `talent29` en `epoch16` vallen buiten de lijst van moduleverwijzingen.
+
+### Twee bestaande verschillen
+
+- `src/core/players.round.js` gebruikt in `estimate12` een andere berekening voor de groeiverwachting dan `src/core/players.js`. De rondeworker behoudt deze berekening.
+- `src/world/coach-market.worker.js` gebruikt in één zin “redding” waar de UI “doelreddend blok” gebruikt. Beide teksten blijven behouden.
+
+Bij onderhoud aan deze bestanden controleert `tests/test_release.py` de overeenkomst buiten de bekende verschillen. Houd de overige code in elk paar synchroon. De oudere 1.3.1-code heeft een andere indeling en hoort uitsluitend bij de herstelgeschiedenis.
+
+## Waar een wijziging thuishoort
+
+| Gebied | Relevante bronnen en relaties |
+| --- | --- |
+| Opstarten | `public/index.html` verwijdert queryparameters, toont laadherstel en start het hoofdprogramma. `ui/app.js` verwerkt `data-act`, de vergrendeling tijdens acties, navigatie, saves, vrije duels en landentoernooien. |
+| Vormgeving | De volgorde in `index.html` is `style`, `clubhouse`, `season`, `matchday`, `desk`, `touchline`. De laatste bestanden overschrijven eerdere regels. `ui/landing.js`, `ui/desk.js` en `ui/career.js` genereren de bijbehorende schermen. |
+| Gegevens | `data/clubs.js` bevat 272 clubs. `data/nations.js` bevat 87 landen met namen en vlagpaden. `data/score-model.js` en `world/calendar-model.js` leveren gegevens voor simulaties. Bewaar bestaande ID's. |
+| Invoer en beeld | `ui/live.js` beheert de wedstrijdlus en pauzes. `ui/pitch.js` tekent het canvas en berekent de inverse schermtransformatie voor `ui/shot-input.js`. Test staand, liggend, muis en touch. `ui/audio.js` gebruikt lokale MP3's. |
+| Spelregels | `core/match.js` verwerkt fases, beurt, score, wissels en wedstrijdklok. `core/physics.js` berekent stappen op een veld van 840 × 480 bij 120 Hz. `core/replay.js` gebruikt dezelfde stappen met opgeslagen regelversie en controlewaarden. |
+| AI | `core/ai.js` kiest met tactiek, spelerprofiel en simulatie een actie. Mens en computer gebruiken dezelfde schotverwerking. `core/penalties.js` behandelt strafseries. Bewaar de volgorde van toevalsgetallen, afronding en tijdstappen. |
+| Carrière | `world/career.js` maakt de wereld, verwerkt kalenderdagen en legt uitslagen vast. Competities, interlands, financiën, licenties, faciliteiten, transfers, contracten, training en scouting hebben eigen modules in `world/`. `ui/career.js` regelt weergave en acties. |
+| Parallel werk | `world/simulation-jobs.js` stuurt `advance`, `fixture` of `season` naar de worker. `world/browser-pool.js` verdeelt onafhankelijke wedstrijden over maximaal drie werkprocessen. Bij een geblokkeerde worker is lokale simulatie beschikbaar. Test beide routes. |
+
+## Bewaren en offline spelen
+
+`world/storage.js` beheert IndexedDB `soccer-stars-leagues-v1`, versie 1, objectstore `records`. Een carrière staat onder de eigen ID met metadata onder `meta/<id>` en eventueel `match/<id>`. Vrije duels en het toernooi gebruiken `match/free`, `cup16` en `match/cup16`. Bewaar de gezamenlijke transactie voor carrière, metadata en wedstrijd. `ssl-backup-1` ondersteunt JSON en gzip. Import valideert wereld en wedstrijd en maakt een aparte carrière. De voorkeuren voor geluid, publiek, beweging en formaties staan in localStorage. De browser bewaart gegevens per origin.
+
+`ui/install.js` registreert `./sw.js`. De build maakt bij elke versie een gesorteerde lijst en SHA-256 per spelbestand, met uitzondering van `sw.js` zelf en de serverconfiguratie `_headers`. De eerste 16 hextekens van de hash van deze JSON vormen de cachesleutel per scope. Behoud de exacte bytes, inclusief lettertypen, licenties, `.nojekyll` en regeleinden. Serveroptimalisaties die HTML, CSS of JS na de build herschrijven kunnen deze controle laten mislukken.
+
+De serviceworker vraagt de startpagina via `./` op om redirects te voorkomen. Hij controleert de inhoud voor opslag en kan ontbrekende logo's of vlaggen later ophalen. Alleen een vrij hoofdmenu met één spelvenster activeert direct een wachtende update. De actieve versie blijft tijdens een wedstrijd beschikbaar. Test na wijzigingen ook opgeslagen duels, een tweede venster en een offline herstart.

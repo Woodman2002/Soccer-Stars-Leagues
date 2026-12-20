@@ -1,0 +1,50 @@
+# Soccer Stars Leagues
+
+Nederlandstalig schijfjesvoetbal met clubcarrière, los duel, pass & play, oefenveld, eigen competitie en landentoernooi. Het spel draait volledig in de browser. GitHub `main` bevat de bron, de bouwstap en één gecontroleerde distributie voor Pages.
+
+## Nieuwe Codex-taak
+
+Gebruik de checkout van [Woodman2002/Soccer-Stars-Leagues](https://github.com/Woodman2002/Soccer-Stars-Leagues). Lees [AGENTS.md](AGENTS.md) en de [startskill](.agents/skills/soccer-stars-start/SKILL.md). Voer vanuit de projectmap uit
+
+```bash
+git remote get-url origin
+bash tools/install.sh
+git rev-parse HEAD origin/main
+cat VERSION
+```
+
+De twee commitnummers horen bij aanvang gelijk te zijn. Het script haalt main op, controleert de werkmap, werkt een schone achterlopende checkout via fast-forward bij en bouwt uit de bron. Bij een afwijkende geschiedenis, lokale wijzigingen of een mislukte fetch stopt het zonder werk weg te gooien. Een afwijkende distributie blokkeert de installatie. Onderzoek de verschillen met Git. Gebruik voor een onafhankelijke nieuwe taak zo nodig `git worktree add --detach ../ssl-actueel origin/main` na een geslaagde fetch.
+
+Tijdens bestaand werk en vóór oplevering controleert `bash tools/install.sh --check` of de actuele main in de werkende tak zit. Deze controle laat eigen wijzigingen intact. Integreer eventuele nieuwere wijzigingen en test opnieuw. Alleen met een geslaagde fetch kun je de actuele GitHub-versie bevestigen.
+
+## Ontwikkelen en testen
+
+De bouwstap gebruikt uitsluitend Python 3.10+ en de standaardbibliotheek. De installatie gebruikt ook Bash en Git. De tests gebruiken Node.js 24, Python Playwright en Chrome of Chromium. Vanuit een schone Python-omgeving installeer je de testafhankelijkheid met `python3 -m pip install -r tests/requirements.txt`. Zonder systeembrowser kan Playwright zijn eigen browser installeren met `python3 -m playwright install chromium`.
+
+```bash
+python3 tools/build.py
+python3 -m unittest discover -s tests -v
+node --test tests/engine.test.mjs
+python3 tests/browser.py
+```
+
+Voor handmatige controle gebruik je `python3 -m http.server 3000 --bind 127.0.0.1 --directory dist/site` en open je [localhost](http://127.0.0.1:3000/). Gebruik een apart browserprofiel voor tests. Een actieve serviceworker kan een oudere versie blijven aanbieden tot het spel op het hoofdmenu staat en andere spelvensters gesloten zijn. Verwijder geen opslag van spelers om een test uit te voeren.
+
+| Locatie | Bedoeling |
+| --- | --- |
+| [src/](src/) | Bewerken van JavaScript, inclusief serviceworker en bundelvolgorde |
+| [public/](public/) | HTML, CSS, manifest, headers, afbeeldingen, geluid, fonts en licenties |
+| [docs/architectuur.md](docs/architectuur.md) | Afhankelijkheden, invoer, simulatie, opslag en offlinegedrag |
+| [docs/overdracht.md](docs/overdracht.md) | Verificatie van de omzetting, Cloud-installatie en herstel |
+| [tests/](tests/) | Installatie-, distributie-, spel- en browsertests |
+| `dist/site/`, `dist/modules.json`, `dist/*.zip` | Vervangbare uitvoer, uitgesloten van Git |
+
+## Update voor Pages
+
+1. Bewerk de bron. Bij een nieuw spelversienummer pas je [VERSION](VERSION) en het zichtbare versielabel in [landing.js](src/ui/landing.js) samen aan. Verwijder dan de vorige gecontroleerde ZIP uit de actuele Git-map met `git rm -- <oude-bestandsnaam>`. De vorige commit blijft herstelbaar.
+2. Draai `python3 tools/build.py --release` om de site en de ZIP opnieuw te maken en de distributie in de projectmap bij te werken. Voor wijzigingen die alleen de ontwikkelomgeving raken volstaat `python3 tools/build.py --check-release`.
+3. Voer de volledige tests hierboven uit en controleer met `python3 tools/build.py --check-release` de paden en inhoud van de ene GitHub-export. Voer de laatste Git-controle uit. Commit bron, eventuele versieaanpassing en bijbehorende export samen.
+4. Lever `dist/Soccer-Stars-Leagues-<VERSION>-Pages.zip` op. In Cloudflare Pages kan die ZIP direct naar **Direct Upload**. De ZIP bevat `index.html`, `_headers`, `.nojekyll`, het manifest en de serviceworker op het hoogste niveau. Bij een Git-koppeling zijn het bouwcommando `python3 tools/build.py --check-release` en de uitvoermap `dist/site`.
+5. Controleer op het vaste HTTPS-adres de zichtbare versie, wacht op **Gereed voor offline spelen**, schakel het netwerk uit, herlaad en open een duel. Bewaar bij een verhuizing van domein vooraf een carrière-export.
+
+De [GitHub Actions-workflow](.github/workflows/deploy.yml) controleert de distributie en tests voor pull requests naar main en updates van main. Alleen main kan via deze workflow naar GitHub Pages publiceren. De ZIP in de projectmap blijft beschikbaar voor bestaande installaties die een ZIP verwachten. De bouwstap leest hem alleen ter vergelijking. ZIP-selectie op naam of datum is niet nodig.

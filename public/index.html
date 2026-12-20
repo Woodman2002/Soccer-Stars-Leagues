@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111d25"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Soccer Stars"><meta name="mobile-web-app-capable" content="yes"><title>Soccer Stars Leagues</title><link rel="icon" href="./assets/icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-180.png"><link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./ui/style.css"><link rel="stylesheet" href="./ui/clubhouse.css"><link rel="stylesheet" href="./ui/season.css"><link rel="stylesheet" href="./ui/matchday.css"><link rel="stylesheet" href="./ui/desk.css"><link rel="stylesheet" href="./ui/touchline.css"></head>
+<body><header class="mast"><button class="brand" data-act="home" aria-label="Naar de speelkamer"><img src="./assets/mark31.svg" alt=""><span>SOCCER STARS <em>LEAGUES</em></span></button><button class="help" data-act="help" aria-label="Spelregels">?</button></header><main id="app"><div id="startup" class="busy" role="status">Soccer Stars Leagues openen…</div></main><dialog id="sheet"></dialog><div id="toast" role="status" hidden></div><script>
+// Tracking parameters are irrelevant to the game. Keep the same origin and path.
+try {
+ if(location.search)history.replaceState(history.state,'',location.pathname+location.hash);
+} catch {}
+function bootHelp(){
+ const el=document.querySelector('#startup, #app > .busy');if(!el)return;
+ el.innerHTML='<p>Het laden duurt langer dan verwacht. Controleer je verbinding en open de vaste link van het spel.</p><button id="restart">Opnieuw laden</button>';
+ document.getElementById('restart').onclick=async()=>{try{const reg=await navigator.serviceWorker?.getRegistration();if(reg)await reg.update()}catch{}location.reload()};
+}
+function bootFailed(){
+ if(!document.getElementById('startup'))return;
+ try{
+  const key='ssl-retry:'+location.pathname;
+  if(navigator.onLine && Date.now()-Number(sessionStorage.getItem(key))>60000){
+   sessionStorage.setItem(key,String(Date.now()));
+   location.reload();return;
+  }
+ }catch{}
+ bootHelp();
+}
+window.addEventListener('online',()=>{if(document.getElementById('startup'))location.reload()});
+window.bootTimer=setTimeout(bootHelp,12000);
+</script><script onerror="bootFailed()" type="module" src="./ui/game.js"></script></body></html>

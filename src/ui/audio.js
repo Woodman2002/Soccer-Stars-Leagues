@@ -1,0 +1,195 @@
+// ui/audio.js
+const modUiAudio=(()=>{
+const paths={
+ awayGoal:new URL('../assets/sound/awayGoal.mp3',import.meta.url),
+ ball:new URL('../assets/sound/ball.mp3',import.meta.url),
+ bed:new URL('../assets/sound/bed.mp3',import.meta.url),
+ disc:new URL('../assets/sound/disc.mp3',import.meta.url),
+ finish:new URL('../assets/sound/finish.mp3',import.meta.url),
+ fluiten:new URL('../assets/sound/fluiten.mp3',import.meta.url),
+ goal:new URL('../assets/sound/goal.mp3',import.meta.url),
+ miss:new URL('../assets/sound/miss.mp3',import.meta.url),
+ near:new URL('../assets/sound/near.mp3',import.meta.url),
+ post:new URL('../assets/sound/post.mp3',import.meta.url),
+ roar:new URL('../assets/sound/roar.mp3',import.meta.url),
+ save:new URL('../assets/sound/save.mp3',import.meta.url),
+ shot:new URL('../assets/sound/shot.mp3',import.meta.url),
+ stands:new URL('../assets/sound/stands.mp3',import.meta.url),
+ whistle:new URL('../assets/sound/whistle.mp3',import.meta.url)
+};
+const clips={roar:.80,save:.27,finish:.22,disc:.20,post:.38,miss:.28,stands:.05,bed:.13,goal:.87,awayGoal:.75,near:.33,shot:.47,ball:.72,whistle:.21,fluiten:.31};
+const audience=new Set(['bed','goal','awayGoal','near','fluiten','save','roar','miss','stands']);
+let goals=0,lastGoal,chant,epoch=0;
+let engine,master,crowd,enabled=true,crowdLevel=2,lastHit=0,reaction;
+const banks=new WeakMap(),playing=new Set();const output21=new WeakMap();
+try{
+ enabled=localStorage.getItem('ssl-sound')!=='off';
+ const v=localStorage.getItem('ssl-terrace');if(['0','1','2'].includes(v))crowdLevel=+v;
+}catch{}
+const crowdLabel=()=>['uit','zacht','normaal'][crowdLevel];
+const soundOn=()=>enabled;
+function cycleCrowd(){
+ crowdLevel=(crowdLevel+1)%3;if(!crowdLevel)releaseReaction();
+ try{localStorage.setItem('ssl-terrace',crowdLevel)}catch{}
+}
+function loadSamples(ctx){
+ if(banks.has(ctx))return banks.get(ctx).ready;
+ const bank={};banks.set(ctx,bank);
+ bank.ready=Promise.allSettled(Object.keys(clips).map(async key=>{
+  const response=await fetch(paths[key]);
+  if(!response.ok)throw Error(key);
+  bank[key]=await ctx.decodeAudioData(await response.arrayBuffer());
+  if(key==='bed'&&ctx===engine)joinBed21(bank[key]);
+ }));
+ return bank.ready;
+}
+function unlockSound(){
+ if(!enabled)return;
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+  if(!engine){engine=new Audio();master=engine.createGain();
+   if(engine.createDynamicsCompressor){
+    const limiter=engine.createDynamicsCompressor();
+    limiter.threshold.value=-6;limiter.knee.value=4;limiter.ratio.value=12;
+    limiter.attack.value=.003;limiter.release.value=.15;
+    master.connect(limiter);limiter.connect(engine.destination);
+   }else master.connect(engine.destination);
+   loadSamples(engine)}
+  master.gain.value=.78;
+  if(!document.hidden&&['suspended','interrupted'].includes(engine.state))engine.resume().catch(()=>{});
+ }catch{}
+}
+function toggleSound(){
+ enabled=!enabled;try{localStorage.setItem('ssl-sound',enabled?'on':'off')}catch{}
+ if(enabled)unlockSound();else if(master){master.gain.value=0;stopStadium()}
+ return enabled;
+}
+function releaseReaction(){
+ if(!reaction)return;
+ const {amp,src}=reaction;reaction=null;
+ const t=engine.currentTime;amp.gain.setTargetAtTime(0,t,.035);src.stop(t+.18);
+}
+function openingWhistle(){
+ const id=++epoch,began=performance.now();
+ if(engine&&enabled)loadSamples(engine).then(()=>{if(id===epoch&&performance.now()-began<1200)stadium('whistle')});
+}
+function sample(ctx,output,key,gain,loop=false,rate=1){
+ const buffer=banks.get(ctx)?.[key];if(!buffer)return;
+ const src=ctx.createBufferSource(),amp=ctx.createGain();
+ src.buffer=buffer;src.loop=loop;
+ if(loop)src.loopStart=seams21.get(buffer)||0;
+ const vary=ctx===engine&&(key==='goal'||key==='awayGoal'||key==='roar'||key==='post'||key==='near');
+ src.playbackRate.value=rate*(vary?.976+noise21()*.048:1);amp.gain.value=gain;
+ src.connect(amp).connect(output);src.start(0,loop?src.loopStart+noise21()*(buffer.duration-src.loopStart):0);
+ if(ctx===engine){playing.add(src);output21.set(src,amp)}
+ src.onended=()=>{playing.delete(src);src.disconnect();amp.disconnect();if(reaction?.src===src)reaction=null};
+ return {src,amp};
+}
+function playStadiumEvent(ctx,output,event,strength=1,level=1){
+ const ambient=audience.has(event),volume=ambient?[0,.52,1][level]:1;
+ if(!volume)return;
+ const goal=['goal','awayGoal'].includes(event);
+ if(goal&&ctx===engine){
+  lastGoalAt21=ctx.currentTime;const pool=event==='goal'?['goal','roar','awayGoal']:['awayGoal','goal','roar'];
+  if(event==='awayGoal')strength*=.77;
+  event=pool[goals++%pool.length];
+  if(event===lastGoal)event=pool[goals%pool.length];
+  lastGoal=event;
+ }
+ const contact={rail:['disc',.16,.76]}[event];
+ const [key,gain,rate]=contact||[event,clips[event],1];if(!gain)return;
+ if(ambient&&ctx===engine)releaseReaction();
+ const played=sample(ctx,output,key,Math.min(.99,gain*volume*Math.min(1.3,Math.max(0,strength))),false,rate);
+ if(ambient&&ctx===engine)reaction=played;
+ return played;
+}
+function stadium(event,strength=1){
+ if(!enabled||document.hidden||engine?.state!=='running')return;
+ playStadiumEvent(engine,master,event,strength,crowdLevel);
+}
+// Cosmetische variatie heeft haar eigen stroom, onafhankelijk van wedstrijd en carrière.
+let take21=0,nextStand21=0,lastPost21=-Infinity,lastGoalAt21=-Infinity;
+function noise21(){
+ if(!take21)take21=(performance.now()*1000|0)||1;
+ take21=(Math.imul(take21,1664525)+1013904223)>>>0;
+ return take21/4294967296;
+}
+// De aanloop van het publieksbed is de tweede helft van de naad. Na de
+// overgang loopt de bron door bij het eerstvolgende sample van die aanloop.
+const seams21=new WeakMap();
+function joinBed21(b){
+ if(!b.getChannelData||b.duration<8)return;
+ const n=Math.floor(b.sampleRate*1.25);
+ for(let c=0;c<b.numberOfChannels;c++){
+  const a=b.getChannelData(c),last=a.length-n;
+  for(let i=0;i<n;i++){
+   const k=i/(n-1),f=k*k*(3-2*k);
+   a[last+i]=a[last+i]*(1-f)+a[i]*f;
+  }
+ }
+ seams21.set(b,n/b.sampleRate);
+}
+function shotSound21(m,slot){
+ const d=m.board[slot];
+ if(d)stadium('shot',.17+Math.min(1,Math.hypot(d.vx,d.vy)/990)*.93);
+}
+function penaltySound21(p){
+ const a=p.attempts.at(-1);
+ const event=a.result==='Raak'?(a.side?'awayGoal':'goal'):a.result==='Gered'?'save':a.result==='Paal'?'near':'miss';
+ stadium(event,p.stage==='done'?1.3:1);
+}
+function crowdBed(active,intensity=1){
+ const audible=active&&enabled&&crowdLevel&&!document.hidden&&engine?.state==='running';
+ if(!audible&&!crowd&&!chant)return;
+ if(audible&&!crowd)crowd=sample(engine,master,'bed',0,true,.98+.04*noise21());
+ if(!crowd)return;
+ const t=engine.currentTime,amount=audible?(crowdLevel===1?.5:1):0;
+ const duck=t-lastGoalAt21<2.8;
+ const stand=intensity>1.17&&!duck?amount*clips.stands:0;
+ // Een tribune valt af en toe in. Geen lus van hetzelfde korte gezang.
+ if(stand&&!chant&&t>=nextStand21){
+  chant=sample(engine,master,'stands',0,false,.97+noise21()*.06);
+  if(chant){
+   const current=chant,ended=current.src.onended;
+   current.src.onended=()=>{ended();if(chant===current)chant=null};
+   nextStand21=t+18+noise21()*22;
+  }
+ }
+ if(chant&&chant.level!==stand){chant.level=stand;chant.amp.gain.setTargetAtTime(stand,t,stand?.4:.13)}
+ const level=amount*clips.bed*Math.min(1.5,intensity)*(duck?.6:1);
+ if(level!==crowd.level){const rising=level>(crowd.level??0);crowd.level=level;crowd.amp.gain.setTargetAtTime(level,t,rising?.32:.12)}
+}
+function stopStadium(fade=false){
+ epoch++;reaction=null;crowd=null;chant=null;lastHit=lastPost21=lastGoalAt21=-Infinity;
+ const smooth=fade&&engine?.state==='running'&&!document.hidden&&enabled;
+ for(const src of playing){
+  try{
+   if(smooth){
+    const t=engine.currentTime,amp=output21.get(src);
+    amp.gain.setTargetAtTime(0,t,.005);
+    src.stop(t+.032);
+   }else{src.stop();src.disconnect()}
+  }catch{}
+ }
+ if(!smooth)playing.clear();
+}
+function impactSound(kind,a,b,speed){
+ if(!enabled||speed<48||!engine)return;
+ // Een botsing vlak vóór paalcontact mag de klank van de paal niet onderdrukken.
+ const post=kind==='post'&&a.side<0,t=engine.currentTime;
+ if(t-(post?lastPost21:lastHit)<.048)return;
+ if(post)lastPost21=t;
+ lastHit=t;
+ const event=kind==='disc'?(a.side<0||b?.side<0?'ball':'disc'):kind;
+ stadium(event,Math.min(1,Math.max(.18,speed/620)));
+}
+if(typeof document!=='undefined')document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){
+  stopStadium();
+  engine?.suspend().then(()=>{if(!document.hidden&&enabled)unlockSound()}).catch(()=>{});
+ }
+ else if(engine&&enabled)unlockSound();
+});
+
+return {shotSound21,penaltySound21,crowdBed,crowdLabel,cycleCrowd,impactSound,loadSamples,openingWhistle,playStadiumEvent,soundOn,stadium,stopStadium,toggleSound,unlockSound};
+})();

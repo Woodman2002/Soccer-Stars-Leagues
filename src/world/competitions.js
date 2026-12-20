@@ -1,0 +1,588 @@
+// world/competitions.js
+const modWorldCompetitions=(()=>{
+const {disqualified}=modWorldLicence;
+const {shuffle,hash,random}=modCoreRandom;
+const slots=[[3,1,1],[3,1,1],[2,1,1],[2,1,1],[2,1,1],[2,1,1],[1,1,1],[1,1,1]];
+const initialCo={Engeland:5.7,Italië:4.9,Spanje:4.65,Duitsland:4.35,Frankrijk:3.5,Nederland:3.2,Portugal:2.95,België:2.75};
+const euros=['Champions League','Europa League','Conference League'];
+const leagueDays=[27,34,48,55,62,76,83,90,104,111,118,132,139,146];
+const cupDays=[18,51,79,107,135,150],euDays=[37,65,93,121,128,143];
+const divName=d=>d===4?'Wachtkamer':'Divisie '+(d+1);
+function rounds(ids,twice=true){
+ const a=ids.slice();if(a.length%2)a.push(null);const out=[];
+ for(let r=0;r<a.length-1;r++){
+  const pairs=[];for(let i=0;i<a.length/2;i++){let x=a[i],y=a[a.length-1-i];if(x&&y)pairs.push((r+i)%2?[x,y]:[y,x])}
+  out.push(pairs);a.splice(1,0,a.pop());
+ }
+ return twice?out.concat(out.map(p=>p.map(([x,y])=>[y,x]))):out;
+}
+function table(ids,fixtures,teams,domestic=false){
+ const rows=Object.fromEntries(ids.map(id=>[id,{id,gp:0,w:0,d:0,l:0,gf:0,ga:0,pts:0}]));
+ if(domestic)for(const id of ids){
+  const n=teams[id]?.licence?.points;
+  if(n>0){rows[id].deduction=n;rows[id].pts=-n}
+ }
+ for(const f of fixtures){
+  if(!f.sc||f.withdrawn22||!rows[f.h]||!rows[f.a])continue;
+  for(const [i,id] of [f.h,f.a].entries()){
+   const r=rows[id],a=f.sc[i],b=f.sc[1-i];r.gp++;r.gf+=a;r.ga+=b;
+   if(f.forfeit14?.double){r.l++;continue}
+   if(a>b){r.w++;r.pts+=3}else if(a===b){r.d++;r.pts++}else r.l++;
+  }
+ }
+ return classify21(Object.values(rows),fixtures);
+}
+// Final sporting order. Compare only completed results. Each tied cohort has
+// its own mini-table. Purely provisional display order never breaks a tie.
+const sporting21=(a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf;
+function classify21(rows,fixtures){
+ rows.sort(sporting21);
+ for(let i=0,end;i<rows.length;i=end){
+  end=i+1;while(end<rows.length&&!sporting21(rows[i],rows[end]))end++;
+  if(end-i<2)continue;
+  const band=rows.slice(i,end),recs=new Map(band.map(r=>[r.id,{pts:0,gf:0,ga:0}]));
+  for(const f of fixtures){
+   if(!f.sc||f.withdrawn22||!recs.has(f.h)||!recs.has(f.a))continue;
+   for(const [s,id] of [f.h,f.a].entries()){
+    const x=recs.get(id),a=f.sc[s],b=f.sc[1-s];
+    x.gf+=a;x.ga+=b;x.pts+=f.forfeit14?.double?0:a>b?3:a===b?1:0;
+   }
+  }
+  const compare=(a,b)=>sporting21(recs.get(a.id),recs.get(b.id));
+  band.sort(compare);
+  for(let j=0,k;j<band.length;j=k){
+   k=j+1;while(k<band.length&&!compare(band[j],band[k]))k++;
+   if(k-j>1)for(let l=j;l<k;l++)band[l].shared21=i+j+1;
+  }
+  rows.splice(i,band.length,...band);
+ }
+ return rows;
+}
+function decided21(w,key,rows){
+ const job=w.tie21?.[key];if(!job?.done)return rows;
+ const order=new Map(job.ids.map((id,i)=>[id,i]));
+ for(const r of rows)if(job.contested.includes(r.id)){delete r.shared21;r.decided21=true}
+ return rows.sort((a,b)=>order.get(a.id)-order.get(b.id));
+}
+// Partition winners and losers recursively at sporting boundaries. When there
+// are byes, the unpaired team joins the side still requiring another match.
+// Pairings follow the chronology of fixtures, never names, ratings or ids.
+function resolve21(w,key,rows,cuts,days,meta,fixtures,cmp=null){
+ w.tie21??={};
+ let job=w.tie21[key];
+ if(!job){
+  const frontier=[],order=[...new Set(fixtures.flatMap(f=>[f.h,f.a]))];
+  for(let i=0,end;i<rows.length;i=end){
+   end=i+1;
+   while(end<rows.length&&(cmp?!cmp(rows[i],rows[end]):rows[i].shared21!=null&&rows[i].shared21===rows[end].shared21))end++;
+   if(end-i>1&&cuts.some(k=>k>i&&k<end)){
+    const cohort=new Set(rows.slice(i,end).map(r=>r.id));
+    const ids=order.filter(id=>cohort.has(id));
+    if(ids.length!==cohort.size)throw Error('Onvolledig programma voor beslissingsduel');
+    frontier.push({at:i,ids});
+   }
+  }
+  if(!frontier.length)return true;
+  job=w.tie21[key]={ids:rows.map(x=>x.id),contested:frontier.flatMap(x=>x.ids),frontier,cuts,days,meta,round:0};
+  schedule21(w,key,job);
+ }
+ return !!job.done;
+}
+function schedule21(w,key,job){
+ const {meta,round,days}=job;
+ const day=days[round];if(day==null||day<=w.day)throw Error('Geen geldige speeldag voor '+key);
+ for(const band of job.frontier){
+  const ids=band.ids;
+  band.games=[];
+  for(let i=0;i+1<ids.length;i+=2){
+   const f=fixture(w,day,ids[i],ids[i+1],meta.type,meta.code,round,true,{tie21:key,source21:meta.source,label21:meta.label});
+   band.games.push(f.id);
+  }
+ }
+ job.due=day;
+}
+function settle21(w){
+ for(const [key,job] of Object.entries(w.tie21||{})){
+  if(job.done||job.due!==w.day)continue;
+  const next=[];
+  const place=(at,ids)=>{
+   job.ids.splice(at,ids.length,...ids);
+   if(ids.length>1&&job.cuts.some(k=>k>at&&k<at+ids.length))next.push({at,ids});
+  };
+  for(const {games,ids,at} of job.frontier){
+   const high=[],low=[];
+   for(const id of games){
+    const game=w.fixtures.find(f=>f.id===id);
+    if(!game?.winner)throw Error('Beslissingsduel zonder winnaar');
+    high.push(game.winner);low.push(game.winner===game.h?game.a:game.h);
+   }
+   if(ids.length%2)(job.cuts.some(k=>k>at&&k<=at+high.length)?high:low).push(ids.at(-1));
+   place(at,high);place(at+high.length,low);
+  }
+  job.frontier=next;job.round++;
+  if(next.length)schedule21(w,key,job);else job.done=true;
+ }
+}
+function waitOrder21(w,c){
+ const ids=division(w,c,4);
+ const games=w.fixtures.filter(f=>f.type==='wait'&&f.code===c);
+ if(ids.length===2){
+  const final=games.find(f=>!f.pool21&&f.stage===1);
+  if(final?.winner)return [final.winner,final.winner===final.h?final.a:final.h];
+ }
+ return decided21(w,'wait:'+c,table(ids,games,w.teams)).map(r=>r.id);
+}
+function domesticTies21(w){
+ for(const c in initialCo)for(let d=0;d<=4;d++){
+  const wait=d===4;
+  if(wait&&division(w,c,d).length<3&&!w.fixtures.some(f=>f.code===c&&f.pool21))continue;
+  const code=wait?c:c+'/'+d,source=wait?'wait':'league';
+  const ff=w.fixtures.filter(f=>f.type===source&&f.code===code),key=source+':'+code;
+  const rows=table(division(w,c,d),ff,w.teams,!wait);
+  // Final ranking affects the merit payment in addition to sporting places.
+  const cuts=rows.slice(1).map((_,i)=>i+1);
+  resolve21(w,key,rows,cuts,wait&&rows.length>64?[147,148,149,151,153,155,157]:wait&&rows.length>8?[147,148,151,153,155,157]:[148,153,157],{type:'decider',source,code,label:c+' · '+divName(d)},ff);
+ }
+}
+function europeTies21(w,k,groups,ff){
+ let pending=false;
+ groups.forEach((g,i)=>{
+  const games=ff.filter(f=>f.group===i);
+  if(!resolve21(w,'euro:'+k+':'+i,table(g.filter(id=>!w.teams[id].pending22),games,w.teams),[groups.length===4?1:2],[100,102],{type:'decider',source:'euro',code:String(k),label:euros[k]+' · groep '+String.fromCharCode(65+i)},games))pending=true;
+ });
+ return pending;
+}
+function customTies21(w){
+ const games=w.fixtures.filter(f=>f.type==='custom');
+ if(!games.every(f=>f.sc))return;
+ resolve21(w,'custom',table(w.custom,games,w.teams),[1],[w.day+3,w.day+6,w.day+9],{type:'decider',source:'custom',code:'Eigen competitie',label:'Titel eigen competitie'},games);
+}
+
+function ranking(w){const byYear=(a,b)=>{for(const y of w.co.slice(-5).reverse()){const d=(y[b.country]||0)-(y[a.country]||0);if(d)return d}return 0};return Object.keys(initialCo).map(c=>({country:c,points:w.co.slice(-5).reduce((s,y)=>s+(y[c]||0),0),last:w.co.at(-1)[c]})).sort((a,b)=>Math.round((b.points-a.points)*1000)||byYear(a,b))}
+function tickets(order,rank,cup){
+ const [nc,ne,nf]=slots[rank],cl=order.slice(0,nc),rest=order.filter(x=>!cl.includes(x));
+ const el=cup&&!cl.includes(cup)?[cup,...rest.filter(x=>x!==cup).slice(0,ne-1)]:rest.slice(0,ne);
+ return [cl,el,rest.filter(x=>!el.includes(x)).slice(0,nf)];
+}
+function drawGroups(ids,teams,seed,groups=Math.ceil(ids.length/4)){
+ const r=random(seed),n=groups;let best=null,cost=Infinity;
+ for(let trial=0;trial<100;trial++){
+  const a=shuffle(ids,r),groups=Array.from({length:n},(_,i)=>a.length===n*4?a.slice(i*4,i*4+4):a.filter((_,j)=>j%n===i));
+  const clashes=groups.reduce((s,g)=>s+g.length-new Set(g.map(id=>teams[id].country)).size,0);
+  if(clashes<cost){best=groups;cost=clashes}if(!clashes)break;
+ }
+ return best;
+}
+function fixture(w,day,h,a,type,code,stage=0,ko=false,extra={}){
+ const f={id:'f'+w.seq++,day,h,a,type,code,stage,ko,...extra};w.fixtures.push(f);return f;
+}
+function pairs(w,ids,day,type,code,stage,ko=true){
+ const a=shuffle(ids,random(hash([w.seed,w.year,day,type,code].join('/'))));
+ for(let k=0;k<a.length-1;k+=2)fixture(w,day,a[k],a[k+1],type,code,stage,ko);
+}
+function division(w,c,d){return Object.values(w.teams).filter(t=>t.country===c&&t.division===d&&!t.pending22).map(t=>t.id)}
+function standings(w,c,d){
+ if(d===4){
+  const pool=division(w,c,4),ff=w.fixtures.filter(f=>f.type==='wait'&&f.code===c);
+  const rows=decided21(w,'wait:'+c,table(pool,ff,w.teams));
+  if(pool.length===2&&ff.some(f=>!f.pool21&&!f.withdrawn22&&f.winner&&f.stage===1)){
+   const winner=ff.find(f=>!f.pool21&&!f.withdrawn22&&f.winner&&f.stage===1).winner;
+   for(const r of rows)delete r.shared21;
+   rows.sort((a,b)=>Number(b.id===winner)-Number(a.id===winner));
+  }
+  return rows;
+ }
+ const code=c+'/'+d;return decided21(w,'league:'+code,table(division(w,c,d),w.fixtures.filter(f=>f.type==='league'&&f.code===code),w.teams,d<4))}
+// Registration is exclusive: a club in preparation may trade, but has no
+// cup bye or promotion rights. Only regenerate the unplayed national draw.
+// A borrowed player is registered here. Outgoing loans live at the
+// borrowing club. A player cannot count for both.
+function eligible22(w,t){
+ return !!t&&!['stand','medical','training'].some(k=>t.absent9?.includes(k))&&
+  t.roster.filter(p=>p.contract>0&&p.loan?.owner!==t.id&&!(p.injuredUntil>w.day||p.suspended20>w.day)).length>=5;
+}
+function enrol22(w,t){
+ if(w.finished||w.custom||!t?.pending22||t.division!==4||w.day>=cupDays[0]||
+    w.teams[t.id]!==t||!eligible22(w,t))return false;
+ const matches=f=>f.code===t.country&&(f.type==='wait'||f.type==='cup'&&f.stage===0);
+ if(w.fixtures.some(f=>matches(f)&&f.sc))return false;
+ delete t.pending22;delete t.insolvent22;
+ w.fixtures=w.fixtures.filter(f=>!matches(f));
+ waitSetup21(w,t.country);
+ modWorldDeals.news20(w,'Competitie',t.name+' is ingeschreven voor de wachtcompetitie en de beker van '+t.country+'.',t.id);
+ return true;
+}
+// Plan every division against the same immutable finish. A financial exit
+// already consumes a relegation place. A forced mover cannot move again.
+function placement11(w,t,from,reason,source,year=w.year){
+ const event={year,day:w.day,country:t.country,id:t.id,from,to:t.division,reason,source};
+ (w.placements11??=[]).push(event);
+ modWorldDeals.news20(w,'Competitie',t.name+' · '+reason,t.id);
+}
+function reseat11(w,positions){
+ const exits=new Map((w.withdrawals22||[]).filter(x=>x.year===w.year).map(x=>[x.club,x.division]));
+ const original=t=>positions[t.id]?.division??exits.get(t.id)??t.division;
+ const next=w.year+1;
+ for(const [country,tiers] of Object.entries(w.pyramid)){
+  const local=Object.values(w.teams).filter(t=>t.country===country);
+  const forced=local.filter(t=>disqualified(t)||exits.has(t.id));
+  const provisional=new Map(local.map(t=>[t.id,positions[t.id]?.next??t.division]));
+  for(const t of local){
+   const from=original(t);
+   t.division=t.pending22||exits.has(t.id)||t.licence?.action==='bankrupt'?4:
+    t.licence?.action==='drop'?Math.min(4,from+1):from;
+   if(forced.includes(t))placement11(w,t,from,t.licence?.action==='bankrupt'?
+    'Faillissement. De competitieplaats vervalt.':t.licence?.action==='refuse'?'Licentie geweigerd voor promotie en Europees voetbal.':from===4?'Geen recht op promotie door de licentie-uitspraak.':
+    'Licentiebesluit vanuit '+divName(from)+' naar '+divName(t.division)+'.',undefined,next);
+  }
+  for(let d=0;d<4;d++){
+   const eligible=(id,level)=>{
+    const t=w.teams[id];
+    return t&&!t.pending22&&t.division===level&&!disqualified(t)&&!positions[id]?.uncontested22;
+   };
+   const incumbents=tiers[d].filter(id=>w.teams[id]?.division===d&&!w.teams[id].pending22);
+   const candidates=tiers[d+1].filter(id=>eligible(id,d+1));
+   const playoff=w.fixtures.find(f=>f.type==='playoff'&&f.code===country&&f.stage===d);
+   const rights=[];
+   if(tiers[d+1].length>=2&&eligible(tiers[d+1][0],d+1))rights.push(tiers[d+1][0]);
+   if(playoff&&playoff.winner===playoff.a&&eligible(playoff.a,d+1))rights.push(playoff.a);
+   // Financial relegations and withdrawals have priority over the bottom
+   // sporting place. Keep the play-off result whenever a place is at stake.
+   const occupied=local.filter(t=>t.division===d&&!t.pending22).length;
+   const up=Math.min(candidates.length,Math.max(8-occupied,rights.length));
+   const down=Math.max(0,occupied+up-8);
+   const promoted=rights.concat(candidates.filter(id=>!rights.includes(id))).slice(0,up);
+   const relegated=incumbents.slice().reverse();
+   if(down&&playoff&&promoted.includes(playoff.a)&&relegated.includes(playoff.h)){
+    // If the direct place has already gone to an exit, the losing host
+    // remains liable for the separate play-off place.
+    relegated.splice(relegated.indexOf(playoff.h),1);relegated.unshift(playoff.h);
+   }
+   for(const id of relegated.slice(0,down))w.teams[id].division=d+1;
+   for(const id of promoted)w.teams[id].division=d;
+  }
+  for(const t of local){
+   const record=positions[t.id],from=original(t);
+   if(!record||forced.includes(t)||provisional.get(t.id)===t.division)continue;
+   const cause=forced.find(x=>original(x)===Math.min(from,t.division))||forced.find(x=>original(x)<=from)||forced[0];
+   if(cause)record.vacancy=cause.id;
+   const reason=t.division<from?'Extra promotie naar '+divName(t.division)+' op basis van plaats '+record.place+'.':
+    t.division===from?'Behoud van de plaats in '+divName(from)+' na de licentiecontrole.':
+    'Degradatie naar '+divName(t.division)+' volgens de definitieve bezetting.';
+   placement11(w,t,from,reason,cause?.id,next);
+  }
+ }
+}
+
+// Only an actual shortage admits an independent regional applicant. Its
+// balance sheet, ground and contracted players never pass to an old club.
+function applicant11(w,country,d){
+ const registry=w.applicants11??=[];
+ const count=registry.length,id='c'+(1000000+count);
+ const towns={Nederland:'Drechtstad',Engeland:'Westbrook',België:'Rivieren',Portugal:'Vila Verde',Italië:'Borgo Alto',Duitsland:'Lindenfeld',Spanje:'Puerto Norte',Frankrijk:'Valmont'};
+ const n=1+registry.filter(k=>w.teams[k].country===country).length;
+ let name='FC '+towns[country]+(n===1?'':' '+n);
+ while(Object.values(w.teams).some(t=>t.name===name))name+=' B';
+ const rating=Math.max(25,Math.round(w.strength[country][4]-5));
+ const short=towns[country].slice(0,2).toUpperCase()+n;
+ const t=modCorePlayers.teamFrom({id,name,country,short,rating,division:d},w.seed);
+ t.roster.length=7;
+ t.facilities={maintenance:6,stand:0,training:0,medical:0,scouting:0,commerce:0};
+ t.academy=0;t.absent9=['academy','scouting','commerce'];
+ const ground=Math.round(modWorldFacilities.capacity[0]*.046)+30+36;
+ const reserve=Math.round(modCorePlayers.valueFrom(rating)*.5);
+ const fees=Math.ceil(t.roster.reduce((s,p)=>s+modCorePlayers.wage(p),0));
+ t.cash=0;t.start9=0;
+ // No previous professional reporting year. The capital deposit and
+ // invoices below belong exclusively to the current open books.
+ t.ledger={opening:0,closing:0,other:0,preEntry11:true};
+ t.applicant11={year:w.year,day:w.day,capital:ground+reserve+fees+2,ground,fees,source:'Ledeninleg',licence:2,players:t.roster.length};
+ registry.push(id);w.teams[id]=t;
+ modWorldFinance.openBooks(t);
+ modWorldDeals.post20(t,'ownerCapital21',t.applicant11.capital);
+ modWorldDeals.post20(t,'stadium9',-ground);
+ t.cash-=fees;modWorldFinance.flow(t,'fees',fees);
+ modWorldFinance.licence9(w,t);
+ placement11(w,t,4,'Geen speelgerechtigde opvolger. Regionale inschrijving in '+divName(d)+' met '+modWorldMarket.cash(t.applicant11.capital)+' ledeninleg. '+modWorldMarket.cash(ground)+' voor de accommodatie, '+modWorldMarket.cash(fees)+' tekengeld voor zeven spelers en '+modWorldMarket.cash(2)+' bondskosten.');
+ return t;
+}
+function completeField11(w,c,last={}){
+ let added=false;
+ for(let d=0;d<4;d++){
+  const places=8-division(w,c,d).length;
+  if(!places)continue;
+  const prior=id=>last[id].division*100+last[id].place;
+  const successors=division(w,c,d+1).filter(id=>last[id]&&!last[id].uncontested22&&last[id].division<=d+1&&!disqualified(w.teams[id])&&
+   !['drop','bankrupt','refuse'].includes(last[id].licence?.action)).sort((a,b)=>prior(a)-prior(b));
+  for(let k=0;k<places;k++){
+   const id=successors[k];
+   if(!id){applicant11(w,c,d);added=true;continue}
+   const t=w.teams[id],r=last[id];
+   t.division=r.next=d;
+   if(w.history[0]?.club===id)w.history[0].nextDivision=d;
+   placement11(w,t,r.division,(d===r.division?'Behoud van de plaats in ':'Extra promotie naar ')+divName(d)+' na de inschrijvingscontrole.');
+  }
+ }
+ if(added&&w.day>0){modWorldDeals.init17(w);modWorldDeals.init20(w);modWorldBirthdays.birthdays(w,true)}
+}
+function registration22(w){
+ const news=[],affected=new Set(),review=new Set(),last=w.history[0]?.clubs||{};
+ for(const t of Object.values(w.teams)){
+  const relevant=t.id===w.owner21?.active||t.id===w.club;
+  if(t.pending22){
+   if(enrol22(w,t)){
+    if(relevant)news.push(t.name+' doet mee aan de wachtcompetitie.');
+   }else if(relevant)news.push(t.name+' is bij de controle niet toegelaten. Bekijk in de kalender wat dit betekent voor de wachtcompetitie.');
+  }else if(!eligible22(w,t)){
+   affected.add(t.country);
+   const from=t.division;
+   t.pending22=true;t.division=4;
+   if(last[t.id]){
+    last[t.id].next=4;
+    if(w.history[0].club===t.id)w.history[0].nextDivision=4;
+   }
+   placement11(w,t,from,'Inschrijving geweigerd wegens ontbrekende spelers of basisvoorzieningen.');
+   if(w.entries?.some(g=>g.includes(t.id)))review.add(t.country);
+   const msg=t.name+' mist de licentie. Vereist zijn vijf inzetbare spelers, stadion, trainingsveld en medische zorg.';
+   modWorldDeals.news20(w,'Competitie',msg,t.id);
+   if(relevant)news.push(msg);
+  }
+ }
+ for(const c of affected){
+  // Withdrawals precede every official match. Use only a previous sporting
+  // finish to succeed a withdrawing club. No first-year administrative seed.
+  completeField11(w,c,last);
+  w.fixtures=w.fixtures.filter(f=>f.sc||!(f.type==='league'&&f.code.startsWith(c+'/')||
+    ['cup','wait'].includes(f.type)&&f.code===c||f.type==='friendly'&&(w.teams[f.h]?.pending22||w.teams[f.a]?.pending22)));
+  leagueSetup22(w,c);waitSetup21(w,c);
+ }
+ if(review.size)replaceEurope11(w,last);
+ return news;
+}
+function waitSetup21(w,c){
+ const wait=division(w,c,4);
+ // If more than 64 clubs enter, reduce to 64 first and play the
+ // second qualifier on day 20. Both dates precede the regular calendar.
+ const size=Object.values(w.teams).filter(t=>t.country===c&&!t.pending22).length;
+ const excess=Math.max(0,size-(size>64?64:32));
+ const priority=id=>{
+  const r=w.history[0]?.clubs?.[id];
+  return (r?.division??4)*1000+(r?.place||999);
+ };
+ const field=(size>64?wait.slice().sort((a,b)=>priority(b)-priority(a)):wait).slice(0,excess*2);
+ for(let d=3;d>=0&&field.length<excess*2;d--){
+  const ids=division(w,c,d).sort((a,b)=>w.teams[a].prestige-w.teams[b].prestige);
+  field.push(...ids.slice(0,excess*2-field.length));
+ }
+ pairs(w,field,cupDays[0],'cup',c,0);
+ if(wait.length>=3){
+  let lists=rounds(wait);
+  const dates=leagueDays.slice();
+  if(lists.length>dates.length)dates.push(22,31,45,58,86,99,114,124,138);
+  if(lists.length>dates.length)for(let day=size>64?21:20;day<=146;day++){
+   if(!dates.includes(day)&&!cupDays.includes(day)&&!euDays.includes(day))dates.push(day);
+  }
+  dates.sort((a,b)=>a-b);
+  if(lists.length>dates.length){
+   // A mass restart can exceed the number of dates for two legs. Play
+   // every opponent once, with at most one home/away game difference.
+   const n=wait.length;
+   const index=new Map(wait.map((id,i)=>[id,i]));
+   lists=rounds(wait,false).map(round=>round.map(([h,a])=>{
+    const delta=(index.get(a)-index.get(h)+n)%n;
+    const home=2*delta===n?index.get(h)<index.get(a):2*delta<n;
+    return home===(w.year%2===1)?[h,a]:[a,h];
+   }));
+  }
+  if(lists.length>dates.length||size>128)throw Error('Te weinig vrije speeldagen voor de wachtcompetitie.');
+  lists.forEach((list,k)=>{
+   const day=dates[Math.round(k*(dates.length-1)/(lists.length-1))];
+   list.forEach(([h,a])=>fixture(w,day,h,a,'wait',c,k,false,{pool21:true}));
+  });
+ }else if(wait.length===2){
+  const first=fixture(w,153,wait[0],wait[1],'wait',c,0);
+  fixture(w,157,wait[1],wait[0],'wait',c,1,true,{leg:first.id});
+ }
+}
+function leagueSetup22(w,c){
+  for(let d=0;d<4;d++){
+   const ids=shuffle(division(w,c,d),random(hash([w.seed,w.year,c,d].join('/'))));
+   rounds(ids).forEach((list,k)=>list.forEach(([h,a])=>fixture(w,d>0?({2:41,5:70,8:96}[k]??leagueDays[k]):leagueDays[k],h,a,'league',c+'/'+d,k)));
+  }
+}
+function setupSeason(w){
+ w.tie21={};w.euroByes22={};w.cupByes22={};
+ w.seq=0;w.fixtures=[];w.day=0;w.finished=false;w.euroGroups=[];w.winners={};w.pyramid={};w.friendlyCount=0;w.natGroups={};
+ for(const c of Object.keys(initialCo)){
+  completeField11(w,c,w.history[0]?.clubs||{});
+  leagueSetup22(w,c);waitSetup21(w,c);
+ }
+ europeSetup11(w);
+}
+function europeSetup11(w){
+ w.euroGroups=[];
+ (w.entries||[]).forEach((ids,k)=>{
+  const groups=drawGroups(ids,w.teams,hash(w.seed+'/'+w.year+'/'+k),k?2:4);w.euroGroups.push(groups);
+  groups.forEach((g,gi)=>rounds(g,false).forEach((list,j)=>list.forEach(([h,a])=>fixture(w,euDays[j],h,a,'euro',String(k),j,false,{group:gi}))));
+ });
+}
+function afterDomestic(w,day){
+ const active=id=>w.teams[id]&&!w.teams[id].pending22;
+ const walkovers=(w.withdrawals22||[]).filter(x=>x.year===w.year).flatMap(x=>x.voided);
+ const advancers=(type,code,stage)=>walkovers.filter(f=>f.code===code&&f.type===type&&f.stage===stage&&active(f.winner)).map(f=>f.winner);
+ for(const c of Object.keys(initialCo)){
+  const extra=day===37&&w.fixtures.some(f=>f.day===20&&f.type==='cup'&&f.code===c);
+  const cix=extra?0:cupDays.indexOf(day);
+  if(cix>=0){
+   const f=w.fixtures.filter(f=>f.type==='cup'&&f.code===c&&f.stage===cix&&(!extra||f.day===20));
+   let winners=f.map(x=>x.winner).filter(active).concat(advancers('cup',c,cix));
+   if(cix===0&&!extra){
+    const inPre=new Set([...winners,...f.flatMap(x=>[x.h,x.a])]);
+    winners=winners.concat(Object.values(w.teams).filter(t=>t.country===c&&!t.pending22&&!inPre.has(t.id)).map(t=>t.id));
+    if(winners.length===64){pairs(w,winners,20,'cup',c,0);continue}
+   }
+   if(cix<5){
+    // If fewer than 32 clubs remain, give the highest finishers byes.
+    // Carry them forward explicitly, so no club falls out of the bracket.
+    const byes=(w.cupByes22??={});
+    if(cix&&byes[c])winners.push(...byes[c]);
+    const n=Math.max(0,2*(winners.length-2**(4-cix)));
+    if(n<winners.length){
+     const score=id=>{const r=w.history[0]?.clubs?.[id];return (r?.division??w.teams[id].division)*100+(r?.place||99)};
+     winners.sort((a,b)=>score(b)-score(a));
+    }
+    byes[c]=winners.slice(n);
+    pairs(w,winners.slice(0,n),cupDays[cix+1],'cup',c,cix+1);
+   }
+   else if(winners[0])w.winners[c]=winners[0];else if(w.cupByes22?.[c]?.length===1)w.winners[c]=w.cupByes22[c][0];
+  }
+  if(day===157){
+   const wait=waitOrder21(w,c);
+   const tabs=Array.from({length:4},(_,d)=>standings(w,c,d).map(t=>t.id)).concat([wait]);
+   w.pyramid[c]=tabs;
+   for(let d=0;d<4;d++)if(tabs[d][6]&&tabs[d+1][1])fixture(w,161,tabs[d][6],tabs[d+1][1],'playoff',c,d,true);
+  }
+ }
+ const j=day===102?2:euDays.indexOf(day);
+ if(j>=0)w.euroGroups.forEach((groups,k)=>{
+  const code=String(k),ff=w.fixtures.filter(f=>f.type==='euro'&&f.code===code);
+  if(j===2){
+   if(ff.some(f=>f.stage===3)||w.euroByes22?.[k]||europeTies21(w,k,groups,ff))return;
+   (w.euroByes22??={})[k]=[];
+   const ranks=groups.map((g,i)=>decided21(w,'euro:'+k+':'+i,table(g.filter(id=>!w.teams[id].pending22),ff.filter(f=>f.group===i),w.teams)).map(r=>r.id));
+   const teams=ranks.length===4?ranks.map(r=>r[0]):[ranks[0][0],ranks[1][1],ranks[1][0],ranks[0][1]];
+   for(let i=0;i<4;i+=2){
+    if(!teams[i]||!teams[i+1]){
+     const survivor=teams[i]||teams[i+1];
+     if(survivor)w.euroByes22[k].push(survivor);
+     continue;
+    }
+    const first=fixture(w,euDays[3],teams[i+1],teams[i],'euro',code,3);
+    fixture(w,euDays[4],teams[i],teams[i+1],'euro',code,4,true,{leg:first.id});
+   }
+  }
+  if(j===4){
+   const wins=ff.filter(f=>f.stage===4).map(f=>f.winner).concat(advancers('euro',code,4),w.euroByes22?.[k]||[]).filter(active);
+   if(wins.length===2)fixture(w,euDays[5],wins[0],wins[1],'euro',code,5,true);
+   else if(wins.length===1)w.winners[euros[k]]=wins[0];
+  }
+  if(j===5){
+   const winner=ff.find(f=>f.stage===5)?.winner||advancers('euro',code,5)[0];
+   if(winner)w.winners[euros[k]]=winner;
+  }
+ });
+}
+function europeContribution(w){
+ if(!w.euroGroups.length)return null;
+ const points=Object.fromEntries(Object.keys(initialCo).map(c=>[c,0])),counts={...points};
+ const gain=(id,p)=>points[w.teams[id].country]+=p;
+ w.euroGroups.forEach((groups,k)=>{
+  const mult=[1,.6,.35][k],bonus=[2,1,.5][k];
+  const exits=(w.withdrawals22||[]).filter(x=>x.year===w.year&&x.cup===k).map(x=>x.club);
+  groups.flat().concat(exits).forEach(id=>{counts[w.teams[id].country]++;if(!k)gain(id,2)});
+  for(const f of w.fixtures.filter(f=>f.type==='euro'&&f.code===String(k)&&f.sc)){
+   const [a,b]=f.sc;if(!f.forfeit14?.double){gain(f.h,mult*(a>b?2:a===b?1:0));gain(f.a,mult*(b>a?2:b===a?1:0))}
+   if([3,5].includes(f.stage)){gain(f.h,bonus);gain(f.a,bonus)}
+   if(f.stage===5&&f.winner)gain(f.winner,bonus);
+  }
+ });
+ for(const c in points)points[c]=counts[c]?Math.round(1000*points[c]/counts[c])/1000:0;
+ return points;
+}
+// Allocate from the sporting finish, with the coefficient order frozen on
+// qualification day. A later registration failure cascades through tickets,
+// rather than assigning a Champions League berth straight to the first reserve.
+function europeanField11(w,countries,tiers,winners,year,preview=false){
+ const entries=[[],[],[]],spares=[],shortages=[0,0,0];
+ const eligible=id=>w.teams[id]&&!w.teams[id].pending22&&!disqualified(w.teams[id]);
+ countries.forEach((c,i)=>{
+  const order=tiers[c].flat(),cup=winners[c];
+  const initial=tickets(order,i,cup),valid=order.filter(eligible);
+  const groups=tickets(valid,i,eligible(cup)?cup:null);
+  const assigned=new Set(groups.flat());
+  spares.push(valid.filter(id=>!assigned.has(id)));
+  groups.forEach((arr,k)=>{
+   entries[k].push(...arr);
+   shortages[k]+=slots[i][k]-arr.length;
+   for(const id of arr)if(!initial[k].includes(id)){
+    const source=initial.flat().find(x=>!eligible(x));
+    const t=w.teams[id];
+    if(!preview)placement11(w,t,t.division,'Opvolger voor '+euros[k]+' volgens de geschoonde eindstand en bekeruitslag.',source,year);
+   }
+  });
+ });
+ // If an entire association lacks eligible successors, release the place
+ // in coefficient order. Never duplicate a participant or invent a result.
+ for(let k=0;k<3;k++){
+  while(shortages[k]>0&&spares.some(a=>a.length)){
+   for(const queue of spares){
+    if(!queue.length||!shortages[k])continue;
+    const id=queue.shift(),t=w.teams[id];
+    entries[k].push(id);shortages[k]--;
+    if(!preview)placement11(w,t,t.division,'Vrijgekomen Europees ticket voor '+euros[k]+' volgens de landenranglijst.',undefined,year);
+   }
+  }
+ }
+ return entries;
+}
+function replaceEurope11(w,last){
+ // Older saves did not persist the previous coefficient order. Their
+ // Conference list has one entry per country in qualification order.
+ const prior=(w.entries[2]||[]).map(id=>w.teams[id]?.country);
+ const countries=w.euOrder11??=(prior.length===slots.length&&new Set(prior).size===slots.length&&prior.every(c=>initialCo[c])?
+  prior:ranking(w).map(r=>r.country));
+ const tiers=Object.fromEntries(countries.map(c=>[c,[Object.keys(last).filter(id=>w.teams[id]?.country===c&&!last[id].uncontested22)
+  .sort((a,b)=>last[a].division-last[b].division||last[a].place-last[b].place)]]));
+ const old=w.entries;
+ const entries=w.entries=europeanField11(w,countries,tiers,w.history[0]?.winners||{},w.year);
+ // Keep every unaffected draw, match ID and venue. Only change the seats
+ // actually vacated, preferring successors from the same association.
+ if(entries.some((g,k)=>g.length!==old[k].length)){
+  w.fixtures=w.fixtures.filter(f=>f.type!=='euro'||f.sc);
+  europeSetup11(w);return;
+ }
+ entries.forEach((g,k)=>{
+  const changes=new Map(),newcomers=g.filter(id=>!old[k].includes(id));
+  for(const id of old[k].filter(id=>!g.includes(id))){
+   const same=newcomers.findIndex(j=>w.teams[j].country===w.teams[id].country);
+   changes.set(id,newcomers.splice(Math.max(0,same),1)[0]);
+  }
+  if(!changes.size)return;
+  w.euroGroups[k]=w.euroGroups[k].map(group=>group.map(id=>changes.get(id)||id));
+  for(const f of w.fixtures)if(f.type==='euro'&&f.code===String(k)&&!f.sc){
+   f.h=changes.get(f.h)||f.h;f.a=changes.get(f.a)||f.a;
+  }
+ });
+}
+function qualifying28(w){
+ return europeanField11(w,ranking(w).map(r=>r.country),w.pyramid,w.winners,w.year+1,true);
+}
+function updateEurope(w){
+ const countries=w.euOrder11=ranking(w).map(r=>r.country);
+ const entries=europeanField11(w,countries,w.pyramid,w.winners,w.year+1);
+ const points=europeContribution(w);
+ if(points){w.co.push(points);w.co=w.co.slice(-5)}
+ w.entries=entries;
+}
+return {qualifying28,reseat11,completeField11,eligible22,registration22,enrol22,waitSetup21,waitOrder21,resolve21,decided21,settle21,customTies21,domesticTies21,afterDomestic,cupDays,divName,division,drawGroups,euDays,europeContribution,euros,fixture,initialCo,leagueDays,pairs,ranking,rounds,setupSeason,slots,standings,table,tickets,updateEurope};
+})();

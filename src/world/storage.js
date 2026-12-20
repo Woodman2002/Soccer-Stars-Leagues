@@ -1,0 +1,402 @@
+// world/storage.js
+const modWorldStorage=(()=>{
+const {validStats}=modCoreMatchStats;
+const dbName='soccer-stars-leagues-v1';
+let connection;
+function database(){
+ if(!connection)connection=new Promise((resolve,reject)=>{
+  const req=indexedDB.open(dbName,1);
+  req.onupgradeneeded=()=>req.result.createObjectStore('records');
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+ });return connection;
+}
+async function request(mode,operation){
+ const db=await database();return new Promise((resolve,reject)=>{
+  const tx=db.transaction('records',mode),result=operation(tx.objectStore('records'));
+  tx.oncomplete=()=>resolve(result?.result);tx.onabort=tx.onerror=()=>reject(tx.error||Error('Opslaan mislukt'));
+ });
+}
+// The completed seasons and inactive players change only at the season boundary.
+// Cache the packed object by reference, preserving atomic writes of world + match.
+const compressed20=new WeakMap();
+async function pack20(w){
+ if(!w.globe20||w.history.length<4||typeof CompressionStream!=='function'||typeof DecompressionStream!=='function')return w;
+ const g=w.globe20;
+ let tag=compressed20.get(g.retired);
+ if(!tag||tag.year!==w.year||tag.length!==w.history.length){
+  const archivedDeals=(g.transfers||[]).filter(x=>x[0]<w.year);
+  const archive={history:w.history,retired:g.retired,awards:g.awards,yearly:g.yearly,archivedDeals};
+  const blob=await backupFile(archive);
+  tag={year:w.year,length:w.history.length,deals:archivedDeals.length,blob};compressed20.set(g.retired,tag)
+ }
+ const recent=(g.transfers||[]).filter(x=>x[0]>=w.year);
+ if(recent.length+tag.deals!==(g.transfers||[]).length)throw Error('De transferhistorie is gewijzigd. Bewaar eerst een back-up.');
+ return {...w,history:[],packed20:tag,globe20:{...g,retired:[],awards:[],yearly:[],...(g.transfers?{transfers:recent}:{})}}
+}
+async function unpack20(w){
+ if(!w?.packed20)return w;
+ const tag=w.packed20,p=await readBackupFile(tag.blob);
+ if(!Array.isArray(p.history)||tag.length!==p.history.length||tag.year!==w.year||!Array.isArray(p.retired))throw Error('Onvolledig seizoenarchief');
+ w.history=p.history;Object.assign(w.globe20,{retired:p.retired,awards:p.awards,yearly:p.yearly});
+ if(tag.deals!=null){
+  if(!Array.isArray(p.archivedDeals)||p.archivedDeals.length!==tag.deals)throw Error('Onvolledig transferarchief');
+  if(tag.deals)w.globe20.transfers=(w.globe20.transfers||[]).concat(p.archivedDeals);
+  compressed20.set(p.retired,tag)
+ }
+ delete w.packed20;return w
+}
+
+// Build 9 could keep a restarted club in liquidation if it had signed
+// fewer than five players. Restore only this known legacy case. No cash
+// is paid on load. The existing journal remains the source of the payable.
+function restartSave10(w){
+ if(w?.v!==1||!w.teams||!Array.isArray(w.estates22))return w;
+ for(const t of Object.values(w.teams)){
+  if(t?.insolvent22!==true||t.pending22!==true||t.founded21||t.bridge22||t.division!==4||
+     t.withdrawn22===w.year||t.bank10||!w.estates22.some(e=>e?.id===t.id&&!e.closed&&e.year<w.year))continue;
+  delete t.insolvent22;
+  const bills=t.unpaid22;
+  if(t.salaryDue22===undefined&&Array.isArray(bills)&&bills.length&&bills.every(x=>
+    x?.user===false&&x.text==='Salaris'&&Number.isSafeInteger(x.amount)&&x.amount>0))
+    t.salaryDue22=bills.reduce((n,x)=>n+x.amount,0);
+ }
+ return w;
+}
+const read=key=>request('readonly',s=>s.get(key)).then(unpack20).then(restartSave10);
+const keys=()=>request('readonly',s=>s.getAllKeys());
+const put=(key,value)=>request('readwrite',s=>s.put(value,key));
+const remove=key=>request('readwrite',s=>s.delete(key));
+const finite=Number.isFinite;
+const whole=Number.isInteger;
+const natural10=n=>Number.isSafeInteger(n)&&n>=0;
+function validBank10(w,t){
+ if(t.debt20!==undefined&&!natural10(t.debt20))return false;
+ const b=t.bank10;
+ if(b===undefined)return true;
+ if(!b||!natural10(b.year)||!b.year||b.year<w.year-1||b.year>w.year)return false;
+ if(b.closed===true)return b.borrowed===undefined&&b.negative===undefined&&b.day===undefined;
+ return b.closed===undefined&&natural10(b.day)&&b.day<=end16(w)&&(b.year<w.year||b.day<=w.day)&&
+  natural10(b.borrowed)&&natural10(b.negative);
+}
+const four12=(a,ok)=>Array.isArray(a)&&a.length===4&&a.every(ok);
+const rating12=x=>natural10(x)&&x>=1&&x<=99;
+const amount12=x=>finite(x)&&x>=0;
+function validHealth12(p){
+ const h=p.health21,m=p.med12,g=p.growth12,d=p.development;
+ if(h!=null&&(!Array.isArray(h)||h.length<5||h.length>6||!h.every(amount12)||h[2]>100))return false;
+ if(m!=null){
+  if(typeof m!=='object'||Array.isArray(m)||m.clear!=null&&!Number.isSafeInteger(m.clear)||
+     m.returnSpan!=null&&!natural10(m.returnSpan))return false;
+  const r=m.recent,i=m.injuries;
+  if(r!=null&&(!Array.isArray(r)||r.length>12||!r.every(x=>x&&natural10(x.year)&&natural10(x.day)&&
+   amount12(x.minutes)&&amount12(x.effort)&&typeof x.type==='string')))return false;
+  if(i!=null&&(!Array.isArray(i)||!i.every(x=>x&&natural10(x.year)&&natural10(x.day)&&natural10(x.days)&&
+   x.days>0&&typeof x.kind==='string'&&typeof x.club==='string'&&typeof x.context==='string'&&typeof x.recurrence==='boolean')))return false;
+ }
+ if(g!=null&&(!natural10(g.year)||!four12(g.base,rating12)||!four12(g.extra,p.school29?x=>amount12(x)&&x<=366:natural10)||!amount12(g.intl)||
+    !amount12(g.coaching??0)||!amount12(g.coached??0)||!amount12(g.loanMinutes??0)))return false;
+ if(d!=null){
+  if(!Array.isArray(d))return false;
+  let previous=0;
+  for(const a of d){
+   if(!a||!natural10(a.year)||a.year<=previous||!rating12(a.before)||!rating12(a.after))return false;
+   previous=a.year;
+   // Legacy snapshots did not preserve the four ratings or minutes.
+   if(a.attrs==null&&a.delta==null&&a.reasons==null)continue;
+   if(!four12(a.attrs,rating12)||!four12(a.delta,Number.isSafeInteger)||!amount12(a.minutes)||!amount12(a.intl)||
+    !Array.isArray(a.reasons)||!a.reasons.every(x=>typeof x==='string'))return false;
+  }
+ }
+ return true;
+}
+function validCourse12(w,t,b){
+ if(b==null)return true;
+ return !!t&&b.club===t.id&&typeof b.id==='string'&&Number.isSafeInteger(b.year)&&b.year===w.year&&
+  Object.hasOwn(modCorePlayers.attributes,b.attr)&&natural10(b.start21)&&b.start21<=w.day&&
+  b.due===b.start21+28&&b.due<=end16(w)&&natural10(b.trained21)&&natural10(b.rest21)&&
+  b.trained21+b.rest21<=7&&!b.completed12;
+}
+function clauses28(x){
+ return ['goal28','title28','europe28','sign28','releasePrice28','appearance','promotion','buyout','extra'].every(k=>x[k]==null||Number.isSafeInteger(x[k])&&x[k]>=0&&Number.isSafeInteger(x[k]*1000))
+}
+function validPlayer(p){
+ if(!p||!validHealth12(p)||!usage14.valid(p))return false;
+ if(p.market28!=null&&(!Array.isArray(p.market28)||p.market28.length!==3||!p.market28.every(finite)||p.market28[1]<0||Math.abs(p.market28[0])>p.market28[1]||Math.abs(p.market28[2])>2))return false;
+ if(p.terms20&&!clauses28(p.terms20))return false;
+ const marks24=p.life20?.marks24,block24=p.life20?.block24;
+ if(marks24!=null&&(!Array.isArray(marks24)||marks24.length>16||!marks24.every(x=>Number.isFinite(x)&&Math.abs(x)<=100)))return false;
+ if(block24!=null&&(!Object.hasOwn(modCorePlayers.attributes,block24.attr)||![block24.year,block24.day,block24.before,block24.after,block24.sessions,block24.rest].every(Number.isFinite)))return false;
+ const m=p?.mood17;
+ if(m?.plan14!=null&&(!natural10(m.plan14)||m.plan14>7))return false;
+ if(m&&(!natural10(m.chances14??0)||!natural10(m.starts14??0)||(m.starts14??0)>(m.chances14??0)))return false;
+ if(m?.previous14!=null&&(!finite(m.previous14)||m.previous14<0||m.previous14>1))return false;
+ if(p?.week17!=null&&(!finite(p.week17)||p.week17<=0))return false;
+ if(m!=null&&(!whole(m.role)||m.role<0||m.role>7||!whole(m.state)||m.state<0||m.state>3||
+  !Array.isArray(m.recent)||m.recent.length>10||!m.recent.every(x=>finite(x)&&x>=0&&x<=1)||
+  !whole(m.minutes)||m.minutes<0||!whole(m.eligible)||m.eligible<0||!whole(m.run)||m.run<0||!whole(m.year)))return false;
+ return p&&typeof p.id==='string'&&typeof p.name==='string'&&
+ ['power','aim','mass','stamina','fit','potential','age','contract'].every(k=>finite(p[k]))&&
+ ['power','aim','mass','stamina'].every(k=>p[k]>=1&&p[k]<=99)&&p.fit>=0&&p.fit<=100;
+}
+// Old saves do not require a construction queue. A scheduled upgrade must
+// have one matching job, otherwise it may never finish or be paid twice.
+function validProjects(w,teams){
+ const queue=w.buildQueue??[];
+ if(!Array.isArray(queue)||new Set(queue).size!==queue.length||
+  !queue.every(id=>typeof id==='string'&&Object.hasOwn(w.teams,id)&&w.teams[id].construction))return false;
+ const active=new Set(queue);
+ return teams.every(t=>{
+  const f=t.facilities,b=t.construction;
+  if(f!=null&&(typeof f!=='object'||Array.isArray(f)||!finite(f.maintenance??0)||(f.maintenance??0)<0))return false;
+  const levels={medical:f?.medical??0,stand:f?.stand??0,training:f?.training??0,academy:t.academy??0,commerce:f?.commerce??0,scouting:f?.scouting??0};
+  if(Object.values(levels).some(n=>!whole(n)||n<0||n>9))return false;
+  if(t.unpaid22!=null||t.salaryDue22!=null){
+   if(!Array.isArray(t.unpaid22)||!t.unpaid22.every(x=>Number.isFinite(x.amount)&&Number.isSafeInteger(Math.round(x.amount*1000))&&Math.round(x.amount*1000)/1000===x.amount&&x.amount>0&&typeof x.user==='boolean'&&typeof x.text==='string')||t.salaryDue22!==t.unpaid22.reduce((a,x)=>a+Math.round(x.amount*1000),0)/1000)return false;
+  }
+  if(t.absent9&&(!Array.isArray(t.absent9)||t.absent9.some(k=>!['academy','scouting','commerce'].includes(k)||levels[k]!==0)))return false;
+  const s=t.commerce9;
+  if(s&&(!whole(s.year)||!Array.isArray(s.covered)||!whole(s.remaining)||s.remaining<0||s.remaining>s.covered.length||!s.played||!Number.isFinite(s.deferred)||s.deferred<0||!whole(s.members)||s.members<0||s.members>s.capacity))return false;
+  for(const p of [s,t.pricing9])if(p&&(['ticket','pass','shirt','scarf','ask'].some(k=>p[k]!=null&&(!whole(p[k])||p[k]<0||p[k]>100000))||p.partner!=null&&!['vast','publiek','geen'].includes(p.partner)))return false;
+  if(b==null)return true;
+  return !w.custom&&!w.finished&&active.has(t.id)&&typeof b.kind==='string'&&Object.hasOwn(levels,b.kind)&&
+   b.level===(t.absent9?.includes(b.kind)?1:levels[b.kind]+2)&&b.level<=10&&whole(b.due)&&b.due>=w.day&&b.due<=320&&whole(b.maintenance)&&b.maintenance>=0;
+ });
+}
+// Estates predating itemisation contain only an aggregate. Never infer
+// a missing creditor, or pay out of an unbalanced or orphaned record.
+function validEstates11(w){
+ const list=w.estates22;
+ if(list==null)return true;
+ const eur=n=>Math.round(n*1000);
+ const money=n=>finite(n)&&natural10(eur(n))&&eur(n)/1000===n;
+ const amount=(rows,key)=>rows.reduce((s,x)=>s+eur(x[key]),0);
+ return Array.isArray(list)&&list.every((e,i)=>{
+  if(!e||!Object.hasOwn(w.teams,e.id)&&!Object.hasOwn(w.defunct22||{},e.id))return false;
+  if(!('creditors11' in e))return e.claims11==null&&e.paid11==null;
+  const c=e.creditors11,p=e.payments11;
+  if(!Array.isArray(c)||!Array.isArray(p)||![e.claims11,e.unpaid11,e.received,e.paid11].every(money))return false;
+  if(!c.every(x=>{
+   if(!x||!money(x.amount)||!money(x.paid)||x.paid>x.amount)return false;
+   if(x.kind==='salary')return typeof x.user==='boolean'&&typeof x.text==='string'&&!!x.text;
+   if(x.kind==='transfer')return x.estate22!=null?
+    whole(x.estate22)&&x.estate22!==i+1&&!!list[x.estate22-1]&&
+      (x.from==='estate22'||x.from===list[x.estate22-1].id):
+    Object.hasOwn(w.teams,x.from)&&x.from!==e.id;
+   return ['players','overdraft','principal'].includes(x.kind);
+  }))return false;
+  return p.every(x=>x&&money(x.amount)&&x.amount>0)&&e.received>=e.paid11&&
+   eur(e.claims11)===eur(e.paid11)+eur(e.unpaid11)&&eur(e.claims11)===amount(c,'amount')&&
+   eur(e.paid11)===amount(c,'paid')&&eur(e.paid11)===amount(p,'amount');
+ });
+}
+function validControl11(w,teams){
+ const exact=n=>finite(n)&&natural10(Math.round(n*1000))&&Math.round(n*1000)/1000===n;
+ const actions=['ok','watch','warning','plan','oversight','limit','ban','points','refuse','drop','bankrupt'];
+ if(w.labour11!=null&&(!Array.isArray(w.labour11)||w.labour11.length!==100||!w.labour11.every(x=>x==null||exact(x)&&x>0)))return false;
+ for(const t of teams){
+  for(const n of [t.playerDue11,t.flows?.playerPaid11,t.flows?.playerCost11,t.flows?.fixed11,t.flows?.sponsor20,t.flows?.coachPaid11])
+   if(n!==undefined&&!exact(n))return false;
+  const a=t.arrangement11,p=t.applicant11,q=t.watch11;
+  if(a&&(!natural10(a.year)||!a.year||a.year>w.year||!natural10(a.day)||a.year===w.year&&a.day>w.day||!natural10(a.amount)||!a.amount||!exact(a.salary)||!exact(a.overdraft)))return false;
+  if(p&&(!natural10(p.year)||p.year>w.year||!natural10(p.day)||!exact(p.capital)||!exact(p.ground)||!exact(p.fees)||p.licence!==2||p.players!==7||p.capital<p.ground+p.fees+p.licence))return false;
+  if(q&&(!natural10(q.level)||q.level<1||q.level>6||actions[q.level]!==q.action||q.ban!==(q.level===6)||
+   ![q.deficit,q.shortfall,q.initial,q.reserve].every(exact)||![q.started,q.deadline,q.sinceYear,q.lateDay,q.lateYear].every(natural10)))return false;
+ }
+ for(const key of ['decisions11','placements11']){
+  const rows=w[key];if(rows==null)continue;
+  if(!Array.isArray(rows)||!rows.every(x=>x&&natural10(x.year)&&x.year>0&&x.year<=w.year+1&&natural10(x.day)&&/^c[0-9]+$/.test(x.id)&&typeof x.reason==='string'&&
+   (key==='placements11'||[...actions,'clear','agreement'].includes(x.action)&&natural10(x.points)&&x.points<=6&&typeof x.title==='string'&&typeof x.name==='string')))return false;
+ }
+ return true;
+}
+// Confirmed purchases exist in two complementary records. The old employer
+// holds the only player, while the buyer has one corresponding cash deposit.
+// Never re-run negotiations here: ability, fitness or liquidity may since
+// have changed. A regular transfer ban also need not predate the agreement.
+function validForward14(w,teams,reserved){
+ const deals=w.forward14??[],byPlayer=new Map(),funded=new Set();
+ if(!Array.isArray(deals))return false;
+ if(deals.length&&(w.custom||w.finished||w.day<=26||w.day>164||w.day===164&&w.prepared===164))return false;
+ const validClub=id=>typeof id==='string'&&Object.hasOwn(w.teams,id)&&!w.teams[id].insolvent22&&w.teams[id].withdrawn22!==w.year;
+ const amount=n=>natural10(n)&&Number.isSafeInteger(n*1000);
+ // Weekly wages are stored in thousands of euros, to the nearest euro.
+ const wage=n=>finite(n)&&n>0&&n<=100000&&Math.round(n*1000)/1000===n;
+ for(const d of deals){
+  if(!d||typeof d.id!=='string'||!d.id||byPlayer.has(d.id)||!validClub(d.from)||!validClub(d.to)||d.from===d.to||
+   d.year!==w.year||!natural10(d.day)||d.day<=26||d.day>163||d.day>w.day||d.start!==164||
+   !amount(d.fee)||!d.fee||!amount(d.signing)||!wage(d.weekly)||!natural10(d.role)||d.role>7||
+   ![1,2,3,4].includes(d.years)||![0,10,20].includes(d.sellOn)||d.loan||d.split||d.dependent)return false;
+  const x=d.options20;
+  if(!x||typeof x!=='object'||Array.isArray(x)||!clauses28(x)||x.split!==false||x.dependent||
+     ![x.appearance,x.promotion,x.buyout,x.extra].every(amount)||
+     ![x.adjust,x.release,x.extend].every(x=>typeof x==='boolean'))return false;
+  const player=w.teams[d.from].roster.find(p=>p.id===d.id);
+  if(!player||player.name!==d.name||!whole(player.contract)||player.contract<1||player.loan||
+   player.coverSlot!=null||player.mood17?.club!==d.from)return false;
+  byPlayer.set(d.id,d);
+ }
+ const keys=['id','from','to','fee','signing','weekly','year','day','start'];
+ for(const t of teams){
+  const rows=t.deposits14??[];
+  if(!Array.isArray(rows)||t.roster.length+(reserved.get(t.id)||0)+rows.length>99)return false;
+  let balance=0;
+  for(const entry of rows){
+   const d=byPlayer.get(entry?.id);
+   if(!d||d.to!==t.id||funded.has(d.id)||!keys.every(k=>entry[k]===d[k]))return false;
+   balance+=d.fee+d.signing;
+   if(!amount(balance))return false;
+   funded.add(d.id);
+  }
+  balance+=t.roster.reduce((n,p)=>n+(p.loan?.must28?p.loan.option:0),0);
+  if((t.flows?.depot14??0)!==-balance)return false;
+ }
+ return byPlayer.size===funded.size;
+}
+function validWorld(w){
+ if(w?.v!==1||typeof w.id!=='string'||!w.id.startsWith('ssl-')||!w.teams?.[w.club]||
+ !whole(w.year)||w.year<1||!whole(w.day)||w.day<0||!Array.isArray(w.fixtures)||!Array.isArray(w.history)||
+ !Array.isArray(w.news)||!Array.isArray(w.offers)||!Array.isArray(w.free)||!w.formationBook)return false;
+ const teams=Object.values(w.teams);
+ if(w.custom){
+  if(!Array.isArray(w.custom)||![4,6,8].includes(w.custom.length)||new Set(w.custom).size!==w.custom.length||
+  teams.length!==w.custom.length||!w.custom.every(id=>w.teams[id]))return false;
+ }else if(!modWorldDeals.validOwner21(w,teams)||!Array.isArray(w.co)||!w.co.length||!w.elo||!w.strength||!w.pyramid||!Array.isArray(w.euroGroups)||!Array.isArray(w.natGroups))return false;
+ if(!teams.every(t=>t&&w.teams[t.id]===t&&/^c[0-9]+$/.test(t.id)&&typeof t.name==='string'&&whole(t.division)&&
+ t.division>=0&&t.division<=4&&finite(t.manager)&&finite(t.prestige)&&finite(t.cash)&&Array.isArray(t.roster)&&
+ (!w.custom||t.roster.length>=5)&&t.roster.length<=99&&
+ (!t.intake14||natural10(t.intake14.year)&&Array.isArray(t.intake14.players)&&t.intake14.players.every(p=>validPlayer(p)&&p.contract>=1&&p.week17>0&&!p.loan&&(!p.race29||Number.isInteger(p.race29.due)&&p.race29.due>0&&p.race29.due<=end16(w)&&Array.isArray(p.race29.offers)&&new Set(p.race29.offers.map(o=>o.club)).size===p.race29.offers.length&&p.race29.offers.every(o=>w.teams[o.club]&&[1,2,3,4].includes(o.years)&&Number.isFinite(o.weekly)&&o.weekly>0&&o.weekly<=100000))))&&t.roster.every(validPlayer)))return false;
+ for(const t of teams){
+  if(w.custom&&!modCoreFormations.validBook18({id:String(t.formSeed),book18:t.customBook18}))return false;
+  if(t.loanLinks27!=null&&Object.values(t.loanLinks27).some(r=>!Array.isArray(r)||r.length!==4||!natural10(r[0])||!finite(r[1])||!amount12(r[2])||!natural10(r[3])))return false;
+  const order=[t.captain21,t.vice14,t.third14].filter(Boolean);
+  if(!order.every(id=>typeof id==='string')||new Set(order).size!==order.length)return false;
+ }
+ if(w.training?.year!=null&&!validCourse12(w,w.teams[w.training.club],w.training))return false;
+ if(!teams.every(t=>validCourse12(w,t,t.course12)&&!(t.course12&&w.training?.club===t.id)))return false;
+ if(!teams.every(t=>validBank10(w,t))||!validProjects(w,teams)||!validEstates11(w)||!validControl11(w,teams))return false;
+ if(!Array.isArray(w.inbox28??[])||!Array.isArray(w.tenders28??[])||!Array.isArray(w.pitches28??[]))return false;
+ const safe28=n=>Number.isSafeInteger(n)&&n>=0&&Number.isSafeInteger(n*1000);
+ const offers=[w.offers,...teams.map(t=>t.offers22??[])];
+ for(const list of offers)if(!Array.isArray(list)||new Set(list.map(o=>o?.id)).size!==list.length||
+  list.some(o=>!o||typeof o.id!=='string'||!safe28(o.bid)||!safe28(o.signing??0)||!safe28(o.ask??0)||
+    !safe28(o.flags?.sign28??0)||!safe28(o.flags?.releasePrice28??0)||o.week17>100000||
+    o.personal17!=null&&(!finite(o.personal17)||o.personal17<=0||o.personal17>100000)))return false;
+ if(w.incoming&&!safe28(w.incoming.price))return false;
+ if(w.tenders28?.some(x=>!x?.deal||!natural10(x.due)||x.year!==w.year||x.due>x.until||![0,10,20].includes(x.sellOn)))return false;
+ for(const o of [...w.incoming?.deal17?[w.incoming]:[],...w.inbox28||[],...w.tenders28||[]]){
+  const d=o?.deal||o?.deal17;
+  if(!o||!d||!Object.hasOwn(w.teams,o.buyer)||o.owner!=='free'&&!Object.hasOwn(w.teams,o.owner)||o.owner===o.buyer||
+     typeof o.id!=='string'||!natural10(o.until)||!safe28(o.price??o.fee)||!finite(d.weekly)||d.weekly<=0||d.weekly>100000||!safe28(d.fee)||
+     ![1,2,3,4].includes(d.years)||!natural10(d.role)||d.role>7||!clauses28(d.options20||{}))return false;
+ }
+ if(w.offers.some(o=>o.week17!=null&&(!finite(o.week17)||o.week17<=0||!whole(o.role17)||o.role17<0||o.role17>7)))return false;
+ if(w.offers.some(o=>o.sellOn!=null&&![0,10,20].includes(o.sellOn)))return false;
+ const reserved=new Map();
+ for(const t of teams)for(const p of t.roster){
+  const c=p.sellOn;
+  if(c&&(![10,20].includes(c.percent)||!whole(c.price)||c.price<0||!Object.hasOwn(w.teams,c.club)||c.holder!==(p.loan?.owner||t.id)))return false;
+  const l=p.loan;if(!l)continue;
+  const a=l.pact27;
+  if(l.must28!=null&&(l.must28!==true||!a||a.rights!==0||!l.agreed17?.willing||!Number.isSafeInteger(l.option)||l.option<=0||
+     !(l.agreed17.weekly>0)||!finite(l.agreed17.weekly)||l.agreed17.weekly>100000||!natural10(l.agreed17.role)||l.agreed17.role>7||
+     ![1,2,3,4].includes(l.agreed17.years)||![.5,.75,1].includes(l.share)))return false;
+  if(a!=null&&(!Number.isInteger(a.rights)||a.rights<0||a.rights>3||!natural10(a.goal)||a.goal>100||
+   !rating12(a.start)||!amount12(a.home)||a.home>1||
+   a.base!=null&&(!Array.isArray(a.base)||a.base.length!==2||!a.base.every(amount12)||a.base[0]>a.base[1]+1e-6)||
+   a.limited!=null&&(!Array.isArray(a.limited)||a.limited.length!==2||!a.limited.every(amount12)||a.limited[0]>a.limited[1]+1e-6)||
+   a.pledge!=null&&(!Array.isArray(a.pledge)||a.pledge.length!==3||!a.pledge.every(amount12)||a.pledge[0]>a.pledge[1]+1e-6||a.pledge[2]>100)||
+   a.log!=null&&(!Array.isArray(a.log)||a.log.length>4||!a.log.every(x=>Array.isArray(x)&&natural10(x[0])&&[1,2].includes(x[1])&&typeof x[2]==='string'))))return false;
+  if(!Object.hasOwn(w.teams,l.owner)||l.owner===t.id||l.year!==w.year||!whole(l.start)||l.start<0||l.start>w.day||
+     !finite(l.fee)||l.fee<0||(l.option!==null&&(!finite(l.option)||l.option<0)))return false;
+  reserved.set(l.owner,(reserved.get(l.owner)||0)+1);
+ }
+ if(!validForward14(w,teams,reserved))return false;
+ if(!w.free.every(validPlayer))return false;
+ if(w.private21){
+  const a=w.private21;
+  if(!finite(a.cash)||a.cash<0||!finite(a.earned)||a.earned<0||![a.entries,a.years,a.contracts,a.talks,a.promises].every(Array.isArray)||!a.trust||!a.balance||!a.refusals)return false;
+  if(a.entries.some(x=>!Array.isArray(x)||!finite(x[3])||!finite(x[4])||x[4]<0))return false;
+  for(const d of [a.contract,a.next])if(d&&(!w.teams[d.club]||!whole(d.pay)||d.pay<1||!whole(d.start)||!whole(d.until)||d.start>d.until||!modWorldDeals.moneyTerms21.every(k=>whole(d[k])&&d[k]>=0&&d[k]<=1000000)))return false;
+ }
+ if(w.globe20){
+  const g=w.globe20;
+  if(![g.retired,g.bills,g.coaches,g.yearly,g.awards,g.news].every(Array.isArray)||!g.nations||!g.rivals||!g.activity||!teams.every(t=>t.board20&&t.rep20&&t.boss20&&t.culture20))return false;
+  if(!teams.every(t=>modCoreFormations.validBook18(t.boss20))||!g.coaches.every(modCoreFormations.validBook18)||
+   !Object.values(g.nations).every(n=>modCoreFormations.validBook18(n?.coach)))return false;
+  if(g.bills.some(b=>!w.teams[b.to]||(!w.teams[b.from]&&!(b.from==='estate22'&&w.estates22?.[b.estate22-1]))||b.from===b.to||!whole(b.amount)||b.amount<=0||!whole(b.year)))return false
+ }
+ const ids=[...teams.flatMap(t=>[...t.roster,...(t.intake14?.players||[])].map(p=>p.id)),...w.free.map(p=>p.id)];
+ if(new Set(ids).size!==ids.length)return false;
+ const validTeam=id=>Object.hasOwn(w.teams,id)||!!w.elo&&Object.hasOwn(w.elo,id);
+ const fixtureIds=new Set();
+ return w.fixtures.every(f=>{
+  if(!f||f.stats&&!validStats(f.stats)||typeof f.id!=='string'||fixtureIds.has(f.id)||!validTeam(f.h)||!validTeam(f.a)||f.h===f.a||
+  !whole(f.day)||f.day<0||(f.sc&&(!Array.isArray(f.sc)||f.sc.length!==2||!f.sc.every(x=>whole(x)&&x>=0))))return false;
+  fixtureIds.add(f.id);return true;
+ });
+}
+function validSeries(m){
+ const p=m.series,side=x=>x===0||x===1;
+ if(!p||!['order','keeper','handoff','aim','rolling','result','done'].includes(p.stage)||!Array.isArray(p.orders)||p.orders.length!==2||
+ !p.orders.every((a,s)=>Array.isArray(a)&&a.length>0&&a.length===m.on?.[s]?.filter(k=>!m.teams?.[s]?.roster?.[k]?.out21).length&&new Set(a).size===a.length&&a.every(k=>whole(k)&&k>=0&&k<5&&!m.teams?.[s]?.roster?.[m.on?.[s]?.[k]]?.out21))||
+ !Array.isArray(p.ready)||p.ready.length!==2||!Array.isArray(p.attempts)||!Array.isArray(p.goals)||p.goals.length!==2)return false;
+ return p.attempts.every(a=>a&&side(a.side)&&typeof a.result==='string'&&typeof a.player==='string')&&
+ p.goals.every((n,s)=>n===p.attempts.filter(x=>x.side===s&&x.result==='Raak').length)&&
+ (p.stage==='order'||[p.striker,p.goalie].every(k=>whole(k)&&k>=0&&k<10));
+}
+function validSavedMatch(s,w){
+ const f=w.fixtures.find(x=>x.id===s.fid),m=s.m;
+ return f&&!f.sc&&(!m?.stats||validStats(m.stats))&&s.worldId===w.id&&s.year===w.year&&m&&[0,1].includes(m.turn)&&
+ ['aim','rolling','break','penalties','done'].includes(m.phase)&&(!m.series||validSeries(m))&&(m.phase!=='penalties'||!!m.series)&&Array.isArray(s.controls)&&(modWorldDeals.ownerMatch21(w,f)?(!s.controls.length||s.controls.length===1&&s.controls[0]===(f.h===w.owner21.active?0:1)&&(w.unemployed20||![f.h,f.a].includes(w.club))):s.controls.length===1&&s.controls[0]===(f.h===w.club||f.h===w.coach?0:1))&&Array.isArray(m.score)&&m.score.length===2&&m.score.every(x=>whole(x)&&x>=0)&&
+ Array.isArray(m.teams)&&m.teams.length===2&&m.teams[0].id===f.h&&m.teams[1].id===f.a&&
+ m.teams.every((t,side)=>Array.isArray(t.roster)&&t.roster.every(validPlayer)&&Array.isArray(m.on?.[side])&&m.on[side].length===5&&
+ new Set(m.on[side]).size===5&&m.on[side].every(i=>whole(i)&&!!t.roster[i]))&&
+ Array.isArray(m.board)&&m.board.length===11&&m.board.every((b,i)=>b&&b.side===(i<5?0:i<10?1:-1)&&
+ ['x','y','vx','vy','r','m'].every(k=>finite(b[k]))&&b.r>0&&b.m>0);
+}
+function validPlans21(m){
+ if(m.pending21!=null&&(!Array.isArray(m.pending21)||m.pending21.length!==2||m.pending21.some(i=>i&&(!modCoreFormations.legal(i.points)||typeof i.name!=='string'))))return false;
+ if(m.active21!=null&&(!Array.isArray(m.active21)||m.active21.length!==2||m.active21.some(i=>!i||!modCoreFormations.legal(i.points))))return false;
+ if(m.series&&['handoff','aim','rolling'].includes(m.series.stage)){
+  const p=m.series;
+  if(!finite(p.keeper)||Math.abs(p.keeper)>1||p.delay21!=null&&(!whole(p.delay21)||p.delay21<0||p.delay21>41))return false;
+ }
+ return true;
+}
+function importBackup(data,newId){
+ if(data?.format!=='ssl-backup-1'||!validWorld(restartSave10(data.w)))throw Error('Ongeldige carrière in dit back-upbestand');
+ if(data.match&&(!validSavedMatch(data.match,data.w)||!validPlans21(data.match.m)))throw Error('De wedstrijd in deze back-up is onvolledig');
+ data.w.id=newId;
+ if(data.match)data.match.worldId=newId;
+ return saveWorld(data.w,false,data.match);
+}
+async function saveWorld(w,clearMatch=false,match=null){
+ const packed=await pack20(w);
+ return request('readwrite',s=>{
+  s.put(packed,w.id);s.put({...modUiLanding.summary31(w),id:w.id,club:modWorldDeals.ownerOnly21(w)?'Eigenaar · '+w.teams[w.owner21.active].name:w.unemployed20?'Zonder club':w.teams[w.club].name,year:w.year,custom:!!w.custom,updated:Date.now()},'meta/'+w.id);
+  if(clearMatch)s.delete('match/'+w.id);
+  else if(match)s.put(match,'match/'+w.id);
+ });
+}
+function deleteWorld(id){return request('readwrite',s=>{s.delete(id);s.delete('meta/'+id);s.delete('match/'+id)})}
+async function backupFile(data){
+ const raw=new Blob([JSON.stringify(data)],{type:'application/json'});
+ if(raw.size<2_000_000||typeof CompressionStream!=='function'||typeof DecompressionStream!=='function')return raw;
+ const packed=await new Response(raw.stream().pipeThrough(new CompressionStream('gzip'))).blob();
+ return new Blob([packed],{type:'application/gzip'});
+}
+async function readBackupFile(file){
+ if(!file?.size)throw Error('Kies een opgeslagen carrière.');
+ const header=new Uint8Array(await file.slice(0,2).arrayBuffer());
+ if(header[0]!==31||header[1]!==139)return JSON.parse(await file.text());
+ if(typeof DecompressionStream!=='function')throw Error('Pak het .gz-bestand uit en kies daarna het JSON-bestand.');
+ return new Response(file.stream().pipeThrough(new DecompressionStream('gzip'))).json();
+}
+async function download(data,filename){
+ const blob=await backupFile(data);
+ const a=document.createElement('a'),url=URL.createObjectURL(blob);
+ a.href=url;a.download=filename+(blob.type==='application/gzip'?'.gz':'');a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+
+return {backupFile,deleteWorld,download,importBackup,keys,put,read,readBackupFile,remove,saveWorld,validWorld};
+})();

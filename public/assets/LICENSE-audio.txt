@@ -1,0 +1,9 @@
+Soccer Stars Leagues 1.3.1
+Bewerkte geluidsfragmenten uit de aangeleverde bundel Sports Sound Effects, met bronbestanden die de naam Soundza dragen.
+goal, awayGoal, roar — stadium-crowd-goal-reaction, stadium-goal-celebration, soccer-crowd-cheering
+stands — football-crowd-chanting
+bed — mix van freesound_community-football-crowd-3-69245.mp3 en freesound_community-crowd-ambience-20336.mp3 uit de aangeleverde opnamen.
+miss, near, save, fluiten — stadium-crowd-reaction-excited, stadium-crowd-applause, sport-crowd-booing
+shot, ball, disc, post — soccer-kick, soccer-ball-kick-short, baseball-into-glove, tennis-racquet-hit
+whistle, finish — short-referee-whistle-blow, referee-whistle-blow
+De originele voorwaarden van de makers blijven gelden. In de aangeleverde bundel is geen aparte licentieverklaring aangetroffen.

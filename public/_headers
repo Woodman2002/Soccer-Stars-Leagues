@@ -1,0 +1,7 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: same-origin
+  Cache-Control: no-cache
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+/manifest.webmanifest
+  Content-Type: application/manifest+json

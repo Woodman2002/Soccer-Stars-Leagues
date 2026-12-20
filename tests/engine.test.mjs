@@ -1,0 +1,142 @@
+import assert from 'node:assert/strict';
+import {test} from 'node:test';
+import {readFileSync, existsSync, writeFileSync, mkdtempSync, rmSync} from 'node:fs';
+import {pathToFileURL} from 'node:url';
+
+// Only the test process exposes internals. No test hooks in the deployed JS.
+const map = JSON.parse(readFileSync('src/bundles.json'));
+globalThis.self = {};
+async function loadWorker(name) {
+  const aliases = map[name].map((path, i) => {
+    const id = path.split('.')[0].replace(/[/-]/g, '_');
+    return 'module' + i + ' as ' + id;
+  });
+  const dir = mkdtempSync('dist/engine-');
+  const file = dir + '/test.mjs';
+  try {
+    writeFileSync(file, readFileSync('dist/site/' + name, 'utf8') +
+      '\nexport {' + aliases.join(',') + '};\n');
+    return await import(pathToFileURL(file));
+  } finally {
+    rmSync(dir, {recursive:true});
+  }
+}
+const main = await loadWorker('world/game-worker.js');
+const round = await loadWorker('world/game-round.js');
+const {core_physics:P, core_match:M, core_ai:AI, core_replay:replay,
+       world_career:career, world_simulation_jobs:jobs} = main;
+const ids = ['c0','c1','c2','c3'];
+const league = () => career.createWorld('c0', 123, ids);
+const {teams} = league();
+function game(options={}) {
+  const m = M.createMatch(teams.c0, teams.c1, {seed:123, first:0, perHalf:6, ...options});
+  m.recordReplays = true;
+  return m;
+}
+
+test('272 clubs en 87 landen met alle bijbehorende afbeeldingen', () => {
+  const {clubs} = main.data_clubs;
+  const {nations, flagUrl} = main.data_nations;
+  assert.equal(new Set(clubs.map(c => c.id)).size, 272);
+  assert.equal(new Set(nations.map(n => n.c)).size, 87);
+  for (const path of [...clubs.map(c => c.logo), ...nations.map(n => flagUrl(n.c))]) {
+    assert.ok(path && existsSync('dist/site/' + path), path);
+  }
+});
+
+test('botsing, kaats en hele bal over beide doellijnen', () => {
+  assert.deepEqual([P.W,P.H,P.HZ,P.RULES], [840,480,120,7]);
+  const ball = (x,y,vx) => ({...P.body(x,y,P.BALL,.68,-1,10), vx});
+  for (const sign of [-1,1]) {
+    const b = ball(sign > 0 ? P.W : 0, P.H/2, sign*800);
+    assert.equal(P.step([b]), -2);
+    assert.equal(P.step([b]), sign > 0 ? 0 : 1);
+  }
+  const b = ball(P.BALL + 1,70,-600);
+  P.step([b]);
+  assert.ok(b.vx > 0);
+  const a = P.body(100,100,P.R,1,0,0), target = ball(138,100,0);
+  a.vx = 400;
+  P.step([a,target]);
+  assert.ok(target.vx > 0 && a.vx < 400);
+});
+
+test('ongeldige schoten, wissels, tijdslimiet en rust', () => {
+  const m = game();
+  for (const a of [{slot:5,power:1},{slot:0,power:0},{slot:0,power:1.1},{slot:0,power:NaN}]) {
+    assert.equal(M.shoot(m, {...a,angle:0}), false);
+  }
+  assert.equal(M.substitute(m,1,0,5), false);
+  assert.equal(M.substitute(m,0,0,5), true);
+  assert.equal(M.substitute(m,0,1,6), true);
+  assert.equal(M.substitute(m,0,2,7), false);
+  M.advanceAim(m, main.core_clock.turnLimit(m));
+  assert.equal(m.turn, 1);
+  m.clock.elapsed = main.core_clock.boundary(m)-1;
+  M.advanceAim(m,1);
+  assert.equal(m.phase,'break');
+  M.resumeHalf(m);
+  assert.deepEqual([m.phase,m.half,m.turn], ['aim',2,1]);
+});
+
+test('AI op drie niveaus, schotbaan en herhaling van de referentieversie', () => {
+  for (const level of [40,65,92]) {
+    const m = game();
+    const shot = AI.chooseShot(m,level);
+    assert.deepEqual(round.core_ai.chooseShot(game(),level), shot);
+    assert.equal(m.seed, 123);
+    assert.equal(M.shoot(m,shot), true);
+    for(let i=0; m.phase==='rolling' && i<1200; i++) M.tick(m);
+    assert.deepEqual(m.lastShot.check23, [359,-1,1351849242]);
+    assert.equal(m.lastShot.digest23, 1050676417);
+    const film = replay.replayFrames(m.lastShot);
+    assert.equal(film.frames.at(-1).step,359);
+    assert.throws(() => replay.replayFrames({...m.lastShot,digest23:1}), /Herhaling/);
+  }
+});
+
+test('volledig duel, identieke simulatie in beide workers en hervatten', () => {
+  const auto = AI.simulate(game());
+  assert.deepEqual([auto.winner,auto.score,auto.count],[1,[0,1],12]);
+  const m = game();
+  M.shoot(m,AI.chooseShot(m,65));
+  for (let i=0;i<20;i++) M.tick(m);
+  const saved = structuredClone(m);
+  const result = AI.simulate(m);
+  assert.deepEqual(round.core_ai.simulate(saved),result);
+  assert.deepEqual([result.phase,result.winner,result.score,result.count],['done',0,[2,0],12]);
+  const shots = replay.load21({film21:replay.pack21(result)}).shots20;
+  assert.equal(shots.length,12);
+  for (const shot of shots) replay.replayFrames(shot);
+});
+
+test('strafserie, verlenging en het opnieuw afspelen van strafschoppen', () => {
+  for (const options of [{penalties:true}, {durationSeconds:2,ko:true}]) {
+    const m = AI.simulate(game(options));
+    assert.deepEqual([m.phase,m.winner,m.series.goals],['done',0,[4,1]]);
+    assert.equal(m.series.attempts.length,7);
+    assert.equal(m.penReplays21.length,7);
+    for (const shot of m.penReplays21) replay.replayFrames(shot);
+  }
+});
+
+test('carrière, kalender, selecties en reproduceerbare speeldag', async () => {
+  const w = career.createWorld('c0',123);
+  assert.equal(Object.keys(w.teams).length,272);
+  assert.equal(w.fixtures.length,1946);
+  assert.equal(Object.keys(w.elo).length,87);
+  assert.ok(Object.values(w.teams).every(t => t.roster.length >= 5));
+  const custom = league();
+  assert.equal(custom.fixtures.length,12);
+  custom.perHalf = 6;
+  const job = {job:'advance', w:custom, options:{until:1,stop:false}};
+  const progress = [];
+  const fallback = await jobs.runJob(job, p => progress.push(p), () => {throw Error('geen worker')});
+  assert.equal(progress[0].fallback,true);
+  assert.equal(custom.day,0);
+  assert.equal(fallback.fixtures.filter(f=>f.sc).length,2);
+  const sequential = structuredClone(custom);
+  career.advance(sequential, job.options);
+  assert.deepEqual(fallback.fixtures.map(f=>f.sc),sequential.fixtures.map(f=>f.sc));
+  await assert.rejects(jobs.executeJob({job:'invalid',w:custom}), /Onbekende spelopdracht/);
+});

@@ -1,0 +1,639 @@
+// world/finance.js
+const modWorldFinance=(()=>{
+const {wage}=modCorePlayers;
+// The existing club ledger is in thousands. Ticket and store prices, unit
+// costs and orders are integers in euros; convert once on posting.
+const round9=v=>Math.round(v*1000)/1000;
+const closed11=(w,t)=>t.bank10?.year===w.year&&!!t.bank10.closed;
+const paidIncome11=(w,t)=>t.flows?.fixed11||0;
+const paidSponsor11=(w,t)=>t.flows?.sponsor20||0;
+const unpaid11=t=>round9((t.salaryDue22||0)+(t.playerDue11||0));
+const contract11=(w,t)=>t.id===w.club&&!w.unemployed20&&w.private21?.contract?.club===t.id?w.private21.contract:t.boss20?.deal21;
+const cap9=t=>modWorldFacilities.capacity[modWorldFacilities.upgrades(t,'stand')];
+const human9=(w,t)=>!w.finished&&w.owner21?.active===t.id&&w.owner21.portfolio?.[t.id]?.pct>50;
+const cover9=f=>f.type==='league'||f.type==='wait';
+const ref9=(t)=>Math.max(3,Math.round((4+Math.max(0,t.prestige-40)*.145)*(1.12-.065*t.division)));
+function fans9(t){
+ if(t.fans9!=null)return t.fans9;
+ if(t.founded21)return 0;
+ return Math.round(3000*1.065**(((t.rep20?.history??t.prestige)+t.prestige)/2-42));
+}
+function demand9(t){
+ const seed=modCoreRandom.hash(t.country+'/'+(t.founded21?.place||t.id)),local=.85+(seed%301)/1000;
+ const form=1+((t.support20??50)-50)*.005;
+ const reach=2200*1.063**(t.prestige-42);
+ return local*form*(.69*fans9(t)+.31*reach)*(1.10-.055*t.division)*(1+.018*modWorldFacilities.upgrades(t,'stand'));
+}
+function offer9(w,t,n){
+ const ref=ref9(t),seats=cap9(t),likely=demand9(t),b=t.board20||{};
+ const demand=likely/seats,skill=b.business??.5;
+ const ticket=Math.max(1,Math.round(ref*(.92+Math.min(.6,demand*.19)*skill)));
+ const shirt=Math.round(38+skill*9+t.prestige*.08),scarf=Math.round(11+skill*5);
+ const pass=Math.max(1,Math.round(ticket*n*(.75+.12*skill)));
+ const defaults={ticket,pass,shirt,scarf,partner:demand<.8?'vast':'publiek',ask:0};
+ return human9(w,t)?{...defaults,...t.pricing9}:defaults;
+}
+function quote9(w,t,n,policy){
+ const p=policy??offer9(w,t,n),ref=ref9(t),capacity=cap9(t);
+ const members=n?Math.min(capacity,Math.round(.62*fans9(t)*(1+((t.support20??50)-50)*.004)*Math.exp(-.78*(p.pass/(n*.84*ref))**2))):0;
+ const rep=t.rep20||{},market=operatingIncome(w.strength[t.country][t.division],t.prestige);
+ const staff=t.board20||{},appeal=.09+.05*(staff.business??.5)+((rep.world??t.prestige)-t.prestige)*.002+((t.support20??50)-50)*.0011;
+ const local=Math.min(1,fans9(t)/Math.max(1,1500*1.05**(t.prestige-42)));
+ const offer=t.pending22?0:Math.round(market*Math.max(0,appeal)*local);
+ const ceiling=Math.floor(100*(.04+(staff.negotiation??.5)*.11+((t.support20??50)-50)*.002));
+ const deal=p.ask<=ceiling?Math.round(offer*(1+p.ask/100)):0;
+ return {...p,n,capacity,members,money:round9(members*p.pass/1000),offer,deal,ceiling};
+}
+function preview9(w,t){
+ const s=t.commerce9;
+ return s?.year===w.year?{...s,...(human9(w,t)&&t.pricing9?{shirt:t.pricing9.shirt,scarf:t.pricing9.scarf,ticket:t.pricing9.ticket}:{}),capacity:cap9(t)}:quote9(w,t,modWorldRecruitment.fixtures14(w,t).filter(f=>!f.sc&&f.h===t.id&&cover9(f)).length);
+}
+function prices9(w,t,p){
+ if(!t||!human9(w,t))return 'Alleen de eigenaar kan de prijzen aanpassen.';
+ const active=t.commerce9?.year===w.year;
+ if(!p||!['vast','publiek','geen'].includes(p.partner)||!Number.isInteger(p.ask)||p.ask<0||p.ask>100||
+   ['ticket','pass','shirt','scarf'].some(k=>!Number.isSafeInteger(p[k])||p[k]<(k==='shirt'?23:k==='scarf'?6:0)||p[k]>100000))
+  return 'Vul hele euro’s in. Een shirt kost minimaal € 23 en een sjaal € 6. Het tegenbod ligt tussen 0 en 100%.';
+ const {ticket,shirt,scarf,pass,ask,partner}=p;
+ if(active)Object.assign(t.commerce9,{ticket,shirt,scarf});
+ t.pricing9={ticket,shirt,scarf,...(!active?{pass,ask,partner}:{})};
+ return active?'De nieuwe prijzen gelden vanaf het volgende thuisduel.':'Prijzen en sponsorvoorkeur opgeslagen. Verkoop op dag 18.';
+}
+function openSales9(w,t,covered){
+ if(t.pending22||w.custom||t.commerce9?.year===w.year)return;
+ const q=quote9(w,t,covered.length);
+ const s=t.commerce9={...q,year:w.year,openingFans:fans9(t),covered,remaining:covered.length,deferred:q.money,played:{},total:0,seats:0,count:0,loose:0,shop:0,cost:0,organisation:0,shirts:0,scarves:0};
+ if(t.pricing9)for(const k of ['pass','partner','ask'])delete t.pricing9[k];
+ t.cash=round9(t.cash+s.money);t.gateIncome=round9((t.gateIncome||0)+s.money);
+ settlePlayers11(w,t);if(t.salaryDue22)modWorldDeals.settleSalary22(w,t);
+}
+function licence9(w,t){
+ if(w.custom||t.licenceYear9===w.year)return;
+ t.licenceYear9=w.year;
+ t.cash=round9(t.cash-2);flow(t,'licence9',-2)
+}
+// The cash ledger is in k€. Accumulate exposure in euro-days and round interest
+// just once, at settlement. A preview must not modify a contract or a balance.
+const principal10=n=>Math.min(n,Math.round(n*.24)+1);
+const charge10=(euroDays,rate,period)=>Math.round(euroDays*rate/period)/1000;
+function exposure10(w,t){
+ const length=end16(w),day=Math.min(length,Math.max(0,w.day||0));
+ const last=t.bank10?.year===w.year?t.bank10:null;
+ const principal=t.debt20||0,overdraft=round9(Math.max(0,-t.cash));
+ if(!Number.isSafeInteger(principal)||principal<0)throw Error('Ongeldige hoofdsom.');
+ if(last?.closed)return {length,year:w.year+1,day:0,borrowed:0,negative:0,principal,overdraft};
+ // Old saves had no daily balance history. Honour the existing loan from
+ // opening day, but never invent past days in overdraft.
+ const days=Math.max(0,day-(last?.day??0));
+ const borrowed=(last?.borrowed||0)+Math.round(principal*1000)*days;
+ const negative=(last?.negative||0)+(last?Math.round(overdraft*1000)*days:0);
+ return {length,year:w.year,day,borrowed,negative,principal,overdraft};
+}
+function accrue10(w,t){
+ if(t.bank10?.year===w.year&&t.bank10.closed)return;
+ const {year,day,borrowed,negative}=exposure10(w,t);
+ t.bank10={year,day,borrowed,negative};
+}
+function charges10(w,t){
+ const {length,day,borrowed,negative,principal,overdraft}=exposure10(w,t);
+ const toGo=length-day;
+ const accrued=charge10(borrowed,.055,length);
+ const overdraftAccrued=charge10(negative,.04,length);
+ const interest=charge10(borrowed+Math.round(principal*1000)*toGo,.055,length);
+ const overdraftInterest=charge10(negative+Math.round(overdraft*1000)*toGo,.04,length);
+ const due=principal10(principal);
+ return {principal,overdraft,due,interest,overdraftInterest,accrued,overdraftAccrued,service:round9(due+interest)};
+}
+// Assess another year at the existing squad and ground. No assumed player
+// sales, cup prizes, promotions or capital calls. Gate receipts are a proxy,
+// not an entry. Current-year cash settlements remain in the cash ledger.
+function billDue29(w,x){
+ return !x.conditional||x.year<=w.year&&w.teams[x.to]?.division<x.base;
+}
+function coverage10(w,t){
+ const base=operatingIncome(w.strength[t.country][t.division],t.prestige);
+ const {income,operating,maintenance}=settlement(w,t);
+ const payroll=Math.round(52*(t.roster.reduce((s,p)=>s+(p.loan?
+  p.loan.must28?p.loan.agreed17.weekly:0:modWorldMarket.agreement14(w,p)?.from===t.id?0:wage(p)),0)+
+  modWorldLoans.onLoan22(w,t).reduce((s,p)=>s+(p.loan.must28?0:wage(p)),0)+
+  (t.deposits14?.reduce((s,x)=>s+x.weekly,0)||0)));
+ const staff=Math.round(base*(.008+t.manager*.000067));
+ const contract=contract11(w,t);
+ const coach=contract?.renew22?.pay??contract?.pay??modWorldDeals.managerCost21(w,t);
+ const bills=(w.globe20?.bills||[]).reduce((s,x)=>x.to===t.id&&billDue29(w,x)&&x.year<=w.year+1?s+x.amount:s,0);
+ const gates=(t.ledger?.gate||0)-(t.crowds9?.at(-1)?.[10]||0);
+ const expenses=payroll+staff+coach+operating+maintenance+2;
+ const reserve=(t.commerce9?.deferred||0)+unpaid11(t)+bills;
+ const liquid=Math.max(0,t.cash-reserve);
+ const surplus=income+gates+sponsor9(w,t)-expenses;
+ const room=surplus+Math.max(0,t.cash)-reserve;
+ return {base,expenses,liquid,room,surplus,reserve};
+}
+function offer10(w,t,annual=false){
+ const refuse=reason=>({limit:0,reason});
+ if(!t||w.custom||t.pending22||t.insolvent22)return refuse('Geen actieve inschrijving.');
+ if(t.debt20)return refuse('Er loopt al een lening.');
+ if(t.licence?.years||t.watch11?.level>=3)return refuse('De club staat onder financieel toezicht.');
+ if(!annual&&(w.finished||t.bank10?.year===w.year&&t.bank10.closed))return refuse('De jaarafsluiting is begonnen.');
+ const {base,room}=coverage10(w,t);
+ if(t.cash<=-.45*base)return refuse('De roodstand is te hoog voor nieuw krediet.');
+ // Debt service in the first full year is the largest instalment.
+ let low=0,high=Math.floor(base*.2);
+ while(low<high){
+  const n=Math.ceil((low+high)/2);
+  if(principal10(n)+round9(n*.055)<=room)low=n;else high=n-1;
+ }
+ return low?{limit:low,reason:''}:refuse('Onvoldoende ruimte voor rente en aflossing na lonen en vaste lasten.');
+}
+function debt10(w,t){
+ const data=charges10(w,t),schedule=[];
+ const first=t.bank10?.year===w.year&&t.bank10.closed?w.year+1:w.year;
+ let opening=data.principal;
+ for(let year=first;opening>0||year===first&&data.interest>0;year++){
+  const due=principal10(opening),closing=opening-due;
+  schedule.push({year,opening,interest:year===first?data.interest:charge10(opening*1000,.055,1),due,closing});
+  opening=closing;
+ }
+ return {...data,...offer10(w,t),schedule};
+}
+function credit9(w,t,annual=false){return offer10(w,t,annual).limit}
+function borrow9(w,t,n){
+ if(!t||!human9(w,t)||!Number.isSafeInteger(n)||n<=0||n>credit9(w,t))return 'Krediet niet beschikbaar voor dit bedrag.';
+ accrue10(w,t);
+ t.debt20=n;t.cash=round9(t.cash+n);flow(t,'principal20',n);
+ // The loan dialog runs this code on a shallow copy. An estimate must
+ // neither consume actual wage claims nor credit anyone's personal account.
+ if(w.teams[t.id]===t){
+  settlePlayers11(w,t);
+  if(t.salaryDue22)modWorldDeals.settleSalary22(w,t);
+ }else t.cash=round9(t.cash-Math.min(Math.max(0,t.cash),unpaid11(t)));
+ return 'Lening ontvangen. De eerste aflossing volgt aan het eind van dit seizoen.';
+}
+// Convert a matured shortfall into one amortising bank loan. Restricted to
+// the uncovered amount in whole bank units. No new principal can be drawn
+// against an outstanding loan, or to service a loan paid off this season.
+// The supervision module handles board authority and records the decision.
+function agree11(w,t,confirm=false){
+ const reject=reason=>({ok:false,reason});
+ if(!t||w.custom||t.insolvent22||t.pending22||t.withdrawn22===w.year)return reject('Alleen voor actieve clubs met een inschrijving.');
+ if(w.finished||closed11(w,t)||w.day>=end16(w))return reject('De jaarafsluiting is begonnen.');
+ if(t.debt20)return reject('Eerst de lopende lening aflossen. Samenvoegen is niet toegestaan.');
+ if(t.arrangement11?.year===w.year||t.bank10?.year===w.year&&t.bank10.borrowed||t.flows?.principal20<0)
+  return reject('Dit seizoen is al krediet gebruikt. De bank financiert geen aflossingen.');
+ const salary=unpaid11(t),overdraft=round9(Math.max(0,-t.cash));
+ const amount=Math.ceil(round9(salary-t.cash));
+ if(amount<=0)return reject('Er is geen ongedekte roodstand of loonachterstand.');
+ if((t.salaryDue22||0)!==round9((t.unpaid22||[]).reduce((s,x)=>s+x.amount,0)))return reject('Controleer de openstaande loonposten.');
+ const {base,reserve,surplus}=coverage10(w,t);
+ if(!Number.isSafeInteger(amount)||amount>Math.floor(base*.2))return reject('Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.');
+ // A conditional sale or a future prize cannot guarantee the next payments.
+ // The salary being discharged now must not also encumber the next season.
+ const full=round9(principal10(amount)+amount*.055);
+ if(full>round9(surplus-reserve+salary))return reject('Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.');
+ const copy={...t,bank10:t.bank10&&{...t.bank10}};
+ accrue10(w,copy);
+ copy.debt20=amount;copy.cash=round9(t.cash+amount-salary);copy.salaryDue22=0;copy.playerDue11=0;
+ const {interest,due,overdraftInterest,schedule}=debt10(w,copy);
+ const forecast=budgetForecast(w,copy);
+ const incoming=(w.globe20?.bills||[]).reduce((s,b)=>b.from===t.id&&b.year===w.year&&(!b.conditional||w.teams[b.to]?.division<b.base)?s+b.amount:s,0);
+ if(!forecast||round9(forecast.prudent29-Math.max(0,forecast.merit)-incoming)<0)
+  return reject('Zonder extra ontvangsten kan de club de eerste termijn bij de jaarafsluiting niet betalen.');
+ const year=w.year,term=schedule.length,totalInterest=round9(schedule.reduce((s,x)=>s+x.interest,0));
+ if(confirm===true){
+  accrue10(w,t);
+  t.debt20=amount;modWorldDeals.post20(t,'principal20',amount);t.cash=round9(t.cash);
+  settlePlayers11(w,t);modWorldDeals.settleSalary22(w,t);
+  t.arrangement11={year,day:w.day,amount,salary,overdraft};
+ }
+ return {ok:true,reason:'',amount,salary,overdraft,year,interest,due,overdraftInterest,term,totalInterest};
+}
+function financeYear10(w,t){
+ if(t.bank10?.year===w.year&&t.bank10.closed)return;
+ const {service,interest,due,principal}=charges10(w,t);
+ t.bank10={year:w.year,closed:true};
+ const board=t.board20,autonomous=!t.policy21&&!human9(w,t);
+ // A repayment is no new expense. Interest is due even when the owner
+ // cleared the principal in full before the closing date.
+ if(service){
+  modWorldDeals.post20(t,'finance20',-interest);
+  modWorldDeals.post20(t,'principal20',-due);
+  t.debt20=principal-due;
+ }
+ if(!autonomous)return;
+ if(t.debt20&&t.cash>0&&!unpaid11(t)){
+  const {expenses,liquid}=coverage10(w,t);
+  // A more cautious treasury keeps a larger working-capital reserve.
+  const available=Math.floor(liquid-expenses*(1-.5*board.debt));
+  if(available>0){
+   const extra=Math.min(available,t.debt20);
+   modWorldDeals.post20(t,'principal20',-extra);t.debt20-=extra;
+   if(t.ledger)t.ledger.extraRepayment10=extra;
+  }
+ }
+ if(!principal&&t.cash<0&&board.debt>.5&&board.finance>.25){
+  const shortfall=Math.ceil(round9(-t.cash+unpaid11(t)));
+  const limit=credit9(w,t,true);
+  if(shortfall<=limit){
+   modWorldDeals.post20(t,'principal20',shortfall);t.debt20=shortfall;
+  }
+ }
+}
+function balance9(w,t){
+ let due=0,claim=0,optional=0;
+ for(const x of w.globe20?.bills||[]){
+  if(!billDue29(w,x)){if(x.conditional&&x.year>w.year&&x.to===t.id)optional+=x.amount;continue}
+  if(x.to===t.id)due+=x.amount;
+  if(x.from===t.id&&!x.estate22)claim+=x.amount
+ }
+ const ground=modWorldFacilities;
+ let buildings=0;
+ for(const k of Object.keys(ground.buildings)){
+  if(t.absent9?.includes(k))continue;
+  const n=ground.upgrades(t,k);
+  buildings+=ground.capital(k,n)+(k==='stand'?138:Math.round(ground.capital(k,1)/2))
+ }
+ const project=t.construction;
+ if(project)buildings+=project.level===1?Math.round(ground.capital(project.kind,1)/2):
+   ground.capital(project.kind,project.level-1)-ground.capital(project.kind,project.level-2);
+ const deferred=t.commerce9?.deferred||0,debt=t.debt20||0,salaryDue=t.salaryDue22||0,playerDue=t.playerDue11||0;
+ // Restricted deposits are still the buyer's asset until the move is completed.
+ const depot14=Math.max(0,-(t.flows?.depot14||0));
+ const assets=round9(Math.max(0,t.cash)+buildings+claim+depot14),owed=round9(due+deferred+debt+salaryDue+playerDue+Math.max(0,-t.cash));
+ return {buildings,due,claim,depot14,optional,deferred,debt,salaryDue,playerDue,assets,owed,equity:round9(assets-owed)};
+}
+
+function snapshot9(w,t){
+ const v=balance9(w,t),start=t.start9;
+ const closing=v.equity,cash=t.cash;
+ const flow=t.flows||{};
+ const funding=(flow.ownerCapital21||0)+(flow.investor||0)+(flow.takeover20||0)+(flow.dividend21||0);
+ const profit=start==null?null:round9(closing-start-funding);
+ return {cash,closing,opening:start,funding,profit,...v};
+}
+function observe9(w){
+ if(w.custom||w.day%28)return;
+ for(const t of Object.values(w.teams)){
+  if(w.day===0||!t.period9||t.period9.year!==w.year)t.period9={year:w.year,balances:[]};
+  const v=snapshot9(w,t);
+  t.period9.balances[Math.floor(w.day/28)]=[w.day,v.cash,v.closing,v.profit]
+ }
+}
+// Accrue the actual contract cost from the start of this season to the
+// accounting date. An amount already booked remains payable even when a
+// player moves or the next season starts. Only cash payments clear it.
+function accruePlayers11(w,t,portion){
+ const next=playerCost11(w,t,portion).payroll,prior=t.flows?.playerCost11||0;
+ if(next>prior){
+  (t.flows??={}).playerCost11=next;
+  t.playerDue11=round9((t.playerDue11||0)+next-prior);
+ }
+}
+function settlePlayers11(w,t){
+ if(t.insolvent22||!t.playerDue11||t.cash<=0)return;
+ const payment=Math.min(t.playerDue11,Math.floor(t.cash*1000+1e-7)/1000);
+ if(!payment)return;
+ t.cash=round9(t.cash-payment);
+ t.playerDue11=round9(t.playerDue11-payment);
+ const flows=t.flows??={};
+ flows.playerPaid11=round9((flows.playerPaid11||0)+payment);
+}
+// Fixed revenue and wages both accrue by elapsed pay weeks. Cumulative
+// amounts catch up pre-upgrade saves, and make repeat calls idempotent.
+function month11(w,portion){
+ if(w.custom||!Number.isFinite(portion)||portion<=0||portion>modWorldDeals.portion11(w))return;
+ for(const t of Object.values(w.teams)){
+  if(t.insolvent22||t.withdrawn22===w.year||closed11(w,t))continue;
+  if(t.bank10?.year!==w.year||t.bank10.day!==w.day)accrue10(w,t);
+  const earned=round9(fixedIncome11(w,t)*portion);
+  const part=round9(earned-paidIncome11(w,t));
+  if(part>0){
+   t.cash=round9(t.cash+part);
+   (t.flows??={}).fixed11=earned;
+  }
+  settleSponsor11(w,t,portion);
+  accruePlayers11(w,t,portion);
+  settlePlayers11(w,t);
+  if(t.salaryDue22)modWorldDeals.settleSalary22(w,t);
+ }
+}
+function saleDay9(w){
+ if(!w.custom)for(const t of Object.values(w.teams))if(!t.insolvent22){
+  accrue10(w,t);settlePlayers11(w,t);
+ }
+ observe9(w);
+ if(w.day===1)for(const t of Object.values(w.teams))licence9(w,t);
+ if(w.day!==18||w.custom)return;
+ const games=new Map();
+ for(const f of w.fixtures)if(cover9(f)&&!f.sc){
+  if(!games.has(f.h))games.set(f.h,[]);
+  games.get(f.h).push(f.id)
+ }
+ for(const t of Object.values(w.teams))openSales9(w,t,games.get(t.id)||[]);
+}
+function sponsorValue11(t,s,estimate){
+ if(!s?.deal||s.deal<=0||!['vast','publiek'].includes(s.partner))return 0;
+ if(s.partner==='vast')return s.deal;
+ const fill=s.seats?s.total/s.seats:estimate?Math.min(1,demand9(t)/s.capacity):0;
+ return round9(s.deal*(.54+.62*fill));
+}
+// A quote is useful for planning but does not entitle the club to cash.
+function sponsor9(w,t){
+ if(t.pending22)return 0;
+ const s=t.commerce9?.year===w.year?t.commerce9:preview9(w,t);
+ return sponsorValue11(t,s,!s.closed);
+}
+function guaranteedSponsor11(w,t){
+ const s=t.commerce9;
+ if(w.custom||t.pending22||s?.year!==w.year||!(s.deal>0))return 0;
+ return s.partner==='vast'?s.deal:s.partner==='publiek'?round9(.54*s.deal):0;
+}
+// Only the signed minimum is available on payday. At close we reconcile
+// against actual attendance and, for withdrawals, the elapsed contract.
+// The annual ledger accumulates one sponsor receipt across all instalments.
+function settleSponsor11(w,t,portion,final=false){
+ const base=guaranteedSponsor11(w,t);
+ if(!base||closed11(w,t)||t.insolvent22||!Number.isFinite(portion)||portion<=0||portion>1)return;
+ const total=final?sponsorValue11(t,t.commerce9,false):base;
+ const earned=round9(total*portion),payment=round9(earned-paidSponsor11(w,t));
+ if(payment<=0)return;
+ t.cash=round9(t.cash+payment);
+ (t.flows??={}).sponsor20=earned;
+}
+function gameSales9(w,f,host,opponent){
+ if(host.pending22||w.custom)return 0;
+ const key='duel:'+f.id;
+ if(host.commerce9?.year!==w.year){
+  // A migrated save may already have settled matches. Never sell access to them.
+  const due=(w.fixtures||[]).filter(x=>x.h===host.id&&cover9(x)&&(!x.sc||x.id===f.id)).map(x=>x.id);
+  openSales9(w,host,due);
+ }
+ const s=host.commerce9;
+ if(s.played[key])return 0;
+ const capacity=cap9(host),covered=s.covered.includes(f.id);
+ const holders=covered?Math.min(capacity,s.members):0;
+ const importance=f.type==='euro'?1.32:f.ko?1.26:1;
+ const derby=modWorldDeals.rivalry20(w,f.h,f.a);
+ const appeal=(.87+modCoreRandom.hash(f.id+'/'+w.seed+'/'+w.year)%27/100)*importance*(1+Math.min(.26,.035*derby))*
+   Math.max(.68,1+(opponent.prestige-host.prestige)*.009);
+ const crowd=demand9(host)*appeal;
+ const served=Math.round(holders*modCoreRandom.clamp(.89+(appeal-1)*.12,.62,1));
+ const single=Math.min(capacity-holders,Math.round(Math.max(0,1.52*crowd-holders)*Math.exp(-.5*(s.ticket/ref9(host))**2)));
+ const attendance=served+single;
+ const net=round9(single*s.ticket/1000);
+ // Stock is produced against actual orders. Only match attendees can buy here.
+ const reach=attendance*(host.absent9?.includes('commerce')?0:1)*(1+modWorldFacilities.upgrades(host,'commerce')*.045)*(1+((host.support20??50)-50)*.005);
+ const shirts=Math.round(.021*reach*Math.exp(-.5*(s.shirt/37)**2));
+ const scarves=Math.round(.048*reach*Math.exp(-.5*(s.scarf/11)**2));
+ const revenue=round9((shirts*s.shirt+scarves*s.scarf)/1000),cost=round9((shirts*23+scarves*6)/1000);
+ // Additional stewards, access control and transport for large events.
+ const stewarding=w.finance30From>w.year?0:2.4*attendance*Math.tanh(attendance/65000);
+ const organisation=round9((180+Math.round(.15*capacity+1.24*attendance+stewarding+Math.max(0,derby)*attendance*.045))/1000);
+ const released=covered&&s.remaining?round9(s.deferred/s.remaining):0;
+ if(covered&&s.remaining){s.remaining--;s.deferred=round9(s.deferred-released)}
+ s.played[key]=true;
+ Object.assign(f,{attendance,capacity,sales9:{single,holders,served,net,released,price:s.ticket,shirts,scarves,revenue,cost,organisation}});
+ s.total+=attendance;s.seats+=capacity;s.count++;s.loose=round9(s.loose+net);
+ s.shirts+=shirts;s.scarves+=scarves;s.shop=round9(s.shop+revenue);s.cost=round9(s.cost+cost);s.organisation=round9(s.organisation+organisation);
+ host.gateIncome=round9((host.gateIncome||0)+net);host.cash=round9(host.cash+net);
+ for(const [k,n] of [['merch9',revenue],['goods9',-cost],['event9',-organisation]]){
+  if(n){host.cash=round9(host.cash+n);flow(host,k,n)}
+ }
+ const loyal=modCoreRandom.clamp(.965+((host.support20??50)-50)*.0004,.92,.99);
+ host.fans9=Math.round(fans9(host)*loyal+attendance*(.04+.012*(appeal-1)));
+ settlePlayers11(w,host);if(host.salaryDue22)modWorldDeals.settleSalary22(w,host);
+ return net;
+}
+function endSales9(w,t){
+ licence9(w,t);
+ const s=t.commerce9;
+ if(!s||s.year!==w.year||s.closed)return;
+ if(s.deferred>0){
+  t.cash=round9(t.cash-s.deferred);t.gateIncome=round9((t.gateIncome||0)-s.deferred);
+  s.refund=s.deferred;s.deferred=0
+ }
+ s.closed=true;
+ (t.crowds9??=[]).push([s.year,s.members,s.total,s.seats,s.count,s.money-(s.refund||0),s.loose,fans9(t),s.shop,s.cost,s.organisation]);
+}
+
+const levelSalary=level=>wage({power:level,aim:level,mass:level,stamina:level});
+// Reassign the elapsed share whenever employer or wage changes. Payroll
+// is booked after each pay week and reconciled with the final roster.
+function splitPastWages(w,seller,previousWeekly,buyer,newWeekly){
+ const elapsed=52*modWorldDeals.portion11(w);
+ if(seller)seller.payAdjustment=(seller.payAdjustment||0)+previousWeekly*elapsed;
+ buyer.payAdjustment=(buyer.payAdjustment||0)-newWeekly*elapsed;
+}
+function operatingIncome(league,prestige){
+ return (levelSalary(league)*.41+levelSalary(prestige)*.59)*52*8.6;
+}
+// The parent pays the full wage before a loan starts. The borrower only
+// accumulates its contracted share from the actual transfer date.
+function playerCost11(w,t,portion=1){
+ let payroll=t.payAdjustment||0,weekly=0;
+ const borrowed=l=>Math.max(0,portion-modWorldDeals.portion11(w,l.start))*(l.share??1);
+ for(const p of t.roster){
+  const pay=wage(p),l=p.loan;
+  weekly+=pay*(l?(l.share??1):1);
+  payroll+=pay*52*(l?borrowed(l):portion);
+ }
+ for(const p of modWorldLoans.onLoan22(w,t)){
+  const pay=wage(p),l=p.loan;
+  weekly+=pay*(1-(l.share??1));payroll+=pay*52*(portion-borrowed(l));
+ }
+ return {payroll:round9(payroll),weekly};
+}
+// The deposit includes all guaranteed cash. Only the current employer
+// accrues wages. Do not book a sale, wages or fees at the agreement date.
+const committed14=t=>(t.deposits14?.reduce((s,x)=>s+x.weekly,0)||0)+
+ t.roster.reduce((s,p)=>s+(p.loan?.must28?Math.max(0,p.loan.agreed17.weekly-modCorePlayers.wage(p)*p.loan.share):0),0);
+function reserve14(w,buyer,prepaid,x){
+ const seller=w.teams[x?.from];
+ if(!x||!buyer||buyer!==w.teams[x.to]||!seller||seller===buyer||w.finished||w.custom||
+    buyer.insolvent22||seller.insolvent22||closed11(w,buyer)||closed11(w,seller)||
+    x.year!==w.year||x.day!==w.day||!Number.isInteger(x.day)||x.day<=26||x.day>=x.start||x.start!==164||
+    !Number.isSafeInteger(x.fee)||x.fee<1||!Number.isSafeInteger(x.signing)||x.signing<0||
+    prepaid!==x.fee+x.signing||!Number.isSafeInteger((prepaid-(buyer.flows?.depot14||0))*1000)||!(buyer.cash>=prepaid)||
+    round9(x.weekly)!==x.weekly||x.weekly<=0||x.weekly>100000||
+    !seller.roster.some(p=>p.id===x.id&&!p.loan&&p.contract>0)||
+    buyer.deposits14?.some(d=>d.id===x.id)||w.forward14?.some(d=>d.id===x.id))return false;
+ const {id,from,to,fee,signing,weekly,year,day,start}=x;
+ accrue10(w,buyer);
+ (buyer.deposits14??=[]).push({id,from,to,fee,signing,weekly,year,day,start});
+ buyer.cash=round9(buyer.cash-prepaid);
+ flow(buyer,'depot14',-prepaid);
+ return true;
+}
+// Match a separately stored receipt, including after a save/load cycle.
+// A second payment, altered terms or a refund after release cannot spend it.
+function take14(w,buyer,x){
+ if(!x||!buyer||buyer!==w.teams[x.to]||!buyer.deposits14)return false;
+ const i=buyer.deposits14.findIndex(d=>d.id===x.id&&d.from===x.from&&d.to===x.to&&
+  d.year===x.year&&d.day===x.day&&d.start===x.start&&d.fee===x.fee&&d.signing===x.signing&&d.weekly===x.weekly);
+ if(i<0)return false;
+ buyer.deposits14.splice(i,1);
+ if(!buyer.deposits14.length)delete buyer.deposits14;
+ flow(buyer,'depot14',x.fee+x.signing);
+ return true;
+}
+function release14(w,buyer,seller,x){
+ if(!x||!buyer||!seller||seller!==w.teams[x.from]||x.year!==w.year||w.day<x.start||
+    buyer.insolvent22||seller.insolvent22||closed11(w,buyer)||closed11(w,seller)||!take14(w,buyer,x))return false;
+ accrue10(w,seller);
+ seller.cash=round9(seller.cash+x.fee);
+ flow(buyer,'fees',x.signing);
+ // recordDeal posts both transfer entries and settles any old sell-on clause.
+ return true;
+}
+function refund14(w,buyer,x){
+ if(!take14(w,buyer,x))return false;
+ accrue10(w,buyer);
+ buyer.cash=round9(buyer.cash+x.fee+x.signing);
+ return true;
+}
+function budgetForecast(w,t){
+ const level=w.strength[t.country]?.[t.division];
+ if(level==null)return null;
+ const {payroll:current,weekly}=playerCost11(w,t);
+ // Separate the end-of-year estimate from what is safe to spend today.
+ let after=t.deposits14?.reduce((s,x)=>s+52*x.weekly*(1-modWorldDeals.portion11(w,x.start)),0)||0;
+ let released=0,proceeds=0;
+ const remainingWeeks=52*(1-modWorldDeals.portion11(w,modWorldLoans.optionDay14(w)));
+ for(const p of t.roster){
+  const l=p.loan;
+  if(!l?.must28)continue;
+  const delta=remainingWeeks*(l.agreed17.weekly-wage(p)*l.share);
+  if(delta>0)after+=delta;else released-=delta;
+ }
+ for(const p of modWorldLoans.onLoan22(w,t)){
+  const l=p.loan;
+  if(!l?.must28)continue;
+  released+=remainingWeeks*wage(p)*(1-l.share);
+  proceeds+=l.option-modWorldDeals.resaleShare(p,t.id,l.option);
+ }
+ for(const x of modWorldMarket.commitments14(w,t).outgoing){
+  const p=t.roster.find(p=>p.id===x.id);
+  if(!p||p.loan)continue;
+  released+=52*wage(p)*(1-modWorldDeals.portion11(w,x.start));
+  proceeds+=x.fee-modWorldDeals.resaleShare(p,t.id,x.fee);
+ }
+ const futureCost14=round9(after-released);
+ const payroll=round9(current+futureCost14);
+ const remaining11=round9(Math.max(0,payroll-(t.flows?.playerCost11||0))+(t.playerDue11||0));
+ const protected29=round9(Math.max(0,current+after-(t.flows?.playerCost11||0))+(t.playerDue11||0));
+ const rank=w.pyramid?.[t.country]?.[t.division]?.indexOf(t.id);
+ const {income,operating:operations,maintenance,interest,merit}=settlement(w,t,rank>=0?{place:rank+1}:null);
+ const b=t.board20,fixed=operatingIncome(level,t.prestige);
+ const licence=t.licenceYear9===w.year?0:2;
+ const sponsorPaid11=paidSponsor11(w,t);
+ const commercial=b?sponsor9(w,t)-sponsorPaid11-Math.round(fixed*(.008+t.manager*.000067))-modWorldDeals.managerCost21(w,t)-(t.salaryDue22||0):0;
+ const financing=-charges10(w,t).service;
+ const instalments=(w.globe20?.bills||[]).reduce((s,x)=>s+(x.year===w.year&&(!x.conditional||w.teams[x.to]?.division<x.base)?x.amount*((x.from===t.id)-(x.to===t.id)):0),0);
+ const fixed11=paidIncome11(w,t);
+ const closing=closed11(w,t)?t.cash:round9(t.cash-licence+commercial+financing+instalments+proceeds+income-fixed11+merit-remaining11-operations-maintenance-interest);
+ const prudent29=closed11(w,t)?t.cash:round9(closing-proceeds-(protected29-remaining11));
+ return {payroll,weekly,committed14:committed14(t),futureCost14,proceeds,prudent29,protected29,remaining11,commercial,sponsorPaid11,financing,instalments,licence,income,fixed11,operations,maintenance,interest,merit,closing};
+}
+
+// Amounts are in thousands of euros. Group & semi-final bonuses reward
+// the result on the day, even when the aggregate winner lost the second leg.
+const europeanRates=[1,.38,.19];
+function prizeParts(f,side){
+ const team=side?f.a:f.h;
+ if(f.type==='cup'&&f.winner===team)return {cup:30*(1+f.stage)**2};
+ if(f.type!=='euro')return {};
+ const rate=europeanRates[+f.code];
+ const round=x=>Math.round(x*rate);
+ const amount=f.stage===0?4300:f.stage===3?5200:f.stage===5?6800:0;
+ const diff=f.sc[side]-f.sc[1-side];
+ return {entry:round(amount),result:round(f.stage===5||f.forfeit14?.double?0:diff>0?550:diff===0?180:0),title:round(f.stage===5&&f.winner===team?5000:0)};
+}
+function creditPrize(t,f,s){
+ const parts=prizeParts(f,s),sum=Object.values(parts).reduce((a,b)=>a+b,0);
+ if(!sum)return;
+ f.prizes??=[0,0];f.prizes[s]=sum;
+ t.cash+=sum;t.prize=(t.prize||0)+sum;
+ for(const [key,n] of Object.entries(parts))flow(t,key,n);
+}
+function openBooks(t){
+ t.opening=t.cash;t.flows={};
+}
+function flow(t,key,n){
+ if(!n)return;
+ t.flows??={};t.flows[key]=(t.flows[key]||0)+n;
+}
+function fixedIncome11(w,t,division=t.division,base=operatingIncome(w.strength[t.country][division],t.prestige)){
+ // Unbundle the legacy allowance for home league receipts at the
+ // reference market size. A larger stand, better crowds or higher actual
+ // prices must never reduce the broadcast rights already awarded.
+ const games=division===4?1:7;
+ const reference=3000*1.065**(t.prestige-42);
+ const bundled=Math.min(base*.14,(w.finance30From>w.year?18000:reference*ref9({prestige:t.prestige,division}))*games/1000);
+ return t.pending22?0:Math.round(base*(1+.012*(t.facilities?.commerce||0))-bundled);
+}
+function settlement(w,t,position){
+ const {division=t.division,place}=position||{};
+ const levels=w.strength[t.country],base=operatingIncome(levels[division],t.prestige);
+ // The rank pool is symmetric around the middle of an eight-team division.
+ const merit=division<4&&place?Math.round(base*(4.5-place)*.035):0;
+ const delta=operatingIncome(levels[t.division],t.prestige)-base;
+ const transition=Math.round(Math.abs(delta)*(division>t.division?.15:.10));
+ // Year-round administration, supporter services and media operations.
+ // At a full-sized market these departments together cost two annual
+ // local pro salaries. Their workload follows the market, never the cash
+ // balance, price chosen by the owner or number of matches won.
+ const reach=3000*1.065**(t.prestige-42);
+ const services30=t.pending22||w.finance30From>w.year?0:Math.round(2*52*levelSalary(t.prestige)*Math.tanh(reach/65000));
+ return {income:fixedIncome11(w,t,division,base),merit,transition,interest:charges10(w,t).overdraftInterest,
+  // Costs follow occupied facilities and league obligations, never bank wealth.
+  school29:talent29.overhead(t,t.construction).teaching,network29:talent29.overhead(t,t.construction).network,services30,operating:services30+talent29.overhead(t,t.construction).total+Math.round((t.pending22?0:base*.019)+cap9(t)*.0007+t.roster.length*.18),maintenance:(t.facilities?.maintenance||0)+(t.construction?.maintenance||0)};
+}
+function closeBooks(t,year,w){
+ const b=t.ledger;
+ if(w){
+  b.payroll=t.flows?.playerPaid11||0;
+  b.balance9=snapshot9(w,t);
+  t.start9=b.balance9.closing
+ }
+ Object.assign(b,t.flows||{},{year,closing:t.cash});
+ b.europe=(b.entry||0)+(b.result||0)+(b.title||0);
+ b.opening=t.opening??null;
+ // A pre-upgrade save may lack its initial balance. Never infer missing receipts.
+ if(b.opening!=null){
+  b.net=round9(b.closing-b.opening);
+  b.other=round9(b.net-(b.income+b.merit+b.transition+b.prizes+b.gate-b.payroll-b.operating-b.maintenance-b.interest-(b.fine||0)
+   +(b.sales||0)+(b.liquidation||0)+(b.clubEvents||0)-(b.signings||0)-(b.fees||0)-(b.projects||0)-(b.coach||0)+(b.rescue||0)+(b.investor||0)+['depot14','event9','licence9','merch9','goods9','registration9','stadium9','writeoff22','coach21','ownerCapital21','dividend21','sponsor20','staff20','finance20','bonus','term20','principal20','takeover20','loan20'].reduce((s,k)=>s+(b[k]||0),0)));
+ }
+ openBooks(t);
+}
+
+// Do not build recurring salaries around the assumption of another cup run.
+// Cash may support an ambitious signing, provided at least a full year is covered.
+// A contract lasts beyond this payday. Compare a full year of player
+// wages with a full year of operating capacity, not just cash in the bank.
+// The same check applies to AI, coaches and owners. For a side still
+// recruiting, projected league revenue is conditional on future admission.
+function wagePlan10(w,t){
+ const base=operatingIncome(w.strength[t.country][t.division],t.prestige);
+ const contract=contract11(w,t);
+ const coach=contract?.renew22?.pay??contract?.pay??modWorldDeals.managerCost21(w,t);
+ const staff=Math.round(base*(.008+t.manager*.000067));
+ const cost=settlement(w,t);
+ const loans=modWorldLoans.onLoan22(w,t).reduce((s,p)=>s+wage(p)*(1-(p.loan.share??1)),0);
+ const incoming=committed14(t);
+ const weekly=t.roster.reduce((s,p)=>s+wage(p)*(p.loan?.share??1),loans)+incoming;
+ const fixed=coach+staff+cost.operating+cost.maintenance+2+unpaid11(t)+
+  ((t.debt20||t.bank10?.borrowed)?charges10(w,t).service:0)+cost.interest;
+ const ordinary=(t.pending22?base:cost.income)+sponsor9(w,t);
+ const estimated=ordinary+.75*((t.ledger?.gate||0)-(t.crowds9?.at(-1)?.[10]||0))+.20*(t.ledger?.prizes||0);
+ return {weekly,committed14:incoming,coach,staff,capacity:estimated-fixed};
+}
+function sustainableSigning(w,t,p,fee,relief=0){
+ if(t.cash<fee)return false;
+ const level=w.strength[t.country]?.[t.division];
+ if(level==null)return true;
+ const {capacity,weekly}=wagePlan10(w,t);
+ return 52*(weekly+wage(p))-relief<=capacity+modWorldDeals.careerSupport21(w,t).room*(t.cash-fee);
+}
+
+return {billDue29,reserve14,release14,refund14,paidSponsor11,guaranteedSponsor11,settleSponsor11,month11,settlePlayers11,accruePlayers11,playerCost11,agree11,closed11,paidIncome11,wagePlan10,debt10,charges10,accrue10,financeYear10,snapshot9,observe9,licence9,credit9,borrow9,balance9,saleDay9,round9,gameSales9,preview9,sponsor9,prices9,human9,fans9,endSales9,budgetForecast,closeBooks,creditPrize,europeanRates,flow,openBooks,operatingIncome,prizeParts,settlement,splitPastWages,sustainableSigning};
+})();
