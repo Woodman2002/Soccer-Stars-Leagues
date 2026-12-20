@@ -71,6 +71,12 @@ for file in src/bundles.json package.json *-lock.* *.lock pyproject.toml Cargo.t
   if [[ -f $file ]]; then echo "Projectbestand: $file"; fi
 done
 [[ ! -L dist ]] || fail 'dist is een symbolische koppeling.'
+if [[ ! -w ${HOME:-/} ]]; then
+  # Managed chats can have a read-only home, including ~/.cache and ~/.npm.
+  export XDG_CACHE_HOME=${XDG_CACHE_HOME:-"$PWD/dist/.cache"}
+  export npm_config_cache=${npm_config_cache:-"$XDG_CACHE_HOME/npm"}
+  export UV_PYTHON_INSTALL_DIR=${UV_PYTHON_INSTALL_DIR:-"$PWD/dist/.uv-python"}
+fi
 if ! python3 -c 'import sys; sys.exit(sys.version_info < (3,10))' 2>/dev/null; then
   command -v uv >/dev/null || fail 'Python 3.10+ of uv vereist.'
   [[ ! -L dist/.ssl-python ]] || fail 'Controleer de Python-omgeving.'
