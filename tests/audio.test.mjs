@@ -33,10 +33,15 @@ test('Roda thuis, opkomst, afwisseling, tegengoal en pauze',async()=>{
  api.homeCrowd(state,{attendance:2500,capacity:10000});
  await ready();
  api.crowdBed(true);
- ctx.currentTime=65;
- api.crowdBed(true);
+ function advance(seconds,active=true,intensity=1){
+  for(let i=0;i<seconds;i++){ctx.currentTime++;api.crowdBed(active,intensity)}
+ }
+ assert.equal(state.terrace.queue,undefined);
+ advance(600,false);
+ assert.equal(local().length,0);
+ advance(1000);
  const song=local().at(-1);
- assert.equal(song.buffer.key,'rodaKoor.mp3');
+ assert.equal(song.buffer.key,state.terrace.last+'.mp3');
  api.stadium('goal');
  assert.ok(song.stopped);
  const goal=local().at(-1);
@@ -59,32 +64,25 @@ test('Roda thuis, opkomst, afwisseling, tegengoal en pauze',async()=>{
  assert.ok(local().at(-1).stopped);
  api.stadium('goal');
  assert.equal(local().length,4);
- const choices=new Set();
- for(let i=0;i<100;i++){
-  const s=match();
-  api.homeCrowd(s);
-  const q=s.terrace.queue;
-  assert.equal(q.length,new Set(q).size);
-  assert.ok(!q.includes('rodaKoor'));
-  choices.add(q.length);
- }
- assert.deepEqual(choices,new Set([0,1,2,3]));
  api.cycleCrowd();
  const long=match();
- long.terrace={queue:['rodaTrom','rodaKlap','rodaForza'],played:0};
+ api.stopStadium();
  api.homeCrowd(long);
  api.crowdBed(true);
- for(let i=0;i<3;i++){
+ const names=[];
+ for(let i=0;i<8;i++){
   await ready();
-  ctx.currentTime+=90;
-  api.crowdBed(true);
-  if(i===2)assert.equal(long.terrace.played,2);
-  api.crowdBed(true,1.48);
-  assert.equal(long.terrace.played,i+1);
-  local().at(-1).onended();
-  ctx.currentTime+=15;
-  api.crowdBed(true,1.48);
-  assert.equal(long.terrace.played,i+1);
+  const before=local().length;
+  for(let j=0;j<1200&&local().length===before;j++)advance(1);
+  assert.equal(local().length,before+1);
+  const current=local().at(-1);
+  assert.notEqual(current.buffer.key,names.at(-1));
+  names.push(current.buffer.key);
+  advance(13);
+  assert.equal(local().length,before+1);
+  current.onended();
  }
- assert.deepEqual(local().slice(-3).map(s=>s.buffer.key),['rodaTrom.mp3','rodaKlap.mp3','rodaForza.mp3']);
+ assert.ok(new Set(names).size>1);
+ assert.equal(api.hasHomeSounds('c23'),true);
+ assert.equal(api.hasHomeSounds('c0'),false);
 });

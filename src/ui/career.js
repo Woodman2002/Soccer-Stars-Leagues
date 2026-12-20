@@ -3961,7 +3961,7 @@ async function resumeWorldMatch(state){
  modUiSubstitutions.attach22(state.m,w);
  const fixture=w.fixtures.find(x=>x.id===state.fid);
  let seats;
- if(fixture?.h==='c23'&&!w.custom&&fixture.type!=='friendly'){
+ if(modUiAudio.hasHomeSounds(fixture?.h)&&!w.custom&&fixture.type!=='friendly'){
   const host=w.teams[fixture.h],visitor=w.teams[fixture.a];
   if(host?.commerce9?.year===w.year&&!host.pending22&&visitor)seats=modWorldFinance.matchCrowd(w,fixture,host,visitor);
  }

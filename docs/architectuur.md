@@ -51,6 +51,8 @@ De wedstrijdklok is de bron voor speelminuten. Gebruik `addMinutes21` voor het o
 
 De serviceworker vraagt de startpagina via `./` op om redirects te voorkomen. Hij controleert de inhoud voor opslag en kan ontbrekende logo's of vlaggen later ophalen. Alleen een vrij hoofdmenu met één spelvenster activeert direct een wachtende update. De actieve versie blijft tijdens een wedstrijd beschikbaar. Test na wijzigingen ook opgeslagen duels, een tweede venster en een offline herstart.
 
-## Stadiongeluid in 32.3
+## Stadiongeluid in 32.4
 
-Bij Roda JC thuis (c23) gebruikt de livewedstrijd dezelfde opkomstberekening als de afrekening van de kaartverkoop. Alleen de afrekening boekt inkomsten. Zonder kaartverkoop geldt een vaste volumefactor van 0,8. De wedstrijd bewaart in `terrace` een lijst met nul tot drie verschillende chants. Tussen twee starts zit minstens 55 seconden. Een derde chant vereist extra wedstrijdspanning. De keuze gebruikt de aparte audiogenerator. De goaltune reageert op de scorende partij vóór de variatie van de juichsamples. De serviceworker bewaart alle fragmenten offline. Web Audio decodeert alleen de eerstvolgende chant en de tune bij Roda thuis.
+De tabel `homeSounds` in `ui/audio.js` koppelt club-ID's aan chants en een optionele goaltune. De livewedstrijd gebruikt dezelfde opkomstberekening als de kaartverkoop. Alleen de afrekening boekt inkomsten. Zonder kaartverkoop geldt een volumefactor van 0,8.
+
+Tijdens het spelen groeit de kans op gezang met de rust tussen liederen en de wedstrijdspanning. Er is geen vooraf gekozen aantal of tijdschema. De aparte audiogenerator beïnvloedt de simulatie niet. De wedstrijd bewaart alleen het laatst gezongen lied in `terrace`. Hervatten negeert de oude lijst uit 32.3. De serviceworker bewaart alle fragmenten offline. Web Audio laadt per thuisclub de goaltune en telkens één kandidaat voor het volgende lied.

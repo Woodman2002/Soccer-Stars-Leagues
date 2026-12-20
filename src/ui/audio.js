@@ -39,28 +39,50 @@ function cycleCrowd(){
  crowdLevel=(crowdLevel+1)%3;if(!crowdLevel){releaseReaction();stopSong()}
  try{localStorage.setItem('ssl-terrace',crowdLevel)}catch{}
 }
-const songs=['rodaTrom','rodaKlap','rodaForza','rodaKoor','rodaMarkt'];
-let roda=false,fullness=1,tune,nextSong=0,matchAudio,lastSong;
+const homeSounds=new Map([
+ ['c23',{goal:'rodaGoal',songs:['rodaTrom','rodaKlap','rodaForza','rodaKoor','rodaMarkt']}]
+]);
+const hasHomeSounds=id=>homeSounds.has(id);
+let club,fullness=1,tune,matchAudio,lastSong,candidate,quietTime,threshold,previousTime;
+function prepareSong(){
+ const songs=club.songs;
+ const pool=songs.length>1?songs.filter(key=>key!==(matchAudio.last||lastSong)):songs;
+ candidate=pool[Math.floor(noise21()*pool.length)];
+ threshold=-Math.log(1-noise21());
+ quietTime=0;
+ if(engine&&enabled)loadHome(engine);
+}
 function homeCrowd(state,seats){
  const m=state?.m;
- roda=!!m&&!m.practice&&m.teams[0].id==='c23';
+ club=m&&!m.practice?homeSounds.get(m.teams[0].id):null;
  fullness=1;
- nextSong=0;
+ previousTime=null;
  matchAudio=null;
- if(!roda)return;
+ candidate=null;
+ if(!club)return;
  fullness=seats?.capacity>0
   ?Math.sqrt(Math.min(1,Math.max(0,seats.attendance/seats.capacity))):.8;
- // Bewaar ook de keuze voor stilte, zodat hervatten geen nieuwe kans geeft.
- if(!Array.isArray(state.terrace?.queue)){
-  const pool=songs.filter(key=>key!==lastSong);
-  const draw=noise21();
-  const limit=draw<.18?0:draw<.5?1:draw<.8?2:3;
-  const queue=[];
-  while(queue.length<limit)queue.push(...pool.splice(Math.floor(noise21()*pool.length),1));
-  state.terrace={queue,played:0};
+ // Bewaar alleen het laatste lied. Negeer de oude wachtrij van 32.3.
+ matchAudio=state.terrace={last:state.terrace?.last};
+ prepareSong();
+}
+function updateSong(t,amount,intensity){
+ const dt=previousTime==null?0:Math.min(1,Math.max(0,t-previousTime));
+ previousTime=amount?t:null;
+ if(!amount||!candidate||chant?.local||tune||!dt)return;
+ // Integreer de kans over actieve speeltijd, onafhankelijk van de beeldfrequentie.
+ // Na gezang of een goal groeit de kans geleidelijk vanuit stilte.
+ quietTime+=dt;
+ const buildup=Math.min(1,quietTime/50);
+ threshold-=dt*buildup*buildup*intensity*intensity/85;
+ if(threshold>0||chant)return;
+ chant=sample(engine,master,candidate,0);
+ if(chant){
+  chant.local=true;
+  matchAudio.last=lastSong=candidate;
+  nextStand21=t+25+noise21()*18;
  }
- matchAudio=state.terrace;
- if(engine&&enabled)loadHome(engine);
+ prepareSong();
 }
 async function decode(ctx,bank,key){
  const response=await fetch(paths[key]);
@@ -70,9 +92,7 @@ async function decode(ctx,bank,key){
 }
 function loadHome(ctx){
  const bank=banks.get(ctx);
- const keys=['rodaGoal'];
- const next=matchAudio.queue[0];
- if(songs.includes(next))keys.push(next);
+ const keys=[club.goal,candidate].filter(Boolean);
  bank.loading??={};
  for(const key of keys){
   bank.loading[key]??=decode(ctx,bank,key).catch(()=>{delete bank.loading[key]});
@@ -100,7 +120,7 @@ function unlockSound(){
     master.connect(limiter);limiter.connect(engine.destination);
    }else master.connect(engine.destination);
    loadSamples(engine)}
-  if(roda)loadHome(engine);
+  if(club)loadHome(engine);
   master.gain.value=.78;
   if(!document.hidden&&['suspended','interrupted'].includes(engine.state))engine.resume().catch(()=>{});
  }catch{}
@@ -136,10 +156,11 @@ function playStadiumEvent(ctx,output,event,strength=1,level=1){
  if(!volume)return;
  const goal=['goal','awayGoal'].includes(event);
  if(goal&&ctx===engine){
-  if(roda){
+  if(club){
    stopSong();
-   nextSong=Math.max(nextSong,ctx.currentTime+20+noise21()*22);
-   if(event==='goal'&&fullness)tune=sample(ctx,output,'rodaGoal',.05*volume*fullness);
+   quietTime=0;
+   threshold=-Math.log(1-noise21());
+   if(event==='goal'&&fullness&&club.goal)tune=sample(ctx,output,club.goal,.05*volume*fullness);
   }
   lastGoalAt21=ctx.currentTime;const pool=event==='goal'?['goal','roar','awayGoal']:['awayGoal','goal','roar'];
   if(event==='awayGoal')strength*=.77;
@@ -196,21 +217,7 @@ function crowdBed(active,intensity=1){
  if(audible&&!crowd)crowd=sample(engine,master,'bed',0,true,.98+.04*noise21());
  if(!crowd)return;
  const t=engine.currentTime,amount=audible?fullness*(crowdLevel===1?.5:1):0;
- const next=matchAudio?.queue[0];
- if(amount&&next&&!nextSong)nextSong=t+(matchAudio.played?55:14)+noise21()*32;
- // Een derde lied alleen bij extra spanning, bijvoorbeeld in een spannende slotfase.
- if(amount&&next&&t>=nextSong&&!chant&&!tune&&(matchAudio.played<2||intensity>1.17)){
-  if(songs.includes(next))chant=sample(engine,master,next,0);
-  matchAudio.queue.shift();
-  if(chant){
-   chant.local=true;
-   lastSong=next;
-   matchAudio.played++;
-   nextStand21=t+35;
-  }
-  nextSong=t+55+noise21()*32;
-  loadHome(engine);
- }
+ if(club)updateSong(t,amount,intensity);
  const duck=t-lastGoalAt21<2.8;
  const stand=chant?.local?amount*.076:intensity>1.17&&!duck&&!tune?amount*clips.stands:0;
  // Een tribune valt af en toe in. Geen lus van hetzelfde korte gezang.
@@ -223,7 +230,7 @@ function crowdBed(active,intensity=1){
  if(level!==crowd.level){const rising=level>(crowd.level??0);crowd.level=level;crowd.amp.gain.setTargetAtTime(level,t,rising?.32:.12)}
 }
 function stopStadium(fade=false){
- epoch++;tune=null;reaction=null;crowd=null;chant=null;lastHit=lastPost21=lastGoalAt21=-Infinity;
+ epoch++;previousTime=null;tune=null;reaction=null;crowd=null;chant=null;lastHit=lastPost21=lastGoalAt21=-Infinity;
  const smooth=fade&&engine?.state==='running'&&!document.hidden&&enabled;
  for(const src of playing){
   try{
@@ -254,5 +261,5 @@ if(typeof document!=='undefined')document.addEventListener('visibilitychange',()
  else if(engine&&enabled)unlockSound();
 });
 
-return {homeCrowd,shotSound21,penaltySound21,crowdBed,crowdLabel,cycleCrowd,impactSound,loadSamples,openingWhistle,playStadiumEvent,soundOn,stadium,stopStadium,toggleSound,unlockSound};
+return {hasHomeSounds,homeCrowd,shotSound21,penaltySound21,crowdBed,crowdLabel,cycleCrowd,impactSound,loadSamples,openingWhistle,playStadiumEvent,soundOn,stadium,stopStadium,toggleSound,unlockSound};
 })();
