@@ -149,7 +149,9 @@ Soccer Stars Leagues moet een uitdagende, diepgaande, aantrekkelijke en dynamisc
 - Verwijder geen relevante bestanden of gegevens zonder goede reden.
 - Documenteer belangrijke technische wijzigingen.
 - Houd projectdocumentatie actueel.
-- Zorg dat goedgekeurde updates worden verwerkt in de centrale broncode.
+- Zodra de gebruiker een concrete update goedkeurt (bijvoorbeeld met “Update goedgekeurd”), verwerk je die automatisch in GitHub `main` binnen dezelfde taak. Deze goedkeuring geeft toestemming om de goedgekeurde wijzigingen te committen, te pushen, zo nodig een pull request te openen en samen te voegen. Vraag hiervoor geen tweede bevestiging.
+- Controleer de wijzigingen tegen de actuele `origin/main`, neem alleen de goedgekeurde update mee en voer de toepasselijke tests uit. Respecteer branchbeveiliging en verplichte controles. Gebruik geen geforceerde push. Meld een blokkade als de integratie niet veilig lukt.
+- Haal na het samenvoegen `origin/main` opnieuw op, verifieer dat de goedgekeurde wijzigingen erin staan en meld de commit. Voor het verwijderen van branches en handmatige publicatie op Cloudflare blijft aparte toestemming nodig.
 - Behoud een overzichtelijke en consistente bestandsstructuur.
 - Zorg dat toekomstige Codex-taken probleemloos kunnen voortbouwen op eerdere werkzaamheden.
 - Wijzig deze permanente ontwikkelinstructies niet zonder toestemming van de gebruiker. Een specifieke afwijkende opdracht betekent niet automatisch dat deze permanente instructies aangepast moeten worden.
