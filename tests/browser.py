@@ -50,6 +50,7 @@ def run(page, url, directory):
     page.goto(url + "?utm_source=test")
     expect(page).to_have_url(url)
     expect(page.locator("#offline")).to_contain_text("Gereed voor offline spelen", timeout=60000)
+    expect(page.locator("body")).to_contain_text(VERSION.replace("-", " · ", 1).replace("-", " "))
     count = page.evaluate("""async () => {
       const names = await caches.keys();
       const cache = await caches.open(names.find(n => n.startsWith('ssl-table-v1:'+location.href+':')));
@@ -179,6 +180,7 @@ def run(page, url, directory):
     page.mouse.down()
     page.mouse.move(x-225*scale,y,steps=10)
     page.mouse.up()
+    expect(page.locator('#extra22 [data-act="review"]')).to_be_visible(timeout=20000)
     act("labreset")
     act("retrylab")
     act("pause")
@@ -219,8 +221,27 @@ def main():
             page.locator('[data-act="setup:training"]').tap()
             page.locator('[data-act="newfree"]').tap()
             page.locator('[data-act="scenario:band"]').tap()
-            expect(page.locator("#board")).to_be_visible()
-            print("OK subpad GitHub Pages, touchbediening en offline oefenveld", flush=True)
+            board = page.locator("#board")
+            expect(board).to_be_visible()
+            page.locator('[data-act="labreset"]').tap()
+            page.locator('[data-act="scenario:direct"]').tap()
+            # Test a real touch drag in the rotated portrait transform.
+            box = board.bounding_box()
+            scale = min(box["width"]/516, box["height"]/984)
+            x = box["x"] + box["width"]/2 + 8*scale
+            y = box["y"] + box["height"]/2 - 55*scale
+            cdp = page.context.new_cdp_session(page)
+            for step in range(11):
+                cdp.send("Input.dispatchTouchEvent", {
+                    "type": "touchMove" if step else "touchStart",
+                    "touchPoints": [{"x": x, "y": y + step*16*scale}],
+                })
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+            expect(page.locator('#extra22 [data-act="review"]')).to_be_visible(timeout=20000)
+            page.locator('[data-act="labreset"]').tap()
+            page.locator('[data-act="retrylab"]').tap()
+            expect(board).to_be_visible()
+            print("OK subpad GitHub Pages, offline touchschot en opnieuw proberen", flush=True)
         except Exception:
             print(page.locator("body").inner_text()[:750])
             page.screenshot(path=DIST / "browser-fout.png")

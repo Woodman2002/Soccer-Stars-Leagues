@@ -13,7 +13,7 @@ git rev-parse HEAD origin/main
 cat VERSION
 ```
 
-De twee commitnummers horen na installatie gelijk te zijn. Lees na een update de volledige projectinstructies en startskill opnieuw. Het script haalt main op, controleert de werkmap, werkt een schone achterlopende checkout via fast-forward bij en bouwt uit de bron. Bij een afwijkende geschiedenis, lokale wijzigingen of een mislukte fetch stopt het zonder werk weg te gooien. Een afwijkende distributie blokkeert de installatie. Onderzoek de verschillen met Git. Gebruik voor een onafhankelijke nieuwe taak zo nodig `git worktree add --detach ../ssl-actueel origin/main` na een geslaagde fetch.
+De twee commitnummers horen na installatie gelijk te zijn. Lees na een update de volledige projectinstructies en startskill opnieuw. Het script verifieert de HTTPS-remote en haalt main op, controleert de werkmap, werkt een schone achterlopende main of Cloud-tak work uitsluitend via fast-forward bij en bouwt uit de bron. Bij een afwijkende geschiedenis, lokale wijzigingen of een mislukte fetch stopt het zonder werk weg te gooien. Een afwijkende distributie blokkeert de installatie. Onderzoek de verschillen met Git. Gebruik voor een onafhankelijke nieuwe taak zo nodig `git worktree add --detach ../ssl-actueel origin/main` na een geslaagde fetch.
 
 Tijdens bestaand werk en vóór oplevering controleert `bash tools/install.sh --check` of de actuele main in de werkende tak zit. Deze controle laat eigen wijzigingen intact. Integreer eventuele nieuwere wijzigingen en test opnieuw. Alleen met een geslaagde fetch kun je de actuele GitHub-versie bevestigen.
 
@@ -23,7 +23,9 @@ Voer na installatie `python3 tests/codex_start.py` uit met een Codex CLI die `co
 
 ## Ontwikkelen en testen
 
-De bouwstap gebruikt uitsluitend Python 3.10+ en de standaardbibliotheek. De installatie gebruikt ook Bash en Git. De tests gebruiken Node.js 24, Python Playwright en Chrome of Chromium. Vanuit een schone Python-omgeving installeer je de testafhankelijkheid met `python3 -m pip install -r tests/requirements.txt`. Zonder systeembrowser kan Playwright zijn eigen browser installeren met `python3 -m playwright install chromium`.
+Voer vanuit de repository `bash tools/install.sh --test` uit voor één samenhangende releasecontrole. Deze opdracht controleert de bron en ZIP, kiest de testomgeving, voert onderstaande tests uit en controleert de ZIP-hash opnieuw. De Git-controle blijft apart met `--check`. Zie [Cloud en simulaties](docs/cloud.md) voor vergrendeling, extra pakketten, koude installatie en herstartbare wereldtests.
+
+De bouwstap gebruikt uitsluitend Python 3.10+ en de standaardbibliotheek. De Cloud-installatie gebruikt Bash, Git, flock en de standaard Linux-hulpprogramma’s. De tests gebruiken Node.js 24, Python Playwright en Chrome of Chromium. Vanuit een schone Python-omgeving installeer je de testafhankelijkheid met `python3 -m pip install -r tests/requirements.txt`. Zonder systeembrowser kan Playwright zijn eigen browser installeren met `python3 -m playwright install chromium`.
 
 ```bash
 python3 tools/build.py
@@ -47,7 +49,7 @@ Voor handmatige controle gebruik je `python3 -m http.server 3000 --bind 127.0.0.
 
 1. Bewerk de bron. Bij een nieuw spelversienummer pas je [VERSION](VERSION) en het zichtbare versielabel in [landing.js](src/ui/landing.js) samen aan. Verwijder dan de vorige gecontroleerde ZIP uit de actuele Git-map met `git rm -- <oude-bestandsnaam>`. De vorige commit blijft herstelbaar.
 2. Draai `python3 tools/build.py --release` om de site en de ZIP opnieuw te maken en de distributie in de projectmap bij te werken. Voor wijzigingen die alleen de ontwikkelomgeving raken volstaat `python3 tools/build.py --check-release`.
-3. Voer de volledige tests hierboven uit en controleer met `python3 tools/build.py --check-release` de paden en inhoud van de ene GitHub-export. Voer de laatste Git-controle uit. Commit bron, eventuele versieaanpassing en bijbehorende export samen.
+3. Voer `bash tools/install.sh --test` uit om de export met de bron te vergelijken en de uitgepakte ZIP te testen. Voer de laatste Git-controle uit. Commit bron, eventuele versieaanpassing en bijbehorende export samen.
 4. Lever `dist/Soccer-Stars-Leagues-<VERSION>-Pages.zip` op. In Cloudflare Pages kan die ZIP direct naar **Direct Upload**. De ZIP bevat `index.html`, `_headers`, `.nojekyll`, het manifest en de serviceworker op het hoogste niveau. Bij een Git-koppeling zijn het bouwcommando `python3 tools/build.py --check-release` en de uitvoermap `dist/site`.
 5. Controleer op het vaste HTTPS-adres de zichtbare versie, wacht op **Gereed voor offline spelen**, schakel het netwerk uit, herlaad en open een duel. Bewaar bij een verhuizing van domein vooraf een carrière-export.
 

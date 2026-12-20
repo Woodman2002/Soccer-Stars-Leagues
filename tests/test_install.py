@@ -1,4 +1,5 @@
 """Exercise the real startup checks against disposable local Git repositories."""
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -23,7 +24,7 @@ class InstallTests(unittest.TestCase):
         self.skill.parent.mkdir(parents=True)
         self.skill.write_text("Startskill")
         self.commit(self.remote, "start")
-        self.git(self.remote, "clone", ".", str(self.work))
+        self.git(self.remote, "clone", str(self.remote), str(self.work))
 
     def git(self, cwd, *args):
         return subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
@@ -35,7 +36,9 @@ class InstallTests(unittest.TestCase):
         self.git(repo, "commit", "-m", value)
 
     def install(self, *args):
-        return subprocess.run(["bash", "tools/install.sh", *args], cwd=self.work, capture_output=True)
+        return subprocess.run(["bash", "tools/install.sh", *args], cwd=self.work, capture_output=True,
+                              env={**os.environ, "SSL_LOCAL_ORIGIN": str(self.remote),
+                                   "SSL_BASE_BRANCH": "main", "SSL_WORKSPACE": str(self.work.parent)})
 
     def test_current_behind_and_new_upstream(self):
         self.install().check_returncode()
@@ -91,3 +94,55 @@ class InstallTests(unittest.TestCase):
         self.git(self.work, "remote", "set-url", "origin", "../missing")
         self.assertNotEqual(self.install("--check").returncode, 0)
         self.assertNotEqual(self.install().returncode, 0)
+
+    def test_wrong_repository_and_bad_arguments(self):
+        self.assertNotEqual(self.install("--check", "other").returncode, 0)
+        self.git(self.work, "remote", "set-url", "origin", "https://example.invalid/other.git")
+        self.assertIn(b"origin", self.install().stderr)
+
+    def test_failed_fetch_does_not_confirm_stale_ref(self):
+        self.git(self.remote, "branch", "-m", "retired")
+        result = self.install("--check")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(b"Fetch mislukt", result.stderr)
+
+    def test_rewritten_history_is_not_adopted(self):
+        self.commit(self.remote, "nieuwe basis")
+        self.install().check_returncode()
+        known = self.git(self.work, "rev-parse", "origin/main")
+        self.git(self.remote, "branch", "-m", "old-main")
+        self.git(self.remote, "switch", "-c", "main", "HEAD~")
+        self.commit(self.remote, "andere lijn")
+        self.assertNotEqual(self.install("--check").returncode, 0)
+        self.assertEqual(self.git(self.work, "rev-parse", "origin/main"), known)
+
+    def test_topic_and_untracked_files_are_preserved(self):
+        self.git(self.work, "switch", "-c", "eigen-taak")
+        self.commit(self.remote, "nieuw")
+        self.assertNotEqual(self.install().returncode, 0)
+        self.git(self.work, "switch", "main")
+        (self.work / "klad.txt").write_text("lokaal")
+        self.assertNotEqual(self.install().returncode, 0)
+        self.assertEqual((self.work / "VERSION").read_text(), "start")
+        self.assertEqual((self.work / "klad.txt").read_text(), "lokaal")
+
+    def test_workspace_guide_and_external_dist(self):
+        (self.remote / "docs").mkdir()
+        (self.remote / "docs/cloud-start.md").write_text("Gids")
+        self.commit(self.remote, "met gids")
+        guide = self.work.parent / "AGENTS.md"
+        guide.write_text("Ander project")
+        self.install().check_returncode()
+        self.assertEqual(guide.read_text(), "Ander project")
+        guide.unlink()
+        self.install().check_returncode()
+        self.assertEqual(guide.read_text(), "Gids")
+        (self.work / ".git/info/exclude").write_text("/dist\n")
+        (self.work / "dist").symlink_to(self.remote)
+        self.assertNotEqual(self.install().returncode, 0)
+
+    def test_concurrent_start(self):
+        result = subprocess.run(["flock", ".git", "bash", "tools/install.sh"], cwd=self.work,
+                                timeout=10, capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn(b"Andere installatie", result.stderr)
