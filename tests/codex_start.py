@@ -31,8 +31,11 @@ def main():
     with TemporaryDirectory(dir=ROOT / "dist") as home:
         for directory in (ROOT, ROOT / "src/core"):
             verify_context(directory, expected, home)
-        if ROOT == Path("/workspace/Soccer-Stars-Leagues"):
-            guide = (ROOT / "docs/cloud-start.md").read_text(encoding="utf-8")
+        guide_path = ROOT / "docs/cloud-start.md"
+        if ROOT == Path("/workspace/Soccer-Stars-Leagues") or (
+            ROOT.parent / "AGENTS.md"
+        ).resolve() == guide_path:
+            guide = guide_path.read_text(encoding="utf-8")
             verify_context(ROOT.parent, {"projectverwijzing": guide}, home)
 
 

@@ -24,7 +24,7 @@ cd /workspace/Soccer-Stars-Leagues
 bash tools/install.sh
 ```
 
-Dit script bouwt vanuit de gecontroleerde checkout en laat in dit Cloud-pad de bestaande snelkoppeling naar `dist/site` wijzen. De uitpakmap en de ZIP zijn geen invoer voor de build. Een eerdere Cloud-snapshot waarin `tools/install.sh` ontbreekt moet eerst de schone checkout bijwerken met `git fetch origin main` en `git merge --ff-only origin/main`. Controleer altijd de remote, de werkmap en de commit. Houd een eventuele externe installatie-instelling beperkt tot het bovenstaande commando. Een wijziging in Git publiceert geen instellingen van een aparte Cloud-omgeving.
+Dit script bouwt vanuit de gecontroleerde checkout. Alleen een herkende oude snelkoppeling met de huidige archiefhash kan automatisch naar `dist/site` worden omgezet. Gebruik altijd rechtstreeks `dist/site`. Zie de [actuele Cloud-werkwijze](cloud.md). De uitpakmap en de ZIP zijn geen invoer voor de build. Een eerdere Cloud-snapshot waarin `tools/install.sh` ontbreekt moet eerst de schone checkout bijwerken met `git fetch origin main` en `git merge --ff-only origin/main`. Controleer altijd de remote, de werkmap en de commit. Houd een eventuele externe installatie-instelling beperkt tot het bovenstaande commando. Een wijziging in Git publiceert geen instellingen van een aparte Cloud-omgeving.
 
 Bij deze Cloud-installatie maakt het script een verwijzing van `/workspace/AGENTS.md` naar [de projectstart](cloud-start.md) als het pad nog vrij is. Een bestaand bestand blijft behouden. Deze aanwijzing geldt uitsluitend voor Soccer Stars Leagues en verwijst naar de volledige instructies en startskill in de repository. Zo blijft de inhoud op één plaats beheerd.
 

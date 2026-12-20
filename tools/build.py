@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import shutil
 import tempfile
-from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+from zipfile import BadZipFile, ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
@@ -104,9 +104,44 @@ def check_zip(path, files):
                 raise ValueError(f"{path.name}: inhoud verschilt bij {key}")
 
 
-def build():
+def matches(path, files):
+    try:
+        check_zip(path, files)
+        return True
+    except (BadZipFile, ValueError, FileNotFoundError):
+        return False
+
+
+def build(check_release=False, release=False):
     files, lines = compile_site()
+    mirror = ROOT / NAME
+    mapping = DIST / "modules.json"
+    for path in (DIST, SITE, mapping, DIST / NAME, mirror):
+        if path.is_symlink():
+            raise ValueError(f"Onverwachte koppeling: {path}")
+    if check_release or release:
+        extra = set(ROOT.glob("*.zip")) - {mirror}
+        if extra:
+            raise ValueError(f"Controleer extra ZIP's in de projectmap: {extra}")
+    if check_release:
+        check_zip(mirror, files)
+    map_text = json.dumps(lines, indent=2) + "\n"
     DIST.mkdir(exist_ok=True)
+    existing = {}
+    for path in SITE.rglob("*"):
+        if path.is_symlink():
+            raise ValueError(f"Onverwachte koppeling: {path}")
+        if path.is_file():
+            existing[path.relative_to(SITE).as_posix()] = path.read_bytes()
+    if existing == files and not release and matches(DIST / NAME, files):
+        if not mapping.exists() or mapping.read_text() != map_text:
+            mapping.write_text(map_text)
+        print(f"{len(files)} bestanden opnieuw gecontroleerd · {DIST / NAME}")
+        return files
+    if existing and existing != files and not any(
+        matches(z, existing) for z in DIST.glob("Soccer-Stars-Leagues-*-Pages.zip") if not z.is_symlink()
+    ):
+        raise ValueError("Onbekende inhoud in dist/site. Inspecteer en bewaar die eerst apart.")
     with tempfile.TemporaryDirectory(dir=DIST) as temp:
         site = Path(temp) / "site"
         output = Path(temp) / NAME
@@ -120,11 +155,17 @@ def build():
                 info.external_attr = 0o100644 << 16
                 archive.writestr(info, data, compress_type=ZIP_DEFLATED, compresslevel=9)
         check_zip(output, files)
+        previous = Path(temp) / "previous"
         if SITE.exists():
-            shutil.rmtree(SITE)
-        site.rename(SITE)
+            SITE.rename(previous)
+        try:
+            site.rename(SITE)
+        except OSError:
+            if previous.exists():
+                previous.rename(SITE)
+            raise
         output.replace(DIST / NAME)
-    (DIST / "modules.json").write_text(json.dumps(lines, indent=2) + "\n")
+    mapping.write_text(map_text)
     print(f"{len(files)} bestanden · {DIST / NAME}")
     return files
 
@@ -135,15 +176,15 @@ def main():
     mode.add_argument("--check-release", action="store_true", help="Vergelijk de GitHub-ZIP met de bron")
     mode.add_argument("--release", action="store_true", help="Werk de ZIP in de projectmap bij")
     args = parser.parse_args()
-    files = build()
+    files = build(args.check_release, args.release)
     if args.release or args.check_release:
         mirror = ROOT / NAME
-        extra = set(ROOT.glob("*.zip")) - {mirror}
-        if extra:
-            raise SystemExit(f"Verwijder verouderde ZIP's uit de projectmap na controle: {extra}")
         if args.release:
-            shutil.copyfile(DIST / NAME, mirror)
-        check_zip(mirror, files)
+            with tempfile.TemporaryDirectory(dir=DIST) as temp:
+                candidate = Path(temp) / NAME
+                shutil.copyfile(DIST / NAME, candidate)
+                check_zip(candidate, files)
+                candidate.replace(mirror)
         print(f"GitHub-export gelijk aan de gebouwde bron · {NAME}")
 
 

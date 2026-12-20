@@ -4,7 +4,9 @@ import json
 from pathlib import Path
 import re
 import subprocess
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 from zipfile import ZipFile
 
 from tools import build
@@ -19,6 +21,7 @@ class ReleaseTests(unittest.TestCase):
 
     def test_complete_zip_and_javascript(self):
         build.check_zip(build.DIST / build.NAME, self.files)
+        self.assertLessEqual(len(self.files), 1000, "Controleer de actuele limiet van Pages Direct Upload")
         self.assertIn("index.html", self.files)
         self.assertIn("_headers", self.files)
         self.assertIn(".nojekyll", self.files)
@@ -86,3 +89,22 @@ class ReleaseTests(unittest.TestCase):
         del wrong["ui/game.js"]
         with self.assertRaisesRegex(ValueError, "paden"):
             build.check_zip(path, wrong)
+
+    def test_build_cache_and_no_data_loss(self):
+        with TemporaryDirectory() as temp:
+            dist = Path(temp)
+            site = dist / "site"
+            with patch.multiple(build, DIST=dist, SITE=site):
+                build.build()
+                path = dist / build.NAME
+                stamp = path.stat().st_mtime_ns
+                build.build()
+                self.assertEqual(stamp, path.stat().st_mtime_ns)
+                user_file = site / "bewaren.txt"
+                user_file.write_text("lokaal")
+                with self.assertRaisesRegex(ValueError, "Onbekende inhoud"):
+                    build.build()
+                self.assertEqual(user_file.read_text(), "lokaal")
+                (site / "link").symlink_to(dist)
+                with self.assertRaisesRegex(ValueError, "koppeling"):
+                    build.build()
