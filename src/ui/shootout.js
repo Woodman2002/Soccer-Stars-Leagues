@@ -37,22 +37,8 @@ function shootoutView(state,save){
  }
  function bind21(){
   const side=orderSide();
-  // Some touch browsers drop the click immediately after a fast drag.
-  // Require a separate stationary tap, also after the deciding kick.
   for(const next of document.querySelectorAll('#penaction [data-act="pen:next"],#penaction [data-act="finish"],#app .matchtools [data-act="pause"]')){
-   let tap=null;
-   next.ontouchstart=e=>{tap=e.touches.length===1?e.touches[0]:null};
-   next.ontouchcancel=()=>{tap=null};
-   const near=t=>tap&&t?.identifier===tap.identifier&&Math.hypot(t.clientX-tap.clientX,t.clientY-tap.clientY)<=9;
-   next.ontouchmove=e=>{if(e.touches.length!==1||!near(e.touches[0]))tap=null};
-   next.ontouchend=e=>{
-    const t=e.changedTouches[0];
-    const valid=!e.touches.length&&near(t)&&document.elementFromPoint(t.clientX,t.clientY)===next;
-    tap=null;
-    if(valid&&e.cancelable&&(p.stage==='result'||p.stage==='done')){
-     e.preventDefault();next.click();
-    }
-   };
+   modUiShotInput.bindActionTap(next,()=>p.stage==='result'||p.stage==='done');
   }
   $('#penaction').querySelectorAll('[data-move]').forEach(el=>el.onclick=()=>{
    const i=+el.dataset.move,j=i+(+el.dataset.step),order=p.orders[side];if(order[j]==null)return;

@@ -34,6 +34,23 @@ function pulse(event){
  lastPulse=now;
  try{navigator.vibrate(event==='goal'?[18,42,24]:event==='shot'?12:8)}catch{}
 }
+// Some touch browsers drop the click after a drag. Only replace the native
+// click for a separate, stationary tap that ends on the same button.
+function bindActionTap(button,enabled=()=>true){
+ let tap=null;
+ button.ontouchstart=e=>{tap=e.touches.length===1?e.touches[0]:null};
+ button.ontouchcancel=()=>{tap=null};
+ const near=t=>tap&&t?.identifier===tap.identifier&&Math.hypot(t.clientX-tap.clientX,t.clientY-tap.clientY)<=9;
+ button.ontouchmove=e=>{if(e.touches.length!==1||!near(e.touches[0]))tap=null};
+ button.ontouchend=e=>{
+  const t=e.changedTouches[0];
+  const valid=!e.touches.length&&near(t)&&document.elementFromPoint(t.clientX,t.clientY)===button;
+  tap=null;
+  if(valid&&e.cancelable&&enabled()){
+   e.preventDefault();button.click();
+  }
+ };
+}
 // A real hit always beats an adjacent disc's enlarged touch area.
 function pickDisc(board,p){
  let hit=-1,best=Infinity;
@@ -197,5 +214,5 @@ function bindShotInput(canvas,{project,select,legal,preview,submit,deselect,cent
  reset.cancel=cancel;
  return reset;
 }
-return {bindShotInput,pickDisc,preferences,changePreference,pulse};
+return {bindActionTap,bindShotInput,pickDisc,preferences,changePreference,pulse};
 })();

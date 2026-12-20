@@ -129,6 +129,7 @@ function startLive(s,finish,leave){
   }
  }
  const arena=$('#arena22');
+ modUiShotInput.bindActionTap($('#pause22 button'));
  let rotate22=fitArena22(arena,board);
  arenaObserver22=new ResizeObserver(()=>{
   if(!arena.isConnected)return;
