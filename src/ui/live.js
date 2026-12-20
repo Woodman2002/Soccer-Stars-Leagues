@@ -55,11 +55,15 @@ function fitArena22(arena,canvas) {
 function fitTeamNames22(arena,teams){
  arena.querySelectorAll('.team22').forEach((badge,side)=>{
   const label=badge.querySelector('b'),name=teams[side].name;
-  const words=name.trim().split(/[\s-]+/);
-  const initials=words.map(word=>word[0]).join('').toUpperCase();
   const variants=[name];
-  if(words.length===2)variants.push(words[0][0]+'. '+words[1]);
-  variants.push(words.length===1?name.slice(0,3).toUpperCase():initials.slice(0,5));
+  if(name==='Roda JC Kerkrade'){
+   variants.push('Roda JC','RJC');
+  }else{
+   const words=name.trim().split(/[\s-]+/);
+   const initials=words.map(word=>word[0]).join('').toUpperCase();
+   if(words.length===2)variants.push(words[0][0]+'. '+words[1]);
+   variants.push(words.length===1?name.slice(0,3).toUpperCase():initials.slice(0,5));
+  }
   label.title=name;
   label.setAttribute('aria-label',name);
   badge.classList.add('measure22');

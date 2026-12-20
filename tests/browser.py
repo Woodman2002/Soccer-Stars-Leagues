@@ -70,7 +70,19 @@ def run(page, url, directory):
         page.evaluate("document.fonts.ready")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.screenshot(path=DIST / f"menu-{width}.png", full_page=True, animations="disabled")
-    start("local")
+    page.set_viewport_size({"width":360,"height":780})
+    act("setup:local")
+    page.evaluate("""() => {
+      document.querySelector('#homeclub').value='c23';
+      document.querySelector('#awayclub').value='c230';
+    }""")
+    page.select_option("#length", "6")
+    act("newfree")
+    expect(page.locator("#homebadge b")).to_have_text("Roda JC")
+    expect(page.locator("#homebadge b")).to_have_attribute("aria-label","Roda JC Kerkrade")
+    expect(page.locator("#awaybadge b")).to_have_text("Virton")
+    page.set_viewport_size({"width":1366,"height":768})
+    expect(page.locator("#homebadge b")).to_have_text("Roda JC Kerkrade")
     expect(page.locator("#score")).to_contain_text("0")
     act("pause")
     act("sound")
