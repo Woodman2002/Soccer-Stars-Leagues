@@ -74,6 +74,7 @@ test('xG kan de beslissing, het schot, de klok of de score niet sturen',()=>{
       assert.equal(m.expected[s][1],r.rows.reduce((v,a)=>v+(a.s===s&&a.v.xg21||0),0));
     }
     return {winner:m.winner,score:m.score,clock:m.clock,seed:m.seed,subs:m.subs,
+      grades:r.rows.map(x=>[x.id,x.grade,x.parts,x.motm]),
       board:m.board,teams:m.teams,shots:m.shots20.map(({xg21,...shot})=>shot)};
   };
   const expected=run(),original=C.estimate10;

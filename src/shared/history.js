@@ -52,6 +52,9 @@ const hall32=(()=>{
   if(w.coach&&!open.has(w.coach))h.spells.push({id:'me',c:w.coach,start:now,national:true});
   h.check=now;h.checkYear=w.year;
  }
+ // Live awards and reconstructed tables count the same observed defensive
+ // actions. The xG threshold in the diagnostic error flag is not a verdict.
+ const defence=v=>(v.blocks||0)+.7*(v.cuts21||0)+.6*(v.saves21||0)-.25*(v.exposed21||0);
  // Older builds retained match reports and a manager ID, but not resources at kick-off.
  function recover(w){
   const y=current(w),h=data(w),lookup=new Map();
@@ -73,7 +76,7 @@ const hall32=(()=>{
      if(p)y.elig[x.id]=age(w,p);
      if(g)y.goals.push([k,m,x.id,c,g]);
      const a=((y.appear??={})[k]??={})[c]??=[];if(!a.includes(x.id))a.push(x.id);
-     const row=[c,1,x.minutes||0,g,+!!x.grade,x.grade||0,(x.grade||0)**2,(v.blocks||0)+.7*(v.cuts21||0)+.6*(v.saves21||0)-.5*(v.error21||0),(v.assists21||0)+.35*(v.created21||0),1,Number(!!x.motm)+.25*Number(f.winner===c)];
+     const row=[c,1,x.minutes||0,g,+!!x.grade,x.grade||0,(x.grade||0)**2,defence(v),(v.assists21||0)+.35*(v.created21||0),1,Number(!!x.motm)+.25*Number(f.winner===c)];
      addRow(y.table[k]??={},x.id,row);
      if(m===month(w))addRow(y.month[k]??={},x.id,row)
     }
@@ -236,7 +239,7 @@ const hall32=(()=>{
      const row=board[p.id]??=[c,0,0,0,0,0,0,0,0,0,0];
      row[0]=c;row[1]++;row[2]=modCoreMatchStats.addMinutes21(row[2],x.minutes||0);row[3]+=g;
      if(x.grade!=null){row[4]++;row[5]+=x.grade;row[6]+=x.grade*x.grade}
-     row[7]+=(v.blocks||0)+.7*(v.cuts21||0)+.6*(v.saves21||0)-.5*(v.error21||0);
+     row[7]+=defence(v);
      row[8]+=(v.assists21||0)+.35*(v.created21||0);
      row[9]+=weight;row[10]+=Number(!!x.motm)+.25*Number(f.winner===c);
     };

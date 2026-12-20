@@ -309,7 +309,7 @@ function retire20(w,p,t){
 function accumulate21(a,minutes,x,v,goals,weight){
  a[3]+=goals;a[6]=addMinutes21(a[6],minutes);a[7]++;
  if(x){
-  const pos=(k)=>v[k]||0,stop=pos('blocks')+.75*pos('saves21')+.45*pos('cuts21')-.6*pos('error21');
+  const pos=(k)=>v[k]||0,stop=pos('blocks')+.75*pos('saves21')+.45*pos('cuts21')-.3*pos('exposed21');
   if(x.grade!=null){a[8]++;a[9]+=x.grade}a[10]+=stop*weight;
   a[11]+=(pos('assists21')*.75+pos('created21')*.32+pos('target21')*.21)*weight;
   if(x.grade>=68)a[12]++;

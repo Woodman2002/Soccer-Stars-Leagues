@@ -612,7 +612,7 @@ function desks14(w,r,mid,humanId){
    // satisfy the player, the board and the league's financial checks.
    if(!seller)report.week17=modWorldDeals.proposal(w,buyer,p,null,3).weekly;
    const fit0=recruitScore(buyer,report,0,need);
-   if(fit0>=0)modWorldPrices.follow28(w,buyer,p,policy,fit0);
+   modWorldPrices.follow28(w,buyer,p,policy,fit0,need.attr);
    const human=seller&&seller.id===humanId;
    if(human&&modWorldIncoming.all28(w).some(o=>o.id===p.id&&o.buyer===buyer.id))return;
    const limit=seller?modWorldPrices.ceiling28(w,buyer,report,forecast,need):0;

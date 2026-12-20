@@ -73,12 +73,13 @@ function collect23(m,t,a,v){
 }
 function gradeParts23(v,mins){
  const add=(...ks)=>ks.reduce((n,k)=>n+(v[k]||0),0);
- const scored=add('goals'),xg=(add('xg21')-add('viaOpponent11'))/1000;
+ // Rate observed actions. The chance estimate belongs to a team move,
+ // which can involve a different scorer or an involuntary deflection.
  const avoidable=Math.max(0,add('ownGoals')-add('pushed22'));
  const weights=[
-  1.16*scored-.58*xg+.09*add('target21')+.56*add('assists21')+.14*add('created21')+.28*add('xa21')/1000,
+  .8*add('goals')+.09*add('target21')+.56*add('assists21')+.14*add('created21'),
   .42*add('blocks')+.81*add('saves21')+.20*add('cuts21')+Math.min(.36,add('screen21')*.055),
-  .16*(add('gain23')-add('loss23'))+.18*add('open23','close23')+.08*add('board23')-.16*add('exposed21')-.28*add('error21')-.48*avoidable
+  .16*(add('gain23')-add('loss23'))+.18*add('open23','close23')+.08*add('board23')-.16*add('exposed21')-.48*avoidable
  ];
  return weights.map(x=>Math.round(x*Math.min(1,.55+mins/70)*100)/100);
 }
@@ -121,9 +122,6 @@ function collect21(m,t,a,goal,attempt){
  function inc(e,k,n=1){e[k]=(e[k]||0)+n}
  if(attempt===2)inc(v,'target21');
  if(xg>=400)inc(v,'big21');
- // A defender steering the ball into their net does not make the
- // initiator a scorer. Do not penalise that player for 'missing' either.
- if(goal===side&&a.ownGoal22&&xg&&a.n>=m.xgFrom11)inc(v,'viaOpponent11',xg);
  if(a.bank&&a.converted)inc(v,'bankGoals21');
  if(a.counter)inc(v,'counters21');
  if(t.block&&t.block21&&goal!==side){
@@ -142,7 +140,9 @@ function collect21(m,t,a,goal,attempt){
  const last=touches[end],prev=touches[end-1];
  if(!a.ownGoal22&&(a.attack||xg)&&!own&&wasOwn(last)&&wasOwn(prev)&&prev!==last){
   const partner=modCorePlayerEvents.row(m,side,prev%32);
-  inc(partner,'created21');inc(partner,'xa21',xg);a.creator=prev%32;
+  // Preserve xA for the analysis even if the move never produced a shot.
+  if(a.attack)inc(partner,'created21');
+  inc(partner,'xa21',xg);a.creator=prev%32;
   if(a.converted){inc(partner,'assists21');a.assist=true}
  }
  // Losing the ball is not synonymous with a scheduled change of turn.

@@ -2097,7 +2097,7 @@ function marketPanel28(){
  return '<section class="hub28'+(last?' urgent28':'')+'"><strong>'+title+'</strong>'+
   (today?'<p>'+today+' '+(today===1?'voorstel verloopt':'voorstellen verlopen')+' vandaag.</p>':'')+
   (last?'<p>Reageer vóór de volgende kalenderstap. Clubtransfers worden vandaag beoordeeld.</p>':'')+links+
-  (events?'<details><summary>Interesse en contracten · '+attention.length+'</summary><small>Deze clubs volgen de speler. Een bod is nog onzeker.</small>'+events+'</details>':'')+
+  (events?'<details><summary>Interesse en contracten · '+attention.length+'</summary><small>Deze clubs volgen de speler. Recente doelpunten kunnen extra aandacht trekken. Een bod is nog onzeker.</small>'+events+'</details>':'')+
   (rows?'<details><summary>Aangeboden door zaakwaarnemers · '+pitches.length+'</summary><small>Transfervrij · laatste looneis bij de aanbeveling</small>'+rows+'</details>':'')+'</section>';
 }
 

@@ -21,14 +21,18 @@ function position(w,club,p){
 const unit28=x=>Math.min(1,Math.max(0,x));
 const clause28=p=>Math.min(p.exit20||Infinity,p.terms20?.buyout||Infinity);
 function measure28(w,t,p,f,x,weight){
+ if(x.grade==null||!(x.minutes>0))return;
+ // A disc can spend a full match waiting for its first move. Allow
+ // off-ball contributions, but do not dilute earlier evidence for waiting.
+ if(x.grade===60&&!x.v?.turns)return;
  const a=p.market28??=[0,0,0];
- if(x.grade!=null&&x.minutes>0){
-  const evidence=Math.min(1,x.minutes/90)*weight;
-  const grade=x.grade/10;
-  const points=.39*Math.tanh((grade-6.45)/1.45)+.28*(weight-1)+.09*(x.motm?1:0);
-  a[0]=a[0]*.963+points*evidence;
-  a[1]=a[1]*.963+evidence;
- }
+ const evidence=Math.min(1,x.minutes/90)*weight;
+ // Opponent strength affects confidence, never the sign. Only an observed
+ // risky backpass can turn a below-neutral mark into a small discount.
+ const impact=Math.tanh((x.grade-60)/14.5);
+ const points=(impact>0 ? .16 : x.v?.exposed21 ? .05 : 0)*impact+.025*(x.motm?1:0);
+ a[0]=a[0]*.963+points*evidence;
+ a[1]=a[1]*.963+evidence;
 }
 function refresh28(w){
  const live=w.follow28??={};
@@ -67,8 +71,23 @@ function refresh28(w){
   const a=p.market28??=[0,0,0];a[2]=+(a[2]*.7+next*.3).toFixed(5);
  }
 }
-function follow28(w,t,p,plan,fit){
- if(!Number.isFinite(fit)||fit<0)return;
+function follow28(w,t,p,plan,fit,attr){
+ if(!Number.isFinite(fit))return;
+ // Public club goals may earn another look. Combine spells across transfers,
+ // fade last season and soften tiny samples as with goal bonuses in extras29.
+ // This affects the watch list only, never the scouting estimate or offer.
+ const years=p.life20?.years;
+ let goals=0,games=0;
+ for(let i=(years?.length||0)-1;i>=0;i--){
+  const [year,,,,minutes,scored]=years[i];
+  if(year<w.year-1)break;
+  if(!(minutes>0)||year>w.year)continue;
+  const weight=year===w.year?1:Math.max(0,1-w.day/end16(w));
+  goals+=weight*(scored||0);games+=weight*minutes/90;
+ }
+ const attacking=attr==='power'||attr==='aim';
+ fit+=(attacking?3:1.5)*goals/(5+games+goals);
+ if(fit<0)return;
  const m=((w.follow28??={})[p.id]??={});
  m[t.id]=w.day+Math.ceil((1+plan.insight*5)*Math.log1p(1+fit)/(1+plan.pressure));
 }
