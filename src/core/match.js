@@ -127,7 +127,7 @@ function finishTurn(m,goal){
   const touch=modCorePlayerEvents.scorer21(m,goal),player=touch&&m.teams[touch[0]].roster[touch[1]];
   m.goals.push({half:m.half,side:goal,time:clockText(m),player:player?.name||null,own:!!touch&&touch[0]!==goal});
  }
- finishTracking(m,goal,valid);chargeField21(m);injured21(m);
+ finishTracking(m,goal,valid);chargeField21(m);injured21(m,valid?goal:null);
  if(m.currentShot){
   m.lastShot={...m.currentShot,goal,valid,number:m.count+1};
   const shots=m.shots20??=[];shots.push(m.lastShot);
@@ -239,7 +239,7 @@ function contact12(m,a,b,dvA,dvB){
  if(dvA>0&&a.side>=0&&!a.off21)physical21(m,active(m,a.side*5+a.slot%5),a.side,0,dvA/1000);
  if(dvB>0&&b.side>=0&&!b.off21)physical21(m,active(m,b.side*5+b.slot%5),b.side,0,dvB/1000);
 }
-function injured21(m){
+function injured21(m,goal=null){
  if(!m.injuries21)return;
  for(const issue of m.injuries21){
   if(issue.done)continue;issue.done=true;
@@ -260,6 +260,14 @@ function injured21(m){
     m.series.stage='done';m.resolution='Geen inzetbare spelers';endMatch(m,1-s);
    }
   }else if(severity===3){
+   // The current goal has not yet been added. A tied knockout still needs
+   // the replacement for extra time or the shoot-out.
+   const margin=aggregate(m)+(goal===0?1:goal===1?-1:0);
+   const closing=!m.decider&&(goal!==null&&m.goldenGoal&&m.ko&&m.half>=3||
+    m.clock.elapsed>=boundary(m)&&(m.half===2&&(!m.ko||margin!==0)||m.half===4&&margin!==0));
+   if(closing&&remainingSubs(m,s)&&options.length){
+    issue.text=p.name+' · geblesseerd bij het eindsignaal';log(m,issue.text);continue;
+   }
    charge17(m,s,m.on[s]);
    p.out21=true;p.left21=m.clock.elapsed;
    if(remainingSubs(m,s)&&options.length){

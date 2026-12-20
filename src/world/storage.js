@@ -382,18 +382,89 @@ async function saveWorld(w,clearMatch=false,match=null){
  });
 }
 function deleteWorld(id){return request('readwrite',s=>{s.delete(id);s.delete('meta/'+id);s.delete('match/'+id)})}
+// Long careers can exceed the maximum size of one JavaScript string.
+// Keep ordinary ssl-backup-1 JSON. A transport marker and line breaks
+// around archive rows let us read our own output in bounded groups.
+const mark32='\t{"sslParts32":1,';
+const batch32={history:1,retired:128,awards:4,yearly:32,archivedDeals:512,transfers:512,fixtures:8,free:64};
+function owner32(w,key){
+ return ['retired','awards','yearly','transfers'].includes(key)?w.globe20||w:w;
+}
+function stream32(data){
+ const w=data.w||data;
+ function* parts(obj){
+  let sep=obj===data?'':'{';
+  for(const [key,value] of Object.entries(obj)){
+   if(value===undefined)continue;
+   yield sep+JSON.stringify(key)+':';sep=',';
+   if(value&&(value===w||value===w.globe20))yield* parts(value);
+   else if(Object.hasOwn(batch32,key)&&owner32(w,key)===obj&&Array.isArray(value)&&value.length){
+    const step=batch32[key];
+    yield '[\n';
+    for(let i=0;i<value.length;i+=step)
+     yield JSON.stringify(value.slice(i,i+step)).slice(1,-1)+(i+step<value.length?',\n':'\n');
+    yield ']';
+   }else yield JSON.stringify(value);
+  }
+  yield sep==='{'?'{}':'}';
+ }
+ const rows=parts(data),encoder=new TextEncoder();
+ return new ReadableStream({
+  start(c){c.enqueue(encoder.encode(mark32+'\n'))},
+  pull(c){const {done,value}=rows.next();if(done)c.close();else c.enqueue(encoder.encode(value))}
+ });
+}
 async function backupFile(data){
- const raw=new Blob([JSON.stringify(data)],{type:'application/json'});
- if(raw.size<2_000_000||typeof CompressionStream!=='function'||typeof DecompressionStream!=='function')return raw;
- const packed=await new Response(raw.stream().pipeThrough(new CompressionStream('gzip'))).blob();
- return new Blob([packed],{type:'application/gzip'});
+ const w=data.w||data,zip=typeof CompressionStream==='function'&&typeof DecompressionStream==='function';
+ let body;
+ // Eight complete seasons already contain about 20 MB of match history.
+ if(w.history?.length>=8||(w.globe20||w).retired?.length>=2000)body=stream32(data);
+ else{
+  const raw=new Blob([JSON.stringify(data)],{type:'application/json'});
+  if(!zip||raw.size<2_000_000)return raw;
+  body=raw.stream();
+ }
+ if(zip)body=body.pipeThrough(new CompressionStream('gzip'));
+ return new Blob([await new Response(body).blob()],{type:zip?'application/gzip':'application/json'});
 }
 async function readBackupFile(file){
  if(!file?.size)throw Error('Kies een opgeslagen carrière.');
  const header=new Uint8Array(await file.slice(0,2).arrayBuffer());
- if(header[0]!==31||header[1]!==139)return JSON.parse(await file.text());
- if(typeof DecompressionStream!=='function')throw Error('Pak het .gz-bestand uit en kies daarna het JSON-bestand.');
- return new Response(file.stream().pipeThrough(new DecompressionStream('gzip'))).json();
+ const gzip=header[0]===31&&header[1]===139;
+ if(gzip&&typeof DecompressionStream!=='function')throw Error('Pak het .gz-bestand uit en kies daarna het JSON-bestand.');
+ if(!gzip&&header[0]!==9)return JSON.parse(await file.text());
+ const body=gzip?file.stream().pipeThrough(new DecompressionStream('gzip')):file.stream();
+ const arrays=new Map(),decode=new TextDecoder('utf-8',{fatal:true});
+ let first=true,legacy=false,head='',tail='',group=null;
+ const invalid=()=>{throw Error('Onvolledig seizoenarchief')};
+ function line(s){
+  if(first){first=false;if(s===mark32){head='{';return}legacy=true}
+  if(legacy){head+=s+'\n';return}
+  if(!group){
+   const key=/"(\w+)":\[$/.exec(s)?.[1];
+   if(!Object.hasOwn(batch32,key)||arrays.has(key))invalid();
+   head+=s;group=[];arrays.set(key,group);
+  }else{
+   const more=s.endsWith(',');
+   const items=JSON.parse('['+(more?s.slice(0,-1):s)+']');
+   if(!items.length)invalid();
+   for(const item of items)group.push(item);
+   if(!more)group=null;
+  }
+ }
+ await body.pipeTo(new WritableStream({write(bytes){
+  const spans=decode.decode(bytes,{stream:true}).split('\n');
+  tail+=spans[0];
+  for(let i=1;i<spans.length;i++){line(tail);tail=spans[i]}
+ }}));
+ if(group)invalid();
+ const result=JSON.parse(head+tail+decode.decode());
+ for(const [key,items] of arrays){
+  const target=owner32(result.w||result,key);
+  if(!Array.isArray(target[key])||target[key].length)invalid();
+  target[key]=items;
+ }
+ return result;
 }
 async function download(data,filename){
  const blob=await backupFile(data);
