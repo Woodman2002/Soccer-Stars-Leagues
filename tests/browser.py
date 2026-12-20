@@ -191,6 +191,16 @@ def run(page, url, directory):
     assert response.from_service_worker
     expect(page.locator("#offline")).to_contain_text("Gereed voor offline spelen")
     expect(page.locator("#saves summary")).to_contain_text("3 carrières")
+    durations = page.evaluate("""async () => {
+      const ctx = new OfflineAudioContext(1, 1, 24000);
+      return Promise.all(['Goal','Markt','Klap','Trom','Forza','Koor'].map(async name => {
+        const response = await fetch('./assets/sound/roda'+name+'.mp3');
+        const buffer = await ctx.decodeAudioData(await response.arrayBuffer());
+        return buffer.getChannelData(0).some(v => Math.abs(v) > .05) ? buffer.duration : 0;
+      }));
+    }""")
+    assert len(durations) == 6 and all(12 < d < 15 for d in durations), durations
+    print("OK zes Roda-fragmenten offline gedecodeerd", flush=True)
     act("setup:cup16")
     expect(page.locator(".cup16")).to_contain_text("Groepsfase · ronde 2")
     home()

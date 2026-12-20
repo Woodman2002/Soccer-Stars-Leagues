@@ -106,13 +106,14 @@ function save(){if(state&&closing15!==state)put(saveKey(),state).catch(()=>toast
 function cleanup(){syncInput16=null;arenaObserver22?.disconnect();arenaObserver22=null;project=null;stopStadium();penView=null;endCelebration();cancelAnimationFrame(frame);worker?.terminate();worker=null;job=null;stopGesture?.();stopGesture=null;shot=null}
 function dispose(){
  if(state)$('#toast').hidden=true;
- delete $('#app').dataset.pen21;cleanup();state=null;document.body.classList.remove('match');
+ delete $('#app').dataset.pen21;cleanup();modUiAudio.homeCrowd();state=null;document.body.classList.remove('match');
 }
 function liveState(){return state}
-function startLive(s,finish,leave){
+function startLive(s,finish,leave,seats){
  dispose();unlockSound();state=s;selected=-1;signature='';last=0;acc=0;
  const m=s.m;ensureClock(m);m.coaches17=[0,1].map(side=>!s.controls.includes(side));if(!m.series&&m.phase==='aim')restoreDiscs(m.board);m.practice=!!s.lab;m.recordReplays=true;document.body.classList.add('match');
  $('#app').innerHTML='<div id="arena22"><div class="top22"><div class="team22" id="homebadge">'+crest(m.teams[0])+'<b>'+esc(m.teams[0].name)+'</b></div><div class="score22"><b id="score"></b><small id="clock"></small></div><div class="team22" id="awaybadge"><b>'+esc(m.teams[1].name)+'</b>'+crest(m.teams[1])+'</div><strong id="turn"></strong><div class="turnmeter"><i></i><output></output></div></div><div class="boardbox"><div id="fieldnotice" aria-live="polite"></div><canvas aria-label="Speelveld met tien schijfjes" id="board"></canvas><div id="goalbanner" hidden><div class="goalcard"><span id="goalclubcrest"></span><div role="status"><small id="goalminute"></small><b>DOELPUNT</b><span id="goalside"></span><span id="goalscorer23"></span></div><button data-act="skipgoal" aria-label="Doelpuntviering overslaan">Verder ›</button></div><button id="goalShape17" data-act="goalShape17" hidden>Opstelling voor aftrap</button></div></div><div class="cardinfo" id="info"></div><div class="aux22"><div class="matchmeta">'+gauge+'</div><div id="extra22"></div></div><div class="matchtools" id="matchtools"></div><div id="pause22">'+btn('pause','Pauze')+'</div></div>';
+ modUiAudio.homeCrowd(s,seats);
  if(!m.count&&!m.clock.elapsed&&!m.series&&!s.lab)openingWhistle();
  const board=$('#board'),effects=matchEffects(),occasion=arenaOccasion(m);
  // Scarves advance once per 160 ms. Still frames need no other redraw
@@ -330,7 +331,7 @@ function startLive(s,finish,leave){
   if(!d.open&&!document.hidden){const active=effects.active();effects.update(ms);if(active&&!effects.active())priorBeat=null}
   const closeFinish=m.half>1&&m.clock.elapsed>.82*m.clock.regular&&Math.abs(m.score[0]+m.agg[0]-m.score[1]-m.agg[1])<=1;
   const danger=m.phase==='rolling'&&(m.tracking?.chance||m.tracking?.prior21>=3);
-  crowdBed(!d.open&&!document.hidden&&['aim','rolling'].includes(m.phase),closeFinish?1.48:danger?1.36:occasion?1.22:m.ko?1.12:1);
+  crowdBed(!d.open&&!document.hidden&&(!!celebration||['aim','rolling'].includes(m.phase)),closeFinish?1.48:danger?1.36:occasion?1.22:m.ko?1.12:1);
   if(celebration){
    if(!d.open&&!document.hidden&&!$('#plan21')?.dataset.goal17)celebration.elapsed+=Math.min(ms,100);
    if(celebration.elapsed>=celebration.duration)endCelebration();

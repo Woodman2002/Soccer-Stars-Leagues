@@ -140,3 +140,18 @@ test('carrière, kalender, selecties en reproduceerbare speeldag', async () => {
   assert.deepEqual(fallback.fixtures.map(f=>f.sc),sequential.fixtures.map(f=>f.sc));
   await assert.rejects(jobs.executeJob({job:'invalid',w:custom}), /Onbekende spelopdracht/);
 });
+
+test('Roda thuis voorspelt de opkomst zonder kaartverkoop te boeken',()=>{
+ const w=career.createWorld('c23',123);
+ const f=w.fixtures.find(x=>x.h==='c23'&&x.type==='league');
+ const host=w.teams.c23,visitor=w.teams[f.a];
+ w.day=18;
+ main.world_finance.saleDay9(w);
+ const before=JSON.stringify([host,f]);
+ const seats=main.world_finance.matchCrowd(w,f,host,visitor);
+ assert.equal(JSON.stringify([host,f]),before);
+ main.world_finance.gameSales9(w,f,host,visitor);
+ assert.equal(f.attendance,seats.attendance);
+ assert.equal(f.capacity,seats.capacity);
+ assert.ok(f.attendance>0&&f.attendance<=f.capacity);
+});

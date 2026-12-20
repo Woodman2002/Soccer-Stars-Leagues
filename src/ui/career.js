@@ -3960,6 +3960,11 @@ async function run(job,options){
 async function resumeWorldMatch(state){
  modUiSubstitutions.attach22(state.m,w);
  const fixture=w.fixtures.find(x=>x.id===state.fid);
+ let seats;
+ if(fixture?.h==='c23'&&!w.custom&&fixture.type!=='friendly'){
+  const host=w.teams[fixture.h],visitor=w.teams[fixture.a];
+  if(host?.commerce9?.year===w.year&&!host.pending22&&visitor)seats=modWorldFinance.matchCrowd(w,fixture,host,visitor);
+ }
  if(fixture&&state.m){
   state.m.occasion||=rivalry(fixture.h,fixture.a);
   modUiMatchEffects.describe23(state.m,fixture);
@@ -3970,7 +3975,7 @@ async function resumeWorldMatch(state){
   if(!f.sc&&s.controls.length)f.human22=s.m.teams[s.controls[0]].id;
   if(!f.sc)commitMatch(w,f,s.m.score,s.m.winner,s.m);
   await saveWorld(w,true);dispose();tab='Overzicht';render();fixtureReport(f,w.year);
- },()=>openCareer(w));
+ },()=>openCareer(w),seats);
 }
 function sheetTactics(prep){
  const t=me();

@@ -359,16 +359,9 @@ function settleSponsor11(w,t,portion,final=false){
  t.cash=round9(t.cash+payment);
  (t.flows??={}).sponsor20=earned;
 }
-function gameSales9(w,f,host,opponent){
- if(host.pending22||w.custom)return 0;
- const key='duel:'+f.id;
- if(host.commerce9?.year!==w.year){
-  // A migrated save may already have settled matches. Never sell access to them.
-  const due=(w.fixtures||[]).filter(x=>x.h===host.id&&cover9(x)&&(!x.sc||x.id===f.id)).map(x=>x.id);
-  openSales9(w,host,due);
- }
+// De livewedstrijd kan de opkomst bepalen zonder verkopen te boeken.
+function matchCrowd(w,f,host,opponent){
  const s=host.commerce9;
- if(s.played[key])return 0;
  const capacity=cap9(host),covered=s.covered.includes(f.id);
  const holders=covered?Math.min(capacity,s.members):0;
  const importance=f.type==='euro'?1.32:f.ko?1.26:1;
@@ -379,6 +372,19 @@ function gameSales9(w,f,host,opponent){
  const served=Math.round(holders*modCoreRandom.clamp(.89+(appeal-1)*.12,.62,1));
  const single=Math.min(capacity-holders,Math.round(Math.max(0,1.52*crowd-holders)*Math.exp(-.5*(s.ticket/ref9(host))**2)));
  const attendance=served+single;
+ return {attendance,capacity,covered,holders,served,single,derby,appeal};
+}
+function gameSales9(w,f,host,opponent){
+ if(host.pending22||w.custom)return 0;
+ const key='duel:'+f.id;
+ if(host.commerce9?.year!==w.year){
+  // A migrated save may already have settled matches. Never sell access to them.
+  const due=(w.fixtures||[]).filter(x=>x.h===host.id&&cover9(x)&&(!x.sc||x.id===f.id)).map(x=>x.id);
+  openSales9(w,host,due);
+ }
+ const s=host.commerce9;
+ if(s.played[key])return 0;
+ const {attendance,capacity,covered,holders,served,single,derby,appeal}=matchCrowd(w,f,host,opponent);
  const net=round9(single*s.ticket/1000);
  // Stock is produced against actual orders. Only match attendees can buy here.
  const reach=attendance*(host.absent9?.includes('commerce')?0:1)*(1+modWorldFacilities.upgrades(host,'commerce')*.045)*(1+((host.support20??50)-50)*.005);
@@ -635,5 +641,5 @@ function sustainableSigning(w,t,p,fee,relief=0){
  return 52*(weekly+wage(p))-relief<=capacity+modWorldDeals.careerSupport21(w,t).room*(t.cash-fee);
 }
 
-return {billDue29,reserve14,release14,refund14,paidSponsor11,guaranteedSponsor11,settleSponsor11,month11,settlePlayers11,accruePlayers11,playerCost11,agree11,closed11,paidIncome11,wagePlan10,debt10,charges10,accrue10,financeYear10,snapshot9,observe9,licence9,credit9,borrow9,balance9,saleDay9,round9,gameSales9,preview9,sponsor9,prices9,human9,fans9,endSales9,budgetForecast,closeBooks,creditPrize,europeanRates,flow,openBooks,operatingIncome,prizeParts,settlement,splitPastWages,sustainableSigning};
+return {billDue29,reserve14,release14,refund14,paidSponsor11,guaranteedSponsor11,settleSponsor11,month11,settlePlayers11,accruePlayers11,playerCost11,agree11,closed11,paidIncome11,wagePlan10,debt10,charges10,accrue10,financeYear10,snapshot9,observe9,licence9,credit9,borrow9,balance9,saleDay9,round9,matchCrowd,gameSales9,preview9,sponsor9,prices9,human9,fans9,endSales9,budgetForecast,closeBooks,creditPrize,europeanRates,flow,openBooks,operatingIncome,prizeParts,settlement,splitPastWages,sustainableSigning};
 })();
