@@ -71,7 +71,29 @@ if (arg.resume) {
   w = career.createWorld('c0', seed);
   if (half) w.perHalf = half;
 }
-const count = Object.keys(w.teams).length;
+// The regular career has no user-founded teams. A regional applicant
+// may join when there is no eligible successor. Verify each identity
+// against the initial roster of clubs and the actual admissions ledger.
+const base = new Set(Object.keys(w.teams).filter(id=>!w.teams[id].applicant11));
+const count = base.size;
+assert.equal(count,272,'Onvolledige reguliere voetbalwereld');
+function checkClubs() {
+  const applicants=w.applicants11||[];
+  assert(Array.isArray(applicants));
+  const all=new Set(base);
+  for(const id of applicants){
+    const t=w.teams[id];
+    assert(t?.applicant11 && t.applicant11.year<=w.year && !all.has(id),'Ongeldige regionale inschrijving '+id);
+    all.add(id);
+  }
+  assert.equal(Object.keys(w.teams).length,all.size);
+  for(const id of all){
+    const t=w.teams[id];
+    assert(t?.id===id && Number.isFinite(t.cash) && Array.isArray(t.roster),'Ongeldige of verdwenen club '+id);
+  }
+  return all.size;
+}
+checkClubs();
 assert(w.year <= seasons, 'Doel al bereikt. Verhoog --seasons voor een vervolg.');
 console.log(JSON.stringify({build, seed, seasons, perHalf:w.perHalf, clubs:count, node:process.versions.node}));
 while (w.year <= seasons && steps-- > 0) {
@@ -98,15 +120,15 @@ while (w.year <= seasons && steps-- > 0) {
       summary.retiredAfter=w.retired;
       summary.closures=w.estates22?.filter(e=>e.year===year).length||0;
       summary.afterValid=audit.storage.validWorld(w);
-      const closing=Object.values(w.history[0].clubs).filter(t=>t.money);
+      const h=w.history[0];
+      const closing=Object.values(h.clubs).map(t=>t.money).filter(Boolean).concat(Object.values(h.unrankedMoney22||{}));
       summary.clubBooks=closing.length;
-      summary.paidWages=closing.reduce((s,t)=>s+t.money[1],0);
-      summary.transferDifference=Math.round(closing.reduce((s,t)=>s+t.money[3]-t.money[4],0)*1000)/1000;
+      summary.paidWages=closing.reduce((s,m)=>s+m[1],0);
+      summary.transferDifference=Math.round(closing.reduce((s,m)=>s+m[3]-m[4],0)*1000)/1000;
     }
   }
-  const teams = Object.values(w.teams);
-  assert.equal(teams.length, count);
-  assert(teams.every(t=>Number.isFinite(t.cash) && Array.isArray(t.roster)));
+  summary.clubs=checkClubs();
+  summary.applicants=summary.clubs-count;
   const data = serialize({build, seed, half, node:process.versions.node, w});
   const tmp = file + '.' + process.pid;
   writeFileSync(tmp, data, {flag:'wx'});

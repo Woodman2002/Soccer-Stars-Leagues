@@ -90,7 +90,7 @@ export function season(w,{players,finance,storage},dir,build) {
     const balance=finance.balance9(w,t);
     teams[t.id]={assets:balance.assets,equity:balance.equity,name:t.name,country:t.country,division:t.division,quality:players.quality(t),cash:t.cash,
       weekly:plan.weekly,annualCapacity:plan.capacity,players:t.roster.length,arrears:(t.playerDue11||0)+(t.salaryDue22||0),
-      debt:t.debt20||0,bankrupt:t.withdrawn22===year||t.licence?.action==='bankrupt',
+      debt:t.debt20||0,bankrupt:t.withdrawn22===year||w.estates22?.some(e=>e.id===t.id&&e.year===year)||false,
       scouting:t.facilities?.scouting,academy:t.academy,youth:t.alumni29,
       projects:t.flows?.projects||0,paid:t.flows?.signings||0,sales:t.flows?.sales||0};
     for(const p of t.roster)track(p,t.id,'active');

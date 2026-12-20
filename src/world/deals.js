@@ -3354,16 +3354,8 @@ function aiDeal(w,t,p,source,fee,relief=0,flags=null,guaranteed=fee){
 }
 // A coach may value continuity or a young reserve more highly than a
 // colleague. This only ranks candidates, never modifies match attributes.
-const rotationStaff12=new WeakMap();
-function rotation17(w,t,p){
+function rotation17(w,t,p,staff=staff20(t),traits=modCoreStrategy.traits22(t.boss20||{id:t.formSeed??t.id},t.style)){
  const brief=t.policy21,m=p.mood17;
- const id=t.boss20?.id??t.formSeed??t.id;
- let coach=rotationStaff12.get(t);
- if(!coach||coach.id!==id||coach.level!==t.manager||coach.style!==t.style){
-  coach={id,level:t.manager,style:t.style,staff:staff20(t),traits:modCoreStrategy.traits22(t.boss20||{id},t.style)};
-  rotationStaff12.set(t,coach);
- }
- const {staff,traits}=coach;
  const played=m?.club===t.id&&m.recent?.length?rate17(p):null;
  const debt=played===null?0:Math.max(0,(target17[m.role]||0)-played);
  const habit=played===null?0:played*(traits.stubborn*.036+traits.loyalty*.014);

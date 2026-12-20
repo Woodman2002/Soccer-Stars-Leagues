@@ -155,6 +155,7 @@ const health21=(()=>{
   const opponent=f&&w.teams?.[side?f.h:f.a];
   const context=opponent&&f.type?modWorldStakes.matchContext(w,f)?.[side]:null;
   const person=modCoreStrategy.traits22(t.boss20||t,t.style),staff=modCoreStrategy.staff20(t);
+  const rotationTraits=t.boss20?person:modCoreStrategy.traits22({id:t.formSeed??t.id},t.style);
   const relevance=Math.max(priority(f),context?.importance||0,f?.tie21?1:0);
   const importance=rotate?relevance*.45:relevance;
   // The same club policy informs purchases, rotation and the confidence
@@ -204,7 +205,7 @@ const health21=(()=>{
    const promise=a?.promise20;
    const promised=promise?.kind==='start'?staff.social/100*6/Math.max(1,promise.left||1):0;
    const plan=a?.plan14!=null?(a.plan14-a.role)*.45:0;
-   const choices=modWorldDeals.rotation17(w,t,p)-modCorePlayers.overall(now);
+   const choices=modWorldDeals.rotation17(w,t,p,staff,rotationTraits)-modCorePlayers.overall(now);
    const continuity=(h.rhythm-40)*.019*importance;
    const roomForGrowth=clamp((25-p.age)/7,0,1);
    const growth=roomForGrowth*(1-importance)*youth*(f?.type==='friendly'?13:5);

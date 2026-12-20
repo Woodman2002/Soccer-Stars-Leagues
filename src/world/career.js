@@ -670,9 +670,15 @@ function newSeason(w,destination=null){
  for(const id of Object.keys(w.owner21?.portfolio||{}))modWorldDeals.ownerYear21(w,w.teams[id],w.history[0].clubs[id]||{division:4,next:4,place:Infinity});
  w.history[0].nextDivision=my.division;
  w.history[0].finance={...my.ledger};
- for(const [id,r] of Object.entries(w.history[0].clubs)){
-  const b=w.teams[id].ledger;
-  r.money=[b.closing,b.payroll,b.europe,b.sales||0,b.signings||0,b.rescue||0,b.investor||0];
+ // Unregistered clubs still close their books without a sporting result.
+ // Midseason withdrawals receive their own record in finishClosures22.
+ const archive=w.history[0];
+ for(const t of Object.values(w.teams)){
+  const b=t.ledger,r=archive.clubs[t.id];
+  if(!r&&(t.withdrawn22===w.year||b?.year!==w.year))continue;
+  const money=[b.closing,b.payroll,b.europe,b.sales||0,b.signings||0,b.rescue||0,b.investor||0];
+  if(r)r.money=money;
+  else (archive.unrankedMoney22??={})[t.id]=money;
  }
  if(destination&&w.teams[destination]?.licence?.action==='bankrupt')destination=null;
  // Currently employed staff aged with their club. Free coaches must

@@ -154,12 +154,30 @@ function accounts(w,t){
   (old.length?sheet('Eerdere boekjaren bij deze club',old.map(h=>sheet('Seizoen '+h.year+' · '+cash(h.finance.closing),report(h.finance))).join('')):'');
 }
 function financesOf(w,team){
- const years=w.history.filter(h=>h.clubs?.[team.id]?.money);
+ const money=h=>h.clubs?.[team.id]?.money??h.unrankedMoney22?.[team.id];
+ const years=w.history.filter(money);
  return '<div class="metrics">'+metric('Clubkas',cash(team.cash))+metric('Prestige',Math.round(team.prestige))+'</div>'+accounts(w,team)+
   (years.length?'<h3>Club door de jaren</h3>'+years.map(h=>{
-   const [balance,wages,eu,income,fees,rescue,investment]=h.clubs[team.id].money;
-   return sheet('Seizoen '+h.year+' · '+cash(balance),row('Lonen',-wages,true)+row('Europees voetbal',eu,true)+row('Verkoop en verhuur',income)+row('Aankoop en huur',-fees)+row('Sanering',rescue)+row('Investeerder',investment));
+   const [balance,wages,eu,income,fees,rescue,investment]=money(h);
+   const note=h.clubs?.[team.id]?.money?'':' · geen inschrijving';
+   return sheet('Seizoen '+h.year+note+' · '+cash(balance),row('Lonen',-wages,true)+row('Europees voetbal',eu,true)+row('Verkoop en verhuur',income)+row('Aankoop en huur',-fees)+row('Sanering',rescue)+row('Investeerder',investment));
   }).join(''):'');
+}
+
+// Count bankruptcies when the estate opened, even without registration.
+// Older saves can have a licence decision but no estate record.
+function licenceHistory11(w){
+ const last=w.history.slice(0,10),years=new Set(last.map(h=>h.year));
+ if(!last.length)return '';
+ const cases=new Set();
+ for(const e of w.estates22||[])if(years.has(e.year))cases.add(e.year+'/'+e.id);
+ let drops=0;
+ for(const h of last)for(const [id,r] of Object.entries(h.clubs||{})){
+  const q=r.licence;
+  if(q?.action==='drop')drops++;
+  if(q?.action==='bankrupt'&&(q.year==null||q.year===h.year+1))cases.add(h.year+'/'+id);
+ }
+ return 'Laatste '+last.length+(last.length===1?' seizoen':' seizoenen')+' · gedwongen degradaties '+drops+' · faillissementen '+cases.size+'.';
 }
 
 // Compare like-for-like: cash at the same instant, throughout the pyramid.
@@ -168,8 +186,7 @@ function worldAccounts(w){
  if(w.custom)return '';
  const teams=Object.values(w.teams);
  const sum=rows=>rows.reduce((s,t)=>s+t.cash,0);
- const last=w.history.slice(0,10),rulings=last.flatMap(h=>Object.values(h.clubs||{}).map(c=>c.licence?.action));
- const count=action=>rulings.filter(a=>a===action).length;
+ const history=licenceHistory11(w);
  const league=Object.keys(w.strength).map(country=>{
   const clubs=teams.filter(t=>t.country===country),red=clubs.filter(t=>t.cash<0);
   return sheet(country+' · '+cash(sum(clubs)),
@@ -179,9 +196,9 @@ function worldAccounts(w){
  const red=teams.filter(t=>t.cash<0);
  return sheet('Financiën per land en club',row('Alle clubkassen samen',sum(teams),true)+
   '<p>'+red.length+' van '+teams.length+' clubs staan in het rood. Hun gezamenlijke tekort is '+cash(-sum(red)||0)+'.</p>'+
-  (last.length?'<p>Laatste '+last.length+(last.length===1?' seizoen':' seizoenen')+' · gedwongen degradaties '+count('drop')+' · faillissementen '+count('bankrupt')+'. Sportieve degradatie telt hier niet mee.</p>':'')+
+  (history?'<p>'+history+' Sportieve degradatie telt hier niet mee.</p>':'')+
   '<p>Kies een land en daarna een club voor de begroting en de licentiestatus.</p>'+league);
 }
 
-return {debtCard10,previewLoan10,business9,applyBusiness9,accounts,financesOf,worldAccounts,row,movements,report};
+return {licenceHistory11,debtCard10,previewLoan10,business9,applyBusiness9,accounts,financesOf,worldAccounts,row,movements,report};
 })();

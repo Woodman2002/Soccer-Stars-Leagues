@@ -3526,10 +3526,10 @@ function finance15(){
  if(page15==='Overzicht')return finance31(t,b,closed?year:current,closed)+modUiAccounts.business9(w,t);
  if(page15==='Contracten')return roster15('Contracten');
  if(page15==='Clubs'){
- const all=Object.values(w.teams),clubs=all.filter(x=>x.country===nation),red=all.filter(x=>x.cash<0),rulings=w.history.slice(0,10).flatMap(h=>Object.values(h.clubs||{}).map(c=>c.licence?.action));
+ const all=Object.values(w.teams),clubs=all.filter(x=>x.country===nation),red=all.filter(x=>x.cash<0);
  return panel('Clubkassen',countries15()+stats15([[nation],amount15(sum15(clubs.map(x=>x.cash)))],['In het rood',clubs.filter(x=>x.cash<0).length+' / '+clubs.length])+
  tabs15('part15',[0,1,2,3,4].map(d=>[d,d===4?'Wacht':'D'+(d+1)]),part15)+clubs.filter(x=>x.division===part15).sort((a,b)=>b.cash-a.cash).map(x=>line15(crest(x)+esc(x.name),amount15(x.cash),x.debt20?'Lening '+cash(x.debt20):'','clubpage:'+x.id+':money')).join('')+
- quiet('Wereldwijd '+cash(sum15(all.map(x=>x.cash)))+' · '+red.length+' clubs met een tekort van samen '+cash(-sum15(red.map(x=>x.cash)))+'. Laatste tien seizoenen · '+rulings.filter(x=>x==='drop').length+' licentiedegradaties en '+rulings.filter(x=>x==='bankrupt').length+' faillissementen.'));
+ quiet('Wereldwijd '+cash(sum15(all.map(x=>x.cash)))+' · '+red.length+' clubs met een tekort van samen '+cash(-sum15(red.map(x=>x.cash)))+'. '+modUiAccounts.licenceHistory11(w)));
  }
  if(page15==='Verslagen'){
  const list=[year,...w.history.filter(h=>h.club===w.club&&h.finance&&h.year!==year?.year).map(h=>h.finance)].filter(Boolean);
