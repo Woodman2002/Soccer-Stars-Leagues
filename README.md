@@ -4,7 +4,7 @@ Nederlandstalig schijfjesvoetbal met clubcarrière, los duel, pass & play, oefen
 
 ## Nieuwe Codex-taak
 
-Gebruik de checkout van [Woodman2002/Soccer-Stars-Leagues](https://github.com/Woodman2002/Soccer-Stars-Leagues). Lees [AGENTS.md](AGENTS.md) en de [startskill](.agents/skills/soccer-stars-start/SKILL.md). Voer vanuit de projectmap uit
+Start in de projectmap. Voor taken vanuit de bovenliggende Cloud-map geldt de [Cloud-startprocedure](docs/overdracht.md#installatie-in-codex-cloud). Gebruik de checkout van [Woodman2002/Soccer-Stars-Leagues](https://github.com/Woodman2002/Soccer-Stars-Leagues). Lees [AGENTS.md](AGENTS.md) en de [startskill](.agents/skills/soccer-stars-start/SKILL.md). Voer vanuit de projectmap uit
 
 ```bash
 git remote get-url origin
@@ -13,9 +13,13 @@ git rev-parse HEAD origin/main
 cat VERSION
 ```
 
-De twee commitnummers horen bij aanvang gelijk te zijn. Het script haalt main op, controleert de werkmap, werkt een schone achterlopende checkout via fast-forward bij en bouwt uit de bron. Bij een afwijkende geschiedenis, lokale wijzigingen of een mislukte fetch stopt het zonder werk weg te gooien. Een afwijkende distributie blokkeert de installatie. Onderzoek de verschillen met Git. Gebruik voor een onafhankelijke nieuwe taak zo nodig `git worktree add --detach ../ssl-actueel origin/main` na een geslaagde fetch.
+De twee commitnummers horen na installatie gelijk te zijn. Lees na een update de volledige projectinstructies en startskill opnieuw. Het script haalt main op, controleert de werkmap, werkt een schone achterlopende checkout via fast-forward bij en bouwt uit de bron. Bij een afwijkende geschiedenis, lokale wijzigingen of een mislukte fetch stopt het zonder werk weg te gooien. Een afwijkende distributie blokkeert de installatie. Onderzoek de verschillen met Git. Gebruik voor een onafhankelijke nieuwe taak zo nodig `git worktree add --detach ../ssl-actueel origin/main` na een geslaagde fetch.
 
 Tijdens bestaand werk en vóór oplevering controleert `bash tools/install.sh --check` of de actuele main in de werkende tak zit. Deze controle laat eigen wijzigingen intact. Integreer eventuele nieuwere wijzigingen en test opnieuw. Alleen met een geslaagde fetch kun je de actuele GitHub-versie bevestigen.
+
+### Inlezen door Codex controleren
+
+Voer na installatie `python3 tests/codex_start.py` uit met een Codex CLI die `codex debug prompt-input` ondersteunt. De controle gebruikt een tijdelijk leeg profiel en vergelijkt de volledige tekst van `AGENTS.md` en de beschrijving van de startskill met de invoer voor Codex. In de Cloud controleert hij ook de projectverwijzing vanuit `/workspace`. Hij start geen modelopdracht. Het toepassen van de instructies controleer je per taak aan de hand van de gekozen basis, de wijzigingen, de tests en de oplevering.
 
 ## Ontwikkelen en testen
 

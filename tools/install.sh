@@ -27,15 +27,42 @@ if [[ $base != "$head" ]]; then
     echo 'Lokale commits behouden. Start de nieuwe taak in een aparte worktree vanaf origin/main.' >&2
     exit 1
   }
+  # Finish with the updated startup logic when this script itself changed.
+  previous=$(git rev-parse HEAD:tools/install.sh)
   git merge --ff-only "$base"
+  echo 'Lees AGENTS.md en .agents/skills/soccer-stars-start/SKILL.md opnieuw volledig.'
+  if [[ $(git rev-parse HEAD:tools/install.sh) != "$previous" ]]; then
+    exec bash tools/install.sh
+  fi
 fi
 test "$(git rev-parse HEAD)" = "$base"
+for file in AGENTS.md .agents/skills/soccer-stars-start/SKILL.md VERSION; do
+  if [[ ! -s "$file" || ! -r "$file" ]]; then
+    echo "Ontbrekend, leeg of onleesbaar projectbestand: $file" >&2
+    exit 1
+  fi
+done
+printf 'Actieve basis %s · %s\n' "$base" "$(cat VERSION)"
 python3 tools/build.py --check-release
 # Keep the original Cloud shortcut usable without relying on ZIP timestamps.
 if [[ $PWD == /workspace/Soccer-Stars-Leagues ]]; then
   python3 - <<'PY'
 from pathlib import Path
 import os
+
+# Cloud tasks can start one directory above the repository. Route only
+# Soccer Stars tasks and never replace someone else's workspace instructions.
+entry = Path("/workspace/AGENTS.md")
+guide = Path.cwd() / "docs/cloud-start.md"
+if not guide.is_file():
+    raise SystemExit(f"Ontbrekende startverwijzing: {guide}")
+try:
+    entry.symlink_to(guide)
+except FileExistsError:
+    if entry.resolve() != guide:
+        print(f"Bestaand {entry} behouden. Start Codex vanuit {Path.cwd()}.")
+if entry.is_symlink() and entry.resolve() == guide:
+    print(f"{entry} -> {guide}")
 
 builds = Path("/workspace/soccer-builds")
 builds.mkdir(exist_ok=True)
