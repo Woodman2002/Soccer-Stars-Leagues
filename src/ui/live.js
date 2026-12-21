@@ -113,7 +113,7 @@ function dispose(){
  delete $('#app').dataset.pen21;cleanup();modUiAudio.homeCrowd();state=null;document.body.classList.remove('match');
 }
 function liveState(){return state}
-function startLive(s,finish,leave,seats){
+function startLive(s,finish,leave,seats,coach){
  dispose();unlockSound();state=s;selected=-1;signature='';last=0;acc=0;
  const m=s.m;ensureClock(m);m.coaches17=[0,1].map(side=>!s.controls.includes(side));if(!m.series&&m.phase==='aim')restoreDiscs(m.board);m.practice=!!s.lab;m.recordReplays=true;document.body.classList.add('match');
  $('#app').innerHTML='<div id="arena22"><div class="top22"><div class="team22" id="homebadge">'+crest(m.teams[0])+'<b>'+esc(m.teams[0].name)+'</b></div><div class="score22"><b id="score"></b><small id="clock"></small></div><div class="team22" id="awaybadge"><b>'+esc(m.teams[1].name)+'</b>'+crest(m.teams[1])+'</div><strong id="turn"></strong><div class="turnmeter"><i></i><output></output></div></div><div class="boardbox"><div id="fieldnotice" aria-live="polite"></div><canvas aria-label="Speelveld met tien schijfjes" id="board"></canvas><div id="goalbanner" hidden><div class="goalcard"><span id="goalclubcrest"></span><div role="status"><small id="goalminute"></small><b>DOELPUNT</b><span id="goalside"></span><span id="goalscorer23"></span></div><button data-act="skipgoal" aria-label="Doelpuntviering overslaan">Verder ›</button></div><button id="goalShape17" data-act="goalShape17" hidden>Opstelling voor aftrap</button></div></div><div class="cardinfo" id="info"></div><div class="aux22"><div class="matchmeta">'+gauge+'</div><div id="extra22"></div></div><div class="matchtools" id="matchtools"></div><div id="pause22">'+btn('pause','Pauze')+'</div></div>';
@@ -383,6 +383,7 @@ function startLive(s,finish,leave,seats){
    }
    if(m.count!==started||m.phase!==phase||m.decider!==wasDecider){
     const notice=$('#fieldnotice');let msg=m.injuries21?.filter(x=>x.count===m.count-1).map(x=>x.text).join(' · ')||'';
+    if(m.score.join()===scoreBefore&&modUiAudio.protest(state,coach))booed=true;
     if(!booed&&!m.practice&&m.half===2&&m.clock.elapsed>m.clock.regular*.75&&m.score[0]<m.score[1]&&m.score.join()===scoreBefore&&m.phase==='aim'){
      const level=s=>m.on[s].reduce((v,i)=>v+overall(m.teams[s].roster[i]),0)/5;
      if(level(0)>level(1)+10){booed=true;stadium('fluiten')}

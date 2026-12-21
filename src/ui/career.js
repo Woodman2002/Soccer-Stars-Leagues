@@ -3975,7 +3975,7 @@ async function resumeWorldMatch(state){
   if(!f.sc&&s.controls.length)f.human22=s.m.teams[s.controls[0]].id;
   if(!f.sc)commitMatch(w,f,s.m.score,s.m.winner,s.m);
   await saveWorld(w,true);dispose();tab='Overzicht';render();fixtureReport(f,w.year);
- },()=>openCareer(w),seats);
+ },()=>openCareer(w),seats,fixture&&fixture.type!=='intl'&&!w.unemployed20&&!modWorldDeals.ownerMatch21(w,fixture)?me():null);
 }
 function sheetTactics(prep){
  const t=me();

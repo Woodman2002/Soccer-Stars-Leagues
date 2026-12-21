@@ -114,8 +114,37 @@ test('Roda thuis, opkomst, afwisseling, tegengoal en pauze',async()=>{
    api.stadium(n%2?'awayGoal':'goal');
    assert.equal(started.length,before+1);
    assert.equal(started.at(-1).when,0);
-   assert.ok((n%2?['awayGoal.mp3','uit.mp3']:['goal.mp3','thuis.mp3','roar.mp3']).includes(started.at(-1).buffer.key));
+   assert.ok((n%2?['awayGoal.mp3','uit.mp3','uitbarsting.mp3','stadiongoal.mp3']:['goal.mp3','thuis.mp3','roar.mp3','uitbarsting.mp3','stadiongoal.mp3']).includes(started.at(-1).buffer.key));
   }
   assert.ok(current.stopped);
+ }
+ api.stopStadium();
+ const misses=new Set();
+ for(let i=0;i<24;i++){
+  api.stadium('miss');
+  misses.add(started.at(-1).buffer.key);
+ }
+ assert.deepEqual(misses,new Set(['miss.mp3','misEen.mp3','misTwee.mp3']));
+ for(const [side,country] of [[0,'Nederland'],[1,'België']]){
+  api.stopStadium();
+  const s=match('c5'),m=s.m;
+  Object.assign(m,{phase:'aim',half:2,clock:{elapsed:76,regular:100},score:[0,0]});
+  const coach={id:m.teams[side].id,country,boss20:{id:'me'},support20:28};
+  api.homeCrowd(s);
+  api.crowdBed(true);
+  assert.equal(api.protest(s,coach),false);
+  m.score[1-side]=1;
+  for(const other of [null,{country:'Engeland'},{support20:29},{boss20:null},{id:'other'}])
+   assert.equal(api.protest(s,other&&{...coach,...other}),false);
+  m.clock.elapsed=75;
+  assert.equal(api.protest(s,coach),false);
+  m.clock.elapsed=76;
+  assert.equal(api.protest(s,coach),true);
+  advance(1);
+  assert.equal(started.at(-1).buffer.key,'schaam.mp3');
+  assert.ok(started.at(-1).amp.gain.value>0);
+  assert.equal(api.protest(structuredClone(s),coach),false);
+  api.stadium('goal');
+  assert.ok(started.at(-2).stopped);
  }
 });

@@ -66,3 +66,9 @@ Verliest het zichtbare speelveld zijn context, dan stopt de wedstrijdklok en ver
 Vanaf 32.8 volgt ook de algemene tribune de bezetting bij reguliere carrièreduels met kaartverkoop. Per wedstrijd kiest het spel een van twee achtergrondopnamen. Bij één beschikbaar clublied geldt tussen uitvoeringen minimaal 120 seconden actieve speeltijd. De goalmelding stopt gezang en kiest direct uit aparte opnamen voor thuis en uit. Alleen Roda JC thuis heeft daarnaast een tune. Web Audio plant die 350 ms later in, zodat een tegengoal ook een nog geplande start kan annuleren.
 
 In 32.9 gebruikt Ajax één doorlopende opname. Bij hervatten telt de oude verwijzing naar het tweede deel als hetzelfde lied voor de wachttijd. Ook Sparta Rotterdam, Telstar, ADO Den Haag, AZ, NAC Breda en Willem II gebruiken het bestaande systeem voor thuisgezang.
+
+In 32.10 delen thuis- en uitclubs twee extra doelpuntreacties. De aanloop van
+uitbarsting zit in de opname. Missers wisselen tussen drie opnamen.
+Na 75% van de reguliere tijd kan bij achterstand één protest klinken voor de
+eigen Nederlandse of Belgische trainersclub met support20 onder 29. Alleen
+de vlag protested wordt bij de wedstrijd opgeslagen, nooit het clubobject.

@@ -1,6 +1,11 @@
 // ui/audio.js
 const modUiAudio=(()=>{
 const paths={
+ uitbarsting:new URL('../assets/sound/uitbarsting.mp3',import.meta.url),
+ stadiongoal:new URL('../assets/sound/stadiongoal.mp3',import.meta.url),
+ misEen:new URL('../assets/sound/misEen.mp3',import.meta.url),
+ misTwee:new URL('../assets/sound/misTwee.mp3',import.meta.url),
+ schaam:new URL('../assets/sound/schaam.mp3',import.meta.url),
  psv:new URL('../assets/sound/psv.mp3',import.meta.url),
  feyenoord:new URL('../assets/sound/feyenoord.mp3',import.meta.url),
  ajaxZang:new URL('../assets/sound/ajaxZang.mp3',import.meta.url),
@@ -44,9 +49,9 @@ const paths={
  stands:new URL('../assets/sound/stands.mp3',import.meta.url),
  whistle:new URL('../assets/sound/whistle.mp3',import.meta.url)
 };
-const clips={thuis:.87,uit:.75,tribune:.15,roar:.80,save:.27,finish:.22,disc:.20,post:.38,miss:.28,stands:.06,bed:.15,goal:.87,awayGoal:.75,near:.33,shot:.47,ball:.72,whistle:.21,fluiten:.31};
+const clips={uitbarsting:.9,stadiongoal:.9,misEen:.39,misTwee:.36,schaam:.17,thuis:.87,uit:.75,tribune:.15,roar:.80,save:.27,finish:.22,disc:.20,post:.38,miss:.28,stands:.06,bed:.15,goal:.87,awayGoal:.75,near:.33,shot:.47,ball:.72,whistle:.21,fluiten:.31};
 const audience=new Set(['bed','goal','awayGoal','near','fluiten','save','roar','miss','stands']);
-let bedKey='bed',lastCheer,chant,epoch=0;
+let bedKey='bed',lastCheer,lastMiss,chant,epoch=0;
 let engine,master,crowd,enabled=true,crowdLevel=2,lastHit=0,reaction;
 const banks=new WeakMap(),playing=new Set();const output21=new WeakMap();
 try{
@@ -78,6 +83,24 @@ const homeSounds=new Map([
 ]);
 const hasHomeSounds=id=>homeSounds.has(id);
 let club,fullness=1,tune,matchAudio,lastSong,candidate,quietTime,threshold,previousTime;
+function protest(state,coach){
+ const m=state.m;
+ if(!coach||coach.boss20?.id!=='me'||!['Nederland','België'].includes(coach.country)||
+    !Number.isFinite(coach.support20)||coach.support20>=29||state.protested||m.practice||
+    m.phase!=='aim'||m.half<2||m.clock.elapsed<=m.clock.regular*.75)return false;
+ const side=m.teams.findIndex(team=>team.id===coach.id);
+ if(side<0||m.score[side]>=m.score[1-side]||!enabled||!crowdLevel||!fullness||
+    document.hidden||engine?.state!=='running'||engine.currentTime-lastGoalAt21<8||
+    !banks.get(engine)?.schaam)return false;
+ stopSong();
+ if(chant)chant.src.stop();
+ chant=sample(engine,master,'schaam',0);
+ chant.local=true;
+ chant.protest=side?.65:1;
+ quietTime=0;
+ state.protested=true;
+ return true;
+}
 function prepareSong(){
  const songs=club.songs;
  const pool=songs.length>1?songs.filter(key=>key!==(matchAudio.last||lastSong)):songs;
@@ -204,9 +227,13 @@ function playStadiumEvent(ctx,output,event,strength=1,level=1){
   lastGoalAt21=ctx.currentTime;
   if(chant){chant.src.stop();chant=null}
   if(event==='awayGoal')strength*=.77;
-  const pool=event==='goal'?['goal','thuis','roar']:['awayGoal','uit'];
+  const pool=event==='goal'?['goal','thuis','roar','uitbarsting','stadiongoal']:['awayGoal','uit','uitbarsting','stadiongoal'];
   const available=pool.filter(key=>banks.get(ctx)[key]&&key!==lastCheer);
   if(available.length)lastCheer=event=available[Math.floor(noise21()*available.length)];
+ }
+ if(event==='miss'&&ctx===engine){
+  const pool=['miss','misEen','misTwee'].filter(key=>banks.get(ctx)[key]&&key!==lastMiss);
+  if(pool.length)lastMiss=event=pool[Math.floor(noise21()*pool.length)];
  }
  const contact={rail:['disc',.16,.76]}[event];
  const [key,gain,rate]=contact||[event,clips[event],1];if(!gain)return;
@@ -261,7 +288,7 @@ function crowdBed(active,intensity=1){
  const t=engine.currentTime,amount=audible?fullness*(crowdLevel===1?.5:1):0;
  if(club)updateSong(t,amount,intensity);
  const duck=t-lastGoalAt21<2.8;
- const stand=chant?.local?amount*.092:intensity>1.17&&!duck&&!tune?amount*clips.stands:0;
+ const stand=chant?.local?amount*(chant.protest?clips.schaam*chant.protest:.092):intensity>1.17&&!duck&&!tune?amount*clips.stands:0;
  // Een tribune valt af en toe in. Geen lus van hetzelfde korte gezang.
  if(stand&&!chant&&t>=nextStand21){
   chant=sample(engine,master,'stands',0,false,.97+noise21()*.06);
@@ -303,5 +330,5 @@ if(typeof document!=='undefined')document.addEventListener('visibilitychange',()
  else if(engine&&enabled)unlockSound();
 });
 
-return {hasHomeSounds,homeCrowd,shotSound21,penaltySound21,crowdBed,crowdLabel,cycleCrowd,impactSound,loadSamples,openingWhistle,playStadiumEvent,soundOn,stadium,stopStadium,toggleSound,unlockSound};
+return {protest,hasHomeSounds,homeCrowd,shotSound21,penaltySound21,crowdBed,crowdLabel,cycleCrowd,impactSound,loadSamples,openingWhistle,playStadiumEvent,soundOn,stadium,stopStadium,toggleSound,unlockSound};
 })();
