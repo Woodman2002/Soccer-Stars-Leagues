@@ -80,3 +80,6 @@ wanneer de opname in een uitvak is gemaakt.
 In 32.12 krijgen Schalke 04, N.E.C., Tottenham en Manchester United elk
 één eigen thuislied. De aanhef en het antwoord bij Schalke en de versnelling
 bij Tottenham blijven binnen dezelfde opname.
+
+In 32.13 krijgen sc Heerenveen, FC Utrecht, Go Ahead Eagles en SC Cambuur elk
+een thuislied. PSV wisselt het bestaande lied af met psvBoeren, ook na hervatten.

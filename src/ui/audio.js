@@ -1,6 +1,11 @@
 // ui/audio.js
 const modUiAudio=(()=>{
 const paths={
+ heerenveen:new URL('../assets/sound/heerenveen.mp3',import.meta.url),
+ utrecht:new URL('../assets/sound/utrecht.mp3',import.meta.url),
+ eagles:new URL('../assets/sound/eagles.mp3',import.meta.url),
+ cambuur:new URL('../assets/sound/cambuur.mp3',import.meta.url),
+ psvBoeren:new URL('../assets/sound/psvBoeren.mp3',import.meta.url),
  schalke:new URL('../assets/sound/schalke.mp3',import.meta.url),
  nec:new URL('../assets/sound/nec.mp3',import.meta.url),
  spurs:new URL('../assets/sound/spurs.mp3',import.meta.url),
@@ -74,6 +79,10 @@ function cycleCrowd(){
  try{localStorage.setItem('ssl-terrace',crowdLevel)}catch{}
 }
 const homeSounds=new Map([
+ ['c7',{songs:['heerenveen']}],
+ ['c6',{songs:['utrecht']}],
+ ['c8',{songs:['eagles']}],
+ ['c15',{songs:['cambuur']}],
  ['c87',{songs:['schalke']}],
  ['c5',{songs:['nec']}],
  ['c40',{songs:['spurs']}],
@@ -83,7 +92,7 @@ const homeSounds=new Map([
  ['c33',{songs:['helmond']}],
  ['c26',{songs:['vitesse']}],
  ['c24',{songs:['graafschap']}],
- ['c0',{songs:['psv']}],
+ ['c0',{songs:['psv','psvBoeren']}],
  ['c1',{songs:['feyenoord']}],
  ['c2',{songs:['ajaxZang']}],
  ['c3',{songs:['az']}],

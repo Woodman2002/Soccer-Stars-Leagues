@@ -219,7 +219,7 @@ def run(page, url, directory):
         const response = await fetch('./assets/sound/'+name+'.mp3');
         const b = await ctx.decodeAudioData(await response.arrayBuffer());
         const goal = ['thuis','uit'].includes(name);
-        const duration = {schalke:25.06, nec:7.98, spurs:26.91, manUtd:11.97, groningen:10.8, heracles:17.26, helmond:20.44, vitesse:13.61, graafschap:12.94, uitbarsting:7, stadiongoal:3.68, schaam:7.65, misEen:4.4, misTwee:3.65}[name];
+        const duration = {heerenveen:13.95, utrecht:18.00, eagles:14.28, cambuur:11.89, psvBoeren:11.86, schalke:25.06, nec:7.98, spurs:26.91, manUtd:11.97, groningen:10.8, heracles:17.26, helmond:20.44, vitesse:13.61, graafschap:12.94, uitbarsting:7, stadiongoal:3.68, schaam:7.65, misEen:4.4, misTwee:3.65}[name];
         if (duration) {
           if (Math.abs(b.duration - duration) > .08) return false;
           if (name === 'uitbarsting') {
@@ -238,7 +238,7 @@ def run(page, url, directory):
         if (goal && !b.getChannelData(0).slice(0,2400).some(v=>Math.abs(v)>.05)) return false;
       }
       return true;
-    }""", ['psv', 'feyenoord', 'ajaxZang', 'spartaMars', 'telstar', 'ado', 'az', 'nac', 'willemII', 'twenteVak', 'twenteStad', 'twenteHel', 'twenteTrom', 'liverpool', 'dresden', 'realMadrid', 'marseille', 'tribune', 'thuis', 'uit', 'uitbarsting', 'stadiongoal', 'schaam', 'misEen', 'misTwee', 'groningen', 'heracles', 'helmond', 'vitesse', 'graafschap', 'schalke', 'nec', 'spurs', 'manUtd'])
+    }""", ['psv', 'feyenoord', 'ajaxZang', 'spartaMars', 'telstar', 'ado', 'az', 'nac', 'willemII', 'twenteVak', 'twenteStad', 'twenteHel', 'twenteTrom', 'liverpool', 'dresden', 'realMadrid', 'marseille', 'tribune', 'thuis', 'uit', 'uitbarsting', 'stadiongoal', 'schaam', 'misEen', 'misTwee', 'groningen', 'heracles', 'helmond', 'vitesse', 'graafschap', 'schalke', 'nec', 'spurs', 'manUtd', 'heerenveen', 'utrecht', 'eagles', 'cambuur', 'psvBoeren'])
     act("setup:cup16")
     expect(page.locator(".cup16")).to_contain_text("Groepsfase · ronde 2")
     home()
