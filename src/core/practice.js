@@ -12,12 +12,13 @@ const presets={
  dekking:{3:[255,340],4:[92,309],8:[266,198],9:[265,90],10:[139,242]},
  combinatie:{3:[350,245],4:[245,250],10:[452,238]}
 };
-function validScene(scene){
+function validScene(scene,checkCorner=true){
  const a=scene?.positions;
  if(![0,1].includes(scene?.turn)||!Array.isArray(a)||a.length!==11)return false;
  return a.every((p,i)=>{
   const radius=i===10?BALL:R;
   return Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&p[0]>=radius&&p[0]<=W-radius&&p[1]>=radius&&p[1]<=H-radius&&
+   (!checkCorner||modCorePhysics.fitsCorner(...p,radius))&&
    !a.slice(0,i).some(([x,y])=>Math.hypot(x-p[0],y-p[1])<radius+R-.01);
  });
 }

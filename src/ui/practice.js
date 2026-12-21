@@ -25,7 +25,9 @@ async function sceneEditor(m,onApply){
   const {x,y}=project(e),hit=scene.positions.findIndex(([a,b],i)=>Math.hypot(a-x,b-y)<(i===10?17:24));
   if(hit>=0){slot=hit;paint();return}
   const next=structuredClone(scene);next.positions[slot]=[Math.round(x),Math.round(y)];
-  if(!validScene(next)){status.textContent='Kies een vrije plek binnen de boarding.';return}
+  // A saved layout may have several pieces in the old square corners.
+  // Check only the moved piece against the bend until all are back inside.
+  if(!validScene(next,false)||!modCorePhysics.fitsCorner(...next.positions[slot],slot===10?modCorePhysics.BALL:modCorePhysics.R)){status.textContent='Kies een vrije plek binnen de boarding.';return}
   scene=next;paint();
  }
  canvas.onpointerdown=point;piece.onchange=()=>{slot=+piece.value;paint()};turn.onchange=()=>{scene.turn=+turn.value;paint()};
@@ -38,7 +40,12 @@ async function sceneEditor(m,onApply){
   try{await put(key,[...scenes,item]);scenes.push(item);updateList();list.value=scenes.length-1;status.textContent='Bewaard · '+name}
   catch{toast('Bewaren van de oefensituatie is mislukt')}finally{button.disabled=false}
  };
- $('#loadscene').onclick=()=>{const saved=scenes[+list.value];if(saved&&validScene(saved.scene)){scene=structuredClone(saved.scene);paint()}};
+ $('#loadscene').onclick=()=>{
+  const saved=scenes[+list.value];
+  if(!saved||!validScene(saved.scene,false))return;
+  scene=structuredClone(saved.scene);paint();
+  if(!validScene(scene))status.textContent='Verplaats eerst de bal of schijfjes die buiten de afgeronde hoeken liggen.';
+ };
  updateList();paint();
  const resize=new ResizeObserver(()=>{if(canvas.isConnected)paint()});resize.observe(canvas);
  $('#sheet').addEventListener('close',()=>resize.disconnect(),{once:true});

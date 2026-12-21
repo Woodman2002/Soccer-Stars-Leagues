@@ -102,7 +102,7 @@ function contact(a,b,event){
 function insideOwnGoal(b){
  return b.side===0?b.x<0:b.side===1&&b.x>W;
 }
-function returnDisc(board,b,event){
+function returnDisc(board,b,event,rules){
  // Store the stream position on the disc; copied boards and saved shots
  // therefore draw the same free spot as the live physics and headless search.
  const count=(b.returns||0)+1;
@@ -111,7 +111,7 @@ function returnDisc(board,b,event){
  const free=(x,y)=>board.every(o=>o===b||o.off21||(o.x-x)**2+(o.y-y)**2>(o.r+b.r+2)**2);
  const place=(depth,y)=>{
   const x=b.side===0?depth:W-depth;
-  if(!free(x,y))return false;
+  if(!free(x,y)||rules>=8&&!fitsCorner(x,y,margin))return false;
   b.x=x;b.y=y;b.vx=0;b.vy=0;b.returns=count;event?.('return',b,null,0);return true;
  };
  for(let i=0;i<32;i++){
@@ -121,8 +121,8 @@ function returnDisc(board,b,event){
  for(let y=margin;y<=H-margin;y+=8)for(let x=margin;x<=W/2-margin;x+=8)if(place(x,y))return;
  throw Error('Geen vrije terugzetplek op eigen helft');
 }
-function restoreDiscs(board,event=null){
- for(const b of board)if(!b.off21&&insideOwnGoal(b))returnDisc(board,b,event);
+function restoreDiscs(board,event=null,rules=RULES){
+ for(const b of board)if(!b.off21&&insideOwnGoal(b))returnDisc(board,b,event,rules);
 }
 // Rules 5 introduced continuous collisions. Rules 6 adjust rolling loss only.
 const DISC_DRAG=0.52,DISC_FRICTION=158,BALL_DRAG=0.42,BALL_FRICTION=108;
@@ -149,7 +149,7 @@ function slow(b,rules=RULES){
 function legacyStep(board,event,rules){
  let moving=false;
  for(let i=0;i<board.length;i++){
-   const b=board[i];if(b.off21)continue;if(rules===2&&insideOwnGoal(b)){returnDisc(board,b,event);continue}
+   const b=board[i];if(b.off21)continue;if(rules===2&&insideOwnGoal(b)){returnDisc(board,b,event,rules);continue}
    if(!b.vx&&!b.vy)continue;
    moving=true;
    if(rules>=4&&(b.x<80||b.x>W-80)&&(b.y<80||b.y>H-80)){
@@ -157,21 +157,53 @@ function legacyStep(board,event,rules){
    }
    b.x+=b.vx*DT;b.y+=b.vy*DT;
    const goal=edges(b,event,rules);if(goal>=0)return goal;
-   if(rules===2&&insideOwnGoal(b)){returnDisc(board,b,event);continue}
+   if(rules===2&&insideOwnGoal(b)){returnDisc(board,b,event,rules);continue}
    slow(b,rules);
  }
- if(!moving){if(rules>=3)restoreDiscs(board,event);return -1;}
+ if(!moving){if(rules>=3)restoreDiscs(board,event,rules);return -1;}
  for(let i=0;i<board.length;i++)for(let j=i+1;j<board.length;j++)contact(board[i],board[j],event);
  for(const b of board)if(!b.off21){
    const g=edges(b,event,rules);if(g>=0)return g;
-   if(rules===2&&insideOwnGoal(b))returnDisc(board,b,event)
+   if(rules===2&&insideOwnGoal(b))returnDisc(board,b,event,rules)
  }
  return -2;
 }
 // Rule 5. Integrate the same 120 Hz clock, with the time of each impact
 // resolved inside the tick. A single time axis covers posts, goals, rails
 // and moving circles. The score and the team identities never enter it.
-const RULES=7,CORNER=0;
+const RULES=8,CORNER=44;
+// Tangent planes every 5 degrees approximate a quarter circle to within
+// 0.05 units. A grazing shot can follow the bend without infinitely many
+// zero-time contacts. The straight rails supply the two end normals.
+const bend=Array.from({length:17},(_,i)=>({
+ x:Math.sin((17-i)*Math.PI/36),y:Math.sin((i+1)*Math.PI/36)
+}));
+function fitsCorner(x,y,r){
+ const dx=CORNER-Math.min(x,W-x),dy=CORNER-Math.min(y,H-y);
+ return dx<=0||dy<=0||bend.every(n=>dx*n.x+dy*n.y<=CORNER-r+1e-8);
+}
+function bendHit(b,dt){
+ const sx=b.x<W/2?1:-1,sy=b.y<H/2?1:-1;
+ const dx=(sx>0?b.x:W-b.x)-CORNER,dy=(sy>0?b.y:H-b.y)-CORNER;
+ const u=b.vx*sx,v=b.vy*sy;
+ let hit=null;
+ for(const n of bend){
+  const closing=-(u*n.x+v*n.y);
+  if(closing<=SPEED_EPS)continue;
+  const gap=CORNER-b.r+dx*n.x+dy*n.y;
+  // A pre-8 save may start behind the new cushion. Allow it to leave
+  // freely, but reflect further inward motion without relocating the body.
+  const t=gap/closing;
+  if(t<=dt&&(!hit||t<hit.t))hit={t,nx:sx*n.x,ny:sy*n.y};
+ }
+ return hit;
+}
+function bounceBend(b,nx,ny,event){
+ const speed=-(b.vx*nx+b.vy*ny);
+ const impulse=(1+railE(b,RULES,speed,.82+.02*ny*ny))*speed;
+ event?.('rail',b,null,speed,impulse);
+ b.vx+=impulse*nx;b.vy+=impulse*ny;
+}
 const TIME_EPS=1e-12, SPEED_EPS=1e-9;
 function entryTime(x,y,u,v,r){
  const dot=x*u+y*v;
@@ -280,6 +312,13 @@ function step13(board,event,rules){
      nx=tx<=ty+TIME_EPS?wallX:0;ny=ty<=tx+TIME_EPS?wallY:0;
     }
    }
+   if(rules>=8&&(Math.min(x,xEnd)<CORNER||Math.max(x,xEnd)>W-CORNER)&&
+      (Math.min(y,yEnd)<CORNER||Math.max(y,yEnd)>H-CORNER)){
+    const hit=bendHit(b,left);
+    if(hit&&Math.max(0,hit.t)<first){
+     who=i;kind='bend';first=Math.max(0,hit.t);nx=hit.nx;ny=hit.ny;
+    }
+   }
    for(let j=0;j<n;j++){
     if(i===j)continue;
     const a=board[j];if(a.off21||j<i&&(a.vx||a.vy))continue;
@@ -298,7 +337,7 @@ function step13(board,event,rules){
     }
    }
   }
-  if(!playing){if(!round){restoreDiscs(board,event);return -1}break}
+  if(!playing){if(!round){restoreDiscs(board,event,rules);return -1}break}
   if(who<0){move13(board,left);break}
   if(first>0){move13(board,first);left-=first}
   const a=board[who];
@@ -307,6 +346,8 @@ function step13(board,event,rules){
    if(nx)a.x=nx===1?a.r-(net?DEPTH:0):W-a.r+(net?DEPTH:0);
    if(ny)a.y=ny===1?a.r+(net?top:0):(net?bottom:H)-a.r;
    rail13(a,nx,ny,event,net);
+  }else if(kind==='bend'){
+   bounceBend(a,nx,ny,event);
   }else if(kind==='post'){
    const dx=a.x-px,dy=a.y-py,d=Math.sqrt(dx*dx+dy*dy);
    const ux=d?dx/d:(px<0?1:-1),uy=d?dy/d:0;
@@ -355,6 +396,12 @@ function freeSteps(board){
   else if(vx>0)seconds=Math.min(seconds,(W-r-a.x)/vx);
   if(vy<0)seconds=Math.min(seconds,(r-a.y)/vy);
   else if(vy>0)seconds=Math.min(seconds,(H-r-a.y)/vy);
+  // Stop batching before entering a corner square, even if neither
+  // straight rail is in reach yet.
+  const dx=Math.min(a.x,W-a.x)-CORNER,dy=Math.min(a.y,H-a.y)-CORNER;
+  if(dx<=Math.abs(vx)*seconds&&dy<=Math.abs(vy)*seconds){
+   seconds=Math.min(seconds,Math.max(dx>0?dx/Math.abs(vx):0,dy>0?dy/Math.abs(vy):0));
+  }
   if(seconds<2*DT)return 0;
   const speed2=vx*vx+vy*vy;
   for(let j=0;j<board.length;j++){
@@ -417,5 +464,5 @@ function freeRange(speed){
  return Math.round(100*distance/W);
 }
 
-return {BALL,RULES,rollDistance,LEGACY_CORNER,CORNER,DEPTH,DT,GOAL,H,HZ,POST,R,W,body,cloneBoard,freeRange,launch,restoreDiscs,settle,step};
+return {BALL,RULES,rollDistance,LEGACY_CORNER,CORNER,fitsCorner,DEPTH,DT,GOAL,H,HZ,POST,R,W,body,cloneBoard,freeRange,launch,restoreDiscs,settle,step};
 })();

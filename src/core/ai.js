@@ -319,7 +319,8 @@ function candidates(m,board,s,level,plan=positionPlan(m,s),deep=true){
   }
   if(!m.decider&&toBall<330&&Math.min(ball.y,H-ball.y)<68&&Math.abs(gx-ball.x)<W*.44){
    // Test going behind the last defender by way of the end of the rail.
-   const corner={x:gx+(s?1:-1)*BALL,y:ball.y<H/2?BALL:H-BALL};
+   const inset=modCorePhysics.CORNER-(modCorePhysics.CORNER-BALL)*Math.SQRT1_2;
+   const corner={x:gx+(s?1:-1)*inset,y:ball.y<H/2?inset:H-inset};
    const v=dist(ball,corner);
    if(v>8){
     const ux=(corner.x-ball.x)/v,uy=(corner.y-ball.y)/v;

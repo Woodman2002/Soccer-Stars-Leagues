@@ -8,22 +8,28 @@ const {active}=modCoreMatch;
 const {drawDisc,supporterColor}=modUiDiscs;
 function line(c,x,y,u,v){c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
 function circle(c,x,y,r){c.beginPath();c.arc(x,y,r,0,Math.PI*2)}
-function railPath21(c,i,legacy){
- if(!legacy){c.beginPath();c.rect(i,i,W-2*i,H-2*i);return}
+function railPath21(c,i,shape){
+ if(shape===8){
+  const r=modCorePhysics.CORNER-i;
+  c.beginPath();c.moveTo(W/2,i);
+  c.arcTo(W-i,i,W-i,H-i,r);c.arcTo(W-i,H-i,i,H-i,r);
+  c.arcTo(i,H-i,i,i,r);c.arcTo(i,i,W-i,i,r);c.closePath();return;
+ }
+ if(shape!==4){c.beginPath();c.rect(i,i,W-2*i,H-2*i);return}
  const k=modCorePhysics.LEGACY_CORNER+(Math.SQRT2-1)*i;
  c.beginPath();c.moveTo(k,i);c.lineTo(W-k,i);c.lineTo(W-i,k);c.lineTo(W-i,H-k);
  c.lineTo(W-k,H-i);c.lineTo(k,H-i);c.lineTo(i,H-k);c.lineTo(i,k);c.closePath();
 }
-function pitch(c,legacy){
+function pitch(c,shape){
  c.fillStyle='#102637';c.fillRect(-72,-32,W+144,H+64);
  stands(c);
- const grass=c.createLinearGradient(0,0,W,H);grass.addColorStop(0,'#23684d');grass.addColorStop(.48,'#398752');grass.addColorStop(1,'#195d46');c.save();railPath21(c,0,legacy);c.clip();c.fillStyle=grass;c.fillRect(0,0,W,H);
+ const grass=c.createLinearGradient(0,0,W,H);grass.addColorStop(0,'#23684d');grass.addColorStop(.48,'#398752');grass.addColorStop(1,'#195d46');c.save();railPath21(c,0,shape);c.clip();c.fillStyle=grass;c.fillRect(0,0,W,H);
  for(let i=0;i<10;i+=2){c.fillStyle='#efffde0e';c.fillRect(i*W/10,0,W/10,H)}
  // A fixed mowing pattern is cached once. It never consumes match RNG.
  let grain=48931;const sample=()=>{grain=(Math.imul(grain,1664525)+1013904223)>>>0;return grain/4294967296};
  for(let i=0;i<12500;i++){const x=sample()*W,y=sample()*H;c.fillStyle=i%2?'#f0ffd20c':'#001f1a0e';c.fillRect(x,y,1+sample()*2,1)}
- c.restore();c.lineWidth=5;c.strokeStyle='#8caaa2';railPath21(c,-c.lineWidth/2,legacy);c.stroke();
- c.lineWidth=2.1;c.strokeStyle='#e2f5dab8';railPath21(c,4,legacy);c.stroke();line(c,W/2,4,W/2,H-4);circle(c,W/2,H/2,65);c.stroke();
+ c.restore();c.lineWidth=5;c.strokeStyle='#8caaa2';railPath21(c,-c.lineWidth/2,shape);c.stroke();
+ c.lineWidth=2.1;c.strokeStyle='#e2f5dab8';railPath21(c,4,shape);c.stroke();line(c,W/2,4,W/2,H-4);circle(c,W/2,H/2,65);c.stroke();
  for(const x of [0,W]){
   const dir=x===0?1:-1;c.strokeRect(x,H/2-132,dir*112,264);c.strokeRect(x,H/2-65,dir*39,130);
   c.beginPath();c.arc(x+dir*85,H/2,50,x===0?-1.0:Math.PI-1,x===0?1:Math.PI+1);c.stroke();
@@ -71,15 +77,15 @@ function guide(c,m,shot){
  c.restore();
 }
 const backdrops=[];
-function drawPitch(c,legacy){
- let backdrop=backdrops[+legacy];
+function drawPitch(c,shape){
+ let backdrop=backdrops[shape];
  if(!backdrop){
   const scale=2;backdrop=document.createElement('canvas');backdrop.width=(W+144)*scale;backdrop.height=(H+64)*scale;
   // Na grafisch herstel is het canvas nog geldig, maar zijn de pixels weg.
   backdrop.addEventListener('contextlost',()=>{
-   if(backdrops[+legacy]===backdrop)delete backdrops[+legacy];
+   if(backdrops[shape]===backdrop)delete backdrops[shape];
   },{once:true});
-  const ctx=backdrop.getContext('2d');ctx.scale(scale,scale);ctx.translate(72,32);pitch(ctx,legacy);backdrops[+legacy]=backdrop;
+  const ctx=backdrop.getContext('2d');ctx.scale(scale,scale);ctx.translate(72,32);pitch(ctx,shape);backdrops[shape]=backdrop;
  }
  c.drawImage(backdrop,-72,-32,W+144,H+64);
 }
@@ -91,8 +97,10 @@ function draw(canvas,m,{selected=-1,shot=null,rotate=false,celebration=null,visi
  const vw=spot21?440:W+144,vh=spot21?320:H+36,scale=Math.min(cw/(rotate?vh:vw),ch/(rotate?vw:vh));
  c.setTransform(1,0,0,1,0,0);c.fillStyle='#102637';c.fillRect(0,0,cw,ch);c.translate(cw/2,ch/2);c.scale(scale,scale);if(rotate)c.rotate(-dir*Math.PI/2);c.translate(-mid,-H/2);
  const bodies=celebration?.board||m.board;
- const legacy=m.replayRules===4||(m.phase==='rolling'&&(m.currentShot?.rules??m.rules13??4)===4)||(m.series?.stage==='rolling'&&(m.series.rules13??4)===4);
- drawPitch(c,legacy);if(celebration)celebrationFrame(c,celebration);scarves(c,m.teams.map(supporterColor),performance.now(),quietMotion(),celebration?.side,occasion);bodies.slice(0,10).forEach((b,i)=>{if(!b.off21&&(!visible||visible.includes(i)))drawDisc(c,b,m.teams[b.side],b.side,selected===i,b.side===m.turn,rotate?dir:0)});
+ const rules=m.replayRules??(m.series?.stage==='rolling'?m.series.rules13??4:
+  m.phase==='rolling'?m.currentShot?.rules??m.rules13??4:modCorePhysics.RULES);
+ const shape=rules>=8?8:rules===4?4:0;
+ drawPitch(c,shape);if(celebration)celebrationFrame(c,celebration);scarves(c,m.teams.map(supporterColor),performance.now(),quietMotion(),celebration?.side,occasion);bodies.slice(0,10).forEach((b,i)=>{if(!b.off21&&(!visible||visible.includes(i)))drawDisc(c,b,m.teams[b.side],b.side,selected===i,b.side===m.turn,rotate?dir:0)});
  // A nearby disc should not hide the requested direction. Keep the ball on top.
  guide(c,m,shot);ball(c,bodies[10]);if(!quietMotion())effects?.paint(c);
  return e=>{
