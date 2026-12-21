@@ -93,3 +93,5 @@ Almere City, FC Dordrecht en Excelsior elk één thuislied. Feyenoord wisselt he
 lied af met feyenoordVandaag, ook bij hervatting van een wedstrijd.
 
 Testbouw 32.16 voegt thuiszang toe voor Hamburger SV, St. Pauli, Genk, Antwerp, Roma en RKC Waalwijk. Daarmee hebben alle 34 Nederlandse clubs minstens één lied. De bestaande regels voor doelpunten en oefenwedstrijden blijven gelijk.
+
+Testbouw 32.17 voegt thuiszang toe voor Magdeburg, Bochum, Hertha BSC, VfB Stuttgart, Nürnberg, Rayo Vallecano, Valencia, Palermo, Genoa, Fiorentina, Portsmouth, Nottingham Forest, Everton, Aston Villa, Chelsea, Manchester City, Strasbourg, Bastia en Sint-Truiden. De fragmenten zijn vooraf in volume afgestemd op de bestaande liederen (circa −21,5 LUFS), met korte fades en een hoogdoorlaatfilter op 70 Hz. Alleen de gekozen thuiszang wordt voor de wedstrijd gedecodeerd. De bestaande wachttijden, doelpuntreacties en opslag blijven gelijk.
