@@ -1,6 +1,21 @@
 // ui/audio.js
 const modUiAudio=(()=>{
 const paths={
+ psv:new URL('../assets/sound/psv.mp3',import.meta.url),
+ feyenoord:new URL('../assets/sound/feyenoord.mp3',import.meta.url),
+ ajaxZang:new URL('../assets/sound/ajaxZang.mp3',import.meta.url),
+ ajaxTrom:new URL('../assets/sound/ajaxTrom.mp3',import.meta.url),
+ twenteVak:new URL('../assets/sound/twenteVak.mp3',import.meta.url),
+ twenteStad:new URL('../assets/sound/twenteStad.mp3',import.meta.url),
+ twenteHel:new URL('../assets/sound/twenteHel.mp3',import.meta.url),
+ twenteTrom:new URL('../assets/sound/twenteTrom.mp3',import.meta.url),
+ liverpool:new URL('../assets/sound/liverpool.mp3',import.meta.url),
+ dresden:new URL('../assets/sound/dresden.mp3',import.meta.url),
+ realMadrid:new URL('../assets/sound/realMadrid.mp3',import.meta.url),
+ marseille:new URL('../assets/sound/marseille.mp3',import.meta.url),
+ tribune:new URL('../assets/sound/tribune.mp3',import.meta.url),
+ thuis:new URL('../assets/sound/thuis.mp3',import.meta.url),
+ uit:new URL('../assets/sound/uit.mp3',import.meta.url),
  rodaTrom:new URL('../assets/sound/rodaTrom.mp3',import.meta.url),
  rodaKlap:new URL('../assets/sound/rodaKlap.mp3',import.meta.url),
  rodaForza:new URL('../assets/sound/rodaForza.mp3',import.meta.url),
@@ -24,9 +39,9 @@ const paths={
  stands:new URL('../assets/sound/stands.mp3',import.meta.url),
  whistle:new URL('../assets/sound/whistle.mp3',import.meta.url)
 };
-const clips={roar:.80,save:.27,finish:.22,disc:.20,post:.38,miss:.28,stands:.06,bed:.15,goal:.87,awayGoal:.75,near:.33,shot:.47,ball:.72,whistle:.21,fluiten:.31};
+const clips={thuis:.87,uit:.75,tribune:.15,roar:.80,save:.27,finish:.22,disc:.20,post:.38,miss:.28,stands:.06,bed:.15,goal:.87,awayGoal:.75,near:.33,shot:.47,ball:.72,whistle:.21,fluiten:.31};
 const audience=new Set(['bed','goal','awayGoal','near','fluiten','save','roar','miss','stands']);
-let goals=0,lastGoal,chant,epoch=0;
+let bedKey='bed',lastCheer,chant,epoch=0;
 let engine,master,crowd,enabled=true,crowdLevel=2,lastHit=0,reaction;
 const banks=new WeakMap(),playing=new Set();const output21=new WeakMap();
 try{
@@ -40,6 +55,14 @@ function cycleCrowd(){
  try{localStorage.setItem('ssl-terrace',crowdLevel)}catch{}
 }
 const homeSounds=new Map([
+ ['c0',{songs:['psv']}],
+ ['c1',{songs:['feyenoord']}],
+ ['c2',{songs:['ajaxZang','ajaxTrom']}],
+ ['c4',{songs:['twenteVak','twenteStad','twenteHel','twenteTrom']}],
+ ['c36',{songs:['liverpool']}],
+ ['c98',{songs:['dresden']}],
+ ['c103',{songs:['realMadrid']}],
+ ['c171',{songs:['marseille']}],
  ['c23',{goal:'rodaGoal',songs:['rodaTrom','rodaKlap','rodaForza','rodaKoor','rodaMarkt']}]
 ]);
 const hasHomeSounds=id=>homeSounds.has(id);
@@ -55,13 +78,15 @@ function prepareSong(){
 function homeCrowd(state,seats){
  const m=state?.m;
  club=m&&!m.practice?homeSounds.get(m.teams[0].id):null;
+ bedKey=m&&noise21()<.5?'tribune':'bed';
  fullness=1;
  previousTime=null;
  matchAudio=null;
  candidate=null;
- if(!club)return;
+ if(!m||m.practice)return;
  fullness=seats?.capacity>0
   ?Math.sqrt(Math.min(1,Math.max(0,seats.attendance/seats.capacity))):.8;
+ if(!club)return;
  // Bewaar alleen het laatste lied. Negeer de oude wachtrij van 32.3.
  matchAudio=state.terrace={last:state.terrace?.last};
  prepareSong();
@@ -75,7 +100,9 @@ function updateSong(t,amount,intensity){
  quietTime+=dt;
  const buildup=Math.min(1,quietTime/50);
  threshold-=dt*buildup*buildup*intensity*intensity/85;
- if(threshold>0||chant)return;
+ if(threshold>0||chant||t-lastGoalAt21<8)return;
+ // Geef een enkel clublied meer ruimte tussen twee uitvoeringen.
+ if(candidate===matchAudio.last&&quietTime<120)return;
  chant=sample(engine,master,candidate,0);
  if(chant){
   chant.local=true;
@@ -88,7 +115,7 @@ async function decode(ctx,bank,key){
  const response=await fetch(paths[key]);
  if(!response.ok)throw Error(key);
  bank[key]=await ctx.decodeAudioData(await response.arrayBuffer());
- if(key==='bed'&&ctx===engine)joinBed21(bank[key]);
+ if((key==='bed'||key==='tribune')&&ctx===engine)joinBed21(bank[key]);
 }
 function loadHome(ctx){
  const bank=banks.get(ctx);
@@ -139,17 +166,17 @@ function openingWhistle(){
  const id=++epoch,began=performance.now();
  if(engine&&enabled)loadSamples(engine).then(()=>{if(id===epoch&&performance.now()-began<1200)stadium('whistle')});
 }
-function sample(ctx,output,key,gain,loop=false,rate=1){
+function sample(ctx,output,key,gain,loop=false,rate=1,delay=0){
  const buffer=banks.get(ctx)?.[key];if(!buffer)return;
  const src=ctx.createBufferSource(),amp=ctx.createGain();
  src.buffer=buffer;src.loop=loop;
  if(loop)src.loopStart=seams21.get(buffer)||0;
  const vary=ctx===engine&&(key==='goal'||key==='awayGoal'||key==='roar'||key==='post'||key==='near');
  src.playbackRate.value=rate*(vary?.976+noise21()*.048:1);amp.gain.value=gain;
- src.connect(amp).connect(output);src.start(0,loop?src.loopStart+noise21()*(buffer.duration-src.loopStart):0);
+ src.connect(amp).connect(output);src.start(delay?ctx.currentTime+delay:0,loop?src.loopStart+noise21()*(buffer.duration-src.loopStart):0);
  if(ctx===engine){playing.add(src);output21.set(src,amp)}
  src.onended=()=>{playing.delete(src);src.disconnect();amp.disconnect();if(reaction?.src===src)reaction=null;if(tune?.src===src)tune=null;if(chant?.src===src)chant=null};
- return {src,amp};
+ return {src,amp,key};
 }
 function playStadiumEvent(ctx,output,event,strength=1,level=1){
  const ambient=audience.has(event),volume=ambient?[0,.52,1][level]:1;
@@ -160,17 +187,20 @@ function playStadiumEvent(ctx,output,event,strength=1,level=1){
    stopSong();
    quietTime=0;
    threshold=-Math.log(1-noise21());
-   if(event==='goal'&&fullness&&club.goal)tune=sample(ctx,output,club.goal,.06*volume*fullness);
+   if(event==='goal'&&fullness&&club.goal)tune=sample(ctx,output,club.goal,.06*volume*fullness,false,1,.35);
   }
-  lastGoalAt21=ctx.currentTime;const pool=event==='goal'?['goal','roar','awayGoal']:['awayGoal','goal','roar'];
+  lastGoalAt21=ctx.currentTime;
+  if(chant){chant.src.stop();chant=null}
   if(event==='awayGoal')strength*=.77;
-  event=pool[goals++%pool.length];
-  if(event===lastGoal)event=pool[goals%pool.length];
-  lastGoal=event;
+  const pool=event==='goal'?['goal','thuis','roar']:['awayGoal','uit'];
+  const available=pool.filter(key=>banks.get(ctx)[key]&&key!==lastCheer);
+  if(available.length)lastCheer=event=available[Math.floor(noise21()*available.length)];
  }
  const contact={rail:['disc',.16,.76]}[event];
  const [key,gain,rate]=contact||[event,clips[event],1];if(!gain)return;
- if(ambient&&ctx===engine){releaseReaction();strength*=fullness*1.1}
+ if(ambient&&ctx===engine){
+  if(!goal&&ctx.currentTime-lastGoalAt21<2.8)return;
+  releaseReaction();strength*=fullness*1.1}
  const played=sample(ctx,output,key,Math.min(.99,gain*volume*Math.min(1.3,Math.max(0,strength))),false,rate);
  if(ambient&&ctx===engine)reaction=played;
  return played;
@@ -214,7 +244,7 @@ function crowdBed(active,intensity=1){
  const audible=active&&enabled&&crowdLevel&&!document.hidden&&engine?.state==='running';
  if(!audible)stopSong();
  if(!audible&&!crowd&&!chant)return;
- if(audible&&!crowd)crowd=sample(engine,master,'bed',0,true,.98+.04*noise21());
+ if(audible&&!crowd)crowd=sample(engine,master,banks.get(engine)[bedKey]?bedKey:'bed',0,true,.98+.04*noise21());
  if(!crowd)return;
  const t=engine.currentTime,amount=audible?fullness*(crowdLevel===1?.5:1):0;
  if(club)updateSong(t,amount,intensity);

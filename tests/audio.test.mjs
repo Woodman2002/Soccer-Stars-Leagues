@@ -10,7 +10,7 @@ test('Roda thuis, opkomst, afwisseling, tegengoal en pauze',async()=>{
   createGain(){return {connect(){},disconnect(){},gain:{setTargetAtTime(v){this.value=v}}}}
   createBufferSource(){
    return {playbackRate:{},connect(amp){return this.amp=amp},disconnect(){},
-    start(){started.push(this)},stop(){this.stopped=true}};
+    start(when){this.when=when;started.push(this)},stop(){this.stopped=true}};
   }
   async decodeAudioData(key){return {key,duration:12}}
  }
@@ -22,7 +22,7 @@ test('Roda thuis, opkomst, afwisseling, tegengoal en pauze',async()=>{
  const match=(id='c23')=>({m:{teams:[{id},{id:'c23'}]}});
  api.unlockSound();
  await ready();
- for(const state of [match('c0'),{...match(),m:{...match().m,practice:true}}]){
+ for(const state of [match('c3'),{...match(),m:{...match().m,practice:true}}]){
   api.homeCrowd(state);
   api.stadium('goal');
   api.stadium('awayGoal');
@@ -43,13 +43,14 @@ test('Roda thuis, opkomst, afwisseling, tegengoal en pauze',async()=>{
  const song=local().at(-1);
  assert.equal(song.buffer.key,state.terrace.last+'.mp3');
  assert.equal(song.amp.gain.value,.046);
- assert.equal(started.find(s=>s.buffer.key==='bed.mp3').amp.gain.value,.075);
+ assert.equal(started.find(s=>['bed.mp3','tribune.mp3'].includes(s.buffer.key)).amp.gain.value,.075);
  api.stadium('ball');
  assert.equal(started.at(-1).amp.gain.value,.72);
  api.stadium('goal');
  assert.ok(song.stopped);
  const goal=local().at(-1);
  assert.equal(goal.buffer.key,'rodaGoal.mp3');
+ assert.equal(goal.when,ctx.currentTime+.35);
  assert.equal(goal.amp.gain.value,.03);
  api.stadium('awayGoal');
  assert.ok(goal.stopped);
@@ -89,5 +90,23 @@ test('Roda thuis, opkomst, afwisseling, tegengoal en pauze',async()=>{
  }
  assert.ok(new Set(names).size>1);
  assert.equal(api.hasHomeSounds('c23'),true);
- assert.equal(api.hasHomeSounds('c0'),false);
+ assert.equal(api.hasHomeSounds('c3'),false);
+
+ for(const [id,prefix] of Object.entries({c0:'psv',c1:'feyenoord',c2:'ajax',c4:'twente',c36:'liverpool',c98:'dresden',c103:'realMadrid',c171:'marseille'})){
+  api.stopStadium();
+  api.homeCrowd(match(id));
+  await ready();
+  api.crowdBed(true);
+  advance(900);
+  const current=started.at(-1);
+  assert.ok(current.buffer.key.startsWith(prefix),id);
+  for(let n=0;n<12;n++){
+   const before=started.length;
+   api.stadium(n%2?'awayGoal':'goal');
+   assert.equal(started.length,before+1);
+   assert.equal(started.at(-1).when,0);
+   assert.ok((n%2?['awayGoal.mp3','uit.mp3']:['goal.mp3','thuis.mp3','roar.mp3']).includes(started.at(-1).buffer.key));
+  }
+  assert.ok(current.stopped);
+ }
 });

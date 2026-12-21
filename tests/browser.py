@@ -213,6 +213,18 @@ def run(page, url, directory):
     }""")
     assert len(durations) == 6 and all(12 < d < 15 for d in durations), durations
     print("OK zes Roda-fragmenten offline gedecodeerd", flush=True)
+    assert page.evaluate("""async names => {
+      const ctx = new OfflineAudioContext(1, 1, 24000);
+      for (const name of names) {
+        const response = await fetch('./assets/sound/'+name+'.mp3');
+        const b = await ctx.decodeAudioData(await response.arrayBuffer());
+        const goal = ['thuis','uit'].includes(name);
+        if (b.duration < (goal ? 4 : 9) || b.duration > 18) return false;
+        if (!b.getChannelData(0).some(v=>Math.abs(v)>.05)) return false;
+        if (goal && !b.getChannelData(0).slice(0,2400).some(v=>Math.abs(v)>.05)) return false;
+      }
+      return true;
+    }""", ['psv', 'feyenoord', 'ajaxZang', 'ajaxTrom', 'twenteVak', 'twenteStad', 'twenteHel', 'twenteTrom', 'liverpool', 'dresden', 'realMadrid', 'marseille', 'tribune', 'thuis', 'uit'])
     act("setup:cup16")
     expect(page.locator(".cup16")).to_contain_text("Groepsfase · ronde 2")
     home()

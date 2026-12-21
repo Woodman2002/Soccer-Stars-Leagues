@@ -479,9 +479,10 @@ def live(page,evidence):
     page.screenshot(path=evidence/"finale.png")
     audio=page.evaluate("window.samples")
     report("Stadion",**audio)
-    assert len(audio["decoded"])==15
+    assert set(audio["decoded"]) == set("thuis uit tribune save finish disc post miss roar stands goal shot ball whistle near fluiten awayGoal bed psv".split())
     assert all(v["peak"]>0 for v in audio["decoded"].values())
-    assert {"bed","shot","ball","goal","whistle"}<=set(audio["played"]),audio
+    assert {"shot","ball","whistle"}<=set(audio["played"]),audio
+    assert {"bed","tribune"}.intersection(audio["played"]) and {"goal","thuis","roar"}.intersection(audio["played"]),audio
 
 
 def match_record(page,fixture=""):
