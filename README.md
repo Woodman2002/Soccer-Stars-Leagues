@@ -58,3 +58,7 @@ Voor handmatige controle gebruik je `python3 -m http.server 3000 --bind 127.0.0.
 5. Controleer op het vaste HTTPS-adres de zichtbare versie, wacht op **Gereed voor offline spelen**, schakel het netwerk uit, herlaad en open een duel. Bewaar bij een verhuizing van domein vooraf een carrière-export.
 
 De [GitHub Actions-workflow](.github/workflows/deploy.yml) controleert de distributie en tests voor pull requests naar main en updates van main. Alleen main kan via deze workflow naar GitHub Pages publiceren. De ZIP in de projectmap blijft beschikbaar voor bestaande installaties die een ZIP verwachten. De bouwstap leest hem alleen ter vergelijking. ZIP-selectie op naam of datum is niet nodig.
+
+### Automatische GitHub Releases
+
+Na geslaagde tests op `main` publiceert GitHub Actions elke nieuwe `VERSION` onder [Releases → Latest](https://github.com/Woodman2002/Soccer-Stars-Leagues/releases/latest). Onder **Assets** staan de Pages-ZIP en het SHA-256-bestand. De toelichting bevat de recente commitonderwerpen en de controles. De workflow downloadt beide bestanden en vergelijkt ze met de lokale exemplaren. Een bestaande tag wordt alleen gecontroleerd. Verhoog bij wijzigingen aan de spel-ZIP altijd het versienummer. Pull requests publiceren niets. Uploaden naar Cloudflare blijft een aparte stap.

@@ -29,11 +29,12 @@ jobs:
         run: |
           python3 tools/build.py --check-release
           python3 -m unittest discover -s tests -v
-          node --test tests/engine.test.mjs
+          node --test --test-concurrency=1 tests/*.test.mjs
       - name: Test the actual ZIP in Chrome
         run: |
           python3 -m pip install -r tests/requirements.txt
           python3 tests/browser.py
+          python3 tools/build.py --check-release
       - name: Upload game
         if: github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v4
@@ -60,3 +61,19 @@ jobs:
       - name: Publish game
         id: deployment
         uses: actions/deploy-pages@v4
+
+  release:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Publiceer of controleer de geteste Pages-ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/github-release.sh
