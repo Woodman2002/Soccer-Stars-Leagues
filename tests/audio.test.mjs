@@ -49,8 +49,8 @@ test('Alle stadiongeluiden, clubkeuze, voorrang, afwisseling en pauze',async()=>
  advance(1000);
  const song=local().at(-1);
  assert.equal(song.buffer.key,state.terrace.last+'.mp3');
- assert.equal(song.amp.gain.value,.046);
- assert.equal(started.find(s=>s.buffer.key==='smallBed.mp3').amp.gain.value,.075);
+ assert.equal(song.amp.gain.value,.046*.625);
+ assert.equal(started.find(s=>s.buffer.key==='smallBed.mp3').amp.gain.value,.075*.625);
  api.stadium('ball');
  assert.equal(started.at(-1).amp.gain.value,.72);
  api.stadium('goal');
@@ -242,6 +242,24 @@ test('Alle stadiongeluiden, clubkeuze, voorrang, afwisseling en pauze',async()=>
  const boo=started.at(-1);
  advance(2,true,1.48);
  assert.equal(started.at(-1),boo);
+ async function mix(attendance,capacity){
+  api.stopStadium();
+  api.homeCrowd(match('c242'),{attendance,capacity});
+  await ready();
+  const first=started.length;
+  api.crowdBed(true);
+  api.stadium('save');
+  api.stadium('goal',1.3);
+  api.stadium('ball');
+  return started.slice(first).map(s=>s.initialGain||s.amp.gain.value);
+ }
+ const small=await mix(2500,2500),big=await mix(40000,40000),half=await mix(20000,40000);
+ assert.ok(small[0]<big[0]&&half[0]<big[0]);
+ assert.ok(small[1]<big[1]&&half[1]<big[1]);
+ assert.ok(small[2]<big[2]&&half[2]<big[2]);
+ assert.equal(small[3],big[3]);
+ assert.deepEqual(await mix(0,20000),[.72]);
+ assert.ok((await mix(undefined,20000)).every(v=>v>0&&v<=1));
  const audible=new Set(started.filter(s=>s.initialGain>0||s.amp.gain.value>0).map(s=>s.buffer.key));
  const files=readdirSync('public/assets/sound').filter(k=>k.endsWith('.mp3'));
  assert.deepEqual(files.filter(k=>!audible.has(k)),[]);

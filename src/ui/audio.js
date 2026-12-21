@@ -278,14 +278,14 @@ const homeSounds=new Map([
  ['c23',{goal:'rodaGoal',songs:['rodaTrom','rodaKlap','rodaForza','rodaKoor','rodaMarkt']}]
 ]);
 const hasHomeSounds=id=>homeSounds.has(id);
-let club,fullness=1,tune,matchAudio,lastSong,candidate,quietTime,threshold,previousTime;
+let club,occupancy=1,crowdGain=1,tune,matchAudio,lastSong,candidate,quietTime,threshold,previousTime;
 function protest(state,coach){
  const m=state.m;
  if(!coach||coach.boss20?.id!=='me'||!['Nederland','België'].includes(coach.country)||
     !Number.isFinite(coach.support20)||coach.support20>=29||state.protested||m.practice||
     m.phase!=='aim'||m.half<2||m.clock.elapsed<=m.clock.regular*.75)return false;
  const side=m.teams.findIndex(team=>team.id===coach.id);
- if(side<0||m.score[side]>=m.score[1-side]||!enabled||!crowdLevel||!fullness||
+ if(side<0||m.score[side]>=m.score[1-side]||!enabled||!crowdLevel||!crowdGain||
     document.hidden||engine?.state!=='running'||engine.currentTime-lastGoalAt21<8||
     !banks.get(engine)?.schaam)return false;
  releaseReaction();
@@ -310,15 +310,17 @@ function homeCrowd(state,seats){
  const m=state?.m;
  club=m&&!m.practice?homeSounds.get(m.teams[0].id):null;
  bedKey=m&&noise21()<.5?'tribune':'bed';
- fullness=1;
+ occupancy=crowdGain=1;
  previousTime=null;
  matchAudio=null;
  candidate=null;
  if(!m||m.practice)return;
- fullness=seats?.capacity>0
-  ?Math.sqrt(Math.min(1,Math.max(0,seats.attendance/seats.capacity))):.8;
- if(seats?.attendance>0&&seats.attendance<4000)bedKey='smallBed';
- else if(seats?.attendance>=25000)bedKey='fullBed';
+ const visitors=Number.isFinite(seats?.attendance)?Math.max(0,seats.attendance):null;
+ occupancy=visitors!==null&&seats.capacity>0?Math.sqrt(Math.min(1,visitors/seats.capacity)):.8;
+ // Een volle kleine tribune blijft levendig. De stadionomroep volgt alleen de bezetting.
+ crowdGain=visitors===null?occupancy:visitors===0?0:occupancy*(.5+.5*Math.sqrt(Math.min(1,visitors/40000)));
+ if(visitors>0&&visitors<4000)bedKey='smallBed';
+ else if(visitors>=25000)bedKey='fullBed';
  if(engine&&enabled)loadHome(engine);
  if(!club)return;
  // Bewaar alleen het laatste lied. Negeer de oude wachtrij van 32.3.
@@ -428,7 +430,7 @@ function playStadiumEvent(ctx,output,event,strength=1,level=1){
    stopSong();
    quietTime=0;
    threshold=-Math.log(1-noise21());
-   if(event==='goal'&&fullness&&club.goal)tune=sample(ctx,output,club.goal,.06*volume*fullness,false,1,.35);
+   if(event==='goal'&&crowdGain&&club.goal)tune=sample(ctx,output,club.goal,.06*volume*occupancy,false,1,.35);
   }
   lastGoalAt21=ctx.currentTime;
   if(chant){chant.src.stop();chant=null}
@@ -447,14 +449,17 @@ function playStadiumEvent(ctx,output,event,strength=1,level=1){
  const [key,gain,rate]=contact||[event,clips[event],1];if(!gain)return;
  if(ambient&&ctx===engine){
   if(!goal&&ctx.currentTime-lastGoalAt21<2.8)return;
-  if(!fullness||!banks.get(ctx)?.[key])return;
+  if(!crowdGain||!banks.get(ctx)?.[key])return;
   if(event==='fluiten'||event==='booWhistles'){
    if(chant?.protest)return;
    if(chant){chant.src.stop();chant=null}
    quietTime=0;
   }
-  releaseReaction();strength*=fullness*1.1}
- const played=sample(ctx,output,key,Math.min(.99,gain*volume*Math.min(1.3,Math.max(0,strength))),false,rate);
+  releaseReaction();strength*=1.1;
+ }
+ // Beperk eerst de piek, zodat ook een late goal het verschil in opkomst behoudt.
+ const peak=Math.min(.99,gain*volume*Math.min(1.3,Math.max(0,strength)));
+ const played=sample(ctx,output,key,ambient&&ctx===engine?peak*crowdGain:peak,false,rate);
  if(ambient&&ctx===engine)reaction=played;
  return played;
 }
@@ -497,7 +502,7 @@ function discontent(m,stronger){
     m.clock.elapsed<=m.clock.regular*.75||m.score[0]>=m.score[1])return false;
  const heavy=m.score[1]-m.score[0]>=3;
  if(!heavy&&!stronger)return false;
- if(!fullness)return false;
+ if(!crowdGain)return false;
  return !!stadium(heavy&&banks.get(engine)?.booWhistles?'booWhistles':'fluiten');
 }
 function penaltySound21(p){
@@ -510,7 +515,7 @@ function penaltySound21(p){
  stadium(event,p.stage==='done'?1.3:1);
 }
 function crowdBed(active,intensity=1){
- const audible=active&&enabled&&crowdLevel&&!document.hidden&&engine?.state==='running';
+ const audible=active&&enabled&&crowdLevel&&crowdGain>0&&!document.hidden&&engine?.state==='running';
  if(!audible)stopSong();
  if(!audible&&!crowd&&!chant)return;
  if(audible&&!crowd){
@@ -519,7 +524,7 @@ function crowdBed(active,intensity=1){
   crowd=sample(engine,master,bank[bedKey]?bedKey:'bed',0,true,.98+.04*noise21());
  }
  if(!crowd)return;
- const t=engine.currentTime,amount=audible?fullness*(crowdLevel===1?.5:1):0;
+ const t=engine.currentTime,amount=audible?crowdGain*(crowdLevel===1?.5:1):0;
  if(club)updateSong(t,amount,intensity);
  const duck=t-lastGoalAt21<2.8;
  const stand=chant?.local?amount*(chant.protest?clips.schaam*chant.protest:.092):intensity>1.17&&!duck&&!tune&&!booing()?amount*clips.stands:0;
@@ -529,7 +534,9 @@ function crowdBed(active,intensity=1){
   if(chant)nextStand21=t+18+noise21()*22;
  }
  if(chant&&chant.level!==stand){chant.level=stand;chant.amp.gain.setTargetAtTime(stand,t,stand?.4:.13)}
- const level=amount*clips.bed*Math.min(1.5,intensity)*(duck?.6:1);
+ // Compenseer de gemeten luidheid van de bron ten opzichte van -20,9 LUFS.
+ const trim=crowd.key==='bed'?.733:crowd.key==='tribune'?1.122:1;
+ const level=amount*clips.bed*trim*Math.min(1.5,intensity)*(duck?.6:1);
  if(level!==crowd.level){const rising=level>(crowd.level??0);crowd.level=level;crowd.amp.gain.setTargetAtTime(level,t,rising?.32:.12)}
 }
 function stopStadium(fade=false){
