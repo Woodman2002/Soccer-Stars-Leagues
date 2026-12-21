@@ -64,3 +64,5 @@ Na verlies van een 2D-tekencontext kan de browser het canvas herstellen met voll
 Verliest het zichtbare speelveld zijn context, dan stopt de wedstrijdklok en vervalt een lopende sleepbeweging. Na `contextrestored` tekent de wedstrijd het actuele bord opnieuw zonder de verstreken hersteltijd van de beurt af te trekken. De wedstrijdstatus en opslagstructuur blijven gelijk.
 
 Vanaf 32.8 volgt ook de algemene tribune de bezetting bij reguliere carrièreduels met kaartverkoop. Per wedstrijd kiest het spel een van twee achtergrondopnamen. Bij één beschikbaar clublied geldt tussen uitvoeringen minimaal 120 seconden actieve speeltijd. De goalmelding stopt gezang en kiest direct uit aparte opnamen voor thuis en uit. Alleen Roda JC thuis heeft daarnaast een tune. Web Audio plant die 350 ms later in, zodat een tegengoal ook een nog geplande start kan annuleren.
+
+In 32.9 gebruikt Ajax één doorlopende opname. Bij hervatten telt de oude verwijzing naar het tweede deel als hetzelfde lied voor de wachttijd. Ook Sparta Rotterdam, Telstar, ADO Den Haag, AZ, NAC Breda en Willem II gebruiken het bestaande systeem voor thuisgezang.

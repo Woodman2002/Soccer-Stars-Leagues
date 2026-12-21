@@ -219,12 +219,18 @@ def run(page, url, directory):
         const response = await fetch('./assets/sound/'+name+'.mp3');
         const b = await ctx.decodeAudioData(await response.arrayBuffer());
         const goal = ['thuis','uit'].includes(name);
-        if (b.duration < (goal ? 4 : 9) || b.duration > 18) return false;
+        if (name === 'ajaxZang') {
+          if (Math.abs(b.duration - 27.2) > .05) return false;
+          for(let offset=12;offset<14;offset+=.1){
+            const i=Math.round(offset*b.sampleRate);
+            if(!b.getChannelData(0).slice(i,i+2400).some(v=>Math.abs(v)>.04)) return false;
+          }
+        } else if (b.duration < (goal ? 4 : 9) || b.duration > 18) return false;
         if (!b.getChannelData(0).some(v=>Math.abs(v)>.05)) return false;
         if (goal && !b.getChannelData(0).slice(0,2400).some(v=>Math.abs(v)>.05)) return false;
       }
       return true;
-    }""", ['psv', 'feyenoord', 'ajaxZang', 'ajaxTrom', 'twenteVak', 'twenteStad', 'twenteHel', 'twenteTrom', 'liverpool', 'dresden', 'realMadrid', 'marseille', 'tribune', 'thuis', 'uit'])
+    }""", ['psv', 'feyenoord', 'ajaxZang', 'spartaMars', 'telstar', 'ado', 'az', 'nac', 'willemII', 'twenteVak', 'twenteStad', 'twenteHel', 'twenteTrom', 'liverpool', 'dresden', 'realMadrid', 'marseille', 'tribune', 'thuis', 'uit'])
     act("setup:cup16")
     expect(page.locator(".cup16")).to_contain_text("Groepsfase · ronde 2")
     home()

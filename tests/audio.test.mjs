@@ -22,7 +22,7 @@ test('Roda thuis, opkomst, afwisseling, tegengoal en pauze',async()=>{
  const match=(id='c23')=>({m:{teams:[{id},{id:'c23'}]}});
  api.unlockSound();
  await ready();
- for(const state of [match('c3'),{...match(),m:{...match().m,practice:true}}]){
+ for(const state of [match('c5'),{...match(),m:{...match().m,practice:true}}]){
   api.homeCrowd(state);
   api.stadium('goal');
   api.stadium('awayGoal');
@@ -90,9 +90,18 @@ test('Roda thuis, opkomst, afwisseling, tegengoal en pauze',async()=>{
  }
  assert.ok(new Set(names).size>1);
  assert.equal(api.hasHomeSounds('c23'),true);
- assert.equal(api.hasHomeSounds('c3'),false);
+ assert.equal(api.hasHomeSounds('c5'),false);
 
- for(const [id,prefix] of Object.entries({c0:'psv',c1:'feyenoord',c2:'ajax',c4:'twente',c36:'liverpool',c98:'dresden',c103:'realMadrid',c171:'marseille'})){
+ const ajax=match('c2');
+ ajax.terrace={last:'ajaxTrom'};
+ api.stopStadium();
+ api.homeCrowd(ajax);
+ assert.equal(ajax.terrace.last,'ajaxZang');
+ await ready();
+ api.crowdBed(true);
+ advance(119);
+ assert.ok(!started.some(x=>x.buffer.key.startsWith('ajax')));
+ for(const [id,prefix] of Object.entries({c0:'psv',c1:'feyenoord',c2:'ajaxZang.mp3',c3:'az',c9:'spartaMars.mp3',c18:'telstar.mp3',c16:'ado',c17:'nac',c22:'willemII',c4:'twente',c36:'liverpool',c98:'dresden',c103:'realMadrid',c171:'marseille'})){
   api.stopStadium();
   api.homeCrowd(match(id));
   await ready();

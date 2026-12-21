@@ -4,7 +4,12 @@ const paths={
  psv:new URL('../assets/sound/psv.mp3',import.meta.url),
  feyenoord:new URL('../assets/sound/feyenoord.mp3',import.meta.url),
  ajaxZang:new URL('../assets/sound/ajaxZang.mp3',import.meta.url),
- ajaxTrom:new URL('../assets/sound/ajaxTrom.mp3',import.meta.url),
+ spartaMars:new URL('../assets/sound/spartaMars.mp3',import.meta.url),
+ telstar:new URL('../assets/sound/telstar.mp3',import.meta.url),
+ ado:new URL('../assets/sound/ado.mp3',import.meta.url),
+ az:new URL('../assets/sound/az.mp3',import.meta.url),
+ nac:new URL('../assets/sound/nac.mp3',import.meta.url),
+ willemII:new URL('../assets/sound/willemII.mp3',import.meta.url),
  twenteVak:new URL('../assets/sound/twenteVak.mp3',import.meta.url),
  twenteStad:new URL('../assets/sound/twenteStad.mp3',import.meta.url),
  twenteHel:new URL('../assets/sound/twenteHel.mp3',import.meta.url),
@@ -57,7 +62,13 @@ function cycleCrowd(){
 const homeSounds=new Map([
  ['c0',{songs:['psv']}],
  ['c1',{songs:['feyenoord']}],
- ['c2',{songs:['ajaxZang','ajaxTrom']}],
+ ['c2',{songs:['ajaxZang']}],
+ ['c3',{songs:['az']}],
+ ['c9',{songs:['spartaMars']}],
+ ['c16',{songs:['ado']}],
+ ['c17',{songs:['nac']}],
+ ['c18',{songs:['telstar']}],
+ ['c22',{songs:['willemII']}],
  ['c4',{songs:['twenteVak','twenteStad','twenteHel','twenteTrom']}],
  ['c36',{songs:['liverpool']}],
  ['c98',{songs:['dresden']}],
@@ -88,7 +99,8 @@ function homeCrowd(state,seats){
   ?Math.sqrt(Math.min(1,Math.max(0,seats.attendance/seats.capacity))):.8;
  if(!club)return;
  // Bewaar alleen het laatste lied. Negeer de oude wachtrij van 32.3.
- matchAudio=state.terrace={last:state.terrace?.last};
+ const last=state.terrace?.last;
+ matchAudio=state.terrace={last:last==='ajaxTrom'?'ajaxZang':last};
  prepareSong();
 }
 function updateSong(t,amount,intensity){
