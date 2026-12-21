@@ -22,7 +22,7 @@ test('Roda thuis, opkomst, afwisseling, tegengoal en pauze',async()=>{
  const match=(id='c23')=>({m:{teams:[{id},{id:'c23'}]}});
  api.unlockSound();
  await ready();
- for(const state of [match('c21'),{...match(),m:{...match().m,practice:true}}]){
+ for(const state of [match('c34'),{...match(),m:{...match().m,practice:true}}]){
   api.homeCrowd(state);
   api.stadium('goal');
   api.stadium('awayGoal');
@@ -91,7 +91,7 @@ test('Roda thuis, opkomst, afwisseling, tegengoal en pauze',async()=>{
  assert.ok(new Set(names).size>1);
  assert.equal(api.hasHomeSounds('c23'),true);
  assert.equal(api.hasHomeSounds('c5'),true);
- assert.equal(api.hasHomeSounds('c21'),false);
+ assert.equal(api.hasHomeSounds('c34'),false);
  for(const [id,first,second] of [['c0','psv','psvBoeren'],['c1','feyenoord','feyenoordVandaag']])for(const last of [first,second]){
   api.stopStadium();
   const home=match(id);
@@ -112,7 +112,7 @@ test('Roda thuis, opkomst, afwisseling, tegengoal en pauze',async()=>{
  api.crowdBed(true);
  advance(119);
  assert.ok(!started.some(x=>x.buffer.key.startsWith('ajax')));
- for(const [id,prefix] of Object.entries({c0:'psv',c20:'almere.mp3',c31:'eindhoven.mp3',c30:'oss.mp3',c19:'volendam.mp3',c11:'fortuna.mp3',c32:'mvv.mp3',c29:'dordrecht.mp3',c14:'excelsior.mp3',c25:'emmen.mp3',c212:'standard.mp3',c206:'anderlecht.mp3',c205:'brugge.mp3',c28:'vvv.mp3',c27:'denBosch.mp3',c12:'pec.mp3',c7:'heerenveen.mp3',c6:'utrecht.mp3',c8:'eagles.mp3',c15:'cambuur.mp3',c87:'schalke.mp3',c5:'nec.mp3',c40:'spurs.mp3',c39:'manUtd.mp3',c10:'groningen.mp3',c13:'heracles.mp3',c33:'helmond.mp3',c26:'vitesse.mp3',c24:'graafschap.mp3',c1:'feyenoord',c2:'ajaxZang.mp3',c3:'az',c9:'spartaMars.mp3',c18:'telstar.mp3',c16:'ado',c17:'nac',c22:'willemII',c4:'twente',c36:'liverpool',c98:'dresden',c103:'realMadrid',c171:'marseille'})){
+ for(const [id,prefix] of Object.entries({c0:'psv',c83:'hsv.mp3',c89:'stPauli.mp3',c207:'genk.mp3',c211:'antwerp.mp3',c137:'roma.mp3',c21:'rkc.mp3',c20:'almere.mp3',c31:'eindhoven.mp3',c30:'oss.mp3',c19:'volendam.mp3',c11:'fortuna.mp3',c32:'mvv.mp3',c29:'dordrecht.mp3',c14:'excelsior.mp3',c25:'emmen.mp3',c212:'standard.mp3',c206:'anderlecht.mp3',c205:'brugge.mp3',c28:'vvv.mp3',c27:'denBosch.mp3',c12:'pec.mp3',c7:'heerenveen.mp3',c6:'utrecht.mp3',c8:'eagles.mp3',c15:'cambuur.mp3',c87:'schalke.mp3',c5:'nec.mp3',c40:'spurs.mp3',c39:'manUtd.mp3',c10:'groningen.mp3',c13:'heracles.mp3',c33:'helmond.mp3',c26:'vitesse.mp3',c24:'graafschap.mp3',c1:'feyenoord',c2:'ajaxZang.mp3',c3:'az',c9:'spartaMars.mp3',c18:'telstar.mp3',c16:'ado',c17:'nac',c22:'willemII',c4:'twente',c36:'liverpool',c98:'dresden',c103:'realMadrid',c171:'marseille'})){
   api.stopStadium();
   api.homeCrowd(match(id));
   await ready();

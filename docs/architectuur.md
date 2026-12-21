@@ -91,3 +91,5 @@ bevatten hetzelfde gezang. Bij Standard vormen oproep en antwoord één opname.
 In 32.15 krijgen FC Eindhoven, TOP Oss, FC Volendam, Fortuna Sittard, MVV,
 Almere City, FC Dordrecht en Excelsior elk één thuislied. Feyenoord wisselt het bestaande
 lied af met feyenoordVandaag, ook bij hervatting van een wedstrijd.
+
+Testbouw 32.16 voegt thuiszang toe voor Hamburger SV, St. Pauli, Genk, Antwerp, Roma en RKC Waalwijk. Daarmee hebben alle 34 Nederlandse clubs minstens één lied. De bestaande regels voor doelpunten en oefenwedstrijden blijven gelijk.

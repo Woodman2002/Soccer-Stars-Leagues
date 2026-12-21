@@ -1,6 +1,12 @@
 // ui/audio.js
 const modUiAudio=(()=>{
 const paths={
+ hsv:new URL('../assets/sound/hsv.mp3',import.meta.url),
+ stPauli:new URL('../assets/sound/stPauli.mp3',import.meta.url),
+ genk:new URL('../assets/sound/genk.mp3',import.meta.url),
+ antwerp:new URL('../assets/sound/antwerp.mp3',import.meta.url),
+ roma:new URL('../assets/sound/roma.mp3',import.meta.url),
+ rkc:new URL('../assets/sound/rkc.mp3',import.meta.url),
  almere:new URL('../assets/sound/almere.mp3',import.meta.url),
  eindhoven:new URL('../assets/sound/eindhoven.mp3',import.meta.url),
  oss:new URL('../assets/sound/oss.mp3',import.meta.url),
@@ -95,6 +101,12 @@ function cycleCrowd(){
  try{localStorage.setItem('ssl-terrace',crowdLevel)}catch{}
 }
 const homeSounds=new Map([
+ ['c83',{songs:['hsv']}],
+ ['c89',{songs:['stPauli']}],
+ ['c207',{songs:['genk']}],
+ ['c211',{songs:['antwerp']}],
+ ['c137',{songs:['roma']}],
+ ['c21',{songs:['rkc']}],
  ['c20',{songs:['almere']}],
  ['c31',{songs:['eindhoven']}],
  ['c30',{songs:['oss']}],
