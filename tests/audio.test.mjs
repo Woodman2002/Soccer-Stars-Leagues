@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,readdirSync} from 'node:fs';
 
-test('Roda thuis, opkomst, afwisseling, tegengoal en pauze',async()=>{
+test('Alle stadiongeluiden, clubkeuze, voorrang, afwisseling en pauze',async()=>{
  const started=[];
  let ctx;
  class AudioContext {
@@ -10,18 +10,25 @@ test('Roda thuis, opkomst, afwisseling, tegengoal en pauze',async()=>{
   createGain(){return {connect(){},disconnect(){},gain:{setTargetAtTime(v){this.value=v}}}}
   createBufferSource(){
    return {playbackRate:{},connect(amp){return this.amp=amp},disconnect(){},
-    start(when){this.when=when;started.push(this)},stop(){this.stopped=true}};
+    start(when){this.when=when;this.initialGain=this.amp.gain.value;started.push(this)},stop(){this.stopped=true}};
   }
   async decodeAudioData(key){return {key,duration:12}}
  }
  const source=readFileSync('src/ui/audio.js','utf8').replaceAll('import.meta.url',JSON.stringify(import.meta.url));
+ let releaseBed;
+ const slowBed=new Promise(resolve=>{releaseBed=resolve});
  const api=Function('window','document','fetch','performance',source+';return modUiAudio')(
-  {AudioContext},{addEventListener(){}},async url=>({ok:true,arrayBuffer:()=>url.pathname.split('/').pop()}),{now:()=>123});
+  {AudioContext},{addEventListener(){}},async url=>({ok:true,arrayBuffer:()=>url.pathname.endsWith('/bed.mp3')?slowBed:url.pathname.split('/').pop()}),{now:()=>123});
  const ready=()=>new Promise(resolve=>setImmediate(resolve));
  const local=()=>started.filter(x=>x.buffer.key.startsWith('roda'));
  const match=(id='c23')=>({m:{teams:[{id},{id:'c23'}]}});
  api.unlockSound();
+ api.openingWhistle();
  await ready();
+ assert.equal(started.at(-1)?.buffer.key,'whistle.mp3');
+ releaseBed('bed.mp3');
+ await ready();
+ assert.equal(started.length,1);
  for(const state of [match('c242'),{...match(),m:{...match().m,practice:true}}]){
   api.homeCrowd(state);
   api.stadium('goal');
@@ -200,4 +207,43 @@ test('Roda thuis, opkomst, afwisseling, tegengoal en pauze',async()=>{
   api.stadium('goal');
   assert.ok(started.at(-2).stopped);
  }
+ // Controleer ook alle varianten van clubs met meer dan één lied.
+ for(const id of ['c4','c23']){
+  api.stopStadium();
+  api.homeCrowd(match(id));
+  await ready();
+  api.crowdBed(true);
+  for(let n=0;n<40;n++){
+   const before=started.length;
+   for(let j=0;j<3000&&started.length===before;j++)advance(1);
+   assert.equal(started.length,before+1);
+   assert.ok(started.at(-1).buffer.key.startsWith(id==='c4'?'twente':'roda'));
+   started.at(-1).onended();
+   await ready();
+  }
+ }
+ api.stopStadium();
+ api.homeCrowd(match('c242'));
+ api.openingWhistle();
+ await ready();
+ api.stadium('finish');
+ api.shotSound21({board:[{vx:500,vy:0}]},0);
+ for(const [kind,side] of [['disc',0],['disc',-1],['post',-1],['rail',0]]){
+  ctx.currentTime++;
+  api.impactSound(kind,{side},{side:1},500);
+ }
+ api.stadium('near');
+ api.crowdBed(true,1.4);
+ advance(60,true,1.4);
+ api.stadium('awayGoal');
+ assert.equal(api.discontent(late,false),false);
+ ctx.currentTime+=3;
+ assert.equal(api.discontent(late,false),true);
+ const boo=started.at(-1);
+ advance(2,true,1.48);
+ assert.equal(started.at(-1),boo);
+ const audible=new Set(started.filter(s=>s.initialGain>0||s.amp.gain.value>0).map(s=>s.buffer.key));
+ const files=readdirSync('public/assets/sound').filter(k=>k.endsWith('.mp3'));
+ assert.deepEqual(files.filter(k=>!audible.has(k)),[]);
+ assert.equal(audible.size,files.length);
 });

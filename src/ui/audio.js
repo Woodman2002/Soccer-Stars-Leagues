@@ -326,15 +326,18 @@ function homeCrowd(state,seats){
  matchAudio=state.terrace={last:last==='ajaxTrom'?'ajaxZang':last};
  prepareSong();
 }
+function booing(){
+ return reaction?.key==='fluiten'||reaction?.key==='booWhistles';
+}
 function updateSong(t,amount,intensity){
  const dt=previousTime==null?0:Math.min(1,Math.max(0,t-previousTime));
  previousTime=amount?t:null;
- if(!amount||!candidate||chant?.local||tune||!dt)return;
+ if(!amount||!candidate||chant?.local||tune||booing()||!dt)return;
  // Integreer de kans over actieve speeltijd, onafhankelijk van de beeldfrequentie.
  // Na gezang of een goal groeit de kans geleidelijk vanuit stilte.
  quietTime+=dt;
- const buildup=Math.min(1,quietTime/50);
- threshold-=dt*buildup*buildup*intensity*intensity/85;
+ const buildup=Math.min(1,quietTime/(matchAudio.last?50:20));
+ threshold-=dt*buildup*buildup*intensity*intensity/(matchAudio.last?85:45);
  if(threshold>0||chant||t-lastGoalAt21<8)return;
  // Geef een enkel clublied meer ruimte tussen twee uitvoeringen.
  if(candidate===matchAudio.last&&quietTime<120)return;
@@ -368,7 +371,9 @@ function stopSong(){
 function loadSamples(ctx){
  if(banks.has(ctx))return banks.get(ctx).ready;
  const bank={};banks.set(ctx,bank);
- bank.ready=Promise.allSettled(Object.keys(clips).map(key=>decode(ctx,bank,key)));
+ // De aftrap hoeft niet te wachten op de rest van de tribune.
+ bank.opening=decode(ctx,bank,'whistle').catch(()=>null);
+ bank.ready=Promise.allSettled([bank.opening,...Object.keys(clips).filter(key=>key!=='whistle').map(key=>decode(ctx,bank,key))]);
  return bank.ready;
 }
 function unlockSound(){
@@ -400,7 +405,7 @@ function releaseReaction(){
 }
 function openingWhistle(){
  const id=++epoch,began=performance.now();
- if(engine&&enabled)loadSamples(engine).then(()=>{if(id===epoch&&performance.now()-began<1200)stadium('whistle')});
+ if(engine&&enabled)banks.get(engine).opening.then(()=>{if(id===epoch&&performance.now()-began<1200)stadium('whistle')});
 }
 function sample(ctx,output,key,gain,loop=false,rate=1,delay=0){
  const buffer=banks.get(ctx)?.[key];if(!buffer)return;
@@ -442,6 +447,12 @@ function playStadiumEvent(ctx,output,event,strength=1,level=1){
  const [key,gain,rate]=contact||[event,clips[event],1];if(!gain)return;
  if(ambient&&ctx===engine){
   if(!goal&&ctx.currentTime-lastGoalAt21<2.8)return;
+  if(!fullness||!banks.get(ctx)?.[key])return;
+  if(event==='fluiten'||event==='booWhistles'){
+   if(chant?.protest)return;
+   if(chant){chant.src.stop();chant=null}
+   quietTime=0;
+  }
   releaseReaction();strength*=fullness*1.1}
  const played=sample(ctx,output,key,Math.min(.99,gain*volume*Math.min(1.3,Math.max(0,strength))),false,rate);
  if(ambient&&ctx===engine)reaction=played;
@@ -449,7 +460,7 @@ function playStadiumEvent(ctx,output,event,strength=1,level=1){
 }
 function stadium(event,strength=1){
  if(!enabled||document.hidden||engine?.state!=='running')return;
- playStadiumEvent(engine,master,event,strength,crowdLevel);
+ return playStadiumEvent(engine,master,event,strength,crowdLevel);
 }
 // Cosmetische variatie heeft haar eigen stroom, onafhankelijk van wedstrijd en carrière.
 let take21=0,nextStand21=0,lastPost21=-Infinity,lastGoalAt21=-Infinity;
@@ -486,8 +497,8 @@ function discontent(m,stronger){
     m.clock.elapsed<=m.clock.regular*.75||m.score[0]>=m.score[1])return false;
  const heavy=m.score[1]-m.score[0]>=3;
  if(!heavy&&!stronger)return false;
- stadium(heavy&&banks.get(engine)?.booWhistles?'booWhistles':'fluiten');
- return true;
+ if(!fullness)return false;
+ return !!stadium(heavy&&banks.get(engine)?.booWhistles?'booWhistles':'fluiten');
 }
 function penaltySound21(p){
  const a=p.attempts.at(-1);
@@ -511,9 +522,9 @@ function crowdBed(active,intensity=1){
  const t=engine.currentTime,amount=audible?fullness*(crowdLevel===1?.5:1):0;
  if(club)updateSong(t,amount,intensity);
  const duck=t-lastGoalAt21<2.8;
- const stand=chant?.local?amount*(chant.protest?clips.schaam*chant.protest:.092):intensity>1.17&&!duck&&!tune?amount*clips.stands:0;
+ const stand=chant?.local?amount*(chant.protest?clips.schaam*chant.protest:.092):intensity>1.17&&!duck&&!tune&&!booing()?amount*clips.stands:0;
  // Een tribune valt af en toe in. Geen lus van hetzelfde korte gezang.
- if(stand&&!chant&&t>=nextStand21){
+ if(stand&&!chant&&t>=nextStand21&&(!candidate||threshold>0||!banks.get(engine)[candidate])){
   chant=sample(engine,master,'stands',0,false,.97+noise21()*.06);
   if(chant)nextStand21=t+18+noise21()*22;
  }
