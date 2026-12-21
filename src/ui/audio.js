@@ -1,6 +1,13 @@
 // ui/audio.js
 const modUiAudio=(()=>{
 const paths={
+ emmen:new URL('../assets/sound/emmen.mp3',import.meta.url),
+ standard:new URL('../assets/sound/standard.mp3',import.meta.url),
+ anderlecht:new URL('../assets/sound/anderlecht.mp3',import.meta.url),
+ brugge:new URL('../assets/sound/brugge.mp3',import.meta.url),
+ vvv:new URL('../assets/sound/vvv.mp3',import.meta.url),
+ denBosch:new URL('../assets/sound/denBosch.mp3',import.meta.url),
+ pec:new URL('../assets/sound/pec.mp3',import.meta.url),
  heerenveen:new URL('../assets/sound/heerenveen.mp3',import.meta.url),
  utrecht:new URL('../assets/sound/utrecht.mp3',import.meta.url),
  eagles:new URL('../assets/sound/eagles.mp3',import.meta.url),
@@ -79,6 +86,13 @@ function cycleCrowd(){
  try{localStorage.setItem('ssl-terrace',crowdLevel)}catch{}
 }
 const homeSounds=new Map([
+ ['c25',{songs:['emmen']}],
+ ['c212',{songs:['standard']}],
+ ['c206',{songs:['anderlecht']}],
+ ['c205',{songs:['brugge']}],
+ ['c28',{songs:['vvv']}],
+ ['c27',{songs:['denBosch']}],
+ ['c12',{songs:['pec']}],
  ['c7',{songs:['heerenveen']}],
  ['c6',{songs:['utrecht']}],
  ['c8',{songs:['eagles']}],

@@ -83,3 +83,7 @@ bij Tottenham blijven binnen dezelfde opname.
 
 In 32.13 krijgen sc Heerenveen, FC Utrecht, Go Ahead Eagles en SC Cambuur elk
 een thuislied. PSV wisselt het bestaande lied af met psvBoeren, ook na hervatten.
+
+In 32.14 krijgen FC Emmen, Standard Luik, Anderlecht, Club Brugge, VVV-Venlo,
+FC Den Bosch en PEC Zwolle elk één thuislied. De twee fragmenten van Emmen
+bevatten hetzelfde gezang. Bij Standard vormen oproep en antwoord één opname.
