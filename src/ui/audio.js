@@ -1,6 +1,7 @@
 // ui/audio.js
 const modUiAudio=(()=>{
 const paths={
+ benfica:new URL('../assets/sound/benfica.mp3',import.meta.url),
  unionBerlin:new URL('../assets/sound/unionBerlin.mp3',import.meta.url),
  kaiserslautern:new URL('../assets/sound/kaiserslautern.mp3',import.meta.url),
  koeln:new URL('../assets/sound/koeln.mp3',import.meta.url),
@@ -159,6 +160,7 @@ function cycleCrowd(){
  try{localStorage.setItem('ssl-terrace',crowdLevel)}catch{}
 }
 const homeSounds=new Map([
+ ['c238',{songs:['benfica']}],
  ['c81',{songs:['unionBerlin']}],
  ['c88',{songs:['kaiserslautern']}],
  ['c82',{songs:['koeln']}],

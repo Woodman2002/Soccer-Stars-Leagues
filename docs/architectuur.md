@@ -99,3 +99,5 @@ Testbouw 32.17 voegt thuiszang toe voor Magdeburg, Bochum, Hertha BSC, VfB Stutt
 Testbouw 32.18 voegt één thuislied per club toe voor Borussia Mönchengladbach, Werder Bremen, Juventus, Bayern München, Vitória SC, Porto, Sporting CP, Braga, Athletic Bilbao, Sevilla, Barcelona, Real Betis, Atlético Madrid, Atalanta, Lazio, Inter, Milan, Napoli, Nantes, Lyon, Saint-Étienne, PSG en Lens. De herhalingen bij Werder Bremen en Vitória SC zijn weggelaten. De bestaande wedstrijdregels en de audiobewerking van 32.17 blijven van toepassing.
 
 Testbouw 32.19 voegt één thuislied toe voor Union Berlin, Kaiserslautern, Köln, Eintracht Frankfurt, Borussia Dortmund, Charleroi, Gent, Union SG, Mechelen, Beerschot, Sunderland, Crystal Palace, West Ham, Arsenal, Leeds en Newcastle. De herstart van de opname van Kaiserslautern is weggelaten. De bewerking volgt 32.17. Het algemene doelpuntgeluid blijft losstaan van het thuislied van Leeds.
+
+Testbouw 32.20 voegt het thuislied van Benfica (c238) toe. De 108 clubs met eigen thuiszang hebben samen 117 liederen. De algemene reacties en de afzonderlijke goaltune van Roda JC tellen daarbij niet mee.
