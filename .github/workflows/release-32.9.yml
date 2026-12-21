@@ -1,0 +1,28 @@
+name: Pages-ZIP voor Testbouw 32.9
+on:
+  push:
+    branches: [release/testbouw-32.9]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Controleer en publiceer de geteste versie
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          zip=Soccer-Stars-Leagues-2.0-Testbouw-32.9-Pages.zip
+          sha=022a555f194ebedce7140c138091cd0f7e64efb0
+          test "$(gh api repos/Woodman2002/Soccer-Stars-Leagues/commits/main --jq .sha)" = "$sha"
+          echo "aaa0a7bfd62d607c358cf9901a4990587f87705cb85dfc77be2232396d7ed647  $zip" > "$zip.sha256.txt"
+          sha256sum -c "$zip.sha256.txt"
+          unzip -tq "$zip"
+          gh release create v2.0-testbouw-32.9 "$zip" "$zip.sha256.txt" --target "$sha" --latest --title 'Soccer Stars Leagues 2.0 · Testbouw 32.9 (022a555)' --notes-file .github/release-32.9.md
+          gh release download v2.0-testbouw-32.9 --dir "$RUNNER_TEMP/verify"
+          cmp "$zip" "$RUNNER_TEMP/verify/$zip"
+          cmp "$zip.sha256.txt" "$RUNNER_TEMP/verify/$zip.sha256.txt"
