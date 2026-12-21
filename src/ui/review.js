@@ -4,7 +4,7 @@ const {freeRange}=modCorePhysics;
 const {practiceFrame}=modUiReplayPractice;
 const {replayFrames}=modCoreReplay;
 const {HZ}=modCorePhysics;
-const {draw}=modUiPitch;
+const {draw,ballRotations}=modUiPitch;
 const {$,esc,modal}=modUiShared;
 function bindFilm21(match,back){
  const n=(match.film21?.length||0)+(match.shots20?.length||0)+(match.penReplays21?.length||0);
@@ -90,6 +90,7 @@ function showReplay(match,index=-1,continuous=false,rate21=1,back){
  $('#prev21').onclick=()=>showReplay(match,Math.max(0,index-1),continuous,speed,back);
  $('#next21').onclick=()=>showReplay(match,Math.min(shots.length-1,index+1),continuous,speed,back);
  const canvas=$('#replayboard'),slider=$('#replaystep'),d=$('#sheet'),play=$('#reviewplay'),rate=$('#reviewrate');
+ const rotations=ballRotations(frames);
  let position=0,playing=true,speed=rate21,last=null,frame=0,timer23;
  jump21(match,shots,events,i=>showReplay(match,i,continuous,speed,back),back);
  rate.textContent='Snelheid '+String(speed).replace('.',',')+'×';
@@ -98,7 +99,7 @@ function showReplay(match,index=-1,continuous=false,rate21=1,back){
   let idx=Math.min(frames.length-1,Math.floor(target/4));
   if(position>=seconds)idx=frames.length-1;
   slider.value=idx;
-  draw(canvas,{replayRules:shot.rules??(shot.goalie!=null?4:1),board:frames[idx].board,teams:match.teams,turn:shot.turn},shot.goalie==null?{selected:shot.slot}:{selected:shot.slot,visible:[shot.slot,shot.goalie],rotate:true,spot21:true});
+  draw(canvas,{replayRules:shot.rules??(shot.goalie!=null?4:1),board:frames[idx].board,ballRotation:rotations[idx],teams:match.teams,turn:shot.turn},shot.goalie==null?{selected:shot.slot}:{selected:shot.slot,visible:[shot.slot,shot.goalie],rotate:true,spot21:true});
   $('#replaytime').textContent=position.toFixed(1).replace('.',',')+' / '+seconds.toFixed(1).replace('.',',')+' s';
   play.textContent=playing?'Pauzeren':position>=seconds?'Opnieuw afspelen':'Afspelen';
  }

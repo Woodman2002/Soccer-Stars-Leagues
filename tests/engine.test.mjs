@@ -45,7 +45,7 @@ test('272 clubs en 87 landen met alle bijbehorende afbeeldingen', () => {
 });
 
 test('botsing, kaats en hele bal over beide doellijnen', () => {
-  assert.deepEqual([P.W,P.H,P.HZ,P.RULES], [840,480,120,8]);
+  assert.deepEqual([P.W,P.H,P.HZ,P.RULES], [840,480,120,9]);
   const ball = (x,y,vx) => ({...P.body(x,y,P.BALL,.68,-1,10), vx});
   for (const sign of [-1,1]) {
     const b = ball(sign > 0 ? P.W : 0, P.H/2, sign*800);
@@ -86,34 +86,45 @@ test('de vastgelegde opening van 32.24 blijft exact afspeelbaar', () => {
   assert.equal(film.frames.at(-1).step,359);
 });
 
+test('de vastgelegde opening van 32.25 blijft exact afspeelbaar', () => {
+  const {board}=game();
+  Object.assign(board[0],{vx:522.0871420556,vy:-18.313142789});
+  const film=replay.replayFrames({board,rules:8,check23:[351,-1,338415280],digest23:3978381646});
+  assert.equal(film.frames.at(-1).step,351);
+});
+
 test('AI op drie niveaus, schotbaan en herhaling met afgeronde hoeken', () => {
-  for (const level of [40,65,92]) {
+  for (const [level,steps,final,digest] of [
+    [40,393,4172063453,3410921599],
+    [65,338,2675254340,804043401],
+    [92,393,4172063453,3410921599]
+  ]) {
     const m = game();
     const shot = AI.chooseShot(m,level);
     assert.deepEqual(round.core_ai.chooseShot(game(),level), shot);
     assert.equal(m.seed, 123);
     assert.equal(M.shoot(m,shot), true);
     for(let i=0; m.phase==='rolling' && i<1200; i++) M.tick(m);
-    assert.deepEqual(m.lastShot.check23, [351,-1,338415280]);
-    assert.equal(m.lastShot.digest23, 3978381646);
+    assert.deepEqual(m.lastShot.check23, [steps,-1,final]);
+    assert.equal(m.lastShot.digest23, digest);
     const film = replay.replayFrames(m.lastShot);
-    assert.equal(film.frames.at(-1).step,351);
+    assert.equal(film.frames.at(-1).step,steps);
     assert.throws(() => replay.replayFrames({...m.lastShot,digest23:1}), /Herhaling/);
   }
 });
 
 test('volledig duel, identieke simulatie in beide workers en hervatten', () => {
   const auto = AI.simulate(game());
-  assert.deepEqual([auto.winner,auto.score,auto.count],[1,[1,2],13]);
+  assert.deepEqual([auto.winner,auto.score,auto.count],[null,[1,1],12]);
   const m = game();
   M.shoot(m,AI.chooseShot(m,65));
   for (let i=0;i<20;i++) M.tick(m);
   const saved = structuredClone(m);
   const result = AI.simulate(m);
   assert.deepEqual(round.core_ai.simulate(saved),result);
-  assert.deepEqual([result.phase,result.winner,result.score,result.count],['done',null,[1,1],13]);
+  assert.deepEqual([result.phase,result.winner,result.score,result.count],['done',0,[3,0],12]);
   const shots = replay.load21({film21:replay.pack21(result)}).shots20;
-  assert.equal(shots.length,13);
+  assert.equal(shots.length,12);
   for (const shot of shots) replay.replayFrames(shot);
 });
 

@@ -42,17 +42,86 @@ function pitch(c,shape){
   for(const y of [H/2-GOAL,H/2+GOAL]){circle(c,x+(x===0?-4:4),y,4);c.fillStyle='#f5ecd0';c.fill()}
  }
 }
-function ball(c,b){
+// The 12 black panels sit at the vertices of an icosahedron. Cutting
+// each edge into thirds gives both the pentagons and the white seams.
+const panels=[],seams=[];
+{
+ const poles=[[0,0,1],[0,0,-1]],adj=[[2,3,4,5,6],[7,8,9,10,11]],h=1/Math.sqrt(5);
+ for(let i=0;i<10;i++){
+  const a=(2*i+(i<5?0:1))*Math.PI/5;
+  poles.push([2*h*Math.cos(a),2*h*Math.sin(a),i<5?h:-h]);
+  const u=i%5,next=(u+1)%5,prev=(u+4)%5;
+  adj.push(i<5?[0,2+next,7+u,7+prev,2+prev]:[1,7+next,2+next,2+u,7+prev]);
+ }
+ for(const [i,ring] of adj.entries()){
+  const face=ring.map(j=>{
+   const [x,y,z]=poles[i].map((v,k)=>(2*v+poles[j][k])/Math.sqrt(5+4*h));
+   const p={x,y,z,u:0,v:0,depth:0};
+   if(j<i)seams.push([p,panels[j][adj[j].indexOf(i)]]);
+   return p;
+  });
+  panels.push(face);
+ }
+}
+// Display state only. Use field coordinates, so a resize, screen rotation
+// or a stationary frame never spins the ball. A new kickoff has a new body.
+const poses=new WeakMap(),upright=[1,0,0,0];
+function roll(q,a,b){
+ const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);
+ if(!d)return q;
+ // Quaternion for rotation about the transverse axis by distance / radius.
+ const half=d/(2*b.r),s=Math.sin(half)/d,c=Math.cos(half),i=-dy*s,j=dx*s;
+ const [w,x,y,z]=q;
+ return [c*w-i*x-j*y,c*x+i*w+j*z,c*y+j*w-i*z,c*z+i*y-j*x];
+}
+// Precompute once per recording so that skipping frames or seeking backwards
+// gives the same orientation as normal playback. No data goes into the save.
+function ballRotations(frames){
+ let previous,q=upright;
+ return frames.map(frame=>{
+  const b=(frame.board||frame)[10];
+  if(previous)q=roll(q,previous,b);
+  previous=b;
+  return q;
+ });
+}
+function ballPose(canvas,b){
+ const old=poses.get(canvas);
+ if(old?.body===b&&old.x===b.x&&old.y===b.y)return old.q;
+ const q=old?.body===b?roll(old.q,old,b):upright;
+ poses.set(canvas,{body:b,x:b.x,y:b.y,q});
+ return q;
+}
+function pattern(c,r,[w,x,y,z]){
+ const a=1-2*(y*y+z*z),b=2*(x*y-z*w),d=2*(x*z+y*w);
+ const e=2*(x*y+z*w),f=1-2*(x*x+z*z),g=2*(y*z-x*w);
+ const h=2*(x*z-y*w),i=2*(y*z+x*w),j=1-2*(x*x+y*y);
+ for(const face of panels)for(const p of face){
+  p.depth=h*p.x+i*p.y+j*p.z;
+  // Extend hidden vertices beyond the circular clip at the limb.
+  const k=r/(1+Math.max(-.5,Math.min(p.depth,0)));
+  p.u=k*(a*p.x+b*p.y+d*p.z);p.v=k*(e*p.x+f*p.y+g*p.z);
+ }
+ c.beginPath();
+ for(const [p,t] of seams)if(p.depth>0||t.depth>0){
+  c.moveTo(p.u,p.v);c.lineTo(t.u,t.v);
+ }
+ c.lineWidth=.65;c.strokeStyle='#657276';c.stroke();
+ c.fillStyle='#192b38';
+ for(const face of panels){
+  if(!face.some(p=>p.depth>0))continue;
+  c.beginPath();
+  for(const p of face)c.lineTo(p.u,p.v);
+  c.closePath();c.fill();
+ }
+}
+function ball(c,b,q){
  c.save();c.shadowOffsetY=2;c.shadowBlur=4;c.shadowColor='#001b29';circle(c,b.x,b.y,b.r);c.fillStyle='#f9fff0';c.fill();c.restore();
  c.save();c.translate(b.x,b.y);const r=b.r;
  const leather=c.createRadialGradient(-r*.34,-r*.42,0,0,0,r);
  leather.addColorStop(0,'#ffffff');leather.addColorStop(.7,'#f3f5e8');leather.addColorStop(1,'#9aaab0');
- circle(c,0,0,r);c.fillStyle=leather;c.fill();c.clip();c.lineWidth=.65;c.strokeStyle='#657276';
- for(let i=0;i<6;i++){
-  const theta=i*2*Math.PI/5,x=i===5?0:Math.cos(theta)*r*.98,y=i===5?0:Math.sin(theta)*r*.98;
-  if(i<5)line(c,0,0,x,y);
-  c.beginPath();for(let j=0;j<5;j++){const a=j*Math.PI*.4+theta;c.lineTo(x+Math.cos(a)*r*.38,y+Math.sin(a)*r*.38)}c.closePath();c.fillStyle='#192b38';c.fill();
- }c.restore();
+ circle(c,0,0,r);c.fillStyle=leather;c.fill();c.clip();
+ pattern(c,r,quietMotion()?upright:q);c.restore();
 }
 function guide(c,m,shot){
  if(!shot||shot.power<.035)return;
@@ -102,7 +171,7 @@ function draw(canvas,m,{selected=-1,shot=null,rotate=false,celebration=null,visi
  const shape=rules>=8?8:rules===4?4:0;
  drawPitch(c,shape);if(celebration)celebrationFrame(c,celebration);scarves(c,m.teams.map(supporterColor),performance.now(),quietMotion(),celebration?.side,occasion);bodies.slice(0,10).forEach((b,i)=>{if(!b.off21&&(!visible||visible.includes(i)))drawDisc(c,b,m.teams[b.side],b.side,selected===i,b.side===m.turn,rotate?dir:0)});
  // A nearby disc should not hide the requested direction. Keep the ball on top.
- guide(c,m,shot);ball(c,bodies[10]);if(!quietMotion())effects?.paint(c);
+ guide(c,m,shot);ball(c,bodies[10],m.ballRotation??ballPose(canvas,bodies[10]));if(!quietMotion())effects?.paint(c);
  return e=>{
   // Invert the actual backing-store transform, including pixel rounding.
   // This also works for dialogs with letterboxing and for either penalty side.
@@ -113,5 +182,5 @@ function draw(canvas,m,{selected=-1,shot=null,rotate=false,celebration=null,visi
  };
 }
 
-return {draw};
+return {draw,ballRotations};
 })();

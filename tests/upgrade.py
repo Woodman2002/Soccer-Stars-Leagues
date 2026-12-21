@@ -24,8 +24,9 @@ def upgrade(context, url, directory):
 
     page.goto(url)
     ready()
-    old = page.locator('.bottomnote').inner_text().split(' · ')[1]
-    assert old != VERSION.split('-', 1)[1].replace('-', ' ')
+    old = page.locator('.bottomnote').inner_text().rsplit(' · ', 1)[0]
+    label = VERSION.replace('-', ' · ', 1).replace('-', ' ')
+    assert old != label
     act('setup:custom')
     act('newcustom')
     act('rulesworld')
@@ -61,7 +62,7 @@ def upgrade(context, url, directory):
     idle.close()
     page.bring_to_front()
     act('exitlive')
-    expect(page.locator('.bottomnote')).to_contain_text(VERSION.split('-', 1)[1].replace('-', ' '), timeout=60000)
+    expect(page.locator('.bottomnote')).to_contain_text(label, timeout=60000)
     ready()
     context.set_offline(True)
     assert page.reload().from_service_worker

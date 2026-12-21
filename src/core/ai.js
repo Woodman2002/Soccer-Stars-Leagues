@@ -76,7 +76,7 @@ function surface(board,side,plan,weights){
   +attack*(14+30*plan.buildup+plan.chase*18)-danger*(.25+.75*lanes)*(weights.danger+plan.protect*45)+corner*(10+plan.protect*105);
 }
 const defaultWeights={cover:17,danger:48,reply:.48};
-// Closed-form stopping distance for dv/dt = -a - k*v. Discrete physics
+// Closed-form stopping distance for the moving disc. Discrete physics
 // remains authoritative. This inverse is only for proposing plausible power.
 const rollingRange=modCorePhysics.rollDistance;
 // Eight bisections yield a 1/256 interval. Reuse the same range
@@ -150,7 +150,7 @@ function directLines(b,i,player,side,range,offer){
    room=Math.min(room,enter,exit/(1+distance/(r*normal)));
   }
   if(!(room>0))continue;
-  const transfer=1.85*d.m/(d.m+ball.m)*normal;
+  const transfer=modCorePhysics.BALL_IMPACT*d.m/(d.m+ball.m)*normal;
   const power=contactPower(run,travel+2*BALL,transfer,speed);
   if(power===1){
    // A predicted straight path must retain enough speed to cross the line.
@@ -586,7 +586,7 @@ function explore(m,b,s,level,budget,kick,weights,plan,deep=false){
      const root=(d.r+BALL)**2-(len*Math.sin(angle-base))**2;
      const run=Math.max(0,len*Math.cos(angle-base)-Math.sqrt(Math.max(0,root)));
      const cosine=Math.sqrt(Math.max(0,root))/(d.r+BALL);
-     const transfer=1.85*d.m/(d.m+ball.m)*cosine;
+     const transfer=modCorePhysics.BALL_IMPACT*d.m/(d.m+ball.m)*cosine;
      const travel=dist(ball,{x:s?0:W,y:H/2});
      const power=contactPower(run,travel,transfer,powerLimit(player));
      if(power<.96)offer({...a,power});
@@ -723,6 +723,38 @@ function counterLane321(m,b,s,plan){
   }
   return false
  }
+// Check either an adjacent legal release or a small difference in the
+// perceived contact point. These are probes only, never execution noise.
+function nearbyShot(board,a,p,sign,spread=0){
+ const trial=cloneBoard(board);
+ if(spread){
+  trial[10].x-=spread*sign*Math.sin(a.angle);
+  trial[10].y+=spread*sign*Math.cos(a.angle);
+ }else a={...a,angle:releaseAngle(p,a.angle+sign*angleIncrement(p))};
+ launch(trial,a,powerLimit(p));
+ return trial;
+}
+// Distinguish an open counter from a single lucky ricochet. Try a second
+// line if the first is narrow, skipping power variants of the same line.
+function counterThreat(m,board,s,replies,plan,weights){
+ const best=replies[0].a;
+ let danger=0,lines=0;
+ for(const {a,goal} of replies){
+  if(goal!==s)break;
+  if(lines&&a.slot===best.slot&&a.angle===best.angle)continue;
+  const player=active(m,a.slot);
+  let total=530;
+  for(const sign of [-1,1]){
+   const trial=nearbyShot(board,a,player,sign);
+   const result=settle(trial).goal;
+   total+=result===s?530:result<0?surface(trial,s,plan,weights):-90;
+  }
+  danger=Math.max(danger,total/3);
+  lines++;
+  if(danger>=530||lines===2)break;
+ }
+ return danger;
+}
 function chooseShot(m,level=m.teams[m.turn].manager,weights=defaultWeights,trace=null){
  const side=m.turn,board=perceived(m);restoreDiscs(board);
  if(!m.decider&&!m.practice&&m.on[side].every(i=>{
@@ -744,7 +776,7 @@ function chooseShot(m,level=m.teams[m.turn].manager,weights=defaultWeights,trace
  const finish=(a,entries=ranked)=>{
   if(trace){
    trace.chosen={...a};
-   trace.finalists=entries.slice(0,12).map(e=>({...e.a,score:e.score,goal:e.goal,steps:e.steps,risk:e.risk,robust:e.robust,counter321:e.counter321,
+   trace.finalists=entries.slice(0,12).map(e=>({...e.a,score:e.score,goal:e.goal,steps:e.steps,risk:e.risk,robust:e.robust,counter321:e.counter321,threat:e.threat,
     route:e.route,pressure:e.pressure,reply:e.reply&&{...e.reply.a,score:e.reply.score,goal:e.reply.goal,steps:e.reply.steps},follow:e.follow}));
   }
   return a;
@@ -771,9 +803,11 @@ function chooseShot(m,level=m.teams[m.turn].manager,weights=defaultWeights,trace
   for(const entry of tested){
    const a=entry.a,p=active(m,a.slot),spread=.45+(100-modCorePlayers.precision12(p))*.023;
    let scores=1,concede=0,continuation=0;
-   for(const [x,y] of [[.5,1],[-.5,-1],[1,-.5],[-1,.5]]){
-    const trial=cloneBoard(board);trial[10].x+=spread*x;trial[10].y+=spread*y;
-    launch(trial,a,powerLimit(p));const {goal,steps}=settle(trial);
+   // Judge margins relative to the line of play. A multi-disc combination
+   // may survive changes to the ball position but depend on an exact release.
+   for(const radius of [spread,0])for(const sign of [-1,1]){
+    const trial=nearbyShot(board,a,p,sign,radius);
+    const {goal,steps}=settle(trial);
     if(goal===side)scores++;
     else if(goal>=0)concede++;
     else if(steps<left&&shotThrough20(m,trial,1-side,opposition))continuation-=240;
@@ -861,18 +895,14 @@ function chooseShot(m,level=m.teams[m.turn].manager,weights=defaultWeights,trace
  }
  for(const entry of finalists){
   if(entry.goal>=0)continue;
-  // Check either side of the estimated point of contact. A hard shot with
-  // several plausible outcomes may leave an unmarked opponent in front of goal.
+  // Even a gentle pass can leave an opponent unmarked in front of goal.
   const a=entry.a,player=active(m,a.slot);
-  if(!m.decider&&(a.power>.50||ourDepth<62)){
+  if(!m.decider&&(a.power>.50||ourDepth<62||dist(entry.copy[10],board[10])>BALL)){
    const analysis=clamp((level-48)/34,0,1);
    const radius=visualGrid*.75*analysis+(1-analysis)*(1.1+(100-modCorePlayers.precision12(player))*.048);
    let worst=0,avg=0,concede=0;
    for(const sign of [-1,1]){
-    const trial=cloneBoard(board);
-    trial[10].x-=Math.sin(a.angle)*sign*radius;
-    trial[10].y+=Math.cos(a.angle)*sign*radius;
-    launch(trial,a,powerLimit(player));
+    const trial=nearbyShot(board,a,player,sign,radius);
     const {goal,steps}=settle(trial);
     let value=goal===side?150:goal<0?surface(trial,side,plan,weights):-360;
     if(goal<0&&steps<left&&analysis>.1&&counterLane321(m,trial,1-side,opposition)){
@@ -931,8 +961,9 @@ function chooseShot(m,level=m.teams[m.turn].manager,weights=defaultWeights,trace
    entry.score+=entry.pressure*(88+plan.chase*45-plan.protect*34);
   }
   const next=replies.find(x=>x.a.slot!==reply.a.slot||dist(x.copy[10],reply.copy[10])>2*BALL);
-  const threat=x=>x.goal===1-side?530:x.goal===side?-90:x.score;
-  const danger=next?.goal<0&&reply.goal<0 ? .8*threat(reply)+.2*threat(next) : threat(reply);
+  const danger=reply.goal===1-side?counterThreat(m,entry.copy,1-side,replies,opposition,weights):
+   reply.goal===side?-90:next?.goal<0 ? .8*reply.score+.2*next.score : reply.score;
+  if(trace)entry.threat=danger;
   entry.score-=weights.reply*(1.15-.26*plan.buildup+plan.protect*.64-plan.chase*.23)*danger;
  }
  finalists.sort((a,b)=>b.score-a.score);

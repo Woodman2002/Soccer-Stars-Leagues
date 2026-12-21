@@ -35,9 +35,14 @@ function resetBoard(m){
  for(let i=0;i<10;i++)if(active(m,i).out21)m.board[i].off21=true;
  for(const b of m.board)b.restartSeed=(m.seed+Math.imul(m.count+1,6971)+m.half*139)>>>0;
  const x=W*.5,initial=H*(.46+.08*r());let y=initial;
- const free=cy=>m.board.every(p=>p.off21||Math.hypot(p.x-x,p.y-cy)>=p.r+BALL+1);
- for(let d=0;!free(y)&&d<H/2;d++){
-  if(free(initial+d)){y=initial+d;break}if(free(initial-d)){y=initial-d;break}
+ const free=cy=>cy>=BALL&&cy<=H-BALL&&m.board.every(p=>p.off21||Math.hypot(p.x-x,p.y-cy)>=p.r+BALL+1);
+ // A crowded centre used to pin every blocked restart to the nearest
+ // disc. Look for space inside the centre circle with the local draw.
+ for(let i=0;i<16&&!free(y);i++)y=H/2+(2*r()-1)*(65-BALL);
+ if(!free(y)){
+  for(let d=1;d<H;d++){
+   if(free(initial+d)){y=initial+d;break}if(free(initial-d)){y=initial-d;break}
+  }
  }
  m.board.push(body(x,y,BALL,.68,-1,10));m.kick=true;
 }

@@ -88,7 +88,7 @@ test('oefenveld houdt rekening met de straal van bal en schijf',()=>{
 test('dezelfde hoekduels met een bal en een schijf in beide versies', t=>{
   const cases=[[29,16,101,114],[29,16,40,88],[25,29,72,63],
                [20,20,85,85],[22,22,96,39],[12,35,47,114]];
-  let contacts=0,old=0,current=0;
+  let contacts=0,old=0,rounded=0,current=0;
   for(const [x,y,px,py] of cases){
     for(const speed of [250,400,550,700,850])for(let degree=-25;degree<=25;degree++){
       const board=[P.body(px,py,P.R,2,0,0),ball(x,y,0,0)];
@@ -102,7 +102,7 @@ test('dezelfde hoekduels met een bal en een schijf in beide versies', t=>{
           if(P.step(copy,event,rules)===-2)continue;
           if(!hit)return null;
           const b=copy[1];
-          if(rules===8){
+          if(rules===P.RULES){
             const preview=P.cloneBoard(board);
             P.settle(preview);
             assert.deepEqual(preview,copy);
@@ -111,11 +111,12 @@ test('dezelfde hoekduels met een bal en een schijf in beide versies', t=>{
         }
         assert.fail('De zet kwam niet tot stilstand');
       };
-      const a=stays(7),b=stays(8);
+      const a=stays(7),b=stays(8),c=stays(P.RULES);
+      assert.equal(b===null,c===null);
       assert.equal(a===null,b===null);
-      if(a!==null){contacts++;old+=Number(a);current+=Number(b)}
+      if(a!==null){contacts++;old+=Number(a);rounded+=Number(b);current+=Number(c)}
     }
   }
-  t.diagnostic('Binnen 80 × 80 na '+contacts+' treffers, haaks '+old+', afgerond '+current);
-  assert.ok(current<old&&current>0);
+  t.diagnostic('Binnen 80 × 80 na '+contacts+' treffers, haaks '+old+', afgerond '+rounded+', nieuwe rolweerstand '+current);
+  assert.ok(rounded<old&&current<old&&current>0);
 });

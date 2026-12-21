@@ -1,6 +1,6 @@
 // ui/trial.js
 const modUiTrial=(()=>{
-const {draw}=modUiPitch;
+const {draw,ballRotations}=modUiPitch;
 const {trialMatch,trialShot}=modCoreTrial;
 const {W,HZ}=modCorePhysics;
 const {bindShotInput}=modUiShotInput;
@@ -22,8 +22,9 @@ function trial(w,target,owner,mateId){
  const paint=(now)=>{
   if(!sheet.open||!canvas.isConnected)return;
   const m=compare[side],frames=results?.[side].frames;
-  const board=frames?frames[Math.max(0,Math.min(frames.length-1,Math.floor((now-started)*HZ/2000)))]:m.board;
-  project=draw(canvas,{...m,board},{rotate:matchMedia('(max-width:680px) and (orientation:portrait)').matches,selected:frames?-1:4,shot:aim});
+  const idx=frames?Math.max(0,Math.min(frames.length-1,Math.floor((now-started)*HZ/2000))):0;
+  const board=frames?frames[idx]:m.board;
+  project=draw(canvas,{...m,board,ballRotation:results?.[side].rotations[idx]},{rotate:matchMedia('(max-width:680px) and (orientation:portrait)').matches,selected:frames?-1:4,shot:aim});
   frame=requestAnimationFrame(paint);
  };
  function current(){
@@ -32,7 +33,11 @@ function trial(w,target,owner,mateId){
   out.innerHTML=results?results.map(({travel,goal},i)=>'<small>'+esc(players[i].name)+' · '+(goal===0?'Raak':goal===1?'Eigen doelpunt':travel<.1?'Bal gemist':'Geen goal')+' · balweg '+Math.round(100*travel/W)+'%</small>').join('')+'<small>Balweg als percentage van de veldlengte. Tik bovenaan om te vergelijken.</small>':'<small>Trek één keer terug voor beide spelers. Je vergelijkt de schatting van je scout en je eigen speler, allebei op 100% fitheid.</small>';
  }
  const clear=bindShotInput(canvas,{project:e=>project?.(e),center:i=>compare[side].board[i],guideLength:i=>modCorePlayers.aimRange(modCoreMatch.active(compare[side],i)),legal:()=>!results,select:()=>({slot:4,repeat:false}),preview:a=>{aim=a},deselect:()=>{aim=null},submit:a=>{
-  results=compare.map(m=>trialShot(m,a));started=performance.now();current();
+  results=compare.map(m=>{
+   const result=trialShot(m,a);
+   return {...result,rotations:ballRotations(result.frames)};
+  });
+  started=performance.now();current();
  }});
  function reset(){
   clear();compare=players.map(p=>trialMatch(club,rival,p,$('#trial-scene').value));results=null;current();

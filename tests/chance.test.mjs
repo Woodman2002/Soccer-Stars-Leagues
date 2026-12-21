@@ -37,7 +37,7 @@ test('xG verfijnt een grensgeval, houdt de echte inzet buiten de proef en bewaar
         assert.equal(samples.length,16);
         assert.equal(test23[14],estimates.length);
         // Only a wider, stronger trial reaches the goal below threshold.
-        assert.equal(xg,[3,433,997][estimates.length]);
+        assert.equal(xg,[3,410,997][estimates.length]);
         estimates.push(xg);
       }
     }

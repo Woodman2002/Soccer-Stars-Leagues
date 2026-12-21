@@ -117,3 +117,25 @@ Spelregelversie 8 rondt de vier hoeken af met een straal van 44 veldeenheden. De
 De vooruitberekening stopt met het overslaan van vrije stappen vóór de hoek. Het oefenveld en het terugzetten uit eigen doel controleren de ruimte voor de hele schijf. Een oud oefenveld met stukken buiten de boog kan in de editor worden hersteld. Oude schoten en herhalingen gebruiken hun eigen regelversie en oorspronkelijke veldvorm. Bij een volgende zet mag een stuk van achter de nieuwe band vrij het veld in bewegen.
 
 De vergelijking in tests/corners.test.mjs gebruikt zes startsituaties met één schijf en de bal, vijf snelheden en 51 richtingen. De proef telt bij balcontact hoe vaak de bal binnen 80 bij 80 veldeenheden van de starthoek eindigt. Dit is een lokale controle van de balbaan. In een wedstrijd kunnen andere schijven de uitweg blokkeren.
+
+## Versie 2.33
+
+### Bal, schijven en herhalingen
+
+Spelregelversie 9 behoudt de hoeken van 32.25. Voor de bal geldt per seconde een snelheidsverlies van `108 + 0,00046 × v²` in veldeenheden. De luchtweerstand bij hoge snelheid neemt sneller af zodra de bal vertraagt. Bij een schuine kaats blijft de snelheid langs de band behouden. De demping van de loodrechte snelheid, de massa's, de schijfweerstand en de botsingsimpulsen zijn ongewijzigd.
+
+De livewedstrijd en de versnelde berekening delen `speedRatio` op 120 Hz. Voor de inschatting van de schotkracht gebruikt `rollDistance` voor de bal de integraal `ln(1 + k × v² / a) / (2 × k)` met a = 108 en k = 0,00046. Oude lopende zetten en herhalingen behouden hun oorspronkelijke weerstand en afhandeling bij lage snelheid. De volgende nieuwe zet gebruikt regel 9.
+
+De tekening in `src/ui/pitch.js` draait de panelen over de bal met een hoek van afgelegde afstand gedeeld door de straal. De as staat dwars op de bewegingsrichting. Licht en schaduw blijven vast. Een kaats tussen twee beelden wordt voor de tekening benaderd door de rechte lijn tussen die twee posities. Herhalingen en proefschoten berekenen het patroon per beeld vooraf, zodat terugspoelen werkt. Bij verminderde beweging blijft het patroon stilstaan. De oriëntatie beïnvloedt de balbaan en de opgeslagen wedstrijd niet.
+
+### Aftrap en keuzes van de trainer
+
+Bij een bezette aftrap zoekt de lokale generator van de aftrap maximaal zestien keer een vrije positie op de middenlijn met de hele bal in de middencirkel. Lukt dat niet, dan zoekt het spel vanaf de oorspronkelijke plek in beide richtingen verder langs de lijn. De speelzijde heeft geen invloed op de plaatsing. Een vrije beginpositie blijft behouden.
+
+De trainer onderzoekt bij een kans de gevoeligheid voor een iets ander raakpunt en de twee aangrenzende richtstappen van de speler. Bij een mogelijke tegengoal bekijkt de trainer of die kans bij naburige richtingen blijft bestaan en vergelijkt zo nodig een tweede schietlijn. Ook zachte passes die de bal meer dan één straal verplaatsen worden op balverlies getoetst. Deze proeven gebeuren op kopieën van het waargenomen veld. Het gekozen schot doorloopt dezelfde uitvoering als een handmatige zet.
+
+### Controle van het spelverloop
+
+In de veldproeven van `tests/rolling.test.mjs` rolt een vrije bal met beginsnelheid 290 ongeveer 334 veldeenheden door, tegen 229 in 32.25. Bij een rechte bandkaats met inkomende snelheid 600 is de terugweg 342 tegen 234. De hoekproef in `tests/corners.test.mjs` telt binnen de oorspronkelijke hoekzone 301 van de 1.320 geraakte ballen, tegenover 352 met alleen de ronding en 791 met haakse hoeken. De proef uit `tests/ai-play.test.mjs` met Ajax tegen AZ geeft bij 36 verschillende wedstrijdseeds 14 unieke openingszetten met drie aftrappers. Vóór de aanpassing van de geblokkeerde aftrap waren dat er drie met één speler.
+
+Bij een vergelijking op de fysica van 2.33 wisselden de vorige en nieuwe AI van ploeg per wedstrijdpaar. In 192 korte duels met seeds 72832–72927 won de nieuwe AI 67 keer, speelde 52 keer gelijk en verloor 73 keer. De proef geeft geen duidelijk bewijs van een hogere speelsterkte. In 120 aparte duels van twee minuten met seeds 138432–138491 speelden twee trainers met de nieuwe beslisregels en zoekniveaus 90 en 40. Niveau 90 won 60 duels, speelde 27 keer gelijk en verloor 33 keer. Ook hier wisselden de twee niveaus per paar van ploeg. Deze metingen beschrijven de proeven. Ze bepalen geen kansen in het spel en voorspellen geen uitslagen tegen menselijke spelers.
