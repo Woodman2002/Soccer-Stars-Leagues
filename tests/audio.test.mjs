@@ -154,6 +154,23 @@ test('Roda thuis, opkomst, afwisseling, tegengoal en pauze',async()=>{
  assert.deepEqual(cheers,new Set(['smallGoal.mp3','localGoal.mp3']));
  api.stopStadium();
  ctx.currentTime+=4;
+ for(const [side,clear,key] of [[0,true,'applause'],[1,true,'save'],[0,false,'save']]){
+  api.blockSound([side,3,clear]);
+  assert.equal(started.at(-1).buffer.key,key+'.mp3');
+ }
+ const late={phase:'aim',half:2,clock:{elapsed:76,regular:100},score:[0,3]};
+ for(const extra of [{practice:true},{half:1},{phase:'break'},{score:[0,2]},{clock:{elapsed:75,regular:100}}])
+  assert.equal(api.discontent({...late,...extra},false),false);
+ assert.ok(api.discontent({...late,score:[0,1]},true));
+ assert.equal(started.at(-1).buffer.key,'fluiten.mp3');
+ assert.ok(api.discontent(late,false));
+ assert.equal(started.at(-1).buffer.key,'booWhistles.mp3');
+ api.cycleCrowd();api.cycleCrowd();assert.equal(api.crowdLabel(),'uit');
+ const muted=started.length;
+ api.blockSound([0,2,true]);
+ api.discontent(late,false);
+ assert.equal(started.length,muted);
+ api.cycleCrowd();
  const misses=new Set();
  for(let i=0;i<24;i++){
   api.stadium('miss');
@@ -176,6 +193,7 @@ test('Roda thuis, opkomst, afwisseling, tegengoal en pauze',async()=>{
   m.clock.elapsed=76;
   assert.equal(api.protest(s,coach),true);
   advance(1);
+  assert.equal(api.discontent(late,true),false);
   assert.equal(started.at(-1).buffer.key,'schaam.mp3');
   assert.ok(started.at(-1).amp.gain.value>0);
   assert.equal(api.protest(structuredClone(s),coach),false);

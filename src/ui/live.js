@@ -372,7 +372,7 @@ function startLive(s,finish,leave,seats,coach){
        if(!m.kick&&!nearPlayed&&speed>90&&((kind==='post'&&a.side<0)||(ballContact&&(ball.x<20||ball.x>820)&&Math.abs(ball.y-240)<86))){stadium('near');nearPlayed=true}
       }
      });
-     if(tracking?.block&&nearPlayed!=='save'&&m.score.join()===scoreBefore&&!m.kick){stadium('save');nearPlayed='save'}
+     if(tracking?.block&&nearPlayed!=='save'&&m.score.join()===scoreBefore&&!m.kick){modUiAudio.blockSound(tracking.confirmed23);nearPlayed='save'}
     }
     else if(m.phase==='aim'){
      const ticks=Math.floor(acc*HZ/1000+1e-9);
@@ -384,9 +384,9 @@ function startLive(s,finish,leave,seats,coach){
    if(m.count!==started||m.phase!==phase||m.decider!==wasDecider){
     const notice=$('#fieldnotice');let msg=m.injuries21?.filter(x=>x.count===m.count-1).map(x=>x.text).join(' · ')||'';
     if(m.score.join()===scoreBefore&&modUiAudio.protest(state,coach))booed=true;
-    if(!booed&&!m.practice&&m.half===2&&m.clock.elapsed>m.clock.regular*.75&&m.score[0]<m.score[1]&&m.score.join()===scoreBefore&&m.phase==='aim'){
+    if(!booed&&!m.practice&&m.half===2&&m.score[0]<m.score[1]&&m.score.join()===scoreBefore&&m.phase==='aim'){
      const level=s=>m.on[s].reduce((v,i)=>v+overall(m.teams[s].roster[i]),0)/5;
-     if(level(0)>level(1)+10){booed=true;stadium('fluiten')}
+     booed=modUiAudio.discontent(m,level(0)>level(1)+10);
     }
     if(m.phase==='break'||m.phase==='done')stadium(m.phase==='done'?'finish':'whistle');
     if(m.score.join()!==scoreBefore){

@@ -481,7 +481,7 @@ def live(page,evidence):
     report("Stadion",**audio)
     songs = {"psv","psvBoeren"}
     assert songs.intersection(audio["decoded"]),audio
-    assert set(audio["decoded"]) - songs - {"fullBed","smallBed"} == set("localGoal smallGoal lateGoal penaltySave uitbarsting stadiongoal misEen misTwee schaam thuis uit tribune save finish disc post miss roar stands goal shot ball whistle near fluiten awayGoal bed".split())
+    assert set(audio["decoded"]) - songs - {"fullBed","smallBed"} == set("applause booWhistles localGoal smallGoal lateGoal penaltySave uitbarsting stadiongoal misEen misTwee schaam thuis uit tribune save finish disc post miss roar stands goal shot ball whistle near fluiten awayGoal bed".split())
     assert all(v["peak"]>0 for v in audio["decoded"].values())
     assert {"shot","ball","whistle"}<=set(audio["played"]),audio
     assert {"bed","tribune","fullBed","smallBed"}.intersection(audio["played"]) and {"goal","thuis","roar","uitbarsting","stadiongoal"}.intersection(audio["played"]),audio

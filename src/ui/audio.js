@@ -1,6 +1,8 @@
 // ui/audio.js
 const modUiAudio=(()=>{
 const paths={
+ applause:new URL('../assets/sound/applause.mp3',import.meta.url),
+ booWhistles:new URL('../assets/sound/booWhistles.mp3',import.meta.url),
  smallBed:new URL('../assets/sound/smallBed.mp3',import.meta.url),
  fullBed:new URL('../assets/sound/fullBed.mp3',import.meta.url),
  localGoal:new URL('../assets/sound/localGoal.mp3',import.meta.url),
@@ -150,8 +152,8 @@ const paths={
  stands:new URL('../assets/sound/stands.mp3',import.meta.url),
  whistle:new URL('../assets/sound/whistle.mp3',import.meta.url)
 };
-const clips={localGoal:.9,smallGoal:.9,lateGoal:.94,penaltySave:.46,uitbarsting:.9,stadiongoal:.9,misEen:.39,misTwee:.36,schaam:.17,thuis:.87,uit:.75,tribune:.15,roar:.80,save:.27,finish:.22,disc:.20,post:.38,miss:.28,stands:.06,bed:.15,goal:.87,awayGoal:.75,near:.33,shot:.47,ball:.72,whistle:.21,fluiten:.31};
-const audience=new Set(['penaltySave','bed','goal','awayGoal','near','fluiten','save','roar','miss','stands']);
+const clips={applause:.34,booWhistles:.32,localGoal:.9,smallGoal:.9,lateGoal:.94,penaltySave:.46,uitbarsting:.9,stadiongoal:.9,misEen:.39,misTwee:.36,schaam:.17,thuis:.87,uit:.75,tribune:.15,roar:.80,save:.27,finish:.22,disc:.20,post:.38,miss:.28,stands:.06,bed:.15,goal:.87,awayGoal:.75,near:.33,shot:.47,ball:.72,whistle:.21,fluiten:.31};
+const audience=new Set(['applause','booWhistles','penaltySave','bed','goal','awayGoal','near','fluiten','save','roar','miss','stands']);
 let bedKey='bed',lastCheer,lastMiss,chant,epoch=0;
 let engine,master,crowd,enabled=true,crowdLevel=2,lastHit=0,reaction;
 const banks=new WeakMap(),playing=new Set();const output21=new WeakMap();
@@ -286,6 +288,7 @@ function protest(state,coach){
  if(side<0||m.score[side]>=m.score[1-side]||!enabled||!crowdLevel||!fullness||
     document.hidden||engine?.state!=='running'||engine.currentTime-lastGoalAt21<8||
     !banks.get(engine)?.schaam)return false;
+ releaseReaction();
  stopSong();
  if(chant)chant.src.stop();
  chant=sample(engine,master,'schaam',0);
@@ -474,6 +477,18 @@ function shotSound21(m,slot){
  const d=m.board[slot];
  if(d)stadium('shot',.17+Math.min(1,Math.hypot(d.vx,d.vy)/990)*.93);
 }
+function blockSound(block){
+ const homeSave=block?.[0]===0&&block[2];
+ stadium(homeSave&&!chant?.protest&&banks.get(engine)?.applause?'applause':'save');
+}
+function discontent(m,stronger){
+ if(chant?.protest||m.practice||m.phase!=='aim'||m.half!==2||
+    m.clock.elapsed<=m.clock.regular*.75||m.score[0]>=m.score[1])return false;
+ const heavy=m.score[1]-m.score[0]>=3;
+ if(!heavy&&!stronger)return false;
+ stadium(heavy&&banks.get(engine)?.booWhistles?'booWhistles':'fluiten');
+ return true;
+}
 function penaltySound21(p){
  const a=p.attempts.at(-1);
  const event=a.result==='Raak'?(a.side?'awayGoal':'goal'):a.result==='Gered'?'save':a.result==='Paal'?'near':'miss';
@@ -538,5 +553,5 @@ if(typeof document!=='undefined')document.addEventListener('visibilitychange',()
  else if(engine&&enabled)unlockSound();
 });
 
-return {protest,hasHomeSounds,homeCrowd,shotSound21,penaltySound21,crowdBed,crowdLabel,cycleCrowd,impactSound,loadSamples,openingWhistle,playStadiumEvent,soundOn,stadium,stopStadium,toggleSound,unlockSound};
+return {blockSound,discontent,protest,hasHomeSounds,homeCrowd,shotSound21,penaltySound21,crowdBed,crowdLabel,cycleCrowd,impactSound,loadSamples,openingWhistle,playStadiumEvent,soundOn,stadium,stopStadium,toggleSound,unlockSound};
 })();
