@@ -101,7 +101,7 @@ test('Roda thuis, opkomst, afwisseling, tegengoal en pauze',async()=>{
  api.crowdBed(true);
  advance(119);
  assert.ok(!started.some(x=>x.buffer.key.startsWith('ajax')));
- for(const [id,prefix] of Object.entries({c0:'psv',c1:'feyenoord',c2:'ajaxZang.mp3',c3:'az',c9:'spartaMars.mp3',c18:'telstar.mp3',c16:'ado',c17:'nac',c22:'willemII',c4:'twente',c36:'liverpool',c98:'dresden',c103:'realMadrid',c171:'marseille'})){
+ for(const [id,prefix] of Object.entries({c0:'psv',c10:'groningen.mp3',c13:'heracles.mp3',c33:'helmond.mp3',c26:'vitesse.mp3',c24:'graafschap.mp3',c1:'feyenoord',c2:'ajaxZang.mp3',c3:'az',c9:'spartaMars.mp3',c18:'telstar.mp3',c16:'ado',c17:'nac',c22:'willemII',c4:'twente',c36:'liverpool',c98:'dresden',c103:'realMadrid',c171:'marseille'})){
   api.stopStadium();
   api.homeCrowd(match(id));
   await ready();

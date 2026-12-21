@@ -72,3 +72,7 @@ uitbarsting zit in de opname. Missers wisselen tussen drie opnamen.
 Na 75% van de reguliere tijd kan bij achterstand één protest klinken voor de
 eigen Nederlandse of Belgische trainersclub met support20 onder 29. Alleen
 de vlag protested wordt bij de wedstrijd opgeslagen, nooit het clubobject.
+
+In 32.11 gebruiken FC Groningen, Heracles Almelo, Helmond Sport, Vitesse en
+De Graafschap elk één eigen thuislied. De koppeling volgt de club-ID, ook
+wanneer de opname in een uitvak is gemaakt.

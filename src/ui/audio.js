@@ -1,6 +1,11 @@
 // ui/audio.js
 const modUiAudio=(()=>{
 const paths={
+ groningen:new URL('../assets/sound/groningen.mp3',import.meta.url),
+ heracles:new URL('../assets/sound/heracles.mp3',import.meta.url),
+ helmond:new URL('../assets/sound/helmond.mp3',import.meta.url),
+ vitesse:new URL('../assets/sound/vitesse.mp3',import.meta.url),
+ graafschap:new URL('../assets/sound/graafschap.mp3',import.meta.url),
  uitbarsting:new URL('../assets/sound/uitbarsting.mp3',import.meta.url),
  stadiongoal:new URL('../assets/sound/stadiongoal.mp3',import.meta.url),
  misEen:new URL('../assets/sound/misEen.mp3',import.meta.url),
@@ -65,6 +70,11 @@ function cycleCrowd(){
  try{localStorage.setItem('ssl-terrace',crowdLevel)}catch{}
 }
 const homeSounds=new Map([
+ ['c10',{songs:['groningen']}],
+ ['c13',{songs:['heracles']}],
+ ['c33',{songs:['helmond']}],
+ ['c26',{songs:['vitesse']}],
+ ['c24',{songs:['graafschap']}],
  ['c0',{songs:['psv']}],
  ['c1',{songs:['feyenoord']}],
  ['c2',{songs:['ajaxZang']}],
