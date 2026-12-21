@@ -145,3 +145,12 @@ Voor deze opnamen is geen afzonderlijke publicatielicentie meegeleverd.
 32.20 — aangeleverde schermopname van Benfica.
 az_recorder_20261221_154850.mp4 · benfica 1,84–20,18
 Voor deze opname is geen afzonderlijke publicatielicentie meegeleverd.
+
+32.21 — az_recorder_20261221_224034_edited.mp4 · algemene stadiongeluiden (seconden)
+smallBed 11,20–25,90
+fullBed 115,20–136,80
+localGoal 57,74–65,60
+smallGoal 188,25–193,06
+penaltySave 234,83–239,10
+lateGoal 253,88–262,32
+Voor deze opname is geen afzonderlijke publicatielicentie meegeleverd.

@@ -43,7 +43,7 @@ test('Roda thuis, opkomst, afwisseling, tegengoal en pauze',async()=>{
  const song=local().at(-1);
  assert.equal(song.buffer.key,state.terrace.last+'.mp3');
  assert.equal(song.amp.gain.value,.046);
- assert.equal(started.find(s=>['bed.mp3','tribune.mp3'].includes(s.buffer.key)).amp.gain.value,.075);
+ assert.equal(started.find(s=>s.buffer.key==='smallBed.mp3').amp.gain.value,.075);
  api.stadium('ball');
  assert.equal(started.at(-1).amp.gain.value,.72);
  api.stadium('goal');
@@ -130,6 +130,30 @@ test('Roda thuis, opkomst, afwisseling, tegengoal en pauze',async()=>{
   assert.ok(current.stopped);
  }
  api.stopStadium();
+ api.homeCrowd(match('c242'),{attendance:31000,capacity:32000});
+ await ready();
+ api.crowdBed(true);
+ assert.equal(started.at(-1).buffer.key,'fullBed.mp3');
+ api.stadium('goal',1.3);
+ assert.equal(started.at(-1).buffer.key,'lateGoal.mp3');
+ api.stadium('goal',1.3);
+ assert.notEqual(started.at(-1).buffer.key,'lateGoal.mp3');
+ ctx.currentTime+=4;
+ for(const side of [1,0]){
+  api.penaltySound21({attempts:[{side,result:'Gered'}]});
+  assert.equal(started.at(-1).buffer.key,side?'penaltySave.mp3':'save.mp3');
+ }
+ api.stopStadium();
+ api.homeCrowd(match('c242'),{attendance:1500,capacity:3200});
+ await ready();
+ const cheers=new Set();
+ for(let i=0;i<2;i++){
+  api.stadium('goal');
+  cheers.add(started.at(-1).buffer.key);
+ }
+ assert.deepEqual(cheers,new Set(['smallGoal.mp3','localGoal.mp3']));
+ api.stopStadium();
+ ctx.currentTime+=4;
  const misses=new Set();
  for(let i=0;i<24;i++){
   api.stadium('miss');
