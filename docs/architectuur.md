@@ -87,3 +87,7 @@ een thuislied. PSV wisselt het bestaande lied af met psvBoeren, ook na hervatten
 In 32.14 krijgen FC Emmen, Standard Luik, Anderlecht, Club Brugge, VVV-Venlo,
 FC Den Bosch en PEC Zwolle elk één thuislied. De twee fragmenten van Emmen
 bevatten hetzelfde gezang. Bij Standard vormen oproep en antwoord één opname.
+
+In 32.15 krijgen FC Eindhoven, TOP Oss, FC Volendam, Fortuna Sittard, MVV,
+Almere City, FC Dordrecht en Excelsior elk één thuislied. Feyenoord wisselt het bestaande
+lied af met feyenoordVandaag, ook bij hervatting van een wedstrijd.

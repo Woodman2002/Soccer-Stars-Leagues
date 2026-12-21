@@ -1,6 +1,15 @@
 // ui/audio.js
 const modUiAudio=(()=>{
 const paths={
+ almere:new URL('../assets/sound/almere.mp3',import.meta.url),
+ eindhoven:new URL('../assets/sound/eindhoven.mp3',import.meta.url),
+ oss:new URL('../assets/sound/oss.mp3',import.meta.url),
+ volendam:new URL('../assets/sound/volendam.mp3',import.meta.url),
+ fortuna:new URL('../assets/sound/fortuna.mp3',import.meta.url),
+ mvv:new URL('../assets/sound/mvv.mp3',import.meta.url),
+ feyenoordVandaag:new URL('../assets/sound/feyenoordVandaag.mp3',import.meta.url),
+ dordrecht:new URL('../assets/sound/dordrecht.mp3',import.meta.url),
+ excelsior:new URL('../assets/sound/excelsior.mp3',import.meta.url),
  emmen:new URL('../assets/sound/emmen.mp3',import.meta.url),
  standard:new URL('../assets/sound/standard.mp3',import.meta.url),
  anderlecht:new URL('../assets/sound/anderlecht.mp3',import.meta.url),
@@ -86,6 +95,14 @@ function cycleCrowd(){
  try{localStorage.setItem('ssl-terrace',crowdLevel)}catch{}
 }
 const homeSounds=new Map([
+ ['c20',{songs:['almere']}],
+ ['c31',{songs:['eindhoven']}],
+ ['c30',{songs:['oss']}],
+ ['c19',{songs:['volendam']}],
+ ['c11',{songs:['fortuna']}],
+ ['c32',{songs:['mvv']}],
+ ['c29',{songs:['dordrecht']}],
+ ['c14',{songs:['excelsior']}],
  ['c25',{songs:['emmen']}],
  ['c212',{songs:['standard']}],
  ['c206',{songs:['anderlecht']}],
@@ -107,7 +124,7 @@ const homeSounds=new Map([
  ['c26',{songs:['vitesse']}],
  ['c24',{songs:['graafschap']}],
  ['c0',{songs:['psv','psvBoeren']}],
- ['c1',{songs:['feyenoord']}],
+ ['c1',{songs:['feyenoord','feyenoordVandaag']}],
  ['c2',{songs:['ajaxZang']}],
  ['c3',{songs:['az']}],
  ['c9',{songs:['spartaMars']}],
