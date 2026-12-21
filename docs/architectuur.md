@@ -76,3 +76,7 @@ de vlag protested wordt bij de wedstrijd opgeslagen, nooit het clubobject.
 In 32.11 gebruiken FC Groningen, Heracles Almelo, Helmond Sport, Vitesse en
 De Graafschap elk één eigen thuislied. De koppeling volgt de club-ID, ook
 wanneer de opname in een uitvak is gemaakt.
+
+In 32.12 krijgen Schalke 04, N.E.C., Tottenham en Manchester United elk
+één eigen thuislied. De aanhef en het antwoord bij Schalke en de versnelling
+bij Tottenham blijven binnen dezelfde opname.

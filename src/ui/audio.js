@@ -1,6 +1,10 @@
 // ui/audio.js
 const modUiAudio=(()=>{
 const paths={
+ schalke:new URL('../assets/sound/schalke.mp3',import.meta.url),
+ nec:new URL('../assets/sound/nec.mp3',import.meta.url),
+ spurs:new URL('../assets/sound/spurs.mp3',import.meta.url),
+ manUtd:new URL('../assets/sound/manUtd.mp3',import.meta.url),
  groningen:new URL('../assets/sound/groningen.mp3',import.meta.url),
  heracles:new URL('../assets/sound/heracles.mp3',import.meta.url),
  helmond:new URL('../assets/sound/helmond.mp3',import.meta.url),
@@ -70,6 +74,10 @@ function cycleCrowd(){
  try{localStorage.setItem('ssl-terrace',crowdLevel)}catch{}
 }
 const homeSounds=new Map([
+ ['c87',{songs:['schalke']}],
+ ['c5',{songs:['nec']}],
+ ['c40',{songs:['spurs']}],
+ ['c39',{songs:['manUtd']}],
  ['c10',{songs:['groningen']}],
  ['c13',{songs:['heracles']}],
  ['c33',{songs:['helmond']}],
