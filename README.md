@@ -2,6 +2,10 @@
 
 Nederlandstalig schijfjesvoetbal met clubcarrière, los duel, pass & play, oefenveld, eigen competitie en landentoernooi. Het spel draait volledig in de browser. GitHub `main` bevat de bron, de bouwstap en één gecontroleerde distributie voor Pages.
 
+## Laatste stadionuitbreiding in 2.37.2
+
+In **Clubbeheer → Accommodatie → Stadion** kun je nu precies tot 150.000 plaatsen uitbreiden. Het laatste project past zich aan de resterende ruimte aan. Als beide opties evenveel plaatsen opleveren, verschijnt alleen de voordeligste. [Voorbeelden en controles](docs/verslag-2.37.2.md).
+
 ## Stadioncomfort in 2.37.1
 
 Ga naar **Menu → Clubbeheer → Accommodatie → Stadion**. Comfort verbetert de zitplaatsen, verlichting en toegang. Een vak of tribune vergroot het aantal plaatsen, ook bij comfortniveau 10. Onder **Kaarten en publiek** lees je hoe supporters op het comfort reageren. Bij klachten kun je als trainer om verbetering vragen. De eigenaar beslist zelf.

@@ -97,7 +97,7 @@ def inspect(browser,folder,previous,version):
 if __name__=='__main__':
     parser=ArgumentParser(description=__doc__)
     parser.add_argument('previous',type=Path)
-    parser.add_argument('--from-version',choices=('2.36','2.37'),default='2.36')
+    parser.add_argument('--from-version',choices=('2.36','2.37','2.37.1'),default='2.36')
     args=parser.parse_args()
     with TemporaryDirectory(dir=DIST) as temp,sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=which('google-chrome') or which('chromium'))

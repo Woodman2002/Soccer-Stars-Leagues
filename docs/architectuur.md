@@ -384,3 +384,9 @@ Zie [de gebruikte gegevens en berekening](clubwereld.md) en [de proeven](verslag
 - `comfortReview` leest de lopende kaartverkoop en zo nodig de laatste twee regels uit `crowds9`. Er is geen extra opgeslagen score. De vaste capaciteit, gemiddelde opkomst, verdiende kaartinkomsten per bezoek en effectieve kwaliteit bepalen samen het signaal. `world/deals.js` verwerkt het eenmaal per gespeeld thuisduel met publiek in `match20`. Een offerte, belegde vergadering of gestarte bouw verandert de tevredenheid niet.
 - Het stadionoverzicht, het trainersargument en de autonome afweging in `considerBuilding` gebruiken hetzelfde signaal. Alleen onvrede geeft een extra reden om comfort te verbeteren. De inkomensraming prijst toekomstige veranderingen van tevredenheid niet alvast in.
 - Test specifiek met `node --test tests/comfort.test.mjs`. Voor een uitsplitsing per club schrijft `node tools/ground-returns.mjs --clubs` één JSON-lijst per startwereld. Zie de [meetopzet](verslag-2.37.1.md).
+
+## Laatste stadionuitbreiding vanaf 2.37.2
+
+- `world/facilities.js` berekent in `expansions(t)` de beschikbare opties voor de directie en het stadionvenster. `buildingProposal` gebruikt diezelfde aantallen voor bouwsom, onderhoud, duur, afsluitingen en de staat bij oplevering. Bij een ingekorte tribune loopt de toeslag geleidelijk op tussen een normaal vak en een volledige tribune. Als alleen een vak past, boekt `buildFacility` dat type ook voor een verzoek om een tribune.
+- `maxSeats` is de gedeelde bovengrens voor de offerte en de controle op opgeslagen projecten in `world/storage.js`. De afspraken in een bestaande bouwopdracht blijven staan. Op de grens verdwijnen de uitbreidingen uit het menu. Comfort en renovatie houden hun eigen voorwaarden.
+- De gerichte schermtest draait met `python3 tests/stadium_limit.py`. De [controle van 2.37.2](verslag-2.37.2.md) beschrijft de scenario’s.

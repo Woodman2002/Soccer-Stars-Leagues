@@ -167,7 +167,7 @@ function validProjects(w,teams){
   const g=t.site37;
   if(g!=null){
    const fee=x=>finite(x)&&x>=0&&x<=10000000;
-   if(!whole(g.seats)||g.seats<1||g.seats>150000||![-1,0,1].includes(g.mode)||
+   if(!whole(g.seats)||g.seats<1||g.seats>modWorldFacilities.maxSeats||![-1,0,1].includes(g.mode)||
      !Object.keys(levels).every(k=>g[k]&&fee(g[k].book)&&fee(g[k].base)&&fee(g[k].age)&&fee(g[k].state)&&g[k].state<=100&&
        (g[k].last==null||natural10(g[k].last)))||
      g.policyYear!=null&&(!natural10(g.policyYear)||![-1,0,1].includes(g.before)||!fee(g.since)||g.since>1)||
@@ -185,7 +185,7 @@ function validProjects(w,teams){
     return j.level===n+Number(j.type==='upgrade')&&j.level>0&&j.level<=10&&
      natural10(j.start)&&natural10(j.finish)&&j.start<=today&&j.finish>=today&&j.finish>=j.start&&
      j.finish-j.start<=2000&&j.due===j.finish-epoch16(w)/86400000&&fee(j.cost)&&j.cost>0&&fee(j.service)&&finite(j.maintenance)&&
-     natural10(j.blocked)&&j.blocked<g.seats&&natural10(j.add)&&g.seats+j.add<=150000&&
+     natural10(j.blocked)&&j.blocked<g.seats&&natural10(j.add)&&g.seats+j.add<=modWorldFacilities.maxSeats&&
      (j.kind==='stand'||!j.blocked&&!j.add)&&
      (expansion?j.add>0:j.legacy||!j.add);
    };

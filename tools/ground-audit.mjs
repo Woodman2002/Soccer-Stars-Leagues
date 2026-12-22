@@ -24,7 +24,8 @@ function stats(year){
  const out={year,seed,stress,levels:levels(clubs),full,max:clubs.reduce((s,t)=>s+keys.filter(k=>G.level(t,k)===10).length,0),
   divisions:[0,1,2,3,4].map(d=>levels(clubs.filter(t=>t.division===d))),
   condition:keys.map(k=>mean(clubs,t=>G.state(t,k))),age:mean(sites,x=>x.age),
-  seats:mean(clubs,G.seats),cash:mean(clubs,t=>t.cash),negative:clubs.filter(t=>t.cash<0).length,
+  seats:mean(clubs,G.seats),atLimit:clubs.filter(t=>G.seats(t)===150000).length,
+  cash:mean(clubs,t=>t.cash),negative:clubs.filter(t=>t.cash<0).length,
   fill:annual(s=>s.total/s.seats*100),price:annual(s=>s.ticket),members:annual(s=>s.members),
   types,byType,budgets,modes,faults,unique,days:mean(buildDays,x=>x),longest:Math.max(...buildDays,0),
   totals:Object.fromEntries(Object.entries(totals).map(([k,v])=>[k,F.round9(v)])),
@@ -91,6 +92,7 @@ for(let year=1;year<=50;year++){
   F.closeBooks(t,year,w);
   assert.equal(Math.abs(t.ledger.other),0,'Kasverschil '+t.id+' S'+year);
   assert.ok(Number.isFinite(t.cash)&&t.facilities.maintenance>=0);
+  assert.ok(G.seats(t)>0&&G.seats(t)<=150000);
   for(const k of keys)assert.ok(G.level(t,k)<=10&&G.state(t,k)>=0&&G.state(t,k)<=100);
  }
  w.finished=false;

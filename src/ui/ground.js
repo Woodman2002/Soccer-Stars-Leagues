@@ -130,6 +130,9 @@ function detail(w,t,k){
  const n=G.level(t,k),b=G.job(t,k),owner=modWorldFinance.human9(w,t),a=t.site37[k];
  const s=t.commerce9;
  const price=G.saleTerms11(w,t,k);
+ const extensions=k==='stand'?Object.keys(G.expansions(t)):[];
+ const full=k==='stand'&&!extensions.length;
+ const description=full?'De maximale capaciteit van '+fmt(G.maxSeats)+' plaatsen is bereikt.':impact[k];
  const show=type=>{
   const p=buildingProposal(w,t,k,type);
   if(!p||type==='upgrade'&&n===10)return '';
@@ -145,11 +148,12 @@ function detail(w,t,k){
   line('Exploitatie en staf',cash(running(t,k)-G.expense(t,k)))+line('Grote renovatie',a.last?date(a.last):'Niet geregistreerd')+
   '<p>Automatisch onderhoud vertraagt slijtage. Reparaties en renovaties veranderen het niveau niet.</p>'):'';
  const extra=k==='commerce'&&s?.year===w.year?line('Winkelmarge',cash(s.shop-s.cost))+line('Horeca en hospitality',cash(s.hospitality||0)):'';
- return instructions+(k==='stand'?stadium(w,t):'')+'<p>'+impact[k]+'</p>'+extra+costs+
+ const invest=n<10||extensions.length>0;
+ return instructions+(k==='stand'?stadium(w,t):'')+'<p>'+description+'</p>'+extra+costs+
   (b?work(w,b,false)+(owner&&G.progress(w,b).refund?action('stop:'+k,'Annulering bekijken'):''):
-   (w.finished?'':t.parallel37?'<p>Er lopen al twee projecten.</p>':'<h3>'+(owner?'Investeren':'Bestuur verzoeken')+'</h3>'+
-    ((k==='stand'||k==='commerce'&&n<10)?'<small>'+(t.site37.markets?.some(r=>r[0]>=w.year-2)?'Raming na opening bij gelijke prijzen.':'Eerste raming, nog geen thuisduels gemeten.')+'</small>':'')+
-    show('upgrade')+(k==='stand'?show('section')+show('tier'):'')+
+   (w.finished?'':t.parallel37?'<p>Er lopen al twee projecten.</p>':(invest?'<h3>'+(owner?'Investeren':'Bestuur verzoeken')+'</h3>':'')+
+    (invest&&(k==='stand'||k==='commerce')?'<small>'+(t.site37.markets?.some(r=>r[0]>=w.year-2)?'Raming na opening bij gelijke prijzen.':'Eerste raming, nog geen thuisduels gemeten.')+'</small>':'')+
+    show('upgrade')+extensions.map(show).join('')+
     (n&&a.state<=99?fold('Herstellen en renoveren',(a.state>=82?'<p>Alles werkt goed. Herstel kan wachten.</p>':'')+['repair','part','renew'].map(show).join('')):''))+
     (owner&&price?action('sale:'+k,'Noodverkoop bekijken','danger'):'')+
     (owner&&k==='stand'&&!price&&s?.year===w.year&&!s.closed&&s.remaining&&s.members>3000?
@@ -186,7 +190,8 @@ function proposal(w,t,p){
  const suffix=k+':'+p.type;
  const motives=b.net!=null?['return',p.add?'Geef meer supporters een plek':'Kijk naar de opbrengst op termijn']:k==='academy'?['youth','Meer spelers uit eigen jeugd']:['squad','Dit helpt de selectie'];
  const argument=concern?['fans','Luister naar de klachten over comfort']:G.state(t,k)<82&&!p.add?['state','Pak het achterstallige onderhoud aan']:motives[0]==='squad'?['youth','Geef jonge spelers betere begeleiding']:['squad','Dit past bij onze sportieve ambities'];
- const title=comfort?'Stadioncomfort verbeteren':G.works[p.type];
+ const last=p.add&&G.seats(t)+p.add===G.maxSeats;
+ const title=last?'Laatste uitbreiding':comfort?'Stadioncomfort verbeteren':G.works[p.type];
  return '<div class="price37"><strong>'+title+'</strong><b>'+cash(p.cost)+'</b></div>'+difference+
   line('Staat bij oplevering',(p.level?Math.round(G.state(t,k))+'% → ':'')+(p.type==='renew'||!p.level?'':'ca. ')+Math.round(p.goal)+'%')+
   line('Bouwtijd',p.days+' dagen · '+date(G.stamp(w)+p.days))+line('Verandering jaarlast',signed(b.annual))+

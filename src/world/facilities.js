@@ -121,6 +121,7 @@ const state=(t,k)=>t?.site37?.[k]?.state??94;
 const penalty=n=>Math.min(1,Math.max(0,(82-n)/75)**1.55);
 const effective=(t,k)=>!t?0:Math.max(0,level(t,k)-Math.min(2.4,level(t,k)*.45)*penalty(state(t,k)));
 const edge=(t,k)=>Math.max(0,effective(t,k)-1);
+const maxSeats=150000;
 const seats=t=>t.site37?.seats??capacity[upgrades(t,'stand')];
 const jobs=t=>t.construction?(t.parallel37?[t.construction,t.parallel37]:[t.construction]):[];
 const job=(t,k)=>t.construction?.kind===k?t.construction:t.parallel37?.kind===k?t.parallel37:null;
@@ -244,20 +245,36 @@ function deliveryState(t,k,type,add){
  if(type==='repair')return round(health+patch(t.site37?.[k]||{age:0},damage));
  return type==='part'?round(health+damage*.56):100;
 }
+// The last section can be smaller than usual. Between a normal section and
+// a full tier, only the part above section size needs the heavier works.
+function expansions(t){
+ const count=seats(t),room=maxSeats-count;
+ if(room<=0)return {};
+ const size=rate=>Math.max(500,Math.round(count*rate/500)*500);
+ const small=size(.105),large=size(.34);
+ const add=Math.min(room,small);
+ const section={add,scale:0,closure:.05*(add/small)};
+ if(room<=small||large===small)return {section};
+ const scale=(Math.min(room,large)-small)/(large-small);
+ return {section,tier:{add:Math.min(room,large),scale,closure:.05+.09*scale}};
+}
 function buildingProposal(w,t,k,type='upgrade'){
  if(!Object.hasOwn(buildings,k)||!Object.hasOwn(works,type)||!t)return null;
  const n=level(t,k),a=t.site37?.[k],health=state(t,k),damage=100-health;
- const upgrade=type==='upgrade',large=type==='tier',expand=large||type==='section';
+ const upgrade=type==='upgrade',expand=type==='tier'||type==='section';
  if((expand&&k!=='stand')||(!n&&!upgrade))return null;
  const count=seats(t),specs=spec[k],book=a?.book??legacy(k,Math.max(0,n-1));
- const add=expand?Math.max(500,Math.round(count*(large?.34:.105)/500)*500):0;
+ const options=expand?expansions(t):null;
+ if(expand&&!options.section)return null;
+ if(expand&&!options.tier)type='section';
+ const extension=options?.[type],add=extension?.add||0;
  const target=upgrade?n+1:n;
  const scale=k==='stand'?(.84+count/100000):1;
  const fraction=type==='repair'?.17:type==='part'?.49:1;
- const cost=expand?Math.round(add*(.235+count/700000+(large?.047:0))*(1+penalty(health)*.38)+65+fitOut(n-1,add)):
+ const cost=expand?Math.round(add*(.235+count/700000+.047*extension.scale)*(1+penalty(health)*.38)+65+fitOut(n-1,add)):
   upgrade?n===10?0:n===0?baseValue(k):price(k,n-1,count):
   Math.max(1,Math.round((book+baseValue(k))*specs[3]*fraction*(.23+damage*.013)));
- const days=expand?Math.round((large?308:90)+add*.021+damage*.7):
+ const days=expand?Math.round(90+218*extension.scale+add*.021+damage*.7):
   upgrade?Math.round((specs[5]+Math.max(0,n-1)*specs[6])*Math.sqrt(scale)*(n?1:1.55)):
   Math.max(6,Math.round((specs[5]+n*specs[6])*(.28+damage*.006)*fraction*Math.sqrt(scale)));
  const goal=deliveryState(t,k,type,add);
@@ -267,17 +284,19 @@ function buildingProposal(w,t,k,type='upgrade'){
  const annualChange=round(maintenance+staff29+Math.round(.0007*(count+add))-Math.round(.0007*count));
  const reason=w.custom||w.finished||w.day>=end16(w)?'Seizoen afgesloten':t.insolvent22?'Club niet actief':
   job(t,k)?'Hier wordt al gewerkt':t.parallel37?'Beide bouwploegen zijn bezet':
-  upgrade&&n>=10?'Volledig uitgebouwd':expand&&count+add>150000?'Meer ruimte dan het terrein biedt':
+  upgrade&&n>=10?'Volledig uitgebouwd':
   !expand&&!upgrade&&damage<1?'Geen herstel nodig':t.cash<cost?'Onvoldoende kasgeld':
   t.cash-cost<(t.commerce9?.deferred||0)+payables11(t)+modWorldDeals.due20(w,t)?'Kas gereserveerd voor kaarten, lonen en termijnen':
   modWorldLicence.permit11(w,t,'project',cost,annualChange).reason||'';
- const blocked=k==='stand'?Math.round(count*(large?.14:type==='renew'?.1:type==='section'?.05:type==='repair'?0:.04)/100)*100:0;
+ const closure=expand?extension.closure:type==='renew'?.1:type==='repair'?0:.04;
+ const blocked=k==='stand'?Math.round(count*closure/100)*100:0;
  return {kind:k,type,level:n,target,cost,days,add,service,blocked,goal,maintenance,staff29,annual,annualChange,reason,sale:saleValue(w,t,k)};
 }
 const payables11=t=>round((t.playerDue11||0)+(t.salaryDue22||0));
 function buildFacility(w,t,k,type='upgrade'){
  const p=buildingProposal(w,t,k,type);
  if(!p||p.reason)return false;
+ type=p.type;
  openSite(t);
  // The entire contract is ring-fenced in a construction deposit. Neither
  // transfers nor salary negotiations may spend this cash a second time.
@@ -538,7 +557,7 @@ function considerBuilding(w,t,tables=new Map()){
   const options=[];
   if(quality<10)options.push('upgrade');
   if(quality&&health<68+10*b.patience+4*b.investment)options.push('repair','part','renew');
-  if(k==='stand'&&(g.markets?.length||t.commerce9?.members>=seats(t)))options.push('section','tier');
+  if(k==='stand'&&(g.markets?.length||t.commerce9?.members>=seats(t)))options.push(...Object.keys(expansions(t)));
   for(const type of options){
    const p=buildingProposal(w,t,k,type);
    if(p.reason||p.cost>capitalRoom)continue;
@@ -574,5 +593,5 @@ function considerBuilding(w,t,tables=new Map()){
   modWorldMarket.note(w,t.name+' · bestuur kiest voor '+works[best.type].toLowerCase()+' bij '+buildings[best.kind]+' · '+modWorldMarket.cash(best.cost));
 }
 return {weighted,support,departmentCost,supportOffer,setSupport,reviewSupport,saleTerms11,capital,buildFacility,buildingProposal,buildings,capacity,completeBuildings,considerBuilding,emergencySale,initialiseGround,matchdayIncome,restructure,upgrades,
- works,policies,openSite,migrate,stamp,seats,available,level,state,effective,edge,jobs,job,committed,progress,cancel,closeProjects,ageSites,expense,policyCost,setPolicy,estimate,horizon37,attendance,comfortReview,saleValue,baseValue};
+ works,policies,openSite,migrate,stamp,seats,maxSeats,expansions,available,level,state,effective,edge,jobs,job,committed,progress,cancel,closeProjects,ageSites,expense,policyCost,setPolicy,estimate,horizon37,attendance,comfortReview,saleValue,baseValue};
 })();

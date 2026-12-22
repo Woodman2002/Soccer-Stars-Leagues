@@ -95,3 +95,32 @@ test('uitstel is geen automatische goedkeuring en de voorzitter gebruikt clubgeg
  for(const p of youth.teams.c0.roster)p.age=25;
  assert.match(ask(youth,'academy','upgrade','youth').text,/ouder dan 22/);
 });
+
+test('besturen kunnen de laatste plaatsen bouwen en mogen bij weinig vraag wachten',()=>{
+ for(const busy of [true,false]){
+  const w=structuredClone(sample),t=w.teams.c0;
+  t.fans9=busy?330000:12000;t.cash=120000;t.site37.seats=136000;
+  w.day=18;F.saleDay9(w);
+  for(const f of w.fixtures.filter(f=>f.type==='league'&&f.h===t.id).slice(0,5))F.gameSales9(w,f,t,w.teams[f.a]);
+  w.day=91;
+  const p=G.buildingProposal(w,t,'stand','section'),cash=t.cash;
+  assert.equal(p.add,14000);
+  const ai=structuredClone(w),club=ai.teams.c0;
+  G.considerBuilding(ai,club);
+  const result=ask(w,'stand','section','return');
+  if(busy){
+   assert.equal(result.answer,'Akkoord');
+   assert.match(result.text,/14\.000 extra plaatsen/);
+   for(const c of [t,club]){
+    assert.equal(c.construction.kind,'stand');
+    assert.equal(c.construction.add,p.add);
+    assert.equal(c.construction.cost,p.cost);
+    assert.equal(c.cash,F.round9(cash-p.cost));
+   }
+  }else{
+   assert.equal(result.answer,'Afgewezen');
+   assert.equal(t.cash,cash);
+   assert.ok(!G.jobs(club).some(j=>j.add));
+  }
+ }
+});

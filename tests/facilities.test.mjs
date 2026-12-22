@@ -299,3 +299,120 @@ test('een dure winkel heeft publiek nodig en een hogere prijs kan de verkoop sch
  assert.ok(expensive.hospitality===0&&expensive.net<store.net);
  assert.ok(G.expense(t,'commerce')>expensive.hospitality);
 });
+test('laatste stadionplaatsen kosten en duren alleen wat er daadwerkelijk bij komt',()=>{
+ const w=world(),t=w.teams.c0;
+ t.cash=100000;
+ const quote=type=>G.buildingProposal(w,t,'stand',type);
+ const size=p=>[p.add,p.cost,p.days,p.blocked];
+ assert.deepEqual(size(quote('section')),[3500,1293,165,1800]);
+ assert.deepEqual(size(quote('tier')),[12000,4838,561,4900]);
+ t.site37.seats=120000;
+ assert.equal(quote('section').add,12500);
+ const tier=quote('tier');
+ assert.equal(tier.add,30000);
+ assert.equal(tier.reason,'');
+ for(const k of ['days','cost','blocked','service','annualChange']){
+  assert.ok(tier[k]>quote('section')[k],k);
+ }
+ assert.ok(tier.days<1170&&tier.cost<21352&&tier.blocked<16800);
+ t.site37.seats=140000;
+ const last=quote('section');
+ assert.equal(last.add,10000);
+ assert.equal(last.reason,'');
+ assert.deepEqual(quote('tier'),last);
+ assert.ok(last.days<396&&last.cost<7326&&last.blocked<7000);
+ t.site37.seats=149500;
+ const final=quote('section');
+ assert.equal(final.add,500);
+ assert.ok(final.blocked>0&&final.blocked<500);
+ for(const k of ['days','cost','blocked','service','annualChange'])assert.ok(final[k]>0&&final[k]<last[k],k);
+ t.cash=final.cost-1;
+ assert.equal(G.buildFacility(w,t,'stand','section'),false);
+ assert.equal(G.jobs(t).length,0);
+});
+test('de laatste 500 plaatsen blijven correct geboekt bij hervatten, annuleren en oplevering',()=>{
+ const w=world(),t=w.teams.c0;
+ t.site37.seats=149500;t.facilities.stand=9;
+ const cash=t.cash,base=t.site37.stand.base,book=t.site37.stand.book;
+ const p=G.buildingProposal(w,t,'stand','section');
+ assert.ok(G.buildFacility(w,t,'stand','tier'));
+ assert.equal(t.construction.type,'section');
+ assert.equal(t.cash,sum(cash-p.cost));
+ assert.equal(G.seats(t),149500);
+ assert.equal(G.available(t),149500-p.blocked);
+ assert.ok(!G.buildFacility(w,t,'stand','section'));
+ const copy=JSON.parse(JSON.stringify(w)),u=copy.teams.c0;
+ assert.ok(S.validWorld(copy));
+ u.construction.add++;
+ assert.equal(S.validWorld(copy),false);
+ u.construction.add--;
+ assert.ok(G.cancel(w,t,'stand'));
+ assert.ok(t.cash<cash);
+ assert.equal(G.seats(t),149500);
+ assert.equal(G.cancel(w,t,'stand'),false);
+ copy.day=u.construction.due-1;
+ G.completeBuildings(copy);
+ assert.equal(G.seats(u),149500);
+ copy.day++;G.completeBuildings(copy);G.completeBuildings(copy);
+ assert.equal(G.available(u),150000);
+ assert.equal(G.level(u,'stand'),10);
+ assert.equal(u.cash,sum(cash-p.cost));
+ assert.equal(u.site37.stand.book,book+p.cost);
+ assert.equal(u.site37.stand.base,sum(base+p.service));
+ assert.equal(u.site37.history.length,1);
+ assert.deepEqual(u.site37.history[0].slice(4),[p.cost,150000,149500]);
+ assert.ok(S.validWorld(copy));
+ for(const type of ['tier','section'])assert.equal(G.buildFacility(copy,u,'stand',type),false);
+ assert.equal(u.cash,sum(cash-p.cost));
+ assert.equal(G.jobs(u).length,0);
+});
+test('alle startclubs bereiken exact de grens via kleine, grote en gemengde uitbreidingen',()=>{
+ const w=world();
+ assert.equal(G.maxSeats,150000);
+ for(const t of Object.values(w.teams)){
+  const start=G.seats(t);
+  for(const path of ['small','large','mixed']){
+   t.site37.seats=start;
+   let steps=0;
+   while(G.seats(t)<150000){
+    const choices=Object.values(G.expansions(t));
+    assert.ok(choices.length===1||choices.length===2&&choices[0].add<choices[1].add);
+    const p=path==='small'||path==='mixed'&&steps%2?choices[0]:choices.at(-1);
+    assert.ok(++steps<=60&&p.add>0&&p.add%500===0);
+    t.site37.seats+=p.add;
+   }
+   assert.equal(G.seats(t),150000);
+   assert.deepEqual(G.expansions(t),{});
+  }
+ }
+});
+test('de laatste stap wordt kleiner, goedkoper en korter naarmate het stadion voller is uitgebouwd',()=>{
+ const w=world(),t=w.teams.c0;
+ t.cash=100000;
+ let previous;
+ for(let count=500;count<150000;count+=500){
+  t.site37.seats=count;
+  const choices=Object.keys(G.expansions(t)).map(type=>G.buildingProposal(w,t,'stand',type));
+  assert.ok(choices.length);
+  for(const p of choices){
+   assert.equal(p.reason,'');
+   assert.ok(p.days>0&&p.cost>0&&p.blocked<count&&p.add>0&&p.add<=150000-count);
+   assert.equal(p.target,8);
+  }
+  if(choices.length===2){
+   const [a,b]=choices;
+   assert.ok(a.add<b.add&&a.cost<b.cost&&a.days<b.days);
+  }
+  if(count>=112000){
+   const last=choices.at(-1);
+   assert.equal(count+last.add,150000);
+   if(previous)assert.ok(last.cost<previous.cost&&last.days<previous.days&&last.blocked<=previous.blocked);
+   previous=last;
+  }
+ }
+ t.site37.seats=149863;
+ assert.equal(G.buildingProposal(w,t,'stand','section').add,137);
+ t.site37.seats=150000;
+ assert.equal(G.buildingProposal(w,t,'stand','upgrade').reason,'');
+ assert.equal(G.buildingProposal(w,t,'stand','renew').reason,'');
+});
