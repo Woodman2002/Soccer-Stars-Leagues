@@ -177,12 +177,12 @@ function editor22(w,t,{pool,onApply,onBack,fixture=null,mount=null}){
  const startName=Object.hasOwn(known(),active)&&same(known()[active],points)?active:'';
  choice=startName;
  const device=Object.fromEntries(Object.entries(modUiSubstitutions.library21()).filter(([k])=>modWorldLineups.goodName(k)));
- const imports=Object.keys(device).length?'<details id="device22"><summary>Variant uit een los duel gebruiken</summary>'+options21(device,'')+'</details>':'';
+ const imports='<details id="device22"><summary>Opstellingen op dit toestel</summary><p>Deel de vijf plekken met losse duels. Je spelers blijven in de carrière.</p><button id="copy33">Kopie op toestel bewaren</button><small id="deviceNote33" role="status"></small><div id="imports33"></div></details>';
  const contents='<div id="coach22">'+
  '<details class="layouts31"><summary>Opstellingen <span id="current31"></span></summary><div class="summary22"><span>Standaard · <b>'+esc(defaultName)+'</b></span><button type="button" class="tiny" id="revert22">Standaard laden</button></div>'+
  '<div id="choices22"></div><div class="about17" id="about17"></div></details>'+
  '<div class="pitch-dir"><span>Sleep een speler</span><b>Aanval →</b></div>'+
- '<div class="canvas22"><div class="formboard" id="formation" aria-label="Eigen speelhelft"></div><div class="side31"><div id="pick31"></div>'+tools17('editTools17')+'<small id="hint22" role="status"></small><div id="starter22"></div></div></div>'+
+ '<div class="canvas22"><div><div class="formboard" id="formation" aria-label="Eigen speelhelft"></div></div><div class="side31"><div id="pick31"></div>'+tools17('editTools17')+'<small id="hint22" role="status"></small><div id="starter22"></div></div></div>'+
  '<details class="profile31"><summary>Eigenschappen op deze plek</summary><div id="focus22" class="stats17"></div></details>'+
  '<details id="subs22"><summary>Kies een speler van de bank</summary><div id="reserves22"></div></details>'+
  '<div class="saveRow22"><input id="formname" aria-label="Naam voor eigen variant" maxlength="28" placeholder="Naam voor eigen variant"><button id="save22">Bewaar</button></div>'+
@@ -219,7 +219,23 @@ function editor22(w,t,{pool,onApply,onBack,fixture=null,mount=null}){
   hint.textContent=!ready?'Je kunt een vorm ontwerpen. Voor een basisploeg zijn vijf spelers nodig.':assigned?.missing?modUiShared.quantity(assigned.missing,'afwezige speler')+' vervangen. Controleer de vijf.':'Sleep een nummer of tik twee spelers aan om ze om te wisselen.';
   clean();history.clean();cards();paint();
  }
- if($('#device22'))$('#device22').onclick=e=>{
+ function showDevice(){
+  $('#imports33').innerHTML=Object.keys(device).length?'<p>Tik om een vorm over te nemen.</p>'+options21(device,''):'';
+ }
+ showDevice();
+ $('#copy33').onclick=()=>{
+  const key=title.value.trim(),msg=$('#deviceNote33');
+  if(!modWorldLineups.goodName(key)){msg.textContent='Vul bovenaan een eigen naam in voor deze vorm.';title.focus();return}
+  const known=Object.keys(modUiSubstitutions.library21()).find(k=>k.toLowerCase()===key.toLowerCase());
+  if(known&&known!==key){msg.textContent='Er bestaat al een variant met de naam '+known+'.';return}
+  const copy=structuredClone(points);
+  const write=()=>{
+   if(!modUiSubstitutions.write21(key,copy)){msg.textContent='Opslaan op dit toestel is mislukt.';return}
+   device[key]=copy;showDevice();msg.textContent='‘'+key+'’ is nu beschikbaar voor losse duels.';
+  };
+  if(known)ask('‘'+key+'’ op dit toestel vervangen?',write);else write();
+ };
+ $('#device22').onclick=e=>{
   const el=e.target.closest('[data-layout]');if(!el)return;
   const k=el.dataset.layout;
   maybe(()=>{choose('',device[k]);title.value=Object.hasOwn(ownShapes(w),k)?'':k;changed();paint();
@@ -246,6 +262,7 @@ function editor22(w,t,{pool,onApply,onBack,fixture=null,mount=null}){
   $('#current31').textContent=(choice||'Eigen vorm')+(dirty?' •':'');
   $('#pick31').innerHTML='<b>'+ (focus+1)+' · '+esc(p?.name||'Vrij')+'</b><span>'+esc(p?.profile)+' · '+Math.round(p?.fit||0)+'%</span>';
   board.innerHTML=points.map(([x,y],i)=>'<button type="button" aria-label="'+esc((i+1)+' · '+(five[i]?.name||'Vrij'))+'" class="formdot '+(i===focus?'on':'')+'" data-slot="'+i+'" style="left:'+x*200+'%;top:'+y*100+'%">'+(i+1)+'</button>').join('');
+  modUiSubstitutions.showLanes(board,points);
   const player=(p,i)=>'<button type="button" data-assignment="'+i+'" aria-pressed="'+(i===focus)+'"><b>'+(i<5?i+1:'↑')+'</b><span>'+esc(p?.name||'Vrije plek')+(p?'<small>'+esc(p.profile)+' · '+Math.round(p.fit)+'%</small></span><strong>'+overall(p)+'</strong>':'</span>')+'</button>';
   list.innerHTML=five.map(player).join('');
   const bench=pool.filter(x=>!five.includes(x));$('#subs22').hidden=!bench.length;
@@ -281,7 +298,7 @@ function editor22(w,t,{pool,onApply,onBack,fixture=null,mount=null}){
   focus=i;picked=null;
   hint.textContent=trial?'Plek '+(i+1)+' gewijzigd. Bevestig om toe te passen.':'Niet verplaatst. De schijven mogen elkaar niet raken.';paint();if(!trial&&!bad)hint.textContent='Verplaatsing afgebroken. De oude plek blijft staan.'
  }
- modUiDrag.dragLineup(board,()=>points,moved);
+ modUiDrag.dragLineup(board,()=>points,moved,trial=>modUiSubstitutions.showLanes(board,trial));
  board.onclick=e=>{
   if(e.target.dataset.slot!==undefined)return select(+e.target.dataset.slot);
   const r=board.getBoundingClientRect(),trial=structuredClone(points);

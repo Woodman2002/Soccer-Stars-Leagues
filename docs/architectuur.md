@@ -163,3 +163,19 @@ In drie werelden met diezelfde startwaarden is per wereld bij de eerste 100 comp
 Voor de vergelijking van volledige wedstrijden wisselden beide versies per paar van team met dezelfde fysica en dezelfde eerste aftrapper. In 90 paren met seeds 58462–58551 en lengtes 6, 10 en 16 won de nieuwe trainer 74 wedstrijden, speelde 33 keer gelijk en verloor 73 keer. De helft van de paren gebruikte de losse aftrap, de andere helft een vaste traineridentiteit voor beide teams. De vergelijking laat geen overtuigend verschil in speelsterkte zien. De uitkomsten zijn meetgegevens en sturen de AI niet.
 
 `tests/formations.test.mjs` en `tests/substitution.test.mjs` bewaken onder meer de openingskeuze in alle drie de bundels, de rol van de totaalscore, zichtbare en verborgen informatie, invallers met extra bereik en het verrekenen van wissels bij de hervatting. De aftrap en het offline hervatten van een landentoernooi zijn ook opgenomen in `tests/browser.py`.
+
+## Versie 2.33.2
+
+### Zelf opstellen
+
+In losse duels, Pass & play en op het oefenveld staat de editor vóór de aftrap bij de formatiekeuze. Zonder keuze blijft de clubformatie actief. Balans is het uitgangspunt voor vrij tekenen als er nog geen vorm is gekozen. De twee controllers bewaren ieder een eigen kopie voor dit duel. De naam en de coördinaten gaan mee in de wedstrijd. Alleen expliciet bewaarde vormen gaan naar de lokale bibliotheek `ssl.shapes.v1`.
+
+De carrière bewaart eigen ontwerpen en eventuele voorkeursspelers nog steeds in de carrièreback-up. In de opstellingseditor kan de gebruiker een kopie naar de lokale bibliotheek schrijven. Alleen de vijf plekken en de naam gaan mee. Latere wijzigingen in de twee bibliotheken staan los van elkaar. Kopiëren naar een bestaande naam vraagt bevestiging. De AI kent de lokale bibliotheek en de privéontwerpen van de gebruiker niet.
+
+De stippellijnen in de editors tonen de rechte route van een schijf naar een voorbeeldbal op de middenstip. `laneGap` berekent de kleinste vrije ruimte tot een andere eigen schijf tijdens de beweging tot het eerste balcontact. Als een schijf de middenstip bezet, meldt de editor dat de aftrap verschuift. De lijnen doen geen voorspelling van het echte raakpunt, het bereik van de speler of de plek van de bal na een herstart. De meting blijft tijdens een verplaatsing buiten de opgeslagen opstelling.
+
+### Trainer en varianten
+
+De trainer vergelijkt zowel de beste als de tweede vrije route, met het werkelijke bereik van de veldspelers. Hij kan zijn best passende eerdere ontwerp aanpassen aan de huidige veldbezetting. Ook ontwerpt hij aan beide kanten van het veld varianten met een vooruitgeschoven aanspeelpunt, een versprongen tweetal of een aanvallende driehoek. Dezelfde toets op vrije ruimte, dekking en geschiktheid voor de vijf spelers geldt voor al zijn voorstellen. De registratie van gebruikte opstellingen blijft bij de bestaande verwerking van resultaten. Compact, Aanvallend, Licht aanvallend en Pressie hebben meer ruimte tussen de voorste schijven gekregen. Eerder opgeslagen coördinaten blijven behouden.
+
+Bij een vergelijking met 2.33.1 zijn de eerste 100 competitieduels buiten gebruikersclub c23 voor elk van de startwaarden 123, 773 en 72593 gebruikt. Na de normale aftrapopstelling is ook een aparte spelhervatting bij 0–1 na 85% van de reguliere tijd getest. Iedere schijf van de aftrappende ploeg mikte afzonderlijk op de echte bal met volle kracht en de richtstappen van de speler. Een eerste botsing met de bal telde mee. Het gemiddelde aantal van zulke routes ging bij de eerste aftrap van 3,52 naar 3,60 en bij de ingestelde achterstand van 2,21 naar 2,49. Deze vergelijking meet aftrapmogelijkheden. Ze geeft geen uitsluitsel over winstkansen.

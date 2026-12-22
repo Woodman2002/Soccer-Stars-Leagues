@@ -220,6 +220,10 @@ def editor(page):
     page.locator('#choices22 [data-layout="Testopstelling"]').tap()
     expect(page.locator("#current31")).to_have_text("Testopstelling")
     assert read()==shape
+    page.locator("#device22 summary").tap()
+    page.locator("#copy33").tap()
+    expect(page.locator("#deviceNote33")).to_contain_text("beschikbaar")
+    page.locator("#device22 summary").tap()
     page.locator("#apply22").tap()
     expect(page.locator("#toast")).to_contain_text("Basisopstelling ingesteld")
     page.locator("header.mast [data-act=home]").tap()
@@ -230,6 +234,61 @@ def editor(page):
     expect(page.locator("#current31")).to_have_text("Testopstelling")
     assert read()==shape
     report("Editor",saved=names, restored=True, drag=True, cancel=True, undo=True, favorite=True)
+
+
+def free_editor(page, evidence):
+    # Load a career copy on both sides, then change just the home shape.
+    act(page, "setup:local")
+    home = page.locator('[data-source21="form"]')
+    away = page.locator('[data-source21="away21"]')
+    for row in [home, away]:
+        row.locator('[data-layout="Testopstelling"]').tap()
+    read = lambda: page.locator("#form").evaluate("el=>el.plan33")
+    career = read()
+    home.locator('[data-layout="Aanvallend"]').tap()
+    home.locator("summary").tap()
+    board = home.locator(".formboard")
+    board.evaluate('e=>e.scrollIntoView({block:"center"})')
+    expect(board.locator(".lanes33 path")).to_have_count(3)
+    page.screenshot(path=evidence/"eigen-opstelling.png")
+    original = read()
+    touch = Touch(page)
+    first, second = [center(board.locator(f'[data-slot="{k}"]')) for k in [0,1]]
+    touch.drag(first, second)
+    assert read()==original
+    touch.drag(first, (first[0],first[1]-25))
+    variant = read()
+    assert variant["points"] != original["points"]
+    home.locator('[data-edit17=undo]').tap()
+    assert read()==original
+    home.locator('[data-edit17=mirror]').tap()
+    flipped = read()
+    assert flipped["points"] != original["points"]
+    home.locator(".name33 input").fill("Eigen flank")
+    home.locator(".name33 button").tap()
+    expect(away.locator('[data-layout="Eigen flank"]')).to_have_count(1)
+    home.locator('[data-edit17=mirror]').tap()
+    home.locator(".name33 button").tap()
+    home.locator(".confirm33 button").first.tap()
+    assert page.evaluate("JSON.parse(localStorage['ssl.shapes.v1'])['Eigen flank']")==flipped["points"]
+    home.locator('[data-reset21]').tap()
+    assert read() is None
+    home.locator('[data-layout="Eigen flank"]').tap()
+    act(page,"newfree")
+    act(page,"pause")
+    act(page,"exitlive")
+    saved=match_record(page)
+    assert saved["active21"]==[dict(name="Eigen flank",points=flipped["points"]),career]
+    assert page.reload().from_service_worker
+    act(page,"resumefree")
+    act(page,"pause")
+    act(page,"leave16")
+    act(page,"discard16")
+    # Clear this duel's decoded audio buffers before the audio monitor is installed.
+    expect(page.locator(".landing31")).to_be_visible()
+    assert page.reload().from_service_worker
+    expect(page.locator(".landing31")).to_be_visible()
+    report("Eigen opstelling", careerCopy=True, separate=True, offline=True)
 
 
 def pitch(page):
@@ -603,6 +662,7 @@ def main():
             expect_fit(page,"Hoofdmenu offline")
             career(page,args.evidence,args.inspect)
             if not args.inspect:
+                free_editor(page,args.evidence)
                 monitor_audio(page)
                 practice(page, args.evidence)
                 live(page, args.evidence)

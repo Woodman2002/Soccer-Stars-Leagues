@@ -6,7 +6,7 @@ globalThis.window={addEventListener(){}};
 globalThis.matchMedia=()=>({matches:false,addEventListener(){}});
 globalThis.document={addEventListener(){},documentElement:{classList:{toggle(){}}}};
 globalThis.location=new URL('https://localhost/');
-const main=await engine(),round=await engine('world/game-round.js'),ui=await engine('ui/game.js','core/trial.js');
+const main=await engine(),round=await engine('world/game-round.js'),ui=await engine('ui/game.js','ui/month.js');
 const {core_formations:F,core_players:U,core_match:M,core_strategy:S,core_clock:K,world_tactics:T,data_clubs:D}=main;
 const clubs=D.clubs.filter(c=>!c.empty22);
 const fixture=(seed=123)=>M.createMatch(U.teamFrom(clubs[0],seed),U.teamFrom(clubs[1],seed+7),{seed,first:seed%2});
@@ -115,4 +115,72 @@ test('de rust registreert alleen een echte formatiewijziging, ook als spelers va
     assert.equal(m.subs[0],0);
     assert.equal(m.changes[0].free,true);
   }
+});
+
+test('vrije lijnen op de middenstip komen overeen met het eerste contact in de spelmotor',()=>{
+  const P=main.core_physics;
+  const shapes=Object.values(F.forms);
+  assert.equal(shapes.length,14);
+  for(const points of shapes){
+    assert(F.legal(points));
+    const lanes=F.centreLanes(points);
+    assert.deepEqual(round.core_formations.centreLanes(points),lanes);
+    assert.deepEqual(ui.core_formations.centreLanes(F.mirror17(points)),lanes);
+    const m=fixture();m.teams[0].formation=points;m.teams[1].formation=F.forms.Balans;
+    M.resetBoard(m);m.board[10].y=P.H/2;
+    for(const [slot,open] of lanes.entries()){
+      const board=P.cloneBoard(m.board),d=board[slot];
+      P.launch(board,{slot,angle:Math.atan2(P.H/2-d.y,P.W/2-d.x),power:1},1200);
+      let hit=null;
+      for(let j=0;j<180&&hit===null;j++)P.step(board,(kind,x,y)=>{
+        if(kind==='disc'&&hit===null)hit=board.indexOf(x===d?y:x);
+      });
+      assert.notEqual(hit,null);
+      assert.equal(hit===10,open);
+    }
+  }
+  assert.equal(F.centreLanes(F.forms.Compact).filter(Boolean).length,2);
+  assert.equal(F.centreLanes(F.forms.Aanvallend).filter(Boolean).length,3);
+  const crowd=structuredClone(F.forms.Balans);crowd[3]=[.465,.5];
+  assert(F.legal(crowd));assert.equal(F.centreLanes(crowd),null);
+  const fewer=F.centreLanes(crowd,[false,false,false,true,false]);
+  assert.equal(fewer[3],false);
+});
+
+test('spelers behouden eigen plekken wanneer een ontwerp met een invaller wordt gebruikt',()=>{
+  const L=ui.world_lineups,m=fixture(),players=m.teams[0].roster;
+  const points=structuredClone(F.forms.Compact);points[0]=[.10,.44];
+  const w={};L.saveShape(w,'Mijn vijf',points,players.slice(0,5));
+  const line=[4,3,7,0,1].map(i=>players[i]);
+  const assigned=L.positionsFor(w,'Mijn vijf',points,line);
+  assert.deepEqual(assigned,[4,3,2,0,1].map(i=>points[i]));
+  assigned[1][1]=.9;
+  assert.deepEqual(w.formationBook['Mijn vijf'],points);
+  assert.deepEqual(line,[4,3,7,0,1].map(i=>players[i]));
+});
+
+test('trainer ontwerpt eigen vormen en bewaart alleen daadwerkelijk gebruikte plannen',()=>{
+  const C=main.world_career,w=C.createWorld('c1',123,['c0','c1','c2','c3']);
+  const f=w.fixtures.find(v=>v.h!==w.club&&v.a!==w.club);
+  w.day=f.day;
+  const m=C.matchFor(w,f);
+  const before=structuredClone(m.open18);
+  for(const [s,t] of m.teams.entries()){
+    assert.equal(w.teams[t.id].customBook18,undefined);
+    assert(F.legal(before[s].points));
+    assert.deepEqual(F.adapt21(m,s,true),round.core_formations.adapt21(m,s,true));
+  }
+  assert(before.some(v=>!Object.values(F.forms).some(p=>F.same18(p,v.points))));
+  main.core_ai.simulate(m);
+  assert(C.commitMatch(w,f,m.score,m.winner,m));
+  for(const [s,t] of m.teams.entries()){
+    const b=w.teams[t.id],coach={id:String(b.formSeed),book18:b.customBook18};
+    assert(F.validBook18(coach));
+    assert(F.layouts18(coach).some(v=>F.same18(v.points,before[s].points)&&v.turns>0));
+    const learned=structuredClone(coach);
+    m.teams[s].boss20=coach;
+    F.adapt21(m,s,true);
+    assert.deepEqual(coach,learned);
+  }
+  assert.deepEqual(m.open18,before);
 });

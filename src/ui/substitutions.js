@@ -83,6 +83,7 @@ function rosterPanel(state,side,save){
    const about=$('[data-source21="halfForm"] .about17');if(about)about.innerHTML=describe17(form,selected);
    $('#halfStats17').innerHTML=player17(team.roster[ids[focus]],focus);
    pitch.innerHTML=form.map(([x,y],k)=>team.roster[ids[k]].out21?'':'<button aria-label="Positie '+(k+1)+'" data-pos="'+k+'" style="left:'+x*200+'%;top:'+y*100+'%" class="'+(k===focus?'chosen':'')+'">'+(k+1)+'</button>').join('');
+   showLanes(pitch,form,ids.map(id=>team.roster[id].out21));
    const first=m.breakDraft?.[side]?.on||active,remaining=left-ids.filter(i=>!first.includes(i)).length;
    $('[data-left23="'+side+'"]').textContent=remaining+(remaining===1?' wissel':' wissels')+' over';
    const captain=captain14(team,ids);
@@ -125,7 +126,7 @@ function rosterPanel(state,side,save){
   dragLineup(pitch,()=>form,(i,trial,bad)=>{
    if(trial){history.remember();form=trial;edited()}focus=i;picked=null;paint();
    $('#halfHint').textContent=bad?'Te dicht bij een andere speler.':'Plek '+(i+1)+' · '+team.roster[ids[i]].name;
-  });
+  },trial=>showLanes(pitch,trial,ids.map(id=>team.roster[id].out21)));
   pitch.onclick=e=>{
    if(e.target.dataset.pos!=null){
     const target=+e.target.dataset.pos;
@@ -203,14 +204,14 @@ const types17={
  'Licht verdedigend':['Licht verdedigend','Twee schijven geven rugdekking. Aan de buitenkant blijft ruimte voor een kaats.'],
  'Balans':['Gebalanceerd','Twee aanspeelpunten met dekking erachter. Een brede tegenstander kan langs de flanken uitwijken.'],
  'Licht aanvallend':['Licht aanvallend','Twee spelers starten hoog. Bij balverlies ligt de ruimte vooral achter de buitenste schijf.'],
- 'Aanvallend':['Aanvallend','Drie spelers dicht bij de middenlijn bieden veel schiethoeken. Eén speler bewaakt het doel.'],
+ 'Aanvallend':['Aanvallend','Twee hoge vleugels en een teruggetrokken spits geven drie schiethoeken. Eén speler bewaakt het doel.'],
  'Alles vooruit':['Extreem aanvallend','Vier spelers op de voorste lijn kunnen snel bij de bal. Achter de laatste schijf ligt veel ruimte.'],
  'Counter':['Counter','Drie spelers dekken het eigen doel, twee staan klaar om uit te breken. De afstand tussen de linies is groot.'],
- 'Compact':['Compact','Korte afstanden in het centrum maken combinaties mogelijk. Beide flanken liggen open.'],
+ 'Compact':['Compact','Twee aanspeelpunten dicht bij elkaar. De flanken blijven open.'],
  'Breed':['Breed','Spelers langs beide kanten bieden opties via de boarding. In het midden is minder dekking.'],
  'Ruit':['Ruit','Schuine lijnen verbinden de flanken met het midden. De achterste schijf moet beide kanten bewaken.'],
  'Dubbel anker':['Dubbel anker','Twee spelers dekken achterin de zijkanten. Tussen beide ligt een vrije lijn.'],
- 'Pressie':['Pressie','De voorste drie schijven bereiken de middenlijn snel. Een kaats achter die lijn kan gevaarlijk zijn.'],
+ 'Pressie':['Pressie','Drie spelers zetten over de volle breedte druk. Achter de buitenste twee ligt ruimte voor een kaats.'],
  'Schuine as':['Schuine as','Een diagonale verdeling biedt schuine schoten. De andere zijde krijgt minder rugdekking.']
 };
 function describe17(points,name){
@@ -272,7 +273,7 @@ function picker21(input,layouts,onPick,stars=[]){
   const list=row.querySelector('.presets21');
   if(list&&!stars.length&&!Object.keys(layouts).some(k=>!Object.hasOwn(forms,k)))list.scrollLeft=list.querySelector('[aria-pressed=true]')?.offsetLeft||0;
   row.onclick=e=>{
-   if(e.target.closest('[data-reset21]')){input.value='club';update();return}
+   if(e.target.closest('[data-reset21]')){input.value='club';onPick('club',null);return}
    const tile=e.target.closest('[data-layout]');if(!tile)return;
    const reset=row.querySelector('[data-reset21]');if(reset)reset.hidden=false;
    const k=tile.dataset.layout;input.value=k;onPick(k,structuredClone(layouts[k]));
@@ -281,7 +282,102 @@ function picker21(input,layouts,onPick,stars=[]){
    row.querySelector('.about17').innerHTML=describe17(layouts[k],k);
   };
  };
- input.hidden=true;input.style.display='none';if(label){label.hidden=true;label.style.display='none'}(label||input).insertAdjacentElement('afterend',row);update();
+ input.hidden=true;input.style.display='none';if(label){label.hidden=true;label.style.display='none'}(label||input).insertAdjacentElement('afterend',row);update();return row;
+}
+// Preview only the lanes through the user's own discs. No opponent or
+// restart seed is needed and the same overlay works in all four editors.
+function showLanes(board,points,absent=[]){
+ const lanes=modCoreFormations.centreLanes(points,absent);
+ const lines=lanes?points.map(([x,y],i)=>lanes[i]?'<path d="M'+840*x+' '+480*y+' L420 240"/>':'').join(''):'';
+ board.querySelector('.lanes33')?.remove();
+ board.insertAdjacentHTML('afterbegin','<svg class="lanes33" viewBox="0 0 420 480" aria-hidden="true">'+lines+
+  '<circle cx="420" cy="240" r="10" fill="'+(lanes?'white':'#ffc969')+'"/></svg>');
+ let label=board.nextElementSibling;
+ if(!label?.classList.contains('laneInfo33')){
+  label=document.createElement('small');label.className='laneInfo33';board.after(label);
+ }
+ label.textContent=lanes?'Vrij naar de middenstip · '+lanes.filter(Boolean).length+' van '+points.filter((_,k)=>!absent[k]).length:'Middenstip bezet · bal start ernaast';
+}
+// Named designs live on the device. Each controller also keeps a private
+// snapshot for this match, so editing the other side cannot move its discs.
+function setupEditor(input,menus){
+ const row=picker21(input,menus,load);
+ const box=document.createElement('details');
+ box.className='drawing33';
+ box.innerHTML='<summary>Eigen opstelling maken</summary>'+
+  '<p>Sleep een schijf of tik op een nummer en daarna op een vrije plek. Je aanpassingen gelden meteen voor dit duel.</p>'+
+  '<div class="formboard" aria-label="Eigen helft, aanval naar rechts"></div>'+
+  tools17('tools-'+input.id)+'<div class="name33"><input maxlength="28" aria-label="Naam voor eigen opstelling" placeholder="Naam voor eigen opstelling"><button type="button">Bewaar</button></div>'+
+  '<small role="status"></small><div class="confirm33" hidden><button type="button">Annuleer</button><button type="button">Vervang</button></div>';
+ row.append(box);
+ const board=box.querySelector('.formboard'),title=box.querySelector('input'),note=box.querySelector('small');
+ const save=box.querySelector('.name33 button'),confirm=box.querySelector('.confirm33');
+ let points=structuredClone(forms.Balans),focus=0,picked=null,name='club';
+ const snapshot=()=>({points:structuredClone(points),focus,name});
+ const history=history17(box.querySelector('.tools17'),snapshot,(old,key)=>{
+  points=old.points;focus=old.focus;name=key==='mirror'?'':old.name;picked=null;
+  paint();
+ });
+ function paint(){
+  confirm.hidden=true;
+  const club=name==='club';
+  input.value=name;
+  input.plan33=club?null:{name:name||'Eigen vorm',points:structuredClone(points)};
+  row.querySelector('.pickTitle21 b').textContent=club?'Clubformatie':input.plan33.name;
+  row.querySelector('[data-reset21]').hidden=club;
+  row.querySelectorAll('[data-layout]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.layout===name)));
+  row.querySelector('.about17').innerHTML=club?'':describe17(points,name);
+  board.innerHTML=points.map(([x,y],i)=>'<button type="button" class="formdot '+(i===focus?'on':'')+'" data-slot="'+i+'" style="left:'+200*x+'%;top:'+100*y+'%">'+(i+1)+'</button>').join('');
+  showLanes(board,points);
+  note.textContent=club?'Begin met Balans of kies bovenaan een opstelling.':name?'Gekozen voor dit duel.':'Alleen dit duel. Geef een naam om de vorm te bewaren.';
+ }
+ function load(key,layout){
+  name=key;points=layout||structuredClone(forms.Balans);focus=0;picked=null;
+  title.value=Object.hasOwn(forms,key)||key==='club'?'':key;
+  history.clean();paint();
+ }
+ function move(i,trial,bad){
+  if(trial){history.remember();points=trial;name=''}
+  focus=i;picked=null;paint();
+  if(bad)note.textContent='Te dicht bij een andere schijf.';
+ }
+ dragLineup(board,()=>points,move,trial=>showLanes(board,trial));
+ board.onclick=e=>{
+  const trial=structuredClone(points);
+  if(e.target.dataset.slot!=null){
+   const i=+e.target.dataset.slot;
+   if(picked===null||picked===i){picked=picked===i?null:i;focus=i;paint();return}
+   [trial[i],trial[picked]]=[trial[picked],trial[i]];move(i,trial);return;
+  }
+  const r=board.getBoundingClientRect();
+  trial[focus]=modCoreFormations.clampPoint((e.clientX-r.left)/r.width/2,(e.clientY-r.top)/r.height);
+  const valid=legal(trial);move(focus,valid?trial:null,!valid);
+ };
+ function store(replace){
+  const key=title.value.trim();
+  if(!modWorldLineups.goodName(key)){note.textContent='Kies een eigen naam van maximaal 28 tekens.';title.focus();return}
+  const known=Object.keys(library21()).find(k=>k.toLowerCase()===key.toLowerCase());
+  if(known&&known!==key){note.textContent='Er bestaat al een variant met de naam '+known+'.';return}
+  if(known&&!replace){note.textContent='Bewaarde opstelling ‘'+key+'’ vervangen op dit toestel?';confirm.hidden=false;return}
+  if(!write21(key,points)){note.textContent='Opslaan mislukt. Controleer de vrije ruimte op dit toestel.';return}
+  menus[key]=structuredClone(points);
+  for(const other of document.querySelectorAll('#sheet .formSel21')){
+   const select=document.getElementById(other.dataset.source21);
+   if(!Array.from(select.options).some(o=>o.value===key))select.add(new Option(key,key));
+   if(other!==row&&select.plan33?.name===key){
+    // Retain the other side's chosen spots when a shared name is replaced.
+    other.dispatchEvent(new Event('detach33'));
+   }
+   other.querySelector('.presets21').outerHTML=options21(menus,select.value);
+  }
+  load(key,structuredClone(points));note.textContent='Bewaard op dit toestel en gekozen voor dit duel.';
+ }
+ row.addEventListener('detach33',()=>{name='';history.clean();paint()});
+ title.oninput=()=>{confirm.hidden=true};
+ save.onclick=()=>store(false);
+ confirm.firstElementChild.onclick=()=>{confirm.hidden=true;note.textContent='Bewaren geannuleerd.'};
+ confirm.lastElementChild.onclick=()=>store(true);
+ paint();
 }
 function shapePanel21(state,s,save,goal=false){
  const m=state.m,team=m.teams[s],plan=m.pending21?.[s],active=m.active21?.[s]||{points:teamForm(team),name:'Start'};
@@ -297,7 +393,7 @@ function shapePanel21(state,s,save,goal=false){
  '<div class="current21"><span>Actief<strong>'+esc(active.name)+'</strong></span><span>'+(goal?'Keuze':'Klaargezet')+'<strong id="next17"></strong></span></div>'+
  '<p class="hint21">'+(goal?'Kies de opstelling voor deze aftrap.':m.phase==='break'?'Kies een formatie voor de nieuwe helft.':'Een preset staat direct klaar voor na een goal of bij rust. Bevestig eigen wijzigingen. De klok loopt door.')+'</p>'+
  '<div id="options21"></div><details class="liveNote31"><summary>Toelichting op de opstelling</summary><div class="about17" id="liveAbout17"></div></details>'+
- '<div class="design21"><div class="formboard" id="edit21" aria-label="Eigen helft, aanval naar rechts"></div><div id="line21"></div></div>'+
+ '<div class="design21"><div><div class="formboard" id="edit21" aria-label="Eigen helft, aanval naar rechts"></div></div><div id="line21"></div></div>'+
  tools17('liveEdit17')+'<div id="liveStats17" class="stats17"></div>'+
  '<small id="status21" role="status">Sleep een nummer of tik twee spelers aan om ze om te wisselen.</small>'+
  '<div class="custom21"><input id="title21" aria-label="Naam voor eigen formatie" placeholder="Eigen variant" maxlength="28"><button id="store21">Bewaar</button></div>'+
@@ -334,6 +430,7 @@ function shapePanel21(state,s,save,goal=false){
   $('#liveStats17').innerHTML=player17(team.roster[m.on[s][focus]],focus);
   pane.querySelectorAll('[data-layout]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.layout===name)));
   edit.innerHTML=points.map(([x,y],i)=>absent[i]?'':'<button type="button" class="formdot '+(i===focus?'on':'')+'" data-slot="'+i+'" style="left:'+200*x+'%;top:'+100*y+'%">'+(i+1)+'</button>').join('');
+  showLanes(edit,points,absent);
   $('#line21').innerHTML=m.on[s].map((id,i)=>'<button data-id21="'+i+'" '+(absent[i]?'disabled':'')+' aria-pressed="'+(focus===i)+'"><b>'+(i+1)+'</b>'+esc(team.roster[id].name)+(absent[i]?' · uit':'')+'</button>').join('');
  }
  function choose(i){
@@ -358,7 +455,7 @@ function shapePanel21(state,s,save,goal=false){
   if(trial){history.remember();points=trial;name='Eigen vorm'}
   focus=i;from=null;message.textContent=trial?'Positie aangepast. Bevestig je wijziging.':'Kies een vrije positie.';paint()
  }
- dragLineup(edit,()=>points,move);
+ dragLineup(edit,()=>points,move,trial=>showLanes(edit,trial,absent));
  edit.onclick=e=>{
   if(e.target.dataset.slot!=null)return choose(+e.target.dataset.slot);
   const r=edit.getBoundingClientRect(),trial=structuredClone(points);
@@ -396,5 +493,5 @@ function shapePanel21(state,s,save,goal=false){
  cards();paint();
 }
 
-return {describe17,tools17,history17,player17,attach22,miniature21,rosterPanel,shapePanel21,options21,picker21,library21,write21};
+return {setupEditor,showLanes,describe17,tools17,history17,player17,attach22,miniature21,rosterPanel,shapePanel21,options21,picker21,library21,write21};
 })();

@@ -5,7 +5,7 @@ const forms={
  'Ruit':[[.12,.5],[.29,.21],[.29,.79],[.36,.5],[.465,.40]],
  'Breed':[[.14,.47],[.27,.14],[.25,.84],[.45,.29],[.43,.68]],
  'Dubbel anker':[[.12,.32],[.12,.68],[.31,.45],[.42,.19],[.465,.72]],
- 'Pressie':[[.18,.52],[.32,.32],[.42,.14],[.46,.52],[.42,.84]],
+ 'Pressie':[[.18,.52],[.32,.32],[.42,.14],[.410,.52],[.42,.84]],
  'Schuine as':[[.12,.49],[.23,.72],[.34,.40],[.43,.20],[.46,.63]]
 };
 // Formation coordinates describe the physical 420 × 480 half-pitch. Leave
@@ -38,10 +38,10 @@ Object.assign(forms,{
  'Verdedigend':[[.09,.49],[.18,.25],[.18,.74],[.26,.50],[.41,.57]],
  'Licht verdedigend':[[.105,.48],[.205,.32],[.225,.70],[.34,.40],[.43,.68]],
  'Balans':[[.12,.5],[.245,.24],[.245,.76],[.41,.38],[.41,.62]],
- 'Licht aanvallend':[[.14,.47],[.27,.68],[.34,.29],[.455,.46],[.43,.78]],
- 'Aanvallend':[[.15,.45],[.33,.58],[.45,.19],[.45,.48],[.45,.8]],
+ 'Licht aanvallend':[[.14,.47],[.27,.68],[.34,.29],[.409,.46],[.43,.78]],
+ 'Aanvallend':[[.15,.45],[.33,.58],[.45,.19],[.408,.48],[.45,.8]],
  'Alles vooruit':[[.22,.54],[.43,.19],[.46,.40],[.46,.61],[.43,.82]],
- 'Compact':[[.14,.5],[.245,.37],[.245,.63],[.34,.5],[.436,.47]],
+ 'Compact':[[.14,.5],[.245,.37],[.245,.63],[.375,.60],[.401,.40]],
  'Counter':[[.095,.56],[.18,.32],[.20,.69],[.41,.17],[.46,.60]]
 });
 function label21(p){
@@ -116,6 +116,29 @@ function name18(points,items){
  return name;
 }
 function roleAt(x){return clamp((x-.27)*4.8,-1,1)}
+// Clearance for a straight approach to a sample ball on the halfway line.
+// Stop the swept disc at first contact. The editor uses the same geometry
+// as the coach, without assuming power, aim precision or a future ball draw.
+function laneGap(points,k,y,available){
+ const {W,H,BALL,R}=modCorePhysics;
+ const [x0,y0]=points[k],dx=(.5-x0)*W,dy=(y-y0)*H;
+ const distance=Math.sqrt(dx*dx+dy*dy),end=Math.max(0,1-(R+BALL)/distance);
+ let closest=Infinity;
+ for(let j=0;j<points.length;j++){
+  if(j===k||!available[j])continue;
+  const u=(points[j][0]-x0)*W,v=(points[j][1]-y0)*H;
+  const along=clamp((dx*u+dy*v)/(distance*distance),0,end);
+  const a=u-dx*along,b=v-dy*along;
+  closest=Math.min(closest,a*a+b*b);
+ }
+ return Math.sqrt(closest)-2*R;
+}
+function centreLanes(points,absent=[]){
+ const {W,H,R,BALL}=modCorePhysics;
+ const available=points.map((_,k)=>!absent[k]);
+ if(points.some(([x,y],k)=>available[k]&&Math.hypot((.5-x)*W,(.5-y)*H)<R+BALL+1))return null;
+ return points.map((_,i)=>available[i]&&laneGap(points,i,.5,available)>0);
+}
 function adapt21(m,s,opening=false){
  if(m.decider||m.series||(!opening&&!m.count&&m.phase!=='break'))return;
  // A manual order survives resuming a game in simulation mode.
@@ -158,24 +181,20 @@ function adapt21(m,s,opening=false){
  // Can a player actually reach a loose ball without first hitting a
  // teammate? Sample the centre and both sides, never a future kickoff draw.
  function access(points,y){
-  let best=0;
+  let best=0,second=0;
   for(let k=0;k<5;k++){
    if(!range[k])continue;
    const [x0,y0]=points[k],dx=(.5-x0)*W,dy=(y-y0)*H;
    const distance=Math.sqrt(dx*dx+dy*dy);
-   if(distance>range[k]+R+BALL)continue;
-   const run=Math.max(0,distance-R-BALL);
-   let space=1;
-   for(let j=0;j<5;j++){
-    if(j===k||players[j].out21)continue;
-    const u=(points[j][0]-x0)*W,v=(points[j][1]-y0)*H;
-    const along=clamp((dx*u+dy*v)/distance,0,run);
-    const a=u-dx*along/distance,b=v-dy*along/distance;
-    space=Math.min(space,clamp((Math.sqrt(a*a+b*b)-2*R+4)/14,0,1));
-   }
-   best=Math.max(best,space*(.4+.6*dx/distance)*(1-.55*run/range[k]));
+   if(distance<R+BALL+1)return 0;
+   const run=distance-R-BALL;
+   if(run>range[k])continue;
+   const space=clamp((laneGap(points,k,y,range)+3)/12,0,1);
+   const value=space*(.4+.6*dx/distance)*(1-.55*run/range[k]);
+   if(value>best){second=best;best=value}
+   else second=Math.max(second,value);
   }
-  return best;
+  return best+.52*second;
  }
  // Measure cover on paths to both posts and the middle from midfield.
  // Two players screening the same line cannot increase its coverage.
@@ -253,7 +272,11 @@ function adapt21(m,s,opening=false){
  const familiar={points:other,entry:source,value:best};
  // Develop each line around the role of the deepest player. Keeping
  // the cover close to goal permits a press without advancing all five.
- for(const points of [current,...Object.values(forms)]){
+ // Adapt the closest remembered layout too, even if a different plan
+ // was used at the previous restart. Keep its original coordinates intact.
+ const models=[current,...Object.values(forms)];
+ if(familiar.entry&&!same18(familiar.points,current))models.push(familiar.points);
+ for(const points of models){
   const entry=book.find(v=>same18(v.points,points));
   consider(assign(points),entry);
   const depth=points.reduce((sum,p)=>sum+p[0]/5,0);
@@ -281,6 +304,28 @@ function adapt21(m,s,opening=false){
    const layout=current.slice();
    order.forEach((slot,i)=>layout[slot]=clampPoint(...candidate[i]));
    consider(layout);
+  }
+  // Build from the coach's own lines. A lone outlet, a staggered pair
+  // and a high triangle compete for space without inheriting a preset.
+  if(playing===5){
+   const back=desired-.54*span,front=desired+.46*span;
+   for(const flank of [-1,1]){
+    const wide=width*(1.3+.5*rng())*flank;
+    const support=width*(.72+.45*rng())*flank;
+    const offset=.5+shift;
+    const keeper=[back,.5+shift*.3];
+    for(const shape of [
+     [keeper,[back+.072,offset-support],[desired,offset+wide],
+       [desired+.048,offset-wide],[front,offset+support*.55]],
+     [keeper,[desired-.08,offset+support],[desired-.04,offset-wide],
+       [front-.05,offset-support*.47],[front,offset+wide]],
+     [keeper,[desired-.105,offset-support],[front-.068,offset+support*.2],
+       [front-.015,offset-wide],[front,offset+wide]]
+    ]){
+     const positions=shape.map(p=>clampPoint(...p));
+     consider(assign(positions));
+    }
+   }
   }
   // Improve a promising layout one disc at a time. The original remains in
   // the book until the derivative is actually used or wins a training trial.
@@ -311,5 +356,5 @@ function adapt21(m,s,opening=false){
  }else if(m.pending21?.[s]&&cost(m.pending21[s].points)>base)plan21(m,s,null);
 }
 
-return {shapeLine,roleAt,validBook18,layouts18,maxBook18,same18,name18,evidence18,mirror17,clampPoint,forms,legal,teamForm,label21,plan21,restart21,adapt21};
+return {centreLanes,shapeLine,roleAt,validBook18,layouts18,maxBook18,same18,name18,evidence18,mirror17,clampPoint,forms,legal,teamForm,label21,plan21,restart21,adapt21};
 })();

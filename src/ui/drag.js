@@ -1,7 +1,7 @@
 // ui/drag.js
 const modUiDrag=(()=>{
 const {legal,clampPoint}=modCoreFormations;
-function dragLineup(board,read,finish){
+function dragLineup(board,read,finish,preview){
  let drag=null,suppress=false;
  const caption=board.id==='formation'?document.querySelector('#coach22 .pitch-dir b'):null;
  const bounds=()=>board.getBoundingClientRect();
@@ -17,6 +17,7 @@ function dragLineup(board,read,finish){
   g.trial=initial.map((p,i)=>i===slot?[x,y]:p);
   const bad=!legal(g.trial);
   node.classList.add('moving');node.classList.toggle('illegal',bad);node.classList.toggle('edge17',edge);
+  if(!bad)preview?.(g.trial);
   node.style.left=x*200+'%';node.style.top=y*100+'%';
   const signal=board.dataset.signal31=bad?'Te dicht bij een speler':edge?'Veldgrens':node.getAttribute('aria-label')||String(slot+1);if(caption)caption.textContent=signal;
  }
