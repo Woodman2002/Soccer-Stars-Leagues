@@ -2431,6 +2431,59 @@ function startCareer21(w){
  delete a.next;delete a.resign;syncCareer21(w);
  if(a.contract?.start===w.year)mandate21(w,true);
 }
+// Judge the use of a facility independently of how the manager presents it.
+// A long payback can still suit a patient board. No projected profit is
+// assumed for training, rehabilitation or youth development.
+function projectReview37(w,t,p,argument){
+ const G=modWorldFacilities,b=t.board20,k=p.kind,health=G.state(t,k);
+ const q=G.estimate(w,t,p),cost=p.cost+q.lost;
+ const young=t.roster.filter(x=>x.age<=22).length;
+ const hurt=t.roster.filter(x=>x.injuredUntil>w.day).length;
+ const repairs=!p.add&&p.type!=='upgrade',commercial=q.income!=null&&!repairs;
+ const term=G.horizon37(t,p);
+ const cover=commercial?q.net*term/Math.max(1,cost):0;
+ const need=health<82&&p.goal>health&&!p.add;
+ const room=cost+2*Math.max(0,q.annual);
+ const money=modWorldMarket.cash;
+ const number=x=>Math.round(x).toLocaleString('nl-NL');
+ let score=0,reason='';
+ if(commercial){
+  const crowd=G.attendance(t);
+  const reach=q.extraFans>=1?number(q.extraFans)+' extra bezoekers per duel':'nauwelijks extra publiek';
+  const base=q.sample?'Bij het huidige bezoek':'Volgens onze eerste marktschatting';
+  const margin=q.net<0?'komen we jaarlijks '+money(-q.net)+' tekort':q.net>0?'houden we jaarlijks '+money(q.net)+' over':'spelen we quitte';
+  reason=p.add?base+' verwachten we '+reach+' voor '+number(p.add)+' nieuwe plaatsen.':
+   base+' '+margin+' op deze investering.';
+  // A speculative expansion ties up capital and incurs expenses even if
+  // the building itself is affordable. A full house alone proves no margin.
+  score=bound20((cover-1)*(7+5*b.finance-3*b.risk),-15,10);
+  if(p.add){
+   const reliance=q.sample?q.constrained/q.sample:0;
+   score-=(1-b.risk)*(5*bound20(1-q.extraFans/p.add,0,1)+3*(1-reliance));
+   if(q.sample&&!q.constrained&&!q.extraFans)
+    reason='Gemiddeld is '+number(crowd.fill*100)+'% bezet. Met alle '+number(G.seats(t))+' plaatsen beschikbaar verwachten we geen tekort.';
+  }
+  if(argument==='return')score+=bound20((cover-.6)*6,-4,6);
+  if(argument==='squad')score+=b.ambition*4-2;
+ }else{
+  if(argument==='youth')score=bound20(young*2+b.youth*7-4,-4,12);
+  if(argument==='squad')score=b.ambition*7+Math.min(6,hurt*2)-2;
+  const school=t.intake14?.year===w.year?t.intake14.players?.length||0:0;
+  if(k==='academy'&&school)reason=school===1?'We begeleiden nu één speler in de opleiding.':'We begeleiden nu '+school+' spelers in de opleiding.';
+  else if(k==='medical'&&hurt)reason=hurt===1?'Eén speler is nu geblesseerd.':'Er zijn nu '+hurt+' geblesseerden in de selectie.';
+  else if(k==='scouting'&&argument!=='youth'){
+   const due=t.roster.filter(x=>x.contract===1&&!x.loan).length;
+   reason=due?'Met '+(due===1?'één aflopend contract':due+' aflopende contracten')+' willen we vervangers op tijd in beeld hebben.':'We hebben nu geen aflopende spelerscontracten.';
+  }else if(argument==='youth'||k==='academy'||k==='training')reason=young===1?'Eén selectiespeler is 22 jaar of jonger.':young?'De selectie telt '+young+' spelers van 22 jaar of jonger.':'Alle selectiespelers zijn ouder dan 22.';
+  else reason='Ons medisch centrum staat op niveau '+p.level+'. Ook preventie telt voor ons mee.';
+ }
+ if(repairs||argument==='state'&&need){
+  reason='De technische staat is '+number(health)+'%. '+(need?'We kunnen die naar circa '+number(p.goal)+'% brengen.':'De voorziening werkt nog op volle sterkte.');
+  if(argument==='state')score+=bound20((78-health)*.48,-7,14);
+  if(repairs&&!need)score-=bound20((health-82)*1.1,0,16)*(1-b.risk*.5);
+ }
+ return {score,reason,room,cover,commercial};
+}
 function askChair21(w,key,player='',accept=false,scheduled=false,request37=null){
  const a=private21(w),t=w.teams[w.club],b=t.board20;
  if(w.custom||w.unemployed20||w.finished||!Object.hasOwn(topics21,key)||w.owner21?.active===w.club)return {error:'Geen gesprek mogelijk.'};
@@ -2447,22 +2500,39 @@ function askChair21(w,key,player='',accept=false,scheduled=false,request37=null)
  const record=(answer,text,fields={})=>roomMsg21(w,key,text,answer,{player,cash:t.cash,...(key==='goal'?{injuries}:{}),...fields});
  if(Object.hasOwn(brief24,key))return record('Besproken',briefReply24(w,t,a,key,r,f));
  const outcome=msg=>record('Afgewezen',msg);
+ const extra=a.extra??={};
+ if(extra[key]?.year===w.year&&extra[key]?.club===t.id)return outcome(Object.hasOwn(modWorldFacilities.buildings,key)?'We hebben dit seizoen al een investering voor deze afdeling goedgekeurd.':'De afgesproken ruimte is al beschikbaar.');
  const project=accept?prior.alternative37:scheduled?prior?.request37:request37;
- const kind=project?.type||'upgrade';
+ const kind=project?.type||'upgrade',argument=project?.argument;
+ let review;
  const ask=modWorldFacilities.buildingProposal(w,t,key,kind),cost=ask?.cost||(key==='assistant'?Math.max(1,Math.round(income*.009)):0);
+ const money=modWorldMarket.cash;
  if(Object.hasOwn(modWorldFacilities.buildings,key)){
-  if(!ask||ask.reason)return outcome(ask?.reason||'Dit ontwerp is vervallen.');
-  if((scheduled||accept)&&project?.cost!=null&&project.cost!==cost)return outcome('De raming is veranderd. Vraag een nieuwe offerte aan.');
+  const G=modWorldFacilities;
+  if(!ask||ask.reason||accept&&!project)return outcome(ask?.reason||'Dit ontwerp is vervallen.');
+  if((scheduled||accept)&&project?.cost!=null&&(project.cost!==cost||
+    project.target!=null&&project.target!==ask.target||project.add!=null&&project.add!==ask.add))
+   return outcome('Het plan of de raming is veranderd. Vraag een nieuwe offerte aan.');
   const books=modWorldLicence.report11(w,t);
   const spend=Math.min(books.forecast,t.cash-books.reserve)-books.expenses*(.2+.22*b.finance-.15*b.risk);
-  const annual=modWorldFacilities.estimate(w,t,ask).annual;
-  if(cost+Math.max(0,annual)*2>spend){
-   const alt=modWorldFacilities.buildingProposal(w,t,key,kind==='tier'?'section':kind==='renew'?'part':'repair');
-   if(!accept&&alt&&!alt.reason&&alt.cost<cost&&alt.cost<spend&&
-     (alt.add||modWorldFacilities.state(t,key)<78))
-    return record('Tegenvoorstel','We houden geld vrij voor de selectie. Wel haalbaar is '+modWorldFacilities.works[alt.type].toLowerCase()+' voor '+modWorldMarket.cash(alt.cost)+' in '+alt.days+' dagen. Dan verwachten we een sluitende begroting.',{alternative37:{type:alt.type,cost:alt.cost}});
-   return outcome('We willen de lonen en transfertermijnen kunnen betalen. De ruimte na onze buffer is '+modWorldMarket.cash(Math.max(0,spend))+'.');
+  review=projectReview37(w,t,ask,argument);
+  const tight=review.room>spend;
+  if(accept&&ask.add&&review.cover<=0)return outcome(review.reason+' Het kleinere vak dekt nu ook de extra lasten niet meer.');
+  if(!accept&&(tight||kind==='tier'&&review.cover<1)){
+   const altType=kind==='tier'?'section':kind==='renew'?'part':'repair';
+   const alt=G.buildingProposal(w,t,key,altType);
+   if(alt&&!alt.reason&&alt.cost<cost&&(alt.add||G.state(t,key)<78)){
+    const plan=projectReview37(w,t,alt,argument);
+    if(plan.room<=spend&&alt.cost<=f.closing&&(!alt.add||plan.cover>0&&(tight||plan.cover>review.cover))){
+     const what=alt.add?alt.add.toLocaleString('nl-NL')+' extra plaatsen':G.works[altType].toLowerCase();
+     return record('Tegenvoorstel',(tight?'We houden geld vrij voor de selectie.':review.reason)+
+      ' We stellen '+what+' voor. Dat kost '+money(alt.cost)+' en duurt '+alt.days+' dagen. Dit kan als je toezegt zonder kastekort af te sluiten.',
+      {alternative37:{type:altType,cost:alt.cost,target:alt.target,add:alt.add,argument}});
+    }
+   }
   }
+  if(tight)return outcome('Na reservering voor lonen en termijnen hebben we '+money(Math.max(0,spend))+
+   ' ruimte. Met de bouw en de extra lasten willen we '+money(review.room)+' kunnen opvangen.');
  }
  if(key==='assistant'){
   const consent=modWorldLicence.permit11(w,t,'project',cost,0);
@@ -2471,23 +2541,22 @@ function askChair21(w,key,player='',accept=false,scheduled=false,request37=null)
  if(cost&&(cost>t.cash||f.closing-cost<0))return outcome('De verwachte kas dekt dit project niet.');
  if(key==='retain'&&(!playerObj||playerObj.contract!==1))return outcome('Alleen een aflopend eigen contract komt in aanmerking.');
  if(key==='goal'&&(r.goals[0].met||t.division===4))return outcome('Dit doel kan nu niet worden aangepast.');
- const extra=a.extra??={};
- if(extra[key]?.year===w.year&&extra[key]?.club===t.id)return outcome('De afgesproken ruimte is al beschikbaar.');
  const pressure=bound20((f.closing-cost)/Math.max(1,income),-1,1);
  const focus={reserve:b.investment,wages:b.risk,assistant:b.growth,training:b.investment,scouting:b.growth,academy:b.youth,medical:b.skill,stand:b.business,commerce:b.business,retain:b.tradition,solvency:b.finance,goal:b.patience,project:b.youth,mandate:1-b.immediate,policy:b.patience}[key];
  const reputation=t.boss20?.id==='me'?modWorldJobs.reputation17(w,r):t.boss20?.reputation??t.manager;
  // Past commitments already enter the report. Only carry the part not yet reflected there.
  const credit=hall32.affinity(w,t.boss20?.id,t.id)*.4+(a.trust[w.club]||0)-r.agreements*.63+bound20(reputation-q,-10,10)*.6;
- const needs=ask?modWorldFacilities.attendance(t):null;
- const argument=project?.argument;
- const case37=!ask?0:accept?3:argument==='state'?bound20((78-modWorldFacilities.state(t,key))*.48,-7,14):
-  argument==='return'?(modWorldFacilities.estimate(w,t,ask).income>cost/14?10:needs.fill>.8?3:-4):
-  argument==='youth'?bound20(t.roster.filter(p=>p.age<=22).length*2+b.youth*7-4,-4,12):
-  argument==='squad'?b.ambition*7+Math.min(6,injuries+t.roster.filter(p=>p.injuredUntil>w.day).length*2)-2:0;
- const score=case37+(r.trust-50)*.63+credit+(focus-.5)*27+pressure*9-(b.finance-.5)*4+((key==='solvency'&&pressure<.1)?16:0);
+ const score=(review?.score??0)+(r.trust-50)*.63+credit+(focus-.5)*27+pressure*9-(b.finance-.5)*4+((key==='solvency'&&pressure<.1)?16:0);
  if(['wages','reserve','mandate'].includes(key)&&(pressure<=0||t.cash<0))return outcome('Eerst moeten de kas en de prognose weer op peil zijn.');
- if(score< -6)return outcome(r.trust<43?'We willen eerst betere resultaten zien.':focus<.35?'Dit past niet bij onze huidige koers.':'De financiële ruimte is onvoldoende.');
- if(score<0&&!scheduled&&!accept&&w.day<end16(w)-6)return record('Uitgesteld','De directie bespreekt dit over vijf dagen opnieuw.',{due:w.day+5,...(ask?{request37:{type:kind,cost,argument}}:{})});
+ if(review&&!accept){
+  if(score< -6||score<0&&(scheduled||w.day>=end16(w)-6))
+   return outcome(review.reason+' '+(r.trust<43?'We willen eerst betere resultaten zien.':focus<.35?'Dit past minder goed bij onze koers.':'We houden die '+money(cost)+' liever beschikbaar voor de selectie.'));
+  if(score<0)return record('Uitgesteld',review.reason+' We wegen de kosten nog af tegen de ruimte voor de selectie. Op dag '+(w.day+5)+' hoor je ons besluit.',
+   {due:w.day+5,request37:{type:kind,cost,argument,target:ask.target,add:ask.add}});
+ }else if(!review){
+  if(score< -6)return outcome(r.trust<43?'We willen eerst betere resultaten zien.':focus<.35?'Dit past niet bij onze huidige koers.':'De financiële ruimte is onvoldoende.');
+  if(score<0&&!scheduled&&!accept&&w.day<end16(w)-6)return record('Uitgesteld','De directie bespreekt dit over vijf dagen opnieuw.',{due:w.day+5});
+ }
  if(score<7&&!accept&&['wages','reserve','mandate','project'].includes(key))return record('Tegenvoorstel','We willen dit doen als je het seizoen met een niet-negatieve kas afsluit.');
  if(key==='project'&&w.fixtures.filter(f=>!f.sc&&f.type!=='friendly'&&[f.h,f.a].includes(t.id)).length<6)return outcome('Te weinig duels voor een volledig jeugdtraject.');
  if(key==='project'&&!t.roster.some(p=>p.age<=21))return outcome('Er is nog geen geschikte jeugdspeler.');
@@ -2506,7 +2575,12 @@ function askChair21(w,key,player='',accept=false,scheduled=false,request37=null)
  if(key==='mandate'&&!accept)promise21(w,'target','Haal het primaire bestuursdoel',1);
  if(key==='policy'&&!a.invite)a.invite={year:w.year,day:w.day,topic:'policy',text:'Welke koers wil je met ons inslaan?'};
  extra[key]={year:w.year,club:t.id,value:key==='wages'?.09:key==='reserve'?.13:key==='retain'?player:1};
- return record('Akkoord',ask?modWorldFacilities.works[kind]+' · project gestart. De club reserveert '+modWorldMarket.cash(cost)+'.':{
+ if(ask){
+  const basis=accept?'Dan rekenen we op een eindkas van minstens € 0.':review.commercial&&review.cover<1?'We willen vooruitlopen op groei.':'';
+  const plan=ask.add?'voor '+ask.add.toLocaleString('nl-NL')+' extra plaatsen':kind==='upgrade'?'voor niveau '+ask.target:'voor het herstel';
+  return record('Akkoord',review.reason+(basis?' '+basis:'')+' We reserveren '+money(cost)+' '+plan+'. Het werk begint vandaag.');
+ }
+ return record('Akkoord',{
  reserve:'Er mag meer uit de kas naar aanwinsten. De kas zelf verandert niet.',wages:'Een groter deel van de reserve mag toekomstige lonen dekken.',assistant:'De assistent verkort de resterende scoutingopdrachten dit seizoen.',retain:'We reserveren extra loonruimte voor '+playerObj?.name+'. Doe zelf een verlengingsvoorstel.',mandate:'Je krijgt dit jaar meer ruimte voor aanwinsten.',project:'Jeugd krijgt voorrang. We evalueren de speelbeurten bij de jaarafsluiting.',solvency:'We reserveren meer kasgeld en sturen aan op een sluitende begroting.',policy:'Leg ons een alternatieve koers voor.',goal:t.assignment.goals[0].label
  }[key]||'Opgenomen in de afspraken.')
 }

@@ -172,6 +172,8 @@ function validProjects(w,teams){
        (g[k].last==null||natural10(g[k].last)))||
      g.policyYear!=null&&(!natural10(g.policyYear)||![-1,0,1].includes(g.before)||!fee(g.since)||g.since>1)||
      g.accrual&&(!natural10(g.accrual.year)||!Array.isArray(g.accrual.values)||g.accrual.values.length!==5||!g.accrual.values.every(finite))||
+     g.markets!=null&&(!Array.isArray(g.markets)||g.markets.length>14||!g.markets.every(r=>Array.isArray(r)&&r.length===4&&
+       natural10(r[0])&&r[0]<=w.year&&natural10(r[1])&&natural10(r[2])&&finite(r[3])))||
      g.history!=null&&(!Array.isArray(g.history)||!g.history.every(x=>Array.isArray(x)&&natural10(x[0])&&Object.hasOwn(levels,x[1])&&
        ['sale','cancel','upgrade','part','renew','section','tier'].includes(x[2])&&x.slice(3).every(finite))))return false;
    if(!b)return !t.parallel37;

@@ -1,7 +1,7 @@
 """Upgrade in place, keeping a club career in the same browser database."""
 from coach_upgrade import click,export,seed_next_draw
 from browser import Handler,DIST,ZIP
-from sys import argv
+from argparse import ArgumentParser
 from zipfile import ZipFile
 from playwright.sync_api import sync_playwright,expect
 from pathlib import Path
@@ -11,9 +11,25 @@ from threading import Thread
 from functools import partial
 from shutil import which
 
-def inspect(browser,folder):
+SCRIPTS=('ui/game.js','world/game-worker.js','world/game-round.js')
+
+def verify_cache(p,archive):
+    p.wait_for_function('() => !!navigator.serviceWorker.controller')
+    names=p.evaluate("""async () => (await caches.keys()).filter(
+        name => name.startsWith('ssl-table-v1:'+location.href+':'))""")
+    assert len(names)==1,names
+    with ZipFile(archive) as ar:
+        for path in SCRIPTS:
+            with p.expect_response(p.url+path) as response:
+                p.evaluate('async path => (await (await fetch(path)).arrayBuffer()).byteLength',path)
+            assert response.value.from_service_worker and response.value.body()==ar.read(path),path
+    return names[0]
+
+def inspect(browser,folder,previous,version):
     site=folder/'site'
-    with ZipFile(argv[1]) as ar:
+    with ZipFile(previous) as ar,ZipFile(ZIP) as target:
+        assert ar.read('sw.js')!=target.read('sw.js'),'Same service worker'
+        assert any(ar.read(path)!=target.read(path) for path in SCRIPTS),'Same game scripts'
         ar.extractall(site)
     srv=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=site))
     Thread(target=srv.serve_forever,daemon=True).start()
@@ -24,7 +40,8 @@ def inspect(browser,folder):
         p.on('pageerror',lambda e: errors.append(str(e)))
         p.goto(f'http://127.0.0.1:{srv.server_port}/')
         expect(p.locator('#offline')).to_contain_text('Gereed voor offline spelen',timeout=90000)
-        expect(p.locator('.bottomnote')).to_contain_text('2.36')
+        expect(p.locator('.bottomnote')).to_contain_text(version)
+        old_cache=verify_cache(p,previous)
         click(p,'setup:career')
         p.locator('#sheet [data-act^="pickleague:"]').filter(has_text='Nederland').click()
         p.locator('#sheet [data-act^="pickdivision:"]').first.click()
@@ -34,7 +51,7 @@ def inspect(browser,folder):
         click(p,'ct34:sign:c0')
         click(p,'nextday')
         a=export(p,folder/'old.gz')
-        # Compare to 2.36's own reload. The game fills in previously missing
+        # Compare to the previous build's own reload. The game fills in previously missing
         # player relationships and refreshes the history index on each open.
         p.locator('header.mast [data-act=home]').click()
         p.locator('.hero31 [data-act^="load:"]').click()
@@ -44,11 +61,15 @@ def inspect(browser,folder):
             ar.extractall(site)
         p.evaluate('async () => (await navigator.serviceWorker.ready).update().then(()=>true)')
         p.wait_for_function('async () => !!(await navigator.serviceWorker.ready).waiting',timeout=120000)
-        p.locator('header.mast [data-act=home]').click()
+        # Wait for the worker change and reload even when both builds show 2.37.
+        with p.expect_event('load',timeout=60000):
+            p.locator('header.mast [data-act=home]').click()
         expect(p.locator('.bottomnote')).to_contain_text('2.37',timeout=60000)
         expect(p.locator('#offline')).to_contain_text('Gereed voor offline spelen',timeout=90000)
         cx.set_offline(True)
         assert p.reload().from_service_worker
+        new_cache=verify_cache(p,ZIP)
+        assert new_cache!=old_cache,new_cache
         p.locator('.hero31 [data-act^="load:"]').click()
         expect(p.locator('.bar15')).to_contain_text('PSV')
         b=export(p,folder/'new.gz')
@@ -62,16 +83,23 @@ def inspect(browser,folder):
         assert {k:v for k,v in b.items() if k!='teams'}=={k:v for k,v in old.items() if k!='teams'}
         assert b['teams'].keys()==old['teams'].keys()
         for key,t in b['teams'].items():
-            assert t['site37'] and {k:v for k,v in t.items() if k!='site37'}==old['teams'][key],key
+            assert t['site37'],key
+            before_migration={k:v for k,v in t.items() if k!='site37'} if version=='2.36' else t
+            assert before_migration==old['teams'][key],key
         click(p,'nextday')
         c=export(p,folder/'next.gz')
         assert c['day']>b['day'] and not errors
-        print('PSV, same origin, direct offline IndexedDB load OK',len(a['teams']),a['day'],c['day'],flush=True)
+        print(version,'→ 2.37',old_cache.split(':')[-1],'→',new_cache.split(':')[-1],
+              'PSV, same origin, direct offline IndexedDB load OK',len(a['teams']),a['day'],c['day'],flush=True)
     finally:
         srv.shutdown()
         srv.server_close()
 if __name__=='__main__':
+    parser=ArgumentParser(description=__doc__)
+    parser.add_argument('previous',type=Path)
+    parser.add_argument('--from-version',choices=('2.36','2.37'),default='2.36')
+    args=parser.parse_args()
     with TemporaryDirectory(dir=DIST) as temp,sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=which('google-chrome') or which('chromium'))
-        try:inspect(browser,Path(temp))
+        try:inspect(browser,Path(temp),args.previous,args.from_version)
         finally:browser.close()

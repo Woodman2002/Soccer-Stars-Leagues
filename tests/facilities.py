@@ -104,9 +104,15 @@ writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
                 print('Verhuizing en geschiedenis OK')
                 continue
             shot(p,'05-stadion')
-            tap(p,'site37:quote:stand:tier')
-            check(p)
-            shot(p,'06-uitbreiding')
+            for kind in ('upgrade','section','tier'):
+                tap(p,'site37:quote:stand:'+kind)
+                check(p)
+                expect(p.locator('.yield37')).to_contain_text('Geschat netto')
+                if kind=='tier':shot(p,'06-uitbreiding')
+                p.locator('.project37 summary').filter(has_text='berekend').tap()
+                expect(p.locator('details[open]')).to_contain_text('15% minder vraag')
+                check(p)
+                if kind!='tier':tap(p,'site37:view:stand')
             tap(p,'site37:build:stand:tier')
             tap(p,'site37:policy')
             shot(p,'07-onderhoud')

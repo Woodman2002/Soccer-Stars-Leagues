@@ -45,7 +45,7 @@ const icons={
  commerce:'M4 10v11h16V10M2 9l2-6h16l2 6q-2 5-5 1-3 4-5 0-3 4-5 0-3 4-5-1M9 21v-6h6v6'
 };
 const impact={
- stand:'Meer comfort kan extra publiek trekken. Voor meer plaatsen breid je de tribune uit.',
+ stand:'Comfort kan meer fans trekken, de horecaomzet verhogen en energie besparen.',
  training:'Betere velden helpen spelers meer uit trainingen te halen en tussen wedstrijden te herstellen.',
  academy:'De jeugdstaf kan talenten beter begeleiden. Wie doorbreekt hangt ook af van aanleg en speeltijd.',
  medical:'Betere behandeling en revalidatie helpen je medische staf bij herstel en het voorkomen van terugval.',
@@ -54,7 +54,10 @@ const impact={
 };
 const fmt=n=>n.toLocaleString('nl-NL');
 const date=day=>new Date(day*86400000).toLocaleDateString('nl-NL',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
-const signed=x=>(x<0?'−':'+')+cash(Math.abs(x));
+const signed=x=>!x?cash(0):(x<0?'−':'+')+cash(Math.abs(x));
+// Keep construction quotes exact. Annual returns are estimates and fit
+// next to the construction period even on a narrow phone.
+const approx=x=>signed(Number(x.toPrecision(3)));
 const line=(a,b)=>'<div class="siteLine"><span>'+a+'</span><b>'+b+'</b></div>';
 const fold=(a,b)=>'<details><summary>'+a+'</summary>'+b+'</details>';
 const icon=k=>'<svg width="23" height="23" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>';
@@ -75,6 +78,8 @@ function running(t,k){
 function ground(w,t=w.teams[w.club]){
  if(!t||w.custom)return '';
  const g=t.site37,owner=modWorldFinance.human9(w,t),r=standReview(w,t);
+ const annual=Object.keys(buildings).reduce((sum,k)=>sum+running(t,k),0);
+ const jobs=G.jobs(t).length;
  const items=Object.entries(buildings).map(([k,label])=>{
   const n=G.level(t,k),b=G.job(t,k),staff=['medical','academy'].includes(k);
   const title=k==='stand'?esc(I.name(t)):label;
@@ -88,6 +93,7 @@ function ground(w,t=w.teams[w.club]){
  const last=g?.history?.at(-1);
  return '<div class="sites37"><div class="overview37"><div><small>'+(owner?'Eigenaar':'Bestuur')+' · clubkas</small><strong>'+cash(t.cash)+'</strong></div>'+
   action('policy','Onderhoud <b>'+G.policies[(g?.mode||0)+1]+' ›</b>','policy37')+'</div>'+
+  '<div class="summary37"><span>Jaarlast <b>'+cash(annual)+'</b></span><span>'+(jobs?jobs+(jobs===1?' project':' projecten')+' in uitvoering':owner?'Zelf investeren':'Bestuur beslist')+'</span></div>'+
   '<div class="grid37">'+items+'</div>'+
   (last?action('log','Geschiedenis van de clubvoorzieningen ›','link37'):'')+
   '<p class="hint37">Niveau bepaalt de mogelijkheden. Zolang de staat goed is, kan renovatie wachten. '+(owner?'Kies een voorziening om te investeren.':'Je kunt een investering aan het bestuur voorleggen.')+'</p></div>';
@@ -107,11 +113,11 @@ function history(t){
 function stadium(w,t){
  const {s,full,fill,mean}=standReview(w,t),g=t.site37;
  const active=s.year===w.year;
- return '<h3>'+esc(I.name(t))+'</h3>'+line('Plaatsen',fmt(G.seats(t)))+
+ return '<div class="price37"><strong>'+esc(I.name(t))+'</strong><b>'+fmt(G.seats(t))+' plaatsen</b></div>'+
   (G.available(t)!==G.seats(t)?line('Tijdens de bouw',fmt(G.available(t))):'')+
-  line('Gemiddeld bezoek',mean?fmt(mean)+' · '+fill+'%':'Nog geen duels')+
-  (s.count?line('Uitverkocht',full+' van '+s.count)+line('Vraag boven capaciteit',fmt(Math.round((s.missed||0)/s.count))+' per duel'):'')+
-  fold('Kaarten en publiek',line('Los / seizoen','€ '+s.ticket+' / € '+s.pass)+
+  line('Gemiddeld bezoek',s.count?fmt(mean)+' · '+fill+'%':'Nog geen duels')+
+  (s.count?line('Uitverkocht',full+' van '+s.count):'')+
+  fold('Kaarten en publiek',(s.count?line('Gemiste verkoop',fmt(Math.round((s.missed||0)/s.count))+' per duel'):'')+line('Los / seizoen','€ '+s.ticket+' / € '+s.pass)+
    line(active?'Seizoenkaarten':'Verwachte verkoop',fmt(s.members))+
    line('Kaartinkomsten',cash(active?s.money-(s.refund||0)+s.loose:0))+
    line('Bezoekersrecord',g.record?fmt(g.record):'—')+
@@ -125,42 +131,68 @@ function detail(w,t,k){
  const show=type=>{
   const p=buildingProposal(w,t,k,type);
   if(!p||type==='upgrade'&&n===10)return '';
-  const label=p.add?'+'+fmt(p.add)+' plaatsen':type==='upgrade'?(n?'Naar niveau '+p.target:'Bouwen'):G.works[type];
-  return action('quote:'+k+':'+type,'<span>'+label+'<small>'+p.days+' dagen</small></span><b>'+cash(p.cost)+' ›</b>','option37');
+  const upgrade=type==='upgrade',repair=!upgrade&&!p.add;
+  const label=p.add?'+'+fmt(p.add)+' plaatsen':upgrade?(n?(k==='stand'?'Comfort · niveau ':'Naar niveau ')+p.target:'Bouwen'):G.works[type];
+  const q=repair?null:G.estimate(w,t,p);
+  const hint=repair?'Naar '+Math.round(p.goal)+'%':q.net==null?signed(p.annualChange)+'/jr kosten':
+   '<em class="'+(q.net<0?'minus37':'plus37')+'">'+approx(q.net)+'/jr netto</em>';
+  return action('quote:'+k+':'+type,'<span>'+label+'<small>'+hint+'</small></span><span><b>'+cash(p.cost)+' ›</b><small>'+p.days+' dagen</small></span>','option37');
  };
- const instructions=n?line('Kwaliteit','Niveau '+n+' / 10')+bar(t,k):'<b>Nog niet aanwezig</b>';
+ const instructions=n?'<div class="quality37">'+icon(k)+'<b>Niveau '+n+' / 10</b>'+bar(t,k)+'</div>':'<b>Nog niet aanwezig</b>';
  const costs=n?fold('Jaarlast en onderhoud',line('Onderhoud',cash(G.expense(t,k)))+
   line('Exploitatie en staf',cash(running(t,k)-G.expense(t,k)))+line('Grote renovatie',a.last?date(a.last):'Niet geregistreerd')+
   '<p>Automatisch onderhoud vertraagt slijtage. Reparaties en renovaties veranderen het niveau niet.</p>'):'';
  const extra=k==='commerce'&&s?.year===w.year?line('Winkelmarge',cash(s.shop-s.cost))+line('Horeca en hospitality',cash(s.hospitality||0)):'';
- return (k==='stand'?stadium(w,t):'')+instructions+'<p>'+impact[k]+'</p>'+extra+costs+
+ return instructions+(k==='stand'?stadium(w,t):'')+'<p>'+impact[k]+'</p>'+extra+costs+
   (b?work(w,b,false)+(owner&&G.progress(w,b).refund?action('stop:'+k,'Annulering bekijken'):''):
    (w.finished?'':t.parallel37?'<p>Er lopen al twee projecten.</p>':'<h3>'+(owner?'Investeren':'Bestuur verzoeken')+'</h3>'+
+    ((k==='stand'||k==='commerce'&&n<10)?'<small>'+(t.site37.markets?.some(r=>r[0]>=w.year-2)?'Raming na opening bij gelijke prijzen.':'Eerste raming, nog geen thuisduels gemeten.')+'</small>':'')+
     show('upgrade')+(k==='stand'?show('section')+show('tier'):'')+
     (n&&a.state<=99?fold('Herstellen en renoveren',(a.state>=82?'<p>Alles werkt goed. Herstel kan wachten.</p>':'')+['repair','part','renew'].map(show).join('')):''))+
     (owner&&price?action('sale:'+k,'Noodverkoop bekijken','danger'):'')+
     (owner&&k==='stand'&&!price&&s?.year===w.year&&!s.closed&&s.remaining&&s.members>3000?
      '<small>De verkochte seizoenkaarten passen niet in het vervangende stadion. Noodverkoop is nu uitgesloten.</small>':''));
 }
+function returns(t,p,b){
+ const k=p.kind,renew=p.type!=='upgrade'&&!p.add;
+ if(b.net==null){
+  const restoration=G.state(t,k)>=82?'De voorziening werkt nu al op volle sterkte. Herstel kan wachten.':
+   p.goal>=82?'Na herstel werkt de voorziening weer op volle sterkte.':'Dit herstelt een deel van de achterstand. De voorziening blijft minder goed werken.';
+  return line('Jaarlast na oplevering',cash(running(t,k)+b.annual))+
+   '<p>'+(renew?restoration:impact[k])+'</p>';
+ }
+ const sample=!b.sample?'Eerste raming op basis van de lokale vraag.':b.sample===1?'Voorlopige raming uit één thuisduel.':'Raming uit '+b.sample+' thuisduels in de competitie.';
+ const visitors=!p.add?'':b.extraFans>0?'Circa '+fmt(b.extraFans)+' extra bezoekers per duel. ':'De huidige capaciteit lijkt voldoende. ';
+ const payback=b.years?(b.years>30?'Terugverdientijd langer dan 30 jaar.':'Terugverdientijd circa '+b.years+' jaar na opening.'):'Bij deze vraag verdien je de bouwsom niet terug.';
+ return '<div class="yield37 '+(b.net<0?'minus37':'plus37')+'"><div>Geschat netto per jaar <strong>'+approx(b.net)+'</strong></div>'+
+  '<small>'+visitors+payback+'</small></div>'+
+  fold('Hoe is dit berekend?',
+   '<p>'+sample+' Zelfde prijzen en divisie, zonder bekers. De bedragen zijn verschillen per jaar.</p>'+
+   line('Losse en seizoenkaarten',signed(b.tickets))+line('Winkel en horeca',signed(b.trade))+
+   line('Sponsor bij verlenging',signed(b.sponsor))+line('Wedstrijdorganisatie',signed(-b.events))+
+   line('Vaste lasten',signed(-b.annual))+line('Netto per jaar',signed(b.net))+
+   line('Bij 15% minder vraag',signed(b.downside))+
+   (b.lost?line('Gemist tijdens de bouw',signed(-b.lost)):'')+
+   '<small>De terugverdientijd houdt rekening met de bouwsom en gemiste inkomsten tijdens de bouw. Bezoek en contracten kunnen veranderen.</small>');
+}
 function proposal(w,t,p){
  const k=p.kind,b=projectBudget(w,t,p),owner=modWorldFinance.human9(w,t);
  const difference=p.add?line('Plaatsen',fmt(G.seats(t))+' → '+fmt(G.seats(t)+p.add)):
   line('Niveau',p.level===p.target?p.level+' / 10':p.level+' → '+p.target);
  const suffix=k+':'+p.type;
- const reason='Je vraagt toestemming. Het bestuur beslist.';
- const motives=['stand','commerce'].includes(k)?['return','De vraag van supporters groeit']:k==='academy'?['youth','Meer spelers uit eigen jeugd']:['squad','Dit helpt de selectie'];
- const argument=G.state(t,k)<82?['state','We moeten achterstallig onderhoud aanpakken']:motives[0]==='squad'?['youth','Geef jonge spelers betere begeleiding']:['squad','Dit past bij onze sportieve ambities'];
- return '<h3>'+G.works[p.type]+'</h3>'+difference+line('Staat bij oplevering',(p.level?Math.round(G.state(t,k))+'% → ':'')+(p.type==='renew'||!p.level?'':'ca. ')+Math.round(p.goal)+'%')+
-  line('Bouwtijd',p.days+' dagen')+line('Oplevering',date(G.stamp(w)+p.days))+line('Investering',cash(p.cost))+
-  line('Verandering jaarlast',signed(b.annual))+(p.blocked?'<p>Tijdens de bouw zijn maximaal '+fmt(p.blocked)+' plaatsen dicht. Seizoenkaarten houden voorrang.</p>':'')+
-  (p.add&&!G.attendance(t).matches?'<p>Na de eerste thuisduels kun je zien hoeveel supporters geen kaart konden krijgen.</p>':b.income==null?'<p>'+(p.level===p.target?'De staat verbetert. Het niveau blijft gelijk.':impact[k])+'</p>':fold('Wat kan dit opleveren?',line('Extra inkomsten per jaar',signed(b.income))+
-   (b.years?line('Terugverdiend in','ca. '+b.years+' jaar'):'<p>De verwachte opbrengst dekt de extra kosten niet.</p>')+
-   '<small>Ruwe schatting bij vergelijkbaar bezoek en dezelfde prijzen. Vraag, sponsoring en prestaties kunnen veranderen.</small>'))+
+ const motives=b.net!=null?['return',p.add?'Geef meer supporters een plek':'Kijk naar de opbrengst op termijn']:k==='academy'?['youth','Meer spelers uit eigen jeugd']:['squad','Dit helpt de selectie'];
+ const argument=G.state(t,k)<82&&!p.add?['state','Pak het achterstallige onderhoud aan']:motives[0]==='squad'?['youth','Geef jonge spelers betere begeleiding']:['squad','Dit past bij onze sportieve ambities'];
+ const title=k==='stand'&&p.type==='upgrade'?'Stadioncomfort verbeteren':G.works[p.type];
+ return '<div class="price37"><strong>'+title+'</strong><b>'+cash(p.cost)+'</b></div>'+difference+
+  line('Staat bij oplevering',(p.level?Math.round(G.state(t,k))+'% → ':'')+(p.type==='renew'||!p.level?'':'ca. ')+Math.round(p.goal)+'%')+
+  line('Bouwtijd',p.days+' dagen · '+date(G.stamp(w)+p.days))+line('Verandering jaarlast',signed(b.annual))+
+  (p.blocked?'<small>Tijdelijk maximaal '+fmt(p.blocked)+' plaatsen dicht. Seizoenkaarten houden voorrang.</small>':'')+
+  returns(t,p,b)+
   (p.reason?'<p>'+esc(p.reason)+'</p>':owner?line('Kas na reservering',cash(t.cash-p.cost))+
-   '<p>De hele bouwsom gaat nu in depot.'+(b.after<0?' Let op, de geraamde eindkas wordt negatief.':'')+'</p>'+
+   '<small>De hele bouwsom gaat nu in depot.'+(b.after<0?' Let op, de geraamde eindkas wordt negatief.':'')+'</small>'+
    action('build:'+suffix,'Bevestig voor '+cash(p.cost),'primary'):
-   '<p>'+reason+'</p>'+action('ask:'+suffix+':'+motives[0],motives[1],'primary')+
-   (motives[0]!==argument[0]?action('ask:'+suffix+':'+argument[0],argument[1]):''))+
+   '<p>Wat leg je het bestuur voor?</p>'+action('ask:'+suffix+':'+motives[0],motives[1],'primary')+
+   action('ask:'+suffix+':'+argument[0],argument[1]))+
   action('view:'+k,'‹ Terug naar '+buildings[k]);
 }
 function saleProposal11(w,t,k){

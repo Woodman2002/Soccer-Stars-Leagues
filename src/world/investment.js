@@ -2,10 +2,11 @@
 const modWorldInvestment=(()=>{
  const F=modWorldFacilities;
  function projectBudget(w,t,p){
-  const {income,annual}=F.estimate(w,t,p);
-  const net=income==null?null:income-annual;
-  const after=modWorldFinance.round9(modWorldFinance.budgetForecast(w,t).closing-p.cost);
-  return {income,annual,after,years:net>0?Math.ceil(p.cost/net):null};
+  const q=F.estimate(w,t,p);
+  const downside=q.income==null?null:F.estimate(w,t,p,.85).net;
+  const remaining=1-modWorldDeals.portion11(w,w.day+p.days);
+  const after=modWorldFinance.round9(modWorldFinance.budgetForecast(w,t).closing-p.cost-remaining*q.annual);
+  return {...q,after,downside};
  }
  function standReview(w,t){
   const games=w.fixtures.filter(f=>f.h===t.id&&f.sales9);

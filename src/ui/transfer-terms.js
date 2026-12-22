@@ -35,7 +35,7 @@ function knowledge20(w,p,focus){
  if(!w.globe20||!p.id)return '';
  const personality=n>=48?modWorldDeals.character20(p):'Persoonlijkheid nog onbekend';
  const role=modWorldDeals.roles17[modWorldDeals.fitRole(w.teams[w.club],p)];
- return '<div class="report20"><strong>'+(own?'Spelersdossier':'Scoutingsrapport · '+n+'%')+'</strong><small>'+personality+'</small>'+
+ return '<div class="report20"><strong>'+(own?'Spelersdossier':'Scoutingsrapport · '+Math.round(n)+'%')+'</strong><small>'+personality+'</small>'+
  (own?'':'<small>Verwachte rol · '+role+'<br>Geschatte rating '+grade20(w,p,'rating')+' · potentieel '+grade20(w,p,'potential')+'</small>')+
  (own||w.unemployed20?'':advice21(w,p,n,focus))+(own&&m?.request?'<small>Verzoek · '+m.request+'</small>':'')+
  (own&&m?.raise?'<small>Wil bij verlenging een grotere rol.</small>':'')+

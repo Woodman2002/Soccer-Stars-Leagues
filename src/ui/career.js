@@ -3027,11 +3027,11 @@ function bid29(p){
  const limit=q&&modWorldMarket.permitBid11(w,me(),Math.round(fee),q.fee,q.weekly);
  const message=!limit?'':!q.willing?'Interesse lijkt laag.':!limit.ok||q.fee+fee>me().cash?'Dit voorstel lijkt buiten je budget te vallen.':'Dit lijkt betaalbaar. De uiteindelijke voorwaarden kunnen afwijken.';
  return '<div class="hub29">'+(!t&&p.school29&&!p.school29[4]?quiet('Na zijn opleiding bij '+name(p.school29[0])+' zoekt hij als transfervrije speler zijn eerste profcontract.'):'' )+compareBtn29(p)+
- '<details class="fold29"><summary>Scoutadvies · '+obs.n+'% informatie</summary>'+
+ '<details class="fold29"><summary>Scoutadvies · '+Math.round(obs.n)+'% informatie</summary>'+
  statRow29('Sterk · '+attributes[keys[0]],range20(p,keys[0]))+
  statRow29('Aandacht · '+attributes[keys.at(-1)],range20(p,keys.at(-1)))+
  statRow29('Perspectief',range20(p,'potential'))+
- (prior?.outlook29?statRow29('Bij rapport · '+prior.basis29+'% info',prior.outlook29.join('–')):'')+
+ (prior?.outlook29?statRow29('Bij rapport'+(Number.isFinite(prior.basis29)?' · '+Math.round(prior.basis29)+'% info':''),prior.outlook29.join('–')):'')+
  (tr.first?statRow29('Gevolgd sinds S'+tr.first.year+' · '+dateLabel(tr.first,tr.first.day),modCoreMatchStats.minuteText21(tr.minutes)+' min gespeeld'):'')+
  observeHealth29(p)+(q?statRow29('Looneis per week',cash(q.weekly))+statRow29('Tekengeld indicatief',cash(q.fee))+
  statRow29(t?'Waarde + tekengeld':'Transfersom',cash(t?fee+q.fee:0))+quiet(message+(t?' De marktwaarde is geen vraagprijs.':' Zonder transfersom blijven loon en tekengeld verschuldigd.')):'')+
@@ -3047,7 +3047,7 @@ function comparison29(){
   return [p.name,(t?.name||'Vrij')+(school?' · jeugd':''),p.age,p.profile,school&&own?overall(p):range20(p,'rating'),range20(p,'potential'),
     ...Object.keys(attributes).map(score),form.n?form.mean.toFixed(1).replace('.',','):'–',p.med12?.injuries?.length||0,
     school?'–':cash(value(p)),cash(own?wage(p):q.weekly),own&&!school?'–':cash(q.fee),modWorldDeals.roles17[modWorldDeals.fitRole(me(),p)],
-    school?'Eerste contract':own?'Eigen club':q.willing?'Staat open':'Laag',school&&own?'Eigen jeugd':modWorldMarket.scouting20(w,p)+'%']
+    school?'Eerste contract':own?'Eigen club':q.willing?'Staat open':'Laag',school&&own?'Eigen jeugd':Math.round(modWorldMarket.scouting20(w,p))+'%']
  };
  const pair=pick.map(calc);
  const labels=['Speler','Club','Leeftijd','Profiel','Rating','Perspectief',...Object.values(attributes),'Cijfer¹','Blessures²','Waarde','Weekloon³','Tekengeld³','Rol','Interesse','Informatie'];
@@ -3156,7 +3156,7 @@ function reports21(){
   if(!p)return line15(esc(r.name),'','Niet meer beschikbaar');
   if(t===me())return line15(esc(p.name),'Eigen club','Bekijk profiel','player:'+t.roster.indexOf(p));
   const owner=t?.id||'free';
-  return line15(esc(p.name),range20(p,'rating'),esc(t?.name||'Transfervrij')+' · '+amount15(value(p))+' · '+modUiTransferTerms.scouting20(w,p)+'%'+(owner!==r.owner?'<br>Van club veranderd':'')+'<br>Perspectief '+range20(p,'potential')+(r.outlook29&&r.outlook29.join('–')!==range20(p,'potential')?' · eerder '+r.outlook29.join('–'):''),'bid:'+owner+':'+p.id)
+  return line15(esc(p.name),range20(p,'rating'),esc(t?.name||'Transfervrij')+' · '+amount15(value(p))+' · '+Math.round(modUiTransferTerms.scouting20(w,p))+'%'+(owner!==r.owner?'<br>Van club veranderd':'')+'<br>Perspectief '+range20(p,'potential')+(r.outlook29&&r.outlook29.join('–')!==range20(p,'potential')?' · eerder '+r.outlook29.join('–'):''),'bid:'+owner+':'+p.id)
  };
  const list=(w.reports15||[]).filter(x=>x.club===w.club).map((x,i)=>{
   const title=x.focused21?'Speler gevolgd':({anchor:'Anker',creator:'Spelverdeler',shooter:'Afmaker',talent:'Talent'})[x.need21]||attributes[x.attr21]||'Opdracht';

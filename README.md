@@ -6,6 +6,8 @@ Nederlandstalig schijfjesvoetbal met clubcarrière, los duel, pass & play, oefen
 
 Open **Menu → Clubbeheer → Accommodatie**. Tik op een van de zes voorzieningen voor de werking, jaarlast en bouwtijd. Het niveau geeft de mogelijkheden aan. De gekleurde balk toont de technische staat. Een blauwe balk verschijnt tijdens een project. Een renovatie herstelt de staat. Een extra vak vergroot het stadion.
 
+Bij het stadion en de commerciële voorzieningen staat de geschatte nettoverandering per jaar naast de bouwsom. Tik op **Hoe is dit berekend?** voor de kosten, het effect van 15% minder vraag en de gemiste inkomsten tijdens de bouw. Sportieve verbeteringen tonen wat ze je spelers en staf kunnen opleveren.
+
 Als trainer kun je met het bestuur overleggen. Als eigenaar beslis je zelf via **Organisatie** en kun je ook de prijzen en het onderhoudsbeleid kiezen. Bekijk andere clubs via **Wereld → Clubprestige → clubprofiel → Voorzieningen**.
 
 Lees het [spel- en testverslag](docs/verslag-2.37.md) en de [stadionlijst met bronnen en spelcapaciteiten](docs/stadions-2.37.md).
