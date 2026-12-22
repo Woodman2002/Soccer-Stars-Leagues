@@ -389,7 +389,20 @@ def practice(page,evidence):
     page.screenshot(path=evidence/"twee-vingers.png")
     touch.send("Cancel")
     expect(profile).to_have_count(0)
-    report("Oefenveld", cancels=4, multiTouch=True, maxPower=True)
+    # A second contact on the disc holds the original power. Moving
+    # the supporting thumb at the same time must not change that power.
+    partial=field(355,248)
+    touch.send("Start",start)
+    touch.send("Move",partial)
+    expect(power).to_have_text("76%")
+    touch.send("Start",partial,start)
+    touch.send("Move",field(335,248),field(475,267))
+    expect(power).to_have_text("76%")
+    touch.send("Move",field(375,248),field(475,228))
+    expect(power).to_have_text("76%")
+    touch.send("Cancel")
+    expect(profile).to_have_count(0)
+    report("Oefenveld", cancels=5, multiTouch=True, maxPower=True, fineAim=True)
     # Headless tabs stay visible. Exercise the app's visibility handler explicitly.
     touch.send("Start",start)
     touch.send("Move",pull)

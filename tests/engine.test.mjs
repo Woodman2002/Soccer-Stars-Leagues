@@ -163,16 +163,47 @@ test('een aftrap die direct het doel in gaat geeft de aftrap aan de andere ploeg
   assert.ok(m.kick&&m.turn===1);
 });
 
+test('het volledige duel uit 2.38 blijft met de oorspronkelijke zetten exact afspeelbaar',()=>{
+  const m=game();
+  m.coaches17=[true,true];
+  const shots=[
+    [2,-0.7103601223085201,0.859375,3061245619],
+    [8,-1.9870573533955442,0.4765625,3906665062],
+    [0,-1.304321949927905,1,41225819],
+    [5,2.5906972593584077,0.87578125,3518606282],
+    [0,0.15559774935232468,0.594140625,2056284923],
+    [7,-0.10649466622338281,0.203125,1386376986],
+    [9,3.3244366704653894,0.859375,2221745164],
+    [4,1.8435693416275432,1,3698077107],
+    [7,-0.9934951126736953,0.859375,1031245988],
+    [4,-0.34577277633849923,1,480524948],
+    [9,-3.0121314178649388,0.594140625,3300222643]
+  ];
+  for(const [slot,angle,power,digest] of shots){
+    if(m.phase==='break'){
+      for(const side of [0,1])M.autoSub(m,side);
+      M.resumeHalf(m);
+    }
+    M.advanceAim(m,main.core_clock.preparation(m));
+    M.autoSub(m,m.turn);
+    assert.ok(M.shoot(m,{slot,angle,power}));
+    while(m.phase==='rolling')M.tick(m);
+    assert.equal(m.lastShot.digest23,digest);
+    replay.replayFrames(m.lastShot);
+  }
+  assert.deepEqual([m.phase,m.winner,m.score,m.count],['done',null,[1,1],11]);
+});
+
 test('volledig duel, identieke simulatie in beide workers en hervatten', () => {
   const auto = AI.simulate(game());
-  assert.deepEqual([auto.winner,auto.score,auto.count],[null,[1,1],11]);
+  assert.deepEqual([auto.winner,auto.score,auto.count],[0,[1,0],8]);
   const m = game();
   M.shoot(m,AI.chooseShot(m,65));
   for (let i=0;i<20;i++) M.tick(m);
   const saved = structuredClone(m);
   const result = AI.simulate(m);
   assert.deepEqual(round.core_ai.simulate(saved),result);
-  assert.deepEqual([result.phase,result.winner,result.score,result.count],['done',1,[0,1],10]);
+  assert.deepEqual([result.phase,result.winner,result.score,result.count],['done',0,[1,0],10]);
   const shots = replay.load21({film21:replay.pack21(result)}).shots20;
   assert.equal(shots.length,result.count);
   for (const shot of shots) replay.replayFrames(shot);

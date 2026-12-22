@@ -112,3 +112,84 @@ test('een grove inschatting plaatst een schijf niet door de achterwand',()=>{
     assert.equal(trace.trials.find(direct).angle,visible.angle);
   }
 });
+
+test('een op papier veilige aftrap kan bij een kleine afwijking een directe tegenkans geven',async()=>{
+  const {core_clock:K}=await engine();
+  // Two actual openings recorded in 2.38. The central prediction alone
+  // sees no scoring reply. Play both continuations against the same coach.
+  for(const [seed,slot,angle,power] of [[24072,3,.6987953240874635,.671875],[24084,0,-.8049111612458321,.31640625]]){
+    const m=M.createMatch(make('c68',seed),make('c102',seed+7),{seed,first:0,perHalf:20});
+    M.setupCoaches(m,[]);m.coaches17=[true,true];
+    const prepare=game=>{
+      M.advanceAim(game,K.preparation(game));
+      M.autoSub(game,game.turn);
+    };
+    prepare(m);
+    const before=structuredClone(m),trace=read(m);
+    assert.deepEqual(m,before);
+    const risky=trace.finalists.find(a=>a.slot===slot&&a.angle===angle&&a.power===power);
+    assert.equal(risky.reply.goal,-1);
+    assert.equal(risky.risk.samples,4);
+    assert.ok(risky.counter321>0);
+    const best=trace.finalists[0];
+    assert.equal(best.counter321??0,0);
+    assert.ok(best.score>risky.score);
+    assert.deepEqual(round.direct13(m),trace.chosen);
+    assert.deepEqual(ui.direct13(m),trace.chosen);
+    function afterReply(first){
+      const game=structuredClone(m);
+      const play=action=>{
+        assert.ok(M.shoot(game,action));
+        while(game.phase==='rolling')M.tick(game);
+      };
+      play(first);
+      assert.equal(game.turn,1);
+      assert.equal(game.kick,false);
+      prepare(game);
+      play(A.direct13(game));
+      return game.score;
+    }
+    assert.deepEqual(afterReply({slot,angle,power}),[0,1]);
+    assert.deepEqual(afterReply(trace.chosen),[0,0]);
+  }
+});
+
+test('de extra inschatting van de aanloop volgt de mensen en de beschikbare bedenktijd',()=>{
+  const seeds=[121,221,321];
+  for(const seed of seeds){
+    const low=fixture('c33',seed),high=fixture('c68',seed);
+    const counts=m=>[...new Set(read(m).finalists.filter(e=>e.risk).map(e=>e.risk.samples))];
+    assert.deepEqual(counts(low),[2]);
+    assert.deepEqual(counts(high),[4]);
+    // Keep the shirt and the club record, exchange the playing personnel
+    // and coach. Neither side gets a permanent depth of analysis.
+    for(const key of ['roster','boss20','staff20','manager']){
+      const a=low.teams[0],b=high.teams[0];
+      [a[key],b[key]]=[b[key],a[key]];
+    }
+    for(const m of [low,high])M.resetBoard(m);
+    assert.deepEqual(counts(low),[4]);
+    assert.deepEqual(counts(high),[2]);
+    M.advanceAim(low,1);
+    assert.deepEqual(counts(low),[2]);
+  }
+});
+
+test('een kortere kaats kan nog voor rust een counter toelaten als de hoofdzet zou uitrollen',async()=>{
+  const {core_clock:K}=await engine();
+  const seed=24084;
+  const m=M.createMatch(make('c68',seed),make('c102',seed+7),{seed,first:0});
+  M.setupCoaches(m,[]);m.coaches17=[true,true];
+  M.advanceAim(m,K.preparation(m));
+  M.autoSub(m,0);
+  m.clock.elapsed=K.boundary(m)-275;
+  const trace=read(m);
+  const exposed=trace.finalists.find(a=>a.slot===1&&a.angle===.4728149478646846&&a.power===.37890625);
+  assert.ok(exposed.steps>trace.left);
+  assert.equal(exposed.reply,undefined);
+  assert.equal(exposed.counter321,1);
+  assert.ok(exposed.threat>0&&exposed.threat<530);
+  m.clock.elapsed=K.boundary(m)-K.reaction(m,1);
+  const last=read(m);
+  assert.ok(last.finalists.every(a=>!a.reply&&!a.counter321&&!a.threat));
+});

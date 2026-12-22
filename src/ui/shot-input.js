@@ -1,7 +1,7 @@
 // ui/shot-input.js
 const modUiShotInput=(()=>{
 // Distances use pitch units, including on rotated and high-DPI screens.
-const fullPull=153, engageRadius=22, minPower=.035;
+const fullPull=153, engageRadius=22, minPower=.035, fineLever=1000;
 // Device preferences only affect gestures and feedback. Keep the dead zone,
 // angle and the legal power range unchanged, including during a shoot-out.
 const settings=[['normaal',1],['hoog',.75],['laag',1.25]];
@@ -92,6 +92,7 @@ function bindShotInput(canvas,{project,select,legal,preview,submit,deselect,cent
    }
    // Track the holding finger even while the other one is steering.
    g.distance=d;g.rawAngle=Math.atan2(dy,dx);
+   if(g.sight?.fineAngle!=null)return;
    if(g.sight?.moved){
     // Both fingers may steer. Do not turn tiny movements of the
     // supporting thumb into unwanted corrections during precision work.
@@ -113,6 +114,13 @@ function bindShotInput(canvas,{project,select,legal,preview,submit,deselect,cent
      g.angle=g.rawAngle;
     }
    }
+  }else if(id===g.sight?.id&&g.sight.fineAngle!=null){
+   // A second touch on the disc has no reliable polar angle. Slide
+   // across the original arrow instead. Measure from the start so the
+   // correction is reversible and independent of touch sampling rate.
+   const {fineAngle,start}=g.sight;
+   const across=(point.y-start.y)*Math.cos(fineAngle)-(point.x-start.x)*Math.sin(fineAngle);
+   g.angle=wrap(fineAngle+across/fineLever);
   }else if(id===g.sight?.id){
    const a=g.sight,b=center?.(g.slot)||g.origin;
    if(!a.moved&&Math.hypot(point.x-a.start.x,point.y-a.start.y)<5)return;
@@ -149,8 +157,11 @@ function bindShotInput(canvas,{project,select,legal,preview,submit,deselect,cent
   const point=project(e);if(!point)return;
   if(grip){
    if(e.pointerType!=='touch'||!grip.touch||grip.sight||grip.hold!==grip.pull||e.pointerId===grip.pull)return;
-   if(grip.engaged)grip.sight={id:e.pointerId,start:point};
-   else{
+   if(grip.engaged){
+    const b=center?.(grip.slot);
+    const fineAngle=b&&Math.hypot(point.x-b.x,point.y-b.y)<=b.r?grip.angle:null;
+    grip.sight={id:e.pointerId,start:point,fineAngle};
+   }else{
     // Stationary first finger on the rim: the second can pull in clear space.
     grip.home=grip.origin;grip.pull=e.pointerId;grip.origin=point;
    }
@@ -179,7 +190,7 @@ function bindShotInput(canvas,{project,select,legal,preview,submit,deselect,cent
  canvas.onpointerup=e=>{
   if(!grip||!consistent())return;
   if(e.pointerId===grip.sight?.id){
-   if(grip.sight.moved){
+   if(grip.sight.moved||grip.sight.fineAngle!=null){
     grip.resume={distance:grip.distance,offset:grip.angle-grip.rawAngle};
    }
    grip.sight=null;return;

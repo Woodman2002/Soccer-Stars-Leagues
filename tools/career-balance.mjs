@@ -7,9 +7,8 @@ import {engine} from '../tests/bundle.mjs';
 
 const [count='32',start='23901',...only]=process.argv.slice(2);
 const n=Number(count),firstSeed=Number(start);
-const pairs=[['c68','c33'],['c230','c68'],['c23','c33'],['c23','c16'],['c23','c0']];
+const pairs=only.length?only.map(key=>key.split('-')):[['c68','c33'],['c230','c68'],['c23','c33'],['c23','c16'],['c23','c0']];
 assert.ok(Number.isSafeInteger(n)&&n>0&&Number.isSafeInteger(firstSeed)&&firstSeed>0);
-assert.ok(only.every(key=>pairs.some(pair=>pair.join('-')===key)));
 const {world_career:C,world_competitions:T,core_ai:A,data_clubs:{clubs}}=await engine();
 
 function play(seed,ids,selection){
@@ -47,7 +46,7 @@ function play(seed,ids,selection){
 }
 
 for(const pair of pairs){
-  if(only.length&&!only.includes(pair.join('-')))continue;
+  assert.ok(pair.length===2&&pair[0]!==pair[1]&&pair.every(id=>clubs.some(c=>c.id===id)),'Ongeldig clubpaar');
   const selection=createHash('sha256');
   const teams=pair.map(id=>({name:clubs.find(c=>c.id===id).name,goals:0,attempts:0,onTarget:0,winsBy3Plus:0,cleanSheets:0}));
   let wins=0,draws=0,losses=0;

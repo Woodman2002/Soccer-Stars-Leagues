@@ -1018,33 +1018,53 @@ function chooseShot(m,level=null,weights=defaultWeights,trace=null){
    (e.copy[10].x-board[10].x)*(side?-1:1)>0);
   if(direct&&!finalists.includes(direct))finalists.push(direct);
  }
+ // The main reply carries at least half the weight. Include confirmed
+ // counters from neighbouring contacts without pricing a goal twice.
+ const replyWeight=weights.reply*(1.15-.26*plan.buildup+plan.protect*.64-plan.chase*.23);
+ function weighReply(entry,danger){
+  if(entry.exposure&&(!entry.reply||entry.reply.goal<0))danger+=read*entry.exposure*(530-danger)/2;
+  if(trace)entry.threat=danger;
+  entry.score-=replyWeight*danger;
+ }
  for(const entry of finalists){
   if(entry.goal>=0)continue;
   // Even a gentle pass can leave an opponent unmarked in front of goal.
   const a=entry.a,player=active(m,a.slot);
   if(!m.decider&&(a.power>.50||ourDepth<62||dist(entry.copy[10],board[10])>BALL)){
    const radius=contactSpread*read+(1-read)*(1.1+(100-modCorePlayers.precision12(player))*.048);
-   let worst=0,avg=0,concede=0;
-   for(const sign of [-1,1]){
-    const trial=nearbyShot(board,a,player,sign,radius);
+   let worst=0,avg=0,concede=0,exposed=0;
+   // With the same study as for combinations, check both sides of
+   // the ball and of the approach. A small miss can leave it in place,
+   // a wider one can hit a marker before it reaches the ball.
+   const detailed=read>.5;
+   const probes=detailed?[[radius*.5,10],[radius*1.5,a.slot]]:[[radius,10]];
+   const samples=2*probes.length;
+   for(const [spread,contact] of probes)for(const sign of [-1,1]){
+    const trial=nearbyShot(board,a,player,sign,spread,contact);
     const {goal,steps}=settle(trial);
     // A kickoff through either goal gives the other team a new kickoff.
     let value=goal<0?surface(trial,side,plan,weights):m.kick?-100:goal===side?150:-360;
     if(goal<0&&steps+replyTime<left&&read>.1&&counterLane321(m,trial,1-side,opposition,contactSpread)){
-     value-=read*weights.reply*530;
+     if(detailed)exposed++;
+     else value-=read*weights.reply*530;
      if(trace)entry.counter321=(entry.counter321||0)+1;
     }
     if(!m.kick&&goal===1-side)concede++;
     const loss=clamp(entry.score-value,0,320);
-    worst=Math.max(worst,loss);avg+=loss/2;
+    worst=Math.max(worst,loss);avg+=loss/samples;
    }
-   if(trace)entry.risk={worst,avg,concede};
-   entry.score-=(.08*worst+.12*avg+concede*(108+plan.protect*39))*(.65+level*.005)*clamp(1+.65*plan.protect-.66*plan.chase+(.5-plan.riskAppetite)*.32,.35,1.65);
+   entry.exposure=exposed/samples;
+   if(trace)entry.risk={worst,avg,concede,samples};
+   entry.score-=(.08*worst+.12*avg+concede/probes.length*(108+plan.protect*39))*(.65+level*.005)*clamp(1+.65*plan.protect-.66*plan.chase+(.5-plan.riskAppetite)*.32,.35,1.65);
   }
   // Reserve at least the opponent's reaction time. A route for our
   // next turn needs both players to aim and both moves to finish.
   const spent=entry.steps+replyTime;
-  if(spent>=left)continue;
+  if(spent>=left){
+   // A shorter deflection may still allow a reply before the whistle.
+   if(entry.exposure)weighReply(entry,0);
+   continue;
+  }
   const replies=explore(m,entry.copy,1-side,search,Math.round(10+11*read),false,weights,opposition,{spent});
   const reply=replies[0];if(!reply)continue;
   entry.reply=reply;
@@ -1089,8 +1109,7 @@ function chooseShot(m,level=null,weights=defaultWeights,trace=null){
   const next=replies.find(x=>x.a.slot!==reply.a.slot||dist(x.copy[10],reply.copy[10])>2*BALL);
   const danger=reply.goal===1-side?counterThreat(m,entry.copy,1-side,replies,opposition,weights):
    reply.goal===side?-90:next?.goal<0 ? .8*reply.score+.2*next.score : reply.score;
-  if(trace)entry.threat=danger;
-  entry.score-=weights.reply*(1.15-.26*plan.buildup+plan.protect*.64-plan.chase*.23)*danger;
+  weighReply(entry,danger);
  }
  finalists.sort((a,b)=>b.score-a.score);
  // A third ply only for credible continuations. No access to the actual

@@ -2,6 +2,12 @@
 
 Nederlandstalig schijfjesvoetbal met clubcarrière, los duel, pass & play, oefenveld, eigen competitie en landentoernooi. Het spel draait volledig in de browser. GitHub `main` bevat de bron, de bouwstap en één gecontroleerde distributie voor Pages.
 
+## Fijn richten en counters voorkomen in 2.39
+
+Wil je op je telefoon een kleine correctie maken? Trek de pijl tevoorschijn, houd je eerste vinger stil en leg je tweede vinger op de geselecteerde schijf. Schuif dwars op de pijl naar de kant waar je de punt wilt hebben. De kracht blijft gelijk. Met de eerste vinger laat je het schot los.
+
+Bij de aftrap en de opbouw kan de computer nu ook inschatten wat er gebeurt als de schijf een tegenstander net anders raakt. Een ploeg met genoeg spelinzicht en bedenktijd kan daardoor een bal kiezen die bij een mislukte pass minder ruimte laat voor een counter. Zie het [spel- en testverslag van 2.39](docs/verslag-2.39.md).
+
 ## Hoe sterk speelt de tegenstander in 2.38?
 
 Kies **Los duel → Tegenstander → Clubtrainer** voor het niveau dat bij de huidige ploeg hoort. De trainer en de spelers op het veld bepalen samen hoeveel lastige schoten, passes en tegenzetten de computer onderzoekt. Hun inschatting van de bal en de schijven telt vooral bij een dun raakpunt of een lange kaats. Ook een kleine club kan een vrije kans afmaken.
