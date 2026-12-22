@@ -22,6 +22,10 @@ test('Alle stadiongeluiden, clubkeuze, voorrang, afwisseling en pauze',async()=>
  const ready=()=>new Promise(resolve=>setImmediate(resolve));
  const local=()=>started.filter(x=>x.buffer.key.startsWith('roda'));
  const match=(id='c23')=>({m:{teams:[{id},{id:'c23'}]}});
+ function checkBoost(source,base,db){
+  const actual=20*Math.log10(source.amp.gain.value/base);
+  assert.ok(Math.abs(actual-db)<1e-8,`${source.buffer.key} verwacht +${db} dB, kreeg ${actual} dB`);
+ }
  api.unlockSound();
  api.openingWhistle();
  await ready();
@@ -49,7 +53,7 @@ test('Alle stadiongeluiden, clubkeuze, voorrang, afwisseling en pauze',async()=>
  advance(1000);
  const song=local().at(-1);
  assert.equal(song.buffer.key,state.terrace.last+'.mp3');
- assert.equal(song.amp.gain.value,.046*.625);
+ checkBoost(song,.092*.5*.625,2);
  assert.equal(started.find(s=>s.buffer.key==='smallBed.mp3').amp.gain.value,.075*.625);
  api.stadium('ball');
  assert.equal(started.at(-1).amp.gain.value,.72);
@@ -58,7 +62,7 @@ test('Alle stadiongeluiden, clubkeuze, voorrang, afwisseling en pauze',async()=>
  const goal=local().at(-1);
  assert.equal(goal.buffer.key,'rodaGoal.mp3');
  assert.equal(goal.when,ctx.currentTime+.35);
- assert.equal(goal.amp.gain.value,.03);
+ checkBoost(goal,.06*.5,2);
  api.stadium('awayGoal');
  assert.ok(goal.stopped);
  assert.equal(local().length,2);
@@ -108,6 +112,7 @@ test('Alle stadiongeluiden, clubkeuze, voorrang, afwisseling en pauze',async()=>
   api.crowdBed(true);
   advance(900);
   assert.equal(started.at(-1).buffer.key,(last===first?second:first)+'.mp3');
+  checkBoost(started.at(-1),.092*.8*.5,started.at(-1).buffer.key==='feyenoord.mp3'?2:4);
  }
 
  const ajax=match('c2');
@@ -202,7 +207,7 @@ test('Alle stadiongeluiden, clubkeuze, voorrang, afwisseling en pauze',async()=>
   advance(1);
   assert.equal(api.discontent(late,true),false);
   assert.equal(started.at(-1).buffer.key,'schaam.mp3');
-  assert.ok(started.at(-1).amp.gain.value>0);
+  assert.equal(started.at(-1).amp.gain.value,.8*.5*(.17*(side?.65:1)));
   assert.equal(api.protest(structuredClone(s),coach),false);
   api.stadium('goal');
   assert.ok(started.at(-2).stopped);
@@ -218,6 +223,7 @@ test('Alle stadiongeluiden, clubkeuze, voorrang, afwisseling en pauze',async()=>
    for(let j=0;j<3000&&started.length===before;j++)advance(1);
    assert.equal(started.length,before+1);
    assert.ok(started.at(-1).buffer.key.startsWith(id==='c4'?'twente':'roda'));
+   checkBoost(started.at(-1),.092*.8*.5,2);
    started.at(-1).onended();
    await ready();
   }
@@ -260,6 +266,29 @@ test('Alle stadiongeluiden, clubkeuze, voorrang, afwisseling en pauze',async()=>
  assert.equal(small[3],big[3]);
  assert.deepEqual(await mix(0,20000),[.72]);
  assert.ok((await mix(undefined,20000)).every(v=>v>0&&v<=1));
+ // Dezelfde thuiszang volgt het aantal fans, de bezettingsgraad en de volumeknop.
+ async function benfica(attendance,capacity,factor){
+  api.stopStadium();
+  api.homeCrowd(match('c238'),{attendance,capacity});
+  await ready();
+  const before=started.length;
+  api.crowdBed(true);
+  advance(900);
+  if(!factor)return assert.equal(started.length,before);
+  const song=started.at(-1);
+  assert.equal(song.buffer.key,'benfica.mp3');
+  checkBoost(song,.092*factor,4);
+ }
+ assert.equal(api.crowdLabel(),'zacht');
+ await benfica(40000,40000,.5);
+ api.cycleCrowd();
+ await benfica(40000,40000,1);
+ await benfica(2500,2500,.625);
+ await benfica(2500,10000,.625*.5);
+ await benfica(0,40000,0);
+ await benfica(undefined,undefined,.8);
+ api.cycleCrowd();
+ await benfica(40000,40000,0);
  const audible=new Set(started.filter(s=>s.initialGain>0||s.amp.gain.value>0).map(s=>s.buffer.key));
  const files=readdirSync('public/assets/sound').filter(k=>k.endsWith('.mp3'));
  assert.deepEqual(files.filter(k=>!audible.has(k)),[]);

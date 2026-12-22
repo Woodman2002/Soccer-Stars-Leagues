@@ -184,3 +184,33 @@ test('trainer ontwerpt eigen vormen en bewaart alleen daadwerkelijk gebruikte pl
   }
   assert.deepEqual(m.open18,before);
 });
+
+test('twee trainers kunnen met dezelfde vijf zelfstandig verschillende vrije openingen ontwerpen',()=>{
+  const seed=321;
+  const m=M.createMatch(U.teamFrom(D.clubs[25],seed),U.teamFrom(D.clubs[233],seed+7),{seed,first:1});
+  const team=m.teams[1];
+  team.formation=F.forms.Balans;
+  const designs=[];
+  for(const id of ['trainer1','trainer4']){
+    team.boss20={id,values32:{risk:45,direct:68,stubborn:32}};
+    const original=structuredClone(m),plan=F.adapt21(m,1,true);
+    assert.deepEqual(m,original);
+    assert.ok(F.legal(plan.points));
+    assert.ok(F.centreLanes(plan.points).some(Boolean));
+    assert.equal(new Set(plan.points.map(([x])=>x)).size,5);
+    assert.ok(!Object.values(F.forms).some(p=>F.same18(p,plan.points)));
+    assert.deepEqual(round.core_formations.adapt21(m,1,true),plan);
+    assert.deepEqual(ui.core_formations.adapt21(m,1,true),plan);
+    const replay=structuredClone(m);
+    replay.seed+=1;
+    replay.board[10].y+=12;
+    F.plan21(replay,0,F.forms['Alles vooruit']);
+    assert.deepEqual(F.adapt21(replay,1,true),plan);
+    designs.push(plan.points);
+  }
+  // Een andere speler op dezelfde plek of alleen spiegelen telt niet.
+  const {W,H,R}=main.core_physics;
+  for(const other of [designs[1],F.mirror17(designs[1])]){
+    assert.ok(designs[0].some(([x,y])=>other.every(([u,v])=>Math.hypot((u-x)*W,(v-y)*H)>R)));
+  }
+});

@@ -233,3 +233,25 @@ test('een uitslag van dezelfde speeldag is afgeschermd tot en met de echte schot
   }
   for(const sample of outcomes.slice(1))assert.deepEqual(sample,outcomes[0]);
 });
+
+test('twee vergelijkbare aanlopen vragen meer bedenktijd bij een afgeschermd doel',()=>{
+  const m=scene(25,[0,0]);
+  const points=[[420,300],[120,36],[102,366],[125,270],[233,40],
+    [771,240],[657,36],[213,411],[111,105],[720,396],[540,240]];
+  points.forEach(([x,y],i)=>Object.assign(m.board[i],{x,y}));
+  const single=K.preparation(m);
+  // De eerste aanloop en het zicht op doel blijven gelijk. Vanaf de
+  // andere kant ontstaat een spiegelbeeldige mogelijkheid.
+  Object.assign(m.board[1],{x:420,y:180});
+  const choice=K.preparation(m);
+  assert.ok(choice>single&&choice<K.turnLimit(m));
+  assert.equal(choice,round.core_clock.preparation(m));
+  assert.equal(choice,ui.core_clock.preparation(m));
+  M.advanceAim(m,Math.floor(choice/2));
+  const saved=structuredClone(m);
+  saved.seed+=1;
+  assert.equal(K.preparation(saved),choice);
+  assert.equal(decide(saved).trace.study,1);
+  m.board[1].off21=true;
+  assert.equal(K.preparation(m),single);
+});

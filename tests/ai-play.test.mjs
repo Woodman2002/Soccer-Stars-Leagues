@@ -158,3 +158,39 @@ test('de bedenktijd volgt de vrije schietlijn en blijft stabiel bij hervatten',a
   }
   assert.ok(times[0]<times[1]&&times[1]<times[2],times.join('/'));
 });
+
+test('een pass uit de hoek krijgt ook een controle op de tegenzet en het vervolg',async()=>{
+  const {core_clock:K,data_clubs:{clubs}}=await engine();
+  // Benaderde veldpositie uit Emmen–Tubize, op het waarnemingsraster.
+  // Een schijf bij de achterlijn dekt de bal aan de binnenkant af.
+  const seed=1563;
+  const m=M.createMatch(U.teamFrom(clubs[25],seed),U.teamFrom(clubs[233],seed+7),{seed,first:1});
+  M.setupCoaches(m,[0]);m.coaches17=[false,true];
+  m.kick=false;m.count=14;m.clock.elapsed=21*m.clock.regular/90;
+  const points=[[39,387],[264,108],[153,366],[264,393],[387,177],
+    [714,270],[567,189],[432,213],[99,435],[39,75],[57,459]];
+  points.forEach(([x,y],i)=>Object.assign(m.board[i],{x,y}));
+  Object.assign(M.active(m,8),{power:38,aim:42,fit:81});
+  M.advanceAim(m,K.preparation(m));
+  const before=structuredClone(m),trace={},a=A.direct13(m,trace),best=trace.finalists[0];
+  assert.deepEqual(m,before);
+  assert.deepEqual(round.direct13(m),a);
+  // De harde bal blijft beschikbaar. Hier overleeft ook een gedoseerde
+  // pass de beoordeling van het antwoord en biedt deze een vervolg.
+  assert.ok(trace.trials.some(t=>t.slot===a.slot&&t.power===1));
+  assert.ok(a.power<1&&best.route&&best.reply&&best.pressure>0);
+  assert.ok(best.steps+best.reply.steps+K.reaction(m,0)+K.reaction(m,1)<trace.left);
+  // Controleer de nieuwe schietlijn met de gewone spelregels. De
+  // tegenstander mag deze nog blokkeren of de bal zelf wegspelen.
+  const copy=P.cloneBoard(m.board);
+  P.launch(copy,a,U.powerLimit(M.active(m,a.slot)));
+  assert.equal(P.settle(copy).goal,-1);
+  assert.ok(Math.abs(copy[10].y-P.H/2)<P.GOAL);
+  assert.ok(Math.abs(copy[10].y-m.board[10].y)>P.BALL);
+  P.launch(copy,best.route,U.powerLimit(M.active(m,best.route.slot)));
+  assert.equal(P.settle(copy).goal,m.turn);
+  // Geen vervolgkans meetellen als er alleen nog tijd is voor het schot zelf.
+  m.clock.elapsed=K.boundary(m)-1;
+  const late={};A.direct13(m,late);
+  assert.ok(late.finalists.every(e=>!e.route&&!e.pressure&&!e.reply));
+});

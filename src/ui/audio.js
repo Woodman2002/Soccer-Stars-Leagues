@@ -275,7 +275,13 @@ const homeSounds=new Map([
  ['c98',{songs:['dresden']}],
  ['c103',{songs:['realMadrid']}],
  ['c171',{songs:['marseille']}],
- ['c23',{goal:'rodaGoal',songs:['rodaTrom','rodaKlap','rodaForza','rodaKoor','rodaMarkt']}]
+ ['c23',{goal:'rodaGoal',goalGain:.06*10**(2/20),songs:['rodaTrom','rodaKlap','rodaForza','rodaKoor','rodaMarkt']}]
+]);
+// EBU R128 per MP3. Opnamen boven −20 LUFS krijgen +2 dB, zachtere +4 dB.
+const louderSongs=new Set([
+ 'ajaxZang','az','dresden','feyenoord','liverpool','marseille','nac','realMadrid',
+ 'rodaForza','rodaKlap','rodaKoor','rodaMarkt','rodaTrom','spartaMars','telstar',
+ 'twenteHel','twenteStad','twenteTrom','twenteVak','willemII'
 ]);
 const hasHomeSounds=id=>homeSounds.has(id);
 let club,occupancy=1,crowdGain=1,tune,matchAudio,lastSong,candidate,quietTime,threshold,previousTime;
@@ -346,6 +352,7 @@ function updateSong(t,amount,intensity){
  chant=sample(engine,master,candidate,0);
  if(chant){
   chant.local=true;
+  chant.baseGain=.092*10**((louderSongs.has(candidate)?2:4)/20);
   matchAudio.last=lastSong=candidate;
   nextStand21=t+25+noise21()*18;
  }
@@ -430,7 +437,7 @@ function playStadiumEvent(ctx,output,event,strength=1,level=1){
    stopSong();
    quietTime=0;
    threshold=-Math.log(1-noise21());
-   if(event==='goal'&&crowdGain&&club.goal)tune=sample(ctx,output,club.goal,.06*volume*occupancy,false,1,.35);
+   if(event==='goal'&&crowdGain&&club.goal)tune=sample(ctx,output,club.goal,(club.goalGain??.06)*volume*occupancy,false,1,.35);
   }
   lastGoalAt21=ctx.currentTime;
   if(chant){chant.src.stop();chant=null}
@@ -527,7 +534,7 @@ function crowdBed(active,intensity=1){
  const t=engine.currentTime,amount=audible?crowdGain*(crowdLevel===1?.5:1):0;
  if(club)updateSong(t,amount,intensity);
  const duck=t-lastGoalAt21<2.8;
- const stand=chant?.local?amount*(chant.protest?clips.schaam*chant.protest:.092):intensity>1.17&&!duck&&!tune&&!booing()?amount*clips.stands:0;
+ const stand=chant?.local?amount*(chant.protest?clips.schaam*chant.protest:chant.baseGain):intensity>1.17&&!duck&&!tune&&!booing()?amount*clips.stands:0;
  // Een tribune valt af en toe in. Geen lus van hetzelfde korte gezang.
  if(stand&&!chant&&t>=nextStand21&&(!candidate||threshold>0||!banks.get(engine)[candidate])){
   chant=sample(engine,master,'stands',0,false,.97+noise21()*.06);

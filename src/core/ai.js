@@ -259,6 +259,7 @@ function railTargets(ball,gx,r){
  return targets;
 }
 function blockers(board,start,end,ignore,radius){return blockersExcept(board,start,end,ignore,-1,radius)}
+const nearAttackingRail=(ball,gx)=>Math.min(ball.y,H-ball.y)<68&&Math.abs(gx-ball.x)<W*.44;
 function candidates(m,board,s,level,plan=positionPlan(m,s),deep=true){
  const R=board[s*5].r,ball=board[10],gx=s?0:W,ox=W-gx;
  const moves=[],rails=deep?railTargets(ball,gx,R):[];
@@ -317,7 +318,7 @@ function candidates(m,board,s,level,plan=positionPlan(m,s),deep=true){
     }
    }
   }
-  if(!m.decider&&toBall<330&&Math.min(ball.y,H-ball.y)<68&&Math.abs(gx-ball.x)<W*.44){
+  if(!m.decider&&toBall<330&&nearAttackingRail(ball,gx)){
    // Test going behind the last defender by way of the end of the rail.
    const inset=modCorePhysics.CORNER-(modCorePhysics.CORNER-BALL)*Math.SQRT1_2;
    const corner={x:gx+(s?1:-1)*inset,y:ball.y<H/2?inset:H-inset};
@@ -467,20 +468,27 @@ function readingTime(m){
  const board=perceived(m),s=m.turn,ball=board[10];
  const goal={x:s?0:W,y:H/2},length=dist(ball,goal)||1;
  const onLine=(s?W-ball.x:ball.x)<DEPTH&&Math.abs(ball.y-H/2)<GOAL+BALL;
- let approach=1;
+ let best=Infinity,second=Infinity;
  for(let i=5*s;i<5*s+5;i++){
   const d=board[i];if(d.off21)continue;
   const run=dist(d,ball)||1;
   const align=((ball.x-d.x)*(goal.x-ball.x)+(ball.y-d.y)*(goal.y-ball.y))/(run*length);
   const cut=m.kick?0:clamp(1-align,0,1);
   const traffic=blockers(board,d,ball,i,d.r*2);
-  approach=Math.min(approach,Math.max(0,run-d.r-BALL)/500+cut*.8+traffic);
+  const cost=Math.max(0,run-d.r-BALL)/500+cut*.8+traffic;
+  if(cost<best){second=best;best=cost}
+  else if(cost<second)second=cost;
  }
  // A direct kickoff cannot score. The central third matters there, not
  // a gap between the posts. A rescue requires checking the return route.
- const target=m.kick ? .45 : onLine?1:1-window19(board,s);
- const travel=m.kick||onLine?0:clamp((length-120)/W,0,1);
- return 1.05+1.25*approach+1.55*target+.95*travel;
+ if(m.kick)return 1.05+1.25*Math.min(1,best)+1.55*.45;
+ const target=onLine?1:1-window19(board,s);
+ const travel=onLine?0:clamp((length-120)/W,0,1);
+ // With no clear shot, compare similarly promising approaches. If one
+ // stands out there is less to weigh. Use the original costs before
+ // capping effort so two blocked routes need not look equally good.
+ const compare=Number.isFinite(second)?clamp(1-(second-best),0,1):0;
+ return 1.05+.8*Math.min(1.6,best)+(1.25+compare)*target+.95*travel;
 }
 // How much time is worth spending on a fallback if the ball stays here?
 // Look only at visible approach lanes and the exposed part of our own goal.
@@ -940,10 +948,13 @@ function chooseShot(m,level=m.teams[m.turn].manager,weights=defaultWeights,trace
  // Use the resulting positions for any action, never a reward for touching
  // a defender. A teammate also needs time to take a subsequent turn.
  if(!m.kick&&left>both){
+  // Along the attacking rail, a cutback can open a shot just as well
+  // as moving a marker. Give both the same checks against replies.
+  const rail=nearAttackingRail(board[10],side?0:W);
   const before=window19(board,side);
   let checked=0;
   if(before<.95)for(const e of ranked){
-   if(dist(e.copy[10],board[10])>BALL)continue;
+   if(!rail&&dist(e.copy[10],board[10])>BALL)continue;
    if(e.goal>=0||e.steps+both>=left||e.score<ranked[0].score-100)continue;
    const open=window19(e.copy,side);
    if(open<=before+.05)continue;

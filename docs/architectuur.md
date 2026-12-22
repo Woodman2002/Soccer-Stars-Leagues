@@ -273,3 +273,27 @@ Per versie speelden Expert en Lerend 64 duels van twee keer twee minuten met ver
 In 319 overlappende reeksen van drie eigen beurten op die borden lagen de drie tijden eerst 52 keer en daarna 40 keer binnen een halve seconde van elkaar. Drie wachttijden van minstens zeven seconden kwamen eerst 19 keer en daarna nul keer voor. De beschikbare fractie van de normale leestijd voor het zoeken bleef bij alle 2.469 beurtstarts gelijk.
 
 Met `node tools/shot-audit.mjs` scoorde Expert met spelerswaarden 72 op de lange gedekte lijn 42 van 64 keer en op de gedekte diagonaal 47 van 64 keer. Dat was 43 en 46. Op de eigen lijn lukte ruimen 53 in plaats van 52 keer. In beide reeksen gingen vier ballen in eigen doel. De metingen beschrijven deze situaties en sturen geen uitkomsten.
+
+## Versie 2.33.6
+
+### Eigen openingsplannen
+
+Bij de aftrap vergelijkt `adapt21` ook plannen waarin de trainer rond één centrale verdediger per speler een eigen diepte en zijwaartse positie verkent. Zo kan een ploeg bijvoorbeeld aan één kant drie aanspeelpunten hebben. De gewenste breedte en diepte volgen uit het wedstrijdplan. De trainer verdeelt de rollen met de kwaliteiten van de spelers die daadwerkelijk op het veld staan. De identiteit van de trainer bepaalt welke varianten hij onderzoekt. Bij losse duels zonder trainer gebruikt hij hiervoor de bestaande identiteit van de ploeg.
+
+Dezelfde beoordeling geldt voor eigen ontwerpen, bewaarde opstellingen en standaardvormen. Bij de opening tellen ook de bruikbare aanlooplijnen na de beste twee mee, met een kleiner gewicht. De trainer schat het bereik op drie plekken op de middenlijn. Hij krijgt geen inzage in de toekomstige balpositie of de nog te plaatsen opstelling van de tegenpartij. De grenzen en minimale afstand uit `clampPoint` en `legal` gelden ook in de editor. De trainer mag een vertrouwd plan hergebruiken.
+
+Voor de vergelijking met 2.33.5 zijn per basiswaarde (123, 773 en 72593) honderd losse duels en de eerste honderd competitieduels zonder de gebruikersclub in een nieuwe carrière bij Roda JC bekeken. In 242 van 300 losse AI-openingen en 501 van 600 carrièreopstellingen won een nieuw vrij ontwerp. De herkomst is in een aparte kopie gemeten en alle gekozen posities en namen kwamen overeen met de gewone spelmotor.
+
+Twee opstellingen tellen als vergelijkbaar als elke schijf binnen één schijfstraal van een bijbehorende positie staat, ook bij spiegeling of een andere volgorde. Van de 44.850 paren in de losse duels waren er eerst 835 en nu 159 vergelijkbaar. Bij de 300 aftrappende carrièreploegen steeg het gemiddelde aantal schijven dat rechtstreeks als eerste de bal kon raken van 3,60 naar 4,09. Deze aantallen zijn waarnemingen uit de proef.
+
+### Hoekspel en bedenktijd
+
+Bij de aanvallende zijrand sloeg de extra controle op een geopend schot eerder elke balverplaatsing groter dan één balstraal over. Nu kan ook een teruggelegde bal die controle krijgen. De AI weegt de mogelijke tegenzet mee. Er moet voldoende tijd over zijn voor het vervolg. De limiet op het aantal onderzochte vervolgen blijft gelijk. Met dezelfde voorbereidingstijd veranderde de keuze in 24 van 200 proeven met vijf benaderde hoekposities uit Emmen–Tubize en 40 varianten per positie (seeds 1555–1594).
+
+`readingTime` vergelijkt de twee beste aanlopen op het waargenomen bord voordat het de moeilijkheid begrenst. Bij een afgeschermd doel vragen twee gelijkwaardige opties meer afweging dan één duidelijke route. De aftrap, beurtlimiet, tactische tijdsdruk en fysica blijven ongewijzigd.
+
+Beide klokken zijn getest op dezelfde 1.982 beurtstarts uit 48 duels van twee keer twee minuten (seeds 35206–35253). Buiten aftrappen en beurten met minder dan een hele beurt over bleven er 1.465 posities over. De gemiddelde bedenktijd bedroeg in beide versies afgerond 3,97 seconden. In 797 overlappende reeksen van drie eigen schoten binnen dezelfde helft lagen de drie tijden eerst 253 keer en daarna 179 keer binnen een halve seconde van elkaar.
+
+### Stadiongeluid
+
+Van de 117 clubopnamen krijgen de 97 zachtere gezangen 4 dB extra. De 20 opnamen boven −20 LUFS krijgen 2 dB extra. De indeling volgt uit een eenmalige EBU R128-meting van de mp3-bestanden. Bij vervanging van opnamen moet de lijst `louderSongs` opnieuw worden gecontroleerd. De opkomst, bezettingsgraad en publieksinstelling blijven het uiteindelijke volume bepalen. Zonder bezoekersgegevens blijft de bestaande factor 0,8 gelden. Alleen de goaltune van Roda JC krijgt 2 dB extra via `goalGain`.

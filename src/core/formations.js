@@ -181,7 +181,7 @@ function adapt21(m,s,opening=false){
  // Can a player actually reach a loose ball without first hitting a
  // teammate? Sample the centre and both sides, never a future kickoff draw.
  function access(points,y){
-  let best=0,second=0;
+  let best=0,second=0,options=0;
   for(let k=0;k<5;k++){
    if(!range[k])continue;
    const [x0,y0]=points[k],dx=(.5-x0)*W,dy=(y-y0)*H;
@@ -191,10 +191,13 @@ function adapt21(m,s,opening=false){
    if(run>range[k])continue;
    const space=clamp((laneGap(points,k,y,range)+3)/12,0,1);
    const value=space*(.4+.6*dx/distance)*(1-.55*run/range[k]);
+   options+=value;
    if(value>best){second=best;best=value}
    else second=Math.max(second,value);
   }
-  return best+.52*second;
+  // A third approach can keep the restart playable if two lines are
+  // crowded. Give the best two routes most of the weight.
+  return best+.52*second+(opening?.18*(options-best-second):0);
  }
  // Measure cover on paths to both posts and the middle from midfield.
  // Two players screening the same line cannot increase its coverage.
@@ -325,6 +328,28 @@ function adapt21(m,s,opening=false){
      const positions=shape.map(p=>clampPoint(...p));
      consider(assign(positions));
     }
+   }
+  }
+  // Build openings without a template. Draw candidate spaces from the
+  // coach's own search, independent of the match seed and kickoff draw.
+  // Keep one central screen. Each other player can occupy a different
+  // depth and lane, including an overload on either side.
+  if(opening){
+   const space=random(modCoreRandom.hash(identity+'/opbouw'));
+   const outfield=order.slice(1);
+   for(let n=0;n<10+Math.floor(20*q);n++){
+    const depths=outfield.map((_,i)=>i===0?1:space()).sort((a,b)=>a-b);
+    const back=desired-span*depths.reduce((sum,d)=>sum+d,0)/playing;
+    const lanes=outfield.map(()=>space()-.5);
+    const mid=lanes.reduce((sum,y)=>sum+y,0)/outfield.length;
+    const spread=lanes.reduce((sum,y)=>sum+Math.abs(y-mid),0)/playing;
+    if(!spread)continue;
+    const layout=current.slice();
+    layout[order[0]]=clampPoint(back,.5);
+    outfield.forEach((slot,i)=>{
+     layout[slot]=clampPoint(back+depths[i]*span,.5+width*(lanes[i]-mid)/spread);
+    });
+    consider(layout);
    }
   }
   // Improve a promising layout one disc at a time. The original remains in
