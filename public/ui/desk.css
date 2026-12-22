@@ -2156,3 +2156,75 @@ body.match:has(#app[data-pen21]) #toast{bottom:calc(53px + env(safe-area-inset-b
 .confirm33:not([hidden]){display:flex;gap:6px;margin-bottom:8px}
 .confirm33 button{flex:1}
 #coach22 #device22 p,#deviceNote33{display:block;font-size:13px;color:#b8d2db;margin:7px 0;overflow-wrap:anywhere}
+
+/* Contract conversations share the transfer and renewal sheet. */
+#sheet .pTalk34,.openTalks34 {
+ display:grid;gap:12px;padding:14px;min-width:0;margin:16px 0;
+ background:#102036;border:1px solid #354d65;border-radius:14px;
+ font-size:14px;line-height:1.45;overflow-wrap:anywhere;scroll-margin-top:74px;
+}
+#sheet .pTalk34 [hidden],#sheet:has(.pTalk34) button[hidden] {display:none}
+#sheet .pTalk34 header {display:flex;justify-content:space-between;align-items:baseline;gap:2px 8px;flex-wrap:wrap;position:static;background:none;padding:0;border:0}
+#sheet .pTalk34 header b,#sheet .counter34 b {color:#81eccf}
+#sheet .pTalk34 p {font-size:14px;margin:6px 0}
+#sheet .pTalk34 small,.openTalks34 small {display:block;color:#c3d6e8;font-size:13px;font-weight:450;margin-top:3px}
+#sheet .pTalk34 summary {cursor:pointer;color:#acc5de;font-size:13px;padding:10px 0;min-height:42px}
+#sheet .offer34,#sheet .counter34 {padding:10px 12px;border-radius:10px;background:#172d45;margin-top:8px}
+#sheet .counter34 {background:#143c3c}
+#sheet .pTalk34 button,.openTalks34 button {min-height:44px;width:100%;margin:0;font-size:14px;white-space:normal}
+#sheet .counter34 button {margin-top:8px}
+#sheet .pTalk34 label {display:grid;min-width:0;margin:0 0 12px}
+#sheet .pTalk34 select {width:100%;min-width:0;font-size:16px}
+#sheet .timing34 {display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+#sheet .timing34:empty {display:none}
+#sheet .timing34 button {font-size:13px;background:transparent}
+.openTalks34 button {text-align:left;background:#182e46;padding:10px 12px}
+.openTalks34 h3 {margin:0}
+
+/* De privérekening, aandelen en afkoopsom gebruiken de bestaande bankkaarten. */
+.cf34{min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.cf34 .item15{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.cf34 .item15>span{flex:1 1 124px;min-width:0}
+.cf34 .item15>strong,.cf34 .privateSplit10>div{min-width:0;max-width:100%;white-space:normal}
+.cf34 details>summary{cursor:pointer;line-height:1.45;padding:12px 0;font-weight:650}
+.cf34 .gain34{color:#8cf0c8}.cf34 .loss34{color:#ffa695}
+.cf34 .privateSplit10{margin-block:10px}
+.cfHolding34{display:flex;align-items:center;gap:12px;padding:12px;background:#102338;border-radius:12px}
+.cfHolding34 .crest{width:42px;height:42px}
+.cfHolding34 small,.cfHolding34 b{display:block}
+.cfHolding34 b{font-size:18px;margin-top:3px}
+.cfExit34{padding:14px;border:1px solid #73573a;background:linear-gradient(145deg,#362d29,#172233);border-radius:14px;margin:12px 0}
+.cfExit34 .privateHead10 span,.cfExit34 summary{color:#ffe0a4}
+.cfExit34 .muted{color:#d7dfeb}
+.cfExit34 input,.cfExit34 button{width:100%;min-height:44px;white-space:normal;height:auto}
+.cfExit34 input{font-size:16px}
+.cfExit34 details button{background:#ffdf9a;color:#142239}
+@media(max-width:390px){.cf34 .privateSplit10{grid-template-columns:1fr}.cfExit34{padding:10px}.cfExit34 .privateHead10{flex-wrap:wrap}}
+#sheet .choice34 {display:grid;gap:8px;min-width:0;padding:12px;background:#133e3c;border-radius:12px;margin:6px 0 10px}
+#sheet .choice34 small {color:#bce4dd;font-size:13px}
+#sheet .choice34 button {min-height:44px;width:100%;margin:0;white-space:normal}
+
+/* Coach profile and international ladder */
+.staff32 .origin34 .flag,.staff32.ranks34 .flag{display:inline-block;width:17px;height:12px;object-fit:contain;vertical-align:-1px;margin-right:2px}
+.staff32 .origin34{margin-top:5px}
+.staff32 .editCoach34{grid-template-columns:1fr}
+.staff32 .editCoach34 :is(input,select){min-height:46px;font-size:16px;width:100%;margin-bottom:8px}
+.staff32 .skillProfile34 small{grid-column:1/-1;color:#c0d3e2;font:400 12px/1.45 Inter}
+.staff32 .skillProfile34 small:first-of-type{color:#7eeed3}
+.staff32.ranks34 .standing34,.staff32.ranks34 .rankRow34{display:grid;align-items:center;width:100%;gap:8px;white-space:normal;overflow-wrap:anywhere;border-radius:12px;background:#102338;border:1px solid #28465c;color:#f1faff;line-height:1.35;padding:12px 9px;margin:6px 0;min-height:58px}
+.staff32.ranks34 .standing34{grid-template-columns:repeat(3,minmax(0,1fr));font-size:12px;font-weight:500;line-height:1.2;background:linear-gradient(115deg,#113e4a,#162c43)}
+.staff32.ranks34 .standing34 b{display:block;color:#78f3cd;font:800 24px/1.15 Barlow}
+.staff32.ranks34 .rankRow34{grid-template-columns:44px minmax(0,1fr) 48px;text-align:left;font-size:14px}
+.staff32.ranks34 .rankRow34 small{display:block;color:#bfd0de;font:400 12px/1.45 Inter;margin-top:3px}
+.staff32.ranks34 .rankRow34 .rankPosition34,.staff32.ranks34 .rankRow34 .rankPoints34{font:800 20px/1.2 Barlow;color:#76edcf}
+.staff32.ranks34 .rankRow34 .rankPoints34{text-align:right}
+.staff32.ranks34 .rankRow34 .rankPoints34 small{font-size:11px}
+.staff32.ranks34 .rankRow34.me34{background:#113b40;border-color:#42b49d}
+@container(max-width:300px){.staff32.ranks34 .rankRow34{gap:4px;padding:9px 5px;grid-template-columns:36px minmax(0,1fr) 45px}.staff32.ranks34 .rankRow34 .rankPosition34{font-size:16px}}
+body .staff32 .skillProfile34>div{grid-template-columns:minmax(0,1fr) max-content;align-content:start}
+body .staff32 .skillProfile34 :is(small,span),body .staff32.ranks34 .rankRow34 :is(small,b,span){white-space:normal;overflow-wrap:anywhere;min-width:0}
+body .staff32 .hero32>b{min-width:76px}
+body .staff32 .hero32>b small{letter-spacing:.5px}
+#sheet #options31 .choice34 button.primary {background:#6ce7c9;color:#052a30;justify-content:center;text-align:center}
+#sheet:has(.pTalk34) [data-act^="makebid:"]:not([hidden]) {display:block;width:100%;margin-bottom:10px}
+#sheet .terms28 .locked34 {display:none}

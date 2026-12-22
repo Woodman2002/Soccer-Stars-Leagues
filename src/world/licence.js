@@ -297,7 +297,7 @@ function resetClub(w,t){
   for(const p of a.promises)if(p.club===t.id&&!p.result)p.result='Vervallen bij faillissement';
  }
  for(const key of ['lineups','formation','custom','buildYear','boardInvestment','construction','lastSale','assignment','review','lastFormationReview','coachAppointment','hire21','commerce9','academyCover','arrangement11','deadline22','pricing9','absent9','staff9','sponsor9'])delete t[key];
- t.boss20={id:'R'+w.year+t.id,name:'Interim-trainer',caretaker21:true,age:45,year:w.year+1,jobs:[]};
+ t.boss20={id:'R'+w.year+t.id,...modWorldCoachRecord.person(w,t,'R'+w.year+t.id),caretaker21:true,age:45,year:w.year+1,jobs:[]};
  t.formSeed=hash(w.seed+'/'+t.id+'/basis/'+w.year);
  t.debt20=0;t.bank10={year:w.year,closed:true};delete t.unpaid22;delete t.salaryDue22;delete t.playerDue11;
  modWorldDeals.post20(t,'writeoff22',-t.cash);

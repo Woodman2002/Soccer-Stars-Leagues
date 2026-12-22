@@ -146,6 +146,7 @@ function shortlist(w){
 }
 function locate(w,owner,id){const roster=owner==='free'?w.free:w.teams[owner]?.roster;return roster&&[roster,roster.find(p=>p.id===id)]}
 function logBid(w,o,state){
+ if(!o.buyer&&o.personal17)modWorldPlayerDialogue.complete(w.teams[w.club],o);
  if(o.buyer)modWorldDeals.relations21.bidResult(w,o,state);
  if(w.globe20&&o.state!=='counter'&&(o.insult28||state==='Ingetrokken'&&o.ask&&!o.personal17)){
   modWorldPrices.remember28(w,w.teams[w.club],w.teams[o.buyer||o.owner],o.insult28?-.12:-.06);
@@ -245,6 +246,11 @@ function offer(w,owner,id,bid,years=3,sellOn=0,role,weekly,flags={}){
  if(!Number.isFinite(weekly)||weekly<.001||weekly>100000||weekly*1000>Number.MAX_SAFE_INTEGER)return false;
  if(modWorldDeals.linked21(w,owner,w.club)||banned(me,w.year)||w.finished||!canBuy14(w,owner)||owner===w.club||!p||!modWorldDeals.withinOwner21(me,Math.round(bid),modWorldDeals.euros17(weekly),w)||p.loan||availablePlaces(w,me)<=0||!contractQuote(p,years)||!Number.isFinite(bid)||bid<0||(flags.split?Math.ceil(bid/2):bid)+q.fee>me.cash&&!flags.dependent||w.offers.some(o=>o.id===id)||owner!=='free'&&!modWorldDeals.sellerOpen11(w,w.teams[owner],p))return false;
  if(!permitBid11(w,me,Math.round(bid),q.fee,modWorldDeals.euros17(weekly),flags.dependent).ok)return false;
+ const conversation=modWorldPlayerDialogue.find(w,me,p,owner);
+ if(conversation){
+  if(weekly<q.minimum||!modWorldPlayerDialogue.ready(w,me,p,owner,modWorldPlayerDialogue.snapshot(q,weekly)))return false;
+  modWorldPlayerDialogue.complete(me,p);
+ }
  if(owner==='free'&&weekly>=q.minimum)p.lead29=[w.year,w.day];
  w.offers.push({owner,id,name:p.name,years,sellOn,flags,prior20:w.moves,signing:q.fee,role17:q.role,week17:modWorldDeals.euros17(weekly),bid:Math.round(bid),...bidDates14(w,owner,flags.today14),state:'open'});note(w,'Bod uitgebracht op '+p.name);return true;
 }
@@ -255,12 +261,22 @@ function revisedBid(w,id,amount){
  if(!permitBid11(w,w.teams[w.club],amount,o.signing,o.week17,o.flags?.dependent).ok)return false;
  o.revised=true;o.bid=amount;o.state='open';o.due=Math.min(o.expires,w.day+1);return true;
 }
-function improve29(w,id,weekly){
+function improve29(w,id,weekly,package34=null){
  const o=w.offers.find(x=>x.id===id),buyer=w.teams[w.club];
  if(!o||!o.personal17||o.state!=='counter'||o.payReply29||w.day>o.expires||banned(buyer,w.year)||
-    !Number.isSafeInteger(weekly)||weekly<=o.week17*1000||weekly>100000000||!canBuy14(w,o.owner))return false;
- const pay=weekly/1000;
- if(!permitBid11(w,buyer,o.ask,o.signing,pay,o.flags?.dependent).ok||!modWorldDeals.withinOwner21(buyer,o.ask,pay,w))return false;
+    !Number.isSafeInteger(weekly)||weekly<1||weekly>100000000||!canBuy14(w,o.owner))return false;
+ const pay=weekly/1000,p=locate(w,o.owner,id)?.[1];
+ if(!p||p.loan||agreement14(w,p)||!modWorldDeals.withinOwner21(buyer,o.ask,pay,w))return false;
+ if(package34){
+  const {years,role}=package34,f=o.flags||{};
+  const flags={...package34.flags,split:f.split,dependent:f.dependent,extra:f.extra,today14:f.today14};
+  const q=modWorldDeals.negotiate20(w,buyer,p,modWorldDeals.proposal(w,buyer,p,w.teams[o.owner],years,role),flags);
+  if(!q?.willing||pay<q.minimum||!permitBid11(w,buyer,o.ask,q.fee,pay,flags.dependent).ok||
+    !modWorldPlayerDialogue.ready(w,buyer,p,o.owner,modWorldPlayerDialogue.snapshot(q,pay)))return false;
+  o.years=years;o.role17=role;o.signing=q.fee;o.flags=flags;
+  modWorldPlayerDialogue.complete(buyer,p);
+ }else if(weekly<=o.week17*1000||modWorldPlayerDialogue.find(w,buyer,p,o.owner)||
+   !permitBid11(w,buyer,o.ask,o.signing,pay,o.flags?.dependent).ok)return false;
  o.week17=pay;o.bid=o.ask;o.payReply29=true;o.accepted28=true;o.due=w.day;o.state='open';
  settleOffers(w);
  return true;
@@ -271,6 +287,7 @@ function acceptCounter(w,id){
  if(!o||o.state!=='counter'||w.day>o.expires||!canBuy14(w,o.owner)||(o.flags?.split?Math.ceil(o.ask/2):o.ask)+(o.signing||0)>buyer.cash||availablePlaces(w,buyer)<=0)return false;
  const src=locate(w,o.owner,id);
  if(!src?.[1]||(o.owner!=='free'&&!modWorldDeals.sellerOpen11(w,w.teams[o.owner],src[1])))return false;
+ if(o.personal17&&modWorldPlayerDialogue.find(w,buyer,src[1],o.owner))return false;
  if(!permitBid11(w,buyer,o.ask,o.signing,o.personal17??o.week17,o.flags?.dependent).ok)return false;
  if(o.personal17)o.week17=o.personal17;o.accepted28=true;
  o.bid=o.ask;o.due=w.day;o.state='open';settleOffers(w);
@@ -489,6 +506,7 @@ function renewalTerms(w,id,years=4,role,weekly,flags={}){
 function renew(w,id,years=4,role,weekly,flags={}){
  const q=renewalTerms(w,id,years,role,weekly,flags);if(!q?.affordable||!q.accept)return false;
  const t=w.teams[w.club],p=t.roster.find(x=>x.id===id);
+ if(modWorldPlayerDialogue.find(w,t,p,t.id)&&!modWorldPlayerDialogue.ready(w,t,p,t.id,modWorldPlayerDialogue.snapshot(q,q.offer)))return false;
  splitPastWages(w,t,wage(p),t,q.offer);
  t.cash-=q.fee;flow(t,'fees',q.fee);
  modWorldDeals.sign17(p,t,w,{...q,weekly:modWorldDeals.euros17(q.offer)});
@@ -628,7 +646,7 @@ function canPromoteYouth11(w,t,p){
 
  return !t.playerDue11&&!t.salaryDue22&&!(t.watch11?.level>=3)&&wageCover11(w,t,wage(p));
 }
-function annual(w,positions={},humanId=w.unemployed20?null:w.club){
+function annual(w,positions={},humanId=w.unemployed20?null:w.club,coachClaims34){
  // Settle the season in the league actually played. A provisional
  // sporting promotion does not trigger a cash bonus or a salary change.
  for(const t of Object.values(w.teams))if(positions[t.id]&&t.withdrawn22!==w.year)t.division=positions[t.id].division;
@@ -685,6 +703,7 @@ function annual(w,positions={},humanId=w.unemployed20?null:w.club){
   modWorldDeals.news20(w,'Competitie',t.name+' · '+(t.division<pos.division?'Promotie':'Degradatie')+' naar '+modWorldCompetitions.divName(t.division),t.id);
  }
  const qualified28=new Set(modWorldCompetitions.qualifying28(w).flat());
+ modWorldCoachFinance.finishSeason(w,positions,qualified28,coachClaims34);
  for(const t of Object.values(w.teams)){
   const rec=positions[t.id];
   if(!rec||t.withdrawn22===w.year||t.licence.action==='bankrupt')continue;

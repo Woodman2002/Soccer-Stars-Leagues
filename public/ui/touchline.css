@@ -349,3 +349,40 @@ body:not(.match) .staff32 .trend32 svg{width:100%!important;height:110px!importa
 .op37 label{display:grid;grid-template-columns:minmax(0,1fr);margin:14px 0 6px;gap:6px;color:#c3d9ec}
 .op37 select{width:100%;min-width:0;max-width:100%;font-size:14px}
 .compare37 small:last-child{margin-top:7px}
+
+/* Trainer · voorstellen, mandaat en gesprekken */
+.ctStart{max-width:660px;margin:0 auto}
+.ct34{font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.45;min-width:0}
+.ctHeading,.ctCompact,.ctMoney,.ctSpeech,.ctStatus,.ctRow,.ctButtons{box-sizing:border-box}
+.ctHeading,.ctCompact{display:flex;align-items:center;text-align:left;gap:12px;margin:12px 0 0;padding:14px;background:linear-gradient(112deg,#183d49,#142841);border:1px solid #335768;border-radius:14px 14px 0 0}
+.ct34 .ctHeading .crest{width:48px;height:48px;object-fit:contain}
+.ct34 .ctHeading strong{display:block;font:800 21px/1.26 Barlow,sans-serif}
+.ctHeading small,.ctSpeech small,.ctStatus strong{color:var(--mint);font-size:12px;font-weight:700;letter-spacing:.025em}
+.ctHeading span,.ctMoney small,.ctStatus span,.ctCompact small{color:#c3d6e5;font-size:13px;font-weight:500;display:block}
+.ctMoney{display:grid;grid-template-columns:1.15fr 1fr;border:1px solid #335768;border-top:0;border-radius:0 0 14px 14px;margin-bottom:8px;background:#0d1d30}
+.ctMoney div{padding:10px 12px;min-width:0}
+.ctMoney div+div{border-left:1px solid #335768}
+.ctMoney b{font:800 clamp(16px,4vw,20px)/1.4 Barlow,sans-serif}
+.ctStatus,.ctRow{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;padding-block:8px;color:#c1d5e7}
+.ctStatus strong{font-size:14px}
+.ctRow+.ctRow{border-top:1px solid #253a50}
+.ctRow b{text-align:right;max-width:60%;color:#edf6ff;font-size:14px}
+.ctSpeech{background:#152e43;border-left:3px solid #5ccbad;padding:11px 14px;border-radius:2px 12px 12px 12px;margin-block:8px 12px}
+.ctMine{border-left-color:#93b8ff;background:#172945}
+.ctMine small{color:#b6cdff}
+#app .ct34 .ctSpeech p,#sheet .ct34 .ctSpeech p{font-size:14px;margin:5px 0 0;line-height:1.46;color:#edf6ff}
+#app .ct34 p.ctNote,#sheet .ct34 p.ctNote{font-size:13px;line-height:1.5;color:#b8cfe2;margin:10px 0}
+.ct34 details{border-top:1px solid #2c435b;padding-block:3px}
+.ct34 summary{font-size:14px;cursor:pointer;padding:12px 0;color:#d4e5f6;font-weight:700}
+.ct34 details[open] summary{color:var(--mint)}
+.ctButtons{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.ctButtons button{flex:1 1 124px;min-height:45px;padding:10px;white-space:normal;line-height:1.3}
+.ctButtons button.primary{flex-basis:100%}
+#sheet .ct34 .hcFields21{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin-block:8px 14px}
+#sheet .ct34 .hcFields21 :is(input,select){font-size:16px;scroll-margin-block:85px;min-height:46px;max-width:100%}
+.ct34 .ctCompact{border-radius:12px;margin:8px 0;width:100%;padding:12px;gap:9px;white-space:normal}
+.ctCompact .crest{width:32px;height:32px;object-fit:contain}
+.ctCompact>span{flex:1}
+.ctCompact strong{color:var(--mint);max-width:36%}
+.ctInbox{margin-block:12px}
+@media(min-width:570px){.ctButtons button.primary{flex-basis:210px}.ctSpeech{max-width:92%}.ctMine{margin-left:auto}}

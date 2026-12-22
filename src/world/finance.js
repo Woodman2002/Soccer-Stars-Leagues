@@ -202,7 +202,7 @@ function agree11(w,t,confirm=false){
  if(confirm===true){
   accrue10(w,t);
   t.debt20=amount;modWorldDeals.post20(t,'principal20',amount);t.cash=round9(t.cash);
-  settlePlayers11(w,t);modWorldDeals.settleSalary22(w,t);
+  settlePlayers11(w,t);modWorldDeals.settleSalary22(w,t,true);
   t.arrangement11={year,day:w.day,amount,salary,overdraft};
  }
  return {ok:true,reason:'',amount,salary,overdraft,year,interest,due,overdraftInterest,term,totalInterest};

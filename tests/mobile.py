@@ -62,6 +62,11 @@ def career(page, evidence, inspect):
     act(page, "pickteam:c0")
     seed_next_draw(page, 123)
     act(page, "newcareer")
+    # --inspect also runs on older archives without a first proposal.
+    if inspect:
+        expect(page.locator("body")).not_to_have_attribute("aria-busy","true",timeout=60000)
+    if not inspect or page.locator('[data-act="ct34:sign:c0"]').is_visible():
+        act(page, "ct34:sign:c0")
     expect(page.locator(".bar15")).to_contain_text("PSV")
     expect_fit(page, "Overzicht")
     for day in range(2):

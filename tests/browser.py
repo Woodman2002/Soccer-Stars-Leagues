@@ -167,6 +167,7 @@ def run(page, url, directory):
     page.locator('#sheet [data-act^="pickdivision:"]').first.click()
     act("pickteam:c0")
     act("newcareer")
+    act("ct34:sign:c0")
     expect(page.locator(".bar15")).to_contain_text("PSV")
     for tab in ["Selectie", "Transfers", "Kalender", "Menu", "Overzicht"]:
         page.locator(f'nav [data-act="tab:{tab}"]').click()

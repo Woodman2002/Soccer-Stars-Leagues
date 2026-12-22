@@ -316,6 +316,7 @@ function validWorld(w){
  if(!validForward14(w,teams,reserved))return false;
  if(!w.free.every(validPlayer))return false;
  if(w.private21){
+  if(!modWorldCoachTalk.validate(w)||!modWorldCoachFinance.validate(w)||!modWorldPlayerDialogue.validate(w))return false;
   const a=w.private21;
   if(!finite(a.cash)||a.cash<0||!finite(a.earned)||a.earned<0||![a.entries,a.years,a.contracts,a.talks,a.promises].every(Array.isArray)||!a.trust||!a.balance||!a.refusals)return false;
   if(a.entries.some(x=>!Array.isArray(x)||!finite(x[3])||!finite(x[4])||x[4]<0))return false;

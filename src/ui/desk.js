@@ -9,6 +9,9 @@ const {budgetForecast}=modWorldFinance;
 const name=id=>byId[id]?.name||id;
 function contractOffer(w){
  const job=w.jobOffer;
+ const open=modWorldCoachTalk.active(w);
+ if(open.length)return '<section class="ct34 ctInbox">'+modUiCoachTalk.compact(w,modWorldCoachTalk.offers(w)[0]||open[0])+
+   (open.length>1?btn('go15:Trainer:Gesprekken','Alle trainersgesprekken ('+open.length+')','tiny'):'')+'</section>';
  if(!job||(!job.signed&&job.until<w.day))return '';
  const team=w.teams[job.id];
  return '<section class="offer14">'+crest(team)+'<div><small>'+(job.signed?'Volgende werkgever':'Trainersaanbod · t/m '+dateLabel(w,job.until))+'</small><b>'+esc(team.name)+'</b><small>'+esc(team.country)+' · '+(team.division===4?'Wachtkamer':'Divisie '+(team.division+1))+'<br>Clubkas '+cash(team.cash)+'</small></div>'+

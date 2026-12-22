@@ -187,7 +187,7 @@ function launchFree(mode,h,a,perHalf=20,level=null,plans=[],rule='match'){
 }
 function config(type){
  setup=type;
- if(type==='career'){modal('Nieuwe carrière',pickTeam('homeclub','Jouw club',null,false)+'<div hidden>'+btn('newcareer','Carrière starten','primary wide')+'</div>');return}
+ if(type==='career'){modal('Nieuwe carrière',btn('newavailable','Zonder club beginnen','wide')+pickTeam('homeclub','Jouw club',null,false)+'<div hidden>'+btn('newcareer','Carrière starten','primary wide')+'</div>');return}
  const first=34*(newSeed()%8),other=34*((first/34+1+newSeed()%7)%8);
  if(type==='custom'){
   chosen=[first,first+1,other,other+1].map(i=>clubs[i].id);customSheet();return;
@@ -266,7 +266,7 @@ document.addEventListener('click',async e=>{
  if(k==='help'){help();return}
  if(liveState()&&await liveAction(action))return;
  if(k==='home'){await home();return}
- if(view==='career'&&await careerAction(action))return;
+ if(view==='career'&&await careerAction(action,false,button))return;
  if(k==='setup'&&v==='cup16'){
  const c=await read('cup16');if(c){group16=c.groups.findIndex(g=>g.includes(c.id));await show16()}else cupMenu16();return}
  if(k==='replace16'){modal('Nieuw landentoernooi','<p>Bij de volgende loting vervang je dit toernooi. Je carrières en losse wedstrijd blijven bewaard.</p>'+btn('pickcup:0','Kies een toernooi','primary'));return}
@@ -291,10 +291,10 @@ document.addEventListener('click',async e=>{
  const a=$('#homeclub').value,b=$('#awayclub').value;if(a===b){toast('Kies twee verschillende teams');return}
  const len=+$('#length').value,lv=$('#level')?.value;const plans=[$('#form').plan33,$('#away21')?.plan33],rule=$('#dueltype')?.value;d.close();launchFree(setup,a,b,len,lv&&lv!=='club'?+lv:null,plans,rule);return
  }
- if(k==='newcareer'||k==='newcustom'){
+ if(k==='newcareer'||k==='newcustom'||k==='newavailable'){
  if(k==='newcareer'&&!byId[$('#homeclub').value])return;
  if(k==='newcustom'&&![4,6,8].includes(chosen.length)){toast('Kies vier, zes of acht clubs');return}
- const w=createWorld(k==='newcustom'?chosen[0]:$('#homeclub').value,newSeed(),k==='newcustom'?chosen:null);await saveWorld(w);d.close();view='career';await openCareer(w);return
+ const w=createWorld(k==='newavailable'?null:k==='newcustom'?chosen[0]:$('#homeclub').value,newSeed(),k==='newcustom'?chosen:null);if(k==='newcareer')modWorldCoachTalk.first(w);await saveWorld(w);d.close();view='career';await openCareer(w);return
  }
  if(k==='addclub'){const id=$('#addition').value;if(chosen.length<8&&!chosen.includes(id))chosen.push(id);customSheet();return}
  if(k==='removeclub'){chosen.splice(+v,1);customSheet();return}

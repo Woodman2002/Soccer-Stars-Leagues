@@ -52,13 +52,19 @@ function flags20(){
   const field=sheet.querySelector('#'+k);
   if(field&&field.value!==''&&(k==='sign28'||f.buyout))f[k]=field.valueAsNumber/1000;
  }
+ for(const field of sheet.querySelectorAll('[data-bonus34]')){
+  const key=field.dataset.bonus34;
+  if(f[key]&&field.value!=='')f[key]=field.valueAsNumber>0?field.valueAsNumber/1000:NaN;
+ }
  return f;
 }
 function clauses20(w,t,p,owner){
  const transfer=owner!==t.id&&owner!=='free',immediate=transfer&&modWorldMarket.windowOpen(w,owner),promote=t.division>0;
  const x=modWorldDeals.options20(w,t,p,{appearance:true,promotion:true,buyout:true,extra:true,goal28:true,title28:true,europe28:true});
  const rows=[['goal28','Doelpuntenpremie',cash(x.goal28)+' per doelpunt in clubduels'],['title28','Divisietitel',cash(x.title28)],['europe28','Europese kwalificatie',cash(x.europe28)],['appearance','Vanaf 20 minuten',cash(x.appearance)+' per duel'],promote&&['promotion','Promotiepremie',cash(x.promotion)],['adjust','Salaris bij klassewissel','+12% omhoog, −12% omlaag'],['release','Bij degradatie','Vertrek voor 75% marktwaarde'],['extend','Cluboptie','Eén extra seizoen'],['buyout','Afkoopsom','Standaard '+cash(x.buyout)],immediate&&['split','In termijnen','50% nu, rest volgend seizoen'],transfer&&promote&&['extra','Bij promotie aan verkoper',cash(x.extra)],immediate&&['dependent','Eerst verkopen','Wacht bij kastekort tot het bod vervalt']];
- return '<details class="clauses20 terms28"><summary>Tekengeld, bonussen en clausules</summary><label class="price28">Tekengeld (€)<input id="sign28" type="number" step="1000" min="0" inputmode="numeric" placeholder="Voorstel zaakwaarnemer"></label>'+rows.filter(Boolean).map(([k,a,b])=>'<label><input type="checkbox" data-clause20="'+k+'"><span>'+a+'<small>'+b+'</small></span></label>').join('')+'<label class="price28" id="custom28" hidden>Afkoopsom (€)<input id="releasePrice28" type="number" step="1000" min="1000" inputmode="numeric" placeholder="Standaardbedrag"></label><small>Bedragen in hele duizenden euro’s. Leeg laat het voorstel staan. Je kunt zelf het loon aanpassen. Premies per duel en goal gelden ook tijdens verhuur en komen voor rekening van de werkgever.</small></details>'
+ const bonus=(k,label)=>Object.hasOwn(modWorldPlayerDialogue.extras,k)?
+  '<label class="price28" hidden>'+label+' (€)<input data-bonus34="'+k+'" type="number" step="1000" min="1000" inputmode="numeric" placeholder="'+cash(x[k])+'"></label>':'';
+ return '<details class="clauses20 terms28"><summary>Tekengeld, bonussen en clausules</summary><label class="price28">Tekengeld (€)<input id="sign28" type="number" step="1000" min="0" inputmode="numeric" placeholder="Voorstel zaakwaarnemer"></label>'+rows.filter(Boolean).map(([k,a,b])=>'<label><input type="checkbox" data-clause20="'+k+'"><span>'+a+'<small>'+b+'</small></span></label>'+bonus(k,a)).join('')+'<label class="price28" id="custom28" hidden>Afkoopsom (€)<input id="releasePrice28" type="number" step="1000" min="1000" inputmode="numeric" placeholder="Standaardbedrag"></label><small>Bedragen in hele duizenden euro’s. Leeg laat het voorstel staan. Je kunt zelf het loon aanpassen. Premies per duel en goal gelden ook tijdens verhuur en komen voor rekening van de werkgever.</small></details>'
 }
 function signed20(p){
  const x=p.terms20;if(!x||p.loan)return '';
@@ -69,17 +75,21 @@ function signed20(p){
 function terms17(w,p,owner){
  const t=w.teams[w.club],role=t.id===owner&&p.mood17?p.mood17.role:modWorldDeals.fitRole(t,p);
  const opts=roles17.map((name,i)=>[String(i),name+' · '+Math.round(100*target17[i])+'%']).filter(([i])=>+i>1||p.age<=22||+i===role);
- return '<div class="terms17"><label class="pledge8">Rol en speeltijd<span class="pick8"><span aria-hidden="true"><b id="chosen8"></b><small id="share8"></small></span><select id="role17">'+options(opts,String(role))+'</select></span></label><div><label>Weekloon (€)<input type="number" step="1" min="1" inputmode="numeric" id="weekly17"></label><button type="button" class="tiny" id="ask17">Eis overnemen</button></div><div id="salaryRange11" aria-live="polite"></div><small id="agent17" aria-live="polite"></small></div>'+clauses20(w,t,p,owner);
+ return '<div class="terms17"><label class="pledge8">Rol en speeltijd<span class="pick8"><span aria-hidden="true"><b id="chosen8"></b><small id="share8"></small></span><select id="role17">'+options(opts,String(role))+'</select></span></label><div><label>Weekloon (€)<input type="number" step="1" min="1" inputmode="numeric" id="weekly17"></label><button type="button" class="tiny" id="ask17">Eis overnemen</button></div><div id="salaryRange11" aria-live="polite"></div><small id="agent17" aria-live="polite"></small></div>'+clauses20(w,t,p,owner)+modUiPlayerDialogue.panel();
 }
 function listen17(sheet,w,p,owner,years,refresh){
  const role=sheet.querySelector('#role17'),pay=sheet.querySelector('#weekly17'),msg=sheet.querySelector('#agent17');
+ const talk=modUiPlayerDialogue.bind(sheet,w,p,owner,years,update);
  function update(reset){
   sheet.querySelector('#chosen8').textContent=roles17[+role.value];
   sheet.querySelector('#share8').textContent=Math.round(100*target17[+role.value])+'% van de speeltijd';
   const t=w.teams[w.club],q=modWorldDeals.negotiate20(w,t,p,modWorldDeals.proposal(w,t,p,w.teams[owner],+years.value,+role.value),flags20());
   sheet.querySelector('#custom28').hidden=!flags20().buyout;
-  const submit=sheet.querySelector('[data-act^="makebid:"],[data-act^="signrenew:"],[data-act^="desk22:send:"]');
-  if(!q){msg.textContent='Controleer het tekengeld en de afkoopsom. Gebruik hele duizenden euro’s.';submit.disabled=true;return}
+  for(const field of sheet.querySelectorAll('[data-bonus34]')){
+   field.parentElement.hidden=!sheet.querySelector('[data-clause20="'+field.dataset.bonus34+'"]').checked;
+  }
+  const submit=sheet.querySelector('[data-act^="makebid:"],[data-act^="signrenew:"],[data-act^="sendpackage34:"],[data-act^="desk22:send:"]');
+  if(!q){msg.textContent='Controleer de premies, het tekengeld en de afkoopsom. Gebruik hele duizenden euro’s.';submit.disabled=true;talk.draw(null,0);return}
   if(reset)pay.value=Math.round(q.weekly*1000);
   const seller=w.teams[owner];
   const closed=owner!==w.club&&seller&&!modWorldDeals.sellerOpen11(w,seller,p);
@@ -95,10 +105,13 @@ function listen17(sheet,w,p,owner,years,refresh){
   const weekly=Math.round(Number(pay.value))/1000;
   sheet.querySelector('#salaryRange11').innerHTML=modUiLicensing.scale11(weekly*52);
   refresh(q,weekly,reason);
+  talk.draw(q,pay.validity.valid?weekly:0);
  }
- for(const el of sheet.querySelectorAll('[data-clause20]'))el.onchange=()=>update(true);role.onchange=years.onchange=sheet.querySelector('#ask17').onclick=()=>update(true);
- for(const el of sheet.querySelectorAll('#sign28,#releasePrice28'))el.oninput=()=>update(false);
- pay.oninput=()=>update(false);update(true);return update;
+ for(const el of sheet.querySelectorAll('[data-clause20]'))el.onchange=()=>update(false);
+ role.onchange=years.onchange=()=>update(false);
+ sheet.querySelector('#ask17').onclick=()=>update(true);
+ for(const el of sheet.querySelectorAll('#sign28,#releasePrice28,[data-bonus34]'))el.oninput=()=>update(false);
+ pay.oninput=()=>update(false);update(!talk.restore);return update;
 }
 function mood17(w,p){
  const m=p.mood17;if(!m)return '';

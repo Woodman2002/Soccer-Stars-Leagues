@@ -281,8 +281,15 @@ const MIX={FRA:[['wfr',.16],['arab',.08]],BEL:[['wfr',.10],['arab',.07],['fr',.2
   POR:[['cv',.08],['br',.06],['wfr',.03]],ITA:[['wfr',.04],['br',.02],['latam',.02]],USA:[['latam',.12],['wen',.05]],CAN:[['wen',.06],['jm',.04],['fr',.10]],AUS:[['hr',.04],['gr',.04],['it',.03]],
   AUT:[['ba',.05],['tr',.04],['wfr',.03]],IRL:[['wen',.04]],SCO:[['wen',.03]]};
 function pick(a,r){return a[Math.floor(r()*a.length)]}
-function nameFor(code,r=Math.random){
-  const N=byCode[code];if(!N)return pick(FNL.nl,r)+' '+pick(LNL.NED,r);
+function nameFor(code,r=Math.random,coach=false){
+  const N=byCode[code];
+  if(coach){
+    const first=FNL[CULFN[N?.cul]],last=LNL[code];
+    if(!first?.length||!last?.length)throw new RangeError('Geen naamgegevens voor deze trainersnationaliteit');
+    const f=pick(first,r),l=pick(last,r);
+    return code==='CHN'||code==='KOR'?l+' '+f:f+' '+l;
+  }
+  if(!N)return pick(FNL.nl,r)+' '+pick(LNL.NED,r);
   let fk=CULFN[N.cul]||'en',lk=code;
   for(const [k,p] of (MIX[code]||[])){if(r()<p){fk=k;// achternaam uit hetzelfde taalgebied waar mogelijk
       const alt={wfr:['SEN','CIV','MLI','CMR','GUI','COD'],arab:['MAR','ALG','TUN'],sr:['SUR'],cw:['CUW'],wen:['NGA','GHA'],jm:['JAM'],irl:['IRL'],tr:['TUR'],hr:['CRO'],al:['ALB','KOS'],fr:['FRA'],it:['ITA'],ba:['BIH'],latam:['MEX','COL','PER'],br:['BRA'],cv:['CPV'],gr:['GRE']}[k];

@@ -4,14 +4,14 @@
 
 De oorspronkelijke distributie bevat drie direct uitvoerbare JavaScriptbundels. De bron is hersteld op de aanwezige modulegrenzen. Hierdoor kan één aanpassing in bijvoorbeeld `src/core/physics.js` alle drie de uitvoerbestanden bereiken. De browser blijft dezelfde drie bundels op dezelfde relatieve paden laden. Er zijn geen extra netwerkverzoeken, spelafhankelijkheden of opstartstappen voor de speler.
 
-| Uitvoer | Modules in 2.33.7 | Rol en ingang |
+| Uitvoer | Modules in 2.34 | Rol en ingang |
 | --- | ---: | --- |
-| `ui/game.js` | 93 | Startscherm, opslag, weergave, bediening, carrière en lokale simulatie. Ingang `src/ui/app.js` |
-| `world/game-worker.js` | 45 | AI-zet en verwerking van een carrièreopdracht. Ingang `src/world/worker.js` |
+| `ui/game.js` | 101 | Startscherm, opslag, weergave, bediening, carrière en lokale simulatie. Ingang `src/ui/app.js` |
+| `world/game-worker.js` | 49 | AI-zet en verwerking van een carrièreopdracht. Ingang `src/world/worker.js` |
 | `world/game-round.js` | 15 | Simuleert een afzonderlijk duel voor kalender of toernooi. Ingang `src/world/round-worker.js` |
 | `sw.js` | apart | Offline-installatie, herstel en navigatie. Sjabloon in `src/sw.js` |
 
-De 153 moduleposities gebruiken samen 97 bestanden. Voor de bundels staan de gedeelde hulpfuncties uit `src/shared/`. Coaching en kalender komen overal voor, de carrièrehistorie alleen in het hoofdprogramma en de carrièreworker. De build neemt deze volgorde over. Houd initialisatie in dezelfde volgorde en let op functies die pas na het laden een later gedefinieerde module raadplegen.
+De 165 moduleposities gebruiken samen 105 bestanden. Voor de bundels staan de gedeelde hulpfuncties uit `src/shared/`. Coaching en kalender komen overal voor, de carrièrehistorie alleen in het hoofdprogramma en de carrièreworker. De build neemt deze volgorde over. Houd initialisatie in dezelfde volgorde en let op functies die pas na het laden een later gedefinieerde module raadplegen.
 
 [tools/build.py](../tools/build.py) leest [bundles.json](../src/bundles.json) per doel van boven naar beneden. De afzonderlijke bestanden behouden hun bestaande direct uitgevoerde functie en return-object. Een verwijzing als `modCoreMatch` krijgt per bundel het oorspronkelijke nummer. De omzetting is tekstueel. Reserveer woorden die beginnen met `mod` plus hoofdletter voor deze verwijzingen, ook in commentaar of strings. Voeg een nieuwe module toe aan ieder benodigd doel en controleer de afhankelijkheden. Worker-URL’s worden relatief aan het uiteindelijke bestand gemaakt. Houd de bestaande schrijfwijze van `new URL` aan.
 
@@ -319,3 +319,33 @@ De proef gebruikte drie eigen competities van acht clubs met Roda JC als gebruik
 Bij 12 van de 39 AI-openingen tegen de gebruikersclub met beschikbare historie en 92 van de 234 tegen andere AI-clubs verschilden de posities. In 38 van die 104 gevallen bleef het verschil groter dan één schijfstraal na vergelijking met de gespiegelde vorm en andere volgorden. Alle 42 opstellingen van de gebruikersclub bleven gelijk. Zonder eerdere metingen veranderde geen enkele opening. Op dag 25 van seed 123 leverden lokale verwerking en de rondeworker dezelfde wedstrijdverslagen en teams op.
 
 Een aparte vergelijking met eerdere verslagen uit 2.33.6 van twee keer twee minuten zonder opgeslagen posities gaf bij 121 van 273 AI-openingen een verschil. De proeven meten of eerdere wedstrijden meewegen. Ze zeggen niets over de winstkans of de beste tactiek. `tests/opposition.test.mjs` controleert onder meer de bronselectie, invloed van gespeelde aftrappen en het verdwijnen van de invloed van oude cijfers tijdens het spel.
+
+## Versie 2.34
+
+### Trainersloopbaan
+
+De spelwereld en de interface gebruiken dezelfde vier aanvullingen. De bestaande wedstrijdworker en de schijfjesfysica zijn ongewijzigd.
+
+- `world/coach-record.js` vult de waarnemingen in `track32` en de perioden in `hall32` aan. Een afzonderlijke, reproduceerbare trekking levert bij nieuwe trainers eerst de achtergrond en dan de naam. Herstel van oude gegevens vereist een herleidbare bron. Ranglijst en context worden per wereld in een `WeakMap` bewaard en na een nieuwe waarneming opnieuw berekend. De ranglijst is geen invoer voor aanstellingen.
+- `world/coach-talk.js` houdt de dialoog bij in `applications`. `jobOffer` verwijst voor de kalender naar het eerst aflopende concrete voorstel of de getekende toekomstige aanstelling. `private21.contract` is de actuele arbeidsovereenkomst, `private21.next` de getekende volgende. Alleen ondertekenen verandert die laatste. Voor de eerste onderhandeling vervangt `first34` het standaardcontract en staat de kalender stil. Een rechtstreekse vrije start via `createWorld(null, seed)` gebruikt een clubcode als navigatiesleutel. `unemployed20.boss` is dan de persoon en de club heeft een eigen trainer.
+- `world/jobs.js` beoordeelt belangstelling en vertrek, deelt de vergelijking van kandidaten met beide varianten van `coach-market` en regelt de overdracht. Een interim krijgt een eigen identiteit, aanstellingsdatum en loon. Bij de jaarlijkse afsluiting worden de leidinggevenden van het seizoen vóór de wissel vastgelegd. Een reeds vrijgegeven trainer raakt bij faillissement van een toekomstige werkgever beschikbaar.
+- `world/coach-finance.js` gebruikt de kas, loon- en schuldboekingen van `deals.js`. Het betaalde deel bij aanstelling corrigeert voor de verstreken periode. `settlement34` staat op de schuld zelf. `finishSeason` beoordeelt de vastgelegde premieclaims na de licentie- en ticketbesluiten. `owner21.portfolio` en `owner21.book` blijven de bron voor belangen en resultaat. De liquiditeit van externe aandeelhouders wordt los van de clubkas bijgehouden.
+- `world/player-dialogue.js` bewaart het actuele persoonlijke onderhandelingsresultaat en de argumenten. De bestaande transfer-, huur- en verlengingspaden in `market.js` en `deals.js` beslissen over registratie en geld. De persoonlijke toezeggingen bij `mood17.promise20` worden bij vertrek afgesloten. Reeds getekende clubverplichtingen blijven staan.
+
+De overeenkomstige modules onder `src/ui` tonen de gegevens binnen de bestaande carrièreweergave. `world/storage.js` controleert de extra velden. De algemene tests staan in de README. Voer voor de trainersroutes aanvullend de volgende opdrachten uit, steeds met de actuele uitgepakte build.
+
+```bash
+python3 tests/coach_talk.py
+python3 tests/coach_talk.py --a36
+python3 tests/coach-record.py
+python3 tests/coach_finance.py
+python3 tests/player_dialogue.py
+python3 tests/coach_upgrade.py pad/naar/Soccer-Stars-Leagues-2.33.7-Pages.zip
+node tools/coach-starts.mjs
+node tools/coach-audit.mjs 23415 - 2 apply
+python3 tests/coach_history.py dist/coach-audit-23415.v8
+node tools/coach-audit.mjs 23412 c238 2 free
+node tools/coach-investment.mjs dist/coach-audit-23412.v8
+```
+
+De audit gebruikt de gebouwde wereldworker met zes minuten per helft. De modus `apply` begint zonder club en reageert op echte vacatures. `free` wijst de eerste aanstelling af en wacht. Een andere modus ondertekent het eerste voorstel. De controle bewaart na iedere seizoensovergang een momentopname voor de prijsproef. Die proef vergelijkt onafhankelijke hypothetische aan- en verkoopprijzen zonder dividend of doorwerking van eigendom.

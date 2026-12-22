@@ -214,16 +214,28 @@ const {setupInternational,initNations,callups,afterInternational,updateElo}=modW
 const {note,settleOffers,annual,initialFreeAgents}=modWorldMarket;
 
 function createWorld(club='c0',seed=1,custom=null){
+ // Older saves, competition views and league filters always have a team key.
+ // In an unemployed start this is only a navigation anchor, never an employer.
+ const free=club===null&&!custom;
+ if(free)club=clubs[seed%clubs.length].id;
  const specs=custom?clubs.filter(c=>custom.includes(c.id)):clubs;
  const w={v:1,calendar16:true,id:'ssl-'+seed+'-'+club,seed,year:1,day:0,club,teams:Object.fromEntries(specs.map(c=>[c.id,teamFrom(c,seed)])),news:[],history:[],co:Array.from({length:5},()=>({...initialCo})),free:[],offers:[],moves:0,retired:0,youth:0,investments:0,restructures:0,exact:false,followLeague:!custom,custom,formationBook:{},strength:{},perHalf:20};
  if(custom){w.seq=0;w.fixtures=[];rounds(custom).forEach((list,k)=>list.forEach(([h,a])=>fixture(w,k*4+1,h,a,'custom','Eigen competitie',k)));return w}
  for(const c in initialCo)w.strength[c]=Array.from({length:5},(_,d)=>{const a=specs.filter(t=>t.country===c&&t.division===d);return a.reduce((s,t)=>s+t.rating,0)/a.length});
  for(const t of Object.values(w.teams)){openBooks(t);initialiseGround(t);t.start9=modWorldFinance.balance9(w,t).equity}
+ if(free){
+  w.id='ssl-'+seed+'-free';
+  w.unemployed20={year:1,day:0,rating:55,rep:50,boss:modWorldCoachTalk.beginner()};
+ }
  w.academy14=true;w.free=initialFreeAgents(w);
- modWorldDeals.init17(w);modWorldDeals.init20(w);birthdays(w,true);initNations(w);setupSeason(w);setupInternational(w);setObjective(w);hall32.sync(w);inviteFriendly(w);note(w,'Welkom bij '+w.teams[club].name+'. Bekijk je selectie of plan een oefenduel.');return w;
+ modWorldDeals.init17(w);modWorldDeals.init20(w);birthdays(w,true);initNations(w);setupSeason(w);setupInternational(w);setObjective(w);hall32.sync(w);inviteFriendly(w);
+ if(free){w.private21.available34=true;note(w,'Je bent beschikbaar als hoofdtrainer. Volg vacatures en werk je profiel bij.')}
+ else note(w,'Welkom bij '+w.teams[club].name+'. Bekijk je selectie of plan een oefenduel.');
+ return w;
 }
 function setObjective(w){clubObjective(w)}
 function inviteFriendly(w){
+ if(w.unemployed20)return;
  const own=w.teams[w.club];
  const r=random(hash([w.seed,w.year,w.day,w.club,'uitnodiging'].join('/')));
  const day=w.day===0?9+Math.floor(r()*7):w.day+5+Math.floor(r()*7);
@@ -504,6 +516,7 @@ async function advanceInBatches(w,options,batch){
  }
 }
 function* calendarSteps(w,options,parallel){
+ if(w.private21?.first34)return;
  if(!w.custom)hall32.sync(w);
  const limit=options.until??w.day+14,stop=options.stop!==false;
  while(!w.finished&&w.day<=limit){
@@ -536,9 +549,9 @@ function* calendarSteps(w,options,parallel){
     if(!w.unemployed20&&!w.invitation&&w.day>0&&w.day<161&&random(hash([w.seed,w.year,w.day,'sparring'].join('/')))()<.024)inviteFriendly(w);
     modWorldTraining.health21.prepare(w);const event=dailyNews(w);
     if(event?.stop)dutyNews.push(event.msg);else if(event)note(w,event.msg);
-    if(w.day===164)dutyNews.push('De transfermarkt is weer open. Controleer je contracten en huurspelers.');
-    if(w.day===modWorldLoans.optionDay14(w)&&w.teams[w.club].roster.some(p=>p.loan?.option))dutyNews.push('De koopopties kunnen nu worden gelicht. Open Transfers en kies Huur.');
-    if(w.day===(finals16(w)+5)){
+    if(!w.unemployed20&&w.day===164)dutyNews.push('De transfermarkt is weer open. Controleer je contracten en huurspelers.');
+    if(!w.unemployed20&&w.day===modWorldLoans.optionDay14(w)&&w.teams[w.club].roster.some(p=>p.loan?.option))dutyNews.push('De koopopties kunnen nu worden gelicht. Open Transfers en kies Huur.');
+    if(!w.unemployed20&&w.day===(finals16(w)+5)){
      const due=w.teams[w.club].roster.filter(p=>p.contract===1&&!p.loan);
      if(due.length)dutyNews.push('Contractbesluit vóór de seizoenswisseling · '+due.map(p=>p.name).join(', '));
     }
@@ -555,7 +568,7 @@ function* calendarSteps(w,options,parallel){
    w.prepared=w.day;
    const injury16=w.alert16;delete w.alert16;
    if(stop&&!options.single&&(ownerReply||ownerBids.some(o=>o.state==='counter'&&o.expires===w.day)||dutyNews.length&&w.owner21?.active))return;
-   if(stop&&!options.single&&w.unemployed20&&(w.day===105||w.jobOffer&&!w.jobOffer.signed&&w.jobOffer.until>=w.day))return;
+   if(stop&&!options.single&&w.unemployed20&&(deadline||injury16||dutyNews.some(msg=>typeof msg==="string"&&/trainer|reactie|sollicitatie|contractverlenging|vacature|gesprek/i.test(msg))))return;
    if(stop&&!options.single&&!w.unemployed20&&(injury16||w.day===26||w.day===end16(w)||(w.inbox28?.length||0)>oldOffers28||dutyNews.length||deadline||replies||report||w.invitation?.until===w.day||(w.incoming&&w.incoming!==previousInterest)))return;
   }
   if(options.arrive===w.day)return;
@@ -613,7 +626,7 @@ function* calendarSteps(w,options,parallel){
    }
   }
   const injury=w.hurt16===w.day;delete w.hurt16;
-  w.day++;
+  w.day++;modWorldCoachTalk.expire(w);
   if(injury)w.alert16=true;
   for(const msg of birthdays(w))note(w,msg);
   if(w.invitation&&w.day>w.invitation.until)w.invitation=null;
@@ -626,11 +639,13 @@ function newSeason(w,destination=null){
   if(destination&&destination!==w.jobOffer.id)return false;
   destination=w.jobOffer.id;
  }
- if(destination&&!vacancies(w).some(x=>x.t.id===destination))return false;
+ if(destination&&(!w.jobOffer?.signed||!w.teams[destination]||w.teams[destination].insolvent22))return false;
+ modWorldCoachTalk.closeSeason(w);
  const reason=dismissal(w);
  if(!destination&&!w.quit20&&(reason||w.private21?.resign&&!w.private21?.next))w.quit20=true;
  for(const t of Object.values(w.teams))modWorldDeals.closeCouncil24(w,t);
- modWorldDeals.settlementCareer21(w,reason,destination);
+ const coachClaims34=modWorldDeals.settlementCareer21(w,reason,destination);
+ const leaving=reason?'Ontslag':destination?'Overstap':w.private21?.contract?.until<=w.year?'Einde contract':'Vrijwillig vertrek';
  if(w.quit20&&!destination&&!w.unemployed20){
   const t=w.teams[w.club];
   w.unemployed20={year:w.year+1,rep:modWorldJobs.reputation17(w),rating:t.manager,boss:t.boss20};
@@ -657,17 +672,20 @@ function newSeason(w,destination=null){
  const keep20=f=>[f.h,f.a].some(id=>id===w.club||id===w.coach||id===w.owner21?.active)||f.tie21||f.type==='playoff'||f.ko&&f.stage>=4;
  w.history.unshift({unemployed20:!!w.unemployed20&&w.unemployed20.year<=w.year,year:w.year,aug16:!!w.aug16,club:w.club,division:old,rank:place,nextDivision:my.division,reports:w.fixtures.filter(f=>f.stats&&keep20(f)).map(({id,h,a,sc,stats,expected,goals,periods,changes,performance,analysis21,packed23,summary23,injuries21,passLog21,film21,day,type,code,tie21,source21,label21,pens,kicks,aggregate,stage,outcome,prizes,gate,attendance,capacity,winner,captains14,leg})=>({id,h,a,sc,stats,expected,goals,periods,changes,performance,analysis21,packed23,summary23,injuries21,passLog21,film21,day,type,code,tie21,source21,label21,pens,kicks,aggregate,stage,outcome,prizes,gate,attendance,capacity,winner,captains14,leg})),shootouts:w.fixtures.filter(f=>f.pens&&([f.h,f.a].includes(w.club)||[f.h,f.a].includes(w.coach)||['cup','euro'].includes(f.type)&&f.stage===5)).map(f=>({h:f.h,a:f.a,sc:f.sc,pens:f.pens,winner:f.winner,aggregate:f.aggregate})),champions,winners:{...w.winners},target:w.target});
  w.history[0].scores=w.fixtures.filter(f=>f.sc&&(!f.stats||!keep20(f))).map(compactResult);
- w.history[0].assignment=finalObjective;
- w.history[0].board={trust:board.trust,goals:board.goals};
+ if(!w.history[0].unemployed20){
+  w.history[0].assignment=finalObjective;
+  w.history[0].board={trust:board.trust,goals:board.goals}
+ }
  w.history[0].elo={...w.elo};w.history[0].clubs=clubSeasonRecords(w);
  for(const t of Object.values(w.teams))for(const p of t.roster)if(p.mood17?.promise20?.kind)modWorldDeals.relations21.check(w,t,p,'review');
  modWorldInternational.finishDepth12(w);hall32.finish(w,w.history[0].clubs);modWorldDeals.season20(w,w.history[0].clubs);
  if(w.unemployed20?.year===w.year+1&&my.boss20.id==='me'){
   w.unemployed20.rating=my.manager;w.unemployed20.boss=my.boss20;
-  my.boss20={name:'Interim-trainer',id:'interim'+w.year,age:45,year:w.year+1,jobs:[],caretaker21:true,cover11:true};
-  my.manager=modWorldCoachMarket.entrant25(w,my.boss20.id);
+  (w.jobHistory??=[]).push({year:w.year,day:w.day,from:my.id,to:null,rating:my.manager,reason:leaving});
+  (my.boss20.jobs??=[]).push(my.id);
+  modWorldJobs.cover(w,my,w.year+1);modWorldJobs.clearDesk(w);
  }
- reviewCoaches(w,destination);annual(w,w.history[0].clubs,destination??(w.unemployed20?null:w.club));
+ reviewCoaches(w,destination);annual(w,w.history[0].clubs,destination??(w.unemployed20?null:w.club),coachClaims34);
  updateEurope(w);
  for(const id of Object.keys(w.owner21?.portfolio||{}))modWorldDeals.ownerYear21(w,w.teams[id],w.history[0].clubs[id]||{division:4,next:4,place:Infinity});
  w.history[0].nextDivision=my.division;
@@ -682,20 +700,32 @@ function newSeason(w,destination=null){
   if(r)r.money=money;
   else (archive.unrankedMoney22??={})[t.id]=money;
  }
- if(destination&&w.teams[destination]?.licence?.action==='bankrupt')destination=null;
+ if(destination&&w.teams[destination]?.licence?.action==='bankrupt'){
+  // The old release was already booked. Losing the new employer at the
+  // licence hearing cannot restore an ended contract or pay signing money.
+  if(!w.unemployed20){
+   const b=my.boss20;
+   w.unemployed20={year:w.year+1,rep:modWorldJobs.reputation17(w),rating:my.manager,boss:b};
+   (b.jobs??=[]).push(my.id);
+   (w.jobHistory??=[]).push({year:w.year,day:w.day,from:my.id,to:null,rating:my.manager,reason:'Nieuwe werkgever failliet'});
+   modWorldJobs.cover(w,my,w.year+1);modWorldJobs.clearDesk(w)
+  }
+  note(w,'De nieuwe werkgever is failliet. Je aanstelling vervalt en je bent beschikbaar voor een andere club.');
+  destination=null;
+ }
  // Currently employed staff aged with their club. Free coaches must
  // advance before signing a new contract, even when re-hired this year.
  if(w.unemployed20?.boss&&w.unemployed20.year<=w.year)w.unemployed20.boss.age++;
  if(destination)changeEmployer(w,destination,reason);
  modWorldLicence.finishClosures22(w);
  delete w.jobOffer;delete w.jobContacts;delete w.invitation;
- if(w.unemployed20?.year===w.year+1||destination)hall32.leave(w,{id:'me'},reason?'Ontslag':destination?'Overstap':'Vrijwillig vertrek');
+ if(w.unemployed20?.year===w.year+1||destination)hall32.leave(w,{id:'me'},leaving);
  hall32.archive(w);
  if(w.aug16)w.lastAug16=w.year;w.calendar16=true;w.aug16=w.long16=false;w.year++;w.freeDay12=0;w.prepared=-1;w.offers=[];w.saleListings={};w.incoming=null;delete w.inbox28;delete w.follow28;delete w.pitches28;w.scout=null;for(const t of Object.values(w.teams)){t.lastDay=0;delete t.offers22}
  const summer=w.teams[w.club].roster.filter(p=>p.birth).map(p=>[p,p.age]);
  delete w.nationalCamp;
  setupSeason(w);modWorldDeals.init17(w);modWorldDeals.init20(w);birthdays(w,true);
- for(const [p,a] of summer)if(p.age>a)note(w,p.name+' werd '+p.age+' in de seizoenspauze.');setupInternational(w);setObjective(w);hall32.sync(w);modWorldDeals.startCareer21(w);inviteFriendly(w);if(destination)note(w,'Aangesteld als trainer van '+w.teams[destination].name);note(w,'Nieuw seizoen · '+clubObjective(w).goals[0].label);return true;
+ for(const [p,a] of summer)if(!w.unemployed20&&p.age>a)note(w,p.name+' werd '+p.age+' in de seizoenspauze.');setupInternational(w);setObjective(w);hall32.sync(w);modWorldDeals.startCareer21(w);inviteFriendly(w);if(destination)note(w,'Aangesteld als trainer van '+w.teams[destination].name);note(w,w.unemployed20?'Nieuw seizoen · je bent beschikbaar voor een nieuwe club.':'Nieuw seizoen · '+clubObjective(w).goals[0].label);return true;
 }
 function dateLabel(w,day=w.day){
  return new Date(epoch16(w)+day*86400000).toLocaleDateString('nl-NL',{day:'numeric',month:'short',timeZone:'UTC'});

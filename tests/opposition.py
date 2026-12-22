@@ -132,6 +132,7 @@ def run(page, url, evidence):
     act(page, "pickteam:c0")
     seed_next_draw(page, 123)
     act(page, "newcareer")
+    act(page, "ct34:sign:c0")
     act(page, "tab:Menu")
     act(page, "go15:Scout:")
     act(page, "go15:Scout:Tegenstander")

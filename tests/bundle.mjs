@@ -11,7 +11,7 @@ export async function engine(file='world/game-worker.js',stopAt) {
   assert.ok(count>0,stopAt);
   const names=sources[file].slice(0,count).map((path,i)=>
     'module'+i+' as '+path.split('.')[0].replace(/[/-]/g,'_'));
-  if(file==='world/game-worker.js')names.push('talent29');
+  if(file==='world/game-worker.js')names.push('talent29','hall32');
   const dir=mkdtempSync('dist/tests-'), path=dir+'/bundle.mjs';
   try {
     let code=readFileSync((process.env.SSL_SITE||'dist/site')+'/'+file,'utf8');

@@ -101,7 +101,7 @@ function boardReport(w){
  const form=points.length?Math.round((points.reduce((s,n)=>s+n,0)/points.length-(1.4+(4.5-plan.place)*.17))*Math.min(5,played)):0;
  const objectives=goals.reduce((sum,g)=>sum+g.weight*(g.final?g.met?5:-4:g.met&&(!g.until||w.day>=162)&&played>=4?1:0),0);
  const pressure=played&&t.cash<0?-6:0;
- const relations=played?Math.round(clamp(((t.support20??50)-50)*.14-t.roster.filter(p=>p.mood17?.state>=2).length*.9+(patience-.5)*Math.max(0,-results)*.38+(w.history[0]?.club===w.club?((w.history[0].board?.trust||50)-50)*.08:0),-12,9)):0;
+ const relations=played?Math.round(clamp(((t.support20??50)-50)*.14-t.roster.filter(p=>p.mood17?.state>=2).length*.9+(patience-.5)*Math.max(0,-results)*.38+(!w.history[0]?.unemployed20&&w.history[0]?.club===w.club?((w.history[0].board?.trust||50)-50)*.08:0),-12,9)):0;
  const agreements=played?Math.round((w.private21?.trust[t.id]||0)*progress):0;
  const trust=clamp(50+results+form+objectives+pressure+relations+agreements,5,99);
  const {cost,reason}=buildingProposal(w,t,'academy');

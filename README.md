@@ -2,6 +2,12 @@
 
 Nederlandstalig schijfjesvoetbal met clubcarrière, los duel, pass & play, oefenveld, eigen competitie en landentoernooi. Het spel draait volledig in de browser. GitHub `main` bevat de bron, de bouwstap en één gecontroleerde distributie voor Pages.
 
+## Trainersloopbaan in 2.34
+
+Kies **Nieuwe carrière → Zonder club beginnen** om als vrije trainer te starten. Bij een clubstart kun je eerst de voorwaarden aanpassen, tekenen of vrij blijven. Onder **Menu → Trainer** staan je profiel, loopbaan, contract, gesprekken, vacatures, vermogen, investeringen en de ranglijst. Via **Spelbeheer** kun je een back-up exporteren.
+
+Het [opleververslag van 2.34](docs/verslag-2.34.md) beschrijft de spelregels, de migratie van eerdere carrières en de uitgevoerde proeven.
+
 ## Nieuwe Codex-taak
 
 Start in de projectmap. Voor taken vanuit de bovenliggende Cloud-map geldt de [Cloud-startprocedure](docs/overdracht.md#installatie-in-codex-cloud). Gebruik de checkout van [Woodman2002/Soccer-Stars-Leagues](https://github.com/Woodman2002/Soccer-Stars-Leagues). Lees [AGENTS.md](AGENTS.md) en de [startskill](.agents/skills/soccer-stars-start/SKILL.md). Voer vanuit de projectmap uit

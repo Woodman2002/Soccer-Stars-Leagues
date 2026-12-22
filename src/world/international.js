@@ -15,7 +15,7 @@ function depth21(w){
   const state=g.nations[id]??={games:0,wins:0,goals:0};
   if(state.year21===w.year)continue;
   const r=random(hash(seed+'extern'));
-  if(!state.coach)state.coach={id:'N'+id+w.year,rating:clamp(Math.round(52+(w.elo[id]-1300)/20+r()*12),34,96),name:modDataNations.nameFor(n.c,r),year:w.year,age:40+Math.floor(20*r()),jobs:[],style:r()};
+  if(!state.coach)state.coach={id:'N'+id+w.year,rating:clamp(Math.round(52+(w.elo[id]-1300)/20+r()*12),34,96),name:modDataNations.nameFor(n.c,r,true),origin22:n.n,year:w.year,age:40+Math.floor(20*r()),jobs:[],style:r()};
   state.until??=w.year+3+Math.floor(r()*3);
   const opening=!state.depth21;
   if(opening){
@@ -100,7 +100,7 @@ function nationalPool(w,id,members){
  const saved=w.nationalCamp?.reserves16?.[id]||w.globe20?.nations[id]?.depth21;
  if(saved)reserve.roster=saved.filter(p=>!(p.injuredUntil>w.day));
  const coach=w.globe20?.nations[id]?.coach;
- if(w.coach===id){reserve.manager=w.unemployed20?.rating||w.teams[w.club].manager;reserve.style=hall32.me(w)?.style??w.teams[w.club].style;reserve.boss20={...hall32.me(w),id:'me',name:'Jij'}}
+ if(w.coach===id){reserve.manager=w.unemployed20?.rating||w.teams[w.club].manager;reserve.style=hall32.me(w)?.style??w.teams[w.club].style;reserve.boss20={...hall32.me(w),id:'me',name:hall32.me(w)?.name||'Jij'}}
  else if(coach){reserve.manager=coach.rating;reserve.style=coach.style;reserve.boss20=coach}
  reserve.roster=nationalOrder21(reserve,[...members,...reserve.roster]);
  if(coach)reserve.formation=modCoreFormations.forms[reserve.style>.7?'Pressie':reserve.style<.3?'Counter':reserve.style<.44?'Compact':'Balans'];

@@ -26,6 +26,7 @@ const hall32=(()=>{
   const h=data(w),y=current(w),jobs=live(w),now=stamp(w);
   if(first&&w.fixtures.some(f=>f.sc&&f.type!=='friendly'))recover(w);
 
+  modWorldCoachRecord.migrate(w,jobs);
   const open=new Map();
   for(const r of h.spells)if(!r.end){
    const obj=jobs.get(r.id);
@@ -37,8 +38,9 @@ const hall32=(()=>{
   delete h.ends;
   for(const [id,{b,t,c,u}] of jobs){
    const q=identity(b,t?.manager??u?.rating??b.rating??55,t?.style);
-   if(t){t.manager=q;b.style=t.style;b.origin22??=t.country}
+   if(t){t.manager=q;b.style=t.style}
    else if(u)u.rating=q;else b.rating=q;
+   if(id==='me'&&b.profileName34)b.name=b.profileName34;
    name(w,b);
    // Keep the latest compact snapshot even if retirement removes the live object.
    const z=h.people[id]??={};
@@ -106,12 +108,14 @@ const hall32=(()=>{
  }
  function contact(w,t,p,score,msg){
   if(!t?.boss20||!score||!p)return;
+  modWorldCoachRecord.social(w,t.boss20.id,p,score);
   name(w,p);link(w,t.boss20.id,'p',p.id,Math.sign(score)*Math.ceil(Math.abs(score)*.6),msg,false,Math.round(score*1.6))
  }
  function transaction(w,p,from,to,fee,type,by,net=fee){
   if(!w.globe20||!p)return;
   const t=w.teams[to],h=data(w),loan=['Huur','Verhuur'].includes(type),prev=h.buys[from+'|'+p.id];
   if(!loan){
+   modWorldCoachRecord.recordFee(w,p,from,to,fee);
    if(prev){prev.sale=net;prev.end=stamp(w);closeBuy(w,prev);delete h.buys[from+'|'+p.id]}
    else if(p.purchase32?.c===from){
     const past=p.purchase32;
@@ -175,6 +179,7 @@ const hall32=(()=>{
    if(y.grade[r.id])y.grade[r.id][0]+=change;
    if(y.progress?.[r.id])y.progress[r.id][2]=assessment(y,r.id).now
   }
+  modWorldCoachRecord.development(w,by);
  }
  function wrapBuys(w){
   for(const [k,r] of entries(data(w).buys)){
@@ -207,16 +212,19 @@ const hall32=(()=>{
  }
  // Coach event [day,team,competition,gf,ga,relative performance,opposition,absent,strength,opponent,double forfeit,shootout].
  function match(w,f,teams,report){
-  if(!w.globe20||w.custom||f.type==='friendly')return;
+  if(!w.globe20||w.custom)return;
   if(!w.hall32)sync(w);
+  if(f.type==='friendly')return modWorldCoachRecord.friendly(w,f,teams);
+  modWorldCoachRecord.invalidate(w);
   const y=current(w),h=data(w),k=key(f),m=month(w,f.day),intl=f.type==='intl',ids=[];
   for(const s of [0,1]){
    const team=teams[s],c=team.id,o=teams[1-s],t=w.teams[c],b=intl?(w.coach===c?me(w):w.globe20.nations[c]?.coach):t?.boss20;
    const rows=report?.rows?.filter(x=>x.s===s)||[];
-   if(t&&!f.forfeit14)follow(w,t,f,rows);
+   if(t&&!f.forfeit14){follow(w,t,f,rows);modWorldCoachRecord.young(w,t,rows)}
    if(b&&!(f.human22===c&&b.id!=='me')){
     ids[s]=b.id;name(w,b);
     const r=[f.day,c,k,f.sc[s],f.sc[1-s],...mark(w,t,w.teams[o.id],f,s,teams),o.id,+!!f.forfeit14?.double,f.pens?f.winner===c?1:-1:0,f.type==='decider'?-1:+!!f.pool21];
+    r.push(s);if(f.type==='euro')r.push(f.stage);
     (y.form[b.id]??=[]).push(r);
     if(t&&Math.abs(r[5])>105)link(w,b.id,'b',c+'|'+t.board20.name,Math.sign(r[5])*2,'Uitslag tegen '+o.name,false,Math.sign(r[5])*4);
    }
@@ -274,7 +282,7 @@ const hall32=(()=>{
   for(const [type,who] of [['P',pool[0]],['Y',pool.find(([id])=>y.elig[id]<=20)]])if(who){
    const [id,r]=who;award(type,id,r[0],type==='Y'?y.elig[id]:Math.round(r[5]/r[4]))
   }
-  const scores=entries(coaches).filter(([,rows])=>rows.length>=(m?2:1)).map(([id,a])=>{
+  const scores=entries(coaches).filter(([,rows])=>rows.length>=(m?2:3)).map(([id,a])=>{
    const n=a.length,s=a.reduce((v,r)=>v+r[5]/100+.24*Math.sign(r[3]-r[4])+(r[6]-64)*.012+(r[2].startsWith('euro/')?.07:0),0);
    const titles=m?0:y.prizes.filter(z=>z[1]==='C'&&z[2]===id&&a.some(r=>r[1]===z[3]&&r[2]===z[0])).length;
    const by={};for(const r of a)by[r[1]]=(by[r[1]]||0)+1;
@@ -316,7 +324,20 @@ const hall32=(()=>{
  }
  function endMonth(w){
   if(!w.globe20||!w.track32||w.track32.closed)return;
-  if(month(w)!==month(w,w.day+1)||w.day>=end16(w))elect(w,month(w))
+  if(month(w)!==month(w,w.day+1)||w.day>=end16(w)){
+   elect(w,month(w));modWorldCoachRecord.checkpoint(w)
+  }
+ }
+ function lastCoach(w,y,k,c,type){
+  // If the last match was taken over by the owner, no earlier coach
+  // automatically receives the title, promotion or relegation.
+  const relevant=competition=>modWorldCoachRecord.eligible(k,type,competition);
+  let last=-1,who;
+  for(const [id,rows] of entries(y.form)){
+   const r=rows.findLast(r=>r[1]===c&&relevant(r[2]));
+   if(r&&r[0]>last){last=r[0];who=id}
+  }
+  if(who&&!w.fixtures.some(f=>f.sc&&f.day>last&&(f.h===c||f.a===c)&&relevant(key(f))))return who
  }
  function finish(w,records){
   const y=current(w);if(y.closed)return;
@@ -343,21 +364,15 @@ const hall32=(()=>{
   }
   for(const [k,c] of entries(w.winners))if(w.globe20.nations[c])title('intl/'+k,c);
   function title(k,c,type='C'){
-   // The coach in charge at the last official appearance, even if replaced before the ceremony.
-   let last=-1,who;
-   for(const [id,rows] of entries(y.form)){
-    const r=rows.findLast(r=>r[1]===c&&r[2]===k);
-    if(r&&r[0]>last){last=r[0];who=id}
-   }
-   const lastGame=w.fixtures.filter(f=>f.sc&&key(f)===k&&(f.h===c||f.a===c)).sort((a,b)=>b.day-a.day)[0];
-   if(who&&(!lastGame||lastGame.day===last)){
+   const who=lastCoach(w,y,k,c,type);
+   if(who){
     y.prizes.push([k,type,who,c,0,0]);
     if(type==='C'||type==='U')link(w,who,'c',c,type==='C'?10:7,(type==='C'?'Titel':'Promotie')+' bij '+(w.teams[c]?.name||c)+' · S'+w.year,true,12)
    }
    // Player appearances, including appearances before a transfer.
    for(const id of y.appear?.[k]?.[c]||[])if(type!=='D')y.prizes.push([k,type==='C'?'B':'A',id,c,0,0]);
   }
-  elect(w);y.closed=true
+  elect(w);y.closed=true;modWorldCoachRecord.invalidate(w)
  }
  function align(w,a){
   const y=current(w);if(!y.closed)return;
@@ -378,7 +393,8 @@ const hall32=(()=>{
  }
  function grow(w,b,level,style,games,load){
   const y=current(w);identity(b,level,style);
-  if(b.learn32===w.year)return mean(b.craft32);
+  // Personal estimates settle after annual player development, once per season.
+  if(b.id==='me'||b.learn32===w.year)return mean(b.craft32);
   const r=modCoreRandom.random(modCoreRandom.hash(w.seed+'/'+b.id+'/'+w.year+'/vak')),v=modCoreStrategy.traits22(b,style);
   const exp=y.form[b.id]||[],n=exp.length||games||0,transfers=y.grade[b.id],jobs=new Set(exp.map(x=>x[1])).size;
   if(!n&&!transfers)return level;
@@ -436,12 +452,13 @@ const hall32=(()=>{
    y.prizes=y.prizes.filter(x=>x[3]!==c||!'UAD'.includes(x[1]));
    if(rec.next!==rec.division){
     const k=rec.division===4?'wait/'+a[0]:'league/'+a[0]+'/'+rec.division;
-    const r=entries(y.form).flatMap(([id,rows])=>rows.filter(z=>z[1]===c&&z[2]===k).map(z=>[z[0],id])).sort((a,b)=>b[0]-a[0])[0];
-    if(r)y.prizes.push([k,rec.next<rec.division?'U':'D',r[1],c,0,0]);
+    const type=rec.next<rec.division?'U':'D',who=lastCoach(w,y,k,c,type);
+    if(who)y.prizes.push([k,type,who,c,0,0]);
     if(rec.next<rec.division)for(const id of y.appear?.[k]?.[c]||[])y.prizes.push([k,'A',id,c,0,0])
    }
   }
   for(const k of ['month','elig','samples','appear','table','runs'])delete y[k];
+  modWorldCoachRecord.tickets(w,y);
   w.history[0].track32=y;delete w.track32;
   for(const [id,bag] of entries(h.links)){
    for(const [k,l] of entries(bag))if(!value(w,id,l.type,l.target)&&!value(w,id,l.type,l.target,true))delete bag[k];
@@ -450,7 +467,7 @@ const hall32=(()=>{
   h.watch=[]
  }
  function scout(w,prospects,rep){
-  const h=data(w);if(w.day<105||w.day>finals16(w)+4||w.day%7!==0)return;
+  const h=data(w);if(w.day<63||w.day>finals16(w)+4||w.day%7!==0)return;
   const old=h.watch,watch=[],free=w.globe20.coaches.filter(b=>b.id!=='me'&&Number.isFinite(b.rating));
   const person=me(w),jobs=live(w);
   if(!person)return;
@@ -462,18 +479,15 @@ const hall32=(()=>{
    const order=ranks[t.country+t.division]??=modWorldCompetitions.standings(w,t.country,t.division).map(v=>v.id);
    const place=order.indexOf(t.id)+1;if(!place)continue;
    const expected=modWorldDeals.expected25(w,t,order),p=prospects(w,t,rep,expected,place);
-   if(p.gap<2&&!p.turnover)continue;
+   if(p.gap<2&&(!p.turnover||w.day<105&&!t.boss20?.caretaker21))continue;
    const q=modCorePlayers.quality(t),identity=t.clubStyle??t.style,board=t.board20;
    const shortlist=[];
    for(const b of available){
     if(t.boss20?.id===b.id||b.id==='me'&&(w.owner21?.active===w.club&&!w.unemployed20||!p.interest||w.private21?.next||w.jobOffer?.signed||w.jobContacts?.includes(t.id)))continue;
-    const a=modCoreStrategy.traits22(b,b.style),gap=b.rating-q;
-    const fit=1-Math.abs((b.style??.5)-identity);
-    const ask=gap*(.75+a.ambition/190)+(b.at?a.loyalty*.085:0);
-    if(ask>20||gap< -28)continue;
-    const form=assessment(current(w),b.id).now;
-    const score=(form==null?0:(form-60)*.11)+(.44+.32*board.skill)*b.rating+(.56-.32*board.skill)*(b.reputation??b.rating)+fit*10+affinity(w,b.id,t.id)
-      +((b.craft32?.youth??b.rating)-b.rating)*board.youth*.23-Math.max(0,ask-4)*1.5+(1-board.skill)*(modCoreRandom.hash([t.id,b.id,w.year].join('/'))%10);
+    const a=modCoreStrategy.traits22(b,b.style);
+    const ask=((b.reputation??50)-q)*(.45+a.ambition/220)+(b.at?a.loyalty*.065:0);
+    const visible=b.id==='me'&&w.private21?.available34;
+    const score=modWorldJobs.suitability(w,t,b)-Math.max(0,ask-6)*.4+(visible?1:0);
     shortlist.push({b,score})
    }
    shortlist.sort((a,b)=>b.score-a.score);
@@ -490,14 +504,7 @@ const hall32=(()=>{
    }
   }
   h.watch=watch;
-  const lead=watch.filter(x=>x.id==='me'&&x.stage===4).sort((a,b)=>b.score-a.score)[0];
-  if(lead&&!w.jobOffer&&!w.private21?.next&&!w.applications?.some(a=>a.state==='In behandeling')){
-   (w.jobContacts??=[]).push(lead.c);
-   w.jobOffer={id:lead.c,until:w.day+5,signed:false,reason17:lead.why};
-   return w.teams[lead.c].name+' biedt je na de gesprekken een voorcontract aan. Reageer binnen vijf dagen.'
-  }
-  const talk=watch.find(x=>x.id==='me'&&x.stage===3&&!old.some(z=>z.id===x.id&&z.c===x.c&&z.stage>=3));
-  if(talk)return w.teams[talk.c].name+' informeert naar je beschikbaarheid. Bekijk de trainersmarkt.'
+  return modWorldCoachTalk.contacts(w,watch,old)
  }
  function totals(rows){
   const a={games:0,w:0,d:0,l:0,gf:0,ga:0,cs:0,lg:0,pts:0,win:0,run:0,pens:0,won:0,euro:0,intl:0};

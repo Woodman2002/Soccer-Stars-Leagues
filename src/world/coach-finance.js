@@ -1,0 +1,178 @@
+// world/coach-finance.js
+// Contracts and shares settle through the existing private21 and owner21
+// journals. All amounts here are k€, rounded to whole euros on payment.
+const modWorldCoachFinance=(()=>{
+const {round9:round}=modWorldFinance;
+const q=modWorldDeals;
+const fair=n=>Number.isFinite(n)&&n>=0&&Number.isSafeInteger(Math.round(n*1000))&&round(n)===n;
+function start(w,t,c){
+ if(!t||!c||c.club!==t.id||c.start!==w.year||c.started34||c.released)return false;
+ c.started34=true;
+ // The portion before appointment was never earned at this club.
+ c.paidYear=w.year;
+ c.paid=q.accrual10(c.pay,q.portion11(w));
+ c.startDay34=w.day;
+ if(c.sign)q.payCoach21(w,t,c,'Tekengeld',c.sign,t.boss20?.id==='me');
+ return true;
+}
+function remaining(w,c){
+ if(!c||c.until<w.year)return 0;
+ const years=c.until-Math.max(w.year,c.start)+1;
+ const accrued=c.start>w.year?0:Math.max(c.paidYear===w.year?c.paid||0:0,q.accrual10(c.pay,w.finished?1:q.portion11(w)));
+ return round(Math.max(0,c.pay*years-accrued));
+}
+function severance(w,c){
+ if(!c||c.released||c.until<w.year||w.finished&&c.until===w.year)return 0;
+ return c.fullExit?remaining(w,c):c.exit||0;
+}
+// A settlement is an offer *on the original payable*. The club never
+// receives a discount by waiting, by paying late or by changing managers.
+function exit(w,t,c,user=true){
+ if(!c||c.club!==t.id||c.released)return 0;
+ const amount=severance(w,c);
+ c.released=true;
+ if(!amount)return 0;
+ const board=t.board20,pressure=Math.max(0,Math.min(1,1-(t.cash-(t.salaryDue22||0)-(t.playerDue11||0))/amount));
+ const offer=round(amount*(.92-.13*board.negotiation-.20*pressure));
+ const negotiate=offer>0&&offer<amount&&(pressure>0||board.finance+board.negotiation>=.85);
+ if(negotiate&&user){
+  const carry=w.finished||w.day+7>end16(w);
+  const dueYear=w.year+Number(carry),dueDay=w.finished?7:carry?w.day+7-end16(w):w.day+7;
+  const settlement34={offer,dueYear,dueDay};
+  q.payCoach21(w,t,c,'Ontslagvergoeding',amount,true,t.boss20,settlement34);
+  modWorldMarket.note(w,t.name+' vraagt om een lagere afkoopsom. Reageer bij je privévermogen. Zonder akkoord blijft de volledige vergoeding gelden.');
+  w.alert16=true;
+ }else{
+  // An AI coach can also concede to a distressed former employer.
+  const b=t.boss20;
+  const traits=!user&&negotiate&&modCoreStrategy.traits22(b,t.style);
+  const accept=traits&&pressure>0&&traits.loyalty-traits.security* .5+hall32.affinity(w,b.id,t.id)>100*(1-offer/amount)+33;
+  if(accept)hall32.link(w,b.id,'c',t.id,2,'Schikking bij vertrek',false,4);
+  q.payCoach21(w,t,c,accept?'Schikking':'Ontslagvergoeding',accept?offer:amount,user);
+ }
+ return amount;
+}
+const expired=(w,s)=>w.year>s.dueYear||w.year===s.dueYear&&w.day>s.dueDay;
+function decide(w,t,bill,action,amount){
+ const s=bill?.settlement34;
+ if(!s||!bill.user||w.teams[t?.id]!==t||!t.unpaid22.includes(bill)||!['counter','accept','reject'].includes(action))return false;
+ if(expired(w,s)){q.settleSalary22(w,t);return false}
+ if(action==='counter'){
+  if(!fair(amount)||amount<=s.offer||amount>=bill.amount)return false;
+  const free=Math.max(0,t.cash-(t.salaryDue22||0)+bill.amount-(t.playerDue11||0));
+  const room=Math.min(1,free/bill.amount);
+  const board=t.board20;
+  // The acceptable package is anchored to the original obligation.
+  // Repeating a proposal cannot ratchet the ceiling upwards.
+  const ceiling=round(bill.amount*(.87+.09*room-.06*board.finance));
+  s.counter=amount;
+  s.offer=Math.max(s.offer,Math.min(amount,ceiling));
+  s.reply=s.offer===amount?'Het bestuur gaat mee. Je moet nog zelf akkoord geven.':
+   room<.5?'De club heeft te weinig vrije kas voor je voorstel.':'Het bestuur wil meer besparen. Dit is zijn laatste voorstel.';
+  return true;
+ }
+ if(action==='accept'){
+  if(amount!==s.offer||amount>=bill.amount)return false;
+  bill.amount=s.offer;bill.text='Schikking';
+  hall32.link(w,'me','c',t.id,2,'Schikking bij vertrek',false,4);
+ }
+ delete bill.settlement34;
+ q.settleSalary22(w,t);
+ return true;
+}
+function tick(w){
+ // Only teams with outstanding proposals need a date check. The same
+ // check in settleSalary22 covers receipts earlier in a calendar step.
+ if(!w.private21?.settlementDue34)return;
+ let active=false;
+ for(const t of Object.values(w.teams)){
+  if(!t.unpaid22?.some(b=>b.settlement34))continue;
+  if(t.unpaid22.some(b=>b.settlement34&&expired(w,b.settlement34)))q.settleSalary22(w,t);
+  if(t.unpaid22.some(b=>b.settlement34))active=true;
+ }
+ if(!active)delete w.private21.settlementDue34;
+}
+// A transition is synchronous. This list travels as an argument only.
+// It pins the manager at the final whistle even when replaced before the
+// annual licensing decisions assign the actual divisions and tickets.
+function finishSeason(w,positions,qualified,claims=[]){
+ for(const {club,c,boss,user,target} of claims){
+  const t=w.teams[club],pos=positions[club];
+  if(!pos||!pos.place||!t||t.withdrawn22===w.year||t.licence?.action==='bankrupt'||t.insolvent22||t.pending22||c.awards34===w.year)continue;
+  c.awards34=w.year;
+  const up=t.division<pos.division,down=t.division>pos.division;
+  const cup=w.winners[t.country]===club&&(!c.startDay34||c.start!==w.year||w.fixtures.some(f=>
+    f.type==='cup'&&f.winner===club&&f.sc&&f.day>=c.startDay34));
+  const goals={up,stay:!down&&pos.division<4,europe:qualified.has(club)};
+  const met=Object.hasOwn(goals,target.type)?goals[target.type]:target.met;
+  const bonuses=[
+   [met,'Doelpremie',c.bonus],
+   [pos.place===1&&pos.division<4,'Titelpremie',c.title],
+   [up,'Promotiepremie',c.promote],
+   [!up&&!down&&pos.division<4,'Handhavingspremie',c.stay34],
+   [cup,'Bekerpremie',c.cup34],
+   [goals.europe,'Europapremie',c.europe]
+  ];
+  for(const [earned,text,amount] of bonuses)if(earned&&amount)q.payCoach21(w,t,c,text,amount,user,boss);
+  const change=up?c.raise34:down?-c.cut34:0;
+  if(!change||c.until<=w.year||c.released||boss.id!==t.boss20?.id||user&&(w.private21.next||w.unemployed20))continue;
+  c.pay=Math.max(1,Math.round(c.pay*(1+change/100)));
+  // Payroll for the season just closed has already been assessed in full.
+  c.paid=c.pay;
+  if(user){
+   const reason=up?'Loon na promotie':'Loon na degradatie';
+   w.private21.contracts.unshift({...c,reason,adjusted34:w.year+1});
+   modWorldMarket.note(w,reason+' · '+modWorldMarket.cash(c.pay)+' per seizoen.');
+  }
+ }
+ // Personal and club journals now include the same settled bonuses.
+ const a=w.private21;
+ if(a?.settled===w.year&&a.years.at(-1)?.[0]!==w.year){
+  const holdings=q.netOwner21(w).value;
+  a.years.push([w.year,a.cash,holdings,round(a.cash+holdings)]);
+  for(const id of Object.keys(w.owner21?.portfolio||{}))q.stockMark22(w,id);
+ }
+}
+// The external shareholders hold 100 minus the recorded stake. They use
+// their own funds. Neither a sale nor a purchase taps the club treasury.
+function investors(w,t,v){
+ const holder=w.owner21?.portfolio?.[t.id];
+ const name=holder?.old||t.owner20||'Lokale aandeelhouders';
+ const reserve=w.owner21?.investors34?.[t.id];
+ const cash=reserve??round(v.income*(.4+t.board20.investment+.4*t.board20.business));
+ const appeal=((t.rep20.sport??t.prestige)+(t.rep20.world??t.prestige)+(t.support20??50))/300;
+ // A minority stake is easier to resell if regular income supports the
+ // price of a small block. Quote the same price per point for all fills.
+ // Splitting the sale cannot improve the price or bypass buyer funding.
+ const liquid=v.income/Math.max(1,v.income+.05*v.value);
+ const demand=Math.max(0,.84+.085*appeal+.035*t.board20.business+.045*liquid-.22*v.pressure);
+ const per=Math.floor(v.value*10*demand)/1000;
+ const capacity=per?Math.min(100,Math.floor(cash/per+1e-8)):0;
+ const unlocked=holder&&(holder.since<w.year-1||holder.since===w.year-1&&w.day>=(holder.day||0));
+ return {name,cash,per,capacity,liquid,max:unlocked?Math.min(v.held,capacity):0,unlocked:!!unlocked};
+}
+function transfer(w,t,amount,cash){
+ const z=q.owner21(w);
+ (z.investors34??={})[t.id]=round(cash+amount);
+}
+function validate(w){
+ const reserves=w.owner21?.investors34;
+ if(reserves!=null&&(!reserves||typeof reserves!=='object'||Array.isArray(reserves)||!Object.entries(reserves).every(([id,n])=>Object.hasOwn(w.teams,id)&&fair(n))))return false;
+ const pending=w.private21?.settlementDue34;
+ if(pending!=null&&typeof pending!=='boolean')return false;
+ for(const c of [w.private21?.contract,w.private21?.next]){
+  if(!c)continue;
+  if(c.started34!=null&&(c.started34!==true||!Number.isSafeInteger(c.startDay34)||c.startDay34<0||c.startDay34>320))return false;
+  if(c.awards34!=null&&(!Number.isSafeInteger(c.awards34)||c.awards34<1||c.awards34>w.year))return false;
+ }
+ for(const t of Object.values(w.teams))for(const bill of t.unpaid22||[]){
+  const s=bill.settlement34;if(!s)continue;
+  if(!pending||!bill.user||bill.id!=='me'||bill.text!=='Ontslagvergoeding'||!fair(s.offer)||s.offer<=0||s.offer>=bill.amount||
+    !Number.isSafeInteger(s.dueYear)||s.dueYear<bill.year||s.dueYear>bill.year+1||s.dueYear>w.year+1||
+    !Number.isSafeInteger(s.dueDay)||s.dueDay<0||s.dueDay>320||
+    s.counter!=null&&(!fair(s.counter)||s.counter<s.offer||s.counter>=bill.amount||typeof s.reply!=='string'))return false;
+ }
+ return true;
+}
+return {start,remaining,severance,exit,expired,decide,tick,finishSeason,investors,transfer,validate};
+})();
