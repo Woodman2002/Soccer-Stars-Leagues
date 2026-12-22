@@ -1,0 +1,1046 @@
+{
+  "version": "2.37.1",
+  "base": "7e2c8e82ebb348dd15c185bc6ffc688df871e838",
+  "sha256": "6aed580f31e3a60900429a75bbd3d7394e3603298fcf7c8facdfcc4210a28f03",
+  "moneyUnit": "kEUR",
+  "pairedSeeds": [
+    23721,
+    23722,
+    23723
+  ],
+  "paired": {
+    "2.37": {
+      "upgrade": {
+        "cases": 798,
+        "positive": 531,
+        "within20": 0,
+        "within30": 14,
+        "medianWhenPositive": 93.09
+      },
+      "section": {
+        "cases": 816,
+        "positive": 225,
+        "within20": 194,
+        "within30": 202,
+        "medianWhenPositive": 7.83
+      },
+      "tier": {
+        "cases": 816,
+        "positive": 187,
+        "within20": 142,
+        "within30": 155,
+        "medianWhenPositive": 8.87
+      },
+      "commerce": {
+        "cases": 786,
+        "positive": 505,
+        "within20": 23,
+        "within30": 113,
+        "medianWhenPositive": 56.86
+      }
+    },
+    "2.37.1": {
+      "upgrade": {
+        "cases": 798,
+        "positive": 736,
+        "within20": 211,
+        "within30": 410,
+        "medianWhenPositive": 27.56
+      },
+      "section": {
+        "cases": 816,
+        "positive": 225,
+        "within20": 196,
+        "within30": 202,
+        "medianWhenPositive": 7.62
+      },
+      "tier": {
+        "cases": 816,
+        "positive": 187,
+        "within20": 142,
+        "within30": 155,
+        "medianWhenPositive": 8.82
+      },
+      "commerce": {
+        "cases": 786,
+        "positive": 505,
+        "within20": 23,
+        "within30": 113,
+        "medianWhenPositive": 56.86
+      }
+    }
+  },
+  "half": 6,
+  "worker": [
+    {
+      "seed": 237101,
+      "year": 1,
+      "build": "5c771078d02c50b25da0dd0fbe5f75fdac3fb343c9d04e6986bf861c623ffa27",
+      "games": 2256,
+      "moves": 323,
+      "youth": 91,
+      "valid": true,
+      "issues": 0,
+      "afterValid": true,
+      "clubBooks": 272,
+      "transferDifference": 0,
+      "closures": 0,
+      "bytes": 15403880,
+      "ms": 362432,
+      "maxRSS": 827699200,
+      "entries": {
+        "opening": 2749454,
+        "closing": 2910213.767,
+        "net": 160759.767,
+        "sales": 1497538.612,
+        "signings": 1497538.612,
+        "playerCost11": 724731.949,
+        "sponsor20": 120233.4,
+        "prizes": 69120,
+        "gate": 331790.46,
+        "catering37": 61608.563,
+        "merch9": 32027.515,
+        "goods9": -14932.456,
+        "event9": -80580.486,
+        "operating": 132406.769,
+        "maintenance": 83066.585,
+        "repairs37": -20.404,
+        "projects": 73349.59,
+        "liquidation": 0,
+        "principal20": 0,
+        "other": 0
+      },
+      "unexplained": 0,
+      "negative": 0,
+      "youthSample": 795,
+      "debt": 0,
+      "accounted": 101,
+      "projects": 107,
+      "active": 6,
+      "faults": 4,
+      "bytes37": 164371,
+      "crowds": 35232216,
+      "seats": 54700100,
+      "members": 1389604
+    },
+    {
+      "seed": 237102,
+      "year": 1,
+      "build": "5c771078d02c50b25da0dd0fbe5f75fdac3fb343c9d04e6986bf861c623ffa27",
+      "games": 2253,
+      "moves": 337,
+      "youth": 92,
+      "valid": true,
+      "issues": 0,
+      "afterValid": true,
+      "clubBooks": 272,
+      "transferDifference": 0,
+      "closures": 0,
+      "bytes": 15422351,
+      "ms": 356791,
+      "maxRSS": 594976768,
+      "entries": {
+        "opening": 2749454,
+        "closing": 2913387.295,
+        "net": 163933.295,
+        "sales": 1230349.003,
+        "signings": 1230349.003,
+        "playerCost11": 725157.857,
+        "sponsor20": 120253.064,
+        "prizes": 69120,
+        "gate": 332680.554,
+        "catering37": 62148.774,
+        "merch9": 31996.834,
+        "goods9": -14878.897,
+        "event9": -80647.591,
+        "operating": 132402.358,
+        "maintenance": 82817.751,
+        "repairs37": -34.964,
+        "projects": 70748.465,
+        "liquidation": 0,
+        "principal20": 0,
+        "other": 0
+      },
+      "unexplained": 0,
+      "negative": 0,
+      "youthSample": 742,
+      "debt": 0,
+      "accounted": 88,
+      "projects": 92,
+      "active": 4,
+      "faults": 6,
+      "bytes37": 164586,
+      "crowds": 35297322,
+      "seats": 54791900,
+      "members": 1400168
+    }
+  ],
+  "isolated": [
+    {
+      "track": [
+        {
+          "year": 0,
+          "levels": 5.13,
+          "seats": 25612.13,
+          "full": 1,
+          "negative": 0,
+          "cash": 10108.29
+        },
+        {
+          "year": 1,
+          "levels": 5.16,
+          "seats": 25612.13,
+          "full": 1,
+          "negative": 0,
+          "cash": 10342.15
+        },
+        {
+          "year": 5,
+          "levels": 5.46,
+          "seats": 26670.96,
+          "full": 1,
+          "negative": 0,
+          "cash": 11507.37
+        },
+        {
+          "year": 10,
+          "levels": 5.59,
+          "seats": 27292.28,
+          "full": 1,
+          "negative": 0,
+          "cash": 13778.21
+        },
+        {
+          "year": 25,
+          "levels": 5.73,
+          "seats": 28540.44,
+          "full": 1,
+          "negative": 6,
+          "cash": 23499.76
+        }
+      ],
+      "end": {
+        "year": 50,
+        "seed": 23721,
+        "stress": false,
+        "levels": 5.85,
+        "full": 1,
+        "max": 67,
+        "divisions": [
+          7.95,
+          6.74,
+          5.53,
+          4.12,
+          2.08
+        ],
+        "condition": [
+          82.43,
+          83.53,
+          81.2,
+          84.33,
+          82.96,
+          80.02
+        ],
+        "age": 8.49,
+        "seats": 31115.81,
+        "cash": 47027.13,
+        "negative": 6,
+        "fill": 81.71,
+        "price": 8.19,
+        "members": 8526.15,
+        "types": {
+          "upgrade": 1524,
+          "section": 472,
+          "tier": 29,
+          "part": 1630,
+          "renew": 5015,
+          "repair": 370,
+          "cancel": 0,
+          "sale": 68
+        },
+        "byType": {
+          "medical/upgrade": 201,
+          "scouting/upgrade": 340,
+          "training/upgrade": 251,
+          "academy/upgrade": 183,
+          "stand/upgrade": 242,
+          "stand/section": 472,
+          "commerce/upgrade": 307,
+          "stand/tier": 29,
+          "medical/part": 409,
+          "medical/renew": 1201,
+          "scouting/renew": 1154,
+          "commerce/renew": 850,
+          "medical/repair": 103,
+          "commerce/part": 589,
+          "commerce/repair": 200,
+          "scouting/repair": 19,
+          "training/renew": 857,
+          "scouting/part": 115,
+          "training/part": 158,
+          "academy/renew": 628,
+          "training/repair": 25,
+          "academy/part": 116,
+          "academy/repair": 13,
+          "stand/renew": 325,
+          "stand/part": 243,
+          "stand/repair": 10
+        },
+        "budgets": {
+          "medical": 684185,
+          "scouting": 427304,
+          "training": 492863,
+          "academy": 373211,
+          "stand": 1206438,
+          "commerce": 671857
+        },
+        "modes": {
+          "0": 12868,
+          "1": 305,
+          "-1": 427
+        },
+        "faults": 269,
+        "unique": 272,
+        "days": 86.02,
+        "longest": 655,
+        "totals": {
+          "invest": 3855858,
+          "maintenance": 5394505.795,
+          "catering": 4455972.052,
+          "shop": 1072265.965,
+          "faults": 2575.56,
+          "repair": 18682,
+          "renew": 1964429,
+          "sale": 41710,
+          "expansion": 780497
+        },
+        "typesMean": [
+          5.79,
+          5.82,
+          5.68,
+          5.59,
+          6.25,
+          5.97
+        ],
+        "ages": [
+          14.32,
+          7.42,
+          6.06,
+          9.36,
+          6.18,
+          7.58
+        ],
+        "distribution": [
+          [
+            30,
+            0,
+            0,
+            0,
+            0,
+            3,
+            62,
+            98,
+            124,
+            67
+          ],
+          [
+            0,
+            0,
+            0,
+            11,
+            66,
+            74,
+            119,
+            90,
+            24,
+            0
+          ],
+          [
+            0,
+            1,
+            23,
+            70,
+            78,
+            116,
+            83,
+            10,
+            3,
+            0
+          ],
+          [
+            17,
+            53,
+            53,
+            65,
+            140,
+            52,
+            4,
+            0,
+            0,
+            0
+          ],
+          [
+            44,
+            18,
+            20,
+            10,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "deficits": [
+          [
+            "Bayern München",
+            -1665,
+            19539,
+            26366,
+            5,
+            322
+          ],
+          [
+            "FC Barcelona",
+            -1708,
+            19895,
+            26060,
+            5,
+            275
+          ],
+          [
+            "Paris Saint-Germain",
+            -1714,
+            22643,
+            29774,
+            5,
+            269
+          ],
+          [
+            "Union SG",
+            -347,
+            5081,
+            6117,
+            5,
+            331
+          ],
+          [
+            "Sporting CP",
+            -486,
+            6308,
+            7926,
+            4,
+            306
+          ],
+          [
+            "Amarante",
+            -13,
+            192,
+            218,
+            5,
+            14
+          ]
+        ],
+        "siteBytes": 623312,
+        "seconds": 27.7
+      }
+    },
+    {
+      "track": [
+        {
+          "year": 0,
+          "levels": 5.13,
+          "seats": 25612.13,
+          "full": 1,
+          "negative": 0,
+          "cash": 10108.29
+        },
+        {
+          "year": 1,
+          "levels": 5.16,
+          "seats": 25612.13,
+          "full": 1,
+          "negative": 0,
+          "cash": 10469.37
+        },
+        {
+          "year": 5,
+          "levels": 5.46,
+          "seats": 26439.34,
+          "full": 1,
+          "negative": 0,
+          "cash": 11777.12
+        },
+        {
+          "year": 10,
+          "levels": 5.58,
+          "seats": 27130.51,
+          "full": 1,
+          "negative": 0,
+          "cash": 14215.82
+        },
+        {
+          "year": 25,
+          "levels": 5.74,
+          "seats": 28727.94,
+          "full": 2,
+          "negative": 5,
+          "cash": 23624.67
+        }
+      ],
+      "end": {
+        "year": 50,
+        "seed": 23722,
+        "stress": false,
+        "levels": 5.84,
+        "full": 1,
+        "max": 66,
+        "divisions": [
+          7.86,
+          6.74,
+          5.59,
+          4.07,
+          2.22
+        ],
+        "condition": [
+          82.05,
+          81.7,
+          81.07,
+          84.26,
+          82.5,
+          79.08
+        ],
+        "age": 8.63,
+        "seats": 31310.66,
+        "cash": 46665.85,
+        "negative": 7,
+        "fill": 81.62,
+        "price": 8.15,
+        "members": 8771.88,
+        "types": {
+          "upgrade": 1509,
+          "section": 523,
+          "tier": 20,
+          "renew": 4992,
+          "part": 1605,
+          "repair": 404,
+          "cancel": 0,
+          "sale": 65
+        },
+        "byType": {
+          "medical/upgrade": 216,
+          "academy/upgrade": 179,
+          "training/upgrade": 253,
+          "scouting/upgrade": 328,
+          "stand/section": 523,
+          "stand/upgrade": 234,
+          "commerce/upgrade": 299,
+          "stand/tier": 20,
+          "scouting/renew": 1173,
+          "commerce/renew": 846,
+          "medical/renew": 1195,
+          "medical/part": 411,
+          "medical/repair": 112,
+          "commerce/part": 568,
+          "commerce/repair": 231,
+          "scouting/repair": 12,
+          "training/renew": 834,
+          "academy/renew": 635,
+          "scouting/part": 82,
+          "training/part": 167,
+          "training/repair": 25,
+          "academy/part": 120,
+          "academy/repair": 16,
+          "stand/renew": 309,
+          "stand/part": 257,
+          "stand/repair": 8
+        },
+        "budgets": {
+          "medical": 691450,
+          "academy": 354436,
+          "training": 480857,
+          "scouting": 422487,
+          "stand": 1253721,
+          "commerce": 654725
+        },
+        "modes": {
+          "0": 12814,
+          "1": 345,
+          "-1": 441
+        },
+        "faults": 256,
+        "unique": 272,
+        "days": 85.64,
+        "longest": 963,
+        "totals": {
+          "invest": 3857676,
+          "maintenance": 5382873.1,
+          "catering": 4444707.936,
+          "shop": 1075387.179,
+          "faults": 2460.281,
+          "repair": 14526,
+          "renew": 1936172,
+          "sale": 46893,
+          "expansion": 843253
+        },
+        "typesMean": [
+          5.72,
+          5.83,
+          5.74,
+          5.6,
+          6.22,
+          5.94
+        ],
+        "ages": [
+          14.53,
+          8.03,
+          5.99,
+          9.29,
+          6.14,
+          7.83
+        ],
+        "distribution": [
+          [
+            31,
+            0,
+            0,
+            0,
+            0,
+            10,
+            62,
+            100,
+            116,
+            65
+          ],
+          [
+            0,
+            0,
+            0,
+            4,
+            70,
+            88,
+            108,
+            87,
+            26,
+            1
+          ],
+          [
+            0,
+            0,
+            18,
+            71,
+            78,
+            115,
+            88,
+            14,
+            0,
+            0
+          ],
+          [
+            21,
+            42,
+            61,
+            75,
+            135,
+            50,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            43,
+            15,
+            17,
+            16,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "deficits": [
+          [
+            "Oxford United",
+            -1,
+            728,
+            646,
+            81,
+            58
+          ],
+          [
+            "Bayern München",
+            -1586,
+            19539,
+            25667,
+            5,
+            298
+          ],
+          [
+            "FC Barcelona",
+            -1412,
+            19895,
+            25144,
+            4,
+            352
+          ],
+          [
+            "Paris Saint-Germain",
+            -1837,
+            22643,
+            29764,
+            5,
+            248
+          ],
+          [
+            "Union SG",
+            -422,
+            5081,
+            6446,
+            5,
+            236
+          ],
+          [
+            "Sporting CP",
+            -456,
+            6308,
+            7901,
+            4,
+            329
+          ],
+          [
+            "Amarante",
+            -13,
+            192,
+            217,
+            5,
+            13
+          ]
+        ],
+        "siteBytes": 623253,
+        "seconds": 30.8
+      }
+    },
+    {
+      "track": [
+        {
+          "year": 0,
+          "levels": 5.13,
+          "seats": 25612.13,
+          "full": 1,
+          "negative": 0,
+          "cash": 4548.73
+        },
+        {
+          "year": 1,
+          "levels": 5.15,
+          "seats": 25612.13,
+          "full": 1,
+          "negative": 0,
+          "cash": 4833.88
+        },
+        {
+          "year": 5,
+          "levels": 5.43,
+          "seats": 26286.76,
+          "full": 1,
+          "negative": 0,
+          "cash": 6313.57
+        },
+        {
+          "year": 10,
+          "levels": 5.5,
+          "seats": 26505.51,
+          "full": 1,
+          "negative": 2,
+          "cash": 8850.28
+        },
+        {
+          "year": 25,
+          "levels": 5.56,
+          "seats": 27294.12,
+          "full": 0,
+          "negative": 10,
+          "cash": 19302.66
+        }
+      ],
+      "end": {
+        "year": 50,
+        "seed": 23723,
+        "stress": true,
+        "levels": 5.74,
+        "full": 1,
+        "max": 59,
+        "divisions": [
+          7.65,
+          6.6,
+          5.53,
+          4.05,
+          2.29
+        ],
+        "condition": [
+          79.8,
+          80.31,
+          79.36,
+          82.32,
+          80.81,
+          78.09
+        ],
+        "age": 9.48,
+        "seats": 30584.56,
+        "cash": 42531.3,
+        "negative": 12,
+        "fill": 81.25,
+        "price": 8.21,
+        "members": 8080.85,
+        "types": {
+          "upgrade": 1487,
+          "tier": 12,
+          "section": 494,
+          "renew": 4900,
+          "part": 1579,
+          "repair": 419,
+          "cancel": 0,
+          "sale": 83
+        },
+        "byType": {
+          "scouting/upgrade": 329,
+          "medical/upgrade": 209,
+          "training/upgrade": 256,
+          "academy/upgrade": 176,
+          "stand/upgrade": 228,
+          "stand/tier": 12,
+          "stand/section": 494,
+          "commerce/upgrade": 289,
+          "medical/renew": 1164,
+          "medical/part": 429,
+          "scouting/renew": 1137,
+          "commerce/renew": 850,
+          "medical/repair": 100,
+          "commerce/repair": 236,
+          "commerce/part": 527,
+          "scouting/part": 95,
+          "training/part": 177,
+          "training/renew": 816,
+          "training/repair": 44,
+          "academy/repair": 13,
+          "academy/renew": 628,
+          "scouting/repair": 14,
+          "academy/part": 96,
+          "stand/renew": 305,
+          "stand/repair": 12,
+          "stand/part": 255
+        },
+        "budgets": {
+          "scouting": 411114,
+          "medical": 681052,
+          "training": 482278,
+          "academy": 333701,
+          "stand": 1184331,
+          "commerce": 616788
+        },
+        "modes": {
+          "0": 12498,
+          "1": 340,
+          "-1": 762
+        },
+        "faults": 330,
+        "unique": 271,
+        "days": 84.84,
+        "longest": 740,
+        "totals": {
+          "invest": 3709264,
+          "maintenance": 5085195.372,
+          "catering": 4136701.73,
+          "shop": 1023426.508,
+          "faults": 2449.354,
+          "repair": 20521,
+          "renew": 1822554,
+          "sale": 64435,
+          "expansion": 782990
+        },
+        "typesMean": [
+          5.64,
+          5.77,
+          5.62,
+          5.46,
+          6.14,
+          5.82
+        ],
+        "ages": [
+          15.89,
+          8.75,
+          6.9,
+          9.92,
+          6.98,
+          8.46
+        ],
+        "distribution": [
+          [
+            42,
+            0,
+            0,
+            0,
+            0,
+            7,
+            60,
+            99,
+            117,
+            59
+          ],
+          [
+            6,
+            0,
+            0,
+            10,
+            63,
+            84,
+            122,
+            77,
+            22,
+            0
+          ],
+          [
+            0,
+            0,
+            23,
+            73,
+            71,
+            123,
+            84,
+            10,
+            0,
+            0
+          ],
+          [
+            29,
+            43,
+            48,
+            80,
+            129,
+            53,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            41,
+            15,
+            16,
+            19,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "deficits": [
+          [
+            "Arsenal",
+            -1888,
+            23652,
+            27058,
+            5,
+            377
+          ],
+          [
+            "Bournemouth",
+            -507,
+            7506,
+            7817,
+            4,
+            208
+          ],
+          [
+            "Bayern München",
+            -1466,
+            19539,
+            24297,
+            5,
+            227
+          ],
+          [
+            "Greuther Fürth",
+            -13,
+            728,
+            645,
+            97,
+            30
+          ],
+          [
+            "FC Barcelona",
+            -276,
+            19895,
+            24561,
+            5,
+            273
+          ],
+          [
+            "Real Madrid",
+            -1428,
+            18211,
+            22666,
+            5,
+            298
+          ],
+          [
+            "Bari",
+            -34,
+            623,
+            527,
+            303,
+            317
+          ],
+          [
+            "Paris Saint-Germain",
+            -1853,
+            22643,
+            31740,
+            5,
+            294
+          ],
+          [
+            "Union SG",
+            -371,
+            5081,
+            6357,
+            5,
+            260
+          ],
+          [
+            "Oostende",
+            -3,
+            49,
+            47,
+            4,
+            3
+          ],
+          [
+            "Sporting CP",
+            -473,
+            6308,
+            7777,
+            5,
+            190
+          ],
+          [
+            "Amarante",
+            -13,
+            192,
+            215,
+            5,
+            14
+          ]
+        ],
+        "siteBytes": 615315,
+        "seconds": 24.9
+      }
+    }
+  ]
+}

@@ -209,7 +209,10 @@ function match20(w,f,teams,played){
   if(win&&!f.forfeit14)best20(w,'Grootste zege',{name:club.name+' '+f.sc[i]+'–'+f.sc[1-i]+' '+teams[1-i].name,id:club.id},d,club);
   if(f.forfeit14)continue;
   const rel=bound20((teams[1-i].prestige-club.prestige)/15,-1,1);
-  club.support20=bound20(50+(club.support20-50)*.96+(Math.sign(d)*2+rel*1.25+(f.sc[i]>=3?.5:0))*(derby?1.7:1)*(f.ko?1.2:1),4,98);
+  // Only actual home visitors react. The usual match-to-match decay
+  // keeps this small effect from accumulating indefinitely.
+  const comfort=club.id===f.h&&f.attendance>0&&f.sales9?modWorldFacilities.comfortReview(club).mood:0;
+  club.support20=bound20(50+(club.support20-50)*.96+comfort+(Math.sign(d)*2+rel*1.25+(f.sc[i]>=3?.5:0))*(derby?1.7:1)*(f.ko?1.2:1),4,98);
   if(win&&(derby||rel>.8&&d>=2||f.ko&&f.stage===5))news20(w,'Competitie',club.name+' wint '+(derby?'het rivalenduel ':'' )+'van '+teams[1-i].name+' met '+f.sc[i]+'–'+f.sc[1-i]+'.',club.id);
   if(f.type==='euro'||f.type==='cup'||f.type==='league'||f.type==='wait'){
    const table=g.leaders[f.type+'/'+f.code]??={};
@@ -2462,6 +2465,15 @@ function projectReview37(w,t,p,argument){
    score-=(1-b.risk)*(5*bound20(1-q.extraFans/p.add,0,1)+3*(1-reliance));
    if(q.sample&&!q.constrained&&!q.extraFans)
     reason='Gemiddeld is '+number(crowd.fill*100)+'% bezet. Met alle '+number(G.seats(t))+' plaatsen beschikbaar verwachten we geen tekort.';
+  }
+  if(k==='stand'&&!p.add){
+   const voice=G.comfortReview(t);
+   const request=Math.min(1,voice.pressure);
+   score+=request*(3+5*b.tradition);
+   if(argument==='fans'){
+    score+=request*6;
+    reason=(request?'Supporters vragen om meer comfort. ':voice.known?'Het huidige comfort voldoet voor onze fans. ':'We hebben nog te weinig thuisduels om de vraag te beoordelen. ')+reason;
+   }
   }
   if(argument==='return')score+=bound20((cover-.6)*6,-4,6);
   if(argument==='squad')score+=b.ambition*4-2;

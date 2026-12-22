@@ -1,6 +1,6 @@
 """Upgrade in place, keeping a club career in the same browser database."""
 from coach_upgrade import click,export,seed_next_draw
-from browser import Handler,DIST,ZIP
+from browser import Handler,DIST,ZIP,VERSION
 from argparse import ArgumentParser
 from zipfile import ZipFile
 from playwright.sync_api import sync_playwright,expect
@@ -64,7 +64,7 @@ def inspect(browser,folder,previous,version):
         # Wait for the worker change and reload even when both builds show 2.37.
         with p.expect_event('load',timeout=60000):
             p.locator('header.mast [data-act=home]').click()
-        expect(p.locator('.bottomnote')).to_contain_text('2.37',timeout=60000)
+        expect(p.locator('.bottomnote')).to_contain_text(VERSION,timeout=60000)
         expect(p.locator('#offline')).to_contain_text('Gereed voor offline spelen',timeout=90000)
         cx.set_offline(True)
         assert p.reload().from_service_worker
@@ -89,7 +89,7 @@ def inspect(browser,folder,previous,version):
         click(p,'nextday')
         c=export(p,folder/'next.gz')
         assert c['day']>b['day'] and not errors
-        print(version,'→ 2.37',old_cache.split(':')[-1],'→',new_cache.split(':')[-1],
+        print(version,'→',VERSION,old_cache.split(':')[-1],'→',new_cache.split(':')[-1],
               'PSV, same origin, direct offline IndexedDB load OK',len(a['teams']),a['day'],c['day'],flush=True)
     finally:
         srv.shutdown()

@@ -541,3 +541,6 @@ button.prLink{display:grid;align-items:center;grid-template-columns:32px 1fr aut
 .project37 .quality37{display:flex;align-items:center;gap:7px;flex-wrap:wrap;border-bottom:1px solid var(--rule37);padding:3px 0 12px}
 .quality37 svg{color:var(--mint)}
 .quality37 .wear37{flex:1;min-width:118px;margin-left:4px;gap:6px}
+
+#sheet .project37 .voice37{padding:7px 10px;background:#113a40;border-radius:8px;color:#99efd9}
+#sheet .project37 .concern37{background:#382f2a;color:#ffdaa4}

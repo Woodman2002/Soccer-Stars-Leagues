@@ -101,17 +101,19 @@ const policies=['Zuinig','Regulier','Preventief'];
 // k€ at a small club, complexity multiplier per step, annual service rate,
 // overhaul share, wear per season, minimum build days, days per step.
 const spec={
- stand:[100,1.50,.018,.16,1.05,124,28],
+ stand:[40,1.35,.018,.16,1.05,124,28],
  training:[60,1.78,.025,.26,2.1,68,31],
  academy:[74,1.74,.024,.23,1.75,85,32],
  medical:[72,1.67,.032,.34,3.15,42,16],
  scouting:[42,1.62,.029,.28,2.65,26,10],
  commerce:[85,1.56,.031,.29,2.45,51,19]
 };
-// Shared systems have a fixed cost. Seating and access fit-out scale with
-// capacity. The same fit-out is due whether the extra seats come first or last.
-const fitOut=(steps,count)=>count*.0045*(1.32**steps-1)/.32;
-const price=(k,i,count)=>Math.round(spec[k][0]*spec[k][1]**i+(k==='stand'?count*.0045*1.32**i:0));
+// Modernisation reuses the load-bearing stand. Common installations
+// scale separately from furnishings per seat. Concrete and new terraces
+// are charged only for an extension. Both work orders pay the same fit-out.
+const seatRate=.0045,seatGrowth=1.24;
+const fitOut=(steps,count)=>count*seatRate*(seatGrowth**steps-1)/(seatGrowth-1);
+const price=(k,i,count)=>Math.round(spec[k][0]*spec[k][1]**i+(k==='stand'?count*seatRate*seatGrowth**i:0));
 const capital=(k,n,count=0)=>Math.round(spec[k][0]*(spec[k][1]**n-1)/(spec[k][1]-1)+(k==='stand'?fitOut(n,count):0));
 const baseValue=k=>k==='stand'?138:Math.round(spec[k][0]/2);
 const level=(t,k)=>t?.absent9?.includes(k)?0:upgrades(t,k)+1;
@@ -444,6 +446,31 @@ function attendance(t){
  if(s&&!s.closed){visitors+=s.total;places+=s.seats;matches+=s.count;lost+=s.missed||0}
  return {fill:places?visitors/places:0,mean:matches?visitors/matches:0,missed:matches?lost/matches:0,matches};
 }
+// Use realised gate receipts, never tomorrow's asking price or unearned
+// passes. A short run of crowds is needed before inferring fan expectations.
+// Compare with permanent capacity so a closed section cannot fake pressure.
+function comfortReview(t){
+ const s=t.commerce9;
+ let visitors=0,games=0,gate=0;
+ if(s&&!s.closed&&s.count){
+  visitors=s.total;games=s.count;
+  gate=s.loose+Math.max(0,s.money-s.deferred);
+ }
+ for(let i=1;i<=2&&games<3;i++){
+  const row=t.crowds9?.at(-i);
+  if(!row)break;
+  visitors+=row[2];games+=row[4];gate+=row[5]+row[6];
+ }
+ if(!(games>=3&&visitors>0&&Number.isFinite(gate)))return {known:false,pressure:0,mood:0};
+ const mean=visitors/games,fill=Math.min(1,mean/seats(t)),fare=gate*1000/visitors;
+ // Paid prices and heavy traffic raise expectations. A modest, quiet
+ // ground can serve its supporters well without luxury amenities.
+ const expected=clamp(1+.26*Math.max(0,fare-3)+1.55*Math.log10(1+mean/1800)+2.4*fill**3,1,9);
+ const gap=expected-effective(t,'stand');
+ const pressure=clamp(gap-.5,0,3);
+ const mood=pressure>0?-.12*pressure:.06*clamp(-gap-.5,0,2);
+ return {known:true,pressure,mood};
+}
 function estimate(w,t,p,demandScale=1){
  const annual=p.annualChange;
  const next=p.target-Math.min(2.4,p.target*.45)*penalty(p.goal);
@@ -496,6 +523,7 @@ function considerBuilding(w,t,tables=new Map()){
  const demand={academy:.25+.45*plan.youth+.55*b.youth+staff.youth/320,medical:.5+.5*plan.rotation+.4*b.skill+.08*t.roster.filter(p=>p.injuredUntil>w.day).length,
   training:.47+.43*plan.ambition+.4*b.investment+.22*trend,scouting:.32+.42*b.growth+.35*plan.finance+staff.market/250,
   commerce:.15+b.business*.64+a.fill*.43,stand:.1+b.business*.5+a.fill*.55};
+ const voice=comfortReview(t);
  const reserve=committed(w,t,true)-committed(w,t);
  const horizon=outlookYears(b);
  const fans=modWorldFinance.fans9(t),prior=last?.[7]||t.commerce9?.openingFans||fans;
@@ -531,7 +559,11 @@ function considerBuilding(w,t,tables=new Map()){
    const years=horizon37(t,p);
    const longCost=annual+(p.cost+lost)/years;
    const gap=(100-health)/100;
-   const priority=type==='upgrade'?durable*(1.17-quality*.068):
+   // The projected receipts already include better hospitality. Additional
+   // value to the board comes from addressing real supporter concerns.
+   const comfort=k==='stand'&&type==='upgrade';
+   const priority=comfort?durable*Math.min(1,voice.pressure)*(.55+.55*b.tradition):
+    type==='upgrade'?durable*(1.17-quality*.068):
     p.add?Math.max(0,risk.extraFans)*.0018*b.ambition*(constrained||0)/Math.max(1,sample):
     (durable+expense(t,k)*.55)*gap*(p.goal-health)/18;
    const value=priority+proceeds-longCost*(1+.4*plan.finance+.3*(1-trend));
@@ -542,5 +574,5 @@ function considerBuilding(w,t,tables=new Map()){
   modWorldMarket.note(w,t.name+' · bestuur kiest voor '+works[best.type].toLowerCase()+' bij '+buildings[best.kind]+' · '+modWorldMarket.cash(best.cost));
 }
 return {weighted,support,departmentCost,supportOffer,setSupport,reviewSupport,saleTerms11,capital,buildFacility,buildingProposal,buildings,capacity,completeBuildings,considerBuilding,emergencySale,initialiseGround,matchdayIncome,restructure,upgrades,
- works,policies,openSite,migrate,stamp,seats,available,level,state,effective,edge,jobs,job,committed,progress,cancel,closeProjects,ageSites,expense,policyCost,setPolicy,estimate,horizon37,attendance,saleValue,baseValue};
+ works,policies,openSite,migrate,stamp,seats,available,level,state,effective,edge,jobs,job,committed,progress,cancel,closeProjects,ageSites,expense,policyCost,setPolicy,estimate,horizon37,attendance,comfortReview,saleValue,baseValue};
 })();

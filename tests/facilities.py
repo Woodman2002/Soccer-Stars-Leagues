@@ -5,11 +5,12 @@ from shutil import which
 from subprocess import run
 from sys import argv
 from playwright.sync_api import sync_playwright,expect
+from browser import VERSION
 from coach_upgrade import install,click,export,seed_next_draw,DIST,ZIP
 
 def shot(p,name,overview=False):
     target=p.locator('.sites37') if overview else p
-    target.screenshot(path=DIST/'beelden-2.37'/(name+'.png'),animations='disabled')
+    target.screenshot(path=DIST/('beelden-'+VERSION)/(name+'.png'),animations='disabled')
 
 def check(p):
     for width,height in [(320,568),(568,320),(390,844)]:
@@ -108,6 +109,7 @@ writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
                 tap(p,'site37:quote:stand:'+kind)
                 check(p)
                 expect(p.locator('.yield37')).to_contain_text('Geschat netto')
+                expect(p.locator('.project37')).to_contain_text('35.000 · gelijk' if kind=='upgrade' else '8 / 10 · gelijk')
                 if kind=='tier':shot(p,'06-uitbreiding')
                 p.locator('.project37 summary').filter(has_text='berekend').tap()
                 expect(p.locator('details[open]')).to_contain_text('15% minder vraag')
@@ -157,6 +159,35 @@ writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
             assert d['teams']['c0']['site37']['mode']==1
             assert d['teams']['c0']['construction']==c['teams']['c0']['construction']
             print('Eigenaar, bouwdepot, twee projecten, export, hervatten, stoppen, prijzen en onderhoud OK',flush=True)
+
+    # Trainer with a busy ground and modest comfort. Isolate the ticket market.
+    backup=folder/'supporters.json'
+    run(['node','--input-type=module','-e',"""
+import {engine} from './tests/bundle.mjs';
+import {writeFileSync} from 'node:fs';
+const {world_career:C,world_finance:F}=await engine();
+const w=C.createWorld('c0',23718),t=w.teams.c0;
+t.facilities.stand=4;t.fans9=75000;
+w.day=18;F.saleDay9(w);
+const games=w.fixtures.filter(f=>f.type==='league'&&f.h===t.id);
+for(const f of games.slice(0,4))F.gameSales9(w,f,t,w.teams[f.a]);
+writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
+""",str(backup)],check=True)
+    with install(browser,ZIP,touch=True) as p:
+        load(p,backup)
+        menu(p)
+        tap(p,'site37:view:stand')
+        check(p)
+        expect(p.locator('.voice37')).to_contain_text('Supporters vragen')
+        shot(p,'19-supporters')
+        tap(p,'site37:quote:stand:upgrade')
+        check(p)
+        shot(p,'20-overleg')
+        tap(p,'site37:ask:stand:upgrade:fans')
+        check(p)
+        expect(p.locator('#sheet')).to_contain_text('Supporters vragen om meer comfort')
+        shot(p,'21-antwoord')
+        print('Supporterswens en bestuursgesprek OK',flush=True)
 
 if __name__=='__main__':
     with TemporaryDirectory(dir=DIST) as temp,sync_playwright() as pw:

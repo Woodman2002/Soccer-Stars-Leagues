@@ -2,6 +2,12 @@
 
 Nederlandstalig schijfjesvoetbal met clubcarrière, los duel, pass & play, oefenveld, eigen competitie en landentoernooi. Het spel draait volledig in de browser. GitHub `main` bevat de bron, de bouwstap en één gecontroleerde distributie voor Pages.
 
+## Stadioncomfort in 2.37.1
+
+Ga naar **Menu → Clubbeheer → Accommodatie → Stadion**. Comfort verbetert de zitplaatsen, verlichting en toegang. Een vak of tribune vergroot het aantal plaatsen, ook bij comfortniveau 10. Onder **Kaarten en publiek** lees je hoe supporters op het comfort reageren. Bij klachten kun je als trainer om verbetering vragen. De eigenaar beslist zelf.
+
+Bekijk de [kosten, voorbeelden per club en testresultaten van 2.37.1](docs/verslag-2.37.1.md).
+
 ## Accommodatie en stadionbeheer in 2.37
 
 Open **Menu → Clubbeheer → Accommodatie**. Tik op een van de zes voorzieningen voor de werking, jaarlast en bouwtijd. Het niveau geeft de mogelijkheden aan. De gekleurde balk toont de technische staat. Een blauwe balk verschijnt tijdens een project. Een renovatie herstelt de staat. Een extra vak vergroot het stadion.

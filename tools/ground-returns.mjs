@@ -5,6 +5,7 @@
 import {engine} from '../tests/bundle.mjs';
 import assert from 'node:assert/strict';
 const {world_career:C,world_finance:F,world_facilities:G}=await engine();
+const detail=process.argv.includes('--clubs');
 const round=x=>Math.round(x*1000)/1000;
 const fixtureMargin=f=>{
  const s=f.sales9;
@@ -61,9 +62,11 @@ function gate(seed){
    assert.ok(Number.isFinite(a.change)&&Number.isFinite(q.annual));
    // Keep existing sponsorship fixed for retail. Extension is a separate estimate.
    const estimate=z=>Number.isFinite(z.income)?round(z.income-(a.type==='commerce'?z.sponsor||0:0)):null;
-   result.push({name:t.name,type:a.type,level:a.p.level,before:estimate(a.before),expected:estimate(q),actual:round(a.change),sponsor:round(sponsor),annual:q.annual,cost:a.p.cost,seats:a.p.add,extra:a.extra});
+   const club=detail?{seed,id:t.id,ground:G.seats(t),division:t.division+1,fill:round(t.commerce9.total/t.commerce9.seats)}:{};
+   result.push({...club,name:t.name,type:a.type,level:a.p.level,before:estimate(a.before),expected:estimate(q),actual:round(a.change),sponsor:round(sponsor),annual:q.annual,cost:a.p.cost,seats:a.p.add,extra:a.extra});
   }
  }
+ if(detail){console.log(JSON.stringify(result));return}
  for(const type of ['upgrade','section','tier','commerce']){
   const rows=result.filter(x=>x.type===type);
   const sum=k=>round(rows.reduce((s,t)=>s+(t[k]||0),0));
@@ -82,4 +85,4 @@ function gate(seed){
    MAEbefore:error('before'),MAE:error('expected'),...(seed===23721?{examples}:{})}));
  }
 }
-for(const seed of [23721,23722,23723]){distress(seed);gate(seed)}
+for(const seed of [23721,23722,23723]){if(!detail)distress(seed);gate(seed)}
