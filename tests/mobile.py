@@ -165,6 +165,15 @@ class Touch:
         self.send(ending)
 
 
+def undo_drag(page, button):
+    # Separate the synthetic drag and tap into two gestures. Chromium can
+    # suppress the click if tap() follows dispatchTouchEvent immediately.
+    page.wait_for_timeout(180)
+    button.tap()
+    # Only one edit was legal. Undo must empty the history.
+    expect(button).to_be_disabled()
+
+
 def editor(page):
     board=page.locator("#formation")
     board.evaluate('e=>e.scrollIntoView({block:"center"})')
@@ -184,7 +193,7 @@ def editor(page):
     touch.drag(first,point)
     expect(page.locator("#hint22")).to_contain_text("gewijzigd")
     assert read()!=original
-    page.locator('#editTools17 [data-edit17=undo]').tap()
+    undo_drag(page, page.locator('#editTools17 [data-edit17=undo]'))
     expect(page.locator("#hint22")).to_contain_text("ongedaan")
     assert read()==original
     page.locator('#editTools17 [data-edit17=mirror]').tap()
@@ -259,7 +268,7 @@ def free_editor(page, evidence):
     touch.drag(first, (first[0],first[1]-25))
     variant = read()
     assert variant["points"] != original["points"]
-    home.locator('[data-edit17=undo]').tap()
+    undo_drag(page, home.locator('[data-edit17=undo]'))
     assert read()==original
     home.locator('[data-edit17=mirror]').tap()
     flipped = read()

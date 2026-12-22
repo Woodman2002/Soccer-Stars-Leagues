@@ -3968,6 +3968,7 @@ async function resumeWorldMatch(state){
  if(fixture&&state.m){
   state.m.occasion||=rivalry(fixture.h,fixture.a);
   modUiMatchEffects.describe23(state.m,fixture);
+  modUiMatchEffects.attachGroup(state.m,w,fixture);
  }
  startLive(state,async s=>{
   const f=w.fixtures.find(x=>x.id===s.fid&&w.year===s.year);

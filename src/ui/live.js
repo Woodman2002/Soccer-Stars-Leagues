@@ -240,7 +240,10 @@ function startLive(s,finish,leave,seats,coach){
   if(opponent.boss20)delete opponent.boss20.book18;
   delete opponent.line14;
   advanceAim(view,at-view.clock.aim);
-  task.swap=autoSub(view,side);
+  if(autoSub(view,side)){
+   const slot=view.on[side].findIndex((id,i)=>id!==m.on[side][i]);
+   task.swap={slot,index:view.on[side][slot],reason:view.changes.at(-1).reason};
+  }
   const level=s.level??view.teams[side].manager;
   function finish(a){
    if(job!==task||task.ready||state!==s)return;
@@ -273,14 +276,15 @@ function startLive(s,finish,leave,seats,coach){
   if(ticks<until)return advanceAim(m,ticks);
   advanceAim(m,until);
   if(m.phase!=='aim'||m.turn!==task.side||m.count!==task.count)return;
-  if(task.swap){
-   task.swap=false;
-   if(autoSub(m,m.turn)){
-    save();const change=m.changes.at(-1);toast('Wissel · '+change.out[0]+' → '+change.into[0]);
-   }
-  }
   const a=task.ready;
   if(a){
+   // Commit the planned substitution with its shot. A slow worker can
+   // lose the turn, or be interrupted and resumed, before it is ready.
+   if(task.swap){
+    const {slot,index,reason}=task.swap;
+    if(!substitute(m,m.turn,slot,index,reason)){endPlan();return advanceAim(m,ticks-until)}
+    const change=m.changes.at(-1);toast('Wissel · '+change.out[0]+' → '+change.into[0]);
+   }
    const plan=gamePlan(m,m.turn);
    endPlan();
    if(shoot(m,a)){
@@ -460,7 +464,8 @@ async function liveAction(action){
    (selected>=0?btn('profile22','Spelerskaart'):'');
   const score=m.series?m.series.goals:m.score;
   const subtitle=m.series?'Strafschoppen'+(m.directSeries?'':' · '+m.score.join('–')+' na verlenging'):clockText(m);
-  modal('Gepauzeerd',modUiMatchEffects.context23(m)+'<div class="pauseScore21"><div>'+crest(m.teams[0])+esc(m.teams[0].name)+'</div><strong>'+score.join(' – ')+'</strong><div>'+crest(m.teams[1])+esc(m.teams[1].name)+'</div></div><p class="context23">'+esc(subtitle)+'</p><div class="pauseMenu21">'+btn('close',!state.controls.length?'Verder kijken':'Verder spelen','primary')+btn('exitlive',state.worldId?'Opslaan en naar club':state.cupSeed!=null?'Opslaan en naar toernooi':'Opslaan en naar hoofdmenu')+(!state.worldId&&state.cupSeed==null?btn('leave16','Stoppen zonder opslaan','danger'):'')+'</div>'+(more?'<h3>Wedstrijd</h3><div class="actions">'+more+'</div>':'')+'<h3>Instellingen</h3><div class="actions">'+btn('sound','Geluid '+(soundOn()?'aan':'uit'))+btn('terrace','Publiek '+crowdLabel())+btn('motion','Minder beweging '+(quietMotion()?'aan':'uit'))+(state.controls.length?modUiShotInput.preferences():'')+btn('ruleslive','Bediening')+btn('opplive','Wedstrijdanalyse')+'</div>');return true;
+  modal('Gepauzeerd',modUiMatchEffects.context23(m)+'<div class="pauseScore21"><div>'+crest(m.teams[0])+esc(m.teams[0].name)+'</div><strong>'+score.join(' – ')+'</strong><div>'+crest(m.teams[1])+esc(m.teams[1].name)+'</div></div><p class="context23">'+esc(subtitle)+'</p>'+modUiMatchEffects.requirements(m)+modUiMatchEffects.groupView(m)+'<div class="pauseMenu21">'+btn('close',!state.controls.length?'Verder kijken':'Verder spelen','primary')+btn('exitlive',state.worldId?'Opslaan en naar club':state.cupSeed!=null?'Opslaan en naar toernooi':'Opslaan en naar hoofdmenu')+(!state.worldId&&state.cupSeed==null?btn('leave16','Stoppen zonder opslaan','danger'):'')+'</div>'+(more?'<h3>Wedstrijd</h3><div class="actions">'+more+'</div>':'')+'<h3>Instellingen</h3><div class="actions">'+btn('sound','Geluid '+(soundOn()?'aan':'uit'))+btn('terrace','Publiek '+crowdLabel())+btn('motion','Minder beweging '+(quietMotion()?'aan':'uit'))+(state.controls.length?modUiShotInput.preferences():'')+btn('ruleslive','Bediening')+btn('opplive','Wedstrijdanalyse')+'</div>');
+  modUiMatchEffects.bindProgramme(m);return true;
  }
  if(key==='matchstats'){stopGesture?.();modal('Wedstrijdcijfers',modUiMatchEffects.context23(m)+matchDetail(m,m.teams.map(t=>t.name)));modUiReview.bindFilm21(m,()=>liveAction('matchstats'));return true}
  if(key==='opplive'){opponentReport(m);return true}

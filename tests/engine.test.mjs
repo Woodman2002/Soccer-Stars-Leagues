@@ -129,16 +129,16 @@ test('AI op drie niveaus, schotbaan en herhaling met afgeronde hoeken', () => {
 
 test('volledig duel, identieke simulatie in beide workers en hervatten', () => {
   const auto = AI.simulate(game());
-  assert.deepEqual([auto.winner,auto.score,auto.count],[null,[1,1],10]);
+  assert.deepEqual([auto.winner,auto.score,auto.count],[0,[1,0],10]);
   const m = game();
   M.shoot(m,AI.chooseShot(m,65));
   for (let i=0;i<20;i++) M.tick(m);
   const saved = structuredClone(m);
   const result = AI.simulate(m);
   assert.deepEqual(round.core_ai.simulate(saved),result);
-  assert.deepEqual([result.phase,result.winner,result.score,result.count],['done',0,[1,0],11]);
+  assert.deepEqual([result.phase,result.winner,result.score,result.count],['done',0,[2,0],12]);
   const shots = replay.load21({film21:replay.pack21(result)}).shots20;
-  assert.equal(shots.length,11);
+  assert.equal(shots.length,12);
   for (const shot of shots) replay.replayFrames(shot);
 });
 

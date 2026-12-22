@@ -54,10 +54,15 @@ function miniRounds21(c){
 const cupRows16=(c,i)=>modWorldCompetitions.decided21(c,'mini:'+i,modWorldCompetitions.table(c.groups[i],c.games.filter(f=>f.group===i),byId));
 const round16=(c,d)=>c.games.some(f=>f.round===d&&f.tie21)?'Beslissingsduels · ronde '+(d-2):d<3?'Groepsfase · ronde '+(d+1):({1:'Finale',2:'Halve finale',4:'Kwartfinale',8:'Achtste finale'})[c.games.filter(f=>f.round===d).length];
 const next16=c=>c.games.find(f=>f.round===c.round&&!f.sc&&[f.h,f.a].includes(c.id));
+function cupContext16(c,f){
+ const fixtures=c.games.map(x=>({h:x.h,a:x.a,type:'intl',code:c.title,day:x.round,stage:x.round,
+  group:x.group,ko:x.round>=3,tie21:x.tie21,sc:x.round<f.round?x.sc:null}));
+ return [{teams:byId,fixtures,tournaments:[{title:c.title,places:2,count:1}]},fixtures[c.games.indexOf(f)]];
+}
 function cupMatch16(c,f,controls=[]){
  const m=createMatch(startClub(f.h,c.seed),startClub(f.a,c.seed),{ko:f.round>=3,seed:modCoreRandom.hash(c.seed+'/'+c.games.indexOf(f)),perHalf:c.duration});
  m.recordReplays=[f.h,f.a].includes(c.id);m.occasion=c.title+' · '+round16(c,f.round);
- m.context=modWorldStakes.matchContext({teams:byId,fixtures:c.games.map(x=>({...x,type:'intl',code:c.title,day:x.round,ko:x.round>=3})),tournaments:[{title:c.title,places:2,count:1}]},{...f,day:f.round,type:'intl',code:c.title,ko:f.round>=3});
+ m.context=modWorldStakes.matchContext(...cupContext16(c,f));
  if(f.round>=3)m.outcomes=[f.h,f.a].map(id=>byId[id].name+(f.tie21?' wint het beslissingsduel':round16(c,f.round)==='Finale'?' wint de titel':' gaat door'));
  return modCoreMatch.setupCoaches(m,controls);
 }
@@ -127,6 +132,7 @@ async function play16(){
   state={cupSeed:c.seed,round16:c.round,m:cupMatch16(c,f,controls),controls};
  }
  await put('match/cup16',state);view='live';
+ modUiMatchEffects.attachGroup(state.m,...cupContext16(c,f));
  startLive(state,async s=>{dispose();await complete16(s.m)},show16);
 }
 

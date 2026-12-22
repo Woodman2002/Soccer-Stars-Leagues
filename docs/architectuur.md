@@ -213,3 +213,33 @@ Na een geaccepteerd schot begint de tijdmeting voor de beweging na de synchrone 
 Een bal telt als geruimd als de bal na afloop meer dan 120 eenheden van de eigen lijn ligt of de ploeg zelf scoort. De gemiddelde bedenktijd voor lange ballen was 2,90 seconden met en zonder dekking. In 2.33.3 was dit 2,18 seconden bij vrij zicht en 3,10 met dekking. Een korte vrije kans vroeg 1,60 seconden en de situatie bij de eigen lijn 4,22 seconden.
 
 Daarnaast speelden Expert en Lerend per versie 64 volledige duels van twee keer twee minuten. Voor elk van de seeds 42560–42591 draaide een apart proces twee duels met verwisselde niveaus, dezelfde teams en dezelfde aftrap. De clubparen c34/c102, c26/c233, c76/c144 en c9/c238 kwamen om beurten aan bod. De eerste aftrapper wisselde na elk viertal. Expert won 33 keer, speelde 5 keer gelijk en verloor 26 keer, tegenover 38, 3 en 23 in 2.33.2. Deze beperkte reeks geeft geen uitsluitsel over de moeilijkheid voor een menselijke speler.
+
+## Versie 2.33.4
+
+### De klok en de benodigde uitslag
+
+`core/clock.js` bepaalt in `objective19` hoeveel doelpunten de ploeg nog nodig heeft. De trainer kijkt naar de huidige score, de bekende uitslag van een eventueel heenduel en de voorwaarden van de competitie. Een minimale marge om kans te houden en een ruimere marge die zekerheid geeft zijn aparte doelen. Een ploeg kan dus ook bij 1–0 blijven aanvallen. Als zelfs een kleine nederlaag volstaat, kan diezelfde ploeg bij een achterstand de schade beperken.
+
+`timePressure` schat hoeveel eigen beurten er nog passen in de resterende tijd. Daarvoor gebruikt de trainer maximaal zes tussenpozen tussen uitgevoerde acties uit de huidige helft en twee beginwaarden van vijf seconden. Een mogelijke verlenging telt pas mee als die is begonnen. De tijd tot de eerstvolgende pauze begrenst de huidige actie. Een voor het signaal gelost schot mag uitrollen.
+
+De afweging tussen haast en nauwkeurigheid hangt af van de situatie, het risico en de trainer. Bij minder tijd vergelijkt de trainer minder richtingen en vervolgzetten. De zoekactie houdt rekening met de rolduur van een schot en de tijd die de andere ploeg nodig heeft om te reageren. De normale beurtlimiet, spelerskwaliteiten en fysica gelden voor beide kanten. Een geplande wissel tijdens een AI-beurt wordt pas uitgevoerd wanneer het schot klaar is en de beurt nog loopt.
+
+### Informatie tijdens een duel
+
+`world/stakes.js` selecteert voor de wedstrijddoelen en de virtuele stand dezelfde gespeelde wedstrijden van eerdere speeldagen. De volgorde waarin een worker wedstrijden van vandaag afhandelt levert geen extra uitslagen op voor de trainers. Ook het losse landentoernooi geeft alleen oudere uitslagen door. Bij het bepalen van mogelijke en zekere plaatsing telt mee dat twee concurrenten die elkaar nog treffen niet allebei kunnen winnen. Een gedeelde positie, zeker als een derde ploeg nog gelijk kan komen, kan de berekende veilige marge voorzichtig laten uitvallen.
+
+In het pauzemenu toont **Wat staat er op het spel?** de berekende voorwaarden per ploeg wanneer die er zijn. **Virtuele stand** verwerkt de huidige score één keer met de gewone tabelregels, inclusief puntenaftrek en onderling resultaat. Gelijke posities krijgen hetzelfde nummer. **Programma** toont de resterende rondes van de eigen poule of competitie. Alleen bij het gespeelde duel staat een tussenstand. Andere wedstrijden hebben geen gedeelde liveklok. De schermen zijn aan de spelweergave gekoppeld en worden opnieuw opgebouwd bij hervatting. Ze veranderen de officiële ranglijst, beurtklok en opgeslagen wedstrijd niet.
+
+### Controle van het wedstrijdtempo
+
+De vergelijking met 2.33.3 omvat per versie 32 duels van twee keer twee minuten in de wedstrijdworker. De seeds 42560–42575 kregen elk een eigen proces met twee duels, waarbij Expert (92) en Lerend (40) van kant wisselden. De paren c34/c102, c26/c233, c76/c144 en c9/c238 kwamen om beurten aan bod. De eerste aftrapper wisselde na elk viertal seeds. Onderstaande tijden zijn gemiddelden bij achterstand, gemeten van het begin van de beurt tot het uitgevoerde schot. De laatste rij is een deelverzameling van de tweede.
+
+| Begin van de beurt | 2.33.3 | 2.33.4 |
+| --- | ---: | ---: |
+| Eerste helft | 2,02 s (185 schoten) | 2,74 s (173 schoten) |
+| Vanaf minuut 70 | 1,23 s (121) | 1,23 s (121) |
+| Vanaf minuut 85 | 1,05 s (28) | 0,64 s (30) |
+
+In 2.33.4 eindigde bij twee beurten met achterstand de helft voordat de ploeg kon schieten. Geen schot werd na het verstrijken van de beurt of de periode ingezet. De resultaten zijn een steekproef. Bij een aparte vergelijking van acht vaste veldsituaties met 0–1 achterstand en seed 123 was de gemiddelde bedenktijd 3,72 s in minuut 15, 2,58 s in minuut 70 en 1,24 s in minuut 87.
+
+De regressietests in `tests/stakes-play.test.mjs` en `tests/tempo.test.mjs` controleren onder meer dat verborgen uitslagen geen invloed hebben op het wedstrijdplan of schot. `python3 tests/tempo.py` test de weergave bij een gewijzigde score, het programma, hervatting en een vertraagd antwoord op een wissel in Chromium met mobiele schermmaten. `tests/browser.py` controleert de groepsstand en het programma ook na offline hervatten.

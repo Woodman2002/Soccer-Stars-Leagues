@@ -33,7 +33,8 @@ function traits22(b,style=.5){
  traits14.set(b,{key,style,traits,changes:b.values32});return {...traits};
 }
 function gamePlan(m,s,opening=false){
- const other=1-s,margin=m.score[s]-m.score[other]+(m.agg?.[s]||0)-(m.agg?.[other]||0);
+ const other=1-s,objective=modCoreClock.objective19(m,s);
+ const {margin,stake,target,short,optional,secure}=objective,urgency=modCoreClock.timePressure(m,objective);
  const elapsed=progress(m),late=.24+.76*elapsed**1.5;
  const team=m.teams[s],style=2*(team.style??.5)-1;
  const traits=traits22(team.boss20||{id:team.formSeed??team.id},team.style??.5);
@@ -49,7 +50,7 @@ function gamePlan(m,s,opening=false){
  const skills=m.teams[s].staff20||staff20(m.teams[s]),hist=m.play20?.[other]||[],n=hist.length;
  const read=n>=4?clamp((.64*skills.adapt+.36*skills.management-25)/68,.08,1)*(.65+.35*flex):0;
  const banks=read*hist.filter(x=>x[0]).length/(n||1),hard=read*hist.filter(x=>x[1]).length/(n||1);
- const {stake,target,short}=modCoreClock.objective19(m,s),base=style*.18+(riskAppetite-.5)*.23+(direct-.5)*.066+gap*.31+(skills.attack-skills.defence)*.004;
+ const base=style*.18+(riskAppetite-.5)*.23+(direct-.5)*.066+gap*.31+(skills.attack-skills.defence)*.004;
  // Shorter range means a team needs to keep its attackers closer to the
  // ball. Neither the physical range nor the players' accuracy is changed.
  const ours=m.on[s].map(i=>team.roster[i]).filter(p=>!p.out21);
@@ -64,8 +65,16 @@ function gamePlan(m,s,opening=false){
  }
  if(margin>0){pressure-=(.68+Math.min(margin-1,2)*.10)*late;reason='Voorsprong vasthouden'}
  if(margin<0){pressure+=(.82+Math.min(-margin-1,2)*.13)*late;reason='Achterstand inlopen'}
- if(margin===0&&stake&&(stake.draw!=='needGoal'||target>0)){pressure=base*(1-elapsed)+(stake.draw==='enough'?-.94:1)*(.38+.62*late);reason=stake.label}
- if(margin>0&&short){pressure=base*(1-late)+late;reason=stake.label||'Grotere zege nodig'}
+ // The required result takes precedence over the scoreboard. A goal
+ // reduces the deficit even if it is only the first of several needed.
+ if(stake&&(short||margin<=0&&secure)){
+  const weight=short ? .34+.66*urgency : .38+.62*late;
+  // Keep cover when a narrow lead may already be enough. An outright
+  // requirement is different from improving the odds of qualification.
+  const push=optional ? .28+.52*riskAppetite : 1;
+  pressure=base*(1-weight)+(short?push:-.94)*weight;
+  reason=stake.label||(short?'Nog '+short+' nodig':'Een punt volstaat');
+ }
  if(margin===0&&!stake&&m.ko&&!context)reason='Gelijk in het knock-outduel';
  if(m.leg&&margin!==0)reason=margin>0?'Voorsprong in het tweeluik verdedigen':'Achterstand in het tweeluik inlopen';
  const stats=m.stats?.[s],against=m.stats?.[other];
@@ -82,16 +91,16 @@ function gamePlan(m,s,opening=false){
   pressure+=gap*.25*late;
   if(Math.abs(gap)>.55&&!m.ko&&!reason)reason=gap<0?'Compact blijven en counteren':'Ruimte maken voor een schot';
  }
- pressure+=stalled*.15*(margin<=0?1:0)-stress*.16*(margin>=0?1:0);
+ pressure+=stalled*.15*Number(!secure)-stress*.16*Number(!short);
  if(!reason&&banks>.32)reason='Sluit de zijkanten tegen bandspel';
  if(!reason&&hard>.45)reason='Houd rugdekking tegen harde schoten';
- pressure=clamp(pressure-(banks*.1+hard*.06)*(margin<0?.25:1),-1,1);
+ pressure=clamp(pressure-(banks*.1+hard*.06)*(short ? .25 : 1),-1,1);
  // The value of another possession changes as alternatives disappear.
  // In particular a defensive underdog must be able to abandon containment.
- if(margin!==0){
+ if(margin!==0&&!(stake&&short)){
   const relevance=context?.safe19 ? .48 : 1;
-  const urgency=clamp(elapsed**(3.65-flex-.55*riskAppetite)*(.73+.12*flex+.14*(context?.importance||0)),0,1);
-  pressure=pressure*(1-urgency)+(short?1:-1)*urgency*relevance;
+  const commitment=clamp(elapsed**(3.65-flex-.55*riskAppetite)*(.73+.12*flex+.14*(context?.importance||0)),0,1);
+  pressure=pressure*(1-commitment)+(short?1:-1)*commitment*relevance;
  }
  // Only completed actions are observations. Identify a repeatedly used
  // player by roster index, so swapping positions cannot transfer the read.
@@ -108,7 +117,7 @@ function gamePlan(m,s,opening=false){
  const press=read*high/Math.max(1,allowed.length);
  if(!reason&&block>.3)reason='Ruimte zoeken naast het blok';
  if(!reason&&press>.3)reason='Ruimte achter de laatste lijn zoeken';
- return {target,short,block,press,mark:mark<0?-1:other*5+mark,repeated,pressure,banks,hard,skills,stress,stalled,flex,direct,riskAppetite,
+ return {target,short,optional,secure,urgency,block,press,mark:mark<0?-1:other*5+mark,repeated,pressure,banks,hard,skills,stress,stalled,flex,direct,riskAppetite,
   buildup:clamp(buildup*(1-.5*Math.max(0,-pressure))+.22*(.5-direct),0,1),protect:Math.max(0,-pressure),chase:Math.max(0,pressure),
   style:style<-.34?'Behoudend':style>.34?'Aanvallend':'Gebalanceerd',
   mode:pressure<-.33?'Afsluiten':pressure>.33?'Druk zetten':'Balans houden',reason};

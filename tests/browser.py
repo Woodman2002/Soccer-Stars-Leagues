@@ -56,6 +56,19 @@ def run(page, url, directory):
         act("close")
         return plans
 
+    def paused_group():
+        # Round two, with the other fixture still unknown. Check the same
+        # group after resuming from the offline cache.
+        page.locator("#sheet summary", has_text="Virtuele stand").click()
+        rows = page.locator("#sheet .virtual34 tbody tr")
+        expect(rows).to_have_count(4)
+        assert sorted(rows.locator("td:nth-child(3)").all_text_contents()) == ["1", "1", "2", "2"]
+        page.locator("#sheet summary", has_text="Programma").click()
+        expect(page.locator("#games34 .fixture34")).to_have_count(2)
+        expect(page.locator("#games34 .fixture34:not(.my22) b")).to_have_text("–")
+        expect(page.locator("#round34 option")).to_have_count(2)
+        return rows.all_text_contents(), page.locator("#games34").inner_text()
+
     page.goto(url + "?utm_source=test")
     expect(page).to_have_url(url)
     expect(page.locator("#offline")).to_contain_text("Gereed voor offline spelen", timeout=60000)
@@ -209,6 +222,7 @@ def run(page, url, directory):
     plans = opening_plans()
     assert any(name != "Eigen vorm" for name in plans)
     act("pause")
+    group = paused_group()
     act("exitlive")
     expect(page.locator('[data-act="play16"]')).to_have_text("Hervatten")
     home()
@@ -260,6 +274,7 @@ def run(page, url, directory):
     act("play16")
     assert opening_plans() == plans
     act("pause")
+    assert group == paused_group()
     act("exitlive")
     expect(page.locator('[data-act="play16"]')).to_have_text("Hervatten")
     home()

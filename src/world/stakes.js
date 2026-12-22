@@ -13,16 +13,53 @@ function remaining(ids,games){
  for(const x of games){left[x.h]++;left[x.a]++}
  return left;
 }
+// Rivals who finish against one another cannot both win or both lose.
+// Only use the published pairing, even when today's score is in memory.
+function finalPairs(rows,games,left){
+ const pairs=new Map();
+ for(const {h,a} of games)if(left[h]===1&&left[a]===1){
+  pairs.set(h,rows.find(r=>r.id===a));pairs.set(a,null);
+ }
+ return pairs;
+}
+function pairAhead(a,b,c,best,across=false){
+ const u=across?a.gp:1,games=team=>across?team.gp+1:1,limit=best?Math.min:Math.max;
+ function ahead(team,points,margin){
+  const v=games(team);
+  const diff=(team.pts+points)*u-a.pts*v;
+  if(diff)return +(diff>0);
+  const gd=(team.gf-team.ga+margin)*u-(a.gf-a.ga)*v;
+  if(gd)return +(gd>0);
+  return +(!best||(team.gf+Math.max(0,margin))*u>a.gf*v);
+ }
+ function victory(winner,loser){
+  const count=margin=>ahead(winner,3,margin)+ahead(loser,0,-margin);
+  let bound=limit(count(1),count(Infinity));
+  // When both rivals tie us on points the same margin must apply
+  // to both. Check either side of the winner's goal-difference tie.
+  if((winner.pts+3)*u===a.pts*games(winner)&&loser.pts*u===a.pts*games(loser)){
+   const tie=Math.floor((a.gf-a.ga)*games(winner)/u)-winner.gf+winner.ga;
+   for(let d=Math.max(2,tie-1);d<=tie+1;d++)bound=limit(bound,count(d));
+  }
+  return bound;
+ }
+ return limit(victory(b,c),ahead(b,1,0)+ahead(c,1,0),victory(c,b));
+}
 
 // Lower and upper bounds, not a forecast of the unplayed scores. Count a
 // tied team as a possible rival until the actual sporting tiebreakers decide.
 // table() includes point deductions, double forfeits and the head-to-head
 // mini-table. Never break a shared rank by the order of the team ids.
-function band(rows,left,id){
+function band(rows,left,id,pairs){
  const i=rows.findIndex(x=>x.id===id),a=rows[i];
  let best=1,worst=1;
  for(let j=0;j<rows.length;j++){
   const b=rows[j];if(j===i)continue;
+  if(!left[id]&&left[b.id]&&pairs?.has(b.id)){
+   const other=pairs.get(b.id);
+   if(other){best+=pairAhead(a,b,other,true);worst+=pairAhead(a,b,other,false)}
+   continue;
+  }
   const fixed=!left[id]&&!left[b.id];
   // A third club could still join an exact tie and change its mini-table.
   const shared=a.shared21!=null&&a.shared21===b.shared21||fixed&&a.pts===b.pts&&a.gf===b.gf&&a.ga===b.ga&&
@@ -47,6 +84,11 @@ function crossRank(groups,a,left,pos,best){
   if(g.rows.length<pos)continue;
   let ahead=0;
   for(const b of g.rows){
+   if(!left&&g.pairs.has(b.id)){
+    const other=g.pairs.get(b.id);
+    if(other)ahead+=pairAhead(a,b,other,best,true);
+    continue;
+   }
    const rest=g.left[b.id],games=b.gp+rest;
    let d=(b.pts+(best?0:3*rest))*gp-pts*games;
    if(!d&&!rest&&!left)d=(b.gf-b.ga)*gp-(a.gf-a.ga)*games||b.gf*gp-a.gf*games;
@@ -77,7 +119,8 @@ function tournament(w,f,games){
  for(let i=t.start;i<t.start+t.count;i++){
   if(i===f.group)continue;
   const ids=w.natGroups[i],ff=games.filter(x=>x.group===i);
-  groups.push({rows:table(ids,ff.filter(x=>played(x,f)),{}),left:remaining(ids,ff.filter(x=>!played(x,f)))});
+  const rows=table(ids,ff.filter(x=>played(x,f)),{}),pending=ff.filter(x=>!played(x,f)),left=remaining(ids,pending);
+  groups.push({rows,left,pairs:finalPairs(rows,pending,left)});
  }
  return groups;
 }
@@ -117,7 +160,9 @@ function objectives(w,f,n){
  }
  return zones;
 }
-function situation(w,f,onlyStakes){
+// One public schedule for the coach and the pause menu. Retain the actual
+// group fixtures so a tied mini-table can be recomputed after each goal.
+function groupData(w,f){
  if(!groupGame(f)||f.withdrawn22)return null;
  const grouped=f.type==='intl'||f.type==='euro';
  const games=w.fixtures.filter(x=>x.type===f.type&&x.code===f.code&&!x.withdrawn22&&groupGame(x));
@@ -125,13 +170,28 @@ function situation(w,f,onlyStakes){
  const ids=[...new Set(own.flatMap(x=>[x.h,x.a]))];
  if(!ids.includes(f.h)||!ids.includes(f.a))return null;
  const prior=own.filter(x=>played(x,f));
- const left=remaining(ids,own.filter(x=>!played(x,f)));
+ const standings=ff=>table(ids,ff,w.teams,f.type==='league');
+ return {grouped,games,own,ids,prior,standings};
+}
+function virtualTable(w,f,score){
+ const group=groupData(w,f);
+ return group?group.standings([...group.prior,{h:f.h,a:f.a,sc:score}]):null;
+}
+function programme(w,f){
+ const group=groupData(w,f);
+ return group?group.own.filter(x=>x.day>=f.day).map(({day,stage,h,a})=>({day,stage,h,a})).sort((a,b)=>a.day-b.day):[];
+}
+function situation(w,f,onlyStakes){
+ const group=groupData(w,f);
+ if(!group)return null;
+ const {grouped,games,own,ids,prior,standings}=group;
+ const pending=own.filter(x=>!played(x,f)),left=remaining(ids,pending);
  const after={...left,[f.h]:left[f.h]-1,[f.a]:left[f.a]-1};
  const cross=tournament(w,f,games);
  const n=ids.length+(cross?.reduce((s,g)=>s+g.rows.length,0)||0);
  const zones=objectives(w,f,n);
- const standings=ff=>table(ids,ff,w.teams,f.type==='league');
  const rows=standings(prior);
+ const pairs=finalPairs(rows,pending,left);
  const ticket=zones.find(z=>z.conditional);
  if(ticket){
   // If both finalists have already secured a place via their league
@@ -146,7 +206,7 @@ function situation(w,f,onlyStakes){
   }
  }
  function range(order,rest,id){
-  const r=band(order,rest,id);
+  const r=band(order,rest,id,rest===after?pairs:null);
   if(cross){
    const a=order.find(x=>x.id===id);
    r.best=crossRank(cross,a,rest[id],r.best,true);
@@ -175,8 +235,9 @@ function situation(w,f,onlyStakes){
   }
   const sc=id===f.h?[margin+against,against]:[against,margin+against];
   const key=sc.join('/');
-  if(!projections.has(key))projections.set(key,standings([...prior,{h:f.h,a:f.a,sc}]));
-  return range(projections.get(key),after,id);
+  if(!projections.has(key))projections.set(key,{rows:standings([...prior,{h:f.h,a:f.a,sc}])});
+  const projection=projections.get(key);
+  return projection[id===f.h?'home':'away']??=range(projection.rows,after,id);
  }
  function stakes(id,possible){
   if(!possible.length)return null;
@@ -186,39 +247,86 @@ function situation(w,f,onlyStakes){
   function exactScores(margin){
    if(after[f.h]||after[f.a])return [];
    const a=rows.find(x=>x.id===id),b=rows.find(x=>x.id===(id===f.h?f.a:f.h));
-   const pts=a.pts+(margin?3:1);
-   if(pts!==b.pts+(margin?0:1)||a.gf+margin!==b.gf||a.ga!==b.ga+margin)return [];
+   const pts=a.pts+(margin>0?3:margin===0?1:0);
+   if(pts!==b.pts+(margin<0?3:margin===0?1:0)||a.gf+margin!==b.gf||a.ga!==b.ga+margin)return [];
    const scores=rows.filter(x=>x!==a&&x!==b&&!after[x.id]&&x.pts===pts&&x.gf-x.ga===b.gf-a.ga)
-    .map(x=>x.gf-b.gf).filter(x=>x>=0);
+    .map(x=>x.gf-b.gf).filter(x=>x>=Math.max(0,-margin));
    return [...new Set(scores)].sort((a,b)=>a-b);
   }
   function exactLabel(list,margin){return list.map(n=>(n+margin)+'–'+n).join(' of ')}
   const draw=result(id,0),loss=result(id,-1,1),win=result(id,ceiling);
-  const scoringDraw=result(id,0,ceiling);
+  const scoringDraw=result(id,0,ceiling),last=!after[f.h]&&!after[f.a];
   // Preserve survival before chasing an improvement on the same boundary.
   for(const {k,name,conditional} of possible.slice().reverse()){
    const higher=possible.some(x=>x.k<k&&win.best<=x.k&&draw.best>x.k);
    if(conditional&&higher)continue;
-   if(!conditional&&!higher&&draw.worst<=k&&loss.worst>k&&scoringDraw.worst<=k&&
-      exactScores(0).every(n=>result(id,0,n).worst<=k))
+   function assured(margin){
+    const min=Math.max(0,-margin);
+    return result(id,margin,min).worst<=k&&result(id,margin,min+ceiling).worst<=k&&
+     exactScores(margin).every(n=>result(id,margin,n).worst<=k);
+   }
+   if(!conditional&&!higher&&(last||loss.worst>k)&&assured(0)){
+    if(last&&loss.worst<=k){
+     let low=0,high=ceiling;
+     while(low<high){
+      const d=Math.ceil((low+high)/2);
+      if(assured(-d))low=d;
+      else high=d-1;
+     }
+     if(low===ceiling)continue;
+     if(low)return {draw:'enough',rank:k,floor19:-low,objective19:name,
+      label:'Verlies met maximaal '+low+(low===1?' goal':' goals')+' verschil volstaat voor '+name};
+    }
     return {draw:'enough',rank:k,label:'Een punt volstaat voor '+name};
-   if(draw.best<=k&&scoringDraw.best<=k||win.best>k)continue;
-   function goalsFor(margin){
+   }
+   function goalsFor(margin,limit='best'){
     let a=1,b=ceiling;
     while(a<b){
      const mid=Math.floor((a+b)/2);
-     if(result(id,margin,mid).best<=k)b=mid;else a=mid+1;
+     if(result(id,margin,mid)[limit]<=k)b=mid;else a=mid+1;
     }
     return a;
    }
+   // A narrow win can keep a place in reach without securing it.
+   // Keep the compulsory margin separate from the optional insurance.
+   function withAssurance(stake){
+    if(!last||conditional||win.worst>k)return stake;
+    let low=1,high=assured(1)?1:ceiling;
+    while(low<high){
+     const mid=Math.floor((low+high)/2);
+     if(assured(mid))high=mid;else low=mid+1;
+    }
+    const tied=low-1,exceptions=exactScores(tied);
+    let credit,credits;
+    if(result(id,tied,ceiling).worst<=k){
+     credit=goalsFor(tied,'worst');
+     for(const n of exceptions)if(result(id,tied,n).worst>k)credit=Math.max(credit,n+1);
+    }else{
+     const exact=exceptions.filter(n=>result(id,tied,n).worst<=k);
+     if(exact.length)credits=exact;
+    }
+    if(low===stake.target19&&credit===stake.credit19&&String(credits)===String(stake.credits19))return stake;
+    stake.secure19=low;
+    if(credit)stake.secureCredit19=credit;
+    if(credits)stake.secureCredits19=credits;
+    const extra=credit?' of minstens '+(tied+credit)+'–'+credit:credits?' of precies '+exactLabel(credits,tied):'';
+    stake.label+=' · Zeker bij '+(low===1?'winst':low+' goals verschil')+extra;
+    return stake;
+   }
+   if(win.best>k)continue;
+   if(draw.best<=k&&scoringDraw.best<=k){
+    if(last&&!conditional&&!higher&&win.worst<=k)
+     return withAssurance({draw:'possible',rank:k,label:'Een punt kan volstaan voor '+name});
+    continue;
+   }
    if(scoringDraw.best<=k){
     const credit19=goalsFor(0);
-    return {draw:'needGoal',rank:k,target19:1,credit19,
-     label:'Winst of minstens '+credit19+'–'+credit19+' nodig voor '+name};
+    return withAssurance({draw:'needGoal',rank:k,target19:1,credit19,
+     label:'Winst of minstens '+credit19+'–'+credit19+' nodig voor '+name});
    }
    const credits19=exactScores(0).filter(n=>result(id,0,n).best<=k);
-   if(credits19.length)return {draw:'needGoal',rank:k,target19:1,credits19,
-    label:'Winst of precies '+exactLabel(credits19,0)+' nodig voor '+name};
+   if(credits19.length)return withAssurance({draw:'needGoal',rank:k,target19:1,credits19,
+    label:'Winst of precies '+exactLabel(credits19,0)+' nodig voor '+name});
    // Find the goal margin for the real table instead of assuming 1-0 is
    // sufficient. At equal goal difference a scoring win can save a goal.
    let lo=1,hi=ceiling;
@@ -244,7 +352,7 @@ function situation(w,f,onlyStakes){
      }else stake.label='Minstens '+lo+' goals verschil nodig voor '+name;
     }
    }
-   return stake;
+   return withAssurance(stake);
   }
   return null;
  }
@@ -298,5 +406,5 @@ function matchContext(w,f){
  if(f.type==='friendly')return both(-.12,'Oefenduel · ruimte zoeken');
  return situation(w,f,false)||both(.14,'Toernooi · compact beginnen');
 }
-return {fixtureStakes,matchContext};
+return {fixtureStakes,matchContext,virtualTable,programme};
 })();

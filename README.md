@@ -34,7 +34,7 @@ node --test --test-concurrency=1 tests/*.test.mjs
 python3 tests/browser.py
 ```
 
-De uitgebreide browserproeven draaien afzonderlijk. Gebruik `python3 tests/mobile.py --evidence dist/mobiel` voor de uitgepakte release in Chromium, bij voorkeur zonder concurrerende simulaties. Gebruik `python3 tests/replay.py` voor de doelpuntweergave, `python3 tests/series.py` voor de uitslag na de laatste strafschop en `python3 tests/upgrade.py pad/naar/32.1-Pages.zip` voor de overgang tussen twee versies. De herhaalbare [wereldcontrole](docs/cloud.md#lange-simulatie) werkt met de gebouwde carrièreworker.
+De uitgebreide browserproeven draaien afzonderlijk. Gebruik `python3 tests/mobile.py --evidence dist/mobiel` voor de uitgepakte release in Chromium, bij voorkeur zonder concurrerende simulaties. Met `python3 tests/tempo.py` controleer je de virtuele stand, het programma, de benodigde uitslag en een vertraagde AI-wissel op mobiel. Gebruik `python3 tests/replay.py` voor de doelpuntweergave, `python3 tests/series.py` voor de uitslag na de laatste strafschop en `python3 tests/upgrade.py pad/naar/32.1-Pages.zip` voor de overgang tussen twee versies. De herhaalbare [wereldcontrole](docs/cloud.md#lange-simulatie) werkt met de gebouwde carrièreworker.
 
 Test herstel na doelpunten met `python3 tests/goal_recovery.py --goals 8`. De proef controleert de pixels van het veld en alle tien schijven, de beurtklok en de volgende aftrap. Met `python3 tests/goal_recovery.py --solo --gpu --seed 7 --goals 2` herstart de proef tijdens de eerste goal het grafische proces van een afzonderlijke Chromium-testbrowser met SwiftShader. Deze proef vereist Chromium met versnelde 2D-canvassen.
 
