@@ -163,7 +163,7 @@ function directLines(b,i,player,side,range,offer){
    }
    if(modCorePhysics.rollDistance(high*transfer,true)<travel)continue;
   }
-  const score=Math.min(room,2*visualGrid)-power;
+  const score=Math.min(room,2*contactSpread)-power;
   if(score>margin){margin=score;best={slot:i,angle,power,type:'doel'}}
  }
  if(best){offer(best);if(best.power<.96)offer({...best,power:1})}
@@ -346,14 +346,28 @@ function candidates(m,board,s,level,plan=positionPlan(m,s),deep=true){
   if(!m.decider&&Math.abs(ball.x-ox)<62&&Math.abs(ball.y-H/2)<GOAL+15&&toBall<250){
    const forward=s?-1:1;
    // Reflect a clearance off the back of our own net, allowing for restitution.
-   const wallX=ox-forward*(DEPTH-R);
+   const wallX=ox-forward*(DEPTH-R),half=GOAL-modCorePhysics.POST-R;
    for(const flank of [-1,0,1]){
     const targetX=ball.x-forward*(R+BALL-2)*(flank?.8:1);
     const targetY=ball.y+flank*(R+BALL-2)*.6;
     const reflected={x:wallX-(targetX-wallX)/.82,y:targetY};
     const hitY=b.y+(reflected.y-b.y)*(wallX-b.x)/(reflected.x-b.x||1);
-    if(Math.abs(hitY-H/2)<GOAL-R&&dist(b,reflected)<200)
+    if(Math.abs(hitY-H/2)<half&&dist(b,reflected)<range)
      add(reflected,1,7+dist(b,reflected)*.05,'netkaats');
+    // Unfold both walls. Each reflection damps its own normal component,
+    // so the order depends on which wall is reached first. Ignore virtual
+    // side contacts outside the net. The normal simulation tests the posts.
+    if(!deep||(targetX-wallX)*forward<0||Math.abs(targetY-H/2)>half)continue;
+    for(const wing of [-1,1]){
+     const wallY=H/2+wing*half;
+     const both={x:reflected.x,y:wallY+(wallY-targetY)/.8};
+     const t=(wallY-b.y)/(both.y-b.y);
+     if(!(t>0&&t<1))continue;
+     const at=(b.x+(both.x-b.x)*t-wallX)*forward;
+     const depth=DEPTH-R-(at<0?-.82*at:at);
+     if(depth<modCorePhysics.POST||dist(b,both)>range)continue;
+     add(both,1,9+dist(b,both)*.05,'via zijnet');
+    }
    }
    for(const flank of [-1,1])for(const fraction of [.03,.28,.66]){
     const across=Math.sqrt(1-fraction*fraction);
@@ -425,22 +439,48 @@ function candidates(m,board,s,level,plan=positionPlan(m,s),deep=true){
   seen.add(key);return true;
  });
 }
-const visualGrid=1.2;
+// Estimate centres to 15% of a ball diameter, independent of screen
+// size and controller. Two rounded centres give a relative standard
+// deviation of grid / sqrt(6) along either axis. A small miss at contact
+// then matters much more on a long shot than on a tap into an open goal.
+const visualGrid=BALL*.3,contactSpread=visualGrid/Math.sqrt(6);
 function perceived(m){
  const board=cloneBoard(m.board);
- // Estimate centres on a fine visual grid. Only the acting disc's actual
+ // Estimate centres once, before searching. Only the acting disc's actual
  // accuracy quantises the release. A tired teammate cannot blur the pitch.
  // Same observable board for both managers. A more experienced manager
  // can examine more continuations, without seeing more precise positions.
- const unit=visualGrid;
+ const snap=v=>Math.sign(v)*Math.round(Math.abs(v)/visualGrid)*visualGrid;
  for(const body of board){
   // Predict a possible legal return, never look up the hidden live
   // stream that would place a disc after an excursion into its own net.
   if(body.side>=0){body.restartSeed=m.count;body.returns=0}
-  body.x=W/2+Math.round((body.x-W/2)/unit)*unit;
-  body.y=H/2+Math.round((body.y-H/2)/unit)*unit;
+  body.x=W/2+snap(body.x-W/2);
+  body.y=clamp(H/2+snap(body.y-H/2),body.r,H-body.r);
  }
  return board;
+}
+// Read the available approaches and the width of the visible target.
+// Use the board at the start of the turn, before a search or substitution.
+// A resumed turn gets the same estimate, independent of CPU speed.
+function readingTime(m){
+ const board=perceived(m),s=m.turn,ball=board[10];
+ const goal={x:s?0:W,y:H/2},length=dist(ball,goal)||1;
+ const onLine=(s?W-ball.x:ball.x)<DEPTH&&Math.abs(ball.y-H/2)<GOAL+BALL;
+ let approach=1;
+ for(let i=5*s;i<5*s+5;i++){
+  const d=board[i];if(d.off21)continue;
+  const run=dist(d,ball)||1;
+  const align=((ball.x-d.x)*(goal.x-ball.x)+(ball.y-d.y)*(goal.y-ball.y))/(run*length);
+  const cut=m.kick?0:clamp(1-align,0,1);
+  const traffic=blockers(board,d,ball,i,d.r*2);
+  approach=Math.min(approach,Math.max(0,run-d.r-BALL)/500+cut*.8+traffic);
+ }
+ // A direct kickoff cannot score. The central third matters there, not
+ // a gap between the posts. A rescue requires checking the return route.
+ const target=m.kick ? .45 : onLine?1:1-window19(board,s);
+ const travel=m.kick||onLine?0:clamp((length-120)/W,0,1);
+ return 1.05+1.25*approach+1.55*target+.95*travel;
 }
 // Only the voluntary kick can be known ahead of time. Estimate its cost
 // with the physical load model, without mutating the actor or rolling injury.
@@ -453,7 +493,7 @@ function explore(m,b,s,level,budget,kick,weights,plan,deep=false){
  // Rank within a family before mixing solutions. Slightly different powers
  // at the same angle must not crowd out a bank or a defensive intervention.
  const types=['doel','bal via band','combinatie','dekking','controle','dieptepass'];
- if(nearLine)types.unshift('doellijn ruimen','netkaats');
+ if(nearLine)types.unshift('doellijn ruimen','netkaats','via zijnet');
  if(plan.protect>.16)types.push('hoek opzoeken','dreiging wegnemen');
  if(plan.block>.1||plan.stalled>.12||deep)types.push('blok openbreken');
  if(budget>=12)types.push('terugzakken','schijf via band','zachte tik','via de hoek');
@@ -801,11 +841,11 @@ function chooseShot(m,level=m.teams[m.turn].manager,weights=defaultWeights,trace
    if(!tested.includes(e)&&tested.some(t=>t.a.slot===e.a.slot&&t.a.angle===e.a.angle))tested.push(e);
   }
   for(const entry of tested){
-   const a=entry.a,p=active(m,a.slot),spread=.45+(100-modCorePlayers.precision12(p))*.023;
+   const a=entry.a,p=active(m,a.slot);
    let scores=1,concede=0,continuation=0;
    // Judge margins relative to the line of play. A multi-disc combination
    // may survive changes to the ball position but depend on an exact release.
-   for(const radius of [spread,0])for(const sign of [-1,1]){
+   for(const radius of [contactSpread,0])for(const sign of [-1,1]){
     const trial=nearbyShot(board,a,p,sign,radius);
     const {goal,steps}=settle(trial);
     if(goal===side)scores++;
@@ -813,9 +853,13 @@ function chooseShot(m,level=m.teams[m.turn].manager,weights=defaultWeights,trace
     else if(steps<left&&shotThrough20(m,trial,1-side,opposition))continuation-=240;
     else continuation+=surface(trial,side,plan20,weights);
    }
-   if(trace)entry.robust={scores,concede,samples:5};
+   // Prefer a small run-out beyond the line to a finish that only just
+   // gets there. Once the ball has a diameter in reserve, save energy.
+   const end=entry.copy[10],speed=Math.hypot(end.vx,end.vy);
+   const reserve=modCorePhysics.rollDistance(speed,true)*Math.abs(end.vx)/(speed||1);
+   if(trace)entry.robust={scores,concede,samples:5,reserve};
    entry.score=(scores*(530+120*plan20.chase)-concede*(560+170*plan20.protect)+continuation)/5
-                -effort20(p,a.power)*(1+(100-p.fit)*.04);
+                -effort20(p,a.power)*(1+(100-p.fit)*.04)-8*Math.max(0,1-reserve/(2*BALL));
   }
   // Untested predictions have no reliability estimate. Only include the
   // tested options when comparing against other kinds of continuation.
@@ -830,7 +874,7 @@ function chooseShot(m,level=m.teams[m.turn].manager,weights=defaultWeights,trace
   // ball position. A spectacular but fragile rescue can still be an own goal.
   const entries=ranked.slice(0,Math.max(6,Math.round((level-10)/6)));
   for(const entry of entries){
-   const spread=.9+(100-modCorePlayers.precision12(active(m,entry.a.slot)))*.023;
+   const spread=contactSpread;
    let total=0,worst=Infinity;
    for(const [dx,dy] of [[0,0],[1,.5],[-1,-.5],[.5,-1],[-.5,1]]){
     const trial=cloneBoard(board);trial[10].x+=spread*dx;trial[10].y+=spread*dy;
@@ -899,17 +943,18 @@ function chooseShot(m,level=m.teams[m.turn].manager,weights=defaultWeights,trace
   const a=entry.a,player=active(m,a.slot);
   if(!m.decider&&(a.power>.50||ourDepth<62||dist(entry.copy[10],board[10])>BALL)){
    const analysis=clamp((level-48)/34,0,1);
-   const radius=visualGrid*.75*analysis+(1-analysis)*(1.1+(100-modCorePlayers.precision12(player))*.048);
+   const radius=contactSpread*analysis+(1-analysis)*(1.1+(100-modCorePlayers.precision12(player))*.048);
    let worst=0,avg=0,concede=0;
    for(const sign of [-1,1]){
     const trial=nearbyShot(board,a,player,sign,radius);
     const {goal,steps}=settle(trial);
-    let value=goal===side?150:goal<0?surface(trial,side,plan,weights):-360;
+    // A kickoff through either goal gives the other team a new kickoff.
+    let value=goal<0?surface(trial,side,plan,weights):m.kick?-100:goal===side?150:-360;
     if(goal<0&&steps<left&&analysis>.1&&counterLane321(m,trial,1-side,opposition)){
      value-=analysis*weights.reply*530;
      if(trace)entry.counter321=(entry.counter321||0)+1;
     }
-    if(goal===1-side)concede++;
+    if(!m.kick&&goal===1-side)concede++;
     const loss=clamp(entry.score-value,0,320);
     worst=Math.max(worst,loss);avg+=loss/2;
    }
@@ -1013,5 +1058,5 @@ function simulate(m,levels=null,weights=null){
  return m;
 }
 
-return {direct13,candidates,chooseShot,defaultWeights,simulate};
+return {direct13,candidates,chooseShot,defaultWeights,simulate,readingTime};
 })();

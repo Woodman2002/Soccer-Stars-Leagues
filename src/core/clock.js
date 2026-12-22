@@ -54,7 +54,7 @@ function preparation(m){
  // final possession while still needing another goal to qualify.
  if(!m.decider&&!m.practice&&!m.kick&&secure&&m.half>=2&&remaining<=limit)return limit;
  const urgency=short?(context?.safe19 ? .48 : 1):secure?-.9:clamp(context?.push||0,-.8,1);
- const readTime=1.65+Math.min(nearest/200,1.8)+(1-pace)*.95+Math.abs(depth)*.8;
+ const readTime=modCoreAi.readingTime(m)+(1-pace)*.95;
  const fraction=clamp((readTime-urgency*(.65+late*(2+skill)))/9,.105,.85);
  let ticks=Math.round(limit*fraction);
  if(m.decider||m.practice)return ticks;

@@ -179,7 +179,7 @@ function legacyStep(board,event,rules){
 // Rule 5. Integrate the same 120 Hz clock, with the time of each impact
 // resolved inside the tick. A single time axis covers posts, goals, rails
 // and moving circles. The score and the team identities never enter it.
-const RULES=9,CORNER=44;
+const RULES=10,CORNER=44;
 // Tangent planes every 5 degrees approximate a quarter circle to within
 // 0.05 units. A grazing shot can follow the bend without infinitely many
 // zero-time contacts. The straight rails supply the two end normals.
@@ -273,7 +273,7 @@ function simultaneous13(board,pairs,event){
 }
 function step13(board,event,rules){
  let left=DT;
- const n=board.length;
+ const n=board.length,netInset=rules>=10?POST:0;
  // A chain of almost touching discs may produce several contacts at t=0.
  // Bound the solver's work in a degenerate pile without forcing a bounce.
  for(let round=0;round<64&&left>0;round++){
@@ -307,8 +307,16 @@ function step13(board,event,rules){
        tx=(r-DEPTH-depth)/speed;wallX=dir;isNet=true;
       }
      }
-     // The side and back of the net are also physical surfaces.
-     if(depth<=0&&y>=top&&y<=bottom){
+     // Rule 10 joins the side of the net to the inside tangent of the
+     // post. Only the exposed arc can deflect a disc coming back out.
+     // Check the depth at impact, even when crossing the join in one tick.
+     if(netInset&&vy&&y>=top&&y<=bottom){
+      const sideY=vy<0?top+netInset+r:bottom-netInset-r;
+      const t=Math.max(0,(sideY-y)/vy);
+      if(t<=left&&depth+speed*t<=-POST){
+       ty=t;wallY=vy<0?1:-1;isNet=true;
+      }
+     }else if(!netInset&&depth<=0&&y>=top&&y<=bottom){
       isNet=true;
       if(vy<0&&yEnd<=top+r){ty=(top+r-y)/vy;wallY=1}
       if(vy>0&&yEnd>=bottom-r){ty=(bottom-r-y)/vy;wallY=-1}
@@ -352,7 +360,7 @@ function step13(board,event,rules){
   if(kind==='goal'){a.x=nx===1?-a.r:W+a.r;return nx===1?1:0}
   if(kind==='rail'){
    if(nx)a.x=nx===1?a.r-(net?DEPTH:0):W-a.r+(net?DEPTH:0);
-   if(ny)a.y=ny===1?a.r+(net?top:0):(net?bottom:H)-a.r;
+   if(ny)a.y=ny===1?a.r+(net?top+netInset:0):(net?bottom-netInset:H)-a.r;
    rail13(a,nx,ny,event,net,rules);
   }else if(kind==='bend'){
    bounceBend(a,nx,ny,event,rules);

@@ -179,3 +179,37 @@ De stippellijnen in de editors tonen de rechte route van een schijf naar een voo
 De trainer vergelijkt zowel de beste als de tweede vrije route, met het werkelijke bereik van de veldspelers. Hij kan zijn best passende eerdere ontwerp aanpassen aan de huidige veldbezetting. Ook ontwerpt hij aan beide kanten van het veld varianten met een vooruitgeschoven aanspeelpunt, een versprongen tweetal of een aanvallende driehoek. Dezelfde toets op vrije ruimte, dekking en geschiktheid voor de vijf spelers geldt voor al zijn voorstellen. De registratie van gebruikte opstellingen blijft bij de bestaande verwerking van resultaten. Compact, Aanvallend, Licht aanvallend en Pressie hebben meer ruimte tussen de voorste schijven gekregen. Eerder opgeslagen coördinaten blijven behouden.
 
 Bij een vergelijking met 2.33.1 zijn de eerste 100 competitieduels buiten gebruikersclub c23 voor elk van de startwaarden 123, 773 en 72593 gebruikt. Na de normale aftrapopstelling is ook een aparte spelhervatting bij 0–1 na 85% van de reguliere tijd getest. Iedere schijf van de aftrappende ploeg mikte afzonderlijk op de echte bal met volle kracht en de richtstappen van de speler. Een eerste botsing met de bal telde mee. Het gemiddelde aantal van zulke routes ging bij de eerste aftrap van 3,52 naar 3,60 en bij de ingestelde achterstand van 2,21 naar 2,49. Deze vergelijking meet aftrapmogelijkheden. Ze geeft geen uitsluitsel over winstkansen.
+
+## Versie 2.33.3
+
+### Schotkeuze en bedenktijd
+
+Voor de zoekactie schat de trainer de middelpunten van alle schijven en de bal eenmalig op een raster van 3 veldeenheden, 15% van de baldiameter. Beide speelrichtingen zijn gespiegeld rond het midden. Het raster is voor alle niveaus even fijn. De trainer vergelijkt onder meer de aangrenzende richtstappen van de speler en kleine verplaatsingen van het geschatte raakpunt. Als schaal voor de verplaatsing geldt de standaardafwijking van het verschil van twee onafhankelijke afrondingen, de rasterafstand gedeeld door √6. De werkelijke invoer krijgt geen extra afwijking. De gewone spelmotor voert de gekozen richting en kracht uit op de echte posities. Daardoor kan een kleine inschattingsfout bij een lange bal pas vlak voor het doel zichtbaar worden.
+
+Als een berekend schot de lijn maar net haalt, weegt ook de resterende uitrolafstand in de doelrichting mee. Vanaf een baldiameter reserve vervalt dit nadeel. Bij de aftrap houdt de trainer er in de alternatieve schotbanen rekening mee dat een rechtstreeks doelpunt aan beide kanten de aftrap aan de ander geeft. Het niveau beïnvloedt nog steeds hoeveel opties en vervolgzetten de trainer onderzoekt.
+
+De beurtklok gebruikt in de interface en in beide workers dezelfde inschatting van de aanloop naar de bal, de benodigde draaihoek, obstakels, afstand en het zichtbare deel van het doel. De aftrap en het ruimen bij het eigen doel vragen een aparte beoordeling. Speelstijl, wedstrijdbelang, resterende tijd en beurtlimiet blijven meetellen. De bedenktijd is opnieuw te berekenen bij hervatten, onafhankelijk van de snelheid van het apparaat.
+
+### Zijnet en schotstart
+
+Vanaf fysicaregel 10 loopt het zijnet door tot de binnenste raaklijn van de paal. De diepte op het contactmoment bepaalt of de schijf de rechte wand raakt. De ronde paal blijft aan de veldzijde bereikbaar. De trainer onderzoekt ook schoten via de achterwand én het zijnet met het energieverlies bij beide kaatsen. Het veld toont de aansluiting die past bij de regels van de lopende actie of herhaling. De test in `tests/goal-mouth.test.mjs` benadert een opgenomen schot en spiegelt het over beide assen. De exacte invoer van de opname is onbekend.
+
+Na een geaccepteerd schot begint de tijdmeting voor de beweging na de synchrone verwerking van de beurt. Zo telt de verwerkingstijd van het schot en het starten van de opslag niet mee als reeds afgelegde afstand. Bij een lage beeldfrequentie kunnen nog steeds meerdere stappen van 1/120 seconde in één beeld vallen. Massa, botsingsimpuls, rolweerstand en vertraging van de schijven zijn gelijk gebleven.
+
+### Vergelijking met 2.33.2
+
+`node tools/shot-audit.mjs` gebruikt de gebouwde wedstrijdworker. Met `SSL_SITE` kan ook een uitgepakte 2.33.2 worden doorgemeten. Zes situaties met elk 64 kleine variaties (seeds 11101–11164, afwisselende speelrichting) zijn per versie tweemaal doorgerekend. De eerste reeks wisselt het niveau tussen 40, 65 en 92 bij dezelfde spelerseigenschappen van 72. De tweede varieert spelers en clubtrainer samen tussen 48, 72 en 92. Het gaat om 2.304 pogingen per versie. Deze cijfers zijn alleen een diagnose.
+
+| Expert, spelerseigenschappen 72 | 2.33.2 | 2.33.3 |
+| --- | ---: | ---: |
+| Kort vrij, goals | 64 | 64 |
+| Kort met dekking, goals | 63 | 51 |
+| Lang vrij, goals | 62 | 64 |
+| Lang met dekking, goals | 60 | 43 |
+| Diagonaal met dekking, goals | 64 | 46 |
+| Vanaf de eigen lijn geruimd | 59 | 52 |
+| Vanaf de eigen lijn in eigen doel beland | 0 | 4 |
+
+Een bal telt als geruimd als de bal na afloop meer dan 120 eenheden van de eigen lijn ligt of de ploeg zelf scoort. De gemiddelde bedenktijd voor lange ballen was 2,90 seconden met en zonder dekking. In 2.33.3 was dit 2,18 seconden bij vrij zicht en 3,10 met dekking. Een korte vrije kans vroeg 1,60 seconden en de situatie bij de eigen lijn 4,22 seconden.
+
+Daarnaast speelden Expert en Lerend per versie 64 volledige duels van twee keer twee minuten. Voor elk van de seeds 42560–42591 draaide een apart proces twee duels met verwisselde niveaus, dezelfde teams en dezelfde aftrap. De clubparen c34/c102, c26/c233, c76/c144 en c9/c238 kwamen om beurten aan bod. De eerste aftrapper wisselde na elk viertal. Expert won 33 keer, speelde 5 keer gelijk en verloor 26 keer, tegenover 38, 3 en 23 in 2.33.2. Deze beperkte reeks geeft geen uitsluitsel over de moeilijkheid voor een menselijke speler.

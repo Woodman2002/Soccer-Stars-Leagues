@@ -90,10 +90,13 @@ test('een eerder opgeslagen kans blijft bij hervatting gelijk, ook in het sameng
   const {teams}=W.createWorld('c0',824,['c0','c1','c2','c3']);
   const m=M.createMatch(teams.c0,teams.c1,{seed:824,first:0});
   m.recordReplays=true;
-  assert(M.shoot(m,A.chooseShot(m)));
+  // Use the recorded 2.33.2 inputs. A newly planned kickoff can go
+  // straight in and trigger another kickoff, which has no xG record.
+  assert(M.shoot(m,{slot:2,angle:.14592097024870623,power:.42046874999999995}));
   while(m.phase==='rolling')M.tick(m);
+  assert.equal(m.kick,false);
   const side=m.turn;
-  assert(M.shoot(m,A.chooseShot(m)));
+  assert(M.shoot(m,{slot:6,angle:.400202885807617,power:1}));
   // A legacy save contains its committed forecast and only the old probe pair.
   m.tracking.xg10=445;
   m.tracking.test23=m.tracking.test23.slice(0,14);

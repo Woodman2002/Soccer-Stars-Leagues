@@ -9,7 +9,7 @@ const {drawDisc,supporterColor}=modUiDiscs;
 function line(c,x,y,u,v){c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
 function circle(c,x,y,r){c.beginPath();c.arc(x,y,r,0,Math.PI*2)}
 function railPath21(c,i,shape){
- if(shape===8){
+ if(shape>=8){
   const r=modCorePhysics.CORNER-i;
   c.beginPath();c.moveTo(W/2,i);
   c.arcTo(W-i,i,W-i,H-i,r);c.arcTo(W-i,H-i,i,H-i,r);
@@ -34,11 +34,12 @@ function pitch(c,shape){
   const dir=x===0?1:-1;c.strokeRect(x,H/2-132,dir*112,264);c.strokeRect(x,H/2-65,dir*39,130);
   c.beginPath();c.arc(x+dir*85,H/2,50,x===0?-1.0:Math.PI-1,x===0?1:Math.PI+1);c.stroke();
   c.fillStyle='#e4f2dc';circle(c,x+dir*85,H/2,2.4);c.fill();
-  c.fillStyle='#183a44';c.fillRect(x,H/2-GOAL,-dir*DEPTH,2*GOAL);
+  const net=shape>=10?GOAL-modCorePhysics.POST:GOAL;
+  c.fillStyle='#183a44';c.fillRect(x,H/2-net,-dir*DEPTH,2*net);
   c.save();c.strokeStyle='#9dc4ca82';c.lineWidth=1.3;
-  for(let i=0;i<=2*GOAL;i+=10)line(c,x,H/2-GOAL+i,x-dir*DEPTH,H/2-GOAL+i);
-  for(let i=0;i<=DEPTH;i+=7)line(c,x-dir*i,H/2-GOAL,x-dir*i,H/2+GOAL);
-  c.strokeStyle='#c2dae0';c.lineWidth=3;c.strokeRect(x,H/2-GOAL,-dir*DEPTH,2*GOAL);c.restore();
+  for(let i=0;i<=2*net;i+=10)line(c,x,H/2-net+i,x-dir*DEPTH,H/2-net+i);
+  for(let i=0;i<=DEPTH;i+=7)line(c,x-dir*i,H/2-net,x-dir*i,H/2+net);
+  c.strokeStyle='#c2dae0';c.lineWidth=3;c.strokeRect(x,H/2-net,-dir*DEPTH,2*net);c.restore();
   for(const y of [H/2-GOAL,H/2+GOAL]){circle(c,x+(x===0?-4:4),y,4);c.fillStyle='#f5ecd0';c.fill()}
  }
 }
@@ -168,7 +169,7 @@ function draw(canvas,m,{selected=-1,shot=null,rotate=false,celebration=null,visi
  const bodies=celebration?.board||m.board;
  const rules=m.replayRules??(m.series?.stage==='rolling'?m.series.rules13??4:
   m.phase==='rolling'?m.currentShot?.rules??m.rules13??4:modCorePhysics.RULES);
- const shape=rules>=8?8:rules===4?4:0;
+ const shape=rules>=10?10:rules>=8?8:rules===4?4:0;
  drawPitch(c,shape);if(celebration)celebrationFrame(c,celebration);scarves(c,m.teams.map(supporterColor),performance.now(),quietMotion(),celebration?.side,occasion);bodies.slice(0,10).forEach((b,i)=>{if(!b.off21&&(!visible||visible.includes(i)))drawDisc(c,b,m.teams[b.side],b.side,selected===i,b.side===m.turn,rotate?dir:0)});
  // A nearby disc should not hide the requested direction. Keep the ball on top.
  guide(c,m,shot);ball(c,bodies[10],m.ballRotation??ballPose(canvas,bodies[10]));if(!quietMotion())effects?.paint(c);

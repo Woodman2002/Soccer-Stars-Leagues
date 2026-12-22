@@ -97,13 +97,16 @@ function playerSheet22(m){
 }
 const human=()=>state.controls.includes(state.m.turn);
 const saveKey=()=>state.cupSeed!=null?'match/cup16':state.worldId?'match/'+state.worldId:'match/free';
+// Do not replay the time spent processing the release (including xG and
+// saving) as if the pieces had already been moving during that work.
+function startRollClock(){last=performance.now();acc=0}
 function playHumanShot(a){
  if(!state||document.hidden||$('#sheet').open||$('#plan21')||celebration||!human()||state.m.phase!=='aim')return false;
  const before=state.lab?structuredClone(state.m):null;
  if(!shoot(state.m,a))return false;modUiAudio.shotSound21(state.m,a.slot);
  modUiShotInput.pulse('shot');
  if(before)state.practiceBefore=before;
- save();return true;
+ save();startRollClock();return true;
 }
 let closing15=null;
 function save(){if(state&&closing15!==state)put(saveKey(),state).catch(()=>toast('Wedstrijd opslaan mislukt · exporteer je carrière'))}
@@ -331,6 +334,7 @@ function startLive(s,finish,leave,seats,coach){
   spendAim(ticks);
   if(m.count===before&&m.phase==='aim')return true;
   endPlan();acc=0;stopGesture?.();selected=m.currentShot?.slot??-1;save();refreshClock();hud(true);
+  if(m.phase==='rolling')startRollClock();
   if(m.phase==='break'||m.phase==='done')stadium(m.phase==='done'?'finish':'whistle');
   else if(m.phase==='aim'&&m.log.at(-1)?.startsWith('Beurt verstreken'))toast('Tijd verstreken · beurt naar de tegenstander');
   return false;
@@ -406,6 +410,7 @@ function startLive(s,finish,leave,seats,coach){
     else if(previousLog!==m.log.at(-1)&&m.log.at(-1)?.startsWith('Beurt verstreken'))msg='Tijd verstreken · beurt naar de tegenstander';
     if(msg){notice.textContent=msg;notice.animate([{opacity:1},{opacity:1,offset:.7},{opacity:0}],{duration:1800})}
     endPlan();acc=0;stopGesture?.();selected=m.currentShot?.slot??-1;save();lastSave=now;
+    if(phase==='aim'&&m.phase==='rolling')startRollClock();
    }else if(now-lastSave>=1200&&['rolling','aim'].includes(m.phase)){save();lastSave=now}
    if(m.phase==='aim'&&!human())ai();
   }

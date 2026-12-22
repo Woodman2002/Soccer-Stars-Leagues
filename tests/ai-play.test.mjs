@@ -98,3 +98,63 @@ test('twee verspringende rijen tot aan de zijlijn laten de hele bal vrij binnen 
     assert.ok(y<13||y>465);
   }
 });
+
+test('dezelfde waargenomen lijn kan met exact dezelfde inzet raak of naast zijn',()=>{
+  const results=[];
+  for(const delta of [0,1.3]){
+    const m=position([[0,207,240-delta],[10,348,240+delta],[5,777,240]]);
+    const before=structuredClone(m),trace={};
+    const shot=A.chooseShot(m,92,A.defaultWeights,trace);
+    assert.deepEqual(m,before);
+    assert.equal(trace.finalists[0].goal,m.turn);
+    assert.deepEqual(trace.chosen,shot);
+    const human=structuredClone(m);
+    const {slot,angle,power}=shot;
+    assert(M.shoot(m,shot)&&M.shoot(human,{slot,angle,power}));
+    while(m.phase==='rolling'){M.tick(m);M.tick(human)}
+    assert.deepEqual(m.board,human.board);
+    assert.deepEqual(m.score,human.score);
+    results.push({shot,goals:m.score[0]});
+  }
+  assert.deepEqual(results[0].shot,results[1].shot);
+  assert.deepEqual(results.map(r=>r.goals),[1,0]);
+});
+
+test('de trainer vindt zelf een kaats via achterwand en zijnet',()=>{
+  const m=position([[0,84,222],[10,45,285]]);
+  Object.assign(M.active(m,0),{aim:64,power:57,fit:100});
+  m.board[0].m=U.bodyMass(M.active(m,0));
+  const shot=A.chooseShot(m,92);
+  assert.equal(shot.type,'via zijnet');
+  assert.deepEqual(round.chooseShot(m,92),shot);
+  const contacts=[];
+  assert(M.shoot(m,shot));
+  while(m.phase==='rolling')M.tick(m,(kind,d,b)=>{
+    if(d===m.board[0])contacts.push([kind,Math.round(d.x),Math.round(d.y),b?.side]);
+  });
+  assert.equal(contacts[0][0],'rail');
+  assert.equal(contacts[0][1],P.R-P.DEPTH);
+  assert.equal(contacts[1][0],'rail');
+  assert.equal(contacts[1][2],P.H/2+P.GOAL-P.POST-P.R);
+  assert.equal(contacts[2][0],'disc');
+  assert.equal(contacts[2][3],-1);
+  assert.equal(m.score[1],0);
+  assert.ok(m.score[0]||m.board[10].x>P.W/3);
+});
+
+test('de bedenktijd volgt de vrije schietlijn en blijft stabiel bij hervatten',async()=>{
+  const {core_clock:K}=await engine();
+  const times=[];
+  for(const [x,bx,y] of [[624,699,120],[204,348,120],[204,348,240]]){
+    const m=position([[0,x,240],[10,bx,240],[5,768,y]]);
+    const before=structuredClone(m),ticks=K.preparation(m);
+    assert.deepEqual(m,before);
+    assert.ok(ticks>0&&ticks<K.turnLimit(m));
+    M.advanceAim(m,Math.floor(ticks/2));
+    assert.equal(K.preparation(structuredClone(m)),ticks);
+    m.seed=777;
+    assert.equal(K.preparation(m),ticks);
+    times.push(ticks);
+  }
+  assert.ok(times[0]<times[1]&&times[1]<times[2],times.join('/'));
+});
