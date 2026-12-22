@@ -243,3 +243,33 @@ De vergelijking met 2.33.3 omvat per versie 32 duels van twee keer twee minuten 
 In 2.33.4 eindigde bij twee beurten met achterstand de helft voordat de ploeg kon schieten. Geen schot werd na het verstrijken van de beurt of de periode ingezet. De resultaten zijn een steekproef. Bij een aparte vergelijking van acht vaste veldsituaties met 0–1 achterstand en seed 123 was de gemiddelde bedenktijd 3,72 s in minuut 15, 2,58 s in minuut 70 en 1,24 s in minuut 87.
 
 De regressietests in `tests/stakes-play.test.mjs` en `tests/tempo.test.mjs` controleren onder meer dat verborgen uitslagen geen invloed hebben op het wedstrijdplan of schot. `python3 tests/tempo.py` test de weergave bij een gewijzigde score, het programma, hervatting en een vertraagd antwoord op een wissel in Chromium met mobiele schermmaten. `tests/browser.py` controleert de groepsstand en het programma ook na offline hervatten.
+
+## Versie 2.33.5
+
+### Bedenktijd bij een toereikende uitslag
+
+De trainer berekent eerst de gewone leestijd van de positie. Als de uitslag volstaat, vervalt de vaste toeslag voor een voorsprong. De trainer schat met `opportunityInterval` hoeveel tijd twee opeenvolgende beurten kosten. Naarmate er minder van die paren in de wedstrijd passen, kan het zinvoller zijn om meer van de resterende eigen beurt te benutten. Tijdens een verlenging telt de tijd tot minuut 120.
+
+`core/ai.js` schat met `counterRisk` hoe gevaarlijk een volgende zet van de tegenpartij kan zijn als de bal blijft liggen. Afstand, aanloophoek, obstakels en de open ruimte in het eigen doel tellen mee. De trainer gebruikt dezelfde geschatte posities als bij het zoeken van een schot. Zijn geduld en voorkeur voor zekerheid bepalen hoeveel extra tijd hij daarvoor uittrekt. Bij de aftrap vervalt deze beoordeling. De regel dat de ploeg het einde van een periode binnen de eigen beurt mag afwachten, blijft gelden.
+
+De nieuwe berekening gebruikt geen loting. Een herladen beurt houdt hetzelfde geplande tijdstip. De zoekactie houdt haar gebruikelijke budget zodra de volledige leestijd beschikbaar is. De richtstappen, schotkeuze en uitvoering hebben geen nieuwe beperkingen gekregen.
+
+### Schijfmassa
+
+Alle schijven krijgen in beide spelersmodules 1,05 maal hun eerdere massa. De onderlinge massaverhoudingen blijven gelijk. De bal behoudt massa 0,68. Een stilstaande schijf schuift bij balcontact minder ver door. In de andere richting kan een bewegende schijf iets meer snelheid op de bal overbrengen. De beginsnelheid van de schijf, botsingsregels en vrije uitrol blijven gelijk.
+
+De massa zit in het opgeslagen bord en in iedere opname. Bestaande schoten en herhalingen gebruiken die vastgelegde waarden. Bij een nieuwe opstelling of wissel krijgen alle tien schijven samen hun actuele massa. De oude filmproeven in `tests/engine.test.mjs` reconstrueren expliciet de oorspronkelijke massa’s. De controlesommen voor deze films blijven behouden. De referenties voor nieuw geplande acties en de proef rond de minimale scoringskracht gebruiken de nieuwe massa.
+
+### Vergelijking met 2.33.4
+
+Per versie speelden Expert en Lerend 64 duels van twee keer twee minuten met verwisselde rollen per seed. De teams, aftrappers en seeds 42560–42591 volgen de proef uit 2.33.3. Daarnaast is de nieuwe klok los getest op alle 2.469 oorspronkelijke beurtstarts uit 2.33.4. De tabel gebruikt alleen schoten bij een voorsprong na rust met meer tijd over dan de eigen beurtlimiet.
+
+| Moment | Aantal gelijke uitgangsposities | Bedenktijd 2.33.4 | Bedenktijd 2.33.5 |
+| --- | ---: | ---: | ---: |
+| Vanaf 45 tot 70 minuten | 260 | 5,99 s | 4,66 s |
+| Vanaf 70 minuten | 202 | 6,60 s | 6,10 s |
+| Daarvan vanaf 80 minuten | 85 | 6,64 s | 6,93 s |
+
+In 319 overlappende reeksen van drie eigen beurten op die borden lagen de drie tijden eerst 52 keer en daarna 40 keer binnen een halve seconde van elkaar. Drie wachttijden van minstens zeven seconden kwamen eerst 19 keer en daarna nul keer voor. De beschikbare fractie van de normale leestijd voor het zoeken bleef bij alle 2.469 beurtstarts gelijk.
+
+Met `node tools/shot-audit.mjs` scoorde Expert met spelerswaarden 72 op de lange gedekte lijn 42 van 64 keer en op de gedekte diagonaal 47 van 64 keer. Dat was 43 en 46. Op de eigen lijn lukte ruimen 53 in plaats van 52 keer. In beide reeksen gingen vier ballen in eigen doel. De metingen beschrijven deze situaties en sturen geen uitkomsten.

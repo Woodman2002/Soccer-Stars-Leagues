@@ -294,7 +294,7 @@ function injured21(m,goal=null){
     const into=options[0];
     m.used[s].push(id);m.on[s][k]=into;m.subs[s]++;
     if(m.stats?.[s]?.length>10)m.stats[s][10]++;
-    recordChange(m,s,[id],[into],'Noodwissel na uitval');refreshMass(m,s);
+    recordChange(m,s,[id],[into],'Noodwissel na uitval');refreshMass(m);
     issue.text+=' · '+team.roster[into].name+' valt in';
    }else{
     m.board[s*5+k].off21=true;
@@ -330,7 +330,7 @@ function setBreakLineup(m,s,ids,formation,reason='Rust'){
  m.on[s]=ids.slice();
  const pending=m.pending21?.[s],activePlan=m.active21?.[s],carry=pending||activePlan;
  modCoreFormations.plan21(m,s,formation,carry&&JSON.stringify(carry.points)===JSON.stringify(formation)?carry.name:undefined);
- refreshMass(m,s);return true;
+ refreshMass(m);return true;
 }
 function commitBreak(m){
  for(const s of [0,1]){
@@ -345,7 +345,11 @@ function commitBreak(m){
  }
  delete m.breakDraft;
 }
-function refreshMass(m,s){m.on[s].forEach((i,k)=>m.board[s*5+k].m=bodyMass(m.teams[s].roster[i]))}
+// A loaded board can still contain the previous masses. Switch both
+// lineups together on the first substitution, never during a shot.
+function refreshMass(m){
+ for(let i=0;i<10;i++)m.board[i].m=bodyMass(active(m,i));
+}
 function substitute(m,side,slot,index,reason='Wissel'){
  if(![0,1].includes(side)||!Number.isInteger(slot)||slot<0||slot>=5||!Number.isInteger(index)||
  !m.teams[side].roster[index]||m.on[side].includes(index))return false;
@@ -356,7 +360,7 @@ function substitute(m,side,slot,index,reason='Wissel'){
  chargeField21(m);charge17(m,side,m.on[side]);recordChange(m,side,[out],[index],reason);
  if(m.stats?.[side]?.length>10)m.stats[side][10]++;
  if(!m.used[side].includes(out))m.used[side].push(out);
- m.on[side][slot]=index;m.subs[side]++;refreshMass(m,side);return true;
+ m.on[side][slot]=index;m.subs[side]++;refreshMass(m);return true;
 }
 // A change of position is free at half-time. Compare complete fives,
 // including moves which put a starter into a role vacated by a team-mate.
@@ -430,7 +434,7 @@ function autoSub(m,s){
   const rival=1-s,draft=m.breakDraft?.[rival];
   if(draft){
    visible={...m,on:m.on.slice(),board:modCorePhysics.cloneBoard(m.board),pending21:[null,null],breakDraft:null};
-   visible.on[rival]=draft.on;refreshMass(visible,rival);
+   visible.on[rival]=draft.on;refreshMass(visible);
    visible.pending21[s]=m.pending21?.[s];
   }
   modCoreFormations.adapt21(visible,s);

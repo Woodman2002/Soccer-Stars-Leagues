@@ -482,6 +482,22 @@ function readingTime(m){
  const travel=m.kick||onLine?0:clamp((length-120)/W,0,1);
  return 1.05+1.25*approach+1.55*target+.95*travel;
 }
+// How much time is worth spending on a fallback if the ball stays here?
+// Look only at visible approach lanes and the exposed part of our own goal.
+function counterRisk(m){
+ if(m.kick)return 0;
+ const board=perceived(m),s=1-m.turn,ball=board[10];
+ const goal={x:s?0:W,y:H/2},length=dist(ball,goal)||1;
+ let pressure=0;
+ for(let i=5*s;i<5*s+5;i++){
+  const d=board[i];if(d.off21)continue;
+  const run=dist(d,ball)||1;
+  const align=((ball.x-d.x)*(goal.x-ball.x)+(ball.y-d.y)*(goal.y-ball.y))/(run*length);
+  const access=clamp(1-(run-d.r-BALL)/(H/2)-blockers(board,d,ball,i,d.r*2),0,1);
+  pressure=Math.max(pressure,access*(.5+.5*Math.max(0,align)));
+ }
+ return pressure*(.5+.5*window19(board,s));
+}
 // Only the voluntary kick can be known ahead of time. Estimate its cost
 // with the physical load model, without mutating the actor or rolling injury.
 function effort20(player,power){
@@ -1087,5 +1103,5 @@ function simulate(m,levels=null,weights=null){
  return m;
 }
 
-return {direct13,candidates,chooseShot,defaultWeights,simulate,readingTime};
+return {direct13,candidates,chooseShot,defaultWeights,simulate,readingTime,counterRisk};
 })();

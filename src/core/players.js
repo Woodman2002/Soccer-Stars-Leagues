@@ -156,7 +156,9 @@ const launch6=k=>415+2.35*k+.012*k*k+.000390*k*k*k;
 const launchSpeed=k=>launch6(k)+.017*Math.max(0,k-40)**2;
 const powerLimit=(p,fit=p.fit)=>launchSpeed(p.power)*capacity12(fit);
 const shotLimit=(p,rules)=>rules<6?launchBase(p.power)*capacity12(p.fit):rules===6?launch6(p.power)*capacity12(p.fit):powerLimit(p);
-const bodyMass=p=>.79+1.24*(p.mass/78)**1.65;
+// The same increase for every disc keeps their mass ratios intact.
+// Recorded shots already carry their own masses.
+const bodyMass=p=>1.05*(.79+1.24*(p.mass/78)**1.65);
 const aimRange=(p,fit=p.fit)=>powerLimit(p,fit)*.235;
 
 function angleIncrement(p){

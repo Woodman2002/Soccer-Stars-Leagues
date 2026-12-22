@@ -32,6 +32,53 @@ function decide(m,modules=main){
   return {ticks,shot,trace};
 }
 
+test('bij voorsprong telt de vrije tegenzet mee zonder de eigen zoekactie te verkorten',()=>{
+  function position(x,y){
+    const m=scene(55,[1,0]);
+    Object.assign(m.board[8],{x,y});
+    m.teams[0].boss20={id:'coach',values32:{patience:90,security:75}};
+    return m;
+  }
+  // Both opponents are outside the shooting lane. Only one could reach
+  // the ball immediately if the planned move leaves it where it is.
+  const safe=position(600,141),risk=position(371,177);
+  const a=K.timing(safe),b=K.timing(risk);
+  assert.equal(a.normal,b.normal);
+  assert.ok(a.normal<=a.ticks&&a.ticks<b.ticks&&b.ticks<K.turnLimit(risk));
+  const before=structuredClone(risk);
+  const first=decide(structuredClone(risk));
+  assert.equal(first.trace.study,1);
+  assert.equal(decide(safe).trace.study,1);
+  M.advanceAim(risk,Math.floor(b.ticks/2));
+  assert.deepEqual(K.timing(risk),b);
+  assert.deepEqual(decide(structuredClone(risk),round),first);
+  assert.deepEqual(decide(structuredClone(risk),ui),first);
+  before.seed+=42;
+  before.board.forEach(d=>d.restartSeed=99);
+  assert.deepEqual(K.timing(before),b);
+  before.teams[0].boss20.values32={patience:0,security:0};
+  assert.ok(K.preparation(before)<b.ticks);
+});
+
+test('de waarde van tijd bij voorsprong volgt het tempo en de overgebleven kansen',()=>{
+  const timing=(minute,interval,half=2)=>{
+    const m=scene(minute,[2,1]);
+    m.actions20=[4,3,2,1].map(n=>({s:n%2,h:half,clock:m.clock.elapsed-n*interval}));
+    const {normal,ticks}=K.timing(m);
+    assert.ok(ticks>=normal&&ticks<K.turnLimit(m));
+    return ticks;
+  };
+  assert.ok(timing(55,600)<timing(80,600));
+  assert.ok(timing(70,300)<timing(70,900));
+  assert.equal(timing(70,300,1),timing(70,900,1));
+  const covered=scene(74,[1,0]);
+  const free=structuredClone(covered);
+  Object.assign(free.board[0],{x:625,y:240});
+  Object.assign(free.board[5],{x:765,y:115});
+  Object.assign(free.board[10],{x:710,y:240});
+  assert.ok(K.preparation(free)<K.preparation(covered));
+});
+
 test('dezelfde lijn in minuut 70 vraagt meer haast naarmate meer goals nodig zijn',()=>{
   const ticks=(minute,score,stake,seconds)=>K.preparation(scene(minute,score,stake,seconds));
   const push=ticks(70,[1,0],win(2));
