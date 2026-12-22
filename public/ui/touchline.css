@@ -386,3 +386,13 @@ body:not(.match) .staff32 .trend32 svg{width:100%!important;height:110px!importa
 .ctCompact strong{color:var(--mint);max-width:36%}
 .ctInbox{margin-block:12px}
 @media(min-width:570px){.ctButtons button.primary{flex-basis:210px}.ctSpeech{max-width:92%}.ctMine{margin-left:auto}}
+
+/* Afdelingen delen dezelfde compacte kaart in de drie overzichten. */
+.support35{display:grid;gap:5px;padding:11px 12px;margin:8px 0;border:1px solid var(--line);border-radius:12px;background:#102d35;color:#f5fbfb;text-align:left;overflow-wrap:anywhere}
+.support35.chosen35{border-color:var(--ice)}
+.support35 strong{font-size:14px}
+.support35 small{color:#c7dddd;font-size:13px;line-height:1.4}
+.support35 footer{display:flex;flex-wrap:wrap;gap:7px}
+.support35 button.tiny{min-height:40px;white-space:normal;margin:2px 0}
+#sheet:has(.support35){background:#0d1d2c}
+#sheet .support35 small{color:#c7dddd}

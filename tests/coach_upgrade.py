@@ -15,13 +15,13 @@ from browser import Handler, DIST, ZIP
 from mobile import seed_next_draw
 
 @contextmanager
-def install(browser, archive):
+def install(browser, archive, *, touch=False):
     with TemporaryDirectory(dir=DIST) as temp:
         with ZipFile(archive) as source:
             source.extractall(temp)
         server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=temp))
         Thread(target=server.serve_forever,daemon=True).start()
-        context=browser.new_context(locale='nl-NL',viewport={'width':412,'height':915})
+        context=browser.new_context(locale='nl-NL',is_mobile=touch,has_touch=touch,viewport={'width':412,'height':915})
         try:
             page=context.new_page()
             errors=[]

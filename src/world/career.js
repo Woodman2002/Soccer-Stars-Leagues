@@ -747,16 +747,21 @@ const talent29=(()=>{
  const active=(w,t)=>!!t&&!t.insolvent22&&t.licence?.action!=='bankrupt'&&t.withdrawn22!==w.year;
  const round=modWorldFinance.round9;
  function tell(w,msg){market.note(w,msg);w.alert16=true}
- function overhead(t,project=null){
+ function overhead(t,project=null,w=null,portion=1){
   const a=project?.kind==='academy'?project.level:level(t,'academy'),s=project?.kind==='scouting'?project.level:level(t,'scouting');
   // Annual operations in k€, separate from the construction price and maintenance.
-  const teaching=Math.round(a*(.9+.38*a)),network=Math.round(s*(.55+.18*s));
-  return {teaching,network,total:teaching+network}
+  const m=project?.kind==='medical'?project.level:level(t,'medical');
+  const teaching=modWorldFacilities.departmentCost(t,'academy',a,w,portion);
+  const medical=modWorldFacilities.departmentCost(t,'medical',m,w,portion);
+  const network=Math.round(s*(.55+.18*s));
+  return {teaching,medical,network,total:round(teaching+network+medical)}
  }
- function staff(t){
+ function staff(t,season=null){
   const sc=level(t,'scouting'),a=level(t,'academy'),coach=club.staff20(t);
   const reach=clamp(.05+.055*sc+.0036*coach.market,0,1);
-  const education=a?clamp(.039*a+.022*level(t,'training')+.0027*coach.youth+.0012*coach.social,0,1):0;
+  // Replace part of the academy contribution, keeping coach and field intact.
+  const guidance=modWorldFacilities.weighted(season,t,'academy',m=>m<0?-.014*a:m>0?.05+.006*a:0);
+  const education=a?clamp(.039*a+guidance+.022*level(t,'training')+.0027*coach.youth+.0012*coach.social,0,1):0;
   const recent=t.alumni29;
   const path=recent?(recent.played+.5)/(recent.promoted+1):.5;
   return {reach,education,path,sc,a,coach}
@@ -785,7 +790,7 @@ const talent29=(()=>{
   }
  }
  function production(w,t,cohort){
-  const x=staff(t);
+  const x=staff(t,w);
   // Local participation and the reputation of the programme affect applications.
   // Never look at first-team vacancies or at a target number of professionals.
   const weather=roll(w.seed,cohort,t.country,'cohort');
@@ -793,7 +798,7 @@ const talent29=(()=>{
   return (.66+.34*Math.sqrt(x.a)+.42*x.reach+.39*x.education+.24*x.path+.16*appeal)*(.79+.42*weather);
  }
  function entry(w,t,cohort,market,individual){
-  const x=staff(t),pop=roll(w.seed,cohort,t.country,'generatie')-.5;
+  const x=staff(t,w),pop=roll(w.seed,cohort,t.country,'generatie')-.5;
   // Programme conditions influence prior training. Individual variation retains
   // an open tail, including in the lowest divisions. No scout alters a player.
   return market*.796+individual+4.4*(x.education-.46)+1.4*(x.path-.5)+2.4*pop;
@@ -805,7 +810,7 @@ const talent29=(()=>{
   t.cohort14=cohort;
   delete t.intake14;
   if(!eligible(t))return;
-  const x=staff(t),r=random(hash([w.seed,cohort,t.id,'lichting'].join('/')));
+  const x=staff(t,w),r=random(hash([w.seed,cohort,t.id,'lichting'].join('/')));
   const pool=[],kept=[],leaving=[];
   for(const p of previous){
    const contact=!!p.interest29||!!p.declined29;

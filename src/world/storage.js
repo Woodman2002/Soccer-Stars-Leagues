@@ -153,6 +153,10 @@ function validProjects(w,teams){
   if(f!=null&&(typeof f!=='object'||Array.isArray(f)||!finite(f.maintenance??0)||(f.maintenance??0)<0))return false;
   const levels={medical:f?.medical??0,stand:f?.stand??0,training:f?.training??0,academy:t.academy??0,commerce:f?.commerce??0,scouting:f?.scouting??0};
   if(Object.values(levels).some(n=>!whole(n)||n<0||n>9))return false;
+  if(t.support35!=null&&(typeof t.support35!=='object'||Array.isArray(t.support35)||
+   !Object.entries(t.support35).every(([k,s])=>['medical','academy'].includes(k)&&s&&
+    [-1,0,1].includes(s.mode)&&[-1,0,1].includes(s.previous)&&whole(s.year)&&s.year>=1&&s.year<=w.year&&
+    whole(s.day)&&s.day>=0&&s.day<320&&(s.year<w.year||s.day<end16(w)&&s.day<=w.day))))return false;
   if(t.unpaid22!=null||t.salaryDue22!=null){
    if(!Array.isArray(t.unpaid22)||!t.unpaid22.every(x=>Number.isFinite(x.amount)&&Number.isSafeInteger(Math.round(x.amount*1000))&&Math.round(x.amount*1000)/1000===x.amount&&x.amount>0&&typeof x.user==='boolean'&&typeof x.text==='string')||t.salaryDue22!==t.unpaid22.reduce((a,x)=>a+Math.round(x.amount*1000),0)/1000)return false;
   }

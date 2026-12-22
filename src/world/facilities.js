@@ -12,6 +12,58 @@ const cost=(kind,i)=>kind==='stand'?Math.round((capacity[i+1]-capacity[i])*.27):
 const capital=(kind,n)=>Array.from({length:n},(_,i)=>cost(kind,i)).reduce((a,b)=>a+b,0);
 const upkeep=(kind,n)=>Math.round(capital(kind,n)*.028);
 const upgrades=(t,k)=>Math.max(0,Math.min(9,Math.floor((k==='academy'?t.academy:t.facilities?.[k])||0)));
+// One standing choice per department. A single dated change suffices for
+// both the season invoice and exposure of the next youth cohort.
+const departments=['medical','academy'];
+const support=(t,k)=>t?.support35?.[k]?.mode??0;
+function weighted(w,t,k,value,portion=1){
+ const s=t.support35?.[k];
+ if(!w||!s||s.year!==w.year)return value(support(t,k))*portion;
+ const before=Math.min(portion,modWorldDeals.portion11(w,s.day));
+ return before*value(s.previous)+(portion-before)*value(s.mode);
+}
+function departmentCost(t,k,n,w=null,portion=1){
+ if(!n)return 0;
+ // The basic medical allocation comes from existing club operations.
+ const base=k==='medical'?2:Math.round(n*(.9+.38*n));
+ return modWorldFinance.round9(weighted(w,t,k,m=>m<0?base*.6:m>0?base+2+n*n:base,portion));
+}
+function supportOffer(w,t,k,mode){
+ if(!departments.includes(k)||![-1,0,1].includes(mode)||!t||w.custom||t.absent9?.includes(k))return null;
+ const n=t.construction?.kind===k?t.construction.level:upgrades(t,k)+1;
+ const previous=support(t,k),state={mode,previous,year:w.year,day:w.day};
+ const next={...t,support35:{...t.support35,[k]:state}};
+ const annual=departmentCost(next,k,n),extra=modWorldFinance.round9(annual-departmentCost(t,k,n));
+ const change=modWorldFinance.round9(departmentCost(next,k,n,w)-departmentCost(t,k,n,w));
+ const reason=w.finished||w.day>=end16(w)||modWorldFinance.closed11(w,t)?'Seizoen afgesloten':
+  t.insolvent22||t.pending22||t.withdrawn22===w.year?'Club niet actief':
+  previous===mode?'Huidige keuze':t.support35?.[k]?.year===w.year?'Volgend seizoen weer aanpasbaar':
+  extra>0?modWorldLicence.permit11(w,t,'project',0,extra).reason:'';
+ return {state,annual,extra,change,reason};
+}
+function setSupport(w,t,k,mode){
+ const offer=supportOffer(w,t,k,mode);
+ if(!offer||offer.reason)return false;
+ (t.support35??={})[k]=offer.state;
+ return true;
+}
+function reviewSupport(w,t){
+ if(w.custom||t.policy21||t.id===w.club&&!w.unemployed20||!t.board20||t.insolvent22||t.pending22||w.day!==20)return;
+ const b=t.board20,group=talent29.list(w,t);
+ const hurt=t.roster.filter(p=>p.injuredUntil>w.day||modWorldTraining.health21.read(w,p).rehab).length;
+ const needs={academy:b.youth*.65+modWorldDeals.staff20(t).youth/400+Math.min(.2,group.length*.03),
+  medical:Math.min(.5,hurt*.19)+Math.min(.35,t.roster.length*.024)+.4*b.investment};
+ for(const k of departments.slice().sort((a,c)=>needs[c]-needs[a])){
+  const books=modWorldLicence.report11(w,t);
+  const free=Math.min(books.forecast,books.available,t.cash-books.reserve)-books.expenses*(2-b.risk)/12;
+  const high=supportOffer(w,t,k,1);
+  if(!high)continue;
+  const priority=needs[k]+(hash([w.seed,w.year,t.id,k,'staf'].join('/'))%1000)/4000;
+  const mode=free<=0||books.arrears||priority<.36?-1:
+   priority>.84&&high.annual<free*(.025+.055*b.risk)&&high.annual<books.income*.035?1:0;
+  setSupport(w,t,k,mode);
+ }
+}
 function initialiseGround(t){
  // Starting estimates only. Never reapplied after a takeover or a promotion.
  const reference={c103:[10,10,10,10,10,10],c170:[10,10,9,9,10,10],c68:[10,10,10,9,10,10],c2:[8,8,7,8,8,7],c3:[6,7,6,7,7,6],c11:[4,4,3,3,3,4],c30:[2,2,1,2,1,1]};
@@ -87,6 +139,7 @@ function matchdayIncome(w,f){
  return modWorldFinance.gameSales9(w,f,host,opponent);
 }
 function considerBuilding(w,t){
+ reviewSupport(w,t);
  if(t.policy21||t.id===w.club&&!w.unemployed20||w.day!==20||t.licence?.years||t.pending22||t.insolvent22||t.construction||!(t.cash>0))return;
  const choice=hash([w.seed,w.year,t.id,'bouw'].join('/'));
  const board=t.board20;
@@ -111,5 +164,5 @@ function considerBuilding(w,t){
  if(viable.length)buildFacility(w,t,viable[0].k)
 }
 
-return {saleTerms11,capital,buildFacility,buildingProposal,buildings,capacity,completeBuildings,considerBuilding,emergencySale,initialiseGround,matchdayIncome,restructure,upgrades};
+return {weighted,support,departmentCost,supportOffer,setSupport,reviewSupport,saleTerms11,capital,buildFacility,buildingProposal,buildings,capacity,completeBuildings,considerBuilding,emergencySale,initialiseGround,matchdayIncome,restructure,upgrades};
 })();

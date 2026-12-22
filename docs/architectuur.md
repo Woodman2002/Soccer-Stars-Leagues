@@ -4,7 +4,7 @@
 
 De oorspronkelijke distributie bevat drie direct uitvoerbare JavaScriptbundels. De bron is hersteld op de aanwezige modulegrenzen. Hierdoor kan één aanpassing in bijvoorbeeld `src/core/physics.js` alle drie de uitvoerbestanden bereiken. De browser blijft dezelfde drie bundels op dezelfde relatieve paden laden. Er zijn geen extra netwerkverzoeken, spelafhankelijkheden of opstartstappen voor de speler.
 
-| Uitvoer | Modules in 2.34 | Rol en ingang |
+| Uitvoer | Modules in 2.35 | Rol en ingang |
 | --- | ---: | --- |
 | `ui/game.js` | 101 | Startscherm, opslag, weergave, bediening, carrière en lokale simulatie. Ingang `src/ui/app.js` |
 | `world/game-worker.js` | 49 | AI-zet en verwerking van een carrièreopdracht. Ingang `src/world/worker.js` |
@@ -349,3 +349,9 @@ node tools/coach-investment.mjs dist/coach-audit-23412.v8
 ```
 
 De audit gebruikt de gebouwde wereldworker met zes minuten per helft. De modus `apply` begint zonder club en reageert op echte vacatures. `free` wijst de eerste aanstelling af en wacht. Een andere modus ondertekent het eerste voorstel. De controle bewaart na iedere seizoensovergang een momentopname voor de prijsproef. Die proef vergelijkt onafhankelijke hypothetische aan- en verkoopprijzen zonder dividend of doorwerking van eigendom.
+
+## Versie 2.35
+
+De optionele clubvelden `support35.medical` en `support35.academy` bevatten de huidige keuze, de vorige keuze, het seizoen en de dag van de laatste wissel. Zonder keuze geldt regulier. `world/facilities.js` deelt de offerte, vergunning en mutatie tussen manager, eigenaar en AI. De AI beoordeelt de twee afdelingen op bouwdag 20 vóór een eventueel project. `weighted` gebruikt de bestaande loonkalender voor de exploitatie en de invloed op de volgende lichting. De begroting volgt net als voorheen het niveau inclusief al ingeplande bouw.
+
+`world/training.js` scheidt de rustcomponent van de zorg. De wedstrijd ontvangt ook een herstelcoëfficiënt voor contactletsel. Beide varianten van `core/players` gebruiken die binnen dezelfde bestaande trekking. De vaste blessuregegevens blijven staan. `talent29.staff` in `world/career.js` berekent één opleidingskwaliteit. De exploitatie loopt via `settlement` in `world/finance.js`. Bij tussentijdse sluiting rekent `withdraw22` uitsluitend de verrichte periode af.

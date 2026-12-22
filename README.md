@@ -2,6 +2,10 @@
 
 Nederlandstalig schijfjesvoetbal met clubcarrière, los duel, pass & play, oefenveld, eigen competitie en landentoernooi. Het spel draait volledig in de browser. GitHub `main` bevat de bron, de bouwstap en één gecontroleerde distributie voor Pages.
 
+## Medische staf en jeugdstaf in 2.35
+
+Via **Clubbeheer → Accommodatie**, **Selectie → Fitheid** of **Scouting → Jeugd** kun je per afdeling kiezen voor Basis, Regulier of Intensief. De keuze blijft staan en kan één keer per seizoen worden gewijzigd. Het overzicht toont het jaarbedrag en het effect op de resterende begroting. Lees het [verslag over personeel en staf](docs/verslag-2.35.md) voor de spelregels en testresultaten.
+
 ## Trainersloopbaan in 2.34
 
 Kies **Nieuwe carrière → Zonder club beginnen** om als vrije trainer te starten. Bij een clubstart kun je eerst de voorwaarden aanpassen, tekenen of vrij blijven. Onder **Menu → Trainer** staan je profiel, loopbaan, contract, gesprekken, vacatures, vermogen, investeringen en de ranglijst. Via **Spelbeheer** kun je een back-up exporteren.

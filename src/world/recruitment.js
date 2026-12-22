@@ -262,7 +262,7 @@ function opening14(w,t,d=view14(w,t)){
  const until=(entry.getTime()-epoch16(w))/86400000-w.day,wait=Math.max(0,164-w.day);
  const roster=[],incoming=[];
  let expected=0,departures=0,available=0,returning=0,competition=0,late=0,futureRisk=0;
- const care=t.absent9?.includes('medical')?0:(1+(t.facilities?.medical||0))/10;
+ const care=modWorldTraining.health21.careOf(t);
  // A possible departure is a loss of confidence in the plan. Nobody is
  // actually released for being old, unhappy or in his last contract year.
  function count(p,source){
@@ -333,7 +333,7 @@ function depth12(w,t,omit=null){
  const n=players.length,normal=Math.max(1,n);
  let available=0,rehab=0,loss=0,risk=0,fitness=0,fatigue=0,outages=0,duty=0;
  const health=modWorldTraining.health21;
- const care=t.absent9?.includes('medical')?0:(1+(t.facilities?.medical||0))/10;
+ const care=modWorldTraining.health21.careOf(t);
  const training=t.absent9?.includes('training')?0:1+(t.facilities?.training||0);
  for(const p of players){
   // During the summer pass some players have already recovered and some
@@ -356,7 +356,7 @@ function depth12(w,t,omit=null){
   const previous=history.slice(0,5).reduce((s,a)=>s+(a.recurrence?1.5:1)/(1+Math.max(0,w.year-(a.year||w.year))),0);
   // Estimate ordinary recovery from facilities, recorded injuries and
   // condition. The hidden recovery and vulnerability traits stay in physics.
-  const pace=(2.12+.043*p.stamina+.055*training+.76*care)/(1+.016*Math.sqrt(previous)+.015*Math.max(0,p.age-27));
+  const pace=(2.12+.043*p.stamina+.055*training+.76*(t.absent9?.includes('medical')?0:(1+(t.facilities?.medical||0))/10))/(1+.016*Math.sqrt(previous)+.015*Math.max(0,p.age-27));
   const fit=next&&today>0?Math.min(100,p.fit+pace*Math.max(0,today-recoveryDate)):p.fit;
   const spent=1-modCorePlayers.capacity12(fit);
   const strain=next?0:h.acute/(h.acute+36);

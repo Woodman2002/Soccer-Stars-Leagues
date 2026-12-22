@@ -576,7 +576,7 @@ function fixedIncome11(w,t,division=t.division,base=operatingIncome(w.strength[t
  const bundled=Math.min(base*.14,(w.finance30From>w.year?18000:reference*ref9({prestige:t.prestige,division}))*games/1000);
  return t.pending22?0:Math.round(base*(1+.012*(t.facilities?.commerce||0))-bundled);
 }
-function settlement(w,t,position){
+function settlement(w,t,position,portion=1){
  const {division=t.division,place}=position||{};
  const levels=w.strength[t.country],base=operatingIncome(levels[division],t.prestige);
  // The rank pool is symmetric around the middle of an eight-team division.
@@ -589,9 +589,13 @@ function settlement(w,t,position){
  // balance, price chosen by the owner or number of matches won.
  const reach=3000*1.065**(t.prestige-42);
  const services30=t.pending22||w.finance30From>w.year?0:Math.round(2*52*levelSalary(t.prestige)*Math.tanh(reach/65000));
+ const costs=talent29.overhead(t,t.construction,w,portion);
+ // Carve standard care out of the existing general costs once.
+ const general=Math.round((t.pending22?0:base*.019)+cap9(t)*.0007+t.roster.length*.18);
  return {income:fixedIncome11(w,t,division,base),merit,transition,interest:charges10(w,t).overdraftInterest,
   // Costs follow occupied facilities and league obligations, never bank wealth.
-  school29:talent29.overhead(t,t.construction).teaching,network29:talent29.overhead(t,t.construction).network,services30,operating:services30+talent29.overhead(t,t.construction).total+Math.round((t.pending22?0:base*.019)+cap9(t)*.0007+t.roster.length*.18),maintenance:(t.facilities?.maintenance||0)+(t.construction?.maintenance||0)};
+  school29:costs.teaching,medical35:costs.medical,network29:costs.network,services30,
+  operating:round9((services30+general-2)*portion+costs.network*portion+costs.teaching+costs.medical),maintenance:(t.facilities?.maintenance||0)+(t.construction?.maintenance||0)};
 }
 function closeBooks(t,year,w){
  const b=t.ledger;

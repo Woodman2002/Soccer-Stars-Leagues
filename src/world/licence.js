@@ -336,14 +336,14 @@ function withdraw22(w,t){
  }
  modWorldLoans.returnLoans(w,id);
  // Accrued obligations survive an emergency sale or cancelled construction.
- const budget=modWorldFinance.settlement(w,t);
+ const budget=modWorldFinance.settlement(w,t,null,part);
  const staff=modWorldFinance.operatingIncome(w.strength[t.country][t.division],t.prestige)*(.008+t.manager*.000067);
  modWorldFinance.endSales9(w,t);
  delete t.construction;
  for(const k of Object.keys(modWorldFacilities.buildings))modWorldFacilities.emergencySale(w,t,k);
  modWorldFinance.accruePlayers11(w,t,part);delete t.payAdjustment;
  const proRate=v=>modWorldFinance.round9(v*part);
- const income=proRate(budget.income),operating=proRate(budget.operating),maintenance=proRate(budget.maintenance),interest=modWorldFinance.charges10(w,t).overdraftAccrued;
+ const income=proRate(budget.income),operating=budget.operating,maintenance=proRate(budget.maintenance),interest=modWorldFinance.charges10(w,t).overdraftAccrued;
  t.ledger={income,operating,maintenance,interest,merit:0,transition:0,gate:t.gateIncome||0,payroll:0,prizes:Math.round(t.prize||0)};
  t.cash+=income-modWorldFinance.paidIncome11(w,t)-operating-maintenance-interest;t.gateIncome=0;t.prize=0;
  modWorldDeals.post20(t,'finance20',-modWorldFinance.charges10(w,t).accrued);

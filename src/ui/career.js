@@ -197,7 +197,7 @@ function quick(w,t,rows,mode){
   return '<div class="sqHeads">'+heads()+'</div>'+(band?note('Band bij de huidige vijf · '+band.name):'')+
    note('Tik op een speler om rollen en aanvoerders te wijzigen. Het streepje markeert zijn contractdoel in de laatste tien beschikbare clubduels.');
  }
- if(mode==='Fitheid')return facts(['Inzetbaar',k],['Blessures',count('Blessure')],['Rentree',count('Rentree')])+note('Inspanning toont verbruikte fitheidspunten. Recente belasting telt zwaarder mee dan oudere inspanningen.');
+ if(mode==='Fitheid')return modUiGround.supportCard(w,t,'medical')+facts(['Inzetbaar',k],['Blessures',count('Blessure')],['Rentree',count('Rentree')])+note('Inspanning toont verbruikte fitheidspunten. Recente belasting telt zwaarder mee dan oudere inspanningen.');
  if(mode==='Contracten'){
   const b=modWorldFinance.budgetForecast(w,t);
   return facts(['Weeklast',cash(b.weekly)],['Seizoenslast',cash(b.payroll)])+note(count('Loopt af')+' aflopende contracten. Lonen tonen het eigen aandeel, ook bij verhuur.');
@@ -2937,10 +2937,10 @@ function campus29(){
  own.sort((u,v)=>hot(t,v)-hot(t,u)||overall(v)-overall(u));
  all.sort((u,v)=>hot(v.t,v.p)-hot(u.t,u.p)||modWorldDeals.potential12(w,t,v.p).estimate-modWorldDeals.potential12(w,t,u.p).estimate);
  const info=x.a?w.academy14?'Je staf bekijkt de eerste lichting op dag 1.':a?.year===w.year&&a.new29!=null?w.year===1?(a.new29?quantity(a.new29,'speler')+' in de eerste lichting.':'In de eerste lichting zijn er geen nieuwe kandidaten.'):a.new29+' nieuw · '+a.kept29+' gebleven · '+a.exited29+' vertrokken bij de seizoenswissel':'Je staf beoordeelt de spelers ieder seizoen.':'Bouw eerst een jeugdopleiding. Nieuwe kandidaten komen pas bij een volgende lichting.';
- const badges='<div class="strip29">'+metric('Opleiding',x.a?'Niv. '+x.a:'Geen')+metric('Jeugdtrainer',x.a?x.coach.youth+'/99':'–')+metric('Scouting',x.sc?'Niv. '+x.sc:'Extern')+'</div>';
+ const badges='<div class="strip29">'+metric('Opleiding',x.a?'Niv. '+x.a:'Geen')+metric('Trainer · jeugd',x.a?x.coach.youth+'/99':'–')+metric('Scouting',x.sc?'Niv. '+x.sc:'Extern')+'</div>';
  const explain='Je mag je eigen jeugd het hele seizoen een profcontract aanbieden. Zonder contract kan een speler in de transferperiode ook direct bij een andere club tekenen. Je krijgt niet altijd een waarschuwing.';
  const signed=t.roster.filter(p=>p.school29?.[4]===t.id);
- return panel('Jeugdopleiding',badges+quiet(info)+cost29(t)+
+ return panel('Jeugdopleiding',badges+quiet(info)+modUiGround.supportCard(w,t,'academy')+cost29(t)+
    (!x.a?jump('Bestuur','Accommodatie','Jeugdopleiding bouwen','primary'):'')+
    '<h3>Eigen jeugd · '+own.length+'</h3>'+quiet(explain)+
    (own.map(p=>schoolRow29(t,p)).join('')||quiet('Er zijn nu geen spelers zonder profcontract.'))+
@@ -3264,7 +3264,7 @@ function ownerView21(page){
  if(page==='Organisatie'){
   return note+modUiLicensing.riskPanel(w,a)+modUiAccounts.business9(w,a)+wrap('Kapitaal en aflossing',line15('Privé beschikbaar',cash(q.private21(w).cash),'Hieruit betaal je een kapitaalstorting')+line15('Clubkas',cash(a.cash),a.debt20?'Hieruit betaalt de club een extra aflossing':'')+
    field('Funds','Bedrag (× € 1.000)','',1)+box(ownBtn21('inject','Kapitaal storten')+(a.debt20?ownBtn21('debt','Extra aflossen'):'')))+
-   wrap('Accommodatie',Object.entries(modWorldFacilities.buildings).map(([k,title])=>{const e=modWorldFacilities.buildingProposal(w,a,k);return line15(title+' · niv. '+e.level,e.reason?'—':cash(e.cost),e.reason||'Investeren · '+quantity(e.days,'dag','dagen')+' · +'+cash(e.maintenance)+' onderhoud',e.reason?'':'own21:build:'+k)+(modWorldFacilities.saleTerms11(w,a,k,e)?line15('Noodverkoop · '+title,cash(e.sale),'Terug naar niveau 1','own21:salefacility:'+k):'')}).join(''))+
+   wrap('Accommodatie',modUiGround.supportCard(w,a,'medical')+modUiGround.supportCard(w,a,'academy')+Object.entries(modWorldFacilities.buildings).map(([k,title])=>{const e=modWorldFacilities.buildingProposal(w,a,k);return line15(title+' · niv. '+e.level,e.reason?'—':cash(e.cost),e.reason||'Investeren · '+quantity(e.days,'dag','dagen')+' · +'+cash(e.maintenance)+' onderhoud',e.reason?'':'own21:build:'+k)+(modWorldFacilities.saleTerms11(w,a,k,e)?line15('Noodverkoop · '+title,cash(e.sale),'Terug naar niveau 1','own21:salefacility:'+k):'')}).join(''))+
    wrap('Directie',line15(esc(a.board20.name),'S'+a.board20.year,esc(q.vision20(a.board20)))+quiet('Een nieuwe voorzitter brengt een eigen aanpak mee. Lopende afspraken blijven staan.')+(p.chair===w.year?'':box(ownBtn21('board','Nieuwe voorzitter benoemen'))));
  }
  if(page==='Staf')return note+coachCentre22(a,a.boss20.id!=='me');
@@ -3584,7 +3584,7 @@ function finance15(){
  if(page15==='Transfers')return panel('Transfers en contracten',row('Verkoop en verhuur',f.sales,true)+row('Aankoop en huur',-(f.signings||0),true)+row('Contractkosten',-(f.fees||0),true)+row('Gereserveerd in depot',f.depot14)+row('Netto',(f.sales||0)-(f.signings||0)-(f.fees||0)+(f.depot14||0),true)+jump('Transfers','Transacties','Bekijk transacties'));
  if(closed&&(page15==='Prognose'||page15==='Boekhouding'))return panel('Afgesloten boekjaar · S'+w.year,report(year)+downloadBtn);
  if(page15==='Prognose')return panel('Jaarprognose',stats15(['Verwachte kas',amount15(b.closing)],['Mutatie',amount15(b.closing-t.cash)])+
- row('Clubkas nu',t.cash,true)+row('Vaste inkomsten te ontvangen',b.income-(b.fixed11||0),true)+row('Eindstand',b.merit)+row('Spelerslonen nog te betalen',-b.remaining11,true)+row('Bondslicentie',-b.licence)+row('Exploitatie',-b.operations,true)+row('Onderhoud',-b.maintenance,true)+row('Roodstandsrente',-b.interest)+row('Restant sponsoring min personeel',b.commercial)+row('Aflossing en leenrente',b.financing)+row('Termijnen',b.instalments)+(b.proceeds?row('Uit depot bij overstap',b.proceeds):'')+row('Verwachte eindkas',b.closing,true)+quiet(w.finance30From>w.year?'Voor dit lopende seizoen blijven de oude tarieven gelden. Vanaf volgend seizoen veranderen de vaste inkomsten en de kosten voor publieksdiensten en grote thuiswedstrijden.':'De exploitatie omvat de competitie, selectie, stadioncapaciteit, jeugd en scouting. '+(modWorldFinance.settlement(w,t).services30?'In dit bedrag zit '+amount15(modWorldFinance.settlement(w,t).services30)+' voor administratie, media en supporters. ':'')+'De organisatie van thuiswedstrijden betaal je per duel. Bij grote opkomsten stijgen de kosten per bezoeker.')+quiet('De eindstand telt mee zodra die vaststaat. Nieuwe premies, licenties en divisiewissels kunnen de eindkas nog veranderen.')+downloadBtn)+modUiAccounts.debtCard10(w,t);
+ row('Clubkas nu',t.cash,true)+row('Vaste inkomsten te ontvangen',b.income-(b.fixed11||0),true)+row('Eindstand',b.merit)+row('Spelerslonen nog te betalen',-b.remaining11,true)+row('Bondslicentie',-b.licence)+row('Exploitatie',-b.operations,true)+row('Onderhoud',-b.maintenance,true)+row('Roodstandsrente',-b.interest)+row('Restant sponsoring min personeel',b.commercial)+row('Aflossing en leenrente',b.financing)+row('Termijnen',b.instalments)+(b.proceeds?row('Uit depot bij overstap',b.proceeds):'')+row('Verwachte eindkas',b.closing,true)+quiet(w.finance30From>w.year?'Voor dit lopende seizoen blijven de oude tarieven gelden. Vanaf volgend seizoen veranderen de vaste inkomsten en de kosten voor publieksdiensten en grote thuiswedstrijden.':'In de exploitatie zit '+cash(modWorldFinance.settlement(w,t).medical35)+' voor medische begeleiding en '+cash(modWorldFinance.settlement(w,t).school29)+' voor de jeugdopleiding. Ook competitie, selectie, stadioncapaciteit en scouting tellen mee. '+(modWorldFinance.settlement(w,t).services30?'In dit bedrag zit '+amount15(modWorldFinance.settlement(w,t).services30)+' voor administratie, media en supporters. ':'')+'De organisatie van thuiswedstrijden betaal je per duel. Bij grote opkomsten stijgen de kosten per bezoeker.')+quiet('De eindstand telt mee zodra die vaststaat. Nieuwe premies, licenties en divisiewissels kunnen de eindkas nog veranderen.')+downloadBtn)+modUiAccounts.debtCard10(w,t);
  return panel('Boekhouding · S'+w.year,stats15(['Beginkas',amount15(t.opening??t.cash)],['Mutatie',amount15(t.cash-(t.opening??t.cash))])+empty15(movements(current),'Nog geen kasbewegingen.')+row('Clubkas nu',t.cash,true)+downloadBtn);
 }
 function transfer15(){
@@ -4606,6 +4606,15 @@ async function careerAction(action,confirmed21=false,button=null){
    await saveWorld(w);
   }
   d.close();render();return true;
+ }
+ if(k==='support35'||k==='choose35'){
+  const team=tab==='Eigendom'?w.teams[w.owner21?.active]:!w.unemployed20&&me();
+  if(w.custom||!team||!['academy','medical'].includes(v)||team.absent9?.includes(v))return true;
+  if(k==='support35')modal(modUiGround.label35(v),modUiGround.supportSheet(w,team,v));
+  else if(modWorldFacilities.setSupport(w,team,v,Number(id))){
+   d.close();await saveWorld(w);render();toast(modUiGround.label35(v)+' aangepast');
+  }
+  return true;
  }
  if(k==='buildquote'){
   const p=buildingProposal(w,me(),v);if(!p||p.reason)return true;

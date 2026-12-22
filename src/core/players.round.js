@@ -106,7 +106,8 @@ function assess12(p,exertion,shock,r,training=false){
  // Continuous, right-tailed healing time. Large traumas, occasionally
  // even in a fresh player, can carry through the off-season.
  const recovery=-Math.log1p(-r());
- const days=Math.max(1,Math.ceil((1+3.3*recovery**2.25)*trauma*(prep?.healing??1)));
+ const healing=impact?prep?.impactHealing??prep?.healing:prep?.healing;
+ const days=Math.max(1,Math.ceil((1+3.3*recovery**2.25)*trauma*(healing??1)));
  const severity=days>=12?3:days>=4?2:1;
  const kind=recurrence?prep.kind:
   impact?(severity===1?'Kneuzing':severity===2?'Verstuikte enkel':days>80?'Kniebandletsel':'Enkelbandletsel'):

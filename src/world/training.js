@@ -12,7 +12,13 @@ const health21=(()=>{
  const trait=(p,key)=>(modCoreRandom.hash(p.id+'/'+key)%1000)/1000;
  const round=x=>Math.round(x*100)/100;
  const facility=(t,key)=>t?.absent9?.includes(key)||!t?.facilities?0:1+(t.facilities[key]||0);
- const careOf=t=>facility(t,'medical')/10;
+ const centre=t=>facility(t,'medical')/10;
+ // Ordinary fatigue depends on the facilities. Clinical care also depends
+ // on staffing. Contact trauma is less responsive than muscle overload.
+ function careOf(t,mode=modWorldFacilities.support(t,'medical')){
+  const base=centre(t);
+  return !base?0:mode<0?base*.7:mode>0?base+.14+.08*base:base;
+ }
  // Legacy saves may only record a clearance date. The elapsed period
  // since the last recorded event remains stable across daily updates.
  const duration=(a,p)=>a?.[4]||Math.max(0,(p.injuredUntil||0)-(a?.[1]||0));
@@ -67,15 +73,20 @@ const health21=(()=>{
   const age=Math.max(0,(p.age??24)-27);
   const natural=.85+.3*trait(p,'hersteltempo');
   const history=1+.016*Math.sqrt(p.life20?.inj||0)+age*.015;
-  return (2.12+.043*p.stamina+.055*facility(t,'training')+.76*careOf(t))*natural/history;
+  return (2.12+.043*p.stamina+.055*facility(t,'training')+.76*centre(t))*natural/history;
  }
  // Integrate the fatigue-specific exponential recovery over the elapsed
  // interval. Splitting an interval into individual days gives the same
  // result. While injured, rest rebuilds only a little capacity. The
  // rehabilitation phase continues beyond medical clearance.
- function recovery(t,p,from,to,w){
+ function recovery(t,p,from,to,w,mode){
+  // Sparse academy sessions can straddle the day the department changed.
+  const s=t?.support35?.medical;
+  if(mode==null&&s&&s.year===w?.year&&from<s.day){
+   return recovery(t,p,from,Math.min(to,s.day),w,s.previous)+recovery(t,p,s.day,to,w,s.mode);
+  }
   if(!(to>from))return 0;
-  const a=p.health21,care=careOf(t),pace=rate(t,p);
+  const a=p.health21,care=careOf(t,mode),pace=rate(t,p);
   const current=a&&(!w||a[0]===w.year),length=duration(current?a:null,p);
   const load=current&&a[5]||0,last=current&&a[1]||0;
   const injured=Math.max(0,Math.min(p.injuredUntil||0,to)-from);
@@ -107,7 +118,8 @@ const health21=(()=>{
   const predisposition=.69+.68*trait(p,'kwetsbaarheid');
   const strain=1+h.acute/75+.11*history+h.rebound*(.8-.35*care);
   const healing=(1.19-.38*trait(p,'hersteltempo'))*(1+Math.max(0,(p.age??24)-28)*.013+history*.036);
-  return {risk:predisposition*strain/(1+.38*care),care,healing:healing/(1+.28*care),
+  const impactCare=centre(t)+.35*(care-centre(t));
+  return {impactHealing:healing/(1+.28*impactCare),risk:predisposition*strain/(1+.38*care),care,healing:healing/(1+.28*care),
    rehab:h.rebound,kind:h.rehab?p.med12?.injuries?.[0]?.kind||'':''};
  }
  const risk=(w,t,p)=>ready(w,t,p).risk;
@@ -187,7 +199,7 @@ const health21=(()=>{
    const effort=(forms.reduce((s,x)=>s+(x.effort||0),0)+prior)/(1+sample/90);
    // Estimate recovery using observable condition, staff and previous work.
    // The engine's hidden vulnerability and exact recovery genes are not read.
-   const pace=(2.12+.043*p.stamina+.055*facility(t,'training')+.76*careOf(t))/
+   const pace=(2.12+.043*p.stamina+.055*facility(t,'training')+.76*centre(t))/
      (1+Math.max(0,p.age-27)*.015+Math.sqrt(p.life20?.inj||0)*.016);
    let risk=0;
    const look=(g,chance)=>{
@@ -301,7 +313,7 @@ const health21=(()=>{
   const text='Verwachte terugkeer over '+low+'–'+high+' '+(unit===30?'maanden':unit===7?'weken':'dagen');
   return {low:low*unit,high:high*unit,estimate:Math.round(unit*(low+high)*.5),text};
  }
- return {interval14,read,used,injury,summer,recovery,risk,ready,session12,prepare,prepareBlock12,arrange,plan14,advice};
+ return {careOf,interval14,read,used,injury,summer,recovery,risk,ready,session12,prepare,prepareBlock12,arrange,plan14,advice};
 })();
 const trainingFee=p=>Math.max(8,Math.round(wage(p)*2));
 function scheduleTraining(w,id,attr){

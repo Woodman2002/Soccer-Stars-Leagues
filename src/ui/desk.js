@@ -143,6 +143,9 @@ function forecastRows(w,t){
  if(!b||t.ledger?.year===w.year)return [];
  return [['Vaste inkomsten te ontvangen',b.income-(b.fixed11||0)],...(b.licence?[['Bondslicentie',-b.licence]]:[]),['Premie eindstand',b.merit],['Spelersloon nog te betalen',-b.remaining11],['Exploitatie',-b.operations],['Onderhoud',-b.maintenance],['Roodstandsrente',-b.interest],['Restant sponsoring min personeel',b.commercial],['Aflossing en leenrente',b.financing],['Termijnen dit jaar',b.instalments],...(b.proceeds?[['Uit depot bij overstap',b.proceeds]]:[])];
 }
+function departmentNote35(b){
+ return b.medical35==null?'':'<p>In de exploitatie zit '+cash(b.medical35)+' voor de medische staf en '+cash(b.school29)+' voor de jeugdopleiding inclusief begeleiding.</p>';
+}
 function moneyDesk(w,t){
  const b=budgetForecast(w,t);
  if(!b)return '';
@@ -151,7 +154,7 @@ function moneyDesk(w,t){
  const change=b.closing-t.cash;
  const sum=rows.reduce((s,[,n])=>s+Math.abs(n),0)||1;
  return '<section class="wallet14"><small>Clubkas op '+dateLabel(w)+'</small><h2>'+cash(t.cash)+'</h2><div><span>Verwachte eindkas<b>'+cash(b.closing)+'</b></span><span>Weekloon<b>'+cash(b.weekly)+'</b></span></div></section>'+
- '<div class="plan14"><small>Resterende begroting</small><h3>'+(change>0?'+':'')+cash(change)+'</h3>'+rows.map(([label,n])=>'<div class="line14 '+(n<0?'minus':'')+'"><span>'+label+'</span><b>'+cash(n)+'</b><i style="width:'+100*Math.abs(n)/sum+'%"></i></div>').join('')+'</div>'+
+ '<div class="plan14"><small>Resterende begroting</small><h3>'+(change>0?'+':'')+cash(change)+'</h3>'+rows.map(([label,n])=>'<div class="line14 '+(n<0?'minus':'')+'"><span>'+label+'</span><b>'+cash(n)+'</b><i style="width:'+100*Math.abs(n)/sum+'%"></i></div>').join('')+departmentNote35(modWorldFinance.settlement(w,t))+'</div>'+
  '<div class="actions">'+btn('financial14','Financieel verslag ›')+btn('boardroom','Contracten en loonlasten')+'</div>';
 }
 function reportHTML(w,t){
@@ -172,7 +175,7 @@ function reportHTML(w,t){
   ['Sponsoring en personeel',(ledger.sponsor20||0)+(ledger.staff20||0)],['Hoofdtrainer en afkoopsommen',ledger.coach21||0],['Contractbonussen en termijnen',(ledger.bonus||0)+(ledger.term20||0)],
   ['Financiering en overname',(ledger.principal20||0)+(ledger.finance20||0)+(ledger.takeover20||0)],
   ['Eigen vermogen en dividend',(ledger.ownerCapital21||0)+(ledger.dividend21||0)],['Overig',ledger.other||0],['Eindkas',ledger.closing]
- ].filter(([label,n])=>Number.isFinite(n)))+'</section>';
+ ].filter(([label,n])=>Number.isFinite(n)))+departmentNote35(ledger)+'</section>';
  const wages=t.roster.map(p=>[p.name,wage(p)*(p.loan?.share??1)]);
  for(const other of Object.values(w.teams))for(const p of other.roster){
   if(p.loan?.owner===t.id)wages.push([p.name+' · uitgeleend',wage(p)*(1-(p.loan.share??1))]);
@@ -181,7 +184,7 @@ function reportHTML(w,t){
  const credit=d.principal||d.overdraft||d.service||d.overdraftInterest?'<section><h2>Clubkrediet</h2>'+table([['Lening nu',d.principal],['Roodstand nu',d.overdraft],['Roodstandsrente dit jaar',d.overdraftInterest],...d.schedule.map(x=>['S'+x.year+' · '+cash(x.due)+' aflossing + '+cash(x.interest)+' rente',x.due+x.interest]),['Totale leenrente bij dit schema',d.schedule.reduce((s,x)=>s+x.interest,0)]])+'<p>Raming zonder extra aflossingen. De kasprognose bevat al de rente en aflossing van dit seizoen.</p></section>':'';
  const r=w.custom?null:modWorldLicence.report11(w,t),book=ledger?.year===w.year?ledger:t.flows;
  const licence=r?'<section><h2>Financieel toezicht · '+esc(r.title)+'</h2><p>'+esc(r.reason)+'</p>'+table([['Vaste inkomsten al ontvangen',book?.fixed11||0],['Sponsorgeld ontvangen',book?.sponsor20||0],['Betaald trainersloon',book?.coachPaid11||0],['Achterstallig trainersloon',r.coachDue],['Betaald spelersloon',book?.playerPaid11||0],['Achterstallig spelersloon',r.playerDue],['Opeisbaar tekort',r.shortfall],['Ongedekt na vorderingen en kredietruimte',r.uncovered],['Vrije kas na lonen',r.available]])+'</section>':'';
- const html='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Financieel verslag</title><style>body{margin:5% auto;padding:16px;max-width:740px;font:16px system-ui;color:#162338}header{background:#122938;color:#f5fff9;padding:20px;border-bottom:5px solid #21b993}h1{font-size:23px}h2{font-size:17px;margin-top:30px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td{padding:9px 3px;border-bottom:1px solid #d5e0e6}td+td{text-align:right;font-weight:650}tr:last-child{background:#dcfaf1}section{break-inside:avoid}</style><header>Seizoen '+w.year+' · '+dateLabel(w)+'<h1>'+esc(t.name)+'</h1>Huidige kas · '+cash(t.cash)+'</header>'+(rows.length?'<section><h2>Prognose tot de seizoensafsluiting</h2>'+table([['Kas nu',t.cash],...rows,['Verwachte eindkas',budgetForecast(w,t).closing]])+'</section>':'')+licence+credit+prior+'<h2>Transfers dit seizoen</h2>'+
+ const html='<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Financieel verslag</title><style>body{margin:5% auto;padding:16px;max-width:740px;font:16px system-ui;color:#162338}header{background:#122938;color:#f5fff9;padding:20px;border-bottom:5px solid #21b993}h1{font-size:23px}h2{font-size:17px;margin-top:30px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td{padding:9px 3px;border-bottom:1px solid #d5e0e6}td+td{text-align:right;font-weight:650}tr:last-child{background:#dcfaf1}section{break-inside:avoid}</style><header>Seizoen '+w.year+' · '+dateLabel(w)+'<h1>'+esc(t.name)+'</h1>Huidige kas · '+cash(t.cash)+'</header>'+(rows.length?'<section><h2>Prognose tot de seizoensafsluiting</h2>'+table([['Kas nu',t.cash],...rows,['Verwachte eindkas',budgetForecast(w,t).closing]])+departmentNote35(modWorldFinance.settlement(w,t))+'</section>':'')+licence+credit+prior+'<h2>Transfers dit seizoen</h2>'+
  table([...w.deals||[]].filter(d=>d.year===w.year&&[d.from,d.to,d.beneficiary].includes(t.id)).map(d=>[d.name+' · '+d.type,(d.from===t.id?d.fee-(d.share||0):d.to===t.id?-d.fee:0)+(d.beneficiary===t.id?d.share:0)]).concat([['Kas nu, inclusief transacties',t.cash]]))+
  '<h2>Weekloon van de selectie</h2>'+table([...wages,['Totaal inclusief uitgeleende spelers',budgetForecast(w,t).weekly]])+'</html>';
  return html;
