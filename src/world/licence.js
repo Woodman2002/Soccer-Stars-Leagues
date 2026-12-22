@@ -144,7 +144,7 @@ function agree11(w,t,confirm=false){
  return offer;
 }
 function capacity11(w,t,a,annual){
- const property=Object.keys(modWorldFacilities.buildings).reduce((s,k)=>s+(t.construction?.kind===k?0:modWorldFacilities.buildingProposal(w,t,k).sale),0);
+ const property=Object.keys(modWorldFacilities.buildings).reduce((s,k)=>s+modWorldFacilities.saleValue(w,t,k),0);
  const players=t.roster.concat(modWorldLoans.onLoan22(w,t)).reduce((s,p)=>s+(p.loan&&p.loan.owner!==t.id||p.contract<=(annual?1:0)?0:modCorePlayers.value(p)),0);
  const receipts=annual?Math.max(0,a.recurring):Math.max(0,a.income-modWorldFinance.paidIncome11(w,t)-modWorldFinance.paidSponsor11(w,t));
  return {property,players,receipts,total:r11(property+players+receipts+a.near+a.credit)};
@@ -163,6 +163,7 @@ function review22(w,t){
    a.shortfall>=(old?.shortfall??Infinity)&&old?.action==='drop';
   if(failed){
    const liquidating={...w,finished:false};
+   modWorldFacilities.closeProjects(liquidating,t);
    for(const k of Object.keys(modWorldFacilities.buildings))modWorldFacilities.emergencySale(liquidating,t,k);
    modWorldFinance.settlePlayers11(w,t);modWorldDeals.settleSalary22(w,t);
    t.ledger.payroll=t.flows?.playerPaid11||0;
@@ -296,7 +297,7 @@ function resetClub(w,t){
   }
   for(const p of a.promises)if(p.club===t.id&&!p.result)p.result='Vervallen bij faillissement';
  }
- for(const key of ['lineups','formation','custom','buildYear','boardInvestment','construction','lastSale','assignment','review','lastFormationReview','coachAppointment','hire21','commerce9','academyCover','arrangement11','deadline22','pricing9','absent9','staff9','sponsor9'])delete t[key];
+ for(const key of ['lineups','formation','custom','buildYear','boardInvestment','parallel37','construction','lastSale','assignment','review','lastFormationReview','coachAppointment','hire21','commerce9','academyCover','arrangement11','deadline22','pricing9','absent9','staff9','sponsor9'])delete t[key];
  t.boss20={id:'R'+w.year+t.id,...modWorldCoachRecord.person(w,t,'R'+w.year+t.id),caretaker21:true,age:45,year:w.year+1,jobs:[]};
  t.formSeed=hash(w.seed+'/'+t.id+'/basis/'+w.year);
  t.debt20=0;t.bank10={year:w.year,closed:true};delete t.unpaid22;delete t.salaryDue22;delete t.playerDue11;
@@ -311,6 +312,8 @@ function resetClub(w,t){
   t.prestige=Math.min(t.prestige,w.strength[t.country][4]);t.manager=modWorldCoachMarket.entrant25(w,t.boss20.id);
   t.facilities={maintenance:0,stand:0,training:0,medical:0,scouting:0,commerce:0};t.academy=0;
   t.absent9=['academy','scouting','commerce'];
+  const past=t.site37;delete t.site37;modWorldFacilities.openSite(t);
+  Object.assign(t.site37,{moved:true,history:past?.history,record:past?.record});
   // Secured on part of the future waiting-division distributions, subject
   // to actual re-registration. This is principal, not income.
   const loan=Math.floor(modWorldFinance.operatingIncome(w.strength[t.country][4],t.prestige)*.15);
@@ -339,11 +342,11 @@ function withdraw22(w,t){
  const budget=modWorldFinance.settlement(w,t,null,part);
  const staff=modWorldFinance.operatingIncome(w.strength[t.country][t.division],t.prestige)*(.008+t.manager*.000067);
  modWorldFinance.endSales9(w,t);
- delete t.construction;
+ modWorldFacilities.closeProjects(w,t);
  for(const k of Object.keys(modWorldFacilities.buildings))modWorldFacilities.emergencySale(w,t,k);
  modWorldFinance.accruePlayers11(w,t,part);delete t.payAdjustment;
  const proRate=v=>modWorldFinance.round9(v*part);
- const income=proRate(budget.income),operating=budget.operating,maintenance=proRate(budget.maintenance),interest=modWorldFinance.charges10(w,t).overdraftAccrued;
+ const income=proRate(budget.income),operating=budget.operating,maintenance=budget.maintenance,interest=modWorldFinance.charges10(w,t).overdraftAccrued;
  t.ledger={income,operating,maintenance,interest,merit:0,transition:0,gate:t.gateIncome||0,payroll:0,prizes:Math.round(t.prize||0)};
  t.cash+=income-modWorldFinance.paidIncome11(w,t)-operating-maintenance-interest;t.gateIncome=0;t.prize=0;
  modWorldDeals.post20(t,'finance20',-modWorldFinance.charges10(w,t).accrued);
@@ -448,7 +451,7 @@ function finishClosures22(w){
   if(!t.founded21||t.licence?.action!=='bankrupt')continue;
   const id=t.id;
   const archive={id,name:t.name,country:t.country,founded21:t.founded21,year:w.year,ledger:t.ledger};
-  for(const k of ['logo','abbr','short','colour','trim','crowds9','coachingHistory','projects9','rep20','fans9','licence','division'])if(t[k]!=null)archive[k]=t[k];
+  for(const k of ['logo','abbr','short','colour','trim','crowds9','coachingHistory','site37','projects9','rep20','fans9','licence','division'])if(t[k]!=null)archive[k]=t[k];
   (w.defunct22??={})[id]=archive;
   if(id===w.club){
    const fallback=Object.values(w.teams).find(x=>x!==t&&!x.founded21&&!x.pending22&&x.country===t.country&&x.division===4)

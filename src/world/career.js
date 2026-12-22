@@ -561,7 +561,10 @@ function* calendarSteps(w,options,parallel){
     if(item?.loan27){note(w,item.msg);w.news[0].loan27=item.loan27}
     else note(w,item);
    }
-   if(!w.custom){settleOffers(w);modWorldDeals.ownerDay22(w);modWorldMarket.resolve28(w);completeTraining(w);reviewInterest(w);if(w.prepared!==w.day){trainingDay(w);if(w.day===20)for(const club of Object.values(w.teams))considerBuilding(w,club)}}
+   if(!w.custom){settleOffers(w);modWorldDeals.ownerDay22(w);modWorldMarket.resolve28(w);completeTraining(w);reviewInterest(w);if(w.prepared!==w.day){trainingDay(w);if(w.day===20||w.day===91){
+     const tables=new Map();
+     for(const club of Object.values(w.teams))considerBuilding(w,club,tables);
+    }}}
    // Include contracts settled on the deadline itself.
    if(!w.custom&&w.prepared!==w.day&&w.day===17)for(const msg of modWorldCompetitions.registration22(w)){dutyNews.push(msg);note(w,msg)}
    if(!w.custom&&w.prepared!==w.day&&w.nationalCamp)for(const msg of prepareDuty(w)){dutyNews.push(msg);note(w,msg)}
@@ -727,7 +730,7 @@ function newSeason(w,destination=null){
  if(w.aug16)w.lastAug16=w.year;w.calendar16=true;w.aug16=w.long16=false;w.year++;w.freeDay12=0;w.prepared=-1;w.offers=[];w.saleListings={};w.incoming=null;delete w.inbox28;delete w.follow28;delete w.pitches28;w.scout=null;for(const t of Object.values(w.teams)){t.lastDay=0;delete t.offers22}
  const summer=w.teams[w.club].roster.filter(p=>p.birth).map(p=>[p,p.age]);
  delete w.nationalCamp;
- setupSeason(w);modWorldDeals.init17(w);modWorldDeals.init20(w);birthdays(w,true);
+ setupSeason(w);for(const msg of completeBuildings(w))note(w,msg);modWorldDeals.init17(w);modWorldDeals.init20(w);birthdays(w,true);
  for(const [p,a] of summer)if(!w.unemployed20&&p.age>a)note(w,p.name+' werd '+p.age+' in de seizoenspauze.');setupInternational(w);setObjective(w);hall32.sync(w);modWorldDeals.startCareer21(w);inviteFriendly(w);if(destination)note(w,'Aangesteld als trainer van '+w.teams[destination].name);note(w,w.unemployed20?'Nieuw seizoen · je bent beschikbaar voor een nieuwe club.':'Nieuw seizoen · '+clubObjective(w).goals[0].label);return true;
 }
 function dateLabel(w,day=w.day){
@@ -760,11 +763,11 @@ const talent29=(()=>{
   return {teaching,medical,network,total:round(teaching+network+medical)}
  }
  function staff(t,season=null){
-  const sc=level(t,'scouting'),a=level(t,'academy'),coach=club.staff20(t);
+  const sc=modWorldFacilities.effective(t,'scouting'),a=modWorldFacilities.effective(t,'academy'),coach=club.staff20(t);
   const reach=clamp(.05+.055*sc+.0036*coach.market,0,1);
   // Replace part of the academy contribution, keeping coach and field intact.
   const guidance=modWorldFacilities.weighted(season,t,'academy',m=>m<0?-.014*a:m>0?.05+.006*a:0);
-  const education=a?clamp(.039*a+guidance+.022*level(t,'training')+.0027*coach.youth+.0012*coach.social,0,1):0;
+  const education=a?clamp(.039*a+guidance+.022*modWorldFacilities.effective(t,'training')+.0027*coach.youth+.0012*coach.social,0,1):0;
   const recent=t.alumni29;
   const path=recent?(recent.played+.5)/(recent.promoted+1):.5;
   return {reach,education,path,sc,a,coach}
@@ -1147,7 +1150,7 @@ const talent29=(()=>{
   return {first,days,minutes,gain:Math.round(11*(1-Math.exp(-days/49))+13*(1-Math.exp(-minutes/366)))}
  }
  function grades(w,t,p){
-  const n=human(w,t)?market.scouting20(w,p):Math.min(97,(level(t,'scouting')?33:18)+Math.max(0,level(t,'scouting')-1)*5+Math.round(club.staff20(t).market*.12)+prior(w,t,p));
+  const n=human(w,t)?market.scouting20(w,p):Math.min(97,(level(t,'scouting')?33:18)+modWorldFacilities.edge(t,'scouting')*5+Math.round(club.staff20(t).market*.12)+prior(w,t,p));
   const observer=human(w,t)?w:{seed:w.seed,club:t.id,observer14:t.boss20?.id};
   const g=Object.fromEntries([...attr,'rating'].map(k=>[k,market.guess20(observer,p,k,n)[2]]));
   g.potential=club.potential12(w,t,p).estimate;g.age=p.age;

@@ -57,7 +57,7 @@ function clubObjective(w){
  if(key&&t.cash>valueFrom(q)*.35)pool.push({...goal('retain','Verleng met '+key.name+' en behoud hem'),id:key.id});
  if(b.closing>t.cash&&t.cash>=0)pool.push(goal('gain','Vergroot de kas volgens de jaarprognose',Math.max(1,Math.round((b.closing-t.cash)*.35))));
  if(b.closing<0&&t.roster.length>=9)pool.push(goal('sales','Genereer transferinkomsten',Math.round(valueFrom(q)*.25)));
- if(b.closing>0&&['academy','scouting','commerce','medical','stand','training'].some(k=>{const p=buildingProposal(w,t,k);return !p.reason&&b.closing>p.cost*2}))pool.push(goal('build','Voltooi een bouwproject'));
+ if(t.policy21&&b.closing>0&&['academy','scouting','commerce','medical','stand','training'].some(k=>{const p=buildingProposal(w,t,k);return !p.reason&&w.day+p.days<=end16(w)&&b.closing>p.cost*2}))pool.push(goal('build','Voltooi een bouwproject'));
  const goals=[{...primary,weight:3}],last=old?.goals?.map(g=>g.type)||[];
  const amount=1+Math.floor(r()*3);
  while(pool.length&&goals.length<=amount){
@@ -88,7 +88,7 @@ function boardReport(w){
  const values={rank:played?rank:0,up:+move.up,stay:+(w.day>=161&&!move.down&&!!w.pyramid[t.country]&&(rank!==7||games.some(f=>f.type==='playoff')||t.division===3&&w.pyramid[t.country][4].length<2)),europe:+move.europe,
  points:rows[rank-1]?.pts||0,wins:league.filter(f=>pts(f)===3).length,home:league.filter(f=>f.h===t.id).reduce((s,f)=>s+pts(f),0),
  clean:league.filter(f=>!f.sc[Number(f.h===t.id)]).length,cup:games.filter(f=>f.type==='cup'&&f.winner===t.id).length,
- continental:games.filter(f=>f.type==='euro'&&f.stage<3).reduce((s,f)=>s+pts(f),0),build:+(t.buildYear===w.year&&!t.construction),youth:plan.count,
+ continental:games.filter(f=>f.type==='euro'&&f.stage<3).reduce((s,f)=>s+pts(f),0),build:+(t.buildYear===w.year),youth:plan.count,
  gain:Math.round(forecast.closing-plan.opening),sales:t.flows?.sales||0};
  const goals=plan.goals.map(g=>{
   const value=g.type==='paycut'?Math.floor(100*(1-forecast.weekly/g.initial)+1e-6):g.type==='role'?+t.roster.some(p=>!g.start.includes(p.id)&&p.profile===g.profile&&overall(p)>=g.level):g.type==='reserve'?Math.round(t.cash):g.type==='retain'?+t.roster.some(p=>p.id===g.id&&p.contract>1&&!p.loan):values[g.type];
@@ -111,7 +111,7 @@ function objectiveProgress(w){return boardReport(w).goals[0]}
 function investAcademy(w){
  if(w.custom||w.finished)return false;
  const t=w.teams[w.club],b=boardReport(w);if(b.reason)return false;
- if(!buildFacility(w,t,'academy'))return false;
+ if(!modWorldFinance.human9(w,t)||!buildFacility(w,t,'academy'))return false;
  note(w,'Uitbouw jeugdopleiding gestart');return true;
 }
 function boardMeeting(w){

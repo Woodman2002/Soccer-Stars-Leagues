@@ -384,7 +384,7 @@ function survey21(w,p){
  return {latest,gain:Math.max(gain,talent29.prior(w,w.teams[w.club],p))+extra,full}
 }
 function scouting20(w,p){
- const own=w.teams[w.club],level=modWorldFacilities.upgrades(own,'scouting')||0;
+ const own=w.teams[w.club],level=modWorldFacilities.edge(own,'scouting')||0;
  if(own.roster.includes(p))return 100;
  return Math.min(97,(own.absent9?.includes('scouting')?18:33)+level*5+Math.round(modWorldDeals.staff20(own).market*.12)+survey21(w,p).gain)
 }
@@ -684,7 +684,7 @@ function annual(w,positions={},humanId=w.unemployed20?null:w.club,coachClaims34)
   const rep=t.rep20;
   t.prestige=rep?clamp(.36*rep.history+.41*rep.sport+.12*rep.world+.11*rep.finance,28,98):old;
   modWorldFinance.accruePlayers11(w,t,1);delete t.payAdjustment;
-  t.ledger={...budget,gate:t.gateIncome||0,payroll:t.flows?.playerPaid11||0,prizes:Math.round(t.prize||0)};
+  t.ledger={...budget,division:positions[t.id]?.division??t.division,gate:t.gateIncome||0,payroll:t.flows?.playerPaid11||0,prizes:Math.round(t.prize||0)};
   t.cash+=budget.income-modWorldFinance.paidIncome11(w,t)+budget.merit+budget.transition-budget.operating-budget.maintenance-budget.interest;
   t.prize=0;t.gateIncome=0;modWorldDeals.financial20(w,t,positions[t.id]);modWorldFinance.settlePlayers11(w,t);t.ledger.payroll=t.flows?.playerPaid11||0;modWorldDeals.settleSalary22(w,t);modWorldDeals.boardCheck20(w,t);
  }
@@ -779,6 +779,7 @@ function annual(w,positions={},humanId=w.unemployed20?null:w.club,coachClaims34)
    if(t.id===w.club||w.owner21?.portfolio?.[t.id])note(w,text);
   }
   if(t.ledger)t.ledger.payroll=t.flows?.playerPaid11||0;
+  modWorldFacilities.ageSites(w,t);
   closeBooks(t,w.year,w);
   if(w.globe20&&t.ledger.other)w.globe20.activity.audit=(w.globe20.activity.audit||0)+Math.abs(t.ledger.other)
  }

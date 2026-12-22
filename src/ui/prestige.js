@@ -143,10 +143,16 @@ const modUiPrestige=(()=>{
  }
  function identity(w,t){
   const info=modDataIdentity.clubs[t.id],goals=t.assignment?.goals||[];
-  const stadium=t.founded21?.stadium||info?.[3];
-  const n=modWorldFacilities.capacity[modWorldFacilities.upgrades(t,'stand')];
+  const stadium=modWorldInvestment.name(t);
+  const F=modWorldFacilities,n=F.seats(t);
+  const sites=t.site37?'<details><summary>Voorzieningen</summary>'+
+   Object.entries(F.buildings).map(([k,label])=>{
+    const level=F.level(t,k),b=F.job(t,k);
+    return line(label,(level?level+'/10 · staat '+Math.round(F.state(t,k))+'%':'Afwezig')+
+     (b?' · '+F.works[b.type]+' '+Math.floor(F.progress(w,b).pct*100)+'%':''));
+   }).join('')+'</details>':'';
   return '<div class="prBody">'+line('Stadion in het spel',n.toLocaleString('nl-NL')+' plaatsen')+
-   (stadium?line(t.founded21?'Thuisbasis':'Stadion in clubhistorie',stadium):'')+
+   (stadium?line(t.founded21||t.site37?.moved?'Thuisbasis':'Stadion in clubhistorie',stadium):'')+sites+
    (t.founded21?line('Opgericht','Seizoen '+t.founded21.year):info?.[4]||info?.[5]?'<h3>Vóór deze carrière</h3>'+(info[4]?'<p>'+esc(info[4])+'</p>':'')+
     (info[5]?(info[4]?'<details><summary>Sportieve achtergrond</summary><p>'+esc(info[5])+'</p></details>':'<p>'+esc(info[5])+'</p>'):''):'')+
    modUiRivalry.links(w,t)+

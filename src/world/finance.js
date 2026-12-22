@@ -9,7 +9,7 @@ const paidIncome11=(w,t)=>t.flows?.fixed11||0;
 const paidSponsor11=(w,t)=>t.flows?.sponsor20||0;
 const unpaid11=t=>round9((t.salaryDue22||0)+(t.playerDue11||0));
 const contract11=(w,t)=>t.id===w.club&&!w.unemployed20&&w.private21?.contract?.club===t.id?w.private21.contract:t.boss20?.deal21;
-const cap9=t=>modWorldFacilities.capacity[modWorldFacilities.upgrades(t,'stand')];
+const cap9=t=>modWorldFacilities.available(t);
 const human9=(w,t)=>!w.finished&&w.owner21?.active===t.id&&w.owner21.portfolio?.[t.id]?.pct>50;
 const cover9=f=>f.type==='league'||f.type==='wait';
 const ref9=(t)=>Math.max(3,Math.round((4+Math.max(0,t.prestige-40)*.145)*(1.12-.065*t.division)));
@@ -22,15 +22,16 @@ function demand9(t){
  const seed=modCoreRandom.hash(t.country+'/'+(t.founded21?.place||t.id)),local=.85+(seed%301)/1000;
  const form=1+((t.support20??50)-50)*.005;
  const reach=2200*1.063**(t.prestige-42);
- return local*form*(.69*fans9(t)+.31*reach)*(1.10-.055*t.division)*(1+.018*modWorldFacilities.upgrades(t,'stand'));
+ return local*form*(.69*fans9(t)+.31*reach)*(1.10-.055*t.division)*(1+.018*modWorldFacilities.edge(t,'stand'));
 }
 function offer9(w,t,n){
  const ref=ref9(t),seats=cap9(t),likely=demand9(t),b=t.board20||{};
- const demand=likely/seats,skill=b.business??.5;
+ const recent=modWorldFacilities.attendance(t);
+ const demand=likely/seats*(recent.matches?.78+.31*recent.fill:1),skill=b.business??.5;
  const ticket=Math.max(1,Math.round(ref*(.92+Math.min(.6,demand*.19)*skill)));
  const shirt=Math.round(38+skill*9+t.prestige*.08),scarf=Math.round(11+skill*5);
  const pass=Math.max(1,Math.round(ticket*n*(.75+.12*skill)));
- const defaults={ticket,pass,shirt,scarf,partner:demand<.8?'vast':'publiek',ask:0};
+ const defaults={ticket,pass,shirt,scarf,premium:demand>1&&skill>.52?15:0,partner:demand<.8?'vast':'publiek',ask:0};
  return human9(w,t)?{...defaults,...t.pricing9}:defaults;
 }
 function quote9(w,t,n,policy){
@@ -39,7 +40,7 @@ function quote9(w,t,n,policy){
  const rep=t.rep20||{},market=operatingIncome(w.strength[t.country][t.division],t.prestige);
  const staff=t.board20||{},appeal=.09+.05*(staff.business??.5)+((rep.world??t.prestige)-t.prestige)*.002+((t.support20??50)-50)*.0011;
  const local=Math.min(1,fans9(t)/Math.max(1,1500*1.05**(t.prestige-42)));
- const offer=t.pending22?0:Math.round(market*Math.max(0,appeal)*local);
+ const offer=t.pending22?0:Math.round(market*Math.max(0,appeal)*local*(1+.021*modWorldFacilities.edge(t,'commerce')));
  const ceiling=Math.floor(100*(.04+(staff.negotiation??.5)*.11+((t.support20??50)-50)*.002));
  const deal=p.ask<=ceiling?Math.round(offer*(1+p.ask/100)):0;
  return {...p,n,capacity,members,money:round9(members*p.pass/1000),offer,deal,ceiling};
@@ -51,12 +52,12 @@ function preview9(w,t){
 function prices9(w,t,p){
  if(!t||!human9(w,t))return 'Alleen de eigenaar kan de prijzen aanpassen.';
  const active=t.commerce9?.year===w.year;
- if(!p||!['vast','publiek','geen'].includes(p.partner)||!Number.isInteger(p.ask)||p.ask<0||p.ask>100||
+ if(!p||![0,15,30].includes(p.premium??0)||!['vast','publiek','geen'].includes(p.partner)||!Number.isInteger(p.ask)||p.ask<0||p.ask>100||
    ['ticket','pass','shirt','scarf'].some(k=>!Number.isSafeInteger(p[k])||p[k]<(k==='shirt'?23:k==='scarf'?6:0)||p[k]>100000))
   return 'Vul hele euro’s in. Een shirt kost minimaal € 23 en een sjaal € 6. Het tegenbod ligt tussen 0 en 100%.';
- const {ticket,shirt,scarf,pass,ask,partner}=p;
- if(active)Object.assign(t.commerce9,{ticket,shirt,scarf});
- t.pricing9={ticket,shirt,scarf,...(!active?{pass,ask,partner}:{})};
+ const {ticket,shirt,scarf,pass,ask,partner,premium=0}=p;
+ if(active)Object.assign(t.commerce9,{ticket,shirt,scarf,premium});
+ t.pricing9={ticket,shirt,scarf,premium,...(!active?{pass,ask,partner}:{})};
  return active?'De nieuwe prijzen gelden vanaf het volgende thuisduel.':'Prijzen en sponsorvoorkeur opgeslagen. Verkoop op dag 18.';
 }
 function openSales9(w,t,covered){
@@ -122,7 +123,7 @@ function coverage10(w,t){
  const coach=contract?.renew22?.pay??contract?.pay??modWorldDeals.managerCost21(w,t);
  const bills=(w.globe20?.bills||[]).reduce((s,x)=>x.to===t.id&&billDue29(w,x)&&x.year<=w.year+1?s+x.amount:s,0);
  const gates=(t.ledger?.gate||0)-(t.crowds9?.at(-1)?.[10]||0);
- const expenses=payroll+staff+coach+operating+maintenance+2;
+ const expenses=payroll+staff+coach+operating+maintenance+2+modWorldFacilities.committed(w,t,true);
  const reserve=(t.commerce9?.deferred||0)+unpaid11(t)+bills;
  const liquid=Math.max(0,t.cash-reserve);
  const surplus=income+gates+sponsor9(w,t)-expenses;
@@ -250,11 +251,9 @@ function balance9(w,t){
  for(const k of Object.keys(ground.buildings)){
   if(t.absent9?.includes(k))continue;
   const n=ground.upgrades(t,k);
-  buildings+=ground.capital(k,n)+(k==='stand'?138:Math.round(ground.capital(k,1)/2))
+  buildings+=(t.site37?.[k]?.book??ground.capital(k,n))+ground.baseValue(k);
  }
- const project=t.construction;
- if(project)buildings+=project.level===1?Math.round(ground.capital(project.kind,1)/2):
-   ground.capital(project.kind,project.level-1)-ground.capital(project.kind,project.level-2);
+ for(const b of ground.jobs(t))buildings+=b.cost??ground.baseValue(b.kind);
  const deferred=t.commerce9?.deferred||0,debt=t.debt20||0,salaryDue=t.salaryDue22||0,playerDue=t.playerDue11||0;
  // Restricted deposits are still the buyer's asset until the move is completed.
  const depot14=Math.max(0,-(t.flows?.depot14||0));
@@ -370,9 +369,12 @@ function matchCrowd(w,f,host,opponent){
    Math.max(.68,1+(opponent.prestige-host.prestige)*.009);
  const crowd=demand9(host)*appeal;
  const served=Math.round(holders*modCoreRandom.clamp(.89+(appeal-1)*.12,.62,1));
- const single=Math.min(capacity-holders,Math.round(Math.max(0,1.52*crowd-holders)*Math.exp(-.5*(s.ticket/ref9(host))**2)));
+ const premium=derby>0||f.type==='euro'||f.ko;
+ const price=Math.round(s.ticket*(1+(premium?s.premium||0:0)/100));
+ const requested=Math.round(Math.max(0,1.52*crowd-holders)*Math.exp(-.5*(price/ref9(host))**2));
+ const single=Math.min(capacity-holders,requested),missed=requested-single;
  const attendance=served+single;
- return {attendance,capacity,covered,holders,served,single,derby,appeal};
+ return {attendance,capacity,covered,holders,served,single,derby,appeal,price,missed};
 }
 function gameSales9(w,f,host,opponent){
  if(host.pending22||w.custom)return 0;
@@ -384,27 +386,42 @@ function gameSales9(w,f,host,opponent){
  }
  const s=host.commerce9;
  if(s.played[key])return 0;
- const {attendance,capacity,covered,holders,served,single,derby,appeal}=matchCrowd(w,f,host,opponent);
- const net=round9(single*s.ticket/1000);
+ const {attendance,capacity,covered,holders,served,single,derby,appeal,price,missed}=matchCrowd(w,f,host,opponent);
+ const net=round9(single*price/1000);
  // Stock is produced against actual orders. Only match attendees can buy here.
- const reach=attendance*(host.absent9?.includes('commerce')?0:1)*(1+modWorldFacilities.upgrades(host,'commerce')*.045)*(1+((host.support20??50)-50)*.005);
+ const reach=attendance*(host.absent9?.includes('commerce')?0:1)*(1+modWorldFacilities.edge(host,'commerce')*.045)*(1+((host.support20??50)-50)*.005);
  const shirts=Math.round(.021*reach*Math.exp(-.5*(s.shirt/37)**2));
  const scarves=Math.round(.048*reach*Math.exp(-.5*(s.scarf/11)**2));
  const revenue=round9((shirts*s.shirt+scarves*s.scarf)/1000),cost=round9((shirts*23+scarves*6)/1000);
  // Additional stewards, access control and transport for large events.
  const stewarding=w.finance30From>w.year?0:2.4*attendance*Math.tanh(attendance/65000);
  const organisation=round9((180+Math.round(.15*capacity+1.24*attendance+stewarding+Math.max(0,derby)*attendance*.045))/1000);
+ // Catering and hospitality margin after variable costs. Existing members
+ // pay for the match only once. There is no separate VIP ticket receipt.
+ const sales=modWorldFacilities.effective(host,'commerce');
+ const hospitality=host.site37?.legacyYear===w.year?0:round9(attendance*sales*.24*(.55+.45*Math.min(1.3,(host.rep20?.world??host.prestige)/74))*(.8+.2*appeal)/1000);
+ s.hospitality=round9((s.hospitality||0)+hospitality);
+ s.missed=(s.missed||0)+missed;
+ const site=modWorldFacilities.openSite(host);
+ site.record=Math.max(site.record||0,attendance);
  const released=covered&&s.remaining?round9(s.deferred/s.remaining):0;
  if(covered&&s.remaining){s.remaining--;s.deferred=round9(s.deferred-released)}
  s.played[key]=true;
- Object.assign(f,{attendance,capacity,sales9:{single,holders,served,net,released,price:s.ticket,shirts,scarves,revenue,cost,organisation}});
+ Object.assign(f,{attendance,capacity,sales9:{single,holders,served,net,released,price,hospitality,shirts,scarves,revenue,cost,organisation}});
  s.total+=attendance;s.seats+=capacity;s.count++;s.loose=round9(s.loose+net);
  s.shirts+=shirts;s.scarves+=scarves;s.shop=round9(s.shop+revenue);s.cost=round9(s.cost+cost);s.organisation=round9(s.organisation+organisation);
  host.gateIncome=round9((host.gateIncome||0)+net);host.cash=round9(host.cash+net);
- for(const [k,n] of [['merch9',revenue],['goods9',-cost],['event9',-organisation]]){
+ for(const [k,n] of [['catering37',hospitality],['merch9',revenue],['goods9',-cost],['event9',-organisation]]){
   if(n){host.cash=round9(host.cash+n);flow(host,k,n)}
  }
  const loyal=modCoreRandom.clamp(.965+((host.support20??50)-50)*.0004,.92,.99);
+ if(price>1.3*ref9(host)&&single<capacity-holders){
+  const discontent=Math.min(1.2,(price/ref9(host)-1.3)*.65);
+  host.support20=modCoreRandom.clamp((host.support20??50)-discontent,0,100);
+  if(!s.protest&&discontent>.4&&(host.id===w.owner21?.active||host.id===w.club&&!w.unemployed20)){
+   s.protest=true;modWorldMarket.note(w,host.name+' · supporters vinden € '+price+' te veel voor een los kaartje.');
+  }
+ }
  host.fans9=Math.round(fans9(host)*loyal+attendance*(.04+.012*(appeal-1)));
  settlePlayers11(w,host);if(host.salaryDue22)modWorldDeals.settleSalary22(w,host);
  return net;
@@ -418,7 +435,7 @@ function endSales9(w,t){
   s.refund=s.deferred;s.deferred=0
  }
  s.closed=true;
- (t.crowds9??=[]).push([s.year,s.members,s.total,s.seats,s.count,s.money-(s.refund||0),s.loose,fans9(t),s.shop,s.cost,s.organisation]);
+ (t.crowds9??=[]).push([s.year,s.members,s.total,s.seats,s.count,s.money-(s.refund||0),s.loose,fans9(t),s.shop,s.cost,s.organisation,s.missed||0,s.hospitality||0]);
 }
 
 const levelSalary=level=>wage({power:level,aim:level,mass:level,stamina:level});
@@ -527,7 +544,9 @@ function budgetForecast(w,t){
  const remaining11=round9(Math.max(0,payroll-(t.flows?.playerCost11||0))+(t.playerDue11||0));
  const protected29=round9(Math.max(0,current+after-(t.flows?.playerCost11||0))+(t.playerDue11||0));
  const rank=w.pyramid?.[t.country]?.[t.division]?.indexOf(t.id);
- const {income,operating:operations,maintenance,interest,merit}=settlement(w,t,rank>=0?{place:rank+1}:null);
+ const {income,operating,maintenance,interest,merit}=settlement(w,t,rank>=0?{place:rank+1}:null);
+ const planned37=modWorldFacilities.committed(w,t);
+ const operations=round9(operating+planned37);
  const b=t.board20,fixed=operatingIncome(level,t.prestige);
  const licence=t.licenceYear9===w.year?0:2;
  const sponsorPaid11=paidSponsor11(w,t);
@@ -537,7 +556,7 @@ function budgetForecast(w,t){
  const fixed11=paidIncome11(w,t);
  const closing=closed11(w,t)?t.cash:round9(t.cash-licence+commercial+financing+instalments+proceeds+income-fixed11+merit-remaining11-operations-maintenance-interest);
  const prudent29=closed11(w,t)?t.cash:round9(closing-proceeds-(protected29-remaining11));
- return {payroll,weekly,committed14:committed14(t),futureCost14,proceeds,prudent29,protected29,remaining11,commercial,sponsorPaid11,financing,instalments,licence,income,fixed11,operations,maintenance,interest,merit,closing};
+ return {payroll,weekly,committed14:committed14(t),futureCost14,proceeds,prudent29,protected29,remaining11,commercial,sponsorPaid11,financing,instalments,licence,income,fixed11,operations,planned37,maintenance,interest,merit,closing};
 }
 
 // Amounts are in thousands of euros. Group & semi-final bonuses reward
@@ -574,7 +593,7 @@ function fixedIncome11(w,t,division=t.division,base=operatingIncome(w.strength[t
  const games=division===4?1:7;
  const reference=3000*1.065**(t.prestige-42);
  const bundled=Math.min(base*.14,(w.finance30From>w.year?18000:reference*ref9({prestige:t.prestige,division}))*games/1000);
- return t.pending22?0:Math.round(base*(1+.012*(t.facilities?.commerce||0))-bundled);
+ return t.pending22?0:Math.round(base*(1+.012*(t.site37?.legacyYear===w.year?t.site37.fixed:0))-bundled);
 }
 function settlement(w,t,position,portion=1){
  const {division=t.division,place}=position||{};
@@ -589,13 +608,17 @@ function settlement(w,t,position,portion=1){
  // balance, price chosen by the owner or number of matches won.
  const reach=3000*1.065**(t.prestige-42);
  const services30=t.pending22||w.finance30From>w.year?0:Math.round(2*52*levelSalary(t.prestige)*Math.tanh(reach/65000));
- const costs=talent29.overhead(t,t.construction,w,portion);
+ const costs=talent29.overhead(t,null,w,portion);
+ const [adjust=0,school=0,care=0,scouts=0,stadium=0]=t.site37?.accrual?.year===w.year?t.site37.accrual.values:[];
+ const maintenance=round9((t.facilities?.maintenance||0)*portion+adjust);
+ costs.teaching=round9(costs.teaching+school);costs.medical=round9(costs.medical+care);
+ costs.network=round9(costs.network*portion+scouts);
  // Carve standard care out of the existing general costs once.
- const general=Math.round((t.pending22?0:base*.019)+cap9(t)*.0007+t.roster.length*.18);
+ const general=Math.round((t.pending22?0:base*.019)+t.roster.length*.18)+Math.round(modWorldFacilities.seats(t)*.0007);
  return {income:fixedIncome11(w,t,division,base),merit,transition,interest:charges10(w,t).overdraftInterest,
   // Costs follow occupied facilities and league obligations, never bank wealth.
   school29:costs.teaching,medical35:costs.medical,network29:costs.network,services30,
-  operating:round9((services30+general-2)*portion+costs.network*portion+costs.teaching+costs.medical),maintenance:(t.facilities?.maintenance||0)+(t.construction?.maintenance||0)};
+  operating:round9((services30+general-2)*portion+stadium+costs.network+costs.teaching+costs.medical),maintenance};
 }
 function closeBooks(t,year,w){
  const b=t.ledger;
@@ -611,7 +634,7 @@ function closeBooks(t,year,w){
  if(b.opening!=null){
   b.net=round9(b.closing-b.opening);
   b.other=round9(b.net-(b.income+b.merit+b.transition+b.prizes+b.gate-b.payroll-b.operating-b.maintenance-b.interest-(b.fine||0)
-   +(b.sales||0)+(b.liquidation||0)+(b.clubEvents||0)-(b.signings||0)-(b.fees||0)-(b.projects||0)-(b.coach||0)+(b.rescue||0)+(b.investor||0)+['depot14','event9','licence9','merch9','goods9','registration9','stadium9','writeoff22','coach21','ownerCapital21','dividend21','sponsor20','staff20','finance20','bonus','term20','principal20','takeover20','loan20'].reduce((s,k)=>s+(b[k]||0),0)));
+   +(b.sales||0)+(b.liquidation||0)+(b.clubEvents||0)-(b.signings||0)-(b.fees||0)-(b.projects||0)-(b.coach||0)+(b.rescue||0)+(b.investor||0)+['catering37','repairs37','depot14','event9','licence9','merch9','goods9','registration9','stadium9','writeoff22','coach21','ownerCapital21','dividend21','sponsor20','staff20','finance20','bonus','term20','principal20','takeover20','loan20'].reduce((s,k)=>s+(b[k]||0),0)));
  }
  openBooks(t);
 }
@@ -631,7 +654,7 @@ function wagePlan10(w,t){
  const loans=modWorldLoans.onLoan22(w,t).reduce((s,p)=>s+wage(p)*(1-(p.loan.share??1)),0);
  const incoming=committed14(t);
  const weekly=t.roster.reduce((s,p)=>s+wage(p)*(p.loan?.share??1),loans)+incoming;
- const fixed=coach+staff+cost.operating+cost.maintenance+2+unpaid11(t)+
+ const fixed=coach+staff+cost.operating+cost.maintenance+2+unpaid11(t)+modWorldFacilities.committed(w,t,true)+
   ((t.debt20||t.bank10?.borrowed)?charges10(w,t).service:0)+cost.interest;
  const ordinary=(t.pending22?base:cost.income)+sponsor9(w,t);
  const estimated=ordinary+.75*((t.ledger?.gate||0)-(t.crowds9?.at(-1)?.[10]||0))+.20*(t.ledger?.prizes||0);
@@ -645,5 +668,5 @@ function sustainableSigning(w,t,p,fee,relief=0){
  return 52*(weekly+wage(p))-relief<=capacity+modWorldDeals.careerSupport21(w,t).room*(t.cash-fee);
 }
 
-return {billDue29,reserve14,release14,refund14,paidSponsor11,guaranteedSponsor11,settleSponsor11,month11,settlePlayers11,accruePlayers11,playerCost11,agree11,closed11,paidIncome11,wagePlan10,debt10,charges10,accrue10,financeYear10,snapshot9,observe9,licence9,credit9,borrow9,balance9,saleDay9,round9,matchCrowd,gameSales9,preview9,sponsor9,prices9,human9,fans9,endSales9,budgetForecast,closeBooks,creditPrize,europeanRates,flow,openBooks,operatingIncome,prizeParts,settlement,splitPastWages,sustainableSigning};
+return {ref9,billDue29,reserve14,release14,refund14,paidSponsor11,guaranteedSponsor11,settleSponsor11,month11,settlePlayers11,accruePlayers11,playerCost11,agree11,closed11,paidIncome11,wagePlan10,debt10,charges10,accrue10,financeYear10,snapshot9,observe9,licence9,credit9,borrow9,balance9,saleDay9,round9,matchCrowd,gameSales9,preview9,sponsor9,prices9,human9,fans9,endSales9,budgetForecast,closeBooks,creditPrize,europeanRates,flow,openBooks,operatingIncome,prizeParts,settlement,splitPastWages,sustainableSigning};
 })();

@@ -11,7 +11,7 @@ const health21=(()=>{
  const clamp=modCoreRandom.clamp;
  const trait=(p,key)=>(modCoreRandom.hash(p.id+'/'+key)%1000)/1000;
  const round=x=>Math.round(x*100)/100;
- const facility=(t,key)=>t?.absent9?.includes(key)||!t?.facilities?0:1+(t.facilities[key]||0);
+ const facility=(t,key)=>!t?.facilities?0:modWorldFacilities.effective(t,key);
  const centre=t=>facility(t,'medical')/10;
  // Ordinary fatigue depends on the facilities. Clinical care also depends
  // on staffing. Contact trauma is less responsive than muscle overload.

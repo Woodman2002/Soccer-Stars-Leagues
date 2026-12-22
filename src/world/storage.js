@@ -163,7 +163,33 @@ function validProjects(w,teams){
   if(t.absent9&&(!Array.isArray(t.absent9)||t.absent9.some(k=>!['academy','scouting','commerce'].includes(k)||levels[k]!==0)))return false;
   const s=t.commerce9;
   if(s&&(!whole(s.year)||!Array.isArray(s.covered)||!whole(s.remaining)||s.remaining<0||s.remaining>s.covered.length||!s.played||!Number.isFinite(s.deferred)||s.deferred<0||!whole(s.members)||s.members<0||s.members>s.capacity))return false;
-  for(const p of [s,t.pricing9])if(p&&(['ticket','pass','shirt','scarf','ask'].some(k=>p[k]!=null&&(!whole(p[k])||p[k]<0||p[k]>100000))||p.partner!=null&&!['vast','publiek','geen'].includes(p.partner)))return false;
+  for(const p of [s,t.pricing9])if(p&&(p.premium!=null&&![0,15,30].includes(p.premium)||['ticket','pass','shirt','scarf','ask'].some(k=>p[k]!=null&&(!whole(p[k])||p[k]<0||p[k]>100000))||p.partner!=null&&!['vast','publiek','geen'].includes(p.partner)))return false;
+  const g=t.site37;
+  if(g!=null){
+   const fee=x=>finite(x)&&x>=0&&x<=10000000;
+   if(!whole(g.seats)||g.seats<1||g.seats>150000||![-1,0,1].includes(g.mode)||
+     !Object.keys(levels).every(k=>g[k]&&fee(g[k].book)&&fee(g[k].base)&&fee(g[k].age)&&fee(g[k].state)&&g[k].state<=100&&
+       (g[k].last==null||natural10(g[k].last)))||
+     g.policyYear!=null&&(!natural10(g.policyYear)||![-1,0,1].includes(g.before)||!fee(g.since)||g.since>1)||
+     g.accrual&&(!natural10(g.accrual.year)||!Array.isArray(g.accrual.values)||g.accrual.values.length!==5||!g.accrual.values.every(finite))||
+     g.history!=null&&(!Array.isArray(g.history)||!g.history.every(x=>Array.isArray(x)&&natural10(x[0])&&Object.hasOwn(levels,x[1])&&
+       ['sale','cancel','upgrade','part','renew','section','tier'].includes(x[2])&&x.slice(3).every(finite))))return false;
+   if(!b)return !t.parallel37;
+   const today=epoch16(w)/86400000+w.day;
+   const validJob=j=>{
+    if(!j||!Object.hasOwn(levels,j.kind)||!['upgrade','repair','part','renew','section','tier'].includes(j.type))return false;
+    const n=t.absent9?.includes(j.kind)?0:levels[j.kind]+1;
+    const expansion=j.type==='section'||j.type==='tier';
+    return j.level===n+Number(j.type==='upgrade')&&j.level>0&&j.level<=10&&
+     natural10(j.start)&&natural10(j.finish)&&j.start<=today&&j.finish>=today&&j.finish>=j.start&&
+     j.finish-j.start<=2000&&j.due===j.finish-epoch16(w)/86400000&&fee(j.cost)&&j.cost>0&&fee(j.service)&&finite(j.maintenance)&&
+     natural10(j.blocked)&&j.blocked<g.seats&&natural10(j.add)&&g.seats+j.add<=150000&&
+     (j.kind==='stand'||!j.blocked&&!j.add)&&
+     (expansion?j.add>0:j.legacy||!j.add);
+   };
+   return !w.custom&&active.has(t.id)&&validJob(b)&&(!t.parallel37||t.parallel37.kind!==b.kind&&validJob(t.parallel37));
+  }
+  if(t.parallel37)return false;
   if(b==null)return true;
   return !w.custom&&!w.finished&&active.has(t.id)&&typeof b.kind==='string'&&Object.hasOwn(levels,b.kind)&&
    b.level===(t.absent9?.includes(b.kind)?1:levels[b.kind]+2)&&b.level<=10&&whole(b.due)&&b.due>=w.day&&b.due<=320&&whole(b.maintenance)&&b.maintenance>=0;

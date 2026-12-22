@@ -88,26 +88,26 @@ test('AI kiest onder dezelfde begrotingsregels, zonder ingreep bij de manager',(
  console.log(counts);
 });
 
-test('bouw, zorgniveau en lopende begroting gebruiken dezelfde afdeling',()=>{
- const w=C.createWorld('c0',23522),t=w.teams.c0;
+test('bouw en zorgniveau wijzigen de afrekening pas vanaf oplevering',()=>{
  for(const k of ['academy','medical']){
+  const w=C.createWorld('c0',23522),t=w.teams.c0;
   const old=F.settlement(w,t);
   assert.ok(G.setSupport(w,t,k,1));
   const baseline=F.settlement(w,t),q=G.buildingProposal(w,t,k);
   assert.ok(baseline.operating>old.operating);
   const care=H.careOf(t),education=T.staff(t).education;
   assert.ok(G.buildFacility(w,t,k));
-  const planned=F.settlement(w,t);
   const annual=T.overhead(t,t.construction).total-T.overhead(t).total;
   assert.equal(q.staff29,annual);
-  // Round each invoice in euros before comparing. Medical base care
-  // costs the same at both levels, only the intensive surcharge changes.
-  const fee=n=>F.round9(2+(2+n*n)*(1-D.portion11(w)));
-  const due=k==='medical'?fee(q.level+1)-fee(q.level):annual;
-  assert.equal(F.round9(planned.operating-baseline.operating),F.round9(due));
+  assert.equal(F.settlement(w,t).operating,baseline.operating);
   assert.equal(H.careOf(t),care);assert.equal(T.staff(t).education,education);
-  w.day=t.construction.due;G.completeBuildings(w);
-  assert.equal(F.settlement(w,t).operating,planned.operating);
+  if(t.construction.due>172){
+   w.year++;w.day=0;
+  }else w.day=t.construction.due;
+  const before=F.settlement(w,t).operating;
+  G.completeBuildings(w);
+  const due=F.round9(annual*(1-D.portion11(w)));
+  assert.equal(F.round9(F.settlement(w,t).operating-before),due);
   if(k==='medical')assert.ok(H.careOf(t)>care);
   else assert.ok(T.staff(t).education>education);
  }

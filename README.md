@@ -2,6 +2,14 @@
 
 Nederlandstalig schijfjesvoetbal met clubcarrière, los duel, pass & play, oefenveld, eigen competitie en landentoernooi. Het spel draait volledig in de browser. GitHub `main` bevat de bron, de bouwstap en één gecontroleerde distributie voor Pages.
 
+## Accommodatie en stadionbeheer in 2.37
+
+Open **Menu → Clubbeheer → Accommodatie**. Tik op een van de zes voorzieningen voor de werking, jaarlast en bouwtijd. Het niveau geeft de mogelijkheden aan. De gekleurde balk toont de technische staat. Een blauwe balk verschijnt tijdens een project. Een renovatie herstelt de staat. Een extra vak vergroot het stadion.
+
+Als trainer kun je met het bestuur overleggen. Als eigenaar beslis je zelf via **Organisatie** en kun je ook de prijzen en het onderhoudsbeleid kiezen. Bekijk andere clubs via **Wereld → Clubprestige → clubprofiel → Voorzieningen**.
+
+Lees het [spel- en testverslag](docs/verslag-2.37.md) en de [stadionlijst met bronnen en spelcapaciteiten](docs/stadions-2.37.md).
+
 ## Clubprestige en derby’s in 2.36
 
 Ga naar **Menu → Wereld → Clubprestige**. Zoek op plaats of clubnaam, filter op land en niveau of kies **Mijn club**. Tik op een club voor het profiel, de score en de erelijst. De [startlijst en de bronnen per club en duel](docs/clubwereld.md) beschrijven de berekening. Het [testverslag](docs/verslag-2.36.md) vermeldt de migratie en de grenzen van de gegevens. De bestaande spelreputatie blijft bereikbaar via **Wereld → Reputatie**.

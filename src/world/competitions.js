@@ -297,7 +297,7 @@ function applicant11(w,country,d){
  // invoices below belong exclusively to the current open books.
  t.ledger={opening:0,closing:0,other:0,preEntry11:true};
  t.applicant11={year:w.year,day:w.day,capital:ground+reserve+fees+2,ground,fees,source:'Ledeninleg',licence:2,players:t.roster.length};
- registry.push(id);w.teams[id]=t;
+ modWorldFacilities.openSite(t);registry.push(id);w.teams[id]=t;
  modWorldFinance.openBooks(t);
  modWorldDeals.post20(t,'ownerCapital21',t.applicant11.capital);
  modWorldDeals.post20(t,'stadium9',-ground);

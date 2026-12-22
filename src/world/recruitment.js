@@ -9,7 +9,7 @@ const traits=['power','aim','mass','stamina'];
 // An AI report uses the same range model as a human scout. Repeated searches
 // by the same club cannot reroll a prospect. The seller still knows its player.
 function report9(w,buyer,p,staff=modWorldDeals.staff20(buyer),loan=false){
- const level=modWorldFacilities.upgrades(buyer,'scouting');
+ const level=modWorldFacilities.edge(buyer,'scouting');
  const confidence=Math.min(97,(buyer.absent9?.includes('scouting')?18:33)+level*5+Math.round(staff.market*.12)+talent29.prior(w,buyer,p));
  const scope={seed:w.seed,club:buyer.id,observer14:buyer.boss20?.id};
  const estimate=k=>modWorldMarket.guess20(scope,p,k,confidence)[2];
@@ -249,7 +249,7 @@ function ageAtEntry14(p,entry){
 function projectedPlayer14(w,t,p,plan,entry,until){
  const age=ageAtEntry14(p,entry),absence=Math.max(medical14(t,p,w.day,plan),(p.suspended20||0)-w.day,
    modWorldInternationalDuty.awayOnDuty(w,p)?w.nationalCamp.end+1-w.day:0);
- const pace=(2.12+.043*p.stamina+.055*(1+(t.facilities?.training||0)))/(1+.015*Math.max(0,age-27));
+ const pace=(2.12+.043*p.stamina+.055*modWorldFacilities.effective(t,'training'))/(1+.015*Math.max(0,age-27));
  const fit=Math.min(100,p.fit+pace*Math.max(0,until-absence));
  return {player:{...p,age,fit},absence}
 }
@@ -334,7 +334,7 @@ function depth12(w,t,omit=null){
  let available=0,rehab=0,loss=0,risk=0,fitness=0,fatigue=0,outages=0,duty=0;
  const health=modWorldTraining.health21;
  const care=modWorldTraining.health21.careOf(t);
- const training=t.absent9?.includes('training')?0:1+(t.facilities?.training||0);
+ const training=modWorldFacilities.effective(t,'training'),centre=modWorldFacilities.effective(t,'medical')/10;
  for(const p of players){
   // During the summer pass some players have already recovered and some
   // still use the closing season's date axis. Never compare the two.
@@ -356,7 +356,7 @@ function depth12(w,t,omit=null){
   const previous=history.slice(0,5).reduce((s,a)=>s+(a.recurrence?1.5:1)/(1+Math.max(0,w.year-(a.year||w.year))),0);
   // Estimate ordinary recovery from facilities, recorded injuries and
   // condition. The hidden recovery and vulnerability traits stay in physics.
-  const pace=(2.12+.043*p.stamina+.055*training+.76*(t.absent9?.includes('medical')?0:(1+(t.facilities?.medical||0))/10))/(1+.016*Math.sqrt(previous)+.015*Math.max(0,p.age-27));
+  const pace=(2.12+.043*p.stamina+.055*training+.76*centre)/(1+.016*Math.sqrt(previous)+.015*Math.max(0,p.age-27));
   const fit=next&&today>0?Math.min(100,p.fit+pace*Math.max(0,today-recoveryDate)):p.fit;
   const spent=1-modCorePlayers.capacity12(fit);
   const strain=next?0:h.acute/(h.acute+36);
@@ -705,7 +705,7 @@ function desks14(w,r,mid,humanId){
    if(seller?(open||later):active)consider(seller,p);
   }
   const target=later?nextNeed:nowNeed;
-  const reach=5+Math.floor(staff.market/13)+Math.floor((buyer.facilities?.scouting||0)/2)+
+  const reach=5+Math.floor(staff.market/13)+Math.floor(modWorldFacilities.edge(buyer,'scouting')/2)+
    (review?Math.ceil(risk.gap*policy.insight*2):0);
   const contacts=later?Math.ceil(Math.sqrt(reach)*(policy.insight+policy.ambition)):reach;
   if((open||later)&&contacts>0){
