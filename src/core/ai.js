@@ -112,7 +112,7 @@ function contactPower(run,travel,transfer,speed){
 // Enumerate only legal release angles inside the visible contact arc.
 // A channel between markers need not line up with a predefined goal target.
 // Evaluate clearance before spending simulations on an actual shot.
-function directLines(b,i,player,side,range,offer){
+function directLines(b,i,player,side,range,offer,spread){
  const d=b[i],ball=b[10],sign=side?-1:1,gx=side?0:W;
  const dx=ball.x-d.x,dy=ball.y-d.y,r=d.r+BALL,delta=gx+sign*BALL-ball.x;
  const step=angleIncrement(player),speed=powerLimit(player);
@@ -163,7 +163,7 @@ function directLines(b,i,player,side,range,offer){
    }
    if(modCorePhysics.rollDistance(high*transfer,true)<travel)continue;
   }
-  const score=Math.min(room,2*contactSpread)-power;
+  const score=Math.min(room,2*spread)-power;
   if(score>margin){margin=score;best={slot:i,angle,power,type:'doel'}}
  }
  if(best){offer(best);if(best.power<.96)offer({...best,power:1})}
@@ -440,24 +440,33 @@ function candidates(m,board,s,level,plan=positionPlan(m,s),deep=true){
   seen.add(key);return true;
  });
 }
-// Estimate centres to 15% of a ball diameter, independent of screen
-// size and controller. Two rounded centres give a relative standard
-// deviation of grid / sqrt(6) along either axis. A small miss at contact
-// then matters much more on a long shot than on a tap into an open goal.
-const visualGrid=BALL*.3,contactSpread=visualGrid/Math.sqrt(6);
-function perceived(m){
+// One estimate for all branches. Use fixed, nested landmarks around
+// midfield. A small fitness change can refine an estimate a little without
+// moving the entire grid underneath a distant player. The clock always
+// uses the ordinary landmarks at 15% of a ball diameter.
+const visualGrid=BALL*.3;
+function planningGrid(level){
+ return visualGrid*clamp(2**((65-level)/20),.5,2);
+}
+function perceived(m,grid=visualGrid){
  const board=cloneBoard(m.board);
- // Estimate centres once, before searching. Only the acting disc's actual
- // accuracy quantises the release. A tired teammate cannot blur the pitch.
- // Same observable board for both managers. A more experienced manager
- // can examine more continuations, without seeing more precise positions.
- const snap=v=>Math.sign(v)*Math.round(Math.abs(v)/visualGrid)*visualGrid;
+ const fine=grid<visualGrid?visualGrid/2:visualGrid;
+ const weight=(grid-fine)/fine;
+ function snap(v){
+  const n=Math.abs(v)/fine;
+  const near=Math.round(n),far=2*Math.round(n/2);
+  return Math.sign(v)*fine*(near+(far-near)*weight);
+ }
  for(const body of board){
   // Predict a possible legal return, never look up the hidden live
   // stream that would place a disc after an excursion into its own net.
   if(body.side>=0){body.restartSeed=m.count;body.returns=0}
   body.x=W/2+snap(body.x-W/2);
   body.y=clamp(H/2+snap(body.y-H/2),body.r,H-body.r);
+  // The straight end rails stop at the goal mouth. A disc inside the
+  // net can be behind the line, but never beyond the back of the net.
+  if(Math.abs(body.y-H/2)>=GOAL)body.x=clamp(body.x,body.r,W-body.r);
+  else if(body.side>=0)body.x=clamp(body.x,body.r-DEPTH,W+DEPTH-body.r);
  }
  return board;
 }
@@ -511,7 +520,8 @@ function counterRisk(m){
 function effort20(player,power){
  return modCorePlayers.exert12({age:player.age,fit:player.fit,stamina:player.stamina},modCorePlayers.kickCost12(power));
 }
-function explore(m,b,s,level,budget,kick,weights,plan,{deep=false,study=1,spent=0}={}){
+function explore(m,b,s,search,budget,kick,weights,plan,{deep=false,spent=0}={}){
+ const {level,read,contactSpread}=search;
  const pool=candidates(m,b,s,level,plan,deep);
  const nearLine=Math.abs(b[10].x-(s?W:0))<62&&Math.abs(b[10].y-H/2)<GOAL+15;
  // Rank within a family before mixing solutions. Slightly different powers
@@ -615,7 +625,7 @@ function explore(m,b,s,level,budget,kick,weights,plan,{deep=false,study=1,spent=
   // prescribing a destination or assuming a particular sequence of ricochets.
   const possible=b.slice(0,10).map((d,j)=>({d,j,len:dist(d,b[10])})).filter(({d,j,len})=>d.side===s&&!d.off21&&plan.ranges[j]>0&&len<=plan.ranges[j]+d.r+BALL);
   possible.sort((u,v)=>u.len-v.len);
-  for(const {d,j,len} of possible.slice(0,level>=76?2:1)){
+  for(const {d,j,len} of possible.slice(0,Math.round(2*read))){
    const base=Math.atan2(b[10].y-d.y,b[10].x-d.x),span=Math.asin(Math.min(1,(d.r+BALL)/len));
    const count=2+Math.floor((level+plan.flex*30+plan.stalled*55+plan.block*30)/30);
    for(let k=0;k<count;k++){
@@ -641,27 +651,20 @@ function explore(m,b,s,level,budget,kick,weights,plan,{deep=false,study=1,spent=
   for(let i=5*s;i<5*s+5;i++){
    const d=b[i],len=dist(d,ball);
    if(d.off21||!plan.ranges[i]||len>plan.ranges[i]+d.r+BALL)continue;
-   // An off-axis approach may pass a marker that blocks centre-to-centre.
-   if(deep)directLines(b,i,active(m,i),s,plan.ranges[i],offer);
    const cost=blockers(b,d,ball,i,2*d.r);
-   if(cost>.65)continue;
-   options.push({i,d,len,cost:len*(1+cost*3)});
+   options.push({i,d,len,blocked:cost>.65,cost:len*(1+cost*3)});
   }
   options.sort((a,b)=>a.cost-b.cost);
   const closed=deep?1-window19(b,s):0;
-  // A low-cost reply search previously skipped the legal shooting lanes.
-  // Read the opponent's actual power and angle grid. Analyse the likeliest
-  // approaches first, then widen to potential cuts from the flank.
-  const read=clamp((level-48)/34,0,1);
-  if(!deep){
-   for(const {i} of options.slice(0,Math.round(3*read)))
-    directLines(b,i,active(m,i),s,plan.ranges[i],offer);
-  }
-  const cap=deep?Math.ceil(5+level*.045+closed*(5+plan.block*6)):4+Math.round(4*read*read);
-  for(const [rank,{i,d,len}] of options.slice(0,deep?3:2).entries()){
+  // The straight shot in the pool is always available. Exhaustively
+  // solving every legal contact past posts and markers takes extra study.
+  for(const {i} of options.slice(0,Math.round((deep?5:3)*read)))
+   directLines(b,i,active(m,i),s,plan.ranges[i],offer,contactSpread);
+  const cap=deep?Math.round(read*(9+closed*(5+plan.block*6))):Math.round(8*read);
+  for(const [rank,{i,d,len}] of options.filter(o=>!o.blocked).slice(0,deep?3:2).entries()){
    const player=active(m,i),step=angleIncrement(player),base=Math.atan2(ball.y-d.y,ball.x-d.x);
    const arc=Math.asin(Math.min(1,(d.r+BALL)/len));
-   const lo=Math.ceil((base-arc)/step),hi=Math.floor((base+arc)/step),n=Math.min(rank===(deep?2:1)?Math.round(cap*read*read):cap,hi-lo+1);
+   const lo=Math.ceil((base-arc)/step),hi=Math.floor((base+arc)/step),n=Math.min(Math.round(cap*read**rank),hi-lo+1);
    for(let j=0;j<n;j++){
     const angle=(lo+Math.floor((j+.5)*(hi-lo+1)/n))*step;
     const a={slot:i,angle,power:1,type:'snijden'};
@@ -683,7 +686,7 @@ function explore(m,b,s,level,budget,kick,weights,plan,{deep=false,study=1,spent=
  const ranked=shortlist.map(evaluate).sort((a,b)=>b.score-a.score);
  if(deep&&budget>=24&&!ranked.some(x=>x.goal===s&&!kick)){
   if(!kick){
-   const budgetCuts=Math.round(32*study*clamp((level-50)/32,0,1)**2);
+   const budgetCuts=Math.round(32*read**2);
    const original=shortlist.length;
    const ball=b[10],cuts=[];
    if(budgetCuts)for(let i=5*s;i<5*s+5;i++){
@@ -727,7 +730,7 @@ function explore(m,b,s,level,budget,kick,weights,plan,{deep=false,study=1,spent=
  if(deep&&!m.decider&&ranked[0]?.goal<0){
   const start=shortlist.length;
   const unique=new Set();
-  for(const {a} of ranked.slice(0,12)){
+  for(const {a} of ranked.slice(0,Math.round(6+6*read))){
    if(a.power<.6)continue;
    const d=b[a.slot],ux=Math.cos(a.angle),uy=Math.sin(a.angle);
    let run=Infinity;
@@ -747,7 +750,7 @@ function explore(m,b,s,level,budget,kick,weights,plan,{deep=false,study=1,spent=
     const power=approachPower(run+(range-run)*f,speed);
     if(power<a.power)offer({...a,power});
    }
-   if(unique.size>=4)break;
+   if(unique.size>=Math.round(2+2*read))break;
   }
   ranked.push(...shortlist.slice(start).map(evaluate));
   ranked.sort((a,b)=>b.score-a.score);
@@ -791,7 +794,7 @@ function shotThrough20(m,b,s,plan){
   }
  }
 }
-function counterLane321(m,b,s,plan){
+function counterLane321(m,b,s,plan,spread){
   const ball=b[10],sign=s?-1:1;
   for(let i=5*s;i<5*s+5;i++){
    const d=b[i];
@@ -802,18 +805,18 @@ function counterLane321(m,b,s,plan){
     const trial=cloneBoard(b);
     launch(trial,a,powerLimit(active(m,i)));
     scoring=settle(trial).goal===s;
-   });
+   },spread);
    if(scoring)return true;
   }
   return false
  }
 // Check either an adjacent legal release or a small difference in the
 // perceived contact point. These are probes only, never execution noise.
-function nearbyShot(board,a,p,sign,spread=0){
+function nearbyShot(board,a,p,sign,spread=0,contact=10){
  const trial=cloneBoard(board);
  if(spread){
-  trial[10].x-=spread*sign*Math.sin(a.angle);
-  trial[10].y+=spread*sign*Math.cos(a.angle);
+  trial[contact].x-=spread*sign*Math.sin(a.angle);
+  trial[contact].y+=spread*sign*Math.cos(a.angle);
  }else a={...a,angle:releaseAngle(p,a.angle+sign*angleIncrement(p))};
  launch(trial,a,powerLimit(p));
  return trial;
@@ -839,28 +842,48 @@ function counterThreat(m,board,s,replies,plan,weights){
  }
  return danger;
 }
-function chooseShot(m,level=m.teams[m.turn].manager,weights=defaultWeights,trace=null){
- const side=m.turn,board=perceived(m);restoreDiscs(board);
+// Read the current five after any substitutions. The coach directs play,
+// players recognise the line and judge the contact under fatigue. Neither
+// the club's starting rating nor its opponent sets the search horizon.
+function clubReading(m,side,plan){
+ const {management,adapt,attack,defence}=plan.skills;
+ const coach=.42*management+.18*adapt+.40*(plan.pressure>0?attack:defence);
+ let players=0,count=0;
+ for(let i=side*5;i<side*5+5;i++){
+  const p=active(m,i);
+  if(m.board[i].off21||p.out21||p.fit<=0)continue;
+  players+=.8*modCorePlayers.precision12(p)+.2*modCorePlayers.insight(p);
+  count++;
+ }
+ return count ? .45*coach+.55*players/count : coach;
+}
+// Extra analysis is spent on off-centre contacts and further replies.
+// Everyone can still see the same pitch and try a direct shot or bank.
+function chooseShot(m,level=null,weights=defaultWeights,trace=null){
+ const side=m.turn;
  if(!m.decider&&!m.practice&&m.on[side].every(i=>{
   const p=m.teams[side].roster[i];return p.out21||p.fit<=0;
  }))return {skip21:true,type:'Geen inzetbare energie'};
  const focus=m.ko||modCoreClock.objective19(m,side).stake||m.context?.[side]?.importance>.6;
  const plan20=positionPlan(m,side),opposition=positionPlan(m,1-side);
- // Search breadth, never execution. Market, payroll and people skills do
- // not change a player's decision budget. Keep the explicit test override.
- const matchReading=.42*plan20.skills.management+.18*plan20.skills.adapt+.40*(plan20.pressure>0?plan20.skills.attack:plan20.skills.defence);
- level=clamp(65+.58*(matchReading-65)+(level-m.teams[side].manager),28,99);
+ // The three explicit quick-match settings replace the reading level.
+ level=clamp(level??clubReading(m,side,plan20),1,99);
+ const grid=planningGrid(level),contactSpread=grid/Math.sqrt(6);
+ const board=perceived(m,grid);restoreDiscs(board);
  // A rushed read leaves fewer lines and continuations to compare.
  // Keep the player's real release grid and always check basic shots.
  const {ticks,normal}=modCoreClock.timing(m);
  const study=Math.sqrt(clamp((m.clock.aim||ticks)/Math.max(1,normal),0,1));
- const budget=Math.round((21+(level/100)**2*(focus?47:38))*turnLimit(m)/1030*study);
- const ranked=explore(m,board,side,level,budget,m.kick,weights,plan20,{deep:true,study});
+ const breadth=clamp((level-42)/40,0,1),read=breadth*study;
+ // The coach imagining a reply is still the one doing the reading.
+ const search={level,read,contactSpread};
+ const budget=Math.round((18+breadth*(focus?38:30))*turnLimit(m)/1030*study);
+ const ranked=explore(m,board,side,search,budget,m.kick,weights,plan20,{deep:true});
  const replyTime=modCoreClock.reaction(m,1-side),both=replyTime+modCoreClock.reaction(m,side);
  const left=m.decider||!m.clock?Infinity:boundary(m)-m.clock.elapsed;
  if(trace){
   trace.plan={...plan20};delete trace.plan.ranges;
-  trace.study=study;trace.budget=budget;trace.left=left;trace.trials=ranked.map(e=>({...e.a,score:e.score,goal:e.goal,steps:e.steps}));
+  trace.level=level;trace.grid=grid;trace.study=study;trace.budget=budget;trace.left=left;trace.trials=ranked.map(e=>({...e.a,score:e.score,goal:e.goal,steps:e.steps}));
  }
  const finish=(a,entries=ranked)=>{
   if(trace){
@@ -891,11 +914,14 @@ function chooseShot(m,level=m.teams[m.turn].manager,weights=defaultWeights,trace
   }
   for(const entry of tested){
    const a=entry.a,p=active(m,a.slot);
+   // Moving only the ball in a probe can miss a fragile first contact
+   // in a combination. With time to study it, also vary the approach.
+   const probes=[[contactSpread,10],[0,10]];
+   if(read>.5)probes.push([contactSpread,a.slot]);
+   const samples=1+2*probes.length;
    let scores=1,concede=0,continuation=0;
-   // Judge margins relative to the line of play. A multi-disc combination
-   // may survive changes to the ball position but depend on an exact release.
-   for(const radius of [contactSpread,0])for(const sign of [-1,1]){
-    const trial=nearbyShot(board,a,p,sign,radius);
+   for(const [radius,contact] of probes)for(const sign of [-1,1]){
+    const trial=nearbyShot(board,a,p,sign,radius,contact);
     const {goal,steps}=settle(trial);
     if(goal===side)scores++;
     else if(goal>=0)concede++;
@@ -906,8 +932,8 @@ function chooseShot(m,level=m.teams[m.turn].manager,weights=defaultWeights,trace
    // gets there. Once the ball has a diameter in reserve, save energy.
    const end=entry.copy[10],speed=Math.hypot(end.vx,end.vy);
    const reserve=modCorePhysics.rollDistance(speed,true)*Math.abs(end.vx)/(speed||1);
-   if(trace)entry.robust={scores,concede,samples:5,reserve};
-   entry.score=(scores*(530+120*plan20.chase)-concede*(560+170*plan20.protect)+continuation)/5
+   if(trace)entry.robust={scores,concede,samples,reserve};
+   entry.score=(scores*(530+120*plan20.chase)-concede*(560+170*plan20.protect)+continuation)/samples
                 -effort20(p,a.power)*(1+(100-p.fit)*.04)-8*Math.max(0,1-reserve/(2*BALL));
    // Compare time to the line only among physically simulated finishes.
    // Preserve time for another goal. A final shot can roll past the whistle.
@@ -997,16 +1023,15 @@ function chooseShot(m,level=m.teams[m.turn].manager,weights=defaultWeights,trace
   // Even a gentle pass can leave an opponent unmarked in front of goal.
   const a=entry.a,player=active(m,a.slot);
   if(!m.decider&&(a.power>.50||ourDepth<62||dist(entry.copy[10],board[10])>BALL)){
-   const analysis=clamp((level-48)/34,0,1);
-   const radius=contactSpread*analysis+(1-analysis)*(1.1+(100-modCorePlayers.precision12(player))*.048);
+   const radius=contactSpread*read+(1-read)*(1.1+(100-modCorePlayers.precision12(player))*.048);
    let worst=0,avg=0,concede=0;
    for(const sign of [-1,1]){
     const trial=nearbyShot(board,a,player,sign,radius);
     const {goal,steps}=settle(trial);
     // A kickoff through either goal gives the other team a new kickoff.
     let value=goal<0?surface(trial,side,plan,weights):m.kick?-100:goal===side?150:-360;
-    if(goal<0&&steps+replyTime<left&&analysis>.1&&counterLane321(m,trial,1-side,opposition)){
-     value-=analysis*weights.reply*530;
+    if(goal<0&&steps+replyTime<left&&read>.1&&counterLane321(m,trial,1-side,opposition,contactSpread)){
+     value-=read*weights.reply*530;
      if(trace)entry.counter321=(entry.counter321||0)+1;
     }
     if(!m.kick&&goal===1-side)concede++;
@@ -1020,7 +1045,7 @@ function chooseShot(m,level=m.teams[m.turn].manager,weights=defaultWeights,trace
   // next turn needs both players to aim and both moves to finish.
   const spent=entry.steps+replyTime;
   if(spent>=left)continue;
-  const replies=explore(m,entry.copy,1-side,level,Math.round(6+level*.17*study),false,weights,opposition,{spent});
+  const replies=explore(m,entry.copy,1-side,search,Math.round(10+11*read),false,weights,opposition,{spent});
   const reply=replies[0];if(!reply)continue;
   entry.reply=reply;
   if(!m.kick&&reply.goal<0&&entry.steps+reply.steps+both<left&&(side?W-entry.copy[10].x:entry.copy[10].x)>W*.3){
@@ -1073,7 +1098,7 @@ function chooseShot(m,level=m.teams[m.turn].manager,weights=defaultWeights,trace
  {
   const depth=Math.round(study*clamp(Math.floor((level+(focus?10:0)-45)/12),0,4));
   for(const e of finalists.filter(x=>x.reply?.goal<0&&x.steps+x.reply.steps+both<left).slice(0,depth)){
-   const next=explore(m,e.reply.copy,side,level,Math.round(5+level*.105),false,weights,plan,{spent:e.steps+e.reply.steps+both})[0];
+   const next=explore(m,e.reply.copy,side,search,Math.round(5+level*.105),false,weights,plan,{spent:e.steps+e.reply.steps+both})[0];
    if(!next)continue;
    if(trace)e.follow={...next.a,score:next.score,goal:next.goal};
    e.score+=(next.goal===side?33:next.goal>=0?-40:clamp(next.score*.19,-16,16))*(1+plan.chase*.3);
@@ -1084,7 +1109,7 @@ function chooseShot(m,level=m.teams[m.turn].manager,weights=defaultWeights,trace
  if(!plan.short&&!m.kick&&!m.decider&&!m.practice&&plan.protect>.23&&ourDepth>W*.58&&m.passLog21?.at(-1)?.count!==m.count-2){
   const stay=surface(board,side,plan,weights);
   if(finalists[0].goal!==side&&stay>finalists[0].score+8){
-   const reply=explore(m,board,1-side,level,16,false,weights,opposition)[0];
+   const reply=explore(m,board,1-side,search,16,false,weights,opposition)[0];
    if(reply?.goal<0&&stay-Math.max(0,reply.score)*weights.reply>finalists[0].score+5)return finish({skip21:true,type:'Beurt overslaan'},finalists)
   }
  }
@@ -1094,7 +1119,7 @@ function chooseShot(m,level=m.teams[m.turn].manager,weights=defaultWeights,trace
 }
 
 function direct13(m,trace=null){
- return chooseShot(m,m.teams[m.turn].manager,defaultWeights,trace);
+ return chooseShot(m,null,defaultWeights,trace);
 }
 function simulate(m,levels=null,weights=null){
  ensureClock(m);m.coaches17=[true,true];
@@ -1107,7 +1132,7 @@ function simulate(m,levels=null,weights=null){
    advanceAim(m,Math.max(0,preparation(m)-m.clock.aim));
    if(m.phase!=='aim'||turn!==m.turn||decider!==m.decider)continue;
    autoSub(m,m.turn);
-   shoot(m,chooseShot(m,levels?.[m.turn]??m.teams[m.turn].manager,weights?.[m.turn]??defaultWeights));
+   shoot(m,chooseShot(m,levels?.[m.turn],weights?.[m.turn]??defaultWeights));
   }
   while(m.phase==='rolling')tick(m);
  }

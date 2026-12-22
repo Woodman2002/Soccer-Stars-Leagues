@@ -127,14 +127,19 @@ test('de drie openingen van 2.33.4 spelen met hun oorspronkelijke massa en snelh
 });
 
 test('AI op drie niveaus, schotbaan en herhaling met afgeronde hoeken', () => {
-  for (const [level,steps,goal,final,digest] of [
-    [40,348,-1,2325051041,2257893451],
-    [65,273,-1,1596244176,2757710203],
-    [92,229,-1,1062894105,2259481584]
+  // Keep the 2.37.2 inputs as independent replay fixtures. A change of
+  // decision must never change the course of a previously played shot.
+  for (const [level,steps,goal,final,digest,recorded] of [
+    [null,348,-1,2325051041,2257893451,{slot:0,angle:-.028049934407051724,power:.49609375}],
+    [null,273,-1,1596244176,2757710203,{slot:3,angle:1.0524335389525807,power:1}],
+    [null,229,-1,1062894105,2259481584,{slot:3,angle:1.0131636307827083,power:.8359375}],
+    [40,229,-1,1062894105,2259481584],
+    [65,348,-1,2325051041,2257893451],
+    [92,372,-1,1013955990,2913976919]
   ]) {
     const m = game();
-    const shot = AI.chooseShot(m,level);
-    assert.deepEqual(round.core_ai.chooseShot(game(),level), shot);
+    const shot = recorded??AI.chooseShot(m,level);
+    if(!recorded)assert.deepEqual(round.core_ai.chooseShot(game(),level), shot);
     assert.equal(m.seed, 123);
     assert.equal(M.shoot(m,shot), true);
     for(let i=0; m.phase==='rolling' && i<1200; i++) M.tick(m);
@@ -160,16 +165,16 @@ test('een aftrap die direct het doel in gaat geeft de aftrap aan de andere ploeg
 
 test('volledig duel, identieke simulatie in beide workers en hervatten', () => {
   const auto = AI.simulate(game());
-  assert.deepEqual([auto.winner,auto.score,auto.count],[1,[0,2],9]);
+  assert.deepEqual([auto.winner,auto.score,auto.count],[null,[1,1],11]);
   const m = game();
   M.shoot(m,AI.chooseShot(m,65));
   for (let i=0;i<20;i++) M.tick(m);
   const saved = structuredClone(m);
   const result = AI.simulate(m);
   assert.deepEqual(round.core_ai.simulate(saved),result);
-  assert.deepEqual([result.phase,result.winner,result.score,result.count],['done',null,[1,1],12]);
+  assert.deepEqual([result.phase,result.winner,result.score,result.count],['done',1,[0,1],10]);
   const shots = replay.load21({film21:replay.pack21(result)}).shots20;
-  assert.equal(shots.length,12);
+  assert.equal(shots.length,result.count);
   for (const shot of shots) replay.replayFrames(shot);
 });
 

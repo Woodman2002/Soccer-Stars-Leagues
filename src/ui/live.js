@@ -244,7 +244,7 @@ function startLive(s,finish,leave,seats,coach){
    const slot=view.on[side].findIndex((id,i)=>id!==m.on[side][i]);
    task.swap={slot,index:view.on[side][slot],reason:view.changes.at(-1).reason};
   }
-  const level=s.level??view.teams[side].manager;
+  const level=s.level;
   function finish(a){
    if(job!==task||task.ready||state!==s)return;
    if(!a){

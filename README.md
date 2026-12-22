@@ -2,6 +2,12 @@
 
 Nederlandstalig schijfjesvoetbal met clubcarrière, los duel, pass & play, oefenveld, eigen competitie en landentoernooi. Het spel draait volledig in de browser. GitHub `main` bevat de bron, de bouwstap en één gecontroleerde distributie voor Pages.
 
+## Hoe sterk speelt de tegenstander in 2.38?
+
+Kies **Los duel → Tegenstander → Clubtrainer** voor het niveau dat bij de huidige ploeg hoort. De trainer en de spelers op het veld bepalen samen hoeveel lastige schoten, passes en tegenzetten de computer onderzoekt. Hun inschatting van de bal en de schijven telt vooral bij een dun raakpunt of een lange kaats. Ook een kleine club kan een vrije kans afmaken.
+
+In de carrière verandert het spel met de trainer, de opstelling, de ontwikkeling en de fitheid van de spelers. Bij een eigen beurt kies je zelf de zet. De bediening en de schijfjes werken zoals voorheen. Zie het [spel- en testverslag](docs/verslag-2.38.md) voor de vergelijking met 2.37.2, inclusief de competitiestart met Roda JC.
+
 ## Laatste stadionuitbreiding in 2.37.2
 
 In **Clubbeheer → Accommodatie → Stadion** kun je nu precies tot 150.000 plaatsen uitbreiden. Het laatste project past zich aan de resterende ruimte aan. Als beide opties evenveel plaatsen opleveren, verschijnt alleen de voordeligste. [Voorbeelden en controles](docs/verslag-2.37.2.md).

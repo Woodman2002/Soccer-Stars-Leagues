@@ -42,7 +42,7 @@ globalThis.self = {};
 // Expose the same validation module as the browser for the optional audit.
 // Supply references to shared modules only, without booting the UI in Node.
 function diagnostics(){
-  const refs=['core/players.js','core/match-stats.js','core/formations.js','world/deals.js','world/finance.js','world/coach-talk.js','world/coach-finance.js','world/player-dialogue.js'];
+  const refs=['core/players.js','core/match-stats.js','core/formations.js','world/deals.js','world/finance.js','world/facilities.js','world/coach-talk.js','world/coach-finance.js','world/player-dialogue.js'];
   const aliases=refs.map(path=>{
     const i=modules.indexOf(path);
     assert(i>=0,path);
@@ -94,6 +94,7 @@ function checkClubs() {
   return all.size;
 }
 checkClubs();
+if(audit)assert(audit.storage.validWorld(w),'Ongeldige beginwereld bij de seizoenscontrole');
 assert(w.year <= seasons, 'Doel al bereikt. Verhoog --seasons voor een vervolg.');
 console.log(JSON.stringify({build, seed, seasons, perHalf:w.perHalf, clubs:count, node:process.versions.node}));
 while (w.year <= seasons && steps-- > 0) {
