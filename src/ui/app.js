@@ -54,12 +54,12 @@ function miniRounds21(c){
 const cupRows16=(c,i)=>modWorldCompetitions.decided21(c,'mini:'+i,modWorldCompetitions.table(c.groups[i],c.games.filter(f=>f.group===i),byId));
 const round16=(c,d)=>c.games.some(f=>f.round===d&&f.tie21)?'Beslissingsduels · ronde '+(d-2):d<3?'Groepsfase · ronde '+(d+1):({1:'Finale',2:'Halve finale',4:'Kwartfinale',8:'Achtste finale'})[c.games.filter(f=>f.round===d).length];
 const next16=c=>c.games.find(f=>f.round===c.round&&!f.sc&&[f.h,f.a].includes(c.id));
-function cupMatch16(c,f){
+function cupMatch16(c,f,controls=[]){
  const m=createMatch(startClub(f.h,c.seed),startClub(f.a,c.seed),{ko:f.round>=3,seed:modCoreRandom.hash(c.seed+'/'+c.games.indexOf(f)),perHalf:c.duration});
  m.recordReplays=[f.h,f.a].includes(c.id);m.occasion=c.title+' · '+round16(c,f.round);
  m.context=modWorldStakes.matchContext({teams:byId,fixtures:c.games.map(x=>({...x,type:'intl',code:c.title,day:x.round,ko:x.round>=3})),tournaments:[{title:c.title,places:2,count:1}]},{...f,day:f.round,type:'intl',code:c.title,ko:f.round>=3});
  if(f.round>=3)m.outcomes=[f.h,f.a].map(id=>byId[id].name+(f.tie21?' wint het beslissingsduel':round16(c,f.round)==='Finale'?' wint de titel':' gaat door'));
- return m;
+ return modCoreMatch.setupCoaches(m,controls);
 }
 function record16(f,m){
  if(m.phase==='done'&&m.measure23){
@@ -122,7 +122,10 @@ async function show16(){
 async function play16(){
  const c=cup16,f=next16(c);if(!f)return;
  let state=await read('match/cup16');
- if(!state||state.cupSeed!==c.seed||state.round16!==c.round)state={cupSeed:c.seed,round16:c.round,m:cupMatch16(c,f),controls:c.local?[0,1]:[f.h===c.id?0:1]};
+ if(!state||state.cupSeed!==c.seed||state.round16!==c.round){
+  const controls=c.local?[0,1]:[f.h===c.id?0:1];
+  state={cupSeed:c.seed,round16:c.round,m:cupMatch16(c,f,controls),controls};
+ }
  await put('match/cup16',state);view='live';
  startLive(state,async s=>{dispose();await complete16(s.m)},show16);
 }
@@ -166,7 +169,9 @@ function launchFree(mode,h,a,perHalf=20,level=null,form=null,rule='match'){
  const seed=newSeed(),ta=startClub(h,seed),tb=startClub(a,seed+7);const preset={...forms,...modUiSubstitutions.library21()};if(modCoreFormations.legal(preset[form]))ta.formation=preset[form];
  if(modCoreFormations.legal(preset[launchFree.away21]))tb.formation=preset[launchFree.away21];delete launchFree.away21;
  const m=createMatch(ta,tb,{seed,perHalf,penalties,ko:rule==='ko'||rule==='golden',goldenGoal:rule==='golden',first:mode==='training'?0:undefined});
- m.directSeries=penalties;freeLive({m,controls:mode==='local'||mode==='training'?[0,1]:[0],lab:mode==='training',level});
+ const controls=mode==='local'||mode==='training'?[0,1]:[0];
+ if(!penalties&&mode==='quick')modCoreMatch.setupCoaches(m,controls);
+ m.directSeries=penalties;freeLive({m,controls,lab:mode==='training',level});
  if(mode==='training')liveAction('labreset');
 }
 function config(type){

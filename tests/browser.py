@@ -47,6 +47,15 @@ def run(page, url, directory):
         act("newfree")
         expect(page.locator("#board")).to_be_attached()
 
+    def opening_plans():
+        act("pause")
+        act("opplive")
+        names = page.locator(".reportShape17 > div > b:first-child")
+        expect(names).to_have_count(2)
+        plans = names.all_inner_texts()
+        act("close")
+        return plans
+
     page.goto(url + "?utm_source=test")
     expect(page).to_have_url(url)
     expect(page.locator("#offline")).to_contain_text("Gereed voor offline spelen", timeout=60000)
@@ -126,6 +135,7 @@ def run(page, url, directory):
 
     start("quick")
     expect(page.locator("#arena22")).to_be_visible()
+    assert opening_plans()[1] != "Eigen vorm"
     act("pause")
     act("exitlive")
     start("local", penalty=True)
@@ -195,8 +205,14 @@ def run(page, url, directory):
     act("sim16")
     expect(page.locator(".cup16")).to_contain_text("Groepsfase · ronde 2",timeout=90000)
     assert "game-round.js" in workers
+    act("play16")
+    plans = opening_plans()
+    assert any(name != "Eigen vorm" for name in plans)
+    act("pause")
+    act("exitlive")
+    expect(page.locator('[data-act="play16"]')).to_have_text("Hervatten")
     home()
-    print("OK landentoernooi Copa América en gesimuleerde ronde", flush=True)
+    print("OK landentoernooi Copa América, gesimuleerde ronde en aftrap", flush=True)
 
     page.context.set_offline(True)
     response = page.reload()
@@ -241,6 +257,11 @@ def run(page, url, directory):
     }""", ['psv', 'feyenoord', 'ajaxZang', 'spartaMars', 'telstar', 'ado', 'az', 'nac', 'willemII', 'twenteVak', 'twenteStad', 'twenteHel', 'twenteTrom', 'liverpool', 'dresden', 'realMadrid', 'marseille', 'tribune', 'thuis', 'uit', 'uitbarsting', 'stadiongoal', 'schaam', 'misEen', 'misTwee', 'groningen', 'heracles', 'helmond', 'vitesse', 'graafschap', 'schalke', 'nec', 'spurs', 'manUtd', 'heerenveen', 'utrecht', 'eagles', 'cambuur', 'psvBoeren', 'emmen', 'standard', 'anderlecht', 'brugge', 'vvv', 'denBosch', 'pec', 'eindhoven', 'oss', 'volendam', 'fortuna', 'mvv', 'feyenoordVandaag', 'dordrecht', 'excelsior', 'almere', 'hsv', 'stPauli', 'genk', 'antwerp', 'roma', 'rkc', 'magdeburg', 'bochum', 'hertha', 'stuttgart', 'nuernberg', 'rayo', 'valencia', 'palermo', 'genoa', 'fiorentina', 'portsmouth', 'forest', 'everton', 'villa', 'chelsea', 'manCity', 'strasbourg', 'bastia', 'stvv', 'gladbach', 'werder', 'juve', 'bayern', 'vitoriaSC', 'porto', 'sporting', 'braga', 'bilbao', 'sevilla', 'barca', 'betis', 'atletico', 'atalanta', 'lazio', 'inter', 'milan', 'napoli', 'nantes', 'lyon', 'asse', 'psg', 'lens', 'unionBerlin', 'kaiserslautern', 'koeln', 'frankfurt', 'dortmund', 'charleroi', 'gent', 'unionSG', 'mechelen', 'beerschot', 'sunderland', 'palace', 'westHam', 'arsenal', 'leeds', 'newcastle', 'benfica', 'smallBed', 'fullBed', 'localGoal', 'smallGoal', 'penaltySave', 'lateGoal', 'applause', 'booWhistles'])
     act("setup:cup16")
     expect(page.locator(".cup16")).to_contain_text("Groepsfase · ronde 2")
+    act("play16")
+    assert opening_plans() == plans
+    act("pause")
+    act("exitlive")
+    expect(page.locator('[data-act="play16"]')).to_have_text("Hervatten")
     home()
     start("training")
     act("scenario:direct")

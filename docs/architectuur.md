@@ -139,3 +139,27 @@ De trainer onderzoekt bij een kans de gevoeligheid voor een iets ander raakpunt 
 In de veldproeven van `tests/rolling.test.mjs` rolt een vrije bal met beginsnelheid 290 ongeveer 334 veldeenheden door, tegen 229 in 32.25. Bij een rechte bandkaats met inkomende snelheid 600 is de terugweg 342 tegen 234. De hoekproef in `tests/corners.test.mjs` telt binnen de oorspronkelijke hoekzone 301 van de 1.320 geraakte ballen, tegenover 352 met alleen de ronding en 791 met haakse hoeken. De proef uit `tests/ai-play.test.mjs` met Ajax tegen AZ geeft bij 36 verschillende wedstrijdseeds 14 unieke openingszetten met drie aftrappers. Vóór de aanpassing van de geblokkeerde aftrap waren dat er drie met één speler.
 
 Bij een vergelijking op de fysica van 2.33 wisselden de vorige en nieuwe AI van ploeg per wedstrijdpaar. In 192 korte duels met seeds 72832–72927 won de nieuwe AI 67 keer, speelde 52 keer gelijk en verloor 73 keer. De proef geeft geen duidelijk bewijs van een hogere speelsterkte. In 120 aparte duels van twee minuten met seeds 138432–138491 speelden twee trainers met de nieuwe beslisregels en zoekniveaus 90 en 40. Niveau 90 won 60 duels, speelde 27 keer gelijk en verloor 33 keer. Ook hier wisselden de twee niveaus per paar van ploeg. Deze metingen beschrijven de proeven. Ze bepalen geen kansen in het spel en voorspellen geen uitslagen tegen menselijke spelers.
+
+## Versie 2.33.1
+
+### Opstellingen en spelhervattingen
+
+Bij een nieuw los duel en in een los landentoernooi kiest `core/match.js` met `setupCoaches` uitsluitend voor de computerteams een openingsplan. Bij een carrière behoudt `world/tactics.js` de afspraken met de eigenaar, de menselijke besturing en het geheugen van de trainer. Beide routes passen de plannen samen toe via `applyOpening`. Een geladen wedstrijd houdt zijn bestaande opstelling.
+
+Voor de aftrap kijkt de trainer naar de eigen spelers en de openbare clubsterkte van de tegenpartij. Na de aftrap kunnen de laatst getoonde formatie, herhaalde acties, het spel via de band, de resterende tijd, de totaalscore en het doel van het duel de voorkeur veranderen. Een nieuwe opstelling wordt pas actief bij een geldige spelhervatting. Een ongewijzigde veldbezetting telt bij een rustwissel niet langer als een nieuwe formatie.
+
+`core/formations.js` vergelijkt de huidige bezetting, eerdere plannen van de trainer, de veertien standaardformaties en eigen varianten. De trainer weegt de dekking van het doel, de verdeling over de breedte en de ruimte voor een uitbraak. Bij drie voorbeeldposities op de middenlijn controleert hij of een speler de bal kan bereiken zonder eerst een ploeggenoot te raken. De echte aftrapplek en de plannen van de andere trainer blijven buiten die afweging. De naam en uitleg van een aangepaste formatie gebruiken dezelfde indeling van de linies.
+
+### Wissels
+
+Bij een wissel tijdens een beurt erft de invaller de positie van de schijf. De trainer vergelijkt de winst per combinatie van veldspeler en reserve. Daarbij tellen onder andere fitheid, rol, dekking, schotrichting, bereik en obstakels op de weg naar de bal. Bij een aftrap wordt de rol afgeleid van de positie op de eigen helft. In de rust vergelijkt de trainer volledige vijftallen, inclusief gratis positieruilen. Hij houdt per combinatie van bezette plaatsen en verbruikte wissels de best beoordeelde verdeling bij. De bestaande regels voor uitval, eerdere wissels en resterende wissels blijven gelden. Beide trainers beslissen aan de hand van de laatste openbare vijf.
+
+### Metingen tegenover 2.33
+
+In 300 losse duels met dezelfde teams en aftrappen is de gemiddelde afstand van de vijf uitspelers tot de eigen doellijn gemeten als deel van de hele veldlengte. Voor de drie gelijke intervallen van de clubstijl, van behoudend tot aanvallend, was dat in 2.33 respectievelijk 31,1%, 31,4% en 31,0%. In 2.33.1 was dat 23,6%, 28,1% en 33,1%. De clubs zijn voor elke startwaarde 123, 773 en 72593 in 100 paren gekozen, met clubindexen 71 × i en 57 × i + 15 modulo het aantal deelnemende clubs. De teamseeds zijn 100 × startwaarde + i voor thuis en zeven hoger voor uit, met i van 0 tot 99.
+
+In drie werelden met diezelfde startwaarden is per wereld bij de eerste 100 competitieduels buiten de gebruikersclub c23 een hervatting vergeleken na 85% van de reguliere tijd. Bij een ingestelde 1–0 en aftrap voor de tegenstander stonden gemiddeld 2,95 thuisspelers binnen de eerste 20% van het veld. Bij 0–1 en een eigen aftrap stonden gemiddeld 3,37 thuisspelers op minstens 37% van de veldlengte. Dit zijn afzonderlijke scenario's met ingestelde standen.
+
+Voor de vergelijking van volledige wedstrijden wisselden beide versies per paar van team met dezelfde fysica en dezelfde eerste aftrapper. In 90 paren met seeds 58462–58551 en lengtes 6, 10 en 16 won de nieuwe trainer 74 wedstrijden, speelde 33 keer gelijk en verloor 73 keer. De helft van de paren gebruikte de losse aftrap, de andere helft een vaste traineridentiteit voor beide teams. De vergelijking laat geen overtuigend verschil in speelsterkte zien. De uitkomsten zijn meetgegevens en sturen de AI niet.
+
+`tests/formations.test.mjs` en `tests/substitution.test.mjs` bewaken onder meer de openingskeuze in alle drie de bundels, de rol van de totaalscore, zichtbare en verborgen informatie, invallers met extra bereik en het verrekenen van wissels bij de hervatting. De aftrap en het offline hervatten van een landentoernooi zijn ook opgenomen in `tests/browser.py`.

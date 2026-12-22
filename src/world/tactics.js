@@ -23,11 +23,7 @@ function opening18(w,f,m){
  });
  if(!plans.some(Boolean))return m;
  m.open18=plans;
- plans.forEach((v,s)=>{
-  if(!v)return;
-  m.teams[s].formation=structuredClone(v.points);m.teams[s].shapeName22=v.name;
- });
- m.active21=null;modCoreMatch.resetBoard(m);return m;
+ return modCoreMatch.applyOpening(m,plans);
 }
 function save18(b,points,span=null){
  if(!b?.id||b.id==='me'||!legal(points))return;

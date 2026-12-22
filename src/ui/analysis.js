@@ -20,7 +20,7 @@ function opponentReport(m){
   ['Vrij bereik nu',...m.teams.map((_,s)=>fmt(average(s,p=>freeRange(powerLimit(p))),1)+'%')],
   ['Bedenktijd',...m.teams.map((_,s)=>fmt(playing(s).length*average(s,timeContribution),2)+' s')],['Fitheid',...m.teams.map((_,s)=>fmt(average(s,p=>p.fit))+'%')],['Manager',a.manager,b.manager]];
  const plans=m.teams.map((t,s)=>{
-  const plan=gamePlan(m,s),strong=playing(s).sort((x,y)=>powerLimit(y)-powerLimit(x))[0];
+  const plan=gamePlan(m,s,!m.count&&m.half===1&&m.kick),strong=playing(s).sort((x,y)=>powerLimit(y)-powerLimit(x))[0];
   const anchor=playing(s).sort((x,y)=>y.mass-x.mass)[0];
   const current=m.active21?.[s],absent=m.on[s].map(i=>!!t.roster[i].out21);
   const visible=current&&modCoreFormations.legal(current.points)?'<div class="reportShape17">'+modUiSubstitutions.miniature21(current.points,absent)+'<div><b>'+esc(current.name)+'</b><br>'+(absent.some(Boolean)?playing(s).length+' spelers op het veld.':modUiSubstitutions.describe17(current.points,current.name))+'</div></div>':'';

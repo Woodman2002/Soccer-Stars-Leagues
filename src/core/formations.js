@@ -65,7 +65,11 @@ function restart21(m){
   const t=m.teams[s],plan=m.pending21?.[s];
   if(plan&&legal(plan.points)){
    t.formation=structuredClone(plan.points);
-   (m.shapeEvents21??=[]).push({s,turn:m.count,half:m.half,score:m.score.slice(),on:m.stats?.map(row=>row[3]),name:plan.name,points:plan.points});
+   // A substitution at the break can resubmit the unchanged layout.
+   const last=m.active21[s]?.points;
+   if(!last||!same18(last,plan.points)){
+    (m.shapeEvents21??=[]).push({s,turn:m.count,half:m.half,score:m.score.slice(),on:m.stats?.map(row=>row[3]),name:plan.name,points:plan.points});
+   }
    m.pending21[s]=null;
   }
   const points=teamForm(t);
@@ -96,22 +100,28 @@ function layouts18(b){
 function evidence18(v){
  return clamp(((v.gf-v.ga)*4+v.on-v.against)/(36+v.turns),-.32,.32);
 }
+function shapeLine(points){
+ const depth=points.reduce((a,p)=>a+p[0],0)/5;
+ const deep=points.filter(([x])=>x<.20).length,high=points.filter(([x])=>x>=.37).length;
+ return high>=4?'Alles vooruit':deep>=3&&high?'Counter':depth<.245?'Laag blok':
+  depth>.33?'Hoge druk':high>=3?'Drie voorin':deep>=2&&high>=2?'Dubbel anker':'Middenblok';
+}
 function name18(points,items){
  const preset=Object.keys(forms).find(k=>same18(points,forms[k]));
- const depth=points.reduce((a,p)=>a+p[0],0)/5;
  const left=Math.min(...points.map(p=>p[1])),right=Math.max(...points.map(p=>p[1]));
- const title=preset||((depth<.245?'Laag blok':depth>.33?'Hoge druk':'Middenblok')+' · '+
+ const title=preset||(shapeLine(points)+' · '+
   (right-left<.47?'compact':right-left>.7?'breed':left+right<.9?'links':left+right>1.1?'rechts':'centraal'));
  let name=title,n=2;
  while(items.some(v=>v.name===name))name=title+' '+n++;
  return name;
 }
+function roleAt(x){return clamp((x-.27)*4.8,-1,1)}
 function adapt21(m,s,opening=false){
  if(m.decider||m.series||(!opening&&!m.count&&m.phase!=='break'))return;
  // A manual order survives resuming a game in simulation mode.
  if(m.pending21?.[s]&&!m.pending21[s].automatic)return;
  const t=m.teams[s],plan=modCoreStrategy.gamePlan(m,s,opening);
- const coach=t.boss20,personal=coach?.id&&coach.id!=='me',book=layouts18(coach);
+ const coach=t.boss20,identity=coach?.id??t.formSeed??t.id,book=layouts18(coach);
  const q=clamp(plan.skills.adapt/100,.18,.99)*(.7+.3*plan.flex);
  // Use only the opponent's last visible restart, never a pending change.
  const current=teamForm(t),observed=opening?[]:m.active21?.[1-s]?.points||teamForm(m.teams[1-s]);
@@ -126,41 +136,91 @@ function adapt21(m,s,opening=false){
  const theirWidth=!rival.length ? .18 : rival.reduce((sum,p)=>sum+Math.abs(.5-p[1]),0)/Math.max(1,rival.length);
  // Value an outlet on the open side, but cover the opponent's high
  // players when defending. Use the last restart, never the queued shape.
- const threat=rival.reduce((n,[x])=>n+x*x,0)||1;
- const lean=rival.reduce((n,[x,y])=>n+x*x*(.5-y),0)/threat;
- const shift=q*lean*(plan.protect*.4-plan.chase*.28);
- // Risk-tolerant managers leave outlets while protecting a lead.
- const desired=.29+.089*plan.pressure+.018*plan.stalled-.025*plan.stress+.02*plan.buildup
-  +.044*(plan.riskAppetite-.5)+.018*(plan.direct-.5)*plan.protect;
- const width=.19+.07*plan.banks+.035*plan.chase-.035*plan.protect+(.18-theirWidth)*q*.4
-  +.074*(plan.direct-.5)+.03*(plan.riskAppetite-.5);
- // A manager's characteristic risk and directness affect spacing. Keep
- // an outlet for a counter and a route back to goal when attacking.
- const span=.20+.105*plan.direct+.035*plan.protect;
+ const marked=plan.mark>=0?observed[plan.mark%5]:null;
+ const weight=p=>p[0]**2*(p===marked?1+plan.repeated:1);
+ const threat=rival.reduce((n,p)=>n+weight(p),0)||1;
+ const lean=rival.reduce((n,p)=>n+weight(p)*(.5-p[1]),0)/threat;
+ // During the break the turn still refers to the previous half.
+ const kickoff=(m.phase==='break'?(m.half===3?m.first:1-m.first):m.turn)===s;
+ const shift=q*lean*(plan.protect*.4-plan.chase*.28+.15*plan.repeated);
+ const style=(t.style??.5)-.5;
+ // A direct coach can defend a lead with a high outlet. A rival that
+ // presses repeatedly leaves extra space behind the first line.
+ const counter=plan.protect*(.66*plan.direct+.34*plan.riskAppetite+.25*plan.press);
+ const desired=clamp(.281+.041*counter+.129*plan.pressure+.048*style+.019*plan.stalled-.021*plan.stress
+  +.016*plan.buildup+.042*(plan.riskAppetite-.5)+(kickoff?.009:-.009),.17,.392);
+ const width=clamp(.167+.072*plan.banks+.043*plan.block+.018*plan.chase-.032*plan.protect+
+  (.18-theirWidth)*q*.4+.085*(plan.direct-.5)+.028*(plan.riskAppetite-.5),.105,.247);
+ const span=.218+.097*plan.direct+.018*plan.protect+.085*counter;
+ const {W,H,BALL,R,GOAL}=modCorePhysics;
+ const range=players.map(p=>p.out21?0:modCorePhysics.rollDistance(modCorePlayers.powerLimit(p)));
+ const centre=forward.reduce((a,b)=>a+b)/playing;
+ // Can a player actually reach a loose ball without first hitting a
+ // teammate? Sample the centre and both sides, never a future kickoff draw.
+ function access(points,y){
+  let best=0;
+  for(let k=0;k<5;k++){
+   if(!range[k])continue;
+   const [x0,y0]=points[k],dx=(.5-x0)*W,dy=(y-y0)*H;
+   const distance=Math.sqrt(dx*dx+dy*dy);
+   if(distance>range[k]+R+BALL)continue;
+   const run=Math.max(0,distance-R-BALL);
+   let space=1;
+   for(let j=0;j<5;j++){
+    if(j===k||players[j].out21)continue;
+    const u=(points[j][0]-x0)*W,v=(points[j][1]-y0)*H;
+    const along=clamp((dx*u+dy*v)/distance,0,run);
+    const a=u-dx*along/distance,b=v-dy*along/distance;
+    space=Math.min(space,clamp((Math.sqrt(a*a+b*b)-2*R+4)/14,0,1));
+   }
+   best=Math.max(best,space*(.4+.6*dx/distance)*(1-.55*run/range[k]));
+  }
+  return best;
+ }
+ // Measure cover on paths to both posts and the middle from midfield.
+ // Two players screening the same line cannot increase its coverage.
+ function screen(points){
+  let covered=0;
+  for(const post of [BALL-GOAL,0,GOAL-BALL]){
+   let margin=0;
+   for(let k=0;k<5;k++){
+    if(players[k].out21)continue;
+    const [x,y]=points[k];
+    const gap=Math.abs((y-.5)*H-post*(1-2*x));
+    margin=Math.max(margin,clamp((R+BALL+8-gap)/20,0,1)*(1-x));
+   }
+   covered+=margin;
+  }
+  return covered/3;
+ }
  const cost=points=>{
-  let d=0,w=0,align=0,lanes=0,keeper=Infinity,cover=0,high=0,low=1;
+  let d=0,w=0,align=0,lanes=0,keeper=Infinity,cover=0,high=0,low=1,balance=0;
   for(let k=0;k<5;k++){
    if(players[k].out21)continue;
    const [x,y]=points[k];
    high=Math.max(high,x);low=Math.min(low,x);
-   d+=x/playing;w+=Math.abs(y-.5)/playing;
-   align+=forward[k]*(x-.265)/360;
-   let free=1;
+   d+=x/playing;w+=Math.abs(y-.5)/playing;balance+=(y-.5)/playing;
+   align+=(forward[k]-centre)*roleAt(x)/1700;
+   let free=rival.length?.18:0;
    for(const p of rival)free=Math.min(free,Math.abs(1-p[1]-y));
    lanes+=free*x/playing;
-   keeper=Math.min(keeper,Math.hypot(x,.5-y));
+   keeper=Math.min(keeper,Math.hypot(x,1.35*(.5-y)));
   }
-  for(const [rx,ry] of rival){
-   let gap=1;
+  for(const opponent of rival){
+   const [rx,ry]=opponent;let gap=1;
    for(let k=0;k<5;k++)if(!players[k].out21){
     const [x,y]=points[k];
-    // Distance from the line joining this attacker to the goal centre.
     const lane=.5+(.5-ry)*x/(1-rx);
     gap=Math.min(gap,Math.abs(y-lane));
    }
-   cover+=rx*rx*gap/threat;
+   cover+=weight(opponent)*gap/threat;
   }
-  return Math.abs(d-desired)*2+Math.abs(w-width)+q*((.12+.05*plan.protect)*keeper-align-lanes*.7+cover*plan.protect+(playing>=4?.25*Math.abs(high-low-span):0));
+  const reach=(access(points,.5)*(kickoff?2:1)+access(points,.32)+access(points,.68))/(kickoff?4:3);
+  const shield=screen(points)*(.083+.117*plan.protect+.053*plan.hard+.048*plan.press);
+  const outlet=counter*Math.min(.16,Math.max(0,high-.275));
+  return 1.8*Math.abs(d-desired)+.82*Math.abs(w-width)+.48*Math.abs(balance-shift)
+   +q*((.17+.09*plan.protect)*keeper-align-lanes*.52+cover*(.22+plan.protect)-shield-.55*outlet
+     -reach*(.15+.09*plan.chase+(kickoff?.085:0))+(playing>=4?.25*Math.abs(high-low-span):0));
  };
  // Compare remembered shapes, stock options and new designs under the
  // same spatial criteria. Slot assignment is recalculated from today's five.
@@ -191,38 +251,36 @@ function adapt21(m,s,opening=false){
  // Developing a new variant needs a meaningful tactical reason. A coach
  // who already knows a similar setup can simply reuse it with today's five.
  const familiar={points:other,entry:source,value:best};
- for(const preset of Object.values(forms)){
-  const entry=book.find(v=>same18(v.points,preset));
-  consider(preset,entry);
- }
- const seed=other;
- for(const points of [current,seed]){
+ // Develop each line around the role of the deepest player. Keeping
+ // the cover close to goal permits a press without advancing all five.
+ for(const points of [current,...Object.values(forms)]){
+  const entry=book.find(v=>same18(v.points,points));
+  consider(assign(points),entry);
   const depth=points.reduce((sum,p)=>sum+p[0]/5,0);
   const spread=points.reduce((sum,p)=>sum+Math.abs(p[1]-.5)/5,0);
   const factor=clamp(width/Math.max(.05,spread),.70,1.35);
-  const developed=points.map(([x,y],k)=>clampPoint(x+(desired-depth)*(.5+.5*q)+q*forward[k]*.0015,.5+(y-.5)*factor));
+  const delta=(desired-depth)*(.5+.5*q);
+  const developed=assign(points.map(([x,y])=>clampPoint(x+delta*(x<.17?.55:1.12),.5+(y-.5)*factor)));
   consider(developed);
+  if(q>.35)consider(developed.map(([x,y])=>clampPoint(x,1-y)));
   if(Math.abs(shift)>.004)consider(developed.map(([x,y])=>clampPoint(x,y+shift)));
-  if(q>.35){
-   consider(points.map(([x,y])=>clampPoint(x,1-y)));
-   consider(assign(legal(developed)?developed:points));
-  }
  }
- if(personal&&playing>=4){
-  // Free coordinate search, independent of formation names and match RNG.
-  // Different coaches explore different lanes. Never displace live pieces.
-  const rng=random(modCoreRandom.hash(coach.id+'/ruimte/'+plan.mode));
-  const lane=rng()<.5?1:-1;
+ if(identity!=null&&identity!=='me'&&playing>=4){
+  const rng=random(modCoreRandom.hash(identity+'/ruimte/'+plan.mode));
+  // Explore staggered lines outside the library. One player covers the
+  // centre while the width of the support and the outlet can differ.
   for(let n=0;n<3+Math.floor(q*5);n++){
-   const space=clamp(width*(1.15+.55*rng()),.16,.41),tilt=(rng()-.5)*.11+shift;
-   const candidate=order.map((_,i)=>{
-    const u=i/(playing-1)-.5;
-    const flank=i===0?0:(i%2?lane:-lane);
-    return clampPoint(desired+u*span+(rng()-.5)*.105,
-     .5+tilt+flank*space*(.4+.62*rng())+(rng()-.5)*.12);
-   });
+   const flank=rng()<.5?1:-1,back=desired-span*.55,front=desired+span*.45;
+   const rear=width*(.72+.65*rng()),wide=width*(1.12+.78*rng());
+   const step=(rng()-.5)*.11;
+   const candidate=[[back,.5+shift*.35],[desired-.064,.5+shift+rear*flank],
+    [desired-.064+step,.5+shift-rear*flank],[front-step,.5+shift-wide*flank],
+    [front+step,.5+shift+wide*flank]];
+   // With four players try the single support on either flank.
+   if(playing===4)candidate.splice(1+n%2,1);
    const layout=current.slice();
-   order.forEach((slot,i)=>layout[slot]=candidate[i]);consider(layout);
+   order.forEach((slot,i)=>layout[slot]=clampPoint(...candidate[i]));
+   consider(layout);
   }
   // Improve a promising layout one disc at a time. The original remains in
   // the book until the derivative is actually used or wins a training trial.
@@ -253,5 +311,5 @@ function adapt21(m,s,opening=false){
  }else if(m.pending21?.[s]&&cost(m.pending21[s].points)>base)plan21(m,s,null);
 }
 
-return {validBook18,layouts18,maxBook18,same18,name18,evidence18,mirror17,clampPoint,forms,legal,teamForm,label21,plan21,restart21,adapt21};
+return {shapeLine,roleAt,validBook18,layouts18,maxBook18,same18,name18,evidence18,mirror17,clampPoint,forms,legal,teamForm,label21,plan21,restart21,adapt21};
 })();

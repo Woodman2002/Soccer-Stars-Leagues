@@ -42,7 +42,10 @@ function gamePlan(m,s,opening=false){
  // starting five and the other coach's choice have not been revealed.
  // Preserve the existing contribution of each of the two relevant
  // attributes instead of doubling their influence when using their mean.
- const gap=opening?0:clamp((fieldStrength(m,s)-fieldStrength(m,other))/38,-1,1);
+ const publicLevel=t=>t.prestige??t.rating;
+ const own=publicLevel(team),opponent=publicLevel(m.teams[other]);
+ const gap=opening?(Number.isFinite(own-opponent)?clamp((own-opponent)/28,-1,1):0):
+  clamp((fieldStrength(m,s)-fieldStrength(m,other))/38,-1,1);
  const skills=m.teams[s].staff20||staff20(m.teams[s]),hist=m.play20?.[other]||[],n=hist.length;
  const read=n>=4?clamp((.64*skills.adapt+.36*skills.management-25)/68,.08,1)*(.65+.35*flex):0;
  const banks=read*hist.filter(x=>x[0]).length/(n||1),hard=read*hist.filter(x=>x[1]).length/(n||1);

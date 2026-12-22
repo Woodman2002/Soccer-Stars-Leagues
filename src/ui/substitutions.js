@@ -218,11 +218,11 @@ function describe17(points,name){
  const same=k=>points.every(([x,y])=>forms[k].some(([a,b])=>x===a&&y===b));
  const key=Object.keys(types17).find(same);
  if(key)return '<b>'+types17[key][0]+'</b> · '+types17[key][1];
- const depth=points.reduce((n,[x])=>n+x,0)/5;
  const ys=points.map(p=>p[1]),spread=Math.max(...ys)-Math.min(...ys);
- const style=depth<.225?'Diep terug':depth>.33?'Hoog op het veld':'Middenblok';
+ const style=modCoreFormations.shapeLine(points);
  const back=Math.min(...points.map(([x,y])=>Math.hypot(x*840,(y-.5)*480)));
- return '<b>'+style+'</b> · '+(spread<.44?'Korte lijnen, met ruimte langs de boarding.':spread>.69?'Veel breedte, met langere afstanden tussen de flanken.':back>170?'Dicht bij de middenlijn, met ruimte achter de verdediging.':'Dekking voor het doel, met meer afstand tot de middenlijn.');
+ const heading=name?.startsWith(style+' · ')?'':'<b>'+style+'</b> · ';
+ return heading+(spread<.47?'Korte lijnen, met ruimte langs de boarding.':spread>.7?'Veel breedte, met langere afstanden tussen de flanken.':back>170?'Dicht bij de middenlijn, met ruimte achter de verdediging.':'Dekking voor het doel, met meer afstand tot de middenlijn.');
 }
 function player17(p,slot){
  if(!p||p.out21)return 'Deze plek is onbezet.';

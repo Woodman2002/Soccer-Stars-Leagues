@@ -27,6 +27,21 @@ function createMatch(home,away,options={}){
  m.teams.forEach((t,s)=>m.on[s]=t.roster.slice(0,5).map((_,i)=>i));
  resetBoard(m);if(options.penalties)beginSeries(m);return m;
 }
+// Only at creation, with both coaches looking at the same public situation.
+// The career prepares its own plans, including instructions from the owner.
+function setupCoaches(m,controls){
+ if(m.count||m.phase!=='aim'||!m.kick||m.clock.aim||m.practice||m.series||m.pending21||m.open18)return m;
+ const plans=m.teams.map((_,s)=>controls.includes(s)?null:modCoreFormations.adapt21(m,s,true));
+ return applyOpening(m,plans);
+}
+function applyOpening(m,plans){
+ if(!plans.some(Boolean))return m;
+ plans.forEach((v,s)=>{
+  if(!v)return;
+  m.teams[s].formation=structuredClone(v.points);m.teams[s].shapeName22=v.name;
+ });
+ m.active21=null;resetBoard(m);return m;
+}
 function active(m,slot){const side=slot<5?0:1;return m.teams[side].roster[m.on[side][slot%5]]}
 function resetBoard(m){
  modCoreFormations.restart21(m);
@@ -305,11 +320,13 @@ function setBreakLineup(m,s,ids,formation,reason='Rust'){
  if(m.phase!=='break'||![0,1].includes(s)||!Array.isArray(ids)||ids.length!==5||new Set(ids).size!==5||
   ids.some(i=>!Number.isInteger(i)||!m.teams[s].roster[i])||!legal(formation))return false;
  // Keep the original five until play resumes. Draft edits never create appearances.
+ const original=m.breakDraft?.[s]?.on||m.on[s];
+ if(ids.some(i=>m.used[s].includes(i)||m.teams[s].roster[i].out21&&!original.includes(i))||
+   ids.filter(i=>!original.includes(i)).length>remainingSubs(m,s)||
+   original.some(i=>m.teams[s].roster[i].out21&&!ids.includes(i)))return false;
  const draft=m.breakDraft??=[null,null];
- draft[s]??={on:m.on[s].slice(),form:teamForm(m.teams[s])};
+ draft[s]??={on:original.slice(),form:teamForm(m.teams[s])};
  draft[s].reason=reason;
- if(ids.some(i=>m.used[s].includes(i))||ids.filter(i=>!draft[s].on.includes(i)).length>remainingSubs(m,s)||
-   draft[s].on.some(i=>m.teams[s].roster[i].out21&&!ids.includes(i)))return false;
  m.on[s]=ids.slice();
  const pending=m.pending21?.[s],activePlan=m.active21?.[s],carry=pending||activePlan;
  modCoreFormations.plan21(m,s,formation,carry&&JSON.stringify(carry.points)===JSON.stringify(formation)?carry.name:undefined);
@@ -341,6 +358,69 @@ function substitute(m,side,slot,index,reason='Wissel'){
  if(!m.used[side].includes(out))m.used[side].push(out);
  m.on[side][slot]=index;m.subs[side]++;refreshMass(m,side);return true;
 }
+// A change of position is free at half-time. Compare complete fives,
+// including moves which put a starter into a role vacated by a team-mate.
+// Each state records occupied slots and the number of reserves selected.
+function breakFive(m,s,form,plan,grade,bench){
+ const on=m.on[s],roster=m.teams[s].roster,limit=remainingSubs(m,s);
+ const roles=form.map(([x])=>modCoreFormations.roleAt(x));
+ const continuity=3-2*plan.flex+Math.max(0,.6-modCoreClock.progress(m))*6;
+ const vacant=on.reduce((mask,i,k)=>roster[i].out21?mask|(1<<k):mask,0);
+ const scores=new Float64Array(32*(limit+1)).fill(-Infinity),paths=[];
+ scores[vacant]=0;
+ for(const i of on.concat(bench)){
+  const player=roster[i];if(player.out21)continue;
+  const slot=on.indexOf(i),reserve=slot<0;
+  if(reserve&&!limit)break;
+  // Keeping a healthy starter saves an option. Injuries reduce that value.
+  const keep=reserve?0:(player.hurt21||player.fit<63)?.4:continuity;
+  const values=roles.map((role,k)=>grade(i,role)+keep-(!reserve&&slot!==k?.125:0));
+  for(let n=reserve?limit-1:0;n>=0;n--)for(let mask=30;mask>=0;mask--){
+   const from=32*n+mask;if(scores[from]===-Infinity)continue;
+   for(let k=0;k<5;k++){
+    if(mask&(1<<k))continue;
+    const target=from+(1<<k)+(reserve?32:0),score=scores[from]+values[k];
+    if(score>scores[target]+1e-8){
+     scores[target]=score;paths[target]={prev:paths[from],i,k};
+    }
+   }
+  }
+ }
+ let best=31;
+ for(let n=1;n<=limit;n++){
+  const index=32*n+31;
+  if(n===limit&&m.ko)scores[index]-=1.1*(1-plan.riskAppetite);
+  if(scores[index]>scores[best]+1e-8)best=index;
+ }
+ const ids=on.slice();
+ for(let row=paths[best];row;row=row.prev)ids[row.k]=row.i;
+ return ids;
+}
+// The player inherits the disc's actual position. A direct approach to the
+// ball matters more when the lane is open and points toward the far goal.
+function liveRole(m,s,k){
+ const disc=m.board[5*s+k],ball=m.board[10],own=s?W:0;
+ const depth=(s?W-disc.x:disc.x)/W;
+ if(m.kick)return {role:modCoreFormations.roleAt(depth),lane:0,run:0};
+ const dx=ball.x-disc.x,dy=ball.y-disc.y,length=Math.hypot(dx,dy)||1;
+ const run=Math.max(0,length-disc.r-ball.r),ux=dx/length,uy=dy/length;
+ const gx=W-own-ball.x,gy=H/2-ball.y;
+ let lane=clamp((ux*gx+uy*gy)/Math.max(1,Math.hypot(gx,gy)),0,1);
+ for(let j=0;j<10&&lane>0;j++){
+  const d=m.board[j];if(d===disc||d.off21)continue;
+  const x=d.x-disc.x,y=d.y-disc.y,along=clamp(x*ux+y*uy,0,run);
+  const gap=Math.hypot(x-along*ux,y-along*uy)-disc.r-d.r;
+  lane*=clamp(1+gap/disc.r,0,1);
+ }
+ const depthBall=Math.abs(ball.x-own);
+ const line=H/2+(ball.y-H/2)*depth*W/Math.max(1,depthBall);
+ const cover=depth*W<depthBall?clamp(1-Math.abs(disc.y-line)/(disc.r+GOAL),0,1):0;
+ // One deflection can carry a forward back to their own goal. Blend
+ // today's visible assignment with actual opportunities on this turn.
+ const start=m.active21?.[s]?.points?.[k]?.[0]??depth;
+ const role=.4*modCoreFormations.roleAt(start)+.6*(2*depth-1+lane-cover);
+ return {role:clamp(role,-1,1),lane,run};
+}
 function autoSub(m,s){
  let visible=m;
  if(m.phase==='break'){
@@ -357,9 +437,11 @@ function autoSub(m,s){
   if(draft)(m.pending21??=[null,null])[s]=visible.pending21[s]??null;
  }
  const rest=m.phase==='break',elapsed=m.clock.elapsed/m.clock.regular;
- if(!rest&&(m.phase!=='aim'||m.turn!==s||elapsed<.30||m.count<5||!remainingSubs(m,s)))return false;
+ if(!rest&&(m.phase!=='aim'||m.turn!==s||!m.count||!remainingSubs(m,s)))return false;
  const team=m.teams[s],plan=gamePlan(visible,s),on=m.on[s];
- const scene=team.line14,grades=[];
+ const bench=team.roster.map((p,i)=>i).filter(i=>!m.used[s].includes(i)&&!on.includes(i)&&!team.roster[i].out21);
+ if(!rest&&!bench.length)return false;
+ const scene=team.line14,grades=[],read=plan.skills.adapt/100;
  const grade=(i,role=0)=>{
   const player=team.roster[i];
   if(player.out21)return -Infinity;
@@ -382,65 +464,45 @@ function autoSub(m,s){
    const fatigue=exposure+tired*.12+(future+protect)*(1.25-importance*.5);
    const order=(scene?.rest?.includes(player.id)?2:0)*(1-importance*.5);
    row=grades[i]={base:base+evidence-caution*fatigue+minutes-order+(p.time-1.8)*1.5,
-    attack:(p.power+p.aim)/2-base,anchor:p.mass-base};
+    attack:(p.power+p.aim)/2-base,anchor:p.mass-base,p};
   }
-  return row.base+(.15+plan.chase*.22+Math.max(0,role)*.14)*row.attack
-    +(.10+plan.protect*.26+Math.max(0,-role)*.15)*row.anchor;
+  const position=role*(.12+.09*read);
+  return row.base+(.15+plan.chase*.22+position)*row.attack
+    +(.10+plan.protect*.26-position)*row.anchor;
  };
  if(rest){
   const form=m.pending21?.[s]?.points||teamForm(team);
-  const ids=on.slice(),options=team.roster.map((p,i)=>i).filter(i=>!on.includes(i)&&!m.used[s].includes(i)&&!team.roster[i].out21);
-  // Score an actual pairing in the planned shape. A fresh anchor may be
-  // a better option for defending a lead than a more highly rated finisher.
-  const role=k=>clamp((form[k][0]-.27)*4.8,-1,1);
-  for(let n=0;n<remainingSubs(m,s)&&options.length;n++){
-   let best=null;
-   ids.forEach((i,k)=>{
-    if(!on.includes(i)||team.roster[i].out21)return;
-    const player=team.roster[i],need=player.hurt21||player.fit<63;
-    const protect=remainingSubs(m,s)-n===1&&m.ko?1.1*(1-plan.riskAppetite):0;
-    const cost=need?.4:3-2*plan.flex+Math.max(0,.6-elapsed)*6+protect;
-    for(const j of options){
-     const gain=grade(j,role(k))-grade(i,role(k))-cost;
-     if(!best||gain>best.gain)best={j,k,gain};
-    }
-   });
-   if(!best||best.gain<=0)break;
-   ids[best.k]=best.j;options.splice(options.indexOf(best.j),1);
-  }
-  // Improve the allocation of existing players only where both options,
-  // considered together, beat keeping their places. Keep vacant discs fixed.
-  for(let a=0;a<ids.length;a++)for(let b=a+1;b<ids.length;b++){
-   const i=ids[a],j=ids[b];if(team.roster[i].out21||team.roster[j].out21)continue;
-   if(grade(j,role(a))+grade(i,role(b))>grade(i,role(a))+grade(j,role(b))+.25)
-    [ids[a],ids[b]]=[j,i];
-  }
-  return setBreakLineup(m,s,ids,form,plan.mode);
+  return setBreakLineup(m,s,breakFive(m,s,form,plan,grade,bench),form,plan.mode);
  }
- if(m.lastSub?.[s]!=null&&m.count-m.lastSub[s]<5)return false;
- const bench=team.roster.map((p,i)=>i).filter(i=>!m.used[s].includes(i)&&!on.includes(i)&&!team.roster[i].out21);
+ const left=Math.max(0,modCoreClock.boundary(m)-m.clock.elapsed);
+ const late=m.half>1&&left<2*modCoreClock.turnLimit(m);
+ const option=(remainingSubs(m,s)===1&&!late?1.6:0)*(1.3-.7*elapsed);
+ const recent=m.lastSub?.[s]==null?0:Math.max(0,5-(m.count-m.lastSub[s]));
  let best=null;
  on.forEach((i,k)=>{
-  if(team.roster[i].out21)return;const x=m.board[5*s+k].x,role=(s?1-x/840:x/840)*2-1;
+  if(team.roster[i].out21)return;
+  const {role,lane,run}=liveRole(m,s,k);
+  const current=grade(i,role),outgoing=grades[i].p,emergency=team.roster[i].hurt21||outgoing.fit<63;
+  const reach=p=>lane?clamp(.5+(modCorePhysics.rollDistance(p.speed)-run)/(2*R),0,1):0;
+  const opening=lane*read*(3+5*plan.chase),access=reach(outgoing);
   for(const j of bench){
-   const gain=grade(j,role)-grade(i,role);
-   if(!best||gain>best.gain)best={j,k,gain,i};
+   const value=grade(j,role),reserve=grades[j].p;
+   const tactical=Math.abs(plan.pressure)*Math.max(0,(plan.pressure>0?reserve.power-outgoing.power:reserve.mass-outgoing.mass)*.05);
+   const continuity=(outgoing.fit>83?1.9:.7)*(1.55-plan.flex)+Math.max(0,(outgoing.aim-reserve.aim)*.035);
+   const threshold=continuity+option+Math.max(0,.70-elapsed)*8+recent-tactical;
+   const recovery=(team.policy21?.rest||0)*Math.max(0,reserve.fit-outgoing.fit);
+   // Compare net gains, so a costly change elsewhere cannot rule out a
+   // useful replacement for an injured or exhausted player.
+   const gain=value-current+opening*(reach(reserve)-access)+recovery-(emergency?Math.min(threshold,.45):threshold);
+   if(gain>0&&(!best||gain>best.gain))best={j,k,gain,i};
   }
  });
  if(!best)return false;
- const outgoing=modCorePlayers.effective12(team.roster[best.i]),reserve=modCorePlayers.effective12(team.roster[best.j]);
- const emergency=team.roster[best.i].hurt21||outgoing.fit<63;
- const left=Math.max(0,modCoreClock.boundary(m)-m.clock.elapsed);
- const late=m.half>1&&left<2*modCoreClock.turnLimit(m);
- const tactical=Math.abs(plan.pressure)*Math.max(0,(plan.pressure>0?reserve.power-outgoing.power:reserve.mass-outgoing.mass)*.05);
- const continuity=(outgoing.fit>83?1.9:.7)*(1.55-plan.flex)+Math.max(0,(outgoing.aim-reserve.aim)*.035);
- const option=(remainingSubs(m,s)===1&&!late?1.6:0)*(1.3-.7*elapsed);
- const threshold=continuity+option+Math.max(0,.70-elapsed)*8-tactical;
- if(best.gain+(team.policy21?.rest||0)*Math.max(0,reserve.fit-outgoing.fit)<(emergency?Math.min(threshold,.45):threshold))return false;
- const ok=substitute(m,s,best.k,best.j,team.roster[best.i].fit<75?'Vermoeidheid':plan.mode);
+ const out=team.roster[best.i];
+ const ok=substitute(m,s,best.k,best.j,out.hurt21?'Blessure':out.fit<75?'Vermoeidheid':plan.mode);
  if(ok)(m.lastSub??=[null,null])[s]=m.count;
  return ok;
 }
 
-return {active,advanceAim,physical21,contact12,injured21,chargeField21,skip21,autoSub,createMatch,maxSubs,remainingSubs,resetBoard,resumeHalf,setBreakLineup,shoot,substitute,tick};
+return {setupCoaches,applyOpening,active,advanceAim,physical21,contact12,injured21,chargeField21,skip21,autoSub,createMatch,maxSubs,remainingSubs,resetBoard,resumeHalf,setBreakLineup,shoot,substitute,tick};
 })();
