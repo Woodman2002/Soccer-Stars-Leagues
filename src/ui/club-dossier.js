@@ -22,11 +22,18 @@ function boardDecision11(w,id){
 }
 function clubDossier(w,team,tab,fixtureRow){
  const id=team.id,teamAct='clubpage:'+id+':';
- const head='<div class="club-profile">'+crest(team,'club-emblem')+'<div>'+esc(team.country)+' · '+esc(divName(team.division))+'<br>Manager '+team.manager+' · basisrating '+quality(team).toFixed(1).replace('.',',')+'</div></div>';
- const names={squad:'Selectie',schedule:'Wedstrijden',staff:'Trainer',money:'Financiën',history:'Clubarchief',directie:'Bestuur'};
- const nav='<div class="pills">'+Object.entries(names).map(([k,label])=>btn(teamAct+k,label,k===tab?'sel':'')).join('')+'</div>';
+ const profile=!w.custom&&w.globe20;
+ const head=profile?modUiPrestige.head(w,team):'<div class="club-profile">'+crest(team,'club-emblem')+'<div>'+esc(team.country)+' · '+esc(divName(team.division))+'<br>Manager '+team.manager+' · basisrating '+quality(team).toFixed(1).replace('.',',')+'</div></div>';
+ const names={...(profile?{identity:'Club',prestige:'Prestige',honours:'Erelijst'}:{}),squad:'Selectie',schedule:'Wedstrijden',staff:'Trainer',money:'Financiën',history:'Clubarchief',directie:'Bestuur'};
+ const tabs=Object.entries(names).map(([k,label])=>btn(teamAct+k,label,k===tab?'sel':''));
+ const nav=profile?'<div class="prTabs">'+tabs.slice(0,3).join('')+'</div>'+
+  '<details class="prMore"'+(['identity','prestige','honours'].includes(tab)?'':' open')+'><summary>Meer clubgegevens</summary><div class="pills">'+tabs.slice(3).join('')+'</div></details>':
+  '<div class="pills">'+tabs.join('')+'</div>';
  let html='';
- if(tab==='directie'&&team.board20){
+ if(profile&&tab==='identity')html=modUiPrestige.identity(w,team);
+ else if(profile&&tab==='prestige')html=modUiPrestige.explanation(w,team);
+ else if(profile&&tab==='honours')html=modUiPrestige.honours(w,team);
+ else if(tab==='directie'&&team.board20){
    const b=team.board20;html='<h3>'+esc(b.name)+'</h3><p>'+esc(team.owner20)+' · '+esc(modWorldDeals.vision20(b))+'</p><p>Supportersvertrouwen '+Math.round(team.support20)+'/100</p>'+btn('boss20:'+id,'Profiel trainer');
    html+='<div class="board11"><h3>Koers van het bestuur</h3><div class="policy20">'+[['Risico','risk'],['Ambitie','ambition'],['Financieel inzicht','finance'],['Snel resultaat','immediate']].map(([label,key])=>'<div><small>'+label+'</small><b>'+Math.round(b[key]*100)+'/100</b><meter min="0" max="1" value="'+Number(b[key])+'"></meter></div>').join('')+'</div>'+boardDecision11(w,id)+"</div>";
   }else if(tab==='schedule'){
@@ -64,6 +71,7 @@ function clubDossier(w,team,tab,fixtureRow){
   html=squadTable(w,team);
  }
  modal(team.name,head+nav+html);
+ document.querySelector('#sheet .sheetbody').scrollTop=0;
 }
 
 return {clubDossier};

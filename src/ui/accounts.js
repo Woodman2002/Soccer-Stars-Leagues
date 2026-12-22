@@ -156,7 +156,7 @@ function accounts(w,t){
 function financesOf(w,team){
  const money=h=>h.clubs?.[team.id]?.money??h.unrankedMoney22?.[team.id];
  const years=w.history.filter(money);
- return '<div class="metrics">'+metric('Clubkas',cash(team.cash))+metric('Prestige',Math.round(team.prestige))+'</div>'+accounts(w,team)+
+ return '<div class="metrics">'+metric('Clubkas',cash(team.cash))+metric('Spelreputatie',Math.round(team.prestige))+'</div>'+accounts(w,team)+
   (years.length?'<h3>Club door de jaren</h3>'+years.map(h=>{
    const [balance,wages,eu,income,fees,rescue,investment]=money(h);
    const note=h.clubs?.[team.id]?.money?'':' · geen inschrijving';

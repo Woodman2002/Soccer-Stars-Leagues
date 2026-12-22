@@ -231,6 +231,7 @@ function createWorld(club='c0',seed=1,custom=null){
  modWorldDeals.init17(w);modWorldDeals.init20(w);birthdays(w,true);initNations(w);setupSeason(w);setupInternational(w);setObjective(w);hall32.sync(w);inviteFriendly(w);
  if(free){w.private21.available34=true;note(w,'Je bent beschikbaar als hoofdtrainer. Volg vacatures en werk je profiel bij.')}
  else note(w,'Welkom bij '+w.teams[club].name+'. Bekijk je selectie of plan een oefenduel.');
+ modWorldPrestige.start(w);
  return w;
 }
 function setObjective(w){clubObjective(w)}
@@ -658,6 +659,8 @@ function newSeason(w,destination=null){
  for(const g of board.plan.goals)if(g.until)g.completed=board.goals.find(x=>x.type===g.type).met;
  const my=w.teams[w.club],old=my.division,place=w.pyramid[my.country][old].indexOf(w.club)+1;
  
+ modWorldPrestige.start(w);
+ const prestige36=modWorldPrestige.closing(w,clubSeasonRecords(w));
  const champions={};for(const c in w.pyramid){
   const tabs=w.pyramid[c];champions[c]=tabs[0][0];
   for(let d=0;d<4;d++){
@@ -670,7 +673,7 @@ function newSeason(w,destination=null){
  const film21=w.fixtures.filter(f=>f.film21).sort((a,b)=>Number(!!b.ko)-Number(!!a.ko)||b.day-a.day)[0];
  for(const item of w.fixtures)if(item!==film21)delete item.film21;
  const keep20=f=>[f.h,f.a].some(id=>id===w.club||id===w.coach||id===w.owner21?.active)||f.tie21||f.type==='playoff'||f.ko&&f.stage>=4;
- w.history.unshift({unemployed20:!!w.unemployed20&&w.unemployed20.year<=w.year,year:w.year,aug16:!!w.aug16,club:w.club,division:old,rank:place,nextDivision:my.division,reports:w.fixtures.filter(f=>f.stats&&keep20(f)).map(({id,h,a,sc,stats,expected,goals,periods,changes,performance,analysis21,packed23,summary23,injuries21,passLog21,film21,day,type,code,tie21,source21,label21,pens,kicks,aggregate,stage,outcome,prizes,gate,attendance,capacity,winner,captains14,leg})=>({id,h,a,sc,stats,expected,goals,periods,changes,performance,analysis21,packed23,summary23,injuries21,passLog21,film21,day,type,code,tie21,source21,label21,pens,kicks,aggregate,stage,outcome,prizes,gate,attendance,capacity,winner,captains14,leg})),shootouts:w.fixtures.filter(f=>f.pens&&([f.h,f.a].includes(w.club)||[f.h,f.a].includes(w.coach)||['cup','euro'].includes(f.type)&&f.stage===5)).map(f=>({h:f.h,a:f.a,sc:f.sc,pens:f.pens,winner:f.winner,aggregate:f.aggregate})),champions,winners:{...w.winners},target:w.target});
+ w.history.unshift({prestige36,unemployed20:!!w.unemployed20&&w.unemployed20.year<=w.year,year:w.year,aug16:!!w.aug16,club:w.club,division:old,rank:place,nextDivision:my.division,reports:w.fixtures.filter(f=>f.stats&&keep20(f)).map(({id,h,a,sc,stats,expected,goals,periods,changes,performance,analysis21,packed23,summary23,injuries21,passLog21,film21,day,type,code,tie21,source21,label21,pens,kicks,aggregate,stage,outcome,prizes,gate,attendance,capacity,winner,captains14,leg})=>({id,h,a,sc,stats,expected,goals,periods,changes,performance,analysis21,packed23,summary23,injuries21,passLog21,film21,day,type,code,tie21,source21,label21,pens,kicks,aggregate,stage,outcome,prizes,gate,attendance,capacity,winner,captains14,leg})),shootouts:w.fixtures.filter(f=>f.pens&&([f.h,f.a].includes(w.club)||[f.h,f.a].includes(w.coach)||['cup','euro'].includes(f.type)&&f.stage===5)).map(f=>({h:f.h,a:f.a,sc:f.sc,pens:f.pens,winner:f.winner,aggregate:f.aggregate})),champions,winners:{...w.winners},target:w.target});
  w.history[0].scores=w.fixtures.filter(f=>f.sc&&(!f.stats||!keep20(f))).map(compactResult);
  if(!w.history[0].unemployed20){
   w.history[0].assignment=finalObjective;

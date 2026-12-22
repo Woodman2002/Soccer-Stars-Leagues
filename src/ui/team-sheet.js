@@ -121,8 +121,8 @@ function teamSheet(w,f,m,side,resumed){
  const t=m.teams[side],opp=m.teams[1-side];
  const current=m.on[side].map(i=>t.roster[i]);
  const title=resumed?'Wedstrijd hervatten':'Wedstrijdvoorbereiding';
- const note=m.stakes?.[side]?.label||m.occasion||'';
- const stories=fixtureStories(w,f).map(s=>'<p class="match-story"><b>'+esc(s.label)+'</b> '+esc(s.text)+'</p>').join('');
+ const note=m.stakes?.[side]?.label||(m.occasion==='Rivalenduel'?'':m.occasion)||'';
+ const stories=modUiRivalry.banner(w,f)+fixtureStories(w,f).map(s=>'<p class="match-story"><b>'+esc(s.label)+'</b> '+esc(s.text)+'</p>').join('');
  const saved=(w.teams[t.id]?.lineups||{});
  const choices=Object.keys(saved).filter(k=>lineupNames[k]);
  const presets=!resumed&&t.id===w.club&&choices.length?'<div class="subchoice"><label>Opgeslagen ploeg<select id="readygroup">'+options(choices.map(k=>[k,lineupNames[k]]),choices[0])+'</select></label>'+btn('readygroup','Opstellen')+'</div>':'';

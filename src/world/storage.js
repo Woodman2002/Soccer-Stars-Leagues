@@ -23,11 +23,11 @@ async function pack20(w){
  if(!w.globe20||w.history.length<4||typeof CompressionStream!=='function'||typeof DecompressionStream!=='function')return w;
  const g=w.globe20;
  let tag=compressed20.get(g.retired);
- if(!tag||tag.year!==w.year||tag.length!==w.history.length){
+ if(!tag||tag.year!==w.year||tag.length!==w.history.length||tag.hasPrestige!==!!w.prestige36){
   const archivedDeals=(g.transfers||[]).filter(x=>x[0]<w.year);
   const archive={history:w.history,retired:g.retired,awards:g.awards,yearly:g.yearly,archivedDeals};
   const blob=await backupFile(archive);
-  tag={year:w.year,length:w.history.length,deals:archivedDeals.length,blob};compressed20.set(g.retired,tag)
+  tag={year:w.year,hasPrestige:!!w.prestige36,length:w.history.length,deals:archivedDeals.length,blob};compressed20.set(g.retired,tag)
  }
  const recent=(g.transfers||[]).filter(x=>x[0]>=w.year);
  if(recent.length+tag.deals!==(g.transfers||[]).length)throw Error('De transferhistorie is gewijzigd. Bewaar eerst een back-up.');
@@ -259,10 +259,19 @@ function validForward14(w,teams,reserved){
  }
  return byPlayer.size===funded.size;
 }
+function validPrestige36(w){
+ if(w.prestige36==null)return true;
+ const {initial,legacy,from}=w.prestige36;
+ const rows=data=>data&&typeof data==='object'&&!Array.isArray(data)&&
+  Object.entries(data).every(([id,a])=>/^c[0-9]+$/.test(id)&&Array.isArray(a)&&a.length===4&&
+   a.every(x=>Number.isFinite(x)&&x>=0&&x<=100));
+ return typeof legacy==='boolean'&&whole(from)&&from>=1&&from<=w.year&&rows(initial)&&
+  w.history.every(h=>h&&(h.prestige36==null||rows(h.prestige36)));
+}
 function validWorld(w){
  if(w?.v!==1||typeof w.id!=='string'||!w.id.startsWith('ssl-')||!w.teams?.[w.club]||
  !whole(w.year)||w.year<1||!whole(w.day)||w.day<0||!Array.isArray(w.fixtures)||!Array.isArray(w.history)||
- !Array.isArray(w.news)||!Array.isArray(w.offers)||!Array.isArray(w.free)||!w.formationBook)return false;
+ !Array.isArray(w.news)||!Array.isArray(w.offers)||!Array.isArray(w.free)||!w.formationBook||!validPrestige36(w))return false;
  const teams=Object.values(w.teams);
  if(w.custom){
   if(!Array.isArray(w.custom)||![4,6,8].includes(w.custom.length)||new Set(w.custom).size!==w.custom.length||

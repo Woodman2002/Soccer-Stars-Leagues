@@ -4,14 +4,14 @@
 
 De oorspronkelijke distributie bevat drie direct uitvoerbare JavaScriptbundels. De bron is hersteld op de aanwezige modulegrenzen. Hierdoor kan één aanpassing in bijvoorbeeld `src/core/physics.js` alle drie de uitvoerbestanden bereiken. De browser blijft dezelfde drie bundels op dezelfde relatieve paden laden. Er zijn geen extra netwerkverzoeken, spelafhankelijkheden of opstartstappen voor de speler.
 
-| Uitvoer | Modules in 2.35 | Rol en ingang |
+| Uitvoer | Modules in 2.36 | Rol en ingang |
 | --- | ---: | --- |
-| `ui/game.js` | 101 | Startscherm, opslag, weergave, bediening, carrière en lokale simulatie. Ingang `src/ui/app.js` |
-| `world/game-worker.js` | 49 | AI-zet en verwerking van een carrièreopdracht. Ingang `src/world/worker.js` |
+| `ui/game.js` | 105 | Startscherm, opslag, weergave, bediening, carrière en lokale simulatie. Ingang `src/ui/app.js` |
+| `world/game-worker.js` | 51 | AI-zet en verwerking van een carrièreopdracht. Ingang `src/world/worker.js` |
 | `world/game-round.js` | 15 | Simuleert een afzonderlijk duel voor kalender of toernooi. Ingang `src/world/round-worker.js` |
 | `sw.js` | apart | Offline-installatie, herstel en navigatie. Sjabloon in `src/sw.js` |
 
-De 165 moduleposities gebruiken samen 105 bestanden. Voor de bundels staan de gedeelde hulpfuncties uit `src/shared/`. Coaching en kalender komen overal voor, de carrièrehistorie alleen in het hoofdprogramma en de carrièreworker. De build neemt deze volgorde over. Houd initialisatie in dezelfde volgorde en let op functies die pas na het laden een later gedefinieerde module raadplegen.
+De 171 moduleposities gebruiken samen 109 bestanden. Voor de bundels staan de gedeelde hulpfuncties uit `src/shared/`. Coaching en kalender komen overal voor, de carrièrehistorie alleen in het hoofdprogramma en de carrièreworker. De build neemt deze volgorde over. Houd initialisatie in dezelfde volgorde en let op functies die pas na het laden een later gedefinieerde module raadplegen.
 
 [tools/build.py](../tools/build.py) leest [bundles.json](../src/bundles.json) per doel van boven naar beneden. De afzonderlijke bestanden behouden hun bestaande direct uitgevoerde functie en return-object. Een verwijzing als `modCoreMatch` krijgt per bundel het oorspronkelijke nummer. De omzetting is tekstueel. Reserveer woorden die beginnen met `mod` plus hoofdletter voor deze verwijzingen, ook in commentaar of strings. Voeg een nieuwe module toe aan ieder benodigd doel en controleer de afhankelijkheden. Worker-URL’s worden relatief aan het uiteindelijke bestand gemaakt. Houd de bestaande schrijfwijze van `new URL` aan.
 
@@ -355,3 +355,13 @@ De audit gebruikt de gebouwde wereldworker met zes minuten per helft. De modus `
 De optionele clubvelden `support35.medical` en `support35.academy` bevatten de huidige keuze, de vorige keuze, het seizoen en de dag van de laatste wissel. Zonder keuze geldt regulier. `world/facilities.js` deelt de offerte, vergunning en mutatie tussen manager, eigenaar en AI. De AI beoordeelt de twee afdelingen op bouwdag 20 vóór een eventueel project. `weighted` gebruikt de bestaande loonkalender voor de exploitatie en de invloed op de volgende lichting. De begroting volgt net als voorheen het niveau inclusief al ingeplande bouw.
 
 `world/training.js` scheidt de rustcomponent van de zorg. De wedstrijd ontvangt ook een herstelcoëfficiënt voor contactletsel. Beide varianten van `core/players` gebruiken die binnen dezelfde bestaande trekking. De vaste blessuregegevens blijven staan. `talent29.staff` in `world/career.js` berekent één opleidingskwaliteit. De exploitatie loopt via `settlement` in `world/finance.js`. Bij tussentijdse sluiting rekent `withdraw22` uitsluitend de verrichte periode af.
+
+## Informatieve clubstatus in 2.36
+
+De browser en de carrièreworker gebruiken dezelfde startcomponenten uit `data/pedigree.js` en dezelfde rekenregels uit `world/prestige.js`. De wedstrijdworker krijgt geen extra module. `createWorld` legt de beginmeting vast in `w.prestige36.initial`. Bij de afsluiting bewaart `newSeason` vier componenten per club in `history[].prestige36` vóór mutaties in divisie, contract of selectie. De zichtbare actuele rang volgt uit het laatste resultaat en de huidige vijf sterkste spelers. De historische rang volgt uit dezelfde berekening op de toenmalige waarden. Er wordt geen dagrang opgeslagen.
+
+Bij het openen van een oudere carrière reconstrueert `start` eenmalig uit `history[].clubs`, `reports`, `scores` en `winners`. Een gewijzigde archiefstructuur maakt het oude gecomprimeerde archief ongeldig voor hergebruik. De import valideert de componenten. Spelbeslissingen blijven de bestaande clubvelden gebruiken. Er is geen koppeling van de weergave naar `prestige`, `rep20` of `globe20.rivals`.
+
+Alleen de browser laadt `data/identity.js` met plaats, regio, kleuraccent, stadion, achtergrond en sportieve historie per club-ID. De tweezijdige wedstrijdgegevens staan los van de gerichte selectie `primary`. Het dossier opent de drie hoofdtabs en biedt de al bestaande pagina’s onder **Meer clubgegevens**. `ui/rivalry.js` combineert de vaste duels met aantoonbare sportieve concurrentie. `ui/match-effects.js` bewaart de context van een duel in een WeakMap. De publieksmix krijgt alleen een lokale kopie van de al berekende stadiongegevens.
+
+Zie [de gebruikte gegevens en berekening](clubwereld.md) en [de proeven](verslag-2.36.md).

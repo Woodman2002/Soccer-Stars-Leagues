@@ -24,7 +24,7 @@ function landing(hasSaves,career=null){
  const season=career?'Seizoen '+career.year:'Clubcarrière';
  const feature='<section class="hero31">'+art+'<div class="copy31"><small>'+season+'</small><h1>'+esc(career?.club||'Kies je club')+'</h1><p>'+esc(career?.division31||'Bouw aan je eigen voetbalverhaal')+'</p></div>'+
  (career?.next31?'<div class="next31">'+esc(career.next31)+'</div>':'')+btn(career?'load:'+esc(career.id):'setup:career',(career?'Carrière hervatten':'Nieuwe carrière')+' <span>→</span>','primary')+'</section>';
- return '<div class="landing31">'+feature+'<div class="headline31"><h2>Speelmodi</h2>'+(career?btn('setup:career','＋ Nieuwe carrière','tiny'):'')+'</div><div class="modes31">'+modes.map(([id,text,hint],i)=>btn('setup:'+id,'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+marks[i]+'"/></svg><span>'+text+'<small>'+hint+'</small></span>')).join('')+'</div><section id="saves"></section><p class="bottomnote">2.35 · <span id="offline">Offlinebestanden controleren…</span></p></div>';
+ return '<div class="landing31">'+feature+'<div class="headline31"><h2>Speelmodi</h2>'+(career?btn('setup:career','＋ Nieuwe carrière','tiny'):'')+'</div><div class="modes31">'+modes.map(([id,text,hint],i)=>btn('setup:'+id,'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+marks[i]+'"/></svg><span>'+text+'<small>'+hint+'</small></span>')).join('')+'</div><section id="saves"></section><p class="bottomnote">2.36 · <span id="offline">Offlinebestanden controleren…</span></p></div>';
 }
 return {landing,summary31,colour31};
 })();

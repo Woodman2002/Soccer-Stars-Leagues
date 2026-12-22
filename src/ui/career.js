@@ -1653,7 +1653,6 @@ const {runJob}=modWorldSimulationJobs;
 const clauseOptions='<select id="resale"><option value="0">Geen percentage</option><option value="10">10% van de winst</option><option value="20">20% van de winst</option></select>';
 const {dragLineup}=modUiDrag;
 const {freeRange}=modCorePhysics;
-const {rivalry}=modUiRivalry;
 const {trial}=modUiTrial;
 const {ground,proposal,effect}=modUiGround;
 let office='Bestuur';
@@ -1713,10 +1712,10 @@ const label=(s,n)=>'<label>'+s+n+'</label>';
 const panel=(title,body,cls='')=>'<section class="panel '+cls+'"><h2>'+esc(title)+'</h2>'+body+'</section>';
 const owned=f=>modWorldDeals.ownerMatch21(w,f)||[f.h,f.a].some(id=>!w.unemployed20&&id===w.club||id===w.coach);
 function fixtureRow(f){
- return '<div class="row">'+crest(byId[f.h])+'<div class="grow"><b>'+esc(name(f.h))+' – '+esc(name(f.a))+'</b><small>'+esc(dateLabel(w,f.day))+' · '+esc(fixtureName(f))+(f.type==='euro'?' · '+(f.stage<3?'Poule '+String.fromCharCode(65+f.group):f.stage===5?'Finale':'Halve finale'):'')+(f.forfeit14?' · reglementair':'')+(f.postponedFor?' · verplaatst wegens interlands':'')+(f.resolution&&!f.forfeit14?' · '+esc(f.resolution)+(f.winner?' · '+esc(name(f.winner)):''):'')+'</small></div><b>'+(f.sc?f.sc.join('–')+(f.aggregate?' · totaal '+f.aggregate.join('–'):'')+(f.pens?' · '+f.pens.join('–')+' ns':'')+(f.ko&&f.winner?' ✓':''):'–')+'</b>'+(f.sc?btn('report:'+f.id,f.stats?'Cijfers':'Uitslag','tiny'):'')+'</div>';
+ return '<div class="row">'+crest(byId[f.h])+'<div class="grow"><b>'+esc(name(f.h))+' – '+esc(name(f.a))+'</b><small>'+esc(dateLabel(w,f.day))+' · '+esc([modUiRivalry.label(w,f),fixtureName(f)].filter(Boolean).join(' · '))+(f.type==='euro'?' · '+(f.stage<3?'Poule '+String.fromCharCode(65+f.group):f.stage===5?'Finale':'Halve finale'):'')+(f.forfeit14?' · reglementair':'')+(f.postponedFor?' · verplaatst wegens interlands':'')+(f.resolution&&!f.forfeit14?' · '+esc(f.resolution)+(f.winner?' · '+esc(name(f.winner)):''):'')+'</small></div><b>'+(f.sc?f.sc.join('–')+(f.aggregate?' · totaal '+f.aggregate.join('–'):'')+(f.pens?' · '+f.pens.join('–')+' ns':'')+(f.ko&&f.winner?' ✓':''):'–')+'</b>'+(f.sc?btn('report:'+f.id,f.stats?'Cijfers':'Uitslag','tiny'):'')+'</div>';
 }
 async function openCareer(world,view='Overzicht'){
- places31.clear();migrate16(world);modWorldDeals.init17(world,true);modWorldDeals.init20(world);hall32.sync(world);modWorldCoachTalk.migrate(world);w=world;deskFilter22='free';deskPage22=0;search22='';proposed22=null;ownerSelected21='';ownerCountry21='';ownerStaff21='';coachView22={};trail=[];location20=level20=filter20=query20='';page20=pick20=0;scout20={};compare29=[];opponent29='';draft29=null;page15=routes(view)[0]?.[0]||'';tour15=cup15=group15=part15=year15=0;mail15='Alles';sort15=filter15=region15=bid15='';if(!w.custom)modWorldBoard.clubObjective(w);office='Bestuur';roundMode='Stand';round=null;marketFilter='all';marketSort='fit';transferSection='Markt';calendarMode='upcoming';internationalFocus='';rankingPage=0;archiveYear=null;archiveClub=w.club;marketMinima={};marketDetail={};selectedDay=null;marketNeed='';marketWage='';marketFee='';marketPage=0;marketText='';marketCountry='';tab=view;nation=me().country;div=Math.min(3,me().division);compTab='Stand';render();
+ places31.clear();migrate16(world);modWorldPrestige.start(world);modWorldDeals.init17(world,true);modWorldDeals.init20(world);hall32.sync(world);modWorldCoachTalk.migrate(world);w=world;deskFilter22='free';deskPage22=0;search22='';proposed22=null;ownerSelected21='';ownerCountry21='';ownerStaff21='';coachView22={};trail=[];location20=level20=filter20=query20='';page20=pick20=0;scout20={};compare29=[];opponent29='';draft29=null;page15=routes(view)[0]?.[0]||'';tour15=cup15=group15=part15=year15=0;mail15='Alles';sort15=filter15=region15=bid15='';if(!w.custom)modWorldBoard.clubObjective(w);office='Bestuur';roundMode='Stand';round=null;marketFilter='all';marketSort='fit';transferSection='Markt';calendarMode='upcoming';internationalFocus='';rankingPage=0;archiveYear=null;archiveClub=w.club;marketMinima={};marketDetail={};selectedDay=null;marketNeed='';marketWage='';marketFee='';marketPage=0;marketText='';marketCountry='';tab=view;nation=me().country;div=Math.min(3,me().division);compTab='Stand';render();
 }
 function placementLedger11(nation,tier=null){
  if(!nation||w.custom)return '';
@@ -1827,7 +1826,7 @@ function overview(){
  const focusSide=next?.h===w.club?0:1;
  const stakeText=next&&(fixtureStakes(w,next)?.[focusSide]?.label||modWorldStakes.matchContext(w,next)?.[focusSide]?.label);
  const nextStake=next?.type==='league'&&stakeText?stakeText.replace(/^Nr[.] [0-9]+ tegen nr[.] [0-9]+(?: · )?/,'').replace(/^./,x=>x.toUpperCase()):stakeText;
- const derby=next&&(rivalry(next.h,next.a)||(modWorldDeals.rivalry20(w,next.h,next.a)>=5?'Rivalenduel':''));
+ const derby=modUiRivalry.label(w,next);
  const subtitle=next?matchCard21(next,pending,derby):'<p class="muted">'+(w.finished?'De eindstand is beschikbaar.':'De volgende tegenstander volgt na de loting.')+'</p>';
 
  const invite=w.invitation?panel(w.invitation.until===w.day?'Vandaag reageren · oefenduel':'Uitnodiging voor een oefenduel','<div class="row">'+crest(byId[w.invitation.club])+'<div class="grow"><b>'+esc(name(w.invitation.club))+'</b><small>'+dateLabel(w,w.invitation.day)+' · reageren t/m '+dateLabel(w,w.invitation.until)+'</small></div></div><div class="actions">'+btn('invite:yes','Inplannen','primary')+btn('invite:no','Afwijzen')+'</div>'):'';
@@ -2002,7 +2001,7 @@ function calendar(){
  const badge=id=>crest(w.teams[id]||byId[id]);
  const fixture=f=>{
   const home=side(f)===f.h,opp=opponent(f),where=home?'Thuis':'Uit';
-  const label=fixtureName(f)+(f.forfeit14?' · reglementair':'')+(f.postponedFor?' · verplaatst':'');
+  const label=[modUiRivalry.label(w,f),fixtureName(f)].filter(Boolean).join(' · ')+(f.forfeit14?' · reglementair':'')+(f.postponedFor?' · verplaatst':'');
   const multi=modWorldDeals.ownerMatch21(w,f)||f.type==='intl';
   const title=f.sc||multi||month?esc(name(f.h))+' – '+esc(name(f.a)):esc(name(opp));
   const result=f.sc?'<strong>'+esc(f.sc.join('–'))+'</strong>':'';
@@ -2326,7 +2325,7 @@ const paths15={
 const ico=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths15[k]+'"/></svg>';
 const hubs={
  Eigendom:['keys21','Eigendom','Belangen:bank|Mijn clubs:heart|Aandelen:chart|Oprichten:star|Spelers:team|Beleid:shield|Organisatie:team|Staf:coach|Overleg:mail|Wedstrijden:cup|Boekingen:past'],
- Wereld:['world','Wereld','Nieuws:mail|Toezicht:bank|Clubs:shield|Spelers:team|Trainers:coach|Prijzen:cup|Records:star|Transfers:swap|Archief:past'],
+ Wereld:['world','Wereld','Nieuws:mail|Clubprestige:cup|Toezicht:bank|Reputatie:chart|Spelers:team|Trainers:coach|Prijzen:cup|Records:star|Transfers:swap|Archief:past'],
  Scout:['search','Scouting','Zoeken:search|Jeugd:team|Rapporten:file|Shortlist:mark|Vergelijken:chart|Tegenstander:shield'],
  Selectie:['team','Selectie','Spelers:team|Planning:calendar|Vergelijken:chart|Kleedkamer:mail|Rollen:coach|Ratings:star|Waarde:cash|Fitheid:heart|Groei:up|Prestaties:chart|Contracten:file|Landen:flag'],
  Tactiek:['tactics','Tactiek','Opstelling:tactics|Voorbereiding:calendar|Oefenduels:shield'],
@@ -2750,10 +2749,9 @@ function boardView20(t){
 }
 function fansView20(t){
  const g=w.globe20,r=t.rep20;
- const rivals=Object.entries(g.rivals).filter(([k,a])=>k.split('/').includes(t.id)&&a.n>=3).sort((a,b)=>b[1].n-a[1].n);
  return show20('Supporters',stats15(['Vertrouwen',Math.round(t.support20)],['Sportief',Math.round(r.sport)],['Historisch',Math.round(r.history)])+
  line15('Clubcultuur',t.culture20.youth>.6?'Opleiden':t.culture20.risk>.6?'Groeien':t.culture20.tradition>.6?'Traditie':'Evenwicht')+
- quiet('Supporters reageren op uitslagen, doelpunten, rivalen en het vertrek of de terugkeer van iconen. Dat werkt door in de opkomst en het bestuur.')+'<h3>Rivalen</h3>'+empty15(rivals.map(([k,a])=>club15(w.teams[k.split('/').find(x=>x!==t.id)],a.base?'Historisch':a.n>=5?'Rivaal':'Concurrent')).join(''))+'<h3>Clubiconen</h3>'+empty15(Object.entries(g.icons).filter(([,v])=>v[1]===t.id).map(([id,[n,c,y]])=>line15(esc(n),'S'+y,'Loopbaan ›','story20:'+id)).join('')))
+ quiet('Supporters reageren op uitslagen, doelpunten, rivalen en het vertrek of de terugkeer van iconen. Dat werkt door in de opkomst en het bestuur.')+modUiRivalry.links(w,t)+'<h3>Clubiconen</h3>'+empty15(Object.entries(g.icons).filter(([,v])=>v[1]===t.id).map(([id,[n,c,y]])=>line15(esc(n),'S'+y,'Loopbaan ›','story20:'+id)).join('')))
 }
 let location20="",level20="";
 function marketDesk20(g){
@@ -2802,20 +2800,21 @@ function prizeNames21(a,id){
 }
 
 function world20(p){
+ if(p==='Clubprestige'||p==='Clubs')return modUiPrestige.screen(w);
  if(p==='Toezicht')return register11();
  const g=w.globe20,all=list20(),sel=pick20<g.yearly.length?pick20:0,stamp=g.yearly[sel],h=w.history.find(x=>x.year===stamp?.year);
  const rank=all.slice().sort((a,b)=>b.prestige-a.prestige);
  if(p==='Nieuws'){
-  const lead=rank[0],items=g.news.filter(x=>!filter20||x[2]===filter20);
-  return show20('Wereldnieuws','<div class="hero20 feature20">'+crest(lead)+'<div><small>Hoogste reputatie · S'+w.year+'</small><h3>'+esc(lead.name)+'</h3>'+esc(lead.country)+' · '+lead.prestige.toFixed(1).replace('.',',')+'</div></div>'+
+  const items=g.news.filter(x=>!filter20||x[2]===filter20);
+  return show20('Wereldnieuws',jump('Wereld','Clubprestige','Clubprestige · alle clubs ›','prOpen')+
    modUiLicensing.headline11(w)+nav20('filter20',['','Transfers','Competitie','Trainers','Bestuur','Toezicht','Interlands','Loopbaan'],filter20)+
    (!items.length?quiet(filter20?'Er is nog geen nieuws in deze rubriek.':'Hier lees je straks over transfers, uitslagen en trainerswissels.')+
     (filter20?btn('filter20:','Alle berichten'):'<h3>Clubs met de hoogste reputatie</h3>'+rank.slice(0,5).map((t,i)=>club15(t,t.prestige.toFixed(1).replace('.',','),t.country+' · '+divName(t.division))).join('')):slice20(items,x=>line15(esc(x[3]),'›',x[2]+' · S'+x[0]+' · '+dateLabel({year:x[0]},x[1]),x[5]?'story20:'+x[5]:w.teams[x[4]]?'clubview:'+x[4]:'go15:Interlands:Toernooien'))))
  }
- if(p==='Clubs'){
+ if(p==='Reputatie'){
   const cats={'Sportief':'sport','Historie':'history','Internationaal':'world','Financieel':'finance'};
   const val=t=>cats[filter20]?t.rep20[cats[filter20]]:t.prestige;
-  return show20('Clubranglijst',search20()+nav20('filter20',['',...Object.keys(cats)],filter20)+slice20(rank.filter(t=>matchName20(t.name)).sort((a,b)=>val(b)-val(a)),(t,i)=>club15(t,'#'+(i+1)+' · '+val(t).toFixed(1).replace('.',','),t.country+' · '+divName(t.division))))
+  return show20('Spelreputatie',quiet('Deze bestaande waarden spelen mee bij clubbeslissingen. De aparte lijst Clubprestige is uitsluitend informatief.')+search20()+nav20('filter20',['',...Object.keys(cats)],filter20)+slice20(rank.filter(t=>matchName20(t.name)).sort((a,b)=>val(b)-val(a)),(t,i)=>club15(t,'#'+(i+1)+' · '+val(t).toFixed(1).replace('.',','),t.country+' · '+divName(t.division))))
  }
  if(p==='Spelers'){
   const ps=all.flatMap(t=>t.roster.map(x=>[x,t]));
@@ -3421,6 +3420,7 @@ function go15(k,p='',back=false,restore=false){
  if(k==='Bestuur')office=page15;
  if(!w.custom)recover(w,me());
  render();window.scrollTo(0,y);
+ if(page15==='Clubprestige'&&!y&&!back&&innerHeight<760)document.querySelector('.pr36')?.scrollIntoView({block:'start'});
 }
 function header15(){
  const menu=tab==='Menu',list=routes(tab),title=menu?'Alle centra':hubs[tab]?.[1];
@@ -3842,7 +3842,7 @@ function view15(){
  if(p==='Bestuur')return board15();
  if(p==='Accommodatie')return panel('Accommodatie',ground(w));
  if(p==='Erelijst')return panel('Erelijst',honours15('club'));
- return panel(t.name,stats15(['Prestige',Math.round(t.prestige)],['Basis',quality(t).toFixed(1).replace('.',',')],['Kas',amount15(t.cash)])+club15(t,divName(t.division),'Clubprofiel en ontwikkeling')+jump('Historie','','Clubarchief')+jump('Geld','','Financiën')+btn('rulesworld','Spelbeheer','tiny'));
+ return panel(t.name,stats15(['Spelreputatie',Math.round(t.prestige)],['Basis',quality(t).toFixed(1).replace('.',',')],['Kas',amount15(t.cash)])+club15(t,divName(t.division),'Clubprofiel en ontwikkeling')+jump('Historie','','Clubarchief')+jump('Geld','','Financiën')+btn('rulesworld','Spelbeheer','tiny'));
  }
  return overview();
 }
@@ -3862,7 +3862,7 @@ function render(){
  const bar=$('.bar15');modUiLanding.colour31(bar,t);
  $('#app').dataset.hub=tab;
  if($('#inline31'))modUiTeamSheet.editor22(w,t,{pool:t.roster.filter(p=>modWorldEmergency.playable(w,t,p)),mount:$('#inline31'),onBack:render,onApply:()=>{render();toast('Basisopstelling ingesteld')}});
- squad14.bind(w,render);planning14.bind(w,render);
+ modUiPrestige.bind(w);squad14.bind(w,render);planning14.bind(w,render);
  bindOwner22();modUiLicensing.bindSalary11($('#ownSalary21'));
  if($('#ownCountry21'))$('#ownCountry21').onchange=e=>{ownerCountry21=e.target.value;ownerSelected21='';render()};
  if($('#ownClub21'))$('#ownClub21').onchange=e=>{ownerSelected21=e.target.value;render()};
@@ -3947,8 +3947,9 @@ async function resumeWorldMatch(state){
   if(host?.commerce9?.year===w.year&&!host.pending22&&visitor)seats=modWorldFinance.matchCrowd(w,fixture,host,visitor);
  }
  if(fixture&&state.m){
-  state.m.occasion||=rivalry(fixture.h,fixture.a);
-  modUiMatchEffects.describe23(state.m,fixture);
+  const name36=modUiRivalry.label(w,fixture);
+  if(name36&&seats)seats={...seats,atmosphere36:fixture.ko?.95:fixture.type==='league'?.65:.5};
+  modUiMatchEffects.describe23(state.m,fixture,name36);
   modUiMatchEffects.attachGroup(state.m,w,fixture);
  }
  startLive(state,async s=>{
@@ -4554,7 +4555,7 @@ async function careerAction(action,confirmed21=false,button=null){
   await saveWorld(w);d.close();render();toast(result.replaced?'Opgesteld · '+quantity(result.replaced,'invaller')+' voor '+(result.replaced===1?'een afwezige speler':'afwezige spelers'):'Wedstrijdselectie opgesteld');return true;
  }
  if(k==='clubview'||k==='clubpage'){
-  const t=w.teams[v];if(t)clubDossier(w,t,id||'squad',fixtureRow);return true;
+  const t=w.teams[v];if(t)clubDossier(w,t,id||(w.custom?'squad':'identity'),fixtureRow);return true;
  }
  if(k==='rankpage'){rankingPage=Number(v);render();$('#international-focus')?.closest('section')?.querySelector('details:last-child')?.setAttribute('open','');return true}
  if(k==='focusnation'){internationalFocus=v;render();return true}
@@ -4680,7 +4681,7 @@ async function careerAction(action,confirmed21=false,button=null){
  }
  if(k==='rulesworld'){
  const l=me().ledger?.preEntry11?null:me().ledger;
- modal('Spelbeheer','<div class="metrics">'+metric('Kas',cash(me().cash))+metric('Prestige',Math.round(me().prestige))+'</div>'+(l?'<p>Vorig seizoen · inkomsten '+cash(l.income)+' · lonen '+cash(l.payroll)+' · prijzen '+cash(l.prizes)+'</p>':'')+label('Afspeelduur wedstrijden','<select id="careerlength">'+options([['6','1 minuut'],['10','2 minuten'],['16','3 minuten'],['20','4 minuten · 2 × 2'],['25','5 minuten · 2 × 2½']],String(w.perHalf||20))+'</select>')+label('Wedstrijdverslagen','<select id="exact">'+options([['fast','Compact'],['league','Eigen competitie uitgebreid'],['exact','Alles uitgebreid']],w.exact?'exact':w.followLeague?'league':'fast')+'</select>')+'<p class="muted">Overal gelden dezelfde AI, fysica en xG-berekening. De keuze bepaalt hoeveel analyses je bewaart.</p><div class="plan14"><b>Compact</b><small>Bewaar uitgebreide analyses voor eigen duels, knock-outs, returns en beslissende wedstrijden. Voor de overige duels bewaar je de kerncijfers.</small><b>Eigen competitie uitgebreid</b><small>Bekijk ook de spelerscijfers en acties van alle wedstrijden in jouw divisie.</small><b>Alles uitgebreid</b><small>Bewaar alle analyses van dit seizoen. Dit neemt meer opslagruimte in.</small></div><div class="actions">'+btn('setworld','Bewaren','primary')+btn('exportworld','Exporteer back-up')+'</div>');return true
+ modal('Spelbeheer','<div class="metrics">'+metric('Kas',cash(me().cash))+metric('Spelreputatie',Math.round(me().prestige))+'</div>'+(l?'<p>Vorig seizoen · inkomsten '+cash(l.income)+' · lonen '+cash(l.payroll)+' · prijzen '+cash(l.prizes)+'</p>':'')+label('Afspeelduur wedstrijden','<select id="careerlength">'+options([['6','1 minuut'],['10','2 minuten'],['16','3 minuten'],['20','4 minuten · 2 × 2'],['25','5 minuten · 2 × 2½']],String(w.perHalf||20))+'</select>')+label('Wedstrijdverslagen','<select id="exact">'+options([['fast','Compact'],['league','Eigen competitie uitgebreid'],['exact','Alles uitgebreid']],w.exact?'exact':w.followLeague?'league':'fast')+'</select>')+'<p class="muted">Overal gelden dezelfde AI, fysica en xG-berekening. De keuze bepaalt hoeveel analyses je bewaart.</p><div class="plan14"><b>Compact</b><small>Bewaar uitgebreide analyses voor eigen duels, knock-outs, returns en beslissende wedstrijden. Voor de overige duels bewaar je de kerncijfers.</small><b>Eigen competitie uitgebreid</b><small>Bekijk ook de spelerscijfers en acties van alle wedstrijden in jouw divisie.</small><b>Alles uitgebreid</b><small>Bewaar alle analyses van dit seizoen. Dit neemt meer opslagruimte in.</small></div><div class="actions">'+btn('setworld','Bewaren','primary')+btn('exportworld','Exporteer back-up')+'</div>');return true
  }
  if(k==='setworld'){w.perHalf=+$('#careerlength').value;w.exact=$('#exact').value==='exact';w.followLeague=$('#exact').value==='league';d.close()}
  else if(k==='exportworld'){await download({format:'ssl-backup-1',w,match:await read('match/'+w.id)},'soccer-stars-carriere.json');return true}

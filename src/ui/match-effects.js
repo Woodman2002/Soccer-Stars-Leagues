@@ -27,13 +27,14 @@ function matchEffects(){
  };
 }
 // Presentation only. Never copy a fixture or the career into a shot or save.
-const fixtures23=new WeakMap();
-function describe23(m,f){
+const fixtures23=new WeakMap(),occasions36=new WeakMap();
+function describe23(m,f,occasion=''){
  const title=modWorldCareer.fixtureName(f);
+ if(occasion)occasions36.set(m,occasion);else occasions36.delete(m);
  if(title)fixtures23.set(m,title+(['league','custom'].includes(f.type)&&!f.pool21&&Number.isInteger(f.stage)?' · ronde '+(f.stage+1):''));
 }
 function context23(m){
- const fields=[fixtures23.get(m),m.occasion];
+ const fields=[fixtures23.get(m),occasions36.get(m),m.occasion==='Rivalenduel'?'':m.occasion];
  if(m.goldenGoal)fields.push('Golden Goal');
  else if(m.ko&&!m.leg&&!m.directSeries&&!fields.some(Boolean))fields.push('Knock-out');
  if(m.leg)fields.push('Totaal '+m.score.map((n,s)=>n+m.agg[s]).join('–'));
@@ -45,7 +46,7 @@ function context23(m){
  return title?'<p class="context23">'+modUiShared.esc(title)+'</p>':'';
 }
 function arenaOccasion(m){
- return m.occasion||'';
+ return occasions36.get(m)||m.occasion||'';
 }
 // The view is reattached on resume. Nothing is sent to the shot worker,
 // written to the match save or committed to the official table.

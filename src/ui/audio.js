@@ -284,7 +284,7 @@ const louderSongs=new Set([
  'twenteHel','twenteStad','twenteTrom','twenteVak','willemII'
 ]);
 const hasHomeSounds=id=>homeSounds.has(id);
-let club,occupancy=1,crowdGain=1,tune,matchAudio,lastSong,candidate,quietTime,threshold,previousTime;
+let atmosphere36=0,club,occupancy=1,crowdGain=1,tune,matchAudio,lastSong,candidate,quietTime,threshold,previousTime;
 function protest(state,coach){
  const m=state.m;
  if(!coach||coach.boss20?.id!=='me'||!['Nederland','België'].includes(coach.country)||
@@ -316,6 +316,7 @@ function homeCrowd(state,seats){
  const m=state?.m;
  club=m&&!m.practice?homeSounds.get(m.teams[0].id):null;
  bedKey=m&&noise21()<.5?'tribune':'bed';
+ atmosphere36=seats?.atmosphere36||0;
  occupancy=crowdGain=1;
  previousTime=null;
  matchAudio=null;
@@ -531,6 +532,8 @@ function crowdBed(active,intensity=1){
   crowd=sample(engine,master,bank[bedKey]?bedKey:'bed',0,true,.98+.04*noise21());
  }
  if(!crowd)return;
+ // The boost follows the live crowd mix and remains silent in an empty stadium.
+ intensity=Math.min(1.62,intensity+atmosphere36*occupancy*(intensity>1.3?.14:.24));
  const t=engine.currentTime,amount=audible?crowdGain*(crowdLevel===1?.5:1):0;
  if(club)updateSong(t,amount,intensity);
  const duck=t-lastGoalAt21<2.8;
@@ -538,7 +541,7 @@ function crowdBed(active,intensity=1){
  // Een tribune valt af en toe in. Geen lus van hetzelfde korte gezang.
  if(stand&&!chant&&t>=nextStand21&&(!candidate||threshold>0||!banks.get(engine)[candidate])){
   chant=sample(engine,master,'stands',0,false,.97+noise21()*.06);
-  if(chant)nextStand21=t+18+noise21()*22;
+  if(chant)nextStand21=t+(18+noise21()*22)/(1+.3*atmosphere36);
  }
  if(chant&&chant.level!==stand){chant.level=stand;chant.amp.gain.setTargetAtTime(stand,t,stand?.4:.13)}
  // Compenseer de gemeten luidheid van de bron ten opzichte van -20,9 LUFS.
