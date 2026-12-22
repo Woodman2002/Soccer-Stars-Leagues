@@ -376,6 +376,7 @@ function matchFor(w,f,pool,stakes=fixtureStakes(w,f),prepared=null){
  const m=createMatch(...sides,{seed:hash([w.seed,w.year,f.id].join('/')),perHalf:w.perHalf,agg:aggregate(w,f),ko:f.ko,leg:!!f.leg,stakes});
  readiness12(w,m,teams);
  m.context=matchContext(w,f);
+ modWorldOpposition.prepare(m,w,f);
  if(f.ko)m.outcomes=outcomes(w,f);if(!w.custom&&!w.unemployed20&&[f.h,f.a].includes(w.club))m.clubMeeting21=true;
  if(modWorldDeals.rivalry20(w,f.h,f.a)>=5){m.occasion='Rivalenduel';for(const ctx of m.context||[])if(ctx)ctx.importance=Math.max(.85,ctx.importance||0)}
  if(f.tie21)m.occasion='Beslissingsduel';
@@ -409,6 +410,7 @@ function commitMatch(w,f,sc,winner,played=null,pool=null,prepared=null){
   const star=measured21.rows.find(x=>x.motm);
   f.summary23=[played.teams.map(t=>[t.boss20?.id||'',t.boss20?.name||'']),measured21.opening23||null,star?[star.id,star.name,star.s,star.grade]:null,
     [0,1].map(s=>['big21','saves21','ownGoals','assists21'].map(k=>measured21.rows.reduce((a,x)=>a+(x.s===s&&x.v[k]||0),0)))];
+  if(played.openingGrid)f.summary23.push(played.openingGrid);
  }
  if(played?.quick13)f.quick13=true;
  if(played?.expected)f.expected=played.expected.map(r=>r.slice());

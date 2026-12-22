@@ -246,8 +246,17 @@ function report21(m){
 }
 function mappedClock21(m,a){return a.clock/m.clock.regular}
 
+function recordOpening(m){
+ // Only the five places actually seen at kickoff. Anonymous points on a
+ // six-unit grid, facing right for either team. Never read a saved design.
+ if(!m.count&&m.half===1&&m.kick&&!m.decider&&!m.practice){
+  m.openingGrid=[0,1].map(s=>m.board.slice(5*s,5*s+5).filter(d=>!d.off21).map(d=>
+   Math.round((s?W-d.x:d.x)/6)*100+Math.round((s?H-d.y:d.y)/6)).sort((a,b)=>a-b));
+ }
+}
 function startTracking(m){
  if(!m.stats)return; // Older in-progress matches have no complete record.
+ if(!m.count)recordOpening(m);
  m.stats[m.turn][0]++;
  m.tracking={touch:false,attempt:0,post:false,bank:false};if(m.playerEvents)start21(m,m.tracking);
 }
@@ -335,6 +344,7 @@ function observeBall(m){
  t.attempt=Math.max(t.attempt,direction);
 }
 function finishTracking(m,goal,valid){
+ if(!m.count&&!m.tracking)recordOpening(m); // Also record a passed or expired first turn.
  const t=m.tracking;if(!t)return;
  const ownGoal22=valid&&modCorePlayerEvents.ownGoal22(m,goal),converted=valid&&goal===m.turn&&!ownGoal22;
  const redirected=ownGoal22&&goal===m.turn;

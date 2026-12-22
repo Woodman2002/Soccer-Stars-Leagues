@@ -197,8 +197,15 @@ function trainingDay(w){
  if(w.custom||w.day<8||w.day>151||w.day%4!==0)return;
  const teams=Object.values(w.teams),index=(hash(w.year+'/'+w.seed)+Math.trunc(w.day/4)*79)%teams.length;
  const team=teams[index];if(team.pending22||team.roster.length<5||team.id===w.club&&!w.unemployed20)return;
- const rivals=teams.filter(t=>t!==team&&!t.pending22&&t.roster.length>=5&&t.country===team.country&&t.division===team.division)
-  .sort((a,b)=>hash(w.seed+'/'+w.year+'/'+team.id+'/'+a.id)-hash(w.seed+'/'+w.year+'/'+team.id+'/'+b.id));
+ // Rehearse with the trainer's own players acting out a public formation.
+ // The other club's current team sheet and stored designs are private.
+ const rivals=teams.filter(t=>t!==team&&!t.pending22&&t.country===team.country&&t.division===team.division)
+  .sort((a,b)=>hash(w.seed+'/'+w.year+'/'+team.id+'/'+a.id)-hash(w.seed+'/'+w.year+'/'+team.id+'/'+b.id))
+  .slice(0,4).map((t,i)=>{
+   const seen=modWorldOpposition.report(w,t.id).summary?.starts.find(legal);
+   const {Balans,Breed,Compact,Pressie}=modCoreFormations.forms;
+   return {...team,formation:seen||[Balans,Breed,Compact,Pressie][i]};
+  });
  const result=reviewFormation(team,rivals,hash(w.seed+'/'+w.year+'/'+team.id+'/vorm'));
  if(result){save18(team.boss20,result.form);team.formation=result.form;delete team.shapeName22;team.lastFormationReview={year:w.year,day:w.day,gain:result.validation}}
 }

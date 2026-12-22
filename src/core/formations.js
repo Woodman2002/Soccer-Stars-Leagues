@@ -146,9 +146,12 @@ function adapt21(m,s,opening=false){
  const t=m.teams[s],plan=modCoreStrategy.gamePlan(m,s,opening);
  const coach=t.boss20,identity=coach?.id??t.formSeed??t.id,book=layouts18(coach);
  const q=clamp(plan.skills.adapt/100,.18,.99)*(.7+.3*plan.flex);
- // Use only the opponent's last visible restart, never a pending change.
+ // At kickoff assess each previous start separately. Once play begins
+ // only the opponent's last visible restart is relevant.
  const current=teamForm(t),observed=opening?[]:m.active21?.[1-s]?.points||teamForm(m.teams[1-s]);
- const rival=observed.filter((_,k)=>!m.teams[1-s].roster[m.on[1-s][k]].out21);
+ const starts=plan.preparation?m.opposition[1-s].starts:[observed.filter((_,k)=>!m.teams[1-s].roster[m.on[1-s][k]].out21)];
+ const rival=starts.length===1?starts[0]:starts.flat();
+ const confidence=opening?plan.preparation:1;
  const players=m.on[s].map(i=>t.roster[i]);
  const playing=players.filter(p=>!p.out21).length;if(!playing)return;
  const forward=players.map(p=>{
@@ -156,7 +159,8 @@ function adapt21(m,s,opening=false){
   const v=modCorePlayers.effective12(p);
   return (v.aim+v.power)*.5-v.mass;
  });
- const theirWidth=!rival.length ? .18 : rival.reduce((sum,p)=>sum+Math.abs(.5-p[1]),0)/Math.max(1,rival.length);
+ const seenWidth=!rival.length ? .18 : rival.reduce((sum,p)=>sum+Math.abs(.5-p[1]),0)/rival.length;
+ const theirWidth=opening?.18+(seenWidth-.18)*confidence:seenWidth;
  // Value an outlet on the open side, but cover the opponent's high
  // players when defending. Use the last restart, never the queued shape.
  const marked=plan.mark>=0?observed[plan.mark%5]:null;
@@ -165,7 +169,7 @@ function adapt21(m,s,opening=false){
  const lean=rival.reduce((n,p)=>n+weight(p)*(.5-p[1]),0)/threat;
  // During the break the turn still refers to the previous half.
  const kickoff=(m.phase==='break'?(m.half===3?m.first:1-m.first):m.turn)===s;
- const shift=q*lean*(plan.protect*.4-plan.chase*.28+.15*plan.repeated);
+ const shift=q*lean*(plan.protect*.4-plan.chase*.28+.15*plan.repeated)*confidence;
  const style=(t.style??.5)-.5;
  // A direct coach can defend a lead with a high outlet. A rival that
  // presses repeatedly leaves extra space behind the first line.
@@ -223,9 +227,11 @@ function adapt21(m,s,opening=false){
    high=Math.max(high,x);low=Math.min(low,x);
    d+=x/playing;w+=Math.abs(y-.5)/playing;balance+=(y-.5)/playing;
    align+=(forward[k]-centre)*roleAt(x)/1700;
-   let free=rival.length?.18:0;
-   for(const p of rival)free=Math.min(free,Math.abs(1-p[1]-y));
-   lanes+=free*x/playing;
+   if(rival.length)for(const line of starts){
+    let free=.18;
+    for(const p of line)free=Math.min(free,Math.abs(1-p[1]-y));
+    lanes+=free*x/playing*confidence/starts.length;
+   }
    keeper=Math.min(keeper,Math.hypot(x,1.35*(.5-y)));
   }
   for(const opponent of rival){
@@ -235,7 +241,7 @@ function adapt21(m,s,opening=false){
     const lane=.5+(.5-ry)*x/(1-rx);
     gap=Math.min(gap,Math.abs(y-lane));
    }
-   cover+=weight(opponent)*gap/threat;
+   cover+=weight(opponent)*gap/threat*confidence;
   }
   const reach=(access(points,.5)*(kickoff?2:1)+access(points,.32)+access(points,.68))/(kickoff?4:3);
   const shield=screen(points)*(.083+.117*plan.protect+.053*plan.hard+.048*plan.press);
@@ -248,9 +254,9 @@ function adapt21(m,s,opening=false){
  // same spatial criteria. Slot assignment is recalculated from today's five.
  const prior=v=>{
   if(!v)return 0;
-  const style=!rival.length?null:theirWidth<.16?'tight':'spread';
+  const style=!rival.length?null:seenWidth<.16?'tight':'spread';
   const against=style&&v.split23?.[style];
-  const specific=against?evidence18(against)*q:0;
+  const specific=against?evidence18(against)*q*confidence:0;
   return q*(.16*evidence18(v)+.08*specific);
  };
  const known=book.find(v=>same18(v.points,current));

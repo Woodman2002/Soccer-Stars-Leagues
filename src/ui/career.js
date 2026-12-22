@@ -1835,7 +1835,7 @@ function dashboard31(next){
 function overview(){
  const next=w.fixtures.filter(f=>!f.sc&&owned(f)).sort((a,b)=>a.day-b.day)[0],pending=ownPending(w);
  const shortage=pending&&modWorldCareer.shortage14(w,pending);
- const action=shortage?shortText14(pending,shortage)+btn('csim','Reglement toepassen','primary'):pending?btn('cplay','Zelf spelen','primary')+btn('csim','Simuleren')+btn('prep','Kies je vijf')+btn('opposition','Wedstrijdanalyse'):!w.finished?btn('advance',next?'Naar wedstrijd  ›':'Doorgaan  ›','primary')+btn('nextday',w.day>=end16(w)?'Seizoen afronden':!w.custom&&w.day>=break15()?'Naar seizoenseinde':'Eén dag verder'):w.custom?'':btn('season','Nieuw seizoen →','primary')+btn('jobs','Trainersmarkt');
+ const action=shortage?shortText14(pending,shortage)+btn('csim','Reglement toepassen','primary'):pending?btn('cplay','Zelf spelen','primary')+btn('csim','Simuleren')+btn('prep','Kies je vijf')+btn('opposition','Analysecentrum'):!w.finished?btn('advance',next?'Naar wedstrijd  ›':'Doorgaan  ›','primary')+btn('nextday',w.day>=end16(w)?'Seizoen afronden':!w.custom&&w.day>=break15()?'Naar seizoenseinde':'Eén dag verder')+(next?btn('opposition','Analysecentrum'):''):w.custom?'':btn('season','Nieuw seizoen →','primary')+btn('jobs','Trainersmarkt');
  const title=w.finished?'Seizoen afgerond':next?.ko&&next?.stage===5&&['cup','euro'].includes(next.type)?'Finale · '+fixtureName(next):next?.type==='playoff'?'Promotieduel':next?.tie21?'Beslissingsduel':pending?'Wedstrijddag':next?'Volgende wedstrijd':w.day>=157?'Interlands en clubzaken':'Kalender';
  const results=w.fixtures.filter(f=>f.sc&&f.type==='league'&&[f.h,f.a].includes(w.club)).sort((a,b)=>a.day-b.day).slice(-5);
  const form=results.length?'<div class="recent-form"><span>Competitievorm</span>'+results.map(f=>{
@@ -3053,13 +3053,13 @@ function opposition29(){
  const opts=[...new Set(future.map(f=>f.h===w.club?f.a:f.h))].map(id=>w.teams[id]).filter(Boolean);
  const all=[...opts,...list20().filter(t=>t!==me()&&!opts.includes(t)).sort((a,b)=>a.name.localeCompare(b.name))];
  const t=all.find(x=>x.id===opponent29)||all[0];if(!t)return panel('Tegenstander',quiet('Geen clubs beschikbaar.'));
- const next=future.find(f=>f.h===t.id||f.a===t.id),form=w.fixtures.filter(f=>f.sc&&(f.h===t.id||f.a===t.id)).sort((a,b)=>b.day-a.day).slice(0,5).reverse();
+ const next=future.find(f=>f.h===t.id||f.a===t.id),form=w.fixtures.filter(f=>f.sc&&f.day<modWorldOpposition.cutoff(w)&&(f.h===t.id||f.a===t.id)).sort((a,b)=>b.day-a.day).slice(0,5).reverse();
  const ratings=t.roster.map(p=>({p,...talent29.grades(w,me(),p)})).sort((a,b)=>b.r-a.r);
  const five=ratings.filter(x=>!(x.p.injuredUntil>w.day)).slice(0,5);
  const rank=Object.keys(attributes).map(k=>[k,sum15(five.map(x=>x.g[k]))/Math.max(1,five.length)]).sort((a,b)=>b[1]-a[1]);
  const formLine=form.map(f=>{const s=+(f.a===t.id);const diff=f.sc[s]-f.sc[1-s];return diff>0?'W':diff<0?'V':'G'}).join(' · ');
  return panel('Tegenstander',label('Kies een club','<select id="opp29">'+options(all.map(x=>[x.id,(opts.includes(x)?dateLabel(w,future.find(f=>f.h===x.id||f.a===x.id).day)+' · ':'')+x.name]),t.id)+'</select>')+
-  '<div class="actions">'+btn('opp29','Analyseer','primary')+btn('clubpage:'+t.id+':squad','Clubprofiel')+'</div><h3>'+esc(t.name)+'</h3>'+
+  '<div class="actions">'+btn('opp29','Toon selectie')+btn('compare37','Analysecentrum','primary')+btn('clubpage:'+t.id+':squad','Clubprofiel')+'</div><h3>'+esc(t.name)+'</h3>'+
   (next?quiet(dateLabel(w,next.day)+' · '+fixtureName(next)+' · '+(next.h===w.club?'thuis':'uit')):'')+
   statRow29('Recente vorm',formLine||'Nog geen duels')+
   (five.length?statRow29('Sterkste punt',attributes[rank[0][0]]+' · '+Math.round(rank[0][1]))+statRow29('Relatief zwak',attributes[rank.at(-1)[0]]+' · '+Math.round(rank.at(-1)[1]))+quiet('Schatting voor de vijf hoogst beoordeelde spelers zonder actuele blessure. De opstelling kan anders uitvallen.'):'')+
@@ -3181,7 +3181,7 @@ function searchPlayers20(){
 function freeHub20(){
  const f=ownPending(w);
  return panel('Zonder club',contractOffer(w)+quiet('Je kunt solliciteren vanaf '+dateLabel(w,105)+'. Na de laatste speeldag kun je een contract tekenen.')+stats15(['Rating',w.unemployed20.rating],['Reputatie',Math.round(modWorldJobs.reputation17(w))],['Sinds','S'+w.unemployed20.year])+
- '<div class="actions">'+(w.finished?btn('jobs','Aanbiedingen','primary')+btn('season',w.jobOffer?.signed?'Begin bij nieuwe club':'Nog een seizoen wachten'):f?btn('cplay',modWorldDeals.ownerMatch21(w,f)?'Wedstrijd bekijken':'Interland spelen','primary')+btn('csim','Simuleren'):btn('freeDay20','Verder','primary'))+jump('Trainer','Vacatures','Vacatures')+btn('nationaljob','Bondscoach')+btn('rulesworld','Spelbeheer')+'</div>')+world20('Nieuws')
+ '<div class="actions">'+(w.finished?btn('jobs','Aanbiedingen','primary')+btn('season',w.jobOffer?.signed?'Begin bij nieuwe club':'Nog een seizoen wachten'):f?btn('cplay',modWorldDeals.ownerMatch21(w,f)?'Wedstrijd bekijken':'Interland spelen','primary')+btn('csim','Simuleren')+btn('opposition','Analysecentrum'):btn('freeDay20','Verder','primary'))+jump('Trainer','Vacatures','Vacatures')+btn('nationaljob','Bondscoach')+btn('rulesworld','Spelbeheer')+'</div>')+world20('Nieuws')
 }
 
 let ownerSelected21='',ownerCountry21='',ownerNote21='',ownerStaff21='';
@@ -3258,7 +3258,7 @@ function ownerView21(page){
   wrap('Gespreksgeschiedenis',empty15(z.talks.filter(x=>x.club===a.id).slice(0,12).map(x=>'<article><small>S'+x.year+' · '+dateLabel({year:x.year},x.day)+' · '+esc(x.name)+'</small><h3>'+esc(q.topicsOwner21[x.key])+' · '+esc(x.reply)+'</h3><p>'+esc(x.msg)+'</p></article>').join('')));
  const games=w.fixtures.filter(f=>[f.h,f.a].includes(a.id)).sort((x,y)=>x.day-y.day),next=games.find(f=>!f.sc),f=ownPending(w);
  return note+(a.pending22?rosterPanel22(a):'')+wrap('Wedstrijden',clubHead(a)+(next?fixtureRow(next):quiet('Geen resterende clubduels.'))+
- (owner?box(w.finished?btn('season','Nieuw seizoen','primary'):f?btn('cplay',q.ownerMatch21(w,f)?'Wedstrijd bekijken':'Interland spelen','primary')+btn('csim','Simuleren')+btn('opposition','Analyse'):btn('advance','Naar wedstrijd','primary')+btn('nextday','Volgende dag'))+quiet('De hoofdtrainer kiest de spelers, tactiek en wissels.'):jump('Overzicht','','Naar de wedstrijddag'))+
+ (owner?box(w.finished?btn('season','Nieuw seizoen','primary'):f?btn('cplay',q.ownerMatch21(w,f)?'Wedstrijd bekijken':'Interland spelen','primary')+btn('csim','Simuleren')+btn('opposition','Analysecentrum'):btn('advance','Naar wedstrijd','primary')+btn('nextday','Volgende dag'))+quiet('De hoofdtrainer kiest de spelers, tactiek en wissels.'):jump('Overzicht','','Naar de wedstrijddag'))+
  (p.request?box(go('Overleg',esc(p.request))):'')+box(go('Belangen')+go('Staf')+go('Beleid')+go('Overleg')+btn('rulesworld','Spelbeheer','tiny')))+
  wrap('Uitslagen',empty15(games.filter(f=>f.sc).reverse().map(fixtureRow).join('')));
 }
@@ -3850,7 +3850,7 @@ function view15(){
  const next=w.fixtures.filter(f=>owned(f)&&!f.sc).sort((a,b)=>a.day-b.day);
  if(t.roster.length<5&&p==='Oefenduels')return panel('Oefenwedstrijden',quiet('Leg eerst minimaal vijf spelers vast.')+jump('Eigendom','Spelers','Spelers zoeken','primary'));
  if(p==='Oefenduels')return panel('Oefenwedstrijden',(!w.finished&&w.day<156?btn('friendly','Plan oefenduel','primary'):'')+empty15(w.fixtures.filter(f=>f.type==='friendly'&&owned(f)).map(fixtureRow).join('')));
- return panel('Wedstrijdvoorbereiding',empty15(next.slice(0,3).map(fixtureRow).join(''))+'<div class="actions">'+(ownPending(w)?btn('prep','Kies je vijf')+btn('opposition','Analyse'):'')+btn('tactics','Formatie')+btn('lineups','Bewaar of kies opstelling')+jump('Selectie','Fitheid','Fitheid')+'</div>');
+ return panel('Wedstrijdvoorbereiding',empty15(next.slice(0,3).map(fixtureRow).join(''))+'<div class="actions">'+(next.length?btn('opposition','Analysecentrum'):'')+(ownPending(w)?btn('prep','Kies je vijf'):'')+btn('tactics','Formatie')+btn('lineups','Bewaar of kies opstelling')+jump('Selectie','Fitheid','Fitheid')+'</div>');
  }
  if(tab==='Kalender')return p==='Verjaardagen'?panel('Verjaardagen',birthdays15().map(x=>line15(esc(x.p.name),dateLabel(w,x.day),x.age+' jaar'+(x.day>end16(w)?' · seizoenspauze':''),'birthday15:'+x.day)).join('')):calendar();
  if(tab==='Transfers')return transfer15();
@@ -4319,7 +4319,7 @@ async function careerAction(action,confirmed21=false){
  }
  if(k==='opp29'){opponent29=$('#opp29').value;render();return true}
  if(k==='suggest14'){modUiTeamSheet.suggest14(w,me(),()=>{d.close();render()});return true}
- if(['prep','readygroup','readyfive','cplay','ownplay22','opposition'].includes(k)){
+ if(['prep','readygroup','readyfive','cplay','ownplay22'].includes(k)){
   const f=ownPending(w),missing=f&&modWorldCareer.shortage14(w,f);
   if(missing){
    const old=await read('match/'+w.id);
@@ -4647,8 +4647,17 @@ async function careerAction(action,confirmed21=false){
   if(!id)return true;
   if(d.open)d.close();await run('fixture');fixtureReport(w.fixtures.find(f=>f.id===id),w.year);return true;
  }
- if(k==='opposition'){
-  const f=ownPending(w);if(f){const saved=await read('match/'+w.id);opponentReport(saved?.fid===f.id&&saved.year===w.year?saved.m:matchFor(w,f))}return true;
+ if(k==='opposition'||k==='compare37'){
+  const pending=ownPending(w),chosen=k==='compare37'?$('#opp29').value:null;
+  const upcoming=w.fixtures.filter(f=>!f.sc&&!f.withdrawn22&&f.day>=w.day&&owned(f)).sort((a,b)=>a.day-b.day);
+  const f=chosen?upcoming.find(g=>[g.h,g.a].includes(chosen)&&[g.h,g.a].includes(w.club))||{h:w.club,a:chosen}:pending||upcoming[0];
+  if(!f){toast('Er is nog geen tegenstander bekend.');return true}
+  const us=modWorldDeals.ownerMatch21(w,f)?w.owner21.active:[f.h,f.a].includes(w.coach)?w.coach:w.club;
+  const saved=pending===f&&await read('match/'+w.id);
+  if(saved?.fid===f.id&&saved?.year===w.year&&saved.m){opponentReport(saved.m);return true}
+  const prep=pending===f&&!modWorldDeals.ownerMatch21(w,f)?btn('prep','Kies je vijf','primary'):'';
+  modUiOpposition.show(w,f,f.h===us?f.a:f.h,prep+btn('archive23','Alle seizoenen'));
+  return true;
  }
  if(k==='cplay'||k==='ownplay22'){
    const f=ownPending(w);if(!f)return true;

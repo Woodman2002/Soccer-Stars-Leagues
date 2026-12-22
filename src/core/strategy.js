@@ -48,9 +48,21 @@ function gamePlan(m,s,opening=false){
  const gap=opening?(Number.isFinite(own-opponent)?clamp((own-opponent)/28,-1,1):0):
   clamp((fieldStrength(m,s)-fieldStrength(m,other))/38,-1,1);
  const skills=m.teams[s].staff20||staff20(m.teams[s]),hist=m.play20?.[other]||[],n=hist.length;
- const read=n>=4?clamp((.64*skills.adapt+.36*skills.management-25)/68,.08,1)*(.65+.35*flex):0;
- const banks=read*hist.filter(x=>x[0]).length/(n||1),hard=read*hist.filter(x=>x[1]).length/(n||1);
- const base=style*.18+(riskAppetite-.5)*.23+(direct-.5)*.066+gap*.31+(skills.attack-skills.defence)*.004;
+ const insight=clamp((.64*skills.adapt+.36*skills.management-25)/68,.08,1)*(.65+.35*flex);
+ const read=n>=4?insight:0;
+ // Match sheets are evidence about the opposition, never a look at today's
+ // selection. Let actual play replace that evidence over one live window.
+ const past=m.opposition?.[other];
+ const trust=past?insight*past.games/(past.games+2):0;
+ const prior=trust*Math.max(0,1-Math.max(n,m.count/2)/10);
+ const liveBanks=read*hist.filter(x=>x[0]).length/(n||1);
+ const banks=prior?liveBanks*(1-prior/insight)+prior*past.banks/past.turns:liveBanks;
+ const hard=read*hist.filter(x=>x[1]).length/(n||1);
+ // A team reaching the target often while conceding few attempts calls
+ // for cover. Leave room to press if they regularly allow a clear shot.
+ const threat=prior?prior*(past.on/past.turns-past.against/past.faced):0;
+ const base=style*.18+(riskAppetite-.5)*.23+(direct-.5)*.066+gap*.31+(skills.attack-skills.defence)*.004
+  -threat*(1-riskAppetite*.5);
  // Shorter range means a team needs to keep its attackers closer to the
  // ball. Neither the physical range nor the players' accuracy is changed.
  const ours=m.on[s].map(i=>team.roster[i]).filter(p=>!p.out21);
@@ -117,7 +129,9 @@ function gamePlan(m,s,opening=false){
  const press=read*high/Math.max(1,allowed.length);
  if(!reason&&block>.3)reason='Ruimte zoeken naast het blok';
  if(!reason&&press>.3)reason='Ruimte achter de laatste lijn zoeken';
- return {target,short,optional,secure,urgency,block,press,mark:mark<0?-1:other*5+mark,repeated,pressure,banks,hard,skills,stress,stalled,flex,direct,riskAppetite,
+ const starts=opening&&past?.starts?.length||0;
+ const preparation=starts?insight*starts/(starts+2):0;
+ return {target,short,optional,secure,urgency,block,press,mark:mark<0?-1:other*5+mark,repeated,pressure,banks,hard,skills,stress,stalled,flex,direct,riskAppetite,preparation,
   buildup:clamp(buildup*(1-.5*Math.max(0,-pressure))+.22*(.5-direct),0,1),protect:Math.max(0,-pressure),chase:Math.max(0,pressure),
   style:style<-.34?'Behoudend':style>.34?'Aanvallend':'Gebalanceerd',
   mode:pressure<-.33?'Afsluiten':pressure>.33?'Druk zetten':'Balans houden',reason};

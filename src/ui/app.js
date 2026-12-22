@@ -63,12 +63,14 @@ function cupMatch16(c,f,controls=[]){
  const m=createMatch(startClub(f.h,c.seed),startClub(f.a,c.seed),{ko:f.round>=3,seed:modCoreRandom.hash(c.seed+'/'+c.games.indexOf(f)),perHalf:c.duration});
  m.recordReplays=[f.h,f.a].includes(c.id);m.occasion=c.title+' · '+round16(c,f.round);
  m.context=modWorldStakes.matchContext(...cupContext16(c,f));
+ modWorldOpposition.prepare(m,c,f);
  if(f.round>=3)m.outcomes=[f.h,f.a].map(id=>byId[id].name+(f.tie21?' wint het beslissingsduel':round16(c,f.round)==='Finale'?' wint de titel':' gaat door'));
  return modCoreMatch.setupCoaches(m,controls);
 }
 function record16(f,m){
  if(m.phase==='done'&&m.measure23){
   f.analysis21=modCoreMatchStats.report21(m);
+  if(m.openingGrid)f.openingGrid=m.openingGrid;
   for(const key of ['goals','expected','stats','periods','changes','injuries21','passLog21'])if(m[key])f[key]=m[key];
   if(m.series)f.kicks=m.series.attempts;
   if(m.recordReplays)f.film21=modCoreReplay.pack21(m);
@@ -115,7 +117,7 @@ async function show16(){
  view='cup16';
  const f=next16(c),saved=await read('match/cup16'),live=saved&&saved.cupSeed===c.seed&&saved.round16===c.round;
  const pairing=x=>'<div class="cuprow16"><span>'+country16(x.h)+'</span><b>'+(x.sc?x.sc.join('–'):'vs')+(x.pens?'<small>pen. '+x.pens.join('–')+'</small>':'')+'</b><span>'+country16(x.a)+'</span></div>';
- const actions=c.winner?'<h2>Winnaar · '+country16(c.winner)+'</h2>':f?pairing(f)+'<div class="actions">'+btn('play16',live?'Hervatten':'Zelf spelen','primary')+(live?'':btn('sim16','Simuleren'))+'</div>':(c.games.some(x=>x.round===c.round&&x.tie21)?'<p>De beslissingsduels bepalen de plaatsing.</p>':'<p>'+country16(c.id)+' is uitgeschakeld.</p>')+btn('sim16','Volgende ronde volgen','primary');
+ const actions=c.winner?'<h2>Winnaar · '+country16(c.winner)+'</h2>':f?pairing(f)+'<div class="actions">'+btn('play16',live?'Hervatten':'Zelf spelen','primary')+(live?'':btn('sim16','Simuleren'))+btn('cupAnalysis','Analysecentrum')+'</div>':(c.games.some(x=>x.round===c.round&&x.tie21)?'<p>De beslissingsduels bepalen de plaatsing.</p>':'<p>'+country16(c.id)+' is uitgeschakeld.</p>')+btn('sim16','Volgende ronde volgen','primary');
  let rounds='';
  for(let i=c.round;i>=0;i--){
   const games=c.games.filter(x=>x.round===i&&(x.group==null||x.group===group16));
@@ -274,6 +276,11 @@ document.addEventListener('click',async e=>{
  if(k==='review23'){
   const f=cup16?.games?.[Number(v)];if(!f?.analysis21)return;
   const report=()=>{modal('Landentoernooi · '+f.sc.join('–'),matchDetail(f,[f.h,f.a].map(id=>byId[id].name)));modUiReview.bindFilm21(f,report)};report();return
+ }
+ if(k==='cupAnalysis'){
+  const f=next16(cup16);
+  if(f)modUiOpposition.show(cup16,f,f.h===cup16.id?f.a:f.h);
+  return
  }
  if(k==='sim16'){await complete16();return}
  if(k==='play16'){await play16();return}

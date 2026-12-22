@@ -4,14 +4,14 @@
 
 De oorspronkelijke distributie bevat drie direct uitvoerbare JavaScriptbundels. De bron is hersteld op de aanwezige modulegrenzen. Hierdoor kan één aanpassing in bijvoorbeeld `src/core/physics.js` alle drie de uitvoerbestanden bereiken. De browser blijft dezelfde drie bundels op dezelfde relatieve paden laden. Er zijn geen extra netwerkverzoeken, spelafhankelijkheden of opstartstappen voor de speler.
 
-| Uitvoer | Modules in 32.2 | Rol en ingang |
+| Uitvoer | Modules in 2.33.7 | Rol en ingang |
 | --- | ---: | --- |
-| `ui/game.js` | 91 | Startscherm, opslag, weergave, bediening, carrière en lokale simulatie. Ingang `src/ui/app.js` |
-| `world/game-worker.js` | 44 | AI-zet en verwerking van een carrièreopdracht. Ingang `src/world/worker.js` |
+| `ui/game.js` | 93 | Startscherm, opslag, weergave, bediening, carrière en lokale simulatie. Ingang `src/ui/app.js` |
+| `world/game-worker.js` | 45 | AI-zet en verwerking van een carrièreopdracht. Ingang `src/world/worker.js` |
 | `world/game-round.js` | 15 | Simuleert een afzonderlijk duel voor kalender of toernooi. Ingang `src/world/round-worker.js` |
 | `sw.js` | apart | Offline-installatie, herstel en navigatie. Sjabloon in `src/sw.js` |
 
-De 150 moduleposities gebruiken samen 95 bestanden. Voor de bundels staan de gedeelde hulpfuncties uit `src/shared/`. Coaching en kalender komen overal voor, de carrièrehistorie alleen in het hoofdprogramma en de carrièreworker. De build neemt deze volgorde over. Houd initialisatie in dezelfde volgorde en let op functies die pas na het laden een later gedefinieerde module raadplegen.
+De 153 moduleposities gebruiken samen 97 bestanden. Voor de bundels staan de gedeelde hulpfuncties uit `src/shared/`. Coaching en kalender komen overal voor, de carrièrehistorie alleen in het hoofdprogramma en de carrièreworker. De build neemt deze volgorde over. Houd initialisatie in dezelfde volgorde en let op functies die pas na het laden een later gedefinieerde module raadplegen.
 
 [tools/build.py](../tools/build.py) leest [bundles.json](../src/bundles.json) per doel van boven naar beneden. De afzonderlijke bestanden behouden hun bestaande direct uitgevoerde functie en return-object. Een verwijzing als `modCoreMatch` krijgt per bundel het oorspronkelijke nummer. De omzetting is tekstueel. Reserveer woorden die beginnen met `mod` plus hoofdletter voor deze verwijzingen, ook in commentaar of strings. Voeg een nieuwe module toe aan ieder benodigd doel en controleer de afhankelijkheden. Worker-URL’s worden relatief aan het uiteindelijke bestand gemaakt. Houd de bestaande schrijfwijze van `new URL` aan.
 
@@ -297,3 +297,25 @@ Beide klokken zijn getest op dezelfde 1.982 beurtstarts uit 48 duels van twee ke
 ### Stadiongeluid
 
 Van de 117 clubopnamen krijgen de 97 zachtere gezangen 4 dB extra. De 20 opnamen boven −20 LUFS krijgen 2 dB extra. De indeling volgt uit een eenmalige EBU R128-meting van de mp3-bestanden. Bij vervanging van opnamen moet de lijst `louderSongs` opnieuw worden gecontroleerd. De opkomst, bezettingsgraad en publieksinstelling blijven het uiteindelijke volume bepalen. Zonder bezoekersgegevens blijft de bestaande factor 0,8 gelden. Alleen de goaltune van Roda JC krijgt 2 dB extra via `goalGain`.
+
+## Versie 2.33.7
+
+### Wedstrijdvoorbereiding
+
+`world/opposition.js` kiest voor het analysecentrum en voor beide trainers dezelfde laatste zes gemeten duels per ploeg. Alleen eerdere speeldagen of eerdere toernooirondes tellen mee. Zo kan de volgorde waarin de simulatie gelijktijdige duels afwerkt geen kennisvoordeel geven. Een reglementaire uitslag, een teruggetrokken ploeg of een uitslag zonder bruikbare metingen levert geen informatie voor het profiel. Bij minder dan zes duels vult de module waar mogelijk aan uit de verslagen en verkorte uitslagen van het voorgaande seizoen. Losse partijen hebben geen gekoppelde historie.
+
+`core/match-stats.js` legt bij de eerste actie of het verstrijken van de eerste beurt de werkelijke startposities vast. Per ploeg worden de vijf punten in de eigen aanvalsrichting op zes veldeenheden afgerond en gesorteerd. De gegevens staan in `summary23[4]` of bij het losse landentoernooi in `openingGrid`. Ook oudere wedstrijden zonder deze posities kunnen schotcijfers leveren. Het spel vult ontbrekende posities niet in. Bij import van een lopende wedstrijd met een analyse bouwt `world/storage.js` de analyse opnieuw op uit de beschikbare wedstrijdverslagen.
+
+Via `ui/opposition.js` kan de speler beide ploegen bekijken, een andere tegenstander kiezen en de onderliggende wedstrijden en aftrappen raadplegen. De cijfers per honderd zetten gebruiken het totaal aantal eigen zetten, of voor schoten op doel tegen het aantal zetten van de tegenpartij. De voorbeschouwing toont geen nieuwe basisvijf. Voor het oefenen van een formatie gebruikt `world/tactics.js` eigen spelers en een eerder waargenomen legale opstelling of een standaardvorm. De trainersvoorbeschouwing bij clubeigendom gebruikt reputatie en dezelfde historische metingen.
+
+### Tactische afwegingen
+
+`matchFor` en `cupMatch16` verzamelen de gegevens voordat de trainers hun aftrap kiezen. Ook de rondeworker krijgt die samenvattingen mee. `core/strategy.js` weegt het gebruik van de lange band en de verhouding tussen schoten op doel voor en tegen per zet. De invloed hangt af van de trainer en het aantal bruikbare wedstrijden. Na tien waargenomen acties van de tegenstander of twintig beurten valt deze historische bijdrage weg. Voor de openingsformatie vergelijkt `core/formations.js` per eerdere opstelling de vrije aanlooplijnen, dekking en verdeling over de breedte. Na de aftrap kijkt de trainer naar de zichtbare bezetting. De trainer kan bij zijn eigen plan blijven. De schotuitvoering, fysica en spelregels zijn ongewijzigd.
+
+### Controle van het effect
+
+De proef gebruikte drie eigen competities van acht clubs met Roda JC als gebruikersclub, seeds 123, 773 en 72593, veertien speeldagen en twee keer dertig seconden per duel. Van de 168 gesimuleerde wedstrijden hadden er 55 een volledige en 113 een verkorte verwerking. Op iedere speeldag is dezelfde beginsituatie ook doorgerekend met alleen de eerdere meetcijfers weggelaten. De aftrapper, spelers, wedstrijdcontext en belangen bleven gelijk.
+
+Bij 12 van de 39 AI-openingen tegen de gebruikersclub met beschikbare historie en 92 van de 234 tegen andere AI-clubs verschilden de posities. In 38 van die 104 gevallen bleef het verschil groter dan één schijfstraal na vergelijking met de gespiegelde vorm en andere volgorden. Alle 42 opstellingen van de gebruikersclub bleven gelijk. Zonder eerdere metingen veranderde geen enkele opening. Op dag 25 van seed 123 leverden lokale verwerking en de rondeworker dezelfde wedstrijdverslagen en teams op.
+
+Een aparte vergelijking met eerdere verslagen uit 2.33.6 van twee keer twee minuten zonder opgeslagen posities gaf bij 121 van 273 AI-openingen een verschil. De proeven meten of eerdere wedstrijden meewegen. Ze zeggen niets over de winstkans of de beste tactiek. `tests/opposition.test.mjs` controleert onder meer de bronselectie, invloed van gespeelde aftrappen en het verdwijnen van de invloed van oude cijfers tijdens het spel.

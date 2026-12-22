@@ -369,6 +369,9 @@ function validPlans21(m){
 function importBackup(data,newId){
  if(data?.format!=='ssl-backup-1'||!validWorld(restartSave10(data.w)))throw Error('Ongeldige carrière in dit back-upbestand');
  if(data.match&&(!validSavedMatch(data.match,data.w)||!validPlans21(data.match.m)))throw Error('De wedstrijd in deze back-up is onvolledig');
+ // Only restore evidence available when this match began. Older saved
+ // matches without a scouting report retain their original decisions.
+ if(data.match?.m.opposition)modWorldOpposition.prepare(data.match.m,data.w,data.w.fixtures.find(f=>f.id===data.match.fid));
  data.w.id=newId;
  if(data.match)data.match.worldId=newId;
  return saveWorld(data.w,false,data.match);
