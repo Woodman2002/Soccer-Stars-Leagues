@@ -545,3 +545,14 @@ button.prLink{display:grid;align-items:center;grid-template-columns:32px 1fr aut
 
 #sheet .project37 .voice37{padding:7px 10px;background:#113a40;border-radius:8px;color:#99efd9}
 #sheet .project37 .concern37{background:#382f2a;color:#ffdaa4}
+
+/* Gedeelde selectieplanning */
+.cover42 {margin:.8rem 0;border-block:1px solid #8199ae40;padding:.65rem 0}
+.cover42 summary {cursor:pointer;font-weight:700;line-height:1.55}
+.stages42 {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.5rem;margin:.75rem 0}
+.plan42 {padding:.75rem;border-radius:.75rem;background:#7599b115;overflow-wrap:anywhere;line-height:1.45}
+.cover42 small {display:block;opacity:.82}
+.plan42 ol {padding-left:1.3rem;margin:.55rem 0}
+.minute42 {display:flex;align-items:center;justify-content:space-between;gap:.45rem;border-bottom:1px solid #8199ae33;padding:.55rem .1rem}
+.minute42 span {min-width:0;overflow-wrap:anywhere}
+.minute42 b {white-space:nowrap;font-variant-numeric:tabular-nums}

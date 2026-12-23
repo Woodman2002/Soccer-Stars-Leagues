@@ -27,7 +27,7 @@ def run(page, url, evidence):
     page.locator('#sheet [data-act^="pickleague:"]').filter(has_text="Nederland").tap()
     page.locator('#sheet [data-act^="pickdivision:"]').first.tap()
     act(page, "pickteam:c0")
-    seed_next_draw(page, 123)
+    seed_next_draw(page, 23901)
     act(page, "newcareer")
     expect(page.locator("body")).not_to_have_attribute("aria-busy","true")
     act(page, "ct34:sign:c0")
@@ -55,7 +55,7 @@ def run(page, url, evidence):
     page.locator('[data-clause20="goal28"]').check()
     page.locator('[data-bonus34="goal28"]').fill("12000")
     page.locator("#sign28").fill("7000")
-    pay.fill("13700")
+    pay.fill("10500")
     page.select_option("#argument34","bonus")
     act(page,"playerTalk34:offer")
     expect(talk).to_contain_text("Tegenvoorstel")
@@ -70,7 +70,7 @@ def run(page, url, evidence):
     page.locator('.hero31 [data-act^="load:"]').tap()
     navigate("Selectie","Kleedkamer")
     page.locator('.openTalks34 [data-act="renew:0"]').tap()
-    expect(pay).to_have_value("13700")
+    expect(pay).to_have_value("10500")
     expect(page.locator('[data-bonus34="goal28"]')).to_have_value("12000")
     expect(page.locator('#sign28')).to_have_value("7000")
     act(page,"playerTalk34:copy")
@@ -114,8 +114,16 @@ def run(page, url, evidence):
     expect(page.locator('[data-act^="makebid:"]')).to_be_hidden()
     act(page,"playerTalk34:resume")
     act(page,"playerTalk34:offer")
-    page.locator('[data-act^="makebid:"]').tap()
-    expect(talk).to_be_hidden()
+    expect(talk).to_contain_text("Persoonlijk akkoord")
+    confirm=page.locator('[data-act^="makebid:"]')
+    expect(confirm).to_be_enabled()
+    confirm.scroll_into_view_if_needed()
+    confirm.tap()
+    try:
+        expect(talk).to_be_hidden(timeout=15000)
+    except AssertionError:
+        print("Laatste melding",page.locator("#toast").text_content(), "fouten",errors)
+        raise
     assert not errors,errors
     print("OK offline verlengen en contracteren, bedenktijd, herladen, gesprekken, tegenbod, concept en bevestiging")
 

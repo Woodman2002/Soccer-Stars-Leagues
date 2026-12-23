@@ -2,6 +2,14 @@
 
 Nederlandstalig schijfjesvoetbal met clubcarrière, los duel, pass & play, oefenveld, eigen competitie en landentoernooi. Het spel draait volledig in de browser. GitHub `main` bevat de bron, de bouwstap en één gecontroleerde distributie voor Pages.
 
+## Een selectie opbouwen in 2.42
+
+Onder **Selectie → Planning → Basis, bank en verwachte minuten** zie je wie er vandaag beschikbaar is, wie er na de transferperiode bij hoort en welke plaatsen volgende zomer vrijkomen. Een huurling kan je seizoen redden en tegelijk een eigen speler op de bank houden. Kijk bij een voorstel ook naar **Na ondertekening**. Daar zie je wat de overeenkomst de komende jaren kost, ook als sportief succes uitblijft.
+
+Scouts kunnen een jeugdspeler bij een andere opleiding volgen. Een talent kan meerdere voorstellen afwegen. Spelers onthouden afspraken, eerdere ervaring en de aanleiding voor een vertrekverzoek. De startselecties verschillen meer in leeftijd, contractduur en bankbezetting. Bestaande carrières houden hun spelers en lopende contracten.
+
+Lees de [wijzigingen en metingen](docs/verslag-2.42.md), [contracten en ambities](docs/contracten-2.42.md), [opleiding en ontwikkeling](docs/ontwikkeling-2.42.md) en [begroting en huur](docs/financien-2.42.md).
+
 ## Degradatie, promotie en contracten in 2.41
 
 Je kunt na degradatie voor directe terugkeer gaan en een dure kern aanhouden. Kijk wel naar je kas, de lagere inkomsten en wat je spelers willen. Een speler kan om een transfer vragen of een verlenging weigeren. In het spelersprofiel en bij de gesprekken zie je waarom. Als Champions League-deelname een harde eis is, telt het ticket voor het juiste seizoen. Meer salaris helpt dan niet. Ook vrije spelers en trainers wegen af op welk niveau ze willen werken.

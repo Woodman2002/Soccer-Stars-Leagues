@@ -1,6 +1,6 @@
 // ui/transfer-terms.js
 const modUiTransferTerms=(()=>{
-const {budgetForecast,settlement}=modWorldFinance;
+const {budgetForecast}=modWorldFinance;
 const {options,esc}=modUiShared;
 const {contractQuote}=modWorldDeals;
 const {cash}=modWorldMarket;
@@ -13,7 +13,8 @@ function grade20(w,p,k){
  return a===b?a:a+'–'+b
 }
 function advice21(w,p,n,focus){
- const t=w.teams[w.club],five=t.roster.slice(0,5),need=modWorldRecruitment.recruitmentNeed(t);
+ const t=w.teams[w.club],need=modWorldRecruitment.recruitmentNeed(t);
+ const report=modWorldRecruitment.report9(w,t,p),impact=modWorldRecruitment.impact42(w,t,report);
  const {latest,gain,full}=survey21(w,p);
  const measurements=(p.life20?.detail21||[]).filter(row=>row[0]===w.year),sum=i=>measurements.reduce((v,row)=>v+row[i],0);
  const games=sum(3),minutes=modCoreMatchStats.addMinutes21(0,sum(5)/10);
@@ -22,12 +23,15 @@ function advice21(w,p,n,focus){
  const source=!latest?'Eerste indruk, nog geen opdracht afgerond.':!gain?'Ons oude rapport is verlopen.':latest.year<w.year?'Ons laatste rapport uit seizoen '+latest.year+' is verouderd.':full?'Dit seizoen persoonlijk gevolgd.':'Gevonden via een brede zoekopdracht.';
  const next=w.scout&&!w.scout.done?(w.scout.target20===p.id?'Ik volg hem nu.':'Ik ben bezig met een andere opdracht.'):full||n>=97||w.finished||w.day>=end16(w)?'':'Gericht volgen geeft een preciezere schatting.';
  const question=(label,answer)=>'<details><summary>'+label+'</summary><small>'+esc(answer)+'</small></details>';
- const attr=focus||latest?.attr21||need.attr,[lo,hi]=guess20(w,p,attr,n),mean=Math.round(five.reduce((v,x)=>v+x[attr],0)/five.length);
+ const attr=focus||latest?.attr21||need.attr,[lo,hi]=guess20(w,p,attr,n);
  const trait={power:'schotkracht',aim:'precisie',mass:'massa',stamina:'conditie'}[attr];
- const call=lo>mean?'Daarmee lijkt hij een versterking.':hi<mean?'Voor dit onderdeel zou ik verder zoeken.':'Ik zie nog geen overtuigende verbetering.';
+ const call=impact.vacancy?'Hij kan een open basisplaats invullen.':
+  impact.displaced?'Hij kan de basis halen. '+impact.displaced.name+' zou dan naar de bank gaan.':
+  impact.successor>0||impact.nextVacancy?'Vooral een kandidaat voor een plek die na dit seizoen vrijkomt.':
+  impact.bench>0?'Ik zie een rol als invaller of in de rotatie.':'Hij krijgt stevige concurrentie voor zijn plek.';
  const club=Object.values(w.teams).find(c=>c.roster.includes(p)),terms=modWorldDeals.proposal(w,t,p,club);
- const feasible=modWorldMarket.agreement14(w,p)?'Zijn overstap ligt al vast.':p.loan?'Hij is verhuurd. Bekijk zijn situatie na het seizoen opnieuw.':!terms?.willing?'Ik schat zijn interesse laag in. '+(terms?.reason||''):club&&!modWorldDeals.sellerOpen11(w,club,p)?'Zijn club kan hem nu niet missen.':(terms.need?'Hij lijkt open te staan voor een overstap.':'Er lijkt ruimte voor een gesprek.')+(club&&modCorePlayers.value(p)>t.cash?' Zijn geschatte waarde ligt boven onze kas.':!club?' Ook zonder transfersom moet je rekening houden met tekengeld.':' Een akkoord met zijn club is nog onzeker.');
- const evidence=five.length<5?'Zodra onze basis compleet is, kan ik hem met het vijftal vergelijken. Mijn schatting voor '+trait+' is '+lo+'–'+hi+'.':'Onze basis scoort gemiddeld '+mean+' op '+trait+'. Ik schat hem op '+lo+'–'+hi+'. '+call;
+ const feasible=modWorldMarket.agreement14(w,p)?'Zijn overstap ligt al vast.':p.loan?'Hij is verhuurd. Bekijk zijn situatie na het seizoen opnieuw.':!terms?.willing?'Ik schat zijn interesse laag in. '+(terms?.reason||''):club&&!modWorldDeals.sellerOpen11(w,club,p)?'Zijn club kan hem nu niet missen.':(terms.need?'Hij lijkt open te staan voor een overstap.':'Er lijkt ruimte voor een gesprek.')+(club&&modCorePlayers.value(report)>t.cash?' Zijn geschatte waarde ligt boven onze kas.':!club?' Ook zonder transfersom moet je rekening houden met tekengeld.':' Een akkoord met zijn club is nog onzeker.');
+ const evidence=call+' Geschatte '+trait+' '+lo+'–'+hi+'.';
  return '<div class="advice21">'+question('Past hij in onze basis?',evidence+' '+health)+question('Hoe zeker ben je?',source+' Groei hangt ook af van minuten, training en herstel. '+next)+question('Hoe speelt hij?',form)+question('Is hij haalbaar?',feasible)+'</div>'
 }
 function knowledge20(w,p,focus){
@@ -38,10 +42,13 @@ function knowledge20(w,p,focus){
  const level=modWorldDeals.league41(w,t,p,source);
  const wishes=[level,europe].map(x=>x.reason||((own||n>=48)?x.label:'')).filter(Boolean);
  const personality=n>=48?modWorldDeals.character20(p):'Persoonlijkheid nog onbekend';
- const role=modWorldDeals.roles17[modWorldDeals.fitRole(w.teams[w.club],p)];
+ const forecast=modWorldRecruitment.minutes42(w,t,own?p:modWorldRecruitment.report9(w,t,p),own?m?.role:undefined);
+ const role=modWorldDeals.roles17[forecast.role];
+ const minutes=forecast.games?'Minutenraming '+Math.round(100*forecast.share)+'% · '+Math.round(forecast.minutes)+' min in '+forecast.games+' duels':'Geen verwachte speelminuten in het programma';
  return '<div class="report20"><strong>'+(own?'Spelersdossier':'Scoutingsrapport · '+Math.round(n)+'%')+'</strong><small>'+personality+'</small>'+
  (w.unemployed20?'':wishes.map(label=>'<small>'+esc(label)+'</small>').join(''))+
  (own?'':'<small>Verwachte rol · '+role+'<br>Geschatte rating '+grade20(w,p,'rating')+' · potentieel '+grade20(w,p,'potential')+'</small>')+
+ (w.unemployed20?'':'<small>'+minutes+'</small>')+
  (own||w.unemployed20?'':advice21(w,p,n,focus))+(own&&m?.request?'<small>Verzoek · '+m.request+'</small>':'')+
  (own&&m?.raise?'<small>Wil bij verlenging een grotere rol.</small>':'')+
  (own&&m?.promise20?'<small>'+esc(modWorldDeals.relations21.label[m.promise20.kind]||'Speeltijd')+(m.promise20.left?' · nog '+modUiShared.quantity(m.promise20.left,'duel'):'')+'</small>':'')+
@@ -78,9 +85,9 @@ function signed20(p){
 }
 
 function terms17(w,p,owner){
- const t=w.teams[w.club],role=t.id===owner&&p.mood17?p.mood17.role:modWorldDeals.fitRole(t,p);
+ const t=w.teams[w.club],role=t.id===owner&&p.mood17?p.mood17.role:modWorldRecruitment.minutes42(w,t,modWorldRecruitment.report9(w,t,p),undefined,t.id!==owner&&modWorldMarket.deferred14(w,owner)?'next':undefined).role;
  const opts=roles17.map((name,i)=>[String(i),name+' · '+Math.round(100*target17[i])+'%']).filter(([i])=>+i>1||p.age<=22||+i===role);
- return '<div class="terms17"><label class="pledge8">Rol en speeltijd<span class="pick8"><span aria-hidden="true"><b id="chosen8"></b><small id="share8"></small></span><select id="role17">'+options(opts,String(role))+'</select></span></label><div><label>Weekloon (€)<input type="number" step="1" min="1" inputmode="numeric" id="weekly17"></label><button type="button" class="tiny" id="ask17">Eis overnemen</button></div><div id="salaryRange11" aria-live="polite"></div><small id="agent17" aria-live="polite"></small></div>'+clauses20(w,t,p,owner)+modUiPlayerDialogue.panel();
+ return '<div class="terms17"><label class="pledge8">Rol en speeltijd<span class="pick8"><span aria-hidden="true"><b id="chosen8"></b><small id="share8"></small></span><select id="role17">'+options(opts,String(role))+'</select></span></label><div><label>Weekloon (€)<input type="number" step="1" min="1" inputmode="numeric" id="weekly17"></label><button type="button" class="tiny" id="ask17">Eis overnemen</button></div><div id="salaryRange11" aria-live="polite"></div><small id="agent17" aria-live="polite"></small></div>'+clauses20(w,t,p,owner)+'<div id="contractPlan42"></div>'+modUiPlayerDialogue.panel();
 }
 function listen17(sheet,w,p,owner,years,refresh){
  const role=sheet.querySelector('#role17'),pay=sheet.querySelector('#weekly17'),msg=sheet.querySelector('#agent17');
@@ -94,6 +101,8 @@ function listen17(sheet,w,p,owner,years,refresh){
    field.parentElement.hidden=!sheet.querySelector('[data-clause20="'+field.dataset.bonus34+'"]').checked;
   }
   const submit=sheet.querySelector('[data-act^="makebid:"],[data-act^="signrenew:"],[data-act^="sendpackage34:"],[data-act^="desk22:send:"]');
+  const planning=sheet.querySelector('#contractPlan42');
+  if(planning)planning.textContent='';
   if(!q){msg.textContent='Controleer de premies, het tekengeld en de afkoopsom. Gebruik hele duizenden euro’s.';submit.disabled=true;talk.draw(null,0);return}
   if(reset)pay.value=Math.round(q.weekly*1000);
   const seller=w.teams[owner];
@@ -106,9 +115,12 @@ function listen17(sheet,w,p,owner,years,refresh){
   const title=(cover?'De verkoper wil eerst een vervanger. Je kunt alvast bieden. ':'')+'Zaakwaarnemer · Hij hecht vooral aan '+agent.priority+'. '+target;
   const intro=q.renew?'':q.settled?'Hij zit goed en wil er financieel op vooruitgaan. ':q.need?'Hij staat open voor een nieuwe kans. ':'';
   msg.textContent=title+(reason||intro+'Hij vraagt '+cash(q.weekly)+' per week. Met deze rol verwacht hij gemiddeld '+Math.round(target17[q.role]*90)+' minuten per duel.');
+  const estimate=modWorldRecruitment.minutes42(w,t,t.id===owner?p:modWorldRecruitment.report9(w,t,p),q.role,t.id!==owner&&modWorldMarket.deferred14(w,owner)?'next':undefined);
+  msg.textContent+=' Raming trainer '+Math.round(100*estimate.share)+'% · geloofwaardigheid rol '+Math.round(100*estimate.credibility)+'%.';
   msg.className=reason?'warning17':'';
   const weekly=Math.round(Number(pay.value))/1000;
   sheet.querySelector('#salaryRange11').innerHTML=modUiLicensing.scale11(weekly*52);
+  if(planning&&t.id===owner)planning.innerHTML=modUiAccounts.commitment42(w,t,p,{...q,weekly,renew:true});
   refresh(q,weekly,reason);
   talk.draw(q,pay.validity.valid?weekly:0);
  }
@@ -130,7 +142,7 @@ function inputs27(){
  '<label>Wie mag tussentijds stoppen?<select id="right27">'+options(modWorldLoans.labels27.map((label,i)=>[String(i),label]),'0')+'</select></label>'+
  '<label>Speelbelofte (% inzetbare minuten)<input type="number" inputmode="numeric" min="0" max="100" step="1" id="goal27"></label>'+
  '<small>0 betekent geen belofte. Blessures, schorsingen en interlandverplichtingen tellen niet mee.</small>'+
- '<p id="quote27" aria-live="polite"></p><small>Bij terughalen betaalt de verhuurder het resterende deel van de huursom terug. Bij terugsturen blijft de huursom staan. De koopoptie vervalt bij beëindiging.</small></fieldset>';
+ '<div id="rentPlan42"></div><p id="quote27" aria-live="polite"></p><small>Bij terughalen betaalt de verhuurder het resterende deel van de huursom terug. Bij terugsturen blijft de huursom staan. De koopoptie vervalt bij beëindiging.</small></fieldset>';
 }
 function read27(){
  const el=document.querySelector('#right27'),field=document.querySelector('#goal27');
@@ -149,6 +161,8 @@ function read27(){
 function bind27(w,parent,t,p,share,option,side,submit,blocked=false,quote=null){
  const el=document.querySelector('#right27'),field=document.querySelector('#goal27'),output=document.querySelector('#quote27');
  if(!el||!field||!submit)return;
+ const planning=document.querySelector('#rentPlan42');
+ if(planning)planning.textContent='';
  if(!parent||!t){
   el.onchange=field.oninput=null;output.textContent='Geen huurvoorstel beschikbaar.';submit.disabled=true;return;
  }
@@ -167,6 +181,7 @@ function bind27(w,parent,t,p,share,option,side,submit,blocked=false,quote=null){
   const custom=read27(),q=propose(custom);
   const summary=document.querySelector('#loanpreview');
   if(summary)summary.textContent='';
+  if(planning)planning.textContent='';
   const info=output.nextElementSibling;
   if(mode&&info?.tagName==='SMALL')info.hidden=must;
   if(mode&&quote&&q.ok){
@@ -174,6 +189,14 @@ function bind27(w,parent,t,p,share,option,side,submit,blocked=false,quote=null){
    const deal=modWorldLoans.priced28(w,t,p,{...quote,agreed17,owner:parent.id},custom,side);
    const consent=deal&&modWorldLoans.loanPermit11(w,t,p,deal);
    const total=deal?deal.fee+(must?deal.option:0):0;
+   if(planning&&deal){
+    const future=modWorldRecruitment.squad42(w,t,1);
+    const weeks=52*((must?modWorldDeals.portion11(w,modWorldLoans.optionDay14(w)):1)-modWorldDeals.portion11(w));
+    const totalWage=weeks*wage(p)*(side===2?share:1-share);
+    const gap=must?'Verplichte overname.':(side===2?'Na terugkeer blijven bij de huurclub '+future.available+' spelers inzetbaar.':'De speler komt bij de jaarovergang terug.')+(option?' Bij lichten van de optie wordt de overstap definitief.':'');
+    planning.innerHTML='<small>Verwacht aandeel bij de huurclub '+Math.round(100*q.chance)+'% · resterend eigen loonaandeel '+cash(totalWage)+'. '+gap+'</small>'+
+      (side===2?modUiAccounts.commitment42(w,t,p,{...agreed17,loan:true,share,must28:must,fee:total,option:deal.option}):'');
+   }
    if(!deal||!consent?.ok||t.cash<total+modWorldDeals.due20(w,t)){
     q.ok=false;q.reason=consent?.reason||(!deal?'De andere club wijst deze bedragen af. Controleer ook de afronding.':'Er is onvoldoende geld voor de verplichtingen.');
    }else{
@@ -207,7 +230,7 @@ function bind27(w,parent,t,p,share,option,side,submit,blocked=false,quote=null){
  el.onchange=field.oninput=update;update();
 }
 
-const loanControls='<label>Aandeel weekloon voor jouw club<select id="loanshare">'+options([['1','100%'],['0.75','75%'],['0.5','50%']],'1')+'</select></label><p id="loanpreview"></p>';
+const loanControls='<label>Aandeel weekloon voor de huurclub<select id="loanshare">'+options([['1','100%'],['0.75','75%'],['0.5','50%'],['0','0%']],'1')+'</select></label><p id="loanpreview"></p>';
 // An earlier response is a request. It is not a contract clause and
 // must not reset a manually edited wage or change the player's demands.
 function request14(sheet){
@@ -234,10 +257,33 @@ function projectedCash14(w,club){
  return (outlay,weekly,start)=>{
   if(!budget)return '';
   const rem=club.cash-outlay,weeks=52*(1-modWorldDeals.portion11(w,start));
-  const {operating,interest}=settlement(w,{...club,cash:rem});
-  const amount=rem-budget.licence+budget.commercial+budget.financing+budget.instalments+budget.proceeds+budget.income-(budget.fixed11||0)+budget.merit-modWorldFinance.round9(budget.remaining11+weekly*weeks)-operating-budget.maintenance-interest;
+  const interest=modWorldFinance.charges10(w,{...club,cash:rem}).overdraftInterest;
+  const amount=budget.closing-outlay-weekly*weeks+budget.interest-interest;
   return ' · geraamde eindkas '+cash(amount)+(amount<0?' (tekort)':'');
  };
+}
+// Until both parties sign, a counter-offer is only a scenario. Read
+// the current roster and bank again on every change to price or salary.
+function counterPlan42(w,t,o,changes={}){
+ if(o.state!=='counter')return '';
+ const p=(w.teams[o.owner]?.roster||w.free).find(x=>x.id===o.id);
+ const price=changes.price??o.ask,weekly=changes.weekly??o.personal17??o.week17;
+ if(!p||weekly<=0||weekly>100000||!Number.isSafeInteger(price)||price<0)return '';
+ const instalment=o.flags?.split?Math.floor(price/2):0;
+ const options20=changes.options20??modWorldDeals.options20(w,t,p,o.flags);
+ return modUiAccounts.commitment42(w,t,p,{years:changes.years??o.years,weekly,options20,instalment,
+  fee:price-instalment+(changes.fee??o.signing??0),start:modWorldMarket.deferred14(w,o.owner)?164:w.day});
+}
+function optionPlan42(w,t,p){
+ if(w.finished||modWorldMarket.agreement14(w,p))return '';
+ const l=p.loan;
+ if(l){
+  if(l.option==null||l.must28||w.day<modWorldLoans.optionDay14(w))return '';
+  return modUiAccounts.commitment42(w,t,p,{years:3,weekly:wage(p),...l.agreed17,fee:l.option,relief:52*wage(p)*(l.share??1)});
+ }
+ if(!p.terms20?.extend||p.contract>=4)return '';
+ return modUiAccounts.commitment42(w,t,p,{renew:true,years:p.contract+1,weekly:wage(p),
+  options20:{...p.terms20,extend:false,extra:0}});
 }
 function showCost(sheet,w,owner,p){
  const club=w.teams[w.club],bid=sheet.querySelector('#amount'),years=sheet.querySelector('#deallength');
@@ -246,20 +292,22 @@ function showCost(sheet,w,owner,p){
   const amount=Number(bid.value)/1000;
   const f=flags20(),now=f.split?Math.ceil(amount/2):amount,remaining=club.cash-now-q.fee;
   const due=modWorldDeals.due20(w,club),reserved=due+amount-now;
-  const plan=modWorldFinance.wagePlan10(w,club);
-  const annual=plan.capacity+modWorldDeals.careerSupport21(w,club).room*(remaining-reserved);
-  const perWeek=Math.max(0,Math.floor((annual/52-plan.weekly)*1000)/1000);
-  const explain=due>remaining?'De kas dekt de openstaande termijnen niet.':perWeek?'Bij dit bod is er ruimte voor '+cash(perWeek)+' per week.':'Geen loonruimte na lopende contracten, vaste lasten en rente.';
+  const start=response14(sheet,w,owner,f.dependent);
+  const terms={...q,weekly,fee:now+q.fee,instalment:amount-now,start};
+  const planning=!w.custom&&w.strength?.[club.country]&&Number.isSafeInteger(amount)&&amount>=0&&Number.isFinite(terms.fee)&&weekly>0&&weekly<=100000?
+   modWorldFinance.commitment42(w,club,p,terms):null;
+  const explain=planning?.reason||'De resterende seizoenslasten en eerdere termijnen zijn na deze uitgave niet gedekt.';
   const consent=modWorldMarket.permitBid11(w,club,amount,q.fee,weekly,f.dependent);
   const release=modWorldPrices.clause28(p);
-  const warn=!Number.isSafeInteger(amount)?'Bied in hele duizenden euro’s.':owner!=='free'&&amount>=release&&f.split?'Een afkoopsom wordt ineens betaald.':owner!=='free'&&!(amount>0)?'Vul een positieve transfersom in.':weekly<=0||weekly>100000||amount<0?'Controleer je bod.':!consent.ok?consent.reason:!modWorldDeals.withinOwner21(club,amount,weekly,w)?'Dit bod overschrijdt het bestuursbudget.':f.dependent?'':remaining<0?'Onvoldoende geld in kas.':!modWorldFinance.sustainableSigning(w,club,{...p,week17:weekly},now+q.fee+due,0,modWorldMarket.deferred14(w,owner)?164:w.day)?explain:'';
+  const warn=!Number.isSafeInteger(amount)?'Bied in hele duizenden euro’s.':owner!=='free'&&amount>=release&&f.split?'Een afkoopsom wordt ineens betaald.':owner!=='free'&&!(amount>0)?'Vul een positieve transfersom in.':weekly<=0||weekly>100000||amount<0?'Controleer je bod.':!consent.ok?consent.reason:!modWorldDeals.withinOwner21(club,amount,weekly,w)?'Dit bod overschrijdt het bestuursbudget.':f.dependent?'':remaining<0?'Onvoldoende geld in kas.':!modWorldFinance.sustainableSigning(w,club,{...p,week17:weekly},now+q.fee+due,0,modWorldMarket.deferred14(w,owner)?164:w.day,undefined,{...q,weekly,instalment:amount-now})?explain:'';
   const submit=sheet.querySelector('[data-act^="makebid:"],[data-act^="desk22:send:"]');submit.disabled=!!(reason||warn);
   const el=sheet.querySelector('#costpreview');
   const scheduled=modWorldMarket.deferred14(w,owner);
   const fast=sheet.querySelector('#today14');
- if(fast&&modWorldMarket.bidDates14(w,owner,false).due===w.day)fast.closest('.clauses20').hidden=true;
- const start=response14(sheet,w,owner,f.dependent);
+  if(fast&&modWorldMarket.bidDates14(w,owner,false).due===w.day)fast.closest('.clauses20').hidden=true;
   el.textContent=(club.pending22?'De loonruimte gaat uit van toekomstige toelating. Tot die tijd ontbreken competitie-inkomsten. ':'')+(f.split?'Op dag 1 van het volgende seizoen volgt '+cash(amount-now)+'. Inclusief eerdere termijnen is '+cash(reserved)+' verschuldigd. ':'')+(f.dependent?'Onder voorbehoud van dekking · ':'')+(warn?warn+' ':'')+(scheduled?timingCost14(sheet,w,owner,now,q.fee,start):'Tekengeld '+cash(q.fee)+' · ')+'Kas na akkoord '+cash(remaining)+closing(club.cash-remaining,weekly,start);
+  const planBox=sheet.querySelector('#contractPlan42');
+  if(planBox)planBox.innerHTML=planning?modUiAccounts.commitment42(w,club,p,terms,planning):'';
   const fullYears=q.years+(start>=164?1:0);
   const weeks=52*(fullYears-modWorldDeals.portion11(w,start));
   el.textContent+=' · Vaste lasten incl. transfersom en loon voor de looptijd '+cash(amount+q.fee+weekly*weeks)+' bij gelijk loon, exclusief variabele premies.';
@@ -281,5 +329,5 @@ function showCost(sheet,w,owner,p){
  }
 }
 
-return {inputs27,bind27,read27,grade20,guess20,scouting20,knowledge20,flags20,signed20,contractControls,loanControls,showCost,terms17,listen17,mood17,request14,response14,projectedCash14,timingCost14};
+return {counterPlan42,optionPlan42,inputs27,bind27,read27,grade20,guess20,scouting20,knowledge20,flags20,signed20,contractControls,loanControls,showCost,terms17,listen17,mood17,request14,response14,projectedCash14,timingCost14};
 })();

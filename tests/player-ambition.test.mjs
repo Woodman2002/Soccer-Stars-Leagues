@@ -145,7 +145,7 @@ test('Promotiebelofte blijft na herladen open tot de definitieve divisie bekend 
 });
 
 test('Een geloofwaardig plan kan een speler doen bijdraaien, een vaste baan elders sluit de afspraak uit',()=>{
- const w=play(),t=w.teams.c0;
+ const w=play('c0',555),t=w.teams.c0;
  t.division=1;
  D.movement11(w,t,{division:0});
  const requests=t.roster.filter(p=>p.mood17.sport41);
@@ -192,7 +192,7 @@ test('Een eenmalige reserve kan een kortere verlenging dragen. Een al beloofde t
  const plan=()=>D.renewPlan20(w,t,p,D.retention20(w,t,p));
  const long=plan();
  assert.ok(long.years>1);
- const bill={year:w.year+1,day:1,to:t.id,from:'c1',amount:30000};
+ const bill={year:w.year+1,day:1,to:t.id,from:'c1',amount:24000};
  w.globe20.bills.push(bill);
  const short=plan();
  assert.ok(short.years>=1&&short.years<long.years);
@@ -209,7 +209,7 @@ test('De resterende contractduur voor de begroting hangt niet af van de volgorde
  p.contract=1;
  t.division=1;
  D.movement11(w,t,{division:0});
- t.cash=27000;
+ t.cash=24000;
  const pending=new Set(t.roster.slice(1));
  const plan=todo=>D.renewPlan20(w,t,p,D.retention20(w,t,p),todo);
  for(const x of pending)x.contract=2;

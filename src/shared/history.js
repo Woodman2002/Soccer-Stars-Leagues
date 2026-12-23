@@ -190,17 +190,17 @@ const hall32=(()=>{
  }
  // Result assessment: compare available teams, independent of the coaching rating.
  function mark(w,t,rival,f,s,teams){
-  const strength=x=>x?.roster?.length?modCorePlayers.quality(x):x?.prestige||55;
+  const strength=x=>x?.roster?.length>=5?modCorePlayers.quality(x):null;
   const own=strength(teams[s]),opp=strength(teams[1-s]);
   const abs=t?Math.max(0,t.roster.length-teams[s].roster.length):0;
   const money=t&&rival?Math.tanh((Math.log1p(Math.max(0,t.cash))-Math.log1p(Math.max(0,rival.cash)))/3):0;
   const ambition=t?.policy21?.goal??t?.assignment?.place??(t&&t.id===w.club?w.target:null);
   const target=Number.isFinite(ambition)?bound((4.5-ambition)/4,-1,1):0;
   const opponentAbs=rival?Math.max(0,rival.roster.length-teams[1-s].roster.length):0;
-  const expected=Math.tanh((own-opp)/23+.1*money+.07*target-.04*(abs-opponentAbs));
+  const expected=Math.tanh((own!=null&&opp!=null?(own-opp)/23:0)+.1*money+.07*target-.04*(abs-opponentAbs));
   const diff=f.sc[s]-f.sc[1-s],result=f.forfeit14?.double?-1:Math.sign(diff);
   const bonus=f.ko&&f.winner===teams[s].id?.14:0;
-  return [Math.round(100*((result*.85+.15*Math.tanh(diff/2)-expected)*(f.ko?1.13:1)+bonus)),Math.round(opp),abs,Math.round(own)]
+  return [Math.round(100*((result*.85+.15*Math.tanh(diff/2)-expected)*(f.ko?1.13:1)+bonus)),opp==null?null:Math.round(opp),abs,own==null?null:Math.round(own)]
  }
  function assessment(y,id){
   const a=(y.form[id]||[]).filter(r=>r[5]!=null),q=y.grade?.[id],extra=q?.[1]?q[0]/q[1]:0;

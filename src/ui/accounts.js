@@ -68,13 +68,44 @@ function previewLoan10(w,t,n){
   '<p>De eerste betaling volgt aan het einde van dit seizoen. Leenrente van 5,5% per seizoen telt vanaf de opname. Eventuele roodstandsrente komt daar nog bij.</p>'+
   debtSchedule10(d)+'</div>';
 }
-function clubBalance9(w,t){
+function commitment42(w,t,p=null,terms={},preview=null){
+ if(!t||w.custom||t.insolvent22||!w.strength?.[t.country]||
+    (p&&!(terms.weekly>0)&&!terms.loan)||!Number.isFinite(terms.fee??0))return '';
+ const plan=preview??modWorldFinance.commitment42(w,t,p,terms),next=plan.rows.find(a=>a.cover);
+ const free=plan.free-(terms.instalment||0);
+ const booked=Math.max(0,-(t.flows?.depot14||0));
+ const warning=next?.cover.openings.length>=2?'<p class="warning17">'+next.cover.openings.length+
+  ' basisplaatsen komen deze zomer vrij. '+(next.cover.missing?'Nog '+next.cover.missing+' plekken zonder opvolger.':'De eigen reserves en aanwinsten kunnen doorschuiven.')+'</p>':'';
+ const report=plan.rows.map(r=>{
+  const c=r.cover;
+  const detail=row('Gewone inkomsten',r.income,true)+row('Vaste lasten buiten spelersloon',-r.fixed,true)+
+   row('Contractloon inclusief huuraandelen',-r.payroll,true)+row('Vaste termijnen',-r.instalments)+
+   row('Verwachte kas zonder nieuwe deals',r.cash,true)+row('Kas bij tegenvallers',r.downside,true)+
+   row('Apart bij lichten clubopties',-r.option)+row('Voorwaardelijke bedragen',-r.conditional)+
+   (c?label9('Vrijgekomen basisplaatsen',c.openings.length)+label9('Zonder opvolger',c.missing)+
+    c.openings.map(x=>{
+     const player=t.roster.find(a=>a.id===x.id)??(x.id===p?.id?p:null);
+     const heir=t.roster.find(a=>a.id===x.successor)||modWorldLoans.onLoan22(w,t).find(a=>a.id===x.successor)||
+      (p?.id===x.successor?p:null);
+     return '<p>'+esc(player?.name||'Basisplaats')+' → '+esc(heir?.name||(x.successor?'Aanwinst':'Nog open'))+
+       '<br>Vergelijkbaar jaarloon '+cash(x.annual)+'</p>';
+    }).join('')+row('Open basisplaatsen',-c.starters)+row('Kwaliteitsverschil bij doorschuiven',-c.upgrade)+
+    row('Herstel van de bank',-c.rotation)+row('Vervangingsraming per jaar',-r.annual,true):'');
+  return sheet('S'+r.year+(r.remaining?' · resterend':'')+' · '+cash(r.fixed+r.payroll+r.instalments)+' lasten',detail);
+ }).join('');
+ const headline=p?'Na ondertekening':'Meerjarenbegroting';
+ return warning+sheet(headline+' · '+(free<0?cash(-free)+' te dekken':cash(free)+' vrij in kas'),
+  row('Kas nu',t.cash,true)+row('Directe uitgave en nieuw depot',-plan.upfront)+row('Bestaande termijnen',-plan.reserved)+row('Nieuwe vaste termijn',-terms.instalment)+
+  row('Openstaande salarissen',-(t.playerDue11||0)-(t.salaryDue22||0))+row('Vrij na reserveringen',free,true)+
+  row('Loonruimte vóór spelersloon per jaar',plan.recurring,true)+
+  (booked?'<p>'+cash(booked)+' staat al in depot en is van de kas af.</p>':'')+
+  '<p>Bij gelijkblijvende divisie en lonen, zonder promotie, nieuwe verkopen of beker- en Europese premies. Vaste lasten omvatten ook staf, onderhoud, geplande opleveringen, rente en aflossing. Bij tegenvallers rekenen we ook zonder nieuwe thuisinkomsten, plaatsgeld of ongetekende sponsoring.</p>'+
+  report+'<p>Opties, voorwaardelijke betalingen en vervanging staan apart. De vervangingsraming vergelijkt jaarlonen per open plek na intern doorschuiven. Daar komen eventuele transferkosten en tekengeld bij. Premies per goal of wedstrijd hangen af van het spelverloop.</p>');
+}
+function clubBalance9(w,t,plan){
  const v=modWorldFinance.snapshot9(w,t),b=budgetForecast(w,t);
  const months=t.period9?.year===w.year?t.period9.balances.filter(Boolean):[];
- const booked=modWorldMarket.commitments14(w,t);
- const later=booked.incoming.reduce((cost,x)=>cost+x.weekly*52*x.years,0);
- const wages=Object.values(w.teams).reduce((sum,team)=>sum+team.roster.reduce((s,p)=>
-  (p.loan?.owner||team.id)===t.id&&!modWorldMarket.agreement14(w,p)?s+modCorePlayers.wage(p)*52*Math.max(0,(p.contract||1)-1):s,0),later);
+ const wages=plan?.rows.reduce((s,r)=>s+(r.remaining?0:r.payroll),0)??0;
  const peak=Math.max(1,...months.map(a=>Math.abs(a[1])));
  return sheet('Balans en kasstroom',balanceRows9(v)+row('Beginkas',t.opening,true)+row('Kasmutatie',modWorldFinance.round9(t.cash-(t.opening??t.cash)),true)+
   '<p>Accommodaties en lopende bouw staan tegen bouwkosten op de balans. Herstel komt bij oplevering ten laste van het resultaat. Dit is geen verkoopwaarde. Bij een toekomstige transfer blijft het depot een bezitting. Kosten en opbrengsten tellen bij de overstap. Het resultaat is de verandering van het eigen vermogen zonder kapitaalstortingen of dividend. Loonkosten tellen per loonweek mee. Openstaande bedragen zijn verplichtingen van de club.</p>'+
@@ -84,7 +115,7 @@ function clubBalance9(w,t){
   (b.proceeds?row('Uit depot bij overstap',b.proceeds):'')+row('Voorwaardelijke transfers',-v.optional)+row('Lening',-v.debt)+row('Aflossing en leenrente',b.financing)+row('Roodstandsrente',-b.interest)+row('Geraamde eindkas',b.closing,true)+
   (b.closing<0?'<p class="biz9-alert">Verwacht tekort van '+cash(-b.closing)+'. De raming telt toekomstige thuisduels en onbevestigde verkoopopbrengsten nog niet mee.</p>':'')+
   '<p>Jaarlijkse bondslicentie '+cash(2)+' · '+(t.licenceYear9===w.year?'betaald, volgende betaling op dag 1 van seizoen '+(w.year+1):'nog te betalen op '+(w.day>1?'de jaarafrekening':'dag 1'))+'.</p>'+
-  (wages?'<p>¹ Contracten na dit seizoen, inclusief uitgeleende spelers en getekende transfers. Niet-gelichte opties tellen niet mee.</p>':''));
+  (wages?'<p>¹ Contracten na dit seizoen, inclusief terugkerende huurlingen, koopverplichtingen en getekende transfers. Niet-gelichte opties tellen niet mee.</p>':''));
 }
 function policies9(w,t,s,active){
  const input=(key,label,min=0,lock=false)=>'<label>'+label+'<input type="number" inputmode="numeric" id="biz9'+key+'" value="'+s[key]+'" min="'+min+'" '+(lock?'disabled':'')+'></label>';
@@ -110,6 +141,7 @@ function applyBusiness9(w,k){
 }
 function business9(w,t){
  if(w.custom||!t)return '';
+ const plan=!t.insolvent22&&w.strength?.[t.country]?modWorldFinance.commitment42(w,t):null;
  const s=modWorldFinance.preview9(w,t),active=s.year===w.year;
  const games=w.fixtures.filter(f=>f.h===t.id&&f.sales9);
  const pct=s.seats?Math.round(s.total*100/s.seats):0,holders=active?s.members:0;
@@ -127,7 +159,7 @@ function business9(w,t){
  row('Losse verkoop',s.loose,true)+row('Shirts en sjaals',s.shop,true)+row('Horeca en hospitality',s.hospitality)+label9('Stuks verkocht',count9(s.shirts)+' / '+count9(s.scarves))+row('Inkoop',-s.cost)+row('Organisatie',-s.organisation,true)+
  '<p>Seizoenkaarten gelden voor de reguliere thuiscompetitie. Gereserveerde stoelen blijven vrij bij afwezigheid. Voor afgelaste duels wordt het ongebruikte deel bij de jaarafrekening terugbetaald.</p>'+
  games.slice().reverse().map(f=>{const x=f.sales9;return sheet('Dag '+f.day+' · '+(w.teams[f.a]?.name||f.a)+' · '+count9(f.attendance),label9('Opkomst abonnementen',count9(x.served)+' / '+count9(x.holders))+label9('Los verkocht',count9(x.single)+' × € '+x.price)+row('Losse verkoop',x.net,true)+row('Verdiend uit abonnementen',x.released)+row('Winkelmarge',x.revenue-x.cost)+row('Organisatie',-x.organisation))}).join(''))+
- history+clubBalance9(w,t)+'</section>';
+ history+commitment42(w,t,null,{},plan)+clubBalance9(w,t,plan)+'</section>';
 }
 function movements(b,emit=row){
  return (!b.year?emit('Vaste inkomsten ontvangen',b.fixed11)+emit('Spelersloon betaald',-b.playerPaid11):'')+emit('Noodverkoop accommodatie',b.liquidation)+emit('Dagelijkse clubzaken',b.clubEvents)+emit('Verkoop en verhuur',b.sales)+emit('Aankoop en huur',-b.signings)+emit('Contractkosten',-b.fees)+emit('Gereserveerd in depot',b.depot14)+
@@ -147,7 +179,7 @@ function accounts(w,t){
  live.europe=(live.entry||0)+(live.result||0)+(live.title||0);
  const old=w.history.filter(h=>h.club===t.id&&h.finance&&h.year!==t.ledger?.year);
  if(t.ledger?.year===w.year)return riskPanel(w,t)+debtCard10(w,t)+sheet('Afgesloten boekjaar · S'+w.year,report(t.ledger))+europe(t.ledger)+old.map(h=>sheet('Seizoen '+h.year,report(h.finance))).join('');
- return riskPanel(w,t)+debtCard10(w,t)+
+ return riskPanel(w,t)+debtCard10(w,t)+commitment42(w,t)+
   sheet('Begroting bij huidige selectie',row('Clubkas nu',t.cash,true)+row('Vaste inkomsten te ontvangen',b.income-(b.fixed11||0),true)+row('Eindstand',b.merit)+row('Spelerslonen nog te betalen',-b.remaining11,true)+row('Bondslicentie',-b.licence)+row('Exploitatie',-b.operations+(b.planned37||0))+row('Na oplevering',-b.planned37)+row('Onderhoud',-b.maintenance)+row('Roodstandsrente',-b.interest)+row('Restant sponsoring min personeel',b.commercial)+row('Aflossing en leenrente',b.financing)+row('Termijnen',b.instalments)+(b.proceeds?row('Uit depot bij overstap',b.proceeds):'')+row('Verwachte eindkas',b.closing,true)+
    '<p>Inclusief loonverdeling bij huur. De exploitatie hangt af van competitieniveau, capaciteit en selectieomvang. De eindstand telt mee zodra de ranglijst vaststaat. Nieuwe premies, transfers en een eventuele divisiewissel kunnen de raming veranderen.</p>')+
   sheet('Ontvangsten en uitgaven · S'+w.year,(t.opening!=null?row('Beginkas',t.opening,true):'')+movements(live)+row('Clubkas nu',t.cash,true))+
@@ -201,5 +233,5 @@ function worldAccounts(w){
   '<p>Kies een land en daarna een club voor de begroting en de licentiestatus.</p>'+league);
 }
 
-return {licenceHistory11,debtCard10,previewLoan10,business9,applyBusiness9,accounts,financesOf,worldAccounts,row,movements,report};
+return {commitment42,licenceHistory11,debtCard10,previewLoan10,business9,applyBusiness9,accounts,financesOf,worldAccounts,row,movements,report};
 })();

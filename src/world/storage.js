@@ -95,6 +95,13 @@ function validHealth12(p){
  }
  if(g!=null&&(!natural10(g.year)||!four12(g.base,rating12)||!four12(g.extra,p.school29?x=>amount12(x)&&x<=366:natural10)||!amount12(g.intl)||
     !amount12(g.coaching??0)||!amount12(g.coached??0)||!amount12(g.loanMinutes??0)))return false;
+ const training=g?.work42,opposition=p.life20?.challenge42;
+ if(training!=null&&(!four12(training,amount12)||!natural10(training[0])||training[0]>366||
+    !natural10(training[1])||training[1]>training[0]||training[2]>training[1]+1e-6||training[3]>training[2]+1e-6))return false;
+ if(g?.measured42!=null||g?.test42!=null){
+  if(!amount12(g.measured42)||!four12(g.test42,n=>amount12(n)&&n<=99*g.measured42+1e-5))return false;
+ }
+ if(opposition!=null&&!four12(opposition,n=>finite(n)&&n>=1&&n<=99))return false;
  if(d!=null){
   if(!Array.isArray(d))return false;
   let previous=0;
@@ -343,7 +350,7 @@ function validWorld(w){
   const a=l.pact27;
   if(l.must28!=null&&(l.must28!==true||!a||a.rights!==0||!l.agreed17?.willing||!Number.isSafeInteger(l.option)||l.option<=0||
      !(l.agreed17.weekly>0)||!finite(l.agreed17.weekly)||l.agreed17.weekly>100000||!natural10(l.agreed17.role)||l.agreed17.role>7||
-     ![1,2,3,4].includes(l.agreed17.years)||![.5,.75,1].includes(l.share)))return false;
+     ![1,2,3,4].includes(l.agreed17.years)||![0,.5,.75,1].includes(l.share)))return false;
   if(a!=null&&(!Number.isInteger(a.rights)||a.rights<0||a.rights>3||!natural10(a.goal)||a.goal>100||
    !rating12(a.start)||!amount12(a.home)||a.home>1||
    a.base!=null&&(!Array.isArray(a.base)||a.base.length!==2||!a.base.every(amount12)||a.base[0]>a.base[1]+1e-6)||

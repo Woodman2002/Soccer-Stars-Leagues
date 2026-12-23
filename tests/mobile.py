@@ -124,6 +124,17 @@ def career(page, evidence, inspect):
             page.locator(f'.rail15 [data-act="go15:{hub}:{tab}"]').tap()
             expect(page.locator(".rail15 .on")).to_contain_text(tab)
             result=expect_fit(page, hub+" / "+tab)
+            if not inspect and hub=="Selectie" and tab=="Planning":
+                page.set_viewport_size(dict(width=384,height=832))
+                page.locator(".cover42 summary").tap()
+                expect(page.locator(".stages42 article")).to_have_count(3)
+                expect(page.locator(".minute42").first).to_contain_text("%")
+                assert not expect_fit(page,"Galaxy A36 · planning")["clipped"]
+                page.locator(".stages42").scroll_into_view_if_needed()
+                page.screenshot(path=evidence/"a36-planning.png")
+                page.set_viewport_size(dict(width=832,height=384))
+                expect_fit(page,"Galaxy A36 · liggend")
+                page.set_viewport_size(dict(width=320,height=568))
             if not inspect and hub=="Transfers" and tab=="Markt":
                 summary = page.locator(".market-summary small")
                 expect(summary).to_contain_text("kandidaten")
@@ -135,10 +146,10 @@ def career(page, evidence, inspect):
                 name=player+" "+club
                 page.locator("#markettext").fill(name)
                 act(page,"findmarket")
-                expect(summary).to_have_text("1 kandidaat")
+                expect(summary).to_have_text("1 bekende kandidaat")
                 page.locator("#markettext").fill("Geen voetballer met deze onmogelijke naam")
                 act(page,"findmarket")
-                expect(summary).to_have_text("0 kandidaten")
+                expect(summary).to_have_text("0 bekende kandidaten")
                 report("Markt",one=name,zero=True)
             if not inspect:
                 assert not result['grammar'], (hub,tab,result['grammar'])

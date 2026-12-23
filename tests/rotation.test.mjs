@@ -5,6 +5,9 @@ const {world_career:C,world_deals:D,world_training:T,core_strategy:S}=await engi
 
 test('Roulatiescore blijft na herladen gelijk bij gewijzigde trainersvaardigheden of voorkeuren',()=>{
   const w=C.createWorld('c0',32677),t=w.teams.c265,b=t.boss20;
+  // Exercise both staff preferences even when the generated bench has no teenager.
+  t.roster.at(-1).age=19;
+  t.roster[0].age=30;
   const assess=club=>T.health21.plan14(w,club,club.roster,null,false,true)
     .rows.map(r=>[r.p.id,r.personnel]);
   const check=()=>{

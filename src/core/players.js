@@ -24,7 +24,7 @@ function overall(p){return Math.round((p.power+p.aim+p.mass+p.stamina)/4)}
 // also runs on its own for matches, so it must not depend on career state.
 function ability12(p,key){
  const trait=k=>hash(p.id+'/17/'+k)/4294967296;
- return .48*trait('aanleg')+.52*trait('aanleg-'+key)
+ return .62*trait('aanleg')+.38*trait('aanleg-'+key)
 }
 function estimate12(p,t){
  const mean=a=>a.reduce((s,n)=>s+n,0)/a.length;
@@ -56,7 +56,7 @@ function teamFrom(spec,seed=1){
 // Club strength is independent of the order on the team sheet.
 // In an actual game the players on the pitch still determine field strength.
 function quality(team){
- if(!team.roster.length)return team.prestige;
+ if(!team.roster.length)return null;
  const five=team.roster.map(overall).sort((a,b)=>b-a).slice(0,5);
  return five.reduce((sum,n)=>sum+n,0)/five.length;
 }

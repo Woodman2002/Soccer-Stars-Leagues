@@ -23,7 +23,7 @@ function boardDecision11(w,id){
 function clubDossier(w,team,tab,fixtureRow){
  const id=team.id,teamAct='clubpage:'+id+':';
  const profile=!w.custom&&w.globe20;
- const head=profile?modUiPrestige.head(w,team):'<div class="club-profile">'+crest(team,'club-emblem')+'<div>'+esc(team.country)+' · '+esc(divName(team.division))+'<br>Manager '+team.manager+' · basisrating '+quality(team).toFixed(1).replace('.',',')+'</div></div>';
+ const head=profile?modUiPrestige.head(w,team):'<div class="club-profile">'+crest(team,'club-emblem')+'<div>'+esc(team.country)+' · '+esc(divName(team.division))+'<br>Manager '+team.manager+' · basisrating '+(team.roster.length>=5?quality(team).toFixed(1).replace('.',','):'tekort van '+(5-team.roster.length))+'</div></div>';
  const names={...(profile?{identity:'Club',prestige:'Prestige',honours:'Erelijst'}:{}),squad:'Selectie',schedule:'Wedstrijden',staff:'Trainer',money:'Financiën',history:'Clubarchief',directie:'Bestuur'};
  const tabs=Object.entries(names).map(([k,label])=>btn(teamAct+k,label,k===tab?'sel':''));
  const nav=profile?'<div class="prTabs">'+tabs.slice(0,3).join('')+'</div>'+

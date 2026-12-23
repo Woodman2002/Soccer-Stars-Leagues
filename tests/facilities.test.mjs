@@ -197,7 +197,9 @@ test('projectvalidatie verwerpt dubbele, vervalste en onbereikbare projecten',()
 test('bestuur reageert op kas, onderhoud en argument, en bewaart uitgestelde plannen',()=>{
  const w=world(),t=w.teams.c0;
  t.site37.training.state=48;
- t.cash=4400;
+ // Allow a repair while leaving too little for the full upgrade after
+ // the new starting wages and existing obligations have been reserved.
+ t.cash=6000;
  const ask=D.askChair21(w,'training','',false,false,{type:'upgrade',argument:'state'});
  assert.equal(ask.answer,'Tegenvoorstel');assert.equal(ask.alternative37.type,'repair');
  assert.equal(D.askChair21(w,'training','',true).answer,'Akkoord');

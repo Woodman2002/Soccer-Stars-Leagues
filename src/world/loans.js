@@ -21,12 +21,19 @@ function loanFee12(w,p,share,withOption=false,parent=null,club=null){
  const price=service*(role+(1-role)/(p.contract+2))*Math.sqrt(remaining)+(1-share)*payroll+
   (withOption?service*remaining*(1-role)/(1+p.contract):0);
  if(!parent||!club||parent===club||!payroll)return Math.max(1,Math.round(price));
- const home=p.mood17?.recent?.length?modWorldDeals.rate17(p):chances27(parent,p);
- const gain=Math.max(0,chances27(club,p)-home);
- const growth=Math.max(0,p.potential-overall(p));
- const board=parent.board20;
- const relief=payroll*share*gain*(board.finance+board.youth*growth/(growth+5)+
-   (1-home)*board.patience+Number(modWorldDeals.recoverySale11(w,parent)));
+ const home=p.mood17?.recent?.length?modWorldDeals.rate17(p):chances27(w,parent,p);
+ const gain=Math.max(0,chances27(w,club,p)-home);
+ const growth=Math.max(0,modWorldDeals.potential12(w,parent,p).estimate-overall(p));
+ const board=parent.board20,trust=memory27(w,parent,club).trust;
+ const returnYears=Math.max(0,p.contract-1);
+ const training=modWorldFacilities.effective(club,'training');
+ const guidance=profile27(club).youth;
+ // Expected development has value only while the parent will still
+ // hold the contract. A convincing route can justify paying every euro.
+ const teaching=(growth/(growth+5))*gain*board.youth*(1+guidance+training/10)*
+  returnYears/(1+returnYears)*(1+trust*.5)*(withOption?.5:1);
+ const relief=payroll*share*gain*(board.finance+(1-home)*board.patience+Number(modWorldDeals.recoverySale11(w,parent)))+
+  teaching*(payroll+service);
  if(relief>=price)return 0;
  return Math.max(1,Math.round(price-relief));
 }
@@ -54,7 +61,7 @@ function priced28(w,t,p,terms,custom,side,review=null){
  const fee=custom.fee28??floor,option=custom.price28??price;
  if(!Number.isSafeInteger(fee)||fee<0||!Number.isSafeInteger(fee*1000)||
     price==null&&(option!=null||must)||price!=null&&(!Number.isSafeInteger(option)||option<1||!Number.isSafeInteger(option*1000)))return null;
- const demand=modWorldPrices.bond28(w,t,parent)+.35*Math.min(chances27(t,p),custom.goal/100);
+ const demand=modWorldPrices.bond28(w,t,parent)+.35*Math.min(chances27(w,t,p),custom.goal/100);
  const saving=52*wage(p)*terms.share*(1-modWorldDeals.portion11(w));
  const room=Math.max(0,demand)*Math.min(saving,floor)*.36;
  if(side!==1&&(fee<Math.ceil(floor-room)||price!=null&&option+fee<price+floor-room))return null;
@@ -70,7 +77,7 @@ function loanPermit11(w,t,p,terms){
  if(terms.must28){
   const total=terms.fee+terms.option,weekly=Math.max(wage(p)*terms.share,terms.agreed17.weekly);
   if(!modWorldDeals.withinOwner21(t,total,weekly,w)||!modWorldMarket.permitBid11(w,t,total,0,weekly).ok||
-    t.cash<total+modWorldDeals.due20(w,t)||!modWorldFinance.sustainableSigning(w,t,{week17:weekly},total+modWorldDeals.due20(w,t)))
+    t.cash<total+modWorldDeals.due20(w,t))
     return {ok:false,reason:'Onvoldoende dekking voor de huursom, verplichte aankoop en het loon.'};
  }
  if(!hasLoanFixtures14(w,t))return {ok:false,reason:'De huurclub heeft dit seizoen geen wedstrijden meer.'};
@@ -78,8 +85,10 @@ function loanPermit11(w,t,p,terms){
  if(!modWorldDeals.withinOwner21(t,terms.fee,part,w))return {ok:false,reason:'De huursom of het weekloon valt buiten het bestuursbudget.'};
  const permit=modWorldLicence.permit11(w,t,'loan',terms.fee,52*part);
  if(!permit.ok)return permit;
- if(!modWorldFinance.sustainableSigning(w,t,{week17:part},terms.fee+modWorldDeals.due20(w,t)))
-  return {ok:false,reason:'Na de huursom en openstaande termijnen is er onvoldoende ruimte voor dit loonaandeel.'};
+ const fee=terms.fee+(terms.must28?terms.option:0);
+ if(!modWorldFinance.commitment42(w,t,p,{...terms.agreed17,loan:true,share:terms.share,fee,must28:terms.must28,option:terms.option}).ok)
+  return {ok:false,reason:terms.must28?'De loonsom na verplichte overname past niet in de meerjarenbegroting.':
+   'Na de huursom en openstaande termijnen is er onvoldoende ruimte voor dit loonaandeel.'};
  return permit
 }
 const optionDay14=w=>Math.max(164,finals16(w));
@@ -91,13 +100,12 @@ function optionDeal14(w,club,p,parent){
  return deal?.willing?{...deal,options20:modWorldDeals.options20(w,club,p,{}),fee:0}:null
 }
 function canLend29(w,t,p){
- if(!p||p.loan||p.contract<2||p.injuredUntil>w.day)return false;
- const m=p.mood17;
- return chances27(t,p)<1||p.available20===w.year||m?.request==='Verhuur'||
-  m?.promise20?.kind==='loan'||modWorldDeals.recoverySale11(w,t);
+ // Availability is separate from the owner's decision about a specific
+ // borrower. A first-team player can move for acceptable terms.
+ return !!p&&!p.loan&&p.contract>=2&&!(p.injuredUntil>w.day)&&!modWorldMarket.agreement14(w,p);
 }
 function loanTerms(w,owner,id,share=1,withOption=true,custom=null){
- if(![.5,.75,1].includes(share)||typeof withOption!=='boolean')return null;
+ if(![0,.5,.75,1].includes(share)||typeof withOption!=='boolean')return null;
  const parent=w.teams[owner],club=w.teams[w.club],index=parent?.roster.findIndex(q=>q.id===id)??-1,p=parent?.roster[index];
  if(banned(club,w.year)||!p||parent===club||!modWorldMarket.windowOpen(w)||!canLend29(w,parent,p)||
     modWorldDeals.linked21(w,w.club,owner)||
@@ -109,8 +117,7 @@ function loanTerms(w,owner,id,share=1,withOption=true,custom=null){
   if(quote.replace||!(agreed17=optionDeal14(w,club,p,parent)))return null;
   option=quote.ask;
  }
- const pact=offer27(w,parent,club,p,share,withOption,custom,2);
- if(custom&&!pact.ok)return null;
+ if(custom&&!offer27(w,parent,club,p,share,withOption,custom,2).ok)return null;
  return priced28(w,club,p,{owner,share,agreed17,fee:loanFee12(w,p,share,withOption,parent,club),option,year:w.year,start:w.day},custom,2);
 }
 function borrow(w,owner,id,share=1,withOption=true,custom=null){
@@ -120,7 +127,7 @@ function borrow(w,owner,id,share=1,withOption=true,custom=null){
  const pact=offer27(w,parent,club,p,share,withOption,custom,2);
  if(!pact.ok||!loanPermit11(w,club,p,terms).ok||club.cash<terms.fee+(terms.must28?terms.option:0)+modWorldDeals.due20(w,club))return false;
  handoff12(w,parent,club,p,true);parent.roster.splice(i,1);
- club.cash-=terms.fee;parent.cash+=terms.fee;modWorldDeals.relations21.exit(w,parent,p,true);p.loan={...terms,paused17:p.mood17};sign27(w,parent,club,p,pact);deposit28(w,club,p);modWorldDeals.reset17(p,modWorldDeals.fitRole(club,p),club.id,w.year);club.roster.push(p);loanChange22(w);recordDeal(w,p,owner,club.id,terms.fee,'Huur');modWorldMarket.lost14(w,p,club);return true;
+ club.cash-=terms.fee;parent.cash+=terms.fee;modWorldDeals.relations21.exit(w,parent,p,true);p.loan={...terms,paused17:p.mood17};sign27(w,parent,club,p,pact);deposit28(w,club,p);modWorldDeals.reset17(p,modWorldRecruitment.minutes42(w,club,p,undefined,'now').role,club.id,w.year);club.roster.push(p);loanChange22(w);recordDeal(w,p,owner,club.id,terms.fee,'Huur');modWorldMarket.lost14(w,p,club);return true;
 }
 // Exercising an existing option changes the employer as well.
 function buyLoan(w,id){
@@ -147,7 +154,7 @@ function optionPermit14(w,club,p){
  if(club.cash<reserved)return no('De clubkas dekt de koopoptie en openstaande termijnen niet.');
  // The wage plan already includes the loan share. Replace it with the
  // full contractual wage, including when the difference is zero or negative.
- if(!modWorldFinance.sustainableSigning(w,club,{week17:weekly},reserved,52*existing))
+ if(!modWorldFinance.sustainableSigning(w,club,{...p,week17:weekly},reserved,52*existing,w.day,undefined,l.agreed17??{years:3}))
   return no('Na betaling van de koopoptie is er onvoldoende ruimte voor het afgesproken loon.');
  return permit
 }
@@ -163,7 +170,9 @@ function exerciseOption(w,club,p){
   club.payAdjustment+=correction;modWorldDeals.sign17(p,club,w,l.agreed17);
  }
  const summary=settle27(w,w.teams[l.owner],club,p,l.must28?'mandatory':'option');
- if(l.must28)modWorldFinance.flow(club,'depot14',l.option);else club.cash-=l.option;w.teams[l.owner].cash+=l.option;if(!l.agreed17)p.contract=4;recordDeal(w,p,l.owner,club.id,l.option,'Koopoptie');if(summary)p.life20.events.at(-1)[6]=summary;delete p.loan;loanChange22(w);w.moves++;return true;
+ if(l.must28)modWorldFinance.flow(club,'depot14',l.option);else club.cash-=l.option;w.teams[l.owner].cash+=l.option;if(!l.agreed17)p.contract=4;recordDeal(w,p,l.owner,club.id,l.option,'Koopoptie');if(summary)p.life20.events.at(-1)[6]=summary;delete p.loan;loanChange22(w);
+ modWorldRecruitment.invalidate14(club);modWorldRecruitment.invalidate14(w.teams[l.owner]);
+ w.moves++;return true;
 }
 // A rented player lives in exactly one active roster, including fitness and appearances.
 function outgoingLoans(w){
@@ -192,7 +201,7 @@ function availablePlaces(w,team){
  return 99-team.roster.length-onLoan22(w,team).length-modWorldMarket.commitments14(w,team).incoming.length;
 }
 function loanDestinations(w,id,share=1,withOption=false){
- if(![.5,.75,1].includes(share)||typeof withOption!=='boolean')return [];
+ if(![0,.5,.75,1].includes(share)||typeof withOption!=='boolean')return [];
  const team=w.teams[w.club],index=team.roster.findIndex(p=>p.id===id),p=team.roster[index];
  if(!p||p.contract<2||p.loan||!modWorldDeals.canRelease11(w,team,p)||w.custom||w.finished||
     !modWorldMarket.windowOpen(w)||withOption&&w.day>=optionDay14(w)||p.injuredUntil>w.day)return [];
@@ -205,7 +214,7 @@ function loanDestinations(w,id,share=1,withOption=false){
    const prospect=modWorldRecruitment.report9(w,t,p),depth=modWorldRecruitment.view14(w,t);
    const place=1+t.roster.filter(q=>overall(q)>overall(prospect)).length;
    const need=modWorldRecruitment.recruitmentNeed(t,depth);
-   const interest=modWorldRecruitment.recruitScore(t,{...prospect,potential:overall(prospect)},fee,need,true)-Math.max(0,place-5)*.4;
+   const interest=modWorldRecruitment.recruitScore(t,prospect,fee,need,true,w)-Math.max(0,place-5)*.4;
    return {t,place,fee,share,option,interest};
   })
   .filter(x=>x&&x.interest>0&&modWorldDeals.proposal(w,x.t,p,team,2,undefined,'loan')?.willing&&!modWorldDeals.linked21(w,team.id,x.t.id)&&loanPermit11(w,x.t,p,x).ok&&(!withOption||optionDeal14(w,x.t,p,team)))
@@ -227,7 +236,7 @@ function lend(w,id,borrower,share=1,withOption=false,custom=null){
  handoff12(w,owner,t,p,true);owner.roster.splice(owner.roster.indexOf(p),1);
  t.cash-=fee;owner.cash+=fee;p.loan={owner:owner.id,year:w.year,start:w.day,startsAtLoan:p.starts||0,fee,share,option:priced.option,...(priced.must28?{must28:true}:{})};
  deposit28(w,t,p);sign27(w,owner,t,p,pact);if(agreed17)p.loan.agreed17=agreed17;
- modWorldDeals.relations21.exit(w,owner,p,true);p.loan.paused17=p.mood17;modWorldDeals.reset17(p,modWorldDeals.fitRole(t,p),t.id,w.year);t.roster.push(p);loanChange22(w);recordDeal(w,p,owner.id,t.id,fee,'Verhuur');
+ modWorldDeals.relations21.exit(w,owner,p,true);p.loan.paused17=p.mood17;modWorldDeals.reset17(p,modWorldRecruitment.minutes42(w,t,p,undefined,'now').role,t.id,w.year);t.roster.push(p);loanChange22(w);recordDeal(w,p,owner.id,t.id,fee,'Verhuur');
  if(w.incoming?.id===id){(w.bidLog??=[]).unshift({club:w.club,year:w.year,day:w.day,name:w.incoming.name,amount:w.incoming.price,incoming:true,other:w.incoming.buyer,state:'Ingetrokken'});w.incoming=null;}
  if(w.saleListings)delete w.saleListings[id];
  return true;
@@ -236,9 +245,10 @@ function lend(w,id,borrower,share=1,withOption=false,custom=null){
 // 1 = parent can recall, 2 = borrower can return. Missing terms are legacy.
 const clamp27=n=>Math.min(1,Math.max(0,n));
 const labels27=['Geen van beide clubs','Alleen de verhuurder','Alleen de huurclub','Beide clubs'];
-function chances27(t,p){
- const n=t.roster.filter(q=>q.id!==p.id&&(overall(q)>overall(p)||overall(q)===overall(p)&&q.id<p.id)).length;
- return 1/Math.max(1,n-3);
+function chances27(w,t,p){
+ const knows=t.roster.includes(p)||p.loan?.owner===t.id;
+ const report=knows?p:modWorldRecruitment.report9(w,t,p);
+ return modWorldRecruitment.minutes42(w,t,report,undefined,'now').share;
 }
 function profile27(t){
  const b=t.board20||{},s=modWorldDeals.staff20(t);
@@ -252,7 +262,21 @@ function memory27(w,parent,club){
  return {trust:r[1]*decay/(.75+r[2]*decay),n:r[3],year:r[0],sum:r[1]*decay,mass:r[2]*decay};
 }
 function offer27(w,parent,club,p,share,option,custom=null,side=0){
- const a=profile27(parent),b=profile27(club),chance=chances27(club,p),home=chances27(parent,p);
+ const a=profile27(parent),b=profile27(club),home=chances27(w,parent,p);
+ const report=modWorldRecruitment.report9(w,club,p);
+
+ // Minutes that the borrower grants can also block an owned prospect.
+ // Value the concrete player displaced and the situation after return.
+ const impact=modWorldRecruitment.impact42(w,club,report);
+ const chance=w.day>=164?modWorldRecruitment.minutes42(w,club,report,undefined,'now').share:impact.share;
+ const blocked=club.roster.find(x=>x.id===(impact.displaced?.id??impact.displaced));
+ const blockedGrowth=blocked&&!blocked.loan?Math.max(0,modWorldDeals.potential12(w,club,blocked).estimate-overall(blocked)):0;
+ const gap=Number(impact.nextVacancy)+Math.max(0,impact.successor||0)/(1+Math.max(0,impact.gain||0));
+ const retained=!!custom?.must28;
+ const cost42=chance*(b.youth*blockedGrowth/(5+blockedGrowth)+
+   (retained?0:(option?.45:1)*b.patience*gap/(1+gap)));
+ const duration=(p.contract-1)/Math.max(1,p.contract);
+ const returnValue=duration*a.youth*Math.max(0,chance-home);
  const mem=memory27(w,parent,club),trust=mem.trust;
  const concern=a.youth*(1-home)+a.now*.32+(1-a.patience)*.35-trust*.55;
  const risk=b.finance*share*.58+(1-chance)*.68+b.risk*.23;
@@ -266,17 +290,18 @@ function offer27(w,parent,club,p,share,option,custom=null,side=0){
  const back=!!(deal.rights&1),send=!!(deal.rights&2),target=deal.goal/100;
  const protection=back?.43:0;
  const ownerValue=(chance-home)*(.36+a.youth*.38)+share*a.finance*.45+protection+trust*(.65+a.relations*.55)+
-  Math.min(chance,target)*a.youth*.42-(send?.12:0)-Math.max(0,target-chance)*.3;
+  Math.min(chance,target)*a.youth*.42-(send?.12:0)-Math.max(0,target-chance)*.3+
+  returnValue*(retained?0:option?.4:1)-home*a.now*.35;
  const tenantValue=chance*.55+b.risk*.35+(send?.25:0)+(option?.15:0)+trust*.22-
-  Math.max(0,target-chance)*(.8+b.now)-Number(back)*b.now*.22;
+  Math.max(0,target-chance)*(.8+b.now)-Number(back)*b.now*.22-cost42;
  const reason=side!==1&&ownerValue<-.16-a.risk*.22?
   parent.name+' wil meer zekerheid over speeltijd of een terughaalrecht.' :
   side!==2&&tenantValue<-.05-b.patience*.2?club.name+' vindt de speelbelofte of het risico op terughalen te groot.':'';
- return {ok:!reason,reason,rights:deal.rights,goal:deal.goal,proposed,trust,count:mem.n,priority:trust*(1+a.relations)*2};
+ return {ok:!reason,reason,rights:deal.rights,goal:deal.goal,proposed,trust,count:mem.n,priority:trust*(1+a.relations)*2-cost42,cost42,chance,home};
 }
 function sign27(w,parent,club,p,terms){
  const old=p.usage14?.rows?.findLast(r=>r[0]===w.year&&r[1]===club.id&&r[2]==='*');
- const a=p.loan.pact27={rights:terms.rights,goal:terms.goal,start:overall(p),home:chances27(parent,p)};
+ const a=p.loan.pact27={rights:terms.rights,goal:terms.goal,start:overall(p),home:terms.home??chances27(w,parent,p)};
  if(old)a.base=[old[7],old[8]];
 }
 function progress27(w,club,p){
@@ -355,8 +380,10 @@ function end27(w,t,p,side=0,closing=false){
  modWorldRecruitment.invalidate14(t);modWorldRecruitment.invalidate14(parent);
  if(side){
   modWorldDeals.relations21.ensure(w,parent,p);
+  const unavailable=parent.pending22?' De club moet nog worden toegelaten.':
+   !modWorldEmergency.playable(w,parent,p)?' Hij is nog niet inzetbaar.':'';
   p.joined17=w.year;
-  return (side===1?parent.name+' haalt '+p.name+' terug van '+t.name:t.name+' stuurt '+p.name+' terug naar '+parent.name).replace(/\.$/,'')+'. De huur is beëindigd.'+
+  return (side===1?parent.name+' haalt '+p.name+' terug van '+t.name:t.name+' stuurt '+p.name+' terug naar '+parent.name).replace(/\.$/,'')+'. De huur is beëindigd.'+unavailable+
    (result[7]?' Terugbetaling aan '+t.name+' · '+modWorldMarket.cash(result[7])+'.':'');
  }
  return true;
@@ -372,7 +399,7 @@ function talk27(w,t,p,side,kind){
  const q=progress27(w,t,p),b=profile27(side===1?t:parent),trust=memory27(w,parent,t).trust;
  const key=side===1?'fromParent':'fromClub';
  if(a[key]===q.available&&!(side===2&&a.warning!=null&&a.answered!==a.warning))return false;
- const v=chances27(t,p),need=Math.max(q.target,a.home*.7);
+ const v=chances27(w,t,p),need=Math.max(q.target,a.home*.7);
  const contact=kind==='request'||kind==='plan';
  if(side===1&&!contact||side===2&&!['explain','commit','honest'].includes(kind))return false;
  if(kind==='request'&&(!q.available||q.share>=1))return false;
@@ -433,7 +460,7 @@ function review27(w){
    a.seen=q.available;
    const userA=controlled27(w,parent.id),userB=controlled27(w,t.id);
    const owner=profile27(parent),tenant=profile27(t),trust=memory27(w,parent,t).trust;
-   const chance=chances27(parent,p),need=parent.roster.filter(x=>modWorldEmergency.playable(w,parent,x)).length;
+   const chance=chances27(w,parent,p),need=parent.roster.filter(x=>modWorldEmergency.playable(w,parent,x)).length;
    const exposure=q.available/90,playing=q.share;
    const evidence=exposure/(exposure+1+3*owner.patience);
    const target=q.target||(.5*a.home+.25*owner.youth);
@@ -452,7 +479,7 @@ function review27(w){
    const threshold=.27+.44*patience+.11*(1-owner.risk);
    const risk=tenant.finance*l.share*wage(p)/Math.max(.001,t.roster.reduce((s,x)=>s+wage(x),0)/t.roster.length);
    const surplus=t.roster.filter(x=>x!==p&&modWorldEmergency.playable(w,t,x)).length;
-   const send=(1-playing)*(.33+risk*.52+tenant.now*.34)*exposure/(exposure+2.6)-chances27(t,p)*.33-(l.option?.13:0);
+   const send=(1-playing)*(.33+risk*.52+tenant.now*.34)*exposure/(exposure+2.6)-chances27(w,t,p)*.33-(l.option?.13:0);
    let action=0;
    if(!userA&&(a.rights&1)&&!relief&&recall>threshold&&pressure>0)action=1;
    else if(!userB&&(a.rights&2)&&surplus>5&&send>.49+.36*tenant.patience+.14*tenant.relations)action=2;
@@ -461,6 +488,12 @@ function review27(w){
     const msg=end27(w,t,p,action);
     if(msg&&(userA||userB))news.push(msg+' '+reason);
     continue;
+   }
+   if(!userB&&a.warning!=null&&a.answered!==a.warning){
+    const future=chances27(w,t,p);
+    const reply=future>=target&&future>playing&&tenant.relations>tenant.now?'commit':
+     future<target&&tenant.patience+trust<.55?'honest':'explain';
+    if(talk27(w,t,p,2,reply)&&userA)news.push(t.name+' over '+p.name+' · '+a.log.at(-2)[2]);
    }
    if(!userA&&a.warning==null&&pressure> .095+.20*patience+.14*(1-owner.relations)&&shortfall>0){
     a.warning=q.available;
@@ -502,11 +535,12 @@ function reviewLoanOptions(w){
    const l=p.loan;
    if(l?.option==null||l.must28||t.cash<l.option||!modWorldRecruitment.attention14(w,t,'optie/'+p.id))continue;
    const d=modWorldRecruitment.depth12(w,t),risk=modWorldRecruitment.exposure14(w,t,d);
+   const next=modWorldRecruitment.minutes42(w,t,p,undefined,'next').share;
    const usage=p.mood17?.eligible?modWorldDeals.rate17(p):0;
    const role=modWorldRecruitment.reserve14(w,t,p,d);
    const cost=l.option/Math.max(1,t.cash);
    const interest=(value(p)-l.option)/Math.max(1,l.option)+usage+
-    role.value*.14+risk.gap*d.plan.insight-.7*cost*(1+d.plan.finance);
+    role.value*.14+(risk.gap+next)*d.plan.insight-.7*cost*(1+d.plan.finance);
    if(interest<=0||l.agreed17?.willing===false)continue;
    if(exerciseOption(w,t,p)&&[w.club,w.owner21?.active].some(id=>id===l.owner||id===t.id))
     messages.push(t.name+' licht de koopoptie op '+p.name+'.');

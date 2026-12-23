@@ -181,7 +181,11 @@ test('scouting wordt éénmaal betaald en blijft reproduceerbaar en onzeker',()=
 test('ook de kleinste afgesproken rol kan gemiste speeltijd signaleren, afhankelijk van geduld',()=>{
   const w=C.createWorld('c0',266);
   const a=Object.values(w.teams).map(t=>{
+    // The ninth reserve no longer has a prescribed age or contract.
+    // Test the same prospect role at every club, explicitly agreed here.
     const p=t.roster.at(-1);
+    p.age=19;
+    D.reset17(p,0,t.id,w.year);
     assert.equal(p.mood17.role,0);
     for(let i=0;i<7;i++)D.track17(w,t,p,0,90);
     assert.equal(p.mood17.state,0);
@@ -391,6 +395,8 @@ test('een kleinere club kan een echte jeugdspeler contracteren, laten debuteren 
   w.day=1;
   C.academy14.open(w);
   const p=[...T.list(w,t)].sort((a,b)=>P.overall(b)-P.overall(a))[0];
+  // Include a reserve to cover the four-year commitment and vacancies.
+  t.cash=1000;
   const quality=P.quality(t),initial=t.cash,q=T.ask(w,t,t,p);
   assert.ok(P.overall(p)>quality);
   t.cash=0;

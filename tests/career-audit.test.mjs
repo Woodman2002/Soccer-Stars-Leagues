@@ -87,3 +87,19 @@ test('Kascontrole onderscheidt een extra storting van nieuw geboekte ontvangsten
  assert.deepEqual(saved.bills,w.globe20.bills);
  assert.deepEqual(w,before);
 });
+
+test('Registratie van onderhandeling en jeugd beïnvloedt de markt niet',async t=>{
+ const {observeDecisions}=await import('../tools/decision-audit.mjs');
+ const dir=mkdtempSync('dist/observe-');
+ t.after(()=>rmSync(dir,{recursive:true}));
+ const {world_career:C,world_loans:loans,world_deals:deals,world_prices:prices,world_recruitment:recruitment,core_players:players,talent29:youth}=await engine();
+ const w=C.createWorld('c0',23901),plain=structuredClone(w);
+ C.advance(plain,{until:1,stop:false});
+ const trace=observeDecisions({loans,deals,prices,recruitment,players,youth},w,dir);
+ C.advance(w,{until:1,stop:false});
+ trace.close('checkpoint');
+ assert.deepEqual(w,plain);
+ const rows=gunzipSync(readFileSync(dir+'/season-1-events.jsonl.gz')).toString().trim().split('\n').map(line=>JSON.parse(line));
+ assert(rows.some(row=>row.event==='negotiation'&&row.player&&row.club));
+ assert(rows.some(row=>row.event==='academy-offers'||row.event==='academy'));
+});

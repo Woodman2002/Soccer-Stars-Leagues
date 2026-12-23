@@ -156,7 +156,7 @@ const modUiPrestige=(()=>{
    (t.founded21?line('Opgericht','Seizoen '+t.founded21.year):info?.[4]||info?.[5]?'<h3>Vóór deze carrière</h3>'+(info[4]?'<p>'+esc(info[4])+'</p>':'')+
     (info[5]?(info[4]?'<details><summary>Sportieve achtergrond</summary><p>'+esc(info[5])+'</p></details>':'<p>'+esc(info[5])+'</p>'):''):'')+
    modUiRivalry.links(w,t)+
-   '<h3>Clubkoers in deze carrière</h3>'+line('Basisrating',t.roster.length?fmt(modCorePlayers.quality(t)):'–')+
+   '<h3>Clubkoers in deze carrière</h3>'+line('Basisrating',t.roster.length>=5?fmt(modCorePlayers.quality(t)):'Tekort van '+(5-t.roster.length))+
    line('Trainerniveau',t.manager)+line('Spelvoorkeur',modWorldCoachMarket.styleName(t.clubStyle??t.style))+
    (goals.length?'<p>'+esc(goals.map(g=>g.label).join(' · '))+'</p>':t.board20?'<p>'+esc(modWorldDeals.vision20(t.board20))+'</p>':'')+
    '<div class="actions">'+btn(profile(t.id,'honours'),'Prijzen en records','tiny')+btn(profile(t.id,'prestige'),'Waarom deze score?','tiny')+'</div></div>';

@@ -167,8 +167,8 @@ function respond(w,t,p,owner,move,input,argument='package'){
  if(q.sporting41==='refused')return end(q.reason+' Een hoger loon verandert daar niets aan.');
  if(q.sporting41==='pending')return answer(q.reason);
  if(argument==='final')a.final=x;
- const role=D.fitRole(t,p),credited=renew&&p.rel21?.review?.kept===false;
- const realistic=x.role<=role+1&&x.role>=role-1;
+ const role=modWorldRecruitment.minutes42(w,t,p).role,credited=renew&&p.rel21?.review?.kept===false;
+ const realistic=x.role<=role+1&&x.role>=role-1&&q.credibility42>=.55;
  const wageOK=x.weekly>=q.minimum;
  const tooFar=(q.minimum-x.weekly)/q.minimum>.24+.32*agent.patience-.12*agent.firm;
  const competitors=agent.offers>0;
@@ -278,7 +278,7 @@ function handover(w,t,initial=false){
   // chemistry but attribute the untouched starting relation to the interim.
   if(initial&&p.rel21?.boss==='me')p.rel21.boss=actor(t);
   const m=p.mood17,a=m?.promise20;
-  if(a?.coach&&a.coach!==actor(t)){
+  if(a?.coach&&a.coach!==actor(t)&&!D.relations21.transferable42(a,t)){
    if(a.coach==='me'){
     const history=D.life20(p,t,w).pacts34??=[];
     history.unshift({coach:a.coach,club:t.id,goal:a.goal,kind:a.kind,hard:a.hard,from:a.start,season:a.season,startDay34:a.day14,

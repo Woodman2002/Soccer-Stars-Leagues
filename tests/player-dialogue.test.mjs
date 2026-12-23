@@ -7,7 +7,12 @@ globalThis.matchMedia=()=>({matches:false,addEventListener(){}});
 globalThis.document={addEventListener(){},documentElement:{classList:{toggle(){}}}};
 globalThis.location=new URL('https://localhost/');
 const {world_storage:storage}=await engine('ui/game.js','ui/month.js');
-const world=()=>C.createWorld('c0',123);
+const world=()=>{
+ const w=C.createWorld('c0',123);
+ // Renewal fixtures need a contract shorter than the proposed term.
+ for(const i of [0,5])w.teams.c0.roster[i].contract=1;
+ return w;
+};
 const market=(w,t,p,owner,flags={},role=D.fitRole(t,p),years=3)=>D.negotiate20(w,t,p,D.proposal(w,t,p,w.teams[owner],years,role),flags);
 const submit=(w,t,p,x,argument='package',owner=t.id)=>A.respond(w,t,p,owner,'offer',x,argument);
 const renew=(w,p,x)=>M.renew(w,p.id,x.years,x.role,x.weekly,x.flags);
@@ -251,7 +256,8 @@ test('Gesprek over verhuur en terugkeer sluit aan op de echte leenperiode',()=>{
 });
 
 test('Een concrete andere club leidt tot overleg en beraad. Een verlopen bod telt daarna niet meer mee.',()=>{
- const w=C.createWorld('c0',72593),t=w.teams.c0,buyer=w.teams.c1,room=D.relations21,p=t.roster[8];
+ const w=C.createWorld('c0',123),t=w.teams.c0,buyer=w.teams.c1,room=D.relations21,p=t.roster.find(a=>a.id==='plyrtrc-6');
+ p.contract=1;
  const deal=market(w,buyer,p,t.id),fee=P.askingPrice(w,t,p,0,buyer);
  assert.ok(deal.willing);
  assert.equal(room.answer(w,t,p,'interest34'),null);

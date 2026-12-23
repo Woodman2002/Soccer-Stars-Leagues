@@ -169,14 +169,15 @@ function playerDetails(p,w,focus,manage={}){
  const requested=!p.contract&&team;
  const weekly=requested?modWorldDeals.proposal(w,team,p,undefined,3).weekly:
   external?modCorePlayers.scale11(modUiTransferTerms.guess20(w,p,'rating')[2]):wage(p);
- const money=cells([['Marktwaarde',cash(value(p))],[requested?'Looneis per week':external?'Schatting weekloon':'Weekloon',cash(weekly)],['Contract',p.contract?p.contract+(p.contract===1?' seizoen':' seizoenen'):'Vrij']],'money12')+modUiLicensing.salary11(weekly*52,requested?'Looneis bij drie seizoenen':external?'Indicatie per periode':'Salaris per periode');
+ const estimate=external?modWorldRecruitment.report9(w,team,p):p;
+ const money=cells([[external?'Geschatte marktwaarde':'Marktwaarde',cash(value(estimate))],[requested?'Looneis per week':external?'Schatting weekloon':'Weekloon',cash(weekly)],['Contract',p.contract?p.contract+(p.contract===1?' seizoen':' seizoenen'):'Vrij']],'money12')+modUiLicensing.salary11(weekly*52,requested?'Looneis bij drie seizoenen':external?'Indicatie per periode':'Salaris per periode');
  const deal=modWorldMarket.agreement14(w,p);
  const move=deal?note('Vertrekt op '+modWorldCareer.dateLabel(w,deal.start)+' naar '+(w.teams[deal.to]?.name||'een andere club')+'. Tot dan blijft hij bij '+(w.teams[deal.from]?.name||'zijn huidige club')+'.'):'';
  const scout=modUiTransferTerms.knowledge20(w,p,focus);
  const info=flag(p.nat)+' '+p.age+' jaar · <span class="dob12">'+birthLabel(w,p)+'</span>';
  const compare='<div id="compareplayer"></div>';
  if(external)return move+scout+
-  '<div class="passport"><div>'+info+'<br>'+esc(p.profile)+' · '+(p.injuredUntil>w.day?'Geblesseerd':p.suspended20>w.day?'Geschorst':modWorldInternationalDuty.awayOnDuty(w,p)?'Op interlandreis':'Beschikbaar')+'</div></div>'+
+  '<div class="passport"><div>'+info+'<br>'+esc(estimate.profile)+' · '+(p.injuredUntil>w.day?'Geblesseerd':p.suspended20>w.day?'Geschorst':modWorldInternationalDuty.awayOnDuty(w,p)?'Op interlandreis':'Beschikbaar')+'</div></div>'+
   money+projection(w,p)+cells(fields.map(([k,label])=>[label,modUiTransferTerms.grade20(w,p,k)]))+
   note('Een proefschot gebruikt de inschatting van je scout. Beide spelers beginnen volledig fit.')+compare+career12(p);
  const a=modWorldTraining.health21.advice(w,team,p);

@@ -179,6 +179,10 @@ export function season(w,{players,finance,storage},dir,build) {
     rows.push({id:p.id,team,status,owner:ref,age:p.age,nat:p.nat,rating,potential:p.potential,
       peak:l?.peak,first:l?.debut,games:stats?.games||0,minutes:stats?.minutes||0,
       origin:p.school29?.[0],entry:p.school29?.[1],entryRating:p.school29?.[2],promoted:p.school29?.[3],
+      graduateClub:p.school29?.[4],intl:p.growth12?.intl||0,
+      attrs:Object.keys(players.attributes).map(k=>p[k]),
+      aptitude:Object.keys(players.attributes).map(k=>rounded(players.ability12(p,k))),
+      work:p.growth12?.work42,opposition:p.life20?.challenge42,
       wage:status==='active'?players.wage(p):null,value:players.value(p),contract:p.contract,
       injuries:p.med12?.injuries?.filter(i=>i.year===year).map(i=>[i.day,i.days,i.kind,i.recurrence]),
       request:p.mood17?.request,sporting:p.mood17?.sport41,role:p.mood17?.role,starts:p.starts,playedForAcademy:p.school29?.[5]});
@@ -212,7 +216,7 @@ export function season(w,{players,finance,storage},dir,build) {
   const abroad=market.filter(x=>teams[x[4]]&&teams[x[4]].country!==teams[x[5]]?.country);
   const academy=rows.filter(p=>p.status==='academy'),rating=p=>p.rating;
   const prefix=dir+'/season-'+year;
-  atomic(prefix+'-players.json.gz',gzipSync(JSON.stringify({year,seed,teams,rows,market,bills:g.bills,graduates,retirements})));
+  atomic(prefix+'-players.json.gz',gzipSync(JSON.stringify({year,seed,build,teams,rows,market,bills:g.bills,graduates,retirements})));
   const nonfinite=[];
   JSON.stringify({rows,teams,market,bills:g.bills},(k,v)=>{
     if(typeof v==='number'&&!Number.isFinite(v))nonfinite.push(k);

@@ -58,6 +58,7 @@ test('Cluboptie – behoud loon en rol, alleen een verlengingsbelofte is hiermee
   const w=world(),t=w.teams.c0;
   for(const [i,kind] of [[0,'pay'],[2,'extend'],[5,'role']]){
     const p=t.roster[i],flags={extend:true};
+    p.contract=1;
     const q=M.renewalTerms(w,p.id,2,undefined,undefined,flags);
     assert.ok(q.accept&&q.affordable);
     const cash=t.cash;
@@ -97,7 +98,12 @@ test('Drie bieders – één winnaar, tegenbod, afbreken en herbeoordelen na kas
     w.day=w.offers[0].due;
     M.settleOffers(w); M.resolve28(w);
     assert.equal(w.offers[0].state,'counter');
-    assert.equal(w.offers[0].personal17,bids[0].deal.weekly);
+    // The requested salary must match the sporting and financial
+    // package. A different role can require a different weekly amount.
+    const counter=w.offers[0],player=D.negotiate20(w,b,p,D.proposal(w,b,p,s,counter.years,counter.role17),{...counter.flags,sign28:counter.signing});
+    const rival=M.live28(w,p,b);
+    assert.ok(counter.personal17>counter.week17);
+    assert.ok(R.preference9(b,{p,deal:{...player,weekly:counter.personal17}})+1e-8>=rival.score);
     assert.equal(w.moves,0);
     if(action==='withdraw')r.cash=0;
     const clubs=[b,s,r,a],before=clubs.map(t=>t.cash);
@@ -288,7 +294,8 @@ test('Terugroepen – een halve euro naar boven afronden volgens de loonkalender
 
 test('Verplichte overname – volledige koopsom in depot, eenmalig uitkeren of terugbetalen',()=>{
   for(const close of [false,true]){
-    const w=world(),{c0:b,c1:s}=w.teams,p=s.roster[5];
+    const w=world(),{c0:b,c1:s}=w.teams,p=s.roster[7];
+    p.contract=3;p.available20=w.year;
     const start=[b.cash,s.cash],flags={rights:0,goal:0,must28:true};
     assert.ok(L.borrow(w,s.id,p.id,.75,true,flags));
     const {fee,option}=p.loan;
@@ -390,6 +397,7 @@ test('Contracteinde – ongebruikte cluboptie vervalt, AI kan dezelfde optie ben
   // Isolate the annual contract pass with the starting order in every
   // division. These synthetic positions are never counted as league results.
   const w=world(),{c0:b,c1:s}=w.teams,p=b.roster[0],ai=s.roster[0],positions={};
+  p.contract=1;
   p.terms20=D.options20(w,b,p,{extend:true});
   ai.terms20=D.options20(w,s,ai,{extend:true});
   ai.contract=1;
@@ -414,13 +422,14 @@ test('Contracteinde – ongebruikte cluboptie vervalt, AI kan dezelfde optie ben
 
 test('Huur van een reserve – de verwachte selectiekrapte telt één keer',()=>{
   const w=world(),p=w.teams.c0.roster[1],t=w.teams.c44;
+  p.contract=3;
   t.roster=t.roster.slice(0,6);
   const quote=L.loanDestinations(w,p.id,1,false).find(o=>o.t===t);
   assert.equal(quote?.place,6);
   const depth=R.view14(w,t),need=R.recruitmentNeed(t,depth),report=R.report9(w,t,p);
   assert.ok(depth.pressure>0);
   const estimate={...report,potential:Q.overall(report)};
-  const score=R.recruitScore(t,estimate,quote.fee,need);
+  const score=R.recruitScore(t,estimate,quote.fee,need,true);
   // A reserve already benefits from shortage in coverScore14. Only
   // the existing rank penalty remains outside the valuation.
   assert.ok(Math.abs(quote.interest-(score-.4))<1e-8);

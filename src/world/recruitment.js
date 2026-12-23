@@ -6,43 +6,56 @@ const {askingPrice}=modWorldPrices;
 const {recordDeal}=modWorldDeals;
 const {LEAGUE}=modDataNations;
 const traits=['power','aim','mass','stamina'];
-// An AI report uses the same range model as a human scout. Repeated searches
-// by the same club cannot reroll a prospect. The seller still knows its player.
+// A lead can be ranked using public match history, employer, contract and
+// opportunity only. This stage never reads skills, potential or asking pay.
+function signal42(w,p,seller){
+ const origin=seller||w.teams[p.prior20?.club];
+ const stage=origin?w.strength[origin.country]?.[origin.division]:null;
+ const level=origin?.rep20?.sport??stage;
+ const games=(p.life20?.min||0)/90,goals=p.life20?.goals||0;
+ const use=p.mood17?.recent||[],proof=p.market28;
+ const standing=use.length?use.reduce((s,n)=>s+n,0)/use.length:modWorldDeals.target17[p.mood17?.role]??.4;
+ const form=proof?proof[0]/(2+proof[1]):0;
+ // An unemployed player with no recorded club can still be introduced
+ // by an agent. The short public biography gives a weak signal only.
+ return Math.max(1,Math.min(99,(level??stage??50)+
+  (standing-.5)*11+Math.min(3,goals/(5+games)*4)+form*18));
+}
+function known42(w,t,p,seller){
+ if(t===seller||!seller||t.eyes29?.[p.id]||t.search28?.[p.id]||p.available20===w.year||
+    w.saleListings?.[p.id]||(p.mood17?.state===3||p.mood17?.request==='Transfer')||w.follow28?.[p.id]?.[t.id]>=w.day)return true;
+ if(t.id===w.club&&(w.watchlist?.some(x=>x.id===p.id)||modWorldMarket.survey21(w,p).latest))return true;
+ const access=modWorldFacilities.edge(t,'scouting')||0;
+ const local=t.country===seller.country;
+ const media=(p.market28?.[1]||0)+Math.min(10,(p.life20?.min||0)/450)+(p.caps15||0);
+ const contacts=(local?.42:.04)+(t.trades28?.[seller.id]?.[1]>0?.17:0)+access*.043;
+ const visibility=media/(media+8)*(.44+Math.max(0,p.market28?.[0]||0)*.15);
+ const link=(modCoreRandom.hash([w.seed,t.id,p.id,'bereik'].join('/'))>>>0)/4294967296;
+ return link<contacts+visibility
+}
 function report9(w,buyer,p,staff=modWorldDeals.staff20(buyer),loan=false){
- const level=modWorldFacilities.edge(buyer,'scouting');
- const confidence=Math.min(97,(buyer.absent9?.includes('scouting')?18:33)+level*5+Math.round(staff.market*.12)+talent29.prior(w,buyer,p));
+ const level=modWorldFacilities.edge(buyer,'scouting')||0;
+ const human=buyer.id===w.club&&!w.unemployed20;
+ const confidence=human?modWorldMarket.scouting20(w,p):Math.min(97,(buyer.absent9?.includes('scouting')?18:33)+level*5+Math.round(staff.market*.12)+talent29.prior(w,buyer,p));
  const scope={seed:w.seed,club:buyer.id,observer14:buyer.boss20?.id};
  const estimate=k=>modWorldMarket.guess20(scope,p,k,confidence)[2];
- const measured={id:p.id,power:estimate('power'),aim:estimate('aim'),mass:estimate('mass'),stamina:estimate('stamina')};
- // A loan without a purchase option is evaluated on current ability.
- if(loan)return measured;
- return {...p,...measured,potential:modWorldDeals.potential12(w,buyer,p,staff).estimate};
+ const measured={id:p.id,name:p.name,age:p.age,nat:p.nat,contract:p.contract,confidence,
+  power:estimate('power'),aim:estimate('aim'),mass:estimate('mass'),stamina:estimate('stamina')};
+ const r=overall(measured);
+ measured.profile=modCorePlayers.shape24(measured);
+ measured.fit=Math.min(100,Math.round((p.fit??100)/5)*5);
+ if(p.injuredUntil>w.day)measured.injuredUntil=w.day+modWorldTraining.health21.interval14(buyer,p,w.day).estimate;
+ measured.potential=loan?r:modWorldDeals.potential12(w,buyer,p,staff).estimate;
+ // Indicative market wage. A personal demand becomes known on contact.
+ measured.week17=modCorePlayers.scale11(r);
+ return measured
 }
-function extras29(t,p,d){
- const x=d.options20||{},u=modWorldDeals.persona20(p),gp=p.life20?.gp||0;
- const minutes=(p.life20?.min||0)/90,goals=p.life20?.goals||0;
- const role=modWorldDeals.target17[d.role]||0;
- const games=14*role;
- const scoring=games*goals/(minutes+5);
- const rank=t.ledger?.merit||0,prospect=(1+Math.tanh((t.prestige-70)/18))*.5;
- const chance=prospect*(rank>0?.5:.25);
- const uncertain=games*(x.appearance||0)+scoring*(x.goal28||0)+
-  chance*((x.title28||0)+(t.division===0?x.europe28||0:x.promotion||0));
- const bonus=uncertain*(.5+.5*u.risk)/(1+u.security);
- return (d.fee||0)/Math.max(1,d.years*52)+bonus/52;
-}
-function preference9(buyer,best){
- const d=best.deal,u=modWorldDeals.persona20(best.p),x=d.options20||{};
- // diff is the player's own view of the sporting step, including his
- // relationship with the coach, competition level and current finances.
- return -d.diff*(.16+.42*u.ambition)+d.role*(1+u.minutes)+Math.log1p(d.weekly+extras29(buyer,best.p,d))*u.money*8+
-  (x.buyout?u.ambition*Math.log1p(value(best.p)/x.buyout):0)+
-  (d.years-2-(x.adjust?1:0))*u.security+(x.release?u.risk:0)-(x.extend?u.ambition:0)+(best.p.nat===LEAGUE[buyer.country]?u.home:0);
-}
+function extras29(t,p,d){return modWorldDeals.package42(t,p,d).extras}
+function preference9(buyer,best){return modWorldDeals.package42(buyer,best.p,best.deal).score}
 function preferSale9(w,offer){
  const {seller,p,fee,deal}=offer.best;
  const pos=modWorldPrices.position(w,seller,p),lack=seller.cash<0;
- return (pos.listed?3:0)+(pos.surplus?1:0)+(p.contract<=1?1:0)+(p.mood17?.state===3?1:0)-
+ return (pos.listed?3:0)+(pos.surplus?1:0)+(p.contract<=1?1:0)+((p.mood17?.state===3||p.mood17?.request==='Transfer')?1:0)-
   (pos.starter?2:0)-(pos.talent?seller.board20.youth:0)+
   Math.log1p(fee*(deal.options20.split?.5:1)/Math.max(1,value(p)))*(lack?2:1);
 }
@@ -124,9 +137,8 @@ function plans14(w,t){
  const finance=unit14(.53*(b.finance??.5)+.14*c.security/100+.15*c.thrift/100+.18*(1-risk));
  return {risk,rotation,insight,youth,ambition,finance,confidence,pressure};
 }
-function calendar14(w,t){
+function calendar14(w,t,next=w.finished||!w.custom&&w.day>=164){
  const dates=[];
- const next=w.finished||!w.custom&&w.day>=164;
  let europe=!!w.entries?.some(g=>g.includes(t.id)),cup=false,playoff=false;
  if(next){
   // Annual contracting precedes the new draw. Use earned tickets and the
@@ -191,7 +203,7 @@ function attention14(w,t,channel){
  let available=0,departures=Number(pendingLoss28(w,t)),tired=0;
  for(const p of team){
   if(modWorldEmergency.playable(w,t,p)){available++;tired+=1-modCorePlayers.capacity12(p.fit)}
-  if(!p.loan?.must28&&(p.loan||p.contract===1||p.exit20||p.mood17?.state===3))departures++;
+  if(!p.loan?.must28&&(p.loan||p.contract===1||p.exit20||(p.mood17?.state===3||p.mood17?.request==='Transfer')))departures++;
  }
  const plan=plans14(w,t);
  const open=modWorldMarket.windowOpen(w);
@@ -222,7 +234,7 @@ function exposure14(w,t,d=depth12(w,t)){
   const absent=Math.max(w.day+medical14(t,p,w.day,plan),p.suspended20||0,
     modWorldInternationalDuty.awayOnDuty(w,p)?w.nationalCamp.end+1:0)>toEntry;
   if(absent)continue;
-  const asking=p.mood17?.state===3||!!p.exit20;
+  const asking=(p.mood17?.state===3||p.mood17?.request==='Transfer')||!!p.exit20;
   const offered=pending.some(o=>o.id===p.id&&o.state!=='done');
   const leaving=p.loan?.must28?0:summer&&p.loan?1:Math.max(asking?.48:0,offered?.45:0,
     summer&&p.contract===1?unit14(.2+Number(asking)*.38+Math.max(0,p.age-30)*.04+
@@ -270,7 +282,7 @@ function opening14(w,t,d=view14(w,t)){
   const arrived=source==='in',back=source==='back';
   if(!back&&absence<=wait)available++;
   if(!back&&p.loan){departures++;return}
-  const age=Math.max(0,player.age-30),asking=p.mood17?.state===3||!!p.exit20;
+  const age=Math.max(0,player.age-30),asking=(p.mood17?.state===3||p.mood17?.request==='Transfer')||!!p.exit20;
   const expiry=p.contract===1?unit14(.2+Number(asking)*.38+age*.04+
     (d.wageRoom<0?.25:0)+(p.mood17?.state||0)*.05):0;
   const turnover=arrived?0:Math.max(expiry,asking?.48:0,back&&p.loan?.option ? .5 : 0,
@@ -295,7 +307,7 @@ function opening14(w,t,d=view14(w,t)){
  for(const p of modWorldLoans.onLoan22(w,t))if(p.contract>1&&!p.loan.must28)count(p,'back');
  for(const o of pledges.incoming){
   const p=w.teams[o.from]?.roster.find(x=>x.id===o.id);
-  if(p)count({...report9(w,t,p),contract:o.years,week17:o.weekly},'in')
+  if(p)count({...report9(w,t,p),contract:o.years+1,week17:o.weekly},'in')
  }
  // Use this year's known qualification status or earned tickets if the
  // table is final. No simulated future draws, results or injuries.
@@ -329,7 +341,7 @@ function depth12(w,t,omit=null){
  const day=next?0:w.day,window=28;
  const marketChance=next||day<=26?unit14((26-day)/26):0;
  const ratings=players.map(overall).sort((a,b)=>b-a),five=ratings.slice(0,5);
- const quality=five.length?five.reduce((s,n)=>s+n,0)/five.length:t.prestige;
+ const quality=five.length?five.reduce((s,n)=>s+n,0)/five.length:null;
  const n=players.length,normal=Math.max(1,n);
  let available=0,rehab=0,loss=0,risk=0,fitness=0,fatigue=0,outages=0,duty=0;
  const health=modWorldTraining.health21;
@@ -366,7 +378,7 @@ function depth12(w,t,omit=null){
   if(!absence)fitness+=spent+strain*.32+(back?.5*h.rebound:0);
   risk+=(1+insight*(previous*.19+.34*age+strain*.35)+spent+(back?.7*h.rebound:0))/(1+.38*care);
   if(p.caps15)duty+=1;
-  const exit=p.mood17?.state===3?.65:p.mood17?.state===2?.22:0;
+  const exit=(p.mood17?.state===3||p.mood17?.request==='Transfer')?.65:p.mood17?.state===2?.22:0;
   const ending=p.loan?.must28?0:p.loan?.owner?.84:p.contract===1?.18+.4*age:.10*age;
   loss+=unit14(Math.max(exit,ending,age*age*.45));
  }
@@ -374,7 +386,7 @@ function depth12(w,t,omit=null){
  const returning=next?0:modWorldLoans.onLoan22(w,t).filter(p=>p.contract>1&&!p.loan.must28).length;
  const knownOffers=new Set([...(w.offers||[]),...w.teams[w.owner21?.active]?.offers22||[],...w.tenders28||[],...modWorldIncoming.all28(w)]
   .filter(o=>o.owner===t.id&&o.state!=='done'&&(o.until??o.expires)>=w.day).map(o=>o.id));
- const threat=unit14(((w.strength?.[t.country]?.[t.division]??quality)-quality+12)/24);
+ const threat=quality==null?0:unit14(((w.strength?.[t.country]?.[t.division]??quality)-quality+12)/24);
  const exposure=1-Math.exp(-(dates.length+(cup?1+ambition:0)+(playoff?1:0))/10);
  const uncertainty=(1-insight)*(1.25-confidence); // confidence affects the estimate, not the physical risk
  const caution=(1-appetite)*.65+insight*.35;
@@ -392,7 +404,7 @@ function depth12(w,t,omit=null){
  const capacity=budget.capacity+funds*modWorldDeals.careerSupport21(w,t).room;
  const payroll=budget.weekly;
  const wageRoom=Math.min(capacity,t.policy21?.cap??Infinity)/52-payroll;
- return {available,pressure,target,workload,rehab,thin:pressure>0,quality,loss,fatigue,usable:n-cover,
+ return {secured42:roster42(w,t,1).players.filter(x=>x!==omit),available,pressure,target,workload,rehab,thin:pressure>0,quality,loss,fatigue,usable:n-cover,
   risk,fitness,europe,payroll,wageRoom,returning,needSubs,cover,rest,contingencies,future,plan,meetings:dates.length};
 }
 // During a single market scan the rosters and calendar are immutable.
@@ -415,7 +427,7 @@ function fixtures14(w,t){
 }
 function withViews14(w,fn){
  const previous=scan14;
- scan14={w,data:new Map(),opening:new Map()};
+ scan14={w,data:new Map(),opening:new Map(),calendars:new Map()};
  try{return fn()}finally{scan14=previous}
 }
 function invalidate14(t){scan14?.data.delete(t);scan14?.opening.delete(t)}
@@ -430,12 +442,13 @@ function reserve14(w,t,p,d=view14(w,t)){
  const {plan,quality:q,pressure}=d,r=overall(p);
  const group=d.roster||t.roster;
  const fit=modCorePlayers.capacity12(d.roster?.find(x=>x.id===p.id)?.fit??p.fit);
- const replacement=modCorePlayers.scale11(q);
+ const replacement=modCorePlayers.scale11(q??r);
  const saving=1-wage(p)/Math.max(.001,replacement);
- const fitForRole=1/(1+Math.exp((q-r-9)/7));
+ const edge=group.map(overall).sort((a,b)=>b-a)[4]??r;
+ const fitForRole=1/(1+Math.exp((edge-r-9)/7));
  const variety=Number(!group.some(x=>x.id!==p.id&&x.profile===p.profile&&overall(x)>=r-4));
  const reliable=(fit+p.stamina/100)/(2+Math.log1p(p.med12?.injuries?.length||0)*.24);
- const accepts=p.mood17?.state===3?0:p.mood17?.role<=2?1:.5;
+ const accepts=(p.mood17?.state===3||p.mood17?.request==='Transfer')?0:p.mood17?.role<=2?1:.5;
  // Compare the remaining bench with and without this player. The value
  // of insurance tails off as the club has more viable alternatives.
  const scarcity=1/(1+Math.exp(-(pressure+.5)*1.6));
@@ -449,34 +462,219 @@ function reserve14(w,t,p,d=view14(w,t)){
     (1-scarcity)*(1+Math.max(0,-pressure)*.65)-(1-accepts)*plan.insight;
  return {value,scarcity,saving,utility};
 }
+// A registration projection contains signed rights only. The optional
+// offset is the next transfer date or the number of season settlements.
+// No new money, training gains or prospective signatures enter the ledger.
+function roster42(w,t,offset=0,pending41){
+ const window=offset==='window',years=window?0:offset;
+ const book=modWorldMarket.commitments14(w,t);
+ const day=years?(epoch16({year:w.year+years})-epoch16(w))/86400000:
+  window?(w.day<=26?26:Math.max(w.day,164)):w.day;
+ const players=[],arrivals=[],departures=[],unavailable=[];
+ function add(p,start=0){
+  if(p.coverSlot!=null||!(p.contract>0))return;
+  // During summer settlement, each already processed player has had
+  // one year deducted. The pending set contains only contracts still
+  // expressed in the ending season's calendar.
+  const counted=w.finished&&years>0&&pending41&&!pending41.has(p)&&!start&&!p.loan;
+  if(p.contract<=years-Number(!!counted)||book.outgoing.some(x=>x.id===p.id&&x.start<=day)){
+   departures.push(p);return
+  }
+  players.push(p);
+  if(start)arrivals.push(p);
+  if((p.injuredUntil||0)>day||(p.suspended20||0)>day||
+    w.nationalCamp?.end>=day&&modWorldInternationalDuty.awayOnDuty(w,p))unavailable.push(p);
+ }
+ for(const p of t.roster){
+  if(p.loan?.owner===t.id)continue;
+  if(years&&p.loan){
+   if(!p.loan.must28){departures.push(p);continue}
+   const d=p.loan.agreed17;
+   add({...p,loan:undefined,week17:d.weekly,contract:d.years+1});
+  }else add(p)
+ }
+ if(years)for(const p of modWorldLoans.onLoan22(w,t)){
+  if(p.contract>years&&!p.loan.must28)add(p,1)
+ }
+ for(const x of book.incoming){
+  if(x.start>day)continue;
+  const p=w.teams[x.from]?.roster.find(a=>a.id===x.id);
+  if(p)add({...report9(w,t,p),contract:x.years+1,week17:x.weekly},1)
+ }
+ return {players,unavailable,arrivals,departures,day};
+}
+// The manager values complementary skills. A style preference is a choice
+// between real qualities, never an adjustment to the player's rating.
+function score42(t,p,style,load){
+ const mean=(p.power+p.aim+p.mass+p.stamina)/4;
+ const shape=.10*(p[style]-mean)+.06*(p.aim-mean)+Math.min(.1,load*.025)*(p.stamina-mean);
+ const fitness=modCorePlayers.capacity12(p.fit??100);
+ return mean+shape-(1-fitness)*(mean*.28+load);
+}
+function rank42(t,players,load=0){
+ const style=t.policy21?.wanted||(t.style<.33?'mass':t.style>.66?'power':'aim');
+ const rows=players.map(p=>({p,score:score42(t,p,traits.includes(style)?style:'aim',load)}));
+ // Greedy marginal contribution for each place. The first specialist
+ // contributes more to variety than one duplicating the same profile.
+ const used=new Set();
+ for(let i=0;i<rows.length;i++){
+  let best=i,high=-Infinity;
+  for(let j=i;j<rows.length;j++){
+   const {p,score}=rows[j];
+   const distinct=p.profile&&!used.has(p.profile)?Math.min(1.25,(Math.max(p.power,p.aim,p.mass,p.stamina)-overall(p))*.11):0;
+   if(score+distinct>high){best=j;high=score+distinct}
+  }
+  const picked=rows[best];rows[best]=rows[i];rows[i]=picked;
+  picked.value=high;used.add(picked.p.profile);
+ }
+ return rows
+}
+function squad42(w,t,offset=0){
+ const result=roster42(w,t,offset);
+ const usable=result.players.filter(p=>!result.unavailable.includes(p));
+ const ranked=rank42(t,usable).map(x=>x.p);
+ const five=ranked.slice(0,5),bench=ranked.slice(5);
+ return {...result,available:ranked.length,five,bench,missing:5-five.length,
+  presentQuality:quality({roster:result.players}),quality:five.length===5?quality({roster:five}):null}
+}
+// Find the common selection threshold at which the sum of individual
+// probabilities equals five. This is equivalent to distributing the shared
+// match time, including substitutes. Tied players have identical claims.
+function allocation42(t,players,load,rotation){
+ const rows=rank42(t,players,load);
+ if(rows.length<=5){for(const x of rows)x.share=Number(rows.length===5);return rows}
+ const width=1.5+rotation*2+Math.min(1,load*.24);
+ for(const x of rows)x.odds=Math.exp((x.score-rows[4].score)/width);
+ let lo=0,hi=rows.length;
+ // Share = odds/(odds + price). Increase price for large squads.
+ const sum=price=>{let total=0;for(const x of rows)total+=x.odds/(x.odds+price);return total};
+ while(sum(hi)>5)hi*=2;
+ for(let i=0;i<32;i++){
+  const mid=(lo+hi)/2;
+  if(sum(mid)>5)lo=mid;else hi=mid
+ }
+ let rest=5;
+ for(const x of rows){x.share=x.odds/(x.odds+hi);rest-=x.share}
+ // Distribute numerical residue over remaining room, never beyond 90'.
+ for(const x of rows)x.share+=(1-x.share)*rest/(rows.length-5+rest);
+ return rows
+}
+function minutes42(w,t,p,role,scenario,pending41){
+ const plan=plans14(w,t);
+ const late=w.finished||!w.custom&&w.day>=164;
+ const signed=modWorldMarket.agreement14(w,p);
+ const future=scenario==='next'||(scenario!=='now'&&(late||signed?.to===t.id||
+  w.day>26&&p.contract>0&&!t.roster.some(x=>x.id===p.id)&&(!p.school29||p.school29[4])&&!p.loan));
+ const cache=scan14?.w===w?scan14.calendars:null;
+ const stamp=t.id+'/'+Number(future);
+ let calendar=cache?.get(stamp);
+ if(!calendar){
+  calendar=calendar14(w,t,future);
+  cache?.set(stamp,calendar);
+ }
+ const base=roster42(w,t,future?1:0,pending41);
+ let dates=calendar.dates;
+ if(t.division>=4||t.pending22||t.withdrawn22===w.year){
+  // Until admission there are only actual scheduled games.
+  dates=future?[]:fixtures14(w,t).filter(f=>(f.h===t.id||f.a===t.id)&&!f.sc&&!f.withdrawn22&&f.day>=w.day).map(f=>f.day).sort((a,b)=>a-b);
+ }
+ const group=base.players.filter(a=>a.id!==p.id);
+ const promised=group.reduce((n,x)=>n+(modWorldDeals.target17[x.mood17?.role]||0),0);
+ if(!signed||signed.to===t.id||!future)group.push(p);
+ const load=calendar.peak+.35*calendar.workload;
+ const offset=future?base.day:0;
+ const unavailable=x=>Math.max(x.injuredUntil||0,x.suspended20||0,
+   w.nationalCamp&&modWorldInternationalDuty.awayOnDuty(w,x)?w.nationalCamp.end+1:0);
+ const parts=[0];
+ for(const x of group){
+  const first=unavailable(x)-offset;
+  if(first>dates[0]){
+   const i=dates.findIndex(d=>d>=first);
+   if(i>0&&!parts.includes(i))parts.push(i)
+  }
+ }
+ parts.sort((a,b)=>a-b);parts.push(dates.length);
+ let minutes=0;
+ for(let i=0;i<parts.length-1;i++){
+  const day=dates[parts[i]]+offset;
+  const present=group.filter(x=>unavailable(x)<=day);
+  const rows=allocation42(t,present,load,plan.rotation);
+  minutes+=90*(parts[i+1]-parts[i])*(rows.find(x=>x.p.id===p.id)?.share||0);
+ }
+ const games=dates.length,share=games?minutes/(games*90):0;
+ const expected=share>.88?7:share>.72?6:share>.56?5:share>.43?4:share>.3?3:p.age>21?2:share>.12?1:0;
+ const target=modWorldDeals.target17[role??expected]??0;
+ const trust=unit14(.5+(t.boss20?.words14||0)*.05+((p.life20?.trust??50)-50)*.006);
+ const credibility=unit14(1-Math.max(0,target-share)*(1.55-trust*.65)-Math.max(0,promised+target-5)*(1-trust)*.16);
+ return {games,minutes,share,credibility,role:expected}
+}
+function change42(t,group,p,load=0,rotation=.5,ordered=null){
+ const owned=group.some(x=>x.id===p.id);
+ const without=owned?group.filter(x=>x.id!==p.id):group;
+ const a=(!owned&&ordered)||rank42(t,without,load),b=rank42(t,[...without,p],load);
+ const rank=b.findIndex(x=>x.p.id===p.id);
+ // A shortage is a count, never an imaginary rating for an empty shirt.
+ const vacancy=a.length<5;
+ const gain=vacancy?0:b.slice(0,5).reduce((sum,x,i)=>sum+x.value-a[i].value,0);
+ const displaced=rank<5?a.slice(0,5).find(x=>!b.slice(0,5).some(y=>y.p.id===x.p.id))?.p:null;
+ let bench=0;
+ for(let i=5;i<b.length;i++){
+  const weight=Math.exp(-(i-5)/(1+rotation));
+  if(a[i])bench+=(b[i].value-a[i].value)*weight;
+  else bench+=weight*(1+rotation)/(1+Math.exp((b[4].value-b[i].value)/5))
+ }
+ return {gain,bench,rank,vacancy,displaced:displaced||null}
+}
+function impact42(w,t,p,scenario){
+ const current=squad42(w,t),future=squad42(w,t,1);
+ const now=change42(t,[...current.five,...current.bench],p);
+ const next=change42(t,[...future.five,...future.bench],p);
+ return {...now,successor:next.gain,nextVacancy:next.vacancy,share:minutes42(w,t,p,undefined,scenario).share}
+}
 function recruitmentNeed(t,forecast=null){
- if(forecast?.roster)t={...t,roster:forecast.roster};
- const five=t.roster.slice().sort((a,b)=>overall(b)-overall(a)).slice(0,5),q=forecast?.quality??quality(t);
+ const players=forecast?.roster||t.roster,load=forecast?.workload||0;
+ const ranked=rank42(t,players,load),five=ranked.slice(0,5).map(x=>x.p);
+ // q is the observed level at the edge of the lineup, never a gate.
+ // Empty clubs start their search from the weekly money they can spend.
+ const q=five.length?overall(five.at(-1)):Math.max(1,Math.min(99,50+10*Math.log(Math.max(.01,(forecast?.wageRoom||0)/5)/.62)/Math.log(2.95)));
  const preferred=t.policy21?.wanted||(t.style<.33?'mass':t.style>.66?'power':'aim');
- if(!five.length)return {q,attr:preferred,best:q,youth:0,depth:forecast};
- const gap=key=>q-five.reduce((s,p)=>s+p[key],0)/five.length+(key===preferred?5:0)+(key==='stamina'&&forecast?forecast.workload*forecast.fatigue*4:0);
+ const gap=k=>q-five.reduce((s,p)=>s+p[k],0)/Math.max(1,five.length)+(k===preferred?5:0)+(k==='stamina'&&forecast?load*forecast.fatigue*4:0);
  const attr=traits.slice().sort((a,b)=>gap(b)-gap(a))[0];
- return {q,attr,depth:forecast,best:Math.max(...five.map(p=>p[attr])),youth:t.roster.filter(p=>p.age<=22).length};
+ const next=forecast?.secured42??players.filter(p=>p.contract>1&&!p.loan||p.loan?.must28);
+ return {q,attr,depth:forecast,best:five.length?Math.max(...five.map(p=>p[attr])):q,youth:players.filter(p=>p.age<=22).length,
+  ranked,players,next,nextRank:rank42(t,next),changes:new WeakMap()};
+}
+function marginal42(t,p,need){
+ if(need.changes?.has(p))return need.changes.get(p);
+ const d=need.depth,rotation=d?.plan.rotation??.5;
+ const current=change42(t,need.players||t.roster,p,d?.workload||0,rotation,need.ranked);
+ const next=need.next?change42(t,need.next,p,0,rotation,need.nextRank):current;
+ const result={...current,successor:next.gain,nextVacancy:next.vacancy,nextRank:next.rank};
+ need.changes?.set(p,result);
+ return result;
 }
 function recruitScore(buyer,p,fee,need,loan=false){
  if(p.loan||buyer.cash<fee)return -Infinity;
- const rating=overall(p),role=p[need.attr]-need.q,d=need.depth;
- if(d?.roster)buyer={...buyer,roster:d.roster};
- const policy=d?.plan||plans14(null,buyer);
- // A candidate's expected minutes shrink as more competitors can do the job.
- const ahead=buyer.roster.filter(x=>overall(x)>rating).length;
- const access=1/(1+Math.exp((ahead-5-(d?.pressure||0))*.78));
- const young=p.age<=23?Math.max(0,p.potential-rating)*(.15+policy.youth*.45)*access:0;
- const succession=p.age<25?policy.youth*buyer.roster.filter(x=>x.age>30).length*.35:0;
- const specialist=Math.min(6,Math.max(0,p[need.attr]-need.best))*.30;
- const immediate=rating-need.q+.46*role+specialist+young+succession-
-  Math.max(0,p.age-29)*(.2+policy.youth*.6);
- const competition=(1-access)*(policy.insight+policy.finance)*3;
- const cover=d?coverScore14(buyer,p,need,d): -Infinity;
- // coverScore14 already values the depth shortfall. Avoid adding
- // the same shortage a second time to a potential reserve loan.
- const urgency=loan&&d?d.pressure*(.8+policy.rotation):0;
- return Math.max(immediate-competition+urgency,cover)-(2+policy.finance)*fee/Math.max(1,buyer.cash);
+ const rating=overall(p),d=need.depth,policy=d?.plan||plans14(null,buyer);
+ const x=marginal42(buyer,p,need),load=d?.workload||0;
+ const pressure=d?.pressure||0;
+ const qualityGap=rating-need.q;
+ const improvement=x.vacancy?Math.max(0,5-x.rank)+qualityGap*.48:x.gain;
+ // Separate the contribution of the displaced starter on the bench.
+ const depth=x.bench*(.16+.30*policy.rotation+.08*Math.min(2,load));
+ const access=1/(1+Math.exp((x.rank-5-policy.rotation)*1.2));
+ const succession=loan?0:Math.max(0,(x.nextVacancy?Math.max(0,5-x.nextRank):x.successor)-Math.max(0,improvement))*
+  policy.insight*(.26+.5*policy.youth);
+ const training=loan?0:Math.max(0,(p.potential??rating)-rating)*policy.youth*
+  (.06+.22*access)/(1+Math.exp((p.age-24)/2));
+ const uncertainty=(100-(p.confidence??100))*.025*(1-policy.risk)*policy.insight;
+ const style=Math.max(0,p[need.attr]-need.best)*.16;
+ const age=Math.max(0,p.age-29)*(.13+.47*policy.youth);
+ const cover=d?coverScore14(buyer,p,need,d):-Infinity;
+ const cost=fee/Math.max(1,buyer.cash)*(2+policy.finance);
+ const contribution=improvement+depth+succession+style+training-age-uncertainty-
+  (1-access)*(policy.finance+policy.insight)*3-(1+policy.finance)*Math.max(0,-pressure)*.55;
+ return Math.max(contribution,cover)-cost;
 }
 function coverScore14(t,p,need,d){
  const {plan,pressure,workload}=d,q=need.q,r=overall(p);
@@ -501,7 +699,7 @@ function recruitBetweenSeasons(w,r,mid=false,humanId=w.unemployed20?null:w.club)
 // create an instruction to buy somebody who cannot play this season.
 function advanceSearch14(w,t,r){
  const plan=plans14(w,t),signed=modWorldMarket.commitments14(w,t);
- const expiring=t.roster.filter(p=>!p.loan?.must28&&(p.loan||p.contract===1||p.mood17?.state===3||p.exit20)&&!modWorldMarket.agreement14(w,p)).length;
+ const expiring=t.roster.filter(p=>!p.loan?.must28&&(p.loan||p.contract===1||(p.mood17?.state===3||p.mood17?.request==='Transfer')||p.exit20)&&!modWorldMarket.agreement14(w,p)).length;
  const balance=t.roster.length+signed.incoming.length-signed.outgoing.length-Number(pendingLoss28(w,t))*plan.insight;
  const need=Math.max(0,5+2*plan.rotation-balance+expiring*.35);
  const lead=(w.day-26)/(164-26);
@@ -531,7 +729,7 @@ function desks14(w,r,mid,humanId){
   const all=[],byProfile=new Map();
   for(const t of pool)for(const p of t.roster){
    if(p.loan||p.coverSlot!=null||!(p.contract>0))continue;
-   all.push({t,p,estimate:value(p)});
+   all.push({t,p,estimate:modCorePlayers.valueFrom(signal42(w,p,t))});
   }
   all.sort((a,b)=>a.estimate-b.estimate);
   for(const row of all){
@@ -552,11 +750,11 @@ function desks14(w,r,mid,humanId){
   let i=left-1,j=left;
   while(n>0&&(i>=0||j<group.length)){
    const row=j===group.length||i>=0&&aim-group[i].estimate<group[j].estimate-aim?group[i--]:group[j++];
-   if(row.t===buyer||seen.has(row.p.id))continue;
+   if(row.t===buyer||seen.has(row.p.id)||!known42(w,buyer,row.p,row.t))continue;
    consider(row.t,row.p);n--;
   }
  }
- w.globe20.active=!open?[]:teams.flatMap(t=>t.roster.filter(p=>p.available20===w.year||p.mood17?.state===3||t.cash<0&&p.contract===1||p.contract===1&&p.mood17?.state>=2||t.id===humanId&&w.saleListings?.[p.id]).map(p=>({p,t})));
+ w.globe20.active=!open?[]:teams.flatMap(t=>t.roster.filter(p=>p.available20===w.year||(p.mood17?.state===3||p.mood17?.request==='Transfer')||t.cash<0&&p.contract===1||p.contract===1&&p.mood17?.state>=2||t.id===humanId&&w.saleListings?.[p.id]).map(p=>({p,t})));
  for(const buyer of teams){
   if(!mandate14(w,buyer))continue;
   if(banned(buyer,w.year+(mid?0:1))||buyer.licence?.action==='bankrupt'&&buyer.insolvent22||buyer.id===humanId||modWorldLoans.availablePlaces(w,buyer)<=0)continue;
@@ -607,10 +805,6 @@ function desks14(w,r,mid,humanId){
    const priority=forecast.pressure+(buyer.change20>0?.6:0);
    const reserve=retention+(deferred?forecast.reserve:0);
    const report=report9(w,buyer,p,staff);
-   // As in the scouting centre, ask the agent for an indicative wage.
-   // Keep the quote local to this report. Actual offers still have to
-   // satisfy the player, the board and the league's financial checks.
-   if(!seller)report.week17=modWorldDeals.proposal(w,buyer,p,null,3).weekly;
    const fit0=recruitScore(buyer,report,0,need);
    modWorldPrices.follow28(w,buyer,p,policy,fit0,need.attr);
    const human=seller&&seller.id===humanId;
@@ -666,14 +860,14 @@ function desks14(w,r,mid,humanId){
    // A deposit ties up cash until the opening. Another signed recruit
    // already competing for the role lowers the attraction of doubling up.
    const costOfWait=deferred?forecast.wait/138*(policy.finance+(1-policy.risk)*fee/Math.max(1,buyer.cash)):0;
-   const crowd=deferred?forecast.incoming.filter(x=>x.profile===p.profile).length*(1+policy.insight):0;
-   const fit=mistake*6+relationship*.047+availability+recruitScore(buyer,observed,now,need)-contractRisk*(1.25-b.risk*.68)+Math.min(3,priority)*.85+(observed.age<23?(b.youth-.4)*2+(staff.youth-buyer.manager)/25:0)+(p.mood17?.state===3?1.8:0)+(p.profile&&!group.some(x=>x.profile===p.profile)?1.2:0)+(mid&&forecast.thin?urgency*(1-policy.insight)*policy.ambition:0)-costOfWait-crowd;
+   const crowd=deferred?forecast.incoming.filter(x=>x.profile===observed.profile).length*(1+policy.insight):0;
+   const fit=mistake*6+relationship*.047+availability+recruitScore(buyer,observed,now,need)-contractRisk*(1.25-b.risk*.68)+Math.min(3,priority)*.85+(observed.age<23?(b.youth-.4)*2+(staff.youth-buyer.manager)/25:0)+((p.mood17?.state===3||p.mood17?.request==='Transfer')?1.8:0)+(observed.profile&&!group.some(x=>x.profile===observed.profile)?1.2:0)+(mid&&forecast.thin?urgency*(1-policy.insight)*policy.ambition:0)-costOfWait-crowd;
    if(fit>=0&&(choices.length<reach20||fit>choices.at(-1).fit)){
     const flags={split:plan,extra:!!conditional,release:buyer.change20>0,adjust:b.finance>.6,extend:p.age<23&&b.youth>.6,appearance:p.age>30&&buyer.cash>fixed,
       promotion:buyer.division>0&&b.ambition>.6,title28:b.ambition>.65,europe28:b.europe>.5&&buyer.division===0,
       goal28:report.power>need.q&&b.immediate>.5,buyout:p.age<24&&b.risk>policy.finance};
-    if(b.finance>b.risk&&p.age<25)flags.sign28=Math.round(wage(p)*(1+policy.ambition));
-    const deal=modWorldDeals.aiDeal(w,buyer,p,seller,now,relief,flags,fee);
+    if(b.finance>b.risk&&p.age<25)flags.sign28=Math.round(wage(observed)*(1+policy.ambition));
+    const deal=modWorldDeals.aiDeal(w,buyer,p,seller,now,relief,flags,fee,report);
     if(!deal||!modWorldDeals.withinOwner21(buyer,fee,deal.weekly)){a.unwilling++;return}
     if(buyer.cash-pending-reserve<now+deal.fee){a.priced++;return}
     const gross=forecast.payroll+forecast.wageRoom;
@@ -681,7 +875,7 @@ function desks14(w,r,mid,humanId){
     const burden=ongoing*(1+policy.finance)*(1+Math.max(0,priority))*(1-policy.risk);
     // Project the minutes actually left in the intended role. Use the same
     // observed player, known competition and negotiated costs as the shortlist.
-    const likely=modWorldDeals.target17[modWorldDeals.fitRole({...buyer,roster:group},observed)]??0;
+    const likely=minutes42(w,buyer,observed,deal.role,deferred?'next':undefined).share;
     const promised=modWorldDeals.target17[deal.role]??0;
     const conflict=Math.max(0,promised-likely)+Math.max(0,absence-.4)*promised;
     const exposure32=(deal.fee+Math.max(0,deal.weekly-wage(observed))*52*horizon)/Math.max(1,buyer.cash+fixed*.36);
@@ -742,7 +936,7 @@ function desks14(w,r,mid,humanId){
     for(const x of w.globe20.active){
      if(x.t===buyer||seen.has(x.p.id)||x.p.loan)continue;
      const q=quote(x.t,x.p);
-     const estimate=q.estimate??=value(x.p);
+     const estimate=q.estimate??=modCorePlayers.valueFrom(signal42(w,x.p,x.t));
      const price=q.publicPrice??=Math.min(modWorldPrices.clause28(x.p),x.t.id===humanId&&w.saleListings?.[x.p.id]?.ask||estimate);
      const fit=x.p.profile===profile?focus:0;
      const talent=policy.youth*Math.tanh((25-x.p.age)/5);
@@ -769,7 +963,7 @@ function desks14(w,r,mid,humanId){
    // Compare public leads before spending time on a full report. Leave
    // room for unfamiliar profiles, distant players and inaccurate values.
    const relevance=p=>{
-    const estimate=quote(null,p).estimate??=value(p);
+    const estimate=quote(null,p).estimate??=modCorePlayers.valueFrom(signal42(w,p,null));
     return Number(p.profile===profile)*policy.insight+Number(p.nat===origin)*(1-policy.insight)+
      (policy.youth-.5)*Math.tanh((25-p.age)/5)-Math.abs(Math.log(estimate/reference));
    };
@@ -817,7 +1011,7 @@ function desks14(w,r,mid,humanId){
   const offer=best.deal,upfront=offer.options20.split?Math.ceil(fee/2):fee;
   const final=modWorldDeals.negotiate20(w,buyer,p,modWorldDeals.proposal(w,buyer,p,seller,offer.years,offer.role),{...offer.options20,sign28:offer.fee});
   if(!final?.willing||offer.weekly<final.minimum){
-   const revised=modWorldDeals.aiDeal(w,buyer,p,seller,upfront,best.relief,offer.options20,fee);
+   const revised=modWorldDeals.aiDeal(w,buyer,p,seller,upfront,best.relief,offer.options20,fee,report9(w,buyer,p));
    if(!revised||revised.weekly>best.wageRoom||!modWorldDeals.withinOwner21(buyer,fee,revised.weekly)
      ||buyer.cash-modWorldDeals.due20(w,buyer)-best.reserve<upfront+revised.fee){
     a.withdrawn=(a.withdrawn||0)+1;continue
@@ -828,7 +1022,7 @@ function desks14(w,r,mid,humanId){
   // the available room since the shortlist was assembled.
   if(!modWorldMarket.permitBid11(w,buyer,fee,best.deal.fee,best.deal.weekly).ok||
      !modWorldDeals.withinOwner21(buyer,fee,best.deal.weekly,w)||
-     !modWorldFinance.sustainableSigning(w,buyer,{...p,week17:best.deal.weekly},upfront+best.deal.fee+modWorldDeals.due20(w,buyer),0,best.seller&&modWorldMarket.deferred14(w,best.seller.id)?164:w.day)){
+     !modWorldFinance.sustainableSigning(w,buyer,{...p,week17:best.deal.weekly},upfront+best.deal.fee+modWorldDeals.due20(w,buyer),0,best.seller&&modWorldMarket.deferred14(w,best.seller.id)?164:w.day,undefined,{...best.deal,instalment:fee-upfront})){
    a.withdrawn=(a.withdrawn||0)+1;continue
   }
   if(modWorldMarket.hold28(w,buyer,best))continue;
@@ -857,5 +1051,5 @@ function desks14(w,r,mid,humanId){
  w.globe20.active=[];
 }
 
-return {extras29,depth12,opening14,preference9,mandate14,fixtures14,attention14,exposure14,plans14,withViews14,invalidate14,view14,reserve14,report9,matchOffers9,recruitBetweenSeasons,recruitScore,recruitmentNeed};
+return {signal42,known42,squad42,impact42,minutes42,marginal42,extras29,depth12,opening14,preference9,mandate14,fixtures14,attention14,exposure14,plans14,withViews14,invalidate14,view14,reserve14,report9,matchOffers9,recruitBetweenSeasons,recruitScore,recruitmentNeed};
 })();
