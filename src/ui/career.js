@@ -1539,7 +1539,7 @@ const planning14=(()=>{
   const sign=q?.cost||0,proceeds=kind==='sell'?sum(picked.map(value)):kind==='loan'?sum(picked.map(p=>modWorldLoans.loanFee12(w,p,share))):0;
   const bonus=move==='up'?sum(paid.map(p=>p.terms20?.promotion||0)):0;
   const tier=t.division-delta;
-  const base=modWorldFinance.operatingIncome(w.strength[t.country][tier],t.prestige)-modWorldFinance.operatingIncome(w.strength[t.country][t.division],t.prestige);
+  const base=modWorldFinance.marketIncome(w,t,tier,true)-modWorldFinance.marketIncome(w,t,t.division,true);
   const diff=(a,b)=>a+' → '+b;
   const estimated=next?modWorldCompetitions.leagueDays:matches.map(f=>f.day),dates=[...estimated];
   if(move==='euro')for(const d of modWorldCompetitions.euDays.slice(0,3))if((next||d>=w.day)&&!matches.some(f=>!next&&f.type==='euro'&&f.day===d))dates.push(d);
@@ -4087,6 +4087,7 @@ function personal21(p,topic,reply=''){
     (p.loan?btn('contract27:'+id+':'+t.id,'Bespreek de huurafspraken'):'')+
     (a.state>=1||a.request||returned34||room21.bid29(w,t,p)?minutes34:'')+
     act('ambition','Hoe kijk je naar onze sportieve ambities?')+later34+
+    pact('promotion','Dit seizoen promoveren. De definitieve indeling na de licentiebeslissing telt.')+
     act('stay','Ik wil graag dat je blijft.')+
     (room21.bid29(w,t,p)||['results29','drop29','missed29','sale','leave','loan'].includes(r.ask)||a.state>=2?act('refuse','Ik wil je houden omdat ik je nodig heb. Dit gesprek wijst een bod niet af.'):'')+
     pact('bid','Het bod van '+(room21.bid29(w,t,p)?name(room21.bid29(w,t,p).buyer):'de koper')+' aanvaarden vóór de deadline. Een tegenbod kan de afspraak in gevaar brengen.')+(p.age>=32?act('retire','Overweeg je nog een seizoen?'):'')+

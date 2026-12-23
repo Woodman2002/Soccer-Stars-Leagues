@@ -75,6 +75,7 @@ function ability(p){
  return bars+note(explain)+
  '<div class="reach12">'+line('Vrij bereik',range+'% van het veld')+meter(range,full)+
  note('Zonder botsing bij maximale inzet.'+(p.fit<100?' Volledig fit haalt hij '+full+'%.':''))+
+ line('Spelinzicht',modCorePlayers.insight(p)+'/99')+
  line('Actietijd nu','+'+fmt(now.time,2)+' s')+line('Volledig fit','+'+fmt(modCorePlayers.timeContribution({...p,fit:100}),2)+' s')+'</div>'+
  fold('Wat kan deze schijf op het veld?',
  line('Bij halve kracht',freeRange(now.speed*.5)+'% van het veld')+

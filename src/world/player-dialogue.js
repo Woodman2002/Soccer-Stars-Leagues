@@ -162,6 +162,10 @@ function respond(w,t,p,owner,move,input,argument='package'){
   a.phase='closed';a.retry=w.day+Math.ceil(3+8*agent.firm+3*a.disputes);
   return answer(text+' We stoppen hier. '+(a.retry<=end16(w)?'Neem op zijn vroegst op '+date(a.retry)+' weer contact op.':'We spreken dit seizoen niet verder.'));
  };
+ // A salary or a different role cannot resolve a hard sporting condition.
+ // Pending qualification is uncertainty, not a broken negotiation.
+ if(q.sporting41==='refused')return end(q.reason+' Een hoger loon verandert daar niets aan.');
+ if(q.sporting41==='pending')return answer(q.reason);
  if(argument==='final')a.final=x;
  const role=D.fitRole(t,p),credited=renew&&p.rel21?.review?.kept===false;
  const realistic=x.role<=role+1&&x.role>=role-1;

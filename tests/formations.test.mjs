@@ -35,7 +35,7 @@ test('losse aftrap respecteert beide menselijke kanten en werkt gelijk in de dri
   }
 });
 
-test('openingsplan kent alleen de openbare tegenstand, geen aftraploting, spelers of tegentactiek',()=>{
+test('openingsplan gebruikt geen reputatie, aftraploting, verborgen spelers of tegentactiek',()=>{
   const m=fixture(),copy=structuredClone(m);
   copy.seed++;
   copy.board[10].y+=25;
@@ -45,9 +45,40 @@ test('openingsplan kent alleen de openbare tegenstand, geen aftraploting, speler
   for(const p of copy.teams[0].roster)Object.assign(p,{mass:1,power:1,fit:1});
   assert.deepEqual(F.adapt21(copy,1,true),F.adapt21(m,1,true));
   copy.teams[0].prestige=35;
-  const againstWeak=S.gamePlan(copy,1,true);
+  const opening=S.gamePlan(copy,1,true);
   copy.teams[0].prestige=95;
-  assert(againstWeak.pressure>S.gamePlan(copy,1,true).pressure);
+  assert.deepEqual(S.gamePlan(copy,1,true),opening);
+  copy.teams[1].prestige=35;
+  assert.deepEqual(S.gamePlan(copy,1,true),opening);
+  // Once tactics and discs are visible their range matters again.
+  assert(S.gamePlan(copy,1).pressure>S.gamePlan(m,1).pressure);
+});
+
+test('De openbare selectie kan dekking rechtvaardigen. Meer eigen kwaliteit dwingt geen hoge druk af',()=>{
+  const m=fixture();
+  const pressure=(a,b)=>{m.public41=[a,b];return S.gamePlan(m,0,true).pressure};
+  assert.ok(pressure(55,75)<pressure(65,65));
+  assert.equal(pressure(75,55),pressure(65,65));
+  delete m.public41;
+  assert.equal(S.gamePlan(m,0,true).pressure,pressure(65,65));
+});
+
+test('De carrière toont de hele clubsterkte vóór de keuze, ongeacht afwezigheid en de besloten opstelling',()=>{
+  const C=main.world_career,w=C.createWorld(null,21451);
+  const f=w.fixtures.find(v=>v.type==='league');
+  const t=w.teams[f.h];
+  w.day=f.day;
+  const strongest=t.roster.toSorted((a,b)=>U.overall(b)-U.overall(a))[0];
+  strongest.injuredUntil=w.day+8;
+  const plan=()=>C.matchFor(w,f);
+  const m=plan();
+  assert.equal(m.public41[0],U.quality(t));
+  assert.ok(!m.teams[0].roster.some(p=>p.id===strongest.id));
+  const opening=S.gamePlan(m,1,true);
+  t.rating=1;t.prestige=99;
+  assert.deepEqual(S.gamePlan(plan(),1,true),opening);
+  for(const p of t.roster)for(const k of Object.keys(U.attributes))p[k]=90;
+  assert.equal(plan().public41[0],90);
 });
 
 test('een clubafspraak, een ingepland ontwerp en een begonnen duel blijven intact',()=>{

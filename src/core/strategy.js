@@ -39,13 +39,11 @@ function gamePlan(m,s,opening=false){
  const team=m.teams[s],style=2*(team.style??.5)-1;
  const traits=traits22(team.boss20||{id:team.formSeed??team.id},team.style??.5);
  const direct=traits.direct/100,riskAppetite=traits.risk/100,flex=1-traits.stubborn/100;
- // Pre-match planning only has the public club context. The opposing
- // starting five and the other coach's choice have not been revealed.
- // Preserve the existing contribution of each of the two relevant
- // attributes instead of doubling their influence when using their mean.
- const publicLevel=t=>t.prestige??t.rating;
- const own=publicLevel(team),opponent=publicLevel(m.teams[other]);
- const gap=opening?(Number.isFinite(own-opponent)?clamp((own-opponent)/28,-1,1):0):
+ // Prepare cover against a strong public squad. A weaker opponent is
+ // no evidence that a high press is safe. Once the ball is in play,
+ // judge the space from the discs that actually took the field.
+ const expected=opening&&m.public41?m.public41[s]-m.public41[other]:0;
+ const gap=opening?(Number.isFinite(expected)?clamp(expected/28,-1,0):0):
   clamp((fieldStrength(m,s)-fieldStrength(m,other))/38,-1,1);
  const skills=m.teams[s].staff20||staff20(m.teams[s]),hist=m.play20?.[other]||[],n=hist.length;
  const insight=clamp((.64*skills.adapt+.36*skills.management-25)/68,.08,1)*(.65+.35*flex);

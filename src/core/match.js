@@ -13,7 +13,10 @@ const {bodyMass,powerLimit,overall,releaseAngle}=modCorePlayers;
 const {random,clamp}=modCoreRandom;
 function createMatch(home,away,options={}){
  const seed=options.seed??1, first=options.first??Math.floor(random(seed)()*2);
- const m={teams:[structuredClone(home),structuredClone(away)],seed,first,turn:first,count:0,half:1,
+ // At team selection in a standalone match only the published squad
+ // ratings are known. Careers supply current club-profile figures instead.
+ const public41=options.public41??[home.rating,away.rating];
+ const m={teams:[structuredClone(home),structuredClone(away)],public41,seed,first,turn:first,count:0,half:1,
   perHalf:options.perHalf||20,score:[0,0],ko:!!options.ko,leg:!!options.leg,stakes:options.stakes??null,agg:options.agg||[0,0],phase:'aim',kick:true,
   subs:[0,0],used:[[],[]],on:[[],[]],winner:null,log:[],near:[Infinity,Infinity],decider:false};
  if(m.ko&&options.goldenGoal===true)m.goldenGoal=true;

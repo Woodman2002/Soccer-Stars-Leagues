@@ -591,7 +591,7 @@ function desks14(w,r,mid,humanId){
   // Expiring contracts still carry guaranteed wages until an actual exit.
   const relief=0;
   const staff=modWorldDeals.staff20(buyer),choices=[],seen=new Set(),reach20=2+Math.floor(staff.market/34);
-  const fixed=modWorldFinance.operatingIncome(w.strength[buyer.country][buyer.division],buyer.prestige);
+  const fixed=modWorldFinance.marketIncome(w,buyer);
   const pending=modWorldDeals.due20(w,buyer),retention=held+buyer.roster.filter(x=>x.contract===1).reduce((s,x)=>s+wage(x)*2,0);
   const today=w.finished?0:w.day;
   function consider(seller,p){
@@ -828,7 +828,7 @@ function desks14(w,r,mid,humanId){
   // the available room since the shortlist was assembled.
   if(!modWorldMarket.permitBid11(w,buyer,fee,best.deal.fee,best.deal.weekly).ok||
      !modWorldDeals.withinOwner21(buyer,fee,best.deal.weekly,w)||
-     !modWorldFinance.sustainableSigning(w,buyer,{...p,week17:best.deal.weekly},upfront+best.deal.fee+modWorldDeals.due20(w,buyer))){
+     !modWorldFinance.sustainableSigning(w,buyer,{...p,week17:best.deal.weekly},upfront+best.deal.fee+modWorldDeals.due20(w,buyer),0,best.seller&&modWorldMarket.deferred14(w,best.seller.id)?164:w.day)){
    a.withdrawn=(a.withdrawn||0)+1;continue
   }
   if(modWorldMarket.hold28(w,buyer,best))continue;

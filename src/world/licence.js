@@ -61,11 +61,12 @@ function facts11(w,t,publicView=false){
  const forecast=r11(done?cash-arrears:budget.prudent29);
  const deficit=Math.max(0,-forecast);
  const contract=t.id===w.club&&!w.unemployed20&&w.private21?.contract?.club===t.id?w.private21.contract:t.boss20?.deal21;
- const base=f.operatingIncome(w.strength[t.country][t.division],t.prestige);
+ const base=f.marketIncome(w,t);
  const income=r11((done?t.ledger?.income??budget.income:budget.income)+f.sponsor9(w,t));
  const payroll=done?t.flows?.playerCost11??t.ledger?.payroll??budget.payroll:budget.payroll;
  const expenses=r11(payroll+(contract?.pay??modWorldDeals.managerCost21(w,t))+Math.round(base*(.008+t.manager*.000067))+budget.operations+budget.maintenance+loan.interest+loan.overdraftInterest+2);
- const recurring=r11(income+(done?t.ledger?.gate||0:t.gateIncome||0)-expenses-loan.due-due);
+ const gate=done?t.ledger?.leagueNet41??f.gatePlan41(w,t):t.commerce9?.year===w.year?t.commerce9.leagueNet41||0:0;
+ const recurring=r11(income+gate+(t.pending22?0:f.middlePrize41(w,t))-expenses-loan.due-due);
  const credit=shortfall?(f.agree11(w,t)?.amount||0):publicView?f.credit9(w,t):0;
  const uncovered=Math.max(0,r11(shortfall-near-credit));
  const reserve=r11(Math.max(0,cash-forecast+(done?0:budget.instalments))+due+b.deferred);
@@ -313,7 +314,7 @@ function resetClub(w,t){
   Object.assign(t.site37,{moved:true,history:past?.history,record:past?.record});
   // Secured on part of the future waiting-division distributions, subject
   // to actual re-registration. This is principal, not income.
-  const loan=Math.floor(modWorldFinance.operatingIncome(w.strength[t.country][4],t.prestige)*.15);
+  const loan=Math.floor(modWorldFinance.marketIncome(w,t,4)*.15);
   if(loan>0){
    t.bridge22={amount:loan,index:index-1};
   }
@@ -337,7 +338,7 @@ function withdraw22(w,t){
  modWorldLoans.returnLoans(w,id);
  // Accrued obligations survive an emergency sale or cancelled construction.
  const budget=modWorldFinance.settlement(w,t,null,part);
- const staff=modWorldFinance.operatingIncome(w.strength[t.country][t.division],t.prestige)*(.008+t.manager*.000067);
+ const staff=modWorldFinance.marketIncome(w,t)*(.008+t.manager*.000067);
  modWorldFinance.endSales9(w,t);
  modWorldFacilities.closeProjects(w,t);
  for(const k of Object.keys(modWorldFacilities.buildings))modWorldFacilities.emergencySale(w,t,k);

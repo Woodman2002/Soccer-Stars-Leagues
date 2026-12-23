@@ -47,7 +47,7 @@ function marketQuote(w,owner,p,rental){
  const t=w.teams[w.club],seller=w.teams[owner],contract=modWorldDeals.proposal(w,t,p,seller,3),fee=feeEstimate(p,owner);
  const allowed=modWorldMarket.permitBid11(w,t,fee,contract.fee,contract.weekly).ok&&modWorldDeals.withinOwner21(t,fee,contract.weekly,w);
  const lock=modWorldPrices.closed17(w,seller,p),tag=!allowed?'Buiten kaders':lock?(seller&&modWorldDeals.sellerOpen11(w,seller,p)?'Zoekt vervanger':'Club weigert'):!contract.willing?'Geen akkoord':p.mood17?.state===3?'Wil weg':contract.settled?'Zit goed':contract.blocked?'Weinig minuten':'';
- return {fee,cost:fee+contract.fee,weekly:contract.weekly,tag,safe:allowed&&!lock&&contract.willing&&modWorldFinance.sustainableSigning(w,t,{...p,week17:contract.weekly},fee+contract.fee+modWorldDeals.due20(w,t))};
+ return {fee,cost:fee+contract.fee,weekly:contract.weekly,tag,safe:allowed&&!lock&&contract.willing&&modWorldFinance.sustainableSigning(w,t,{...p,week17:contract.weekly},fee+contract.fee+modWorldDeals.due20(w,t),0,modWorldMarket.deferred14(w,owner)?164:w.day)};
 }
 function activeFilters(country,need,fee,pay,stats){
  const list=[country,fee!==''?'Tot € '+(fee*1000).toLocaleString('nl-NL'):'',pay!==''?'Loon tot € '+(pay*1000).toLocaleString('nl-NL'):'',...Object.entries(stats).filter(([,n])=>n).map(([k,n])=>attributes[k]+' ≥ '+n)].filter(Boolean);

@@ -228,6 +228,14 @@ function createWorld(club='c0',seed=1,custom=null){
   w.unemployed20={year:1,day:0,rating:55,rep:50,boss:modWorldCoachTalk.beginner()};
  }
  w.academy14=true;w.free=initialFreeAgents(w);
+ // The former 19–32 starting cohort left no established veterans for
+ // several years. Include longer careers at the outset without changing
+ // the players, attributes, club order or draws used by match setup.
+ for(const t of [...Object.values(w.teams),{roster:w.free}])for(const p of t.roster){
+  if(p.age<=21||random(hash(p.id+'/senior'))()>=.32)continue;
+  p.age+=1+Math.floor(random(hash(p.id+'/ervaring'))()*5);
+  p.potential=modCorePlayers.estimate12(p,t);
+ }
  modWorldDeals.init17(w);modWorldDeals.init20(w,true);birthdays(w,true);initNations(w);setupSeason(w);setupInternational(w);setObjective(w);hall32.sync(w);inviteFriendly(w);
  if(free){w.private21.available34=true;note(w,'Je bent beschikbaar als hoofdtrainer. Volg vacatures en werk je profiel bij.')}
  else note(w,'Welkom bij '+w.teams[club].name+'. Bekijk je selectie of plan een oefenduel.');
@@ -386,7 +394,10 @@ function matchFor(w,f,pool,stakes=fixtureStakes(w,f),prepared=null){
  if(teams.some(t=>t.roster.length<5))return outcome14(w,f,teams);
  // Keep biographies on the world roster. Match results are committed by ID.
  const sides=teams.map(t=>({...t,roster:t.roster.map(({life20,development,...actor})=>actor)}));
- const m=createMatch(...sides,{seed:hash([w.seed,w.year,f.id].join('/')),perHalf:w.perHalf,agg:aggregate(w,f),ko:f.ko,leg:!!f.leg,stakes});
+ // The club profile shows the best five under registration, including
+ // unavailable players. Do not infer the rival's lineup from match eligibility.
+ const public41=f.type==='intl'?undefined:[quality(w.teams[f.h]),quality(w.teams[f.a])];
+ const m=createMatch(...sides,{public41,seed:hash([w.seed,w.year,f.id].join('/')),perHalf:w.perHalf,agg:aggregate(w,f),ko:f.ko,leg:!!f.leg,stakes});
  readiness12(w,m,teams);
  m.context=matchContext(w,f);
  modWorldOpposition.prepare(m,w,f);
@@ -925,10 +936,19 @@ const talent29=(()=>{
   const attention=education.path*.7+route*2.7;
   const abroad=t.country!==origin.country&&league[t.country]!==p.nat;
   const sport=Math.tanh(((t.rep20?.sport??t.prestige)-r)/14);
-  const incentive=Math.log(weekly/p.week17)*(2.5+5*q.money);
+  // The academy wage assumes the role at the school. A regular at
+  // another club can negotiate for that role, weigh an offer to stay
+  // and consider what playing at the new level means for visibility.
+  const reference=home?p.week17:Math.max(p.week17,club.initialWage12(t,p,role));
+  const incentive=Math.log(weekly/reference)*(2.5+5*q.money);
+  const stage=w.strength[t.country][t.division];
+  const alternative=w.strength[origin.country][origin.division];
+  const prospects=home?0:Math.tanh((stage-r)/12)*(.45+1.4*q.ambition+.45*q.pro)
+   -Math.tanh(Math.max(0,alternative-stage)/14)*(.4*q.loyal+.7*q.ambition);
+  const relocation=home||!abroad?0:(1-q.adapt)*(.5+q.home);
   const score=sport*(1.1+q.ambition)+education.education*(.6+q.pro)+attention*(.45+q.minutes)
    +(home?.38+.9*q.loyal:0)-(abroad?1.25*q.home+.55*(1-q.adapt):0)
-   +incentive+(years-2)*(.45*q.security-.36*q.ambition)+.32*(role-3)
+   +incentive+prospects-relocation+(years-2)*(.45*q.security-.36*q.ambition)+.32*(role-3)
    +.53*(roll(w.seed,w.year,t.id,p.id,'klik')-.5)-Number(t.cash<0)*q.security;
   const minimum=-.65+q.ambition*.82+q.minutes*.4-q.patience*.35;
   return {club:t.id,role,years,weekly,fee,score,minimum,home}
@@ -938,6 +958,9 @@ const talent29=(()=>{
   if(t!==origin&&club.linked21(w,t.id,origin.id))return 'Beide clubs zijn bestuurlijk verbonden.';
   if(t!==origin&&!market.windowOpen(w))return 'Een speler uit een andere opleiding kan alleen in een transferperiode tekenen.';
   if(!seen(w,t,origin,p))return 'Dit talent is nog niet door deze club ontdekt.';
+  // A first professional offer cannot bypass a player's sporting minimum.
+  const reason=club.league41(w,t,p,origin).reason||club.europe41(w,t,p,origin).reason;
+  if(reason)return reason;
   if(modWorldLoans.availablePlaces(w,t)<=0)return 'Alle rugnummers zijn bezet.';
   if(!Number.isInteger(q.years)||q.years<1||q.years>4||!Number.isFinite(q.weekly)||q.weekly<=0||q.weekly>100000||!Number.isSafeInteger(Math.round(q.weekly*1000)))return 'Controleer het weekloon en de looptijd.';
   if(t.playerDue11||t.salaryDue22||t.watch11?.level>=3)return 'Los eerst de financiële problemen op.';
@@ -1064,7 +1087,8 @@ const talent29=(()=>{
      if(origin!==t&&score>0&&!p.race29&&!p.interest29&&roll(w.seed,w.year,t.id,p.id,'signaal')<staff(origin).reach*.8)considered.push({origin,p});
      if(score>high){
       const shared=threat?Math.max(0,...p.race29.offers.filter(o=>o.notice===2).map(o=>o.weekly)):0;
-      const wageOffer=round(Math.max(shared*(.75+.30*plan.risk),p.week17*(.96+.10*plan.ambition+.05*plan.risk+(p.race29?.offers?.filter(o=>origin===t&&o.notice).length||0)*.05*plan.risk)));
+      const reference=origin===t?p.week17:Math.max(p.week17,club.initialWage12(t,p,club.fitRole(t,p)));
+      const wageOffer=round(Math.max(shared*(.75+.30*plan.risk),reference*(.96+.10*plan.ambition+.05*plan.risk+(p.race29?.offers?.filter(o=>origin===t&&o.notice).length||0)*.05*plan.risk)));
       if(ours&&ours.weekly>=wageOffer)continue;
       const q=ask(w,t,origin,p,wageOffer,p.contract);
       if(!blocked(w,t,origin,p,q)){

@@ -1,7 +1,8 @@
 // Diagnostics run on copies. No calls to match planning or random draws.
 import {serialize,deserialize} from 'node:v8';
-import {gzipSync} from 'node:zlib';
-import {writeFileSync,renameSync} from 'node:fs';
+import {marketTrends} from './market-trends.mjs';
+import {gzipSync,gunzipSync} from 'node:zlib';
+import {writeFileSync,renameSync,readFileSync,existsSync} from 'node:fs';
 const sum=xs=>xs.reduce((a,b)=>a+b,0);
 const rounded=n=>Math.round(n*1000)/1000;
 const describe=xs=>xs.length?{n:xs.length,min:xs.reduce((a,b)=>Math.min(a,b)),mean:rounded(sum(xs)/xs.length),max:xs.reduce((a,b)=>Math.max(a,b))}:{n:0};
@@ -21,7 +22,7 @@ function fixtures(w,teams) {
   const ratios={};
   for(const f of games){
     const a=teams[f.h],b=teams[f.a];
-    if(!a||!b)continue;
+    if(a?.quality==null||b?.quality==null||f.forfeit14)continue;
     const d=a.quality-b.quality,adv=Math.sign(d)*(f.sc[0]-f.sc[1]);
     const bin=Math.abs(d)<5?'0–4':Math.abs(d)<10?'5–9':'10+';
     const r=ratios[bin]??={higher:0,draw:0,lower:0,equalQuality:0};
@@ -44,6 +45,103 @@ function fixtures(w,teams) {
     replayCount:games.filter(f=>f.film21).length
   };
 }
+// Use complete fives only. The game has a prestige fallback for an
+// empty squad, which must never count as a measurement of player ability.
+function strength(t,players){
+  const values=t.roster.map(players.overall).sort((a,b)=>b-a);
+  const mean=v=>v.length?rounded(sum(v)/v.length):null;
+  return {quality:values.length>=5?mean(values.slice(0,5)):null,mean:mean(values),bench:mean(values.slice(5))};
+}
+
+// A club counts once in the spread across clubs. A footballer counts once
+// in the population, even if his club has fewer than five players.
+function qualityTrends(report,dir,stage,youth){
+  const {year,seed,build,clubs,free}=report;
+  const rows=Object.values(clubs);
+  function spread(values){
+    const xs=values.filter(Number.isFinite),n=xs.length;
+    if(!n)return {n};
+    const mean=sum(xs)/n;
+    return {...describe(xs),sd:rounded(Math.sqrt(sum(xs.map(x=>(x-mean)**2))/n))};
+  }
+  function clubsIn(list){
+    return {clubs:list.length,incomplete:list.filter(c=>c.quality==null).length,
+      topFive:spread(list.map(c=>c.quality)),squad:spread(list.map(c=>c.mean)),
+      depth:spread(list.map(c=>c.bench)),players:spread(list.flatMap(c=>c.roster.map(p=>p.rating)))};
+  }
+  function compare(y){
+    const file=dir+'/season-'+y+'-'+stage+'.json.gz';
+    if(y<1||y>=year||!existsSync(file))return null;
+    const past=JSON.parse(gunzipSync(readFileSync(file)));
+    if(past.build!==build||past.seed!==seed||past.year!==y)return null;
+    const changes={year:y};
+    for(const key of ['quality','mean','bench']){
+      const delta=[];
+      for(const [id,c] of Object.entries(clubs)){
+        const before=past.clubs[id]?.[key];
+        if(Number.isFinite(before)&&Number.isFinite(c[key]))delta.push(c[key]-before);
+      }
+      changes[key]={...spread(delta),up:delta.filter(x=>x>0).length,
+        down:delta.filter(x=>x<0).length,same:delta.filter(x=>x===0).length};
+    }
+    return changes;
+  }
+  const freeRatings=free.map(p=>p[1]);
+  return {overall:clubsIn(rows),byDivision:groupSummary(rows),youth:spread(youth),
+    free:spread(freeRatings),allProfessionals:spread(rows.flatMap(c=>c.roster.map(p=>p.rating)).concat(freeRatings)),
+    fromStart:compare(1),fromPrevious:compare(year-1)};
+  function groupSummary(list){
+    return Object.fromEntries(Object.entries(Object.groupBy(list,c=>c.division)).map(([k,v])=>[k,clubsIn(v)]));
+  }
+}
+
+// The opening and first post-deadline checkpoint complement actual match
+// lineups and the closing books. Keep diagnostic data out of game saves.
+export function marketSnapshot(w,{players,finance,jobs},dir,build,stage){
+  const clubs={};
+  for(const t of Object.values(w.teams)){
+    const plan=finance.wagePlan10(w,t);
+    clubs[t.id]={name:t.name,country:t.country,division:t.division+1,coach:t.boss20?.id,
+      coachLevel:t.manager,interim:!!t.boss20?.caretaker21,...strength(t,players),
+      annualCapacity:rounded(plan.capacity),annualWages:rounded(52*plan.weekly),cash:t.cash,
+      arrears:(t.playerDue11||0)+(t.salaryDue22||0),debt:t.debt20||0,
+      roster:t.roster.map(p=>({id:p.id,name:p.name,age:p.age,rating:players.overall(p),
+        contract:p.contract,weekly:players.wage(p),academy:p.school29?.[0],owner:p.loan?.owner,
+        request:p.mood17?.request,sporting:p.mood17?.sport41,promise:p.mood17?.promise20?.kind}))};
+  }
+  const free=w.free.map(p=>[p.id,players.overall(p),p.prior20?.club,p.prior20?.higher41]);
+  const coaches=w.globe20.coaches.map(b=>({id:b.id,rating:b.rating,age:b.age,waiting:rounded(jobs.yearsFree(w,b)),
+    lastPay:b.record22?.at(-1)?.pay}));
+  const report={build,seed:w.seed,year:w.year,day:w.day,clubs,free,coaches};
+  report.qualityTrends=qualityTrends(report,dir,stage,
+    Object.values(w.teams).flatMap(t=>(t.intake14?.players||[]).map(players.overall)));
+  marketTrends(w,{players,jobs},dir,build,stage);
+  atomic(dir+'/season-'+w.year+'-'+stage+'.json.gz',gzipSync(JSON.stringify(report)));
+}
+
+// A fresh set of books must carry the old closing cash forward. Compare
+// opening, not today's cash: the new season can already have transactions.
+// Keep unobserved, insolvent or newly admitted clubs identifiable in the file.
+export function cashSnapshot(w,dir,build){
+  const year=w.year-1,clubs={},issues=[];
+  let checked=0;
+  for(const [id,t] of Object.entries(w.teams)){
+    const ledger=t.ledger?.year===year?t.ledger:null;
+    const complete=Number.isFinite(ledger?.closing)&&Number.isFinite(t.opening);
+    const difference=complete?rounded(t.opening-ledger.closing):null;
+    const unexplained=ledger?.other??null;
+    if(complete&&unexplained!=null)checked++;
+    if(difference||unexplained)issues.push({id,difference,unexplained});
+    clubs[id]={name:t.name,ledger,opening:t.opening,cash:t.cash,difference,
+      division:t.division+1,flows:t.flows,debt:t.debt20||0,
+      arrears:rounded((t.playerDue11||0)+(t.salaryDue22||0)),
+      status:t.licence?.action,withdrawn:t.withdrawn22===year};
+  }
+  const audit={build,seed:w.seed,year,checked,issues,clubs,bills:w.globe20.bills};
+  atomic(dir+'/season-'+year+'-cash.json.gz',gzipSync(JSON.stringify(audit)));
+  return {checked,issues};
+}
+
 export function season(w,{players,finance,storage},dir,build) {
   const t0=performance.now(),data=serialize(w),writeMs=performance.now()-t0;
   const t1=performance.now();
@@ -83,12 +181,12 @@ export function season(w,{players,finance,storage},dir,build) {
       origin:p.school29?.[0],entry:p.school29?.[1],entryRating:p.school29?.[2],promoted:p.school29?.[3],
       wage:status==='active'?players.wage(p):null,value:players.value(p),contract:p.contract,
       injuries:p.med12?.injuries?.filter(i=>i.year===year).map(i=>[i.day,i.days,i.kind,i.recurrence]),
-      request:p.mood17?.request,role:p.mood17?.role,starts:p.starts,playedForAcademy:p.school29?.[5]});
+      request:p.mood17?.request,sporting:p.mood17?.sport41,role:p.mood17?.role,starts:p.starts,playedForAcademy:p.school29?.[5]});
   }
   for(const t of Object.values(w.teams)){
     const plan=finance.wagePlan10(w,t);
     const balance=finance.balance9(w,t);
-    teams[t.id]={assets:balance.assets,equity:balance.equity,name:t.name,country:t.country,division:t.division,quality:players.quality(t),cash:t.cash,
+    teams[t.id]={assets:balance.assets,equity:balance.equity,name:t.name,country:t.country,division:t.division,...strength(t,players),cash:t.cash,
       weekly:plan.weekly,annualCapacity:plan.capacity,players:t.roster.length,arrears:(t.playerDue11||0)+(t.salaryDue22||0),
       debt:t.debt20||0,bankrupt:t.withdrawn22===year||w.estates22?.some(e=>e.id===t.id&&e.year===year)||false,
       scouting:t.facilities?.scouting,academy:t.academy,youth:t.alumni29,
@@ -134,7 +232,7 @@ export function season(w,{players,finance,storage},dir,build) {
       withdrawn:g.activity.withdrawn||0,
       salary:describe(active.map(p=>p.wage)),value:describe(active.map(p=>p.value)),
       bills:g.bills.length,amount:sum(g.bills.map(x=>x.amount)),conditional:sum(g.bills.filter(x=>x.conditional).map(x=>x.amount))},
-    clubs:{count:all.length,cash:describe(all.map(t=>t.cash)),equity:describe(all.map(t=>t.equity)),budget:describe(all.map(t=>t.annualCapacity)),
+    clubs:{count:all.length,incomplete:all.filter(t=>t.quality==null).length,cash:describe(all.map(t=>t.cash)),equity:describe(all.map(t=>t.equity)),budget:describe(all.map(t=>t.annualCapacity)),
       signings:sum(all.map(t=>t.paid)),projects:sum(all.map(t=>t.projects)),bankrupt:all.filter(t=>t.bankrupt).length,
       arrears:all.filter(t=>t.arrears>0).length,negativeCash:all.filter(t=>t.cash<0).length,
       youth:describe(all.map(t=>t.academy)),scouting:describe(all.map(t=>t.scouting)),

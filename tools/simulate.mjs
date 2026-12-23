@@ -7,7 +7,8 @@ import {pathToFileURL} from 'node:url';
 import {serialize, deserialize} from 'node:v8';
 import {parseArgs} from 'node:util';
 import assert from 'node:assert/strict';
-import {season} from './season-audit.mjs';
+import {observeLineups} from './lineup-audit.mjs';
+import {cashSnapshot,marketSnapshot,season} from './season-audit.mjs';
 import {roundPool} from './round-pool.mjs';
 
 const {values:arg} = parseArgs({options:{
@@ -43,7 +44,7 @@ globalThis.self = {};
 // Expose the same validation module as the browser for the optional audit.
 // Supply references to shared modules only, without booting the UI in Node.
 function diagnostics(){
-  const refs=['core/players.js','core/match-stats.js','core/formations.js','world/deals.js','world/finance.js','world/facilities.js','world/coach-talk.js','world/coach-finance.js','world/player-dialogue.js'];
+  const refs=['core/players.js','core/match-stats.js','core/formations.js','world/deals.js','world/finance.js','world/facilities.js','world/coach-talk.js','world/coach-finance.js','world/player-dialogue.js','world/tactics.js','world/jobs.js'];
   const aliases=refs.map(path=>{
     const i=modules.indexOf(path);
     assert(i>=0,path);
@@ -51,7 +52,7 @@ function diagnostics(){
     return 'const mod'+id+'=module'+i+';';
   });
   return '\n'+aliases.join('\n')+'\n'+readFileSync('src/world/storage.js','utf8')+
-    '\nexport const audit={players:modCorePlayers,finance:modWorldFinance,storage:modWorldStorage};';
+    '\nexport const audit={jobs:modWorldJobs,tactics:modWorldTactics,players:modCorePlayers,finance:modWorldFinance,storage:modWorldStorage};';
 }
 const auditCode=arg.audit?diagnostics():'';
 writeFileSync(entry, code + '\nexport default module' + i + ';\n'+auditCode);
@@ -61,7 +62,7 @@ finally { unlinkSync(entry); rmdirSync(temp); }
 
 const file = dir + '/world.v8';
 const pool=arg.workers?roundPool(number('workers')):null;
-let w,roundBuild=pool?.hash;
+let w,priorLineups,roundBuild=pool?.hash;
 if (arg.resume) {
   const saved = deserialize(readFileSync(file));
   assert.equal(saved.build, build, 'Andere worker, hervatten geweigerd');
@@ -70,11 +71,12 @@ if (arg.resume) {
   assert.equal(saved.half, half);
   if(saved.roundBuild&&pool)assert.equal(saved.roundBuild,pool.hash,'Andere wedstrijdworker, hervatten geweigerd');
   roundBuild??=saved.roundBuild;
-  w = saved.w;
+  w = saved.w;priorLineups=saved.lineups;
 } else {
   w = career.createWorld('c0', seed);
   if (half) w.perHalf = half;
 }
+const lineups=audit&&observeLineups(audit,priorLineups);
 // The regular career has no user-founded teams. A regional applicant
 // may join when there is no eligible successor. Verify each identity
 // against the initial roster of clubs and the actual admissions ledger.
@@ -104,10 +106,12 @@ console.log(JSON.stringify({build, seed, seasons, perHalf:w.perHalf, clubs:count
 try {
 while (w.year <= seasons && steps-- > 0) {
   const start = performance.now(), day = w.day, year = w.year;
+  if(audit&&day===0&&(year===1||arg.resume))marketSnapshot(w,audit,dir,build,'opening');
   const options={until:day+13,stop:false};
   if(pool)await career.advanceInBatches(w,options,pool.batch);
   else career.advance(w,options);
   assert(w.finished || w.day > day, 'Kalender staat stil');
+  if(audit&&day<=26&&w.day>26)marketSnapshot(w,audit,dir,build,'after-window');
   const played = w.fixtures.filter(f => f.sc);
   assert(played.every(f => f.sc.length === 2 && f.sc.every(n => Number.isInteger(n) && n >= 0)));
   const summary = {seed, year, day:w.day, games:played.length, finished:!!w.finished,
@@ -117,12 +121,15 @@ while (w.year <= seasons && steps-- > 0) {
     assert.equal(played.length, w.fixtures.length);
     if(audit){
       const metrics=season(w,audit,dir,build);
+      summary.lineups=lineups.finish(w,dir,build);
       summary.valid=metrics.technical.valid;
       summary.issues=metrics.technical.problems.length+metrics.technical.nonfinite.length;
     }
     assert(career.newSeason(w) && w.year === year+1 && w.history[0].year === year);
     if(audit){
       // The annual contract review and retirement decisions happen after the last match.
+      summary.cash=cashSnapshot(w,dir,build);
+      marketSnapshot(w,audit,dir,build,'opening');
       summary.market=w.globe20.yearly[0].market;
       summary.freeAfter=w.free.length;
       summary.retiredAfter=w.retired;
@@ -137,7 +144,7 @@ while (w.year <= seasons && steps-- > 0) {
   }
   summary.clubs=checkClubs();
   summary.applicants=summary.clubs-count;
-  const data = serialize({build, roundBuild, seed, half, node:process.versions.node, w});
+  const data = serialize({build, roundBuild, seed, half, node:process.versions.node, w, lineups:lineups?.rows});
   const tmp = file + '.' + process.pid;
   writeFileSync(tmp, data, {flag:'wx'});
   renameSync(tmp, file);

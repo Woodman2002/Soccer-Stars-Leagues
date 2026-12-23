@@ -87,7 +87,7 @@ const optionDay14=w=>Math.max(164,finals16(w));
 // price is all inclusive. Do not add a separate signing fee at exercise.
 function optionDeal14(w,club,p,parent){
  if(w.day>=optionDay14(w))return null;
- const deal=modWorldDeals.proposal(w,club,p,parent,3);
+ const deal=modWorldDeals.proposal(w,club,p,parent,3,undefined,'option');
  return deal?.willing?{...deal,options20:modWorldDeals.options20(w,club,p,{}),fee:0}:null
 }
 function canLend29(w,t,p){
@@ -102,7 +102,7 @@ function loanTerms(w,owner,id,share=1,withOption=true,custom=null){
  if(banned(club,w.year)||!p||parent===club||!modWorldMarket.windowOpen(w)||!canLend29(w,parent,p)||
     modWorldDeals.linked21(w,w.club,owner)||
     w.offers.some(o=>o.id===id)||availablePlaces(w,club)<=0||!hasLoanFixtures14(w,club)||
-    !modWorldDeals.sellerOpen11(w,parent,p)||!modWorldDeals.proposal(w,club,p,parent,2)?.willing)return null;
+    !modWorldDeals.sellerOpen11(w,parent,p)||!modWorldDeals.proposal(w,club,p,parent,2,undefined,'loan')?.willing)return null;
  let option=null,agreed17=null;
  if(withOption){
   const quote=modWorldPrices.terms28(w,parent,p,0,club);
@@ -208,7 +208,7 @@ function loanDestinations(w,id,share=1,withOption=false){
    const interest=modWorldRecruitment.recruitScore(t,{...prospect,potential:overall(prospect)},fee,need,true)-Math.max(0,place-5)*.4;
    return {t,place,fee,share,option,interest};
   })
-  .filter(x=>x&&x.interest>0&&modWorldDeals.proposal(w,x.t,p,team,2)?.willing&&!modWorldDeals.linked21(w,team.id,x.t.id)&&loanPermit11(w,x.t,p,x).ok&&(!withOption||optionDeal14(w,x.t,p,team)))
+  .filter(x=>x&&x.interest>0&&modWorldDeals.proposal(w,x.t,p,team,2,undefined,'loan')?.willing&&!modWorldDeals.linked21(w,team.id,x.t.id)&&loanPermit11(w,x.t,p,x).ok&&(!withOption||optionDeal14(w,x.t,p,team)))
   .sort((a,b)=>a.place-b.place||b.interest-a.interest);
 }
 function lend(w,id,borrower,share=1,withOption=false,custom=null){

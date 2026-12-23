@@ -2,6 +2,16 @@
 
 Nederlandstalig schijfjesvoetbal met clubcarrière, los duel, pass & play, oefenveld, eigen competitie en landentoernooi. Het spel draait volledig in de browser. GitHub `main` bevat de bron, de bouwstap en één gecontroleerde distributie voor Pages.
 
+## Degradatie, promotie en contracten in 2.41
+
+Je kunt na degradatie voor directe terugkeer gaan en een dure kern aanhouden. Kijk wel naar je kas, de lagere inkomsten en wat je spelers willen. Een speler kan om een transfer vragen of een verlenging weigeren. In het spelersprofiel en bij de gesprekken zie je waarom. Als Champions League-deelname een harde eis is, telt het ticket voor het juiste seizoen. Meer salaris helpt dan niet. Ook vrije spelers en trainers wegen af op welk niveau ze willen werken.
+
+Een nieuwe carrière begint met een ruimere leeftijdsopbouw. In bestaande carrières blijven geboortedata, ratings, contracten en gespeelde wedstrijden intact. De trainer bereidt de aftrap voor op basis van de huidige openbare selectie. De visuele prestigelijst heeft geen invloed op wedstrijden.
+
+De 157 derby's en historische rivaliteiten uit de clubgids gelden ook bij de start van een nieuwe carrière. De rivaliteit kan toenemen of verdwijnen. Clubs kunnen nieuwe rivaliteiten ontwikkelen. De namen uit de gids blijven als historische informatie beschikbaar.
+
+Lees het [onderzoeksverslag](docs/verslag-2.41.md), de [wedstrijdproeven met Genk](docs/genk-2.40.md) en de [controle van de trainersmarkt](docs/trainers-2.41.md).
+
 ## Spelinzicht en trainerswissels in 2.40
 
 In een losse wedstrijd gebruikt **Clubtrainer** het inzicht van de huidige trainer en de spelers op het veld. In de carrière gebeurt dit vanzelf. Ervaren ploegen kunnen preciezer inschatten waar een schijf staat en meer mogelijkheden onderzoeken. Bij een pass kijken ze ook naar een mogelijke counter vanaf de achterwand. Het shirt en de divisie bepalen de keuze van de AI niet.

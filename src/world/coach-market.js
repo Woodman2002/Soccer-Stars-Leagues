@@ -73,7 +73,7 @@ function interimBudget(w,t,q){
  }
  return {limit,fits}
 }
-const standing25=(t,q=quality(t))=>.55*q+.26*t.prestige+.19*(t.rep20?.sport??t.prestige);
+
 function targetStyle(t){
  if(Number.isFinite(t.policy21?.style))return t.policy21.style;
  const five=t.roster.slice().sort((a,b)=>modCorePlayers.overall(b)-modCorePlayers.overall(a)).slice(0,5);
@@ -85,7 +85,7 @@ function targetStyle(t){
 // make a smaller project attractive. A buy-out alone never buys consent.
 function moveInterest(w,t,src,x,offer,traits,standing,target){
  const c=x.deal21;
- const step=(standing-standing25(src))*(.25+traits.ambition/160);
+ const step=(standing-modWorldJobs.prospectsLevel(w,src))*(.25+traits.ambition/160);
  const project=((t.academy||0)-(src.academy||0))*x.craft32.youth/230+
   ((t.facilities?.training||0)-(src.facilities?.training||0))*.35;
  const fit=9*(Math.abs(x.style-(src.clubStyle??src.style))-Math.abs(x.style-target));
@@ -94,14 +94,13 @@ function moveInterest(w,t,src,x,offer,traits,standing,target){
   (offer.freedom-(c.freedom??1))*2+Math.log(offer.pay/Math.max(1,c.pay))*4;
  return step+project+fit+conditions-loyalty;
 }
-function acceptsOffer(w,t,x,contract,standing,target,src=null){
- const individual=x.id||x.name,money=(hash(individual+'geld')%100)/100;
- const wageRatio=contract.pay/Math.max(1,x.deal21?.pay||contract.pay);
+function acceptsOffer(w,t,x,contract,standing,target,src=null,terms=modWorldJobs.expectations(w,t,x)){
+ const individual=x.id||x.name;
  const skills=modCoreStrategy.staff20({manager:x.rating,boss20:x,formSeed:individual});
- const traits=modCoreStrategy.traits22(x,x.style),gap=modWorldCoachRecord.reach(w,x.id)-standing;
+ const traits=modCoreStrategy.traits22(x,x.style),gap=terms.level-standing;
  const project=(t.facilities?.training||0)*.35+(t.academy||0)*skills.youth/230;
  let interest=12+project+hall32.affinity(w,x.id,t.id)-(src||x.source32?traits.loyalty*.13:0)-gap*(.78+traits.ambition/190)-13*Math.abs(x.style-target)+
-  2*t.support20/100+Math.log(wageRatio)*money*4+(contract.years-2)*traits.security/50;
+  2*t.support20/100+modWorldJobs.wageInterest(individual,traits,contract.pay,terms.pay)+(contract.years-2)*traits.security/50;
  if(src)interest=Math.min(interest,moveInterest(w,t,src,x,contract,traits,standing,target));
  if(x.origin22&&x.origin22!==t.country)interest+=5*((hash(individual+'buitenland')%100)/100-.7);
  const roll=random(hash([w.seed,w.year,individual,t.id,'interesse'].join('/')))();
@@ -109,7 +108,7 @@ function acceptsOffer(w,t,x,contract,standing,target,src=null){
 }
 function acceptsMove(w,t,src,offer){
  if(t===src||!canApproach(w,src,true))return false;
- return acceptsOffer(w,t,{...src.boss20,rating:src.manager,style:src.style},offer,standing25(t),targetStyle(t),src)
+ return acceptsOffer(w,t,{...src.boss20,rating:src.manager,style:src.style},offer,modWorldJobs.prospectsLevel(w,t),targetStyle(t),src)
 }
 // Both employers have already agreed the terms. Close the old appointment
 // before replacing it, so any final pay goes to the right person.
@@ -145,13 +144,8 @@ function coachReview(w,t,place,expected,now=false){
  let shortfall=place-expected;
  const retires=!now&&retiring25(w,t.boss20);
  const agreement=t.boss20?.deal21;
- const restlessness=agreement&&agreement.until<=w.year&&(
-  agreement.pay<modWorldDeals.wageBase21(w,t)*.73||
-  (t.boss20.reputation||t.manager)>quality(t)+9&&t.board20.ambition<.4&&t.support20<60||
-  agreement.freedom===0&&Math.abs(t.clubStyle-t.style)>.32);
- // The board compares this finish to the squad at its disposal, putting
- // a single disappointing season in context before paying severance.
- const identity=modCoreStrategy.traits22(t.boss20,t.style);
+ const dissatisfied=!now&&agreement?.until<=w.year&&modWorldJobs.declinesRenewal(w,t,modWorldDeals.draftCoach21(w,t,start));
+ // Compare the finish to the available squad before paying severance.
  const recent=(t.boss20.record22||[]).filter(r=>r.club===t.id&&r.year<w.year&&!r.shared).slice(-2);
  const form=recent.reduce((s,r)=>s+(r.l-r.w)/Math.max(1,r.w+r.l+r.d),0)/Math.max(1,recent.length);
  const id=t.boss20.id,own=modWorldJobs.currentSpell(w,t);
@@ -160,16 +154,15 @@ function coachReview(w,t,place,expected,now=false){
  if(own)shortfall=Math.min(shortfall,own.length>=7?own.reduce((n,r)=>n-r[5]/100,0):0);
  const review32=hall32.assessment(own?{form:{[id]:own}}:hall32.current(w),id).now;
  const rebuild=shortfall+form+(review32==null?0:(60-review32)*.016)+(.5-t.support20/100)*.75+(t.board20.immediate-.5);
- const cost=agreement?.until>w.year?(agreement.exit||0):0;
+ const cost=modWorldCoachFinance.severance(w,agreement);
  const threshold=1.5+2.6*patience+(cost>0?.6:0);
- const dissatisfied=restlessness&&identity.loyalty<Math.min(96,40+identity.ambition*.55);
  const leaves=t.boss20.caretaker21||retires||dissatisfied||shortfall>0&&rebuild>=threshold&&t.cash>cost;
  if(!leaves||t.cash<=0&&!retires&&!dissatisfied)return null;
  const q=quality(t),target=targetStyle(t);
  const budget=now?interimBudget(w,t,q):null;
  const reserve=budget?.limit??Math.max(0,Math.min(t.cash*.10,t.cash-(retires||dissatisfied?0:cost),valueFrom(q)*.065));
  const affordable=[],g=w.globe20,board=t.board20;
- const standing=standing25(t,q);
+ const standing=modWorldJobs.prospectsLevel(w,t,q);
  const occupied=new Set([...Object.values(w.teams).map(v=>v.boss20?.id),...Object.values(g.nations).map(v=>v.coach?.id)]);
  const applicants=new Map(g.coaches.filter(x=>!occupied.has(x.id)).map(x=>[x.id,x]));
  for(const row of w.hall32?.watch||[]){
@@ -199,10 +192,11 @@ function coachReview(w,t,place,expected,now=false){
   const contract=x.contract;
   const individual=x.id||x.name;
   const money=(hash(individual+'geld')%100)/100,security=(hash(individual+'duur')%100)/100;
-  const wageRatio=contract.pay/Math.max(1,x.deal21?.pay||contract.pay);
+  const terms=modWorldJobs.expectations(w,t,x);
+  const wageRatio=contract.pay/terms.pay;
   const autonomy=(hash(individual+'rol')%100)/100;
   x.fit+=Math.max(-8,Math.min(3,Math.log(wageRatio)*money*7))+(contract.freedom-1)*autonomy*3+(contract.years-2)*security*3;
-  x.accept25=acceptsOffer(w,t,x,contract,standing,target,now&&x.source32?w.teams[x.source32]:null);
+  x.accept25=acceptsOffer(w,t,x,contract,standing,target,now&&x.source32?w.teams[x.source32]:null,terms);
  }
  const best=affordable.filter(x=>x.accept25).sort((a,b)=>b.fit-a.fit||String(a.id).localeCompare(String(b.id))).find(x=>
   modWorldDeals.coachPermit11(w,t,x.upfront+(x.buyout||0)+(retires||dissatisfied?0:cost),x.contract.pay).ok);

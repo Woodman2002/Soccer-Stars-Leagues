@@ -33,9 +33,14 @@ function advice21(w,p,n,focus){
 function knowledge20(w,p,focus){
  const n=scouting20(w,p),own=w.teams[w.club].roster.includes(p),m=p.mood17;
  if(!w.globe20||!p.id)return '';
+ const t=w.teams[w.club],source=own?t:w.teams[p.mood17?.club];
+ const europe=modWorldDeals.europe41(w,t,p,source,!!source&&!own&&modWorldMarket.deferred14(w,source.id));
+ const level=modWorldDeals.league41(w,t,p,source);
+ const wishes=[level,europe].map(x=>x.reason||((own||n>=48)?x.label:'')).filter(Boolean);
  const personality=n>=48?modWorldDeals.character20(p):'Persoonlijkheid nog onbekend';
  const role=modWorldDeals.roles17[modWorldDeals.fitRole(w.teams[w.club],p)];
  return '<div class="report20"><strong>'+(own?'Spelersdossier':'Scoutingsrapport · '+Math.round(n)+'%')+'</strong><small>'+personality+'</small>'+
+ (w.unemployed20?'':wishes.map(label=>'<small>'+esc(label)+'</small>').join(''))+
  (own?'':'<small>Verwachte rol · '+role+'<br>Geschatte rating '+grade20(w,p,'rating')+' · potentieel '+grade20(w,p,'potential')+'</small>')+
  (own||w.unemployed20?'':advice21(w,p,n,focus))+(own&&m?.request?'<small>Verzoek · '+m.request+'</small>':'')+
  (own&&m?.raise?'<small>Wil bij verlenging een grotere rol.</small>':'')+
@@ -247,7 +252,7 @@ function showCost(sheet,w,owner,p){
   const explain=due>remaining?'De kas dekt de openstaande termijnen niet.':perWeek?'Bij dit bod is er ruimte voor '+cash(perWeek)+' per week.':'Geen loonruimte na lopende contracten, vaste lasten en rente.';
   const consent=modWorldMarket.permitBid11(w,club,amount,q.fee,weekly,f.dependent);
   const release=modWorldPrices.clause28(p);
-  const warn=!Number.isSafeInteger(amount)?'Bied in hele duizenden euro’s.':owner!=='free'&&amount>=release&&f.split?'Een afkoopsom wordt ineens betaald.':owner!=='free'&&!(amount>0)?'Vul een positieve transfersom in.':weekly<=0||weekly>100000||amount<0?'Controleer je bod.':!consent.ok?consent.reason:!modWorldDeals.withinOwner21(club,amount,weekly,w)?'Dit bod overschrijdt het bestuursbudget.':f.dependent?'':remaining<0?'Onvoldoende geld in kas.':!modWorldFinance.sustainableSigning(w,club,{...p,week17:weekly},now+q.fee+due)?explain:'';
+  const warn=!Number.isSafeInteger(amount)?'Bied in hele duizenden euro’s.':owner!=='free'&&amount>=release&&f.split?'Een afkoopsom wordt ineens betaald.':owner!=='free'&&!(amount>0)?'Vul een positieve transfersom in.':weekly<=0||weekly>100000||amount<0?'Controleer je bod.':!consent.ok?consent.reason:!modWorldDeals.withinOwner21(club,amount,weekly,w)?'Dit bod overschrijdt het bestuursbudget.':f.dependent?'':remaining<0?'Onvoldoende geld in kas.':!modWorldFinance.sustainableSigning(w,club,{...p,week17:weekly},now+q.fee+due,0,modWorldMarket.deferred14(w,owner)?164:w.day)?explain:'';
   const submit=sheet.querySelector('[data-act^="makebid:"],[data-act^="desk22:send:"]');submit.disabled=!!(reason||warn);
   const el=sheet.querySelector('#costpreview');
   const scheduled=modWorldMarket.deferred14(w,owner);

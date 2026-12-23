@@ -145,7 +145,7 @@ function terms28(w,club,p,resale=0,buyer=null,pos=position(w,club,p)){
  const roleWeight=unit28((role+Number(starter)*3)/10);
  const affinity=bond28(w,club,buyer);
  const time=modWorldMarket.windowOpen(w)?1/(1+Math.max(0,(w.day<=26?26:end16(w))-w.day)):0;
- const pressure=Math.max(0,Math.max(club.watch11?.shortfall||0,modWorldDeals.due20(w,club)-club.cash));
+ const pressure=Math.max(0,club.watch11?.shortfall||0,modWorldDeals.due20(w,club)-club.cash,-52*(d.wageRoom||0));
  const distress=pressure/(pressure+Math.max(1,modCorePlayers.valueFrom(quality(club))));
  const want=Number(p.mood17?.state===3||listed||surplus);
  const retention=(gap+need+Number(p.icon20===club.id)*4)*roleWeight*(.45+plan.ambition);
@@ -163,7 +163,8 @@ function terms28(w,club,p,resale=0,buyer=null,pos=position(w,club,p)){
  const payrollRisk=Math.log1p(saving)*(1+Math.max(0,-d.wageRoom||0)/(1+modCorePlayers.wage(p)));
  const missedSale=exposure*(payrollRisk+expiry*(1+Number(p.mood17?.state>=2)));
  const urgency=want*(plan.finance*Math.log1p(Math.max(0,-cover.value))+.55*Number(p.mood17?.state===3));
- const discount=Math.log1p(missedSale)+Math.log1p(urgency)*(.20+.12*plan.finance)+distress*plan.finance*(1+time)*.66+
+ const relief=listed&&pressure>0?Math.log1p(52*modCorePlayers.wage(p)/Math.max(1,modCorePlayers.valueFrom(r)))*distress*plan.finance:0;
+ const discount=relief+Math.log1p(missedSale)+Math.log1p(urgency)*(.20+.12*plan.finance)+distress*plan.finance*(1+time)*.66+
    (surplus||listed?Math.log1p(saving)*plan.finance:0);
  const opportunity=modCorePlayers.valueFrom(r)*Math.expm1(Math.log(4)*gap/12)*roleWeight*(.22+plan.ambition*.55);
  const trust=recent28(w,club,p)*(1-distress)*(1+plan.insight)*(.24+.54*roleWeight)/(1+want);

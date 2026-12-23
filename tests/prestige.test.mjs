@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
-const {world_prestige:P,world_career:C,world_deals:D,data_pedigree:seed}=await engine();
+const {world_prestige:P,world_career:C,world_deals:D,data_pedigree:seed,core_ai:A,core_strategy:T}=await engine();
 globalThis.window={addEventListener(){}};
 globalThis.matchMedia=()=>({matches:false,addEventListener(){}});
 globalThis.document={addEventListener(){},documentElement:{classList:{toggle(){}}}};
@@ -26,6 +26,13 @@ test('Alle clubs, wachtrij, rangschikking en uitsluitend onderbouwde koppelingen
   duels.add([a,b].sort().join('/'));
  }
  assert.equal(duels.size,I.games.length);
+ // Same identities in new careers and on the information page. No
+ // prestige values, primary rankings or name matching in the simulation.
+ assert.deepEqual(new Set(Object.keys(w.globe20.rivals)),duels);
+ for(const [a,b] of I.games){
+  assert.equal(D.rivalry20(w,a,b),D.rivalry20(w,b,a));
+  assert.equal(D.rivalry20(w,a,b),7);
+ }
  for(const [id,rivals] of Object.entries(I.primary)){
   assert.ok(rivals.length<=2&&new Set(rivals).size===rivals.length);
   assert.ok(rivals.every(r=>R.duel(id,r)));
@@ -48,6 +55,28 @@ test('Geen terugkoppeling naar het spel, geen vermoeidheid of jeugd in de staart
  t.roster.push({contract:2,age:16,power:1,aim:1,mass:1,stamina:1});
  assert.equal(P.quality(t),q);
  assert.deepEqual(P.table(w).map(x=>x.total),list.map(x=>x.total));
+});
+
+test('Omgekeerde prestigelijst laat aftrap, acties en uitslag in beide simulaties gelijk',()=>{
+ const a=world(),b=structuredClone(a);
+ const play=(w,home)=>{
+  const f=w.fixtures.find(x=>x.type==='league'&&x.h!==w.club&&x.a!==w.club);
+  w.day=f.day;
+  // Only swap the three historical components of the display archive.
+  w.prestige36.initial[f.h].fill(home,0,3);
+  w.prestige36.initial[f.a].fill(100-home,0,3);
+  const table=P.table(w),total=id=>table.find(r=>r.id===id).total;
+  assert.ok(home?total(f.h)>total(f.a)+80:total(f.a)>total(f.h)+80);
+  const m=C.matchFor(w,f);
+  assert.ok(m.open18[0]&&m.open18[1]);
+  const plans=[0,1].map(s=>T.gamePlan(m,s,true));
+  const full=A.simulate(m),quick=C.projectLoad12(w,f,C.matchTeams(w,f));
+  assert.ok(quick.quick13&&full.actions20.length>0);
+  const record=({public41,open18,actions20,score,stats})=>({public41,open18,actions20,score,stats});
+  assert.deepEqual(record(quick),record(full));
+  return {plans,match:record(full)};
+ };
+ assert.deepEqual(play(a,100),play(b,0));
 });
 
 test('Oprichting zonder fictieve rivalen of historisch startkapitaal',()=>{
