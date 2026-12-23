@@ -17,6 +17,27 @@ function read(m,level=null){
   return trace;
 }
 
+test('een fijnere waarneming blijft symmetrisch en verlaagt de gemiddelde meetfout',()=>{
+  let last=Infinity;
+  for(let level=1;level<=99;level++){
+    const grid=A.planningGrid(level);
+    // One whole period, centred samples to exclude rounding ties.
+    let squared=0;
+    for(let i=0;i<9000;i++){
+      const x=(i+.5)*6/9000,y=A.landmark(x,grid);
+      assert.equal(A.landmark(-x,grid),-y);
+      assert.ok(Math.abs(y-x)<=grid/2+1e-10);
+      squared+=(x-y)**2;
+    }
+    assert.ok(squared<=last && (level<=45||squared<last),String(level));
+    last=squared;
+  }
+  const m=fixture('c68'),a=read(m,82),b=read(m,99);
+  assert.ok(b.budget>a.budget&&b.grid<a.grid);
+  assert.equal(a.left,b.left);
+  assert.equal(a.study,b.study);
+});
+
 test('dezelfde spelers en trainer nemen hun spelinzicht mee naar een andere club',()=>{
   for(const seed of [123,773,72593]){
     const strong=fixture('c68',seed),weak=fixture('c230',seed);
@@ -115,9 +136,15 @@ test('een grove inschatting plaatst een schijf niet door de achterwand',()=>{
 
 test('een op papier veilige aftrap kan bij een kleine afwijking een directe tegenkans geven',async()=>{
   const {core_clock:K}=await engine();
-  // Two actual openings recorded in 2.38. The central prediction alone
-  // sees no scoring reply. Play both continuations against the same coach.
-  for(const [seed,slot,angle,power] of [[24072,3,.6987953240874635,.671875],[24084,0,-.8049111612458321,.31640625]]){
+  // The two recorded 2.38 openings still have to survive the actual
+  // reply. With the new observation the second danger is already visible
+  // on the central line. Also cover two risks visible only on a variation.
+  for(const [seed,slot,angle,power,kind] of [
+    [24072,3,.6987953240874635,.671875,'opening'],
+    [24084,0,-.8049111612458321,.31640625,'centre'],
+    [24008,4,-1.105375192929742,1,'variation'],
+    [24012,4,.26688287105738534,1,'variation']
+  ]){
     const m=M.createMatch(make('c68',seed),make('c102',seed+7),{seed,first:0,perHalf:20});
     M.setupCoaches(m,[]);m.coaches17=[true,true];
     const prepare=game=>{
@@ -128,12 +155,19 @@ test('een op papier veilige aftrap kan bij een kleine afwijking een directe tege
     const before=structuredClone(m),trace=read(m);
     assert.deepEqual(m,before);
     const risky=trace.finalists.find(a=>a.slot===slot&&a.angle===angle&&a.power===power);
-    assert.equal(risky.reply.goal,-1);
-    assert.equal(risky.risk.samples,4);
-    assert.ok(risky.counter321>0);
     const best=trace.finalists[0];
     assert.equal(best.counter321??0,0);
-    assert.ok(best.score>risky.score);
+    if(kind==='centre'){
+      assert.equal(risky.reply.goal,1);
+      assert.ok(risky.threat>best.threat);
+    }else if(kind==='variation'){
+      assert.equal(risky.reply.goal,-1);
+      assert.ok(risky.counter321>0);
+    }
+    if(kind!=='opening'||risky){
+      assert.equal(risky.risk.samples,4);
+      assert.ok(best.score>risky.score);
+    }
     assert.deepEqual(round.direct13(m),trace.chosen);
     assert.deepEqual(ui.direct13(m),trace.chosen);
     function afterReply(first){
@@ -177,14 +211,14 @@ test('de extra inschatting van de aanloop volgt de mensen en de beschikbare bede
 
 test('een kortere kaats kan nog voor rust een counter toelaten als de hoofdzet zou uitrollen',async()=>{
   const {core_clock:K}=await engine();
-  const seed=24084;
+  const seed=24008;
   const m=M.createMatch(make('c68',seed),make('c102',seed+7),{seed,first:0});
   M.setupCoaches(m,[]);m.coaches17=[true,true];
   M.advanceAim(m,K.preparation(m));
   M.autoSub(m,0);
   m.clock.elapsed=K.boundary(m)-275;
   const trace=read(m);
-  const exposed=trace.finalists.find(a=>a.slot===1&&a.angle===.4728149478646846&&a.power===.37890625);
+  const exposed=trace.finalists.find(a=>a.slot===2&&a.angle===.25442475715691987&&a.power===.640625);
   assert.ok(exposed.steps>trace.left);
   assert.equal(exposed.reply,undefined);
   assert.equal(exposed.counter321,1);

@@ -41,6 +41,7 @@ function drag(m,{slot,angle,power},correction=0){
       point('down',2,b);
       point('move',2,{x:b.x-correction*Math.sin(heading),y:b.y+correction*Math.cos(heading)});
       point('up',2,b);
+      point('move',1,{x:p.x,y:p.y+1});
     }
     point('up',1,p);
   }
@@ -83,7 +84,7 @@ test('computerzetten zijn ook via de aanraakbediening uitvoerbaar, aan beide kan
   let shots=0;
   for(const [i,h] of ['c68','c33','c23','c102'].entries()){
     const seed=23950+i;
-    const m=M.createMatch(make(h,seed),make(i%2?'c68':'c33',seed+7),{seed,first:i%2,perHalf:6});
+    const m=M.createMatch(make(h,seed),make(i%2?'c68':'c33',seed+7),{seed,first:i%2,perHalf:20});
     m.coaches17=[true,true];
     while(m.phase!=='done'){
       if(m.phase==='break'){
@@ -99,7 +100,7 @@ test('computerzetten zijn ook via de aanraakbediening uitvoerbaar, aan beide kan
       playPair(m,a);
     }
   }
-  assert.ok(shots>20);
+  assert.ok(shots>80);
   t.diagnostic(shots+' schoten van de worker met de spelbediening herhaald');
 });
 

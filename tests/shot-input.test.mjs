@@ -102,3 +102,38 @@ test('buiten de schijf blijven draaien en kracht regelen behouden, ook bij trekk
   assert.equal(edge.shots.length,1);
   near(edge.shots[0].power,initial);
 });
+
+test('een kleine beweging bij het optillen houdt de fijngestelde hoek en kracht vast',()=>{
+  for(const angle of [0,Math.PI-.004,-Math.PI/2])for(const length of [35,120,165]){
+    const g=gesture(angle,length),{send}=g;
+    send('down',2,0);
+    send('move',2,0,12);
+    const chosen=g.preview;
+    send('up',2,0,12);
+    for(const dy of [-1.6,.8,2,-2.5]){
+      send('move',1,-length,dy);
+      near(g.preview.angle,chosen.angle);
+      near(g.preview.power,chosen.power);
+    }
+    send('up',1,-length,-2.5);
+    assert.equal(g.shots.length,1);
+    near(g.shots[0].angle,chosen.angle);
+    near(g.shots[0].power,chosen.power);
+  }
+});
+
+test('na de correctie blijft bewust verder sturen mogelijk, ook met heel kleine stapjes',()=>{
+  for(const steps of [1,40]){
+    const g=gesture(0,120),{send}=g;
+    send('down',2,0);send('move',2,0,12);send('up',2,0,12);
+    for(let i=1;i<=steps;i++)send('move',1,-120,12*i/steps);
+    near(g.preview.angle,.012-Math.atan2(12,120));
+    send('move',1,-7);send('up',1,-7);
+    assert.equal(g.cancelled,true);
+    assert.equal(g.shots.length,0);
+    // A regular drag still accepts the smallest adjustment.
+    const direct=gesture(0,120);
+    direct.send('move',1,-120,1);
+    near(direct.preview.angle,-Math.atan2(1,120));
+  }
+});

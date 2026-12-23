@@ -209,10 +209,7 @@ function collectEstate11(w,index,amount){
    if(x.kind==='salary'){
     if(x.user){
      if(!modWorldDeals.payPrivate21(w,payment,x.text,e.id))throw Error('Uitkering uit de boedel mislukt.');
-    }else{
-     const coach=w.globe20.coaches.find(b=>b.id===x.id)||Object.values(w.teams).find(t=>t.boss20?.id===x.id)?.boss20;
-     if(coach)coach.earned21=round((coach.earned21||0)+payment);
-    }
+    }else modWorldDeals.creditCoach40(w,w.teams[e.id],x.id,payment);
    }else if(x.kind==='transfer'){
     if(x.estate22)queue.push([x.estate22,payment]);
     else modWorldDeals.post20(w.teams[x.from],'term20',payment);

@@ -366,6 +366,15 @@ function validWorld(w){
  if(w.globe20){
   const g=w.globe20;
   if(![g.retired,g.bills,g.coaches,g.yearly,g.awards,g.news].every(Array.isArray)||!g.nations||!g.rivals||!g.activity||!teams.every(t=>t.board20&&t.rep20&&t.boss20&&t.culture20))return false;
+  const assistants=new Set();
+  for(const t of teams)if(t.assistant40!=null){
+   const b=t.assistant40;
+   if(!b.assistant40||!b.caretaker21||!b.cover11||b.deal21||typeof b.id!=='string'||!b.id||b.id==='me'||
+    !whole(b.age)||b.age<1||!whole(b.ageYear40)||b.ageYear40!==w.year||!finite(b.rating)||!finite(b.style)||!modCoreFormations.validBook18(b)||assistants.has(b.id))return false;
+   assistants.add(b.id)
+  }
+  if(assistants.size&&(teams.some(t=>assistants.has(t.boss20.id))||g.coaches.some(b=>assistants.has(b?.id))||
+   Object.values(g.nations).some(n=>assistants.has(n?.coach?.id))))return false;
   if(!teams.every(t=>modCoreFormations.validBook18(t.boss20))||!g.coaches.every(modCoreFormations.validBook18)||
    !Object.values(g.nations).every(n=>modCoreFormations.validBook18(n?.coach)))return false;
   if(g.bills.some(b=>!w.teams[b.to]||(!w.teams[b.from]&&!(b.from==='estate22'&&w.estates22?.[b.estate22-1]))||b.from===b.to||!whole(b.amount)||b.amount<=0||!whole(b.year)))return false

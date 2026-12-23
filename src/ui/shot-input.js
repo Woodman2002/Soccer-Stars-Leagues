@@ -105,7 +105,16 @@ function bindShotInput(canvas,{project,select,legal,preview,submit,deselect,cent
      // Retain the adjusted heading as an offset. Rotation is independent
      // of the radial dead zone, even when power is already at its limit.
      const ref=g.resume,dr=d-ref.distance;
-     g.angle=wrap(g.rawAngle+ref.offset);
+     // While lifting the second finger the thumb can slip a pixel.
+     // Keep the chosen direction near the hand-off, blend back to
+     // normal steering on a deliberate drag. Only use pointer motion.
+     if(ref.sight){
+      const {x,y,angle}=ref.sight,travel=Math.hypot(dx-x,dy-y);
+      if(travel<=3)g.angle=angle;
+      else if(travel<6)g.angle=wrap(angle+wrap(g.rawAngle+ref.offset-angle)*(travel-3)/3);
+      else ref.sight=null;
+     }
+     if(!ref.sight)g.angle=wrap(g.rawAngle+ref.offset);
      const change=Math.sign(dr)*Math.max(0,Math.abs(dr)-3);
      ref.distance+=change;
      power(g,change*(1-minPower)/g.span);
@@ -191,7 +200,11 @@ function bindShotInput(canvas,{project,select,legal,preview,submit,deselect,cent
   if(!grip||!consistent())return;
   if(e.pointerId===grip.sight?.id){
    if(grip.sight.moved||grip.sight.fineAngle!=null){
-    grip.resume={distance:grip.distance,offset:grip.angle-grip.rawAngle};
+    const g=grip;
+    g.resume={distance:g.distance,offset:g.angle-g.rawAngle};
+    if(g.sight.fineAngle!=null)g.resume.sight={
+     x:g.distance*Math.cos(g.rawAngle),y:g.distance*Math.sin(g.rawAngle),angle:g.angle
+    };
    }
    grip.sight=null;return;
   }
@@ -225,5 +238,6 @@ function bindShotInput(canvas,{project,select,legal,preview,submit,deselect,cent
  reset.cancel=cancel;
  return reset;
 }
-return {bindActionTap,bindShotInput,pickDisc,preferences,changePreference,pulse};
+const aimHelp='<p>Trek eerst de pijl tevoorschijn. Leg voor <b>fijn richten</b> je tweede vinger op het schijfje. Schuif dwars op de pijl. De punt draait langzaam mee en de kracht blijft gelijk. Laat je eerste vinger los om zo te schieten.</p><p>Wil je verder richten? Til je tweede vinger op. Voor een grotere draai zet je die vinger <b>naast</b> het schijfje en draai je eromheen. Schuif naar buiten voor meer kracht of naar binnen voor minder.</p>';
+return {bindActionTap,bindShotInput,pickDisc,preferences,changePreference,pulse,aimHelp};
 })();

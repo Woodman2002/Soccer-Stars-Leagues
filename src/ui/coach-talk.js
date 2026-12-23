@@ -104,9 +104,10 @@ function list(w,page){
  const rows=modWorldJobs.openings15(w).filter(x=>!T.current(w,x.t.id));
  const vacancy=({t,place,reason,now})=>{
   const wait=a.refusals[t.id],cool=wait?.year===w.year&&wait.until>=w.day;
-  return '<details><summary>'+esc(t.name)+' · '+esc(t.country)+(now?' · Direct':'')+'</summary>'+
+  const fired=cool&&w.jobHistory?.some(x=>x.from===t.id&&x.year===w.year&&x.reason==='Ontslag');
+  return '<details><summary>'+esc(t.name)+' · '+esc(t.country)+(cool?' · Gesloten voor jou':now?' · Direct':'')+'</summary>'+
    note((t.division===4?'Wachtkamer':'Divisie '+(1+t.division))+(w.globe20.clubs[t.id]?.w+w.globe20.clubs[t.id]?.d+w.globe20.clubs[t.id]?.l>0&&place?' · plek '+place:'')+' · '+reason+'. '+q.vision20(t.board20))+
-   (cool?note('Opnieuw contact na '+dateLabel(w,wait.until)+'.'):'<div class="ctButtons">'+action('apply',t.id,'Solliciteren','primary')+action('interest',t.id,'Interesse tonen')+'</div>')+'</details>'
+   (cool?note((fired?'Na je ontslag kun je hier pas volgend seizoen weer aan de slag. ':'')+'Opnieuw contact na '+dateLabel(w,wait.until)+'.'):'<div class="ctButtons">'+action('apply',t.id,'Solliciteren','primary')+action('interest',t.id,'Interesse tonen')+'</div>')+'</details>'
  };
  return panel('Beschikbaarheid',note(a.available34?w.unemployed20?'Je staat openbaar beschikbaar als hoofdtrainer.':'Je staat open voor werk. Je huidige bestuur kan deze openbare keuze zien.':'Je sollicitaties blijven vertrouwelijk. Je kunt je beschikbaarheid ook openbaar maken.')+
   (!a.next?action('available',w.club,a.available34?'Beschikbaarheid intrekken':'Openbaar beschikbaar stellen'):'')+

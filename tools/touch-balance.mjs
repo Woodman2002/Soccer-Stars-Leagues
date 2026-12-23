@@ -1,4 +1,4 @@
-// node tools/touch-balance.mjs old/site [64] [23801] [4] [c68] [c33]
+// node tools/touch-balance.mjs old/site [64] [23801] [4] [c68] [c33] [fixed level]
 // SSL_SITE selects the opponent and UI. With a pre-fine-aim opponent use
 // dist/site for the controls, or select them explicitly with SSL_UI_SITE.
 // This automated planner can test many more trajectories than a human.
@@ -7,10 +7,14 @@ import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {engine} from '../tests/bundle.mjs';
 
-const [old,count='64',first='23801',pixels='4',home='c68',away='c33']=process.argv.slice(2);
+const [old,count='64',first='23801',pixels='4',home='c68',away='c33',level]=process.argv.slice(2);
+// Optional fixed search level for the person making gestures, independent
+// of their squad. It never replaces the opposing club's own trainer.
+const reader=level==null?null:Number(level);
+assert.ok(reader===null||Number.isInteger(reader)&&reader>=1&&reader<=99);
 const n=Number(count),start=Number(first),step=Number(pixels)*840/1120;
 assert.ok(old&&Number.isSafeInteger(n)&&n>0&&Number.isSafeInteger(start)&&step>0&&step<=22,
-  'Gebruik node tools/touch-balance.mjs <uitgepakte site van 2.38> [aantal] [eerste seed] [stap in opnamepixels] [thuis-ID] [uit-ID]');
+  'Gebruik node tools/touch-balance.mjs <uitgepakte site van 2.38> [aantal] [eerste seed] [stap in opnamepixels] [thuis-ID] [uit-ID] [vast niveau testspeler]');
 
 const site=process.env.SSL_SITE||'dist/site';
 const {core_ai:cpu,core_match:M,core_players:U,core_clock:K,data_clubs:{clubs}}=await engine();
@@ -27,7 +31,7 @@ process.env.SSL_SITE=site;
 
 // Adapt only the frozen player's in-memory search. Test attainable actions
 // BEFORE scoring them. The 3-unit observation grid equals four recording
-// pixels. Retain the squad's actual reading level and all opponent replies.
+// pixels. The original probe uses the squad reading level by default.
 const source=readFileSync(old+'/world/game-worker.js','utf8');
 assert.equal(createHash('sha256').update(source).digest('hex'),
   'da6224be7a3b8e8dbf6a5ffb5359eb231f4743e6e067b9098a1e05cce802582c','Gebruik de originele 2.38-worker.');
@@ -35,7 +39,7 @@ const hook='function offer(a){\n  if(!a)return;';
 const decision=source.slice(0,source.indexOf('const module14='))
   .replace(hook,hook+'\n  if(deep&&s===0)a=gesture(m,a);')
   .replace('const grid=planningGrid(level),','const grid=3,');
-const makePlayer=Function('gesture',decision+'\nreturn {choose:module13.direct13,clock:module5};');
+const makePlayer=Function('gesture',decision+'\nreturn {choose:module13.chooseShot,clock:module5};');
 
 function gesture(m,a,fine){
   const reach=22+131*(a.power-.035)/.965;
@@ -101,7 +105,7 @@ for(const fine of [false,true]){
       M.advanceAim(m,Math.max(0,clock.preparation(m)-m.clock.aim));
       if(m.phase!=='aim'||m.turn!==side)continue;
       if(side)M.autoSub(m,side);
-      const a=side?cpu.chooseShot(m):player.choose(m);
+      const a=side?cpu.chooseShot(m):player.choose(m,reader);
       const manual=!side&&!a.skip21;
       if(manual){result.touches++;if(a.shift)result.adjusted++}
       assert.ok(M.shoot(m,manual?release(m,a):a));
@@ -114,5 +118,5 @@ for(const fine of [false,true]){
     if(!ga)result.cleanSheets++;
     result.counterGoalsAgainst+=m.actions20.filter(a=>a.s===1&&a.counter&&a.goal===1).length;
   }
-  console.log(JSON.stringify({site,uiSite,home,away,n,start,pixels:Number(pixels),fine,...result}));
+  console.log(JSON.stringify({site,uiSite,home,away,n,start,reader,pixels:Number(pixels),fine,...result}));
 }

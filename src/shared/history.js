@@ -423,7 +423,14 @@ const hall32=(()=>{
  }
  function review(w){
   const y=current(w),h=data(w);
-  for(const [id,{b,t,u}] of live(w)){
+  // An assistant who returned to the staff keeps credit for the matches
+  // actually managed. This does not open a second job or a vacancy.
+  const coaches=live(w);
+  for(const club of vals(w.teams)){
+   const b=club.assistant40;
+   if(b&&!coaches.has(b.id))coaches.set(b.id,{b})
+  }
+  for(const [id,{b,t,u}] of coaches){
    const a=(y.form[id]||[]).filter(r=>r[5]!=null),n=a.length,old=t?.manager??u?.rating??b.rating;
    if(!n&&!y.grade[id])continue;
    const q=grow(w,b,old,t?.style??b.style??.5,n,0);
@@ -467,40 +474,56 @@ const hall32=(()=>{
   h.watch=[]
  }
  function scout(w,prospects,rep){
-  const h=data(w);if(w.day<63||w.day>finals16(w)+4||w.day%7!==0)return;
-  const old=h.watch,watch=[],free=w.globe20.coaches.filter(b=>b.id!=='me'&&Number.isFinite(b.rating));
-  const person=me(w),jobs=live(w);
+  const h=data(w);if(!w.day||w.day>finals16(w)+4||w.day%7!==0)return;
+  const old=h.watch,watch=[],person=me(w),jobs=live(w);
   if(!person)return;
-  const expiring=vals(w.teams).filter(t=>t.boss20?.deal21?.until===w.year&&!t.policy21&&t.boss20.id!=='me'&&!modWorldCoachMarket.retiring25(w,t.boss20,t.boss20.age+1));
-  const available=[...free,...expiring.map(t=>({...t.boss20,rating:t.manager,style:t.style,at:t.id})),{...person,rating:w.unemployed20?.rating??w.teams[w.club].manager,reputation:rep}];
+  // Only an actual vacancy warrants sounding out managers under contract.
+  // Other boards retain their shortlist for the end of the season.
+  const teams=vals(w.teams);
+  const free=w.globe20.coaches.filter(b=>b.id!=='me'&&!jobs.get(b.id)?.c&&Number.isFinite(b.rating));
+  const meNow={...person,rating:w.unemployed20?.rating??w.teams[w.club].manager,reputation:rep};
+  const candidates=now=>[...free,...teams.filter(t=>modWorldCoachMarket.canApproach(w,t,now))
+    .map(t=>({...t.boss20,rating:t.manager,style:t.style,at:t.id})),meNow];
+  const pools=[];
   const ranks={};
-  for(const t of vals(w.teams)){
-   if(t.insolvent22||t.pending22||t.id===w.owner21?.active||!w.unemployed20&&t.id===w.club||t.division>=4||t.cash<=0)continue;
+  for(const t of teams){
+   const now=!!(t.boss20?.caretaker21&&t.boss20.cover11&&w.day<finals16(w));
+   if(!now&&(w.day<63||t.division>=4)||t.insolvent22||t.pending22||t.policy21||t.id===w.owner21?.active||
+    !w.unemployed20&&t.id===w.club||t.cash<=0||t.id===w.private21?.next?.club||w.jobOffer?.signed&&t.id===w.jobOffer.id)continue;
    const order=ranks[t.country+t.division]??=modWorldCompetitions.standings(w,t.country,t.division).map(v=>v.id);
    const place=order.indexOf(t.id)+1;if(!place)continue;
    const expected=modWorldDeals.expected25(w,t,order),p=prospects(w,t,rep,expected,place);
-   if(p.gap<2&&(!p.turnover||w.day<105&&!t.boss20?.caretaker21))continue;
-   const q=modCorePlayers.quality(t),identity=t.clubStyle??t.style,board=t.board20;
+   if(!now&&p.gap<2&&(!p.turnover||w.day<105&&!t.boss20?.caretaker21))continue;
+   const q=modCorePlayers.quality(t),start=w.year+Number(!now);
+   const budget=now?modWorldCoachMarket.interimBudget(w,t,q):null;
+   const available=pools[+now]??=candidates(now);
    const shortlist=[];
    for(const b of available){
     if(t.boss20?.id===b.id||b.id==='me'&&(w.owner21?.active===w.club&&!w.unemployed20||!p.interest||w.private21?.next||w.jobOffer?.signed||w.jobContacts?.includes(t.id)))continue;
+    if(now&&b.id!=='me'&&modWorldCoachMarket.recentlyLeft(w,t,b))continue;
+    const deal=b.id==='me'?w.private21.contract:b.at?b.deal21:null;
+    const buy=deal?.until>=start?deal.buy||0:0;
+    if(buy>(b.at&&budget?budget.limit:t.cash))continue;
     const a=modCoreStrategy.traits22(b,b.style);
     const ask=((b.reputation??50)-q)*(.45+a.ambition/220)+(b.at?a.loyalty*.065:0);
     const visible=b.id==='me'&&w.private21?.available34;
     const score=modWorldJobs.suitability(w,t,b)-Math.max(0,ask-6)*.4+(visible?1:0);
-    shortlist.push({b,score})
+    shortlist.push({b,score,buy})
    }
    shortlist.sort((a,b)=>b.score-a.score);
-   for(const {b,score} of shortlist){
-    if(watch.filter(z=>z.c===t.id).length>=4)break;
-    const contract=modWorldDeals.draftCoach21(w,t,w.year+1,b),buy=b.id==='me'&&!w.unemployed20&&w.private21?.contract?.until>w.year?w.private21.contract.buy:0;
-    const exit=t.boss20.deal21?.until>w.year?t.boss20.deal21.exit:0;
-    if(!modWorldDeals.coachPermit11(w,t,(buy||0)+(exit||0),contract.pay).ok)continue;
-    const last=old.find(z=>z.c===t.id&&z.id===b.id);
-    const index=watch.filter(z=>z.c===t.id).length;
-    const stage=Math.min(index>=2?2:index?3:4,(last?.stage||0)+1);
+   let index=0;
+   for(const {b,score,buy} of shortlist){
+    if(index>=4)break;
+    const contract=modWorldDeals.draftCoach21(w,t,start,b);
+    if(budget&&b.id!=='me'&&!budget.fits(contract.pay,buy))continue;
+    const exit=t.boss20.deal21?.until>=start?t.boss20.deal21.exit:0;
+    const fee=buy+(exit||0)+(b.id==='me'?0:Math.round(contract.pay*.04));
+    if(!modWorldDeals.coachPermit11(w,t,fee,contract.pay).ok)continue;
+    const last=old.find(z=>z.c===t.id&&z.id===b.id&&z.at===b.at);
+    const stage=Math.min(index>=2?2:index?3:4,(last?.stage||0)+Number(last?.day!==w.day));
     const visible=stage>1||affinity(w,b.id,t.id)>.25||b.jobs?.includes(t.id);
-    watch.push({id:b.id,c:t.id,at:b.at,stage,visible,day:w.day,pay:contract.pay,score:Math.round(score),why:p.turnover?'Mogelijk vertrek':'Onder de doelstelling'});
+    watch.push({id:b.id,c:t.id,at:b.at,stage,visible,day:w.day,pay:contract.pay,score:Math.round(score),why:now?'Tijdelijke trainer in functie':p.turnover?'Mogelijk vertrek':'Onder de doelstelling'});
+    index++;
    }
   }
   h.watch=watch;

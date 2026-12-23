@@ -294,31 +294,41 @@ function respond(w,r,action){
 function closeJob(w,reason){
  const a=w.private21,c=a.contract,t=w.teams[w.club],b=t.boss20;
  q.payroll21(w,q.portion11(w),t);
+ // Settle against the outgoing contract while its holder is still in office.
+ if(reason==='Ontslag')finance.exit(w,t,c);
  a.contracts.unshift({...c,ended:w.year,endDay34:w.day,reason});
  a.contract=null;
  const last=b.record22?.at(-1);
- if(last?.year===w.year&&last.club===t.id)last.end34=w.day;
+ if(last?.year===w.year&&last.club===t.id){last.end34=w.day;last.shared=true}
  for(const p of a.promises)if(p.club===t.id&&!p.result)p.result='Einde dienstverband';
  for(const x of a.talks)if(x.club===t.id&&x.due!=null)x.closed=true;
  hall32.leave(w,b,reason);
  q.news20(w,'Trainers',b.name+' vertrekt bij '+t.name+' · '+reason+'.',t.id)
 }
-function leave(w,initial=false){
+function leave(w,initial=false){return depart(w,initial)}
+function dismissNow(w,reason){
+ const a=w.private21,c=a?.contract,t=w.teams[w.club];
+ if(!reason||w.custom||w.quit20||a?.resign||t?.boss20?.id!=='me'||!c||c.club!==w.club||c.released||c.start>w.year||c.until<w.year)return false;
+ return depart(w,false,reason)
+}
+function depart(w,initial,detail){
  const a=w.private21,t=w.teams[w.club];
  if(!a||!!a.first34!==initial||a.next||!own(w,t)||w.finished||w.jobOffer?.signed||!initial&&(w.owner21?.active===t.id||!a.contract))return false;
- const b=t.boss20,reason='Vrijwillig vertrek';
+ const b=t.boss20,reason=detail?'Ontslag':'Vrijwillig vertrek';
+ const r=current(w,t.id);if(r)finish(w,r,detail?'Ingetrokken':'Afgebroken');
  if(initial){
   delete a.first34;
   b.style=.5;
   w.hall32.spells=w.hall32.spells.filter(x=>x.id!=='me'||x.national);
   w.news=w.news.filter(n=>!n.msg.startsWith('Welkom bij ')&&!n.msg.includes('oefenduel'));
  }else{
-  a.refusals[t.id]={year:w.year,until:Math.min(end16(w)-1,w.day+12)};
+  // After dismissal, reopen talks here only once all vacancies are for next season.
+  a.refusals[t.id]={year:w.year,until:detail?finals16(w)-1:Math.min(end16(w)-1,w.day+12)};
   closeJob(w,reason);(b.jobs??=[]).push(t.id);
-  (w.jobHistory??=[]).push({year:w.year,day:w.day,from:t.id,to:null,rating:t.manager,reason});
+  (w.jobHistory??=[]).push({year:w.year,day:w.day,from:t.id,to:null,rating:t.manager,reason,detail});
  }
- const r=current(w,t.id);if(r)finish(w,r,'Afgebroken');
  w.unemployed20={year:w.year,day:w.day,rep:jobs.reputation17(w),rating:t.manager,boss:b};
+ if(detail)w.alert16=true;
  jobs.cover(w,t,w.year,initial);jobs.clearDesk(w);a.available34=true;
  hall32.sync(w);refresh(w);return true
 }
@@ -330,7 +340,7 @@ function sign(w,r){
  if(today&&!first&&(!r.now||w.finished||!jobs.vacancy(w,t)?.now))return 'Direct beginnen kan niet meer. Bespreek de startdatum opnieuw.';
  const from=w.teams[w.club],buy=!same&&a.contract?.until>=c.start&&!jobs.dismissal(w)?a.contract.buy:0;
  const exit=!same&&t.boss20.deal21?.until>=c.start?finance.severance(w,t.boss20.deal21):0;
- const permit=q.coachPermit11(w,t,c.sign+buy+exit,c.pay);
+ const permit=q.coachPermit11(w,t,c.sign+buy+exit,c.pay,today&&!first);
  if(!first&&(!permit.ok||c.sign+buy>t.cash))return permit.reason||'Er is onvoldoende geld voor de directe kosten.';
  c.signed34=[w.year,w.day];c.buyout=buy;
  if(today){
@@ -359,5 +369,5 @@ function sign(w,r){
  modWorldMarket.note(w,'Trainer · getekend bij '+t.name+' tot en met S'+c.until+'.');
  return ''
 }
-return {beginner,expire,first,active,offers,apply,invite,daily,contacts,migrate,current,closeSeason,validExtras,validate,bargain,propose,respond,sign,leave,arguments34};
+return {beginner,expire,first,active,offers,apply,invite,daily,contacts,migrate,current,closeSeason,validExtras,validate,bargain,propose,respond,sign,leave,dismissNow,arguments34};
 })();

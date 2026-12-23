@@ -63,3 +63,13 @@ Met `--audit` wordt vlak voor de jaarovergang een kopie doorgemeten. In `dist/si
 Het controlepunt `world.v8` wordt per stap atomair vervangen. De jaren 1, 5, 10, 25, 50 en 100 krijgen ook een kopie na de overgang. Herstel uitsluitend zelf gemaakte of vertrouwde controlegegevens met dezelfde worker, Node-versie, startwaarde en halfduur. Dit is een onderzoeksformaat buiten de spel-ZIP. Gebruik voor normale spelback-ups de export in het spel. Test een opgeslagen onderzoekswereld vanuit Chromium met `python3 tests/archive.py dist/sim-32681-6/after-5.v8`. De gerapporteerde V8-tijden meten alleen omzetting in het geheugen. Voor de werkelijke browseropslag geldt de aparte archiefproef.
 
 Zet de complete jaarmetingen om in een overzicht met `python3 tools/season-report.py dist/sim-32681-6 pad/naar/32681.jsonl dist/overzicht.csv`. De kolommen met achtervoegsel `_na` komen van de jaarovergang. Voor andere metingen is het meetmoment de laatste speeldag. Het exact gemeten bedrag staat in de oorspronkelijke eenheid van het spel, duizenden euro’s. Een leeg veld betekent dat de meting ontbrak of dat de groep leeg was.
+
+### Wedstrijden van dezelfde dag verdelen
+
+Met `--workers 4` kan één doorlopende carrière vier rekenprocessen binnen Node gebruiken. Het spel kiest via `advanceInBatches` zelf welke duels tegelijk kunnen plaatsvinden en verwerkt de resultaten in de oorspronkelijke volgorde. Gedeelde spelers, dubbele boekingen en interlands volgen het gebruikelijke sequentiële pad. De uitvoer bevat bij deze optie ook de hash van `world/game-round.js`. In de opgeslagen wereld verandert de spelduur niet.
+
+```bash
+node tools/simulate.mjs --seed 23901 --seasons 10 --half 20 --workers 4 --audit
+```
+
+Voeg bij een onderbreking `--resume` toe. Bij deze instelling duurt de reguliere wedstrijd twee keer 120 seconden op de spelklok. De proef is voltooid zodra het tiende seizoen is afgesloten en het controlepunt de start van seizoen elf bevat. Controleer de beschikbare CPU en het geheugen voordat je meerdere zware runs tegelijk start.

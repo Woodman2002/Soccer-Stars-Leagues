@@ -8,10 +8,11 @@ import {serialize, deserialize} from 'node:v8';
 import {parseArgs} from 'node:util';
 import assert from 'node:assert/strict';
 import {season} from './season-audit.mjs';
+import {roundPool} from './round-pool.mjs';
 
 const {values:arg} = parseArgs({options:{
   seed:{type:'string', default:'123'}, seasons:{type:'string', default:'1'},
-  half:{type:'string'}, steps:{type:'string'}, resume:{type:'boolean'}, audit:{type:'boolean'}
+  half:{type:'string'}, workers:{type:'string'}, steps:{type:'string'}, resume:{type:'boolean'}, audit:{type:'boolean'}
 }});
 function number(key) {
   const n = Number(arg[key]);
@@ -59,13 +60,16 @@ try { ({default:career,audit} = await import(pathToFileURL(entry))); }
 finally { unlinkSync(entry); rmdirSync(temp); }
 
 const file = dir + '/world.v8';
-let w;
+const pool=arg.workers?roundPool(number('workers')):null;
+let w,roundBuild=pool?.hash;
 if (arg.resume) {
   const saved = deserialize(readFileSync(file));
   assert.equal(saved.build, build, 'Andere worker, hervatten geweigerd');
   assert.equal(saved.node, process.versions.node, 'Gebruik dezelfde Node-versie');
   assert.equal(saved.seed, seed);
   assert.equal(saved.half, half);
+  if(saved.roundBuild&&pool)assert.equal(saved.roundBuild,pool.hash,'Andere wedstrijdworker, hervatten geweigerd');
+  roundBuild??=saved.roundBuild;
   w = saved.w;
 } else {
   w = career.createWorld('c0', seed);
@@ -96,10 +100,13 @@ function checkClubs() {
 checkClubs();
 if(audit)assert(audit.storage.validWorld(w),'Ongeldige beginwereld bij de seizoenscontrole');
 assert(w.year <= seasons, 'Doel al bereikt. Verhoog --seasons voor een vervolg.');
-console.log(JSON.stringify({build, seed, seasons, perHalf:w.perHalf, clubs:count, node:process.versions.node}));
+console.log(JSON.stringify({build, seed, seasons, perHalf:w.perHalf, clubs:count, node:process.versions.node,workers:pool?.size,roundBuild}));
+try {
 while (w.year <= seasons && steps-- > 0) {
   const start = performance.now(), day = w.day, year = w.year;
-  career.advance(w, {until:day+13, stop:false});
+  const options={until:day+13,stop:false};
+  if(pool)await career.advanceInBatches(w,options,pool.batch);
+  else career.advance(w,options);
   assert(w.finished || w.day > day, 'Kalender staat stil');
   const played = w.fixtures.filter(f => f.sc);
   assert(played.every(f => f.sc.length === 2 && f.sc.every(n => Number.isInteger(n) && n >= 0)));
@@ -130,7 +137,7 @@ while (w.year <= seasons && steps-- > 0) {
   }
   summary.clubs=checkClubs();
   summary.applicants=summary.clubs-count;
-  const data = serialize({build, seed, half, node:process.versions.node, w});
+  const data = serialize({build, roundBuild, seed, half, node:process.versions.node, w});
   const tmp = file + '.' + process.pid;
   writeFileSync(tmp, data, {flag:'wx'});
   renameSync(tmp, file);
@@ -140,3 +147,4 @@ while (w.year <= seasons && steps-- > 0) {
   console.log(JSON.stringify({...summary, nextYear:w.year, bytes:data.length,
     ms:Math.round(performance.now()-start), rss:process.memoryUsage().rss}));
 }
+} finally { await pool?.close(); }

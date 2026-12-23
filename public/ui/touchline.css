@@ -402,13 +402,14 @@ body:not(.match) .staff32 .trend32 svg{width:100%!important;height:110px!importa
 .pr36{margin:8px auto 28px;border-radius:20px;overflow:hidden;background:#0d1d2c;border:1px solid #264153;max-width:780px}
 .pr36 header,.prHead,.prDerby,.prOpen{position:relative;isolation:isolate;overflow:hidden}
 .pr36 header{background:linear-gradient(112deg,#12344a,#105554);text-align:left}
-.pr36 header:before,.prOpen:before{content:"";position:absolute;inset:-55px -80px auto auto;z-index:-1;width:245px;height:235px;transform:rotate(-25deg);background:repeating-radial-gradient(ellipse at center,transparent 0 11px,#a2ffe021 12px 13px)}
+.pr36 header:before{content:"";position:absolute;inset:-55px -80px auto auto;z-index:-1;width:245px;height:235px;transform:rotate(-25deg);background:repeating-radial-gradient(ellipse at center,transparent 0 11px,#a2ffe021 12px 13px)}
 .pr36 header h2{color:#fff;font-size:clamp(24px,6vw,32px);letter-spacing:-.7px;margin:6px 0}
 .prDerby small{color:#99f5d2;font-size:11px;letter-spacing:1.6px;font-weight:800;text-transform:uppercase}
 .pr36 header p,.pr36 details p,.prBody p,.prDerby p{color:#d0dfe8;font-size:13px;line-height:1.48;margin:6px 0 10px}
 .pr36 #prMine,.prOpen{display:flex;align-items:center;justify-content:center;gap:8px;background:#aeffda;color:#103333;font-weight:800;border:0;border-radius:12px;padding:9px 14px;min-height:42px}
 .pr36 #prMine img{width:26px;height:26px;object-fit:contain}
 button.prOpen{width:100%;margin-bottom:12px;background:linear-gradient(120deg,#0d6568,#213d58);color:white;min-height:56px}
+.prOpen:before{content:"";position:absolute;inset:0;z-index:-1;background:repeating-radial-gradient(ellipse at center,transparent 0 11px,#a2ffe021 12px 13px) right -80px top -55px / 245px 235px no-repeat}
 .pr36 details{margin:0;padding:0 12px;font-size:13px}
 .pr36 summary{cursor:pointer;padding:13px 0;color:#a6e8d9}
 .prTools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:0 10px 12px}

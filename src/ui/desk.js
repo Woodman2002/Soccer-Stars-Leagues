@@ -7,6 +7,7 @@ const {overall,value,wage}=modCorePlayers;
 const {budgetForecast}=modWorldFinance;
 
 const name=id=>byId[id]?.name||id;
+const trainerInvite=msg=>/ nodigt je uit voor een (trainersgesprek|contractverlenging)\./.test(msg);
 function contractOffer(w){
  const job=w.jobOffer;
  const open=modWorldCoachTalk.active(w);
@@ -21,6 +22,11 @@ function decision21(w,n){
  if(n.year!==w.year)return null;
  const txt=n.msg,offer=w.incoming,invite=w.invitation,job=w.jobOffer;
  const clubName=id=>w.teams[id]?.name||name(id);
+ if(trainerInvite(txt)){
+  const r=modWorldCoachTalk.active(w).find(x=>x.due===n.day&&
+   (txt.startsWith(clubName(x.id)+' nodigt je uit')||x.id===w.club&&txt.startsWith('Het bestuur nodigt je uit')));
+  if(r)return {type:'conversation',id:r.id,until:r.until}
+ }
  if(invite&&invite.until>=w.day&&txt.startsWith(clubName(invite.club)+' nodigt je uit voor een oefenduel')&&txt.endsWith(dateLabel(w,invite.day)))return {id:invite.club,until:invite.until,type:'invite'};
  if(offer&&offer.until>=w.day&&n.day>=offer.until-6&&txt.startsWith(clubName(offer.buyer)+' ')&&
    (txt.includes(' biedt ')&&txt.endsWith(' voor '+offer.name)||offer.countered&&txt.includes('accepteert je tegenvoorstel')&&txt.endsWith(cash(offer.price))))return {id:offer.buyer,until:offer.until,type:'bid'};
@@ -44,7 +50,7 @@ function noted21(w,n){
 const official11=text=>/ · (?:S\d+ · )?(Officiële waarschuwing|Verplicht herstelplan|Verscherpt toezicht|Uitgavenbeperking|Transferverbod|Puntenaftrek|Hogere licentie geweigerd|Verplichte degradatie|Faillissement|Toezicht beëindigd|Betalingsregeling)(?: \(−\d+ pt\))?(?: · |$)/i.test(text);
 function category(text){
  if(official11(text))return 'Financiën';
- if(/biedt je een voorcontract|wil je volgend seizoen als trainer|sollicitatie afgewezen|trainersaanbod/i.test(text))return 'Trainer';
+ if(trainerInvite(text)||/biedt je een voorcontract|wil je volgend seizoen als trainer|sollicitatie afgewezen|trainersaanbod/i.test(text))return 'Trainer';
  if(/accepteert je tegenvoorstel/.test(text))return 'Transfers';
  if(/^Welkom bij /i.test(text))return 'Bestuur';
  if(/^Bestuur|^Trainer ·/i.test(text))return 'Bestuur';
@@ -96,6 +102,8 @@ function letter(w,n){
  }
  else if(n.player17)action=!w.unemployed20&&w.teams[w.club].roster.some(x=>x.id===n.player17)?btn('talk20:'+esc(n.player17),'Gesprek openen','primary'):btn('go15:Selectie:Rollen','Bekijk de speeltijd');
  else if(active?.type==='invite')action=btn('invite:yes','Inplannen','primary')+btn('invite:no','Afwijzen');
+ else if(active?.type==='conversation')action=btn('ct34:open:'+esc(active.id),'Gesprek openen','primary');
+ else if(trainerInvite(n.msg))action=btn('go15:Trainer:Gesprekken','Trainersgesprekken');
  else if(active?.type==='job')action=contractOffer(w);
  else if(active?.type==='bid')action=btn('openbids','Naar bod')+(n.offerTalk21?btn('talk20:'+esc(n.offerTalk21),'Bespreek het bod'):'');
  else if(n.msg.includes('Scoutingrapport'))action=btn('openscout','Rapport');

@@ -102,10 +102,10 @@ test('twee verspringende rijen tot aan de zijlijn laten de hele bal vrij binnen 
 });
 
 test('dezelfde waargenomen lijn kan met exact dezelfde inzet raak of naast zijn',()=>{
-  for(const [level,shift] of [[65,1.3],[92,.7]]){
+  for(const [level,shift,bx,by] of [[65,1.3,348,240],[92,.15,345,261]]){
     const results=[];
     for(const delta of [0,shift]){
-      const m=position([[0,207,240-delta],[10,348,240+delta],[5,777,240]]);
+      const m=position([[0,207,240-delta],[10,bx,by+delta],[5,777,240]]);
       const before=structuredClone(m),trace={};
       const shot=A.chooseShot(m,level,A.defaultWeights,trace);
       assert.ok(shift<trace.grid/2);
@@ -123,6 +123,20 @@ test('dezelfde waargenomen lijn kan met exact dezelfde inzet raak of naast zijn'
     assert.deepEqual(results[0].shot,results[1].shot);
     assert.deepEqual(results.map(r=>r.goals),[1,0]);
   }
+});
+
+test('een ervaren ploeg onderscheidt twee lijnen die voorheen samenvielen',()=>{
+  const shots=[0,.7].map(delta=>{
+    const m=position([[0,207,240-delta],[10,348,240+delta],[5,777,240]]);
+    const a=A.chooseShot(m,92);
+    assert.deepEqual(round.chooseShot(m,92),a);
+    assert.ok(M.shoot(m,a));
+    while(m.phase==='rolling')M.tick(m);
+    assert.deepEqual(m.score,[1,0]);
+    return a;
+  });
+  assert.equal(shots[0].slot,shots[1].slot);
+  assert.notEqual(shots[0].angle,shots[1].angle);
 });
 
 test('de trainer vindt zelf een kaats via achterwand en zijnet',()=>{

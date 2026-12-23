@@ -228,7 +228,7 @@ function createWorld(club='c0',seed=1,custom=null){
   w.unemployed20={year:1,day:0,rating:55,rep:50,boss:modWorldCoachTalk.beginner()};
  }
  w.academy14=true;w.free=initialFreeAgents(w);
- modWorldDeals.init17(w);modWorldDeals.init20(w);birthdays(w,true);initNations(w);setupSeason(w);setupInternational(w);setObjective(w);hall32.sync(w);inviteFriendly(w);
+ modWorldDeals.init17(w);modWorldDeals.init20(w,true);birthdays(w,true);initNations(w);setupSeason(w);setupInternational(w);setObjective(w);hall32.sync(w);inviteFriendly(w);
  if(free){w.private21.available34=true;note(w,'Je bent beschikbaar als hoofdtrainer. Volg vacatures en werk je profiel bij.')}
  else note(w,'Welkom bij '+w.teams[club].name+'. Bekijk je selectie of plan een oefenduel.');
  modWorldPrestige.start(w);

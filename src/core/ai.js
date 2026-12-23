@@ -446,17 +446,25 @@ function candidates(m,board,s,level,plan=positionPlan(m,s),deep=true){
 // uses the ordinary landmarks at 15% of a ball diameter.
 const visualGrid=BALL*.3;
 function planningGrid(level){
- return visualGrid*clamp(2**((65-level)/20),.5,2);
+ return visualGrid*clamp(level<=65?2**((65-level)/20):3**((65-level)/17),1/9,2);
+}
+// A rough estimate uses a half-step only if the previous landmark lies
+// outside the tolerance. On a finer read, subdivide cells in three so
+// coarse and fine boundaries coincide. The coarse position cannot give
+// away which side of a fine cell the centre was on as it did with halves.
+function landmark(v,grid){
+ const value=Math.abs(v);
+ if(grid>=visualGrid){
+  const step=2*visualGrid,near=step*Math.round(value/step);
+  return Math.sign(v)*(Math.abs(value-near)<=grid/2?near:visualGrid*Math.round(value/visualGrid));
+ }
+ const fine=grid<visualGrid/3?visualGrid/9:visualGrid/3;
+ const n=value/fine,near=Math.round(n),far=3*Math.round(n/3);
+ return Math.sign(v)*fine*(near+(far-near)*(grid-fine)/(2*fine));
 }
 function perceived(m,grid=visualGrid){
  const board=cloneBoard(m.board);
- const fine=grid<visualGrid?visualGrid/2:visualGrid;
- const weight=(grid-fine)/fine;
- function snap(v){
-  const n=Math.abs(v)/fine;
-  const near=Math.round(n),far=2*Math.round(n/2);
-  return Math.sign(v)*fine*(near+(far-near)*weight);
- }
+ const snap=v=>landmark(v,grid);
  for(const body of board){
   // Predict a possible legal return, never look up the hidden live
   // stream that would place a disc after an excursion into its own net.
@@ -684,7 +692,11 @@ function explore(m,b,s,search,budget,kick,weights,plan,{deep=false,spent=0}={}){
  // Inspect unused legal contact directions only if the basic search did
  // not already produce a finish. Interleave gaps across reachable discs.
  const ranked=shortlist.map(evaluate).sort((a,b)=>b.score-a.score);
- if(deep&&budget>=24&&!ranked.some(x=>x.goal===s&&!kick)){
+ // Include a long return via the back wall in a considered reply.
+ // A clearance from the defending third may become a counterattack
+ // even when a direct route through the middle is unavailable.
+ const rebound=!deep&&!kick&&read>.5&&(s?W-b[10].x:b[10].x)<W/3;
+ if((deep&&budget>=24||rebound)&&!ranked.some(x=>x.goal===s&&!kick)){
   if(!kick){
    const budgetCuts=Math.round(32*read**2);
    const original=shortlist.length;
@@ -708,6 +720,7 @@ function explore(m,b,s,search,budget,kick,weights,plan,{deep=false,spent=0}={}){
     ranked.sort((a,b)=>b.score-a.score);
    }
   }
+  if(rebound)return ranked;
   // Refine promising lines using the acting player's legal release grid.
   const original=shortlist.length;
   for(const entry of ranked.slice(0,clamp(Math.round((level-20)/18),2,4))){
@@ -823,7 +836,7 @@ function nearbyShot(board,a,p,sign,spread=0,contact=10){
 }
 // Distinguish an open counter from a single lucky ricochet. Try a second
 // line if the first is narrow, skipping power variants of the same line.
-function counterThreat(m,board,s,replies,plan,weights){
+function counterThreat(m,board,s,replies,plan,weights,spread){
  const best=replies[0].a;
  let danger=0,lines=0;
  for(const {a,goal} of replies){
@@ -831,12 +844,15 @@ function counterThreat(m,board,s,replies,plan,weights){
   if(lines&&a.slot===best.slot&&a.angle===best.angle)continue;
   const player=active(m,a.slot);
   let total=530;
-  for(const sign of [-1,1]){
-   const trial=nearbyShot(board,a,player,sign);
+  // Check fragile deflections in a reply as carefully as our own shot.
+  const probes=[[0,10]];
+  if(spread)probes.push([spread,10],[spread,a.slot]);
+  for(const [radius,contact] of probes)for(const sign of [-1,1]){
+   const trial=nearbyShot(board,a,player,sign,radius,contact);
    const result=settle(trial).goal;
    total+=result===s?530:result<0?surface(trial,s,plan,weights):-90;
   }
-  danger=Math.max(danger,total/3);
+  danger=Math.max(danger,total/(1+2*probes.length));
   lines++;
   if(danger>=530||lines===2)break;
  }
@@ -874,7 +890,7 @@ function chooseShot(m,level=null,weights=defaultWeights,trace=null){
  // Keep the player's real release grid and always check basic shots.
  const {ticks,normal}=modCoreClock.timing(m);
  const study=Math.sqrt(clamp((m.clock.aim||ticks)/Math.max(1,normal),0,1));
- const breadth=clamp((level-42)/40,0,1),read=breadth*study;
+ const breadth=Math.max(0,(level-42)/40),read=Math.min(1,breadth)*study;
  // The coach imagining a reply is still the one doing the reading.
  const search={level,read,contactSpread};
  const budget=Math.round((18+breadth*(focus?38:30))*turnLimit(m)/1030*study);
@@ -1107,7 +1123,7 @@ function chooseShot(m,level=null,weights=defaultWeights,trace=null){
    entry.score+=entry.pressure*(88+plan.chase*45-plan.protect*34);
   }
   const next=replies.find(x=>x.a.slot!==reply.a.slot||dist(x.copy[10],reply.copy[10])>2*BALL);
-  const danger=reply.goal===1-side?counterThreat(m,entry.copy,1-side,replies,opposition,weights):
+  const danger=reply.goal===1-side?counterThreat(m,entry.copy,1-side,replies,opposition,weights,read>.5?contactSpread:0):
    reply.goal===side?-90:next?.goal<0 ? .8*reply.score+.2*next.score : reply.score;
   weighReply(entry,danger);
  }
@@ -1158,5 +1174,5 @@ function simulate(m,levels=null,weights=null){
  return m;
 }
 
-return {direct13,candidates,chooseShot,defaultWeights,simulate,readingTime,counterRisk};
+return {planningGrid,landmark,direct13,candidates,chooseShot,defaultWeights,simulate,readingTime,counterRisk};
 })();

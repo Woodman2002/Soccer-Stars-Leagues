@@ -2,6 +2,16 @@
 
 Nederlandstalig schijfjesvoetbal met clubcarrière, los duel, pass & play, oefenveld, eigen competitie en landentoernooi. Het spel draait volledig in de browser. GitHub `main` bevat de bron, de bouwstap en één gecontroleerde distributie voor Pages.
 
+## Spelinzicht en trainerswissels in 2.40
+
+In een losse wedstrijd gebruikt **Clubtrainer** het inzicht van de huidige trainer en de spelers op het veld. In de carrière gebeurt dit vanzelf. Ervaren ploegen kunnen preciezer inschatten waar een schijf staat en meer mogelijkheden onderzoeken. Bij een pass kijken ze ook naar een mogelijke counter vanaf de achterwand. Het shirt en de divisie bepalen de keuze van de AI niet.
+
+Bij fijn richten kun je de tweede vinger optillen zonder dat een kleine beweging van de eerste vinger de gekozen richting meteen verandert. Blijf slepen om bewust verder te richten. Begin met de tweede vinger naast de schijf als je de kracht wilt bijstellen.
+
+Een club kan tijdens het seizoen afscheid nemen van de hoofdtrainer. De assistent neemt de ploeg dan voorlopig over. Een opvolger kan uit de vrije trainers komen of met een afkoopsom overstappen van een andere club. Trainers kunnen een voorstel weigeren. Dezelfde sportieve beoordeling geldt als je zelf de ploeg leidt.
+
+In een nieuwe carrière staan vanaf dag één vrije trainers op de markt. Je vindt ze onder **Trainer → Ranglijst → Werkgever → Zonder club**. Een bestaande carrière houdt haar eigen markt. Als eigenaar kun je ook trainers met een baan benaderen via **Eigendom → Staf → Zoeken en filteren → Contract → In dienst**. Het [verslag van 2.40](docs/verslag-2.40.md) beschrijft de afwegingen en seizoensproeven.
+
 ## Fijn richten en counters voorkomen in 2.39
 
 Wil je op je telefoon een kleine correctie maken? Trek de pijl tevoorschijn, houd je eerste vinger stil en leg je tweede vinger op de geselecteerde schijf. Schuif dwars op de pijl naar de kant waar je de punt wilt hebben. De kracht blijft gelijk. Met de eerste vinger laat je het schot los.
