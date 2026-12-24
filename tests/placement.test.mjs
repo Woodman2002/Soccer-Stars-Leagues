@@ -95,3 +95,22 @@ test('Leads gebruiken geen verborgen vaardigheden. Een rapport overleeft het opn
  Object.assign(p,{mass:1,aim:1,stamina:1,power:1,potential:1,week17:1});
  assert.equal(signal,R.signal42(w,p,seller))
 });
+test('Markt, trainer en scout delen de waargenomen specialisatie. Een privédossier verandert de zoekvolgorde niet',async()=>{
+ const {world_market:M,talent29:T}=await engine();
+ const w=structuredClone(baseline),t=w.teams.c0;
+ const known=Object.values(w.teams).filter(x=>x!==t).flatMap(s=>s.roster.map(p=>({p,s}))).filter(({p,s})=>R.known42(w,t,p,s));
+ const {p,s}=known.find(({p})=>R.report9(w,t,p).profile!==p.profile);
+ const a=T.inspect(w,t,s,p),label=M.profile42(w,p);
+ assert.notEqual(label,p.profile);
+ assert.equal(label,R.observation42(w,t,p).profile);
+ assert.equal(label,a.g.profile);
+ assert.equal(T.inspect(w,t,s,p,{profile:p.profile}),undefined);
+ assert.equal(T.inspect(w,t,s,p,{profile:label}).r,a.r);
+ p.med12={injuries:[[],[],[]]};
+ const b=T.inspect(w,t,s,p);
+ assert.equal(a.score,b.score);
+ assert.equal(M.profile42(w,p,100),P.shape24(p));
+ assert.equal(M.profile42(w,p,0),P.shape24(Object.fromEntries(['aim','power','mass','stamina'].map(k=>[k,M.guess20(w,p,k,0)[2]]))));
+ const coach=structuredClone(w);coach.unemployed20=true;
+ assert.deepEqual(R.observation42(coach,coach.teams[t.id],p),R.observation42(w,t,p));
+});

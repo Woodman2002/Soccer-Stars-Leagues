@@ -85,6 +85,13 @@ function changes(a,b){
 function find(w,t,p,owner){
  return t.playerTalk34?.find(a=>a.year===w.year&&a.id===p.id&&a.owner===owner&&a.boss===actor(t));
 }
+// A draft is not yet a binding bid. Submit it before the morning review.
+// A counter received on decision day can still be answered that day.
+function limit42(w,owner,id){
+ const o=w.offers.find(x=>x.id===id&&x.owner===owner&&x.personal17);
+ const due=modWorldMarket.decision42(w,owner,id);
+ return Math.min(o?.expires??end16(w),due==null?end16(w):Math.max(w.day,due-1));
+}
 function stage(w,a){
  if(!a)return '';
  if(w.finished||a.year!==w.year||w.day>a.until&&a.phase!=='closed')return 'expired';
@@ -113,7 +120,7 @@ function respond(w,t,p,owner,move,input,argument='package'){
  const date=d=>modWorldCareer.dateLabel(w,d);
  const trust=D.relations21.bond(t,p);
  const pending=w.offers.find(o=>o.id===p.id&&o.personal17);
- const limit=pending?.expires??end16(w);
+ const limit=limit42(w,owner,p.id);
  const pause=days=>Math.min(limit,w.day+days);
  if(move!=='offer'){
   if(!a)return;
@@ -213,7 +220,7 @@ function respond(w,t,p,owner,move,input,argument='package'){
    if(!proposal?.willing)continue;
    a.counter=snapshot(proposal,proposal.weekly);break;
   }
-  if(!a.counter&&q.reason.includes('andere aanbod')&&w.day<a.until){a.next=pause(1);a.phase='wait'}
+  if(!a.counter&&q.reason.includes('andere aanbod')&&w.day<Math.min(a.until,limit)){a.next=pause(1);a.phase='wait'}
   return answer([reason,wageOK?'Het vaste loon is bespreekbaar.':'',q.reason,a.counter?'Met deze rol kunnen we verder.':''].filter(Boolean).join(' '));
  }
  const benefit=prior&&!same&&x.weekly>prior.weekly?.12:0;
@@ -249,7 +256,7 @@ function respond(w,t,p,owner,move,input,argument='package'){
  const wage=D.euros17(Math.max(x.weekly,demand(chosen)));
  a.counter=snapshot(chosen,wage);
  if(!revised?.willing)objection='Het vaste loon is voor ons nog te laag.';
- if(competitors&&w.day<a.until&&!a.next&&agent.patience+u.ambition>1.15){
+ if(competitors&&w.day<Math.min(a.until,limit)&&!a.next&&agent.patience+u.ambition>1.15){
   a.phase='wait';a.next=pause(1);
   return answer('Mijn cliënt vergelijkt ook een ander bod. We komen hier op '+date(a.next)+' op terug.');
  }
@@ -295,5 +302,5 @@ function complete(t,p){
  t.playerTalk34=t.playerTalk34.filter(a=>a.id!==p.id);
  if(!t.playerTalk34.length)delete t.playerTalk34;
 }
-return {topics,labels,extras,amounts,validate,find,ready,respond,day,complete,handover,stage,snapshot,changes,parts};
+return {topics,labels,extras,amounts,validate,find,limit42,ready,respond,day,complete,handover,stage,snapshot,changes,parts};
 })();

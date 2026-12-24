@@ -16,6 +16,15 @@ Een trainer bekijkt de bezetting van vijf plaatsen, de bank en de volgende insch
 
 In 2.41 is de speelkans de toenmalige interne routewaarde. In 2.42 is het een aandeel van de beschikbare speelminuten. Geen van beide getallen is de kans op een handtekening. De scores horen bij de geïsoleerde startproeven met `tools/placement-probe.mjs` en `tools/contract-probe.mjs`. Het eerste geval geeft een toename van 81 naar 82,6 voor het vijftal en het tweede van 63 naar 64,6. Beide kandidaten moeten nog worden gevonden, passen in de begroting en instemmen. In de regressieproef levert een volgende kandidaat van 79 nog zeven punten op de resterende zwakke plek op. Een derde van 78 verbetert daarna alleen de bank. De som van de geraamde minuten over veertien volledige duels is 6.300, inclusief wissels en tussentijds herstel.
 
+## Bevindingen uit de eerste meetversie
+
+Bij de 35 meetbare clubs die onder 55 begonnen, was de groei +7,22. De 175 spelers die na tien jaar de vijf sterkste plaatsen bezetten, waren bij hun laatste binnenkomst gemiddeld al 54,79 bij een oorspronkelijke clubscore van 48,89. Nadien kwam daar +1,32 bij. Van hen kwamen er 102 uit een andere opleiding en 13 uit de eigen opleiding. Die uitkomst vroeg om onderzoek naar de markt en de rol van huur. Het is geen reden om de groeikansen van spelers bij kleine clubs te beperken.
+
+- In de oude proef beoordeelde Feyenoord Finn Singh niet opnieuw bij een concreet bod van PSV. Nu meldt een transfervrije speler met een lopend voorstel zich bij eerder geïnteresseerde clubs. Een positieve beoordeling kan nog steeds stranden op selectiebeleid, de loonruimte of de keuze van de speler. Een manager krijgt op de volglijst een melding zonder vertrouwelijke bedragen.
+- Bij een weekloon van €1.476 door PSV zag de zaakwaarnemer van Russo alleen een alternatief als de AI aan het roer stond. De andere club hoorde €1.338 of €1.429. Nu telt hetzelfde betaalbare bod aan beide loketten mee en is de indicatie in beide gevallen €1.429. De uiteindelijke vergelijking waardeert de ingediende pakketten afzonderlijk op de actuele omstandigheden. Een nieuwe vraagprijs wordt niet bij elke onderlinge vergelijking opnieuw in beide contracten verwerkt.
+- De wedstrijdregistratie telt de minuten van spelers voor hun speelclub. Een laat aangetrokken huurling zonder wedstrijd veranderde bij RKC de geraamde rechten van €434.086 in €462.037. In de aangepaste proef blijft de raming €434.086. Een loonachterstand van €100.000 drukt de financiële reputatie van 54 naar 53,42. Door de afronding van het marktniveau hoeft het bedrag zelf nog niet te veranderen.
+- Bij oudere saves worden beschikbare waarnemingen gebruikt. Een nieuwe selectie kan de ontbrekende speeldagen niet invullen. Als een club geen waarnemingen heeft, levert dat in de afgehandelde competitie geen fictieve score van nul op. De huidige selectiesterkte van een lege club ontbreekt ook bij gesprekken met een trainer.
+
 ## Verdieping
 
 - [Contracten, scouting, jeugdonderhandelingen en ambities](contracten-2.42.md) beschrijft de belangen van de drie partijen en de vergelijking met ongewijzigde startselecties.
@@ -26,10 +35,13 @@ De spelcode gebruikt de indeling naar beginkwaliteit en de grenzen 70, 80, 85, 9
 
 ## Meetmethode
 
-De vijf gekozen startwaarden zijn 23901, 24211, 24223, 24237 en 24251. De normale carrière begint bij c0. De vaste klokinstelling `--half 20` geeft twee helften van 120 seconden. Een wedstrijdworker voert de bestaande wedstrijden uit. De carrière verwerkt de uitkomsten op kalendervolgorde. De opdracht stopt per wereld na de tiende financiële en sportieve jaarovergang op dag 0 van jaar 11. De eerdere korte technische proef telt niet mee.
+Op verzoek is de hertest beperkt tot één complete carrière met startwaarde 23901, vanaf de nieuwe startwereld. Zij begint bij c0. De vaste klokinstelling `--half 20` geeft twee helften van 120 seconden. Vier wedstrijdworkers voeren onafhankelijke duels op dezelfde speeldag uit. De carrière verwerkt de uitkomsten op kalendervolgorde. De opdracht stopt na de tiende financiële en sportieve jaarovergang op dag 0 van jaar 11. De eerste veertien dagen zijn als korte proef uitgevoerd en vanaf het gecontroleerde bewaarbestand hervat. Er is geen tweede carrière voor deze proef gestart.
+
+De vergelijking gebruikt de meegeleverde onderzoeken naar 2.40 en 2.41 en de bewaarde uitkomsten van de eerdere 2.42 met commit `6ec28b8`. De extra deelproeven zijn bewaard bij het onderbreken. De lokale referentie van 2.41 kwam tot dag 140 van seizoen 10 en levert negen volledige seizoenen voor een vergelijking met dezelfde clubs. De herhaalde metingen in deze ene wereld zijn geen onafhankelijke steekproeven.
+
 
 ```bash
-node tools/simulate.mjs --seed 23901 --seasons 10 --half 20 --workers 1 --audit --decisions
+node tools/simulate.mjs --seed 23901 --seasons 10 --half 20 --workers 4 --audit --decisions
 python3 tools/club-report.py dist/verslag 2.42=dist/sim-23901-20
 python3 tools/decision-report.py dist/verslag 2.42=dist/sim-23901-20
 node tools/generation-audit.mjs --out dist/verslag dist/sim-23901-20
@@ -43,6 +55,10 @@ Per versie is een afzonderlijke werkmap nodig. `--resume` gebruikt dezelfde Node
 - De generatiemeting telt profs inclusief vrije spelers per unieke ID. De grenscontrole onderscheidt toetreding, een stijgende of dalende bestaande speler en vertrek uit de groep. Een wisseling van werkgever op zich telt nergens als nieuwe topper. Een waargenomen piek is de hoogste waarneming tot nu toe. Veel laat ingestroomde spelers hebben hun loopbaan na tien seizoenen nog lang niet voltooid.
 
 ## Technische controle
+
+Onderstaande controles en hash horen bij de eerste meetversie 6ec28b8. De aangepaste bouw heeft als ZIP-controlewaarde `4f9f9566463b9f055f893c1e135c1ff18b3cbeed13e249feb66983e2e6361867`. De controles op deze tweede bouw zijn op het moment van dit herstelpunt nog bezig. Het aparte tussenverslag geeft de teststand. De twee bouwversies mogen niet in dezelfde carrièreproef worden gecombineerd.
+
+### Eerste meetversie
 
 De releasecontrole van de uitgepakte 2.42-ZIP slaagde met 18 Python-tests, 365 Node-tests en de browsercontrole van alle spelvormen, offlinegebruik en een subpad. De aparte updateproef op dezelfde webomgeving hervatte een offline duel en bewaarde alle geregistreerde uitslagen bij import van een back-up van 2.41. Een extra mobiele proef doorliep onder meer de planning, de transfermarkt, de opstellingseditor, het oefenveld en een wedstrijd. De Galaxy A36-weergave in Chromium gebruikte 384 × 832 en 832 × 384 CSS-pixels. Op die afmetingen was er geen horizontale overloop of afgekapt label in de planningscontrole. Dit was browseremulatie. Een fysiek toestel is niet getest.
 

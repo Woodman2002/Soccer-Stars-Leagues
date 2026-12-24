@@ -100,10 +100,15 @@ test('Drie bieders – één winnaar, tegenbod, afbreken en herbeoordelen na kas
     assert.equal(w.offers[0].state,'counter');
     // The requested salary must match the sporting and financial
     // package. A different role can require a different weekly amount.
-    const counter=w.offers[0],player=D.negotiate20(w,b,p,D.proposal(w,b,p,s,counter.years,counter.role17),{...counter.flags,sign28:counter.signing});
+    // Evaluate both as submitted packages. A new enquiry would instead
+    // ask the agent to reprice the deal against all its competitors.
+    const counter=w.offers[0];
+    const matched=M.standing14(w,b,{...counter,state:'open',week17:counter.personal17},p);
+    const original=M.standing14(w,b,{...counter,state:'open'},p);
     const rival=M.live28(w,p,b);
     assert.ok(counter.personal17>counter.week17);
-    assert.ok(R.preference9(b,{p,deal:{...player,weekly:counter.personal17}})+1e-8>=rival.score);
+    assert.ok(matched&&rival&&matched.score+1e-8>=rival.score);
+    assert.ok(!original||original.score<rival.score);
     assert.equal(w.moves,0);
     if(action==='withdraw')r.cash=0;
     const clubs=[b,s,r,a],before=clubs.map(t=>t.cash);

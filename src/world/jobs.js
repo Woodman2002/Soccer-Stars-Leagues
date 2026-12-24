@@ -28,7 +28,8 @@ function suitability(w,t,b,style=b.style??.5){
 // Neither a tier label nor a club name sets the appeal of a coaching job.
 function prospectsLevel(w,t,q=quality(t)){
  const league=w.strength[t.country][t.division];
- return .36*q+.18*t.prestige+.12*(t.rep20?.sport??t.prestige)+.34*league
+ const standing=.18*t.prestige+.12*(t.rep20?.sport??t.prestige)+.34*league;
+ return q==null?standing/.64:.36*q+standing;
 }
 // In an older save, use the actual last appointment, including national
 // teams. New entrants have no imaginary salary, games or career gap.

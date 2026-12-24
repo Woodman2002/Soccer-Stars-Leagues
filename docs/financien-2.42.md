@@ -21,6 +21,10 @@ De prognose loopt tot het einde van de betreffende spelerscontracten en opties, 
 
 De speler heeft één actieve registratie. Het afgesproken loonaandeel van de huurclub kan ook nul zijn. Geen huursom en geen loonlast zijn twee afzonderlijke afspraken. De verhuurder weegt onder andere de verwachte minuten, de resterende contractduur, de leeromgeving en eerdere ervaringen mee. De huurder vergelijkt de tijdelijke bijdrage met de kosten, de verdrongen eigen speler en de bezetting na terugkeer.
 
+Een huurclub rangschikt de haalbare voorstellen uit haar eigen scoutingdossiers. Bij meerdere biedingen op dezelfde speler vergelijken speler en verhuurder de aanbiedingen van die ronde tegelijk. De speler weegt onder andere de geloofwaardigheid van de speelbelofte en de sportieve kansen. De verhuurder weegt de vergoeding, de loonverdeling, terughaalrechten en de ontwikkeling van de speler. Een afgewezen club kan met een ander dossier verder. Als een club zojuist een overeenkomst sloot, volgt eerst een nieuwe toets van haar resterende voorstellen. De kas en de grootte van de selectie geven geen voorrang in de rij.
+
+De huurder schat de sportieve terugval in met de spelers die voor volgend seizoen vastliggen. Een eigen terugkerende speler kan die terugval opvangen. Bij een onvolledige toekomstige basis gebruikt de club de nu meetbare bijdrage van de huurling. De geschatte kosten wegen zwaarder bij een krap loonbudget. Een haalbare koopoptie kan de onzekerheid verminderen. Een verplichte overname vraagt meteen dekking van de koopsom en de latere lonen. Het aantal eerdere huren levert geen straf of voordeel op. Wel telt de ervaring met eerdere afspraken tussen dezelfde clubs.
+
 Bij **Transfers → Huur** kun je de gemaakte afspraken en de feitelijke minuten bespreken. Bij een terughaalrecht kan de verhuurder tussentijds stoppen en het ongebruikte deel van de huursom terugbetalen. Bij terugsturen door de huurclub blijft de huursom staan. De gemaakte loonkosten blijven bij de juiste club. Een lopende schorsing verdwijnt niet door de terugkeer.
 
 ## Gerichte vergelijking
@@ -32,6 +36,14 @@ Bij PSV op dag 5 leverden in 2.41 contracten van één en vier jaar dezelfde jaa
 Bij AZ bleef in 2.41 de jaarlijkse loonraming identiek wanneer vier basisspelers met 100% loonaandeel waren gehuurd of in eigendom waren. In 2.42 blijft het lopende loon eveneens gelijk. Na terugkeer vervallen de vier lonen. De begroting toont dan vier vacatures en vier verschillende interne opvolgers. Bij dezelfde vijf met slechts één reserve blijven er drie plekken open. Een lege selectie houdt vijf open plekken.
 
 De aanvullende controles behandelen onder meer gesplitste koopsommen, tekengeld, voorwaardelijke premies, optionele en verplichte overnames, het doorlopen van een schorsing, voortijdige terugkeer, bewaren en het opnieuw openen van een carrière. De mobiele controle in `tests/finance_plan.py` gebruikt Chromium met touch-emulatie en de offline opgeslagen inhoud van de opgegeven Pages-ZIP.
+
+## Controle van de huurmarkt
+
+De eerste proefversie van 2.42 liet de club met de kleinste selectie eerst kiezen. Bij even grote selecties kreeg de laagste kas voorrang. Op dag 0 van testwereld 23901 koos Palermo daardoor Jackson Taylor van Roma voor € 17.000. Alleen het omwisselen van Palermo en Schalke 04 in de rij leverde Roma € 66.000 van Schalke op. Beide clubs wilden het hele loon betalen en een terughaalrecht toestaan.
+
+De herhaling met de herstelde beoordeling op diezelfde opgeslagen toestand laat beide voorstellen toe. Roma en Taylor komen uit bij Schalke. Bij omkering van de volgorde van alle clubs blijven de 21 registraties, huurclubs en bedragen gelijk. In afzonderlijke controles met dezelfde vermelding op de transferlijst konden beide voorstellen ook vanuit de rol van verhuurder en van huurder worden gesloten. Dit is een controle van één dag, geen voorspelling van het volgende seizoen.
+
+De eerdere berekening deelde het verlies bij terugkeer eerst door de huidige winst plus één en daarna nogmaals door de uitkomst plus één. Voor Schalke telde een geschat verlies van 10,71 punten zo voor slechts 0,29 mee en voor Palermo een verlies van 16,40 voor 0,16. Met de actuele bezetting, beleidsvoorkeur en loonruimte wegen die verliezen voor respectievelijk 5,31 en 5,99 mee in de beoordeling van het voorstel. Ze veranderen de spelersratings niet. De afzonderlijke proef in `tests/loan-choice.test.mjs` vergelijkt een kleine en grote kloof, eigen terugkeerders, loonruimte, kooprecht en verplichte overname.
 
 ## Dezelfde beslissing met de oude en de nieuwe start
 

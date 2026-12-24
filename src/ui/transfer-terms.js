@@ -236,18 +236,18 @@ const loanControls='<label>Aandeel weekloon voor de huurclub<select id="loanshar
 function request14(sheet){
  return sheet.querySelector('#today14')?.checked?{today14:true}:{};
 }
-function response14(sheet,w,owner,dependent=false){
+function response14(sheet,w,owner,dependent,id){
  const today=request14(sheet).today14;
- const {due,expires}=modWorldMarket.bidDates14(w,owner,today);
+ const {due,expires}=modWorldMarket.bidDates14(w,owner,today,id);
  const date=d=>modWorldCareer.dateLabel(w,d);
  const message=(due===w.day?'Directe beoordeling na versturen':'Reactie rond '+date(due))+' · bod geldig t/m '+date(expires);
  const line=sheet.querySelector('.bidDates14');
  if(line)line.textContent=message+(due===w.day?'. Een afwijzing, tegenbod of uitstel blijft mogelijk.'+(dependent?' Bij een kastekort wacht de club op een verkoop.':''):'');
  return modWorldMarket.deferred14(w,owner)?Math.max(due,164):due;
 }
-function timingCost14(sheet,w,owner,price,signing,start){
+function timingCost14(sheet,w,owner,price,signing,start,id){
  const open=modWorldCareer.dateLabel(w,164);
- const due=modWorldMarket.bidDates14(w,owner,request14(sheet).today14).due;
+ const due=modWorldMarket.bidDates14(w,owner,request14(sheet).today14,id).due;
  const text=due>=164?'Bij akkoord vanaf '+open+' sluit hij direct aan. Tekengeld '+cash(signing)+'.':
   'Bij akkoord vóór '+open+' gaat '+cash(price+signing)+' in depot, waarvan '+cash(signing)+' tekengeld.';
  return text+' Verwachte start loon · '+modWorldCareer.dateLabel(w,start)+'. ';
@@ -292,7 +292,7 @@ function showCost(sheet,w,owner,p){
   const amount=Number(bid.value)/1000;
   const f=flags20(),now=f.split?Math.ceil(amount/2):amount,remaining=club.cash-now-q.fee;
   const due=modWorldDeals.due20(w,club),reserved=due+amount-now;
-  const start=response14(sheet,w,owner,f.dependent);
+  const start=response14(sheet,w,owner,f.dependent,p.id);
   const terms={...q,weekly,fee:now+q.fee,instalment:amount-now,start};
   const planning=!w.custom&&w.strength?.[club.country]&&Number.isSafeInteger(amount)&&amount>=0&&Number.isFinite(terms.fee)&&weekly>0&&weekly<=100000?
    modWorldFinance.commitment42(w,club,p,terms):null;
@@ -304,8 +304,8 @@ function showCost(sheet,w,owner,p){
   const el=sheet.querySelector('#costpreview');
   const scheduled=modWorldMarket.deferred14(w,owner);
   const fast=sheet.querySelector('#today14');
-  if(fast&&modWorldMarket.bidDates14(w,owner,false).due===w.day)fast.closest('.clauses20').hidden=true;
-  el.textContent=(club.pending22?'De loonruimte gaat uit van toekomstige toelating. Tot die tijd ontbreken competitie-inkomsten. ':'')+(f.split?'Op dag 1 van het volgende seizoen volgt '+cash(amount-now)+'. Inclusief eerdere termijnen is '+cash(reserved)+' verschuldigd. ':'')+(f.dependent?'Onder voorbehoud van dekking · ':'')+(warn?warn+' ':'')+(scheduled?timingCost14(sheet,w,owner,now,q.fee,start):'Tekengeld '+cash(q.fee)+' · ')+'Kas na akkoord '+cash(remaining)+closing(club.cash-remaining,weekly,start);
+  if(fast&&modWorldMarket.bidDates14(w,owner,false,p.id).due===w.day)fast.closest('.clauses20').hidden=true;
+  el.textContent=(club.pending22?'De loonruimte gaat uit van toekomstige toelating. Tot die tijd ontbreken competitie-inkomsten. ':'')+(f.split?'Op dag 1 van het volgende seizoen volgt '+cash(amount-now)+'. Inclusief eerdere termijnen is '+cash(reserved)+' verschuldigd. ':'')+(f.dependent?'Onder voorbehoud van dekking · ':'')+(warn?warn+' ':'')+(scheduled?timingCost14(sheet,w,owner,now,q.fee,start,p.id):'Tekengeld '+cash(q.fee)+' · ')+'Kas na akkoord '+cash(remaining)+closing(club.cash-remaining,weekly,start);
   const planBox=sheet.querySelector('#contractPlan42');
   if(planBox)planBox.innerHTML=planning?modUiAccounts.commitment42(w,club,p,terms,planning):'';
   const fullYears=q.years+(start>=164?1:0);

@@ -109,9 +109,17 @@ console.log(JSON.stringify({build, seed, seasons, perHalf:w.perHalf, clubs:count
 try {
 while (w.year <= seasons && steps-- > 0) {
   const start = performance.now(), day = w.day, year = w.year;
+  const cpu=process.cpuUsage();
+  let roundMs=0,batched=0;
+  async function measureBatch(matches){
+    const stamp=performance.now();
+    const results=await pool.batch(matches);
+    roundMs+=performance.now()-stamp;batched+=matches.length;
+    return results;
+  }
   if(audit&&day===0&&(year===1||arg.resume))marketSnapshot(w,audit,dir,build,'opening');
   const options={until:day+13,stop:false};
-  const advance=async opt=>pool?career.advanceInBatches(w,opt,pool.batch):career.advance(w,opt);
+  const advance=async opt=>pool?career.advanceInBatches(w,opt,measureBatch):career.advance(w,opt);
   if(audit&&day<=26&&options.until>=26){
     await advance({...options,until:26});
     assert.equal(w.day,27);
@@ -121,6 +129,7 @@ while (w.year <= seasons && steps-- > 0) {
   if(observer)observer.close(w.finished?'last-match':'checkpoint');
   assert(w.finished || w.day > day, 'Kalender staat stil');
   if(audit&&day<=26&&w.day>26)marketSnapshot(w,audit,dir,build,'after-window');
+  const advanced=performance.now();
   const played = w.fixtures.filter(f => f.sc);
   assert(played.every(f => f.sc.length === 2 && f.sc.every(n => Number.isInteger(n) && n >= 0)));
   const summary = {seed, year, day:w.day, games:played.length, finished:!!w.finished,
@@ -162,7 +171,10 @@ while (w.year <= seasons && steps-- > 0) {
   if(audit&&summary.finished&&[1,5,10,25,50,100].includes(year)){
     copyFileSync(file,dir+'/after-'+year+'.v8');
   }
-  console.log(JSON.stringify({...summary, nextYear:w.year, bytes:data.length,
+  const usage=process.cpuUsage(cpu);
+  const times={batched,roundMs:Math.round(roundMs),calendarMs:Math.round(advanced-start-roundMs),
+    auditSaveMs:Math.round(performance.now()-advanced),cpuMs:Math.round((usage.user+usage.system)/1000)};
+  console.log(JSON.stringify({...summary, nextYear:w.year, bytes:data.length,times,
     ms:Math.round(performance.now()-start), rss:process.memoryUsage().rss}));
 }
 } finally { await pool?.close(); }

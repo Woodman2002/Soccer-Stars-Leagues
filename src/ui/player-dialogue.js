@@ -17,7 +17,7 @@ function list(w){
   const p=(w.teams[a.owner]?.roster||w.free).find(p=>p.id===a.id);
   if(!p||!A.find(w,t,p,a.owner)||p.loan||modWorldMarket.agreement14(w,p)||w.offers.some(o=>o.id===p.id))return '';
   const state=A.stage(w,a),renew=a.owner===w.club;
-  const when=state==='closed'||state==='expired'||state==='pause'?'':' · t/m '+date(w,a.until);
+  const when=state==='closed'||state==='expired'||state==='pause'?'':' · t/m '+date(w,Math.min(a.until,A.limit42(w,a.owner,p.id)));
   return btn(renew?'renew:'+t.roster.indexOf(p):'bid:'+esc(a.owner)+':'+esc(p.id),
    '<b>'+esc(p.name)+'</b><small>'+(renew?'Verlenging':'Aankoop')+' · '+A.labels[state]+when+'</small>');
  }).join('');
@@ -57,7 +57,8 @@ function bind(sheet,w,p,owner,years,refresh){
   const delayed=!renew&&modWorldMarket.deferred14(w,owner);
   const winter=delayed||!renew&&w.day>=164;
   const start=delayed?'Aansluiting op '+date(w,164)+' bij akkoord. ':'';
-  const until=state&&['agreed','counter','wait'].includes(state)?'<small>Geldig t/m '+date(w,a.until)+'</small>':'';
+  const limit=A.limit42(w,owner,p.id);
+  const until=state&&['agreed','counter','wait'].includes(state)?'<small>Geldig t/m '+date(w,Math.min(a.until,limit))+'</small>':'';
   submit.hidden=!agreed;
   submit.textContent=pending?'Wijziging bindend bevestigen':renew?'Verlenging ondertekenen':owner==='free'?'Bindend contract aanbieden':'Bindend bod uitbrengen';
   if(!agreed)submit.disabled=true;
@@ -76,7 +77,7 @@ function bind(sheet,w,p,owner,years,refresh){
   edit.hidden=agreed||!['','agreed','counter'].includes(state);
   offer.disabled=!draft;
   offer.textContent=state?'Aangepast voorstel bespreken':'Voorleggen aan zaakwaarnemer';
-  timing.innerHTML=(['counter','agreed'].includes(state)&&!a.asked&&a.until<(pending?.expires??end16(w))?action('time','Bedenktijd vragen'):'')+
+  timing.innerHTML=(['counter','agreed'].includes(state)&&!a.asked&&a.until<limit?action('time','Bedenktijd vragen'):'')+
    (['wait','counter','agreed'].includes(state)?action('pause','Gesprek afbreken'):'')+
    (['pause','expired'].includes(state)||state==='closed'&&a.retry<=w.day?action('resume','Gesprek hervatten'):'');
  }

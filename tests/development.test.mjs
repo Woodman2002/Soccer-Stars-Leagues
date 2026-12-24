@@ -35,6 +35,45 @@ test('nieuwe carrières variëren in leeftijd, bank en contracten en behouden he
  assert.deepEqual(p,old);
 });
 
+test('geschatte ervaring bij aanvang beïnvloedt alleen het leren uit nieuwe minuten',async()=>{
+ const managed=C.createWorld('c0',seed);
+ const experience=w=>[...Object.values(w.teams).flatMap(t=>t.roster),...w.free].map(p=>[p.id,p.exposure42]);
+ assert.deepEqual(experience(managed),experience(base));
+ assert.ok(experience(base).every(([,n])=>Number.isSafeInteger(n)&&n>=0));
+ let reduced=0;
+ for(const t of teams)for(const original of t.roster){
+  if(original.age<25)continue;
+  for(const minutes of [0,900]){
+   const current=structuredClone(original),priorVersion=structuredClone(original);
+   delete priorVersion.exposure42;
+   const assess=p=>{
+    D.year20(base,t,p)[4]=minutes;
+    p.life20.min=minutes;
+    const row=D.develop12(base,t,p);
+    assert.equal(row.minutes,minutes);
+    assert.equal(p.life20.min,minutes);
+    return row.attrs;
+   };
+   const a=assess(current),b=assess(priorVersion);
+   if(!minutes)assert.deepEqual(a,b);
+   else for(const [i,n] of a.entries()){
+    assert.ok(n<=b[i]);
+    if(n<b[i])reduced++;
+   }
+  }
+ }
+ assert.ok(reduced>0);
+ const p=managed.teams.c0.roster[0];
+ p.exposure42=-1;
+ assert.equal(S.validWorld(managed),false);
+ delete p.exposure42;
+ const copy=await S.readBackupFile(await S.backupFile(managed));
+ D.init17(copy);D.init20(copy);
+ assert.equal(copy.teams.c0.roster[0].exposure42,undefined);
+ assert.deepEqual(copy.teams.c0.roster[0].life20,p.life20);
+ assert.deepEqual(experience(copy),experience(managed));
+});
+
 test('huurspelers, aankopen en de profmarkt wijzigen lokaal opgeleide kwaliteiten niet',()=>{
  const w=structuredClone(base),other=structuredClone(base);
  for(const t of Object.values(other.teams)){
@@ -47,6 +86,7 @@ test('huurspelers, aankopen en de profmarkt wijzigen lokaal opgeleide kwaliteite
  const open=w=>{
   w.day=1;
   C.academy14.open(w);
+  assert.ok(Object.values(w.teams).every(t=>T.list(w,t).every(p=>p.exposure42===undefined)));
   return Object.values(w.teams).flatMap(t=>T.list(w,t).map(p=>[p.id,...attributes(p)]));
  };
  assert.deepEqual(open(w),open(other));

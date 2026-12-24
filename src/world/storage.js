@@ -83,6 +83,7 @@ const rating12=x=>natural10(x)&&x>=1&&x<=99;
 const amount12=x=>finite(x)&&x>=0;
 function validHealth12(p){
  const h=p.health21,m=p.med12,g=p.growth12,d=p.development;
+ if(p.exposure42!==undefined&&!natural10(p.exposure42))return false;
  if(h!=null&&(!Array.isArray(h)||h.length<5||h.length>6||!h.every(amount12)||h[2]>100))return false;
  if(m!=null){
   if(typeof m!=='object'||Array.isArray(m)||m.clear!=null&&!Number.isSafeInteger(m.clear)||
@@ -316,7 +317,21 @@ function validWorld(w){
  t.division>=0&&t.division<=4&&finite(t.manager)&&finite(t.prestige)&&finite(t.cash)&&Array.isArray(t.roster)&&
  (!w.custom||t.roster.length>=5)&&t.roster.length<=99&&
  (!t.intake14||natural10(t.intake14.year)&&Array.isArray(t.intake14.players)&&t.intake14.players.every(p=>validPlayer(p)&&p.contract>=1&&p.week17>0&&!p.loan&&(!p.race29||Number.isInteger(p.race29.due)&&p.race29.due>0&&p.race29.due<=end16(w)&&Array.isArray(p.race29.offers)&&new Set(p.race29.offers.map(o=>o.club)).size===p.race29.offers.length&&p.race29.offers.every(o=>w.teams[o.club]&&[1,2,3,4].includes(o.years)&&Number.isFinite(o.weekly)&&o.weekly>0&&o.weekly<=100000))))&&t.roster.every(validPlayer)))return false;
+ if(w.youthReply42!=null){
+  if(w.custom||w.finished||!Array.isArray(w.youthReply42)||!w.youthReply42.length)return false;
+  const pending=new Set();
+  for(const entry of w.youthReply42){
+   if(!Array.isArray(entry)||entry.length!==2||entry.some(x=>typeof x!=='string'))return false;
+   const [school,id]=entry,group=w.teams[school]?.intake14;
+   const race=group?.players.find(p=>p.id===id)?.race29;
+   if(!race||race.due!==w.day||group.year!==w.year||pending.has(id)||!race.contacted42||!race.invited42||
+    !race.offers.length||race.offers.some(o=>o.club===race.invited42))return false;
+   pending.add(id);
+  }
+ }
  for(const t of teams){
+  if(t.intake14?.players.some(p=>p.race29?.invited42!=null&&
+   (typeof p.race29.invited42!=='string'||!Object.hasOwn(w.teams,p.race29.invited42))))return false;
   if(w.custom&&!modCoreFormations.validBook18({id:String(t.formSeed),book18:t.customBook18}))return false;
   if(t.loanLinks27!=null&&Object.values(t.loanLinks27).some(r=>!Array.isArray(r)||r.length!==4||!natural10(r[0])||!finite(r[1])||!amount12(r[2])||!natural10(r[3])))return false;
   const order=[t.captain21,t.vice14,t.third14].filter(Boolean);

@@ -562,6 +562,20 @@ function rights41(w,t,d=t.division,future=false){
  return {base:(.41*bid+.59*reach)*scale,pool:d===4?0:.41*bid*scale};
 }
 const middlePrize41=(w,t,d=t.division,future=false)=>(rights41(w,t,d,future).pool||0)*.065*4.5;
+// Commercial standing follows earned operating receipts. A transfer,
+ // bridge loan or owner deposit is not recurring demand. Use the existing
+ // rights scale only to express purchasing power in comparable units.
+function standing42(w,t){
+ const sales=t.commerce9?.year===w.year?t.commerce9:null;
+ const revenue=paidIncome11(w,t)+(t.flows?.sponsor20||0)+(sales?.leagueNet41||0);
+ const b=balance9(w,t);
+ const unpaid=b.playerDue+b.salaryDue;
+ const uncovered=Math.max(0,b.due+b.deferred+b.debt-t.cash-b.claim);
+ if(!(revenue>0)&&!unpaid&&!uncovered)return null;
+ const receipts=revenue>0?revenue:operatingIncome(t.rep20.finance,t.rep20.finance);
+ const credit=receipts/(1+(unpaid+uncovered)/receipts);
+ return 50+10*Math.log(credit/operatingIncome(50,50))/Math.log(2.95);
+}
 function marketIncome(w,t,d=t.division,future=false){
  return rights41(w,t,d,future).base;
 }
@@ -1013,5 +1027,5 @@ function sustainableSigning(w,t,p,fee,relief=0,start=w.day,budget,terms={}){
  return commitment42(w,t,p,{...terms,weekly:wage(p),fee:immediate,start,relief},budget).ok;
 }
 
-return {commitment42,closingRoom41,middlePrize41,marketIncome,gatePlan41,stadiumForecast,ref9,billDue29,reserve14,release14,refund14,paidSponsor11,guaranteedSponsor11,settleSponsor11,month11,settlePlayers11,accruePlayers11,playerCost11,agree11,closed11,paidIncome11,wagePlan10,debt10,charges10,accrue10,financeYear10,snapshot9,observe9,licence9,credit9,borrow9,balance9,saleDay9,round9,matchCrowd,gameSales9,preview9,sponsor9,prices9,human9,fans9,endSales9,budgetForecast,closeBooks,creditPrize,europeanRates,flow,openBooks,operatingIncome,prizeParts,settlement,splitPastWages,sustainableSigning};
+return {standing42,commitment42,closingRoom41,middlePrize41,marketIncome,gatePlan41,stadiumForecast,ref9,billDue29,reserve14,release14,refund14,paidSponsor11,guaranteedSponsor11,settleSponsor11,month11,settlePlayers11,accruePlayers11,playerCost11,agree11,closed11,paidIncome11,wagePlan10,debt10,charges10,accrue10,financeYear10,snapshot9,observe9,licence9,credit9,borrow9,balance9,saleDay9,round9,matchCrowd,gameSales9,preview9,sponsor9,prices9,human9,fans9,endSales9,budgetForecast,closeBooks,creditPrize,europeanRates,flow,openBooks,operatingIncome,prizeParts,settlement,splitPastWages,sustainableSigning};
 })();

@@ -13,6 +13,12 @@ Iedere speler heeft een eigen aanleg voor schotkracht, precisie, massa en condit
 - Competitieve minuten bij alle clubs en bij het nationale team bieden één kans om geoefende vaardigheden toe te passen. De tegenstand volgt uit de gespeelde minuten en eigenschappen van de daadwerkelijke tegenstanders. Dezelfde uitdaging levert na veel carrièreminuten minder nieuwe ervaring op. Hogere, passende eisen kunnen een ervaren speler opnieuw uitdagen. Schoten, divisielabel en tijdelijke vorm bepalen de leerkans niet.
 - Een tijdelijke ritmedaling kan herstellen. Slijtage hangt samen met leeftijd, cumulatieve belasting en persoonlijke belastbaarheid. Ook langdurige inactiviteit of ernstig letsel kan gevolgen hebben. Een gemiste trainingsdag brengt op zichzelf geen tweede blijvende aftrek mee.
 
+## Ervaring vóór de start
+
+Bij een nieuwe carrière krijgen ook de vrije profs een schatting van hun eerdere speelervaring. Het spel gebruikt de lengte van een gewone competitie, de leeftijd en per speler een mogelijke doorbraakleeftijd en inzet. Bij contractspelers telt de huidige rol mee als aanwijzing. De schatting blijft bij de speler en beïnvloedt uitsluitend hoeveel hij nog leert van vergelijkbare wedstrijdminuten. Wedstrijdstatistieken, slijtage en loopbaanhistorie gebruiken de werkelijk gespeelde minuten. Bestaande carrières krijgen bij laden geen schatting erbij. Nieuwe jeugdspelers bouwen hun ervaring zelf op.
+
+In de afzonderlijke controle met startwaarde 23901 kregen dezelfde 1.487 contractspelers van minstens 25 jaar bij hun eerste beoordeling nul of 900 minuten. Zonder minuten bleef iedere eigenschap gelijk aan de uitkomst van de eerdere berekening. De extra opbrengst van de 900 minuten ging gemiddeld per eigenschap van +0,171 naar +0,049. Deze proef meet één beoordeling. De eerdere meerjarige metingen bevatten deze wijziging nog niet.
+
 ## Afzonderlijke controles
 
 `tools/development-probe.mjs` gebruikt de gebouwde carrièreworker en een werkloze trainer met startwaarde 23901. De vergelijking omvat 272 clubs en 2.448 contractspelers. Het aantal bankpatronen telt de verschillende reeksen van vier afwijkingen ten opzichte van de clubrating.
