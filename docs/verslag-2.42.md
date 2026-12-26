@@ -27,7 +27,7 @@ Bij de 35 meetbare clubs die onder 55 begonnen, was de groei +7,22. De 175 spele
 
 ## Verdieping
 
-De letters A tot en met N onderscheiden de proeven tijdens de ontwikkeling van dezelfde spelversie 2.42. De laatste meetversie is N. M is apart bewaard voor de vergelijking met de loopbaan waarin clubs voorcontracten kunnen sluiten. De laatste beslisproeven en de achtergrond van de beginkas staan in [Marktwerking](marktwerking-2.42.md). De meetgegevens en het interactieve rapport staan buiten de distributie.
+De letters A tot en met O onderscheiden de proeven tijdens de ontwikkeling van dezelfde spelversie 2.42. De laatste meetversie is O. In de eerste vier seizoenen van N zagen we dat een algemene bestuursgrens ook haalbare vroege verlengingen tegenhield. O weegt iedere speler, alternatieven en toekomstige verplichtingen afzonderlijk. M is apart bewaard voor de vergelijking met de loopbaan waarin clubs voorcontracten kunnen sluiten. De laatste beslisproeven en de achtergrond van de beginkas staan in [Marktwerking](marktwerking-2.42.md). De meetgegevens en het interactieve rapport staan buiten de distributie.
 
 - [Oprichting, beslissingsrecht en persoonlijke eisen](zeggenschap-2.42.md) beschrijft de club van een eigenaar met en zonder aangestelde trainer en de grenzen van het mandaat.
 - [Voorcontracten](voorcontracten-2.42.md) beschrijft de laatste 26 contractweken, het recht op verlengen, de tekenpremie en de overgang bij de jaarwisseling.

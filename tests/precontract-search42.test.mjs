@@ -42,6 +42,12 @@ function portugal(){
  const candidate=()=>R.preCandidate42(w,t,s,p,R.report9(w,t,p),B.marketPlan42(w,t).need);
  return {w,s,t,p,candidate};
 }
+// Exercise the accounting after a winning transfer. At the original
+// opening price the competing extension at the current club can win.
+function improvedOffer(candidate){
+ const {bid}=candidate();
+ return {...bid,weekly:F.round9(bid.weekly*1.15)};
+}
 test('Een externe werkgever kan wachten, afzien of de vrijblijvende route vervangen door één concreet aanbod',()=>{
  const {w,s,t,p,candidate}=portugal();
  const cash=t.cash;
@@ -66,7 +72,7 @@ test('Een externe werkgever kan wachten, afzien of de vrijblijvende route vervan
 });
 test('Een externe verbintenis kost nu tekengeld, reserveert het nieuwe loon en sluit heronderhandeling bij afloop uit',()=>{
  const {w,s,t,p,candidate}=portugal();
- const {bid}=candidate(),before=B.preRoom42(w,t),cash=t.cash,wage=p.week17;
+ const bid=improvedOffer(candidate),before=B.preRoom42(w,t),cash=t.cash,wage=p.week17;
  const r=M.preBid42(w,t,s,p,bid);assert.ok(r.deal,r.reason);
  w.day=r.due;M.resolvePre42(w);
  assert.equal(M.agreement14(w,p)?.to,t.id);
@@ -99,7 +105,7 @@ test('Een externe verbintenis kost nu tekengeld, reserveert het nieuwe loon en s
 });
 test('Een al getekend zomerloon kan een tweede meerjarige aanwinst onbetaalbaar maken',()=>{
  const {w,s,t,p,candidate}=portugal();
- const offer=M.preBid42(w,t,s,p,candidate().bid);
+ const offer=M.preBid42(w,t,s,p,improvedOffer(candidate));
  w.day=offer.due;M.resolvePre42(w);
  assert.equal(M.agreement14(w,p).to,t.id);
  // Same balance, current payroll and other contracts. Vary only the

@@ -355,7 +355,9 @@ function initialFreeAgents(w,fresh){
   if(r()<stay)continue;
   register(p,null);
   p.free20=0;
-  p.prior20={club:t.id,wage:oldPay,year:0};
+  // The reconstructed role was already used in the decision to leave.
+  // Keep the offer of playing time distinct from minutes actually played.
+  p.prior20={club:t.id,wage:oldPay,year:0,played42:w.strength[t.country]?.[t.division],openingRole42:place};
   pool.push(p);
  }
  return pool;

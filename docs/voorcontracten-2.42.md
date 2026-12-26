@@ -28,3 +28,19 @@ De overeenkomst blijft bij een trainerswissel, een blessure of een tegenvallende
 De speler doorloopt zijn normale ontwikkeling bij zijn oude werkgever. De registratie verhuist bij de jaarwisseling, vóór een andere club hem vrij kan contracteren. De speler staat één keer in de wereld. De nieuwe club betaalt de tekenpremie niet opnieuw. Zijn nieuwe looptijd gaat volledig in. Een inschrijving uit een voorcontract is in de historie een transfervrije transfer. De onderzoeksgegevens bewaren afzonderlijk het voorstel, de spelerkeuze en de aansluiting.
 
 Oude carrières zonder deze afspraken starten zonder open of getekende voorcontracten. De laadcontrole verifieert de partij, de speler, de resterende looptijd, het bedrag en de beslisdatum. Bij het laden worden eerder aanvaarde voorwaarden niet opnieuw uitonderhandeld.
+
+## Vooruitkijken bij aflopende contracten
+
+Een bestuurder kan in het laatste contractjaar al voor de eerste wedstrijd verlengen. De staf weegt de resterende loonkosten, de premie, de speelruimte van het bestuur, de vooruitzichten en de kosten van wachten. Bij gelijkblijvende kwaliteit kan een reserve belangrijker worden door andere aflopende verbintenissen, bekende afwezigheid en een getekend vertrek. Een net aangetrokken speler met één contractjaar kan na een basisoptreden opnieuw in beeld komen. Toezeggingen over een verkoop en de bevoegdheden van een eigenaar blijven gelden.
+
+De staf vergelijkt de einddatums van andere contracten bij de keuze van een looptijd. Een zomercontract begint een seizoen later dan een vroege verlenging. De leeftijd weegt mee met de inschatting van de scout en het beleid van de club. Een jonge speler kan kort tekenen en een veteraan kan zekerheid voor meerdere jaren krijgen. De begroting en de speler blijven ieder voorstel toetsen.
+
+Een ander bod kan de looneis verhogen. Bij de uiteindelijke persoonlijke vergelijking blijft de waardering van dezelfde voorwaarden onafhankelijk van een extra verliezend voorcontract. Tijdens resterende bedenktijd kunnen eerder geïnteresseerde clubs op het dossier terugkomen. Ze hoeven geen voorstel te doen. Niemand ziet daarbij andermans bedrag.
+
+Een speler die direct inzetbaar is kan in de geplande wedstrijden een concrete afwezige vervangen. Iemand die pas in de zomer komt, lost dat probleem van vandaag niet op. Bij de start van een carrière hebben ook de vrije spelers een eerder sportief perspectief. De geschatte rol bij de vorige werkgever telt mee in hun ambitie. Er worden geen gespeelde minuten verzonnen.
+
+## Vijf inzetbare spelers
+
+Voor een club die nog op inschrijving wacht, kan de vijfde speler het verschil maken. Als na de handtekening direct inschrijven mogelijk is, houdt de begroting rekening met de dan geldende rechten en lasten. De club krijgt geen voorschot. Dezelfde inschrijfcontrole geldt na een binnenlandse of buitenlandse aanwinst. Een geschorste speler, een ongeschikt terrein of een te late inschrijving kan dit alsnog verhinderen.
+
+Een deelnemer die bij de jaarlijkse controle dreigt uit te vallen, kan een verwacht tekort afwegen tegen gemiste inkomsten. Het bestuur toetst daarbij ook het risico dat andere open plekken vergelijkbare kosten meebrengen. Dit is een raming. De club betaalt het werkelijke loon en tekengeld. Betalingsverplichtingen, inschrijvingseisen en de begroting van latere seizoenen blijven gelden.

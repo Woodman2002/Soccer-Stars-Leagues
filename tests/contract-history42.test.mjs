@@ -36,3 +36,21 @@ test('De resterende duur van een nieuwe werknemer bepaalt niet of zijn voorgange
  };
  const one=prior(1);assert.ok(one.length>0);assert.deepEqual(one,prior(4));
 });
+test('De eerste clubloze spelers onthouden hun oude perspectief zonder verzonnen gespeelde minuten',()=>{
+ const w=structuredClone(sample);
+ for(const p of w.free){
+  const job=p.prior20,t=w.teams[job.club];
+  assert.ok(job.openingRole42>=0&&job.openingRole42<=1);
+  assert.equal(job.played42,w.strength[t.country][t.division]);
+  assert.equal(job.share42,undefined);
+  assert.equal(p.life20?.min||0,0);
+ }
+ const drop=w.teams.c32;
+ const affected=w.free.filter(p=>{
+  const before=D.proposal(w,drop,p,null,3,5);
+  const old=structuredClone(p);delete old.prior20.openingRole42;
+  const after=D.proposal(w,drop,old,null,3,5);
+  return before&&after&&before.diff>after.diff;
+ });
+ assert.ok(affected.length>0&&affected.length<w.free.length);
+});

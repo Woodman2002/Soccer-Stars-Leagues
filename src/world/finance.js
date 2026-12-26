@@ -1341,6 +1341,24 @@ function succession42(w,t,p,terms){
   return {openings,missing,starters:round9(52*replacement),rotation:round9(52*rotation),upgrade:round9(52*step)};
  };
 }
+function entryCase42(w,t,p,terms){
+ // Test the proposed registration only. No pending offers, no future
+ // arrivals and no guessed recovery from an existing suspension.
+ if(!p?.id||w.registered42===w.year||w.custom||w.finished||w.day>=modWorldCompetitions.cupDays[0]||
+    t.insolvent22||t.withdrawn22===w.year||terms.renew||terms.summer42||(terms.start??w.day)>w.day||
+    t.roster.some(x=>x.id===p.id)||t.founded21?.wait42===w.year)return null;
+ const C=modWorldCompetitions;
+ if(t.pending22&&!C.registrationOpen42(w,t))return null;
+ const board={...t,roster:t.roster.filter(a=>a.coverSlot==null)};
+ const vacancies=C.registrationGap42(w,board);
+ if(!Number.isFinite(vacancies)||vacancies<1)return null;
+ const trial={...board,roster:[...board.roster,{...p,contract:1}]};
+ if(C.registrationGap42(w,trial)>=vacancies)return null;
+ const unregistered=settlement(w,{...t,pending22:true});
+ const active=settlement(w,{...t,pending22:false});
+ const loss=round9(active.income-active.operating+unregistered.operating);
+ return {vacancies,loss,completes:vacancies===1};
+}
 // A single reserve supports the entire contract. Spend invoices on their
 // actual date. Estimates of replacement and conditional items are notes,
 // never additional invoices or vetoes on a contract.
@@ -1409,7 +1427,12 @@ function commitment42(w,t,p=null,terms={},budget){
   const base=round9(b.closing-b.instalments-b.proceeds-b.merit-sponsor-charge-upfront-loanDue);
   const income=b.income-b.fixed11+Math.max(0,guaranteedSponsor11(w,t)-b.sponsorPaid11);
   const booked=outlook.entry,gates=gatePlan41(w,t,true);
-  const ordinary=round9(booked+closingIncome42(w,t,undefined,gates)+sponsor*risk+outlook.merit+outlook.expected*risk+plan.admission*risk);
+  // If signing this particular player makes an open, pending entry
+  // immediately registrable, apply the known net rights once, only in
+  // the projected season. Never credit today's balance or the downside.
+  const entry=plan.admission?entryCase42(w,t,p,terms):null;
+  const admission=entry?.completes?plan.admission:plan.admission*risk;
+  const ordinary=round9(booked+closingIncome42(w,t,undefined,gates)+sponsor*risk+outlook.merit+outlook.expected*risk+admission);
   upside=round9(base+booked+outlook.cup+outlook.prize+closingIncome42(w,t,1,gates)+sponsor+middlePrize41(w,t)*8/4.5+plan.admission-instalments);
   cash=round9(base+ordinary-instalments);
   downside=round9(base+booked+closingIncome42(w,t,0,gates)-instalments);
@@ -1422,7 +1445,28 @@ function commitment42(w,t,p=null,terms={},budget){
   // When rebuilding a team ahead of admission, revenue is contingent on
   // registration. Do not book the projected league package as cash.
   if(cash<-.0001)warning='Er dreigt een tekort bij de jaarafrekening.';
-  if(warning&&cash+Math.max(0,upside-windfall-cash)*risk*ambition<-.0001)reason=warning;
+  if(warning&&cash+Math.max(0,upside-windfall-cash)*risk*ambition<-.0001){
+   reason=warning;
+   // For an active club the regular forecast already contains the
+   // rights. Compare the risk with losing them at registration. Price
+   // the other vacancies at the same terms for this scenario only.
+   // No veto on today's payments, debt or later years is lifted.
+   const route=!t.pending22&&!hard&&upside-windfall>=0&&entryCase42(w,t,p,terms);
+   if(route&&route.loss>0&&charge>=0){
+    const bill=upfront+charge+extra+purchase;
+    const cost=route.vacancies*bill;
+    const stake=route.loss-cost;
+    const residual=cash-cost+bill;
+    const pay=shortTerm42(w,t);
+    const enough=t.cash-due-pay.total>=route.vacancies*(upfront+pay.weeks*(terms.weekly||0));
+    const exposure=Math.max(0,stake)*risk*ambition;
+    if(enough&&upside-windfall-cost+bill>=0&&residual+exposure>=0){
+     reason='';
+     warning='Risico op een tekort. Zonder tijdige inschrijving vervallen ook de competitierechten.';
+     rows[0].registration42={...route,cost:round9(cost),residual:round9(residual)};
+    }
+   }
+  }
   backing+=round9(base+ordinary-today+unpaid11(t));
  }
  // Retain a share of free cash only. Money set aside for a firm bill

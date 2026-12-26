@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {engine} from './bundle.mjs';
-const {world_career:C,world_finance:F,world_competitions:T,world_market:M}=await engine();
+const {world_career:C,world_finance:F,world_competitions:T,world_market:M,world_deals:D}=await engine();
 
 function state(){
  const w=C.createWorld('c0',23901),t=w.teams.c237;
@@ -64,4 +64,37 @@ test('Bij een dicht loket blijft echte dekking geldig en een eigenaar kan verlie
  terms.fee=money+1;
  assert.ok(!check().ok&&check().hard);
  assert.ok(!M.permitBid11(w,t,0,Math.ceil(terms.fee),terms.weekly).ok);
+});
+
+test('Een direct inschrijfbaar vijftal telt eenmaal in de planning en betaalt de kosten zelf',()=>{
+ const {w,t,five,p,terms}=state();
+ // Use the modules on the same roster. A registered fifth employee
+ // must be present in the real transaction, never just a forecast.
+ t.roster=five.slice(0,4);t.board20.risk=0;
+ for(const x of t.roster)x.week17=.1;
+ t.cash=1000;
+ const room=F.wagePlan10(w,t).admission;
+ const preview=person=>F.commitment42(w,t,person,terms);
+ const later={...p,injuredUntil:w.day+1};
+ const low=preview(later).rows[0].cash;
+ t.cash=F.round9(t.cash-low-room/2);
+ const before=t.cash;
+ assert.ok(!preview(later).ok);
+ assert.ok(!preview({...p,suspended20:w.day+3}).ok);
+ assert.ok(!F.commitment42(w,t,p,{...terms,summer42:true}).ok);
+ const decision=preview(p);
+ assert.ok(decision.ok&&decision.rows[0].cash>0&&decision.rows[0].downside<0);
+ assert.equal(F.round9(decision.rows[0].cash-preview(later).rows[0].cash),room);
+ assert.equal(t.cash,before);assert.ok(t.pending22);
+ const other=t.roster.pop();
+ assert.ok(!preview(p).ok);
+ t.roster.push(other);
+ assert.ok(!F.commitment42(w,t,p,{...terms,fee:before+1}).ok);
+ assert.equal(F.budgetForecast(w,t).income,0);
+ w.free.splice(w.free.indexOf(p),1);
+ t.roster.push(p);p.contract=1;p.week17=terms.weekly;
+ D.recordDeal(w,p,'free',t.id,0,'Transfervrij');
+ assert.ok(T.eligible22(w,t)&&!t.pending22);
+ assert.equal(F.wagePlan10(w,t).admission,0);
+ assert.equal(t.cash,before);
 });

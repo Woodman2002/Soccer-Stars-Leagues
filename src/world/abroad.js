@@ -620,6 +620,7 @@ function buyers42(w){
  }
  pool.sort((a,b)=>a.p.id.localeCompare(b.p.id));
  const available=new Map(pool.map(row=>[row.p.id,row]));
+ const messages=R.responses42(w,true);
  for(const t of schools){
   if(t.mission29||t.scouts42?.length)talent29.reviewAI(w,t);
   const r=random(hash([w.seed,w.year,w.day,t.id,'scout'].join('/')));
@@ -629,15 +630,18 @@ function buyers42(w){
   const budget=room42(w,t)-held;
   if(budget<=0)continue;
   const desk=marketPlan42(w,t,budget);
-  if(r()>desk.search)continue;
+  const search=r()<=desk.search;
+  const calls=(messages.get(t.id)||[]).map(p=>available.get(p.id)).filter(Boolean);
+  if(!search&&!calls.length)continue;
   const {need,plan,urgency}=desk,options=[];
   const club={...t,roster:need.players};
   const contacts=2+t.facilities.scouting;
   const reports=Object.entries(t.eyes29||{}).filter(([id,x])=>x[0]===w.year&&available.has(id));
   const seen=new Set(pending.map(x=>x.id));
   let target;
-  for(let i=0;i<contacts&&pool.length;i++){
-   const {seller,p}=i===0&&reports.length?available.get(reports[Math.floor(r()*reports.length)][0]):lead42(w,t,pool,r,seen,desk);
+  for(let i=0;i<calls.length+(search?contacts:0)&&pool.length;i++){
+   const {seller,p}=calls[i]||(i===calls.length&&reports.length?
+    available.get(reports[Math.floor(r()*reports.length)][0]):lead42(w,t,pool,r,seen,desk));
    if(seller===t||seen.has(p.id))continue;
    seen.add(p.id);
    const report=R.report9(w,t,p),fit=R.recruitScore(club,report,0,need);
@@ -645,8 +649,8 @@ function buyers42(w){
     const early=R.preCandidate42(w,t,seller,p,report,need,{held,futurePay});
     if(early)options.push({...early,score:early.fit});
    }
-   if(!(fit>0))continue;
-   const years=report.age>30?1:report.age<24?4:3;
+   if(!search||!(fit>0))continue;
+   const years=D.horizons42(w,t,report,w.day>=164)[0];
    const negotiation={urgency:urgency*fit/(1+fit)};
    if(!seller){
     const q=contract42(w,t,null,p,years),deal=D.bid42(w,t,p,q,report,negotiation);
@@ -698,7 +702,7 @@ function buyers42(w){
 }
 function expiryCandidate42(w,t,seller,p,report,fit,policy,reserve,need,pledges){
  if(w.day<=26||p.contract!==1||p.loan||p.young42||modWorldMarket.agreement14(w,p)||w.preBids42?.some(o=>o.to===t.id&&o.id===p.id)||w.expiring42?.some(o=>o.to===t.id&&o.id===p.id))return;
- const D=modWorldDeals,years=report.age>30?1:report.age<24?4:3;
+ const D=modWorldDeals,years=D.horizons42(w,t,report,true)[0];
  const q=contract42(w,t,null,p,years);
  const deal=q?.willing&&D.bid42(w,t,p,q,report);
  if(!deal||deal.fee+reserve>t.cash)return;
@@ -730,7 +734,7 @@ function candidate42(w,t,seller,p,report,need,fit,policy,reserve,pledges){
  const weeks=need.build?.weeks??0;
  let best;
  if(!quote.reason&&price>0&&price<=cash){
-  const years=report.age>30?1:report.age<24?4:3;
+  const years=D.horizons42(w,t,report,w.day>=164)[0];
   const q=contract42(w,t,seller,p,years);
   const deal=D.bid42(w,t,p,q,report,{urgency});
   if(deal&&deal.fee+price+weeks*deal.weekly<=cash){
