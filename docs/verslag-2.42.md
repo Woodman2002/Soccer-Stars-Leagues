@@ -112,3 +112,7 @@ De ZIP bevat 535 bestanden met `index.html` in de hoofdmap. Het grootste bestand
 In de laatste prijsproef is de eerdere transferprijsband vervangen door een zelfstandige onderhandeling. De details, proeven en beperkingen staan in [bedragen](bedragen-2.42.md), [clausules](clausules-2.42.md) en [interesse over de grens](wereldcontacten-2.42.md). Een toezegging over een sportieve stap blijft gescheiden van alle financiële bedragen. De laatste browserproef wacht na de handtekening tot het opslaan is afgerond. Een eerdere tik op het nog niet beschikbare overzicht werd genegeerd.
 
 De distributie met 535 bestanden is na deze wijzigingen gecontroleerd met 18 Python-tests, 691 speltests, de browsercontrole en de test van een uitgepakte ZIP. De twee mislukte vergelijkingsproeven voor de waarde van een ongewijzigd contractpakket zijn hersteld in de spelcode. De oorspronkelijke vergelijkingen zijn gehandhaafd. De nieuwe controle vergelijkt ook de precieze afgesproken som bij degradatie. Alle meetgegevens voor de tien seizoenen horen bij startwaarde 23901, worker `31e0db3e892e16ee7ec21cc8d03be9a89f9ecda2700bae6ab2e887d2e222693c`. De wedstrijdcode voor de rekenprocessen en de reguliere wedstrijdduur zijn gelijk gebleven tijdens deze prijsproef.
+
+## Inzetbare wissels en continuïteit
+
+Zie [de selectieplanning en de beoordeling van het transferverbod](wissels-2.42.md) voor de aanvullende controle van 2.42T. De planning staat los van de registratie en de wedstrijdmotor.

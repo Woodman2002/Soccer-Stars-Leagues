@@ -8,7 +8,10 @@ const {flow}=modWorldFinance;
 // be released earlier at the next hearing when actual payment is proved.
 const actions11=['ok','watch','warning','plan','oversight','limit','ban','points','refuse','drop','bankrupt'];
 const names11=['Gezond','Volgen','Officiële waarschuwing','Verplicht herstelplan','Verscherpt toezicht','Uitgavenbeperking','Transferverbod','Puntenaftrek','Hogere licentie geweigerd','Verplichte degradatie','Faillissement'];
-const banned=(t,year)=>!!t?.insolvent22||!!t?.watch11?.ban||!!t?.licence?.ban&&t.licence.year===year&&!t.watch11;
+// A hearing writes null on full recovery. Only an older save without
+// that field needs the annual decision as its current restriction.
+const legacyBan42=(t,year)=>t?.watch11===undefined&&!!t?.licence?.ban&&t.licence.year===year;
+const banned=(t,year)=>!!t?.insolvent22||!!t?.watch11?.ban||legacyBan42(t,year);
 const disqualified=t=>['bankrupt','drop','refuse'].includes(t.licence?.action);
 function permit11(w,t,kind,fee,annual,relief=0){
  const no=reason=>({ok:false,reason}),yes={ok:true,reason:''};
@@ -104,7 +107,7 @@ function reason11(a,level){
 function report11(w,t){
  const a=facts11(w,t,true),q=t.watch11,l=t.licence;
  const sport=l?.year===w.year&&['points','drop','refuse'].includes(l.action);
- const level=t.insolvent22?10:sport?actions11.indexOf(l.action):q?.level??Math.min(1,severity11(w,t,a));
+ const level=t.insolvent22?10:sport?actions11.indexOf(l.action):banned(t,w.year)?6:q?.level??Math.min(1,severity11(w,t,a));
  const initial=q?.initial||0,left=Math.max(a.shortfall,a.deficit);
  return {...a,level,action:actions11[level],title:names11[level],reason:sport&&l.reason?l.reason:reason11(a,level),
   repeat:l?.years||0,deadline:q?.deadline||0,started:q?.started||0,initial,progress:initial?Math.max(0,Math.round(100*(1-left/initial))):0,
@@ -120,9 +123,9 @@ function notice11(w,t,action,reason,points=0,extra={}){
  return msg;
 }
 function supervise11(w,t,a,level){
- const old=t.watch11,previous=old?.level||0;
- const initial=previous>=2&&old.initial?old.initial:Math.max(a.deficit,a.shortfall);
- const ongoing=previous>=2,late=a.shortfall>0;
+ const old=t.watch11,previous=old?.level??(legacyBan42(t,w.year)?6:0);
+ const ongoing=old?.level>=2,late=a.shortfall>0;
+ const initial=ongoing&&old.initial?old.initial:Math.max(a.deficit,a.shortfall);
  const started=ongoing?old.started:w.day,sinceYear=ongoing?old.sinceYear:w.year;
  const lateDay=late?(old?.lateYear?old.lateDay:w.day):0,lateYear=late?(old?.lateYear||w.year):0;
  const base=(late?lateYear:sinceYear)<w.year?0:(late?lateDay:started);
@@ -390,7 +393,7 @@ function distress22(w){
  for(const t of Object.values(w.teams)){
   if(t.insolvent22)continue;
   const interested=t.id===w.club||!!w.owner21?.portfolio?.[t.id];
-  if(!checkAll&&!t.watch11&&!t.deadline22&&t.cash>=0&&!wageDue11(t))continue;
+  if(!checkAll&&!t.watch11&&!legacyBan42(t,w.year)&&!t.deadline22&&t.cash>=0&&!wageDue11(t))continue;
   modWorldFinance.settlePlayers11(w,t);modWorldDeals.settleSalary22(w,t);
   let a=facts11(w,t);
   const board=t.board20;

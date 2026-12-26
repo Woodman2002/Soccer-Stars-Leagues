@@ -14,6 +14,9 @@ function setup(){
 }
 test('An active lead gets a new look at a funded offer even on a day without a planned search',()=>{
  const {w,p,me,t,submit}=setup();
+ // Isolate the callback. Five simultaneous expiries now activate a separate search.
+ for(const x of t.roster)x.contract=3;
+ assert.equal(R.watchCover42(w,t),false);
  assert.equal(R.attention14(w,t,'markt'),false);
  assert.equal(R.responses42(w).size,0);
  submit();

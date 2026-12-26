@@ -970,7 +970,20 @@ function retention20(w,t,p,pending41){
  const future=p.contract===1&&!review&&!w.finished&&!w.custom?modWorldRecruitment.opening14(w,t,d):null;
  const back=future?modWorldRecruitment.reserve14(w,t,p,future):option;
  const foresight=profile.insight*(1+b.patience)/2;
- const cover=option.value+foresight*(back.value-option.value);
+ let cover=option.value+foresight*(back.value-option.value);
+ // Would the bench still be covered without this renewal? Count the
+ // same signed arrivals, loan returns and likely exits as recruitment.
+ // A present-day absence need not be a vacancy next season. Use only
+ // the forward estimate here, never the projected wage saving as cash.
+ const plan=future&&modWorldRecruitment.coverPlan42(t,d,t.roster.filter(x=>x!==p),d.secured42,d.quality??r);
+ const shortage=plan?.future||0;
+ if(shortage&&!starter){
+  // Compare to the alternatives already under contract. Do not promise
+  // the player this scenario: his agent still judges the actual minutes.
+  const fallback=modWorldRecruitment.reserve14(w,t,p,{...future,roster:[...d.secured42,p],pressure:shortage-1});
+  const reliance=bound20(shortage)*(foresight+(1-foresight)*w.day/end16(w));
+  cover+=reliance*Math.max(0,fallback.value-cover);
+ }
  const need=starter?3+Math.max(0,d.pressure):cover;
  const growth=youth?Math.min(11,potential12(w,t,p).estimate-r)*(.18+profile.youth*.37)*access:0;
  const market=modWorldFinance.marketIncome(w,t);
@@ -985,14 +998,16 @@ function retention20(w,t,p,pending41){
  const roleGap=impact.gain*.48+impact.bench*.16+impact.successor*profile.insight*.26;
  const contribution=need+roleGap+growth+form*.52+Number(specialist)*1.1+
   (p.icon20===t.id?b.tradition*2:0)+u.pro*.6+experience-cost-ageCost;
- const exit=m?.departure42?.status==='open'&&!!m.departure42.noRenew||m?.state===3&&u.loyal<.55||m?.state===2&&u.minutes>.72&&d.pressure<0&&rank>5||
+ // Discontent over minutes is not in itself a refusal. A player can
+ // still say no to the proposed role, especially after broken promises.
+ const exit=m?.departure42?.status==='open'&&!!m.departure42.noRenew||m?.state===3&&u.loyal<.55||
   levelChoice41(w,t,p,u).leave;
  const retain=contribution>=-1.6&&!exit;
  // A refusal of a normal renewal does not mean the club cannot ask
  // about a conditional exit. Never convert a refusal into consent here.
  const bridge=exit&&contribution>0&&m?.departure42?.sporting&&m.departure42.status==='open'&&
   !t.outside42&&canRelease11(w,t,p)&&!t.playerDue11;
- return {retain,bridge:!!bridge,contribution,exit,starter,pressure,rank,cover,depth:d.pressure,
+ return {retain,bridge:!!bridge,contribution,exit,starter,pressure,rank,cover,shortage,depth:d.pressure,
   access,successor:impact.successor,anticipated:future?.pressure??d.pressure,insight:profile.insight}
 }
 function renewPermit11(w,t,p,fee,weekly,deal={}){
@@ -1132,6 +1147,15 @@ function renewPlan20(w,t,p,decision,pending41){
  const durations=horizons42(w,t,p,false,decision,pending41);
  const role=modWorldRecruitment.minutes42(w,t,p,undefined,undefined,pending41).role,old=p.mood17?.role??role;
  const roles=[role,...(old!==role?[old]:[]),role+1,role-1];
+ const alternatives=[];
+ function affordable(deal){
+  const weekly=deal?.weekly;
+  if(!weekly||deal.fee>reserves)return false;
+  const extra=Math.max(0,weekly-wage(p))*52;
+  if(!decision.starter&&(decision.pressure>.12&&extra>reserves*(.1+.17*board.risk)||
+     decision.pressure>.32&&weekly>wageAsk11(w,p)*1.12))return false;
+  return renewPermit11(w,t,p,deal.fee,weekly,{...deal,pending41}).ok;
+ }
  for(const years of durations)for(const next of new Set(roles)){
   if(next<0||next>7||Math.abs(role-next)>1&&next!==old)continue;
   const quote=proposal(w,t,p,t,years,next,undefined,pending41);
@@ -1144,12 +1168,20 @@ function renewPlan20(w,t,p,decision,pending41){
    buyout:board.ambition>board.negotiation&&p.age<25,release:board.risk>.55,appearance:board.finance>board.risk&&p.age>=27
   });if(!deal?.willing)continue;
   deal=bid42(w,t,p,deal,p,{urgency:Number(p.contract===1&&decision.starter),renew:true,owner:t.id,pending41});
-  const weekly=deal?.weekly;
-  if(!weekly||!renewPermit11(w,t,p,deal.fee,weekly,{...deal,pending41}).ok)continue;
-  const extra=Math.max(0,weekly-wage(p))*52;
-  if(deal.fee>reserves||decision.pressure>.12&&extra>reserves*(.1+.17*t.board20.risk)&&!decision.starter)continue;
-  if(!decision.starter&&decision.pressure>.32&&weekly>wageAsk11(w,p)*1.12)continue;
-  return {...deal,weekly}
+  if(affordable(deal))return deal;
+  if(decision.shortage>0)alternatives.push({quote,conditional});
+ }
+ // When the usual packages fail and the club needs cover, try a plain
+ // contract without an advance or wage rise. The same negotiation
+ // reprices the lost bonuses. No access to private wage demands here.
+ for(const {quote,conditional} of alternatives){
+  const flags=conditional||p.terms20?.step42?{step42:true,sign28:0}:{sign28:0};
+  const q=negotiate20(w,t,p,quote,flags);
+  if(!q?.willing)continue;
+  const weekly=Math.min(q.weekly,wage(p));
+  if(!response42(w,t,p,q,weekly).agreed)continue;
+  const deal={...q,weekly,opening42:weekly};
+  if(affordable(deal))return deal;
  }
 }
 // The ability to field a team is checked at registration and kick-off.
@@ -1302,13 +1334,18 @@ function planWindow20(w){
   // Review next summer's core while a full sale window is still ahead.
   // Never defer an actual expiring contract to make room for this review.
   const forward=w.day===164;
-  if(!forward&&!modWorldRecruitment.attention14(w,t,'contract'))continue;
+  // Review threatened jobs at opening, at the end of the first window
+  // and before agents may commit elsewhere, even between normal visits.
+  const checkpoint=w.day===0||w.day===26||w.day===Math.ceil(end16(w)/2)-1;
+  const alert=(checkpoint||forward)&&modWorldRecruitment.watchCover42(w,t);
+  if(!forward&&!alert&&!modWorldRecruitment.attention14(w,t,'contract'))continue;
   const review=[];
   for(const p of t.roster){
    if(p.loan||p.contract!==1&&!(forward&&p.contract===2)||p.coverSlot!=null||['sale','leave','bid'].includes(p.mood17?.promise20?.kind)||w.preBids42?.some(x=>x.id===p.id)||modWorldMarket.agreement14(w,p)||modWorldMarket.strongest14(w,p))continue;
    // A signing from this summer may have taken on a different job.
    // Do not immediately renegotiate the deal at the same desk.
-   if(p.joined17===w.year&&(!p.starts||p.role42?.day===w.day))continue;
+   if(p.joined17===w.year&&(p.role42?.day===w.day||
+    !p.starts&&!(p.seasonStats?.year===w.year&&p.seasonStats.minutes>0)&&!(alert&&w.day>0)))continue;
    // Respect promises, ownership decisions and active recovery plans.
    const advertised=p.available20===w.year;
    if(advertised&&(p.review29!==w.year||recoverySale11(w,t)||p.mood17?.promise20?.kind==='sale'||t.policy21))continue;
