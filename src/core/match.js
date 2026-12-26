@@ -248,13 +248,20 @@ function chargeField21(m){m.loadTick21=m.clock.elapsed}
 function physical21(m,p,s,effort,shock=0){
  if(m.practice||m.decider||p.out21||!(effort>0||shock>0))return;
  const load=modCorePlayers.exert12(p,effort,shock);
- if(p.hurt21)return;
+ // A mild injury makes the player less fit, not immune to another hit.
+ // Use the ordinary assessment for the actual new effort or collision.
+ if(p.hurt21===3)return;
  const id=m.teams[s].roster.indexOf(p);
  const rng=random(modCoreRandom.hash([m.seed,'zorg12',m.count,s,id,p.contacts12||0,m.series?.attempts?.length||0].join('/')));
  const issue=modCorePlayers.assess12(p,load,shock,rng);
- if(!issue)return;
+ if(!issue||p.hurt21&&(issue.days<=(p.absence21??p.injury12?.days??0)||issue.severity<p.hurt21))return;
+ // Settle all contacts from this turn together. Keep completed events
+ // in the match log and the longest absence in the career record.
+ const pending=p.hurt21&&m.injuries21?.find(x=>!x.done&&x.s===s&&x.id===id);
  modCorePlayers.injuryLoad12(p,issue);
- (m.injuries21??=[]).push({...issue,s,id,name:p.name,half:m.half,time:clockText(m),count:m.count});
+ const event={...issue,s,id,name:p.name,half:m.half,time:clockText(m),count:m.count};
+ if(pending)Object.assign(pending,event);
+ else (m.injuries21??=[]).push(event);
 }
 function contact12(m,a,b,dvA,dvB){
  // Only the actual change of velocity is relevant. Glancing contact and

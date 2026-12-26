@@ -116,3 +116,7 @@ De distributie met 535 bestanden is na deze wijzigingen gecontroleerd met 18 Pyt
 ## Inzetbare wissels en continuïteit
 
 Zie [de selectieplanning en de beoordeling van het transferverbod](wissels-2.42.md) voor de aanvullende controle van 2.42T. De planning staat los van de registratie en de wedstrijdmotor.
+
+## Inzetbaarheid bij nieuw contact en na de zomer
+
+De aanvullende [medische controles](letsel-2.42.md) beschrijven wanneer een speler die verder speelde alsnog kan uitvallen en wanneer een buitenlandse club het herstel begeleidt.

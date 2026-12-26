@@ -137,8 +137,11 @@ function exert12(p,effort,shock=0){
  return load;
 }
 function injuryLoad12(p,issue){
+ // Exertion has already been paid. Charge only the incremental loss
+ // when a later contact worsens an existing injury.
+ const factor=[1,.97,.87,.72];
+ p.fit*=factor[issue.severity]/factor[p.hurt21||0];
  p.injury12=issue;p.hurt21=issue.severity;p.absence21=issue.days;
- p.fit*=[1,.97,.87,.72][issue.severity];
 }
 function pause12(p,minutes=15){
  if(p.out21||p.hurt21||!(minutes>0))return;

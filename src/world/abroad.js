@@ -278,7 +278,9 @@ function close42(w){
     if(p.contract>1)room=round(room+52*wage(p));
     modWorldDeals.retire20(w,p,null);t.roster.splice(t.roster.indexOf(p),1);continue;
    }
-   modWorldTraining.health21.summer(w,p,null);
+   // As in the playable leagues, only a continuing employer can
+   // provide summer care. A released player recovers independently.
+   modWorldTraining.health21.summer(w,p,p.contract>1||renew?t:null);
    if(p.contract>1){p.contract--;continue}
    if(renew){
     room=round(room-cost);
@@ -300,7 +302,8 @@ function close42(w){
   const pupils=t.intake14.players,staff=talent29.staff(t,w);
   for(const p of pupils){
    const progress=p.development.at(-1); // finishDepth12 already processed this pupil
-   modWorldTraining.health21.summer(w,p,null);
+   // The school still has the player when it reviews the cohort.
+   modWorldTraining.health21.summer(w,p,t);
    const route=talent29.route42(w,t,p,w.year+1,true,progress,staff);
    if(route!=='stay')t.roster.splice(t.roster.indexOf(p),1);
   }
