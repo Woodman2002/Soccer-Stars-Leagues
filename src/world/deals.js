@@ -1185,7 +1185,7 @@ function planWindow20(w){
   if(closing){modWorldMarket.finalReview42(w,t);continue}
   if(!modWorldRecruitment.attention14(w,t,'contract'))continue;
   for(const p of t.roster){
-   if(p.loan||p.contract!==1||p.joined17===w.year||modWorldMarket.agreement14(w,p)||modWorldMarket.strongest14(w,p))continue;
+   if(p.loan||p.contract!==1||p.joined17===w.year||w.preBids42?.some(x=>x.id===p.id)||modWorldMarket.agreement14(w,p)||modWorldMarket.strongest14(w,p))continue;
    // Respect promises, ownership decisions and active recovery plans.
    const advertised=p.available20===w.year;
    if(advertised&&(p.review29!==w.year||recoverySale11(w,t)||p.mood17?.promise20?.kind==='sale'||t.policy21))continue;
@@ -1528,14 +1528,14 @@ const relations21=(()=>{
  // A signed deferred purchase is a commitment, not a second registration.
  // The player can still be selected and paid under the present contract.
  function forwardBlocks14(w,p,kind){
-  return !!(w.forward14?.length&&(career29(kind)||['bid','sale','leave','loan','role','extend','promotion'].includes(kind))&&modWorldMarket.agreement14(w,p));
+  return !!((w.forward14?.length||w.summer42?.length)&&(career29(kind)||['bid','sale','leave','loan','role','extend','promotion'].includes(kind))&&modWorldMarket.agreement14(w,p));
  }
  function forwardPromise14(w,t,p){
   const d=modWorldMarket.agreement14(w,p);
   if(!d||d.from!==t.id||!t.roster.includes(p)||!p.mood17)return false;
   const r=ensure(w,t,p),m=p.mood17,a=m.promise20;
-  const buyer=w.teams[d.to]?.name||'de nieuwe club';
-  const why='Getekend bij '+buyer+' · aansluiting op '+modWorldCareer.dateLabel(w,d.start);
+  const buyer=employer42(w,d.to)?.name||'de nieuwe club';
+  const why='Getekend bij '+buyer+(d.summer42?' · vanaf volgend seizoen':' · aansluiting op '+modWorldCareer.dateLabel(w,d.start));
   if(career29(r.ask)||['sale','leave','loan','role','extend','bid'].includes(r.ask))delete r.ask;
   // Do not change any agreed wage, role, minutes or training plan. A
   // request to leave can be resolved without imposing a mood correction.
@@ -4005,7 +4005,7 @@ function levelChoice41(w,t,p,u=persona20(p),closing=false,league=league41(w,t,p,
  const missed=m.failedPromotion42||p.rel21?.failedPromotion41;
  const doubt=missed?missed.weight/Math.max(1,year-missed.year):0;
  const belief=pact?(m.promise20.hard?5:2)*u.patience*trust/(60*(1+doubt)):0;
- const bidding=modWorldIncoming.both42(w).some(o=>o.id===p.id)||w.tenders28?.some(o=>o.id===p.id)||w.crossBids42?.some(o=>o.id===p.id)||
+ const bidding=w.preBids42?.some(o=>o.id===p.id)||modWorldIncoming.both42(w).some(o=>o.id===p.id)||w.tenders28?.some(o=>o.id===p.id)||w.crossBids42?.some(o=>o.id===p.id)||
   w.offers?.some(o=>o.id===p.id)||w.teams[w.owner21?.active]?.offers22?.some(o=>o.id===p.id);
  const offers=bidding?agent28(w,t,p,league,europe,u).offers:0;
  const continental=(closing||w.finished||w.day>=164?w.nextEntries41:w.entries)?.some(g=>g.includes(t.id));
@@ -4335,7 +4335,14 @@ function outlook(w,t,p,source,search=source?0:searchYears41(w,p),
  // Compare the new opportunity with the level the player was seeking.
  // Count the stronger signal once. Old saves only knew the former club.
  let pressure=league.pressure*.8;
- const prior=!source&&p.prior20;
+ // Someone signing before expiry has a current job to compare with
+ // the new role. Use present appearances and the present league, not
+ // a guessed relegation or a fabricated spell as a free agent.
+ const employer=purpose==='expiry'&&!source&&employer42(w,m?.club);
+ const prior=employer&&employer.roster.includes(p)?{
+  club:employer.id,played42:marketLevel42(w,employer),share42:m.recent?.length?rate17(p):undefined,
+  higher41:!!m.sport41&&(!m.departure42||m.departure42.status==='open'),level42:marketLevel42(w,employer)
+ }:!source&&p.prior20;
  if(prior?.higher41&&!league.reason&&!europe.reason){
   const gap=Number.isFinite(prior.level42)?Math.max(0,prior.level42-strength):prior.club===t.id?change:0;
   pressure=Math.max(pressure,gap*ambition/(1+search*6));
@@ -4446,6 +4453,15 @@ function agent28(w,t,p,league,europe,u=persona20(p),alone=false){
     modWorldMarket.permitBid11(w,club,o.price,x.fee,x.weekly).ok;
  });
  const peers=alone?[]:other.map(o=>o.deal17.weekly);
+ // A player can cite a live alternative when asked to renew. The
+ // agent knows his own offers. Do not have the buying clubs reprice
+ // pending pre-contracts against each other while comparing packages.
+ if(!alone&&source===t&&p.contract===1)for(const o of w.preBids42||[]){
+  if(o.id!==p.id||o.from!==source.id||o.year!==w.year||o.due<w.day||linked21(w,o.from,o.to))continue;
+  const buyer=employer42(w,o.to);
+  if(!buyer||buyer.insolvent22||modWorldMarket.preFunds42(w,buyer,p,{weekly:o.weekly,fee:o.sign,years:o.years}).reason)continue;
+  peers.push(o.weekly);
+ }
  // A conditional enquiry about an expiring player is not a job offer.
  // Count live international contracts on the same footing as domestic
  // alternatives. Ignore loans, withdrawn authorizations and lost funds.
@@ -4565,6 +4581,7 @@ function proposal(w,t,p,source,years=3,role,purpose,pending41){
   ...(sporting?{sporting41:europe.hard||league.hard?'refused':'pending'}:{})};
 }
 function sign17(p,t,w,deal){
+ if(w.preBids42?.length)modWorldMarket.clearPre42(w,p.id,'Hij tekent bij '+t.name+'.');
  modWorldPlayerDialogue.complete(t,p);
  talent29.graduate(w,t,p);
  if(w.globe20){

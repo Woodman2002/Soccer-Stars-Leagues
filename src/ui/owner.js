@@ -16,6 +16,12 @@ function decisions(w,t,desk,{dateLabel,name}){
   add(modWorldCompetitions.cupDays[0]-1,'Inschrijving afronden','Minimaal vijf inzetbare spelers en drie basisvoorzieningen',route('Beleid'));
  for(const o of modWorldIncoming.all28(desk))
   add(o.until,'Bod op '+o.name,name(o.buyer)+' · '+cash(o.price),control('Transfers','Ontvangen'));
+ for(const p of t.roster){
+  const due=modUiPlayerProfile.preDue42(w,t,p);
+  if(due!=null)add(due,'Voorcontract van elders · '+p.name,'Bespreek een verlenging zolang hij nog vrij kan kiezen',control('Transfers','Ontvangen'));
+ }
+ for(const o of w.preBids42||[])if(o.year===w.year&&o.to===t.id)
+  add(o.due,'Voorcontract · '+o.name,'Bekijk of trek je voorstel in',control('Transfers','Verstuurd'));
  for(const o of w.crossBids42||[])if(o.from===t.id&&!o.authorized)
   add(o.due,'Buitenlands bod op '+(t.roster.find(p=>p.id===o.id)?.name||''),name(o.to)+' · '+cash(o.fee),control('Transfers','Internationaal'));
  for(const o of desk.offers||[])if(o.state==='counter')

@@ -222,6 +222,7 @@ function collectEstate11(w,index,amount){
 // Unwind confirmed future moves before computing the estate. A failed
 // seller receives nothing. A failed buyer gets its deposit back for creditors.
 function cancelFuture14(w,t){
+ modWorldMarket.endPre42(w,t);
  if(w.forward14?.some(x=>x.from===t.id||x.to===t.id))modWorldMarket.cancelClub14(w,t);
 }
 function resetClub(w,t){

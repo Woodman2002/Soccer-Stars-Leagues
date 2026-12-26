@@ -27,9 +27,10 @@ Bij de 35 meetbare clubs die onder 55 begonnen, was de groei +7,22. De 175 spele
 
 ## Verdieping
 
-De letters A tot en met M onderscheiden de proeven tijdens de ontwikkeling van dezelfde spelversie 2.42. De laatste meetversie is M. De laatste beslisproeven en de achtergrond van de beginkas staan in [Marktwerking](marktwerking-2.42.md). De meetgegevens en het interactieve rapport staan buiten de distributie.
+De letters A tot en met N onderscheiden de proeven tijdens de ontwikkeling van dezelfde spelversie 2.42. De laatste meetversie is N. M is apart bewaard voor de vergelijking met de loopbaan waarin clubs voorcontracten kunnen sluiten. De laatste beslisproeven en de achtergrond van de beginkas staan in [Marktwerking](marktwerking-2.42.md). De meetgegevens en het interactieve rapport staan buiten de distributie.
 
 - [Oprichting, beslissingsrecht en persoonlijke eisen](zeggenschap-2.42.md) beschrijft de club van een eigenaar met en zonder aangestelde trainer en de grenzen van het mandaat.
+- [Voorcontracten](voorcontracten-2.42.md) beschrijft de laatste 26 contractweken, het recht op verlengen, de tekenpremie en de overgang bij de jaarwisseling.
 - [Selectiebeleid en scouting](aankoopbeleid-2.42.md) volgt de keuze tussen investeren en afzien.
 - [Hoe een speler leert](doorbraak-2.42.md) behandelt ervaring, belasting, herstel, jeugd en de verschillende meetgroepen.
 - [De internationale spelersmarkt](internationale-markt-2.42.md) volgt contacten, biedingen en de werking van werkgevers buiten de acht landen.

@@ -706,6 +706,7 @@ function* calendarSteps(w,options,parallel){
   if(today.some(f=>!validFriendly22(w,f))){cancelFriendly22(w);today=today.filter(f=>validFriendly22(w,f))}
   if(stop&&ownPending(w))return;
   if(!w.custom&&w.tenders28?.length)modWorldMarket.resolve28(w,true);
+  if(!w.custom&&w.preBids42?.length)modWorldMarket.resolvePre42(w);
   if(stop&&!options.single&&w.teams[w.owner21?.active]?.policy21?.at===w.day){delete w.teams[w.owner21.active].policy21.at;return}
   let pool;if(today.some(f=>f.type==='intl')){
    modWorldInternational.return21(w);pool=callups(w);
@@ -863,7 +864,7 @@ function newSeason(w,destination=null){
  if(w.aug16)w.lastAug16=w.year;w.calendar16=true;w.aug16=w.long16=false;w.year++;w.freeDay12=0;w.prepared=-1;w.offers=[];w.saleListings={};w.incoming=null;delete w.inbox28;delete w.follow28;delete w.pitches28;w.scout=null;for(const t of Object.values(w.teams)){t.lastDay=0;delete t.scouts42;delete t.studies42;delete t.offers22;if(t.desk42)delete t.desk42.scout;if(t.policy21)delete t.policy21.youth42}
  const summer=w.teams[w.club].roster.filter(p=>p.birth).map(p=>[p,p.age]);
  delete w.nationalCamp;
- setupSeason(w);for(const msg of completeBuildings(w))note(w,msg);modWorldDeals.init17(w);modWorldDeals.init20(w);birthdays(w,true);
+ setupSeason(w);modWorldMarket.arrivePre42(w);for(const msg of completeBuildings(w))note(w,msg);modWorldDeals.init17(w);modWorldDeals.init20(w);birthdays(w,true);
  for(const [p,a] of summer)if(!w.unemployed20&&p.age>a)note(w,p.name+' werd '+p.age+' in de seizoenspauze.');setupInternational(w);setObjective(w);hall32.sync(w);modWorldDeals.startCareer21(w);inviteFriendly(w);if(destination)note(w,'Aangesteld als trainer van '+w.teams[destination].name);note(w,w.unemployed20?'Nieuw seizoen · je bent beschikbaar voor een nieuwe club.':'Nieuw seizoen · '+clubObjective(w).goals[0].label);return true;
 }
 function dateLabel(w,day=w.day){

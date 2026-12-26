@@ -225,13 +225,21 @@ function dueNow42(w,t){
  return (w.globe20?.bills||[]).reduce((n,x)=>n+(x.to===t.id&&billDue29(w,x)&&
   (x.year<w.year||x.year===w.year&&(x.day??1)<=w.day)?x.amount:0),0);
 }
+// An accepted pre-contract changes the next payroll only. The bonus
+// has already been paid. There is no transfer balance or signed deposit.
+// During registration the player can briefly be in both lists.
+function summerWeekly42(w,t){
+ if(!w.summer42?.length)return 0;
+ return modWorldMarket.summers42(w,t).incoming.reduce((sum,x)=>
+  t.roster.some(p=>p.id===x.id)?sum:sum+x.weekly,0);
+}
 function coverage10(w,t){
  const base=marketIncome(w,t);
  const {income,operating,maintenance}=settlement(w,t,null,1,true);
  const payroll=Math.round(52*(t.roster.reduce((s,p)=>s+(p.loan?
   p.loan.must28?p.loan.agreed17.weekly:0:modWorldMarket.agreement14(w,p)?.from===t.id?0:wage(p)),0)+
   modWorldLoans.onLoan22(w,t).reduce((s,p)=>s+(p.loan.must28?0:wage(p)),0)+
-  (t.deposits14?.reduce((s,x)=>s+x.weekly,0)||0)));
+  (t.deposits14?.reduce((s,x)=>s+x.weekly,0)||0)+summerWeekly42(w,t)));
  const staff=Math.round(base*(.008+t.manager*.000067));
  const contract=contract11(w,t);
  const coach=contract?.renew22?.pay??contract?.pay??modWorldDeals.managerCost21(w,t);
@@ -945,7 +953,10 @@ function budgetForecast(w,t){
  const fixed11=paidIncome11(w,t);
  const closing=closed11(w,t)?t.cash:round9(t.cash-licence+commercial+financing+instalments+proceeds-purchases+income-fixed11+merit-remaining11-operations-maintenance-interest);
  const prudent29=closed11(w,t)?t.cash:round9(closing-proceeds-(protected29-remaining11));
- return {payroll,weekly,committed14:committed14(t),futureCost14,proceeds,purchases,prudent29,protected29,remaining11,commercial,sponsorPaid11,financing,instalments,licence,income,fixed11,operations,planned37,maintenance,interest,merit,closing};
+ // Quote the future weekly commitment separately. Nothing from a
+ // summer arrival is owed out of this year's remaining wages.
+ const summer42=summerWeekly42(w,t);
+ return {payroll,weekly,summer42,committed14:committed14(t)+summer42,futureCost14,proceeds,purchases,prudent29,protected29,remaining11,commercial,sponsorPaid11,financing,instalments,licence,income,fixed11,operations,planned37,maintenance,interest,merit,closing};
 }
 
 // Amounts are in thousands of euros. Group & semi-final bonuses reward
@@ -1205,14 +1216,14 @@ function wagePlan10(w,t,pending41){
  const staff=Math.round(base*(.008+t.manager*.000067));
  const cost=settlement(w,t,null,1,true);
  const loans=modWorldLoans.onLoan22(w,t).reduce((s,p)=>s+(p.loan.must28?0:wage(p)*(1-(p.loan.share??1))),0);
- const incoming=committed14(t);
+ const summer42=summerWeekly42(w,t),incoming=committed14(t)+summer42;
  // The annual run rate prices a signed handover with the new wage.
  // The current-year forecast still charges the outgoing wage until then.
  const weekly=t.roster.reduce((s,p)=>{
   if(modWorldMarket.agreement14(w,p)?.from===t.id)return s;
   if(p.loan?.must28)return s+p.loan.agreed17.weekly;
   return s+wage(p)*(p.loan?.share??1);
- },loans)+(t.deposits14?.reduce((s,x)=>s+x.weekly,0)||0);
+ },loans)+(t.deposits14?.reduce((s,x)=>s+x.weekly,0)||0)+summer42;
  const operations=coach+staff+cost.operating+cost.maintenance+licenceCost42+modWorldFacilities.committed(w,t,true);
  const fixed=operations+unpaid11(t)+
   ((t.debt20||t.bank10?.borrowed)?charges10(w,t).service:0)+cost.interest;
@@ -1226,7 +1237,7 @@ function wagePlan10(w,t,pending41){
  const open=t.pending22&&modWorldCompetitions.registrationOpen42(w,t);
  const admission=open?admission42(w,t):0;
  const estimated=t.pending22&&!closed11(w,t)?admission:next;
- return {weekly,committed14:incoming,coach,staff,capacity:estimated-fixed,operations,baseIncome:cost.income,income:estimated,next,admission,outlook};
+ return {weekly,committed14:incoming,summer42,coach,staff,capacity:estimated-fixed,operations,baseIncome:cost.income,income:estimated,next,admission,outlook};
 }
 // Cash to cover a NEW commitment before the season closes. The caller
 // reserves unpaid transfer instalments once, alongside the fee. Neither
@@ -1252,6 +1263,8 @@ function closingRoom41(w,t,annual=0,start=w.day,budget){
 // transfer starts in the last window. Store no derived data in the save.
 function horizon42(w,t,p,terms,summer){
  const commitments=modWorldMarket.commitments14(w,t),signed=new Map(),sales=new Set(commitments.outgoing.map(x=>x.id));
+ const future=w.summer42?.length?modWorldMarket.summers42(w,t):null;
+ if(future)for(const x of future.outgoing)sales.add(x.id);
  const pending=terms.pending41,proposed=p?.id,loans=modWorldLoans.onLoan22(w,t);
  const own=q=>{
   if(q.id===proposed||sales.has(q.id)||q.coverSlot!=null)return;
@@ -1268,10 +1281,17 @@ function horizon42(w,t,p,terms,summer){
  }
  for(const q of loans)if(!q.loan.must28)own(q);
  for(const a of commitments.incoming)signed.set(a.id,{years:a.years,weekly:a.weekly,clauses:a.options20});
- const late=!terms.renew&&(terms.start??w.day)>=164;
+ // No current-season deduction on a contract starting next summer.
+ // Keep covering those years even when the next proposal is shorter.
+ let protectedYears=0;
+ if(future)for(const a of future.incoming){
+  protectedYears=Math.max(protectedYears,a.years);
+  signed.set(a.id,{years:a.years,weekly:a.weekly});
+ }
+ const late=terms.summer42||!terms.renew&&(terms.start??w.day)>=164;
  const years=terms.loan&&!terms.must28?0:Math.max(0,(terms.years??1)-Number(!summer&&!late&&!terms.must28));
  if(p)signed.set(proposed,{years,weekly:terms.weekly,clauses:terms.options20});
- return {signed,years};
+ return {signed,years,protectedYears};
 }
 // Each returning player can take one place only. Vacant places retain their
 // own wage reference. If a reserve steps up, budget the resulting gap on the
@@ -1336,7 +1356,7 @@ function commitment42(w,t,p=null,terms={},budget){
  const free=round9(today-reserved-unpaid11(t));
  const review=terms.pending41&&new Set(terms.pending41).add(p);
  const plan=wagePlan10(w,t,review),policy=modWorldDeals.careerSupport21(w,t);
- const {signed,years}=horizon42(w,t,p,terms,summer);
+ const {signed,years,protectedYears}=horizon42(w,t,p,terms,summer);
  const succession=succession42(w,t,p,terms);
  const lender=charges10(w,t),boards=t.board20||{};
  const finance=boards.finance??.5,risk=policy.risk,ambition=boards.ambition??.5;
@@ -1379,7 +1399,7 @@ function commitment42(w,t,p=null,terms={},budget){
  if(!summer){
   const b=budget??budgetForecast(w,t);
   const start=terms.start??w.day;
-  const part=1-modWorldDeals.portion11(w,start);
+  const part=terms.summer42?0:1-modWorldDeals.portion11(w,start);
   const full=terms.loan&&terms.must28?1-modWorldDeals.portion11(w,modWorldLoans.optionDay14(w)):0;
   const change=terms.loan?(terms.share??1)*wage(p)*(part-full)+(terms.weekly||0)*full:
     ((terms.weekly||0)-(terms.renew?wage(p):(terms.relief||0)/52))*part;
@@ -1435,7 +1455,7 @@ function commitment42(w,t,p=null,terms={},budget){
   upside=round9(upside+outlook.ambitious-(i>1?Math.max(0,outlook.known-outlook.repeat):0)-fixed-payroll-instalments);
   rows.push({year:w.year+i,annual:round9(annual),payroll:round9(payroll),fixed,income:planned,
    instalments,option:round9(option),conditional:round9(bonuses+(conditional.get(i)||0)),cash,downside,upside,cover});
-  if(i<=years||instalments){
+  if(i<=years||i<=protectedYears||instalments){
    if(!warning&&cash<-.0001)warning='Voor seizoen '+(w.year+i)+' zijn extra inkomsten of besparingen nodig.';
    // Only the authorised slice of current reserves, plus an uncertain
    // upside an ambitious board is prepared to rely on. No vacant-shirt bill.

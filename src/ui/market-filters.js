@@ -86,7 +86,7 @@ function matchesDetail(w,p,owner,f){
  const t=w.teams[owner]||modWorldAbroad.employer42(w,owner),i=t?.roster.indexOf(p);
  if(f.club&&f.club!==owner||f.nat&&p.nat!==f.nat||f.division!=null&&f.division!==String(t?.division))return false;
  if(f.minAge&&p.age<+f.minAge||f.maxAge&&p.age>+f.maxAge||f.rating&&modWorldMarket.guess20(w,p,"rating")[2]<+f.rating||f.potential&&modWorldMarket.guess20(w,p,"potential")[2]<+f.potential||f.price!=null&&value(modWorldRecruitment.report9(w,w.teams[w.club],p))>+f.price||f.contract&&p.contract>+f.contract)return false;
- return !f.state||({ready:!(p.injuredUntil>w.day||p.suspended20>w.day)&&!modWorldInternationalDuty.awayOnDuty(w,p),hurt:p.injuredUntil>w.day,loan:!!p.loan,signed:!!t&&!p.loan,free:owner==='free',last:!!t&&p.contract===1,bid:w.offers.some(o=>o.id===p.id)||w.crossBids42?.some(o=>o.id===p.id&&o.to===w.club),bench:i>=5,starter:i>=0&&i<5})[f.state];
+ return !f.state||({ready:!(p.injuredUntil>w.day||p.suspended20>w.day)&&!modWorldInternationalDuty.awayOnDuty(w,p),hurt:p.injuredUntil>w.day,loan:!!p.loan,signed:!!t&&!p.loan,free:owner==='free',last:!!t&&p.contract===1&&!p.loan&&!p.young42&&p.coverSlot==null,bid:w.preBids42?.some(o=>o.id===p.id&&o.to===w.club&&o.year===w.year)||w.offers.some(o=>o.id===p.id)||w.crossBids42?.some(o=>o.id===p.id&&o.to===w.club),bench:i>=5,starter:i>=0&&i<5})[f.state];
 }
 function followNote(w,owner,p){
  const last=w.watchlist?.find(q=>q.id===p.id);

@@ -291,7 +291,7 @@ function onLoan22(w,team){
 function availablePlaces(w,team){
  // Only the distinct shirt numbers limit registration. A returnee
  // retains a place independently of the current manager.
- return 99-team.roster.length-onLoan22(w,team).length-modWorldMarket.commitments14(w,team).incoming.length;
+ return 99-team.roster.length-onLoan22(w,team).length-modWorldMarket.commitments14(w,team).incoming.length-modWorldMarket.summers42(w,team).incoming.length;
 }
 function loanDestinations(w,id,share=1,withOption=false){
  if(![0,.5,.75,1].includes(share)||typeof withOption!=='boolean')return [];

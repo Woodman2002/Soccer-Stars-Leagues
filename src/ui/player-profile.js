@@ -164,6 +164,22 @@ function career12(p){
  return modUiStatistics.careerRows21(p.life20)+Object.entries(p.measured||{}).map(([scope,r])=>fold('Gemeten '+(scope==='club'?'clubduels':'interlands')+' · '+r.games,
   [['Gekozen voor een zet',r.turns],['Zelf de bal geraakt tijdens eigen zet',r.direct],['Gemiddelde inzet per zet',r.turns?fmt(r.power/r.turns)+'%':'–'],['Toegekende doelpunten',r.goals],['Eigen doelpunten',r.ownGoals],...(r.pushed22?[['Waarvan door tegenstander weggeduwd',r.pushed22]]:[])].map(([label,v])=>line(label,v||0)).join('')+note('Alleen officiële duels die schot voor schot zijn gespeeld of gesimuleerd. Strafschoppenseries tellen apart.'))).join('');
 }
+// A summer commitment starts with the new season, beyond the current calendar.
+function moveDate42(w,d){
+ return d.summer42?'volgend seizoen':modWorldCareer.dateLabel(w,d.start);
+}
+function moveText42(w,d){
+ const employer=id=>w.teams[id]?.name||modWorldAbroad.employer42(w,id)?.name;
+ return (d.summer42?'Voorcontract getekend. Vertrekt volgend seizoen':'Vertrekt op '+moveDate42(w,d))+
+  ' naar '+(employer(d.to)||'een andere club')+'. Tot dan blijft hij speelgerechtigd bij '+(employer(d.from)||'zijn huidige club')+'.';
+}
+// Only the decision date is shared with the present employer. The other
+// club's salary, role and signing bonus are private while offers compete.
+function preDue42(w,t,p){
+ let due=null;
+ for(const o of w.preBids42||[])if(o.year===w.year&&o.id===p.id&&o.from===t.id)due=Math.min(due??o.due,o.due);
+ return due;
+}
 function playerDetails(p,w,focus,manage={}){
  const team=w.teams[w.club],external=!team?.roster.includes(p);
  const requested=!p.contract&&team;
@@ -172,7 +188,10 @@ function playerDetails(p,w,focus,manage={}){
  const estimate=external?modWorldRecruitment.report9(w,team,p):p;
  const money=cells([[external?'Geschatte marktwaarde':'Marktwaarde',cash(value(estimate))],[requested?'Looneis per week':external?'Schatting weekloon':'Weekloon',cash(weekly)],['Contract',p.contract?p.contract+(p.contract===1?' seizoen':' seizoenen'):'Vrij']],'money12')+modUiLicensing.salary11(weekly*52,requested?'Looneis bij drie seizoenen':external?'Indicatie per periode':'Salaris per periode');
  const deal=modWorldMarket.agreement14(w,p);
- const move=deal?note('Vertrekt op '+modWorldCareer.dateLabel(w,deal.start)+' naar '+(w.teams[deal.to]?.name||'een andere club')+'. Tot dan blijft hij bij '+(w.teams[deal.from]?.name||'zijn huidige club')+'.'):'';
+ const due=external?null:preDue42(w,team,p);
+ const move=deal?note(moveText42(w,deal)):due!=null?'<div class="preNote42 pendingDeal14"><b>Interesse in een voorcontract</b>'+
+  '<small>De speler beslist '+(due===w.day?'vandaag':'op '+modWorldCareer.dateLabel(w,due))+'. Je kunt nog een verlenging aanbieden.</small>'+
+  btn('renew:'+team.roster.indexOf(p),'Verlenging bespreken','a21-film')+'</div>':'';
  const scout=modUiTransferTerms.knowledge20(w,p,focus);
  const info=flag(p.nat)+' '+p.age+' jaar · <span class="dob12">'+birthLabel(w,p)+'</span>';
  const compare='<div id="compareplayer"></div>';
@@ -221,5 +240,5 @@ function preview12(players){
   return '<span>'+esc(p.name)+'</span><b>'+Math.round(p.fit)+'%</b><span>'+fmt(e.power,1)+'</span><span>'+fmt(e.aim,1)+'</span><span>'+e.stamina+'</span>';
  }).join('')+'</div>';
 }
-return {playerDetails,bindProfile12,archive12,rosterRow12,gain12,season12,preview12};
+return {moveDate42,moveText42,preDue42,playerDetails,bindProfile12,archive12,rosterRow12,gain12,season12,preview12};
 })();

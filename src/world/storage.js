@@ -325,6 +325,38 @@ function validPrestige36(w){
  return typeof legacy==='boolean'&&whole(from)&&from>=1&&from<=w.year&&rows(initial)&&
   w.history.every(h=>h&&(h.prestige36==null||rows(h.prestige36)));
 }
+// Outstanding proposals can lose their financial backing before an answer.
+// Validate their identity and terms, never recreate the negotiation on load.
+function validSummer42(w,teams,reserved){
+ const signed=w.summer42??[],pending=w.preBids42??[];
+ if(!Array.isArray(signed)||!Array.isArray(pending))return false;
+ if(!signed.length&&!pending.length)return true;
+ if(w.custom||w.finished&&pending.length||w.day>end16(w)||w.day<Math.ceil(end16(w)/2))return false;
+ const seen=new Set(),offers=new Map(),jobs=new Map();
+ const club=id=>typeof id==='string'&&(Object.hasOwn(w.teams,id)?w.teams[id]:modWorldAbroad.employer42(w,id));
+ const valid=(x,sign)=>{
+  if(!x||!natural10(x.day)||x.day<Math.ceil(end16(w)/2)||x.day>w.day||x.year!==w.year||
+    typeof x.id!=='string'||typeof x.name!=='string'||x.from===x.to||x.loan||!natural10(x.role)||x.role>7||
+    ![1,2,3,4].includes(x.years)||!finite(x.weekly)||x.weekly<=0||x.weekly>100000||Math.round(x.weekly*1000)/1000!==x.weekly||
+    !natural10(sign)||!Number.isSafeInteger(sign*1000)||seen.has(x.id))return false;
+  const from=club(x.from),to=club(x.to),p=from?.roster?.find(p=>p.id===x.id);
+  return !!to&&!to.insolvent22&&!!p&&p.contract===1&&!p.loan&&!p.young42&&p.coverSlot==null&&
+   !p.terms20?.extend&&p.name===x.name&&p.mood17?.club===x.from;
+ };
+ for(const x of signed){
+  if(!valid(x,x?.signing)||x.fee!==0||x.start!==end16(w)+1||x.summer42!==true||
+     w.forward14?.some(o=>o.id===x.id))return false;
+  seen.add(x.id);jobs.set(x.to,(jobs.get(x.to)||0)+1);
+ }
+ for(const x of pending){
+  if(!valid(x,x?.sign)||x.fee!=null||x.summer42!=null||!natural10(x.due)||x.due<w.day||x.due>end16(w))return false;
+  if(!offers.has(x.id))offers.set(x.id,{due:x.due,buyers:new Set()});
+  const group=offers.get(x.id);
+  if(group.due!==x.due||group.buyers.has(x.to))return false;
+  group.buyers.add(x.to);
+ }
+ return teams.every(t=>t.roster.length+(reserved.get(t.id)||0)+(t.deposits14?.length||0)+(jobs.get(t.id)||0)<=99);
+}
 function validWorld(w){
  if(w?.v!==1||typeof w.id!=='string'||!w.id.startsWith('ssl-')||!w.teams?.[w.club]||
  !whole(w.year)||w.year<1||!whole(w.day)||w.day<0||!Array.isArray(w.fixtures)||!Array.isArray(w.history)||
@@ -422,7 +454,7 @@ function validWorld(w){
      !finite(l.fee)||l.fee<0||(l.option!==null&&(!finite(l.option)||l.option<0)))return false;
   reserved.set(l.owner,(reserved.get(l.owner)||0)+1);
  }
- if(!validForward14(w,teams,reserved))return false;
+ if(!validForward14(w,teams,reserved)||!validSummer42(w,teams,reserved))return false;
  if(!w.free.every(validPlayer))return false;
  if(!w.custom&&w.globe20?.nations){
   const active=new Set([...w.free,...teams.flatMap(t=>[...t.roster,...(t.intake14?.players||[])])].map(p=>p.id));

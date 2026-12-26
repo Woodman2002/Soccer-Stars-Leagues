@@ -107,6 +107,34 @@ export function observeDecisions(audit,w,dir){
  });
  // Only observe real proposals. A hold is neither a contract nor proof of
  // acceptance. Retain the winning registration separately from all offers.
+ wrap(market,'preBid42',([,t,s,p,b],run)=>{
+  const reply=run();
+  record('pre-offer',t,p,{prior:s.id,age:p.age,weekly:b.weekly,signing:b.sign,years:b.years,role:b.role,
+   reason:reply.reason,due:reply.due,submitted:!!reply.deal});
+  return reply;
+ });
+ wrap(market,'resolvePre42',(_,run)=>{
+  const bids=(w.preBids42||[]).filter(o=>o.due<=w.day);
+  const r=run();
+  for(const [id,rows] of Object.entries(Object.groupBy(bids,x=>x.id))){
+   const seller=w.teams[rows[0].from]||abroad.employer42(w,rows[0].from);
+   const p=seller?.roster.find(x=>x.id===id);
+   const target=w.summer42?.find(x=>x.id===id);
+   record('pre-decision',seller,p,{player:id,winner:target?.to,kept:p?.contract>1,
+    offers:rows.map(x=>[x.to,x.weekly,x.years,x.role,x.sign])});
+  }
+  return r;
+ });
+ wrap(market,'arrivePre42',(_,run)=>{
+  const due=(w.summer42||[]).slice();
+  const r=run();
+  for(const o of due){
+   const t=w.teams[o.to]||abroad.employer42(w,o.to);
+   const p=t?.roster.find(x=>x.id===o.id);
+   record('pre-arrival',t,p,{player:o.id,prior:o.from,signed:o.day,registered:!!p,weekly:o.weekly,signing:o.signing,years:o.years,role:o.role});
+  }
+  return r;
+ });
  wrap(market,'hold28',([,t,b],run)=>{
   const held=run();
   if(!b.seller){
