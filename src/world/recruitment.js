@@ -324,6 +324,17 @@ function projectedPlayer14(w,t,p,plan,entry,until){
  const fit=Math.min(100,p.fit+pace*Math.max(0,until-absence));
  return {player:{...p,age,fit},absence}
 }
+// These are projections only. The employer knows the signed role, years
+// and wage even if its assessment of the player's ability is uncertain.
+// Keep the original player's mood and registration untouched until the move.
+function signedRole42(profile,deal){
+ return {...profile,loan:undefined,week17:deal.weekly,contract:deal.years+1,mood17:{role:deal.role}};
+}
+function homeRole42(p){
+ const l=p.loan;
+ const mood17=l.outside42?{role:l.homeRole42??3}:l.paused17;
+ return {...p,loan:undefined,mood17};
+}
 function opening14(w,t,d=view14(w,t)){
  const cache=scan14?.w===w?scan14.opening:null;
  if(cache?.has(t))return cache.get(t);
@@ -336,7 +347,7 @@ function opening14(w,t,d=view14(w,t)){
  const care=modWorldTraining.health21.careOf(t);
  // A possible departure is a loss of confidence in the plan. Nobody is
  // actually released for being old, unhappy or in his last contract year.
- function count(p,source){
+ function count(p,source,option){
   const {player,absence}=projectedPlayer14(w,t,p,plan,entry,until);
   const arrived=source==='in'||source==='summer',back=source==='back';
   if(!back&&source!=='summer'&&absence<=wait)available++;
@@ -345,7 +356,7 @@ function opening14(w,t,d=view14(w,t)){
   const age=Math.max(0,player.age-30),asking=(p.mood17?.state===3||p.mood17?.request==='Transfer')||!!p.exit20;
   const expiry=p.contract===1?unit14(.2+Number(asking)*.38+age*.04+
     (d.wageRoom<0?.25:0)+(p.mood17?.state||0)*.05):0;
-  const turnover=arrived?0:Math.max(expiry,asking?.48:0,back&&p.loan?.option ? .5 : 0,
+  const turnover=arrived?0:Math.max(expiry,asking?.48:0,back&&option ? .5 : 0,
     unit14((age/11)**2*(1-plan.confidence*.5)));
   if(!back)departures+=turnover;
   if(absence>until){late+=1-turnover;return}
@@ -361,14 +372,14 @@ function opening14(w,t,d=view14(w,t)){
  for(const p of t.roster){
   if(!p.contract||Number.isInteger(p.coverSlot)||p.loan?.owner===t.id)continue;
   if(sold.has(p.id)){departures++;continue}
-  if(p.loan?.must28)count({...p,loan:undefined,week17:p.loan.agreed17.weekly,contract:p.loan.agreed17.years},'in');
+  if(p.loan?.must28)count(signedRole42(p,p.loan.agreed17),'in');
   else count(p,'here')
  }
- for(const p of modWorldLoans.onLoan22(w,t))if(p.contract>1&&!p.loan.must28)count(p,'back');
+ for(const p of modWorldLoans.onLoan22(w,t))if(p.contract>1&&!p.loan.must28)count(homeRole42(p),'back',p.loan.option);
  for(const p of summerRoster42(w,t))count(p,'summer');
  for(const o of pledges.incoming){
   const p=w.teams[o.from]?.roster.find(x=>x.id===o.id);
-  if(p)count({...report9(w,t,p),contract:o.years+1,week17:o.weekly},'in')
+  if(p)count(signedRole42(report9(w,t,p),o),'in')
  }
  // Use this year's known qualification status or earned tickets if the
  // table is final. No simulated future draws, results or injuries.
@@ -551,13 +562,13 @@ function summerRoster42(w,t){
   if(t.roster.some(p=>p.id===x.id))continue;
   const from=w.teams[x.from]||modWorldAbroad.employer42(w,x.from);
   const p=from?.roster.find(a=>a.id===x.id)||w.free.find(a=>a.id===x.id);
-  if(p)incoming.push({...report9(w,t,p),contract:x.years+1,week17:x.weekly,mood17:{role:x.role}});
+  if(p)incoming.push(signedRole42(report9(w,t,p),x));
  }
  return incoming;
 }
 function externalFuture42(w,t){
  const players=t.roster.filter(x=>!x.young42&&x.contract>1);
- if(t.outgoing42?.length)for(const p of modWorldLoans.onLoan22(w,t))if(p.contract>1&&!p.loan.must28)players.push(p);
+ if(t.outgoing42?.length)for(const p of modWorldLoans.onLoan22(w,t))if(p.contract>1&&!p.loan.must28)players.push(homeRole42(p));
  return players.concat(summerRoster42(w,t));
 }
 // A registration projection contains signed rights only. The optional
@@ -569,7 +580,7 @@ function roster42(w,t,offset=0,pending41){
  const day=years?(epoch16({year:w.year+years})-epoch16(w))/86400000:
   window?(w.day<=26?26:Math.max(w.day,164)):w.day;
  const players=[],arrivals=[],departures=[],unavailable=[];
- function add(p,start=0){
+ function add(p,start=0,arrival=p){
   if(p.coverSlot!=null||!(p.contract>0))return;
   // During summer settlement, each already processed player has had
   // one year deducted. The pending set contains only contracts still
@@ -579,7 +590,9 @@ function roster42(w,t,offset=0,pending41){
    departures.push(p);return
   }
   players.push(p);
-  if(start)arrivals.push(p);
+  // Keep the transfer list tied to the real registration. The lineup
+  // forecast instead uses the projected contract at this employer.
+  if(start&&arrival)arrivals.push(arrival);
   if((p.injuredUntil||0)>day||(p.suspended20||0)>day||
     w.nationalCamp?.end>=day&&modWorldInternationalDuty.awayOnDuty(w,p))unavailable.push(p);
  }
@@ -588,17 +601,17 @@ function roster42(w,t,offset=0,pending41){
   if(years&&p.loan){
    if(!p.loan.must28){departures.push(p);continue}
    const d=p.loan.agreed17;
-   add({...p,loan:undefined,week17:d.weekly,contract:d.years+1});
+   add(signedRole42(p,d),1,null);
   }else add(p)
  }
  if(years)for(const p of modWorldLoans.onLoan22(w,t)){
-  if(p.contract>years&&!p.loan.must28)add(p,1)
+  if(p.contract>years&&!p.loan.must28)add(homeRole42(p),1,p)
  }
  if(years)for(const p of summerRoster42(w,t))add(p,1);
  for(const x of book.incoming){
   if(x.start>day)continue;
   const p=w.teams[x.from]?.roster.find(a=>a.id===x.id);
-  if(p)add({...report9(w,t,p),contract:x.years+1,week17:x.weekly},1)
+  if(p)add(signedRole42(report9(w,t,p),x),1)
  }
  return {players,unavailable,arrivals,departures,day};
 }
@@ -660,13 +673,13 @@ function allocation42(t,players,load,rotation){
 }
 function minutes42(w,t,p,role,scenario,pending41){
  if(t.outside42){
-  const next=scenario==='next'||w.day>=164||w.finished;
-  const group=(next?externalFuture42(w,t):t.roster).filter(x=>!x.young42&&x.id!==p.id&&(next||!(x.injuredUntil>w.day)));
-  const binding=next&&modWorldMarket.agreement14(w,p);
-  const share=binding?.summer42&&binding.to!==t.id?0:allocation42(t,[...group,p],0,t.board20.youth).find(x=>x.p===p).share;
-  const games=modWorldCompetitions.leagueDays.filter(d=>next||d>=w.day).length;
-  const expected=share>.88?7:share>.72?6:share>.56?5:share>.43?4:share>.3?3:p.age>21?2:share>.12?1:0;
-  return {games,next,minutes:games*90*share,share,credibility:unit14(1-Math.max(0,modWorldDeals.target17[role??expected]-share)),role:expected}
+  const next=scenario==='next'||scenario!=='now'&&(w.day>=164||w.finished);
+  const group=(next?externalFuture42(w,t):t.roster).filter(x=>!x.young42&&x.id!==p.id);
+  const signed=next&&modWorldMarket.agreement14(w,p);
+  const days=modWorldCompetitions.leagueDays;
+  const dates=next?days:days.filter(d=>d>=w.day);
+  const offset=next?(epoch16({year:w.year+1})-epoch16(w))/86400000:0;
+  return playingTime42(w,t,p,role,group,signed,next,dates,offset,0,t.board20.youth);
  }
  const plan=plans14(w,t);
  const late=w.finished||!w.custom&&w.day>=164;
@@ -688,11 +701,18 @@ function minutes42(w,t,p,role,scenario,pending41){
   dates=future?[]:fixtures14(w,t).filter(f=>(f.h===t.id||f.a===t.id)&&!f.sc&&!f.withdrawn22&&f.day>=w.day).map(f=>f.day).sort((a,b)=>a-b);
  }
  const group=base.players.filter(a=>a.id!==p.id);
+ const load=calendar.peak+.35*calendar.workload;
+ return playingTime42(w,t,p,role,group,signed,future,dates,future?base.day:0,load,plan.rotation);
+}
+// Identical checks for employers with fixtures and employers estimating
+// minutes on local playing dates. A pledge affects credibility, never the
+// number of places, ranking of a player, or actual lineup.
+function playingTime42(w,t,p,role,group,signed,future,dates,offset,load,rotation){
  const promised=group.reduce((n,x)=>n+(modWorldDeals.target17[x.mood17?.role]||0),0);
  if(!signed||signed.to===t.id||!future)group.push(p);
- const load=calendar.peak+.35*calendar.workload;
- const offset=future?base.day:0;
+ const released=t.outside42&&w.nationalCamp?.released42;
  const unavailable=x=>Math.max(x.injuredUntil||0,x.suspended20||0,
+   released?.day===w.day&&released.ids.includes(x.id)?w.day+1:0,
    w.nationalCamp&&modWorldInternationalDuty.awayOnDuty(w,x)?w.nationalCamp.end+1:0);
  const parts=[0];
  for(const x of group){
@@ -707,7 +727,7 @@ function minutes42(w,t,p,role,scenario,pending41){
  for(let i=0;i<parts.length-1;i++){
   const day=dates[parts[i]]+offset;
   const present=group.filter(x=>unavailable(x)<=day);
-  const rows=allocation42(t,present,load,plan.rotation);
+  const rows=allocation42(t,present,load,rotation);
   minutes+=90*(parts[i+1]-parts[i])*(rows.find(x=>x.p.id===p.id)?.share||0);
  }
  const games=dates.length,share=games?minutes/(games*90):0;

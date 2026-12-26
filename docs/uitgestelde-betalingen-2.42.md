@@ -25,3 +25,15 @@ Een aanbod van een andere partij levert geen extra beslisdag op. De speler kan d
 - `tests/clausulebedragen42.test.mjs` vergelijkt een volgend bod met en zonder eerdere premie. De test bewaart de ondertekende transfer, herlaadt, annuleert of laat de speler aansluiten en controleert de afrekening.
 - `tests/payment-choice42.test.mjs` toetst onder meer een identiek openingsbod, een tegenvraag, een afkoopprijs, betalingsruimte, risico en de uitkomst van een play-off.
 - `tests/expiring-callback42.test.mjs` controleert een eerdere voorwaardelijke inschrijving met een club binnen en een werkgever buiten de acht landen. Dezelfde speler wordt bekeken als trainer en als eigenaar. Een ingetrokken bod, een verkeerd seizoen en een inmiddels andere werkgever leveren geen uitnodiging via dat oude dossier op.
+
+## Wie heeft al een rol afgesproken?
+
+De voorstelling van het volgende seizoen volgt per speler de getekende afspraak. De koper kent na ondertekening zowel het loon als de rol. Hij blijft voor de kwaliteiten van een aanwinst aangewezen op de scouting. Iemand die pas in het volgende venster komt kan vandaag geen geblesseerde speler vervangen.
+
+Een speler die na huur terugkeert, telt bij zijn werkgever mee met de daar geldende rol. Bij een bindende koop telt hij bij de koper met de nieuw afgesproken rol. Bij een open optie blijft het onzeker of er een permanente overstap komt. De prognose rekent de speler in dat geval tot de terugkerende spelers bij zijn contractclub. De echte registratie blijft tot aan de overdracht ongewijzigd.
+
+De werkgever kan nog altijd verschillende spelers een grote rol aanbieden. De speler weegt bij zo'n aanbod mee hoeveel vertrouwen hij heeft in de toezeggingen en hoeveel speeltijd anderen op dat moment al verwachten. De computer en de gebruiker beslissen zelf over een bod. De belofte verandert geen opstelling of wedstrijdresultaat en dwingt niemand om te tekenen.
+
+Voor externe werkgevers gelden dezelfde afwegingen over beloofde rollen. Hun kalender bevat geschatte lokale speeldagen waarop beschikbare spelers ervaring kunnen opdoen. Een schorsing, blessure of oproep kan een deel daarvan kosten. Het spel houdt die schatting apart van gespeelde officiële wedstrijden.
+
+De controle in `tests/role-book42.test.mjs` vergelijkt een latere overstap met een voorcontract, wisselt de rol zonder de speler te wijzigen, controleert de thuiskomst, de verplichte koop en het einde van een contract en toetst een externe werkgever op dezelfde afweging.

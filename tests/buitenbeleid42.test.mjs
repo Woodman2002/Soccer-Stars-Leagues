@@ -37,13 +37,22 @@ test('Dezelfde selectie zoekt anders bij aflopende contracten, ouderdom, zwakke 
 test('Een uitgeleende prof dekt alleen de latere opvolging bij doorlopend contract',()=>{
  const {w,t,pros,study}=scenario();
  const returning=pros[0];t.roster.splice(0,1);
- returning.loan={owner:t.id,share:1,year:w.year};
+ returning.loan={owner:t.id,share:1,year:w.year,outside42:true,homeRole42:1};
+ D.reset17(returning,7,'c0',w.year);
  w.teams.c0.roster.push(returning);
  t.outgoing42=[{id:returning.id,share:1,weekly:returning.week17}];
  const plan=study();
- assert.ok(!plan.need.players.includes(returning));assert.ok(plan.need.next.includes(returning));
+ const same=p=>p.id===returning.id;
+ assert.ok(!plan.need.players.some(same));
+ // A projection has the player's identity but the role at the parent
+ // club. It must not move or mutate the live registration at the tenant.
+ const future=plan.need.next.filter(same);
+ assert.equal(future.length,1);assert.equal(future[0].mood17.role,1);
+ assert.equal(future[0].loan,undefined);assert.equal(returning.mood17.role,7);
+ assert.ok(w.teams.c0.roster.includes(returning));
+ assert.equal(returning.loan.owner,t.id);
  returning.contract=1;
- const risk=study();assert.ok(!risk.need.next.includes(returning));
+ const risk=study();assert.ok(!risk.need.next.some(same));
  assert.equal(plan.need.depth.expected,risk.need.depth.expected);
 });
 test('De gevraagde transfersom kan omhoog na een te laag buitenlands bod, zonder privéminimum of directe overstap',()=>{
