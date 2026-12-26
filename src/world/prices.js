@@ -299,6 +299,27 @@ function askingPrice(w,club,p,resale=0,buyer=null){return terms28(w,club,p,resal
 function closed17(w,club,p,buyer){
  return !!club&&(!modWorldDeals.sellerOpen11(w,club,p,buyer)||!promised42(w,club,p,buyer)&&terms28(w,club,p).replace);
 }
+// Estimate the sporting condition from information available to both
+// parties. The licence decision and the invoice still happen separately.
+function promotionView42(w,t){
+ const {country,division}=t;
+ if(!division||t.pending22||t.withdrawn22===w.year||t.insolvent22)return 0;
+ const final=w.pyramid?.[country]?.[division];
+ if(final){
+  if(final[0]===t.id)return division<4||final.length>=2?1:0;
+  if(final[1]!==t.id)return 0;
+  const game=w.fixtures.find(f=>f.type==='playoff'&&f.code===country&&f.stage===division-1&&f.a===t.id);
+  if(!game)return 0;
+  if(game.winner)return Number(game.winner===t.id);
+ }
+ const level=w.strength[country]?.[division];
+ if(!Number.isFinite(level))return 0;
+ const prior=unit28(((t.rep20?.sport??level)-level+8)/24);
+ const row=modWorldCompetitions.standings(w,country,division).find(r=>r.id===t.id);
+ if(!row?.gp)return prior;
+ const form=unit28(row.pts/(3*row.gp));
+ return (4*prior+row.gp*form*form)/(4+row.gp);
+}
 function acceptance28(w,t,p,buyer,o){
  const x=terms28(w,t,p,o.sellOn||0,buyer);
  // The invoice is the actual amount agreed. A seller can only credit
@@ -307,8 +328,7 @@ function acceptance28(w,t,p,buyer,o){
  const bonus=o.flags?.extra===true?modWorldDeals.promotionOffer42(buyer,p):o.flags?.extra;
  let xtra=0;
  if(buyer.division>0&&Number.isSafeInteger(bonus)&&bonus>0){
-  const level=w.strength[buyer.country]?.[buyer.division];
-  const chance=unit28(((quality(buyer)??level)-level+8)/24);
+  const chance=promotionView42(w,buyer);
   const receipts=modWorldFinance.middlePrize41(w,buyer,buyer.division-1);
   const cover=Math.max(0,Math.min(x.floor,receipts||0));
   if(cover&&chance)xtra=chance*cover*(bonus/(bonus+cover));
@@ -396,5 +416,5 @@ function buyerLimit28(w,t,p){
  const d=modWorldMarket.deferred14(w,'club')?modWorldRecruitment.opening14(w,t):modWorldRecruitment.view14(w,t);
  return ceiling28(w,t,modWorldRecruitment.report9(w,t,p),d,modWorldRecruitment.recruitmentNeed(t,d));
 }
-return {openingFee42,stepUp42,promised42,refusesStep42,publicAsk42,leads42,alternatives42,recent28,askingPrice,position,closed17,terms28,acceptance28,ceiling28,buyerLimit28,urgency28,measure28,refresh28,follow28,bond28,remember28,moved28,clause28};
+return {promotionView42,openingFee42,stepUp42,promised42,refusesStep42,publicAsk42,leads42,alternatives42,recent28,askingPrice,position,closed17,terms28,acceptance28,ceiling28,buyerLimit28,urgency28,measure28,refresh28,follow28,bond28,remember28,moved28,clause28};
 })();

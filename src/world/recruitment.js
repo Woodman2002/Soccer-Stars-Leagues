@@ -1082,6 +1082,18 @@ function spread42(build,fit,now,weekly){
  const atRisk=Math.max(0,build.places*Math.max(cash,pay)-1);
  return fit/(1+atRisk*build.priority);
 }
+// A promotion clause exchanges a lower guaranteed payment for a share of
+// the upside. Size it from the actual negotiation and the buyer's own
+// appraisal of this job, not an identical payroll-sized bid for every reserve.
+function sharedUpside42(buyer,p,first,ask,limit){
+ const capacity=modWorldDeals.promotionOffer42(buyer,p);
+ const b=buyer.board20;
+ const stake=Math.min(limit,ask)*(b.ambition+b.risk)/(1+b.finance);
+ if(!(capacity>0&&stake>0&&ask>first))return 0;
+ // A large gap is harder to bridge, even for an ambitious buyer.
+ const gap=ask-first;
+ return Math.round(capacity*stake/(capacity+stake)*gap/(gap+first*b.finance));
+}
 // A seller can quote a different price for delayed payment. Reopen
 // only the funding question, never a personal refusal. The shortlist
 // sees one viable offer and uses the full price to value the investment.
@@ -1090,17 +1102,38 @@ function payment42(w,buyer,seller,p,terms,assess){
  const release=seller?modWorldPrices.clause28(p):Infinity;
  for(const plan of alternate?[split,!split]:[split]){
   if(plan&&(!seller||first>=release))continue;
-  let fee=first;
+  let fee=first,extra=0;
   if(seller&&!requested){
-   const answer=modWorldPrices.acceptance28(w,seller,p,buyer,{sellOn,flags:{split:plan,extra:conditional}});
+   const quote=bonus=>modWorldPrices.acceptance28(w,seller,p,buyer,{sellOn,flags:{split:plan,extra:bonus}});
+   const answer=quote(0);
    // An agent reports acceptance or a counter. The confidential minimum
    // is never the amount of the club's revised bid.
-   if(answer.min>fee)fee=Math.min(limit,answer.ask);
-   if(answer.min>fee||plan&&fee>=release)continue;
+   if(answer.min>first){
+    fee=Math.min(limit,answer.ask);
+    const plain=answer.min<=fee&&(!plan||fee<release);
+    const bonus=conditional&&sharedUpside42(buyer,p,first,answer.ask,limit);
+    if(bonus){
+     const revised=quote(bonus);
+     const bid=revised.min<=first?first:Math.min(limit,revised.ask);
+     const share=modWorldPrices.promotionView42(w,buyer);
+     const risk=buyer.board20.risk,finance=buyer.board20.finance;
+     const exposure=share===1?bonus:bonus*(share+(1-share)*finance)*(1-risk);
+     // Keep the all-cash counter if the saving is not worth the risk.
+     // The ordinary financial review still sees the entire conditional sum.
+     if(revised.min<=bid&&bid<release&&(!plain||fee-bid>exposure)){
+      fee=bid;extra=bonus;
+     }
+    }
+    if(!plain&&!extra)continue;
+   }
+  }else if(seller&&requested&&conditional&&terms.ask>first&&modWorldPrices.promotionView42(w,buyer)>0){
+   // A listed price is public. Only the owner can judge this package.
+   extra=sharedUpside42(buyer,p,first,terms.ask,limit);
   }
+  if(plan&&fee>=release)continue;
   const now=plan?Math.ceil(fee/2):fee;
   const review={};
-  const choice=assess({fee,now,plan},review);
+  const choice=assess({fee,now,plan,...(extra?{extra}:{})},review);
   if(choice)return choice;
   if(!['cash','permit','budget','strategy'].includes(review.rejection))break;
  }
@@ -1193,12 +1226,13 @@ function responses42(w,outside=false){
    const p=seller?.roster.find(a=>a.id===o.id);
    if(!M.preOpen42(w,p)||M.agreement14(w,p))continue;
    seen.add(o.id);
+   const contacts=M.expiryLeads42(w,seller,p,w.day);
    let live;
    for(const t of candidates){
     if(t===seller||t.insolvent22)continue;
     const report=t.eyes29?.[o.id];
     const studied=report&&report[0]===w.year&&report[1]<w.day&&report[2]===o.from;
-    if(!studied&&!(w.follow28?.[o.id]?.[t.id]>=w.day))continue;
+    if(!studied&&!contacts.has(t.id)&&!(w.follow28?.[o.id]?.[t.id]>=w.day))continue;
     if(w.preBids42.some(x=>x.id===o.id&&x.to===t.id)||modWorldDeals.linked21(w,t.id,o.from))continue;
     // Validate the player's actual alternatives, including funding.
     // The inviting agent passes only the player's identity to the desk.
@@ -1444,7 +1478,7 @@ function desks14(w,r,mid,humanId){
    const alternate=!!seller&&!deferred&&b.debt>.4&&seller.cash>0&&fee>0&&fee<release;
    const split=alternate&&fee>buyer.cash*.33;
    const sellOn=seller&&fee>0&&!human&&report.age<25&&b.growth<policy.finance&&fee<release?(policy.finance>.7?20:10):0;
-   const conditional=seller&&fee>0&&buyer.division>0&&b.ambition>.6&&fee<release;
+   const conditional=seller&&fee>0&&buyer.division>0&&fee<release;
    const next=deferred?projectedPlayer14(w,buyer,report,policy,forecast.entry,forecast.until):null;
    const observed=next?.player||report;
    const group=forecast.roster||buyer.roster;
@@ -1464,11 +1498,11 @@ function desks14(w,r,mid,humanId){
    // already competing for the role lowers the attraction of doubling up.
    const costOfWait=deferred?forecast.wait/138*policy.finance:0;
    const crowd=deferred?forecast.incoming.filter(x=>x.profile===observed.profile).length*(1+policy.insight):0;
-   const choice=payment42(w,buyer,seller,p,{first:fee,limit,split,alternate,requested,sellOn,conditional},({fee,now,plan},review)=>{
+   const choice=payment42(w,buyer,seller,p,{first:fee,ask,limit,split,alternate,requested,sellOn,conditional},({fee,now,plan,extra},review)=>{
     if(buyer.cash-pending-reserve<now){review.rejection='cash';a.priced++;return}
     const fit=mistake*6+relationship*.047+availability+recruitScore(buyer,observed,0,need)+Math.min(3,priority)*.85+(observed.age<23?(b.youth-.4)*2+(staff.youth-buyer.manager)/25:0)+((p.mood17?.state===3||p.mood17?.request==='Transfer')?1.8:0)+(observed.profile&&!group.some(x=>x.profile===observed.profile)?1.2:0)+(mid&&forecast.thin?urgency*(1-policy.insight)*policy.ambition:0)-costOfWait-crowd;
     if(fit>=0&&(choices.length<reach20||fit>choices.at(-1).fit)){
-     const flags={split:plan,extra:!!conditional,release:buyer.change20>0,adjust:b.finance>.6,extend:p.age<23&&b.youth>.6,appearance:p.age>30&&buyer.cash>fixed,
+     const flags={split:plan,extra:extra||0,release:buyer.change20>0,adjust:b.finance>.6,extend:p.age<23&&b.youth>.6,appearance:p.age>30&&buyer.cash>fixed,
        promotion:buyer.division>0&&b.ambition>.6,title28:b.ambition>.65,europe28:b.europe>.5&&buyer.division===0,
        goal28:report.power>need.q&&b.immediate>.5,buyout:p.age<24&&b.risk>policy.finance};
      if(b.finance>b.risk&&p.age<25)flags.sign28=Math.round(wage(observed)*(1+policy.ambition));

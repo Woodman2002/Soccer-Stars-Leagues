@@ -361,8 +361,15 @@ function financeYear10(w,t){
   }
  }
 }
+// Delayed purchases stay in the transfer book until registration.
+// processForward14 removes the agreement before issuing its one invoice.
+// No income for the seller or deduction from the buyer's escrow is due yet.
+function promisedPromotion42(w,t){
+ if(!w.forward14?.length)return 0;
+ return modWorldMarket.commitments14(w,t).incoming.reduce((sum,x)=>sum+(x.options20?.extra||0),0);
+}
 function balance9(w,t){
- let due=0,claim=0,optional=0;
+ let due=0,claim=0,optional=promisedPromotion42(w,t);
  for(const x of w.globe20?.bills||[]){
   if(!billDue29(w,x)){if(x.conditional&&x.year>w.year&&x.to===t.id)optional+=x.amount;continue}
   if(x.to===t.id)due+=x.amount;
@@ -1454,7 +1461,7 @@ function commitment42(w,t,p=null,terms={},budget){
  const options=t.roster.filter(q=>q.id!==p?.id&&q.loan?.option!=null&&!q.loan.must28).map(q=>q.loan);
  if(terms.loan&&terms.option!=null&&!terms.must28)options.push({...terms,agreed17:terms});
  const addOns=c=>c?(c.title28||0)+(c.europe28||0)+(c.promotion||0):0;
- const invoices=new Map([[1,nextBills]]),conditional=new Map([[1,terms.options20?.extra||0]]);
+ const invoices=new Map([[1,nextBills]]),conditional=new Map([[1,promisedPromotion42(w,t)+(terms.options20?.extra||0)]]);
  for(const bill of w.globe20?.bills||[])if(bill.to===t.id){
   const n=Math.max(summer?1:0,bill.year-w.year);
   const book=billDue29(w,bill)?invoices:conditional;

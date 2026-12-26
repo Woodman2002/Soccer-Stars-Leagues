@@ -91,6 +91,15 @@ function preDrop42(w,t,id){
  if(!(i>=0)||employerPre42(w,t.id)!==t)return false;
  w.preBids42.splice(i,1);return true;
 }
+// A conditional enquiry is a known contact, never a binding bid.
+// Share only the club identity. An agent cannot disclose its terms.
+function expiryLeads42(w,seller,p,before=Infinity){
+ const leads=new Set();
+ if(seller.outside42)for(const o of w.expiring42||[]){
+  if(o.expiry&&o.year===w.year&&o.day<before&&o.id===p.id&&o.from===seller.id)leads.add(o.to);
+ }
+ return leads;
+}
 // A contract that clears the player's minimum is a live option. It is
 // still possible to let it expire and look for another job. Compare the
 // best available offer with that risk, using only information known today.
@@ -110,9 +119,7 @@ function preferenceOpen42(w,p,seller,buyer,deal,bidders=[]){
  // A lead is only a reason for optimism. Do not count the bidders whose
  // offers the player is deciding on, or confidential scouting reports.
  const contacts=new Set(D.liveInterest42(w,buyer,p));
- if(seller.outside42)for(const o of w.expiring42||[]){
-  if(o.year===w.year&&o.id===p.id&&o.from===seller.id)contacts.add(o.to);
- }
+ for(const id of expiryLeads42(w,seller,p))contacts.add(id);
  contacts.delete(seller.id);
  contacts.delete(buyer.id);
  for(const x of bidders)contacts.delete(x.buyer.id);
@@ -154,6 +161,13 @@ function preBid42(w,buyer,seller,p,bid){
   if((confidence+u.patience)*(u.security+Math.min(1,doubt))>u.risk)
    clock.due=Math.min(end16(w),Math.max(clock.due,w.day+1));
   notifyDecision42(w,p,clock);
+  if(clock.due>w.day)for(const id of expiryLeads42(w,seller,p,w.day)){
+   const t=w.teams[id];
+   if(!t||t===buyer||!D.controls42(w,t)||clock.watchers.includes(t)||t.insolvent22||
+      banned(t,w.year)||D.linked21(w,id,seller.id))continue;
+   note(w,t.name+' · '+p.name+' overweegt een voorcontract. Je voorstel onder voorbehoud telt niet mee. Je kunt zelf een voorcontract bieden tot en met '+modWorldCareer.dateLabel(w,clock.due)+'.');
+   w.alert16=true;
+  }
  }
  const {weekly,sign,role,years}=bid;
  const row={year:w.year,day:w.day,due:clock.due,id:p.id,name:p.name,from:seller.id,to:buyer.id,weekly,sign,role,years};
@@ -1546,5 +1560,5 @@ function annual(w,positions={},humanId=w.unemployed20?null:w.club,coachClaims34)
  }
 }
 
-return {activeSale42,feeRace42,declinedBid42,preOpen42,preCheck42,preFunds42,preDrop42,preBid42,preAlternatives42,summers42,resolvePre42,arrivePre42,endPre42,clearPre42,tie42,openingDuration42,openingJob42,openingExit42,tender28,finalReview42,alternatives42,updateLeagues,improve29,hold28,resolve28,live28,decision42,canBuy14,deferred14,agreement14,commitments14,schedule14,processForward14,cancelClub14,standing14,strongest14,lost14,bidDates14,intake12,youthScore14,wageCover11,canPromoteYouth11,permitBid11,survey21,scouting20,guess20,profile42,logBid,acceptCounter,annual,cash,initialFreeAgents,note,offer,renew,renewalTerms,optionTerms42,extendOption,revisedBid,saleQuote,scout,sell,settleOffers,shortlist,windowOpen,youth};
+return {expiryLeads42,activeSale42,feeRace42,declinedBid42,preOpen42,preCheck42,preFunds42,preDrop42,preBid42,preAlternatives42,summers42,resolvePre42,arrivePre42,endPre42,clearPre42,tie42,openingDuration42,openingJob42,openingExit42,tender28,finalReview42,alternatives42,updateLeagues,improve29,hold28,resolve28,live28,decision42,canBuy14,deferred14,agreement14,commitments14,schedule14,processForward14,cancelClub14,standing14,strongest14,lost14,bidDates14,intake12,youthScore14,wageCover11,canPromoteYouth11,permitBid11,survey21,scouting20,guess20,profile42,logBid,acceptCounter,annual,cash,initialFreeAgents,note,offer,renew,renewalTerms,optionTerms42,extendOption,revisedBid,saleQuote,scout,sell,settleOffers,shortlist,windowOpen,youth};
 })();

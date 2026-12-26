@@ -169,3 +169,44 @@ test('Na een persoonlijke tegenvraag ligt ook een overgenomen voorstel vast in h
  }
  assert.ok(S.validWorld(reload(w)));
 });
+
+test('Een uitgestelde aankoop houdt het promotierisico zichtbaar van handtekening tot betaling of annulering',()=>{
+ for(const controlled of [true,false]){
+  const w=world(),b=w.teams.c8,s=w.teams.c0,p=s.roster[7];
+  w.club=controlled?b.id:"c3";
+  b.cash=500000;w.day=51;
+  const amount=256,price=P.askingPrice(w,s,p,0,b);
+  const x=D.aiDeal(w,b,p,s,price,0,{extra:amount},price,p,{});
+  assert.ok(x);
+  assert.ok(M.schedule14(w,b,s,p,price,x,0));
+  const copy=reload(w),t=copy.teams[b.id];
+  const plain=reload(copy);
+  plain.forward14[0].options20.extra=0;
+  const subject=plain.teams.c2.roster.at(-1);
+  const second={fee:10,weekly:3,years:2,options20:{extra:229}};
+  const next=F.commitment42(copy,t,copy.teams.c2.roster.at(-1),second);
+  const baseline=F.commitment42(plain,plain.teams[t.id],subject,second);
+  assert.equal(next.rows[1].conditional-baseline.rows[1].conditional,amount);
+  assert.equal(next.rows[1].conditional-F.commitment42(copy,t).rows[1].conditional,229);
+  assert.deepEqual(next.rows.map(r=>[r.cash,r.instalments]),baseline.rows.map(r=>[r.cash,r.instalments]));
+  assert.equal(next.reserved,baseline.reserved);
+  assert.equal(F.balance9(copy,t).optional,amount);
+  assert.equal(F.balance9(copy,copy.teams[s.id]).claim,0);
+  assert.equal(D.due20(copy,t),0);
+  M.cancelClub14(w,s);
+  assert.equal(F.balance9(w,b).optional,0);
+  assert.equal(b.cash,500000);
+  copy.day=164;M.processForward14(copy);M.processForward14(copy);
+  assert.equal(copy.forward14.length,0);
+  assert.equal(copy.globe20.bills.filter(row=>row.to===t.id).length,1);
+  assert.equal(F.balance9(copy,t).optional,amount);
+  assert.equal(D.due20(copy,t),0);
+  copy.year++;copy.day=1;
+  if(controlled)t.division--;
+  assert.equal(D.due20(copy,t),controlled?amount:0);
+  assert.equal(F.balance9(copy,t).optional,0);
+  D.day20(copy);
+  assert.equal(copy.teams[s.id].flows.term20||0,controlled?amount:0);
+  assert.equal(D.due20(copy,t),0);
+ }
+});
