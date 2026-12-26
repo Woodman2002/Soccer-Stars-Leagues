@@ -327,13 +327,34 @@ function preparing42(w,t){
  return !!t?.pending22&&t.founded21?.year===w.year&&!!w.owner21?.foundings?.includes(t.id)&&
   !t.insolvent22&&t.withdrawn22!==w.year&&t.licence?.action!=='bankrupt';
 }
+// A conversation can concern a later start. The calendar, facilities and
+// player's annual allowance are the same as for an actual booking.
+function blockFits42(w,club,p,attr,day){
+ if(!p||!club?.roster.includes(p)||w.custom||w.finished||day>end16(w)-28||
+    !Object.hasOwn(attributes,attr)||
+    club.pending22&&!preparing42(w,club)||club.absent9?.includes('training')||p.coverSlot!=null||
+    p.injuredUntil>day||p[attr]>=99||(p.trainingYear===w.year&&p.blocks>=2))return false;
+ return true;
+}
+function guidance42(w,club,p){
+ const plan=w.training?.club===club.id?w.training:club.course12;
+ const busy=plan&&!plan.completed12&&(plan.year==null||plan.year===w.year)&&plan.due>=w.day;
+ if(busy&&plan.id===p.id){
+  // A session already completed also counts after an injury. With none
+  // so far, the last session falls on the due date itself.
+  if(plan.due<=end16(w)&&((plan.trained21??7)>0||
+    plan.checked21!==plan.due&&!(p.injuredUntil>plan.due)&&!club.absent9?.includes('training')))return true;
+  // Closing an unproductive block still uses one of this year's places.
+  if(p.trainingYear===w.year&&p.blocks>=1)return false;
+ }
+ const start=Math.max(w.day,p.injuredUntil||0,busy?plan.due:0);
+ return p.age<=25&&Object.keys(attributes).some(attr=>blockFits42(w,club,p,attr,start));
+}
 // Shared execution for either coach. The booking itself, including
 // payment and the number of sessions, never depends on the controller.
 function bookTraining42(w,club,p,attr){
- if(!p||!club?.roster.includes(p)||w.custom||w.finished||w.day>end16(w)-28||modWorldDeals.world42(w)!==w||
-    !Object.hasOwn(attributes,attr)||w.training?.club===club.id||club.course12||
-    club.pending22&&!preparing42(w,club)||club.absent9?.includes('training')||p.coverSlot!=null||
-    p.injuredUntil>w.day||p[attr]>=99||(p.trainingYear===w.year&&p.blocks>=2))return false;
+ if(!blockFits42(w,club,p,attr,w.day)||modWorldDeals.world42(w)!==w||
+    w.training?.club===club.id||club.course12)return false;
  const fee=trainingFee(p);
  if(club.cash<fee||!modWorldLicence.permit11(w,club,'project',fee,0).ok)return false;
  const manual=!w.unemployed20&&w.club===club.id;
@@ -400,5 +421,5 @@ function completeTraining(w){
  note(w,'Trainingsrapport · '+p.name+' · '+attributes[plan.attr]+' · '+result+(plan.trained21==null?'':' · '+sessions+' sessies, '+plan.rest21+' rustmomenten'));
 }
 
-return {preparing42,completeTraining,scheduleTraining,bookTraining42,trainingFee,health21,finishBlock12,releaseTraining12};
+return {preparing42,completeTraining,scheduleTraining,bookTraining42,guidance42,trainingFee,health21,finishBlock12,releaseTraining12};
 })();

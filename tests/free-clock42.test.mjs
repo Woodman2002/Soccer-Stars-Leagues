@@ -90,9 +90,12 @@ test('Een direct getekend AI-bod doorloopt vanaf dezelfde voorgeschiedenis ook a
  let first;
  const hold=M.hold28;
  try{
-  M.hold28=(world,t,b)=>{
-   if(first||b.seller)return hold(world,t,b);
-   const before=structuredClone(world),held=hold(world,t,b);
+  // A concurrent round must keep its queue flag and complete list of
+  // contacts. Otherwise the observer turns one of the bids into a
+  // fictitious direct registration that the game never signs.
+  M.hold28=(world,t,b,...timing)=>{
+   if(first||b.seller||timing[0])return hold(world,t,b,...timing);
+   const before=structuredClone(world),held=hold(world,t,b,...timing);
    if(!held)first={before,id:b.p.id,buyer:t.id,deal:structuredClone(b.deal)};
    return held;
   };

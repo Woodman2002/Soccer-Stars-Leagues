@@ -133,6 +133,7 @@ function validCourse12(w,t,b){
   b.trained21+b.rest21<=7&&!b.completed12;
 }
 function clauses28(x){
+ if(x.step42!=null&&x.step42!==true||x.stepBroken42!=null&&(x.step42!==true||x.stepBroken42!==true))return false;
  return ['goal28','title28','europe28','sign28','releasePrice28','appearance','promotion','buyout','extra'].every(k=>x[k]==null||Number.isSafeInteger(x[k])&&x[k]>=0&&Number.isSafeInteger(x[k]*1000))
 }
 function validPlayer(p){
@@ -291,7 +292,7 @@ function validForward14(w,teams,reserved){
    !amount(d.fee)||!amount(d.signing)||!wage(d.weekly)||!natural10(d.role)||d.role>7||
    ![1,2,3,4].includes(d.years)||![0,10,20].includes(d.sellOn)||d.loan||d.split||d.dependent)return false;
   const x=d.options20;
-  if(!x||typeof x!=='object'||Array.isArray(x)||!clauses28(x)||x.split!==false||x.dependent||
+  if(!x||typeof x!=='object'||Array.isArray(x)||!clauses28(x)||x.step42!=null||x.split!==false||x.dependent||
      ![x.appearance,x.promotion,x.buyout,x.extra].every(amount)||
      ![x.adjust,x.release,x.extend].every(x=>typeof x==='boolean'))return false;
   const player=w.teams[d.from].roster.find(p=>p.id===d.id);

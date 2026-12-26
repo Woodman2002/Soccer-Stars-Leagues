@@ -33,7 +33,7 @@ function fill(sheet,x,years){
  for(const b of sheet.querySelectorAll('[data-clause20]')){
   const k=b.dataset.clause20;
   if(['split','extra','dependent'].includes(k))continue;
-  b.checked=!!x.flags[k];
+  b.checked=k==='step42'?x.flags.step42===true:!!x.flags[k];
  }
  for(const field of sheet.querySelectorAll('[data-bonus34]'))field.value=x.flags[field.dataset.bonus34]*1000||'';
 }

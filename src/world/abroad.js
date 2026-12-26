@@ -407,7 +407,7 @@ function check42(w,buyer,seller,p,bid){
  if(!buyer||!seller||!p||!seller.roster.includes(p)||buyer===seller||!seller.outside42&&!buyer.outside42||
     p.young42||p.loan||M.agreement14(w,p)||!p.contract||w.custom||!M.windowOpen(w)||w.finished)return no('Overstap is nu niet mogelijk.');
  if(!Number.isSafeInteger(fee)||fee<0||!Number.isSafeInteger(fee*1000))return no('Controleer de vergoeding.');
- let q;
+ let q,refusal=false;
  if(seller.outside42){
   if(!buyer.outside42&&(L.availablePlaces(w,buyer)<=0||buyer.insolvent22))return no('Er is geen vrije plaats.');
   const ask=quote42(w,seller,p,buyer,loan,share);
@@ -436,10 +436,11 @@ function check42(w,buyer,seller,p,bid){
   if(!D.controls42(w,seller)){
    const current=modWorldPrices.acceptance28(w,seller,p,buyer,{});
    if(fee<modWorldPrices.clause28(p)){
-    if(!D.sellerOpen11(w,seller,p)||current.replace)return no('De club houdt de speler.');
+    if(!D.sellerOpen11(w,seller,p,buyer)||current.replace&&!modWorldPrices.promised42(w,seller,p,buyer))return no('De club houdt de speler.');
     // A club open to negotiation can communicate its asking price
     // without disclosing the private minimum to the international desk.
     if(fee<current.min)return {reason:'De club vraagt een hogere vergoeding.',counter:current.ask};
+    refusal=modWorldPrices.refusesStep42(w,seller,p,buyer,fee,current);
    }
   }
  }
@@ -459,6 +460,9 @@ function check42(w,buyer,seller,p,bid){
   const review=modWorldFinance.commitment42(w,buyer,p,{fee:fee+q.fee,weekly:q.weekly,years:q.years,loan,share});
   if(!review.ok)return no(review.reason);
  }
+ // No consequences from an enquiry. Only the bidding desk can record
+ // a refusal, and only after the player and the financier agreed.
+ if(refusal)return {reason:'De club houdt de speler.',declinedStep42:true};
  // The parent continues to pay the contracted salary in every scenario.
  // Its absolute size is not an incentive to prefer a temporary move.
  const score=loan?q.benefit42:D.package42(buyer,p,q).score;
@@ -479,6 +483,7 @@ function submit42(w,buyer,seller,p,bid){
   return {expiry:true,reason:''};
  }
  const check=check42(w,buyer,seller,p,bid);
+ if(check.declinedStep42)D.declinedStep42(w,seller,p,buyer,bid.fee);
  if(check.reason)return check;
  const list=w.crossBids42??=[];
  const due=list.find(x=>x.id===p.id)?.due??Math.min(w.day+1+Math.round(D.persona20(p).patience*2),w.day<=26?26:end16(w));
@@ -502,8 +507,15 @@ function decide42(w,id,to,accept){
  }
  const i=w.crossBids42?.findIndex(x=>x.id===id&&x.to===to&&[x.from,x.to].includes(club)&&x.due>=w.day);
  if(!(i>=0)||!modWorldDeals.controls42(w,club))return false;
+ const offer=w.crossBids42[i];
+ if(offer.from===club&&!offer.loan){
+  const seller=w.teams[club],buyer=employer42(w,to),p=seller?.roster.find(x=>x.id===id);
+  if(p&&offer.fee>=modWorldPrices.clause28(p))return false;
+  if(!accept&&!offer.authorized&&offer.year===w.year&&modWorldPrices.promised42(w,seller,p,buyer)&&
+     check42(w,buyer,seller,p,offer).deal)modWorldDeals.declinedStep42(w,seller,p,buyer,offer.fee);
+ }
  if(!accept)w.crossBids42.splice(i,1);
- else if(w.crossBids42[i].from===club)w.crossBids42[i].authorized=true;
+ else if(offer.from===club)offer.authorized=true;
  else return false;
  return true;
 }
@@ -516,21 +528,27 @@ function settle42(w){
   const items=eligible.filter(o=>o.id===id),first=items[0];
   const seller=w.teams[first.from]||employer42(w,first.from);
   const p=seller?.roster.find(x=>x.id===id);
+  const refused=[];
   const bids=items.flatMap(o=>{
    if(!o.authorized||!p||o.from!==seller.id)return [];
    const buyer=w.teams[o.to]||employer42(w,o.to);
    const q=check42(w,buyer,seller,p,o);
+   if(q.declinedStep42)refused.push({buyer,o});
    return q.reason?[]:[{buyer,o,...q}];
   });
   const tie=x=>hash([w.seed,w.year,id,x.o.to,'keuze'].join('/'));
   bids.sort((a,b)=>b.score-a.score||b.o.fee-a.o.fee||tie(a)-tie(b));
   const winner=bids[0];
   for(const x of items)if(x!==winner?.o&&D.controls42(w,x.to))modWorldMarket.note(w,'Internationaal bod vervallen · '+(p?.name||id)+' · gewijzigde dekking, voorwaarden of een ander aanbod.');
-  if(!winner)continue;
+  if(!winner){
+   for(const {buyer,o} of refused)D.declinedStep42(w,seller,p,buyer,o.fee);
+   continue;
+  }
   const {buyer,o,deal}=winner,t=buyer.outside42?seller:buyer,ext=seller.outside42?seller:buyer;
   modWorldInternational.return21(w);
   if(!t.outside42)modWorldCareer.recover(w,t);
   const old=wage(p),fee=o.fee;
+  if(!o.loan&&p.terms20?.step42===true)D.keptStep42(w,seller,buyer,p);
   seller.roster.splice(seller.roster.indexOf(p),1);
   seller.cash=round(seller.cash+fee);buyer.cash=round(buyer.cash-fee-deal.fee);
   if(buyer.outside42)buyer.fees42=round((buyer.fees42||0)+deal.fee);
@@ -680,7 +698,11 @@ function buyers42(w){
    if(!open)continue;
    const ask=seller.outside42?quote42(w,seller,p,t):modWorldPrices.terms28(w,seller,p,0,t);
    const ceiling=Math.min(budget-52*report.week17,value(report)*(1+Math.tanh(fit/6)*t.board20.ambition));
-   const fee=Math.min(Math.floor(ceiling),Math.round(ask.ask*(.78+.22*r())));
+   const opening=Math.round(ask.ask*(.78+.22*r()));
+   const release=modWorldPrices.clause28(p);
+   // A human seller need not counter an underbid. A foreign buyer can
+   // activate the same affordable release as a domestic desk.
+   const fee=release<=ceiling&&release<=ask.ask?release:Math.min(Math.floor(ceiling),opening);
    if(fee<0||!fee&&ask.ask>0)continue;
    const q=contract42(w,t,seller,p,years);
    const deal=D.bid42(w,t,p,q,report,negotiation);

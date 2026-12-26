@@ -7,7 +7,8 @@ const {overall,value,wage}=modCorePlayers;
 // The arrival day belongs to one calendar. Bring the two rosters up to
 // date before moving this player, so neither the buyer's nor the seller's
 // last match date can give them additional rest or make them lose it.
-function handoff12(w,from,to,p,loan=false){
+function handoff12(w,from,to,p,loan=false,forward=false){
+ if(from&&to&&!loan&&!p.loan&&!forward&&p.terms20?.step42===true)modWorldDeals.keptStep42(w,from,to,p);
  if(from)modWorldCareer.recover(w,from);
  if(to&&to!==from)modWorldCareer.recover(w,to);
  if(loan)modWorldDeals.cycle12(w,p).loan=to.id;
@@ -54,13 +55,27 @@ function loanFee12(w,p,share,withOption=false,parent=null,club=null,review=null)
 // A loan ends with this season. The old calendar may still have real
 // club games after day 164. A new club can also register its first five
 // before the draw, which is exactly when it can first receive fixtures.
-function hasLoanFixtures14(w,t){
+function hasLoanFixtures14(w,t,from=w.day){
  if(!t||w.finished||w.custom||t.insolvent22||t.withdrawn22===w.year)return false;
  // Voluntarily skipping the entire competitive year also rules out a
  // season loan, even when the new club has booked exhibition games.
- if(t.pending22)return t.founded21?.wait42!==w.year&&t.division===4&&w.day<modWorldCompetitions.cupDays[0];
- return modWorldRecruitment.fixtures14(w,t).some(f=>!f.sc&&!f.withdrawn22&&f.type!=='intl'&&f.day>=w.day&&
+ if(t.pending22)return t.founded21?.wait42!==w.year&&t.division===4&&from<modWorldCompetitions.cupDays[0];
+ return modWorldRecruitment.fixtures14(w,t).some(f=>!f.sc&&!f.withdrawn22&&f.type!=='intl'&&f.day>=from&&
   f.day<=end16(w)&&(f.h===t.id||f.a===t.id));
+}
+// The promise needs a legal registration day and a possible borrower
+// with football left to play. Interest, price and consent may still change.
+function loanCalendar42(w,owner,p,days){
+ if(w.finished||w.custom)return false;
+ const limit=Math.min(end16(w),w.day+days);
+ let from=Math.max(w.day,p.injuredUntil||0);
+ while(from<=limit&&!modWorldMarket.windowOpen({day:from}))from++;
+ if(from>limit)return false;
+ const available=t=>t&&t!==owner&&!banned(t,w.year)&&!modWorldDeals.linked21(w,owner.id,t.id)&&
+  !t.insolvent22&&t.withdrawn22!==w.year;
+ if(w.fixtures.some(f=>!f.sc&&!f.withdrawn22&&f.type!=='intl'&&f.day>=from&&f.day<=end16(w)&&
+    [f.h,f.a].some(id=>{const t=w.teams[id];return available(t)&&!t.pending22})))return true;
+ return from<modWorldCompetitions.cupDays[0]&&Object.values(w.teams).some(t=>t.pending22&&available(t)&&hasLoanFixtures14(w,t,from));
 }
 // A purchase is a separate promise from a recall right. The default for
 // agreements predating these fields is the original full escrow.
@@ -1015,5 +1030,5 @@ function reviewLoanOptions(w){
  return messages;
 }
 
-return {resources42,pathway42,foregone42,valid42,securityDemand42,returns42,security42,triggers42,deposit42,upfront42,due42,clauses42,budget42,settlement42,mutual42,resolve42,tenant42,matches42,preference42,interest42,review42,canLend29,priced28,deposit28,optionDeal14,refund27,sign27,offer27,labels27,progress27,eligible27,talk27,end27,controlled27,review27,memory27,optionDay14,optionPermit14,hasLoanFixtures14,handoff12,loanFee12,loanPermit11,loanChange22,onLoan22,availablePlaces,borrow,buyLoan,lend,loanDestinations,loanTerms,outgoingLoans,returnLoans,reviewLoanOptions};
+return {resources42,pathway42,foregone42,valid42,securityDemand42,returns42,security42,triggers42,deposit42,upfront42,due42,clauses42,budget42,settlement42,mutual42,resolve42,tenant42,matches42,preference42,interest42,review42,canLend29,priced28,deposit28,optionDeal14,refund27,sign27,offer27,labels27,progress27,eligible27,talk27,end27,controlled27,review27,memory27,optionDay14,optionPermit14,loanCalendar42,hasLoanFixtures14,handoff12,loanFee12,loanPermit11,loanChange22,onLoan22,availablePlaces,borrow,buyLoan,lend,loanDestinations,loanTerms,outgoingLoans,returnLoans,reviewLoanOptions};
 })();

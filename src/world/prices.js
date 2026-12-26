@@ -43,7 +43,32 @@ function leads42(w,t){
  return rows;
 }
 const unit28=x=>Math.min(1,Math.max(0,x));
+// A sporting promise concerns a destination. It never sets a price
+// or changes an existing release or relegation clause.
+function stepUp42(w,seller,buyer){
+ if(!w||!seller||!buyer||buyer===seller||buyer.id===seller.id)return false;
+ if(!buyer.outside42&&!seller.outside42&&buyer.country===seller.country&&buyer.division<seller.division)return true;
+ const champions=w.entries?.[0];
+ if(champions?.includes(buyer.id)&&!champions.includes(seller.id))return true;
+ if(!(buyer.prestige>seller.prestige))return false;
+ const level=t=>t.outside42?t.market42:w.strength?.[t.country]?.[t.division];
+ const from=level(seller),to=level(buyer);
+ if(Number.isFinite(from)&&Number.isFinite(to)&&to>from)return true;
+ const strength=t=>{
+  const roster=t.roster.filter(x=>!x.young42&&x.coverSlot==null);
+  return roster.length>=5?quality({roster}):null;
+ };
+ const home=strength(seller),away=strength(buyer);
+ return home!=null&&away!=null&&away>home;
+}
 const clause28=p=>Math.min(p.exit20||Infinity,p.terms20?.buyout||Infinity);
+const promised42=(w,s,p,buyer)=>p?.terms20?.step42===true&&stepUp42(w,s,buyer);
+// Listening, agreeing on a price and actually releasing a player are
+// separate. Only a genuine buyout overrides the final sporting decision.
+function refusesStep42(w,s,p,buyer,fee,terms){
+ if(!promised42(w,s,p,buyer)||fee>=clause28(p)||modWorldDeals.controls42(w,s))return false;
+ return terms.replace||!modWorldDeals.combinedSale42(w,s,p,new Map([[p.id,{buyer,best:{p,fee}}]]));
+}
 function measure28(w,t,p,f,x,weight){
  if(x.grade==null||!(x.minutes>0))return;
  // A disc can spend a full match waiting for its first move. Allow
@@ -225,7 +250,10 @@ function terms28(w,club,p,resale=0,buyer=null,pos=position(w,club,p)){
  const alternatives=coverList.filter(level=>level>=r-plan.rotation*5).length;
  const shortage=unit28((gap+need)/(1+alternatives)+Math.max(0,d.pressure));
  const risk=retention*(1+time*shortage*(1+plan.insight))*(1-distress*plan.finance);
- const loss=starter&&term>0&&!want&&risk>5+plan.risk*8+(1-plan.insight)*3;
+ // The reputational cost of breaking the promise can change a veto,
+ // without discounting the replacement cost used in the market price.
+ const consideration=promised42(w,club,p,buyer)?1+plan.insight*b.patience:1;
+ const loss=starter&&term>0&&!want&&risk/consideration>5+plan.risk*8+(1-plan.insight)*3;
  const replace=loss&&clause28(p)===Infinity&&!modWorldDeals.recoverySale11(w,club);
  const outlook=talent?Math.log1p(growth*.08*term*plan.youth):0;
  const saving=modCorePlayers.wage(p)*52/Math.max(1,modCorePlayers.valueFrom(r));
@@ -262,8 +290,8 @@ function terms28(w,club,p,resale=0,buyer=null,pos=position(w,club,p)){
  return {floor,ask,replace,listed,margin,affinity,market};
 }
 function askingPrice(w,club,p,resale=0,buyer=null){return terms28(w,club,p,resale,buyer).ask}
-function closed17(w,club,p){
- return !!club&&(!modWorldDeals.sellerOpen11(w,club,p)||terms28(w,club,p).replace);
+function closed17(w,club,p,buyer){
+ return !!club&&(!modWorldDeals.sellerOpen11(w,club,p,buyer)||!promised42(w,club,p,buyer)&&terms28(w,club,p).replace);
 }
 function acceptance28(w,t,p,buyer,o){
  const x=terms28(w,t,p,o.sellOn||0,buyer);
@@ -316,5 +344,5 @@ function buyerLimit28(w,t,p){
  const d=modWorldMarket.deferred14(w,'club')?modWorldRecruitment.opening14(w,t):modWorldRecruitment.view14(w,t);
  return ceiling28(w,t,modWorldRecruitment.report9(w,t,p),d,modWorldRecruitment.recruitmentNeed(t,d));
 }
-return {publicAsk42,leads42,alternatives42,recent28,askingPrice,position,closed17,terms28,acceptance28,ceiling28,buyerLimit28,urgency28,measure28,refresh28,follow28,bond28,remember28,moved28,clause28};
+return {stepUp42,promised42,refusesStep42,publicAsk42,leads42,alternatives42,recent28,askingPrice,position,closed17,terms28,acceptance28,ceiling28,buyerLimit28,urgency28,measure28,refresh28,follow28,bond28,remember28,moved28,clause28};
 })();

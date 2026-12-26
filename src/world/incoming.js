@@ -65,6 +65,19 @@ function acceptInterest(w,percentage=0){
  const ok=sell(w,o.id,null,percentage);
  reviewInterest(w);return ok;
 }
+// An explicit refusal from the manager or owner. Test the original
+// offer again on the same desk before logging it or clearing the inbox.
+// Expiry, withdrawal or failure to agree on a counter is not a refusal.
+function decline42(w){
+ const o=w.incoming;
+ if(!o)return false;
+ const seller=w.teams[w.club],buyer=w.teams[o.buyer],p=seller?.roster.find(x=>x.id===o.id);
+ if(o.deal17&&modWorldPrices.promised42(w,seller,p,buyer)&&o.price<modWorldPrices.clause28(p)&&
+    modWorldDeals.controls42(w,seller)&&modWorldMarket.saleQuote(w,p.id)?.price===o.price)
+  modWorldDeals.declinedStep42(w,seller,p,buyer,o.price);
+ modWorldMarket.logBid(w,o,'Afgewezen');
+ return true;
+}
 function counterInterest(w,price){
  const o=w.incoming;
  if(!o||o.countered||w.day>o.until||!canBuy14(w,w.club)||!Number.isSafeInteger(price)||price<=o.price)return false;
@@ -78,5 +91,5 @@ function counterInterest(w,price){
  else{modWorldMarket.logBid(w,o,'Afgewezen');note(w,buyer.name+' trekt het bod op '+p.name+' in. Je tegenprijs past niet binnen het aankoopplan.');w.incoming=null;reviewInterest(w)}
  return true;
 }
-return {both42,all28,focus28,submit28,acceptInterest,counterInterest,reviewInterest};
+return {both42,all28,focus28,submit28,acceptInterest,decline42,counterInterest,reviewInterest};
 })();

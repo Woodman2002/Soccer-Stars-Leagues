@@ -15,7 +15,7 @@ const topics={
 };
 const labels={agreed:'Persoonlijk akkoord',counter:'Tegenvoorstel',pause:'Onderbroken',closed:'Afgebroken',wait:'Zaakwaarnemer beraadt zich',expired:'Voorstel verlopen'};
 const extras={appearance:'per duel vanaf 20 min',goal28:'per goal',promotion:'bij promotie',title28:'bij de divisietitel',europe28:'bij een Europees ticket'};
-const clauses={adjust:'Loon ±12% bij klassewissel',release:'Vertrek bij degradatie',extend:'Cluboptie +1 seizoen'};
+const clauses={adjust:'Loon ±12% bij klassewissel',release:'Vertrek bij degradatie',extend:'Cluboptie +1 seizoen',step42:'Meewerken aan een stap hoger'};
 const money=n=>Number.isSafeInteger(n)&&n>=0&&Number.isSafeInteger(n*1000);
 const validPay=n=>Number.isFinite(n)&&n>0&&n<=100000&&Math.round(n*1000)/1000===n;
 const actor=t=>t.boss20?.id||t.id;
@@ -47,7 +47,7 @@ function validate(w){
    [a.next,a.retry,a.day].every(v=>v==null||money(v))&&typeof a.reply==='string'&&
    Array.isArray(a.used)&&a.used.every(k=>Object.hasOwn(topics,k))&&
    Array.isArray(a.log)&&a.log.length<=6&&a.log.every(x=>Array.isArray(x)&&money(x[0])&&typeof x[1]==='string'&&typeof x[2]==='string')&&
-   validOffer(a.offer)&&[a.previous,a.counter,a.final].every(x=>!x||validOffer(x))));
+   validOffer(a.offer)&&[a.offer,a.previous,a.counter,a.final].every(x=>!x||validOffer(x)&&(!x.flags.step42||a.owner===t.id))));
 }
 function quote(w,t,p,owner,x){
  const q=D.proposal(w,t,p,w.teams[owner],x.years,x.role);
@@ -148,7 +148,7 @@ function respond(w,t,p,owner,move,input,argument='package',draft=null){
   }
   return;
  }
- if(!['','agreed','counter'].includes(state)||!Object.hasOwn(topics,argument)||!validOffer(input)||renew&&input.years<=p.contract)return;
+ if(!['','agreed','counter'].includes(state)||!Object.hasOwn(topics,argument)||!validOffer(input)||input.flags.step42&&!renew||renew&&input.years<=p.contract)return;
  const q=draft||quote(w,t,p,owner,input),x=snapshot(q,input.weekly);
  if(!x)return;
  if(!a){
@@ -225,6 +225,13 @@ function respond(w,t,p,owner,move,input,argument='package',draft=null){
    const proposal=quote(w,t,p,owner,{...x,role:candidate});
    if(!proposal?.willing)continue;
    a.counter=snapshot(proposal,proposal.weekly);break;
+  }
+  if(renew&&!a.counter&&q.stepReview42&&!x.flags.step42){
+   const bridge=quote(w,t,p,owner,{...x,flags:{...x.flags,step42:true}});
+   if(bridge?.willing){
+    a.counter=snapshot(bridge,bridge.weekly);
+    if(a.counter)return answer('Hij wil dat de club meewerkt als er een serieus bod komt dat hem sportief verder brengt. Er is geen vaste prijs aan die afspraak verbonden.');
+   }
   }
   if(!a.counter&&q.reason.includes('andere aanbod')&&w.day<Math.min(a.until,limit)){a.next=pause(1);a.phase='wait'}
   return answer([reason,wageOK?'Het vaste loon is bespreekbaar.':'',q.reason,a.counter?'Met deze rol kunnen we verder.':''].filter(Boolean).join(' '));

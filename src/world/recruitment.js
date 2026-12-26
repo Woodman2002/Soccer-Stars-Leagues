@@ -74,7 +74,7 @@ function preferSale9(w,offer){
 // Match offers before booking anything. A seller can authorise only as many
 // departures as its current depth permits. If a sale or a player becomes
 // unavailable the rejected club can continue down its actual shortlist.
-function matchOffers9(w,desks){
+function matchOffers9(w,desks,refused){
  const a=w.globe20.activity,proposals=new Map(),sales=new Map();
  // Simultaneous offers use a stable, seeded draw independent of object
  // enumeration. A second round uses actual financial changes only.
@@ -109,6 +109,7 @@ function matchOffers9(w,desks){
   const slots=sales.get(seller);slots.set(best.p.id,offer);
   if(modWorldDeals.combinedSale42(w,seller,best.p,slots))continue;
   const rejected=[...slots.values()].filter(o=>o.best.fee<modWorldPrices.clause28(o.best.p)).sort((u,v)=>preferSale9(w,u)-preferSale9(w,v))[0];
+  if(rejected.best.p.terms20?.step42===true)refused?.push(rejected);
   slots.delete(rejected.best.p.id);proposals.delete(rejected.best.p.id);desks.push(rejected.desk,...rejected.others.map(x=>x.desk));
   a.depthRefusal=(a.depthRefusal||0)+1;
  }
@@ -228,7 +229,24 @@ function attention14(w,t,channel){
  const need=channel==='contract'?departures*(.025+plan.insight*.04)*(1+deadline):
   channel==='jeugd'?plan.youth*.065:0;
  const option=open||channel!=='markt'?1:.45;
- const rate=scan*option*(1+Math.log1p(planning)*plan.insight)+urgency+need;
+ // Head count alone can hide a thin starting five. Assess the cost of
+ // replacing lost quality with the next available substitute, and the
+ // value of comparing alternatives for the least well covered places.
+ // This only affects when the staff look, never whom they can sign.
+ let comparison=0;
+ if(channel==='markt'&&open&&available>=5){
+  const ranked=rank42(t,team.filter(p=>p.coverSlot==null&&modWorldEmergency.playable(w,t,p)));
+  if(ranked.length>=5){
+   const five=ranked.slice(0,5),edge=five[4].value;
+   const liquid=Math.max(0,t.cash-modWorldDeals.due20(w,t)-(t.playerDue11||0)-(t.salaryDue22||0));
+   const room=liquid/(liquid+modCorePlayers.valueFrom(edge));
+   const exposure=five.reduce((sum,x)=>sum+continuityRisk42(x.p)*
+    Math.log1p(Math.max(0,x.value-(ranked[5]?.value??edge))),0);
+   const contrast=five.slice(3).reduce((sum,x)=>sum+Math.log1p(Math.max(0,five[2].value-x.value)),0);
+   comparison=plan.insight*(plan.ambition*room*contrast+plan.rotation*Math.log1p(exposure));
+  }
+ }
+ const rate=scan*option*(1+Math.log1p(planning)*plan.insight+comparison)+urgency+need;
  const sample=modCoreRandom.random(modCoreRandom.hash([w.seed,w.year,w.day,t.id,t.boss20?.id,channel].join('/')))();
  return sample< -Math.expm1(-rate);
 }
@@ -1231,7 +1249,11 @@ function desks14(w,r,mid,humanId){
     return;
    }
    if(seller&&ahead&&!nextNeed)return;
-   if(p.loan||mid&&buyer.offers22?.some(o=>o.id===p.id&&o.state!=='done')||seller&&(quote(seller,p).closed??=(controlled(seller)?!modWorldDeals.canRelease11(w,seller,p):modWorldPrices.closed17(w,seller,p)))){
+   // Whether the seller will hear a bid can depend on the buyer.
+   // Never cache one club’s sporting step as a decision for everyone.
+   if(p.loan||mid&&buyer.offers22?.some(o=>o.id===p.id&&o.state!=='done')||seller&&
+      (p.terms20?.step42===true&&!controlled(seller)?modWorldPrices.closed17(w,seller,p,buyer):
+       (quote(seller,p).closed??=(controlled(seller)?!modWorldDeals.canRelease11(w,seller,p):modWorldPrices.closed17(w,seller,p))))){
     if(seller&&!p.loan)a.closed++;
     return
    }
@@ -1262,7 +1284,7 @@ function desks14(w,r,mid,humanId){
    if(release<=limit&&release<=ask)fee=release;
    if(human){
     if(!fee&&ask>0||requested&&limit<ask*(1-policy.risk*.45))return;
-    if(!requested&&price.replace&&limit<release)return;
+    if(!requested&&price.replace&&limit<release&&!modWorldPrices.promised42(w,seller,p,buyer))return;
    }
    const alternate=!!seller&&!deferred&&b.debt>.4&&seller.cash>0&&fee>0&&fee<release;
    const split=alternate&&fee>buyer.cash*.33;
@@ -1414,7 +1436,8 @@ function desks14(w,r,mid,humanId){
     let used=0;
     for(const {x} of leads){
      if(used>=time)break;
-     if(!modWorldMarket.preOpen42(w,x.p)&&!(quote(x.t,x.p).open??=modWorldDeals.sellerOpen11(w,x.t,x.p)))continue;
+     if(!modWorldMarket.preOpen42(w,x.p)&&!(quote(x.t,x.p).open??=modWorldDeals.sellerOpen11(w,x.t,x.p))&&
+        !modWorldPrices.promised42(w,x.t,x.p,buyer))continue;
      consider(x.t,x.p);used++;
     }
    }
@@ -1475,8 +1498,15 @@ function desks14(w,r,mid,humanId){
 // A rejected loan need not discard another desk's live proposal. Use
 // exactly the same negotiation, payroll and simultaneous award path.
 function resolveBids42(w,desks20,mid=true,controlled=t=>!!t&&modWorldDeals.controls42(w,t)){
- const proposals20=matchOffers9(w,desks20);
+ const refused=[],proposals20=matchOffers9(w,desks20,refused);
  scan14?.data.clear();scan14?.opening.clear();
+ const confirm=(offer,joint=false)=>{
+  const {buyer,best:{seller,p,fee,deal,sellOn}}=offer;
+  if(p.terms20?.step42===true)modWorldMarket.declinedBid42(w,{year:w.year,owner:seller?.id,buyer:buyer.id,id:p.id,fee,deal,sellOn,until:w.day},joint);
+ };
+ // If the player chose a different eligible offer, the club did not
+ // prevent the move. Never treat lost bids or backup options as refusals.
+ for(const x of refused)if(!proposals20.has(x.best.p.id))confirm(x,true);
  for(const batch of proposals20.values()){
   const {best,buyer,backup}=batch;
   if(batch.others.length){
@@ -1487,16 +1517,20 @@ function resolveBids42(w,desks20,mid=true,controlled=t=>!!t&&modWorldDeals.contr
     return modWorldMarket.tender28(w,{year:w.year,owner:seller?.id||'free',buyer:team.id,id:p.id,fee,deal,sellOn,until:w.day});
    });
    const contacts=valid.map(x=>x.buyer.id);
+   if(!valid.length)confirm(batch);
    for(const x of valid)modWorldMarket.hold28(w,x.buyer,x.best,true,contacts);
    continue;
   }
   const a=w.globe20.activity;
-  if(best.seller&&!modWorldDeals.sellerOpen11(w,best.seller,best.p)||modWorldLoans.availablePlaces(w,buyer)<=0||buyer.cash<(best.deal.options20.split?Math.ceil(best.fee/2):best.fee)+best.deal.fee)continue;
+  if(best.seller&&(!modWorldDeals.sellerOpen11(w,best.seller,best.p,buyer)||best.deal.options20.split&&best.fee>=modWorldPrices.clause28(best.p))||modWorldLoans.availablePlaces(w,buyer)<=0||buyer.cash<(best.deal.options20.split?Math.ceil(best.fee/2):best.fee)+best.deal.fee)continue;
   const {seller,p,fee}=best,from=seller?seller.roster:w.free;
   if(controlled(seller)&&fee<modWorldPrices.clause28(p)){modWorldIncoming.submit28(w,buyer,best);continue}
   if(seller&&!controlled(seller)){
    const current=modWorldPrices.acceptance28(w,seller,p,buyer,{sellOn:best.sellOn,flags:best.deal.options20});
-   if(current.replace||fee<current.min){a.withdrawn=(a.withdrawn||0)+1;continue}
+   if(current.replace||fee<current.min||modWorldPrices.refusesStep42(w,seller,p,buyer,fee,current)){
+    if(fee>=current.min)confirm(batch);
+    a.withdrawn=(a.withdrawn||0)+1;continue
+   }
   }
   if(!from.includes(p))continue;
   // A transfer elsewhere in this window may have changed the promised role
