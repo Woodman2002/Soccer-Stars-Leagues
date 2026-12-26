@@ -8,6 +8,14 @@ Land van opleiding en nationaliteit worden apart bijgehouden. Het bereik van de 
 
 De openingsgroep wordt uitsluitend bij wereldcreatie getrokken. Ook bij ontbrekende oude gegevens en na volledige leegloop volgt alleen de reguliere jaarlijkse instroom. Een land mag een lichting zonder nieuw talent hebben. Beschikbare plaatsen voor interlands en de actuele Elo komen niet voor in deze trekking. Een opleidingsland kan langdurig van emigranten afhankelijk zijn. De buitenlandse werkgever vertegenwoordigt een lokale spelersmarkt. Elke speler heeft één sportnationaliteit. Er zijn geen volledig gesimuleerde buitenlandse clubcompetities of dubbele nationaliteiten.
 
+## De eerste profplaats beoordelen
+
+Buiten de acht speelbare competities delen leerlingen en profs één spelerslijst. Voorheen telde een werkgever in de behoefteanalyse zijn eigen leerling al mee, ook wanneer hij diens eerste contract overwoog. Zo kon een ongetekende aanvaller zijn eigen specialisme afdekken of een plaats in het berekende vijftal bezetten.
+
+De beoordeling van de basis, de bank en ontbrekende profielen gebruikt nu dezelfde groep profs. Een leerling telt vanaf de ondertekening één keer mee. De bestaande waardering van specialismen, de voorwaarden voor een contract en de instroom zijn ongewijzigd.
+
+De proef in `tests/landen42.test.mjs` vergelijkt een gedeelde lijst met afzonderlijke opslag van dezelfde spelers. Eerst telde de werkgever 17 spelers voor 15 profcontracten. De herstelde beoordeling telt 15 en levert in beide opslagvormen dezelfde score op. Na ondertekening en herladen staat de speler één keer bij de profs. Hieruit volgt geen voorspelling van het aantal toekomstige contracten.
+
 ## Interlands
 
 Eén registratie per spelers-ID verbindt senioren, opleidingen, vrije spelers en buitenlandse werkgevers. De oproep volgt het paspoort, ook voor een binnenlandse jeugdspeler met buitenlandse nationaliteit. Tijdens een interlandperiode blijft dezelfde registratie na verhuur, overstap en herladen geldig. Een blessure of schorsing kan een plaats vrijmaken. Vervanging gebruikt uitsluitend beschikbare bestaande spelers. Met vijf spelers kan een land aantreden, bij minder volgt de gewone afhandeling van onderbezetting. De medische herstelberekening gebruikt de eigen werkgever of opleiding voor zover aanwezig. Een leerling herstelt op een interlanddag eenmaal. De kalender bepaalt welke bonden daadwerkelijk een wedstrijd hebben.

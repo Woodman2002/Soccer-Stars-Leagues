@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
 const {world_career:C,world_abroad:B,world_international:I,world_international_duty:N,world_market:M,
- world_birthdays:Birth,world_training:H,core_players:Q,data_nations:A,talent29:Y}=await engine();
+ world_recruitment:R,world_birthdays:Birth,world_training:H,core_players:Q,data_nations:A,talent29:Y}=await engine();
 const sample=C.createWorld('c0',23901);
 const world=()=>structuredClone(sample);
 const playable=new Set(Object.values(A.LEAGUE));
@@ -116,4 +116,30 @@ test('Wisseling van werkgever tijdens oproep houdt dezelfde persoon in één nat
  assert.equal(pool[id].roster[0],after);assert.equal(N.awayOnDuty(saved,after),true);
  assert.equal(Object.values(pool).flatMap(t=>t.roster).filter(a=>a.id===p.id).length,1);
  assert.equal(direct(saved).length,count);
+});
+
+test('Een externe leerling bezet vóór ondertekening geen basisplaats of profielspecialisme',()=>{
+ const w=world(),foreign=B.schools42(w);
+ const source=foreign.find(t=>professionals(t).length>=5&&t.intake14.players.length);
+ const p=source.intake14.players[0],pro=professionals(source);
+ // Same academy, same offer. An unsigned pupil is stronger than every
+ // professional and the only one with this profile, in both storage layouts.
+ for(const x of pro)x.profile='Regisseur';
+ Object.assign(p,{profile:'Afmaker',power:99,aim:92,mass:90,stamina:88});
+ const apart={...source,roster:pro};
+ const d={...R.view14(w,source),wageRoom:B.room42(w,source)/52};
+ const together=R.recruitmentNeed(source,d),separate=R.recruitmentNeed(apart,d);
+ assert.equal(together.players.length,pro.length);
+ assert.deepEqual(together.ranked.map(r=>r.p.id),separate.ranked.map(r=>r.p.id));
+ assert.equal(together.attr,separate.attr);
+ assert.ok(!together.players.some(x=>x.profile===p.profile));
+ const score=Y.wanted(w,source,source,p,d,together);
+ assert.ok(Number.isFinite(score));
+ assert.equal(score,Y.wanted(w,apart,apart,p,d,separate));
+ // A real signature must include the same ID exactly once, also after loading.
+ assert.ok(B.signYouth42(w,source,p,{years:3,weekly:.5,fee:0,role:5}));
+ const saved=structuredClone(w),after=B.employer42(saved,source.id);
+ const signed=R.recruitmentNeed(after);
+ assert.equal(signed.players.filter(x=>x.id===p.id).length,1);
+ assert.ok(signed.ranked.slice(0,5).some(x=>x.p.id===p.id));
 });

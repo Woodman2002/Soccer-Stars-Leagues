@@ -27,7 +27,7 @@ Bij de 35 meetbare clubs die onder 55 begonnen, was de groei +7,22. De 175 spele
 
 ## Verdieping
 
-De letters A tot en met I onderscheiden de proeven tijdens de ontwikkeling van dezelfde spelversie 2.42. De laatste meetversie is I. De meetgegevens en het interactieve rapport staan buiten de distributie.
+De letters A tot en met J onderscheiden de proeven tijdens de ontwikkeling van dezelfde spelversie 2.42. De laatste meetversie is J. De meetgegevens en het interactieve rapport staan buiten de distributie.
 
 - [Oprichting, beslissingsrecht en persoonlijke eisen](zeggenschap-2.42.md) beschrijft de club van een eigenaar met en zonder aangestelde trainer en de grenzen van het mandaat.
 - [Selectiebeleid en scouting](aankoopbeleid-2.42.md) volgt de keuze tussen investeren en afzien.
@@ -74,11 +74,17 @@ De archiefregel nam de positie uit de gespeelde competitie maar telde voor de pu
 
 Bij `--decisions` registreert de observatie voor de binnenlandse onderhandeling de eerste afwijzing voor zover de club tot een poging komt. De club kan eerder afzien van een speler. De velden onderscheiden onder meer weigering door de speler, het uitblijven van een loonakkoord, directe kasdekking of licentie, mandaat en het meerjarenplan. Garanties omvatten later verschuldigde termijnen. Openstaande bedragen worden pas geregistreerd bij de betaaltoets. De meetgegevens staan buiten de opgeslagen carrière. De proef in `decision-audit.test.mjs` vergelijkt 32 beslissingen en de resulterende wereld met en zonder waarnemer.
 
+## Controle na de tweede sluiting in proef I
+
+Bijna alle oorspronkelijk kleine clubs waren sterker, ook bij minder huur. Bij 27 transfervrije profs uit de acht competities die bij die clubs in het eerste vijftal kwamen, waren er 21 zonder eerdere speelminuten in het voorafgaande seizoen. De mediaan bij hun nieuwe club was 1.219 clubminuten. Een grotendeels gelijk gebleven speler kan een nieuwe werkgever dus zichtbaar beter maken. Tegelijk daalde de gezamenlijke kas van de 39 kleinste clubs van € 20.459.314,00 tot € 8.247.453,00.
+
+In J is een automatische verhoging op basis van geheime biedingen verwijderd. Alternatieven blijven beschikbaar tot de persoonlijke keuze en worden opnieuw financieel beoordeeld. De externe werkgevers vergelijken gelijktijdige voorstellen eerst en reserveren bij de jaarovergang alleen doorlopende en vernieuwde lonen. Een leerling telt vóór het eerste contract niet als een prof die de vacature al bezet. Bij geraamde bekerinkomsten weegt de bekende loting mee. Voor de rol van elk mechanisme en het onderscheid tussen begroting, betaald bedrag en geregistreerde spelers staan de gerichte controles in de afzonderlijke hoofdstukken.
+
 ## Technische controle
 
-De 2.42I-export telt 535 bestanden met index.html in de hoofdmap. De grootste module is ui/game.js met 2.651.194 bytes. De gecontroleerde export heeft SHA-256 `ce74ac3e5347cc92642942c2beab2af956e9620354da30c53564d19e786dc104`. De wereldworker begint met `085222547874` en de wedstrijdworker met `85449a252508`.
+De 2.42J-export telt 535 bestanden met index.html in de hoofdmap. De grootste module is ui/game.js met 2.654.105 bytes. De gecontroleerde export heeft SHA-256 `06cc50e0ed714c5b3baa11432a73193b072ef6b762705010e1bdaebfd53531ec`. De wereldworker begint met `0a8d38d47870` en de wedstrijdworker met `85449a252508`.
 
-De installatiecontrole gebruikt 18 Python-tests, 546 Node-tests en de browsercontrole op de uitgepakte site. De extra browserproeven omvatten onder meer tests/upgrade.py met de oude 2.41-export, owner_office.py, coach_owner.py, heritage42.py, sponsors42.py, finance_plan.py, player_dialogue.py, international42.py, richting42.py en mobile.py. Gebruik voor de vergelijking tussen oude en nieuwe builds de dist/site-map van elke bijbehorende checkout. De proeflezer haalt de modulevolgorde daar op uit src/bundles.json.
+De installatiecontrole gebruikt 18 Python-tests, 559 Node-tests en de browsercontrole op de uitgepakte site. De extra browserproeven omvatten onder meer tests/upgrade.py met de oude 2.41-export, owner_office.py, coach_owner.py, heritage42.py, sponsors42.py, finance_plan.py, player_dialogue.py, international42.py, richting42.py en mobile.py. Gebruik voor de vergelijking tussen oude en nieuwe builds de dist/site-map van elke bijbehorende checkout. De proeflezer haalt de modulevolgorde daar op uit src/bundles.json.
 
 ### Vorige builds
 

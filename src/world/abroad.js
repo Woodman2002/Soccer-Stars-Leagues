@@ -98,6 +98,13 @@ function room42(w,t){
   (t.outgoing42||[]).reduce((sum,l)=>sum+52*l.weekly*(1-l.share),0);
  return Math.max(0,Math.min(t.cash,t.cash+t.receipts42-wages-(t.payAdjustment||0)));
 }
+// Called only after settling the closing payroll and returning loans.
+// One-year contracts expire together. Only the longer commitments have
+// a claim on the next payroll before the first renewal is signed.
+function nextRoom42(t){
+ const committed=t.roster.reduce((s,p)=>s+(p.contract>1?52*wage(p):0),0);
+ return round(t.cash+t.receipts42-committed);
+}
 function signYouth42(w,t,p,best,origin=t){
  const source=origin.outside42?origin.roster:origin.intake14?.players;
  if(!t.outside42||origin.outside42&&!p.young42||!source?.includes(p)||room42(w,t)<best.fee+best.weekly*52)return false;
@@ -193,18 +200,24 @@ function close42(w){
   }
  }
  for(const t of employers){
+  // Keep the budget independent of birthdays, contract decrements and
+  // the order in which the other expiring employees are removed.
+  let room=nextRoom42(t);
   for(const p of t.roster.slice().sort((a,b)=>(decisions.get(b)?.priority??0)-(decisions.get(a)?.priority??0)||a.id.localeCompare(b.id))){
    if(p.young42)continue;
    // As in the eight pyramids, only a contract effective next
    // season (including a funded renewal) offers job security.
    const deal=decisions.get(p)?.deal;
-   const renew=!!deal&&deal.fee+52*(deal.weekly-wage(p))<=room42(w,t)&&deal.fee<=t.cash;
+   const cost=deal&&round(deal.fee+52*deal.weekly);
+   const renew=!!deal&&deal.fee<=t.cash&&cost<=room;
    if(modWorldDeals.stop12(w,null,p,0,p.contract>1||renew)){
+    if(p.contract>1)room=round(room+52*wage(p));
     modWorldDeals.retire20(w,p,null);t.roster.splice(t.roster.indexOf(p),1);continue;
    }
    modWorldTraining.health21.summer(w,p,null);
    if(p.contract>1){p.contract--;continue}
    if(renew){
+    room=round(room-cost);
     t.cash=round(t.cash-deal.fee);t.fees42=round(t.fees42+deal.fee);
     modWorldDeals.sign17(p,t,w,{...deal,renew:true});continue;
    }
@@ -271,7 +284,8 @@ function expiryCheck42(w,buyer,seller,p,bid){
  if(!reply.agreed)return {reason:'De speler wijst je contractvoorstel af.',salary:reply.counter};
  const deal={...q,weekly:bid.weekly};
  if(buyer.outside42){
-  if(room42(w,buyer)<q.fee+52*deal.weekly)return no('Onvoldoende ruimte voor dit contract.');
+  const room=w.finished&&w.abroadClosed42===w.year?nextRoom42(buyer):room42(w,buyer);
+  if(q.fee>buyer.cash||room<round(q.fee+52*deal.weekly))return no('Onvoldoende ruimte voor dit contract.');
  }else{
   const permission=M.permitBid11(w,buyer,0,q.fee,deal.weekly);
   if(!permission.ok)return no(permission.reason);
@@ -281,34 +295,39 @@ function expiryCheck42(w,buyer,seller,p,bid){
  }
  return {deal,score:D.package42(buyer,p,deal).score,reason:''};
 }
+// Only proposals a club actually submits are known at this point.
+// No private bids, rejected shortlists or guessed bids enter the clock.
+function queue42(w,ready){
+ const M=modWorldMarket,buyers=new Map();
+ for(const {t,p,deal} of ready)if(deal){
+  if(!buyers.has(p.id))buyers.set(p.id,[]);
+  buyers.get(p.id).push(t.id);
+ }
+ for(const {t,p,x} of ready)if(x){
+  const live=p&&M.offer(modWorldDeals.office42(w,t)||w,'free',p.id,0,x.years,0,x.role,x.weekly,{sign28:x.sign},buyers.get(p.id));
+  M.note(w,t.name+' · '+x.name+(live?' is vrij. Je bod loopt nu op de vrije markt.':p?' is vrij. Controleer je voorwaarden en bied zo nodig opnieuw.':' is niet vrijgekomen. Je voorstel vervalt.'));
+ }
+ for(const {t,p,deal} of ready)if(deal)M.hold28(w,t,{seller:null,p,fee:0,deal},true,buyers.get(p.id));
+}
 function activate42(w){
  const items=w.expiring42||[];
  if(!items.length||w.finished||w.day!==0||!items.some(x=>x.year<w.year))return;
- const M=modWorldMarket,D=modWorldDeals;
+ const M=modWorldMarket,D=modWorldDeals,ready=[];
  w.expiring42=items.filter(x=>x.year===w.year);
  // No club may close a bid immediately just because its application
  // is visited first. The ordinary free-agent queue decides at day end.
- for(const x of items.filter(x=>x.year===w.year-1).sort((a,b)=>a.to.localeCompare(b.to))){
+ for(const x of items.filter(x=>x.year===w.year-1).sort((a,b)=>a.id.localeCompare(b.id)||a.to.localeCompare(b.to))){
   const t=w.teams[x.to]||employer42(w,x.to);
   if(!t)continue;
   const p=w.free.find(p=>p.id===x.id&&p.prior20?.club===x.from);
-  const controlled=D.controls42(w,t);
-  let live=false;
-  if(p){
-   if(controlled){
-    const view=D.office42(w,t)||w;
-    live=M.offer(view,'free',p.id,0,x.years,0,x.role,x.weekly,{sign28:x.sign});
-   }else{
-    const q=contract42(w,t,null,p,x.years,x.role,x.sign);
-    const bid=q?.willing&&{year:w.year,owner:'free',id:p.id,buyer:t.id,fee:0,sellOn:0,deal:{...q,weekly:x.weekly},due:0,until:end16(w)};
-    if(bid&&M.tender28(w,bid)){
-     live=true;
-     if(!M.hold28(w,t,{seller:null,p,fee:0,deal:bid.deal}))(w.tenders28??=[]).push(bid);
-    }
-   }
+  if(D.controls42(w,t))ready.push({t,p,x});
+  else if(p){
+   const q=contract42(w,t,null,p,x.years,x.role,x.sign);
+   const bid=q?.willing&&{year:w.year,owner:'free',id:p.id,buyer:t.id,fee:0,sellOn:0,deal:{...q,weekly:x.weekly},due:0,until:end16(w)};
+   if(bid&&M.tender28(w,bid))ready.push({t,p,deal:bid.deal});
   }
-  if(controlled)M.note(w,t.name+' · '+x.name+(live?' is vrij. Je bod loopt nu op de vrije markt.':p?' is vrij. Controleer je voorwaarden en bied zo nodig opnieuw.':' is niet vrijgekomen. Je voorstel vervalt.'));
  }
+ queue42(w,ready);
 }
 function check42(w,buyer,seller,p,bid){
  const D=modWorldDeals,M=modWorldMarket,L=modWorldLoans,R=modWorldRecruitment;
@@ -467,11 +486,18 @@ function settle42(w){
 function buyers42(w){
  if(w.custom||w.finished)return;
  const R=modWorldRecruitment,D=modWorldDeals,open=modWorldMarket.windowOpen(w);
- const schools=schools42(w);
- const market=Object.values(w.teams).concat(schools).filter(t=>!t.insolvent22);
- const contracted=market.reduce((n,t)=>n+t.roster.length,0);
- const clubs=market.filter(t=>t.roster.length);
- if(!clubs.length)return;
+ const schools=schools42(w).sort((a,b)=>a.id.localeCompare(b.id)),desks=[];
+ // Outside the windows these employers can only contact unattached
+ // players and enquire about an external contract due to expire. Use
+ // registration data, never private ability, to build the contact pool.
+ const clubs=open?[...Object.values(w.teams),...schools]:schools;
+ const pool=w.free.map(p=>({seller:null,p}));
+ for(const seller of clubs)if(!seller.insolvent22)for(const p of seller.roster){
+  if(p.young42||p.loan||!(p.contract>0)||!open&&p.contract!==1||modWorldMarket.agreement14(w,p))continue;
+  pool.push({seller,p});
+ }
+ pool.sort((a,b)=>a.p.id.localeCompare(b.p.id));
+ const available=new Map(pool.map(row=>[row.p.id,row]));
  for(const t of schools){
   if(t.mission29||t.scouts42?.length)talent29.reviewAI(w,t);
   const r=random(hash([w.seed,w.year,w.day,t.id,'scout'].join('/')));
@@ -481,15 +507,14 @@ function buyers42(w){
   if(!budget)continue;
   const need=R.recruitmentNeed({...t,roster}),options=[],plan=R.plans14(w,t);
   const contacts=2+t.facilities.scouting;
-  const reports=Object.entries(t.eyes29||{}).filter(([,x])=>x[0]===w.year);
+  const reports=Object.entries(t.eyes29||{}).filter(([id,x])=>x[0]===w.year&&available.has(id));
+  const seen=new Set();
   let target;
-  for(let i=0;i<contacts;i++){
-   // The local contact pool includes unattached professionals. A small
-   // office cannot evaluate the entire world every day.
-   const fraction=w.free.length/(w.free.length+contracted);
-   const dossier=i===0&&reports.length?talent29.sourceOf(w,reports[Math.floor(r()*reports.length)][0]):null;
-   if(dossier?.p?!dossier.t:w.free.length&&r()<fraction){
-    const p=dossier?.p||w.free[Math.floor(r()*w.free.length)];
+  for(let i=0;i<contacts&&pool.length;i++){
+   const {seller,p}=i===0&&reports.length?available.get(reports[Math.floor(r()*reports.length)][0]):pool[Math.floor(r()*pool.length)];
+   if(seller===t||seen.has(p.id))continue;
+   seen.add(p.id);
+   if(!seller){
     const report=R.report9(w,t,p),fit=R.recruitScore(t,report,0,need);
     if(!(fit>0))continue;
     const q=contract42(w,t,null,p),deal=D.bid42(w,t,p,q,report);
@@ -497,9 +522,6 @@ function buyers42(w){
      options.push({seller:null,p,deal,fee:0,score:fit-(deal.fee+52*deal.weekly)/budget});
     continue;
    }
-   const seller=dossier?.t||clubs[Math.floor(r()*clubs.length)];
-   const p=dossier?.p||seller.roster[Math.floor(r()*seller.roster.length)];
-   if(seller===t||p.loan||p.young42||modWorldMarket.agreement14(w,p)||p.contract<=0)continue;
    const report=R.report9(w,t,p);
    const fit=R.recruitScore(t,report,0,need);
    if(!(fit>0))continue;
@@ -517,10 +539,16 @@ function buyers42(w){
    const deal=D.bid42(w,t,p,q,report);
    if(deal&&fee+deal.fee+52*deal.weekly<=budget)options.push({seller,p,deal,fee,ceiling,score:fit-(fee+deal.fee+52*deal.weekly)/budget});
   }
+  desks.push({t,options,target,plan});
+ }
+ // Everyone evaluates the same market before a rival can submit. An
+ // immediate decision still compares all offers made on that day.
+ const ready=[];
+ for(const {t,options,target,plan} of desks){
   for(const x of options.sort((a,b)=>b.score-a.score)){
    if(x.score<=0)break;
    if(!x.seller){
-    if(!modWorldMarket.hold28(w,t,x))signFree42(w,t,x.p,x.deal);
+    ready.push({t,p:x.p,deal:x.deal});
     break;
    }
    const bid=x.bid||{...x.deal,fee:x.fee,sign:x.deal.fee};
@@ -531,6 +559,7 @@ function buyers42(w){
   }
   if(target&&!options.some(x=>x.p===target.p))talent29.aiObserve(w,t,target,plan);
  }
+ queue42(w,ready.filter(({t,deal})=>deal.fee+52*deal.weekly<=room42(w,t)));
 }
 function expiryCandidate42(w,t,seller,p,report,fit,policy,reserve){
  if(w.day<=26||p.contract!==1||p.loan||p.young42||w.expiring42?.some(o=>o.to===t.id&&o.id===p.id))return;

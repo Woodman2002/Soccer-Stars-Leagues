@@ -1276,13 +1276,13 @@ const talent29=(()=>{
   const r=overall(report),grade=own?club.potential12(w,t,p).estimate:report.potential;
   const impact=modWorldRecruitment.impact42(w,t,report,w.finished||w.day>=164?'next':'now');
   const minutes=impact.share;
-  const bench=t.roster.filter(x=>!x.young42).map(overall).sort((a,b)=>b-a)[5]??need.q;
+  const bench=need.players.map(overall).sort((a,b)=>b-a)[5]??need.q;
   const risk=Math.max(0,5-depth.available);
   const growth=Math.max(0,grade-r);
   const guidance=staff(t).education;
   const runway=minutes+(1-minutes)*guidance*depth.plan.youth;
   const upside=growth*(.12+.46*depth.plan.youth)*runway;
-  const utility=.24*(report[need.attr]-r)+Number(!t.roster.some(x=>x.profile===report.profile))*.75;
+  const utility=.24*(report[need.attr]-r)+Number(!need.players.some(x=>x.profile===report.profile))*.75;
   const demand=Math.tanh(depth.pressure*.55)*(2+depth.plan.insight)+2*risk+depth.loss*.6;
   const cost=Math.log1p(modCorePlayers.scale11(r)/Math.max(.001,depth.wageRoom));
   const improvement=impact.gain+.4*impact.bench+impact.successor*depth.plan.insight;
@@ -1687,5 +1687,5 @@ const talent29=(()=>{
   return {risk:Math.pow(years,1.52)*uncertainty*Math.exp(personal-.95*proposal-.44*contacts),proposal,contacts}
  }
 
- return {scope42,capacity42,orders42,cancel42,takeScouts42,leaveScouts42,authorized42,delegated42,delegate42,approval42,pending42,level,overhead,staff,jobOutlook,graduate,firstGame,sale,production,entry,education42,entry42,route42,intake,list,locate,prospects,seen,ask,blocked,offer,review,finishReplies42,aiObserve,reviewAI,prior,quote,pay,start,complete,inspect,longWatch,tracking,fit,filter,sourceOf,grades};
+ return {scope42,capacity42,orders42,cancel42,takeScouts42,leaveScouts42,authorized42,delegated42,delegate42,approval42,pending42,level,overhead,staff,jobOutlook,graduate,firstGame,sale,production,entry,education42,entry42,route42,intake,list,locate,prospects,seen,ask,blocked,offer,wanted,review,finishReplies42,aiObserve,reviewAI,prior,quote,pay,start,complete,inspect,longWatch,tracking,fit,filter,sourceOf,grades};
 })();

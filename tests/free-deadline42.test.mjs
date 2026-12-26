@@ -118,6 +118,7 @@ test('Een geldig tegenbod op de beslisdag laat een laatste reactie toe en verval
   ++w.day;M.settleOffers(w);M.resolve28(w);
   const o=w.offers[0];
   assert.ok(o?.personal17);assert.equal(o.state,'counter');
+  assert.deepEqual(o.rival,{id:rival.id});
   assert.equal(o.expires,w.day);assert.equal(o.reply29,w.day);assert.equal(A.limit42(w,'free',p.id),w.day);
   assert.equal(w.moves,0);
   if(match)assert.ok(M.acceptCounter(w,p.id));

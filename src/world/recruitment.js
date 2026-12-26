@@ -73,17 +73,6 @@ function preferSale9(w,offer){
 // Match offers before booking anything. A seller can authorise only as many
 // departures as its current depth permits. If a sale or a player becomes
 // unavailable the rejected club can continue down its actual shortlist.
-function raise28(w,t,best,price,pay){
- const policy=plans14(w,t),d=best.deal;
- const effort=policy.ambition*(policy.risk+1-policy.finance)/2;
- const increment=best.limit>price&&price>=best.fee?Math.ceil((best.limit-price)*effort):0;
- const fee=increment?Math.min(modWorldPrices.clause28(best.p),price+increment):best.fee;
- const weekly=modWorldDeals.euros17(d.weekly+effort*Math.max(0,pay-d.weekly));
- if(fee>=modWorldPrices.clause28(best.p)&&d.options20.split||weekly>best.wageRoom||!modWorldMarket.permitBid11(w,t,fee,d.fee,weekly,false,false,d.options20.split?Math.floor(fee/2):0).ok||
-    t.cash<best.reserve+(d.options20.split?Math.ceil(fee/2):fee)+d.fee||
-    !modWorldDeals.withinOwner21(t,fee,weekly,w))return;
- best.fee=fee;d.weekly=weekly;
-}
 function matchOffers9(w,desks){
  const a=w.globe20.activity,proposals=new Map(),sales=new Map();
  // Simultaneous offers use a stable, seeded draw independent of object
@@ -100,29 +89,17 @@ function matchOffers9(w,desks){
    continue;
   }
   const old=proposals.get(best.p.id);
-  if(old){
-   const before=old.best.fee;
-   raise28(w,buyer,best,before,old.best.deal.weekly);
-   raise28(w,old.buyer,old.best,best.fee,best.deal.weekly);
-   old.score=preference9(old.buyer,old.best);
-  }
-  let score=preference9(buyer,best);
-  if(w.offers?.length||w.teams[w.owner21?.active]?.offers22?.length){
-   const rival=modWorldMarket.strongest14(w,best.p,buyer);
-   if(rival){
-    a.competition=(a.competition||0)+1;
-    raise28(w,buyer,best,rival.best.fee,rival.best.deal.weekly);
-    score=preference9(buyer,best);
-    // Retain the actual alternative until the preferred bidder signs.
-    // A non-binding proposal can still be withdrawn or lose its funding.
-   }
-  }
+  // Keep the actual alternatives. A club cannot read the terms of
+  // a competitor or rebid against its exact wage on the same pass.
+  const score=preference9(buyer,best);
+  const offer={best,buyer,score,desk,backup,others:[]};
   if(old){
    a.competition=(a.competition||0)+1;
-   if(old.score>=score){desks.push(desk);continue}
-   desks.push(old.desk)
+   if(old.score>score||old.score===score&&modWorldMarket.tie42(w,best.p,old.buyer,buyer)){
+    old.others.push(offer);continue
+   }
+   offer.others=[old,...old.others];old.others=[];
   }
-  const offer={best,buyer,score,desk,backup};
   proposals.set(best.p.id,offer);
   const seller=best.seller;
   if(!seller)continue;
@@ -130,7 +107,7 @@ function matchOffers9(w,desks){
   const slots=sales.get(seller);slots.set(best.p.id,offer);
   if(modWorldDeals.combinedSale42(w,seller,best.p,slots))continue;
   const rejected=[...slots.values()].filter(o=>o.best.fee<modWorldPrices.clause28(o.best.p)).sort((u,v)=>preferSale9(w,u)-preferSale9(w,v))[0];
-  slots.delete(rejected.best.p.id);proposals.delete(rejected.best.p.id);desks.push(rejected.desk);
+  slots.delete(rejected.best.p.id);proposals.delete(rejected.best.p.id);desks.push(rejected.desk,...rejected.others.map(x=>x.desk));
   a.depthRefusal=(a.depthRefusal||0)+1;
  }
  return proposals;
@@ -680,7 +657,10 @@ function impact42(w,t,p,scenario,pending41){
  return {...now,successor:next.gain,nextVacancy:next.vacancy,share:minutes42(w,t,p,undefined,scenario,pending41).share}
 }
 function recruitmentNeed(t,forecast=null){
- const players=forecast?.roster||t.roster,load=forecast?.workload||0;
+ // In depth21 pupils share storage with the professionals. An academy
+ // prospect cannot already occupy the job he is applying for.
+ const roster=forecast?.roster||t.roster,load=forecast?.workload||0;
+ const players=t.outside42?roster.filter(x=>!x.young42):roster;
  const ranked=rank42(t,players,load),five=ranked.slice(0,5).map(x=>x.p);
  // q is the observed level at the edge of the lineup, never a gate.
  // Empty clubs start their search from the weekly money they can spend.
@@ -1246,7 +1226,19 @@ function desks14(w,r,mid,humanId){
 function resolveBids42(w,desks20,mid=true,controlled=t=>!!t&&modWorldDeals.controls42(w,t)){
  const proposals20=matchOffers9(w,desks20);
  scan14?.data.clear();scan14?.opening.clear();
- for(const {best,buyer,backup} of proposals20.values()){
+ for(const batch of proposals20.values()){
+  const {best,buyer,backup}=batch;
+  if(batch.others.length){
+   // A winning bid may lose funding or be withdrawn while the
+   // player deliberates. Check each option before registering any.
+   const valid=[batch,...batch.others].filter(({best:bid,buyer:team})=>{
+    const {p,seller,fee,deal,sellOn}=bid;
+    return modWorldMarket.tender28(w,{year:w.year,owner:seller?.id||'free',buyer:team.id,id:p.id,fee,deal,sellOn,until:w.day});
+   });
+   const contacts=valid.map(x=>x.buyer.id);
+   for(const x of valid)modWorldMarket.hold28(w,x.buyer,x.best,true,contacts);
+   continue;
+  }
   const a=w.globe20.activity;
   if(best.seller&&!modWorldDeals.sellerOpen11(w,best.seller,best.p)||modWorldLoans.availablePlaces(w,buyer)<=0||buyer.cash<(best.deal.options20.split?Math.ceil(best.fee/2):best.fee)+best.deal.fee)continue;
   const {seller,p,fee}=best,from=seller?seller.roster:w.free;

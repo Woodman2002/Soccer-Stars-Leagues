@@ -1072,24 +1072,16 @@ function outlook42(w,t,base,sponsor,pending41){
  const f=t.flows||{},board=t.board20||{},ledger=t.ledger;
  const risk=t.fiscal42?.year===w.year?t.fiscal42.risk:board.risk??.5,finance=board.finance??.5;
  const gates=gatePlan41(w,t);
- let games=0,points=0,entry=0,cup=0,prize=0;
- for(const match of calendar42(w,t)){
+ let games=0,points=0,entry=0,cup=0,prize=0,expected=0;
+ const calendar=calendar42(w,t);
+ for(const match of calendar){
   if(match.withdrawn22)continue;
   const side=Number(match.a===t.id);
   if(match.type==='league'&&match.sc){
    games++;const diff=match.sc[side]-match.sc[1-side];
    points+=diff>0?3:diff===0?1:0;
   }
-  if(match.sc||match.prizes?.[side])continue;
-  if(match.type==='euro'){
-   const parts=prizeParts({...match,sc:[1-side,side]},side);
-   entry+=parts.entry;prize+=parts.result;
-  }
-  if(match.type==='cup')cup+=30*(1+match.stage)**2;
  }
- const currentCode=w.entries?.findIndex(ids=>ids.includes(t.id))??-1;
- if(!entry&&currentCode>=0&&!(f.entry>0)&&w.day<modWorldCompetitions.euDays[0]&&!t.pending22)
-  entry=Math.round(4300*europeanRates[currentCode]);
  const prior=(w.history||[]).slice(0,4).map(h=>h.clubs?.[t.id]).filter(Boolean);
  const peers=prior.filter(h=>h.division===t.division&&h.place>0);
  const quality=modCorePlayers.quality(t),level=w.strength[t.country][t.division];
@@ -1097,6 +1089,24 @@ function outlook42(w,t,base,sponsor,pending41){
  const played=games?points/(games*3):0;
  const priorForm=peers.reduce((sum,h)=>sum+1-(h.place-1)/7,0);
  const form=Math.min(1,Math.max(0,(strength*4+priorForm+played*games)/(4+peers.length+games)));
+ // Translate domestic form into odds against the actual draw. The same
+ // tanh(d/12) scale above gives odds exp(d/6). Only the opponent's public
+ // reputation replaces the domestic reference, never its hidden squad.
+ for(const match of calendar){
+  if(match.type!=='cup'&&match.type!=='euro'||match.withdrawn22||match.sc)continue;
+  const side=Number(match.a===t.id);
+  if(match.prizes?.[side])continue;
+  const rival=w.teams[side?match.h:match.a]?.prestige??level;
+  const chance=form/(form+(1-form)*Math.exp((rival-level)/6));
+  const parts=prizeParts({...match,sc:[1-side,side],winner:t.id},side);
+  const win=(parts.result||0)+(parts.title||0);
+  entry+=parts.entry||0;
+  cup+=parts.cup||0;prize+=win;
+  expected+=((parts.cup||0)+win)*chance;
+ }
+ const currentCode=w.entries?.findIndex(ids=>ids.includes(t.id))??-1;
+ if(!entry&&currentCode>=0&&!(f.entry>0)&&w.day<modWorldCompetitions.euDays[0]&&!t.pending22)
+  entry=Math.round(4300*europeanRates[currentCode]);
  const place=+(8-7*form).toFixed(2);
  const previous=ledger?.outlook42;
  const error=previous?Math.abs(previous.error)/Math.max(1,previous.income):0;
@@ -1125,10 +1135,10 @@ function outlook42(w,t,base,sponsor,pending41){
  const ordinary=base+sponsor+Math.min(gates,gates*reliability)+merit+cupEstimate+upside*risk-downside*(1-risk);
  const forecast=ordinary+(future==null?repeat:known);
  const cautious=base+known-downside+Math.min(0,gates);
- const receipt=base+sponsor+gates+merit+received+entry+(f.cup||0)+(cup+prize)*form;
+ const receipt=base+sponsor+gates+merit+received+entry+(f.cup||0)+expected;
  const appetite=risk*(board.immediate??.5);
  const budget=(n,low=cautious,high=ambitious)=>round9(n+(high-n)*appetite-(n-low)*(1-risk)*finance*(1-conviction));
- return {place,merit:round9(merit),entry,known,received,prize,cup,form,current:round9(receipt),repeat:round9(repeat),
+ return {place,merit:round9(merit),entry,known,received,prize,cup,expected,form,current:round9(receipt),repeat:round9(repeat),
   confidence:conviction,advance:round9(advance),setback:round9(setback),cautious:round9(cautious),
   normal:round9(forecast),ambitious:round9(ambitious),estimated:budget(forecast),
   movement:[-downside,upside*risk-downside*(1-risk),upside],
@@ -1278,6 +1288,9 @@ function commitment42(w,t,p=null,terms={},budget){
  let principal=summer?lender.principal:lender.principal-lender.due;
  let limit=Math.max(1,years),cash=today,downside=today,upside=today;
  const outlook=plan.outlook;
+ // Display the full upside if every tie is won. Even an ambitious board
+ // can rely only on the assessed value of an unsettled sporting prize.
+ const windfall=summer?0:outlook.cup+outlook.prize-outlook.expected;
  const purchase=terms.loan&&terms.must28?modWorldLoans.due42(terms):0;
  const later=terms.loan&&terms.must28?terms.purchase42?.later||0:0;
  const loanDue=purchase-later;
@@ -1319,8 +1332,7 @@ function commitment42(w,t,p=null,terms={},budget){
   const base=round9(b.closing-b.instalments-b.proceeds-b.merit-sponsor-charge-upfront-loanDue);
   const income=b.income-b.fixed11+Math.max(0,guaranteedSponsor11(w,t)-b.sponsorPaid11);
   const booked=outlook.entry,gates=gatePlan41(w,t,true);
-  const ordinary=round9(booked+closingIncome42(w,t,undefined,gates)+sponsor*risk+outlook.merit+
-    (outlook.cup+outlook.prize)*outlook.form*risk);
+  const ordinary=round9(booked+closingIncome42(w,t,undefined,gates)+sponsor*risk+outlook.merit+outlook.expected*risk);
   upside=round9(base+booked+outlook.cup+outlook.prize+closingIncome42(w,t,1,gates)+sponsor+middlePrize41(w,t)*8/4.5-instalments);
   cash=round9(base+ordinary-instalments);
   downside=round9(base+booked+closingIncome42(w,t,0,gates)-instalments);
@@ -1333,7 +1345,7 @@ function commitment42(w,t,p=null,terms={},budget){
   // When rebuilding a team ahead of admission, revenue is contingent on
   // registration. Do not book the projected league package as cash.
   if(!t.pending22&&cash<-.0001)warning='Er dreigt een tekort bij de jaarafrekening.';
-  if(warning&&cash+(upside-cash)*risk*ambition<-.0001)reason=warning;
+  if(warning&&cash+Math.max(0,upside-windfall-cash)*risk*ambition<-.0001)reason=warning;
   backing+=round9(base+ordinary-today+unpaid11(t));
  }
  // Retain a share of free cash only. Money set aside for a firm bill
@@ -1370,7 +1382,7 @@ function commitment42(w,t,p=null,terms={},budget){
    if(!warning&&cash<-.0001)warning='Voor seizoen '+(w.year+i)+' zijn extra inkomsten of besparingen nodig.';
    // Only the authorised slice of current reserves, plus an uncertain
    // upside an ambitious board is prepared to rely on. No vacant-shirt bill.
-   const venture=Math.max(0,upside-cash)*risk*ambition;
+   const venture=Math.max(0,upside-windfall-cash)*risk*ambition;
    if(!reason&&cash+venture<buffer+earmarked-.0001)reason='Het bestuur wil meer reserve houden voor seizoen '+(w.year+i)+'.';
    backing+=margin;
   }

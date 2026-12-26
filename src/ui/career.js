@@ -2388,7 +2388,7 @@ function transfer(){
   const rival28=w.tenders28?.find(x=>x.id===o.id&&x.buyer===o.rival?.id&&x.until>=w.day&&x.year===w.year);
   if(page15==='Tegenbod'&&!counter)return '';
   return '<article class="bid17"><b>'+esc(o.name||'Speler')+'</b><small>'+(o.owner==='free'?'Transfervrij':esc(name(o.owner))+' · bod '+cash(o.bid))+(o.sellOn?' · '+o.sellOn+'% van de doorverkoopwinst':'')+'</small><small>'+modWorldDeals.roles17[o.role17]+' · '+cash(o.week17)+'/wk · '+o.years+(o.years===1?' seizoen':' seizoenen')+'</small>'+
-   (counter?'<strong>'+(personal?'Speler vraagt '+cash(personal)+'/week':'Club vraagt '+cash(o.ask))+'</strong><small>Reageer t/m '+dateLabel(w,o.expires)+(rival28?' · '+esc(name(rival28.buyer))+' biedt '+cash(rival28.fee):'')+'</small>':'<small>'+(o.wait20?o.wait20+' · ':'')+'Antwoord rond '+dateLabel(w,o.due)+' · geldig t/m '+dateLabel(w,o.expires)+'</small>')+
+   (counter?'<strong>'+(personal?'Speler vraagt '+cash(personal)+'/week':'Club vraagt '+cash(o.ask))+'</strong><small>Reageer t/m '+dateLabel(w,o.expires)+(rival28?' · '+esc(name(rival28.buyer))+' heeft ook geboden':'')+'</small>':'<small>'+(o.wait20?o.wait20+' · ':'')+'Antwoord rond '+dateLabel(w,o.due)+' · geldig t/m '+dateLabel(w,o.expires)+'</small>')+
    financial29+modUiTransferTerms.counterPlan42(w,me(),o)+(modWorldMarket.deferred14(w,o.owner)?'<small>'+pendingTerms14(o)+'</small>':'')+
    '<div class="actions">'+(counter?(ongoing?'':btn('accept:'+i,personal?'Loon accepteren':'Som accepteren','primary tiny'))+
     (personal&&!o.payReply29?btn('package34:'+o.id,ongoing?'Gesprek hervatten':'Pakket wijzigen','tiny'):'')+
