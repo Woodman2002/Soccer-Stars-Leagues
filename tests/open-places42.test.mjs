@@ -1,0 +1,53 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {engine} from './bundle.mjs';
+const {world_career:C,world_finance:F,world_recruitment:R,world_deals:D}=await engine();
+const sample=C.createWorld('c0',23901);
+
+test('Een eerste aanstelling laat ruimte voor licentie, betaalweek, lopende biedingen en overige vacatures',()=>{
+ const w=structuredClone(sample),t=w.teams.c232;
+ t.roster=[];t.cash=5;
+ const depth=R.view14(w,t),need=R.recruitmentNeed(t,depth);
+ const before=structuredClone(w);
+ const first=R.building42(w,t,need);
+ assert.equal(first.places,5);
+ assert.equal(first.weeks,1);
+ assert.ok(first.reserve>F.shortTerm42(w,t).total&&first.reserve<t.cash);
+ assert.ok(t.cash-first.reserve<4);
+ const other=R.building42(w,t,need,1,.5);
+ assert.ok(other.reserve>first.reserve);
+ assert.ok(other.reserve>=F.shortTerm42(w,t).total+1.5);
+ depth.plan.risk=0;
+ const prudent=R.building42(w,t,need);
+ assert.ok(Math.abs((t.cash-prudent.reserve)*5-(t.cash-F.shortTerm42(w,t).total))<1e-8);
+ assert.deepEqual(w,before);
+ w.day=1;
+ const due=R.building42(w,t,need);
+ F.licence9(w,t);
+ const paid=R.building42(w,t,need);
+ assert.ok(Math.abs(t.cash-paid.reserve-(5-due.reserve))<1e-8);
+ assert.equal(paid.weeks,2/3);
+});
+
+test('Geen salaris of niveau van de laatste ster als vaste norm voor open plaatsen',()=>{
+ const w=structuredClone(sample),t=w.teams.c1;
+ const read=()=>R.recruitmentNeed(t,R.depth12(w,t));
+ t.roster=t.roster.slice(0,5);
+ t.roster[0].injuredUntil=44;
+ assert.equal(R.building42(w,t,read()),null);
+ const extra=t.roster.pop();
+ extra.coverSlot=4;t.roster.push(extra);
+ assert.equal(R.building42(w,t,read()).places,1);
+ t.roster=t.roster.slice(0,1);
+ const need=read();
+ need.depth.wageRoom=.5;
+ const low=R.building42(w,t,need);
+ assert.ok(low.reference<need.q);
+ need.depth.wageRoom=10000;
+ assert.equal(R.building42(w,t,need).reference,need.q);
+ assert.equal(low.places,4);
+ assert.equal(D.controls42(w,t),false);
+ w.club=t.id;
+ assert.equal(D.controls42(w,t),true);
+ assert.ok(R.building42(w,t,need).reference===need.q);
+});

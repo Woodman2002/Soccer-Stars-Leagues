@@ -41,7 +41,15 @@ writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
         amount=p.locator('#outerCost')
         expect(amount).to_have_value('2.022.000,00')
         expect(p.locator('#outerSign')).to_have_value('8.000,00')
-        summary=p.locator('.breakdown42')
+        existing=p.locator('#sheet details.cover42').filter(has_text='Bestaande lasten')
+        expect(existing.locator('summary')).to_contain_text('Exclusief dit bod')
+        expect(existing.locator('summary')).to_contain_text('Volgende betaaldag')
+        existing.locator('summary').tap()
+        expect(existing.locator('.breakdown42')).to_be_visible()
+        for item in ['Spelers','Trainer','Loonachterstand','Licentie']:
+            expect(existing.locator('.breakdown42')).to_contain_text(item)
+        old=existing.inner_text()
+        summary=p.locator('#outerProposal .breakdown42')
         for line in ['De club vraagt voor de transfer','De speler vraagt per week','Je betaalt direct','2.030.000,00','Over in de clubkas','497.970.000,00','173.784,00']:
             expect(summary).to_contain_text(line)
         for bad in ['0,01','-1.000,00','1e6','42.6.77000','4.200,00','','20,000','5000.00']:
@@ -56,6 +64,7 @@ writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
         expect(amount).to_have_value('2.022.000,00')
         p.locator('#outerPay').fill('35000,00')
         expect(summary).to_contain_text('1.820.000,00')
+        assert existing.inner_text()==old
         p.locator('#outerPay').fill('3.342,00')
         p.locator('#outerPay').blur()
         for width,height in [(320,568),(568,320),(390,844)]:
@@ -66,7 +75,9 @@ writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
             if shots:
                 p.locator('#sheet').evaluate('e=>e.scrollTop=0')
                 p.screenshot(path=shots/f'brazil-{width}.png')
-                for css,name in [('.terms29','invoer'),('.breakdown42','kosten')]:
+                existing.evaluate('e=>e.scrollIntoView({block:"center"})')
+                p.screenshot(path=shots/f'lasten-{width}.png')
+                for css,name in [('.terms29','invoer'),('#outerProposal .breakdown42','kosten')]:
                     p.locator('.border42 '+css).evaluate('e=>e.scrollIntoView({block:"center"})')
                     p.screenshot(path=shots/f'{name}-{width}.png')
         tap(p,'rent42:extBRA:'+ident)
@@ -131,7 +142,7 @@ writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
         tap(p,'expiry42:extBRA:'+ident)
         expect(p.locator('#sheet')).to_contain_text('kan verlengen of vertrekken')
         expect(p.locator('#outerCost')).to_have_count(0)
-        expect(p.locator('.breakdown42')).to_contain_text('Saldo bij gelijkblijvende kas')
+        expect(p.locator('#outerProposal .breakdown42')).to_contain_text('Saldo bij gelijkblijvende kas')
         p.locator('#submitBorder42').tap()
         expect(p.locator('#sheet')).not_to_be_visible(timeout=15000)
         expect(p.get_by_text('Bij contracteinde · onder voorbehoud').first).to_be_visible()

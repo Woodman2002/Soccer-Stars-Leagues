@@ -582,15 +582,16 @@ function candidate42(w,t,seller,p,report,need,fit,policy,reserve){
  const motive=(1-policy.risk)*policy.finance/(1+Math.max(0,fit));
  const price=Math.min(limit,Math.round(quote.ask*(1-motive*.2)));
  const cash=t.cash-reserve-modWorldFinance.dueNow42(w,t);
+ const weeks=need.build?.weeks??0;
  let best;
  if(!quote.reason&&price>0&&price<=cash){
   const years=report.age>30?1:report.age<24?4:3;
   const q=contract42(w,t,seller,p,years);
   const deal=D.bid42(w,t,p,q,report,{urgency});
-  if(deal&&deal.fee+price<=cash){
+  if(deal&&deal.fee+price+weeks*deal.weekly<=cash){
    const bid={fee:price,years,role:deal.role,weekly:deal.weekly,sign:deal.fee};
    let result=check42(w,t,seller,p,bid);
-   if(result.counter>price&&result.counter<=limit&&result.counter+deal.fee<=cash){
+   if(result.counter>price&&result.counter<=limit&&result.counter+deal.fee+weeks*deal.weekly<=cash){
     bid.fee=result.counter;
     result=check42(w,t,seller,p,bid);
    }
@@ -606,7 +607,7 @@ function candidate42(w,t,seller,p,report,need,fit,policy,reserve){
    if(loan.reason||loan.ask>cash)continue;
    const bid={fee:loan.ask,loan:true,share};
    const q=check42(w,t,seller,p,bid);
-   if(q.reason)continue;
+   if(q.reason||loan.ask+weeks*q.deal.weekly>cash)continue;
    const cost=loan.ask+52*q.deal.weekly*(1-D.portion11(w));
    const fit=R.recruitScore(t,report,0,need,true)-(1+policy.finance)*cost/Math.max(1,cash);
    if(fit>(best?.fit??0))best={seller,p,fee:loan.ask,deal:q.deal,reserve,bid,fit};

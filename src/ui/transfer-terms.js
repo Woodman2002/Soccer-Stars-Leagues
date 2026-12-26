@@ -85,10 +85,28 @@ function signed20(p){
  return parts.length?'<p class="muted">'+parts.join(' · ')+'</p>':''
 }
 
+// Fixed for the open bid sheet. No proposed wage, fee or projected receipt
+// belongs in the club's existing short-term obligations.
+function shortTerm42(w,t){
+ if(w.custom)return '';
+ const q=modWorldFinance.shortTerm42(w,t);
+ if(q.day==null&&!q.total)return '';
+ const day=q.day==null?'':modWorldCareer.dateLabel(w,q.day);
+ const row=(name,n)=>'<div class="bidLine42"><span>'+name+'</span><b>'+cash(n)+'</b></div>';
+ const share=q.weeks.toLocaleString('nl-NL',{style:'percent',maximumFractionDigits:1});
+ return '<details class="cover42"><summary>Bestaande lasten · '+cash(q.total)+
+  '<small>'+(day?'Volgende betaaldag '+day+' · ':'')+'Exclusief dit bod</small></summary>'+
+  '<div class="border42"><div class="breakdown42"><div>'+
+  (day?'<small>Nog te boeken loon t/m '+day+'</small>'+row('Spelers',q.players)+row('Trainer',q.coach):'')+
+  row('Loonachterstand',q.arrears)+row('Licentie',q.licence)+
+  (day&&q.weeks>0?'<small>Gaat een nieuw contract vandaag in, dan komt op '+day+' nog '+share+' van het nieuwe weekloon erbij.</small>':'')+
+  '<small>Tel deze lasten niet dubbel in je begroting. Dit is geen kasprognose. Transfertermijnen, rente, commerciële kosten en inkomsten vallen buiten dit totaal.</small></div></div></div></details>';
+}
+
 function terms17(w,p,owner){
  const t=w.teams[w.club],role=t.id===owner&&p.mood17?p.mood17.role:modWorldRecruitment.minutes42(w,t,modWorldRecruitment.report9(w,t,p),undefined,t.id!==owner&&modWorldMarket.deferred14(w,owner)?'next':undefined).role;
  const opts=roles17.map((name,i)=>[String(i),name+' · '+Math.round(100*target17[i])+'%']).filter(([i])=>+i>1||p.age<=22||+i===role);
- return '<div class="terms17"><label class="pledge8">Rol en speeltijd<span class="pick8"><span aria-hidden="true"><b id="chosen8"></b><small id="share8"></small></span><select id="role17">'+options(opts,String(role))+'</select></span></label><div><label>Weekloon (€)<input type="number" step="1" min="1" inputmode="numeric" id="weekly17"></label><button type="button" class="tiny" id="ask17">Eis overnemen</button></div><div id="salaryRange11" aria-live="polite"></div><small id="agent17" aria-live="polite"></small></div>'+clauses20(w,t,p,owner)+'<div id="contractPlan42"></div>'+modUiPlayerDialogue.panel();
+ return '<div class="terms17"><label class="pledge8">Rol en speeltijd<span class="pick8"><span aria-hidden="true"><b id="chosen8"></b><small id="share8"></small></span><select id="role17">'+options(opts,String(role))+'</select></span></label><div><label>Weekloon (€)<input type="number" step="1" min="1" inputmode="numeric" id="weekly17"></label><button type="button" class="tiny" id="ask17">Eis overnemen</button></div><div id="salaryRange11" aria-live="polite"></div><small id="agent17" aria-live="polite"></small></div>'+clauses20(w,t,p,owner)+'<div id="contractPlan42"></div>'+modUiPlayerDialogue.panel()+(owner===t.id?'':shortTerm42(w,t));
 }
 function listen17(sheet,w,p,owner,years,refresh){
  const role=sheet.querySelector('#role17'),pay=sheet.querySelector('#weekly17'),msg=sheet.querySelector('#agent17');
@@ -351,5 +369,5 @@ function showCost(sheet,w,owner,p){
  }
 }
 
-return {counterPlan42,optionPlan42,inputs27,bind27,read27,grade20,guess20,scouting20,knowledge20,flags20,signed20,contractControls,loanControls,showCost,terms17,listen17,mood17,request14,response14,projectedCash14,timingCost14};
+return {shortTerm42,counterPlan42,optionPlan42,inputs27,bind27,read27,grade20,guess20,scouting20,knowledge20,flags20,signed20,contractControls,loanControls,showCost,terms17,listen17,mood17,request14,response14,projectedCash14,timingCost14};
 })();

@@ -1292,7 +1292,7 @@ async function ownerMarketAction22(key,ref){
    const optional=loan&&loanTerms(desk,owner,id,1,true);
    const loanForm=loan?label('Huurafspraak','<select id="buyoption"><option value="no">Zonder koopoptie</option>'+
     (optional?'<option value="yes">Met koopoptie</option><option value="must">Met koopverplichting</option>':'')+'</select>')+
-    loanControls+modUiTransferTerms.inputs27():'';
+    loanControls+modUiTransferTerms.inputs27()+modUiTransferTerms.shortTerm42(desk,t):'';
    const offerForm=loan?'':(s?label('Bod (€)','<input type="number" step="1000" inputmode="numeric" id="amount" min="0" value="'+price*1000+'">')+
      label('Doorverkoopwinst',clauseOptions):'<input id="amount" type="hidden" value="0">')+
      contractControls+modUiTransferTerms.terms17(desk,p,owner)+'<p id="costpreview"></p>'+bidDates14();
@@ -2313,7 +2313,7 @@ function foreign42(owner,id,loan=false,expiry=false){
   label('Selectierol',select('outerRole',modWorldDeals.roles17.map((title,i)=>[i,title]),old?.role??q?.role??4))+'</div>';
  const note=expiry?'Tekengeld gaat per € 1.000,00 en weekloon per hele euro.':loan?'Vul de huursom in stappen van € 1.000,00 in.':'Bied per € 1.000,00 voor de transfersom en het tekengeld. Het weekloon gaat per hele euro.';
  const editor='<div class="terms29">'+(expiry?'':label(loan?'Huursom voor de club':'Transfersom voor de club',input('outerCost',old?.fee??a.ask)))+controls+
-  '<small id="steps42">'+note+'</small></div><div id="outerProposal"></div>';
+  '<small id="steps42">'+note+'</small></div>'+modUiTransferTerms.shortTerm42(w,t)+'<div id="outerProposal"></div>';
  modal(p.name,inside+(problem?quiet(problem):editor)+'</div>');
  if(problem)return true;
  const readField=el=>readAmount42(el.value,+el.dataset.euros);
