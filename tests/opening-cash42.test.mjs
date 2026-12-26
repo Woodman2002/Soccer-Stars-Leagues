@@ -61,9 +61,12 @@ test('Een openingsverlies kan met een werkelijke noodverkoop worden opgevangen, 
  assert.ok(!G.emergencySale(local,t,'stand'));
 });
 
+// Keep the club's liquid reserve equal in both income scenarios. With the
+// full opening reserve it could afford the player even after a weak season.
+const trialCash=5500;
 test('Een aangeboden termijncontract op de deadline geeft bij te groot risico geen vordering of betaling',()=>{
  const local=C.createWorld('c0',123),{c0:b,c1:s}=local.teams,p=s.roster.at(-1);
- local.day=26;
+ local.day=26;b.cash=trialCash;
  // A weak season of actual gate receipts limits the player's confidence
  // in future pay even when the first instalment can be made in cash.
  b.ledger={leagueDates41:7,leagueNet41:600};
@@ -78,7 +81,7 @@ test('Een aangeboden termijncontract op de deadline geeft bij te groot risico ge
 
 test('Dezelfde termijntransfer kan wel met voldoende verwachte reguliere kaartverkoop',()=>{
  const local=C.createWorld('c0',123),{c0:b,c1:s}=local.teams,p=s.roster.at(-1);
- local.day=26;
+ local.day=26;b.cash=trialCash;
  const before=[b.cash,s.cash],fee=3245,first=Math.ceil(fee/2);
  assert.ok(F.gatePlan41(local,b)>600);
  assert.ok(M.offer(local,s.id,p.id,fee,3,0,undefined,undefined,{split:true}));

@@ -1278,27 +1278,27 @@ function commitment42(w,t,p=null,terms={},budget){
  let principal=summer?lender.principal:lender.principal-lender.due;
  let limit=Math.max(1,years),cash=today,downside=today,upside=today;
  const outlook=plan.outlook;
- const loanDue=terms.loan&&terms.must28?modWorldLoans.due42(terms)-(terms.purchase42?.later||0):0;
+ const purchase=terms.loan&&terms.must28?modWorldLoans.due42(terms):0;
+ const later=terms.loan&&terms.must28?terms.purchase42?.later||0:0;
+ const loanDue=purchase-later;
  const conditionalCost=l=>l.option-(l.purchase42?.advance||0)-(l.purchase42?.deposit||0);
- // A binding invoice consumes its share of the reserve now. Its actual
- // date appears in the cash schedule. Never deduct it twice.
- // Existing and proposed purchases at the end of this season are
- // already in the projected cash flow. Only later bills need reserving.
- let backing=free+loanBills-extra;
- let warning='',reason='';
- const initialReserve=Math.max(0,free);
- let buffer=(1-authority)*initialReserve;
+ // This year's forecast already pays the first part of a compulsory
+ // purchase. If the books have closed, any unsettled part still falls
+ // to the next period. Deposits and advances have already left the bank.
  const postponed=t.roster.filter(q=>q.loan?.must28).reduce((n,q)=>n+(q.loan.purchase42?.later||0),0);
- backing-=postponed+(terms.must28?terms.purchase42?.later||0:0);
+ const nextBills=extra+(summer?loanBills+purchase:postponed+later);
+ let backing=free+loanBills-nextBills,earmarked=nextBills;
+ let warning='',reason='';
  const loans=options=>options.filter(l=>l.purchase42).reduce((n,l)=>n+conditionalCost(l),0);
  const options=t.roster.filter(q=>q.id!==p?.id&&q.loan?.option!=null&&!q.loan.must28).map(q=>q.loan);
  if(terms.loan&&terms.option!=null&&!terms.must28)options.push({...terms,agreed17:terms});
  const addOns=c=>c?(c.title28||0)+(c.europe28||0)+(c.promotion||0):0;
- const invoices=new Map([[1,extra+postponed+(terms.must28?terms.purchase42?.later||0:0)]]),conditional=new Map([[1,terms.options20?.extra||0]]);
+ const invoices=new Map([[1,nextBills]]),conditional=new Map([[1,terms.options20?.extra||0]]);
  for(const bill of w.globe20?.bills||[])if(bill.to===t.id){
   const n=Math.max(summer?1:0,bill.year-w.year);
   const book=billDue29(w,bill)?invoices:conditional;
   if(book===conditional&&bill.year<=w.year)continue;
+  if(book===invoices&&n>0)earmarked+=bill.amount;
   book.set(n,(book.get(n)||0)+bill.amount);
   if(n<=5)limit=Math.max(limit,n);
  }
@@ -1335,10 +1335,13 @@ function commitment42(w,t,p=null,terms={},budget){
   if(!t.pending22&&cash<-.0001)warning='Er dreigt een tekort bij de jaarafrekening.';
   if(warning&&cash+(upside-cash)*risk*ambition<-.0001)reason=warning;
   backing+=round9(base+ordinary-today+unpaid11(t));
-  // Existing wages and this season's operation have already reduced
-  // next summer's treasury. Protect a share of the remaining cash.
-  buffer=(1-authority)*Math.max(0,cash);
  }
+ // Retain a share of free cash only. Money set aside for a firm bill
+ // is unavailable to other plans but can pay that very bill. Release it
+ // as the matching invoice is charged. Never reserve a conditional bonus.
+ const liquid=Math.max(0,cash-(summer?unpaid11(t):0));
+ earmarked=Math.min(liquid,earmarked);
+ const buffer=(1-authority)*(liquid-earmarked);
  for(let i=1;i<=limit;i++){
   const due=principal10(principal),service=round9(due+charge10(1000*principal,.055,1));
   principal-=due;
@@ -1354,6 +1357,7 @@ function commitment42(w,t,p=null,terms={},budget){
   for(const l of options)if(l.agreed17?.years>=i)option+=52*l.agreed17.weekly;
   const cover=succession(signed,i);
   const instalments=invoices.get(i)||0;
+  earmarked=Math.max(0,earmarked-instalments);
   const planned=i===1||t.pending22?plan.income:outlook.later;
   const margin=planned-fixed-payroll;
   const annual=cover.starters+cover.rotation+cover.upgrade;
@@ -1367,12 +1371,12 @@ function commitment42(w,t,p=null,terms={},budget){
    // Only the authorised slice of current reserves, plus an uncertain
    // upside an ambitious board is prepared to rely on. No vacant-shirt bill.
    const venture=Math.max(0,upside-cash)*risk*ambition;
-   if(!reason&&cash+venture<buffer-.0001)reason='Het bestuur wil meer reserve houden voor seizoen '+(w.year+i)+'.';
+   if(!reason&&cash+venture<buffer+earmarked-.0001)reason='Het bestuur wil meer reserve houden voor seizoen '+(w.year+i)+'.';
    backing+=margin;
   }
  }
  if(!warning&&rows.some(r=>r.downside-r.conditional<-.0001))warning='Bij tegenvallers of het afgaan van clausules kan een tekort ontstaan.';
- if(!warning&&free-extra-loanDue-(terms.must28?terms.purchase42?.later||0:0)<-.0001)warning='De kas dekt nog niet alle latere termijnen.';
+ if(!warning&&free-extra-purchase<-.0001)warning='De kas dekt nog niet alle latere termijnen.';
  if(!warning&&reason)warning=reason;
  if(!warning&&owner&&!modWorldDeals.withinOwner21(t,upfront+extra,(terms.weekly||0)-(terms.renew?wage(p):0),w,true))
   warning='Deze afspraak wijkt af van je eigen budget.';

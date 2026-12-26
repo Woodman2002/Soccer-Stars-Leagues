@@ -30,3 +30,9 @@ Na een build voert `node --test tests/recruitment-policy42.test.mjs` drie contro
 - In een markt met alleen voorheen onbekende buitenlandse profs vindt de club kandidaten. Het rapport komt per speler exact overeen met het eerste rapport op het menselijke bureau, zonder eerdere dossierkennis. Eventueel vervolgonderzoek kost geld en tijd.
 
 Deze proeven onderbouwen de veranderde beslissing. De uiteindelijke aankopen, mislukte opvolging en duurzame gevolgen moeten in de gespeelde werelden afzonderlijk worden gemeten.
+
+## Betalen bij ondertekening of in twee termijnen
+
+Bij een prijs boven een derde van de kas onderzoekt een bestuur dat openstaat voor financiering eerst een termijnbod als de verkoper geld heeft en er geen verplichte directe betaling is. De indicator voor die houding is de bestaande schuldvoorkeur boven 0,4. Een betalingsprobleem, een overschreden betaalgrens of een te hoge tegenvraag kan ook de andere betaalvorm in beeld brengen. De verkoper beoordeelt het oorspronkelijke voorstel opnieuw met de gewijzigde betaalwijze. De koper gebruikt bij afwijzing de genoemde tegenprijs binnen het eigen mandaat. Hij kent het interne minimum niet als biedbedrag.
+
+De eerste uitvoerbare, passend bevonden keuze komt eenmalig op de kandidatenlijst. Een individuele weigering of een afgewezen loonbod lokt geen nieuwe poging via de betaalwijze uit. De afkoopsom bij een clausule kan alleen ineens worden betaald. Uitgestelde transfers staan geen gesplitste betaling toe. Voor een oneven aantal duizenden betaalt de koper het grotere deel direct en het restant later. Beide delen blijven meetellen in de investering. De technische controles staan in `tests/payment-choice42.test.mjs`, `tests/decision-audit.test.mjs` en `tests/market.test.mjs`.

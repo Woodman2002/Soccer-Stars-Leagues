@@ -38,7 +38,11 @@ test('De waarnemer van een persoonlijke afwijzing en betaaltoets verandert geen 
  const a=normal.C.createWorld('c0',23901),b=structuredClone(a);
  const tryOffers=(w,modules)=>{
   const t=w.teams.c1;
-  return w.free.flatMap(p=>[0,500000].map(fee=>modules.deals.aiDeal(w,t,p,null,fee)));
+  return w.free.flatMap(p=>[0,500000].map(fee=>{
+   const review={};
+   const choice=modules.deals.aiDeal(w,t,p,null,fee,0,null,fee,undefined,review);
+   return {choice,review};
+  }));
  };
  const expected=tryOffers(a,normal);
  const observer=observeDecisions(measured,b,dir);
@@ -51,7 +55,8 @@ test('De waarnemer van een persoonlijke afwijzing en betaaltoets verandert geen 
  assert.ok(events.some(e=>e.rejection==='permit'&&e.proposedWeekly>0&&e.reason));
  assert.ok(events.some(e=>e.rejection==='player'&&e.reason));
  for(const [i,e]of events.entries()){
-  assert.equal(e.accepted,!!expected[i]);assert.equal(!!e.rejection,!e.accepted);
+  assert.equal(e.accepted,!!expected[i].choice);assert.equal(!!e.rejection,!e.accepted);
+  assert.equal(e.rejection,actual[i].review.rejection);
   assert.equal(e.guaranteed,e.fee);assert.equal(e.cash,b.teams.c1.cash);
  }
 });

@@ -70,10 +70,13 @@ export function observeDecisions(audit,w,dir){
   }return result
  });
  wrap(deals,'aiDeal',(args,run)=>{
-  const [,t,p,s,fee,,,guaranteed=fee,report]=args,review={cash:t.cash,guaranteed};
+  const [,t,p,s,fee,,,guaranteed=fee,report]=args,review=args[9]??{};
+  // The recruitment desk itself reads the rejection to distinguish a
+  // payment problem from a refusal. Always keep its original reference.
+  const cash=t.cash;
   args[9]=review;
   const d=run();
-  record('negotiation',t,p,{...review,plays:s?.id,owner:p.loan?.owner??s?.id,
+  record('negotiation',t,p,{...review,cash,guaranteed,plays:s?.id,owner:p.loan?.owner??s?.id,
    report:reports.get(t.id+'/'+p.id)??(report?[q(report),report.confidence]:null),
    fee,accepted:!!d,weekly:d?.weekly,role:d?.role,years:d?.years,signing:d?.fee,alternatives:Object.keys(w.follow28?.[p.id]||{})});
   return d

@@ -27,7 +27,7 @@ Bij de 35 meetbare clubs die onder 55 begonnen, was de groei +7,22. De 175 spele
 
 ## Verdieping
 
-De letters A tot en met H onderscheiden de proeven tijdens de ontwikkeling van dezelfde spelversie 2.42. De laatste meetversie is H. De meetgegevens en het interactieve rapport staan buiten de distributie.
+De letters A tot en met I onderscheiden de proeven tijdens de ontwikkeling van dezelfde spelversie 2.42. De laatste meetversie is I. De meetgegevens en het interactieve rapport staan buiten de distributie.
 
 - [Oprichting, beslissingsrecht en persoonlijke eisen](zeggenschap-2.42.md) beschrijft de club van een eigenaar met en zonder aangestelde trainer en de grenzen van het mandaat.
 - [Selectiebeleid en scouting](aankoopbeleid-2.42.md) volgt de keuze tussen investeren en afzien.
@@ -76,9 +76,9 @@ Bij `--decisions` registreert de observatie voor de binnenlandse onderhandeling 
 
 ## Technische controle
 
-De 2.42H-export telt 535 bestanden met index.html in de hoofdmap. De grootste module is ui/game.js met 2.650.413 bytes. De gecontroleerde export heeft SHA-256 `b994112516233a30bfdc9b78e4e0816473ca8c0ea96edaf799eb7b61d3a42a82`. De wereldworker begint met `a26561c23c45` en de wedstrijdworker met `85449a252508`.
+De 2.42I-export telt 535 bestanden met index.html in de hoofdmap. De grootste module is ui/game.js met 2.651.194 bytes. De gecontroleerde export heeft SHA-256 `ce74ac3e5347cc92642942c2beab2af956e9620354da30c53564d19e786dc104`. De wereldworker begint met `085222547874` en de wedstrijdworker met `85449a252508`.
 
-De installatiecontrole gebruikt 18 Python-tests, 537 Node-tests en de browsercontrole op de uitgepakte site. De extra browserproeven omvatten onder meer tests/upgrade.py met de oude 2.41-export, owner_office.py, coach_owner.py, heritage42.py, sponsors42.py, finance_plan.py, player_dialogue.py, international42.py, richting42.py en mobile.py. Gebruik voor de vergelijking tussen oude en nieuwe builds de dist/site-map van elke bijbehorende checkout. De proeflezer haalt de modulevolgorde daar op uit src/bundles.json.
+De installatiecontrole gebruikt 18 Python-tests, 546 Node-tests en de browsercontrole op de uitgepakte site. De extra browserproeven omvatten onder meer tests/upgrade.py met de oude 2.41-export, owner_office.py, coach_owner.py, heritage42.py, sponsors42.py, finance_plan.py, player_dialogue.py, international42.py, richting42.py en mobile.py. Gebruik voor de vergelijking tussen oude en nieuwe builds de dist/site-map van elke bijbehorende checkout. De proeflezer haalt de modulevolgorde daar op uit src/bundles.json.
 
 ### Vorige builds
 

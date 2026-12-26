@@ -801,6 +801,30 @@ function funding42(w,t,p,terms,held=0,heldPay=0){
  }
  return unit14((plan.today-lowest)/Math.max(1,plan.today));
 }
+// A seller can quote a different price for delayed payment. Reopen
+// only the funding question, never a personal refusal. The shortlist
+// sees one viable offer and uses the full price to value the investment.
+function payment42(w,buyer,seller,p,terms,assess){
+ const {first,limit,split,alternate,requested,sellOn,conditional}=terms;
+ const release=seller?modWorldPrices.clause28(p):Infinity;
+ for(const plan of alternate?[split,!split]:[split]){
+  if(plan&&(!seller||first>=release))continue;
+  let fee=first;
+  if(seller&&!requested){
+   const answer=modWorldPrices.acceptance28(w,seller,p,buyer,{sellOn,flags:{split:plan,extra:conditional}});
+   // An agent reports acceptance or a counter. The confidential minimum
+   // is never the amount of the club's revised bid.
+   if(answer.min>fee)fee=Math.min(limit,answer.ask);
+   if(answer.min>fee||plan&&fee>=release)continue;
+  }
+  const now=plan?Math.ceil(fee/2):fee;
+  const review={};
+  const choice=assess({fee,now,plan},review);
+  if(choice)return choice;
+  if(!['cash','permit','budget'].includes(review.rejection))break;
+ }
+ return null;
+}
 function recruitBetweenSeasons(w,r,mid=false,humanId=w.unemployed20?null:w.club){
  return withViews14(w,()=>desks14(w,r,mid,humanId));
 }
@@ -1009,27 +1033,10 @@ function desks14(w,r,mid,humanId){
     if(!fee&&ask>0||w.saleListings?.[p.id]&&limit<ask*(1-policy.risk*.45))return;
     if(!requested&&price.replace&&limit<release)return;
    }
-   let plan=!!seller&&!deferred&&fee>buyer.cash*.33&&b.debt>.4&&seller.cash>0&&fee<release;
+   const alternate=!!seller&&!deferred&&b.debt>.4&&seller.cash>0&&fee>0&&fee<release;
+   const split=alternate&&fee>buyer.cash*.33;
    const sellOn=seller&&fee>0&&!human&&report.age<25&&b.growth<policy.finance&&fee<release?(policy.finance>.7?20:10):0;
    const conditional=seller&&fee>0&&buyer.division>0&&b.ambition>.6&&fee<release;
-   if(seller&&!requested){
-    let adjusted=modWorldPrices.acceptance28(w,seller,p,buyer,{sellOn,flags:{split:plan,extra:conditional}});
-    if(plan&&adjusted.min>fee&&adjusted.ask>limit&&limit+reserve+pending<=buyer.cash){
-     plan=false;
-     adjusted=modWorldPrices.acceptance28(w,seller,p,buyer,{sellOn,flags:{extra:conditional}});
-    }
-    // A rejected opening can get a public counter. The scout never
-    // receives the hidden minimum to calculate a just-sufficient bid.
-    if(adjusted.min>fee){
-     // The asking price can exceed the mandate while a best and final
-     // offer within it is acceptable. Never read a hidden minimum as a bid.
-     fee=Math.min(limit,adjusted.ask);
-     if(adjusted.min>fee)return;
-    }
-    if(fee>=release)plan=false;
-   }
-   const now=plan?Math.ceil(fee/2):fee;
-   if(buyer.cash-pending-reserve<now){a.priced++;return}
    const next=deferred?projectedPlayer14(w,buyer,report,policy,forecast.entry,forecast.until):null;
    const observed=next?.player||report;
    const group=forecast.roster||buyer.roster;
@@ -1048,34 +1055,40 @@ function desks14(w,r,mid,humanId){
    // already competing for the role lowers the attraction of doubling up.
    const costOfWait=deferred?forecast.wait/138*(policy.finance+(1-policy.risk)*fee/Math.max(1,buyer.cash)):0;
    const crowd=deferred?forecast.incoming.filter(x=>x.profile===observed.profile).length*(1+policy.insight):0;
-   const fit=mistake*6+relationship*.047+availability+recruitScore(buyer,observed,now,need)-contractRisk*(1.25-b.risk*.68)+Math.min(3,priority)*.85+(observed.age<23?(b.youth-.4)*2+(staff.youth-buyer.manager)/25:0)+((p.mood17?.state===3||p.mood17?.request==='Transfer')?1.8:0)+(observed.profile&&!group.some(x=>x.profile===observed.profile)?1.2:0)+(mid&&forecast.thin?urgency*(1-policy.insight)*policy.ambition:0)-costOfWait-crowd;
-   if(fit>=0&&(choices.length<reach20||fit>choices.at(-1).fit)){
-    const flags={split:plan,extra:!!conditional,release:buyer.change20>0,adjust:b.finance>.6,extend:p.age<23&&b.youth>.6,appearance:p.age>30&&buyer.cash>fixed,
-      promotion:buyer.division>0&&b.ambition>.6,title28:b.ambition>.65,europe28:b.europe>.5&&buyer.division===0,
-      goal28:report.power>need.q&&b.immediate>.5,buyout:p.age<24&&b.risk>policy.finance};
-    if(b.finance>b.risk&&p.age<25)flags.sign28=Math.round(wage(observed)*(1+policy.ambition));
-    const deal=modWorldDeals.aiDeal(w,buyer,p,seller,now,relief,flags,fee,report);
-    if(!deal||!modWorldDeals.withinOwner21(buyer,fee,deal.weekly,w)){a.unwilling++;return}
-    if(buyer.cash-pending-reserve<now+deal.fee){a.priced++;return}
-    const gross=forecast.payroll+forecast.wageRoom;
-    const ongoing=deal.weekly/Math.max(deal.weekly,gross);
-    const burden=ongoing*(1+policy.finance)*(1+Math.max(0,priority))*(1-policy.risk);
-    // Project the minutes actually left in the intended role. Use the same
-    // observed player, known competition and negotiated costs as the shortlist.
-    const likely=minutes42(w,buyer,observed,deal.role,deferred?'next':undefined).share;
-    const promised=modWorldDeals.target17[deal.role]??0;
-    const conflict=Math.max(0,promised-likely)+Math.max(0,absence-.4)*promised;
-    const exposure32=(deal.fee+Math.max(0,deal.weekly-wage(observed))*52*horizon)/Math.max(1,buyer.cash+fixed*.36);
-    const proposalFit=fit-(staff.market/100)*(conflict*(3+policy.ambition)+crowd*.45)-exposure32*(.4+staff.finance/100)*policy.finance;
-    if(proposalFit<burden)return;
-    const planned=forecast.wageRoom-(deferred?heldPay:0);
-    if(deal.weekly>planned){
-     const strain=funding42(w,buyer,p,{...deal,fee:now+deal.fee,instalment:fee-now,start:deferred?164:w.day},held,heldPay);
-     if(!Number.isFinite(strain)||proposalFit<burden+strain*(1+policy.finance)*(1-policy.risk)){a.wages++;return}
+   const choice=payment42(w,buyer,seller,p,{first:fee,limit,split,alternate,requested,sellOn,conditional},({fee,now,plan},review)=>{
+    if(buyer.cash-pending-reserve<now){review.rejection='cash';a.priced++;return}
+    const fit=mistake*6+relationship*.047+availability+recruitScore(buyer,observed,now,need)-contractRisk*(1.25-b.risk*.68)+Math.min(3,priority)*.85+(observed.age<23?(b.youth-.4)*2+(staff.youth-buyer.manager)/25:0)+((p.mood17?.state===3||p.mood17?.request==='Transfer')?1.8:0)+(observed.profile&&!group.some(x=>x.profile===observed.profile)?1.2:0)+(mid&&forecast.thin?urgency*(1-policy.insight)*policy.ambition:0)-costOfWait-crowd;
+    if(fit>=0&&(choices.length<reach20||fit>choices.at(-1).fit)){
+     const flags={split:plan,extra:!!conditional,release:buyer.change20>0,adjust:b.finance>.6,extend:p.age<23&&b.youth>.6,appearance:p.age>30&&buyer.cash>fixed,
+       promotion:buyer.division>0&&b.ambition>.6,title28:b.ambition>.65,europe28:b.europe>.5&&buyer.division===0,
+       goal28:report.power>need.q&&b.immediate>.5,buyout:p.age<24&&b.risk>policy.finance};
+     if(b.finance>b.risk&&p.age<25)flags.sign28=Math.round(wage(observed)*(1+policy.ambition));
+     const deal=modWorldDeals.aiDeal(w,buyer,p,seller,now,relief,flags,fee,report,review);
+     if(!deal||!modWorldDeals.withinOwner21(buyer,fee,deal.weekly,w)){a.unwilling++;return}
+     if(buyer.cash-pending-reserve<now+deal.fee){review.rejection='cash';a.priced++;return}
+     const gross=forecast.payroll+forecast.wageRoom;
+     const ongoing=deal.weekly/Math.max(deal.weekly,gross);
+     const burden=ongoing*(1+policy.finance)*(1+Math.max(0,priority))*(1-policy.risk);
+     // Project the minutes actually left in the intended role. Use the same
+     // observed player, known competition and negotiated costs as the shortlist.
+     const likely=minutes42(w,buyer,observed,deal.role,deferred?'next':undefined).share;
+     const promised=modWorldDeals.target17[deal.role]??0;
+     const conflict=Math.max(0,promised-likely)+Math.max(0,absence-.4)*promised;
+     const exposure32=(deal.fee+Math.max(0,deal.weekly-wage(observed))*52*horizon)/Math.max(1,buyer.cash+fixed*.36);
+     const proposalFit=fit-(staff.market/100)*(conflict*(3+policy.ambition)+crowd*.45)-exposure32*(.4+staff.finance/100)*policy.finance;
+     if(proposalFit<burden)return;
+     const planned=forecast.wageRoom-(deferred?heldPay:0);
+     if(deal.weekly>planned){
+      const strain=funding42(w,buyer,p,{...deal,fee:now+deal.fee,instalment:fee-now,start:deferred?164:w.day},held,heldPay);
+      if(!Number.isFinite(strain)||proposalFit<burden+strain*(1+policy.finance)*(1-policy.risk)){review.rejection='budget';a.wages++;return}
+     }
+     const wageRoom=Math.max(planned,deal.weekly);
+     a.bids++;
+     return {seller,p,fee,fit:proposalFit,deal,relief,reserve,wageRoom,deferred,limit,sellOn};
     }
-    const wageRoom=Math.max(planned,deal.weekly);
-    a.bids++;
-    choices.push({seller,p,fee,fit:proposalFit,deal,relief,reserve,wageRoom,deferred,limit,sellOn});choices.sort((a,b)=>b.fit-a.fit);
+   });
+   if(choice){
+    choices.push(choice);choices.sort((a,b)=>b.fit-a.fit);
     if(choices.length>reach20)choices.pop();
    }
   }
@@ -1302,5 +1315,5 @@ function stillPossible42(w,t,x){
  return !!modWorldMarket.tender28(w,{buyer:t.id,id:p.id,owner:seller?.id??'free',year:w.year,until:w.day,fee,deal,sellOn:x.sellOn});
 }
 
-return {stillPossible42,resolveBids42,funding42,initiative42,allocation42,responses42,signal42,known42,observation42,squad42,impact42,minutes42,marginal42,extras29,depth12,opening14,preference9,mandate14,fixtures14,attention14,exposure14,plans14,withViews14,invalidate14,view14,reserve14,report9,matchOffers9,recruitBetweenSeasons,recruitScore,recruitmentNeed};
+return {payment42,stillPossible42,resolveBids42,funding42,initiative42,allocation42,responses42,signal42,known42,observation42,squad42,impact42,minutes42,marginal42,extras29,depth12,opening14,preference9,mandate14,fixtures14,attention14,exposure14,plans14,withViews14,invalidate14,view14,reserve14,report9,matchOffers9,recruitBetweenSeasons,recruitScore,recruitmentNeed};
 })();
