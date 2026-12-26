@@ -1,4 +1,5 @@
 import {test} from 'node:test';
+import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
 const main=await engine('world/game-worker.js'),round=await engine('world/game-round.js');
@@ -117,57 +118,174 @@ test('geduwde verdediger kost geen cijfer, een eigen schot in eigen goal wel',()
  assert.equal(S.grade21({viaOpponent11:800,xg21:800},90),neutral);
 });
 
-function goalTest(defX,defY,y,angle=0,teams=[t.c0,t.c1]){
- const m=M.createMatch(...teams,{seed:123,perHalf:6,first:0});
+// Fixed physical positions. The digests below and the saved action in pushed242X.json
+// are from 2.42X, before the change of credit. No synthetic ball-contact records.
+function position({teams=[t.c0,t.c1],side=0,own=false,sub=false,x=480,y=240,ball=600,mate,def}={}){
+ const m=M.createMatch(...teams,{seed:123,perHalf:6,first:side});
  m.recordReplays=true;m.kick=false;
- m.board.forEach((v,i)=>{v.x=(i+1)*72;v.y=40;});
- for(const [i,x,cy] of [[0,angle?360:480,y],[10,angle?240:600,y],[5,defX,defY]])Object.assign(m.board[i],{x,y:cy});
- assert(M.shoot(m,{slot:0,angle,power:1}));
- while(m.phase==='rolling')M.tick(m);
+ if(sub)assert(M.substitute(m,side,0,5));
+ m.board.forEach((v,i)=>{v.x=(i+1)*72;v.y=40});
+ const left=side!==Number(own);
+ for(const [i,point] of [[5*side,[x,y]],[10,[ball,y]],[5*side+1,mate],[5*(1-side),def]]){
+  if(point)Object.assign(m.board[i],{x:left?840-point[0]:point[0],y:point[1]});
+ }
+ return {m,shot:{slot:side*5,angle:left?Math.PI:0,power:1}};
+}
+
+function finishShot(m,engine=M){
+ const hits=[];
+ while(m.phase==='rolling')engine.tick(m,(kind,a,b)=>{
+  if(kind==='disc'&&(a.side===-1||b.side===-1)){
+   const d=a.side===-1?b:a;
+   hits.push(5*d.side+d.slot);
+  }
+ });
  assert.equal(m.goals.length,1);
  const replay=R.load21({film21:R.pack21(m)}).shots20[0];
  assert.equal(R.replayFrames(replay).goal,m.goals[0].side);
+ return hits;
+}
+
+function goalTest(options,contacts,digest,assist=false){
+ const {m,shot}=position(options),side=m.turn,index=m.on[side][0],own=!!options.own;
+ assert(M.shoot(m,shot));
+ assert.deepEqual(m.tracking.shooter42,[side,index]);
+ const saved=JSON.parse(JSON.stringify(m));
+ assert.deepEqual(finishShot(m),contacts);
+ assert.deepEqual(finishShot(saved,round.core_match),contacts);
+ assert.equal(m.lastShot.digest23,digest);
+ assert.equal(saved.lastShot.digest23,digest);
+ assert.deepEqual(saved.goals,m.goals);
+ assert.deepEqual(saved.playerEvents,m.playerEvents);
+ const a=m.actions20[0],g=m.goals[0],v=m.playerEvents[side][index];
+ assert.equal(g.player,m.teams[side].roster[index].name);
+ assert.equal(g.player,m.lastShot.player);
+ assert.equal(g.side,own?1-side:side);
+ assert.equal(g.own,own);
+ assert.equal(!!g.pushed22,false);
+ assert.equal(a.actor,index);
+ assert.equal(a.converted,!own);
+ assert.equal(a.ownGoal22,own);
+ assert.equal(!!a.assist,assist);
+ assert.equal(a.creator,assist?1:undefined);
+ if(!own){
+  assert(a.on&&a.attack);
+  assert.deepEqual(m.stats[side].slice(2,5),[1,1,0]);
+  assert.equal(v.target21,1);
+ }
+ for(const s of [0,1])for(const [i,r] of Object.entries(m.playerEvents[s])){
+  const starter=s===side&&+i===index;
+  assert.equal(r.goals,+(starter&&!own));
+  assert.equal(r.ownGoals,+(starter&&own));
+  assert.equal(r.pushed22||0,0);
+  assert.equal(r.assists21||0,+(assist&&s===side&&+i===1));
+ }
  return m;
 }
 
-test('schot op doel, afbuigen van een misser, duw en zelfstandige eigen goal',()=>{
- const on=goalTest(780,204,240),off=goalTest(760,372,336);
- const pushed=goalTest(540,240,240),self=goalTest(770,240,240,Math.PI);
- assert.equal(on.playerEvents[0][0].goals,1);
- assert.equal(on.playerEvents[1][0].ownGoals,0);
- assert.equal(on.actions20[0].on,true);
- assert.equal(off.actions20[0].on,false);
- for(const m of [off,pushed]){
-  assert.equal(m.playerEvents[1][0].ownGoals,1);
-  assert.equal(m.playerEvents[0][0].goals,0);
-  assert.equal(m.goals[0].player,m.teams[1].roster[0].name);
-  assert.equal(!!m.goals[0].pushed22,m===pushed);
-  assert.equal(!!m.actions20[0].assist,false);
- }
- assert.equal(self.playerEvents[0][0].ownGoals,1);
- assert.equal(self.goals[0].side,1);
- assert.equal(!!self.goals[0].pushed22,false);
+const push={def:[540,240]},pass={x:450,ball:550};
+
+test('doelpunt en poging op doel voor de schutter na afbuiging of duw, ook zonder eigen balcontact',()=>{
+ goalTest({def:[780,204]},[0,5],2134829416);
+ goalTest({def:[760,372],y:336},[0,5],2463733892);
+ const m=goalTest(push,[5],848479293);
+ assert(m.actions20[0].detail23[4]&128); // the physical push was still observed
+ assert.equal(m.playerEvents[0][0].direct,0);
+ assert.equal(S.grade21(m.playerEvents[1][0],90),S.grade21({},90));
+ goalTest({mate:[540,240]},[1],1128601959);
+ goalTest({side:1,sub:true,mate:[540,240]},[6],736951078);
 });
 
-test('clubhistorie, topscorers en wedstrijd bewaren de juiste maker na een duw',()=>{
- const w=C.createWorld('c0',123);
- const f=w.fixtures.find(x=>x.type==='league'&&x.h==='c0');
- const teams=[w.teams[f.h],w.teams[f.a]],p=teams[1].roster[0];
- const m=goalTest(540,240,240,0,teams);
- assert(m.goals[0].pushed22);
- // Finish the rest by timing out each turn, so only this one goal can count.
+test('alleen de starter van de eigen beurt maakt een eigen doelpunt, ook na wissel of via de tegenstander',()=>{
+ goalTest({own:true,def:[70,240]},[0],11650558);
+ goalTest({own:true,side:1,sub:true,mate:[540,240]},[6],737265947);
+ goalTest({...pass,own:true,mate:[665,241]},[0,1,0],1785489895);
+ for(const side of [0,1]){
+  const m=goalTest({...push,own:true,side,sub:true},[5*(1-side)],side?933706941:70189050);
+  assert(m.actions20[0].bad);
+  assert(S.grade21(m.playerEvents[side][5],90)<S.grade21({},90));
+  assert.equal(S.grade21(m.playerEvents[1-side][0],90),S.grade21({},90));
+ }
+});
+
+test('assist voor een directe terugkaats naar de schutter, ook na twee afbuigingen of een wissel',()=>{
+ goalTest({...pass,mate:[665,241]},[0,1,0],758763438,true);
+ goalTest({...pass,mate:[635,249]},[0,1,0,8,9],784334563,true);
+ goalTest({...pass,mate:[690,241],side:1,sub:true},[5,6,5],2082877287,true);
+ // Last teammate is not the shooter, or a rival intervened before the return.
+ goalTest({...pass,mate:[590,241]},[0,1,0,1],1062829203);
+ goalTest({...pass,mate:[590,262]},[0,1,7,0],2572032122);
+});
+
+test('echte AI-keuze en dezelfde handmatige invoer geven dezelfde duw, registratie en fysica',()=>{
+ const {m}=position(push),manual=structuredClone(m);
+ const action=A.direct13(m),{slot,power,angle}=action;
+ assert.equal(slot,0);
+ assert(M.shoot(m,action));assert(M.shoot(manual,{slot,power,angle}));
+ assert.deepEqual(finishShot(m),[5]);
+ assert.deepEqual(finishShot(manual),[5]);
+ assert.deepEqual(manual.lastShot.digest23,m.lastShot.digest23);
+ assert.deepEqual(manual.goals,m.goals);
+ assert.deepEqual(manual.stats,m.stats);
+ assert.deepEqual(manual.playerEvents,m.playerEvents);
+ assert.equal(m.goals[0].player,m.lastShot.player);
+ assert.equal(m.goals[0].own,false);
+});
+
+const previous=JSON.parse(readFileSync(new URL('./pushed242X.json',import.meta.url)));
+function commitOne(w,f,teams,m){
  while(m.phase!=='done'){
   if(m.phase==='break')M.resumeHalf(m);
   M.advanceAim(m,K.turnLimit(m));
  }
  assert(C.commitMatch(w,f,m.score,m.winner,m,null,teams));
  assert(!C.commitMatch(w,f,m.score,m.winner,m,null,teams));
- assert.deepEqual(f.sc,[1,0]);
+ assert.deepEqual(f.sc,m.score);
  assert.deepEqual(f.goals,m.goals);
- assert.equal(p.measured.club.ownGoals,1);
- assert.equal(p.measured.club.pushed22,1);
- assert.equal(p.life20.detail21[0][25],1);
- assert.equal(p.life20.goals,0);
- assert.equal(p.seasonStats.goals,0);
- assert.equal(Object.keys(w.globe20.leaders['league/'+f.code]).length,0);
+ assert.equal(R.replayFrames(R.load21(f).shots20[0]).goal,f.goals[0].side);
+ return w.globe20.leaders['league/'+f.code];
+}
+
+test('competitie en loopbaan tellen de schutter en eventuele assistgever precies eenmaal',()=>{
+ const base=C.createWorld('c0',123);
+ for(const kind of ['duw','eigen','assist','archief']){
+  const w=structuredClone(base),f=w.fixtures.find(x=>x.type==='league'&&x.h===previous.h&&x.a===previous.a);
+  const teams=[w.teams[f.h],w.teams[f.a]],p=teams[1].roster[0],[actor,mate]=teams[0].roster;
+  const legacy=kind==='archief',own=kind==='eigen',assist=kind==='assist';
+  const {m,shot}=position({teams,own,...(assist?{...pass,mate:[665,241]}:push)});
+  assert(M.shoot(m,shot));
+  M.tick(m);
+  assert.equal(m.phase,'rolling');
+  // Restore the actual X tracking state including the original xG samples.
+  if(legacy)m.tracking=structuredClone(previous.afterTick);
+  const loaded=JSON.parse(JSON.stringify(m));
+  finishShot(loaded);
+  if(legacy){
+   // Compare to an actual saved action, including statistics of the pushed defender.
+   for(const k of ['expected','stats','goals','play20','actions20','playerEvents'])
+    assert.deepEqual(JSON.parse(JSON.stringify(loaded[k])),previous[k],k);
+   assert.deepEqual(JSON.parse(JSON.stringify(R.pack21(loaded))),previous.film21);
+  }
+  const leaders=commitOne(w,f,teams,loaded);
+  assert.deepEqual(f.sc,own?[0,1]:[1,0]);
+  assert.equal(f.goals[0].player,legacy?p.name:actor.name);
+  assert.equal(!!f.goals[0].pushed22,legacy);
+  assert.equal(f.goals[0].own,legacy||own);
+  assert.equal(p.measured.club.ownGoals,+legacy);
+  assert.equal(p.measured.club.pushed22||0,+legacy);
+  assert.equal(p.life20.detail21[0][25],+legacy);
+  assert.equal(p.life20.goals,0);
+  assert.equal(p.seasonStats.goals,0);
+  const goal=+(assist||kind==='duw');
+  assert.equal(actor.measured.club.ownGoals,+own);
+  assert.equal(actor.life20.detail21[0][25],+own);
+  assert.equal(actor.measured.club.goals,goal);
+  assert.equal(actor.life20.goals,goal);
+  assert.equal(actor.seasonStats.goals,goal);
+  assert.equal(actor.life20.assists21||0,0);
+  assert.equal(mate.life20.assists21||0,+assist);
+  assert.equal(mate.life20.detail21[0][7],+assist);
+  assert.deepEqual(f.summary23[3].map(r=>r.slice(2)),[[+own,+assist],[+legacy,0]]);
+  assert.deepEqual(leaders,goal?{[actor.id]:[actor.name,1,teams[0].id]}:{});
+ }
 });

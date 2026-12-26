@@ -1,4 +1,4 @@
-// Reproduce with node tools/verify-tactics.mjs [output directory] [sample repetitions] [built site] [matrix|walls].
+// node tools/verify-tactics.mjs [output directory] [sample repetitions] [built site] [matrix|walls] [seconds per half].
 // Full physical matches, no changes to the worker or in-game RNG. Repetitions are per scenario.
 import {readFileSync,writeFileSync,mkdirSync,appendFileSync,unlinkSync,mkdtempSync,rmdirSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
@@ -6,7 +6,9 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {gzipSync} from 'node:zlib';
 
-const [out='dist/tactics',count='24',site='dist/site',mode='matrix']=process.argv.slice(2);
+const [out='dist/tactics',count='24',site='dist/site',mode='matrix',seconds]=process.argv.slice(2);
+const fixed={30:6,60:10,90:16,120:20,150:25}[seconds];
+assert(seconds==null||Number.isInteger(fixed));
 const n=Number(count);
 assert(Number.isSafeInteger(n)&&n>0&&['matrix','walls'].includes(mode));
 const name='world/game-worker.js';
@@ -58,23 +60,44 @@ function inspect(m,a,shot,event,scenario){
  assert.equal(a.goal,result);
  assert.equal(a.ownGoal22,event.own);
  assert(hits.length);
- const s=event.side,last=hits.at(-1);
+ const s=event.side,last=hits.at(-1),side=shot.turn,slot=shot.slot%5;
+ const actor=shot.on[side][slot];
+ assert.equal(side,a.s);
+ assert.equal(actor,a.actor);
+ assert.equal(shot.player,m.teams[side].roster[actor].name);
+ assert.equal(event.player,shot.player);
+ assert.equal(event.own,side!==s);
+ assert.equal(a.converted,side===s);
+ if(!event.own)assert(a.attack&&a.on);
+ // Independent pass reconstruction, using physical contacts before momentum exchange.
+ const touches=hits.filter((h,i)=>!i||hits[i-1].side!==h.side||hits[i-1].slot!==h.slot);
+ const end=touches.findLastIndex(h=>h.side===side),prev=touches[end-1];
+ const assist=!event.own&&touches[end]?.slot===slot&&prev?.side===side;
+ assert.equal(!!a.assist,assist);
+ if(assist){
+  assert.equal(a.creator,shot.on[side][prev.slot]);
+  assert.notEqual(a.creator,actor);
+ }
+ // Keep deflections as physical descriptions, separate from goal credit.
  const causal=hits.findLastIndex(h=>h.side===s);
  const retained=causal!==-1&&causal<hits.length-1&&hits.slice(causal+1).every(h=>h.free===s);
- assert.equal(event.own,last.side!==s&&!retained);
- const pushed=!!event.pushed22;
- if(pushed)assert(event.own&&hits.length===1&&s===a.s&&wire.some(([t,p,q])=>t<=hits[0].at[0]&&[p,q].includes(last.slot+5*last.side)));
- const kind=pushed?'pushed':event.own?s!==a.s?'self':causal>=0?'offTarget':'indirect':
+ assert(!event.pushed22);
+ const pushed=!!(a.detail23[4]&128);
+ if(pushed)assert(hits.length===1&&last.side!==side&&wire.some(([t,p,q])=>t<=hits[0].at[0]&&[p,q].includes(last.slot+5*last.side)));
+ const kind=event.own?'self':pushed?'pushed':causal<0?'indirect':last.side!==s&&!retained?'offTarget':
             retained?'onTarget':hits.length>1?'multiple':'single';
  goals.push({scenario,seed:m.seed,n:a.n,shot:a.kind,turn:a.s,side:s,player:event.player,
-  kind,hits,wire,rails,path,bank:a.bank,counter:a.counter});
+  kind,actor,own:event.own,pushed,assist:assist?a.creator:null,hits,wire,rails,path,bank:a.bank,counter:a.counter});
  films.push(shot);
 }
 function play(scenario,seed,perHalf,{pair=[0,1],shape,pattern,ko=false,reverse=false}={}){
+ perHalf=fixed??perHalf;
  const [left,right]=pair.map(k=>players.teamFrom(teams[k],seed));
  if(shape)left.formation=shape;
  const focus=+reverse;
  const m=M.createMatch(...(reverse?[right,left]:[left,right]),{seed,first:seed%2,perHalf,ko});
+ const halfSeconds=m.clock.regular/(2*P.HZ);
+ if(fixed)assert.equal(halfSeconds,Number(seconds));
  m.recordReplays=true;m.coaches17=[true,true];
  const ctr={};
  while(m.phase!=='done'){
@@ -118,7 +141,10 @@ function play(scenario,seed,perHalf,{pair=[0,1],shape,pattern,ko=false,reverse=f
    if(a.counter)add(ctr,'counter');
    if(!a.detail23[5].length)add(ctr,'offBall');
    if(a.attack)add(ctr,'shots');
-   if(a.goal>=0)inspect(m,a,m.lastShot,m.goals.at(-1),scenario);
+   if(a.goal>=0){
+    inspect(m,a,m.lastShot,m.goals.at(-1),scenario);
+    if(a.detail23[4]&128)add(ctr,'physicalPush');
+   }
   }
  }
  const report=stats.report21(m);
@@ -126,14 +152,15 @@ function play(scenario,seed,perHalf,{pair=[0,1],shape,pattern,ko=false,reverse=f
  assert.equal(total('goals')+total('ownGoals'),m.score[0]+m.score[1]);
  assert.equal(total('ownGoals'),m.goals.filter(g=>g.own).length);
  assert.equal(total('pushed22'),m.goals.filter(g=>g.pushed22).length);
+ assert.equal(total('assists21'),(m.actions20||[]).filter(a=>a.assist).length);
  if(m.series)for(const shot of m.penReplays21)R.replayFrames(shot);
  const gf=m.score[focus],ga=m.score[1-focus],outcome={
   games:1,gf,ga,win:+(gf>ga),draw:+(gf===ga),loss:+(gf<ga),extra:+(m.half>2),
   penalties:+!!m.series,penaltyShots:m.penReplays21?.length||0,zero:+!(ga+gf),own:total('ownGoals'),
-  pushed:total('pushed22'),blocks:total('blocks'),changes:m.shapeEvents21?.length||0,...ctr};
+  pushed:total('pushed22'),assists:total('assists21'),blocks:total('blocks'),changes:m.shapeEvents21?.length||0,...ctr};
  const group=groups[scenario]??={};
  for(const [k,v] of Object.entries(outcome))add(group,k,v);
- appendFileSync(out+'/matches.jsonl',JSON.stringify({seed,scenario,perHalf,pair,reverse,ko,...outcome})+'\n');
+ appendFileSync(out+'/matches.jsonl',JSON.stringify({seed,scenario,perHalf,halfSeconds,pair,reverse,ko,...outcome})+'\n');
 }
 function flush(){
  const result={worker:digest,mode,node:process.versions.node,repetitions:n,teams:teams.map(c=>[c.name,c.rating]),
@@ -156,7 +183,9 @@ for(let j=0;j<n;j++){
  }
  const seed=60400+j;
  for(const reverse of [false,true]){
-  for(const length of [6,10,16,20,25])play('time'+length,seed,length,{reverse,ko:j%3===0});
+  // With fixed duration vary the seed instead of replaying the same opening five times.
+  for(const [i,length] of [6,10,16,20,25].entries())
+   play(fixed?'fixed'+(i+1):'time'+length,seed+(fixed?i*n:0),length,{reverse,ko:j%3===0});
   for(const [label,shape] of Object.entries({wall,high,balance:F.forms.Balans,low:F.forms['Laag blok'],attack:F.forms['Alles vooruit']}))
    play(label,seed+10000,10,{shape,reverse,pair:[1,1]});
   for(const pair of [[0,2],[0,1],[1,2]])play('strength'+pair.join(''),seed+20000,10,{pair,reverse});

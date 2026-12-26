@@ -126,12 +126,17 @@ function estimate10(board,turn,a,p){
  // merit a closer check when a variant came within 20 units of goal.
  // Only a change in the hit count updates the log-odds. Coefficient fit
  // on seed 50936, games 0–199. Power-limit check on 883119 and 991733.
- if(hits===1||(hits===0&&pow>.985&&c>0)){
+ if(hits===1||pow>.985&&(hits===2||c>0)){
   const refined=probe(-1,.005)+probe(1,.005);
   // Residual log-odds fitted on seasons 2 and 3 of 32679 and 47989.
   // The inward probes at full power can both fall just short. Conversely
   // a goal on the wider pair alone provides less evidence of a chance.
-  score+=hits===0&&refined===1?weights[13]:3.5*(refined-hits);
+  // At maximum power both original probes are weaker. They can both
+  // score while the harder strike deflects off a post. If the closer
+  // probes disagree, use their existing hit features *instead* of
+  // double-counting the two wider successes. Never probe the real shot.
+  if(hits===2)score+=weights[13]*(refined-hits)+weights[14]*(Number(refined===2)-1);
+  else score+=hits===0&&refined===1?weights[13]:3.5*(refined-hits);
   if(hits===0&&refined===1)score+=1.1499859816184732;
   else if(hits===1&&refined===0)score-=1.8767218953514995;
   result.test23.push(refined);

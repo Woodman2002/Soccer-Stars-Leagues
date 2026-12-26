@@ -22,45 +22,70 @@ def run(page, site, url):
         body=(site / "ui/game.js").read_text() + "\nglobalThis.testFilm=[" + ",".join(aliases) + "];"))
     page.goto(url)
     expect(page.locator(".landing31")).to_be_visible()
-    expected = page.evaluate("""() => {
-      const [M,C,R,V,U,S,D]=testFilm;
-      const {teams}=C.createWorld('c0',123,['c0','c1','c2','c3']);
-      const m=M.createMatch(teams.c0,teams.c1,{seed:123,perHalf:6,first:0});
-      m.kick=false;m.recordReplays=true;
-      m.board.forEach((v,i)=>{v.x=(i+1)*72;v.y=40;});
-      for(const [i,x] of [[0,480],[5,540],[10,600]])Object.assign(m.board[i],{x,y:240});
-      M.shoot(m,{slot:0,angle:0,power:1});
-      while(m.phase==='rolling')M.tick(m);
-      const f={h:'c0',a:'c1',sc:m.score,film21:R.pack21(m),goals:m.goals,expected:m.expected,stats:m.stats,analysis21:S.report21(m)};
-      window.liveFilm=m;window.savedFilm=f;
-      window.openReport=()=>{U.modal('Verslag',D.matchDetail(f,['PSV','Feyenoord']));V.bindFilm21(f)};
-      V.showReplay(m);
-      return {actor:m.lastShot.player,event:m.goals[0]};
+    # Actual shot, player rows and goal log from 2.42X, before the new scoring rule.
+    archive = json.loads(Path(__file__).with_name("pushed242X.json").read_text())
+    page.evaluate("""() => {
+      const [,C]=testFilm;
+      window.teams=C.createWorld('c0',123).teams;
     }""")
-    print(expected, flush=True)
-    assert expected["event"]["pushed22"] and expected["event"]["own"]
-    assert expected["actor"] != expected["event"]["player"]
 
-    def check_line(route):
-        line = page.locator(".reviewline")
-        print(route, line.inner_text(), flush=True)
-        expect(line).to_contain_text(expected["actor"])
-        expect(line).to_contain_text(expected["event"]["player"])
-        expect(line).to_contain_text("geduwd")
-        expect(page.locator(".a21-jumps")).to_contain_text("Eigen doelpunt")
-        assert page.evaluate("document.querySelector('#sheet').scrollWidth <= document.querySelector('#sheet').clientWidth")
+    for mode in ("nieuw", "eigen", "archief"):
+        expected = page.evaluate("""([mode,old]) => {
+          const [M,C,R,V,U,S,D]=testFilm;
+          const m=M.createMatch(teams[old.h],teams[old.a],{seed:123,perHalf:6,first:0});
+          const own=mode==='eigen',legacy=mode==='archief';
+          m.kick=false;m.recordReplays=true;
+          m.board.forEach((v,i)=>{v.x=(i+1)*72;v.y=40;});
+          for(const [i,x] of [[0,480],[5,540],[10,600]])Object.assign(m.board[i],{x:own?840-x:x,y:240});
+          if(!M.shoot(m,{slot:0,angle:own?Math.PI:0,power:1}))throw Error('Geen zet');
+          if(legacy){M.tick(m);m.tracking=structuredClone(old.afterTick)}
+          while(m.phase==='rolling')M.tick(m);
+          const f=legacy?old:{h:old.h,a:old.a,sc:m.score,film21:R.pack21(m),goals:m.goals,expected:m.expected,stats:m.stats};
+          f.analysis21=S.report21(m);
+          window.liveFilm=m;window.savedFilm=f;
+          window.openReport=()=>{U.modal('Verslag',D.matchDetail(f,[teams[f.h].name,teams[f.a].name]));V.bindFilm21(f)};
+          V.showReplay(m);
+          return {actor:m.lastShot.player,event:m.goals[0],digest:m.lastShot.digest23};
+        }""", [mode, archive])
+        print(mode, expected, flush=True)
+        event = expected["event"]
+        own, legacy = mode == "eigen", mode == "archief"
+        if legacy:
+            assert event == archive["goals"][0]
+            assert event["pushed22"] and event["own"]
+            assert expected["actor"] != event["player"]
+        else:
+            assert not event.get("pushed22")
+            assert event["own"] == own and event["side"] == int(own)
+            assert expected["actor"] == event["player"]
+        if not own:
+            assert expected["digest"] == archive["film21"][0][0]["digest23"]
 
-    check_line("live")
-    page.evaluate("openReport()")
-    page.locator(".a21-film").click()
-    check_line("film")
-    page.evaluate("openReport()")
-    page.locator('[data-set23=tab][data-v=Schoten]').click()
-    page.locator('[data-set23=play]').first.click()
-    check_line("schotkaart")
-    page.evaluate("delete savedFilm.expected; openReport()")
-    page.locator(".a21-film").click()
-    check_line("zonder xG")
+        def check_line(route):
+            line = page.locator(".reviewline")
+            print(route, line.inner_text(), flush=True)
+            expect(line).to_contain_text("Zet van " + expected["actor"])
+            label = "Eigen doelpunt" if event["own"] else "Doelpunt"
+            expect(line).to_contain_text(label + " van " + event["player"])
+            if legacy:
+                expect(line).to_contain_text("geduwd")
+            else:
+                expect(line).not_to_contain_text("geduwd")
+            expect(page.locator(".a21-jumps")).to_contain_text("Eigen doelpunt" if event["own"] else "Goal")
+            assert page.evaluate("document.querySelector('#sheet').scrollWidth <= document.querySelector('#sheet').clientWidth")
+
+        check_line("live")
+        page.evaluate("openReport()")
+        page.locator(".a21-film").click()
+        check_line("film")
+        page.evaluate("openReport()")
+        page.locator('[data-set23=tab][data-v=Schoten]').click()
+        page.locator('[data-set23=play]').first.click()
+        check_line("schotkaart")
+        page.evaluate("delete savedFilm.expected; openReport()")
+        page.locator(".a21-film").click()
+        check_line("zonder xG")
+        assert page.evaluate("savedFilm.goals[0]") == event
     page.evaluate("testFilm[3].showReplay({...liveFilm,goals:[{player:'Fout',side:1,half:1,own:true}]})")
     expect(page.locator(".reviewline")).not_to_contain_text("Fout")
     expect(page.locator(".reviewline")).not_to_contain_text("geduwd")

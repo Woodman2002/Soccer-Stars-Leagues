@@ -134,11 +134,13 @@ function collect21(m,t,a,goal,attempt){
  }
  // Only two different consecutive teammates in this action. An opposing touch breaks the chain.
  let end=touches.length-1;
- // A shot that was already going in retains both its scorer and the
- // preceding teammate. Do not treat a mere deflection as a new pass.
- if(a.converted&&t.goalCredit21)while(end>=0&&!wasOwn(touches[end]))end--;
+ // Ignore trailing deflections on a goal. To earn an assist, another
+ // player has to return the ball to the shooter. The shooter cannot set
+ // up their own goal, even when a teammate had the final contact.
+ if(a.converted&&(t.shooter42||t.goalCredit21))while(end>=0&&!wasOwn(touches[end]))end--;
  const last=touches[end],prev=touches[end-1];
- if(!a.ownGoal22&&(a.attack||xg)&&!own&&wasOwn(last)&&wasOwn(prev)&&prev!==last){
+ const returnPass=!t.shooter42||last===side*32+t.shooter42[1];
+ if(returnPass&&!a.ownGoal22&&(a.attack||xg)&&!own&&wasOwn(last)&&wasOwn(prev)&&prev!==last){
   const partner=modCorePlayerEvents.row(m,side,prev%32);
   // Preserve xA for the analysis even if the move never produced a shot.
   if(a.attack)inc(partner,'created21');
@@ -281,9 +283,8 @@ function ballContact(m,kind,a,b){
   // Only a single, proven impact on a stationary ball gets this flag.
   if(t.moved22)t.pushed22=!!(!t.touch&&!ball.vx&&!ball.vy&&disc.side!==m.turn&&
    (disc.vx||disc.vy)&&(t.moved22&(1<<fieldSlot22(disc))));
-  // Keep the scorer only if the incoming ball would already have gone
-  // in without further player contacts. Either side can make the last
-  // attacking touch, even when the other side initiated this turn.
+  // Keep tracking the unobstructed trajectory for saves and blocks.
+  // It also determines attribution for a legacy shot still rolling.
   const source=t.goalCredit21?.[0]===1-disc.side?t.goalCredit21:
                t.lastTouch?.[0]===1-disc.side?t.lastTouch:null;
   t.goalCredit21=source&&freeGoal22(ball,m.currentShot?.rules??m.rules13)===source[0]?source:null;

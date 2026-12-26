@@ -7,6 +7,9 @@ function row(m,side,player){return m.playerEvents[side][player]??=empty()}
 function selectedPlayer(m,slot,power){
  if(!m.playerEvents||!m.tracking)return;
  const side=m.turn,player=m.on[side][slot%5],r=row(m,side,player);
+ // Freeze the roster index at launch. A disc slot can later be occupied
+ // by a substitute. Deflections do not start a new action.
+ m.tracking.shooter42=[side,player];
  m.tracking.selected=slot;m.tracking.direct=false;r.turns++;r.power+=Math.round(power*100);
 }
 function playerTouchedBall(m,disc){
@@ -17,6 +20,9 @@ function playerTouchedBall(m,disc){
 }
 function scorer21(m,scoredBy){
  const t=m.tracking;
+ // A shot already rolling in a pre-2.42 save has no shooter42. Finish
+ // that one under its original attribution, like the archived goals.
+ if(t?.shooter42)return t.shooter42;
  return t?.goalCredit21?.[0]===scoredBy?t.goalCredit21:t?.lastTouch;
 }
 function ownGoal22(m,scoredBy){
