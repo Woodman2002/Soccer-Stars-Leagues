@@ -1,6 +1,6 @@
 # Een deel van het stadion verkopen
 
-Een eigenaar met zeggenschap kan bij roodstand of onvoldoende kas voor achterstallig loon via **Bestuur → Accommodatie → Stadion → Noodverkoop bekijken** overtollige tribunevakken verkopen. Dezelfde berekening geldt voor een computergestuurd bestuur. Het advies toont hoeveel geld tot de volgende loonronde nodig is. De eigenaar kan het aantal plaatsen aanpassen, de offerte opnieuw bekijken, het stadion helemaal inruilen of van de verkoop afzien.
+Een eigenaar met zeggenschap kan via **Bestuur → Accommodatie → Stadion → Tribune verkleinen** ook bij een positieve kas overtollige vakken verkopen. Bij roodstand of onvoldoende kas voor achterstallig loon staat de keuze onder **Noodverkoop bekijken**. Alleen in dat laatste geval kan de club ook een volledige verhuizing overwegen. Dezelfde berekening geldt voor een computergestuurd bestuur. Het advies toont hoeveel geld tot de volgende loonronde nodig is. De eigenaar kan het aantal plaatsen aanpassen, de offerte opnieuw bekijken of van de verkoop afzien.
 
 Een vak omvat 500 plaatsen, dezelfde eenheid die bij uitbreiding wordt gebruikt. Bij deelverkoop blijft de club op de huidige locatie met meer dan 3.000 plaatsen. Voor de volledige verhuizing geldt het bestaande sportpark van maximaal 3.000 plaatsen. Tijdens werkzaamheden aan het stadion kan geen van beide. De verkochte seizoenkaarten voor resterende wedstrijden moeten passen. Voor de deelverkoop rekent de club ook uit of de huidige prijzen en de gewone thuisvraag nog evenveel bezoekers en kaartopbrengst toelaten. Een uitverkochte bekerwedstrijd blijft een risico. Op het moment van verkoop wordt de ruimte opnieuw beoordeeld.
 
@@ -11,6 +11,12 @@ Bij verkoop van een vak daalt de vervangingswaarde met de afgestoten plaatsen en
 De kas ontvangt de prijs één keer. Achterstallig loon wordt meteen zo ver mogelijk voldaan. De licentietoets telt de waarde van verkoopbare vakken alleen als volledige verkoop geblokkeerd is. Het bedrag is tot verkoop slechts een mogelijke opbrengst.
 
 Het bestuur vergelijkt het tekort, opeisbare termijnen, de licentie en de komende loonbetaling met het verwachte tekort aan het eind van het seizoen. Alleen het extra deel van de seizoensraming telt mee en de risicobereidheid bepaalt hoeveel ervan de club wil opvangen. Voor deelverkoop zoekt de club het kleinste passende aantal vakken, of de maximale verkoopbare ruimte als dat onvoldoende is. De uiteindelijke afweging omvat ook andere voorzieningen en de volledige verkoop. Daarbij tellen onder andere boekverlies, vermeden onderhoud, verwachte thuisinkomsten en de voorkeuren van het bestuur. Een noodverkoop kan nog steeds onvoldoende opleveren.
+
+## Een keuze vóór de inschrijving
+
+Bij de eerste kredietcontrole, op dag 7, kan een bestuur met te weinig inzetbare spelers en een onhoudbare loonbegroting een deel van een ongebruikte tribune verkopen. De club kijkt naar beschikbaarheid op de inschrijfdatum of de eerste wedstrijd, gewenste wissels en de huidige loonlast. De waarde van competitierechten telt mee als de inschrijving in gevaar komt. Een club kan afzien van een verkoop wanneer de reserves volstaan, de boekwaarde te sterk zou dalen of de tribune bij grotere belangstelling weer nodig kan zijn. Het bestuur vergelijkt hiervoor de onderhoudsbesparing, exploitatie, kasopbrengst en verwachte kaartvraag bij een groeiende achterban. Deze inschatting gebruikt de bestaande voorkeuren van het bestuur.
+
+Bij een geslaagde verkoop komen alleen de werkelijk ontvangen middelen vrij. De selectie, de toelating en de bereidheid van spelers veranderen daardoor niet rechtstreeks. De club moet zelf kandidaten vinden, onderhandelen en de rekeningen blijven betalen. Op de dag van de verkoop schrijft ze de verkochte boekwaarde af. Ook de eigenaar beslist tegen diezelfde prijs. De proeven staan in `tests/stand-plan42.test.mjs`.
 
 ## Gerichte vergelijking
 

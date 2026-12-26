@@ -157,7 +157,7 @@ function detail(w,t,k){
     (invest&&(k==='stand'||k==='commerce')?'<small>'+(t.site37.markets?.some(r=>r[0]>=w.year-2)?'Raming na opening bij gelijke prijzen.':'Eerste raming, nog geen thuisduels gemeten.')+'</small>':'')+
     show('upgrade')+extensions.map(show).join('')+
     (n&&a.state<=99?fold('Herstellen en renoveren',(a.state>=82?'<p>Alles werkt goed. Herstel kan wachten.</p>':'')+['repair','part','renew'].map(show).join('')):''))+
-    (owner&&(price||partial)?action('sale:'+k,'Noodverkoop bekijken','danger'):'')+
+    (owner&&(price||partial)?action('sale:'+k,price?'Noodverkoop bekijken':'Tribune verkleinen','danger'):'')+
     (owner&&k==='stand'&&!price&&s?.year===w.year&&!s.closed&&s.remaining&&s.members>3000?
      '<small>De verkochte seizoenkaarten passen niet in het vervangende stadion. Volledige verkoop is nu uitgesloten.</small>':''));
 }
@@ -267,14 +267,15 @@ async function handle(w,t,cmd,button,persist){
    (result.answer==='Tegenvoorstel'?action('accept:'+k,'Voorstel en voorwaarde accepteren','primary'):'')+action('view:'+k,'Terug naar '+buildings[k]));
  }
  if(!owner)return;
- if(op==='sale')return open('Noodverkoop',saleProposal11(w,t,k));
+ const saleTitle=()=>k==='stand'&&!G.saleTerms11(w,t,k)?'Tribune verkleinen':'Noodverkoop';
+ if(op==='sale')return open(saleTitle(),saleProposal11(w,t,k));
  if((op==='quotePart'||op==='sellPart')&&k==='stand'){
   const input=d.querySelector('#remove42');
   if(input&&!input.reportValidity())return;
   if(op==='quotePart'||input&&input.valueAsNumber!==+type)
-   return open('Noodverkoop',saleProposal11(w,t,k,input?.valueAsNumber));
+   return open(saleTitle(),saleProposal11(w,t,k,input?.valueAsNumber));
   const q=G.standSale42(w,t,+type);
-  return persist(q&&q.sale===+arg&&G.emergencySale(w,t,k,q.remove)?'Tribune verkleind':'De verkoop is niet meer mogelijk');
+  return persist(q&&q.sale===+arg&&G.emergencySale(w,t,k,q.remove,true)?'Tribune verkleind':'De verkoop is niet meer mogelijk');
  }
  if(op==='sell')return persist(G.emergencySale(w,t,k)?'Noodverkoop verwerkt':'Verkoop niet mogelijk');
  if(op==='build'){

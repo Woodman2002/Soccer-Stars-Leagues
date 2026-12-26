@@ -403,7 +403,7 @@ function saleTerms11(w,t,k,p=buildingProposal(w,t,k)){
 }
 function saleNeed42(w,t){
  const F=modWorldFinance;
- const immediate=round(F.shortTerm42(w,t).total+F.dueNow42(w,t)-t.cash);
+ const immediate=Math.max(0,round(F.shortTerm42(w,t).total+F.dueNow42(w,t)-t.cash));
  // Both horizons already include overdue wages, so only consider the
  // additional seasonal shortfall. No proceeds enter the forecast.
  const shortage=Math.max(0,-F.closingRoom41(w,t)-immediate);
@@ -415,7 +415,7 @@ function saleNeed42(w,t){
 function standSale42(w,t,remove){
  const g=t.site37,a=g?.stand,old=seats(t),s=t.commerce9,F=modWorldFinance;
  const unpaid=payables11(t);
- if(!a?.book||!level(t,'stand')||job(t,'stand')||w.custom||w.finished||t.insolvent22||t.cash>=unpaid)return null;
+ if(!a?.book||!level(t,'stand')||job(t,'stand')||w.custom||w.finished||t.insolvent22)return null;
  const held=s?.year===w.year&&s.remaining&&!s.closed?s.members:0;
  // A move to the basic ground remains a separate, explicit decision.
  const block=500,limit=Math.floor((old-Math.max(3001,held))/block);
@@ -452,7 +452,9 @@ function standSale42(w,t,remove){
  return {...q,remove,max,maxSale:quote(max).sale,block,paid,saving,immediate,goal,remaining:round(unpaid-paid),closing:round(balance-paid),
   income:forecast(old-remove).income};
 }
-function emergencySale(w,t,k,remove=0){
+function emergencySale(w,t,k,remove=0,voluntary=false){
+ // Never turn a superseded emergency authorisation into a voluntary sale.
+ if(!voluntary&&t.cash>=payables11(t))return false;
  const p=remove===0?saleTerms11(w,t,k):k==='stand'&&standSale42(w,t,remove);
  if(!p)return false;
  const g=openSite(t),old=seats(t);
@@ -471,7 +473,7 @@ function emergencySale(w,t,k,remove=0){
  if(modWorldFinance.closed11(w,t)&&t.ledger)t.ledger.payroll=t.flows.playerPaid11||0;
  t.lastSale={year:w.year,kind:k,price:p.sale,paid:p.paid};
  log(w,t,k,'sale',p.sale,k==='stand'?old:0);
- if(seen(w,t))modWorldMarket.note(w,t.name+' · noodverkoop '+(p.remove?p.remove+' plaatsen':buildings[k])+' voor '+modWorldMarket.cash(p.sale));
+ if(seen(w,t))modWorldMarket.note(w,t.name+(voluntary?' · verkoop ':' · noodverkoop ')+(p.remove?p.remove+' plaatsen':buildings[k])+' voor '+modWorldMarket.cash(p.sale));
  return true;
 }
 function recover(w,t,early=false){
@@ -512,6 +514,53 @@ function recover(w,t,early=false){
   return {k,remove:part?.remove,score:help/(1+damage),covers:amount>=shortage};
  }).filter(Boolean).sort((a,b)=>Number(b.covers)-Number(a.covers)||b.score-a.score);
  if(candidates.length)emergencySale(local,t,candidates[0].k,candidates[0].remove);
+}
+// Review idle seats before registration, even when the last pay cheque
+// cleared. A temporary absence or an unsigned transfer isn't a vacancy.
+function capacityReview42(w,t){
+ const b=t.board20,F=modWorldFinance,K=modWorldCompetitions,R=modWorldRecruitment;
+ if(!b||w.custom||w.finished||w.day!==7||t.policy21||F.human9(w,t)||t.insolvent22||
+    t.withdrawn22===w.year||w.registered42===w.year||t.cash<payables11(t)||
+    t.pending22&&!K.registrationOpen42(w,t)||!Number.isFinite(K.registrationGap42(w,t))||
+    seats(t)<=3500||t.site37?.review42===1000*w.year+w.day)return false;
+ const d=R.view14(w,t);
+ if(!d.thin||d.wageRoom>=0)return false;
+ const vacancies=Math.max(0,5+d.needSubs-d.ready42);
+ if(!vacancies)return false;
+ const plan=F.wagePlan10(w,t),policy=modWorldDeals.careerSupport21(w,t);
+ const exposed=52*plan.weekly-plan.capacity;
+ // Losing the right to compete puts income at risk. Do not book the
+ // prospective rights, future offers or the proceeds before the sale.
+ const atRisk=d.ready42<5?(t.pending22?plan.admission:plan.baseIncome):0;
+ const reserve=Math.max(0,t.cash-payables11(t)-modWorldDeals.due20(w,t));
+ const years=outlookYears(b);
+ const wages=52*plan.weekly*vacancies/Math.max(1,t.roster.length);
+ const short=exposed+wages;
+ if(short<=0||short*years<=reserve)return false;
+ const first=standSale42(w,t,500);
+ if(!first)return false;
+ // Compare the burden of keeping idle seating with the capital loss and
+ // forgone future demand. Sell only up to the board's financing horizon.
+ const runway=Math.max(1,years*(1-policy.risk));
+ const need=short*runway-reserve*policy.room;
+ if(need<=0)return false;
+ let best,gain=0;
+ for(let n=first.block;n<=first.max;n+=first.block){
+  const q=n===first.block?first:standSale42(w,t,n);
+  if(!q)continue;
+  const stress=F.stadiumForecast(w,t,{seats:seats(t)-n,stand:effective(t,'stand'),
+   commerce:effective(t,'commerce')},1+b.growth*b.business);
+  const relief=q.saving+Math.round(seats(t)*.0007)-Math.round((seats(t)-n)*.0007)+Math.min(q.income,stress.income);
+  const helped=Math.min(need,q.sale*policy.room+relief*runway);
+  const stake=atRisk*Math.min(1,helped/need);
+  const cost=(q.book-q.sale)*(1+b.tradition)/years;
+  const benefit=helped/runway+stake-cost;
+  if(benefit>gain){best=q;gain=benefit}
+  if(helped===need)break;
+ }
+ if(!best||!emergencySale(w,t,'stand',best.remove,true))return false;
+ openSite(t).review42=1000*w.year+w.day;
+ return true;
 }
 // First credit review, before registration. A board may give genuine
 // negotiations or expected ticket receipts time, but neither counts as
@@ -707,6 +756,6 @@ function considerBuilding(w,t,tables=new Map()){
  if(best&&buildFacility(w,t,best.kind,best.type)&&seen(w,t))
   modWorldMarket.note(w,t.name+' · bestuur kiest voor '+works[best.type].toLowerCase()+' bij '+buildings[best.kind]+' · '+modWorldMarket.cash(best.cost));
 }
-return {earlyReview42,weighted,support,departmentCost,supportOffer,setSupport,reviewSupport,saleTerms11,standSale42,capital,buildFacility,buildingProposal,buildings,capacity,completeBuildings,considerBuilding,emergencySale,initialiseGround,matchdayIncome,restructure,upgrades,
+return {capacityReview42,earlyReview42,weighted,support,departmentCost,supportOffer,setSupport,reviewSupport,saleTerms11,standSale42,capital,buildFacility,buildingProposal,buildings,capacity,completeBuildings,considerBuilding,emergencySale,initialiseGround,matchdayIncome,restructure,upgrades,
  works,policies,openSite,migrate,stamp,seats,maxSeats,expansions,available,level,state,effective,edge,jobs,job,committed,progress,cancel,closeProjects,ageSites,expense,policyCost,setPolicy,estimate,horizon37,attendance,comfortReview,saleValue,baseValue};
 })();

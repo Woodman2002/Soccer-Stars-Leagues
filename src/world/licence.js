@@ -405,7 +405,7 @@ function distress22(w){
     notice11(w,t,'agreement','De bank herfinanciert '+modWorldMarket.cash(offer.amount)+' aan opeisbare lasten.');a=facts11(w,t);
    }
   }
-  if(modWorldFacilities.earlyReview42(w,t,a))a=facts11(w,t);
+  if(modWorldFacilities.earlyReview42(w,t,a)||modWorldFacilities.capacityReview42(w,t))a=facts11(w,t);
   const extreme=a.uncovered>0&&a.shortfall>capacity11(w,t,a,false).total;
   if(!extreme)delete t.deadline22;
   const hearing=w.day>=21&&w.day<=144&&!w.nationalCamp&&(w.day<93||w.day>102);
