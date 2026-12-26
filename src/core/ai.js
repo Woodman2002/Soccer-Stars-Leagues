@@ -342,6 +342,28 @@ function candidates(m,board,s,level,plan=positionPlan(m,s),deep=true){
     add(ghost,approachPower(reach+125+75*plan.chase,speed),rank+2,'dieptepass');
    }
   }
+  // Just outside the goal mouth a defender in front of the ball can
+  // become an involuntary striker. Try stepping out across the lane, or
+  // pushing the ball wide past the post. Test these as ordinary releases.
+  if(!m.decider&&Math.abs(ball.x-ox)<2*GOAL&&Math.abs(ball.y-H/2)<GOAL+2*R&&toBall<range+R+BALL){
+   const f=s?-1:1;
+   if(toBall<2*R+BALL&&(b.x-ball.x)*f>0){
+    for(const flank of [-1,1]){
+     const escape={x:b.x-f*R,y:b.y+flank*3*R};
+     add(escape,approachPower(dist(b,escape),speed),4+blockers(board,b,escape,i,2*R)*10,'loskomen bij doel');
+    }
+   }
+   for(const flank of [-1,1])for(const forward of [.08,.48]){
+    const across=flank*Math.sqrt(1-forward*forward);
+    const ghost={x:ball.x-f*forward*(R+BALL-1),y:ball.y-across*(R+BALL-1)};
+    const reach=dist(b,ghost)||1,alignment=((ghost.x-b.x)*f*forward+(ghost.y-b.y)*across)/reach;
+    if(alignment<=.08)continue;
+    const run=GOAL+2*R-flank*(ball.y-H/2);
+    const impulse=modCorePhysics.BALL_IMPACT*b.m/(b.m+ball.m)*alignment;
+    const rank=reach*.018+12*(1-alignment)+blockers(board,b,ghost,i,2*R)*26;
+    add(ghost,contactPower(reach,run/Math.abs(across),impulse,speed),rank,'langs de paal ruimen');
+   }
+  }
   // A ball on our line can be swept sideways across the face of goal.
   // Limit these additional trials to a genuine emergency and a reachable disc.
   if(!m.decider&&Math.abs(ball.x-ox)<62&&Math.abs(ball.y-H/2)<GOAL+15&&toBall<250){
@@ -535,6 +557,8 @@ function explore(m,b,s,search,budget,kick,weights,plan,{deep=false,spent=0}={}){
  // Rank within a family before mixing solutions. Slightly different powers
  // at the same angle must not crowd out a bank or a defensive intervention.
  const types=['doel','bal via band','combinatie','dekking','controle','dieptepass'];
+ const exposed=Math.abs(b[10].x-(s?W:0))<2*GOAL&&Math.abs(b[10].y-H/2)<GOAL+2*R;
+ if(exposed)types.unshift('langs de paal ruimen','loskomen bij doel');
  if(nearLine)types.unshift('doellijn ruimen','netkaats','via zijnet');
  if(plan.protect>.16)types.push('hoek opzoeken','dreiging wegnemen');
  if(plan.block>.1||plan.stalled>.12||deep)types.push('blok openbreken');
@@ -608,6 +632,17 @@ function explore(m,b,s,search,budget,kick,weights,plan,{deep=false,spent=0}={}){
    }
    return {a,copy,goal,steps,score};
  };
+ if(deep&&exposed&&!kick&&!m.decider){
+  // Scan emergency releases from distinct discs before spending the
+  // remaining search on small variations of a single route.
+  const tried=new Set();
+  for(const a of pool){
+   if(!['langs de paal ruimen','doellijn ruimen','dieptepass'].includes(a.type)||tried.has(a.slot))continue;
+   if(plan.ranges[a.slot]+R+BALL<dist(b[a.slot],b[10]))continue;
+   tried.add(a.slot);
+   offer(a);offer({...a,power:1});
+  }
+ }
  if(deep&&budget>=20&&!m.decider){
   for(const a of pool.filter(x=>x.power>.94).slice(0,4)){
    const reach=Math.max(0,dist(b[a.slot],b[10])-b[0].r-BALL);
@@ -871,7 +906,25 @@ function clubReading(m,side,plan){
   players+=.8*modCorePlayers.precision12(p)+.2*modCorePlayers.insight(p);
   count++;
  }
- return count ? .45*coach+.55*players/count : coach;
+ // The coach can prepare more lines to consider, but cannot give a
+ // player sharper vision of the ball or improve the release mechanism.
+ return {sight:count?players/count:plan.field,tactics:.32*coach+.68*plan.field};
+}
+// A follow-up cannot count on the launch speed of a rested player.
+// Only the two chosen releases are known. Forecast their voluntary
+// exertion on a private roster, never a collision, injury or substitution.
+function followUp42(m,entry,reply,side,search,weights,plan,both,budget){
+ const teams=m.teams.slice(),ranges=plan.ranges.slice();
+ for(const a of [entry.a,reply.a]){
+  const slot=a.slot,s=slot<5?0:1,index=m.on[s][slot%5];
+  const roster=m.teams[s].roster.slice(),player={...roster[index]};
+  player.fit-=effort20(player,a.power);
+  roster[index]=player;
+  teams[s]={...teams[s],roster};
+  ranges[slot]=rollingRange(powerLimit(player));
+ }
+ const view={...m,teams,board:reply.copy};
+ return explore(view,reply.copy,side,search,budget,false,weights,{...plan,ranges},{spent:entry.steps+reply.steps+both})[0];
 }
 // Extra analysis is spent on off-centre contacts and further replies.
 // Everyone can still see the same pitch and try a direct shot or bank.
@@ -883,13 +936,23 @@ function chooseShot(m,level=null,weights=defaultWeights,trace=null){
  const focus=m.ko||modCoreClock.objective19(m,side).stake||m.context?.[side]?.importance>.6;
  const plan20=positionPlan(m,side),opposition=positionPlan(m,1-side);
  // The three explicit quick-match settings replace the reading level.
- level=clamp(level??clubReading(m,side,plan20),1,99);
- const grid=planningGrid(level),contactSpread=grid/Math.sqrt(6);
- const board=perceived(m,grid);restoreDiscs(board);
- // A rushed read leaves fewer lines and continuations to compare.
- // Keep the player's real release grid and always check basic shots.
+ const reading=clubReading(m,side,plan20);
+ const sight=clamp(level??reading.sight,1,99);
+ level=clamp(level??reading.tactics,1,99);
+ // The goal line and posts are fixed visible references. Slow down
+ // to line up a clearance against them, even with limited vision.
  const {ticks,normal}=modCoreClock.timing(m);
  const study=Math.sqrt(clamp((m.clock.aim||ticks)/Math.max(1,normal),0,1));
+ const coarse=planningGrid(sight);
+ const board=perceived(m,coarse);
+ const range=Math.hypot(side?W-board[10].x:board[10].x,Math.max(0,Math.abs(board[10].y-H/2)-GOAL));
+ const urgency=!m.kick&&!m.decider&&Math.abs(board[10].y-H/2)<GOAL+2*R?study*clamp((3*GOAL-range)/(2*GOAL),0,1):0;
+ const grid=coarse/(1+urgency),contactSpread=grid/Math.sqrt(6);
+ if(urgency){
+  const local=perceived(m,grid);
+  for(let i=0;i<board.length;i++)if(dist(board[i],board[10])<3*GOAL)board[i]=local[i];
+ }
+ restoreDiscs(board);
  const breadth=Math.max(0,(level-42)/40),read=Math.min(1,breadth)*study;
  // The coach imagining a reply is still the one doing the reading.
  const search={level,read,contactSpread};
@@ -899,13 +962,13 @@ function chooseShot(m,level=null,weights=defaultWeights,trace=null){
  const left=m.decider||!m.clock?Infinity:boundary(m)-m.clock.elapsed;
  if(trace){
   trace.plan={...plan20};delete trace.plan.ranges;
-  trace.level=level;trace.grid=grid;trace.study=study;trace.budget=budget;trace.left=left;trace.trials=ranked.map(e=>({...e.a,score:e.score,goal:e.goal,steps:e.steps}));
+  trace.sight=sight;trace.tactics=level;trace.level=level;trace.grid=coarse;trace.localGrid=grid;trace.study=study;trace.budget=budget;trace.left=left;trace.trials=ranked.map(e=>({...e.a,score:e.score,goal:e.goal,steps:e.steps}));
  }
  const finish=(a,entries=ranked)=>{
   if(trace){
    trace.chosen={...a};
    trace.finalists=entries.slice(0,12).map(e=>({...e.a,score:e.score,goal:e.goal,steps:e.steps,risk:e.risk,robust:e.robust,counter321:e.counter321,threat:e.threat,
-    route:e.route,pressure:e.pressure,reply:e.reply&&{...e.reply.a,score:e.reply.score,goal:e.reply.goal,steps:e.reply.steps},follow:e.follow}));
+    route:e.route,pressure:e.pressure,reply:e.reply&&{...e.reply.a,score:e.reply.score,goal:e.reply.goal,steps:e.reply.steps},follow:e.follow,alternative:e.alternative}));
   }
   return a;
  };
@@ -1023,6 +1086,12 @@ function chooseShot(m,level=null,weights=defaultWeights,trace=null){
    if(pick&&!finalists.includes(pick))finalists.push(pick);
   }
  }
+ if(!m.kick&&ourDepth<2*GOAL&&Math.abs(board[10].y-H/2)<GOAL+2*R){
+  for(const kind of ['langs de paal ruimen','loskomen bij doel']){
+   const pick=ranked.find(e=>e.a.type===kind&&e.goal<0);
+   if(pick&&!finalists.includes(pick))finalists.push(pick);
+  }
+ }
  if(plan.protect>.16&&!m.kick){
   const retreat=ranked.find(e=>e.a.type==='terugzakken'||e.a.type==='dekking');
   if(retreat&&!finalists.includes(retreat))finalists.push(retreat);
@@ -1046,13 +1115,13 @@ function chooseShot(m,level=null,weights=defaultWeights,trace=null){
   if(entry.goal>=0)continue;
   // Even a gentle pass can leave an opponent unmarked in front of goal.
   const a=entry.a,player=active(m,a.slot);
-  if(!m.decider&&(a.power>.50||ourDepth<62||dist(entry.copy[10],board[10])>BALL)){
+  if(!m.decider&&(a.power>.50||urgency||dist(entry.copy[10],board[10])>BALL)){
    const radius=contactSpread*read+(1-read)*(1.1+(100-modCorePlayers.precision12(player))*.048);
    let worst=0,avg=0,concede=0,exposed=0;
    // With the same study as for combinations, check both sides of
    // the ball and of the approach. A small miss can leave it in place,
    // a wider one can hit a marker before it reaches the ball.
-   const detailed=read>.5;
+   const detailed=read>.5||ourDepth<2*GOAL&&Math.abs(board[10].y-H/2)<GOAL+2*R;
    const probes=detailed?[[radius*.5,10],[radius*1.5,a.slot]]:[[radius,10]];
    const samples=2*probes.length;
    for(const [spread,contact] of probes)for(const sign of [-1,1]){
@@ -1071,7 +1140,11 @@ function chooseShot(m,level=null,weights=defaultWeights,trace=null){
    }
    entry.exposure=exposed/samples;
    if(trace)entry.risk={worst,avg,concede,samples};
-   entry.score-=(.08*worst+.12*avg+concede/probes.length*(108+plan.protect*39))*(.65+level*.005)*clamp(1+.65*plan.protect-.66*plan.chase+(.5-plan.riskAppetite)*.32,.35,1.65);
+   // Chasing a goal can justify leaving space. It does not make
+   // directly knocking a ball into our own net any less costly.
+   const appetite=clamp(1+.65*plan.protect-.66*plan.chase+(.5-plan.riskAppetite)*.32,.35,1.65);
+   entry.score-=(.08*worst+.12*avg)*(.65+level*.005)*appetite+
+    concede/samples*(530+plan.protect*78);
   }
   // Reserve at least the opponent's reaction time. A route for our
   // next turn needs both players to aim and both moves to finish.
@@ -1123,6 +1196,7 @@ function chooseShot(m,level=null,weights=defaultWeights,trace=null){
    entry.score+=entry.pressure*(88+plan.chase*45-plan.protect*34);
   }
   const next=replies.find(x=>x.a.slot!==reply.a.slot||dist(x.copy[10],reply.copy[10])>2*BALL);
+  if(next?.goal<0&&reply.goal<0&&next.score>=reply.score-60)entry.second=next;
   const danger=reply.goal===1-side?counterThreat(m,entry.copy,1-side,replies,opposition,weights,read>.5?contactSpread:0):
    reply.goal===side?-90:next?.goal<0 ? .8*reply.score+.2*next.score : reply.score;
   weighReply(entry,danger);
@@ -1132,11 +1206,24 @@ function chooseShot(m,level=null,weights=defaultWeights,trace=null){
  // opponent action, future randomness or hidden inputs.
  {
   const depth=Math.round(study*clamp(Math.floor((level+(focus?10:0)-45)/12),0,4));
+  if(trace)trace.depth=depth;
   for(const e of finalists.filter(x=>x.reply?.goal<0&&x.steps+x.reply.steps+both<left).slice(0,depth)){
-   const next=explore(m,e.reply.copy,side,search,Math.round(5+level*.105),false,weights,plan,{spent:e.steps+e.reply.steps+both})[0];
+   const budget=Math.round(5+level*.105);
+   const next=followUp42(m,e,e.reply,side,search,weights,plan,both,budget);
    if(!next)continue;
    if(trace)e.follow={...next.a,score:next.score,goal:next.goal};
-   e.score+=(next.goal===side?33:next.goal>=0?-40:clamp(next.score*.19,-16,16))*(1+plan.chase*.3);
+   const reward=x=>x.goal===side?33:x.goal>=0?-40:clamp(x.score*.19,-16,16);
+   let gain=reward(next);
+   // A good passing lane can be closed by a different defender. Spend
+   // remaining analysis on a distinct, credible alternative response.
+   if(e.second&&depth>=3&&e.steps+e.second.steps+both<left){
+    const alt=followUp42(m,e,e.second,side,search,weights,plan,both,budget);
+    if(alt){
+     gain+=(reward(alt)-gain)/(2+(e.reply.score-e.second.score)/26);
+     if(trace)e.alternative={reply:{...e.second.a},follow:{...alt.a,goal:alt.goal}};
+    }
+   }
+   e.score+=gain*(1+plan.chase*.3);
   }
   finalists.sort((a,b)=>b.score-a.score);
  }

@@ -106,13 +106,30 @@ export function marketSnapshot(w,{players,finance,jobs},dir,build,stage){
       annualCapacity:rounded(plan.capacity),annualWages:rounded(52*plan.weekly),cash:t.cash,
       arrears:(t.playerDue11||0)+(t.salaryDue22||0),debt:t.debt20||0,
       roster:t.roster.map(p=>({id:p.id,name:p.name,age:p.age,rating:players.overall(p),
-        contract:p.contract,weekly:players.wage(p),academy:p.school29?.[0],owner:p.loan?.owner,
+        contract:p.contract,weekly:players.wage(p),academy:p.school29?.[0],owner:p.loan?.owner,share:p.loan?.share,
         request:p.mood17?.request,sporting:p.mood17?.sport41,promise:p.mood17?.promise20?.kind}))};
   }
   const free=w.free.map(p=>[p.id,players.overall(p),p.prior20?.club,p.prior20?.higher41]);
   const coaches=w.globe20.coaches.map(b=>({id:b.id,rating:b.rating,age:b.age,waiting:rounded(jobs.yearsFree(w,b)),
     lastPay:b.record22?.at(-1)?.pay}));
   const report={build,seed:w.seed,year:w.year,day:w.day,clubs,free,coaches};
+  if(stage==='opening'){
+    // Keep the historical market (eight playable countries plus free
+    // agents) intact. Audit other registrations under the same player ID.
+    report.external42=[];
+    report.externalEconomy42=Object.values(w.globe20.nations).flatMap(n=>{
+      const t=n.employer42;
+      return t?[{id:t.id,cash:t.cash,last:t.years42?.at(-1),receipts:t.receipts42,education:t.education42,reach:t.reach42,market:t.market42}]:[];
+    });
+    report.freeRegistration42=w.free.map(p=>({id:p.id,name:p.name,age:p.age,nat:p.nat,rating:players.overall(p),
+      previous:p.prior20,origin42:p.origin42,school:p.school29,since:p.free20}));
+    for(const [id,nation] of Object.entries(w.globe20.nations))for(const p of nation.depth21||[]){
+      report.external42.push({id:p.id,name:p.name,age:p.age,nat:p.nat,rating:players.overall(p),
+        club:nation.employer42?.id??null,country:id,weekly:p.week17,origin42:p.origin42,school:p.school29,young42:p.young42,owner:p.loan?.owner,contract:p.contract});
+    }
+    report.academy42=Object.values(w.teams).flatMap(t=>(t.intake14?.players||[]).map(p=>({
+      id:p.id,club:t.id,age:p.age,rating:players.overall(p),entry:p.school29?.[1]})));
+  }
   report.qualityTrends=qualityTrends(report,dir,stage,
     Object.values(w.teams).flatMap(t=>(t.intake14?.players||[]).map(players.overall)));
   marketTrends(w,{players,jobs},dir,build,stage);
@@ -152,7 +169,8 @@ export function season(w,{players,finance,storage},dir,build) {
     if(!key||playersById.has(key))problems.push([key,kind,playersById.get(key)]);
     playersById.set(key,kind);
   };
-  const rows=[],graduates=[],retirements=[],clock={compared:0,errors:0};
+  const rows=[],external42=[],graduates=[],retirements=[],clock={compared:0,errors:0};
+  const employers=new Set(Object.values(g.nations).map(n=>n.employer42?.id).filter(Boolean));
   const checkClock=p=>{
     const usage=p.usage14?.rows,life=p.life20;
     if(!usage||!life?.years)return;
@@ -173,10 +191,19 @@ export function season(w,{players,finance,storage},dir,build) {
     if(p.school29?.[3]===year)graduates.push([p.id,p.school29[0],p.school29[4]]);
     const l=p.life20,stats=p.seasonStats?.year===year?p.seasonStats:null;
     const ref=p.loan?.owner;
-    if(ref&&!w.teams[ref])problems.push(['missing loan owner',p.id,ref]);
+    if(ref&&!w.teams[ref]&&!employers.has(ref))problems.push(['missing loan owner',p.id,ref]);
     if(l?.years?.some(r=>!w.teams[r[1]]&&!w.defunct22?.[r[1]]||r[0]>year||r[4]<0))problems.push(['invalid history',p.id]);
     const rating=players.overall(p);
-    rows.push({id:p.id,team,status,owner:ref,age:p.age,nat:p.nat,rating,potential:p.potential,
+    const cycle=p.growth12?.year===year?p.growth12:null;
+    const before=cycle?.base?Math.round(sum(cycle.base)/4):undefined;
+    const target=status.startsWith('external')?external42:rows;
+    const actualClubMinutes=l?.years?.reduce((s,r)=>s+(r[0]===year?r[4]:0),0);
+    target.push({id:p.id,name:p.name,team,status,owner:ref,age:p.age,nat:p.nat,rating,potential:p.potential,
+      origin42:p.origin42,firstContractRating:p.school29?.[6],firstPlayedRating:l?.firstRating42,
+      before,extra:cycle?.extra,exposure:p.exposure42,
+      estimated:cycle?.outside42,estimatedPrior:l?.outside42,
+      actualClubMinutes,prior:l?Math.max(0,(l.min||0)+(l.countryMin21||0)-(cycle?.intl||0)-(actualClubMinutes||0)):undefined,
+      lost:l?.lost,loanMinutes:cycle?.loanMinutes,playedFor:p.life20?.firstGame26?.[1],
       peak:l?.peak,first:l?.debut,games:stats?.games||0,minutes:stats?.minutes||0,
       origin:p.school29?.[0],entry:p.school29?.[1],entryRating:p.school29?.[2],promoted:p.school29?.[3],
       graduateClub:p.school29?.[4],intl:p.growth12?.intl||0,
@@ -201,7 +228,7 @@ export function season(w,{players,finance,storage},dir,build) {
   for(const p of w.free)track(p,null,'free');
   let internationalPool=0;
   for(const [country,n] of Object.entries(g.nations))for(const p of n.depth21||[]){
-    id(p.id,country);internationalPool++;
+    track(p,n.employer42?.id??null,p.young42?'externalAcademy':'external');internationalPool++;
   }
   const duration=[];
   for(const a of g.retired){
@@ -214,11 +241,12 @@ export function season(w,{players,finance,storage},dir,build) {
   const market=(g.transfers||[]).filter(r=>r[0]===year);
   const types=group(market,x=>x[7]),fee=market.filter(x=>x[4]!=='free'&&!['Huur','Verhuur'].includes(x[7]));
   const abroad=market.filter(x=>teams[x[4]]&&teams[x[4]].country!==teams[x[5]]?.country);
+  const externalFlows42=(w.foreignFlows42||[]).filter(f=>f.year===year);
   const academy=rows.filter(p=>p.status==='academy'),rating=p=>p.rating;
   const prefix=dir+'/season-'+year;
-  atomic(prefix+'-players.json.gz',gzipSync(JSON.stringify({year,seed,build,teams,rows,market,bills:g.bills,graduates,retirements})));
+  atomic(prefix+'-players.json.gz',gzipSync(JSON.stringify({year,seed,build,teams,rows,external42,externalFlows42,market,bills:g.bills,graduates,retirements})));
   const nonfinite=[];
-  JSON.stringify({rows,teams,market,bills:g.bills},(k,v)=>{
+  JSON.stringify({rows,external42,teams,market,bills:g.bills},(k,v)=>{
     if(typeof v==='number'&&!Number.isFinite(v))nonfinite.push(k);
     return v;
   });

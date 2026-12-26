@@ -6,10 +6,21 @@ const {euros,divName}=modWorldCompetitions;
 // One short record per club. European participation concerns the season just
 // played, even if next year's qualification has already been calculated.
 function clubSeasonRecords(w){
- const records={};
+ const records={},points=new Map();
+ for(const [country,tiers] of Object.entries(w.pyramid))for(let d=0;d<4;d++){
+  if(!tiers[d]?.length)continue;
+  // The teams may already have moved. The completed pyramid still
+  // identifies exactly whose results and deductions belong to this tier.
+  const played=w.fixtures.filter(f=>f.type==='league'&&f.code===country+'/'+d);
+  for(const r of modWorldCompetitions.table(tiers[d],played,w.teams,true,w.year))
+   points.set(r.id,{earned:r.earned42,deducted:r.deduction||0,total:r.pts});
+ }
  for(const tiers of Object.values(w.pyramid)){
   tiers.forEach((clubs,division)=>clubs.forEach((id,place)=>{
    records[id]={division,place:place+1,next:w.teams[id].division};
+   if(points.has(id))records[id].points42=points.get(id);
+   const po=w.fixtures.find(f=>f.type==='playoff'&&(f.h===id||f.a===id));
+   if(po)records[id].playoff42={other:po.h===id?po.a:po.h,won:po.winner===id};
    if(division===4&&clubs.length<2)records[id].uncontested22=true;
   }));
  }
@@ -19,10 +30,17 @@ function clubSeasonRecords(w){
  return records;
 }
 function archiveLines(h,id){
- const record=h.clubs?.[id]||(h.club===id?{division:h.division,place:h.rank,next:h.nextDivision}:null);
+ const record=h.clubs?.[id]||(h.club===id&&h.rank>0?{division:h.division,place:h.rank,next:h.nextDivision}:null);
  if(!record)return [];
  const lines=[record.withdrawn11?divName(record.division)+' · teruggetrokken op dag '+record.withdrawn11:record.uncontested22?'Geen tegenstander in de wachtcompetitie':'Plaats '+record.place+' · '+divName(record.division)];
  if(!record.withdrawn11&&record.division!==record.next)lines.push((record.division>record.next?'Promotie naar ':'Degradatie naar ')+divName(record.next));
+ if(record.points42){
+  const q=record.points42;
+  lines.push(q.earned+' behaald − '+q.deducted+' strafpunten = '+q.total+' punten');
+ }
+ if(record.playoff42)lines.push('Play-off '+(record.playoff42.won?'gewonnen':'verloren'));
+ if(record.sport42!=null&&record.sport42!==record.next)lines.push('Sportief recht vóór toetsing · '+divName(record.sport42));
+ if(record.admitted42===false)lines.push('Geen inschrijving bij de controle');
  if(record.licence)lines.push(licenceText(record.licence));
  if(record.policy11){
   const q=record.policy11;
@@ -85,5 +103,30 @@ function scoreRecord([h,a,home,away,day,type,code,stage,prizes,gate,forfeit14,pa
  return f;
 }
 
-return {archiveLines,clubSeasonRecords,compactResult,fixtureStories,scoreRecord};
+// An owner may sell a stake, work elsewhere or lose the club altogether.
+// Keep its founding position with the identity, later measurements in the
+// existing compressed season archive. Neither is used in sporting decisions.
+function heritage42(w,t){
+ const F=modWorldFacilities,v=t.licence?.action==='bankrupt'?0:modWorldDeals.ownerValue21(w,t).value;
+ return {value:v,reputation:t.prestige,sport:t.rep20?.sport,faith:t.support20,
+  fans:modWorldFinance.fans9(t),seats:F.seats(t),cash:t.cash,
+  stake:w.owner21?.portfolio?.[t.id]?.pct||0,
+  site:Object.fromEntries(Object.keys(F.buildings).map(k=>[k,[F.level(t,k),Math.round(F.state(t,k))]]))};
+}
+function preserve42(w,h){
+ for(const id of w.owner21?.foundings||[]){
+  const t=w.teams[id];
+  if(!t?.founded21||h.year!==w.year||h.heritage42?.[id])continue;
+  const row=heritage42(w,t);
+  // A pre-entry season can have no ranking. Its actual closing accounts
+  // are still relevant. The manager's own books are already in h.finance.
+  if(t.ledger?.year===h.year&&!(h.club===id&&h.finance?.year===h.year)){
+   row.ledger=Object.fromEntries(Object.entries(t.ledger).filter(([,n])=>Number.isFinite(n)));
+   if(t.ledger.balance9)row.ledger.balance9={...t.ledger.balance9};
+  }
+  row.squad=t.roster.map(p=>p.id);
+  (h.heritage42??={})[id]=row;
+ }
+}
+return {heritage42,preserve42,archiveLines,clubSeasonRecords,compactResult,fixtureStories,scoreRecord};
 })();

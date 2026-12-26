@@ -2,7 +2,7 @@
 const modUiDesk=(()=>{
 const {btn,esc,crest,byId}=modUiShared;
 const {dateLabel}=modWorldCareer;
-const {cash}=modWorldMarket;
+const {cash}=modUiShared;
 const {overall,value,wage}=modCorePlayers;
 const {budgetForecast}=modWorldFinance;
 

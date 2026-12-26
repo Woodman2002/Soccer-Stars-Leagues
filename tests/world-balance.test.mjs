@@ -15,6 +15,9 @@ function champions(){
 
 test('Champions League is individueel. Deelname blijft gelden na uitschakeling, andere toernooien voldoen niet',()=>{
  const {w,t,p,wish}=champions();
+ // Compare the same three-year remainder as in the original fixture.
+ // A longer guarantee can bind even when the sport premium changes.
+ p.contract=3;
  const entry=D.proposal(w,t,p,t);
  assert.ok(entry.willing&&wish(p).qualified&&wish(p).discount>0);
  assert.ok(t.roster.some(a=>wish(a).label===''));
@@ -33,6 +36,18 @@ test('Champions League is individueel. Deelname blijft gelden na uitschakeling, 
   assert.equal(M.renew(w,p.id,4,undefined,9999),false);
   assert.equal(p.contract,length);
  }
+});
+
+test('Een lange loongarantie kan de geldelijke CL-voorkeur afdekken terwijl de sportieve eis blijft gelden',()=>{
+ const {w,t,p}=champions();
+ p.contract=4;p.week17=63.995;
+ const withTicket=D.proposal(w,t,p,t);
+ w.entries=[['c1'],[t.id],[]];
+ const withoutTicket=D.proposal(w,t,p,t);
+ assert.ok(withTicket.willing&&!withoutTicket.willing);
+ assert.match(withoutTicket.reason,/alleen.*Champions League/);
+ assert.equal(withTicket.weekly,withTicket.minimum);
+ assert.equal(withoutTicket.weekly,withTicket.weekly);
 });
 
 test('Werkelijke plaatsing in het seizoen van de afspraak telt ook voor een vrije speler, een optie en bij verlenging',()=>{

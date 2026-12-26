@@ -34,17 +34,18 @@ test('Huur – kwaliteitsverlies bij terugkeer, betaalbaarheid en een eigen opvo
  };
  const before=review(),{context,pact,estimate}=before;
  assert.equal(context.gap,12);
- const legacy=context.gap/(1+12);
- const oldLoss=context.chance*context.b.patience*legacy/(1+legacy);
- assert.ok(oldLoss<1&&estimate.loss>1);
+ // With the same future roster a temporary improvement does not
+ // damage the borrower. A concrete risk of losing a starter still
+ // has its original scale, independent of the renter's quality.
+ assert.equal(estimate.loss,0);
  const score=opts=>L.tenant42(w,t,p,pact,terms,{...context,...opts});
- const smaller=score({gap:6}),double=score({gap:24});
- assert.equal(estimate.loss,2*smaller.loss);
- assert.equal(2*estimate.loss,double.loss);
- assert.ok(smaller.score>estimate.score&&estimate.score>double.score);
- const room=wageRoom=>score({depth:{...context.depth,wageRoom}});
+ assert.equal(score({gap:24}).loss,0);
+ const smaller=score({atRisk:6}),double=score({atRisk:12});
+ assert.equal(2*smaller.loss,double.loss);
+ assert.ok(smaller.score>double.score&&smaller.score<estimate.score);
+ const room=wageRoom=>score({atRisk:12,depth:{...context.depth,wageRoom}});
  assert.ok(room(0).loss>room(100).loss);
- const option=(must28,limit)=>L.tenant42(w,t,p,pact,{...terms,agreed17:{weekly:Q.wage(p)},option:400,must28},{...context,limit});
+ const option=(must28,limit)=>L.tenant42(w,t,p,pact,{...terms,agreed17:{weekly:Q.wage(p)},option:400,must28},{...context,atRisk:12,limit});
  assert.equal(option(true,500).loss,0);
  assert.ok(option(false,500).loss<option(false,10).loss);
  // The same club now has five returning players. Nothing changes in
@@ -56,7 +57,7 @@ test('Huur – kwaliteitsverlies bij terugkeer, betaalbaarheid en een eigen opvo
  const after=review();
  assert.equal(after.context.chance,context.chance);
  assert.equal(after.estimate.loss,0);
- assert.ok(after.estimate.score>estimate.score);
+ assert.equal(after.context.gap,0);
 });
 
 test('Onderhandeling – een huursom is voor de eigenaar, speeltijd en geloofwaardigheid voor de speler',()=>{
@@ -106,4 +107,67 @@ test('Huurmarkt op dag nul – dezelfde voorstellen en één boeking bij omgekee
   return {buyer,candidates,fee:p.loan.fee,share:p.loan.share,pact:p.loan.pact27}
  };
  assert.deepEqual(run(false),run(true));
+});
+test('Gratis 75 naast een eigen 52 – tijdelijke winst, verloren ontwikkeling en een echte andere gegadigde',()=>{
+ const w=C.createWorld('c0',123),{c0:t,c1:s}=w.teams,p=s.roster.at(-1);
+ const set=(x,v)=>Object.assign(x,{power:v,aim:v,mass:v,stamina:v,fit:100,contract:3,injuredUntil:0,suspended20:0,week17:1});
+ t.roster=t.roster.slice(0,6);
+ for(const q of t.roster){set(q,52);q.potential=80;q.age=20;q.mood17.role=7}
+ t.board20.youth=.9;t.board20.patience=.8;
+ const review=level=>{
+  const report=set(R.report9(w,t,p),level);report.potential=79;
+  const context=L.review42(w,s,t,p,report);
+  const pact=L.offer27(w,s,t,p,0,false,null,0,context);
+  return {...L.tenant42(w,t,p,pact,{fee:0,share:0},context),gap:context.gap};
+ };
+ const at75=review(75),at53=review(53);
+ assert.equal(at75.gap,23);assert.equal(at75.loss,0);
+ assert.ok(at75.score>0&&at75.opportunity>0&&at75.continuity===0);
+ assert.ok(at53.interest>0&&at53.score<0);
+ const alternative=set(w.free[0],81);
+ t.search28={[alternative.id]:['free',28]};
+ const competing=review(75);
+ assert.ok(competing.continuity>0&&competing.score<at75.score);
+ for(const q of t.roster){q.potential=52;q.age=33;q.mood17.role=0}
+ const senior=review(75);
+ assert.ok(senior.opportunity<competing.opportunity&&senior.score>competing.score);
+});
+
+test('Een mogelijk huurcontract geeft geen extra zoektocht na de clubbeslissing',()=>{
+ const w=C.createWorld('c0',123),t=w.teams.c32,s=w.teams.c19,id='pnf7wj2-6';
+ const p=s.roster.find(q=>q.id===id);
+ w.day=26;
+ const desk=D.loanSearch42(w),depth=R.view14(w,t),need=R.recruitmentNeed(t,depth);
+ const seen=new Set([id]),order={seen,held:0,heldPay:0,pledged:new Set(),choices:[]};
+ const acceptable=desk.shortlist(t,depth,need,order);
+ assert.deepEqual(acceptable.map(x=>x.p.id),[id]);
+ for(const context of [{held:t.cash},{seen:new Set()},{pledged:seen}])
+  assert.deepEqual(desk.shortlist(t,depth,need,{...order,...context}),[]);
+ D.rent20(w,new Map());
+ assert.ok(s.roster.includes(p)&&!p.loan);
+ D.rent20(w,new Map([[t,{...order,discussed:new Set()}]]));
+ assert.ok(s.roster.includes(p)&&!p.loan);
+ D.rent20(w,new Map([[t,{...order,discussed:seen}]]));
+ assert.ok(t.roster.includes(p)&&p.loan);
+});
+test('Een kleiner programma biedt minder minuten bij dezelfde beloofde rol',()=>{
+ function ask(days){
+  const w=C.createWorld('c0',23901),t=w.teams.c32,p=w.free[0];
+  t.roster=t.roster.slice(0,4);
+  w.fixtures=w.fixtures.filter(f=>f.h!==t.id&&f.a!==t.id);
+  for(const day of days)w.fixtures.push({day,h:t.id,a:'c33',type:'cup'});
+  const q=D.proposal(w,t,p,null,2,7);
+  assert.equal(q.games42,days.length);
+  assert.equal(q.share42,1);
+  return q.weekly
+ }
+ assert.ok(ask([29])>ask([29,46,74,90,120,125,133,149]));
+});
+test('Alleen bereikbare werkgevers hebben invloed op de looneis en de reactie',()=>{
+ const w=C.createWorld('c0',23901),t=w.teams.c0,p=w.free[0];
+ w.day=20;
+ w.follow28={[p.id]:{c0:32,c1:19,c2:35,c3:40,c4:20,c5:21,weg:50}};
+ w.teams.c2.insolvent22=true;w.teams.c3.watch11={ban:true};w.teams.c4.licence={action:'bankrupt'};
+ assert.deepEqual(D.liveInterest42(w,t,p),['c5']);
+ assert.deepEqual(D.agent28(w,t,p).interest,['c5']);
 });

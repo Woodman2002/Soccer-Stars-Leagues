@@ -116,6 +116,8 @@ test('Onbevestigde alternatieven en eindbod geven geen vaste winst. Herhaling st
 
 test('Persoonlijk akkoord legt geen transfer vast. Bij latere registratie blijven alle premies behouden.',()=>{
  let w=world(),t=w.teams.c0,s=w.teams.c1,p=s.roster.at(-1);
+ // Keep the original funded desks and exact whole-thousand settlement.
+ t.cash=15771;s.cash=10490;
  w.day=51;
  const price=P.askingPrice(w,s,p,0,t);
  const q=market(w,t,p,s.id,{sign28:5,appearance:8,goal28:5,title28:3,europe28:4});

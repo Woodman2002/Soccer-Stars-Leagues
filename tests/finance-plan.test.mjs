@@ -91,7 +91,7 @@ test('Eén kas – nieuw tekengeld, termijnen, voorwaardelijke bonus en optie zi
  assert.equal(plan.rows[2].instalments,0);
  assert.equal(plan.rows[2].conditional-before.rows[2].conditional,7);
  const html=A.commitment42(w,t,p,deal);
- assert.match(html,/Na ondertekening/);
+ assert.match(html,/Na betaling en reserveringen/);
  assert.match(html,/Kas bij tegenvallers/);
  assert.match(html,/Voorwaardelijke bedragen/);
  assert.match(T.terms17(w,p,'c1'),/contractPlan42/);
@@ -102,6 +102,8 @@ test('Eén kas – nieuw tekengeld, termijnen, voorwaardelijke bonus en optie zi
 test('Geen loonaandeel is iets anders dan geen huursom – opslaan, terughaalrecht, schorsing en terugbetaling',()=>{
  const w=C.createWorld('c0',123),t=w.teams.c0,s=w.teams.c1,p=s.roster.at(-1);
  w.day=5;p.contract=3;
+ assert.equal(L.borrow(w,s.id,p.id,0,false,{rights:1,goal:0}),false);
+ t.roster.splice(4);
  const home=F.playerCost11(w,s),away=F.playerCost11(w,t),opening=t.cash;
  assert.ok(L.borrow(w,s.id,p.id,0,false,{rights:1,goal:0}));
  assert.ok(p.loan.fee>0);
@@ -152,7 +154,7 @@ test('Tegenbod en cluboptie – direct voorstel verandert de raming, geen afschr
  q.contract=2;
  q.terms20={extend:true};
  const renewal=T.optionPlan42(w,t,q);
- assert.match(renewal,/Na ondertekening/);
+ assert.match(renewal,/Na betaling en reserveringen/);
  assert.equal(q.contract,2);
  assert.ok(q.terms20.extend);
  assert.equal(t.cash,initial);

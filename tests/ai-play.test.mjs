@@ -183,7 +183,8 @@ test('een pass uit de hoek krijgt ook een controle op de tegenzet en het vervolg
   // Benaderde veldpositie uit Emmen–Tubize, op het waarnemingsraster.
   // Een schijf bij de achterlijn dekt de bal aan de binnenkant af.
   let passes=0;
-  for(let seed=1555;seed<=1594;seed++){
+  // Vision follows the five discs, so cover a wider range of technical profiles.
+  for(let seed=1555;seed<=1604;seed++){
     const m=M.createMatch(U.teamFrom(clubs[25],seed),U.teamFrom(clubs[233],seed+7),{seed,first:1});
     M.setupCoaches(m,[0]);m.coaches17=[false,true];
     m.kick=false;m.count=14;m.clock.elapsed=21*m.clock.regular/90;

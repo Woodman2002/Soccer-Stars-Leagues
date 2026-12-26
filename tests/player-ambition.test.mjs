@@ -180,8 +180,25 @@ test('Zonder kasreserve kan een basisspeler te koop komen, een advertentie betaa
  assert.equal(w.moves,0);
 });
 
+// Keep the signed salaries of the actual PSV case (seed 123) fixed.
+// The tests isolate future liabilities and contract years, not the
+// generation of the original wages.
+function summer(){
+ const w=play('c1'),t=w.teams.c0;
+ const payroll={
+  'pnmpfx6-0':18.083,'pnwp1m5-1':14.652,'pn2q8j8-2':11.811,
+  'pncpu87-3':11.208,'pmir15a-4':9.632,'pm8rfgb-7':10.306,
+  'plesmde-8':8.113,'pmsqmu9-5':7.991,'plyrtrc-6':5.553
+ };
+ assert.equal(t.roster.length,Object.keys(payroll).length);
+ for(const p of t.roster){
+  assert.ok(payroll[p.id]>0);
+  p.week17=payroll[p.id];
+ }
+ return {w,t,p:t.roster.find(p=>p.id==='pnmpfx6-0')};
+}
 test('Een eenmalige reserve kan een kortere verlenging dragen. Een al beloofde termijn beperkt die ruimte',()=>{
- const w=play('c1'),t=w.teams.c0,p=t.roster[0];
+ const {w,t,p}=summer();
  w.day=172;w.finished=true;
  for(const x of t.roster)x.contract=4;
  p.contract=1;
@@ -204,12 +221,13 @@ test('Een eenmalige reserve kan een kortere verlenging dragen. Een al beloofde t
 });
 
 test('De resterende contractduur voor de begroting hangt niet af van de volgorde van de zomerbesprekingen',()=>{
- const w=play('c1'),t=w.teams.c0,p=t.roster[0];
+ const {w,t,p}=summer();
  w.day=172;w.finished=true;
  p.contract=1;
  t.division=1;
  D.movement11(w,t,{division:0});
- t.cash=24000;
+ // Enough for three years only if the other contracts expire after one.
+ t.cash=18000;
  const pending=new Set(t.roster.slice(1));
  const plan=todo=>D.renewPlan20(w,t,p,D.retention20(w,t,p),todo);
  for(const x of pending)x.contract=2;

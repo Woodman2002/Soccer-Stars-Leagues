@@ -1291,6 +1291,8 @@ body[data-possession=human] #arena22 #turn{color:#8cf2c5}
 #arena22 .matchmeta{display:block;width:100%;height:auto;min-height:0;padding:3px 6px;margin:0;line-height:1.15}
 #arena22 .matchmeta .ssl-gauge{max-width:190px;width:100%;font-size:clamp(10.5px,3.2vw,13px);margin:auto}
 #arena22 .ssl-gauge div{gap:2px}
+#arena22 .ssl-gauge .heading42{font-weight:650;color:#e0f5ff}
+#arena22 .ssl-gauge .heading42:empty{display:none}
 #arena22 .ssl-gauge .powertrack{margin:3px 0;width:100%;height:4px}
 #arena22[data-tiny="1"] .matchmeta{padding:2px}
 #arena22[data-tiny="1"] .matchmeta .ssl-gauge{font-size:10px}
@@ -2228,3 +2230,70 @@ body .staff32 .hero32>b small{letter-spacing:.5px}
 #sheet #options31 .choice34 button.primary {background:#6ce7c9;color:#052a30;justify-content:center;text-align:center}
 #sheet:has(.pTalk34) [data-act^="makebid:"]:not([hidden]) {display:block;width:100%;margin-bottom:10px}
 #sheet .terms28 .locked34 {display:none}
+
+/* Interactieve kasraming. Een tekort heeft zowel een minteken als een eigen kleur. */
+.cashLab42{background:linear-gradient(148deg,#103648,#102437 65%);border:1px solid #396074;overflow-wrap:anywhere}
+.cashLab42 header,.cashLab42 output{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:7px 12px}
+.cashLab42 header{border-bottom:1px solid #ffffff24;padding-bottom:15px}
+.cashLab42 header>div{display:grid;gap:3px}
+.cashLab42 header h3{margin:0;font-size:clamp(21px,5vw,27px);line-height:1.2}
+.cashLab42 strong,.cashLab42 header>div:last-child{color:#7df2ce;font-variant-numeric:tabular-nums}
+.cashLab42 small{display:block;color:#b9d1da;line-height:1.55;font-size:12px}
+.cashLab42 .schedule42{padding:9px 0}
+.cashLab42 output{display:flex;background:#0b1c2a;border-radius:10px;padding:12px;margin:9px 0;font-size:13px}
+.labInputs42{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:6px 12px;margin:12px 0}
+.scenarios42{display:grid;gap:12px;font-size:13px;margin:12px 0 16px}
+.scenarios42>div{display:grid;grid-template-columns:auto auto;gap:5px}
+.scenarios42 b{text-align:right;font-variant-numeric:tabular-nums}
+.scenarios42 i{grid-column:1/-1;grid-row:2;display:block;height:7px;border-radius:10px;background:#081d2c;overflow:hidden}
+.scenarios42 em{display:block;width:0;height:100%;background:#7fa8cc;border-radius:10px}
+.scenarios42>div:nth-child(2) em{background:#75ecc7}
+.scenarios42>div:last-child em{background:#95d8fa}
+.scenarios42>div.loss42 em{background:#f49379}
+.cashLab42 .loss42{color:#ffb199}
+.cashLab42 label.renew42{display:flex;align-items:center;gap:8px;min-height:44px}
+.cashLab42 .renew42 input{width:20px;min-height:20px;margin:0;accent-color:#79ebce;flex:none}
+.cashLab42 .renew42 b{margin-left:auto;text-align:right}
+#sheet .pact27 [hidden]{display:none}
+#sheet .pact27 #buyTerms42,#sheet .pact27 #exitTerms42{border-block:1px solid #36596b;padding-block:6px;margin-block:8px}
+#sheet .pact27 select{max-width:100%;text-overflow:ellipsis}
+#sheet .pact27 .loanDecision42{background:#0b1b2b;border-radius:10px;padding:12px;display:grid;gap:6px;margin:10px 0;color:#d4f7f0}
+.sponsors42{border:1px solid #37576c;scroll-margin-top:84px;overflow-wrap:anywhere}
+.sponsors42>small:first-child,.commercial42>small:first-child{color:#75ecc7;font-size:11px;font-weight:700;letter-spacing:.1em}
+.sponsors42 h3,.sponsors42 h4{margin:5px 0 10px}
+.sponsors42 article,.commercial42{padding:12px;border:1px solid #2b475a;border-radius:12px;background:#0a1a29;margin:12px 0 0}
+.sponsors42 article>div:has(input){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));align-items:end;gap:6px;padding:8px 0}
+.sponsors42 button{font-size:14px;min-height:44px;white-space:normal}
+.sponsors42 small,.commercial42 small{line-height:1.55;font-size:12px;color:#b5cddc}
+.sponsors42 article>small:first-child{color:#82d8c0}
+.cashLab42{scroll-margin-top:84px}
+
+/* Clubhistorie. All figures remain legible on a narrow portrait screen. */
+#ha42{max-width:680px;margin:auto;color:#edf8fb;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#ha42 .haHead{display:flex;align-items:center;gap:14px;padding:14px 12px;border-radius:12px;background:linear-gradient(112deg,#183c52,#102734);box-shadow:inset 4px 0 var(--ha-color)}
+#ha42 .haHead .crest{width:53px;height:53px;flex-shrink:0}
+#ha42 .haHead h3{line-height:1.15;font-size:1.25rem;margin:4px 0;color:#fff}
+#ha42 .haHead span,#ha42 small,#ha42 .haHint{font-size:.8rem;color:#bed3df;line-height:1.45}
+#ha42 .haNav,#ha42 .haFilters,#ha42 .haNext{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px 0}
+#ha42 .haNav button,#ha42 .haNext button{padding:5px 1px;min-height:44px;border-radius:9px;font-size:clamp(.72rem,3.55vw,.88rem);font-weight:650;min-width:0;white-space:normal}
+#ha42 .haNav [aria-pressed=true]{color:#102a31;background:#85efd2;border-color:#85efd2}
+#ha42 .haSelect,#ha42 .haLine,#ha42 .haChart div{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.86rem}
+#ha42 .haLine{padding:9px 0;border-bottom:1px solid #afcad623;flex-wrap:wrap}
+#ha42 .haLine b{margin-left:auto;text-align:right}
+#ha42 .haSelect{margin:10px 0}
+#ha42 .haSelect select{width:auto;min-width:0;max-width:78%;min-height:44px}
+#ha42 .haChart,#ha42 .haReturn{background:#0d2432;border:1px solid #79dbc233;padding:14px;border-radius:14px;margin:12px 0;display:grid;gap:4px}
+#ha42 .haChart strong,#ha42 .haReturn strong{font-size:clamp(1.13rem,5.6vw,1.52rem);color:#89efd4;font-weight:720}
+#ha42 .haChart svg{width:100%;height:auto;max-height:160px;color:#83eccf;fill:currentColor}
+#ha42 .haCompare{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(2,minmax(0,1fr));font-size:clamp(.74rem,3.6vw,.88rem);text-align:right}
+#ha42 .haCompare>*{padding:8px 0 8px 3px;border-bottom:1px solid #afcad623}
+#ha42 .haCompare>:nth-child(3n+1){text-align:left;padding-left:0}
+#ha42 .haCompare b{color:#8cf0cf}
+#ha42 .haFilters,#ha42 .haNext{grid-template-columns:repeat(2,minmax(0,1fr))}
+#ha42 .haFilters>*{min-width:0;min-height:44px;width:100%;font-size:.84rem;padding:6px}
+#ha42 .haName{margin:6px 0;width:100%;border-radius:8px;display:grid;gap:3px;padding:11px;text-align:left;background:#102936;white-space:normal;font-size:.92rem}
+#ha42 button.haName b{color:#8cf0cf}
+#ha42 details{margin:8px 0}
+#ha42 summary{min-height:44px}
+#ha42 .moneyrow{flex-wrap:wrap;gap:4px}
+#ha42 .moneyrow b{margin-left:auto}

@@ -76,7 +76,9 @@ test('alleen de huidige veldspelers en de relevante trainersvaardigheden tellen 
   const coach=value=>Object.assign(t.staff20,{attack:value,defence:value,management:value,adapt:value});
   coach(30);const low=read(m);
   coach(95);const high=read(m);
-  assert.ok(high.budget>low.budget&&high.grid<low.grid&&high.trials.length>low.trials.length);
+  assert.ok(high.budget>low.budget&&high.tactics>low.tactics&&high.trials.length>low.trials.length);
+  assert.equal(high.grid,low.grid);
+  assert.equal(high.sight,low.sight);
   for(const id of m.on[0])t.roster[id].fit=0;
   assert.ok(A.direct13(m).skip21);
 });
@@ -134,6 +136,16 @@ test('een grove inschatting plaatst een schijf niet door de achterwand',()=>{
   }
 });
 
+// A recorded trajectory refers to the original observation grid. Keep
+// reproducing its precise contacts, then test today's live choice as well.
+function recordedLevel(m){
+ const {pressure,skills}=read(m).plan;
+ const {management,adapt,attack,defence}=skills;
+ const coach=.42*management+.18*adapt+.40*(pressure>0?attack:defence);
+ const people=m.on[m.turn].map(i=>m.teams[m.turn].roster[i]);
+ return .45*coach+.55*people.reduce((s,p)=>s+.8*U.precision12(p)+.2*U.insight(p),0)/people.length;
+}
+
 test('een op papier veilige aftrap kan bij een kleine afwijking een directe tegenkans geven',async()=>{
   const {core_clock:K}=await engine();
   // The two recorded 2.38 openings still have to survive the actual
@@ -152,7 +164,7 @@ test('een op papier veilige aftrap kan bij een kleine afwijking een directe tege
       M.autoSub(game,game.turn);
     };
     prepare(m);
-    const before=structuredClone(m),trace=read(m);
+    const before=structuredClone(m),live=read(m),level=recordedLevel(m),trace=read(m,level);
     assert.deepEqual(m,before);
     const risky=trace.finalists.find(a=>a.slot===slot&&a.angle===angle&&a.power===power);
     const best=trace.finalists[0];
@@ -168,9 +180,11 @@ test('een op papier veilige aftrap kan bij een kleine afwijking een directe tege
       assert.equal(risky.risk.samples,4);
       assert.ok(best.score>risky.score);
     }
-    assert.deepEqual(round.direct13(m),trace.chosen);
-    assert.deepEqual(ui.direct13(m),trace.chosen);
-    function afterReply(first){
+    assert.deepEqual(round.direct13(m),live.chosen);
+    assert.deepEqual(round.chooseShot(m,level),trace.chosen);
+    assert.deepEqual(ui.direct13(m),live.chosen);
+    assert.deepEqual(ui.chooseShot(m,level),trace.chosen);
+    function afterReply(first,recorded=true){
       const game=structuredClone(m);
       const play=action=>{
         assert.ok(M.shoot(game,action));
@@ -180,11 +194,13 @@ test('een op papier veilige aftrap kan bij een kleine afwijking een directe tege
       assert.equal(game.turn,1);
       assert.equal(game.kick,false);
       prepare(game);
-      play(A.direct13(game));
+      play(recorded?A.chooseShot(game,recordedLevel(game)):A.direct13(game));
       return game.score;
     }
     assert.deepEqual(afterReply({slot,angle,power}),[0,1]);
-    assert.deepEqual(afterReply(trace.chosen),[0,0]);
+    // The alternate level reproduces the danger. The live team decides
+    // how much time to spend on the actual continuation.
+    assert.deepEqual(afterReply(live.chosen,false),[0,0]);
   }
 });
 
@@ -217,7 +233,7 @@ test('een kortere kaats kan nog voor rust een counter toelaten als de hoofdzet z
   M.advanceAim(m,K.preparation(m));
   M.autoSub(m,0);
   m.clock.elapsed=K.boundary(m)-275;
-  const trace=read(m);
+  const trace=read(m,recordedLevel(m));
   const exposed=trace.finalists.find(a=>a.slot===2&&a.angle===.25442475715691987&&a.power===.640625);
   assert.ok(exposed.steps>trace.left);
   assert.equal(exposed.reply,undefined);
@@ -226,4 +242,31 @@ test('een kortere kaats kan nog voor rust een counter toelaten als de hoofdzet z
   m.clock.elapsed=K.boundary(m)-K.reaction(m,1);
   const last=read(m);
   assert.ok(last.finalists.every(a=>!a.reply&&!a.counter321&&!a.threat));
+});
+
+test('ervaring en bereik veranderen de tactische inschatting van de huidige vijf',()=>{
+ const m=fixture('c68',782),t=m.teams[0];
+ for(const p of t.roster)p.readingMinutes42=0;
+ const rookie=read(m);
+ const reserve=t.roster.find((p,i)=>!m.on[0].includes(i));
+ reserve.readingMinutes42=30000;
+ assert.equal(read(m).tactics,rookie.tactics);
+ for(const id of m.on[0])t.roster[id].readingMinutes42=8500;
+ const veterans=read(m);
+ assert.ok(veterans.tactics>rookie.tactics);assert.equal(veterans.grid,rookie.grid);
+ for(const id of m.on[0])t.roster[id].power=10;
+ assert.ok(read(m).tactics<veterans.tactics);
+});
+
+test('een tweede verdedigingsroute krijgt een zelfstandig vervolg met het echte resterende bereik',()=>{
+ const m=fixture('c68',23901),base=structuredClone(m);
+ const tr=read(m,99),second=tr.finalists.find(x=>x.alternative);
+ assert.ok(second);
+ assert.ok(second.follow);assert.ok(second.alternative.follow);
+ const a=second.alternative.follow;
+ const actor={...M.active(m,a.slot)};
+ if(second.slot===a.slot)U.exert12(actor,U.kickCost12(second.power));
+ assert.ok(Math.abs(a.angle-U.releaseAngle(actor,a.angle))<1e-10);
+ assert.deepEqual(m,base);
+ assert.equal(read(m,40).finalists.some(x=>x.alternative),false);
 });

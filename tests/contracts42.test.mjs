@@ -78,11 +78,13 @@ test('Dresden en Modena krijgen dezelfde kans op de deadline. Herladen, volgorde
    assert.equal(t.cash,50000);
   }
   assert.equal(p.race29.offers.length,2);
-  if(withdraw)w.teams.c98.cash=0;
+  const [preferred,second]=alternatives.toSorted((a,b)=>b.score-a.score);
+  assert.notEqual(preferred.score,second.score);
+  if(withdraw)w.teams[preferred.id].cash=0;
   // A deliberately inadequate counter from the school is the last
   // response. No registration has taken place before this point.
   assert.equal(T.offer(w,origin,origin,p,.001,3),'');
-  const winner=withdraw?'c160':'c98',other=withdraw?'c98':'c160';
+  const winner=withdraw?second.id:preferred.id,other=withdraw?preferred.id:second.id;
   assert.equal(p.school29[4],winner);assert.ok(w.teams[winner].roster.includes(p));
   assert.equal(p.race29,undefined);assert.equal(p.week17,5);
   assert.equal(w.teams[winner].cash,50000-alternatives.find(x=>x.id===winner).fee);

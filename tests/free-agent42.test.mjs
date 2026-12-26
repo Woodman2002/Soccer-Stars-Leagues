@@ -1,8 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
+import {freeWorld} from './free-fixture42.mjs';
 const {core_random:X,world_career:C,world_deals:D,world_market:M,world_prices:P,world_recruitment:R}=await engine();
-const sample=C.createWorld('c0',23901);
+const sample=freeWorld(C,23901);
 function setup(){
  const w=structuredClone(sample);w.day=51;
  const me=w.teams.c0,t=w.teams.c1,p=w.free.find(x=>x.id==='ppjdhza-4');
@@ -39,7 +40,7 @@ test('Expired interest, an unfunded bid or an unacceptable salary cannot summon 
  }
 });
 test('An agent can tell a manager on the watch list about a pending offer without disclosing the rival package',()=>{
- const w=C.createWorld('c0',123);w.day=25;
+ const w=freeWorld(C,123);w.day=25;
  const t=w.teams.c1,p=w.free.find(x=>x.id==='p1dyb8f2-1');
  w.watchlist=[{id:p.id}];
  for(const a of Object.values(w.teams).slice(2,4))P.follow28(w,a,p,R.plans14(w,a),2);
@@ -60,7 +61,7 @@ test('A school can provide a public lead, without exporting a graduate’s hidde
  t.rep20.sport-=10;assert.ok(R.signal42(w,p,null)<level);
 });
 test('The same funded contract counts equally as an outside option for both management modes',()=>{
- const base=C.createWorld('c0',123),rows=[];
+ const base=freeWorld(C,123),rows=[];
  for(const control of ['manager','ai']){
   const w=structuredClone(base);w.day=25;
   const t=w.teams.c0,rival=w.teams.c1,p=w.free.find(x=>x.id==='p1dyb8f2-1');
@@ -74,4 +75,24 @@ test('The same funded contract counts equally as an outside option for both mana
   assert.equal(D.agent28(w,rival,p).offers,0);
  }
  assert.deepEqual(rows[0],rows[1]);
+});
+test('Volglijst van de eigenaar werkt ook met een trainer of een andere werkgever. Bedragen blijven privé',()=>{
+ for(const unemployed of [false,true]){
+  const w=freeWorld(C,123);w.day=25;
+  const t=w.teams.c1,p=w.free.find(x=>x.id==='p1dyb8f2-1'),owner=w.teams.c95;
+  owner.owner20='Consortium';
+  const ask=D.shareQuote22(w,owner,51).ask;
+  D.payPrivate21(w,ask+100,'Loopbaan','c0');
+  D.tradeOwner21(w,owner,51,ask);
+  if(unemployed)w.unemployed20={year:w.year};
+  const desk=D.office42(w,owner);
+  desk.watchlist=[{id:p.id}];
+  for(const a of Object.values(w.teams).slice(2,4))P.follow28(w,a,p,R.plans14(w,a),2);
+  const deal=D.aiDeal(w,t,p,null,0);
+  assert.ok(M.hold28(w,t,{seller:null,p,fee:0,deal}));
+  assert.ok(!w.watchlist?.length);assert.ok(w.alert16);
+  assert.match(w.news[0].msg,/Gabriele Russo.*volglijst.*Eigendom/);
+  assert.ok(!w.news[0].msg.includes(t.name)&&!w.news[0].msg.includes(String(deal.weekly)));
+  assert.equal(M.decision42(desk,'free',p.id),M.decision42(w,'free',p.id));
+ }
 });

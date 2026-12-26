@@ -40,18 +40,21 @@ function estimate12(p,t){
  const upside=(prior+evidence-absences)*runway+.65*Math.max(0,history);
  return clamp(current+Math.round(Math.max(0,upside)),1,99)
 }
-function player(team,seed,base,index,young=false){
+function player(team,seed,base,index,young=false,skillSeed){
   const r=random(seed),nat=team.nat||pickNat(team.country,team.division,{r,youth:young});
   const age=young?17+Math.floor(r()*3):19+Math.floor(r()*14);
   const p={id:'p'+seed.toString(36)+'-'+index,name:nameFor(nat,r),nat,age,fit:100,contract:1+Math.floor(r()*4),starts:0};
-  skills24(p,base,r);
+  // The number of draws used by a national naming convention must
+  // never decide a new academy player's attributes. Opening teams keep
+  // their original random stream for exact compatibility.
+  skills24(p,base,skillSeed==null?r:random(hash(skillSeed+'/vaardigheden')));
   p.potential=estimate12(p,team);
   return p;
 }
-function teamFrom(spec,seed=1){
+function teamFrom(spec,seed=1,cash=Math.round(250+valueFrom(spec.rating)*1.6)){
   const r=random(hash(seed+'-'+spec.id)),base=spec.rating, offsets=[2,1,0,-1,-2,-4,-6,-8,-10];
   return {...spec,manager:Math.round(clamp(38+base*.42+(r()-.5)*28,35,96)),style:r(),formSeed:Math.floor(r()*1e8),
-    roster:spec.empty22?[]:offsets.map((v,i)=>player(spec,hash(seed+':'+spec.id+':'+i),base+v,i,i===8)),cash:Math.round(250+valueFrom(base)*1.6),prestige:base};
+    roster:spec.empty22?[]:offsets.map((v,i)=>player(spec,hash(seed+':'+spec.id+':'+i),base+v,i,i===8)),cash,prestige:base};
 }
 // Club strength is independent of the order on the team sheet.
 // In an actual game the players on the pitch still determine field strength.

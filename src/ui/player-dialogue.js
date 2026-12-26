@@ -1,7 +1,7 @@
 // ui/player-dialogue.js
 const modUiPlayerDialogue=(()=>{
 const {btn,esc,options,toast}=modUiShared;
-const {cash}=modWorldMarket;
+const {cash}=modUiShared;
 const A=modWorldPlayerDialogue;
 const action=(k,text,style='')=>btn('playerTalk34:'+k,text,style);
 const date=(w,d)=>esc(modWorldCareer.dateLabel(w,d));

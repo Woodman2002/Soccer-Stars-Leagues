@@ -16,10 +16,11 @@ function rounds(ids,twice=true){
  }
  return twice?out.concat(out.map(p=>p.map(([x,y])=>[y,x]))):out;
 }
-function table(ids,fixtures,teams,domestic=false){
+function table(ids,fixtures,teams,domestic=false,year){
  const rows=Object.fromEntries(ids.map(id=>[id,{id,gp:0,w:0,d:0,l:0,gf:0,ga:0,pts:0}]));
  if(domestic)for(const id of ids){
-  const n=teams[id]?.licence?.points;
+  const decision=teams[id]?.licence;
+  const n=year==null||decision?.year==null||decision.year===year?decision?.points:0;
   if(n>0){rows[id].deduction=n;rows[id].pts=-n}
  }
  for(const f of fixtures){
@@ -30,6 +31,7 @@ function table(ids,fixtures,teams,domestic=false){
    if(a>b){r.w++;r.pts+=3}else if(a===b){r.d++;r.pts++}else r.l++;
   }
  }
+ if(domestic)for(const r of Object.values(rows))r.earned42=r.pts+(r.deduction||0);
  return classify21(Object.values(rows),fixtures);
 }
 // Final sporting order. Compare only completed results. Each tied cohort has
@@ -138,7 +140,7 @@ function domesticTies21(w){
   if(wait&&division(w,c,d).length<3&&!w.fixtures.some(f=>f.code===c&&f.pool21))continue;
   const code=wait?c:c+'/'+d,source=wait?'wait':'league';
   const ff=w.fixtures.filter(f=>f.type===source&&f.code===code),key=source+':'+code;
-  const rows=table(division(w,c,d),ff,w.teams,!wait);
+  const rows=table(division(w,c,d),ff,w.teams,!wait,w.year);
   // Final ranking affects the merit payment in addition to sporting places.
   const cuts=rows.slice(1).map((_,i)=>i+1);
   resolve21(w,key,rows,cuts,wait&&rows.length>64?[147,148,149,151,153,155,157]:wait&&rows.length>8?[147,148,151,153,155,157]:[148,153,157],{type:'decider',source,code,label:c+' · '+divName(d)},ff);
@@ -192,7 +194,7 @@ function standings(w,c,d){
   }
   return rows;
  }
- const code=c+'/'+d;return decided21(w,'league:'+code,table(division(w,c,d),w.fixtures.filter(f=>f.type==='league'&&f.code===code),w.teams,d<4))}
+ const code=c+'/'+d;return decided21(w,'league:'+code,table(division(w,c,d),w.fixtures.filter(f=>f.type==='league'&&f.code===code),w.teams,d<4,w.year))}
 // Registration is exclusive: a club in preparation may trade, but has no
 // cup bye or promotion rights. Only regenerate the unplayed national draw.
 // A borrowed player is registered here. Outgoing loans live at the
@@ -202,7 +204,7 @@ function eligible22(w,t){
   t.roster.filter(p=>p.contract>0&&p.loan?.owner!==t.id&&!(p.injuredUntil>w.day||p.suspended20>w.day)).length>=5;
 }
 function enrol22(w,t){
- if(w.finished||w.custom||!t?.pending22||t.division!==4||w.day>=cupDays[0]||
+ if(w.finished||w.custom||!t?.pending22||t.founded21?.wait42===w.year||t.division!==4||w.day>=cupDays[0]||
     w.teams[t.id]!==t||!eligible22(w,t))return false;
  const matches=f=>f.code===t.country&&(f.type==='wait'||f.type==='cup'&&f.stage===0);
  if(w.fixtures.some(f=>matches(f)&&f.sc))return false;
@@ -220,13 +222,15 @@ function placement11(w,t,from,reason,source,year=w.year){
  modWorldDeals.news20(w,'Competitie',t.name+' · '+reason,t.id);
 }
 function reseat11(w,positions){
+ if(w.reseated42===w.year)return;
+ for(const p of Object.values(positions))p.sport42??=p.next;
  const exits=new Map((w.withdrawals22||[]).filter(x=>x.year===w.year).map(x=>[x.club,x.division]));
  const original=t=>positions[t.id]?.division??exits.get(t.id)??t.division;
  const next=w.year+1;
  for(const [country,tiers] of Object.entries(w.pyramid)){
-  const local=Object.values(w.teams).filter(t=>t.country===country);
+  const local=Object.values(w.teams).filter(t=>t.country===country).sort((a,b)=>a.id.localeCompare(b.id));
   const forced=local.filter(t=>disqualified(t)||exits.has(t.id));
-  const provisional=new Map(local.map(t=>[t.id,positions[t.id]?.next??t.division]));
+  const provisional=new Map(local.map(t=>[t.id,positions[t.id]?.sport42??t.division]));
   for(const t of local){
    const from=original(t);
    t.division=t.pending22||exits.has(t.id)||t.licence?.action==='bankrupt'?4:
@@ -238,7 +242,7 @@ function reseat11(w,positions){
   for(let d=0;d<4;d++){
    const eligible=(id,level)=>{
     const t=w.teams[id];
-    return t&&!t.pending22&&t.division===level&&!disqualified(t)&&!positions[id]?.uncontested22;
+    return t&&!t.pending22&&original(t)===level&&t.division===level&&!disqualified(t)&&!positions[id]?.uncontested22;
    };
    const incumbents=tiers[d].filter(id=>w.teams[id]?.division===d&&!w.teams[id].pending22);
    const candidates=tiers[d+1].filter(id=>eligible(id,d+1));
@@ -261,75 +265,61 @@ function reseat11(w,positions){
    for(const id of relegated.slice(0,down))w.teams[id].division=d+1;
    for(const id of promoted)w.teams[id].division=d;
   }
+  // Attribute a change to the actual right that fell vacant in that
+  // division. A reprieved relegation candidate leaves a new vacancy one
+  // tier down. The first displaced bottom place precedes a play-off place.
+  const source=new Map();
+  for(let d=0;d<4;d++){
+   const here=t=>!t.pending22&&t.division===d;
+   const before=t=>provisional.get(t.id)===d;
+   const place=t=>positions[t.id]?.place??Infinity;
+   const vacated=local.filter(t=>before(t)&&!here(t))
+    .sort((a,b)=>original(a)-original(b)||place(a)-place(b));
+   const arrivals=local.filter(t=>here(t)&&!before(t)&&!forced.includes(t))
+    .sort((a,b)=>original(a)-original(b)||(original(a)===d?place(b)-place(a):place(a)-place(b)));
+   arrivals.forEach((t,i)=>{if(vacated[i])source.set(t,vacated[i])});
+  }
   for(const t of local){
    const record=positions[t.id],from=original(t);
    if(!record||forced.includes(t)||provisional.get(t.id)===t.division)continue;
-   const cause=forced.find(x=>original(x)===Math.min(from,t.division))||forced.find(x=>original(x)<=from)||forced[0];
+   const cause=source.get(t);
    if(cause)record.vacancy=cause.id;
    const reason=t.division<from?'Extra promotie naar '+divName(t.division)+' op basis van plaats '+record.place+'.':
     t.division===from?'Behoud van de plaats in '+divName(from)+' na de licentiecontrole.':
     'Degradatie naar '+divName(t.division)+' volgens de definitieve bezetting.';
    placement11(w,t,from,reason,cause?.id,next);
   }
+  for(const t of local)if(positions[t.id])positions[t.id].next=t.division;
  }
+ w.reseated42=w.year;
 }
 
-// Only an actual shortage admits an independent regional applicant. Its
-// balance sheet, ground and contracted players never pass to an old club.
-function applicant11(w,country,d){
- const registry=w.applicants11??=[];
- const count=registry.length,id='c'+(1000000+count);
- const towns={Nederland:'Drechtstad',Engeland:'Westbrook',België:'Rivieren',Portugal:'Vila Verde',Italië:'Borgo Alto',Duitsland:'Lindenfeld',Spanje:'Puerto Norte',Frankrijk:'Valmont'};
- const n=1+registry.filter(k=>w.teams[k].country===country).length;
- let name='FC '+towns[country]+(n===1?'':' '+n);
- while(Object.values(w.teams).some(t=>t.name===name))name+=' B';
- const rating=Math.max(25,Math.round(w.strength[country][4]-5));
- const short=towns[country].slice(0,2).toUpperCase()+n;
- const t=modCorePlayers.teamFrom({id,name,country,short,rating,division:d},w.seed);
- t.roster.length=7;
- t.facilities={maintenance:6,stand:0,training:0,medical:0,scouting:0,commerce:0};
- t.academy=0;t.absent9=['academy','scouting','commerce'];
- const ground=Math.round(modWorldFacilities.capacity[0]*.046)+30+36;
- const reserve=Math.round(modCorePlayers.valueFrom(rating)*.5);
- const fees=Math.ceil(t.roster.reduce((s,p)=>s+modCorePlayers.wage(p),0));
- t.cash=0;t.start9=0;
- // No previous professional reporting year. The capital deposit and
- // invoices below belong exclusively to the current open books.
- t.ledger={opening:0,closing:0,other:0,preEntry11:true};
- t.applicant11={year:w.year,day:w.day,capital:ground+reserve+fees+2,ground,fees,source:'Ledeninleg',licence:2,players:t.roster.length};
- modWorldFacilities.openSite(t);registry.push(id);w.teams[id]=t;
- modWorldFinance.openBooks(t);
- modWorldDeals.post20(t,'ownerCapital21',t.applicant11.capital);
- modWorldDeals.post20(t,'stadium9',-ground);
- t.cash-=fees;modWorldFinance.flow(t,'fees',fees);
- modWorldFinance.licence9(w,t);
- placement11(w,t,4,'Geen speelgerechtigde opvolger. Regionale inschrijving in '+divName(d)+' met '+modWorldMarket.cash(t.applicant11.capital)+' ledeninleg. '+modWorldMarket.cash(ground)+' voor de accommodatie, '+modWorldMarket.cash(fees)+' tekengeld voor zeven spelers en '+modWorldMarket.cash(2)+' bondskosten.');
- return t;
-}
+// Vacancies are not a source of players or capital. A short division
+// uses the existing double round robin with byes on odd field sizes.
 function completeField11(w,c,last={}){
- let added=false;
  for(let d=0;d<4;d++){
   const places=8-division(w,c,d).length;
-  if(!places)continue;
+  if(places<=0)continue;
   const prior=id=>last[id].division*100+last[id].place;
   const successors=division(w,c,d+1).filter(id=>last[id]&&!last[id].uncontested22&&last[id].division<=d+1&&!disqualified(w.teams[id])&&
    !['drop','bankrupt','refuse'].includes(last[id].licence?.action)).sort((a,b)=>prior(a)-prior(b));
   for(let k=0;k<places;k++){
    const id=successors[k];
-   if(!id){applicant11(w,c,d);added=true;continue}
+   if(!id)break;
    const t=w.teams[id],r=last[id];
-   t.division=r.next=d;
+   t.division=r.next=d;r.admitted42=true;
    if(w.history[0]?.club===id)w.history[0].nextDivision=d;
    placement11(w,t,r.division,(d===r.division?'Behoud van de plaats in ':'Extra promotie naar ')+divName(d)+' na de inschrijvingscontrole.');
   }
  }
- if(added&&w.day>0){modWorldDeals.init17(w);modWorldDeals.init20(w);modWorldBirthdays.birthdays(w,true)}
+
 }
 function registration22(w){
  const news=[],affected=new Set(),review=new Set(),last=w.history[0]?.clubs||{};
  for(const t of Object.values(w.teams)){
   const relevant=t.id===w.owner21?.active||t.id===w.club;
   if(t.pending22){
+   if(t.founded21?.wait42===w.year){if(relevant)news.push(t.name+' gebruikt dit seizoen voor de opbouw. Inschrijving is volgend seizoen mogelijk.');continue}
    if(enrol22(w,t)){
     if(relevant)news.push(t.name+' doet mee aan de wachtcompetitie.');
    }else if(relevant)news.push(t.name+' is bij de controle niet toegelaten. Bekijk in de kalender wat dit betekent voor de wachtcompetitie.');
@@ -338,7 +328,7 @@ function registration22(w){
    const from=t.division;
    t.pending22=true;t.division=4;
    if(last[t.id]){
-    last[t.id].next=4;
+    last[t.id].next=4;last[t.id].admitted42=false;
     if(w.history[0].club===t.id)w.history[0].nextDivision=4;
    }
    placement11(w,t,from,'Inschrijving geweigerd wegens ontbrekende spelers of basisvoorzieningen.');
@@ -371,7 +361,7 @@ function waitSetup21(w,c){
  };
  const field=(size>64?wait.slice().sort((a,b)=>priority(b)-priority(a)):wait).slice(0,excess*2);
  for(let d=3;d>=0&&field.length<excess*2;d--){
-  const ids=division(w,c,d).sort((a,b)=>w.teams[a].prestige-w.teams[b].prestige);
+  const ids=shuffle(division(w,c,d).sort(),random(hash([w.seed,w.year,c,d,'beker'].join('/')))).sort((a,b)=>priority(b)-priority(a));
   field.push(...ids.slice(0,excess*2-field.length));
  }
  pairs(w,field,cupDays[0],'cup',c,0);

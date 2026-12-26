@@ -18,7 +18,7 @@ function permit11(w,t,kind,fee,annual,relief=0){
  const signing=kind==='transfer'||kind==='loan';
  if(ban&&signing)return no('Transferverbod. Ook nieuwe huur- en vrije contracten zijn uitgesloten.');
  const due=(t.salaryDue22||0)+(t.playerDue11||0);
- if(kind!=='transfer'&&fee>0&&modWorldDeals.due20(w,t)>0&&fee>t.cash-due-modWorldDeals.due20(w,t)+.0001)
+ if(kind!=='transfer'&&fee>0&&modWorldFinance.dueNow42(w,t)>0&&fee>t.cash-due-modWorldFinance.dueNow42(w,t)+.0001)
   return no('De clubkas is gereserveerd voor lonen en bindende transfertermijnen.');
  if(!ban&&!(q?.level>=3)&&!due)return yes;
  if(kind==='project'&&(ban||due||q?.level>=4))return no('Eerst de betalingsachterstand en het herstelplan afwikkelen.');
@@ -75,9 +75,9 @@ function facts11(w,t,publicView=false){
 }
 function severity11(w,t,a){
  const old=t.watch11,prior=t.licence?.years||0;
- const elapsed=old?.sinceYear?Math.max(0,(w.year-old.sinceYear)*end16(w)+w.day-old.started):0;
+
  const late=old?.lateYear?Math.max(0,(w.year-old.lateYear)*end16(w)+w.day-old.lateDay):0;
- const load=Math.max(a.uncovered,a.deficit)/Math.max(1,a.income,a.expenses);
+ const load=a.uncovered/Math.max(1,a.income,a.expenses);
  const strain=a.recurring<0&&a.available+a.recurring<0;
  if(a.shortfall>0){
   if(!a.uncovered&&!a.arrears)return prior?3:2;
@@ -85,11 +85,8 @@ function severity11(w,t,a){
   if(a.arrears||late>=14&&a.uncovered)return 5;
   return strain||load>.1?4:3;
  }
- if(a.deficit>0){
-  if(strain&&(elapsed>=28||prior)&&load>.1)return 4;
-  if(load>=.1||prior)return 3;
-  return 2;
- }
+ // A forecast can prompt monitoring, never a fine or a ban.
+ if(a.deficit>0)return 1;
  return strain||a.equity<0&&a.recurring<0?1:0;
 }
 function reason11(a,level){
@@ -229,6 +226,9 @@ function cancelFuture14(w,t){
 }
 function resetClub(w,t){
  if(t.insolvent22)return;
+ // Conditional loans may still await the licensed promotion field.
+ // Unwind only those involving this estate, after the final payroll.
+ if(t.roster.some(p=>p.loan)||modWorldLoans.onLoan22(w,t).length)modWorldLoans.returnLoans(w,t.id,true);
  cancelFuture14(w,t);
  const q=t.licence,g=w.globe20,closed=!!t.founded21,round=modWorldFinance.round9;
  const stake=w.owner21?.portfolio?.[t.id],bank=Math.max(0,-t.cash);
@@ -249,8 +249,8 @@ function resetClub(w,t){
  }
  // Loan players are already at their parent clubs after returnLoans().
  for(const p of t.roster){
+  p.prior20=modWorldDeals.previous42(w,t,p);p.free20=w.year;
   modWorldDeals.relations21.exit(w,t,p,false);
-  p.prior20={club:t.id,wage:wage(p),year:w.year};p.free20=w.year;
   p.contract=0;for(const k of ['sellOn','loan','terms20','available20','week17','mood17','exit20'])delete p[k];
   modWorldDeals.log20(w,p,'Faillissement',t.id);w.free.push(p);
  }
@@ -295,7 +295,7 @@ function resetClub(w,t){
   }
   for(const p of a.promises)if(p.club===t.id&&!p.result)p.result='Vervallen bij faillissement';
  }
- for(const key of ['lineups','formation','custom','buildYear','boardInvestment','parallel37','construction','lastSale','assignment','review','lastFormationReview','coachAppointment','hire21','commerce9','academyCover','arrangement11','deadline22','pricing9','absent9','staff9','sponsor9'])delete t[key];
+ for(const key of ['lineups','formation','custom','buildYear','boardInvestment','parallel37','construction','lastSale','assignment','review','lastFormationReview','coachAppointment','hire21','commerce9','academyCover','arrangement11','deadline22','pricing9','absent9','staff9','sponsor9','sponsor42','fiscal42','reminder42'])delete t[key];
  t.boss20={id:'R'+w.year+t.id,...modWorldCoachRecord.person(w,t,'R'+w.year+t.id),caretaker21:true,age:45,year:w.year+1,jobs:[]};
  t.formSeed=hash(w.seed+'/'+t.id+'/basis/'+w.year);
  t.debt20=0;t.bank10={year:w.year,closed:true};delete t.unpaid22;delete t.salaryDue22;delete t.playerDue11;
@@ -462,7 +462,11 @@ function finishClosures22(w){
  }
 }
 function licenceReview(w,positions,notify){
- const teams=Object.values(w.teams),year=w.year+1;
+ if(w.reviewed42===w.year)return;
+ for(const p of Object.values(positions))p.sport42??=p.next;
+ const teams=Object.values(w.teams).sort((a,b)=>a.id.localeCompare(b.id)),year=w.year+1;
+ // Judge the division in which the offence occurred, not a provisional promotion.
+ for(const t of teams)if(positions[t.id]&&!t.pending22)t.division=positions[t.id].division;
  for(const t of teams){
   delete t.deadline22;
   if(t.withdrawn22===w.year)continue;
@@ -476,15 +480,16 @@ function licenceReview(w,positions,notify){
  modWorldCompetitions.reseat11(w,positions);
  for(const t of teams){
   const pos=positions[t.id],q=t.licence;
-  if(t.division===4&&q.points){q.points=0;q.action='refuse'}
+  if(t.division===4&&q.points){q.converted42=q.points;q.points=0;q.action='refuse';q.reason+=' Geen puntencompetitie gegarandeerd in de wachtkamer. Hogere licentie geweigerd.'}
   if(['points','refuse','drop'].includes(q.action))notice11(w,t,q.action,q.reason,q.points,{effective:year});
   if(pos){
-   pos.next=t.division;
+   pos.next=t.division;pos.admitted42=!t.pending22;
    if(q.action!=='ok')pos.licence={...q};
    if(pos.vacancy&&w.club===t.id&&w.teams[pos.vacancy])notify('Door de licentiebeslissing over '+w.teams[pos.vacancy].name+' komt er een plek vrij voor jouw club.');
   }
   if(q.action!=='ok'&&(t.id===w.club||disqualified(t)))notify(t.name+' · S'+year+' · '+licenceText(q));
  }
+ w.reviewed42=w.year;
 }
 
 return {permit11,collectEstate11,distress22,finishClosures22,restart22,banned,disqualified,licenceReview,licenceText,report11,agree11};

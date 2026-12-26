@@ -45,7 +45,7 @@ globalThis.self = {};
 // Expose the same validation module as the browser for the optional audit.
 // Supply references to shared modules only, without booting the UI in Node.
 function diagnostics(){
-  const refs=['world/prices.js','world/recruitment.js','world/loans.js','core/players.js','core/match-stats.js','core/formations.js','world/deals.js','world/finance.js','world/facilities.js','world/coach-talk.js','world/coach-finance.js','world/player-dialogue.js','world/tactics.js','world/jobs.js'];
+  const refs=['world/abroad.js','world/market.js','world/prices.js','world/recruitment.js','world/loans.js','core/players.js','core/match-stats.js','core/formations.js','world/deals.js','world/finance.js','world/facilities.js','world/coach-talk.js','world/coach-finance.js','world/player-dialogue.js','world/tactics.js','world/jobs.js'];
   const aliases=refs.map(path=>{
     const i=modules.indexOf(path);
     assert(i>=0,path);
@@ -53,7 +53,7 @@ function diagnostics(){
     return 'const mod'+id+'=module'+i+';';
   });
   return '\n'+aliases.join('\n')+'\n'+readFileSync('src/world/storage.js','utf8')+
-    '\nexport const audit={youth:talent29,deals:modWorldDeals,loans:modWorldLoans,prices:modWorldPrices,recruitment:modWorldRecruitment,jobs:modWorldJobs,tactics:modWorldTactics,players:modCorePlayers,finance:modWorldFinance,storage:modWorldStorage};';
+    '\nexport const audit={abroad:modWorldAbroad,market:modWorldMarket,youth:talent29,deals:modWorldDeals,loans:modWorldLoans,prices:modWorldPrices,recruitment:modWorldRecruitment,jobs:modWorldJobs,tactics:modWorldTactics,players:modCorePlayers,finance:modWorldFinance,storage:modWorldStorage};';
 }
 const auditCode=arg.audit?diagnostics():'';
 writeFileSync(entry, code + '\nexport default module' + i + ';\n'+auditCode);
@@ -160,6 +160,8 @@ while (w.year <= seasons && steps-- > 0) {
       summary.clubBooks=closing.length;
       summary.paidWages=closing.reduce((s,m)=>s+m[1],0);
       summary.transferDifference=Math.round(closing.reduce((s,m)=>s+m[3]-m[4],0)*1000)/1000;
+      summary.externalNet42=Math.round((w.foreignFlows42||[]).reduce((s,x)=>x.year===year?s+x.fee:s,0)*1000)/1000;
+      summary.unexplained42=Math.round((summary.transferDifference-summary.externalNet42)*1000)/1000;
     }
   }
   summary.clubs=checkClubs();

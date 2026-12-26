@@ -6,15 +6,16 @@ const {overall,value}=modCorePlayers;
 // medical checks regardless of the identity of the coach. Coaches review
 // their individual work once a week, staggered across the calendar.
 function proposal12(w,t){
- if(w.day<=0||w.day>end16(w)-28||t.course12||t.pending22||t.insolvent22||
+ if(w.day<=0||w.day>end16(w)-28||t.course12||t.pending22&&!modWorldTraining.preparing42(w,t)||t.insolvent22||
     t.id===w.club&&!w.unemployed20||t.absent9?.includes('training')||
-    t.playerDue11||t.salaryDue22||t.cash<=0||t.watch11?.level>=3||
+    t.cash<=0||
     t.policy21&&!t.hire21||w.training?.club===t.id)return null;
  const forecast=modWorldFinance.budgetForecast(w,t);
- const free=Math.min(t.cash-modWorldDeals.due20(w,t)-(t.commerce9?.deferred||0),
-   forecast.prudent29-Math.max(0,forecast.merit||0));
+ const free=Math.max(0,t.cash-modWorldDeals.due20(w,t)-(t.commerce9?.deferred||0));
  const staff=modCoreStrategy.staff20(t),board=t.board20||{};
- const budget=free*((board.investment??.5)*.11+.045);
+ // A prudent projection is a planning choice, not a second licence test.
+ const cautious=Math.max(0,Math.min(free,forecast.prudent29-Math.max(0,forecast.merit||0)));
+ const budget=(cautious+(free-cautious)*(board.risk??.5))*((board.investment??.5)*.11+.045);
  if(!(budget>0))return null;
  const rng=random(hash([w.seed,w.year,w.day,t.id,'ontwikkelgesprek'].join('/')));
  let best=null,score=0;
@@ -22,7 +23,7 @@ function proposal12(w,t){
   if(p.injuredUntil>w.day||p.fit<72||p.trainingYear===w.year&&p.blocks>=2||
      modWorldInternationalDuty.awayOnDuty(w,p)||p.loan&&p.loan.owner===t.id||p.coverSlot!=null)continue;
   const fee=modWorldTraining.trainingFee(p);
-  if(fee>budget||!modWorldLicence.permit11(w,t,'project',fee,0).ok)continue;
+  if(fee>t.cash||!modWorldLicence.permit11(w,t,'project',fee,0).ok)continue;
   const health=modWorldTraining.health21.read(w,p);
   if(health.rehab||health.load>135)continue;
   const base=overall(p),estimate=modWorldDeals.potential12(w,t,p);
@@ -54,8 +55,7 @@ function dailyNews(w){
    if(w.day%7!==(t.formSeed>>>0)%7)continue;
    const plan=proposal12(w,t);if(!plan)continue;
    const {p,attr,fee}=plan;
-   t.cash-=fee;modWorldFinance.flow(t,'projects',fee);
-   t.course12={year:w.year,club:t.id,id:p.id,name:p.name,attr,start21:w.day,due:w.day+28,trained21:0,rest21:0};
+   if(!modWorldTraining.bookTraining42(w,t,p,attr))continue;
    if(t.id===w.owner21?.active)modWorldMarket.note(w,t.name+' · De trainer plant '+modCorePlayers.attributes[attr].toLowerCase()+' voor '+p.name+' · '+modWorldMarket.cash(fee)+'.');
    continue;
   }

@@ -204,6 +204,10 @@ function startLive(s,finish,leave,seats,coach){
   if(celebration)document.body.dataset.possession='neutral';
   inspect();
  }
+ const heading=document.createElement('span');
+ heading.className='heading42';
+ heading.title='Schijfrichting op het scherm · 0° omhoog, 90° naar rechts';
+ $('#pvalue').before(heading);
  stopGesture=bindShotInput(board,{
   project:e=>project?.(e),center:i=>m.board[i],guideLength:i=>modCorePlayers.aimRange(modCoreMatch.active(m,i)),
   legal:()=>!celebration&&!document.hidden&&!$('#plan21')&&!$('#sheet').open&&m.phase==='aim',
@@ -221,7 +225,16 @@ function startLive(s,finish,leave,seats,coach){
   preview:a=>{
    shot=a;
    const panel=$('.ssl-gauge');
-   if(panel)updateGauge(panel,a?active(m,a.slot):selected>=0?active(m,selected):null,a?.power||0);
+   const player=a?active(m,a.slot):selected>=0?active(m,selected):null;
+   if(panel)updateGauge(panel,player,a?.power||0);
+   // The pitch turns a quarter turn in portrait. Show only the direction
+   // of the current guide, including this disc's own release increments.
+   if(!a)heading.textContent='';
+   else{
+    const degrees=modCorePlayers.releaseAngle(player,a.angle)*180/Math.PI;
+    const label=((degrees+(rotate22?360:450))%360).toFixed(1).replace('.',',')+'°';
+    if(heading.textContent!==label)heading.textContent=label;
+   }
   },
   submit:(a,e)=>{if(syncInput16?.(e.timeStamp)&&playHumanShot(a)){selected=-1;hud(true)}},
   deselect:()=>{selected=-1;hud(true)}
@@ -470,7 +483,7 @@ async function liveAction(action){
  if(key==='matchstats'){stopGesture?.();modal('Wedstrijdcijfers',modUiMatchEffects.context23(m)+matchDetail(m,m.teams.map(t=>t.name)));modUiReview.bindFilm21(m,()=>liveAction('matchstats'));return true}
  if(key==='opplive'){opponentReport(m);return true}
  if(key==='review'){showReplay(m);return true}
- if(key==='ruleslive'){modal('Bediening','<p>Trek een eigen schijfje terug. Breng je vinger terug naar het vertrekpunt om te annuleren. Je kunt ook een schijf vasthouden en met je andere vinger elders trekken.</p>'+modUiShotInput.aimHelp+'<p>De pijl geeft de richting en gekozen kracht aan. Tik na selectie op de spelersnaam voor alle eigenschappen. Laat los om te spelen. Bij de rand kun je eerst je schijfje aantikken en daarna elders op het veld slepen.</p><p>Bij hoge gevoeligheid volstaat een kortere sleepbeweging. Een lage gevoeligheid geeft meer ruimte om de kracht te doseren. De maximale kracht blijft gelijk.</p><p>Je mag via je eigen doel kaatsen. Ligt het midden van de schijf na het uitrollen achter je eigen doellijn, dan komt die op een vrije plek op de eigen helft terug. Gaat de aftrap direct in een doel, dan krijgt de tegenstander een nieuwe aftrap. Na ieder schot krijgt de tegenstander een beurt. De klok loopt tijdens het richten en het bewegen van de bal op naar 45:00 en 90:00 en bij verlenging naar 105:00 en 120:00. De vijf spelers op het veld bepalen samen je bedenktijd. Als de balk leeg is, gaat de beurt over. Een al geschoten bal wordt uitgespeeld. In het pauzemenu staat de klok stil.</p>');return true}
+ if(key==='ruleslive'){modal('Bediening','<p>Trek een eigen schijfje terug. Breng je vinger terug naar het vertrekpunt om te annuleren. Je kunt ook een schijf vasthouden en met je andere vinger elders trekken.</p><p>Bij <b>Inzet</b> zie je de richting van je schijfje op het scherm. De hoek loopt met de klok mee van 0° omhoog naar 90° rechts, 180° omlaag en 270° links. Elke richtstap hangt af van de precisie en fitheid van je speler. Volg het getal bij het fijnsturen als de pijl nauwelijks beweegt.</p>'+modUiShotInput.aimHelp+'<p>De pijl geeft de richting en gekozen kracht aan. Tik na selectie op de spelersnaam voor alle eigenschappen. Laat los om te spelen. Bij de rand kun je eerst je schijfje aantikken en daarna elders op het veld slepen.</p><p>Bij hoge gevoeligheid volstaat een kortere sleepbeweging. Een lage gevoeligheid geeft meer ruimte om de kracht te doseren. De maximale kracht blijft gelijk.</p><p>Je mag via je eigen doel kaatsen. Ligt het midden van de schijf na het uitrollen achter je eigen doellijn, dan komt die op een vrije plek op de eigen helft terug. Gaat de aftrap direct in een doel, dan krijgt de tegenstander een nieuwe aftrap. Na ieder schot krijgt de tegenstander een beurt. De klok loopt tijdens het richten en het bewegen van de bal op naar 45:00 en 90:00 en bij verlenging naar 105:00 en 120:00. De vijf spelers op het veld bepalen samen je bedenktijd. Als de balk leeg is, gaat de beurt over. Een al geschoten bal wordt uitgespeeld. In het pauzemenu staat de klok stil.</p>');return true}
  if(!state.worldId&&state.cupSeed==null&&key==='leave16'){modal('Wedstrijd beëindigen?','<p>Je kunt deze losse wedstrijd daarna niet meer hervatten.</p><div class="actions">'+btn('close','Verder spelen')+btn('discard16','Wedstrijd beëindigen','danger')+'</div>');return true}
  if(!state.worldId&&state.cupSeed==null&&key==='discard16'){const cb=startLive.leave;d.close();dispose();await modWorldStorage.remove('match/free');await cb();return true}
  if(key==='exitlive'){await put(saveKey(),state);d.close();const cb=startLive.leave;dispose();await cb();return true}

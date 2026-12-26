@@ -1,7 +1,7 @@
 // ui/licensing.js
 const modUiLicensing=(()=>{
 const {esc,btn,crest}=modUiShared;
-const {cash}=modWorldMarket;
+const {cash}=modUiShared;
 const {report11,agree11}=modWorldLicence;
 const free=q=>['ok','clear','restored'].includes(q.action);
 const severity=q=>free(q)||q.action==='agreement'?'calm11':['drop','bankrupt','refuse','ban','points'].includes(q.action)?'danger11':'attention11';

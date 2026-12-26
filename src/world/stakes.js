@@ -170,7 +170,7 @@ function groupData(w,f){
  const ids=[...new Set(own.flatMap(x=>[x.h,x.a]))];
  if(!ids.includes(f.h)||!ids.includes(f.a))return null;
  const prior=own.filter(x=>played(x,f));
- const standings=ff=>table(ids,ff,w.teams,f.type==='league');
+ const standings=ff=>table(ids,ff,w.teams,f.type==='league',w.year);
  return {grouped,games,own,ids,prior,standings};
 }
 function virtualTable(w,f,score){

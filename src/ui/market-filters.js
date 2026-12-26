@@ -16,7 +16,7 @@ function watchedPlayers(w){
  const watched=new Set((w.watchlist||[]).map(row=>row.id));
  if(!watched.size)return [];
  const found=[];
- for(const t of Object.values(w.teams))for(const p of t.roster)if(watched.has(p.id))found.push({owner:t.id,p});
+ for(const t of [...Object.values(w.teams),...modWorldAbroad.schools42(w)])for(const p of t.roster)if(!p.young42&&watched.has(p.id))found.push({owner:t.id,p});
  for(const p of w.free)if(watched.has(p.id))found.push({owner:'free',p});
  return found;
 }
@@ -38,6 +38,14 @@ function candidateStat(p,need){
 // the deal shown on opening the profile (loan with full wage contribution).
 function marketQuote(w,owner,p,rental){
  const report=modWorldRecruitment.report9(w,w.teams[w.club],p);
+ const external=modWorldAbroad.employer42(w,owner);
+ if(external&&rental){
+  const q=modWorldAbroad.quote42(w,external,p,w.teams[w.club],true);
+  if(q.reason)return null;
+  const allowed=modWorldMarket.permitBid11(w,w.teams[w.club],q.ask,0,wage(p));
+  return {fee:q.ask,cost:q.ask,weekly:wage(p),safe:allowed.ok,tag:allowed.ok?'Zonder koopoptie':'Buiten kaders'};
+ }
+ if(p.loan)return rental?null:{fee:modCorePlayers.value(report),cost:0,weekly:report.week17,tag:'Verhuurd',safe:false};
  if(modWorldMarket.agreement14(w,p))return rental?null:{fee:modCorePlayers.value(report),cost:modCorePlayers.value(report),weekly:modCorePlayers.scale11(modWorldMarket.guess20(w,p,'rating')[2]),tag:'Overstap vastgelegd',safe:false};
  if(rental){
   const terms=loanTerms(w,owner,p.id)||loanTerms(w,owner,p.id,1,false);
@@ -45,13 +53,16 @@ function marketQuote(w,owner,p,rental){
   const consent=modWorldLoans.loanPermit11(w,w.teams[w.club],p,terms);
   return {fee:terms.fee,cost:terms.fee,weekly:wage(p),safe:consent.ok,tag:consent.ok?(terms.option?'Met koopoptie':'Zonder koopoptie'):'Buiten kaders'};
  }
- const t=w.teams[w.club],seller=w.teams[owner],contract=modWorldDeals.proposal(w,t,p,seller,3),fee=feeEstimate(report,owner);
+ // Until contact, estimate the package from the scouting report only.
+ // A filter must not resolve the private negotiation for every player.
+ const t=w.teams[w.club],seller=external||w.teams[owner],contract=contractQuote(report,3),fee=feeEstimate(report,owner);
  const allowed=modWorldMarket.permitBid11(w,t,fee,contract.fee,contract.weekly).ok&&modWorldDeals.withinOwner21(t,fee,contract.weekly,w);
- const lock=modWorldPrices.closed17(w,seller,p),tag=!allowed?'Buiten kaders':lock?(seller&&modWorldDeals.sellerOpen11(w,seller,p)?'Zoekt vervanger':'Club weigert'):!contract.willing?'Geen akkoord':p.mood17?.state===3?'Wil weg':contract.settled?'Zit goed':contract.blocked?'Weinig minuten':'';
- return {fee,cost:fee+contract.fee,weekly:contract.weekly,tag,safe:allowed&&!lock&&contract.willing&&modWorldFinance.sustainableSigning(w,t,{...p,week17:contract.weekly},fee+contract.fee+modWorldDeals.due20(w,t),0,modWorldMarket.deferred14(w,owner)?164:w.day,undefined,contract)};
+ const tag=!allowed?'Buiten kaders':p.mood17?.state===3?'Wil weg':!modWorldRecruitment.known42(w,t,p,seller)?'Nog niet gevolgd':external?'Internationaal':'';
+ return {fee,cost:fee+contract.fee,weekly:contract.weekly,tag,safe:allowed};
+
 }
 function activeFilters(country,need,fee,pay,stats){
- const list=[country,fee!==''?'Tot € '+(fee*1000).toLocaleString('nl-NL'):'',pay!==''?'Loon tot € '+(pay*1000).toLocaleString('nl-NL'):'',...Object.entries(stats).filter(([,n])=>n).map(([k,n])=>attributes[k]+' ≥ '+n)].filter(Boolean);
+ const list=[country,fee!==''?'Tot '+modUiShared.cash(+fee):'',pay!==''?'Loon tot '+modUiShared.cash(+pay):'',...Object.entries(stats).filter(([,n])=>n).map(([k,n])=>attributes[k]+' ≥ '+n)].filter(Boolean);
  if(!list.length&&!need)return '';
  return '<div class="filter-labels"><small>'+esc([need?'Voorkeur voor '+priorities.find(([id])=>id===need)[1].toLowerCase():'',...list].filter(Boolean).join(' · '))+'</small>'+btn('clearfilters','Wis','tiny')+'</div>';
 }
@@ -65,17 +76,17 @@ function detailedFilters(w,f){
  const clubs=Object.values(w.teams).filter(t=>t.id!==w.club).sort((a,b)=>a.name.localeCompare(b.name)).map(t=>[t.id,t.name]);
  return '<div class="ssl-filter">'+select('nat','Nationaliteit',nations.map(n=>[n.c,n.n]).sort((a,b)=>a[1].localeCompare(b[1])))+
  select('division','Competitieniveau',[0,1,2,3,4].map(d=>[String(d),d===4?'Wachtkamer':'Divisie '+(d+1)]))+
- select('club','Club',clubs)+select('state','Status',[['ready','Beschikbaar'],['hurt','Geblesseerd'],['last','Aflopend contract'],['bid','Lopend bod'],['bench','Reserve'],['starter','Basisplaats']])+
+ select('club','Club',clubs)+select('state','Status',[['ready','Beschikbaar'],['hurt','Geblesseerd'],['loan','Verhuurd'],['signed','Onder contract'],['free','Zonder contract'],['last','Aflopend contract'],['bid','Lopend bod'],['bench','Reserve'],['starter','Basisplaats']])+
  Object.entries(numeric).map(([k,label])=>'<label>'+label+'<input type="number" min="0" inputmode="numeric" placeholder="Alle" data-market="'+k+'" value="'+esc(k==='price'&&f[k]!=null?Math.round(f[k]*1000):f[k]||'')+'"></label>').join('')+'</div>';
 }
 function readDetail(root){
  return Object.fromEntries([...root.querySelectorAll('[data-market]')].filter(e=>e.value!=='').map(e=>[e.dataset.market,e.dataset.market==='price'?Number(e.value)/1000:e.value]));
 }
 function matchesDetail(w,p,owner,f){
- const t=w.teams[owner],i=t?.roster.indexOf(p);
+ const t=w.teams[owner]||modWorldAbroad.employer42(w,owner),i=t?.roster.indexOf(p);
  if(f.club&&f.club!==owner||f.nat&&p.nat!==f.nat||f.division!=null&&f.division!==String(t?.division))return false;
  if(f.minAge&&p.age<+f.minAge||f.maxAge&&p.age>+f.maxAge||f.rating&&modWorldMarket.guess20(w,p,"rating")[2]<+f.rating||f.potential&&modWorldMarket.guess20(w,p,"potential")[2]<+f.potential||f.price!=null&&value(modWorldRecruitment.report9(w,w.teams[w.club],p))>+f.price||f.contract&&p.contract>+f.contract)return false;
- return !f.state||({ready:!(p.injuredUntil>w.day||p.suspended20>w.day)&&!modWorldInternationalDuty.awayOnDuty(w,p),hurt:p.injuredUntil>w.day,last:p.contract===1,bid:w.offers.some(o=>o.id===p.id),bench:i>=5,starter:i>=0&&i<5})[f.state];
+ return !f.state||({ready:!(p.injuredUntil>w.day||p.suspended20>w.day)&&!modWorldInternationalDuty.awayOnDuty(w,p),hurt:p.injuredUntil>w.day,loan:!!p.loan,signed:!!t&&!p.loan,free:owner==='free',last:!!t&&p.contract===1,bid:w.offers.some(o=>o.id===p.id)||w.crossBids42?.some(o=>o.id===p.id&&o.to===w.club),bench:i>=5,starter:i>=0&&i<5})[f.state];
 }
 function followNote(w,owner,p){
  const last=w.watchlist?.find(q=>q.id===p.id);

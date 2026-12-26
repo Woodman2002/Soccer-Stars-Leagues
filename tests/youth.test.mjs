@@ -395,8 +395,9 @@ test('een kleinere club kan een echte jeugdspeler contracteren, laten debuteren 
   w.day=1;
   C.academy14.open(w);
   const p=[...T.list(w,t)].sort((a,b)=>P.overall(b)-P.overall(a))[0];
-  // Include a reserve to cover the four-year commitment and vacancies.
-  t.cash=1000;
+  // Cover this cohort's four-year offer and vacancies. Zero cash below
+  // must still block the exact same contract.
+  t.cash=2000;
   const quality=P.quality(t),initial=t.cash,q=T.ask(w,t,t,p);
   assert.ok(P.overall(p)>quality);
   t.cash=0;
@@ -424,7 +425,14 @@ test('een kleinere club kan een echte jeugdspeler contracteren, laten debuteren 
   assert.equal(p.life20.gp,2);
   assert.equal(t.alumni29.played,1);
   w.day=164;
-  w.incoming={owner:t.id,id:p.id,until:169,buyer:'c0',price:200};
+  // A given player may prefer a different destination as the two squads
+  // change. Use a buyer with a real, executable offer for this prospect.
+  const buyer=Object.values(w.teams).find(b=>{
+   if(b===t)return false;
+   w.incoming={owner:t.id,id:p.id,until:169,buyer:b.id,price:200};
+   return M.saleQuote(w,p.id)?.price===200;
+  });
+  assert.ok(buyer);
   const before=t.cash;
   assert.ok(M.saleQuote(w,p.id));
   assert.ok(M.sell(w,p.id));
@@ -432,7 +440,7 @@ test('een kleinere club kan een echte jeugdspeler contracteren, laten debuteren 
   assert.equal(t.alumni29.sales,200);
   assert.equal(t.cash,before+200);
   assert.equal(t.alumni29.sold,1);
-  assert.ok(!t.roster.includes(p)&&w.teams.c0.roster.includes(p));
+  assert.ok(!t.roster.includes(p)&&buyer.roster.includes(p));
   log('doorbraak',{name:p.name,club:t.name,quality,initialRating:P.overall(p),fee:q.fee,
-    games:p.life20.gp,minutes:p.life20.min,soldTo:w.teams.c0.name,alumni:t.alumni29});
+    games:p.life20.gp,minutes:p.life20.min,soldTo:buyer.name,alumni:t.alumni29});
 });

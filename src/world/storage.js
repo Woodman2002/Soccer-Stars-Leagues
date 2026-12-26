@@ -69,6 +69,7 @@ const remove=key=>request('readwrite',s=>s.delete(key));
 const finite=Number.isFinite;
 const whole=Number.isInteger;
 const natural10=n=>Number.isSafeInteger(n)&&n>=0;
+const exactMoney42=n=>finite(n)&&natural10(Math.round(n*1000))&&Math.round(n*1000)/1000===n;
 function validBank10(w,t){
  if(t.debt20!==undefined&&!natural10(t.debt20))return false;
  const b=t.bank10;
@@ -84,6 +85,11 @@ const amount12=x=>finite(x)&&x>=0;
 function validHealth12(p){
  const h=p.health21,m=p.med12,g=p.growth12,d=p.development;
  if(p.exposure42!==undefined&&!natural10(p.exposure42))return false;
+ if(!amount12(p.life20?.outside42??0)||p.life20?.firstRating42!=null&&!rating12(p.life20.firstRating42))return false;
+ if(g?.outside42!=null||g?.outsideTest42!=null){
+  if(!amount12(g.outside42)||!four12(g.outsideTest42,n=>amount12(n)&&n<=99*g.outside42+1e-5))return false;
+ }
+ if(!natural10(g?.day42??0)||!natural10(g?.lastCapDay42??0))return false;
  if(h!=null&&(!Array.isArray(h)||h.length<5||h.length>6||!h.every(amount12)||h[2]>100))return false;
  if(m!=null){
   if(typeof m!=='object'||Array.isArray(m)||m.clear!=null&&!Number.isSafeInteger(m.clear)||
@@ -111,6 +117,7 @@ function validHealth12(p){
    previous=a.year;
    // Legacy snapshots did not preserve the four ratings or minutes.
    if(a.attrs==null&&a.delta==null&&a.reasons==null)continue;
+   if(!amount12(a.outside42??0)||!amount12(a.lost42??0))return false;
    if(!four12(a.attrs,rating12)||!four12(a.delta,Number.isSafeInteger)||!amount12(a.minutes)||!amount12(a.intl)||
     !Array.isArray(a.reasons)||!a.reasons.every(x=>typeof x==='string'))return false;
   }
@@ -121,6 +128,7 @@ function validCourse12(w,t,b){
  if(b==null)return true;
  return !!t&&b.club===t.id&&typeof b.id==='string'&&Number.isSafeInteger(b.year)&&b.year===w.year&&
   Object.hasOwn(modCorePlayers.attributes,b.attr)&&natural10(b.start21)&&b.start21<=w.day&&
+  natural10(b.credited42??0)&&(b.credited42??0)<=b.trained21&&(b.before42==null||rating12(b.before42))&&
   b.due===b.start21+28&&b.due<=end16(w)&&natural10(b.trained21)&&natural10(b.rest21)&&
   b.trained21+b.rest21<=7&&!b.completed12;
 }
@@ -169,7 +177,20 @@ function validProjects(w,teams){
    if(!Array.isArray(t.unpaid22)||!t.unpaid22.every(x=>Number.isFinite(x.amount)&&Number.isSafeInteger(Math.round(x.amount*1000))&&Math.round(x.amount*1000)/1000===x.amount&&x.amount>0&&typeof x.user==='boolean'&&typeof x.text==='string')||t.salaryDue22!==t.unpaid22.reduce((a,x)=>a+Math.round(x.amount*1000),0)/1000)return false;
   }
   if(t.absent9&&(!Array.isArray(t.absent9)||t.absent9.some(k=>!['academy','scouting','commerce'].includes(k)||levels[k]!==0)))return false;
-  const s=t.commerce9;
+  const s=t.commerce9,sponsor=t.sponsor42,budget=t.fiscal42;
+  if(budget&&(!natural10(budget.year)||!budget.year||budget.year>w.year||!finite(budget.risk)||budget.risk<0||budget.risk>1))return false;
+  if(sponsor){
+   const {year,asked,signed,basis}=sponsor;
+   if(basis&&(!exactMoney42(basis.offer)||!whole(basis.ceiling)||!natural10(basis.games)||
+     ![basis.business,basis.skill,basis.fill].every(n=>amount12(n)&&n<=1)))return false;
+   if(!natural10(year)||!year||year>w.year||!asked||typeof asked!=='object'||Array.isArray(asked)||
+    !Object.entries(asked).every(([k,n])=>['0','1','2'].includes(k)&&whole(n)&&n>=1&&n<=100))return false;
+   if(signed&&(!sponsor.open||![0,1,2].includes(signed.id)||!natural10(signed.day)||signed.day>=320||
+     year===w.year&&signed.day>w.day||typeof signed.name!=='string'||!exactMoney42(signed.deal)||!signed.deal||
+     signed.partner!==(signed.id===1?'publiek':'vast')||!amount12(signed.variable)||signed.id!==2&&signed.variable!==0))return false;
+  }
+  if(s&&(!amount12(s.earned42??0)||!amount12(s.perMatch42??0)))return false;
+  for(const policy of [s,t.pricing9])if(policy?.activity!=null&&!Object.hasOwn(modWorldFinance.sales42,policy.activity))return false;
   if(s&&(!whole(s.year)||!Array.isArray(s.covered)||!whole(s.remaining)||s.remaining<0||s.remaining>s.covered.length||!s.played||!Number.isFinite(s.deferred)||s.deferred<0||!whole(s.members)||s.members<0||s.members>s.capacity))return false;
   for(const p of [s,t.pricing9])if(p&&(p.premium!=null&&![0,15,30].includes(p.premium)||['ticket','pass','shirt','scarf','ask'].some(k=>p[k]!=null&&(!whole(p[k])||p[k]<0||p[k]>100000))||p.partner!=null&&!['vast','publiek','geen'].includes(p.partner)))return false;
   const g=t.site37;
@@ -233,7 +254,7 @@ function validEstates11(w){
  });
 }
 function validControl11(w,teams){
- const exact=n=>finite(n)&&natural10(Math.round(n*1000))&&Math.round(n*1000)/1000===n;
+ const exact=exactMoney42;
  const actions=['ok','watch','warning','plan','oversight','limit','ban','points','refuse','drop','bankrupt'];
  if(w.labour11!=null&&(!Array.isArray(w.labour11)||w.labour11.length!==100||!w.labour11.every(x=>x==null||exact(x)&&x>0)))return false;
  for(const t of teams){
@@ -267,7 +288,7 @@ function validForward14(w,teams,reserved){
  for(const d of deals){
   if(!d||typeof d.id!=='string'||!d.id||byPlayer.has(d.id)||!validClub(d.from)||!validClub(d.to)||d.from===d.to||
    d.year!==w.year||!natural10(d.day)||d.day<=26||d.day>163||d.day>w.day||d.start!==164||
-   !amount(d.fee)||!d.fee||!amount(d.signing)||!wage(d.weekly)||!natural10(d.role)||d.role>7||
+   !amount(d.fee)||!amount(d.signing)||!wage(d.weekly)||!natural10(d.role)||d.role>7||
    ![1,2,3,4].includes(d.years)||![0,10,20].includes(d.sellOn)||d.loan||d.split||d.dependent)return false;
   const x=d.options20;
   if(!x||typeof x!=='object'||Array.isArray(x)||!clauses28(x)||x.split!==false||x.dependent||
@@ -290,7 +311,7 @@ function validForward14(w,teams,reserved){
    if(!amount(balance))return false;
    funded.add(d.id);
   }
-  balance+=t.roster.reduce((n,p)=>n+(p.loan?.must28?p.loan.option:0),0);
+  balance+=t.roster.reduce((n,p)=>n+modWorldLoans.deposit42(p.loan),0);
   if((t.flows?.depot14??0)!==-balance)return false;
  }
  return byPlayer.size===funded.size;
@@ -309,6 +330,11 @@ function validWorld(w){
  !whole(w.year)||w.year<1||!whole(w.day)||w.day<0||!Array.isArray(w.fixtures)||!Array.isArray(w.history)||
  !Array.isArray(w.news)||!Array.isArray(w.offers)||!Array.isArray(w.free)||!w.formationBook||!validPrestige36(w))return false;
  const teams=Object.values(w.teams);
+ for(const t of teams){
+  const c=t?.preAcademy42;
+  if(c!=null&&(!four12(c,amount12)||!natural10(c[0])||!natural10(c[1])||!natural10(c[3])||
+    c[0]>w.year||c[1]>366||c[2]>c[1]+1e-6||c[3]>366))return false;
+ }
  if(w.custom){
   if(!Array.isArray(w.custom)||![4,6,8].includes(w.custom.length)||new Set(w.custom).size!==w.custom.length||
   teams.length!==w.custom.length||!w.custom.every(id=>w.teams[id]))return false;
@@ -316,20 +342,25 @@ function validWorld(w){
  if(!teams.every(t=>t&&w.teams[t.id]===t&&/^c[0-9]+$/.test(t.id)&&typeof t.name==='string'&&whole(t.division)&&
  t.division>=0&&t.division<=4&&finite(t.manager)&&finite(t.prestige)&&finite(t.cash)&&Array.isArray(t.roster)&&
  (!w.custom||t.roster.length>=5)&&t.roster.length<=99&&
- (!t.intake14||natural10(t.intake14.year)&&Array.isArray(t.intake14.players)&&t.intake14.players.every(p=>validPlayer(p)&&p.contract>=1&&p.week17>0&&!p.loan&&(!p.race29||Number.isInteger(p.race29.due)&&p.race29.due>0&&p.race29.due<=end16(w)&&Array.isArray(p.race29.offers)&&new Set(p.race29.offers.map(o=>o.club)).size===p.race29.offers.length&&p.race29.offers.every(o=>w.teams[o.club]&&[1,2,3,4].includes(o.years)&&Number.isFinite(o.weekly)&&o.weekly>0&&o.weekly<=100000))))&&t.roster.every(validPlayer)))return false;
+ (!t.intake14||natural10(t.intake14.year)&&Array.isArray(t.intake14.players)&&t.intake14.players.every(p=>validPlayer(p)&&p.contract>=1&&p.week17>0&&!p.loan&&(!p.race29||Number.isInteger(p.race29.due)&&p.race29.due>0&&p.race29.due<=end16(w)&&Array.isArray(p.race29.offers)&&new Set(p.race29.offers.map(o=>o.club)).size===p.race29.offers.length&&p.race29.offers.every(o=>(w.teams[o.club]||modWorldAbroad.employer42(w,o.club))&&[1,2,3,4].includes(o.years)&&Number.isFinite(o.weekly)&&o.weekly>0&&o.weekly<=100000))))&&t.roster.every(validPlayer)))return false;
  if(w.youthReply42!=null){
   if(w.custom||w.finished||!Array.isArray(w.youthReply42)||!w.youthReply42.length)return false;
   const pending=new Set();
   for(const entry of w.youthReply42){
    if(!Array.isArray(entry)||entry.length!==2||entry.some(x=>typeof x!=='string'))return false;
-   const [school,id]=entry,group=w.teams[school]?.intake14;
+   const [school,id]=entry,origin=w.teams[school]||modWorldAbroad.employer42(w,school),group=origin?.intake14;
    const race=group?.players.find(p=>p.id===id)?.race29;
    if(!race||race.due!==w.day||group.year!==w.year||pending.has(id)||!race.contacted42||!race.invited42||
-    !race.offers.length||race.offers.some(o=>o.club===race.invited42))return false;
+    !race.offers.length||race.offers.some(o=>o.club===race.invited42&&!talent29.approval42(w,origin,o)))return false;
    pending.add(id);
   }
  }
  for(const t of teams){
+  const mandate=t.policy21?.youth42;
+  if(mandate!=null&&(t.id!==w.owner21?.active||mandate.scope!=='school'||typeof mandate.coach!=='string'||
+   !natural10(mandate.day)||!natural10(mandate.year)||mandate.year>w.year))return false;
+  if(t.intake14?.players.some(p=>p.race29?.offers.some(o=>o.owner42!=null&&o.owner42!==true||
+    o.coach42!=null&&(typeof o.coach42!=='string'||o.owner42||o.club!==t.id))))return false;
   if(t.intake14?.players.some(p=>p.race29?.invited42!=null&&
    (typeof p.race29.invited42!=='string'||!Object.hasOwn(w.teams,p.race29.invited42))))return false;
   if(w.custom&&!modCoreFormations.validBook18({id:String(t.formSeed),book18:t.customBook18}))return false;
@@ -342,6 +373,9 @@ function validWorld(w){
  if(!teams.every(t=>validBank10(w,t))||!validProjects(w,teams)||!validEstates11(w)||!validControl11(w,teams))return false;
  if(!Array.isArray(w.inbox28??[])||!Array.isArray(w.tenders28??[])||!Array.isArray(w.pitches28??[]))return false;
  const safe28=n=>Number.isSafeInteger(n)&&n>=0&&Number.isSafeInteger(n*1000);
+ const owner=w.teams[w.owner21?.active],desk=owner?.desk42;
+ if(desk&&(!Array.isArray(desk.inbox28??[])||!Array.isArray(desk.watchlist??[])||!Array.isArray(desk.reports15??[])||
+  !Array.isArray(desk.pitches28??[])||[desk.incoming,...desk.inbox28||[]].some(o=>o&&o.owner!==owner.id)))return false;
  const offers=[w.offers,...teams.map(t=>t.offers22??[])];
  for(const list of offers)if(!Array.isArray(list)||new Set(list.map(o=>o?.id)).size!==list.length||
   list.some(o=>!o||typeof o.id!=='string'||!safe28(o.bid)||!safe28(o.signing??0)||!safe28(o.ask??0)||
@@ -349,21 +383,31 @@ function validWorld(w){
     o.personal17!=null&&(!finite(o.personal17)||o.personal17<=0||o.personal17>100000)))return false;
  if(w.incoming&&!safe28(w.incoming.price))return false;
  if(w.tenders28?.some(x=>!x?.deal||!natural10(x.due)||x.year!==w.year||x.due>x.until||![0,10,20].includes(x.sellOn)))return false;
- for(const o of [...w.incoming?.deal17?[w.incoming]:[],...w.inbox28||[],...w.tenders28||[]]){
+ for(const o of [...w.incoming?.deal17?[w.incoming]:[],...w.inbox28||[],...desk?.incoming?[desk.incoming]:[],...desk?.inbox28||[],...w.tenders28||[]]){
   const d=o?.deal||o?.deal17;
-  if(!o||!d||!Object.hasOwn(w.teams,o.buyer)||o.owner!=='free'&&!Object.hasOwn(w.teams,o.owner)||o.owner===o.buyer||
+  if(!o||!d||!Object.hasOwn(w.teams,o.buyer)&&!(o.owner==='free'&&o.fee===0&&w.tenders28?.includes(o)&&modWorldAbroad.employer42(w,o.buyer))||o.owner!=='free'&&!Object.hasOwn(w.teams,o.owner)||o.owner===o.buyer||
      typeof o.id!=='string'||!natural10(o.until)||!safe28(o.price??o.fee)||!finite(d.weekly)||d.weekly<=0||d.weekly>100000||!safe28(d.fee)||
      ![1,2,3,4].includes(d.years)||!natural10(d.role)||d.role>7||!clauses28(d.options20||{}))return false;
  }
  if(w.offers.some(o=>o.week17!=null&&(!finite(o.week17)||o.week17<=0||!whole(o.role17)||o.role17<0||o.role17>7)))return false;
  if(w.offers.some(o=>o.sellOn!=null&&![0,10,20].includes(o.sellOn)))return false;
+ if(w.expiring42!=null&&(!Array.isArray(w.expiring42)||w.expiring42.some(b=>!b||typeof b.id!=='string'||typeof b.name!=='string'||
+   ![w.year,w.year-Number(w.day===0)].includes(b.year)||!natural10(b.day)||b.day<=26||b.fee!==0||!safe28(b.sign)||
+   !finite(b.weekly)||b.weekly<=0||b.weekly>100000||![1,2,3,4].includes(b.years)||!natural10(b.role)||b.role>7||
+   !b.expiry||!modWorldAbroad.employer42(w,b.from)||!(w.teams[b.to]||b.from!==b.to&&modWorldAbroad.employer42(w,b.to)))))return false;
+ if(w.crossBids42!=null&&(!Array.isArray(w.crossBids42)||w.crossBids42.some(b=>!b||typeof b.id!=='string'||
+   b.year!==w.year||!natural10(b.due)||!natural10(b.day)||b.day>b.due||b.due>end16(w)||!safe28(b.fee)||!safe28(b.sign)||
+   !finite(b.weekly)||b.weekly<0||b.weekly===0&&!(b.loan===true&&b.share===0)||![1,2,3,4].includes(b.years)||!natural10(b.role)||b.role>7||
+   typeof b.authorized!=='boolean'||!(b.loan?[0,.5,.75,1]:[1]).includes(b.share)||
+   !(w.teams[b.from]&&modWorldAbroad.employer42(w,b.to)||(w.teams[b.to]||b.to!==b.from&&!b.loan&&modWorldAbroad.employer42(w,b.to))&&modWorldAbroad.employer42(w,b.from)))))return false;
  const reserved=new Map();
  for(const t of teams)for(const p of t.roster){
   const c=p.sellOn;
   if(c&&(![10,20].includes(c.percent)||!whole(c.price)||c.price<0||!Object.hasOwn(w.teams,c.club)||c.holder!==(p.loan?.owner||t.id)))return false;
   const l=p.loan;if(!l)continue;
   const a=l.pact27;
-  if(l.must28!=null&&(l.must28!==true||!a||a.rights!==0||!l.agreed17?.willing||!Number.isSafeInteger(l.option)||l.option<=0||
+  if(!modWorldLoans.valid42(l))return false;
+  if((l.must28!=null||l.purchase42)&&(l.must28!=null&&l.must28!==true||!a||a.rights!==0||!l.agreed17?.willing||!Number.isSafeInteger(l.option)||l.option<=0||
      !(l.agreed17.weekly>0)||!finite(l.agreed17.weekly)||l.agreed17.weekly>100000||!natural10(l.agreed17.role)||l.agreed17.role>7||
      ![1,2,3,4].includes(l.agreed17.years)||![0,.5,.75,1].includes(l.share)))return false;
   if(a!=null&&(!Number.isInteger(a.rights)||a.rights<0||a.rights>3||!natural10(a.goal)||a.goal>100||
@@ -372,12 +416,29 @@ function validWorld(w){
    a.limited!=null&&(!Array.isArray(a.limited)||a.limited.length!==2||!a.limited.every(amount12)||a.limited[0]>a.limited[1]+1e-6)||
    a.pledge!=null&&(!Array.isArray(a.pledge)||a.pledge.length!==3||!a.pledge.every(amount12)||a.pledge[0]>a.pledge[1]+1e-6||a.pledge[2]>100)||
    a.log!=null&&(!Array.isArray(a.log)||a.log.length>4||!a.log.every(x=>Array.isArray(x)&&natural10(x[0])&&[1,2].includes(x[1])&&typeof x[2]==='string'))))return false;
-  if(!Object.hasOwn(w.teams,l.owner)||l.owner===t.id||l.year!==w.year||!whole(l.start)||l.start<0||l.start>w.day||
+  const external=l.outside42&&typeof l.owner==='string'&&l.owner.startsWith('ext')&&
+   w.globe20?.nations?.['n'+l.owner.slice(3)]?.employer42?.id===l.owner;
+  if((l.outside42?!external||![0,.5,.75,1].includes(l.share)||l.option!=null||!!l.must28:!Object.hasOwn(w.teams,l.owner))||l.owner===t.id||l.year!==w.year||!whole(l.start)||l.start<0||l.start>w.day||
      !finite(l.fee)||l.fee<0||(l.option!==null&&(!finite(l.option)||l.option<0)))return false;
   reserved.set(l.owner,(reserved.get(l.owner)||0)+1);
  }
  if(!validForward14(w,teams,reserved))return false;
  if(!w.free.every(validPlayer))return false;
+ if(!w.custom&&w.globe20?.nations){
+  const active=new Set([...w.free,...teams.flatMap(t=>[...t.roster,...(t.intake14?.players||[])])].map(p=>p.id));
+  for(const [key,n] of Object.entries(w.globe20.nations)){
+   if(!n?.depth21)continue;
+   const t=n.employer42;
+   if(t&&(t.id!=='ext'+key.slice(1)||!t.outside42||!finite(t.cash)||!amount12(t.receipts42)||
+     !amount12(t.education42)||!amount12(t.reach42)||!t.intake14||t.roster!=null&&t.roster!==n.depth21))return false;
+   if(!Array.isArray(n.depth21))return false;
+   for(const p of n.depth21){
+    if(!validPlayer(p)||typeof p.id!=='string'||active.has(p.id)||p.loan||
+      t&&(!natural10(p.contract)||p.young42&&p.contract>0))return false;
+    active.add(p.id);
+   }
+  }
+ }
  if(w.private21){
   if(!modWorldCoachTalk.validate(w)||!modWorldCoachFinance.validate(w)||!modWorldPlayerDialogue.validate(w))return false;
   const a=w.private21;
@@ -450,6 +511,7 @@ function importBackup(data,newId){
  return saveWorld(data.w,false,data.match);
 }
 async function saveWorld(w,clearMatch=false,match=null){
+ w=modWorldDeals.world42(w);
  const packed=await pack20(w);
  return request('readwrite',s=>{
   s.put(packed,w.id);s.put({...modUiLanding.summary31(w),id:w.id,club:modWorldDeals.ownerOnly21(w)?'Eigenaar · '+w.teams[w.owner21.active].name:w.unemployed20?'Zonder club':w.teams[w.club].name,year:w.year,custom:!!w.custom,updated:Date.now()},'meta/'+w.id);

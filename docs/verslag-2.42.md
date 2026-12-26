@@ -27,11 +27,23 @@ Bij de 35 meetbare clubs die onder 55 begonnen, was de groei +7,22. De 175 spele
 
 ## Verdieping
 
+De letters A tot en met H onderscheiden de proeven tijdens de ontwikkeling van dezelfde spelversie 2.42. De laatste meetversie is H. De meetgegevens en het interactieve rapport staan buiten de distributie.
+
+- [Oprichting, beslissingsrecht en persoonlijke eisen](zeggenschap-2.42.md) beschrijft de club van een eigenaar met en zonder aangestelde trainer en de grenzen van het mandaat.
+- [Selectiebeleid en scouting](aankoopbeleid-2.42.md) volgt de keuze tussen investeren en afzien.
+- [Hoe een speler leert](doorbraak-2.42.md) behandelt ervaring, belasting, herstel, jeugd en de verschillende meetgroepen.
+- [De internationale spelersmarkt](internationale-markt-2.42.md) volgt contacten, biedingen en de werking van werkgevers buiten de acht landen.
+- [Opleidingslanden en nationale teams](landen-2.42.md) verklaart waar spelers vandaan komen en wie een oproep kan krijgen.
+- [Clubgeld, prijzen en tijdelijke oplossingen](geld-wereld-2.42.md) licht toe welke lasten, alternatieven en financiële gevolgen een club beoordeelt.
+- [Beslissingen op het veld](veld-2.42.md) laat zien welke bijdrage spelers en trainers hebben aan het inschatten van een situatie en het kiezen van een zet.
+
+De volgende documenten behandelen ook de eerdere iteraties. De huidige grenzen en bevoegdheden staan hierboven.
+
 - [Contracten, scouting, jeugdonderhandelingen en ambities](contracten-2.42.md) beschrijft de belangen van de drie partijen en de vergelijking met ongewijzigde startselecties.
 - [Spelersontwikkeling, opleidingen en de startmarkt](ontwikkeling-2.42.md) scheidt de instroom van het effect van latere training. Een carrièreproef met vooraf vastgelegde minuten is een afzonderlijke gevoeligheidsmeting.
 - [Begrotingen en huur](financien-2.42.md) laat zien hoe een koopverplichting, een aflopende huur en meerdere dure seizoenen verschillend doorwerken.
 
-De spelcode gebruikt de indeling naar beginkwaliteit en de grenzen 70, 80, 85, 90, 93 en 95 nergens om uitkomsten bij te sturen. De analyse gebruikt ze om groepen te vergelijken. Er is geen wijziging aan de wedstrijdfysica, de klok of het schotonderzoek van de trainer. De bestaande vergelijkingen voor gespeelde en gesimuleerde wedstrijden, de trainerpool, arbeidsvoorwaarden, ontslag, interim en pensioen blijven van toepassing.
+De spelcode gebruikt de indeling naar beginkwaliteit en de grenzen 70, 80, 85, 90, 93 en 95 nergens om uitkomsten bij te sturen. De analyse gebruikt ze om groepen te vergelijken. De klok en wedstrijdfysica zijn gelijk gebleven. Vanaf de veldproeven is het tactische onderzoek aangepast om de vaardigheden van de vijf op het veld en van de trainer apart te laten doorwerken. De bestaande vergelijkingen voor gespeelde en gesimuleerde wedstrijden, de trainerpool, arbeidsvoorwaarden, ontslag, interim en pensioen blijven van toepassing.
 
 ## Meetmethode
 
@@ -54,7 +66,21 @@ Per versie is een afzonderlijke werkmap nodig. `--resume` gebruikt dezelfde Node
 - Het groepenbestand telt alleen meetbare paren mee in de gemiddelde verandering. Het toont daarnaast het oorspronkelijke aantal clubs. De diepste terugval is ten opzichte van een eerder hoogtepunt. De herstelduur loopt vanaf de eerste zwakkere opening. De stroomtabel vergelijkt de speelclub op twee meetmomenten. Tussentijdse overstappen staan in de gebeurtenisbestanden. Geldbedragen in de onderliggende registraties staan in duizenden euro's.
 - De generatiemeting telt profs inclusief vrije spelers per unieke ID. De grenscontrole onderscheidt toetreding, een stijgende of dalende bestaande speler en vertrek uit de groep. Een wisseling van werkgever op zich telt nergens als nieuwe topper. Een waargenomen piek is de hoogste waarneming tot nu toe. Veel laat ingestroomde spelers hebben hun loopbaan na tien seizoenen nog lang niet voltooid.
 
+### Punten na promotie en degradatie
+
+De archiefregel nam de positie uit de gespeelde competitie maar telde voor de punten opnieuw de resultaten van de clubs uit de volgende divisie. Daardoor konden bij veertien zeges en drie strafpunten slechts 33 punten zichtbaar blijven. De archiefberekening leest nu de deelnemers uit de afgeronde competitie. Dezelfde uitslagen en sanctie geven 39 punten. De rangorde, het recht op promotie en de wedstrijdresultaten waren al correct. Oude foutief getelde proefarchieven worden niet achteraf aangepast.
+
+### Onderzoek van afgebroken biedingen
+
+Bij `--decisions` registreert de observatie voor de binnenlandse onderhandeling de eerste afwijzing voor zover de club tot een poging komt. De club kan eerder afzien van een speler. De velden onderscheiden onder meer weigering door de speler, het uitblijven van een loonakkoord, directe kasdekking of licentie, mandaat en het meerjarenplan. Garanties omvatten later verschuldigde termijnen. Openstaande bedragen worden pas geregistreerd bij de betaaltoets. De meetgegevens staan buiten de opgeslagen carrière. De proef in `decision-audit.test.mjs` vergelijkt 32 beslissingen en de resulterende wereld met en zonder waarnemer.
+
 ## Technische controle
+
+De 2.42H-export telt 535 bestanden met index.html in de hoofdmap. De grootste module is ui/game.js met 2.650.413 bytes. De gecontroleerde export heeft SHA-256 `b994112516233a30bfdc9b78e4e0816473ca8c0ea96edaf799eb7b61d3a42a82`. De wereldworker begint met `a26561c23c45` en de wedstrijdworker met `85449a252508`.
+
+De installatiecontrole gebruikt 18 Python-tests, 537 Node-tests en de browsercontrole op de uitgepakte site. De extra browserproeven omvatten onder meer tests/upgrade.py met de oude 2.41-export, owner_office.py, coach_owner.py, heritage42.py, sponsors42.py, finance_plan.py, player_dialogue.py, international42.py, richting42.py en mobile.py. Gebruik voor de vergelijking tussen oude en nieuwe builds de dist/site-map van elke bijbehorende checkout. De proeflezer haalt de modulevolgorde daar op uit src/bundles.json.
+
+### Vorige builds
 
 Onderstaande controles en hash horen bij de eerste meetversie 6ec28b8. De aangepaste bouw heeft als ZIP-controlewaarde `4f9f9566463b9f055f893c1e135c1ff18b3cbeed13e249feb66983e2e6361867`. De controles op deze tweede bouw zijn op het moment van dit herstelpunt nog bezig. Het aparte tussenverslag geeft de teststand. De twee bouwversies mogen niet in dezelfde carrièreproef worden gecombineerd.
 

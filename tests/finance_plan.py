@@ -10,7 +10,7 @@ from coach_upgrade import DIST, ZIP, install, export
 from mobile import act, seed_next_draw
 
 
-def run(p, folder):
+def run(p, folder, shots=None):
     p.set_default_timeout(30000)
     p.on('pageerror', lambda e: print(e))
     act(p,'setup:career')
@@ -25,14 +25,45 @@ def run(p, folder):
     act(p,'tab:Menu')
     act(p,'go15:Transfers:')
     act(p,'dealview:loan')
-    p.locator('.offer16[data-act^="bid:"]:visible').first.tap()
-    p.select_option('#buyoption','no')
-    p.select_option('#loanshare','0')
-    p.select_option('#right27','1')
-    p.locator('#goal27').fill('0')
+    # A player and both clubs must accept the terms. The first dossier
+    # can refuse. Continue with the next actual offer on that same day.
+    offers=p.locator('.offer16[data-act^="bid:"]:visible')
+    tested_purchase=False
+    for i in range(offers.count()):
+        offers.nth(i).tap()
+        if p.locator('#buyoption option[value=must]').count():
+            p.select_option('#buyoption','must')
+            expect(p.locator('#right27')).to_be_disabled()
+            p.select_option('#trigger42','games')
+            p.locator('#games42').fill('4')
+            p.select_option('#security42','half')
+            p.select_option('#split42','yes')
+            expect(p.locator('#buyTerms42')).to_be_visible()
+            expect(p.locator('#exitTerms42')).not_to_be_visible()
+            assert p.locator('#quote27').inner_text().strip()
+            if shots and not tested_purchase:
+                shots.mkdir(parents=True,exist_ok=True)
+                p.locator('#buyTerms42').scroll_into_view_if_needed()
+                p.locator('#buyTerms42').screenshot(path=shots/'koop42.png')
+            tested_purchase=True
+        p.select_option('#buyoption','no')
+        expect(p.locator('#exitTerms42')).to_be_visible()
+        expect(p.locator('#right27')).to_be_enabled()
+        p.select_option('#loanshare','0')
+        p.select_option('#right27','1')
+        p.locator('#goal27').fill('0')
+        if tested_purchase and p.locator('[data-act^="borrow:"]').is_enabled():
+            break
+        p.keyboard.press('Escape')
+    else:
+        raise AssertionError('Geen huurakkoord met terughaalrecht')
     expect(p.locator('#loanpreview')).to_contain_text('jouw loonlast')
-    expect(p.locator('#loanpreview')).to_contain_text('0/week')
+    expect(p.locator('#loanpreview')).to_contain_text('0,00/week')
     print(p.locator('#loanpreview').inner_text())
+    if shots:
+        shots.mkdir(parents=True,exist_ok=True)
+        p.locator('#rentPlan42').scroll_into_view_if_needed()
+        p.locator('#rentPlan42').screenshot(path=shots/'huur42.png')
     for name in ['rentPlan42','contractPlan42']:
         if name=='contractPlan42':
             p.locator('#amount').fill('123000')
@@ -40,7 +71,11 @@ def run(p, folder):
             p.locator('[data-clause20="split"]').check()
             p.locator('#weekly17').fill('1337')
             p.locator('#sign28').fill('7000')
-            expect(p.locator('#costpreview')).to_contain_text('61.000')
+            expect(p.locator('#costpreview')).to_contain_text('61.000,00')
+            expect(p.locator('#costpreview')).to_contain_text('69.524,00 per volledig seizoen')
+            expect(p.locator('#amount + span')).to_have_text('€ 123.000,00')
+            expect(p.locator('#weekly17 + span')).to_have_text('€ 1.337,00')
+            expect(p.locator('#sign28 + span')).to_have_text('€ 7.000,00')
         group=p.locator('#'+name)
         group.locator('summary').first.tap()
         if name=='contractPlan42':
@@ -78,12 +113,14 @@ def run(p, folder):
 if __name__=='__main__':
     parser=ArgumentParser(description=__doc__)
     parser.add_argument('--archive',type=Path,default=ZIP)
-    archive=parser.parse_args().archive
+    parser.add_argument('--shots',type=Path)
+    args=parser.parse_args()
+    archive=args.archive
     print('SHA-256',sha256(archive.read_bytes()).hexdigest())
     with TemporaryDirectory(dir=DIST) as temp, sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=which('google-chrome') or which('chromium'))
         try:
             with install(browser,archive,touch=True) as page:
-                run(page,Path(temp))
+                run(page,Path(temp),args.shots)
         finally:
             browser.close()

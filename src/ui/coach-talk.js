@@ -2,7 +2,7 @@
 const modUiCoachTalk=(()=>{
 const {btn,esc,crest,modal,$,options,toast}=modUiShared;
 const {dateLabel}=modWorldCareer;
-const {cash}=modWorldMarket;
+const {cash}=modUiShared;
 const T=modWorldCoachTalk,q=modWorldDeals;
 const labels={pay:'Jaarsalaris',sign:'Tekengeld',bonus:'Primair doel',title:'Competitietitel',promote:'Promotie',stay34:'Handhaving',cup34:'Bekerwinst',europe:'Europees ticket',buy:'Afkoop andere club',exit:'Ontslagvergoeding',raise34:'Promotie (%)',cut34:'Degradatie (%)',fullExit:'Restloon bij ontslag',extend:'Jaaroptie',years:'Seizoenen',freedom:'Mandaat',style:'Speelwijze',plan:'Selectie',horizon:'Tijdpad',policy:'Financieel beleid',target:'Sportief doel',start:'Startseizoen'};
 const roles=['Bestuur beslist mee','Gedeeld mandaat','Ruim mandaat'];

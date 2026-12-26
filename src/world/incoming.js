@@ -4,6 +4,13 @@ const {banned}=modWorldLicence;
 const {sustainableSigning}=modWorldFinance;
 const {cash,note,canBuy14,sell}=modWorldMarket;
 function all28(w){return [w.incoming,...w.inbox28||[]].filter(o=>o&&o.owner===w.club&&o.until>=w.day)}
+function both42(w){
+ const base=modWorldDeals.world42(w),owner=base.teams[base.owner21?.active];
+ const local=!base.unemployed20?all28(base):[];
+ if(!owner?.desk42||!base.unemployed20&&owner.id===base.club)return local;
+ const d=owner.desk42;
+ return local.concat([d.incoming,...d.inbox28||[]].filter(o=>o&&o.owner===owner.id&&o.until>=base.day));
+}
 function focus28(w,id,buyer){
  const list=all28(w),pos=list.findIndex(o=>o.id===id&&o.buyer===buyer);
  if(pos<0)return false;
@@ -11,13 +18,19 @@ function focus28(w,id,buyer){
 }
 function submit28(w,buyer,best){
  const {seller,p,fee,deal}=best;
+ if(!modWorldDeals.controls42(w,seller))return;
+ if(seller.id!==w.club||w.unemployed20){
+  const office=modWorldDeals.office42(w,seller);
+  if(!office)return;
+  w=office;
+ }
  if(!fee||!seller.roster.includes(p)||!modWorldDeals.canRelease11(w,seller,p)||buyer===seller||
    all28(w).some(o=>o.buyer===buyer.id&&o.id===p.id)||w.unemployed20)return;
  const until=Math.min(w.day+Math.ceil(2+modWorldDeals.persona20(p).patience*5),w.day<=26?26:end16(w));
  const item={owner:seller.id,deal17:deal,buyer:buyer.id,id:p.id,name:p.name,price:fee,until};
  if(w.incoming)(w.inbox28??=[]).push(item);else w.incoming=item;
  if(p.rel21&&!p.rel21.ask&&modWorldDeals.persona20(p).ambition>.52)p.rel21.ask='bid';
- if(w.news28!==w.day){note(w,buyer.name+' biedt '+cash(fee)+' voor '+p.name+'. Bekijk alle biedingen bij Transfers.');w.news28=w.day}
+ if(w.news28!==w.day){note(w,buyer.name+' biedt '+cash(fee)+' voor '+p.name+'. Bekijk alle biedingen bij Transfers.');w.news28=w.day;w.alert16=true}
 }
 function reviewInterest(w){
  const seller=w.teams[w.club],list=[];
@@ -64,5 +77,5 @@ function counterInterest(w,price){
  else{modWorldMarket.logBid(w,o,'Afgewezen');note(w,buyer.name+' trekt het bod op '+p.name+' in. Je tegenprijs past niet binnen het aankoopplan.');w.incoming=null;reviewInterest(w)}
  return true;
 }
-return {all28,focus28,submit28,acceptInterest,counterInterest,reviewInterest};
+return {both42,all28,focus28,submit28,acceptInterest,counterInterest,reviewInterest};
 })();

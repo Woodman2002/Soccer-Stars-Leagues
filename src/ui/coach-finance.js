@@ -2,7 +2,7 @@
 const modUiCoachFinance=(()=>{
 const {btn,esc,crest,toast}=modUiShared;
 const {dateLabel}=modWorldCareer;
-const {cash}=modWorldMarket;
+const {cash}=modUiShared;
 const q=modWorldDeals,finance=modWorldCoachFinance;
 const row=(text,value,hint='')=>'<div class="item15"><span>'+esc(text)+(hint?'<small>'+esc(hint)+'</small>':'')+'</span><strong>'+esc(value)+'</strong></div>';
 const desc=text=>'<p class="muted">'+esc(text)+'</p>';

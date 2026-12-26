@@ -3,7 +3,7 @@
 import {appendFileSync} from 'node:fs';
 import {gzipSync} from 'node:zlib';
 export function observeDecisions(audit,w,dir){
- const {deals,loans,prices,players,recruitment}=audit;
+ const {deals,loans,prices,players,recruitment,market,abroad}=audit;
  const q=players.overall,events=[],last=new Map();
  let reports=new Map(),pricesSeen=new Set();
  const top=t=>{
@@ -14,7 +14,7 @@ export function observeDecisions(audit,w,dir){
   events.push({year:w.year,day:w.day,event,club:club?.id,player:p?.id,rating:p&&q(p),...data})
  }
  function wrap(obj,name,fn){
-  const inner=obj[name];if(!inner)return;
+  const inner=obj?.[name];if(!inner)return;
   obj[name]=function(...args){return fn(args,()=>inner.apply(this,args))}
  }
  function flush(){
@@ -42,6 +42,21 @@ export function observeDecisions(audit,w,dir){
   flush();snapshot('before-market');
   const result=run();snapshot('market');return result
  });
+ // Record only club decisions already made by the real search. A
+ // discussed option can still be rejected or lost before settlement.
+ wrap(deals,'loanSearch42',(_,run)=>{
+  const search=run(),rank=search.shortlist;
+  search.shortlist=function(t,depth,need,options){
+   const bids=rank.apply(this,arguments);
+   if(bids.length&&options&&!options.discussed){
+    const choices=options.choices.map(x=>[x.p.id,x.seller?.id||'free',x.fee,x.deal.weekly,x.fit,!!x.bid?.loan]);
+    record('loan-list',t,bids[0].p,{choices,held:options.held,heldPay:options.heldPay,
+     chosen:bids[0].score>(choices[0]?.[4]??0),options:bids.map(x=>[x.p.id,x.t.id,x.fee,x.share,x.score,q(x.prospect),x.prospect.confidence,x.pact.minutesHome,x.pact.minutesAway])});
+   }
+   return bids
+  };
+  return search
+ });
  wrap(prices,'ceiling28',([,t,report],run)=>{
   const limit=run();reports.set(t.id+'/'+report.id,[q(report),report.confidence,limit]);return limit
  });
@@ -54,9 +69,11 @@ export function observeDecisions(audit,w,dir){
    }
   }return result
  });
- wrap(deals,'aiDeal',([,t,p,s,fee,,,,report],run)=>{
+ wrap(deals,'aiDeal',(args,run)=>{
+  const [,t,p,s,fee,,,guaranteed=fee,report]=args,review={cash:t.cash,guaranteed};
+  args[9]=review;
   const d=run();
-  record('negotiation',t,p,{plays:s?.id,owner:p.loan?.owner??s?.id,
+  record('negotiation',t,p,{...review,plays:s?.id,owner:p.loan?.owner??s?.id,
    report:reports.get(t.id+'/'+p.id)??(report?[q(report),report.confidence]:null),
    fee,accepted:!!d,weekly:d?.weekly,role:d?.role,years:d?.years,signing:d?.fee,alternatives:Object.keys(w.follow28?.[p.id]||{})});
   return d
@@ -70,7 +87,7 @@ export function observeDecisions(audit,w,dir){
   const before=q(p),res=run();
   if(before!==q(p)||key==='develop12'){
    record(key,t,p,{owner:p.loan?.owner??t?.id,before,skill,reasons:res?.reasons,minutes:res?.minutes});
-   if(t?.roster.includes(p))track(t,key)
+   if(t&&!t.outside42&&t.roster.includes(p))track(t,key)
   }
   return res
  });
@@ -78,10 +95,73 @@ export function observeDecisions(audit,w,dir){
  wrap(deals,'rent20',(_,run)=>{const r=run();snapshot('loan');return r});
  wrap(audit.youth,'review',(_,run)=>{
   const r=run();snapshot('academy');
-  for(const t of Object.values(w.teams))for(const p of t.intake14?.players||[]){
+  function youth(t,p){
    if(p.race29?.offers?.length)record('academy-offers',t,p,{offers:p.race29.offers.map(x=>[x.club,x.weekly,x.years,x.role]),due:p.race29.due});
   }
+  for(const t of Object.values(w.teams))for(const p of t.intake14?.players||[])youth(t,p);
+  for(const n of Object.values(w.globe20?.nations||{}))for(const p of n.depth21||[])if(p.young42)youth(n.employer42,p);
   return r
+ });
+ // Only observe real proposals. A hold is neither a contract nor proof of
+ // acceptance. Retain the winning registration separately from all offers.
+ wrap(market,'hold28',([,t,b],run)=>{
+  const held=run();
+  if(!b.seller){
+   const d=b.deal;
+   record('free-proposal',t,b.p,{held,age:b.p.age,prior:b.p.prior20?.club,origin:b.p.origin42?.employer,weekly:d.weekly,signing:d.fee,role:d.role,years:d.years,
+    due:held?w.tenders28?.find(o=>o.id===b.p.id&&o.buyer===t.id)?.due:undefined});
+  }
+  return held;
+ });
+ wrap(market,'resolve28',(_,run)=>{
+  const due=(w.tenders28||[]).filter(o=>o.due<=w.day&&o.owner==='free');
+  const r=run();
+  for(const [id,bids] of Object.entries(Object.groupBy(due,o=>o.id))){
+   if(w.tenders28?.some(o=>o.id===id))continue;
+   const winner=bids.find(o=>(w.teams[o.buyer]?.roster??w.globe20?.nations?.['n'+o.buyer.slice(3)]?.depth21)?.some(p=>p.id===id));
+   record('free-resolution',null,null,{player:id,winner:winner?.buyer??null,
+    offers:bids.map(o=>[o.buyer,o.deal.weekly,o.deal.years,o.deal.role,o.deal.fee])});
+   if(winner&&w.teams[winner.buyer])track(w.teams[winner.buyer],'free-tender');
+  }
+  return r;
+ });
+ wrap(deals,'bid42',([,t,p,offer,report,options],run)=>{
+  const d=run();
+  if(p.origin42||t.outside42)record('international-terms',t,p,{
+   age:p.age,origin:p.origin42?.employer,prior:p.prior20?.club,estimate:report&&q(report),renew:!!options?.renew,
+   willing:offer?.willing,reason:offer?.reason,demand:offer?.weekly,minimum:offer?.minimum,role:offer?.role,
+   share:offer?.share42,stage:offer?.stage42,reference:offer?.reference42,accepted:!!d,weekly:d?.weekly,fee:d?.fee});
+  return d;
+ });
+ for(const key of ['candidate42','expiryCandidate42'])wrap(abroad,key,([,t,s,p,report],run)=>{
+  const b=run();
+  record('international-search',t,p,{from:s.id,age:p.age,estimate:q(report),confidence:report.confidence,expiry:key==='expiryCandidate42',
+   feasible:!!b,fit:b?.fit,loan:b?.bid?.loan,fee:b?.fee,weekly:b?.deal.weekly});
+  return b;
+ });
+ wrap(abroad,'submit42',([,t,s,p,b],run)=>{
+  const answer=run();
+  record('international-offer',t,p,{from:s.id,age:p.age,fee:b.fee,weekly:b.weekly,sign:b.sign,expiry:b.expiry,loan:b.loan,
+   refused:answer.reason||undefined,counter:answer.counter,due:answer.due});
+  return answer;
+ });
+ wrap(abroad,'activate42',(_,run)=>{
+  const bids=(w.expiring42||[]).filter(o=>o.year===w.year-1);
+  const r=run();
+  for(const o of bids)record('international-expiry',null,null,{player:o.id,club:o.to,from:o.from,
+   free:w.free.some(p=>p.id===o.id),live:!!(w.tenders28?.some(x=>x.id===o.id&&x.buyer===o.to)||w.offers?.some(x=>x.id===o.id&&x.state!=='done'))});
+  return r;
+ });
+ wrap(abroad,'settle42',(_,run)=>{
+  const due=(w.crossBids42||[]).filter(o=>o.year===w.year&&o.due<=w.day);
+  const mark=w.foreignFlows42?.length||0;
+  const r=run(),flows=w.foreignFlows42?.slice(mark)||[];
+  for(const [id,bids] of Object.entries(Object.groupBy(due,o=>o.id))){
+   const moved=flows.find(x=>x.id===id);
+   record('cross-resolution',null,null,{player:id,offers:bids,flow:moved??null});
+   if(moved&&w.teams[moved.club])track(w.teams[moved.club],'cross-market');
+  }
+  return r;
  });
  return {flush,close(reason){snapshot(reason);flush()}};
 }

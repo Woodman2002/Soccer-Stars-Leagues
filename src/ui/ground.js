@@ -2,7 +2,7 @@
 const modUiGround=(()=>{
 const {projectBudget,standReview}=modWorldInvestment;
 const {buildings,buildingProposal}=modWorldFacilities;
-const {cash}=modWorldMarket;
+const {cash}=modUiShared;
 const {btn,esc}=modUiShared;
 const modes35=['Basis','Regulier','Intensief'];
 const label35=k=>k==='academy'?'Jeugdstaf':'Medische staf';
@@ -119,7 +119,7 @@ function stadium(w,t){
   line('Gemiddeld bezoek',s.count?fmt(mean)+' · '+fill+'%':'Nog geen duels')+
   (s.count?line('Uitverkocht',full+' van '+s.count):'')+
   (voice.known?'<small class="voice37'+(voice.pressure?' concern37':'')+'">'+feedback+'</small>':'')+
-  fold('Kaarten en publiek','<p>Na enkele thuisduels telt comfort mee voor de tevredenheid. Bij hogere prijzen en drukte verwachten fans meer.</p>'+(s.count?line('Gemiste verkoop',fmt(Math.round((s.missed||0)/s.count))+' per duel'):'')+line('Los / seizoen','€ '+s.ticket+' / € '+s.pass)+
+  fold('Kaarten en publiek','<p>Na enkele thuisduels telt comfort mee voor de tevredenheid. Bij hogere prijzen en drukte verwachten fans meer.</p>'+(s.count?line('Gemiste verkoop',fmt(Math.round((s.missed||0)/s.count))+' per duel'):'')+line('Los / seizoen',cash(s.ticket/1000)+' / '+cash(s.pass/1000))+
    line(active?'Seizoenkaarten':'Verwachte verkoop',fmt(s.members))+
    line('Kaartinkomsten',cash(active?s.money-(s.refund||0)+s.loose:0))+
    line('Bezoekersrecord',g.record?fmt(g.record):'—')+
@@ -198,7 +198,7 @@ function proposal(w,t,p){
   (p.blocked?'<small>Tijdelijk maximaal '+fmt(p.blocked)+' plaatsen dicht. Seizoenkaarten houden voorrang.</small>':'')+
   (concern?'<small class="voice37 concern37">Beter comfort kan de onvrede onder supporters verminderen.</small>':'')+
   returns(t,p,b)+
-  (p.reason?'<p>'+esc(p.reason)+'</p>':owner?line('Kas na reservering',cash(t.cash-p.cost))+
+  (p.reason?'<p>'+esc(p.reason)+'</p>':owner?line('Kas na reservering',cash(t.cash-p.cost))+line('Geraamde eindkas',cash(b.after))+
    '<small>De hele bouwsom gaat nu in depot.'+(b.after<0?' Let op, de geraamde eindkas wordt negatief.':'')+'</small>'+
    action('build:'+suffix,'Bevestig voor '+cash(p.cost),'primary'):
    '<p>Wat leg je het bestuur voor?</p>'+action('ask:'+suffix+':'+motives[0],motives[1],'primary')+
@@ -254,7 +254,16 @@ async function handle(w,t,cmd,button,persist){
  if(!owner)return;
  if(op==='sale')return open('Noodverkoop',saleProposal11(w,t,k));
  if(op==='sell')return persist(G.emergencySale(w,t,k)?'Noodverkoop verwerkt':'Verkoop niet mogelijk');
- if(op==='build')return persist(G.buildFacility(w,t,k,type)?'De bouw is begonnen':'Controleer de beschikbare middelen');
+ if(op==='build'){
+  const p=buildingProposal(w,t,k,type);
+  if(p&&!p.reason){
+   const b=projectBudget(w,t,p);
+   const exposure=t.cash-p.cost-(t.commerce9?.deferred||0)-modWorldDeals.due20(w,t);
+   if(Math.min(b.after,exposure)<0&&!window.confirm('Risico op een tekort. Geraamde eindkas '+cash(b.after)+
+    '. Na aftrek van kaartverplichtingen en termijnen blijft '+cash(exposure)+' beschikbaar. Toch bouwen?'))return;
+  }
+  return persist(G.buildFacility(w,t,k,type)?'De bouw is begonnen':'Controleer de beschikbare middelen');
+ }
  if(op==='stop'&&G.job(t,k)){
   const b=G.job(t,k),q=G.progress(w,b);
   return open('Bouw stopzetten',line('Terug uit depot',cash(q.refund))+line('Definitieve kosten',cash(b.cost-q.refund))+

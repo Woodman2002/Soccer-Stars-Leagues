@@ -4,7 +4,7 @@ const {birthLabel}=modWorldBirthdays;
 const {minuteText21}=modCoreMatchStats;
 const {freeRange,W}=modCorePhysics;
 const {insight,attributes,overall,powerLimit,angleIncrement,bodyMass,value,wage,effective12}=modCorePlayers;
-const {cash}=modWorldMarket;
+const {cash}=modUiShared;
 const {esc,flag,btn}=modUiShared;
 const fields=Object.entries(attributes);
 const use={
@@ -195,7 +195,7 @@ function playerDetails(p,w,focus,manage={}){
  panels.Historie=story+panels.Historie;
  if(w.globe20&&p.id)panels.Prijzen=modUiShared.btn('case32:'+esc(p.id),'Prijzenkast bekijken','a21-film');
  const snap='<div class="identity31"><div>'+modUiShared.crest(team)+'<span><b>'+esc(team.name)+'</b><small>'+esc(squad?modWorldDeals.roles17[p.mood17.role]:'')+(squad?' · '+modWorldDeals.relations21.satisfaction(team,p)+'/100 tevreden':'')+'</small></span></div><div><span><b>'+cash(value(p))+'</b><small>'+(p.loan?'Huur':modUiShared.quantity(p.contract,'seizoen','seizoenen'))+'</small></span></div></div>';
- const talk=squad&&!w.unemployed20?modUiShared.btn('talk20:'+esc(p.id),p.rel21?.ask?'Reageer op gesprek':'Gesprek starten','primary talk31'):'';
+ const talk=squad&&!w.unemployed20&&modWorldDeals.world42(w)===w?modUiShared.btn('talk20:'+esc(p.id),p.rel21?.ask?'Reageer op gesprek':'Gesprek starten','primary talk31'):'';
  return '<div class="player12">'+head+snap+talk+move+'<div role="group" aria-label="Spelersdossier" class="tabs12'+(squad?' sqTabs':'')+'">'+Object.keys(panels).map(k=>
  '<button type="button" aria-controls="pd12-'+k+'" aria-pressed="'+(k===selected)+'" data-player12="'+k+'">'+({Speler:'Kwaliteit',Groei:'Ontwikkeling',Groep:'Groep',Beheer:'Contract',Historie:'Cijfers & carrière'}[k]||k)+'</button>').join('')+'</div>'+
  Object.entries(panels).map(([k,body])=>'<section id="pd12-'+k+'" aria-label="'+k+'"'+(k===selected?'':' hidden')+'>'+body+'</section>').join('')+'</div>';

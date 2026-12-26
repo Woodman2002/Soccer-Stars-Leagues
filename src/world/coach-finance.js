@@ -138,8 +138,9 @@ function finishSeason(w,positions,qualified,claims=[]){
 function investors(w,t,v){
  const holder=w.owner21?.portfolio?.[t.id];
  const name=holder?.old||t.owner20||'Lokale aandeelhouders';
- const reserve=w.owner21?.investors34?.[t.id];
- const cash=reserve??round(v.income*(.4+t.board20.investment+.4*t.board20.business));
+ // Actual proceeds of share sales and dividends. A quotation can never
+ // create a fresh reserve. Existing careers keep already booked amounts.
+ const cash=w.owner21?.investors34?.[t.id]??0;
  const appeal=((t.rep20.sport??t.prestige)+(t.rep20.world??t.prestige)+(t.support20??50))/300;
  // A minority stake is easier to resell if regular income supports the
  // price of a small block. Quote the same price per point for all fills.
@@ -152,11 +153,23 @@ function investors(w,t,v){
  return {name,cash,per,capacity,liquid,max:unlocked?Math.min(v.held,capacity):0,unlocked:!!unlocked};
 }
 function transfer(w,t,amount,cash){
+ const prior=w.owner21?.investors34?.[t.id]??0;
+ if(w.teams[t.id]!==t||cash!==prior||!fair(round(prior+amount)))return false;
  const z=q.owner21(w);
- (z.investors34??={})[t.id]=round(cash+amount);
+ (z.investors34??={})[t.id]=round(prior+amount);
+ return true;
+}
+// An independent acquisition fund can receive only money relinquished
+// by an existing shareholder. Every euro is in at most one wallet.
+function allot42(w,t,amount){
+ const prior=w.owner21?.investors34?.[t.id]??0,market=w.owner21?.market42??0;
+ if(!amount||!fair(amount)||!fair(round(market+amount))||!transfer(w,t,-amount,prior))return false;
+ w.owner21.market42=round(market+amount);
+ return true;
 }
 function validate(w){
  const reserves=w.owner21?.investors34;
+ if(w.owner21?.market42!=null&&!fair(w.owner21.market42))return false;
  if(reserves!=null&&(!reserves||typeof reserves!=='object'||Array.isArray(reserves)||!Object.entries(reserves).every(([id,n])=>Object.hasOwn(w.teams,id)&&fair(n))))return false;
  const pending=w.private21?.settlementDue34;
  if(pending!=null&&typeof pending!=='boolean')return false;
@@ -174,5 +187,5 @@ function validate(w){
  }
  return true;
 }
-return {start,remaining,severance,exit,expired,decide,tick,finishSeason,investors,transfer,validate};
+return {start,remaining,severance,exit,expired,decide,tick,finishSeason,investors,transfer,allot42,validate};
 })();

@@ -36,7 +36,7 @@ function validRecord(p){
  const plan=p.rel21?.minutes34,follow=p.rel21?.later34,past=p.life20?.pacts34;
  return (!plan||money(plan.day)&&money(plan.year)&&typeof plan.boss==='string'&&money(plan.goal)&&plan.goal>0&&plan.goal<=270)&&
   (!follow||money(follow.day)&&money(follow.year)&&typeof follow.boss==='string'&&typeof follow.ask==='string')&&
-  (past==null||Array.isArray(past)&&past.length<=12&&past.every(a=>a&&a.coach==='me'&&typeof a.club==='string'&&
+  (past==null||Array.isArray(past)&&past.length<=12&&past.every(a=>a&&typeof a.coach==='string'&&typeof a.club==='string'&&
    money(a.day)&&money(a.year)&&typeof a.reason==='string'&&Object.hasOwn(D.relations21.label,a.kind)));
 }
 function validate(w){
@@ -113,14 +113,20 @@ function reply(w,a,from,text){
  a.log.unshift([w.day,from,text]);a.log.length=Math.min(6,a.log.length);
  return a;
 }
-function respond(w,t,p,owner,move,input,argument='package'){
- if(!available(w,t,p,owner))return;
- let a=find(w,t,p,owner);
+// The agent answers a club's proposed opening before it submits the
+// actual binding bid. Evaluating a candidate does not create a live talk.
+function consult42(w,t,p,owner,q,weekly,argument){
+ const input=snapshot(q,weekly);
+ if(input)return respond(w,t,p,owner,'offer',input,argument,q);
+}
+function respond(w,t,p,owner,move,input,argument='package',draft=null){
+ if(!draft&&!available(w,t,p,owner))return;
+ let a=draft?null:find(w,t,p,owner);
  const state=stage(w,a),agent=D.agent28(w,t,p),u=D.persona20(p),renew=owner===t.id;
  const date=d=>modWorldCareer.dateLabel(w,d);
  const trust=D.relations21.bond(t,p);
- const pending=w.offers.find(o=>o.id===p.id&&o.personal17);
- const limit=limit42(w,owner,p.id);
+ const pending=!draft&&w.offers.find(o=>o.id===p.id&&o.personal17);
+ const limit=draft?Math.min(end16(w),modWorldMarket.decision42(w,owner,p.id)??end16(w)):limit42(w,owner,p.id);
  const pause=days=>Math.min(limit,w.day+days);
  if(move!=='offer'){
   if(!a)return;
@@ -143,11 +149,11 @@ function respond(w,t,p,owner,move,input,argument='package'){
   return;
  }
  if(!['','agreed','counter'].includes(state)||!Object.hasOwn(topics,argument)||!validOffer(input)||renew&&input.years<=p.contract)return;
- const q=quote(w,t,p,owner,input),x=snapshot(q,input.weekly);
+ const q=draft||quote(w,t,p,owner,input),x=snapshot(q,input.weekly);
  if(!x)return;
  if(!a){
   a={owner,id:p.id,boss:actor(t),year:w.year,round:0,log:[],used:[],disputes:0,until:pause(5+Math.round(3*agent.patience))};
-  (t.playerTalk34??=[]).unshift(a);
+  if(!draft)(t.playerTalk34??=[]).unshift(a);
  }
  const prior=a.offer,delta=changes(prior,x);
  const same=prior&&!delta.length,repeated=a.used.includes(argument);
@@ -280,15 +286,16 @@ function day(w,t){
 // transfers, loan agreements and formal clauses stay with the employer.
 function handover(w,t,initial=false){
  delete t.playerTalk34;
+ if(t.policy21?.youth42&&t.policy21.youth42.coach!==actor(t))talent29.delegate42(w,t,false);
  for(const p of t.roster){
   // The unsigned starter was never this player's manager. Keep team
   // chemistry but attribute the untouched starting relation to the interim.
   if(initial&&p.rel21?.boss==='me')p.rel21.boss=actor(t);
   const m=p.mood17,a=m?.promise20;
   if(a?.coach&&a.coach!==actor(t)&&!D.relations21.transferable42(a,t)){
-   if(a.coach==='me'){
+   if(a.coach){
     const history=D.life20(p,t,w).pacts34??=[];
-    history.unshift({coach:a.coach,club:t.id,goal:a.goal,kind:a.kind,hard:a.hard,from:a.start,season:a.season,startDay34:a.day14,
+    history.unshift({coach:a.coach,by42:a.by42,club:t.id,goal:a.goal,kind:a.kind,hard:a.hard,from:a.start,season:a.season,startDay34:a.day14,
      day:w.day,year:w.year,reason:'Trainerswissel',cancelled:true});
     history.length=Math.min(12,history.length);
    }
@@ -302,5 +309,5 @@ function complete(t,p){
  t.playerTalk34=t.playerTalk34.filter(a=>a.id!==p.id);
  if(!t.playerTalk34.length)delete t.playerTalk34;
 }
-return {topics,labels,extras,amounts,validate,find,limit42,ready,respond,day,complete,handover,stage,snapshot,changes,parts};
+return {consult42,topics,labels,extras,amounts,validate,find,limit42,ready,respond,day,complete,handover,stage,snapshot,changes,parts};
 })();

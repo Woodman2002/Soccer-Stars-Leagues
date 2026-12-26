@@ -6,7 +6,7 @@ const {archiveLines}=modWorldSeasonRecord;
 const {styleName}=modWorldCoachMarket;
 const {overall,quality}=modCorePlayers;
 const {divName}=modWorldCompetitions;
-const {cash}=modWorldMarket;
+const {cash}=modUiShared;
 const {btn,esc,crest,modal,byId}=modUiShared;
 const title=id=>byId[id]?.name||id;
 function boardDecision11(w,id){

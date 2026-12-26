@@ -1,14 +1,18 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
+import {freeWorld} from './free-fixture42.mjs';
 const {world_career:C,world_deals:D,world_market:M,world_prices:P,world_recruitment:R,world_player_dialogue:A}=await engine();
-const seed=123,base=C.createWorld('c0',seed);
+const seed=123,base=freeWorld(C,seed);
 const russo={day:25,id:'p1dyb8f2-1',decision:27};
 const dupont={day:51,id:'p1s8lugq-4',decision:52};
 
 function negotiation({day,id}){
  const w=structuredClone(base);w.day=day;
  const p=w.free.find(x=>x.id===id),home=w.teams.c0,rival=w.teams.c1;
+ // Original funded desks. The liquidity-loss case removes the cash
+ // only after both offers have actually been submitted and saved.
+ home.cash=15771;rival.cash=10490;
  if(id===dupont.id)for(const t of [w.teams.c2,w.teams.c3])P.follow28(w,t,p,R.plans14(w,t),2);
  const deal=D.aiDeal(w,rival,p,null,0);
  const terms=D.negotiate20(w,home,p,D.proposal(w,home,p,null,3),{});
@@ -95,7 +99,11 @@ test('De afzonderlijke eigenaarsbalie en een expliciet snel verzoek gebruiken de
   w.club='c2';w.owner21={active:home.id,portfolio:{c0:{pct:60}}};
   rivalBid();D.ownerDesk22(w,home,desk=>submit(desk,today));
   assert.equal(home.offers22[0].due,today?51:52);
-  if(!today)w.day++;
+  processDay(w);processDay(w);
+  assert.ok(w.free.includes(p));assert.equal(w.moves,0);
+  assert.equal(home.offers22[0].due,52);assert.equal(home.offers22[0].expires,52);
+  if(today)assert.equal(home.offers22[0].wait20,'Bekijkt alternatieven');
+  ++w.day;
   processDay(w);processDay(w);
   assert.equal(home.offers22.length,0);signed(w,p.id,home.id);
  }

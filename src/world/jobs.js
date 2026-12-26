@@ -282,10 +282,14 @@ function cover(w,t,year=w.year,initial=false){
  (t.coachingHistory??=[]).unshift(t.coachAppointment)
 }
 function clearDesk(w){
+ // The employer paid for scouting. Neither the work nor another club's
+ // contacts disappear when this manager leaves.
+ talent29.leaveScouts42(w,w.teams[w.club],w);
  modWorldTraining.releaseTraining12(w);
  for(const o of w.offers||[])modWorldMarket.logBid(w,o,'Trainer vertrokken');
- Object.assign(w,{watchlist:[],offers:[],saleListings:{},incoming:null,scout:null});
- for(const k of ['inbox28','follow28','pitches28','invitation'])delete w[k];
+ const kept=Object.fromEntries(Object.entries(w.saleListings||{}).filter(([,x])=>x.owner===w.owner21?.active));
+ Object.assign(w,{watchlist:[],offers:[],saleListings:kept,incoming:null,scout:null});
+ for(const k of ['inbox28','pitches28','invitation'])delete w[k];
  const a=w.private21;
  if(a){delete a.invite;delete a.resign;a.extra={}}
 }
@@ -314,6 +318,8 @@ function changeEmployer(w,destination,reason,now=false){
  to.coachAppointment={year,day,name:to.boss20.name,previous:to.manager,rating,style:to.style,fee:0,reason:'Aanbod ondertekend'};
  to.manager=rating;(to.coachingHistory??=[]).unshift(to.coachAppointment);
  w.club=to.id;
+ // A returning owner moves the separate desk intact in ownerSelf21.
+ if(to.id!==w.owner21?.active||!to.desk42)talent29.takeScouts42(w,to);
  modWorldPlayerDialogue.handover(w,to);
 }
 function apply15(w,id){return modWorldCoachTalk.apply(w,id)}

@@ -10,6 +10,9 @@ const {world_career:C,world_deals:D,world_recruitment:R,talent29:T,core_ai:A}=aw
 const id='p1gmrbub-1',seed=23901;
 function opening(team){
  const w=C.createWorld(team,seed);
+ // Compare sporting choices while both offers are still fundable.
+ w.teams.c95.cash=2479;
+ w.teams.c98.cash=1720;
  w.day=1;C.academy14.open(w);
  return w;
 }
@@ -18,7 +21,7 @@ const base=opening('c0');
 // calendar, reports, staff, price survey, agents and signed jobs.
 function trial(day,club='c95',hamburg=true){
  const teams=Object.fromEntries(['c0','c95','c98',...(hamburg?['c83']:[])].map(key=>[key,structuredClone(base.teams[key])]));
- const w={...base,day,teams,club,news:[]};
+ const w={...base,day,teams,club,news:[],globe20:{...base.globe20,nations:{}}};
  const school=teams.c95,buyer=teams.c98,p=T.list(w,school).find(x=>x.id===id);
  for(const t of Object.values(teams))if(t.intake14)t.intake14.players=t===school?[p]:[];
  return {w,p,school,buyer}
@@ -30,14 +33,14 @@ test('Bij gelijke rol en rivaliserend bod kan alleen de extra speelruimte de keu
   const {w,p,school,buyer}=trial(1,'c98',false);
   assert.equal(D.persona20(p).minutes,1);
   school.roster[0].injuredUntil=absence;
-  assert.equal(T.offer(w,buyer,school,p,5.293,2),'');
+  assert.equal(T.offer(w,buyer,school,p,5.986,2),'');
   T.review(w);
   const bid=p.race29.offers.find(o=>o.club===school.id);
   assert.ok(bid);
   const q=T.ask(w,school,school,p,bid.weekly,bid.years);
-  const rival=T.ask(w,buyer,school,p,5.52,2);
+  const rival=T.ask(w,buyer,school,p,6.19,2);
   assert.ok(q.accept&&rival.accept);
-  assert.equal(T.offer(w,buyer,school,p,5.52,2),'');
+  assert.equal(T.offer(w,buyer,school,p,6.19,2),'');
   if(p.race29){w.day=p.race29.due;T.review(w)}
   rows.push({absence,role:q.role,years:q.years,minutes:Math.round(q.minutes),ask:q.indication,bid:q.weekly,score:q.score,rival:rival.score,destination:p.school29[4]});
  }
@@ -51,7 +54,7 @@ test('Bij gelijke rol en rivaliserend bod kan alleen de extra speelruimte de keu
 });
 
 test('Vroeg besluit en normale bedenktijd. Een uitnodiging blijft vertrouwelijk en de klok start niet opnieuw',()=>{
- for(const [wage,due] of [[6,20],[5.293,22]]){
+ for(const [wage,due] of [[6.5,20],[5.986,22]]){
   const {w,p,buyer,school}=trial(20);
   assert.equal(T.offer(w,buyer,school,p,wage,2,true),'');
   T.review(w);T.review(w);
@@ -73,7 +76,7 @@ test('Trainer van een andere club, eigenaar met of zonder trainerstaak en werklo
  const external=trial(26,'c83');
  const {w,p,school,buyer}=external;
  assert.ok(T.seen(w,w.teams.c83,school,p));
- assert.equal(T.offer(w,buyer,school,p,5.293,2,true),'');T.review(w);
+ assert.equal(T.offer(w,buyer,school,p,5.986,2,true),'');T.review(w);
  assert.equal(p.race29.invited42,'c83');
  assert.ok(p.race29.offers.some(o=>o.club==='c95'));
  assert.equal(T.offer(w,w.teams.c83,school,p,8,2),'');
@@ -83,9 +86,9 @@ test('Trainer van een andere club, eigenaar met of zonder trainerstaak en werklo
   if(owner)w.owner21={active:w.club};
   if(unemployed)w.unemployed20={year:1};
   if(pending)school.pending22=true;
-  assert.equal(T.offer(w,buyer,school,p,5.293,2,true),'');
+  assert.equal(T.offer(w,buyer,school,p,5.986,2,true),'');
   T.review(w);
-  if(unemployed){
+  if(unemployed&&!owner){
    assert.equal(w.youthReply42,undefined);assert.equal(p.race29,undefined);
    assert.equal(p.school29[4],pending?'c98':'c95');
    assert.match(T.offer(w,school,school,p,8,2),/bevoegdheid/);
@@ -100,7 +103,7 @@ test('Trainer van een andere club, eigenaar met of zonder trainerstaak en werklo
 test('De deadline overleeft een back-up. Doorgaan en antwoorden verwerken dag en contract één keer',async()=>{
  const w=opening('c95');w.day=26;
  const school=w.teams.c95,p=T.list(w,school).find(x=>x.id===id);
- assert.equal(T.offer(w,w.teams.c98,school,p,5.293,2,true),'');
+ assert.equal(T.offer(w,w.teams.c98,school,p,7.5,2,true),'');
  C.advance(w,{until:26,single:true});
  assert.equal(w.day,26);assert.equal(w.prepared,26);assert.equal(p.school29[4],undefined);
  assert.ok(S.validWorld(w));assert.deepEqual(w.youthReply42,[[school.id,id]]);
@@ -126,7 +129,7 @@ test('De deadline overleeft een back-up. Doorgaan en antwoorden verwerken dag en
 test('Ook op de laatste seizoensdag beslist hij vóór afsluiting en blijft hij na de jaarwisseling vindbaar',()=>{
  const w=opening('c95');w.day=172;
  const school=w.teams.c95,p=T.list(w,school).find(x=>x.id===id);
- assert.equal(T.offer(w,w.teams.c98,school,p,5.293,2,true),'');
+ assert.equal(T.offer(w,w.teams.c98,school,p,7.5,2,true),'');
  // Controlled scores and standings isolate the boundary from an entire
  // simulated season. The normal end-of-day and year routines still run.
  for(const f of w.fixtures)f.sc=[0,0];
@@ -149,7 +152,7 @@ test('Een direct aanbod op de inschrijfdag kan nog een vijfde inzetbare speler o
  const school=w.teams.c95,p=T.list(w,school).find(x=>x.id===id),division=school.division;
  for(const other of school.roster.slice(4))other.injuredUntil=80;
  assert.ok(division<4);
- assert.equal(T.offer(w,w.teams.c98,school,p,6,2,true),'');
+ assert.equal(T.offer(w,w.teams.c98,school,p,6.5,2,true),'');
  assert.equal(p.race29.due,w.day);
  C.advance(w,{until:17,single:true});
  assert.equal(w.day,17);assert.deepEqual(w.youthReply42,[[school.id,id]]);

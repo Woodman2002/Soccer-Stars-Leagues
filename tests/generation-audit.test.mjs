@@ -64,3 +64,55 @@ test('jaarovergang telt stoppers en jongeren met dezelfde opvolgduur, inclusief 
  assert.deepEqual(full.details[0].periods.map(x=>x.to),['day-27','day-28','closing','next']);
  assert.deepEqual(full.summary.thresholds,summary.thresholds);
 });
+
+test('late meetstart houdt wereldwijde groei, jeugd en administratieve toegang gescheiden',t=>{
+ const dir=mkdtempSync('dist/latere-meting-');
+ t.after(()=>rmSync(dir,{recursive:true}));
+ const save=(year,label,fields)=>writeFileSync(dir+'/season-'+year+'-'+label+'.json.gz',
+  gzipSync(JSON.stringify({seed:6,year,build:'herstart',...fields})));
+ const local=a('lokaal',93),imported=a('eerder-buitenland',91,'extBRA'),student=a('extern-talent',84,'extBRA');
+ imported.origin42={initial:true,year:7,rating:91};student.origin42={initial:false,year:7,rating:84};
+ save(7,'market-opening',{stage:'opening',day:0,rows:{players:[local]}});
+ save(7,'opening',{external42:[imported,{...student,young42:true}],academy42:[]});
+ save(7,'players',{rows:[{...imported,status:'active',team:'a',minutes:100},
+   {...student,status:'active',team:'a',minutes:320,firstContractRating:86,firstPlayedRating:87}],
+   external42:[{...local,team:'extBRA',status:'external',minutes:0,estimated:210}]});
+ save(8,'market-opening',{stage:'opening',day:0,rows:{players:[{...student,rating:90,club:'a'},{...imported,club:'a'}]}});
+ save(8,'opening',{external42:[{...local,club:'extBRA'},{...student,id:'naschool',young42:true,origin42:{initial:false,year:8,rating:84}}],academy42:[]});
+ const {summary,players}=generations(dir),world=summary.world42;
+ assert.equal(summary.firstObservation,7);
+ assert.equal(summary.years,1);assert.equal(world.observations[0].unique,3);
+ assert.equal(world.observations[0].foreignYouth.n,1);
+ assert.equal(world.combined[90].start,2);assert.equal(world.combined[90].end,3);
+ assert.equal(world.combined[90].firstObservedBelow,1);
+ assert.equal(world.playedAndFree[90].movedInAtGrade,1);assert.equal(world.playedAndFree[90].abroadAtEnd,1);
+ const kid=players.find(p=>p.id===student.id);
+ assert.equal(kid.firstContractRating,86);assert.equal(kid.firstPlayedRating,87);
+ assert.equal(players.find(p=>p.id===local.id).firstPlayedRating,undefined);
+ assert.equal(world.externalCohorts[0].meanChangeAmongKnown,6);
+ assert.equal(world.development.stages.externalAcademy.n,1);
+ assert.deepEqual(world.transitions[0],{year:7,start:3,end:4,unresolved:[],flows:{
+  active:{external:1},external:{active:1},foreignYouth:{active:1},new:{foreignYouth:1}}});
+ save(8,'opening',{external42:[imported],academy42:[]});
+ assert.throws(()=>generations(dir),/Dubbele/);
+});
+
+test('een buitenlandse contractafloop, pensioen en afgevallen jongere hebben andere eindbestemmingen',t=>{
+ const dir=mkdtempSync('dist/uitstroom-');
+ t.after(()=>rmSync(dir,{recursive:true}));
+ const save=(year,label,fields)=>writeFileSync(dir+'/season-'+year+'-'+label+'.json.gz',
+  gzipSync(JSON.stringify({seed:6,year,build:'einde',...fields})));
+ const release={...a('afloop',91,'extARG'),origin42:{year:1,initial:true,rating:91}},
+  retired={...release,id:'pensioen'},trial={...release,id:'jeugd',origin42:{year:1,initial:false,rating:91},young42:true};
+ save(1,'market-opening',{stage:'opening',day:0,rows:{players:[]}});
+ save(1,'opening',{external42:[release,retired,trial],academy42:[]});
+ save(1,'players',{rows:[],external42:[release,retired,trial].map(p=>({...p,team:p.club,status:p.young42?'externalAcademy':'external',minutes:0}))});
+ save(2,'market-opening',{stage:'opening',day:0,rows:{players:[a('afloop',91,null)]}});
+ save(2,'opening',{external42:[],academy42:[]});
+ const leave=(id,outside)=>[id,0,0,0,0,0,0,0,0,JSON.stringify({end26:1,outside})];
+ writeFileSync(dir+'/after-1.v8',serialize({seed:6,build:'einde',w:{year:2,day:0,teams:{},globe20:{retired:[leave('pensioen',false),leave('jeugd',true)]}}}));
+ const {world42:z}=generations(dir).summary;
+ assert.deepEqual(z.transitions[0].flows,{external:{free:1,retired:1},foreignYouth:{outside:1}});
+ assert.equal(z.playedAndFree[90].movedInAtGrade,1);assert.equal(z.combined[90].documentedRetirements,1);
+ assert.equal(z.externalCohorts[0].states.outside,1);
+});

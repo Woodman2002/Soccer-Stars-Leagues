@@ -26,8 +26,32 @@ function enamel(im,defaultColor){
  const top=[...groups.values()].sort((a,b)=>b[0]-a[0])[0];
  return top?'rgb('+top.slice(1).map(x=>Math.round(x/top[0])).join(',')+')':defaultColor;
 }
+function apparel42(t,s){
+ const f=t.founded21;
+ if(!f)return null;
+ const shirt=s?f.away:f.colour,accent=s?f.awayTrim42||f.colour:f.trim;
+ const design=s?f.awayPattern42||f.pattern:f.pattern;
+ if(![shirt,accent].every(c=>/^#[0-9a-f]{6}$/i.test(c)))return null;
+ return {shirt,accent,design};
+}
+function kitFace42(c,kit,r){
+ c.save();circle(c,0,-1,r-4.1);c.clip();c.translate(0,-1);
+ c.fillStyle=kit.shirt;c.fillRect(-r,-r,r*2,r*2);
+ c.fillStyle=kit.accent;c.globalAlpha=.85;
+ if(kit.design==='Helften')c.fillRect(-r,-r,r,r*2);
+ if(kit.design==='Diagonaal'){
+  c.rotate(Math.PI/4);c.fillRect(-r*.15,-r,r*.3,r*2);
+ }
+ if(kit.design==='Banen'||kit.design==='Dwars'){
+  if(kit.design==='Dwars')c.rotate(Math.PI/2);
+  const stripes=kit.design==='Banen'?[-.56,0,.56]:[-.34,.34];
+  for(const x of stripes)c.fillRect((x-.12)*r,-r,r*.24,r*2);
+ }
+ c.restore();
+}
 const clubPalette=new Map();
 function supporterColor(t,s){
+ const kit=apparel42(t,s);if(kit)return kit.shirt;
  const im=crest(t),ready=!!(im?.complete&&im.naturalWidth),key=(im?.src||t.id||t.name)+'/'+s+'/'+ready;
  if(clubPalette.size>192)clubPalette.clear();
  if(!clubPalette.has(key))clubPalette.set(key,enamel(ready?im:null,metal[s][1]));
@@ -37,7 +61,7 @@ function skin(t,s,r,im){
  const size=r*2+16,scale=3,canvas=document.createElement('canvas');
  canvas.width=canvas.height=Math.ceil(size*scale);
  const c=canvas.getContext('2d');c.scale(scale,scale);c.translate(size/2,size/2);
- const [light,mid,dark]=metal[s],club=enamel(im,mid);
+ const kit=apparel42(t,s),[light,mid,dark]=metal[s],club=kit?.shirt||enamel(im,mid);
  c.shadowColor='#06181c99';c.shadowBlur=3*scale;c.shadowOffsetY=2*scale;
  circle(c,0,1.8,r);c.fillStyle='#13292b';c.fill();c.shadowColor='transparent';c.shadowBlur=c.shadowOffsetY=0;
  const ring=c.createLinearGradient(-r,-r,r*.55,r);ring.addColorStop(0,'#fffdf4');ring.addColorStop(.21,light);ring.addColorStop(.47,mid);ring.addColorStop(.62,'#eff0d9');ring.addColorStop(1,dark);
@@ -46,8 +70,9 @@ function skin(t,s,r,im){
  circle(c,0,-1,r-4.1);c.fillStyle=club;c.fill();
  circle(c,0,-1,r-6.3);const face=c.createLinearGradient(0,-r,0,r);
  face.addColorStop(0,'#fffdf4');face.addColorStop(.62,'#f1efe1');face.addColorStop(1,'#c7cbbd');c.fillStyle=face;c.fill();
+ if(kit)kitFace42(c,kit,r);
  if(im){
-  const w=r*1.58/Math.max(im.naturalWidth,im.naturalHeight);
+  const w=r*(kit?1.26:1.58)/Math.max(im.naturalWidth,im.naturalHeight);
   c.save();circle(c,0,-1,r-5.8);c.clip();c.drawImage(im,-im.naturalWidth*w/2,-1-im.naturalHeight*w/2,im.naturalWidth*w,im.naturalHeight*w);c.restore();
  }else{
   c.fillStyle='#1b3035';c.textAlign='center';c.font='bold '+r*.6+'px sans-serif';c.fillText(t.name.slice(0,2).toUpperCase(),0,r*.18);
@@ -57,7 +82,8 @@ function skin(t,s,r,im){
  return canvas;
 }
 function drawDisc(c,p,t,s,selected,turn,rotate){
- const im=crest(t),ready=im?.complete&&im.naturalWidth, key=[im?.src||t.id||t.name,s,p.r,ready?1:0].join('/');
+ const im=crest(t),ready=im?.complete&&im.naturalWidth,kit=apparel42(t,s);
+ const key=[im?.src||t.id||t.name,s,p.r,ready?1:0,kit?.shirt,kit?.accent,kit?.design].join('/');
  if(!skins.has(key)){
   if(skins.size>96)skins.clear();
   const layer=skin(t,s,p.r,ready?im:null);

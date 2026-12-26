@@ -80,6 +80,10 @@ test('huurspelers, aankopen en de profmarkt wijzigen lokaal opgeleide kwaliteite
   other.strength[t.country].fill(99);
   for(const p of t.roster)for(const key of Object.keys(P.attributes))p[key]=99;
  }
+ // Even the random draws used by a different naming convention cannot
+ // affect the attribute mix of the same academy entrant.
+ const countries=Object.keys(other.strength);
+ for(const t of Object.values(other.teams))t.country=countries[(countries.indexOf(t.country)+1)%countries.length];
  const borrowed=other.teams.c1.roster.pop();
  borrowed.loan={owner:'c1'};
  other.teams.c0.roster.push(borrowed);

@@ -13,7 +13,7 @@ const name20=(t,id)=>modDataNations.nameFor(modDataNations.LEAGUE[t.country],mod
 // A potential report describes the observer's projection. Neither that
 // projection nor its interval is a limit on the next attribute change.
 function potential12(w,team,p,skills){
- const own=team?.roster?.includes(p);
+ const own=!p.young42&&team?.roster?.includes(p);
  const level=team?modWorldFacilities.effective(team,'scouting'):1;
  const observer=team?(team.id+'/'+(team.boss20?.id||'')):'neutral';
  const staff=skills?.market??(team?staff20(team).market:48);
@@ -144,7 +144,12 @@ function experience24(p){
 function persona20(p){
  const l=p.life20||{},age=p.age;
  const trait=k=>trait17(p,k);
- return {loyal:bound20(trait('binding')+(p.rel21?.link||0)*.006+Math.min(.2,(l.years?.length||0)*.01)),ambition:bound20(trait('ambitie')+(age<24?.12:age>=32?-.16:0)),money:bound20(trait('geld')+(age>30?.07:0)),patience:bound20(trait('geduld')+((l.trust??50)-50)*.005),pro:bound20(trait('beroep')+Math.min(.06,(p.rel21?.learning||0)*.005)+.002*(age-22)),risk:bound20(trait('risico')-(l.inj||0)*.06),fight:bound20(trait('strijd')+(l.form||0)*.02),minutes:bound20(trait('tijd')+(age<24?.18:0)),security:bound20(trait('zeker')+Math.min(.3,(l.inj||0)*.1)),adapt:bound20(trait('taal')+(l.events?.filter(x=>x[2]==='Transfer').length||0)*.03),resilience:trait('herstel'),home:trait('thuis')}
+ // An older player can value security more, without turning a whole
+ // interval of different ambitions into exactly the same personality.
+ const ambition=trait('ambitie');
+ const later=Math.tanh(Math.max(0,age-31)/5)*trait('zeker');
+ const sporting=age<24?bound20(ambition+.12):ambition/(1+later*(1-ambition));
+ return {loyal:bound20(trait('binding')+(p.rel21?.link||0)*.006+Math.min(.2,(l.years?.length||0)*.01)),ambition:sporting,money:bound20(trait('geld')+(age>30?.07:0)),patience:bound20(trait('geduld')+((l.trust??50)-50)*.005),pro:bound20(trait('beroep')+Math.min(.06,(p.rel21?.learning||0)*.005)+.002*(age-22)),risk:bound20(trait('risico')-(l.inj||0)*.06),fight:bound20(trait('strijd')+(l.form||0)*.02),minutes:bound20(trait('tijd')+(age<24?.18:0)),security:bound20(trait('zeker')+Math.min(.3,(l.inj||0)*.1)),adapt:bound20(trait('taal')+(l.events?.filter(x=>x[2]==='Transfer').length||0)*.03),resilience:trait('herstel'),home:trait('thuis')}
 }
 function character20(p){
  const q=persona20(p);
@@ -167,6 +172,7 @@ function record20(w,t,p,f,played,s,index,playedMinutes){
  challenge42(w,p,played,s,minutes);
  if(intl){
   const c=cycle12(w,p);
+  if(minutes>0)c.lastCapDay42=w.day;
   c.intl=addMinutes21(c.intl,minutes);l.countryMin21=addMinutes21(l.countryMin21||0,minutes);
   if(p.caps15===1)l.firstCap26=[w.year,w.day,t.id];
   l.caps=p.caps15;l.countryGoals=(l.countryGoals||0)+(ev?.goals||0);return}
@@ -175,7 +181,7 @@ function record20(w,t,p,f,played,s,index,playedMinutes){
  const goals=ev?.goals||0;row[3]++;row[4]=addMinutes21(row[4],minutes);row[5]+=goals;row[6]+=ev?.blocks||0;row[8]+=played?1:0;
  l.gp++;l.min=addMinutes21(l.min||0,minutes);l.goals+=goals;
  talent29.firstGame(t,p);
- if(!l.debut){l.debut=w.year;l.debutAge=p.age;l.firstGame26=[w.day,t.id];best20(w,'Jongste debutant',p,-p.age,t)}
+ if(!l.debut&&minutes>0){l.firstRating42=overall(p);l.debut=w.year;l.debutAge=p.age;l.firstGame26=[w.day,t.id];best20(w,'Jongste debutant',p,-p.age,t)}
  l.form=bound20(l.form*.76+(f.sc[s]-f.sc[1-s])*.22+goals*.5+(ev?.blocks||0)*.18,-3,3);
  // A rounded minute in the legacy record does not satisfy a contract clause.
  const payer=w.teams[p.loan?.owner||t.id],terms=p.terms20;
@@ -267,13 +273,16 @@ function financial20(w,t,pos){
  modWorldFinance.settleSponsor11(w,t,1,true);post20(t,'staff20',-staff);
  modWorldFinance.financeYear10(w,t);
 }
-function movement11(w,t,pos){
+function movement11(w,t,pos,signed){
  const up=pos&&pos.division>t.division,down=pos&&pos.division<t.division;
  t.change20=up?1:down?-1:0;
  if(up||down){
   t.support20=bound20(t.support20+(up?8:-9),4,98);
-  for(const p of t.roster){const deal=p.terms20;if(!deal)continue;
+  for(const p of t.roster){const deal=p.terms20;if(!deal||signed?.has(p.id))continue;
    if(up)post20(t,'bonus',-(deal.promotion||0));
+   // The promotion bonus was earned this year. A new pay rate and
+   // release clause only apply if this contract covers next year.
+   if(p.contract<=1)continue;
    if(down&&deal.release)p.exit20=Math.round(modCorePlayers.value(p)*.75);
    if(deal.adjust)p.week17=euros17(wage(p)*(up?1.12:.88))
   }
@@ -292,10 +301,8 @@ function boardCheck20(w,t,mid=false){
  if(!why)return;
  const next=board20(w,t,why,owner);
  if(owner&&t.boss20?.id)hall32.link(w,t.boss20.id,'o',t.id,Math.sign(next.ambition-b.ambition)*3,'Overname bij '+t.name,true,Math.round((next.patience-.5)*8));
- if(owner&&t.cash>=0&&next.investment>.66&&t.owner20!=='Ledenvereniging'){
-  const money=Math.round(modCorePlayers.valueFrom(t.prestige)*next.investment*.52);post20(t,'takeover20',money);
-  news20(w,'Bestuur',t.name+' ontvangt '+modWorldMarket.cash(money)+' van de nieuwe eigenaar.',t.id)
- }
+ // A change of management carries no money. The shareholder review
+ // can commit only a previously funded reserve to an actual need.
 }
 // Compare a coaching career to leaving the sport. No minimum appearance
 // count, target share or reserved appointment. The labour market decides hiring.
@@ -319,6 +326,7 @@ function retire20(w,p,t){
  // The index already owns the counters. Keep the payload lazy and exclude
  // transient negotiation, form, injury and staff state.
  const archive={years:l.years,events:l.events,first:l.first,debut:l.debut,debutAge:l.debutAge,
+  firstRating42:l.firstRating42,outside42:l.outside42,origin42:p.origin42,
   firstGame26:l.firstGame26,firstCap26:l.firstCap26,countryGoals:l.countryGoals,countryMin21:l.countryMin21,
   school29:p.school29,departure42:p.mood17?.departure42,outside:l.outside,job29:l.job29,detail21:l.detail21,progress12:l.progress12,min:l.min,end26:w.year,
   character26:character20(p),role26:p.profile,coach26:candidate?1:undefined,pacts34:l.pacts34};
@@ -679,27 +687,50 @@ function environment12(t){
 // Take one observation per completed calendar day, including days when a
 // reserve did not get on the field. A transfer carries the accumulated
 // instruction to the next club. Injuries remove only the missed practice.
+function trainingDay42(w,p,coaching,access){
+ const c=cycle12(w,p);
+ if(c.day42===w.day)return;
+ c.day42=w.day;
+ // [days observed, fit days, access, instruction]. No daily log in saves.
+ const a=c.work42??=[0,0,0,0];
+ a[0]++;
+ if(p.injuredUntil>w.day)return;
+ a[1]++;
+ const back=w.nationalCamp?.released42;
+ if(c.lastCapDay42===w.day||modWorldInternationalDuty.awayOnDuty(w,p)||
+    back?.day===w.day&&back.ids.includes(p.id))return;
+ a[2]+=access;a[3]+=access*coaching;
+ return c;
+}
+// Estimated club activity abroad is never a recorded appearance, a paid
+// contract minute or an international. Only the learning context combines it.
+function outsideDay42(w,p,instruction,minutes,opposition,access=1){
+ if(w.day<=0)return;
+ const c=trainingDay42(w,p,bound20(instruction),bound20(access));
+ if(!c||!(minutes>0))return;
+ c.outside42=(c.outside42||0)+minutes;
+ const levels=c.outsideTest42??=[0,0,0,0];
+ for(let j=0;j<4;j++){
+  const level=Array.isArray(opposition)?opposition[j]:opposition;
+  levels[j]+=minutes*bound20(level??p[areas12[j]],1,99);
+ }
+}
 function instructionDay42(w){
  if(w.day<=0)return;
- const add=(p,coaching,access)=>{
-  const c=cycle12(w,p);
-  // [days observed, fit days, access, instruction]. No daily log in saves.
-  const a=c.work42??=[0,0,0,0];
-  a[0]++;
-  if(p.injuredUntil>w.day)return;
-  a[1]++;
-  if(modWorldInternationalDuty.awayOnDuty(w,p))return;
-  a[2]+=access;a[3]+=access*coaching;
- };
+ const add=(p,coaching,access)=>trainingDay42(w,p,coaching,access);
  for(const t of Object.values(w.teams)){
-  const open=!t.insolvent22&&!t.pending22;
+  const open=!t.insolvent22&&(!t.pending22||modWorldTraining.preparing42(w,t));
   const instruction=environment12(t);
   const access=!open?0:t.absent9?.includes('training')?.15:1;
   for(const p of t.roster)add(p,instruction,access);
-  if(t.intake14?.players.length){
-   const school=talent29.staff(t);
-   for(const p of t.intake14.players)add(p,school.education,open&&school.a?1:0);
+  const school=talent29.staff(t);
+  if(t.preAcademy42?.[0]!==w.year)t.preAcademy42=[w.year,0,0,0];
+  const log=t.preAcademy42;
+  if(log[3]!==w.day){
+   log[3]=w.day;log[1]++;
+   if(open)log[2]+=school.education;
   }
+  for(const p of t.intake14?.players||[])add(p,school.education,open&&school.a?1:0);
  }
  for(const p of w.free)add(p,0,.22+.36*trait17(p,'beroep'));
 }
@@ -760,11 +791,12 @@ function context12(w,t,p){
  const rows=l.years;
  let minutes=0;for(let i=rows.length-1;i>=0&&rows[i][0]===w.year;i--)minutes=addMinutes21(minutes,rows[i][4]);
  if(!minutes&&p.mood17?.year===w.year)minutes=p.mood17.minutes||0;
- const games=minutes+c.intl;
- // Pre-career exposure affects familiarity only. Match records and
- // physical workload always use the minutes actually played.
- const prior=Math.max(0,(l.min||0)+(l.countryMin21||0)-games)+(p.exposure42??0);
- const opposition=c.measured42?c.test42.map(v=>v/c.measured42):null;
+ const games=minutes+c.intl+(c.outside42||0);
+ // Opening estimates affect familiarity only. Estimated activity during
+ // the career has its own counter, separate from the official records.
+ const prior=Math.max(0,(l.min||0)+(l.countryMin21||0)-minutes-c.intl)+(p.exposure42??0)+(l.outside42||0);
+ const measured=(c.measured42||0)+(c.outside42||0);
+ const opposition=measured?areas12.map((_,j)=>((c.test42?.[j]||0)+(c.outsideTest42?.[j]||0))/measured):null;
  const span=end16(w),days=bound20(l.lost||0,0,span);
  const [observed,healthy,work,hours]=c.work42||[0,0,0,0];
  const legacy=bound20(span-observed-Math.max(0,days-observed+healthy),0,span);
@@ -780,32 +812,36 @@ function context12(w,t,p){
  // a youth season with no senior games. Only repeated healthy spells count.
  const last=p.development?.at(-1);
  const idle=last&&last.year===w.year-1&&p.age>21?
-  Math.exp(-(games+(last.minutes||0)+(last.intl||0))/240)*(1-days/span):0;
- return {l,c,q,practice,days,minutes,mentorship,prior,games,opposition,idle}
+  Math.exp(-(games+(last.minutes||0)+(last.intl||0)+(last.outside42||0))/240)*(1-days/span)*bound20(1-(last.lost42||0)/span):0;
+ return {l,c,q,practice,days,minutes,mentorship,prior,games,opposition,measured,idle}
 }
 function grow20(w,t,p,key,r,ctx=context12(w,t,p)){
  const {l,q,practice,prior,games,opposition,idle,c}=ctx;
  const technical=key==='aim',physical=key==='stamina'||key==='power',weight=key==='mass';
  const age=Math.max(0,p.age-15),aptitude=ability12(p,key),j=areas12.indexOf(key);
- const learning=1/(1+(age/(7+5*aptitude+(technical?2:0)))**2);
- // Extra sessions have already paid out. They displace the corresponding
- // routine drills but still count as preparation for competitive use.
- const sessions=c.extra[j]||0;
- const drills=practice/(1+sessions/7);
- const prepared=-Math.expm1(-1.6*practice-sessions/7);
- // More familiar challenges have diminishing marginal returns across
- // seasons. A new task just beyond current skill can engage a veteran.
+ // Aptitude already determines how rapidly a skill is acquired. Do
+ // not impose a second, aptitude-dependent slowdown with maturity.
+ const learning=1/(1+(age/(technical?12:10))**2);
+ // A successful session replaces that day's routine for this skill only.
+ // It was already credited directly, so it cannot earn a second gain
+ // through the match component.
+ const drills=practice*Math.max(0,1-(c.extra[j]||0)/end16(w));
+ const prepared=-Math.expm1(-1.6*practice);
+ // Prior encounters overlap less when the actual task changes. Repeated
+ // exposure builds familiarity sublinearly, not a growing minute debt.
+ // The match itself still needs to be at an appropriate level.
  const challenge=opposition?.[j]??p[key];
- const novelty=Math.max(0,challenge-(l.challenge42?.[j]??challenge));
+ const difference=challenge-(l.challenge42?.[j]??challenge);
+ const familiar=prior/(1+(difference/10)**2);
  const match=1/(1+((challenge-p[key]-4)/22)**2);
- const experience=-Math.expm1(-games/(650+.48*prior/(1+novelty/5)));
+ const experience=-Math.expm1(-games/(650*(1+Math.log1p(familiar/1300))));
  const application=prepared*experience*match;
  const effort=drills*(technical?.84:.93)+application*(technical?1.54:1.26);
  const gain=effort*learningRate42(aptitude)*learning*room42(p,key)*(weight?.61:1);
  // Age and cumulative workload cause wear. An absence already removes
  // practice, so no additional permanent penalty per missed day. Only a
  // diagnosed serious injury contributes its own risk of lasting damage.
- const condition=p.stamina/100,load=Math.log1p(((l.min||0)+(l.countryMin21||0))/3600);
+ const condition=p.stamina/100,load=Math.log1p(((l.min||0)+(l.countryMin21||0)+(l.outside42||0)+(c.outside42||0))/3600);
  const wear=Math.pow(age/(physical?17:20),4.2)*(1+load*(physical?.23:.06))*(.27+.66*(1-trait17(p,'duur-'+key)))*
   (1.14-.35*q.pro-.21*condition)*(physical?1:technical?.36:.52);
  const rust=idle*(1-practice*.55)*(physical?.29:.12)*age/15;
@@ -825,18 +861,21 @@ function develop12(w,t,p){
   const familiar=l.challenge42;
   const change=familiar?Math.max(...ctx.opposition.map((n,i)=>n-familiar[i])):0;
   if(change>=5)reasons.push('Sterkere tegenstand');
-  const use=1-Math.exp(-c.measured42/900);
+  const use=1-Math.exp(-ctx.measured/900);
   l.challenge42=ctx.opposition.map((n,i)=>Math.round((familiar?familiar[i]+(n-familiar[i])*use:n)*100)/100);
  }
  if(ctx.idle>.5&&delta.some(n=>n<0))reasons.push('Langdurig weinig wedstrijden');
  if(c.loan||p.loan)reasons.push('Huurperiode');
+ if(c.outside42)reasons.push('Geschatte clubactiviteit in het buitenland');
  if(minutes+c.intl>=900)reasons.push('Veel wedstrijdminuten');
- if(minutes+c.intl<240)reasons.push('Weinig wedstrijdritme');
+ if(ctx.games<240)reasons.push('Weinig wedstrijdritme');
  if(days)reasons.push(days+' dagen uit de roulatie');
  if(mentorship)reasons.push('Begeleiding door '+t.roster.find(a=>a.id===p.rel21.mentor).name);
  if(c.extra.some(n=>n>0))reasons.push('Extra training');
  if((delta[0]<0||delta[3]<0)&&p.age>30)reasons.push('Fysieke terugval');
  const row={year:w.year,before,after,starts:p.starts||0,club:t?.id||'',minutes,intl:c.intl,attrs,delta,reasons};
+ if(days)row.lost42=days;
+ if(c.outside42){row.outside42=c.outside42;l.outside42=(l.outside42||0)+c.outside42}
  if(c.loan||p.loan){row.loan=c.loan||t.id;row.loanMinutes=c.loanMinutes||0}
  (p.development??=[]).push(row);
  p.potential=estimate12(p,t);
@@ -848,22 +887,40 @@ function develop12(w,t,p){
  delete p.growth12;
  return row
 }
-function stop12(w,t,p,freeYears=0){
- const l=p.life20||{},q=persona20(p),last=p.development?.at(-1);
- const used=1-Math.exp(-((last?.minutes||0)+(last?.intl||0))/780);
+// A player can be considering retirement before a new employer spends
+// money. Use only his own current circumstances. His view is stable across
+// approaches and can change when he actually plays, recovers or declines.
+function retirement42(w,p,continuing,q=persona20(p)){
+ const l=p.life20||{},last=p.development?.at(-1);
+ let played=0;
+ if(last?.year===w.year){
+  played=(last.minutes||0)+(last.intl||0)+(last.outside42||0);
+ }else{
+  const rows=l.years||[];
+  for(let i=rows.length-1;i>=0&&rows[i][0]===w.year;i--)played=addMinutes21(played,rows[i][4]);
+  if(!played&&p.mood17?.year===w.year)played=p.mood17.minutes||0;
+  if(p.growth12?.year===w.year)played+=(p.growth12.intl||0)+(p.growth12.outside42||0);
+ }
+ const used=1-Math.exp(-played/780);
  const decline=Math.max(0,(l.peak||overall(p))-overall(p));
  const fatigue=Math.max(0,100-p.fit)/100;
  const strain=.32*(1-p.stamina/100)+.45*fatigue+.13*Math.log1p(l.inj||0)+.07*decline;
- const commitment=q.pro*.47+q.fight*.34+q.loyal*.17+used*.48+(p.rel21?.stay===w.year ? .55 : 0)+Number((p.contract||0)>0)*.25;
+ const commitment=q.pro*.47+q.fight*.34+q.loyal*.17+used*.48+(p.rel21?.stay===w.year ? .55 : 0)+Number(continuing)*.25;
  // A veteran struggling to maintain match fitness weighs that decline
  // even if the contract still has time to run.
  const age=(p.age-35)/2.15+.09*Math.max(0,decline-1);
  const leaving=Math.exp(age+strain-commitment-1.24);
+ const roll=roll20(w,p.id+'/loopbaan');
+ return {used,leaving,roll,stop:roll<-Math.expm1(-leaving)}
+}
+function stop12(w,t,p,freeYears=0,continuing=(p.contract||0)>0){
+ const l=p.life20||{},q=persona20(p);
+ const {used,leaving,roll,stop:retiring}=retirement42(w,p,continuing,q);
+ if(!freeYears||retiring)return retiring;
  // Years without a contract are evidence of diminishing opportunities,
  // not a maximum stay on the free list.
  const prospects=freeYears>0?talent29.jobOutlook(w,p,q,freeYears):null;
  const outside=prospects?prospects.risk*(1-.5*used):0;
- const roll=roll20(w,p.id+'/loopbaan');
  const stop=roll<-Math.expm1(-leaving-outside);
  if(stop&&l&&freeYears>0&&roll>=-Math.expm1(-leaving)){
   l.outside=true;l.job29=freeYears;
@@ -883,19 +940,22 @@ function day20(w){
 
 // Make a retention decision while there is still a transfer window.
 // A move is only completed if a real buyer can satisfy both sides.
-function retention20(w,t,p){
+function retention20(w,t,p,pending41){
  const r=overall(p),m=p.mood17,u=persona20(p),b=t.board20;
  const youth=p.age<=23,rank=rank17(t,p);
  const specialist=!t.roster.some(x=>x!==p&&x.profile===p.profile&&overall(x)>=r-3);
  const starter=rank<=5,form=p.life20?.form||0;
- const d=modWorldRecruitment.view14(w,t),profile=d.plan;
+ // The player under review is still uncommitted even if the settlement
+ // loop has already removed him from the list of outstanding team-mates.
+ const review=pending41&&new Set(pending41).add(p);
+ const d=modWorldRecruitment.view14(w,t,review),profile=d.plan;
  const option=modWorldRecruitment.reserve14(w,t,p,d);
- const impact=modWorldRecruitment.impact42(w,t,p);
+ const impact=modWorldRecruitment.impact42(w,t,p,undefined,pending41);
  const access=impact.share;
  const need=starter?3+Math.max(0,d.pressure):option.value;
  const growth=youth?Math.min(11,potential12(w,t,p).estimate-r)*(.18+profile.youth*.37)*access:0;
  const market=modWorldFinance.marketIncome(w,t);
- const forecast=modWorldFinance.wagePlan10(w,t);
+ const forecast=modWorldFinance.wagePlan10(w,t,review);
  const policy=careerSupport21(w,t);
  const fixed=forecast.capacity+Math.max(0,t.cash-due20(w,t))*policy.room;
  const total=52*forecast.weekly;
@@ -914,88 +974,140 @@ function retention20(w,t,p){
 function renewPermit11(w,t,p,fee,weekly,deal={}){
  const delta=weekly-wage(p);
  // A board cap must not bar a saving on an expensive existing contract.
- if(delta>0&&t.policy21?.cap!=null&&52*(modWorldFinance.wagePlan10(w,t).weekly+delta)>t.policy21.cap+1e-7)return {ok:false,reason:'Dit weekloon overschrijdt het salarisbudget van de eigenaar.'};
+ if(delta>0&&w.owner21?.active!==t.id&&t.policy21?.cap!=null&&52*(modWorldFinance.wagePlan10(w,t).weekly+delta)>t.policy21.cap+1e-7)return {ok:false,reason:'Dit weekloon overschrijdt het salarisbudget van de eigenaar.'};
  const permit=modWorldLicence.permit11(w,t,'renew',fee,52*delta);
  if(!permit.ok)return permit;
- // A saving can be negotiated even if other guaranteed contracts are
- // expensive. A raise must also fit AFTER the candidate is signed.
- if(52*delta+fee>1e-7){
-  if(fee+due20(w,t)>modWorldFinance.closingRoom41(w,t,52*delta)+.0001)
-   return {ok:false,reason:'Deze verlenging laat te weinig over voor de resterende seizoenslasten.'};
- }
- const check=modWorldFinance.commitment42(w,t,p,{...deal,years:deal.years??p.contract,fee,weekly,renew:true});
+ const check=modWorldFinance.commitment42(w,t,p,{...deal,years:deal.years??p.contract,fee,weekly,renew:true,priority:rank17(t,p)<=5});
  if(!check.ok)return {ok:false,reason:check.reason||'Deze verlenging is niet gedekt door de meerjarenbegroting.'};
  return permit
 }
 // A board sees the quote, the agent's reaction and any communicated
 // counter. Only the player uses his private reservation price.
-function response42(w,t,p,q,offer){
- const agent=agent28(w,t,p);
- const room=bound20(.51+.24*agent.patience-.28*agent.firm-.13*agent.offers+(relations21.bond(t,p)-50)/100);
- const answer=euros17(q.weekly-room*(q.weekly-q.minimum));
- if(offer>=answer)return {agreed:true};
- if(offer<q.minimum*(.74+.13*agent.firm-.14*agent.patience))return {};
- return {counter:answer};
+function response42(w,t,p,q,offer,agent){
+ if(!q?.willing||!Number.isFinite(offer)||offer<=0||offer>100000)return {};
+ if(offer>=q.minimum)return {agreed:true};
+ agent??=agent28(w,t,p);
+ if(q.minimum-offer>q.minimum*(.18+.34*agent.patience-.12*agent.firm))return {};
+ return {counter:q.weekly};
 }
-function bargain42(w,t,p,q,urgency=0,premium=0){
+// The club knows its own wage structure, scout report, budget and what
+// the agent communicated. Never pass private reservation wages to this step.
+function opening42(w,t,report,quote,{urgency=0,premium=0,renew=false,pending41}={}){
  const b=t.board20,skill=.65*b.negotiation+.35*staff20(t).market/100;
- const bold=bound20(b.finance*.37+.5*skill+.13*b.risk-urgency*.32);
- const opening=euros17(q.weekly*(1-.18*bold+premium));
+ const rating=overall(report),base=w.labour11?.[rating]||modCorePlayers.scale11(rating);
+ const peers=t.roster.filter(x=>x.id!==report.id&&!x.loan&&Math.abs(overall(x)-rating)<=4&&x.week17>0);
+ const anchor=base*Math.exp(peers.reduce((sum,x)=>sum+Math.log(wage(x)/base17(x)),0)/(peers.length+3));
+ const pressure=urgency*(b.ambition+b.risk)*(1.2-.5*skill);
+ const gap=Math.tanh(Math.log(anchor/quote));
+ const patience=b.patience??.5;
+ const caution=b.finance*(.4+skill)*(.5+patience);
+ const edge=.32*gap+.17*pressure+.09*b.risk+.06*b.ambition-.18*caution-.085*skill+premium;
+ // Matching the quote is an option when the negotiator sees no useful
+ // price difference. The board may also overpay to move quickly.
+ const wageOffer=Math.abs(edge)<.04*(1-skill+patience)?quote:quote*Math.exp(edge);
+ const argument=caution>1&&pressure<.3?'final':gap<-.5&&skill>.6?'alternative':
+   rating>t.prestige&&b.ambition>b.finance?'ambition':
+   report.age<23&&b.youth>.55?'develop':renew&&b.patience>.55?'security':b.immediate>.55?'role':'package';
+ // A low opening is a tactic. Reconsider a counter against the value
+ // of this particular job, independently of the size of that first step.
+ const impact=modWorldRecruitment.impact42(w,t,report,undefined,pending41);
+ const cover=Math.tanh((impact.gain+impact.bench*.28+impact.successor*b.growth)/6);
+ const projection=renew?potential12(w,t,report).estimate:report.potential;
+ const outlook=Number.isFinite(projection)?Math.tanh((projection-rating)/8)*b.youth:0;
+ const judgement=.21*cover+.11*outlook+.08*b.ambition+.06*b.risk-.09*b.finance+
+  .13*pressure+premium;
+ const localWeight=.25+.42*(1-skill);
+ const worth=Math.exp(localWeight*Math.log(anchor/quote)+judgement)*quote;
+ return {opening:euros17(wageOffer),argument,ceiling:euros17(Math.max(wageOffer,worth)),anchor};
+}
+function bid42(w,t,p,q,report,options={}){
+ if(!q?.willing||!report)return null;
+ const plan=opening42(w,t,report,q.weekly,options);
+ const opening=plan.opening;
  const reply=response42(w,t,p,q,opening);
- if(reply.agreed)return opening;
- if(!reply.counter)return;
- const concession=(reply.counter-opening)/q.weekly;
- if(concession>.04+.11*(1-b.finance)+.08*b.ambition+.1*urgency)return;
- return reply.counter;
+ // Straight offers and conversations are available to both negotiators.
+ // A club can walk away from a counter instead of automatically meeting it.
+ if(reply.agreed)return {...q,weekly:opening,opening42:opening};
+ if(!reply.counter)return null;
+ if(reply.counter<=plan.ceiling)return {...q,weekly:reply.counter,opening42:opening};
+ if(w.finished||t.outside42||!options.owner||plan.argument==='package')return null;
+ const answer=modWorldPlayerDialogue.consult42(w,t,p,options.owner,q,opening,plan.argument);
+ if(answer?.phase==='agreed')return {...q,weekly:opening,opening42:opening};
+ if(answer?.phase!=='counter'||!answer.counter||plan.argument==='final')return null;
+ const x=answer.counter;
+ const revised=negotiate20(w,t,p,proposal(w,t,p,employer42(w,options.owner),x.years,x.role),{...q.options20,...x.flags,
+  extend:!!x.flags.extend,adjust:!!x.flags.adjust,release:!!x.flags.release});
+ if(!revised?.willing||!response42(w,t,p,revised,x.weekly).agreed)return null;
+ const guaranteed=x.weekly+(revised.fee-q.fee)/(52*x.years);
+ if(guaranteed>plan.ceiling)return null;
+ return {...revised,weekly:x.weekly,opening42:opening};
 }
 function renewPlan20(w,t,p,decision,pending41){
  if(decision.exit)return;
  if(w.finished)pending41??=new Set();
- const prefs=persona20(p),board=t.board20;
+ const board=t.board20;
  const reserves=Math.max(0,t.cash-due20(w,t));
  const forecast=potential12(w,t,p).estimate-overall(p);
- const horizon=2+prefs.security+board.youth*Math.tanh((25-p.age)/5)+board.growth*forecast/12+
+ const horizon=2+board.patience+board.youth*Math.tanh((25-p.age)/5)+board.growth*forecast/12+
   (board.risk-board.finance)*.72-Math.max(0,p.age-29)*(.1+.22*board.finance);
- const desired=Math.round(horizon+Math.tanh(decision.contribution/6)*prefs.loyal-decision.pressure*board.finance);
+ const desired=Math.round(horizon+Math.tanh(decision.contribution/6)*board.ambition-decision.pressure*board.finance);
  const durations=[1,2,3,4].filter(y=>w.finished||y>p.contract).sort((a,b)=>Math.abs(a-desired)-Math.abs(b-desired));
  const role=modWorldRecruitment.minutes42(w,t,p,undefined,undefined,pending41).role,old=p.mood17?.role??role;
  const roles=[role,...(old!==role?[old]:[]),role+1,role-1];
  for(const years of durations)for(const next of new Set(roles)){
   if(next<0||next>7||Math.abs(role-next)>1&&next!==old)continue;
-  const deal=negotiate20(w,t,p,proposal(w,t,p,t,years,next,undefined,pending41),{
+  let deal=negotiate20(w,t,p,proposal(w,t,p,t,years,next,undefined,pending41),{
    extend:p.age<23&&t.board20.youth>.6,adjust:t.board20.finance>.5,goal28:p.power>p.aim&&t.board20.immediate>.61,
    title28:t.board20.ambition>.7,promotion:t.division>0&&t.board20.ambition>.58,europe28:t.division===0&&t.board20.europe>.5,
-   buyout:persona20(p).ambition>t.board20.negotiation&&p.age<25,release:t.board20.risk>.55
+   buyout:board.ambition>board.negotiation&&p.age<25,release:board.risk>.55,appearance:board.finance>board.risk&&p.age>=27
   });if(!deal?.willing)continue;
-  const weekly=bargain42(w,t,p,deal,Number(p.contract===1&&decision.starter));
-  if(!weekly||!renewPermit11(w,t,p,deal.fee,weekly,{...deal,pending41,priority:decision.starter}).ok)continue;
+  deal=bid42(w,t,p,deal,p,{urgency:Number(p.contract===1&&decision.starter),renew:true,owner:t.id,pending41});
+  const weekly=deal?.weekly;
+  if(!weekly||!renewPermit11(w,t,p,deal.fee,weekly,{...deal,pending41}).ok)continue;
   const extra=Math.max(0,weekly-wage(p))*52;
   if(deal.fee>reserves||decision.pressure>.12&&extra>reserves*(.1+.17*t.board20.risk)&&!decision.starter)continue;
   if(!decision.starter&&decision.pressure>.32&&weekly>wageAsk11(w,p)*1.12)continue;
   return {...deal,weekly}
  }
 }
-// Registration rule for every seller, including the owner's transfer desk.
-// A provisional second departure must not double-count the same five.
-function canRelease11(w,t,p,departures=null){
- if(!t||t.insolvent22||!p||p.loan||!(p.contract>0)||!t.roster.includes(p)||modWorldMarket.agreement14(w,p))return false;
- if(modWorldMarket.deferred14(w,t.id)){
-  // At signature, reserve only contracted places at delivery. An injury
-  // or loss of a counterparty afterwards does not undo a binding sale.
-  const signed=modWorldMarket.commitments14(w,t);
-  let retained=signed.incoming.length;
-  for(const x of t.roster)if(x!==p&&x.contract>0&&x.loan?.owner!==t.id&&
-   !departures?.has(x.id)&&!modWorldMarket.agreement14(w,x)&&!Number.isInteger(x.coverSlot))retained++;
-  return retained>=5
- }
- if(t.roster.length<=5)return false;
- let left=0;
+// The ability to field a team is checked at registration and kick-off.
+// A signed agreement, a loan or insolvency can prevent a new sale.
+// A shortage is a real risk for whoever decides, not a transfer veto.
+function canRelease11(w,t,p){
+ return !!t&&!t.insolvent22&&!!p&&!p.loan&&p.coverSlot==null&&p.contract>0&&
+  t.roster.includes(p)&&!modWorldMarket.agreement14(w,p)
+}
+function releaseRisk42(w,t,p,departures){
+ const later=modWorldMarket.deferred14(w,t.id);
+ const book=modWorldMarket.commitments14(w,t);
+ let available=later?book.incoming.length:0;
  for(const x of t.roster){
-  if(x===p||departures?.has(x.id)||Number.isInteger(x.coverSlot)||!modWorldEmergency.playable(
+  if(x===p||x.contract<=0||x.loan?.owner===t.id||departures?.has(x.id)||x.coverSlot!=null)continue;
+  if(later?modWorldMarket.agreement14(w,x):!modWorldEmergency.playable(
     w.finished&&x.health21?.[0]===w.year+1?{year:w.year+1,day:0}:w,t,x))continue;
-  if(++left===5)return true
+  available++;
  }
- return false
+ return {later,available,short:Math.max(0,5-available)}
+}
+function combinedSale42(w,t,p,departures){
+ if(!canRelease11(w,t,p))return false;
+ const offer=departures?.get?.(p.id)?.best;
+ if(controls42(w,t)||offer&&offer.fee>=modWorldPrices.clause28(p))return true;
+ const gap=releaseRisk42(w,t,p,departures);
+ if(!gap.short)return true;
+ const b=t.board20,distress=recoverySale11(w,t);
+ const start=gap.later?164:w.day;
+ const dates=modWorldRecruitment.fixtures14(w,t).filter(f=>!f.sc&&!f.withdrawn22&&f.day>=start&&
+  (f.h===t.id||f.a===t.id)).map(f=>f.day);
+ // Prior to a new draw the club can still miss registration.
+ const time=dates.length?Math.min(...dates)-start:Math.max(0,end16(w)-start);
+ const urgency=1/(1+time/7);
+ const pressure=gap.short*(urgency+b.ambition+b.patience*(1-b.risk));
+ const exit=p.mood17?.request==='Transfer'||p.available20===w.year;
+ const available=offer?.fee||0;
+ const saving=available/(available+Math.max(1,modCorePlayers.value(p)));
+ const relief=(distress?1+b.finance:0)+b.risk*(exit?1+b.finance:.5)+saving*b.finance;
+ return relief>pressure
 }
 // Depth is a sporting preference of the AI board. A club with overdue
 // payroll, an overdraft or an uncovered recovery plan may trade depth for
@@ -1008,8 +1120,9 @@ function recoverySale11(w,t){
 }
 function sellerOpen11(w,t,p){
  if(!canRelease11(w,t,p))return false;
- if(t.id===w.club&&!w.unemployed20||recoverySale11(w,t)||p.exit20||p.terms20?.buyout||
-    t.id===w.owner21?.active&&p.available20===w.year)return true;
+ if(controls42(w,t)||p.exit20||p.terms20?.buyout)return true;
+ if(t.roster.length<=5&&!combinedSale42(w,t,p))return false;
+ if(recoverySale11(w,t))return true;
  const d=modWorldMarket.deferred14(w,t.id)?modWorldRecruitment.opening14(w,t):modWorldRecruitment.view14(w,t),plan=d.plan;
  const willing=p.mood17?.request==='Transfer'||p.mood17?.state===3||p.available20===w.year;
  const timing=w.finished?0:unitWindow14(w);
@@ -1028,7 +1141,7 @@ function unitWindow14(w){
 // Review sale candidates before the transfer desks open. An asking
 // price is not income. Only an accepted offer changes the books.
 function listForRecovery11(w,t){
- if(t.insolvent22||t.roster.length<=5)return;
+ if(controls42(w,t)||t.insolvent22||!t.roster.length)return;
  const b=t.board20,watch=t.watch11;
  const forecast=modWorldFinance.wagePlan10(w,t);
  const exposed=Math.max(0,52*forecast.weekly-forecast.capacity);
@@ -1049,7 +1162,7 @@ function listForRecovery11(w,t){
  let wanted=gap;const proposed=new Set();
  for(const {p,price,saving} of candidates.sort((a,b)=>b.score-a.score)){
   if(wanted<=0)break;
-  if(!canRelease11(w,t,p,proposed))continue;
+  if(!combinedSale42(w,t,p,proposed))continue;
   proposed.add(p.id);
   if(p.available20!==w.year){p.available20=w.year;w.globe20.activity.advertised=(w.globe20.activity.advertised||0)+1}
   wanted-=price+Math.min(saving,exposed)
@@ -1062,13 +1175,14 @@ function wageCover29(w,t,p){
 function planWindow20(w){
  if(!w.globe20||w.finished)return;
  modWorldPrices.refresh28(w);
- const a=w.globe20.activity;
+ const a=w.globe20.activity,closing=w.day===end16(w);
  for(const t of Object.values(w.teams)){
   if(w.day===0||w.day===164){
    for(const p of t.roster)if(p.mood17&&!p.loan&&!modWorldMarket.agreement14(w,p))reviewLevel41(w,t,p);
   }
-  if(t.id===w.club&&!w.unemployed20||t.insolvent22)continue;
+  if(controls42(w,t)||t.insolvent22)continue;
   if(modWorldMarket.canBuy14(w,t.id)&&(w.day===0||w.day===164||recoverySale11(w,t)))listForRecovery11(w,t);
+  if(closing){modWorldMarket.finalReview42(w,t);continue}
   if(!modWorldRecruitment.attention14(w,t,'contract'))continue;
   for(const p of t.roster){
    if(p.loan||p.contract!==1||p.joined17===w.year||modWorldMarket.agreement14(w,p)||modWorldMarket.strongest14(w,p))continue;
@@ -1137,9 +1251,12 @@ function spread20(w,buyer,seller,p,bid,x){
  if(x.extra)w.globe20.bills.push({year:w.year+1,day:1,to:buyer.id,from:seller.id,amount:x.extra,name:p.name,base:buyer.division,conditional:true})
 }
 function due20(w,t){return (w.globe20?.bills||[]).reduce((s,x)=>s+(x.to===t.id&&modWorldFinance.billDue29(w,x)?x.amount:0),0)}
+function employer42(w,id){
+ return w.teams[id]||modWorldAbroad.employer42(w,id)
+}
 function move20(w,p,from,to,fee,type,loan){
  const g=w.globe20;if(!g)return;
- const source=w.teams[from],t=w.teams[to],a=g.activity;
+ const source=employer42(w,from),t=employer42(w,to),a=g.activity;
  modWorldPrices.moved28(w,p,source,t,fee,loan);
  log20(w,p,type,to,fee,from);
  const tx=[w.year,w.day,p.id,p.name,from,to,fee,type,overall(p)];
@@ -1151,11 +1268,11 @@ function move20(w,p,from,to,fee,type,loan){
  if(loan)a.loans++;else if(!source)a.free++;else a.paid++;
  if(!loan&&source){
   best20(w,'Duurste transfer',p,fee,t);
-  if(p.icon20===from){source.support20=Math.max(2,source.support20-7);rival20(w,from,to,2)}
-  if(p.icon20===to)t.support20=Math.min(98,t.support20+8);
+  if(p.icon20===from&&!source.outside42){source.support20=Math.max(2,source.support20-7);rival20(w,from,to,2)}
+  if(p.icon20===to&&!t.outside42)t.support20=Math.min(98,t.support20+8);
   if(fee>=modCorePlayers.valueFrom(source.prestige)*1.6)rival20(w,from,to,1)
  }
- if(p.icon20===to||p.icon20===from||overall(p)>84||fee>9000)news20(w,'Transfers',p.name+(p.icon20===to?' keert terug bij ':' naar ')+t.name+' · '+(fee?modWorldMarket.cash(fee):loan?'zonder huursom':'transfervrij'),t.id,p.id)
+ if(t&&(p.icon20===to||p.icon20===from||overall(p)>84||fee>9000))news20(w,'Transfers',p.name+(p.icon20===to?' keert terug bij ':' naar ')+t.name+' · '+(fee?modWorldMarket.cash(fee):loan?'zonder huursom':'transfervrij'),t.id,p.id)
 }
 // Club relationships live on the player, separately from shot physics and ratings.
 // Historical coach links are small tuples [coach, trust, last year, club].
@@ -1326,6 +1443,7 @@ const relations21=(()=>{
   add((l.form||0)*q.pro,'Zoekt zijn vorm','Tevreden over eigen spel');
   add(r.group14||0,'Onvrede over behandeling ploeggenoot','Waardeert nagekomen afspraken');
   add(r.review&&!r.review.routine?(r.review.kept?3:-5):0,'Afspraak niet gehaald','Afspraak nagekomen');
+  if(t.playerDue11>0)add(-(q.security+q.money)*4,'Achterstallig spelersloon','');
   add((r.interest14||0),'Transferverzoek afgewezen','Voelt zich gewild');
   add((r.ambition14||0)*q.ambition,'Sportieve vooruitzichten','Sportieve vooruitzichten');
   if(p.age<25)add(q.ambition*((t.facilities?.training||0)/3+Number(!!r.mentor)+rate-.85),'Mist ontwikkelkansen','Ruimte om te groeien');
@@ -1367,9 +1485,9 @@ const relations21=(()=>{
   if(boss)boss.words14=+bound20((boss.words14||0)*.9+weight*(kept?1:-1),-10,10).toFixed(2);
  }
  function bid29(w,t,p,buyer=null,except=null){
-  if(t.id!==w.club||w.unemployed20)return;
+  if(!controls42(w,t))return;
   const match=o=>o&&o.owner===t.id&&o.id===p.id&&o.until>=w.day&&(!buyer||o.buyer===buyer)&&o.buyer!==except;
-  return match(w.incoming)?w.incoming:w.inbox28?.find(match);
+  return modWorldIncoming.both42(w).find(match);
  }
  function refresh14(w,t,p,r){
   const prev=w.history?.[0]?.clubs?.[t.id];
@@ -1477,15 +1595,15 @@ const relations21=(()=>{
   }
   const msg=(a.hard?'Afspraak':'Intentie')+(kept?' nagekomen':' niet gelukt')+' · '+label[a.kind]+' · '+reason;
   if(weight){confidenceEvent(w,t,p,kept,weight);hall32.contact(w,t,p,(kept?5:-7)*weight,msg)}
-  if(own(w,t)&&['bid','leave','loan'].includes(a.kind)&&kept)log20(w,p,'Afspraak nagekomen',t.id,0,label[a.kind]);
+  if(controls42(w,t)&&['bid','leave','loan'].includes(a.kind)&&kept)log20(w,p,'Afspraak nagekomen',t.id,0,label[a.kind]);
   remember(w,t,p,msg);delete m.promise20;
   if(!kept&&a.hard&&['leave','sale','bid','promotion'].includes(a.kind)){
    const d=departure42(w,t,p,'Gemiste afspraak · '+label[a.kind],a.kind==='promotion');
    if(d){d.status='open';d.last=reason;d.noRenew=true;m.request=d.request='Transfer'}
   }
   r.review={kind:a.kind,kept,routine,reason,from:a.start,season:a.season,end:stamp(w),hard:a.hard};
-  if((a.signatory42||a.coach)==='me'){
-   Object.assign(r.review,{coach:'me',club:t.id,goal:a.goal,day:w.day,year:w.year,startDay34:a.day14});
+  if(a.coach){
+   Object.assign(r.review,{coach:a.signatory42||a.coach,by42:a.by42,club:t.id,goal:a.goal,day:w.day,year:w.year,startDay34:a.day14});
    (p.life20.pacts34??=[]).unshift({...r.review});
    p.life20.pacts34.length=Math.min(12,p.life20.pacts34.length);
   }
@@ -1518,10 +1636,13 @@ const relations21=(()=>{
  }
  function pact(w,t,p,kind,hard=true,agreedMinutes=null){
   if(!can(w,t,p,kind))return false;
+  // A hired coach can discuss tactics and workload. Only the employer
+  // can promise a new role under contract, a transfer or a financial change.
+  if(t.id===w.owner21?.active&&!own(w,t)&&['sale','leave','bid','promotion','loan','extend','pay','role'].includes(kind))return false;
   const r=ensure(w,t,p),m=p.mood17;
   if(agreedMinutes!=null&&(kind!=='minutes'||minutesPlan(w,t,p)?.goal!==agreedMinutes||!Number.isInteger(agreedMinutes)||agreedMinutes<1||agreedMinutes>270))return false;
   delete r.minutes34;delete r.later34;
-  const a=m.promise20={kind,hard,coach:r.boss,club:t.id,start:stamp(w),season:w.year};
+  const a=m.promise20={kind,hard,coach:r.boss,by42:t.boss20?.name||t.name,club:t.id,start:stamp(w),season:w.year};
   if(r.ask===kind||kind==='start'&&r.ask==='minutes')a.request24=true;
   Object.assign(a,{count14:t.roster.length,injury14:p.injuredUntil||0,cash14:t.cash,day14:w.day});
   if(kind==='start'){a.left=3;a.total=0;a.goal=1}
@@ -1531,13 +1652,14 @@ const relations21=(()=>{
   }else if(kind==='guide'){a.left=3;a.total=0}
   else if(kind==='role')a.role=m.role;
   else if(kind==='bid'){const o=bid29(w,t,p);a.buyer14=o.buyer;a.until14=o.until}
-  if(!own(w,t)&&['sale','leave'].includes(kind))p.available20=w.year;
+  if(!controls42(w,t)&&['sale','leave'].includes(kind))p.available20=w.year;
   const terms=commitment(w,t,p);
   remember(w,t,p,(hard?'Beloofd':'Voornemen')+' · '+label[kind]+' · '+terms.progress+' · '+terms.deadline);
   return true;
  }
  function check(w,t,p,ev,arg,details){
   const m=p.mood17,a=m?.promise20;
+  if(a?.coach!==t.boss20?.id&&transferable42(a,t))ensure(w,t,p);
   if(ev==='extension'){
    if(p.rel21?.ask==='extend')delete p.rel21.ask;
    if(a?.kind==='extend'&&a.coach===t.boss20?.id)verdict(w,t,p,true,'Cluboptie gelicht');
@@ -1546,7 +1668,6 @@ const relations21=(()=>{
   if((ev==='salary'||ev==='contract'&&a?.kind==='pay')&&p.rel21){p.rel21.paidTalk14=w.year;p.rel21.talkWage14=wage(p)}
   if(ev==='contract'&&['role','extend','pay'].includes(p.rel21?.ask))delete p.rel21.ask;
   if(!a?.kind)return;
-  if(a.coach!==t.boss20?.id&&transferable42(a,t))ensure(w,t,p);
   if(a.coach!==t.boss20?.id&&ev!=='move')return;
   const k=a.kind,age=elapsed14(w,a);
   const finish=(ok,why)=>verdict(w,t,p,ok,why);
@@ -2058,7 +2179,7 @@ const relations21=(()=>{
    for(const p of t.roster){
     if(p.mood17?.promise20?.kind)check(w,t,p,'review');
     const d=p.mood17?.departure42;
-    if(d&&d.status!=='closed'&&(w.year>d.review||w.year===d.review&&w.day>=d.reviewDay))
+    if(t.playerDue11>0&&w.day%7===0||d&&d.status!=='closed'&&(w.year>d.review||w.year===d.review&&w.day>=d.reviewDay))
      reviewLevel41(w,t,p);
    }
   }
@@ -2081,16 +2202,20 @@ function prefersLoan29(p){
  return u.loyal+u.security+u.minutes*(1-rate17(p))+growth/(growth+10)>
   u.ambition+u.risk+Math.max(0,p.age-25)/(p.contract+Math.max(1,p.age-25))+(m?.state===3?1-u.patience:0);
 }
-function rent20(w){
- if(!w.globe20||!modWorldMarket.windowOpen(w))return;
- return modWorldRecruitment.withViews14(w,()=>rentDesk14(w));
+// A proposal takes up real scouting and negotiation time. The calendar
+// carries only this day's chosen leads to settlement, never a saved order.
+function rent20(w,orders){
+ if(!w.globe20||!modWorldMarket.windowOpen(w)||orders&&!orders.size)return;
+ return modWorldRecruitment.withViews14(w,()=>loanSearch42(w).settle(orders));
 }
-function rentDesk14(w){
+function loanSearch42(w){
  const L=modWorldLoans,R=modWorldRecruitment;
- const teams=Object.values(w.teams).filter(t=>(t.id!==w.club||w.unemployed20)&&!t.insolvent22&&(!t.pending22||t.id===w.owner21?.active&&R.mandate14(w,t)));
+ const teams=Object.values(w.teams).filter(t=>!controls42(w,t)&&!t.insolvent22&&!t.pending22);
  const offers=[];
  function offered(t,p){
-  if(!L.canLend29(w,t,p)||((w.offers.length||w.teams[w.owner21?.active]?.offers22?.length)&&modWorldMarket.strongest14(w,p))||!sellerOpen11(w,t,p))return false;
+  if(!t.roster.includes(p)||w.tenders28?.some(x=>x.id===p.id&&x.due>=w.day)||
+     w.crossBids42?.some(x=>x.id===p.id&&x.authorized&&x.due>=w.day)||
+     !L.canLend29(w,t,p)||((w.offers.length||w.teams[w.owner21?.active]?.offers22?.length)&&modWorldMarket.strongest14(w,p))||!sellerOpen11(w,t,p))return false;
   if(recoverySale11(w,t)||p.available20===w.year||p.mood17?.promise20?.kind==='loan'||p.mood17?.state>=1)return true;
   const forecast=R.view14(w,t);
   if(forecast.thin||forecast.pressure>0)return false;
@@ -2099,19 +2224,36 @@ function rentDesk14(w){
   return minutes<Math.max(target17[p.mood17?.role]||0,forecast.plan.youth*growth/(growth+5))||
     forecast.pressure<0&&wage(p)>modCorePlayers.scale11(level)&&minutes<forecast.plan.finance
  }
- for(const t of teams)if(t.roster.length>5)for(const p of t.roster)if(offered(t,p))offers.push({p,t});
- if(!offers.length)return;
+ for(const t of teams)for(const p of t.roster)if(offered(t,p))offers.push({p,t});
+ // The seller can indicate availability without revealing his minimum
+ // price. Only the public signal is used to allocate new contacts.
+ for(const x of offers)x.estimate=modCorePlayers.valueFrom(R.signal42(w,x.p,x.t));
+ offers.sort((a,b)=>a.estimate-b.estimate||a.p.id.localeCompare(b.p.id));
  // One club can discuss multiple possible terms. Only its favourite
  // affordable proposal for each player goes on the shortlist.
- function discuss(buyer,depth,need,{p,t,prospect}){
+ function discuss(buyer,depth,need,{p,t,prospect},options){
   const answer=proposal(w,buyer,p,t,2,undefined,'loan');
   if(!answer?.willing)return null;
   const review=L.review42(w,t,buyer,p,prospect);
-  review.depth=depth;review.need=need;
-  const funds=buyer.cash-due20(w,buyer);
+  review.depth=depth;review.need=need;review.held=options?.held||0;
+  const funds=buyer.cash-modWorldFinance.dueNow42(w,buyer)-(options?.held||0);
+  const also=options?.choices;
+  if(also?.length){
+   const next=R.recruitmentNeed(buyer,{...depth,roster:[...need.players,prospect]});
+   review.options=L.foregone42(w,buyer,prospect,depth,need);
+   for(const x of also){
+    if(x.p.loan||x.bid?.loan||!(x.seller?.roster||w.free).includes(x.p))continue;
+    const estimate=R.report9(w,buyer,x.p);
+    const fee=x.fee+x.deal.fee;
+    if(fee>funds||x.deal.weekly>depth.wageRoom&&52*x.deal.weekly+fee>funds)continue;
+    const together=x.p.id===p.id?0:R.recruitScore(buyer,estimate,x.fee,next);
+    const score=x.fit*estimate.confidence/100;
+    review.options.push({fee,weekly:x.deal.weekly,score,competes:Math.max(0,score-Math.max(0,together))});
+   }
+  }
   let best,longTerm;
   function consider(terms,pact){
-   if(!pact.ok||funds<terms.fee+(terms.must28?terms.option:0))return;
+   if(!pact.ok||funds<L.upfront42(terms))return;
    const {score}=L.tenant42(w,buyer,p,pact,terms,review);
    if(score<=(best?.score??0)||!L.loanPermit11(w,buyer,p,terms).ok)return;
    best={p,t,buyer,prospect,...terms,pact,score};
@@ -2135,67 +2277,109 @@ function rentDesk14(w){
    for(const must of [false,true]){
     const pact=must?L.offer27(w,t,buyer,p,share,true,{goal:optional.goal,rights:0,must28:true},0,review):optional;
     if(!pact.ok)continue;
-    const offer=L.priced28(w,buyer,p,basis,{goal:pact.goal,rights:pact.rights,must28:must},0,review);
+    const risk=must?L.securityDemand42(w,buyer,t,option):0;
+    const security42=risk>t.board20.risk?'full':risk>0?'half':'none';
+    const trigger42=review.future?.uncertainty>review.future?.conviction?'games':
+     buyer.division>0&&buyer.board20.risk>buyer.board20.finance?'promotion':
+     buyer.division===0&&buyer.board20.finance>buyer.board20.risk?'europe':'date';
+    const offer=L.priced28(w,buyer,p,basis,{goal:pact.goal,rights:pact.rights,must28:must,trigger42,
+     games42:Math.max(1,Math.round(answer.share42*R.fixtures14(w,buyer).filter(f=>!f.sc&&!f.withdrawn22&&f.type!=='intl'&&(f.h===buyer.id||f.a===buyer.id)).length)),
+     security42,split42:buyer.board20.finance>t.board20.finance},0,review);
     if(offer)consider(offer,pact);
    }
   }
   return best&&Object.assign(best,L.preference42(w,t,buyer,p,best,answer))
  }
- const desks=[];
- for(const buyer of teams){
-  if(modWorldLicence.banned(buyer,w.year)||buyer.cash<=0||L.availablePlaces(w,buyer)<=0||!R.attention14(w,buyer,'huur')||!L.hasLoanFixtures14(w,buyer))continue;
-  const depth=R.view14(w,buyer),need=R.recruitmentNeed(buyer,depth),scout=staff20(buyer);
-  const dossiers=[];
+ function shortlist(buyer,depth,need,options){
+  if(!offers.length||modWorldLicence.banned(buyer,w.year)||L.availablePlaces(w,buyer)<=0||!L.hasLoanFixtures14(w,buyer))return [];
+  const scout=staff20(buyer),dossiers=[];
+  const {resources}=L.resources42(w,buyer,depth,options?.held);
   for(const {p,t} of offers){
-   if(t===buyer||buyer.offers22?.some(o=>o.id===p.id)||linked21(w,buyer.id,t.id)||!R.known42(w,buyer,p,t))continue;
+   if(t===buyer||buyer.offers22?.some(o=>o.id===p.id)||linked21(w,buyer.id,t.id)||
+      (options?!options.seen.has(p.id)||options.pledged.has(p.id):!R.known42(w,buyer,p,t)))continue;
    const prospect=R.report9(w,buyer,p,scout);
+   // Initial ranking uses an indicative cost from the scout. Actual fees
+   // and the wage split are only discovered by discussing the terms.
+   const expected=Math.round(prospect.week17*52*(1-portion11(w)));
    const {interest}=L.interest42(buyer,prospect,0,need);
    if(interest<=0)continue;
-   const candidate=interest+L.memory27(w,t,buyer).trust*(1+depth.plan.insight);
+   const cost=expected/Math.max(1,resources);
+   const candidate=interest+L.memory27(w,t,buyer).trust*(1+depth.plan.insight)-Math.log1p(cost)*depth.plan.finance;
    if(candidate>0)dossiers.push({p,t,prospect,candidate});
   }
   dossiers.sort((a,b)=>b.candidate-a.candidate||a.p.id.localeCompare(b.p.id));
   const reach=2+Math.floor(scout.market/34),choices=[];
-  let discussed=0;
-  for(const dossier of dossiers){
-   if(choices.length&&discussed>=reach)break;
-   discussed++;
-   const bid=discuss(buyer,depth,need,dossier);
+  for(const dossier of dossiers.slice(0,reach)){
+   const bid=discuss(buyer,depth,need,dossier,options);
    if(bid)choices.push(bid);
   }
-  if(choices.length)desks.push(choices);
+  return choices.sort((a,b)=>b.score-a.score||a.p.id.localeCompare(b.p.id));
  }
- // Compare concurrent offers on the same roster. Winners of a round
- // never share a club. Reassess the alternatives at affected clubs
- // before the next round, including release, financing and player consent.
- for(let pending=desks;pending.length;){
-  const changed=new Set(),signed=new Set();
-  for(const best of L.matches42(w,pending)){
-   const {p,t,buyer,share,fee,pact,option=null,agreed17=null,must28=false}=best;
-   changed.add(t);changed.add(buyer);signed.add(buyer);
-   L.handoff12(w,t,buyer,p,true);
-   t.roster.splice(t.roster.indexOf(p),1);
-   relations21.exit(w,t,p,true);p.loan={owner:t.id,year:w.year,start:w.day,share,option,fee,paused17:p.mood17,...(option?{agreed17}:{}),...(must28?{must28:true}:{})};L.deposit28(w,buyer,p);L.sign27(w,t,buyer,p,pact);
-   reset17(p,R.minutes42(w,buyer,p,undefined,'now').role,buyer.id,w.year);buyer.roster.push(p);L.loanChange22(w);
-   R.invalidate14(t);R.invalidate14(buyer);
-   buyer.cash-=fee;t.cash+=fee;recordDeal(w,p,t.id,buyer.id,fee,'Huur');modWorldMarket.lost14(w,p,buyer)
-  }
-  const next=[];
-  for(const choices of pending){
-   const {buyer}=choices[0];
-   if(signed.has(buyer))continue;
-   const remaining=[];
-   for(const bid of choices){
-    if(bid.p.loan)continue;
-    if(!changed.has(buyer)&&!changed.has(bid.t)){remaining.push(bid);continue}
-    if(!offered(bid.t,bid.p)||L.availablePlaces(w,buyer)<=0)continue;
-    const depth=R.view14(w,buyer),current=discuss(buyer,depth,R.recruitmentNeed(buyer,depth),bid);
-    if(current)remaining.push(current);
+ function settle(orders){
+  const desks=[],fallback=[];
+  // A losing bidder may still have a real purchase on the desk. Do not
+  // automatically sign the second-best rental after losing the favourite.
+  function compare(t,bids){
+   const choices=(orders?.get(t)?.choices||[]).filter(x=>R.stillPossible42(w,t,x));
+   const best=Math.max(0,...bids.map(x=>x.score));
+   if(choices.length&&choices[0].fit>=best){
+    fallback.push({buyer:t,choices,lost:true});
+    return false;
    }
-   if(remaining.length)next.push(remaining)
+   return bids.length>0;
   }
-  pending=next;
+  for(const buyer of teams){
+   if(orders&&!orders.has(buyer))continue;
+   const options=orders?.get(buyer),depth={...R.view14(w,buyer)};
+   // Only previously discussed alternatives survive. Changes to a player's
+   // situation, another transfer or a bill require fresh consent.
+   if(options){
+    options.seen=options.discussed;
+    depth.wageRoom-=options.heldPay;
+   }
+   const choices=shortlist(buyer,depth,R.recruitmentNeed(buyer,depth),options);
+   if(compare(buyer,choices))desks.push(choices);
+  }
+  // Compare concurrent offers on the same roster. Winners of a round
+  // never share a club. Reassess the alternatives at affected clubs
+  // before the next round, including release, financing and player consent.
+  for(let pending=desks;pending.length;){
+   const changed=new Set(),signed=new Set();
+   for(const best of L.matches42(w,pending)){
+    const {p,t,buyer,share,fee,pact,option=null,agreed17=null,must28=false}=best;
+    changed.add(t);changed.add(buyer);signed.add(buyer);
+    L.handoff12(w,t,buyer,p,true);
+    t.roster.splice(t.roster.indexOf(p),1);
+    relations21.exit(w,t,p,true);p.loan={owner:t.id,year:w.year,start:w.day,share,option,fee,paused17:p.mood17,...(option?{agreed17}:{}),...L.clauses42(best)};L.deposit28(w,buyer,p);L.sign27(w,t,buyer,p,pact);
+    reset17(p,R.minutes42(w,buyer,p,undefined,'now').role,buyer.id,w.year);buyer.roster.push(p);L.loanChange22(w);
+    R.invalidate14(t);R.invalidate14(buyer);
+    buyer.cash-=fee;t.cash+=fee;recordDeal(w,p,t.id,buyer.id,fee,'Huur');modWorldMarket.lost14(w,p,buyer)
+   }
+   const next=[];
+   for(const choices of pending){
+    const {buyer}=choices[0];
+    if(signed.has(buyer))continue;
+    const remaining=[];
+    for(const bid of choices){
+     if(bid.p.loan)continue;
+     if(!changed.has(buyer)&&!changed.has(bid.t)){remaining.push(bid);continue}
+     if(!offered(bid.t,bid.p)||L.availablePlaces(w,buyer)<=0)continue;
+     const options=orders?.get(buyer),depth={...R.view14(w,buyer)};
+     depth.wageRoom-=options?.heldPay||0;
+     const current=discuss(buyer,depth,R.recruitmentNeed(buyer,depth),bid,options);
+     if(current)remaining.push(current);
+    }
+    if(compare(buyer,remaining))next.push(remaining);
+   }
+   pending=next;
+  }
+  if(fallback.length){
+   // A winning loan may have moved a seller or the player himself.
+   for(const desk of fallback)desk.choices=desk.choices.filter(x=>R.stillPossible42(w,desk.buyer,x));
+   R.resolveBids42(w,fallback);
+  }
  }
+ return {offers,shortlist,settle};
 }
 // Financial units follow the club ledger (thousands of euros). Private
 // transactions retain euro precision. Weekly salary is assessed to the nearest euro.
@@ -2351,7 +2535,7 @@ function coachPermit11(w,t,upfront,pay,immediate=false){
   // An accepted offer can outlive the quote. Reserve outstanding obligations
   // and the outgoing coach's newly accrued pay before either job is closed.
   const earned=dueSalary10(w,current,portion11(w));
-  const room=modWorldFinance.round9(t.cash-earned-(t.salaryDue22||0)-(t.playerDue11||0)-due20(w,t));
+  const room=modWorldFinance.round9(t.cash-earned-(t.salaryDue22||0)-(t.playerDue11||0)-modWorldFinance.dueNow42(w,t));
   if(upfront>room)return {ok:false,reason:'De clubkas is onvoldoende voor de eindafrekening en de directe kosten van je aanstelling.'}
  }
  return modWorldLicence.permit11(w,t,'coach',upfront,pay-(current?.renew22?.pay??current?.pay??0))
@@ -2503,7 +2687,7 @@ function coachDeal21(w,id,inputs,argument=0){
 function careerSupport21(w,t){
  const human=t.boss20?.id==='me'||w.private21?.contract?.club===t.id&&!w.unemployed20;
  const a=human?w.private21:t.council24?.manager===t.boss20?.id?t.council24:null,c=human?a?.contract:t.boss20?.deal21,b=t.board20||{};
- const risk=b.risk??.5,finance=b.finance??.5,ambition=b.ambition??.5;
+ const risk=t.fiscal42?.year===w.year?t.fiscal42.risk:b.risk??.5,finance=b.finance??.5,ambition=b.ambition??.5;
  const horizon=b.immediate??.5;
  const ordinary=.12+.52*risk+.12*ambition-.10*finance*(1-risk);
  const returnBid=t.change20===-1?(1-ordinary)*risk*ambition*horizon:0;
@@ -2980,6 +3164,8 @@ function validOwner21(w,teams){
  if(!z.portfolio||!Array.isArray(z.foundings)||!Array.isArray(z.book)||!Array.isArray(z.talks)||!z.refused||!z.offers)return false;
  const added=teams.filter(t=>t?.founded21);
  if(new Set(z.foundings).size!==z.foundings.length||added.length+Object.keys(w.defunct22||{}).length!==z.foundings.length||teams.length!==ordinary+added.length||z.foundings.some(id=>!w.teams[id]?.founded21&&!w.defunct22?.[id]?.founded21)||added.some(t=>!z.foundings.includes(t.id)||!Object.hasOwn(modWorldCompetitions.initialCo,t.country)||!/^c[0-9]+$/.test(t.id)))return false;
+ for(const {founded21:k} of added)if((k.awayPattern42!=null||k.awayTrim42!=null)&&!validKit42(k)||
+   k.wait42!=null&&k.wait42!==k.year)return false;
  for(const t of added)if(!/^#[a-f0-9]{6}$/i.test(t.founded21.colour)||!/^#[a-f0-9]{6}$/i.test(t.founded21.trim)||!['Streep','Ruit','Ster','Bal','Kroon'].includes(t.founded21.mark))return false;
  for(const c in modWorldCompetitions.initialCo)for(let d=0;d<5;d++)if(d<4&&modWorldCompetitions.division(w,c,d).length>8)return false;
  if(z.active&&pct21(w,z.active)<=50)return false;
@@ -3110,14 +3296,53 @@ function ownerEntry21(w,t,amount,what){
 function chair21(w,t){
  const z=owner21(w),a=z.portfolio[t.id];
  if(a.pct>50){
+  const acquired=z.active!==t.id;
   z.active=t.id;
+  if(acquired)talent29.takeScouts42(w,t);
   t.owner20=a.pct===100?'Privébezit · jij':'Consortium · jij hebt de meerderheid';
   t.policy21??={style:t.style,vision:'Balans',goal:'Opbouwen',transfer:null,cap:null,relation:50};
  }else{
-  if(z.active===t.id){z.active=null;delete t.policy21}
+  if(z.active===t.id){
+   if(w.unemployed20||w.club!==t.id)talent29.leaveScouts42(w,t);
+   z.active=null;delete t.policy21;delete t.desk42;delete t.offers22
+  }
   t.owner20=a.old;
  }
  if(!a.pct)delete z.portfolio[t.id];
+}
+// A full block may need a new buyer. Identical circumstances within
+// the season produce the same mandate. Reopening the dialog never draws
+// new investors, adds to club funds or changes an existing valuation.
+function takeover42(w,t){
+ const a=w.owner21?.portfolio?.[t?.id];
+ if(!a||w.teams[t.id]!==t||a.pct<=50||t.insolvent22||w.finished||w.custom)return null;
+ const v=ownerValue21(w,t),investor=modWorldCoachFinance.investors(w,t,v);
+ if(!investor.unlocked||!v.value)return null;
+ const r=modCoreRandom.random(modCoreRandom.hash([w.seed,t.id,w.year,'overnamemandaat'].join('/')));
+ const capital=modWorldFinance.round9(investor.cash+(w.owner21.market42||0));
+ const room=Math.max(0,v.income-v.shortfall);
+ const support=Math.max(0,t.support20||0)/100;
+ const pressure=Math.tanh((v.due+v.shortfall)/Math.max(1,v.value));
+ const proceeds=v.ground+v.players+Math.max(0,t.cash)-v.due;
+ const opportunity=room*(.4+support+r())+proceeds*(.55+.4*r());
+ const offer=Math.min(capital,Math.floor(Math.min(v.value,opportunity)*(1-.4*pressure)*a.pct/100));
+ return {pct:a.pct,capital,sale:Math.max(0,offer),year:w.year};
+}
+function sellControl42(w,t,expected){
+ const q=takeover42(w,t);
+ if(!q||!q.sale||expected!==q.sale)return 'Er is geen geldig overnamebod voor dit bedrag.';
+ const z=w.owner21,stake=z.portfolio[t.id];
+ const investor=modWorldCoachFinance.investors(w,t,ownerValue21(w,t));
+ if(!ownerEntry21(w,t,q.sale,'Verkoop '+q.pct+'%'))return 'De koopsom kon niet worden geboekt.';
+ // Spend local buyers' savings first. Any balance comes out of a
+ // separate acquisition fund. Neither payment enters the club treasury.
+ const local=Math.min(q.sale,investor.cash);
+ modWorldCoachFinance.transfer(w,t,-local,investor.cash);
+ z.market42=modWorldFinance.round9((z.market42||0)-(q.sale-local));
+ (z.acquisitions42??=[]).push({...q,id:t.id,day:w.day});
+ stake.pct=0;stake.old='Investeringsgroep';chair21(w,t);z.refused[t.id]=w.year;
+ news20(w,'Bestuur',t.name+' is overgenomen. Het nieuwe bestuur respecteert de lopende contracten.',t.id);
+ return 'Je hele belang is verkocht voor '+modWorldMarket.cash(q.sale)+'.';
 }
 function tradeOwner21(w,t,qty,bid){
  if(!t||w.teams[t.id]!==t||w.custom||!Number.isInteger(qty)||!qty)return 'Kies een heel percentage.';
@@ -3151,34 +3376,77 @@ function tradeOwner21(w,t,qty,bid){
  if(stake>50&&held<=50)news20(w,'Bestuur',t.name+' krijgt een nieuwe meerderheidsaandeelhouder.',t.id);
  return 'Je bezit nu '+stake+'%. De verkoper ontvangt de koopsom.';
 }
-function ownerDividend21(w,t){
- const a=w.owner21?.portfolio?.[t.id],b=t.ledger;
- if(!a||!b||a.pct<=50&&t.board20.growth>.53||t.salaryDue22||t.playerDue11||t.watch11?.level>=3||a.since>=w.year||t.dividend21===w.year||t.licence?.years||t.cash<=0||t.debt20>0||b.year!==w.year-1||w.finished)return 0;
- // Do not distribute capital inflows, loan proceeds or unearned passes.
+function dividendLimit42(w,t){
+ const b=t.ledger;
+ if(!b||b.year!==w.year-1||w.finished||w.custom||t.insolvent22||t.pending22||t.owner20==='Ledenvereniging'||
+    t.salaryDue22||t.playerDue11||t.watch11?.level>=3||t.dividend21===w.year||t.licence?.years||t.cash<=0||t.debt20>0)return 0;
+ // Deposits, principal and advance tickets are not distributable profit.
  const profit=b.balance9?.profit??((b.net||0)-(b.ownerCapital21||0)-(b.takeover20||0)-(b.investor||0)-(b.rescue||0)-Math.max(0,b.principal20||0)-(b.liquidation||0));
+ if(!(profit>0))return 0;
  const v=ownerValue21(w,t),plan=modWorldFinance.budgetForecast(w,t);
- const room=Math.min(t.cash,plan.closing)-v.due-plan.payroll*.5-plan.maintenance;
- return Math.max(0,Math.floor(Math.min(profit*(.16+.2*t.board20.business),room*.35)));
+ const liabilities=Math.max(v.due,modWorldFinance.dueNow42(w,t));
+ const room=Math.min(t.cash-liabilities,plan.prudent29)-plan.payroll*.5-plan.maintenance;
+ return Math.max(0,Math.floor(Math.min(profit,room)));
+}
+function ownerDividend21(w,t){
+ const a=w.owner21?.portfolio?.[t.id];
+ if(!a||a.since>=w.year)return 0;
+ return a.pct>50?dividendLimit42(w,t):distribution42(w,t);
+}
+function distribution42(w,t){
+ const b=t.board20;
+ // A return to shareholders competes with the next investment cycle.
+ const appetite=Math.max(0,(b.business+b.finance-b.investment-b.growth)/2);
+ return appetite?Math.floor(dividendLimit42(w,t)*appetite+1e-8):0;
+}
+function payDividend42(w,t,payout){
+ const pct=pct21(w,t.id),share=modWorldFinance.round9(payout*pct/100);
+ const cash=w.owner21?.investors34?.[t.id]??0;
+ const other=modWorldFinance.round9(payout-share);
+ if(!Number.isSafeInteger(Math.round((cash+other)*1000))||
+    share&&!ownerEntry21(w,t,share,'Dividend'))return false;
+ if(other)modWorldCoachFinance.transfer(w,t,other,cash);
+ post20(t,'dividend21',-payout);t.cash=modWorldFinance.round9(t.cash);t.dividend21=w.year;
+ return true;
+}
+function shareholderDay42(w,t){
+ const a=w.owner21?.portfolio?.[t.id];
+ if(w.teams[t.id]!==t||w.day!==1||t.policy21||a&&(a.pct>=50||a.since>=w.year))return;
+ const payout=distribution42(w,t);
+ if(!payout||!payDividend42(w,t,payout))return;
+ // Some holders retain their share of the distribution for this club;
+ // others commit it to acquiring a new interest. Never pledge it twice.
+ const others=modWorldFinance.round9(payout-modWorldFinance.round9(payout*(a?.pct||0)/100));
+ modWorldCoachFinance.allot42(w,t,modWorldFinance.round9(others*(1-t.board20.investment)));
+}
+function invest42(w,t,n,external=false){
+ if(!t||w.teams[t.id]!==t||t.insolvent22||w.custom||!Number.isSafeInteger(n)||n<=0)return false;
+ if(external){
+  const cash=w.owner21?.investors34?.[t.id]??0;
+  if(t.policy21||pct21(w,t.id)>=50||t.owner20==='Ledenvereniging'||n>cash||
+    !modWorldCoachFinance.transfer(w,t,-n,cash))return false;
+ }else if(pct21(w,t.id)<=50||w.owner21.active!==t.id||!ownerEntry21(w,t,-n,'Kapitaalstorting'))return false;
+ post20(t,'ownerCapital21',n);t.cash=modWorldFinance.round9(t.cash);clearArrears11(w,t);
+ return true;
 }
 function ownerFund21(w,t,mode,n){
  const a=w.owner21?.portfolio?.[t?.id];
  if(!a||w.teams[t.id]!==t||t.insolvent22)return 'Je bezit geen actieve aandelen.';
  if(mode==='dividend'){
-  if(a.pct<=50&&t.board20.growth>.53)return 'De meerderheid houdt de winst in voor de groei van de club.';
-  const payout=ownerDividend21(w,t),share=payout*a.pct/100;
-  if(!payout||!ownerEntry21(w,t,share,'Dividend'))return 'Geen uitkeerbare winst of onvoldoende vrije kas.';
-  const investors=modWorldCoachFinance.investors(w,t,ownerValue21(w,t));
-  modWorldCoachFinance.transfer(w,t,payout-share,investors.cash);
-  post20(t,'dividend21',-payout);t.dividend21=w.year;
+  const limit=ownerDividend21(w,t);
+  if(n!=null&&(!Number.isSafeInteger(n)||n<0||n>limit||a.pct<=50&&n&&n!==limit))return 'Kies een geldige uitkering binnen de beschikbare winst.';
+  const payout=n||limit,share=modWorldFinance.round9(payout*a.pct/100);
+  if(!payout||!payDividend42(w,t,payout))return 'Geen uitkeerbare winst of onvoldoende vrije kas.';
   return 'Dividend ontvangen · '+modWorldMarket.cash(share)+'.';
  }
  if(a.pct<=50||!Number.isSafeInteger(n)||n<=0)return 'Een meerderheid en een positief bedrag zijn nodig.';
  if(mode==='debt'){
-  if(n>(t.debt20||0)||n>t.cash)return 'Afbetaling is hoger dan de schuld of clubkas.';
+  const due=modWorldFinance.dueNow42(w,t)+(t.salaryDue22||0)+(t.playerDue11||0);
+  if(n>(t.debt20||0)||n>t.cash-due)return 'Betaal eerst opeisbare termijnen en achterstallige lonen. Controleer ook de restschuld.';
   modWorldFinance.accrue10(w,t);post20(t,'principal20',-n);t.debt20-=n;return t.debt20?'Extra aflossing geboekt.':'Lening afgelost. Opgebouwde rente volgt bij de jaarafsluiting.';
  }
- if(mode!=='inject'||!ownerEntry21(w,t,-n,'Kapitaalstorting'))return 'Controleer je persoonlijke vermogen.';
- post20(t,'ownerCapital21',n);modWorldFinance.settlePlayers11(w,t);settleSalary22(w,t);return 'Het bedrag is als eigen vermogen geboekt, zonder extra aandelen.';
+ if(mode!=='inject'||!invest42(w,t,n))return 'Controleer je persoonlijke vermogen.';
+ return 'Het bedrag is als eigen vermogen geboekt, zonder extra aandelen.';
 }
 function openingOwner21(w,country){
  const id='c'+(272+(w.owner21?.foundings.length||0)),rating=bound20(Math.round(w.strength[country][4]-4),22,78);
@@ -3193,6 +3461,12 @@ function openingOwner21(w,country){
  const running=expenses.operating+expenses.maintenance+Math.round(base*(.008+t.manager*.000067))+pay-accrual10(pay,portion11(w));
  return {club:t,fees,running,cost:Object.values(fees).reduce((a,b)=>a+b,0)}
 }
+const cuts42=['Banen','Dwars','Helften','Diagonaal','Effen'];
+function validKit42(k){
+ return cuts42.includes(k.pattern)&&cuts42.includes(k.awayPattern42)&&['Rond','Ruit','Schild'].includes(k.shape)&&
+  [k.colour,k.trim,k.away,k.awayTrim42].every(c=>typeof c==='string'&&/^#[a-f0-9]{6}$/i.test(c))&&
+  k.colour.toLowerCase()!==k.trim.toLowerCase()&&k.away.toLowerCase()!==k.awayTrim42.toLowerCase();
+}
 function foundOwner21(w,config){
  const z=owner21(w);
  if(w.custom||z.active||w.finished)return 'Oprichten kan tijdens het seizoen zonder ander meerderheidsbelang.';
@@ -3202,9 +3476,13 @@ function foundOwner21(w,config){
  const short=String(config.short||name.slice(0,3)).trim().toUpperCase(),stadium=String(config.stadium||place+' Park').trim(),away=config.away||trim;
  if(!allowed.test(name)||!allowed.test(place)||!allowed.test(stadium)||!/^([\p{L}0-9]){2,5}$/u.test(short)||Object.values(w.teams).some(t=>t.name.toLowerCase()===name.toLowerCase()))return 'Kies een unieke naam, 2–5 letters voor je afkorting, een plaats en een stadionnaam.';
  if(![colour,trim,away].every(x=>/^#[0-9a-f]{6}$/i.test(x))||colour.toLowerCase()===trim.toLowerCase())return 'Kies twee verschillende clubkleuren.';
+ const kit={colour,trim,away,awayTrim42:config.awayTrim42||colour,shape:config.shape||'Schild',
+  pattern:config.pattern||'Banen',awayPattern42:config.awayPattern42||config.pattern||'Banen'};
+ if(!validKit42(kit))return 'Kies voor elk tenue een geldig ontwerp en een afwijkende accentkleur.';
  const {club:t,cost,fees}=openingOwner21(w,country),id=t.id;
  if(!Number.isSafeInteger(capital)||capital<cost||!ownerEntry21(w,{name,id},-capital,'Oprichting'))return 'Investeer minimaal '+modWorldMarket.cash(cost)+' uit je eigen banksaldo voor de drie basisvoorzieningen en de eerste bondslicentie.';
- w.teams[id]=t;t.name=name;t.short=short;t.founded21={year:w.year,day:w.day,place,colour,trim,mark,short,stadium,away,shape:config.shape||'Schild',pattern:config.pattern||'Banen',fees};
+ w.teams[id]=t;t.name=name;t.short=short;t.founded21={year:w.year,day:w.day,place,...kit,mark,short,stadium,fees};
+ if(config.wait42===true)t.founded21.wait42=w.year;
  modWorldFacilities.openSite(t);modWorldFinance.openBooks(t);post20(t,'ownerCapital21',capital);post20(t,'stadium9',fees.bondslicentie-cost);
  post20(t,'licence9',-fees.bondslicentie);t.licenceYear9=w.year;t.start9=0;
  init17(w);init20(w);modWorldBirthdays.birthdays(w,true);
@@ -3213,23 +3491,55 @@ function foundOwner21(w,config){
  t.boss20.caretaker21=true;
  t.manager=modWorldCoachMarket.entrant25(w,t.boss20.id);
  t.boss20.deal21=interimContract22(w,t);stockMark22(w,id);hall32.sync(w);
+ t.founded21.opening42=modWorldSeasonRecord.heritage42(w,t);
  news20(w,'Bestuur',name+' uit '+place+' is opgericht en werft de eerste spelers.',id);
  return 'Club opgericht. De bondslicentie en de drie basisvoorzieningen zijn betaald. Stel je selectie samen.';
 }
-// An owner can still be employed elsewhere. Do not mix the clubs' offers.
+// The controlled club may be different from the employer. Both have a
+// human desk. Holding shares without control does not create one.
+function controls42(w,t){
+ const id=typeof t==='string'?t:t?.id;
+ return !!id&&(w.owner21?.active===id||!w.unemployed20&&(w.club===id||w.employer22===id));
+}
+// Only desk-specific fields move with the role. All other changes, including
+// deadlines, fees and the single player registry, belong to the same world.
+// The view never goes to IndexedDB or to a worker.
+const source42=new WeakMap();
+const world42=w=>source42.get(w)||w;
+const deskKeys42=['incoming','inbox28','news28','watchlist','scout','reports15','pitches28','foreignBids42'];
+function office42(w,t){
+ w=world42(w);
+ if(!t||w.teams[t.id]!==t||t.id!==w.owner21?.active)return null;
+ if(!w.unemployed20&&t.id===w.club)return w;
+ const state=t.desk42??={watchlist:[],incoming:null};
+ const extra={club:t.id,unemployed20:null,employer22:w.unemployed20?t.id:w.club,
+  otherBids14:w.unemployed20?null:{club:w.club,offers:w.offers,bidLog:w.bidLog??=[]}};
+ t.offers22??=[];t.bidLog22??=[];
+ const key=k=>k==='offers'?'offers22':k==='bidLog'?'bidLog22':k;
+ const owner=k=>k==='offers'||k==='bidLog'?t:deskKeys42.includes(k)?state:Object.hasOwn(extra,k)?extra:w;
+ const view=new Proxy(w,{
+  get:(_,k)=>owner(k)[key(k)],
+  set(_,k,v){owner(k)[key(k)]=v;return true},
+  deleteProperty(_,k){return delete owner(k)[key(k)]},
+  ownKeys:()=>[...new Set([...Object.keys(w),...Object.keys(extra),...deskKeys42])],
+  getOwnPropertyDescriptor:(_,k)=>({configurable:true,enumerable:true,writable:true,value:owner(k)[key(k)]})
+ });
+ source42.set(view,w);return view;
+}
 function ownerDesk22(w,t,fn){
- if(!t||t.id!==w.owner21?.active||w.finished)return false;
- const separate=w.unemployed20||w.club!==t.id;
- const desk=separate?{...w,otherBids14:w.unemployed20?null:{club:w.club,offers:w.offers,bidLog:w.bidLog??=[]},employer22:w.unemployed20?t.id:w.club,club:t.id,offers:t.offers22??=[],incoming:null,scout:null,watchlist:[],bidLog:t.bidLog22??=[],unemployed20:null}:w;
+ const desk=!w.finished&&office42(w,t);
+ if(!desk)return false;
  const value=fn(desk);
- if(separate){for(const k of ['forward14','tenders28','pitches28','inbox28','deals'])if(desk[k]!==undefined)w[k]=desk[k];
-  t.offers22=desk.offers;t.bidLog22=desk.bidLog;w.news=desk.news;w.moves=desk.moves}
- if(t.pending22&&t.roster.length>=5)modWorldCompetitions.enrol22(w,t);
+ if(t.pending22&&t.roster.length>=5)modWorldCompetitions.enrol22(world42(w),t);
  return value
 }
 function ownerDay22(w){
  const t=w.teams[w.owner21?.active];if(!t)return;
- if(t.offers22?.length&&(w.unemployed20||w.club!==t.id))ownerDesk22(w,t,d=>modWorldMarket.settleOffers(d));
+ if(w.unemployed20||w.club!==t.id){
+  const desk=office42(w,t);
+  if(desk.offers.length||desk.scout)modWorldMarket.settleOffers(desk);
+  modWorldIncoming.reviewInterest(desk);
+ }
  if(t.pending22&&t.roster.length>=5)modWorldCompetitions.enrol22(w,t)
 }
 function directionOwner21(w,t,vision){
@@ -3249,8 +3559,7 @@ function ownerStrategy21(w,t,plan){
  if(!p||w.owner21?.active!==t.id||w.finished)return 'Geen mandaat tijdens de afsluiting.';
  if(!['Opbouwen','Tophelft','Promotie','Europa','Handhaving'].includes(plan.goal)||['Europa'].includes(plan.goal)&&t.division!==0||plan.goal==='Promotie'&&!t.division||['Handhaving','Tophelft'].includes(plan.goal)&&t.division===4)return 'Kies een doel dat past bij het niveau.';
  if(!['power','aim','mass','stamina',''].includes(plan.focus)||![.22,.5,.78].includes(plan.style)||![plan.transfer,plan.cap].every(x=>Number.isSafeInteger(x)&&x>=0))return 'Controleer de financiële kaders.';
- const b=modWorldFinance.budgetForecast(w,t);
- if(plan.transfer>Math.max(0,Math.floor(t.cash-ownerValue21(w,t).due))||plan.cap>Math.max(Math.ceil(b.payroll),Math.floor(b.income+Math.max(0,t.cash)*.5)))return 'Reserveer genoeg voor schulden, termijnen en lonen.';
+ if(![plan.transfer,plan.cap].every(x=>Number.isSafeInteger(x*1000)))return 'Controleer de financiële kaders.';
  const prev=t.hire21;
  if(prev&&!prev.breached&&(plan.transfer<prev.budget||Math.abs(plan.style-prev.style)>.45||plan.goal!==prev.goal&&prev.freedom>1)){
   prev.breached=true;p.relation=Math.max(0,p.relation-15);
@@ -3261,7 +3570,8 @@ function ownerStrategy21(w,t,plan){
  if(t.boss20.id==='me')t.style=plan.style;
  return 'Kaders vastgelegd. De trainer bewaakt de speelwijze. Bestaande contracten blijven geldig.';
 }
-function withinOwner21(t,fee,extra,w=null){
+function withinOwner21(t,fee,extra,w=null,delegated=false){
+ if(w?.owner21?.active===t.id&&!delegated)return true;
  const p=t.policy21;if(!p)return true;
  const prepaid=t.deposits14?.reduce((s,x)=>s+x.fee,0)||0;
  return (p.transfer==null||fee+(t.flows?.signings||0)+prepaid<=p.transfer)&&(p.cap==null||
@@ -3310,10 +3620,10 @@ function ownerCandidates21(w,t,from=null){
 // create an extra caretaker with an invented one-day employment record.
 function releaseOwnerCoach(w,t){
  const old=t.boss20,c=old.deal21,price=modWorldCoachFinance.severance(w,c);
- if(t.cash<price)return 'De afkoopsom past niet in de clubkas.';
+ if(t.cash-modWorldFinance.dueNow42(w,t)<price)return 'De afkoopsom past niet in de clubkas.';
  if(c){
   const due=dueSalary10(w,c,portion11(w));
-  if(t.cash<price+due)return 'Er is onvoldoende ruimte voor de eindafrekening.';
+  if(t.cash-modWorldFinance.dueNow42(w,t)<price+due)return 'Er is onvoldoende ruimte voor de eindafrekening.';
   payroll21(w,portion11(w),t);
   modWorldCoachFinance.exit(w,t,c,false)
  }
@@ -3355,18 +3665,21 @@ function offerOwner21(w,t,id,pay,freedom,years=2,move=null){
   if(pay<o.pay)return 'Ik wil minimaal '+modWorldMarket.cash(o.pay)+' per jaar.';
  }
  const replacing=t.boss20.id==='me',agreement=w.private21?.contract;
- if(replacing&&(w.day!==0||w.jobOffer?.signed))return 'Draag je trainersrol over op dag één van de voorbereiding.';
- const c0=t.boss20.deal21;
+ if(replacing&&w.jobOffer?.signed)return 'Er is al een volgende aanstelling vastgelegd.';
+ const c0=replacing?agreement:t.boss20.deal21;
  const exit=replacing||t.boss20.caretaker21?0:modWorldCoachFinance.severance(w,c0);
- const due0=c0&&!replacing?dueSalary10(w,c0,portion11(w)):0;
+ const due0=c0?dueSalary10(w,c0,portion11(w)):0;
  const upfront=o.sign+exit+o.buyout,consent=coachPermit11(w,t,upfront,pay);
  if(!consent.ok)return consent.reason;
- const room=modWorldFinance.round9(t.cash-due0-(t.salaryDue22||0)-(t.playerDue11||0));
- if(room<modWorldFinance.round9(upfront+pay-accrual10(pay,portion11(w))))return 'Te weinig ruimte voor de afkoopsom, het salaris en de eindafrekening.';
+ const room=modWorldFinance.round9(t.cash-due0-(t.salaryDue22||0)-(t.playerDue11||0)-modWorldFinance.dueNow42(w,t));
+ if(room<upfront)return 'Te weinig kasgeld voor de afkoopsom, het tekengeld en de eindafrekening.';
  if(src&&!modWorldCoachMarket.acceptsMove(w,t,src,{pay,freedom,years}))return decline('Ik blijf liever bij '+src.name+'.');
  if(replacing){
   // A voluntary handover has no recruiting club. The inter-club
   // buyout is not a personal early departure penalty.
+  if(agreement)payroll21(w,portion11(w),t);
+  const recent=t.boss20.record22?.at(-1);
+  if(recent?.year===w.year&&recent.club===t.id){recent.shared=true;recent.end34=w.day}
   const reason='Overdracht aan hoofdtrainer';
   if(agreement)w.private21.contracts.unshift({...agreement,ended:w.year,endDay34:w.day,reason});
   for(const a of w.private21.promises)if(!a.result&&a.club===t.id)a.result='Einde dienstverband';
@@ -3375,7 +3688,11 @@ function offerOwner21(w,t,id,pay,freedom,years=2,move=null){
   (t.boss20.jobs??=[]).push(t.id);
   w.unemployed20={year:w.year,day:w.day,rep:modWorldJobs.reputation17(w),rating:t.manager,boss:t.boss20};
   (w.jobHistory??=[]).push({year:w.year,day:w.day,from:t.id,to:null,rating:t.manager,reason});
-  modWorldJobs.clearDesk(w);
+  t.desk42=Object.fromEntries(deskKeys42.filter(k=>w[k]!=null).map(k=>[k,w[k]]));
+  t.offers22=w.offers;t.bidLog22=w.bidLog||[];w.offers=[];w.bidLog=[];
+  for(const k of deskKeys42)delete w[k];
+  const listings=w.saleListings,leads=w.follow28;
+  modWorldJobs.clearDesk(w);w.saleListings=listings;if(leads)w.follow28=leads;
  }else{
   const error=releaseOwnerCoach(w,t);if(error)return error;
  }
@@ -3412,7 +3729,6 @@ function extendCoach22(w,t,pay,years){
  if(modWorldJobs.declinesRenewal(w,t,{pay,years,freedom:c.freedom}))return 'Het sportieve perspectief en de voorwaarden overtuigen me nog niet.';
  const consent=coachPermit11(w,t,0,pay);
  if(!consent.ok)return consent.reason;
- if(t.cash<pay)return 'Het nieuwe jaarloon is nu niet gedekt.';
  c.renew22={start:w.year+1,years,pay};c.until=w.year+years;
  return 'Verlengd tot en met seizoen '+c.until+'. Het nieuwe loon geldt vanaf volgend seizoen.';
 }
@@ -3426,14 +3742,17 @@ function ownerSelf21(w,t,review=false){
  const proposal={...draftCoach21(w,future),signed34:[w.year,w.day]};
  const consent=coachPermit11(w,t,exit,proposal.pay);
  if(!consent.ok)return consent.reason;
- if(t.cash<exit+due)return 'Er is onvoldoende ruimte voor de eindafrekening.';
+ if(t.cash-modWorldFinance.dueNow42(w,t)<exit+due)return 'Er is onvoldoende ruimte voor de eindafrekening.';
  if(review)return {proposal,exit,due,boss:t.boss20.id};
  const error=releaseOwnerCoach(w,t);if(error)return error;
+ const listings=w.saleListings,leads=w.follow28;
  modWorldJobs.changeEmployer(w,t.id,false,true);
+ w.saleListings=listings;if(leads)w.follow28=leads;
  t.coachAppointment.reason=w.jobHistory.at(-1).reason='Eigenaar en trainer';
  for(const r of modWorldCoachTalk.active(w)){r.state='Teruggetrokken';r.closed=w.day}
  delete w.jobOffer;delete w.private21.available34;
- w.offers=t.offers22||[];t.offers22=[];
+ w.offers=t.offers22||[];t.offers22=[];w.bidLog=t.bidLog22||[];delete t.bidLog22;
+ Object.assign(w,t.desk42);delete t.desk42;
  w.private21.contract=proposal;
  modWorldBoard.clubObjective(w);w.target=t.assignment.place;
  modWorldCoachFinance.start(w,t,proposal);
@@ -3482,9 +3801,8 @@ function talkOwner21(w,t,key,id){
   msg='Mijn voorkeur is '+({aim:'precisie',mass:'massa',stamina:'conditie',power:'schotkracht'})[need.attr]+'. '+(yes?'Ik neem je voorstel mee in de zoektocht.':'Ik wil eerst dat tekort oplossen.');
  }else if(key==='sale'){
   if(!player||player.loan)return 'Kies een eigen speler.';
-  if(!canRelease11(w,t,player))return 'Ik moet na een verkoop vijf inzetbare spelers overhouden.';
-  if(yes)player.available20=w.year;
-  msg=player.name+(yes?' mag weg bij een goed bod.':' blijft belangrijk. Ik wil een vervanger voor ik een verkoop overweeg.');
+  if(!canRelease11(w,t,player))return 'Deze speler kan contractueel niet worden verkocht.';
+  msg=player.name+(yes?' kan volgens mij weg bij een goed bod. Jij beslist over de transferlijst.':' blijft belangrijk. Ik wil eerst een vervanger.');
  }else if(key==='team'){
   msg=angry.length?'Ik maak me zorgen over '+angry.map(a=>a.name).join(', ')+'. Laten we de rollen herzien.':'De sfeer is rustig. Er zijn '+t.roster.filter(a=>a.contract===1).length+' aflopende contracten.';
  }else if(key==='future'){
@@ -3498,9 +3816,12 @@ function talkOwner21(w,t,key,id){
   msg=form.length?pts+' punten uit de laatste '+form.length+' duels. '+(['Promotie','Europa'].includes(p.goal)&&q<w.strength[t.country][t.division]?'De ambitie ligt hoog voor deze selectie.':'Ik werk verder aan '+p.goal.toLowerCase()+'.'):'Ik heb nog geen resultaten om te beoordelen.';
  }else if(key==='player'){
   if(!player)return 'Kies een speler.';
-  msg=player.name+' · '+(player.seasonStats?.games||0)+' duels en '+(player.seasonStats?.goals||0)+' goals. '+(player.fit<76?'Eerst herstellen.':overall(player)>q?'Een dragende kracht.':'Er is concurrentie voor zijn plek.');
+  const route=modWorldRecruitment.minutes42(w,t,player);
+  msg=player.name+' · '+(player.seasonStats?.games||0)+' duels en '+(player.seasonStats?.goals||0)+' goals. '+
+    (player.fit<76?'Eerst herstellen. ':'')+'Ik zie hem als '+roles17[route.role].toLowerCase()+
+    (player.mood17?.role>route.role?'. De beloofde rol ligt hoger. Ik kies zelf wie speelt.':'.');
  }else{
-  msg=p.transfer==null?'Ik mag binnen de clubbegroting handelen.':t.hire21&&p.transfer<t.hire21.budget?'Mijn beloofde budget ontbreekt. Dit schaadt ons vertrouwen.':'Ik werk met de afgesproken ruimte. Ik houd rekening met de lopende verplichtingen.';
+  msg=t.hire21&&p.transfer<t.hire21.budget?'Mijn beloofde budget ontbreekt. Dit schaadt ons vertrouwen.':talent29.delegated42(w,t)?'Ik kan onze eigen jeugd een eerste profcontract bieden binnen de afgesproken kaders. Voor alle andere contracten beslis jij.':'Ik adviseer je over de selectie. Jij beslist over alle contracten.';
  }
  if(['team','player','budget','result','future'].includes(key))reply='toelichting';
  else if(!['preview','report','credit','question'].includes(key))change=yes?1:-3;
@@ -3520,7 +3841,11 @@ function ownerDay21(w){
 }
 function ownerYear21(w,t,pos){
  const z=w.owner21;
- if(t.licence?.action==='bankrupt'&&z?.investors34)delete z.investors34[t.id];
+ if(t.licence?.action==='bankrupt'&&z?.investors34&&w.teams[t.id]===t){
+  // Equity was lost. Uncommitted private funds do not belong to the estate.
+  modWorldCoachFinance.allot42(w,t,z.investors34[t.id]);
+  delete z.investors34[t.id];
+ }
  if(!z||!z.portfolio[t.id])return;
  if(t.licence?.action==='bankrupt'){
   z.portfolio[t.id].pct=0;chair21(w,t);delete t.hire21;
@@ -3541,6 +3866,8 @@ function ownerYear21(w,t,pos){
  if(pos.next!==pos.division)p.goal='Opbouwen';
  if(t.boss20.id==='me')return;
  const retiring=modWorldCoachMarket.retiring25(w,t.boss20);
+ // A fixed-term contract still binds the coach. With an expiring contract
+ // the manager can reject a renewal for sporting or personal reasons.
  if(retiring||!t.boss20.caretaker21&&t.boss20.deal21?.until<=w.year){
   const boss=t.boss20;
   if(!retiring)w.globe20.coaches.push({...boss,rating:t.manager,style:t.style,jobs:[...(boss.jobs||[]),t.id],lastPay41:boss.deal21?.pay,deal21:null});
@@ -3659,7 +3986,7 @@ function league41(w,t,p,source,u=persona20(p),wait=source?0:searchYears41(w,p)){
 function nextSeason41(w,t,source,purpose){
  // A temporary loan ends this season. An agreed purchase option or
  // deferred signing binds the player for the following one.
- return purpose==='option'||!['loan','academy'].includes(purpose)&&!!(source&&source!==t&&modWorldMarket.deferred14(w,source.id));
+ return purpose==='option'||purpose==='expiry'||!['loan','academy'].includes(purpose)&&!!(source&&source!==t&&modWorldMarket.deferred14(w,source.id));
 }
 function levelChoice41(w,t,p,u=persona20(p),closing=false,league=league41(w,t,p,t,u),europe=europe41(w,t,p,t,closing,false,u)){
  const m=p.mood17;
@@ -3678,20 +4005,31 @@ function levelChoice41(w,t,p,u=persona20(p),closing=false,league=league41(w,t,p,
  const missed=m.failedPromotion42||p.rel21?.failedPromotion41;
  const doubt=missed?missed.weight/Math.max(1,year-missed.year):0;
  const belief=pact?(m.promise20.hard?5:2)*u.patience*trust/(60*(1+doubt)):0;
- const bidding=w.incoming?.id===p.id||w.inbox28?.some(o=>o.id===p.id)||w.tenders28?.some(o=>o.id===p.id)||
+ const bidding=modWorldIncoming.both42(w).some(o=>o.id===p.id)||w.tenders28?.some(o=>o.id===p.id)||w.crossBids42?.some(o=>o.id===p.id)||
   w.offers?.some(o=>o.id===p.id)||w.teams[w.owner21?.active]?.offers22?.some(o=>o.id===p.id);
  const offers=bidding?agent28(w,t,p,league,europe,u).offers:0;
  const continental=(closing||w.finished||w.day>=164?w.nextEntries41:w.entries)?.some(g=>g.includes(t.id));
  // A breakthrough is established by senior appearances and evidence.
  // A strong performance can matter even without a division change.
- const stage=w.strength[t.country]?.[t.division]??overall(p);
+ const stage=marketLevel42(w,t)??overall(p);
  const relative=Math.max(0,overall(p)-stage);
  const evidence=bound20((m.recent.length-3)/6)*share;
  const rise=evidence*relative*u.ambition*(.32+.46*bound20((p.life20?.form||0)/2));
+ // Wage arrears are booked per employer. Express them in weeks of its
+ // actual payroll. A forecast deficit is not a missed payment.
+ const delayed=(t.playerDue11||0)>0?t.playerDue11/Math.max(.001,t.roster.reduce((s,x)=>s+wage(x)*(x.loan?.share??1),0)):0;
+ const payment=Math.log1p(delayed)*(1.2+1.6*u.money+2*u.security);
+ const project=t.hire21?.breached&&t.policy21?.transfer<t.hire21.budget?u.ambition*(1+u.pro)*(1-trust/100)*2:0;
+ const target=t.policy21?.goal;
+ const missedTarget=closing&&((target==='Promotie'&&t.change20!==1)||(target==='Europa'&&!continental&&w.nextEntries41));
+ const setbackGoal=missedTarget&&!missed?u.ambition*(1+u.fight)*(1-u.patience)*2:0;
  const pressure=career+Math.max(0,rise-league.pressure)+Math.log1p(offers)*u.ambition*4+3*doubt-belief-
-   attachment-security-(trust-50)*.04-(continental?2:0);
- return {pressure,leave:europe.hard||league.hard||pressure>3,hard:europe.hard||league.hard,
-  cause:missed?'Gemiste promotiebelofte':drop?'Degradatie':europe.hard?'Champions League':offers?'Concreet aanbod':rise>league.pressure?'Doorbraak':'Competitieniveau'};
+   attachment-security-(trust-50)*.04-(continental?2:0)+payment+project+setbackGoal;
+ const cause=payment>Math.max(career,rise,3*doubt,project)?'Achterstallig spelersloon':
+   missed?'Gemiste promotiebelofte':drop?'Degradatie':europe.hard?'Champions League':
+   offers?'Concreet aanbod':setbackGoal?target==='Europa'?'Europees ticket gemist':'Promotiedoel gemist':
+   project>career?'Investering uitgebleven':rise>league.pressure?'Doorbraak':'Competitieniveau';
+ return {pressure,leave:europe.hard||league.hard||pressure>3,hard:europe.hard||league.hard,cause};
 }
 // The player's wish, formal request and club's promise are distinct.
  // Reaching a review date prompts a decision, never an automatic release.
@@ -3720,7 +4058,7 @@ function resolveDeparture42(w,t,p,reason,wait=false){
  if(!wait)delete m.sport41;
  if(['sale','leave','loan'].includes(p.rel21?.ask))delete p.rel21.ask;
  log20(w,p,wait?'Vertrek uitgesteld':'Vertrekwens afgerond',t.id,0,reason);
- if(!w.unemployed20&&w.club===t.id)modWorldMarket.note(w,p.name+' · '+reason);
+ if(controls42(w,t))modWorldMarket.note(w,p.name+' · '+reason);
 }
 function reviewLevel41(w,t,p,closing=false){
  const m=p.mood17;
@@ -3729,7 +4067,9 @@ function reviewLevel41(w,t,p,closing=false){
  if(choice.leave){
   if(!m.sport41||!m.departure42){
    if(m.request!=='Transfer')w.requests17=(w.requests17||0)+1;
-   m.state=3;departure42(w,t,p,choice.cause,true);
+   m.state=3;
+   const d=departure42(w,t,p,choice.cause,choice.cause!=='Achterstallig spelersloon');
+   if(d&&choice.cause==='Achterstallig spelersloon'){d.noRenew=true;m.request=d.request='Transfer'}
   }
   if(m.departure42?.status==='paused'){
    m.departure42.status='open';m.departure42.noRenew=true;
@@ -3746,6 +4086,14 @@ function reviewLevel41(w,t,p,closing=false){
  if(m.sport41&&!m.departure42)departure42(w,t,p,'Eerder vertrekverzoek',true);
  const d=m.departure42;
  if(!d||d.status==='closed')return;
+ if(d.cause==='Achterstallig spelersloon'){
+  if(t.playerDue11>0)return;
+  if(relations21.bond(t,p)>=d.trust||u.security+u.loyal>u.money){
+   resolveDeparture42(w,t,p,'De loonachterstand is ingelopen.');
+   if(!m.run)m.state=0;
+   return;
+  }
+ }
  if(m.promise20?.kind==='promotion'){
   if(d.status==='open')resolveDeparture42(w,t,p,'Ik wacht de promotie af.',true);
   if(!m.run)m.state=0;
@@ -3785,16 +4133,15 @@ function fitRole(t,p){
 function reset17(p,role,club,year){
  p.mood17={club,role,year,recent:[],state:0,run:0,eligible:0,minutes:0};
 }
-function initialWage12(t,p,role=fitRole(t,p)){
- // Existing contracts reflect a prior negotiation. The remaining term
- // and career stage determine how far past pay can lag current skill.
- const seniority=Math.tanh((p.age-23)/5),elapsed=Math.max(0,4-p.contract);
+function initialWage12(t,p,role=fitRole(t,p),elapsed=0){
+ // Time since signing matters. A fresh short deal is not an old long one.
+ const seniority=Math.tanh((p.age-23)/5);
  const ageAtSigning=p.age-elapsed,security=elapsed*(.5-trait17(p,'zeker'));
  const background=(ageAtSigning<21?-.046:ageAtSigning>29?.026:0)*elapsed;
  return euros17(base17(p)*Math.exp(.035*seniority+.023*(role-4)+background+
   .26*(trait17(p,'loon')-.5)+.028*security));
 }
-function init17(w,legacy=false){
+function init17(w,legacy=false,history=null){
  if(!w.custom&&!w.roles20){
   w.roles20=1;const upgrade=v=>[0,2,3,5,7][v]??v;
   for(const t of Object.values(w.teams))for(const p of t.roster){
@@ -3809,7 +4156,7 @@ function init17(w,legacy=false){
    const role=fitRole(t,p);
    if(!p.mood17)reset17(p,role,t.id,w.year);
    if(!p.week17){
-    p.week17=legacy?wage(p):initialWage12(t,p,role);
+    p.week17=legacy?wage(p):initialWage12(t,p,role,history?.get(p)??0);
    }
   }
  }
@@ -3884,7 +4231,7 @@ function track17(w,t,p,fraction,minutes,started=false,injuredInMatch=false){
  }
  if(prev===m.state)return;
  if(m.state===3&&m.request)w.requests17=(w.requests17||0)+1;
- if(t.id!==w.club||w.unemployed20)return;
+ if(!controls42(w,t))return;
  const text=m.state===3&&!m.request?'is ontevreden over zijn situatie tot de overstap.':m.state===3?(m.request==='Verhuur'?'vraagt om verhuur.':'vraagt om een transfer.'):
   m.state<prev&&m.state?'ziet vooruitgang, maar heeft nog zorgen.':
   [m.request?'voelt zich beter, maar houdt zijn verzoek aan.':'is weer tevreden.', thin?'vraagt om meer speeltijd.':'wil zijn situatie bespreken.', thin?'is ontevreden over zijn rol.':'is ontevreden over zijn situatie.'][m.state];
@@ -3903,41 +4250,99 @@ function playTime(w,t,played,s,appeared){
  }
 }
 function searchYears41(w,p){
+ // A proposal conditional on expiry has no transfer fee, but the
+ // applicant is still employed. Older saves can have an incomplete
+ // release record. Respect a real registration on the free list.
+ if(p.contract>0&&p.free20==null&&!w.free?.includes(p))return 0;
  const departure=p.prior20&&p.life20?.events?.findLast(e=>e[0]===p.prior20.year&&e[3]===p.prior20.club&&
   (e[2]==='Contract afgelopen'||e[2]==='Faillissement'));
  // A release at the season boundary has zero search time on opening day.
  const elapsed=departure?.[2]==='Faillissement'?Math.min(1,departure[1]/end16(w)):Number(!!p.prior20);
- return Math.max(0,w.year-(p.free20??p.prior20?.year??w.year)+w.day/end16(w)-elapsed);
+ const duration=Math.max(0,w.year-(p.free20??p.prior20?.year??w.year)+w.day/end16(w)-elapsed);
+ if(!duration)return 0;
+ // Search time can increase the need for work, but the opportunity to
+ // wait for a better fit can outweigh the need for an immediate income.
+ const u=persona20(p);
+ return duration*bound20(1-u.patience+u.security+u.money+u.minutes-u.ambition);
+}
+function marketLevel42(w,t){
+ // An outside employer represents a separate local market. Sharing a
+ // country with a playable league does not grant that league's status.
+ return t.outside42?t.market42:w.strength[t.country]?.[t.division];
+}
+// Capture the outstanding request before exit() closes the old dossier.
+// A job at a lower level remains a sporting compromise at another club,
+// too. An unfulfilled salary claim or a lack of minutes is not a request
+// for a stronger league. European qualification has its own check.
+function previous42(w,t,p,division=t.division){
+ const previous={club:t.id,wage:wage(p),year:w.year};
+ const m=p.mood17,d=m?.departure42;
+ const external=t.outside42&&!d&&levelChoice41(w,t,p,persona20(p),true);
+ const wanted=m?.sport41&&(!d||d.status==='open')||external?.leave;
+ const cause=d?.cause??external?.cause;
+ if(!wanted||cause==='Champions League'||cause==='Achterstallig spelersloon')return previous;
+ const current=marketLevel42(w,t);
+ const played=t.outside42?current:w.strength[t.country]?.[division];
+ previous.higher41=true;
+ if(Number.isFinite(current))previous.level42=Math.max(played??current,current+step41(w,t,p));
+ return previous;
+}
+function opportunity42(w,path){
+ const calendar=modWorldCompetitions.leagueDays;
+ const dates=path.next?calendar.length:calendar.reduce((n,day)=>n+Number(day>=w.day),0);
+ return path.minutes/(90*Math.max(1,dates,path.games));
 }
 function outlook(w,t,p,source,search=source?0:searchYears41(w,p),
- league=league41(w,t,p,source,persona20(p),search),europe=europe41(w,t,p,source,nextSeason41(w,t,source)),purpose,u=persona20(p)){
+ league=league41(w,t,p,source,persona20(p),search),europe=europe41(w,t,p,source,nextSeason41(w,t,source)),purpose,u=persona20(p),access){
  const r=overall(p),m=p.mood17,role=fitRole(t,p);
- const rating=t.roster.length?mean17(t.roster.map(overall).sort((a,b)=>b-a).slice(0,5)):null;
- const strength=w.strength[t.country]?.[t.division]??rating;
+ const available=t.outside42?t.roster.filter(x=>!x.young42):t.roster;
+ const rating=available.length?mean17(available.map(overall).sort((a,b)=>b-a).slice(0,5)):t.market42??null;
+ const strength=marketLevel42(w,t)??rating;
  const rep=t.rep20;
- const home=p.nat===modDataNations.LEAGUE[t.country],returning=p.life20?.first===t.id||p.icon20===t.id;
+ const home=p.nat===(t.code||modDataNations.LEAGUE[t.country]),returning=p.life20?.first===t.id||p.icon20===t.id;
  const status=(rating??strength)*.47+strength*.20+t.prestige*.25+(rep?.world||strength)*.08+(home?u.home*.9:-(1-u.adapt)*.95)+(returning&&p.age>=29?u.loyal*4:0)+bound20((t.manager-(rating??strength))*.035,-1,1)+(t.cash<0?-u.security*2:0);
  const owner=source&&source!==t&&purpose!=='academy'?source:null,renew=source===t&&purpose!=='academy';
- const listed=!!owner&&modWorldPrices.position(w,owner,p).listed;
+ const listed=!!owner&&(owner.outside42?p.available20===w.year||m?.request==='Transfer':modWorldPrices.position(w,owner,p).listed);
  const settled=!!owner&&m?.state===0&&!listed&&(m.recent.length>=4?rate17(p)>=.65:m.role>=5&&trait17(p,'thuis')<.67);
  const blocked=m?.recent?.length>=5&&rate17(p)<.29;
  const need=!!(blocked||listed||m?.state>=2);
  const future=nextSeason41(w,t,source,purpose)||purpose!=='loan'&&(w.finished||w.day>=164);
  const elite=(future?w.nextEntries41:w.entries)?.some(g=>g.includes(t.id));
- const draw=status+hall32.value(w,t.boss20?.id,'p',p.id,true)*.015+(relations21.bond(t,p)-50)*.045+(elite?2:0)+Math.min(1.6,(t.facilities?.training||0)*.20);
+ const training=modWorldFacilities.effective(t,'training');
+ const draw=status+hall32.value(w,t.boss20?.id,'p',p.id,true)*.015+(relations21.bond(t,p)-50)*.045+(elite?2:0)+Math.min(1.6,Math.max(0,training-1)*.20);
  const ambition=u.ambition,loyal=u.loyal;
  const change=league.step,higher=owner?Math.max(0,step41(w,owner,p)-change):0;
  const move=renew?levelChoice41(w,t,p,u,false,league,europe):null;
- // Losing the contract does not instantly erase a wish to move up.
- // As real search time passes a return can become attractive again.
- const returnGap=!source&&p.prior20?.club===t.id&&p.prior20.higher41?change*ambition/(1+search*6):0;
- const diff=r-draw+returnGap+(renew?Math.max(0,move.pressure):league.pressure*.8+europe.pressure);
+ // Compare the new opportunity with the level the player was seeking.
+ // Count the stronger signal once. Old saves only knew the former club.
+ let pressure=league.pressure*.8;
+ const prior=!source&&p.prior20;
+ if(prior?.higher41&&!league.reason&&!europe.reason){
+  const gap=Number.isFinite(prior.level42)?Math.max(0,prior.level42-strength):prior.club===t.id?change:0;
+  pressure=Math.max(pressure,gap*ambition/(1+search*6));
+ }
+ const diff=r-draw+(renew?Math.max(0,move.pressure):pressure+europe.pressure);
  const allowance=6.1+5*(1-ambition)+
   (need&&!m?.sport41?4:0)+(m?.state===3&&!m.sport41?2:0)+(p.age>=31?2:0)+
   (source?Math.min(higher,5)*ambition:2+Math.log1p(search)*(5-3*u.patience));
  let reason='';
- if(!renew&&diff>allowance)reason='Het sportieve niveau ligt te ver onder zijn ambitie.';
- else if(owner&&settled&&loyal>.74&&draw<owner.prestige-3)reason='Hij speelt veel en wil zijn huidige club niet verlaten voor deze stap.';
+ if(!renew&&purpose!=='academy'&&purpose!=='loan'){
+  // A preference for minutes is valuable only where real games and a
+  // place on the team are in prospect. Judge the professional move
+  // before haggling. The offered wage cannot buy out this judgement.
+  access??=opportunity42(w,modWorldRecruitment.minutes42(w,t,p));
+  const early=bound20((27-p.age)/9),late=bound20((p.age-28)/8);
+  const staff=staff20(t);
+  const coaching=(staff.youth+staff.management)/200;
+  const development=early*(u.pro+u.ambition)*((training/10+coaching)*.5-.5);
+  const route=(access-.5)*(4+6*early)*u.minutes+6*development;
+  const distance=home?-u.home*.17:u.home*(1-u.adapt)*.44;
+  const focus=Math.max(0,.3+.9*u.ambition+.32*u.fight+.16*u.patience+distance-.29*u.money-.2*u.risk-.12*late);
+  if(Math.max(0,diff)*focus>allowance+route)
+   reason=source?'Het sportieve vooruitzicht weegt niet op tegen de stap terug.':'Hij wacht liever op een club die beter bij zijn sportieve ambities past.';
+ }else if(!renew&&diff>allowance&&(u.ambition>u.minutes+u.money*.35||u.home>u.adapt+.4&&!home))reason='Het sportieve niveau ligt te ver onder zijn ambitie.';
+ if(owner&&settled&&loyal>.74&&draw<owner.prestige-3)reason='Hij speelt veel en wil zijn huidige club niet verlaten voor deze stap.';
+ else if(move?.leave&&move.cause==='Achterstallig spelersloon')reason='Hij wil eerst dat de achterstallige salarissen betaald worden.';
  else if(move?.leave||renew&&m?.departure42?.noRenew&&m.departure42.sporting)reason='Hij wil op een hoger niveau spelen en staat niet open voor verlenging.';
  else if(renew&&m?.departure42?.noRenew)reason='Hij houdt vast aan zijn vertrekverzoek en wil nu niet verlengen.';
  else if(renew&&m?.state===3&&loyal<.55)reason='Hij wil eerst meer spelen voordat hij opnieuw onderhandelt.';
@@ -3965,19 +4370,44 @@ function package42(t,p,d){
  const value=(d.weekly+extras)/Math.max(.001,d.reference42??base17(p));
  return {bonus,guarantee,extras,score:Math.log(Math.max(.0001,value))*(4+4*u.money)};
 }
-function agent28(w,t,p,league,europe,u=persona20(p),alone=false){
+function liveInterest42(w,t,p){
  const visits=w.follow28?.[p.id]||{};
- const source=w.teams[p.mood17?.club];
+ return Object.keys(visits).filter(k=>{
+  if(k===t.id||!(visits[k]>=w.day))return false;
+  const club=employer42(w,k);
+  return !!club&&!modWorldLicence.banned(club,w.year)&&club.licence?.action!=='bankrupt';
+ });
+}
+// Even a player content with his sporting level can be willing to
+// wait for a better contract. A lead carries no guaranteed extra pay.
+function comparison42(u){
+ return u.ambition+(1-u.ambition)*u.money*u.risk;
+}
+function agent28(w,t,p,league,europe,u=persona20(p),alone=false){
+ const source=employer42(w,p.mood17?.club);
  league??=league41(w,t,p,source,u);
  europe??=europe41(w,t,p,source,nextSeason41(w,t,source),false,u);
- const interest=Object.keys(visits).filter(k=>k!==t.id&&visits[k]>=w.day&&w.teams[k]&&!w.teams[k].insolvent22);
- const other=modWorldIncoming.all28(w).filter(o=>{
+ const interest=liveInterest42(w,t,p);
+ const other=modWorldIncoming.both42(w).filter(o=>{
   if(o.id!==p.id||o.buyer===t.id||!o.deal17)return false;
   const club=w.teams[o.buyer],x=o.deal17;
   return !!club&&!club.insolvent22&&(x.options20?.split?Math.ceil(o.price/2):o.price)+x.fee<=club.cash&&
     modWorldMarket.permitBid11(w,club,o.price,x.fee,x.weekly).ok;
  });
  const peers=alone?[]:other.map(o=>o.deal17.weekly);
+ // A conditional enquiry about an expiring player is not a job offer.
+ // Count live international contracts on the same footing as domestic
+ // alternatives. Ignore loans, withdrawn authorizations and lost funds.
+ if(!alone&&source)for(const o of w.crossBids42||[]){
+  if(o.id!==p.id||o.to===t.id||o.from!==source.id||o.loan||!o.authorized||o.year!==w.year||o.due<w.day)continue;
+  const buyer=employer42(w,o.to);
+  if(!buyer||buyer.insolvent22||!source.roster.includes(p))continue;
+  const fee=o.fee+o.sign;
+  if(buyer.outside42?modWorldAbroad.room42(w,buyer)<fee+52*o.weekly:
+   !modWorldMarket.permitBid11(w,buyer,o.fee,o.sign,o.weekly).ok||!withinOwner21(buyer,o.fee,o.weekly,w)||
+   !modWorldFinance.commitment42(w,buyer,p,{fee,weekly:o.weekly,years:o.years}).ok)continue;
+  peers.push(o.weekly);
+ }
  if(!alone&&(w.tenders28?.length||w.offers?.length||w.otherBids14?.offers?.length||w.teams[w.owner21?.active]?.offers22?.length))
   peers.push(...modWorldMarket.alternatives42(w,p,t));
  const priority=europe.reason?'deelname aan de Champions League':league.hard?'een hoger competitieniveau':
@@ -3987,16 +4417,18 @@ function agent28(w,t,p,league,europe,u=persona20(p),alone=false){
   patience:u.patience*.64+u.security*.2+u.pro*.16,firm:u.money*.42+u.ambition*.32+u.security*.26};
 }
 function proposal(w,t,p,source,years=3,role,purpose,pending41){
- const path=modWorldRecruitment.minutes42(w,t,p,role,purpose==='loan'?'now':purpose==='option'?'next':purpose==='academy'&&!w.finished&&w.day<164?'now':undefined,pending41);
+ const expiry=purpose==='expiry';
+ const path=modWorldRecruitment.minutes42(w,t,p,role,purpose==='loan'?'now':purpose==='option'||expiry?'next':purpose==='academy'&&!w.finished&&w.day<164?'now':undefined,pending41);
  role??=path.role;
  if(![1,2,3,4].includes(years)||!Number.isInteger(role)||!roles17[role])return null;
  const u=persona20(p),wait=source?0:searchYears41(w,p);
  const europe=europe41(w,t,p,source,nextSeason41(w,t,source,purpose),purpose==='loan',u),league=league41(w,t,p,source,u,wait);
- const a=outlook(w,t,p,source,wait,league,europe,purpose,u),m=p.mood17,up=role-path.role;
+ const access=opportunity42(w,path);
+ const a=outlook(w,t,p,source,wait,league,europe,purpose,u,access),m=p.mood17,up=role-path.role;
  const academy=purpose==='academy';
  let reason=a.reason;
  if(role<=1&&p.age>22)reason='Een jeugdrol past niet meer bij zijn leeftijd.';
- const others=t.roster.filter(x=>x.id!==p.id);
+ const others=t.roster.filter(x=>x.id!==p.id&&!x.young42);
  if(role>=4&&up>0&&path.credibility<.26+.26*u.minutes-.15*u.risk)reason='Hij ziet te veel concurrentie voor de beloofde rol.';
  if(path.role-role>=3&&p.age<32&&!(role===0&&p.age<=20&&path.role===3)&&a.diff>-7)reason='Hij verwacht een grotere rol in de selectie.';
  if(a.renew&&m?.state>=2&&role<m.role&&a.loyal<.68)reason='Hij accepteert geen kleinere rol na de gemiste speeltijd.';
@@ -4013,17 +4445,34 @@ function proposal(w,t,p,source,years=3,role,purpose,pending41){
  const nearby=others.filter(x=>x.week17>0&&Math.abs(overall(x)-overall(p))<=4&&!x.loan&&Math.abs((x.mood17?.role??3)-role)<=1);
  const local=nearby.length?mean17(nearby.map(x=>Math.log(wage(x)/base17(x)))):0;
  const peers=.29*Math.tanh(similar)+.16*Math.tanh(local);
- const demand=.026*u.ambition*Math.log1p(agent.interest.length)+.095*Math.log1p(agent.offers);
- const unemployment=Math.log1p(wait)*(.16+.27*(1-agent.patience)+.09*u.minutes);
+ const demand=.026*comparison42(u)*Math.log1p(agent.interest.length)+.095*Math.log1p(agent.offers);
+ // The value of waiting falls while a search is fruitless. A long
+ // spell out of work stops being an unqualified discount as soon as
+ // there is a concrete alternative. Leads alone give less bargaining power.
+ const search=Math.log1p(wait)*(.16+.27*(1-agent.patience)+.09*u.minutes);
+ const unemployment=Math.tanh(search)/(1+agent.offers+Math.log1p(agent.interest.length)*comparison42(u));
  const physical=.11*Math.tanh(Math.max(0,(p.injuredUntil||0)-w.day)/35);
  const late=Math.max(0,p.age-29);
- const last=academy?0:source?current:p.prior20?.wage||0;
+ // A future employer negotiates against the actual wage. No part of
+ // the old contract is guaranteed past its expiry (source is null).
+ const last=academy?0:source||expiry?current:p.prior20?.wage||0;
  // An old wage informs the conversation, but a former reserve negotiating
  // for a leading role is valued on present ability and evidence.
  const history=last?.08*Math.tanh(Math.log(last/base))/(1+Math.abs(role-(m?.role??role))):0;
+ // An incumbent can keep the guaranteed wage for the remaining term.
+ // Compare packages over that same period. Near expiry the fallback is
+ // weaker. The existing contract is untouched until a signature.
+ const lockedWeeks=a.renew?Math.max(0,p.contract-(w.finished?1:portion11(w))):0;
+ const certainty=lockedWeeks*(.35+.65*u.security);
+ const experience=Math.log1p((p.life20?.min||0)/900);
+ const achievement=.045*Math.tanh(experience/2)*u.ambition+.08*Math.tanh((p.caps15||0)/15)*u.money;
+ const trust=a.renew&&m?Math.tanh((50-relations21.bond(t,p))/24)*u.security*.065:0;
  const status=role>=6?.045*u.fight*(role-5)*path.credibility:0;
  const responsibility=.024*(role-4);
- const opportunity=(.5-path.share)*.22*u.minutes;
+ // A starting role in one remaining game does not offer a whole
+ // season of work. Compare to the league dates still on the market.
+ // Never infer extra fixtures from a future admission or a cup run.
+ const opportunity=(.5-access)*.22*u.minutes;
  const attachment=academy&&t===source?-.095*u.loyal:a.renew?-.05*u.loyal:
   (a.settled?.10+a.loyal*.21:0)+initial*(u.loyal+1-u.adapt)*.19;
  const term=(years-2)*(.034*u.ambition*Math.tanh((26-p.age)/5)-.044*u.security);
@@ -4032,20 +4481,27 @@ function proposal(w,t,p,source,years=3,role,purpose,pending41){
     responsibility+history+.17*(drive-.45)-health-unemployment);
  const support=academy?talent29.staff(t).education*u.pro*.13:0;
  const pressure=limit17(a.diff*.012,-.11,.26);
- const quote=market*Math.exp(opportunity+term+attachment+pressure-status-support);
+ const target=market*Math.exp(opportunity+term+attachment+pressure-status-support+achievement+trust);
+ const quote=target+(certainty>0?Math.max(0,last-target)*certainty/(certainty+years):0);
  const locked=source&&!a.renew&&!academy?bound20((p.contract-portion11(w))/years):0;
- const guarantee=locked*current*(.45*u.security+.55*drive);
+ const guarantee=Math.max(locked*current*(.45*u.security+.55*drive),a.renew?last*lockedWeeks/years*(.55+.45*u.security):0);
  const rival=agent.alternative*(.52+.44*drive);
  const minimum=euros17(Math.max(quote*(.83+.14*agent.firm),guarantee,rival));
  const weekly=euros17(Math.max(minimum,quote));
- const months=academy?.5+drive*2+u.ambition:source?(a.renew?1.7:.6):Math.max(0,drive*12+u.risk*3+Math.max(0,a.diff)*.45-Math.max(0,p.age-28)*.55-wait*4);
+ const months=academy?.5+drive*2+u.ambition:source?(a.renew?1.7:.6):Math.max(0,drive*12+u.risk*3+Math.max(0,a.diff)*.45-Math.max(0,p.age-28)*.55);
  const fee=Math.round(weekly*(months+(years-1)*.7+drive*.6));
  if(a.renew&&agent.offers&&agent.alternative>weekly&&agent.patience*u.ambition>u.loyal&&role<=m?.role&&w.day<end16(w))reason='Zijn zaakwaarnemer wil eerst het andere aanbod bespreken.';
  const sporting=europe.reason||league.reason;
  if(sporting)reason=a.reason;
+ // The player can still accept work which ends this season. A binding
+ // transfer for next year and a renewal require an intention to continue.
+ // The clubs hear the answer, never the underlying private assessment.
+ const continues=years>1||purpose==='option'||w.finished||w.day>=164||nextSeason41(w,t,source,purpose);
+ if(!reason&&!academy&&purpose!=='loan'&&continues&&retirement42(w,p,true,u).stop)
+  reason='Hij overweegt na dit seizoen te stoppen en wil nu niet voor volgend seizoen tekenen.';
  return {...a,role,years,fee,minimum,weekly,reason,willing:!reason,
   reference42:weekly+fee/(52*years),share42:path.share,games42:path.games,credibility42:path.credibility,
-  stage42:(modCorePlayers.quality(t)??overall(p))-(w.strength[t.country]?.[t.division]??overall(p)),
+  stage42:(modCorePlayers.quality(t)??overall(p))-(marketLevel42(w,t)??overall(p)),
   ...(sporting?{sporting41:europe.hard||league.hard?'refused':'pending'}:{})};
 }
 function sign17(p,t,w,deal){
@@ -4054,9 +4510,12 @@ function sign17(p,t,w,deal){
  if(w.globe20){
   const renew=p.mood17?.club===t.id&&!p.loan;
   if(!renew)p.intent32={club:t.id,sign:deal.fee||deal.signing||0};
-  p.terms20=deal.options20||options20(w,t,p,{extend:t.id!==w.club&&p.age<23&&t.board20?.youth>.6,adjust:t.id!==w.club&&t.board20?.finance>.5});
+  p.terms20=deal.options20||options20(w,t,p,{});
+  p.role42={club:t.id,coach:t.boss20?.id||t.id,by:t.id===w.owner21?.active?'Eigenaar':t.boss20?.name||t.name,
+   year:w.year,day:w.day,role:deal.role,years:deal.years};
   delete p.lead29;delete p.free20;delete p.prior20;delete p.available20;delete p.review29;delete p.exit20;if(renew)w.globe20.activity.renew++;
-  if(!renew&&p.mood17?.club&&w.teams[p.mood17.club])relations21.exit(w,w.teams[p.mood17.club],p,false);
+  const prior=p.mood17?.club&&employer42(w,p.mood17.club);
+  if(!renew&&prior)relations21.exit(w,prior,p,false);
   log20(w,p,renew?'Verlenging':'Contract',t.id,deal.weekly,roles17[deal.role]+' · '+deal.years+' jr');
  }
  if(deal.years>0&&p.mood17?.club!==t.id)p.joined17=w.year;p.week17=deal.weekly;p.contract=deal.years+Number(!deal.renew&&!w.finished&&(w.day>=164||!!p.loan));delete p.salaryFactor;
@@ -4067,8 +4526,14 @@ function sign17(p,t,w,deal){
  else reset17(p,deal.role,t.id,w.year);
  if(w.globe20){relations21.ensure(w,t,p);relations21.check(w,t,p,'contract')}
 }
-function aiDeal(w,t,p,source,fee,relief=0,flags=null,guaranteed=fee,report){
- if(linked21(w,t.id,source?.id)||!Number.isFinite(fee)||fee<0)return null;
+function aiDeal(w,t,p,source,fee,relief=0,flags=null,guaranteed=fee,report,review=null){
+ // The optional observer receives only the actual first obstacle. It
+ // never reruns a negotiation, changes an offer or enters the save.
+ const reject=(rejection,reason)=>{
+  if(review)Object.assign(review,{rejection,reason});
+  return null;
+ };
+ if(linked21(w,t.id,source?.id)||!Number.isFinite(fee)||fee<0)return reject('scope');
  report??=modWorldRecruitment.report9(w,t,p);
  const board=t.board20;
  const horizon=2+board.patience+board.youth*Math.tanh((25-p.age)/5)+
@@ -4077,23 +4542,26 @@ function aiDeal(w,t,p,source,fee,relief=0,flags=null,guaranteed=fee,report){
  const years=Math.max(1,Math.min(4,Math.round(horizon)));
  let q=proposal(w,t,p,source,years,modWorldRecruitment.minutes42(w,t,report).role);
  if(!q.willing&&q.role>=5)q=proposal(w,t,p,source,years,q.role-1);
- if(!q?.willing)return null;
+ if(!q?.willing)return reject('player',q?.reason);
  // Contract options change what the player will accept. Agree on those
  // before negotiating the wage, just as in an offer from the manager.
  q=negotiate20(w,t,p,q,flags??{extend:p.age<23&&t.board20?.youth>.6,adjust:t.board20?.finance>.5});
- if(!q)return null;
+ if(!q)return reject('options');
  const policy=modWorldRecruitment.plans14(w,t),judgment=staff20(t).market/100;
  const deadline=modWorldPrices.urgency28(w,modWorldRecruitment.view14(w,t)),confidence=policy.confidence;
  const patience=modCoreStrategy.traits22(t.boss20||t,t.style).patience/100;
  const haste=policy.ambition*(1-judgment)*(deadline+policy.pressure*confidence)*(1.3-.6*patience);
  const premium=haste*(1-policy.finance)*policy.risk;
- const weekly=bargain42(w,t,p,q,deadline,premium);
- if(!weekly)return null;
- q.weekly=weekly;
+ q=bid42(w,t,p,q,report,{urgency:deadline,premium,owner:source?.id||'free'});
+ if(!q)return reject('wage');
+ const weekly=q.weekly;
  const start=source&&modWorldMarket.deferred14(w,source.id)?164:w.day;
  const terms={...q,instalment:Math.max(0,guaranteed-fee)};
- if(!modWorldMarket.permitBid11(w,t,guaranteed,q.fee,weekly).ok||!withinOwner21(t,guaranteed,weekly,w)||
-    !modWorldFinance.sustainableSigning(w,t,{...p,week17:weekly},fee+q.fee+due20(w,t),relief,start,null,terms))return null;
+ if(review)Object.assign(review,{proposedWeekly:weekly,proposedSigning:q.fee});
+ const permit=modWorldMarket.permitBid11(w,t,guaranteed,q.fee,weekly,false,false,terms.instalment,review);
+ if(!permit.ok)return reject('permit',permit.reason);
+ if(!withinOwner21(t,guaranteed,weekly,w))return reject('owner');
+ if(!modWorldFinance.sustainableSigning(w,t,{...p,week17:weekly},fee+q.fee+due20(w,t),relief,start,null,terms))return reject('budget');
  return q;
 }
 // A coach may value continuity or a young reserve more highly than a
@@ -4140,11 +4608,11 @@ function recordDeal(w,p,from,to,fee,type,by32){
  hall32.transaction(w,p,from,to,fee,type,by32,fee-share);
  if(w.teams[from])flow(w.teams[from],'sales',fee-share);
  if(share)clearArrears11(w,beneficiary);
- if(fee>share)clearArrears11(w,w.teams[from]);
+ if(fee>share&&w.teams[from])clearArrears11(w,w.teams[from]);
  if(w.teams[to])flow(w.teams[to],'signings',fee);
  w.deals??=[];w.deals.unshift({year:w.year,day:w.day,id:p.id,name:p.name,from,to,fee,type,...(share?{share,beneficiary:c.club}:{})});
  // User-club deals are retained for the whole career. Keep recent world deals for browsing.
- let count=0;w.deals=w.deals.filter(d=>d.from===w.club||d.to===w.club||d.beneficiary===w.club||++count<=120);
+ let count=0;w.deals=w.deals.filter(d=>controls42(w,d.from)||controls42(w,d.to)||controls42(w,d.beneficiary)||++count<=120);
 }
 function contractQuote(player,years=3){
  if(![1,2,3,4].includes(years))return null;
@@ -4162,5 +4630,5 @@ function needsScore(p,need){
 }
 const feeEstimate=(p,owner)=>owner==='free'?0:value(p);
 
-return {playedLevel42,package42,ageRivalries41,league41,europe41,validateTerms21,stockMark22,payCoach21,creditCoach40,interimContract22,accrual10,mandate21,agent28,expected25,brief24,closeCouncil24,councilDay24,experience24,evidence24,potential12,confidence12,issue11,movement11,labourSurvey11,portion11,payDay11,canRelease11,recoverySale11,sellerOpen11,coachPermit11,renewPermit11,listForRecovery11,shareQuote22,stake22,settleSalary22,ownerDesk22,ownerDay22,extendCoach22,relations21,seasonStats21,awards21,planWindow20,renewPlan20,retention20,options20,negotiate20,spread20,due20,rent20,news20,roll20,post20,day20,season20,init20,openingBoard42,match20,board20,vision20,boardCheck20,life20,staff20,year20,equityResult21,private21,payPrivate21,syncCareer21,initCareer21,receivedSalary10,nextSalary10,salaryGuide10,applicant10,peakExtras10,wageBase21,managerCost21,payroll21,draftCoach21,managerExit21,canTalk21,questions21,moneyTerms21,coachDeal21,careerSupport21,topics21,roomMsg21,askChair21,checkChair21,careerDay21,settlementCareer21,startCareer21,character20,persona20,financial20,record20,retire20,log20,cycle12,instructionDay42,estimate12,practice12,develop12,stop12,grow20,rival20,rivalry20,contractQuote,feeEstimate,needsScore,recordDeal,resaleShare,reset17,rotation17,proposal,init17,initialWage12,sign17,aiDeal,playTime,track17,fitRole,roles17,states17,target17,base17,rate17,trait17,euros17,outlook,openingOwner21,owner21,ownerOnly21,ownerMatch21,validOwner21,netOwner21,linked21,ownerValue21,tradeOwner21,ownerDividend21,ownerFund21,foundOwner21,directionOwner21,ownerStrategy21,withinOwner21,ownerCandidates21,offerOwner21,ownerDismiss21,ownerSelf21,talkOwner21,topicsOwner21,ownerYear21};
+return {previous42,comparison42,shareholderDay42,invest42,releaseRisk42,combinedSale42,liveInterest42,loanSearch42,takeover42,sellControl42,opening42,bid42,response42,office42,world42,controls42,playedLevel42,package42,ageRivalries41,league41,europe41,validateTerms21,stockMark22,payCoach21,creditCoach40,interimContract22,accrual10,mandate21,agent28,expected25,brief24,closeCouncil24,councilDay24,experience24,evidence24,potential12,confidence12,issue11,movement11,labourSurvey11,portion11,payDay11,canRelease11,recoverySale11,sellerOpen11,coachPermit11,renewPermit11,listForRecovery11,shareQuote22,stake22,settleSalary22,ownerDesk22,ownerDay22,extendCoach22,relations21,seasonStats21,awards21,planWindow20,renewPlan20,retention20,options20,negotiate20,spread20,due20,rent20,news20,roll20,post20,day20,season20,init20,openingBoard42,match20,board20,vision20,boardCheck20,life20,staff20,year20,equityResult21,private21,payPrivate21,syncCareer21,initCareer21,receivedSalary10,nextSalary10,salaryGuide10,applicant10,peakExtras10,wageBase21,managerCost21,payroll21,draftCoach21,managerExit21,canTalk21,questions21,moneyTerms21,coachDeal21,careerSupport21,topics21,roomMsg21,askChair21,checkChair21,careerDay21,settlementCareer21,startCareer21,character20,persona20,financial20,record20,retire20,log20,cycle12,instructionDay42,outsideDay42,estimate12,practice12,develop12,stop12,grow20,rival20,rivalry20,contractQuote,feeEstimate,needsScore,recordDeal,resaleShare,reset17,rotation17,proposal,init17,initialWage12,sign17,aiDeal,playTime,track17,fitRole,roles17,states17,target17,base17,rate17,trait17,euros17,outlook,openingOwner21,owner21,ownerOnly21,ownerMatch21,validOwner21,netOwner21,linked21,ownerValue21,tradeOwner21,ownerDividend21,ownerFund21,foundOwner21,directionOwner21,ownerStrategy21,withinOwner21,ownerCandidates21,offerOwner21,ownerDismiss21,ownerSelf21,talkOwner21,topicsOwner21,ownerYear21};
 })();

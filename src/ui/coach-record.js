@@ -3,7 +3,7 @@ const modUiCoachRecord=(()=>{
  const R=modWorldCoachRecord,H=hall32;
  const {nations,byCode}=modDataNations;
  const {esc,btn,flag,quantity,options,byId}=modUiShared;
- const {cash}=modWorldMarket;
+ const {cash}=modUiShared;
  const {compName21}=modUiStatistics;
  const {divName,euros}=modWorldCompetitions;
  const name=(w,c)=>w.teams[c]?.name||w.defunct22?.[c]?.name||byId[c]?.name||c;

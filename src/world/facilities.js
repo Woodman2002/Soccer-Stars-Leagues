@@ -37,7 +37,7 @@ function supportOffer(w,t,k,mode){
  const future=round(extra+committed(w,next,true)-committed(w,t,true));
  const change=modWorldFinance.round9(departmentCost(next,k,n,w)-departmentCost(t,k,n,w)+committed(w,next)-committed(w,t));
  const reason=w.finished||w.day>=end16(w)||modWorldFinance.closed11(w,t)?'Seizoen afgesloten':
-  t.insolvent22||t.pending22||t.withdrawn22===w.year?'Club niet actief':
+  t.insolvent22||t.pending22&&!modWorldTraining.preparing42(w,t)||t.withdrawn22===w.year?'Club niet actief':
   previous===mode?'Huidige keuze':t.support35?.[k]?.year===w.year?'Volgend seizoen weer aanpasbaar':
   extra>0?modWorldLicence.permit11(w,t,'project',0,Math.max(extra,future)).reason:'';
  return {state,annual,extra,change,reason};
@@ -286,7 +286,7 @@ function buildingProposal(w,t,k,type='upgrade'){
   job(t,k)?'Hier wordt al gewerkt':t.parallel37?'Beide bouwploegen zijn bezet':
   upgrade&&n>=10?'Volledig uitgebouwd':
   !expand&&!upgrade&&damage<1?'Geen herstel nodig':t.cash<cost?'Onvoldoende kasgeld':
-  t.cash-cost<(t.commerce9?.deferred||0)+payables11(t)+modWorldDeals.due20(w,t)?'Kas gereserveerd voor kaarten, lonen en termijnen':
+  t.cash-cost<payables11(t)+modWorldFinance.dueNow42(w,t)?'Kas nodig voor achterstallig loon en opeisbare termijnen':
   modWorldLicence.permit11(w,t,'project',cost,annualChange).reason||'';
  const closure=expand?extension.closure:type==='renew'?.1:type==='repair'?0:.04;
  const blocked=k==='stand'?Math.round(count*closure/100)*100:0;
@@ -537,6 +537,9 @@ function considerBuilding(w,t,tables=new Map()){
   setPolicy(w,t,free<0||report.arrears?-1:protect&&surplus>previous*.45&&b.investment+b.patience>1?1:0);
   if(t.facilities.maintenance>previous)free-=t.facilities.maintenance-previous;
  }
+ // An owner can cover an up-front gap from private savings. The club
+ // must still support the running costs and retain its operating buffer.
+ const backing=modWorldFinance.privateRoom42(w,t);
  if(!(free>0)||report.arrears||t.parallel37||t.watch11?.level>=4)return;
  const plan=modWorldRecruitment.plans14(w,t),staff=modWorldDeals.staff20(t),a=attendance(t);
  const demand={academy:.25+.45*plan.youth+.55*b.youth+staff.youth/320,medical:.5+.5*plan.rotation+.4*b.skill+.08*t.roster.filter(p=>p.injuredUntil>w.day).length,
@@ -560,7 +563,9 @@ function considerBuilding(w,t,tables=new Map()){
   if(k==='stand'&&(g.markets?.length||t.commerce9?.members>=seats(t)))options.push(...Object.keys(expansions(t)));
   for(const type of options){
    const p=buildingProposal(w,t,k,type);
-   if(p.reason||p.cost>capitalRoom)continue;
+   const contribution=Math.max(0,Math.ceil(p.cost-capitalRoom));
+   if(contribution>backing)continue;
+   if(p.reason&&(!contribution||buildingProposal(w,{...t,cash:t.cash+contribution},k,type).reason))continue;
    const {income,annual,lost,sample,constrained}=estimate(w,t,p);
    // Stress the crowd, not the euro return. Empty seats after relegation
    // hurt a capacity project much more than an efficient entrance.
@@ -586,8 +591,15 @@ function considerBuilding(w,t,tables=new Map()){
     p.add?Math.max(0,risk.extraFans)*.0018*b.ambition*(constrained||0)/Math.max(1,sample):
     (durable+expense(t,k)*.55)*gap*(p.goal-health)/18;
    const value=priority+proceeds-longCost*(1+.4*plan.finance+.3*(1-trend));
-   if(value>score){best=p;score=value}
+   // The full project price still enters longCost. A shareholder
+   // contribution does not create an annual maintenance budget.
+   if(contribution&&annual>surplus-reserve+proceeds)continue;
+   if(value>score){best={...p,contribution};score=value}
   }
+ }
+ if(best?.contribution){
+  if(!modWorldDeals.invest42(w,t,best.contribution,true))return;
+  modWorldDeals.news20(w,'Bestuur',t.name+' · aandeelhouders investeren '+modWorldMarket.cash(best.contribution)+' uit eigen middelen in '+buildings[best.kind]+'.',t.id);
  }
  if(best&&buildFacility(w,t,best.kind,best.type)&&seen(w,t))
   modWorldMarket.note(w,t.name+' · bestuur kiest voor '+works[best.type].toLowerCase()+' bij '+buildings[best.kind]+' · '+modWorldMarket.cash(best.cost));

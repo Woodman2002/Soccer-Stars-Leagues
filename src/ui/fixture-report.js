@@ -3,7 +3,7 @@ const modUiFixtureReport=(()=>{
 const {btn,modal,crest,byId,esc}=modUiShared;
 const {matchDetail}=modUiStatistics;
 const {dateLabel,fixtureName}=modWorldCareer;
-const {cash}=modWorldMarket;
+const {cash}=modUiShared;
 function fixtureReport(f,year){
  if(!f?.sc)return;
  const teams=[f.h,f.a].map(id=>byId[id]),names=teams.map((t,s)=>t?.name||[f.h,f.a][s]);

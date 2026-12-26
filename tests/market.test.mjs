@@ -43,7 +43,7 @@ test('Uitgesteld akkoord na herladen – eenmalige betaling en juiste historisch
     M.processForward14(w);
     assert.equal(owner(w,x),x.to);
     assert.equal(w.moves,1);
-    assert.deepEqual([buyer.cash,seller.cash],[before[0],before[1]+x.fee]);
+    assert.deepEqual([buyer.cash,seller.cash],[before[0],F.round9(before[1]+x.fee)]);
     assert.equal(buyer.flows.depot14,0);
     assert.equal(buyer.flows.fees||0,signing);
     assert.equal(buyer.flows.signings,x.fee);
@@ -118,13 +118,13 @@ test('Drie bieders – één winnaar, tegenbod, afbreken en herbeoordelen na kas
     assert.equal(owner(w,p),winner.id);
     assert.equal(w.moves,1);
     assert.equal(w.tenders28.length+w.offers.length,0);
-    assert.deepEqual(clubs.map((t,i)=>t.cash-before[i]),clubs.map(t=>
+    assert.deepEqual(clubs.map((t,i)=>F.round9(t.cash-before[i])),clubs.map(t=>
       t===s?price:t===winner?-price-(t.flows.fees||0):0));
   }
 });
 
 test('Eerst verkopen – tekort, te lage loonruimte, geldige keten en verval',()=>{
-  for (const sale of [0,4200,9800]){
+  for (const sale of [0,2200,9800]){
     const w=world(),{c0:b,c1:s}=w.teams,p=s.roster.at(-1),reserve=b.roster[5];
     b.cash=1900;s.cash=30000;
     const price=2700;
@@ -152,7 +152,7 @@ test('Eerst verkopen – tekort, te lage loonruimte, geldige keten en verval',()
     assert.equal(w.offers.length,0);
     assert.equal(b.cash,1900+sale-(success?price+offer.signing:0));
     assert.equal(s.cash,30000-sale-fee+(success?price:0));
-    if(sale===4200)assert.match(w.bidLog[0].reason17,/loon/);
+    if(sale===2200)assert.match(w.bidLog[0].reason17,/loon/);
   }
 });
 
@@ -176,7 +176,11 @@ test('Herstelverkoop – het bestuur zoekt een koper, alleen opbrengst lost acht
 
 test('Drie overstappen – clausules ineens, doorverkoop alleen over winst en alleen aan voorganger',()=>{
   const w=world(),{c0:b,c1:s,c2:r}=w.teams,p=s.roster.at(-1);
-  const before=b.cash+s.cash+r.cash;
+  // Check conservation in whole euros, including the last euro of each
+  // separate balance. Decimal thousands are not exact binary fractions.
+  const euros=n=>Math.round(n*1000);
+  const total=()=>[b,s,r].reduce((sum,t)=>sum+euros(t.cash)+euros(t.flows.fees||0),0);
+  const before=total();
   w.day=26;
   for(const [from,to,fee,percent,buyout,share] of [
     [s,b,3000,20,4000,0],[b,r,4000,10,6000,200],[r,s,6000,0,0,200],
@@ -202,18 +206,21 @@ test('Drie overstappen – clausules ineens, doorverkoop alleen over winst en al
     w.day=Math.max(164,w.day+1);
   }
   assert.equal(w.moves,3);
-  assert.equal(b.cash+s.cash+r.cash+[b,s,r].reduce((n,t)=>n+t.flows.fees,0),before);
+  assert.equal(total(),before);
 });
 
 test('Termijnbetaling op de deadline – oneven bedrag, dekking en geen dubbele incasso',()=>{
   const w=world(),{c0:b,c1:s}=w.teams,p=s.roster.at(-1);
+  // The new opening reserve may not convince the player. Keep the
+  // payment test independent of his security check and test it separately.
+  b.cash=16000;
   const before=[b.cash,s.cash];
   w.day=26;
   assert.ok(M.offer(w,s.id,p.id,3245,3,0,undefined,undefined,{split:true}));
   const o=w.offers[0];
   assert.equal(o.due,26);assert.equal(o.expires,26);
   M.settleOffers(w);
-  assert.deepEqual([b.cash,s.cash],[before[0]-1623-o.signing,before[1]+1623]);
+  assert.deepEqual([b.cash,s.cash],[before[0]-1623-o.signing,F.round9(before[1]+1623)]);
   assert.equal(D.due20(w,b),1622);
   assert.equal(w.globe20.bills.length,1);
   w.year++;w.day=1;
@@ -256,6 +263,8 @@ test('Faillissement verkoper – depot eenmaal terug, resterende vordering naar 
 test('Huur – loondeling, koopoptie op datum, eenmalig betalen of terugkeer',()=>{
   for(const exercise of [true,false]){
     const w=world(),{c0:b,c1:s}=w.teams,p=s.roster.at(-1),start=[b.cash,s.cash];
+    assert.equal(L.borrow(w,s.id,p.id,.5,true),false);
+    b.roster.splice(4);
     const payroll=()=>F.playerCost11(w,b).payroll+F.playerCost11(w,s).payroll;
     const before=payroll();
     const [half,three,full]=[.5,.75,1].map(share=>L.loanTerms(w,s.id,p.id,share,true));
@@ -302,6 +311,8 @@ test('Verplichte overname – volledige koopsom in depot, eenmalig uitkeren of t
     const w=world(),{c0:b,c1:s}=w.teams,p=s.roster[7];
     p.contract=3;p.available20=w.year;
     const start=[b.cash,s.cash],flags={rights:0,goal:0,must28:true};
+    assert.equal(L.borrow(w,s.id,p.id,.75,true,flags),false);
+    b.roster.splice(4);
     assert.ok(L.borrow(w,s.id,p.id,.75,true,flags));
     const {fee,option}=p.loan;
     assert.equal(b.flows.depot14,-option);
@@ -360,6 +371,7 @@ test('Promotie – premie en loonstap alleen bij stijgen, termijn alleen bij ver
   for(const up of [false,true]){
     const w=world(),{c8:b,c1:s}=w.teams,p=b.roster[0];
     assert.equal(b.division,1);
+    p.contract=2; // The promotion clause changes next season's salary.
     const x=p.terms20=D.options20(w,b,p,{adjust:true,promotion:true,extra:true});
     const start=b.cash,weekly=p.week17;
     D.spread20(w,b,s,p,1000,x);
@@ -406,7 +418,17 @@ test('Contracteinde – ongebruikte cluboptie vervalt, AI kan dezelfde optie ben
   p.terms20=D.options20(w,b,p,{extend:true});
   ai.terms20=D.options20(w,s,ai,{extend:true});
   ai.contract=1;
-  w.finished=true;w.day=172;
+  w.day=172;
+  M.finalReview42(w,b);
+  M.finalReview42(w,s);
+  assert.equal(p.contract,1);
+  assert.equal(ai.contract,2);
+  // An unused option cannot be taken after player development is revealed.
+  const late=w.teams.c2,missed=late.roster[0];
+  missed.contract=1;
+  missed.terms20=D.options20(w,late,missed,{extend:true});
+  w.finished=true;
+  assert.equal(M.extendOption(w,late,missed),false);
   w.pyramid=Object.fromEntries(Object.keys(w.strength).map(country=>[
     country,w.strength[country].map((_,division)=>Object.values(w.teams)
       .filter(t=>t.country===country&&t.division===division).map((t,i)=>{
@@ -415,6 +437,7 @@ test('Contracteinde – ongebruikte cluboptie vervalt, AI kan dezelfde optie ben
       }))
   ]));
   M.annual(w,positions);
+  assert.equal(owner(w,missed),'free');
   assert.equal(owner(w,p),'free');
   assert.equal(p.contract,0);
   assert.equal(p.terms20,undefined);

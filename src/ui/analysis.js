@@ -1,7 +1,7 @@
 // ui/analysis.js
 const modUiAnalysis=(()=>{
 const {freeRange}=modCorePhysics;
-const {cash}=modWorldMarket;
+const {cash}=modUiShared;
 const {value,wage,angleIncrement,attributes,overall,powerLimit,aimRange,timeContribution,bodyMass}=modCorePlayers;
 const {gamePlan}=modCoreStrategy;
 const {W}=modCorePhysics;

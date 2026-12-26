@@ -146,10 +146,14 @@ def career(page, evidence, inspect):
                 name=player+" "+club
                 page.locator("#markettext").fill(name)
                 act(page,"findmarket")
-                expect(summary).to_have_text("1 bekende kandidaat")
+                # Discovery includes unscouted names. Listing is separate from knowing the player.
+                expect(summary).to_have_text("1 kandidaat")
+                expect(page.locator(".offer16")).to_have_count(1)
+                expect(page.locator(".offer16")).to_contain_text(player)
                 page.locator("#markettext").fill("Geen voetballer met deze onmogelijke naam")
                 act(page,"findmarket")
-                expect(summary).to_have_text("0 bekende kandidaten")
+                expect(summary).to_have_text("0 kandidaten")
+                expect(page.locator(".offer16")).to_have_count(0)
                 report("Markt",one=name,zero=True)
             if not inspect:
                 assert not result['grammar'], (hub,tab,result['grammar'])
@@ -527,9 +531,11 @@ def live(page,evidence):
     pulses=page.evaluate("window.pulses.splice(0)")
     report("Trillingen bij doelpunt", calls=pulses)
     assert 12 in pulses and [18,42,24] in pulses
-    page.screenshot(path=evidence/"goal.png")
+    # Touch within the real three-second goal window, before the relatively
+    # expensive full-resolution capture on a shared browser host.
     act(page,"goalShape17")
     expect(page.locator("#plan21")).to_contain_text("AFTRAP NA DOELPUNT")
+    page.screenshot(path=evidence/"goal-plan.png")
     page.locator('#options21 [data-layout="Breed"]').tap()
     expect(page.locator("#next17")).to_have_text("Breed")
     page.locator("#commit21").tap()

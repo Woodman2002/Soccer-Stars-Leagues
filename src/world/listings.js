@@ -7,7 +7,7 @@ const {random,hash}=modCoreRandom;
 // season automatically ends it, including in an imported career.
 function putOnMarket(w,id,ask){
  const team=w.teams[w.club],p=team.roster.find(x=>x.id===id);
- if(w.custom||w.finished||!modWorldDeals.canRelease11(w,team,p)||!Number.isSafeInteger(ask)||ask<=0)return false;
+ if(w.custom||w.finished||!modWorldDeals.canRelease11(w,team,p)||!Number.isSafeInteger(ask)||ask<0)return false;
  w.saleListings??={};
  w.saleListings[id]={owner:team.id,season:w.year,ask,day:w.day,next:w.day+1};modWorldDeals.relations21.check(w,team,p,'listing');
  return true;

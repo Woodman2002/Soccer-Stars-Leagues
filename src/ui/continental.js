@@ -2,7 +2,7 @@
 const modUiContinental=(()=>{
 const {euros,table}=modWorldCompetitions;
 const {europeanRates}=modWorldFinance;
-const {cash}=modWorldMarket;
+const {cash}=modUiShared;
 const {esc,crest}=modUiShared;
 
 function tournamentView(w,standings,fixtureRow,only){

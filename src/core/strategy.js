@@ -32,6 +32,24 @@ function traits22(b,style=.5){
  const traits={ambition:n('ambitie'),loyalty:n('binding'),discipline:n('beroep'),stubborn:n('eigenwijs'),pressure:n('druk'),leadership:n('leider'),risk:Math.round(64*style+36*u('risico')),direct:n('direct'),security:n('zekerheid'),academy:n('jeugd'),experienced:n('ervaring'),patience:n('geduld'),thrift:n('zuinig'),learning:n('leren'),...b.values32};
  traits14.set(b,{key,style,traits,changes:b.values32});return {...traits};
 }
+// Reading a pattern takes both a coach and players who can see it on
+// the field. No bench, opponent rating, club name or remaining potential.
+// A player with no recorded biography uses a neutral experience estimate.
+function fieldReading42(m,side){
+ let sum=0,count=0;
+ for(let j=0;j<m.on[side].length;j++){
+  const p=m.teams[side].roster[m.on[side][j]];
+  if(m.board?.[side*5+j]?.off21||p.out21||p.fit<=0)continue;
+  const minutes=p.readingMinutes42;
+  const practice=minutes==null?.5:minutes/(minutes+2*14*90);
+  const feel=.55*modCorePlayers.insight(p)+45*practice;
+  // Judging a contact draws on aim, familiarity with range and touch.
+  const touch=.72*p.aim+.18*p.power+.10*feel;
+  sum+=touch*modCorePlayers.capacity12(p.fit);
+  count++;
+ }
+ return count?sum/count:null;
+}
 function gamePlan(m,s,opening=false){
  const other=1-s,objective=modCoreClock.objective19(m,s);
  const {margin,stake,target,short,optional,secure}=objective,urgency=modCoreClock.timePressure(m,objective);
@@ -46,7 +64,9 @@ function gamePlan(m,s,opening=false){
  const gap=opening?(Number.isFinite(expected)?clamp(expected/28,-1,0):0):
   clamp((fieldStrength(m,s)-fieldStrength(m,other))/38,-1,1);
  const skills=m.teams[s].staff20||staff20(m.teams[s]),hist=m.play20?.[other]||[],n=hist.length;
- const insight=clamp((.64*skills.adapt+.36*skills.management-25)/68,.08,1)*(.65+.35*flex);
+ const observation=.64*skills.adapt+.36*skills.management;
+ const field=fieldReading42(m,s)??observation;
+ const insight=clamp((.55*observation+.45*field-25)/68,.08,1)*(.65+.35*flex);
  const read=n>=4?insight:0;
  // Match sheets are evidence about the opposition, never a look at today's
  // selection. Let actual play replace that evidence over one live window.
@@ -129,11 +149,11 @@ function gamePlan(m,s,opening=false){
  if(!reason&&press>.3)reason='Ruimte achter de laatste lijn zoeken';
  const starts=opening&&past?.starts?.length||0;
  const preparation=starts?insight*starts/(starts+2):0;
- return {target,short,optional,secure,urgency,block,press,mark:mark<0?-1:other*5+mark,repeated,pressure,banks,hard,skills,stress,stalled,flex,direct,riskAppetite,preparation,
+ return {field,target,short,optional,secure,urgency,block,press,mark:mark<0?-1:other*5+mark,repeated,pressure,banks,hard,skills,stress,stalled,flex,direct,riskAppetite,preparation,
   buildup:clamp(buildup*(1-.5*Math.max(0,-pressure))+.22*(.5-direct),0,1),protect:Math.max(0,-pressure),chase:Math.max(0,pressure),
   style:style<-.34?'Behoudend':style>.34?'Aanvallend':'Gebalanceerd',
   mode:pressure<-.33?'Afsluiten':pressure>.33?'Druk zetten':'Balans houden',reason};
 }
 
-return {fieldStrength,gamePlan,staff20,traits22};
+return {fieldReading42,fieldStrength,gamePlan,staff20,traits22};
 })();

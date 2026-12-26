@@ -13,7 +13,7 @@ function needsPostponement(w,team){
 function prepareDuty(w){
  const messages=[];
  if(w.nationalCamp&&(w.nationalCamp.year!==w.year||w.day>w.nationalCamp.end)){
-  const back=w.teams[w.club].roster.filter(p=>w.nationalCamp.members[p.id]);
+  const own=w.teams[w.club],back=[...own.roster,...(own.intake14?.players||[])].filter(p=>w.nationalCamp.members[p.id]);
   if(back.length)messages.push('Terug van interland · '+back.map(p=>p.name).join(', '));
   delete w.nationalCamp;
  }
@@ -27,21 +27,41 @@ function prepareDuty(w){
   const delta=w.day-(camp.lastRecovery16??w.day);
   if(delta>0)for(const p of Object.values(camp.reserves16||{}).flat())if(p.fit<100)p.fit=Math.min(100,p.fit+modWorldTraining.health21.recovery(null,p,w.day-delta,w.day,w));
   camp.lastRecovery16=w.day;
-  const all=[...Object.values(w.teams),{roster:Object.values(camp.reserves16||{}).flat().concat(Object.values(w.globe20?.nations||{}).flatMap(n=>n.depth21||[]))}];
-  for(const t of all)for(const p of t.roster){
-   if(!camp.members[p.id]||!(p.injuredUntil>w.day))continue;
-   const id='n'+p.nat,ids=camp.squads[id],i=ids?.indexOf(p.id);
-   if(!(i>=0))continue;
-   const sub=eligibleNationals(w,id).find(q=>!ids.includes(q.id));
-   if(!sub)continue;
-   delete camp.members[p.id];ids[i]=sub.id;camp.members[sub.id]=true;
-   const call=w.calls15?.[0];
-   if(call?.start===camp.start&&call.year===w.year){
-    if(w.teams[w.club].roster.includes(sub))call.players.push({name:sub.name,nat:sub.nat,sub16:true});
-    const old=call.players.find(q=>q.name===p.name&&q.nat===p.nat);if(old)old.hurt16=true;
+  // Keep the original order of available call-ups. Only actual registered
+  // players may replace an absence or complete an initially short bench.
+  const I=modWorldInternational,people=I.registered42(w);
+  const own=w.teams[w.club],members={};
+  let pool;
+  for(const [id,ids] of Object.entries(camp.squads)){
+   const code=id.slice(1),selected=new Set();
+   const keep=ids.map(key=>{
+    const p=people.get(key);
+    if(!I.available42(w,p)||p.nat!==code||selected.has(key))return false;
+    selected.add(key);members[key]=true;return true;
+   });
+   if(selected.size===9&&ids.length===9)continue;
+   pool??=I.pool42(w,people);
+   const options=eligibleNationals(w,id,pool[code]||[]).filter(p=>!selected.has(p.id));
+   const squad=[];
+   for(let i=0;i<9;i++){
+    if(keep[i]){squad.push(ids[i]);continue}
+    const previous=people.get(ids[i]),sub=options.shift();
+    const call=w.calls15?.[0],local=p=>p&&(own.roster.includes(p)||own.intake14?.players.includes(p));
+    if(call?.start===camp.start&&call.year===w.year){
+     if(local(sub))call.players.push({id:sub.id,name:sub.name,nat:sub.nat,sub16:true});
+     const old=previous&&call.players.find(q=>q.id?q.id===previous.id:q.name===previous.name&&q.nat===previous.nat);
+     if(old)old.hurt16=true;
+    }
+    if(sub){squad.push(sub.id);members[sub.id]=true}
+    if(!previous&&!sub){if(i>=ids.length)break;continue}
+    if(w.coach===id||local(previous)||local(sub)){
+     const reason=previous?.suspended20>w.day?' is geschorst.':' valt uit.';
+     messages.push((previous?previous.name+reason+' ':'')+(sub?sub.name+' sluit aan bij de nationale ploeg.':'Geen speelgerechtigde vervanger beschikbaar.'));
+    }
    }
-   if(t.id===w.club||w.teams[w.club].roster.includes(sub))messages.push('Selectiewijziging · '+sub.name+' vervangt de geblesseerde '+p.name);
+   camp.squads[id]=squad;
   }
+  camp.members=members;
   return messages
  }
  const [start,end]=window;
@@ -52,12 +72,10 @@ function prepareDuty(w){
   squads[id]=pool[id].roster.map(p=>p.id);
   for(const key of squads[id])members[key]=true;
  }
- const membersByClub16=Object.fromEntries(Object.values(w.teams).flatMap(t=>t.roster.map(p=>[p.id,true])));
  const reserves16={};
- for(const id of nations)if(!w.globe20?.nations[id]?.depth21)reserves16[id]=eligibleNationals(w,id).filter(p=>p.id.startsWith('p')&&!Object.hasOwn(membersByClub16,p.id));
  w.nationalCamp={year:w.year,start,end,squads,members,reserves16,lastRecovery16:w.day};
- (w.calls15??=[]).unshift({year:w.year,aug16:!!w.aug16,start,end,players:Object.values(w.teams[w.club].roster).filter(p=>members[p.id]).map(p=>({name:p.name,nat:p.nat}))});w.calls15=w.calls15.slice(0,12);
- const club=w.teams[w.club],ours=club.roster.filter(p=>awayOnDuty(w,p));
+ const club=w.teams[w.club],ours=[...club.roster,...(club.intake14?.players||[])].filter(p=>awayOnDuty(w,p));
+ (w.calls15??=[]).unshift({year:w.year,aug16:!!w.aug16,start,end,players:ours.map(p=>({id:p.id,name:p.name,nat:p.nat}))});w.calls15=w.calls15.slice(0,12);
  if(ours.length)messages.push('Op interlandreis · '+ours.map(p=>p.name).join(', '));
  for(const f of w.fixtures){
   if(f.sc||f.type!=='league'||f.day<w.day||f.day>end)continue;
