@@ -76,8 +76,9 @@ test('Onderhandeling – een huursom is voor de eigenaar, speeltijd en geloofwaa
 test('Huurmarkt op dag nul – dezelfde voorstellen en één boeking bij omgekeerde clubvolgorde',()=>{
  const source=C.createWorld('c0',23901),id='pyxwhdq-6';
  const clubs=['c137','c87','c156'];
- // Isolate a single player with two actual interested clubs. Leave
- // budgets, policies, schedules and proposals untouched.
+ // Keep two funded bidders in both permutations. The rival's original
+ // reserve is needed to finance its bid under the new opening budgets.
+ source.teams.c87.cash=2307.519;
  for(const t of Object.values(source.teams)){
   if(!clubs.includes(t.id)){t.insolvent22=true;continue}
   for(const p of t.roster){

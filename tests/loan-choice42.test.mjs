@@ -61,7 +61,8 @@ test('Na een verloren huurbod vergelijkt de club de tweede huur met de nog haalb
  // The scenario needs a specific willing alternative, regardless of intake.
  seed.free=[{id:'p1twaqec-4',name:'Jan Wojciechowski',nat:'POL',age:30,fit:100,contract:0,starts:0,
   power:72,aim:68,mass:73,stamina:72,profile:'Allrounder',potential:71,birth:{key:519,year:1996},exposure42:2862}];
- // Keep the four parties' real finances, rosters and negotiation policies.
+ // Keep the original rival funded so it can win the first loan.
+ seed.teams.c87.cash=2307.519;
  // Exclude other clubs from this loan round.
  for(const t of Object.values(seed.teams))if(!['c137','c156','c87','c84'].includes(t.id))t.insolvent22=true;
  for(const state of ['beschikbaar','elders','loon','reservering']){

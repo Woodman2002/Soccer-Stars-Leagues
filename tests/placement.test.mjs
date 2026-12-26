@@ -15,6 +15,8 @@ function example(id='c0',scores=[92,86,83,72,72,70,69,67,64]){
 test('Vierde en vijfde plek tellen op elk niveau. Een bankspeler is geen tweede opvolger',()=>{
  for(const [id,diff] of [['c34',0],['c98',-18],['c18',-9],['c175',-5]]){
   const {w,t}=example(id,[92,86,83,72,72,70,69,67,64].map(r=>r+diff));
+  // Alle clubs kunnen de transfersom van nul dragen, ook c18.
+  t.cash=100;
   const p=player('kandidaat',80+diff),u=player('alternatief',79+diff);
   const a=R.impact42(w,t,p);
   assert.equal(a.gain,8);assert.equal(P.overall(a.displaced),72+diff);assert(a.bench>0);

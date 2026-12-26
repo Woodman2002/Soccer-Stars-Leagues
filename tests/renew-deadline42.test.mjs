@@ -18,7 +18,7 @@ function deadline(otherYears){
  other.contract=otherYears;other.week17=1.312;
  other.mood17.promise20={kind:'sale'};
  t.cash=300;F.licence9(w,t);F.month11(w,1);D.payroll21(w,1,t);
- t.cash=70;
+ t.cash=100; // Tussen de kasbehoeften van de twee loonplannen.
  assert.ok(F.closingRoom41(w,t)>0);
  const d=D.retention20(w,t,p);
  assert.ok(d.starter&&d.retain&&d.pressure>0);

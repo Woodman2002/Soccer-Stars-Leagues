@@ -5,7 +5,17 @@ const {core_players:Q,world_career:C,world_deals:D,world_market:M,world_prices:P
 
 // Amounts use thousands of euros. Only tests fast-forward the calendar
 // between market events. No substitute match or transfer model is used.
-const world=()=>C.createWorld('c0',123);
+function world(){
+  const w=C.createWorld('c0',123);
+  // Keep the four bidders' reserves from the original market scenario.
+  // The deficit and withdrawal cases still change their actual cash.
+  for(const [id,cash] of Object.entries({c0:8766.396,c1:7925.013,c2:5707.959,c3:3149.226})){
+    const t=w.teams[id];
+    t.cash=t.opening=cash;
+    t.start9=F.balance9(w,t).equity;
+  }
+  return w;
+}
 function owner(w,p){
   const found=Object.values(w.teams).filter(t=>t.roster.some(x=>x.id===p.id));
   const all=[...found.flatMap(t=>t.roster),...w.free].filter(x=>x.id===p.id);

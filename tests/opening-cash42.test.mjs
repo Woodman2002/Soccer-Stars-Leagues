@@ -4,6 +4,11 @@ import {engine} from './bundle.mjs';
 const {data_clubs:{clubs},core_players:Q,world_career:C,world_deals:D,world_finance:F,
  world_market:M,world_competitions:K,world_facilities:G}=await engine();
 const seed=23901,w=C.createWorld(null,seed);
+const budgets=new Map(clubs.map(spec=>{
+ const t=w.teams[spec.id];
+ return [t,F.openingBasis42(w,t,Q.teamFrom(spec,seed).manager)];
+}));
+const accounts=F.openingAccounts42(w,budgets);
 
 test('Nieuwe loopbaan rekent openingssaldo één keer uit met dezelfde basis voor een trainer en een werkloze',()=>{
  const user=C.createWorld('c0',seed);
@@ -12,7 +17,7 @@ test('Nieuwe loopbaan rekent openingssaldo één keer uit met dezelfde basis voo
   const t=w.teams[spec.id],human=user.teams[spec.id],original=Q.teamFrom(spec,seed);
   assert.deepEqual(first(t),first(original));
   assert.deepEqual(first(human),first(original));
-  const basis=F.openingBasis42(w,t,original.manager),cash=F.openingCash42(w,t,basis);
+  const basis=budgets.get(t),cash=accounts.get(t);
   assert.equal(t.cash,F.round9(cash.reserve+basis.income-basis.overhead-cash.payroll));
   assert.equal(human.cash,t.cash);
   assert.equal(t.opening,t.cash);
@@ -46,7 +51,8 @@ test('Hogere loonkosten en onderhoud gebruiken echte ruimte. Eerdere liquide mid
  assert.notEqual(alternative.reserve,higher.reserve);
  t.roster.forEach(p=>p.contract=1);
  assert.equal(F.openingCash42(w,t,basis).sales,0);
- assert.ok(higher.sales>0);
+ assert.ok(higher.periods.some(x=>x.price>0));
+ assert.equal(higher.sales,0); // No funded counterparty in an isolated estimate.
 });
 
 test('Een openingsverlies kan met een werkelijke noodverkoop worden opgevangen, aan de prijs van capaciteit en vermogen',()=>{
@@ -63,7 +69,7 @@ test('Een openingsverlies kan met een werkelijke noodverkoop worden opgevangen, 
 
 // Keep the club's liquid reserve equal in both income scenarios. With the
 // full opening reserve it could afford the player even after a weak season.
-const trialCash=5500;
+const trialCash=4800;
 test('Een aangeboden termijncontract op de deadline geeft bij te groot risico geen vordering of betaling',()=>{
  const local=C.createWorld('c0',123),{c0:b,c1:s}=local.teams,p=s.roster.at(-1);
  local.day=26;b.cash=trialCash;
@@ -117,7 +123,7 @@ test('De uitspraak verwijst naar de daadwerkelijk vrijgevallen plaats, ook twee 
  }
 });
 
-test('Een gelijk bedrijf kan met duurdere vroegere arbeid minder sparen en zijn verkoopopbrengst aanspreken',()=>{
+test('Een gelijk bedrijf kan met duurdere vroegere arbeid minder sparen. Een mogelijke verkoop is nog geen geld',()=>{
  const t=structuredClone(w.teams.c0),basis={income:1000,overhead:200,maintenance:0};
  for(const p of t.roster)Object.assign(p,{contract:1,week17:1,aim:45,power:45,mass:45,stamina:45});
  const cheap=F.openingCash42(w,t,basis);
@@ -128,6 +134,59 @@ test('Een gelijk bedrijf kan met duurdere vroegere arbeid minder sparen en zijn 
  assert.equal(expensive.reserve,0);
  for(const p of t.roster)p.contract=2;
  const sold=F.openingCash42(w,t,basis);
- assert.ok(sold.sales>0&&sold.operations<0);
- assert.ok(sold.reserve>=0&&sold.reserve<sold.sales);
+ assert.ok(sold.periods.some(x=>x.price>0));
+ assert.equal(sold.reserve,0);assert.equal(sold.sales,0);
+});
+
+test('Elke historische verkoop krijgt een andere betalende club en wordt één keer bij beide partijen verwerkt',()=>{
+ const backwards=F.openingAccounts42(w,new Map([...budgets].reverse()));
+ let total=0,sales=0;
+ for(const [t,a] of accounts){
+  assert.deepEqual(backwards.get(t),a);
+  assert.equal(F.round9(a.operations+a.sales-a.purchases),a.reserve);
+  const transfers=a.entries.reduce((n,x)=>n+Math.round(x.amount*1000),0);
+  assert.equal(transfers,Math.round((a.sales-a.purchases)*1000));
+  total+=transfers;
+  for(const x of a.entries){
+   const other=w.teams[x.club];
+   assert.ok(other&&other!==t);
+   assert.equal(accounts.get(other).entries.filter(y=>y.club===t.id&&y.ago===x.ago&&y.amount===-x.amount).length,1);
+   if(x.amount>0)sales++;
+  }
+  let reserve=0;
+  for(const row of a.periods){
+   const trades=a.entries.filter(x=>x.ago===row.ago);
+   const debit=-trades.filter(x=>x.amount<0).reduce((n,x)=>n+x.amount,0);
+   assert.ok(debit<=Math.max(0,reserve+row.result)+1e-6);
+   const result=F.round9(row.result+trades.reduce((n,x)=>n+x.amount,0));
+   reserve=F.round9(Math.max(0,reserve+(result>0?result*row.keep:result)));
+  }
+  assert.equal(reserve,a.reserve);
+ }
+ assert.equal(total,0);
+ assert.ok(sales>0);
+ const alone=F.openingAccounts42(w,new Map([[w.teams.c0,budgets.get(w.teams.c0)]]));
+ assert.equal(alone.get(w.teams.c0).sales,0);
+});
+
+test('Geen koopkracht bij andere werkgevers betekent geen vroegere transferopbrengst',()=>{
+ const poor=new Map([...budgets].map(([t,b])=>[t,{...b,income:0,maintenance:0}]));
+ for(const a of F.openingAccounts42(w,poor).values()){
+  assert.equal(a.sales,0);assert.equal(a.purchases,0);assert.equal(a.reserve,0);
+ }
+});
+
+test('Supporterbeheer volgt de werkelijke achterban per seizoen, ook als het spelersloon of prestige verandert',()=>{
+ const t=structuredClone(w.teams.c1);
+ t.fans9=15000;
+ const charge=(annual=true)=>F.settlement(w,t,null,1,annual).services30;
+ assert.equal(charge(),90);
+ t.prestige+=10;t.roster[0].week17*=2;
+ assert.equal(charge(),90);
+ t.commerce9={year:w.year,openingFans:12000};
+ assert.equal(charge(false),72);
+ t.fans9=5000;
+ assert.equal(charge(false),72);assert.equal(charge(),30);
+ t.fans9=0;
+ assert.equal(charge(),0);
 });

@@ -7,6 +7,7 @@ const {world_career:C,world_deals:D,world_market:M,world_recruitment:R,world_abr
 function simultaneous(){
  const w=freeWorld(C,123);
  w.day=25;w.unemployed20={year:w.year};
+ w.teams.c0.cash=w.teams.c1.cash=25000; // Geen kasverschil tot na inschrijving.
  const p=w.free.find(x=>x.id==='p1dyb8f2-1');
  const bids=['c0','c1'].map((id,i)=>{
   const t=w.teams[id],q=B.contract42(w,t,null,p);

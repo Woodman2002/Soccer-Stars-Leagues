@@ -79,6 +79,7 @@ test('Dezelfde werknemer heeft bij een betaalde transfer één beslisdatum en ac
  const rows=[];
  for(const computer of [false,true]){
   const w=structuredClone(base),t=w.teams.c0,s=w.teams.c1,p=s.roster.find(p=>p.id==='p1ad8vj-7');
+  t.cash=50000; // Eerst een betaalbaar bod, daarna eventueel kasverlies.
   if(computer)w.unemployed20={year:w.year};
   w.follow28={[p.id]:{c2:2,c3:2,c5:2}};
   const deal=D.negotiate20(w,t,p,D.proposal(w,t,p,s,3),{});
@@ -109,6 +110,7 @@ test('Een prijsstijging op de beslisdag bereikt beide kopers, die alleen bij dek
  const base=C.createWorld('c0',23901),outcomes=[];
  for(const computer of [false,true])for(const funded of [false,true]){
   const w=structuredClone(base),t=w.teams.c0,s=w.teams.c1,p=s.roster.find(p=>p.id==='p1ad8vj-7');
+  t.cash=50000; // Eerst een betaalbaar bod, daarna eventueel kasverlies.
   if(computer)w.unemployed20={year:w.year};
   w.follow28={[p.id]:{c2:2,c3:2,c5:2}};
   const deal=D.negotiate20(w,t,p,D.proposal(w,t,p,s,3),{});

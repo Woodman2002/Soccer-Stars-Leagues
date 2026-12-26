@@ -72,6 +72,7 @@ test('Nieuw loon alleen vanaf vandaag, ook in een korte week en een oudere kalen
 test('Loonwissel door vastgelegde transfer of verplichte koop. Geen tweede depot of huuraandeel',()=>{
  for(const mandatory of [true,false]){
   const w=C.createWorld('c0',123),{c0:b,c1:s}=w.teams;
+  b.cash=8766.396; // Same funded buyer in both payroll scenarios.
   const p=mandatory?s.roster[7]:s.roster.at(-1);
   if(mandatory){
    p.contract=3;p.available20=w.year;b.roster.splice(4);

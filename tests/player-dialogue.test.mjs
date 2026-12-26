@@ -20,6 +20,7 @@ const reload=w=>JSON.parse(JSON.stringify(w));
 
 test('Tegenbod en persoonlijk akkoord blijven na opslaan intact. Alleen dezelfde overeenkomst kan worden getekend.',()=>{
  let w=world(),t=w.teams.c0,p=t.roster[0];
+ t.cash=8766.396; // Kas in opening V, 123, dekt de verlenging inclusief bonussen.
  const flags={goal28:12,appearance:4,title28:89,europe28:31,adjust:true,sign28:7,buyout:true,releasePrice28:9000};
  const q=market(w,t,p,t.id,flags);
  assert.ok(q.willing);
@@ -179,6 +180,7 @@ test('Concept speeltijd, tegenvoorstel, gedwongen uitval en vervolg na een gemis
 
 test('Na een persoonlijk tegenbod blijven transfersom, termijn en doorverkoop vast bij het wijzigen van het pakket',()=>{
  const w=world(),t=w.teams.c0,s=w.teams.c1,p=s.roster.at(-1);
+ t.cash=8766.396;
  w.day=51;
  const price=P.askingPrice(w,s,p,0,t);
  const q=market(w,t,p,s.id);
@@ -208,6 +210,7 @@ test('Na een persoonlijk tegenbod blijven transfersom, termijn en doorverkoop va
 
 test('Vertrek tijdens het seizoen stopt persoonlijke gesprekken. Getekende verlenging en latere transfer blijven van kracht.',()=>{
  let w=world(),t=w.teams.c0,s=w.teams.c1,f=s.roster.at(-1),p=t.roster[5],r=t.roster[0];
+ t.cash=8766.396;
  w.day=51;
  const price=P.askingPrice(w,s,f,0,t),q=market(w,t,f,s.id,{sign28:5,goal28:5}),x=A.snapshot(q,q.weekly);
  assert.equal(submit(w,t,f,x,'bonus',s.id).phase,'agreed');
@@ -259,6 +262,7 @@ test('Gesprek over verhuur en terugkeer sluit aan op de echte leenperiode',()=>{
 
 test('Een concrete andere club leidt tot overleg en beraad. Een verlopen bod telt daarna niet meer mee.',()=>{
  const w=C.createWorld('c0',123),t=w.teams.c0,buyer=w.teams.c1,room=D.relations21,p=t.roster.find(a=>a.id==='plyrtrc-6');
+ buyer.cash=7925.013; // De andere club kan haar eigen bod dekken.
  p.contract=1;
  const deal=market(w,buyer,p,t.id),fee=P.askingPrice(w,t,p,0,buyer);
  assert.ok(deal.willing);

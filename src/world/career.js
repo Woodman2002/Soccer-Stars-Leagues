@@ -309,8 +309,8 @@ function createWorld(club='c0',seed=1,custom=null){
   budgets.set(t,basis);
  }
  modWorldDeals.init17(w,false,history);
- for(const [t,basis] of budgets){
-  t.cash=modWorldFinance.openingCash42(w,t,basis).cash;
+ for(const [t,account] of modWorldFinance.openingAccounts42(w,budgets)){
+  t.cash=account.cash;
   openBooks(t);
   t.start9=modWorldFinance.balance9(w,t).equity;
  }

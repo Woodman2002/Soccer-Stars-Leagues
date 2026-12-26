@@ -65,6 +65,7 @@ test('A school can provide a public lead, without exporting a graduate’s hidde
 });
 test('The same funded contract counts equally as an outside option for both management modes',()=>{
  const base=freeWorld(C,123),rows=[];
+ base.teams.c0.cash=25000; // Tot de expliciete kasdaling is de hele looptijd gedekt.
  for(const control of ['manager','ai']){
   const w=structuredClone(base);w.day=25;
   const t=w.teams.c0,rival=w.teams.c1,p=w.free.find(x=>x.id==='p1dyb8f2-1');

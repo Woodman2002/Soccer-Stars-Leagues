@@ -193,8 +193,17 @@ function medical14(t,p,today,plan){
 function mandate14(w,t){
  return !modWorldDeals.controls42(w,t);
 }
+// The owner view exposes its own list as w.offers, while otherBids14
+// refers back to the employer. Evaluate each desk once in either view.
+function deskOffers42(w){
+ const current=w.offers||[],other=w.otherBids14?.offers,owner=w.teams?.[w.owner21?.active]?.offers22;
+ let all=current;
+ if(other?.length&&other!==current)all=all.concat(other);
+ if(owner?.length&&owner!==current&&owner!==other)all=all.concat(owner);
+ return all;
+}
 function pendingLoss28(w,t){
- return (w.offers||[]).some(o=>o.owner===t.id&&o.wait20==='Wacht op vervanger'&&o.expires>=w.day)||
+ return deskOffers42(w).some(o=>o.owner===t.id&&o.state!=='done'&&o.wait20==='Wacht op vervanger'&&o.expires>=w.day)||
   (w.tenders28||[]).some(o=>o.owner===t.id&&o.until>=w.day);
 }
 // A coach can see an expiring contract, a transfer request and a
@@ -275,7 +284,7 @@ function attention14(w,t,channel,watch=channel==='markt'&&watchCover42(w,t)){
 function exposure14(w,t,d=depth12(w,t)){
  const summer=w.day>=164&&!w.finished;
  const toEntry=summer?(epoch16({year:w.year+1})-epoch16(w))/86400000+17:d.coverDay42??Math.max(w.day,17);
- const pending=(w.offers||[]).concat(w.teams[w.owner21?.active]?.offers22||[],w.tenders28||[],modWorldIncoming.both42(w));
+ const pending=deskOffers42(w).concat(w.tenders28||[],modWorldIncoming.both42(w));
  const plan=d.plan;
  let expected=0,departures=0;
  for(const p of t.roster){
@@ -451,7 +460,7 @@ function depth12(w,t,omit=null,pending41){
  }
  risk/=normal;fatigue/=normal;
  const returning=next?0:modWorldLoans.onLoan22(w,t).filter(p=>p.contract>1&&!p.loan.must28).length;
- const knownOffers=new Set([...(w.offers||[]),...w.teams[w.owner21?.active]?.offers22||[],...w.tenders28||[],...modWorldIncoming.both42(w)]
+ const knownOffers=new Set([...deskOffers42(w),...w.tenders28||[],...modWorldIncoming.both42(w)]
   .filter(o=>o.owner===t.id&&o.state!=='done'&&(o.until??o.expires)>=w.day).map(o=>o.id));
  const threat=quality==null?0:unit14(((w.strength?.[t.country]?.[t.division]??quality)-quality+12)/24);
  const exposure=1-Math.exp(-(dates.length+(cup?1+ambition:0)+(playoff?1:0))/10);
@@ -663,7 +672,8 @@ function minutes42(w,t,p,role,scenario,pending41){
  const late=w.finished||!w.custom&&w.day>=164;
  const signed=modWorldMarket.agreement14(w,p);
  const future=scenario==='next'||(scenario!=='now'&&(late||signed?.to===t.id||
-  w.day>26&&p.contract>0&&!t.roster.some(x=>x.id===p.id)&&(!p.school29||p.school29[4])&&!p.loan));
+  w.day>26&&p.contract>0&&!t.roster.some(x=>x.id===p.id)&&(!p.school29||p.school29[4])&&!p.loan&&
+  !w.free?.some(x=>x.id===p.id)));
  const cache=scan14?.w===w?scan14.calendars:null;
  const stamp=t.id+'/'+Number(future);
  let calendar=cache?.get(stamp);
@@ -1200,7 +1210,7 @@ function responses42(w,outside=false){
  }
  if(!w.follow28)return invitations;
  const current=new Set(),free=new Map();
- const pending=[...(w.tenders28||[]),...(w.offers||[]),...(w.teams[w.owner21?.active]?.offers22||[]),...(w.otherBids14?.offers||[])];
+ const pending=[...(w.tenders28||[]),...deskOffers42(w)];
  for(const o of pending){
   if(!w.follow28[o.id])continue;
   if(o.owner==='free'){

@@ -91,6 +91,7 @@ test('AI kiest onder dezelfde begrotingsregels, zonder ingreep bij de manager',(
 test('bouw en zorgniveau wijzigen de afrekening pas vanaf oplevering',()=>{
  for(const k of ['academy','medical']){
   const w=C.createWorld('c0',23522),t=w.teams.c0;
+  t.cash=13629.938; // Kas bij de eerdere opening V dekt ook de bouwsom.
   const old=F.settlement(w,t);
   assert.ok(G.setSupport(w,t,k,1));
   const baseline=F.settlement(w,t),q=G.buildingProposal(w,t,k);

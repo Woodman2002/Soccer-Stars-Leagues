@@ -145,7 +145,8 @@ function agree11(w,t,confirm=false){
  return offer;
 }
 function capacity11(w,t,a,annual){
- const property=Object.keys(modWorldFacilities.buildings).reduce((s,k)=>s+modWorldFacilities.saleValue(w,t,k),0);
+ const G=modWorldFacilities;
+ const property=Object.keys(G.buildings).reduce((s,k)=>s+(G.saleValue(w,t,k)||(k==='stand'?G.standSale42(w,t)?.maxSale:0)||0),0);
  const players=t.roster.concat(modWorldLoans.onLoan22(w,t)).reduce((s,p)=>s+(p.loan&&p.loan.owner!==t.id||p.contract<=(annual?1:0)?0:modCorePlayers.value(p)),0);
  const receipts=annual?Math.max(0,a.recurring):Math.max(0,a.income-modWorldFinance.paidIncome11(w,t)-modWorldFinance.paidSponsor11(w,t));
  return {property,players,receipts,total:r11(property+players+receipts+a.near+a.credit)};
@@ -404,6 +405,7 @@ function distress22(w){
     notice11(w,t,'agreement','De bank herfinanciert '+modWorldMarket.cash(offer.amount)+' aan opeisbare lasten.');a=facts11(w,t);
    }
   }
+  if(modWorldFacilities.earlyReview42(w,t,a))a=facts11(w,t);
   const extreme=a.uncovered>0&&a.shortfall>capacity11(w,t,a,false).total;
   if(!extreme)delete t.deadline22;
   const hearing=w.day>=21&&w.day<=144&&!w.nationalCamp&&(w.day<93||w.day>102);

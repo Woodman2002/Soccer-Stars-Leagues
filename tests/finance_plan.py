@@ -17,7 +17,9 @@ def run(p, folder, shots=None):
     p.locator('#sheet [data-act^="pickleague:"]').filter(has_text='Nederland').tap()
     p.locator('#sheet [data-act^="pickdivision:"]').first.tap()
     act(p,'pickteam:c0')
-    seed_next_draw(p,123)
+    # PSV can finance a recallable loan in this draw. In draw 123 the
+    # new opening accounts leave no eligible deal at zero wage share.
+    seed_next_draw(p,23901)
     act(p,'newcareer')
     expect(p.locator('body')).not_to_have_attribute('aria-busy','true',timeout=90000)
     act(p,'ct34:sign:c0')

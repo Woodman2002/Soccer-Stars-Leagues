@@ -92,6 +92,9 @@ test('Een buitenlandse werkgever kan buiten zijn geplande zoektocht reageren, ui
 
 test('Een buitenlands scoutoordeel kan echte belangstelling opleveren, zonder extra terugbelronde op de zoekdag',()=>{
  const w=structuredClone(sample),[p]=openingO42(w,'p12pll9j-0');
+ // Onderzoek de terugbeltermijn voor Méndez. In de nieuwe startmarkt
+ // krijgt de eveneens beschikbare Gauthier anders het enige voorstel.
+ w.free=w.free.filter(x=>x.id!=='p1dve6s6-0');
  w.globe20.nations={nBEL:w.globe20.nations.nBEL};
  const away=B.employer42(w,'extBEL'),home=w.teams.c1;
  const players=away.roster.filter(x=>!x.young42).slice(0,4);

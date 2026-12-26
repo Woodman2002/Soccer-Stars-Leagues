@@ -1002,39 +1002,92 @@ function openingBasis42(w,t,manager){
 }
 function openingCash42(w,t,basis){
  const r=modCoreRandom.random(modCoreRandom.hash([w.seed,t.id,'kasverleden'].join('/')));
- // The same three-to-eight-year horizon as a board term. Each year's
- // unobserved surplus and the part still held in cash have their own draw.
- // A recent expensive squad or ground can more than consume this reserve.
  const years=3+Math.floor(6*r());
- // An older ground need not have carried all of today's maintenance
- // burden. Let one part of the current annual cost predate the most
- // recent expansion. The current books below bear every euro of it.
  const room=Math.max(0,basis.income-basis.overhead+basis.maintenance*r());
- // The opening roster gives evidence about local jobs and wages,
- // not a history of transfers. Sample comparable jobs with replacement.
- // Today's negotiated pay only enters the most recent, known season.
  const history=modCoreRandom.random(modCoreRandom.hash([w.seed,t.id,'eerdere loonlijsten'].join('/')));
  const rates=t.roster.map(p=>52*modCorePlayers.scale11(modCorePlayers.overall(p)));
- let operations=0,sales=0;
+ const periods=[];
+ let reserve=0;
  for(let i=0;i<years;i++){
   const retained=(r()+t.board20.finance+1-t.board20.risk)/3;
   const saving=r();
   let wages=0;
   for(let k=0;k<rates.length;k++)wages+=rates[Math.floor(history()*rates.length)];
-  // Investment and distributions come from surplus only. A lean
-  // operating year consumes savings, including old transfer proceeds.
-  const result=room-wages;
+  const result=round9(room-wages);
   const comparable=t.roster[Math.floor(r()*t.roster.length)];
-  const net=r();
-  if(comparable?.contract>1)sales+=modCorePlayers.value({...comparable,potential:null})*net*retained;
-  // This is a reconstruction of retained cash. Do not book an imaginary
-  // historical creditor. The actual opening year can still end in debt.
-  operations=Math.max(-sales,operations+(result>0?result*retained*saving:result));
+  // This is a lead, not money. A similar employer must actually have
+  // room to pay the price and the wage of a job at this level.
+  const price=round9((comparable?.contract>1?modCorePlayers.value({...comparable,potential:null}):0)*r());
+  const keep=retained*saving;
+  periods.push({ago:years-i,result,keep,price,wage:comparable?52*modCorePlayers.scale11(modCorePlayers.overall(comparable)):0});
+  reserve=round9(Math.max(0,reserve+(result>0?result*keep:result)));
  }
  const payroll=round9(52*t.roster.reduce((sum,p)=>sum+wage(p),0));
- const reserve=round9(operations+sales);
- const cash=round9(reserve+basis.income-basis.overhead-payroll);
- return {cash,reserve,years,payroll,operations:round9(operations),sales:round9(sales)};
+ const recent=round9(basis.income-basis.overhead-payroll);
+ return {cash:round9(reserve+recent),reserve,years,payroll,operations:reserve,sales:0,purchases:0,recent,periods};
+}
+// Joint reconstruction before day zero. No transfer or title is written
+// to a player's history. Each cash receipt has exactly one paying club.
+// Only the part of a year's operating surplus left after recruitment,
+// distributions and investment can still finance a later signing.
+function openingAccounts42(w,budgets){
+ const accounts=new Map(),desks=[];
+ for(const [t,basis] of budgets){
+  const a=openingCash42(w,t,basis);
+  a.reserve=0;a.entries=[];
+  accounts.set(t,a);
+  const random=modCoreRandom.random(modCoreRandom.hash([w.seed,t.id,'eerdere aankopen'].join('/')));
+  desks.push({t,a,random});
+ }
+ desks.sort((x,y)=>x.t.id.localeCompare(y.t.id));
+ for(let ago=Math.max(0,...desks.map(x=>x.a.years));ago>0;ago--){
+  const active=desks.filter(x=>x.a.years>=ago),market=[],buyers=[];
+  for(const x of active){
+   const {t,a,random:r}=x,b=t.board20;
+   const period=x.period=a.periods[a.years-ago];
+   x.net=0;
+   if(period.price>0)market.push(x);
+   // A good trading year can fund an acquisition. Existing savings
+   // may also be exposed. A possible sale cannot fund the same round.
+   const surplus=Math.max(0,period.result);
+   const savings=Math.max(0,a.reserve+Math.min(0,period.result));
+   x.funds=round9((surplus*b.investment+savings*b.risk*(1-b.finance))*r());
+   const job=t.roster[Math.floor(r()*t.roster.length)];
+   const salary=job?52*modCorePlayers.scale11(modCorePlayers.overall(job)):0;
+   x.room=salary+surplus/Math.max(1,t.roster.length);
+   x.order=r();
+   if(x.funds>0&&x.room>0&&r()<(b.investment+b.immediate+1-b.youth)/3)buyers.push(x);
+  }
+  buyers.sort((x,y)=>x.order-y.order);
+  for(const x of buyers){
+   let best,utility=0;
+   const b=x.t.board20;
+   for(const y of market){
+    const p=y.period;
+    if(x===y||p.buyer||p.price>x.funds||p.wage>x.room)continue;
+    const value=p.wage/x.room*(1+b.ambition)-b.finance*p.price/x.funds;
+    if(value>utility){best=y;utility=value}
+   }
+   if(!best)continue;
+   const fee=best.period.price;
+   best.period.buyer=x.t.id;
+   best.net+=fee;x.net-=fee;
+   best.a.sales=round9(best.a.sales+fee);
+   x.a.purchases=round9(x.a.purchases+fee);
+   best.a.entries.push({ago,club:x.t.id,amount:fee});
+   x.a.entries.push({ago,club:best.t.id,amount:-fee});
+  }
+  for(const x of active){
+   const {a,period}=x;
+   const result=round9(period.result+x.net);
+   a.reserve=round9(Math.max(0,a.reserve+(result>0?result*period.keep:result)));
+  }
+ }
+ for(const a of accounts.values()){
+  a.operations=round9(a.reserve-a.sales+a.purchases);
+  a.cash=round9(a.reserve+a.recent);
+ }
+ return accounts;
 }
 function openBooks(t){
  t.opening=t.cash;t.flows={};
@@ -1062,12 +1115,12 @@ function settlement(w,t,position,portion=1,annual=false){
  const merit=division>=4||!place?0:Math.round(pool==null?base*(4.5-place)*.035:pool*.065*(9-place));
  const delta=division===t.division?0:marketIncome(w,t,t.division,annual)-base;
  const transition=Math.round(Math.abs(delta)*(division>t.division?.15:.10));
- // Year-round administration, supporter services and media operations.
- // At a full-sized market these departments together cost two annual
- // local pro salaries. Their workload follows the market, never the cash
- // balance, price chosen by the owner or number of matches won.
- const reach=3000*1.065**(t.prestige-42);
- const services30=t.pending22||w.finance30From>w.year?0:Math.round(2*52*levelSalary(t.prestige)*Math.tanh(reach/65000));
+ // The service desk handles the fan base, not the players' pay scales.
+ // Budget a quarter of a staff hour per supporter per year at a loaded
+ // cost of EUR 24 per hour. Use the same opening count throughout the
+ // season. Today's ticket policy can change next year's workload.
+ const fans=!annual&&t.commerce9?.year===w.year?t.commerce9.openingFans:null;
+ const services30=t.pending22||w.finance30From>w.year?0:round9((fans??fans9(t))*.25*24/1000);
  const costs=annual?talent29.overhead(t):talent29.overhead(t,null,w,portion);
  const [adjust=0,school=0,care=0,scouts=0,stadium=0]=!annual&&t.site37?.accrual?.year===w.year?t.site37.accrual.values:[];
  const maintenance=round9((t.facilities?.maintenance||0)*portion+adjust);
@@ -1523,5 +1576,5 @@ function sustainableSigning(w,t,p,fee,relief=0,start=w.day,budget,terms={}){
  return commitment42(w,t,p,{...terms,weekly:wage(p),fee:immediate,start,relief},budget).ok;
 }
 
-return {shortTerm42,licenceCost42,privateRoom42,bridge42,openingBasis42,openingCash42,sponsors42,sponsorAction42,commercial42,sales42,dueNow42,standing42,commitment42,closingRoom41,middlePrize41,marketIncome,gatePlan41,stadiumForecast,ref9,billDue29,reserve14,release14,refund14,paidSponsor11,guaranteedSponsor11,settleSponsor11,month11,settlePlayers11,accruePlayers11,playerCost11,agree11,closed11,paidIncome11,wagePlan10,debt10,charges10,accrue10,financeYear10,snapshot9,observe9,licence9,credit9,borrow9,balance9,saleDay9,round9,matchCrowd,gameSales9,preview9,sponsor9,prices9,human9,fans9,endSales9,budgetForecast,closeBooks,creditPrize,europeanRates,flow,openBooks,operatingIncome,prizeParts,settlement,splitPastWages,sustainableSigning};
+return {shortTerm42,licenceCost42,privateRoom42,bridge42,openingAccounts42,openingBasis42,openingCash42,sponsors42,sponsorAction42,commercial42,sales42,dueNow42,standing42,commitment42,closingRoom41,middlePrize41,marketIncome,gatePlan41,stadiumForecast,ref9,billDue29,reserve14,release14,refund14,paidSponsor11,guaranteedSponsor11,settleSponsor11,month11,settlePlayers11,accruePlayers11,playerCost11,agree11,closed11,paidIncome11,wagePlan10,debt10,charges10,accrue10,financeYear10,snapshot9,observe9,licence9,credit9,borrow9,balance9,saleDay9,round9,matchCrowd,gameSales9,preview9,sponsor9,prices9,human9,fans9,endSales9,budgetForecast,closeBooks,creditPrize,europeanRates,flow,openBooks,operatingIncome,prizeParts,settlement,splitPastWages,sustainableSigning};
 })();

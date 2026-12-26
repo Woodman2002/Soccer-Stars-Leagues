@@ -150,7 +150,7 @@ test('Ongeldige bedragen worden geweigerd in het gesprek, in een transferdossier
 });
 test('Na een persoonlijke tegenvraag ligt ook een overgenomen voorstel vast in het biedingsdossier',()=>{
  const w=world(),{c0:t,c1:s}=w.teams,p=s.roster.at(-1);
- w.day=51;
+ w.day=51;t.cash=50000; // Ook het latere tegenvoorstel blijft gedekt.
  const price=P.askingPrice(w,s,p,0,t);
  const q=D.negotiate20(w,t,p,D.proposal(w,t,p,s,3,D.fitRole(t,p)),{});
  assert.ok(M.offer(w,s.id,p.id,price,3,10,q.role,D.euros17(q.minimum*.93),{today14:true}));

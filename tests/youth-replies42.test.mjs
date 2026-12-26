@@ -128,6 +128,7 @@ test('De deadline overleeft een back-up. Doorgaan en antwoorden verwerken dag en
 
 test('Ook op de laatste seizoensdag beslist hij vóór afsluiting en blijft hij na de jaarwisseling vindbaar',()=>{
  const w=opening('c95');w.day=172;
+ w.teams.c98.cash=15000; // De volledige seizoensafrekening komt nog voor rekening van de koper.
  const school=w.teams.c95,p=T.list(w,school).find(x=>x.id===id);
  assert.equal(T.offer(w,w.teams.c98,school,p,7.5,2,true),'');
  // Controlled scores and standings isolate the boundary from an entire

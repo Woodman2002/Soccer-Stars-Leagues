@@ -67,6 +67,7 @@ test('De interesse moet nog lopen of er is een actueel scoutverslag van de juist
 });
 for(const outside of [false,true])test('Echte afweging bij beide soorten werkgevers voor een '+(outside?'buitenlandse':'binnenlandse')+' registratie',()=>{
  const {w,p,t,a,b,due}=setup(outside);w.day=due;
+ a.cash=50000; // Deze volger kan ook daadwerkelijk betalen.
  // Keep the scouting desk idle so this is strictly the agent's callback.
  for(const x of a.roster)x.contract=3;
  assert.equal(R.watchCover42(w,a),false);

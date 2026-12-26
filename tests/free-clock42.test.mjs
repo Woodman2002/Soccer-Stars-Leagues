@@ -143,6 +143,7 @@ test('Een ongedekt of te laag voorlopig voorstel zet geen beslisdag vast',()=>{
 });
 test('Een buitenlandse werkgever en een Nederlandse club krijgen dezelfde einddatum in beide volgordes',()=>{
  const base=freeWorld(C,123);
+ base.teams.c0.cash=25000;
  for(const first of [true,false])for(const abroad of [true,false]){
   const w=structuredClone(base);w.day=25;
   const p=w.free.find(x=>x.id==='p1dyb8f2-1'),t=w.teams.c0,ext=B.employer42(w,'extBRA');
@@ -190,6 +191,7 @@ test('Een exacte gelijke waardering geeft dezelfde voorkeur onafhankelijk van ve
  // Neutralize only the utility score for a controlled tie. Eligibility,
  // negotiation, money, registration and the actual tie-break still run.
  const base=freeWorld(C,123),id='p1dyb8f2-1';
+ base.teams.c0.cash=base.teams.c1.cash=25000;
  const previous=R.preference9;
  const rank=club=>X.hash([base.seed,base.year,id,club].join('/'));
  const preferred=['c0','c1'].sort((a,b)=>rank(a)-rank(b))[0];

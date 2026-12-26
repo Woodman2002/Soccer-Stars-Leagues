@@ -57,6 +57,7 @@ test('Sportieve stap hangt van beide huidige clubs af. De afkoop blijft uitsluit
 test('Onderhandeling over gewone prijs en betaling in termijnen. Directe en uitgestelde verhuizing erkennen de belofte elk precies eenmaal',()=>{
  for(const route of ['direct','split','later']){
   const w=world(),{c0:t,c1:s}=w.teams,p=s.roster.at(-1);
+  t.cash=50000; // Zowel directe betaling als uitstel kan worden gedekt.
   w.day=route==='later'?46:26;
   promise(w,s,p);
   const split=route==='split',fee=P.acceptance28(w,s,p,t,{flags:{split}}).ask;

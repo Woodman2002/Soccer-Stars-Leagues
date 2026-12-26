@@ -1,0 +1,32 @@
+# Een deel van het stadion verkopen
+
+Een eigenaar met zeggenschap kan bij roodstand of onvoldoende kas voor achterstallig loon via **Bestuur → Accommodatie → Stadion → Noodverkoop bekijken** overtollige tribunevakken verkopen. Dezelfde berekening geldt voor een computergestuurd bestuur. Het advies toont hoeveel geld tot de volgende loonronde nodig is. De eigenaar kan het aantal plaatsen aanpassen, de offerte opnieuw bekijken, het stadion helemaal inruilen of van de verkoop afzien.
+
+Een vak omvat 500 plaatsen, dezelfde eenheid die bij uitbreiding wordt gebruikt. Bij deelverkoop blijft de club op de huidige locatie met meer dan 3.000 plaatsen. Voor de volledige verhuizing geldt het bestaande sportpark van maximaal 3.000 plaatsen. Tijdens werkzaamheden aan het stadion kan geen van beide. De verkochte seizoenkaarten voor resterende wedstrijden moeten passen. Voor de deelverkoop rekent de club ook uit of de huidige prijzen en de gewone thuisvraag nog evenveel bezoekers en kaartopbrengst toelaten. Een uitverkochte bekerwedstrijd blijft een risico. Op het moment van verkoop wordt de ruimte opnieuw beoordeeld.
+
+## Geld en bezit
+
+Bij verkoop van een vak daalt de vervangingswaarde met de afgestoten plaatsen en hun inrichting. Hetzelfde aandeel verdwijnt uit de boekwaarde en de variabele onderhoudskosten. De gezamenlijke constructie blijft staan. De vergoeding is gebaseerd op het laagste van de afgestoten boekwaarde en vervangingswaarde, met dezelfde korting voor verkoop, ouderdom en technische staat als bij verhuizen. Het verschil met de afgestoten boekwaarde is het directe boekverlies. Onderhoud en exploitatie veranderen naar rato vanaf de verkoopdag. De staat, het comfort en de leeftijd van het resterende stadion blijven gelijk.
+
+De kas ontvangt de prijs één keer. Achterstallig loon wordt meteen zo ver mogelijk voldaan. De licentietoets telt de waarde van verkoopbare vakken alleen als volledige verkoop geblokkeerd is. Het bedrag is tot verkoop slechts een mogelijke opbrengst.
+
+Het bestuur vergelijkt het tekort, opeisbare termijnen, de licentie en de komende loonbetaling met het verwachte tekort aan het eind van het seizoen. Alleen het extra deel van de seizoensraming telt mee en de risicobereidheid bepaalt hoeveel ervan de club wil opvangen. Voor deelverkoop zoekt de club het kleinste passende aantal vakken, of de maximale verkoopbare ruimte als dat onvoldoende is. De uiteindelijke afweging omvat ook andere voorzieningen en de volledige verkoop. Daarbij tellen onder andere boekverlies, vermeden onderhoud, verwachte thuisinkomsten en de voorkeuren van het bestuur. Een noodverkoop kan nog steeds onvoldoende opleveren.
+
+## Gerichte vergelijking
+
+In proef V1, wereld 23901, verkochten alle acht wachtkamerclubs met een beginniveau onder 55 op dag 20 hun hele tribune. Voor de controle zijn dezelfde beslissingen met dezelfde spelers, kas, lonen en gebouwen opnieuw beoordeeld. De oude bedragen en directe loonbetalingen kwamen bij alle acht overeen met het bewaarde jaararchief.
+
+| Club | Verkoop eerder | Verkoop met keuze | Plaatsen vóór → na keuze |
+|---|---:|---:|---:|
+| MVV Maastricht | € 364.000 | € 49.000 | 10.000 → 9.000 |
+| Helmond Sport | € 39.000 | € 39.000 | 3.500 → 3.000 |
+| Brescia | € 689.000 | € 149.000 | 16.500 → 13.500 |
+| Caen | € 1.027.000 | € 110.000 | 20.500 → 18.500 |
+| Oostende | € 244.000 | € 73.000 | 8.000 → 6.500 |
+| Roeselare | € 314.000 | € 75.000 | 9.000 → 7.500 |
+| Amarante | € 114.000 | € 114.000 | 5.000 → 3.000 |
+| Boavista | € 1.289.000 | € 174.000 | 28.500 → 25.000 |
+
+Zes clubs kozen voor deelverkoop. De gezamenlijke opbrengst ging van € 4.080.000 naar € 783.000 en het directe boekverlies van € 10.862.000 naar € 2.109.000. Deze proef isoleert de vastgoedkeuze op één moment. Een nieuwe carrière kan een andere openingskas hebben. De vergelijking geeft geen uitsluitsel over latere transfers, schulden of sportieve resultaten.
+
+De regressieproef staat in `tests/stand-sale42.test.mjs`. De opgeslagen geschiedenis gebruikt de bestaande verkoopregel met de capaciteit vóór en na de transactie. Oudere carrières hoeven geen nieuwe velden te krijgen.

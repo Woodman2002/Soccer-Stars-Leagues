@@ -4,6 +4,8 @@ import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
 const {world_career:C,world_deals:D,world_recruitment:R,world_finance:F,core_players:Q}=await engine();
 const sample=C.createWorld('c0',23901);
+// De Roda-kas uit V maakt beide concrete pakketten betaalbaar.
+sample.teams.c23.cash=235.599;
 const fixture=()=>{
  const w=structuredClone(sample),t=w.teams.c23;
  const need=()=>R.recruitmentNeed(t,R.view14(w,t));

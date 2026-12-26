@@ -4888,8 +4888,13 @@ function proposal(w,t,p,source,years=3,role,purpose,pending41){
  // An incumbent can keep the guaranteed wage for the remaining term.
  // Compare packages over that same period. Near expiry the fallback is
  // weaker. The existing contract is untouched until a signature.
- const lockedWeeks=a.renew?Math.max(0,p.contract-(w.finished?1:portion11(w))):0;
- const certainty=lockedWeeks*(.35+.65*u.security);
+ // A live extension replaces the old wage today. Both terms include
+ // the current season, even on a partial pay week. Once books close
+ // a new deal starts next season with its full term still to run.
+ const elapsed=a.renew?(w.finished?1:portion11(w)):0;
+ const oldRemaining=a.renew?Math.max(0,p.contract-elapsed):0;
+ const newRemaining=w.finished?years:years-elapsed;
+ const certainty=oldRemaining*(.35+.65*u.security);
  const experience=Math.log1p((p.life20?.min||0)/900);
  const achievement=.045*Math.tanh(experience/2)*u.ambition+.08*Math.tanh((p.caps15||0)/15)*u.money;
  const trust=a.renew&&m?Math.tanh((50-relations21.bond(t,p))/24)*u.security*.065:0;
@@ -4905,7 +4910,8 @@ function proposal(w,t,p,source,years=3,role,purpose,pending41){
  const health=physical+late*(.008+.01*u.security);
  const support=academy?talent29.staff(t).education*u.pro*.13:0;
  const locked=source&&!a.renew&&!academy?bound20((p.contract-portion11(w))/years):0;
- const guarantee=Math.max(locked*current*(.45*u.security+.55*drive),a.renew?last*lockedWeeks/years*(.55+.45*u.security):0);
+ const guarantee=Math.max(locked*current*(.45*u.security+.55*drive),
+  a.renew&&newRemaining>0?last*oldRemaining/newRemaining*(.55+.45*u.security):0);
  const months=academy?.5+drive*2+u.ambition:source?(a.renew?1.7:.6):Math.max(0,drive*12+u.risk*3+Math.max(0,a.diff)*.45-Math.max(0,p.age-28)*.55);
  function price({offers,alternative},diff){
   const pressure=limit17(diff*.012,-.11,.26);
@@ -4914,7 +4920,7 @@ function proposal(w,t,p,source,years=3,role,purpose,pending41){
   const market=base*Math.exp(scarcity+peers+proof*.86+(p.life20?.form||0)*.021+demand+
      responsibility+history+.17*(drive-.45)-health-unemployment);
   const target=market*Math.exp(opportunity+term+attachment+pressure-status-support+achievement+trust);
-  let quote=target+(certainty>0?Math.max(0,last-target)*certainty/(certainty+years):0);
+  let quote=target+(certainty>0?Math.max(0,last-target)*certainty/(certainty+newRemaining):0);
   // Compare with the last actual salary in a comparable role. A path
   // from the bench to the side can offset a cut in fixed pay.
   if(!source&&!academy&&last>target&&p.prior20?.share42>0){

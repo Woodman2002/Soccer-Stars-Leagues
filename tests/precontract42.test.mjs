@@ -87,6 +87,7 @@ test('Na ondertekening behoudt de oude club de speler, de premie is betaald en h
 test('Bedenktijd wordt nooit verlengd met een herhaald bod. Intrekken en onvoldoende kas kunnen de keuze veranderen',()=>{
  for(const mode of ['vergelijk','weg','kas']){
   const {w,s,t,p}=fixture(),a=w.teams.c102;
+  a.cash=60000; // Ook de tweede club kan zijn aanbieding aanvankelijk dragen.
   const proposal=offer(w,a,p,4);
   const x=M.preBid42(w,t,s,p,offer(w,t,p));
   assert.equal(M.preBid42(w,a,s,p,proposal).due,x.due);

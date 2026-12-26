@@ -60,6 +60,7 @@ test('Huur – twee speeldagen in de wachtkamer kunnen genoeg zijn. Dezelfde ins
 
 test('Buitenlandse huur – actuele vergelijking, afrekening op dag 26 en geen tweede boeking',()=>{
  const w=originalApplicants(C,I,123),t=w.teams.c0,s=A.employer42(w,'extESP');
+ t.cash=8766.396; // Match the original funded deadline scenario.
  const starter=s.roster.find(x=>x.id==='pephq8d-5');
  const p=s.roster.find(x=>x.id==='p7npy9b-14');
  w.day=26;

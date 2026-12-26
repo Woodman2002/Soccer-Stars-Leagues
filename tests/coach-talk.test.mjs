@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
-const {world_career:C,world_coach_talk:T,world_jobs:J,world_deals:D,world_board:B,world_competitions:L,hall32:H}=await engine();
+const {world_career:C,world_coach_talk:T,world_jobs:J,world_deals:D,world_board:B,world_competitions:L,world_finance:F,hall32:H}=await engine();
 const newGame=(club='c0')=>C.createWorld(club,13);
 const reload=w=>{const x=JSON.parse(JSON.stringify(w));D.init20(x);H.sync(x);T.migrate(x);return x};
 function vacancies(w,ids){
@@ -35,6 +35,8 @@ function end(w,lose=false){
 }
 test('Eerste concept, vrij pakket, tegenvoorstel, akkoord, herladen en precies één handtekening',()=>{
  let w=newGame();
+ // Het bestuur kan de gevraagde bekerbonus betalen uit de kas van V bij zaad 13.
+ w.teams.c0.cash=9780.881;
  assert.ok(T.first(w));
  C.advance(w,{until:0,stop:false});
  assert.equal(w.day,0);
@@ -162,7 +164,7 @@ test('Directe overstap, geen dubbel loon en een andere werkgever na herladen',()
  bid(w,r,w.year,2);
  const prev=w.teams.c0.cash;
  assert.equal(T.sign(w,r),'');
- assert.equal(w.teams.c0.cash,prev+9-due);
+ assert.equal(w.teams.c0.cash,F.round9(prev+9-due));
  assert.equal(w.teams.c0.boss20.caretaker21,true);
  assert.equal(a.cash,due+2);
  assert.equal(w.club,'c4');

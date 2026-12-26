@@ -79,8 +79,14 @@ def test(browser,folder):
         run(['node','--input-type=module','-e',"""
 import {engine} from './tests/bundle.mjs';
 import {writeFileSync} from 'node:fs';
-const {world_career:C,world_deals:D}=await engine();
+const {world_career:C,world_deals:D,world_finance:F}=await engine();
 let w=C.createWorld('c0',23714),t=w.teams.c0;
+// Restore the funded construction case from V. The new opening cash
+// cannot cover even the stand, so it correctly has no confirm button.
+if(process.argv[2]==='no'){
+ t.cash=t.opening=8883.799;
+ t.start9=F.balance9(w,t).equity;
+}
 D.payPrivate21(w,1000000,'Test');t.owner20='Privé';
 D.tradeOwner21(w,t,100,D.shareQuote22(w,t,100).ask);
 if(w.owner21.active!==t.id)throw Error('ownership');

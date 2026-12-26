@@ -32,7 +32,7 @@ test('52 loonweken boeken het vaste loon één keer, inclusief een onderbroken b
  }
  assert.equal(w.private21.earned,pay);
  assert.equal(w.private21.entries.length,53);
- assert.equal(t.cash,opening-pay);
+ assert.equal(t.cash,round(opening-pay));
  assert.equal(t.flows.coachPaid11,pay);
  assert.equal(D.nextSalary10(w,w.private21.contract),null);
  balanced(w);
@@ -273,7 +273,7 @@ test('Een eigenaar kan kosteloos overdragen. Terugkeer begint op de tekeningsdag
  const o=D.ownerCandidates21(w,t).find(x=>!x.reason);
  const cash=t.cash;
  D.offerOwner21(w,t,o.id,o.pay,o.freedom);
- assert.equal(t.cash,cash-o.sign);
+ assert.equal(t.cash,round(cash-o.sign));
  assert.ok(w.unemployed20);
  assert.equal(w.private21.cash,0);
  assert.equal(w.private21.contract,null);

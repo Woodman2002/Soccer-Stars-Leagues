@@ -228,12 +228,16 @@ function ageSites(w,t){
  }
  recalc(t);
 }
+function resale42(t,k,book,recoverable){
+ return Math.floor(Math.min(book,recoverable)*recovery[k]*(.48+.0052*state(t,k))/(1+(t.site37?.[k]?.age||0)*.012));
+}
+const standCapital42=(t,count)=>capital('stand',upgrades(t,'stand'),count)+Math.max(0,count-3000)*.18;
 function saleValue(w,t,k){
  if(!level(t,k)||job(t,k)||(!upgrades(t,k)&&!(k==='stand'&&seats(t)>3000)))return 0;
  const a=t.site37?.[k],v=a?.book??legacy(k,upgrades(t,k));
  if(k==='stand'&&t.commerce9?.year===w.year&&t.commerce9.remaining&&!t.commerce9.closed&&t.commerce9.members>3000)return 0;
- const recoverable=capital(k,upgrades(t,k),seats(t))+(k==='stand'?Math.max(0,seats(t)-3000)*.18:0);
- return Math.floor(Math.min(v,recoverable)*recovery[k]*(.48+.0052*state(t,k))/(1+(a?.age||0)*.012));
+ const recoverable=k==='stand'?standCapital42(t,seats(t)):capital(k,upgrades(t,k));
+ return resale42(t,k,v,recoverable);
 }
 // A patch replaces one component. As the rest ages, its contribution to
 // overall condition shrinks. It cannot reset the age of the entire site.
@@ -397,11 +401,67 @@ function saleTerms11(w,t,k,p=buildingProposal(w,t,k)){
  const saving=round(p.annual-expense(t,k,t.site37?.mode,base,88));
  return {...p,paid,saving,base,remaining:round(unpaid-paid),closing:round(balance-paid)};
 }
-function emergencySale(w,t,k){
- const p=saleTerms11(w,t,k);
+function saleNeed42(w,t){
+ const F=modWorldFinance;
+ const immediate=round(F.shortTerm42(w,t).total+F.dueNow42(w,t)-t.cash);
+ // Both horizons already include overdue wages, so only consider the
+ // additional seasonal shortfall. No proceeds enter the forecast.
+ const shortage=Math.max(0,-F.closingRoom41(w,t)-immediate);
+ return {immediate,goal:immediate+shortage*(1-(t.board20?.risk??.5))};
+}
+// Selling a section leaves the shared structure, condition and home ground
+// intact. Only seats and their fit-out can leave the balance sheet. The
+// offer uses the same discount as a move, with no reset of age or wear.
+function standSale42(w,t,remove){
+ const g=t.site37,a=g?.stand,old=seats(t),s=t.commerce9,F=modWorldFinance;
+ const unpaid=payables11(t);
+ if(!a?.book||!level(t,'stand')||job(t,'stand')||w.custom||w.finished||t.insolvent22||t.cash>=unpaid)return null;
+ const held=s?.year===w.year&&s.remaining&&!s.closed?s.members:0;
+ // A move to the basic ground remains a separate, explicit decision.
+ const block=500,limit=Math.floor((old-Math.max(3001,held))/block);
+ const forecast=count=>F.stadiumForecast(w,t,{seats:count,stand:effective(t,'stand'),commerce:effective(t,'commerce')});
+ const capitalNow=standCapital42(t,old);
+ if(limit<1||!capitalNow)return null;
+ // Protect existing members and ordinary ticket demand at current prices.
+ let lo=0,hi=limit;
+ while(lo<hi){
+  const mid=Math.ceil((lo+hi)/2),q=forecast(old-mid*block);
+  if(q.extraFans<0||q.tickets<0)hi=mid-1;else lo=mid;
+ }
+ if(!lo)return null;
+ const quote=n=>{
+  const removed=capitalNow-standCapital42(t,old-n);
+  const fraction=removed/capitalNow,book=round(a.book*fraction);
+  const sale=resale42(t,'stand',book,removed);
+  return {book,sale,base:round(a.base-Math.max(0,a.base-4)*fraction)};
+ };
+ const max=lo*block;
+ const {immediate,goal}=saleNeed42(w,t);
+ if(remove===undefined){
+  hi=lo;lo=1;
+  while(lo<hi){
+   const mid=Math.floor((lo+hi)/2);
+   if(quote(mid*block).sale<goal)lo=mid+1;else hi=mid;
+  }
+  remove=lo*block;
+ }
+ if(!Number.isInteger(remove)||remove<=0||remove%block||remove>max)return null;
+ const q=quote(remove),balance=round(t.cash+q.sale),paid=Math.min(Math.max(0,balance),unpaid);
+ if(!q.sale)return null;
+ const saving=round(expense(t,'stand')-expense(t,'stand',g.mode,q.base));
+ return {...q,remove,max,maxSale:quote(max).sale,block,paid,saving,immediate,goal,remaining:round(unpaid-paid),closing:round(balance-paid),
+  income:forecast(old-remove).income};
+}
+function emergencySale(w,t,k,remove=0){
+ const p=remove===0?saleTerms11(w,t,k):k==='stand'&&standSale42(w,t,remove);
  if(!p)return false;
  const g=openSite(t),old=seats(t);
  change(w,t,()=>{
+  if(p.remove){
+   g.stand.book=round(g.stand.book-p.book);g.stand.base=p.base;
+   g.seats-=p.remove;g.source='spel';
+   return;
+  }
   if(k==='academy')t.academy=0;else t.facilities[k]=0;
   g[k]={state:88,age:4,book:0,base:p.base};
   if(k==='stand'){g.seats=Math.min(old,3000);g.source='spel';g.moved=true}
@@ -411,10 +471,10 @@ function emergencySale(w,t,k){
  if(modWorldFinance.closed11(w,t)&&t.ledger)t.ledger.payroll=t.flows.playerPaid11||0;
  t.lastSale={year:w.year,kind:k,price:p.sale,paid:p.paid};
  log(w,t,k,'sale',p.sale,k==='stand'?old:0);
- if(seen(w,t))modWorldMarket.note(w,t.name+' · noodverkoop '+buildings[k]+' voor '+modWorldMarket.cash(p.sale));
+ if(seen(w,t))modWorldMarket.note(w,t.name+' · noodverkoop '+(p.remove?p.remove+' plaatsen':buildings[k])+' voor '+modWorldMarket.cash(p.sale));
  return true;
 }
-function recover(w,t){
+function recover(w,t,early=false){
  const need=()=>payables11(t)-t.cash;
  if(need()<=0)return;
  const local=w.finished?{...w,finished:false}:w;
@@ -431,20 +491,63 @@ function recover(w,t){
  const shortage=need();
  // Minimise the damage per euro of arrears actually covered. Overselling
  // does not solve the same debt twice. A profitable ground is costly to lose.
- const candidates=kinds.map(k=>{
-  const amount=saleValue(w,t,k);
+ const partial=standSale42(local,t);
+ const plan=partial||saleNeed42(local,t);
+ const candidates=kinds.concat(partial?['section']:[]).map(kind=>{
+  const part=kind==='section'?partial:null,k=part?'stand':kind;
+  const amount=part?part.sale:saleValue(w,t,k);
   if(!amount)return null;
   const preference=k==='academy'?b.youth:k==='stand'||k==='commerce'?b.business:b.investment;
-  const income=k==='stand'||k==='commerce'?modWorldFinance.stadiumForecast(w,t,{
+  const income=part?part.income:k==='stand'||k==='commerce'?modWorldFinance.stadiumForecast(w,t,{
    seats:k==='stand'?Math.min(3000,seats(t)):seats(t),blocked:0,days:0,
    stand:k==='stand'?1:effective(t,'stand'),commerce:k==='commerce'?1:effective(t,'commerce')
   }).income:0;
-  const saving=expense(t,k)-(k==='stand'?expense(t,k,t.site37.mode,4,88):0);
-  const loss=Math.max(0,t.site37[k].book-amount);
+  const saving=part?part.saving:expense(t,k)-(k==='stand'?expense(t,k,t.site37.mode,4,88):0);
+  const loss=Math.max(0,(part?.book??t.site37[k].book)-amount);
+  // A move can cost more over the board's horizon than it releases. Before
+  // ticket sales we can instead pursue other assets or keep negotiating.
+  if(early&&(-income-saving)*outlookYears(b)>Math.min(amount,plan.goal))return null;
   const damage=loss*(1+preference)+Math.max(-loss*.5,(-income-saving)*3);
-  return {k,score:Math.min(shortage,amount)/(1+damage),covers:amount>=shortage};
+  const help=Math.min(amount,shortage)+Math.max(0,Math.min(amount,plan.goal)-shortage)*(1-b.risk);
+  return {k,remove:part?.remove,score:help/(1+damage),covers:amount>=shortage};
  }).filter(Boolean).sort((a,b)=>Number(b.covers)-Number(a.covers)||b.score-a.score);
- if(candidates.length)emergencySale(local,t,candidates[0].k);
+ if(candidates.length)emergencySale(local,t,candidates[0].k,candidates[0].remove);
+}
+// First credit review, before registration. A board may give genuine
+// negotiations or expected ticket receipts time, but neither counts as
+// cash. A short roster has less time to find someone after a refinancing.
+function earlyReview42(w,t,a){
+ const b=t.board20,F=modWorldFinance;
+ if(!b||w.custom||w.finished||t.policy21||F.human9(w,t)||t.insolvent22||
+    t.withdrawn22===w.year||!a.shortfall||!a.uncovered||!(w.day===7||w.day===14))return false;
+ const gap=modWorldCompetitions.registrationGap42(w,t);
+ const urgent=gap>0&&Number.isFinite(gap);
+ if(!urgent&&(!a.arrears||!a.deficit||w.day===14))return false;
+ const stamp=1000*w.year+w.day;
+ if(t.site37?.review42===stamp)return false;
+ const next=F.shortTerm42(w,t);
+ const balance=t.cash-next.total-F.dueNow42(w,t);
+ const rights=F.settlement(w,t).income;
+ const due=modWorldDeals.portion11(w,next.day);
+ const regular=Math.max(0,rights*due-F.paidIncome11(w,t))+
+  Math.max(0,F.guaranteedSponsor11(w,t)*due-F.paidSponsor11(w,t));
+ if(balance+regular>=0)return false;
+ const bid=t.roster.some(p=>modWorldMarket.activeSale42(w,t,p));
+ if(!urgent){
+  const passes=t.pending22||t.commerce9?.year===w.year?0:F.preview9(w,t).money;
+  const wait=b.patience+b.risk;
+  // A board willing to carry the risk can wait until the usual review
+  // after ticket sales. A mere listing is not a bid.
+  const gates=t.pending22?0:F.gatePlan41(w,t,true);
+  // Passes are already in the projected gate. Only count the remaining
+  // gate once, discounted for timing and uncertainty. This can justify
+  // waiting through the ticket sale, never spending projected cash.
+  const likely=passes+Math.max(0,gates-passes)*wait/2;
+  if(bid&&wait>b.finance||likely>=a.uncovered)return false;
+ }
+ openSite(t).review42=stamp;
+ recover(w,t,true);
+ return true;
 }
 function restructure(w,t){
  if(t.policy21||!t.board20||t.insolvent22)return;
@@ -604,6 +707,6 @@ function considerBuilding(w,t,tables=new Map()){
  if(best&&buildFacility(w,t,best.kind,best.type)&&seen(w,t))
   modWorldMarket.note(w,t.name+' · bestuur kiest voor '+works[best.type].toLowerCase()+' bij '+buildings[best.kind]+' · '+modWorldMarket.cash(best.cost));
 }
-return {weighted,support,departmentCost,supportOffer,setSupport,reviewSupport,saleTerms11,capital,buildFacility,buildingProposal,buildings,capacity,completeBuildings,considerBuilding,emergencySale,initialiseGround,matchdayIncome,restructure,upgrades,
+return {earlyReview42,weighted,support,departmentCost,supportOffer,setSupport,reviewSupport,saleTerms11,standSale42,capital,buildFacility,buildingProposal,buildings,capacity,completeBuildings,considerBuilding,emergencySale,initialiseGround,matchdayIncome,restructure,upgrades,
  works,policies,openSite,migrate,stamp,seats,maxSeats,expansions,available,level,state,effective,edge,jobs,job,committed,progress,cancel,closeProjects,ageSites,expense,policyCost,setPolicy,estimate,horizon37,attendance,comfortReview,saleValue,baseValue};
 })();

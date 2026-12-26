@@ -90,9 +90,16 @@ test('Dezelfde scout en vrije speler kunnen van beoordeling naar een echt reserv
   const {w,t,need}=bench(size);
   // Only one candidate can be discovered. Leave the real agent, asking
   // pay, contract review and signing decision in charge of the result.
+  // Hugo Dubois uit de bewaarde opening V, 23901. De vrije markt
+  // verandert mee met de middelen bij zijn vorige werkgever.
+  w.free=[{id:'pi3s82l-0',name:'Hugo Dubois',nat:'FRA',age:24,fit:100,contract:0,starts:0,
+   power:48,aim:66,mass:62,stamina:58,profile:'Regisseur',potential:61,free20:0,
+   prior20:{club:'c191',wage:1.6,year:0,played42:63.5,openingRole42:.8432294386487574,oldYears42:2,exit42:'replacement'},
+   birth:{key:428,year:2002},exposure42:1130}];
   const p=w.free.find(x=>x.id==='pi3s82l-0');
   assert.ok(p);
-  w.teams={c0:w.teams.c0,c34:t};w.teams.c0.roster=[];w.globe20.nations={};w.free=[p];
+  assert.equal(Q.overall(p),59);
+  w.teams={c0:w.teams.c0,c34:t};w.teams.c0.roster=[];w.globe20.nations={};
   if(insolvent)t.cash=-1;
   const report=R.report9(w,t,p),n=need();
   assert.ok(Q.overall(report)<n.q);

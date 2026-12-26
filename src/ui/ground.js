@@ -102,8 +102,9 @@ function history(t){
  const g=t.site37;
  let moved=false;
  return line('Afgerond bouw- en herstelwerk',cash(g.spent||0))+(g.history||[]).map(([day,k,type,n,cost,count,old])=>{
-  const label=type==='sale'?'Noodverkoop':type==='cancel'?'Geannuleerd':G.works[type];
-  const move=k==='stand'&&type==='sale';
+  const partial=k==='stand'&&type==='sale'&&count>3000;
+  const label=partial?'Tribune verkleind':type==='sale'?'Noodverkoop':type==='cancel'?'Geannuleerd':G.works[type];
+  const move=k==='stand'&&type==='sale'&&!partial;
   const place=move&&!moved?esc(I.originalName(t))+' → '+esc(I.name(t)):'';
   moved||=move;
   return '<section><small>'+date(day)+' · '+buildings[k]+'</small>'+line(label,(type==='sale'?'+':'')+cash(cost))+
@@ -130,6 +131,7 @@ function detail(w,t,k){
  const n=G.level(t,k),b=G.job(t,k),owner=modWorldFinance.human9(w,t),a=t.site37[k];
  const s=t.commerce9;
  const price=G.saleTerms11(w,t,k);
+ const partial=owner&&k==='stand'&&G.standSale42(w,t);
  const extensions=k==='stand'?Object.keys(G.expansions(t)):[];
  const full=k==='stand'&&!extensions.length;
  const description=full?'De maximale capaciteit van '+fmt(G.maxSeats)+' plaatsen is bereikt.':impact[k];
@@ -155,9 +157,9 @@ function detail(w,t,k){
     (invest&&(k==='stand'||k==='commerce')?'<small>'+(t.site37.markets?.some(r=>r[0]>=w.year-2)?'Raming na opening bij gelijke prijzen.':'Eerste raming, nog geen thuisduels gemeten.')+'</small>':'')+
     show('upgrade')+extensions.map(show).join('')+
     (n&&a.state<=99?fold('Herstellen en renoveren',(a.state>=82?'<p>Alles werkt goed. Herstel kan wachten.</p>':'')+['repair','part','renew'].map(show).join('')):''))+
-    (owner&&price?action('sale:'+k,'Noodverkoop bekijken','danger'):'')+
+    (owner&&(price||partial)?action('sale:'+k,'Noodverkoop bekijken','danger'):'')+
     (owner&&k==='stand'&&!price&&s?.year===w.year&&!s.closed&&s.remaining&&s.members>3000?
-     '<small>De verkochte seizoenkaarten passen niet in het vervangende stadion. Noodverkoop is nu uitgesloten.</small>':''));
+     '<small>De verkochte seizoenkaarten passen niet in het vervangende stadion. Volledige verkoop is nu uitgesloten.</small>':''));
 }
 function returns(t,p,b){
  const k=p.kind,renew=p.type!=='upgrade'&&!p.add;
@@ -205,11 +207,24 @@ function proposal(w,t,p){
    action('ask:'+suffix+':'+argument[0],argument[1]))+
   action('view:'+k,'‹ Terug naar '+buildings[k]);
 }
-function saleProposal11(w,t,k){
+function saleProposal11(w,t,k,remove){
  const p=G.saleTerms11(w,t,k);
- if(!p)return '';
- return '<h3>Definitief terug naar niveau 1</h3>'+line('Opbrengst',cash(p.sale))+line('Direct naar lonen',cash(p.paid))+
+ const q=k==='stand'&&G.standSale42(w,t,remove);
+ const partial=q?'<h3>Een deel van de tribune verkopen</h3>'+
+  '<p>Je blijft in '+esc(I.name(t))+'. Comfort en onderhoudsstaat blijven gelijk. Verkochte seizoenkaarten en de geraamde normale kaartvraag passen nog. Bij extra drukte kunnen inkomsten wegvallen.</p>'+
+  line('Nodig t/m volgende loonronde',cash(q.immediate))+
+  line('Plaatsen na verkoop',fmt(G.seats(t)-q.remove))+line('Opbrengst',cash(q.sale))+line('Direct naar lonen',cash(q.paid))+
+  line('Resterende clubkas',cash(q.closing))+line('Openstaand loon',cash(q.remaining))+
+  line('Boekverlies',cash(q.book-q.sale))+line('Minder onderhoud per jaar',cash(q.saving))+
+  line('Verschil thuisbaten per jaar (raming)',signed(q.income))+
+  (q.sale<q.immediate?'<small class="voice37 concern37">Er is nog '+cash(q.immediate-q.sale)+' nodig tot de komende loonbetaling.</small>':'')+
+  action('sellPart:stand:'+q.remove+':'+q.sale,'Verkoop '+fmt(q.remove)+' plaatsen voor '+cash(q.sale),'danger')+
+  (q.max>q.block?'<label>Ander aantal plaatsen (max. '+fmt(q.max)+') <input id="remove42" type="number" required inputmode="numeric" style="max-width:100%" min="'+q.block+'" max="'+q.max+'" step="'+q.block+'" value="'+q.remove+'"></label>'+
+   action('quotePart:stand','Herbereken per '+fmt(q.block)+' plaatsen'):''):'';
+ if(!p)return partial+action('view:'+k,'Annuleren');
+ return partial+'<h3>'+(k==='stand'?'Verhuizen naar een sportpark':'Definitief terug naar niveau 1')+'</h3>'+line('Opbrengst',cash(p.sale))+line('Direct naar lonen',cash(p.paid))+
   line('Resterende clubkas',cash(p.closing))+line('Openstaand loon',cash(p.remaining))+line('Minder onderhoud per jaar',cash(p.saving))+
+  (k==='stand'?line('Boekverlies',cash(t.site37.stand.book-p.sale)):'')+
   '<p>Niveau '+p.level+' vervalt direct. De basisvoorziening heeft 88% technische staat. Andere projecten lopen door.</p>'+
   (k==='stand'?'<p>Je verlaat '+esc(I.name(t))+' voor een eenvoudig sportpark met '+fmt(Math.min(3000,G.seats(t)))+' plaatsen.</p>':
    '<p>'+({training:'Minder begeleiding bij trainingen.',medical:'Minder mogelijkheden voor herstel.',scouting:'Minder bereik en nauwkeurigheid.',academy:'Minder ontwikkelkansen voor de jeugd.',commerce:'Minder verkoopmogelijkheden bij thuisduels.'})[k]+'</p>')+
@@ -253,6 +268,14 @@ async function handle(w,t,cmd,button,persist){
  }
  if(!owner)return;
  if(op==='sale')return open('Noodverkoop',saleProposal11(w,t,k));
+ if((op==='quotePart'||op==='sellPart')&&k==='stand'){
+  const input=d.querySelector('#remove42');
+  if(input&&!input.reportValidity())return;
+  if(op==='quotePart'||input&&input.valueAsNumber!==+type)
+   return open('Noodverkoop',saleProposal11(w,t,k,input?.valueAsNumber));
+  const q=G.standSale42(w,t,+type);
+  return persist(q&&q.sale===+arg&&G.emergencySale(w,t,k,q.remove)?'Tribune verkleind':'De verkoop is niet meer mogelijk');
+ }
  if(op==='sell')return persist(G.emergencySale(w,t,k)?'Noodverkoop verwerkt':'Verkoop niet mogelijk');
  if(op==='build'){
   const p=buildingProposal(w,t,k,type);

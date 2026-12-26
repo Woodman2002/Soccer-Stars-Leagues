@@ -11,6 +11,7 @@ const same=(e,a)=>assert.ok(Math.abs(e-a)<.00101,e+' tegenover '+a);
 const world=()=>C.createWorld('c0',123);
 function hire(terms={},buy=true){
  const w=world(),{c0:t,c1:s}=w.teams,p=s.roster[7];
+ t.cash=8766.396; // Reserve from the funded buyout scenario, before opening cash changed.
  p.contract=3;p.available20=w.year;
  if(terms.trigger42==='promotion')t.division=1;
  assert.equal(L.borrow(w,s.id,p.id,.75,buy,{rights:0,goal:0,must28:buy,...terms}),false);

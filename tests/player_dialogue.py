@@ -112,9 +112,11 @@ def run(page, url, evidence):
     expect(page.locator('[data-act^="makebid:"]')).to_be_hidden()
     fits("twijfel")
     act(page,"close")
-    page.locator("#markettext").fill("Wilfried Robert")
+    # Seed 23901 starts with Legrand on the free list in this market.
+    # Keep both the explicit search and the identity check on the result.
+    page.locator("#markettext").fill("Jordan Legrand")
     page.locator("#markettext").press("Enter")
-    act(page, "bid:free:p1xuf0hv-0")
+    act(page, "bid:free:p14sptp6-0")
     expect(page.locator("#sheet")).to_contain_text("Vrij bij de start van je carrière")
     expect(talk).to_contain_text("Concept")
     act(page,"playerTalk34:offer")
