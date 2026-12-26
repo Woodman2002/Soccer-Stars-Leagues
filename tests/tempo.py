@@ -38,6 +38,8 @@ def run(browser, url, site):
           const ready=this.onmessage;
           window.planned=data.m.clock.aim;
           window.swaps=data.m.subs[data.m.turn];
+          window.plannedSwap={turn:data.m.lastSub?.[data.m.turn],on:data.m.on[data.m.turn].slice(),
+            used:data.m.used[data.m.turn].slice(),change:data.m.changes?.at(-1)};
           this.onmessage=e=>{window.deliver=()=>ready(e)};
         }
         super.postMessage(data,...rest);
@@ -76,9 +78,21 @@ def run(browser, url, site):
     act(page, "close")
     page.wait_for_function("window.deliver && current().m.clock.aim>planned+10")
     assert page.evaluate("swaps===1 && current().m.subs[0]===0")
+    assert page.evaluate("plannedSwap.turn===16 && current().m.lastSub?.[0]==null")
     page.evaluate("deliver()")
     page.wait_for_function("current().m.subs[0]===1")
     assert page.evaluate("current().m.changes.length===1 && current().m.clock.aim<clock.turnLimit(current().m)")
+    # A hypothetical bench decision belongs to the clone until the shot is ready.
+    # Only the committed change should affect the coach's next turn.
+    assert page.evaluate("""() => {
+      const m=current().m;
+      const {time:plannedTime,...expected}=plannedSwap.change;
+      const {time:actualTime,...recorded}=m.changes[0];
+      return m.lastSub?.[0]===plannedSwap.turn && m.lastSub?.[1]===null &&
+        JSON.stringify(m.on[0])===JSON.stringify(plannedSwap.on) &&
+        JSON.stringify(m.used[0])===JSON.stringify(plannedSwap.used) &&
+        JSON.stringify(recorded)===JSON.stringify(expected);
+    }""")
     assert not errors, errors
     print("OK beide voorwaarden, mobiel pauzescherm en vertraagde beslissing met één wissel")
     page.close()

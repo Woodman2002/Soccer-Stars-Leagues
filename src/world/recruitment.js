@@ -274,7 +274,7 @@ function attention14(w,t,channel,watch=channel==='markt'&&watchCover42(w,t)){
 }
 function exposure14(w,t,d=depth12(w,t)){
  const summer=w.day>=164&&!w.finished;
- const toEntry=summer?(epoch16({year:w.year+1})-epoch16(w))/86400000+17:Math.max(w.day,17);
+ const toEntry=summer?(epoch16({year:w.year+1})-epoch16(w))/86400000+17:d.coverDay42??Math.max(w.day,17);
  const pending=(w.offers||[]).concat(w.teams[w.owner21?.active]?.offers22||[],w.tenders28||[],modWorldIncoming.both42(w));
  const plan=d.plan;
  let expected=0,departures=0;
@@ -397,6 +397,12 @@ function depth12(w,t,omit=null,pending41){
  const schedule=calendar14(w,t),{dates,workload,peak,europe,cup,playoff,next}=schedule;
  const day=next?0:w.day,window=28;
  const near=next?[]:dates.filter(date=>date>=day&&date-day<window);
+ // A missing player today warrants attention. He leaves a slot to fill
+ // only if still absent at registration or the first published fixture.
+ // With no further fixture, use the next registration as the deadline.
+ const coverDay42=day<=17?Math.min(17,dates[0]??17):
+  dates[0]??(epoch16({year:w.year+1})-epoch16(w))/86400000+17;
+ let ready42=0;
  const returnDays=new Map();
  const marketChance=next||day<=26?unit14((26-day)/26):0;
  const ratings=players.map(overall).sort((a,b)=>b-a),five=ratings.slice(0,5);
@@ -418,6 +424,7 @@ function depth12(w,t,omit=null,pending41){
   const back=h.rehab&&!absence&&(today===day);
   if(back)rehab++;
   if(next?!absence:modWorldEmergency.playable(w,t,p))available++;
+  if(day+absence<=coverDay42)ready42++;
   // Estimate the medical shortfall over a month. Known call-ups and
   // suspensions need no guessing. A current knock can clear before kickoff.
   if(near.length&&absence>0)returnDays.set(p.id,day+absence);
@@ -465,7 +472,7 @@ function depth12(w,t,omit=null,pending41){
  const payroll=budget.weekly;
  const wageRoom=Math.min(capacity,t.policy21?.cap??Infinity)/52-payroll;
  const departures=[...modWorldMarket.summers42(w,t).outgoing,...modWorldMarket.commitments14(w,t).outgoing];
- return {near42:near,absences42:returnDays.size?{near,returnDays}:null,departing42:departures.length?new Set(departures.map(x=>x.id)):null,
+ return {coverDay42,ready42,near42:near,absences42:returnDays.size?{near,returnDays}:null,departing42:departures.length?new Set(departures.map(x=>x.id)):null,
   secured42:roster42(w,t,1,pending41).players.filter(x=>x!==omit),available,pressure,target,workload,rehab,thin:pressure>0,quality,loss,fatigue,usable:n-cover,
   risk,fitness,europe,payroll,wageRoom,returning,needSubs,cover,rest,contingencies,future,plan,meetings:dates.length};
 }
@@ -737,7 +744,7 @@ function coverPlan42(t,d,players,next,q){
  const later=d.expected!=null;
  const extra=unit14((d.contingencies||0)+(d.rest||0)*plan.rotation);
  const required=matchGroup42+extra;
- const available=later?d.expected:Math.min(d.available??players.length,players.length);
+ const available=later?d.expected:Math.min(d.ready42??d.available??players.length,players.length);
  const immediate=Math.max(0,required-available);
  let expected=next.length,released=0;
  for(const p of players){
@@ -762,7 +769,7 @@ function coverPlan42(t,d,players,next,q){
  const summer=Math.max(0,(d.wageRoom||0)+released)/Math.max(1,future);
  const weekly=later||!immediate?summer:now;
  const reference=Math.min(q,levelFromWage42(weekly));
- return {gap,immediate,future,reference,weekly,expected,required};
+ return {gap,immediate,future,reference,weekly,expected,required,available};
 }
 function recruitmentNeed(t,forecast=null){
  // In depth21 pupils share storage with the professionals. An academy
@@ -895,7 +902,7 @@ function coverScore14(t,p,need,d,shifts,ends,summer){
  const style=(p[need.attr]-r)*.19+Number(flexible)*.85+(modCorePlayers.timeContribution(p)-modCorePlayers.timeContribution({...p,aim:q}))*.8;
  const experience=Number(p.age>=27)*(1-plan.youth);
  // No ranking cutoff: a cheap specialist can fill an uncovered role.
- const urgency=pressure*(1+plan.insight)+Math.max(0,5-(d.expected??d.available));
+ const urgency=pressure*(1+plan.insight)+Math.max(0,5-(d.expected??d.ready42??d.available));
  let role=(r-q)*.27+urgency;
  if(shifts){
   // A substitute can cover part of the match even if he cannot
@@ -914,7 +921,7 @@ function coverScore14(t,p,need,d,shifts,ends,summer){
 function flowFee16(buyer,n){modWorldFinance.flow(buyer,'fees',n)}
 function initiative42(w,t,need,mid=true){
  const current=need.depth,policy=current.plan;
- const urgency=current.pressure+.5*policy.ambition+.4*policy.risk+(5-Math.min(5,current.available));
+ const urgency=current.pressure+.5*policy.ambition+.4*policy.risk+(5-Math.min(5,current.ready42??current.available));
  const immediate=(mid?.27:.58)+.31*policy.insight+.12*policy.ambition+
   .45*Math.tanh(urgency)+modWorldPrices.urgency28(w,current);
  // Keeping a full squad is not the same decision as being satisfied
@@ -1031,24 +1038,39 @@ function strategy42(w,t,p,need,sport,offer){
   strain*risk+policy.insight*(conflict*(3+policy.ambition)+blocked*policy.youth);
  return {score:sport-penalty,sport,penalty,upfront,instalment:terms.instalment,weeks,cost,other,exposed,annual,free,marketable,blocked,uncovered,flexibility};
 }
-// Cash planning for an incomplete roster. Do not equate an injury with
-// an empty contract or treat an unaccepted bid as a registered player.
-// The allowance for the other vacancies is a choice of this desk only.
+// A place in the five and both substitute jobs compete for the same
+// means. Count employment here. Short-term unavailability is assessed
+// separately on match dates. An offer consumes room, not a vacant job.
 function building42(w,t,need,held=0,heldPay=0){
- const places=5-need.players.filter(p=>p.contract>0&&p.coverSlot==null).length;
+ const count=need.players.filter(p=>p.contract>0&&p.coverSlot==null).length;
+ const places=matchGroup42-count;
  if(places<=0||w.custom||w.finished||t.outside42)return null;
  const {plan,wageRoom}=need.depth;
  const pay=modWorldFinance.shortTerm42(w,t);
  const due=modWorldFinance.dueNow42(w,t);
  const committed=held+pay.total+heldPay*pay.weeks;
  const liquid=Math.max(0,t.cash-committed-due);
- // More risk-tolerant boards will stake part of the other shares on
- // this player. No spending limit or transfer right follows from this.
- const fraction=1-(1-1/places)*(1-plan.risk*(1-plan.finance));
+ // Estimate a share for the scout. Only current commitments are set
+ // aside when bidding. A particular player can justify a larger share.
+ const stake=plan.risk*(1-plan.finance);
+ const fraction=1/places+(1-1/places)*stake;
  const reserve=committed+(1-fraction)*liquid;
- const affordable=levelFromWage42(Math.max(0,wageRoom)*fraction);
+ const weekly=Math.max(0,wageRoom);
+ const affordable=levelFromWage42(weekly*fraction);
  const reference=need.q-Math.max(0,need.q-affordable)*plan.insight;
- return {places,reserve,weeks:pay.weeks,reference};
+ const priority=(1-stake)*(plan.insight+plan.finance*(1-plan.risk));
+ return {places,starters:Math.max(0,5-count),reserve,committed,liquid,weekly,priority,weeks:pay.weeks,reference};
+}
+// How many other shares does this choice put at risk? Cash today and
+// recurring pay can bind on the same job. Count the tighter constraint
+// once. A positive bid stays possible even if it is the only one.
+function spread42(build,fit,now,weekly){
+ if(!build||build.places<=1||!(fit>0))return fit;
+ const portion=(cost,room)=>cost<=0?0:room>0?Math.min(1,cost/room):1;
+ const cash=portion(now+weekly*build.weeks,build.liquid);
+ const pay=portion(weekly,build.weekly);
+ const atRisk=Math.max(0,build.places*Math.max(cash,pay)-1);
+ return fit/(1+atRisk*build.priority);
 }
 // A seller can quote a different price for delayed payment. Reopen
 // only the funding question, never a personal refusal. The shortlist
@@ -1325,7 +1347,7 @@ function desks14(w,r,mid,humanId){
   const fixed=modWorldFinance.marketIncome(w,buyer);
   const pending=modWorldFinance.dueNow42(w,buyer);
   const build=nowNeed.build=building42(w,buyer,nowNeed,held,heldPay);
-  const retention=build?.reserve??held;
+  const retention=build?.committed??held;
   const today=w.finished?0:w.day;
   let study;
   function investigate(seller,p,report,fit,reserve){
@@ -1338,6 +1360,13 @@ function desks14(w,r,mid,humanId){
   }
   function shortlist(x){
    if(!(x?.fit>0))return;
+   // Future jobs only compete for what must actually be paid today.
+   // Their wages are already evaluated with next year's obligations.
+   if(build){
+    const future=x.pre42||x.deferred||x.bid?.expiry;
+    const now=x.deal.options20?.split?Math.ceil(x.fee/2):x.fee;
+    x.fit=spread42(build,x.fit,now+x.deal.fee,future?0:x.deal.weekly);
+   }
    const i=choices.findIndex(o=>o.p.id===x.p.id);
    if(i>=0&&choices[i].fit>=x.fit)return;
    if(i>=0)choices.splice(i,1);
@@ -1487,7 +1516,7 @@ function desks14(w,r,mid,humanId){
    const available=group.filter(p=>!p.injuredUntil||p.injuredUntil<=today);
    const options=available.filter(p=>p.profile===profile).length;
    const shortage=(1+Math.max(0,d.pressure))/(1+options+Math.max(0,d.pressure));
-   const funds=Math.max(0,buyer.cash-pending-retention-(later?d.reserve:0));
+   const funds=Math.max(0,buyer.cash-pending-(build?.reserve??held)-(later?d.reserve:0));
    const reference=modCorePlayers.valueFrom(target.build?.reference??target.q);
    // Continuity favours a specialist where options are scarce, while
    // generalists are useful when several places could be lost together.
@@ -1511,7 +1540,7 @@ function desks14(w,r,mid,humanId){
    }));
    const provision=target.coverPlan;
    if(provision){
-    const allowance=funds/Math.max(1,provision.gap);
+    const allowance=build?funds:funds/Math.max(1,provision.gap);
     plans.push({weight:provision.gap*(1+policy.finance),profile,
      aim:Math.min(allowance,modCorePlayers.valueFrom(provision.reference)),count:0});
    }
@@ -1611,7 +1640,7 @@ function desks14(w,r,mid,humanId){
    }
   }
   if(active&&loans?.offers.length){
-   const day={seen,held:build?.reserve??held,weeks:build?.weeks??0,heldPay,pledged:new Set(pledges.map(o=>o.id)),choices};
+   const day={seen,held:retention,heldBids:held,weeks:build?.weeks??0,heldPay,pledged:new Set(pledges.map(o=>o.id)),choices};
    const bids=loans.shortlist(buyer,current,nowNeed,day);
    if(bids.length&&bids[0].score>(choices[0]?.fit??0)){
     // Choosing to rent can mean losing a permanent alternative, and vice versa.
@@ -1738,5 +1767,5 @@ function stillPossible42(w,t,x){
  return !!modWorldMarket.tender28(w,{buyer:t.id,id:p.id,owner:seller?.id??'free',year:w.year,until:w.day,fee,deal,sellOn:x.sellOn});
 }
 
-return {watchCover42,coverPlan42,relief42,preCandidate42,summerRoster42,externalFuture42,strategy42,building42,payment42,stillPossible42,resolveBids42,funding42,initiative42,allocation42,responses42,signal42,known42,observation42,squad42,impact42,minutes42,marginal42,extras29,depth12,opening14,preference9,mandate14,fixtures14,attention14,exposure14,plans14,withViews14,invalidate14,view14,reserve14,report9,matchOffers9,recruitBetweenSeasons,recruitScore,recruitmentNeed};
+return {spread42,watchCover42,coverPlan42,relief42,preCandidate42,summerRoster42,externalFuture42,strategy42,building42,payment42,stillPossible42,resolveBids42,funding42,initiative42,allocation42,responses42,signal42,known42,observation42,squad42,impact42,minutes42,marginal42,extras29,depth12,opening14,preference9,mandate14,fixtures14,attention14,exposure14,plans14,withViews14,invalidate14,view14,reserve14,report9,matchOffers9,recruitBetweenSeasons,recruitScore,recruitmentNeed};
 })();

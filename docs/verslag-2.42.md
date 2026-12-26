@@ -120,3 +120,7 @@ Zie [de selectieplanning en de beoordeling van het transferverbod](wissels-2.42.
 ## Inzetbaarheid bij nieuw contact en na de zomer
 
 De aanvullende [medische controles](letsel-2.42.md) beschrijven wanneer een speler die verder speelde alsnog kan uitvallen en wanneer een buitenlandse club het herstel begeleidt.
+
+## Het beschikbare geld verdelen en de laatste contractdag
+
+In 2.42V komt ook de beoogde bezetting van de bank terug bij de verdeling van de kas en de wekelijkse loonruimte. De [toelichting bij de wissels](wissels-2.42.md) beschrijft de afweging tussen één dure speler en verschillende betaalbare spelers, de datum waarop een international terug moet zijn, de registratie van tactische wissels en het uitgestelde verlengingsgesprek bij een onuitvoerbaar bod.

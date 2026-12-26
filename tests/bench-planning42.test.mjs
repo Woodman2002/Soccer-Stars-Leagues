@@ -31,7 +31,7 @@ test('Bankplanning · een betaalbare invaller heeft zijn eigen zoekrichting, ook
  const rich=R.recruitmentNeed(t,d);
  assert.ok(rich.coverPlan.reference>poor.coverPlan.reference);
  assert.equal(poor.q,rich.q);
- assert.equal(R.building42(w,t,read()),null);
+ assert.equal(R.building42(w,t,read()).places,2);
 });
 test('Bankplanning · dreigende gaten vóór de zomer, bestaande toezeggingen en terugkerende huurspelers',()=>{
  const {w,t,read}=squad(9);

@@ -706,7 +706,7 @@ function* calendarSteps(w,options,parallel){
   if(today.some(f=>!validFriendly22(w,f))){cancelFriendly22(w);today=today.filter(f=>validFriendly22(w,f))}
   if(stop&&ownPending(w))return;
   if(!w.custom&&w.tenders28?.length)modWorldMarket.resolve28(w,true);
-  if(!w.custom&&w.preBids42?.length)modWorldMarket.resolvePre42(w);
+  if(!w.custom&&(w.preBids42?.length||w.closingReview42?.length))modWorldMarket.resolvePre42(w);
   if(stop&&!options.single&&w.teams[w.owner21?.active]?.policy21?.at===w.day){delete w.teams[w.owner21.active].policy21.at;return}
   let pool;if(today.some(f=>f.type==='intl')){
    modWorldInternational.return21(w);pool=callups(w);

@@ -229,10 +229,10 @@ function clearPre42(w,id,text){
  if(text)for(const x of lost)if(modWorldDeals.controls42(w,x.to))note(w,x.name+' · '+text);
 }
 function resolvePre42(w){
- if(!w.preBids42?.length||w.finished)return;
+ if(w.finished||!w.preBids42?.length&&!w.closingReview42?.length)return;
  const D=modWorldDeals;
  const seen=new Set(),decisions=new Map();
- for(const x of w.preBids42.slice().sort((a,b)=>a.due-b.due||a.day-b.day||a.id.localeCompare(b.id))){
+ for(const x of (w.preBids42||[]).slice().sort((a,b)=>a.due-b.due||a.day-b.day||a.id.localeCompare(b.id))){
   if(seen.has(x.id))continue;
   seen.add(x.id);
   const seller=employerPre42(w,x.from),p=seller?.roster.find(a=>a.id===x.id);
@@ -275,6 +275,17 @@ function resolvePre42(w){
   lost14(w,p,buyer);
   D.log20(w,p,'Voorcontract',buyer.id,deal.weekly,'Vanaf seizoen '+(w.year+1));
   announce14(w,pact,p.name+' tekent voor '+buyer.name+' vanaf volgend seizoen. Hij blijft tot contracteinde bij '+seller.name+'.');
+ }
+ // Domestic and overseas sales have now also settled. Only meetings
+ // actually deferred this morning can resume. A player's choice to
+ // wait, a transfer or a signature is final, even after a desk switch.
+ if(w.closingReview42?.length&&w.day===end16(w)){
+  const pending=w.closingReview42;
+  delete w.closingReview42;
+  for(const [id,players] of pending){
+   const club=w.teams[id];
+   if(club)finalReview42(w,club,new Set(players.filter(pid=>!decisions.has(pid))));
+  }
  }
  return decisions;
 }
@@ -1199,20 +1210,37 @@ function signRenewal42(w,t,p,q){
  t.cash-=q.fee;flow(t,'fees',q.fee);
  modWorldDeals.sign17(p,t,w,q);
 }
+// The seller can postpone a renewal for a real, actionable purchase.
+// Check the same buyer, agent and funding terms used at settlement.
+function activeSale42(w,t,p){
+ if(strongest14(w,p)||live28(w,p))return true;
+ return !!w.crossBids42?.some(o=>{
+  if(o.id!==p.id||o.from!==t.id||o.year!==w.year||o.due<w.day||!o.authorized||o.loan)return false;
+  const buyer=modWorldAbroad.employer42(w,o.to);
+  return buyer&&!!modWorldAbroad.check42(w,buyer,t,p,o).deal;
+ });
+}
 // One last review on the playable deadline. At this point no team knows
 // the development results, the licence decision or the settled balance.
 // The closing season counts towards every renewal on every desk.
-function finalReview42(w,t){
+function finalReview42(w,t,unresolved=null){
  if(w.finished||w.day!==end16(w)||modWorldDeals.controls42(w,t)||t.insolvent22||t.licence?.action==='bankrupt')return;
  // Commit scarce room to the contracts this board values most. The
  // order of registration alone cannot give a reserve first refusal.
- const review=[];
+ const review=[],pending=[];
  for(const p of t.roster){
-  if(p.contract!==1||p.loan||p.coverSlot!=null||agreement14(w,p)||w.preBids42?.some(x=>x.id===p.id)||strongest14(w,p))continue;
+  if(unresolved&&!unresolved.has(p.id)||p.contract!==1||p.loan||p.coverSlot!=null||agreement14(w,p))continue;
+  if(w.preBids42?.some(x=>x.id===p.id)||activeSale42(w,t,p)){
+   if(!unresolved)pending.push(p.id);
+   continue;
+  }
   const d=modWorldDeals.retention20(w,t,p);
   if(!(d.retain||d.bridge)||['sale','leave','bid'].includes(p.mood17?.promise20?.kind))continue;
   review.push({p,d});
  }
+ // Only IDs cross a possible save, withdrawal or manual response on
+ // closing day. A failed transfer creates no right to an old offer.
+ if(pending.length)(w.closingReview42??=[]).push([t.id,pending]);
  review.sort((a,b)=>b.d.contribution-a.d.contribution||a.p.id.localeCompare(b.p.id));
  let changed=false;
  for(const item of review){
@@ -1518,5 +1546,5 @@ function annual(w,positions={},humanId=w.unemployed20?null:w.club,coachClaims34)
  }
 }
 
-return {feeRace42,declinedBid42,preOpen42,preCheck42,preFunds42,preDrop42,preBid42,preAlternatives42,summers42,resolvePre42,arrivePre42,endPre42,clearPre42,tie42,openingDuration42,openingJob42,openingExit42,tender28,finalReview42,alternatives42,updateLeagues,improve29,hold28,resolve28,live28,decision42,canBuy14,deferred14,agreement14,commitments14,schedule14,processForward14,cancelClub14,standing14,strongest14,lost14,bidDates14,intake12,youthScore14,wageCover11,canPromoteYouth11,permitBid11,survey21,scouting20,guess20,profile42,logBid,acceptCounter,annual,cash,initialFreeAgents,note,offer,renew,renewalTerms,optionTerms42,extendOption,revisedBid,saleQuote,scout,sell,settleOffers,shortlist,windowOpen,youth};
+return {activeSale42,feeRace42,declinedBid42,preOpen42,preCheck42,preFunds42,preDrop42,preBid42,preAlternatives42,summers42,resolvePre42,arrivePre42,endPre42,clearPre42,tie42,openingDuration42,openingJob42,openingExit42,tender28,finalReview42,alternatives42,updateLeagues,improve29,hold28,resolve28,live28,decision42,canBuy14,deferred14,agreement14,commitments14,schedule14,processForward14,cancelClub14,standing14,strongest14,lost14,bidDates14,intake12,youthScore14,wageCover11,canPromoteYouth11,permitBid11,survey21,scouting20,guess20,profile42,logBid,acceptCounter,annual,cash,initialFreeAgents,note,offer,renew,renewalTerms,optionTerms42,extendOption,revisedBid,saleQuote,scout,sell,settleOffers,shortlist,windowOpen,youth};
 })();

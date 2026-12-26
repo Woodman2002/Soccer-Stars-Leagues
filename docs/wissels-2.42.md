@@ -25,3 +25,23 @@ Een dossier met een opgeheven bewaking had de waarde `null`. De code las dat als
 ## Controle
 
 De proeven in `tests/bench-planning42.test.mjs`, `tests/bench-fitness42.test.mjs`, `tests/bench-retention42.test.mjs` en `tests/bench-licence42.test.mjs` controleren onder meer acute en toekomstige vacatures, terugkerende huurlingen, schorsingen, een daadwerkelijk aanbod onder het niveau van de vijfde man, het aflopen van contracten, persoonlijke bezwaren en oude dossiers. De test voor een terugbelactie gebruikt nu een club met doorlopende contracten. In het eerdere voorbeeld met vijf gelijktijdige aflopende contracten begon de club al zelf te zoeken. Daardoor kon die situatie de bijdrage van de zaakwaarnemer aan de heropening van het gesprek niet langer afzonderlijk aantonen.
+
+## Bij vier spelers concurreert de eerste aankoop ook met de twee wissels
+
+Stel dat de club vier profs heeft en er drie kan gebruiken. De scout onderzoekt wat de club per speler kan bieden. Een bestuur dat alle risico wil vermijden, houdt op papier ruimte voor de twee andere spelers. Andere besturen kunnen een groter deel voor de eerste speler overwegen. De verkenning en de uiteindelijke keuze zijn gescheiden. Een gewilde speler kan duurder uitvallen en toch de voorkeur krijgen.
+
+Voor de rangorde van biedingen bekijkt de club twee vragen. Welk deel van de vrije kas tot de loondag is hiermee gemoeid? En welk deel van de beschikbare wekelijkse loonruimte? Als beide tegelijk knellen, telt het zwaarste knelpunt één keer. Bij drie open plaatsen en een kandidaat die de hele vrije kas zou vergen, staan twee andere aanstellingen financieel onder druk. Bij één overgebleven plaats kan datzelfde bedrag geen tweede plek meer verdringen. De club herberekent de ruimte bij de volgende zoektocht. Bij een voorcontract telt wat vandaag direct betaald moet worden, met het toekomstige loon in de raming voor de volgende zomer. Bij huren gebruikt de club het eigen loonaandeel.
+
+Voor de precieze berekening is het aantal bedreigde andere plaatsen gelijk aan het positieve deel van het aantal open plaatsen maal het hoogste gebruikte aandeel, min één. De aandelen tellen hoogstens volledig mee. Het gewicht is (1 − risicobereidheid × (1 − financiële voorzichtigheid)) × (inzicht + financiële voorzichtigheid × (1 − risicobereidheid)). De club deelt de positieve waardering door één plus dat gewicht maal de bedreigde plaatsen. Zo kan een tweede, goedkopere kandidaat boven de eerste komen. De rangorde geeft geen recht op een contract. Het bestuur kan nog altijd een dure speler kiezen. Zonder aanvaardbaar bod kan een plaats open blijven.
+
+## Wie komt op tijd terug?
+
+Bij een interlandperiode, schorsing of blessure beoordeelt de club de verwachte terugkeer ten opzichte van de eerstvolgende geplande wedstrijd en een eventuele eerdere inschrijfdatum. Bij afwezigheid vandaag kan de club alvast gaan kijken. Het risico van een daadwerkelijk gemiste speelbeurt hangt af van de kalender. Ook na vrijgave kan een speler nog herstel nodig hebben. De beoordeling van belasting, conditie, rust en dreigend vertrek kan verdere versterkingen rechtvaardigen.
+
+Bij hervatten toont de opstelling een uitgevallen speler die niet kon worden vervangen als afwezig. Na twee verbruikte wissels kan een speler op de bank niet alsnog invallen. Tijdens een live duel neemt de computer na een tactische wissel dezelfde beurt op in de wedstrijdadministratie als bij simulatie. De verplichte vervanging na ernstig letsel valt onder de medische afhandeling.
+
+## Laatste gesprek bij een bod
+
+Een uitvoerbaar koopvoorstel kan een verlengingsgesprek van de werkgever uitstellen, ongeacht wie de kopende club bestuurt. Wanneer de behandeling op de laatste dag wordt onderbroken, bewaart de loopbaan de club en de betrokken spelers. Blijft na afhandeling geen geldig bod over, dan kan de club dezelfde dag alsnog beoordelen of ze wil en kan verlengen. Een speler die bewust op een betere kans wacht krijgt geen automatische verlenging. Bij een eigenaar blijft de beslissing bij die eigenaar.
+
+De gerichte controles staan in `open-places42.test.mjs`, `match-cover42.test.mjs`, `last-day42.test.mjs`, `hervatten42.test.mjs` en `tempo.py`.

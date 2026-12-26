@@ -341,6 +341,11 @@ function validPrestige36(w){
 // Validate their identity and terms, never recreate the negotiation on load.
 function validSummer42(w,teams,reserved){
  const signed=w.summer42??[],pending=w.preBids42??[];
+ // A bid may have disappeared or the player may already have moved
+ // during a manual pause. Only the original employer and IDs persist.
+ if(w.closingReview42!=null&&(w.finished||w.custom||w.day!==end16(w)||
+    !Array.isArray(w.closingReview42)||w.closingReview42.some(x=>!Array.isArray(x)||x.length!==2||
+     typeof x[0]!=='string'||!Object.hasOwn(w.teams,x[0])||!Array.isArray(x[1])||x[1].some(id=>typeof id!=='string'))))return false;
  if(!Array.isArray(signed)||!Array.isArray(pending))return false;
  if(!signed.length&&!pending.length)return true;
  if(w.custom||w.finished&&pending.length||w.day>end16(w)||w.day<Math.ceil(end16(w)/2))return false;

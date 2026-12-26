@@ -169,7 +169,7 @@ function moved28(w,p,a,b,fee,loan){
 function urgency28(w,d){
  if(!modWorldMarket.windowOpen(w)||w.finished)return 0;
  const left=Math.max(0,(w.day<=26?26:end16(w))-w.day);
- const need=Math.max(0,(d.pressure||0)+Math.max(0,5-(d.available??9)));
+ const need=Math.max(0,(d.pressure||0)+Math.max(0,5-(d.expected??d.ready42??d.available??9)));
  return need/(1+need)*((1-d.plan.insight)+d.plan.risk)*(1-d.plan.finance)/(1+left*.45);
 }
 function recent28(w,t,p){

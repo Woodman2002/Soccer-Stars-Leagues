@@ -296,6 +296,9 @@ function startLive(s,finish,leave,seats,coach){
    if(task.swap){
     const {slot,index,reason}=task.swap;
     if(!substitute(m,m.turn,slot,index,reason)){endPlan();return advanceAim(m,ticks-until)}
+    // autoSub recorded this on the planning copy. Only a committed
+    // tactical change should influence the coach's next decision.
+    (m.lastSub??=[null,null])[m.turn]=m.count;
     const change=m.changes.at(-1);toast('Wissel · '+change.out[0]+' → '+change.into[0]);
    }
    const plan=gamePlan(m,m.turn);

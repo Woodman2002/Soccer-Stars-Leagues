@@ -1268,7 +1268,7 @@ function listForRecovery11(w,t){
  if(!exposed&&!t.salaryDue22&&!t.playerDue11&&t.cash>=due20(w,t)&&!(watch?.level>=3))return;
  const candidates=[];
  for(const p of t.roster){
-  if(!canRelease11(w,t,p)||p.joined17===w.year||modWorldMarket.strongest14(w,p))continue;
+  if(!canRelease11(w,t,p)||p.joined17===w.year||modWorldMarket.activeSale42(w,t,p))continue;
   const decision=retention20(w,t,p);
   const saving=wage(p)*52,price=modWorldPrices.askingPrice(w,t,p);
   const importance=Math.max(0,decision.contribution)+(decision.starter?b.ambition*5:0)+Math.max(0,potential12(w,t,p).estimate-overall(p))*b.youth*(p.age<24?.6:0);
@@ -1341,7 +1341,7 @@ function planWindow20(w){
   if(!forward&&!alert&&!modWorldRecruitment.attention14(w,t,'contract'))continue;
   const review=[];
   for(const p of t.roster){
-   if(p.loan||p.contract!==1&&!(forward&&p.contract===2)||p.coverSlot!=null||['sale','leave','bid'].includes(p.mood17?.promise20?.kind)||w.preBids42?.some(x=>x.id===p.id)||modWorldMarket.agreement14(w,p)||modWorldMarket.strongest14(w,p))continue;
+   if(p.loan||p.contract!==1&&!(forward&&p.contract===2)||p.coverSlot!=null||['sale','leave','bid'].includes(p.mood17?.promise20?.kind)||w.preBids42?.some(x=>x.id===p.id)||modWorldMarket.agreement14(w,p)||modWorldMarket.activeSale42(w,t,p))continue;
    // A signing from this summer may have taken on a different job.
    // Do not immediately renegotiate the deal at the same desk.
    if(p.joined17===w.year&&(p.role42?.day===w.day||
@@ -2518,10 +2518,12 @@ function loanSearch42(w){
     review.options.push({fee,weekly:x.deal.weekly,score,competes:Math.max(0,score-Math.max(0,together))});
    }
   }
+  const build=need.build??R.building42(w,buyer,need,options?.heldBids,options?.heldPay);
   let best,longTerm;
   function consider(terms,pact){
    if(!pact.ok||funds<L.upfront42(terms)+(options?.weeks??0)*wage(p)*terms.share)return;
-   const {score}=L.tenant42(w,buyer,p,pact,terms,review);
+   const grade=L.tenant42(w,buyer,p,pact,terms,review);
+   const score=R.spread42(build,grade.score,L.upfront42(terms),wage(p)*terms.share);
    if(score<=(best?.score??0)||!L.loanPermit11(w,buyer,p,terms).ok)return;
    best={p,t,buyer,prospect,...terms,pact,score};
   }

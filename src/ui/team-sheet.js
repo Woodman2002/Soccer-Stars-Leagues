@@ -127,7 +127,8 @@ function teamSheet(w,f,m,side,resumed){
  const choices=Object.keys(saved).filter(k=>lineupNames[k]);
  const presets=!resumed&&t.id===w.club&&choices.length?'<div class="subchoice"><label>Opgeslagen ploeg<select id="readygroup">'+options(choices.map(k=>[k,lineupNames[k]]),choices[0])+'</select></label>'+btn('readygroup','Opstellen')+'</div>':'';
  const userTeam=w.teams[t.id],personal=!resumed&&t.id===w.club&&userTeam;
- const captain=userTeam&&(current.find(p=>p.id===t.line14?.captain&&!p.out21)||modWorldDeals.relations21.captain(t,current.filter(p=>!p.out21)));
+ const playing=current.filter(p=>!p.out21);
+ const captain=userTeam&&(playing.find(p=>p.id===t.line14?.captain)||modWorldDeals.relations21.captain(t,playing));
  let editor='';
  if(personal&&t.roster.length>=5){
   const pool=t.roster;
@@ -135,12 +136,23 @@ function teamSheet(w,f,m,side,resumed){
    '<details class="match-selection"><summary>Spelers per startpositie kiezen</summary>'+current.map((p,i)=>'<label>Plek '+(i+1)+'<select data-slot="'+i+'">'+options(pool.map(x=>[x.id,x.name+' · '+x.profile+' · '+Math.round(x.fit)+'%']),p.id)+'</select></label>').join('')+
    '<div id="rests14"></div>'+btn('readyfive','Deze vijf opstellen','primary')+'</details>'+absence14(w,userTeam);
  }
- const field='<div class="lineup-pitch field22">'+teamForm(t).map(([x,y],i)=>'<span class="shirt22" style="left:'+100*y+'%;top:'+(100-200*x)+'%">'+(i+1)+'</span>').join('')+'</div>'+
- '<ol class="sheetRoster22">'+current.map((p,i)=>'<li><b>'+(i+1)+'</b>'+esc(p.name)+(p===captain?' <em class="arm14" title="Aanvoerder">A</em>':'')+'<small>'+esc(p.profile)+' · '+Math.round(p.fit)+'%</small></li>').join('')+'</ol>';
- const bench=t.roster.filter((_,i)=>!m.on[side].includes(i)&&!m.used[side].includes(i)&&!t.roster[i].out21);
+ // An unfilled slot keeps its original index for the rest of the match.
+ const out=current.filter(p=>p.out21);
+ const draft=m.phase==='break'?m.breakDraft?.[side]?.on:null;
+ const points=draft&&m.pending21?.[side]?.points||teamForm(t);
+ const field='<div class="lineup-pitch field22">'+points.map(([x,y],i)=>!current[i]||current[i].out21?'':'<span class="shirt22" style="left:'+100*y+'%;top:'+(100-200*x)+'%">'+(i+1)+'</span>').join('')+'</div>'+
+ '<ol class="sheetRoster22">'+current.map((p,i)=>p.out21?'':'<li><b>'+(i+1)+'</b>'+esc(p.name)+(p===captain?' <em class="arm14" title="Aanvoerder">A</em>':'')+'<small>'+(p.hurt21?'Beperkt inzetbaar':esc(p.profile))+' · '+Math.round(p.fit)+'%</small></li>').join('')+'</ol>'+
+ (out.length?'<p>Uitgevallen · '+out.map(p=>esc(p.name)).join(', ')+'</p>':'');
+ const pending=draft?m.on[side].filter(i=>!draft.includes(i)).length:0;
+ const left=modCoreMatch.remainingSubs(m,side)-pending;
+ const bench=left>0&&!m.series?t.roster.filter((p,i)=>!m.on[side].includes(i)&&!draft?.includes(i)&&!m.used[side].includes(i)&&!p.out21):[];
  const names=bench.map(p=>esc(p.name)+' ('+overall(p)+' · '+Math.round(p.fit)+'%)').join(' · ');
+ const availability=m.series?'Tijdens de strafschoppenserie zijn geen wissels mogelijk.':
+  !left?(pending?'Alle resterende wissels zijn ingepland. Je kunt de opstelling in de rust nog aanpassen.':'Beide wissels zijn gebruikt.'):
+  names?(resumed?left+(left===1?' wissel':' wissels')+' over · ':'')+names:'Geen wisselspelers beschikbaar.';
+ const order=playing.length===5?'De eerste vijf zijn de veldspelers.':'Verder met '+modUiShared.quantity(playing.length,'veldspeler')+'.';
  modal(title,'<p class="muted">'+esc(fixtureName(f))+' · '+esc(dateLabel(w,f.day))+'</p><h3>'+esc(t.name)+' tegen '+esc(opp.name)+'</h3>'+(note?'<p>'+esc(note)+'</p>':'')+(m.leg?'<p>Eerste duel vanuit jouw ploeg · '+m.agg[side]+'–'+m.agg[1-side]+'</p>':'')+stories+(!resumed&&personal&&modWorldCareer.fixturePlan17(w,t,f)?'<p class="fixture17">Alleen dit duel · '+esc(f.start17.name)+'</p>':'')+(personal?'<button class="editPreview31" data-act="tactics:prep"><span>Opstelling bewerken · '+esc(t.shapeName22||modCoreFormations.label21(teamForm(t)))+' ›</span>'+field+'</button>':field)+editor+presets+
- '<details class="fold12"><summary>Spelkracht bij huidige fitheid</summary>'+modUiPlayerProfile.preview12([...current,...bench])+'<small>De eerste vijf zijn de veldspelers. Conditie bepaalt hoe lang ze de inspanning kunnen volhouden.</small></details><details class="fold12"><summary>Beschikbare wissels</summary><p>'+(names||'Geen wisselspelers beschikbaar.')+'</p></details><div class="actions">'+btn('cplay',resumed?'Hervatten':'Aftrappen','primary')+btn('csim',resumed?'Rest simuleren':'Simuleren')+'</div>');
+ '<details class="fold12"><summary>Spelkracht bij huidige fitheid</summary>'+modUiPlayerProfile.preview12([...playing,...bench])+'<small>'+order+' Conditie bepaalt hoe lang ze de inspanning kunnen volhouden.</small></details><details class="fold12"><summary>Beschikbare wissels</summary><p>'+availability+'</p></details><div class="actions">'+btn('cplay',resumed?'Hervatten':'Aftrappen','primary')+btn('csim',resumed?'Rest simuleren':'Simuleren')+'</div>');
  const selects=Array.from($('#sheet').querySelectorAll('[data-slot]'));
  const previous=selects.map(el=>el.value);
  if($('#prompt14'))$('#prompt14').onclick=()=>suggest14(w,userTeam,()=>teamSheet(w,f,modWorldCareer.matchFor(w,f),side,false),f);
