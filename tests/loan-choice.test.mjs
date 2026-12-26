@@ -136,6 +136,8 @@ test('Gratis 75 naast een eigen 52 – tijdelijke winst, verloren ontwikkeling e
 test('Een mogelijk huurcontract geeft geen extra zoektocht na de clubbeslissing',()=>{
  const w=C.createWorld('c0',123),t=w.teams.c32,s=w.teams.c19,id='pnf7wj2-6';
  const p=s.roster.find(q=>q.id===id);
+ // The same funded waiting-room team on each desk.
+ t.cash=183.254;
  w.day=26;
  const desk=D.loanSearch42(w),depth=R.view14(w,t),need=R.recruitmentNeed(t,depth);
  const seen=new Set([id]),order={seen,held:0,heldPay:0,pledged:new Set(),choices:[]};

@@ -16,9 +16,13 @@ Een speler kan besluiten na dit seizoen te stoppen. Hij kan dan nog een contract
 
 Bij afloop krijgt de speler zijn verdiende promotiepremie. Een loonstap voor het volgende jaar geldt alleen als de overeenkomst doorloopt. Ook na degradatie of een faillissement neemt hij zijn laatst geldende weekloon en een nog open wens om hogerop te spelen mee naar een volgend gesprek. Dezelfde voorkeur kan ook bij een andere club met weinig sportief perspectief meespelen. Zie de [proef met een aflopend contract](zeggenschap-2.42.md#wat-neemt-een-speler-mee-bij-vertrek).
 
+Een vaste kracht die sinds de ondertekening flink is gegroeid, kan ook in een sterke competitie zijn ploeg ontgroeien. Zijn recente speelminuten, de huidige selectie en zijn persoonlijke ambities wegen mee. Vertrouwen in de trainer, een geloofwaardig promotieplan, zekerheid of clubliefde kunnen hem juist binden. Een vertrekverzoek verandert zijn lopende contract niet. De club kan een verkoop weigeren en de speler mag een verlenging afwijzen.
+
 ## Wanneer beslist een speler?
 
 Bij een **vrije speler** en een **vaste overstap tussen de speelbare clubs** begint de vergelijking zodra er een betaalbaar en aanvaardbaar bod ligt. Bij een lopend contract moet de verkoper de speler ook kunnen missen en moet het bod zijn actuele acceptatiegrens halen. Scouting of een bod dat eerst geld uit verkoop vereist, geeft geen recht op de speler. Het persoonlijke akkoord en de toestemming van de verkopende club zijn afzonderlijke stappen.
+
+Een vrije speler vergelijkt een eerste aanbod met zijn laatste baan. Een stap omlaag in competitieniveau of inkomen kan hem langer laten uitkijken naar een alternatief. Tekengeld en de kans op premies tellen mee. Een reservespeler kan juist snel kiezen voor geloofwaardige speeltijd. Bij lang zoeken kan de behoefte aan inkomen en zekerheid de doorslag geven. Een scout die contact opneemt, biedt nog geen baan.
 
 - **Vandaag** vraagt om een snelle reactie. De speler kan meteen tekenen of één à twee dagen wachten. Geduld, sportieve ambitie en uitzicht op een financieel beter aanbod tellen mee. Een later bod neemt de bestaande beslisdatum over. Een afkoopclausule die bij het eerste bod volledig wordt betaald kan de wachttijd wegnemen. De speler moet nog steeds instemmen.
 - Dien je voorstel vóór de ochtend van de beslissing in. Een nieuw tegenvoorstel dat je op de beslisdag zelf ontvangt, kun je die dag nog beantwoorden. Bij de eindcontrole kunnen een veranderde vraag, vervallen dekking of een betere aanbieding alsnog tot een andere uitkomst leiden.

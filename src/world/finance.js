@@ -999,18 +999,26 @@ function openingCash42(w,t,basis){
  // burden. Let one part of the current annual cost predate the most
  // recent expansion. The current books below bear every euro of it.
  const room=Math.max(0,basis.income-basis.overhead+basis.maintenance*r());
+ // The opening roster gives evidence about local jobs and wages,
+ // not a history of transfers. Sample comparable jobs with replacement.
+ // Today's negotiated pay only enters the most recent, known season.
+ const history=modCoreRandom.random(modCoreRandom.hash([w.seed,t.id,'eerdere loonlijsten'].join('/')));
+ const rates=t.roster.map(p=>52*modCorePlayers.scale11(modCorePlayers.overall(p)));
  let operations=0,sales=0;
  for(let i=0;i<years;i++){
   const retained=(r()+t.board20.finance+1-t.board20.risk)/3;
-  // Before the current contracts, wages and investment absorbed an
-  // unknown part of the room above ordinary non-player costs. Sample
-  // one previous departure a year at the scale of a comparable contract.
-  // Expiry earns nothing. A replacement can use the entire fee.
-  operations+=room*r()*retained;
+  const saving=r();
+  let wages=0;
+  for(let k=0;k<rates.length;k++)wages+=rates[Math.floor(history()*rates.length)];
+  // Investment and distributions come from surplus only. A lean
+  // operating year consumes savings, including old transfer proceeds.
+  const result=room-wages;
   const comparable=t.roster[Math.floor(r()*t.roster.length)];
   const net=r();
-  // No appraisal from the newly appointed coach enters past proceeds.
   if(comparable?.contract>1)sales+=modCorePlayers.value({...comparable,potential:null})*net*retained;
+  // This is a reconstruction of retained cash. Do not book an imaginary
+  // historical creditor. The actual opening year can still end in debt.
+  operations=Math.max(-sales,operations+(result>0?result*retained*saving:result));
  }
  const payroll=round9(52*t.roster.reduce((sum,p)=>sum+wage(p),0));
  const reserve=round9(operations+sales);

@@ -13,6 +13,8 @@ import {engine} from './tests/bundle.mjs';
 import {writeFileSync} from 'node:fs';
 const {world_career:C,world_deals:D,world_finance:F}=await engine();
 const w=C.createWorld('c0',23718),t=w.teams.c0;
+// Retain the original funding of the construction test.
+t.cash=t.opening=10233.931;
 if(process.argv[3]==='owner'){
  D.payPrivate21(w,1000000,'Test');t.owner20='Privé';
  D.tradeOwner21(w,t,100,D.shareQuote22(w,t,100).ask);

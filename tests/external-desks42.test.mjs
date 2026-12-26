@@ -1,7 +1,8 @@
+import {originalApplicants} from './original-applicants.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
-const {world_career:C,world_abroad:B,world_deals:D,world_market:M,world_recruitment:R,core_players:Q}=await engine();
+const {world_career:C,world_international:I,world_abroad:B,world_deals:D,world_market:M,world_recruitment:R,core_players:Q}=await engine();
 const sample=C.createWorld('c0',23901);
 const money=x=>Math.round(x*1000)/1000;
 
@@ -103,7 +104,7 @@ test('Tussen de vensters blijft een externe speler met aflopend contract bereikb
 // A controlled reconstruction of Wooh's accepted terms and the other
 // annual commitments at the end of I S2. Only the budget is under test.
 function annual(cash,revenue=1952.428,other=false){
- const w=structuredClone(sample);w.day=172;w.finished=true;
+ const w=originalApplicants(C,I);w.day=172;w.finished=true;
  w.globe20.nations={nBFA:w.globe20.nations.nBFA};
  const t=B.employer42(w,'extBFA');
  const pending=t.roster.filter(x=>['pn2jxfh-6','plemb9n-0','plylinl-2'].includes(x.id));

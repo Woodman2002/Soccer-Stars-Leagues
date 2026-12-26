@@ -167,7 +167,8 @@ test('Na afloop is het bod voorwaardelijk en gaat het bij vrijgave de gewone mar
  assert.equal(t.cash,500000);assert.equal(membership(w,id).length,1);
 });
 test('Een externe veteraan kan voor het eerst transfervrij tekenen in een speelbaar land',()=>{
- const w=world(),t=w.teams.c0;t.cash=500000;
+ // This cohort has an actual departing veteran. Retirement and renewal remain voluntary.
+ const w=C.createWorld('c0',23902),t=w.teams.c0;t.cash=500000;
  const inLeague=new Set(Object.values(w.teams).flatMap(a=>a.roster.map(x=>x.id)));
  const opening=new Map(B.schools42(w).flatMap(s=>s.roster.filter(x=>!x.young42).map(p=>[p.id,s.id])));
  w.day=177;w.finished=true;I.finishDepth12(w);B.close42(w);

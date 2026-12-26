@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
 const {world_career:C,world_facilities:G,world_finance:F,world_deals:D}=await engine();
 const sample=C.createWorld('c0',23718);
+// Keep the same funded stadium project independent of opening wage history.
+sample.teams.c0.cash=sample.teams.c0.opening=10233.931;
 function market(level,fans=75000){
  const w=structuredClone(sample),t=w.teams.c0;
  t.facilities.stand=level-1;t.fans9=fans;
@@ -95,6 +97,7 @@ test('prijs per stoel volgt het comfortniveau, uitbreiding blijft mogelijk bij m
 test('een bestuur kan voor de supporters investeren bij een kleine min, mits betaalbaar',()=>{
  // Controlled day-91 assessment without earlier projects, transfers or match results.
  const w=C.createWorld(null,23721);
+ Object.values(w.teams).find(x=>x.name==='Oliveirense').cash=293.528;
  w.day=18;F.saleDay9(w);
  w.day=91;
  const t=Object.values(w.teams).find(x=>x.name==='Oliveirense');

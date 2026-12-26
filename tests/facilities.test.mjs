@@ -8,6 +8,8 @@ globalThis.location=new URL('https://localhost/');
 const {world_storage:S}=await engine('ui/game.js','ui/month.js');
 const {world_career:C,world_facilities:G,world_finance:F,world_deals:D,world_training:{health21:H},world_market:M,talent29:T}=await engine();
 const sample=C.createWorld('c0',23718);
+// Keep the same funded stadium project independent of opening wage history.
+sample.teams.c0.cash=sample.teams.c0.opening=10233.931;
 const world=()=>structuredClone(sample);
 const sum=F.round9;
 const season=w=>{w.day=0;w.year++;G.completeBuildings(w)};

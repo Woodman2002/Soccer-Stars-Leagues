@@ -22,7 +22,7 @@ function deferred(w,signing) {
   assert.equal(x.fee,price);
   assert.equal(x.signing,signing);
   assert.equal(owner(w,p),seller.id);
-  assert.equal(buyer.cash,start-price-signing);
+  assert.equal(F.round9(buyer.cash),F.round9(start-price-signing));
   assert.equal(M.commitments14(w,buyer).weekly,x.weekly);
   assert.equal(F.wagePlan10(w,buyer).committed14,x.weekly);
   assert.equal(w.moves,0);
@@ -220,7 +220,7 @@ test('Termijnbetaling op de deadline – oneven bedrag, dekking en geen dubbele 
   const o=w.offers[0];
   assert.equal(o.due,26);assert.equal(o.expires,26);
   M.settleOffers(w);
-  assert.deepEqual([b.cash,s.cash],[before[0]-1623-o.signing,F.round9(before[1]+1623)]);
+  assert.deepEqual([b.cash,s.cash].map(F.round9),[F.round9(before[0]-1623-o.signing),F.round9(before[1]+1623)]);
   assert.equal(D.due20(w,b),1622);
   assert.equal(w.globe20.bills.length,1);
   w.year++;w.day=1;
@@ -245,7 +245,7 @@ test('Faillissement verkoper – depot eenmaal terug, resterende vordering naar 
   w.day=70;V.distress22(w);
   assert.ok(s.insolvent22);
   assert.equal(w.forward14.length,0);
-  assert.equal(b.cash,initial+1600);
+  assert.equal(F.round9(b.cash),F.round9(initial+1600));
   assert.equal(b.flows.depot14,0);
   assert.equal(F.refund14(w,b,x),false);
   assert.equal(owner(w,x),'free');

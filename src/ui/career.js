@@ -4759,8 +4759,10 @@ async function careerAction(action,confirmed21=false,button=null){
  if(k==='observe20')return assignment29(v);
  if(['talk20','topic21','reply21','speech21','staff21'].includes(k))return socialAction21(k,v,id,action.split(':')[3]);
  if(k==='extend20'){
-  const p=me().roster.find(x=>x.id===v);if(!p||w.finished||w.unemployed20)return true;
-  if(!modUiAccounts.confirm42(w,me(),p,{years:p.contract+1,weekly:wage(p),fee:0,options20:{...p.terms20,extend:false},renew:true})||!modWorldMarket.extendOption(w,me(),p))return true;
+  const p=me().roster.find(x=>x.id===v),result={};
+  if(!p||w.unemployed20){toast('Deze cluboptie is niet meer beschikbaar.');return true}
+  if(!modUiAccounts.confirm42(w,me(),p,modWorldMarket.optionTerms42(p)))return true;
+  if(!modWorldMarket.extendOption(w,me(),p,result)){toast(result.reason);return true}
   note(w,p.name+' blijft een extra seizoen.');
   d.close();await saveWorld(w);render();return true
  }

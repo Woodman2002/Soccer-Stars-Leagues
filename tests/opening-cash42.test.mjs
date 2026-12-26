@@ -116,3 +116,18 @@ test('De uitspraak verwijst naar de daadwerkelijk vrijgevallen plaats, ook twee 
   }
  }
 });
+
+test('Een gelijk bedrijf kan met duurdere vroegere arbeid minder sparen en zijn verkoopopbrengst aanspreken',()=>{
+ const t=structuredClone(w.teams.c0),basis={income:1000,overhead:200,maintenance:0};
+ for(const p of t.roster)Object.assign(p,{contract:1,week17:1,aim:45,power:45,mass:45,stamina:45});
+ const cheap=F.openingCash42(w,t,basis);
+ assert.ok(cheap.operations>0&&cheap.sales===0);
+ for(const p of t.roster)Object.assign(p,{aim:84,power:84,mass:84,stamina:84});
+ const expensive=F.openingCash42(w,t,basis);
+ assert.equal(cheap.payroll,expensive.payroll);
+ assert.equal(expensive.reserve,0);
+ for(const p of t.roster)p.contract=2;
+ const sold=F.openingCash42(w,t,basis);
+ assert.ok(sold.sales>0&&sold.operations<0);
+ assert.ok(sold.reserve>=0&&sold.reserve<sold.sales);
+});

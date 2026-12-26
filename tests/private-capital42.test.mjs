@@ -130,6 +130,8 @@ test('Een opgericht team kan een echte koper vinden uit eerder uitgekeerd divide
  D.payPrivate21(w,10000,'Voorafgaand dienstverband','c1');
  D.foundOwner21(w,{name:'Sport & Staal',place:'Alkmaar',stadium:'Sterrenpark',country:'Nederland',capital:8000,mark:'Bal',vision:'Jeugd',colour:'#ffeedd',trim:'#221122'});
  const club=w.teams[w.owner21.active],source=w.teams.c1;
+ // Keep this shareholder’s original distributable resources.
+ source.cash=6510.042;
  const bank=club.cash;
  w.year=2;w.day=1;
  assert.equal(D.takeover42(w,club).sale,0);

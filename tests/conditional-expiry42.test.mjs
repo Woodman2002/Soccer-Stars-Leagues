@@ -1,3 +1,4 @@
+import {originalApplicants} from './original-applicants.mjs';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {engine} from './bundle.mjs';
@@ -81,7 +82,7 @@ test('Eén resterend jaar na de binnenlandse jaarafrekening telt als concurrenti
 test('Vrijgave, verlenging en buitenlandse tegenbieding blijven gelijk bij omgekeerde verwerking van de landen',()=>{
  const results=[];
  for(const flip of [false,true]){
-  const w=fixture();w.day=109;
+  const w=originalApplicants(C,I);w.day=109;
   if(flip)w.globe20.nations=Object.fromEntries(Object.entries(w.globe20.nations).reverse());
   const s=B.employer42(w,'extSCO'),t=B.employer42(w,'extCUW'),p=s.roster.find(a=>a.id==='p1m3duen-0');
   // Keep the offer within reach of both evaluations. The employer

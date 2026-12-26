@@ -167,6 +167,8 @@ import {engine} from './tests/bundle.mjs';
 import {writeFileSync} from 'node:fs';
 const {world_career:C,world_finance:F}=await engine();
 const w=C.createWorld('c0',23718),t=w.teams.c0;
+// Retain the original funding of the construction test.
+t.cash=t.opening=10233.931;
 t.facilities.stand=4;t.fans9=75000;
 w.day=18;F.saleDay9(w);
 const games=w.fixtures.filter(f=>f.type==='league'&&f.h===t.id);

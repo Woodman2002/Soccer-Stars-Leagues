@@ -46,7 +46,7 @@ function pupil42(w,t,p,seed){
 // Sample previous intakes only when creating a brand-new career. Each
 // earlier intake contributes surviving professionals, never a prescribed
 // squad size. The survival tail vanishes at old ages without a cutoff.
-function opening42(w,spec,seed,register){
+function opening42(w,spec,seed){
  const {reach,education}=modWorldAbroad.foundation42(w,spec);
  const roster=[],id='ext'+spec.nat,cohorts=[];
  for(let past=0;;past++){
@@ -74,10 +74,39 @@ function opening42(w,spec,seed,register){
   const p=modCorePlayers.player(origin,key,level,i,false,key);
   p.age=age;
   p.potential=modCorePlayers.estimate12(p,null);
-  register(p,null);
   roster.push(p);
  }
  return roster;
+}
+// Estimate demand before creating any employment records. Old school
+// intakes include people who would never have found a professional job.
+// The last offer depends on the likelihood of competitive work during
+// the proposed term. Use the same five places, rotation and tactical fit
+// as the local employer. A development project can justify a bench job.
+function priorJobs42(t,candidates){
+ const interest=t.board20.youth;
+ const forecast=candidates.map(p=>{
+  const growth=interest*Math.max(0,p.potential-overall(p));
+  const q={...p};
+  for(const k of ['aim','power','mass','stamina'])q[k]=Math.min(99,p[k]+growth);
+  return q;
+ });
+ const rows=modWorldRecruitment.allocation42(t,forecast,0,interest);
+ const shares=new Map(rows.map(x=>[x.p.id,x.share]));
+ return candidates.filter(p=>{
+  // The promise of a vacant job is not a record of playing time.
+  const share=candidates.length<5?1:shares.get(p.id);
+  const dates=modWorldCompetitions.leagueDays.length*p.contract;
+  const demand=1-(1-share)**dates;
+  const u=modWorldDeals.persona20(p);
+  const pay=modCorePlayers.wage(p)/modCorePlayers.scale11(overall(p));
+  // A low offer is less attractive to a player who values pay, a
+  // premium makes a speculative bench contract less attractive to a
+  // cost-conscious employer. Both weigh the role and security.
+  const cost=Math.max(0,Math.log(pay))*(t.board20.finance??0)*(1-share);
+  const gap=Math.max(0,-Math.log(pay))*u.money/(1+share*u.minutes+p.contract*u.security);
+  return random(hash(p.id+'/historisch contract'))()<demand*Math.exp(-cost-gap);
+ });
 }
 function depth21(w,initial=false){
  const g=w.globe20;if(!g)return;
@@ -90,7 +119,7 @@ function depth21(w,initial=false){
   if(!state.coach)state.coach={id:'N'+id+w.year,rating:clamp(Math.round(52+(w.elo[id]-1300)/20+r()*12),34,96),name:modDataNations.nameFor(n.c,r,true),origin22:n.n,year:w.year,age:40+Math.floor(20*r()),jobs:[],style:r()};
   state.until??=w.year+3+Math.floor(r()*3);
   const opening=initial&&!state.depth21&&!state.employer42;
-  state.depth21??=opening?opening42(w,spec,seed,register):[];
+  state.depth21??=opening?opening42(w,spec,seed):[];
   modWorldAbroad.class42(w,state,spec,register,opening);
   state.year21=w.year;state.last21=0;
  }
@@ -316,5 +345,5 @@ function updateElo(w,f){
  const delta=Math.round((f.ko?30:18)*(actual-expected));w.elo[f.h]+=delta;w.elo[f.a]-=delta;
 }
 
-return {registered42,pool42,available42,originSpec42,pupil42,depth21,finishDepth12,return21,afterInternational,callups,chooseNationals,eligibleNationals,generateNational,initNations,nationalSpec,setupInternational,updateElo};
+return {priorJobs42,registered42,pool42,available42,originSpec42,pupil42,depth21,finishDepth12,return21,afterInternational,callups,chooseNationals,eligibleNationals,generateNational,initNations,nationalSpec,setupInternational,updateElo};
 })();

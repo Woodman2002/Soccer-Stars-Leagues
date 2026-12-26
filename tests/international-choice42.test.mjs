@@ -1,8 +1,9 @@
+import {originalApplicants} from './original-applicants.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
-const {world_career:C,world_deals:D,world_abroad:B,core_players:Q}=await engine();
-const sample=C.createWorld('c0',23901);
+const {world_career:C,world_international:I,world_deals:D,world_abroad:B,core_players:Q}=await engine();
+const sample=originalApplicants(C,I);
 
 function dossier(code,id){
  const w=structuredClone(sample),s=B.employer42(w,'ext'+code);

@@ -1,7 +1,8 @@
+import {originalApplicants} from './original-applicants.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
-const {world_career:C,world_deals:D,world_loans:L,world_abroad:A,
+const {world_career:C,world_international:I,world_deals:D,world_loans:L,world_abroad:A,
  world_recruitment:R,world_market:M,core_players:Q}=await engine();
 
 test('Verhuur – volledig aandeel van één wedstrijd kan veel minder waard zijn dan blijven',()=>{
@@ -30,6 +31,8 @@ test('Verhuur – volledig aandeel van één wedstrijd kan veel minder waard zij
 test('Huur – twee speeldagen in de wachtkamer kunnen genoeg zijn. Dezelfde inschrijving op dag 26 door mens en computer',()=>{
  const id='pnf7wj2-6';
  const w=C.createWorld('c0',123),{c32:t,c19:s}=w.teams,p=s.roster.find(q=>q.id===id);
+ // The same funded waiting-room team on each desk.
+ t.cash=183.254;
  w.day=26;
  const path=L.pathway42(w,s,t,p);
  assert.equal(t.division,4);
@@ -43,20 +46,20 @@ test('Huur – twee speeldagen in de wachtkamer kunnen genoeg zijn. Dezelfde ins
  assert.equal(before-t.cash,p.loan.fee);
  assert.equal(w.deals.filter(x=>x.id===id).length,1);
  const manual=C.createWorld('c32',123),club=manual.teams.c32;
- manual.day=26;
+ club.cash=before;manual.day=26;
  const player=manual.teams.c19.roster.find(q=>q.id===id);
  assert.ok(L.borrow(manual,s.id,id,p.loan.share,false));
  assert.equal(player.loan.start,26);assert.equal(player.loan.fee,p.loan.fee);
  assert.equal(club.cash,t.cash);
  const late=C.createWorld('c32',123);
- late.day=27;
+ late.teams.c32.cash=before;late.day=27;
  assert.equal(M.windowOpen(late),false);
  assert.equal(L.borrow(late,s.id,id,p.loan.share,false),false);
  assert.ok(late.teams.c19.roster.some(q=>q.id===id));
 });
 
 test('Buitenlandse huur – actuele vergelijking, afrekening op dag 26 en geen tweede boeking',()=>{
- const w=C.createWorld('c0',123),t=w.teams.c0,s=A.employer42(w,'extESP');
+ const w=originalApplicants(C,I,123),t=w.teams.c0,s=A.employer42(w,'extESP');
  const starter=s.roster.find(x=>x.id==='pephq8d-5');
  const p=s.roster.find(x=>x.id==='p7npy9b-14');
  w.day=26;

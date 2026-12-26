@@ -407,11 +407,12 @@ function live28(w,p,exclude){
 // The first viable free-agent proposal sets the player's clock. Pricing
 // and player preferences are unchanged. Today's callback may report
 // that the player is still considering the offer, on any buying desk.
-function decisionPlan42(w,t,p,owner,fee,simultaneous=[]){
+function decisionPlan42(w,t,p,owner,fee,simultaneous=[],deal){
  const pending=decision42(w,owner,p.id);
  if(pending!=null)return {due:pending,watchers:[]};
  const base=modWorldDeals.world42(w),contacts=new Set(modWorldDeals.liveInterest42(w,t,p)),watchers=[];
- for(const id of simultaneous)if(id!==t.id)contacts.add(id);
+ let collective=false;
+ for(const id of simultaneous)if(id!==t.id){contacts.add(id);collective=true}
  const active=club=>club&&club.id!==t.id&&!banned(club,w.year)&&club.licence?.action!=='bankrupt';
  // A manager and a majority owner may have distinct watchlists.
  function watch(club,desk){
@@ -426,7 +427,7 @@ function decisionPlan42(w,t,p,owner,fee,simultaneous=[]){
  const free=owner==='free';
  const until=!free&&w.day<=26?26:end16(w);
  const release=!free&&fee>=modWorldPrices.clause28(p);
- const interest=modWorldDeals.comparison42(u)*contacts.size+(free?u.ambition:0);
+ const interest=free?modWorldDeals.freeReview42(w,t,p,deal,contacts.size,collective,u):modWorldDeals.comparison42(u)*contacts.size;
  const wait=release||u.patience*interest<.55?0:Math.max(1,Math.ceil(u.patience*2));
  return {due:Math.min(until,w.day+wait),watchers};
 }
@@ -444,8 +445,10 @@ function notifyDecision42(w,p,{due,watchers}){
 }
 function registerDecision42(w,t,p,o,simultaneous){
  const key=o.owner==='free'?'freeUntil42':'transferUntil42';
- if(o[key]!=null||!standing14(w,t,o,p))return;
- const plan=decisionPlan42(w,t,p,o.owner,o.bid,simultaneous);
+ if(o[key]!=null)return;
+ const valid=standing14(w,t,o,p);
+ if(!valid)return;
+ const plan=decisionPlan42(w,t,p,o.owner,o.bid,simultaneous,valid.best.deal);
  o[key]=Math.min(o.expires,plan.due);
  o.due=Math.min(o.due,o[key]);
  o.expires=o[key];
@@ -459,7 +462,7 @@ function hold28(w,t,b,queueToday=false,simultaneous){
  const other=strongest14(w,p,t);
  const desks=entries14(w);
  const earlier=other&&desks.find(([a])=>a===other.buyer)?.[1].find(o=>o.id===p.id&&o.state==='open');
- const plan=decisionPlan42(w,t,p,owner,b.fee,simultaneous);
+ const plan=decisionPlan42(w,t,p,owner,b.fee,simultaneous,b.deal);
  let due=plan.due;
  // A synchronous offer by one of several employers must remain open
  // until the end of today's comparison, even if nobody wants to wait.
@@ -754,22 +757,47 @@ function signRenewal42(w,t,p,q){
 // The closing season counts towards every renewal on every desk.
 function finalReview42(w,t){
  if(w.finished||w.day!==end16(w)||modWorldDeals.controls42(w,t)||t.insolvent22||t.licence?.action==='bankrupt')return;
+ // Commit scarce room to the contracts this board values most. The
+ // order of registration alone cannot give a reserve first refusal.
+ const review=[];
  for(const p of t.roster){
   if(p.contract!==1||p.loan||p.coverSlot!=null||agreement14(w,p)||strongest14(w,p))continue;
   const d=modWorldDeals.retention20(w,t,p);
   if(!d.retain||p.mood17?.promise20?.kind==='sale')continue;
+  review.push({p,d});
+ }
+ review.sort((a,b)=>b.d.contribution-a.d.contribution||a.p.id.localeCompare(b.p.id));
+ let changed=false;
+ for(const item of review){
+  const {p}=item;
+  const d=changed?modWorldDeals.retention20(w,t,p):item.d;
+  if(!d.retain)continue;
   const exposed=t.playerDue11||t.salaryDue22||t.cash<modWorldDeals.due20(w,t)||t.watch11?.level>=3;
-  if(p.terms20?.extend&&t.cash>0&&!exposed&&wageCover11(w,t)&&p.mood17?.state!==3&&extendOption(w,t,p))continue;
+  if(p.terms20?.extend&&t.cash>0&&!exposed&&p.mood17?.state!==3&&extendOption(w,t,p)){changed=true;continue}
+  // renewPlan20 has already obtained permission for these exact years,
+  // the agent's terms and the immediate fee. Today's annualised payroll
+  // includes other expiring contracts and would veto a funded extension.
   const q=modWorldDeals.renewPlan20(w,t,p,d);
-  if(!q||(exposed||d.pressure>0)&&q.weekly>=wage(p)&&!wageCover11(w,t,q.weekly-wage(p),q.fee))continue;
+  if(!q)continue;
   signRenewal42(w,t,p,q);
+  changed=true;
  }
 }
 // A club option uses the agreed terms. Exercising it is a one-off
 // extension, without renegotiation of salary, bonuses or role.
-function extendOption(w,t,p){
- if(w.finished||!p?.terms20?.extend||p.contract<1||p.contract>=4||p.loan||!t.roster.includes(p)||
-    t.insolvent22||agreement14(w,p))return false;
+function optionTerms42(p){
+ // Any conditional fee on the original transfer is already in the ledger.
+ return {renew:true,years:p.contract+1,weekly:wage(p),fee:0,options20:{...p.terms20,extend:false,extra:0}};
+}
+function extendOption(w,t,p,result={}){
+ const reject=reason=>{result.reason=reason;return false};
+ if(w.finished)return reject('Het seizoen is afgelopen. De termijn voor deze optie is verstreken.');
+ if(!p?.terms20?.extend||p.contract<1||p.contract>=4||p.loan||!t?.roster.includes(p))
+  return reject('Deze cluboptie is niet meer beschikbaar.');
+ if(agreement14(w,p))return reject('Er is al een bindende afspraak over de transfer.');
+ const terms=optionTerms42(p);
+ const permit=modWorldDeals.renewPermit11(w,t,p,0,terms.weekly,terms);
+ if(!permit.ok)return reject(permit.reason);
  p.terms20.extend=false;
  p.contract++;
  modWorldDeals.log20(w,p,'Optie gelicht',t.id);
@@ -1041,5 +1069,5 @@ function annual(w,positions={},humanId=w.unemployed20?null:w.club,coachClaims34)
  }
 }
 
-return {tie42,openingDuration42,tender28,finalReview42,alternatives42,updateLeagues,improve29,hold28,resolve28,live28,decision42,canBuy14,deferred14,agreement14,commitments14,schedule14,processForward14,cancelClub14,standing14,strongest14,lost14,bidDates14,intake12,youthScore14,wageCover11,canPromoteYouth11,permitBid11,survey21,scouting20,guess20,profile42,logBid,acceptCounter,annual,cash,initialFreeAgents,note,offer,renew,renewalTerms,extendOption,revisedBid,saleQuote,scout,sell,settleOffers,shortlist,windowOpen,youth};
+return {tie42,openingDuration42,tender28,finalReview42,alternatives42,updateLeagues,improve29,hold28,resolve28,live28,decision42,canBuy14,deferred14,agreement14,commitments14,schedule14,processForward14,cancelClub14,standing14,strongest14,lost14,bidDates14,intake12,youthScore14,wageCover11,canPromoteYouth11,permitBid11,survey21,scouting20,guess20,profile42,logBid,acceptCounter,annual,cash,initialFreeAgents,note,offer,renew,renewalTerms,optionTerms42,extendOption,revisedBid,saleQuote,scout,sell,settleOffers,shortlist,windowOpen,youth};
 })();

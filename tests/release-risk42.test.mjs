@@ -17,7 +17,7 @@ test('Verkoop zonder reserve – de bestuurder kan kiezen en draagt het sportiev
   assert.equal(x.reason,'');
   assert.ok(B.decide42(w,p.id,s.id,accept));
   w.day=x.due;B.settle42(w);B.settle42(w);
-  assert.equal(t.cash,cash+(accept?500:0));
+  assert.equal(Math.round(t.cash*1000),Math.round(cash*1000)+(accept?500000:0));
   assert.equal(t.roster.length,accept?4:5);
   assert.equal(s.roster.includes(p),accept);
   const verdict=E.shortage14(w,{h:t.id,a:'c0',type:'league',day:27});

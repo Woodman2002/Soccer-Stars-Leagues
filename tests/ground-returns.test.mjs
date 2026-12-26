@@ -4,6 +4,8 @@ import {engine} from './bundle.mjs';
 
 const {world_career:C,world_facilities:G,world_finance:F,world_deals:D}=await engine();
 const sample=C.createWorld(null,23718);
+// Keep the construction budget used by the original stadium experiment.
+sample.teams.c0.cash=sample.teams.c0.opening=10233.931;
 function market(fans=46000){
  const w=structuredClone(sample),t=w.teams.c0;
  t.fans9=fans;

@@ -4,6 +4,8 @@ import {engine} from './bundle.mjs';
 
 const {world_career:C,world_facilities:G,world_finance:F,world_deals:D}=await engine();
 const sample=C.createWorld('c0',23718);
+// Keep the construction budget used by the original stadium experiment.
+sample.teams.c0.cash=sample.teams.c0.opening=10233.931;
 const ask=(w,key,type,argument)=>D.askChair21(w,key,'',false,false,{type,argument});
 function playHomeGames(fans,blocked=false){
  const w=structuredClone(sample),t=w.teams.c0;
