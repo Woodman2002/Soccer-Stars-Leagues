@@ -621,7 +621,10 @@ function freeOffer42(w,t,p,x){
  const D=modWorldDeals,d=x.deal;
  if(!(d.weekly>0&&d.weekly<=100000)||!Number.isSafeInteger(d.fee)||d.fee<0||52*d.weekly+d.fee>room42(w,t))return;
  const q=D.negotiate20(w,t,p,D.proposal(w,t,p,null,d.years,d.role,'standalone'),{sign28:d.fee});
- if(!q?.willing||!D.response42(w,t,p,q,d.weekly).agreed)return;
+ // This is a valuation of an existing bid, not a new conversation.
+ // A stale offer below the floor is ineligible. Asking the agent for a
+ // counter here would cause two such bids to re-evaluate one another.
+ if(!q?.willing||!(d.weekly>=q.minimum))return;
  const best={seller:null,p,fee:0,deal:{...q,weekly:d.weekly}};
  return {buyer:t,best,score:modWorldRecruitment.preference9(t,best),row:x};
 }

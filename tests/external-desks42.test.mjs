@@ -144,3 +144,23 @@ test('Een euro tekort op de jaarverplichting of het directe tekengeld verhindert
  assert.equal(annual(7,2200).renewed.length,1);
  assert.equal(annual(6.999,2200).renewed.length,0);
 });
+
+test('Twee verlopen loonvoorstellen verwijzen niet naar elkaar bij de laatste vergelijking',()=>{
+ for(const valid of [false,true]){
+  const {w,p}=market(0);
+  B.buyers42(w);
+  assert.equal(w.tenders28.length,2);
+  // A rival package can decay before the player makes his decision.
+  // Both standing offers must be appraised independently, even on reload.
+  for(const x of w.tenders28)if(!valid||x.buyer!=='extSEN')x.deal.weekly=.001;
+  const copy=JSON.parse(JSON.stringify(w));
+  const person=copy.free[0];
+  const competing=M.alternatives42(copy,person,copy.teams.c0);
+  assert.equal(competing.length,Number(valid));
+  M.resolve28(copy,true);M.resolve28(copy,true);
+  assert.equal(copy.moves,Number(valid));
+  assert.equal(copy.tenders28.length,0);
+  assert.equal(copy.free.includes(person),!valid);
+  for(const t of B.schools42(copy))assert.equal(t.roster.includes(person),valid&&t.id==='extSEN');
+ }
+});

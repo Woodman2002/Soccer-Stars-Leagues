@@ -36,7 +36,8 @@ console.log(JSON.stringify({cash:w.private21.cash,sale:D.shareQuote22(w,holding,
 
 
 def saved(page):
-    expect(page.locator("body")).not_to_have_attribute("aria-busy", "true")
+    # A calendar step can outlast the default five seconds on a busy runner.
+    expect(page.locator("body")).not_to_have_attribute("aria-busy", "true", timeout=90000)
     return page.evaluate("""async () => {
       const open = indexedDB.open('soccer-stars-leagues-v1');
       const db = await new Promise(resolve=>open.onsuccess=()=>resolve(open.result));

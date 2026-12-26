@@ -1144,6 +1144,14 @@ function outlook42(w,t,base,sponsor,pending41){
   movement:[-downside,upside*risk-downside*(1-risk),upside],
   later:budget(ordinary+repeat,cautious-known,ambitious-Math.max(0,known-repeat))};
 }
+// Estimate the difference registration could make. The unregistered
+// club still pays its own overhead. Only the extra costs are deducted
+// from the published rights. No sponsor, ticket or cup prize is assumed.
+function admission42(w,t,annual=false){
+ const current=settlement(w,t,null,1,annual);
+ const entered=settlement(w,{...t,pending22:false},null,1,annual);
+ return round9(entered.income-(entered.operating-current.operating));
+}
 function wagePlan10(w,t,pending41){
  const base=marketIncome(w,t,t.division,true);
  const contract=contract11(w,t);
@@ -1168,8 +1176,11 @@ function wagePlan10(w,t,pending41){
  const sponsor=t.pending22?0:s?.year===w.year&&s.closed?
   sponsorValue11(t,quote9(w,t,t.division===4?1:7,undefined,undefined,undefined,1,true),true):sponsor9(w,t);
  const outlook=outlook42(w,t,cost.income,sponsor,pending41);
- const estimated=t.pending22?base:outlook.estimated;
- return {weekly,committed14:incoming,coach,staff,capacity:estimated-fixed,operations,baseIncome:cost.income,income:estimated,outlook};
+ const next=t.pending22?admission42(w,t,true):outlook.estimated;
+ const open=t.pending22&&modWorldCompetitions.registrationOpen42(w,t);
+ const admission=open?admission42(w,t):0;
+ const estimated=t.pending22&&!closed11(w,t)?admission:next;
+ return {weekly,committed14:incoming,coach,staff,capacity:estimated-fixed,operations,baseIncome:cost.income,income:estimated,next,admission,outlook};
 }
 // Cash to cover a NEW commitment before the season closes. The caller
 // reserves unpaid transfer instalments once, alongside the fee. Neither
@@ -1332,8 +1343,8 @@ function commitment42(w,t,p=null,terms={},budget){
   const base=round9(b.closing-b.instalments-b.proceeds-b.merit-sponsor-charge-upfront-loanDue);
   const income=b.income-b.fixed11+Math.max(0,guaranteedSponsor11(w,t)-b.sponsorPaid11);
   const booked=outlook.entry,gates=gatePlan41(w,t,true);
-  const ordinary=round9(booked+closingIncome42(w,t,undefined,gates)+sponsor*risk+outlook.merit+outlook.expected*risk);
-  upside=round9(base+booked+outlook.cup+outlook.prize+closingIncome42(w,t,1,gates)+sponsor+middlePrize41(w,t)*8/4.5-instalments);
+  const ordinary=round9(booked+closingIncome42(w,t,undefined,gates)+sponsor*risk+outlook.merit+outlook.expected*risk+plan.admission*risk);
+  upside=round9(base+booked+outlook.cup+outlook.prize+closingIncome42(w,t,1,gates)+sponsor+middlePrize41(w,t)*8/4.5+plan.admission-instalments);
   cash=round9(base+ordinary-instalments);
   downside=round9(base+booked+closingIncome42(w,t,0,gates)-instalments);
   const total=round9(today+income-base);
@@ -1344,7 +1355,7 @@ function commitment42(w,t,p=null,terms={},budget){
    option:options.reduce((sum,l)=>sum+(l.purchase42?0:l.option),0),cash,downside,upside,remaining:true});
   // When rebuilding a team ahead of admission, revenue is contingent on
   // registration. Do not book the projected league package as cash.
-  if(!t.pending22&&cash<-.0001)warning='Er dreigt een tekort bij de jaarafrekening.';
+  if(cash<-.0001)warning='Er dreigt een tekort bij de jaarafrekening.';
   if(warning&&cash+Math.max(0,upside-windfall-cash)*risk*ambition<-.0001)reason=warning;
   backing+=round9(base+ordinary-today+unpaid11(t));
  }
@@ -1370,7 +1381,7 @@ function commitment42(w,t,p=null,terms={},budget){
   const cover=succession(signed,i);
   const instalments=invoices.get(i)||0;
   earmarked=Math.max(0,earmarked-instalments);
-  const planned=i===1||t.pending22?plan.income:outlook.later;
+  const planned=i===1||t.pending22?plan.next:outlook.later;
   const margin=planned-fixed-payroll;
   const annual=cover.starters+cover.rotation+cover.upgrade;
   cash=round9(cash+margin-instalments);

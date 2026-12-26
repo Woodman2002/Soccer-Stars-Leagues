@@ -27,7 +27,7 @@ Bij de 35 meetbare clubs die onder 55 begonnen, was de groei +7,22. De 175 spele
 
 ## Verdieping
 
-De letters A tot en met J onderscheiden de proeven tijdens de ontwikkeling van dezelfde spelversie 2.42. De laatste meetversie is J. De meetgegevens en het interactieve rapport staan buiten de distributie.
+De letters A tot en met K onderscheiden de proeven tijdens de ontwikkeling van dezelfde spelversie 2.42. De laatste meetversie is K. De meetgegevens en het interactieve rapport staan buiten de distributie.
 
 - [Oprichting, beslissingsrecht en persoonlijke eisen](zeggenschap-2.42.md) beschrijft de club van een eigenaar met en zonder aangestelde trainer en de grenzen van het mandaat.
 - [Selectiebeleid en scouting](aankoopbeleid-2.42.md) volgt de keuze tussen investeren en afzien.
@@ -80,11 +80,15 @@ Bijna alle oorspronkelijk kleine clubs waren sterker, ook bij minder huur. Bij 2
 
 In J is een automatische verhoging op basis van geheime biedingen verwijderd. Alternatieven blijven beschikbaar tot de persoonlijke keuze en worden opnieuw financieel beoordeeld. De externe werkgevers vergelijken gelijktijdige voorstellen eerst en reserveren bij de jaarovergang alleen doorlopende en vernieuwde lonen. Een leerling telt vóór het eerste contract niet als een prof die de vacature al bezet. Bij geraamde bekerinkomsten weegt de bekende loting mee. Voor de rol van elk mechanisme en het onderscheid tussen begroting, betaald bedrag en geregistreerde spelers staan de gerichte controles in de afzonderlijke hoofdstukken.
 
+## Controle na vijf seizoenen in proef J
+
+De opening van het zesde seizoen legde een fout in de beoordeling van concurrerende buitenlandse voorstellen bloot. Twee vervallen loonbiedingen konden steeds naar elkaar verwijzen wanneer de speler opnieuw zijn alternatieven beoordeelde. De toets van een bestaand contractvoorstel vraagt nu geen reactie op een al te laag bod. Met dezelfde eerder vastgelopen situatie van Ondřej Novák kwam de carrière in de proef tot op dag 14. Verder gebruikte de begroting van een herstartende club zonder inschrijving geen veto voor het huidige contractjaar. Bij een aanvraag voor een enkel seizoen kon de financiële toets daardoor vervallen. Het mogelijke nettoresultaat van een tijdige inschrijving wordt nu afzonderlijk berekend. Inschrijving en beoordeling gebruiken dezelfde termijn.
+
 ## Technische controle
 
-De 2.42J-export telt 535 bestanden met index.html in de hoofdmap. De grootste module is ui/game.js met 2.654.105 bytes. De gecontroleerde export heeft SHA-256 `06cc50e0ed714c5b3baa11432a73193b072ef6b762705010e1bdaebfd53531ec`. De wereldworker begint met `0a8d38d47870` en de wedstrijdworker met `85449a252508`.
+De 2.42K-export telt 535 bestanden met index.html in de hoofdmap. De grootste module is ui/game.js met 2.655.213 bytes. De gecontroleerde export heeft SHA-256 `cffda149fb6f848e84c25c61b66af790c696fbbc9379c1358e75d592aa462331`. De wereldworker begint met `369506c831d3` en de wedstrijdworker met `85449a252508`.
 
-De installatiecontrole gebruikt 18 Python-tests, 559 Node-tests en de browsercontrole op de uitgepakte site. De extra browserproeven omvatten onder meer tests/upgrade.py met de oude 2.41-export, owner_office.py, coach_owner.py, heritage42.py, sponsors42.py, finance_plan.py, player_dialogue.py, international42.py, richting42.py en mobile.py. Gebruik voor de vergelijking tussen oude en nieuwe builds de dist/site-map van elke bijbehorende checkout. De proeflezer haalt de modulevolgorde daar op uit src/bundles.json.
+De installatiecontrole gebruikt 18 Python-tests, 563 Node-tests en de browsercontrole op de uitgepakte site. De extra browserproeven omvatten onder meer tests/upgrade.py met de oude 2.41-export, owner_office.py, coach_owner.py, heritage42.py, sponsors42.py, finance_plan.py, player_dialogue.py, international42.py, richting42.py en mobile.py. Gebruik voor de vergelijking tussen oude en nieuwe builds de dist/site-map van elke bijbehorende checkout. De proeflezer haalt de modulevolgorde daar op uit src/bundles.json.
 
 ### Vorige builds
 

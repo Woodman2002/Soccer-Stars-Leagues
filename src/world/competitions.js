@@ -199,17 +199,23 @@ function standings(w,c,d){
 // cup bye or promotion rights. Only regenerate the unplayed national draw.
 // A borrowed player is registered here. Outgoing loans live at the
 // borrowing club. A player cannot count for both.
+const venue42=t=>!!t&&!['stand','medical','training'].some(k=>t.absent9?.includes(k));
+const openingDraw42=(f,t)=>f.code===t.country&&(f.type==='wait'||f.type==='cup'&&f.stage===0);
 function eligible22(w,t){
- return !!t&&!['stand','medical','training'].some(k=>t.absent9?.includes(k))&&
+ return venue42(t)&&
   t.roster.filter(p=>p.contract>0&&p.loan?.owner!==t.id&&!(p.injuredUntil>w.day||p.suspended20>w.day)).length>=5;
 }
+// A club may still assemble the five. Only enrol22 admits them.
+function registrationOpen42(w,t){
+ if(w.finished||w.custom||w.registered42===w.year||!t?.pending22||t.insolvent22||
+    t.founded21?.wait42===w.year||t.division!==4||w.day>=cupDays[0]||
+    w.teams[t.id]!==t||!venue42(t))return false;
+ return !w.fixtures.some(f=>f.sc&&openingDraw42(f,t));
+}
 function enrol22(w,t){
- if(w.finished||w.custom||!t?.pending22||t.founded21?.wait42===w.year||t.division!==4||w.day>=cupDays[0]||
-    w.teams[t.id]!==t||!eligible22(w,t))return false;
- const matches=f=>f.code===t.country&&(f.type==='wait'||f.type==='cup'&&f.stage===0);
- if(w.fixtures.some(f=>matches(f)&&f.sc))return false;
+ if(!registrationOpen42(w,t)||!eligible22(w,t))return false;
  delete t.pending22;delete t.insolvent22;
- w.fixtures=w.fixtures.filter(f=>!matches(f));
+ w.fixtures=w.fixtures.filter(f=>!openingDraw42(f,t));
  waitSetup21(w,t.country);
  modWorldDeals.news20(w,'Competitie',t.name+' is ingeschreven voor de wachtcompetitie en de beker van '+t.country+'.',t.id);
  return true;
@@ -574,5 +580,5 @@ function updateEurope(w){
  if(points){w.co.push(points);w.co=w.co.slice(-5)}
  w.entries=entries;
 }
-return {qualifying28,reseat11,completeField11,eligible22,registration22,enrol22,waitSetup21,waitOrder21,resolve21,decided21,settle21,customTies21,domesticTies21,afterDomestic,cupDays,divName,division,drawGroups,euDays,europeContribution,euros,fixture,initialCo,leagueDays,pairs,ranking,rounds,setupSeason,slots,standings,table,tickets,updateEurope};
+return {qualifying28,reseat11,completeField11,eligible22,registrationOpen42,registration22,enrol22,waitSetup21,waitOrder21,resolve21,decided21,settle21,customTies21,domesticTies21,afterDomestic,cupDays,divName,division,drawGroups,euDays,europeContribution,euros,fixture,initialCo,leagueDays,pairs,ranking,rounds,setupSeason,slots,standings,table,tickets,updateEurope};
 })();
