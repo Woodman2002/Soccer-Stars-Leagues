@@ -1077,19 +1077,37 @@ function responses42(w,outside=false){
    }
   }
  }
- if(outside||!w.follow28)return invitations;
- const current=new Set(w.free);
- const pending=[...(w.tenders28||[]),...(w.offers||[]),...(w.teams[w.owner21?.active]?.offers22||[])];
+ if(!w.follow28)return invitations;
+ const current=new Set(),free=new Map();
+ const pending=[...(w.tenders28||[]),...(w.offers||[]),...(w.teams[w.owner21?.active]?.offers22||[]),...(w.otherBids14?.offers||[])];
  for(const o of pending){
-  if(!w.follow28[o.id]||o.owner==='free')continue;
+  if(!w.follow28[o.id])continue;
+  if(o.owner==='free'){
+   // Both searches may hear about an existing offer, including an
+   // activated proposal. Neither gets a callback on a fresh search.
+   const open=o.deal?o.year===w.year&&o.due>=w.day:o.state==='open'&&(o.freeUntil42??o.expires)>=w.day;
+   if(!open||o.searchDay42===w.day)continue;
+   if(!free.has(o.id))free.set(o.id,[]);
+   if(o.deal)free.get(o.id).push(o);
+   continue;
+  }
+  if(outside)continue;
   const p=w.teams[o.owner]?.roster.find(x=>x.id===o.id);
   if(p&&!p.loan&&!modWorldMarket.agreement14(w,p))current.add(p);
  }
+ if(free.size)for(const p of w.free)if(free.has(p.id))current.add(p);
  for(const p of current){
   const tracking=w.follow28[p.id];if(!tracking)continue;
-  const clubs=Object.keys(tracking).filter(id=>w.teams[id]&&tracking[id]>=w.day);
+  const clubs=Object.keys(tracking).filter(id=>tracking[id]>=w.day&&(outside?modWorldAbroad.employer42(w,id):w.teams[id]));
   if(!clubs.length)continue;
-  const signed=modWorldMarket.live28(w,p)||modWorldMarket.strongest14(w,p);
+  // Recheck each qualifying offer itself. A stale proposal cannot
+  // turn a fresh bid from this morning into an extra invitation.
+  const M=modWorldMarket;
+  let signed;
+  if(free.has(p.id)){
+   for(const o of free.get(p.id))if((signed=M.tender28(w,o)))break;
+  }else signed=M.live28(w,p);
+  signed??=M.strongest14(w,p);
   if(!signed)continue;
   for(const id of clubs){
    if(id===signed.buyer.id||id===signed.best.seller?.id||w.tenders28?.some(x=>x.buyer===id&&x.id===p.id))continue;
@@ -1274,16 +1292,12 @@ function desks14(w,r,mid,humanId){
    const requested=published!=null;
    const ask=requested?Math.min(published,modWorldPrices.clause28(p)):price?.ask||0;
    const urgency=modWorldPrices.urgency28(w,forecast);
-   const concession=(1-.6*b.negotiation-.4*staff.market/100+urgency*(1.15-staff.market*.003)+policy.risk)/(2+policy.finance+urgency);
    const relationship=hall32.value(w,buyer.boss20?.id,'p',p.id);
    const mistake=(modCoreRandom.hash([w.seed,buyer.boss20?.id,w.year,p.id,'aankoop'].join('/'))/4294967296-.5)*(1-staff.market/100);
    const release=seller?modWorldPrices.clause28(p):Infinity;
-   // An agent can communicate a price, not the seller's undisclosed floor.
-   const base=Math.min(limit,ask);
-   let fee=seller?Math.min(limit,release,Math.max(ask?1:0,Math.round(base*(.81+.19*concession)))):0;
-   if(release<=limit&&release<=ask)fee=release;
+   const fee=seller?modWorldPrices.openingFee42(w,buyer,p,seller,report,forecast,ask,limit).fee:0;
    if(human){
-    if(!fee&&ask>0||requested&&limit<ask*(1-policy.risk*.45))return;
+    if(!fee&&ask>0)return;
     if(!requested&&price.replace&&limit<release&&!modWorldPrices.promised42(w,seller,p,buyer))return;
    }
    const alternate=!!seller&&!deferred&&b.debt>.4&&seller.cash>0&&fee>0&&fee<release;

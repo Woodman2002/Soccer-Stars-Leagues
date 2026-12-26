@@ -30,6 +30,7 @@ function fill(sheet,x,years){
  sheet.querySelector('#weekly17').value=Math.round(x.weekly*1000);
  sheet.querySelector('#sign28').value=x.flags.sign28*1000;
  sheet.querySelector('#releasePrice28').value=x.flags.buyout?x.flags.releasePrice28*1000:'';
+ sheet.querySelector('#dropPrice42').value=x.flags.dropPrice42?x.flags.dropPrice42*1000:'';
  for(const b of sheet.querySelectorAll('[data-clause20]')){
   const k=b.dataset.clause20;
   if(['split','extra','dependent'].includes(k))continue;

@@ -11,7 +11,7 @@ const {availablePlaces,returnLoans}=modWorldLoans;
 const {overall,value,wage,player,quality,valueFrom}=modCorePlayers;
 const {hash,random,clamp}=modCoreRandom;
 const money42=new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR'});
-const cash=n=>money42.format(n*1000||0);
+const cash=n=>money42.format(n*1000||0).replace(/,00$/,'');
 function note(w,msg){w.news.unshift({day:w.day,year:w.year,aug16:!!w.aug16,msg});w.news=w.news.slice(0,55)}
 const choose=(arr,r)=>arr[Math.floor(r()*arr.length)];
 // The calendar restricts moves between two employers. A free agent
@@ -617,6 +617,11 @@ function strongest14(w,p,exclude){
   if(!t||t===exclude)continue;
   const o=offers.find(x=>x.id===p.id);if(!o)continue;
   const terms=standing14(w,t,o,p);
+  if(terms?.best.seller&&o.due<=w.day){
+   const seller=terms.best.seller;
+   const price=modWorldPrices.acceptance28(w,seller,p,t,o);
+   if(o.bid<feeRace42(w,seller,p,t,price,o.bid,o.flags?.split).min)continue;
+  }
   if(terms&&(!best||terms.score>best.score||
      terms.score===best.score&&tie42(w,p,t,best.buyer)))best=terms
  }
@@ -658,6 +663,12 @@ function bidDates14(w,owner,today14=false,id){
  const deadline=Math.min(end,decision42(w,owner,id)??end);
  return {due:Math.min(deadline,w.day+(today14?0:2)),expires:Math.min(deadline,w.day+7)};
 }
+// Keep the exact amounts accepted by the player and offered to the
+// selling club, even if an input was left blank to accept a suggestion.
+function agreedFlags42(flags,terms){
+ return {...flags,...(terms.buyout?{releasePrice28:terms.buyout}:{}),
+  ...(terms.release?{dropPrice42:terms.dropPrice42}:{}),...(flags.extra?{extra:terms.extra}:{})};
+}
 function offer(w,owner,id,bid,years=3,sellOn=0,role,weekly,flags={},simultaneous){
  if(![0,10,20].includes(sellOn)||owner==='free'&&sellOn||!Number.isSafeInteger(bid)||!Number.isSafeInteger(bid*1000)||bid<0)return false;
  if(owner==='free'&&bid!==0||deferred14(w,owner)&&(flags.split||flags.dependent))return false;
@@ -676,6 +687,7 @@ function offer(w,owner,id,bid,years=3,sellOn=0,role,weekly,flags={},simultaneous
   modWorldPlayerDialogue.complete(me,p);
  }
  if(owner==='free'&&weekly>=q.minimum)p.lead29=[w.year,w.day];
+ flags=agreedFlags42(flags,q.options20);
  const o={owner,id,name:p.name,years,sellOn,flags,prior20:w.moves,signing:q.fee,role17:q.role,week17:modWorldDeals.euros17(weekly),bid:Math.round(bid),...bidDates14(w,owner,flags.today14,id),state:'open'};
  w.offers.push(o);note(w,'Bod uitgebracht op '+p.name);
  registerDecision42(w,me,p,o,simultaneous);
@@ -704,7 +716,7 @@ function improve29(w,id,weekly,package34=null){
   const q=modWorldDeals.negotiate20(w,buyer,p,modWorldDeals.proposal(w,buyer,p,w.teams[o.owner],years,role),flags);
   if(!q?.willing||pay<q.minimum||!permitBid11(w,buyer,o.ask,q.fee,pay,flags.dependent,false,flags.split?Math.floor(o.ask/2):0).ok||
     !modWorldPlayerDialogue.ready(w,buyer,p,o.owner,modWorldPlayerDialogue.snapshot(q,pay)))return false;
-  o.years=years;o.role17=role;o.signing=q.fee;o.flags=flags;
+  o.years=years;o.role17=role;o.signing=q.fee;o.flags=agreedFlags42(flags,q.options20);
   modWorldPlayerDialogue.complete(buyer,p);
  }else if(weekly<=o.week17*1000||modWorldPlayerDialogue.find(w,buyer,p,o.owner)||
    !permitBid11(w,buyer,o.ask,o.signing,pay,o.flags?.dependent,false,o.flags?.split?Math.floor(o.ask/2):0).ok)return false;
@@ -776,11 +788,53 @@ function alternatives42(w,p,exclude){
  }
  return [...quotes.values()];
 }
+// A seller can reopen its price in response to a better, executable
+// proposal. Check the original deals independently. Do not feed counters
+// back into a reservation price, or credit a withdrawn/unfunded bid.
+// The desks receive a counter, never the terms of a competing proposal.
+function feeRace42(w,s,p,t,current,fee,split=false){
+ const P=modWorldPrices,D=modWorldDeals;
+ if(!s||fee>=P.clause28(p)||D.controls42(w,s))return current;
+ const deferred=s.cash<=0?s.board20.finance:0;
+ const proceeds=(amount,delay)=>delay?amount-Math.floor(amount/2)*deferred:amount;
+ const own=proceeds(fee,split);
+ let other=0;
+ for(const x of w.tenders28||[]){
+  if(x.id!==p.id||x.owner!==s.id||x.buyer===t.id||x.fee<=own)continue;
+  const price=proceeds(x.fee,x.deal?.options20?.split);
+  if(price>other&&tender28(w,x))other=price;
+ }
+ for(const [club,list] of entries14(w)){
+  if(!club||club===t||club.id===t.id)continue;
+  const o=list.find(x=>x.id===p.id&&x.owner===s.id&&x.state==='open');
+  if(!o||o.bid<=own)continue;
+  const price=proceeds(o.bid,o.flags?.split);
+  if(price>other&&standing14(w,club,o,p))other=price;
+ }
+ if(other<=own)return current;
+ const b=s.board20,clause=P.clause28(p);
+ // A club in need of cash values a rival's immediate proceeds. A
+ // commitment to help this player move makes a cash gap easier to accept.
+ const leverage=b.negotiation+b.finance+Number(s.cash<0);
+ const willingness=b.patience+Number(P.promised42(w,s,p,t))+Number(p.mood17?.request==='Transfer');
+ const insist=leverage/(leverage+willingness+1);
+ const minimum=Math.round(other*insist+current.min*(1-insist));
+ if(own>=minimum||minimum>other)return current;
+ const factor=split?1-deferred/2:1;
+ const min=Math.min(clause,Math.max(current.min,Math.ceil(minimum/factor)));
+ const ask=Math.min(clause,Math.max(min,current.ask,Math.round(other*(1+current.margin)/factor)));
+ return {...current,min,ask,competition:true};
+}
 function live28(w,p,exclude){
  let best;
  for(const x of w.tenders28||[]){
   if(x.id!==p.id||x.buyer===exclude?.id)continue;
   const r=tender28(w,x);
+  if(r?.best.seller&&x.due<=w.day){
+   const f=x.deal.options20;
+   const price=modWorldPrices.acceptance28(w,r.best.seller,p,r.buyer,{sellOn:x.sellOn,flags:f});
+   if(x.fee<feeRace42(w,r.best.seller,p,r.buyer,price,x.fee,f?.split).min)continue;
+  }
   if(r&&(!best||r.score>best.score||r.score===best.score&&tie42(w,p,r.buyer,best.buyer)))best=r;
  }
  return best;
@@ -897,10 +951,11 @@ function reviewCounters42(w){
   let fee=x.fee,weekly=d.weekly;
   if(s){
    if(!D.sellerOpen11(w,s,p,t))continue;
-   const reply=P.acceptance28(w,s,p,t,{sellOn:x.sellOn,flags:f});
+   const terms=P.acceptance28(w,s,p,t,{sellOn:x.sellOn,flags:f});
+   const reply=modWorldMarket.feeRace42(w,s,p,t,terms,fee,f.split);
    if(reply.replace)continue;
    if(fee<reply.min){
-    if(insult42(s,fee,reply.min)||reply.ask>P.buyerLimit28(w,t,p)||f.split&&reply.ask>=P.clause28(p))continue;
+    if((!reply.competition&&insult42(s,fee,reply.min))||reply.ask>P.buyerLimit28(w,t,p)||f.split&&reply.ask>=P.clause28(p))continue;
     fee=reply.ask;
    }
   }
@@ -1065,9 +1120,10 @@ function settleOffers(w){
   }
   o.week17??=personal.weekly;
   const seller=w.teams[o.owner],agent=modWorldDeals.agent28(w,me,p);
-  const x=seller?modWorldPrices.acceptance28(w,seller,p,me,o):{min:0,ask:0};
+  const x=seller?modWorldMarket.feeRace42(w,seller,p,me,
+   modWorldPrices.acceptance28(w,seller,p,me,o),o.bid,o.flags?.split):{min:0,ask:0};
   const reservation=x.min;
-  if(seller&&o.bid<x.min&&insult42(seller,o.bid,x.min)){
+  if(seller&&!x.competition&&o.bid<x.min&&insult42(seller,o.bid,x.min)){
    o.state='done';o.insult28=true;o.reason17='Het bod ligt voor deze club te ver onder de kosten van vervanging.';note(w,p.name+' · '+o.reason17);continue
   }
   if(o.bid<reservation){
@@ -1462,5 +1518,5 @@ function annual(w,positions={},humanId=w.unemployed20?null:w.club,coachClaims34)
  }
 }
 
-return {declinedBid42,preOpen42,preCheck42,preFunds42,preDrop42,preBid42,preAlternatives42,summers42,resolvePre42,arrivePre42,endPre42,clearPre42,tie42,openingDuration42,openingJob42,openingExit42,tender28,finalReview42,alternatives42,updateLeagues,improve29,hold28,resolve28,live28,decision42,canBuy14,deferred14,agreement14,commitments14,schedule14,processForward14,cancelClub14,standing14,strongest14,lost14,bidDates14,intake12,youthScore14,wageCover11,canPromoteYouth11,permitBid11,survey21,scouting20,guess20,profile42,logBid,acceptCounter,annual,cash,initialFreeAgents,note,offer,renew,renewalTerms,optionTerms42,extendOption,revisedBid,saleQuote,scout,sell,settleOffers,shortlist,windowOpen,youth};
+return {feeRace42,declinedBid42,preOpen42,preCheck42,preFunds42,preDrop42,preBid42,preAlternatives42,summers42,resolvePre42,arrivePre42,endPre42,clearPre42,tie42,openingDuration42,openingJob42,openingExit42,tender28,finalReview42,alternatives42,updateLeagues,improve29,hold28,resolve28,live28,decision42,canBuy14,deferred14,agreement14,commitments14,schedule14,processForward14,cancelClub14,standing14,strongest14,lost14,bidDates14,intake12,youthScore14,wageCover11,canPromoteYouth11,permitBid11,survey21,scouting20,guess20,profile42,logBid,acceptCounter,annual,cash,initialFreeAgents,note,offer,renew,renewalTerms,optionTerms42,extendOption,revisedBid,saleQuote,scout,sell,settleOffers,shortlist,windowOpen,youth};
 })();

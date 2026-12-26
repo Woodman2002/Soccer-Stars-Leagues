@@ -132,7 +132,18 @@ function validCourse12(w,t,b){
   b.due===b.start21+28&&b.due<=end16(w)&&natural10(b.trained21)&&natural10(b.rest21)&&
   b.trained21+b.rest21<=7&&!b.completed12;
 }
+// An old signed relegation right may lack a fixed price. Whenever a
+// number was agreed, it must be a positive whole number of thousands.
+function prices42(x){
+ if(!x)return true;
+ const amount=n=>Number.isSafeInteger(n)&&n>0&&Number.isSafeInteger(n*1000);
+ return (x.release==null||typeof x.release==='boolean')&&
+  (!Object.hasOwn(x,'dropPrice42')||x.release===true&&amount(x.dropPrice42))&&
+  (!Object.hasOwn(x,'releasePrice28')||amount(x.releasePrice28)&&(x.buyout===true||x.buyout===x.releasePrice28))&&
+  [x.extra,x.buyout].every(v=>v==null||typeof v==='boolean'||v===0||amount(v));
+}
 function clauses28(x){
+ if(!prices42(x))return false;
  if(x.step42!=null&&x.step42!==true||x.stepBroken42!=null&&(x.step42!==true||x.stepBroken42!==true))return false;
  return ['goal28','title28','europe28','sign28','releasePrice28','appearance','promotion','buyout','extra'].every(k=>x[k]==null||Number.isSafeInteger(x[k])&&x[k]>=0&&Number.isSafeInteger(x[k]*1000))
 }
@@ -412,7 +423,7 @@ function validWorld(w){
  const offers=[w.offers,...teams.map(t=>t.offers22??[])];
  for(const list of offers)if(!Array.isArray(list)||new Set(list.map(o=>o?.id)).size!==list.length||
   list.some(o=>!o||typeof o.id!=='string'||!safe28(o.bid)||!safe28(o.signing??0)||!safe28(o.ask??0)||
-    !safe28(o.flags?.sign28??0)||!safe28(o.flags?.releasePrice28??0)||o.week17>100000||
+    !safe28(o.flags?.sign28??0)||!prices42(o.flags)||o.week17>100000||
     o.personal17!=null&&(!finite(o.personal17)||o.personal17<=0||o.personal17>100000)))return false;
  if(w.incoming&&!safe28(w.incoming.price))return false;
  if(w.tenders28?.some(x=>!x?.deal||!natural10(x.due)||x.year!==w.year||x.due>x.until||![0,10,20].includes(x.sellOn)))return false;

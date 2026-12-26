@@ -122,7 +122,7 @@ test('Een concreet project kan met spaargeld van aandeelhouders doorgaan. De clu
 });
 test('Bedragen uit de wedstrijdbundel staan in Nederlandse euro-opmaak met centen',()=>{
  assert.equal(M.cash(1234.56789),'€ 1.234.567,89');
- assert.equal(M.cash(0),'€ 0,00');
+ assert.equal(M.cash(0),'€ 0');
 });
 
 test('Een opgericht team kan een echte koper vinden uit eerder uitgekeerd dividend van andere clubs',()=>{

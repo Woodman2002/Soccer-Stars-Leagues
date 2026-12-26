@@ -8,9 +8,9 @@ const byId=Object.fromEntries(specs.map(t=>[t.id,t]));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // The ledger stores thousands of euros. Only the view formats them.
 const euros=new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR'});
-const cash=n=>euros.format(n*1000||0);
+const cash=n=>euros.format(n*1000||0).replace(/,00$/,'');
 const amount42=new Intl.NumberFormat('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2});
-const amountText42=n=>amount42.format(n*1000);
+const amountText42=n=>amount42.format(n*1000).replace(/,00$/,'');
 function readAmount42(text,step=1){
  const s=text.trim().replace(/^€\s*/,'');
  // Never strip a misplaced dot or round an invalid amount into an offer.
@@ -30,7 +30,7 @@ function teamSelect(id,val,national=true){
 // Keep native number controls for the existing negotiation handlers and
 // their validation. Show the formatted value whenever the field is at rest.
 function showEuros42(box){
- for(const el of box.querySelectorAll('input[type="number"]:is(#amount,#weekly17,#sign28,#releasePrice28,[data-bonus34],#revised,#listask,#askprice)')){
+ for(const el of box.querySelectorAll('input[type="number"]:is(#amount,#weekly17,#sign28,[data-price42],[data-bonus34],#revised,#listask,#askprice)')){
   let cell=el.closest('.amountInput42');
   if(!cell){
    cell=document.createElement('span');cell.className='amountInput42';

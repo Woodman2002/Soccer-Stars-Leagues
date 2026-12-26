@@ -2712,7 +2712,7 @@ const line15=(a,b,c='',action='')=>{
  return action?btn(action,body,'item15'):'<div class="item15">'+body+'</div>';
 };
 const sum15=a=>a.reduce((s,n)=>s+n,0);
-const amount15=n=>Math.abs(n)<1000?cash(n):'€ '+(n/1000).toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2})+' mln';
+const amount15=n=>Math.abs(n)<1000?cash(n):'€ '+(n/1000).toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/,00$/,'')+' mln';
 const stats15=(...pairs)=>'<div class="nums15">'+pairs.map(([label,val])=>'<div><small>'+label+'</small><b>'+val+'</b></div>').join('')+'</div>';
 function badge15(k){
  const a=me().roster,counts={Selectie:a.filter(p=>p.injuredUntil>w.day||p.mood17?.state>=2).length,Transfers:modWorldIncoming.all28(w).length+w.offers.filter(o=>o.state==='counter').length,Inbox:w.news.filter(n=>!n.read&&n.year===w.year).length,Trainer:modWorldCoachTalk.active(w).length,Interlands:a.filter(p=>awayOnDuty(w,p)).length,Geld:a.filter(p=>!p.loan&&p.contract===1).length};
@@ -5403,6 +5403,11 @@ async function careerAction(action,confirmed21=false,button=null){
    const key=field.dataset.clause20;
    if(['split','extra','dependent'].includes(key)){
     field.checked=!!o.flags?.[key];field.closest('label').classList.add('locked34');
+    if(key==='extra'){
+     const price=d.querySelector('#sellerBonus42');
+     price.readOnly=true;
+     if(Number.isSafeInteger(o.flags?.extra))price.value=o.flags.extra*1000;
+    }
    }
   }
   const update=modUiTransferTerms.listen17(d,w,p,o.owner,term,(q,weekly,reason)=>{

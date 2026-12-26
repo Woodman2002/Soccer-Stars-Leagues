@@ -84,7 +84,7 @@ def trial(browser,archive,folder,shots):
             expect(page.locator('#stepOffer42 input[type=number]')).to_have_count(0)
             if not office:
                 # The agent may ask for the promise in a genuine counteroffer.
-                ask.tap()
+                tap(page,'playerTalk34:offer')
                 expect(page.locator('#dialogue34')).to_contain_text('Tegenvoorstel')
                 tap(page,'playerTalk34:copy')
                 expect(step).to_be_checked()
@@ -122,10 +122,10 @@ def trial(browser,archive,folder,shots):
                 page.locator('#stepOffer42').evaluate('el=>el.scrollIntoView({block:"center"})')
                 fits(page,key+'-afspraak-'+str(width),shots)
             page.locator('#ask17').tap()
-            ask.tap()
+            tap(page,'playerTalk34:offer')
             expect(page.locator('#dialogue34')).to_contain_text('Persoonlijk akkoord')
-            if office:expect(page.locator('#dialogue34')).to_contain_text('2.525.000,00')
-            else:expect(page.locator('#dialogue34')).not_to_contain_text('2.525.000,00')
+            if office:expect(page.locator('#dialogue34')).to_contain_text('2.525.000')
+            else:expect(page.locator('#dialogue34')).not_to_contain_text('2.525.000')
             expect(sign).to_be_enabled()
             tap(page,'close')
             if office:tap(page,'player:0:Beheer')
@@ -138,11 +138,14 @@ def trial(browser,archive,folder,shots):
             expect(sign).to_be_enabled()
             sign.tap()
             expect(page.locator('#sheet')).to_be_hidden()
+            # The sheet closes before saveWorld and the roster redraw finish.
+            # A tap while the UI is still locked would target the old roster.
+            expect(page.locator('body')).not_to_have_attribute('aria-busy','true',timeout=20000)
             tap(page,'player:0:Beheer')
             expect(page.locator('#signedStep42')).to_contain_text('Meewerken aan een stap hoger')
             expect(page.locator('#signedStep42')).not_to_contain_text('€')
             if office:
-                expect(page.locator('#sheet')).to_contain_text('Afkoop € 2.525.000,00')
+                expect(page.locator('#sheet')).to_contain_text('Afkoop € 2.525.000')
                 expect(page.locator('#sheet')).to_contain_text('Degradatieclausule')
             page.locator('#signedStep42 summary').tap()
             page.locator('#signedStep42').scroll_into_view_if_needed()

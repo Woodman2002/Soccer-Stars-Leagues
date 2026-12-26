@@ -57,6 +57,30 @@ export function observeDecisions(audit,w,dir){
   };
   return search
  });
+ // The new wage and contract length can immediately change a valuation.
+ // Capture the guide before the signature. Keep scouting, negotiation,
+ // a submitted offer and registration distinct even for same-day deals.
+ const guide=p=>({marketValue:players.value?.(p),previous:p.week17??p.prior20?.wage,contract:p.contract,
+  reference:w.labour11?.[q(p)]??players.scale11?.(q(p))});
+ wrap(prices,'openingFee42',([,t,p,s,report,,ask,limit],run)=>{
+  const reply=run();
+  record('fee-opening',t,p,{...guide(p),prior:s.id,ask,limit,openingFee:reply.fee,
+   estimate:q(report),competition:reply.competition});
+  return reply;
+ });
+ wrap(market,'feeRace42',([,s,p,t,current,fee],run)=>{
+  const reply=run();
+  if(reply.competition)record('fee-counter',t,p,{prior:s.id,marketValue:players.value(p),
+   original:fee,previousAsk:current.ask,counter:reply.ask});
+  return reply;
+ });
+ wrap(deals,'sign17',([p,t,,deal],run)=>{
+  const before=guide(p),prior=p.mood17?.club??p.prior20?.club,age=p.age;
+  const r=run();
+  record('signed',t,p,{...before,prior,age,opening:deal.opening42,weekly:p.week17,
+   years:p.contract,signing:deal.fee,role:deal.role});
+  return r;
+ });
  wrap(prices,'ceiling28',([,t,report],run)=>{
   const limit=run();reports.set(t.id+'/'+report.id,[q(report),report.confidence,limit]);return limit
  });
@@ -76,7 +100,7 @@ export function observeDecisions(audit,w,dir){
   const cash=t.cash;
   args[9]=review;
   const d=run();
-  record('negotiation',t,p,{...review,cash,guaranteed,plays:s?.id,owner:p.loan?.owner??s?.id,
+  record('negotiation',t,p,{...guide(p),opening:d?.opening42,...review,cash,guaranteed,plays:s?.id,owner:p.loan?.owner??s?.id,
    report:reports.get(t.id+'/'+p.id)??(report?[q(report),report.confidence]:null),
    fee,accepted:!!d,weekly:d?.weekly,role:d?.role,years:d?.years,signing:d?.fee,alternatives:Object.keys(w.follow28?.[p.id]||{})});
   return d
@@ -109,7 +133,7 @@ export function observeDecisions(audit,w,dir){
  // acceptance. Retain the winning registration separately from all offers.
  wrap(market,'preBid42',([,t,s,p,b],run)=>{
   const reply=run();
-  record('pre-offer',t,p,{prior:s.id,age:p.age,weekly:b.weekly,signing:b.sign,years:b.years,role:b.role,
+  record('pre-offer',t,p,{...guide(p),prior:s.id,age:p.age,weekly:b.weekly,signing:b.sign,years:b.years,role:b.role,
    reason:reply.reason,due:reply.due,submitted:!!reply.deal});
   return reply;
  });
@@ -139,8 +163,12 @@ export function observeDecisions(audit,w,dir){
   const held=run();
   if(!b.seller){
    const d=b.deal;
-   record('free-proposal',t,b.p,{held,age:b.p.age,prior:b.p.prior20?.club,origin:b.p.origin42?.employer,weekly:d.weekly,signing:d.fee,role:d.role,years:d.years,
+   record('free-proposal',t,b.p,{...guide(b.p),opening:d.opening42,held,age:b.p.age,prior:b.p.prior20?.club,origin:b.p.origin42?.employer,weekly:d.weekly,signing:d.fee,role:d.role,years:d.years,
     due:held?w.tenders28?.find(o=>o.id===b.p.id&&o.buyer===t.id)?.due:undefined});
+  }else{
+   const d=b.deal;
+   record('transfer-proposal',t,b.p,{...guide(b.p),prior:b.seller.id,age:b.p.age,held,
+    fee:b.fee,guaranteed:b.fee,weekly:d.weekly,opening:d.opening42,signing:d.fee,years:d.years,role:d.role});
   }
   return held;
  });
@@ -172,7 +200,7 @@ export function observeDecisions(audit,w,dir){
  });
  wrap(abroad,'submit42',([,t,s,p,b],run)=>{
   const answer=run();
-  record('international-offer',t,p,{from:s.id,age:p.age,fee:b.fee,weekly:b.weekly,sign:b.sign,expiry:b.expiry,loan:b.loan,
+  record('international-offer',t,p,{...guide(p),from:s.id,age:p.age,fee:b.fee,weekly:b.weekly,sign:b.sign,expiry:b.expiry,loan:b.loan,
    refused:answer.reason||undefined,counter:answer.counter,due:answer.due});
   return answer;
  });

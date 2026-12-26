@@ -309,7 +309,7 @@ function close42(w){
 }
 // Foreign employers quote a gross asking price. A concession depends
 // on the buyer's actual offer, remaining term, current depth and wages.
-function quote42(w,t,p,buyer,loan=false,share=1){
+function quote42(w,t,p,buyer,loan=false,share=1,compare=true){
  const D=modWorldDeals;
  if(!t?.outside42||!t.roster.includes(p)||p.young42||p.loan||!p.contract)return {reason:'Geen lopend profcontract bij deze werkgever.'};
  const group=t.roster.filter(x=>!x.young42);
@@ -321,7 +321,30 @@ function quote42(w,t,p,buyer,loan=false,share=1){
  const released=modWorldPrices.clause28(p);
  const urgency=t.cash<0||p.available20===w.year||p.mood17?.request==='Transfer';
  const motive=scarcity*(.48+pressure/(1+pressure))+.13*youth+.1*(p.contract-2)+(starter?.15:-.14)-(urgency?.32:0);
- const ask=loan?modWorldLoans.loanFee12(w,p,share,false,t,buyer):Math.min(released,Math.max(1,Math.round(value(p)*Math.exp(motive))));
+ // The guide is a starting point. Losing a starter can require a
+ // much more expensive replacement. Offloading a spare contract can
+ // instead be worth the full fee to an employer under payroll pressure.
+ let ask;
+ if(loan)ask=modWorldLoans.loanFee12(w,p,share,false,t,buyer);
+ else{
+  const owed=wage(p)*52*Math.max(0,p.contract-D.portion11(w));
+  const shortfall=Math.max(0,-closing42(t));
+  const saving=starter?0:Math.min(owed,shortfall)*t.board20.finance;
+  const cover=left[4]??left.at(-1);
+  const gap=cover?Math.max(0,modCorePlayers.valueFrom(overall(p))-modCorePlayers.valueFrom(overall(cover))):0;
+  const exposure=starter?gap*scarcity*t.board20.ambition:0;
+  // A second desk can receive a new quote after a real bid. Do
+  // not let invalid offers, scouting or today's own offer move it.
+  let other=0;
+  if(compare)for(const o of w.crossBids42||[]){
+   if(o.id!==p.id||o.from!==t.id||o.to===buyer?.id||o.year!==w.year||o.due<w.day||
+      o.loan||!o.authorized||o.fee<=other)continue;
+   const alternative=w.teams[o.to]||employer42(w,o.to);
+   if(alternative&&!check42(w,alternative,t,p,o,false).reason)other=o.fee;
+  }
+  const proceeds=value(p)*Math.exp(motive)+exposure-saving;
+  ask=Math.min(released,Math.max(other,Math.round(proceeds)));
+ }
  const delay=modWorldPrices.recent28(w,t,p);
  const reason=loan&&(w.day>26||p.contract<=1||!modWorldLoans.hasLoanFixtures14(w,buyer))?'Geen resterende huurperiode of onvoldoende contractduur.':
   (loan&&starter&&scarcity>.25)||delay>.6&&!urgency?'De werkgever wil hem nu behouden.':'';
@@ -368,7 +391,7 @@ function expiryCheck42(w,buyer,seller,p,bid){
 }
 // Only proposals a club actually submits are known at this point.
 // No private bids, rejected shortlists or guessed bids enter the clock.
-function queue42(w,ready){
+function queue42(w,ready,search=false){
  const M=modWorldMarket,buyers=new Map();
  for(const {t,p,deal} of ready)if(deal){
   if(!buyers.has(p.id))buyers.set(p.id,[]);
@@ -378,7 +401,13 @@ function queue42(w,ready){
   const live=p&&M.offer(modWorldDeals.office42(w,t)||w,'free',p.id,0,x.years,0,x.role,x.weekly,{sign28:x.sign},buyers.get(p.id));
   M.note(w,t.name+' · '+x.name+(live?' is vrij. Je bod loopt nu op de vrije markt.':p?' is vrij. Controleer je voorwaarden en bied zo nodig opnieuw.':' is niet vrijgekomen. Je voorstel vervalt.'));
  }
- for(const {t,p,deal} of ready)if(deal)M.hold28(w,t,{seller:null,p,fee:0,deal},true,buyers.get(p.id));
+ for(const {t,p,deal} of ready)if(deal){
+  const start=w.tenders28?.length||0;
+  M.hold28(w,t,{seller:null,p,fee:0,deal},true,buyers.get(p.id));
+  // Today's foreign search precedes domestic scouting. Its fresh bids
+  // may compete immediately but cannot prompt an extra round of calls.
+  if(search&&w.tenders28?.length>start)w.tenders28[start].searchDay42=w.day;
+ }
 }
 function activate42(w){
  const items=w.expiring42||[];
@@ -400,7 +429,7 @@ function activate42(w){
  }
  queue42(w,ready);
 }
-function check42(w,buyer,seller,p,bid){
+function check42(w,buyer,seller,p,bid,compare=true){
  const D=modWorldDeals,M=modWorldMarket,L=modWorldLoans,R=modWorldRecruitment;
  const {fee,loan=false,share=1}=bid;
  const no=reason=>({reason});
@@ -410,7 +439,7 @@ function check42(w,buyer,seller,p,bid){
  let q,refusal=false;
  if(seller.outside42){
   if(!buyer.outside42&&(L.availablePlaces(w,buyer)<=0||buyer.insolvent22))return no('Er is geen vrije plaats.');
-  const ask=quote42(w,seller,p,buyer,loan,share);
+  const ask=quote42(w,seller,p,buyer,loan,share,compare);
   if(ask.reason&&(loan||fee<ask.release))return no(ask.reason);
   const relief=loan?share*wage(p)*52*(1-D.portion11(w)):0;
   const flexibility=(.05+seller.board20.risk*.17+(ask.listed?.14:0))/(1+Number(ask.starter));
@@ -681,7 +710,10 @@ function buyers42(w){
     const early=R.preCandidate42(w,t,seller,p,report,need,{held,futurePay});
     if(early)options.push({...early,score:early.fit});
    }
-   if(!search||!(fit>0))continue;
+   // A free player's public record may warrant following him. The
+   // subsequent bid still has to pass the desk's own full assessment.
+   if(!seller)modWorldPrices.follow28(w,t,p,plan,fit,need.attr);
+   if((!search&&seller)||!(fit>0))continue;
    const years=D.horizons42(w,t,report,w.day>=164)[0];
    const negotiation={urgency:urgency*fit/(1+fit)};
    if(!seller){
@@ -697,13 +729,14 @@ function buyers42(w){
    }
    if(!open)continue;
    const ask=seller.outside42?quote42(w,seller,p,t):modWorldPrices.terms28(w,seller,p,0,t);
-   const ceiling=Math.min(budget-52*report.week17,value(report)*(1+Math.tanh(fit/6)*t.board20.ambition));
-   const opening=Math.round(ask.ask*(.78+.22*r()));
-   const release=modWorldPrices.clause28(p);
-   // A human seller need not counter an underbid. A foreign buyer can
-   // activate the same affordable release as a domestic desk.
-   const fee=release<=ceiling&&release<=ask.ask?release:Math.min(Math.floor(ceiling),opening);
-   if(fee<0||!fee&&ask.ask>0)continue;
+   // Use the ordinary scout assessment and own replacement plans. A
+   // player's published valuation is neither a mandate nor a maximum.
+   const ceiling=Math.max(0,Math.min(Math.floor(budget-52*report.week17),
+    modWorldPrices.ceiling28(w,t,report,need.depth,need)));
+   const published=modWorldPrices.publicAsk42(w,seller,p);
+   const request=Math.min(modWorldPrices.clause28(p),published??ask.ask);
+   const fee=modWorldPrices.openingFee42(w,t,p,seller,report,need.depth,request,ceiling).fee;
+   if(!fee&&request>0)continue;
    const q=contract42(w,t,seller,p,years);
    const deal=D.bid42(w,t,p,q,report,negotiation);
    if(deal&&fee+deal.fee+52*deal.weekly<=budget&&canHire42(w,t,deal,fee)){
@@ -734,7 +767,7 @@ function buyers42(w){
   }
   if(target&&!options.some(x=>x.p===target.p))talent29.aiObserve(w,t,target,plan);
  }
- queue42(w,ready.filter(({t,deal})=>canHire42(w,t,deal)));
+ queue42(w,ready.filter(({t,deal})=>canHire42(w,t,deal)),true);
 }
 function expiryCandidate42(w,t,seller,p,report,fit,policy,reserve,need,pledges){
  if(w.day<=26||p.contract!==1||p.loan||p.young42||modWorldMarket.agreement14(w,p)||w.preBids42?.some(o=>o.to===t.id&&o.id===p.id)||w.expiring42?.some(o=>o.to===t.id&&o.id===p.id))return;
@@ -764,12 +797,11 @@ function candidate42(w,t,seller,p,report,need,fit,policy,reserve,pledges){
  const limit=modWorldPrices.ceiling28(w,t,report,d,need);
  const quote=quote42(w,seller,p,t);
  const urgency=modWorldPrices.urgency28(w,d);
- const motive=(1-policy.risk)*policy.finance/(1+Math.max(0,fit));
- const price=Math.min(limit,Math.round(quote.ask*(1-motive*.2)));
+ const price=modWorldPrices.openingFee42(w,t,p,seller,report,d,quote.ask,limit).fee;
  const cash=t.cash-reserve-modWorldFinance.dueNow42(w,t);
  const weeks=need.build?.weeks??0;
  let best;
- if(!quote.reason&&price>0&&price<=cash){
+ if((!quote.reason||price>=quote.release)&&(price>0||quote.ask===0)&&price<=cash){
   const years=D.horizons42(w,t,report,w.day>=164)[0];
   const q=contract42(w,t,seller,p,years);
   const deal=D.bid42(w,t,p,q,report,{urgency});

@@ -52,6 +52,8 @@ for(const external of [false,true])test('Dezelfde voorwaarden houden hun waarde 
  assert.equal(D.agent28(w,s,p).offers,2);
  assert.ok(two.minimum>one.minimum&&one.minimum>base.minimum);
  assert.ok(D.response42(w,s,p,two,weekly).agreed);
+ assert.equal(two.options20.dropPrice42,base.options20.dropPrice42);
+ assert.equal(one.options20.dropPrice42,base.options20.dropPrice42);
  assert.equal(compare(two,weekly),compare(base,weekly));
  assert.equal(compare(one,weekly),compare(base,weekly));
  assert.equal(compare(quote({sign28:5}),weekly),compare(bare,weekly));

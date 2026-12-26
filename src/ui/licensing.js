@@ -6,11 +6,11 @@ const {report11,agree11}=modWorldLicence;
 const free=q=>['ok','clear','restored'].includes(q.action);
 const severity=q=>free(q)||q.action==='agreement'?'calm11':['drop','bankrupt','refuse','ban','points'].includes(q.action)?'danger11':'attention11';
 const stamp=q=>'S'+q.year+' · '+modWorldCareer.dateLabel(q,q.day);
-const precise11=new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR'});
+const precise11=n=>modUiShared.cash(n/1000);
 function scale11(annual){
  if(!Number.isFinite(annual)||annual<=0||!Number.isSafeInteger(Math.round(annual*1000)))return '';
  const n=annual*1000;
- return '<div class="scale11"><div><span>Per week</span><b>'+precise11.format(n/52)+'</b></div><div><span>Gemiddeld per maand</span><b>'+precise11.format(n/12)+'</b></div><div><span>Per seizoen</span><b>'+cash(annual)+'</b></div></div>';
+ return '<div class="scale11"><div><span>Per week</span><b>'+precise11(n/52)+'</b></div><div><span>Gemiddeld per maand</span><b>'+precise11(n/12)+'</b></div><div><span>Per seizoen</span><b>'+cash(annual)+'</b></div></div>';
 }
 function salary11(annual,label='Salaris per periode'){
  return detail(label,scale11(annual)+'<p>Voor een volledig seizoen van 52 loonweken. Het maandgemiddelde is het seizoensbedrag gedeeld door 12. De club betaalt per week en rondt af op hele euro’s.</p>');

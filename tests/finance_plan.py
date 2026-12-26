@@ -58,7 +58,7 @@ def run(p, folder, shots=None):
     else:
         raise AssertionError('Geen huurakkoord met terughaalrecht')
     expect(p.locator('#loanpreview')).to_contain_text('jouw loonlast')
-    expect(p.locator('#loanpreview')).to_contain_text('0,00/week')
+    expect(p.locator('#loanpreview')).to_contain_text('0/week')
     print(p.locator('#loanpreview').inner_text())
     if shots:
         shots.mkdir(parents=True,exist_ok=True)
@@ -71,11 +71,11 @@ def run(p, folder, shots=None):
             p.locator('[data-clause20="split"]').check()
             p.locator('#weekly17').fill('1337')
             p.locator('#sign28').fill('7000')
-            expect(p.locator('#costpreview')).to_contain_text('61.000,00')
-            expect(p.locator('#costpreview')).to_contain_text('69.524,00 per volledig seizoen')
-            expect(p.locator('#amount + span')).to_have_text('€ 123.000,00')
-            expect(p.locator('#weekly17 + span')).to_have_text('€ 1.337,00')
-            expect(p.locator('#sign28 + span')).to_have_text('€ 7.000,00')
+            expect(p.locator('#costpreview')).to_contain_text('61.000')
+            expect(p.locator('#costpreview')).to_contain_text('69.524 per volledig seizoen')
+            expect(p.locator('#amount + span')).to_have_text('€ 123.000')
+            expect(p.locator('#weekly17 + span')).to_have_text('€ 1.337')
+            expect(p.locator('#sign28 + span')).to_have_text('€ 7.000')
         group=p.locator('#'+name)
         group.locator('summary').first.tap()
         if name=='contractPlan42':

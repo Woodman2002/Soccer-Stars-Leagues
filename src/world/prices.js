@@ -86,7 +86,10 @@ function measure28(w,t,p,f,x,weight){
 function refresh28(w){
  const live=w.follow28??={};
  for(const [id,m] of Object.entries(live)){
-  for(const [club,until] of Object.entries(m))if(until<w.day||!w.teams[club]||w.teams[club].insolvent22)delete m[club];
+  for(const [club,until] of Object.entries(m)){
+   const desk=w.teams[club]||modWorldAbroad.employer42(w,club);
+   if(until<w.day||!desk||desk.insolvent22)delete m[club];
+  }
   if(!Object.keys(m).length)delete live[id];
  }
  if(w.day%7&&w.day!==26&&w.day!==164)return;
@@ -183,13 +186,11 @@ function recent28(w,t,p){
 // buyer's budget cannot. No call back into price negotiation.
 function alternatives42(w,t,p,plan,buyerId){
  const demand=new Set(),candidates=new Map();
- let rival=0;
  const offer=o=>{
   if(!o||o.state==='done'||(o.until??o.expires)<w.day)return;
   const buyer=o.buyer??w.club;
   if(o.id===p.id&&buyer!==t.id&&buyer!==o.owner&&buyer!==buyerId){
    demand.add(buyer);
-   if(buyerId&&o.owner===t.id)rival=Math.max(rival,o.price??o.bid??o.fee??0);
   }
   if(buyer===t.id&&o.id!==p.id)candidates.set(o.id,[o.owner,o.price??o.bid??o.fee]);
  };
@@ -225,7 +226,7 @@ function alternatives42(w,t,p,plan,buyerId){
   best=Math.min(best,cost/Math.max(.001,fit*access));
   count++;
  }
- return {count,supply,best,rivals:demand.size,rival};
+ return {count,supply,best,rivals:demand.size};
 }
 function terms28(w,club,p,resale=0,buyer=null,pos=position(w,club,p)){
  const {starter,surplus,talent,listed,growth,cover,depth:d}=pos,b=club.board20,plan=d.plan;
@@ -271,7 +272,6 @@ function terms28(w,club,p,resale=0,buyer=null,pos=position(w,club,p)){
  const shortageCost=modCorePlayers.valueFrom(r)*Math.expm1(Math.log(4)*gap/12);
  const replacement=market.count?Math.min(shortageCost,market.best):shortageCost;
  const opportunity=replacement*roleWeight*(.22+plan.ambition*.55)/(1+market.supply*plan.insight);
- const auction=market.rival*b.negotiation/(1+distress+want);
  const trust=recent28(w,club,p)*(1-distress)*(1+plan.insight)*(.24+.54*roleWeight)/(1+want);
  const horizon=(term-plan.finance)*(.08+.06*plan.insight);
  const keep=trust+Math.log1p(risk*(.18+.12*term))+outlook+horizon-.17*affinity;
@@ -280,7 +280,13 @@ function terms28(w,club,p,resale=0,buyer=null,pos=position(w,club,p)){
  const ownCost=modCorePlayers.valueFrom(r+fit)*Math.exp(-Math.max(0,p.age-29)*plan.youth*.13);
  const relevance=unit28(roleWeight*plan.insight+.12*plan.confidence);
  const baseline=Math.exp(Math.log(value(p))*(1-relevance)+Math.log(ownCost)*relevance);
- const net=Math.max(auction,(baseline*Math.exp(keep)+opportunity)*Math.exp(-discount));
+ // A missed season of service can be costly even before the next
+ // published valuation. No blanket discount for being on the injury list.
+ const lost=Math.min(Math.max(0,(p.injuredUntil||0)-w.day),Math.max(0,end16(w)-w.day));
+ const absence=lost/(end16(w)*term+Math.max(1,end16(w)-w.day));
+ const burden=52*modCorePlayers.wage(p)*lost/end16(w);
+ const net=(baseline*Math.exp(keep)+opportunity)*Math.exp(-discount-absence*plan.finance)-
+  burden*(distress+Number(surplus||listed))*plan.finance;
  const release=(listed||surplus)&&!starter?modCorePlayers.wage(p)*52*
    (p.contract-modWorldDeals.portion11(w))*(distress+plan.finance*spare)*expiry:0;
  const share=1+resale/100*unit28((30-p.age)/10)*(.2+b.growth);
@@ -295,7 +301,18 @@ function closed17(w,club,p,buyer){
 }
 function acceptance28(w,t,p,buyer,o){
  const x=terms28(w,t,p,o.sellOn||0,buyer);
- const xtra=o.flags?.extra&&buyer.division>0?Math.round(modCorePlayers.value(p)*.12)*unit28((quality(buyer)-(w.strength[buyer.country]?.[buyer.division]??70)+8)/24):0;
+ // The invoice is the actual amount agreed. A seller can only credit
+ // the part it expects to collect, discounted for the chance of promotion.
+ // An enormous speculative promise never buys the player on its own.
+ const bonus=o.flags?.extra===true?modWorldDeals.promotionOffer42(buyer,p):o.flags?.extra;
+ let xtra=0;
+ if(buyer.division>0&&Number.isSafeInteger(bonus)&&bonus>0){
+  const level=w.strength[buyer.country]?.[buyer.division];
+  const chance=unit28(((quality(buyer)??level)-level+8)/24);
+  const receipts=modWorldFinance.middlePrize41(w,buyer,buyer.division-1);
+  const cover=Math.max(0,Math.min(x.floor,receipts||0));
+  if(cover&&chance)xtra=chance*cover*(bonus/(bonus+cover));
+ }
  const wait=o.flags?.split?(t.cash<=0?.17:.04)*(t.board20.finance+.4):0;
  const limit=clause28(p);
  const min=Math.min(limit,Math.max(x.floor?1:0,Math.round((x.floor-xtra)*(1+wait))));
@@ -316,12 +333,16 @@ function ceiling28(w,t,report,d,need,other=0){
  const room=d.wageRoom??0;
  const needCash=52*Math.max(0,modCorePlayers.wage(report)-room);
  const exposure=needCash*(plan.finance+plan.insight)*(1-plan.risk);
- const affordable=Math.max(0,cash-exposure);
+ // Use the scout's expected absence, never the medical end date.
+ const recovery=Math.max(0,(report.injuredUntil||0)-w.day);
+ const missed=recovery/(Math.max(1,end16(w)-w.day)+recovery);
+ const idle=missed*52*modCorePlayers.wage(report)*plan.finance;
+ const affordable=Math.max(0,cash-exposure-idle);
  // Only a buyer considering instalments can include future positive
  // operating cash flow. The common coverage test validates the entire sum.
- const surplus=t.board20?.debt>.4&&modWorldMarket.windowOpen(w)?Math.max(0,room-modCorePlayers.wage(report))*52*(1-modWorldDeals.portion11(w)):0;
+ const surplus=!t.outside42&&t.board20?.debt>.4&&modWorldMarket.windowOpen(w)?Math.max(0,room-modCorePlayers.wage(report))*52*(1-modWorldDeals.portion11(w)):0;
  const budget=affordable+Math.min(affordable,surplus*plan.risk);
- const sporting=modCorePlayers.valueFrom(r)*Math.exp(motive)*Math.exp(-Math.max(0,report.age-29)*.058);
+ const sporting=modCorePlayers.valueFrom(r)*Math.exp(motive-missed*(plan.finance+pressure))*Math.exp(-Math.max(0,report.age-29)*.058);
  // The value guide used to act as an asymptote, even if a club had
  // years of available payroll and could not find a comparable successor.
  // A board can also invest a share of its own available headroom in a
@@ -333,16 +354,47 @@ function ceiling28(w,t,report,d,need,other=0){
   change.vacancy?Math.max(0,5-change.rank):0,change.bench*plan.rotation);
  const credibility=(report.confidence??100)/100;
  const scarcity=(1+Math.log1p(market.rivals))/(1+market.supply*(1+plan.insight));
- const expected=edge*credibility*(plan.ambition+plan.risk+pressure)*scarcity;
+ const expected=edge*credibility*(1-missed)*(plan.ambition+plan.risk+pressure)*scarcity;
  const stake=headroom*expected/(1+expected+plan.finance);
  const optionCost=market.count?Math.min(sporting,market.best):sporting;
  const alternative=(sporting-optionCost)*plan.insight*market.supply/(1+market.supply);
  const invest=budget*(1-Math.exp(-((sporting-alternative)*(.86+plan.risk*.74)+stake)/Math.max(1,budget)));
  return Math.max(0,Math.round(invest));
 }
+// A bidder knows its own appraisal, the public demand and clubs
+// following the player. A visit is not a competing offer. Never inspect a
+// seller's minimum, another side's mandate or the player's hidden ceiling.
+function openingFee42(w,t,p,seller,report,d,ask,limit){
+ const b=t.board20,plan=d.plan;
+ const release=clause28(p);
+ const competition=modWorldDeals.liveInterest42(w,t,p).filter(id=>id!==seller.id).length;
+ const respond=fee=>({fee:Math.max(0,Math.min(limit,release,Math.round(fee))),competition});
+ if(release<=limit&&release<=ask)return respond(release);
+ if(!(ask>0&&limit>0))return respond(0);
+ // How much could the buyer save by waiting? An advertised player or
+ // the end of a contract gives the negotiator leverage. The outlay
+ // includes the cost of the new job, even for a cheap transfer.
+ const patience=b.patience??.5;
+ const skill=(b.negotiation+modWorldDeals.staff20(t).market/100)/2;
+ const listed=p.available20===w.year||publicAsk42(w,seller,p)!=null||p.mood17?.request==='Transfer';
+ const expiry=1/Math.max(1,report.contract-modWorldDeals.portion11(w));
+ const base=Math.min(limit,ask);
+ const pay=52*modCorePlayers.wage(report);
+ const exposure=(pay+base)/(pay+limit);
+ const hold=(skill+patience*plan.finance)*(Number(listed)+expiry+exposure)*plan.finance;
+ const rush=urgency28(w,d)+Math.max(0,d.pressure||0)*plan.ambition;
+ const attention=Math.log1p(competition)*plan.risk*(1-patience);
+ const discount=hold/(1+hold+rush+attention);
+ // Compete for an early decision only with a real, visible alternative
+ // suitor. Spend at most part of the room above the quote. Public release
+ // prices remain sufficient and an explicit zero price stays zero.
+ const lead=attention*(rush+plan.ambition)*(1-plan.finance);
+ const early=Math.max(0,limit-ask)*lead/(1+lead+hold);
+ return respond(Math.max(1,base*(1-discount)+early));
+}
 function buyerLimit28(w,t,p){
  const d=modWorldMarket.deferred14(w,'club')?modWorldRecruitment.opening14(w,t):modWorldRecruitment.view14(w,t);
  return ceiling28(w,t,modWorldRecruitment.report9(w,t,p),d,modWorldRecruitment.recruitmentNeed(t,d));
 }
-return {stepUp42,promised42,refusesStep42,publicAsk42,leads42,alternatives42,recent28,askingPrice,position,closed17,terms28,acceptance28,ceiling28,buyerLimit28,urgency28,measure28,refresh28,follow28,bond28,remember28,moved28,clause28};
+return {openingFee42,stepUp42,promised42,refusesStep42,publicAsk42,leads42,alternatives42,recent28,askingPrice,position,closed17,terms28,acceptance28,ceiling28,buyerLimit28,urgency28,measure28,refresh28,follow28,bond28,remember28,moved28,clause28};
 })();

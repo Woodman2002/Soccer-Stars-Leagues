@@ -1,3 +1,4 @@
+import './wereldcontacten42.mjs';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {readFileSync, existsSync, writeFileSync, mkdtempSync, rmSync} from 'node:fs';

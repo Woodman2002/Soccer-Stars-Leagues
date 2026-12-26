@@ -25,12 +25,13 @@ function amounts(p){
  const round=k=>Math.max(1,Math.round(modCorePlayers.wage(p)*k));
  return {appearance:round(.38),goal28:round(.65),promotion:round(6),title28:round(5),europe28:round(3)};
 }
-function validOffer(x){
+function validOffer(x,legacy=false){
  const f=x?.flags;
  return !!f&&typeof f==='object'&&!Array.isArray(f)&&[1,2,3,4].includes(x.years)&&
   Number.isInteger(x.role)&&!!D.roles17[x.role]&&validPay(x.weekly)&&money(f.sign28)&&
-  Object.keys(f).every(k=>Object.hasOwn(extras,k)||k==='releasePrice28'?money(f[k])&&f[k]>0:
-    k==='sign28'||(Object.hasOwn(clauses,k)||k==='buyout')&&f[k]===true)&&(!f.buyout||f.releasePrice28>0);
+  Object.keys(f).every(k=>Object.hasOwn(extras,k)||k==='releasePrice28'||k==='dropPrice42'?money(f[k])&&f[k]>0:
+    k==='sign28'||(Object.hasOwn(clauses,k)||k==='buyout')&&f[k]===true)&&!!f.buyout===(f.releasePrice28>0)&&
+  (legacy&&f.dropPrice42==null||!!f.release===(f.dropPrice42>0));
 }
 function validRecord(p){
  const plan=p.rel21?.minutes34,follow=p.rel21?.later34,past=p.life20?.pacts34;
@@ -47,7 +48,7 @@ function validate(w){
    [a.next,a.retry,a.day].every(v=>v==null||money(v))&&typeof a.reply==='string'&&
    Array.isArray(a.used)&&a.used.every(k=>Object.hasOwn(topics,k))&&
    Array.isArray(a.log)&&a.log.length<=6&&a.log.every(x=>Array.isArray(x)&&money(x[0])&&typeof x[1]==='string'&&typeof x[2]==='string')&&
-   validOffer(a.offer)&&[a.offer,a.previous,a.counter,a.final].every(x=>!x||validOffer(x)&&(!x.flags.step42||a.owner===t.id))));
+   validOffer(a.offer,true)&&[a.offer,a.previous,a.counter,a.final].every(x=>!x||validOffer(x,true)&&(!x.flags.step42||a.owner===t.id))));
 }
 function quote(w,t,p,owner,x){
  const q=D.proposal(w,t,p,w.teams[owner],x.years,x.role);
@@ -60,6 +61,7 @@ function snapshot(q,weekly){
  if(!o||!validPay(weekly))return null;
  const flags={sign28:q.fee};
  for(const k of Object.keys({...extras,...clauses}))if(o[k])flags[k]=o[k];
+ if(o.release)flags.dropPrice42=o.dropPrice42;
  if(o.buyout){flags.buyout=true;flags.releasePrice28=o.buyout}
  const x={years:q.years,role:q.role,weekly,flags};
  return validOffer(x)?x:null;
@@ -68,7 +70,8 @@ function parts(x){
  const f=x.flags;
  return [D.roles17[x.role],fmt(x.years,'seizoen','seizoenen'),cash(x.weekly)+'/wk',cash(f.sign28)+' tekengeld',
   ...Object.keys(extras).filter(k=>f[k]).map(k=>cash(f[k])+' '+extras[k]),
-  ...Object.keys(clauses).filter(k=>f[k]).map(k=>clauses[k]),...(f.buyout?[cash(f.releasePrice28)+' afkoopsom']:[])];
+  ...Object.keys(clauses).filter(k=>f[k]).map(k=>k==='release'?clauses[k]+' voor '+(f.dropPrice42?cash(f.dropPrice42):'75% van de marktwaarde'):clauses[k]),
+  ...(f.buyout?[cash(f.releasePrice28)+' afkoopsom']:[])];
 }
 function changes(a,b){
  if(!a||!b)return [];
@@ -76,7 +79,7 @@ function changes(a,b){
  if(a.role!==b.role)changed.push(D.roles17[a.role]+' → '+D.roles17[b.role]);
  if(a.years!==b.years)changed.push(a.years+' → '+b.years+' seizoenen');
  if(a.weekly!==b.weekly)changed.push(cash(a.weekly)+' → '+cash(b.weekly)+'/wk');
- for(const [k,name] of Object.entries({sign28:'tekengeld',...extras,releasePrice28:'afkoopsom'})){
+ for(const [k,name] of Object.entries({sign28:'tekengeld',...extras,releasePrice28:'afkoopsom',dropPrice42:'bij degradatie'})){
   if(a.flags[k]!==b.flags[k])changed.push(cash(a.flags[k]||0)+' → '+cash(b.flags[k]||0)+' '+name);
  }
  for(const [k,name] of Object.entries(clauses))if(a.flags[k]!==b.flags[k])changed.push((b.flags[k]?'Met ':'Zonder ')+name.toLowerCase());
@@ -252,7 +255,18 @@ function respond(w,t,p,owner,move,input,argument='package',draft=null){
  // Agent offers to trade certainty, playing time or a performance payment for wages.
  const next={...x,flags:{...x.flags}};
  let objection='De rol en looptijd zijn bespreekbaar. Het vaste loon ligt te laag.';
- if(!same&&x.years<3&&u.security>u.money){
+ // The agent may trade some guaranteed pay for a more attainable exit.
+ // An explicit counter is visible to the club, never a silent change.
+ const first=x.flags.buyout||x.flags.release?D.proposal(w,t,p,w.teams[owner],x.years,x.role):null;
+ const alternative=first&&D.clauseAmounts42(w,t,p,first);
+ if(x.flags.buyout&&x.flags.releasePrice28>alternative?.buyout&&u.ambition>u.money){
+  next.flags.releasePrice28=alternative.buyout;
+  objection='Kunnen we de afkoopsom verlagen? Dan is het vaste loon bespreekbaar.';
+ }else if(x.flags.release&&x.flags.dropPrice42>alternative?.dropPrice42&&u.risk>u.money&&
+   (!x.flags.buyout||alternative.dropPrice42<x.flags.releasePrice28)){
+  next.flags.dropPrice42=alternative.dropPrice42;
+  objection='Mijn cliënt wil bij degradatie voor een lager bedrag kunnen vertrekken.';
+ }else if(!same&&x.years<3&&u.security>u.money){
   next.years=3;objection='Hij wil meer zekerheid. Kunnen we drie seizoenen vastleggen?';
  }else if(x.role<role&&u.minutes>u.security&&!credited){
   next.role=role;objection='Hij wil een grotere rol. Meer perspectief maakt minder vast loon bespreekbaar.';
