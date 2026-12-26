@@ -28,7 +28,7 @@ function signal42(w,p,seller){
 }
 function known42(w,t,p,seller){
  if(t===seller||!seller||t.eyes29?.[p.id]||t.search28?.[p.id]||p.available20===w.year||
-    w.saleListings?.[p.id]||(p.mood17?.state===3||p.mood17?.request==='Transfer')||w.follow28?.[p.id]?.[t.id]>=w.day)return true;
+    modWorldPrices.publicAsk42(w,seller,p)!=null||(p.mood17?.state===3||p.mood17?.request==='Transfer')||w.follow28?.[p.id]?.[t.id]>=w.day)return true;
  if(modWorldDeals.controls42(w,t)){
   const desk=modWorldDeals.office42(w,t)||w;
   if(desk.watchlist?.some(x=>x.id===p.id)||modWorldMarket.survey21(desk,p).latest)return true;
@@ -1144,7 +1144,7 @@ function desks14(w,r,mid,humanId){
    consider(row.t,row.p);n--;
   }
  }
- w.globe20.active=!open?[]:teams.flatMap(t=>t.roster.filter(p=>p.available20===w.year||(p.mood17?.state===3||p.mood17?.request==='Transfer')||t.cash<0&&p.contract===1||p.contract===1&&p.mood17?.state>=2||controlled(t)&&w.saleListings?.[p.id]).map(p=>({p,t})));
+ w.globe20.active=!open?[]:teams.flatMap(t=>modWorldPrices.leads42(w,t));
  for(const buyer of teams){
   if(!mandate14(w,buyer))continue;
   if(banned(buyer,w.year+(mid?0:1))||buyer.licence?.action==='bankrupt'&&buyer.insolvent22||controlled(buyer)||modWorldLoans.availablePlaces(w,buyer)<=0)continue;
@@ -1248,8 +1248,9 @@ function desks14(w,r,mid,humanId){
    if(human&&modWorldIncoming.both42(w).some(o=>o.id===p.id&&o.buyer===buyer.id))return;
    const limit=seller?modWorldPrices.ceiling28(w,buyer,report,forecast,need):0;
    const price=seller?modWorldPrices.terms28(w,seller,p,0,buyer,quote(seller,p).pos??=modWorldPrices.position(w,seller,p)):null;
-   const requested=human&&w.saleListings?.[p.id]?.ask;
-   const ask=requested?Math.min(requested,modWorldPrices.clause28(p)):price?.ask||0;
+   const published=human?modWorldPrices.publicAsk42(w,seller,p):undefined;
+   const requested=published!=null;
+   const ask=requested?Math.min(published,modWorldPrices.clause28(p)):price?.ask||0;
    const urgency=modWorldPrices.urgency28(w,forecast);
    const concession=(1-.6*b.negotiation-.4*staff.market/100+urgency*(1.15-staff.market*.003)+policy.risk)/(2+policy.finance+urgency);
    const relationship=hall32.value(w,buyer.boss20?.id,'p',p.id);
@@ -1260,7 +1261,7 @@ function desks14(w,r,mid,humanId){
    let fee=seller?Math.min(limit,release,Math.max(ask?1:0,Math.round(base*(.81+.19*concession)))):0;
    if(release<=limit&&release<=ask)fee=release;
    if(human){
-    if(!fee&&ask>0||w.saleListings?.[p.id]&&limit<ask*(1-policy.risk*.45))return;
+    if(!fee&&ask>0||requested&&limit<ask*(1-policy.risk*.45))return;
     if(!requested&&price.replace&&limit<release)return;
    }
    const alternate=!!seller&&!deferred&&b.debt>.4&&seller.cash>0&&fee>0&&fee<release;
@@ -1392,15 +1393,20 @@ function desks14(w,r,mid,humanId){
     for(const x of w.globe20.active){
      if(x.t===buyer||seen.has(x.p.id)||x.p.loan)continue;
      const q=quote(x.t,x.p);
-     const estimate=q.estimate??=modCorePlayers.valueFrom(signal42(w,x.p,x.t));
-     const price=q.publicPrice??=Math.min(modWorldPrices.clause28(x.p),controlled(x.t)&&w.saleListings?.[x.p.id]?.ask||estimate);
-     if(!known42(w,buyer,x.p,x.t))continue;
+     const signal=q.signal??=signal42(w,x.p,x.t);
+     const estimate=q.estimate??=modCorePlayers.valueFrom(signal);
+     const price=q.publicPrice??=Math.min(modWorldPrices.clause28(x.p),modWorldPrices.publicAsk42(w,x.t,x.p)??estimate);
+     if(!x.listed&&!known42(w,buyer,x.p,x.t))continue;
      const fit=focus&&observation42(w,buyer,x.p,staff).profile===profile?focus:0;
      const talent=policy.youth*Math.tanh((25-x.p.age)/5);
      const local=Number(x.t.country===buyer.country)*(1-policy.insight);
      const level=Math.abs(Math.log(estimate/reference));
      const expensive=Math.log1p(price/Math.max(1,funds));
-     const valueDeal=Math.log(estimate/Math.max(1,price));
+     // No fee is not a free season. Compare like terms using a public
+     // wage estimate until the agent quotes actual terms. A nominal
+     // one-thousand denominator would swamp football fit at price zero.
+     const payroll=52*modCorePlayers.scale11(signal);
+     const valueDeal=Math.log((estimate+payroll)/(price+payroll));
      leads.push({x,rank:fit+talent+local-level+policy.finance*(valueDeal-expensive)});
     }
     const time=contacts*(1+policy.insight+Math.max(0,d.pressure));

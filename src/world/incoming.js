@@ -24,7 +24,8 @@ function submit28(w,buyer,best){
   if(!office)return;
   w=office;
  }
- if(!fee||!seller.roster.includes(p)||!modWorldDeals.canRelease11(w,seller,p)||buyer===seller||
+ if(!Number.isSafeInteger(fee)||fee<0||!Number.isSafeInteger(fee*1000)||
+   !seller.roster.includes(p)||!modWorldDeals.canRelease11(w,seller,p)||buyer===seller||
    all28(w).some(o=>o.buyer===buyer.id&&o.id===p.id)||w.unemployed20)return;
  const until=Math.min(w.day+Math.ceil(2+modWorldDeals.persona20(p).patience*5),w.day<=26?26:end16(w));
  const item={owner:seller.id,deal17:deal,buyer:buyer.id,id:p.id,name:p.name,price:fee,until};

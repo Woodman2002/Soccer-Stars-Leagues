@@ -106,6 +106,18 @@ def run(page, url, evidence):
     page.locator('.offer16[data-act^="bid:free:"]').first.tap()
     expect(talk).to_contain_text("Concept")
     act(page,"playerTalk34:offer")
+    # The first scout recommendation can prefer another project. Check
+    # that reaction, then follow a willing free player's full dialogue.
+    expect(talk).to_contain_text("Tegenvoorstel")
+    expect(page.locator('[data-act^="makebid:"]')).to_be_hidden()
+    fits("twijfel")
+    act(page,"close")
+    page.locator("#markettext").fill("Wilfried Robert")
+    page.locator("#markettext").press("Enter")
+    act(page, "bid:free:p1xuf0hv-0")
+    expect(page.locator("#sheet")).to_contain_text("Vrij bij de start van je carrière")
+    expect(talk).to_contain_text("Concept")
+    act(page,"playerTalk34:offer")
     expect(talk).to_contain_text("Persoonlijk akkoord")
     expect(page.locator('[data-act^="makebid:"]')).to_be_enabled()
     fits("transfervrij")

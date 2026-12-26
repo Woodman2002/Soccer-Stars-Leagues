@@ -217,7 +217,7 @@ const {note,settleOffers,annual,initialFreeAgents}=modWorldMarket;
 // starters, including their exact individual strengths and specialisations.
 // A club can give similar work to apprentices, experienced reserves or
 // near starters, depending on the board, academy and current resources.
-function openingRoster42(w,t,basis,fresh,history){
+function openingRoster42(w,t,basis,fresh,history,priorManager){
  const b=t.board20,r=random(hash([w.seed,t.id,'beleid'].join('/')));
  const academy=modWorldFacilities.effective(t,'academy')/10;
  const youth=.45*b.youth+.27*academy+.28*(1-b.immediate);
@@ -252,7 +252,7 @@ function openingRoster42(w,t,basis,fresh,history){
   const oldest=Math.min(p.age-17,duration-1);
   p.contract=duration-oldest+Math.floor(r()*(oldest+1));
   history.set(p,duration-p.contract);
-  if(p.contract===duration)fresh.push({t,p});
+  if(p.contract===duration)fresh.push({t,p,priorManager});
   p.potential=modCorePlayers.estimate12(p,t);
  }
  t.roster.splice(5,4,...t.roster.slice(5).sort((a,b)=>overall(b)-overall(a)));
@@ -305,16 +305,16 @@ function createWorld(club='c0',seed=1,custom=null){
   const manager=t.manager;
   modWorldDeals.openingBoard42(w,t);
   const basis=modWorldFinance.openingBasis42(w,t,manager);
-  openingRoster42(w,t,basis,fresh,history);
+  openingRoster42(w,t,basis,fresh,history,manager);
   budgets.set(t,basis);
  }
  modWorldDeals.init17(w,false,history);
- w.free=initialFreeAgents(w,fresh);
  for(const [t,basis] of budgets){
   t.cash=modWorldFinance.openingCash42(w,t,basis).cash;
   openBooks(t);
   t.start9=modWorldFinance.balance9(w,t).equity;
  }
+ w.free=initialFreeAgents(w,fresh);
  modWorldDeals.init20(w,true);birthdays(w,true);initNations(w);setupSeason(w);setupInternational(w,true);setObjective(w);hall32.sync(w);inviteFriendly(w);
  openingExperience42(w);
  if(free){w.private21.available34=true;note(w,'Je bent beschikbaar als hoofdtrainer. Volg vacatures en werk je profiel bij.')}

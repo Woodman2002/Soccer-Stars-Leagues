@@ -1,10 +1,11 @@
+import {openingO42} from './openingO42.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
 const {world_career:C,world_deals:D,world_market:M,core_players:Q}=await engine();
 const sample=C.createWorld('c23',23901);
 function review(mode,{weekly=.96,sign=10,later=false,former={}}={}){
- const w=structuredClone(sample),t=w.teams.c23,p=w.free.find(x=>x.id==='p2hqvqz-0');
+ const w=structuredClone(sample),t=w.teams.c23,[p]=openingO42(w,'p2hqvqz-0');
  assert.equal(p.prior20.wage,1.084);
  Object.assign(p.prior20,former);
  if(later)w.year++;
@@ -56,7 +57,7 @@ test('Na een geldig bod blijft de beslisdatum staan en er wordt maar één keer 
  }
 });
 test('Een nieuw voorstel gebruikt gespeelde minuten en het toenmalige niveau van de laatste werkgever',()=>{
- const w=structuredClone(sample),t=w.teams.c23,p=w.free.find(x=>x.id==='pumjo0n-0');
+ const w=structuredClone(sample),t=w.teams.c23,[p]=openingO42(w,'pumjo0n-0');
  const old=w.teams[p.prior20.club],division=old.division;
  p.week17=p.prior20.wage;
  D.reset17(p,6,old.id,w.year);

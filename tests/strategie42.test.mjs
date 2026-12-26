@@ -1,3 +1,4 @@
+import {openingO42} from './openingO42.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -6,7 +7,7 @@ const sample=C.createWorld('c0',23901);
 const fixture=()=>{
  const w=structuredClone(sample),t=w.teams.c23;
  const need=()=>R.recruitmentNeed(t,R.view14(w,t));
- const players=w.free.filter(x=>['pulvodp-0','p1xgjdmm-0'].includes(x.id)).sort((a,b)=>Q.overall(b)-Q.overall(a));
+ const players=openingO42(w,'pulvodp-0','p1xgjdmm-0').sort((a,b)=>Q.overall(b)-Q.overall(a));
  assert.equal(players.length,2);
  return {w,t,need,players};
 };

@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
 import {originalApplicants} from './original-applicants.mjs';
-const {world_career:C,world_abroad:B,world_international:I,core_players:Q}=await engine();
+const {world_career:C,world_abroad:B,world_international:I,core_players:Q,world_deals:D}=await engine();
 test('Oudere lichtingen solliciteren eerst. Geen extra werklozen, andere aanleg of verdwenen identiteit na inlezen',()=>{
  const old=originalApplicants(C,I),w=C.createWorld('c0',23901);
  assert.deepEqual(w.free,old.free);
@@ -11,6 +11,10 @@ test('Oudere lichtingen solliciteren eerst. Geen extra werklozen, andere aanleg 
  for(const t of B.schools42(old)){
   const pros=t.roster.filter(p=>!p.young42);
   const current=B.employer42(w,t.id),actual=current.roster.filter(p=>!p.young42);
+  for(const p of pros){
+   assert.ok(Number.isInteger(p.age));
+   assert.ok(Object.values(D.persona20(p)).every(Number.isFinite));
+  }
   const jobs=I.priorJobs42(t,pros);
   const key=p=>[p.id,p.age,p.aim,p.mass,p.stamina,p.power,p.contract,p.week17,p.nat];
   assert.deepEqual(jobs.map(key),actual.map(key));
@@ -28,7 +32,10 @@ test('Oudere lichtingen solliciteren eerst. Geen extra werklozen, andere aanleg 
 });
 test('Een sollicitant kan bij andere concurrentie werk vinden. De keuze verandert de kandidaat niet',()=>{
  const t={board20:{youth:.7},style:.65};
- const players=Array.from({length:14},(_,i)=>({id:'job'+i,contract:1,aim:72,power:72,mass:72,stamina:72,potential:77}));
+ // Keep career stage the same across competitors. A missing age is
+ // invalid in the player registry and leaves career preferences undefined.
+ for(const age of [19,26,34]){
+ const players=Array.from({length:14},(_,i)=>({id:'job'+i,age,contract:1,aim:72,power:72,mass:72,stamina:72,potential:77}));
  const p=players[0];Object.assign(p,{aim:50,power:50,mass:50,stamina:50,potential:53});
  const original=structuredClone(p);
  assert.ok(!I.priorJobs42(t,players).includes(p));
@@ -36,4 +43,5 @@ test('Een sollicitant kan bij andere concurrentie werk vinden. De keuze verander
  assert.ok(I.priorJobs42(t,players).includes(p));
  assert.deepEqual(p,original);
  assert.deepEqual(I.priorJobs42(t,[]),[]);
+ }
 });

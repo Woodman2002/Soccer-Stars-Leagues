@@ -98,7 +98,7 @@ test('Een buitenlandse werkgever bewaart bij afloop de verdiende beloning en het
  p.mood17.sport41=true;p.mood17.departure42={cause:'Doorbraak',status:'open',sporting:true,noRenew:true};
  w.finished=true;w.day=172;I.finishDepth12(w);s.cash=-1000000;B.close42(w);
  assert.ok(w.free.includes(p));assert.equal(p.mood17,undefined);
- assert.deepEqual(p.prior20,{club:s.id,wage:pay,year:1,higher41:true,level42:s.market42});
+ assert.deepEqual(p.prior20,{club:s.id,wage:pay,year:1,higher41:true,level42:s.market42,exit42:'perspective'});
 });
 
 test('Bij gelijke externe huurvoorwaarden kan de speler zelf weigeren of voor de minuten kiezen, onder beide beheervormen',()=>{

@@ -219,7 +219,11 @@ function close42(w){
    const merit=R.impact42(w,t,p,'next');
    const risk=52*wage(p)/Math.max(1,t.receipts42);
    const priority=merit.gain+merit.bench+merit.share+t.board20.youth*Math.tanh((25-p.age)/4)-risk*t.board20.finance;
-   const d=(short||priority>0)&&D.proposal(w,t,p,t,p.age>30?1:3);
+   // An expiring foreign contract restarts next season. Compare
+   // expiry dates on the same calendar as a summer signing.
+   const terms=short||priority>0?D.horizons42(w,t,p,true,{
+    contribution:merit.gain+merit.bench+merit.share,pressure:risk
+   }):[];
    const elsewhere=(w.expiring42||[]).filter(o=>o.id===p.id&&o.from===t.id).map(o=>{
     const buyer=w.teams[o.to]||employer42(w,o.to);
     return buyer&&expiryCheck42(w,buyer,t,p,o);
@@ -228,10 +232,18 @@ function close42(w){
    // job matters and the employer can finance it. No matching of private
    // rival terms. The player independently compares the actual packages.
    const stake=Math.max(0,merit.gain+merit.bench)+Number(merit.vacancy);
-   const urgency=elsewhere.length&&d?.willing?stake/(1+stake)*capacity/(capacity+52*d.weekly+d.fee):0;
-   const deal=d&&D.bid42(w,t,p,D.negotiate20(w,t,p,d,{}),p,{renew:true,urgency});
+   let deal,tooCostly=false;
+   for(const years of terms){
+    const d=D.proposal(w,t,p,t,years);
+    if(!d?.willing)continue;
+    const urgency=elsewhere.length?stake/(1+stake)*capacity/(capacity+52*d.weekly+d.fee):0;
+    const offer=D.bid42(w,t,p,D.negotiate20(w,t,p,d,{}),p,{renew:true,urgency});
+    if(!offer)continue;
+    if(offer.fee>t.cash||round(offer.fee+52*offer.weekly)>capacity){tooCostly=true;continue}
+    deal=offer;break;
+   }
    const rival=elsewhere.reduce((m,o)=>Math.max(m,o.score),-Infinity);
-   decisions.set(p,{priority,deal:deal&&D.package42(t,p,deal).score>=rival?deal:null});
+   decisions.set(p,{priority,tooCostly,deal:deal&&D.package42(t,p,deal).score>=rival?deal:null});
   }
   if(!short)continue;
   const room=nextRoom42(w,t),places=5-fixed.length;
@@ -277,6 +289,8 @@ function close42(w){
    // domestic development and retirement pass a second time.
    t.roster.splice(t.roster.indexOf(p),1);
    p.prior20=modWorldDeals.previous42(w,t,p);
+   p.prior20.exit42=p.prior20.higher41?'perspective':deal||!row?.deal&&row?.tooCostly?'funds':
+    row?.priority<=0?'notNeeded':'noDeal';
    modWorldDeals.log20(w,p,'Einde contract',t.id);
    p.contract=0;p.free20=w.year;
    for(const k of ['terms20','week17','young42','mood17','race29','exit20','available20','sellOn'])delete p[k];

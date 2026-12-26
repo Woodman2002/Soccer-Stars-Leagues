@@ -91,6 +91,52 @@ function preDrop42(w,t,id){
  if(!(i>=0)||employerPre42(w,t.id)!==t)return false;
  w.preBids42.splice(i,1);return true;
 }
+// A contract that clears the player's minimum is a live option. It is
+// still possible to let it expire and look for another job. Compare the
+// best available offer with that risk, using only information known today.
+function preferenceOpen42(w,p,seller,buyer,deal,bidders=[]){
+ const D=modWorldDeals,u=D.persona20(p),m=p.mood17;
+ const renew=seller===buyer,r=overall(p),band=Math.round(r/5);
+ const role=m?.role??deal.role,previous=m?.recent?.length?D.rate17(p):D.target17[role]??0;
+ const access=(deal.access42??deal.share42??D.target17[deal.role]??0)*(deal.credibility42??1);
+ const paid=Math.max(0,1-D.portion11(w));
+ // Current pay is evidence of earning power, never guaranteed after
+ // expiry. An occasional substitute has less reason to bank on it.
+ const experience=w.labour42?.jobs?.[band+'/'+Math.floor(role/2)]||0;
+ const benchmark=(w.labour11?.[r]||D.base17(p))*Math.exp(experience);
+ const market=(benchmark+previous*(p.week17||benchmark))/(1+previous);
+ const pay=deal.weekly+D.package42(buyer,p,deal).extras;
+ const reference=deal.comparisonReference42??deal.reference42??market;
+ // A lead is only a reason for optimism. Do not count the bidders whose
+ // offers the player is deciding on, or confidential scouting reports.
+ const contacts=new Set(D.liveInterest42(w,buyer,p));
+ if(seller.outside42)for(const o of w.expiring42||[]){
+  if(o.year===w.year&&o.id===p.id&&o.from===seller.id)contacts.add(o.to);
+ }
+ contacts.delete(seller.id);
+ contacts.delete(buyer.id);
+ for(const x of bidders)contacts.delete(x.buyer.id);
+ for(const id of contacts){
+  const t=employerPre42(w,id);
+  if(!t||t.insolvent22||banned(t,w.year)||t.licence?.action==='bankrupt'||D.linked21(w,id,seller.id))contacts.delete(id);
+ }
+ const [supply,available]=w.labour42?.pool?.[band]||[0,0];
+ const crowd=supply?available/supply:1;
+ const search=u.patience*(paid+Math.log1p(contacts.size))+u.risk;
+ const years=Math.max(1,deal.years-Number(renew));
+ const risk=(1-u.risk+u.security*Math.log1p(years))*Math.log1p(crowd/(1+search+previous));
+ // Separate the value of keeping a career open from the comparison
+ // between employers. Do not award extra playing time to a higher bid.
+ const salary=u.money*Math.log(market/pay);
+ const terms=D.comparison42(u)*Math.log(reference/pay);
+ const minutes=u.minutes*(previous-access);
+ const gain=(Math.max(salary,terms)+minutes)*search;
+ const wait=gain>risk;
+ const reason=wait?(minutes>Math.max(salary,terms)?'Hij wacht op een geloofwaardiger perspectief op speeltijd.':
+  salary>terms?'Hij verwacht op de markt betere financiële voorwaarden.':
+  'Hij houdt zijn mogelijkheden voor volgend seizoen liever open.'):'';
+ return {wait,reason,contacts:contacts.size,paid,previous,access,market,pay,reference,risk,gain};
+}
 function preBid42(w,buyer,seller,p,bid){
  const checked=preCheck42(w,buyer,seller,p,bid);
  if(!checked.deal)return checked;
@@ -103,7 +149,10 @@ function preBid42(w,buyer,seller,p,bid){
   const u=D.persona20(p);
   const confidence=(p.mood17?.state||0)===0?u.loyal:0;
   const time=Math.max(0,Math.expm1(-checked.score));
-  if((confidence+u.patience)*(u.security+Math.min(1,time))>u.risk)clock.due=Math.min(end16(w),Math.max(clock.due,w.day+1));
+  const view=preferenceOpen42(w,p,seller,buyer,checked.deal);
+  const doubt=Math.max(time,view.gain-view.risk);
+  if((confidence+u.patience)*(u.security+Math.min(1,doubt))>u.risk)
+   clock.due=Math.min(end16(w),Math.max(clock.due,w.day+1));
   notifyDecision42(w,p,clock);
  }
  const {weekly,sign,role,years}=bid;
@@ -129,22 +178,43 @@ function preAlternatives42(w,p){
 }
 // The old employer may offer a real extension. Never infer a salary
 // from someone else's bid, or sign a renewal on the user's behalf.
-function preRetention42(w,t,p){
+function preRetention42(w,t,p,assessment){
  const D=modWorldDeals;
- if(D.controls42(w,t)||t.insolvent22||p.mood17?.promise20?.kind==='sale')return;
+ if(D.controls42(w,t)){assessment.home='manager';return}
+ if(t.insolvent22){assessment.home='insolvent';return}
+ if(p.mood17?.promise20?.kind==='sale'){assessment.home='sale';return}
  if(!t.outside42){
   const d=D.retention20(w,t,p);
-  return d.retain&&D.renewPlan20(w,t,p,d);
+  const deal=d.retain&&D.renewPlan20(w,t,p,d);
+  assessment.home=deal?'offer':d.exit?'exit':d.retain?'terms':'selection';
+  return deal;
  }
  const impact=modWorldRecruitment.impact42(w,t,p,'next');
  const stake=impact.bench+impact.gain+impact.share;
- if(stake<=0&&!impact.vacancy)return;
- const q=D.proposal(w,t,p,t,p.age>30?2:3);
- const deal=q?.willing&&D.bid42(w,t,p,D.negotiate20(w,t,p,q,{}),p,{renew:true,urgency:stake/(1+Math.abs(stake))});
- if(!deal)return;
- const extra=deal.fee+(deal.weekly-wage(p))*52*(1-modWorldDeals.portion11(w));
+ if(stake<=0&&!impact.vacancy){assessment.home='selection';return}
+ const pressure=52*wage(p)/Math.max(1,t.receipts42);
+ const durations=D.horizons42(w,t,p,false,{contribution:stake,pressure});
  const room=modWorldAbroad.preRoom42(w,t);
- if(Math.max(extra,deal.fee)<=room.cash&&extra+52*deal.weekly<=room.annual)return deal;
+ assessment.home='exit';
+ for(const years of durations){
+  const q=D.proposal(w,t,p,t,years);
+  if(!q?.willing)continue;
+  if(assessment.home==='exit')assessment.home='terms';
+  const deal=D.bid42(w,t,p,D.negotiate20(w,t,p,q,{}),p,{renew:true,urgency:stake/(1+Math.abs(stake))});
+  if(!deal)continue;
+  const extra=deal.fee+(deal.weekly-wage(p))*52*(1-D.portion11(w));
+  if(Math.max(extra,deal.fee)<=room.cash&&extra+52*deal.weekly<=room.annual){
+   assessment.home='offer';return deal;
+  }
+  assessment.home='funds';
+ }
+}
+function preChoice42(w,p,offers,renewal){
+ const {buyer,seller,deal,score}=offers[0];
+ const homeScore=renewal?modWorldDeals.package42(seller,p,renewal).score:null;
+ const keep=homeScore!=null&&homeScore>=score;
+ const view=preferenceOpen42(w,p,seller,keep?seller:buyer,keep?renewal:deal,offers);
+ return {...view,homeScore,score,keep,choice:view.wait?'wait':keep?'renew':'move'};
 }
 function prePay42(t,fee){
  t.cash=modWorldFinance.round9(t.cash-fee);
@@ -161,7 +231,7 @@ function clearPre42(w,id,text){
 function resolvePre42(w){
  if(!w.preBids42?.length||w.finished)return;
  const D=modWorldDeals;
- const seen=new Set();
+ const seen=new Set(),decisions=new Map();
  for(const x of w.preBids42.slice().sort((a,b)=>a.due-b.due||a.day-b.day||a.id.localeCompare(b.id))){
   if(seen.has(x.id))continue;
   seen.add(x.id);
@@ -170,11 +240,20 @@ function resolvePre42(w){
    clearPre42(w,x.id,'Het contract is niet meer beschikbaar.');continue;
   }
   if(x.due>w.day)continue;
-  const best=preAlternatives42(w,p)[0];
+  const offers=preAlternatives42(w,p),best=offers[0];
   if(!best){clearPre42(w,p.id,'Er is geen geldig voorcontract meer.');continue}
   const {buyer,deal}=best;
-  const renewal=preRetention42(w,seller,p);
-  if(renewal&&D.package42(seller,p,renewal).score>=best.score){
+  const assessment={valid:offers.length};
+  const renewal=preRetention42(w,seller,p,assessment);
+  const choice=preChoice42(w,p,offers,renewal);
+  decisions.set(p.id,{...assessment,...choice,best:buyer.id,role:deal.role,old:p.week17,
+   ...(renewal?{renewal:[renewal.weekly,renewal.years,renewal.role,renewal.fee]}:{})});
+  if(choice.wait){
+   clearPre42(w,p.id,choice.reason);
+   if(D.controls42(w,seller))note(w,p.name+' legt zich nog niet vast. '+choice.reason);
+   continue;
+  }
+  if(choice.keep){
    if(seller.outside42){
     splitPastWages(w,seller,wage(p),seller,renewal.weekly);
     prePay42(seller,renewal.fee);D.sign17(p,seller,w,renewal);
@@ -197,6 +276,7 @@ function resolvePre42(w){
   D.log20(w,p,'Voorcontract',buyer.id,deal.weekly,'Vanaf seizoen '+(w.year+1));
   announce14(w,pact,p.name+' tekent voor '+buyer.name+' vanaf volgend seizoen. Hij blijft tot contracteinde bij '+seller.name+'.');
  }
+ return decisions;
 }
 function endPre42(w,t){
  if(w.preBids42?.length)w.preBids42=w.preBids42.filter(x=>x.from!==t.id&&x.to!==t.id);
@@ -314,16 +394,116 @@ function openingDuration42(t,p,responsibility,draw){
 // only the unresolved cases at the boundary before a NEW career. No
 // division gets a stock of free agents, and no departed role is refilled.
 // None of this is applied at load, after retirement or on later windows.
+// A reconstructed contract is a counterfactual, never an event in the
+// user's season. Keep the signed jobs of the returning squad. The new
+// arrival competes for the old job, so cannot depress the old player's
+// past salary or position simply by being counted as a tenth colleague.
+function openingExit42(previous,t,p,arrival,priorManager,previousTerm){
+ const D=modWorldDeals,R=modWorldRecruitment;
+ const group=t.roster.filter(x=>x!==arrival).map(x=>({...x,contract:x.contract+1}));
+ const prior={...t,manager:priorManager??t.manager,boss20:{id:'M'+previous.seed+t.id},
+  roster:[...group,p]};
+ previous.teams[t.id]=prior;
+ const role=D.fitRole(prior,p);
+ p.week17=D.initialWage12(prior,p,role,previousTerm);
+ D.reset17(p,role,t.id,previous.year-previousTerm);
+ const place=R.allocation42(prior,prior.roster,0,t.board20.investment).find(x=>x.p===p).share;
+ const d=D.retention20(previous,prior,p);
+ const offer=d.retain&&D.renewPlan20(previous,prior,p,d);
+ const record={club:t.id,wage:p.week17,year:0,played42:previous.strength[t.country]?.[t.division],
+  openingRole42:place,oldYears42:previousTerm};
+ let reason;
+ if(d.exit)reason='perspective';
+ else if(!d.retain)reason='surplus';
+ else if(!offer)reason='terms';
+ else if(preferenceOpen42(previous,p,prior,prior,offer).wait)reason='wait';
+ // An affordable renewal can still be passed up for the known replacement.
+ // Compare their projected use and contractual cost at this club, including
+ // a fee paid up front, and the board's willingness to develop a successor.
+ else{
+  const b=t.board20;
+  const utility=(x,share,weekly,term,sign)=>{
+   const longTerm=Math.tanh((25-x.age)/6)*b.youth;
+   const cost=weekly*52+sign/Math.max(1,term);
+   const expense=cost/(cost+p.week17*52)*(b.finance+Math.max(0,d.pressure));
+   return share*(1+b.immediate)+longTerm*b.patience-expense;
+  };
+  const incoming=R.allocation42(prior,[...group,arrival],0,b.investment).find(x=>x.p===arrival).share;
+  const existing=utility(p,place,offer.weekly,offer.years-1,offer.fee);
+  const replacement=utility(arrival,incoming,wage(arrival),arrival.contract,0);
+  if(existing>=replacement)return null;
+  reason='replacement';
+ }
+ return {...record,exit42:reason};
+}
+// A past job can belong to someone ALREADY employed on day one.
+// Resolve the identity of the former employee before generating another
+// person. Only first-year contracts that represent a change of personnel
+// can explain an exit. Match each such contract at most once.
+function openingJob42(w,t,p,term,jobs){
+ const D=modWorldDeals;
+ const r=random(hash([w.seed,p.id,'vorige werkkring'].join('/')));
+ // The unmatched hypothesis is one independent local worker. Competing
+ // explanations are actual new hires from the same age cohort. The
+ // observed salary and skills are evidence, not hard eligibility gates.
+ const expected=modCorePlayers.scale11(overall(p));
+ let sum=1,match;
+ for(const job of jobs){
+  const {p:x,t:buyer}=job;
+  if(buyer.id===t.id||x.age<17+term)continue;
+  const age=Math.abs(p.age-x.age),pay=Math.abs(Math.log(wage(x)/expected));
+  const local=buyer.country===t.country||x.nat===modDataNations.LEAGUE[t.country];
+  const reach=local?1:job.reach;
+  const fit=reach/(1+age)**2*Math.exp(-pay*term)*(p.profile===x.profile?1:t.board20.risk);
+  sum+=fit;
+  if(r()*sum<fit)match=job;
+ }
+ if(!match)return false;
+ const {p:x,t:buyer,priorManager}=match;
+ // Was the named hire actually willing to accept his observed job on
+ // these terms, coming from this employer? There is no fictitious bid,
+ // second contract, fee, appearance or transaction in the career.
+ const target={...buyer,manager:priorManager??buyer.manager,boss20:{id:'M'+w.seed+buyer.id},
+  roster:buyer.roster.filter(a=>a!==x).map(a=>({...a,contract:a.contract+1}))};
+ const worker={...x,contract:1},former={...t,roster:t.roster.filter(a=>a!==p)};
+ const role=D.fitRole(former,worker);
+ worker.week17=D.initialWage12(former,worker,role,term);
+ D.reset17(worker,role,t.id,-term);
+ former.roster.push(worker);
+ w.teams[former.id]=former;
+ w.teams[buyer.id]=target;
+ const q=D.proposal(w,target,worker,null,x.contract,x.mood17.role,'expiry');
+ w.teams[former.id]=t;
+ w.teams[buyer.id]=buyer;
+ if(!q?.willing||wage(x)<q.minimum)return false;
+ jobs.delete(match);
+ return true;
+}
 function initialFreeAgents(w,fresh){
  const pool=[],register=modWorldBirthdays.playerRegistry(w);
- const D=modWorldDeals,previous={...w,year:0};
- for(const {t,p:arrival} of fresh){
+ // Nobody controls the previous employer. Its books are used only for
+ // an affordability check. There are no fabricated matches or bid logs.
+ const previous={seed:w.seed,calendar16:true,roles20:1,year:0,day:end16(w),club:null,
+  teams:{...w.teams},strength:w.strength,free:[],offers:[],fixtures:[],news:[],co:w.co,
+  rights41From:0,finance30From:0};
+ const D=modWorldDeals;
+ D.labourSurvey11(previous);
+ const jobs=new Set(),candidates=[];
+ for(const job of fresh){
+  const {t,p:arrival}=job;
   const b=t.board20,u=D.persona20(arrival);
   const r=random(hash([w.seed,t.id,arrival.id,'contractverleden'].join('/')));
   // A new name on this contract need not have displaced an expiring
   // contract. A renewal, sale or a newly created place has no free agent.
   const continuity=(b.patience+u.loyal+b.tradition+D.target17[arrival.mood17.role])/4;
   if(r()<continuity)continue;
+  const coach={...t,manager:job.priorManager??t.manager,boss20:{id:'M'+w.seed+t.id}};
+  jobs.add({...job,reach:talent29.staff(coach).reach});
+  candidates.push({job,r});
+ }
+ // Remove any priority from the order of the supplied clubs.
+ candidates.sort((a,b)=>hash(a.job.p.id+'/volgorde')-hash(b.job.p.id+'/volgorde'));
+ for(const {job:{t,p:arrival,priorManager},r} of candidates){
   const expiry=r();
   // Sample previous employees from the local mix of roles and age
   // groups. Skills vary with the observed dispersion of team-mates.
@@ -340,24 +520,15 @@ function initialFreeAgents(w,fresh){
   const responsibility=Math.exp(Math.min(0,overall(p)-fifth)/6);
   const previousTerm=Math.min(p.age-17,openingDuration42(t,p,responsibility,r()));
   if(expiry*previousTerm>=1)continue;
-  const role=D.fitRole(t,p),oldPay=D.initialWage12(t,p,role,previousTerm);
-  p.contract=0;
-  if(D.stop12(previous,t,p))continue;
-  // A club offering another deal considers minutes, wages and the
-  // current replacement. The player can also choose to test the market.
-  const group=t.roster.filter(x=>x!==arrival);
-  const place=modWorldRecruitment.allocation42(t,[...group,p],0,b.investment).find(x=>x.p===p).share;
-  const candidate=D.persona20(p);
-  const value=place*(1+b.immediate)+b.finance*wage(arrival)/(oldPay+wage(arrival));
-  const alternative=arrival.mood17.role;
-  const change=D.target17[alternative]*(1+b.immediate)+b.finance*oldPay/(oldPay+wage(arrival));
-  const stay=value/(value+change)*(candidate.loyal+candidate.patience+place)/(1+candidate.minutes+candidate.ambition);
-  if(r()<stay)continue;
+  if(D.stop12(previous,t,p,0,false))continue;
+  const prior=openingExit42(previous,t,p,arrival,priorManager,previousTerm);
+  const known=prior&&openingJob42(previous,previous.teams[t.id],p,previousTerm,jobs);
+  previous.teams[t.id]=t;
+  if(!prior||known)continue;
   register(p,null);
-  p.free20=0;
-  // The reconstructed role was already used in the decision to leave.
-  // Keep the offer of playing time distinct from minutes actually played.
-  p.prior20={club:t.id,wage:oldPay,year:0,played42:w.strength[t.country]?.[t.division],openingRole42:place};
+  p.contract=0;p.free20=0;
+  delete p.mood17;delete p.week17;
+  p.prior20=prior;
   pool.push(p);
  }
  return pool;
@@ -926,9 +1097,10 @@ function renewalTerms(w,id,years=4,role,weekly,flags={}){
  const requested=weekly??q.weekly,offer=Number.isFinite(requested)&&requested>=.001?modWorldDeals.euros17(requested):NaN;
  const valid=Number.isFinite(offer)&&offer>=.001&&offer<=100000;
  const consent=modWorldDeals.renewPermit11(w,team,p,q.fee,offer,q);
- const alternative=valid&&preAlternatives42(w,p)[0];
- const prefers=alternative&&alternative.score>modWorldDeals.package42(team,p,{...q,weekly:offer}).score;
- return {...q,reason:q.reason||consent.reason||(prefers?'Hij geeft de voorkeur aan een ander aanbod voor volgend seizoen.':''),offer,affordable:valid&&consent.ok&&team.cash>=q.fee,accept:valid&&!prefers&&!!modWorldDeals.response42(w,team,p,q,offer).agreed};
+ const alternatives=valid&&preAlternatives42(w,p);
+ const choice=alternatives?.length&&preChoice42(w,p,alternatives,{...q,weekly:offer});
+ const prefers=choice&&choice.choice!=='renew';
+ return {...q,reason:q.reason||consent.reason||choice?.reason||(prefers?'Hij geeft de voorkeur aan een ander aanbod voor volgend seizoen.':''),offer,affordable:valid&&consent.ok&&team.cash>=q.fee,accept:valid&&!prefers&&!!modWorldDeals.response42(w,team,p,q,offer).agreed};
 }
 function renew(w,id,years=4,role,weekly,flags={}){
  const q=renewalTerms(w,id,years,role,weekly,flags);if(!q?.affordable||!q.accept)return false;
@@ -1220,7 +1392,8 @@ function annual(w,positions={},humanId=w.unemployed20?null:w.club,coachClaims34)
     const key=alreadySigned?'preSigned42':human?'releasedUser':d.exit?'refusedRole':!d.retain?'notNeeded':'noDeal';
     const a=w.globe20.activity;a[key]=(a[key]||0)+1;
     t.roster.splice(t.roster.indexOf(p),1);delete p.sellOn;delete p.available20;delete p.review29;delete p.terms20;delete p.exit20;
-    p.prior20=modWorldDeals.previous42(w,t,p,positions[t.id]?.division);p.free20=w.year;
+    p.prior20=modWorldDeals.previous42(w,t,p,positions[t.id]?.division);
+    p.prior20.exit42=key;p.free20=w.year;
     modWorldDeals.relations21.exit(w,t,p,false);
     modWorldDeals.log20(w,p,'Contract afgelopen',t.id);w.free.push(p);continue;
    }
@@ -1260,5 +1433,5 @@ function annual(w,positions={},humanId=w.unemployed20?null:w.club,coachClaims34)
  }
 }
 
-return {preOpen42,preCheck42,preFunds42,preDrop42,preBid42,preAlternatives42,summers42,resolvePre42,arrivePre42,endPre42,clearPre42,tie42,openingDuration42,tender28,finalReview42,alternatives42,updateLeagues,improve29,hold28,resolve28,live28,decision42,canBuy14,deferred14,agreement14,commitments14,schedule14,processForward14,cancelClub14,standing14,strongest14,lost14,bidDates14,intake12,youthScore14,wageCover11,canPromoteYouth11,permitBid11,survey21,scouting20,guess20,profile42,logBid,acceptCounter,annual,cash,initialFreeAgents,note,offer,renew,renewalTerms,optionTerms42,extendOption,revisedBid,saleQuote,scout,sell,settleOffers,shortlist,windowOpen,youth};
+return {preOpen42,preCheck42,preFunds42,preDrop42,preBid42,preAlternatives42,summers42,resolvePre42,arrivePre42,endPre42,clearPre42,tie42,openingDuration42,openingJob42,openingExit42,tender28,finalReview42,alternatives42,updateLeagues,improve29,hold28,resolve28,live28,decision42,canBuy14,deferred14,agreement14,commitments14,schedule14,processForward14,cancelClub14,standing14,strongest14,lost14,bidDates14,intake12,youthScore14,wageCover11,canPromoteYouth11,permitBid11,survey21,scouting20,guess20,profile42,logBid,acceptCounter,annual,cash,initialFreeAgents,note,offer,renew,renewalTerms,optionTerms42,extendOption,revisedBid,saleQuote,scout,sell,settleOffers,shortlist,windowOpen,youth};
 })();

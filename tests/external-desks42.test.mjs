@@ -1,3 +1,4 @@
+import {openingO42} from './openingO42.mjs';
 import {originalApplicants} from './original-applicants.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,7 +11,7 @@ function market(day,reverse=false,report=true){
  const w=structuredClone(sample);w.day=day;
  const ids=['nBEL','nSEN'];
  w.globe20.nations=Object.fromEntries((reverse?ids.reverse():ids).map(id=>[id,w.globe20.nations[id]]));
- const p=w.free.find(x=>x.id==='p1dve6s6-0');
+ const [p]=openingO42(w,'p1dve6s6-0');
  assert.equal(p.name,'Maxime Gauthier');w.free=[p];
  for(const t of B.schools42(w)){
   // One open position, one genuine report, no knowledge of the other bid.
@@ -72,7 +73,7 @@ test('Dezelfde twee geldige bieders geven dezelfde bedenktijd bij activering van
  const decisions=[];
  for(const human of [true,false]){
   const {w}=market(0);w.year=2;
-  const p=structuredClone(sample.free.find(x=>x.id==='p12pll9j-0'));w.free=[p];
+  const [p]=openingO42(w,'p12pll9j-0');w.free=[p];
   p.prior20={club:'extBRA',wage:2,year:1};p.free20=1;
   const home=w.teams.c0;home.cash=100000;
   if(!human)w.unemployed20={year:w.year};

@@ -120,7 +120,7 @@ export function observeDecisions(audit,w,dir){
    const seller=w.teams[rows[0].from]||abroad.employer42(w,rows[0].from);
    const p=seller?.roster.find(x=>x.id===id);
    const target=w.summer42?.find(x=>x.id===id);
-   record('pre-decision',seller,p,{player:id,winner:target?.to,kept:p?.contract>1,
+   record('pre-decision',seller,p,{player:id,winner:target?.to,kept:p?.contract>1,assessment:r?.get(id),
     offers:rows.map(x=>[x.to,x.weekly,x.years,x.role,x.sign])});
   }
   return r;

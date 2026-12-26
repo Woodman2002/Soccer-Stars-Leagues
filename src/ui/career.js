@@ -5300,7 +5300,17 @@ async function careerAction(action,confirmed21=false,button=null){
  else if(k==='bid'||k==='trial'){const p=(v==='free'?w.free:w.teams[v].roster).find(p=>p.id===id);if(!p)return true;
   if(k==='trial'){trial(w,p,v,$('#comparewith')?.value);return true}
   const source=w.teams[v],terms20=source?modWorldPrices.position(w,source,p):null;
-  const motive=modWorldMarket.agreement14(w,p)?'':terms20?.listed?(p.available20===w.year?'De club zoekt een koper vóór zijn contract afloopt.':p.mood17?.state===3?'Hij heeft om een vertrek gevraagd.':'Zijn club luistert naar biedingen.'):p.prior20&&!source?'Vrij sinds seizoen '+p.prior20.year+' · laatst bij '+name(p.prior20.club)+'.':'';
+  const lastJob=!source&&p.prior20,exit={
+   replacement:'Zijn vorige club koos voor een andere speler.',surplus:'Zijn vorige club zag te weinig ruimte voor hem.',
+   perspective:'Hij zocht een ander sportief perspectief.',wait:'Hij hield zijn opties open bij een verlengingsvoorstel.',
+   terms:'Er kwam geen haalbare verlenging.',notNeeded:'Zijn vorige club gaf voorrang aan andere spelers.',
+   noDeal:'Zijn contract liep af zonder nieuw akkoord.',refusedRole:'Hij wilde onder die omstandigheden niet verder.',
+   releasedUser:'De overeenkomst liep af.',funds:'De club kon de verlenging niet betalen.',
+   insolvent:'Zijn werkgever ging failliet.'
+  }[lastJob?.exit42];
+  const background=lastJob?(lastJob.year?'Vrij sinds het einde van seizoen '+lastJob.year:'Vrij bij de start van je carrière')+
+   ' · laatste club '+name(lastJob.club)+'.'+(exit?' '+exit:''):!source&&p.school29&&!p.school29[4]?'Hij zoekt zijn eerste profcontract.':'';
+  const motive=modWorldMarket.agreement14(w,p)?'':terms20?.listed?(p.available20===w.year?'De club zoekt een koper vóór zijn contract afloopt.':p.mood17?.state===3?'Hij heeft om een vertrek gevraagd.':'Zijn club luistert naar biedingen.'):background;
   const tryout=(!modWorldMarket.agreement14(w,p)?preEntry42(v,p):'')+bid29(p)+(source&&Number.isFinite(modWorldPrices.clause28(p))?quiet('Geldige vertrekclausule · '+cash(modWorldPrices.clause28(p))+' ineens. De speler moet zelf instemmen.'):'')+(motive?quiet(motive):'')+(me().roster.length>=5?btn('trial:'+v+':'+id,'Vergelijk proefschot ›','wide'):quiet('Vanaf vijf spelers kun je proefschoten met je eigen selectie vergelijken.'));
   if(p.loan){modal(p.name,tryout+playerDetails(p,w,tab==='Scout'&&page15==='Zoeken'?scout20.attr:null)+'<p>Verhuurd door '+esc(name(p.loan.owner))+' tot het einde van het seizoen.</p>');playerComparator(p,me().roster,w);return true}
   const onList=(w.watchlist||[]).some(e=>e.id===id);

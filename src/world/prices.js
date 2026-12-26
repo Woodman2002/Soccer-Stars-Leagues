@@ -3,9 +3,15 @@ const modWorldPrices=(()=>{
 const {overall,value,quality}=modCorePlayers;
 const {hash,random}=modCoreRandom;
 
+// Zero is a published asking price. A listing cannot follow its player
+// to another employer or survive the end of the season.
+function publicAsk42(w,club,p){
+ const row=w.saleListings?.[p.id];
+ if(row&&row.owner===club.id&&row.season===w.year&&Number.isSafeInteger(row.ask)&&row.ask>=0)return row.ask;
+}
 // Reassess unbound proposals against the current roster.
-function position(w,club,p){
- const group=modWorldRecruitment.squad42(w,club,modWorldMarket.deferred14(w,club.id)?'window':0);
+function position(w,club,p,group){
+ group??=modWorldRecruitment.squad42(w,club,modWorldMarket.deferred14(w,club.id)?'window':0);
  const starter=group.five.some(x=>x.id===p.id);
  const depth=modWorldMarket.deferred14(w,club.id)?modWorldRecruitment.opening14(w,club):modWorldRecruitment.view14(w,club);
  const active=(w.offers||[]).some(o=>o.id===p.id&&o.state!=='done'&&o.expires>=w.day)||
@@ -15,9 +21,26 @@ function position(w,club,p){
  const surplus=!starter&&cover.value<0&&depth.pressure<0;
  const growth=Math.max(0,modWorldDeals.potential12(w,club,p).estimate-overall(p));
  const talent=p.age<=22&&growth>=9;
- const listed=modWorldDeals.controls42(w,club)?!!w.saleListings?.[p.id]:
-  p.available20===w.year||(p.mood17?.state===3||p.mood17?.request==='Transfer')||club.cash<0&&p.contract<=2&&!talent||surplus&&!talent&&p.joined17!==w.year&&cover.value<-(1-depth.plan.finance);
+ const listed=modWorldDeals.canRelease11(w,club,p)&&(p.available20===w.year||
+  (modWorldDeals.controls42(w,club)?publicAsk42(w,club,p)!=null:
+   p.mood17?.state===3||p.mood17?.request==='Transfer'||club.cash<0&&p.contract<=2&&!talent||
+   surplus&&!talent&&p.joined17!==w.year&&cover.value<-(1-depth.plan.finance)));
  return {starter,surplus,talent,listed,growth,cover,depth,group};
+}
+// Share only the same listing decision as the transfer screen. A player
+// sounding out other clubs need not have permission to leave. Rumours
+// still require the buyer to know the player and to approach his club.
+function leads42(w,t){
+ const rows=[];
+ if(!t.roster.length||t.insolvent22)return rows;
+ const group=modWorldRecruitment.squad42(w,t,modWorldMarket.deferred14(w,t.id)?'window':0);
+ for(const p of t.roster){
+  if(!modWorldDeals.canRelease11(w,t,p))continue;
+  const {listed}=position(w,t,p,group);
+  if(listed||p.mood17?.state===3||p.mood17?.request==='Transfer'||p.contract===1&&(t.cash<0||p.mood17?.state>=2))
+   rows.push({p,t,listed});
+ }
+ return rows;
 }
 const unit28=x=>Math.min(1,Math.max(0,x));
 const clause28=p=>Math.min(p.exit20||Infinity,p.terms20?.buyout||Infinity);
@@ -162,10 +185,11 @@ function alternatives42(w,t,p,plan,buyerId){
   if(!x||seller===t||x.loan||x.young42||modWorldMarket.agreement14(w,x)||
    !modWorldRecruitment.known42(w,t,x,seller))continue;
   const report=modWorldRecruitment.observation42(w,t,x),rating=overall(report);
-  const quote=owner==='free'?0:Math.min(clause28(x),w.saleListings?.[id]?.ask??offer??modCorePlayers.valueFrom(rating));
+  const published=seller&&publicAsk42(w,seller,x);
+  const quote=owner==='free'?0:Math.min(clause28(x),published??offer??modCorePlayers.valueFrom(rating));
   const downgrade=Math.max(0,r-rating);
   const fit=1/(1+downgrade+Number(p.profile!==report.profile)*plan.rotation);
-  const access=owner==='free'||offer!=null||x.available20===w.year||w.saleListings?.[id]?1:1/Math.max(1,x.contract);
+  const access=owner==='free'||offer!=null||x.available20===w.year||published!=null?1:1/Math.max(1,x.contract);
   // A lead beyond the current means still counts as a costly replacement
   // for a seller. Its availability to this bidder is correspondingly lower.
   const wages=52*modCorePlayers.scale11(rating);
@@ -292,5 +316,5 @@ function buyerLimit28(w,t,p){
  const d=modWorldMarket.deferred14(w,'club')?modWorldRecruitment.opening14(w,t):modWorldRecruitment.view14(w,t);
  return ceiling28(w,t,modWorldRecruitment.report9(w,t,p),d,modWorldRecruitment.recruitmentNeed(t,d));
 }
-return {alternatives42,recent28,askingPrice,position,closed17,terms28,acceptance28,ceiling28,buyerLimit28,urgency28,measure28,refresh28,follow28,bond28,remember28,moved28,clause28};
+return {publicAsk42,leads42,alternatives42,recent28,askingPrice,position,closed17,terms28,acceptance28,ceiling28,buyerLimit28,urgency28,measure28,refresh28,follow28,bond28,remember28,moved28,clause28};
 })();

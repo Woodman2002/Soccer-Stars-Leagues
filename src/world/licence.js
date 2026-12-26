@@ -250,7 +250,7 @@ function resetClub(w,t){
  }
  // Loan players are already at their parent clubs after returnLoans().
  for(const p of t.roster){
-  p.prior20=modWorldDeals.previous42(w,t,p);p.free20=w.year;
+  p.prior20=modWorldDeals.previous42(w,t,p);p.prior20.exit42='insolvent';p.free20=w.year;
   modWorldDeals.relations21.exit(w,t,p,false);
   p.contract=0;for(const k of ['sellOn','loan','terms20','available20','week17','mood17','exit20'])delete p[k];
   modWorldDeals.log20(w,p,'Faillissement',t.id);w.free.push(p);

@@ -149,7 +149,17 @@ function persona20(p){
  const ambition=trait('ambitie');
  const later=Math.tanh(Math.max(0,age-31)/5)*trait('zeker');
  const sporting=age<24?bound20(ambition+.12):ambition/(1+later*(1-ambition));
- return {loyal:bound20(trait('binding')+(p.rel21?.link||0)*.006+Math.min(.2,(l.years?.length||0)*.01)),ambition:sporting,money:bound20(trait('geld')+(age>30?.07:0)),patience:bound20(trait('geduld')+((l.trust??50)-50)*.005),pro:bound20(trait('beroep')+Math.min(.06,(p.rel21?.learning||0)*.005)+.002*(age-22)),risk:bound20(trait('risico')-(l.inj||0)*.06),fight:bound20(trait('strijd')+(l.form||0)*.02),minutes:bound20(trait('tijd')+(age<24?.18:0)),security:bound20(trait('zeker')+Math.min(.3,(l.inj||0)*.1)),adapt:bound20(trait('taal')+(l.events?.filter(x=>x[2]==='Transfer').length||0)*.03),resilience:trait('herstel'),home:trait('thuis')}
+ // Missing a promised role or trying to keep an international place
+ // can make playing time more important. Use appearances, not a call-up
+ // or the mere existence of a national team.
+ const m=p.mood17;
+ const unmet=m?.recent?.length?Math.max(0,(target17[m.role]??0)-rate17(p))*m.recent.length/(m.recent.length+2):0;
+ const recent=p.growth12?.intl||0;
+ const caps=Math.tanh(recent/180+Math.max(0,(l.countryMin21||0)-recent)/900);
+ const priority=Math.max(unmet*(1-trait('geduld')),caps*sporting);
+ const usual=bound20(trait('tijd')+(age<24?.18:0));
+ const minutes=usual+(1-usual)*priority;
+ return {loyal:bound20(trait('binding')+(p.rel21?.link||0)*.006+Math.min(.2,(l.years?.length||0)*.01)),ambition:sporting,money:bound20(trait('geld')+(age>30?.07:0)),patience:bound20(trait('geduld')+((l.trust??50)-50)*.005),pro:bound20(trait('beroep')+Math.min(.06,(p.rel21?.learning||0)*.005)+.002*(age-22)),risk:bound20(trait('risico')-(l.inj||0)*.06),fight:bound20(trait('strijd')+(l.form||0)*.02),minutes,security:bound20(trait('zeker')+Math.min(.3,(l.inj||0)*.1)),adapt:bound20(trait('taal')+(l.events?.filter(x=>x[2]==='Transfer').length||0)*.03),resilience:trait('herstel'),home:trait('thuis')}
 }
 function character20(p){
  const q=persona20(p);
@@ -1078,7 +1088,7 @@ function horizons42(w,t,p,summer=false,decision=null,pending41){
  for(const x of modWorldMarket.commitments14(w,t).incoming)add(x.years+1,x.role);
  const attention=((b.skill??b.negotiation)+b.patience+b.finance)/3;
  const cost=y=>(y-duration)**2+attention*Math.log1p(ending.get(y+Number(summer))||0);
- return [1,2,3,4].filter(y=>!decision||w.finished||y>p.contract).sort((a,b)=>cost(a)-cost(b));
+ return [1,2,3,4].filter(y=>!decision||summer||w.finished||y>p.contract).sort((a,b)=>cost(a)-cost(b));
 }
 function renewPlan20(w,t,p,decision,pending41){
  if(decision.exit)return;
@@ -4104,8 +4114,7 @@ function levelChoice41(w,t,p,u=persona20(p),closing=false,league=league41(w,t,p,
  }
  // Wage arrears are booked per employer. Express them in weeks of its
  // actual payroll. A forecast deficit is not a missed payment.
- const delayed=(t.playerDue11||0)>0?t.playerDue11/Math.max(.001,t.roster.reduce((s,x)=>s+wage(x)*(x.loan?.share??1),0)):0;
- const payment=Math.log1p(delayed)*(1.2+1.6*u.money+2*u.security);
+ const payment=payRisk42(t,u);
  const project=t.hire21?.breached&&t.policy21?.transfer<t.hire21.budget?u.ambition*(1+u.pro)*(1-trust/100)*2:0;
  const target=t.policy21?.goal;
  const missedTarget=closing&&((target==='Promotie'&&t.change20!==1)||(target==='Europa'&&!continental&&w.nextEntries41));
@@ -4385,21 +4394,72 @@ function opportunity42(w,path){
  const dates=path.next?calendar.length:calendar.reduce((n,day)=>n+Number(day>=w.day),0);
  return path.minutes/(90*Math.max(1,dates,path.games));
 }
+function payRisk42(t,u){
+ if(!(t.playerDue11>0))return 0;
+ const payroll=t.roster.reduce((s,x)=>s+wage(x)*(x.loan?.share??1),0);
+ return Math.log1p(t.playerDue11/Math.max(.001,payroll))*(1.2+1.6*u.money+2*u.security);
+}
+// Only the fixture index is cached. Read scores live, without projecting
+// a promotion or relegation into the actual competition or its entry list.
+const campaignIndex42=new WeakMap();
+function campaign42(w,t,u){
+ const levels=w.strength[t.country],games=w.fixtures;
+ if(!games?.length||w.finished||w.custom||t.outside42||t.division>=4||!levels)return 0;
+ let index=campaignIndex42.get(games);
+ if(!index||index.n!==games.length){
+  index={n:games.length,byTeam:new Map()};
+  for(const g of games)if(g.type==='league')for(const id of [g.h,g.a]){
+   if(!index.byTeam.has(id))index.byTeam.set(id,[]);
+   index.byTeam.get(id).push(g);
+  }
+  campaignIndex42.set(games,index);
+ }
+ const schedule=index.byTeam.get(t.id);
+ if(!schedule?.length)return 0;
+ let edge=0;
+ for(const f of schedule)if(f.sc&&f.day<=w.day&&!f.withdrawn22)
+  edge+=Math.sign(f.sc[0]-f.sc[1])*(f.h===t.id?1:-1);
+ const possible=levels[t.division-Math.sign(edge)];
+ if(!edge||!Number.isFinite(possible))return 0;
+ // Stronger evidence as results accumulate. One player's faith in a
+ // promotion bid need not mirror another's aversion to relegation.
+ return (possible-levels[t.division])*(edge/schedule.length)**2*(edge>0?u.risk:u.security);
+}
+// The signed forecast is not a promise that every undecided rival
+// leaves. Compare with the same competition including those who can
+// stay. Never add matches, count a signed departure, or consult a
+// manager's unannounced decision. The player's assessment is private.
+function prospect42(w,t,p,path,u,pending41){
+ const access=opportunity42(w,path);
+ if(!path.next||!access)return access;
+ const open=t.roster.filter(x=>x.id!==p.id&&!x.loan&&!x.young42&&x.contract===1&&
+  (!w.finished||!pending41||pending41.has(x))&&!modWorldMarket.agreement14(w,x));
+ if(!open.length)return access;
+ const R=modWorldRecruitment;
+ const firm=t.outside42?R.externalFuture42(w,t):R.squad42(w,t,1,pending41).players;
+ const field=firm.filter(x=>x.id!==p.id).concat(open,p);
+ const crowded=R.allocation42(t,field,0,t.outside42?t.board20.youth:R.plans14(w,t).rotation).find(x=>x.p===p).share;
+ const evidence=mean17(open.map(x=>x.mood17?.recent?.length?rate17(x):target17[x.mood17?.role]??0));
+ const caution=(1-u.risk+u.security+evidence)/3;
+ return access*(1-caution*Math.max(0,1-crowded/path.share));
+}
 function outlook(w,t,p,source,search=source?0:searchYears41(w,p),
  league=league41(w,t,p,source,persona20(p),search),europe=europe41(w,t,p,source,nextSeason41(w,t,source)),purpose,u=persona20(p),access){
  const r=overall(p),m=p.mood17,role=fitRole(t,p);
  const available=t.outside42?t.roster.filter(x=>!x.young42):t.roster;
  const rating=available.length?mean17(available.map(overall).sort((a,b)=>b-a).slice(0,5)):t.market42??null;
- const strength=marketLevel42(w,t)??rating;
+ const future=nextSeason41(w,t,source,purpose)||purpose!=='loan'&&(w.finished||w.day>=164);
+ const strength=(marketLevel42(w,t)??rating)+(future?campaign42(w,t,u):0);
  const rep=t.rep20;
  const home=p.nat===(t.code||modDataNations.LEAGUE[t.country]),returning=p.life20?.first===t.id||p.icon20===t.id;
- const status=(rating??strength)*.47+strength*.20+t.prestige*.25+(rep?.world||strength)*.08+(home?u.home*.9:-(1-u.adapt)*.95)+(returning&&p.age>=29?u.loyal*4:0)+bound20((t.manager-(rating??strength))*.035,-1,1)+(t.cash<0?-u.security*2:0);
+ const overdraft=t.cash<0?u.security*2:0;
+ const risk=Math.max(overdraft,source===t?0:payRisk42(t,u));
+ const status=(rating??strength)*.47+strength*.20+t.prestige*.25+(rep?.world||strength)*.08+(home?u.home*.9:-(1-u.adapt)*.95)+(returning&&p.age>=29?u.loyal*4:0)+bound20((t.manager-(rating??strength))*.035,-1,1)-risk;
  const owner=source&&source!==t&&purpose!=='academy'?source:null,renew=source===t&&purpose!=='academy';
  const listed=!!owner&&(owner.outside42?p.available20===w.year||m?.request==='Transfer':modWorldPrices.position(w,owner,p).listed);
  const settled=!!owner&&m?.state===0&&!listed&&(m.recent.length>=4?rate17(p)>=.65:m.role>=5&&trait17(p,'thuis')<.67);
  const blocked=m?.recent?.length>=5&&rate17(p)<.29;
  const need=!!(blocked||listed||m?.state>=2);
- const future=nextSeason41(w,t,source,purpose)||purpose!=='loan'&&(w.finished||w.day>=164);
  const elite=(future?w.nextEntries41:w.entries)?.some(g=>g.includes(t.id));
  const training=modWorldFacilities.effective(t,'training');
  const draw=status+hall32.value(w,t.boss20?.id,'p',p.id,true)*.015+(relations21.bond(t,p)-50)*.045+(elite?2:0)+Math.min(1.6,Math.max(0,training-1)*.20);
@@ -4413,9 +4473,12 @@ function outlook(w,t,p,source,search=source?0:searchYears41(w,p),
  // the new role. Use present appearances and the present league, not
  // a guessed relegation or a fabricated spell as a free agent.
  const employer=purpose==='expiry'&&!source&&employer42(w,m?.club);
- const prior=employer&&employer.roster.includes(p)?{
+ const employed=employer&&employer.roster.includes(p);
+ const prior=employed?{
   club:employer.id,played42:marketLevel42(w,employer),share42:m.recent?.length?rate17(p):undefined,
-  higher41:!!m.sport41&&(!m.departure42||m.departure42.status==='open'),level42:marketLevel42(w,employer)
+  openingRole42:target17[m.role],
+  higher41:!!m.sport41&&(!m.departure42||m.departure42.status==='open'),
+  level42:marketLevel42(w,employer)+step41(w,employer,p)
  }:!source&&p.prior20;
  // At career start there are no individual match records. A player's
  // outlook then uses the role available at the old club. A later exit
@@ -4433,7 +4496,7 @@ function outlook(w,t,p,source,search=source?0:searchYears41(w,p),
  const diff=r-draw+(renew?Math.max(0,move.pressure):pressure+europe.pressure);
  const allowance=6.1+5*(1-ambition)+
   (need&&!m?.sport41?4:0)+(m?.state===3&&!m.sport41?2:0)+(p.age>=31?2:0)+
-  (source?Math.min(higher,5)*ambition:2+Math.log1p(search)*(5-3*u.patience));
+  (source?Math.min(higher,5)*ambition:employed?0:2+Math.log1p(search)*(5-3*u.patience));
  let reason='';
  if(!renew&&purpose!=='academy'&&purpose!=='loan'){
   // A preference for minutes is valuable only where real games and a
@@ -4447,8 +4510,15 @@ function outlook(w,t,p,source,search=source?0:searchYears41(w,p),
   const route=(access-.5)*(4+6*early)*u.minutes+6*development;
   const distance=home?-u.home*.17:u.home*(1-u.adapt)*.44;
   const focus=Math.max(0,.3+.9*u.ambition+.32*u.fight+.16*u.patience+distance-.29*u.money-.2*u.risk-.12*late);
-  if(Math.max(0,diff)*focus>allowance+route)
-   reason=source?'Het sportieve vooruitzicht weegt niet op tegen de stap terug.':'Hij wacht liever op een club die beter bij zijn sportieve ambities past.';
+  // A promotion in status can still cost a regular his place. A
+  // sustained playing record matters more than a speculative job title.
+  const played=m?.recent?.length?rate17(p)*m.recent.length/(m.recent.length+1):prior?.share42??0;
+  const sacrifice=Math.max(0,played-access)*u.minutes*(u.pro+u.fight);
+  const venture=u.risk+u.money+Math.max(0,development)+Math.log1p(search)*u.security;
+  if(sacrifice>venture)reason='Hij wil zijn speeltijd niet opgeven voor dit vooruitzicht.';
+  else if(Math.max(0,diff)*focus>allowance+route)
+   reason=risk>overdraft&&Math.max(0,diff-risk+overdraft)*focus<=allowance+route?'Hij twijfelt aan de betaalzekerheid door openstaande spelerslonen.':
+    source||employed?'Het sportieve vooruitzicht weegt niet op tegen de stap terug.':'Hij wacht liever op een club die beter bij zijn sportieve ambities past.';
  }else if(!renew&&diff>allowance&&(u.ambition>u.minutes+u.money*.35||u.home>u.adapt+.4&&!home))reason='Het sportieve niveau ligt te ver onder zijn ambitie.';
  if(owner&&settled&&loyal>.74&&draw<owner.prestige-3)reason='Hij speelt veel en wil zijn huidige club niet verlaten voor deze stap.';
  else if(move?.leave&&move.cause==='Achterstallig spelersloon')reason='Hij wil eerst dat de achterstallige salarissen betaald worden.';
@@ -4572,7 +4642,7 @@ function proposal(w,t,p,source,years=3,role,purpose,pending41){
  if(![1,2,3,4].includes(years)||!Number.isInteger(role)||!roles17[role])return null;
  const u=persona20(p),wait=source?0:searchYears41(w,p);
  const europe=europe41(w,t,p,source,nextSeason41(w,t,source,purpose),purpose==='loan',u),league=league41(w,t,p,source,u,wait);
- const access=opportunity42(w,path);
+ const access=prospect42(w,t,p,path,u,pending41);
  const a=outlook(w,t,p,source,wait,league,europe,purpose,u,access),m=p.mood17,up=role-path.role;
  const academy=purpose==='academy';
  let reason=a.reason;
