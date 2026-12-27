@@ -166,7 +166,8 @@ export function observeDecisions(audit,w,dir){
  // acceptance. Retain the winning registration separately from all offers.
  wrap(market,'preBid42',([,t,s,p,b],run)=>{
   const reply=run();
-  record('pre-offer',t,p,{...guide(p),prior:s.id,age:p.age,weekly:b.weekly,signing:b.sign,years:b.years,role:b.role,
+  const known44=reply.deal?w.preBids42?.find(o=>o.id===p.id&&o.to===t.id)?.known44:undefined;
+  record('pre-offer',t,p,{known44,...guide(p),prior:s.id,age:p.age,weekly:b.weekly,signing:b.sign,years:b.years,role:b.role,
    reason:reply.reason,due:reply.due,submitted:!!reply.deal});
   return reply;
  });

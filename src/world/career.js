@@ -1321,7 +1321,12 @@ const talent29=(()=>{
    if(!error&&!q.accept){
     // Remember a declined package only at that desk. A rival that never
     // spoke to the pupil must remain able to act, even on the next day.
-    (p.refusals44??={})[t.id+'/'+q.years]=[q.weekly,q.years,q.role,Math.round(q.minutes||0),q.fee,q.indication];
+    const key=t.id+'/'+q.years,book=p.refusals44??={},old=book[key];
+    // Preserve refusals of other roles, so a change back to an earlier
+    // role cannot by itself turn the old offer into a new one.
+    if(old&&old[2]!==q.role)book[key+'/'+old[2]]=old;
+    delete book[key+'/'+q.role];
+    book[key]=[q.weekly,q.years,q.role,Math.round(q.minutes||0),q.fee,q.indication];
    }
    return !error&&q.accept?[q]:[];
   }).sort((a,b)=>b.score-a.score||roll(w.seed,w.year,p.id,a.club,'keuze')-roll(w.seed,w.year,p.id,b.club,'keuze'));
@@ -1429,6 +1434,27 @@ const talent29=(()=>{
    .75*(1+depth.plan.finance)*cost-Math.max(0,-depth.pressure)*(.75+depth.plan.finance)
    +(roll(w.seed,w.year,p.id,t.id,'inschatting')-.5)*(1-depth.plan.insight)*3;
  }
+ function previous44(p,clubId,q){
+  const key=clubId+'/'+q.years,last=p.refusals44?.[key];
+  return last&&last[2]===q.role?last:p.refusals44?.[key+'/'+q.role];
+ }
+ // A negotiating desk compares the guarantee over the whole term with
+ // the agent's public asking wage. It never uses the pupil's verdict.
+ // Look for a new job, a further quarter of an hour on the field, first
+ // meeting the request or a gain worth a week's pay over the contract.
+ // Smaller changes can accumulate since the last actual refusal.
+ function reconsider44(old,q){
+  if(!old||q.years!==old[1]||q.role!==old[2])return true;
+  const minutes=Math.round(q.minutes||0);
+  if(old[4]==null)return q.weekly!==old[0]||minutes!==old[3];
+  if(minutes>=old[3]+15)return true;
+  const weeks=52*q.years,prior=weeks*old[0]+old[4],offered=weeks*q.weekly+q.fee;
+  if(old[5]>0&&q.indication>0){
+   if(old[0]<old[5]&&q.weekly>=q.indication&&offered>=prior-1e-8)return true;
+   return offered/q.indication-prior/old[5]>=1-1e-8;
+  }
+  return offered-prior>=old[0]-1e-8;
+ }
  function approach42(w,t,origin,p,d,fit=talent29.wanted(w,t,origin,p,d,modWorldRecruitment.recruitmentNeed(t,d))){
   const years=clamp(Math.round(1.7+d.plan.youth+d.plan.risk+d.plan.insight*.5),1,4);
   // A shorter commitment can fit a later payment date. A longer one
@@ -1438,15 +1464,8 @@ const talent29=(()=>{
   for(const term of order){
    const proposal=term44(w,t,origin,p,d,term);
    if(!proposal)continue;
-   const q=proposal.q,tried=p.refusals44?.[t.id+'/'+term];
-   // A lower wage or bonus for the same job cannot reopen negotiations
-   // just by changing the price. Use the agent's stated wage, never the
-   // player's private response. Older records may omit the bonus.
-   if(tried&&q.years===tried[1]&&q.role===tried[2]&&!(q.indication<tried[5])){
-    const minutes=Math.round(q.minutes||0);
-    if(tried[4]==null? q.weekly===tried[0]&&minutes===tried[3]:
-       q.weekly<=tried[0]&&minutes<=tried[3]&&q.fee<=tried[4])continue;
-   }
+   const q=proposal.q;
+   if(!reconsider44(previous44(p,t.id,q),q))continue;
    // The pupil can sign immediately. The club does not know the
    // player's private decision or a rival's offer before sending its own.
    const timing=t.outside42?null:modWorldFinance.payPressure44(w,t,p,{...q,academy44:true});
@@ -1911,5 +1930,5 @@ const talent29=(()=>{
   return {risk:Math.pow(years,1.52)*uncertainty*Math.exp(personal-.95*proposal-.44*contacts),proposal,contacts}
  }
 
- return {schoolBids44,invitations44,enquiry44,approach42,conclude,scope42,capacity42,orders42,cancel42,takeScouts42,leaveScouts42,authorized42,delegated42,delegate42,approval42,pending42,level,overhead,staff,jobOutlook,graduate,firstGame,schoolUse44,sale,production,entry,education42,entry42,route42,intake,list,locate,prospects,seen,ask,blocked,offer,wanted,review,finishReplies42,aiObserve,reviewAI,prior,quote,pay,start,complete,inspect,longWatch,tracking,fit,filter,sourceOf,grades};
+ return {previous44,reconsider44,schoolBids44,invitations44,enquiry44,approach42,conclude,scope42,capacity42,orders42,cancel42,takeScouts42,leaveScouts42,authorized42,delegated42,delegate42,approval42,pending42,level,overhead,staff,jobOutlook,graduate,firstGame,schoolUse44,sale,production,entry,education42,entry42,route42,intake,list,locate,prospects,seen,ask,blocked,offer,wanted,review,finishReplies42,aiObserve,reviewAI,prior,quote,pay,start,complete,inspect,longWatch,tracking,fit,filter,sourceOf,grades};
 })();

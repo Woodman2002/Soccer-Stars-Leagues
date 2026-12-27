@@ -12,31 +12,55 @@ from pathlib import Path
 from opvolgers44 import check, csvfile, table
 
 SAME, TERM, RIVAL = 'zelfde duur', 'andere duur', 'andere club'
-WEAK, UNKNOWN = 'zonder verbetering', 'ontbrekende toets'
+WEAK, UNKNOWN = 'zonder wezenlijke verbetering', 'ontbrekende toets'
+ROLE, TIME = 'nieuwe rol', 'minstens 15 minuten extra'
+MET, PAY = 'looneis voor het eerst gehaald', 'minstens één week extra tegen het gevraagde loon'
+
+
 def euro(x):
     return round(x*1000) if x is not None else None
 
 
 def terms(q):
     # Source: toets/keuze. Use JS Math.round for the nonnegative forecast.
-    return [q[4],q[5],euro(q[6]),euro(q[7]),q[8],floor((q[9] or 0)+.5),euro(q[14]) if len(q)>14 else None]
+    minutes=floor(q[9]+.5) if q[9] is not None else None
+    return [q[4],q[5],euro(q[6]),euro(q[7]),q[8],minutes,euro(q[14]) if len(q)>14 else None]
+
+
+def guarantee(q):
+    return 52*q[1]*q[2]+q[3] if None not in q[1:4] else None
+
+
+def gain(old,new):
+    # Express both packages in weeks at their own public asking wage.
+    # No player preference or confidential minimum enters the comparison.
+    if not old[6] or not new[6] or None in (guarantee(old),guarantee(new)):
+        return None
+    return guarantee(new)/new[6]-guarantee(old)/old[6]
 
 
 def reasons(old,new):
-    if new[4] is None:
-        if new[2]>old[2]:
-            return 'meer loon'
-        return 'meer tekengeld' if new[3]>old[3] else UNKNOWN
-    flags=['meer loon','meer tekengeld','andere rol','meer minuten','lagere looneis']
-    out=[s for s,v in zip(flags,[new[2]>old[2],new[3]>old[3],new[4]!=old[4],new[5]>old[5],
-                                 None not in (new[6],old[6]) and new[6]<old[6]]) if v]
+    if None in (old[4],new[4]):
+        return UNKNOWN
+    if new[4]!=old[4]:
+        return ROLE
+    out=[]
+    known_minutes=None not in (old[5],new[5])
+    if known_minutes and new[5]>=old[5]+15:
+        out.append(TIME)
+    delta=gain(old,new)
+    if delta is not None:
+        if old[2]<old[6] and new[2]>=new[6] and guarantee(new)>=guarantee(old):
+            out.append(MET)
+        if delta>=1-1e-8:
+            out.append(PAY)
     if out:
         return ', '.join(out)
-    return UNKNOWN if None in (new[6],old[6]) else WEAK
+    return WEAK if known_minutes and delta is not None else UNKNOWN
 
 
 def inspect(stream,year):
-    previous,by_club,by_term,checks,pending={},{},{},{},{}
+    previous,by_club,by_term,by_role,checks,pending={},{},{},{},{},{}
     repeats=[]
     totals=Counter()
     refused=set()
@@ -61,7 +85,7 @@ def inspect(stream,year):
             if not r[10] and r[11] is False:
                 refused.add(i)
                 totals['weigeringen']+=1
-                previous[i]=by_club[i,c]=by_term[i,c,r[5]]=(d,terms(r))
+                previous[i]=by_club[i,c]=by_term[i,c,r[5]]=by_role[i,c,r[5],r[8]]=(d,terms(r))
         if tag=='antwoord':
             for key in [k for k in pending if k[0]==i]:
                 item=pending.pop(key)
@@ -72,12 +96,13 @@ def inspect(stream,year):
         if i not in previous:
             continue
         wage,term,due,fee=r[6],r[7],r[8],r[10]
-        # The desk retains one refusal per term until a signature or school
-        # review on the year boundary. Never count an improved draft as a win.
-        kind=SAME if (i,c,term) in by_term else TERM if (i,c) in by_club else RIVAL
-        prior,old=by_term.get((i,c,term),by_club.get((i,c),previous[i]))
+        # Admission uses the day's submitted quote, not the later decision.
+        # Independently index the same job, even after an intervening role.
         quote=checks.get((i,c,term,wage,fee))
         new=quote or [c,term,euro(wage),euro(fee),None,None,None]
+        kind=SAME if (i,c,term) in by_term else TERM if (i,c) in by_club else RIVAL
+        reference=by_term.get((i,c,term),by_club.get((i,c),previous[i]))
+        prior,old=by_role.get((i,c,term,new[4]),reference)
         why=reasons(old,new) if kind==SAME else kind
         if (i,c) in pending:
             pending[i,c]['beoordeling']='vervangen vóór besluit'
@@ -96,13 +121,16 @@ def report(output,pupils,yearly):
     records=[]
     for a in rows:
         p=pupils[a['id']]
+        delta=gain(a['old'],a['new']) if a['kind']==SAME else None
         records.append([a['y'],a['id'],p['naam'],p['lichting'],p['niveau opleiding'],p['opleider'],
             a['prior'],*a['old'],a['dag'],*a['new'],a['kind'],a['why'],a['due'],a['besluit'],
-            a['beoordeling'],a['winnaar'],int(a['getekend']),p['contractjaar'],p['eerste club'],p['route'],p['eindstatus']])
+            a['beoordeling'],a['winnaar'],int(a['getekend']),p['contractjaar'],p['eerste club'],p['route'],p['eindstatus'],
+            guarantee(a['old']),guarantee(a['new']),
+            format(delta,'.6f').replace('.',',') if delta is not None else None])
     def columns(prefix):
         return '|'.join(prefix+' '+t for t in ['club','jaren','weekloon euro','premie euro','rol','minuten','looneis euro'])
     csvfile(output,'jeugdherhaling44','S|speler|naam|lichting|begin|opleider|dag afwijzing|'+columns('eerder')+
-        '|dag nieuw|'+columns('nieuw')+'|route nieuw|verschil|deadline toen|beslisdag|beoordeling|gekozen club|getekend bij deze poging|eerste contract S|eerste club|eerste contract via|slotstatus',records)
+        '|dag nieuw|'+columns('nieuw')+'|route nieuw|verschil|deadline toen|beslisdag|beoordeling|gekozen club|getekend bij deze poging|eerste contract S|eerste club|eerste contract via|slotstatus|eerder totaal euro|nieuw totaal euro|verschil in weken tegen gevraagd loon',records)
     def counts(yr,index):
         t,ids,seq=yr
         return [index,t['voorstellen'],t['weigeringen'],len(ids),*[sum(a['kind']==k for a in seq) for k in (RIVAL,TERM,SAME)],
@@ -114,15 +142,18 @@ def report(output,pupils,yearly):
     text=['## Eerste profbaan na een eerdere weigering',
         f"Van {len(pupils)} leerlingen uit de gevolgde lichtingen weigerden {len(refused)} ten minste één geldig aanbod persoonlijk. "
         f"Bij {len(signed)} leidde een nieuw aanbod na een weigering in hetzelfde seizoen tot de eerste handtekening. Tot het einde van de meting tekenden van alle {len(refused)} weigeraars {winners['opleiding']} via de opleiding en {winners['vrij']} via de vrije markt. Voor {winners['zonder']} is geen eerste contract vastgelegd.",
-        table('S|Jeugdbiedingen|Pakketten geweigerd|Leerlingen met weigering|Andere club|Andere duur|Zelfde duur|Zonder verbetering|Onbekend|Nieuw bod getekend',
+        table('S|Jeugdbiedingen|Pakketten geweigerd|Leerlingen met weigering|Andere club|Andere duur|Zelfde duur|Geen wezenlijk verschil|Onbekend|Nieuw bod getekend',
             [counts(yr,s) for s,yr in enumerate(yearly,1)]+[counts((totals,refused,rows),'Samen')]),
         'Alleen geldig ingediende opleidingsbiedingen tellen mee. Een speler kan meerdere pakketten afwijzen. Een leerling kan in meerdere jaren terugkomen. Samen telt iedere leerling één keer. '
-        'Een nieuw bod telt vanaf een persoonlijke weigering in hetzelfde seizoen, ook als het later vervalt. Per contractduur vergelijken we met de laatste weigering bij dezelfde club. Is die er niet, dan geldt de laatste bij die club en anders de laatste bij een andere club. Een gewijzigde rol of hogere beloning kan samengaan met andere wijzigingen. We schrijven de club geen beweegreden toe.',
-        f"Bij {len(same)} herhalingen met dezelfde duur en club vergelijken we het nieuwe voorstel bij indiening met het oude bij afwijzing. "
-        f"Bij {sum(a['why']==WEAK for a in same)} bleven rol en looptijd gelijk, gingen loon, premie en verwachte minuten geen van alle omhoog en daalde de genoemde looneis evenmin. "
-        f"Bij {sum(a['why']==UNKNOWN for a in same)} is die vergelijking onvolledig. Een verschil in voorwaarden garandeert geen akkoord. Bij andere looptijden en clubs kunnen rol en looneis op de bieddag ontbreken. Een vervallen aanbod telt niet als persoonlijke weigering."]
+        'Een nieuw bod telt vanaf een persoonlijke weigering in hetzelfde seizoen, ook als het later vervalt. Een vervallen aanbod telt zelf niet als weigering. '
+        'Het vergelijkingspunt is de laatste weigering bij dezelfde club voor dezelfde looptijd én rol, ook na een tussentijds gesprek over een andere rol. Bij een nieuwe rol staat de eerdere afwijzing voor dezelfde duur ernaast. Bij een andere duur of club tonen we de recentste afwijzing bij die club of anders de laatste bij een andere club.',
+        f"Bij {len(same)} vervolgbiedingen met dezelfde duur en club vergelijken we het nieuwe voorstel bij indiening met het oude bij afwijzing. "
+        f"De rol was nieuw bij {sum(a['why']==ROLE for a in same)}. Voor een eerder afgewezen rol groeide de raming bij {sum(TIME in a['why'] for a in same)} met minstens 15 minuten. "
+        f"Bij {sum(MET in a['why'] for a in same)} kwam het bod van onder de meegedeelde looneis op of boven de nieuwe eis zonder dat de totale vergoeding daalde. "
+        f"Bij {sum(PAY in a['why'] for a in same)} steeg de relatieve vergoeding met minstens één week. We rekenen tweemaal het totale loon over de hele duur plus tekengeld uit, telkens gedeeld door het toen gevraagde weekloon. Meer dan één verschil kan tegelijk optreden. "
+        f"Bij {sum(a['why']==WEAK for a in same)} was er geen van deze veranderingen en bij {sum(a['why']==UNKNOWN for a in same)} ontbreekt bewijs. Een eerste bod voor een andere duur of club kan zonder geregistreerde rol en looneis zijn vastgelegd. De cijfers tonen de voorstellen en de beslissingen. De beweegreden van de club blijft onzeker."]
     picks=[]
-    for pred in (lambda a:a['why']==WEAK,lambda a:a['why']=='lagere looneis',lambda a:a['kind']==TERM and a['getekend'],
+    for pred in (lambda a:a['why']==WEAK,lambda a:PAY in a['why'],lambda a:TIME in a['why'],lambda a:MET in a['why'],lambda a:a['why']==ROLE,lambda a:a['kind']==TERM and a['getekend'],
                  lambda a:a['kind']==RIVAL and a['getekend'],lambda a:a['kind']==SAME and a['getekend'],
                  lambda a:a['beoordeling']=='persoonlijke weigering'):
         item=next((a for a in rows if pred(a) and a not in picks),None)
@@ -133,7 +164,7 @@ def report(output,pupils,yearly):
              'getekend' if a['getekend'] else a['beoordeling']] for a in picks)))
     text.append('jeugdherhaling44.csv geeft per vervolgvoorstel ook het tekengeld, de rol, de afgeronde minuten, de meegedeelde looneis, de toenmalige deadline, de uiteindelijke beslissing en het latere eerste contract. Lonen en looneisen zijn in euro per week. De laatste lichtingen zijn korter gevolgd. Een ontbrekend contract bij de laatste opening is geen bewijs dat een leerling definitief afhaakt.')
     (output/'jeugdherhaling44.md').write_text('\n\n'.join(text)+'\n',encoding='utf-8')
-    print(len(refused),'leerlingen met weigering,',len(rows),'vervolgvoorstellen,',sum(a['why']==WEAK for a in rows),'zonder verbetering')
+    print(len(refused),'leerlingen met weigering,',len(rows),'vervolgvoorstellen,',sum(a['why']==WEAK for a in rows),'zonder wezenlijke verbetering,',sum(a['why']==UNKNOWN for a in rows),'onvolledig')
 
 
 if __name__=='__main__':

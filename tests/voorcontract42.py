@@ -51,6 +51,17 @@ save('interest',sample);sample.day=r.due;
 M.resolvePre42(sample);
 if(!M.agreement14(sample,p)?.summer42||!seller.roster.includes(p))throw Error('Geen bindend akkoord');
 save('signed',sample);
+const wait=C.createWorld('c35',23901);wait.day=86;
+const home=wait.teams.c0,city=wait.teams.c35,candidate=home.roster.find(a=>a.id==='p10ofj4h-4');
+candidate.mood17.promise20={kind:'sale'};
+const deal=B.contract42(wait,city,null,candidate,3);
+const agreed=M.preBid42(wait,city,home,candidate,{weekly:deal.weekly,sign:deal.fee,role:deal.role,years:3});
+wait.follow28={[candidate.id]:{c1:172,c2:172,c3:172}};
+wait.day=agreed.due;
+const refusal=M.resolvePre42(wait).get(candidate.id);
+if(refusal.choice!=='wait'||!refusal.reason.includes('speeltijd'))throw Error('Geen eigen uitgesteld voorstel');
+save('wait',wait);
+
 """,str(folder)],check=True,env={**environ,'SSL_SITE':str(folder)})
 
 
@@ -128,6 +139,39 @@ def trial(browser,archive,folder,shots):
         assert offer['from']=='c1' and offer['to']=='c0' and offer['weekly']==13 and offer['sign']==60
         assert offer['id']==JENS and first['teams']['c0']['cash']==500000
         print('OK persoonlijk voorstel, invoercontrole, wijziging en opslag zonder voortijdig tekengeld.')
+    with install(browser,archive,touch=True) as page:
+        with page.expect_file_chooser() as picker:
+            tap(page,'import')
+        picker.value.set_files(folder/'wait.json')
+        page.locator('.hero31 [data-act^="load:"]').first.tap()
+        expect(page.locator('.bar15')).to_contain_text('Manchester City')
+        page.set_default_timeout(25000)
+        market(page)
+        player='p10ofj4h-4'
+        find(page,'Nicolas Diomandé','c0',player)
+        tap(page,'pre42:c0:'+player)
+        details=page.locator('#preQuote42')
+        submit=page.locator('#submitPre42')
+        for width,height in [(320,568),(568,320),(390,844)]:
+            page.set_viewport_size(dict(width=width,height=height))
+            expect(details).to_contain_text('geloofwaardiger perspectief op speeltijd')
+            expect(details).to_contain_text('8.939')
+            expect(details).to_contain_text('Dit lijkt op je eerdere bod')
+            expect(submit).to_be_enabled()
+            fits(page,f'na-wachten-{width}',shots)
+        page.locator('#preYears42').select_option('2')
+        expect(details).not_to_contain_text('Dit lijkt op je eerdere bod')
+        page.locator('#preYears42').select_option('3')
+        page.locator('#prePay42').fill('9800')
+        expect(details).to_contain_text('Je voorstel is veranderd')
+        expect(submit).to_be_enabled()
+        submit.tap()
+        expect(page.locator('#sheet')).not_to_be_visible()
+        tap(page,'tab:Overzicht')
+        state=export(page,folder/'opnieuw.gz')
+        second,=state['preBids42']
+        assert second['weekly']==9.8 and second['to']=='c35' and second['id']==player
+        print('OK eigen afwijzing met speeltijd, andere duur en gewijzigd voorcontract na wachten.')
     with install(browser,archive,touch=True) as page:
         load(page,folder/'open.gz')
         page.set_default_timeout(25000)

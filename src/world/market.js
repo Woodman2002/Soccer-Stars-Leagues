@@ -66,7 +66,7 @@ function preCheck42(w,buyer,seller,p,bid){
  const deal={...q,weekly:bid.weekly};
  const room=preFunds42(w,buyer,p,deal);
  if(room.reason)return room;
- return {deal,score:D.package42(buyer,p,deal).score,reason:''};
+ return {deal,indication44:q.weekly,score:D.package42(buyer,p,deal).score,reason:''};
 }
 // Do not reopen a personal negotiation when the current employer asks
 // whether a reported alternative still has financial backing.
@@ -144,6 +144,40 @@ function preferenceOpen42(w,p,seller,buyer,deal,bidders=[]){
   'Hij houdt zijn mogelijkheden voor volgend seizoen liever open.'):'';
  return {wait,reason,contacts:contacts.size,paid,previous,access,market,pay,reference,risk,gain};
 }
+// Remember only this bidder's own terms, public quote and projection on
+// the day of its bid. Neither the player's private view nor rival pay is
+// used to decide whether to approach him again.
+function preMinutes44(w,t,p,role){
+ const R=modWorldRecruitment;
+ return Math.round(R.minutes42(w,t,R.report9(w,t,p),role,'next').minutes);
+}
+function preReply44(w,t,seller,p,bid,ask){
+ const notes=t.preReply44;
+ if(!notes||notes.year!==w.year)return null;
+ const prefix=seller.id+'/'+p.id+'/';
+ let last;
+ if(bid)last=notes.items[prefix+bid.years+'/'+bid.role];
+ else for(const [key,row] of Object.entries(notes.items)){
+  if(key.startsWith(prefix)&&(!last||last[6]<row[6]))last=row;
+ }
+ if(!last)return null;
+ const [weekly,years,role,minutes,sign,indication,day,reason]=last;
+ const summary={weekly,years,role,minutes,sign,indication,day,reason};
+ if(!bid)return summary;
+ const current=preMinutes44(w,t,p,role);
+ const quote=ask??modWorldAbroad.contract42(w,t,null,p,years,role,bid.sign)?.weekly;
+ const improved=talent29.reconsider44(last,{weekly:bid.weekly,years,role,minutes:current,fee:bid.sign,indication:quote});
+ return {...summary,current,improved};
+}
+function declinedPre44(w,p,offers,reason){
+ for(const {buyer:t,row:o} of offers){
+  if(t.preReply44?.year!==w.year)t.preReply44={year:w.year,items:{}};
+  const key=o.from+'/'+p.id+'/'+o.years+'/'+o.role;
+  // A proposal from a previous save may lack the original indication.
+  const [minutes,indication]=o.known44??[preMinutes44(w,t,p,o.role),null];
+  t.preReply44.items[key]=[o.weekly,o.years,o.role,minutes,o.sign,indication,w.day,reason];
+ }
+}
 function preBid42(w,buyer,seller,p,bid){
  const checked=preCheck42(w,buyer,seller,p,bid);
  if(!checked.deal)return checked;
@@ -171,6 +205,7 @@ function preBid42(w,buyer,seller,p,bid){
  }
  const {weekly,sign,role,years}=bid;
  const row={year:w.year,day:w.day,due:clock.due,id:p.id,name:p.name,from:seller.id,to:buyer.id,weekly,sign,role,years};
+ row.known44=[preMinutes44(w,buyer,p,role),checked.indication44];
  preDrop42(w,buyer,p.id);offers.push(row);
  if(w.expiring42?.length)w.expiring42=w.expiring42.filter(x=>x.id!==p.id||x.to!==buyer.id);
  if(!first&&D.controls42(w,seller)){
@@ -270,6 +305,7 @@ function resolvePre42(w){
   decisions.set(p.id,{...assessment,...choice,best:buyer.id,role:deal.role,old:p.week17,
    ...(renewal?{renewal:[renewal.weekly,renewal.years,renewal.role,renewal.fee]}:{})});
   if(choice.wait){
+   declinedPre44(w,p,offers,choice.reason);
    clearPre42(w,p.id,choice.reason);
    if(D.controls42(w,seller))note(w,p.name+' legt zich nog niet vast. '+choice.reason);
    continue;
@@ -1610,5 +1646,5 @@ function annual(w,positions={},humanId=w.unemployed20?null:w.club,coachClaims34)
  }
 }
 
-return {entries14,cashDay44,liveCandidate44,expiryLeads42,activeSale42,feeRace42,declinedBid42,preOpen42,preCheck42,preFunds42,preDrop42,preBid42,preAlternatives42,summers42,resolvePre42,arrivePre42,endPre42,clearPre42,tie42,openingDuration42,openingJob42,openingExit42,tender28,finalReview42,alternatives42,updateLeagues,improve29,hold28,resolve28,live28,decision42,canBuy14,deferred14,agreement14,commitments14,schedule14,processForward14,cancelClub14,standing14,strongest14,lost14,bidDates14,intake12,youthScore14,wageCover11,canPromoteYouth11,permitBid11,survey21,scouting20,guess20,profile42,logBid,acceptCounter,annual,cash,initialFreeAgents,note,offer,renew,renewalTerms,optionTerms42,extendOption,revisedBid,saleQuote,scout,sell,settleOffers,shortlist,windowOpen,youth};
+return {entries14,cashDay44,liveCandidate44,expiryLeads42,activeSale42,feeRace42,declinedBid42,preOpen42,preReply44,preCheck42,preFunds42,preDrop42,preBid42,preAlternatives42,summers42,resolvePre42,arrivePre42,endPre42,clearPre42,tie42,openingDuration42,openingJob42,openingExit42,tender28,finalReview42,alternatives42,updateLeagues,improve29,hold28,resolve28,live28,decision42,canBuy14,deferred14,agreement14,commitments14,schedule14,processForward14,cancelClub14,standing14,strongest14,lost14,bidDates14,intake12,youthScore14,wageCover11,canPromoteYouth11,permitBid11,survey21,scouting20,guess20,profile42,logBid,acceptCounter,annual,cash,initialFreeAgents,note,offer,renew,renewalTerms,optionTerms42,extendOption,revisedBid,saleQuote,scout,sell,settleOffers,shortlist,windowOpen,youth};
 })();

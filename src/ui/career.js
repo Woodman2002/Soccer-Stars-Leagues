@@ -2429,7 +2429,11 @@ function preForm42(owner,id){
    send.disabled=true;return;
   }
   const ask=B.contract42(w,t,null,p,o.years,o.role,o.sign),check=M.preCheck42(w,t,seller,p,o);
-  quote.innerHTML='<div class="breakdown42"><div><h3>Bij ondertekening</h3>'+row('Clubkas nu',t.cash)+
+  const last=M.preReply44(w,t,seller,p,o,ask?.weekly);
+  const reminder=last?quiet('Hij tekende '+preWhen42(last.day)+' niet voor '+cash(last.weekly)+' per week en '+
+   cash(last.sign)+' tekengeld. '+esc(last.reason)+' Je staf verwacht volgend seizoen '+Math.round(last.current)+
+   ' minuten speeltijd. '+(last.improved?'Je voorstel is veranderd.':'Dit lijkt op je eerdere bod.')):'';
+  quote.innerHTML=reminder+'<div class="breakdown42"><div><h3>Bij ondertekening</h3>'+row('Clubkas nu',t.cash)+
    row('Transfersom',0)+row('Tekengeld voor de speler',-o.sign)+
    row('Over na tekengeld',t.cash-o.sign,t.cash<o.sign?'loss42':'left42')+'</div>'+
    '<div><h3>Vanaf volgend seizoen</h3>'+(ask?.weekly?row('Speler vraagt per week',ask.weekly):'')+
@@ -3448,7 +3452,11 @@ function proposal29(t,p){
   const frozen=old&&old.weekly===weekly&&old.years===years&&old.owner42;
   const estimate=Number.isFinite(q.route)?statRow29('Verwachte speeltijd',Math.round(q.minutes)+' min · '+Math.round(q.route*100)+'%')+
    quiet('De staf schat de speelruimte bij de huidige bezetting. '+(q.credibility<.65?'Andere rolafspraken of directe concurrenten maken deze rol minder geloofwaardig.':'De speler beoordeelt zijn kansen zelf.')):'';
-  $('#preview29').innerHTML=estimate+statRow29('Tekengeld',cash(q.fee))+statRow29('Loon per volledig seizoen',cash(q.weekly*52))+
+  const previous=talent29.previous44(p,mine.id,q);
+  const reminder=previous?quiet('Hij wees bij jouw club voor deze rol en looptijd '+cash(previous[0])+' per week af'+
+   (previous[4]!=null?' met '+cash(previous[4])+' tekengeld':'')+'. '+
+   (talent29.reconsider44(previous,q)?'Je kunt opnieuw bieden.':'Je voorstel lijkt erop. Je kunt zelf bieden of de voorwaarden aanpassen.')):'';
+  $('#preview29').innerHTML=reminder+estimate+statRow29('Tekengeld',cash(q.fee))+statRow29('Loon per volledig seizoen',cash(q.weekly*52))+
    (weekly>0&&weekly<=100000?modUiAccounts.commitment42(w,mine,p,{years,weekly,fee:q.fee}):'')+
    (reason?quiet(reason):(frozen?quiet('Je voorstel ligt al bij de speler.'):btn('academy14:send:'+p.id,old?old.owner42?'Voorstel aanpassen':'Voorstel zelf bevestigen':'Profcontract aanbieden','primary send29')))+
    quiet('Bij akkoord gaat hij direct naar je selectie. Dan betaal je tekengeld en vanaf die dag loon.'+(w.day>=164?' De slotdagen komen boven op de looptijd.':'')+(windowOpen(w)?' Hij kan meteen tekenen of aanbiedingen afwegen.':' Je eigen jeugd mag ook nu tekenen.'))

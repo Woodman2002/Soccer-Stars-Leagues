@@ -36,6 +36,10 @@ Kijk bij **Selectie → Planning → Inschrijving** wie op tijd inzetbaar is. Je
 
 Onder **Scouting** en **Transfers** staan gevolgde jeugdspelers apart van profs. Ook een jeugdspeler buiten de acht landen kan op je lijst staan. Als twee van je clubs voor hetzelfde talent worden uitgenodigd, kun je per club beslissen. De speler kiest uiteindelijk zelf.
 
+## De speler tekent nog niet
+
+Kijk bij een eerste profcontract of voorcontract naar de verwachte speeltijd. Bij dezelfde rol en looptijd zie je het eerdere voorstel van jouw club als de speler dat dit seizoen heeft afgewezen of heeft besloten te wachten. Je kunt zelf opnieuw bieden, de looptijd veranderen of eerst een andere speler benaderen. Meer loon garandeert geen handtekening. Een speler die uitzicht wil op een basisplaats kan blijven twijfelen.
+
 ## Ik wil mijn eigen speelwijze proberen
 
 Bij **Tactiek → Vorm testen** vergelijkt de staf je opstelling met varianten. Je kunt een advies naast je neerleggen, uitproberen, aanpassen of terugdraaien. De oefening kost geen speeldag. Een goed oefenresultaat geeft geen garantie voor de volgende wedstrijd.

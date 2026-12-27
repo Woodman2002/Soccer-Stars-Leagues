@@ -72,6 +72,10 @@ python3 tools/bestuursgeld44.py "$d" "$o"
 python3 tools/bestuurskeuzes44.py "$d" "$o"
 python3 tools/bestuursveld44.py "$d" "$o"
 python3 tools/marktgevolgen44.py "$d" "$o"
+for y in {1..10}; do
+  python3 ../Onderzoek-2.44/controles/jaar-herhaling.py "$d" "$y" > "../Onderzoek-2.44/controles/herhalingen-S$y.json"
+done
+python3 tools/biedhistorie44.py
 python3 tools/verslag44.py
 python3 tools/rapporttest44.py ../Soccer-Stars-Leagues-2.44-Onderzoek.html
 ```
@@ -82,4 +86,4 @@ Voor de zelfstandige HTML-uitgave gebruikt het project Python, Pandoc en de sjab
 
 Een betaalrisico in het marktlog hoort bij de datum van afweging. Bij jeugd is de antwoorddatum vaak later. De koppeling in marktgevolgen44 gebruikt de laatste geldige bieding en controleert het antwoord en de ondertekening. Bij iedere nieuwe toets na een afwijzing bevat het spelerslog ook de toen geldende loonindicatie. Een sportief positief oordeel over een jeugdspeler onder de 70 is afzonderlijk zichtbaar om een latere financiële afweging te kunnen verklaren.
 
-De dagstand in het financiële dagboek hoort bij het einde van de dagelijkse spelhandelingen. De eerdere zitting blijft afzonderlijk geregistreerd voor clubs met een probleem. Een herstelde club kan diezelfde dag nog een verkoop of andere boeking hebben. De sluiting van het jaar en de opening erna zijn afzonderlijke meetmomenten. De cijfers van de vijf afgebroken proeven staan los van de uiteindelijke cijfers. Onder meer waarnemerkopie44, herstelcasus44 en jeugddruk44 gebruiken momentopnamen uit de vijfde poging.
+De dagstand in het financiële dagboek hoort bij het einde van de dagelijkse spelhandelingen. De eerdere zitting blijft afzonderlijk geregistreerd voor clubs met een probleem. Een herstelde club kan diezelfde dag nog een verkoop of andere boeking hebben. De sluiting van het jaar en de opening erna zijn afzonderlijke meetmomenten. De cijfers van de zes afgebroken proeven staan los van de uiteindelijke cijfers. Onder meer waarnemerkopie44, herstelcasus44 en jeugddruk44 gebruiken momentopnamen uit de vijfde poging. De vergelijking van de jeugdbiedingen en voorcontracten na een weigering gebruikt de zesde poging.

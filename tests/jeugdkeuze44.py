@@ -18,6 +18,9 @@ const w=C.createWorld('c93',23901),t=w.teams.c93;
 w.day=1;C.academy14.open(w);w.day=2;t.cash=22.01;t.licenceYear9=w.year;
 const p=T.list(w,t).find(a=>a.id==='p1gdhs1u-0');
 const q=y=>F.payPressure44(w,t,p,T.ask(w,t,t,p,1.424,y));
+const reply=T.ask(w,t,t,p,1.424,3);
+p.refusals44={'c93/3':[1.424,3,reply.role,Math.round(reply.minutes),reply.fee,reply.indication],
+              'c104/1':[8.888,1,reply.role,0,200,9]};
 console.log(JSON.stringify({id:p.id,name:p.name,one:q(1),three:q(3)}));
 writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
 """,str(backup)]))
@@ -46,8 +49,15 @@ writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
                 if years=='3':
                     expect(block).to_contain_text('Op dag 17 kom je naar verwachting')
                     expect(block).to_contain_text('1.999 tekort')
+                    expect(block).to_contain_text('Hij wees bij jouw club')
+                    expect(block).to_contain_text('Je voorstel lijkt erop')
+                    page.locator('#wage29').fill("1499")
+                    expect(block).to_contain_text('Je kunt opnieuw bieden')
+                    page.locator('#wage29').fill("1424")
                 else:
                     expect(block).not_to_contain_text('Op dag 17 kom je naar verwachting')
+                    expect(block).not_to_contain_text('Hij wees bij jouw club')
+                    expect(block).not_to_contain_text('8.888')
                 expect(page.locator('[data-act="'+send+'"]')).to_be_enabled()
                 assert block.evaluate('e=>e.scrollWidth<=e.clientWidth+1')
         tap(page,send)
@@ -56,6 +66,8 @@ writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
         page.locator('.hero31 [data-act^="load:"]').first.tap()
         open_card()
         expect(block).to_contain_text('Je voorstel ligt al bij de speler')
+        expect(block).to_contain_text('Hij wees bij jouw club')
+        print('Eigen weigering terug na offline laden. Advies en loonwijziging getoetst, andere club blijft privé.',flush=True)
         expect(block).not_to_contain_text('Ook je andere biedingen')
         expect(block).to_contain_text('1.999 tekort')
         page.locator('#length29').select_option('1')

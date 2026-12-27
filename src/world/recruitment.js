@@ -1538,8 +1538,8 @@ function preCandidate42(w,t,seller,p,report,need,pledges={}){
  const offered=D.bid42(w,t,p,q,report,{urgency});
  if(!offered)return;
  const bid={years:offered.years,role:offered.role,weekly:offered.weekly,sign:offered.fee};
- const {deal}=M.preCheck42(w,t,seller,p,bid);
- if(!deal)return;
+ const {deal,indication44}=M.preCheck42(w,t,seller,p,bid);
+ if(!deal||M.preReply44(w,t,seller,p,bid,indication44)?.improved===false)return;
  const {held=0,futurePay=0}=pledges;
  let fit;
  if(t.outside42){

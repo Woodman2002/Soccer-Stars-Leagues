@@ -54,7 +54,7 @@ def gate(d):
  assert all(s in verified for s in ['(7, 320, 3, 1, 86)','(8, 390, 3, 1, 1921)','(12, 320, 7, 1, 757)','(13, 390, 1, 2, 656)','piek € 21.262','Lening € 11.000','0 uur'])
  diagnostics=results('proeven')
  tests=diagnostics
- assert set(tests)==set('engine loonpiek44 huurweging44 bankminuten44 basis-pariteit pariteit44 grensdagen44 daggrens44 inschrijving43 indeling43 begroting44 doorstart-prioriteit44 spelers44-ontwikkeling spelers44-archief restart-gewoon restart-scouting marktproef43 marktproef44 marktplan44 pakketten44 keuzepad44 veldpad44 belangstelling44 vrij44 verhouding44 leenproef44 leenrapport44 rol-sponsor rol-vergelijking sanering fondsen fondsdag44 fondskeuze44 tvmarkt44 tekening44 jeugdgeld herstelcasus waarnemer matrix kort archief trainer'.split())
+ assert set(tests)==set('engine loonpiek44 huurweging44 bankminuten44 basis-pariteit pariteit44 grensdagen44 daggrens44 inschrijving43 indeling43 begroting44 doorstart-prioriteit44 spelers44-ontwikkeling spelers44-archief restart-gewoon restart-scouting marktproef43 marktproef44 marktplan44 pakketten44 keuzepad44 veldpad44 belangstelling44 vrij44 verhouding44 leenproef44 leenrapport44 rol-sponsor rol-vergelijking sanering fondsen fondsdag44 fondskeuze44 tvmarkt44 tekening44 jeugdgeld heroverweging lozano herstelcasus waarnemer matrix kort archief trainer'.split())
  assert not any([*web.values(),*tests.values()]),{**web,**tests}
  assert [json.loads(row)["d"] for row in (probes/"grensdagen44.log").read_text().splitlines()]==[18,21,26,27,85,86,163,164,171,172]
  with open(log/'rol-sponsor/rolverschillen.csv',encoding='utf-8-sig') as f:roles=list(csv.DictReader(f,delimiter=';'))
@@ -173,6 +173,15 @@ def gate(d):
    assert hashlib.sha256(raw).hexdigest()==sha,path
  assert hashlib.sha256(gzip.decompress((oldlog/'stand-48-dag14.v8.gz').read_bytes())).hexdigest() in (history/'vergelijking.log').read_text()
  assert (home/'dist/sim-48-20/world.v8').stat().st_size>0
+ assert 'Eigen weigering terug na offline laden' in (probes/'jeugdkeuze44.log').read_text()
+ assert 'OK eigen afwijzing met speeltijd' in (probes/'voorcontract42.log').read_text()
+ assert 'Na een echte afwijzing voor speeltijd' in content
+ rechecks=[json.loads(line) for line in (probes/'heroverweging.log').read_text().splitlines()]
+ assert len(rechecks)==3 and all(not r['retry'] and r['withoutMemory'] and not r['review']['improved'] for r in rechecks)
+ sample=(probes/'lozano.log').read_text()
+ assert 'Toetsworker '+hashlib.sha256((home/'dist/site/world/game-worker.js').read_bytes()).hexdigest() in sample
+ assert '69611e665cb566ba20b8cb5cefb6f3fc5ba4a2bc1a941c57340a471d56163458' in sample
+ assert 'Atlético vanaf d42 {"andere duur":3,"ander bedrag":1}' in sample
  assert (probes/'jeugdgeld.log').read_bytes()==(d/'data/jeugddruk44.json').read_bytes()
  school=json.loads((probes/'jeugdgeld.log').read_text())
  assert school['build']==worker and school['source'] in (oldlog/'gebouwd.txt').read_text()
@@ -245,6 +254,8 @@ De vijfde poging op 9f01413 eindigde na de laatste complete stand op dag 28 van 
 Bij werkelijk betaalde achterstanden werden beperkingen soms te laat herzien. Bij zes van de acht clubs die op dag 18 uit abonnementen konden betalen is dit in de historische dagkopie hersteld. De negen resterende betalingen op dag 20 blijven intact. Bij vier van deze clubs werd daarna een vrijwillige afkoop betaalbaar en toegestaan. Een resterende achterstand van één euro is afzonderlijk beproefd voor eigenaar en bestuur. Ook het uitstellen van extra training en het bewust aanvaarden van risico zijn gecontroleerd. De waarnemersproef van 9f01413 blijft aan die bouw gekoppeld. Op de nieuwe installatie zijn de volledige toestanden met en zonder registratie opnieuw direct vergeleken. Geen van de vijf onderbroken pogingen levert een stand of uitslag aan de volgende proef.
 
 Op de laatste inhoudelijke controle zijn alle 223 opdrachten en de historische statussen rechtstreeks met het bijgevoegde Markdown-bestand vergeleken. De 72 latere eisen staan daarnaast. De controle bij Benfica en de vier gemiste kredietroutes bij koop en huur gaven aanleiding tot nieuwe aanpassingen. Een gemist Europees ticket telt nu ook voor het optimistische budget als nul. Een positief saldo van één euro kan bij gedekte huur of koop niet meer ongemerkt de ruimte doen verdwijnen. De 544 begrotingsregels laten nu ook de roodstandrente apart zien. Alle voorgaande resultaten blijven bewaard in voor-raming en de gerichte vergelijkingen in benfica en markt-herweging.
+
+Poging zes op d4a2d9c stopte na de kalenderstap tot dag 126 van seizoen 1 met 1.770 uitslagen. Eén euro verschil in een advies kon herhaling na een persoonlijke afwijzing weer voorrang geven. Bij Atlético en Carlos Lozano zijn twintig afwijzingen tot en met dag 120 teruggevonden. Ook voorcontracten zijn opnieuw onderzocht. Er is geen tussenstand gebruikt voor de volgende carrière.
 
 De twaalf uitspraken, zeventien clubjaren zonder duel en elf reglementaire uitslagen uit de vorige rapportage blijven historische gegevens. De oorspronkelijke individuele bestanden waren niet aanwezig. Ook een gemeten werking in de huidige bundel is geen bewijs van de destijds afgewezen alternatieven. De mobiele controles gebruikten Chromium met aanraakemulatie.
 """

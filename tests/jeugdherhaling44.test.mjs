@@ -27,8 +27,14 @@ for(const [id,buyer] of [['pqa2o2d-0','c104'],['pqa2o2d-0','c108'],['p123i1xp-2'
   const a=next();
   const old=refuse(a);
   assert.notEqual(next()?.years,a.years);
-  // A better week, bonus, role or forecast can be reconsidered independently.
-  for(const [index,value] of [[0,a.weekly-.001],[2,a.role-1],[3,Math.round(a.minutes)-1],[4,a.fee-1],[5,a.indication+1]]){
+  // A few euros or an extra minute of estimated playing time do not
+  // put the same job ahead of all alternative terms again.
+  for(const [index,value] of [[0,a.weekly-.001],[3,Math.round(a.minutes)-1],[5,a.indication+.001]]){
+   const keep=old[index];old[index]=value;
+   assert.notEqual(next()?.years,a.years,'kleine afwijking '+index);
+   old[index]=keep;
+  }
+  for(const [index,value] of [[0,a.weekly*.95],[2,a.role-1],[3,Math.round(a.minutes)-15],[4,0],[5,a.indication*1.1]]){
    const keep=old[index];old[index]=value;
    assert.equal(next()?.years,a.years,'heroverweging '+index);
    old[index]=keep;
@@ -69,4 +75,31 @@ test('Nieuwe duur kan uitkomst bieden zonder een club achteraf het antwoord te l
   w.day++;
  }
  assert.fail('Ook een haalbare andere duur moet onderzocht kunnen worden');
+});
+test('Afgewezen pakket vergelijken over dezelfde looptijd, met tekengeld en vraag van de zaakwaarnemer',()=>{
+ const old=[12.539,3,1,228,48,12.012];
+ const q={weekly:12.539,years:3,role:1,minutes:228,fee:48,indication:12.012};
+ const result=changes=>Y.reconsider44(old,{...q,...changes});
+ for(const c of [{},{weekly:12.513,minutes:203,indication:12.007,fee:47},{weekly:12.54},
+  {fee:49,weekly:12.5},{weekly:12.42,indication:11.9},{minutes:242},{score:100,accept:true}])
+  assert.equal(result(c),false,JSON.stringify(c));
+ for(const c of [{role:2},{years:4},{minutes:243},{weekly:12.7},{indication:11.7},{fee:62}])
+  assert.equal(result(c),true,JSON.stringify(c));
+ const raised=[12.011,3,1,228,48,12.012];
+ assert.ok(Y.reconsider44(raised,{...q,weekly:12.012}),'Voor het eerst de gevraagde beloning bieden');
+ assert.ok(Y.reconsider44(null,q));
+});
+test('Een herhaalde rol herkent de eigen weigering, ook na een ander gesprek en herladen',()=>{
+ const {p,t,o,w,next,refuse}=trial('pqa2o2d-0','c104'),a=next();
+ const old=refuse(a);
+ const key=t.id+'/'+a.years;
+ const memory=w=>Y.previous44(Y.locate(w,p.id).p,t.id,a);
+ assert.deepEqual(memory(w),old);
+ p.refusals44[key]=[...old];
+ p.refusals44[key][2]++;
+ assert.equal(memory(w),undefined);
+ refuse(a);
+ assert.deepEqual(Y.previous44(p,t.id,{...a,role:a.role+1})[2],a.role+1);
+ assert.deepEqual(memory(JSON.parse(JSON.stringify(w))),old);
+ assert.equal(Y.previous44(p,'c108',a),undefined);
 });
