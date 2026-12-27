@@ -456,6 +456,9 @@ function validWorld(w){
   const l=p.loan;if(!l)continue;
   const a=l.pact27;
   if(!modWorldLoans.valid42(l))return false;
+  if(l.end42!=null&&(p.contract!==1||l.outside42||l.option!=null||l.must28||l.purchase42||l.agreed17||
+    l.end42!==modWorldLoans.halfLoanEnd42(w)||l.start>=l.end42||w.day>l.end42||w.day===l.end42&&w.prepared===w.day))return false;
+  if(p.contract===1&&!l.outside42&&l.end42==null)return false;
   if((l.must28!=null||l.purchase42)&&(l.must28!=null&&l.must28!==true||!a||a.rights!==0||!l.agreed17?.willing||!Number.isSafeInteger(l.option)||l.option<=0||
      !(l.agreed17.weekly>0)||!finite(l.agreed17.weekly)||l.agreed17.weekly>100000||!natural10(l.agreed17.role)||l.agreed17.role>7||
      ![1,2,3,4].includes(l.agreed17.years)||![0,.5,.75,1].includes(l.share)))return false;

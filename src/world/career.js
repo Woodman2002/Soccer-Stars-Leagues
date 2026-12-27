@@ -637,6 +637,7 @@ function* calendarSteps(w,options,parallel){
    if(!w.custom)modWorldMarket.processForward14(w);
    const dutyNews=w.custom?[]:prepareDuty(w);
    if(!w.custom&&w.prepared!==w.day){
+    if(w.day===modWorldLoans.halfLoanEnd42(w))dutyNews.push(...modWorldLoans.finishShort42(w));
     if(w.academy14&&w.year===1&&w.day===1)module14academy.open(w);
     for(const t of Object.values(w.teams))if(t.mission29||t.scouts42?.length)talent29.reviewAI(w,t);
     modWorldAbroad.migrate42(w);modWorldAbroad.activate42(w);modWorldAbroad.buyers42(w);

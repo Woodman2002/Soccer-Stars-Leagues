@@ -72,6 +72,8 @@ test('Een geblesseerde of geschorste huurling kan alleen de resterende duels opv
 
 test('De duur van de offerte bepaalt of een invaller de komende zomer kan helpen',()=>{
  const {w,t,need}=bench(8),p=level({id:'opvolger'},65);
+ // Isolate summer turnover. Short recovery gaps can now create an immediate need even with eight.
+ w.fixtures.forEach((f,i)=>f.day=18+7*i);
  const stable=need();
  for(const x of t.roster.slice(-5))x.contract=1;
  const n=need(),sport=R.recruitScore(t,p,0,n),current=R.recruitScore(t,p,0,n,true);

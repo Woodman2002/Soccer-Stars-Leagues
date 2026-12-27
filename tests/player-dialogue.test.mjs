@@ -246,7 +246,9 @@ test('Afgewezen eerste aanstelling creëert geen spelersbeloften',()=>{
 
 test('Gesprek over verhuur en terugkeer sluit aan op de echte leenperiode',()=>{
  const w=world(),t=w.teams.c0,room=D.relations21;
- const p=t.roster.find(p=>room.can(w,t,p,'loan')&&L.loanDestinations(w,p.id).length);
+ // This test is specific to the summer return. Short contracts have a
+ // different end date and get their own negotiation test below.
+ const p=t.roster.find(p=>p.contract>1&&room.can(w,t,p,'loan')&&L.loanDestinations(w,p.id).length);
  assert.ok(p);
  const borrower=L.loanDestinations(w,p.id)[0].t;
  assert.equal(room.answer(w,t,p,'return34'),null);
@@ -258,6 +260,33 @@ test('Gesprek over verhuur en terugkeer sluit aan op de echte leenperiode',()=>{
  assert.ok(t.roster.includes(p));
  assert.match(room.answer(w,t,p,'return34'),/speelritme|beschikbare minuten/);
  assert.equal(room.answer(w,t,p,'interest34'),null);
+});
+
+test('Belangstelling voor korte huur is geen akkoord. Het gesprek volgt pas na een haalbaar bod',()=>{
+ const w=world(),t=w.teams.c0,r=D.relations21,p=t.roster.find(q=>q.name==='Richard Muñoz');
+ assert.equal(p.contract,1);
+ assert.ok(r.pact(w,t,p,'loan'));
+ const x=L.loanDestinations(w,p.id).find(q=>q.t.name==='Spezia');
+ assert.ok(x);
+ const b=x.t,cash=[t.cash,b.cash],terms={rights:0,goal:0,fee28:x.fee};
+ const pact=L.offer27(w,t,b,p,1,false,terms,1);
+ assert.ok(pact.ok);
+ assert.ok(L.tenant42(w,b,p,pact,x,L.review42(w,t,b,p)).unfunded);
+ assert.equal(L.lend(w,p.id,b.id,1,false,terms),false);
+ assert.deepEqual([t.cash,b.cash],cash);
+ assert.ok(t.roster.includes(p)&&!p.loan&&!b.roster.includes(p));
+ assert.equal(r.answer(w,t,p,'return34'),null);
+ const fee=350;
+ assert.ok(fee<x.fee);
+ assert.ok(L.lend(w,p.id,b.id,1,false,{...terms,fee28:fee}));
+ assert.equal(p.loan.end42,86);
+ assert.equal(p.loan.fee,fee);
+ assert.ok(p.life20.pacts34[0].kept);
+ assert.ok(b.roster.includes(p));
+ w.day=86;L.finishShort42(w);
+ assert.ok(t.roster.includes(p)&&!p.loan);
+ assert.match(r.answer(w,t,p,'return34'),/speelritme|beschikbare minuten/);
+ assert.equal(M.agreement14(w,p),null);
 });
 
 test('Een concrete andere club leidt tot overleg en beraad. Een verlopen bod telt daarna niet meer mee.',()=>{

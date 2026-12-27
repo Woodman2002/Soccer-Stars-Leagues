@@ -817,19 +817,21 @@ function gatePlan41(w,t,remaining=false){
  const net=day.net+day.revenue-day.cost+(legacy?0:day.hospitality)-day.organisation;
  return round9(remaining&&active?active.remaining*net:q.money+n*net);
 }
-// The parent pays the full wage before a loan starts. The borrower only
-// accumulates its contracted share from the actual transfer date.
+// The parent pays in full outside the agreed loan dates. On the return
+// date end27 transfers the already earned share to both pay adjustments.
+const loanUntil42=(w,l)=>l.end42==null?1:modWorldDeals.portion11(w,l.end42);
+const loanShare42=(w,l)=>l?.end42!=null&&w.day>=l.end42?0:l?.share??1;
 function playerCost11(w,t,portion=1){
  let payroll=t.payAdjustment||0,weekly=0;
- const borrowed=l=>Math.max(0,portion-modWorldDeals.portion11(w,l.start))*(l.share??1);
+ const borrowed=l=>Math.max(0,Math.min(portion,loanUntil42(w,l))-modWorldDeals.portion11(w,l.start))*(l.share??1);
  for(const p of t.roster){
   const pay=wage(p),l=p.loan;
-  weekly+=pay*(l?(l.share??1):1);
+  weekly+=pay*loanShare42(w,l);
   payroll+=pay*52*(l?borrowed(l):portion);
  }
  for(const p of modWorldLoans.onLoan22(w,t)){
   const pay=wage(p),l=p.loan;
-  weekly+=pay*(1-(l.share??1));payroll+=pay*52*(portion-borrowed(l));
+  weekly+=pay*(1-loanShare42(w,l));payroll+=pay*52*(portion-borrowed(l));
  }
  return {payroll:round9(payroll),weekly};
 }
@@ -867,6 +869,29 @@ function shortTerm42(w,t){
  const players=Math.max(0,round9(playerCost11(w,team,portion).payroll-(t.flows?.playerCost11||0)));
  const c=contract11(w,t),coach=c?.club===t.id?D.dueSalary10(w,c,portion):0;
  return {licence,arrears,day,weeks,players,coach,total:round9(licence+arrears+players+coach)};
+}
+// month11 posts fixed rights and an active sponsor's minimum before pay.
+// Offset only unbooked wages. No income here is cash for a fee, an old
+// invoice or arrears. An unplayed fixture is never a guaranteed receipt.
+function payCoverage42(w,t,pay=shortTerm42(w,t)){
+ const gross=round9(pay.players+pay.coach);
+ if(!gross||pay.day==null||w.custom||w.finished||t.pending22||t.outside42||t.insolvent22||
+    t.withdrawn22===w.year||closed11(w,t))return 0;
+ const fixed=fixedIncome11(w,t),D=modWorldDeals;
+ const sponsor=t.commerce9?.year===w.year?guaranteedSponsor11(w,t):0;
+ const receipts=portion=>Math.max(0,round9(fixed*portion)-paidIncome11(w,t))+
+  Math.max(0,round9(sponsor*portion)-paidSponsor11(w,t));
+ const due=D.portion11(w,pay.day);
+ let covered=Math.min(gross,receipts(due));
+ // On payday shortTerm42 can include two weeks. Tomorrow's income
+ // cannot cover a shortfall on the earlier pay run.
+ const now=D.portion11(w);
+ if(now>0&&now<due&&D.payDay11(w,Math.round(now*52))===w.day){
+  const c=contract11(w,t),coach=c?.club===t.id?D.dueSalary10(w,c,now):0;
+  const players=Math.max(0,playerCost11(w,t,now).payroll-(t.flows?.playerCost11||0));
+  covered=Math.min(covered,gross-players-coach+receipts(now));
+ }
+ return round9(Math.max(0,covered));
 }
 // The deposit includes all guaranteed cash. Only the current employer
 // accrues wages. Do not book a sale, wages or fees at the agreement date.
@@ -1275,14 +1300,21 @@ function wagePlan10(w,t,pending41){
  const coach=contract?.renew22?.pay??contract?.pay??modWorldDeals.managerCost21(w,t);
  const staff=Math.round(base*(.008+t.manager*.000067));
  const cost=settlement(w,t,null,1,true);
- const loans=modWorldLoans.onLoan22(w,t).reduce((s,p)=>s+(p.loan.must28?0:wage(p)*(1-(p.loan.share??1))),0);
+ // A short loan only relieves its parent until the agreed return. Use
+ // the weighted weekly rate over the remaining year for staffing plans.
+ const share=l=>{
+  if(l?.end42==null)return l?.share??1;
+  const now=modWorldDeals.portion11(w);
+  return now>=1?0:(l.share??1)*Math.max(0,loanUntil42(w,l)-now)/(1-now);
+ };
+ const loans=modWorldLoans.onLoan22(w,t).reduce((s,p)=>s+(p.loan.must28?0:wage(p)*(1-share(p.loan))),0);
  const summer42=summerWeekly42(w,t),incoming=committed14(t)+summer42;
  // The annual run rate prices a signed handover with the new wage.
  // The current-year forecast still charges the outgoing wage until then.
  const weekly=t.roster.reduce((s,p)=>{
   if(modWorldMarket.agreement14(w,p)?.from===t.id)return s;
   if(p.loan?.must28)return s+p.loan.agreed17.weekly;
-  return s+wage(p)*(p.loan?.share??1);
+  return s+wage(p)*share(p.loan);
  },loans)+(t.deposits14?.reduce((s,x)=>s+x.weekly,0)||0)+summer42;
  const operations=coach+staff+cost.operating+cost.maintenance+licenceCost42+modWorldFacilities.committed(w,t,true);
  const fixed=operations+unpaid11(t)+
@@ -1477,7 +1509,8 @@ function commitment42(w,t,p=null,terms={},budget){
  if(!summer){
   const b=budget??budgetForecast(w,t);
   const start=terms.start??w.day;
-  const part=terms.summer42?0:1-modWorldDeals.portion11(w,start);
+  const until=terms.loan?loanUntil42(w,terms):1;
+  const part=terms.summer42?0:Math.max(0,until-modWorldDeals.portion11(w,start));
   const full=terms.loan&&terms.must28?1-modWorldDeals.portion11(w,modWorldLoans.optionDay14(w)):0;
   const change=terms.loan?(terms.share??1)*wage(p)*(part-full)+(terms.weekly||0)*full:
     ((terms.weekly||0)-(terms.renew?wage(p):(terms.relief||0)/52))*part;
@@ -1583,5 +1616,5 @@ function sustainableSigning(w,t,p,fee,relief=0,start=w.day,budget,terms={}){
  return commitment42(w,t,p,{...terms,weekly:wage(p),fee:immediate,start,relief},budget).ok;
 }
 
-return {shortTerm42,licenceCost42,privateRoom42,bridge42,openingAccounts42,openingBasis42,openingCash42,sponsors42,sponsorAction42,commercial42,sales42,dueNow42,standing42,commitment42,closingRoom41,middlePrize41,marketIncome,gatePlan41,stadiumForecast,ref9,billDue29,reserve14,release14,refund14,paidSponsor11,guaranteedSponsor11,settleSponsor11,month11,settlePlayers11,accruePlayers11,playerCost11,agree11,closed11,paidIncome11,wagePlan10,debt10,charges10,accrue10,financeYear10,snapshot9,observe9,licence9,credit9,borrow9,balance9,saleDay9,round9,matchCrowd,gameSales9,preview9,sponsor9,prices9,human9,fans9,endSales9,budgetForecast,closeBooks,creditPrize,europeanRates,flow,openBooks,operatingIncome,prizeParts,settlement,splitPastWages,sustainableSigning};
+return {shortTerm42,payCoverage42,licenceCost42,privateRoom42,bridge42,openingAccounts42,openingBasis42,openingCash42,sponsors42,sponsorAction42,commercial42,sales42,dueNow42,standing42,commitment42,closingRoom41,middlePrize41,marketIncome,gatePlan41,stadiumForecast,ref9,billDue29,reserve14,release14,refund14,paidSponsor11,guaranteedSponsor11,settleSponsor11,month11,settlePlayers11,accruePlayers11,playerCost11,agree11,closed11,paidIncome11,wagePlan10,debt10,charges10,accrue10,financeYear10,snapshot9,observe9,licence9,credit9,borrow9,balance9,saleDay9,round9,matchCrowd,gameSales9,preview9,sponsor9,prices9,human9,fans9,endSales9,budgetForecast,closeBooks,creditPrize,europeanRates,flow,openBooks,operatingIncome,prizeParts,settlement,splitPastWages,sustainableSigning};
 })();

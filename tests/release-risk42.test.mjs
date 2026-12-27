@@ -41,6 +41,10 @@ test('Een dunne selectie geeft een bestuurskeuze, een getekende clausule blijft 
  assert.ok(D.combinedSale42(w,t,p,bundle(600)));
  w.day=65;
  assert.ok(M.deferred14(w,t.id));
+ // Two contracts also end before this club's next registration.
+ assert.equal(t.roster.slice(1).filter(x=>x.contract===1).length,2);
+ assert.deepEqual(D.releaseRisk42(w,t,p),{later:true,available:2,short:3});
+ for(const x of t.roster.slice(1))x.contract=2;
  assert.deepEqual(D.releaseRisk42(w,t,p),{later:true,available:4,short:1});
  assert.ok(D.combinedSale42(w,t,p,bundle(600)));
  t.cash=before;p.loan={owner:'c1'};

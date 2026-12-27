@@ -45,3 +45,27 @@ Bij hervatten toont de opstelling een uitgevallen speler die niet kon worden ver
 Een uitvoerbaar koopvoorstel kan een verlengingsgesprek van de werkgever uitstellen, ongeacht wie de kopende club bestuurt. Wanneer de behandeling op de laatste dag wordt onderbroken, bewaart de loopbaan de club en de betrokken spelers. Blijft na afhandeling geen geldig bod over, dan kan de club dezelfde dag alsnog beoordelen of ze wil en kan verlengen. Een speler die bewust op een betere kans wacht krijgt geen automatische verlenging. Bij een eigenaar blijft de beslissing bij die eigenaar.
 
 De gerichte controles staan in `open-places42.test.mjs`, `match-cover42.test.mjs`, `last-day42.test.mjs`, `hervatten42.test.mjs` en `tempo.py`.
+
+## Zware weken en uitgaande transfers
+
+De staf rekent bij de bezetting met vijf starters en twee fitte wissels. De risicoschatting voor uitval, de opeenvolging van speeldagen, het herstelvermogen van de spelers en de druk van het huidige programma kunnen samen meer dan één extra speler vragen. De staf berekent de behoefte voor dit seizoen en volgend seizoen afzonderlijk. Een zware week in de huidige kalender wordt geen vast jaarlijks tekort. Een dergelijk advies kan tot een extra zoekopdracht leiden. De club moet zelf het loon, de prijs, het risico en de ruimte voor de rest van de ploeg beoordelen.
+
+Bij gelijktijdige verkopen telt de verkoper wie er na de hele reeks overblijft. Ook het mogelijke verlies van de zesde of zevende speler kan reden zijn om een voorstel af te wijzen. Bij verhuur kijkt de club per resterende speeldag of de vertrekkende speler inzetbaar zou zijn geweest en hoeveel collega's dan kunnen spelen. Het verlies van de laatste reserve telt zwaarder dan een tweede wisselplaats. Nood, sportief perspectief, een opeisbare clausule en de voorwaarden van een bod kunnen de afweging veranderen. Een trainer of eigenaar met het mandaat om te verkopen houdt de keuze.
+
+Na een verkoop of terugkeer beoordeelt de club op de eerstvolgende marktronde de resterende bezetting. De gewone markt voor transfervrije spelers blijft ook tussen de vensters open. Een ingeschreven geblesseerde bezet een contractplaats en verdient loon. Voor de inzetbaarheid telt de medische verwachting op de relevante speeldag of bij de volgende inschrijving. Zo kan een ploeg met genoeg contracten toch extra spelers zoeken.
+
+Als de club onder zeven contracten komt, houdt zij bij het verdelen van de kas de eerstvolgende loonbetaling apart. Nieuwe uitgaven hebben voorrang noch voorfinanciering uit een toekomstig saldo. Van de loondekking mogen vaste rechten en het gegarandeerde deel van een al actieve sponsor af, voor zover ze werkelijk vóór de lonen worden uitbetaald. Nog te betalen rekeningen, achterstanden, licentiekosten, niet verdiende premies en ongetekende verkopen blijven buiten die verrekening.
+
+## Een speler huren in zijn laatste contractjaar
+
+Tussen clubs in de acht speelbare landen kan een speler in het laatste contractjaar kort verhuurd worden. De huurder moet nog officiële wedstrijden binnen de huurperiode hebben. De huur eindigt bij aanvang van de laatste zes contractmaanden, op dag 86 in een nieuwe carrière, of dag 160 bij de oude lange kalender. De speler keert dan terug naar zijn werkgever. De verdeling van het loon eindigt op die dag. Bij een nog eerdere terugkeer geldt de afgesproken verrekening over het onbenutte deel van de werkelijke huurperiode.
+
+De voormalige huurder kan het contact hervatten. De speler kan op de gewone voorwaarden over een voorcontract onderhandelen en kan ook bij zijn oude werkgever blijven. Een eerder afgesproken cluboptie voor verlenging blijft gelden. Korte huur verleent geen kooprecht, transferkorting of voorrang. Een externe werkgever buiten de acht landen blijft voor huur een doorlopend contract vragen.
+
+Bij langer lopende contracten blijven gewone huur, een vrijwillige koopoptie en bindende of voorwaardelijke koopafspraken afzonderlijke mogelijkheden. Een vrijwillige optie is pas een eigen speler wanneer de optie is gelicht. De club die de speler tijdelijk heeft beoordeelt zo'n optie opnieuw als haar bank in gevaar komt en kijkt er uiterlijk op de laatste dag naar. Het bestuur toetst onder andere de verwachte speeltijd, eerder gebruik, ruimte in de selectie, afkoopsom, cash en loon.
+
+## Spelers aantrekken om ze op te leiden
+
+Bij een meerjarig aanbod kan de scout eerdere samenwerking met een huurclub meewegen. Hij kijkt naar de daar verwachte plaats op grond van openbare informatie, het vertrouwen na eerdere verhuur, de geschatte ontwikkelruimte, de betrouwbaarheid van het rapport en de resterende contractduur. Een kans op extra speeltijd elders kan in het sportieve oordeel en de inschatting van verkoopbaarheid doorwerken. De club moet de investering zonder toekomstige huurontvangsten of verkoopwinst kunnen aangaan. De kandidaat krijgt geen extra vaardigheid, ervaring of speeltijd op grond van de verwachting.
+
+De herhaalbare controles staan in `bench-sale42.test.mjs`, `bench-planning42.test.mjs`, `half-loan42.test.mjs`, `half-pay42.test.mjs` en `half-loan-ui42.test.mjs`.

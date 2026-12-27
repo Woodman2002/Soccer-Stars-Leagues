@@ -48,10 +48,11 @@ function marketQuote(w,owner,p,rental){
  if(p.loan)return rental?null:{fee:modCorePlayers.value(report),cost:0,weekly:report.week17,tag:'Verhuurd',safe:false};
  if(modWorldMarket.agreement14(w,p))return rental?null:{fee:modCorePlayers.value(report),cost:modCorePlayers.value(report),weekly:modCorePlayers.scale11(modWorldMarket.guess20(w,p,'rating')[2]),tag:'Overstap vastgelegd',safe:false};
  if(rental){
-  const terms=loanTerms(w,owner,p.id)||loanTerms(w,owner,p.id,1,false);
+  const terms=p.contract>1&&loanTerms(w,owner,p.id)||loanTerms(w,owner,p.id,1,false);
   if(!terms)return null;
   const consent=modWorldLoans.loanPermit11(w,w.teams[w.club],p,terms);
-  return {fee:terms.fee,cost:terms.fee,weekly:wage(p),safe:consent.ok,tag:consent.ok?(terms.option?'Met koopoptie':'Zonder koopoptie'):'Buiten kaders'};
+  const tag=terms.end42?'Korte huur tot '+modWorldCareer.dateLabel(w,terms.end42):terms.option?'Met koopoptie':'Zonder koopoptie';
+  return {fee:terms.fee,cost:terms.fee,weekly:wage(p),safe:consent.ok,tag:consent.ok?tag:'Buiten kaders'};
  }
  // Until contact, estimate the package from the scouting report only.
  // A filter must not resolve the private negotiation for every player.

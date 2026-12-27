@@ -35,6 +35,8 @@ function decisions(w,t,desk,{dateLabel,name}){
  }
  const options=t.roster.filter(p=>p.loan?.option&&!p.loan.must28&&!p.loan.purchase42);
  if(options.length)add(end,'Koopopties · '+options.length,'Vanaf '+dateLabel(w,modWorldLoans.optionDay14(w))+' · '+options.map(p=>p.name).join(', '),control('Transfers','Huur'));
+ for(const p of [...t.roster,...modWorldLoans.onLoan22(w,t)])if(p.loan?.end42)
+  add(p.loan.end42,'Einde korte huur · '+p.name,p.loan.owner===t.id?'Keert terug in zijn laatste contractjaar':'Terug naar '+name(p.loan.owner)+' zonder koopoptie',control('Transfers','Huur'));
  if(t.boss20?.deal21?.until===w.year&&!t.boss20.caretaker21&&t.boss20.id!=='me')
   add(end,'Contract hoofdtrainer',t.boss20.name+' · verlengen of opvolger zoeken',route('Staf'));
  const expiring=t.roster.filter(p=>p.contract===1&&!p.loan&&!modWorldMarket.agreement14(w,p));

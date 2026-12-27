@@ -20,7 +20,7 @@ test('Een eerste aanstelling laat ruimte voor licentie, betaalweek, lopende bied
  assert.ok(other.reserve>=F.shortTerm42(w,t).total+1.5);
  depth.plan.risk=0;
  const prudent=R.building42(w,t,need);
- assert.ok(Math.abs((t.cash-prudent.reserve)*7-(t.cash-F.shortTerm42(w,t).total))<1e-8);
+ assert.ok(Math.abs((t.cash-prudent.reserve)*7-(t.cash-F.shortTerm42(w,t).total+F.payCoverage42(w,t)))<1e-8);
  assert.deepEqual(w,before);
  w.day=1;
  const due=R.building42(w,t,need);
@@ -95,7 +95,9 @@ test('Geen dubbele druk van dezelfde aanschaf, aanbetaling of loon en geen geld 
  d.wageRoom=6;
  const b=R.building42(w,t,need,40,2);
  const pay=F.shortTerm42(w,t);
- assert.equal(b.committed,40+pay.total+2*pay.weeks);
+ const covered=F.payCoverage42(w,t,pay);
+ assert.ok(covered>0&&covered<=pay.players+pay.coach);
+ assert.equal(b.committed,40+(pay.total-covered)+2*pay.weeks);
  assert.equal(b.places,3);
  assert.equal(b.liquid,t.cash-b.committed-F.dueNow42(w,t));
  assert.ok(b.reserve>b.committed);

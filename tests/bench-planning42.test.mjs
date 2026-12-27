@@ -72,3 +72,17 @@ test('Bankplanning · ook langdurige contracten kunnen samen een opvolgingsvraag
  assert.equal(R.squad42(w,t,1).players.length,9);
  assert.ok(t.roster.every(p=>p.contract===3));
 });
+test('Dezelfde selectie kan meer dan twee wissels nodig hebben bij opeenvolgende wedstrijden',()=>{
+ const {w,t,read}=squad(8);
+ function check(gap){
+  w.fixtures=Array.from({length:9},(_,i)=>({day:27+gap*i,h:t.id,a:'c3',type:'league'}));
+  const n=read();
+  return {rest:n.depth.rest,pressure:n.depth.pressure,gap:n.coverPlan?.immediate||0};
+ }
+ const before=structuredClone(t),light=check(7),heavy=check(2);
+ assert.ok(heavy.pressure>light.pressure&&heavy.rest>light.rest);
+ assert.ok(heavy.gap>light.gap&&heavy.gap>0);
+ assert.deepEqual(t,before);
+ for(const p of t.roster)p.fit=60;
+ assert.ok(check(2).gap>heavy.gap);
+});

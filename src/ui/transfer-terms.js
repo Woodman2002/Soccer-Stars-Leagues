@@ -8,6 +8,23 @@ const {availablePlaces,loanTerms}=modWorldLoans;
 const {wage}=modCorePlayers;
 const {roles17,target17,states17,rate17}=modWorldDeals;
 const {scouting20,guess20,survey21}=modWorldMarket;
+function returnDate42(w,p){
+ return p.loan?.end42!=null?modWorldCareer.dateLabel(w,p.loan.end42):'';
+}
+function shortLoan42(w,p,lend=false){
+ const date=returnDate42(w,p)||modWorldCareer.dateLabel(w,modWorldLoans.halfLoanEnd42(w));
+ return '<div class="preNote42 pendingDeal14"><b>Korte huur · terug op '+date+'</b>'+
+  '<small>Laatste contractjaar. Geen koopoptie of koopverplichting. '+
+  (lend?'Na terugkeer kun je verlengen. Zonder verlengoptie kunnen andere clubs dan een voorcontract aanbieden.':
+   'Heeft de verhuurder geen verlengoptie? Dan kun je na terugkeer net als andere clubs een voorcontract aanbieden. De speler kiest zelf.')+'</small></div>';
+}
+function loanChoice42(w,p,lend,optional=true,preferOption=false){
+ const id=lend?'saleoption':'buyoption';
+ if(p.contract===1)return shortLoan42(w,p,lend)+'<input type="hidden" id="'+id+'" value="no">';
+ const items=[['no',lend?'Terug naar je club':'Zonder koopoptie']];
+ if(optional)items.push(['yes',lend?'Huurclub mag kopen':'Met koopoptie'],['must',lend?'Huurclub moet kopen':'Met koopverplichting']);
+ return '<label>'+(lend?'Koopafspraak':'Huurafspraak')+'<select id="'+id+'">'+options(items,optional&&preferOption?'yes':'no')+'</select></label>';
+}
 function grade20(w,p,k){
  const [a,b]=guess20(w,p,k);
  return a===b?a:a+'–'+b
@@ -32,7 +49,8 @@ function advice21(w,p,n,focus){
   impact.bench>0?'Ik zie een rol als invaller of in de rotatie.':'Hij krijgt stevige concurrentie voor zijn plek.';
  const club=Object.values(w.teams).find(c=>c.roster.includes(p))||modWorldAbroad.schools42(w).find(c=>c.roster.includes(p));
  const terms=modWorldDeals.proposal(w,t,p,club);
- const feasible=modWorldMarket.agreement14(w,p)?'Zijn overstap ligt al vast.':p.loan?'Hij is verhuurd. Bekijk zijn situatie na het seizoen opnieuw.':!terms?.willing?'Ik schat zijn interesse laag in. '+(terms?.reason||''):club&&!club.outside42&&!modWorldDeals.sellerOpen11(w,club,p,t)?'Zijn club kan hem nu niet missen.':(terms.need?'Hij lijkt open te staan voor een overstap.':'Er lijkt ruimte voor een gesprek.')+(club&&modCorePlayers.value(report)>t.cash?' Zijn geschatte waarde ligt boven onze kas.':!club?' Ook zonder transfersom moet je rekening houden met tekengeld.':' Een akkoord met zijn club is nog onzeker.');
+ const rental=p.loan?.end42!=null?'Hij is verhuurd tot '+returnDate42(w,p)+'. Bekijk dan of hij een voorcontract wil bespreken.':'Hij is verhuurd. Bekijk zijn situatie na het seizoen opnieuw.';
+ const feasible=modWorldMarket.agreement14(w,p)?'Zijn overstap ligt al vast.':p.loan?rental:!terms?.willing?'Ik schat zijn interesse laag in. '+(terms?.reason||''):club&&!club.outside42&&!modWorldDeals.sellerOpen11(w,club,p,t)?'Zijn club kan hem nu niet missen.':(terms.need?'Hij lijkt open te staan voor een overstap.':'Er lijkt ruimte voor een gesprek.')+(club&&modCorePlayers.value(report)>t.cash?' Zijn geschatte waarde ligt boven onze kas.':!club?' Ook zonder transfersom moet je rekening houden met tekengeld.':' Een akkoord met zijn club is nog onzeker.');
  const evidence=call+' Geschatte '+trait+' '+lo+'–'+hi+'.';
  return '<div class="advice21">'+question('Past hij in onze basis?',evidence+' '+health)+question('Hoe zeker ben je?',source+' Groei hangt ook af van minuten, training en herstel. '+next)+question('Hoe speelt hij?',form)+question('Is hij haalbaar?',feasible)+'</div>'
 }
@@ -283,10 +301,11 @@ function bind27(w,parent,t,p,share,option,side,submit,blocked=false,quote=null){
    const consent=deal&&modWorldLoans.loanPermit11(w,t,p,deal);
    const total=deal?modWorldLoans.upfront42(deal):0;
    if(planning&&deal){
-    const future=modWorldRecruitment.squad42(w,t,1);
-    const weeks=52*((deal.must28?modWorldDeals.portion11(w,modWorldLoans.optionDay14(w)):1)-modWorldDeals.portion11(w));
+    const end=deal.end42??(p.contract===1?modWorldLoans.halfLoanEnd42(w):null);
+    const weeks=52*(deal.must28?modWorldDeals.portion11(w,modWorldLoans.optionDay14(w))-modWorldDeals.portion11(w):modWorldLoans.remaining42(w,p));
     const totalWage=weeks*wage(p)*(side===2?share:1-share);
-    const gap=must?modWorldLoans.triggers42[deal.purchase42.trigger]+(deal.purchase42.games?' ('+deal.purchase42.games+')':'')+'.':(side===2?'Na terugkeer blijven bij de huurclub '+future.available+' spelers inzetbaar.':'De speler komt bij de jaarovergang terug.')+(option?' Bij lichten van de optie wordt de overstap definitief.':'');
+    const gap=end!=null?'Vanaf '+modWorldCareer.dateLabel(w,end)+' betaalt de verhuurder weer het hele loon.':
+     must?modWorldLoans.triggers42[deal.purchase42.trigger]+(deal.purchase42.games?' ('+deal.purchase42.games+')':'')+'.':(side===2?'Na terugkeer blijven bij de huurclub '+modWorldRecruitment.squad42(w,t,1).available+' spelers inzetbaar.':'De speler komt bij de jaarovergang terug.')+(option?' Bij lichten van de optie wordt de overstap definitief.':'');
     const decision=side===2&&q.blocked?'Minder uitzicht op minuten voor '+esc(q.blocked)+'.':side===1&&q.standby>0?'Bij uitval verlies je een beschikbare vervanger.':'';
     planning.innerHTML='<div class="loanDecision42"><b>'+Math.round(100*q.chance)+'% van de minuten verwacht</b><small>Eigen loonlast tot teruggave of overname '+cash(totalWage)+
       '. '+gap+' '+decision+'</small></div>'+
@@ -299,7 +318,7 @@ function bind27(w,parent,t,p,share,option,side,submit,blocked=false,quote=null){
      const weekly=wage(p)* (side===2?share:1-share);
      summary.className='muted';
      summary.textContent=(deal.fee?'Huursom '+cash(deal.fee):'Zonder huursom')+
-      ' · jouw loonlast '+cash(weekly)+'/week'+(option?' · '+(must?'verplichte koop ':'koopoptie ')+cash(deal.option):' · terugkeer bij seizoenswisseling');
+      ' · jouw loonlast '+cash(weekly)+'/week'+(option?' · '+(must?'verplichte koop ':'koopoptie ')+cash(deal.option):p.contract===1?'':' · terugkeer bij seizoenswisseling');
     }
     q.detail='In de clubkas na betaling '+cash(side===2?t.cash-total:parent.cash+deal.fee+(deal.purchase42?.advance||0))+'. '+
      (must?'Vooruit '+cash(deal.purchase42.advance)+' · depot '+cash(deal.purchase42.deposit)+' · bij koop '+cash(modWorldLoans.due42(deal)-deal.purchase42.later)+
@@ -429,5 +448,5 @@ function showCost(sheet,w,owner,p){
  }
 }
 
-return {bidClause42,shortTerm42,counterPlan42,optionPlan42,inputs27,bind27,read27,grade20,guess20,scouting20,knowledge20,flags20,signed20,contractControls,loanControls,showCost,terms17,listen17,mood17,request14,response14,projectedCash14,timingCost14};
+return {loanChoice42,shortLoan42,returnDate42,bidClause42,shortTerm42,counterPlan42,optionPlan42,inputs27,bind27,read27,grade20,guess20,scouting20,knowledge20,flags20,signed20,contractControls,loanControls,showCost,terms17,listen17,mood17,request14,response14,projectedCash14,timingCost14};
 })();
