@@ -105,9 +105,20 @@ export function observeDecisions(audit,w,dir){
    fee,accepted:!!d,weekly:d?.weekly,role:d?.role,years:d?.years,signing:d?.fee,alternatives:Object.keys(w.follow28?.[p.id]||{})});
   return d
  });
- wrap(deals,'renewPlan20',([,t,p,assessment],run)=>{
+ wrap(deals,'retention20',([,t,p,pending],run)=>{
+  const d=run(),request=p.mood17?.departure42;
+  if(!pending&&p.contract===1)record('retention',t,p,{cash:t.cash,arrears:t.playerDue11||0,
+   listed:p.available20===w.year,retain:d.retain,exit:d.exit,bridge:d.bridge,shortage:d.shortage,
+   contribution:d.contribution,request:p.mood17?.request,cause:request?.cause,status:request?.status,
+   promise:p.mood17?.promise20?.kind});
+  return d
+ });
+ wrap(deals,'renewPlan20',(args,run)=>{
+  const [,t,p,assessment]=args;
+  const review=args[5]??={};
   const d=run();record('renewal',t,p,{previous:p.week17,accepted:!!d,weekly:d?.weekly,signing:d?.fee,
-   years:d?.years,role:d?.role,pressure:assessment?.pressure,request:p.mood17?.request});
+   years:d?.years,role:d?.role,pressure:assessment?.pressure,request:p.mood17?.request,
+   listed:p.available20===w.year,review});
   return d
  });
  for(const key of ['practice12','develop12'])wrap(deals,key,([,t,p,skill],run)=>{

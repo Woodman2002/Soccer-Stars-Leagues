@@ -1054,8 +1054,8 @@ function survey21(w,p){
   if(x.focused21&&!age)full=true;
   gain=Math.max(gain,(x.focused21?52:39)-age*18);
  }
- const extra=talent29.tracking(w,p).gain;
- return {latest,gain:Math.max(gain,talent29.prior(w,w.teams[w.club],p))+extra,full}
+ const extra=talent29.tracking(w,p).gain,prior=talent29.prior(w,w.teams[w.club],p);
+ return {latest,gain:Math.max(gain,prior)+extra,full:full||prior>=52}
 }
 function scouting20(w,p){
  const own=w.teams[w.club],level=modWorldFacilities.edge(own,'scouting')||0;
@@ -1210,7 +1210,7 @@ function renewalTerms(w,id,years=4,role,weekly,flags={}){
  const alternatives=valid&&preAlternatives42(w,p);
  const choice=alternatives?.length&&preChoice42(w,p,alternatives,{...q,weekly:offer});
  const prefers=choice&&choice.choice!=='renew';
- return {...q,reason:q.reason||consent.reason||choice?.reason||(prefers?'Hij geeft de voorkeur aan een ander aanbod voor volgend seizoen.':''),offer,affordable:valid&&consent.ok&&team.cash>=q.fee,accept:valid&&!prefers&&!!modWorldDeals.response42(w,team,p,q,offer).agreed};
+ return {...q,reason:q.reason||consent.reason||choice?.reason||(prefers?'Hij geeft de voorkeur aan een ander aanbod voor volgend seizoen.':''),offer,affordable:valid&&consent.ok,accept:valid&&!prefers&&!!modWorldDeals.response42(w,team,p,q,offer).agreed};
 }
 function renew(w,id,years=4,role,weekly,flags={}){
  const q=renewalTerms(w,id,years,role,weekly,flags);if(!q?.affordable||!q.accept)return false;

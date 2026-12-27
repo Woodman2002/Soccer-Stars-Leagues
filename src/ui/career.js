@@ -1107,15 +1107,54 @@ function bindOwner22(){
 }
 function rosterPanel22(t){
  const ok=t.roster.filter(p=>modWorldEmergency.playable(w,t,p)).length;
- const status=t.pending22?(t.founded21?.wait42===w.year?'Vrijwillig opbouwjaar':w.day>=modWorldCompetitions.cupDays[0]?'Volgend seizoen inschrijven':'In voorbereiding'):divName(t.division);
+ const status=t.pending22?(t.founded21?.wait42===w.year?'Vrijwillig opbouwjaar':w.registered42===w.year||w.day>=modWorldCompetitions.cupDays[0]?'Volgend seizoen inschrijven':'In voorbereiding'):divName(t.division);
  return panel('Mijn club','<div class="ownerTop22">'+crest(t)+'<div><small>'+esc(status)+'</small><h3>'+esc(t.name)+'</h3><span>'+esc(t.founded21?.stadium||t.country)+'</span></div></div>'+
  risk22(t)+stats15(['Inzetbaar',ok+' / '+t.roster.length],['Clubkas',amount15(t.cash)],['Bondslicentie',t.licenceYear9===w.year?'Betaald':'Open'])+
- (t.pending22?'<progress max="5" value="'+Math.min(ok,5)+'"></progress>'+quiet((ok<5?'Nog '+quantity(5-ok,'inzetbare speler')+' nodig. ':'Voldoende spelers voor inschrijving. ')+(modWorldRecruitment.mandate14(w,t)&&t.boss20?.id!=='me'?'Jij beslist over elk spelerscontract. ':t.boss20?.caretaker21?'De interim-trainer sluit geen contracten. Werf zelf spelers. ':'')+(t.founded21?.wait42===w.year?'Je hebt deze jaargang voor de opbouw gereserveerd. De inschrijving opent weer bij de volgende voorbereiding.':w.day>=18?'De kalender ligt vast. De inschrijving opent weer bij de volgende voorbereiding.':w.day>=17?'De reguliere inschrijfcontrole is voorbij. Vandaag kan de club nog tot de wachtcompetitie worden toegelaten als alles op tijd rond is.':'Inschrijfcontrole bij aanvang van '+dateLabel(w,17)+'. Regel de bezetting uiterlijk op '+dateLabel(w,16)+'. Stadion, training en medisch centrum moeten minimaal niveau 1 zijn.')):'')+
+ (t.pending22?'<progress max="5" value="'+Math.min(ok,5)+'"></progress>'+quiet((ok<5?'Nog '+quantity(5-ok,'inzetbare speler')+' nodig. ':'Voldoende spelers voor inschrijving. ')+(modWorldRecruitment.mandate14(w,t)&&t.boss20?.id!=='me'?'Jij beslist over elk spelerscontract. ':t.boss20?.caretaker21?'De interim-trainer sluit geen contracten. Werf zelf spelers. ':'')+(t.founded21?.wait42===w.year?'Je hebt deze jaargang voor de opbouw gereserveerd. De inschrijving opent weer bij de volgende voorbereiding.':w.registered42===w.year||w.day>=18?'De kalender ligt vast. De inschrijving opent weer bij de volgende voorbereiding.':'Inschrijfcontrole op '+dateLabel(w,17)+', na de reacties van die dag. Een open bod telt nog niet mee. Stadion, training en medisch centrum moeten minimaal niveau 1 zijn.')):'')+
  '<div class="actions">'+jump('Eigendom','Spelers','Selectie samenstellen','primary')+jump('Eigendom','Staf','Trainer')+jump('Eigendom','Wedstrijden','Wedstrijden')+'</div>');
 }
 let deskFilter22='free',deskPage22=0,search22='';
 // An owner's club can differ from their employer. The estimate belongs to
 // the club's own coach. A summer estimate is never today's availability.
+function registrationPlan43(w,t){
+ if(w.custom||t.insolvent22)return '';
+ const R=modWorldRecruitment;
+ const plan=R.registration43(w,t),estimate=modWorldCompetitions.registrationBudget43(w,t);
+ const avg=group=>group.length?(group.reduce((sum,p)=>sum+modCorePlayers.overall(p),0)/group.length).toLocaleString('nl-NL',{maximumFractionDigits:1}):'–';
+ const unit=(name,n)=>'<div><small>'+esc(name)+'</small><strong>'+esc(String(n))+'</strong></div>';
+ const names=group=>group.map(p=>p.name).join(', ');
+ const status=plan.missing?'Nog '+plan.missing+' nodig':!plan.venue?'Voorziening ontbreekt':plan.available===5?'Geen reserve':'Minimaal vijf';
+ const note=plan.missing?'Bekijk aflopende contracten en terugkeerders. Een open bod telt pas mee na ondertekening.':
+  plan.available===5?'Eén uitvaller brengt de inschrijving in gevaar.':plan.available===6?'Eén wissel beschikbaar.':'Ook met twee uitvallers blijven er minimaal vijf spelers over.';
+ const row=(name,a,b)=>'<div class="pair43"><span>'+esc(name)+'</span><b>'+cash(a)+'</b><b>'+cash(b)+'</b></div>';
+ const a=estimate?.entered,b=estimate?.absent;
+ const budget=estimate?'<details class="entryCash43"><summary>Met en zonder deelname</summary>'+
+  '<p>'+(estimate.later?'Jaarbedragen bij dezelfde divisie en tarieven. Vergelijk alleen de vaste exploitatie. De nieuwe loting, loonbijdrage, sponsordeals en kaartverkoop staan nog niet vast.':
+  'Raming bij dezelfde contracten en overige deelnemers. Zonder inschrijving vervallen ook de gewone sponsors en thuisduels. De licentiekosten en lopende lonen blijven verschuldigd.')+'</p>'+
+  '<div class="pair43"><span>S'+estimate.year+'</span><strong>Met</strong><strong>Zonder</strong></div>'+
+  row('Rechten',a.rights,b.rights)+row('Verhuur',a.venue42,b.venue42)+
+  row('Exploitatie na steun',-a.operating,-b.operating)+row('Onderhoud',-a.maintenance,-b.maintenance)+
+  row('Staf',-a.staff,-b.staff)+row('Licentie nog te betalen',-a.licence,-b.licence)+
+  (estimate.later?row('Vast saldo vóór lonen',a.net,b.net):
+   row('Bijdrage loon',a.wageAid42,b.wageAid42)+row('Sponsoring',a.sponsor,b.sponsor)+row('Thuisduels netto',a.gate,b.gate)+
+   row('Resterend spelersloon',-a.payroll,-b.payroll)+row('Geraamde eindkas',a.closing,b.closing))+
+  '<p>Verschil bij deelname <b>'+cash(estimate.difference)+'</b>. '+
+  (a.relief42?'In de exploitatie is '+cash(a.relief42)+' aan bondsdiensten verrekend. ':'')+
+  (estimate.later?'Zie het jaarplan voor de getekende lonen en termijnen.':'De eindkas omvat ook de huidige kas, trainer, rente en lopende afspraken. Het aantal thuisduels volgt de huidige kalender. ')+
+  'Een extra contract moet je nog betalen. Deze vergelijking garandeert geen toelating of inkomsten.</p></details>':'';
+ const future=plan.year===w.year?R.registration43(w,t,1):null;
+ const next=future&&future.available<7?'<p class="entryWarning43">S'+future.year+' · '+future.available+' verwacht na de zomer. '+(future.departures.length?'Niet meegerekend · '+esc(names(future.departures))+'.':'')+'</p>':'';
+ const owner=w.owner21?.active===t.id&&(w.unemployed20||t.id!==w.club);
+ const action=owner?'office42:':'go15:';
+ return '<section class="entry43"><details><summary><span>Inschrijving · S'+plan.year+' · dag 17</span><strong>'+plan.available+' inzetbaar · '+status+'</strong></summary>'+
+  '<p>'+note+' De bond telt na de reacties op dag 17. Ook een stadion, trainingsveld en medische zorg zijn vereist.</p>'+
+  '<div class="figures43">'+unit('Nu in eigendom',plan.owned.length)+unit('Op inschrijfdatum',plan.players.length)+unit('Uitval verwacht',plan.unavailable.length)+'</div>'+
+  '<h4>Verwachte sterkte</h4><div class="figures43">'+unit('Basis',plan.missing?'Onvolledig':avg(plan.five))+unit('Eerste wissels',avg(plan.bench.slice(0,2)))+unit('Overige bank',avg(plan.bench.slice(2)))+'</div>'+
+  '<p>Gemiddelde rating per groep. De trainer gebruikt bekende kwaliteiten en de herstelverwachting. Een optie kan de bezetting nog veranderen.</p>'+
+  '<div class="players43">'+plan.rows.map(({p,eligible,reason})=>'<div><span>'+esc(p.name)+'<small>'+esc(reason)+'</small></span><b>'+
+   (eligible?(plan.five.includes(p)?'Basis':plan.bench.indexOf(p)<2?'Wissel':'Bank'):'Buiten raming')+'</b></div>').join('')+'</div>'+
+  next+budget+'<div class="actions">'+btn(action+'Selectie:Contracten','Contracten')+btn(action+'Transfers:Markt','Spelers zoeken')+btn(action+'Geld:Overzicht','Jaarplan')+'</div></details></section>';
+}
 function coverage42(w,t){
  const recruitment=modWorldRecruitment;
  const current=recruitment.squad42(w,t),next=recruitment.squad42(w,t,1);
@@ -1127,7 +1166,7 @@ function coverage42(w,t){
   (s.bench.length?'<small>Bank · '+esc(s.bench.map(x=>x.name).join(' · '))+'</small>':'')+'</article>';
  const players=t.roster.map(p=>({p,plan:recruitment.minutes42(w,t,p,p.mood17?.role,'now')})).sort((a,b)=>b.plan.minutes-a.plan.minutes);
  const games=players[0]?.plan.games||0;
- return '<details class="cover42"><summary>Basis, bank en verwachte minuten</summary>'+
+ return registrationPlan43(w,t)+'<details class="cover42"><summary>Basis, bank en verwachte minuten</summary>'+
   (holes.length>=2?'<p class="plRisk">'+holes.length+' basisplaatsen komen tegelijk vrij zonder nieuwe afspraken. '+esc(holes.map(x=>x.name).join(', '))+'.</p>':'')+
   '<div class="stages42">'+row('Vandaag',current)+row('Na de transferperiode',end)+row('Volgende zomer',next)+'</div>'+
   quiet('De trainer raamt de volgorde met de huidige kwaliteiten. Alleen getekende transfers en verplichte overnames tellen mee.')+
@@ -1923,6 +1962,10 @@ function dashboard31(next){
  if(pre.length)add('go15:Transfers:Ontvangen','Voorcontract van elders · '+pre.map(p=>p.name).join(', '),true);
  if(offers.length>1)add('go15:Transfers:Ontvangen',offers.length+' biedingen ontvangen',offers.some(o=>o.until===w.day));
  if(fit<7||hurt.length)add('go15:Selectie:Fitheid',fit+' inzetbaar'+(hurt.length?' · geblesseerd: '+hurt.map(p=>p.name).join(', '):''),fit<5);
+ if(!w.custom&&!t.insolvent22){
+  const next=modWorldRecruitment.registration43(w,t);
+  if(next.available<7||!next.venue)add('go15:Selectie:Planning','Inschrijving S'+next.year+' · '+next.available+' inzetbaar verwacht'+(!next.venue?' · controleer voorzieningen':''),next.missing>0||!next.venue);
+ }
  if(asks.length)add(asks.length===1?'talk20:'+esc(asks[0].id):'go15:Selectie:Kleedkamer',asks.length===1?asks[0].name+' wil je spreken':asks.length+' gespreksverzoeken');
  const exp=t.roster.filter(p=>!p.loan&&p.contract===1&&!modWorldMarket.agreement14(w,p));
  if(exp.length&&end16(w)-w.day<=16)add('go15:Geld:Contracten',exp.length+' aflopende contracten');
@@ -1970,9 +2013,13 @@ function registrationCalendar28(t,add,other=false){
  const check=17,now=w.day,at=day=>dateLabel(w,day),title=(other?t.name+' · ':'')+'Competitie-inschrijving';
  const squad=other?'ownerBids14':'go15:Selectie:Planning';
  const links=[[squad,other?'Spelers bekijken':'Selectie bekijken']];
- const basic='De bond controleert elke club bij het begin van '+at(check)+'. Er zijn minimaal 5 inzetbare spelers, een stadion, een trainingsveld en medische zorg nodig.';
- const rule='De controle geldt voor de club. Ook spelers die later tekenen, mogen meteen meedoen als ze beschikbaar zijn.';
- const reviewed=now===check&&w.prepared===check;
+ const basic='De bond controleert elke club op '+at(check)+', na de laatste reacties. Er zijn minimaal 5 inzetbare spelers, een stadion, een trainingsveld en medische zorg nodig.';
+ const rule='Bij een ingeschreven club mogen spelers die later tekenen ook meedoen zodra ze speelgerechtigd zijn.';
+ const reviewed=w.registered42===w.year;
+ if(t.founded21?.wait42===w.year){
+  add(check,'club','Opbouwjaar',title,'De club heeft gekozen voor deelname vanaf volgend seizoen.',{links});
+  return;
+ }
  if(now>check){
   // A later squad is not evidence of who qualified on the day itself.
   if(!other)add(check,'club','Clubcontrole',title,'De bond controleerde de clubs op spelers en voorzieningen.',{detail:basic+' '+rule});
@@ -2004,15 +2051,14 @@ function registrationCalendar28(t,add,other=false){
   const absent=missing.includes(label);
   return [label,absent?'Ontbreekt':t.absent9?.includes(k)?'Gepland op '+at(modWorldFacilities.job(t,k).due):'Aanwezig',absent];
  })];
- const explanation='De bond telt aan het begin van '+at(check)+' de inzetbare spelers. Wie dan geblesseerd of geschorst is, telt niet mee.'+
+ const explanation='De bond telt op '+at(check)+' de inzetbare spelers na de overdrachten van die dag. Wie dan geblesseerd of geschorst is, telt niet mee.'+
   (issues?' Bij een tekort kan de club haar competitieplek verliezen.':low===5?' Met één extra uitvaller kom je onder het minimum.':'');
  if(risk&&!other)links.push(['go15:Transfers:Markt','Spelers zoeken']);
  if(missing.length&&!other)links.push(['go15:Bestuur:Accommodatie','Voorzieningen']);
  if(reviewed){
-  const late=t.division===4&&w.day<modWorldCompetitions.cupDays[0];
-  const text=late?'De reguliere inschrijving is voorbij. Alleen vandaag is toelating tot de wachtcompetitie nog mogelijk. Daarna moet je wachten tot de volgende voorbereiding.':'Een nieuwe inschrijving is pas volgend seizoen mogelijk.';
+  const text='Een nieuwe inschrijving is pas volgend seizoen mogelijk.';
   add(check,'club','Geen inschrijving',title,['Deze club is nog niet toegelaten.',shortage,facilities].filter(Boolean).join(' '),
-   {action:late,links,checklist,why,detail:text,rule:'Voor deelname zijn minimaal 5 inzetbare spelers en alle drie de voorzieningen nodig.'});
+   {action:false,links,checklist,why,detail:text,rule:'Voor deelname zijn minimaal 5 inzetbare spelers en alle drie de voorzieningen nodig.'});
   return;
  }
  add(check,issues?'risk':'ok',issues?'Deelname in gevaar':'Geen actie nodig',title,count+' nodig.'+(issues?' '+[shortage,facilities].filter(Boolean).join(' '):''),
@@ -2022,7 +2068,7 @@ function registrationCalendar28(t,add,other=false){
  const tag=other?t.name+' · ':'';
  if(risk&&now<=check-2)add(check-2,'market','Advies',tag+'Extra spelers regelen',count+' nodig. Een bod op '+at(check-2)+' krijgt normaal rond '+at(check)+' antwoord.',
   {detail:'De clubcontrole is op '+at(check)+'. Een tegenbod of uitstel kan te laat komen. Begin zo vroeg mogelijk of bekijk je eigen jeugd.',links});
- add(check-1,'club','Actie nodig',tag+'Laatste dag vóór de clubcontrole',[shortage,missing.length?facilities:'','Regel dit vóór de start van '+at(check)+'.'].filter(Boolean).join(' '),
+ add(check-1,'club','Actie nodig',tag+'Laatste dag vóór de clubcontrole',[shortage,missing.length?facilities:'','Alleen tijdig afgeronde afspraken tellen op '+at(check)+' mee.'].filter(Boolean).join(' '),
   {action:true,links,detail:basic+(risk?' Kies bij een nieuw bod “Vandaag antwoord vragen” of kijk of je een jeugdspeler kunt contracteren. Een akkoord is niet gegarandeerd.':'')});
 }
 function calendarEvents28(ff){
@@ -3475,7 +3521,10 @@ function assignment29(id=''){
   const conflict=a.status==='Vrij'&&(c||a.div||a.region)||c&&(a.region==='local'&&c!==t.country||a.region==='away'&&c===t.country);
   const reason=talent29.orders42(w).length>=talent29.capacity42(t)?'Alle scouts zijn al op pad.':conflict?'Deze combinatie van status en gebied is niet mogelijk. Wis de filters of kies een ander gebied.':q.reason;
   $('#quote29').innerHTML=statRow29('Eenmalige kosten',cash(q.price))+statRow29('Beschikbare kas',cash(t.cash))+
-   (reason?quiet(reason):statRow29('Rapport op',dateLabel(w,q.due)+' · '+quantity(q.days,'dag','dagen'))+btn('sendscout','Opdracht geven · '+cash(q.price),'primary send29'))
+   (reason?quiet(reason):statRow29('Ruimte na reservering voor loon en termijnen',cash(q.afterPay43))+statRow29('Eindkas geraamd na opdracht',cash(q.afterClose43))+
+    (Math.min(q.afterPay43,q.afterClose43)<0?quiet('Er dreigt een tekort. Je kunt de opdracht uitstellen of eerst ruimte maken.'):'')+
+    quiet('Je betaalt de reiskosten meteen. Ook bij annulering of een leeg rapport blijven ze betaald.')+
+    statRow29('Rapport op',dateLabel(w,q.due)+' · '+quantity(q.days,'dag','dagen'))+btn('sendscout','Opdracht geven · '+cash(q.price),'primary send29'))
  }
  if($('#scope'))$('#scope').onchange=refresh;
  refresh();return true
@@ -5280,8 +5329,8 @@ async function careerAction(action,confirmed21=false,button=null){
    const delta=pay-wage(p);
    $('#renewquote').innerHTML=line15('Verschil per week',(delta>0?'+ ':'')+cash(delta))+line15('Verschil per loonjaar',(delta>0?'+ ':'')+cash(delta*52))+line15('Einddatum',contract16(w,q.years))+line15('Tekengeld',cash(q.fee))+line15('Kas na tekengeld',cash(me().cash-q.fee))+(modWorldDeals.due20(w,me())>0?line15('Vaste transfertermijnen',cash(modWorldDeals.due20(w,me()))):'');
    const consent=modWorldDeals.renewPermit11(w,me(),p,q.fee,pay,q);
-   $('#reply17').textContent=!consent.ok?consent.reason:me().cash<q.fee?'Onvoldoende kasgeld voor het tekengeld.':pay<=0||pay>100000?'Vul een geldig weekloon in.':delta>0&&52*delta>me().cash?'Let op, dit kost '+cash(52*delta)+' extra per volledig seizoen.':'';
-   d.querySelector('[data-act^="signrenew:"]').disabled=!!reason||!consent.ok||me().cash<q.fee||pay<=0||pay>100000;
+   $('#reply17').textContent=!consent.ok?consent.reason:pay<=0||pay>100000?'Vul een geldig weekloon in.':delta>0&&52*delta>me().cash?'Let op, dit kost '+cash(52*delta)+' extra per volledig seizoen.':'';
+   d.querySelector('[data-act^="signrenew:"]').disabled=!!reason||!consent.ok||pay<=0||pay>100000;
   });
   for(const el of d.querySelectorAll('[data-term]'))el.onclick=()=>{years.value=el.dataset.term;update(false)};
   return true;

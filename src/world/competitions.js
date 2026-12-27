@@ -321,6 +321,43 @@ function completeField11(w,c,last={}){
  }
 
 }
+// Rehearse registration on detached records. Hold the other applicants,
+// current contracts and prices fixed. No draw, signature or cash posting.
+function registrationBudget43(w,t){
+ if(w.custom||!t||t.insolvent22||t.outside42||!w.strength?.[t.country])return null;
+ const F=modWorldFinance,round=F.round9;
+ const later=w.finished||w.day>17||w.registered42===w.year||t.founded21?.wait42===w.year;
+ const year=w.year+Number(later);
+ function scenario(active){
+  const trial={...t,division:active?t.division:4,pending22:!active,site37:t.site37&&{...t.site37}};
+  // A subsequent year has no confirmed schedule or new wage contribution.
+  // Show the annual difference in recurring obligations at current rates.
+  if(later){
+   const b=F.settlement(w,trial,null,1,true);
+   const staff=Math.round(F.marketIncome(w,trial,trial.division,true)*(.008+t.manager*.000067));
+   return {...b,staff,licence:F.licenceCost42,net:round(b.income-b.operating-b.maintenance-staff-F.licenceCost42)};
+  }
+  const teams={};
+  for(const a of Object.values(w.teams)){
+   const record=a===t?trial:{...a,site37:null};
+   // The opening quote assumes collection of licences still due on day 1.
+   if(w.day<=1&&a.licenceYear9!==w.year&&!a.insolvent22)
+    record.flows={...a.flows,licence9:-F.licenceCost42};
+   teams[a.id]=record;
+  }
+  const view={...w,teams,day:17};
+  if(trial.site37)delete trial.site37.desk42;
+  F.groundYear42(view,true);
+  const local={...w,teams},b=F.settlement(local,trial),quote=F.budgetForecast(local,trial);
+  const staff=Math.round(F.marketIncome(local,trial)*(.008+t.manager*.000067));
+  const sponsor=F.sponsor9(local,trial),gate=F.gatePlan41(local,trial,true);
+  const closing=round(quote.closing+gate);
+  return {...b,staff,licence:quote.licence,payroll:quote.remaining11,sponsor,gate,closing,
+   net:round(b.income-b.operating-b.maintenance-staff-quote.licence)};
+ }
+ const entered=scenario(true),absent=scenario(false);
+ return {year,later,entered,absent,difference:round(later?entered.net-absent.net:entered.closing-absent.closing)};
+}
 function registration22(w){
  const news=[],affected=new Set(),review=new Set(),last=w.history[0]?.clubs||{};
  for(const t of Object.values(w.teams)){
@@ -590,5 +627,5 @@ function updateEurope(w){
  if(points){w.co.push(points);w.co=w.co.slice(-5)}
  w.entries=entries;
 }
-return {waitRounds42,qualifying28,reseat11,completeField11,registrationGap42,eligible22,registrationOpen42,registration22,enrol22,waitSetup21,waitOrder21,resolve21,decided21,settle21,customTies21,domesticTies21,afterDomestic,cupDays,divName,division,drawGroups,euDays,europeContribution,euros,fixture,initialCo,leagueDays,pairs,ranking,rounds,setupSeason,slots,standings,table,tickets,updateEurope};
+return {registrationBudget43,waitRounds42,qualifying28,reseat11,completeField11,registrationGap42,eligible22,registrationOpen42,registration22,enrol22,waitSetup21,waitOrder21,resolve21,decided21,settle21,customTies21,domesticTies21,afterDomestic,cupDays,divName,division,drawGroups,euDays,europeContribution,euros,fixture,initialCo,leagueDays,pairs,ranking,rounds,setupSeason,slots,standings,table,tickets,updateEurope};
 })();

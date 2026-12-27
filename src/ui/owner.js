@@ -12,8 +12,12 @@ function decisions(w,t,desk,{dateLabel,name}){
  const add=(day,title,sub,action)=>rows.push({day,title,sub,action});
  if(w.finished)return rows;
  const end=end16(w);
- if(t.pending22&&!t.insolvent22&&w.day<modWorldCompetitions.cupDays[0]&&t.founded21?.wait42!==w.year)
+ if(t.pending22&&!t.insolvent22&&w.registered42!==w.year&&w.day<modWorldCompetitions.cupDays[0]&&t.founded21?.wait42!==w.year)
   add(modWorldCompetitions.cupDays[0]-1,'Inschrijving afronden','Minimaal vijf inzetbare spelers en drie basisvoorzieningen',route('Beleid'));
+ if(!t.insolvent22){
+  const plan=modWorldRecruitment.registration43(w,t);
+  if(plan.missing||!plan.venue)add(w.day,'Inschrijving S'+plan.year+' in gevaar',plan.available+' inzetbaar verwacht'+(!plan.venue?' · voorzieningen ontbreken':''),control('Selectie','Planning'));
+ }
  for(const o of modWorldIncoming.all28(desk))
   add(o.until,'Bod op '+o.name,name(o.buyer)+' · '+cash(o.price),control('Transfers','Ontvangen'));
  for(const p of t.roster){
@@ -71,7 +75,7 @@ function home(w,t,ui){
  const shirts=f?'<div class="oaShirts42"><img alt="Thuistenue" src="'+emblem(f,'thuis')+'"><img alt="Uittenue" src="'+emblem(f,'uit')+'"></div>':'';
  const setup='<div class="oaStart42"><b>'+available+' van 5 inzetbaar</b><progress value="'+Math.min(5,available)+'" max="5"></progress>'+
   '<small>'+esc(f?.wait42===w.year?'Je hebt gekozen voor een opbouwjaar. Inschrijving vanaf volgend seizoen.':
-   w.day>=modWorldCompetitions.cupDays[0]?'Het speelschema ligt vast. De inschrijving opent weer bij de volgende voorbereiding.':
+   w.registered42===w.year||w.day>=modWorldCompetitions.cupDays[0]?'Het speelschema ligt vast. De inschrijving opent weer bij de volgende voorbereiding.':
    'Stel je selectie samen voor de wachtcompetitie. Controle op '+dateLabel(w,17)+'.')+'</small>'+
    btn(route('Spelers'),'Spelers zoeken '+ico('next'),'oaPrimary42')+'</div>';
  const fixture=next?'<div class="oaFixture42"><span>'+ico('calendar')+esc(days(next.day))+'</span><b>'+esc(name(next.h===t.id?next.a:next.h))+'</b><small>'+(next.h===t.id?'Thuis':'Uit')+'</small></div>':'';

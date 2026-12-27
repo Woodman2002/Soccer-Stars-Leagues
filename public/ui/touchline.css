@@ -611,3 +611,28 @@ button.prLink{display:grid;align-items:center;grid-template-columns:32px 1fr aut
 #sheet .terms17 label:has(.amountInput42){flex-basis:160px}
 @media(forced-colors:active){#sheet .amountInput42.hasPrice42:not(:focus-within)>span{display:none}#sheet .amountInput42.hasPrice42:not(:focus-within)>input{color:FieldText;-webkit-text-fill-color:FieldText}}
 .border42 [data-act^="expiry42:"]{grid-column:1/-1}
+
+/* Registratie en gevolgen voor de kas */
+.entry43 {margin:.8rem 0;background:#7393b014;border:1px solid #8199ae40;border-radius:14px;min-width:0;overflow-wrap:anywhere;line-height:1.45;font-variant-numeric:tabular-nums}
+.entry43 details {padding:0 .8rem}
+.entry43 summary {cursor:pointer;padding:.85rem 0;font-weight:700;min-height:44px}
+.entry43 summary strong {display:block;font-size:.88rem;margin-top:.18rem}
+.entry43 p,.entry43 small {font-size:.84rem;line-height:1.5}
+.entry43 small {display:block;opacity:.87}
+.entry43 .figures43 {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(88px,100%),1fr));gap:.5rem}
+.figures43 div {display:flex;flex-direction:column;justify-content:space-between;border-top:1px solid #8199ae55;padding-top:.45rem}
+.figures43 strong {font-size:1.18rem}
+.players43>div,.entry43 .pair43 {display:grid;align-items:center;gap:.45rem;border-bottom:1px solid #8199ae44;padding:.55rem 0;font-size:.88rem}
+.players43>div {grid-template-columns:1fr auto}
+.players43 b {font-size:.8rem}
+.entry43 .entryCash43 {padding:0;container-type:inline-size}
+.entry43 .pair43 {grid-template-columns:1fr 1fr 1fr}
+.entry43 .pair43>:not(span) {text-align:right}
+.entry43 .entryWarning43 {border-inline-start:3px solid #e4a344;padding-left:.6rem}
+.entry43 .actions {display:flex;flex-wrap:wrap;gap:.5rem;padding-bottom:.8rem}
+.entry43 .actions button {min-height:44px;white-space:normal;flex:auto}
+@container (max-width:420px) {
+ .entry43 .pair43 {grid-template-columns:1fr 1fr;gap:.2rem .55rem}
+ .entry43 .pair43 span {grid-column:1/-1}
+ .entry43 .pair43>:nth-child(2) {text-align:left}
+}

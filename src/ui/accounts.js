@@ -104,10 +104,34 @@ function scenario42(w,t,plan,next,terms,p){
    label9('Allemaal behouden',staffing(core+departing.length))+row('Loon bij verlengen',-next.payroll-keep)+
    row('Kas bij verlengen',next.cash-keep,true):''));
 }
+function paymentCalendar43(w,t,p=null,terms={},preview=null){
+ const seasons=modWorldFinance.paymentCalendar43(w,t,p,terms,preview);
+ if(!seasons.length)return '';
+ const urgent=seasons.find(s=>s.first);
+ const date=e=>(e.kind==='close'?'afrekening · ':'')+'dag '+e.day;
+ const heading=urgent?'Eerste tekort · S'+urgent.year+' · '+date(urgent.first):'Geen tekort geraamd';
+ return sheet('Betaaldagen · '+heading,
+  '<p>Ruimte na opeisbare bedragen en lonen. Een tekort kan ook onbetaald loon zijn. Onzekere recettes en sportpremies tellen pas mee in de geraamde afrekening. Daarna nemen we dezelfde divisie aan.</p>'+
+  seasons.map(({year,first,deepest,recovery,events})=>{
+   const end=events.at(-1),pay=events.find(e=>e.kind==='pay');
+   return '<h4>S'+year+'</h4>'+
+    (pay?row('Loonronde · '+date(pay),pay.cash,true):'')+
+    (first&&first!==deepest?row('Eerste tekort · '+date(first),first.cash,true):'')+
+    row('Laagste ruimte · '+date(deepest),deepest.cash,true)+
+    (p?row('Zonder dit voorstel op dat moment',deepest.without,true):'')+
+    (first?label9('Weer gedekt',recovery?date(recovery):'Dit seizoen nog niet'):'')+
+    (p?row('Eindkas zonder voorstel',end.without,true)+row('Eindkas met voorstel',end.cash,true)+
+       row('Verschil opgeteld t/m S'+year,end.delta,true):row('Bij afrekening',end.cash,true));
+  }).join('')+
+  '<small>Verwachte verkoop telt niet als beschikbaar geld. Vergelijk bij een tekort ook een korter contract of minder tekengeld. Controleer de kas opnieuw na ieder akkoord.</small>');
+}
 function commitment42(w,t,p=null,terms={},preview=null){
  if(!t||w.custom||t.insolvent22||!w.strength?.[t.country]||
     (p&&!(terms.weekly>0)&&!terms.loan)||!Number.isFinite(terms.fee??0))return '';
- const plan=preview??modWorldFinance.commitment42(w,t,p,terms),next=plan.rows.find(a=>a.cover);
+ // Let the same desk decide the wage cap, licence and priority as it
+ // would at signature. A denied mandate still permits a cost preview.
+ const review={},consent=p&&terms.renew?modWorldDeals.renewPermit11(w,t,p,terms.fee??0,terms.weekly,terms,review):null;
+ const plan=review.plan??preview??modWorldFinance.commitment42(w,t,p,terms),next=plan.rows.find(a=>a.cover);
  const loan=terms.loan&&terms.must28?modWorldLoans.due42(terms):0;
  const free=plan.free-(terms.instalment||0)-loan;
  const booked=Math.max(0,-(t.flows?.depot14||0));
@@ -131,11 +155,15 @@ function commitment42(w,t,p=null,terms={},preview=null){
   return sheet('S'+r.year+(r.remaining?' · resterend':'')+' · '+cash(r.fixed+r.payroll+r.instalments)+' lasten',detail);
  }).join('');
  const headline=p?'Na betaling en reserveringen':'Meerjarenbegroting';
- const caution=plan.hard||plan.warning||plan.reason;
- return (caution?'<p class="warning17">'+esc(caution)+(plan.owner&&!plan.hard?' Jij beslist als eigenaar.':'')+'</p>':'')+warning+sheet(headline+' · '+(free<0?cash(-free)+' te dekken':cash(free)+' vrij in kas'),
+ const caution=plan.hard?'Directe betaling onmogelijk. '+plan.hard:
+  consent&&!consent.ok&&!review.plan?(review.cap?'Mandaat. ':'Licentievoorwaarden. ')+consent.reason:
+  p&&!plan.ok?'Het bestuur geeft geen toestemming. '+plan.reason:
+  plan.warning?plan.warning+(p&&plan.owner?' Jij beslist als eigenaar.':''):'';
+ return (caution?'<p class="warning17">'+esc(caution)+'</p>':'')+warning+sheet(headline+' · '+(free<0?cash(-free)+' te dekken':cash(free)+' vrij in kas'),
   row('Kas nu',t.cash,true)+row('Directe uitgave en nieuw depot',-plan.upfront)+row('Bestaande termijnen',-plan.reserved)+row('Nieuwe vaste termijn',-terms.instalment)+row('Verplichte overname na depot en voorschot',-loan)+
   row('Openstaande salarissen',-(t.playerDue11||0)-(t.salaryDue22||0))+row('Vrij na reserveringen',free,true)+
   row('Loonruimte vóór spelersloon per jaar',plan.recurring,true)+
+  paymentCalendar43(w,t,p,terms,plan)+
   (booked?'<p>'+cash(booked)+' staat al in depot en is van de kas af.</p>':'')+
   scenario42(w,t,plan,next,terms,p)+
   '<p>Raming op basis van resultaten, selectie, contracten, publiek, sponsor en inschatting van het bestuur. De verwachting wordt niet uitbetaald. Vaste lasten omvatten staf, onderhoud, geplande opleveringen, rente en aflossing. De lage raming laat onzekere inkomsten weg.</p>'+
@@ -396,5 +424,5 @@ function worldAccounts(w){
   '<p>Kies een land en daarna een club voor de begroting en de licentiestatus.</p>'+league);
 }
 
-return {bindCash42,confirm42,commitment42,licenceHistory11,debtCard10,previewLoan10,business9,applyBusiness9,accounts,financesOf,worldAccounts,row,movements,report};
+return {bindCash42,confirm42,commitment42,paymentCalendar43,licenceHistory11,debtCard10,previewLoan10,business9,applyBusiness9,accounts,financesOf,worldAccounts,row,movements,report};
 })();

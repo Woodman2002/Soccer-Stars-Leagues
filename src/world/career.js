@@ -465,7 +465,9 @@ function readiness12(w,m,teams){
   actor.readiness12=modWorldTraining.health21.ready(w,careTeam12(w,t,p),p);
   actor.startFit12=p.fit;
   const career=p.life20;
-  actor.readingMinutes42=(p.exposure42||0)+(career?.min||0)+(career?.countryMin21||0)+(career?.outside42||0);
+  // Only activity during this career informs tactical reading. A starting
+  // estimate of earlier exposure belongs solely to learning in context12.
+  actor.readingMinutes42=(career?.min||0)+(career?.countryMin21||0)+(career?.outside42||0);
   actor.effort21=actor.impacts12=actor.contacts12=0;
  }));
 }
@@ -865,7 +867,14 @@ function newSeason(w,destination=null){
  if(w.aug16)w.lastAug16=w.year;w.calendar16=true;w.aug16=w.long16=false;w.year++;w.freeDay12=0;w.prepared=-1;w.offers=[];w.saleListings={};w.incoming=null;delete w.inbox28;delete w.follow28;delete w.pitches28;w.scout=null;for(const t of Object.values(w.teams)){t.lastDay=0;delete t.scouts42;delete t.studies42;delete t.offers22;if(t.desk42)delete t.desk42.scout;if(t.policy21)delete t.policy21.youth42}
  const summer=w.teams[w.club].roster.filter(p=>p.birth).map(p=>[p,p.age]);
  delete w.nationalCamp;
- setupSeason(w);modWorldMarket.arrivePre42(w);for(const msg of completeBuildings(w))note(w,msg);modWorldDeals.init17(w);modWorldDeals.init20(w);birthdays(w,true);
+ modWorldLicence.openRestarts43(w);
+ setupSeason(w);modWorldMarket.arrivePre42(w);for(const msg of completeBuildings(w))note(w,msg);
+ // A late signing can help at the next opening. No prior bankruptcy
+ // grants automatic admission and no club can enter last year's draw.
+ let changed43=false;
+ for(const t of Object.values(w.teams))if(t.pending22&&modWorldCompetitions.enrol22(w,t))changed43=true;
+ if(changed43)modWorldFinance.groundYear42(w);
+ modWorldDeals.init17(w);modWorldDeals.init20(w);birthdays(w,true);
  for(const [p,a] of summer)if(!w.unemployed20&&p.age>a)note(w,p.name+' werd '+p.age+' in de seizoenspauze.');setupInternational(w);setObjective(w);hall32.sync(w);modWorldDeals.startCareer21(w);inviteFriendly(w);if(destination)note(w,'Aangesteld als trainer van '+w.teams[destination].name);note(w,w.unemployed20?'Nieuw seizoen · je bent beschikbaar voor een nieuwe club.':'Nieuw seizoen · '+clubObjective(w).goals[0].label);return true;
 }
 function dateLabel(w,day=w.day){
@@ -1446,9 +1455,17 @@ const talent29=(()=>{
   const pace=1.28-.74*x.reach-(club.careerSupport21(w,t).scout?.16:0);
   const days=Math.max(2,Math.round((target?6:home?7:scope?10:15)*pace));
   const price=round(travel*(.18+.035*x.sc+.015*days)*(x.sc?1:1.55));
-  const reason=w.finished||w.day>=end16(w)?'Het seizoen is afgelopen.':w.day+days>end16(w)?'Onvoldoende tijd voor de seizoenswissel.':
+  const reason=!active(w,t)?'Deze club is niet actief.':w.finished||w.day>=end16(w)?'Het seizoen is afgelopen.':w.day+days>end16(w)?'Onvoldoende tijd voor de seizoenswissel.':
    t.cash<price+club.due20(w,t)?'Er is onvoldoende geld beschikbaar.':modWorldLicence.permit11(w,t,'project',price,0).reason||'';
-  return {price,days,due:w.day+days,reason}
+  const result={price,days,due:w.day+days,reason};
+  if(!reason&&!t.outside42&&!w.custom){
+   const f=modWorldFinance,pay=f.shortTerm42(w,t);
+   // One journey, paid now. Today's invoices, next pay run and the
+   // season estimate are alternative horizons, never additive reserves.
+   result.afterPay43=round(t.cash-price-f.dueNow42(w,t)-pay.total+f.payCoverage42(w,t,pay));
+   result.afterClose43=round(f.commitment42(w,t).rows[0].cash-price);
+  }
+  return result
  }
  function pay(t,price){
   t.cash=round(t.cash-price);
@@ -1466,7 +1483,15 @@ const talent29=(()=>{
   if(prior(w,t,p)>=52||t.cash<=0||roll(w.seed,w.year,w.day,t.id,'studie')>
     (.04+.24*plan.insight+.12*plan.finance+.23*plan.youth*Number(p.age<23)))return;
   const q=quote(w,t,choice.seller?.country,true);
-  if(q.reason||t.cash<q.price+choice.reserve+choice.fee+(choice.deal?.fee||0)+club.due20(w,t))return;
+  const room=t.cash-q.price-(choice.reserve||0)-(choice.fee||0)-(choice.deal?.fee||0)-club.due20(w,t);
+  if(q.reason||room<0)return;
+  if(!t.outside42){
+   // A negative prospect can deter another discretionary trip. Some
+   // clubs accept the exposure for a useful lead. No income is booked.
+   const risk=plan.risk??t.board20?.risk??.5;
+   const reserve=Math.max(0,-q.afterPay43,-q.afterClose43)*(1-risk)*(1+plan.finance);
+   if(room<reserve)return;
+  }
   pay(t,q.price);
   if(t.mission29)(t.studies42??=[]).push(t.mission29);
   t.mission29=[p.id,q.due,choice.seller?.id||'free',w.day,q.price,choice.seller?.country||''];
@@ -1478,9 +1503,10 @@ const talent29=(()=>{
   }
   // An inherited search retains its country, filters, payment and return
   // date. Evaluate it from the club's perspective, never the former coach's.
+  let desk;
+  const office=()=>desk??={...w,club:t.id,unemployed20:{},offers:[],watchlist:[],reports15:t.scoutReports42??=[]};
   if(t.scouts42?.some(o=>o.due<=w.day)){
-   const desk={...w,club:t.id,unemployed20:{},offers:[],watchlist:[],reports15:t.scoutReports42??=[]};
-   for(const o of t.scouts42)if(o.due<=w.day)finishOrder42(desk,o,true);
+   for(const o of t.scouts42)if(o.due<=w.day)finishOrder42(office(),o,true);
    t.scouts42=t.scouts42.filter(o=>!o.done);
    if(!t.scouts42.length)delete t.scouts42;
   }
@@ -1488,8 +1514,15 @@ const talent29=(()=>{
   const todo=[];
   for(const m of studies42(t)){
    if(m[1]>w.day){todo.push(m);continue}
-   if(!active(w,t)||t.roster.some(p=>p.id===m[0]))continue;
-   (t.eyes29??={})[m[0]]=[w.year,w.day,m[2]];
+   if(!active(w,t))continue;
+   if(t.outside42){
+    if(!t.roster.some(p=>p.id===m[0]))(t.eyes29??={})[m[0]]=[w.year,w.day,m[2]];
+    continue;
+   }
+   // The paying club retains the report for the next authorised desk,
+   // even when a computer coach commissioned and received the work.
+   const [target20,due,source,sent29,price29,country]=m;
+   finishOrder42(office(),{target20,due,club29:t.id,sent29,price29,country:country??w.teams[source]?.country??''},true);
   }
   t.studies42=todo;t.mission29=todo.pop();
   if(!t.mission29){delete t.mission29;delete t.studies42}
@@ -1668,7 +1701,7 @@ const talent29=(()=>{
   const x={year:w.year,day:w.day,aug16:!!w.aug16,club:t.id,focused21:!!one,attr21:order.priority21||order.attr,need21:order.need,
     area29:order.country||'',price29:order.price29,found29:found.length,rows};
   (w.reports15??=[]).unshift(x);w.reports15.length=Math.min(w.reports15.length,12);
-  if(ai)remember42(t,x);
+  remember42(t,x);
   rows.forEach((r,i)=>{
    const p=found[i].p;
    const obs=grades(w,t,p);r.rating=obs.r;r.price=value(obs.g);r.outlook29=market.guess20(w,p,'potential').slice(0,2);r.basis29=obs.n

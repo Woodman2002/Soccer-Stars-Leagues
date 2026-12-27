@@ -266,7 +266,12 @@ function terms28(w,club,p,resale=0,buyer=null,pos=position(w,club,p)){
  const missedSale=exposure*(payrollRisk+expiry*(1+Number(p.mood17?.state>=2)));
  const urgency=want*(plan.finance*Math.log1p(Math.max(0,-cover.value))+.55*Number((p.mood17?.state===3||p.mood17?.request==='Transfer')));
  const relief=listed&&pressure>0?Math.log1p(52*modCorePlayers.wage(p)/Math.max(1,modCorePlayers.valueFrom(r)))*distress*plan.finance:0;
- const discount=relief+Math.log1p(missedSale)+Math.log1p(urgency)*(.20+.12*plan.finance)+distress*plan.finance*(1+time)*.66+
+ // Time on the market without a buyer can move a distressed board's
+ // valuation. Recompute from the current quote, never compound discounts.
+ const age=listed&&distress&&!modWorldDeals.controls42(w,club)?modWorldDeals.listingAge43(w,club,p):0;
+ const silence=age?age/(1+modWorldDeals.liveInterest42(w,club,p).length):0;
+ const markdown=distress*plan.finance*silence/(1+26*b.patience+silence);
+ const discount=markdown+relief+Math.log1p(missedSale)+Math.log1p(urgency)*(.20+.12*plan.finance)+distress*plan.finance*(1+time)*.66+
    (surplus||listed?Math.log1p(saving)*plan.finance:0);
  const market=alternatives42(w,club,p,plan,buyer?.id);
  const shortageCost=modCorePlayers.valueFrom(r)*Math.expm1(Math.log(4)*gap/12);

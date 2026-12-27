@@ -7,6 +7,7 @@ import {pathToFileURL} from 'node:url';
 import {serialize, deserialize} from 'node:v8';
 import {parseArgs} from 'node:util';
 import assert from 'node:assert/strict';
+import {observeContinuity} from './continuity-audit.mjs';
 import {observeDecisions} from './decision-audit.mjs';
 import {observeLineups} from './lineup-audit.mjs';
 import {cashSnapshot,marketSnapshot,season} from './season-audit.mjs';
@@ -45,7 +46,7 @@ globalThis.self = {};
 // Expose the same validation module as the browser for the optional audit.
 // Supply references to shared modules only, without booting the UI in Node.
 function diagnostics(){
-  const refs=['world/abroad.js','world/market.js','world/prices.js','world/recruitment.js','world/loans.js','core/players.js','core/match-stats.js','core/formations.js','world/deals.js','world/finance.js','world/facilities.js','world/coach-talk.js','world/coach-finance.js','world/player-dialogue.js','world/tactics.js','world/jobs.js'];
+  const refs=['world/competitions.js','world/licence.js','world/abroad.js','world/market.js','world/prices.js','world/recruitment.js','world/loans.js','core/players.js','core/match-stats.js','core/formations.js','world/deals.js','world/finance.js','world/facilities.js','world/coach-talk.js','world/coach-finance.js','world/player-dialogue.js','world/tactics.js','world/jobs.js'];
   const aliases=refs.map(path=>{
     const i=modules.indexOf(path);
     assert(i>=0,path);
@@ -53,7 +54,7 @@ function diagnostics(){
     return 'const mod'+id+'=module'+i+';';
   });
   return '\n'+aliases.join('\n')+'\n'+readFileSync('src/world/storage.js','utf8')+
-    '\nexport const audit={abroad:modWorldAbroad,market:modWorldMarket,youth:talent29,deals:modWorldDeals,loans:modWorldLoans,prices:modWorldPrices,recruitment:modWorldRecruitment,jobs:modWorldJobs,tactics:modWorldTactics,players:modCorePlayers,finance:modWorldFinance,storage:modWorldStorage};';
+    '\nexport const audit={competitions:modWorldCompetitions,licence:modWorldLicence,abroad:modWorldAbroad,market:modWorldMarket,youth:talent29,deals:modWorldDeals,loans:modWorldLoans,prices:modWorldPrices,recruitment:modWorldRecruitment,jobs:modWorldJobs,tactics:modWorldTactics,players:modCorePlayers,finance:modWorldFinance,storage:modWorldStorage};';
 }
 const auditCode=arg.audit?diagnostics():'';
 writeFileSync(entry, code + '\nexport default module' + i + ';\n'+auditCode);
@@ -79,6 +80,7 @@ if (arg.resume) {
   if (half) w.perHalf = half;
 }
 const observer=arg.decisions&&observeDecisions(audit,w,dir);
+const continuity=arg.decisions&&observeContinuity(audit,w,dir);
 const lineups=audit&&observeLineups(audit,priorLineups);
 // The regular career has no user-founded teams. A regional applicant
 // may join when there is no eligible successor. Verify each identity
@@ -126,6 +128,8 @@ while (w.year <= seasons && steps-- > 0) {
     marketSnapshot(w,audit,dir,build,'deadline');
   }
   if(w.day<=options.until)await advance(options);
+  if(w.finished)continuity?.record('before-close');
+  continuity?.flush();
   if(observer)observer.close(w.finished?'last-match':'checkpoint');
   assert(w.finished || w.day > day, 'Kalender staat stil');
   if(audit&&day<=26&&w.day>26)marketSnapshot(w,audit,dir,build,'after-window');
@@ -146,6 +150,7 @@ while (w.year <= seasons && steps-- > 0) {
     if(audit)marketSnapshot(w,audit,dir,build,'last-match');
     assert(career.newSeason(w) && w.year === year+1 && w.history[0].year === year);
     if(observer)observer.close('annual');
+    continuity?.record('opening');continuity?.flush();
     if(audit){
       // The annual contract review and retirement decisions happen after the last match.
       summary.cash=cashSnapshot(w,dir,build);
@@ -170,7 +175,7 @@ while (w.year <= seasons && steps-- > 0) {
   const tmp = file + '.' + process.pid;
   writeFileSync(tmp, data, {flag:'wx'});
   renameSync(tmp, file);
-  if(audit&&summary.finished&&[1,5,10,25,50,100].includes(year)){
+  if(audit&&summary.finished&&(arg.decisions||[1,5,10,25,50,100].includes(year))){
     copyFileSync(file,dir+'/after-'+year+'.v8');
   }
   const usage=process.cpuUsage(cpu);

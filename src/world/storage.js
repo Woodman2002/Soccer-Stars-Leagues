@@ -60,6 +60,7 @@ function restartSave10(w){
     x?.user===false&&x.text==='Salaris'&&Number.isSafeInteger(x.amount)&&x.amount>0))
     t.salaryDue22=bills.reduce((n,x)=>n+x.amount,0);
  }
+ modWorldLicence.openRestarts43(w);
  return w;
 }
 const read=key=>request('readonly',s=>s.get(key)).then(unpack20).then(restartSave10);

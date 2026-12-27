@@ -20,21 +20,22 @@ function europeanPlaces(w,country){
 }
 function waitingRoom(w,country){
  const clubs=division(w,country,4);
+ const restart=t=>t.licence?.restarted43===w.year?'<small>Doorstart</small>':'';
  if(!clubs.length)return '<p>Er zijn geen ingeschreven wachtclubs. Er is dit seizoen geen promotie naar of degradatie uit divisie 4.</p>';
  if(clubs.length===1){
   const t=w.teams[clubs[0]];
-  return '<div class="row">'+crest(t)+'<b class="grow">'+esc(t.name)+'</b>'+btn('clubview:'+t.id,'Club')+'</div><p>Er is één ingeschreven wachtclub. Zonder tegenstander zijn er geen titel en geen promotie. Alle clubs uit divisie 4 kunnen zich rechtstreeks handhaven.</p>';
+  return '<div class="row">'+crest(t)+'<b class="grow">'+esc(t.name)+restart(t)+'</b>'+btn('clubview:'+t.id,'Club')+'</div><p>Er is één ingeschreven wachtclub. Zonder tegenstander zijn er geen titel en geen promotie. Alle clubs uit divisie 4 kunnen zich rechtstreeks handhaven.</p>';
  }
  if(clubs.length>=3){
   const ids=modWorldCompetitions.waitOrder21(w,country);
   const rows=modWorldCompetitions.table(ids,w.fixtures.filter(f=>f.type==='wait'&&f.code===country),w.teams);
-  return '<p>Iedereen speelt uit en thuis. De eerste promoveert. De tweede speelt een play-off. De overige clubs blijven in de wachtkamer.</p>'+ids.map((id,i)=>{
+  return '<p>Iedereen speelt uit en thuis. De eerste verdient rechtstreeks promotie en de tweede een play-off, beide onder voorbehoud van de licentie. De bond kan vrijgekomen plaatsen doorschuiven.</p>'+ids.map((id,i)=>{
    const a=rows.find(x=>x.id===id);
-   return '<div class="row">'+(i+1)+crest(w.teams[id])+'<b class="grow">'+esc(w.teams[id].name)+'<small>'+modUiShared.quantity(a.gp,'duel')+' · '+a.gf+'–'+a.ga+'</small></b><strong>'+a.pts+' pt</strong>'+btn('clubview:'+id,'Club')+'</div>';
+   return '<div class="row">'+(i+1)+crest(w.teams[id])+'<b class="grow">'+esc(w.teams[id].name)+restart(w.teams[id])+'<small>'+modUiShared.quantity(a.gp,'duel')+' · '+a.gf+'–'+a.ga+'</small></b><strong>'+a.pts+' pt</strong>'+btn('clubview:'+id,'Club')+'</div>';
   }).join('')
  }
 
- return '<div class="list">'+clubs.map(id=>'<div class="row">'+crest(w.teams[id])+'<b class="grow">'+esc(w.teams[id].name)+(w.teams[id].licence?.action==='bankrupt'?'<small>Doorstart</small>':'')+'</b>'+btn('clubview:'+id,'Club')+'</div>').join('')+'</div><p>De winnaar van het tweeluik promoveert rechtstreeks. De andere club speelt tegen nummer zeven van divisie vier.</p>';
+ return '<div class="list">'+clubs.map(id=>'<div class="row">'+crest(w.teams[id])+'<b class="grow">'+esc(w.teams[id].name)+restart(w.teams[id])+'</b>'+btn('clubview:'+id,'Club')+'</div>').join('')+'</div><p>De winnaar van het tweeluik verdient rechtstreeks promotie. De andere club speelt tegen nummer zeven van divisie vier. Voor beide clubs geldt de licentiecontrole.</p>';
 }
 function coefficients(w){
  const rows=ranking(w),lastYear=w.year-1,played=Math.min(5,Math.max(0,lastYear-1));

@@ -39,6 +39,14 @@ function notice(w,t,shortcut=false){
   (q.arrears?'<span>Loonachterstand · '+cash(q.arrears)+'</span>':q.deadline?'<span>Hersteltermijn tot '+stamp({year:w.year+Number(!!w.finished&&q.deadline<w.day),day:q.deadline})+'</span>':q.deficit?'<span>Geraamd kastekort · '+cash(q.deficit)+'</span>':'')+'</span><i>›</i>','notice11 '+severity(q));
 }
 const riskPanel=(w,t)=>notice(w,t);
+function hearing43(r){
+ if(!r)return '';
+ return '<h3>Bij de licentiecontrole</h3>'+amount('Opeisbaar tekort',r.shortfall)+
+  amount('Vorderingen en krediet',r.near+r.credit)+amount('Verkoopbare gebouwen',r.property)+
+  amount('Geschatte netto spelerswaarde',r.players)+amount(r.annual?'Positieve exploitatieruimte':'Resterende vaste ontvangsten',r.receipts)+
+  amount('Mogelijke dekking',r.total)+amount('Tekort na afwikkeling',r.finalShortfall)+
+  '<p>De bond weegt mogelijke verkoopopbrengsten mee. Een koper, tijdige betaling en voldoende overblijvende spelers zijn onzeker. Premies voor een nog te keuren promotie tellen niet mee.</p>';
+}
 function estate11(x){
  const legacy=x.paid11==null;
  return detail(x.name+' · '+(x.closed?'Opgeheven':'Doorstart')+' · '+stamp(x),
@@ -48,7 +56,7 @@ function estate11(x){
  (x.players!=null?'<div class="amount11"><span>Vrijgegeven spelers</span><b>'+x.players+'</b></div>':'')+
  amount('Verkoop gebouwen dit seizoen',x.liquidation)+amount('Geïnde termijnen',x.received)+
  (legacy?'':amount('Erkende vorderingen',x.claims11)+amount('Betaald aan schuldeisers',x.paid11)+amount('Niet voldaan',x.unpaid11,x.unpaid11>0))+
- (x.closed?'':amount('Herstartlening',x.loan)));
+ hearing43(x.review43)+(x.closed?'':amount('Herstartlening',x.loan)));
 }
 function affected(w){
  const clubs=new Set(Object.keys(w.owner21?.portfolio||{}));
@@ -133,7 +141,8 @@ function clubReport11(w,t){
  const q=report11(w,t),r=ordered11((w.decisions11||[]).filter(x=>x.id===t.id)),estates=(w.estates22||[]).filter(x=>x.id===t.id);
  const costs=amount('Lening',q.debt)+amount('Jaarlijkse aflossing',q.service)+amount('Rente',q.interest)+amount('Transfertermijnen t/m volgend seizoen',q.due)+
   amount('Vorderingen op andere clubs',q.claims)+amount('Boekwaarde bezittingen',q.assets)+amount('Eigen vermogen',q.equity,q.equity<0)+
-  '<p>Gebouwen en vorderingen tellen mee als bezit. Het geld is pas beschikbaar wanneer het binnenkomt.</p>';
+  amount('Verkoopbare gebouwen',q.recovery43.property)+amount('Doorlopende, verkoopbare contracten · '+q.recovery43.contracts,q.recovery43.players)+
+  '<p>De geraamde spelerswaarde houdt rekening met afkoopsommen en doorverkooprechten. Zonder akkoord en betaling komt er geen geld binnen. Na verkoop kan de club spelers tekortkomen.</p>';
  const book=t.ledger?.year===w.year?t.ledger:t.flows;
  const payroll=amount('Vaste inkomsten ontvangen',book?.fixed11||0)+amount('Sponsorgeld ontvangen',book?.sponsor20||0)+amount('Spelersloon dit seizoen',book?.playerCost11||0)+amount('Spelersloon betaald',book?.playerPaid11||0)+amount('Spelersloon open',q.playerDue,q.playerDue>0)+
   amount('Trainersloon betaald',book?.coachPaid11||0)+amount('Trainersloon open',q.coachDue,q.coachDue>0)+
@@ -150,7 +159,7 @@ function clubReport11(w,t){
  detail('Vooruitzichten',amount('Vaste inkomsten en sponsoring',q.income)+amount('Terugkerende kosten',q.expenses)+amount('Ruimte na vaste lasten',q.recurring,q.recurring<0)+amount('Geraamde eindkas',q.forecast,q.forecast<0)+
   '<p>De ruimte na vaste lasten houdt ook rekening met al verdiende wedstrijdinkomsten en aflossingen. De geraamde eindkas telt vanaf de huidige kas alleen toekomstige ontvangsten en betalingen mee.</p>'+
   '<p>Eerdere seizoenen met financiële problemen · '+q.repeat+'</p>')+
- detail('Besluiten bij deze club · '+r.length,(r.length?r.slice(0,6).map(x=>record11(w,x,false)).join(''):'<p>Voor deze club zijn geen besluiten geregistreerd.</p>')+estates.map(estate11).join('')+
+ detail('Besluiten bij deze club · '+r.length,(t.licence?.action!=='bankrupt'?hearing43(t.licence?.review43):'')+(r.length?r.slice(0,6).map(x=>record11(w,x,false)).join(''):'<p>Voor deze club zijn geen besluiten geregistreerd.</p>')+estates.map(estate11).join('')+
   action('toezicht11:history:'+esc(t.id),'Open licentieregister'))+
  detail('Hoe beoordeelt de bond een club?','<p>De bond kijkt naar betaalbaarheid, eerder herstel, inkomsten en bezittingen. Een lening die de club kan aflossen hoeft geen gevolgen te hebben.</p><p>Bij oplopende tekorten kan de bond een herstelplan eisen, uitgaven beperken of transfers verbieden. Bij de jaarafsluiting kan langdurige of herhaalde wanbetaling met een structureel tekort leiden tot puntenaftrek in het nieuwe seizoen. De bond rekent één punt per begonnen week aan ongedekte jaarlasten, maximaal zes punten. Bij verder uitblijvend herstel kan een hogere of Europese licentie vervallen en daarna kan verplichte degradatie volgen.</p>'+
   '<p>Bij faillissement verliezen aandeelhouders hun belang. Een zelf opgerichte club houdt op te bestaan.</p>'+

@@ -2,6 +2,14 @@
 
 Nederlandstalig schijfjesvoetbal met clubcarrière, los duel, pass & play, oefenveld, eigen competitie en landentoernooi. Het spel draait volledig in de browser. GitHub `main` bevat de bron, de bouwstap en één gecontroleerde distributie voor Pages.
 
+## Inschrijving en betaaldagen in 2.43
+
+Bekijk **Selectie → Planning → Inschrijving** voor de verwachte bezetting op dag 17. Open de betaaldagen bij een contractvoorstel om de kas met en zonder akkoord te vergelijken. Een afgesloten faillissement blijft terug te vinden terwijl de nieuwe club weer kan scouten en onderhandelen. Een geldige actuele beperking blijft gelden.
+
+- [Planning en verkoop](docs/planning-2.43.md), [de laatste inschrijfdag](docs/inschrijving-2.43.md) en [de begroting](docs/budget-2.43.md)
+- [Doorstart en schulden](docs/doorstart-2.43.md), [sancties en indeling](docs/indeling-2.43.md) en [bevoegdheden](docs/gelijkheid-2.43.md)
+- [Behoud van functies](docs/behoud-2.43.md), [sportieve vrijheid](docs/vrijheid-2.43.md) en [meting en overdracht](docs/verslag-2.43.md)
+
 ## Een selectie opbouwen in 2.42
 
 Onder **Selectie → Planning → Basis, bank en verwachte minuten** zie je wie er vandaag beschikbaar is, wie er na de transferperiode bij hoort en welke plaatsen volgende zomer vrijkomen. Een huurling kan je seizoen redden en tegelijk een eigen speler op de bank houden. Kijk bij een voorstel ook naar **Na ondertekening**. Daar zie je wat de overeenkomst de komende jaren kost, ook als sportief succes uitblijft.
