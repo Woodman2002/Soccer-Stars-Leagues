@@ -405,13 +405,22 @@ function removeJob(w,t,b){
  delete t.parallel37;
  if(!t.construction){delete t.construction;w.buildQueue=w.buildQueue?.filter(id=>id!==t.id)||[]}
 }
+// Only an actual receipt can settle arrears. Keep the elapsed days in
+// overdraft, and let the annual hearing decide after the books close.
+function settleRecovery44(w,t,liquidating=false){
+ const F=modWorldFinance;
+ F.settlePlayers11(w,t);modWorldDeals.settleSalary22(w,t);
+ if(!liquidating&&!F.closed11(w,t))modWorldLicence.recheck44(w,t);
+}
 function cancel(w,t,k,forced=false){
  const b=job(t,k);
  if(!b||!forced&&(w.finished||!progress(w,b).refund))return false;
  const refund=progress(w,b).refund||(forced&&b.right42)||0;
+ if(refund&&!forced)modWorldFinance.accrue10(w,t);
  if(refund){t.cash=round(t.cash+refund);flow(t,'projects',-refund)}
  log(w,t,k,'cancel',round(b.cost-refund));
  removeJob(w,t,b);
+ if(refund&&!forced)settleRecovery44(w,t);
  return true;
 }
 function closeProjects(w,t){
@@ -575,7 +584,7 @@ function saleNeed42(w,t){
 }
 // Never turn a withdrawn section order into the sale of a whole stadium.
 // Re-check immediate debt and the move on the day of acceptance.
-function emergencySale(w,t,k,remove=0,voluntary=false){
+function emergencySale(w,t,k,remove=0,voluntary=false,options){
  if(remove!==0||voluntary||t.cash>=payables11(t))return false;
  const p=saleTerms11(w,t,k);
  if(!p)return false;
@@ -592,8 +601,9 @@ function emergencySale(w,t,k,remove=0,voluntary=false){
    t.support20=(t.support20??50)-p.support42.loss;
   }
  });
+ modWorldFinance.accrue10(w,t);
  t.cash=round(t.cash+p.sale);flow(t,'liquidation',p.sale);
- modWorldFinance.settlePlayers11(w,t);modWorldDeals.settleSalary22(w,t);
+ settleRecovery44(w,t,options?.liquidating);
  if(modWorldFinance.closed11(w,t)&&t.ledger)t.ledger.payroll=t.flows.playerPaid11||0;
  t.lastSale={year:w.year,kind:k,price:p.sale,paid:p.paid};
  if(k==='stand')t.lastSale.support42=p.support42;
@@ -611,7 +621,6 @@ function cancelForRecovery44(w,t){
   if(need()<=0)break;
   if(cancel(local,t,b.kind)){
    changed=true;
-   modWorldFinance.settlePlayers11(w,t);modWorldDeals.settleSalary22(w,t);
    if(seen(w,t))modWorldMarket.note(w,t.name+' staakt de bouw bij '+buildings[b.kind]+' om de achterstand te betalen.');
   }
  }

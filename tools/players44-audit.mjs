@@ -71,11 +71,11 @@ export function observePlayers44({international:I,youth:Y,deals:D,abroad:B,playe
  });
  wrap(Y,'enquiry44',null,(ok,s,_,p,origin)=>{if(ok)push('agent',p.id,origin.id)});
  wrap(Y,'wanted',null,(score,s,_,t,origin,p,d)=>{
-  if(p.school29?.[2]>=70)push('belang',p.id,t.id,score,d.available,d.wageRoom);
+  if(p.school29?.[2]>=70||score>0)push('belang',p.id,t.id,score,d.available,d.wageRoom);
  });
  let deciding=false;
  wrap(Y,'blocked',null,(reason,s,_,t,origin,p,q)=>{
-  if(deciding||p.school29?.[2]>=70)push(deciding?'keuze':'toets',p.id,t.id,q.years,q.weekly,q.fee,q.role,q.minutes,reason,deciding?q.accept:null,deciding?q.score:null,deciding?q.minimum:null);
+  if(deciding||p.school29?.[2]>=70||p.refusals44?.[t.id+'/'+q.years])push(deciding?'keuze':'toets',p.id,t.id,q.years,q.weekly,q.fee,q.role,q.minutes,reason,deciding?q.accept:null,deciding?q.score:null,deciding?q.minimum:null,q.indication);
  });
  wrap(Y,'offer',null,(reason,s,_,t,origin,p,weekly,years)=>push('bod',p.id,t.id,origin.id,weekly,years,p.race29?.due,reason,p.race29?.offers.find(o=>o.club===t.id)?.fee));
  wrap(Y,'conclude',()=>{deciding=true},(ok,s,_,origin,p)=>{

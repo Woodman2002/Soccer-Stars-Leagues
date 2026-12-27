@@ -36,12 +36,22 @@ for(const t of Object.values(w.teams)){
    eerste_tekort:first?.day??'',eerste_bedrag:first?euro(first.cash):'',laagste_dag:deepest.day,laagste:euro(deepest.cash),
    vaste_spelers:t.roster.filter(q=>q.contract>=row.year&&!q.loan).length});
  }
+ const bank=F.charges10(w,t);
  for(const [mode,q] of [['deelname',a.entered],['geen',a.absent]]){
-  entries.push({...id,modus:mode,kas:euro(t.cash),rechten:euro(q.rights),verhuur:euro(q.venue42),
+  const row={...id,modus:mode,kas:euro(t.cash),rechten:euro(q.rights),verhuur:euro(q.venue42),
    zaal:euro(q.venue42-q.fieldNet44),velduren:q.fieldHours44,gemeente_bruto:euro(q.fieldGross44),
    veldkosten:euro(q.fieldCost44),gemeente_netto:euro(q.fieldNet44),bijdrage_loon:euro(q.wageAid42),bijdrage_diensten:euro(q.relief42),sponsor:euro(q.sponsor),thuis:euro(q.gate),
    exploitatie_na_bijdrage:euro(q.operating),onderhoud:euro(q.maintenance),staf:euro(q.staff),licentie:euro(q.licence),
-   trainer:euro(p.coach),spelers:euro(q.payroll),schuld:euro(t.debt20||0),slot:euro(q.closing)});
+   trainer:euro(p.coach),spelers:euro(q.payroll),schuld:euro(t.debt20||0),
+   aflossing:euro(bank.due),leenrente:euro(bank.interest),roodstandrente:euro(q.interest),slot:euro(q.closing)};
+  // Day-zero forecasts use the full opening balance for the whole year.
+  // Debt principal is a stock. Only its due instalment affects closing cash.
+  assert.equal(row.roodstandrente,Math.round(Math.max(0,-row.kas)*4/100));
+  assert.equal(row.verhuur,row.zaal+row.gemeente_bruto-row.veldkosten);
+  const receipts=row.rechten+row.verhuur+row.bijdrage_loon+row.sponsor+row.thuis;
+  const costs=row.exploitatie_na_bijdrage+row.onderhoud+row.staf+row.licentie+row.trainer+row.spelers;
+  assert.equal(row.kas+receipts-costs-row.aflossing-row.leenrente-row.roodstandrente,row.slot,t.name+' '+mode);
+  entries.push(row);
  }
 }
 assert.equal(JSON.stringify(w),base);
@@ -155,7 +165,7 @@ csv('deelname44',entries);csv('vastgelegd44',horizons);csv('duurproef44',stress)
 const strings=[
  '## Begroten zonder promotie',
  '',
- 'Vier extra begrotingsjaren vanaf de eerste ochtend, zonder nieuwe aankopen. De werkelijke contracten en hun einddata bepalen per jaar hoeveel salaris al vastligt. Een aflopend contract laat ook een sportieve vacature achter. Zie vastgelegd44.csv. In deelname44.csv staan per club twee ramingen met dezelfde getekende contracten. De dienstenbijdrage is al van de exploitatiekosten afgetrokken.',
+ 'Vier extra begrotingsjaren vanaf de eerste ochtend, zonder nieuwe aankopen. De werkelijke contracten en hun einddata bepalen per jaar hoeveel salaris al vastligt. Een aflopend contract laat ook een sportieve vacature achter. Zie vastgelegd44.csv. In deelname44.csv staan per club twee ramingen met dezelfde getekende contracten. De dienstenbijdrage is al van de exploitatiekosten afgetrokken. De kolom schuld toont de openstaande hoofdsom. Alleen aflossing, leenrente en roodstandrente gaan van de kas. De eerste raming gebruikt 4% op de openingsroodstand voor een heel jaar. In de carrière tellen de werkelijke dagen en bedragen.',
  '',
  'De tabel hieronder is een gevoeligheidsproef van twintig jaar voor de zestien oorspronkelijke wachtclubs. Geen tweede carrière. De proef houdt een gelijk jaarlijks loonbudget aan voor behoud of vervanging en veronderstelt hetzelfde programma, dezelfde prijzen en dezelfde sponsoropbrengst als in de eerste raming. De kolom zonder sponsor trekt zelfs die laatste aanname in. W veronderstelt jaarlijkse herinschrijving onder dezelfde 34 betaalde licenties. De bond draagt uitsluitend bij aan aantoonbare gezamenlijke kosten. Elke nieuwe loonbijdrage is nul. De kolom zonder veldmarge trekt alleen de netto huuropbrengst van geleverde schooluren af en houdt zelfs de gemeten slijtage vast. Er zijn geen sportprijzen, transfers of kapitaalinleg. Zaalhuur, gemeentelijke vraag naar vrije velduren, slijtage en defecten worden ieder jaar opnieuw bepaald door de spelregels. Een club die niet deelneemt kan eigen ruimtes en geschikte trainingsvelden verhuren en draagt haar eigen kosten. Voor de D4-variant ruilt de club voor de begroting van plaats met één D4-club uit hetzelfde land.',
  '',
@@ -192,4 +202,6 @@ for(const t of home(w)){
 }
 strings.push('');
 writeFileSync(out+'/begroting44.md',strings.join('\n'));
-console.log({ramingen:entries.length,contractjaren:horizons.length,gevoeligheid:stress.length});
+const red=entries.filter(x=>x.modus==='deelname'&&x.roodstandrente>0);
+console.log({ramingen:entries.length,contractjaren:horizons.length,gevoeligheid:stress.length,
+ aangesloten:entries.length,openingsrood:red.length,roodstandrente_per_scenario:red.reduce((n,x)=>n+x.roodstandrente,0)});

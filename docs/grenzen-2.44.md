@@ -90,3 +90,9 @@ In finance.js gebruikt tvFactor44 dit resultaat vanaf het volgende jaar. Alleen 
 ## Vroege betaaldata bij marktbeslissingen
 
 In payPressure44 worden twee betalingsreeksen van dezelfde club op dezelfde data vergeleken. De eerste bevat de bestaande verplichtingen en de relevante reserveringen. De tweede voegt de overwogen afspraak toe. Een eerder tekort telt alleen voor zover deze keuze het vergroot. Een bestuur kan de waarde van de speler, het risico en de kosten anders wegen. De bank blijft zelfstandig de aflossingen en overige schulden toetsen. De beoordeling maakt geen geld vrij en trekt een al aangegane overeenkomst niet in.
+
+De afweging bij een eerste profbod houdt rekening met direct tekenen. Zodra de antwoorddatum vaststaat telt een open bod in een volgende berekening met tekengeld op die datum en salaris vanaf die datum. Een nieuw voorstel kan die datum vervroegen. Bij vervanging blijft slechts één eigen voorstel over. Een later gewijzigde begroting of een slecht sportief vooruitzicht geeft geen eenzijdig recht om een bindend akkoord te schrappen.
+
+Dezelfde vergelijking van betaaldata wordt bij een extra trainingsblok gemaakt. Het gaat om de druk van het voorgestelde blok boven op andere verplichtingen. Het bestuur kan een beperkt risico nemen. Een betaling die na de ochtendcontrole alsnog slaagt kan de toezichtmaatregel op dezelfde dag veranderen. Bij een boedel beoordeelt de zitting alle betalingen en verkopen samen.
+
+Bij een nog open verdeling kan de club de kans op een nieuwe Europese campagne schatten. Zodra de verdeling bekend is, neemt outlook42 voor het eerstvolgende jaar alleen het bijbehorende startgeld op. Geen ticket geeft nul. Die regel geldt ook voor de optimistische raming en de begroting waarmee de club onderhandelt. Bij verder vooruitkijken blijft wederom onzeker of de club zich plaatst. Een verschil in een eerder seizoen is geen bewijs dat een volgende transfer met specifiek prijzengeld betaald is.

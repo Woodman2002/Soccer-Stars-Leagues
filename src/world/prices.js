@@ -422,8 +422,9 @@ function openingFee42(w,t,p,seller,report,d,ask,limit,invited=false){
  return respond(Math.max(1,base*(1-discount)+early));
 }
 function buyerLimit28(w,t,p){
- const d=modWorldMarket.deferred14(w,'club')?modWorldRecruitment.opening14(w,t):modWorldRecruitment.view14(w,t);
- return ceiling28(w,t,modWorldRecruitment.report9(w,t,p),d,modWorldRecruitment.recruitmentNeed(t,d));
+ const R=modWorldRecruitment;
+ const d=R.bidDepth44(w,t,modWorldMarket.deferred14(w,'club')?R.opening14(w,t):R.view14(w,t));
+ return ceiling28(w,t,R.report9(w,t,p),d,R.recruitmentNeed(t,d));
 }
 return {promotionView42,openingFee42,stepUp42,promised42,refusesStep42,publicAsk42,leads42,alternatives42,recent28,askingPrice,position,closed17,terms28,acceptance28,ceiling28,buyerLimit28,urgency28,measure28,refresh28,follow28,bond28,remember28,moved28,clause28};
 })();

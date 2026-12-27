@@ -316,6 +316,13 @@ function evidence43(w,t,a,recovery,annual,failed){
  return {cash,playerDue,coachDue,shortfall,credit,near,recurring,...recovery,previous:t.licence?.years||0,
   overdue,annual,failed,finalCash:cash,finalShortfall:shortfall};
 }
+// A deposit returned to the estate and a forced sale can temporarily
+// cover yesterday's arrears. Only the hearing can decide that case.
+function liquidate44(w,t){
+ const G=modWorldFacilities;
+ G.closeProjects(w,t);
+ for(const k of Object.keys(G.buildings))G.emergencySale(w,t,k,0,false,{liquidating:true});
+}
 // Only an annual hearing may impose a sporting sanction. It replaces
 // (never adds to) the previous year's sanction. The number of points is
 // the number of unserved weeks of expenses, capped at two wins.
@@ -335,9 +342,7 @@ function review22(w,t,claims,sales){
   review43=evidence43(w,t,a,recovery,true,failed);
   review43.stalled44=stalled44;review43.eligible44=coverage(recovery);
   if(failed){
-   const liquidating={...w,finished:false};
-   modWorldFacilities.closeProjects(liquidating,t);
-   for(const k of Object.keys(modWorldFacilities.buildings))modWorldFacilities.emergencySale(liquidating,t,k);
+   liquidate44({...w,finished:false},t);
    modWorldFinance.settlePlayers11(w,t);modWorldDeals.settleSalary22(w,t);
    t.ledger.payroll=t.flows?.playerPaid11||0;
    a=facts11(w,t,false,claims);
@@ -526,8 +531,7 @@ function withdraw22(w,t,review43){
  const budget=modWorldFinance.settlement(w,t,null,part);
  const staff=modWorldFinance.marketIncome(w,t)*(.008+t.manager*.000067);
  modWorldFinance.endSales9(w,t);
- modWorldFacilities.closeProjects(w,t);
- for(const k of Object.keys(modWorldFacilities.buildings))modWorldFacilities.emergencySale(w,t,k);
+ liquidate44(w,t);
  // The final player payment and the federation's contribution use the
  // same employment period, including work before a transfer.
  modWorldFinance.accruePlayers11(w,t,part);
@@ -614,7 +618,9 @@ function distress22(w){
  if(w.finished||w.custom)return [];
  if(w.day<7||w.day%7){
   const messages=[];
-  if(w.day<=17)for(const t of Object.values(w.teams)){
+  // Subscriptions on day 18 and later payrolls can settle a case
+  // after the morning market check, before today's other decisions.
+  for(const t of Object.values(w.teams)){
    const message=recheck44(w,t);
    if(message&&(t.id===w.club||w.owner21?.portfolio?.[t.id]))messages.push(message);
   }

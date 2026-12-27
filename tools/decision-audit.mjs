@@ -27,7 +27,7 @@ export function observeDecisions(audit,w,dir){
   const {day:peakDay,...effect}=risk;
   const row={year:w.year,day:w.day,event:'payment-risk44',club:t.id,player:p.id,cash:t.cash,
    risk:t.board20?.risk,finance:t.board20?.finance,
-   route:terms.renew?'renew':terms.loan?'loan':terms.summer42?'summer':'deal',
+   route:terms.academy44?'academy':terms.renew?'renew':terms.loan?'loan':terms.summer42?'summer':'deal',
    fee:terms.fee||0,weekly:terms.weekly,years:terms.years,role:terms.role,share:terms.share,
    mandatory:terms.must28||undefined,instalment:terms.instalment||undefined,start:terms.start,
    peakDay,...effect};

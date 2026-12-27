@@ -64,6 +64,7 @@ python3 tools/economie44.py "$d" "$o"
 python3 tools/loopbanen44.py "$d" "$o"
 node tools/spelers44.mjs "$d" "$o"
 python3 tools/opvolgers44.py "$d" "$o"
+python3 tools/jeugdkeuze44.py "$d" "$o"
 node tools/fondsboek44.mjs "$d" "$o"
 node tools/tvmarkt44.mjs
 python3 tools/duels44.py "$d" "$o"
@@ -76,3 +77,9 @@ python3 tools/rapporttest44.py ../Soccer-Stars-Leagues-2.44-Onderzoek.html
 ```
 
 Voor de zelfstandige HTML-uitgave gebruikt het project Python, Pandoc en de sjablonen in `tools/verslag44.*`. Het resultaat kan lokaal worden geopend. CSV-bestanden gebruiken een puntkomma als scheidingsteken. Afzonderlijke tabellen worden pas bij openen door de browser uitgepakt. De mobiele controle gebruikt Chromium en Playwright met aanraakbediening.
+
+## Welke datum hoort bij het besluit?
+
+Een betaalrisico in het marktlog hoort bij de datum van afweging. Bij jeugd is de antwoorddatum vaak later. De koppeling in marktgevolgen44 gebruikt de laatste geldige bieding en controleert het antwoord en de ondertekening. Bij iedere nieuwe toets na een afwijzing bevat het spelerslog ook de toen geldende loonindicatie. Een sportief positief oordeel over een jeugdspeler onder de 70 is afzonderlijk zichtbaar om een latere financiële afweging te kunnen verklaren.
+
+De dagstand in het financiële dagboek hoort bij het einde van de dagelijkse spelhandelingen. De eerdere zitting blijft afzonderlijk geregistreerd voor clubs met een probleem. Een herstelde club kan diezelfde dag nog een verkoop of andere boeking hebben. De sluiting van het jaar en de opening erna zijn afzonderlijke meetmomenten. De cijfers van de vijf afgebroken proeven staan los van de uiteindelijke cijfers. Onder meer waarnemerkopie44, herstelcasus44 en jeugddruk44 gebruiken momentopnamen uit de vijfde poging.

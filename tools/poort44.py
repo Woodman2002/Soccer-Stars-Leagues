@@ -1,5 +1,5 @@
 """Controleer de vooraf vastgelegde beoordeling en alle toelatingsbewijzen."""
-import json,re,sys,hashlib,subprocess,csv
+import json,re,sys,hashlib,subprocess,csv,zipfile,io,gzip
 from pathlib import Path
 from collections import Counter
 home=Path(__file__).resolve().parents[1]
@@ -49,12 +49,12 @@ def gate(d):
  def results(file):
   return {x:int(q) for x,q in (s.split() for s in (probes/(file+'.log')).read_text().splitlines())}
  web=results('browser-reeks')
- assert set(web)==set('upgrade continuity43 snel44 media44 krediet44 prioriteit-markt44 vensters44 huur44 markt44 verhuur44 owner_office finance_plan coach_owner doorstroom42 international42 richting42 voorcontract42 mobile smal44 scout44 toezicht44 sponsors42 facilities stadium_limit coach_talk heritage42 bondscoach44 vormtest44 noodmachtiging44 jeugdvolgen44 jeugddubbel44 coefficienten44 bekertickets44 tvmarkt44 leeslast44'.split())
+ assert set(web)==set('upgrade continuity43 snel44 media44 krediet44 prioriteit-markt44 vensters44 huur44 markt44 verhuur44 owner_office finance_plan coach_owner doorstroom42 international42 richting42 voorcontract42 mobile smal44 scout44 toezicht44 sponsors42 facilities stadium_limit coach_talk heritage42 bondscoach44 vormtest44 noodmachtiging44 jeugdvolgen44 jeugddubbel44 coefficienten44 bekertickets44 tvmarkt44 trainingsbudget44 jeugdkeuze44 eurobegroting44 leeslast44'.split())
  verified=(probes/'media44.log').read_text()
  assert all(s in verified for s in ['(7, 320, 3, 1, 86)','(8, 390, 3, 1, 1921)','(12, 320, 7, 1, 757)','(13, 390, 1, 2, 656)','piek € 21.262','Lening € 11.000','0 uur'])
  diagnostics=results('proeven')
  tests=diagnostics
- assert set(tests)==set('engine loonpiek44 huurweging44 bankminuten44 basis-pariteit pariteit44 grensdagen44 daggrens44 inschrijving43 indeling43 begroting44 doorstart-prioriteit44 spelers44-ontwikkeling spelers44-archief restart-gewoon restart-scouting marktproef43 marktproef44 marktplan44 pakketten44 keuzepad44 veldpad44 belangstelling44 vrij44 verhouding44 leenproef44 leenrapport44 rol-sponsor rol-vergelijking sanering fondsen fondsdag44 fondskeuze44 tvmarkt44 tekening44 matrix kort archief trainer'.split())
+ assert set(tests)==set('engine loonpiek44 huurweging44 bankminuten44 basis-pariteit pariteit44 grensdagen44 daggrens44 inschrijving43 indeling43 begroting44 doorstart-prioriteit44 spelers44-ontwikkeling spelers44-archief restart-gewoon restart-scouting marktproef43 marktproef44 marktplan44 pakketten44 keuzepad44 veldpad44 belangstelling44 vrij44 verhouding44 leenproef44 leenrapport44 rol-sponsor rol-vergelijking sanering fondsen fondsdag44 fondskeuze44 tvmarkt44 tekening44 jeugdgeld herstelcasus waarnemer matrix kort archief trainer'.split())
  assert not any([*web.values(),*tests.values()]),{**web,**tests}
  assert [json.loads(row)["d"] for row in (probes/"grensdagen44.log").read_text().splitlines()]==[18,21,26,27,85,86,163,164,171,172]
  with open(log/'rol-sponsor/rolverschillen.csv',encoding='utf-8-sig') as f:roles=list(csv.DictReader(f,delimiter=';'))
@@ -158,12 +158,55 @@ def gate(d):
  assert checksum in content and 'Ran 18 tests' in content and 'ℹ fail 0' in content and 'ℹ skipped 0' in content and 'ℹ cancelled 0' in content
  size=re.findall(r'ℹ pass (\d+)',content)[-1]
  history=log/'na-herstel/waarnemer'
- subprocess.run(['sha256sum','-c','--quiet',str(history/'waarnemer.sha256')],cwd=home,check=True)
+ # Keep the older instrumentation comparison tied to its own game.
+ oldlog=log/'voor-opleiding'
+ prior=(oldlog/'spelcommit.txt').read_text().strip()
+ assert prior=='9f01413ca5c12662bf4512a50780e2b191f8c92a'
+ def saved(name):
+  return subprocess.check_output(['git','show',prior+':'+name],cwd=home)
+ priorzip=saved('Soccer-Stars-Leagues-2.44-Pages.zip')
+ assert hashlib.sha256(priorzip).hexdigest()==(oldlog/'gebouwd.txt').read_text().splitlines()[-1].split()[0]
+ with zipfile.ZipFile(io.BytesIO(priorzip)) as oldgame:
+  for line in (history/'waarnemer.sha256').read_text().splitlines():
+   sha,path=line.split()
+   raw=oldgame.read(path.removeprefix('dist/site/')) if path.startswith('dist/site/') else saved(path)
+   assert hashlib.sha256(raw).hexdigest()==sha,path
+ assert hashlib.sha256(gzip.decompress((oldlog/'stand-48-dag14.v8.gz').read_bytes())).hexdigest() in (history/'vergelijking.log').read_text()
+ assert (home/'dist/sim-48-20/world.v8').stat().st_size>0
+ assert (probes/'jeugdgeld.log').read_bytes()==(d/'data/jeugddruk44.json').read_bytes()
+ school=json.loads((probes/'jeugdgeld.log').read_text())
+ assert school['build']==worker and school['source'] in (oldlog/'gebouwd.txt').read_text()
+ draft,other,signing=school['opening'],school['renewal'],school['due']
+ assert draft['player']=='Julian Walter' and not draft['submitted'] and draft['sport']>0
+ assert {opt['terms']['years'] for opt in draft['options']}=={1,2,3,4}
+ assert draft['later']['peak']==2.275 and other['after']['extra']==3.131 and other['margin']<0
+ assert signing['dates'][-1][-1]==-5.406 and signing['priorOfferHonoured']
+ restored=(probes/'herstelcasus.log').read_text()
+ assert worker in restored and restored.count('betaald true toezicht 5 1')==6
+ assert restored.count('rest 0 kas voor en na')==9
+ for seller,fee in [('Brescia',61.792),('Heist',26.2),('Oostende',26.2),('Boavista',109.644)]:
+  assert any(r.startswith(seller+' tekort ') and 'afkoop '+str(fee)+' ' in r for r in restored.splitlines())
+ mobile=(probes/'trainingsbudget44.log').read_text()
+ assert 'Training True' in mobile and 'Training False None' in mobile and mobile.count('één boeking gecontroleerd')==2
+ benfica=(probes/'eurobegroting44.log').read_text()
+ assert all(s in benfica for s in ('De plaatsen zijn nog niet verdeeld','Geen Europees ticket','817.000'))
+ assert benfica.count('ongewijzigde toewijzing')==3
+ assert all('Krediet bij herbeoordeling '+str(i)+'.' in content for i in range(1,7))
+ assert 'Benfica · na een gemist ticket' in content and 'Eén ticket verandert het loonbudget precies één keer' in content
+ assert 'aangesloten: 544' in (probes/'begroting44.log').read_text()
+ assert all((log/('slotcontrole-'+k+'.md')).stat().st_size>1000 for k in ('hoofd','fin','spelers','markt'))
+ assert 'Tekst en eerdere status integraal gelijk 223' in (log/'slotcontrole.log').read_text()
+ assert 'Ook offline één gewijzigd bod, nog geen afschrijving' in (probes/'jeugdkeuze44.log').read_text()
+ assert 'Na een opheffing is het teruggestorte transferdepot met de gedwongen verkoop voor de boedel' in content
+ trace=(log/'auditgrens44.log').read_text()
+ assert worker in trace and trace.count('zonder bod bij vier risico’s')==2
+ assert all(s in content for s in ('De eerste profaanbieding weegt de betaaldata','Eigenaar behoudt de beperking voor één euro loon','Een afgewezen jeugdcontract verlagen','Training · ook een open voorstel'))
  for name,n in [('basis-pariteit',6),('pariteit44',6),('fondsen',10)]:
   def states(folder):
    return [(z['stage'],z['hash']) for row in (folder/(name+'.log')).read_text().splitlines() if row.startswith('{"stage"') for z in [json.loads(row)]]
-  assert len(states(probes))==n and states(probes)==states(history)==states(log/'voor-waarschuwing/definitief')
- assert hashlib.sha256((home/'dist/sim-48-20/world.v8').read_bytes()).hexdigest() in (history/'vergelijking.log').read_text()
+  assert len(states(oldlog/'definitief'))==n and states(oldlog/'definitief')==states(history)==states(log/'voor-waarschuwing/definitief')
+  assert [k for k,h in states(probes)]==[k for k,h in states(history)]
+  if name=='basis-pariteit':assert states(probes)==states(history)
  assert 'Alleen bij tegenvallers rood' in content and 'Eigenaar mag na waarschuwing doorzetten' in content
  for name,n in [('behoud44',49),('bevoegdheden44',47),('praktijk44',20)]:
   with open(d/'data'/(name+'.csv'),encoding='utf-8-sig') as f:assert len(list(csv.reader(f,delimiter=';')))==n+1
@@ -196,6 +239,12 @@ Op 9e821dc kwam bij MVV door de veranderde waardering van reserves nog één ext
 De vierde poging op 5611852 stopte na de laatste complete stand op dag 42 van seizoen 1 met 398 uitslagen. In Dijon kon een vroeg betaalde tekenpremie een loonbetaling in gevaar brengen terwijl een alternatief zonder premie haalbaar was. Bij Mirandés stapelden een scoutingsopdracht en een huurovereenkomst zich op. De controles in tekening44 scheiden het bestaande tekort van de extra last. De landenlijst, kwalificatiecyclus, toelating, Europese uitwerking op tv-rechten en investeerders zijn aansluitend opnieuw gecontroleerd. De nieuwe carrière gebruikt geen uitslagen of invoer uit de afgebroken proeven.
 
 De bevestiging voor een eigenaar miste op de eerste samengevoegde versie een expliciete waarschuwing bij een verwacht jaartekort. Deze fout is hersteld. Er wordt apart gecontroleerd dat een verlies dat alleen bij tegenvallers optreedt geen faillissementswaarschuwing geeft. De extra registratie van de afweging vóór een contract is beproefd in 22 vergelijkingen en een afzonderlijke opslagproef. In elk paar bleef de spelwereld gelijk. De stukken vóór en na die controle staan in voor-waarschuwing en na-herstel.
+
+De vijfde poging op 9f01413 eindigde na de laatste complete stand op dag 28 van seizoen 1 met 144 uitslagen. De voorstand van dag 35 was geen afgesloten meetpunt. Een open voorstel aan een jeugdspeler ontbrak in de betaalplanning bij de verlenging van een andere speler. In de bewaarde situatie bij Darmstadt geven beide afspraken samen € 5.406 tekort op dag 17. In jeugddruk44 weegt de club bij het eerste voorstel de gevolgen van vier looptijden. Het later vastgelegde geldige voorstel in de afzonderlijke kopie wordt nagekomen. Dezelfde betaling mag voor een volgende beslissing slechts eenmaal meetellen. Na een weigering tellen de aangeboden voorwaarden en een gewijzigde indicatie van de zaakwaarnemer.
+
+Bij werkelijk betaalde achterstanden werden beperkingen soms te laat herzien. Bij zes van de acht clubs die op dag 18 uit abonnementen konden betalen is dit in de historische dagkopie hersteld. De negen resterende betalingen op dag 20 blijven intact. Bij vier van deze clubs werd daarna een vrijwillige afkoop betaalbaar en toegestaan. Een resterende achterstand van één euro is afzonderlijk beproefd voor eigenaar en bestuur. Ook het uitstellen van extra training en het bewust aanvaarden van risico zijn gecontroleerd. De waarnemersproef van 9f01413 blijft aan die bouw gekoppeld. Op de nieuwe installatie zijn de volledige toestanden met en zonder registratie opnieuw direct vergeleken. Geen van de vijf onderbroken pogingen levert een stand of uitslag aan de volgende proef.
+
+Op de laatste inhoudelijke controle zijn alle 223 opdrachten en de historische statussen rechtstreeks met het bijgevoegde Markdown-bestand vergeleken. De 72 latere eisen staan daarnaast. De controle bij Benfica en de vier gemiste kredietroutes bij koop en huur gaven aanleiding tot nieuwe aanpassingen. Een gemist Europees ticket telt nu ook voor het optimistische budget als nul. Een positief saldo van één euro kan bij gedekte huur of koop niet meer ongemerkt de ruimte doen verdwijnen. De 544 begrotingsregels laten nu ook de roodstandrente apart zien. Alle voorgaande resultaten blijven bewaard in voor-raming en de gerichte vergelijkingen in benfica en markt-herweging.
 
 De twaalf uitspraken, zeventien clubjaren zonder duel en elf reglementaire uitslagen uit de vorige rapportage blijven historische gegevens. De oorspronkelijke individuele bestanden waren niet aanwezig. Ook een gemeten werking in de huidige bundel is geen bewijs van de destijds afgewezen alternatieven. De mobiele controles gebruikten Chromium met aanraakemulatie.
 """

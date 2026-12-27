@@ -5412,9 +5412,12 @@ async function careerAction(action,confirmed21=false,button=null){
   const section=(title,body)=>'<section class="manage15"><h3>'+esc(title)+'</h3>'+body+'</section>';
   const trainable=Object.entries(attributes).filter(([attr])=>p[attr]<99);
   const reason=team.absent9?.includes('training')?'Bouw eerst een trainingsveld.':p.injuredUntil>w.day?'Tijdens revalidatie is geen extra training mogelijk.':team.course12?'De staf begeleidt al een trainingsblok.':w.finished||w.day>end16(w)-28?'Dit seizoen is er geen ruimte meer voor vier weken training.':p.trainingYear===w.year&&p.blocks>=2?'Beide trainingsblokken voor dit seizoen zijn besteed.':!trainable.length?'Alle eigenschappen zijn volledig ontwikkeld.':team.cash<trainingFee(p)?'Onvoldoende clubgeld voor deze training.':!modWorldLicence.permit11(w,team,'project',trainingFee(p),0).ok?'De club mag dit trainingsblok financieel niet aangaan.':'';
+  const pressure=!w.training&&!reason&&!w.custom&&!isOwnerDesk42()&&
+   modWorldFinance.payPressure44(w,team,null,{fee:trainingFee(p)});
   const training=w.training?'<p>'+esc(w.training.name)+' · '+esc(attributes[w.training.attr])+' · rapport '+dateLabel(w,w.training.due)+'</p>'+
    (w.training.trained21!=null?quiet('Tot nu toe · '+w.training.trained21+' sessies · '+w.training.rest21+' rustmomenten'):''):reason?quiet(reason):
    label('Train vier weken','<select id="trainattr">'+options(trainable,'aim')+'</select>')+
+   (pressure?'<p class="warning17">'+esc(modUiAccounts.payText44(pressure))+' Je kunt de training uitstellen.</p>':'')+
    btn('train:'+v,'Training boeken · '+cash(trainingFee(p)))+
    quiet('Zeven mogelijke sessies. Elke uitgevoerde oefening telt direct en vervangt die dag de gewone oefening van deze vaardigheid. Bij overbelasting, een interland of blessure gaat herstel voor. Vooruitgang is onzeker.');
   const places=team.roster.map((q,i)=>[String(i),(i<5?'Basis ':'Bank ')+(i+1)+' · '+q.name]);

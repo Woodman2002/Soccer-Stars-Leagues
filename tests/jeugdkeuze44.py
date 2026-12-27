@@ -1,0 +1,84 @@
+"""Vergelijk een eerste profcontract van één en drie jaar vóór ondertekening."""
+from pathlib import Path
+from shutil import which
+from subprocess import check_output
+from tempfile import TemporaryDirectory
+import json
+from playwright.sync_api import sync_playwright,expect
+from coach_upgrade import install,export,DIST,ZIP
+from facilities import tap
+
+def trial(browser,folder):
+    backup=folder/'jeugd.json'
+    facts=json.loads(check_output(['node','--input-type=module','-e',"""
+import {engine} from './tests/bundle.mjs';
+import {writeFileSync} from 'node:fs';
+const {world_career:C,world_finance:F,talent29:T}=await engine();
+const w=C.createWorld('c93',23901),t=w.teams.c93;
+w.day=1;C.academy14.open(w);w.day=2;t.cash=22.01;t.licenceYear9=w.year;
+const p=T.list(w,t).find(a=>a.id==='p1gdhs1u-0');
+const q=y=>F.payPressure44(w,t,p,T.ask(w,t,t,p,1.424,y));
+console.log(JSON.stringify({id:p.id,name:p.name,one:q(1),three:q(3)}));
+writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
+""",str(backup)]))
+    assert facts['one'] is None and facts['three']['peak']==1.999,facts
+    ident=facts['id']
+    with install(browser,ZIP,touch=True) as page:
+        page.set_default_timeout(20000)
+        with page.expect_file_chooser() as picker:tap(page,"import")
+        picker.value.set_files(backup)
+        page.locator('.hero31 [data-act^="load:"]').first.tap()
+        expect(page.locator(".bar15")).to_contain_text("Darmstadt")
+        def open_card():
+            tap(page,'tab:Menu')
+            tap(page,'go15:Scout:')
+            tap(page,'go15:Scout:Jeugd')
+            tap(page,'academy14:inspect:'+ident)
+            expect(page.locator('#sheet')).to_contain_text(facts['name'])
+        open_card()
+        block=page.locator('#preview29')
+        send='academy14:send:'+ident
+        page.locator('#wage29').fill("1424")
+        for width,height in [(320,568),(568,320),(390,844)]:
+            page.set_viewport_size(dict(width=width,height=height))
+            for years in ['1','3']:
+                page.locator('#length29').select_option(years)
+                if years=='3':
+                    expect(block).to_contain_text('Op dag 17 kom je naar verwachting')
+                    expect(block).to_contain_text('1.999 tekort')
+                else:
+                    expect(block).not_to_contain_text('Op dag 17 kom je naar verwachting')
+                expect(page.locator('[data-act="'+send+'"]')).to_be_enabled()
+                assert block.evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+        tap(page,send)
+        expect(page.locator('#sheet')).not_to_be_visible()
+        assert page.reload().from_service_worker
+        page.locator('.hero31 [data-act^="load:"]').first.tap()
+        open_card()
+        expect(block).to_contain_text('Je voorstel ligt al bij de speler')
+        expect(block).not_to_contain_text('Ook je andere biedingen')
+        expect(block).to_contain_text('1.999 tekort')
+        page.locator('#length29').select_option('1')
+        expect(block).not_to_contain_text('Op dag 17 kom je naar verwachting')
+        tap(page,send)
+        expect(page.locator('#sheet')).not_to_be_visible()
+        tap(page,'tab:Overzicht')
+        state=export(page,folder/'na.gz')
+        t=state['teams']['c93']
+        def find(x):
+            if isinstance(x,list):
+                for v in x:yield from find(v)
+            elif isinstance(x,dict):
+                if x.get('id')==ident and 'race29' in x:yield x['race29']
+                for v in x.values():yield from find(v)
+        groups=list(find(state))
+        assert t['cash']==22.01 and len(groups)==1,(t['cash'],groups)
+        offers=groups[0]['offers']
+        assert len(offers)==1 and offers[0]['fee']==1 and offers[0]['years']==1 and offers[0]['weekly']==1.424,offers
+        print('Darmstadt · Julian Walter · 3 jaar geeft € 1.999 tekort op dag 17, 1 jaar is gedekt. Ook offline één gewijzigd bod, nog geen afschrijving.',flush=True)
+
+if __name__=='__main__':
+    with TemporaryDirectory(dir=DIST) as temp,sync_playwright() as pw:
+        browser=pw.chromium.launch(executable_path=which('chromium'))
+        try:trial(browser,Path(temp))
+        finally:browser.close()

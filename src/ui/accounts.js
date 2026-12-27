@@ -123,8 +123,12 @@ function scenario42(w,t,plan,next,terms,p){
   label9('Geschatte eindpositie',t.division===4?'Wachtkamer':String(o.place).replace('.',','))+
   row('Europa ontvangen dit jaar',o.received)+row('Europa ingeroosterd, nog te ontvangen',o.entry)+
   row('Resultaatpremies open duels tot',o.prize)+row('Bekerwinst open duels tot',o.cup)+
-  row('Plaatsing volgend jaar bevestigd',o.known)+row('Europese herhaling, schatting',o.repeat)+
-  '<p>Een bevestigde plaats vervangt voor dat jaar de herhalingsraming. Alleen gespeelde wedstrijden leveren prijzengeld op.</p>'+
+  (w.nextEntries41?
+   (o.known?row('Startgeld Europa volgend seizoen',o.known):label9('Volgend seizoen','Geen Europees ticket'))+
+   row('Europa in latere jaren, schatting',o.repeat)+
+   '<p>Voor volgend seizoen telt alleen het startgeld van je ticket. Zonder ticket rekenen we op € 0 uit Europa.</p>':
+   row('Europa volgend seizoen, schatting',o.repeat)+
+   '<p>De plaatsen zijn nog niet verdeeld. Dit bedrag kan ook op € 0 uitkomen.</p>')+
   row('Jaaropbrengst voorzichtig',o.cautious,true)+row('Jaaropbrengst verwacht',o.normal,true)+
   row('Jaaropbrengst optimistisch',o.ambitious,true)+row('Waarmee de club rekent',o.estimated,true)+
   row('Verschil rechten bij promotie',o.advance)+row('Verschil rechten bij degradatie',-o.setback)+

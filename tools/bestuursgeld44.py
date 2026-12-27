@@ -135,7 +135,7 @@ def dossier(x, t, board, following, after, trace, logs, moves, ledger, financial
         risk='tekort bij tegenval'
     else:
         risk='raming blijft gedekt'
-    # 'day' is the post-hearing snapshot. Do not mix in cash or a
+    # 'day' is the daily closing snapshot. Do not mix in cash or a
     # replacement team from the bankruptcy settlement as a recovery.
     failed = bool(d('failliet'))
     observations = [r for r in trace if not r[14] and (not failed or r[1]<(d('dag') or 173) or d('dag')==172)]
@@ -160,10 +160,14 @@ def dossier(x, t, board, following, after, trace, logs, moves, ledger, financial
         assert advance==euros(media['advance'])==euros(ledger['investor'])
         assert isinstance(media_day,int) and 2<=media_day<=media['until']
         changes.append((media_day,'voorschot op mediarechten',advance))
+    refunds = [e for e in logs if e['event']=='cancel' and e['refund']>0 and not e['forced']]
+    for e in refunds:
+        if not (failed and e['day']==d('dag')):
+            changes.append((e['day'],'bouwrestitutie '+FACILITY[e['kind']],euros(e['refund'])))
     sale = [e for e in logs if e['event']=='sale' and e['ok']]
     for e in sale:
         what = 'verkoop '+FACILITY.get(e['before']['kind'],'gebouw')
-        if failed and e['day']==d('dag'):
+        if e.get('liquidating') or failed and e['day']==d('dag'):
             what='verkoop op dag uitspraak'
         changes.append((e['day'],what,euros(e['receipt']['price'])))
     for p in postings:
@@ -391,7 +395,7 @@ def report(data, end):
         if case[key]:
             text.append(f"**{title} van {eurotext(case[key])}.** "+example(case))
     text.extend(['## Wat volgde op financiële druk?',
-        'Druk begint op de eerste peiling met een negatieve kas na open loon of ten minste een waarschuwing. Dit kan bij een gedekte roodstand voorkomen. De eerste zichtbare maatregel is een nieuwe lening, een geboekt voorschot op mediarechten, betaalde uitstroom van een speler, verkoop van een voorziening of een lager budget voor onderhoud, zorg of opleiding. Een verkoop op de dag van een uitspraak telt niet als vrijwillige herstelpoging. Bij de voorzieningen kan een peiling de wijziging later tonen dan de beslisdag. Het tijdsverband bewijst geen opzet.',
+        'Druk begint op de eerste peiling met een negatieve kas na open loon of ten minste een waarschuwing. Dit kan bij een gedekte roodstand voorkomen. De eerste zichtbare maatregel is een nieuwe lening, een geboekt voorschot op mediarechten, betaalde uitstroom van een speler, terugbetaling na vrijwillige bouwstop, verkoop van een voorziening of een lager budget voor onderhoud, zorg of opleiding. Een verkoop op de dag van een uitspraak telt niet als vrijwillige herstelpoging. Bij de voorzieningen kan een peiling de wijziging later tonen dan de beslisdag. Het tijdsverband bewijst geen opzet.',
         'Herstel vraagt op een latere dag een niet-negatieve kas, geen open loon en hoogstens het niveau volgen. Terugval is een latere herhaling van druk binnen hetzelfde seizoen. Niet ieder jaar bevat na een eerste signaal nog een waarneming. De boedelkas en het herstartkrediet gelden niet als herstel van de oude organisatie.'])
     deposits = [r for r in data if r['voorschot_media']]
     early_deposits = [r for r in deposits if r['dag_media']==2]

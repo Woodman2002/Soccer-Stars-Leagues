@@ -2052,9 +2052,14 @@ function outlook42(w,t,base,sponsor,pending41){
  const setback=t.division<4?Math.max(0,marketIncome(w,t,t.division,true)-marketIncome(w,t,t.division+1,true)):0;
  const upside=advance*form**3,downside=setback*(1-form)**3;
  const cupEstimate=((ledger?.cup||0)+(f.cup||0))/(ledger?2:1)*conviction;
- const ambitious=base+sponsor+gates+middle*8/4.5+Math.max(known,repeat)+cupEstimate+upside;
+ // Once the field is announced, a missed ticket is also information.
+ // None of the next-year scenarios may still sell last year's run.
+ // More distant seasons have no confirmed field yet.
+ const nextEurope=future==null?repeat:known;
+ const high=amount=>base+sponsor+gates+middle*8/4.5+amount+cupEstimate+upside;
+ const ambitious=high(nextEurope),laterHigh=high(repeat);
  const ordinary=base+sponsor+Math.min(gates,gates*reliability)+merit+cupEstimate+upside*risk-downside*(1-risk);
- const forecast=ordinary+(future==null?repeat:known);
+ const forecast=ordinary+nextEurope;
  const cautious=base+known-downside+Math.min(0,gates);
  const receipt=base+sponsor+gates+merit+received+entry+(f.cup||0)+expected;
  const appetite=risk*(board.immediate??.5);
@@ -2063,7 +2068,7 @@ function outlook42(w,t,base,sponsor,pending41){
   confidence:conviction,advance:round9(advance),setback:round9(setback),cautious:round9(cautious),
   normal:round9(forecast),ambitious:round9(ambitious),estimated:budget(forecast),
   movement:[-downside,upside*risk-downside*(1-risk),upside],
-  later:budget(ordinary+repeat,cautious-known,ambitious-Math.max(0,known-repeat))};
+  laterHigh:round9(laterHigh),later:budget(ordinary+repeat,cautious-known,laterHigh)};
 }
 // Estimate the difference registration could make. The unregistered
 // club still pays its own overhead. Only the extra costs are deducted
@@ -2582,7 +2587,7 @@ function commitment42(w,t,p=null,terms={},budget,through43=1){
   const openingVenture=Math.max(0,upside-windfall-cash)*risk*ambition;
   cash=round9(cash+margin-instalments);
   downside=round9(downside+(t.pending22?0:renewal44)+outlook.cautious-(i>1?outlook.known:0)-fixed-payroll-instalments);
-  upside=round9(upside+(t.pending22?0:renewal44)+outlook.ambitious-(i>1?Math.max(0,outlook.known-outlook.repeat):0)-fixed-payroll-instalments);
+  upside=round9(upside+(t.pending22?0:renewal44)+(i>1?outlook.laterHigh:outlook.ambitious)-fixed-payroll-instalments);
   rows.push({year:w.year+i,dayOne44,annual:round9(annual),payroll:round9(payroll),fixed,income:planned,
    instalments,option:round9(option),conditional:round9(bonuses+(conditional.get(i)||0)),cash,downside,upside,cover});
   const previous=delta;
@@ -2659,7 +2664,12 @@ function liveOffers44(w,buyer,except=null){
   held+=Math.max(0,(o.sign||0)-(other?.fee||0));
   futurePay+=Math.max(0,(o.weekly||0)-(other?.weekly||0));
  }
- return {pledges,preBids,held:round9(held),heldPay:round9(heldPay),heldLater,
+ const school=talent29.schoolBids44(w,buyer,except);
+ if(school)for(const bid of school){
+  held+=bid.fee;
+  heldPay+=bid.weekly;
+ }
+ return {pledges,preBids,school,held:round9(held),heldPay:round9(heldPay),heldLater,
   delayedPay:round9(delayedPay),futurePay:round9(futurePay)};
 }
 function payPressure44(w,t,p=null,terms={},offers=null){
@@ -2667,7 +2677,7 @@ function payPressure44(w,t,p=null,terms={},offers=null){
     w.finished||closed11(w,t)||w.day>=end16(w))return null;
  const D=modWorldDeals,now=D.portion11(w),fee=terms.fee||0;
  if(!fee&&(!p||terms.summer42||terms.renew&&terms.weekly<=wage(p)))return null;
- const {held=0,heldPay=0,delayedPay=0}=offers??liveOffers44(w,t,p?.id);
+ const {held=0,heldPay=0,delayedPay=0,school}=offers??liveOffers44(w,t,p?.id);
  const through=Math.max(17,D.payDay11(w,Math.floor(now*52+1e-8)+1));
  const bills=w.globe20?.bills||[];
  let instalments=0,claims=false;
@@ -2676,13 +2686,19 @@ function payPressure44(w,t,p=null,terms={},offers=null){
   if(x.from===t.id&&!x.estate22&&(x.year<w.year||(x.day??1)<=through))claims=true;
  }
  const rows=[{year:w.year,remaining:true,instalments,without:0,cash:0}];
- const calendar=paymentCalendar43(w,t,p,terms,{rows,today:t.cash-fee},through)[0];
+ const calendar=paymentCalendar43(w,t,p,terms,{rows,today:t.cash-fee,school},through)[0];
  let first=null,worst=null;
  for(const e of calendar.events){
   if(e.kind==='opening'&&!e.due44)continue;
   const income=claims?modWorldLicence.liquidClaims43(w,w.year,e.day,true).get(t.id)||0:0;
   const until=D.portion11(w,e.day);
   let buffer=income-held-52*heldPay*Math.max(0,until-now);
+  // A school pays only at acceptance. The pupil's existing response
+  // date can change on a new approach. Re-read it at the next decision.
+  if(school)for(const bid of school){
+   if(e.day<bid.day)buffer+=bid.fee;
+   buffer+=52*bid.weekly*Math.max(0,Math.min(until,D.portion11(w,bid.day))-now);
+  }
   // A deferred transfer pays its deposit now, wages only from day 164.
   if(delayedPay)buffer+=52*delayedPay*Math.max(0,Math.min(until,D.portion11(w,164))-now);
   for(const a of t.unpaid22||[])if(a.settlement34&&
@@ -2737,6 +2753,10 @@ function paymentCalendar43(w,t,p=null,terms={},preview=null,through=null){
    opening+=x.fee;
    debit(x.due,0,x.fee);
   }
+  if(now&&plan.school)for(const bid of plan.school)if(bid.fee){
+   const item=dates.get(bid.day)||{amount:0,extra:0};
+   item.pending44=true;dates.set(bid.day,item);
+  }
   const licence=now?licenceDue42(w,t):licenceCost42;
   debit(now&&w.day>1?end:1,licence);
   let balance=row.instalments;
@@ -2777,9 +2797,9 @@ function paymentCalendar43(w,t,p=null,terms={},preview=null,through=null){
   for(const [day,x] of [...dates].sort(([a],[b])=>a-b)){
    if(through!=null&&day>through)break;
    opening-=x.amount+x.extra;base-=x.amount;
-   if(day===start||x.amount||x.extra||x.expired44){
+   if(day===start||x.amount||x.extra||x.expired44||x.pending44){
     record(day,day===start?'opening':'invoice',opening+running,base+unchanged);
-    if(through!=null)events.at(-1).due44=!!(x.amount||x.extra||x.expired44||unpaid11(t));
+    if(through!=null)events.at(-1).due44=!!(x.amount||x.extra||x.expired44||x.pending44||unpaid11(t));
    }
    if(!x.week)continue;
    const fraction=x.week/52;

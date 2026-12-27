@@ -28,10 +28,12 @@ test('P1. Het bonafide annuleringsrecht dekt de opeisbare schuld voordat een boe
  assert.equal(quote.property,23);
  assert.equal(quote.freed44,1289);
  assert.equal(quote.total,money(quote.cancel44+quote.freed44+quote.property));
+ assert.ok(t.watch11.level>=2);
  assert.ok(G.cancel(w,t,'stand'));
  assert.equal(t.cash,money(quote.cancel44-100));
  assert.equal(G.cancel(w,t,'stand'),false);
- assert.ok(V.recheck44(w,t));
+ assert.equal(w.decisions11.filter(x=>x.action==='clear'&&x.id===t.id&&x.day===w.day).length,1);
+ assert.equal(V.recheck44(w,t),false);
  assert.equal(V.banned(t,w.year),false);
  assert.equal(V.report11(w,t).recovery43.cancel44,0);
  assert.equal(V.report11(w,t).recovery43.property,1312);

@@ -18,6 +18,10 @@ function proposal12(w,t){
  const budget=(cautious+(free-cautious)*(board.risk??.5))*((board.investment??.5)*.11+.045);
  if(!(budget>0))return null;
  const rng=random(hash([w.seed,w.year,w.day,t.id,'ontwikkelgesprek'].join('/')));
+ // The coach can postpone a voluntary block. Compare only the added
+ // pressure on dated payments, including still-open recruiting offers.
+ // Reuse a quote only for the same cost within this single decision.
+ const prices=new Map();
  let best=null,score=0;
  for(const p of t.roster){
   if(p.injuredUntil>w.day||p.fit<72||p.trainingYear===w.year&&p.blocks>=2||
@@ -42,7 +46,10 @@ function proposal12(w,t){
    const focus=Number(t.policy21?.focus===key)*.7+(key==='stamina'&&health.load>60?.35:0)
      +Number(key===(t.style>.6?'power':t.style<.4?'mass':'aim'))*.24;
    const priority=need+gap+focus+(rng()-.5)*(1.5-staff.management*.009);
-   if(priority>score){best={p,attr:key,fee};score=priority}
+   if(priority<=score)continue;
+   if(!prices.has(fee))prices.set(fee,modWorldFinance.payPressure44(w,t,null,{fee})?.penalty??0);
+   const net=priority-prices.get(fee);
+   if(net>score){best={p,attr:key,fee};score=net}
   }
  }
  return best;

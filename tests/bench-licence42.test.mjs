@@ -22,8 +22,11 @@ test('De bond heft een werkelijk verbod op na herstel. De jaaruitspraak blijft s
  const w=structuredClone(sample),t=w.teams.c169;
  dossier(w,t);
  // Het verkoopsaldo alleen is geen opheffing. De bond moet eerst oordelen.
- w.day=20;V.distress22(w);check(w,t,true);
+ w.day=20;check(w,t,true);
+ V.distress22(w);check(w,t,false);
+ assert.equal(w.decisions11.findLast(x=>x.id===t.id).day,20);
  w.day=21;V.distress22(w);
+ assert.equal(w.decisions11.filter(x=>x.id===t.id&&x.action==='clear').length,1);
  assert.equal(w.decisions11.findLast(x=>x.id===t.id).action,'clear');
  assert.equal(t.watch11,null);
  assert.equal(t.licence.action,'ban');

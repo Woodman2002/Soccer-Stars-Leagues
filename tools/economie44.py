@@ -90,7 +90,7 @@ estates={(x['year'],x['id']):x for x in history[-1]['estates']}
 opening={y:snap(y,'opening')['clubs'] for y in range(1,end+2)}
 active=opening[1]
 names={c:t['name'] for c,t in active.items()}
-yearly=[];cashrows=[];arrears=[];claims=[];sales=[];offers=[];assessments=[];trials=[];plans=[];contracts=[];alerts=[];schedules=[];entrants=[]
+yearly=[];cashrows=[];arrears=[];claims=[];sales=[];cancellations=[];offers=[];assessments=[];trials=[];plans=[];contracts=[];alerts=[];schedules=[];entrants=[]
 previous={};first_contract={};first_rate={};aggregate={};market_demand={}
 labels=['geen','volgen','waarschuwing','herstelplan','toezicht','uitgavenlimiet','verbod','punten','weigering','degradatie','failliet']
 for y in range(1,end+1):
@@ -158,7 +158,7 @@ for y in range(1,end+1):
                     exploitatie=euros(q['operating']),onderhoud=euros(q['maintenance']),staf=euros(q['staff']),speler_rest=euros(q['payroll']),
                     diensten=euros(q['relief42']),loonsteun=euros(q['wageAid42']),licentie=euros(q['licence']),
                     eerder_open=euros(entry['players']+entry['coach']),verschil_deelname=euros(compiled['difference'])))
-        sale_total=0
+        sale_total=exit_total=0
         for e in obs:
             event=e['event']
             if event=='review':
@@ -189,14 +189,21 @@ for y in range(1,end+1):
                     loon_betaald=public_figure(p,'paid'),verschil_onderhoud=public_figure(p,'saving'),verschil_exploitatie=public_figure(p,'operations'),
                     huur=public_figure(p,'rent'),service_afkoop=public_figure(p,'fee'),herbouw=public_figure(p.get('rebuild') or {},'cost'),
                     herbouw_dagen=(p.get('rebuild') or {}).get('days'),bezwaar=p.get('reason')))
+            elif event=='cancel':
+                cost,loss,refund=(euros(e[k]) for k in ('cost','loss','refund'))
+                assert cost==loss+refund and min(loss,refund)>=0,(y,c,e)
+                cancellations.append(dict(**common,dag=e['day'],gebouw=e['kind'],gestort=cost,kosten=loss,
+                    terugbetaald=refund,gedwongen=int(e['forced']),jaarafsluiting=int(e['closing'])))
             elif event in ('sale','settled') and e['ok']:
                 before=e['before'];site=before['site'];after=e['after'];receipt=e.get('receipt') or {}
                 amount=euros(receipt.get('price',0)) if event=='sale' else -euros(site['exit'])
                 if event=='sale':sale_total+=amount
+                else:exit_total-=amount
                 wages=euros(before['players']+before['coach']-e['players']-e['coach'])
                 assert abs(euros(before['cash'])+amount-wages-euros(e['cash']))<=1,(e,amount,wages)
                 sales.append(dict(**common,dag=e['day'],type=event,gebouw=before['kind'],voor=euros(before['cash']),ontvangst=amount,
-                    loon_betaald=wages,erna=euros(e['cash']),plaatsen=site['seats'],plaatsen_na=after['seats'],
+                    toezicht_voor=before.get('watch'),toezicht_na=e['watch'],gedwongen=e.get('liquidating'),
+                    jaarafsluiting=e.get('closing'),loon_betaald=wages,erna=euros(e['cash']),plaatsen=site['seats'],plaatsen_na=after['seats'],
                     onderhoud=euros(site['maintenance']),onderhoud_na=euros(after['maintenance']),huur_na=euros(after.get('rent',0)),
                     bouwrecht_na=euros(after.get('right',0)),steun=site.get('support'),steun_na=after.get('support'),
                     opnieuw_rood_dag=next((i[1] for i in r if i[1]>e['day'] and i[4]<0),None)))
@@ -214,6 +221,9 @@ for y in range(1,end+1):
             actions[new]+=1
         def v(key):return euros(b.get(key) or 0)
         def total(keys):return sum(v(k) for k in keys.split())
+        if initial.get('dayEnd'):
+            assert sale_total==v('liquidation'),(y,c,'liquidation',sale_total,v('liquidation'))
+            assert exit_total==v('serviceExit44'),(y,c,'serviceExit44',exit_total,v('serviceExit44'))
         # Fixed, league and commercial receipts booked once. Matchday trade
         # and admission advances live in the ordinary aggregate already.
         gate=total('gate merch9 goods9 catering37 event9')
@@ -361,7 +371,7 @@ for s in sales:
             s['later_rood']=y;break
     s.setdefault('later_rood',None)
 write('clubjaren',yearly);write('aansluiting',cashrows);write('betaalperiodes',arrears);write('schuldeisers',claims)
-write('transacties',sales);write('alternatieven',offers);write('herbeoordelingen',assessments)
+write('annuleringen',cancellations);write('transacties',sales);write('alternatieven',offers);write('herbeoordelingen',assessments)
 write('betaaldagen',plans);write('lonen',contracts);write('toezicht',alerts);write('inschrijfkas',trials)
 
 # Compare all residential levels, actual participants, and panels of the
@@ -618,7 +628,7 @@ parts=[
  'Een omslag meet de invloed van het bedrag op de geboekte eindkas bij verder dezelfde cijfers. Bij spelers omvat die post verkoop en verhuur. De berekening geeft geen vervangende selectie, geen ander onderhoud en geen bewijs dat een club anders zeker failliet ging. Een uitgave kan mede mogelijk zijn geworden door de eerdere verkoop.',
  '## Eerste betaling en herstel',
  table('Openingsverbod|Fit dag 17|Clubjaren|Geen duel|Failliet|Verbod bij inschrijving opgeheven',[cross(i,j) for i in [1,0] for j in [True,False]]),
- f"Er zijn {len(arrears)} aaneengesloten perioden met open loon binnen één boekjaar. Daarvan werden {sum(x['einde']=='voldaan' for x in arrears)} voor de jaargrens aantoonbaar ingelopen. Bij {sum(x['einde']=='voldaan' and x['dagen']<=7 for x in arrears)} gebeurde dat binnen zeven dagen. Bij {sum(x['loonrondes']>=2 for x in arrears)} stonden op minstens twee opeenvolgende betaaldagen bedragen open. Zie betaalperiodes44.csv voor eerste bedrag, piek, duur en eerste waargenomen volledige betaling per club en soort. De waarneming volgt de controle op een speldag. Een nog open periode wordt bij de boekgrens of boedel afgeknipt. Een bedrag dat op dezelfde dag is ontstaan en vóór de controle betaald, is hierin niet zichtbaar.",
+ f"Er zijn {len(arrears)} aaneengesloten perioden met open loon binnen één boekjaar. Daarvan werden {sum(x['einde']=='voldaan' for x in arrears)} voor de jaargrens aantoonbaar ingelopen. Bij {sum(x['einde']=='voldaan' and x['dagen']<=7 for x in arrears)} gebeurde dat binnen zeven dagen. Bij {sum(x['loonrondes']>=2 for x in arrears)} stonden op minstens twee opeenvolgende betaaldagen bedragen open. Zie betaalperiodes44.csv voor eerste bedrag, piek, duur en eerste waargenomen volledige betaling per club en soort. De duur volgt het saldo na de laatste transacties en wedstrijden van de dag. Een nog open periode wordt bij de boekgrens of boedel afgeknipt. Loon dat dezelfde dag alsnog is betaald geeft geen dag achterstand. De toestand bij een tussentijdse beoordeling staat afzonderlijk in het hersteldossier.",
  f"Van {len(futures)} begrotingen voor latere contractjaren hadden er {len(critical)} een niet-negatieve eindkas maar eerder een tekort. De prognose verdeelt vaste rechten over de 52 betaalweken en plaatst latere termijnen op hun vervaldag. Onzekere ontvangsten staan pas bij afsluiting. De club kan intussen alsnog middelen vinden. Zie betaaldagen44.csv.",
  '## Maatregelen en terugval',
  table('Maatregel|Begin of overgang|Clubs|Gedekt binnen jaar|Terugval dat jaar|Jaarbesluiten|Clubs bij jaargrens|Later opnieuw problemen',[statusline(k) for k in range(1,11)]),
@@ -645,7 +655,7 @@ parts=[
  table('Niveau|Paren|Gemiddeld|Mediaan|Laagste|Hoogste|Grootste meevaller|Zonder aanvullende prijzen',map(difference,levels)),
  'Realisatie is de vaste ontvangst zonder tijdelijke loonbijdrage, plus verdiensten voor de eindstand, netto competitieomzet, sponsoring en prijzengeld. Daarvan gaat dezelfde openingsraming af. De laatste kolom laat zien hoeveel overblijft wanneer werkelijk prijzengeld behalve de bij opening bekende Europese deelname buiten beschouwing blijft. Ook de openingsraming kan al een verwachte premie bevatten. Het is dus een gevoeligheid, geen zuivere schatting van een causale invloed. Bij een vroege uitspraak telt alleen de werkelijk verstreken tijd.',
  '## Geldstromen en besluiten per club',
- f"Alle {len(cashrows)} boeksloten zijn aangesloten met drie stappen. In aansluiting44.csv staan eerst de gewone ontvangsten en betalingen, met de dienstenbijdrage al van de kosten afgetrokken. Daarna volgen prijzen, overgang, transfers, depots en investeringen. Ten slotte rente, financiering, noodverkoop en afwikkeling. De afkoopsom voor stadionservice gaat eenmaal van de kas. Restverschillen tussen herberekend en geboekt slot zijn maximaal € {max(abs(r['verschil']) for r in cashrows)}. De kas bij de seizoenstart kan al afwijken van de boekopening. Nog te betalen en te ontvangen posten zijn balansgegevens.",
+ f"Alle {len(cashrows)} boeksloten zijn aangesloten met drie stappen. In aansluiting44.csv staan eerst de gewone ontvangsten en betalingen, met de dienstenbijdrage al van de kosten afgetrokken. Daarna volgen prijzen, overgang, transfers, depots en investeringen. Ten slotte rente, financiering, noodverkoop en afwikkeling. De ontvangsten uit verkoop en de afkoop van service in transacties44.csv zijn per clubjaar vergeleken met het jaarboek. De afkoopsom gaat eenmaal van de kas. Terugbetalingen bij een bouwstop verlagen de projectuitgaven. Restverschillen tussen herberekend en geboekt slot zijn maximaal € {max(abs(r['verschil']) for r in cashrows)}. De kas bij de seizoenstart kan al afwijken van de boekopening. Nog te betalen en te ontvangen posten zijn balansgegevens.",
  f"transacties44.csv bevat {len(sales)} geslaagde verkopen of afkopen. alternatieven44.csv bevat ook de afgewezen of niet beschikbare varianten per gebouw. herbeoordelingen44.csv toont krediet, overdraagbaarheid, beperkingen, opeisbare bedragen en termijnen vóór de wekelijkse toets. inschrijfkas44.csv vergelijkt de twee ramingen met dezelfde dan bekende inschrijvingen. reeksen44.csv bevat perioden op hetzelfde niveau. clubjaren44.csv en dossiers44.csv verbinden dit met wedstrijddeelname, nieuwe risico’s en het vervolg.",
  '## Gemiste programma’s en licentieweigeringen',
  table('Seizoen|Club|Opening|Fit 17|Verbod open|Jaarbesluit|Fit volgend jaar|Duels volgend jaar|Volgende uitspraak',

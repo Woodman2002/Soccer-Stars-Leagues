@@ -344,7 +344,8 @@ function loanDestinations(w,id,share=1,withOption=false){
    const fee=loanFee12(w,p,share,withOption,team,t);
    // No separate cash veto on the lender's screen. The exact terms,
    // including wage share, are checked by loanPermit11 below.
-   const prospect=modWorldRecruitment.report9(w,t,p),depth=modWorldRecruitment.view14(w,t);
+   const prospect=modWorldRecruitment.report9(w,t,p);
+   const depth=modWorldRecruitment.bidDepth44(w,t,modWorldRecruitment.view14(w,t),fee);
    const need=modWorldRecruitment.recruitmentNeed(t,depth);
    const {interest,place}=interest42(t,prospect,fee,need);
    const option=withOption&&interest>0?modWorldPrices.askingPrice(w,team,p,0,t):null;
@@ -659,7 +660,7 @@ function foregone42(w,t,p,depth=modWorldRecruitment.view14(w,t),need=modWorldRec
 }
 function tenant42(w,buyer,p,pact,terms,review){
  const {report,b,atRisk=0,chance}=review;
- const depth=review.depth??=modWorldRecruitment.view14(w,buyer);
+ const depth=review.depth??=modWorldRecruitment.bidDepth44(w,buyer,modWorldRecruitment.view14(w,buyer),terms.fee);
  const need=review.need??=modWorldRecruitment.recruitmentNeed(buyer,depth);
  const {interest}=interest42(buyer,report,terms.fee,need);
  if(interest<=0||terms.option&&!terms.agreed17)return {score:-Infinity};
@@ -716,7 +717,7 @@ function tenant42(w,buyer,p,pact,terms,review){
  // The current squad's own cash gap is not created by this arrival.
  // Compare the increment at pay dates even when the bench is full.
  const timing=unfunded?null:modWorldFinance.payPressure44(w,buyer,p,budget42(terms),
-  review.heldBids==null&&review.heldPay==null?null:{held:review.heldBids??0,heldPay:review.heldPay??0,delayedPay:review.delayedPay??0});
+  review.heldBids==null&&review.heldPay==null?null:{held:review.heldBids??0,heldPay:review.heldPay??0,delayedPay:review.delayedPay??0,school:review.school});
  return {score:unfunded?-Infinity:score-(timing?.penalty??0),loss,interest,burden,continuity,opportunity,resources,roomAfter,extra,unfunded,timing};
 }
 // Compare a concrete loan with keeping this contract. The wage does not

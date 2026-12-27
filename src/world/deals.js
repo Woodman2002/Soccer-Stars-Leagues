@@ -2659,12 +2659,17 @@ function loanSearch42(w){
   const answer=proposal(w,buyer,p,t,2,undefined,'loan');
   if(!answer?.willing)return null;
   const review=L.review42(w,t,buyer,p,prospect);
+  // Settlement starts with a fresh view. An earlier offer cannot grant
+  // credit, nor should a small positive balance hide a current quote.
+  depth=R.bidDepth44(w,buyer,depth);
+  if(need.depth!==depth)need={...need,depth};
   review.depth=depth;review.need=need;review.held=options?.held||0;
   // held can include payroll already in the calendar. Only concurrent
   // bids are an extra commitment there, with their own weekly amount.
   review.heldBids=options?.heldBids;
   review.heldPay=options?.heldPay;
   review.delayedPay=options?.delayedPay;
+  review.school=options?.school;
   const funds=R.spending44(buyer,depth,w)-modWorldFinance.dueNow42(w,buyer)-(options?.held||0);
   const also=options?.choices;
   if(also?.length){
@@ -2680,7 +2685,7 @@ function loanSearch42(w){
     review.options.push({fee,weekly:x.deal.weekly,score,competes:Math.max(0,score-Math.max(0,together))});
    }
   }
-  const build=need.build??R.building42(w,buyer,need,options?.heldBids,options?.heldPay);
+  const build=need.build??R.building42(w,buyer,need,options?.heldBids,options?.heldPay,options?.delayedPay,options?.school);
   let best,longTerm;
   function consider(terms,pact){
    if(!pact.ok||funds<L.upfront42(terms)+(options?.weeks??0)*wage(p)*terms.share)return;

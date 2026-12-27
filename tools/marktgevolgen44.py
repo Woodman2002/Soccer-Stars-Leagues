@@ -96,6 +96,63 @@ def match(risk, transfer):
             and num(risk['direct']) + num(risk['later']) == num(transfer['som']) + num(transfer['tekengeld']))
 
 
+# The registration stores the localized role label (deals.roles17).
+# An unknown role must fail the join rather than be inferred from the wage.
+ROLES = ('Jeugdspeler', 'Toekomstig talent', 'Reserve', 'Rotatiespeler',
+         'Belangrijke rotatiespeler', 'Basisspeler', 'Sleutelspeler', 'Sterspeler')
+
+
+def school_terms(src, y, school, stats):
+    """Match the actual answer to the last valid bid of this negotiation."""
+    open_bids, accepted, results = defaultdict(dict), defaultdict(dict), {}
+    with gzip.open(src / f'spelers44-{y}.jsonl.gz') as stream:
+        for line in stream:
+            # Skip large, unrelated logs such as complete youth cohorts.
+            if not any(k in line[:38] for k in (b'"bod"', b'"keuze"', b'"antwoord"')):
+                continue
+            n, d, tag, *fields = json.loads(line)
+            if n != y:
+                continue
+            if tag == 'bod':
+                p, t, origin, weekly, years, due, error, *more = fields
+                if not error:
+                    fee = more[0] if more else None
+                    open_bids[p][t] = d, origin, due, years, weekly, fee
+            elif tag == 'keuze':
+                p, t, years, weekly, fee, role, minutes, error, consent, *_ = fields
+                if not error and consent:
+                    accepted[p][t] = d, years, weekly, fee, role
+            elif tag == 'antwoord':
+                p, origin, t = fields[:3]
+                # A refusal and a loss to a competitor both close the round.
+                bid = open_bids.pop(p, {}).get(t)
+                choice = accepted.pop(p, {}).get(t)
+                contract = school.get((n, t, p, d))
+                if not contract:
+                    continue
+                stats['answers'] += 1
+                if not bid or not choice:
+                    stats['incomplete'] += 1
+                    continue
+                day, source, due, years, weekly, fee = bid
+                decision, duration, salary, bonus, role = choice
+                if source != origin or decision != d or due is None or not day <= d <= due:
+                    stats['date'] += 1
+                    continue
+                if (fee is None or (years, weekly, fee) != (duration, salary, bonus)
+                        or (years, round(weekly * 1000), round(fee * 1000)) !=
+                        (num(contract['jaren']), num(contract['loon_afspraak']), num(contract['tekengeld']))):
+                    stats['terms'] += 1
+                    continue
+                if not isinstance(role, int) or not 0 <= role < len(ROLES) or ROLES[role] != contract['toelichting']:
+                    stats['role'] += 1
+                    continue
+                assert (n, t, p, day) not in results
+                results[n, t, p, day] = {**contract, 'rol': role, 'route': 'jeugd'}
+                stats['same' if d == day else 'later'] += 1
+    return results
+
+
 def main(src, data, out):
     out.mkdir(exist_ok=True, parents=True)
     byclub = {(int(r['seizoen']), r['club']): r for r in read(data, 'clubbeleid-markt44')}
@@ -113,6 +170,10 @@ def main(src, data, out):
             deals[y, t, p, d].append(x)
     for x in read(data, 'markt43-verlengingen'):
         renewals[int(x['seizoen']), x['club'], x['speler'], int(x['dag'])].append(x)
+    school = {}
+    for x in read(data, 'markt43-afspraken'):
+        if x['handeling'] == 'Jeugdcontract' and (int(x['seizoen']), x['club']) in byclub:
+            school[int(x['seizoen']), x['club'], x['speler'], int(x['dag'])] = x
     for x in read(data, 'markt44-betaalrisico'):
         risks[int(x['seizoen']), x['club'], x['speler'], int(x['dag'])].append(x)
     contests = {}
@@ -128,18 +189,28 @@ def main(src, data, out):
             contests[y, t, p, d] = candidate[0], bidders
     linked, changed, rivals, registrations = [], [], [], []
     missing, offers = Counter(), Counter()
+    school_stats = Counter(contracts=len(school))
     for y in range(1, end + 1):
         print(f'Koppelingen S{y}', flush=True)
         fixtures, played, due, enrolled = history(src, y, build)
         names = {t: r['clubnaam'] for (n, t), r in byclub.items() if n == y}
         assert len(names) == 272
+        actual_bids = school_terms(src, y, school, school_stats)
         for (n, t, p, d), choices in risks.items():
             if n != y:
                 continue
             offers.update(q['soort'] for q in choices)
             exact, other = [], []
             for q in choices:
-                if q['soort'] == 'renew':
+                if q['soort'] == 'academy':
+                    r = actual_bids.get((n, t, p, d))
+                    if (r and num(r['loon_afspraak']) == num(q['weekloon'])
+                            and num(r['jaren']) == num(q['jaren']) and num(r['tekengeld']) == num(q['direct'])):
+                        if r['rol'] == num(q['rol']):
+                            exact.append((q, r))
+                        else:
+                            school_stats['different_role'] += 1
+                elif q['soort'] == 'renew':
                     for r in renewals[n, t, p, d]:
                         if q['rol'] != r['rol'] or q['jaren'] != r['nieuw_contract']:
                             continue
@@ -158,12 +229,14 @@ def main(src, data, out):
                 continue
             q, r = exact[0]
             peak = int(q['piekdag'])
+            signed = int(r['dag'])
+            assert d <= signed
             observed = due.get((t, peak), (None, None, None))
             risk = None if observed[0] is None else observed[0] + observed[1]
             linked.append([y, d, t, names[t], p, r['naam'], r.get('route', 'verlenging'), num(q['risico']),
                            num(q['kas']), num(q['direct']), num(q['weekloon']), num(q['aandeel']), num(q['aftrek']),
                            peak, num(q['zonder']), num(q['extra']), num(q['tekort']), *observed, risk,
-                           *person_use(played, t, p, d), byclub[n, t]['volgende_beschikbaar']])
+                           *person_use(played, t, p, signed), byclub[n, t]['volgende_beschikbaar'], signed, q['rol'], q['jaren'], int(signed <= peak and risk is not None)])
         for (n, t, p, d), (deal, bidders) in contests.items():
             if n != y:
                 continue
@@ -196,11 +269,11 @@ def main(src, data, out):
             registrations.append([y, t, names[t], len(old), len(ready), int(enrolled[t]), int(vital), len(bought), entrants,
                                   first and first[0], names.get(first[1]) if first else None, first and first[2], first and first[3],
                                   ', '.join(bought[p]['naam'] for p in used), byclub[y, t]['volgende_beschikbaar']])
-    write(out, 'marktrisico44', 'seizoen dag club clubnaam speler naam route risicobereidheid kas direct weekloon aandeel aftrek piekdag zonder extra tekort spelersachterstand trainerachterstand saldo achterstand starts invalbeurten minuten volgende_opening', linked)
+    write(out, 'marktrisico44', 'seizoen dag club clubnaam speler naam route risicobereidheid kas direct weekloon aandeel aftrek piekdag zonder extra tekort spelersachterstand trainerachterstand saldo achterstand starts invalbeurten minuten volgende_opening tekendag rol jaren piek_vergeleken', linked)
     write(out, 'marktpremie44', 'seizoen dag club speler jaren rol overwogen_premie overwogen_weekloon getekend_weekloon geraamd_extra piekdag', changed)
     write(out, 'marktduels44', 'seizoen dag speler naam route winnaar club indiening concurrent andere indiening_andere bieders starts invalbeurten minuten volgende_dag volgende_instroom onderling uitslag duel plaats gespeeld eindpositie eindpositie_andere', rivals)
     write(out, 'marktinschrijving44', 'seizoen club naam opening dag17 toegelaten nodig aantal personen eerste_duel tegenstander uitslag duel ingezet volgende_opening', registrations)
-    report(out, end, offers, linked, changed, rivals, registrations, missing)
+    report(out, end, offers, linked, changed, rivals, registrations, missing, school_stats)
 
 
 def examples(groups, key):
@@ -210,8 +283,11 @@ def examples(groups, key):
             yield max(rows, key=key)
 
 
-def report(out, end, offers, linked, changed, rivals, registrations, missing):
-    material = [r for r in linked if r[20] is not None]
+def report(out, end, offers, linked, changed, rivals, registrations, missing, school_stats):
+    material = [r for r in linked if r[20] is not None and r[25] <= r[13]]
+    early = [r for r in linked if r[25] > r[13]]
+    academy = [r for r in linked if r[6] == 'jeugd']
+    later = [r for r in academy if r[25] > r[1]]
     overdue = [r for r in material if r[20] > 0]
     clear = [r for r in material if r[20] == 0]
     overlaps = Counter((r[0], r[2], r[13]) for r in material)
@@ -224,7 +300,7 @@ def report(out, end, offers, linked, changed, rivals, registrations, missing):
     marginal = [r for r in registrations if not r[5]]
     reg_cases = list(examples([needed, marginal], lambda r: (bool(r[13]), r[7], -r[3])))
     decided = sum(offers.values())
-    parts = {'renew': ('Verlengen', ['verlenging']), 'deal': ('Vaste komst', ['koop', 'vrij']), 'loan': ('Huur', ['huur'])}
+    parts = {'renew': ('Verlengen', ['verlenging']), 'deal': ('Vaste komst', ['koop', 'vrij']), 'loan': ('Huur', ['huur']), 'academy': ('Eerste profcontract', ['jeugd'])}
     routes = [[title, offers[k], sum(r[6] in kinds for r in linked), sum(r[6] in kinds for r in material),
                sum(r[6] in kinds for r in overdue), sum(r[6] in kinds for r in clear)] for k, (title, kinds) in parts.items()]
     registrations_won = len({(r[0], r[1], r[2], r[5]) for r in rivals})
@@ -244,22 +320,28 @@ def report(out, end, offers, linked, changed, rivals, registrations, missing):
                  [f'S{r[0]} · {r[2]}', f'{r[3]} → {r[4]}', 'ja' if r[5] else 'nee', r[8] or 'geen',
                   f'd{r[9]} · {r[10]} · {r[11]}' if r[9] else 'geen', r[13] or 'geen', r[14]] for r in reg_cases]),
              'De werkelijke toelating komt uit de status ná controle. De vergelijking laat andere gebeurtenissen ongemoeid. Ze voorspelt geen alternatieve spelerskeuzes. Het verschil tussen de opening en de feitelijke controle bewijst op zichzelf geen verbetering ten opzichte van een oudere versie. Uit toelating en mislukking tonen we waar mogelijk het geval met inzet in de eerste wedstrijd en de meeste extra marktaanwinsten.',
-             '## Wat de club bij het tekenen al kon voorzien',
-             f'Voor {decided} verschillende voorstellen met extra druk op een betaaldag registreerde de waarnemer zowel het oude tekort als de meerlast. Deze voorstellen beslaan {len(linked) + sum(missing.values())} combinaties van club, speler en dag. Daarvan sluiten er {len(linked)} eenduidig aan op de vastgelegde voorwaarden van dezelfde dag. Bij {missing["ambigu"]} bleven meerdere mogelijke koppelingen over en bij {missing["unmatched"]} ontbreekt een overeenkomstige registratie op dezelfde dag.',
-             f'Voor {len(material)} eenduidige koppelingen is ook de toestand op de geraamde piekdag zelf bewaard. Daarvan hadden {len(overdue)} toen een openstaand spelers- of trainersloon en {len(clear)} geen van beide. Samen gaat het om {len(overlaps)} afzonderlijke clubdagen. De voorbeelden kiezen de grootste geraamde meerlast per afloop.',
-             table('Route|Varianten met extra tekort|Eenduidig gekoppeld|Piekdag gevonden|Loon open|Geen loon open', routes),
-             'Het aantal varianten en het aantal overeenkomsten hebben verschillende eenheden. Voorcontracten vallen buiten de koppeling met aansluitingen van dezelfde dag.',
+             '## Wat de club bij het voorstel al kon voorzien',
+             f'Voor {decided} verschillende voorstellen met extra druk op een betaaldag registreerde de waarnemer zowel het oude tekort als de meerlast. Deze voorstellen beslaan {len(linked) + sum(missing.values())} combinaties van club, speler en dag. Daarvan sluiten er {len(linked)} eenduidig aan op een overeenkomst met dezelfde voorwaarden. Bij {missing["ambigu"]} bleven meerdere mogelijke koppelingen over en bij {missing["unmatched"]} ontbreekt een overeenkomst die aan alle koppelvoorwaarden voldoet.',
+             f'Voor {len(material)} eenduidige koppelingen is ook de toestand op de geraamde piekdag bewaard en lag de ondertekening uiterlijk op die dag. Daarvan hadden {len(overdue)} toen een openstaand spelers- of trainersloon en {len(clear)} geen van beide. Het aantal afzonderlijke clubdagen is {len(overlaps)}. De voorbeelden kiezen de grootste geraamde meerlast per afloop.',
+             table('Route|Varianten met extra tekort|Eenduidig gekoppeld|Piekdag vanaf tekenen|Loon open|Geen loon open', routes),
+             'Het aantal varianten en het aantal overeenkomsten hebben verschillende eenheden. Voorcontracten vallen buiten deze vergelijking. Een eerste profcontract mag later zijn getekend dan de dag waarop de club het voorstel beoordeelde.',
+             f'De gevolgde clubs sloten {school_stats["contracts"]} eerste profcontracten. Het aantal overeenkomsten met een bod van dezelfde dag was {school_stats["same"]}, met een eerder bod {school_stats["later"]}. Bij {school_stats["contracts"]-school_stats["same"]-school_stats["later"]} ontbreekt een volledige overeenkomst tussen laatste geldige bieding, keuze, antwoord en vastlegging. Deze telling omvat ook voorstellen zonder betaaldruk.',
+             f'Bij {len(academy)} eenduidig gekoppelde eerste contracten met geraamde betaaldruk werd {len(later)} keer pas later getekend. Het aantal varianten dat afviel wegens een andere rol bij gelijk loon, premie en duur was {school_stats["different_role"]}. Het aantal koppelingen met een geraamde piek vóór ondertekening was {len(early)}. Die uitkomsten ontbreken in de vergelijking met werkelijk achterstallig loon.',
+             table('Jaar en club|Speler|Bod → handtekening|Jaren en rol|Weekloon en premie|Piekdag|Inzet na tekenen', [
+                 [f'S{r[0]} · {r[3]}', r[5], f'd{r[1]} → d{r[25]}', f'{r[27]} · {ROLES[int(r[26])]}',
+                  euro(r[10]) + ' en ' + euro(r[9]), f'd{r[13]}', f'{r[23]:.0f} min']
+                 for r in sorted(later, key=lambda a: -a[15])[:2]]),
              table('Club en dag|Speler|Kas toen|Piekdag|Tekort zonder + extra|Openstaand loon op die dag|Latere inzet', [
                   [f'S{r[0]} d{r[1]} · {r[3]}', r[5] + ' · ' + r[6], euro(r[8]), r[13],
                    euro(r[14]) + ' + ' + euro(r[15]), euro(r[20]), f'{r[21]} basis · {r[22]} inval · {r[23]:.0f} min']
                   for r in risk_cases]),
-             'Het geraamde tekort omvat ook andere verplichtingen. De feitelijke loonachterstand kan andere oorzaken hebben. Tussentijdse inkomsten, nieuwe uitgaven of een tweede contract kunnen het resultaat veranderen. Alleen waarnemingen op de piekdag zelf tellen mee. De inzet omvat uitsluitend officiële wedstrijden van die club na de beslisdag.',
+             'Het geraamde tekort omvat ook andere verplichtingen. De feitelijke loonachterstand kan andere oorzaken hebben. Tussentijdse inkomsten, nieuwe uitgaven of een tweede contract kunnen het resultaat veranderen. Alleen waarnemingen aan het einde van de piekdag tellen mee, na de markt en de wedstrijden. De eerdere stand bij de zitting staat apart. De inzet omvat uitsluitend officiële wedstrijden van die club na de dag van ondertekening.',
              f'Bij {len(changed)} andere besprekingen lag op dezelfde dag en bij dezelfde rol en duur precies één gelogde variant met premie die de betalingsdruk verhoogde. De getekende verlenging had geen premie.',
              table('Club en dag|Speler|Duur|Overwogen premie en weekloon|Weekloon zonder premie|Geraamde extra behoefte met premie', [
                  [f'S{r[0]} d{r[1]} · {r[2]}', r[3], f'{r[4]} jr', euro(r[6]) + ' en ' + euro(r[7]), euro(r[8]), euro(r[9])]
                  for r in sorted(changed, key=lambda x: -x[9])[:2]]),
-             'Bij verlenging en vaste komst moeten speler, dag, club, weekloon, rol, duur en vast bedrag overeenkomen. Voor huur koppelen we op dezelfde speler, dag, club, directe som en loonaandeel. Die laatste koppeling bewijst geen identieke koopclausules. Een afweging kan meermalen aan de orde komen. De telling voegt identieke waarnemingen samen. Voor de causale werking bij verder gelijke omstandigheden blijven de afzonderlijke tegenproeven nodig.',
-             'De koppelingen zijn na te lopen in marktduels44.csv, marktinschrijving44.csv, marktrisico44.csv en marktpremie44.csv. De achterliggende voorwaarden staan in markt44-betaalrisico.csv en de bijbehorende contract- en transactietabellen. Geld in de tabellen is in euro’s.']
+             'Bij een eerste profcontract telt de laatste geldige bieding in de ronde die tot de handtekening leidde. De raming van de club moet van de bieddag zijn. Het akkoord moet uiterlijk op de toenmalige deadline vallen. Speler, club, weekloon, looptijd, premie en rol komen overeen tussen raming en vastlegging. De raming gebruikt de vroegst mogelijke aanvaarding. Uitstel kan de feitelijke kosten verlagen. Bij verlenging en vaste komst moeten ook de twee dagen gelijk zijn. Voor huur koppelen we op dezelfde speler, dag, club, directe som en loonaandeel. Die laatste koppeling bewijst geen identieke koopclausules. Een afweging kan meermalen aan de orde komen. De telling voegt identieke waarnemingen samen. Voor de causale werking bij verder gelijke omstandigheden blijven de afzonderlijke tegenproeven nodig.',
+             'De koppelingen zijn na te lopen in marktduels44.csv, marktinschrijving44.csv, marktrisico44.csv en marktpremie44.csv. In marktrisico44 is dag de dag van de raming en tekendag die van de vastlegging. Alleen rijen met piek_vergeleken gelijk aan 1 tellen mee voor de vergelijking met achterstallig loon. De voorwaarden staan in markt44-betaalrisico.csv en de bijbehorende contract- en transactietabellen. Voor eerste profcontracten leveren de oorspronkelijke regels bod, keuze en antwoord in spelers44 de volgorde. Geld in de tabellen is in euro’s.']
     (out / 'marktgevolgen44.md').write_text('\n\n'.join(lines) + '\n', encoding='utf-8')
 
 

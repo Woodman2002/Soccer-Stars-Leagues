@@ -3,9 +3,10 @@
 import {journal44} from './posten44-audit.mjs';
 import {appendFileSync} from 'node:fs';
 import {gzipSync} from 'node:zlib';
-export function observeContinuity({licence,competitions,finance,players,facilities:G,deals,loans},w,dir){
+export function observeContinuity({licence,competitions,finance,players,facilities:G,deals,loans,abroad},w,dir){
  const journal=deals&&journal44({licence,finance,deals,loans},w,dir);
  const records=[],last=new Map(),evidence=new Map();
+ const dayEnd=!!abroad?.day42,works=new Map();
  // Keep the compact longitudinal table compatible. The secondary time line
  // captures rejected requests, counterfactuals and the terms immediately
  // before each sale. Serialize now, before the next mutation of the books.
@@ -20,6 +21,44 @@ export function observeContinuity({licence,competitions,finance,players,faciliti
    mode:g?.mode,academy:t.support35?.academy?.mode,medical:t.support35?.medical?.mode,
    maintenance:t.facilities?.maintenance,rental:g?.letting42?.rate,support:t.support20};
  }
+ // cancel() and considerBuilding() have local callers. The actual history
+ // entry gives the non-refundable cost, including work already completed.
+ // A project may have started last year. Never count a quote as a refund.
+ function projects(){
+  if(!G)return;
+  for(const t of Object.values(w.teams))if(t.construction){
+   works.set(t.id,{index:t.site37?.history?.length||0,costs:new Map(G.jobs(t).map(j=>[j.kind,j.cost]))});
+  }
+ }
+ function cancellations(t,forced=false){
+  const prev=works.get(t.id);
+  if(!prev)return;
+  const history=t.site37?.history||[];
+  while(prev.index<history.length){
+   const [,kind,type,,loss]=history[prev.index++];
+   if(type!=='cancel'||!prev.costs.has(kind))continue;
+   const cost=prev.costs.get(kind);
+   evidence44(t,'cancel',{kind,forced,cost,loss,refund:finance.round9(cost-loss),closing:!!w.finished});
+  }
+ }
+ function finishProjects(){
+  for(const id of works.keys())cancellations(w.teams[id]);
+  works.clear();
+ }
+ if(G){
+  const close=G.closeProjects;
+  G.closeProjects=function(world,t){
+   cancellations(t);
+   const result=close.apply(this,arguments);
+   cancellations(t,true);
+   return result;
+  };
+  const finish=licence.finishClosures22;
+  licence.finishClosures22=function(){
+   finishProjects();
+   return finish.apply(this,arguments);
+  };
+ }
  function documents(t){
   if(!G||t.insolvent22)return;
   const plan=finance.commitment42(w,t);
@@ -30,7 +69,7 @@ export function observeContinuity({licence,competitions,finance,players,faciliti
     downside:r.downside,dayOne:r.dayOne44,first,deepest,recovery:recovery?.day};
   });
   const property=Object.fromEntries(Object.keys(G.buildings).map(k=>[k,G.saleValue(w,t,k)]));
-  evidence44(t,'opening',{site:site(t),property,years,free:plan.free,reserved:plan.reserved,bank:finance.agree11(w,t),
+  evidence44(t,'opening',{dayEnd,site:site(t),property,years,free:plan.free,reserved:plan.reserved,bank:finance.agree11(w,t),
    role:!!t.policy21,roster:t.roster.map(p=>[p.id,p.age,p.contract,p.joined17,players.wage(p),
    p.loan?.owner,p.loan?.share,players.overall(p),p.coverSlot??null]),licence:t.licence});
  }
@@ -57,8 +96,10 @@ export function observeContinuity({licence,competitions,finance,players,faciliti
   const inner=G[method];if(!inner)continue;
   G[method]=function(...args){
    const [,t,kind]=args;
-   if(!t)return inner.apply(this,args);
-   const state={kind:kind||'stand',cash:t.cash,players:t.playerDue11||0,coach:t.salaryDue22||0,site:site(t)};
+   if(!t||w.teams[t.id]!==t)return inner.apply(this,args);
+   cancellations(t);
+   const state={kind:kind||'stand',cash:t.cash,players:t.playerDue11||0,coach:t.salaryDue22||0,
+    watch:t.watch11?.level||0,site:site(t)};
    const result=inner.apply(this,args);
    if(method==='saleTerms11'){
     const p=result;
@@ -66,11 +107,13 @@ export function observeContinuity({licence,competitions,finance,players,faciliti
      saving:p.saving,operations:p.operations42,rent:p.rent42,exit:p.exit44,rebuild:p.rebuild42,support:p.support42}:null});
    }else if(method==='serviceTerms44'){
     if(result)evidence44(t,'serviceQuote',{...state,terms:result});
-   }else evidence44(t,method==='emergencySale'?'sale':'settled',{before:state,ok:!!result,after:site(t),receipt:t.lastSale});
+   }else evidence44(t,method==='emergencySale'?'sale':'settled',{before:state,ok:!!result,after:site(t),
+    receipt:t.lastSale,liquidating:!!args[5]?.liquidating,closing:!!w.finished});
    return result;
   };
  }
  function record(stage){
+  if(stage==='before-close')projects();
   journal?.snapshot(stage);
   for(const t of Object.values(w.teams)){
    if(stage==='opening')documents(t);
@@ -81,7 +124,7 @@ export function observeContinuity({licence,competitions,finance,players,faciliti
     fit.length,signed.length,t.deadline22?.day??null,t.flows?.missions29||0,t.insolvent22||false];
    const f=t.flows||{};
    const signature=JSON.stringify([...facts,f.playerCost11,f.coachPaid11,f.liquidation,t.site37?.mode,t.site37?.history?.length]);
-   if(stage==='day'&&last.get(t.id)===signature&&w.day%7!==0)continue;
+   if(stage==='day'&&last.get(t.id)===signature&&w.day%7!==0&&w.day!==17)continue;
    last.set(t.id,signature);
    const snapshot=stage!=='day'||w.day%7===0||w.day===172;
    const b=snapshot&&!t.insolvent22?finance.budgetForecast(w,t):null;
@@ -100,8 +143,19 @@ export function observeContinuity({licence,competitions,finance,players,faciliti
  function watch(object,key,stage){
   const inner=object[key];
   object[key]=function(...args){
+   if(stage==='day')projects();
    before(stage);
+   const controls=stage==='day'&&dayEnd?Object.values(w.teams).filter(t=>t.watch11?.level>=2||t.playerDue11||t.salaryDue22)
+    .map(t=>[t,{cash:t.cash,watch:t.watch11?.level||0,players:t.playerDue11||0,coach:t.salaryDue22||0}]):null;
    const value=inner.apply(this,args);
+   if(controls){
+    for(const [t,pre] of controls){
+     cancellations(t);
+     evidence44(t,'hearing',{before:pre,insolvent:!!t.insolvent22,passes:w.day===18?t.commerce9?.money:undefined});
+    }
+    return value;
+   }
+   if(stage==='day')finishProjects();
    record(stage);
    if(stage==='registration'||w.day%14===0)flush();
    return value;
@@ -118,6 +172,21 @@ export function observeContinuity({licence,competitions,finance,players,faciliti
  }
  watch(licence,'distress22','day');
  watch(competitions,'registration22','registration');
+ // After the hearing, the board may cancel works, sell a facility or
+ // buy out service. Later transfers and gates can also settle wages.
+ // Keep a single daily closing balance, plus the separate decision log.
+ if(dayEnd){
+  const end=abroad.day42;
+  abroad.day42=function(world){
+   const result=end.apply(this,arguments);
+   if(world===w){
+    finishProjects();
+    record('day');
+    if(w.day%14===0)flush();
+   }
+   return result;
+  };
+ }
  if(!w.day)record('opening');
  return {flush,record};
 }

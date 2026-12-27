@@ -52,6 +52,14 @@ De bekerwinnaar krijgt de Europa League-plaats, ook vanuit een lagere divisie. S
 
 Onder de lijst kun je de vijf jaren, de voorlopige stand en de tv-markt bekijken. Bij 1,00 ontvangt een club in de hoogste divisie gemiddeld evenveel vast tv-geld als het gemiddelde van de acht competities. Je eigen afrekening toont hoeveel voor de club overblijft na een eventuele afspraak met een investeerder.
 
+In je meerjarenbegroting zie je of de plekken al verdeeld zijn. Tot die tijd is Europees geld voor volgend seizoen een schatting. Daarna telt alleen het startgeld dat bij je ticket hoort. Mis je Europa, dan blijft wat je dit jaar verdiende van jou. Voor het volgende seizoen rekent je club dan op € 0 uit Europa.
+
 ## Kan ik me die extra speler veroorloven?
 
 Controleer ook de dagen vóór je volgende inkomsten. Een speler zonder transfersom verdient nog steeds loon. Een premie bij ondertekening gaat direct van je rekening. Kijk bij een waarschuwing op welke dag het geld opraakt. Je kunt zelf beoordelen of een andere loonafspraak, een verkoop, wachten of het risico nemen bij jouw plan past. Na een betaalde scoutingsopdracht kan de ruimte voor een contract kleiner zijn.
+
+Dat geldt ook voor je jeugdspelers. Leg je een eerste profcontract voor, dan kan hij direct tekenen of nog even wachten. Kijk wat een korter of langer contract met je betalingen doet. Een voorstel dat nog bij hem ligt, telt mee bij de waarschuwing voor een volgende uitgave. Pas bij akkoord betaal je het tekengeld. Ook bij extra training zie je wat er op de betaaldag kan misgaan. Je kunt zelf besluiten de training uit te stellen.
+
+## Kan ik na een achterstand weer zelf kiezen?
+
+Zodra je daadwerkelijk hebt betaald, kan de bond beperkingen opheffen. Kijk daarna opnieuw welke afspraken je kunt maken of beëindigen. Een verwachte verkoop is nog geen ontvangst. Een eerder opgelegde puntenstraf blijft staan.
