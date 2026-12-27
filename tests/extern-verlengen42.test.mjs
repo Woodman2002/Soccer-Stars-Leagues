@@ -66,7 +66,8 @@ test('Gelijktijdige vacatures houden rekening met betere kandidaten en de prijs 
 });
 test('Een echt beter aanbod verhoogt de inzet voor behoud, een onbetaalbare belofte doet dat niet',()=>{
  const bids=[];
- for(const funded of [false,true]){
+ for(const situation of ['no-room','cash','receipts']){
+  const funded=situation!=='no-room';
   const {w,t,players:[p]}=club();
   w.globe20.nations.nSEN=structuredClone(sample.globe20.nations.nSEN);
   const rival=B.employer42(w,'extSEN');
@@ -76,19 +77,26 @@ test('Een echt beter aanbod verhoogt de inzet voor behoud, een onbetaalbare belo
   rival.cash=rival.opening42=20000;rival.receipts42=10000;
   const q=B.contract42(w,rival,null,p);
   assert.ok(q.willing);
+  const salary=money(3*q.weekly);
   w.expiring42=[{id:p.id,from:t.id,to:rival.id,year:w.year,day:88,fee:0,years:q.years,
-   weekly:money(3*q.weekly),role:q.role,sign:q.fee,expiry:true}];
-  // Both can pay the signing fee. Only the better funded employer
-  // can also cover the first year's salary when free agents sign.
-  if(!funded)rival.cash=rival.opening42=money(q.fee-rival.receipts42+fixed.reduce((s,x)=>s+52*Q.wage(x),0));
+   weekly:salary,role:q.role,sign:q.fee,expiry:true}];
+  // The cash-poor employers both end with exactly the signing fee.
+  // Only one of them has receipts left after paying the incumbents.
+  const payroll=money(fixed.reduce((s,x)=>s+52*Q.wage(x),0));
+  if(!funded)rival.receipts42=payroll;
+  if(situation!=='cash')rival.cash=rival.opening42=money(q.fee-rival.receipts42+payroll);
   const bid=D.bid42;
   D.bid42=(...args)=>{
    const reply=bid(...args);
-   if(args[2]===p)bids.push([args[5].urgency,reply.weekly]);
+   if(args[2]===p){
+    assert.equal(B.preRoom42(w,rival).annual>=money(q.fee+52*salary),funded);
+    bids.push([args[5].urgency,reply.weekly]);
+   }
    return reply;
   };
   try{B.close42(w)}finally{D.bid42=bid}
   assert.ok(!rival.roster.includes(p));
+  if(situation!=='cash')assert.equal(rival.cash,q.fee);
   if(funded){
    assert.equal(t.fees42,0);assert.ok(w.free.includes(p));
    assert.equal(p.prior20.club,t.id);
@@ -96,5 +104,6 @@ test('Een echt beter aanbod verhoogt de inzet voor behoud, een onbetaalbare belo
    assert.equal(rival.cash,q.fee);assert.ok(t.roster.includes(p));
   }
  }
+ assert.equal(bids.length,3);assert.deepEqual(bids[2],bids[1]);
  assert.equal(bids[0][0],0);assert.ok(bids[1][0]>0);assert.ok(bids[1][1]>bids[0][1]);
 });
