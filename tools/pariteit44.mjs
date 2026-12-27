@@ -54,12 +54,16 @@ try{
   ref.fixtures=[];
   for(const [h,away] of [['c0','c1'],['c2','c3'],['c4','c5']])
    a.competitions.fixture(ref,18,h,away,'league','Nederland/0');
-  for(const p of ref.teams.c5.roster.slice(4))p.injuredUntil=28;
+  // In the fund fixture an arriving fifth player can legally replace
+  // a missing starter. Mark the entire original squad unavailable in
+  // that copy only. No such setup exists in a measured career.
+  for(const p of ref.teams.c5.roster.slice(funds?0:4))p.injuredUntil=28;
  }
  const opt={until:18,stop:false},startGames=performance.now();
  a.C.advance(w,opt);
  await b.C.advanceInBatches(v,opt,pool.batch);
  report('twee duels en één uitval',performance.now()-startGames);
+ console.log('Duelcontrole',w.fixtures.slice(0,3).map(f=>[f.h,f.a,!!f.forfeit14,!!f.stats]));
  assert.ok(w.fixtures[2].forfeit14&&w.fixtures.slice(0,2).every(f=>f.stats));
  for(const ref of [w,v]){
   ref.day=172;ref.finished=true;ref.fixtures=[];

@@ -53,7 +53,7 @@ def results():
  return prior,extra
 titles={
  'investeerders44':'Beleggers · aanbod, keuze en afdracht','veldverhuur44':'Gemeente · uren en netto veldhuur','fondsbalansen44':'Vermogen per fondsland',
- 'jaarcontrole44':'Jaarcontrole · aansluiting en prestaties','register44':'Clubregister','clubbeleid-geld44':'Bestuur · kas en financiële ruimte','clubbeleid-markt44':'Bestuur · selectiekeuzes','clubbeleid-veld44':'Bestuur · feitelijke inzet',
+ 'kredietbesluit44':'Leningen per bedrag en betaaldag','rolverschillen':'Krediet bij gelijk sponsorvoorstel','jaarcontrole44':'Jaarcontrole · aansluiting en prestaties','register44':'Clubregister','clubbeleid-geld44':'Bestuur · kas en financiële ruimte','clubbeleid-markt44':'Bestuur · selectiekeuzes','clubbeleid-veld44':'Bestuur · feitelijke inzet',
  'beleid-trainers44':'Trainerwisselingen','beleid-inzet44':'Inzet en salaris per speler','roosters44':'Competitieplanning en marktniveau','europanetto44':'Europese opbrengst per club',
  'competities43-landen':'Coëfficiënten en nieuwe tickets','competities43-europaduels':'Premies per ronde','competities43-campagnes':'Begroting en Europees vervolg',
  'recettes44':'Opbrengsten per clubjaar','postenboeken44':'Hoofdsom, rente en aflossingen','postenfacturen44':'Factuur en afwikkeling','postenregels44':'Individuele boekingen',
@@ -77,6 +77,7 @@ titles={
 }
 legends={
  'investeerders44':'Een bod staat bij het jaar waarin het werd uitgebracht. De werkelijke opbrengst van het fonds is dezelfde afdracht die de club het volgende jaar betaalt. Een lege afrekening kan nog openstaan.',
+ 'kredietbesluit44':'Gerichte proeven in euro. De eigenaar tekent in een aparte kopie. De kolom werkelijke opname AI toont de eigen beslissing van het bestuur bij deze proef. De mogelijke lening hoeft niet te zijn aangevraagd.',
  'verstek44':'In de elf eerdere regels blijft een ontbrekende tegenstander of score onbekend. Filter op herkomst om alleen de eerdere gevallen te zien.',
  'register44':'Van de ene opening naar de volgende. Eén rij per club en jaar.',
  'landniveau44':'De vaste groep volgt de clubs uit S1. De actuele groep gebruikt de opening van het desbetreffende seizoen.',
@@ -132,7 +133,7 @@ def main():
  ('beleid','Clubbeleid',[data/'bestuur44.md',data/'bestuursproef44.md',data/'beleid-geld44.md',data/'beleid-markt44.md',data/'beleid-veld44.md']),
  ('financien','Geld en herstel',[data/'economie44.md',data/'posten44.md',notes('fin')]),
  ('financiering','Gemeente en beleggers',[data/'keuze-belegger.md',data/'financiering44.md']),
- ('krediet','Krediet',[data/'krediet-na.md', (docs/'44/prioriteit-krediet.md').read_text().split('## Rekenproef')[-1].join(['## Rekenproef',''])]),
+ ('krediet','Krediet',[data/'krediet-na.md',data/'banktoets44.md', (docs/'44/prioriteit-krediet.md').read_text().split('## Rekenproef')[-1].join(['## Rekenproef',''])]),
  ('loopbanen','Clubontwikkeling',[data/'loopbanen44.md',data/'clubs-na.md']),
  ('markt','Transfers',[data/'markt44.md',notes('markt')]),
  ('generaties','Spelers',[data/'spelers44.md',notes('spelers')]),

@@ -26,13 +26,13 @@ De gevolgen voor de andere partij staan in opening-cash42. Op dag 26 wil PSV Tar
 
 In de korte vergelijking van twee builds werden alleen de zoekrondes van MVV op dag 0 tot en met 4 uitgevoerd op identieke kopieën met twee spelers en dezelfde contacten. Dit is geen doorlopende kalenderproef. In elk geval leverden een opwarmronde en vijf herhalingen identieke uitkomsten op per versie. Processortijden omvatten de vijf zoekdagen, exclusief het maken van de kopie.
 
-| Openingskas | Berekeningen 2.43 → 2.44 | Kandidaten | Verschillende uitkomsten¹ | Spelers na dag 4 | Mediane CPU-tijd in ms |
-|---|---|---|---|---|---|
-| € 3.000 | 106 → 106 | 32 → 39 | 64 → 72 | 4 → 4 | 75 → 58 |
-| € 20.000 | 94 → 79 | 32 → 36 | 53 → 55 | 4 → 6 | 39 → 57 |
-| € 80.000 | 92 → 75 | 31 → 34 | 49 → 49 | 5 → 6 | 52 → 47 |
+| Openingskas | Berekeningen 2.43 → 2.44 | Kandidaten | Verschillende uitkomsten¹ | Spelers na dag 4 |
+|---|---|---|---|---|
+| € 3.000 | 106 → 106 | 32 → 39 | 64 → 72 | 4 → 4 |
+| € 20.000 | 94 → 79 | 32 → 36 | 53 → 55 | 4 → 6 |
+| € 80.000 | 92 → 75 | 31 → 34 | 49 → 49 | 5 → 6 |
 
-¹ Persoon, geboden of besproken loon, afwijzingscategorie en duur. Dezelfde uitkomst kan andere informatie verbergen. De vijf tijdmetingen per geval staan in marktproef44-voor.json en marktproef44-na.json. Variatie, opwarming van de JavaScript-motor en de kleine steekproef verhinderen een algemene snelheidsconclusie. Bij € 20.000 nam de gemeten mediane tijd toe.
+¹ Persoon, geboden of besproken loon, afwijzingscategorie en duur. Dezelfde uitkomst kan andere informatie verbergen. De vijf processortijden en de mediaan per geval staan in de onderzoekmap in `data/marktproef44-voor.json` en `data/marktproef44-na.json`. De laatste herhaling staat ook in `controles/definitief/marktproef44.log`. De tijden verschillen per herhaling door onder meer de systeembelasting en het opwarmen van de JavaScript-motor. Deze kleine steekproef laat geen algemene snelheidsconclusie toe.
 
 In de heropeningsproef voor MVV hadden twaalf kandidaten een recente afwijzing. Zonder wijziging gingen de volgende negentien namen naar andere spelers. Eenzelfde ronde met meer vrije kas, een andere contractrol, ruimere loonruimte óf de volgende betaaldag bereikte telkens tien van die twaalf opnieuw. De meting zonder geheugen gaf dezelfde tien. Een gewijzigde lijst van bekende gegadigden maakte eveneens heropening mogelijk. De club bewaart geen vertrouwelijke bedragen van een rivaal. De normale terugbelroute kan een eerdere naam ook eerder terugbrengen. Een oude afwijzing blijft geen veto.
 

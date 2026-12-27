@@ -63,7 +63,7 @@ for(const signed of [false,true])for(const owner of [true,false]){
   // A separate invoice due today. Keep the actual day-two reservation
   // unchanged. The club needs less than the full offered advance.
   w.globe20.bills.push({year:w.year,day:w.day,to:t.id,from:'c0',amount:36});
-  if(!owner)save('termijn',w);
+  save(owner?'banktoets':'termijn',w);
  }else{
   save(owner?'eigenaar':'trainer',w);
  }
@@ -165,6 +165,7 @@ def check_state(page, folder, initial, status, loan=0):
         assert z['owner21']['origins44'].get(offer['country'],0)==z['owner21']['market42']
     returned=amount if status=='refused' else 0
     assert round((w['owner21']['market42']-initial['owner21']['market42'])*1000)==returned
+    assert w['globe20']['bills']==initial['globe20']['bills']
     return t
 
 
@@ -240,6 +241,54 @@ def bank_round(page,folder,initial,offer):
           '· eerste termijn, volledig schema en eenmalige boeking gecontroleerd. Mediabod blijft gereserveerd.',flush=True)
 
 
+def refused_loans(page,folder,initial):
+    # Same day-three invoice as the trainer case, now with owner authority.
+    # € 7.000 leaves € 86 due. € 8.000 clears the invoice, but € 615
+    # at closing cannot cover next season's € 2.000 entry fee.
+    club=initial['teams'][initial['club']]
+    assert round(club['cash']*1000)==28914
+    assert sum(x['amount'] for x in initial['globe20']['bills']
+               if x['to']==club['id'] and x['year']==1 and x['day']==3)==36
+    for principal,width,day,year,gap in [(7,320,3,1,86),(8,390,1,2,1385),(13,320,None,None,None)]:
+        page.set_viewport_size(dict(width=width,height=740))
+        details=page.locator('details').filter(has=page.locator('#biz9loan')).last
+        summary=details.locator('summary').first
+        expect(summary).to_contain_text('Voorlopige')
+        if details.get_attribute('open') is None:
+            summary.tap()
+        entry=page.locator('#biz9loan')
+        assert int(entry.get_attribute('max'))>=principal
+        entry.fill(str(principal))
+        tap(page,'fund9')
+        modal=page.locator('#sheet[open]')
+        refused=modal.locator('#loanRefused44')
+        confirm=modal.locator('[data-act^="fund9:confirm:"]')
+        if gap:
+            expect(refused).to_be_visible()
+            expect(refused).to_contain_text('De bank weigert '+euros(principal*1000))
+            expect(refused).to_contain_text(f'dag {day} van S{year}')
+            expect(refused).to_contain_text('tekort '+euros(gap))
+            expect(confirm).to_have_count(0)
+            expect(modal.locator('.bankCalendar10')).to_have_count(0)
+        else:
+            expect(refused).to_have_count(0)
+            expect(confirm).to_have_attribute('data-act','fund9:confirm:13')
+            amount_row(modal,'Naar de clubkas',13000)
+        clipped=modal.locator('.bank10,.bank10 *,button').evaluate_all(
+            'els=>els.filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+1).map(e=>e.innerText)')
+        assert not clipped,clipped[:5]
+        tap(page,'close')
+        state=check_state(page,folder,initial,'held')
+        assert state.get('bank10')==club.get('bank10')
+        assert page.reload().from_service_worker
+        page.locator('.hero31 [data-act^="load:"]').tap()
+        state=check_state(page,folder,initial,'held')
+        assert state.get('bank10')==club.get('bank10')
+        open_money(page)
+    print('La Louvière · geweigerd € 7.000 (S1 d3, € 86) en € 8.000 (S2 d1, € 1.385). '
+          '€ 13.000 annuleerbaar. Na hervatten geen boeking, rekening en mediabod intact.',flush=True)
+
+
 def test(browser, folder, mode, action=None):
     path=folder/(mode+'.json')
     initial=loads(path.read_bytes())['w']
@@ -260,6 +309,10 @@ def test(browser, folder, mode, action=None):
         expect(card.locator('h3')).to_contain_text('Aanbod · fonds uit '+offer['country'])
         expect(card).to_contain_text('dag 3 tot en met dag 10')
         controls=page.locator('[data-act^="media44:"]')
+        if mode=='banktoets':
+            expect(controls).to_have_count(2)
+            refused_loans(page,folder,initial)
+            return
         if not action:
             expect(controls).to_have_count(0)
             if mode in ('trainer','termijn'):
@@ -307,6 +360,7 @@ if __name__=='__main__':
         prepare(folder)
         browser=pw.chromium.launch(executable_path=which('chromium') or which('google-chrome'))
         try:
+            test(browser,folder,'banktoets')
             test(browser,folder,'eigenaar','bank')
             test(browser,folder,'eigenaar','yes')
             test(browser,folder,'eigenaar','no')

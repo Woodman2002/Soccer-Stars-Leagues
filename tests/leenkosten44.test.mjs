@@ -144,7 +144,24 @@ for(const expired of [false,true])test('LK4. Ondiepe offerte en echte betaling m
 });
 test('LK5. Eerst spelers, daarna het betaalbare salaris. Open posten blijven precies eenmaal verschuldigd',()=>{
  const {w,t}=arrears(true),copy={...t};
- const q=F.loanQuote44(w,t,178),before=audit(w,t);
+ const before=audit(w,t),short=F.loanQuote44(w,t,178);
+ assert.deepEqual(short.refusal,{year:1,day:21,cash:-2});
+ assert.equal(F.takeLoan44(w,t,178),false);
+ assert.equal(F.borrow9(w,copy,178).includes('ontvangen'),false);
+ assert.deepEqual(audit(w,t),before);
+ // The other club has enough firm cash to cover today's remaining €2,000,
+ // net of its own payroll. Tomorrow's receipt would be too late.
+ const claim={year:1,day:22,from:t.id,to:'c0',amount:2};
+ w.globe20.bills.push(claim);
+ assert.equal(F.loanQuote44(w,t,178).serviceable,false);
+ claim.day=21;
+ // The matured wage is covered. The upcoming wage run still lacks €3,593.
+ assert.deepEqual(F.loanQuote44(w,t,178).refusal,{year:1,day:23,cash:-3.593});
+ claim.amount=5.592;
+ assert.equal(F.loanQuote44(w,t,178).serviceable,false);
+ claim.amount=5.593;
+ const q=F.loanQuote44(w,t,178);
+ assert.ok(q.serviceable);
  assert.match(F.borrow9(w,copy,178),/ontvangen/);
  assert.deepEqual(audit(w,t),before);
  assert.equal(copy.cash,0);assert.equal(copy.salaryDue22,3);

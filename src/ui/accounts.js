@@ -53,17 +53,19 @@ function debtCard10(w,t,manage=false){
     label9('Aflossing',cash(d.due))+label9('Leenrente',cash(d.interest))+label9('Roodstandsrente',cash(d.overdraftInterest))+
     '<p>Hiervan is '+cash(d.accrued+d.overdraftAccrued)+' rente opgebouwd. We rekenen vanaf vandaag met dezelfde lening en roodstand.</p></details>':'')+
   debtSchedule10(d)+
-  '<details><summary>'+(d.limit?'Kredietruimte · '+cash(d.limit):'Geen nieuwe lening')+'</summary>'+
+  '<details><summary>'+(d.limit?'Voorlopige limiet · '+cash(d.limit):'Geen nieuwe lening')+'</summary>'+
   (d.reason?'<p>'+esc(d.reason)+'</p>':'')+
   '<p>De club betaalt per seizoen 5,5% rente op de lening en 4% op de roodstand. Beide tellen per dag. De club lost jaarlijks 24% van de restschuld af, afgerond op € 1.000, plus € 1.000. De laatste aflossing is maximaal het openstaande bedrag.</p>'+
-  '<p>Een lening verhoogt de kas en de schuld. Aflossing verlaagt beide. Alleen rente telt als kosten.</p>'+
+  '<p>De limiet is voorlopig. De bank toetst bij ieder bedrag ook de openstaande rekeningen, alle aflossingen en de kosten van vervangers. Alleen de vaste sponsorgarantie telt mee. Met een lopende lening kun je geen nieuw krediet opnemen en geen dividend uitkeren.</p><p>Een lening verhoogt de kas en de schuld. Aflossing verlaagt beide. Alleen rente telt als kosten.</p>'+
   (cap?'<label>Leenbedrag (× € 1.000)<input id="biz9loan" type="number" inputmode="numeric" min="1" step="1" max="'+cap+'" placeholder="1 – '+cap+'"></label><button data-act="fund9">Lening bekijken</button>':'')+
   '</details></section>';
 }
 // Only the club balance, bank exposure and cash-flow register change on borrowing.
 // Quote against copies so cancelling a review never creates a ledger entry.
-function previewLoan10(w,t,n){
+function previewLoan10(w,t,n,q){
  if(!t||!modWorldFinance.human9(w,t)||!Number.isSafeInteger(n)||n<1||n>modWorldFinance.credit9(w,t))return '';
+ q??=modWorldFinance.loanQuote44(w,t,n);
+ if(!q.serviceable)return '<div id="loanRefused44" class="bank10"><b>De bank weigert '+cash(n)+'</b><p>'+esc(q.reason)+'</p><p>De bank toetst de hele looptijd. Een andere som, een betaalde factuur of een getekende garantie kan de beoordeling veranderen.</p></div>';
  const copy={...t,flows:{...t.flows},bank10:t.bank10&&{...t.bank10}};
  modWorldFinance.borrow9(w,copy,n);
  const d=modWorldFinance.debt10(w,copy),interest=d.schedule.reduce((s,x)=>s+x.interest,0);
@@ -71,6 +73,9 @@ function previewLoan10(w,t,n){
   label9('Naar de clubkas',cash(n))+label9('Kas na opname',cash(copy.cash))+
   label9('Aflossing eind S'+w.year,cash(d.due))+label9('Leenrente eind S'+w.year,cash(d.interest))+
   label9('Leenrente hele looptijd',cash(interest))+
+  label9('Totaal terug te betalen',cash(n+interest))+
+  label9('Laagste geraamde jaareinde bij de bank',cash(q.bankLow))+
+  '<p>De bank rekent met gewone kaartverkoop. Minder publiek, degradatie en duurdere vervangers kunnen de betaling alsnog in gevaar brengen.</p>'+
   (d.accrued?'<p>Inclusief '+cash(d.accrued)+' eerder opgebouwde leenrente dit seizoen.</p>':'')+
   '<p>De eerste betaling volgt aan het einde van dit seizoen. Leenrente van 5,5% per seizoen telt vanaf de opname. Eventuele roodstandsrente komt daar nog bij.</p>'+
   debtSchedule10(d)+'</div>';
@@ -346,17 +351,17 @@ function mediaPanel44(w,t){
    (q.projected!=null?row('Dit seizoen zonder voorschot',q.projected,true)+row('Bij eerstvolgende betaling tekort',q.imminent,true)+
     row('Opvolgingskosten na terugkeer en doorstroom',q.replacement,true)+
     row('Volgende eindkas zonder voorschot',q.cashNext,true):'')+
-   row('Raming volgende eindkas bij akkoord',q.future,true)+row('Beschikbaar bankkrediet bij beoordeling',q.credit,true)+
+   row('Raming volgende eindkas bij akkoord',q.future,true)+row('Voorlopige banklimiet',q.credit,true)+
    (q.bank?.ok?row('Lening voor hetzelfde bedrag',q.bank.amount,true)+
     row('Eerste aflossing en rente',F.round9(q.bank.due+q.bank.interest),true)+
     row('Rente hele looptijd',q.bank.totalInterest,true)+row('Volgende eindkas bij lening',q.bank.next,true)+
     '<small>De bank rondt de hoofdsom naar boven af op € 1.000. Deze lening loopt bij gewone aflossing '+q.bank.term+' seizoen(en). De rente over de looptijd betreft de nieuwe lening. De kasramingen bevatten de getekende contracten. Opvolgingskosten blijven een schatting. '+
-    (q.bank.serviceable?'De verwachte kas dekt de termijnen.':'Volgens de raming dreigt een tekort ondanks het kredietaanbod.')+' De aflossing blijft verplicht bij degradatie.</small>':
+    (q.bank.serviceable?'De verwachte kas dekt de termijnen.':'Bank weigert. '+esc(q.bank.reason||'Onvoldoende dekking.'))+' De aflossing blijft verplicht bij degradatie.</small>':
     q.bank?'<small>De bank biedt onvoldoende krediet voor een gelijkwaardig bedrag.</small>':'')+
    (q.imminent&&q.funding&&q.funding.amount!==q.bank?.amount?
     q.funding.ok?row('Lening voor het directe tekort',q.funding.amount,true)+
     row('Rente voor dit tekort tot aflossing',q.funding.totalInterest,true)+
-    '<small>'+(q.funding.serviceable?'Deze termijnen passen in de raming.':'Deze termijnen geven een verwacht kastekort.')+'</small>':
+    '<small>'+(q.funding.serviceable?'Deze termijnen passen in de raming.':'Bank weigert. '+esc(q.funding.reason||'Onvoldoende dekking.'))+'</small>':
     '<small>Het directe tekort past niet binnen de huidige kredietruimte.</small>':''):'')+
   (offered?'<small>Beslistermijn van dag 3 tot en met dag '+a.until+'. Bij stilzitten van de eigenaar vervalt het aanbod. Een getekende afspraak blijft gelden bij een bestuurswissel.</small>':'')+
   (own?'<div class="actions"><button class="primary" data-act="media44:yes:'+key+'">Teken voor '+cash(a.advance)+'</button><button data-act="media44:no:'+key+'">Afwijzen</button></div>':'')+'</section>';

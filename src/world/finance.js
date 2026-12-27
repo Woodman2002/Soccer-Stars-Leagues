@@ -253,14 +253,13 @@ function coverage10(w,t){
  const room=surplus+Math.max(0,t.cash)-reserve;
  return {base,expenses,liquid,room,surplus,reserve};
 }
-function offer10(w,t,annual=false){
+function offer10(w,t){
  const refuse=reason=>({limit:0,reason});
- if(!t||w.custom||t.pending22||t.insolvent22)return refuse('Geen actieve inschrijving.');
+ if(!t||w.custom||t.pending22||t.insolvent22||t.withdrawn22===w.year)return refuse('Geen actieve inschrijving.');
  if(t.debt20)return refuse('Er loopt al een lening.');
  if(t.licence?.years||t.watch11?.level>=3)return refuse('De club staat onder financieel toezicht.');
- if(!annual&&(w.finished||t.bank10?.year===w.year&&t.bank10.closed))return refuse('De jaarafsluiting is begonnen.');
+ if(w.finished||t.bank10?.year===w.year&&t.bank10.closed)return refuse('De jaarafsluiting is begonnen.');
  const {base,room}=coverage10(w,t);
- if(t.cash<=-.45*base)return refuse('De roodstand is te hoog voor nieuw krediet.');
  // Debt service in the first full year is the largest instalment.
  let low=0,high=Math.floor(base*.2);
  while(low<high){
@@ -280,7 +279,7 @@ function debt10(w,t){
  }
  return {...data,...offer10(w,t),schedule};
 }
-function credit9(w,t,annual=false){return offer10(w,t,annual).limit}
+function credit9(w,t){return offer10(w,t).limit}
 // Take the old balance up to the draw date before changing either debt
 // or cash. A non-binding estimate mirrors the order of the two payrolls,
 // but may never pay a coach or amend a shared settlement offer.
@@ -308,6 +307,70 @@ function drawLoan44(w,t,n,preview){
   t.salaryDue22=round9(t.unpaid22.reduce((s,x)=>s+x.amount,0));
  }
 }
+// A credit line is only an indication. The actual amount must clear
+// matured invoices and finance the whole term, even when applied for
+// by an owner or as part of a restructuring under supervision.
+function bankReview44(w,t,term,forecast=budgetForecast(w,t)){
+ const plan=commitment42(w,t,null,{},forecast,term-1),{rows}=plan;
+ const low=Math.min(...rows.map(x=>x.cash));
+ const bills=w.globe20?.bills||[],incoming=bills.some(x=>x.from===t.id&&!x.estate22);
+ // A receivable is counted once up to each date. It never becomes a
+ // repeated annual inflow. No reuse after the application has returned.
+ const last=incoming?Math.max(...bills.filter(x=>x.from===t.id).map(x=>x.year)):0;
+ let finalClaims;
+ function claims(year,day){
+  if(!incoming)return 0;
+  if(year>last)return finalClaims??=modWorldLicence.liquidClaims43(w,last,end16(w),true).get(t.id)||0;
+  return modWorldLicence.liquidClaims43(w,year,day,true).get(t.id)||0;
+ }
+ const invoice=bills.some(x=>x.to===t.id&&billDue29(w,x)&&((x.day??1)>1||x.year===w.year&&w.day<1))||
+  t.roster.some(p=>p.loan?.must28);
+ const calendar=invoice?paymentCalendar43(w,t,null,{},plan):null;
+ const due=dueNow42(w,t);
+ // An unexpired settlement proposal is not an immediate debit.
+ const wages=(t.playerDue11||0)+(t.unpaid22||[]).reduce((n,x)=>n+
+   (x.settlement34&&!modWorldCoachFinance.expired(w,x.settlement34)?0:x.amount),0);
+ let refusal=null;
+ const check=(year,day,balance)=>{
+  const cash=round9(balance+claims(year,day));
+  if(!refusal&&cash<0)refusal={year,day,cash};
+ };
+ if(due||wages)check(w.year,w.day,t.cash-wages-due);
+ // A small loan may leave a red balance. It must still be possible
+ // to meet the next payroll, including earlier settlement offers
+ // that lapse before that payment. Receipts already reduce next.
+ const early=earlyNeed44(w,t,forecast);
+ if(early.first>0)check(w.year,w.day,-early.first);
+ const shortage=early.next>0&&early.pay.day!=null?{year:w.year,day:early.pay.day,cash:-early.next}:null;
+ // Ordinary league sales are a projection. Eliminate hypothetical
+ // transfers, bonuses, promotion, new equity and unsigned sponsorship.
+ const variable=Math.max(0,sponsor9(w,t)-Math.max(guaranteedSponsor11(w,t),paidSponsor11(w,t)));
+ const unsettled=bills.reduce((n,x)=>n+(x.from===t.id&&x.year===w.year&&billDue29(w,x)?x.amount:0),0);
+ let cash=round9(forecast.prudent29-Math.max(0,forecast.merit)-unsettled-variable+
+  gatePlan41(w,t,true)+plan.outlook.entry);
+ const cost=settlement(w,t,null,1,true),annual=cost.income+gatePlan41(w,t);
+ let bankLow=Infinity;
+ for(const [i,row] of rows.entries()){
+  const opening=i?cash-rows[i-1].cash:0;
+  if(i)check(row.year,1,row.dayOne44+opening);
+  // A bill on day 25 may fall before the season's receipts as well.
+  if(calendar)for(const e of calendar[i].events)
+   if(e.kind==='invoice'&&(!i||e.day>1))check(row.year,e.day,e.cash+opening);
+  if(i){
+   // A starter who leaves may be replaced by a reserve. Price only
+   // uncovered positions at the prevailing wage for the outgoing role.
+   const income=annual+(i>1?cost.ceded44:0);
+   cash=round9(cash+income-row.payroll-row.fixed-row.instalments-row.cover.starters);
+  }
+  cash=Math.min(cash,row.cash);
+  bankLow=Math.min(bankLow,round9(cash+claims(row.year,end16(w))));
+  check(row.year,end16(w),cash);
+ }
+ if(shortage&&(!refusal||refusal.year>w.year||refusal.day>shortage.day))refusal=shortage;
+ const reason=refusal?'Geen dekking op dag '+refusal.day+' van S'+refusal.year+
+  '. Geraamd tekort '+modWorldMarket.cash(-refusal.cash)+'.':'';
+ return {closing:rows[0].cash,dayOne:rows[1].dayOne44,next:rows[1].cash,low,bankLow,refusal,reason,serviceable:!refusal};
+}
 function loanQuote44(w,t,n){
  const {limit,reason}=offer10(w,t);
  if(!Number.isSafeInteger(n)||n<=0||n>limit)
@@ -320,23 +383,20 @@ function loanQuote44(w,t,n){
  const totalInterest=round9(schedule.reduce((s,x)=>s+x.interest,0));
  // commitment42 already pays this year's service in the closing forecast
  // and takes each later instalment from the declining balance just once.
- const {rows}=commitment42(w,copy,null,{},undefined,term-1);
- const low=Math.min(...rows.map(x=>x.cash));
- const serviceable=low>=0&&rows.slice(1).every(x=>x.dayOne44>=0);
  return {ok:true,amount:n,limit,interest,due,term,totalInterest,schedule,
-  closing:rows[0].cash,dayOne:rows[1].dayOne44,next:rows[1].cash,low,serviceable};
+  ...bankReview44(w,copy,term)};
 }
 function takeLoan44(w,t,n,ai=false){
  if(!t||w.teams[t.id]!==t||!!ai===human9(w,t)||ai&&t.policy21)return false;
  const quote=loanQuote44(w,t,n);
- if(!quote.ok||ai&&!quote.serviceable)return false;
+ if(!quote.ok||!quote.serviceable)return false;
  drawLoan44(w,t,n,false);
  return true;
 }
 function borrow9(w,t,n){
  let ok=false;
  if(t&&w.teams[t.id]===t)ok=takeLoan44(w,t,n);
- else if(t&&human9(w,t)&&loanQuote44(w,t,n).ok){
+ else if(t&&human9(w,t)&&loanQuote44(w,t,n).serviceable){
   drawLoan44(w,t,n,true);
   ok=true;
  }
@@ -365,7 +425,7 @@ function agree11(w,t,confirm=false){
  if(full>round9(surplus-reserve+salary))return reject('Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.');
  const copy={...t,bank10:t.bank10&&{...t.bank10}};
  accrue10(w,copy);
- copy.debt20=amount;copy.cash=round9(t.cash+amount-salary);copy.salaryDue22=0;copy.playerDue11=0;
+ copy.debt20=amount;copy.cash=round9(t.cash+amount-salary);copy.salaryDue22=0;copy.playerDue11=0;copy.unpaid22=[];
  const {interest,due,overdraftInterest,schedule}=debt10(w,copy);
  const forecast=budgetForecast(w,copy);
  const incoming=(w.globe20?.bills||[]).reduce((s,b)=>b.from===t.id&&b.year===w.year&&(!b.conditional||w.teams[b.to]?.division<b.base)?s+b.amount:s,0);
@@ -373,6 +433,8 @@ function agree11(w,t,confirm=false){
  if(!forecast||round9(forecast.prudent29-Math.max(0,forecast.merit)-incoming-variable)<0)
   return reject('Zonder extra ontvangsten kan de club de eerste termijn bij de jaarafsluiting niet betalen.');
  const year=w.year,term=schedule.length,totalInterest=round9(schedule.reduce((s,x)=>s+x.interest,0));
+ const review=bankReview44(w,copy,term,forecast);
+ if(!review.serviceable)return reject(review.reason);
  if(confirm===true){
   accrue10(w,t);
   t.debt20=amount;modWorldDeals.post20(t,'principal20',amount);t.cash=round9(t.cash);
@@ -404,13 +466,8 @@ function financeYear10(w,t){
    if(t.ledger)t.ledger.extraRepayment10=extra;
   }
  }
- if(!principal&&t.cash<0&&board.debt>.5&&board.finance>.25){
-  const shortfall=Math.ceil(round9(-t.cash+unpaid11(t)));
-  const limit=credit9(w,t,true);
-  if(shortfall<=limit){
-   modWorldDeals.post20(t,'principal20',shortfall);t.debt20=shortfall;
-  }
- }
+ // No new credit after books close. Both roles can apply during
+ // the open calendar, with the same due dates and underwriting.
 }
 // Delayed purchases stay in the transfer book until registration.
 // processForward14 removes the agreement before issuing its one invoice.
@@ -689,14 +746,12 @@ function mediaRates44(w,t){
  const base=rate(t.division);
  return {base,lower:t.division===4?base:rate(t.division+1),higher:!t.division?base:rate(t.division-1)};
 }
-function needMedia44(w,t){
+function earlyNeed44(w,t,budget){
  const heldAt=day=>round9((t.unpaid22||[]).reduce((sum,x)=>sum+(x.settlement34&&
   !modWorldCoachFinance.expired({year:w.year,day},x.settlement34)?x.amount:0),0));
  const held=heldAt(w.day);
  const due=round9(unpaid11(t)-held+dueNow42(w,t));
- const budget=budgetForecast(w,t),q=bridgeLine44(w,t,budget);
- const plan=commitment42(w,t,null,{},budget),b=t.board20;
- const [current,next]=plan.rows;
+ const q=bridgeLine44(w,t,budget);
  const pay=shortTerm42(w,t);
  // A delayed receipt cannot discharge an overdue invoice. Conversely a
  // covered overdraft does not itself justify selling next year's rights.
@@ -709,9 +764,15 @@ function needMedia44(w,t){
  const receipts=part=>Math.max(0,accruedIncome42(w,t,part)-paidIncome11(w,t))+
   (t.commerce9?.year===w.year?Math.max(0,round9(guaranteedSponsor11(w,t)*part)-paidSponsor11(w,t)):0);
  const nextPay=pay.day==null?0:receipts(modWorldDeals.portion11(w,pay.day));
- const imminent=q.backed?0:round9(Math.max(0,due>0?due-t.cash:0,
-   q.obligations-heldAt(pay.day??w.day)-q.claims-nextPay-t.cash,
-   today>0?today+due-t.cash-receipts(portionNow):0));
+ const first=round9(Math.max(0,due>0?due-t.cash:0,today>0?today+due-t.cash-receipts(portionNow):0));
+ const next=round9(q.obligations-heldAt(pay.day??w.day)-q.claims-nextPay-t.cash);
+ return {due,pay,first,next,imminent:q.backed?0:Math.max(first,next)};
+}
+function needMedia44(w,t){
+ const budget=budgetForecast(w,t);
+ const {due,pay,imminent}=earlyNeed44(w,t,budget);
+ const plan=commitment42(w,t,null,{},budget),b=t.board20;
+ const [current,next]=plan.rows;
  // The club already has an assessment of gates, uncertain prizes, entry,
  // costs and transfer terms. Do not treat all missing gate money as a loss.
  const projected=current.cash;
@@ -747,7 +808,7 @@ function fundingLoan44(w,t,n,amount){
  const rigid=service*(1-b.debt)*service/Math.max(.001,service+Math.max(0,offer.low));
  const price=round9(interest*(1+b.finance)+Math.max(0,strain)*b.finance+rigid);
  return {ok:true,amount,limit:offer.limit,term:offer.term,interest:offer.interest,due:offer.due,price,
-  totalInterest:interest,closing:offer.closing,dayOne:offer.dayOne,next:offer.next,low:offer.low,serviceable:offer.serviceable};
+  totalInterest:interest,closing:offer.closing,dayOne:offer.dayOne,next:offer.next,low:offer.low,bankLow:offer.bankLow,reason:offer.reason,serviceable:offer.serviceable};
 }
 function preferLoan44(w,t,n,q){
  if(!q.serviceable||t.bank10?.year===w.year&&t.bank10.borrowed||t.flows?.principal20<0)return false;

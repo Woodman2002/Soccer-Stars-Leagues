@@ -173,3 +173,7 @@ De [GitHub Actions-workflow](.github/workflows/deploy.yml) controleert de distri
 ### Automatische GitHub Releases
 
 Na geslaagde tests op `main` publiceert GitHub Actions elke nieuwe `VERSION` onder [Releases → Latest](https://github.com/Woodman2002/Soccer-Stars-Leagues/releases/latest). Onder **Assets** staan de Pages-ZIP en het SHA-256-bestand. De toelichting bevat de recente commitonderwerpen en de controles. De workflow downloadt beide bestanden en vergelijkt ze met de lokale exemplaren. Een bestaande tag wordt alleen gecontroleerd. Verhoog bij wijzigingen aan de spel-ZIP altijd het versienummer. Pull requests publiceren niets. Uploaden naar Cloudflare blijft een aparte stap.
+
+## Bank of toekomstige rechten in 2.44
+
+Een fonds kan ook verlies maken op de rechten van een club die degradeert. De club kan bij promotie juist veel meer afstaan dan de eerdere ontvangst. Bekijk voor je tekent de geschatte volgende eindkas, het gedeelte dat je bij een ander niveau afstaat en het alternatief bij de bank. Bij een lening houd je de rechten. De rente en aflossingen blijven ook na degradatie verschuldigd. De bank werkt met eenheden van € 1.000. Bekijk in de leningsberekening ook de laatste termijn. Geïnteresseerde sponsors geven pas een gegarandeerd bedrag na een geldige overeenkomst. Dezelfde berekening geldt bij ieder bestuur.

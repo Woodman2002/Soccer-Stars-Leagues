@@ -52,9 +52,29 @@ def gate(d):
  assert set(web)==set('upgrade continuity43 snel44 media44 krediet44 prioriteit-markt44 vensters44 huur44 markt44 verhuur44 owner_office finance_plan coach_owner doorstroom42 international42 richting42 voorcontract42 mobile smal44 scout44 toezicht44 sponsors42 facilities stadium_limit coach_talk heritage42'.split())
  diagnostics=results('proeven')
  tests=diagnostics
- assert set(tests)==set('engine basis-pariteit pariteit44 grensdagen44 daggrens44 inschrijving43 indeling43 begroting44 doorstart-prioriteit44 spelers44-ontwikkeling spelers44-archief restart-gewoon restart-scouting marktproef43 marktproef44 marktplan44 pakketten44 keuzepad44 veldpad44 belangstelling44 vrij44 verhouding44 fondsen matrix kort archief trainer'.split())
+ assert set(tests)==set('engine basis-pariteit pariteit44 grensdagen44 daggrens44 inschrijving43 indeling43 begroting44 doorstart-prioriteit44 spelers44-ontwikkeling spelers44-archief restart-gewoon restart-scouting marktproef43 marktproef44 marktplan44 pakketten44 keuzepad44 veldpad44 belangstelling44 vrij44 verhouding44 leenproef44 leenrapport44 rol-sponsor rol-vergelijking sanering fondsen matrix kort archief trainer'.split())
  assert not any([*web.values(),*tests.values()]),{**web,**tests}
  assert [json.loads(row)["d"] for row in (probes/"grensdagen44.log").read_text().splitlines()]==[18,21,26,27,85,86,163,164,171,172]
+ with open(log/'rol-sponsor/rolverschillen.csv',encoding='utf-8-sig') as f:roles=list(csv.DictReader(f,delimiter=';'))
+ assert len(roles)==816 and len({(x['id'],x['toestand']) for x in roles})==816
+ assert all(v==x[k.replace('na_ai_','na_eigenaar_')] for x in roles for k,v in x.items() if k.startswith('na_ai_'))
+ assert (log/'rol-sponsor/rolverschillen.csv').read_bytes()==(d/'data/rolverschillen.csv').read_bytes()
+ assert (probes/'sanering.log').read_text().splitlines()==['unpaid 0 []','variable 0 []']
+ loans=json.loads((probes/'leenproef44.log').read_text())
+ assert loans['sha256']==(log/'gebouwd.txt').read_text().splitlines()[-1].split()[0]
+ assert loans==json.loads((d/'data/leenproef44.json').read_text())
+ for section in ['opening','day3','stressed']:
+  totals=loans[section]['totals']
+  assert totals['clubs']==(272 if section!='stressed' else sum(r['route']=='koop' and r['limit']>0 for r in loans['day3']['rows']))
+  for code in ('differentQuotes','unserviceableBorrow','unserviceablePurchase','unserviceableAITake','dueStillUncovered','uncoveredButServiceable'):
+   assert totals[code]==0,(section,code,totals[code])
+ assert loans['stressed']['totals']['offers']>0 and loans['stressed']['totals']['permittedReal']==0
+ quotes=[json.loads(z) for z in (probes/'verhouding44.log').read_text().splitlines()]
+ assert (probes/'verhouding44.log').read_bytes()==(d/'data/verhouding44.jsonl').read_bytes()
+ assert len({q['id'] for q in quotes})==len(quotes) and {q['riskChoice'] for q in quotes}=={'rechten','lenen','wachten'}
+ for q in quotes:
+  assert (q['riskChoice']=='rechten')==bool(q['paid']) and not (q['paid'] and q['borrowed'])
+  if q['riskChoice']=='lenen':assert q['borrowed']==q['funding']['amount'] and q['funding']['serviceable']
  series=[json.loads(line) for line in (probes/'fondsen.log').read_text().splitlines() if line.startswith('{"')]
  assert len([r for r in series if r.get('stage')])==10
  assert series[-1]['n']>0 and series[-1]['declined']>0
@@ -103,6 +123,12 @@ Bij een extra aanroep tussen twee dagen liep alleen de bijwerkdatum van het trai
 Opnieuw hersteld vóór deze start zijn onder andere de te vroege lezing van een kredietbedrag bij het zoeken, het gebruik van een eerdere kasstand na betaling, de rente bij verkoop via het postvak en het blokkeren van een termijnbod op grond van € 1 gedekte roodstand bij de verkoper. De bond weegt ook bij herhaalde achterstand een recent uitvoerbaar bod mee. Voor de koper telt de werkelijke beschikbare ruimte. Voor de verkoper ontstaat geen ontvangst zonder een verkoop.
 
 Ook de daaropvolgende bouw e068031 met 1.051 geslaagde speltests bleef buiten de duurproef. Op verzoek is de financiering veranderd. Nieuwe bondsdiensten betreffen facturen. De eerdere loonbijdrage loopt alleen uit bij een bestaande afspraak. De gemeente koopt vrije velduren en beleggers kunnen een aandeel in één jaar vaste mediarechten kopen met daadwerkelijk beschikbaar vermogen. De boekingen, voorlichting en verplichte keuzes van de eigenaar zijn opnieuw gecontroleerd. De oudere uitkomsten staan apart onder voor-gemeente.
+
+Op 897d3f8 waren 1.100 spelproeven geslaagd. Een nadere vergelijking van de financiering liet toch verschil zien tussen de rollen bij ongeopende sponsorvoorstellen, een te hoge raming van de directe kosten van opvolging en besluiten zonder de volledige prijs van de lening. De nieuwe vergelijking onderscheidt de voorlopige limiet, het benodigde bedrag en de definitieve beoordeling. In de volledige herhaling gaven alle 816 sponsorvergelijkingen gelijke cijfers per rol.
+
+Ook 1fa3d1c bleef buiten de duurproef. Bij de extra controle op krediet kon een eigenaar nog tekenen bij een ongedekte verplichting. Een AI-bestuur kon nog automatisch lenen na het sluiten van de boeken. De bank beoordeelt nu ook de betaaldata, de volgende loonronde, de aflossingen en vervanging van vertrekkende basisspelers. In de afzonderlijke stresstest bleven {loans['stressed']['totals']['offers']} voorlopige limieten over. De bank weigerde alle aanvragen met een ongedekte rekening. De proef omvat een echte aankoop van het meerderheidsbelang waar dit mogelijk was. Bij een ledenvereniging is de verwisseling van de rol uitsluitend technisch.
+
+In de combinatieproef met een beleggingsfonds kon een extra speler op dag 18 alsnog het vijfde veldslot vullen. Beide berekeningen speelden dezelfde derde wedstrijd. Voor het afzonderlijke verstekgeval zijn vervolgens alle al aanwezige spelers van die ploeg in de testkopie geblesseerd gemeld. De drie uitslagen, de volledige toestand en twee geïsoleerde jaargrenzen zijn opnieuw gecontroleerd. De duurproef bevat geen van deze ingrepen.
 
 De twaalf uitspraken, zeventien clubjaren zonder duel en elf reglementaire uitslagen uit de vorige rapportage blijven historische gegevens. De oorspronkelijke individuele bestanden waren niet aanwezig. Ook een gemeten werking in de huidige bundel is geen bewijs van de destijds afgewezen alternatieven. De mobiele controles gebruikten Chromium met aanraakemulatie.
 """

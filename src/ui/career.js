@@ -4042,7 +4042,7 @@ function finance31(t,b,f,closed){
  modUiLicensing.riskPanel(w,t)+'<section class="pulse31">'+
  item('Boekhouding','Kasmutatie',diff)+item('Boekhouding',closed?'Jaarresultaat':'Resultaat tot nu toe',snap.profit)+
  item('Contracten','Spelersloon per week',b?.weekly)+item('Toezicht','Openstaande lening',snap.debt)+
- item('Toezicht','Kredietruimte bank',cap)+item('Toezicht','Termijnen te betalen',snap.due)+
+ item('Toezicht','Voorlopige banklimiet',cap)+item('Toezicht','Termijnen te betalen',snap.due)+
  '<div>'+jump('Geld','Prognose','Begroting')+jump('Geld','Boekhouding','Boekhouding')+'</div></section>'+
  panel('Geldstromen · S'+w.year,(reconcile?bars+quiet('Ontvangsten en uitgaven per nettopost, inclusief financiering.'):quiet('De posten sluiten niet volledig aan op de kasmutatie. Controleer de boekhouding.'))+
  quiet('Het resultaat volgt uit de verandering in eigen vermogen na correctie voor kapitaalinleg en dividend.')+
@@ -4933,9 +4933,10 @@ async function careerAction(action,confirmed21=false,button=null){
  if(k==='fund9'){
   const input=$('#biz9loan'),n=Number(input?.value),t=w.teams[w.owner21?.active];
   if(v!=='confirm'){
-   const review=modUiAccounts.previewLoan10(w,t,n);
+   const q=t&&modWorldFinance.loanQuote44(w,t,n);
+   const review=modUiAccounts.previewLoan10(w,t,n,q);
    if(!review){toast('Kies een heel bedrag binnen de kredietruimte.');return true}
-   modal('Lening controleren',review+'<div class="actions">'+btn('fund9:confirm:'+n,'Lening afsluiten','primary')+btn('close','Terug')+'</div>');
+   modal('Lening controleren',review+'<div class="actions">'+(q.serviceable?btn('fund9:confirm:'+n,'Lening afsluiten','primary'):'')+btn('close','Terug')+'</div>');
    return true
   }
   if(!d.open||+id!==n)return true;

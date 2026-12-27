@@ -193,7 +193,11 @@ function checkQuote(k,expected,day,tag){
   term++;
  }
  check(term===k.term&&Math.abs(interest-eur(k.totalInterest))<=1,tag+' rentelast of looptijd wijkt af');
- check(!k.serviceable||Math.min(k.low,k.closing,k.next,k.dayOne)>=0,tag+' lening ongedekt volgens planning');
+ // The board's projection omits incoming transfer claims. The bank
+ // admits only claims with real coverage on the date in question.
+ // Even a positive bank year-end floor can conceal an earlier deficit.
+ check(Number.isFinite(k.bankLow)&&typeof k.serviceable==='boolean'&&typeof k.reason==='string'&&
+       (k.serviceable?k.bankLow>=0&&!k.reason:!!k.reason),tag+' bankdekking en beslissing komen niet overeen');
 }
 function analyse(y,id,stages,postings){
  const [o,day2,d3,d11,d12,reg,close,last]=stages.map(s=>s.clubs[id]);
@@ -352,7 +356,8 @@ csv('investeerders44',head+
  '|bank_mogelijk|bank_draagbaar|kredietlimiet|lening|totale_rente|rente_pct_over_looptijd|looptijd_jaren|bank_jaarslot|bank_dag1|bank_volgend_slot|bank_laagste_slot'+
  '|schuld_d3|schuld_d12|netto_opname_d3_tm_d11|niveau_d3'+
  '|bank_voor_behoefte|draagbaar_voor_behoefte|relevante_hoofdsom|rente_behoefte|looptijd_behoefte|slot_behoefte|dag1_behoefte|volgend_slot_behoefte|laagste_slot_behoefte'+
- '|dag_vrijwillige_lening|geboekte_vrijwillige_lening',
+ '|dag_vrijwillige_lening|geboekte_vrijwillige_lening'+
+ '|laagste_jaarslot_bank_bij_volledig_bod|reden_afwijzing_volledig_bod|laagste_jaarslot_bank_bij_behoefte|reden_afwijzing_behoefte',
  rows.map(r=>{
   const a=r.offer,j=a?.judge,s=r.settlement,k=r.bank,f=r.funding;
   return [...common(r),r.opening,r.div,r.cap,r.beforeWindow,r.into-r.beforeWindow,r.closing,
@@ -368,7 +373,8 @@ csv('investeerders44',head+
    k?.ok?rate(eur(k.totalInterest),eur(k.amount)):null,k?.term,optional(k?.closing),optional(k?.dayOne),optional(k?.next),optional(k?.low),
    r.debt3,r.debt12,r.principal,r.offerLevel,
    yesNo(f?.ok),yesNo(f?.serviceable),optional(f?.amount),optional(f?.totalInterest),f?.term,
-   optional(f?.closing),optional(f?.dayOne),optional(f?.next),optional(f?.low),r.drawDay,r.draw];
+   optional(f?.closing),optional(f?.dayOne),optional(f?.next),optional(f?.low),r.drawDay,r.draw,
+   optional(k?.bankLow),k?.reason,optional(f?.bankLow),f?.reason];
  }));
 csv('veldverhuur44',head+
  '|capaciteit_uren|vraag_uren|max_gemeente_per_uur|prijs_per_uur|kosten_per_uur|afspraak_uren|laatste_eindfractie|geleverde_uren|niet_geleverd|gemeente_bruto|veldkosten|veld_netto|zalen_netto|totaal_verhuur|uitkomst',
@@ -441,7 +447,8 @@ const position=r=>r.level==='W'?5:r.level;
 const moved=r=>r.settlement&&r.y!==r.settlement.y&&r.entered&&r.settlement.entered&&!r.failed&&!r.settlement.failed;
 say('### Wachten, lenen of rechten afstaan',
  'Alleen vastgelegde bestuursbesluiten tellen mee. Het niveau bij de biedingen is dat op dag 3. De percentages hieronder gebruiken het aantal besluiten in de rij. De bank beoordeelde hier het bedrag voor het acute tekort. Zonder acuut tekort gold het bruikbare deel van het bod. Voor een lening wordt naar boven afgerond op hele duizenden euro’s.',
- 'Een offerte past binnen de kredietlimiet. Draagbaar betekent ook dat de geraamde kasruimte na rente en aflossing toereikend bleef, inclusief de betalingen bij de volgende seizoensopeningen. De drie keuzes geven de voorkeur op de beslisdag weer.');
+ 'Een offerte past binnen de indicatieve kredietlimiet. Draagbaar betekent ook dat de bank voldoende dekking vond bij rente, aflossingen, vervaldagen en seizoensopeningen. De drie keuzes geven de voorkeur op de beslisdag weer.',
+ 'De kasraming van het bestuur kan verschillen van de banktoets. De bank telt bijvoorbeeld alleen voldoende gedekte transfertermijnen mee die op tijd vervallen. Een positief geraamd jaarslot sluit een tekort op een eerdere betaaldag niet uit. De laatste vier kolommen in `investeerders44.csv` tonen het laagste geraamde jaarslot bij de bank en de eventuele afwijzingsreden voor beide bedragen.');
 table('Groep|Besluiten|Offerte|Draagbaar|Wachten|Lenen|Rechten afstaan',
  groups.map(([name,rr])=>{
   const d=rr.filter(r=>r.choice),n=d.length;
