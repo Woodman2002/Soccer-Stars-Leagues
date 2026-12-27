@@ -1,0 +1,1563 @@
+[
+ {
+  "code": "F01",
+  "eis": "Reconstrueer alle twaalf uitspraken vanaf de vroegste aantoonbare oorzaak en leg per dossier de laatste uitvoerbare uitweg vast, of waarom die niet aantoonbaar is.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Bijlage A specificeert 12 boedels. Vóór de eerste misser ontbreken individuele offertes."
+ },
+ {
+  "code": "F02",
+  "eis": "Verbind alle zeventien clubjaren zonder duel met inschrijving, selectie, contracten, programma, inkomsten en het vervolg. Houd PSV als gebruikersgeval herkenbaar.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Elf van zeventien zonder duel eindigden hetzelfde jaar in een uitspraak. PSV had wel kas maar geen actieve gebruiker."
+ },
+ {
+  "code": "F03",
+  "eis": "Volg alle negen licentieweigeringen, inclusief de twee bij Bordeaux en de open situatie bij Spezia. Onderscheid weigering van een hoger niveau en feitelijk uitgesloten zijn van wedstrijden.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Acht gevolgde weigeringen gingen aan een verbod vooraf. Spezia eindigt buiten het vervolgvenster."
+ },
+ {
+  "code": "F04",
+  "eis": "Herhaal de kruistelling van openingsverbod, fitte spelers op dag 17 en uitval. Vergelijk clubs die wel en geen realistische uitweg hadden.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "De tabel 10/12, 1/26, 1/5 en 0/2677 sluit tot 2720. Een alternatief zonder verbod ontbreekt."
+ },
+ {
+  "code": "F05",
+  "eis": "Bewaar bij dreigend gevaar de toestand vóór de eerste gemiste verlenging, verkoop, beperking, inschrijfdeadline en uitspraak. Herhaal beslissingen op kopieën met dezelfde kennis en een uitvoerbaar alternatief.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "continuity-audit registreert na distress22. Eerst gemiste optie kan eerder liggen."
+ },
+ {
+  "code": "F06",
+  "eis": "Controleer of de AI tijdig vooruitkijkt en meerdere betaalbare plannen vergelijkt. Leg vast wat zij koos, waarom een alternatief afviel en of eerdere actie mogelijk was.",
+  "oud": "verdieping",
+  "voor": "Onvoldoende",
+  "grond": "finance.js rekent bij verschillende vacatures met dezelfde bill per kandidaat. Dat vervormt de haalbaarheid."
+ },
+ {
+  "code": "F07",
+  "eis": "Toets gecombineerde biedingen, verrekening van buffers, betalingskalender en het wegvallen van één noodzakelijke handtekening. Volg ook de gevolgen voor andere clubs.",
+  "oud": "verdieping",
+  "voor": "Onvoldoende",
+  "grond": "budget43 scheidt twee concurrerende aanbetalingen. De meervoudige inschrijfroute is zwakker. Roeselare ziet € 45.066 geplande inkomsten met één kandidaat voor vijf gaten."
+ },
+ {
+  "code": "F08",
+  "eis": "Reken de exploitatie per land en niveau door met en zonder deelname. Controleer reguliere inkomsten, contractvoorwaarden, afschaalbare lasten, loon en achterstallige bedragen.",
+  "oud": "verdieping",
+  "voor": "Onvoldoende",
+  "grond": "Alle twaalf wachtjaren zonder duels misten de vier inkomstenposten. De kosten blijven deels doorlopen. MVV verliest € 22.340 huur bij uitsluiting, ondanks verhuurd gebouw."
+ },
+ {
+  "code": "F09",
+  "eis": "Controleer de wachtkamerbijdrage en netto gevolgen van promotie, degradatie en doorschuiven. Splits openingsniveau en feitelijk gespeelde competitie.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Belgische bijdrage in inschrijving-2.43. Aansluiting bij wisselende velden vergt extra toets."
+ },
+ {
+  "code": "F10",
+  "eis": "Verklaar herhaalde noodverkopen, reële netto-opbrengst en de invloed op vaste lasten, huur, capaciteit en herstel op langere termijn.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "158 boekingen bij 82 clubs. Zonder transacties is niet zichtbaar wat opnieuw verkocht is."
+ },
+ {
+  "code": "F11",
+  "eis": "Test passende lichte en zware maatregelen, tijdige waarschuwing, herbeoordeling na herstel en een terecht blijvende blokkade, ook na laden en bij jaarwisseling.",
+  "oud": "verdieping",
+  "voor": "Onvoldoende",
+  "grond": "limits11 en permit11 bestaan. Acht doorlopende blokkades vragen een proef na vereffening. Na volledige betaling op dag 16 blijft het verbod tot dag 21 bestaan, voorbij dag 17."
+ },
+ {
+  "code": "F12",
+  "eis": "Controleer bij tussentijdse uitval de vervaldata, hersteltermijn, afrekening, schuldeisers en gevolgen voor competitie en betrokken contracten.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Bordeaux heeft € 221.527 verschil tussen toets en slot. De betalingsvolgorde ontbreekt."
+ },
+ {
+  "code": "F13",
+  "eis": "Sluit de twaalf oude boedels van gezamenlijk € 3.996.583 aan op loon, roodstand, afwikkeling en eventuele latere ontvangsten. Houd nieuw krediet apart.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Bijlage A bevat € 3.996.583 aan boedels. Onderliggende boekregels zijn niet meegeleverd."
+ },
+ {
+  "code": "F14",
+  "eis": "Controleer per doorstart de begroting van de zeven spelers, actuele status, scouting, verlengingen en het vervolg tot het laatst beschikbare meetmoment.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "restart43 borgt de zeven. De laatste doorstarter is nog geen volledig vervolgjaar gevolgd."
+ },
+ {
+  "code": "F15",
+  "eis": "Toon per club op mobiel de kritieke datum, het bedrag, de reden van de beperking, de gevolgen bij uitval en uitvoerbare acties met dezelfde beslisruimte voor mens en AI in dezelfde rol.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Kas en toekomstplan zichtbaar in accounts. Actie bij herbeoordeling nog te toetsen."
+ },
+ {
+  "code": "F16",
+  "eis": "Geef per niveau en land de ontwikkeling van kas, terugkerend resultaat, prognosefout, duur van achterstanden, afhankelijkheid van verkoop en aantoonbaar herstel. Verklaar waarom de druk na S6 toenam en later deels afnam.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "D4 met duels verslechterde van 54/320 naar 111/316 te laat. Duur ontbreekt."
+ },
+ {
+  "code": "F17",
+  "eis": "Beoordeel de resterende risico’s zonder toekomstige mislukkingen te voorspellen. De opening van S11 bevat 23 negatieve kassen en vijf clubs met minder dan vijf eigen spelers. Vier vallen in beide groepen. Volg Fortuna Sittard, Telstar, FC Emmen, Sheffield United en Famalicão vanaf hun beschikbare beslismomenten. Een onvolledige opening is nog geen gemiste inschrijving.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "De vijf onvolledige openingen in §5 zijn geen vastgestelde gemiste inschrijvingen."
+ },
+ {
+  "code": "E01",
+  "eis": "Herbereken de twee perioden per land en niveau met alle clubjaren, met uitsluitend gespeelde jaren én voor dezelfde clubs door de tijd. Toon welke verschuiving door wisseling van deelnemers ontstaat.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "§4 splitst naar periode en deelname. Vaste doorsnede per land ontbreekt."
+ },
+ {
+  "code": "E02",
+  "eis": "Herleid de spreiding van geld, schulden en toekomstige betaalruimte. Volg de grootste kasopbouw, de mediane club en de kwetsbaarste clubs. Vergelijk inkomsten en lasten per werkelijk gespeelde thuiswedstrijd én per kalenderjaar.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Aandeel rijkste tien stijgt naar 52,6%. Vrij besteedbaar saldo volgt daar niet uit."
+ },
+ {
+  "code": "E03",
+  "eis": "Controleer periodes zonder promotie via de beschikbare dossiers en gerichte meerjarenbegrotingen onder bestaande contracten. Maak onderscheid tussen een levensvatbaar laag budget, tijdelijke krapte en terugkerend verlies. Tien seizoenen bewijzen geen houdbaarheid over tientallen jaren.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Drie Belgische ramingen in doorstart-2.43 geven geen landendekkend bewijs."
+ },
+ {
+  "code": "E04",
+  "eis": "Vergelijk de openingsprognose met dezelfde posten bij realisatie. In D1 lag de reguliere opbrengst gemiddeld € 1.787.990 boven de raming. Onderzoek scheve uitschieters door Europa en beker en verklaar de twee ontbrekende wachtkamerparen. Controleer in de latere begrotingsjaren of spreiding over 52 weken een eerder kastekort verhult.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "D1 gemiddeld € 1.787.990 boven raming. Beker en reguliere omzet moeten apart."
+ },
+ {
+  "code": "E05",
+  "eis": "Herleid de stijging van betaald spelersloon van € 811,1 miljoen in S1 naar € 1.333,0 miljoen in S10 per speler, contractgeneratie, niveau en selectiegrootte. Scheid gestegen loon, aflossing van oude achterstand en andere personeelsmix.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "€ 811,1 naar € 1.333 miljoen betaald. Geen persoonskoppeling in de bijlage."
+ },
+ {
+  "code": "E06",
+  "eis": "Controleer voor een club met structureel weinig duels en één met tijdelijke uitsluiting de werkelijke commerciële contractrechten en mogelijkheden tot kostenverlaging. Toon minstens één realistische afweging met gunstige en ongunstige gevolgen.",
+  "oud": "verdieping",
+  "voor": "Onvoldoende",
+  "grond": "Boavista onderhoud € 186.598 bij € 9.027 kas. Geen bewezen afbouwpad in dat dossier. MVV verliest € 22.340 huur bij uitsluiting, ondanks verhuurd gebouw."
+ },
+ {
+  "code": "E07",
+  "eis": "Onderzoek het verschil tussen vroege waarschuwingen en jaarbesluiten. In S10 bereikten 49 clubs het gerapporteerde waarschuwingsniveau of hoger. Slechts twee eindigden met het specifieke jaaroordeel ‘waarschuwing’. Rapporteer per maatregel gebruik, effect, herstel en terugval.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "49 signalen tegenover twee jaarwaarschuwingen. Moment en eindstatus verschillen."
+ },
+ {
+  "code": "E08",
+  "eis": "Splits de 56 jaarbesluiten ‘hersteld’ over de tien seizoenen uit naar unieke clubs, duur van het herstel en terugkeer van de problemen. Controleer ook een positieve kas na noodverkoop die later opnieuw negatief werd.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "56 herstelbesluiten zijn geen 56 unieke clubs. Terugval niet individueel meegeleverd."
+ },
+ {
+  "code": "M01",
+  "eis": "Sluit de 819.841 verkenningen en 154.765 positieve beoordelingen aan op de clubboeken. Rapporteer ook unieke kandidaten, echte biedingen, akkoorden en tijdige registraties.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Som van vijf niveaus klopt. Herhaalde verkenning is geen bod."
+ },
+ {
+  "code": "M02",
+  "eis": "Verklaar de veertien nullen en de 25 positieve beoordelingen bij Antwerp. Houd de stille gebruikersperiode apart.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "14 nullen. 25 positieve verkenningen bij Antwerp zonder vijf inzetbaren. Geen dagboek."
+ },
+ {
+  "code": "M03",
+  "eis": "Reconstrueer Boavista S3–S4 en de vijf onvolledige selecties bij opening S11. Markeer de laatst bekende keuze en de onzekerheid na de meetgrens.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Boavista had negen aflopers en maar één speler na de zomergrens."
+ },
+ {
+  "code": "M04",
+  "eis": "Vergelijk een inschrijfplan met verschillende echte kandidaten met de huidige schatting per vacature. Test afwijzing, overlappende biedingen en late terugkeer uit huur.",
+  "oud": "verdieping",
+  "voor": "Onvoldoende",
+  "grond": "commitment42 vermenigvuldigt één offerte met het aantal gaten. Beschikbaarheid van andere personen ontbreekt."
+ },
+ {
+  "code": "M05",
+  "eis": "Controleer het nut van herhaalde zoekacties, de rekenkosten en heropening na een wezenlijke wijziging in kas, salaris, interesse, rol of deadline.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Boavista 2735 beoordelingen op 112 personen. Reden per herhaling onbekend."
+ },
+ {
+  "code": "M06",
+  "eis": "Volg aflopende contracten al vóór het eerste voorcontractvenster. Controleer ook een vruchteloze verkooplijst, nagekomen belofte, herstel van loonachterstand en een speler die toch wil vertrekken.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "planning43 volgt een vruchteloze advertentie. Eerdere contractbeslissingen nog te kruisen."
+ },
+ {
+  "code": "M07",
+  "eis": "Verklaar alle 1.750 afgesproken voorcontracten tegenover 1.710 aansluitingen. Bij 35 van de 40 overige eindigde de loopbaan datzelfde seizoen. Verifieer alle redenen, inclusief de vijf overige gevallen en de afwikkeling van geld en rechten.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "1750 min 1710 is 40. Vijf niet door genoemd pensioen gedekt."
+ },
+ {
+  "code": "M08",
+  "eis": "Controleer de bezetting op wedstrijddagen naast de inschrijving. Beoordeel de vijfde speler, eerste twee wissels, geloofwaardige minuten, blessures, interlands en aflopende huur afzonderlijk.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "lineup-audit volgt de starters en afwezigen. Geen sluitende koppeling aan alle huurkeuzes."
+ },
+ {
+  "code": "M09",
+  "eis": "Splits de 288 vrije spelers en de groei bij kleine clubs uit naar bron, kwaliteit, beschikbaarheidsduur en vervanging. Volg de oude én de nieuwe werkgever.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "De herkomsten 91,108,82,7 tellen op tot 288. Individuele vervanging ontbreekt."
+ },
+ {
+  "code": "M10",
+  "eis": "Meet concurrentie met dezelfde definitie over daggrenzen. Test een late geldige bieder, een wegvallend bod en een speler die terecht wacht of een kleinere club kiest.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "free-clock42 toetst beslistermijn. Dagoverschrijdende concurrentie nog te tellen."
+ },
+ {
+  "code": "M11",
+  "eis": "Vergelijk de prijsindicatie met biedingen, nettoverkopen en onverkoopbare rechten. Controleer het gevolg voor toezicht en financiële dekking.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "restart43 scheidt netto recht van geld. Verkoop bij nood is onzeker."
+ },
+ {
+  "code": "M12",
+  "eis": "Controleer de dertien snelle doorverkopen, inclusief toestemming van de speler, informatie op beide beslismomenten en het werkelijke financiële resultaat.",
+  "oud": "verdieping",
+  "voor": "Onbewezen",
+  "grond": "Geen 13 dubbele dossiers met de toen bekende afspraken beschikbaar."
+ },
+ {
+  "code": "M13",
+  "eis": "Vergelijk loonwijzigingen met het totale pakket en reële alternatieven. Verklaar de grote overgang van 63,7% verlagingen in S1 naar 14,9% in S2 voordat je de loonvorming aanpast.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Loonverlaging 63,7% naar 14,9% vereist splitsing op andere contractlasten."
+ },
+ {
+  "code": "M14",
+  "eis": "Onderzoek huur met én zonder alternatieven, inclusief volledige loondracht, koopoptie, verplichting, herstel bij terugkeer en voortijdige beëindiging door beide partijen.",
+  "oud": "verdieping",
+  "voor": "Onvoldoende",
+  "grond": "loans.js review27 sluit een menselijke tegenpartij bij wederzijds initiatief uit."
+ },
+ {
+  "code": "M15",
+  "eis": "Toon bij iedere gewijzigde route dat mens en AI dezelfde informatie, termijn, rechten en betaaltoets krijgen. Toon ook dat de AI de optie uit eigen beweging kan overwegen zonder de eindbeslissing voor te schrijven.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Dezelfde eindtoets garandeert geen gelijke uitnodiging of toegang."
+ },
+ {
+  "code": "P01",
+  "eis": "Heropen oorspronkelijk punt 067. Vergelijk leeftijd, debuut, basis, bank en uitstroom per leeftijdsgroep. Vermeld hoeveel loopbanen nog niet volledig gevolgd konden worden. Van 1.888 pensioneringen kwamen er slechts zeven uit de gevolgde jeugdlichtingen.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Zeven van 1888 pensioenen uit gevolgde jeugd. Observatieduur verschilt."
+ },
+ {
+  "code": "P02",
+  "eis": "Controleer die zeven vroege pensioneringen afzonderlijk. Onderscheid regulier pensioen, letsel, ander werk, einde opleiding en een tijdelijke vrije status. Controleer leeftijd, datum en consistentie van de registratie.",
+  "oud": "verdieping",
+  "voor": "Onbewezen",
+  "grond": "Zeven individuele brondossiers ontbreken."
+ },
+ {
+  "code": "P03",
+  "eis": "Vergelijk voor alle even lang gevolgde lichtingen de stap van aanmelding naar eerste aanbod, contract, echte minuten en behoud. Toon bij iedere stap aantallen, percentages, ontbrekende datums en de relevante noemer.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Bij gelijke duur 226/552 tegenover 159/600. Volledige trechter nog te maken."
+ },
+ {
+  "code": "P04",
+  "eis": "Heropen punt 084. Reconstrueer de genoemde talenten én de overige gevallen vanaf 70 zonder geregistreerd contract. Leg per beslisser bereik, belangstelling, afwijzing, deadline en onzekerheid vast. Label ontbrekende oude informatie eerlijk.",
+  "oud": "verdieping",
+  "voor": "Onvoldoende",
+  "grond": "Bianco en Domínguez gingen naar ander werk. Vrijwilligheid zonder contacthistorie onzeker. talent29.review blokkeert ook andere clubs zeven dagen na afwijzing."
+ },
+ {
+  "code": "P05",
+  "eis": "Controleer een afgewezen jeugdcontract, een gemiste deadline, een clubwissel, een te klein budget en een bewuste weigering door de speler. Laat zien of een andere geïnteresseerde club binnen de regels kon handelen.",
+  "oud": "verdieping",
+  "voor": "Onvoldoende",
+  "grond": "youth-replies42 toetst de laatste reactie. Tijd voor de volgende werkgever onzeker. talent29.review blokkeert ook andere clubs zeven dagen na afwijzing."
+ },
+ {
+  "code": "P06",
+  "eis": "Controleer punt 069 inhoudelijk naast de meetmethode. Volg de routes naar 90, 93 en 95 en scheid eerste instroom, eigen groei, terugkeer, terugval en vertrek. Beoordeel ook hoe vaak hoge beginwaarden tegen de grens van 99 worden afgerond.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Cooper en Bonnet begonnen op 99. Bianchi groeide van 79 naar 94. Dat bewijst beide vormen."
+ },
+ {
+  "code": "P07",
+  "eis": "Vergelijk bij gelijke leeftijd en rating uiteenlopende aanleg per eigenschap. Toon bij een vroege en late doorbraak en een langdurige reserve hoe training, wedstrijdleren en verlies elkaar beïnvloeden.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "development test eigenschappen en speelervaring. Ook lang reserve zijn vraagt vergelijking."
+ },
+ {
+  "code": "P08",
+  "eis": "Onderzoek waarom precisie in de meeste ratinggroepen groeide terwijl schotkracht en conditie gemiddeld vaak daalden. Corrigeer de vergelijking voor leeftijd, inzet en beginniveau. Controleer het gevolg voor specialisten, zonder gelijke groei per kenmerk af te dwingen.",
+  "oud": "verdieping",
+  "voor": "Onbewezen",
+  "grond": "Verschil precisie en kracht zonder correctie voor leeftijd en belasting onvoldoende te duiden."
+ },
+ {
+  "code": "P09",
+  "eis": "Behoud de gecontroleerde werking van extra training, geschatte eerdere ervaring en langdurig letsel. Vergelijk op dezelfde invoer gewone en extra training, huur, interlanddagen, gemiste oefentijd en de eindafrekening. Houd geschatte startminuten buiten tactiek en officiële statistieken.",
+  "oud": "verdieping",
+  "voor": "Goed",
+  "grond": "doorbraak en leerervaring43 scheiden leren van tactiek. Letsel apart in end-injury."
+ },
+ {
+  "code": "P10",
+  "eis": "Heropen punt 093 voor de nieuwe cijfers. Sluit per land en werkgever het externe spelersverloop aan, inclusief tijdelijk vrije spelers, transfers, huurterugkeer en eerste contracten. Vermeld ontbrekende historische AE-gegevens afzonderlijk.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "De balans 1002+1214−285−916−374 sluit tot 641. Tijdelijke banen ontbreken."
+ },
+ {
+  "code": "P11",
+  "eis": "Vergelijk de uitstroom in de eerste vier seizoenen met de latere opleving. Controleer gelijktijdige contractafloop, verlengmomenten, herintreding, werkgeversbudget en opleidingscapaciteit. Geef geen werkgever automatisch vervangers.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Eerst 629 en later 718 externen. Geen bewijs voor constante krimp."
+ },
+ {
+  "code": "P12",
+  "eis": "Volg een koop, huur, voorcontract en vrije overstap over de grens in beide richtingen waar toegestaan. Controleer benadering, interesse, betaling, aanvaarding, registraties en behoud van interlandstatus na laden. Onderzoek de afwezigheid van rechtstreekse verhuur naar externe werkgevers.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "100 huren naar binnen. Geen directe huren naar buiten geregistreerd."
+ },
+ {
+  "code": "P13",
+  "eis": "Behoud de technische controles van punt 094 en toets de feitelijke speelbaarheid aanvullend. Rapporteer per land op toelatings-, oproep- en wedstrijddag de beschikbare, opgeroepen en werkelijk ingezette spelers en eventuele uitval.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "landen42 toetst de bezetting. Twaalf landen onder negen bij S11."
+ },
+ {
+  "code": "P14",
+  "eis": "Reconstrueer de acht reglementaire WK-duels en toets de vervangingsroute ook bij een laat ontstane blessure of schorsing. Onderzoek structurele tekorten bij alle landen zonder vooraf een gewenste bezetting op te leggen.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Tweemaal vier uitvallen met drie spelers. Vervanging en selectiedag nog te controleren."
+ },
+ {
+  "code": "P15",
+  "eis": "Beoordeel na de gezamenlijke tienseizoenentest afzonderlijk de schaarste van de wereldtop, de kwaliteit van opvolgers, toegang tot profvoetbal en de internationale speelbaarheid. Geef per conclusie de sterkste aanwijzing, een tegenvoorbeeld en de resterende onzekerheid.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Zes 95+ en twee starters op 99. Onvoldoende voor een trend."
+ },
+ {
+  "code": "C01",
+  "eis": "Vergelijk de eerste en tweede vijf seizoenen, eerste markt, eerste contractafloop en de latere generaties. Neem een vergelijking op met uitsluitend dezelfde meetbare clubs op alle drie de meetmomenten.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "37 vergelijkbare clubs stegen eerst 4,48 en daalden vervolgens 0,11."
+ },
+ {
+  "code": "C02",
+  "eis": "Meet beste vijf in eigendom inclusief uitgeleenden, aanwezige vijf inclusief huur, fit en speelgerechtigd, feitelijke opstellingen, eerste twee wissels en resterende bank. Noteer ontbrekende waarden en uitval.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Eigen vijf en basis zijn zichtbaar. Wissels en resterende bank nog te koppelen."
+ },
+ {
+  "code": "C03",
+  "eis": "Meet de invloed van blijvers, vrije spelers, voorcontracten, eigen jeugd, aankoop, huur, terugkeer, externe instroom en doorstart. De categorie ‘overig’ draagt bij de kleine clubs zonder uitspraak +0,14 van +0,55 per vergelijkbare overgang bij. Verklaar die rest vóór conclusies over transfers.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Overig verklaart 0,14 van 0,55. Toerekening is onvolledig."
+ },
+ {
+  "code": "C04",
+  "eis": "Onderzoek waarom de rangtoerekening voor voorcontracten bij kleine clubs afgerond 0,00 toont terwijl ze geregeld voorkomen. Controleer definities, prioriteit bij dubbele herkomst en onderlinge compensatie van positieve en negatieve bewegingen.",
+  "oud": "verdieping",
+  "voor": "Onbewezen",
+  "grond": "0,00 ondanks geregistreerde voorcontracten. Prioriteit van de herkomst onbekend."
+ },
+ {
+  "code": "C05",
+  "eis": "Volg ook de clubs die talent verliezen en de nummer zes die een open plek opvult. Controleer of kleine clubs die goed worden serieuze belangstelling ontvangen en vrijwillig kunnen weigeren.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Eigen rangvergelijking identificeert de zesde speler niet."
+ },
+ {
+  "code": "C06",
+  "eis": "Vergelijk oorspronkelijke en actuele topclubs, spelerswereldtop en overgang naar de volgende generatie. Onderzoek waarom de eigen top vijf van negen oorspronkelijke topclubs daalt terwijl de actuele top stabiel blijft.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Oorspronkelijke tien dalen naar 88,28. Actuele tien 90,78."
+ },
+ {
+  "code": "C07",
+  "eis": "Rapporteer promotie, degradatie, doorschuiven, uitsluiting en terugkeer afzonderlijk. Zonder uitspraak veranderde de eigen vijf in het jaar na promotie gemiddeld +1,10 en na degradatie −0,90 bij meetbare paren. Onderzoek de spreiding en het tijdstip van besluiten. Geen divisiebonus of verplichte daling.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Na promotie +1,10 en na degradatie −0,90 bij meetbare paren zonder uitspraak. Selectie-effect."
+ },
+ {
+  "code": "C08",
+  "eis": "Controleer bij gelijkwaardige omstandigheden de daadwerkelijke weg van wachtkamer naar D1 en omgekeerd. De MVV- en PSV-indelingsproef met opgegeven plaatsen controleert alleen de verwerking. Laat zien welke economische, selectie- en toelatingsregels kansen in de praktijk openen of blokkeren.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "indeling43 toetst doorschuiven. Economische toegang blijft afzonderlijke vraag."
+ },
+ {
+  "code": "C09",
+  "eis": "Toets dezelfde uitgangssituatie met vrijwillig verschillend beleid. Volg de gevolgen voor kas, bank, volgende inschrijving en concurrenten. Bewijs de mogelijkheid van andere keuzes zonder een ander eindresultaat te eisen.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "planning43 vergelijkt verkoop. Niet alle gevolgen voor wederpartij vastgelegd."
+ },
+ {
+  "code": "C10",
+  "eis": "Breng voor de genoemde clubs de beslissende keuzes en echte tegenvoorbeelden in kaart. Een verhaal hoeft in de nieuwe wereld niet terug te keren. Gebruik zo nodig een bestaand dossier als controle.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "§7 geeft tien routes inclusief gebruikersinvloed. Gegevens per onderhandeling ontbreken."
+ },
+ {
+  "code": "K01",
+  "eis": "Reproduceer de vier afrondingsverschillen, controleer alle 72 bedragen, identieke sommen in andere volgorde en een exacte gelijke stand. Test een verschil vlak rond de grenzen voor CL-tickets en de gepubliceerde beslisregel bij gelijke stand.",
+  "oud": "verdieping",
+  "voor": "Onvoldoende",
+  "grond": "europeContribution sommeert fracties in binaire kommagetallen. Vier gemelde grensfouten."
+ },
+ {
+  "code": "K02",
+  "eis": "Controleer de vijfjaarsperiode, wegvallen van het oudste seizoen, de juiste jaargang voor tickettoewijzing en dezelfde berekening in interface, jaarboek en simulatie. Behoud de rechten van oude carrières.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "ranking telt vijf velden als kommagetal. Bestaande tickets zijn apart opgeslagen."
+ },
+ {
+  "code": "K03",
+  "eis": "Toets gelijktijdige licentieweigering, puntenaftrek, kampioen, bekerwinnaar, play-off, verplichte degradatie en een vacature op het laagste niveau. Elke plaats en betaling eenmaal, ook bij hervatten.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "licence42 dekt een samenloop. Herladen en betalingsvolgorde nader toetsen."
+ },
+ {
+  "code": "K04",
+  "eis": "Controleer per land de feitelijke competitie na de laatste inschrijving, ieder thuis- en uitpaar, vrije rondes, plaatsgeld en netto-opbrengst. In S7 en S9 staan telkens 17.770 reguliere basisplaatsen tegenover doorgaans 17.920. Dat verschil staat voor vijftien gespeelde duels minder per seizoen. Verklaar het met de roosters, verkleinde competities en reglementaire uitslagen.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "17770 basisplaatsen in twee jaren. Vijftien ontbrekende duels per jaar nog uit te splitsen."
+ },
+ {
+  "code": "K05",
+  "eis": "Reconstrueer FC Dordrecht S6 dag 51, Roeselare S7 dag 118 en Lommel S9 dag 27. Alle drie hadden vier beschikbare spelers. Controleer uitval, eerdere keuzes, geldige reserves, schorsingen, herstel en tijdige vervanging. Geen toegevoegde noodspeler.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "De drie dagen en vier inzetbaren zijn genoemd. Geen identificeerbare afwezige per dag."
+ },
+ {
+  "code": "K06",
+  "eis": "Controleer bij reglementaire uitslagen de doelpunten, stand, coëfficiënten, prijzen, belasting, schorsingen en statistieken. Houd gespeelde duels, toegekende scores en ingetrokken wedstrijden apart. Geen fictieve speelminuten, schoten of xG.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Uitslagen en wedstrijdstatistieken hebben andere routes. Verbeurde score afzonderlijk toetsen."
+ },
+ {
+  "code": "K07",
+  "eis": "Vergelijk reguliere inkomsten en Europese inkomsten per land, promotie, deelnemer en uitschakelingsronde. Controleer de in §18 genoemde marktontwikkeling, sponsorberekeningen en werkelijke bezetting van de stadions, inclusief netto kosten.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "CL € 1111,26 miljoen over 144 deelnames. Kosten per uitschakelingsronde ontbreken."
+ },
+ {
+  "code": "K08",
+  "eis": "Volg wat nieuwe rijkdom, een gemiste kwalificatie of degradatie doet met begrotingen, verkoopdruk en transfers bij de club én haar concurrenten. Bewaar legitieme voordelen van succes.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Benfica € 19,05 miljoen bij € 4,3 miljoen begroot. Bestemming niet rechtstreeks afleidbaar."
+ },
+ {
+  "code": "A01",
+  "eis": "Werk de 47 handelingen uit het eerdere verslag bij met per rol de werkelijke toegang, informatie, actie, reactietijd en afhandeling. Vermeld bewust verschillende bevoegdheden apart. Test aanvullend combinaties die in 2.43 slechts gedeeltelijk onderzocht waren.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "47 handelingen in gelijkheid-2.43. Wederzijdse huurreactie ontbreekt."
+ },
+ {
+  "code": "A02",
+  "eis": "Controleer gesprekken met zaakwaarnemers, wachttijd, een heropend dossier, meerdere biedrondes, terugbelverzoeken en antwoord op de sluitingsdag, ook na simuleren en hervatten. De AI hoeft geen chatvenster te hebben, wel functioneel dezelfde onderhandelingsruimte.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "free-deadline42 en sealed-offers42 dekken een deel van het gesprek."
+ },
+ {
+  "code": "A03",
+  "eis": "Test koopopties, koopverplichtingen, gespreide betaling, clausules en een voorstel tot wederzijdse huurbeëindiging in beide richtingen. De AI mag nooit namens een menselijke tegenpartij instemmen. Controleer of een uitnodiging aankomt en beantwoord kan worden.",
+  "oud": "verdieping",
+  "voor": "Onvoldoende",
+  "grond": "review27 eist twee AI-clubs voor wederzijdse uitnodiging. Een menselijke club kan niet antwoorden."
+ },
+ {
+  "code": "A04",
+  "eis": "Controleer belangenverstrengeling, eigen club naast werkgeverschap, gedelegeerde jeugd, een ingetrokken opdracht, trainerswissel op de beslisdag en een reeds bindende afspraak. Een mede-eigenaar, manager en werknemer krijgen uitsluitend hun eigen bevoegdheid.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "owner-authority42 toetst intrekking. Samengestelde rolwisseling nader volgen."
+ },
+ {
+  "code": "A05",
+  "eis": "Controleer de vrije keuze van de eigenaar over risico, transfers, contracten, investeringen en prijsbeleid waar beschikbaar. Houd afdwingbare verplichtingen, spelerstoestemming en geldige sancties intact. De trainer mag een voorstel doen zonder automatisch een contract te tekenen.",
+  "oud": "verdieping",
+  "voor": "Goed",
+  "grond": "finance-freedom onderscheidt eigenaar en werknemer bij een financiële waarschuwing en hard verbod."
+ },
+ {
+  "code": "A06",
+  "eis": "Laat bij gelijke informatie zien hoe een behoudend, ambitieus en afwachtend bestuur een risico kan wegen. Controleer of hun keuzes op echte veranderingen reageren. Een andere persoonlijkheid hoeft niet altijd een andere beslissing op te leveren.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Verschillende risicogrenzen bestaan. Gevolgen met gelijke informatie opnieuw toetsen."
+ },
+ {
+  "code": "A07",
+  "eis": "Controleer dat AI en mens geen privébod, verborgen aanleg, toekomstige blessure, definitief pensioen of onbekende interesse als voorkennis gebruiken. Houd informatie van verschillende werkgevers en verlopen scoutingsopdrachten gescheiden.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "placement beschermt privébod. Scoutingsprognose en buitenlandse kant apart controleren."
+ },
+ {
+  "code": "A08",
+  "eis": "Onderzoek de werkelijke invoer van beslisfuncties. Alleen een ongebruikt label ‘gewenste uitslag’ toevoegen is een zwakke proef. Varieer bestaande historische velden selectief en volg effecten via bevoegdheid, reputatie, middelen, selectie, begroting, trainer en wedstrijd. Leg ieder legitiem causaal pad uit.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "club-parity wisselt namen. Echte actieve invoer nog te variëren."
+ },
+ {
+  "code": "A09",
+  "eis": "Controleer fysica, toegestane zetten, precisie, maximale kracht, tijd, vermoeidheid, aftrap, blessures, wissels, laatste actie, verlenging en strafschoppen. Speel dezelfde legale invoer na. Controleer dat een tactische reactie op een echte stand geen extra fysieke mogelijkheden geeft.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "equal-play en round-pool dekken fysica. Stapeling van precisie nog niet afzonderlijk getoetst."
+ },
+ {
+  "code": "A10",
+  "eis": "Behoud de reparatie van geschatte startminuten. Controleer gespeelde club- en interlandminuten en daadwerkelijk gemodelleerde buitenlandse activiteit. Geen dubbelgetelde ervaring, tactische kennis uit een fictief verleden of officiële statistieken uit een schatting.",
+  "oud": "verdieping",
+  "voor": "Goed",
+  "grond": "leerervaring43 toetst geschatte en echte minuten met identieke wedstrijd."
+ },
+ {
+  "code": "A11",
+  "eis": "Toon in de financiële en selectieschermen de eerste kritieke betaaldag, het tekort, huidig verbod, eerstvolgende herbeoordeling, zekere en onzekere bezetting en concrete handelingsmogelijkheden. Een waarschuwing moet op tijd komen en naar de juiste actie leiden.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Planning en kas staan in beeld. Gevolg en eerstvolgende toets verdienen samenhang."
+ },
+ {
+  "code": "A12",
+  "eis": "Herhaal snel slepen en direct Ongedaan in de tactiekeditor. Controleer aanraken, annuleren, scroll, dubbele tik, achtergrond en terugkeer. De ene misser in de eerste kandidaat is een te verifiëren signaal. Onderscheid aanraakemulatie van een echte Samsung Galaxy A36 of ander fysiek toestel.",
+  "oud": "verdieping",
+  "voor": "Onbewezen",
+  "grond": "Een incidentele misser zonder trace is nog geen herhaalbaar defect."
+ },
+ {
+  "code": "A13",
+  "eis": "Test 320, 360 en 390 pixels breed, lange clubnamen, grote negatieve bedragen en de laatste inschrijfdag. Controleer dat belangrijke knoppen bereikbaar zijn en dat een waarschuwing geen onbevoegde of onbedoelde actie start.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "320 pixels deels gecontroleerd. Lang bedrag op de slotdag ontbreekt."
+ },
+ {
+  "code": "A14",
+  "eis": "Importeer oudere en huidige carrières, hervat offline na cache-update en wissel tussen twee vensters. Toets geld, spelersidentiteit, boedel, lopende biedingen, sancties, opleiding, internationale werkgevers en historische standen. Een mislukte import moet de bestaande carrière intact laten.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "continuity43 en upgrade controleren laden. Twee gelijktijdige vensters nog apart."
+ },
+ {
+  "code": "A15",
+  "eis": "Meet rekentijd, piekgeheugen, opslag, opstarten, marktdagen en seizoenswisseling vóór en na aanpassingen. Vermijd het opnieuw berekenen van ongewijzigde voorstellen waar dat veilig kan. Hergebruik nooit een verlopen afwijzing of verouderde kasstand. Bewijs gelijke inhoudelijke verwerking met en zonder optimalisatie.",
+  "oud": "verdieping",
+  "voor": "Onbewezen",
+  "grond": "Geen lokale vergelijkbare timing per marktdag of jaargrens."
+ },
+ {
+  "code": "T01",
+  "eis": "Verifieer bron, wijzigingen, bundels, instellingen, actieve rollen en herkomst van de meetgegevens. Rapporteer per bewijsstuk of het origineel, herberekend, gereconstrueerd of afwezig is.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "ZIP-hash en commit bevestigd. Onderzoek, oorspronkelijke V8, browserback-up en AE-patch niet in werkruimte of git."
+ },
+ {
+  "code": "T02",
+  "eis": "Leg de nieuwe en oude checklist naast de 49 onderdelen, 47 handelingen en 20 praktijkproeven uit de vorige rapportage. Controleer ook de inhoud van de proef. Een verwijzing of geslaagde installatie alleen bewijst de inhoudelijke eis niet.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Drie matrices aanwezig. De oude deelproeven dekken niet alle combinaties."
+ },
+ {
+  "code": "T03",
+  "eis": "Bewaar bij probleemdossiers de oorspronkelijke keuze, geweigerde alternatieven en betaalmomenten. Maak de tijdlijn controleerbaar zonder de hele wereld opnieuw te hoeven spelen.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "decision-audit volgt gebeurtenissen. Niet van elke eerste geweigerde optie is de toestand bewaard."
+ },
+ {
+  "code": "T04",
+  "eis": "Herhaal de gerichte tests, gelijkheidsproeven, installatie-, opslag- en offlinecontroles. Verklaar uitgevallen, overgeslagen en incidenteel mislukte tests en los echte regressies op.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Testcode en aangeleverde resultaten beschikbaar. Heruitvoering van de opvolger vereist."
+ },
+ {
+  "code": "T05",
+  "eis": "Toon dat registratie en parallelle verwerking geen toeval verbruiken of biedingen, geld en wedstrijdacties onbedoeld herordenen. Vergelijk ook een drukke marktdag, een inschrijving en de jaarwisseling.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "round-pool en decision-audit toetsen afzonderlijk. Niet tegelijk over jaargrens."
+ },
+ {
+  "code": "T06",
+  "eis": "Rond de volledige gezamenlijke eindproef volgens bovenstaande voorwaarden af. Geef per poging de geteste versie, reden van eventuele onderbreking en het laatste geldige meetpunt.",
+  "oud": "verdieping",
+  "voor": "Onbewezen",
+  "grond": "De oorspronkelijke duurtest is beschreven. Nieuwe versie nog niet getest."
+ },
+ {
+  "code": "T07",
+  "eis": "Sluit per jaar ieder clubboek, iedere tegenboeking, externe stroom, schuld, termijn, boedel en krediet aan. Controleer alle clubidentiteiten, wedstrijdparen, reglementaire uitslagen, deelnemers en opvolgende openingen. Toon dubbeltellingen en ontbrekende gegevens.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "2720 jaarboeken sloten volgens overdracht. Geen ruwe aansluitingen beschikbaar."
+ },
+ {
+  "code": "T08",
+  "eis": "Rapporteer voor S1–5, S6–10 én ieder jaar de ontwikkeling per land, divisie, vaste startgroep en huidige deelnemers. Vergelijk met 2.43 op dezelfde definities. Maak verschoven meetgroepen en effecten van de gebruikerspositie herkenbaar.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Bijlage bevat twee perioden zonder alle doorsneden per land en deelnemer."
+ },
+ {
+  "code": "T09",
+  "eis": "Lever een doorzoekbaar verslag met financiële dossiers, clubregister, spelersgeneraties, marktstromen, Europese berekening, feitelijke opstellingen en alle ingevulde controles. Geef per conclusie bewijs, tegenvoorbeeld en onzekerheid. Toon open punten apart.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "tools/verslag43 bouwt een interactief verslag. Losse oorspronkelijke HTML ontbreekt."
+ },
+ {
+  "code": "T10",
+  "eis": "Controleer in dat verslag navigatie, zoeken, gefilterde aantallen, leesbare tabellen op mobiel en export. In §21 van het oude verslag stonden de elf reglementaire uitslagen als doorlopende tekst met tabeltekens. Maak dit een echte filterbare tabel. Benoem bij clubfilters welke grafiek de volledige loopbaan blijft tonen.",
+  "oud": "verdieping",
+  "voor": "Onvoldoende",
+  "grond": "Reglementaire uitslagen in §21 ontbreken als echte filtertabel volgens de bijlage."
+ },
+ {
+  "code": "T11",
+  "eis": "Lever de speelbare Cloudflare Pages-ZIP van exact de geslaagde versie, controleerbare bron en veranderingen, bestandscontrolesommen, importeerbare openingsback-up van S11 en afzonderlijke compacte meetgegevens met beslismomenten en herstelpunten. Geen onderzoeksbestanden in de mobiele installatie.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Originele Pages-ZIP verifieerbaar. Losse herstelbestanden niet aanwezig."
+ },
+ {
+  "code": "T12",
+  "eis": "Geef een afzonderlijk oordeel over financiële duurzaamheid, zelfstandige AI, spelvrijheid, jeugd, wereldtop, internationale markt, speelbaarheid en gebruiksgemak. Benoem wat behouden bleef, wat werkelijk is hersteld en welke uitspraken na één wereld nog te sterk zouden zijn.",
+  "oud": "verdieping",
+  "voor": "Deels goed",
+  "grond": "Deelproeven en tegenvoorbeelden aanwezig. Vervolg op de onvolledige bewijsgebieden nodig."
+ },
+ {
+  "code": "001",
+  "eis": "Identificeer de exacte spelbron, versie, werkmap en verschillen met de geteste AE.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "git fetch en git rev-parse bevestigden e653bd94 op main en lokaal vóór de aanpassingen. Officiële VERSION 2.42, intern AE. De lokale wijzigingen staan afzonderlijk in de opvolger."
+ },
+ {
+  "code": "002",
+  "eis": "Koppel meetwereld, overdracht, losse proeven en opslag aan de juiste versie.",
+  "oud": "open",
+  "voor": "Onbewezen",
+  "grond": "Het originele Pages-archief is uit de commit gehaald. De S1-opening is opnieuw aangemaakt. Ruwe S2–S11-beslissingen en losse patch ontbreken. Alleen de aangeleverde cijfers koppelen de oude gebeurtenissen aan AE."
+ },
+ {
+  "code": "003",
+  "eis": "Inventariseer alle 23 hoofdstukken en markeer welke verbeteringen sinds de oorspronkelijke opdracht zijn aangebracht.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "Koppel 1–4 aan bevoegdheden en budget, 5–11 aan contracten en ontwikkeling, 12–15 aan markt, landen en opening, 16–18 aan bediening en spelmotor en 19–23 aan meting, oordeel en bestanden. De punten hieronder geven de bewijsgrenzen."
+ },
+ {
+  "code": "004",
+  "eis": "Controleer bestaande functies uit §1.5 op behoud, inclusief reeds herstelde fouten.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "De eerste 31 regels geven per functie de bron en een controle. De vergelijking per speler sluit een verschuiving achter gelijke gemiddelden uit."
+ },
+ {
+  "code": "005",
+  "eis": "Maak per rol een overzicht van beslissingen, zichtbare informatie en beslistermijnen.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "De rolmatrix volgt eigenaar, gedelegeerde trainer en werknemer langs opdrachten, reacties, aanbod en verwerking. Een open mandaat vervalt bij intrekken."
+ },
+ {
+  "code": "006",
+  "eis": "Volg dezelfde toegestane actie van eigenaar, gemachtigde trainer en AI tot de werkelijke verwerking.",
+  "oud": "gedeeltelijk",
+  "voor": "Deels goed",
+  "grond": "owner-authority42 en access43 toetsen een bindende handeling en de actuele bevoegdheid. Een betalingsvrije verlenging kan nu ook bij roodstand. Volledige gelijkheid van alle samengestelde routes blijft onbewezen."
+ },
+ {
+  "code": "007",
+  "eis": "Controleer of een trainer in loondienst uitsluitend binnen zijn bevoegdheden handelt.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "finance-freedom en owner-authority42 begrenzen trainers bij budget, toestemming en contract. Een waarschuwing aan de eigenaar verruimt het mandaat van een werknemer niet."
+ },
+ {
+  "code": "008",
+  "eis": "Controleer of de eigenaar ook na simuleren, laden of trainerswissel de eindbeslissing houdt.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "owner_office.py controleerde 26 routes en het ingetrokken jeugdmandaat. coach_owner.py controleerde afkoop en hervatten bij 320 en 360 pixels."
+ },
+ {
+  "code": "009",
+  "eis": "Zoek naar verborgen sturing via clubidentiteit, ranglijst, reeksen en gewenste resultaten.",
+  "oud": "behouden",
+  "voor": "Deels goed",
+  "grond": "club-parity wisselt alle namen. access43 verandert naam en een toegevoegd titelaantal. De begroting en voorstellen bleven gelijk. Een opeisbaar loon veranderde de toelating."
+ },
+ {
+  "code": "010",
+  "eis": "Controleer aan de hand van identieke invoer of testmodus en speelbare carrière dezelfde beslissingen nemen.",
+  "oud": "behouden",
+  "voor": "Deels goed",
+  "grond": "access43 vergelijkt twee dagen volledige werelddata met en zonder extra financiële waarnemer. decision-audit en round-pool vergelijken beslissingen en verwerkte wedstrijden. Geen verschil op de geteste invoer."
+ },
+ {
+  "code": "011",
+  "eis": "Maak de negentien tijdlijnen uit B1 en houd eerste gevallen en herhalingen apart.",
+  "oud": "open",
+  "voor": "Onbewezen",
+  "grond": "Elke uitspraak heeft een afzonderlijke regel vanaf de beschikbare opening. Voor een exacte tijdlijn ontbreken oud toezicht, tussenboekingen, aanbiedingen en loondata."
+ },
+ {
+  "code": "012",
+  "eis": "Controleer de overgang van 123 naar 49 spelers en verklaar alle 74 vertrekken.",
+  "oud": "open",
+  "voor": "Onbewezen",
+  "grond": "61 vrij, tien voorcontracten en drie gestopt verklaren alle 74 rekenkundig. Koppeling aan personen, inzetbaarheid en verloren minuten vereist de oorspronkelijke spelerstabel."
+ },
+ {
+  "code": "013",
+  "eis": "Verklaar per club de vroegste loonachterstand, kredietbeperking en waarschuwing.",
+  "oud": "open",
+  "voor": "Onbewezen",
+  "grond": "S1 geeft kas en kredietindicatie per club. Vijftien negatieve openingen en dertien loonachterstanden in de beslissende jaren kunnen niet individueel worden toegewezen zonder de dagboeken."
+ },
+ {
+  "code": "014",
+  "eis": "Vergelijk de twintig seizoenen zonder duels met de drie gevallen zonder faillissement in dat jaar.",
+  "oud": "gedeeltelijk",
+  "voor": "Deels goed",
+  "grond": "De drie overlevende seizoenen staan apart tegenover zeventien eerste uitspraken. De voorwaardelijke verhouding is 85%. Historische individuele tegenproeven ontbreken."
+ },
+ {
+  "code": "015",
+  "eis": "Sluit de negentien boedels aan op verplichtingen, tegenpartijen en nieuwe kredieten.",
+  "oud": "open",
+  "voor": "Onbewezen",
+  "grond": "Vier componenten tellen tot € 7.752.416. € 301.000 is nieuw krediet. Matching per debiteur vraagt de oude vorderingen en betalingen."
+ },
+ {
+  "code": "016",
+  "eis": "Reproduceer de oude uitspraak die actuele handelingen blokkeert.",
+  "oud": "hersteld",
+  "voor": "Goed",
+  "grond": "Bij Feyenoord en Arsenal bleven de beoordelingen en kennis in AE op nul. Na statusoverdracht zijn het zeven en 52 in de geïsoleerde proef."
+ },
+ {
+  "code": "017",
+  "eis": "Controleer alle lezers van de status op historische en nog geldige maatregelen.",
+  "oud": "hersteld",
+  "voor": "Goed",
+  "grond": "licence, career, market, storage en de schermen maken onderscheid tussen de afgesloten boedel en de actuele club. Een nog geldig verbod blijft actief."
+ },
+ {
+  "code": "018",
+  "eis": "Volg betaalde scouting van reservering tot zichtbaar resultaat, inclusief annulering.",
+  "oud": "hersteld",
+  "voor": "Goed",
+  "grond": "restart43 en scout-handover42 volgen resultaat, overdracht en annulering. Een tweede verwerking geeft geen tweede betaling of kennis."
+ },
+ {
+  "code": "019",
+  "eis": "Controleer vroege onderhandelingen en de laatste contractronde afzonderlijk.",
+  "oud": "hersteld",
+  "voor": "Goed",
+  "grond": "Vroeg overleg kan weer. Een weggevallen bod geeft ruimte voor een herbeoordeling, een getekende overstap blijft bindend. renew-deadline42 controleert de slotdag."
+ },
+ {
+  "code": "020",
+  "eis": "Test een tweede uitspraak, dubbele verwerking, opslaan, laden en oude carrières.",
+  "oud": "hersteld",
+  "voor": "Goed",
+  "grond": "restart43 toetst twee boedels, zeven andere identiteiten en geen nieuwe toekenning bij herladen, een dunne selectie of ontbrekende inschrijving."
+ },
+ {
+  "code": "021",
+  "eis": "Test behoud van terecht opgelegde maatregelen na herstel van de status.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "De oude opslagproef bewaart het actuele verbod en openstaande loon. Nieuwe sancties en een uitspraak uit een vorig seizoen krijgen verschillende gevolgen."
+ },
+ {
+  "code": "022",
+  "eis": "Controleer beide losse voorstellen na AE afzonderlijk en gecombineerd.",
+  "oud": "open",
+  "voor": "Onbewezen",
+  "grond": "Het patchbestand ontbreekt in bijlage en aangewezen bron. De twee functionele problemen zijn los en in dezelfde spelversie beproefd. Een exacte patchvergelijking vraagt het originele bestand."
+ },
+ {
+  "code": "023",
+  "eis": "Reconstrueer de huidige financiële toets per betaaldatum, inclusief de eindafrekening.",
+  "oud": "hersteld",
+  "voor": "Goed",
+  "grond": "budget43 vergelijkt de twee routes vóór ondertekening en de werkelijke loonboekingen erna. Oud loon eindigt op het echte overgangsmoment en een open schuld telt eenmaal."
+ },
+ {
+  "code": "024",
+  "eis": "Vergelijk Dumont met en zonder loonverlaging en controleer de volledige looptijd.",
+  "oud": "hersteld",
+  "voor": "Goed",
+  "grond": "Bij de nagemaakte weeklonen daalt het tekort met € 1.196. De nieuwe toets laat de besparing toe. Latere jaren van het historische voorstel blijven onbevestigd."
+ },
+ {
+  "code": "025",
+  "eis": "Vergelijk Bangoura met en zonder verlenging bij ongewijzigd huidig tekort.",
+  "oud": "hersteld",
+  "voor": "Goed",
+  "grond": "€ 183 per week verandert in het lopende jaar geen betaling. Na de oorspronkelijke einddatum kost ieder extra jaar € 9.516. De nagebouwde begroting kan door."
+ },
+ {
+  "code": "026",
+  "eis": "Beoordeel de veertien semiprofs afzonderlijk en in gezamenlijk haalbare pakketten.",
+  "oud": "gedeeltelijk",
+  "voor": "Deels goed",
+  "grond": "Alle voorstellen zijn ook in twee volgordes doorgerekend bij echte gecontroleerde doorstarts. Een gezamenlijk pakket kan eerder vastlopen. De oorspronkelijke veertien offertes zijn onbekend."
+ },
+ {
+  "code": "027",
+  "eis": "Test samenlopende biedingen die dezelfde kasruimte aanspreken.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "Tweemaal € 17.000 tekengeld. Bij € 33.999 tekent één speler, bij € 34.000 beiden. Omkeren van de volgorde en opnieuw verwerken leverde geen dubbele betaling op."
+ },
+ {
+  "code": "028",
+  "eis": "Test een goedkoper weekloon met onbetaalbare directe of latere lasten.",
+  "oud": "hersteld",
+  "voor": "Goed",
+  "grond": "Een goedkope week kan stranden op tekengeld, een tekort vóór het loon of een latere termijn. Alle drie blijven zichtbaar in budget43."
+ },
+ {
+  "code": "029",
+  "eis": "Controleer of een waarschuwing, bestuurskeuze en hard verbod verschillende gevolgen hebben.",
+  "oud": "hersteld",
+  "voor": "Goed",
+  "grond": "De eigenaar kan beleidsrisico dragen. Een verbod of directe onbetaalbaarheid blijft gelden. Een speler kan weigeren. De voorstellen en het jaarplan gebruiken dezelfde grondslag."
+ },
+ {
+  "code": "030",
+  "eis": "Volg alle 75 aflopende contracten en de tien tussentijdse nieuwkomers uit de voorgeschiedenis.",
+  "oud": "open",
+  "voor": "Onbewezen",
+  "grond": "Zeven verkopen, drie verlengingen en 65 vertrekken sluiten aan. Negen van tien nieuwkomers vielen weg. De individuele voorhistorie vereist de oorspronkelijke IDs en contractdata."
+ },
+ {
+  "code": "031",
+  "eis": "Onderzoek de 42 vertrekwensen, achttien gewenste verlengingen en ene bewuste vrijgave.",
+  "oud": "open",
+  "voor": "Onbewezen",
+  "grond": "De geregistreerde redenen en één bewuste vrijgave sluiten op 61. Voor actualiteit en de volgorde van het gesprek zijn de oude berichten en voorstellen nodig."
+ },
+ {
+  "code": "032",
+  "eis": "Vergelijk een onopgeloste klacht met een inmiddels vervallen vertrekwens.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "player-ambition en heroverwegen42 scheiden actuele ambitie van een opgeloste klacht. Veel minuten kunnen een sportieve eis laten bestaan."
+ },
+ {
+  "code": "033",
+  "eis": "Controleer de gevolgen van verkooplijst, uitblijvend bod en hernieuwd overleg.",
+  "oud": "hersteld",
+  "voor": "Goed",
+  "grond": "Freeman kan na een vruchteloze advertentie terug naar overleg. Bij Visser daalt na 25 dagen de vraagprijs. Geen van beide ingrepen boekt een fictieve ontvangst."
+ },
+ {
+  "code": "034",
+  "eis": "Vergelijk de werkelijke selectie bij de volgende inschrijving met de eerdere prognose.",
+  "oud": "hersteld",
+  "voor": "Deels goed",
+  "grond": "planning43 volgt beschikbare spelers en access43 de echte inschrijfcontrole, inclusief na laden. De Magdeburg-proef controleert de lastminutehandtekening en beide begrotingen."
+ },
+ {
+  "code": "035",
+  "eis": "Test aflopende huur, terugkeer, koopoptie, pensioen en een getekend voorcontract tegelijk.",
+  "oud": "hersteld",
+  "voor": "Goed",
+  "grond": "Vijf plaatsen gedekt bij huur, koopverplichting, terugkeer, voorcontracten en open biedingen. retirement42 houdt onzeker pensioen apart. Een geheime keuze is geen toezegging."
+ },
+ {
+  "code": "036",
+  "eis": "Beoordeel een verkoop die de kas helpt maar de sportieve bezetting aantast.",
+  "oud": "hersteld",
+  "voor": "Goed",
+  "grond": "Arsenal verkoopt bij gelijke bezetting vandaag anders als er volgend jaar vier overblijven. Een eigenaar houdt de eigen keuze bij dezelfde speelruimte."
+ },
+ {
+  "code": "037",
+  "eis": "Controleer de dossiers van Juve Stabia, Boavista, Bordeaux en Eupen uit D3.",
+  "oud": "open",
+  "voor": "Onbewezen",
+  "grond": "De specifieke aantallen, bedragen en hypothesen zijn getoetst aan de routes. Het precieze eerste gemiste moment bij iedere oude club vereist de vroegere offertegeschiedenis."
+ },
+ {
+  "code": "038",
+  "eis": "Controleer of clubs haalbare alternatieven voor basis én bank ontdekken en tijdig benaderen.",
+  "oud": "hersteld",
+  "voor": "Deels goed",
+  "grond": "MVV kan een afgewezen meerjarenplan vervangen door één seizoen zonder tekengeld. placement en bench-planning42 toetsen de vijfde speler en de bank. Onderhandeling is nog geen ondertekening."
+ },
+ {
+  "code": "039",
+  "eis": "Onderzoek of herhaalde beoordelingen van dezelfde kandidaat nieuwe informatie benutten.",
+  "oud": "hersteld",
+  "voor": "Deels goed",
+  "grond": "De gerichte zoektocht kan na een budgetbezwaar andere namen en looptijden overwegen. Een veranderde kas of gebrek aan alternatieven laat heroverweging toe. Herhaling blijft mogelijk."
+ },
+ {
+  "code": "040",
+  "eis": "Controleer inschrijving vlak vóór, op en na de deadline, ook na opnieuw laden.",
+  "oud": "hersteld",
+  "voor": "Goed",
+  "grond": "Met vier spelers was de controle op de voorbereide dag 17 nog open. Na verwerking kon een vijfde geen schema terugboeken, ook na laden en op dagen 18, 80 en 172."
+ },
+ {
+  "code": "041",
+  "eis": "Herleid iedere inkomsten- en kostenpost bij deelname, uitsluiting en wachten.",
+  "oud": "hersteld",
+  "voor": "Onvoldoende",
+  "grond": "De rechten, huur, bijdrage, service, exploitatie, lonen en vaste lasten zijn afzonderlijk gevolgd. De vooraf getoonde bedragen kwamen bij gelijk veld overeen met de afrekeningstarieven. MVV verliest € 22.340 huur bij uitsluiting, ondanks verhuurd gebouw."
+ },
+ {
+  "code": "042",
+  "eis": "Controleer de begroting van een volledig seizoen zonder officiële wedstrijden.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "finance-pending42 en access43 volgen de begroting tot dag 172. Geen vaste deelname-inkomsten bij uitval. Bestaande lasten blijven lopen."
+ },
+ {
+  "code": "043",
+  "eis": "Vergelijk een uitvoerbare inschrijving met het mislopen daarvan inclusief alle bijkomende kosten.",
+  "oud": "hersteld",
+  "voor": "Goed",
+  "grond": "Bij een geldig akkoord krijgt Magdeburg veertien duels. Met een laag bod of overslaan nul. De vergelijking inclusief loon en exploitatie is een raming vanaf dat moment."
+ },
+ {
+  "code": "044",
+  "eis": "Test een tijdelijke kasdip, structureel tekort, gedekte schuld en blijvende betalingsonmacht.",
+  "oud": "hersteld",
+  "voor": "Onvoldoende",
+  "grond": "credit-alternative42 en restart43 scheiden een zekere ontvangst, waardedekking en geld. Eén debiteur geeft geen dubbele dekking. Knokke verliest de bescherming bij aflopende contracten. Na volledige betaling op dag 16 blijft het verbod tot dag 21 bestaan, voorbij dag 17."
+ },
+ {
+  "code": "045",
+  "eis": "Onderzoek tijdige besparingen, uitstel, krediet, verkoop en toegestane kapitaalinbreng.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "private-capital42, credit-alternative42 en financial-response42 toetsen krediet, privégeld, verkoop en uitstel. Alleen een geldige betaling komt in de kas."
+ },
+ {
+  "code": "046",
+  "eis": "Test de verliesgevende verkoop van het hele stadion, verhuizing en latere terugkoop.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "stand-sale42 en stand-right42 controleren verhuizing, verlies en opbouw. Bij de verkoopbare startstadions ligt de raming voor herstel boven de opbrengst."
+ },
+ {
+  "code": "047",
+  "eis": "Controleer dat onverkoopbare voorzieningen geen fictieve kasruimte geven.",
+  "oud": "hersteld",
+  "voor": "Goed",
+  "grond": "capacity11 telt werkelijk verkoopbare gebouwen en netto overdraagbare spelersrechten. restart43 toetst een clausule en doorverkoop. Een boekwaarde betaalt geen loon."
+ },
+ {
+  "code": "048",
+  "eis": "Controleer de zeven semiprofs bij een echte doorstart en alle uitgesloten gevallen.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "Een geldige uitspraak geeft eenmaal zeven lokale spelers. Geen aanvulling bij gewone vacatures. Bij een eigen club eindigt het eigendom na opheffing."
+ },
+ {
+  "code": "049",
+  "eis": "Vergelijk de openingsraming van Tubize, Deinze en Knokke met de werkelijke exploitatie.",
+  "oud": "gedeeltelijk",
+  "voor": "Deels goed",
+  "grond": "De gecontroleerde vergelijking bevat de drie loonsommen, acht competitieduels plus beker en 52 loonrondes. Voor de werkelijke historische kassen zijn de oude boekingen nodig."
+ },
+ {
+  "code": "050",
+  "eis": "Herleid de Belgische bondsbijdrage, verrekening en resterende loonruimte.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "De korte proef geeft € 11.019 per club. Eerst worden facturen verrekend. De loonbijdrage kan alleen uit het restant komen."
+ },
+ {
+  "code": "051",
+  "eis": "Controleer scouting en eindafrekening afzonderlijk bij alle drie de clubs.",
+  "oud": "hersteld",
+  "voor": "Goed",
+  "grond": "Zonder de scoutingpost blijft volgens de AE-cijfers € 2.729 en € 83 roodstand bij Tubize en Deinze. De gerepareerde levering van een rapport garandeert geen resultaat."
+ },
+ {
+  "code": "052",
+  "eis": "Beoordeel doorlopende contracten op werkelijke herstelwaarde en verkoopbaarheid.",
+  "oud": "hersteld",
+  "voor": "Deels goed",
+  "grond": "restart43 beperkt de verkoopwaarde tot overdraagbaar recht na clausule en eventuele eerdere aanspraak. Er volgt geen kasontvangst op de toetsdag."
+ },
+ {
+  "code": "053",
+  "eis": "Test promotie met zekere, voorwaardelijke en vervallen aanspraken.",
+  "oud": "hersteld",
+  "voor": "Goed",
+  "grond": "restart43 en licence42 onderscheiden een verschuldigde termijn van een toekomstige plek of prestatie. Het wegvallen van een extra plek kan doorschuiven verhinderen."
+ },
+ {
+  "code": "054",
+  "eis": "Reconstrueer hoe Knokke onder toezicht verder kon en welke risico’s bleven bestaan.",
+  "oud": "gedeeltelijk",
+  "voor": "Deels goed",
+  "grond": "Vijf doorlopende rechten geven bij de nagebouwde toets dekking. Bij vijf aflopende rechten vervalt die dekking. De latere ontvangst mag een eerdere toelating niet financieren."
+ },
+ {
+  "code": "055",
+  "eis": "Controleer sancties, negatieve punten, ranglijst en seizoen van uitvoering.",
+  "oud": "behouden",
+  "voor": "Deels goed",
+  "grond": "licence42 opent op −3, na winst 0 en na gelijkspel 1. De straf wordt ook na bewaren en bij de historische stand eenmaal verwerkt."
+ },
+ {
+  "code": "056",
+  "eis": "Test gelijktijdige degradaties, doorschuiven, wachtkamer en een tekort aan gerechtigde clubs.",
+  "oud": "behouden",
+  "voor": "Deels goed",
+  "grond": "licence42 combineert sportieve en gedwongen wisselingen in omgekeerde volgorde. Zonder genoeg gerechtigden kan een kortere competitie overblijven."
+ },
+ {
+  "code": "057",
+  "eis": "Controleer competitieplanning, beker, Europa en coëfficiënten na herindeling.",
+  "oud": "behouden",
+  "voor": "Deels goed",
+  "grond": "Dezelfde combinatie is doorgetrokken naar competitie, wachtkamer en Europa. euros42 en wereldtests controleren prestatiegeld en latere plaatsing."
+ },
+ {
+  "code": "058",
+  "eis": "Test opheffing eigen club, verlies van aandelen, privévermogen en vervolg van de carrière.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "restart43 verwerkt aandelenverlies eenmaal en bewaart de loopbaan en het resterende privévermogen. Er volgt geen automatische groep semiprofs voor een opgeheven club."
+ },
+ {
+  "code": "059",
+  "eis": "§1.6, punt 1 — Jeugdcontracten bij een eigen club. Geef mij de eindbeslissing over elk nieuw contract, ook na simuleren, laden of een trainerswissel. Een trainersaanstelling verleent geen mandaat. Laat bij oude saves zonder aantoonbare delegatie openstaande voorstellen aan mij over. Eerbiedig bestaande bindende deals.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "Een opdracht kan worden ingetrokken. Zonder geldige machtiging moet de eigenaar opnieuw instemmen met oude open voorstellen. owner-authority42 en youth-replies42 toetsen rolwissel, oude voorstellen, intrekken, opslaan en het meespelen van de eigenaar bij een andere club."
+ },
+ {
+  "code": "060",
+  "eis": "§1.6, punt 2 — Een bestuur kan een voorstel wegens jaar vier weigeren. Scheid een harde betalingsverplichting van een verwacht risico en een bestuurskeuze. Een eigenaar kan een uitvoerbaar risico na waarschuwing accepteren. Een werknemer kan met een gemotiveerde weigering van zijn bestuur te maken krijgen.",
+  "oud": "behouden",
+  "voor": "Deels goed",
+  "grond": "Een eigenaar kan na de waarschuwing zelf kiezen. Een werknemer of gemachtigde is aan het bestuur gebonden. Aanvullende proef met startwaarde 123, € 50 miljoen kas, € 10.000 ineens en € 130.000 per week. In seizoen 4 bleef nog € 33.420.491 geraamd. finance-freedom en access43 toetsen de harde betaalgrens apart."
+ },
+ {
+  "code": "061",
+  "eis": "§1.6, punt 3 — Altijd een middenpositie begroten. Behoud een eenvoudig vergelijkingsscenario. Laat een bestuur ook een onderbouwde eigen verwachting vormen en actualiseren. Deze verwachting mag via echte besluiten gevolgen hebben, nooit via rechtstreekse aanpassing van wedstrijden.",
+  "oud": "behouden",
+  "voor": "Deels goed",
+  "grond": "Het wedstrijdresultaat werkt door in de begroting. De raming wijzigt geen gespeelde wedstrijd. Aanvullende PSV-proef 123 met vier eerdere vierde plaatsen en dezelfde Europese deelname. finance-freedom en finance-gates42 toetsen de kas en de kalender."
+ },
+ {
+  "code": "062",
+  "eis": "§1.6, punt 4 — Europese en bekerinkomsten. Neem reeds verdiende of gegarandeerde inkomsten eenmaal mee. Maak onzekere toekomstige premies als scenario herkenbaar. Boek ze pas wanneer verschuldigd. Controleer zowel een vaste Europese deelnemer als een debutant.",
+  "oud": "behouden",
+  "voor": "Deels goed",
+  "grond": "De trekking beïnvloedt het scenario. Een uitslag levert één boeking op. Gecontroleerde PSV-varianten 123 met vier eerdere jaren van € 0 of € 4,3 miljoen. finance-cup42 en finance-freedom toetsen ook uitschakeling, finale en dubbele verwerking."
+ },
+ {
+  "code": "063",
+  "eis": "§1.6, punt 5 — Verplicht direct depot. Onderscheid opeisbaarheid, garantie, reservering en betaling. Verwerk een overeengekomen toekomstige koopsom direct in de verplichtingen. Leg alleen daadwerkelijk afgesproken of reglementair vereiste zekerheid vast.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "De verplichting wordt opgenomen. Alleen de afgesproken aanbetaling of het depot gaat direct van de kas af. finance-freedom vergelijkt de vier zekerheidsvormen, een termijn, voorwaardelijke koop en herhaalde afhandeling."
+ },
+ {
+  "code": "064",
+  "eis": "§1.6, punt 6 — Extra training. Vergelijk dezelfde speler met en zonder de extra sessie over de volledige trainingsperiode. Controleer de directe opbrengst, vervangen oefentijd, herstel en jaarafrekening. Herstel een wegvallend effect of dubbele beloning bij de oorzaak.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "Identieke spelers zijn met en zonder de oefening door de jaarafrekening gevolgd. doorbraak met 512 gekoppelde proeven en een aparte controle bij beide trainers. De cijfers gelden voor de gekozen leeftijd, belasting en faciliteiten."
+ },
+ {
+  "code": "065",
+  "eis": "§1.6, punt 7 — Ervaringsrem. Splits de opbrengst van extra minuten uit van de totale jaarontwikkeling. Vergelijk bij vergelijkbare leeftijd en kwaliteit een vroege doorbreker, een late doorbreker en een ervaren speler met een nieuwe uitdaging. Zoek naar stapeling en onbereikbare groei.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "Bij vergelijkbare eerdere ervaring loopt de meeropbrengst terug. Nieuw zwaarder verzet kan die verhogen. doorbraak, 600 gekoppelde gevallen van 25 jaar. Een individuele speler kan afrondingsverschillen of geen zichtbare winst hebben."
+ },
+ {
+  "code": "066",
+  "eis": "§1.6, punt 8 — Geschatte eerdere ervaring. Controleer de variatie tussen spelers met dezelfde leeftijd en huidige rol. Voorkom opnieuw toekennen na laden of overstap. Houd geschatte ervaring buiten officiële statistieken en slijtage.",
+  "oud": "hersteld",
+  "voor": "Goed",
+  "grond": "In AE beïnvloedden de geschatte startminuten het tactische inzicht. leerervaring43 houdt nu acties, openingskeuze, score en statistieken gelijk bij gelijke actuele informatie. Alleen de leeropbrengst mag nog van de schatting afhangen."
+ },
+ {
+  "code": "067",
+  "eis": "§1.6, punt 9 — Leeftijdsverdeling. Behoud de variatie zonder een nieuwe vaste verdeling. Onderzoek of leeftijd, bankpositie, eerste contract en pensioen bij de start aansluiten op wat latere generaties daadwerkelijk meemaken.",
+  "oud": "open",
+  "voor": "Onbewezen",
+  "grond": "Variatie en heroverweging zijn gecontroleerd. Voor een gelijkwaardige vergelijking van debuut tot pensioen ontbreken voldoende volledig gevolgde nieuwe lichtingen. development, retirement42 en generation-audit. Nog actieve en nog niet doorgebroken jongeren vereisen even lange opvolging als de eerdere generaties."
+ },
+ {
+  "code": "068",
+  "eis": "§1.6, punt 10 — Dezelfde jeugdberekening in ieder land. Behoud gelijke basisregels. Maak aantoonbare verschillen in middelen, bereik en omstandigheden relevant zonder extra landelijke vermenigvuldiger voor gewenste krachtsverhoudingen.",
+  "oud": "behouden",
+  "voor": "Deels goed",
+  "grond": "Alleen de relevante dagen tellen voor het nieuwe niveau mee. development en doorbraak, waaronder een wijziging op dag 87. Gelijke regels garanderen geen identieke aantallen aanmeldingen of topspelers."
+ },
+ {
+  "code": "069",
+  "eis": "§1.6, punt 11 — Uitzonderlijk hoge jeugdwaarden. Leg de eerste jeugdwaarde, eerste profwaarde en eerste waarneming apart vast. Markeer ontbrekende gegevens. Een eerste waarneming op 90 bewijst op zichzelf niet dat iemand op 90 is gegenereerd.",
+  "oud": "behouden",
+  "voor": "Deels goed",
+  "grond": "De waarnemer volgt het moment en de identiteit bij de eerste passage van elke grens en laat gaten herkenbaar. generation-audit toetst 70, 80, 85, 90, 93 en 95, herintreding en een late meetstart. doorbraak toont een lage start die later boven 90 uitkomt. De herkomst van historische gevallen met ontbrekende gegevens blijft onbekend."
+ },
+ {
+  "code": "070",
+  "eis": "§1.6, punt 12 — Gedeelde scoutcapaciteit. Controleer per opdracht de duur, bezetting en vrijgave bij afronden of annuleren. Laat dezelfde ingehuurde capaciteit voor mens en AI dezelfde mogelijkheden geven. Geef investeringen alleen de voordelen die bij de feitelijke capaciteit en deskundigheid passen.",
+  "oud": "hersteld",
+  "voor": "Deels goed",
+  "grond": "Afgeronde rapporten blijven beschikbaar na overdracht. Een afgebroken opdracht levert geen extra kennis of dubbele betaling op. scout-handover42 en restart43 toetsen taak, prijs, datum, overdracht, annuleren en een oud dubbel dossier."
+ },
+ {
+  "code": "071",
+  "eis": "§1.6, punt 13 — Afspraken na trainerswissel. Bewaar wie welke toezegging heeft gedaan, aan wie en voor welke duur. Evalueer een persoonlijke afspraak bij vertrek van de trainer en handhaaf bindende clubafspraken.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "De toezegging wordt bij de betrokken speler en op de afgesproken termijn opnieuw bekeken. contracts42, player-dialogue en role-book42 toetsen persoonlijke gesprekken, getekende rollen en een bindende promotieafspraak."
+ },
+ {
+  "code": "072",
+  "eis": "§1.6, punt 14 — Risico bij vertrek huurling. Vergelijk met de haalbare situatie zonder de huur. Tel alleen extra kosten en werkelijk gemiste alternatieven mee. Herstel de oude dubbele afzwakking niet en introduceer geen automatische straf voor tijdelijk succes.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "Alleen werkelijk haalbare alternatieven, beschikbare opvolgers en extra lasten tellen mee. loan-choice, loan-choice42 en loan-path42 toetsen een eigen opvolger, een echt alternatief met tekengeld en een kort resterend programma."
+ },
+ {
+  "code": "073",
+  "eis": "§1.6, punt 15 — AI opent op de vraagprijs. Zorg dat de vraagprijs één mogelijke opening is. Laat AI en gebruiker dezelfde toegestane pakketten voorstellen en afwijzen, zonder inzicht in vertrouwelijke grenzen.",
+  "oud": "hersteld",
+  "voor": "Deels goed",
+  "grond": "De markt houdt nu ook rekening met de duur van een vruchteloze hersteladvertentie. De koper krijgt geen inzage in de ondergrens. biedruimte42 en owner-authority42 toetsen verschillende biedingen en dezelfde reactie. planning43 vergelijkt alleen de plaatsingsdag."
+ },
+ {
+  "code": "074",
+  "eis": "§1.6, punt 16 — Vervangingsraming. Toon apart wat al vastligt en wat het zou kosten om een sportief doel te halen. Doorlopen met een goedkopere reserve blijft mogelijk. Een geschatte vacature reserveert uit zichzelf geen geld.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "Elke reserve krijgt hoogstens één plaats. Een kwaliteitsdoel reserveert geen geld. finance-plan en placement toetsen vier terugkerende huurlingen, koop en eigen terugkeer. Een concrete onderhandeling kan een ander bedrag opleveren."
+ },
+ {
+  "code": "075",
+  "eis": "§1.6, punt 17 — Blijvend letsel. Controleer welke gebeurtenissen tijdelijke of blijvende gevolgen hebben, welke eigenschappen geraakt worden en hoe herstel werkt. Voorkom dubbele schade via zowel afwezigheid als automatische aftrek. Leg de feitelijke werking uit.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "De controle vergelijkt evenveel afwezigheid met en zonder ernstig letsel. doorbraak controleert ook een diagnose uit het vorige seizoen. De verdeling is een proefuitkomst zonder gegarandeerde schade per patiënt."
+ },
+ {
+  "code": "076",
+  "eis": "§1.6, punt 18 — Voortijdig beëindigde huur. Maak inzichtelijk wie mag beëindigen, wanneer en tegen welke vergoeding. Controleer beide initiatiefnemers, wederzijds akkoord, resterende looptijd en terugbetaling. Toon vóór bevestiging wat beide clubs betalen of ontvangen.",
+  "oud": "behouden",
+  "voor": "Onvoldoende",
+  "grond": "Beide kasstanden worden vóór bevestiging berekend volgens de eigen afspraak. Bij wederzijds akkoord vervalt de opzegboete. finance-freedom, finance-plan en loan-path42 toetsen terughalen en terugsturen. In het bevestigingsscherm rekent contract27 met dezelfde settlement42. Een verplichte koop kan reguliere opzegging uitsluiten."
+ },
+ {
+  "code": "077",
+  "eis": "Controleer wederzijdse toegang tot onderhandelen, tegenbieden, afwijzen en wachten volgens hoofdstuk 2.",
+  "oud": "behouden",
+  "voor": "Deels goed",
+  "grond": "sealed-offers42 en free-deadline42 controleren bieders, tegenreactie en verstrijken van dekking. Gelijke voorwaarden gebruiken dezelfde spelerstoets."
+ },
+ {
+  "code": "078",
+  "eis": "Test persoonlijke beloften, clubafspraken, vrijwillige delegatie en intrekken van bevoegdheden volgens hoofdstuk 3.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "owner-authority42 en scout-handover42 scheiden eigen bevoegdheid, ingetrokken opdracht en een geldige eerdere afspraak. Een nieuwe trainer krijgt lopende clubtaken."
+ },
+ {
+  "code": "079",
+  "eis": "Controleer verschillende bestuursprofielen bij dezelfde onzekerheid en gevolgen van degradatie volgens hoofdstuk 4.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "finance-freedom, world-balance en budget43 controleren een voorzichtige weigering, een eigenaarsbesluit en de gevolgen van lagere inkomsten. Het nieuwe bod blijft een keuze."
+ },
+ {
+  "code": "080",
+  "eis": "Test alle huurpartijen, looptijden, betalingen, terugkeer en alternatieven volgens hoofdstuk 5.",
+  "oud": "behouden",
+  "voor": "Deels goed",
+  "grond": "half-loan42, loan-path42 en option42 toetsen kortere huur, loonverdeling, voorwaarden, koop en terugkeer. Dezelfde registratie telt één keer."
+ },
+ {
+  "code": "081",
+  "eis": "Volg per eigenschap aanleg, training, ervaring, belasting en veroudering volgens hoofdstuk 6.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "development volgt veranderde werkplek, gemiste dagen en gewijzigde belasting. Ervaring reist mee en kan de opbrengst van herhaling verkleinen. Dubbele afrekening is uitgesloten in de proef."
+ },
+ {
+  "code": "082",
+  "eis": "Vergelijk twee even oude spelers met dezelfde rating maar verschillende aanleg en omstandigheden.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "development en doorbraak variëren nieuwe ervaring, aanleg of werkplek bij gelijk begin. Hetzelfde gemiddelde legt de toekomstige eigenschappen niet vast."
+ },
+ {
+  "code": "083",
+  "eis": "Controleer jeugdkwaliteit, investeringen, stapeling van voordelen en doorstroming volgens hoofdstuk 7.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "Bij gelijkblijvende jeugd en opleiding veranderde een andere profselectie de lokale kwaliteit niet. Nieuwe kansen, opleiding en speeltijd kunnen wel samen doorwerken."
+ },
+ {
+  "code": "084",
+  "eis": "Onderzoek waarom talenten zonder profcontract blijven en wat er daarna met hen gebeurt.",
+  "oud": "gedeeltelijk",
+  "voor": "Onvoldoende",
+  "grond": "De jeugd- en generatiemeting volgt de eerste beroepsregistratie en de uitstroom. De individuele reden voor iedere ontbrekende werkgever vereist ook de afgewezen contacten. talent29.review blokkeert ook andere clubs zeven dagen na afwijzing."
+ },
+ {
+  "code": "085",
+  "eis": "Controleer sportieve ambitie, geld, speeltijd, concurrentie en de keuze om te wachten volgens hoofdstuk 8.",
+  "oud": "behouden",
+  "voor": "Deels goed",
+  "grond": "De twee offertes voor een leerling krijgen een andere waardering zodra er werkelijk meer speeltijd is. Vertrouwelijke tegenbiedingen blijven afgeschermd. Zie youth-replies42."
+ },
+ {
+  "code": "086",
+  "eis": "Test een ambitieuze topper die een kleine club weigert en een geloofwaardig aantrekkelijk aanbod dat hij kan overwegen.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "player-ambition en world-balance laten een harde sportieve wens bestaan bij een hoger loon. Promotie of een geloofwaardig sportief plan kan de belangstelling wel vergroten."
+ },
+ {
+  "code": "087",
+  "eis": "Controleer doelgerichte versterking onder het teamgemiddelde, reserves en open vacatures volgens hoofdstuk 9.",
+  "oud": "hersteld",
+  "voor": "Deels goed",
+  "grond": "placement, bench-planning42 en planning43 volgen de concrete vacature, de reserve en de situatie na terugkeer. Een lager algemeen gemiddelde sluit een kandidaat niet automatisch uit."
+ },
+ {
+  "code": "088",
+  "eis": "Toets loonvorming, rol, contractduur, clausules, vertrekwens en voorcontracten volgens hoofdstuk 10.",
+  "oud": "hersteld",
+  "voor": "Deels goed",
+  "grond": "budget43 en precontract-finance42 onderscheiden toekomstige salarislast en directe betaling. De voorcontract- en doorstroomschermen zijn offline doorlopen."
+ },
+ {
+  "code": "089",
+  "eis": "Splits vrije instroom uit naar startmarkt, contracteinde, buitenlandse werkgever en faillissement.",
+  "oud": "behouden",
+  "voor": "Deels goed",
+  "grond": "herkomst-vrij42 en de marktmeting koppelen persoon, datum en eerdere werkgever. Een eerste vrije registratie en een latere vrijgave worden afzonderlijk geteld."
+ },
+ {
+  "code": "090",
+  "eis": "Controleer marktwaarde, schaarste, vraagprijs en daadwerkelijk bod volgens hoofdstuk 11.",
+  "oud": "hersteld",
+  "voor": "Deels goed",
+  "grond": "Een oude onverkochte advertentie krijgt bij financiële druk een andere vraagprijs. biedruimte42 en planning43 onderscheiden de vraagprijs van een werkelijk openingsbod of een verkoop."
+ },
+ {
+  "code": "091",
+  "eis": "Volg de acht landen, divisies en Europese inkomsten zonder vaste rangorde volgens hoofdstuk 12.",
+  "oud": "behouden",
+  "voor": "Deels goed",
+  "grond": "Competitiemeting per actief niveau en wachtkamer. Het Europese bedrag volgt het verdiende resultaat. De latere plaats is afhankelijk van de kwalificatiecyclus."
+ },
+ {
+  "code": "092",
+  "eis": "Controleer unieke spelersidentiteiten, buitenlandse werkgevers en continuïteit van loopbanen buiten de acht landen.",
+  "oud": "behouden",
+  "voor": "Deels goed",
+  "grond": "international42 en marktproef43 volgen dezelfde speler bij betaling en terugkeer. De werkgever verandert, de registratie en de nationale selectie blijven controleerbaar."
+ },
+ {
+  "code": "093",
+  "eis": "Onderzoek de externe daling van 1.002 naar 651 contractspelers en de aanwas van opvolgers.",
+  "oud": "gedeeltelijk",
+  "voor": "Deels goed",
+  "grond": "De nieuwe reeks volgt de eigen registraties en opvolgers per opening. Voor een sluitende migratietabel van AE ontbreken de oude persoonsbestanden."
+ },
+ {
+  "code": "094",
+  "eis": "Controleer per land welke internationals werkelijk beschikbaar zijn en of toernooien correct verlopen.",
+  "oud": "behouden",
+  "voor": "Deels goed",
+  "grond": "landen42, international42 en de browserproef Copa América controleren selectie, deelname en de start van een echt duel. Een ontbrekend aanbod van profs leidt niet automatisch tot aanwas."
+ },
+ {
+  "code": "095",
+  "eis": "Test bestedingsruimte van rijke clubs en echte beperkingen van kleine clubs volgens hoofdstuk 13.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "finance-freedom, private-capital42 en de jaarboeken onderscheiden gekocht vermogen, betaalbare investering en al toegezegde ruimte. Veel geld garandeert geen handtekening."
+ },
+ {
+  "code": "096",
+  "eis": "Controleer scouting, informatieachterstand en afwezigheid van voorkennis volgens hoofdstuk 14.",
+  "oud": "hersteld",
+  "voor": "Deels goed",
+  "grond": "placement controleert zoekvolgorde bij een gewijzigd privédossier. Na de doorstart kan ook een betaald rapport binnenkomen, zonder extra kennis door herladen."
+ },
+ {
+  "code": "097",
+  "eis": "Vergelijk leeftijden, bank, contracten en eerdere ervaring bij nieuwe en bestaande carrières volgens hoofdstuk 15.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "2.448 vergelijkingen met AE bewaren de persoonskenmerken. Twee oude carrières zijn offline hervat. Er is geen nieuwe loting voor de bestaande carrière."
+ },
+ {
+  "code": "098",
+  "eis": "Toon kas, opeisbare bedragen, toekomstige verplichtingen en de eerstvolgende kritieke datum afzonderlijk.",
+  "oud": "hersteld",
+  "voor": "Deels goed",
+  "grond": "De kalender laat open schuld, eerste tekort, diepste tekort en herstel zien. finance_plan.py en continuity43.py controleren de toegang op telefoonformaat."
+ },
+ {
+  "code": "099",
+  "eis": "Toon per inschrijfdatum wie zeker beschikbaar is, wie onzeker is en welke keuzes nog openstaan.",
+  "oud": "hersteld",
+  "voor": "Deels goed",
+  "grond": "Planning en clubbalie scheiden vaste, onzekere en aflopende plaatsen. Na de laatste reactie schuift de datum door. Een gesprek telt niet als akkoord."
+ },
+ {
+  "code": "100",
+  "eis": "Controleer waarschuwingen op tijdigheid, begrijpelijkheid en een bruikbare vervolghandeling.",
+  "oud": "hersteld",
+  "voor": "Deels goed",
+  "grond": "Bij minder dan zeven verwachte spelers of ontbrekende faciliteiten verwijst de bediening naar de planning. Bij vijf wordt het risico van één uitvaller zichtbaar. Begrijpelijkheid door andere gebruikers is niet gemeten."
+ },
+ {
+  "code": "101",
+  "eis": "Test eigenaar, trainer en delegatie op mobiel, inclusief teruggaan, bevestigen en hervatten volgens hoofdstuk 16.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "owner_office.py en coach_owner.py doorliepen de balie, afkoop en hervatten. Het jeugdmandaat kon worden ingetrokken. Ook de manager kreeg zijn eigen schermen."
+ },
+ {
+  "code": "102",
+  "eis": "Controleer aanraakbediening, leesbaarheid, lange bedragen, kleine schermen en prestaties op een mobiel formaat.",
+  "oud": "gedeeltelijk",
+  "voor": "Deels goed",
+  "grond": "Op 320 pixels bleef de planning bruikbaar. De eerste brede mobiele proef strandde bij Ongedaan. De complete herhaling en tien extra sleepacties slaagden. Geen meting op fysiek toestel."
+ },
+ {
+  "code": "103",
+  "eis": "Voer de controle uit hoofdstuk 17 uit op directe en indirecte invloed van doelen, reeksen en historische labels.",
+  "oud": "behouden",
+  "voor": "Deels goed",
+  "grond": "club-parity, access43 en vrijheid43 wisselen namen en betekenisloze labels. Een echte schuld verandert de toestemming. Geen algemeen bewijs voor alle combinaties."
+ },
+ {
+  "code": "104",
+  "eis": "Onderzoek of een wachtclub via echte promoties en opgebouwde middelen de top kan bereiken.",
+  "oud": "behouden",
+  "voor": "Deels goed",
+  "grond": "De werkelijke indelingsroutine verwerkt vier geldige eerste plaatsen van MVV tot en met D1. De proef schrijft de plaatsen als invoer voor en voorspelt geen sportieve kans."
+ },
+ {
+  "code": "105",
+  "eis": "Onderzoek of een voormalige topclub zonder bescherming kan terugvallen en op een lager niveau kan blijven.",
+  "oud": "behouden",
+  "voor": "Deels goed",
+  "grond": "PSV werd in dezelfde gecontroleerde indeling viermaal lager geplaatst en bleef onderaan bij de volgende twintig indelingen. Kas en kenmerken kregen geen automatische correctie."
+ },
+ {
+  "code": "106",
+  "eis": "Controleer dat langdurige dominantie en jarenlange stagnatie geen automatische correctie activeren.",
+  "oud": "behouden",
+  "voor": "Deels goed",
+  "grond": "Twintig herhaalde posities veroorzaakten geen gedwongen wissel. Alle berekende wedstrijdacties bleven gelijk na het wijzigen van labels."
+ },
+ {
+  "code": "107",
+  "eis": "Controleer dat herstel, verdere terugval en blijvende stabiliteit uit dezelfde uitgangspositie mogelijk blijven bij andere echte keuzes.",
+  "oud": "gedeeltelijk",
+  "voor": "Deels goed",
+  "grond": "De laatste keuze bij Magdeburg verandert deelname. Bij Arsenal verandert één andere verkoop de latere bezetting. Deze proeven leveren geen drie volledig uitgespeelde alternatieve loopbanen."
+ },
+ {
+  "code": "108",
+  "eis": "Test gelijke fysica, spelerskwaliteiten, fitheid, blessures, schorsingen en wedstrijdklok volgens hoofdstuk 18.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "equal-play herhaalde 162 schoten via de bediening. round-pool controleert gelijke volledige wedstrijdobjecten en kalender. De normale klok telt 28.800 ticks."
+ },
+ {
+  "code": "109",
+  "eis": "Controleer bij gelijke actuele omstandigheden of gewenste spanning, favorietenstatus of eerdere uitslagen het duel beïnvloeden.",
+  "oud": "behouden",
+  "voor": "Deels goed",
+  "grond": "PSV–Feyenoord eindigde in beide kopieën 3–2. De gemarkeerde favoriet met twintig fictieve titels kreeg bij gelijke actuele informatie exact dezelfde acties."
+ },
+ {
+  "code": "110",
+  "eis": "Voer alle gerichte proeven en gelijkheidscontroles van hoofdstuk 19 uit en heropen geraakt werk.",
+  "oud": "gedeeltelijk",
+  "voor": "Deels goed",
+  "grond": "De volledige spelreeks en aanvullende praktijkproeven toetsen eigendom, markt, huur, jeugd, lonen, opstelling, sanctie en echte kalender. Niet elke gevraagde combinatie is afzonderlijk op het historische moment beproefd."
+ },
+ {
+  "code": "111",
+  "eis": "Controleer of de definitieve versie en de meetomgeving inhoudelijk overeenkomen.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "Worker, wedstrijdworker, schermbundel, offlinecache en distributie zijn gehasht. De simulatielus gebruikt dezelfde spelmodules. Waarnemers staan buiten de distributie."
+ },
+ {
+  "code": "112",
+  "eis": "Voer de tienseizoenentest uit met startwaarde 23901 en twee helften van 120 seconden. Herhaal na iedere inhoudelijke aanpassing vanaf seizoen 1 volgens §19.4.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "De volgorde van de complete seizoenen, klok, startwaarde en de controles per jaar staan in de technische tabel. Alle openingen komen uit dezelfde reeks."
+ },
+ {
+  "code": "113",
+  "eis": "Controleer alle clubboeken, betalingen tussen clubs, inschrijvingen, gespeelde en reglementaire uitslagen.",
+  "oud": "behouden",
+  "voor": "Deels goed",
+  "grond": "Per jaar zijn de geregistreerde clubboeken, het grensoverschrijdende verschil, ontbrekende uitslagen, reglementaire scores en de dag-17-toegang apart gecontroleerd."
+ },
+ {
+  "code": "114",
+  "eis": "Maak voor elk nieuw faillissement een dossier en vergelijk het mechanisme met AE.",
+  "oud": "gedeeltelijk",
+  "voor": "Deels goed",
+  "grond": "Per uitspraak zijn kas, lonen, vorderingen, dekking en vervolgopening bewaard. Een definitief bewijs voor de laatste haalbare alternatieve redding zou een extra vertakking met vrijwillige instemming vergen."
+ },
+ {
+  "code": "115",
+  "eis": "Rapporteer eveneens bijna-faillissementen, geslaagde saneringen en gevallen zonder wedstrijden.",
+  "oud": "behouden",
+  "voor": "Deels goed",
+  "grond": "De financiële bijlage selecteert risico, nul gespeelde duels, behoud bij een tekort en herstel bij een positieve vrije opening. De volledige reeks is per club doorzoekbaar."
+ },
+ {
+  "code": "116",
+  "eis": "Vergelijk alle oorspronkelijke clubs, ontbrekende vijftallen, doorstarts en de afzonderlijke groepen uit G.",
+  "oud": "behouden",
+  "voor": "Deels goed",
+  "grond": "Alle 272 clubs en de vaste groep onder 55 staan in de telling. Ontbrekende vijftallen blijven ontbrekend. Herhaling en acht eigen spelers worden afzonderlijk uitgesplitst."
+ },
+ {
+  "code": "117",
+  "eis": "Beantwoord alle vragen van hoofdstuk 20 voor clubs, spelers, landen, transfers en financiën.",
+  "oud": "gedeeltelijk",
+  "voor": "Deels goed",
+  "grond": "Club-, spelers-, competitie- en marktgegevens zijn onderling gekoppeld. Eén loopbaan geeft geen frequenties voor andere carrières of bewijs van ieder individueel motief."
+ },
+ {
+  "code": "118",
+  "eis": "Verklaar opmars, terugval, stabiliteit en dominantie aan de hand van echte loopbanen waar waargenomen.",
+  "oud": "gedeeltelijk",
+  "voor": "Deels goed",
+  "grond": "De clubvoorbeelden vergelijken tussenstanden, personeelswisselingen en werkelijke resultaten. Tijdelijke gelijktijdigheid bewijst geen oorzaak."
+ },
+ {
+  "code": "119",
+  "eis": "Onderzoek of de vrije markt of nieuwe financiële regels de oorspronkelijke groeiproblemen verhullen.",
+  "oud": "gedeeltelijk",
+  "voor": "Deels goed",
+  "grond": "Bewegingen, vrije herkomst en herstel zijn afzonderlijk gevolgd. Een zuivere schatting van verdringing vereist dezelfde markt zonder de specifieke sluiting of aankoop."
+ },
+ {
+  "code": "120",
+  "eis": "Lever de analyses, beperkingen, gelijkheidscontrole en bestanden uit hoofdstuk 21 op.",
+  "oud": "gedeeltelijk",
+  "voor": "Deels goed",
+  "grond": "Het HTML-bestand bundelt het overzicht, berekeningen, bevoegdheden en analyse. Het gegevenspakket bevat meetgegevens en herstelpunten. Oude AE-bijlagen ontbreken."
+ },
+ {
+  "code": "121",
+  "eis": "Controleer de speelbare Pages-ZIP, versie, offline werking, opslag en installatie tegen de geteste code.",
+  "oud": "behouden",
+  "voor": "Goed",
+  "grond": "De distributiecontrole vergeleek 535 bestanden. Installatie, 533 offlinebestanden, subpad, laden en import zijn geslaagd."
+ },
+ {
+  "code": "122",
+  "eis": "Toets alle kwaliteitsvoorwaarden van hoofdstuk 22 en het uitgangspunt uit hoofdstuk 23 opnieuw.",
+  "oud": "gedeeltelijk",
+  "voor": "Deels goed",
+  "grond": "De proeven laten keuzes en gevolgen intact. De gelijkheidsmatrix en de technische beperkingen benoemen wat niet volledig is uitgesloten."
+ },
+ {
+  "code": "123",
+  "eis": "Lever de ingevulde checklist op met bewijs, resterende risico’s en een eerlijk eindoordeel over de opvolger van 2.43.",
+  "oud": "gedeeltelijk",
+  "voor": "Deels goed",
+  "grond": "De regels 001–123 verbinden bevinding, begin- en eindstatus en bewijslocatie. De oude ruwe dossiers, ontbrekende patch en resterende onzekerheden blijven expliciet open."
+ }
+]
