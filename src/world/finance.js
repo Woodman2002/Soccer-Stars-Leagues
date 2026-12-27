@@ -941,7 +941,7 @@ function mediaWindow44(w){
   available[b.country]=round9(available[b.country]-advance);
   t.media44={year:w.year,club:t.id,country:b.country,status:'held',pct,advance,
    base:part(b.base),higher:part(b.higher),lower:part(b.lower),until:10};
-  if(human9(w,t))modWorldMarket.note(w,t.name+' · Bod op mediarechten uit '+b.country+'. Beslis bij Geld vóór het einde van dag 10.');
+  if(human9(w,t))modWorldMarket.note(w,t.name+' · Bod op mediarechten uit '+b.country+'. Je kunt nu al tekenen vóór de eerste loonbetaling. Beslis bij Geld uiterlijk op dag 10.');
  }
 }
 function mediaKey44(a){
@@ -950,7 +950,7 @@ function mediaKey44(a){
 function decideMedia44(w,t,yes,key,ai=false){
  const a=t?.media44;
  if(!a||a.status!=='held'||w.teams[t.id]!==t||w.custom||w.finished||t.insolvent22||
-    a.year!==w.year||w.day<3||w.day>a.until||key!==mediaKey44(a)||ai===human9(w,t))return false;
+    a.year!==w.year||w.day<2||w.day>a.until||key!==mediaKey44(a)||ai===human9(w,t))return false;
  const judge=mediaJudgment44(w,t,a);
  if(ai&&yes!==judge.sign)return false;
  if(!yes&&!modWorldCoachFinance.direct44(w,a.country,a.advance))return false;
@@ -969,8 +969,8 @@ function decideMedia44(w,t,yes,key,ai=false){
 // A voluntary bank alternative exists even when no fund made an offer.
 // Commit only to the actual cash shortage, not to the full quoted ceiling.
 // The existing supervised restructuring for arrears remains separate.
-function workingCapital44(w,t,choice=null){
- if(!t.board20||human9(w,t)||t.policy21||t.insolvent22||t.debt20||w.finished||w.custom||
+function workingAdvice44(w,t,choice=null){
+ if(!t.board20||t.insolvent22||t.debt20||w.finished||w.custom||
     t.pending22||t.withdrawn22===w.year||t.bank10?.year===w.year&&t.bank10.borrowed||t.flows?.principal20<0)return false;
  if(!choice){
   if(!unpaid11(t)&&t.cash>=0&&!dueNow42(w,t)){
@@ -988,9 +988,27 @@ function workingCapital44(w,t,choice=null){
  const need=choice??needMedia44(w,t);
  if(need.imminent<=0)return false;
  const quote=choice?.funding??workingQuote44(w,t,need),amount=quote.amount;
- if(!preferLoan44(w,t,need,quote)||!takeLoan44(w,t,amount,true))return false;
+ if(!preferLoan44(w,t,need,quote))return false;
+ return {amount,imminent:need.imminent,peak44:need.peak44,peakDay44:need.peakDay44,quote};
+}
+function workingCapital44(w,t,choice=null){
+ if(human9(w,t)||t.policy21)return false;
+ const advice=workingAdvice44(w,t,choice);
+ if(!advice||!takeLoan44(w,t,advice.amount,true))return false;
+ const {amount}=advice;
  modWorldDeals.news20(w,'Bestuur',t.name+' leent '+modWorldMarket.cash(amount)+' voor de eerstvolgende betalingen.',t.id);
  return true;
+}
+// Both owners get the interval between a day-two reservation and the
+// next market. Bring an agreement forward only if waiting costs cash
+// or leaves a bill unpaid. The offer itself stays unchanged otherwise.
+function earlyMedia44(w){
+ if(w.day!==2||w.mediaWindow44!==w.year||w.custom||w.finished)return;
+ for(const t of Object.values(w.teams)){
+  const a=t.media44;
+  if(a?.status!=='held'||human9(w,t)||t.insolvent22)continue;
+  if(t.cash<unpaid11(t)+dueNow42(w,t))decideMedia44(w,t,true,mediaKey44(a),true);
+ }
 }
 function mediaDay44(w){
  if(w.custom||w.finished)return;
@@ -2311,7 +2329,7 @@ function lineTerms44(w,t,budget){
   today<0||secured<0?'De vaste inkomsten dekken de eerstvolgende betalingen niet.':
   bankEnd44<0?'Na de vaste lasten en termijnen is de jaarafrekening niet gedekt.':'';
  const days=closed?0:Math.max(0,day-w.day);
- const view={day,days,weeks:pay.weeks,receipts,claims,obligations,net,secured,shortage,structural,today44:Number.isFinite(today)?today:null,
+ const view={day,days,weeks:pay.weeks,receipts,claims,obligations,net,secured,shortage,structural,awaitingEntry44:!closed&&!enrolled,today44:Number.isFinite(today)?today:null,
   yearEnd44,bankEnd44,loan:loan.service,arrears,backed,outstanding,reason,room:cash,line:0};
  if(!reason){
   view.room=drawRoom44(w,t,view,0);
@@ -2648,5 +2666,5 @@ function sustainableSigning(w,t,p,fee,relief=0,start=w.day,budget,terms={}){
  return commitment42(w,t,p,{...terms,weekly:wage(p),fee:immediate,start,relief},budget).ok;
 }
 
-return {workingCapital44,loanQuote44,takeLoan44,mediaCut44,mediaWindow44,decideMedia44,mediaKey44,mediaJudgment44,mediaDay44,fieldUse44,withBridge44,strain44,bridgeLine44,bridgeRoom44,groupRoom44,proposalPay43,reserved44,depositIndex44,paymentCalendar43,groundYear42,payrollShare42,accruedIncome42,venueRate42,shortTerm42,payCoverage42,licenceCost42,privateRoom42,bridge42,openingAccounts42,openingBasis42,openingCash42,sponsors42,sponsorAction42,commercial42,sales42,dueNow42,standing42,commitment42,closingRoom41,middlePrize41,marketIncome,gatePlan41,stadiumForecast,ref9,billDue29,reserve14,release14,refund14,paidSponsor11,guaranteedSponsor11,settleSponsor11,month11,settlePlayers11,accruePlayers11,playerCost11,agree11,closed11,paidIncome11,wagePlan10,debt10,charges10,accrue10,financeYear10,snapshot9,observe9,licence9,credit9,borrow9,balance9,saleDay9,round9,matchCrowd,gameSales9,preview9,sponsor9,prices9,human9,fans9,endSales9,budgetForecast,closeBooks,creditPrize,europeanRates,flow,openBooks,operatingIncome,prizeParts,settlement,splitPastWages,sustainableSigning};
+return {earlyMedia44,workingAdvice44,workingCapital44,loanQuote44,takeLoan44,mediaCut44,mediaWindow44,decideMedia44,mediaKey44,mediaJudgment44,mediaDay44,fieldUse44,withBridge44,strain44,bridgeLine44,bridgeRoom44,groupRoom44,proposalPay43,reserved44,depositIndex44,paymentCalendar43,groundYear42,payrollShare42,accruedIncome42,venueRate42,shortTerm42,payCoverage42,licenceCost42,privateRoom42,bridge42,openingAccounts42,openingBasis42,openingCash42,sponsors42,sponsorAction42,commercial42,sales42,dueNow42,standing42,commitment42,closingRoom41,middlePrize41,marketIncome,gatePlan41,stadiumForecast,ref9,billDue29,reserve14,release14,refund14,paidSponsor11,guaranteedSponsor11,settleSponsor11,month11,settlePlayers11,accruePlayers11,playerCost11,agree11,closed11,paidIncome11,wagePlan10,debt10,charges10,accrue10,financeYear10,snapshot9,observe9,licence9,credit9,borrow9,balance9,saleDay9,round9,matchCrowd,gameSales9,preview9,sponsor9,prices9,human9,fans9,endSales9,budgetForecast,closeBooks,creditPrize,europeanRates,flow,openBooks,operatingIncome,prizeParts,settlement,splitPastWages,sustainableSigning};
 })();

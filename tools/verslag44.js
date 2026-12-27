@@ -165,7 +165,7 @@ function reviewClub(id){
    (h?'<h4>Verhuur aan scholen</h4>'+line('Geleverde uren',amount(h.geleverde_uren))+line('Huur na veldkosten',money(h.veld_netto)):'')+
    (a?'<h4>Mediarechten</h4>'+line('Bruto · netto dit seizoen',money(a.bruto_rechten)+' · '+money(a.netto_rechten))+
       (a.afgedragen_aan?line('Aan fonds uit '+a.afgedragen_aan,money(a.afdracht_dit_jaar)):'')+
-      (a.fondsland?line('Aanbod uit '+a.fondsland,money(a.in_depot_d3)+' voor '+pct(a.aandeel_pct))+
+      (a.fondsland?line('Aanbod uit '+a.fondsland,money(a.gereserveerd_d2)+' voor '+pct(a.aandeel_pct))+
         line(day('Besluit',a.besluitdag),a.bod_eind)+line('Overweging',a.bestuursreden)+
         (num(a.voorschot_ontvangen)>0?line('Nu ontvangen',money(a.voorschot_ontvangen))+
          line('Later afgestaan',a.afrekening_bod_S?money(a.werkelijke_opbrengst_fonds)+' in S'+a.afrekening_bod_S:'Nog niet afgerekend'):''):

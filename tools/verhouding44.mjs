@@ -10,9 +10,10 @@ for(let day=0;day<=2;day++)C.advance(w,{until:day,stop:false});
 const quotes=[];
 for(const t of Object.values(w.teams)){
  const a=t.media44;if(!a)continue;
- const j=F.mediaJudgment44(w,t),q=F.debt10(w,t);
+ const early=a.status==='signed'&&a.day===2;
+ const j=early?a.judge:F.mediaJudgment44(w,t),q=F.debt10(w,t);
  const f=F.fieldUse44(w,t),p=F.commitment42(w,t).rows;
- quotes.push({name:t.name,id:t.id,level:t.division+1,stake:a.pct,advance:a.advance,base:a.base,up:a.higher,down:a.lower,cash:t.cash,debt:t.debt20,schedule:q.limit,school:f?.net,rate:Math.round((a.base/a.advance-1)*1000)/10,board:t.board20.debt,plan:p.map(x=>x.cash),...j});
+ quotes.push({name:t.name,id:t.id,level:t.division+1,early,stake:a.pct,advance:a.advance,base:a.base,up:a.higher,down:a.lower,cash:t.cash,debt:t.debt20,schedule:q.limit,school:f?.net,rate:Math.round((a.base/a.advance-1)*1000)/10,board:t.board20.debt,plan:p.map(x=>x.cash),...j});
 }
 
 // Isolate the same funding decision from later wage and transfer traffic.

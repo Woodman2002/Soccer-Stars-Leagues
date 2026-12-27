@@ -636,3 +636,16 @@ button.prLink{display:grid;align-items:center;grid-template-columns:32px 1fr aut
  .entry43 .pair43 span {grid-column:1/-1}
  .entry43 .pair43>:nth-child(2) {text-align:left}
 }
+#app .legend31 strong.loss44,#app #media44 .warn44{color:#ffb598}
+#app #media44 .warn44{font-weight:650}
+#app #media44 .actions{margin:10px 0}
+#app #media44 .moneyrow{padding-block:7px;min-height:0}
+#app #media44,#app #loanEntry44{scroll-margin-block-start:12px}
+#app .bank10 [data-money44="suggest"]{color:#a6f6dd;background:#173248;margin-bottom:8px;white-space:normal}
+#app .bank10 summary,#sheet .bank10 summary{min-height:44px;box-sizing:border-box}
+#app #media44 [data-money44]{margin-top:8px;width:100%}
+#app #media44 .actions{display:grid;grid-template-columns:1.55fr 1fr;gap:7px}
+#app #media44 .actions button{min-width:0;white-space:normal;overflow-wrap:anywhere;padding:8px;line-height:1.35}
+#app #media44 h3{font-size:17px;font-weight:700}
+#app #media44 .moneyrow{padding-block:5px}
+#app #planCash42 strong.loss44{color:#ffb598}

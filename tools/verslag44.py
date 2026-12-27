@@ -135,7 +135,7 @@ def main():
  ('financiering','Gemeente en beleggers',[data/'keuze-belegger.md',data/'financiering44.md']),
  ('krediet','Krediet',[data/'krediet-na.md',data/'banktoets44.md', (docs/'44/prioriteit-krediet.md').read_text().split('## Rekenproef')[-1].join(['## Rekenproef',''])]),
  ('loopbanen','Clubontwikkeling',[data/'loopbanen44.md',data/'clubs-na.md']),
- ('markt','Transfers',[data/'markt44.md',notes('markt')]),
+ ('markt','Transfers',[data/'markt44.md',docs/'44/huurweging.md',notes('markt')]),
  ('generaties','Spelers',[data/'spelers44.md',notes('spelers')]),
  ('wedstrijden','Competities',[data/'competitie-na.md',data/'duels44.md']),
  ('bediening','Spelen en beheren',[data/'bediening-na.md',data/'prestaties44.md']),

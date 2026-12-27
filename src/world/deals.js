@@ -2622,9 +2622,7 @@ function loanSearch42(w){
  const teams=Object.values(w.teams).filter(t=>!controls42(w,t)&&!t.insolvent22&&!t.pending22);
  const offers=[];
  function offered(t,p){
-  if(!t.roster.includes(p)||w.tenders28?.some(x=>x.id===p.id&&x.due>=w.day)||
-     w.crossBids42?.some(x=>x.id===p.id&&x.authorized&&x.due>=w.day)||
-     !L.canLend29(w,t,p)||((w.offers.length||w.teams[w.owner21?.active]?.offers22?.length)&&modWorldMarket.strongest14(w,p))||!sellerOpen11(w,t,p))return false;
+  if(!t.roster.includes(p)||!L.canLend29(w,t,p)||L.pendingLoan44(w,t,p)||!sellerOpen11(w,t,p))return false;
   if(recoverySale11(w,t)||p.available20===w.year||p.mood17?.promise20?.kind==='loan'||p.mood17?.state>=1)return true;
   const forecast=R.view14(w,t);
   if(forecast.thin||forecast.pressure>0)return false;
@@ -3439,7 +3437,7 @@ function askChair21(w,key,player='',accept=false,scheduled=false,request37=null)
  if(key==='policy'&&!a.invite)a.invite={year:w.year,day:w.day,topic:'policy',text:'Welke koers wil je met ons inslaan?'};
  extra[key]={year:w.year,club:t.id,value:key==='wages'?.09:key==='reserve'?.13:key==='retain'?player:1};
  if(ask){
-  const basis=accept?'Dan rekenen we op een eindkas van minstens € 0.':review.commercial&&review.cover<1?'We willen vooruitlopen op groei.':'';
+  const basis=accept?'Dan verwachten we dat je aan het eind van het seizoen niet rood staat.':review.commercial&&review.cover<1?'We willen vooruitlopen op groei.':'';
   const plan=ask.add?'voor '+ask.add.toLocaleString('nl-NL')+' extra plaatsen':kind==='upgrade'?'voor niveau '+ask.target:'voor het herstel';
   return record('Akkoord',review.reason+(basis?' '+basis:'')+' We reserveren '+money(cost)+' '+plan+'. Het werk begint vandaag.');
  }

@@ -14,7 +14,7 @@ function boardDecision11(w,id){
  if(!h)return '';
  const a=h.clubs[id].policy11;
  const gap=Math.max(0,a.after-a.capacity);
- const categories=[['Vóór selectieherziening',a.before],['Na selectieherziening',a.after],['Geraamde loonruimte uit het seizoen',a.capacity],['Vrije kas',a.free],['Daarvan inzetbaar volgens bestuur',a.available]];
+ const categories=[['Vóór selectieherziening',a.before],['Na selectieherziening',a.after],['Verwachte ruimte voor loon uit het seizoen',a.capacity],['Vrije kas',a.free],['Daarvan inzetbaar volgens bestuur',a.available]];
  const message=gap<=0?'De herziene loonsom paste binnen de raming.':gap>a.available?'Het geraamde tekort van '+cash(gap)+' was groter dan het bestuur uit de vrije kas wilde dekken. Doorlopende contracten blijven verschuldigd.':'Voor de herziene loonsom was naar schatting '+cash(gap)+' extra nodig. Dat paste binnen de gekozen kasruimte.';
  return '<details class="risk11" open><summary>Na degradatie · seizoen '+h.year+'</summary><p>Risicobereidheid '+Math.round(100*a.risk)+'/100 · begroot op '+Math.round(100*a.room)+'% van de vrije kas voor extra loonlasten.</p>'+
  categories.map(([k,n])=>'<div class="row"><small class="grow">'+k+'</small><b>'+cash(n)+'</b></div>').join('')+
@@ -58,7 +58,7 @@ function clubDossier(w,team,tab,fixtureRow){
    for(const [trophy,winner] of Object.entries(h.winners||{}))if(winner===id)lines.push('Winnaar '+trophy);
    lines.push(...archiveLines(h,id));
    const plan=h.clubs?.[id]?.policy11;
-   if(plan)lines.push('Risicobereidheid '+Math.round(100*plan.risk)+'/100 · loonsom vóór en na selectieherziening, na contractclausules. Geraamde loonruimte uit het seizoen '+cash(plan.capacity)+'.');
+   if(plan)lines.push('Risicobereidheid '+Math.round(100*plan.risk)+'/100 · loonsom vóór en na selectieherziening, na contractclausules. Verwachte ruimte voor loon uit het seizoen '+cash(plan.capacity)+'.');
    for(const f of h.shootouts||[])if(f.h===id||f.a===id)
     lines.push(title(f.h)+' '+f.sc.join('–')+' '+title(f.a)+' · '+f.pens.join('–')+' na strafschoppen');
    const hasGames=h.reports?.some(f=>f.h===id||f.a===id)||h.scores?.some(r=>r[0]===id||r[1]===id);

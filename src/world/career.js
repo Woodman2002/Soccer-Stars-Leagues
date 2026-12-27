@@ -403,9 +403,20 @@ function recoverDay12(w){
 }
 function fixturePlan17(w,t,f){
  const d=f?.start17;
- return d&&d.club===t.id&&t.id===w.club&&!w.unemployed20&&[f.h,f.a].includes(t.id)&&
+ const mine=f?.type==='intl'?t.id===w.coach:t.id===w.club&&!w.unemployed20;
+ return d&&d.club===t.id&&mine&&[f.h,f.a].includes(t.id)&&
   typeof d.name==='string'&&d.name.length<=36&&modCoreFormations.legal(d.points)&&
   Array.isArray(d.ids)&&d.ids.length===5&&new Set(d.ids).size===5&&d.ids.every(id=>typeof id==='string')?d:null;
+}
+// A national call-up fixes membership, not the starting five. A fixture
+// order carries player IDs only, never a copy of a player's condition.
+function nationalPlan44(w,f,ids,points,name){
+ if(!f||f.type!=='intl'||!w.coach||![f.h,f.a].includes(w.coach)||f!==ownPending(w))return false;
+ const team=modWorldInternational.generateNational(w,w.coach);
+ const start17={club:team.id,ids,points,name};
+ if(!fixturePlan17(w,team,{...f,start17})||!ids.every(id=>team.roster.some(p=>p.id===id)))return false;
+ f.start17=structuredClone(start17);
+ return true;
 }
 function available(w,t,f){
  recover(w,t);
@@ -430,7 +441,19 @@ function available(w,t,f){
 function matchTeams(w,f,pool){
  if(f.type==='intl'){
   if(!pool){recoverDay12(w);modWorldInternational.return21(w)}
-  const nat=pool||callups(w);return [nat[f.h],nat[f.a]];
+  const nat=pool||callups(w),teams=[nat[f.h],nat[f.a]];
+  if(f.start17&&w.coach&&[f.h,f.a].includes(w.coach)){
+   const side=Number(f.a===w.coach),t=teams[side],draft=fixturePlan17(w,t,f);
+   if(draft){
+    // Leave the camp and any shared call-up pool untouched. A subsequent
+    // absence can only be covered from the current eligible squad.
+    const five=draft.ids.map(id=>t.roster.find(p=>p.id===id));
+    const bench=t.roster.filter(p=>!five.includes(p));
+    if(t.roster.length>=5)teams[side]={...t,roster:five.map(p=>p||bench.shift()).concat(bench),
+     formation:structuredClone(draft.points),shapeName22:draft.name};
+   }
+  }
+  return teams;
  }
  return [f.h,f.a].map(id=>available(w,w.teams[id],f));
 }
@@ -690,14 +713,21 @@ function* calendarSteps(w,options,parallel){
    if(!w.custom&&w.prepared!==w.day&&w.nationalCamp)for(const msg of prepareDuty(w)){dutyNews.push(msg);note(w,msg)}
    if(!w.custom&&w.friendlyCount)cancelFriendly22(w);
    const youthReply=w.prepared!==w.day&&w.youthReply42?.length;
+   // Show a new reservation before the first payroll and once more on
+   // the last decision day. A repeated click may leave the offer open.
+   const owner44=!w.custom&&w.prepared!==w.day&&w.teams[w.owner21?.active];
+   const fund44=owner44&&modWorldFinance.human9(w,owner44)&&owner44.media44;
+   const decision44=fund44?.year===w.year&&fund44.status==='held'&&(w.day===2||w.day===fund44.until);
+   if(decision44&&w.day===fund44.until)note(w,owner44.name+' · Laatste dag voor het bod op mediarechten. Beslis op dag '+w.day+' bij Geld. Zonder akkoord vervalt het aanbod.');
    w.prepared=w.day;
    const injury16=w.alert16;delete w.alert16;
-   if(stop&&youthReply)return;
+   if(stop&&(youthReply||decision44))return;
    if(stop&&!options.single&&(deadline&&w.owner21?.active||ownerReply||ownerBids.some(o=>o.state==='counter'&&o.expires===w.day)||dutyNews.length&&w.owner21?.active))return;
    if(stop&&!options.single&&w.unemployed20&&(deadline||injury16||dutyNews.some(msg=>typeof msg==="string"&&/trainer|reactie|sollicitatie|contractverlenging|vacature|gesprek/i.test(msg))))return;
    if(stop&&!options.single&&!w.unemployed20&&(injury16||w.day===26||w.day===end16(w)||(w.inbox28?.length||0)>oldOffers28||dutyNews.length||deadline||replies||report||w.invitation?.until===w.day||(w.incoming&&w.incoming!==previousInterest)))return;
   }
   if(options.arrive===w.day)return;
+  if(w.day===2)modWorldFinance.earlyMedia44(w);
   if(w.youthReply42?.length)talent29.finishReplies42(w);
   if(!w.custom)modWorldAbroad.settle42(w);
   // One cut-off after *all* decisions due on the registration date,
@@ -892,7 +922,7 @@ function dateLabel(w,day=w.day){
 }
 function fixtureName(f){if(f.pool21)return 'Wachtcompetitie · ronde '+(f.stage+1);if(f.tie21||f.type==='decider')return 'Beslissingsduel · '+(f.label21||f.code);return ({league:'Competitie',cup:'Nationale beker',euro:euros[+f.code],intl:f.code,playoff:'Promotieplay-off',wait:'Wachtkamertweeluik',friendly:'Oefenwedstrijd',custom:'Eigen competitie'})[f.type]}
 
-return {startExperience42,fixturePlan17,academy14:module14academy,usage14,shortage14,projectLoad12,health21:modWorldTraining.health21,advance,advanceInBatches,answerFriendly,canPlanFriendly,commitMatch,createWorld,dateLabel,detailedFixture,fixtureName,friendlyDateOpen,matchFor,matchTeams,newSeason,ownPending,planFriendly,recover,simulateFixture};
+return {startExperience42,fixturePlan17,nationalPlan44,academy14:module14academy,usage14,shortage14,projectLoad12,health21:modWorldTraining.health21,advance,advanceInBatches,answerFriendly,canPlanFriendly,commitMatch,createWorld,dateLabel,detailedFixture,fixtureName,friendlyDateOpen,matchFor,matchTeams,newSeason,ownPending,planFriendly,recover,simulateFixture};
 })();
 // ui/game and world/worker share this exact source. The draw belongs to the
 // academy, the observations to a club, and development to the player.
@@ -935,14 +965,26 @@ const talent29=(()=>{
   return !!t&&t.id===w.owner21?.active&&!o.owner42&&
    !(o.coach42&&o.coach42===t.boss20?.id&&authorized42(w,t,origin));
  }
+ // Up to two human desks can qualify for the same invitation. Keep one
+ // deadline per player. Sort only the recipients, never the proposals.
+ function invitations44(race){
+  return !race?.invited42?[]:race.also44?[race.invited42,race.also44]:[race.invited42];
+ }
+ function recipients44(race,ids){
+  const [first,second]=[...new Set(ids)].sort();
+  if(first)race.invited42=first;else delete race.invited42;
+  if(second)race.also44=second;else delete race.also44;
+ }
  // Never turn a legacy staff proposal into an owner's signature. Keep
  // the exact text of the draft available until its original deadline.
  function pending42(w,origin,p){
   const race=p.race29;
   const o=race?.offers.find(x=>approval42(w,origin,x));
   if(!o||race.due>w.day)return false;
-  race.contacted42=true;race.invited42=o.club;
-  if(!w.youthReply42?.some(([,id])=>id===p.id)){
+  const waiting=w.youthReply42?.some(([,id])=>id===p.id);
+  const others=waiting?invitations44(race).filter(id=>human(w,id)&&!race.offers.some(x=>x.club===id)):[];
+  race.contacted42=true;recipients44(race,[o.club,...others]);
+  if(!waiting){
    (w.youthReply42??=[]).push([origin.id,p.id]);
    tell(w,p.name+' · Als eigenaar moet je het jeugdvoorstel zelf bevestigen. Zonder akkoord vervalt het bij doorgaan.');
    w.news[0].youth29=p.id;
@@ -1316,9 +1358,12 @@ const talent29=(()=>{
     }
    }
   }
+  if(!ai&&invitations44(race).includes(t.id)){
+   recipients44(race,invitations44(race).filter(id=>id!==t.id&&human(w,id)));
+  }
   if(!ai&&race.due<=w.day){
    invite42(w,origin,p);
-   if(!pending42(w,origin,p)&&(!race.invited42||race.invited42===t.id||!w.youthReply42?.some(([,id])=>id===p.id)))finishReplies42(w,origin,p);
+   if(!pending42(w,origin,p)&&(!race.invited42||!w.youthReply42?.some(([,id])=>id===p.id)))finishReplies42(w,origin,p);
   }
   return '';
  }
@@ -1393,7 +1438,7 @@ const talent29=(()=>{
   if(!race||race.contacted42||!market.windowOpen(w))return;
   race.contacted42=true;
   const u=club.persona20(p),replies=[];
-  let invited;
+  const invited=[];
   const canvass=u.ambition+u.money+u.risk>u.loyal+u.security;
   for(const t of schools42(w)){
    if(!active(w,t)||!human(w,t)&&!modWorldRecruitment.mandate14(w,t)||race.offers.some(o=>o.club===t.id))continue;
@@ -1405,21 +1450,22 @@ const talent29=(()=>{
    if(human(w,t)&&!authorized42(w,t,origin)){
     // Staff may lack a mandate to act independently. A manager can still
     // make a legal offer and is free to choose a different term or wage.
-    if(!blocked(w,t,origin,p,ask(w,t,origin,p,.001,1)))invited=t;
+    if(!blocked(w,t,origin,p,ask(w,t,origin,p,.001,1)))invited.push(t.id);
     continue;
    }
    const reply=talent29.approach42(w,t,origin,p,d);if(reply)replies.push(reply);
   }
   for(const {t,q} of replies)talent29.offer(w,t,origin,p,q.weekly,q.years,true);
-  if(!invited)return;
+  if(!invited.length)return;
   // A reply may have brought the deadline forward. Do not expose the
   // other bids or grant a free extra day to a manager who was contacted.
-  race.invited42=invited.id;
+  recipients44(race,invited);
   const today=race.due===w.day;
   if(today)(w.youthReply42??=[]).push([origin.id,p.id]);
-  else if(invited===origin&&race.offers.some(o=>o.notice))return;
+  else if(invited.length===1&&invited[0]===origin.id&&race.offers.some(o=>o.notice))return;
   const when=today?'Reageer nu. Bij doorgaan beslist hij meteen.':'Besluit op '+modWorldCareer.dateLabel(w,race.due)+'.';
-  tell(w,p.name+' · De zaakwaarnemer vraagt of je wilt bieden. '+when+' Bekijk Scouting › Jeugd.');
+  const names=invitations44(race).map(id=>w.teams[id].name).join(' en ');
+  tell(w,p.name+' · De zaakwaarnemer vraagt om een voorstel van '+names+'. '+when+' Bekijk Scouting › Jeugd.');
   w.news[0].youth29=p.id;
  }
  function finishReplies42(w,origin,player){
@@ -1528,8 +1574,7 @@ const talent29=(()=>{
   races.sort((a,b)=>a.p.race29.due-b.p.race29.due||a.p.id.localeCompare(b.p.id));
   w.youthReply42?.sort((a,b)=>a[1].localeCompare(b[1]));
   for(const {t,p} of races){
-   if(w.youthReply42?.some(([school,id])=>school===t.id&&id===p.id))continue;
-   if(pending42(w,t,p))continue;
+   if(pending42(w,t,p)||w.youthReply42?.some(([school,id])=>school===t.id&&id===p.id))continue;
    if(p.race29.due<=w.day)talent29.conclude(w,t,p);
    else if(p.race29.due===w.day+1&&human(w,t)&&p.race29.offers.some(o=>o.notice)&&!p.race29.offers.some(o=>o.club===t.id))
     tell(w,'Laatste kans om '+p.name+' een eigen voorstel te doen. Bekijk Scouting › Jeugd.');
@@ -1808,5 +1853,5 @@ const talent29=(()=>{
   return {risk:Math.pow(years,1.52)*uncertainty*Math.exp(personal-.95*proposal-.44*contacts),proposal,contacts}
  }
 
- return {enquiry44,approach42,conclude,scope42,capacity42,orders42,cancel42,takeScouts42,leaveScouts42,authorized42,delegated42,delegate42,approval42,pending42,level,overhead,staff,jobOutlook,graduate,firstGame,schoolUse44,sale,production,entry,education42,entry42,route42,intake,list,locate,prospects,seen,ask,blocked,offer,wanted,review,finishReplies42,aiObserve,reviewAI,prior,quote,pay,start,complete,inspect,longWatch,tracking,fit,filter,sourceOf,grades};
+ return {invitations44,enquiry44,approach42,conclude,scope42,capacity42,orders42,cancel42,takeScouts42,leaveScouts42,authorized42,delegated42,delegate42,approval42,pending42,level,overhead,staff,jobOutlook,graduate,firstGame,schoolUse44,sale,production,entry,education42,entry42,route42,intake,list,locate,prospects,seen,ask,blocked,offer,wanted,review,finishReplies42,aiObserve,reviewAI,prior,quote,pay,start,complete,inspect,longWatch,tracking,fit,filter,sourceOf,grades};
 })();

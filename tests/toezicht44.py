@@ -29,7 +29,7 @@ writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
         click(p,"tab:Menu")
         click(p,"go15:Geld:")
         tap(p,"go15:Geld:Toezicht")
-        for text in ["Eerste geraamde tekort","S1 · dag 0","zonder deelname","met deelname","Herstelmogelijkheden","Kapitaal en krediet"]:
+        for text in ["Eerste verwachte tekort","S1 · dag 0","zonder deelname","met deelname","Herstelmogelijkheden","Kapitaal en krediet"]:
             expect(p.locator("body")).to_contain_text(text)
         check(p)
         print("Tekort, termijn, twee deelnamescenario’s en herstelopties zichtbaar",flush=True)

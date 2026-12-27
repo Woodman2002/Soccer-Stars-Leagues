@@ -33,7 +33,7 @@ function decisions(w,t,desk,{dateLabel,name}){
  for(const origin of Object.values(w.teams).concat(modWorldAbroad.schools42(w)))for(const p of talent29.list(w,origin)){
   const a=p.race29;if(!a)continue;
   const mine=a.offers.find(x=>x.club===t.id),approval=mine&&talent29.approval42(w,origin,mine);
-  const contact=a.invited42===t.id||origin===t&&a.offers.some(x=>x.notice);
+  const contact=talent29.invitations44(a).includes(t.id)||origin===t&&a.offers.some(x=>x.notice);
   if(approval||contact&&!mine)add(Math.max(w.day,a.due-1),p.name+' · jeugd',
    approval?'Bevestig het concept van de trainer':'De speler vergelijkt voorstellen',control('Jeugd',p.id));
  }

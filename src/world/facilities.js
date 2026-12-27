@@ -620,7 +620,9 @@ function cancelForRecovery44(w,t){
 function recover(w,t,early=false,pending=0){
  const need=()=>round(payables11(t)-t.cash);
  if(need()<=0)return;
- const local=w.finished?{...w,finished:false}:w;
+ // A collection of closing sales uses the normal sale rules. Keep the
+ // news feed shared even when note() replaces it after its first item.
+ const local=w.finished?{...w,finished:false,get news(){return w.news},set news(items){w.news=items}}:w;
  cancelForRecovery44(w,t);
  if(need()<=0)return;
  const b=t.board20;
@@ -736,10 +738,34 @@ function earlyReview42(w,t,a){
  recover(w,t,true,pending);
  return true;
 }
+// The owner can authorise the same review after the final charges.
+// It is voluntary, limited to a single closing and grants no access to
+// private funds. The later statutory liquidation remains independent.
+function closingOwner44(w,t){
+ return !!t?.policy21&&!w.custom&&w.teams[t.id]===t&&w.owner21?.active===t.id&&
+  w.owner21.portfolio?.[t.id]?.pct>50&&!t.insolvent22&&t.withdrawn22!==w.year;
+}
+function closingMandate44(w,t,allow){
+ if(!closingOwner44(w,t)||typeof allow!=='boolean'||modWorldFinance.closed11(w,t))return false;
+ if(allow)t.policy21.recovery44=w.year;
+ else delete t.policy21.recovery44;
+ return true;
+}
 function restructure(w,t){
- if(t.policy21||!t.board20||t.insolvent22)return;
+ if(!t.board20||t.insolvent22)return;
+ const owned=t.policy21||t.id===w.owner21?.active;
+ if(owned){
+  if(!w.finished||!modWorldFinance.closed11(w,t)||!closingOwner44(w,t)||t.policy21.recovery44!==w.year)return;
+  delete t.policy21.recovery44;
+ }
  const gap=payables11(t)-t.cash;
  if(gap>0&&(t.licence?.years||payables11(t)||gap>t.ledger.income*(.08+.25*t.board20.risk)))recover(w,t);
+ if(owned){
+  const remaining=Math.max(0,round(payables11(t)-t.cash));
+  const result=remaining?'Voor het licentiebesluit ontbreekt nog '+modWorldMarket.cash(remaining)+'.':
+   gap>0?'Het tekort is gedekt.':'Geen tekort. Er is niets verkocht.';
+  modWorldMarket.note(w,t.name+' · Jaarafrekening na jouw toestemming. '+result);
+ }
 }
 function matchdayIncome(w,f){
  const host=w.teams[f.h],opponent=w.teams[f.a];
@@ -901,6 +927,6 @@ function considerBuilding(w,t,tables=new Map()){
  if(best&&buildFacility(w,t,best.kind,best.type)&&seen(w,t))
   modWorldMarket.note(w,t.name+' · bestuur kiest voor '+works[best.type].toLowerCase()+' bij '+buildings[best.kind]+' · '+modWorldMarket.cash(best.cost));
 }
-return {projectSecurity44,cancelForRecovery44,serviceTerms44,endService44,earlyReview42,weighted,support,departmentCost,supportOffer,setSupport,reviewSupport,saleTerms11,capital,buildFacility,buildingProposal,buildings,capacity,completeBuildings,considerBuilding,emergencySale,initialiseGround,matchdayIncome,restructure,upgrades,
+return {closingOwner44,closingMandate44,projectSecurity44,cancelForRecovery44,serviceTerms44,endService44,earlyReview42,weighted,support,departmentCost,supportOffer,setSupport,reviewSupport,saleTerms11,capital,buildFacility,buildingProposal,buildings,capacity,completeBuildings,considerBuilding,emergencySale,initialiseGround,matchdayIncome,restructure,upgrades,
  works,policies,openSite,migrate,stamp,seats,maxSeats,expansions,available,level,state,effective,edge,jobs,job,committed,progress,cancel,closeProjects,ageSites,expense,policyCost,setPolicy,estimate,horizon37,attendance,comfortReview,saleValue,baseValue};
 })();

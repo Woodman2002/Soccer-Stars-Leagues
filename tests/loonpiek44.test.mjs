@@ -172,3 +172,18 @@ test('LP9. Een ontvangst op dag 17 vult het gat op dag 13 niet met terugwerkende
  assert.equal(eur(failed.peak44),3304);
  assert.equal(failed.peakDay44,17);
 });
+test('LP10. Eigenaar leest hetzelfde advies, kan een ander bedrag nemen en krijgt geen automatische boeking',()=>{
+ const {w,t}=fixture('c133',true);
+ const {w:ai,t:club}=fixture('c133');
+ const before=structuredClone([t,w.owner21]);
+ const a=F.workingAdvice44(w,t);
+ assert.equal(a.amount,13);
+ assert.deepEqual(F.workingAdvice44(ai,club),a);
+ assert.deepEqual(before,[t,w.owner21]);
+ assert.ok(F.workingCapital44(ai,club));
+ assert.equal(club.debt20,a.amount);
+ assert.equal(F.workingCapital44(w,t),false);
+ assert.ok(F.takeLoan44(w,t,9));
+ assert.equal(t.debt20,9);
+ assert.equal(F.workingAdvice44(w,t),false);
+});

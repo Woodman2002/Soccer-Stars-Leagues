@@ -468,6 +468,13 @@ function validWorld(w){
  t.division>=0&&t.division<=4&&finite(t.manager)&&finite(t.prestige)&&finite(t.cash)&&Array.isArray(t.roster)&&
  (!w.custom||t.roster.length>=5)&&t.roster.length<=99&&
  (!t.intake14||natural10(t.intake14.year)&&Array.isArray(t.intake14.players)&&t.intake14.players.every(p=>validPlayer(p)&&p.contract>=1&&p.week17>0&&!p.loan&&(!p.race29||Number.isInteger(p.race29.due)&&p.race29.due>=0&&p.race29.due<=end16(w)&&Array.isArray(p.race29.offers)&&new Set(p.race29.offers.map(o=>o.club)).size===p.race29.offers.length&&p.race29.offers.every(o=>(w.teams[o.club]||modWorldAbroad.employer42(w,o.club))&&[1,2,3,4].includes(o.years)&&Number.isFinite(o.weekly)&&o.weekly>0&&o.weekly<=100000))))&&t.roster.every(validPlayer)))return false;
+ const validInvitations44=race=>{
+  if(!race)return true;
+  const known=id=>typeof id==='string'&&Object.hasOwn(w.teams,id);
+  if(race.invited42!=null&&!known(race.invited42))return false;
+  return race.also44===undefined||race.contacted42===true&&known(race.invited42)&&
+   known(race.also44)&&race.also44!==race.invited42&&Array.isArray(race.offers)&&race.offers.length>0;
+ };
  if(w.youthReply42!=null){
   if(w.custom||w.finished||!Array.isArray(w.youthReply42)||!w.youthReply42.length)return false;
   const pending=new Set();
@@ -476,18 +483,20 @@ function validWorld(w){
    const [school,id]=entry,origin=w.teams[school]||modWorldAbroad.employer42(w,school),group=origin?.intake14;
    const race=group?.players.find(p=>p.id===id)?.race29;
    if(!race||race.due!==w.day||group.year!==w.year||pending.has(id)||!race.contacted42||!race.invited42||
-    !race.offers.length||race.offers.some(o=>o.club===race.invited42&&!talent29.approval42(w,origin,o)))return false;
+    !validInvitations44(race)||!Array.isArray(race.offers)||!race.offers.length||
+    race.offers.some(o=>!o||talent29.invitations44(race).includes(o.club)&&!talent29.approval42(w,origin,o)))return false;
    pending.add(id);
   }
  }
  for(const t of teams){
+  const recovery=t.policy21?.recovery44;
+  if(recovery!==undefined&&(t.id!==w.owner21?.active||!natural10(recovery)||recovery<1||recovery>w.year))return false;
   const mandate=t.policy21?.youth42;
   if(mandate!=null&&(t.id!==w.owner21?.active||mandate.scope!=='school'||typeof mandate.coach!=='string'||
    !natural10(mandate.day)||!natural10(mandate.year)||mandate.year>w.year))return false;
   if(t.intake14?.players.some(p=>p.race29?.offers.some(o=>o.owner42!=null&&o.owner42!==true||
     o.coach42!=null&&(typeof o.coach42!=='string'||o.owner42||o.club!==t.id))))return false;
-  if(t.intake14?.players.some(p=>p.race29?.invited42!=null&&
-   (typeof p.race29.invited42!=='string'||!Object.hasOwn(w.teams,p.race29.invited42))))return false;
+  if(t.intake14?.players.some(p=>!validInvitations44(p.race29)))return false;
   if(w.custom&&!modCoreFormations.validBook18({id:String(t.formSeed),book18:t.customBook18}))return false;
   if(t.loanLinks27!=null&&Object.values(t.loanLinks27).some(r=>!Array.isArray(r)||r.length!==4||!natural10(r[0])||!finite(r[1])||!amount12(r[2])||!natural10(r[3])))return false;
   const order=[t.captain21,t.vice14,t.third14].filter(Boolean);
@@ -572,7 +581,7 @@ function validWorld(w){
      !amount12(t.education42)||!amount12(t.reach42)||!t.intake14||t.roster!=null&&t.roster!==n.depth21))return false;
    if(!Array.isArray(n.depth21))return false;
    for(const p of n.depth21){
-    if(!validPlayer(p)||typeof p.id!=='string'||active.has(p.id)||p.loan&&!p.loan.abroad44||
+    if(!validPlayer(p)||typeof p.id!=='string'||active.has(p.id)||p.loan&&!p.loan.abroad44||!validInvitations44(p.race29)||
       t&&(!natural10(p.contract)||p.young42&&p.contract>0))return false;
     active.add(p.id);
    }
@@ -588,7 +597,7 @@ function validWorld(w){
      !['held','signed','expired','refused','lost','settled'].includes(a.status)||
      a.status==='held'&&(a.year!==w.year||w.mediaWindow44!==w.year||w.day<2||w.day>11)||
      a.status==='signed'&&w.year>a.year+1||
-     ['signed','refused','lost','settled'].includes(a.status)&&(!whole(a.day)||a.day<3||a.day>a.until))return false;
+     ['signed','refused','lost','settled'].includes(a.status)&&(!whole(a.day)||a.day<2||a.day>a.until))return false;
  }
  if(w.private21){
   if(!modWorldCoachTalk.validate(w)||!modWorldPlayerDialogue.validate(w))return false;

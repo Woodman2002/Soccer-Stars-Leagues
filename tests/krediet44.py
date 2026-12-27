@@ -38,7 +38,7 @@ for(const mode of ['rood','verplicht','loon']){
             load(p,folder/(mode+'.json'))
             click(p,'tab:Menu')
             click(p,'go15:Geld:')
-            expect(p.locator('.line44')).to_contain_text('Rekening-courant')
+            expect(p.locator('.line44')).to_contain_text('Rood staan')
             tap(p,'go15:Geld:Toezicht')
             detail=p.locator('.liquidity44')
             expect(detail.locator('h3')).to_have_text(status)
@@ -46,7 +46,7 @@ for(const mode of ['rood','verplicht','loon']){
             for d in detail.locator('details').all():
                 if d.get_attribute('open') is None:
                     d.locator('summary').tap()
-            for word in ['Jaarmarge'.lower(),'loon','eindkas','Rekening-courant','4%']:
+            for word in ['Wat er per seizoen overblijft','loon','aan het eind van het seizoen','Rood staan','4%']:
                 assert word in detail.inner_text(), word
             if mode=='rood':expect(detail).to_contain_text('1.000.000')
             if mode=='verplicht':expect(detail).to_contain_text('Nog te dekken')

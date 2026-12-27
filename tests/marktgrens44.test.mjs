@@ -12,10 +12,19 @@ test('Eerdere afwijzing geeft ruimte voor andere namen tot informatie of betaalm
  t.cash=3;t.roster.splice(2);
  w.teams={c0:{...w.teams.c0,roster:[]},c32:t};w.globe20.nations={};
  for(const p of t.roster)p.contract=2;
+ // The revised bench plan no longer adds two regular substitutes to
+ // every rotation slot. This changes the wage band of the first search.
+ const cover=R.recruitmentNeed(t,R.view14(w,t)).coverPlan;
+ assert.equal(cover.available,2);assert.equal(cover.registration,3);
+ assert.equal(Math.round(cover.weekly*1000),240);
  R.recruitBetweenSeasons(w,()=>.999,true);
  assert.equal(t.quoted43.until,3);
  const originalIds=new Set(t.quoted43.ids);
- assert.equal(originalIds.size,12);
+ assert.equal(originalIds.size,13);
+ assert.equal(t.quoted43.reasons44.filter(x=>x==='player').length,10);
+ assert.equal(t.quoted43.reasons44.filter(x=>x==='permit').length,3);
+ assert.equal(t.quoted43.reasons44[t.quoted43.ids.indexOf('pss0wty-0')],'player');
+ let firstRetry;
  const original=D.aiDeal;
  for(const reason of ['zelfde','kas','rol','datum','loon','geen geheugen']){
   const copy=JSON.parse(JSON.stringify(w)),u=copy.teams.c32;
@@ -28,9 +37,12 @@ test('Eerdere afwijzing geeft ruimte voor andere namen tot informatie of betaalm
   const calls=new Set();
   D.aiDeal=(...args)=>{if(!args[3])calls.add(args[2].id);return original(...args)};
   try{R.recruitBetweenSeasons(copy,()=>.999,true)}finally{D.aiDeal=original}
-  assert.equal(calls.size,19);
+  assert.equal(calls.size,18,reason);
   const old=[...calls].filter(id=>originalIds.has(id));
-  assert.equal(old.length,reason==='zelfde'?0:10,reason);
+  assert.equal(old.length,reason==='zelfde'?0:reason==='datum'?11:10,reason);
+  if(reason==='kas')firstRetry=new Set(old);
+  if(reason==='datum')assert.deepEqual(new Set(old),new Set([...firstRetry,'pf7ud1o-0']));
+  else if(reason!=='zelfde')assert.deepEqual(new Set(old),firstRetry,reason);
  }
 });
 test('Een vrije speler kan twee dagen later van werkgever veranderen, mits de nieuwe voorwaarden hem bevallen',()=>{

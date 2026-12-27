@@ -29,7 +29,7 @@ def test(browser, archive=ZIP):
                 expect(box).to_contain_text('Verwachte sterkte')
                 expect(box.locator('.players43>div').first).to_be_visible()
                 box.locator('.entryCash43 summary').tap()
-                expect(box).to_contain_text('Geraamde eindkas')
+                expect(box).to_contain_text('Verwacht saldo aan het eind van het seizoen')
                 for width,height in [(320,568),(384,832),(832,384)]:
                     page.set_viewport_size(dict(width=width,height=height))
                     fits(page,club)

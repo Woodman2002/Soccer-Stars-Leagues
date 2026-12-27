@@ -150,6 +150,16 @@ def dossier(x, t, board, following, after, trace, logs, moves, ledger, financial
     offers = [e for e in logs if (e['event']=='review' and e['credit'].get('ok') or
               e['event']=='alternative' and (e.get('terms') or {}).get('sale',0)>0)]
     changes = []
+    # Signing day, not the opening of the offer or the following season's
+    # transfer of rights. Include a same-season failure only if paid.
+    media = ledger.get('media44') or {}
+    advance = d('voorschot_media')
+    media_day = media.get('day') if advance else None
+    if advance:
+        assert media['year']==y and media['status'] in ('signed','lost')
+        assert advance==euros(media['advance'])==euros(ledger['investor'])
+        assert isinstance(media_day,int) and 2<=media_day<=media['until']
+        changes.append((media_day,'voorschot op mediarechten',advance))
     sale = [e for e in logs if e['event']=='sale' and e['ok']]
     for e in sale:
         what = 'verkoop '+FACILITY.get(e['before']['kind'],'gebouw')
@@ -206,6 +216,7 @@ def dossier(x, t, board, following, after, trace, logs, moves, ledger, financial
         kas_voor=euros(signal[4]-signal[5]-signal[6]) if signal else None,
         eerste_toets=value(financial,'eerste_toets'),kandidaten=value(financial,'kandidaten'),
         betaalbezwaar=value(financial,'budget'),geweigerd=value(financial,'toestemming_nee'),
+        voorschot_media=advance,dag_media=media_day,afgestaan=d('afgestaan'),
         lening=value(bank,'opname'),aflossing=value(bank,'afgelost'),herstart=value(bank,'herstart'),
         schuld_slot=value(bank,'schuld_slot'),verkoop=d('verkoop'),transfer_netto=d('transfer'),
         eerste_saldo_onder_loon=cashgap,waarschuwing_of_zwaarder=caution,druk=trouble,
@@ -267,6 +278,8 @@ def example(r):
         text.append('Het register vermeldt '+' en '.join(f'op dag {d} {s}' for d,s in sorted(costs))+'.')
         if r['peildag'] is not None:
             text.append(f"Op de voorafgaande peiling van dag {r['peildag']} was de kas na achterstallig loon {eurotext(r['kas_voor'])}.")
+    if r['voorschot_media']:
+        text.append(f"Op dag {r['dag_media']} ontving de club {eurotext(r['voorschot_media'])} voor een deel van de mediarechten van het volgende seizoen.")
     if r['lening']:
         text.append(f"De club nam {eurotext(r['lening'])} op.")
     if r['aflossing']:
@@ -378,8 +391,11 @@ def report(data, end):
         if case[key]:
             text.append(f"**{title} van {eurotext(case[key])}.** "+example(case))
     text.extend(['## Wat volgde op financiële druk?',
-        'Druk begint op de eerste peiling met een negatieve kas na open loon of ten minste een waarschuwing. Dit kan bij een gedekte roodstand voorkomen. De eerste zichtbare maatregel is een nieuwe lening, betaalde uitstroom van een speler, verkoop van een voorziening of een lager budget voor onderhoud, zorg of opleiding. Een verkoop op de dag van een uitspraak telt niet als vrijwillige herstelpoging. Bij de voorzieningen kan een peiling de wijziging later tonen dan de beslisdag. Het tijdsverband bewijst geen opzet.',
+        'Druk begint op de eerste peiling met een negatieve kas na open loon of ten minste een waarschuwing. Dit kan bij een gedekte roodstand voorkomen. De eerste zichtbare maatregel is een nieuwe lening, een geboekt voorschot op mediarechten, betaalde uitstroom van een speler, verkoop van een voorziening of een lager budget voor onderhoud, zorg of opleiding. Een verkoop op de dag van een uitspraak telt niet als vrijwillige herstelpoging. Bij de voorzieningen kan een peiling de wijziging later tonen dan de beslisdag. Het tijdsverband bewijst geen opzet.',
         'Herstel vraagt op een latere dag een niet-negatieve kas, geen open loon en hoogstens het niveau volgen. Terugval is een latere herhaling van druk binnen hetzelfde seizoen. Niet ieder jaar bevat na een eerste signaal nog een waarneming. De boedelkas en het herstartkrediet gelden niet als herstel van de oude organisatie.'])
+    deposits = [r for r in data if r['voorschot_media']]
+    early_deposits = [r for r in deposits if r['dag_media']==2]
+    text.append(f"Bij {len(deposits)} clubjaren ontving de club een voorschot op mediarechten. Daarvan vielen er {len(early_deposits)} op dag 2, voor in totaal {eurotext(sum(r['voorschot_media'] for r in early_deposits))}. Een eerdere reservering telt niet als betaling. De afdracht hoort bij het volgende seizoen. Een voorschot vóór de eerste gemeten druk telt wel als ontvangst en valt buiten de tabel met reacties op een tekort.")
     pressured = [r for r in data if r['druk'] is not None]
     early=[r for r in pressured if r['druk']<17]
     if early:

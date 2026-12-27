@@ -224,7 +224,7 @@ function analyse(y,id,stages,postings){
  const due=prior?Math.round(gross*prior.pct/100):0;
  check(Math.abs(due-last.proceeds)<=Number(!!exit),tag+' percentage afdracht wijkt af');
  if(offer){
-  check(!prior&&day2.media?.year!==y&&d3.media?.status==='held'&&d3.media.year===y,tag+' depot niet gezien bij aanvang');
+  check(!prior&&day2.media?.year!==y&&d3.media?.year===y&&(d3.media.status==='held'||d3.media.status==='signed'&&d3.media.day===2&&d3.advance===eur(offer.advance)),tag+' depot niet gezien bij aanvang');
   for(const t of [d3,d11,d12,reg,close])for(const k of ['country','pct','advance','year','club','base','lower','higher','until']){
    check(t.media?.[k]===offer[k],tag+' wijziging bij bod '+k);
   }
@@ -232,7 +232,7 @@ function analyse(y,id,stages,postings){
   check(offer.until===10&&offer.owner!==true,tag+' termijn of bestuur onjuist');
   if(offer.status!=='expired'){
    const j=offer.judge;
-   check(offer.day>=3&&offer.day<=10&&offer.owner===false&&j?.sign===!!signed(offer),tag+' afwijkend bestuursbesluit');
+   check(offer.day>=2&&offer.day<=10&&offer.owner===false&&j?.sign===!!signed(offer),tag+' afwijkend bestuursbesluit');
    if(j){
     check(['wachten','lenen','rechten'].includes(j.riskChoice),tag+' afweging ontbreekt');
     check((j.riskChoice==='rechten')===j.sign,tag+' afweging en besluit verschillen');
@@ -350,7 +350,7 @@ const head='id|club|S|land|klasse|ingeschreven_d26|uitvaldag|plaats|volgend_nive
 const common=r=>[r.id,r.name,r.y,r.country,r.level,yn(r.entered),r.exit,r.rank,r.next,yn(r.failed)];
 csv('investeerders44',head+
  '|lokale_kas_begin|dividend|lokale_storting_club|inleg_fonds_voor_d2|inleg_fonds_later|lokale_kas_eind'+
- '|fondsland|herkomst|aandeel_pct|in_depot_d3|status_d11|status_d12|besluitdag|bod_eind|vrijgevallen|voorschot_ontvangen'+
+ '|fondsland|herkomst|aandeel_pct|gereserveerd_d2|status_d11|status_d12|besluitdag|bod_eind|vrijgevallen|voorschot_ontvangen'+
  '|afdracht_bij_gelijk|bij_stijgen|bij_dalen|bestuursreden|afweging_nut|afweging_prijs|direct_tekort|verwacht_tekort|jaarprognose|kredietruimte|kasraming_volgend_jaar_na_bod|risico_d3|geduld_d3|kas_d3|kas_slot|jaarresultaat'+
  '|bruto_rechten|afdracht_dit_jaar|netto_rechten|afgedragen_aan|oorspronkelijk_bod_S'+
  '|afrekening_bod_S|klasse_bij_afrekening|uitvaldag_bij_afrekening|failliet_bij_afrekening|werkelijke_opbrengst_fonds|fondsresultaat'+

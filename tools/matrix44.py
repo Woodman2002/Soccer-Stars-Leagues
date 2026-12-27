@@ -27,6 +27,16 @@ timing=[
  'Nu en op de volgende inschrijfdatum','Dag 17 na beslisronde','Op trainingsdag en bij wissel werkgever','Bij aanstelling, ontslag en vergoeding','Vóór opdracht en tijdens bouw volgens contract','Vóór sluiten en bij verschuldigdheid','Bij akkoord en kritieke betaaldag','Op betaaldag en vóór registratie, formele zitting apart','Voor aftrap en bij toegestane spelonderbreking','Bij aftrap en iedere eigen beurt','Voor oproep en vervanging, bij clubtransfer','Vóór iedere bevestigde schrijfactie en na import']
 assert len(ref)==len(timing)==len(actions)
 extra={1:'owner-authority42 en preparation42 toetsen vrijwillig uitstel.',2:'owner_office.py en coach_owner.py volgen twee kantoren in de ZIP.',3:'owner-authority42 toetst intrekken en opnieuw verlenen.',4:'spelers44 controleert bereik buiten de acht landen.',5:'restart43 herhaalt betaald onderzoek na een doorstart.',6:'free-clock42 wisselt de bedienende rol.',7:'sealed-offers42 controleert dat een rivaliserend salaris privé blijft.',17:'verhuur44.py opent de buitenlandse huuroverdracht.',19:'De gebruiker kan een externe werkgever benaderen. Zie verhuur44.py.',21:'huur44.py aan beide tafels aanvaarden en weigeren. huur44.test controleert kosten, termijn en blokkades.',24:'Na een weigering blijft een andere werkgever bereikbaar. Zie spelers44.',36:'markt44 en smal44.py toetsen afzonderlijke voorstellen en de bezetting na uitval.',37:'inschrijving43 en herstel44 toetsen laatste bod en herbeoordeling.',40:'herstel44 toetst de afkoop van een bestaand contract na verkoop.',42:'half-pay42 rekent onafhankelijke zaalhuur afzonderlijk na.',43:'herstel44 toetst voldane schuld vóór inschrijving.',44:'snel44.py en veld44 toetsen invoer en gelijke uitvoering.',45:'kansen44 varieert archief en publiekswaarde.',47:'vensters44.py blokkeert een oude kopie en beproeft een mislukte import.'}
+for k,v in {
+ 5:'Scouting, volglijsten en de prijs van een alternatief gebruiken de kennis van het eigen kantoor. Zie privemarkt44.',
+ 9:'Een onuitvoerbaar privébod geeft een andere club geen informatie. Een gedeelde oproep kan het openingsbod wel veranderen.',
+ 18:'Een koper die op het antwoord van de speler wacht kan zijn geldige voorstel niet door een onmiddellijke huur zien verdwijnen. Controle via privemarkt44.',
+ 19:'Huurweging44 controleert zowel de echte einddatum als instemming tegen de uiteindelijke voorwaarden.',
+ 40:'Op een expliciet seizoensmandaat mag het bestuur bij de afrekening ook namens de eigenaar herstel overwegen. Zie noodmachtiging44.',
+ 41:'Dezelfde € 25.522 vóór het eerste loon bij MVV en dezelfde voorwaarden in Mgr1 en Mgr6. Zelf beslissen via Geld.',
+ 42:'De eigenaar mag in LP2 een ander goedgekeurd bedrag dan het bestuur kiezen. De waarschuwing en kosten blijven zichtbaar. LP10 gebruikt hetzelfde advies.',
+ 46:'Tijdens de interlandperiode blijven opgeroepenen vast. Bondscoach44 laat de eigen basis en opstelling bij een interland kiezen, ook zonder club.'
+}.items():extra[k]=(extra.get(k,'')+' '+v).strip()
 a=[['Nr','Handeling','AI','Informatie','Voorwaarden','Beperking','Bevoegdheid en regel','Basistoets','Reikwijdte','Moment','Controle','Hercontrole 2.44']]
 for n,(row,code,time) in enumerate(zip(actions,ref,timing),1):
  assert code in codes and len(row)==8,(n,code,row)

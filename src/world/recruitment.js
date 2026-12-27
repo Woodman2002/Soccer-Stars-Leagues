@@ -32,7 +32,7 @@ function known42(w,t,p,seller){
  if(t===seller||!seller||t.eyes29?.[p.id]||t.search28?.[p.id]||p.available20===w.year||
     modWorldPrices.publicAsk42(w,seller,p)!=null||(p.mood17?.state===3||p.mood17?.request==='Transfer')||w.follow28?.[p.id]?.[t.id]>=w.day)return true;
  if(modWorldDeals.controls42(w,t)){
-  const desk=modWorldDeals.office42(w,t)||w;
+  const desk=modWorldDeals.office42(w,t)||modWorldDeals.world42(w);
   if(desk.watchlist?.some(x=>x.id===p.id)||modWorldMarket.survey21(desk,p).latest)return true;
  }
  const access=modWorldFacilities.edge(t,'scouting')||0;
@@ -46,7 +46,7 @@ function known42(w,t,p,seller){
 function observation42(w,buyer,p,staff=modWorldDeals.staff20(buyer)){
  const level=modWorldFacilities.edge(buyer,'scouting')||0;
  const human=modWorldDeals.controls42(w,buyer);
- const confidence=human?modWorldMarket.scouting20(modWorldDeals.office42(w,buyer)||w,p):Math.min(97,(buyer.absent9?.includes('scouting')?18:33)+level*5+Math.round(staff.market*.12)+talent29.prior(w,buyer,p));
+ const confidence=human?modWorldMarket.scouting20(modWorldDeals.office42(w,buyer)||modWorldDeals.world42(w),p):Math.min(97,(buyer.absent9?.includes('scouting')?18:33)+level*5+Math.round(staff.market*.12)+talent29.prior(w,buyer,p));
  const scope={seed:w.seed,club:buyer.id,observer14:buyer.boss20?.id};
  const estimate=k=>modWorldMarket.guess20(scope,p,k,confidence)[2];
  const measured={id:p.id,name:p.name,age:p.age,nat:p.nat,contract:p.contract,confidence,
@@ -1855,7 +1855,7 @@ function desks14(w,r,mid,humanId){
    const relationship=hall32.value(w,buyer.boss20?.id,'p',p.id);
    const mistake=(modCoreRandom.hash([w.seed,buyer.boss20?.id,w.year,p.id,'aankoop'].join('/'))/4294967296-.5)*(1-staff.market/100);
    const release=seller?modWorldPrices.clause28(p):Infinity;
-   const fee=seller?modWorldPrices.openingFee42(w,buyer,p,seller,report,forecast,ask,limit).fee:0;
+   const fee=seller?modWorldPrices.openingFee42(w,buyer,p,seller,report,forecast,ask,limit,calls?.includes(p)).fee:0;
    if(human){
     if(!fee&&ask>0)return;
     if(!requested&&price.replace&&limit<release&&!modWorldPrices.promised42(w,seller,p,buyer))return;

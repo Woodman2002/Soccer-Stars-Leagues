@@ -102,8 +102,7 @@ function learn18(w,f,m){
   if(local&&b.book18)club.customBook18=b.book18;
  }
 }
-function variant(team,r){
- const items=layouts18(team.boss20);
+function variant(team,r,items=layouts18(team.boss20)){
  const base=items.length&&r()<.55?items[Math.floor(r()*items.length)].points:teamForm(team);
  const points=base.map(p=>p.slice()),i=Math.floor(r()*5);
  if(r()<.32){
@@ -153,7 +152,7 @@ function trial(team,form,{rival,seed,side,margin}){
  return (m.score[side]-m.score[1-side]-margin)*3+progress+(nearest(other)-nearest(own))/(2*W)
   +.04*(1-Math.abs(b.y-H/2)/(H/2))*progress;
 }
-function reviewFormation(team,rivals,seed){
+function reviewFormation(team,rivals,seed,designs){
  rivals=rivals.filter(t=>!t.pending22&&t.roster.length>=5);
  if(team.pending22||team.roster.length<5||rivals.length<2)return null;
  const rng=random(seed),original=teamForm(team);
@@ -171,7 +170,7 @@ function reviewFormation(team,rivals,seed){
  const mean=xs=>xs.reduce((sum,x)=>sum+x,0)/xs.length;
  let best=null,training=.03;
  for(let n=0;n<(team.manager>=82?4:team.manager>=60?3:2);n++){
-  const form=variant(team,rng);if(!form)continue;
+  const form=variant(team,rng,designs);if(!form)continue;
   const key=JSON.stringify(form);
   if(seen.has(key))continue;
   seen.add(key);
@@ -197,18 +196,34 @@ function trainingDay(w){
  if(w.custom||w.day<8||w.day>151||w.day%4!==0)return;
  const teams=Object.values(w.teams),index=(hash(w.year+'/'+w.seed)+Math.trunc(w.day/4)*79)%teams.length;
  const team=teams[index];if(team.pending22||team.roster.length<5||team.id===w.club&&!w.unemployed20)return;
+ const {rivals,seed}=exercise44(w,team);
+ const result=reviewFormation(team,rivals,seed);
+ if(result){save18(team.boss20,result.form);team.formation=result.form;delete team.shapeName22;team.lastFormationReview={year:w.year,day:w.day,gain:result.validation}}
+}
+function exercise44(w,team){
  // Rehearse with the trainer's own players acting out a public formation.
  // The other club's current team sheet and stored designs are private.
- const rivals=teams.filter(t=>t!==team&&!t.pending22&&t.country===team.country&&t.division===team.division)
+ const rivals=Object.values(w.teams).filter(t=>t.id!==team.id&&!t.pending22&&t.country===team.country&&t.division===team.division)
   .sort((a,b)=>hash(w.seed+'/'+w.year+'/'+team.id+'/'+a.id)-hash(w.seed+'/'+w.year+'/'+team.id+'/'+b.id))
   .slice(0,4).map((t,i)=>{
    const seen=modWorldOpposition.report(w,t.id).summary?.starts.find(legal);
    const {Balans,Breed,Compact,Pressie}=modCoreFormations.forms;
    return {...team,formation:seen||[Balans,Breed,Compact,Pressie][i]};
   });
- const result=reviewFormation(team,rivals,hash(w.seed+'/'+w.year+'/'+team.id+'/vorm'));
- if(result){save18(team.boss20,result.form);team.formation=result.form;delete team.shapeName22;team.lastFormationReview={year:w.year,day:w.day,gain:result.validation}}
+ return {team,rivals,seed:hash(w.seed+'/'+w.year+'/'+team.id+'/vorm')};
+}
+// Preview only. Running the same drill on edited positions must not
+// train the players, commit an opening or reveal other clubs' lineups.
+function preview44(w,t,five,points,designs){
+ if(w.custom||w.unemployed20||t?.id!==w.club||t!==w.teams[w.club]||t.pending22||
+    !legal(points)||!Array.isArray(five)||five.length!==5||new Set(five).size!==5||
+    five.some(p=>!t.roster.includes(p)||!modWorldEmergency.playable(w,t,p)))return null;
+ const roster=five.concat(t.roster.filter(p=>!five.includes(p)));
+ const task=exercise44(w,{...t,roster,formation:points});
+ if(task.rivals.length<2)return null;
+ if(designs?.length)task.designs=designs.filter(legal).map(points=>({points}));
+ return task;
 }
 
-return {reviewFormation,trainingDay,opening18,learn18,save18};
+return {preview44,reviewFormation,trainingDay,opening18,learn18,save18};
 })();

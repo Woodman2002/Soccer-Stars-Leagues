@@ -30,7 +30,7 @@ function supportSheet(w,t,k){
   const selected=current===mode;
   return '<section class="support35'+(selected?' chosen35':'')+'"><strong>'+modes35[mode+1]+' · '+cash(q.annual)+'/jaar</strong>'+
    (selected?'<small>Huidige keuze</small>':'<small>'+delta(q.extra)+'/jaar · dit seizoen '+delta(q.change)+'</small>'+
-   (q.reason?'<small>'+esc(q.reason)+'</small>':'<small>Verwachte eindkas '+cash(budget.closing-q.change)+'</small>'+
+   (q.reason?'<small>'+esc(q.reason)+'</small>':'<small>Verwacht saldo aan het eind van het seizoen '+cash(budget.closing-q.change)+'</small>'+
     btn('choose35:'+k+':'+mode,modes35[mode+1]+' bevestigen','tiny')))+'</section>';
  }).join('');
  return '<p>'+description+'</p><small>Eén wijziging per seizoen. Je keuze loopt door. Betaling naar rato bij de jaarafrekening.'+(build?' De tarieven gaan bij oplevering mee met het nieuwe niveau.':'')+'</small>'+rows+btn('close','Sluiten');
@@ -226,8 +226,8 @@ function proposal(w,t,p){
   (p.blocked?'<small>Tijdelijk maximaal '+fmt(p.blocked)+' plaatsen dicht. Seizoenkaarten houden voorrang.</small>':'')+
   (concern?'<small class="voice37 concern37">Beter comfort kan de onvrede onder supporters verminderen.</small>':'')+
   returns(t,p,b)+
-  (p.reason?'<p>'+esc(p.reason)+'</p>':owner?line('Kas na reservering',cash(t.cash-p.cost))+line('Geraamde eindkas',cash(b.after))+
-   '<small>Het hele bedrag gaat nu in depot.'+(b.after<0?' Let op, de geraamde eindkas wordt negatief.':'')+'</small>'+
+  (p.reason?'<p>'+esc(p.reason)+'</p>':owner?line('Kas na reservering',cash(t.cash-p.cost))+line('Verwacht saldo aan het eind van het seizoen',cash(b.after))+
+   '<small>Het hele bedrag gaat nu in depot.'+(b.after<0?' Let op, het verwachte saldo aan het eind van het seizoen wordt negatief.':'')+'</small>'+
    action('build:'+suffix,'Bevestig voor '+cash(p.cost),'primary'):
    '<p>Wat leg je het bestuur voor?</p>'+action('ask:'+suffix+':'+motives[0],motives[1],'primary')+
    action('ask:'+suffix+':'+argument[0],argument[1]))+
@@ -322,7 +322,7 @@ async function handle(w,t,cmd,button,persist){
   if(p&&!p.reason){
    const b=projectBudget(w,t,p);
    const exposure=t.cash-p.cost-(t.commerce9?.deferred||0)-modWorldDeals.due20(w,t);
-   if(Math.min(b.after,exposure)<0&&!window.confirm('Risico op een tekort. Geraamde eindkas '+cash(b.after)+
+   if(Math.min(b.after,exposure)<0&&!window.confirm('Risico op een tekort. Verwacht saldo aan het eind van het seizoen '+cash(b.after)+
     '. Na aftrek van kaartverplichtingen en termijnen blijft '+cash(exposure)+' beschikbaar. Toch bouwen?'))return;
   }
   return persist(G.buildFacility(w,t,k,type)?'De bouw is begonnen':'Controleer de beschikbare middelen');

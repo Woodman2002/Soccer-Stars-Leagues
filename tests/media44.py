@@ -201,6 +201,9 @@ def amount_row(panel,label,amount):
 
 
 def comparison(card,offer,day):
+    if card.locator('#compare44').get_attribute('open') is None:
+        card.locator('#compare44 summary').tap()
+    expect(card.locator('#compare44 .moneyrow').first).to_be_visible()
     principal=(round(offer['advance']*1000)+999)//1000
     schedule=loan_schedule(principal,day)
     due,interest,_=schedule[0]
@@ -221,6 +224,10 @@ def bank_round(page,folder,initial,offer):
         tap(page,'fund9')
         modal=page.locator('#sheet[open]')
         amount_row(modal,'Naar de clubkas',principal*1000)
+        amount_row(modal,'Eerste betaling eind S1',schedule[0][0]+schedule[0][1])
+        amount_row(modal,'Totaal terug te betalen',principal*1000+sum(r[1] for r in schedule))
+        assert not modal.locator('.loanMath44').evaluate('e=>e.open')
+        modal.locator('.loanMath44 summary').tap()
         amount_row(modal,'Aflossing eind S1',schedule[0][0])
         amount_row(modal,'Leenrente eind S1',schedule[0][1])
         amount_row(modal,'Leenrente hele looptijd',sum(r[1] for r in schedule))
@@ -292,8 +299,8 @@ def refused_loans(page,folder,initial):
             if principal==22:
                 expect(warning).to_have_count(0)
             else:
-                expect(warning).to_contain_text(euros(21262-1000*principal)+' op dag 17')
-                expect(warning).to_contain_text('Bijlenen kan pas na volledige aflossing')
+                expect(warning).to_contain_text('op dag 17 nog '+euros(21262-1000*principal))
+                expect(warning).to_contain_text('als je alles hebt terugbetaald')
         clipped=modal.locator('.bank10,.bank10 *,button').evaluate_all(
             'els=>els.filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+1).map(e=>e.innerText)')
         assert not clipped,clipped[:5]
@@ -327,7 +334,39 @@ def test(browser, folder, mode, action=None):
         offer=club['media44']
         card=page.locator('#media44')
         expect(card.locator('h3')).to_contain_text('Aanbod · fonds uit '+offer['country'])
-        expect(card).to_contain_text('dag 3 tot en met dag 10')
+        expect(card).to_contain_text('dag 2 tot en met dag 10')
+        expect(page.locator('.vault31')).to_contain_text('Verwacht saldo aan het eind van dit seizoen')
+        expect(page.locator('.vault31')).to_contain_text('Zonder toekomstige kaartverkoop')
+        assert not card.locator('#compare44').evaluate('e=>e.open')
+        page.locator('.pulse31 [data-money44="media44"]').tap()
+        expect(card.locator('h3')).to_be_in_viewport()
+        for width in [320,360,390]:
+            page.set_viewport_size(dict(width=width,height=740))
+            words=len(card.inner_text().split())
+            assert words<125,(width,words)
+            bad=page.locator('html,#media44 *,#planCash42,.pulse31,.vault31').evaluate_all(
+               'els=>els.filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+1).map(e=>e.innerText)')
+            assert not bad,(width,bad[:4])
+        if mode=='banktoets':
+            expect(page.locator('.notice11').first).to_contain_text('Zonder inschrijving verwacht de bank een tekort op dag 7')
+            expect(card).to_contain_text('Je bestuur rekent al op deelname.')
+            routes=page.locator('.pulse31')
+            for ref in ['planCash42','sponsors42','commercial42']:
+                routes.locator(f'[data-money44="{ref}"]').tap()
+                expect(page.locator('#'+ref)).to_be_in_viewport()
+            expect(card).to_contain_text('op dag 17 nog '+euros(7156))
+            expect(card).to_contain_text('lening van '+euros(22000))
+            expect(card.locator('button.primary')).to_have_count(0)
+            page.locator('.pulse31 [data-money44="loanEntry44"]').tap()
+            suggestion=page.locator('[data-money44="suggest"]')
+            expect(suggestion).to_be_in_viewport()
+            suggestion.tap()
+            expect(page.locator('#biz9loan')).to_have_value('22')
+            expect(page.locator('[data-act="fund9"]')).to_have_text('Bekijk lening van '+euros(22000))
+            expect(page.locator('#sheet[open]')).to_have_count(0)
+            print('Advies invullen € 22.000, wijzigen en annuleren · zonder boeking. Woorden in het bod',words,flush=True)
+        if mode=='trainer':
+            expect(page.locator('[data-money44="loanEntry44"]')).to_have_count(0)
         controls=page.locator('[data-act^="media44:"]')
         if mode in ('banktoets','bankopening'):
             expect(controls).to_have_count(2)
@@ -350,7 +389,7 @@ def test(browser, folder, mode, action=None):
             return
         page.set_viewport_size(dict(width=320 if action=='yes' else 390,height=740))
         expect(controls).to_have_count(2)
-        expect(card).to_contain_text('Bestuursadvies · afzien')
+        expect(card).to_contain_text('Bestuursadvies · afwijzen')
         comparison(card,offer,initial['day'])
         if action=='bank':
             bank_round(page,folder,initial,offer)
@@ -386,7 +425,8 @@ if __name__=='__main__':
             test(browser,folder,'eigenaar','bank')
             test(browser,folder,'eigenaar','yes')
             test(browser,folder,'eigenaar','no')
-            for mode in ['termijn','trainer','vroeg','nul']:
+            test(browser,folder,'vroeg','yes')
+            for mode in ['termijn','trainer','nul']:
                 test(browser,folder,mode)
         finally:
             browser.close()

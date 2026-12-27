@@ -49,7 +49,7 @@ def gate(d):
  def results(file):
   return {x:int(q) for x,q in (s.split() for s in (probes/(file+'.log')).read_text().splitlines())}
  web=results('browser-reeks')
- assert set(web)==set('upgrade continuity43 snel44 media44 krediet44 prioriteit-markt44 vensters44 huur44 markt44 verhuur44 owner_office finance_plan coach_owner doorstroom42 international42 richting42 voorcontract42 mobile smal44 scout44 toezicht44 sponsors42 facilities stadium_limit coach_talk heritage42'.split())
+ assert set(web)==set('upgrade continuity43 snel44 media44 krediet44 prioriteit-markt44 vensters44 huur44 markt44 verhuur44 owner_office finance_plan coach_owner doorstroom42 international42 richting42 voorcontract42 mobile smal44 scout44 toezicht44 sponsors42 facilities stadium_limit coach_talk heritage42 bondscoach44 vormtest44 noodmachtiging44 jeugdvolgen44 jeugddubbel44 leeslast44'.split())
  verified=(probes/'media44.log').read_text()
  assert all(s in verified for s in ['(7, 320, 3, 1, 86)','(8, 390, 3, 1, 1921)','(12, 320, 7, 1, 757)','(13, 390, 1, 2, 656)','piek € 21.262','Lening € 11.000','0 uur'])
  diagnostics=results('proeven')
@@ -107,8 +107,16 @@ def gate(d):
  assert not (log/'beleidproef44.err').stat().st_size
  assert [z['settled']['quality'] for z in proof['individual']]==[54,52.2]
  assert proof['individual'][1]['settled']['cash']-proof['individual'][0]['settled']['cash']==52183
- assert [z['day2']['after']['quality'] for z in proof['regular']['branches']]==[81.6,81,81.6]
- assert proof['regular']['selected']['id']=='c44' and proof['regular']['branches'][0]['day2']['after']['cash']-proof['regular']['branches'][1]['day2']['after']['cash']==393000
+ regular=proof['regular']
+ team=regular['before']['club']
+ assert regular['selected']['signed'] and regular['selected']['id']==regular['id']
+ assert [branch['finance'] for branch in regular['branches'][1:]]==[.05,.95]
+ for branch in regular['branches']:
+  t=branch['day2']['after']
+  assert t['club']==team and t['players']==len(t['roster'])
+  assert sorted([p['rating'] for p in t['roster']],reverse=True)[:5] and t['quality']==sum(sorted([p['rating'] for p in t['roster']],reverse=True)[:5])/5
+  assert t['weekly']==sum(p['weekly'] for p in t['roster'])
+ assert '## Drie besturen bij '+team in (d/'data/bestuursproef44.md').read_text()
  for proof in ['belangstelling44.log','keuzepad44.log','veldpad44.log']:
   assert json.loads((probes/proof).read_text())
  assert len(json.loads((probes/'veldpad44.log').read_text()))==10
@@ -130,7 +138,7 @@ def gate(d):
  size=re.findall(r'ℹ pass (\d+)',content)[-1]
  for name,n in [('behoud44',49),('bevoegdheden44',47),('praktijk44',20)]:
   with open(d/'data'/(name+'.csv'),encoding='utf-8-sig') as f:assert len(list(csv.reader(f,delimiter=';')))==n+1
- return f"""De installatie met 535 bestanden is opnieuw opgebouwd en vergeleken. Alle 18 verpakkingsproeven, {size} Node-proeven en de ingebouwde browsercontrole slaagden. Daarbovenop zijn {len(web)} browserreeksen en {len(tests)} gerichte controles afgerond. Bovendien volgde beleidproef44 de echte contractkeuze en eerste loonbetaling bij Roda en drie gewone marktdagen bij Brentford onder drie verschillende bestuursvoorkeuren. Er is overlap. De 49 eerdere functies, 47 bevoegdheden en 20 praktijksituaties hebben afzonderlijke koppeltabellen.
+ return f"""De installatie met 535 bestanden is opnieuw opgebouwd en vergeleken. Alle 18 verpakkingsproeven, {size} Node-proeven en de ingebouwde browsercontrole slaagden. Daarbovenop zijn {len(web)} browserreeksen en {len(tests)} gerichte controles afgerond. Bovendien volgde beleidproef44 de echte contractkeuze en eerste loonbetaling bij Roda en drie gewone marktdagen bij {team} onder drie verschillende bestuursvoorkeuren. Er is overlap. De 49 eerdere functies, 47 bevoegdheden en 20 praktijksituaties hebben afzonderlijke koppeltabellen.
 
 **SHA-256 van het geteste archief** `{checksum}`
 

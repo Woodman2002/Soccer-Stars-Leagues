@@ -6,6 +6,10 @@ const {simulate}=modCoreAi;
 
 // The caller owns the working copy. A failed job must never replace a save.
 async function executeJob({job,w,saved,options},progress=()=>{}){
+ if(job==='formation44'){
+  const {team,rivals,seed,designs}=options;
+  return {proposal:modWorldTactics.reviewFormation(team,rivals,seed,designs)};
+ }
  if(job==='advance')await playDays(w,options,progress);
  else if(job==='fixture'){
   const f=ownPending(w);

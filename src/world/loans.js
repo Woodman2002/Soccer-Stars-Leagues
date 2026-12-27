@@ -205,12 +205,22 @@ function canLend29(w,t,p){
  // borrower. A first-team player can move for acceptable terms.
  return !!p&&!p.loan&&(p.contract>=2||p.contract===1&&w.day<halfLoanEnd42(w))&&!(p.injuredUntil>w.day)&&!modWorldMarket.agreement14(w,p);
 }
+// An immediate domestic loan must not pre-empt the player's decision
+// on a live purchase or authorised foreign proposal. The lender checks
+// its own pending deals. The new borrower receives no private terms.
+function pendingLoan44(w,parent,p){
+ const M=modWorldMarket,B=modWorldAbroad;
+ if(w.tenders28?.some(x=>x.id===p.id&&x.owner===parent.id&&x.due>=w.day&&M.tender28(w,x)))return true;
+ if(w.crossBids42?.some(x=>x.id===p.id&&x.from===parent.id&&x.authorized&&x.year===w.year&&x.due>=w.day&&
+    B.check42(w,B.employer42(w,x.to),parent,p,x,false).deal))return true;
+ return !!((w.offers.length||w.otherBids14?.offers?.length||w.teams[w.owner21?.active]?.offers22?.length)&&M.strongest14(w,p));
+}
 function loanTerms(w,owner,id,share=1,withOption=true,custom=null){
  if(![0,.5,.75,1].includes(share)||typeof withOption!=='boolean')return null;
  const parent=w.teams[owner],club=w.teams[w.club],index=parent?.roster.findIndex(q=>q.id===id)??-1,p=parent?.roster[index];
  if(banned(club,w.year)||!p||parent===club||!modWorldMarket.windowOpen(w)||!canLend29(w,parent,p)||
     modWorldDeals.linked21(w,w.club,owner)||
-    w.offers.some(o=>o.id===id)||availablePlaces(w,club)<=0||
+    w.offers.some(o=>o.id===id)||pendingLoan44(w,parent,p)||availablePlaces(w,club)<=0||
     p.contract===1&&(withOption||!hasLoanFixtures14(w,club,w.day,halfLoanEnd42(w)))||!hasLoanFixtures14(w,club)||
     !modWorldDeals.sellerOpen11(w,parent,p)||!modWorldDeals.proposal(w,club,p,parent,2,undefined,'loan')?.willing)return null;
  let option=null,agreed17=null;
@@ -326,7 +336,7 @@ function availablePlaces(w,team){
 function loanDestinations(w,id,share=1,withOption=false){
  if(![0,.5,.75,1].includes(share)||typeof withOption!=='boolean')return [];
  const team=w.teams[w.club],index=team.roster.findIndex(p=>p.id===id),p=team.roster[index];
- if(!canLend29(w,team,p)||p.contract===1&&withOption||!modWorldDeals.canRelease11(w,team,p)||w.custom||w.finished||
+ if(!canLend29(w,team,p)||pendingLoan44(w,team,p)||p.contract===1&&withOption||!modWorldDeals.canRelease11(w,team,p)||w.custom||w.finished||
     !modWorldMarket.windowOpen(w)||withOption&&w.day>=optionDay14(w)||p.injuredUntil>w.day)return [];
 
  return Object.values(w.teams).filter(t=>t!==team&&!banned(t,w.year)&&availablePlaces(w,t)>0&&hasLoanFixtures14(w,t,w.day,p.contract===1?halfLoanEnd42(w):undefined))
@@ -1161,5 +1171,5 @@ function reviewLoanOptions(w){
  return messages;
 }
 
-return {refundRoom44,halfLoanEnd42,finishShort42,remaining42,resources42,pathway42,foregone42,valid42,securityDemand42,returns42,security42,triggers42,deposit42,upfront42,due42,clauses42,budget42,settlement42,mutual42,invitation44,answer44,resolve42,tenant42,matches42,preference42,interest42,review42,canLend29,priced28,deposit28,optionDeal14,refund27,sign27,offer27,labels27,progress27,eligible27,talk27,end27,controlled27,review27,memory27,optionDay14,optionPermit14,loanCalendar42,hasLoanFixtures14,handoff12,loanFee12,loanPermit11,loanChange22,onLoan22,availablePlaces,borrow,buyLoan,lend,loanDestinations,loanTerms,outgoingLoans,returnLoans,reviewLoanOptions};
+return {pendingLoan44,refundRoom44,halfLoanEnd42,finishShort42,remaining42,resources42,pathway42,foregone42,valid42,securityDemand42,returns42,security42,triggers42,deposit42,upfront42,due42,clauses42,budget42,settlement42,mutual42,invitation44,answer44,resolve42,tenant42,matches42,preference42,interest42,review42,canLend29,priced28,deposit28,optionDeal14,refund27,sign27,offer27,labels27,progress27,eligible27,talk27,end27,controlled27,review27,memory27,optionDay14,optionPermit14,loanCalendar42,hasLoanFixtures14,handoff12,loanFee12,loanPermit11,loanChange22,onLoan22,availablePlaces,borrow,buyLoan,lend,loanDestinations,loanTerms,outgoingLoans,returnLoans,reviewLoanOptions};
 })();

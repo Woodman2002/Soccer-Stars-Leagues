@@ -45,7 +45,7 @@ def check(browser,folder,archive):
         page.locator('#marketfilter').select_option('budget')
         tap(page,'bid:free:pvjfsde-0')
         box=page.locator('#costpreview')
-        expect(box).to_contain_text('rekening-courant')
+        expect(box).to_contain_text('rood te staan')
         submit=page.locator('[data-act^="makebid:"]')
         tap(page,'playerTalk34:offer')
         expect(page.locator('#dialogue34')).to_contain_text('Persoonlijk akkoord')

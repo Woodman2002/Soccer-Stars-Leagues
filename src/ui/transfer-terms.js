@@ -171,7 +171,7 @@ function groupOffers44(w,t){
    '. Volgend seizoen '+cash(q.instalment)+(q.promotion?' en bij promotie '+cash(q.promotion)+' aan de verkopers':'')+
    '.</p><p>Extra loon '+cash(q.weekly)+' per week. Op de eerste betaaldag '+cash(q.firstPay)+
    '.</p><p>Ruimte na de eerste betaling op dag '+q.day+' <b>'+cash(q.room)+'</b>. '+
-   'Geraamde eindkas '+cash(q.cash)+'. Zonder deelname en bij tegenvallers '+cash(q.withoutEntry)+'.</p>':'';
+   'Verwacht saldo aan het eind van het seizoen '+cash(q.cash)+'. Zonder deelname en bij tegenvallers '+cash(q.withoutEntry)+'.</p>':'';
  return '<details class="entryCash43"><summary>'+ (offers.length===1?'Als het open bod slaagt':'Als alle '+offers.length+' open biedingen slagen')+'</summary>'+
   '<p>'+names+'.</p>'+detail+'<p>'+esc(q.reason||q.warning||'De gezamenlijke raming past binnen de huidige ruimte.')+
   ' Alleen onvoorwaardelijke biedingen op de binnenlandse markt en vrije spelers. Geen akkoord of reservering. Bij een weigering kan deelname vervallen.</p></details>';
@@ -402,7 +402,7 @@ function projectedCash14(w,club){
   const rem=club.cash-outlay,weeks=52*(1-modWorldDeals.portion11(w,start));
   const interest=modWorldFinance.charges10(w,{...club,cash:rem}).overdraftInterest;
   const amount=budget.closing-outlay-weekly*weeks+budget.interest-interest;
-  return ' · geraamde eindkas '+cash(amount)+(amount<0?' (tekort)':'');
+  return ' · verwacht saldo aan het eind van het seizoen '+cash(amount)+(amount<0?' (tekort)':'');
  };
 }
 // Until both parties sign, a counter-offer is only a scenario. Read
@@ -448,7 +448,7 @@ function showCost(sheet,w,owner,p){
   const scheduled=modWorldMarket.deferred14(w,owner);
   const fast=sheet.querySelector('#today14');
   if(fast&&modWorldMarket.bidDates14(w,owner,false,p.id).due===w.day)fast.closest('.clauses20').hidden=true;
-  el.textContent=(club.pending22?'De loonruimte gaat uit van toekomstige toelating. Tot die tijd ontbreken competitie-inkomsten. ':'')+(f.split?'Op dag 1 van het volgende seizoen volgt '+cash(amount-now)+'. Inclusief eerdere termijnen is '+cash(reserved)+' verschuldigd. ':'')+(f.dependent?'Onder voorbehoud van dekking · ':'')+((remaining<0&&!warn&&!f.dependent)?'Je gebruikt rekening-courant. De club betaalt rente over de roodstand. ':'')+(warn?warn+' ':'')+(scheduled?timingCost14(sheet,w,owner,now,q.fee,start,p.id):'Tekengeld '+cash(q.fee)+' · ')+'Je betaalt bij akkoord '+cash(now+q.fee)+'. Daarna staat er in de clubkas '+cash(remaining)+closing(club.cash-remaining,weekly,start);
+  el.textContent=(club.pending22?'De loonruimte gaat uit van toekomstige toelating. Tot die tijd ontbreken competitie-inkomsten. ':'')+(f.split?'Op dag 1 van het volgende seizoen volgt '+cash(amount-now)+'. Inclusief eerdere termijnen is '+cash(reserved)+' verschuldigd. ':'')+(f.dependent?'Onder voorbehoud van dekking · ':'')+((remaining<0&&!warn&&!f.dependent)?'De club komt rood te staan en betaalt daar rente over. ':'')+(warn?warn+' ':'')+(scheduled?timingCost14(sheet,w,owner,now,q.fee,start,p.id):'Tekengeld '+cash(q.fee)+' · ')+'Je betaalt bij akkoord '+cash(now+q.fee)+'. Daarna staat er in de clubkas '+cash(remaining)+closing(club.cash-remaining,weekly,start);
   const planBox=sheet.querySelector('#contractPlan42');
   if(planBox)planBox.innerHTML=planning?modUiAccounts.commitment42(w,club,p,terms,planning):'';
   const fullYears=q.years+(start>=164?1:0);

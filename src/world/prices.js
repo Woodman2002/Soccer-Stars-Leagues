@@ -184,23 +184,24 @@ function recent28(w,t,p){
 // Compare players this club has actually investigated. A public release
 // price may shorten a search. A private rating, career ceiling or another
 // buyer's budget cannot. No call back into price negotiation.
-function alternatives42(w,t,p,plan,buyerId){
- const demand=new Set(),candidates=new Map();
+function alternatives42(w,t,p,plan){
+ const candidates=new Map();
+ // Supply belongs to the buying club. A private proposal on another
+ // desk is neither a contact of this club nor evidence of competition.
+ const base=modWorldDeals.world42(w),human=modWorldDeals.controls42(base,t);
+ const separate=human&&(base.unemployed20||base.club!==t.id);
+ const desk=human&&(separate?t.desk42:base);
  const offer=o=>{
-  if(!o||o.state==='done'||(o.until??o.expires)<w.day)return;
-  const buyer=o.buyer??w.club;
-  if(o.id===p.id&&buyer!==t.id&&buyer!==o.owner&&buyer!==buyerId){
-   demand.add(buyer);
-  }
-  if(buyer===t.id&&o.id!==p.id)candidates.set(o.id,[o.owner,o.price??o.bid??o.fee]);
+  if(o.id!==p.id&&o.state!=='done'&&(o.until??o.expires)>=w.day)
+   candidates.set(o.id,[o.owner,o.price??o.bid??o.fee]);
  };
- for(const o of w.offers||[])offer(o);
- for(const o of w.tenders28||[])offer(o);
- for(const o of modWorldIncoming.both42(w))offer(o);
+ if(human)for(const o of (separate?t.offers22:base.offers)||[])offer(o);
+ for(const o of w.tenders28||[])if(o.buyer===t.id&&o.year===w.year)offer(o);
+ for(const o of modWorldIncoming.both42(w))if(o.buyer===t.id)offer(o);
  for(const [id,[owner,until]] of Object.entries(t.search28||{})){
   if(p.id!==id&&until>=w.day&&!candidates.has(id))candidates.set(id,[owner]);
  }
- if(modWorldDeals.controls42(w,t))for(const x of w.watchlist||[]){
+ for(const x of desk?.watchlist||[]){
   if(x.id!==p.id&&x.owner&&!candidates.has(x.id))candidates.set(x.id,[x.owner]);
  }
  let supply=0,best=Infinity,count=0;
@@ -226,7 +227,7 @@ function alternatives42(w,t,p,plan,buyerId){
   best=Math.min(best,cost/Math.max(.001,fit*access));
   count++;
  }
- return {count,supply,best,rivals:demand.size};
+ return {count,supply,best};
 }
 function terms28(w,club,p,resale=0,buyer=null,pos=position(w,club,p)){
  const {starter,surplus,talent,listed,growth,cover,depth:d}=pos,b=club.board20,plan=d.plan;
@@ -273,7 +274,7 @@ function terms28(w,club,p,resale=0,buyer=null,pos=position(w,club,p)){
  const markdown=distress*plan.finance*silence/(1+26*b.patience+silence);
  const discount=markdown+relief+Math.log1p(missedSale)+Math.log1p(urgency)*(.20+.12*plan.finance)+distress*plan.finance*(1+time)*.66+
    (surplus||listed?Math.log1p(saving)*plan.finance:0);
- const market=alternatives42(w,club,p,plan,buyer?.id);
+ const market=alternatives42(w,club,p,plan);
  const shortageCost=modCorePlayers.valueFrom(r)*Math.expm1(Math.log(4)*gap/12);
  const replacement=market.count?Math.min(shortageCost,market.best):shortageCost;
  const opportunity=replacement*roleWeight*(.22+plan.ambition*.55)/(1+market.supply*plan.insight);
@@ -379,7 +380,7 @@ function ceiling28(w,t,report,d,need,other=0){
  const edge=Math.max(0,change.gain,change.successor*plan.insight,
   change.vacancy?Math.max(0,5-change.rank):0,change.bench*plan.rotation);
  const credibility=(report.confidence??100)/100;
- const scarcity=(1+Math.log1p(market.rivals))/(1+market.supply*(1+plan.insight));
+ const scarcity=1/(1+market.supply*(1+plan.insight));
  const expected=edge*credibility*(1-missed)*(plan.ambition+plan.risk+pressure)*scarcity;
  const stake=headroom*expected/(1+expected+plan.finance);
  const optionCost=market.count?Math.min(sporting,market.best):sporting;
@@ -390,10 +391,12 @@ function ceiling28(w,t,report,d,need,other=0){
 // A bidder knows its own appraisal, the public demand and clubs
 // following the player. A visit is not a competing offer. Never inspect a
 // seller's minimum, another side's mandate or the player's hidden ceiling.
-function openingFee42(w,t,p,seller,report,d,ask,limit){
+function openingFee42(w,t,p,seller,report,d,ask,limit,invited=false){
  const b=t.board20,plan=d.plan;
  const release=clause28(p);
- const competition=modWorldDeals.liveInterest42(w,t,p).filter(id=>id!==seller.id).length;
+ // The player's agent can report an executable alternative. It may
+ // be the same club as a public lead, so never add it a second time.
+ const competition=Math.max(Number(invited),modWorldDeals.liveInterest42(w,t,p).filter(id=>id!==seller.id).length);
  const respond=fee=>({fee:Math.max(0,Math.min(limit,release,Math.round(fee))),competition});
  if(release<=limit&&release<=ask)return respond(release);
  if(!(ask>0&&limit>0))return respond(0);

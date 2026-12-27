@@ -126,11 +126,14 @@ function teamSheet(w,f,m,side,resumed){
  const saved=(w.teams[t.id]?.lineups||{});
  const choices=Object.keys(saved).filter(k=>lineupNames[k]);
  const presets=!resumed&&t.id===w.club&&choices.length?'<div class="subchoice"><label>Opgeslagen ploeg<select id="readygroup">'+options(choices.map(k=>[k,lineupNames[k]]),choices[0])+'</select></label>'+btn('readygroup','Opstellen')+'</div>':'';
- const userTeam=w.teams[t.id],personal=!resumed&&t.id===w.club&&userTeam;
+ const national=!resumed&&f.type==='intl'&&t.id===w.coach;
+ const userTeam=w.teams[t.id],personal=national||!resumed&&t.id===w.club&&userTeam;
  const playing=current.filter(p=>!p.out21);
  const captain=userTeam&&(playing.find(p=>p.id===t.line14?.captain)||modWorldDeals.relations21.captain(t,playing));
  let editor='';
- if(personal&&t.roster.length>=5){
+ if(national){
+  editor='<p>Je kiest de vijf en hun posities uit de opgeroepen groep. De keuze geldt alleen voor deze interland.</p>';
+ }else if(personal&&t.roster.length>=5){
   const pool=t.roster;
   editor='<div class="actions"><button id="prompt14">Basisadvies en rotatie</button></div>'+
    '<details class="match-selection"><summary>Spelers per startpositie kiezen</summary>'+current.map((p,i)=>'<label>Plek '+(i+1)+'<select data-slot="'+i+'">'+options(pool.map(x=>[x.id,x.name+' · '+x.profile+' · '+Math.round(x.fit)+'%']),p.id)+'</select></label>').join('')+
@@ -175,11 +178,13 @@ function editor22(w,t,{pool,onApply,onBack,fixture=null,mount=null}){
  const {forms,legal,label21}=modCoreFormations;
  const {saveWorld}=modWorldStorage;
  const {tools17,history17,describe17,player17,options21}=modUiSubstitutions;
+ const national=fixture?.type==='intl'&&t.id===w.coach;
  const single=modWorldCareer.fixturePlan17(w,t,fixture);
  const base=teamForm(t);let defaultName=t.shapeName22||label21(base);
  pool=pool.slice();
- if(pool.length>=5)modWorldTraining.health21.arrange(w,t,pool,fixture);
+ if(!national&&pool.length>=5)modWorldTraining.health21.arrange(w,t,pool,fixture);
  const ready=pool.length>=5;
+ const testable=ready&&!national&&!w.custom&&!w.unemployed20&&t.id===w.club&&!t.pending22;
  const start=single?modWorldCareer.matchTeams(w,fixture).find(x=>x.id===t.id):t;
  const starters=Array.from({length:5},(_,i)=>(single?start.roster:pool)[i]||null);
  let five=starters.slice(),points=structuredClone(teamForm(start)),choice='',focus=0,picked=null,working=false;
@@ -191,17 +196,19 @@ function editor22(w,t,{pool,onApply,onBack,fixture=null,mount=null}){
  const device=Object.fromEntries(Object.entries(modUiSubstitutions.library21()).filter(([k])=>modWorldLineups.goodName(k)));
  const imports='<details id="device22"><summary>Opstellingen op dit toestel</summary><p>Deel de vijf plekken met losse duels. Je spelers blijven in de carrière.</p><button id="copy33">Kopie op toestel bewaren</button><small id="deviceNote33" role="status"></small><div id="imports33"></div></details>';
  const contents='<div id="coach22">'+
+ (national?'<p>'+esc(t.name)+' · De selectie blijft gelijk. Wissel een speler met de bank of sleep hem naar een andere plek.</p><button id="order44">Basisadvies van de staf</button>':'')+
  '<details class="layouts31"><summary>Opstellingen <span id="current31"></span></summary><div class="summary22"><span>Standaard · <b>'+esc(defaultName)+'</b></span><button type="button" class="tiny" id="revert22">Standaard laden</button></div>'+
  '<div id="choices22"></div><div class="about17" id="about17"></div></details>'+
  '<div class="pitch-dir"><span>Sleep een speler</span><b>Aanval →</b></div>'+
  '<div class="canvas22"><div><div class="formboard" id="formation" aria-label="Eigen speelhelft"></div></div><div class="side31"><div id="pick31"></div>'+tools17('editTools17')+'<small id="hint22" role="status"></small><div id="starter22"></div></div></div>'+
  '<details class="profile31"><summary>Eigenschappen op deze plek</summary><div id="focus22" class="stats17"></div></details>'+
  '<details id="subs22"><summary>Kies een speler van de bank</summary><div id="reserves22"></div></details>'+
+ (testable?'<details id="drill44" class="fold12"><summary>Vorm testen</summary><p>Je staf vergelijkt deze vijf en hun posities met varianten bij een gelijke stand, voorsprong en achterstand. Je eigen spelers bootsen openbare of standaardformaties na in korte oefeningen.</p><button id="review44">Start vergelijking</button><p id="verdict44" role="status"></p><button id="try44" hidden>Probeer het advies</button><p><small>Deze oefening kost geen fitheid. Jij kiest of je iets overneemt.</small></p></details>':'')+
  '<div class="saveRow22"><input id="formname" aria-label="Naam voor eigen variant" maxlength="28" placeholder="Naam voor eigen variant"><button id="save22">Bewaar</button></div>'+
  '<label class="bind17"><input type="checkbox" id="bind17" '+(ready?'checked':'disabled')+'> Voorkeursspelers onthouden</label>'+
  '<div class="saveRow22" id="actions22"><button id="new17">Nieuwe variant</button><button id="duplicate22">Dupliceren</button><button id="delete22">Verwijderen</button></div>'+
  imports+'<div id="confirm22" hidden><span></span><button id="no22">Annuleren</button><button id="yes22">Bevestigen</button></div>'+
- '<div class="foot22"><button id="cancel22">Terug</button><button id="apply22" class="'+(fixture?'':'primary')+'">Als standaard</button>'+
+ '<div class="foot22"><button id="cancel22">Terug</button>'+(national?'':'<button id="apply22" class="'+(fixture?'':'primary')+'">Als standaard</button>')+
  (fixture?'<button id="once17" class="primary">Alleen dit duel</button>':'')+'</div></div>';
  if(mount)mount.innerHTML=contents;else modal('Opstellingseditor',contents);
  const title=$('#formname'),board=$('#formation'),list=$('#starter22'),wrap=$('#coach22'),confirm=$('#confirm22'),hint=$('#hint22'),bind=$('#bind17');
@@ -209,6 +216,42 @@ function editor22(w,t,{pool,onApply,onBack,fixture=null,mount=null}){
  const choices=$('#choices22');
  let baseline='',dirty=false;
  function snapshot(){return JSON.stringify([points,five.map(p=>p?.id),title.value,bind.checked])}
+ let invalidatePreview=null;
+ if(testable){
+  const run=$('#review44'),note=$('#verdict44'),apply=$('#try44');
+  const current=()=>JSON.stringify([points,five.map(p=>p.id)]);
+  let proposed=null,source='';
+  const erase=()=>{
+   proposed=null;apply.hidden=true;
+   note.textContent='Je opstelling is veranderd. Je kunt deze versie opnieuw testen.';
+  };
+  invalidatePreview=()=>{if(proposed&&source!==current())erase()};
+  run.onclick=async()=>{
+   if(working||run.disabled)return;
+   const options=modWorldTactics.preview44(w,t,five,points,Object.values(ownShapes(w)));
+   proposed=null;apply.hidden=true;
+   if(!options){note.textContent='Kies vijf inzetbare spelers. Voor de vergelijking zijn nog twee clubs in je competitie nodig.';return}
+   source=current();
+   run.disabled=true;note.textContent='De staf test je opstelling. Je kunt intussen verder werken.';
+   try{
+    const result=await modWorldSimulationJobs.runJob({job:'formation44',options});
+    if(!wrap.isConnected)return;
+    if(source!==current()){erase();return}
+    proposed=result.proposal;
+    apply.hidden=!proposed;
+    note.textContent=proposed?'Een variant hielp ook in de controleoefeningen. Je kunt de posities uitproberen en weer ongedaan maken.':'Geen variant deed het duidelijk beter. Je opstelling blijft staan.';
+   }catch{note.textContent='De oefening kon niet worden afgerond. Je opstelling blijft staan.'}
+   finally{run.disabled=false}
+  };
+  apply.onclick=()=>{
+   if(working||!proposed)return;
+   if(source!==current()){erase();return}
+   history.remember();points=structuredClone(proposed.form);picked=null;
+   proposed=null;apply.hidden=true;changed();paint();
+   note.textContent='Advies in de editor. Bekijk de posities en kies zelf of je ze gebruikt.';
+   board.scrollIntoView({block:'center'});
+  };
+ }
  function clean(){baseline=snapshot();dirty=false}
  function changed(){dirty=baseline!==snapshot();confirm.hidden=true}
  function ask(text,ok){
@@ -269,6 +312,7 @@ function editor22(w,t,{pool,onApply,onBack,fixture=null,mount=null}){
   $('#delete22').disabled=!isCustom();$('#duplicate22').disabled=!choice;
  }
  function paint(){
+  invalidatePreview?.();
   const p=five[focus];
   wrap.querySelector('.pitch-dir b').textContent=(focus+1)+' · '+(p?.name||'Vrij')+'  →';
   $('#current31').textContent=(choice||'Eigen vorm')+(dirty?' •':'');
@@ -287,7 +331,7 @@ function editor22(w,t,{pool,onApply,onBack,fixture=null,mount=null}){
   if(el.offsetLeft<list.scrollLeft||el.offsetLeft+el.offsetWidth>list.scrollLeft+list.clientWidth)list.scrollLeft=el.offsetLeft;
   $('#focus22').innerHTML=player17(p,focus);
   $('#about17').innerHTML=describe17(points,choice);
-  $('#apply22').disabled=!ready;
+  if(!national)$('#apply22').disabled=!ready;
   if($('#once17'))$('#once17').disabled=!ready;
   $('#save22').textContent=isCustom()?'Bijwerken':'Bewaar';
  }
@@ -324,12 +368,17 @@ function editor22(w,t,{pool,onApply,onBack,fixture=null,mount=null}){
   try{
    operation();
    if(apply||once){
-    if(!legal(points)||five.some(p=>!p||!t.roster.includes(p)||!modWorldEmergency.playable(w,t,p))||new Set(five).size!==5)throw Error('Controleer de vijf spelers.');
     const name=selectName||label21(points);
-    if(once)fixture.start17={club:t.id,ids:five.map(p=>p.id),points:structuredClone(points),name};
-    else{
-     if(!applyShape(t,points,five,name))throw Error('Controleer de vijf spelers.');
-     if(fixture)delete fixture.start17;
+    if(national){
+     if(!once||!modWorldCareer.nationalPlan44(w,fixture,five.map(p=>p?.id),points,name))
+      throw Error('Controleer de opgeroepen spelers en de vijf posities.');
+    }else{
+     if(!legal(points)||five.some(p=>!p||!t.roster.includes(p)||!modWorldEmergency.playable(w,t,p))||new Set(five).size!==5)throw Error('Controleer de vijf spelers.');
+     if(once)fixture.start17={club:t.id,ids:five.map(p=>p.id),points:structuredClone(points),name};
+     else{
+      if(!applyShape(t,points,five,name))throw Error('Controleer de vijf spelers.');
+      if(fixture)delete fixture.start17;
+     }
     }
    }
    await saveWorld(w);
@@ -373,7 +422,13 @@ function editor22(w,t,{pool,onApply,onBack,fixture=null,mount=null}){
  $('#save22').onclick=()=>save();$('#duplicate22').onclick=()=>save(true);
  $('#new17').onclick=()=>{choose('',points,five);dirty=true;hint.textContent='Werk verder met deze vijf plekken en geef je variant een eigen naam.';title.focus()};
  $('#delete22').onclick=()=>{if(isCustom())ask('‘'+choice+'’ verwijderen? Je actieve opstelling blijft staan.',()=>persist(()=>deleteShape(w,choice),{notice:'Variant verwijderd.'}))};
- $('#apply22').onclick=()=>apply(false);
+ if(national)$('#order44').onclick=()=>{
+  history.remember();
+  five=modWorldInternational.eligibleNationals(w,t.id,pool).slice(0,5);
+  picked=null;changed();paint();
+  hint.textContent='Advies op basis van vorm, fitheid en kwaliteiten. Bevestig of wijzig de vijf.';
+ };
+ else $('#apply22').onclick=()=>apply(false);
  if(fixture)$('#once17').onclick=()=>apply(true);
  $('#cancel22').onclick=()=>maybe(onBack);
  if(mount){
