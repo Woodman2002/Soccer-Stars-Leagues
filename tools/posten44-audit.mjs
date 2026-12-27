@@ -36,7 +36,7 @@ export function journal44({finance:F,deals:D,licence:V,loans:L},w,dir){
    log('flow',{id:t.id,key,amount,balance:t.cash,accumulated:t.flows?.[key],debt:t.debt20||0});
   return result;
  };
- for(const [object,key] of [[D,'day20'],[D,'spread20'],[F,'agree11'],[F,'financeYear10'],[F,'endSales9'],[V,'restart22'],[V,'collectEstate11'],[F,'borrow9'],[L,'buyLoan'],[L,'end27'],[L,'deposit28']]){
+ for(const [object,key] of [[D,'day20'],[D,'spread20'],[F,'agree11'],[F,'financeYear10'],[F,'endSales9'],[V,'restart22'],[V,'collectEstate11'],[F,'borrow9'],[F,'takeLoan44'],[F,'saleDay9'],[L,'buyLoan'],[L,'end27'],[L,'deposit28']]){
   const original=object?.[key];
   if(typeof original!=='function')continue;
   object[key]=function(world,t,...other){
@@ -50,12 +50,7 @@ export function journal44({finance:F,deals:D,licence:V,loans:L},w,dir){
      for(const bill of w.globe20?.bills||[])if(bill.year<w.year||bill.year===w.year&&(bill.day??1)<=w.day)
       log('invoice',{bill,isDue:!!F.billDue29(w,bill),division:w.teams[bill.to]?.division});
     }
-    const previousPrincipal=key==='borrow9'&&t?.flows?.principal20||0;
     const result=original.apply(this,arguments);
-    if(key==='borrow9'&&t&&w.teams[t.id]===t&&t.flows?.principal20!==previousPrincipal){
-     const amount=(t.flows?.principal20||0)-previousPrincipal;
-     if(amount)log('flow',{id:t.id,key:'principal20',amount,balance:t.cash,accumulated:t.flows.principal20,debt:t.debt20||0});
-    }
     if(key==='day20'||key==='spread20'||key==='restart22')positions(key);
     return result;
    }finally{phase=previous}

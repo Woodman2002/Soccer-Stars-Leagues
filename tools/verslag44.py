@@ -131,7 +131,7 @@ def main():
  chapters=[
  ('beleid','Clubbeleid',[data/'bestuur44.md',data/'bestuursproef44.md',data/'beleid-geld44.md',data/'beleid-markt44.md',data/'beleid-veld44.md']),
  ('financien','Geld en herstel',[data/'economie44.md',data/'posten44.md',notes('fin')]),
- ('financiering','Gemeente en beleggers',[data/'financiering44.md']),
+ ('financiering','Gemeente en beleggers',[data/'keuze-belegger.md',data/'financiering44.md']),
  ('krediet','Krediet',[data/'krediet-na.md', (docs/'44/prioriteit-krediet.md').read_text().split('## Rekenproef')[-1].join(['## Rekenproef',''])]),
  ('loopbanen','Clubontwikkeling',[data/'loopbanen44.md',data/'clubs-na.md']),
  ('markt','Transfers',[data/'markt44.md',notes('markt')]),

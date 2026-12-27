@@ -20,7 +20,7 @@ function window(reverse=false){
  return w;
 }
 const sample=window();
-const ref='c31';
+const ref='c131';
 function pick(owner=false){
  const w=structuredClone(sample),t=w.teams[ref],a=t.media44;
  assert.equal(a.status,'held');
@@ -87,7 +87,14 @@ test('Weigering en stilzitten van de eigenaar geven de reservering terug, een me
   assert.equal(a.status,refuse?'refused':'expired');
   assert.equal(t.cash,cash);
   assert(euro(I.funds44(w)[a.country]-old)>=euro(a.advance));
+  // Other clubs may turn down their own offers on this date. Check
+  // every release before repeating the same review.
+  F.mediaDay44(w);
   const balance=I.funds44(w);
+  for(const [country,available] of Object.entries(balance)){
+   const committed=Object.values(w.teams).map(c=>c.media44).filter(x=>x?.country===country&&['held','signed'].includes(x.status));
+   assert.equal(euro(available)+committed.reduce((n,x)=>n+euro(x.advance),0),500000);
+  }
   F.mediaDay44(w);
   assert.deepEqual(I.funds44(w),balance);
   assert(!F.decideMedia44(w,t,true,key));

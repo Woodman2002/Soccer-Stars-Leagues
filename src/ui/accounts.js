@@ -343,7 +343,21 @@ function mediaPanel44(w,t){
   (a.higher!==a.base?row('Eén divisie hoger',-a.higher,true):'')+
   '<small>De echte afdracht hangt af van de nieuwe rechten. Na promotie kan dat veel meer zijn dan de ontvangst. Zonder inschrijving krijgt het fonds niets en hoeft de club het bedrag niet terug te betalen.</small>'+
   (q?'<p>'+esc(q.why)+'. '+(offered?'Bestuursadvies':'Advies bij de beslissing')+' · '+(q.sign?'tekenen':'afzien')+'</p>'+
-   row('Raming volgende eindkas bij akkoord',q.future,true)+row('Beschikbaar bankkrediet bij beoordeling',q.credit,true):'')+
+   (q.projected!=null?row('Dit seizoen zonder voorschot',q.projected,true)+row('Bij eerstvolgende betaling tekort',q.imminent,true)+
+    row('Opvolgingskosten na terugkeer en doorstroom',q.replacement,true)+
+    row('Volgende eindkas zonder voorschot',q.cashNext,true):'')+
+   row('Raming volgende eindkas bij akkoord',q.future,true)+row('Beschikbaar bankkrediet bij beoordeling',q.credit,true)+
+   (q.bank?.ok?row('Lening voor hetzelfde bedrag',q.bank.amount,true)+
+    row('Eerste aflossing en rente',F.round9(q.bank.due+q.bank.interest),true)+
+    row('Rente hele looptijd',q.bank.totalInterest,true)+row('Volgende eindkas bij lening',q.bank.next,true)+
+    '<small>De bank rondt de hoofdsom naar boven af op € 1.000. Deze lening loopt bij gewone aflossing '+q.bank.term+' seizoen(en). De rente over de looptijd betreft de nieuwe lening. De kasramingen bevatten de getekende contracten. Opvolgingskosten blijven een schatting. '+
+    (q.bank.serviceable?'De verwachte kas dekt de termijnen.':'Volgens de raming dreigt een tekort ondanks het kredietaanbod.')+' De aflossing blijft verplicht bij degradatie.</small>':
+    q.bank?'<small>De bank biedt onvoldoende krediet voor een gelijkwaardig bedrag.</small>':'')+
+   (q.imminent&&q.funding&&q.funding.amount!==q.bank?.amount?
+    q.funding.ok?row('Lening voor het directe tekort',q.funding.amount,true)+
+    row('Rente voor dit tekort tot aflossing',q.funding.totalInterest,true)+
+    '<small>'+(q.funding.serviceable?'Deze termijnen passen in de raming.':'Deze termijnen geven een verwacht kastekort.')+'</small>':
+    '<small>Het directe tekort past niet binnen de huidige kredietruimte.</small>':''):'')+
   (offered?'<small>Beslistermijn van dag 3 tot en met dag '+a.until+'. Bij stilzitten van de eigenaar vervalt het aanbod. Een getekende afspraak blijft gelden bij een bestuurswissel.</small>':'')+
   (own?'<div class="actions"><button class="primary" data-act="media44:yes:'+key+'">Teken voor '+cash(a.advance)+'</button><button data-act="media44:no:'+key+'">Afwijzen</button></div>':'')+'</section>';
 }

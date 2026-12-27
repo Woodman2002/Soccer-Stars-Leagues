@@ -79,6 +79,8 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as temp:
    loc('#policyYear').select_option('10')
    expect(loc('#decide section')).to_have_count(2)
    assert 'Jaarresultaat' in loc('#decide').inner_text() and original!=loc('#decide').inner_text()
+   for label in ('Verhuur aan scholen','Mediarechten','Bruto · netto dit seizoen'):
+    assert loc('#decide').inner_text().count(label)==2, label
    assert graph==loc('#chart').inner_text()
    check()
   tab('tabellen')

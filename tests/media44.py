@@ -18,7 +18,7 @@ import {engine} from './tests/bundle.mjs';
 import {writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 const {world_career:C,world_deals:D,world_coach_finance:I,world_finance:F}=await engine();
-const sample=C.createWorld('c40',23901);
+const sample=C.createWorld('c220',23901);
 const save=(name,w)=>writeFileSync(process.argv[1]+'/'+name+'.json',JSON.stringify({format:'ssl-backup-1',w}));
 function buy(w,t,pct){
  const bid=D.shareQuote22(w,t,pct).ask;
@@ -31,14 +31,20 @@ function buy(w,t,pct){
  assert.equal(w.private21.cash,0);
  return bid;
 }
-for(const owner of [true,false]){
- const w=structuredClone(sample),t=w.teams.c40,source=w.teams.c4;
+const decisions=[];
+for(const signed of [false,true])for(const owner of [true,false]){
+ const w=structuredClone(sample),t=w.teams[w.club],source=w.teams.c4;
  if(owner)buy(w,t,100);
  const amount=buy(w,source,10);
  assert.equal(F.human9(w,t),owner);
  assert.ok(I.allot42(w,source,amount));
  assert.equal(w.owner21.investors34[source.id],0);
  assert.equal(I.funds44(w)[source.country],amount);
+ if(signed){
+  F.sponsorAction42(w,t,'search',null,0,!owner);
+  F.sponsorAction42(w,t,'sign',0,0,!owner);
+  assert.equal(F.guaranteedSponsor11(w,t),62);
+ }
  w.day=1;F.saleDay9(w);w.day=2;
  const cash=t.cash;
  F.mediaDay44(w);F.mediaDay44(w);
@@ -49,11 +55,37 @@ for(const owner of [true,false]){
  assert.equal(t.media44.country,source.country);
  assert.notEqual(source.country,t.country);
  assert.ok(t.site37.field44.hours>0);
- if(owner)save('vroeg',w);
- // Same live offer just before day three's autonomous board review.
+ if(!signed&&owner)save('vroeg',w);
+ // Each live offer just before day three's autonomous board review.
  w.day=3;
- save(owner?'eigenaar':'trainer',w);
+ assert.ok(F.credit9(w,t)>=Math.ceil(t.media44.advance));
+ if(signed){
+  // A separate invoice due today. Keep the actual day-two reservation
+  // unchanged. The club needs less than the full offered advance.
+  w.globe20.bills.push({year:w.year,day:w.day,to:t.id,from:'c0',amount:36});
+  if(!owner)save('termijn',w);
+ }else{
+  save(owner?'eigenaar':'trainer',w);
+ }
+ const advice=F.mediaJudgment44(w,t);
+ decisions.push({offer:t.media44,advice});
+ if(!signed){
+  assert.equal(F.guaranteedSponsor11(w,t),0);
+  assert.equal(F.credit9(w,t),39);
+  F.sponsorAction42(w,t,'search',null,0,!owner);
+  assert.ok(t.sponsor42.open);
+  assert.deepEqual(F.mediaJudgment44(w,t),advice);
+ }
 }
+// Appointment changes authority. Neither the quote nor the board's
+// advice should depend on who is looking at the same financial facts.
+assert.deepEqual(decisions[2],decisions[3]);
+assert.equal(decisions[2].advice.imminent,12.757);
+assert.equal(decisions[2].advice.riskChoice,'lenen');
+assert.equal(decisions[2].advice.funding.amount,13);
+assert.equal(decisions[2].advice.bank.amount,15);
+assert.deepEqual(decisions[0],decisions[1]);
+assert.equal(decisions[0].advice.sign,false);
 const empty=C.createWorld('c4',23901);
 assert.equal(empty.teams.c4.site37.field44.hours,0);
 save('nul',empty);
@@ -111,11 +143,12 @@ def choose(page, action, confirm, offer):
             assert f'{round(offer[key]*1000):,}'.replace(',','.') in question,question
 
 
-def check_state(page, folder, initial, status):
+def check_state(page, folder, initial, status, loan=0):
     tap(page,'tab:Overzicht')
     w=export(page,folder/'controle.gz')
-    t=w['teams']['c40']
-    offer=initial['teams']['c40']['media44']
+    original=initial['teams'][initial['club']]
+    t=w['teams'][initial['club']]
+    offer=original['media44']
     amount=round(offer['advance']*1000)
     assert t['media44']['status']==status
     assert w['day']==initial['day'] and w['year']==1
@@ -125,12 +158,86 @@ def check_state(page, folder, initial, status):
     for key in ['pct','advance','country','base','lower','higher']:
         assert t['media44'][key]==offer[key]
     received=amount if status=='signed' else 0
-    assert round((t['cash']-initial['teams']['c40']['cash'])*1000)==received
+    assert round((t['cash']-original['cash'])*1000)==received+loan*1000
+    assert t.get('debt20',0)==loan and t['flows'].get('principal20',0)==loan
     assert round(t['flows'].get('investor',0)*1000)==received
     for z in [w,initial]:
-        assert z['owner21']['origins44'][offer['country']]==z['owner21']['market42']
+        assert z['owner21']['origins44'].get(offer['country'],0)==z['owner21']['market42']
     returned=amount if status=='refused' else 0
     assert round((w['owner21']['market42']-initial['owner21']['market42'])*1000)==returned
+    return t
+
+
+def loan_schedule(principal, day):
+    # Principal in whole thousands, interest in euros. Only the first
+    # year's interest runs from the date of the decision (S1 has 172 days).
+    schedule=[]
+    while principal:
+        due=min(principal,(principal*24+50)//100+1)
+        interest=(principal*55*(172-day)+86)//172
+        principal-=due
+        schedule.append((due*1000,interest,principal*1000))
+        day=0
+    return schedule
+
+
+def euros(amount):
+    return f'€ {amount:,}'.replace(',','.')
+
+
+def amount_row(panel,label,amount):
+    expect(panel.locator('.moneyrow').filter(has_text=label).locator('b')).to_have_text(euros(amount))
+
+
+def comparison(card,offer,day):
+    principal=(round(offer['advance']*1000)+999)//1000
+    schedule=loan_schedule(principal,day)
+    due,interest,_=schedule[0]
+    amount_row(card,'Lening voor hetzelfde bedrag',principal*1000)
+    amount_row(card,'Rente hele looptijd',sum(r[1] for r in schedule))
+    amount_row(card,'Eerste aflossing en rente',due+interest)
+    return principal,schedule
+
+
+def bank_round(page,folder,initial,offer):
+    card=page.locator('#media44')
+    for confirm in [False,True]:
+        principal,schedule=comparison(card,offer,initial['day'])
+        page.set_viewport_size(dict(width=390 if confirm else 320,height=740))
+        details=page.locator('details').filter(has=page.locator('#biz9loan')).last
+        details.locator('summary').first.tap()
+        page.locator('#biz9loan').fill(str(principal))
+        tap(page,'fund9')
+        modal=page.locator('#sheet[open]')
+        amount_row(modal,'Naar de clubkas',principal*1000)
+        amount_row(modal,'Aflossing eind S1',schedule[0][0])
+        amount_row(modal,'Leenrente eind S1',schedule[0][1])
+        amount_row(modal,'Leenrente hele looptijd',sum(r[1] for r in schedule))
+        modal.locator('.bankCalendar10 summary').tap()
+        rows=modal.locator('.bankRow10')
+        expect(rows).to_have_count(len(schedule))
+        for i,(due,interest,remaining) in enumerate(schedule):
+            expect(rows.nth(i).locator('strong')).to_have_text(euros(due+interest))
+            expect(rows.nth(i).locator('span')).to_contain_text(euros(remaining))
+        clipped=modal.locator('.bank10,.moneyrow,.bankRow10,button').evaluate_all(
+            'els=>els.filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+1).map(e=>e.innerText)')
+        assert not clipped,clipped[:5]
+        tap(page,'fund9:confirm:'+str(principal) if confirm else 'close')
+        if not confirm:
+            check_state(page,folder,initial,'held')
+            open_money(page)
+    for resumed in [False,True]:
+        if resumed:
+            assert page.reload().from_service_worker
+            page.locator('.hero31 [data-act^="load:"]').tap()
+            open_money(page)
+        expect(card.locator('h3')).to_contain_text('Aanbod')
+        expect(card).not_to_contain_text('Lening voor hetzelfde bedrag')
+        expect(page.locator('#biz9loan')).to_have_count(0)
+        expect(page.locator('.bank10 .privateSplit10 b').first).to_have_text(euros(principal*1000))
+        check_state(page,folder,initial,'held',principal)
+    print('Lening',euros(principal*1000),'· rente',euros(sum(r[1] for r in schedule)),
+          '· eerste termijn, volledig schema en eenmalige boeking gecontroleerd. Mediabod blijft gereserveerd.',flush=True)
 
 
 def test(browser, folder, mode, action=None):
@@ -147,18 +254,33 @@ def test(browser, folder, mode, action=None):
         if mode=='nul':
             print('FC Twente · gemeentelijke afname 0 uur uitgelegd op 320 en 390 px.',flush=True)
             return
-        offer=initial['teams']['c40']['media44']
+        club=initial['teams'][initial['club']]
+        offer=club['media44']
         card=page.locator('#media44')
         expect(card.locator('h3')).to_contain_text('Aanbod · fonds uit '+offer['country'])
         expect(card).to_contain_text('dag 3 tot en met dag 10')
         controls=page.locator('[data-act^="media44:"]')
         if not action:
             expect(controls).to_have_count(0)
+            if mode in ('trainer','termijn'):
+                expect(page.locator('#biz9loan,[data-act="fund9"]')).to_have_count(0)
+                comparison(card,offer,initial['day'])
+                if mode=='termijn':
+                    schedule=loan_schedule(13,initial['day'])
+                    amount_row(card,'Bij eerstvolgende betaling tekort',12757)
+                    amount_row(card,'Lening voor het directe tekort',13000)
+                    amount_row(card,'Rente voor dit tekort tot aflossing',sum(r[1] for r in schedule))
+                    print('Direct tekort € 12.757 · eigen offerte € 13.000 naast de vergelijking op € 15.000.',flush=True)
             check_state(page,folder,initial,'held')
             print(mode,'· geen beslisknoppen en geen boeking, reservering intact.',flush=True)
             return
         page.set_viewport_size(dict(width=320 if action=='yes' else 390,height=740))
         expect(controls).to_have_count(2)
+        expect(card).to_contain_text('Bestuursadvies · afzien')
+        comparison(card,offer,initial['day'])
+        if action=='bank':
+            bank_round(page,folder,initial,offer)
+            return
         choose(page,action,False,offer)
         expect(controls).to_have_count(2)
         check_state(page,folder,initial,'held')
@@ -167,14 +289,15 @@ def test(browser, folder, mode, action=None):
         status,label=('signed','Afgesproken') if action=='yes' else ('refused','Afgewezen')
         expect(card.locator('h3')).to_contain_text(label)
         expect(controls).to_have_count(0)
-        check_state(page,folder,initial,status)
+        stored=check_state(page,folder,initial,status)
+        assert stored['media44']['owner'] and not stored['media44']['judge']['sign']
         assert page.reload().from_service_worker
         page.locator('.hero31 [data-act^="load:"]').tap()
         open_money(page)
         expect(card.locator('h3')).to_contain_text(label)
         expect(controls).to_have_count(0)
         check_state(page,folder,initial,status)
-        print('Tottenham ·',label,offer['pct'],'%,',round(offer['advance']*1000),
+        print(club['name'],'·',label,offer['pct'],'%,',round(offer['advance']*1000),
               'euro. Annulering, bevestiging en offline hervatting sluiten.',flush=True)
 
 
@@ -184,9 +307,10 @@ if __name__=='__main__':
         prepare(folder)
         browser=pw.chromium.launch(executable_path=which('chromium') or which('google-chrome'))
         try:
+            test(browser,folder,'eigenaar','bank')
             test(browser,folder,'eigenaar','yes')
             test(browser,folder,'eigenaar','no')
-            for mode in ['trainer','vroeg','nul']:
+            for mode in ['termijn','trainer','vroeg','nul']:
                 test(browser,folder,mode)
         finally:
             browser.close()
