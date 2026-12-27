@@ -64,6 +64,15 @@ for(const signed of [false,true])for(const owner of [true,false]){
   // unchanged. The club needs less than the full offered advance.
   w.globe20.bills.push({year:w.year,day:w.day,to:t.id,from:'c0',amount:36});
   save(owner?'banktoets':'termijn',w);
+  if(owner){
+   const q=F.loanQuote44(w,t,8);
+   assert.equal(q.closing,.615);assert.equal(q.dayOne,-1.385);
+   assert.deepEqual(q.refusal,{year:1,day:3,cash:-1.921});
+   const next=structuredClone(w);
+   next.globe20.bills.push({year:2,day:1,to:t.id,from:'c0',amount:3});
+   assert.deepEqual(F.loanQuote44(next,next.teams[t.id],13).refusal,{year:2,day:1,cash:-.656});
+   save('bankopening',next);
+  }
  }else{
   save(owner?'eigenaar':'trainer',w);
  }
@@ -243,13 +252,17 @@ def bank_round(page,folder,initial,offer):
 
 def refused_loans(page,folder,initial):
     # Same day-three invoice as the trainer case, now with owner authority.
-    # € 7.000 leaves € 86 due. € 8.000 clears the invoice, but € 615
-    # at closing cannot cover next season's € 2.000 entry fee.
+    # € 8,000 clears the invoice but the same day's wage bill falls
+    # short before the later opening gap. Isolate that date as well.
     club=initial['teams'][initial['club']]
     assert round(club['cash']*1000)==28914
     assert sum(x['amount'] for x in initial['globe20']['bills']
                if x['to']==club['id'] and x['year']==1 and x['day']==3)==36
-    for principal,width,day,year,gap in [(7,320,3,1,86),(8,390,1,2,1385),(13,320,None,None,None)]:
+    later=sum(x['amount'] for x in initial['globe20']['bills'] if x['to']==club['id'] and x['year']==2)
+    assert later in (0,3)
+    cases=[(13,390,1,2,656),(16,320,None,None,None)] if later else [
+        (7,320,3,1,86),(8,390,3,1,1921),(12,320,7,1,757),(13,320,None,None,None)]
+    for principal,width,day,year,gap in cases:
         page.set_viewport_size(dict(width=width,height=740))
         details=page.locator('details').filter(has=page.locator('#biz9loan')).last
         summary=details.locator('summary').first
@@ -272,8 +285,8 @@ def refused_loans(page,folder,initial):
             expect(modal.locator('.bankCalendar10')).to_have_count(0)
         else:
             expect(refused).to_have_count(0)
-            expect(confirm).to_have_attribute('data-act','fund9:confirm:13')
-            amount_row(modal,'Naar de clubkas',13000)
+            expect(confirm).to_have_attribute('data-act',f'fund9:confirm:{principal}')
+            amount_row(modal,'Naar de clubkas',principal*1000)
         clipped=modal.locator('.bank10,.bank10 *,button').evaluate_all(
             'els=>els.filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+1).map(e=>e.innerText)')
         assert not clipped,clipped[:5]
@@ -285,8 +298,8 @@ def refused_loans(page,folder,initial):
         state=check_state(page,folder,initial,'held')
         assert state.get('bank10')==club.get('bank10')
         open_money(page)
-    print('La Louvière · geweigerd € 7.000 (S1 d3, € 86) en € 8.000 (S2 d1, € 1.385). '
-          '€ 13.000 annuleerbaar. Na hervatten geen boeking, rekening en mediabod intact.',flush=True)
+    print('La Louvière · extra termijn S2',euros(later*1000),'· aanvragen en eerste tekorten',cases,
+          '· na hervatten geen boeking, rekening en mediabod intact.',flush=True)
 
 
 def test(browser, folder, mode, action=None):
@@ -309,7 +322,7 @@ def test(browser, folder, mode, action=None):
         expect(card.locator('h3')).to_contain_text('Aanbod · fonds uit '+offer['country'])
         expect(card).to_contain_text('dag 3 tot en met dag 10')
         controls=page.locator('[data-act^="media44:"]')
-        if mode=='banktoets':
+        if mode in ('banktoets','bankopening'):
             expect(controls).to_have_count(2)
             refused_loans(page,folder,initial)
             return
@@ -361,6 +374,7 @@ if __name__=='__main__':
         browser=pw.chromium.launch(executable_path=which('chromium') or which('google-chrome'))
         try:
             test(browser,folder,'banktoets')
+            test(browser,folder,'bankopening')
             test(browser,folder,'eigenaar','bank')
             test(browser,folder,'eigenaar','yes')
             test(browser,folder,'eigenaar','no')

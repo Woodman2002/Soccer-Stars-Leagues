@@ -50,6 +50,13 @@ def gate(d):
   return {x:int(q) for x,q in (s.split() for s in (probes/(file+'.log')).read_text().splitlines())}
  web=results('browser-reeks')
  assert set(web)==set('upgrade continuity43 snel44 media44 krediet44 prioriteit-markt44 vensters44 huur44 markt44 verhuur44 owner_office finance_plan coach_owner doorstroom42 international42 richting42 voorcontract42 mobile smal44 scout44 toezicht44 sponsors42 facilities stadium_limit coach_talk heritage42'.split())
+ if web.get('media44')!=0:
+  assert results('herhaling')=={'media44':0}
+  assert "dag 1 van S2" in (probes/'media44.log').read_text()
+  assert (log/'leningen/mobiel/media44.py').read_bytes()==(home/'tests/media44.py').read_bytes()
+  verified=(probes/'media44-herhaling.log').read_text()
+  assert all(s in verified for s in ['(7, 320, 3, 1, 86)','(8, 390, 3, 1, 1921)','(12, 320, 7, 1, 757)','(13, 390, 1, 2, 656)','Lening € 11.000','0 uur'])
+  web['media44']=0
  diagnostics=results('proeven')
  tests=diagnostics
  assert set(tests)==set('engine basis-pariteit pariteit44 grensdagen44 daggrens44 inschrijving43 indeling43 begroting44 doorstart-prioriteit44 spelers44-ontwikkeling spelers44-archief restart-gewoon restart-scouting marktproef43 marktproef44 marktplan44 pakketten44 keuzepad44 veldpad44 belangstelling44 vrij44 verhouding44 leenproef44 leenrapport44 rol-sponsor rol-vergelijking sanering fondsen matrix kort archief trainer'.split())
@@ -129,6 +136,8 @@ Op 897d3f8 waren 1.100 spelproeven geslaagd. Een nadere vergelijking van de fina
 Ook 1fa3d1c bleef buiten de duurproef. Bij de extra controle op krediet kon een eigenaar nog tekenen bij een ongedekte verplichting. Een AI-bestuur kon nog automatisch lenen na het sluiten van de boeken. De bank beoordeelt nu ook de betaaldata, de volgende loonronde, de aflossingen en vervanging van vertrekkende basisspelers. In de afzonderlijke stresstest bleven {loans['stressed']['totals']['offers']} voorlopige limieten over. De bank weigerde alle aanvragen met een ongedekte rekening. De proef omvat een echte aankoop van het meerderheidsbelang waar dit mogelijk was. Bij een ledenvereniging is de verwisseling van de rol uitsluitend technisch.
 
 In de combinatieproef met een beleggingsfonds kon een extra speler op dag 18 alsnog het vijfde veldslot vullen. Beide berekeningen speelden dezelfde derde wedstrijd. Voor het afzonderlijke verstekgeval zijn vervolgens alle al aanwezige spelers van die ploeg in de testkopie geblesseerd gemeld. De drie uitslagen, de volledige toestand en twee geïsoleerde jaargrenzen zijn opnieuw gecontroleerd. De duurproef bevat geen van deze ingrepen.
+
+De mobiele bankproef verwachtte in eerste instantie een tekort op dag 1 van S2. Na toetsing van de loonronde was al op dag 3 van S1 geld tekort. Het bedrag van beide tekorten is onafhankelijk getoetst en een aparte vroegste weigering in S2 toegevoegd. De volledige mobiele proef is met de ongewijzigde ZIP opnieuw uitgevoerd. Het eerdere log met de afwijking blijft bij de herhaling bewaard.
 
 De twaalf uitspraken, zeventien clubjaren zonder duel en elf reglementaire uitslagen uit de vorige rapportage blijven historische gegevens. De oorspronkelijke individuele bestanden waren niet aanwezig. Ook een gemeten werking in de huidige bundel is geen bewijs van de destijds afgewezen alternatieven. De mobiele controles gebruikten Chromium met aanraakemulatie.
 """
