@@ -51,14 +51,26 @@ o=../Onderzoek-2.44/data
 python3 tools/jaarcontrole44.py
 node tools/dossier43.mjs "$d" "$o"
 node tools/toernooi44.mjs "$d" "$o"
+node tools/plaatsenboek44.mjs "$d" "$o"
+node tools/tvboek44.mjs "$d" "$o"
+node tools/herstelkopie44.mjs "$d" "$o"
+node tools/marktkopie44.mjs "$d" "$o"
 python3 tools/clubonderzoek43.py "$d" "$o"
 python3 tools/competities43.py "$d" "$o"
 python3 tools/markt43.py "$d" "$o"
+python3 tools/markt44.py "$d" "$o"
+python3 tools/posten44.py "$d" "$o"
+python3 tools/economie44.py "$d" "$o"
 python3 tools/loopbanen44.py "$d" "$o"
 node tools/spelers44.mjs "$d" "$o"
+python3 tools/opvolgers44.py "$d" "$o"
 node tools/fondsboek44.mjs "$d" "$o"
 node tools/tvmarkt44.mjs
 python3 tools/duels44.py "$d" "$o"
+python3 tools/bestuursgeld44.py "$d" "$o"
+python3 tools/bestuurskeuzes44.py "$d" "$o"
+python3 tools/bestuursveld44.py "$d" "$o"
+python3 tools/marktgevolgen44.py "$d" "$o"
 python3 tools/verslag44.py
 python3 tools/rapporttest44.py ../Soccer-Stars-Leagues-2.44-Onderzoek.html
 ```

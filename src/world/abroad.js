@@ -962,7 +962,8 @@ function candidate42(w,t,seller,p,report,need,fit,policy,reserve,pledges){
    const q=check42(w,t,seller,p,bid);
    if(q.reason||loan.ask+weeks*q.deal.weekly>cash)continue;
    const cost=loan.ask+52*q.deal.weekly*(1-D.portion11(w));
-   const fit=R.recruitScore(t,report,0,need,true)-(1+policy.finance)*cost/Math.max(1,cash);
+   const timing=modWorldFinance.payPressure44(w,t,p,{loan:true,share,fee:loan.ask},pledges);
+   const fit=R.recruitScore(t,report,0,need,true)-(1+policy.finance)*cost/Math.max(1,cash)-(timing?.penalty??0);
    if(fit>(best?.fit??0))best={seller,p,fee:loan.ask,deal:q.deal,reserve,bid,fit};
   }
  }

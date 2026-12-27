@@ -44,7 +44,7 @@ function collateral44(r){
   amount('Extra verkoopbaar na opzegging',r.freed44)+
   '<p>De vergoeding neemt af tijdens de bouw. Na de helft vervalt het gewone opzeggingsrecht. Opzegging en verkoop zijn aparte besluiten.</p>':'')+
   (r.stalled44?'<p>De wanbetaling is sinds de verplichte degradatie onafgebroken. De bond rekent de nog onverkochte spelers nu niet meer mee.</p>':'')+
-  (r.listed44?'<p>Van de '+r.listed44+' aangeboden spelers hebben er '+r.interest44+' actuele belangstelling. Een lagere vraagprijs vermindert de geraamde dekking met '+cash(r.discount44)+'. Belangstelling is geen bod.</p>':'')+
+  (r.listed44?'<p>Andere clubs tonen interesse in '+r.interest44+' van je '+r.listed44+' aangeboden spelers. Bij een lagere vraagprijs verwachten we minder opbrengst. Het verschil is '+cash(r.discount44)+'. Belangstelling is geen bod.</p>':'')+
   (r.secured44?amount('Netto uit depot bij overdracht op dag '+r.delivery44,r.secured44)+
    '<p>De koper heeft gestort. Het bedrag komt alleen vrij bij de overdracht en is nu niet beschikbaar.</p>':'');
 }

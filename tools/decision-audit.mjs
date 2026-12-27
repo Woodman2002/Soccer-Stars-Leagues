@@ -17,11 +17,29 @@ export function observeDecisions(audit,w,dir){
   const inner=obj?.[name];if(!inner)return;
   obj[name]=function(...args){return fn(args,()=>inner.apply(this,args))}
  }
+ // The price of a near-term shortfall is an input to a judgement, not
+ // a refusal or a signing. Keep only actual incremental shortfalls, once
+ // per distinct set of conditions. No second call or input mutation.
+ const risks=new Set();
+ wrap(audit.finance,'payPressure44',([world,t,p,terms],run)=>{
+  const risk=run();
+  if(!risk||!p||!t||world.year!==w.year||world.day!==w.day||w.teams[t.id]!==t)return risk;
+  const {day:peakDay,...effect}=risk;
+  const row={year:w.year,day:w.day,event:'payment-risk44',club:t.id,player:p.id,cash:t.cash,
+   risk:t.board20?.risk,finance:t.board20?.finance,
+   route:terms.renew?'renew':terms.loan?'loan':terms.summer42?'summer':'deal',
+   fee:terms.fee||0,weekly:terms.weekly,years:terms.years,role:terms.role,share:terms.share,
+   mandatory:terms.must28||undefined,instalment:terms.instalment||undefined,start:terms.start,
+   peakDay,...effect};
+  const key=JSON.stringify(row);
+  if(!risks.has(key)){risks.add(key);events.push(row)}
+  return risk;
+ });
  function flush(){
   if(!events.length)return;
   const file=dir+'/season-'+w.year+'-events.jsonl.gz';
   appendFileSync(file,gzipSync(events.map(row=>JSON.stringify(row)).join('\n')+'\n',{level:1}));
-  events.length=0;reports.clear();pricesSeen.clear();
+  events.length=0;reports.clear();pricesSeen.clear();risks.clear();
  }
  function track(t,reason){
   const before=last.get(t.id),after=top(t);
@@ -187,9 +205,9 @@ export function observeDecisions(audit,w,dir){
   if(bid?.due!=null)crossChecks.set(bid,{valid:!result.reason,reason:result.reason});
   return result;
  });
- wrap(recruitment,'combinations44',([,t,options,held,heldPay],run)=>{
+ wrap(recruitment,'combinations44',([,t,options,held,heldPay,heldLater],run)=>{
   const result=run();
-  record('package44',t,null,{cash:t.cash,held,heldPay,
+  record('package44',t,null,{cash:t.cash,held,heldPay,heldLater:heldLater||undefined,
    options:options.map(x=>[x.p.id,x.seller?.id||'free',x.deal.weekly,x.deal.fee,x.deal.years,x.fee,x.fit]),
    alternatives:result.alternatives,chosen:result.selected?.map(x=>x.p.id)});
   return result;

@@ -33,7 +33,13 @@ test('Eigenaar mag na waarschuwing doorzetten. Opeisbaar geld, licentie en deleg
  assert.equal(F.commitment42(w,t,p,{...terms,delegated:true}).ok,false);
  assert.equal(F.commitment42(w,t,p,{...terms,fee:1001}).ok,false);
  let calls=0;
- window.confirm=text=>{calls++;assert.match(text,/faillissement/);return false};
+ window.confirm=text=>{
+  calls++;
+  assert.match(text,/faillissement/);
+  assert.match(text,/niet meer kunt betalen en herstel onhaalbaar is/);
+  assert.match(text,/Saldo direct na betaling €\s990.000/);
+  return false
+ };
  assert.equal(A.confirm42(w,t,p,terms),false);
  window.confirm=()=>true;
  assert.equal(A.confirm42(w,t,p,terms),true);
@@ -46,6 +52,24 @@ test('Eigenaar mag na waarschuwing doorzetten. Opeisbaar geld, licentie en deleg
  assert.equal(M.permitBid11(w,t,10,0,2).ok,false);
  assert.equal(F.commitment42(w,t,p,terms).ok,false);
  t.watch11={ban:true};assert.equal(M.permitBid11(w,t,0,0,0).ok,false);
+});
+test('Alleen bij tegenvallers rood. De eigenaar ziet het risico zonder onterechte faillissementswaarschuwing',()=>{
+ const w=world(),t=w.teams.c0,p=w.free[0];
+ w.owner21={active:t.id};t.cash=2000;
+ const terms={fee:10,years:4,weekly:1},plan=F.commitment42(w,t,p,terms);
+ assert.ok(plan.ok&&plan.rows.every(r=>r.cash>0));
+ assert.ok(plan.rows.some(r=>r.downside-r.conditional<0));
+ let calls=0;
+ window.confirm=text=>{
+  calls++;
+  assert.match(text,/Bij tegenvallers/);
+  assert.doesNotMatch(text,/faillissement/);
+  return false;
+ };
+ const before=JSON.stringify(w);
+ assert.equal(A.confirm42(w,t,p,terms),false);
+ assert.equal(calls,1);
+ assert.equal(JSON.stringify(w),before);
 });
 test('Europees geld wordt eenmaal verdiend. Herhaling blijft onzeker. Andere begroting verandert geen wedstrijd',()=>{
  const w=world(),t=w.teams.c0;

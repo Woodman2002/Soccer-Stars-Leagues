@@ -1,0 +1,180 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {engine} from './bundle.mjs';
+const {world_career:C,world_deals:D,world_loans:L,world_recruitment:R,world_market:M,world_finance:F}=await engine();
+const sample=C.createWorld(null,23901);
+const close=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-8,actual+' / '+expected);
+function paid(w,t,n){
+ for(let week=1;week<=n;week++){
+  w.day=D.payDay11(w,week);t.cash=100;
+  F.month11(w,week/52);D.payroll21(w,week/52);
+ }
+}
+test('Dijon vergelijkt twee haalbare verlengingen met dezelfde rol op de echte betaaldagen',()=>{
+ const w=structuredClone(sample),t=w.teams.c196;
+ // With the opening squad the first term is four seasons. Give that
+ // signing fee (€2k) the same €212 margin as the historical two-year job.
+ paid(w,t,1);w.day=5;t.cash=2.212;t.debt20=17;
+ const first=t.roster.find(a=>a.id==='pqv0co6-1'),p=t.roster.find(a=>a.id==='prezk24-7');
+ F.splitPastWages(w,t,first.week17,t,1.848);
+ first.week17=1.848;first.contract=3;
+ const d=D.retention20(w,t,p),review={variants44:[]};
+ const q=D.renewPlan20(w,t,p,d,undefined,review);
+ const original=review.variants44.find(x=>x.decision==='possible'&&x.fee===2);
+ const other=review.variants44.find(x=>x.decision==='possible'&&x.noAdvance);
+ assert.ok(original&&other);
+ assert.equal(q.fee,0);
+ assert.equal(q.weekly,other.weekly);
+ assert.equal(q.role,original.role);assert.equal(q.years,original.years);
+ assert.ok(q.weekly>original.weekly);
+ const signing={...q,weekly:original.weekly,fee:original.fee};
+ const a=D.continuity42(w,t,p,d,signing),b=D.continuity42(w,t,p,d,q);
+ assert.equal(a.timing.first,10);assert.equal(a.timing.day,17);
+ assert.equal(b.timing,null);assert.ok(b.margin>a.margin);
+ const normal=M.renewalTerms({...w,club:t.id},p.id,q.years,q.role,q.weekly,q.options20);
+ assert.ok(normal.accept&&normal.affordable);
+ assert.equal(p.contract,1);assert.equal(t.cash,2.212);
+ // With only the actual opening balance after the first renewal, the
+ // original advance cannot be paid. The player can still be approached.
+ t.cash=1.212;
+ const next=D.renewPlan20(w,t,p,D.retention20(w,t,p));
+ assert.equal(next.fee,0);assert.equal(next.years,q.years);
+ // With funds the advance can survive. No automatic shift to wages.
+ t.cash=100;
+ assert.equal(D.renewPlan20(w,t,p,D.retention20(w,t,p)).fee,2);
+});
+function mirandes(){
+ const w=structuredClone(sample),t=w.teams.c133,s=w.teams.c121;
+ // A complete bench. Reproduce the payroll and a quoted wage split,
+ // without importing a replay or running the game clock.
+ t.roster[0].week17=2.678;t.roster[6].week17=.994;
+ paid(w,t,3);w.day=13;t.cash=2.34;t.debt20=13;
+ const p=s.roster.find(a=>a.id==='p117cyjp-6');
+ p.contract=3;p.week17=2.233;p.mood17.role=1;
+ const r=R.report9(w,t,p),depth=R.view14(w,t),need=R.recruitmentNeed(t,depth);
+ assert.equal(R.building42(w,t,need),null);
+ return {w,t,s,p,r,need};
+}
+test('Een nulhuursom kan loonbetaling verdringen. Risico verandert de afweging, niet de vergunning',()=>{
+ const {w,t,s,p,r}=mirandes();
+ const terms={share:.75,fee:0};
+ function assess(risk){
+  t.board20.risk=risk;
+  const review=L.review42(w,s,t,p,r),pact=L.offer27(w,s,t,p,terms.share,false,{goal:83,rights:1,refund42:"none",cause42:"any"},0,review);
+  assert.ok(pact.ok&&L.loanPermit11(w,t,p,terms).ok);
+  return L.tenant42(w,t,p,pact,terms,review);
+ }
+ // At .1 the ordinary annual review already refuses this contract.
+ // At .35 it passes and only the dated choice tips the decision.
+ t.board20.risk=.1;
+ assert.equal(L.loanPermit11(w,t,p,terms).ok,false);
+ const daring=assess(.983),caution=assess(.35);
+ for(const q of [daring,caution]){
+  assert.equal(q.timing.day,17);
+  assert.equal(q.timing.without,.094);
+  assert.equal(q.timing.extra,1.675);
+  assert.equal(q.timing.peak,1.769);
+  assert.equal(q.unfunded,false);
+ }
+ assert.ok(daring.timing.penalty<caution.timing.penalty);
+ assert.ok(daring.score>0&&caution.score<0);
+ t.cash=5;
+ assert.equal(assess(.35).timing,null);
+});
+test('Een gedeeltelijke betaling en een tweede bod tellen alleen voor de relevante loonronde',()=>{
+ const {w,t,r,need}=mirandes();
+ const deal={willing:true,years:1,weekly:1,fee:0,role:3};
+ const evaluate=other=>R.strategy42(w,t,r,need,12,{deal,fee:2,now:1,...other});
+ t.cash=4.5;
+ const a=evaluate(),b=evaluate({held:.2,heldPay:.1});
+ assert.equal(a.instalment,1);
+ assert.equal(a.timing,null);
+ assert.equal(b.timing.extra,.234);
+ assert.equal(b.timing.without,0);
+ close(b.timing.penalty,F.payPressure44(w,t,r,{...deal,fee:1},{held:.2,heldPay:.1}).penalty);
+ t.cash=2.34;
+ const all=evaluate(),free=evaluate({fee:0,now:0});
+ assert.equal(all.timing.extra,2);assert.equal(free.timing.extra,1);
+ assert.equal(all.timing.without,.094);
+ assert.ok(Number.isFinite(all.score));assert.ok(all.penalty>=all.timing.penalty);
+ assert.equal(t.cash,2.34);
+});
+test('Dijon houdt rekening met een eigen lopend bod, ook na herladen',()=>{
+ const w=structuredClone(sample),t=w.teams.c196;
+ paid(w,t,1);w.day=5;t.cash=2.212;t.debt20=17;
+ const first=t.roster.find(a=>a.id==='pqv0co6-1'),p=t.roster.find(a=>a.id==='prezk24-7');
+ F.splitPastWages(w,t,first.week17,t,1.848);
+ first.week17=1.848;first.contract=3;
+ const terms={role:2,years:2,fee:1,weekly:.599,renew:true};
+ assert.equal(F.payPressure44(w,t,p,terms),null);
+ w.tenders28=[{buyer:t.id,id:'andere',owner:'free',year:1,due:7,until:7,fee:0,deal:{weekly:.1,fee:1}}];
+ const pressure=F.payPressure44(w,t,p,terms);
+ assert.deepEqual([pressure.first,pressure.day,pressure.peak],[7,17,.871]);
+ const copy=JSON.parse(JSON.stringify(w));
+ assert.deepEqual(F.payPressure44(copy,copy.teams.c196,p,terms),pressure);
+ assert.equal(F.payPressure44(w,t,p,{...terms,weekly:.608,fee:0}),null);
+ assert.equal(F.payPressure44(w,t,p,terms,{held:0,heldPay:0}),null);
+ const d=D.retention20(w,t,p);
+ close(D.continuity42(w,t,p,d,terms).timing.penalty,pressure.penalty);
+ assert.equal(t.cash,2.212);
+});
+test('Gelijktijdige voorstellen horen op de juiste rekening en betaaldag, zonder gedeelde kas tussen de twee functies',()=>{
+ const {w,t,s,p}=mirandes();
+ w.unemployed20=null;w.club=t.id;w.owner21={active:s.id};
+ const offer=(id,bid,week17,signing=0)=>({id,bid,week17,signing,owner:'c8',expires:w.day,flags:{split:true},state:'open'});
+ const owner=D.office42(w,s);
+ w.offers=[offer('a',55,.4,1),{...offer('b',900,12),state:'counter'},{...offer('expired',800,19),expires:w.day-1}];
+ owner.offers=[offer('c',30,2)];
+ w.tenders28=[{id:p.id,buyer:t.id,owner:s.id,year:w.year,due:15,until:17,fee:7,deal:{weekly:1,fee:2,options20:{split:true}}},
+  {id:'old',buyer:t.id,year:w.year-1,fee:300}];
+ w.crossBids42=[{id:'d',from:'extABC',to:t.id,year:w.year,due:15,fee:6,weekly:.25,sign:0,loan:true}];
+ w.preBids42=[{id:'e',to:t.id,due:15,year:w.year,weekly:3,sign:4}];
+ const calc=(world,team,except)=>{const a=F.liveOffers44(world,team,except);return [a.held,a.heldLater,a.heldPay,a.futurePay]};
+ for(const view of [w,owner]){
+  assert.deepEqual(calc(view,t),[45,30,1.65,3]);
+  assert.deepEqual(calc(view,s),[15,15,2,0]);
+  assert.deepEqual(calc(view,t,p.id),[39,27,.65,3]);
+ }
+ assert.equal(t.cash,2.34);assert.equal(w.globe20.bills.length,0);
+});
+test('Uitgestelde koopsom blijft een last voor de volgende opening, ook bij ruime jaaromzet',()=>{
+ const {w,t,r}=mirandes();
+ const terms={fee:1,weekly:1,years:2},projected=F.commitment42(w,t,r,terms);
+ const later=projected.rows[1].dayOne44;
+ assert.ok(projected.ok&&later>1);
+ assert.ok(Number.isFinite(R.funding42(w,t,r,terms,0,0,projected,0,1)));
+ assert.equal(R.funding42(w,t,r,terms,0,0,projected,0,later+1),Infinity);
+});
+test('Loon na een gesloten venster en een bod voor dezelfde speler worden niet tweemaal gereserveerd',()=>{
+ const {w,t,s,p}=mirandes();
+ w.day=100;
+ w.tenders28=[{id:p.id,buyer:t.id,owner:s.id,year:w.year,due:103,until:103,fee:2,deal:{weekly:.7,fee:1}}];
+ assert.ok(M.deferred14(w,s.id));
+ w.preBids42=[{id:p.id,to:t.id,year:w.year,due:103,sign:4,weekly:1.2}];
+ const a=F.liveOffers44(w,t);
+ assert.deepEqual([a.held,a.heldPay,a.delayedPay,a.futurePay],[4,.7,.7,.5]);
+ const terms={fee:1,weekly:1,years:1};
+ const row={year:w.year,remaining:true,cash:4+52*.7*(1-D.portion11(w,164))};
+ const projected={ok:true,years:0,today:50,rows:[row]};
+ const exposure=delayed=>R.funding42(w,t,p,terms,a.held,a.heldPay,projected,a.futurePay,a.heldLater,delayed);
+ assert.equal(exposure(0),Infinity);
+ assert.ok(Number.isFinite(exposure(a.delayedPay)));
+ row.cash-=.001;
+ assert.equal(exposure(a.delayedPay),Infinity);
+ w.day=104;
+ assert.equal(F.liveOffers44(w,t).held,0);
+});
+test('Ook drie eenjarige contracten laten de lopende tweede termijn op de eerste dag van het nieuwe seizoen vrij',()=>{
+ const w=structuredClone(sample),t=w.teams.c237;
+ w.day=17;t.pending22=true;t.cash=500;
+ t.roster.splice(2);
+ for(const p of t.roster){p.week17=.1;p.contract=2}
+ w.fixtures=w.fixtures.filter(f=>f.h!==t.id&&f.a!==t.id);
+ const offers=w.free.slice(0,3).map(p=>({p,seller:null,fee:0,deal:{weekly:.2,years:1,fee:1,willing:true},fit:4}));
+ const group=later=>R.package44(w,t,offers,0,0,later);
+ const affordable=group(1);
+ assert.ok(affordable.ok,affordable.reason);
+ const impossible=group(affordable.cash+1);
+ assert.equal(impossible.ok,false);
+ assert.match(impossible.reason,/gelijktijdige aanvaarding/);
+});

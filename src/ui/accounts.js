@@ -45,9 +45,9 @@ function debtCard10(w,t,manage=false,advice=null){
    '<details class="line44"'+(x.shortage||d.overdraft?' open':'')+'><summary>Rood staan · '+
     (overdue?'loon open':x.shortage?'tekort verwacht':x.backed?'betalingen gedekt':'controleer de dekking')+'</summary>'+
     label9('Saldo na betalingen'+(x.day!=null?' · dag '+x.day:''),cash(x.secured))+
-    label9('Ruimte boven het banksaldo',cash(x.line))+
+    label9('Toegestane roodstand',cash(x.line))+
     '<p>'+(x.reason?esc(x.reason)+' ':'')+'Dit is de ruimte om rood te staan. Bij elke nieuwe uitgave kijkt de bank opnieuw. Bij Toezicht zie je wat je wanneer moet betalen.</p></details>':'')+
-  (due?'<div class="privateTotal10"><span>Raming eind S'+year+'</span><b>'+cash(due)+'</b></div><small>Rente en aflossing zijn al van het verwachte saldo afgetrokken.</small>':'')+
+  (due?'<div class="privateTotal10"><span>Te betalen eind S'+year+'</span><b>'+cash(due)+'</b></div><small>Rente en aflossing zijn al van het verwachte saldo afgetrokken.</small>':'')+
   (overdue?'<p class="unpaid10">'+cash(overdue)+' aan lonen staat nog open naast deze schuld.</p>':'')+
   (d.principal||d.overdraft||due?'<details><summary>Rente en aflossing · S'+year+'</summary>'+
     label9('Aflossing',cash(d.due))+label9('Leenrente',cash(d.interest))+label9('Roodstandsrente',cash(d.overdraftInterest))+
@@ -79,7 +79,7 @@ function previewLoan10(w,t,n,q){
   label9('Eerste betaling eind S'+w.year,cash(d.due+d.interest))+
   label9('Leenrente hele looptijd',cash(interest))+
   label9('Totaal terug te betalen',cash(n+interest))+
-  (q.peak44>0?'<p class="unpaid10" id="loanPeak44"><b>Ook met deze lening kom je op dag '+q.peakDay44+' nog '+cash(q.peak44)+' tekort.</b> Je kunt pas opnieuw lenen als je alles hebt terugbetaald.</p>':'')+
+  (q.peak44>0?'<p class="unpaid10" id="loanPeak44"><b>Ook met deze lening kom je op dag '+q.peakDay44+' nog '+cash(q.peak44)+' tekort.</b> Je kunt pas opnieuw lenen als deze lening is afgelost.</p>':'')+
   (d.accrued?'<p>Inclusief '+cash(d.accrued)+' eerder opgebouwde rente.</p>':'')+
   '<p>5,5% rente per seizoen, ook bij degradatie. Rood staan kost extra. Je kunt geen winst uitkeren zolang de lening loopt.</p>'+
   '<details class="loanMath44"><summary>Hoe is dit berekend?</summary>'+
@@ -89,15 +89,26 @@ function previewLoan10(w,t,n,q){
   '<p>'+(w.day<18&&w.registered42!==w.year&&!(t.site37?.desk42?.year===w.year&&t.site37.desk42.confirmed)?'Voor de loonbetalingen rekent het bestuur al op deelname. De bank telt die inkomsten voor roodstand pas mee na inschrijving. ':'')+'De rente telt vanaf de dag dat je leent. De bank verwacht een normale kaartverkoop. Minder publiek of duurdere vervangers kunnen je in de problemen brengen. Tot de kaartverkoop kijkt de club ook naar de lonen en rekeningen per betaaldag.</p></details>'+
   debtSchedule10(d)+'</div>';
 }
+function payText44(q){
+ if(!q)return '';
+ return (q.reserved||q.reservedPay?'Ook je andere biedingen zijn meegerekend. ':'')+
+  (q.first!==q.day?'Vanaf dag '+q.first+' neemt het risico toe. ':'')+
+  'Op dag '+q.day+' kom je naar verwachting '+cash(q.peak)+' tekort'+
+  (q.without?', waarvan '+cash(q.extra)+' door deze keuze.':'. Zonder deze uitgave is die betaling gedekt.');
+}
 function confirm42(w,t,p,terms){
  if(w.owner21?.active!==t.id||terms.delegated)return true;
  const plan=modWorldFinance.commitment42(w,t,p,terms);
  if(plan.hard&&!terms.dependent)return false;
- if(!plan.warning&&!plan.hard)return true;
+ const date=payText44(modWorldFinance.payPressure44(w,t,p,terms));
+ if(!plan.warning&&!plan.hard&&!date)return true;
  const low=Math.min(...plan.rows.map(r=>r.downside-r.conditional));
- return window.confirm((plan.hard||plan.warning)+'\nClubkas na de directe betaling '+cash(plan.today)+
-  '. Laagste raming bij tegenvallers en geactiveerde clausules '+cash(low)+
-  '. Mogelijke gevolgen zijn betalingsachterstand, ingrijpen van de bond en faillissement.\nToch akkoord gaan?');
+ const facts=[date,plan.hard||plan.warning,'Saldo direct na betaling '+cash(plan.today)+'.'];
+ if(low<0)facts.push('Bij tegenvallers kan je saldo dalen tot '+cash(low)+'.');
+ if(plan.rows.some(r=>r.cash<0))
+  facts.push('Pas als je niet meer kunt betalen en herstel onhaalbaar is, dreigt faillissement.');
+ if(date)facts.push('Je kunt extra geld regelen of het voorstel aanpassen.');
+ return window.confirm(facts.filter(Boolean).join('\n')+'\nToch akkoord gaan?');
 }
 function scenario42(w,t,plan,next,terms,p){
  const o=plan.outlook,source=t.outlook42,previous=t.ledger?.outlook42;
@@ -180,7 +191,8 @@ function commitment42(w,t,p=null,terms={},preview=null){
   consent&&!consent.ok&&!review.plan?(review.cap?'Mandaat. ':'Licentievoorwaarden. ')+consent.reason:
   p&&!plan.ok?'Het bestuur geeft geen toestemming. '+plan.reason:
   plan.warning?plan.warning+(p&&plan.owner?' Jij beslist als eigenaar.':''):'';
- return (caution?'<p class="warning17">'+esc(caution)+'</p>':'')+warning+sheet(headline+' · '+(free<0?cash(-free)+' te dekken':cash(free)+' vrij in kas'),
+ const date=p&&!plan.hard?payText44(modWorldFinance.payPressure44(w,t,p,terms)):'';
+ return (date?'<p class="warning17">'+esc(date)+'</p>':'')+(caution?'<p class="warning17">'+esc(caution)+'</p>':'')+warning+sheet(headline+' · '+(free<0?cash(-free)+' te dekken':cash(free)+' vrij in kas'),
   row('Kas nu',t.cash,true)+row('Directe uitgave en nieuw depot',-plan.upfront)+row('Bestaande termijnen',-plan.reserved)+row('Nieuwe vaste termijn',-terms.instalment)+row('Verplichte overname na depot en voorschot',-loan)+
   row('Openstaande salarissen',-(t.playerDue11||0)-(t.salaryDue22||0))+row('Vrij na reserveringen',free,true)+
   row('Loonruimte vóór spelersloon per jaar',plan.recurring,true)+
@@ -377,7 +389,7 @@ function mediaPanel44(w,t,decision){
   (!end?row('Bij gelijk niveau',-a.base,true)+
    (a.higher!==a.base?row('Bij promotie',-a.higher,true):'')+
    (a.lower!==a.base?row('Bij degradatie',-a.lower,true):'')+
-   '<small>Je betaalt met tv-geld. Het bedrag kan veranderen. Zonder tv-geld betaal je niets.</small>':'')+
+   '<small>Dit zijn schattingen. Ook de Europese resultaten van je land tellen mee. Zonder tv-geld betaal je niets.</small>':'')+
   (offered&&q?'<p><b>Bestuursadvies · '+(q.sign?'aannemen':'afwijzen')+'</b><br>'+advice+'</p>'+
    (missing>0?'<p class="warn44">Ook met dit bod kom je'+(q.peakDay44?' op dag '+q.peakDay44:'')+' nog '+cash(missing)+' tekort.'+(w.day<18&&w.registered42!==w.year&&!(t.site37?.desk42?.year===w.year&&t.site37.desk42.confirmed)?' Je bestuur rekent al op deelname.':'')+'</p>':''):'')+
   (offered?'<small>'+(F.human9(w,t)?(w.day===a.until?'Laatste dag. Zonder akkoord vervalt het bod.':w.day>a.until?'De termijn is voorbij.':'Beslis van dag 2 tot en met dag '+a.until+'. Zonder akkoord vervalt het bod.'):'Het bestuur beslist van dag 2 tot en met dag '+a.until+'.')+'</small>':'')+
@@ -415,7 +427,17 @@ function fixedDetails42(w,t){
  const field=modWorldFinance.fieldUse44(w,t);
  const earned=modWorldFinance.fieldUse44(w,t,modWorldDeals.portion11(w));
  const room=modWorldFinance.round9(s.venue42-s.fieldNet44);
- const parts=(field?'<div id="veldhuur44"><h4>Gemeente · schoolsport</h4>'+
+ const change=modWorldFinance.tvValue44(w,t);
+ const television='<div id="televisie44"><h4>Vast tv-geld</h4>'+
+  row('Vóór afdracht aan een belegger',s.grossRights44,true)+
+  row('Hierin verrekend voor Europese prestaties',change,true)+
+  (s.ceded44?row('Voor de belegger',-s.ceded44,true)+row('Voor de club',s.rights,true):'')+
+  '<small>'+(t.pending22?'Zonder inschrijving ontvangt de club geen tv-geld. ':
+   w.registered42!==w.year&&w.day<=17?'Dit bedrag geldt bij inschrijving. ':'Het bedrag ligt dit seizoen vast. ')+
+  'Europese duels van clubs uit jouw land tegen buitenlandse clubs tellen vanaf volgend seizoen vijf jaar mee. Winst verhoogt het landelijke deel, verlies verlaagt het. De uitslagen van vandaag veranderen je lopende contract niet. Europees prijzengeld staat apart.</small>'+
+  '<details><summary>Hoe verandert het bedrag?</summary><p>Je eigen publiek en de sterkte van de divisie bepalen de basis. Alleen het vaste landelijke deel kan door Europese resultaten tot 6,5% stijgen of dalen. Voor winst tellen 20 punten in de Champions League, 12 in de Europa League en 7 in de Conference League. Bij verlies trekken we evenveel punten af. Een gelijkspel telt voor nul. Alleen gespeelde wedstrijden tellen.</p>'+
+  '<p>We delen de jaarsom door 20 keer het aantal duels. Bij minder dan negen rekenen we met negen, zodat één wedstrijd weinig verschil maakt. Elk seizoen telt voor een vijfde. Na vijf jaar vervalt de oudste jaarsom. In een begroting tellen alleen al afgesloten seizoenen mee.</p></details></div>';
+ const parts=television+(field?'<div id="veldhuur44"><h4>Gemeente · schoolsport</h4>'+
   label9('Vrije velduren / vraag',field.capacity+' / '+field.demand)+
   label9('Geboekt / geleverd',field.hours+' / '+earned.used)+
   (field.hours?row('Veldhuur · € '+field.rate+' per uur',field.gross,true)+
@@ -528,5 +550,5 @@ function worldAccounts(w){
   '<p>Kies een land en daarna een club voor de begroting en de licentiestatus.</p>'+league);
 }
 
-return {bindCash42,confirm42,commitment42,paymentCalendar43,licenceHistory11,debtCard10,previewLoan10,business9,applyBusiness9,accounts,financesOf,worldAccounts,row,movements,report};
+return {payText44,bindCash42,confirm42,commitment42,paymentCalendar43,licenceHistory11,debtCard10,previewLoan10,business9,applyBusiness9,accounts,financesOf,worldAccounts,row,movements,report};
 })();

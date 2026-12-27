@@ -49,12 +49,12 @@ def gate(d):
  def results(file):
   return {x:int(q) for x,q in (s.split() for s in (probes/(file+'.log')).read_text().splitlines())}
  web=results('browser-reeks')
- assert set(web)==set('upgrade continuity43 snel44 media44 krediet44 prioriteit-markt44 vensters44 huur44 markt44 verhuur44 owner_office finance_plan coach_owner doorstroom42 international42 richting42 voorcontract42 mobile smal44 scout44 toezicht44 sponsors42 facilities stadium_limit coach_talk heritage42 bondscoach44 vormtest44 noodmachtiging44 jeugdvolgen44 jeugddubbel44 leeslast44'.split())
+ assert set(web)==set('upgrade continuity43 snel44 media44 krediet44 prioriteit-markt44 vensters44 huur44 markt44 verhuur44 owner_office finance_plan coach_owner doorstroom42 international42 richting42 voorcontract42 mobile smal44 scout44 toezicht44 sponsors42 facilities stadium_limit coach_talk heritage42 bondscoach44 vormtest44 noodmachtiging44 jeugdvolgen44 jeugddubbel44 coefficienten44 bekertickets44 tvmarkt44 leeslast44'.split())
  verified=(probes/'media44.log').read_text()
  assert all(s in verified for s in ['(7, 320, 3, 1, 86)','(8, 390, 3, 1, 1921)','(12, 320, 7, 1, 757)','(13, 390, 1, 2, 656)','piek € 21.262','Lening € 11.000','0 uur'])
  diagnostics=results('proeven')
  tests=diagnostics
- assert set(tests)==set('engine loonpiek44 huurweging44 bankminuten44 basis-pariteit pariteit44 grensdagen44 daggrens44 inschrijving43 indeling43 begroting44 doorstart-prioriteit44 spelers44-ontwikkeling spelers44-archief restart-gewoon restart-scouting marktproef43 marktproef44 marktplan44 pakketten44 keuzepad44 veldpad44 belangstelling44 vrij44 verhouding44 leenproef44 leenrapport44 rol-sponsor rol-vergelijking sanering fondsen matrix kort archief trainer'.split())
+ assert set(tests)==set('engine loonpiek44 huurweging44 bankminuten44 basis-pariteit pariteit44 grensdagen44 daggrens44 inschrijving43 indeling43 begroting44 doorstart-prioriteit44 spelers44-ontwikkeling spelers44-archief restart-gewoon restart-scouting marktproef43 marktproef44 marktplan44 pakketten44 keuzepad44 veldpad44 belangstelling44 vrij44 verhouding44 leenproef44 leenrapport44 rol-sponsor rol-vergelijking sanering fondsen fondsdag44 fondskeuze44 tvmarkt44 tekening44 matrix kort archief trainer'.split())
  assert not any([*web.values(),*tests.values()]),{**web,**tests}
  assert [json.loads(row)["d"] for row in (probes/"grensdagen44.log").read_text().splitlines()]==[18,21,26,27,85,86,163,164,171,172]
  with open(log/'rol-sponsor/rolverschillen.csv',encoding='utf-8-sig') as f:roles=list(csv.DictReader(f,delimiter=';'))
@@ -102,7 +102,19 @@ def gate(d):
  funding=json.loads((d/'data'/'fondsdag44.json').read_text())
  assert len(funding['stages'])==6 and len(funding['audit'])==10
  assert all(any(e.get('stage')=='markt '+str(day['day']) and e['hash']==day['hash'] for e in series) for day in funding['stages'])
- assert (log/'fondskeuze44.log').stat().st_size>0 and not (log/'fondsdag44.err').stat().st_size
+ assert (log/'fondskeuze44.log').read_bytes()==(probes/'fondskeuze44.log').read_bytes()
+ for file in ('fondsdag44','tekening44'):
+  assert (probes/(file+'.log')).read_bytes()==(d/'data'/(file+'.json')).read_bytes()
+ sign=json.loads((d/'data/tekening44.json').read_text())
+ assert sign['observedBuild']==worker and sign['snapshotBuild']=='c74361c1949cbde053e11d9efd9c690e74e80cb73664eb430eb490ff40f10c06'
+ assert sign['mirandes']['scouts'][1]['afterAt17']==-.094 and '94' in sign['mirandes']['scouts'][1]['warning']
+ assert sign['dijon']['chosenOffer']['fee']==0
+ assert sign['dijon']['choices'][0]['calendar']['pressure']['day']==17
+ assert sign['dijon']['choices'][1]['calendar']['pressure'] is None
+ assert sign['mirandes']['comparisons'][0]['fixedPressure']['extra']==1.675
+ assert len((d/'data/tvopening44.csv').read_text().splitlines())==41
+ assert 'Jaarboek en nieuwe verdeling gescheiden' in (probes/'coefficienten44.log').read_text()
+ assert all((probes/(n+'.log')).stat().st_size>0 for n in ('bekertickets44','tvmarkt44','coefficienten44','fondskeuze44'))
  actual=[z for z in funding['audit'][-1]['clubs'] if z['status']=='signed']
  assert len(actual)==series[-1]['n'] and all(2<=z['day']<=10 for z in actual)
  assert round(sum(z['amount'] for z in actual)+series[-1]['old'],3)==2920
@@ -145,6 +157,14 @@ def gate(d):
  content=(log/'definitief.log').read_text()
  assert checksum in content and 'Ran 18 tests' in content and 'ℹ fail 0' in content and 'ℹ skipped 0' in content and 'ℹ cancelled 0' in content
  size=re.findall(r'ℹ pass (\d+)',content)[-1]
+ history=log/'na-herstel/waarnemer'
+ subprocess.run(['sha256sum','-c','--quiet',str(history/'waarnemer.sha256')],cwd=home,check=True)
+ for name,n in [('basis-pariteit',6),('pariteit44',6),('fondsen',10)]:
+  def states(folder):
+   return [(z['stage'],z['hash']) for row in (folder/(name+'.log')).read_text().splitlines() if row.startswith('{"stage"') for z in [json.loads(row)]]
+  assert len(states(probes))==n and states(probes)==states(history)==states(log/'voor-waarschuwing/definitief')
+ assert hashlib.sha256((home/'dist/sim-48-20/world.v8').read_bytes()).hexdigest() in (history/'vergelijking.log').read_text()
+ assert 'Alleen bij tegenvallers rood' in content and 'Eigenaar mag na waarschuwing doorzetten' in content
  for name,n in [('behoud44',49),('bevoegdheden44',47),('praktijk44',20)]:
   with open(d/'data'/(name+'.csv'),encoding='utf-8-sig') as f:assert len(list(csv.reader(f,delimiter=';')))==n+1
  return f"""De installatie met 535 bestanden is opnieuw opgebouwd en vergeleken. Alle 18 verpakkingsproeven, {size} Node-proeven en de ingebouwde browsercontrole slaagden. Daarbovenop zijn {len(web)} browserreeksen en {len(tests)} gerichte controles afgerond. Bovendien volgde beleidproef44 de echte contractkeuze en eerste loonbetaling bij Roda en drie gewone marktdagen bij {team} onder drie verschillende bestuursvoorkeuren. Er is overlap. De 49 eerdere functies, 47 bevoegdheden en 20 praktijksituaties hebben afzonderlijke koppeltabellen.
@@ -171,7 +191,11 @@ De mobiele bankproef verwachtte in eerste instantie een tekort op dag 1 van S2. 
 
 De derde poging op e50c9a6 eindigde bij S1 dag 84. De 1.216 uitslagen zijn uitgesloten. De kopie vóór dag 91 hoort bij een onvoltooide stap. Mirandés en Dijon hielden ondanks kredietruimte voorspelbare tekorten van € 3.304 en € 630 over. De hercontrole van de vijf opnames op de bewaarde ochtend van dag 3 omvat 25 loonbetalingen. De goedgekeurde bedragen dekken de uit de getekende contracten bekende piek tot dag 17. De ingreep verhoogt de rente voor twee clubs. Bij de overige drie verandert het bedrag niet. Ook de waarschuwing voor de eigenaar, de nieuwe waardering van reserves, de instemming bij huur en de einddatum van een korte huur zijn opnieuw gecontroleerd. De afzonderlijke diagnose gebruikt 75 te koppelen binnenlandse offertes en 173 eerdere huurtransfers. De herbeoordeling van een prijs voert geen kalenderdag uit.
 
-Op 9e821dc kwam bij MVV door de veranderde waardering van reserves nog één extra naam in de eerder afgewezen groep. De proef onderzoekt ook welke namen na een nieuwe betaaldag of veranderde situatie weer aan bod komen. Op de nieuwe installatie zijn de gevallen opnieuw getoetst. De laatste beoordeling bevat ook het moment van handelen op dag 2, het voorstel van de bank, het vrijwillige mandaat bij het afsluiten van het boekjaar, afgeschermde marktinformatie, de interlandopstelling, het oefenen van een formatie en twee gelijktijdige uitnodigingen voor een jeugdspeler. Bij de vergelijking van de fondsbesluiten maakten Dender en La Louvière op verschillende momenten een andere keuze. De zes meetmomenten van de aanvullende registratie sluiten aan op de echte volgorde in de korte boekproef. Deze controle blijft apart van de duurproef.
+Op 9e821dc kwam bij MVV door de veranderde waardering van reserves nog één extra naam in de eerder afgewezen groep. De proef onderzoekt ook welke namen na een nieuwe betaaldag of veranderde situatie weer aan bod komen. Op de nieuwe installatie zijn de gevallen opnieuw getoetst. De laatste beoordeling bevat ook het moment van handelen op dag 2, het voorstel van de bank, het vrijwillige mandaat bij het afsluiten van het boekjaar, afgeschermde marktinformatie, de interlandopstelling, het oefenen van een formatie en twee gelijktijdige uitnodigingen voor een jeugdspeler. Bij de eerdere vergelijking van de fondsbesluiten op 5611852 maakten Dender en La Louvière op verschillende momenten een andere keuze. De zes meetmomenten van de aanvullende registratie sluiten aan op de echte volgorde in de korte boekproef. Deze controle blijft apart van de duurproef.
+
+De vierde poging op 5611852 stopte na de laatste complete stand op dag 42 van seizoen 1 met 398 uitslagen. In Dijon kon een vroeg betaalde tekenpremie een loonbetaling in gevaar brengen terwijl een alternatief zonder premie haalbaar was. Bij Mirandés stapelden een scoutingsopdracht en een huurovereenkomst zich op. De controles in tekening44 scheiden het bestaande tekort van de extra last. De landenlijst, kwalificatiecyclus, toelating, Europese uitwerking op tv-rechten en investeerders zijn aansluitend opnieuw gecontroleerd. De nieuwe carrière gebruikt geen uitslagen of invoer uit de afgebroken proeven.
+
+De bevestiging voor een eigenaar miste op de eerste samengevoegde versie een expliciete waarschuwing bij een verwacht jaartekort. Deze fout is hersteld. Er wordt apart gecontroleerd dat een verlies dat alleen bij tegenvallers optreedt geen faillissementswaarschuwing geeft. De extra registratie van de afweging vóór een contract is beproefd in 22 vergelijkingen en een afzonderlijke opslagproef. In elk paar bleef de spelwereld gelijk. De stukken vóór en na die controle staan in voor-waarschuwing en na-herstel.
 
 De twaalf uitspraken, zeventien clubjaren zonder duel en elf reglementaire uitslagen uit de vorige rapportage blijven historische gegevens. De oorspronkelijke individuele bestanden waren niet aanwezig. Ook een gemeten werking in de huidige bundel is geen bewijs van de destijds afgewezen alternatieven. De mobiele controles gebruikten Chromium met aanraakemulatie.
 """

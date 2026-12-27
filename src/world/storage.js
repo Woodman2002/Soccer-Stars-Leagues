@@ -404,6 +404,54 @@ function validForward14(w,teams,reserved){
  }
  return byPlayer.size===funded.size;
 }
+// 7 points for every win and -7 for a loss are the base.
+// Moving an outcome to EL adds 5, to CL 13. The net win counts
+// must jointly fit in the actual number of wins and losses.
+function possibleTV44(r){
+ const {wins,losses}=r,delta=r.units-7*(wins-losses);
+ const low=Math.max(-losses,Math.ceil((delta-5*wins)/13),Math.ceil((delta-5*wins)/8));
+ const high=Math.min(wins,Math.floor((delta+5*losses)/13),Math.floor((delta+5*losses)/8));
+ // 13 * netCL = delta modulo 5. Take the first admissible count.
+ const next=low+((2*delta-low)%5+5)%5;
+ return next<=high;
+}
+function validTV44(w){
+ if(w.tvStart44===undefined&&w.tv44===undefined)return true;
+ if(w.custom||!w.strength)return false;
+ const countries=Object.keys(modWorldCompetitions.initialCo);
+ const full=x=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).length===countries.length&&countries.every(c=>Object.hasOwn(x,c));
+ if(w.tvStart44!==undefined){
+  const values=w.tvStart44;
+  if(!full(values)||!countries.every(c=>amount12(values[c]))||
+     Math.abs(countries.reduce((sum,c)=>sum+values[c],0)-countries.length)>1e-8)return false;
+ }
+ if(w.tv44===undefined)return true;
+ const table=w.tv44;
+ if(!table||table.year!==w.year||w.year<2||!full(table.markets))return false;
+ const balance=new Map();
+ for(const c of countries){
+  const m=table.markets[c];
+  if(!m||!finite(m.before)||Math.abs(m.before)>1||!Array.isArray(m.recent)||
+    !m.recent.length||m.recent.length>5||m.recent.length>=w.year)return false;
+  let year=w.year-m.recent.length,score=0;
+  for(const r of m.recent){
+   if(!r||r.year!==year++||!natural10(r.games)||!natural10(r.wins)||!natural10(r.losses)||
+      r.wins+r.losses>r.games||!Number.isSafeInteger(r.units)||
+      r.units>20*r.wins-7*r.losses||r.units<7*r.wins-20*r.losses||!possibleTV44(r))return false;
+   score+=r.units/(20*Math.max(9,r.games));
+   const b=balance.get(r.year)||{count:0,wins:0,losses:0,units:0,draws:0,mostDecided:0,mostDrawn:0};
+   const drawn=r.games-r.wins-r.losses;
+   b.count++;b.wins+=r.wins;b.losses+=r.losses;b.units+=r.units;b.draws+=drawn;
+   b.mostDecided=Math.max(b.mostDecided,r.wins+r.losses);
+   b.mostDrawn=Math.max(b.mostDrawn,drawn);
+   balance.set(r.year,b);
+  }
+  if(m.position!==score/5)return false;
+ }
+ // Every result has a second party in a different country.
+ return [...balance.values()].every(b=>b.count===countries.length&&b.wins===b.losses&&!b.units&&
+  b.mostDecided<=b.wins&&b.draws%2===0&&b.mostDrawn<=b.draws/2);
+}
 function validPrestige36(w){
  if(w.prestige36==null)return true;
  const {initial,legacy,from}=w.prestige36;
@@ -450,9 +498,22 @@ function validSummer42(w,teams,reserved){
  }
  return teams.every(t=>t.roster.length+(reserved.get(t.id)||0)+(t.deposits14?.length||0)+(jobs.get(t.id)||0)<=99);
 }
+// Older editions kept only the rolling scores. Never supply invented
+// past ranks when a year predates the archived final tables.
+function validCountries44(w){
+ const names=Object.keys(modWorldCompetitions.initialCo);
+ const full=ids=>Array.isArray(ids)&&ids.length===names.length&&new Set(ids).size===names.length&&ids.every(c=>names.includes(c));
+ const number=x=>finite(x)&&x>=0&&Number.isSafeInteger(Math.round(x*1000));
+ if(!Array.isArray(w.co)||!w.co.length||!w.co.slice(-5).every(row=>row&&names.every(c=>number(row[c]))))return false;
+ if(w.euOrder11!=null&&!full(w.euOrder11))return false;
+ return w.history.every(h=>h&&(h.countries44===undefined||(
+  Array.isArray(h.countries44)&&full(h.countries44.map(r=>r?.[0]))&&
+  h.countries44.every((r,i,a)=>Array.isArray(r)&&r.length===6&&number(r[1])&&(!i||a[i-1][1]>=r[1])&&
+   (r[2]===null||number(r[2]))&&r.slice(3).every(n=>Number.isSafeInteger(n)&&n>=0)))));
+}
 function validWorld(w){
  if(w?.v!==1||typeof w.id!=='string'||!w.id.startsWith('ssl-')||!w.teams?.[w.club]||
- !whole(w.year)||w.year<1||!whole(w.day)||w.day<0||!Array.isArray(w.fixtures)||!Array.isArray(w.history)||
+ !whole(w.year)||w.year<1||!whole(w.day)||w.day<0||!Array.isArray(w.fixtures)||!Array.isArray(w.history)||!validTV44(w)||
  !Array.isArray(w.news)||!Array.isArray(w.offers)||!Array.isArray(w.free)||!w.formationBook||!validPrestige36(w))return false;
  const teams=Object.values(w.teams);
  for(const t of teams){
@@ -463,7 +524,7 @@ function validWorld(w){
  if(w.custom){
   if(!Array.isArray(w.custom)||![4,6,8].includes(w.custom.length)||new Set(w.custom).size!==w.custom.length||
   teams.length!==w.custom.length||!w.custom.every(id=>w.teams[id]))return false;
- }else if(!modWorldDeals.validOwner21(w,teams)||!Array.isArray(w.co)||!w.co.length||!w.elo||!w.strength||!w.pyramid||!Array.isArray(w.euroGroups)||!Array.isArray(w.natGroups))return false;
+ }else if(!modWorldDeals.validOwner21(w,teams)||!validCountries44(w)||!w.elo||!w.strength||!w.pyramid||!Array.isArray(w.euroGroups)||!Array.isArray(w.natGroups))return false;
  if(!teams.every(t=>t&&w.teams[t.id]===t&&/^c[0-9]+$/.test(t.id)&&typeof t.name==='string'&&whole(t.division)&&
  t.division>=0&&t.division<=4&&finite(t.manager)&&finite(t.prestige)&&finite(t.cash)&&Array.isArray(t.roster)&&
  (!w.custom||t.roster.length>=5)&&t.roster.length<=99&&

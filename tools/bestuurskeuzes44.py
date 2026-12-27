@@ -109,7 +109,7 @@ obstacles = {'funding': 'financiering', 'budget': 'begroting', 'signing': 'teken
              'permit': 'toestemming', 'policy': 'loonbeleid', 'refused': 'spelersbezwaar',
              'negotiation': 'geen loonakkoord', 'player': 'speler', 'wage': 'loon', 'owner': 'mandaat',
              'exit': 'vertrek', 'scope': 'toegang', 'options': 'voorwaarden'}
-marker = re.compile(rb'"event":"(?:negotiation|retention|renewal|pre-decision|live-choices44|free-resolution)"')
+marker = re.compile(rb'"event":"(?:negotiation|retention|renewal|signed|pre-decision|live-choices44|free-resolution)"')
 
 
 def issue(r):
@@ -139,6 +139,7 @@ def events(y, focus, purchases, labels):
     total = Counter()
     calls = {}
     bidder = {}
+    signatures = set()
     for n in (y, y + 1):
         with gzip.open(src / f'season-{n}-events.jsonl.gz') as stream:
             for line in stream:
@@ -164,6 +165,8 @@ def events(y, focus, purchases, labels):
                         rejected[t] = key, e
                 elif tag == 'retention' and p in focus.get(t, ()):
                     seen[t, p].append(e)
+                elif tag == 'signed' and p in focus.get(t, ()):
+                    signatures.add((t, p, d, e.get('weekly'), e.get('years'), e.get('role'), e.get('signing')))
                 elif tag == 'renewal' and p in focus.get(t, ()):
                     attempts[t, p].append(e)
                     text = variant(e['review'])
@@ -179,7 +182,7 @@ def events(y, focus, purchases, labels):
                     rivals = [v for v in e['offers'] if v[0] in valid]
                     if winner in valid and len(rivals) > 1 and winner in labels:
                         bidder[winner, p, d] = rivals
-    return seen, attempts, alternatives, candidates, rejected, calls, bidder, total
+    return seen, attempts, alternatives, candidates, rejected, calls, bidder, total, signatures
 
 
 dossiers = {v['year']: v['clubs'] for v in load(out / 'dossiers.json.gz')}
@@ -253,7 +256,7 @@ for y in range(1, end + 1):
         focus[t] = [p for p in plans[t]['five'] if p in own]
         arrivals[t] = {a['speler'] for a in deals[y, t]}
         names.update((x['speler'], x['naam']) for x in deals[y, t])
-    seen, attempts, alternatives, pre, rejected, calls, bidder, total = events(y, focus, arrivals, labels)
+    seen, attempts, alternatives, pre, rejected, calls, bidder, total, signatures = events(y, focus, arrivals, labels)
     for t, club in clubs.items():
         key = y, t
         start, nxt = plans[t], next_plans[t]
@@ -396,8 +399,11 @@ for y in range(1, end + 1):
                 if not e.get('accepted') or not any(a['speler'] == q and int(a['dag']) == e['day']
                       and a['handeling'] == 'Verlenging' and amount(a['loon_afspraak']) == eur(e['weekly']) for a in secured):
                     continue
+                if (t, q, e['day'], e['weekly'], e.get('years'), e.get('role'), e.get('signing')) not in signatures:
+                    continue
                 chosen_offer = next((x for x in e['review'].get('variants44', []) if x.get('decision') == 'possible'
-                                     and x.get('weekly') == e['weekly'] and x.get('years') == e['years']), None)
+                                     and x.get('weekly') == e['weekly'] and x.get('years') == e['years']
+                                     and x.get('fee') == e.get('signing') and x.get('role') == e.get('role')), None)
                 if not chosen_offer:
                     continue
                 projection = next((x for x in chosen_offer.get('balances', []) if x[0] == y), None)
@@ -549,7 +555,7 @@ De beste externe optie is de keuze van de speler uit de geldige voorstellen bij 
 
 {table('Club en dag|Speler|Kas toen en risicohouding|Getekend inclusief premie|Einde geraamd|Verschil door voorstel|Afloop', chosen('deficit', 'margin'))}
 
-Hier tellen alleen een werkelijk getekende verlenging van een van de vijf en een volledig gelogde begroting van dezelfde variant bij dezelfde club, speler, datum, looptijd en weekloon. De voorbeelden kiezen de grootste geraamde daling in het lopende jaar bij een negatief respectievelijk niet-negatief verwacht eindsaldo. De verschilkolom komt uit de contractbegroting. Latere resultaten en uitgaven kunnen de uiteindelijke kas veranderen. De onderzoeker kon alleen bij geselecteerde contractbesprekingen alle varianten volgen.
+Hier tellen alleen een werkelijk getekende verlenging van een van de vijf en een volledig gelogde begroting van dezelfde variant bij dezelfde club, speler, datum, looptijd, rol, premie en weekloon. De voorbeelden kiezen de grootste geraamde daling in het lopende jaar bij een negatief respectievelijk niet-negatief verwacht eindsaldo. De verschilkolom komt uit de contractbegroting. Latere resultaten en uitgaven kunnen de uiteindelijke kas veranderen. De onderzoeker kon alleen bij geselecteerde contractbesprekingen alle varianten volgen.
 
 {table('Club en dag|Andere kandidaat|Kas toen|Schatting / zekerheid|Prijs / weekloon|Bezwaar|Afloop', chosen('afford', 'conditions'))}
 

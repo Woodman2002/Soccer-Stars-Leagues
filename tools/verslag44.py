@@ -53,7 +53,14 @@ def results():
  return prior,extra
 titles={
  'investeerders44':'Beleggers · aanbod, keuze en afdracht','veldverhuur44':'Gemeente · uren en netto veldhuur','fondsbalansen44':'Vermogen per fondsland',
- 'tvmarkt44':'Vaste tv-rechten per land en niveau',
+ 'tvmarkt44':'Vaste tv-rechten per land en niveau','tvboek44':'Tv-markt en Europese resultaten','tvafrekening44':'Vaste rechten en tegenprestatie per club',
+ 'plaatsenboek44':'Landenlijst, beker en deelname per seizoen','kopie44':'Laatste mogelijkheden per beslisdatum','herstartspelers44':'Spelers na een doorstart',
+ 'marktduels44':'Gemiste aanwinst en weerzien op het veld','marktinschrijving44':'Nieuwe spelers bij de inschrijving',
+ 'marktrisico44':'Betaalrisico bij tekenen en latere achterstand','marktpremie44':'Onderhandelen over een tekenpremie',
+ 'markt44-betaalrisico':'Vóór het bod · extra risico op de betaaldag',
+ 'opvolgers44':'Doorstroom van 85–89 naar de top','externe-routes44':'Instroom en vertrek bij 79 externe werkgevers',
+ 'leerlingkeuzes44':'Carrièrekeuzes bij 70+ vanaf de opleiding','spelers44-opleiding':'Van inschrijving naar eerste contract',
+ 'spelers44-lichtingen':'Vergelijkbare lichtingen',
  'kredietbesluit44':'Leningen per bedrag en betaaldag','rolverschillen':'Krediet bij gelijk sponsorvoorstel','jaarcontrole44':'Jaarcontrole · aansluiting en prestaties','register44':'Clubregister','clubbeleid-geld44':'Bestuur · kas en financiële ruimte','clubbeleid-markt44':'Bestuur · selectiekeuzes','clubbeleid-veld44':'Bestuur · feitelijke inzet',
  'beleid-trainers44':'Trainerwisselingen','beleid-inzet44':'Inzet en salaris per speler','roosters44':'Competitieplanning en marktniveau','europanetto44':'Europese opbrengst per club',
  'competities43-landen':'Coëfficiënten en nieuwe tickets','competities43-europaduels':'Premies per ronde','competities43-campagnes':'Begroting en Europees vervolg',
@@ -77,6 +84,9 @@ titles={
  'doorstart-betaaldagen-2.44':'Betaaldagen na doorstart','deelname44':'Inschrijving','pakketten44':'Gecombineerde voorstellen',
 }
 legends={
+ 'plaatsenboek44':'De eerste datum geeft de afgesloten lijst. De tweede geeft het seizoen waarin de plaatsen worden verdiend. De derde geeft de Europese deelname. De inschrijving van seizoen 11 valt buiten de meting.',
+ 'markt44-betaalrisico':'Een afweging van een mogelijk contract is nog geen bod. Het berekende tekort kan later veranderen, bijvoorbeeld na een verkoop.',
+ 'tvboek44':'De verandering door Europa geldt alleen voor het vaste landelijke deel. Het scherm vergelijkt de hele vaste prijs, inclusief het bereik van de club.',
  'investeerders44':'Een bod staat bij het jaar waarin het werd uitgebracht. De werkelijke opbrengst van het fonds is dezelfde afdracht die de club het volgende jaar betaalt. Een lege afrekening kan nog openstaan.',
  'kredietbesluit44':'Gerichte proeven in euro. De eigenaar tekent in een aparte kopie. De kolom werkelijke opname AI toont de eigen beslissing van het bestuur bij deze proef. De mogelijke lening hoeft niet te zijn aangevraagd.',
  'verstek44':'In de elf eerdere regels blijft een ontbrekende tegenstander of score onbekend. Filter op herkomst om alleen de eerdere gevallen te zien.',
@@ -133,12 +143,12 @@ def main():
  chapters=[
  ('beleid','Clubbeleid',[data/'bestuur44.md',data/'bestuursproef44.md',data/'beleid-geld44.md',data/'beleid-markt44.md',data/'beleid-veld44.md']),
  ('financien','Geld en herstel',[data/'economie44.md',data/'posten44.md',notes('fin')]),
- ('financiering','Gemeente en beleggers',[data/'tvmarkt44.md',data/'keuze-belegger.md',data/'financiering44.md']),
+ ('financiering','Gemeente en beleggers',[data/'tvmarkt44.md',data/'tvboek44.md',data/'keuze-belegger.md',data/'financiering44.md']),
  ('krediet','Krediet',[data/'krediet-na.md',data/'banktoets44.md', (docs/'44/prioriteit-krediet.md').read_text().split('## Rekenproef')[-1].join(['## Rekenproef',''])]),
  ('loopbanen','Clubontwikkeling',[data/'loopbanen44.md',data/'clubs-na.md']),
- ('markt','Transfers',[data/'markt44.md',docs/'44/huurweging.md',notes('markt')]),
- ('generaties','Spelers',[data/'spelers44.md',notes('spelers')]),
- ('wedstrijden','Competities',[data/'competitie-na.md',data/'duels44.md']),
+ ('markt','Transfers',[data/'markt44.md',data/'marktgevolgen44.md',docs/'44/huurweging.md',notes('markt')]),
+ ('generaties','Spelers',[data/'spelers44.md',data/'opvolgers44.md',notes('spelers')]),
+ ('wedstrijden','Competities',[data/'competitie-na.md',data/'plaatsenboek44.md',docs/'44/bekertickets.md',data/'duels44.md']),
  ('bediening','Spelen en beheren',[data/'bediening-na.md',docs/'keuzes-2.44.md',data/'prestaties44.md']),
  ('grenzen','Spelregels',[docs/'grenzen-2.44.md',docs/'44/aanvullend.md']),
  ('historie','Eerder bewijs',[data/'ae44.md',*[docs/f'44/{k}-voor.md' for k in ('fin','markt','spelers','hoofd')]]),

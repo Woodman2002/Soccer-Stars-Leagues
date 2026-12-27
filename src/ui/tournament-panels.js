@@ -42,7 +42,7 @@ function archiveView(w,year,focus){
  (h.scores||[]).forEach((r,i)=>{if(r[0]===focus||r[1]===focus)matches.push([scoreRecord(r),'archscore:'+h.year+':'+i])});
  const games=matches.sort(([a],[b])=>a.day-b.day).map(([f,key])=>'<div class="row">'+crest(byId[f.h])+'<div class="grow"><b>'+esc(name(f.h))+' – '+esc(name(f.a))+'</b><small>'+esc(dateLabel(h,f.day))+' · '+esc(fixtureName(f))+'</small></div><b>'+f.sc.join('–')+'</b>'+btn(key,f.stats?'Cijfers':'Uitslag','tiny')+'</div>').join('');
  const titles=Object.entries({...Object.fromEntries(Object.entries(h.champions).map(([c,id])=>['Landskampioen '+c,id])),...h.winners});
- return season+clubs+'<h3>Wedstrijden · '+esc(name(focus))+'</h3><div class="list">'+(games||'<p>Geen duels voor deze ploeg vastgelegd.</p>')+'</div><details><summary>Prijswinnaars</summary>'+titles.map(([t,id])=>'<div class="row"><span class="grow">'+esc(t)+'</span>'+crest(byId[id])+esc(name(id))+'</div>').join('')+'</details>';
+ return season+clubs+modUiCompetitionGuide.finalRanks44(h,w.teams[focus]?.country)+'<h3>Wedstrijden · '+esc(name(focus))+'</h3><div class="list">'+(games||'<p>Geen duels voor deze ploeg vastgelegd.</p>')+'</div><details><summary>Prijswinnaars</summary>'+titles.map(([t,id])=>'<div class="row"><span class="grow">'+esc(t)+'</span>'+crest(byId[id])+esc(name(id))+'</div>').join('')+'</details>';
 }
 
 

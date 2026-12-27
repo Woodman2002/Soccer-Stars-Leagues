@@ -15,7 +15,7 @@ function boardDecision11(w,id){
  const a=h.clubs[id].policy11;
  const gap=Math.max(0,a.after-a.capacity);
  const categories=[['Vóór selectieherziening',a.before],['Na selectieherziening',a.after],['Verwachte ruimte voor loon uit het seizoen',a.capacity],['Vrije kas',a.free],['Daarvan inzetbaar volgens bestuur',a.available]];
- const message=gap<=0?'De herziene loonsom paste binnen de raming.':gap>a.available?'Het geraamde tekort van '+cash(gap)+' was groter dan het bestuur uit de vrije kas wilde dekken. Doorlopende contracten blijven verschuldigd.':'Voor de herziene loonsom was naar schatting '+cash(gap)+' extra nodig. Dat paste binnen de gekozen kasruimte.';
+ const message=gap<=0?'De herziene loonsom paste binnen de raming.':gap>a.available?'Het verwachte tekort van '+cash(gap)+' was groter dan het bestuur uit de vrije kas wilde dekken. De club moet de lopende contracten blijven betalen.':'Voor de herziene loonsom was naar schatting '+cash(gap)+' extra nodig. Dat paste binnen de gekozen kasruimte.';
  return '<details class="risk11" open><summary>Na degradatie · seizoen '+h.year+'</summary><p>Risicobereidheid '+Math.round(100*a.risk)+'/100 · begroot op '+Math.round(100*a.room)+'% van de vrije kas voor extra loonlasten.</p>'+
  categories.map(([k,n])=>'<div class="row"><small class="grow">'+k+'</small><b>'+cash(n)+'</b></div>').join('')+
  '<p>'+message+'</p><small>Spelerslonen op jaarbasis, na contractclausules. De kasruimte is een beleidskeuze. Deze raming boekt geen geld af.</small></details>';

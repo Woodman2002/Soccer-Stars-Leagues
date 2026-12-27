@@ -39,7 +39,12 @@ for(let y=1;y<=10&&existsSync(folder+'/after-'+y+'.v8');y++){
  const valid=end.fixtures.filter(f=>f.sc).length;
  assert(valid===end.fixtures.length&&end.fixtures.every(f=>!f.quick13));
  assert.equal(new Set(end.fixtures.map(f=>f.id)).size,valid);
- const ranking=K.ranking(next);
+ const ranking=K.ranking(next),live=K.europeContribution(end);
+ assert.deepEqual(next.euOrder11,K.ranking(end).map(r=>r.country));
+ assert.deepEqual(next.co,live?[...end.co.slice(-4),live]:end.co);
+ assert.deepEqual(history.countries44,ranking.map((r,i)=>[r.country,r.points,live?.[r.country]??null,...K.slots[i]]));
+ assert.equal(!!live,y>1);
+ assert.equal(new Set((w.entries||[]).flat()).size,(w.entries||[]).flat().length);
  years.push({year:y,fields,games,statements,exits,valid,entries:w.entries,final:next.entries,
   coefficients:K.europeContribution(end),rank:ranking.map(r=>r.country),ordered:next.euOrder11});
  console.log(y,valid,'ingepland',games.length,'terugtrekkingen',exits.length,'clubs',Object.keys(statements).length);

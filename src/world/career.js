@@ -316,6 +316,7 @@ function createWorld(club='c0',seed=1,custom=null){
  }
  w.free=initialFreeAgents(w,fresh);
  modWorldDeals.init20(w,true);birthdays(w,true);initNations(w);setupSeason(w);setupInternational(w,true);setObjective(w);hall32.sync(w);inviteFriendly(w);
+ if(!w.custom&&w.strength)w.tvStart44=Object.fromEntries(modWorldFinance.tvTable44(w).map(r=>[r.country,r.index]));
  openingExperience42(w);
  if(free){w.private21.available34=true;note(w,'Je bent beschikbaar als hoofdtrainer. Volg vacatures en werk je profiel bij.')}
  else note(w,'Welkom bij '+w.teams[club].name+'. Bekijk je selectie of plan een oefenduel.');
@@ -812,6 +813,9 @@ function newSeason(w,destination=null){
   destination=w.jobOffer.id;
  }
  if(destination&&(!w.jobOffer?.signed||!w.teams[destination]||w.teams[destination].insolvent22))return false;
+ // Take the final European results into next year's wage and financing
+ // decisions. The current books still settle on the earlier package.
+ w.tv44=modWorldCompetitions.television44(w);
  modWorldCoachTalk.closeSeason(w);
  const reason=dismissal(w);
  if(!destination&&!w.quit20&&(reason||w.private21?.resign&&!w.private21?.next))w.quit20=true;
@@ -1595,6 +1599,7 @@ const talent29=(()=>{
    // season estimate are alternative horizons, never additive reserves.
    result.afterPay43=round(t.cash-price-f.dueNow42(w,t)-pay.total+f.payCoverage42(w,t,pay));
    result.afterClose43=round(f.commitment42(w,t).rows[0].cash-price);
+   result.payday44=f.payPressure44(w,t,null,{fee:price});
   }
   return result
  }
@@ -1620,7 +1625,9 @@ const talent29=(()=>{
    // A negative prospect can deter another discretionary trip. Some
    // clubs accept the exposure for a useful lead. No income is booked.
    const risk=plan.risk??t.board20?.risk??.5;
-   const reserve=Math.max(0,-q.afterPay43,-q.afterClose43)*(1-risk)*(1+plan.finance);
+   const pressure=q.payday44;
+   const reserve=Math.max(0,-q.afterPay43,-q.afterClose43,pressure?.peak??0)*(1-risk)*(1+plan.finance);
+   if(pressure&&pressure.extra*(1+plan.finance)>q.price*(risk+plan.insight))return;
    if(room<reserve)return;
   }
   pay(t,q.price);

@@ -35,6 +35,8 @@ test('De verkoper kan bij +€ 1, nul én gedekt −€ 1 zelf een uitvoerbaar t
   assert.ok(row,'Geen voorstel bij verkoperssaldo '+amount*1000);
   assert.equal(row.price,55);assert.equal(row.deal17.fee,1);
   assert.ok(row.deal17.options20.split);
+  const hold=F.liveOffers44(w,t);
+  assert.equal(hold.held,29);assert.equal(hold.heldLater,27);
   assert.equal(M.permitBid11(w,t,row.price,1,row.deal17.weekly).ok,false);
   assert.ok(M.permitBid11(w,t,row.price,1,row.deal17.weekly,false,false,27).ok);
   assert.equal(M.saleQuote(w,id)?.price,55);

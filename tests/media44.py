@@ -300,7 +300,7 @@ def refused_loans(page,folder,initial):
                 expect(warning).to_have_count(0)
             else:
                 expect(warning).to_contain_text('op dag 17 nog '+euros(21262-1000*principal))
-                expect(warning).to_contain_text('als je alles hebt terugbetaald')
+                expect(warning).to_contain_text('Je kunt pas opnieuw lenen als deze lening is afgelost.')
         clipped=modal.locator('.bank10,.bank10 *,button').evaluate_all(
             'els=>els.filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+1).map(e=>e.innerText)')
         assert not clipped,clipped[:5]

@@ -1660,7 +1660,7 @@ const planning14=(()=>{
    (kind==='loan'?quiet('Raming met de gebruikelijke huursom. Meer speelkansen en voldoende loonbesparing kunnen bij een concreet bod leiden tot huur zonder vergoeding.'):'')+
    '<details><summary>Verdeling in dit scenario</summary>'+row('Spelers tot en met 22 jaar',structure)+row('Beschikbare profielen',new Set(fit.map(p=>p.profile)).size)+row('Aandeel drie hoogste lonen',week>0?nfmt(wageShare)+'%':'—')+
    (kind==='loan'?row('Loon dat je blijft betalen',cash(retained)+' per week'):'')+
-   '<small>De drie hoogste lonen van de beoogde groep als deel van alle geraamde loonkosten, inclusief het aandeel dat je voor verhuurde spelers blijft betalen.</small></details>'+
+   '<small>De drie hoogste lonen van de beoogde groep als deel van alle verwachte loonkosten, inclusief het aandeel dat je voor verhuurde spelers blijft betalen.</small></details>'+
    (delta?row('Verandering basisinkomsten',cash(base)):'')+(move==='euro'?row('Tussenpozen korter dan 7 dagen',tight):'')+
    '<p class="plRisk">'+esc(warn(fit.length))+'</p>'+
    (deferred?quiet('Koop en verkoop kun je nu afspreken. De speler stapt pas op '+esc(dateLabel(w,164))+' over. De koper reserveert direct de koopsom en het tekengeld. De verkoper ontvangt de opbrengst bij de overstap. Huur kan alleen binnen de transferperiode.'):'')+
@@ -1901,11 +1901,21 @@ function formGuide31(rows,fixtures){
  }).join('')+'</details>';
 }
 function standingsHtml(rows,tier=null){
- const marks=new Map(),euro=tier===0&&!w.custom,club=w.teams[rows[0]?.id],nation=club?.country;
+ const marks=new Map(),club=w.teams[rows[0]?.id],nation=club?.country;
  const hasRelegation=tier<3||tier===3&&nation&&division(w,nation,4).length>=2;
- const rank=euro?ranking(w).findIndex(x=>x.country===nation):-1;
- const tickets=rank<0?[]:modWorldCompetitions.tickets(rows.filter(r=>!modWorldLicence.disqualified(w.teams[r.id])).map(r=>r.id),rank,w.teams[w.winners[nation]]&&!modWorldLicence.disqualified(w.teams[w.winners[nation]])?w.winners[nation]:null);
- const legend={title:'Kampioen',up:'Direct omhoog',play:'Promotieplay-off',drop:'Degradatieplay-off',down:'Direct omlaag',cl:'Champions Cup',el:'Europa League',co:'Conference League'};
+ const K=modWorldCompetitions,rank=tier!=null&&!w.custom?ranking(w).findIndex(x=>x.country===nation):-1;
+ let tickets=[];
+ if(rank>=0){
+  // The cup may be won below the top flight. Before the final tables,
+  // always project from division one, not from the table being viewed.
+  if(Object.keys(K.initialCo).every(c=>w.pyramid?.[c]))tickets=K.qualifying28(w);
+  else{
+   const first=tier===0?rows:standings(w,nation,0);
+   const field=K.europeanCandidates44(w,nation,first.map(r=>r.id),w.winners?.[nation]);
+   tickets=K.tickets(field.order,rank,field.cup);
+  }
+ }
+ const legend={title:'Kampioen',up:'Direct omhoog',play:'Promotieplay-off',drop:'Degradatieplay-off',down:'Direct omlaag',cl:'Champions League',el:'Europa League',co:'Conference League'};
  const body=rows.map((r,i)=>{
   const cs=[];
   if(tier!=null&&!w.custom){
@@ -2717,7 +2727,7 @@ function competition(){
  const rows=div===4?null:standings(w,nation,div);
  const selectors=tiers15();
  const fixtures=w.fixtures.filter(f=>f.type==='league'&&f.code===nation+'/'+div);
- body=selectors+(rows?leagueView(fixtures,roundMode,round,standingsHtml(rows,div)+formGuide31(rows,fixtures)+quiet('Punten, doelsaldo, goals en dan de onderlinge stand. Bij een gedeelde beslissende plaats volgt een extra duel, zo nodig met verlenging en strafschoppen.')+w.fixtures.filter(f=>f.tie21==='league:'+nation+'/'+div).map(fixtureRow).join('')+(div===0?europeanPlaces(w,nation):'')+disciplinaryList(w,nation),fixtureRow):waitingRoom(w,nation)+w.fixtures.filter(f=>f.type==='wait'&&f.code===nation||f.tie21==='wait:'+nation).map(fixtureRow).join(''));
+ body=selectors+(rows?leagueView(fixtures,roundMode,round,standingsHtml(rows,div)+formGuide31(rows,fixtures)+quiet('Punten, doelsaldo, goals en dan de onderlinge stand. Bij een gedeelde beslissende plaats volgt een extra duel, zo nodig met verlenging en strafschoppen.')+w.fixtures.filter(f=>f.tie21==='league:'+nation+'/'+div).map(fixtureRow).join('')+(div===0||rows.some(r=>r.id===w.winners?.[nation])?europeanPlaces(w,nation):'')+disciplinaryList(w,nation),fixtureRow):waitingRoom(w,nation)+w.fixtures.filter(f=>f.type==='wait'&&f.code===nation||f.tie21==='wait:'+nation).map(fixtureRow).join(''));
  }else if(compTab==='Coëfficiënten'){
  body=coefficients(w);
  }else if(compTab==='Europa'){
@@ -2774,7 +2784,7 @@ const hubs={
  Tactiek:['tactics','Tactiek','Opstelling:tactics|Voorbereiding:calendar|Oefenduels:shield'],
  Transfers:['swap','Transfers','Markt:search|Ontvangen:in|Verstuurd:out|Tegenbod:swap|Scouting:world|Rapporten:file|Shortlist:mark|Te koop:list|Huur:team|Bodarchief:past|Transacties:cash'],
  Kalender:['calendar','Kalender','Agenda:list|Maand:calendar|Verjaardagen:star'],
- Competities:['cup','Competities','Competitie:list|Beker:cup|Play-offs:up|Wachtkamer:team|Cijfers:chart|Kampioenen:star'],
+ Competities:['cup','Competities','Competitie:list|Beker:cup|Coëfficiënten:chart|Play-offs:up|Wachtkamer:team|Cijfers:chart|Kampioenen:star'],
  Europa:['star','Europa','Poule & KO:cup|Deelnemers:team|Coëfficiënten:chart|Prestaties:flag|Winnaars:star'],
  Interlands:['flag','Interlands','Toernooien:cup|Landen:flag|Selecties:team|Ranglijst:list|Oproepen:mail|Winnaars:star'],
  Bestuur:['bank','Clubbeheer','Bestuur:shield|Overleg:mail|Directie:coach|Supporters:heart|Club:bank|Accommodatie:tactics|Erelijst:cup'],
@@ -3295,7 +3305,7 @@ function world20(p){
   return panel('Onderscheidingen',cabinet32.entry()+switch20(g)+star('Wereldvoetballer',a.stars[0])+star('Talent',a.talent)+star('Topscorer',a.scorer)+(a.trainer?line15('Trainer',esc(a.trainer[0]),esc(name(a.trainer[1])),'clubview:'+a.trainer[1]):'')+
    '<h3>Wereldvijf</h3>'+a.stars.map((x,i)=>star('#'+(i+1),x)).join('')+'<h3>Uitblinkers per toernooi</h3>'+Object.entries(a.cups).filter(([k,v])=>v&&!k.startsWith('league')).map(([k,v])=>line15(esc(k.startsWith('euro')?['Champions League','Europa League','Conference League'][+k.slice(5)]:k.startsWith('intl/')?k.slice(5):k.slice(4)),esc(v[0]),quantity(v[1],'goal'))).join(''))
  }
- if(!h)return panel('Seizoenarchief',quiet('Beschikbaar na het eerste seizoen in 2.0.')+jump('Historie','Seizoenen','Volledige historie'));
+ if(!h)return panel('Seizoenarchief',quiet('Beschikbaar na het eerste seizoen.')+jump('Historie','Seizoenen','Volledige historie'));
  const finals=[...(h.reports||[]),...(h.scores||[]).map(r=>modWorldSeasonRecord.scoreRecord(r))].filter(f=>f.type==='euro'&&f.stage===5);
  return panel('Seizoenarchief',switch20(g)+'<h3>Europese finales</h3>'+empty15(finals.map((f,i)=>line15(esc(name(f.h))+' – '+esc(name(f.a)),f.sc.join('–'),['Champions League','Europa League','Conference League'][+f.code]+(h.winners?.[['Champions League','Europa League','Conference League'][+f.code]]?' · '+esc(name(h.winners[['Champions League','Europa League','Conference League'][+f.code]])):''))).join(''))+
  '<h3>Kampioenen</h3>'+Object.entries(h.champions).map(([c,id])=>club15(archivedClub11(id),esc(c))).join('')+'<h3>Prijzen</h3>'+Object.entries(h.winners).map(([c,id])=>line15(esc(c),esc(name(id)))).join('')+'<h3>Nieuws</h3>'+stamp.news.slice(0,5).map(x=>quiet(x[3])).join('')+btn('old20:'+stamp.year,'Alle wedstrijden','tiny'))
@@ -3561,7 +3571,7 @@ function assignment29(id=''){
   const reason=talent29.orders42(w).length>=talent29.capacity42(t)?'Alle scouts zijn al op pad.':conflict?'Deze combinatie van status en gebied is niet mogelijk. Wis de filters of kies een ander gebied.':q.reason;
   $('#quote29').innerHTML=statRow29('Eenmalige kosten',cash(q.price))+statRow29('Beschikbare kas',cash(t.cash))+
    (reason?quiet(reason):statRow29('Ruimte na reservering voor loon en termijnen',cash(q.afterPay43))+statRow29('Verwacht saldo aan het eind van het seizoen na deze opdracht',cash(q.afterClose43))+
-    (Math.min(q.afterPay43,q.afterClose43)<0?quiet('Er dreigt een tekort. Je kunt de opdracht uitstellen of eerst ruimte maken.'):'')+
+    (q.payday44?quiet(modUiAccounts.payText44(q.payday44)+' Je kunt de opdracht ook uitstellen.'):Math.min(q.afterPay43,q.afterClose43)<0?quiet('Er dreigt een tekort. Je kunt de opdracht uitstellen of eerst ruimte maken.'):'')+
     quiet('Je betaalt de reiskosten meteen. Ook bij annulering of een leeg rapport blijven ze betaald.')+
     statRow29('Rapport op',dateLabel(w,q.due)+' · '+quantity(q.days,'dag','dagen'))+btn('sendscout','Opdracht geven · '+cash(q.price),'primary send29'))
  }
@@ -4150,6 +4160,7 @@ function honours15(kind){
  }).join(''),'Er zijn nog geen prijzen uitgereikt.');
 }
 function domestic15(){
+ if(page15==='Coëfficiënten')return coefficients(w);
  const ff=w.fixtures.filter(f=>f.type==='league'&&f.code===nation+'/'+div);
  const head=countries15()+'<h3>'+esc(nation)+'</h3>';
  if(page15==='Wachtkamer')return panel('Wachtkamer',head+cabinet32.entry('wait/'+nation)+(division(w,nation,4).length>=3?standingsHtml(standings(w,nation,4),4)+quiet('De kampioen promoveert rechtstreeks en de nummer twee speelt om promotie, onder voorbehoud van de licentiecontrole.'):waitingRoom(w,nation))+w.fixtures.filter(f=>f.type==='wait'&&f.code===nation||f.tie21==='wait:'+nation).map(fixtureRow).join(''));
@@ -4162,7 +4173,7 @@ function domestic15(){
  return competition();
 }
 function europe15(){
- if(page15==='Coëfficiënten')return panel('Coëfficiënten en tickets',coefficients(w));
+ if(page15==='Coëfficiënten')return coefficients(w);
  if(page15==='Winnaars')return panel('Europese winnaars',honours15('eu'));
  const picks=tabs15('cup15',euros.map((n,i)=>[i,['Champions','Europa','Conference'][i]]),cup15);
  const games=w.fixtures.filter(f=>f.type==='euro'&&+f.code===cup15),groups=w.euroGroups[cup15]||[];
@@ -5392,7 +5403,7 @@ async function careerAction(action,confirmed21=false,button=null){
  else if(k==='tactics'){await sheetTactics(v==='prep');return true}
  else if(k==='loanProgress12'){
   const item=outgoingLoans(w).find(({p})=>p.id===v);
-  if(item)modal(item.p.name,btn('contract27:'+item.p.id+':'+w.club,'Huurafspraken en contact','a21-film')+btn('story20:'+item.p.id,'Loopbaan','tiny')+modUiPlayerProfile.season12(w,item.p)+(item.t.outside42?quiet('De buitenlandse werkgever schat de inzet. Die telt niet als officiële minuten.'):btn('clubview:'+item.t.id,'Naar '+esc(item.t.name),'tiny')));
+  if(item)modal(item.p.name,btn('contract27:'+item.p.id+':'+w.club,'Huurafspraken en contact','a21-film')+btn('story20:'+item.p.id,'Loopbaan','tiny')+modUiPlayerProfile.season12(w,item.p)+(item.t.outside42?(item.p.growth12?.outside42?'':quiet('De buitenlandse werkgever schat de inzet. Die telt niet als officiële minuten.')):btn('clubview:'+item.t.id,'Naar '+esc(item.t.name),'tiny')));
   return true;
  }
  else if(k==='player'){

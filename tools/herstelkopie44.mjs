@@ -14,11 +14,38 @@ const hash=file=>createHash('sha256').update(readFileSync(file)).digest('hex');
 const analysis=hash(new URL(import.meta.url));
 const build=hash((process.env.SSL_SITE||'dist/site')+'/world/game-worker.js');
 const {world_finance:F,world_facilities:G,world_deals:D,world_market:M,world_competitions:K,
- world_recruitment:R,world_licence:V,core_players:P}=await engine();
+ world_recruitment:R,world_licence:V,world_coach_finance:CF,core_players:P}=await engine();
 const euro=x=>x==null?'':Math.round(x*1000);
 async function* lines(file,filter){
  const input=createReadStream(src+'/'+file).pipe(createGunzip());
  for await(const line of createInterface({input,crlfDelay:Infinity}))if(filter(line))yield JSON.parse(line);
+}
+// Separate a dated payment from a negative opening balance or closing
+// projection. Receipt estimates are cumulative at the individual due date.
+// A pending tender is reported separately and never booked as a signed cost.
+function paymentDates(w,t,plan=F.commitment42(w,t),p=null,terms={}){
+ const until=Math.max(17,F.shortTerm42(w,t).day??w.day);
+ const partial={rows:[plan.rows[0]],today:plan.today};
+ const calendar=F.paymentCalendar43(w,t,p,terms,partial,until)[0];
+ const hasReceivable=(w.globe20?.bills||[]).some(b=>b.from===t.id&&!b.estate22&&b.year<=w.year);
+ const dates=[];
+ for(const e of calendar.events){
+  if(e.kind==='opening'&&!e.due44)continue;
+  const claims=hasReceivable?(V.liquidClaims43(w,w.year,e.day,true).get(t.id)||0):0;
+  let hold=0;
+  for(const a of t.unpaid22||[])if(a.settlement34&&!CF.expired({year:w.year,day:e.day},a.settlement34))hold+=a.amount;
+  const bank=euro(e.cash+claims+hold);
+  dates.push({day:e.day,phase:e.kind,cash:euro(e.cash),possible:euro(claims),hold:euro(hold),bank});
+ }
+ const first=dates.find(e=>e.bank<0),low=dates.reduce((p,x)=>!p||x.bank<p.bank?x:p,null);
+ const gap=Math.max(0,-(low?.bank??0));
+ return {through:until,dates,first,low,gap};
+}
+function forecastAfter(w,t,p=null,terms={},preview=null){
+ const plan=preview??F.commitment42(w,t,p,terms),test=paymentDates(w,t,plan,p,terms);
+ return {na_voorstel:euro(plan.rows[0].cash),volgend_begin:euro(plan.rows[1]?.dayOne44),
+   volgend_slot:euro(plan.rows[1]?.cash),piek_na:test.gap,dag_piek_na:test.gap?test.low.day:'',
+   eerste_tekort_na:test.first?.day??'',eerste_post_na:test.first?.phase??''};
 }
 const rows=[];
 const all=readdirSync(src);
@@ -41,6 +68,8 @@ for(let year=1;year<=10;year++){
   const id=r[3],stage=r[2],day=r[1];if(r[0]!==year)continue;
   if(r[8]>=3||r[14]||r[9]||r[10]<5||r[5]||r[6]||r[4]<0)threat.add(id);
   if(r[8]>=3)choose(id,'beperking',day);
+  if(r[5]||r[6])choose(id,'loon open',day,{observed:euro(r[5]+r[6])});
+  if(r[12]!=null){choose(id,'hersteltermijn',day);threat.add(id)}
   if(r[9]&&stage==='registration'||stage==='registration'&&r[10]<=5)choose(id,'inschrijving',day);
   if(r[14])choose(id,'uitspraak',day);
  }
@@ -48,6 +77,11 @@ for(let year=1;year<=10;year++){
   if(r.year!==year)continue;
   if(r.event==='sale'&&r.ok){choose(r.id,'verkoop',r.day,{kind:r.before.kind});threat.add(r.id)}
   if(r.deadline){choose(r.id,'hersteltermijn',r.day);threat.add(r.id)}
+ }
+ for await(const e of lines('journaal-'+year+'.jsonl.gz',line=>line.includes('"key":"principal20"'))){
+  if(e.year===year&&e.event==='flow'&&e.amount>0&&['saleDay9','takeLoan44','agree11'].includes(e.phase)){
+   choose(e.id,e.phase==='agree11'?'omzetting':'opname',e.day,{draw:euro(e.amount)});threat.add(e.id);
+  }
  }
  const finished=deserialize(readFileSync(done));
  assert.equal(finished.build,build);
@@ -85,6 +119,8 @@ for(let year=1;year<=10;year++){
    if(!t||t.insolvent22)continue;
    const report=V.report11(w,t),plan=F.commitment42(w,t),calendar=F.paymentCalendar43(w,t,null,{},plan);
    const earliest=calendar.find(x=>x.first),entry=R.registration43(w,t);
+   const pay=paymentDates(w,t,plan),offers=F.liveOffers44(w,t);
+   const adv=w.day>=3?F.workingAdvice44(w,t):null;
    const common={S:year,id,club:t.name,aanleiding:event,feitelijke_dag:day,kopie_dag:w.day,verschil_dagen:day-w.day,
     bestand:file,kas:euro(t.cash),achterstand:euro(report.arrears),verplicht:euro(F.dueNow42(w,t)),
     toezicht:report.level,ban:+!!V.banned(t,w.year),dekking:euro(report.recovery43.total),eigendom:entry.owned.length,
@@ -93,7 +129,13 @@ for(let year=1;year<=10;year++){
     gedekt:+!!report.liquidity44?.backed,dekking_tussentijds:euro(report.current44?.total),
     advies:report.liquidity44?.reason||'',bouwdepot:euro(report.recovery43.cancel44),
     verwacht_fit:entry.available,inschrijfjaar:entry.year,eerste_tekort:earliest?'S'+earliest.year+' d'+earliest.first.day:'',
-    geraamd_slot:euro(plan.rows[0].cash),feitelijk_gebouw:item.kind||'',feitelijke_reden:item.reason||'',varianten:item.offers??''};
+    geraamd_slot:euro(plan.rows[0].cash),volgend_begin_voor:euro(plan.rows[1]?.dayOne44),volgend_slot_voor:euro(plan.rows[1]?.cash),
+    betaaldagen_tm:pay.through,eerste_betalingsgat:pay.first?.day??'',eerste_post:pay.first?.phase??'',
+    piek_voor:pay.gap,dag_piek:pay.gap?pay.low.day:'',verwacht_op_betaaldag:pay.low?.cash,
+    vorderingen_op_piek:pay.low?.possible,uitstel_op_piek:pay.low?.hold,
+    betaalpad:pay.dates.map(r=>[r.day,r.phase,r.cash,r.possible,r.hold,r.bank].join('/')).join(' '),
+    ongetekende_biedingen:euro(offers.held),extra_weekloon_bij_akkoord:euro(offers.heldPay),termijn_bij_akkoord:euro(offers.heldLater),
+    werkadvies:adv?euro(adv.amount):null,gemeten_opname:item.draw,gemeten_loon_open:item.observed,feitelijk_gebouw:item.kind||'',feitelijke_reden:item.reason||'',varianten:item.offers??''};
    const add=(choice,ok,reason,extras={})=>data.push({...common,keuze:choice,uitvoerbaar:+!!ok,bezwaar:reason||'',...extras});
    if(item.player){
     const p=t.roster.find(p=>p.id===item.player),info={speler:item.player,naam:p?.name,oud_weekloon:p&&euro(P.wage(p))};
@@ -106,9 +148,15 @@ for(let year=1;year<=10;year++){
     const q=(decision.retain||decision.bridge)&&D.renewPlan20(w,t,p,decision,undefined,review);
     const why=review.fundingReason||review.refusedReason||review.exitReason||
       review.variants44.find(z=>z.reason)?.reason||review.variants44.at(-1)?.decision||'Bestuur verkiest vertrek';
-    const latest=review.variants44.find(z=>z.decision==='possible');
+    // A repriced offer without a signing bonus may have beaten the first
+    // affordable one. Price only the returned proposal.
+    const renewal=deal=>{
+     const terms={...deal,renew:true};
+     const pressure=F.payPressure44(w,t,p,terms);
+     return {...forecastAfter(w,t,p,terms),extra_betaaldruk:euro(pressure?.extra??0),dag_extra:pressure?.day};
+    };
     add('bestuursvoorstel',q,q?'':why,{...info,looptijd:q?.years,weekloon:euro(q?.weekly),tekengeld:euro(q?.fee),
-      onderzochte_pakketten:review.variants44.length,na_voorstel:euro(latest?.balances?.[0]?.[1])});
+      onderzochte_pakketten:review.variants44.length,...(q?renewal(q):{})});
     // Ask the normal agent for a short plain contract. No access to
     // confidential reservation wages or to another employer's private offer.
     const quote=D.proposal(w,t,p,t,2);
@@ -116,7 +164,7 @@ for(let year=1;year<=10;year++){
     const reply=deal?.willing&&D.response42(w,t,p,deal,deal.weekly);
     const check={},permit=reply?.agreed&&D.renewPermit11(w,t,p,deal.fee,deal.weekly,deal,check);
     const conditions={...info,looptijd:2,weekloon:euro(deal?.weekly),tekengeld:euro(deal?.fee),speler_akkoord:+!!reply?.agreed,
-       kas_akkoord:+!!permit?.ok,na_voorstel:euro(check.plan?.rows[0]?.cash),volgend_slot:euro(check.plan?.rows[1]?.cash)};
+       kas_akkoord:+!!permit?.ok,na_voorstel:euro(check.plan?.rows[0]?.cash),volgend_slot:euro(check.plan?.rows[1]?.cash),...(permit?.ok?renewal(deal):{})};
     // An acceptable quote is not a signature. Exercise a genuine last-day
     // club review separately when this is an actual decision on that date.
     add('twee jaar zonder tekengeld',permit?.ok,deal?.reason||permit?.reason||(!reply?.agreed?'Geen akkoord speler':''),conditions);
@@ -124,21 +172,45 @@ for(let year=1;year<=10;year++){
      const u=copy(),club=u.teams[id],player=club.roster.find(v=>v.id===item.player);
      M.finalReview42(u,club,new Set([player.id]));
      add('slotronde',player.contract>1,player.contract>1?'':'Geen handtekening',
-      {...info,looptijd:player.contract,weekloon:euro(P.wage(player)),kas_na:euro(club.cash),na_voorstel:euro(F.commitment42(u,club).rows[0].cash)});
+      {...info,looptijd:player.contract,weekloon:euro(P.wage(player)),kas_na:euro(club.cash),...forecastAfter(u,club)});
     }
     continue;
+   }
+   // The ordinary loan and the restructuring agreement have different
+   // admission rules. Never combine either draw with another on one copy.
+   const tested=new Set([adv?.amount,Math.ceil(pay.gap/1000)]);
+   for(const amount of tested)if(amount>0){
+    const q=F.loanQuote44(w,t,amount);
+    const info={aanvraag:euro(amount),limiet:euro(q.limit),looptijd:q.term,rente:euro(q.totalInterest),
+     eerste_rente:euro(q.interest),eerste_aflossing:euro(q.due),laagste_jaarslot_bank:euro(q.bankLow),
+     weigering_jaar:q.refusal?.year,weigering_dag:q.refusal?.day,weigering_saldo:euro(q.refusal?.cash)};
+    if(!q.serviceable){add('banklening',false,q.reason,info);continue}
+    const u=copy(),club=u.teams[id];
+    assert.ok(F.takeLoan44(u,club,amount,true));
+    add('banklening',true,'',{...info,kas_na:euro(club.cash),schuld_na:euro(club.debt20),
+     achterstand_na:euro((club.playerDue11||0)+(club.salaryDue22||0)),...forecastAfter(u,club)});
+   }
+   const exit=G.serviceTerms44(w,t);
+   if(exit){
+    const info={afkoop:euro(exit.fee),besparing_per_jaar:euro(exit.saving),besparing_resterend:euro(exit.remaining)};
+    if(exit.reason)add('afkoop bestaande service',false,exit.reason,info);
+    else{
+     const u=copy(),club=u.teams[id];
+     assert.ok(G.endService44(u,club));
+     add('afkoop bestaande service',true,'',{...info,kas_na:euro(club.cash),...forecastAfter(u,club)});
+    }
    }
    const loan=F.agree11(w,t);
    if(loan.ok){
     const u=copy(),club=u.teams[id],agreement=F.agree11(u,club,true);
     assert.ok(agreement.ok);
-    add('krediet',true,'',{kas_na:euro(club.cash),achterstand_na:euro((club.playerDue11||0)+(club.salaryDue22||0)),
-     schuld_na:euro(club.debt20),na_voorstel:euro(F.commitment42(u,club).rows[0].cash)});
-   }else add('krediet',false,loan.reason);
+    add('omzetting',true,'',{aanvraag:euro(loan.amount),rente:euro(loan.totalInterest),looptijd:loan.term,kas_na:euro(club.cash),achterstand_na:euro((club.playerDue11||0)+(club.salaryDue22||0)),
+     schuld_na:euro(club.debt20),...forecastAfter(u,club)});
+   }else add('omzetting',false,loan.reason);
    const local=copy(),team=local.teams[id];
    const changes=[G.setPolicy(local,team,-1),G.setSupport(local,team,'medical',-1),G.setSupport(local,team,'academy',-1)];
    add('bezuinigen',changes.includes(true),changes.includes(true)?'':'Al zuinig of dit jaar vastgelegd',{
-    na_voorstel:euro(F.commitment42(local,team).rows[0].cash),aanpassing:changes.map(Number).join(',')});
+    ...forecastAfter(local,team),aanpassing:changes.map(Number).join(',')});
    if(w.day<=17){
     const alternative=K.registrationBudget43(w,t);
     if(alternative&&!alternative.later)add('inschrijvingsraming',entry.available>=5&&entry.venue,
@@ -152,14 +224,14 @@ for(let year=1;year<=10;year++){
     assert.ok(G.cancel(u,club,b.kind));
     F.settlePlayers11(u,club);D.settleSalary22(u,club);
     add('opzeggen '+b.kind,true,'',{ontvangst:euro(q.refund),kas_na:euro(club.cash),
-      achterstand_na:euro((club.playerDue11||0)+(club.salaryDue22||0)),na_voorstel:euro(F.commitment42(u,club).rows[0].cash)});
+      achterstand_na:euro((club.playerDue11||0)+(club.salaryDue22||0)),...forecastAfter(u,club)});
    }
    for(const k of Object.keys(G.buildings)){
     const terms=G.saleTerms11(w,t,k);if(!terms)continue;
     const u=copy(),club=u.teams[id];
     assert.ok(G.emergencySale(u,club,k));
     const facts=()=>({ontvangst:euro(terms.sale),kas_na:euro(club.cash),achterstand_na:euro((club.playerDue11||0)+(club.salaryDue22||0)),
-      na_voorstel:euro(F.commitment42(u,club).rows[0].cash),onderhoud_na:euro(club.facilities.maintenance),plaatsen_na:G.seats(club)});
+      ...forecastAfter(u,club),onderhoud_na:euro(club.facilities.maintenance),plaatsen_na:G.seats(club)});
     add('verkoop '+k,true,'',facts());
     if(k==='stand'){
      const p=G.serviceTerms44(u,club);

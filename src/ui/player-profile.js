@@ -130,14 +130,22 @@ function trend(p){
  dots.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="3" fill="#9dffdb"/><text x="'+x+'" y="'+(y-9)+'" text-anchor="middle" fill="#edf8ff">'+values[i]+'</text>').join('')+
  '<text x="12" y="101" fill="#bed0dd">Start S'+rows[0].year+'</text><text x="288" y="101" text-anchor="end" fill="#bed0dd">Nu</text></svg></div>';
 }
+function employer44(w,id){
+ if(w.teams[id])return w.teams[id];
+ if(typeof id!=='string'||!id.startsWith('ext'))return;
+ const t=w.globe20?.nations?.['n'+id.slice(3)]?.employer42;
+ if(t?.id===id)return t;
+}
+const estimated44=n=>n>0?minuteText21(n)+'′ geschat in het buitenland':'';
 function season12(w,p){
  const start=baseline(w,p),d=gain12(w,p),rows=p.development||[],s=current(w,p),t=w.teams[w.club];
  const mentor=t?.roster.find(x=>x.id===p.rel21?.mentor);
- const loan=w.teams[s.loan]||p.loan&&Object.values(w.teams).find(t=>t.roster.includes(p));
+ const loan=employer44(w,s.loan)||p.loan&&(Object.values(w.teams).find(t=>t.roster.includes(p))||
+  Object.values(w.globe20?.nations||{}).find(n=>n.depth21?.includes(p))?.employer42);
  const past=rows.slice().reverse().map(v=>{
-  const team=w.teams[v.loan||v.club];
+  const team=employer44(w,v.loan||v.club);
   return '<div class="year12">'+line('Seizoen '+v.year,v.before+' → '+v.after)+
-  '<small>'+[v.loan?'Huur'+(v.loanMinutes!=null?' · '+minuteText21(v.loanMinutes)+'′ bij':''):'',team?.name,v.minutes!=null?minuteText21(v.minutes)+'′ club':(v.starts||0)+' deelnames',v.intl?minuteText21(v.intl)+'′ interland':''].filter(Boolean).map(esc).join(' · ')+'</small>'+
+  '<small>'+[v.loan?'Huur'+(v.loanMinutes!=null&&!team?.outside42?' · '+minuteText21(v.loanMinutes)+'′ bij':''):'',team?.name,v.minutes!=null?minuteText21(v.minutes)+'′ club':(v.starts||0)+' deelnames',v.intl?minuteText21(v.intl)+'′ interland':'',estimated44(v.outside42)].filter(Boolean).map(esc).join(' · ')+'</small>'+
   (v.delta?'<div class="dif12">'+fields.map(([,label],i)=>'<span>'+label+' '+delta(v.delta[i])+'</span>').join('')+'</div>':'')+
   (v.reasons?.length?note(v.reasons.join(' · ')):'')+'</div>'
  }).join('');
@@ -146,7 +154,8 @@ function season12(w,p){
  return '<div class="growth12">'+line('Rating dit seizoen',overall(p)+(d==null?'':' ('+change(d)+')'))+track+
  (start?'':note('Nog geen beginmeting voor dit seizoen.'))+
  cells([['Club',minuteText21(clubMinutes(w,p))+'′'],['Interlands',s.intl!=null?minuteText21(s.intl)+'′':!w.day?'0′':'–'],['Clubduels',p.seasonStats?.year===w.year?p.seasonStats.games||0:0]])+
- (loan?note('Bij '+loan.name+' · '+minuteText21(s.loanMinutes||0)+' minuten op huurbasis. De totalen hierboven omvatten het hele seizoen.'):'')+
+ (s.outside42>0?note(estimated44(s.outside42)+'. Dit zijn geen officiële clubminuten.'):'')+
+ (loan?note(loan.outside42?'Op huurbasis bij '+loan.name+'.':'Bij '+loan.name+' · '+minuteText21(s.loanMinutes||0)+' minuten op huurbasis. De totalen hierboven omvatten het hele seizoen.'):'')+
  (mentor?line('Mentor',mentor.name):'')+
  (s.extra?.some(Boolean)?note((p.school29?'Extra training in sessies · ':'Extra sessies · ')+fields.map(([,label],i)=>s.extra[i]?label.toLowerCase()+' '+s.extra[i].toLocaleString('nl-NL',{maximumFractionDigits:1}):'').filter(Boolean).join(' · ')):'')+
  '</div>'+projection(w,p)+
@@ -155,9 +164,9 @@ function season12(w,p){
 function archive12(w,l){
  const rows=l.progress12?.filter(r=>r[3]?.length===4);
  if(!rows?.length)return '';
- return fold('Ontwikkeling per seizoen',rows.slice().reverse().map(([year,club,loan,attrs,diff,minutes,intl])=>
+ return fold('Ontwikkeling per seizoen',rows.slice().reverse().map(([year,club,loan,attrs,diff,minutes,intl,outside])=>
   '<div class="year12">'+line('Seizoen '+year,'Rating '+Math.round(attrs.reduce((a,b)=>a+b)/4))+
-  '<small>'+[loan?'Huur':'',w.teams[loan||club]?.name,minuteText21(minutes||0)+'′ club',intl?minuteText21(intl)+'′ interland':''].filter(Boolean).map(esc).join(' · ')+'</small>'+
+  '<small>'+[loan?'Huur':'',employer44(w,loan||club)?.name,minuteText21(minutes||0)+'′ club',intl?minuteText21(intl)+'′ interland':'',estimated44(outside)].filter(Boolean).map(esc).join(' · ')+'</small>'+
   '<div class="dif12">'+fields.map(([,label],i)=>'<span>'+label+' '+attrs[i]+' '+delta(diff?.[i])+'</span>').join('')+'</div></div>').join(''));
 }
 function rosterRow12(w,t,p,i,mode){

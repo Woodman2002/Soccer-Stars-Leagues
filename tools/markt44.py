@@ -89,7 +89,7 @@ def reduce_year(year):
     # Cache only the rows of the completed year and arrivals at the next opening.
     source = src / f'season-{year}-events.jsonl.gz'
     log = src / f'herstel-{year}.jsonl.gz'
-    fingerprint = [source.stat().st_size, source.stat().st_mtime_ns, log.stat().st_size, log.stat().st_mtime_ns]
+    fingerprint = [2, source.stat().st_size, source.stat().st_mtime_ns, log.stat().st_size, log.stat().st_mtime_ns]
     target = cache / f'{year}.json.gz'
     if target.exists():
         result = load(target)
@@ -98,7 +98,7 @@ def reduce_year(year):
     print('Markt S' + str(year), flush=True)
     stats, dates = defaultdict(Counter), defaultdict(dict)
     seen, attention, last = defaultdict(set), defaultdict(dict), {}
-    labels = ['entry', 'packages', 'priors', 'races', 'loans', 'free', 'regular', 'ends', 'renew', 'exits']
+    labels = ['entry', 'packages', 'priors', 'races', 'loans', 'free', 'regular', 'ends', 'renew', 'exits', 'pressure']
     data = {label: [] for label in labels}
     data['fingerprint'] = fingerprint
     opening = load(src / f'season-{year}-opening.json.gz')
@@ -111,7 +111,7 @@ def reduce_year(year):
             e = json.loads(line)
             if e['year'] == year:
                 pids = [p for p, contract, injury, suspended, owner, slot in e['roster']
-                        if contract and owner != e['id'] and (injury or 0) <= e['day'] and (suspended or 0) <= e['day']]
+                        if slot is None and (contract or 0) > 0 and owner != e['id'] and (injury or 0) <= e['day'] and (suspended or 0) <= e['day']]
                 data['entry'].append([e['id'], e['day'], e.get('watch'), pids, e['pending'], e.get('venues')])
     for n in (year, year + 1):
         with gzip.open(src / f'season-{n}-events.jsonl.gz') as stream:
@@ -126,6 +126,9 @@ def reduce_year(year):
                     data['ends'].append(e)
                     continue
                 if e['year'] != year:
+                    continue
+                if event == 'payment-risk44':
+                    data['pressure'].append(e)
                     continue
                 if 'squad' in e:
                     # A batch arrival is not an isolated change. Keep the complete
@@ -276,6 +279,7 @@ repeat_buys = []
 estimates = []
 exits = []
 timing = []
+seen_risk = set()
 transfers = {}
 terms = {}
 first_contact = {}
@@ -304,6 +308,19 @@ for y in years:
                        short(opening['bench'][2:]), short(opening['injuries']), day, short(people), watch, pending, venues,
                        short(sorted(set(predicted)-set(people))) if day is not None else None,
                        short(sorted(set(people)-set(predicted))) if day is not None else None])
+    for e in data['pressure']:
+        # A negotiation can compare one proposal more than once.
+        # Distinguish the day of the decision from the day of the peak.
+        assert e['day'] <= e['first'] <= e['peakDay']
+        assert e['extra'] > 0 and abs(e['peak'] - e['without'] - e['extra']) < .0001
+        key = tuple(sorted(e.items()))
+        if key in seen_risk:
+            continue
+        seen_risk.add(key)
+        timing.append([y, e['day'], e['club'], label(e['club']), e['player'], e['route'], e.get('risk'), e.get('finance'),
+                       eur(e['cash']), eur(e['fee']), eur(e.get('weekly')), e.get('role'), e.get('years'), e.get('share'),
+                       e.get('mandatory'), eur(e.get('instalment', 0)), e.get('start'), e['first'], e['peakDay'],
+                       eur(e['without']), eur(e['extra']), eur(e['peak']), e['penalty'], eur(e['reserved']), eur(e['reservedPay'])])
     for e in data['packages']:
         variants = e['alternatives']
         chosen = set(e.get('chosen', []))
@@ -317,7 +334,7 @@ for y in years:
                              candidate.get('day'), eur(candidate.get('cash')), eur(candidate.get('withoutEntry')),
                              ' / '.join(f'{r[0]} {r[1]} {eur(r[2])} {eur(r[3])} {r[4]} {eur(r[5])}' for r in opts),
                              eur(candidate.get('firstPay')), eur(candidate.get('promotion')),
-                             ' / '.join(f"{r['day']} {eur(r['fee'])}" for r in candidate.get('payments', [])), candidate.get('warning')])
+                             ' / '.join(f"{r['day']} {eur(r['fee'])}" for r in candidate.get('payments', [])), candidate.get('warning'), eur(e.get('heldLater', 0))])
     for e in data['loans']:
         loan = e['options'][0]
         other = e['choices'][0] if e['choices'] else [None] * 6
@@ -406,7 +423,8 @@ for y in years:
                                 contact.get('reason'), contact.get('bid'), offer.get('day'), offer.get('held')])
 write('trechter', 'seizoen club naam divisie eigen verbod niveau contact verkenning uniek positief herhaald gelijk gelijk_en_zelfde_kas nee_naar_ja speler loon budget toestemming eigenaar tot_17 ja_tot_17 koop_vrij_bod_tot_17 koopbod vrij_bod voorcontract_bod extern_bod aankomsten tot_17_aankomsten daarvan_inzetbaar inschrijfdag inzetbare_selectie toezicht_dan eerste_toets laatste_toets', funnel)
 write('inschrijving', 'seizoen club naam prognose_jaar locatie vijf eerste_twee_overig overige_bank afwezig dag beschikbaar toezicht wacht opstal alsnog_afwezig erbij', panels)
-write('plan', 'seizoen dag club naam kas eerder_besproken eerder_weekloon kandidaten vergelijkingen pakket gekozen uitvoerbaar obstakel loon tekengeld_en_directe_sommen latere_sommen ruimte volgend_betaalmoment eindsaldo zonder_deelname_en_bij_tegenvallers speler_werkgever_loon_tekengeld_jaren_som eerste_loonbetaling bij_promotie dag_en_garantie bestuurswaarschuwing', packages)
+write('plan', 'seizoen dag club naam kas eerder_besproken eerder_weekloon kandidaten vergelijkingen pakket gekozen uitvoerbaar obstakel loon tekengeld_en_directe_sommen latere_sommen ruimte volgend_betaalmoment eindsaldo zonder_deelname_en_bij_tegenvallers speler_werkgever_loon_tekengeld_jaren_som eerste_loonbetaling bij_promotie dag_en_garantie bestuurswaarschuwing eerder_later', packages)
+write('betaalrisico', 'seizoen dag club naam speler soort risico financieel kas direct weekloon rol jaren aandeel plicht later start eerst piekdag zonder extra tekort aftrek gereserveerd gereserveerd_per_week', timing)
 write('huurkeuze', 'seizoen dag club naam huuropties voorkeur_huur andere_opties speler eigenaar huursom aandeel score schatting zekerheid minuten_thuis minuten_huur alternatief van koopsom weekloon score_alternatief huur', loans)
 write('besluit', 'seizoen dag speler route bieders geldig dagen_geldig winnaar club gelijktijdig_geldig overige', races)
 write('voorcontract', 'seizoen dag speler van werkgever naar nieuwe_werkgever tekengeld weekloon jaren afloop eindseizoen einddag betrokken_club overeenkomend_contractlog', pre)

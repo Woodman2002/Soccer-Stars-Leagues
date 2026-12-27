@@ -376,7 +376,7 @@ function afterPlaying26(w,p,t,l){
 function retire20(w,p,t){
  const g=w.globe20;if(!g||!p.life20)return;
  const l=p.life20;modWorldDeals.relations21.archive(p,w);
- if(p.development?.length)l.progress12=p.development.map(d=>[d.year,d.club,d.loan,d.attrs,d.delta,d.minutes,d.intl]);
+ if(p.development?.length)l.progress12=p.development.map(d=>[d.year,d.club,d.loan,d.attrs,d.delta,d.minutes,d.intl,...(d.outside42>0?[d.outside42]:[])]);
  const candidate=afterPlaying26(w,p,t,l);
  // The index already owns the counters. Keep the payload lazy and exclude
  // transient negotiation, form, injury and staff state.
@@ -386,7 +386,7 @@ function retire20(w,p,t){
   school29:p.school29,departure42:p.mood17?.departure42,outside:l.outside,job29:l.job29,detail21:l.detail21,progress12:l.progress12,min:l.min,end26:w.year,endDay44:w.day,aug16:w.aug16||undefined,
   character26:character20(p),role26:p.profile,coach26:candidate?1:undefined,pacts34:l.pacts34};
  if(!archive.progress12?.length)archive.final26=attributes12(p);
- g.retired.push([p.id,p.name,p.nat,p.age,l.peak,l.gp,l.goals,l.caps,t?.id||l.first,JSON.stringify(archive)]);
+ g.retired.push([p.id,p.name,p.nat,p.age,l.peak,l.gp,l.goals,l.caps,t?.id||p.prior20?.club||l.first,JSON.stringify(archive)]);
  if(!l.outside&&(l.gp>=90||p.icon20))news20(w,'Loopbaan',p.name+' stopt na '+l.gp+' clubduels en '+l.caps+' interlands.',t?.id,p.id);
  if(candidate)g.coaches.push(candidate);
 }
@@ -1256,8 +1256,24 @@ function renewPlan20(w,t,p,decision,pending41,review){
   });
   if(!deal?.willing){obstacle('refused',deal?.reason);continue}
   if(review)review.offers=(review.offers||0)+1;
-  deal=bid42(w,t,p,deal,p,{urgency:Number(p.contract===1&&decision.starter),renew:true,owner:t.id,pending41});
-  if(affordable(deal))return deal;
+  const bid={urgency:Number(p.contract===1&&decision.starter),renew:true,owner:t.id,pending41};
+  deal=bid42(w,t,p,deal,p,bid);
+  const ok=affordable(deal);
+  // An affordable advance can still displace a pay run. Ask the same
+  // agent to reprice the same job and clauses without it. A counter can
+  // change terms, so check the new agreement and its full cost again.
+  if(deal?.fee>0&&(!ok||modWorldFinance.payPressure44(w,t,p,{...deal,renew:true}))){
+   const base=deal.years===years&&deal.role===next?quote:proposal(w,t,p,t,deal.years,deal.role,undefined,pending41);
+   const revised=negotiate20(w,t,p,base,{...deal.options20,sign28:0});
+   if(review?.variants44)review.variants44.push(variant={years:deal.years,role:deal.role,noAdvance:true});
+   if(revised?.willing){
+    if(review)review.offers=(review.offers||0)+1;
+    const other=bid42(w,t,p,revised,p,bid);
+    if(affordable(other)&&(!ok||continuity42(w,t,p,decision,other).margin>
+                            continuity42(w,t,p,decision,deal).margin))return other;
+   }else obstacle('refused',revised?.reason);
+  }
+  if(ok)return deal;
   if(decision.shortage>0)alternatives.push({quote,conditional});
  }
  // When the usual packages fail and the club needs cover, try a plain
@@ -1449,8 +1465,9 @@ function continuity42(w,t,p,d,offer){
  const replacement=Math.max(0,stake)*price/(price+52*contract*effective);
  const protection=replacement*d.insight*(b.finance+b.growth);
  const value=job+urgency+service*b.youth+saving*(1+b.finance)+protection;
- const wait=squeeze*(1+b.finance-b.risk/2)+decline+b.patience*(1-freeSoon);
- return {value,wait,margin:value-wait}
+ const timing=modWorldFinance.payPressure44(w,t,p,offer.renew?offer:{...offer,renew:true});
+ const wait=squeeze*(1+b.finance-b.risk/2)+decline+b.patience*(1-freeSoon)+(timing?.penalty??0);
+ return {value,wait,margin:value-wait,timing}
 }
 function planWindow20(w){
  if(!w.globe20||w.finished)return;
@@ -2643,6 +2660,11 @@ function loanSearch42(w){
   if(!answer?.willing)return null;
   const review=L.review42(w,t,buyer,p,prospect);
   review.depth=depth;review.need=need;review.held=options?.held||0;
+  // held can include payroll already in the calendar. Only concurrent
+  // bids are an extra commitment there, with their own weekly amount.
+  review.heldBids=options?.heldBids;
+  review.heldPay=options?.heldPay;
+  review.delayedPay=options?.delayedPay;
   const funds=R.spending44(buyer,depth,w)-modWorldFinance.dueNow42(w,buyer)-(options?.held||0);
   const also=options?.choices;
   if(also?.length){

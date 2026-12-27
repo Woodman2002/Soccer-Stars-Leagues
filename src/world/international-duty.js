@@ -62,6 +62,7 @@ function prepareDuty(w){
    camp.squads[id]=squad;
   }
   camp.members=members;
+  postpone44(w,camp.end,messages);
   return messages
  }
  const [start,end]=window;
@@ -77,17 +78,22 @@ function prepareDuty(w){
  const club=w.teams[w.club],ours=[...club.roster,...(club.intake14?.players||[])].filter(p=>awayOnDuty(w,p));
  (w.calls15??=[]).unshift({year:w.year,aug16:!!w.aug16,start,end,players:ours.map(p=>({id:p.id,name:p.name,nat:p.nat}))});w.calls15=w.calls15.slice(0,12);
  if(ours.length)messages.push('Op interlandreis · '+ours.map(p=>p.name).join(', '));
+ postpone44(w,end,messages);
+ return messages;
+}
+// A late replacement or a change of employer can leave a different club
+// short. A postponed match is outside this window on subsequent checks.
+function postpone44(w,end,messages){
  for(const f of w.fixtures){
-  if(f.sc||f.type!=='league'||f.day<w.day||f.day>end)continue;
+  if(f.sc||f.withdrawn22||f.type!=='league'||f.day<w.day||f.day>end)continue;
   const affected=[w.teams[f.h],w.teams[f.a]].find(t=>needsPostponement(w,t));
   if(!affected)continue;
   const ids=[f.h,f.a];
   let day=end+2;
   while(w.fixtures.some(other=>other!==f&&Math.abs(other.day-day)<2&&[other.h,other.a].some(id=>ids.includes(id))))day++;
-  f.originalDay=f.day;f.day=day;f.postponedFor=affected.id;
+  f.originalDay??=f.day;f.day=day;f.postponedFor=affected.id;
   if(ids.includes(w.club))messages.push('Competitieduel uitgesteld · '+affected.name+' mist internationals. Zie de nieuwe datum in je kalender.');
  }
- return messages;
 }
 
 return {awayOnDuty,needsPostponement,prepareDuty};

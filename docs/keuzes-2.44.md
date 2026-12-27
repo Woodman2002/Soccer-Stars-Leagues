@@ -41,3 +41,17 @@ Onder **Scouting** en **Transfers** staan gevolgde jeugdspelers apart van profs.
 Bij **Tactiek → Vorm testen** vergelijkt de staf je opstelling met varianten. Je kunt een advies naast je neerleggen, uitproberen, aanpassen of terugdraaien. De oefening kost geen speeldag. Een goed oefenresultaat geeft geen garantie voor de volgende wedstrijd.
 
 Ook als bondscoach kun je tussen twee interlands je basis, bank en formatie veranderen. Je kiest uit de beschikbare spelers van de bestaande toernooigroep.
+
+## Wanneer speel ik in Europa?
+
+Onder **Competities → Coëfficiënten** staat hoeveel plaatsen je dit seizoen kunt verdienen. De eerste datum hoort bij de afgesloten ranglijst. De tweede is het seizoen waarin je voor die plaatsen speelt. De derde is het seizoen waarin de geplaatste clubs Europa in gaan.
+
+Staat Nederland na 2026/27 bijvoorbeeld bij de eerste twee landen, dan zijn er in 2027/28 drie Champions League-plaatsen, één Europa League-plaats en één Conference League-plaats te verdienen. De vijf clubs spelen in 2028/29 Europees. Een daling tijdens 2027/28 verandert die vijf plaatsen niet meer. In een nieuwe carrière begint het Europese programma pas in 2027/28. Tot dan geldt de startlijst.
+
+De bekerwinnaar krijgt de Europa League-plaats, ook vanuit een lagere divisie. Speelt de winnaar al Champions League, dan krijgt de hoogst geëindigde club zonder Europees ticket de Europa League-plaats. Daarna gaat de eerstvolgende naar de Conference League. Bij de onderste twee landen is er één Champions League-plaats. Wint nummer 4 de beker, dan spelen de kampioen, nummer 4 en nummer 2 Europees. Wint de kampioen de beker, dan spelen de eerste drie Europees.
+
+Onder de lijst kun je de vijf jaren, de voorlopige stand en de tv-markt bekijken. Bij 1,00 ontvangt een club in de hoogste divisie gemiddeld evenveel vast tv-geld als het gemiddelde van de acht competities. Je eigen afrekening toont hoeveel voor de club overblijft na een eventuele afspraak met een investeerder.
+
+## Kan ik me die extra speler veroorloven?
+
+Controleer ook de dagen vóór je volgende inkomsten. Een speler zonder transfersom verdient nog steeds loon. Een premie bij ondertekening gaat direct van je rekening. Kijk bij een waarschuwing op welke dag het geld opraakt. Je kunt zelf beoordelen of een andere loonafspraak, een verkoop, wachten of het risico nemen bij jouw plan past. Na een betaalde scoutingsopdracht kan de ruimte voor een contract kleiner zijn.

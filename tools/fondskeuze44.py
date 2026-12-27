@@ -32,15 +32,33 @@ def read(day,when):
 before,after,last=read(3,'vóór dag'),read(3,'na verkoop'),read(10,'na verkoop')
 assert all(before[q['id']]['risk']==q['riskChoice'] for q in offers)
 assert {x[0] for x in contracts}=={k for k,q in last.items() if q['status']=='signed'}
-assert {x[0] for x in contracts}^{q['id'] for q in offers if q['paid']}=={'c220','c223'}
-assert eur(after['c223']['cash']-before['c223']['cash'])==137000
-assert len(before['c223']['candidates'])==1+len(after['c223']['candidates'])
-assert [r[1] for r in before['c223']['candidates'] if r not in after['c223']['candidates']]==['Jelle Mertens']
-assert before['c223']['risk']=='rechten' and last['c223']['status']=='refused'
-assert before['c220']['risk']=='wachten' and last['c220']['day']==10 and last['c220']['status']=='signed'
-assert before['c220']['forecast']>0 and last['c220']['forecast']<0
+# A fixed number of reversals says nothing about the correctness of a
+# contract. Reconcile all parties, including refusals and expired offers.
+parties={q['id'] for q in offers}
+assert len(parties)==len(offers)
+assert set(before)==set(after)==set(last)==parties
+assert len({r[0] for r in contracts})==len(contracts)
+for stage in stages['audit']:
+ people=stage['clubs']
+ assert len(people)==len(parties) and {q['id'] for q in people}==parties
+ for q in people:
+  assert eur(q['amount'])==eur(before[q['id']]['amount'])
+  if q['status'] in {'signed','refused'}:
+   final=last[q['id']]
+   assert q['status']==final['status'] and q.get('day')==final.get('day')
+assert all(q['status'] in {'signed','refused'} for q in last.values())
+assert all((q['risk']=='rechten')==(q['status']=='signed') for q in after.values())
 actual=Counter(q['risk'] for q in after.values())
-assert actual['rechten']==26 and actual['wachten']==12
+changed=[]
+for key,old in before.items():
+ q=after[key]
+ final=last[key]
+ if (old['risk']=='rechten')==(final['status']=='signed') and q['risk']==old['risk']:continue
+ names={r[0] for r in q['candidates']}
+ exit_names=[r[1] for r in old['candidates'] if r[0] not in names]
+ move=' Op die marktdag vertrok '+', '.join(exit_names)+'.' if exit_names else ''
+ end='tekende op dag '+str(final['day'])+' voor '+money(final['amount']) if final['status']=='signed' else 'sloeg het aanbod af'
+ changed.append(f"**{old['name']}**. Vóór de markt koos het bestuur voor {old['risk']}. Na de marktronde op dag 3 was dat {q['risk']}.{move} De kas veranderde van {money(old['cash'])} naar {money(q['cash'])}. Het verwachte eindsaldo bij de drie beoordelingen was achtereenvolgens {money(old['forecast'])}, {money(q['forecast'])} en {money(final['forecast'])}. De club {end}.")
 group=Counter(q['riskChoice'] for q in offers)
 early=sum(bool(q.get('early')) for q in offers)
 o=data/'keuze-belegger.md'
@@ -54,11 +72,9 @@ text+=f"""Een afzonderlijke boekproef begon met een aandelenverkoop van {fmt(fir
 | Lenen op dag 3 | {group['lenen']} | {actual['lenen']} |
 | Wachten op dag 3 | {group['wachten']} | {actual['wachten']} |
 
-**Dender** zou vóór de markt {money(before['c223']['amount'])} aannemen voor een deel van het tv-geld. Bij de normale volgorde vertrok eerst Jelle Mertens. De kas steeg van {money(before['c223']['cash'])} naar {money(after['c223']['cash'])}. Het verwachte seizoenstekort van {money(-before['c223']['forecast'])} sloeg om in een positief saldo van {money(after['c223']['forecast'])}. Het bestuur liet de verkoop van rechten vervolgens lopen.
+{(chr(10)*2).join(changed) if changed else "De marktronde veranderde deze keer geen keuze tussen tekenen en weigeren."}
 
-**La Louvière** wachtte op dag 3. De club verwachtte nog {money(before['c220']['forecast'])} over te houden. Op de laatste beslisdag was de vooruitblik al negatief en viel de eerdere leenoptie weg. Na het vernieuwen van het contract van Clément Mercier voor twee jaar verwachtte het bestuur {money(-last['c220']['forecast'])} tekort. De club ontving {money(last['c220']['amount'])} en staat volgend seizoen een deel van het tv-geld af. Een deel van het verwachte tekort blijft bestaan.
-
-Bij de twee vergelijkingen leken de aantallen handtekeningen gelijk als we de vroege berekening naast het einde van het venster legden. Er gingen twee verschillende clubbesluiten achter schuil. De aanvullende registratie in fondsdag44.json volgt elke keuze. De zes controlesommen van de spelwereld zijn gelijk aan de al gemeten kopie met dezelfde volgorde.
+De registratie in fondsdag44.json volgt elke keuze. De zes controlesommen van de spelwereld zijn gelijk aan de onafhankelijke kopie met dezelfde volgorde. Van alle biedingen zijn de club, het voorschot, het percentage en de eindstatus vergeleken. Ook na sluiting van de termijn bleef een genomen besluit staan. De eerdere afzonderlijke proef op 5611852, met de verkoop van Jelle Mertens door Dender en het latere aanbod voor La Louvière, staat apart in controles/voor-tekening/data/keuze-belegger.md.
 
 Aan het eind van het venster hadden {second['n']} besturen getekend en {second['declined']} geweigerd. De voorschotten kostten het fonds {fmt(paid)}. Er bleef {money(second['old'])} over. Bij de afrekening kwam {money(second['proceeds'])} binnen. Het fonds eindigde op {money(second['total'])}. Een andere indeling, uitval of een ander aanbod kan de opbrengst veranderen.
 

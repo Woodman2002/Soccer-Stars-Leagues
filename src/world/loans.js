@@ -713,7 +713,11 @@ function tenant42(w,buyer,p,pact,terms,review){
  const financing=due>0&&due>Math.max(0,funds)&&!terms.must28&&!terms.purchase42&&
   buyer.cash<due+(review.held||0)&&modWorldFinance.bridgeRoom44(w,buyer,weekly)>=due+(review.held||0);
  const unfunded=due>Math.max(0,funds)&&!financing||deficit;
- return {score:unfunded?-Infinity:score,loss,interest,burden,continuity,opportunity,resources,roomAfter,extra,unfunded};
+ // The current squad's own cash gap is not created by this arrival.
+ // Compare the increment at pay dates even when the bench is full.
+ const timing=unfunded?null:modWorldFinance.payPressure44(w,buyer,p,budget42(terms),
+  review.heldBids==null&&review.heldPay==null?null:{held:review.heldBids??0,heldPay:review.heldPay??0,delayedPay:review.delayedPay??0});
+ return {score:unfunded?-Infinity:score-(timing?.penalty??0),loss,interest,burden,continuity,opportunity,resources,roomAfter,extra,unfunded,timing};
 }
 // Compare a concrete loan with keeping this contract. The wage does not
 // change when the clubs split its cost. A future option is not a cash receipt.

@@ -186,6 +186,28 @@ function ranking(w){
    return 0;
   });
 }
+// Only a ruling for the awarded season bars European qualification.
+// A fresh licence after a restart never revives a withdrawn finish or
+// overturns the closing decision on the previous company's ticket.
+function europeanEligible44(w,id,year=w.year+1,last=null){
+ const t=w.teams[id];
+ if(!t||t.pending22||t.insolvent22)return false;
+ const ruled=current=>disqualified(current)&&(current.licence.year==null||current.licence.year===year);
+ if(ruled(t))return false;
+ if(!last)return true;
+ const record=last[id];
+ return t.licence?.restarted43!==year&&!record?.withdrawn11&&record?.place!==null&&
+  record?.admitted42!==false&&!(record&&ruled(record));
+}
+function europeanCandidates44(w,country,ids,winner,year=w.year+1,last=null,blocked=null){
+ const mayPlay=id=>w.teams[id]?.country===country&&europeanEligible44(w,id,year,last)&&!blocked?.has(id);
+ return {order:ids.filter(mayPlay),cup:winner&&mayPlay(winner)?winner:null};
+}
+// A single waiting club has no league result. It can still win the cup.
+// The historical table used at registration already excludes that place.
+function europeanOrder44(tiers){
+ return (tiers[4]?.length===1?tiers.slice(0,4):tiers).flat();
+}
 function tickets(order,rank,cup){
  const [nc,ne,nf]=slots[rank],cl=order.slice(0,nc),rest=order.filter(x=>!cl.includes(x));
  const el=cup&&!cl.includes(cup)?[cup,...rest.filter(x=>x!==cup).slice(0,ne-1)]:rest.slice(0,ne);
@@ -560,13 +582,47 @@ function afterDomestic(w,day){
   }
  });
 }
+// One unit of European attention is a top competition result.
+// Draws dilute the season's signal. Administrative scores have no audience.
+// Keep the cup weights in sync with the sporting coefficient, without
+// its entry, qualification and round bonuses.
+const europeanWeight44=[20,12,7];
+function television44(w){
+ const previous=w.tv44,markets={};
+ for(const country in initialCo){
+  const old=previous?.markets?.[country];
+  const recent=(old?.recent||[]).filter(r=>r.year<w.year&&r.year>w.year-5);
+  recent.push({year:w.year,games:0,wins:0,losses:0,units:0});
+  markets[country]={recent,before:old?(previous.year===w.year+1?old.before:old.position):0};
+ }
+ for(const f of w.fixtures){
+  // A later withdrawal marks previously played fixtures withdrawn22.
+  // They were broadcast. Cancelled fixtures have no score or are removed.
+  if(f.type!=='euro'||!f.sc||f.forfeit14)continue;
+  const weight=europeanWeight44[f.code];
+  const a=markets[w.teams[f.h]?.country]?.recent.at(-1),b=markets[w.teams[f.a]?.country]?.recent.at(-1);
+  if(!weight||!a||!b||a===b)continue;
+  a.games++;b.games++;
+  const result=result44(f,0);
+  if(!result)continue;
+  (result>0?a:b).wins++;
+  (result>0?b:a).losses++;
+  a.units+=result*weight;b.units-=result*weight;
+ }
+ // Equal exposure per actual match, not per ticket. One season has one
+ // fifth of a cycle's weight. Three clubs with three group games each
+ // are the smallest regular field. Do not extrapolate a single result.
+ for(const m of Object.values(markets))
+  m.position=m.recent.reduce((s,r)=>s+r.units/(20*Math.max(9,r.games)),0)/5;
+ return {year:w.year+1,markets};
+}
 function europeContribution(w){
  if(!w.euroGroups.length)return null;
  const points=Object.fromEntries(Object.keys(initialCo).map(c=>[c,0])),counts={...points};
  const gain=(id,p)=>points[w.teams[id].country]+=p;
  w.euroGroups.forEach((groups,k)=>{
   // Integer twentieths through the last game, then a single half-up division.
-  const mult=[20,12,7][k],bonus=[40,20,10][k];
+  const mult=europeanWeight44[k],bonus=[40,20,10][k];
   const exits=(w.withdrawals22||[]).filter(x=>x.year===w.year&&x.cup===k).map(x=>x.club);
   groups.flat().concat(exits).forEach(id=>{counts[w.teams[id].country]++;if(!k)gain(id,40)});
   for(const f of w.fixtures.filter(f=>f.type==='euro'&&f.code===String(k)&&f.sc)){
@@ -581,14 +637,14 @@ function europeContribution(w){
 // Allocate from the sporting finish, with the coefficient order frozen on
 // qualification day. A later registration failure cascades through tickets,
 // rather than assigning a Champions League berth straight to the first reserve.
-function europeanField11(w,countries,tiers,winners,year,preview=false,previous=null){
+function europeanField11(w,countries,tiers,winners,year,preview=false,previous=null,last=null){
  const initialField=[[],[],[]],redistributed=new Set();
  const entries=[[],[],[]],spares=[],shortages=[0,0,0];
- const eligible=id=>w.teams[id]&&!w.teams[id].pending22&&!disqualified(w.teams[id]);
  countries.forEach((c,i)=>{
-  const order=tiers[c].flat(),cup=winners[c];
-  const initial=tickets(order,i,cup),valid=order.filter(eligible);
-  const groups=tickets(valid,i,eligible(cup)?cup:null);
+  const ids=europeanOrder44(tiers[c]),winner=w.teams[winners[c]]?.country===c?winners[c]:null;
+  const initial=tickets(ids,i,winner);
+  const {order:valid,cup}=europeanCandidates44(w,c,ids,winner,year,last);
+  const groups=tickets(valid,i,cup);
   const assigned=new Set(groups.flat());
   spares.push(valid.filter(id=>!assigned.has(id)));
   groups.forEach((arr,k)=>{
@@ -639,7 +695,7 @@ function replaceEurope11(w,last){
  const tiers=Object.fromEntries(countries.map(c=>[c,[Object.keys(last).filter(id=>w.teams[id]?.country===c&&!last[id].uncontested22)
   .sort((a,b)=>last[a].division-last[b].division||last[a].place-last[b].place)]]));
  const old=w.entries;
- const entries=w.entries=europeanField11(w,countries,tiers,w.history[0]?.winners||{},w.year,false,old);
+ const entries=w.entries=europeanField11(w,countries,tiers,w.history[0]?.winners||{},w.year,false,old,last);
  // Keep every unaffected draw, match ID and venue. Only change the seats
  // actually vacated, preferring successors from the same association.
  if(entries.some((g,k)=>g.length!==old[k].length)){
@@ -666,8 +722,16 @@ function updateEurope(w){
  const countries=w.euOrder11=ranking(w).map(r=>r.country);
  const entries=europeanField11(w,countries,w.pyramid,w.winners,w.year+1);
  const points=europeContribution(w);
+ if(!w.custom&&w.tv44?.year!==w.year+1)w.tv44=television44(w);
  if(points){w.co.push(points);w.co=w.co.slice(-5)}
+ // Save the final list with the draw seed for the *qualification*
+ // season. These ranks do not change the tickets just earned above.
+ const record=w.history?.[0];
+ if(record?.year===w.year&&!w.custom){
+  record.countries44=ranking({year:w.year+1,seed:w.seed,co:w.co}).map(({country,points:total},i)=>
+   [country,total,points?.[country]??null,...slots[i]]);
+ }
  w.entries=entries;
 }
-return {result44,points44,registrationBudget43,waitRounds42,qualifying28,reseat11,completeField11,registrationGap42,eligible22,registrationOpen42,registration22,enrol22,waitSetup21,waitOrder21,resolve21,decided21,settle21,customTies21,domesticTies21,afterDomestic,cupDays,divName,division,drawGroups,euDays,europeContribution,euros,fixture,initialCo,leagueDays,pairs,ranking,rounds,setupSeason,slots,standings,table,tickets,updateEurope};
+return {television44,europeanEligible44,europeanCandidates44,europeanOrder44,result44,points44,registrationBudget43,waitRounds42,qualifying28,reseat11,completeField11,registrationGap42,eligible22,registrationOpen42,registration22,enrol22,waitSetup21,waitOrder21,resolve21,decided21,settle21,customTies21,domesticTies21,afterDomestic,cupDays,divName,division,drawGroups,euDays,europeContribution,euros,fixture,initialCo,leagueDays,pairs,ranking,rounds,setupSeason,slots,standings,table,tickets,updateEurope};
 })();

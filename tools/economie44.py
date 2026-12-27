@@ -1,7 +1,7 @@
 """Read-only financial analysis. Inputs are the 2.44 observer logs, in k€.
 
-Run after completed annual steps. With dossier43.mjs in the output directory
-the latest estate balances and reassignment of claims are included as well.
+Run after dossier43.mjs. Use only its completed annual steps. A new snapshot
+can arrive while the current report is being prepared.
 """
 import csv
 import gzip
@@ -83,12 +83,10 @@ def interval(rows,k,year,who,common,exit_day):
 def public_figure(m,k):
     return euros(m[k]) if k in m else None
 
-end=0
-while (src/f'season-{end+1}-cash.json.gz').is_file() and (src/f'season-{end+2}-opening.json.gz').is_file():
-    end+=1
-assert end,'Nog geen gesloten seizoen'
-history=read(out/'dossiers.json.gz') if (out/'dossiers.json.gz').exists() else []
-estates={(x['year'],x['id']):x for x in history[-1]['estates']} if len(history)>end else {}
+history=read(out/'dossiers.json.gz')
+end=len(history)-1
+assert 1<=end<=10 and history[-1]['year']==end+1,'Gebruik eerst dossier43.mjs met gesloten seizoenen'
+estates={(x['year'],x['id']):x for x in history[-1]['estates']}
 opening={y:snap(y,'opening')['clubs'] for y in range(1,end+2)}
 active=opening[1]
 names={c:t['name'] for c,t in active.items()}
@@ -120,7 +118,7 @@ for y in range(1,end+1):
         assert euros(initial['cash'])==euros(t['cash'])
         a=ledgers[c];b=a['ledger'];nextclub=opening[y+1][c]
         entity=estates.get((y,c),{})
-        judgement=history[y]['clubs'][c]['prior'].get('licence') if len(history)>end else None
+        judgement=history[y]['clubs'][c]['prior'].get('licence')
         status='bankrupt' if entity else (judgement or {}).get('action',a.get('status') or 'ok')
         common=dict(S=y,id=c,club=t['name'],land=t['country'],opening=level(t['division']-1))
         if entity:
@@ -242,15 +240,15 @@ for y in range(1,end+1):
             fee,dates,invoices,limit=G
             if invoices is not None:assert v('relief42')<=euros(invoices) and v('wageAid42')<=euros(limit)
         else:fee=dates=invoices=limit=None
-        # A partial season rounds gross and ceded rights independently.
+        # Rights follow the rounded combined receipt less rent and wage aid.
         # These are components of net income, not separate cash deposits.
         if 'fieldHours44' in b:
             assert v('fieldGross44')-v('fieldCost44')==v('fieldNet44')
             assert 0<=v('fieldNet44')<=v('venue42')
             assert 0<=b['fieldHours44']<=500
-            assert abs(v('income')-total('rights venue42 wageAid42'))<=1,(y,c,b)
+            assert v('income')==total('rights venue42 wageAid42'),(y,c,b)
         if 'grossRights44' in b:
-            assert abs(v('grossRights44')-total('rights ceded44'))<=1,(y,c,b)
+            assert v('grossRights44')==total('rights ceded44'),(y,c,b)
         media=b.get('media44') or {}
         advance=v('investor') if media.get('year')==y else 0
         choice=entity.get('selection44') or {}
@@ -308,7 +306,7 @@ for y in range(1,end+1):
             inkomstenraming=public_figure(outlook,'income'),inkomsten=public_figure(outlook,'actual'),
             afwijking=public_figure(outlook,'error'),europa=v('europe'),beker=v('cup'),
             afwijking_zonder_prijs=euros(outlook['error'])-v('prizes')+euros(outlook.get('euro',0)) if outlook else None,
-            loon_verschuldigd=booked,loon_betaald=paid,loonverschil=pay_gap,jaarbesluit=status,
+            scouting=abs(v('missions29')),loon_verschuldigd=booked,loon_betaald=paid,loonverschil=pay_gap,jaarbesluit=status,
             toets=public_figure(audit,'shortfall'),dekking=public_figure(audit,'total'),contractrechten=public_figure(audit,'players'),
             bouwdepot=public_figure(audit,'cancel44'),vrijkomend_gebouw=public_figure(audit,'freed44'),
             gedwongen_stop=public_figure(audit,'forced44'),stagnerend=int(bool(audit.get('stalled44'))),
@@ -358,6 +356,7 @@ for x in yearly:
     x['volgende_nieuwe_ban']=future[0]['verbod_open'] if future else None
 for s in sales:
     for y in range(s['S']+1,end+1):
+        if by[y-1,s['id']]['failliet']: break
         if by[y,s['id']]['kortst']<0:
             s['later_rood']=y;break
     s.setdefault('later_rood',None)
@@ -423,12 +422,20 @@ for field in ('opening','groep','vaste_groep'):
 write('landen',summary);write('panel',panels)
 ranked=[];wages=[];spells=[];closures=[]
 cashbal={(x['S'],x['id']):x for x in cashrows}
+# Include the final opening without inferring S11 activity or treating
+# the balance before reserved wages and invoices as disposable cash.
+last_start={}
+for e in stream(src/f'herstel-{end+1}.jsonl.gz'):
+    if e['event']=='opening' and e['year']==end+1:
+        last_start[e['id']]=e
+        if len(last_start)==len(active): break
+assert last_start.keys()==active.keys()
 for year in range(1,end+2):
     rows=sorted(opening[year].items(),key=lambda x:-x[1]['cash'])
     for rank,(c,t) in enumerate(rows,1):
         ranked.append(dict(S=year,id=c,club=t['name'],rang=rank,land=t['country'],opening=level(t['division']-1),
           kas=euros(t['cash']),schuld=euros(t['debt']),achterstand=euros(t['arrears']),loon=euros(t['annualWages']),
-          capaciteit=euros(t['annualCapacity']),kas_na_reservering=by.get((year,c),{}).get('vrij'),
+          capaciteit=euros(t['annualCapacity']),kas_na_reservering=by[year,c]['vrij'] if year<=end else euros(last_start[c]['free']),
           groei=euros(t['cash']-active[c]['cash']),omvang=len(t['roster'])))
 for c in active:
     streak=[]
@@ -452,14 +459,17 @@ for row in yearly:
         y=row['S'];c=row['id'];past=[by[z,c] for z in range(1,y+1)]
         last=max([x['S'] for x in past if x['failliet'] and x['S']<y],default=0)
         past=[x for x in past if x['S']>last]
-        future=[by[z,c] for z in range(y+1,end+1)]
+        future=[]
+        for z in range(y+1,end+1):
+            future.append(by[z,c])
+            if future[-1]['failliet']: break
         previous=by.get((y-1,c),{})
         def when(key):
             return next((f"S{x['S']} d{x[key]}" for x in past if x[key] is not None),None)
         closures.append(dict(**row,eerste_signaal_club=when('eerste_signaal'),eerste_loon_club=when('eerste_loon'),
            eerste_gewoon_verlies=next((x['S'] for x in past if x['gewoon_opbouw']<0),None),
            vorig_besluit=previous.get('jaarbesluit'),vorige_kas=previous.get('kas'),vorige_omvang=previous.get('omvang'),
-           eerder_verkocht=sum(r['nood'] for r in past[:-1]),na_herstart_jaren=len(future),
+           eerder_verkocht=sum(r['nood'] for r in past[:-1]),na_herstart_jaren=len(future) if row['failliet'] else None,
            eerder_failliet=last or None))
 write('kasrang',ranked);write('loongroepen',wages);write('reeksen',spells);write('dossiers',closures)
 def rate(r,k):
@@ -546,14 +556,48 @@ def cost_trial():
 def details(t):
     return [t['club'],t['S'],t['boekslot'],t['zichtbare_vervolgjaren'],t['volledige_jaren_zonder_terugval'],
       t['volgende_problemen'],t['volgende_rood'],t['volgende_uitspraak']]
+# Track the actual seven identifiers through the next openings. For each
+# legal entity stop at its own closure. A missing annual review is unknown.
+restart_players=[]
+def restart_series():
+    known={}
+    if (out/'contracten.csv').is_file():
+        with (out/'contracten.csv').open(encoding='utf-8-sig',newline='') as f:
+            for a in csv.DictReader(f,delimiter=';'):
+                if a['speler'].startswith('herstart-'):
+                    known[int(a['S']),a['id'],a['speler']]=a
+    location={(y,p['id']):(club,p) for y,t in opening.items() for club,row in t.items() for p in row['roster']}
+    for x in failures:
+        birth=x['S']+1
+        c=x['id']
+        cohort=[p for p in opening[birth][c]['roster'] if p['id'].startswith('herstart-')]
+        payroll=sum(euros(p['weekly'])*52 for p in cohort)
+        assert len(cohort)==7 and len({p['id'] for p in cohort})==7 and payroll==x['herstart_keuze'],(c,birth,payroll,x['herstart_keuze'])
+        assert all(p['contract']==1 and not p.get('owner') for p in cohort)
+        for y in range(birth,end+2):
+            for first in cohort:
+                pid=first['id'];holder,p=location.get((y,pid),(None,{}));annual=known.get((y,c,pid),{})
+                owner=p.get('owner') or holder
+                restart_players.append(dict(S=y,id=c,club=x['club'],doorstart=birth,speler=pid,naam=first['name'],
+                  weekloon_start=euros(first['weekly']),rating_start=first['rating'],openingsclub=names.get(holder),
+                  werkgever=names.get(owner),eigen=int(owner==c),weekloon=public_figure(p,'weekly'),jaren=p.get('contract'),
+                  eerste_verlengplan=annual.get('vroegste_plan'),laatste_verlengplan=annual.get('laatste_plan'),
+                  beoordeeld=annual.get('beoordeeld'),positief=annual.get('plan_positief'),beoordeling=annual.get('toets'),
+                  vervolg=annual.get('volgende'),volledig_jaar_gemeten=int(y<=end)))
+            if by.get((y,c),{}).get('failliet'):break
+if failures:
+    restart_series()
+    write('herstartspelers',restart_players)
 def follow_up(x):
+    first=x['S']+1
+    text=f"De zeven gekoppelde eenjarige contracten bij de doorstart in S{first} kosten samen € {fmt(x['herstart_keuze'])} per jaar. De raming van de salarisruimte bij de keuze bedroeg € {fmt(x['herstart_salarisruimte'])}. Zonder toelating gaf de begroting een slot van € {fmt(x['herstart_uitvalraming'])}. De vervolgmeting eindigt bij de volgende uitspraak of bij de laatste beschikbare opening."
     tail=[]
-    for y in range(x['S']+1,end+1):
-        nextclub=by[y,x['id']]
-        tail.append([y,nextclub['omvang'],nextclub['fit17'],nextclub['duels'],nextclub['kas'],
-           nextclub['loon_verschuldigd'],nextclub['gewoon_opbouw'],nextclub['nood'],nextclub['jaarbesluit']])
-        if nextclub['failliet']:break
-    return table('S|Omvang|Fit 17|Duels|Beginkas|Spelersloon|Exploitatie|Noodverkoop|Besluit',tail) if tail else 'Na deze uitspraak is nog geen volgend seizoen afgesloten.'
+    cohort=[r for r in restart_players if r['id']==x['id'] and r['doorstart']==first]
+    for y,members in grouping(cohort,lambda r:r['S']).items():
+        club=opening[y][x['id']];annual=by.get((y,x['id']),{})
+        tail.append([y,len(club['roster']),add(members,'eigen'),annual.get('fit17'),annual.get('duels'),euros(club['cash']),
+           euros(club['debt']),annual.get('scouting'),annual.get('loon_verschuldigd'),annual.get('gewoon_opbouw'),annual.get('nood'),annual.get('jaarbesluit')])
+    return text+'\n\n'+table('S|Omvang|Zeven nog in eigendom|Fit 17|Duels|Beginkas|Schuld opening|Scouting|Spelersloon|Exploitatie|Noodverkoop|Besluit',tail)
 parts=[
  '# Geld, deelname en herstel in 2.44',
  f"De meetreeks omvat {len(yearly):,} clubjaren en {unique(yearly)} clubs tot en met S{end}. Alle bedragen zijn euro’s. Opening is de eerste ochtend. Toelating is de registratie na de beslissingen van dag 17. Duels zijn gespeelde clubwedstrijden. Een reglementaire uitslag telt apart. Onder toezicht betekent minimaal een waarschuwing op een meetmoment. Een oordeel bij de jaargrens staat in een aparte kolom. Geld bij een doorstart behoort aan een nieuwe rechtspersoon.",
@@ -562,7 +606,7 @@ parts=[
  '## Bond, gemeente en beleggers',
  table('S|Bondsdiensten|Bijdrage loon|Zaalhuur|Velduren|Afgenomen door gemeente|Gebruikskosten|Veld netto|Mediavoorschot|Afgestane rechten',
        [[y]+[add([x for x in cashrows if x['S']==y],key) for key in ('diensten','loonsteun','zaalhuur','velduren','gemeente_bruto','veldkosten','gemeente_netto','voorschot_media','afgestaan')] for y in years]),
- 'Aansluiting44.csv splitst de verhuur per clubjaar. De netto afrekening van geleverde velduren en de zaalhuur maken samen deel uit van de vaste inkomsten. De exploitant houdt de gebruikskosten in. De bond deelt bestaande uitgaven. Een mediavoorschot brengt vandaag geld binnen en drukt de eigen opbrengst uit de eerstvolgende verkochte rechten. Het deel van de belegger is al afgetrokken van de bruto rechten. Per afgebroken seizoen kunnen twee naar euro afgeronde bestanddelen samen één euro verschillen van het rechtstreeks afgeronde totaal. Clubjaren44.csv geeft bij een doorstart de oorspronkelijke, goedkoopste en gekozen loonsom binnen dezelfde lokale proefgroep, de op dat moment ingeschatte ruimte en de uitvalraming voor de nieuwe organisatie.',
+ 'Aansluiting44.csv splitst de verhuur per clubjaar. De netto afrekening van geleverde velduren en de zaalhuur maken samen deel uit van de vaste inkomsten. De exploitant houdt de gebruikskosten in. De bond deelt bestaande uitgaven. Een mediavoorschot brengt vandaag geld binnen en drukt de eigen opbrengst uit de eerstvolgende verkochte rechten. Het deel van de belegger is al afgetrokken van de bruto rechten. Bij een afgebroken seizoen is het pro rata aandeel van de belegger in hele euro’s afgerond. Het bruto recht sluit precies aan op dit aandeel plus de netto ontvangst van de club. Clubjaren44.csv geeft bij een doorstart de oorspronkelijke, goedkoopste en gekozen loonsom binnen dezelfde lokale proefgroep, de op dat moment ingeschatte ruimte en de uitvalraming voor de nieuwe organisatie.',
  '## Verlies, kas en betaalruimte',
  table('S|Bekend resultaat|Verlies|Tweede of later verliesjaar|Negatieve slotkas|Hercontrole|Gedekt rood bij controle|Positief met betaaltekort bij controle',[liquidityline(y) for y in years]),
  'De telling is per clubjaar. Verlies volgt uit de verandering van het eigen vermogen na correctie voor inbreng en uitkering. Na een doorstart begint een nieuwe reeks. Een onbekend resultaat onderbreekt de reeks. De slotkas komt rechtstreeks uit het geldboek. De laatste drie kolommen betreffen alleen de hercontroles bij bestaande aandacht, een termijn, roodstand of open loon. Een dossier kan in één jaar in beide laatste kolommen komen. De ene kolom vraagt een gedekte minstand, de andere een positief saldo dat met de tijdig inbare ontvangsten bij de eerstvolgende betalingen toch tekortschiet. Dit zijn waarnemingen tijdens de controle, geen telling van alle tijdelijke tekorten of daadwerkelijk opgenomen leningen. Zie herbeoordelingen44.csv voor de afzonderlijke bedragen en kredietredenen.',
@@ -612,6 +656,8 @@ parts=[
        [[x['S'],x['club'],x['dag'],x['eerste_signaal_club'],x['eerste_loon_club'],x['toets'],x['toelaatbaar'],x['boedel'],x['open'],x['nieuw_krediet'],x['volgende_bezetting']]
        for x in failures]) if failures else 'Geen faillissement gemeten in deze reeks.'
 ]
+if failures:
+    parts.append('Bij iedere [doorstart](#tabel-herstartspelers44) volgen de zeven spelers na de uitspraak via hun persoonlijke nummer. Een uitgeleende speler blijft bij de eigenaar meetellen. Alleen de geregistreerde contractbesprekingen van de nieuwe rechtspersoon staan in de kolommen over verlenging. Een lege cel geeft geen waarneming. De laatste opening heeft nog geen jaarbesluit.')
 if (out/'kopie44.csv').exists():
     with (out/'kopie44.csv').open(encoding='utf-8-sig',newline='') as f:
         variants=list(csv.DictReader(f,delimiter=';'))
@@ -625,17 +671,25 @@ if (out/'kopie44.csv').exists():
             for offer,tries in grouping(rows,lambda r:r['keuze']).items():
                 recap.append([reason,len(decisions),len(exact),offer,len(tries),sum(r['uitvoerbaar']=='1' for r in tries),max(int(r['verschil_dagen']) for r in tries)])
         parts.extend(['## Eerder uitvoerbare mogelijkheden op afzonderlijke kopieën',
+            'De afzonderlijke [kopieën](#tabel-kopie44) scheiden de gewone lening van de omzetting van een tekort. Het werkadvies is de aanbeveling voor werkkapitaal zonder bod van een belegger. Een aanvraag in de proef gebruikt het advies of het geraamde betalingsgat, naar boven afgerond op hele duizenden. Een bankofferte moet ook op de gekopieerde rekening opgenomen kunnen worden. Het veld gemeten opname vermeldt alleen een boeking uit het werkelijke journaal.',
+            'Het betaalpad loopt tot dag 17 of, indien later, de eerstvolgende loonronde. Iedere stap geeft dag, soort, kas na de bekende lasten, op tijd verhaalbare termijnen volgens de banktoets, tijdelijk uitgestelde schikking en resterend saldo. Opening, factuur en loon heten opening, invoice en pay. Een kale minstand zonder betaling telt buiten de piek. Vóór inschrijving staat het gewone tarief in deze raming zolang deelname nog mogelijk is. De bank beoordeelt het onderpand apart. Open biedingen staan afzonderlijk. De kolommen piek voor en piek na tonen het grootste geraamde tekort in dit venster, vóór en na één keuze. Jaarbedragen en onzekere wedstrijdopbrengsten geven geen onmiddellijk saldo.',
             'Alleen de waargenomen dag en eerdere informatie tellen mee. De kopie bevat de volledige wereld van de voorafgaande ochtend. Verschil nul betekent dezelfde speldag, mogelijk vóór een ander besluit dat eerder op die dag kwam. Bij een grotere afstand toetst de kopie een eerdere gelegenheid. Een beschikbaar bestuursvoorstel is geen voltooide handtekening. Een tegenproef legt geen uitslag of latere beslissing vast. De telling momenten is per aanleiding over alle varianten, een club kan meerdere redenen en data hebben.',
             table('Aanleiding|Momenten|Zelfde dag|Keuze|Proeven|Uitvoerbaar|Maximaal dagen eerder',recap)])
         for c in failures:
-            rows=[z for z in variants if z['id']==c['id'] and int(z['S'])==c['S']]
+            rows=[z for z in variants if z['id']==c['id'] and (c['eerder_failliet'] or 0)<int(z['S'])<=c['S']]
             actions=[z for z in rows if z['uitvoerbaar']=='1' and z['keuze']!='inschrijvingsraming']
-            best=max(actions,key=lambda z:(int(z['kopie_dag']),int(z['na_voorstel'] or -10**12)),default=None)
+            def delta(z,a,b):return int(z[a])-int(z[b]) if z.get(a) and z.get(b) else 0
+            helpful=[z for z in actions if delta(z,'piek_voor','piek_na')>0 or delta(z,'na_voorstel','geraamd_slot')>0]
+            best=max(helpful,key=lambda z:(int(z['S']),int(z['kopie_dag']),delta(z,'piek_voor','piek_na'),delta(z,'na_voorstel','geraamd_slot')),default=None)
+            if best:
+                path=f"De laatste aangetroffen verbetering van de betaalpiek of het geraamde jaarslot was {best['keuze']} op S{best['S']} d{best['kopie_dag']}. De raming van de piek ging van € {fmt(int(best['piek_voor']))} naar € {fmt(int(best['piek_na']))}. De raming van de slotkas ging van € {fmt(int(best['geraamd_slot']))} naar € {fmt(int(best['na_voorstel']))}."
+                if best.get('volgend_begin'):path+=f" Bij de volgende opening bleef volgens die raming na de eerste facturen € {fmt(int(best['volgend_begin']))} over."
+                path+=' Een gunstiger bedrag bij één keuze bewijst geen duurzaam herstel of volledige selectie.'
+            else:path='In deze varianten is geen uitvoerbare maatregel aangetroffen die het betalingsgat of de geraamde slotkas verbetert.'
             start=by[c['S'],c['id']]
             parts.extend(['### '+c['club']+' in S'+str(c['S']),
                 f"Het jaar begon met € {fmt(start['kas'])} en {start['omvang']} spelers. Op d17 waren er {start['fit17']} fit. De club speelde {start['duels']} duels. De gewone exploitatie op basis van opgebouwd loon was € {fmt(start['gewoon_opbouw'])}. De vroegste waargenomen achterstand binnen deze rechtspersoon lag op {c['eerste_loon_club'] or 'geen geregistreerde datum'}. Bij de uitspraak stond € {fmt(c['toets'])} tegenover € {fmt(c['toelaatbaar'])} toegelaten dekking. De uiteindelijke boedel was € {fmt(c['boedel'])}.",
-                f"Van {len(rows)} controles op eerdere kopieën voldeden {len(actions)} varianten buiten de inschrijvingsraming aan hun voorwaarden. "+
-                 (f"Een laatste aangetroffen mogelijkheid was {best['keuze']} op d{best['kopie_dag']}. De geraamde slotruimte voor die keuze was € {fmt(int(best['geraamd_slot']))}. Na de keuze was dat "+('€ '+fmt(int(best['na_voorstel'])) if best.get('na_voorstel') else 'niet afzonderlijk berekend')+'. Uitvoerbaarheid van één maatregel bewijst geen duurzaam herstel of volledige selectie.' if best else 'In de onderzochte varianten is geen uitvoerbare maatregel aangetroffen.'),
+                f"Van {len(rows)} controles in deze rechtspersoon voldeden {len(actions)} varianten buiten de inschrijvingsraming aan hun voorwaarden. "+path,
                 follow_up(c)])
 if (out/'begroting44.md').exists():parts.append((out/'begroting44.md').read_text())
 if end==10 and (out/'na-tien44.md').exists():parts.append((out/'na-tien44.md').read_text())

@@ -535,7 +535,12 @@ function withdraw22(w,t,review43){
  const income=modWorldFinance.accruedIncome42(w,t,part,budget.rights),operating=budget.operating,maintenance=budget.maintenance,interest=modWorldFinance.charges10(w,t).overdraftAccrued;
  // The club receives one cumulative rounded payment for rent and
  // rights. Reconcile on that total, never round the two parts twice.
- const wageAid42=modWorldFinance.payrollShare42(w,t,part),ceded44=proRate(budget.ceded44);
+ const wageAid42=modWorldFinance.payrollShare42(w,t,part);
+ // Price the fund's share in whole euros through today's fraction of a
+ // pay week. Avoid a floating-point loss on half euros at midweek.
+ const weeks=Math.min(51,Math.floor(part*52+1e-8));
+ const start=modWorldDeals.payDay11(w,weeks),days=modWorldDeals.payDay11(w,weeks+1)-start;
+ const ceded44=Math.round(Math.round(budget.ceded44*1000)*(weeks*days+w.day-start)/(52*days))/1000;
  const rights=r11(income-budget.venue42-wageAid42);
  const sales=t.commerce9?.year===w.year?t.commerce9:null;
  t.ledger={income,operating,maintenance,interest,merit:0,transition:0,gate:t.gateIncome||0,payroll:0,prizes:Math.round(t.prize||0),
