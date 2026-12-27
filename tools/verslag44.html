@@ -84,6 +84,17 @@ article h2:not(:first-child){border-top:1px solid var(--rule);padding-top:1em}
 footer{padding-block:20px 36px;border-top:1px solid var(--rule)}
 [hidden]{display:none!important}
 @media(max-width:720px){body{font-size:.969rem}.frame svg{opacity:.13}details,.panel{padding:13px 14px}.metrics{grid-template-columns:repeat(2,1fr)}.metrics div{padding:10px}.tools label,.tools button{flex-grow:1}.tools{gap:9px}table{font-size:.904rem}td,th{padding:9px 10px}#nav{scrollbar-width:none}#nav a{font-size:.87rem}.wrap{max-height:72vh}.frame{padding-block:20px 24px}summary .badge{display:table;margin-left:19px}}
+#nav{position:relative;align-items:center;overflow:visible}
+#browse44{margin-left:auto;border-radius:6px;min-width:75px}
+#browse44::after{content:"";display:inline-block;width:6px;height:6px;margin:0 2px 3px 9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#browse44.inside{background:var(--nav)}
+#browse44[aria-expanded=true]::after{transform:rotate(225deg);margin-bottom:-1px}
+#sections44{position:absolute;inset:auto 2.5% auto auto;top:100%;width:min(94vw,630px);border:1px solid var(--rule);box-shadow:0 16px 35px #0e343226;border-radius:0 0 12px 12px;background:white;padding:13px 15px 20px;max-height:calc(100dvh - 78px);overflow-y:auto;overscroll-behavior:contain}
+#sections44>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,176px),1fr));gap:4px}
+#sections44 strong{grid-column:1/-1;color:var(--sea);font-size:.84rem;margin:10px 6px 6px}
+#nav #sections44 a{display:flex;align-items:center;white-space:normal;line-height:1.32;padding:9px}
+#nav a:not([aria-current]):hover{background:var(--light)}
+@media(max-width:590px){#nav{gap:0;justify-content:space-between}#nav>a,#browse44{font-size:.82rem;padding:10px 7px}#browse44{min-width:0;margin-left:0}#sections44{left:2.5%;width:95%;padding:10px 9px 16px}#sections44>div{grid-template-columns:1fr 1fr}#nav #sections44 a{padding:9px 6px;overflow-wrap:anywhere}}
 @media print{nav,.tools,.pager,button,.jump{display:none!important}.frame,header{background:white;color:black}.frame svg{display:none}.wrap{max-height:none;overflow:visible}table{font-size:8pt}td,th{min-width:0!important;white-space:normal!important;color:black;background:white;position:static}details{break-inside:avoid}body{background:white}}
 </style></head>
 <body>

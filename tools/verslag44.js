@@ -18,7 +18,44 @@ function download(name,data){
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='SSL-244-'+name+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 }
 const nav=[['overzicht','Overzicht'],...(topics.beleid?[['beleid','Clubbeleid']]:[]),['controles','223 controles'],['prioriteiten','72 extra'],['clubs','Clubs'],['tabellen','Meetgegevens'],['zoeken','Zoeken'],...Object.entries(topics).filter(x=>x[0]!=='beleid')];
-by('nav').innerHTML=nav.map(([key,title])=>'<a href="#'+key+'">'+esc(title)+'</a>').join('');
+const wide=matchMedia('(min-width:960px)'),mid=matchMedia('(min-width:590px)');
+function navigation(){
+ const primary=['overzicht',...(mid.matches?['beleid']:[]),'clubs',...(wide.matches?['controles','prioriteiten','tabellen']:[]),'zoeken'];
+ const links=items=>items.map(([key,title])=>'<a href="#'+key+'">'+esc(title)+'</a>').join('');
+ const group=(title,subset)=>subset.length?'<div><strong>'+esc(title)+'</strong>'+links(subset)+'</div>':'';
+ const rest=nav.filter(([key])=>!primary.includes(key));
+ by('nav').innerHTML=links(nav.filter(([key])=>primary.includes(key)))+
+  '<button type="button" aria-controls="sections44" aria-expanded="false" id="browse44">Menu</button>'+
+  '<div hidden id="sections44">'+
+  group('Naar',rest.filter(([key])=>!topics[key]))+
+  group('Het spel',rest.filter(([key])=>topics[key]&&!['grenzen','historie','methode'].includes(key)))+
+  group('Onderzoek',rest.filter(([key])=>['grenzen','historie','methode'].includes(key)))+'</div>';
+ by('browse44').onclick=()=>toggleMenu(by('sections44').hidden);
+ setCurrent(document.querySelector('main>section:not([hidden])')?.id);
+}
+function setCurrent(id){
+ for(const a of by('nav').querySelectorAll('a')){
+  if(a.hash==='#'+id)a.setAttribute('aria-current','page');
+  else a.removeAttribute('aria-current');
+ }
+ by('browse44').classList.toggle('inside',!!by('sections44').querySelector('[aria-current]'));
+}
+function toggleMenu(visible){
+ by('sections44').hidden=!visible;
+ by('browse44').setAttribute('aria-expanded',String(visible));
+ if(visible){
+  const menu=by('sections44');
+  menu.scrollTop=0;
+  if(menu.getBoundingClientRect().bottom>innerHeight)window.scrollBy(0,by('nav').getBoundingClientRect().top);
+ }
+}
+navigation();
+for(const q of [wide,mid])q.addEventListener('change',navigation);
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!by('sections44').hidden){toggleMenu(false);by('browse44').focus()}
+});
+document.addEventListener('focusin',e=>{if(!e.target.closest('#nav'))toggleMenu(false)});
+document.addEventListener('click',e=>{if(!e.target.closest('#nav'))toggleMenu(false)});
 for(const t of document.querySelectorAll('article table')){
  const wrap=document.createElement('div');wrap.className='wrap';wrap.tabIndex=0;
  t.before(wrap);wrap.append(t);
@@ -32,7 +69,7 @@ for(const [key,title] of nav){
   h.id=key+'-'+contents.length;
   contents.push(h);
  }
- if(contents.length>4){
+ if(key!=='overzicht'&&contents.length>4){
   const widget=document.createElement('div');widget.className='jump';
   widget.innerHTML=select(key+'-toc','Ga naar',contents.map(h=>[h.id,h.textContent]),'Kies een paragraaf',true);
   anchor.prepend(widget);
@@ -68,10 +105,10 @@ function checkArea(id,items,fields,headings,isCheck){
   const q=lower(by(id+'Q').value.trim()),v=by(id+'V')?.value,h=by(id+'G').value;
   shown=[];
   for(const {x,el,index} of entries){
-   el.hidden=!(filterText(index,q)&&(!h||g(x)===h)&&(!v||v===x.eind||v==='open'&&x.eind!=='Goed'||v==='shift'&&x.voor!==x.eind));
+   el.hidden=!(filterText(index,q)&&(!h||g(x)===h)&&(!v||v===x.eind||v==='open'&&!['Goed','Niet van toepassing'].includes(x.eind)||v==='shift'&&x.voor!==x.eind));
    if(!el.hidden)shown.push(x);
   }
-  by(id+'Count').textContent=shown.length+' van '+items.length+(isCheck?' · '+shown.filter(x=>x.eind!=='Goed').length+' open':'')+' · Open een regel voor het bewijs.';
+  by(id+'Count').textContent=shown.length+' van '+items.length+(isCheck?' · '+shown.filter(x=>!['Goed','Niet van toepassing'].includes(x.eind)).length+' open':'')+' · Open een regel voor het bewijs.';
   by(id+'Csv').disabled=!shown.length;
  }
  by(id+'Tools').oninput=apply;
@@ -81,7 +118,7 @@ function checkArea(id,items,fields,headings,isCheck){
 }
 checkArea('check',checks,{code:'Nummer',eis:'Eis',oud:'Status in 2.43',voor:'Eigen nulmeting',grond:'Grond bij aanvang of eerdere rapportage',aanpak:'Behouden of aangepakt en waarom',proef:'Gerichte hercontrole vóór de start',eind:'Eindoordeel',resultaat:'Werking en gevolgen',bewijs:'Verificatie en uitkomst',actie:'Resterende actie en urgentie'},groups[0],true);
 checkArea('priority',priorities,{code:'Nummer',eis:'Eis',goed:'Al goed',probleem:'Deels of onvoldoende',actie:'Uitgevoerd',toets:'Gericht gecontroleerd',grens:'Resterende onzekerheid',meting:'In de carrière'},groups[1],false);
-by('shift').textContent=checks.filter(x=>x.eind!==x.voor).length+' oordelen zijn veranderd sinds de nulmeting. '+checks.filter(x=>x.eind!=='Goed').length+' punten staan open. Selecteer een oordeel om de redenen, het bewijs en de resterende actie te lezen.';
+by('shift').textContent=checks.filter(x=>x.eind!==x.voor).length+' oordelen zijn veranderd sinds de nulmeting. '+checks.filter(x=>!['Goed','Niet van toepassing'].includes(x.eind)).length+' punten staan open. Selecteer een oordeel om de redenen, het bewijs en de resterende actie te lezen.';
 const dataCache=new Map();
 let cases=null,loadingCases=null;
 async function dataFor(name){
@@ -283,13 +320,8 @@ async function navigate(){
  const link=location.hash.slice(1),selected=by(link);
  const id=link.startsWith('loopbaan-')?'clubs':link.startsWith('tabel-')?'tabellen':selected?.closest('main>section')?.id||'overzicht';
  for(const section of document.querySelectorAll('main>section'))section.hidden=section.id!==id;
- for(const a of by('nav').children){
-  if(a.hash==='#'+id){
-   a.setAttribute('aria-current','page');
-   const r=a.getBoundingClientRect();
-   if(r.left<0||r.right>innerWidth)by('nav').scrollLeft+=r.left-14;
-  }else a.removeAttribute('aria-current');
- }
+ toggleMenu(false);
+ setCurrent(id);
  if(id==='clubs')await clubs(link.startsWith('loopbaan-')?link.slice(9):'');
  if(id==='tabellen')await showTable(link.startsWith('tabel-')?link.slice(6):null);
  if(location.hash.slice(1)!==link)return;

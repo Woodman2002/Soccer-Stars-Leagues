@@ -99,6 +99,15 @@ def gate(d):
  assert len([r for r in series if r.get('stage')])==10
  assert series[-1]['n']>0 and series[-1]['declined']>0
  assert round((series[-1]['total']-series[-1]['old']-series[-1]['proceeds'])*1000)==0
+ funding=json.loads((d/'data'/'fondsdag44.json').read_text())
+ assert len(funding['stages'])==6 and len(funding['audit'])==10
+ assert all(any(e.get('stage')=='markt '+str(day['day']) and e['hash']==day['hash'] for e in series) for day in funding['stages'])
+ assert (log/'fondskeuze44.log').stat().st_size>0 and not (log/'fondsdag44.err').stat().st_size
+ actual=[z for z in funding['audit'][-1]['clubs'] if z['status']=='signed']
+ assert len(actual)==series[-1]['n'] and all(2<=z['day']<=10 for z in actual)
+ assert round(sum(z['amount'] for z in actual)+series[-1]['old'],3)==2920
+ assert all(s in (probes/'media44.log').read_text() for s in ['Advies invullen','wijzigen en annuleren'])
+ assert (probes/'jeugdvolgen44.log').stat().st_size>0
  for name in ['basis-pariteit','pariteit44']:
   readings=[json.loads(s) for s in (probes/(name+'.log')).read_text().splitlines() if s.startswith('{"stage"')]
   assert len(readings)==6 and all(len(r['hash'])==64 for r in readings)
@@ -161,6 +170,8 @@ In de combinatieproef met een beleggingsfonds kon een extra speler op dag 18 als
 De mobiele bankproef verwachtte in eerste instantie een tekort op dag 1 van S2. Na toetsing van de loonronde was al op dag 3 van S1 geld tekort. Het bedrag van beide tekorten is onafhankelijk getoetst en een aparte vroegste weigering in S2 toegevoegd. De volledige mobiele proef is met de ongewijzigde ZIP opnieuw uitgevoerd. Het eerdere log met de afwijking blijft bij de herhaling bewaard.
 
 De derde poging op e50c9a6 eindigde bij S1 dag 84. De 1.216 uitslagen zijn uitgesloten. De kopie vóór dag 91 hoort bij een onvoltooide stap. Mirandés en Dijon hielden ondanks kredietruimte voorspelbare tekorten van € 3.304 en € 630 over. De hercontrole van de vijf opnames op de bewaarde ochtend van dag 3 omvat 25 loonbetalingen. De goedgekeurde bedragen dekken de uit de getekende contracten bekende piek tot dag 17. De ingreep verhoogt de rente voor twee clubs. Bij de overige drie verandert het bedrag niet. Ook de waarschuwing voor de eigenaar, de nieuwe waardering van reserves, de instemming bij huur en de einddatum van een korte huur zijn opnieuw gecontroleerd. De afzonderlijke diagnose gebruikt 75 te koppelen binnenlandse offertes en 173 eerdere huurtransfers. De herbeoordeling van een prijs voert geen kalenderdag uit.
+
+Op 9e821dc kwam bij MVV door de veranderde waardering van reserves nog één extra naam in de eerder afgewezen groep. De proef onderzoekt ook welke namen na een nieuwe betaaldag of veranderde situatie weer aan bod komen. Op de nieuwe installatie zijn de gevallen opnieuw getoetst. De laatste beoordeling bevat ook het moment van handelen op dag 2, het voorstel van de bank, het vrijwillige mandaat bij het afsluiten van het boekjaar, afgeschermde marktinformatie, de interlandopstelling, het oefenen van een formatie en twee gelijktijdige uitnodigingen voor een jeugdspeler. Bij de vergelijking van de fondsbesluiten maakten Dender en La Louvière op verschillende momenten een andere keuze. De zes meetmomenten van de aanvullende registratie sluiten aan op de echte volgorde in de korte boekproef. Deze controle blijft apart van de duurproef.
 
 De twaalf uitspraken, zeventien clubjaren zonder duel en elf reglementaire uitslagen uit de vorige rapportage blijven historische gegevens. De oorspronkelijke individuele bestanden waren niet aanwezig. Ook een gemeten werking in de huidige bundel is geen bewijs van de destijds afgewezen alternatieven. De mobiele controles gebruikten Chromium met aanraakemulatie.
 """

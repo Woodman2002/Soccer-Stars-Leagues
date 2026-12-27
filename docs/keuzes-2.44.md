@@ -1,0 +1,43 @@
+# Zelf beslissen in Soccer Stars Leagues 2.44
+
+## Welke rol heb ik?
+
+Als trainer kies je de ploeg, de tactiek en hoe je met spelers omgaat. Als eigenaar met zeggenschap beslis je ook over geld en overeenkomsten. Je kunt taken uit handen geven. Wie bij de ene club werkt en een andere club bezit, kan bij **Eigendom** van kantoor wisselen. Controleer het clublogo bovenaan voordat je iets toezegt. Een lopend contract blijft staan als je van baan verandert.
+
+## Er is een bod op mijn tv-geld
+
+Bij **Geld → Overzicht → Bod bekijken** zie je wat de club nu krijgt en wat het fonds volgend seizoen ontvangt. Onder **Vergelijk met lenen** staan de bedragen naast elkaar. Een aanbod kan uit eigen land of uit het buitenland komen. Je houdt de aandelen.
+
+- Als je tekent, komt het geld binnen. Je staat volgend seizoen het afgesproken deel van het vaste tv-geld af. Bij promotie kan dat flink oplopen. Als je club geen rechten krijgt, valt er ook niets af te staan.
+- Als je afwijst, houd je die toekomstige inkomsten en komt er nu geen geld binnen.
+- Je kunt tot en met dag 10 wachten. Dan kun je eerst over een sponsor onderhandelen of een speler proberen te verkopen. Zonder akkoord verloopt het aanbod. Een betaling die daarvoor vervalt moet je wel kunnen doen.
+
+Een banklening kan goedkoper uitvallen, maar blijft ook bij degradatie een schuld. Bij **Lening bekijken** kun je het adviesbedrag invullen of zelf een ander bedrag proberen. Je ziet wat je als eerste moet betalen, hoeveel rente het over de hele looptijd kost en wat je in totaal terugbetaalt. Pas **Lening afsluiten** maakt het definitief.
+
+## Ik heb geld op de bank. Waarom verschijnt er een waarschuwing?
+
+De club kan vandaag geld hebben en bij de volgende loonbetaling toch tekortkomen. Je kunt ook even rood staan terwijl een vaste ontvangst al onderweg is. Kijk bij **Geld → Toezicht** welke bedragen meetellen en wat al betaald had moeten zijn. Elke dag rood staan kost rente.
+
+| Waar kijk ik? | Wat vertelt het me? |
+|---|---|
+| Clubkas | Hoeveel geld er vandaag op de rekening staat. |
+| Direct beschikbaar | Wat overblijft nadat je betaalt wat nu verschuldigd is. |
+| Verwacht saldo aan het eind van dit seizoen | Wat je overhoudt als er geen nieuwe kaartverkoop bij komt. |
+| Vooruitkijken | Hoe het kan uitpakken met publiek en andere verwachte inkomsten. |
+| Toezicht | Welke betalingen eraan komen, wat zeker binnenkomt en wanneer er een probleem dreigt. |
+
+Vóór de inschrijving mag het bestuur al rekenen op inkomsten uit deelname. De bank telt die voor roodstand pas mee als de deelname zeker is. Tel de twee voorspelde tekorten nooit bij elkaar op.
+
+**Sponsor** en **Prijzen** openen andere keuzes. Een hoge prijs kan publiek kosten. Een hoger sponsorbod vragen kan de deal in gevaar brengen. Je kunt ook uitgaven uitstellen of iemand verkopen. Bij **Eigendom → Organisatie** kun je voor één jaar toestemming geven om na de laatste betaling bij geldnood een voorziening te verkopen. Dat kan zelfs het stadion zijn. Tot de afrekening kun je de toestemming weer intrekken. Zonder toestemming slaat je bestuur deze vrijwillige verkoop over.
+
+## Een speler vertrekt
+
+Kijk bij **Selectie → Planning → Inschrijving** wie op tijd inzetbaar is. Je kunt bijvoorbeeld eerder verlengen, zelf opleiden, iemand huren, een transfervrije speler benaderen, een transfersom bieden of een andere opstelling proberen. Een speler kan weigeren. Een andere club kan hem voor zijn. Een gratis overstap kost nog steeds salaris en soms tekengeld.
+
+Onder **Scouting** en **Transfers** staan gevolgde jeugdspelers apart van profs. Ook een jeugdspeler buiten de acht landen kan op je lijst staan. Als twee van je clubs voor hetzelfde talent worden uitgenodigd, kun je per club beslissen. De speler kiest uiteindelijk zelf.
+
+## Ik wil mijn eigen speelwijze proberen
+
+Bij **Tactiek → Vorm testen** vergelijkt de staf je opstelling met varianten. Je kunt een advies naast je neerleggen, uitproberen, aanpassen of terugdraaien. De oefening kost geen speeldag. Een goed oefenresultaat geeft geen garantie voor de volgende wedstrijd.
+
+Ook als bondscoach kun je tussen twee interlands je basis, bank en formatie veranderen. Je kiest uit de beschikbare spelers van de bestaande toernooigroep.

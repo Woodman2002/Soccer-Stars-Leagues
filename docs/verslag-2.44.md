@@ -1,0 +1,66 @@
+# Herkomst en controle van Soccer Stars Leagues 2.44
+
+[Zelf beslissen in het spel](keuzes-2.44.md) beschrijft de spelerskant. Deze tekst is bedoeld voor iemand die bedragen, beslissingen of de overdracht wil nalopen.
+
+## Uitgangspunt
+
+De bewaarde basis is 2.43 op `cf67acc8bcc8ad0e503b2cdbffc6aee8900d4dbd`. Het SHA-256 van het originele archief is `be106abda830f303ae6da4ccc634e6a6b2f29a0769b4ec5fa21974844b7b60ff`. De oorspronkelijke nulmeting staat in `3c2fc3d`. De vier bestanden `docs/44/hercontrole-*.md` behandelen de 123 eerdere en 100 aanvullende eisen. De vijf bestanden `docs/44/prioriteit-*.md` beantwoorden de 63 extra vragen en de negen eisen over krediet. De oorspronkelijke rapporttekst en de oude loopbaan per dag waren niet volledig beschikbaar. De eerdere club- en spelersvoorbeelden uit de opdracht, de oude projectdocumentatie en een eigen herberekening zijn daarom onderscheiden.
+
+## Vóór de eindproef
+
+De aangeleverde geschiedenis loopt van de basisversie naar het huidige spel en vervolgens naar de uitwerking van het onderzoek. De geteste spelrevisie staat in `Onderzoek-2.44/controles/spelcommit.txt`. Wijzigingen voor het verslag zijn afzonderlijk te vergelijken met die revisie. Bij de start zijn de afgeleide beoordelingsbestanden, bronnen en meting tegen de opgeslagen controlesommen gecontroleerd. De twee distributiekopieën in de oorspronkelijke werkmap zijn byte voor byte vergeleken.
+
+De volgende opdrachten controleren de installatie vanuit de bronmap.
+
+```bash
+python3 tools/build.py --release
+python3 tools/build.py --check-release
+bash tools/install.sh --test
+node --test tests/engine.test.mjs
+python3 tools/poort44.py --controle
+```
+
+De installatiescriptcontrole van een ontwikkelomgeving vereist de originele Git-geschiedenis en de bijbehorende basisversie. Het bouwen van de distributie werkt afzonderlijk. De logboeken, namen en exacte opdrachten van de extra controles staan in `Onderzoek-2.44/controles`. De map `definitief` bevat de controles bij de geteste bundel. De mapnamen die met `voor-` beginnen horen bij eerdere builds. De extra scripts gebruiken ook de originele basis-ZIP, oudere distributies en afzonderlijke bewaarde momenten uit de afgebroken proeven. Een losse seizoensovergang in een gebeurtenisproef bevat geen volledige extra loopbaan.
+
+## Eén nieuwe wereld
+
+De bewaarde opdracht is `controles/start44.sh`. Alleen in een nieuwe, afzonderlijke map zonder eerdere resultaten kan dezelfde proef opnieuw worden opgezet. Het lezen van de meegeleverde data vereist geen nieuwe simulatie.
+
+```bash
+node tools/simulate.mjs --seed 23901 --seasons 10 --half 20 --workers 4 --audit --decisions --observer
+```
+
+De invoer 20 gebruikt de bestaande tijdschaal van de motor. Een normale helft duurt 120 seconden. De waarnemer gebruikt een vrije trainer en controleert bij elke stap of alle clubs hun eigen beslissingen houden. De schermclub van de vrije trainer is geen werkgever. Parallelle verwerking geldt voor onafhankelijke wedstrijden. De kalender bepaalt de volgorde waarin het spel de gevolgen verwerkt. De probes voor de volgorde en de waarnemer staan in de controlegegevens.
+
+## Een besluit terugvinden
+
+1. Kies in het HTML-bestand de club en het seizoen. De clubcode blijft dezelfde bij promotie en degradatie. Controleer bij een doorstart eerst de uitspraak en de datum van de nieuwe rechtspersoon.
+2. Bekijk bij `clubbeleid-geld44`, `clubbeleid-markt44` en `clubbeleid-veld44` de beschikbare middelen, overwogen spelers en feitelijke inzet. De basis op papier kan afwijken van de vijf die een wedstrijd beginnen.
+3. Volg een speler op zijn identificatie in de marktbestanden. Het seizoen van een afspraak kan verschillen van dat van de inschrijving. Een voorcontract dat op dag 0 ingaat telt bij de overgang uit het vorige seizoen. Een aanbeveling, een voorstel en een voltooid contract zijn drie verschillende gebeurtenissen.
+4. Raadpleeg in `dist/sim-23901-20` de dagboeken van het seizoen. De bestanden met extensie `.jsonl.gz` kunnen meerdere samengevoegde gzip-delen hebben. Gebruik bijvoorbeeld `gzip.open` in Python en lees regel voor regel. De spelcode bewaart veel geldbedragen in duizenden euro's. De leesbare tabellen gebruiken hele euro's tenzij een andere eenheid is vermeld.
+5. Herstelpunten met voorvoegsel `before-` liggen bij de opening, de vroege markt, verdere vaste weekmomenten en vlak vóór de jaarafrekening. Een datum zonder apart herstelpunt kan via de voorgaande stand en de dagboeken worden gevolgd. De logboeken zijn geen kopie van ieder verworpen zoekresultaat. Een overwogen mogelijkheid zonder vastgelegde voorwaarden is geen bewezen aanbod.
+6. `after-10.v8` is de originele toestand bij de opening van seizoen 11. De speelbare back-up is het afzonderlijke JSON-gzipbestand. Gebruik in de browser alleen de spelersback-up. Verwerk uitsluitend vertrouwde V8-bestanden met dezelfde Node-versie als de meting.
+
+## Het onderzoek opnieuw opbouwen
+
+Pak de afzonderlijke gegevensarchieven uit met hun mappenstructuur. De gegevensmap ligt naast de bronmap. De ruwe dagboeken, jaaropeningen en herstelpunten liggen in de bronmap. De onderstaande opdrachten lezen de uitgepakte gegevens. De nummers 43 in sommige bestandsnamen verwijzen naar de hergebruikte meetmethode. De twee expliciete paden voorkomen vermenging met de basisversie. Handgeschreven beoordelingen en de historische vergelijking zijn als bron meegeleverd.
+
+```bash
+d=dist/sim-23901-20
+o=../Onderzoek-2.44/data
+python3 tools/jaarcontrole44.py
+node tools/dossier43.mjs "$d" "$o"
+node tools/toernooi44.mjs "$d" "$o"
+python3 tools/clubonderzoek43.py "$d" "$o"
+python3 tools/competities43.py "$d" "$o"
+python3 tools/markt43.py "$d" "$o"
+python3 tools/loopbanen44.py "$d" "$o"
+node tools/spelers44.mjs "$d" "$o"
+node tools/fondsboek44.mjs "$d" "$o"
+node tools/tvmarkt44.mjs
+python3 tools/duels44.py "$d" "$o"
+python3 tools/verslag44.py
+python3 tools/rapporttest44.py ../Soccer-Stars-Leagues-2.44-Onderzoek.html
+```
+
+Voor de zelfstandige HTML-uitgave gebruikt het project Python, Pandoc en de sjablonen in `tools/verslag44.*`. Het resultaat kan lokaal worden geopend. CSV-bestanden gebruiken een puntkomma als scheidingsteken. Afzonderlijke tabellen worden pas bij openen door de browser uitgepakt. De mobiele controle gebruikt Chromium en Playwright met aanraakbediening.

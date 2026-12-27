@@ -29,7 +29,10 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as temp:
    result=p.evaluate("""()=>[document.documentElement.scrollWidth-innerWidth,...[...document.querySelectorAll('main>section:not([hidden]) :is(input,button,select,.wrap,article p,summary)')].filter(e=>e.getClientRects().length&&!e.closest('td,th')&&(e.getBoundingClientRect().right>innerWidth+1||e.getBoundingClientRect().left< -1)).map(e=>e.outerHTML.slice(0,100))]""")
    assert result==[0],(width,p.url,result[:4])
   def tab(id):
-   click('#nav [href="#'+id+'"]')
+   link='#nav [href="#'+id+'"]'
+   if not loc(link).is_visible():click('#browse44')
+   click(link)
+   expect(loc('#sections44')).to_be_hidden()
    expect(loc('#'+id)).to_be_visible()
    check()
   def export(button,number,expected):
@@ -39,6 +42,10 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as temp:
    with file.open(encoding='utf-8-sig',newline='') as f:raw=list(csv.reader(f,delimiter=';'))
    assert len(raw)==number+1 and all(len(r)==len(raw[0]) for r in raw)
    assert expected in str(raw[1:]),(button,expected)
+  click('#browse44');expect(loc('#sections44')).to_be_visible()
+  assert loc('#sections44').evaluate("e=>e.scrollWidth<=e.clientWidth+1")
+  p.keyboard.press('Escape');expect(loc('#sections44')).to_be_hidden()
+  assert loc('#nav').evaluate("e=>e.scrollWidth<=e.clientWidth+1")
   for key in loc('#nav a').evaluate_all("aa=>aa.map(a=>a.hash.slice(1))"):tab(key)
   tab('controles')
   expect(loc('#checkList details:not([hidden])')).to_have_count(223)

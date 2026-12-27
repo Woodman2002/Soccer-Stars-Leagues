@@ -2,15 +2,19 @@
 
 Nederlandstalig schijfjesvoetbal met clubcarrière, los duel, pass & play, oefenveld, eigen competitie en landentoernooi. Het spel draait volledig in de browser. GitHub `main` bevat de bron, de bouwstap en één gecontroleerde distributie voor Pages.
 
+## Je eigen clubbeleid in 2.44
+
+[Zelf beslissen](docs/keuzes-2.44.md) helpt bij geldzorgen, onderhandelingen, een eigen opstelling en meerdere rollen. [Onderzoek en overdracht](docs/verslag-2.44.md) beschrijft de onderbouwing en de controlebestanden.
+
 ## Gemeente, bond en beleggers in 2.44
 
 **Geld → Overzicht** toont wat de gemeente voor werkelijk gebruikte trainingsuren betaalt en wat toezicht en gebruik kosten. De zaalhuur blijft apart. De bond deelt bij nieuwe afspraken alleen de kosten van gezamenlijke diensten. Een bestaande loontoezegging loopt uit.
 
-Een binnenlands of buitenlands fonds kan op dag 2 geld reserveren voor een deel van de mediarechten van het volgende seizoen. Als eigenaar kun je van dag 3 tot en met 10 tekenen of afwijzen. Bekijk ook de afdracht na promotie. De belegger kan bij uitval zijn inleg kwijtraken. Je houdt de zeggenschap. De voorwaarden staan bij [geld en grenzen](docs/grenzen-2.44.md).
+Een binnenlands of buitenlands fonds kan op dag 2 geld reserveren voor een deel van de mediarechten van het volgende seizoen. Als eigenaar kun je van dag 2 tot en met 10 tekenen of afwijzen. Bekijk ook de afdracht na promotie. De belegger kan bij uitval zijn inleg kwijtraken. Je houdt de zeggenschap. De voorwaarden staan bij [geld en grenzen](docs/grenzen-2.44.md).
 
 ## Negatieve bankstand en betaalruimte in 2.44
 
-**Geld → Toezicht** laat de bankstand, achterstallig loon, inbare termijnen en bedragen voor de volgende loonronde afzonderlijk zien. Vergelijk ook de vaste jaarmarge met de geboekte jaarresultaten. De eindkas en het resultaat kunnen een verschillend teken hebben. Bij oudere carrières blijven ontbrekende jaarresultaten onbekend.
+**Geld → Toezicht** laat de bankstand, achterstallig loon, inbare termijnen en bedragen voor de volgende loonronde afzonderlijk zien. Vergelijk ook de vaste jaarmarge met de geboekte jaarresultaten. Zelfs met winst kan de club aan het eind van het seizoen rood staan. Bij oudere carrières blijven ontbrekende jaarresultaten onbekend.
 
 Een club kan rood staan en toch een contract afsluiten. De rekening-courant rekent met echte dekking en bestaande verplichtingen, inclusief andere schuldeisers van de betaler. Uitstel, een nieuwe rekening of een verbod kan de beschikbare ruimte veranderen. Over gebruikte roodstand betaalt de club per dag rente. Een lening is een afzonderlijke beslissing. Bij een dreigende uitspraak onderzoekt de bond ook de waarde die vrijkomt na een eventuele bouwstop. Bekijk eerst de kosten van annuleren en de gevolgen voor het stadion.
 

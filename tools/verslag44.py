@@ -53,6 +53,7 @@ def results():
  return prior,extra
 titles={
  'investeerders44':'Beleggers · aanbod, keuze en afdracht','veldverhuur44':'Gemeente · uren en netto veldhuur','fondsbalansen44':'Vermogen per fondsland',
+ 'tvmarkt44':'Vaste tv-rechten per land en niveau',
  'kredietbesluit44':'Leningen per bedrag en betaaldag','rolverschillen':'Krediet bij gelijk sponsorvoorstel','jaarcontrole44':'Jaarcontrole · aansluiting en prestaties','register44':'Clubregister','clubbeleid-geld44':'Bestuur · kas en financiële ruimte','clubbeleid-markt44':'Bestuur · selectiekeuzes','clubbeleid-veld44':'Bestuur · feitelijke inzet',
  'beleid-trainers44':'Trainerwisselingen','beleid-inzet44':'Inzet en salaris per speler','roosters44':'Competitieplanning en marktniveau','europanetto44':'Europese opbrengst per club',
  'competities43-landen':'Coëfficiënten en nieuwe tickets','competities43-europaduels':'Premies per ronde','competities43-campagnes':'Begroting en Europees vervolg',
@@ -132,13 +133,13 @@ def main():
  chapters=[
  ('beleid','Clubbeleid',[data/'bestuur44.md',data/'bestuursproef44.md',data/'beleid-geld44.md',data/'beleid-markt44.md',data/'beleid-veld44.md']),
  ('financien','Geld en herstel',[data/'economie44.md',data/'posten44.md',notes('fin')]),
- ('financiering','Gemeente en beleggers',[data/'keuze-belegger.md',data/'financiering44.md']),
+ ('financiering','Gemeente en beleggers',[data/'tvmarkt44.md',data/'keuze-belegger.md',data/'financiering44.md']),
  ('krediet','Krediet',[data/'krediet-na.md',data/'banktoets44.md', (docs/'44/prioriteit-krediet.md').read_text().split('## Rekenproef')[-1].join(['## Rekenproef',''])]),
  ('loopbanen','Clubontwikkeling',[data/'loopbanen44.md',data/'clubs-na.md']),
  ('markt','Transfers',[data/'markt44.md',docs/'44/huurweging.md',notes('markt')]),
  ('generaties','Spelers',[data/'spelers44.md',notes('spelers')]),
  ('wedstrijden','Competities',[data/'competitie-na.md',data/'duels44.md']),
- ('bediening','Spelen en beheren',[data/'bediening-na.md',data/'prestaties44.md']),
+ ('bediening','Spelen en beheren',[data/'bediening-na.md',docs/'keuzes-2.44.md',data/'prestaties44.md']),
  ('grenzen','Spelregels',[docs/'grenzen-2.44.md',docs/'44/aanvullend.md']),
  ('historie','Eerder bewijs',[data/'ae44.md',*[docs/f'44/{k}-voor.md' for k in ('fin','markt','spelers','hoofd')]]),
  ('methode','Verantwoording',[data/'verantwoording.md',folder/'controles/Leeswijzer.md'])]

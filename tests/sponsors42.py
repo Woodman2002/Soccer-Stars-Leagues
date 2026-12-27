@@ -29,7 +29,7 @@ writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
         before=bar.locator('.scenarios42 b').all_inner_texts()
         bar.locator('[data-change42]').select_option(label='Degradatie')
         assert bar.locator('.scenarios42 b').all_inner_texts()!=before
-        bar.locator('[data-change42]').select_option(label='Volg kansraming')
+        bar.locator('[data-change42]').select_option(label='Laat het bestuur inschatten')
         assert bar.locator('.scenarios42 b').all_inner_texts()==before
         bar.locator('[data-spend42]').fill('120000')
         assert bar.locator('.scenarios42 b').all_inner_texts()!=before
