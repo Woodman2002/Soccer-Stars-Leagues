@@ -1030,10 +1030,13 @@ function reserve14(w,buyer,prepaid,x){
 }
 // Match a separately stored receipt, including after a save/load cycle.
 // A second payment, altered terms or a refund after release cannot spend it.
-function take14(w,buyer,x){
- if(!x||!buyer||buyer!==w.teams[x.to]||!buyer.deposits14)return false;
- const i=buyer.deposits14.findIndex(d=>d.id===x.id&&d.from===x.from&&d.to===x.to&&
+function depositIndex44(w,buyer,x){
+ if(!x||!buyer||buyer!==w.teams[x.to]||!buyer.deposits14)return -1;
+ return buyer.deposits14.findIndex(d=>d.id===x.id&&d.from===x.from&&d.to===x.to&&
   d.year===x.year&&d.day===x.day&&d.start===x.start&&d.fee===x.fee&&d.signing===x.signing&&d.weekly===x.weekly);
+}
+function take14(w,buyer,x){
+ const i=depositIndex44(w,buyer,x);
  if(i<0)return false;
  buyer.deposits14.splice(i,1);
  if(!buyer.deposits14.length)delete buyer.deposits14;
@@ -1668,15 +1671,17 @@ function succession42(w,t,p,terms){
  };
 }
 function entryCase42(w,t,p,terms){
- // Test the proposed registration only. No pending offers, no future
- // arrivals and no guessed recovery from an existing suspension.
+ // A single signature tests immediate eligibility. A complete package
+ // can also compare the registered group expected by the deadline.
  if(!p?.id||w.registered42===w.year||w.custom||w.finished||w.day>=modWorldCompetitions.cupDays[0]||
     t.insolvent22||t.withdrawn22===w.year||terms.renew||terms.summer42||(terms.start??w.day)>w.day||
     t.roster.some(x=>x.id===p.id)||t.founded21?.wait42===w.year)return null;
  const C=modWorldCompetitions;
  if(t.pending22&&!C.registrationOpen42(w,t))return null;
+ // Individual bids only count immediate registrations. A joint forecast
+ // uses the same medical estimates and known return dates as Planning.
  const board={...t,roster:t.roster.filter(a=>a.coverSlot==null)};
- const vacancies=C.registrationGap42(w,board);
+ const vacancies=terms.group44?modWorldRecruitment.entryGap44(w,t):C.registrationGap42(w,board);
  if(!Number.isFinite(vacancies)||vacancies<1)return null;
  const prospects=terms.group44?.map(x=>x.report)??[p];
  const seen=new Set(board.roster.map(x=>x.id));
@@ -1685,7 +1690,9 @@ function entryCase42(w,t,p,terms){
   seen.add(candidate.id);
  }
  const trial={...board,roster:board.roster.concat(prospects.map(q=>({...q,contract:1})))};
- const missing=C.registrationGap42(w,trial);
+ const theirDay=C.cupDays[0]-1;
+ const timely=q=>!(q.injuredUntil>theirDay||q.suspended20>theirDay);
+ const missing=terms.group44?Math.max(0,vacancies-prospects.filter(timely).length):C.registrationGap42(w,trial);
  if(missing>=vacancies)return null;
  const unregistered=settlement(w,{...t,pending22:true});
  const active=settlement(w,{...t,pending22:false});
@@ -1696,6 +1703,10 @@ function entryCase42(w,t,p,terms){
 // final pay run and a mid-week comparison use the same boundaries.
 function proposalPay43(w,p,terms,portion=1){
  if(!p||terms.summer42)return 0;
+ // An open offer only starts earning on the proposed registration date.
+ // Use the ordinary fractional pay weeks and round after adding the group.
+ if(terms.group44)return round9(52*terms.group44.reduce((sum,x)=>
+  sum+x.weekly*Math.max(0,portion-modWorldDeals.portion11(w,x.due??w.day)),0));
  const start=modWorldDeals.portion11(w,terms.start??w.day);
  const until=terms.loan?Math.min(portion,loanUntil42(w,terms)):portion;
  const part=Math.max(0,until-start);
@@ -1704,16 +1715,32 @@ function proposalPay43(w,p,terms,portion=1){
    ((terms.weekly||0)-(terms.renew?wage(p):(terms.relief||0)/52))*part;
  return round9(change*52);
 }
+// One calculation for the board and its visible scenario. Later advances
+// remain in the full commitment but fall outside this first payday.
+function groupRoom44(w,t,p,terms,held=0,heldPay=0){
+ const pay=shortTerm42(w,t);
+ const firstPay=proposalPay43(w,p,terms,modWorldDeals.portion11(w,pay.day));
+ const dueFees=terms.group44.reduce((n,x)=>n+(x.due<=pay.day?x.fee:0),0);
+ const room=round9(t.cash-dueNow42(w,t)-dueFees-held-pay.total+payCoverage42(w,t,pay)-firstPay-pay.weeks*heldPay);
+ return {firstPay,room:room===0?0:room,day:pay.day};
+}
 // A single reserve supports the entire contract. Spend invoices on their
 // actual date. Estimates of replacement and conditional items are notes,
 // never additional invoices or vetoes on a contract.
+// Only the unpaid part of a compulsory purchase is a commitment.
+function loanBills44(t){
+ return t.roster.reduce((n,x)=>n+(x.loan?.must28?modWorldLoans.due42(x.loan):0),0);
+}
+function reserved44(w,t,loans=loanBills44(t)){
+ return round9(modWorldDeals.due20(w,t)+loans);
+}
 function commitment42(w,t,p=null,terms={},budget,through43=1){
  const summer=closed11(w,t)||w.finished&&terms.renew;
  const upfront=terms.fee??0,extra=terms.instalment??0;
  const owner=w.owner21?.active===t.id&&!terms.delegated;
  const due=dueNow42(w,t);
- const loanBills=t.roster.reduce((n,x)=>n+(x.loan?.must28?modWorldLoans.due42(x.loan):0),0);
- const today=t.cash-upfront,reserved=modWorldDeals.due20(w,t)+loanBills;
+ const loanBills=loanBills44(t);
+ const today=t.cash-upfront,reserved=reserved44(w,t,loanBills);
  const hard=!Number.isFinite(upfront)||upfront<0||!Number.isFinite(extra)||extra<0?'Ongeldige betaling.':
   today<due+unpaid11(t)-.0001&&upfront>0?'Na opeisbare termijnen en achterstallige lonen is de directe betaling niet mogelijk.':'';
  const free=round9(today-reserved-unpaid11(t));
@@ -1756,7 +1783,8 @@ function commitment42(w,t,p=null,terms={},budget,through43=1){
  if(terms.loan&&terms.option!=null&&!terms.must28)options.push({...terms,agreed17:terms});
  const addOns=c=>c?(c.title28||0)+(c.europe28||0)+(c.promotion||0):0;
  const openingBills44=new Map([[1,nextBills]]);
- const invoices=new Map([[1,nextBills]]),conditional=new Map([[1,promisedPromotion42(w,t)+(terms.options20?.extra||0)]]);
+ const contingent=terms.group44?terms.group44.reduce((n,x)=>n+(x.options20?.extra||0),0):terms.options20?.extra||0;
+ const invoices=new Map([[1,nextBills]]),conditional=new Map([[1,promisedPromotion42(w,t)+contingent]]);
  for(const bill of w.globe20?.bills||[])if(bill.to===t.id){
   const n=Math.max(summer?1:0,bill.year-w.year);
   const book=billDue29(w,bill)?invoices:conditional;
@@ -1818,8 +1846,8 @@ function commitment42(w,t,p=null,terms={},budget,through43=1){
    const route=!t.pending22&&!hard&&upside-windfall>=0&&(entry||entryCase42(w,t,p,terms));
    if(route?.completes&&route.loss>0&&charge>=0){
     const cost=upfront+charge+extra+purchase;
-    const pay=shortTerm42(w,t);
-    const enough=t.cash-due-pay.total>=upfront+pay.weeks*(terms.weekly||0);
+    const pay=terms.group44?null:shortTerm42(w,t);
+    const enough=pay?t.cash-due-pay.total>=upfront+pay.weeks*(terms.weekly||0):groupRoom44(w,t,p,terms).room>=0;
     const exposure=Math.max(0,route.loss-cost)*risk*ambition;
     if(enough&&cash+exposure>=0){
      reason='';
@@ -1858,6 +1886,8 @@ function commitment42(w,t,p=null,terms={},budget,through43=1){
   // Opening invoices and the licence fall due before any new wage-week
   // receipts. A positive year end may still conceal a cash gap on day 1.
   const dayOne44=round9(cash-(openingBills44.get(i)||0)-licenceCost42);
+  // Only prior seasons can provide upside before an opening debit.
+  const openingVenture=Math.max(0,upside-windfall-cash)*risk*ambition;
   cash=round9(cash+margin-instalments);
   downside=round9(downside+outlook.cautious-(i>1?outlook.known:0)-fixed-payroll-instalments);
   upside=round9(upside+outlook.ambitious-(i>1?Math.max(0,outlook.known-outlook.repeat):0)-fixed-payroll-instalments);
@@ -1882,7 +1912,7 @@ function commitment42(w,t,p=null,terms={},budget,through43=1){
     // Do not block a saving or an unrelated renewal because of prior
     // bills. A NEW deferred payment needs a credible cash path at opening.
     const extraDue=i===1?extra+(summer?purchase:later):0;
-    if(extraDue&&(!renewal||previous<extraDue)&&dayOne44+venture<-.0001)reason||=gap;
+    if(extraDue&&(!renewal||previous<extraDue)&&dayOne44+openingVenture<-.0001)reason||=gap;
    }
    backing+=margin;
   }
@@ -1924,6 +1954,12 @@ function paymentCalendar43(w,t,p=null,terms={},preview=null){
    day=Math.max(start,day);
    const item=dates.get(day)||{amount:0,extra:0};
    item.amount+=amount;item.extra+=extra;dates.set(day,item);
+  }
+  // The financial commitment holds the whole package. The calendar
+  // separately posts each advance when the proposed contract can start.
+  if(now&&terms.group44)for(const x of terms.group44)if(x.due>start&&x.fee){
+   opening+=x.fee;
+   debit(x.due,0,x.fee);
   }
   const licence=now?licenceDue42(w,t):licenceCost42;
   debit(now&&w.day>1?end:1,licence);
@@ -1991,5 +2027,5 @@ function sustainableSigning(w,t,p,fee,relief=0,start=w.day,budget,terms={}){
  return commitment42(w,t,p,{...terms,weekly:wage(p),fee:immediate,start,relief},budget).ok;
 }
 
-return {paymentCalendar43,groundYear42,payrollShare42,accruedIncome42,venueRate42,shortTerm42,payCoverage42,licenceCost42,privateRoom42,bridge42,openingAccounts42,openingBasis42,openingCash42,sponsors42,sponsorAction42,commercial42,sales42,dueNow42,standing42,commitment42,closingRoom41,middlePrize41,marketIncome,gatePlan41,stadiumForecast,ref9,billDue29,reserve14,release14,refund14,paidSponsor11,guaranteedSponsor11,settleSponsor11,month11,settlePlayers11,accruePlayers11,playerCost11,agree11,closed11,paidIncome11,wagePlan10,debt10,charges10,accrue10,financeYear10,snapshot9,observe9,licence9,credit9,borrow9,balance9,saleDay9,round9,matchCrowd,gameSales9,preview9,sponsor9,prices9,human9,fans9,endSales9,budgetForecast,closeBooks,creditPrize,europeanRates,flow,openBooks,operatingIncome,prizeParts,settlement,splitPastWages,sustainableSigning};
+return {groupRoom44,proposalPay43,reserved44,depositIndex44,paymentCalendar43,groundYear42,payrollShare42,accruedIncome42,venueRate42,shortTerm42,payCoverage42,licenceCost42,privateRoom42,bridge42,openingAccounts42,openingBasis42,openingCash42,sponsors42,sponsorAction42,commercial42,sales42,dueNow42,standing42,commitment42,closingRoom41,middlePrize41,marketIncome,gatePlan41,stadiumForecast,ref9,billDue29,reserve14,release14,refund14,paidSponsor11,guaranteedSponsor11,settleSponsor11,month11,settlePlayers11,accruePlayers11,playerCost11,agree11,closed11,paidIncome11,wagePlan10,debt10,charges10,accrue10,financeYear10,snapshot9,observe9,licence9,credit9,borrow9,balance9,saleDay9,round9,matchCrowd,gameSales9,preview9,sponsor9,prices9,human9,fans9,endSales9,budgetForecast,closeBooks,creditPrize,europeanRates,flow,openBooks,operatingIncome,prizeParts,settlement,splitPastWages,sustainableSigning};
 })();

@@ -142,6 +142,9 @@ function notice11(w,t,action,reason,points=0,extra={}){
 }
 function supervise11(w,t,a,level){
  const old=t.watch11,previous=old?.level??(legacyBan42(t,w.year)?6:0);
+ // A weekly review cannot release a restriction on money that is
+ // already due to another club, even before today's batch is posted.
+ if(level<2&&previous>=2&&t.cash<modWorldFinance.dueNow42(w,t))return '';
  const ongoing=old?.level>=2,late=a.shortfall>0;
  const initial=ongoing&&old.initial?old.initial:Math.max(a.deficit,a.shortfall);
  const started=ongoing?old.started:w.day,sinceYear=ongoing?old.sinceYear:w.year;
@@ -168,19 +171,41 @@ function capacity11(w,t,a,annual){
  // Potential security, never cash. Only the employer who can actually
  // agree a sale may pledge the registration. A buyout can limit the
  // seller's proceeds, and a previous employer may be owed a share.
- let contracts=0,players=0;
+ const D=modWorldDeals,P=modWorldPrices,F=modWorldFinance;
+ let contracts=0,players=0,discount44=0,listed44=0,interest44=0,secured44=0,delivery44=0;
+ const net=(p,v)=>Math.max(0,v-(w.teams[p.sellOn?.club]?D.resaleShare(p,t.id,v):0));
  for(const p of t.roster){
-  if(p.contract<=(annual?1:0)||!modWorldDeals.canRelease11(w,t,p))continue;
-  const price=Math.min(modCorePlayers.value(p),modWorldPrices.clause28(p));
-  const deduction=w.teams[p.sellOn?.club]?modWorldDeals.resaleShare(p,t.id,price):0;
-  contracts++;players+=Math.max(0,price-deduction);
+  if(p.contract<=(annual?1:0)||!D.canRelease11(w,t,p))continue;
+  const value=Math.min(modCorePlayers.value(p),P.clause28(p));
+  // An advertised price can be lower than the estimated asset value.
+  // Ask the same desk that accounts for time listed, interest and wages.
+  // No blanket discount for a player who has never been offered for sale.
+  const quoted=P.publicAsk42(w,t,p),listed=quoted!=null||p.available20===w.year;
+  const ask=listed?(quoted??P.askingPrice(w,t,p)):value;
+  if(listed){
+   listed44++;
+   if(D.liveInterest42(w,t,p).length)interest44++;
+  }
+  const estimate=net(p,Math.min(value,ask));
+  contracts++;players+=estimate;discount44+=net(p,value)-estimate;
+ }
+ // A signed deferred sale is no longer a transferable player right.
+ // Separately assess its deposited fee, excluding signing bonus and
+ // sell-on share. A conflict or missing counterpart precludes delivery.
+ for(const x of modWorldMarket.commitments14(w,t).outgoing){
+  const buyer=w.teams[x.to],p=t.roster.find(a=>a.id===x.id);
+  if(!p?.contract||p.loan||x.year!==w.year||w.day>x.start||buyer?.insolvent22||
+     F.depositIndex44(w,buyer,x)<0||F.closed11(w,buyer)||F.closed11(w,t)||
+     D.linked21(w,x.to,x.from)||buyer.roster.some(a=>a.id===x.id))continue;
+  const amount=net(p,x.fee);
+  if(amount){secured44+=amount;delivery44=x.start}
  }
  // A full house is no security for wages. Before closing, only the
  // outstanding signed minimum counts alongside uncollected fixed income.
- const F=modWorldFinance;
  const receipts=annual?Math.max(0,a.recurring):r11(Math.max(0,a.income-F.sponsor9(w,t)-F.paidIncome11(w,t))+
   Math.max(0,F.guaranteedSponsor11(w,t)-F.paidSponsor11(w,t)));
- return {property,players,contracts,receipts,total:r11(property+players+receipts+a.near+a.credit)};
+ return {property,players,contracts,discount44,listed44,interest44,secured44,delivery44,receipts,
+  total:r11(property+players+secured44+receipts+a.near+a.credit)};
 }
 // Preserve what the hearing actually knew before liquidation, promotion
 // or a new bridge loan changes the club's balance.
@@ -229,7 +254,7 @@ function review22(w,t,claims){
  const restriction=level>=7&&level<10?6:level;
  if(level<7)supervise11(w,t,a,restriction);
  else if(level!==10)t.watch11={...prior,level:6,action:'ban',ban:true,shortfall:a.shortfall,deficit:a.deficit,reserve:a.reserve,
-  initial:prior?.initial||a.shortfall,started:prior?.started||w.day,sinceYear:prior?.sinceYear||w.year,lateYear:prior?.lateYear||w.year,lateDay:prior?.lateDay||w.day,deadline:28};
+  initial:prior?.initial||a.shortfall,started:prior?.started??w.day,sinceYear:prior?.sinceYear||w.year,lateYear:prior?.lateYear||w.year,lateDay:prior?.lateYear?prior.lateDay:w.day,deadline:28};
  const reason=reason11(a,level);
  if(level===10)notice11(w,t,actions11[level],reason,points,{effective:w.year+1});
  return {...(review43?{review43}:{}),action:!level&&previous?'clear':actions11[level],years,points,shortfall:a.shortfall,ratio:a.shortfall/Math.max(1,a.income),ban:restriction>=6,reason};
@@ -239,7 +264,7 @@ function review22(w,t,claims){
 // estate only, first earned wages, then bank credit, then transfer claims.
 // An inter-estate payment may travel through several debtors. Every payment
 // extinguishes a real claim before it can enter the queue again.
-function collectEstate11(w,index,amount){
+function collectEstate11(w,index,amount,recipients){
  const round=modWorldFinance.round9,queue=[[index,amount]];
  for(let i=0;i<queue.length;i++){
   const [number,sum]=queue[i],e=w.estates22[number-1];
@@ -256,7 +281,10 @@ function collectEstate11(w,index,amount){
     }else modWorldDeals.creditCoach40(w,w.teams[e.id],x.id,payment);
    }else if(x.kind==='transfer'){
     if(x.estate22)queue.push([x.estate22,payment]);
-    else modWorldDeals.post20(w.teams[x.from],'term20',payment);
+    else{
+     modWorldDeals.post20(w.teams[x.from],'term20',payment);
+     recipients?.add(x.from);
+    }
    }
    x.paid=round(x.paid+payment);cash=round(cash-payment);
    e.paid11=round(e.paid11+payment);

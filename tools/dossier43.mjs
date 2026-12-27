@@ -3,7 +3,7 @@
 import {existsSync, readFileSync, writeFileSync, mkdirSync} from 'node:fs';
 import {deserialize} from 'node:v8';
 import {createHash} from 'node:crypto';
-import {gzipSync} from 'node:zlib';
+import {gzipSync,gunzipSync} from 'node:zlib';
 import assert from 'node:assert/strict';
 import {engine} from '../tests/bundle.mjs';
 
@@ -15,8 +15,9 @@ const rows=[],byYear=[];
 for(let n=0;n<=10;n++){
  const file=dir+'/after-'+n+'.v8';
  if(n&&!existsSync(file))break;
- const saved=n?deserialize(readFileSync(file)):null;
- if(n)assert.equal(saved.build,check);
+ const input=dir+'/before-1-0.v8.gz';
+ const saved=n?deserialize(readFileSync(file)):existsSync(input)?deserialize(gunzipSync(readFileSync(input))):null;
+ if(saved)assert.equal(saved.build,check);
  const w=saved?saved.w:C.createWorld('c0',23901);
  if(!n)w.perHalf=20;
  assert.equal(w.year,n+1);

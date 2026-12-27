@@ -482,7 +482,9 @@ function saleTerms11(w,t,k,p=buildingProposal(w,t,k)){
   terms.rent42=rent42;
   // Only new contracts include the operator's agreed early termination
   // option. Charge a full annual service fee, separate from ground rent.
-  terms.exit44=round(rent42-.055*p.sale);
+  // A later sale cannot extinguish a non-cancellable service
+  // obligation from a contract signed before the option existed.
+  if(!t.site37?.service42||t.site37.exit44)terms.exit44=round(rent42-.055*p.sale);
   terms.support42=reaction42(t,unpaid-t.cash,p.sale);
   // The shared desk may already pay part of the capacity charge. Compare
   // the two full-year bills, keeping past accruals and annual rent separate.
@@ -501,11 +503,11 @@ function serviceTerms44(w,t){
  const saving=round(expense(t,'stand')-expense(next,'stand'));
  const remaining=round((1-modWorldDeals.portion11(w))*saving);
  const pay=F.shortTerm42(w,t);
- const free=round(t.cash-F.dueNow42(w,t)-pay.total);
+ const free=round(t.cash-F.reserved44(w,t)-(t.commerce9?.deferred||0)-pay.total);
  const reason=w.finished||w.day>=end16(w)||F.closed11(w,t)?'Seizoen afgesloten':
   job(t,'stand')?'Wacht op de oplevering van het stadion':
   !(saving>0)?'Het onderhoud dekt de service al':
-  free<fee?'Onvoldoende kas na reservering voor termijnen en de eerstvolgende loonbetaling':
+  free<fee?'Onvoldoende kas na reservering voor vaste termijnen, seizoenkaarten en de eerstvolgende loonbetaling':
   modWorldLicence.permit11(w,t,'project',fee,-saving).reason;
  return {fee,rent,saving,remaining,free,reason};
 }
@@ -542,7 +544,9 @@ function emergencySale(w,t,k,remove=0,voluntary=false){
   if(k==='academy')t.academy=0;else t.facilities[k]=0;
   g[k]={state:88,age:4,book:0,base:p.base};
   if(k==='stand'){
-   g.seats=Math.min(old,3000);g.source='spel';g.moved=true;g.right42=p.sale;g.rent42=p.rent42;g.exit44=p.exit44;delete g.service42;
+   g.seats=Math.min(old,3000);g.source='spel';g.moved=true;g.right42=p.sale;g.rent42=p.rent42;
+   if(p.exit44)g.exit44=p.exit44;else delete g.exit44;
+   delete g.service42;
    if(g.letting42?.year===w.year)g.letting42.end=Math.max(g.letting42.start,modWorldDeals.portion11(w));
    t.support20=(t.support20??50)-p.support42.loss;
   }

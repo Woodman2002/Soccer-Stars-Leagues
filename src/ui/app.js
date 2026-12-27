@@ -154,7 +154,7 @@ async function home(){
  $('#app').innerHTML=landing(!!(metas.length||match),current);
  modUiLanding.colour31($('.hero31'),current?.team31);
  window.scrollTo(0,0);
- const saved=(s,i)=>'<div class="save31">'+crest(s.team31||Object.values(byId).find(t=>t.name===s.club))+'<div><b>'+esc(s.club)+'</b><small>'+esc(s.division31||(s.custom?'Eigen competitie':'Carrière'))+' · S'+s.year+'</small></div>'+(i?btn('load:'+esc(s.id),'Open','tiny'):'<small>Actief</small>')+btn('delete:'+esc(s.id),'Verwijder','tiny')+'</div>';
+ const saved=(s,i)=>'<div class="save31">'+crest(s.team31||Object.values(byId).find(t=>t.name===s.club))+'<div><b>'+esc(s.club)+'</b><small>'+esc(s.division31||(s.custom?'Eigen competitie':'Carrière'))+' · S'+s.year+'</small></div>'+(i?btn('load:'+esc(s.id),'Open','tiny'):'<small>Actief</small>')+btn('delete:'+esc(s.id)+':'+(s.revision44??0),'Verwijder','tiny')+'</div>';
  $('#saves').innerHTML='<div class="headline31"><h2>Opgeslagen</h2>'+btn('import','Back-up importeren','tiny')+'</div>'+
  (match?'<div class="save31"><div><b>'+esc(match.m.teams[0].name)+' – '+esc(match.m.teams[1].name)+'</b><small>Los duel · '+match.m.score.join('–')+'</small></div>'+btn('resumefree','Hervatten','tiny')+'</div>':'')+
  (metas.length?'<details><summary>'+metas.length+(metas.length===1?' carrière':' carrières')+' beheren</summary>'+metas.map(saved).join('')+'</details>':!match?'<small>Je voortgang wordt op dit apparaat bewaard.</small>':'');
@@ -299,8 +299,12 @@ document.addEventListener('click',async e=>{
  if(k==='addclub'){const id=$('#addition').value;if(chosen.length<8&&!chosen.includes(id))chosen.push(id);customSheet();return}
  if(k==='removeclub'){chosen.splice(+v,1);customSheet();return}
  if(k==='load'){await load(v);return}
- if(k==='delete'){modal('Carrière verwijderen','<p>Deze opgeslagen carrière en de bijbehorende wedstrijd worden gewist.</p><div class="actions">'+btn('close','Annuleren')+btn('confirmdelete:'+v,'Verwijderen','danger')+'</div>');return}
- if(k==='confirmdelete'){await deleteWorld(v);d.close();await home();return}
+ if(k==='delete'){modal('Carrière verwijderen','<p>Deze opgeslagen carrière en de bijbehorende wedstrijd worden gewist.</p><div class="actions">'+btn('close','Annuleren')+btn('confirmdelete:'+v+':'+z,'Verwijderen','danger')+'</div>');return}
+ if(k==='confirmdelete'){
+  try{await deleteWorld(v,Number(z))}
+  catch(e){d.close();await home();toast(e.message);return}
+  d.close();await home();return
+ }
  if(k==='resumefree'){const s=await read('match/free');if(s)freeLive(s);return}
  if(k==='import'){await importer();return}
  }catch(error){console.error(error);toast(error.message||'Actie kon niet worden afgerond')}

@@ -39,11 +39,16 @@ function notice(w,t,shortcut=false){
   (q.arrears?'<span>Loonachterstand · '+cash(q.arrears)+'</span>':q.deadline?'<span>Hersteltermijn tot '+stamp({year:w.year+Number(!!w.finished&&q.deadline<w.day),day:q.deadline})+'</span>':q.deficit?'<span>Geraamd kastekort · '+cash(q.deficit)+'</span>':'')+'</span><i>›</i>','notice11 '+severity(q));
 }
 const riskPanel=(w,t)=>notice(w,t);
+function collateral44(r){
+ return (r.listed44?'<p>Van de '+r.listed44+' aangeboden spelers hebben er '+r.interest44+' actuele belangstelling. Een lagere vraagprijs vermindert de geraamde dekking met '+cash(r.discount44)+'. Belangstelling is geen bod.</p>':'')+
+  (r.secured44?amount('Netto uit depot bij overdracht op dag '+r.delivery44,r.secured44)+
+   '<p>De koper heeft gestort. Het bedrag komt alleen vrij bij de overdracht en is nu niet beschikbaar.</p>':'');
+}
 function hearing43(r){
  if(!r)return '';
  return '<h3>Bij de licentiecontrole</h3>'+amount('Opeisbaar tekort',r.shortfall)+
   amount('Vorderingen en krediet',r.near+r.credit)+amount('Verkoopbare gebouwen',r.property)+
-  amount('Geschatte netto spelerswaarde',r.players)+amount(r.annual?'Positieve exploitatieruimte':'Resterende vaste ontvangsten',r.receipts)+
+  amount('Geschatte netto spelerswaarde',r.players)+collateral44(r)+amount(r.annual?'Positieve exploitatieruimte':'Resterende vaste ontvangsten',r.receipts)+
   amount('Mogelijke dekking',r.total)+amount('Tekort na afwikkeling',r.finalShortfall)+
   '<p>De bond weegt mogelijke verkoopopbrengsten mee. Een koper, tijdige betaling en voldoende overblijvende spelers zijn onzeker. Premies voor een nog te keuren promotie tellen niet mee.</p>';
 }
@@ -156,7 +161,7 @@ function clubReport11(w,t){
  const q=report11(w,t),r=ordered11((w.decisions11||[]).filter(x=>x.id===t.id)),estates=(w.estates22||[]).filter(x=>x.id===t.id);
  const costs=amount('Lening',q.debt)+amount('Jaarlijkse aflossing',q.service)+amount('Rente',q.interest)+amount('Transfertermijnen t/m volgend seizoen',q.due)+
   amount('Vorderingen op andere clubs',q.claims)+amount('Boekwaarde bezittingen',q.assets)+amount('Eigen vermogen',q.equity,q.equity<0)+
-  amount('Verkoopbare gebouwen',q.recovery43.property)+amount('Doorlopende, verkoopbare contracten · '+q.recovery43.contracts,q.recovery43.players)+
+  amount('Verkoopbare gebouwen',q.recovery43.property)+amount('Doorlopende, verkoopbare contracten · '+q.recovery43.contracts,q.recovery43.players)+collateral44(q.recovery43)+
   '<p>De geraamde spelerswaarde houdt rekening met afkoopsommen en doorverkooprechten. Zonder akkoord en betaling komt er geen geld binnen. Na verkoop kan de club spelers tekortkomen.</p>';
  const book=t.ledger?.year===w.year?t.ledger:t.flows;
  const payroll=amount('Vaste inkomsten ontvangen',book?.fixed11||0)+amount('Sponsorgeld ontvangen',book?.sponsor20||0)+amount('Spelersloon dit seizoen',book?.playerCost11||0)+amount('Spelersloon betaald',book?.playerPaid11||0)+amount('Spelersloon open',q.playerDue,q.playerDue>0)+

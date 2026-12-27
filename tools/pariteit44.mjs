@@ -30,9 +30,10 @@ function report(stage,ms){
  assert.equal(hash,sha(v),stage);
 }
 try{
- for(const day of [0,17]){
+ for(const day of [0,1,2,17]){
   // Isolated dates, without simulating an intervening season.
-  w.day=v.day=day;
+  if(day===17)w.day=v.day=day;
+  assert.equal(w.day,day);assert.equal(v.day,day);
   const step={until:day,stop:false},t=performance.now();
   a.C.advance(w,step);const ms=performance.now()-t;
   await b.C.advanceInBatches(v,step,pool.batch);report('markt '+day,ms);

@@ -161,17 +161,19 @@ function groupOffers44(w,t){
   if(o.state!=='open'||o.expires<w.day||o.flags?.dependent)continue;
   const seller=w.teams[o.owner],p=(seller?.roster||w.free).find(p=>p.id===o.id);
   if(!p)continue;
-  offers.push({seller,p,fee:o.bid,deal:{willing:true,options20:o.flags,weekly:o.week17,fee:o.signing||0,years:o.years},
+  offers.push({seller,p,fee:o.bid,deal:{willing:true,options20:modWorldDeals.options20(w,t,p,o.flags),weekly:o.week17,fee:o.signing||0,years:o.years},
     due:o.freeUntil42??o.transferUntil42??o.due});
  }
- if(!offers.length||modWorldCompetitions.registrationGap42(w,t)===0)return '';
+ if(!offers.length||modWorldRecruitment.entryGap44(w,t)===0)return '';
  const q=modWorldRecruitment.package44(w,t,offers);
  const names=offers.map(x=>esc(x.p.name)+' · dag '+x.due).join(', ');
- const detail=q.ids?'<p>Nu '+cash(q.fee)+' inclusief tekengeld · later '+cash(q.instalment)+
-   ' · extra loon '+cash(q.weekly)+' per week.</p><p>Ruimte na de eerste betaling op dag '+q.day+' <b>'+cash(q.room)+'</b>. '+
+ const detail=q.ids?'<p>Bij ondertekening inclusief tekengeld · '+q.payments.map(x=>'dag '+x.day+' '+cash(x.fee)).join(', ')+
+   '. Volgend seizoen '+cash(q.instalment)+(q.promotion?' en bij promotie '+cash(q.promotion)+' aan de verkopers':'')+
+   '.</p><p>Extra loon '+cash(q.weekly)+' per week. Op de eerste betaaldag '+cash(q.firstPay)+
+   '.</p><p>Ruimte na de eerste betaling op dag '+q.day+' <b>'+cash(q.room)+'</b>. '+
    'Geraamde eindkas '+cash(q.cash)+'. Zonder deelname en bij tegenvallers '+cash(q.withoutEntry)+'.</p>':'';
  return '<details class="entryCash43"><summary>'+ (offers.length===1?'Als het open bod slaagt':'Als alle '+offers.length+' open biedingen slagen')+'</summary>'+
-  '<p>'+names+'.</p>'+detail+'<p>'+esc(q.reason||'De gezamenlijke raming past binnen de huidige ruimte.')+
+  '<p>'+names+'.</p>'+detail+'<p>'+esc(q.reason||q.warning||'De gezamenlijke raming past binnen de huidige ruimte.')+
   ' Alleen onvoorwaardelijke biedingen op de binnenlandse markt en vrije spelers. Geen akkoord of reservering. Bij een weigering kan deelname vervallen.</p></details>';
 }
 // Fixed for the open bid sheet. No proposed wage, fee or projected receipt

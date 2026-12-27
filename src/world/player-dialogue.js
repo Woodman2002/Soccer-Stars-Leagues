@@ -134,7 +134,15 @@ function respond(w,t,p,owner,move,input,argument='package',draft=null){
  if(move!=='offer'){
   if(!a)return;
   if(move==='resume'&&(['pause','expired'].includes(state)||state==='closed'&&a.retry<=w.day)){
-   a.until=pause(5);a.phase='counter';delete a.counter;
+   // Pausing cannot extend a live deadline. A closed negotiation
+   // may start again on its stated retry date. Keep the log, lost
+   // trust and arguments, but discard the expired ultimatum.
+   if(state==='closed'){
+    a.disputes=0;delete a.retry;delete a.final;
+   }
+   if(state!=='pause'){delete a.next;delete a.asked}
+   a.until=state==='pause'?Math.min(limit,a.until):pause(5);
+   a.phase='counter';delete a.counter;
    return reply(w,a,'Contact hervat','Ik luister opnieuw. We beoordelen de voorwaarden en de concurrentie van vandaag.');
   }
   if(!['agreed','counter','wait'].includes(state))return;
@@ -294,7 +302,7 @@ function day(w,t){
  t.playerTalk34=t.playerTalk34.filter(a=>{
   const p=(w.teams[a.owner]?.roster||w.free).find(p=>p.id===a.id);
   if(!p||a.boss!==actor(t)||a.year!==w.year||p.loan||modWorldMarket.agreement14(w,p))return false;
-  if(a.phase==='wait'&&a.next<=w.day){
+  if(a.phase==='wait'&&a.next<=w.day&&w.day<=a.until){
    a.phase='counter';
    reply(w,a,'Na beraad',a.counter?'We hebben de andere optie gewogen. Met dit pakket willen we verder praten.':'We willen het nieuwe voorstel naast de andere mogelijkheid leggen.');
    if(t.id===w.club&&!w.unemployed20){modWorldMarket.note(w,p.name+' · De zaakwaarnemer wil het gesprek hervatten.');w.alert16=true}

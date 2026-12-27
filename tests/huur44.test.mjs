@@ -49,3 +49,29 @@ for(const side of [1,2])test('Wederzijds einde met menselijke '+(side===1?'verhu
   }
  }
 });
+
+for(const side of [1,2])test('Nieuwe uitgaven vóór het huurantwoord. Verhuurder '+(side===1?'reageert':'nodigt uit'),()=>{
+ const {w,s,t,p}=scenario(side);
+ assert.ok(L.review27(w).find(x=>x.loan27?.[4]));
+ const offer=L.invitation44(w,t,p,side);
+ assert.ok(offer);
+ const check=(balance,bill,arrears,expected,paid=true)=>{
+  const v=JSON.parse(JSON.stringify(w)),a=v.teams[s.id],b=v.teams[t.id],x=b.roster.at(-1);
+  a.cash=balance;a.playerDue11=arrears;if(paid)a.licenceYear9=v.year;
+  if(bill)v.globe20.bills.push({year:v.year,day:v.day,to:s.id,from:'c2',amount:bill});
+  const old=JSON.stringify(v);
+  const ok=!!L.answer44(v,b,x,side,true);
+  console.log({balance,bill,arrears,ok,cash:a.cash,refund:b.cash-t.cash});
+  assert.equal(ok,expected);
+  if(!ok){
+   assert.equal(JSON.stringify(v),old);
+   assert.ok(L.answer44(v,b,x,side,false));
+  }else assert.equal(a.cash,balance-4);
+ };
+ check(3,0,0,false);check(4,0,0,true);check(7,4,0,false);check(7,0,4,false);
+ check(8,3,1,true);check(4,0,0,false,false);
+ // An agreed unilateral right stays binding, also with a negative cash account.
+ s.cash=0;p.loan.pact27.rights=1;
+ assert.ok(L.end27(w,t,p,1));
+ assert.equal(s.cash,-6);
+});

@@ -39,12 +39,22 @@ function gain12(w,p){
  const start=baseline(w,p);
  return start?overall(p)-Math.round(start.reduce((a,b)=>a+b)/4):null;
 }
+function outlook44(w,p){
+ const a=modWorldDeals.outlook44(w,w.teams[w.club],p);
+ const direction=a.mid>a.now?'groei':a.mid<a.now?'terugval':'stabiel';
+ return fold('Over een jaar · '+direction+' · '+a.low+'–'+a.high,
+  line('Rating nu → verwacht',a.now+' → '+a.mid)+
+  fields.map(([key,label],i)=>{
+   const m=a.marks[i];
+   return line(label,m.now+' → '+m.mid+' ('+m.low+'–'+m.high+')');
+  }).join('')+note('Bij vergelijkbare inzet. Tussen haakjes staat de geschatte marge. '+a.caution));
+}
 function projection(w,p){
  const a=modWorldDeals.potential12(w,w.teams[w.club],p);
  return '<div class="proj12">'+line('Geschat potentieel',a.low+'–'+a.high)+
  '<div class="scale12" aria-hidden="true"><i style="left:'+a.low+'%;width:'+(a.high-a.low)+'%"></i><b style="left:'+a.estimate+'%"></b></div>'+
  '<small>'+esc(a.label)+' · scoutvertrouwen '+a.confidence+'%</small>'+
- note('De scout schat zijn toekomstige rating op ongeveer '+a.estimate+'. Zijn inschatting kan veranderen en de speler kan erboven of eronder eindigen.')+'</div>';
+ note('De scout ziet een mogelijke piek rond '+a.estimate+'. Dit is geen plafond. Het vertrouwen geeft aan hoeveel informatie hij heeft.')+outlook44(w,p)+'</div>';
 }
 function mind24(w,p,team){
  const q=modWorldDeals.persona20(p),e=modWorldDeals.evidence24(p);
@@ -240,5 +250,5 @@ function preview12(players){
   return '<span>'+esc(p.name)+'</span><b>'+Math.round(p.fit)+'%</b><span>'+fmt(e.power,1)+'</span><span>'+fmt(e.aim,1)+'</span><span>'+e.stamina+'</span>';
  }).join('')+'</div>';
 }
-return {moveDate42,moveText42,preDue42,playerDetails,bindProfile12,archive12,rosterRow12,gain12,season12,preview12};
+return {outlook44,moveDate42,moveText42,preDue42,playerDetails,bindProfile12,archive12,rosterRow12,gain12,season12,preview12};
 })();

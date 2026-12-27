@@ -807,8 +807,18 @@ function invitation44(w,t,p,side){
  if(!controlled27(w,side===1?parent.id:t.id)||controlled27(w,side===1?t.id:parent.id))return null;
  return offer;
 }
+// A negotiated termination is still optional until both sides agree.
+// Existing unilateral rights are settled under the original contract.
+function refundRoom44(w,p,by){
+ const l=p?.loan,parent=w.teams[l?.owner],F=modWorldFinance;
+ if(!parent)return false;
+ const due=settlement42(w,l,by,true).net;
+ if(due<=0)return true;
+ const today=F.shortTerm42(w,parent);
+ return F.round9(parent.cash-today.licence-today.arrears-F.dueNow42(w,parent))>=due;
+}
 function invite44(w,t,p,by){
- if(!negotiable44(w,t,p))return false;
+ if(!negotiable44(w,t,p)||by===1&&!refundRoom44(w,p,by))return false;
  const l=p.loan,parent=w.teams[l.owner],from=by===1?parent:t,to=by===1?t:parent;
  if(![1,2].includes(by)||controlled27(w,from.id)||!controlled27(w,to.id))return false;
  let until=l.end42?l.end42-1:end16(w);
@@ -827,12 +837,13 @@ function answer44(w,t,p,side,yes){
   say27(w,p,side,'We houden de huidige huurafspraak aan.');
   return 'Het voorstel is afgewezen. De huur van '+p.name+' loopt door.';
  }
+ if(!refundRoom44(w,p,offer.by))return false;
  return end27(w,t,p,offer.by,false,true,false,consent44);
 }
 function mutual42(w,t,p,side){
  const l=p?.loan,parent=w.teams[l?.owner];
  if(!negotiable44(w,t,p)||
-  ![1,2].includes(side)||controlled27(w,side===1?t.id:parent.id))return false;
+  ![1,2].includes(side)||controlled27(w,side===1?t.id:parent.id)||!refundRoom44(w,p,side))return false;
  const q=progress27(w,t,p),cost=settlement42(w,l,side,true);
  const weeks=52*remaining42(w,p);
  const room=weeks*l.share*wage(p);
@@ -1126,5 +1137,5 @@ function reviewLoanOptions(w){
  return messages;
 }
 
-return {halfLoanEnd42,finishShort42,remaining42,resources42,pathway42,foregone42,valid42,securityDemand42,returns42,security42,triggers42,deposit42,upfront42,due42,clauses42,budget42,settlement42,mutual42,invitation44,answer44,resolve42,tenant42,matches42,preference42,interest42,review42,canLend29,priced28,deposit28,optionDeal14,refund27,sign27,offer27,labels27,progress27,eligible27,talk27,end27,controlled27,review27,memory27,optionDay14,optionPermit14,loanCalendar42,hasLoanFixtures14,handoff12,loanFee12,loanPermit11,loanChange22,onLoan22,availablePlaces,borrow,buyLoan,lend,loanDestinations,loanTerms,outgoingLoans,returnLoans,reviewLoanOptions};
+return {refundRoom44,halfLoanEnd42,finishShort42,remaining42,resources42,pathway42,foregone42,valid42,securityDemand42,returns42,security42,triggers42,deposit42,upfront42,due42,clauses42,budget42,settlement42,mutual42,invitation44,answer44,resolve42,tenant42,matches42,preference42,interest42,review42,canLend29,priced28,deposit28,optionDeal14,refund27,sign27,offer27,labels27,progress27,eligible27,talk27,end27,controlled27,review27,memory27,optionDay14,optionPermit14,loanCalendar42,hasLoanFixtures14,handoff12,loanFee12,loanPermit11,loanChange22,onLoan22,availablePlaces,borrow,buyLoan,lend,loanDestinations,loanTerms,outgoingLoans,returnLoans,reviewLoanOptions};
 })();

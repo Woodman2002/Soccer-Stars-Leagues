@@ -52,5 +52,27 @@ with sync_playwright() as pw:
                 another=page.context.new_page()
                 page.bring_to_front()
                 another.close()
+        # With two entries a duplicate synthesized click would pop both.
+        def pan():
+            board.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
+            first=center(slots.first)
+            touch.drag(first,(first[0],first[1]-22))
+        pan()
+        one=state()
+        pan()
+        two=state()
+        assert len({str(x) for x in [one,two,original]})==3
+        undo.evaluate("b=>b.scrollIntoView({block:'center',behavior:'instant'})")
+        pos=center(undo)
+        touch.send('Start',pos)
+        touch.send('Cancel')
+        assert state()==two
+        touch.send('Start',pos)
+        touch.send('End')
+        page.wait_for_timeout(100)
+        assert state()==one
+        undo.press('Enter')
+        assert state()==original
+        print(width,'Annulering op knop, twee stappen, één aanraking en toetsenbord',flush=True)
         print(width,'12× annuleren, slepen, direct ongedaan en tweede tik, tabwissel',flush=True)
  b.close()

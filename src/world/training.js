@@ -107,6 +107,10 @@ const health21=(()=>{
   if(p.fit<100)p.fit=clamp(p.fit+recovery(t,p,w.day,w.day+gap,w),0,100);
   const remaining=Math.max(0,(p.injuredUntil||0)-offset);
   if(remaining)p.injuredUntil=remaining;else delete p.injuredUntil;
+  // Suspension deadlines, including ones from an imported career, use
+  // the same season-relative dates as medical clearance.
+  if(p.suspended20>offset)p.suspended20-=offset;
+  else if(p.suspended20!=null)delete p.suspended20;
   if(p.med12?.clear!=null)p.med12.clear-=offset;
   if(p.life20)p.life20.lost=Math.min(remaining,172);
   p.health21=[w.year+1,0,round(h.rhythm*Math.exp(-gap/38)),round(h.load*Math.exp(-gap/5)),h.length,round(h.acute*Math.exp(-gap/4))];

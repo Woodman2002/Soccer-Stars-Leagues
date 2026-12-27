@@ -62,3 +62,52 @@ test('Bij vier spelers tellen medische oorzaken en schorsingen afzonderlijk. Gee
   assert.deepEqual(t.roster.map(p=>[p.id,p.fit,p.life20?.min,p.suspended20]),first);
  }
 });
+
+test('Europees enkel en dubbel verstek. Voetbal, prijzengeld en coëfficiënt zonder dubbele boeking',()=>{
+ for(const both of [false,true]){
+  const w=structuredClone(sample),s=w.teams.c0,t=w.teams.c34;
+  w.day=51;w.year=2;
+  for(const a of both?[s,t]:[s])for(const p of a.roster.slice(4))p.suspended20=52;
+  w.euroGroups=[[[s.id,t.id]],[],[]];
+  const f=K.fixture(w,w.day,s.id,t.id,'euro','0',0);
+  const old=[s,t].map(a=>a.cash);
+  const report=()=>[s,t].flatMap(a=>a.roster.map(p=>[p.id,p.fit,p.life20?.min,p.life20?.gp,p.goals,p.suspended20]));
+  const before=report();
+  const m=C.matchFor(w,f);
+  assert.equal(m.forfeit14.double,both);
+  assert.ok(C.commitMatch(w,f,m.score,m.winner,m));
+  assert.deepEqual(report(),before);
+  assert.deepEqual(f.sc,both?[0,0]:[0,3]);
+  const expected=[4300,both?4300:4850];
+  assert.deepEqual(f.prizes,expected);
+  assert.ok(!f.stats&&!f.goals&&!f.gate&&!f.expected&&!f.changes&&!f.sales9);
+  const co=K.europeContribution(w);
+  assert.equal(co[s.country],2);assert.equal(co[t.country],both?2:4);
+  const table=K.table([s.id,t.id],[f],w.teams);
+  assert.equal(table.find(x=>x.id===t.id).pts,both?0:3);
+  assert.equal(table.find(x=>x.id===s.id).pts,0);
+  for(const [side,a] of [s,t].entries()){
+   F.creditPrize(a,f,side);assert.equal(F.round9(a.cash-old[side]),expected[side]);
+  }
+  assert.equal(C.commitMatch(w,f,m.score,m.winner,m),false);
+  console.log({both,score:f.sc,prizes:f.prizes,points:[co[s.country],co[t.country]]});
+ }
+});
+
+test('Oude tijdelijke invaller opent geen nieuwe inschrijving of nieuwe wedstrijd',()=>{
+ const w=structuredClone(sample),t=w.teams.c32;
+ w.day=17;t.roster.length=5;
+ t.roster[4].coverSlot=0;
+ const trial=JSON.parse(JSON.stringify(w));
+ const club=trial.teams[t.id],f=K.fixture(trial,17,t.id,'c0','cup',t.country,0,true);
+ const shortage=C.shortage14(trial,f);
+ const g=K.registrationGap42(trial,club);
+ console.log('Tijdelijke kracht',club.name,'tekort',g,'beschikbaar',shortage?.available?.[0]);
+ assert.equal(g,1);
+ assert.equal(shortage?.available[0],4);
+ assert.equal(C.matchFor(trial,f).forfeit14.available[0],4);
+ delete club.roster[4].coverSlot;
+ assert.equal(K.registrationGap42(trial,club),0);
+ assert.equal(C.shortage14(trial,f),null);
+ assert.equal(C.matchFor(trial,f).phase,'aim');
+});

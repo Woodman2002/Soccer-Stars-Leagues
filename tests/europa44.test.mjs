@@ -55,3 +55,65 @@ test('Een bestaande ticketlijst en oude bijdragen blijven onaangeraakt bij een p
  assert.match(UI.coefficients(w),/2,262/);
  assert.deepEqual(w,copy);
 });
+
+function season44(){
+ const w=C.createWorld(null,23901);
+ for(const country in K.initialCo){
+  w.pyramid[country]=Array.from({length:5},(_,i)=>K.division(w,country,i));
+  w.winners[country]=w.pyramid[country][0][0];
+ }
+ return w;
+}
+test('De derde en zevende plaats veranderen bij een duizendste het echte deelnemersveld, pas in de juiste cyclus',()=>{
+ for(const cut of [2,6]){
+  const w=season44(),country=Object.keys(K.initialCo);
+  w.year=5;
+  w.co=Array.from({length:5},()=>Object.fromEntries(country.map((c,i)=>[c,8-i])));
+  const a=country[cut-1],b=country[cut];
+  for(const entry of w.co)entry[b]=entry[a];
+  w.co[4][b]-=.001;
+  const count=groups=>groups[0].filter(id=>w.teams[id].country===b).length;
+  const current=K.qualifying28(w);
+  assert.equal(count(current),cut===2?2:1);
+  w.co[4][b]+=.002;
+  const next=K.qualifying28(w);
+  assert.equal(count(next),count(current)+1);
+  assert.equal(new Set(next.flat()).size,32);
+  K.updateEurope(w);
+  assert.deepEqual(w.entries,next);
+  const closed=structuredClone(w.entries);
+  w.year++;w.co[4][b]-=.002;
+  assert.equal(count(K.qualifying28(w)),count(current));
+  assert.deepEqual(w.entries,closed);
+ }
+});
+test('Gelijktijdige uitsluiting van kampioen en nummer twee laat per verschoven Europees ticket één juiste herkomst zien',()=>{
+ const w=season44(),country='Engeland',group=w.pyramid[country][0];
+ const previous=K.qualifying28(w);
+ for(const id of group.slice(0,2))w.teams[id].licence={action:'drop'};
+ const expect=K.qualifying28(w);
+ assert.equal(new Set(expect.flat()).size,32);
+ assert.equal((w.placements11||[]).length,0);
+ K.updateEurope(w);
+ assert.deepEqual(w.entries,expect);
+ const shifts=(w.placements11||[]).filter(r=>r.country===country);
+ console.log('Doorschuivers',shifts.map(r=>[w.teams[r.id].name,w.teams[r.source]?.name]));
+ for(let i=0;i<3;i++){
+  const entrants=expect[i].filter(id=>!previous[i].includes(id));
+  const outgoing=previous[i].filter(id=>!expect[i].includes(id));
+  assert.deepEqual(entrants.map(id=>shifts.find(r=>r.id===id)?.source),outgoing);
+ }
+ const last=Object.fromEntries(Object.values(w.teams).map(t=>[t.id,{division:t.division,place:w.pyramid[t.country][t.division].indexOf(t.id)+1}]));
+ w.history.unshift({year:1,clubs:last,winners:w.winners});w.year++;K.setupSeason(w);
+ w.day=17;
+ const club=w.teams[expect[0].find(id=>w.teams[id].country==='Nederland')];
+ club.roster.length=4;
+ const saved=JSON.parse(JSON.stringify(w));
+ for(const state of [w,saved]){
+  K.registration22(state);
+  assert.equal(state.placements11.filter(r=>r.country===country&&r.reason.includes('voor ')).length,shifts.length);
+  assert.equal(new Set(state.entries.flat()).size,32);
+  assert(!state.entries.flat().includes(club.id));
+ }
+ assert.deepEqual(saved.entries,w.entries);
+});

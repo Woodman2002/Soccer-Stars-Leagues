@@ -313,12 +313,18 @@ function close42(w){
    const row=decisions.get(p),deal=row?.priority>0&&row.deal;
    const cost=deal&&round(deal.fee+52*deal.weekly);
    const renew=!!deal&&deal.fee<=t.cash&&cost<=room;
-   if(modWorldDeals.stop12(w,null,p,0,p.contract>1||renew||!!modWorldMarket.agreement14(w,p)?.summer42)){
+   if(modWorldDeals.stop12(w,t,p,0,p.contract>1||renew||!!modWorldMarket.agreement14(w,p)?.summer42)){
     if(p.contract>1)room=round(room+52*wage(p));
-    modWorldDeals.retire20(w,p,null);t.roster.splice(t.roster.indexOf(p),1);continue;
+    // Preserve the final employer and count the same professional exit
+    // in the career total as in the detailed retirement register.
+    modWorldDeals.retire20(w,p,t);w.retired++;
+    t.roster.splice(t.roster.indexOf(p),1);continue;
    }
    // As in the playable leagues, only a continuing employer can
    // provide summer care. A released player recovers independently.
+   // An official start before an international transfer belongs to the
+   // year just assessed. Keep the dated history, clear the yearly counter.
+   p.starts=0;
    modWorldTraining.health21.summer(w,p,p.contract>1||renew?t:null);
    if(p.contract>1){p.contract--;continue}
    if(renew){
@@ -573,7 +579,9 @@ function submitRequest44(w,buyer,seller,p,bid,parentProposal){
  if(check.declinedStep42)D.declinedStep42(w,seller,p,buyer,bid.fee);
  if(check.reason)return check;
  const list=w.crossBids42??=[];
- const due=list.find(x=>x.id===p.id)?.due??Math.min(w.day+1+Math.round(D.persona20(p).patience*2),w.day<=26?26:end16(w));
+ // A contract acquired in the meantime belongs to the new employer.
+ // A stale request to a former employer cannot shorten its decision day.
+ const due=list.find(x=>x.id===p.id&&x.from===seller.id&&x.year===w.year&&x.due>=w.day)?.due??Math.min(w.day+1+Math.round(D.persona20(p).patience*2),w.day<=26?26:end16(w));
  const item={id:p.id,from:seller.id,to:buyer.id,due,year:w.year,day:w.day,fee:bid.fee,weekly:check.deal.weekly,sign:check.deal.fee,
   years:check.deal.years,role:check.deal.role,loan:!!bid.loan,share:bid.share??1,
   authorized:!D.controls42(w,seller)||parentProposal&&!!bid.loan||!bid.loan&&bid.fee>=modWorldPrices.clause28(p)};
@@ -595,6 +603,10 @@ function decide42(w,id,to,accept){
  const i=w.crossBids42?.findIndex(x=>x.id===id&&x.to===to&&[x.from,x.to].includes(club)&&x.due>=w.day);
  if(!(i>=0)||!modWorldDeals.controls42(w,club))return false;
  const offer=w.crossBids42[i];
+ if(accept){
+  const seller=w.teams[offer.from],p=seller?.roster.find(x=>x.id===id);
+  if(offer.from!==club||offer.year!==w.year||w.finished||!modWorldMarket.windowOpen(w)||!modWorldDeals.canRelease11(w,seller,p))return false;
+ }
  if(offer.from===club&&!offer.loan){
   const seller=w.teams[club],buyer=employer42(w,to),p=seller?.roster.find(x=>x.id===id);
   if(p&&offer.fee>=modWorldPrices.clause28(p))return false;
@@ -612,8 +624,10 @@ function settle42(w){
  const eligible=w.crossBids42.filter(x=>x.due<=w.day&&x.year===w.year);
  w.crossBids42=w.crossBids42.filter(x=>x.due>w.day&&x.year===w.year);
  for(const id of [...new Set(eligible.map(x=>x.id))].sort()){
-  const items=eligible.filter(o=>o.id===id),first=items[0];
-  const seller=w.teams[first.from]||employer42(w,first.from);
+  const items=eligible.filter(o=>o.id===id);
+  // A prior bid and a new one can mature together after a resale.
+  // Only the current registration can be delivered, in either order.
+  const seller=items.map(o=>w.teams[o.from]||employer42(w,o.from)).find(t=>t?.roster.some(x=>x.id===id));
   const p=seller?.roster.find(x=>x.id===id);
   const refused=[];
   const bids=items.flatMap(o=>{

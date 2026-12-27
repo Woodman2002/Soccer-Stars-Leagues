@@ -1392,13 +1392,13 @@ const talent29=(()=>{
   w.news[0].youth29=p.id;
  }
  function finishReplies42(w,origin,player){
-  if(player)conclude(w,origin,player);
+  if(player)talent29.conclude(w,origin,player);
   else{
    const due=w.youthReply42||[];
    delete w.youthReply42;
    for(const [school,id] of due){
     const t=school42(w,school),p=t?.intake14?.players.find(x=>x.id===id);
-    if(p?.race29?.due===w.day)conclude(w,t,p);
+    if(p?.race29?.due===w.day)talent29.conclude(w,t,p);
    }
   }
  }

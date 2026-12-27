@@ -219,7 +219,7 @@ const venue42=t=>!!t&&!['stand','medical','training'].some(k=>t.absent9?.include
 const openingDraw42=(f,t)=>f.code===t.country&&(f.type==='wait'||f.type==='cup'&&f.stage===0);
 function registrationGap42(w,t){
  if(!venue42(t))return Infinity;
- return Math.max(0,5-t.roster.filter(p=>p.contract>0&&p.loan?.owner!==t.id&&!(p.injuredUntil>w.day||p.suspended20>w.day)).length);
+ return Math.max(0,5-t.roster.filter(p=>modWorldEmergency.registered(t,p)&&!(p.injuredUntil>w.day||p.suspended20>w.day)).length);
 }
 function eligible22(w,t){return registrationGap42(w,t)===0}
 // A club may still assemble the five. Only enrol22 admits them.
@@ -572,7 +572,8 @@ function europeContribution(w){
 // Allocate from the sporting finish, with the coefficient order frozen on
 // qualification day. A later registration failure cascades through tickets,
 // rather than assigning a Champions League berth straight to the first reserve.
-function europeanField11(w,countries,tiers,winners,year,preview=false){
+function europeanField11(w,countries,tiers,winners,year,preview=false,previous=null){
+ const initialField=[[],[],[]],redistributed=new Set();
  const entries=[[],[],[]],spares=[],shortages=[0,0,0];
  const eligible=id=>w.teams[id]&&!w.teams[id].pending22&&!disqualified(w.teams[id]);
  countries.forEach((c,i)=>{
@@ -584,11 +585,7 @@ function europeanField11(w,countries,tiers,winners,year,preview=false){
   groups.forEach((arr,k)=>{
    entries[k].push(...arr);
    shortages[k]+=slots[i][k]-arr.length;
-   for(const id of arr)if(!initial[k].includes(id)){
-    const source=initial.flat().find(x=>!eligible(x));
-    const t=w.teams[id];
-    if(!preview)placement11(w,t,t.division,'Opvolger voor '+euros[k]+' volgens de geschoonde eindstand en bekeruitslag.',source,year);
-   }
+   initialField[k].push(...initial[k]);
   });
  });
  // If an entire association lacks eligible successors, release the place
@@ -597,12 +594,31 @@ function europeanField11(w,countries,tiers,winners,year,preview=false){
   while(shortages[k]>0&&spares.some(a=>a.length)){
    for(const queue of spares){
     if(!queue.length||!shortages[k])continue;
-    const id=queue.shift(),t=w.teams[id];
+    const id=queue.shift();
+    redistributed.add(id);
     entries[k].push(id);shortages[k]--;
-    if(!preview)placement11(w,t,t.division,'Vrijgekomen Europees ticket voor '+euros[k]+' volgens de landenranglijst.',undefined,year);
    }
   }
  }
+ // Record an individual predecessor for each seat. A subsequent
+ // registration review compares with the already awarded field. It
+ // must not announce changes from the previous hearing a second time.
+ if(!preview)entries.forEach((ids,k)=>{
+  const prior=previous?.[k]||initialField[k];
+  const vacant=prior.filter(id=>!ids.includes(id));
+  const arrivals=ids.filter(id=>!prior.includes(id));
+  const ledger=new Map();
+  for(const id of arrivals){
+   const index=vacant.findIndex(source=>w.teams[source]?.country===w.teams[id].country);
+   if(index>=0)ledger.set(id,vacant.splice(index,1)[0]);
+  }
+  for(const id of arrivals){
+   const t=w.teams[id],source=ledger.get(id)??vacant.shift();
+   const reason=redistributed.has(id)?'Vrijgekomen Europees ticket voor '+euros[k]+' volgens de landenranglijst.':
+    'Opvolger voor '+euros[k]+' volgens de geschoonde eindstand en bekeruitslag.';
+   placement11(w,t,t.division,reason,source,year);
+  }
+ });
  return entries;
 }
 function replaceEurope11(w,last){
@@ -614,7 +630,7 @@ function replaceEurope11(w,last){
  const tiers=Object.fromEntries(countries.map(c=>[c,[Object.keys(last).filter(id=>w.teams[id]?.country===c&&!last[id].uncontested22)
   .sort((a,b)=>last[a].division-last[b].division||last[a].place-last[b].place)]]));
  const old=w.entries;
- const entries=w.entries=europeanField11(w,countries,tiers,w.history[0]?.winners||{},w.year);
+ const entries=w.entries=europeanField11(w,countries,tiers,w.history[0]?.winners||{},w.year,false,old);
  // Keep every unaffected draw, match ID and venue. Only change the seats
  // actually vacated, preferring successors from the same association.
  if(entries.some((g,k)=>g.length!==old[k].length)){

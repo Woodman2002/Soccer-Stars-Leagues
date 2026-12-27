@@ -41,4 +41,21 @@ with TemporaryDirectory(dir=DIST) as temp,sync_playwright() as pw:
     expect(page.locator('#toast')).to_contain_text('Ongeldige carrière')
     reload(page,16)
     print('Oud venster blokkeert, na herladen gaat door. Mislukte import bewaart de nieuwe versie.')
+    # The confirmation belongs to the revision visible in the menu.
+    old=page.context.new_page()
+    assert old.goto(page.url).from_service_worker
+    def confirm(p):
+        p.locator('#saves summary').click()
+        p.locator('#saves [data-act^="delete:"]').first.click()
+    confirm(old)
+    length(page,6)
+    old.locator('#sheet [data-act^="confirmdelete:"]').click()
+    assert old.reload().from_service_worker
+    print('Aantal opgeslagen na verouderde verwijderopdracht',old.locator('.hero31 [data-act^="load:"]').count(),flush=True)
+    expect(old.locator('.hero31 [data-act^="load:"]')).to_have_count(1,timeout=3000)
+    reload(page,6)
+    confirm(old)
+    old.locator('#sheet [data-act^="confirmdelete:"]').click()
+    expect(old.locator('.hero31 [data-act^="load:"]')).to_have_count(0)
+    print('Actuele verwijdering pas na nieuwe bevestiging.')
  b.close()

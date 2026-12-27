@@ -271,6 +271,12 @@ for y in years:
 
 # Compare the actual five-season sum to a mechanical recomputation which
 # removes one club's sporting points only. Entries and denominator stay fixed.
+# A drawn order is only used when all five published thousandths match.
+# The terminal opening supplies the corresponding seeded draw, even for S11.
+draw={}
+if (out/'roosters44.json.gz').exists():
+    with gzip.open(out/'roosters44.json.gz','rt') as f:
+        draw={t['year']:t['rank'] for t in json.load(f)}
 def ranks(y,club=None,exact=False):
     period=seasons[y]['co'][-5:]
     if exact:
@@ -284,7 +290,7 @@ def ranks(y,club=None,exact=False):
         summary=next(r for r in coefficients if r['seizoen']==y and r['land']==c)
         older=summary['punten']-club['punten']+(2 if club['toernooi']==tournaments[0] else 0)
         period[-1][c]=jsround(1000*older/summary['deelnemers'])/1000
-    return sorted(period[0],key=lambda c:(-round(1000*sum(z[c] for z in period)),*[-z[c] for z in reversed(period)]))
+    return sorted(draw.get(y,period[0]),key=lambda c:(-round(1000*sum(z[c] for z in period)),*[-z[c] for z in reversed(period)]))
 
 def quota(rank):
     return 3 if rank<=2 else 2 if rank<=6 else 1

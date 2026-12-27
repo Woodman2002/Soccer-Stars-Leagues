@@ -80,7 +80,7 @@ async function read(key){
  if(result)revisions44.set(key,revision);
  return result;
 }
-async function commit44(id,write){
+async function commit44(id,write,erase){
  const db=await database();
  return new Promise((resolve,reject)=>{
   const tx=db.transaction('records','readwrite'),s=tx.objectStore('records');
@@ -88,9 +88,14 @@ async function commit44(id,write){
   let next,error;
   meta.onsuccess=()=>{
    const previous=meta.result?.revision44??0;
-   if((meta.result?previous:undefined)!==revisions44.get(id)){
+   // Deletions use the version shown when the menu was rendered, even
+   // if this page never opened that particular career.
+   if(erase!=null?(!meta.result||erase!==previous):(meta.result?previous:undefined)!==revisions44.get(id)){
     error=Error('Deze carrière is in een ander venster gewijzigd of verwijderd. Herlaad het spel om verder te gaan.');
     tx.abort();return;
+   }
+   if(erase!=null){
+    s.delete(id);s.delete('meta/'+id);s.delete('match/'+id);return;
    }
    next=previous+1;
    try{
@@ -98,7 +103,10 @@ async function commit44(id,write){
     s.put({...summary,revision44:next},'meta/'+id);
    }catch(e){error=e;tx.abort()}
   };
-  tx.oncomplete=()=>{revisions44.set(id,next);resolve()};
+  tx.oncomplete=()=>{
+   if(erase!=null)revisions44.delete(id);else revisions44.set(id,next);
+   resolve();
+  };
   tx.onabort=()=>reject(error||tx.error||Error('Opslaan mislukt'));
  });
 }
@@ -645,7 +653,10 @@ async function saveWorld(w,clearMatch=false,match=null){
   return {...modUiLanding.summary31(w),id:w.id,club:modWorldDeals.ownerOnly21(w)?'Eigenaar · '+w.teams[w.owner21.active].name:w.unemployed20?'Zonder club':w.teams[w.club].name,year:w.year,custom:!!w.custom,updated:Date.now()};
  });
 }
-function deleteWorld(id){return request('readwrite',s=>{s.delete(id);s.delete('meta/'+id);s.delete('match/'+id)})}
+function deleteWorld(id,revision=revisions44.get(id)){
+ if(!Number.isSafeInteger(revision)||revision<0)throw Error('Open het hoofdmenu opnieuw om te verwijderen.');
+ return commit44(id,null,revision);
+}
 // Long careers can exceed the maximum size of one JavaScript string.
 // Keep ordinary ssl-backup-1 JSON. A transport marker and line breaks
 // around archive rows let us read our own output in bounded groups.

@@ -2,6 +2,16 @@
 
 Nederlandstalig schijfjesvoetbal met clubcarrière, los duel, pass & play, oefenveld, eigen competitie en landentoernooi. Het spel draait volledig in de browser. GitHub `main` bevat de bron, de bouwstap en één gecontroleerde distributie voor Pages.
 
+## Beoordeling van een voorstel in 2.44
+
+In **Selectie → Planning → Inschrijving** telt de club hoeveel verschillende spelers op tijd kunnen aansluiten. De raming van de club laat de gevolgen van een mislukte inschrijving en de werkelijke betaaldagen zien. Alleen een geaccepteerd aanbod kan tot een betaalde transfer leiden. Na herstel van een financieel tekort kan de bond een verbod vóór de inschrijving opnieuw beoordelen.
+
+Ook een andere club kan nu via de post voorstellen om een huur samen te beëindigen. Kijk naar de uiterste antwoorddag en het terug te betalen bedrag. Zonder akkoord blijven de bestaande voorwaarden gelden. Een scout kan per eigenschap ook achteruitgang verwachten.
+
+- [Hercontrole van het spel en de bediening](docs/44/hercontrole-hoofd.md)
+- [Financiën](docs/fin44.md), [markt](docs/markt44.md) en [ontwikkeling](docs/spelers44.md)
+- [Aanpassingen aan regels en grenzen](docs/grenzen-2.44.md)
+
 ## Inschrijving en betaaldagen in 2.43
 
 Bekijk **Selectie → Planning → Inschrijving** voor de verwachte bezetting op dag 17. Open de betaaldagen bij een contractvoorstel om de kas met en zonder akkoord te vergelijken. Een afgesloten faillissement blijft terug te vinden terwijl de nieuwe club weer kan scouten en onderhandelen. Een geldige actuele beperking blijft gelden.

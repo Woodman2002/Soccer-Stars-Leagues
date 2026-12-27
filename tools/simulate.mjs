@@ -140,10 +140,13 @@ while (w.year <= seasons && steps-- > 0) {
   }
   const advance=async opt=>pool?career.advanceInBatches(w,opt,measureBatch):career.advance(w,opt);
   const options={until:day+13,stop:false};
-  if(arg.observer)for(const d of [17,26,86,164,172]){
+  // First market daily. Thereafter capture the remaining weekly hearings
+  // (multiples of 14 are already saved at the beginning of each step).
+  const hearings=[...Array.from({length:26},(_,i)=>i+1),35,49,63,77,86,91,105,119,133,147,161,164,172];
+  if(arg.observer)for(const d of hearings){
     if(day<d&&options.until>=d){
       await advance({...options,until:d-1});
-      if(!w.finished)checkpoint44();
+      if(!w.finished){assert.equal(w.day,d);checkpoint44()}
     }
   }
   if(audit&&day<=26&&options.until>=26){

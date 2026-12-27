@@ -50,6 +50,8 @@ def check(browser,folder,kind):
             page.locator('.entry43 summary').first.tap()
             box=page.locator('.entryCash43').filter(has_text='3 open biedingen')
             box.locator('summary').tap()
+            expect(box).to_contain_text('Bij ondertekening inclusief tekengeld · dag')
+            expect(box).to_contain_text('Op de eerste betaaldag')
             expect(box).to_contain_text('Ruimte na de eerste betaling')
             expect(box).to_contain_text('Geen akkoord of reservering')
         print(kind, box.inner_text(),flush=True)

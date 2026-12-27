@@ -130,7 +130,14 @@ function finishDepth12(w){
  return21(w);
  for(const [id,n] of Object.entries(w.globe20?.nations||{})){
   if(!n.depth21)continue;
-  for(const p of n.depth21)modWorldDeals.develop12(w,null,p);
+  // Keep the actual training employer in the annual player record,
+  // including when the player was borrowed from a playable league.
+  const team=modWorldAbroad.employer42(w,n.employer42?.id);
+  for(const p of n.depth21){
+   // Older careers may retain last year's starts from another league.
+   if(p.starts&&p.seasonStats?.year<w.year)p.starts=0;
+   modWorldDeals.develop12(w,team,p);
+  }
  }
 }
 function return21(w){

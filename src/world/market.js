@@ -722,10 +722,12 @@ function revisedBid(w,id,amount){
  if(banned(w.teams[w.club],w.year))return false;
  const o=w.offers.find(x=>x.id===id);
  if(!o||o.personal17||o.state!=='counter'||o.revised||w.day>o.expires||!canBuy14(w,o.owner)||!Number.isInteger(amount)||amount<=o.bid||amount>=o.ask||(o.flags?.split?Math.ceil(amount/2):amount)+(o.signing||0)>w.teams[w.club].cash&&!o.flags?.dependent)return false;
- if(o.flags?.split&&o.owner!=='free'){
-  const p=locate(w,o.owner,id)?.[1];
-  if(!p||amount>=modWorldPrices.clause28(p))return false;
- }
+ const p=locate(w,o.owner,id)?.[1],seller=w.teams[o.owner],buyer=w.teams[w.club];
+ // A counter does not survive a binding sale, expiry, a loan or a new
+ // mandate. Recheck availability before mutating the open offer.
+ if(!seller||!p||!modWorldDeals.canRelease11(w,seller,p)||availablePlaces(w,buyer)<=0||
+    modWorldDeals.linked21(w,buyer.id,o.owner)||!modWorldDeals.withinOwner21(buyer,amount,o.week17,w)||
+    o.flags?.split&&amount>=modWorldPrices.clause28(p))return false;
  if(!permitBid11(w,w.teams[w.club],amount,o.signing,o.week17,o.flags?.dependent,false,o.flags?.split?Math.floor(amount/2):0).ok)return false;
  o.revised=true;o.bid=amount;o.state='open';o.due=Math.min(o.expires,w.day+1);return true;
 }
@@ -734,7 +736,9 @@ function improve29(w,id,weekly,package34=null){
  if(!o||!o.personal17||o.state!=='counter'||o.payReply29||w.day>o.expires||banned(buyer,w.year)||
     !Number.isSafeInteger(weekly)||weekly<1||weekly>100000000||!canBuy14(w,o.owner))return false;
  const pay=weekly/1000,p=locate(w,o.owner,id)?.[1];
- if(!p||p.loan||agreement14(w,p)||!modWorldDeals.withinOwner21(buyer,o.ask,pay,w))return false;
+ if(!p||p.loan||agreement14(w,p)||!modWorldDeals.withinOwner21(buyer,o.ask,pay,w)||
+    availablePlaces(w,buyer)<=0||modWorldDeals.linked21(w,buyer.id,o.owner)||
+    o.owner!=='free'&&(!modWorldDeals.canRelease11(w,w.teams[o.owner],p)||o.flags?.split&&o.ask>=modWorldPrices.clause28(p)))return false;
  if(package34){
   const {years,role}=package34,f=o.flags||{};
   const flags={...package34.flags,split:f.split,dependent:f.dependent,extra:f.extra,today14:f.today14};
@@ -755,7 +759,9 @@ function acceptCounter(w,id){
  if(!o||o.state!=='counter'||w.day>o.expires||!canBuy14(w,o.owner)||(o.flags?.split?Math.ceil(o.ask/2):o.ask)+(o.signing||0)>buyer.cash||availablePlaces(w,buyer)<=0)return false;
  const src=locate(w,o.owner,id);
  if(!src?.[1]||(o.owner!=='free'&&(!modWorldDeals.sellerOpen11(w,w.teams[o.owner],src[1],buyer)||o.flags?.split&&o.ask>=modWorldPrices.clause28(src[1]))))return false;
- if(o.personal17&&modWorldPlayerDialogue.find(w,buyer,src[1],o.owner))return false;
+ if(agreement14(w,src[1])||src[1].loan||modWorldDeals.linked21(w,buyer.id,o.owner)||
+    !modWorldDeals.withinOwner21(buyer,o.ask,o.personal17??o.week17,w)||
+    o.personal17&&modWorldPlayerDialogue.find(w,buyer,src[1],o.owner))return false;
  if(!permitBid11(w,buyer,o.ask,o.signing,o.personal17??o.week17,o.flags?.dependent,false,o.flags?.split?Math.floor(o.ask/2):0).ok)return false;
  if(o.personal17)o.week17=o.personal17;o.accepted28=true;
  o.bid=o.ask;o.due=w.day;o.state='open';settleOffers(w);

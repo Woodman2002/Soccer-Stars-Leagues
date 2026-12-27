@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import {engine} from '../tests/bundle.mjs';
 
-const {world_career:C,world_deals:D,world_licence:V,world_finance:F,world_competitions:K}=await engine();
+const {world_career:C,world_deals:D,world_licence:V,world_finance:F,world_competitions:K,world_recruitment:R,talent29:T}=await engine();
 const euro=x=>Math.round(x*1000);
 const w=C.createWorld('c0',23901),clubs=['c233','c235','c234'].map(id=>w.teams[id]);
 w.year=9;D.init20(w);
@@ -34,9 +34,32 @@ for(const t of clubs){
 }
 console.log('club,week,dag,kas_openingsraming_eur,kas_werkelijk_eur,verschil_eur,loon_spelers_cumulatief_eur,loon_trainer_cumulatief_eur,bijdrage_loon_cumulatief_eur');
 const end=D.payDay11(w,52);
+const scout=process.argv.includes('--scouting44');
+const journeys=new Map(),target=w.free[0];
+function visit(t){
+ if(!scout)return;
+ let trip=journeys.get(t.id);
+ if(!trip){
+  const before=t.cash;
+  T.aiObserve(w,t,{p:target,fee:0,reserve:0},R.plans14(w,t));
+  if(!t.mission29)return;
+  const [id,due,,day,price]=t.mission29;
+  assert.equal(id,target.id);assert.equal(day,w.day);
+  assert.equal(euro(before-t.cash),euro(price));
+  trip={id,day,due,price:euro(price)};
+  journeys.set(t.id,trip);
+ }
+ const before=t.cash;
+ T.reviewAI(w,t);T.reviewAI(w,t);
+ assert.equal(t.cash,before);
+ const score=T.prior(w,t,target);
+ if(w.day<trip.due)assert.equal(score,0);
+ if(w.day===trip.due){trip.score=score;assert.ok(score>0)}
+}
 let week=1;
 for(w.day=1;w.day<=end;w.day++){
  F.saleDay9(w);
+ for(const t of clubs)visit(t);
  if(D.payDay11(w,week)===w.day){
   F.month11(w,week/52);D.payroll21(w,week/52);
   for(const t of clubs){
@@ -84,8 +107,12 @@ for(const t of clubs){
  assert.equal(euro(f.finance20),-275);
  assert.equal(euro(forecast),euro(t.cash));
  const gates=t.ledger.gate+(f.merch9||0)+(f.goods9||0)+(f.catering37||0)+f.event9;
- assert.equal(euro(before),euro(5+f.licence9+f.fixed11+sponsor+gates-f.playerPaid11-f.coachPaid11));
- console.error(JSON.stringify({club:t.name,capacity:euro(plan.capacity),earnings:euro(plan.income),
+ if(scout){
+  const trip=journeys.get(t.id);assert.ok(trip?.score>0);
+  assert.equal(euro(f.missions29),trip.price);
+ }
+ assert.equal(euro(before),euro(5-(f.missions29||0)+f.licence9+f.fixed11+sponsor+gates-f.playerPaid11-f.coachPaid11));
+ console.error(JSON.stringify({club:t.name,scouting:journeys.get(t.id),capacity:euro(plan.capacity),earnings:euro(plan.income),
   operations:euro(plan.operations),wages:euro(f.playerPaid11),coach:euro(f.coachPaid11),
   week52:euro(pay.at(-1).cash),openingForecast:euro(closing.cash),registration:euro(quote.entered.closing),
   relief:euro(b.relief42),wageAid:euro(b.wageAid42),rights:euro(b.rights),sponsor:euro(sponsor),extra:euro(f.sponsor20-sponsor),

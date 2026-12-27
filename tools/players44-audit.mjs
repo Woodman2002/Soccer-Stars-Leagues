@@ -22,7 +22,8 @@ export function observePlayers44({international:I,youth:Y,deals:D,abroad:B,playe
    return answer;
   };
  }
- function camp(admission){
+ const drawn=new Set();
+ function camp(admission,placed){
   const register=I.registered42(w),groups={};
   const source=new Map();
   for(const t of Object.values(w.teams)){
@@ -32,11 +33,13 @@ export function observePlayers44({international:I,youth:Y,deals:D,abroad:B,playe
   for(const p of w.free)source.set(p.id,'vrij');
   for(const n of Object.values(w.globe20.nations))for(const p of n.depth21||[])source.set(p.id,p.young42?'jeugd extern':'extern');
   for(const [id,p] of register)(groups['n'+p.nat]??=[]).push([id,source.get(id),I.available42(w,p)?'':p.injuredUntil>w.day?'letsel':'schorsing']);
-  const games=w.fixtures.filter(f=>f.type==='intl'&&(admission||f.day===w.day));
-  const ids=admission?Object.keys(w.globe20.nations):Object.keys(w.nationalCamp.squads);
+  const games=placed||w.fixtures.filter(f=>f.type==='intl'&&(admission||f.day===w.day));
+  const ids=placed?new Set(placed.flatMap(f=>[f.h,f.a])):admission?Object.keys(w.globe20.nations):Object.keys(w.nationalCamp.squads);
   for(const id of ids){
    const opposing=games.filter(f=>f.a===id||f.h===id).map(f=>[f.id,f.day,f.h===id?f.a:f.h,f.code,f.group,f.stage]);
-   push(admission?'opening':'kamp',id,groups[id]||[],w.nationalCamp?.squads[id]?.slice()||[],opposing);
+   // Qualification follows the match. The group call-ups (possibly
+   // including a newly injured player) are not a call for a future round.
+   push(placed?'plaatsing':admission?'opening':'kamp',id,groups[id]||[],placed?[]:w.nationalCamp?.squads[id]?.slice()||[],opposing);
   }
  }
  if(!w.day)camp(true);
@@ -47,6 +50,11 @@ export function observePlayers44({international:I,youth:Y,deals:D,abroad:B,playe
  });
  wrap(B,'day42',null,()=>{
   for(const f of w.fixtures)if(f.type==='intl'&&f.day===w.day&&f.sc)push('score',f.id,f.h,f.a,f.sc,f.winner,f.outcome,f.code,f.group,f.stage,f.forfeit14);
+  if(w.day>=97){
+   const placed=w.fixtures.filter(f=>f.type==='intl'&&(f.tie21||f.ko)&&f.day>w.day&&!drawn.has(f.id));
+   for(const f of placed)drawn.add(f.id);
+   if(placed.length)camp(false,placed);
+  }
   if(w.day%7===0||w.day>=164)flush();
  });
  wrap(Y,'entry42',null,(raw,state,_,id,cohort,education)=>push('instroom',id,cohort,education,raw));
@@ -85,6 +93,8 @@ export function observePlayers44({international:I,youth:Y,deals:D,abroad:B,playe
   if(base&&row)push('groei',p.id,p.age,t?.id,...base,row.attrs,row.delta,p.profile,row.minutes,row.intl,row.outside42);
  });
  wrap(D,'sign17',(p,t,_,deal)=>{
+  if(p.free20!=null&&(t.outside42||p.prior20?.club?.startsWith('ext')))
+   push('vrij extern',p.id,p.prior20?.club,t.id,p.free20,deal.weekly,deal.years,deal.fee,!!deal.summer42,p.nat,p.school29?.[0]);
   if(t.outside42)push('tekent',p.id,t.id,!!deal.renew,p.nat,deal.weekly,deal.years,deal.fee,p.free20,p.school29?.[0]);
  });
  wrap(D,'stop12',null,(stop,s,world,t,p,freeYears)=>{
@@ -95,6 +105,6 @@ export function observePlayers44({international:I,youth:Y,deals:D,abroad:B,playe
    const t=n.employer42;if(t)push('afloop',t.id,t.cash,t.receipts42,t.reach42,t.education42,n.depth21.map(p=>[p.id,p.contract,p.young42,p.week17,p.nat]));
   }
  });
- wrap(D,'startCareer21',()=>{flush();season=w.year;camp(true);flush()});
+ wrap(D,'startCareer21',()=>{flush();season=w.year;drawn.clear();camp(true);flush()});
  return {flush};
 }

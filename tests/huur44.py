@@ -17,15 +17,23 @@ with TemporaryDirectory(dir=DIST) as temp,sync_playwright() as pw:
   src=json.loads((folder/f'huur{side}.json').read_text())['w']
   player,my=src['news'][0]['loan27'][:2]
   key=':'+player+':'+my
-  for yes in [False,True]:
+  for yes in [False,True,None]:
+   kind=f'huur{side}'
+   if yes is None:
+    src['teams']['c0']['cash']=3
+    kind+='tekort'
+    (folder/(kind+'.json')).write_text(json.dumps({'format':'ssl-backup-1','w':src}))
    with install(b,ZIP,touch=True) as page:
-    import_fixture(page,folder,f'huur{side}',320 if side==1 else 360)
+    import_fixture(page,folder,kind,320 if side==1 else 360)
     if not page.locator('[data-act="letter:0"]:visible').count():
         tap(page,'mailbox')
     tap(page,'letter:0')
     tap(page,'contract27'+key)
     expect(page.locator('#sheet')).to_contain_text('Zonder instemming')
     fits(page,'aanbod')
+    if yes is None:
+        expect(page.locator('#sheet')).to_contain_text('kan de terugbetaling nu niet voldoen')
+        expect(page.locator('[data-act^="mutual27:"]')).to_have_count(0)
     if yes:
         tap(page,'mutual27'+key)
         expect(page.locator('#sheet')).to_contain_text('4.000')
@@ -37,5 +45,5 @@ with TemporaryDirectory(dir=DIST) as temp,sync_playwright() as pw:
         delta=saved['teams'][team]['cash']-src['teams'][team]['cash']
         assert abs(delta-((-4 if team=='c0' else 4) if yes else 0))<1e-6
     assert any(p['id']==player for p in saved['teams']['c0' if yes else 'c1']['roster'])
-    print(side,'aanvaard' if yes else 'geweigerd',flush=True)
+    print(kind,'aanvaard' if yes else 'geweigerd',flush=True)
  b.close()

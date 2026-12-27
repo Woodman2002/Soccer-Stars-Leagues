@@ -255,8 +255,9 @@ function saleProposal11(w,t,k){
    amount('Boekverlies',cash(t.site37.stand.book-p.sale))+
    amount('Netto verschil per jaar · raming',signed(net))+
    amount('Verschil zaalhuur per jaar',signed(forecast.venue42))+amount('Gebruik en service per jaar',cash(p.rent42))+
-   amount('Vrijwillige afkoopsom service',cash(p.exit44))+
-   '<small>De exploitant aanvaardt beëindiging tegen één jaar servicekosten. Dit staat los van de huur en terugkoop van bouwrechten. De afkoopsom is niet in de raming verwerkt.</small>'+
+   (p.exit44?amount('Vrijwillige afkoopsom service',cash(p.exit44))+
+   '<small>De exploitant aanvaardt beëindiging tegen één jaar servicekosten. Dit staat los van de huur en terugkoop van bouwrechten. De afkoopsom is niet in de raming verwerkt.</small>':
+   '<small>Het bestaande servicecontract loopt door. De exploitant heeft geen afkooprecht aangeboden.</small>')+
    fold('Wat telt mee in het netto verschil?',
     '<p>Een volledig jaar bij gelijke prijzen en divisie. Verkoopopbrengst en boekverlies zijn eenmalig. Dit seizoen telt de oude zaalhuur mee tot de verhuizing.</p>'+
     amount('Kaarten',signed(forecast.tickets))+amount('Winkel en horeca',signed(forecast.trade))+

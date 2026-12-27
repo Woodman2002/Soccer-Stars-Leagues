@@ -1,0 +1,164 @@
+// Offline replay against this run's own trusted V8 checkpoints. Never open
+// a user save or externally supplied V8 file here. No continued career.
+import {createReadStream,existsSync,mkdirSync,readFileSync,readdirSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {gunzipSync,createGunzip} from 'node:zlib';
+import {deserialize} from 'node:v8';
+import {createInterface} from 'node:readline';
+import assert from 'node:assert/strict';
+import {engine} from '../tests/bundle.mjs';
+
+const src=process.argv[2]||'dist/sim-23901-20',out=process.argv[3]||'../Onderzoek-2.44/data';
+mkdirSync(out,{recursive:true});
+const hash=file=>createHash('sha256').update(readFileSync(file)).digest('hex');
+const build=hash((process.env.SSL_SITE||'dist/site')+'/world/game-worker.js');
+const {world_finance:F,world_facilities:G,world_deals:D,world_market:M,world_competitions:K,
+ world_recruitment:R,world_licence:V,core_players:P}=await engine();
+const euro=x=>x==null?'':Math.round(x*1000);
+async function* lines(file,filter){
+ const input=createReadStream(src+'/'+file).pipe(createGunzip());
+ for await(const line of createInterface({input,crlfDelay:Infinity}))if(filter(line))yield JSON.parse(line);
+}
+const rows=[];
+const all=readdirSync(src);
+for(let year=1;year<=10;year++){
+ const done=src+'/after-'+year+'.v8';
+ if(!existsSync(done))break;
+ const cache=out+'/herstel-kopie-'+year+'.json';
+ const after=hash(done);
+ if(existsSync(cache)){
+  const old=JSON.parse(readFileSync(cache));
+  if(old.build===build&&old.after===after){rows.push(...old.data);continue}
+ }
+ const first=new Map(),threat=new Set(),closures=new Set(),pending=new Map();
+ const choose=(id,event,day,data={})=>{
+  const key=id+'/'+event;
+  const previous=first.get(key);
+  if(!previous||previous.day>day)first.set(key,{id,event,day,...data});
+ };
+ for await(const r of lines('continuity-'+year+'.jsonl.gz',()=>true)){
+  const id=r[3],stage=r[2],day=r[1];if(r[0]!==year)continue;
+  if(r[8]>=3||r[14]||r[9]||r[10]<5||r[5]||r[6]||r[4]<0)threat.add(id);
+  if(r[8]>=3)choose(id,'beperking',day);
+  if(r[9]&&stage==='registration'||stage==='registration'&&r[10]<=5)choose(id,'inschrijving',day);
+  if(r[14])choose(id,'uitspraak',day);
+ }
+ for await(const r of lines('herstel-'+year+'.jsonl.gz',line=>line.includes('"event":"sale"')||line.includes('"event":"review"'))){
+  if(r.year!==year)continue;
+  if(r.event==='sale'&&r.ok){choose(r.id,'verkoop',r.day,{kind:r.before.kind});threat.add(r.id)}
+  if(r.deadline){choose(r.id,'hersteltermijn',r.day);threat.add(r.id)}
+ }
+ const finished=deserialize(readFileSync(done));
+ assert.equal(finished.build,build);
+ for(const e of finished.w.estates22||[])if(e.year===year){
+  closures.add(e.id);threat.add(e.id);choose(e.id,'uitspraak',e.day);
+ }
+ for(const id of threat)choose(id,'opening',0);
+ for await(const e of lines('season-'+year+'-events.jsonl.gz',line=>line.includes('"event":"renewal"'))){
+  if(e.year!==year||e.accepted||!threat.has(e.club))continue;
+  const variants=e.review?.variants44||[];
+  const x={player:e.player,reason:e.review?.fundingReason||e.review?.refusedReason||e.review?.exitReason||
+   variants.find(z=>z.reason)?.reason||variants.at(-1)?.decision||'geen akkoord',offers:variants.length};
+  choose(e.club,'eerste afwijzing',e.day,x);
+  if(closures.has(e.club))choose(e.club,'afgewezen '+e.player,e.day,x);
+ }
+ const snapshots=all.map(file=>[file,file.match(/^before-(\d+)-(\d+)\.v8\.gz$/)])
+  .filter(([,m])=>m&&+m[1]===year).map(([file,m])=>({file,day:+m[2]})).sort((a,b)=>b.day-a.day);
+ for(const item of first.values()){
+  const snap=snapshots.find(s=>s.day<=item.day);assert.ok(snap);
+  if(!pending.has(snap.file))pending.set(snap.file,[]);
+  pending.get(snap.file).push(item);
+ }
+ const data=[];
+ for(const [file,batch] of pending){
+  const buffer=gunzipSync(readFileSync(src+'/'+file));
+  const copy=()=>{
+   const save=deserialize(buffer),w=save.w;
+   assert.equal(save.build,build);assert.equal(w.seed,23901);
+   assert.equal(w.year,year);assert.ok(w.unemployed20&&!w.owner21?.active&&!w.coach);
+   return w;
+  };
+  const w=copy();
+  for(const item of batch){
+   const {id,event,day}=item,t=w.teams[id];
+   if(!t||t.insolvent22)continue;
+   const report=V.report11(w,t),plan=F.commitment42(w,t),calendar=F.paymentCalendar43(w,t,null,{},plan);
+   const earliest=calendar.find(x=>x.first),entry=R.registration43(w,t);
+   const common={S:year,id,club:t.name,aanleiding:event,feitelijke_dag:day,kopie_dag:w.day,verschil_dagen:day-w.day,
+    bestand:file,kas:euro(t.cash),achterstand:euro(report.arrears),verplicht:euro(F.dueNow42(w,t)),
+    toezicht:report.level,ban:+!!V.banned(t,w.year),dekking:euro(report.recovery43.total),eigendom:entry.owned.length,
+    verwacht_fit:entry.available,inschrijfjaar:entry.year,eerste_tekort:earliest?'S'+earliest.year+' d'+earliest.first.day:'',
+    geraamd_slot:euro(plan.rows[0].cash),feitelijk_gebouw:item.kind||'',feitelijke_reden:item.reason||'',varianten:item.offers??''};
+   const add=(choice,ok,reason,extras={})=>data.push({...common,keuze:choice,uitvoerbaar:+!!ok,bezwaar:reason||'',...extras});
+   if(item.player){
+    const p=t.roster.find(p=>p.id===item.player),info={speler:item.player,naam:p?.name,oud_weekloon:p&&euro(P.wage(p))};
+    const blocked=!p?'Speler nog niet bij deze werkgever':p.contract!==1?'Nog geen aflopend contract':
+     !D.canRelease11(w,t,p)?'Huur of bindende overstap':w.preBids42?.some(x=>x.id===p.id)||M.activeSale42(w,t,p)?'Actief bod afwachten':
+     ['sale','leave','bid'].includes(p.mood17?.promise20?.kind)?'Bestaande toezegging':'';
+    if(blocked){add('verlenging',false,blocked,info);continue}
+    const decision=D.retention20(w,t,p);
+    const review={variants44:[]};
+    const q=(decision.retain||decision.bridge)&&D.renewPlan20(w,t,p,decision,undefined,review);
+    const why=review.fundingReason||review.refusedReason||review.exitReason||
+      review.variants44.find(z=>z.reason)?.reason||review.variants44.at(-1)?.decision||'Bestuur verkiest vertrek';
+    const latest=review.variants44.find(z=>z.decision==='possible');
+    add('bestuursvoorstel',q,q?'':why,{...info,looptijd:q?.years,weekloon:euro(q?.weekly),tekengeld:euro(q?.fee),
+      onderzochte_pakketten:review.variants44.length,na_voorstel:euro(latest?.balances?.[0]?.[1])});
+    // Ask the normal agent for a short plain contract. No access to
+    // confidential reservation wages or to another employer's private offer.
+    const quote=D.proposal(w,t,p,t,2);
+    const deal=quote&&D.negotiate20(w,t,p,quote,{sign28:0,...(p.terms20?.step42?{step42:true}:{})});
+    const reply=deal?.willing&&D.response42(w,t,p,deal,deal.weekly);
+    const check={},permit=reply?.agreed&&D.renewPermit11(w,t,p,deal.fee,deal.weekly,deal,check);
+    const conditions={...info,looptijd:2,weekloon:euro(deal?.weekly),tekengeld:euro(deal?.fee),speler_akkoord:+!!reply?.agreed,
+       kas_akkoord:+!!permit?.ok,na_voorstel:euro(check.plan?.rows[0]?.cash),volgend_slot:euro(check.plan?.rows[1]?.cash)};
+    // An acceptable quote is not a signature. Exercise a genuine last-day
+    // club review separately when this is an actual decision on that date.
+    add('twee jaar zonder tekengeld',permit?.ok,deal?.reason||permit?.reason||(!reply?.agreed?'Geen akkoord speler':''),conditions);
+    if(w.day===172&&!w.finished){
+     const u=copy(),club=u.teams[id],player=club.roster.find(v=>v.id===item.player);
+     M.finalReview42(u,club,new Set([player.id]));
+     add('slotronde',player.contract>1,player.contract>1?'':'Geen handtekening',
+      {...info,looptijd:player.contract,weekloon:euro(P.wage(player)),kas_na:euro(club.cash),na_voorstel:euro(F.commitment42(u,club).rows[0].cash)});
+    }
+    continue;
+   }
+   const loan=F.agree11(w,t);
+   if(loan.ok){
+    const u=copy(),club=u.teams[id],agreement=F.agree11(u,club,true);
+    assert.ok(agreement.ok);
+    add('krediet',true,'',{kas_na:euro(club.cash),achterstand_na:euro((club.playerDue11||0)+(club.salaryDue22||0)),
+     schuld_na:euro(club.debt20),na_voorstel:euro(F.commitment42(u,club).rows[0].cash)});
+   }else add('krediet',false,loan.reason);
+   const local=copy(),team=local.teams[id];
+   const changes=[G.setPolicy(local,team,-1),G.setSupport(local,team,'medical',-1),G.setSupport(local,team,'academy',-1)];
+   add('bezuinigen',changes.includes(true),changes.includes(true)?'':'Al zuinig of dit jaar vastgelegd',{
+    na_voorstel:euro(F.commitment42(local,team).rows[0].cash),aanpassing:changes.map(Number).join(',')});
+   if(w.day<=17){
+    const alternative=K.registrationBudget43(w,t);
+    if(alternative&&!alternative.later)add('inschrijvingsraming',entry.available>=5&&entry.venue,
+     entry.available<5?'Nog '+(5-entry.available)+' inzetbaar nodig':!entry.venue?'Voorziening ontbreekt':'',
+     {met:euro(alternative.entered.closing),zonder:euro(alternative.absent.closing)});
+   }
+   for(const k of Object.keys(G.buildings)){
+    const terms=G.saleTerms11(w,t,k);if(!terms)continue;
+    const u=copy(),club=u.teams[id];
+    assert.ok(G.emergencySale(u,club,k));
+    const facts=()=>({ontvangst:euro(terms.sale),kas_na:euro(club.cash),achterstand_na:euro((club.playerDue11||0)+(club.salaryDue22||0)),
+      na_voorstel:euro(F.commitment42(u,club).rows[0].cash),onderhoud_na:euro(club.facilities.maintenance),plaatsen_na:G.seats(club)});
+    add('verkoop '+k,true,'',facts());
+    if(k==='stand'){
+     const p=G.serviceTerms44(u,club);
+     if(!p||p.reason){add('verkoop en afkoop',false,p?.reason||'Geen clausule');continue}
+     assert.ok(G.endService44(u,club));
+     add('verkoop en afkoop',true,'',{...facts(),afkoop:euro(p.fee)});
+    }
+   }
+  }
+ }
+ writeFileSync(cache,JSON.stringify({build,after,data}));
+ rows.push(...data);console.log({year,clubs:threat.size,checkpoints:pending.size,comparisons:data.length});
+}
+const keys=[...new Set(rows.flatMap(r=>Object.keys(r)))];
+const csv=val=>'"'+String(val??'').replaceAll('"','""').replaceAll('\n',' ')+'"';
+if(rows.length)writeFileSync(out+'/kopie44.csv','\uFEFF'+[keys.join(';'),...rows.map(r=>keys.map(k=>csv(r[k])).join(';'))].join('\n')+'\n');

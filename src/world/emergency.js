@@ -4,7 +4,7 @@ const {wage}=modCorePlayers;
 
 // Registration is established before absences are considered. No emergency
 // registration can complete a roster which did not qualify in its own right.
-const registered=(t,p)=>p.contract>0&&p.loan?.owner!==t.id;
+const registered=(t,p)=>p.coverSlot==null&&p.contract>0&&p.loan?.owner!==t.id;
 function playable(w,t,p){
  return registered(t,p)&&!(p.injuredUntil>w.day||p.suspended20>w.day)&&!modWorldInternationalDuty.awayOnDuty(w,p);
 }
@@ -107,5 +107,5 @@ function settleCover22(w,t,f,playing,appeared){
  if(w.club===t.id||w.owner21?.active===t.id)modWorldMarket.note(w,t.name+' · bondspool voor dit duel · '+modWorldMarket.cash(amount)+' aan personeelskosten.');
 }
 
-return {shortage14,outcome14,settle14,playable,registerCover,settleCover22};
+return {registered,shortage14,outcome14,settle14,playable,registerCover,settleCover22};
 })();
