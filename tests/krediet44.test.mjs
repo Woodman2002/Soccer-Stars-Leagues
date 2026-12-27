@@ -104,6 +104,7 @@ test('K4. Eigenaar en autonoom bestuur krijgen dezelfde harde kredietgrens, ook 
 });
 test('K5. Drie feitelijke verliesjaren met reserves zonder automatische boete, lening of faillissement',()=>{
  const w=structuredClone(sample),t=w.teams.c271;
+ delete t.site37.field44; // Same pre-tender opening as the original credit case.
  t.roster=[];t.pending22=true;t.policy21={};t.cash=1000;
  t.start9=F.balance9(w,t).equity;
  for(let year=1;year<=3;year++){
@@ -212,6 +213,7 @@ test('K11. Een open verbod blijft bij gedekte roodstand van kracht tot er werkel
 });
 test('K12. Drie opeenvolgende negatieve afsluitingen, elke keer betaling door de debiteur na de jaarwisseling',()=>{
  const w=structuredClone(sample),t=w.teams.c271,s=w.teams.c1;
+ delete t.site37.field44; // Same pre-tender opening as K5. No school agreement.
  t.pending22=true;t.policy21={};t.roster=[];t.cash=50;
  // One old transfer agreement. Three instalments fixed before the
  // first observation. Never replenish the debtor or the beneficiary.

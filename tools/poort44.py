@@ -49,21 +49,26 @@ def gate(d):
  def results(file):
   return {x:int(q) for x,q in (s.split() for s in (probes/(file+'.log')).read_text().splitlines())}
  web=results('browser-reeks')
- assert set(web)==set('upgrade continuity43 snel44 krediet44 prioriteit-markt44 vensters44 huur44 markt44 verhuur44 owner_office finance_plan coach_owner doorstroom42 international42 richting42 voorcontract42 mobile smal44 scout44 toezicht44 sponsors42 facilities stadium_limit coach_talk heritage42'.split())
+ assert set(web)==set('upgrade continuity43 snel44 media44 krediet44 prioriteit-markt44 vensters44 huur44 markt44 verhuur44 owner_office finance_plan coach_owner doorstroom42 international42 richting42 voorcontract42 mobile smal44 scout44 toezicht44 sponsors42 facilities stadium_limit coach_talk heritage42'.split())
  diagnostics=results('proeven')
  tests=diagnostics
- assert set(tests)==set('engine basis-pariteit pariteit44 grensdagen44 daggrens44 inschrijving43 indeling43 begroting44 doorstart-prioriteit44 spelers44-ontwikkeling spelers44-archief restart-gewoon restart-scouting marktproef43 marktproef44 marktplan44 pakketten44 keuzepad44 veldpad44 belangstelling44 vrij44 matrix kort archief trainer'.split())
+ assert set(tests)==set('engine basis-pariteit pariteit44 grensdagen44 daggrens44 inschrijving43 indeling43 begroting44 doorstart-prioriteit44 spelers44-ontwikkeling spelers44-archief restart-gewoon restart-scouting marktproef43 marktproef44 marktplan44 pakketten44 keuzepad44 veldpad44 belangstelling44 vrij44 fondsen matrix kort archief trainer'.split())
  assert not any([*web.values(),*tests.values()]),{**web,**tests}
  assert [json.loads(row)["d"] for row in (probes/"grensdagen44.log").read_text().splitlines()]==[18,21,26,27,85,86,163,164,171,172]
+ series=[json.loads(line) for line in (probes/'fondsen.log').read_text().splitlines() if line.startswith('{"')]
+ assert len([r for r in series if r.get('stage')])==10
+ assert series[-1]['n']>0 and series[-1]['declined']>0
+ assert round((series[-1]['total']-series[-1]['old']-series[-1]['proceeds'])*1000)==0
  for name in ['basis-pariteit','pariteit44']:
   readings=[json.loads(s) for s in (probes/(name+'.log')).read_text().splitlines() if s.startswith('{"stage"')]
   assert len(readings)==6 and all(len(r['hash'])==64 for r in readings)
  proof=json.loads((d/'data'/'beleidproef44.json').read_text())
  assert proof==json.loads((log/'beleidproef44.json').read_text())
  assert not (log/'beleidproef44.err').stat().st_size
- assert [z['settled']['cash'] for z in proof['individual']]==[172435,224618]
+ assert [z['settled']['quality'] for z in proof['individual']]==[54,52.2]
+ assert proof['individual'][1]['settled']['cash']-proof['individual'][0]['settled']['cash']==52183
  assert [z['day2']['after']['quality'] for z in proof['regular']['branches']]==[81.6,81,81.6]
- assert [z['day2']['after']['cash'] for z in proof['regular']['branches']]==[1758611,1365611,1758611]
+ assert proof['regular']['selected']['id']=='c44' and proof['regular']['branches'][0]['day2']['after']['cash']-proof['regular']['branches'][1]['day2']['after']['cash']==393000
  for proof in ['belangstelling44.log','keuzepad44.log','veldpad44.log']:
   assert json.loads((probes/proof).read_text())
  assert len(json.loads((probes/'veldpad44.log').read_text()))==10
@@ -96,6 +101,8 @@ De tweede poging op d57551b eindigde op verzoek vóór de aanvullende prioriteit
 Bij een extra aanroep tussen twee dagen liep alleen de bijwerkdatum van het trainersarchief uiteen. In daggrens44 is elk veld vergeleken vóór en na een gelijke archiefdatum. In pariteit44 is de gehele toestand direct vergeleken bij dezelfde aanroepgrenzen, zonder velden uit te sluiten. De historische verschillen en de hertest zijn apart bewaard.
 
 Opnieuw hersteld vóór deze start zijn onder andere de te vroege lezing van een kredietbedrag bij het zoeken, het gebruik van een eerdere kasstand na betaling, de rente bij verkoop via het postvak en het blokkeren van een termijnbod op grond van € 1 gedekte roodstand bij de verkoper. De bond weegt ook bij herhaalde achterstand een recent uitvoerbaar bod mee. Voor de koper telt de werkelijke beschikbare ruimte. Voor de verkoper ontstaat geen ontvangst zonder een verkoop.
+
+Ook de daaropvolgende bouw e068031 met 1.051 geslaagde speltests bleef buiten de duurproef. Op verzoek is de financiering veranderd. Nieuwe bondsdiensten betreffen facturen. De eerdere loonbijdrage loopt alleen uit bij een bestaande afspraak. De gemeente koopt vrije velduren en beleggers kunnen een aandeel in één jaar vaste mediarechten kopen met daadwerkelijk beschikbaar vermogen. De boekingen, voorlichting en verplichte keuzes van de eigenaar zijn opnieuw gecontroleerd. De oudere uitkomsten staan apart onder voor-gemeente.
 
 De twaalf uitspraken, zeventien clubjaren zonder duel en elf reglementaire uitslagen uit de vorige rapportage blijven historische gegevens. De oorspronkelijke individuele bestanden waren niet aanwezig. Ook een gemeten werking in de huidige bundel is geen bewijs van de destijds afgewezen alternatieven. De mobiele controles gebruikten Chromium met aanraakemulatie.
 """

@@ -155,6 +155,8 @@ for y in range(1,end+1):
                 q=compiled[case]
                 trials.append(dict(**common,feitelijk=actual,scenario=case,dag=17,kas=euros(entry['cash']),uitkomst=euros(q['closing']),
                     rechten=euros(q['rights']),verhuur=euros(q['venue42']),sponsor=euros(q['sponsor']),recettes=euros(q['gate']),
+                    gemeente=public_figure(q,'fieldNet44'),velduren=q.get('fieldHours44'),
+                    rechten_bruto=public_figure(q,'grossRights44'),afgestaan=public_figure(q,'ceded44'),
                     exploitatie=euros(q['operating']),onderhoud=euros(q['maintenance']),staf=euros(q['staff']),speler_rest=euros(q['payroll']),
                     diensten=euros(q['relief42']),loonsteun=euros(q['wageAid42']),licentie=euros(q['licence']),
                     eerder_open=euros(entry['players']+entry['coach']),verschil_deelname=euros(compiled['difference'])))
@@ -240,8 +242,26 @@ for y in range(1,end+1):
             fee,dates,invoices,limit=G
             if invoices is not None:assert v('relief42')<=euros(invoices) and v('wageAid42')<=euros(limit)
         else:fee=dates=invoices=limit=None
+        # A partial season rounds gross and ceded rights independently.
+        # These are components of net income, not separate cash deposits.
+        if 'fieldHours44' in b:
+            assert v('fieldGross44')-v('fieldCost44')==v('fieldNet44')
+            assert 0<=v('fieldNet44')<=v('venue42')
+            assert 0<=b['fieldHours44']<=500
+            assert abs(v('income')-total('rights venue42 wageAid42'))<=1,(y,c,b)
+        if 'grossRights44' in b:
+            assert abs(v('grossRights44')-total('rights ceded44'))<=1,(y,c,b)
+        media=b.get('media44') or {}
+        advance=v('investor') if media.get('year')==y else 0
+        choice=entity.get('selection44') or {}
         cashrows.append(dict(**common,begin=v('opening'),feitelijke_start=euros(t['cash']),vast=v('income'),rechten=public_figure(b,'rights'),
-            zaalhuur=public_figure(b,'venue42'),diensten=v('relief42'),loonsteun=v('wageAid42'),limiet_licenties=euros(fee),thuisdata=dates,
+            rechten_bruto=public_figure(b,'grossRights44'),afgestaan=public_figure(b,'ceded44'),
+            voorschot_media=advance,gereserveerd_media=public_figure(b['balance9'],'mediaAdvance44'),
+            belegger=media.get('country'),overeenkomst=media.get('year'),status_media=media.get('status'),
+            verhuur=public_figure(b,'venue42'),zaalhuur=v('venue42')-v('fieldNet44') if 'venue42' in b else None,
+            velduren=b.get('fieldHours44'),gemeente_bruto=public_figure(b,'fieldGross44'),
+            veldkosten=public_figure(b,'fieldCost44'),gemeente_netto=public_figure(b,'fieldNet44'),
+            diensten=v('relief42'),loonsteun=v('wageAid42'),limiet_licenties=euros(fee),thuisdata=dates,
             facturen_bij_loting=euros(invoices),loonplafond=euros(limit),sponsoring=v('sponsor20'),merit=v('merit'),duels_netto=gate,
             exploitatie=v('operating'),onderhoud=v('maintenance'),trainer=-v('coach21'),staf=-v('staff20'),loon_betaald=paid,
             loon_oud=opening_due,loon_opgebouwd=booked,loon_nog_open=due,loon_verschil=pay_gap,bonus=-v('bonus'),
@@ -249,7 +269,7 @@ for y in range(1,end+1):
             gewoon=ordinary,beker=v('cup'),europa=v('europe'),prijzen=v('prizes'),overgang=v('transition'),
             verkopen=v('sales'),aankopen=v('signings'),contractkosten=v('fees'),termijnen=v('term20'),depot=v('depot14'),
             transfers_netto=market,investeringen=investment,na_sport_en_investering=ordinary+exceptional+market+investment,
-            lening_netto=v('principal20'),rente=-v('finance20')+v('interest'),inbreng=total('takeover20 ownerCapital21 dividend21 investor'),
+            lening_netto=v('principal20'),rente=-v('finance20')+v('interest'),inbreng=total('takeover20 ownerCapital21 dividend21 investor')-advance,
             financiering=finance,afkoop_service=v('serviceExit44'),noodverkopen=v('liquidation'),getraceerd=sale_total,
             afwikkeling=total('writeoff22 rescue'),slot_berekend=closing,slot=v('closing'),verschil=v('closing')-closing,
             na_grens=euros(nextclub['cash']),nog_betalen=euros(b['balance9'].get('due',0)),nog_ontvangen=euros(b['balance9'].get('claim',0))))
@@ -280,6 +300,11 @@ for y in range(1,end+1):
             verkoop=v('sales'),verkoop_nodig=int(v('sales')>0 and v('closing')>=0 and v('closing')-v('sales')<0),
             nood=v('liquidation'),nood_omslag=int(v('liquidation')>0 and v('closing')>=0 and v('closing')-v('liquidation')<0),
             deelnamesteun=v('relief42')+v('wageAid42'),kapitaal=finance,prijs=exceptional,
+            velduren=b.get('fieldHours44'),gemeente_netto=public_figure(b,'fieldNet44'),
+            voorschot_media=advance,afgestaan=public_figure(b,'ceded44'),
+            herstart_kandidaten=choice.get('candidates'),herstart_eerste_loon=public_figure(choice,'initial'),
+            herstart_goedkoopst=public_figure(choice,'cheapest'),herstart_keuze=public_figure(choice,'pay'),
+            herstart_salarisruimte=public_figure(choice,'room'),herstart_uitvalraming=public_figure(choice,'missing'),
             inkomstenraming=public_figure(outlook,'income'),inkomsten=public_figure(outlook,'actual'),
             afwijking=public_figure(outlook,'error'),europa=v('europe'),beker=v('cup'),
             afwijking_zonder_prijs=euros(outlook['error'])-v('prizes')+euros(outlook.get('euro',0)) if outlook else None,
@@ -534,6 +559,10 @@ parts=[
  f"De meetreeks omvat {len(yearly):,} clubjaren en {unique(yearly)} clubs tot en met S{end}. Alle bedragen zijn euro’s. Opening is de eerste ochtend. Toelating is de registratie na de beslissingen van dag 17. Duels zijn gespeelde clubwedstrijden. Een reglementaire uitslag telt apart. Onder toezicht betekent minimaal een waarschuwing op een meetmoment. Een oordeel bij de jaargrens staat in een aparte kolom. Geld bij een doorstart behoort aan een nieuwe rechtspersoon.",
  '## Elk seizoen afzonderlijk',
  table('S|Loon te laat|Toezicht|Verbod|Hersteld|Geen duel|Vastgoed verkocht|Failliet|Spelersloon opgebouwd|Spelersloon betaald',[yearline(y) for y in years]),
+ '## Bond, gemeente en beleggers',
+ table('S|Bondsdiensten|Bijdrage loon|Zaalhuur|Velduren|Afgenomen door gemeente|Gebruikskosten|Veld netto|Mediavoorschot|Afgestane rechten',
+       [[y]+[add([x for x in cashrows if x['S']==y],key) for key in ('diensten','loonsteun','zaalhuur','velduren','gemeente_bruto','veldkosten','gemeente_netto','voorschot_media','afgestaan')] for y in years]),
+ 'Aansluiting44.csv splitst de verhuur per clubjaar. De netto afrekening van geleverde velduren en de zaalhuur maken samen deel uit van de vaste inkomsten. De exploitant houdt de gebruikskosten in. De bond deelt bestaande uitgaven. Een mediavoorschot brengt vandaag geld binnen en drukt de eigen opbrengst uit de eerstvolgende verkochte rechten. Het deel van de belegger is al afgetrokken van de bruto rechten. Per afgebroken seizoen kunnen twee naar euro afgeronde bestanddelen samen één euro verschillen van het rechtstreeks afgeronde totaal. Clubjaren44.csv geeft bij een doorstart de oorspronkelijke, goedkoopste en gekozen loonsom binnen dezelfde lokale proefgroep, de op dat moment ingeschatte ruimte en de uitvalraming voor de nieuwe organisatie.',
  '## Verlies, kas en betaalruimte',
  table('S|Bekend resultaat|Verlies|Tweede of later verliesjaar|Negatieve slotkas|Hercontrole|Gedekt rood bij controle|Positief met betaaltekort bij controle',[liquidityline(y) for y in years]),
  'De telling is per clubjaar. Verlies volgt uit de verandering van het eigen vermogen na correctie voor inbreng en uitkering. Na een doorstart begint een nieuwe reeks. Een onbekend resultaat onderbreekt de reeks. De slotkas komt rechtstreeks uit het geldboek. De laatste drie kolommen betreffen alleen de hercontroles bij bestaande aandacht, een termijn, roodstand of open loon. Een dossier kan in één jaar in beide laatste kolommen komen. De ene kolom vraagt een gedekte minstand, de andere een positief saldo dat met de tijdig inbare ontvangsten bij de eerstvolgende betalingen toch tekortschiet. Dit zijn waarnemingen tijdens de controle, geen telling van alle tijdelijke tekorten of daadwerkelijk opgenomen leningen. Zie herbeoordelingen44.csv voor de afzonderlijke bedragen en kredietredenen.',

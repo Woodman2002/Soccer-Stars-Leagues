@@ -122,7 +122,7 @@ test('De bond verrekent aantoonbare kosten binnen de landelijke pot. Geen uitbet
  assert.equal(club.cash,cash);
 });
 
-test('Loondienst uit resterende rechten dekt alleen verdiend loon, zonder extra ruimte door dure aankopen of dubbel gebruik',()=>{
+test('Bestaande loondienst uit een ouder seizoen dekt alleen verdiend loon, zonder extra ruimte door dure aankopen of dubbel gebruik',()=>{
  const w=structuredClone(sample),t=w.teams.c32;
  w.day=1;
  for(const club of Object.values(w.teams))F.licence9(w,club);
@@ -130,6 +130,11 @@ test('Loondienst uit resterende rechten dekt alleen verdiend loon, zonder extra 
  const privateCash=t.cash;
  w.day=17;F.groundYear42(w,true);
  assert.equal(t.cash,privateCash);
+ assert.equal(t.site37.desk42.payLimit,0);
+ // Prior award at this seed. Loading it cannot fund the same wages again.
+ t.site37.desk42.payLimit=29.988;
+ delete t.site37.field44;
+ F.groundYear42(w,true);
  const year=F.settlement(w,t),cap=t.site37.desk42.payLimit;
  assert.ok(cap>0&&year.wageAid42===cap);
  const payroll=F.playerCost11(w,t).payroll;
@@ -160,10 +165,13 @@ test('Loondienst uit resterende rechten dekt alleen verdiend loon, zonder extra 
  assert.equal(F.playerCost11(w,t).payroll,payroll);
 });
 
-test('Ook met bondsdiensten en loondekking kan de club achterstallig loon en een ongedekt tekort houden',()=>{
+test('Ook met bondsdiensten en eerder toegekende loondekking kan de club achterstallig loon en een ongedekt tekort houden',()=>{
  const w=structuredClone(sample),t=w.teams.c32;
  w.day=1;for(const club of Object.values(w.teams))F.licence9(w,club);
  w.day=17;F.groundYear42(w,true);
+ assert.equal(t.site37.desk42.payLimit,0);
+ t.site37.desk42.payLimit=29.988;
+ delete t.site37.field44;
  t.cash=0;
  for(const p of t.roster)p.week17*=4;
  const amount=F.settlement(w,t).wageAid42;

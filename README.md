@@ -2,6 +2,12 @@
 
 Nederlandstalig schijfjesvoetbal met clubcarrière, los duel, pass & play, oefenveld, eigen competitie en landentoernooi. Het spel draait volledig in de browser. GitHub `main` bevat de bron, de bouwstap en één gecontroleerde distributie voor Pages.
 
+## Gemeente, bond en beleggers in 2.44
+
+**Geld → Overzicht** toont wat de gemeente voor werkelijk gebruikte trainingsuren betaalt en wat toezicht en gebruik kosten. De zaalhuur blijft apart. De bond deelt bij nieuwe afspraken alleen de kosten van gezamenlijke diensten. Een bestaande loontoezegging loopt uit.
+
+Een binnenlands of buitenlands fonds kan op dag 2 geld reserveren voor een deel van de mediarechten van het volgende seizoen. Als eigenaar kun je van dag 3 tot en met 10 tekenen of afwijzen. Bekijk ook de afdracht na promotie. De belegger kan bij uitval zijn inleg kwijtraken. Je houdt de zeggenschap. De voorwaarden staan bij [geld en grenzen](docs/grenzen-2.44.md).
+
 ## Negatieve bankstand en betaalruimte in 2.44
 
 **Geld → Toezicht** laat de bankstand, achterstallig loon, inbare termijnen en bedragen voor de volgende loonronde afzonderlijk zien. Vergelijk ook de vaste jaarmarge met de geboekte jaarresultaten. De eindkas en het resultaat kunnen een verschillend teken hebben. Bij oudere carrières blijven ontbrekende jaarresultaten onbekend.

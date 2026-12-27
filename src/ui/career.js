@@ -4941,6 +4941,15 @@ async function careerAction(action,confirmed21=false,button=null){
   if(!d.open||+id!==n)return true;
   d.close()
  }
+ if(k==='media44'){
+  const t=w.teams[w.owner21?.active],a=t?.media44,yes=v==='yes';
+  if(!t||!a||a.status!=='held'||(!yes&&v!=='no')||!modWorldFinance.human9(w,t)||id!==modWorldFinance.mediaKey44(a))return true;
+  const question=yes?'Bindend akkoord met het fonds uit '+a.country+'? Je ontvangt nu '+cash(a.advance)+' en staat '+a.pct+'% van de vaste mediarechten in S'+(a.year+1)+' af. Bij dezelfde prijzen is dat '+cash(a.base)+'.':'Het bod uit '+a.country+' afwijzen? De reservering vervalt.';
+  if(!window.confirm(question))return true;
+  if(!modWorldFinance.decideMedia44(w,t,yes,id)){toast('De aanbieding is niet meer geldig.');return true}
+  await saveWorld(w);render();toast(yes?'Verkoop van mediarechten bevestigd.':'Bod afgewezen.');
+  $('#media44')?.scrollIntoView({block:'start'});return true;
+ }
  if(k==='sponsor42'){
   const t=w.teams[w.owner21?.active],offer=t&&modWorldFinance.sponsors42(w,t).find(x=>x.id===+id);
   if(!t||!modWorldFinance.human9(w,t)||v!=='search'&&!offer)return true;

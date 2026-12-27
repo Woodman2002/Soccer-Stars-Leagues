@@ -52,7 +52,8 @@ def results():
  print('Oordeel',Counter(x['eind'] for x in prior),'mutaties',sum(x['eind']!=x['voor'] for x in prior))
  return prior,extra
 titles={
- 'register44':'Clubregister','clubbeleid-geld44':'Bestuur · kas en financiële ruimte','clubbeleid-markt44':'Bestuur · selectiekeuzes','clubbeleid-veld44':'Bestuur · feitelijke inzet',
+ 'investeerders44':'Beleggers · aanbod, keuze en afdracht','veldverhuur44':'Gemeente · uren en netto veldhuur','fondsbalansen44':'Vermogen per fondsland',
+ 'jaarcontrole44':'Jaarcontrole · aansluiting en prestaties','register44':'Clubregister','clubbeleid-geld44':'Bestuur · kas en financiële ruimte','clubbeleid-markt44':'Bestuur · selectiekeuzes','clubbeleid-veld44':'Bestuur · feitelijke inzet',
  'beleid-trainers44':'Trainerwisselingen','beleid-inzet44':'Inzet en salaris per speler','roosters44':'Competitieplanning en marktniveau','europanetto44':'Europese opbrengst per club',
  'competities43-landen':'Coëfficiënten en nieuwe tickets','competities43-europaduels':'Premies per ronde','competities43-campagnes':'Begroting en Europees vervolg',
  'recettes44':'Opbrengsten per clubjaar','postenboeken44':'Hoofdsom, rente en aflossingen','postenfacturen44':'Factuur en afwikkeling','postenregels44':'Individuele boekingen',
@@ -75,6 +76,7 @@ titles={
  'doorstart-betaaldagen-2.44':'Betaaldagen na doorstart','deelname44':'Inschrijving','pakketten44':'Gecombineerde voorstellen',
 }
 legends={
+ 'investeerders44':'Een bod staat bij het jaar waarin het werd uitgebracht. De werkelijke opbrengst van het fonds is dezelfde afdracht die de club het volgende jaar betaalt. Een lege afrekening kan nog openstaan.',
  'verstek44':'In de elf eerdere regels blijft een ontbrekende tegenstander of score onbekend. Filter op herkomst om alleen de eerdere gevallen te zien.',
  'register44':'Van de ene opening naar de volgende. Eén rij per club en jaar.',
  'landniveau44':'De vaste groep volgt de clubs uit S1. De actuele groep gebruikt de opening van het desbetreffende seizoen.',
@@ -121,7 +123,7 @@ def build(checks,extra,summary,stats,chapters,tab):
 
 def main():
  checks,extra=results();tab=tables()
- assert {'register44','verstek44','basis44','landniveau44','bevoegdheden44','markt44-trechter','spelers44-wereld'}<=set(tab)
+ assert {'register44','investeerders44','veldverhuur44','fondsbalansen44','verstek44','basis44','landniveau44','bevoegdheden44','markt44-trechter','spelers44-wereld'}<=set(tab)
  years=[json.loads(line) for line in (folder/'controles/sim.jsonl').read_text().splitlines() if line.startswith('{')]
  results10=[r for r in years if r.get('finished')]
  assert [r['year'] for r in results10]==list(range(1,11))
@@ -129,6 +131,7 @@ def main():
  chapters=[
  ('beleid','Clubbeleid',[data/'bestuur44.md',data/'bestuursproef44.md',data/'beleid-geld44.md',data/'beleid-markt44.md',data/'beleid-veld44.md']),
  ('financien','Geld en herstel',[data/'economie44.md',data/'posten44.md',notes('fin')]),
+ ('financiering','Gemeente en beleggers',[data/'financiering44.md']),
  ('krediet','Krediet',[data/'krediet-na.md', (docs/'44/prioriteit-krediet.md').read_text().split('## Rekenproef')[-1].join(['## Rekenproef',''])]),
  ('loopbanen','Clubontwikkeling',[data/'loopbanen44.md',data/'clubs-na.md']),
  ('markt','Transfers',[data/'markt44.md',notes('markt')]),

@@ -4,14 +4,18 @@ import {engine} from './bundle.mjs';
 const {world_career:C,world_finance:F,world_deals:D,world_competitions:K,world_licence:L,core_players:Q}=await engine();
 const sample=C.createWorld('c0',23901);
 
-for(const replacement of [false,true])test(replacement?
- 'Na een opvolging telt het loon van de aankoop alleen vanaf de komst mee bij terugtrekking':
- 'Bij terugtrekking na verkoop telt ook het loon tot de dag van die verkoop mee voor de bijdrage',()=>{
+for(const old of [false,true])for(const replacement of [false,true])test(
+ (old?'Eerder toegekende loonbijdrage':'Geen nieuwe loonbijdrage')+' bij terugtrekking na '+(replacement?'vervanging':'verkoop'),()=>{
  const w=structuredClone(sample),t=w.teams.c237,buyer=w.teams.c0;
  w.day=1;
  for(const x of Object.values(w.teams))F.licence9(w,x);
  w.day=17; K.registration22(w);w.registered42=w.year;
- assert.ok(t.site37.desk42.payLimit>0&&!t.pending22);
+ assert.equal(t.site37.desk42.payLimit,0);
+ assert.ok(!t.pending22);
+ if(old){
+  t.site37.desk42.payLimit=18.006;
+  delete t.site37.field44;
+ }
  const weekly=t.roster.reduce((s,p)=>s+Q.wage(p),0);
  // The sale changes employers partway through the year. Only its
  // payroll entries matter to this check of the final liquidation.
@@ -32,7 +36,8 @@ for(const replacement of [false,true])test(replacement?
  assert.equal(F.playerCost11(w,t,part).payroll,earned);
  const expected=F.payrollShare42(w,t,part,earned);
  const erased=F.payrollShare42(w,t,part,F.round9(52*(weekly-paid+incoming)*part));
- assert.ok(replacement?expected<erased:expected>erased);
+ if(old)assert.ok(replacement?expected<erased:expected>erased);
+ else assert.equal(expected+erased,0);
  const income=F.accruedIncome42(w,t,part);
  // Force a failed hearing with no possibility of refinancing. The
  // proceeds of liquidation must not affect earned pay or its coverage.

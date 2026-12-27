@@ -81,7 +81,9 @@ for(w.day=1;w.day<=end;w.day++){
    const frozen=structuredClone(s),cash=t.cash;
    F.groundYear42(w,true);
    assert.deepEqual(t.site37.desk42,frozen);assert.equal(t.cash,cash);
-   assert.equal(euro(s.invoices+s.payLimit),11019);
+   assert.equal(s.payLimit,0);
+   assert.equal(s.invoices,F.settlement(w,t).relief42);
+   assert.ok(s.invoices>0&&euro(s.invoices)<=11019);
   }
  }
  for(const f of w.fixtures)if(f.day===w.day&&clubs.includes(w.teams[f.h])){
@@ -100,8 +102,9 @@ for(const t of clubs){
  const {pay,plan,quote,closing}=opening.get(t),f=t.flows;
  assert.equal(euro(f.playerPaid11),euro(52*plan.weekly));
  assert.equal(euro(f.coachPaid11),euro(plan.coach));
- assert.equal(euro(f.wageCovered42),euro(b.wageAid42));
- assert.equal(euro(f.wageCovered42+b.relief42),11019);
+ assert.equal(f.wageCovered42||0,0);
+ assert.equal(b.wageAid42,0);
+ assert.equal(b.relief42,t.site37.desk42.invoices);
  assert.equal(euro(b.income),euro(f.fixed11));
  assert.equal(euro(t.debt20),3000);
  assert.equal(euro(f.finance20),-275);

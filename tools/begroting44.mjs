@@ -17,7 +17,8 @@ const base=JSON.stringify(w);
 function entry(w,t){
  const a=K.registrationBudget43(w,t);
  assert.ok(!a.later);assert.equal(a.absent.sponsor,0);assert.equal(a.absent.gate,0);
- assert.equal(a.absent.rights,0);assert.equal(a.absent.wageAid42,0);
+ assert.equal(a.absent.rights,0);assert.equal(a.absent.wageAid42,0);assert.equal(a.entered.wageAid42,0);
+ assert.equal(a.entered.fieldNet44,a.absent.fieldNet44);
  assert.equal(a.absent.income,a.absent.venue42);
  return a;
 }
@@ -37,7 +38,8 @@ for(const t of Object.values(w.teams)){
  }
  for(const [mode,q] of [['deelname',a.entered],['geen',a.absent]]){
   entries.push({...id,modus:mode,kas:euro(t.cash),rechten:euro(q.rights),verhuur:euro(q.venue42),
-   bijdrage_loon:euro(q.wageAid42),bijdrage_diensten:euro(q.relief42),sponsor:euro(q.sponsor),thuis:euro(q.gate),
+   zaal:euro(q.venue42-q.fieldNet44),velduren:q.fieldHours44,gemeente_bruto:euro(q.fieldGross44),
+   veldkosten:euro(q.fieldCost44),gemeente_netto:euro(q.fieldNet44),bijdrage_loon:euro(q.wageAid42),bijdrage_diensten:euro(q.relief42),sponsor:euro(q.sponsor),thuis:euro(q.gate),
    exploitatie_na_bijdrage:euro(q.operating),onderhoud:euro(q.maintenance),staf:euro(q.staff),licentie:euro(q.licence),
    trainer:euro(p.coach),spelers:euro(q.payroll),schuld:euro(t.debt20||0),slot:euro(q.closing)});
  }
@@ -87,21 +89,23 @@ for(const original of home(w)){
    const rates=team.roster.map(p=>({years:p.contract,cost:euro(52*p.week17)})).sort((a,b)=>a.cost-b.cost);
    assert.ok(rates.length>=7&&rates.every(x=>Number.isFinite(x.cost)));
    const benchmark=rates.slice(0,7);
-   let payrollSeven=0,pool=0,poolSeven=0,costsSeven=0,firstSeven=0;
+   let payrollSeven=0,field=0,gross=0,hours=0,occupied=0,costsSeven=0,firstSeven=0;
    let cashSeven=euro(t.cash),minSeven=Infinity;
    let cash=euro(t.cash),net=0,sponsors=0,defects=0,rental=0,repairs=0,deficit=0,min=Infinity;
    for(let year=1;year<=20;year++){
-    v.year=year;v.day=17;
+    v.year=year;v.day=0;
     t.flows={licence9:-F.licenceCost42};
-    F.groundYear42(v,false);F.groundYear42(v,true);
+    F.groundYear42(v,false);v.day=17;F.groundYear42(v,true);
     const h=F.settlement(v,t);
     // Keep every signed year. After expiry reserve the cost of the seven
     // least expensive incumbents. It is a cost comparison, not a transfer.
     const committed=rates.filter(x=>x.years>=year);
     const positions=Math.max(0,7-committed.length);
     const paySeven=committed.reduce((s,x)=>s+x.cost,0)+rates.filter(x=>x.years<year).slice(0,positions).reduce((s,x)=>s+x.cost,0);
-    const aid=euro(h.wageAid42),aidSeven=euro(F.payrollShare42(v,t,1,paySeven/1000));
-    payrollSeven+=paySeven;pool+=aid;poolSeven+=aidSeven;
+    assert.equal(h.wageAid42,0);assert.equal(F.payrollShare42(v,t,1,paySeven/1000),0);
+    assert.equal(euro(h.fieldNet44),euro(h.fieldGross44-h.fieldCost44));
+    payrollSeven+=paySeven;field+=euro(h.fieldNet44);gross+=euro(h.fieldGross44);
+    occupied+=Number(h.fieldHours44>0);hours+=h.fieldHours44;
     const lighter={...t,roster:t.roster.slice(0,Math.max(7,committed.length))};
     const lowerCosts=euro(h.operating-F.settlement(v,lighter).operating);
     costsSeven+=lowerCosts;
@@ -109,7 +113,7 @@ for(const original of home(w)){
     const service=paid+Math.round(.055*outstanding);
     outstanding-=paid;
     const maintenance=euro(t.facilities.maintenance);
-    const income=euro(h.income)-aid+euro(quote.sponsor)+euro(quote.gate);
+    const income=euro(h.income)+euro(quote.sponsor)+euro(quote.gate);
     const charge=euro(h.operating)+maintenance+salary+staff+coach+euro(F.licenceCost42)+service;
     const start=euro(t.cash);
     v.day=172;G.ageSites(v,t);
@@ -117,7 +121,7 @@ for(const original of home(w)){
     defects+=cost;sponsors+=euro(quote.sponsor);rental+=euro(h.venue42);
     const result=income-charge-cost;
     net+=result;cash+=result;
-    cashSeven+=result+salary-paySeven+aidSeven+lowerCosts;
+    cashSeven+=result+salary-paySeven+lowerCosts;
     minSeven=Math.min(minSeven,cashSeven);
     if(cashSeven<0&&!firstSeven)firstSeven=year;
     if(cash<0&&!deficit)deficit=year;
@@ -130,9 +134,10 @@ for(const original of home(w)){
    stress.push({id:t.id,club:t.name,land:t.country,modus:mode,beleid:policy,thuis:entered?dates.length:0,
     kas_start:euro(team.cash),verkoop:purchase,afkoop:fee,kas_na:capital,plaatsen:G.seats(t),huur_sportpark:euro(t.site37.rent42||0),loon:salary,jaar_rechten:euro(quote.rights),vaste_opbrengst_s1:euro(quote.income),
     huur_20:rental,thuis_s1:euro(quote.gate),sponsor_s1:euro(quote.sponsor),lasten_s1:euro(quote.operating+quote.maintenance+quote.licence)+staff+coach,
-    geraamde_eindkas_s1:euro(quote.closing),eenmalige_loonsteun:euro(quote.wageAid42),
-    defecten_20:defects,netto_20:net,steun_20:pool,met_bijdrage_20:net+pool,
-    budget_zeven:benchmark.reduce((s,x)=>s+x.cost,0),loon_zeven_20:payrollSeven,steun_zeven_20:poolSeven,
+    geraamde_eindkas_s1:euro(quote.closing),veld_20:field,velduren_20:hours,
+    veld_jaren:occupied,gemeente_bruto_20:gross,veldkosten_20:gross-field,zaal_20:rental-field,
+    defecten_20:defects,netto_20:net,zonder_veldmarge_20:net-field,
+    budget_zeven:benchmark.reduce((s,x)=>s+x.cost,0),loon_zeven_20:payrollSeven,
     minder_kosten_20:costsSeven,zeven_20:cashSeven-capital,min_zeven:minSeven,eerst_negatief_zeven:firstSeven||'',
     na_renovatie_zeven:cashSeven-capital-repairs,netto_20_zonder_sponsor:net-sponsors,laagste_kas:min,eerst_negatief:deficit||'',
     stadionstaat_20:Math.round(t.site37.stand.state),renovatie_na_20:repairs,netto_na_renovatie:net-repairs});
@@ -152,18 +157,25 @@ const strings=[
  '',
  'Vier extra begrotingsjaren vanaf de eerste ochtend, zonder nieuwe aankopen. De werkelijke contracten en hun einddata bepalen per jaar hoeveel salaris al vastligt. Een aflopend contract laat ook een sportieve vacature achter. Zie vastgelegd44.csv. In deelname44.csv staan per club twee ramingen met dezelfde getekende contracten. De dienstenbijdrage is al van de exploitatiekosten afgetrokken.',
  '',
- 'De tabel hieronder is een gevoeligheidsproef van twintig jaar voor de zestien oorspronkelijke wachtclubs. Geen tweede carrière. De proef houdt een gelijk jaarlijks loonbudget aan voor behoud of vervanging en veronderstelt hetzelfde programma, dezelfde prijzen en dezelfde sponsoropbrengst als in de eerste raming. De kolom zonder sponsor trekt zelfs die laatste aanname in. De kolom W laat de loonbijdrage weg om de afhankelijkheid te meten. W met bijdrage veronderstelt jaarlijkse herinschrijving onder dezelfde 34 betaalde licenties. De bond reserveert eerst de facturen en vergoedt alleen een deel van verdiend loon uit de resterende ruimte. Er zijn geen sportprijzen, transfers of kapitaalinleg. Zaalverhuur, slijtage en defecten worden ieder jaar opnieuw bepaald door de spelregels. Een club die niet deelneemt behoudt uitsluitend verhuurbare ruimtes en draagt haar eigen kosten. Voor de D4-variant ruilt de club voor de begroting van plaats met één D4-club uit hetzelfde land.',
+ 'De tabel hieronder is een gevoeligheidsproef van twintig jaar voor de zestien oorspronkelijke wachtclubs. Geen tweede carrière. De proef houdt een gelijk jaarlijks loonbudget aan voor behoud of vervanging en veronderstelt hetzelfde programma, dezelfde prijzen en dezelfde sponsoropbrengst als in de eerste raming. De kolom zonder sponsor trekt zelfs die laatste aanname in. W veronderstelt jaarlijkse herinschrijving onder dezelfde 34 betaalde licenties. De bond draagt uitsluitend bij aan aantoonbare gezamenlijke kosten. Elke nieuwe loonbijdrage is nul. De kolom zonder veldmarge trekt alleen de netto huuropbrengst van geleverde schooluren af en houdt zelfs de gemeten slijtage vast. Er zijn geen sportprijzen, transfers of kapitaalinleg. Zaalhuur, gemeentelijke vraag naar vrije velduren, slijtage en defecten worden ieder jaar opnieuw bepaald door de spelregels. Een club die niet deelneemt kan eigen ruimtes en geschikte trainingsvelden verhuren en draagt haar eigen kosten. Voor de D4-variant ruilt de club voor de begroting van plaats met één D4-club uit hetzelfde land.',
  '',
- 'Bedragen in euro. Dit zijn gecumuleerde marges bij regulier onderhoud en personeelsbeleid, exclusief de beginkas. Bij zeven blijven alle doorlopende contracten ten laste van de club. Na expiratie krimpt het loonbudget stapsgewijs tot de kosten van de zeven goedkoopste huidige krachten, inclusief de dan lagere dekking op het loon. Geen vooraf getekende vervangers. In de laatste twee kolommen is volledige renovatie na twintig verouderingen afgetrokken bij regulier beleid en bij vroeg besparen op onderhoud, opleiding en medische zorg. Voor slijtage is de bestaande selectieomvang aangehouden. Een vaste recette bij slechtere voorzieningen kan te optimistisch zijn, vooral bij zuinig onderhoud. Het model stopt de som ook bij een tekort niet en financiert het tekort evenmin. De timing van betalingen, veranderde aanhang, nieuwe rente op roodstand, blessures, onderhandelingen en de bereidheid van vervangers kunnen de uitkomst veranderen. Deze bedragen zijn geen gegarandeerde eindsaldi.',
+ 'Bedragen in euro. Dit zijn gecumuleerde marges bij regulier onderhoud en personeelsbeleid, exclusief de beginkas. Bij zeven blijven alle doorlopende contracten ten laste van de club. Na expiratie krimpt het loonbudget stapsgewijs tot de kosten van de zeven goedkoopste huidige krachten. Geen vooraf getekende vervangers. In de laatste twee kolommen is volledige renovatie na twintig verouderingen afgetrokken bij regulier beleid en bij vroeg besparen op onderhoud, opleiding en medische zorg. Voor slijtage is de bestaande selectieomvang aangehouden. Een vaste recette bij slechtere voorzieningen kan te optimistisch zijn, vooral bij zuinig onderhoud. Het model stopt de som ook bij een tekort niet en financiert het tekort evenmin. De timing van betalingen, veranderde aanhang, nieuwe rente op roodstand, blessures, onderhandelingen en de bereidheid van vervangers kunnen de uitkomst veranderen. Deze bedragen zijn geen gegarandeerde eindsaldi.',
  '',
- '| Club | W | W zonder sponsor | D4 | Geen programma | W met bijdrage | W zeven | Zeven na renovatie | Idem zuinig |',
+ '| Club | W | W zonder sponsor | D4 | Geen programma | W zonder veldmarge | W zeven | Zeven na renovatie | Idem zuinig |',
  '|---|---:|---:|---:|---:|---:|---:|---:|---:|'
 ];
 for(const t of home(w)){
  const value=(mode,policy='regulier')=>stress.find(r=>r.id===t.id&&r.modus===mode&&r.beleid===policy);
  const a=value('W');
  strings.push('| '+t.name+' | '+[a.netto_20,a.netto_20_zonder_sponsor,value('D4').netto_20,value('geen').netto_20,
-  a.met_bijdrage_20,a.zeven_20,a.na_renovatie_zeven,value('W','zuinig').na_renovatie_zeven].map(format).join(' | ')+' |');
+  a.zonder_veldmarge_20,a.zeven_20,a.na_renovatie_zeven,value('W','zuinig').na_renovatie_zeven].map(format).join(' | ')+' |');
+}
+strings.push('','### Lokale verhuur bij hetzelfde programma','',
+ 'De gemeente huurt trainingsvelduren voor lessen buiten de eigen training. Een niet-verhuurbaar basisveld, geen vraag of een te laag budget levert geen boeking op. Zaaluren en schooluren zijn twee verschillende overeenkomsten. Onderstaande bedragen zijn opgeteld over twintig ramingsjaren bij regulier onderhoud in de wachtkamer. Het nettobedrag zit al in de verhuuropbrengst.','',
+ '| Club | Jaren afname | Velduren | Bruto | Toezicht en gebruik | Netto veld | Zaalhuur |',
+ '|---|---:|---:|---:|---:|---:|---:|');
+for(const row of stress.filter(r=>r.modus==='W'&&r.beleid==='regulier')){
+ strings.push('| '+row.club+' | '+[row.veld_jaren,row.velduren_20,row.gemeente_bruto_20,row.veldkosten_20,row.veld_20,row.zaal_20].map(format).join(' | ')+' |');
 }
 strings.push('','Volledige cijfers en staat van het stadion staan in duurproef44.csv. Een positief bedrag zonder renovatie geeft nog geen dekking voor de vervangingsinvestering.','');
 strings.push('### Verhuizen of blijven bij de werkelijke openingsroodstand',

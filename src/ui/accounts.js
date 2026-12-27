@@ -21,7 +21,7 @@ function europe(b){
 const count9=n=>Math.round(n||0).toLocaleString('nl-NL');
 const label9=(l,v)=>'<div class="moneyrow"><span>'+esc(l)+'</span><b>'+esc(String(v))+'</b></div>';
 const balanceRows9=v=>row('Bank',Math.max(0,v.cash),true)+row('Accommodatie en bouw',v.buildings,true)+row('Te ontvangen termijnen',v.claim)+row('Transferdepot',v.depot14)+
- row('Totaal bezittingen',v.assets,true)+row('Roodstand',-Math.max(0,-v.cash))+row('Lening',-v.debt)+row('Te betalen termijnen',-v.due)+row('Vooruitontvangen kaarten',-v.deferred)+row('Te betalen trainersvergoeding',-v.salaryDue)+row('Te betalen spelersloon',-v.playerDue)+
+ row('Totaal bezittingen',v.assets,true)+row('Roodstand',-Math.max(0,-v.cash))+row('Lening',-v.debt)+row('Te betalen termijnen',-v.due)+row('Vooruitontvangen kaarten',-v.deferred)+(v.mediaAdvance44?row('Vooruitontvangen mediarechten',-v.mediaAdvance44):'')+row('Te betalen trainersvergoeding',-v.salaryDue)+row('Te betalen spelersloon',-v.playerDue)+
  row('Eigen vermogen',v.equity,true)+(v.profit!=null?row('Eigen vermogen bij opening',v.opening,true)+row('Kapitaal en dividend',v.funding)+row('Geboekt resultaat',v.profit,true):'<p>De openingsbalans ontbreekt in deze oudere carrière.</p>');
 function debtSchedule10(d){
  if(!d.schedule.length)return '';
@@ -324,12 +324,46 @@ function bindCash42(w){
   lab.oninput=lab.onchange=update;update();
  }
 }
+function mediaPanel44(w,t){
+ const a=t.media44,F=modWorldFinance;
+ if(!a)return '';
+ const offered=a.status==='held',deal=a.status==='signed',end=a.status==='settled'||a.status==='lost';
+ const status=offered?'Aanbod':deal?'Afgesproken':end?'Afgerekend':a.status==='refused'?'Afgewezen':'Verlopen';
+ const own=offered&&F.human9(w,t)&&w.day>=3&&w.day<=a.until;
+ const key=F.mediaKey44(a),q=offered?F.mediaJudgment44(w,t):a.judge;
+ const account=end?row('Werkelijk afgestaan',-a.proceeds,true)+
+   row('Ontvangen min afgestaan',F.round9(a.advance-a.proceeds),true):
+   deal&&a.year+1===w.year?row('Dit seizoen al van je rechten af',-F.settlement(w,t).ceded44,true):'';
+ return '<section class="biz9" id="media44"><small>MEDIARECHTEN · S'+(a.year+1)+'</small><h3>'+status+' · fonds uit '+esc(a.country)+'</h3>'+
+  '<p>Het fonds '+(deal||end?'kocht':'biedt op')+' '+a.pct+'% van de vaste landelijke mediarechten voor één seizoen. Je behoudt alle aandelen. De opbrengsten uit bekers, bezoekers en plaatsgeld blijven bij de club.</p>'+
+  row(deal||end?'Ontvangen in S'+a.year:'Bod op dag 2',a.advance,true)+account+
+  '<p>Wat de club in S'+(a.year+1)+' afstaat bij de marktprijzen van het bod</p>'+
+  row('Dezelfde divisie',-a.base,true)+
+  (a.lower!==a.base?row('Eén divisie lager',-a.lower,true):'')+
+  (a.higher!==a.base?row('Eén divisie hoger',-a.higher,true):'')+
+  '<small>De echte afdracht hangt af van de nieuwe rechten. Na promotie kan dat veel meer zijn dan de ontvangst. Zonder inschrijving krijgt het fonds niets en hoeft de club het bedrag niet terug te betalen.</small>'+
+  (q?'<p>'+esc(q.why)+'. '+(offered?'Bestuursadvies':'Advies bij de beslissing')+' · '+(q.sign?'tekenen':'afzien')+'</p>'+
+   row('Raming volgende eindkas bij akkoord',q.future,true)+row('Beschikbaar bankkrediet bij beoordeling',q.credit,true):'')+
+  (offered?'<small>Beslistermijn van dag 3 tot en met dag '+a.until+'. Bij stilzitten van de eigenaar vervalt het aanbod. Een getekende afspraak blijft gelden bij een bestuurswissel.</small>':'')+
+  (own?'<div class="actions"><button class="primary" data-act="media44:yes:'+key+'">Teken voor '+cash(a.advance)+'</button><button data-act="media44:no:'+key+'">Afwijzen</button></div>':'')+'</section>';
+}
 function fixedDetails42(w,t){
  if(w.finished||t.insolvent22)return '';
  const s=modWorldFinance.settlement(w,t);
  // Committed transfers change this season's projected eligible payroll.
  const aid=t.site37?.desk42?.payLimit?budgetForecast(w,t)?.wageAid42??s.wageAid42:0;
- const parts=(s.venue42?row('Verhuur stadionruimtes',s.venue42)+
+ const field=modWorldFinance.fieldUse44(w,t);
+ const earned=modWorldFinance.fieldUse44(w,t,modWorldDeals.portion11(w));
+ const room=modWorldFinance.round9(s.venue42-s.fieldNet44);
+ const parts=(field?'<div id="veldhuur44"><h4>Gemeente · schoolsport</h4>'+
+  label9('Vrije velduren / vraag',field.capacity+' / '+field.demand)+
+  label9('Geboekt / geleverd',field.hours+' / '+earned.used)+
+  (field.hours?row('Veldhuur · € '+field.rate+' per uur',field.gross,true)+
+   row('Toezicht en gebruik · € '+field.cost+' per uur',-field.outlay,true)+
+   row('Netto voor dit seizoen',field.net,true)+row('Waarvan verdiend',earned.net,true)+
+   '<small>Inbegrepen in de vaste inkomsten. Alleen geleverde uren tellen mee. Bij verkoop of werkzaamheden op het trainingsveld vervallen de resterende uren. De gemeente beslist elk jaar opnieuw.</small>':
+   '<small>Geen overeenkomst. De gemeente huurt alleen een beschikbaar trainingsveld binnen haar uurbudget en bij voldoende vraag.</small>')+'</div>':'')+
+  (room?row('Verhuur stadionruimtes',room)+
   '<small>De zaalhuur zit in de vaste inkomsten. '+(t.site37?.letting42?.independent44?'De overeenkomst loopt ook zonder competitieduels door. ':'')+'Bij verkoop telt de huur tot de verhuizing mee.</small>':'')+
   (aid?row('Loondekking dit seizoen',aid)+
    '<small>Na de kostendeling gebruikt de bond het restant van de ingehouden nationale rechten van de club en de licentiegelden. De bijdrage dekt hooguit de helft van de verschuldigde lonen naar rato van de ontbrekende speeldagen. Het maximum staat bij inschrijving vast. De raming telt mee in de jaarinkomsten van dit seizoen en vervalt bij promotie.</small>':'')+
@@ -349,7 +383,7 @@ function business9(w,t){
   const fill=seats?Math.round(100*n/seats):0;
   return sheet('S'+year+' · '+fill+'% bezet · '+count9(fans)+' fans','<meter value="'+fill+'" max="100"></meter>'+label9('Seizoenkaarten',count9(m))+label9('Publiek / thuisduel',count9(n/Math.max(1,games)))+row('Abonnementen',passes,true)+row('Losse verkoop',singles,true)+row('Marge artikelen',shop-cost,true)+row('Organisatie',-event,true))
  }).join('')):'';
- return cashLab42(w,t,plan)+fixedDetails42(w,t)+sponsorDesk42(w,t,s,active)+debtCard10(w,t,true)+'<section class="biz9"><div class="biz9-head"><div class="biz9-ring" style="--pct:'+pct+'%"><strong>'+(s.seats?pct+'%':'—')+'</strong></div><div><small>STADIONBEZETTING · S'+w.year+'</small><h3>'+count9(s.capacity)+' plaatsen</h3><span>'+count9(modWorldFinance.fans9(t))+' supporters</span></div></div>'+
+ return mediaPanel44(w,t)+cashLab42(w,t,plan)+fixedDetails42(w,t)+sponsorDesk42(w,t,s,active)+debtCard10(w,t,true)+'<section class="biz9"><div class="biz9-head"><div class="biz9-ring" style="--pct:'+pct+'%"><strong>'+(s.seats?pct+'%':'—')+'</strong></div><div><small>STADIONBEZETTING · S'+w.year+'</small><h3>'+count9(s.capacity)+' plaatsen</h3><span>'+count9(modWorldFinance.fans9(t))+' supporters</span></div></div>'+
  '<div class="biz9-stats">'+spot('Seizoenkaarten',count9(holders))+spot('Vrij per duel',count9(s.capacity-holders))+spot('Gem. bezoek',s.count?count9(s.total/s.count):'—')+'</div>'+
  policies9(w,t,s,active)+sheet('Verkoop en bezoekers',label9('Thuisduels in abonnement',s.n)+
  (active?row('Seizoenkaarten ontvangen',s.money,true)+row('Nog niet verdiend',s.deferred)+row('Terugbetaald',-s.refund):
@@ -363,7 +397,7 @@ function movements(b,emit=row){
  return (!b.year?emit('Vaste inkomsten ontvangen',b.fixed11)+emit('Spelersloon betaald',-b.playerPaid11):'')+emit('Noodverkoop accommodatie',b.liquidation)+emit('Afkoop stadionservice',-b.serviceExit44)+emit('Dagelijkse clubzaken',(b.clubEvents||0)+(b.serviceExit44||0))+emit('Verkoop en verhuur',b.sales)+emit('Aankoop en huur',-b.signings)+emit('Contractkosten',-b.fees)+emit('Gereserveerd in depot',b.depot14)+
   emit('Opleiding, training en bouw',-b.projects)+emit('Nieuwe trainer',-b.coach)+emit('Losse verkoop en seizoenkaarten',b.gate)+emit('Winkelomzet',b.merch9)+emit('Horeca en hospitality',b.catering37)+emit('Incidenteel herstel',b.repairs37)+emit('Inkoop',b.goods9)+emit('Wedstrijdorganisatie',b.event9)+emit('Oprichting',b.registration9)+emit('Startaccommodatie',b.stadium9)+emit('Bondslicentie',b.licence9)+emit('Afwikkeling schulden',b.writeoff22)+
   emit('Bekerpremies',b.cup)+emit('Europese premies',b.europe)+emit('Overig prijzengeld',b.prizes-(b.europe||0)-(b.cup||0))+
-  emit('Sponsoring',b.sponsor20)+emit('Personeel',b.staff20)+emit('Hoofdtrainer en afkoopsommen',b.coach21)+emit('Spelersbonussen',b.bonus)+emit('Termijncorrecties',b.term20)+emit('Leningen en aflossingen',b.principal20)+emit('Leenrente',b.finance20)+emit('Overname',b.takeover20)+emit('Inleg van eigenaren',b.ownerCapital21)+emit('Dividend',b.dividend21)+emit('Investeerder',b.investor)+emit('Schuldafwikkeling en doorstart',b.rescue);
+  emit('Sponsoring',b.sponsor20)+emit('Personeel',b.staff20)+emit('Hoofdtrainer en afkoopsommen',b.coach21)+emit('Spelersbonussen',b.bonus)+emit('Termijncorrecties',b.term20)+emit('Leningen en aflossingen',b.principal20)+emit('Leenrente',b.finance20)+emit('Overname',b.takeover20)+emit('Inleg van eigenaren',b.ownerCapital21)+emit('Dividend',b.dividend21)+emit(b.media44?'Verkoop toekomstige mediarechten':'Investeerder',b.investor)+emit('Schuldafwikkeling en doorstart',b.rescue);
 }
 function report(b){
  return (b.opening!=null?row('Beginkas',b.opening,true):'')+movements(b)+row('Vaste inkomsten',b.income,true)+row('Eindstand',b.merit)+row('Divisiewissel',b.transition)+

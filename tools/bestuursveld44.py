@@ -301,7 +301,7 @@ def analyse(root,folder):
                 loondruk_pct=pct(w['annualWages'],w['annualCapacity']) if w['annualCapacity']>0 else None,
                 kas_start_eur=int(r['kas']),loon_betaald_eur=int(r['loon']),inkoop_eur=int(r['inkoop']),
                 verkoop_eur=int(r['verkoop']),kas_slot_eur=int(r['eindkas']),kas_volgend_eur=int(r['na']),
-                steun_eur=int(b['steun']),terrein_eur=int(b['noodverkoop']),alarmdag=r['alarm'],
+                steun_eur=int(b['steun']),voorschot_eur=int(b['voorschot']),terrein_eur=int(b['noodverkoop']),alarmdag=r['alarm'],
                 achterstand_dag=r['achterstand'],licentie=r['oordeel'],uitspraakdag=r['uitspraak'])
             clubs.append(club_year)
         print('Personeel gecontroleerd t/m S'+str(y),len(clubs),'clubjaren',len(staff_changes),'trainersvertrekken',flush=True)
@@ -504,12 +504,12 @@ def characterise(clubs,players,staff):
                 deep=min(group,key=lambda x:x['kas_start_eur'])
                 if deep not in selected:
                     selected.append(deep)
-        line("Per aanwezige uitkomst staat ook de diepste roodstand bij opening in de tabel. De steunpost omvat "
-             "inbreng en reddingsgeld. Boekingen van koop en verkoop zijn kasstromen. Afgesproken toekomstige "
+        line("Per aanwezige uitkomst staat ook de diepste roodstand bij opening in de tabel. Een voorschot is de verkoop van "
+             "een deel van de volgende mediarechten. Boekingen van koop en verkoop zijn kasstromen. Afgesproken toekomstige "
              "termijnen kunnen daarvan afwijken.")
-        table('Club|Niveau|Kas start|Spelers dag 27|U21 %|Zonder reserve¹|Betaald loon|Koop|Verkoop|Steun|Noodverkoop terrein|Kas slot|Licentie',
+        table('Club|Niveau|Kas start|Spelers dag 27|U21 %|Zonder reserve¹|Betaald loon|Koop|Verkoop|Reddingsgeld|Voorschot|Noodverkoop terrein|Kas slot|Licentie',
              [[code(x),x['niveau'],currency(x['kas_start_eur']),x['spelers_d27'],num(x['U21_pct']),x['zonder_reserve'],
-               currency(x['loon_betaald_eur']),currency(x['inkoop_eur']),currency(x['verkoop_eur']),currency(x['steun_eur']),
+               currency(x['loon_betaald_eur']),currency(x['inkoop_eur']),currency(x['verkoop_eur']),currency(x['steun_eur']),currency(x['voorschot_eur']),
                currency(x['terrein_eur']),currency(x['kas_slot_eur']),x['licentie']] for x in selected])
         line("¹ Aantal gespeelde duels met precies vijf beschikbare spelers. Een korte bank kan ook samenhangen "
              "met blessures, oproepen en schorsingen.")

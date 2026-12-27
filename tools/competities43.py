@@ -145,10 +145,12 @@ for y in years:
     order=a['order']
     assert len(order)==8
     units=Counter()
+    audit_ticks=defaultdict(list)
     euro_teams={i:t['europe'] for i,t in rec.items() if t.get('europe') is not None}
     count=Counter(country[i] for i in euro_teams)
     for i,k in euro_teams.items():
         units[i]=2 if k==0 else 0
+        audit_ticks[i].append(40 if k==0 else 0)
     by_team=defaultdict(list)
     for g in sorted(a['games'],key=lambda x:x['day']):
         k=int(g['code'])
@@ -168,6 +170,9 @@ for y in years:
             credit=0 if double else mult*(2 if goals>against else 1 if goals==against else 0)
             credit+=[2,1,.5][k]*((stage in (3,5))+winner)
             units[i]+=credit
+            # Reconstruct separately from integer codes, without accumulating floats.
+            outcome=(0 if double else 1+(goals>against)-(goals<against))
+            audit_ticks[i].append(outcome*[20,12,7][k]+[40,20,10][k]*(int(stage in (3,5))+int(winner)))
             t=matchteams.get((i,g['day']))
             row=dict(seizoen=y,dag=g['day'],toernooi=tournaments[k],fase=['groep 1','groep 2','groep 3','halve finale heen',
                 'halve finale terug','finale'][stage],club_id=i,land=country[i],club=names[i],tegenstander=names[rival],
@@ -187,7 +192,8 @@ for y in years:
         entrants=[i for i in euro_teams if country[i]==c]
         # All tournament awards are multiples of 1/20. Accumulate in
         # twentieths, then round the quotient once, including exact ties.
-        ticks=sum(round(20*units[i]) for i in entrants)
+        ticks=sum(sum(reversed(audit_ticks[i])) for i in reversed(entrants))
+        assert ticks==sum(round(20*units[i]) for i in entrants)
         divisor=max(1,count[c])
         computed=((100*ticks+divisor)//(2*divisor))/1000
         actual=a['co'][-1][c] if euro_teams else 0
@@ -195,7 +201,7 @@ for y in years:
         booked=[i for group in a['entries'] for i in group if country[i]==c]
         assert len(set(booked))==len(booked)
         coefficients.append(dict(seizoen=y,land=c,deelnemers=count[c],punten=sum(units[i] for i in entrants),
-            bijdrage=actual,nagerekend=computed,verschil=round(actual-computed,3),
+            twintigsten=ticks,bijdrage=actual,nagerekend=computed,verschil=round(actual-computed,3),
             laatste_vijf=sum(z[c] for z in a['co']),rang_voor_toevoeging=order.index(c)+1,
             tickets_volgend=len(booked),CL=unique_names([i for i in a['entries'][0] if country[i]==c]),
             EL=unique_names([i for i in a['entries'][1] if country[i]==c]),
@@ -272,11 +278,31 @@ for y in years:
 # Compare the actual five-season sum to a mechanical recomputation which
 # removes one club's sporting points only. Entries and denominator stay fixed.
 # A drawn order is only used when all five published thousandths match.
-# The terminal opening supplies the corresponding seeded draw, even for S11.
+# Verify the permutation independently, including an otherwise unobserved
+# complete tie in the counterfactual. This never touches a game RNG.
+def draw44(year):
+    order='Engeland Italië Spanje Duitsland Frankrijk Nederland Portugal België'.split()
+    mask=2**32-1
+    seed=2166136261
+    for ch in f'23901/{year}/eu-tie':
+        seed=((seed^ord(ch))*16777619)&mask
+    for i in range(len(order)-1,0,-1):
+        seed=(seed+0x6d2b79f5)&mask
+        t=((seed^(seed>>15))*(seed|1))&mask
+        t^=(t+(t^(t>>7))*(t|61))&mask
+        j=((t^(t>>14))*(i+1))>>32
+        order[i],order[j]=order[j],order[i]
+    return order
 draw={}
 if (out/'roosters44.json.gz').exists():
     with gzip.open(out/'roosters44.json.gz','rt') as f:
-        draw={t['year']:t['rank'] for t in json.load(f)}
+        ordered={t['year']:t for t in json.load(f)}
+        draw={y:draw44(y+1) for y in ordered}
+        for item in coefficients:
+            y,c=item['seizoen'],item['land']
+            assert item['verschil']==0,(y,c,item)
+            assert item['bijdrage']==(ordered[y]['coefficients'] or {}).get(c,0)
+        assert not any(row['verschil_eur'] for row in europe)
 def ranks(y,club=None,exact=False):
     period=seasons[y]['co'][-5:]
     if exact:
@@ -289,7 +315,8 @@ def ranks(y,club=None,exact=False):
         c=country[club['club_id']]
         summary=next(r for r in coefficients if r['seizoen']==y and r['land']==c)
         older=summary['punten']-club['punten']+(2 if club['toernooi']==tournaments[0] else 0)
-        period[-1][c]=jsround(1000*older/summary['deelnemers'])/1000
+        divisor=summary['deelnemers']
+        period[-1][c]=((100*round(20*older)+divisor)//(2*divisor))/1000
     return sorted(draw.get(y,period[0]),key=lambda c:(-round(1000*sum(z[c] for z in period)),*[-z[c] for z in reversed(period)]))
 
 def quota(rank):
@@ -300,6 +327,10 @@ for r in coefficients:
     r['rang_na_toevoeging']=ranks(y).index(c)+1
     r['rang_na_exact']=ranks(y,exact=True).index(c)+1
     r['CL_norm_over_twee_seizoenen']=quota(r['rang_na_toevoeging'])
+    if draw:
+        assert ranks(y)==ordered[y]['rank']==ranks(y,exact=True),(y,ranks(y),ordered[y]['rank'])
+        assert ordered[y]['ordered']==seasons[y]['order']
+        if y>=2:assert seasons[y]['co'][:-1]==seasons[y-1]['co'][-4:]
     if y<n:
         assert r['rang_na_toevoeging']==seasons[y+1]['order'].index(c)+1
 

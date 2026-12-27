@@ -533,11 +533,18 @@ function withdraw22(w,t,review43){
  modWorldFinance.accruePlayers11(w,t,part);
  const proRate=v=>modWorldFinance.round9(v*part);
  const income=modWorldFinance.accruedIncome42(w,t,part,budget.rights),operating=budget.operating,maintenance=budget.maintenance,interest=modWorldFinance.charges10(w,t).overdraftAccrued;
+ // The club receives one cumulative rounded payment for rent and
+ // rights. Reconcile on that total, never round the two parts twice.
+ const wageAid42=modWorldFinance.payrollShare42(w,t,part),ceded44=proRate(budget.ceded44);
+ const rights=r11(income-budget.venue42-wageAid42);
  const sales=t.commerce9?.year===w.year?t.commerce9:null;
  t.ledger={income,operating,maintenance,interest,merit:0,transition:0,gate:t.gateIncome||0,payroll:0,prizes:Math.round(t.prize||0),
   division:t.division,leagueNet41:sales?.leagueNet41||0,leagueDates41:sales?.leagueDates41||0,leagueTrade42:sales?.leagueTrade42||0,
   leaguePrice41:sales?.leaguePrice41??modWorldFinance.ref9(t),
-  relief42:budget.relief42,wageAid42:modWorldFinance.payrollShare42(w,t,part)};
+  rights,grossRights44:r11(rights+ceded44),ceded44,
+  venue42:budget.venue42,fieldNet44:budget.fieldNet44,fieldGross44:budget.fieldGross44,
+  fieldCost44:budget.fieldCost44,fieldHours44:budget.fieldHours44,
+  relief42:budget.relief42,wageAid42};
  delete t.payAdjustment;
  t.cash+=income-modWorldFinance.paidIncome11(w,t)-operating-maintenance-interest;t.gateIncome=0;t.prize=0;
  modWorldDeals.post20(t,'finance20',-modWorldFinance.charges10(w,t).accrued);
@@ -651,14 +658,57 @@ function distress22(w){
  }
  return news;
 }
-// One local semi-professional squad when a new legal entity takes over.
-// No dependence on the former roster, the division average or the table.
-// Use the regular player factory, registry, individual skills and wage scale.
-function restartSquad42(w,t){
+// A detached opening estimate, not a draw or an entry. Each other
+// prospective participant accounts for one ordinary home date. Include
+// other first restarts regardless of the order in which clubs are read.
+function restartPlan44(w,t,year){
+ const teams={},fixtures=[];
+ const trial={...t,division:4,pending22:false,site37:{...t.site37},media44:null,
+  ledger:null,flows:{},roster:[],bank10:null};
+ for(const a of Object.values(w.teams)){
+  if(a.country!==t.country)continue;
+  const restart=a.licence?.action==='bankrupt'&&a.licence.year===year&&!a.founded21;
+  const current=restart?{...a,pending22:false,insolvent22:false,division:4}:a;
+  teams[a.id]=a===t?trial:{...current,site37:null};
+  if(a!==t&&current.division===4&&!current.pending22&&!current.insolvent22)
+   fixtures.push({type:'wait',h:t.id,a:a.id});
+ }
+ const view={...w,teams,year,day:0,calendar16:true,aug16:false,long16:false,
+  finished:false,fixtures,pyramid:{},club:null,owner21:null};
+ // No previous entity's transfers, coach claims, deposits, sale of
+ // future rights or earnings are a resource of the new company.
+ view.globe20={...w.globe20,bills:[]};
+ const F=modWorldFinance,D=modWorldDeals;
+ F.groundYear42(view);
+ trial.boss20={...t.boss20,deal21:D.interimContract22(view,trial)};
+ const b=t.board20,part=D.portion11(view,17);
+ const gate=F.gatePlan41(view,trial),sponsor=F.sponsor9(view,trial);
+ const uncertain=(Math.max(0,gate)+sponsor)*(1-b.risk);
+ return players=>{
+  trial.roster=players.map(p=>({...p}));
+  for(const p of trial.roster)p.week17=D.initialWage12(trial,p,D.fitRole(trial,p));
+  // Reserve the actual caretaker salary, licence, debt service and
+  // the weeks before sponsorship starts.
+  const q=F.budgetForecast(view,trial),coach=D.managerCost21(view,trial);
+  const annual=r11(q.closing+q.payroll+gate-uncertain);
+  const early=r11((trial.cash-q.licence)/(trial.cash>=q.licence?part:1/52)+q.income-coach);
+  const room=Math.min(annual,early);
+  const basis=modCorePlayers.quality(trial);
+  const total=players.reduce((sum,p)=>sum+overall(p),0);
+  const quality=(basis*5*b.risk+total*(1-b.risk))/(7-2*b.risk);
+  return {pay:q.payroll,room,basis,quality,coach,annual,early,service:-q.financing,
+   missing:r11(F.budgetForecast(view,{...trial,pending22:true}).closing),
+   sponsor,gate,dates:fixtures.length};
+ };
+}
+// One local tryout when a new legal entity takes over. The original
+// seven sign if affordable. Otherwise consider two reserves from the
+// same recruitment class (a normal opening roster has nine applicants).
+function restartSquad42(w,t,estate){
  const {player,estimate12}=modCorePlayers,D=modWorldDeals;
  const register=modWorldBirthdays.playerRegistry(w),year=w.year+1;
  const origin={nat:modDataNations.LEAGUE[t.country],country:t.country,division:4};
- for(let i=0;i<7;i++){
+ const applicant=i=>{
   const seed=hash([w.seed,t.id,year,'herstart',i].join('/'));
   const r=modCoreRandom.random(hash(seed+'/niveau'));
   const p=player(origin,seed,32+Math.round(7*(r()+r()-1)),i,false,seed);
@@ -666,8 +716,28 @@ function restartSquad42(w,t){
   register(p,t);
   p.potential=estimate12(p,t);
   p.contract=1;p.joined17=year;
-  t.roster.push(p);
+  return p;
+ };
+ const quote=restartPlan44(w,t,year);
+ const pool=Array.from({length:7},(_,i)=>applicant(i));
+ let group=pool.slice(),first=quote(group),chosen=first,cheapest=first.pay;
+ if(first.pay>first.room){
+  pool.push(applicant(7),applicant(8));
+  // Compare uncovered wages in the same units as player ability, using
+  // the ordinary wage scale. A risk-taker can retain a stronger five.
+  // The trial ends after these nine, even if no group is self-financing.
+  const b=t.board20;
+  const score=x=>x.quality-(1+b.finance)/(1+b.risk)*
+   Math.log1p(Math.max(0,x.pay-x.room)/first.pay)*10/Math.log(2.95);
+  for(let a=0;a<7;a++)for(let n=a+1;n<9;n++){
+   const team=pool.filter((_,i)=>i!==a&&i!==n),q=quote(team);
+   cheapest=Math.min(cheapest,q.pay);
+   if(q.pay<first.pay&&score(q)>score(chosen)){chosen=q;group=team}
+  }
  }
+ estate.selection44={initial:first.pay,initialRoom:first.room,initialFive:first.basis,
+  candidates:pool.length,cheapest,...chosen};
+ t.roster.push(...group);
  for(const p of t.roster){
   const role=D.fitRole(t,p);
   D.reset17(p,role,t.id,year);
@@ -693,7 +763,7 @@ function restart22(w,t){
   modWorldDeals.news20(w,'Bestuur',t.name+' · herstartkrediet '+modWorldMarket.cash(b.amount)+' tegen 5,5% rente.',t.id);
  }
  if(fresh){
-  restartSquad42(w,t);
+  restartSquad42(w,t,e);
   const weekly=t.roster.reduce((s,p)=>s+wage(p),0);
   delete t.pending22;
   modWorldDeals.news20(w,'Bestuur',t.name+' begint opnieuw in de wachtkamer. Zeven lokale semiprofs tekenen voor één seizoen. Samen verdienen ze '+modWorldMarket.cash(weekly)+' per week.',t.id);

@@ -24,6 +24,20 @@ for(const id of ids){
 }
 sample.year++;V.openRestarts43(sample);K.setupSeason(sample);D.init17(sample);D.init20(sample);
 const rows=[];
+const offers=new Map(sample.estates22.map(e=>[e.id,e.selection44]));
+for(const id of ids){
+ const t=sample.teams[id],x=offers.get(id),q=K.registrationBudget43(sample,t);
+ assert.equal(x.pay,F.playerCost11(sample,t).payroll);
+ assert.equal(x.coach,D.managerCost21(sample,t));
+ assert.equal(x.service,F.charges10(sample,t).service);
+ assert.equal(x.missing,q.absent.closing);
+ assert.equal(x.annual,F.round9(q.entered.closing+x.pay-(x.sponsor+Math.max(0,x.gate))*(1-t.board20.risk)));
+ assert.equal(F.fieldUse44(sample,t).hours,0);
+ for(const p of t.roster){
+  assert.equal(p.mood17.role,D.fitRole(t,p));
+  assert.equal(p.week17,D.initialWage12(t,p,p.mood17.role));
+ }
+}
 for(const mode of ['ingeschreven','uitgesloten']){
  const w=structuredClone(sample),clubs=ids.map(id=>w.teams[id]);
  // Keep all seven wage obligations on both branches. An injury can
@@ -67,7 +81,10 @@ for(const mode of ['ingeschreven','uitgesloten']){
   assert.equal(eur(estimate-extra),eur(balance));
   assert.equal(eur(s.loan+(f.principal20||0)),eur(t.debt20));
   if(t.pending22)assert.equal(a.rights+a.wageAid42+a.relief42+(f.sponsor20||0)+(t.gateIncome||0),0);
+  const offer=offers.get(t.id);
   rows.push({club:t.name,land:t.country,modus:mode,lening:eur(s.loan),opening:eur(s.opening),licentie:eur(-f.licence9),
+   kandidaten:offer.candidates,loon_eerste:eur(offer.initial),loon_laagste:eur(offer.cheapest),
+   ruimte_jaar:eur(offer.annual),ruimte_vroeg:eur(offer.early),raming_bij_gemiste_deelname:eur(offer.missing),
    rechten:eur(a.rights),huur:eur(a.venue42),dienstenbijdrage:eur(a.relief42),loonbijdrage:eur(a.wageAid42),
    thuis:t.commerce9?.count||0,netto_duels:eur(t.ledger.gate+(f.merch9||0)+(f.goods9||0)+(f.catering37||0)+(f.event9||0)),
    sponsor:eur(f.sponsor20||0),loon:eur(f.playerCost11),betaald:eur(f.playerPaid11||0),trainer:eur(f.coachPaid11||0),

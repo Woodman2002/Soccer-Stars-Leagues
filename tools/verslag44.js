@@ -148,7 +148,7 @@ function reviewClub(id){
  const amount=v=>clean(num(v)), pct=v=>v?amount(v)+'%':'—';
  function profile(c){
   if(!c)return '';
-  const [r,f,m,g]=cases.map(s=>s.get(year+'/'+c));
+  const [r,f,m,g,a,h]=cases.map(s=>s.get(year+'/'+c));
   if(!r||!f||!m||!g)return '<p>Geen gekoppelde jaarregel.</p>';
   const line=(k,v)=>'<div class="statline"><span>'+esc(k)+'</span><b>'+esc(v||'—')+'</b></div>';
   const day=(name,d)=>name+(d?' · dag '+d:'');
@@ -162,6 +162,14 @@ function reviewClub(id){
    line('Aankopen',money(f.aankopen))+line('Contractkosten',money(f.contractkosten))+line('Verkoop',money(f.verkoop))+
    (f.grootste_aanwinst?line(day('Grootste aankoop',f.dag_aanwinst),f.grootste_aanwinst):'')+
    (f.grootste_project?line(day('Project',f.dag_project),f.grootste_project):'')+
+   (h?'<h4>Verhuur aan scholen</h4>'+line('Geleverde uren',amount(h.geleverde_uren))+line('Huur na veldkosten',money(h.veld_netto)):'')+
+   (a?'<h4>Mediarechten</h4>'+line('Bruto · netto dit seizoen',money(a.bruto_rechten)+' · '+money(a.netto_rechten))+
+      (a.afgedragen_aan?line('Aan fonds uit '+a.afgedragen_aan,money(a.afdracht_dit_jaar)):'')+
+      (a.fondsland?line('Aanbod uit '+a.fondsland,money(a.in_depot_d3)+' voor '+pct(a.aandeel_pct))+
+        line(day('Besluit',a.besluitdag),a.bod_eind)+line('Overweging',a.bestuursreden)+
+        (num(a.voorschot_ontvangen)>0?line('Nu ontvangen',money(a.voorschot_ontvangen))+
+         line('Later afgestaan',a.afrekening_bod_S?money(a.werkelijke_opbrengst_fonds)+' in S'+a.afrekening_bod_S:'Nog niet afgerekend'):''):
+        line('Nieuw aanbod','Geen')):'')+
    '<h4>Op het veld</h4>'+line('Opgesteld · tegenstander',amount(g.aftrap)+' · '+amount(g.tegenstander))+
    line('Nieuwe spelers in de basis',amount(m.met_basisplaats))+line('Minuten onder 21',pct(g.U21_pct))+
    line('Duels zonder reserve',amount(g.zonder_reserve))+line('Ontslagen trainers',amount(g.ontslagen))+
@@ -178,7 +186,7 @@ function policyView(clubNames){
 }
 async function loadProfiles(clubNames){
  if(!tables['clubbeleid-geld44']||cases)return;
- const names=['register44','clubbeleid-geld44','clubbeleid-markt44','clubbeleid-veld44'];
+ const names=['register44','clubbeleid-geld44','clubbeleid-markt44','clubbeleid-veld44','investeerders44','veldverhuur44'].filter(n=>tables[n]);
  const profiles=[];
  for(const n of names){
   const {headers,rows}=await dataFor(n);

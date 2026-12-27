@@ -268,6 +268,12 @@ function validProjects(w,teams){
      g.rent42!=null&&(!g.right42||!fee(g.rent42)||g.rent42<=0)||
      g.exit44!=null&&(!fee(g.exit44)||g.exit44<=0||
        g.exit44!==modWorldFinance.round9(g.rent42?g.rent42-.055*g.right42:g.service42||0))||
+     g.field44!=null&&(!natural10(g.field44.year)||g.field44.year>w.year||!fee(g.field44.start)||
+       !fee(g.field44.end)||g.field44.start>g.field44.end||g.field44.end>1||
+       !['capacity','demand','hours','rate','cost'].every(k=>natural10(g.field44[k]))||
+       g.field44.hours>Math.min(g.field44.capacity,g.field44.demand,500)||
+       g.field44.hours%40||g.field44.rate>100||g.field44.cost>100||
+       g.field44.hours&&g.field44.rate<=g.field44.cost)||
      g.letting42!=null&&(!natural10(g.letting42.year)||g.letting42.year>w.year||!fee(g.letting42.rate)||
        !fee(g.letting42.start)||!fee(g.letting42.end)||g.letting42.start>g.letting42.end||g.letting42.end>1||
        typeof g.letting42.pending!=='boolean'||g.letting42.independent44!=null&&typeof g.letting42.independent44!=='boolean')||
@@ -572,8 +578,20 @@ function validWorld(w){
    }
   }
  }
+ if((w.owner21||w.private21)&&!modWorldCoachFinance.validate(w))return false;
+ if(w.mediaWindow44!=null&&(!whole(w.mediaWindow44)||w.mediaWindow44<1||w.mediaWindow44>w.year))return false;
+ for(const t of teams)if(t.media44!=null){
+  const a=t.media44,money=k=>Number.isFinite(a[k])&&a[k]>=0&&Number.isSafeInteger(Math.round(a[k]*1000))&&Math.round(a[k]*1000)/1000===a[k];
+  if(a.club!==t.id||!whole(a.year)||a.year<1||a.year>w.year||a.until!==10||
+     !Object.hasOwn(w.strength||{},a.country)||!whole(a.pct)||a.pct<1||a.pct>=100||
+     !['advance','lower','base','higher'].every(money)||a.advance<=0||a.advance>a.base||
+     !['held','signed','expired','refused','lost','settled'].includes(a.status)||
+     a.status==='held'&&(a.year!==w.year||w.mediaWindow44!==w.year||w.day<2||w.day>11)||
+     a.status==='signed'&&w.year>a.year+1||
+     ['signed','refused','lost','settled'].includes(a.status)&&(!whole(a.day)||a.day<3||a.day>a.until))return false;
+ }
  if(w.private21){
-  if(!modWorldCoachTalk.validate(w)||!modWorldCoachFinance.validate(w)||!modWorldPlayerDialogue.validate(w))return false;
+  if(!modWorldCoachTalk.validate(w)||!modWorldPlayerDialogue.validate(w))return false;
   const a=w.private21;
   if(!finite(a.cash)||a.cash<0||!finite(a.earned)||a.earned<0||![a.entries,a.years,a.contracts,a.talks,a.promises].every(Array.isArray)||!a.trust||!a.balance||!a.refusals)return false;
   if(a.entries.some(x=>!Array.isArray(x)||!finite(x[3])||!finite(x[4])||x[4]<0))return false;

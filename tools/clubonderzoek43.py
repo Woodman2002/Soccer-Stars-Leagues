@@ -240,7 +240,7 @@ for y in byseason:
             scouting=euros(rec[-1][13]),rechten=euros(ledger.get('income')),exploitatie=euros(ledger.get('operating')),
             onderhoud=euros(ledger.get('maintenance')),noodverkoop=euros(ledger.get('liquidation',0)),
             overgang=euros(ledger.get('transition',0)),prijzen=euros(ledger.get('prizes',0)),
-            sponsors=euros(ledger.get('sponsor20',0)),termijnen=euros(ledger.get('term20',0)),steun=euros(money[5]+money[6]),kas_voor=euros(pre_cash),
+            sponsors=euros(ledger.get('sponsor20',0)),termijnen=euros(ledger.get('term20',0)),steun=euros(money[5]),voorschot=euros(money[6]),kas_voor=euros(pre_cash),
             loon_voor=euros(pre_dues),kas_toets=euros(audit.get('cash')),tekort=euros(audit.get('shortfall',0)),
             dekking=euros(audit.get('total')),rechten_spelers=euros(audit.get('players')),slot=euros(money[0]),
             oordeel=actions.get(action,action),dag=estate['day'] if estate else None,saldo_na=euros(nextclub['cash']),
@@ -425,7 +425,7 @@ for p in recovered[:3]:
     c,y=p['id'],p['S']
     financial+=f"### {p['club']} in S{y}\n\n"
     financial+=table(actionhead,[warning_story(c,y)])
-    financial+=f"Op dag {p['laagste_dag']} was de gemeten ruimte € {fmt(p['laagste_ruimte'])}. De club speelde {p['duels']} duels. Voor de jaarafrekening stond er € {fmt(p['kas_voor'])} in kas, met € {fmt(p['loon_voor'])} open loon. De volgende opening telde {p['eigen_na']} eigen spelers en € {fmt(p['saldo_na'])} in kas. Inbreng en reddingsgeld in het jaarboek bedroegen samen € {fmt(p['steun'])}. Het register toont de andere geldstromen. Dat de posten samenvallen met herstel bewijst niet welke afzonderlijke keuze noodzakelijk was.\n\n"
+    financial+=f"Op dag {p['laagste_dag']} was de gemeten ruimte € {fmt(p['laagste_ruimte'])}. De club speelde {p['duels']} duels. Voor de jaarafrekening stond er € {fmt(p['kas_voor'])} in kas, met € {fmt(p['loon_voor'])} open loon. De volgende opening telde {p['eigen_na']} eigen spelers en € {fmt(p['saldo_na'])} in kas. In het jaarboek stond € {fmt(p['steun'])} aan reddingsgeld en € {fmt(p['voorschot'])} aan voorschotten op rechten. Het register toont de andere geldstromen. Dat de posten samenvallen met herstel bewijst niet welke afzonderlijke keuze noodzakelijk was.\n\n"
 sales=sorted((r for r in fin if r['noodverkoop']>0),key=lambda r:-r['noodverkoop'])
 financial+='## Noodverkoop en liquiditeit\n\n'
 if sales:

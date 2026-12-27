@@ -125,7 +125,7 @@ function serviceChoice44(w,t,confirm=false){
 }
 function stadium(w,t){
  const {s,full,fill,mean}=standReview(w,t),g=t.site37;
- const venue=modWorldFinance.settlement(w,t).venue42;
+ const v=modWorldFinance.settlement(w,t),venue=modWorldFinance.round9(v.venue42-v.fieldNet44);
  const active=s.year===w.year,voice=G.comfortReview(t);
  const feedback=voice.pressure>0?'Supporters vragen om meer comfort.':voice.mood>0?'Supporters waarderen het comfort.':'Het comfort voldoet aan de verwachtingen.';
  return '<div class="price37"><strong>'+esc(I.name(t))+'</strong><b>'+fmt(G.seats(t))+' plaatsen</b></div>'+
@@ -218,6 +218,7 @@ function proposal(w,t,p){
  const last=p.add&&G.seats(t)+p.add===G.maxSeats;
  const title=last?'Laatste uitbreiding':comfort?'Stadioncomfort verbeteren':G.works[p.type];
  return '<div class="price37"><strong>'+title+'</strong><b>'+cash(p.cost)+'</b></div>'+difference+
+  (p.fieldLoss44?line('Vervallen veldhuur dit seizoen',signed(-p.fieldLoss44))+'<small>De gemeente verliest de gereserveerde tijd. Annuleren brengt de uren niet terug.</small>':'')+
   (p.right42?line('Bouwwerk',cash(p.cost-p.right42))+line('Bouwrechten inbegrepen',cash(p.right42))+
    '<small>De bouwrechten gaan mee in het depot. Bij oplevering zijn ze weer van de club. Bij annulering krijgt de club het bedrag voor de rechten volledig terug.</small>':'')+
   line('Staat bij oplevering',(p.level?Math.round(G.state(t,k))+'% → ':'')+(p.type==='renew'||!p.level?'':'ca. ')+Math.round(p.goal)+'%')+
@@ -237,7 +238,7 @@ function saleProposal11(w,t,k){
  const cancel=action('view:'+k,'Annuleren');
  if(!p)return '<p>Deze noodverkoop is niet meer mogelijk.</p>'+cancel;
  const amount=(label,value)=>line(label,'<span style="white-space:nowrap">'+value+'</span>');
- const settlement=amount('Direct naar lonen',cash(p.paid))+amount('Resterende clubkas',cash(p.closing))+amount('Openstaand loon',cash(p.remaining));
+ const settlement=(p.fieldLoss44?amount('Vervallen veldhuur dit seizoen',signed(-p.fieldLoss44)):'')+amount('Direct naar lonen',cash(p.paid))+amount('Resterende clubkas',cash(p.closing))+amount('Openstaand loon',cash(p.remaining));
  if(k==='stand'){
   const seats=Math.min(3000,G.seats(t));
   const support=p.support42;

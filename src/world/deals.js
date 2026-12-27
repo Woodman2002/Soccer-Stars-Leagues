@@ -83,7 +83,7 @@ function news20(w,kind,title,club='',id=''){
  if(feed.slice(0,20).some(a=>a[0]===w.year&&a[3]===title))return;
  feed.unshift([w.year,w.day,kind,title,club,id]);feed.length=Math.min(180,feed.length)
 }
-function board20(w,t,reason,owner=false){
+function board20(w,t,reason){
  const id=w.seed+t.id+'/'+w.year+'/'+w.day+'/'+reason,b={year:w.year,day:w.day,name:name20(t,id),reason};
  for(const k of ['risk','patience','ambition','youth','finance','negotiation','growth','tradition','debt','skill','business','investment','europe','immediate'])b[k]=+(roll20(w,id+k)).toFixed(3);
  if(t.culture20){
@@ -92,7 +92,6 @@ function board20(w,t,reason,owner=false){
  if(t.board20){
   const prev=t.board20;
   (t.boards20??=[]).unshift([prev.year,prev.name,vision20(prev),w.year,reason,t.owner20]);
-  if(owner)t.owner20=['Lokaal consortium','Ledenvereniging','Investeringsgroep','Familiebedrijf'][Math.floor(4*roll20(w,id+'vorm'))];
   const text=t.name+' · '+b.name+' volgt '+prev.name+' op. '+reason+' · '+vision20(b)+'.';
   news20(w,'Bestuur',text,t.id);
   if(w.club===t.id)modWorldMarket.note(w,'Bestuur · '+text+' De lopende afspraken blijven geldig.')
@@ -349,13 +348,16 @@ function movement11(w,t,pos,signed){
 function boardCheck20(w,t,mid=false){
  if(!t.board20||t.policy21)return;
  const b=t.board20,r=roll20(w,t.id+(mid?'mid':'renew'));
- const finance=t.cash<0&&t.licence?.years,unrest=t.support20<29,owner=!mid&&!pct21(w,t.id)&&r<.003+(finance?.016:0);
- let why=owner?'Overname':finance&&r<(mid?.05:.18)?'Herstel na tekorten':unrest&&r<(mid?.08:.20)?'Supportersdruk':!mid&&b.until<=w.year&&r<.49?'Einde bestuurstermijn':r<(mid?.003:.013)?'Vrijwillig vertrek':'';
+ // Today's uncovered obligations matter. A covered overdraft and a
+ // previous licence warning don't, by themselves, trigger a change.
+ const limit=mid?.05:.18,pressure=r<limit?modWorldFinance.strain44(w,t):0;
+ const unrest=t.support20<29,rotation=!mid&&r<.003+.016*pressure;
+ const why=rotation?'Bestuurswissel':r<limit*pressure?'Herstel na tekorten':unrest&&r<(mid?.08:.20)?'Supportersdruk':!mid&&b.until<=w.year&&r<.49?'Einde bestuurstermijn':r<(mid?.003:.013)?'Vrijwillig vertrek':'';
  if(!why)return;
- const next=board20(w,t,why,owner);
- if(owner&&t.boss20?.id)hall32.link(w,t.boss20.id,'o',t.id,Math.sign(next.ambition-b.ambition)*3,'Overname bij '+t.name,true,Math.round((next.patience-.5)*8));
- // A change of management carries no money. The shareholder review
- // can commit only a previously funded reserve to an actual need.
+ // A new chair does not transfer shares, alter the legal form or
+ // replace the owner. The coach meets the incoming board.
+ const next=board20(w,t,why);
+ if(rotation&&t.boss20?.id)hall32.link(w,t.boss20.id,'b',t.id+'|'+next.name,Math.sign(next.ambition-b.ambition)*3,'Bestuurswissel bij '+t.name,true,Math.round((next.patience-.5)*8));
 }
 // Compare a coaching career to leaving the sport. No minimum appearance
 // count, target share or reserved appointment. The labour market decides hiring.
@@ -3629,7 +3631,7 @@ function ownerValue21(w,t){
  const costs=payroll+pay+st.operating+st.maintenance+2+Math.round(base*(.008+t.manager*.000067))+
   (t.debt20||0)*.055+Math.max(0,-t.cash)*.04;
  const shortfall=modWorldFinance.round9(Math.max(0,costs-normal));
- const due=modWorldFinance.round9(balance.due+balance.debt+balance.salaryDue+(balance.playerDue||0)+balance.deferred);
+ const due=modWorldFinance.round9(balance.due+balance.debt+balance.salaryDue+(balance.playerDue||0)+balance.deferred+(balance.mediaAdvance44||0));
  const assets=players+ground+balance.claim+(balance.depot14||0)+(t.pending22?0:brand+income*.32);
  // The income effect of a possible change in level is partly reflected
  // before season close. Use the actual domestic market, not a price jump.
@@ -3672,6 +3674,7 @@ function issue11(w,t,confirm=false){
  if(!ownerEntry21(w,t,-cost,'Emissie '+qty+'%'))return null;
  const z=owner21(w),a=z.portfolio[t.id]??={since:w.year,pct:0,old:t.owner20};
  a.pct=pct;a.since=w.year;a.day=w.day;delete z.offers[t.id];chair21(w,t);
+ modWorldFinance.accrue10(w,t);
  post20(t,'ownerCapital21',cost);clearArrears11(w,t);
  t.issue11={year:w.year,day:w.day,pct,qty,cost};
  stockMark22(w,t.id);
@@ -3702,7 +3705,8 @@ function netOwner21(w){
  return {value,dividends,result:value+net};
 }
 function ownerEntry21(w,t,amount,what){
- if(!Number.isFinite(amount)||amount&&!modWorldDeals.payPrivate21(w,amount,what+' · '+t.name))return false;
+ if(modWorldCoachFinance.balance44(w.private21?w.private21.cash:0,amount)==null||
+    amount&&!modWorldDeals.payPrivate21(w,amount,what+' · '+t.name))return false;
  owner21(w).book.unshift({year:w.year,day:w.day,id:t.id,amount,what});return true;
 }
 function chair21(w,t){
@@ -3731,7 +3735,8 @@ function takeover42(w,t){
  const v=ownerValue21(w,t),investor=modWorldCoachFinance.investors(w,t,v);
  if(!investor.unlocked||!v.value)return null;
  const r=modCoreRandom.random(modCoreRandom.hash([w.seed,t.id,w.year,'overnamemandaat'].join('/')));
- const capital=modWorldFinance.round9(investor.cash+(w.owner21.market42||0));
+ const capital=modWorldCoachFinance.balance44(investor.cash,w.owner21.market42??0);
+ if(capital==null)return null;
  const room=Math.max(0,v.income-v.shortfall);
  const support=Math.max(0,t.support20||0)/100;
  const pressure=Math.tanh((v.due+v.shortfall)/Math.max(1,v.value));
@@ -3745,12 +3750,15 @@ function sellControl42(w,t,expected){
  if(!q||!q.sale||expected!==q.sale)return 'Er is geen geldig overnamebod voor dit bedrag.';
  const z=w.owner21,stake=z.portfolio[t.id];
  const investor=modWorldCoachFinance.investors(w,t,ownerValue21(w,t));
- if(!ownerEntry21(w,t,q.sale,'Verkoop '+q.pct+'%'))return 'De koopsom kon niet worden geboekt.';
+
  // Spend local buyers' savings first. Any balance comes out of a
  // separate acquisition fund. Neither payment enters the club treasury.
  const local=Math.min(q.sale,investor.cash);
- modWorldCoachFinance.transfer(w,t,-local,investor.cash);
- z.market42=modWorldFinance.round9((z.market42||0)-(q.sale-local));
+ const CF=modWorldCoachFinance;
+ const draft={...w,owner21:{...z,investors34:{...z.investors34}}};
+ if(!CF.transfer(draft,t,-local,investor.cash)||!CF.take44(draft,CF.balance44(q.sale,-local))||
+    !ownerEntry21(w,t,q.sale,'Verkoop '+q.pct+'%'))return 'De koopsom kon niet worden geboekt.';
+ for(const k of ['investors34','market42','origins44'])z[k]=draft.owner21[k];
  (z.acquisitions42??=[]).push({...q,id:t.id,day:w.day});
  stake.pct=0;stake.old='Investeringsgroep';chair21(w,t);z.refused[t.id]=w.year;
  news20(w,'Bestuur',t.name+' is overgenomen. Het nieuwe bestuur respecteert de lopende contracten.',t.id);
@@ -3758,30 +3766,33 @@ function sellControl42(w,t,expected){
 }
 function tradeOwner21(w,t,qty,bid){
  if(!t||w.teams[t.id]!==t||w.custom||!Number.isInteger(qty)||!qty)return 'Kies een heel percentage.';
- const z=owner21(w),v=ownerValue21(w,t),held=v.held,stake=held+qty;
+ const v=ownerValue21(w,t),held=v.held,stake=held+qty;
  if(stake<0||stake>100)return 'Controleer je belang.';
  if(qty<0){
+  const z=w.owner21;
   if(z.portfolio[t.id].since>=w.year||z.portfolio[t.id].since===w.year-1&&w.day<(z.portfolio[t.id].day||0))return 'De aandelen zijn tot een vol seizoen na aankoop geblokkeerd.';
   const {sale:amount,investor}=shareQuote22(w,t,-qty);
-  if(amount<=0||amount>investor.cash||!ownerEntry21(w,t,amount,'Verkoop '+(-qty)+'%'))return 'Er is geen koper voor dit belang.';
-  modWorldCoachFinance.transfer(w,t,-amount,investor.cash);
+  if(amount<=0||!modWorldCoachFinance.transfer(w,t,-amount,investor.cash,
+     ()=>ownerEntry21(w,t,amount,'Verkoop '+(-qty)+'%')))return 'Er is geen koper voor dit belang.';
   z.portfolio[t.id].pct=stake;chair21(w,t);z.refused[t.id]=w.year;
   return 'Verkocht voor '+modWorldMarket.cash(amount)+'.';
  }
  if(qty>v.max)return v.association?'Deze ledenclub geeft geen aandelen uit.':'De aandeelhouders gaan niet zo ver.';
  if(stake>50&&(w.jobOffer?.signed&&w.jobOffer.id===t.id||w.private21?.next?.club===t.id))return 'Rond eerst de lopende aanstelling bij deze club af.';
- if(stake>50&&z.active&&z.active!==t.id)return 'Eén controlerend belang tegelijk. Verkoop eerst je meerderheid elders.';
+ if(stake>50&&w.owner21?.active&&w.owner21.active!==t.id)return 'Eén controlerend belang tegelijk. Verkoop eerst je meerderheid elders.';
  if(stake>50&&t.licence?.action==='bankrupt')return 'Wacht op de afronding van de doorstart.';
  if(!Number.isSafeInteger(bid)||bid<1)return 'Bied in hele duizenden euro’s.';
  const {ask:price,investor}=shareQuote22(w,t,qty);
  if(bid<price){
+  const z=owner21(w);
   const n=z.offers[t.id]?.year===w.year?z.offers[t.id].n+1:1;
   z.offers[t.id]={year:w.year,n,price,qty};
   if(n>=3||bid<.55*price){z.refused[t.id]=w.year;return 'Het bod lag te laag. De eigenaar breekt de gesprekken af voor dit seizoen.'}
   return 'Tegenvoorstel voor '+qty+'% van de aandelen · '+modWorldMarket.cash(price)+'.';
  }
- if(!Number.isSafeInteger(Math.round((bid+investor.cash)*1000))||!ownerEntry21(w,t,-bid,'Aankoop '+qty+'%'))return 'Je hebt te weinig vrij vermogen.';
- modWorldCoachFinance.transfer(w,t,bid,investor.cash);
+ if(!modWorldCoachFinance.transfer(w,t,bid,investor.cash,
+    ()=>ownerEntry21(w,t,-bid,'Aankoop '+qty+'%')))return 'De koopsom kan niet uit het beschikbare vermogen worden betaald.';
+ const z=w.owner21;
  if(stake>50){if(w.jobOffer?.id===t.id)delete w.jobOffer;for(const x of w.applications||[])if(x.id===t.id&&x.state==='In behandeling')x.state='Teruggetrokken'}
  const a=z.portfolio[t.id]??={since:w.year,pct:0,old:t.owner20};
  a.pct=stake;a.since=w.year;a.day=w.day;delete z.offers[t.id];chair21(w,t);if(!held)stockMark22(w,t.id);
@@ -3814,11 +3825,11 @@ function distribution42(w,t){
 function payDividend42(w,t,payout){
  const pct=pct21(w,t.id),share=modWorldFinance.round9(payout*pct/100);
  const cash=w.owner21?.investors34?.[t.id]??0;
- const other=modWorldFinance.round9(payout-share);
- if(!Number.isSafeInteger(Math.round((cash+other)*1000))||
-    share&&!ownerEntry21(w,t,share,'Dividend'))return false;
- if(other)modWorldCoachFinance.transfer(w,t,other,cash);
- post20(t,'dividend21',-payout);t.cash=modWorldFinance.round9(t.cash);t.dividend21=w.year;
+ const other=modWorldCoachFinance.balance44(payout,-share);
+ const left=modWorldCoachFinance.balance44(modWorldFinance.round9(t.cash),-payout);
+ if(other==null||left==null||!modWorldCoachFinance.transfer(w,t,other,cash,
+    ()=>!share||ownerEntry21(w,t,share,'Dividend')))return false;
+ post20(t,'dividend21',-payout);t.cash=left;t.dividend21=w.year;
  return true;
 }
 function shareholderDay42(w,t){
@@ -3838,6 +3849,7 @@ function invest42(w,t,n,external=false){
   if(t.policy21||pct21(w,t.id)>=50||t.owner20==='Ledenvereniging'||n>cash||
     !modWorldCoachFinance.transfer(w,t,-n,cash))return false;
  }else if(pct21(w,t.id)<=50||w.owner21.active!==t.id||!ownerEntry21(w,t,-n,'Kapitaalstorting'))return false;
+ modWorldFinance.accrue10(w,t);
  post20(t,'ownerCapital21',n);t.cash=modWorldFinance.round9(t.cash);clearArrears11(w,t);
  return true;
 }
@@ -4256,8 +4268,7 @@ function ownerYear21(w,t,pos){
  const z=w.owner21;
  if(t.licence?.action==='bankrupt'&&z?.investors34&&w.teams[t.id]===t){
   // Equity was lost. Uncommitted private funds do not belong to the estate.
-  modWorldCoachFinance.allot42(w,t,z.investors34[t.id]);
-  delete z.investors34[t.id];
+  if(!z.investors34[t.id]||modWorldCoachFinance.allot42(w,t,z.investors34[t.id]))delete z.investors34[t.id];
  }
  if(!z||!z.portfolio[t.id])return;
  if(t.licence?.action==='bankrupt'){

@@ -401,7 +401,9 @@ test('Voorlopig ontvangen rechten worden bij gemiste inschrijving volledig terug
  w.day=18;F.saleDay9(w);
  const projected=F.budgetForecast(w,t);
  assert.ok(t.pending22&&paid>projected.income);
- assert.equal(projected.income,154.464);
+ assert.equal(t.site37.letting42.rate,154.464);
+ assert.equal(F.fieldUse44(w,t).net,3.48);
+ assert.equal(projected.income,157.944);
  assert.equal(projected.fixed11,paid);
  const baseline=structuredClone(t);
  baseline.cash=money(baseline.cash-paid);

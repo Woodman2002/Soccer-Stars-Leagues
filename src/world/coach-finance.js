@@ -152,24 +152,116 @@ function investors(w,t,v){
  const unlocked=holder&&(holder.since<w.year-1||holder.since===w.year-1&&w.day>=(holder.day||0));
  return {name,cash,per,capacity,liquid,max:unlocked?Math.min(v.held,capacity):0,unlocked:!!unlocked};
 }
-function transfer(w,t,amount,cash){
- const prior=w.owner21?.investors34?.[t.id]??0;
- if(w.teams[t.id]!==t||cash!==prior||!fair(round(prior+amount)))return false;
- const z=q.owner21(w);
- (z.investors34??={})[t.id]=round(prior+amount);
+// The historical total is still the takeover budget. Only traceable
+// receipts are available to investors acting for a particular country.
+// Check the round trip in both directions. Near the upper safe integer
+// not every whole euro can be written back as a JS number in k€.
+const euros44=n=>Math.round(n*1000);
+const storable44=n=>Number.isSafeInteger(n)&&n>=0&&euros44(n/1000)===n;
+const country44=(w,c)=>typeof c==='string'&&Object.hasOwn(modWorldCompetitions.initialCo,c)&&Object.hasOwn(w.strength||{},c);
+const map44=x=>!!x&&typeof x==='object'&&[Object.prototype,null].includes(Object.getPrototypeOf(x));
+function writable44(obj,key){
+ const d=Object.getOwnPropertyDescriptor(obj,key);
+ return d?d.writable&&d.enumerable:Object.isExtensible(obj);
+}
+// null distinguishes an unbookable payment from a valid closing zero.
+function balance44(cash,amount){
+ if(!fair(cash)||!Number.isFinite(amount)||!fair(Math.abs(amount)))return null;
+ const next=euros44(cash)+euros44(amount);
+ return storable44(next)?next/1000:null;
+}
+// Where a share transaction includes a private journal entry, post it
+// only after checking that the external counterpart can be settled too.
+function transfer(w,t,amount,cash,settle){
+ if(!t||w?.teams?.[t.id]!==t)return false;
+ const z=w.owner21,r=z?.investors34;
+ if(z!=null&&!map44(z)||r!=null&&!map44(r))return false;
+ const prior=r&&Object.hasOwn(r,t.id)?r[t.id]:0;
+ const next=balance44(prior,amount);
+ if(cash!==prior||next==null)return false;
+ if(amount&&!(r?writable44(r,t.id):z?writable44(z,'investors34'):writable44(w,'owner21')))return false;
+ if(settle&&!settle())return false;
+ if(amount)(q.owner21(w).investors34??={})[t.id]=next;
  return true;
 }
-// An independent acquisition fund can receive only money relinquished
-// by an existing shareholder. Every euro is in at most one wallet.
+function fund44(w){
+ const z=w?.owner21;
+ if(!w||z!=null&&!map44(z))return null;
+ const total=z?.market42===undefined?0:z.market42;
+ const origins=z?.origins44===undefined?{}:z.origins44;
+ if(!fair(total)||!map44(origins))return null;
+ const market=euros44(total),known={};
+ let anonymous=market;
+ for(const c of Reflect.ownKeys(origins)){
+  if(!country44(w,c)||!Object.prototype.propertyIsEnumerable.call(origins,c)||!fair(origins[c]))return null;
+  const n=euros44(origins[c]);
+  if(n>anonymous)return null;
+  anonymous-=n;
+  if(n)known[c]=n;
+ }
+ return {market,known,anonymous};
+}
+function funds44(w){
+ const a=fund44(w),out={};
+ if(a)for(const [c,n] of Object.entries(a.known))out[c]=n/1000;
+ return out;
+}
+// Positive = a receipt, negative = an investment. The caller settles the
+// counter-entry. Complete all checks before creating or mutating a wallet.
+function direct44(w,country,change){
+ if(!w||!country44(w,country)||!Number.isFinite(change)||!change||!fair(Math.abs(change)))return false;
+ const a=fund44(w);if(!a)return false;
+ const delta=Math.sign(change)*euros44(Math.abs(change));
+ const market=a.market+delta,local=(a.known[country]||0)+delta;
+ if(!storable44(market)||!storable44(local))return false;
+ if(w.owner21?!writable44(w.owner21,'market42')||!writable44(w.owner21,'origins44'):!writable44(w,'owner21'))return false;
+ const origins={...w.owner21?.origins44};
+ if(local)origins[country]=local/1000;
+ else delete origins[country];
+ const z=q.owner21(w);
+ z.market42=market/1000;
+ z.origins44=origins;
+ return true;
+}
 function allot42(w,t,amount){
- const prior=w.owner21?.investors34?.[t.id]??0,market=w.owner21?.market42??0;
- if(!amount||!fair(amount)||!fair(round(market+amount))||!transfer(w,t,-amount,prior))return false;
- w.owner21.market42=round(market+amount);
+ const reserves=w?.owner21?.investors34;
+ if(!amount||!fair(amount)||!map44(reserves)||!t||!Object.hasOwn(reserves,t.id))return false;
+ return transfer(w,t,-amount,reserves[t.id],()=>direct44(w,t.country,amount));
+}
+// Takeovers draw pro rata on every source, including the anonymous
+// remainder of a legacy save. Exact largest remainders apportion the last
+// whole euros. A tied fraction uses a stable draw, never insertion order.
+function take44(w,amount){
+ const a=fund44(w);
+ if(!a||!fair(amount))return false;
+ const spend=euros44(amount),market=a.market-spend;
+ if(!storable44(market))return false;
+ if(!spend)return true;
+ if(!writable44(w.owner21,'market42')||w.owner21.origins44&&!writable44(w.owner21,'origins44'))return false;
+ const parts=Object.entries(a.known);
+ if(a.anonymous)parts.push(['',a.anonymous]);
+ let left=spend;
+ const total=BigInt(a.market);
+ const split=parts.map(([c,n])=>{
+  const product=BigInt(n)*BigInt(spend),pay=Number(product/total);
+  const draw=modCoreRandom.hash([w.seed,w.year,w.day,a.market,spend,c].join('/'));
+  left-=pay;
+  return {c,remain:n-pay,fraction:product%total,draw};
+ });
+ split.sort((x,y)=>x.fraction===y.fraction?x.draw-y.draw||(x.c<y.c?-1:x.c>y.c?1:0):x.fraction>y.fraction?-1:1);
+ const origins={};
+ for(const [i,p] of split.entries()){
+  const next=p.remain-Number(i<left);
+  if(!storable44(next))return false;
+  if(p.c&&next)origins[p.c]=next/1000;
+ }
+ w.owner21.market42=market/1000;
+ if(w.owner21.origins44)w.owner21.origins44=origins;
  return true;
 }
 function validate(w){
  const reserves=w.owner21?.investors34;
- if(w.owner21?.market42!=null&&!fair(w.owner21.market42))return false;
+ if(!fund44(w))return false;
  if(reserves!=null&&(!reserves||typeof reserves!=='object'||Array.isArray(reserves)||!Object.entries(reserves).every(([id,n])=>Object.hasOwn(w.teams,id)&&fair(n))))return false;
  const pending=w.private21?.settlementDue34;
  if(pending!=null&&typeof pending!=='boolean')return false;
@@ -187,5 +279,5 @@ function validate(w){
  }
  return true;
 }
-return {start,remaining,severance,exit,expired,decide,tick,finishSeason,investors,transfer,allot42,validate};
+return {start,remaining,severance,exit,expired,decide,tick,finishSeason,investors,transfer,balance44,allot42,funds44,direct44,take44,validate};
 })();
