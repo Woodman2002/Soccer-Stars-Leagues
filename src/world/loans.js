@@ -45,7 +45,7 @@ function loanFee12(w,p,share,withOption=false,parent=null,club=null,review=null)
  // is not a euro of wage relief.
  const margin=parent.outside42?
   parent.receipts42-52*parent.roster.reduce((s,x)=>s+(x.young42?0:wage(x)),0)-
-   (parent.outgoing42||[]).reduce((s,x)=>s+52*x.weekly*(1-x.share),0):
+   modWorldAbroad.loanWages42(w,parent)-(parent.payAdjustment||0):
   52*modWorldRecruitment.view14(w,parent).wageRoom;
  const shortfall=Math.max(0,-margin);
  const funds=Math.max(0,parent.cash-modWorldDeals.due20(w,parent));

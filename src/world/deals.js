@@ -4825,7 +4825,7 @@ function agent28(w,t,p,league,europe,u=persona20(p),alone=false){
   const buyer=employer42(w,o.to);
   if(!buyer||buyer.insolvent22||!source.roster.includes(p))continue;
   const fee=o.fee+o.sign;
-  if(buyer.outside42?modWorldAbroad.room42(w,buyer)<fee+52*o.weekly:
+  if(buyer.outside42?!modWorldAbroad.canHire42(w,buyer,{fee:o.sign,weekly:o.weekly,years:o.years},o.fee):
    !modWorldMarket.permitBid11(w,buyer,o.fee,o.sign,o.weekly).ok||!withinOwner21(buyer,o.fee,o.weekly,w)||
    !modWorldFinance.commitment42(w,buyer,p,{fee,weekly:o.weekly,years:o.years}).ok)continue;
   peers.push(o.weekly);

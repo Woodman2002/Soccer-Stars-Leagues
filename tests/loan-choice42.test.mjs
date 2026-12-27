@@ -104,3 +104,24 @@ test('Na een verloren huurbod vergelijkt de club de tweede huur met de nog haalb
   assert.equal(w.deals.filter(x=>x.to===buyer.id).length,1);
  }
 });
+
+test('Buitenlandse verhuurder betaalt tot dag 26 zelf. Zijn raming klopt ook met een ouder huurregister',()=>{
+ const w=C.createWorld('c0',23901),t=w.teams.c156;
+ const owner=A.schools42(w).find(s=>s.id==='extBRA');
+ const p=owner.roster.find(x=>!x.young42&&x.contract>=2);
+ const start=26,share=.65,weekly=Q.wage(p);
+ w.day=172;
+ const full=A.preRoom42(w,owner).closing;
+ owner.roster.splice(owner.roster.indexOf(p),1);
+ t.roster.push(p);
+ p.loan={owner:owner.id,outside42:true,year:w.year,start,share};
+ owner.outgoing42=[{id:p.id,start,weekly,share}];
+ const projected=A.preRoom42(w,owner).closing;
+ const saved=weekly*52*share*(1-D.portion11(w,start));
+ assert.ok(Math.abs((projected-full)-saved)<.0011);
+ const legacy=structuredClone(w),prior=A.schools42(legacy).find(s=>s.id===owner.id);
+ delete prior.outgoing42[0].start;
+ assert.equal(A.preRoom42(legacy,prior).closing,projected);
+ assert.ok(A.return42(w,t,p));
+ assert.equal(A.preRoom42(w,owner).closing,projected);
+});

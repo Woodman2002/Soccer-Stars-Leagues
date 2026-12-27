@@ -36,3 +36,17 @@ De code liet wel een concrete ongelijkheid zien. Alleen de acht landen registree
 De vier proeven in `tests/wereldcontacten42.mjs` werken met een historisch vrij spelersdossier. Ze vergelijken aanbiedingen door de manager en de computer, bewaren en herladen, verstrijken van interesse en bedenktijd, een ingetrokken of financieel onhoudbaar bod, een buitenlandse reactie buiten een geplande zoekdag en de volgorde van de twee markten. Een oud ongeldig bod mag geen nieuwe buitenlandse aanbieding voortijdig zichtbaar maken. De proeven zijn ook opgenomen in `tests/engine.test.mjs`.
 
 Deze controles toetsen wat een werkgever kan weten en besluiten. Hoe vaak dit op langere termijn een transfer of de kracht van een club verandert, moet in gespeelde werelden worden gemeten. De cijfers hierboven dateren van vóór de aanpassing.
+
+## Betalen op het juiste moment
+
+De werkgevers buiten de acht landen ontvangen hun vaste jaarbaten bij de jaarafrekening. In de eerste proef moest daarnaast het hele jaarloon van een nieuwe speler direct op hun rekening staan. Een kleine kas kon daardoor zelfs een betaalbaar eerste contract zonder tekenpremie blokkeren. In wereld 23901, seizoen 5, dag 14 had Curaçao € 1.182 in kas en na de lopende lonen € 343.624 geraamde jaarruimte. Een aanbod van € 1.000 tekengeld en € 100 per week voor de resterende 47,75 loonweken paste. Het oude kasvereiste hield het tegen.
+
+De beoordeling volgt nu de betaalmomenten.
+
+- Transfersom en tekengeld zijn direct nodig. Bij de vergelijking van kandidaten houdt de werkgever ook rekening met bedragen voor lopende voorstellen.
+- De lopende jaarrekening draagt het salaris vanaf de datum van indiensttreding. Een uitlenende werkgever betaalt tot de huur ingaat zelf het volle loon en verrekent daarna het afgesproken deel. Een ouder huurregister haalt de ingangsdag uit het spelerscontract.
+- De rekening voor het volgende jaar bevat ook doorlopende contracten, terugkerende huurlingen en nieuwe voorcontracten. Ondertekening in het korte slot van het jaar kan een heel volgend loonjaar meebrengen.
+- Het bestuur vergelijkt het structurele loon op jaarbasis bij de keuze tussen kandidaten. Een financieel uitvoerbare aanbieding kan sportief of strategisch onwenselijk blijven. De speler heeft een eigen afweging.
+- Bij een transfervrije speler kan ook een buitenlandse werkgever de persoonlijke tegenvraag opnieuw beoordelen. De voorwaarden, beschikbare kas en eigen onderhandelingsruimte worden opnieuw getoetst. Dezelfde vraag kan dus uitlopen op een verbeterd bod of het einde van het gesprek.
+
+Voor reproductie met de gebouwde bron volstaat `node --test tests/{foreign-funds42,foreign-counter42,buitenbeleid42,loan-choice42}.test.mjs`. De gerichte financiële proeven veranderen afzonderlijke omstandigheden en zeggen niets over de frequentie van transfers in een volledige carrière. Het buitenlandse model blijft één samengevoegde werkgever per land met een eigen opleidingsgroep en jaarrekening. Alleen de acht speelbare landen hebben een volledige clubkalender.

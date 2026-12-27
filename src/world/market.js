@@ -217,7 +217,7 @@ function preRetention42(w,t,p,assessment){
   const deal=D.bid42(w,t,p,D.negotiate20(w,t,p,q,{}),p,{renew:true,urgency:stake/(1+Math.abs(stake))});
   if(!deal)continue;
   const extra=deal.fee+(deal.weekly-wage(p))*52*(1-D.portion11(w));
-  if(Math.max(extra,deal.fee)<=room.cash&&extra+52*deal.weekly<=room.annual){
+  if(deal.fee<=t.cash&&modWorldFinance.round9(extra)<=room.closing&&modWorldFinance.round9(extra+52*deal.weekly)<=room.annual){
    assessment.home='offer';return deal;
   }
   assessment.home='funds';
@@ -967,11 +967,11 @@ function reviewCounters42(w){
  const answers=[];
  for(const x of w.tenders28){
   if(x.reviewed42||x.due!==w.day||x.year!==w.year||w.day>x.until||w.finished)continue;
-  const t=w.teams[x.buyer],s=w.teams[x.owner];
+  const t=w.teams[x.buyer]||(x.owner==='free'&&modWorldAbroad.employer42(w,x.buyer)),s=w.teams[x.owner];
   if(!t||D.controls42(w,t)||D.controls42(w,s))continue;
   x.reviewed42=true;
   const p=(s?.roster||w.free).find(p=>p.id===x.id);
-  if(!p||p.loan||agreement14(w,p)||banned(t,w.year)||t.insolvent22||availablePlaces(w,t)<=0)continue;
+  if(!p||p.loan||agreement14(w,p)||banned(t,w.year)||t.insolvent22||!t.outside42&&availablePlaces(w,t)<=0)continue;
   const d=x.deal,f=d.options20||{};
   let fee=x.fee,weekly=d.weekly;
   if(s){

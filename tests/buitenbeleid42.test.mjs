@@ -23,7 +23,8 @@ test('Dezelfde selectie zoekt anders bij aflopende contracten, ouderdom, zwakke 
  first.age=35;
  const veteran=study();assert.ok(veteran.search>retiring.search);
  t.cash=100;assert.ok(study().search<veteran.search);
- t.cash=0;assert.equal(study().search,0);
+ t.cash=0;assert.ok(study().search>0); // Loon kan gedekt zijn zonder tekenpremie.
+ t.cash=-1;assert.equal(study().search,0);
  t.cash=12000;shape(first,74);
  for(const p of pros.slice(5))shape(p,51);
  const weak=study();

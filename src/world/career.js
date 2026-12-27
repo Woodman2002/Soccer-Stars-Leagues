@@ -1172,7 +1172,7 @@ const talent29=(()=>{
   if(!t.outside42&&modWorldLoans.availablePlaces(w,t)<=0)return 'Alle rugnummers zijn bezet.';
   if(!Number.isInteger(q.years)||q.years<1||q.years>4||!Number.isFinite(q.weekly)||q.weekly<=0||q.weekly>100000||!Number.isSafeInteger(Math.round(q.weekly*1000)))return 'Controleer het weekloon en de looptijd.';
   if(t.playerDue11||t.salaryDue22||t.watch11?.level>=3)return 'Los eerst de financiële problemen op.';
-  if(t.outside42)return modWorldAbroad.room42(w,t)>=52*q.weekly+q.fee?'':'De buitenlandse opleider heeft onvoldoende contractruimte.';
+  if(t.outside42)return modWorldAbroad.canHire42(w,t,q)?'':'De buitenlandse opleider heeft onvoldoende contractruimte.';
   const permit=market.permitBid11(w,t,0,q.fee,q.weekly);
   if(!permit.ok)return permit.reason;
   const budget=modWorldFinance.commitment42(w,t,p,delegated?{...q,delegated}:q);
