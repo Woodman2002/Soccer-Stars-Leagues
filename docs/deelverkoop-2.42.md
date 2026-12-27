@@ -18,6 +18,14 @@ Bij de eerste kredietcontrole, op dag 7, kan een bestuur met te weinig inzetbare
 
 Bij een geslaagde verkoop komen alleen de werkelijk ontvangen middelen vrij. De selectie, de toelating en de bereidheid van spelers veranderen daardoor niet rechtstreeks. De club moet zelf kandidaten vinden, onderhandelen en de rekeningen blijven betalen. Op de dag van de verkoop schrijft ze de verkochte boekwaarde af. Ook de eigenaar beslist tegen diezelfde prijs. De proeven staan in `tests/stand-plan42.test.mjs`.
 
+### Een kredietaanbod bij een dreigend gemis van de inschrijving
+
+De bank kan een regeling aanbieden. Als de club deze aanneemt, komt het bedrag in de kas en wordt het achterstallige loon betaald voor zover de kas dit toelaat. Voor de bond kan een beschikbare regeling of een goed gedekte vordering ook relevant zijn voor de beoordeling van het toezicht.
+
+Bij de eigen beoordeling van de bezittingen op dag 7 en 14 kijkt het bestuur vooruit naar dag 17. Een speler die volgens de huidige medische informatie of schorsingsduur dan inzetbaar is, telt mee. Ontbreken er dan spelers voor de inschrijving, dan beoordeelt het bestuur bij een tekort ook de alternatieven na een afgewezen kredietaanbod. Een termijn voor volgend seizoen komt te laat voor de inschrijving. De eerstvolgende vaste inkomsten en loonlasten, de opbrengst van verkoop en het verwachte verlies aan toekomstige inkomsten blijven van belang.
+
+De beoordeling laat de keuze van de eigenaar, de kredietvoorwaarden en de regels voor toezicht ongemoeid. Een tribune verkopen kost capaciteit en kan een boekverlies veroorzaken. Het bestuur kan ook afzien van een verkoop. Voor een extra speler zijn nog steeds geschikte voorwaarden en instemming nodig.
+
 ## Gerichte vergelijking
 
 In proef V1, wereld 23901, verkochten alle acht wachtkamerclubs met een beginniveau onder 55 op dag 20 hun hele tribune. Voor de controle zijn dezelfde beslissingen met dezelfde spelers, kas, lonen en gebouwen opnieuw beoordeeld. De oude bedragen en directe loonbetalingen kwamen bij alle acht overeen met het bewaarde jaararchief.

@@ -568,10 +568,13 @@ function capacityReview42(w,t){
 function earlyReview42(w,t,a){
  const b=t.board20,F=modWorldFinance;
  if(!b||w.custom||w.finished||t.policy21||F.human9(w,t)||t.insolvent22||
-    t.withdrawn22===w.year||!a.shortfall||!a.uncovered||!(w.day===7||w.day===14))return false;
- const gap=modWorldCompetitions.registrationGap42(w,t);
+    t.withdrawn22===w.year||!a.shortfall||!(w.day===7||w.day===14))return false;
+ // Project known returns on the registration date. The bank decision
+ // has already been made. An unused offer or a receivable counted for
+ // supervision cannot settle wages before the next bill run on day 84.
+ const gap=modWorldCompetitions.registrationGap42({...w,day:17},t);
  const urgent=gap>0&&Number.isFinite(gap);
- if(!urgent&&(!a.arrears||!a.deficit||w.day===14))return false;
+ if(!urgent&&(!a.uncovered||!a.arrears||!a.deficit||w.day===14))return false;
  const stamp=1000*w.year+w.day;
  if(t.site37?.review42===stamp)return false;
  const next=F.shortTerm42(w,t);
