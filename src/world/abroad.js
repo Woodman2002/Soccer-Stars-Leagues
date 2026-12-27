@@ -209,7 +209,11 @@ function day42(w){
   // A local estimate on regular playing dates, never an official appearance.
   const playing=modWorldCompetitions.leagueDays.includes(w.day);
   const shares=playing?new Map(modWorldRecruitment.allocation42(t,eligible,0,t.board20.youth).map(x=>[x.p,x.share])):null;
-  for(const p of t.roster)modWorldDeals.outsideDay42(w,p,t.education42,90*(shares?.get(p)||0),t.market42);
+  for(const p of t.roster){
+   const before=p.growth12?.year===w.year?p.growth12.outside42||0:0;
+   modWorldDeals.outsideDay42(w,p,t.education42,90*(shares?.get(p)||0),t.market42);
+   if(p.growth12?.outside42>before)talent29.schoolUse44(t,p,p.growth12.outside42-before);
+  }
  }
 }
 function close42(w){
@@ -224,6 +228,14 @@ function close42(w){
   result.closing=t.opening42=t.cash;
   (t.years42??=[]).push(result);
   t.payAdjustment=t.fees42=t.scoutCost42=0;
+  // Use the closed ledger, including scouting, transfers and signing
+  // bonuses. Next year's audience is still a forecast. A positive year
+  // first covers any inherited deficit. Scale the response by the same
+  // local value of the network as at opening, without a new cash charge.
+  const network=52*modCorePlayers.scale11(t.market42)*t.reach42;
+  const turnover=result.receipts+Math.abs(payroll)+result.fees+result.scouts+Math.abs(result.proceeds);
+  const available=round(Math.min(result.closing,result.closing-result.opening));
+  const confidence=Math.tanh(available/Math.max(.001,turnover+network));
   const level=quality({roster:t.roster.filter(p=>!p.young42)});
   // Local audience can expand or contract with actual performances and
   // reputation. It cannot change the ability of a new intake.
@@ -235,8 +247,6 @@ function close42(w){
   }
   // Local schools can attract staff and contacts after good years or
   // lose them when operations consume the proceeds. No vacancy signal.
-  const balance=(t.receipts42-payroll+Math.min(0,t.cash))/Math.max(1,payroll+t.receipts42);
-  const confidence=Math.tanh(balance);
   const schooling=t.education42;
   t.education42=schooling+schooling*(1-schooling)*confidence*t.board20.youth;
   t.reach42*=Math.exp(confidence*t.board20.growth/5);
@@ -581,7 +591,8 @@ function submitRequest44(w,buyer,seller,p,bid,parentProposal){
  const list=w.crossBids42??=[];
  // A contract acquired in the meantime belongs to the new employer.
  // A stale request to a former employer cannot shorten its decision day.
- const due=list.find(x=>x.id===p.id&&x.from===seller.id&&x.year===w.year&&x.due>=w.day)?.due??Math.min(w.day+1+Math.round(D.persona20(p).patience*2),w.day<=26?26:end16(w));
+ const local=!seller.outside42&&!bid.loan?modWorldMarket.decision42(w,seller.id,p.id):null;
+ const due=local??list.find(x=>x.id===p.id&&x.from===seller.id&&x.year===w.year&&x.due>=w.day)?.due??Math.min(w.day+1+Math.round(D.persona20(p).patience*2),w.day<=26?26:end16(w));
  const item={id:p.id,from:seller.id,to:buyer.id,due,year:w.year,day:w.day,fee:bid.fee,weekly:check.deal.weekly,sign:check.deal.fee,
   years:check.deal.years,role:check.deal.role,loan:!!bid.loan,share:bid.share??1,
   authorized:!D.controls42(w,seller)||parentProposal&&!!bid.loan||!bid.loan&&bid.fee>=modWorldPrices.clause28(p)};
@@ -621,6 +632,10 @@ function decide42(w,id,to,accept){
 function settle42(w){
  const D=modWorldDeals,R=modWorldRecruitment,F=modWorldFinance;
  if(!w.crossBids42?.length)return;
+ // The last local counter may have been answered just before closing.
+ // Compare it before removing a valid alternative from the common market.
+ if(w.crossBids42.some(x=>x.authorized&&!x.loan&&x.due<=w.day&&x.year===w.year&&w.teams[x.from]&&
+    w.tenders28?.some(y=>y.id===x.id&&y.owner===x.from&&y.due<=w.day)))modWorldMarket.resolve28(w,true);
  const eligible=w.crossBids42.filter(x=>x.due<=w.day&&x.year===w.year);
  w.crossBids42=w.crossBids42.filter(x=>x.due>w.day&&x.year===w.year);
  for(const id of [...new Set(eligible.map(x=>x.id))].sort()){
@@ -651,6 +666,7 @@ function settle42(w){
   const old=wage(p),fee=o.fee;
   if(!o.loan&&p.terms20?.step42===true)D.keptStep42(w,seller,buyer,p);
   seller.roster.splice(seller.roster.indexOf(p),1);
+  modWorldMarket.cashDay44(w,buyer,fee+deal.fee,seller);
   seller.cash=round(seller.cash+fee);buyer.cash=round(buyer.cash-fee-deal.fee);
   if(buyer.outside42)buyer.fees42=round((buyer.fees42||0)+deal.fee);
   else if(deal.fee)F.flow(buyer,'fees',deal.fee);
@@ -823,14 +839,14 @@ function buyers42(w){
     const early=R.preCandidate42(w,t,seller,p,report,need,{held,futurePay});
     if(early)options.push({...early,score:early.fit});
    }
-   // A free player's public record may warrant following him. The
+   // A player's public record may warrant following him. The
    // subsequent bid still has to pass the desk's own full assessment.
-   if(!seller)modWorldPrices.follow28(w,t,p,plan,fit,need.attr);
+   if(!seller||search&&open)modWorldPrices.follow28(w,t,p,plan,fit,need.attr);
    if(search&&seller&&!seller.outside42&&open&&w.day<=26){
     const loan=rental44(w,t,seller,p,desk,{...report,potential:overall(report)});
     if(loan)options.push(loan);
    }
-   if((!search&&seller)||!(fit>0))continue;
+   if((seller&&!search&&!open)||!(fit>0))continue;
    const years=D.horizons42(w,t,report,w.day>=164)[0];
    const negotiation={urgency:urgency*fit/(1+fit)};
    if(!seller){
@@ -891,7 +907,7 @@ function expiryCandidate42(w,t,seller,p,report,fit,policy,reserve,need,pledges){
  const D=modWorldDeals,years=D.horizons42(w,t,report,true)[0];
  const q=contract42(w,t,null,p,years);
  const deal=q?.willing&&D.bid42(w,t,p,q,report);
- if(!deal||deal.fee+reserve>t.cash)return;
+ if(!deal||deal.fee+reserve>(t.outside42?t.cash:modWorldFinance.bridgeRoom44(w,t,0,deal.fee+reserve)))return;
  const bid={expiry:true,fee:0,years:deal.years,role:deal.role,weekly:deal.weekly,sign:deal.fee};
  const answer=expiryCheck42(w,t,seller,p,bid);
  if(answer.reason)return;
@@ -915,7 +931,7 @@ function candidate42(w,t,seller,p,report,need,fit,policy,reserve,pledges){
  const quote=quote42(w,seller,p,t);
  const urgency=modWorldPrices.urgency28(w,d);
  const price=modWorldPrices.openingFee42(w,t,p,seller,report,d,quote.ask,limit).fee;
- const cash=t.cash-reserve-modWorldFinance.dueNow42(w,t);
+ const cash=R.spending44(t,d,w)-reserve-modWorldFinance.dueNow42(w,t);
  const weeks=need.build?.weeks??0;
  let best;
  if((!quote.reason||price>=quote.release)&&(price>0||quote.ask===0)&&price<=cash){

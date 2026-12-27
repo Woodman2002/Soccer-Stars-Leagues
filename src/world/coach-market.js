@@ -261,6 +261,21 @@ function interimSearch(w){
  if(changed)hall32.sync(w)
 }
 function reviewCoaches(w,joining=null){
+ // An unregistered club has no sporting rank or performance review. Keep
+ // the manager's own decision to retire or decline an expiring contract.
+ // An unaffiliated paid appointment still requires the ordinary permits.
+ for(const t of Object.values(w.teams)){
+  const b=t.boss20;
+  if(!t.pending22||!b||b.year>w.year||t.insolvent22||t.withdrawn22===w.year||
+    t.policy21||t.id===joining||t.id===w.owner21?.active||b.id==='me'||
+    t.id===w.private21?.next?.club||w.jobOffer?.signed&&w.jobOffer.id===t.id||
+    t.coachReviewSeason===w.year)continue;
+  t.coachReviewSeason=w.year;
+  if(!retiring25(w,b))continue;
+  hall32.leave(w,b,'Pensioen');
+  modWorldJobs.cover(w,t,w.year+1);
+  modWorldDeals.news20(w,'Trainers',b.name+' gaat met pensioen. Assistent '+t.boss20.name+' neemt voorlopig over bij '+t.name+'.',t.id);
+ }
  for(const tiers of Object.values(w.pyramid))for(const order of tiers){
   order.forEach((id,i)=>{if(id!==joining)coachReview(w,w.teams[id],i+1,modWorldDeals.expected25(w,w.teams[id],order))});
  }
@@ -315,7 +330,7 @@ function coachForecast22(w,t){
   if(!next)return 'Geen volgend duel gepland.';
   const i=Number(t.id===next.a),opp=w.teams[i?next.h:next.a];
   if(!opp)return 'De tegenstander is nog niet bekend.';
-  const fit=t.roster.filter(p=>!(p.injuredUntil>w.day)&&!modWorldInternationalDuty.awayOnDuty(w,p));
+  const fit=t.roster.filter(p=>modWorldEmergency.playable(w,t,p));
   if(fit.length<5)return 'Tegen '+opp.name+' heb ik op dit moment maar '+fit.length+' beschikbare spelers. Eerst de bezetting op orde brengen.';
   const recent=modWorldOpposition.report(w,opp.id,modWorldOpposition.cutoff(w,next)).summary;
   const difference=(t.prestige??50)-(opp.prestige??50);
@@ -329,6 +344,7 @@ function coachForecast22(w,t){
  }
  function report(){
   if(!prev)return 'Nog geen wedstrijd gespeeld.';
+  if(prev.forfeit14)return 'Reglementaire uitslag · '+prev.sc.join('–')+'. '+prev.forfeit14.reason;
   const i=Number(prev.a===t.id),own=prev.sc[i],opp=prev.sc[1-i],a=prev.stats?.[i],b=prev.stats?.[1-i],x=prev.expected;
   const facts=['Tegen '+(w.teams[i?prev.h:prev.a]?.name||'de tegenstander')+' werd het '+own+'–'+opp+'.'];
   if(prev.human22===t.id)facts.push('Je bestuurde de schijven zelf. Dit duel telt apart.');

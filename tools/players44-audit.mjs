@@ -77,7 +77,7 @@ export function observePlayers44({international:I,youth:Y,deals:D,abroad:B,playe
  wrap(Y,'blocked',null,(reason,s,_,t,origin,p,q)=>{
   if(deciding||p.school29?.[2]>=70)push(deciding?'keuze':'toets',p.id,t.id,q.years,q.weekly,q.fee,q.role,q.minutes,reason,deciding?q.accept:null,deciding?q.score:null,deciding?q.minimum:null);
  });
- wrap(Y,'offer',null,(reason,s,_,t,origin,p,weekly,years)=>push('bod',p.id,t.id,origin.id,weekly,years,p.race29?.due,reason));
+ wrap(Y,'offer',null,(reason,s,_,t,origin,p,weekly,years)=>push('bod',p.id,t.id,origin.id,weekly,years,p.race29?.due,reason,p.race29?.offers.find(o=>o.club===t.id)?.fee));
  wrap(Y,'conclude',()=>{deciding=true},(ok,s,_,origin,p)=>{
   deciding=false;push('antwoord',p.id,origin.id,ok?p.school29?.[4]:null);
  });
@@ -100,9 +100,21 @@ export function observePlayers44({international:I,youth:Y,deals:D,abroad:B,playe
  wrap(D,'stop12',null,(stop,s,world,t,p,freeYears)=>{
   if(stop&&world.year===w.year)push('einde',p.id,t?.id,p.name,p.age,p.life20?.outside||false,p.life20?.inj,freeYears,p.school29);
  });
+ wrap(Y,'schoolUse44',null,(_,s,t,p,minutes)=>{
+  if(p.school29?.[0]===t.id&&p.school29[4]===t.id)push('kans extern',t.id,p.id,minutes,p.schoolUse44);
+ });
  wrap(B,'close42',()=>{
+  if(w.abroadClosed42===w.year)return false;
   for(const n of Object.values(w.globe20.nations)){
    const t=n.employer42;if(t)push('afloop',t.id,t.cash,t.receipts42,t.reach42,t.education42,n.depth21.map(p=>[p.id,p.contract,p.young42,p.week17,p.nat]));
+  }
+  return true;
+ },(_,changed)=>{
+  if(!changed)return;
+  for(const n of Object.values(w.globe20.nations)){
+   const t=n.employer42,b=t?.years42?.at(-1),a=t?.alumni29;
+   if(b?.year===w.year)push('opleiding extern',t.id,b.opening,b.closing,b.receipts,b.payroll,b.fees,b.scouts,b.proceeds,
+    t.reach42,t.education42,a?.promoted||0,a?.estimatedUse44||0,a?.trialContracts||0,a?.lost||0);
   }
  });
  wrap(D,'startCareer21',()=>{flush();season=w.year;drawn.clear();camp(true);flush()});

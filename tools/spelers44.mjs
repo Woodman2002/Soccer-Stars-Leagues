@@ -48,7 +48,7 @@ const life=new Map(),registries=[null],orgs={},names={},years=[];
 const get=id=>{if(!life.has(id))life.set(id,{id,jobs:[],routes:[],bids:[],agent:[],reviews:[],known:[],development:[]});return life.get(id)};
 const bucket=(m,key,row)=>{if(!m.has(key))m.set(key,[]);m.get(key).push(row)};
 const country=[],results=[],flows=[],moves=[],parts=[],external=[],border=[],timeline=[],outsideFree=[];
-const entryRaw=new Map(),growth=new Map();
+const entryRaw=new Map(),growth=new Map(),estimated=new Map(),schools=[],activity=[],quality=[];
 for(let y=1;y<=duration+1;y++){
  const s=input(y,'opening'),pool=new Map();
  const add=(p,status,club,rank)=>{
@@ -106,7 +106,7 @@ for(let year=1;year<=duration;year++){
     if(values[4])a.known.push([y,d,values[4]]);
     break;
    }
-   case 'bod':if(!rest[4])a.bids.push([y,d,t,'opleiding',rest[1],rest[2],rest[3]]);break;
+   case 'bod':if(!rest[4])a.bids.push([y,d,t,'opleiding',rest[1],rest[2],rest[3],rest[5]]);break;
    case 'agent':a.agent.push([y,d]);break;
    case 'belang':case 'toets':case 'keuze':a.reviews.push([y,d,t,key,...rest]);break;
    case 'antwoord':if(rest[0])a.contractDate??=[y,d,rest[0],'opleiding'];break;
@@ -128,6 +128,30 @@ for(let year=1;year<=duration;year++){
     break;
    }
    case 'afloop':beforeClose.set(id,{cash:t,receipts:rest[0],reach:rest[1],education:rest[2],people:rest[3]});break;
+   case 'kans extern':{
+    const [minutes,observed]=rest;
+    assert.ok(minutes>0&&minutes<=90+1e-8);
+    if(!estimated.has(id))estimated.set(id,new Map());
+    const hired=estimated.get(id),prior=hired.get(t)||0;
+    const chance=1-(1-prior)*(1-minutes/90);
+    assert.ok(Math.abs(observed-chance)<1e-8,t+' doorstroom');
+    hired.set(t,chance);
+    activity.push([y,d,id,t,minutes,prior,observed]);break;
+   }
+   case 'opleiding extern':{
+    const [close,receipts,payroll,fee,scouts,proceeds,reach,education,graduates,use,trials,lost]=rest;
+    const start=beforeClose.get(id),next=years[y].eco.find(a=>a.id===id);
+    assert.deepEqual([next.last.opening,next.last.closing,next.reach,next.education],[t,close,reach,education]);
+    const total=sum([...(estimated.get(id)?.values()||[])]);
+    assert.ok(Math.abs(use-total)<1e-8&&use<=graduates+1e-8,id+' geschatte doorstroom');
+    assert.ok(Math.abs(t+receipts-payroll-fee-scouts+proceeds-close)<.002,id+' kas');
+    const net=+(close-t).toFixed(3);
+    const capacity=Math.min(net,close);
+    for(const delta of [reach-start.reach,education-start.education])
+     assert.ok(capacity===0?delta===0:capacity*delta>=0,id+' opleiding');
+    schools.push([y,id,t,close,net,receipts,payroll,fee,scouts,proceeds,start.reach,reach,start.education,education,
+     graduates,use,(use+.5)/(graduates+1),trials,lost]);break;
+   }
    case 'vrij extern':outsideFree.push([y,d,id,t,...rest]);break;
    case 'tekent':signs.push({year:y,day:d,id,team:t,renew:rest[0],nat:rest[1],wage:rest[2],years:rest[3],fee:rest[4],free:rest[5],school:rest[6]});break;
    case 'plaatsing':case 'opening':case 'kamp':{
@@ -267,7 +291,7 @@ for(const a of pupils){
    const reasons=Object.entries(Object.groupBy(check.filter(x=>x[9]),x=>x[9])).map(([k,v])=>v.length+' × '+k).join(' / ');
    decisions.push([a.id,a.name,a.level,a.year,a.school,id,label(id),known.map(x=>yearDay(...x)).join(' / '),
     a.agent.map(x=>yearDay(...x)).join(' / '),fit.length,positive.length,fit.length?Math.max(...fit.map(x=>x[4])):null,
-    check.length,reasons,b.length,b.map(x=>yearDay(...x)+' → d'+(x[6]??x[1])+' · '+fmt(1000*x[4])+' euro/wk').join(' / '),
+    check.length,reasons,b.length,b.map(x=>yearDay(...x)+' → d'+(x[6]??x[1])+' · '+fmt(1000*x[4])+' euro/wk'+(x[7]==null?'':' · tekengeld '+fmt(x[7]*1000)+' euro')).join(' / '),
     choice.map(x=>yearDay(...x)+' '+(x[9]||(x[10]?'akkoord':'geweigerd'))+' · score '+fmt(x[11])+' grens '+fmt(x[12])).join(' / '),
     a.contractClub,a.contractYear,status(a),route]);
   }
@@ -286,6 +310,19 @@ for(let y=1;y<=duration+1;y++){
  worldRows.push([y,pros.length,...[85,90,93,95].map(k=>n(pros,p=>p.level>=k)),avg(top.slice(0,10).map(p=>p.level)),
   avg(top.slice(0,50).map(p=>p.level)),clubs.length,n(clubs,p=>p.age<21),avg(clubs.filter(p=>p.rank<=5).map(p=>p.age)),
   avg(clubs.filter(p=>p.rank>5).map(p=>p.age)),n(pros,p=>p.status==='extern'),n(pros,p=>p.status==='vrij')]);
+ for(const level of [0,70,75,80,85,90,93,95]){
+  const members=pros.filter(p=>p.level>=level),end=registries[y+1];
+  const reviews=members.map(p=>growth.get(y+'/'+p.id)).filter(Boolean);
+  const unemployed=members.filter(p=>p.status==='vrij');
+  const sameFree=unemployed.filter(p=>end?.get(p.id)?.status==='vrij');
+  const noClub=reviews.filter(r=>!r.minutes);
+  quality.push([y,level,members.length,pct(members.length,pros.length),
+   n(members,p=>p.status==='club'),n(members,p=>p.status==='extern'),unemployed.length,
+   n(members,p=>p.age<21),n(members,p=>get(p.id).year!=null),avg(members.map(p=>p.age)),
+   avg(members.slice().sort((a,b)=>a.level-b.level).slice(Math.floor((members.length-1)/2),Math.floor(members.length/2)+1).map(p=>p.level)),
+   ...(end?[reviews.length,members.length-reviews.length,noClub.length,n(noClub,p=>p.estimate>0),
+    n(noClub,p=>!p.estimate),n(reviews,r=>!r.activity),sameFree.length,n(unemployed,p=>job(end.get(p.id)))]:Array(8).fill(null))]);
+ }
  for(const b of ageBands){
   const c=clubs.filter(p=>band(p.age,ageBands)===b),slices=c.map(same).filter(Boolean);
   const leaving=exits.filter(x=>x[0]===y&&band(x[10],ageBands)===b);
@@ -341,10 +378,14 @@ csv('beslissers','speler|naam|eerste niveau|lichting|opleider|werkgever|naam wer
 csv('lichtingen','groep|lichting|jaren|totaal|aanbod|% aanbod van cohort|contract|% contract van cohort|minuten|% minuten van cohort|baan over|% baan van cohort|% baan van contracten|bij opleider|debuut bij opleider|vrij|in opleiding|vertrokken|contract zonder datum bod|contract zonder dag|minuten zonder debuutdatum|aanmelding zonder meting|gem leeftijd|gem gewogen dagen|banen begin|laatste contractjaar|banen einde|vrije concurrenten begin|contract via vrije markt',classes);
 csv('uitstroom','jaar|dag|speler|naam|land|opleider|lichting|bij aanmelding|contractjaar|werkgever|leeftijd|soort|club uitstroom|ernstig letsel ooit|vrije jaren|leeftijd voor sluiting|duur diagnoses dit seizoen|clubminuten|nog actief',exits);
 csv('leeftijd','opening|leeftijd vanaf|clubspelers|beste vijf|overige|gem contract|basis dit jaar|alleen ingevallen|geen inzet|debuten uit opleiding|pensioen wereldwijd|ander werk wereldwijd',openings);
+csv('kwaliteit','opening|grens vanaf|prof en vrij|% van allen|acht landen|extern|vrij|onder 21|uit gevolgde lichting|gem leeftijd|mediaan rating|beoordeeld|beoordeling ontbreekt|geen officiële clubminuten|daarvan wel externe raming|daarvan geen externe raming|geen activiteit inclusief interlands|vrij op beide openingen|vrij naar baan',quality);
 csv('wereld','opening|prof en vrij|85+|90+|93+|95+|beste 10|beste 50|acht landen|U21|leeftijd beste vijf|leeftijd overige|extern|vrij',worldRows);
 csv('grenzen','opening|grens|id|naam|route|vorige score|nieuwe score|lichting|opleiding|contract|debuut|opleider|club|status',tops);
 csv('instroom','lichting|id|opleider|rating|opleiding|basis|ruw kracht|ruw precisie|ruw massa|ruw conditie|kracht|precisie|massa|conditie|afgerond op 99|afgekapt op 99|99 totaal',gifts);
 csv('ontwikkeling','jaar|speler|leeftijd|niveau|activiteit|eigenschap|begin|aanleg|ruimtefactor|extra|gewogen oefendagen|voor jaarafrekening|eerdere uitdaging|gemeten uitdaging|eind|verschil|eindprofiel',parts);
+assert.equal(schools.length,years.slice(0,-1).reduce((n,r)=>n+r.eco.length,0),'buitenlandse schoolrekeningen');
+csv('schoolbudget','jaar|werkgever|begin k€|eind k€|netto k€|ontvangsten|loon|transfers en premies|scouting|overige opbrengst|begin bereik|eind bereik|begin opleiding|eind opleiding|eigen promoties cumulatief|verwachte debutanten cumulatief|doorstroomraming|contract na vrije route cumulatief|elders getekend cumulatief',schools);
+csv('schoolkansen','jaar|dag|werkgever|id|minutenraming|eerder geschatte kans|bijgewerkte kans',activity);
 csv('extern','jaar|werkgever|begin|gebleven|toegevoegd|uitgestroomd|eind|gelijktijdige afloop|verlengd|momenten|naar vrij|gestopt|uit vrij|eerste contract|huur in|huur uit|kas in k€|inkomsten in k€|kas voor afrekening in k€|bereik|opleiding|instroom|70+|90+|direct contract',external);
 csv('paspoort','jaar|land|extern begin|instroom|uitstroom|extern eind|andere externe werkgever|uit vrij|naar vrij',employers);
 csv('bewegingen','jaar|id|naam|land|opleiding|van status|van|naar status|naar|overgang|directe bewegingen|eerdere club|reden|eerste contract',moves);
@@ -383,6 +424,13 @@ say('# Spelers en landen in 2.44',
  'Startwaarde 23901, '+duration+' afgesloten seizoenen en '+(duration+1)+' openingen. De berekening leest de dagwaarnemingen, de registraties en de jaarafrekeningen. Elke code komt per opening één keer voor. Alle CSV-bestanden in dit hoofdstuk beginnen met `spelers44-`. Een lege cel staat voor een ontbrekende of niet toepasselijke meting.',
  '## Beroepsmarkt, leeftijd en uitstroom');
 table('Opening|Prof en vrij|85+|90+|93+|95+|Top 10|Top 50|Club|U21|Beste vijf jr|Overige jr|Extern|Vrij',worldRows);
+say('De kwaliteitsgroepen overlappen. `kwaliteit.csv` geeft per grens ook de vrije spelers, twee opeenvolgende vrije registraties, betaalde banen na een vrije registratie en ontbrekende beoordelingen. Iemand die op twee openingen vrij was kan daar tussendoor hebben gewerkt. Geen clubinzet betekent hier nul officiële clubminuten én geen geraamde buitenlandse activiteit in het daaropvolgende seizoen. Een interland is geen clubminuut. De slotopening heeft geen vervolgjaar.');
+table('S|Mediaan|70+|75+|80+|85–89|80+ vrij|80+ beide vrij|80+ beoordeeld|80+ geen clubinzet',
+ worldRows.map(([year])=>{
+  const at=k=>quality.find(r=>r[0]===year&&r[1]===k);
+  const high=at(80);
+  return [year,at(0)[10],at(70)[2],at(75)[2],high[2],at(85)[2]-at(90)[2],high[6],high[17],high[11],high[15]];
+ }));
 const pension=exits.filter(x=>x[11]==='pensioen'),early=pension.filter(x=>x[6]);
 const unfinished=pupils.filter(a=>!a.exit);
 say('De beste vijf zijn de vijf hoogst gewaardeerde spelers per speelbare club inclusief wachtkamers. In `leeftijd.csv` staan daarnaast de werkelijke basisplaatsen, invalbeurten en debuten in het volgende speeljaar. Bij een overstap blijft het leeftijdsvak van de openingsdag staan. Pensioen en ander werk worden naar leeftijd bij vertrek geteld.',
@@ -440,6 +488,12 @@ const totals=Array.from({length:duration},(_,i)=>{
  return row;
 });
 table('S|Begin|Toegevoegd|Uit|Slot|Uit vrij|Naar vrij|Afloop|Verlengd|Instroom jeugd|Kas negatief',totals);
+say('Voor elke externe werkgever sluit `schoolbudget.csv` aan op de rekening van dat jaar en op de volgende opening. Een kasoverschot kan het opleidingsbereik vergroten en uitputting kan het verkleinen. Onderwijs en bereik reageren op de afgesloten rekening, met een kleinere relatieve reactie bij een groter netwerk. `schoolkansen.csv` bevat per eigen doorgestroomde leerling uitsluitend een inschatting van de kans op gebruik door de opleider. De kans op nog geen inzet wordt bij elke toegewezen speeldatum vermenigvuldigd met het aandeel dat hij niet speelt. Er is geen officiële wedstrijd geboekt.');
+table('S|Scholen|Resultaat positief|Kas negatief|Bereik groter|Bereik kleiner|Eigen contracten cumulatief|Geraamde debutanten cumulatief',
+ totals.map(([year])=>{
+  const g=schools.filter(r=>r[0]===year);
+  return [year,g.length,n(g,r=>r[4]>0),n(g,r=>r[3]<0),n(g,r=>r[11]>r[10]),n(g,r=>r[11]<r[10]),sum(g.map(r=>r[14])),sum(g.map(r=>r[15]))];
+ }));
 const destinations=side=>border.filter(r=>r[side].startsWith('ext')&&!r[side===4?5:4].startsWith('ext'));
 table('Directe route|Aantal|Waarvan huur|Speler terug bij verhuurder op volgende opening',[['Naar acht landen',destinations(4)],['Naar externe clubs',destinations(5)]].map(([label,g])=>[label,g.length,n(g,r=>r[6]),n(g,r=>r[14])]));
 say('De speler kan na een geldige terugkeer vóór de volgende opening een andere werkgever krijgen of stoppen. De externe school gebruikt hetzelfde instroommodel met eigen opleidingskwaliteit en bereik. Uit '+n(pupils,a=>origin(a)==='extern')+' leerlingen kwamen '+n(pupils,a=>origin(a)==='extern'&&a.contractYear)+' eerste contracten. De nieuwe externe lichtingen bevatten '+n(pupils,a=>origin(a)==='extern'&&a.level>=90)+' spelers vanaf 90.',

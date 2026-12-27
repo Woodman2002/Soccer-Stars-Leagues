@@ -52,8 +52,8 @@ function licenceText(q){
 // A solvent counterparty can back several instalments only once.
 // Include earlier and simultaneous obligations, even to another estate.
 // Nobody receives priority from the order of the clubs or of the bills.
-function liquidClaims43(w){
- const bills=(w.globe20?.bills||[]).filter(x=>x.year<=w.year+1&&modWorldFinance.billDue29(w,x));
+function liquidClaims43(w,year=w.year+1,day=Infinity,bank=false){
+ const bills=(w.globe20?.bills||[]).filter(x=>(x.year<year||x.year===year&&(x.day??1)<=day)&&modWorldFinance.billDue29(w,x));
  const claims=new Map(),paid=new Map();
  bills.sort((a,b)=>a.year-b.year||(a.day??1)-(b.day??1));
  for(let i=0;i<bills.length;){
@@ -63,7 +63,16 @@ function liquidClaims43(w){
   }
   while(i<end){
    const x=bills[i++],payer=w.teams[x.to];
-   if(x.estate22||!payer||payer.insolvent22||payer.watch11?.level>=6||r11(payer.cash-wageDue11(payer))<paid.get(x.to))continue;
+   if(x.estate22||!payer||payer.insolvent22||payer.watch11?.level>=6)continue;
+   // Only the part of a compulsory purchase still unpaid on this
+   // invoice date competes for the same cash. The later instalment
+   // joins the other day-one claims on the following opening.
+   let committed=0;
+   if(x.year>w.year||x.year===w.year&&(x.day??1)>=modWorldLoans.optionDay14(w))
+    for(const p of payer.roster)if(p.loan?.must28)
+     committed+=modWorldLoans.due42(p.loan)-(x.year>w.year?0:p.loan.purchase42?.later||0);
+   const reserved=bank?modWorldFinance.shortTerm42(w,payer).total+(payer.commerce9?.deferred||0):wageDue11(payer);
+   if(r11(payer.cash-reserved-committed)<paid.get(x.to))continue;
    claims.set(x.from,(claims.get(x.from)||0)+x.amount);
   }
  }
@@ -87,11 +96,12 @@ function facts11(w,t,publicView=false,claims){
  const gate=done?t.ledger?.leagueNet41??f.gatePlan41(w,t):t.commerce9?.year===w.year?t.commerce9.leagueNet41||0:0;
  const recurring=r11(income+gate+(t.pending22?0:f.middlePrize41(w,t))-expenses-loan.due-due);
  const credit=shortfall?(f.agree11(w,t)?.amount||0):publicView?f.credit9(w,t):0;
- const uncovered=Math.max(0,r11(shortfall-near-credit));
+ const liquidity44=f.bridgeLine44(w,t,budget);
+ const uncovered=liquidity44.backed?0:Math.max(0,r11(shortfall-near-credit));
  // Arrears are already deducted by limits11. Reserve only the new
  // operating deficit in addition to those wages and the unpaid bills.
  const reserve=r11(Math.max(0,cash-arrears-forecast+(done?0:budget.instalments))+due+b.deferred);
- return {cash,overdraft,coachDue,playerDue,arrears,available,shortfall,claims:b.claim,near,due,forecast,deficit,income,expenses,credit,
+ return {liquidity44,cash,overdraft,coachDue,playerDue,arrears,available,shortfall,claims:b.claim,near,due,forecast,deficit,income,expenses,credit,
   uncovered,assets:b.assets,equity:b.equity,debt:b.debt,interest:r11(loan.interest+loan.overdraftInterest),service:loan.due,recurring,reserve};
 }
 function severity11(w,t,a){
@@ -101,18 +111,26 @@ function severity11(w,t,a){
  const load=a.uncovered/Math.max(1,a.income,a.expenses);
  const strain=a.recurring<0&&a.available+a.recurring<0;
  if(a.shortfall>0){
+  if(a.liquidity44.backed){
+   // A new draw without arrears need not create a disciplinary case.
+   // An existing sanction still requires actual performance.
+   if(old?.level>=2||legacyBan42(t,w.year))return old?.level??6;
+   return a.deficit||strain?1:0;
+  }
   if(!a.uncovered&&!a.arrears)return prior?3:2;
   if((late>=28||prior)&&a.uncovered&&(load>=.1||a.arrears||late>=56))return 6;
   if(a.arrears||late>=14&&a.uncovered)return 5;
   return strain||load>.1?4:3;
  }
  // A forecast can prompt monitoring, never a fine or a ban.
- if(a.deficit>0)return 1;
+ if(a.deficit>0||a.liquidity44.shortage>0)return 1;
  return strain||a.equity<0&&a.recurring<0?1:0;
 }
 function reason11(a,level){
  const money=modWorldMarket.cash;
  if(level===10)return 'Opeisbare schulden blijven onbetaalbaar na beoordeling van krediet, vorderingen en verkoopbare bezittingen.';
+ if(a.overdraft&&a.liquidity44.backed&&level<2)
+  return 'Tijdelijke roodstand '+money(a.overdraft)+'. De vaste ontvangsten dekken de komende verplichtingen.';
  const cause=[];
  if(a.arrears)cause.push('Openstaand loon '+money(a.arrears));
  if(a.overdraft)cause.push('Roodstand '+money(a.overdraft));
@@ -127,7 +145,8 @@ function report11(w,t){
  const sport=l?.year===w.year&&['points','drop','refuse'].includes(l.action);
  const level=t.insolvent22?10:sport?actions11.indexOf(l.action):banned(t,w.year)?6:q?.level??Math.min(1,severity11(w,t,a));
  const initial=q?.initial||0,left=Math.max(a.shortfall,a.deficit);
- return {...a,recovery43:capacity11(w,t,a,true),level,action:actions11[level],title:names11[level],reason:sport&&l.reason?l.reason:reason11(a,level),
+ const current44=a.shortfall&&!w.finished&&!t.insolvent22?capacity11(w,t,a,false):undefined;
+ return {...a,recovery43:capacity11(w,t,a,true),current44,level,action:actions11[level],title:names11[level],reason:sport&&l.reason?l.reason:reason11(a,level),
   repeat:l?.years||0,deadline:q?.deadline||0,started:q?.started||0,initial,progress:initial?Math.max(0,Math.round(100*(1-left/initial))):0,
   points:l?.year===w.year?l.points||0:0,...limits11(t,t.insolvent22?10:q?.level??(banned(t,w.year)?6:0))};
 }
@@ -145,7 +164,7 @@ function supervise11(w,t,a,level){
  // A weekly review cannot release a restriction on money that is
  // already due to another club, even before today's batch is posted.
  if(level<2&&previous>=2&&t.cash<modWorldFinance.dueNow42(w,t))return '';
- const ongoing=old?.level>=2,late=a.shortfall>0;
+ const ongoing=old?.level>=2,late=a.shortfall>0&&(!a.liquidity44.backed||ongoing);
  const initial=ongoing&&old.initial?old.initial:Math.max(a.deficit,a.shortfall);
  const started=ongoing?old.started:w.day,sinceYear=ongoing?old.sinceYear:w.year;
  const lateDay=late?(old?.lateYear?old.lateDay:w.day):0,lateYear=late?(old?.lateYear||w.year):0;
@@ -165,14 +184,85 @@ function agree11(w,t,confirm=false){
  }
  return offer;
 }
-function capacity11(w,t,a,annual){
+// Take only the offers that remain actionable when the playable day
+// closes. Completed and deliberately rejected bids have left the desks.
+// No name matching against the log, no assumed sale or binding claim.
+function closingBids44(w){
+ if(w.finished||w.custom||w.day!==end16(w))return;
+ delete w.closingBids44;
+ const D=modWorldDeals,M=modWorldMarket,A=modWorldAbroad;
+ const offers=modWorldIncoming.both42(w);
+ const bids=[];
+ for(const t of Object.values(w.teams)){
+  if(t.licence?.action!=='drop'||!(t.licence.years>=2)||!(t.watch11?.lateYear>0&&t.watch11.lateYear<w.year))continue;
+  for(const p of t.roster){
+   if(p.contract<=1||!D.canRelease11(w,t,p))continue;
+   let best;
+   const consider=(buyer,fee,deal)=>{
+    if(!buyer||!deal||!Number.isSafeInteger(fee)||fee<=0||!Number.isSafeInteger(deal.fee)||deal.fee<0)return;
+    const score=D.package42(buyer,p,deal).score;
+    if(!Number.isFinite(score)||best&&(score<best.score||score===best.score&&!M.tie42(w,p,buyer,best.buyer)))return;
+    best={buyer,score,fee,deal};
+   };
+   for(const o of offers){
+    if(o.owner!==t.id||o.id!==p.id||!o.deal17)continue;
+    const desk=D.office42(w,t)||w;
+    const q=M.saleQuote({...desk,incoming:o},p.id);
+    if(q)consider(w.teams[q.buyer],q.price,q.deal);
+   }
+   for(const q of [M.strongest14(w,p),M.live28(w,p)])
+    if(q?.best.seller===t)consider(q.buyer,q.best.fee,q.best.deal);
+   for(const x of w.crossBids42||[]){
+    if(x.from!==t.id||x.id!==p.id||x.loan||!x.authorized||x.year!==w.year||x.due!==w.day)continue;
+    const buyer=A.employer42(w,x.to);
+    if(buyer)consider(buyer,x.fee,A.check42(w,buyer,t,p,x).deal);
+   }
+   if(!best)continue;
+   const {buyer,fee,deal}=best;
+   bids.push({club:t.id,id:p.id,buyer:buyer.id,fee,now:deal.options20?.split?Math.ceil(fee/2):fee,sign:deal.fee,weekly:deal.weekly});
+  }
+ }
+ if(bids.length)w.closingBids44={year:w.year,day:w.day,bids};
+}
+// Recheck the bidder after year-end settlement, before deciding any
+// licence. The same cash cannot support several proposals. When a buyer
+// could no longer fund all of them, test the largest firm fee first.
+function supportedBids44(w){
+ const record=w.closingBids44;
+ delete w.closingBids44;
+ if(!record||record.year!==w.year||record.day!==end16(w)||record.day!==w.day||!Array.isArray(record.bids))return;
+ const F=modWorldFinance,A=modWorldAbroad,D=modWorldDeals;
+ const available=new Map(),places=new Map(),sales=new Map();
+ if(record.bids.some(x=>typeof x?.id!=='string'))return;
+ for(const x of record.bids.sort((a,b)=>b.now-a.now||a.id.localeCompare(b.id))){
+  const t=w.teams[x.club],b=w.teams[x.buyer]||A.employer42(w,x.buyer),p=t?.roster.find(a=>a.id===x.id);
+  if(!b||b===t||banned(b,w.year)||!p||p.contract<=1||!D.canRelease11(w,t,p)||D.linked21(w,t.id,b.id)||
+     ![x.fee,x.now,x.sign].every(n=>Number.isSafeInteger(n)&&n>=0)||x.now>x.fee||!(x.weekly>0&&Number.isFinite(x.weekly)))continue;
+  const slots=places.get(b)??(b.outside42?Infinity:modWorldLoans.availablePlaces(w,b));
+  if(slots<=0)continue;
+  const cost=r11(x.fee+x.sign+x.weekly);
+  const room=available.get(b)??(b.outside42?Math.min(b.cash,A.room42(w,b)):
+   r11(b.cash-wageDue11(b)-F.reserved44(w,b)-(b.commerce9?.deferred||0)));
+  if(!(room>=cost))continue;
+  available.set(b,r11(room-cost));places.set(b,slots-1);
+  if(!sales.has(t))sales.set(t,new Map());
+  sales.get(t).set(p.id,x);
+ }
+ return sales;
+}
+function capacity11(w,t,a,annual,sales){
  const G=modWorldFacilities;
+ const projects=G.projectSecurity44(w,t),{cancel44,freed44}=projects;
+ // In the annual hearing forced liquidation and revaluation take
+ // place before ruling. A mid-season withdrawal has no second step.
+ const forced44=annual?0:projects.forced44;
  const property=Object.keys(G.buildings).reduce((s,k)=>s+G.saleValue(w,t,k),0);
  // Potential security, never cash. Only the employer who can actually
  // agree a sale may pledge the registration. A buyout can limit the
  // seller's proceeds, and a previous employer may be owed a share.
  const D=modWorldDeals,P=modWorldPrices,F=modWorldFinance;
  let contracts=0,players=0,discount44=0,listed44=0,interest44=0,secured44=0,delivery44=0;
+ let supported44=0;const market44=[];
  const net=(p,v)=>Math.max(0,v-(w.teams[p.sellOn?.club]?D.resaleShare(p,t.id,v):0));
  for(const p of t.roster){
   if(p.contract<=(annual?1:0)||!D.canRelease11(w,t,p))continue;
@@ -188,6 +278,16 @@ function capacity11(w,t,a,annual){
   }
   const estimate=net(p,Math.min(value,ask));
   contracts++;players+=estimate;discount44+=net(p,value)-estimate;
+  const bid=sales?.get(p.id);
+  if(bid){
+   // Pay the prior employer its share of the entire fee immediately.
+   // An identical, unrealised valuation cannot buy another year.
+   const amount=Math.max(0,Math.min(estimate,net(p,bid.fee)-(bid.fee-bid.now)));
+   const previous=t.licence.review43?.market44?.find(x=>x.id===p.id)?.net||0;
+   const extra=Math.max(0,amount-previous);
+   supported44+=extra;
+   market44.push({id:p.id,buyer:bid.buyer,fee:bid.fee,net:amount,previous,extra});
+  }
  }
  // A signed deferred sale is no longer a transferable player right.
  // Separately assess its deposited fee, excluding signing bonus and
@@ -204,8 +304,8 @@ function capacity11(w,t,a,annual){
  // outstanding signed minimum counts alongside uncollected fixed income.
  const receipts=annual?Math.max(0,a.recurring):r11(Math.max(0,a.income-F.sponsor9(w,t)-F.paidIncome11(w,t))+
   Math.max(0,F.guaranteedSponsor11(w,t)-F.paidSponsor11(w,t)));
- return {property,players,contracts,discount44,listed44,interest44,secured44,delivery44,receipts,
-  total:r11(property+players+secured44+receipts+a.near+a.credit)};
+ return {property,cancel44,freed44,forced44,players,contracts,supported44,...(market44.length?{market44}:{}),discount44,listed44,interest44,secured44,delivery44,receipts,
+  total:r11(property+cancel44+freed44+forced44+players+secured44+receipts+a.near+a.credit)};
 }
 // Preserve what the hearing actually knew before liquidation, promotion
 // or a new bridge loan changes the club's balance.
@@ -219,16 +319,21 @@ function evidence43(w,t,a,recovery,annual,failed){
 // Only an annual hearing may impose a sporting sanction. It replaces
 // (never adds to) the previous year's sanction. The number of points is
 // the number of unserved weeks of expenses, capped at two wins.
-function review22(w,t,claims){
+function review22(w,t,claims,sales){
  let a=facts11(w,t,false,claims),previous=t.licence?.years||0;
  const prior=t.watch11,old=t.licence;
  const overdue=prior?.lateYear?Math.max(0,(w.year-prior.lateYear)*end16(w)+w.day-prior.lateDay):0;
  let level=severity11(w,t,a),points=0,review43;
  if(a.shortfall){
-  const recovery=capacity11(w,t,a,true);
-  const failed=a.shortfall>recovery.total||previous>=2&&a.shortfall>recovery.total-recovery.players&&a.recurring<=0&&
-   a.shortfall>=(old?.shortfall??Infinity)&&old?.action==='drop';
+  const recovery=capacity11(w,t,a,true,sales);
+  // An old sporting penalty survives repayment. It is not proof that
+  // today's separate shortfall has resisted a whole season of sales.
+  const stalled44=previous>=2&&prior?.lateYear>0&&prior.lateYear<w.year&&old?.action==='drop'&&
+   a.recurring<=0&&a.shortfall>=(old?.shortfall??Infinity);
+  const coverage=q=>r11(q.total-(stalled44?q.players-q.supported44:0));
+  const failed=a.shortfall>coverage(recovery);
   review43=evidence43(w,t,a,recovery,true,failed);
+  review43.stalled44=stalled44;review43.eligible44=coverage(recovery);
   if(failed){
    const liquidating={...w,finished:false};
    modWorldFacilities.closeProjects(liquidating,t);
@@ -237,7 +342,12 @@ function review22(w,t,claims){
    t.ledger.payroll=t.flows?.playerPaid11||0;
    a=facts11(w,t,false,claims);
    review43.finalCash=a.cash;review43.finalShortfall=a.shortfall;
-   if(a.uncovered&&a.shortfall>Math.max(0,a.recurring)+a.near)level=10;
+   // Reassess the actual remaining debt and security. A payment can
+   // remove the cause of the restriction during this same hearing.
+   const after=capacity11(w,t,a,true,sales);
+   const covered=coverage(after);
+   level=a.uncovered&&a.shortfall>covered?10:severity11(w,t,a);
+   review43.finalCoverage44=covered;
   }
   if(level!==10&&a.uncovered&&(previous||overdue>=28)&&a.recurring<0){
    const behind=52*a.uncovered/Math.max(1,a.expenses);
@@ -250,7 +360,7 @@ function review22(w,t,claims){
    }
   }
  }
- const years=a.shortfall>0?previous+1:0;
+ const years=a.shortfall>0&&(!a.liquidity44.backed||level>=2)?previous+1:0;
  const restriction=level>=7&&level<10?6:level;
  if(level<7)supervise11(w,t,a,restriction);
  else if(level!==10)t.watch11={...prior,level:6,action:'ban',ban:true,shortfall:a.shortfall,deficit:a.deficit,reserve:a.reserve,
@@ -371,7 +481,7 @@ function resetClub(w,t){
   }
   for(const p of a.promises)if(p.club===t.id&&!p.result)p.result='Vervallen bij faillissement';
  }
- for(const key of ['lineups','formation','custom','buildYear','boardInvestment','parallel37','construction','lastSale','assignment','review','lastFormationReview','coachAppointment','hire21','commerce9','academyCover','arrangement11','deadline22','pricing9','absent9','staff9','sponsor9','sponsor42','fiscal42','reminder42'])delete t[key];
+ for(const key of ['lineups','formation','custom','buildYear','boardInvestment','parallel37','construction','lastSale','assignment','review','lastFormationReview','coachAppointment','hire21','commerce9','academyCover','arrangement11','deadline22','pricing9','absent9','staff9','support35','sponsor9','sponsor42','fiscal42','reminder42'])delete t[key];
  t.boss20={id:'R'+w.year+t.id,...modWorldCoachRecord.person(w,t,'R'+w.year+t.id),caretaker21:true,age:45,year:w.year+1,jobs:[]};
  t.formSeed=hash(w.seed+'/'+t.id+'/basis/'+w.year);
  t.debt20=0;t.bank10={year:w.year,closed:true};delete t.unpaid22;delete t.salaryDue22;delete t.playerDue11;
@@ -479,6 +589,15 @@ function recheck44(w,t){
  delete t.deadline22;
  return supervise11(w,t,a,severity11(w,t,a))||false;
 }
+// The international break and the closing phase cannot host a
+// mid-season withdrawal. Give the first real hearing after 14 days.
+function hearing44(day){
+ return day>=21&&day<=144&&day%7===0&&(day<93||day>102);
+}
+function deadline44(w){
+ for(let day=w.day+14;day<=144;day+=7)if(hearing44(day))return day;
+ return end16(w);
+}
 function distress22(w){
  if(w.finished||w.custom)return [];
  if(w.day<7||w.day%7){
@@ -490,28 +609,38 @@ function distress22(w){
   return messages;
  }
  const news=[],checkAll=w.day%28===0||w.day===7,claims=liquidClaims43(w);
+ const debtors=new Set((w.globe20?.bills||[]).filter(x=>modWorldFinance.billDue29(w,x)).map(x=>x.to));
  for(const t of Object.values(w.teams)){
   if(t.insolvent22)continue;
   const interested=t.id===w.club||!!w.owner21?.portfolio?.[t.id];
-  if(!checkAll&&!t.watch11&&!legacyBan42(t,w.year)&&!t.deadline22&&t.cash>=0&&!wageDue11(t))continue;
+  if(!checkAll&&!debtors.has(t.id)&&!t.watch11&&!legacyBan42(t,w.year)&&!t.deadline22&&t.cash>=0&&!wageDue11(t))continue;
   modWorldFinance.settlePlayers11(w,t);modWorldDeals.settleSalary22(w,t);
   let a=facts11(w,t,false,claims);
   const board=t.board20;
-  if(a.shortfall&&!t.policy21&&!modWorldFinance.human9(w,t)&&board&&
+  if(a.shortfall&&!a.liquidity44.backed&&!t.policy21&&!modWorldFinance.human9(w,t)&&board&&
     (a.arrears||t.watch11?.shortfall||a.deficit)&&board.debt+board.finance>board.risk){
    const offer=modWorldFinance.agree11(w,t,true);
    if(offer.ok){
     notice11(w,t,'agreement','De bank herfinanciert '+modWorldMarket.cash(offer.amount)+' aan opeisbare lasten.');a=facts11(w,t,false,claims);
    }
   }
-  if(modWorldFacilities.earlyReview42(w,t,a))a=facts11(w,t,false,claims);
-  const recovery=a.uncovered>0&&capacity11(w,t,a,false);
+  if(!a.liquidity44.backed&&modWorldFacilities.earlyReview42(w,t,a))a=facts11(w,t,false,claims);
+  let recovery=a.uncovered>0&&capacity11(w,t,a,false);
+  // A threatened board need not wait for a year-end review past
+  // the cancellation deadline. Never spend the mere quoted refund.
+  if(recovery?.cancel44&&a.shortfall>r11(recovery.total-recovery.cancel44-recovery.freed44)&&
+     !t.policy21&&!modWorldFinance.human9(w,t)&&board&&
+     (a.arrears||t.watch11?.shortfall||board.debt+board.finance>board.risk)&&
+     modWorldFacilities.cancelForRecovery44(w,t)){
+   a=facts11(w,t,false,claims);
+   recovery=a.uncovered>0&&capacity11(w,t,a,false);
+  }
   const extreme=recovery&&a.shortfall>recovery.total;
   if(!extreme)delete t.deadline22;
-  const hearing=w.day>=21&&w.day<=144&&!w.nationalCamp&&(w.day<93||w.day>102);
+  const hearing=hearing44(w.day)&&!w.nationalCamp;
   if(extreme&&hearing&&!t.deadline22){
-   t.deadline22={year:w.year,day:w.day+14};
-   const msg=notice11(w,t,'oversight','Hersteltermijn van 14 dagen. Zelfs de verkoopbare bezittingen dekken de opeisbare lasten niet.');
+   t.deadline22={year:w.year,day:deadline44(w)};
+   const msg=notice11(w,t,'oversight','Hersteltermijn van '+(t.deadline22.day-w.day)+' dagen. Zelfs de verkoopbare bezittingen dekken de opeisbare lasten niet.');
    if(interested)news.push(msg);
   }else if(extreme&&hearing&&t.deadline22?.year===w.year&&t.deadline22.day<=w.day){
    const msg=notice11(w,t,'bankrupt',reason11(a,10));
@@ -618,12 +747,12 @@ function licenceReview(w,positions,notify){
  const teams=Object.values(w.teams).sort((a,b)=>a.id.localeCompare(b.id)),year=w.year+1;
  // Judge the division in which the offence occurred, not a provisional promotion.
  for(const t of teams)if(positions[t.id]&&!t.pending22)t.division=positions[t.id].division;
- const claims=liquidClaims43(w);
+ const claims=liquidClaims43(w),sales=supportedBids44(w);
  for(const t of teams){
   delete t.deadline22;
   if(t.withdrawn22===w.year)continue;
   const old=t.licence;
-  const decision=review22(w,t,claims);
+  const decision=review22(w,t,claims,sales?.get(t));
   t.licence={...decision,year,bankruptcies:old?.bankruptcies||0};
   if(t.watch11?.deadline)t.watch11.deadline=28;
  }
@@ -644,5 +773,5 @@ function licenceReview(w,positions,notify){
  w.reviewed42=w.year;
 }
 
-return {recheck44,openRestarts43,permit11,collectEstate11,distress22,finishClosures22,restart22,banned,disqualified,licenceReview,licenceText,report11,agree11};
+return {closingBids44,liquidClaims43,recheck44,openRestarts43,permit11,collectEstate11,distress22,finishClosures22,restart22,banned,disqualified,licenceReview,licenceText,report11,agree11};
 })();

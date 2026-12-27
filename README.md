@@ -2,6 +2,15 @@
 
 Nederlandstalig schijfjesvoetbal met clubcarrière, los duel, pass & play, oefenveld, eigen competitie en landentoernooi. Het spel draait volledig in de browser. GitHub `main` bevat de bron, de bouwstap en één gecontroleerde distributie voor Pages.
 
+## Negatieve bankstand en betaalruimte in 2.44
+
+**Geld → Toezicht** laat de bankstand, achterstallig loon, inbare termijnen en bedragen voor de volgende loonronde afzonderlijk zien. Vergelijk ook de vaste jaarmarge met de geboekte jaarresultaten. De eindkas en het resultaat kunnen een verschillend teken hebben. Bij oudere carrières blijven ontbrekende jaarresultaten onbekend.
+
+Een club kan rood staan en toch een contract afsluiten. De rekening-courant rekent met echte dekking en bestaande verplichtingen, inclusief andere schuldeisers van de betaler. Uitstel, een nieuwe rekening of een verbod kan de beschikbare ruimte veranderen. Over gebruikte roodstand betaalt de club per dag rente. Een lening is een afzonderlijke beslissing. Bij een dreigende uitspraak onderzoekt de bond ook de waarde die vrijkomt na een eventuele bouwstop. Bekijk eerst de kosten van annuleren en de gevolgen voor het stadion.
+
+- [Krediet en verliesjaren](docs/44/prioriteit-krediet.md) en [herstel en sancties](docs/44/prioriteit-fin.md)
+- [Bestuursbesluiten en markt](docs/44/prioriteit-markt.md), [spelers](docs/44/prioriteit-spelers.md) en [vrijheid van clubs](docs/44/prioriteit-hoofd.md)
+
 ## Beoordeling van een voorstel in 2.44
 
 In **Selectie → Planning → Inschrijving** telt de club hoeveel verschillende spelers op tijd kunnen aansluiten. De raming van de club laat de gevolgen van een mislukte inschrijving en de werkelijke betaaldagen zien. Alleen een geaccepteerd aanbod kan tot een betaalde transfer leiden. Na herstel van een financieel tekort kan de bond een verbod vóór de inschrijving opnieuw beoordelen.

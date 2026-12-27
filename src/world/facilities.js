@@ -361,6 +361,27 @@ function progress(w,b){
  const cancellable=pct<.5&&!b.legacy;
  return {pct,paid,left:round(b.cost-paid),refund:cancellable?round(b.cost-paid-.075*works):0};
 }
+// A deposit already left cash. Only the contractual refund (after
+// costs), plus a sale actually unlocked by cancellation, can buy time.
+// A forced return on liquidation alone is not an ordinary exit right.
+function projectSecurity44(w,t){
+ if(!t.construction)return {cancel44:0,freed44:0,forced44:0};
+ let cancel44=0,freed44=0,forced44=0;
+ const released={...t,construction:null,parallel37:null};
+ for(const b of jobs(t)){
+  const {refund}=progress(w,b);
+  if(!refund){
+   // Do not wind up the club mid-season to unlock more than it owes.
+   // Only the pre-existing asset and the refundable rights deposit,
+   // never a forecast of the new building, are at stake.
+   forced44+=saleValue(w,released,b.kind)+(b.right42||0);
+   continue;
+  }
+  cancel44+=refund;
+  freed44+=saleValue(w,released,b.kind);
+ }
+ return {cancel44:round(cancel44),freed44:round(freed44),forced44:round(forced44)};
+}
 function removeJob(w,t,b){
  if(b===t.construction)t.construction=t.parallel37;
  delete t.parallel37;
@@ -561,18 +582,26 @@ function emergencySale(w,t,k,remove=0,voluntary=false){
   (p.support42?.loss?' · supporters protesteren tegen de verhuizing. Steun −'+p.support42.loss+'.':''));
  return true;
 }
+function cancelForRecovery44(w,t){
+ const local=w.finished?{...w,finished:false}:w;
+ const need=()=>round(payables11(t)-t.cash);
+ let changed=false;
+ const cancellation=b=>Math.min(need(),progress(w,b).refund)/(1+b.cost-progress(w,b).refund);
+ for(const b of jobs(t).sort((a,b)=>cancellation(b)-cancellation(a))){
+  if(need()<=0)break;
+  if(cancel(local,t,b.kind)){
+   changed=true;
+   modWorldFinance.settlePlayers11(w,t);modWorldDeals.settleSalary22(w,t);
+   if(seen(w,t))modWorldMarket.note(w,t.name+' staakt de bouw bij '+buildings[b.kind]+' om de achterstand te betalen.');
+  }
+ }
+ return changed;
+}
 function recover(w,t,early=false,pending=0){
  const need=()=>round(payables11(t)-t.cash);
  if(need()<=0)return;
  const local=w.finished?{...w,finished:false}:w;
- const cancellation=b=>Math.min(need(),progress(w,b).refund)/(1+b.cost-progress(w,b).refund);
- for(const b of jobs(t).sort((a,b)=>cancellation(b)-cancellation(a))){
-  if(need()<=0)return;
-  if(cancel(local,t,b.kind)){
-   modWorldFinance.settlePlayers11(w,t);modWorldDeals.settleSalary22(w,t);
-   if(seen(w,t))modWorldMarket.note(w,t.name+' staakt de bouw bij '+buildings[b.kind]+' om lonen te dekken.');
-  }
- }
+ cancelForRecovery44(w,t);
  if(need()<=0)return;
  const b=t.board20;
  const shortage=need();
@@ -852,6 +881,6 @@ function considerBuilding(w,t,tables=new Map()){
  if(best&&buildFacility(w,t,best.kind,best.type)&&seen(w,t))
   modWorldMarket.note(w,t.name+' · bestuur kiest voor '+works[best.type].toLowerCase()+' bij '+buildings[best.kind]+' · '+modWorldMarket.cash(best.cost));
 }
-return {serviceTerms44,endService44,earlyReview42,weighted,support,departmentCost,supportOffer,setSupport,reviewSupport,saleTerms11,capital,buildFacility,buildingProposal,buildings,capacity,completeBuildings,considerBuilding,emergencySale,initialiseGround,matchdayIncome,restructure,upgrades,
+return {projectSecurity44,cancelForRecovery44,serviceTerms44,endService44,earlyReview42,weighted,support,departmentCost,supportOffer,setSupport,reviewSupport,saleTerms11,capital,buildFacility,buildingProposal,buildings,capacity,completeBuildings,considerBuilding,emergencySale,initialiseGround,matchdayIncome,restructure,upgrades,
  works,policies,openSite,migrate,stamp,seats,maxSeats,expansions,available,level,state,effective,edge,jobs,job,committed,progress,cancel,closeProjects,ageSites,expense,policyCost,setPolicy,estimate,horizon37,attendance,comfortReview,saleValue,baseValue};
 })();

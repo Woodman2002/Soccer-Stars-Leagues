@@ -20,19 +20,19 @@ const modWorldPrestige=(()=>{
  }
  function results(h){
   const stages={};
-  function see(a,b,type,code,stage,x,y){
+  function see(a,b,type,code,stage,x,y,forfeit14){
    if(type!=='cup'&&type!=='euro')return;
    for(const id of [a,b]){
     const z=stages[id]??={cup:-1,stage:-1,points:0};
     if(type==='cup')z.cup=Math.max(z.cup,stage);
     else{
      z.eu=+code;z.stage=Math.max(z.stage,stage);
-     if(stage<3)z.points+=x===y?1:(x>y)===(a===id)?3:0;
+     if(stage<3&&!forfeit14?.double)z.points+=x===y?1:(x>y)===(a===id)?3:0;
     }
    }
   }
-  for(const f of h.fixtures||h.reports||[])if(f.sc&&!f.tie21)see(f.h,f.a,f.type,f.code,f.stage,...f.sc);
-  for(const [a,b,x,y,,type,code,stage] of h.scores||[])see(a,b,type,code,stage,x,y);
+  for(const f of h.fixtures||h.reports||[])if(f.sc&&!f.tie21)see(f.h,f.a,f.type,f.code,f.stage,...f.sc,f.forfeit14);
+  for(const [a,b,x,y,,type,code,stage,,,forfeit14] of h.scores||[])see(a,b,type,code,stage,x,y,forfeit14);
   return stages;
  }
  function season(t,r,winners,z={},level=75){

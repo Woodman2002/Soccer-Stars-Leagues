@@ -229,6 +229,7 @@ function borrow(w,owner,id,share=1,withOption=true,custom=null){
  const pact=offer27(w,parent,club,p,share,withOption,custom,2);
  if(!pact.ok||!loanPermit11(w,club,p,terms).ok)return false;
  handoff12(w,parent,club,p,true);parent.roster.splice(i,1);
+ modWorldMarket.cashDay44(w,club,upfront42(terms),parent);
  club.cash-=terms.fee;parent.cash+=terms.fee;modWorldDeals.relations21.exit(w,parent,p,true);p.loan={...terms,paused17:p.mood17};sign27(w,parent,club,p,pact);deposit28(w,club,p);modWorldDeals.reset17(p,modWorldRecruitment.minutes42(w,club,p,undefined,'now').role,club.id,w.year);club.roster.push(p);loanChange22(w);recordDeal(w,p,owner,club.id,terms.fee,'Huur');modWorldMarket.lost14(w,p,club);return true;
 }
 // Exercising an existing option changes the employer as well.
@@ -280,6 +281,7 @@ function exerciseOption(w,club,p,final=false){
  const summary=settle27(w,w.teams[l.owner],club,p,l.must28?'mandatory':'option');
  const seller=w.teams[l.owner],advance=l.purchase42?.advance||0,later=l.purchase42?.later||0;
  const deposit=deposit42(l);
+ modWorldMarket.cashDay44(w,club,due42(l)-later,seller);
  club.cash-=due42(l)-later;
  seller.cash+=l.option-advance-later;
  if(deposit)modWorldFinance.flow(club,'depot14',deposit);
@@ -330,7 +332,8 @@ function loanDestinations(w,id,share=1,withOption=false){
  return Object.values(w.teams).filter(t=>t!==team&&!banned(t,w.year)&&availablePlaces(w,t)>0&&hasLoanFixtures14(w,t,w.day,p.contract===1?halfLoanEnd42(w):undefined))
   .map(t=>{
    const fee=loanFee12(w,p,share,withOption,team,t);
-   if(t.cash<fee+modWorldFinance.dueNow42(w,t))return null;
+   // No separate cash veto on the lender's screen. The exact terms,
+   // including wage share, are checked by loanPermit11 below.
    const prospect=modWorldRecruitment.report9(w,t,p),depth=modWorldRecruitment.view14(w,t);
    const need=modWorldRecruitment.recruitmentNeed(t,depth);
    const {interest,place}=interest42(t,prospect,fee,need);
@@ -354,6 +357,7 @@ function lend(w,id,borrower,share=1,withOption=false,custom=null){
  if(!priced||!loanPermit11(w,t,p,priced).ok)return false;
  const fee=priced.fee;
  handoff12(w,owner,t,p,true);owner.roster.splice(owner.roster.indexOf(p),1);
+ modWorldMarket.cashDay44(w,t,upfront42(priced),owner);
  t.cash-=fee;owner.cash+=fee;p.loan={owner:owner.id,year:w.year,start:w.day,startsAtLoan:p.starts||0,fee,share,option:priced.option,...clauses42(priced)};
  deposit28(w,t,p);sign27(w,owner,t,p,pact);if(agreed17)p.loan.agreed17=agreed17;
  modWorldDeals.relations21.exit(w,owner,p,true);p.loan.paused17=p.mood17;modWorldDeals.reset17(p,modWorldRecruitment.minutes42(w,t,p,undefined,'now').role,t.id,w.year);t.roster.push(p);loanChange22(w);recordDeal(w,p,owner.id,t.id,fee,'Verhuur');
@@ -682,7 +686,12 @@ function tenant42(w,buyer,p,pact,terms,review){
  const support=plan.risk*plan.ambition+Math.tanh(Math.max(0,score)/8)*plan.insight;
  const extra=weekly>0?Math.max(0,-roomAfter)*52*fraction:0;
  const deficit=extra>after*support;
- const unfunded=due>Math.max(0,funds)||deficit;
+ // The secured line can fund an immediate ordinary rental, never a
+ // purchase deposit or a recurring salary. The line already reserves
+ // existing instalments. Other simultaneous bids still consume room.
+ const financing=due>0&&due>Math.max(0,funds)&&!terms.must28&&!terms.purchase42&&
+  buyer.cash<due+(review.held||0)&&modWorldFinance.bridgeRoom44(w,buyer,weekly)>=due+(review.held||0);
+ const unfunded=due>Math.max(0,funds)&&!financing||deficit;
  return {score:unfunded?-Infinity:score,loss,interest,burden,continuity,opportunity,resources,roomAfter,extra,unfunded};
 }
 // Compare a concrete loan with keeping this contract. The wage does not
@@ -815,7 +824,8 @@ function refundRoom44(w,p,by){
  const due=settlement42(w,l,by,true).net;
  if(due<=0)return true;
  const today=F.shortTerm42(w,parent);
- return F.round9(parent.cash-today.licence-today.arrears-F.dueNow42(w,parent))>=due;
+ const bill=F.round9(due+today.licence+today.arrears+F.dueNow42(w,parent));
+ return F.round9(F.bridgeRoom44(w,parent,wage(p)*(l.share??1),bill))>=bill;
 }
 function invite44(w,t,p,by){
  if(!negotiable44(w,t,p)||by===1&&!refundRoom44(w,p,by))return false;
@@ -848,7 +858,7 @@ function mutual42(w,t,p,side){
  const weeks=52*remaining42(w,p);
  const room=weeks*l.share*wage(p);
  const home=chances27(w,parent,p),chance=chances27(w,t,p);
- if(side===2)return (home>chance||q.gap>0||p.injuredUntil>w.day)&&parent.cash>=cost.net+room;
+ if(side===2)return (home>chance||q.gap>0||p.injuredUntil>w.day)&&modWorldFinance.bridgeRoom44(w,parent,wage(p)*(p.loan.share??1),cost.net+room)>=cost.net+room;
  const tenant=profile27(t);
  const saving=(cost.net+room)/Math.max(.001,wage(p)*weeks)-chance;
  const benefit=Math.max(q.gap,home-chance,saving*(1+tenant.finance),p.injuredUntil>w.day?1-chance:0);
@@ -873,6 +883,8 @@ function end27(w,t,p,side=0,closing=false,mutual=false,paid=false,consent=null){
  const result=settle27(w,parent,t,p,closing?'closing':mutual?'mutual':side===1?'recall':side===2?'return':'normal');
  if(side){
   const {refund,penalty,net}=settlement42(w,l,side,mutual);
+  if(net>0)modWorldMarket.cashDay44(w,parent,net,t);
+  if(net<0)modWorldMarket.cashDay44(w,t,-net,parent);
   parent.cash=modWorldFinance.round9(parent.cash-net);t.cash=modWorldFinance.round9(t.cash+net);
   modWorldFinance.flow(parent,'sales',-refund);modWorldFinance.flow(t,'signings',-refund);
   modWorldFinance.flow(parent,'term20',refund-net);modWorldFinance.flow(t,'term20',net-refund);
@@ -1120,13 +1132,16 @@ function reviewLoanOptions(w){
   if(controlled27(w,t.id)||!t.roster.some(p=>p.loan?.option!=null))continue;
   for(const p of t.roster){
    const l=p.loan;
-   if(l?.option==null||l.must28||l.purchase42||t.cash<l.option||!modWorldRecruitment.watchCover42(w,t)&&
+   if(l?.option==null||l.must28||l.purchase42||!modWorldRecruitment.watchCover42(w,t)&&
       !modWorldRecruitment.attention14(w,t,'optie/'+p.id)&&w.day<end16(w))continue;
    const d=modWorldRecruitment.depth12(w,t),risk=modWorldRecruitment.exposure14(w,t,d);
    const next=modWorldRecruitment.minutes42(w,t,p,undefined,'next').share;
    const usage=p.mood17?.eligible?modWorldDeals.rate17(p):0;
    const role=modWorldRecruitment.reserve14(w,t,p,d);
-   const cost=l.option/Math.max(1,t.cash);
+   const extra=(l.agreed17?.weekly??wage(p))-wage(p)*(l.share??1);
+   const capacity=modWorldFinance.bridgeRoom44(w,t,extra,l.option);
+   if(capacity<l.option)continue;
+   const cost=l.option/Math.max(1,capacity);
    const interest=(value(p)-l.option)/Math.max(1,l.option)+usage+
     role.value*.14+(risk.gap+next)*d.plan.insight-.7*cost*(1+d.plan.finance);
    if(interest<=0||l.agreed17?.willing===false)continue;

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soccer Stars Leagues · Onderzoek 2.44</title>
+<style>
+:root{--ink:#132e35;--dim:#4d6569;--sea:#006b5d;--rule:#cedcd9;--mint:#d6f2e7;--light:#eff4f1;--mustard:#eac67e;--red:#96371e;--nav:#0d2f37;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}body{margin:0;background:#f4f6f3;color:var(--ink);font:16px/1.58 system-ui,sans-serif}
+header{background:var(--nav);color:white;overflow:hidden}
+.frame,main,footer{max-width:1220px;margin:auto;padding:0 clamp(14px,4vw,48px)}
+.frame{position:relative;padding-block:29px 35px;isolation:isolate}
+.frame svg{position:absolute;width:480px;right:-25px;top:-35px;opacity:.34;transform:rotate(-13deg);z-index:-1}
+.brand,.label,small{font-size:.77rem;letter-spacing:.08em;font-weight:700;text-transform:uppercase}
+.brand{color:#8ce3c6;display:flex;align-items:center;gap:12px}
+.brand b{color:#172e35;background:var(--mustard);padding:3px 9px;border-radius:4px}
+h1,h2,h3,h4{line-height:1.2;letter-spacing:-.03em;overflow-wrap:anywhere}
+h1{font-size:clamp(2rem,4vw,3.8rem);margin:.42em 0 .24em;max-width:19ch}
+.frame p{color:#d5e7e5;margin:0;font-size:1.05rem}
+h2{font-size:clamp(1.48rem,3vw,2.1rem);margin:1.2em 0 .5em}
+h3{font-size:1.34rem;margin:1.65em 0 .65em}
+h4{font-size:1.08rem}p,li{max-width:84ch;overflow-wrap:anywhere}
+blockquote{border-left:4px solid var(--sea);padding-left:16px;margin-left:0}
+nav{position:sticky;z-index:5;top:0;background:white;box-shadow:0 2px 6px #19353510;border-bottom:1px solid var(--rule)}
+#nav{max-width:1220px;margin:auto;display:flex;overflow:auto;gap:7px;scrollbar-width:thin;padding:7px clamp(8px,3vw,40px)}
+#nav a{white-space:nowrap;padding:9px 13px;color:var(--dim);font-size:.94rem;text-decoration:none;font-weight:650;border-radius:6px;min-height:43px}
+#nav a[aria-current]{background:var(--nav);color:white}
+main{min-height:60vh}main>section{padding-bottom:25px}a{color:var(--sea);text-underline-offset:3px}
+code{font: .91em ui-monospace,monospace;overflow-wrap:anywhere}pre{overflow:auto}
+details,.panel{padding:18px 22px;background:white;border-radius:10px;border:1px solid var(--rule);margin:10px 0}
+details[open]{border-color:#86b4a9}
+summary{cursor:pointer;line-height:1.45;font-weight:640;overflow-wrap:anywhere}
+summary::marker{color:var(--sea)}
+details p:last-child{margin-bottom:0}
+input,select,button{padding:9px 11px;font:inherit;color:inherit;max-width:100%;border:1px solid #8da6a1;background:white;border-radius:6px;min-height:44px}
+button{color:white;background:var(--sea);font-weight:620;border:1px solid var(--sea);cursor:pointer}
+button.alt{color:var(--sea);background:white}
+button:hover{background:#164a4b;color:white}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #d47925;outline-offset:3px}
+label{font-size:.9rem;font-weight:600;display:grid;gap:3px;min-width:0}
+label>*{font-weight:450;font-size:1rem}
+.tools{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.tools label{flex:1 1 152px}.tools label.wide{flex:2 1 246px}
+.tools .ticks{display:flex;align-items:center;gap:6px;min-height:44px}
+.ticks input{width:20px;min-height:20px;accent-color:var(--sea)}
+.sub,.count,footer{color:var(--dim);font-size:.93rem}
+.count{font-variant-numeric:tabular-nums;margin:14px 0}
+.badge,.num{display:inline-block;font-size:.81rem;padding:3px 9px;margin:0 7px 4px 0;border-radius:4px;vertical-align:1px;background:var(--mint);color:#075443;letter-spacing:.01em}
+.num{color:var(--nav);background:var(--light);font-family:ui-monospace,monospace}
+.open{color:#784810;background:#ffedd2}.risk{color:var(--red);background:#ffe3d7}
+dl{margin:18px 0 0}dt{font-weight:700;color:var(--sea);margin-top:12px}dd{margin:2px 0;max-width:88ch;overflow-wrap:anywhere}
+.wrap{overflow:auto;border:1px solid var(--rule);border-radius:8px;max-height:min(67vh,680px);background:white;margin:1em 0 1.4em}
+table{width:100%;text-align:left;border-spacing:0;font-size:.921rem;font-variant-numeric:tabular-nums;line-height:1.47}
+th,td{padding:11px 14px;vertical-align:top;min-width:6.5rem;overflow-wrap:anywhere;border-bottom:1px solid #dce5e2}
+th{position:sticky;top:0;z-index:2;background:#143f46;color:#fff;cursor:pointer}
+td:first-child{color:#143f46;font-weight:660}
+tr:nth-child(even){background:#f1f6f4}tr:hover td{background:#e5f1ed}
+#dataTable td,#clubTable td{white-space:nowrap;min-width:4rem}
+#dataTable td.long{white-space:normal;min-width:min(23rem,70vw)}
+#clubTable tr td:nth-child(2){position:sticky;left:0;background:inherit}
+#clubTable tr{background:white}#clubTable tr:nth-child(even){background:var(--light)}
+#clubTable tr th:nth-child(2){left:0;z-index:3}
+article th{cursor:auto}article td:not(:first-child){min-width:9rem}
+article tbody td.prose{min-width:min(18rem,68vw)}
+article h2:not(:first-child){border-top:1px solid var(--rule);padding-top:1em}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:13px;margin:16px 0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:25px 0}
+.metrics div{border-top:3px solid var(--sea);background:white;padding:13px 15px;border-radius:0 0 8px 8px}
+.metrics b{display:block;font-size:clamp(1.48rem,2.6vw,2.1rem);line-height:1.3}
+.metrics span{font-size:.9rem;color:var(--dim)}
+.jump{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:15px 0}
+.jump a{display:block;background:white;padding:6px 12px;border:1px solid var(--rule);border-radius:6px;font-weight:620;font-size:.94rem}
+.pager{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+#chart svg{width:100%;display:block;max-height:254px}
+#chart h3{margin-top:0}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(23rem,100%),1fr));gap:15px;margin-top:12px}
+.compare h3{margin:.4em 0}
+.statline{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:.44em 0;border-bottom:1px solid #dfe7e4;font-size:.92rem}
+.statline span,.statline b{overflow-wrap:anywhere;min-width:0}
+.statline b{text-align:right;font-variant-numeric:tabular-nums}
+.compare h4{font-size:.87rem;font-weight:700;color:var(--sea);letter-spacing:.015em;text-transform:uppercase;margin:20px 0 5px}
+.playbook{padding-block:12px}
+.playbook summary{font-size:1.04rem}#chart b{font-size:.96rem}mark{background:#ffdf91;color:#3e3000}
+footer{padding-block:20px 36px;border-top:1px solid var(--rule)}
+[hidden]{display:none!important}
+@media(max-width:720px){body{font-size:.969rem}.frame svg{opacity:.13}details,.panel{padding:13px 14px}.metrics{grid-template-columns:repeat(2,1fr)}.metrics div{padding:10px}.tools label,.tools button{flex-grow:1}.tools{gap:9px}table{font-size:.904rem}td,th{padding:9px 10px}#nav{scrollbar-width:none}#nav a{font-size:.87rem}.wrap{max-height:72vh}.frame{padding-block:20px 24px}summary .badge{display:table;margin-left:19px}}
+@media print{nav,.tools,.pager,button,.jump{display:none!important}.frame,header{background:white;color:black}.frame svg{display:none}.wrap{max-height:none;overflow:visible}table{font-size:8pt}td,th{min-width:0!important;white-space:normal!important;color:black;background:white;position:static}details{break-inside:avoid}body{background:white}}
+</style></head>
+<body>
+<header><div class="frame"><div class="brand">Soccer Stars Leagues <b>2.44</b></div>
+<h1>Clubbeleid over tien seizoenen</h1><p>272 clubs · 8 landen · van de eerste aftrap tot de opening van seizoen 11</p>
+<svg viewBox="0 0 490 340" fill="none" stroke="#77ccb1" stroke-width="2.5" aria-hidden="true"><rect x="4" y="4" width="482" height="332" rx="3"/><path d="M245 4v332M4 71h81v198H4m0-60h32v-78H4M486 71h-81v198h81m0-60h-32v-78h32M85 130a44 44 0 0 1 0 80M405 130a44 44 0 0 0 0 80"/><circle cx="245" cy="170" r="52"/><circle cx="245" cy="170" r="4" fill="#77ccb1"/><path stroke-dasharray="6 7" d="M128 216Q210 270 316 179T452 155"/><circle cx="316" cy="179" r="9" stroke="#ffdc9b" fill="#ffdc9b"/></svg></div></header>
+<nav aria-label="Onderdelen"><div id="nav"></div></nav>
+<main id="main">
+<noscript>Schakel JavaScript in voor de filters. De hoofdstukken blijven hieronder leesbaar.</noscript>
+<section id="overzicht">@@STATS@@<article>@@SUMMARY@@</article></section>
+<section id="controles"><h2>De 223 controlepunten</h2><p id="shift"></p><div id="checkTools"></div></section>
+<section id="prioriteiten"><h2>De 72 aanvullende vragen</h2><p>De 63 prioriteiten en negen eisen over krediet en financiële vrijheid zijn apart uitgewerkt. Bij iedere vraag staan de bestaande werking, het tekort, de ingreep, het bewijs en de grens van dat bewijs.</p><div id="priorityTools"></div></section>
+<section id="clubs"><h2>Clubregister</h2>
+<p>Elke regel volgt één club van opening tot opening. Bedragen zijn in euro’s. Een leeg veld betekent dat een waarde ontbreekt of niet van toepassing is. De eigen vijf staan los van de feitelijke opstelling.</p>
+<div id="clubTools"></div><div id="chart" class="panel"></div><div id="decisions"></div><div id="clubTable"></div></section>
+<section id="tabellen"><h2>Meetgegevens</h2><p>Zoek binnen de gekozen tabel of selecteer een kolom voor een precieze waarde. Klik op een kolomkop om te sorteren. De export bevat alle gevonden regels. Brede tabellen schuiven horizontaal.</p>
+<div id="dataTools"></div><div id="dataTable"></div></section>
+<section id="zoeken"><h2>Zoeken in het onderzoek</h2>
+<label>Woord, naam, club of controlenummer<input id="global" type="search" placeholder="Bijvoorbeeld Helmond Sport, M02 of roodstand"></label><p class="sub">Doorzoekt de hoofdstukken en alle beoordelingen. In Meetgegevens en Clubregister kun je ook zoeken in afzonderlijke meetregels.</p><p id="hits" role="status"></p><div id="results"></div></section>
+@@CONTENT@@
+</main>
+<footer>Soccer Stars Leagues 2.44 · Onderzoeksverslag · Alle gegevens in deze pagina werken offline. Bedragen staan in euro’s tenzij anders vermeld.</footer>
+<script id="numbers" type="application/json">@@JSON@@</script>
+<script>@@JS@@</script>
+</body></html>

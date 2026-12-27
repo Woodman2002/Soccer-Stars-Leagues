@@ -33,14 +33,18 @@ const action=(id,label,prominent=false)=>btn(id,label,prominent?'primary':'tiny'
 function notice(w,t,shortcut=false){
  if(w.custom||!t)return '';
  const q=report11(w,t);
- if(shortcut&&q.level<2&&!q.arrears&&!q.uncovered&&!q.deficit)return '';
+ if(shortcut&&q.level<2&&!q.arrears&&!q.uncovered&&!q.deficit&&!q.liquidity44?.shortage)return '';
  return btn((w.club===t.id&&!w.unemployed20?'go15:Geld:Toezicht':'toezicht11:club:'+esc(t.id)),
   symbol+'<span><small>Financieel toezicht · '+esc(t.name)+'</small><b>'+esc(q.title)+'</b>'+
-  (q.arrears?'<span>Loonachterstand · '+cash(q.arrears)+'</span>':q.deadline?'<span>Hersteltermijn tot '+stamp({year:w.year+Number(!!w.finished&&q.deadline<w.day),day:q.deadline})+'</span>':q.deficit?'<span>Geraamd kastekort · '+cash(q.deficit)+'</span>':'')+'</span><i>›</i>','notice11 '+severity(q));
+  (q.arrears?'<span>Loonachterstand · '+cash(q.arrears)+'</span>':q.liquidity44?.shortage?'<span>Nog te dekken · '+cash(q.liquidity44.shortage)+'</span>':q.deadline?'<span>Hersteltermijn tot '+stamp({year:w.year+Number(!!w.finished&&q.deadline<w.day),day:q.deadline})+'</span>':q.deficit?'<span>Geraamd kastekort · '+cash(q.deficit)+'</span>':'')+'</span><i>›</i>','notice11 '+severity(q));
 }
 const riskPanel=(w,t)=>notice(w,t);
 function collateral44(r){
- return (r.listed44?'<p>Van de '+r.listed44+' aangeboden spelers hebben er '+r.interest44+' actuele belangstelling. Een lagere vraagprijs vermindert de geraamde dekking met '+cash(r.discount44)+'. Belangstelling is geen bod.</p>':'')+
+ return (r.cancel44?amount('Terug bij opzegging bouw na kosten',r.cancel44)+
+  amount('Extra verkoopbaar na opzegging',r.freed44)+
+  '<p>De vergoeding neemt af tijdens de bouw. Na de helft vervalt het gewone opzeggingsrecht. Opzegging en verkoop zijn aparte besluiten.</p>':'')+
+  (r.stalled44?'<p>De wanbetaling is sinds de verplichte degradatie onafgebroken. De bond rekent de nog onverkochte spelers nu niet meer mee.</p>':'')+
+  (r.listed44?'<p>Van de '+r.listed44+' aangeboden spelers hebben er '+r.interest44+' actuele belangstelling. Een lagere vraagprijs vermindert de geraamde dekking met '+cash(r.discount44)+'. Belangstelling is geen bod.</p>':'')+
   (r.secured44?amount('Netto uit depot bij overdracht op dag '+r.delivery44,r.secured44)+
    '<p>De koper heeft gestort. Het bedrag komt alleen vrij bij de overdracht en is nu niet beschikbaar.</p>':'');
 }
@@ -49,7 +53,7 @@ function hearing43(r){
  return '<h3>Bij de licentiecontrole</h3>'+amount('Opeisbaar tekort',r.shortfall)+
   amount('Vorderingen en krediet',r.near+r.credit)+amount('Verkoopbare gebouwen',r.property)+
   amount('Geschatte netto spelerswaarde',r.players)+collateral44(r)+amount(r.annual?'Positieve exploitatieruimte':'Resterende vaste ontvangsten',r.receipts)+
-  amount('Mogelijke dekking',r.total)+amount('Tekort na afwikkeling',r.finalShortfall)+
+  amount('Mogelijke dekking',r.stalled44?r.total-r.players:r.total)+amount('Tekort na afwikkeling',r.finalShortfall)+
   '<p>De bond weegt mogelijke verkoopopbrengsten mee. Een koper, tijdige betaling en voldoende overblijvende spelers zijn onzeker. Premies voor een nog te keuren promotie tellen niet mee.</p>';
 }
 function estate11(x){
@@ -124,7 +128,7 @@ function recovery11(w,t,q){
  const stake=w.owner21?.portfolio?.[t.id];
  const issue=modWorldDeals.issue11(w,t);
  const arrangement=own&&q.shortfall>0&& !t.insolvent22?agree11(w,t):null;
- const trouble=q.shortfall||q.deficit||q.level>=2;
+ const trouble=q.shortfall||q.deficit||q.liquidity44?.shortage||q.level>=2;
  const controls=t.insolvent22||!trouble&&!own?'':(arrangement?.ok?action('toezicht11:quote:'+esc(t.id),'Regeling bekijken',true):'')+
   (own?action('go15:Eigendom:Organisatie','Kapitaal en krediet')+action('go15:Eigendom:Beleid','Clubbudgetten'):'')+
   (coach?action('go15:Geld:Contracten','Spelers en lonen')+action('go15:Bestuur:Accommodatie','Accommodatie'):own?action('go15:Eigendom:Spelers','Spelersmarkt'):'');
@@ -132,10 +136,10 @@ function recovery11(w,t,q){
  return '<section class="reg11">'+
   (stake?'<p>Je bezit <b>'+stake.pct+'%</b> van deze club. Bij faillissement vervallen je aandelen zonder vergoeding. De club kan je privérekening niet zelf aanspreken.</p>':'')+
   (trouble&&!t.insolvent22?'<h3>Herstelmogelijkheden</h3><p>'+
-   (q.restricted?'Voor opheffing moeten het achterstallige loon en de roodstand zijn betaald en de opeisbare termijnen gedekt zijn. De bond controleert dat vóór de volgende marktronde. ':'')+
+   (q.restricted?'Voor opheffing van een bestaande maatregel moeten het vervallen loon en de roodstand zijn betaald en de opeisbare termijnen gedekt zijn. De bond controleert dat vóór de volgende marktronde. ':'')+
    (q.arrears?'Openstaand loon blijft verschuldigd. ':'')+
    (q.deficit?'Verkoop spelers, verlaag de loonlast bij aflopende contracten en stel investeringen uit. ':'')+
-   (q.shortfall&&!q.deficit?'De verwachte inkomsten zijn nog niet beschikbaar om nu te betalen. ':'')+
+   (q.shortfall&&!q.deficit&&!q.liquidity44?.backed?'De verwachte inkomsten zijn nog niet beschikbaar om nu te betalen. ':'')+
    (own?'Je kunt zelf kapitaal storten.':coach?'Het bestuur beslist over financiering.':stake?'Alleen de meerderheidsaandeelhouder mag een regeling sluiten.':'')+'</p>':'')+
   (arrangement?'<p>'+(arrangement.ok?'De bank biedt '+cash(arrangement.amount)+' aan om het directe tekort op te vangen.':esc(arrangement.reason))+'</p>':'')+
   (issue?'<h3>Nieuwe aandelen</h3><p>De club zoekt '+cash(issue.cost)+' bij een minderheidsinvesteerder. Jouw belang kan van '+issue.held+'% naar '+issue.pct+'%. De volledige inleg gaat naar de club.</p>'+action('toezicht11:issue:'+esc(t.id),'Uitgifte beoordelen'):'')+
@@ -156,6 +160,41 @@ function deadline44(w,t,includeEntry=false){
    ' zonder deelname '+cash(entry.later?entry.absent.net:entry.absent.closing)+', met deelname '+
    cash(entry.later?entry.entered.net:entry.entered.closing)+'. De lopende contracten blijven gelden.</p>':'');
 }
+// Keep the bank balance, payment date and annual result separate.
+function profit44(h,t){
+ const b=h.club===t.id?h.finance:h.heritage42?.[t.id]?.ledger;
+ const n=h.profit44?.[t.id]??b?.balance9?.profit??
+  (t.ledger?.year===h.year&&!t.ledger.preEntry11?t.ledger.balance9?.profit:null);
+ return Number.isFinite(n)?n:null;
+}
+function liquidity44(w,t,q){
+ const x=q.liquidity44;
+ if(!x||t.insolvent22)return '';
+ const history=(w.history||[]).slice(0,3).map(h=>{
+  const result=profit44(h,t);
+  return amount('Resultaat boekjaar S'+h.year,result,result<0);
+ }).join('');
+ const until=x.day==null?'Afgesloten loonperiode':'Tot de loonronde op dag '+x.day;
+ const status=q.arrears?'Achterstallig loon':x.shortage?'Betalingen nog niet gedekt':q.cash<0&&x.backed?'Gedekte roodstand':x.backed?'Betalingen gedekt':'Dekking controleren';
+ const current=q.current44;
+ return '<section class="reg11 liquidity44"><h3>'+status+'</h3>'+
+  '<p>'+until+'. '+(q.arrears?'De club is al loon verschuldigd. ':x.shortage?'Een positief banksaldo kan te klein zijn voor de komende rekeningen. ':x.backed?'De verwachte dekking houdt rekening met de eerstvolgende verplichtingen. ':'')+
+   'De bond beoordeelt het herstelvermogen van deze club. Roodstand of verlies alleen leidt niet tot faillissement.</p>'+
+  amount('Vaste ontvangsten',x.receipts)+amount('Inbare termijnen',x.claims)+
+  amount('Lonen en andere verplichtingen',x.obligations)+amount('Saldo na deze betalingen',x.secured,x.secured<0)+
+  (x.shortage?amount('Nog te dekken',x.shortage,true):'')+
+  detail('Rekening-courant',amount('Extra ruimte boven de bankstand',x.line)+
+   (x.line?amount('Bankstand inclusief extra ruimte',x.room):'')+
+   '<p>'+(x.reason?esc(x.reason)+' ':'')+'De club betaalt 4% rente op jaarbasis over de werkelijke roodstand. Er komt geen geld bij op de rekening. Een nieuw loon, andere verplichting of sanctie kan de betaalruimte beperken.</p>',!!x.line)+
+  detail('Kan de club dit volhouden?',amount('Geraamde jaarmarge',x.structural,x.structural<0)+
+   amount('Voorzichtige eindkas na reserveringen',x.yearEnd44,x.yearEnd44<0)+
+   (x.bankEnd44!=null&&x.bankEnd44!==x.yearEnd44?amount('Zonder nog voorwaardelijke rechten',x.bankEnd44,x.bankEnd44<0):'')+
+   history+
+   '<p>De marge vergelijkt de verwachte inkomsten en lasten zonder de beginkas. Een negatieve raming wijst op risico als dit zo doorgaat. Een werkelijk verlies staat in het afgesloten boekjaar. De kas kan ook door een lening of investering veranderen.</p>'+
+   (current?amount('Mogelijke dekking bij tussentijdse beoordeling',current.total)+
+    (current.forced44?amount('Waarvan pas na gedwongen bouwstop en verkoop',current.forced44):'')+
+    '<p>Deze raming omvat ook nog onverkochte bezittingen. De opbrengst is onzeker en nog niet beschikbaar voor een aankoop.</p>':''),x.yearEnd44<0||!!current?.forced44)+'</section>';
+}
 function clubReport11(w,t){
  if(w.custom||!t)return '';
  const q=report11(w,t),r=ordered11((w.decisions11||[]).filter(x=>x.id===t.id)),estates=(w.estates22||[]).filter(x=>x.id===t.id);
@@ -171,10 +210,10 @@ function clubReport11(w,t){
  '<h2>'+symbol+esc(q.title)+'</h2><p>'+esc(q.reason)+'</p>'+measures11(q)+
  pair(micro('Clubkas',cash(q.cash),q.cash<0),micro('Loonachterstand',cash(q.arrears),q.arrears>0),micro('Direct tekort',cash(q.shortfall),q.shortfall>0),micro('Eindkas geraamd',cash(q.forecast),q.forecast<0))+
  deadline44(w,t,true)+plan11(q,w,t)+'</section>';
- return '<div class="dossier11">'+report+recovery11(w,t,q)+'<section class="reg11">'+
+ return '<div class="dossier11">'+report+liquidity44(w,t,q)+recovery11(w,t,q)+'<section class="reg11">'+
  detail('Loonbetalingen · S'+w.year,payroll,q.arrears>0)+
  detail('Dekking van betalingen',amount('Roodstand',q.overdraft)+amount('Vrije kas na lonen',q.available)+amount('Opeisbaar tekort',q.shortfall)+amount('Inbaar op korte termijn',q.near)+amount('Kredietruimte volgens de bond',q.credit)+amount('Ongedekt tekort',q.uncovered,q.uncovered>0)+
-  '<p>De bond trekt de verwachte kredietruimte en inbare vorderingen op korte termijn van het directe tekort af. De bank beoordeelt een aanvraag apart.</p>',q.uncovered>0)+
+  '<p>De bond onderzoekt termijnen, ontvangsten en krediet. Deze bedragen kunnen ook in de dekking tot de volgende loonronde zitten. Tel ze niet op. De bank beoordeelt een aanvraag apart.</p>',q.uncovered>0)+
  detail('Bezittingen en verplichtingen',costs)+
  detail('Vooruitzichten',amount('Vaste inkomsten en sponsoring',q.income)+amount('Terugkerende kosten',q.expenses)+amount('Ruimte na vaste lasten',q.recurring,q.recurring<0)+amount('Geraamde eindkas',q.forecast,q.forecast<0)+
   '<p>De ruimte na vaste lasten houdt ook rekening met al verdiende wedstrijdinkomsten en aflossingen. De geraamde eindkas telt vanaf de huidige kas alleen toekomstige ontvangsten en betalingen mee.</p>'+
@@ -185,5 +224,5 @@ function clubReport11(w,t){
   '<p>Bij faillissement verliezen aandeelhouders hun belang. Een zelf opgerichte club houdt op te bestaan.</p>'+
   '<p>Een oorspronkelijke club maakt het volgende seizoen een doorstart in de wachtkamer. Ze krijgt dan eenmalig zeven lokale semiprofs met een jaarcontract. Hun startrating ligt tussen 25 en 39, gemiddeld rond 32. De gewone loonregels gelden. Daarna regelt de club zelf verlengingen en vervangers.</p>')+'</section></div>';
 }
-return {deadline44,scale11,salary11,bindSalary11,disciplinaryList,notice,riskPanel,clubReport11,headline11,ordered11,record11,affected,agreement11,estate11};
+return {profit44,deadline44,scale11,salary11,bindSalary11,disciplinaryList,notice,riskPanel,clubReport11,headline11,ordered11,record11,affected,agreement11,estate11};
 })();

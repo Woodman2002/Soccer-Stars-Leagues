@@ -23,7 +23,7 @@ function position(w,club,p,group){
  const talent=p.age<=22&&growth>=9;
  const listed=modWorldDeals.canRelease11(w,club,p)&&(p.available20===w.year||
   (modWorldDeals.controls42(w,club)?publicAsk42(w,club,p)!=null:
-   p.mood17?.state===3||p.mood17?.request==='Transfer'||club.cash<0&&p.contract<=2&&!talent||
+   p.mood17?.state===3||p.mood17?.request==='Transfer'||club.cash<0&&!depth.backed44&&p.contract<=2&&!talent||
    surplus&&!talent&&p.joined17!==w.year&&cover.value<-(1-depth.plan.finance)));
  return {starter,surplus,talent,listed,growth,cover,depth,group};
 }
@@ -36,8 +36,8 @@ function leads42(w,t){
  const group=modWorldRecruitment.squad42(w,t,modWorldMarket.deferred14(w,t.id)?'window':0);
  for(const p of t.roster){
   if(!modWorldDeals.canRelease11(w,t,p))continue;
-  const {listed}=position(w,t,p,group);
-  if(listed||p.mood17?.state===3||p.mood17?.request==='Transfer'||p.contract===1&&(t.cash<0||p.mood17?.state>=2))
+  const {listed,depth}=position(w,t,p,group);
+  if(listed||p.mood17?.state===3||p.mood17?.request==='Transfer'||p.contract===1&&(t.cash<0&&!depth.backed44||p.mood17?.state>=2))
    rows.push({p,t,listed});
  }
  return rows;
@@ -244,7 +244,7 @@ function terms28(w,club,p,resale=0,buyer=null,pos=position(w,club,p)){
  const roleWeight=unit28((role+Number(starter)*3)/10);
  const affinity=bond28(w,club,buyer);
  const time=modWorldMarket.windowOpen(w)?1/(1+Math.max(0,(w.day<=26?26:end16(w))-w.day)):0;
- const pressure=Math.max(0,club.watch11?.shortfall||0,modWorldDeals.due20(w,club)-club.cash,-52*(d.wageRoom||0));
+ const pressure=Math.max(0,club.watch11?.shortfall||0,d.backed44?0:modWorldDeals.due20(w,club)-club.cash,-52*(d.wageRoom||0));
  const distress=pressure/(pressure+Math.max(1,modCorePlayers.valueFrom(quality(club))));
  const want=Number((p.mood17?.state===3||p.mood17?.request==='Transfer')||listed||surplus);
  const retention=(gap+need+Number(p.icon20===club.id)*4)*roleWeight*(.45+plan.ambition);
@@ -338,7 +338,7 @@ function acceptance28(w,t,p,buyer,o){
   const cover=Math.max(0,Math.min(x.floor,receipts||0));
   if(cover&&chance)xtra=chance*cover*(bonus/(bonus+cover));
  }
- const wait=o.flags?.split?(t.cash<=0?.17:.04)*(t.board20.finance+.4):0;
+ const wait=o.flags?.split?(t.cash<=0&&modWorldDeals.recoverySale11(w,t)?.17:.04)*(t.board20.finance+.4):0;
  const limit=clause28(p);
  const min=Math.min(limit,Math.max(x.floor?1:0,Math.round((x.floor-xtra)*(1+wait))));
  const ask=Math.min(limit,Math.max(min,Math.round((x.ask-xtra)*(1+wait))));
@@ -354,7 +354,8 @@ function ceiling28(w,t,report,d,need,other=0){
  const pressure=urgency28(w,d);
  const motive=(fit-other)*(.029+.036*plan.ambition)+.018*special+.026*improvement+.046*youth+
   .26*plan.confidence-.37*plan.finance+pressure*(.6+plan.ambition);
- const cash=Math.max(0,t.cash-modWorldDeals.due20(w,t)-(t.salaryDue22||0)-(t.playerDue11||0));
+ const funds44=modWorldRecruitment.spending44(t,d,w);
+ const cash=Math.max(0,funds44>t.cash?funds44:t.cash-modWorldDeals.due20(w,t)-(t.salaryDue22||0)-(t.playerDue11||0));
  const room=d.wageRoom??0;
  const needCash=52*Math.max(0,modCorePlayers.wage(report)-room);
  const exposure=needCash*(plan.finance+plan.insight)*(1-plan.risk);

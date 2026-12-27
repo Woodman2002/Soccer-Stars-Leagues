@@ -49,7 +49,7 @@ function reviewInterest(w){
   for(const p of w.free){
    if(w.offers.some(o=>o.id===p.id))continue;
    const proposal=modWorldDeals.proposal(w,seller,p,null,3);
-   if(!proposal?.willing||proposal.role<2||proposal.fee>seller.cash)continue;
+   if(!proposal?.willing||proposal.role<2||proposal.fee>modWorldFinance.bridgeRoom44(w,seller,proposal.weekly,proposal.fee))continue;
    const report=modWorldRecruitment.report9(w,seller,p);
    report.week17=proposal.weekly;
    const fit=modWorldRecruitment.recruitScore(seller,report,0,need);

@@ -74,20 +74,35 @@ const {overall,value}=modCorePlayers;
 const numeric={minAge:'Leeftijd vanaf',maxAge:'Leeftijd t/m',rating:'Rating vanaf',potential:'Potentieel vanaf',price:'Max. waarde (€)',contract:'Contract t/m (jaar)'};
 function detailedFilters(w,f){
  const select=(key,label,items)=>'<label>'+label+'<select data-market="'+key+'">'+options([['','Alle'],...items],f[key]||'')+'</select></label>';
- const clubs=Object.values(w.teams).filter(t=>t.id!==w.club).sort((a,b)=>a.name.localeCompare(b.name)).map(t=>[t.id,t.name]);
+ const clubs=[...Object.values(w.teams),...modWorldAbroad.schools42(w)].filter(t=>t.id!==w.club).sort((a,b)=>a.name.localeCompare(b.name)).map(t=>[t.id,t.name]);
  return '<div class="ssl-filter">'+select('nat','Nationaliteit',nations.map(n=>[n.c,n.n]).sort((a,b)=>a[1].localeCompare(b[1])))+
  select('division','Competitieniveau',[0,1,2,3,4].map(d=>[String(d),d===4?'Wachtkamer':'Divisie '+(d+1)]))+
- select('club','Club',clubs)+select('state','Status',[['ready','Beschikbaar'],['hurt','Geblesseerd'],['loan','Verhuurd'],['signed','Onder contract'],['free','Zonder contract'],['last','Aflopend contract'],['bid','Lopend bod'],['bench','Reserve'],['starter','Basisplaats']])+
+ select('club','Club',clubs)+select('state','Status',[['ready','Beschikbaar'],['hurt','Geblesseerd'],['loan','Verhuurd'],['signed','Onder contract'],['free','Zonder contract'],['last','Aflopend contract'],['bid','Lopend bod'],['bench','Geschatte reserve'],['starter','Geschatte basis']])+
  Object.entries(numeric).map(([k,label])=>'<label>'+label+'<input type="number" min="0" inputmode="numeric" placeholder="Alle" data-market="'+k+'" value="'+esc(k==='price'&&f[k]!=null?Math.round(f[k]*1000):f[k]||'')+'"></label>').join('')+'</div>';
 }
 function readDetail(root){
  return Object.fromEntries([...root.querySelectorAll('[data-market]')].filter(e=>e.value!=='').map(e=>[e.dataset.market,e.dataset.market==='price'?Number(e.value)/1000:e.value]));
 }
 function matchesDetail(w,p,owner,f){
- const t=w.teams[owner]||modWorldAbroad.employer42(w,owner),i=t?.roster.indexOf(p);
+ const t=w.teams[owner]||modWorldAbroad.employer42(w,owner);
  if(f.club&&f.club!==owner||f.nat&&p.nat!==f.nat||f.division!=null&&f.division!==String(t?.division))return false;
  if(f.minAge&&p.age<+f.minAge||f.maxAge&&p.age>+f.maxAge||f.rating&&modWorldMarket.guess20(w,p,"rating")[2]<+f.rating||f.potential&&modWorldMarket.guess20(w,p,"potential")[2]<+f.potential||f.price!=null&&value(modWorldRecruitment.report9(w,w.teams[w.club],p))>+f.price||f.contract&&p.contract>+f.contract)return false;
- return !f.state||({ready:!(p.injuredUntil>w.day||p.suspended20>w.day)&&!modWorldInternationalDuty.awayOnDuty(w,p),hurt:p.injuredUntil>w.day,loan:!!p.loan,signed:!!t&&!p.loan,free:owner==='free',last:!!t&&p.contract===1&&!p.loan&&!p.young42&&p.coverSlot==null,bid:w.preBids42?.some(o=>o.id===p.id&&o.to===w.club&&o.year===w.year)||w.offers.some(o=>o.id===p.id)||w.crossBids42?.some(o=>o.id===p.id&&o.to===w.club),bench:i>=5,starter:i>=0&&i<5})[f.state];
+ if(f.state==='bench'||f.state==='starter'){
+  // A new arrival is appended to the roster. Rank professional players
+  // by the same reported rating displayed in this search, not by storage
+  // order, actual hidden skills or another employer's private promises.
+  if(!t||p.young42||!t.roster.includes(p))return false;
+  const level=modWorldMarket.guess20(w,p,'rating')[2];
+  let ahead=0;
+  for(const x of t.roster){
+   if(x===p||x.young42)continue;
+   const other=modWorldMarket.guess20(w,x,'rating')[2];
+   if(other>level||other===level&&x.id.localeCompare(p.id)<0)ahead++;
+   if(ahead===5)break;
+  }
+  return (ahead<5)===(f.state==='starter');
+ }
+ return !f.state||({ready:!(p.injuredUntil>w.day||p.suspended20>w.day)&&!modWorldInternationalDuty.awayOnDuty(w,p),hurt:p.injuredUntil>w.day,loan:!!p.loan,signed:!!t&&!p.loan,free:owner==='free',last:!!t&&p.contract===1&&!p.loan&&!p.young42&&p.coverSlot==null,bid:w.preBids42?.some(o=>o.id===p.id&&o.to===w.club&&o.year===w.year)||w.offers.some(o=>o.id===p.id)||w.crossBids42?.some(o=>o.id===p.id&&o.to===w.club)})[f.state];
 }
 function followNote(w,owner,p){
  const last=w.watchlist?.find(q=>q.id===p.id);

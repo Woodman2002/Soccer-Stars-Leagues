@@ -23,7 +23,19 @@ with sync_playwright() as pw:
     undo=page.locator('#editTools17 [data-edit17=undo]')
     touch=Touch(page)
     state=lambda: slots.evaluate_all("ns=>ns.map(n=>[n.style.left,n.style.top])")
-    page.evaluate("""()=>{window.trace=[];for(const e of ['pointerup','pointercancel','click','touchend'])document.addEventListener(e,v=>trace.push([v.type,v.target.dataset.edit17||v.target.dataset.slot,v.timeStamp]),true)}""")
+    page.evaluate("""()=>{window.trace=[];
+        window.cancel44=[];
+        document.addEventListener('pointercancel',() => cancel44.push(
+          Array.from(document.querySelectorAll('#formation [data-slot]'),n=>[n.style.left,n.style.top])));
+        for(const e of ['pointerup','pointercancel','click','touchend'])document.addEventListener(e,v=>trace.push([v.type,v.target.dataset?.edit17||v.target.dataset?.slot,v.timeStamp]),true)}""")
+    # CDP can return before the browser delivers the cancel. Inspect the
+    # position at the event itself, after bubbling from the board.
+    cancelled=0
+    def check_cancel(expected):
+        global cancelled
+        cancelled+=1
+        page.wait_for_function('n=>cancel44.length>=n',arg=cancelled,timeout=2000)
+        assert page.evaluate('n=>cancel44[n-1]',cancelled)==expected
     for width,height in [(320,568),(360,800),(390,844)]:
         page.set_viewport_size(dict(width=width,height=height))
         board.evaluate("e=>e.scrollIntoView({block:'center',behavior:'instant'})")
@@ -34,6 +46,7 @@ with sync_playwright() as pw:
             first=center(slots.first)
             end=(first[0],first[1]-26)
             touch.drag(first,end,'Cancel')
+            check_cancel(original)
             assert state()==original
             touch.drag(first,end)
             assert state()!=original
@@ -66,6 +79,7 @@ with sync_playwright() as pw:
         pos=center(undo)
         touch.send('Start',pos)
         touch.send('Cancel')
+        check_cancel(two)
         assert state()==two
         touch.send('Start',pos)
         touch.send('End')

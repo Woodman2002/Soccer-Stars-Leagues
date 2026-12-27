@@ -16,6 +16,15 @@ function rounds(ids,twice=true){
  }
  return twice?out.concat(out.map(p=>p.map(([x,y])=>[y,x]))):out;
 }
+// Both sides lose a double default, even though its recorded score is
+// 0–0. Use the same result for form, objectives and financial forecasts.
+function result44(f,side){
+ return f.forfeit14?.double?-1:Math.sign(f.sc[side]-f.sc[1-side]);
+}
+function points44(f,side){
+ const result=result44(f,side);
+ return result>0?3:result===0?1:0;
+}
 function table(ids,fixtures,teams,domestic=false,year){
  const rows=Object.fromEntries(ids.map(id=>[id,{id,gp:0,w:0,d:0,l:0,gf:0,ga:0,pts:0}]));
  if(domestic)for(const id of ids){
@@ -660,5 +669,5 @@ function updateEurope(w){
  if(points){w.co.push(points);w.co=w.co.slice(-5)}
  w.entries=entries;
 }
-return {registrationBudget43,waitRounds42,qualifying28,reseat11,completeField11,registrationGap42,eligible22,registrationOpen42,registration22,enrol22,waitSetup21,waitOrder21,resolve21,decided21,settle21,customTies21,domesticTies21,afterDomestic,cupDays,divName,division,drawGroups,euDays,europeContribution,euros,fixture,initialCo,leagueDays,pairs,ranking,rounds,setupSeason,slots,standings,table,tickets,updateEurope};
+return {result44,points44,registrationBudget43,waitRounds42,qualifying28,reseat11,completeField11,registrationGap42,eligible22,registrationOpen42,registration22,enrol22,waitSetup21,waitOrder21,resolve21,decided21,settle21,customTies21,domesticTies21,afterDomestic,cupDays,divName,division,drawGroups,euDays,europeContribution,euros,fixture,initialCo,leagueDays,pairs,ranking,rounds,setupSeason,slots,standings,table,tickets,updateEurope};
 })();

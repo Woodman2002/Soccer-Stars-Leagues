@@ -1,8 +1,10 @@
 // The shipped worker has no audit dependency. Read quotes and actual outcomes,
 // never propose a transfer, read future injury dates for AI or draw randomness.
+import {journal44} from './posten44-audit.mjs';
 import {appendFileSync} from 'node:fs';
 import {gzipSync} from 'node:zlib';
-export function observeContinuity({licence,competitions,finance,players,facilities:G,deals},w,dir){
+export function observeContinuity({licence,competitions,finance,players,facilities:G,deals,loans},w,dir){
+ const journal=deals&&journal44({licence,finance,deals,loans},w,dir);
  const records=[],last=new Map(),evidence=new Map();
  // Keep the compact longitudinal table compatible. The secondary time line
  // captures rejected requests, counterfactuals and the terms immediately
@@ -69,6 +71,7 @@ export function observeContinuity({licence,competitions,finance,players,faciliti
   };
  }
  function record(stage){
+  journal?.snapshot(stage);
   for(const t of Object.values(w.teams)){
    if(stage==='opening')documents(t);
    const current=t.roster.filter(p=>p.contract>0&&p.coverSlot==null&&p.loan?.owner!==t.id);
@@ -105,6 +108,7 @@ export function observeContinuity({licence,competitions,finance,players,faciliti
   };
  }
  function flush(){
+  journal?.flush();
   for(const [year,rows] of evidence)appendFileSync(dir+'/herstel-'+year+'.jsonl.gz',
    gzipSync(rows.join('\n')+'\n',{level:1}));
   evidence.clear();

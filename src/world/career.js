@@ -755,6 +755,7 @@ function* calendarSteps(w,options,parallel){
    hall32.endMonth(w);
    if(w.day>=end16(w)){
     if(w.fixtures.some(f=>!f.sc))throw Error('Er staat nog een wedstrijd open.');
+    modWorldLicence.closingBids44(w);
     for(const o of w.offers)modWorldMarket.logBid(w,o,'Verlopen');
     for(const item of modWorldIncoming.all28(w))modWorldMarket.logBid(w,item,'Verlopen');delete w.inbox28;delete w.news28;delete w.tenders28;for(const t of Object.values(w.teams))delete t.search28;
     const owned=w.teams[w.owner21?.active];
@@ -842,6 +843,10 @@ function newSeason(w,destination=null){
  const archive=w.history[0];
  for(const t of Object.values(w.teams)){
   const b=t.ledger,r=archive.clubs[t.id];
+  // Cash is not net income. Keep the final equity-based result without
+  // changing the seven legacy fields or creating a sporting record.
+  if(b?.year===w.year&&!b.preEntry11&&Number.isFinite(b.balance9?.profit))
+   (archive.profit44??={})[t.id]=b.balance9.profit;
   if(!r&&(t.withdrawn22===w.year||b?.year!==w.year))continue;
   const money=[b.closing,b.payroll,b.europe,b.sales||0,b.signings||0,b.rescue||0,b.investor||0];
   if(r)r.money=money;
@@ -963,7 +968,11 @@ const talent29=(()=>{
   const guidance=modWorldFacilities.weighted(season,t,'academy',m=>m<0?-.014*a:m>0?.05+.006*a:0);
   const education=t.outside42?t.education42:a?clamp(.039*a+guidance+.022*modWorldFacilities.effective(t,'training')+.0027*coach.youth+.0012*coach.social,0,1):0;
   const recent=t.alumni29;
-  const path=recent?(recent.played+.5)/(recent.promoted+1):.5;
+  // Overseas teams have no official domestic fixtures. Measure their
+  // opportunities on the same playing dates used to estimate experience.
+  // Some old registrations omit an own graduate signed after a free spell.
+  const used=(t.outside42?recent?.estimatedUse44:recent?.played)||0;
+  const path=(used+.5)/(Math.max(used,recent?.promoted||0)+1);
   return {reach,education,path,sc,a,coach}
  }
  function stat(t,key,n=1){
@@ -973,7 +982,7 @@ const talent29=(()=>{
  function graduate(w,t,p){
   if(!p.school29||p.school29[4]||p.free20==null)return;
   p.school29[3]=w.year;p.school29[4]=t.id;p.school29[6]=overall(p);
-  const origin=w.teams[p.school29[0]];
+  const origin=school42(w,p.school29[0]);
   if(origin)stat(origin,'trialContracts');
   if(origin===t)stat(t,'promoted');
   else{stat(t,'other');if(origin)stat(origin,'lost')}
@@ -984,10 +993,20 @@ const talent29=(()=>{
    p.school29[5]=true;stat(t,'played')
   }
  }
+ function schoolUse44(t,p,minutes){
+  if(!t.outside42||!(minutes>0)||p.school29?.[0]!==t.id||p.school29[4]!==t.id)return;
+  // As in priorJobs42, accumulate the chance of at least one selection.
+  // Marginal shares are not a full appearance. A transfer or a loan
+  // cannot award the original school any additional playing time.
+  const old=p.schoolUse44||0;
+  p.schoolUse44=old+(1-old)*clamp(minutes/90,0,1);
+  const recent=t.alumni29??={promoted:0,played:0};
+  recent.estimatedUse44=(recent.estimatedUse44||0)+(p.schoolUse44-old);
+ }
  function sale(w,p,from,fee){
-  if(fee>0&&p.school29?.[0]===from&&p.school29[4]===from&&w.teams[from]){
-   stat(w.teams[from],'sales',fee);stat(w.teams[from],'sold');
-  }
+  if(!(fee>0)||!from||p.school29?.[0]!==from||p.school29[4]!==from)return;
+  const origin=school42(w,from);
+  if(origin){stat(origin,'sales',fee);stat(origin,'sold')}
  }
  function production(w,t,cohort){
   const x=staff(t,w);
@@ -1152,16 +1171,27 @@ const talent29=(()=>{
   const x=staff(t);
   return roll(w.seed,w.year,t.id,origin.id,'regio')<=(origin.country===t.country?.4+.55*x.reach:.08+.52*x.reach)&&discovery(w,t,origin,p,x)
  }
- function ask(w,t,origin,p,weekly,years=p.contract||1){
-  const u=club.persona20(p),home=origin===t;
+ function indication44(w,t,origin,p,years){
+  const home=origin===t;
   // A club proposes the role it sees. The player independently estimates
   // his path. Neither pay nor sporting value is copied from the school.
   const report=home?p:modWorldRecruitment.report9(w,t,p);
   const plan=modWorldRecruitment.minutes42(w,t,report,undefined,w.finished||w.day>=164?'next':'now');
   const q=club.proposal(w,t,p,origin,years,plan.role,'academy');
+  return {report,plan,q}
+ }
+ function ask(w,t,origin,p,weekly,years=p.contract||1){
+  return assess44(t,origin,p,weekly,years,indication44(w,t,origin,p,years))
+ }
+ function assess44(t,origin,p,weekly,years,{plan,q}){
   if(!q)return {club:t.id,years,weekly,fee:0,role:plan.role};
+  const u=club.persona20(p),home=origin===t;
   weekly??=q.weekly;
-  const income=club.package42(t,p,{...q,weekly});
+  // Only a new proposal may change the signing bonus. An older save has
+  // no archived amount. Reassess the player's role and willingness today.
+  const bid=p.race29?.offers.find(o=>o.club===t.id&&o.weekly===weekly&&o.years===years);
+  const fee=bid?.fee??q.fee;
+  const income=club.package42(t,p,{...q,weekly,fee});
   const education=staff(t);
   const exposure=education.path*.55*u.pro;
   const abroad=t.country!==origin.country&&(t.code||league[t.country])!==p.nat;
@@ -1171,7 +1201,7 @@ const talent29=(()=>{
   const wait=staff(origin).education*u.patience*(p.age<20?.6:.15);
   const score=income.score+exposure-relocation-wait+.12*u.security;
   const minimum=-.23-.34*u.security+.12*u.ambition;
-  return {club:t.id,role:q.role,years,weekly,fee:q.fee,score,minimum,home,
+  return {club:t.id,role:q.role,years,weekly,fee,score,minimum,home,
    reason:q.reason,accept:q.willing&&weekly>=q.minimum&&score>=minimum,
    route:plan.share,minutes:plan.minutes,credibility:plan.credibility,indication:q.weekly}
  }
@@ -1185,6 +1215,7 @@ const talent29=(()=>{
   if(reason)return reason;
   if(!t.outside42&&modWorldLoans.availablePlaces(w,t)<=0)return 'Alle rugnummers zijn bezet.';
   if(!Number.isInteger(q.years)||q.years<1||q.years>4||!Number.isFinite(q.weekly)||q.weekly<=0||q.weekly>100000||!Number.isSafeInteger(Math.round(q.weekly*1000)))return 'Controleer het weekloon en de looptijd.';
+  if(!Number.isSafeInteger(q.fee)||q.fee<0)return 'Controleer het tekengeld.';
   if(t.playerDue11||t.salaryDue22||t.watch11?.level>=3)return 'Los eerst de financiële problemen op.';
   if(t.outside42)return modWorldAbroad.canHire42(w,t,q)?'':'De buitenlandse opleider heeft onvoldoende contractruimte.';
   const permit=market.permitBid11(w,t,0,q.fee,q.weekly);
@@ -1210,7 +1241,7 @@ const talent29=(()=>{
    if(!error&&!q.accept){
     // Remember a declined package only at that desk. A rival that never
     // spoke to the pupil must remain able to act, even on the next day.
-    (p.refusals44??={})[t.id+'/'+q.years]=[q.weekly,q.years,q.role,Math.round(q.minutes||0)];
+    (p.refusals44??={})[t.id+'/'+q.years]=[q.weekly,q.years,q.role,Math.round(q.minutes||0),q.fee];
    }
    return !error&&q.accept?[q]:[];
   }).sort((a,b)=>b.score-a.score||roll(w.seed,w.year,p.id,a.club,'keuze')-roll(w.seed,w.year,p.id,b.club,'keuze'));
@@ -1265,7 +1296,7 @@ const talent29=(()=>{
   const decision=!open||quick?w.day:Math.min(end,w.day+2+Math.round(u.patience*3),w.day<=16?16:Infinity);
   const race=p.race29??={due:decision,offers:[]};
   race.due=Math.min(race.due,decision);
-  const item={club:t.id,weekly:q.weekly,years:q.years};
+  const item={club:t.id,weekly:q.weekly,years:q.years,fee:q.fee};
   if(delegated)item.coach42=t.boss20.id;
   else if(!ai)item.owner42=true;
   if(old){delete old.coach42;Object.assign(old,item)}else race.offers.push(item);
@@ -1322,7 +1353,7 @@ const talent29=(()=>{
    if(!proposal)continue;
    const q=proposal.q,tried=p.refusals44?.[t.id+'/'+term];
    if(tried&&q.weekly===tried[0]&&q.years===tried[1]&&q.role===tried[2]&&
-      Math.round(q.minutes||0)===tried[3])continue;
+      Math.round(q.minutes||0)===tried[3]&&(tried[4]==null||q.fee===tried[4]))continue;
    return proposal;
   }
  }
@@ -1331,12 +1362,12 @@ const talent29=(()=>{
   const ours=race?.offers.find(o=>o.club===t.id);
   const informed=origin===t?race?.offers.filter(o=>o.notice===2)||[]:[];
   const shared=Math.max(0,...informed.map(o=>o.weekly));
-  const terms=ask(w,t,origin,p,undefined,years);
+  const quote=indication44(w,t,origin,p,years),terms=quote.q;
+  if(!terms)return;
   // Price this job independently. Matching every personal quote by the
   // same factor would silently cancel a player's concessions for minutes,
   // coaching or familiar surroundings when comparing two actual offers.
-  const report=t===origin?p:modWorldRecruitment.report9(w,t,p);
-  const r=overall(report),role=terms.role,band=Math.round(r/5);
+  const r=overall(quote.report),role=terms.role,band=Math.round(r/5);
   const base=w.labour11?.[r]||modCorePlayers.scale11(r);
   const peers=w.labour42?.jobs?.[band+'/'+Math.floor(role/2)]||0;
   const nearby=t.roster.filter(x=>!x.young42&&x.week17>0&&!x.loan&&Math.abs(overall(x)-r)<=4&&Math.abs((x.mood17?.role??3)-role)<=1);
@@ -1348,7 +1379,7 @@ const talent29=(()=>{
   const offer=terms.weekly*Math.exp((.25+.35*plan.insight)*Math.tanh(Math.log(rate/terms.weekly)));
   const weekly=round(Math.max(shared*(.75+.3*plan.risk),offer));
   if(ours&&ours.weekly>=weekly)return;
-  const q={...terms,weekly};
+  const q=assess44(t,origin,p,weekly,years,quote);
   if(!talent29.blocked(w,t,origin,p,q,human(w,t)))return {t,origin,p,q};
  }
  // An agent can contact a known club. Gather responses against the same
@@ -1777,5 +1808,5 @@ const talent29=(()=>{
   return {risk:Math.pow(years,1.52)*uncertainty*Math.exp(personal-.95*proposal-.44*contacts),proposal,contacts}
  }
 
- return {enquiry44,approach42,conclude,scope42,capacity42,orders42,cancel42,takeScouts42,leaveScouts42,authorized42,delegated42,delegate42,approval42,pending42,level,overhead,staff,jobOutlook,graduate,firstGame,sale,production,entry,education42,entry42,route42,intake,list,locate,prospects,seen,ask,blocked,offer,wanted,review,finishReplies42,aiObserve,reviewAI,prior,quote,pay,start,complete,inspect,longWatch,tracking,fit,filter,sourceOf,grades};
+ return {enquiry44,approach42,conclude,scope42,capacity42,orders42,cancel42,takeScouts42,leaveScouts42,authorized42,delegated42,delegate42,approval42,pending42,level,overhead,staff,jobOutlook,graduate,firstGame,schoolUse44,sale,production,entry,education42,entry42,route42,intake,list,locate,prospects,seen,ask,blocked,offer,wanted,review,finishReplies42,aiObserve,reviewAI,prior,quote,pay,start,complete,inspect,longWatch,tracking,fit,filter,sourceOf,grades};
 })();

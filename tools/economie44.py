@@ -163,11 +163,21 @@ for y in range(1,end+1):
             event=e['event']
             if event=='review':
                 report=e['report'];credit=e['credit'];assets=report['recovery43']
+                liquid=report.get('liquidity44') or {}
                 assessments.append(dict(**common,dag=e['day'],toezicht=e['watch'],kas=euros(e['cash']),
                     loon_open=euros(e['players']+e['coach']),opeisbaar=euros(e['due']),tekort=euros(report['shortfall']),
                     vrij=euros(report['available']),onafgedekt=euros(report['uncovered']),krediet=euros(credit.get('amount',0)),
                     bank=credit.get('reason') or 'beschikbaar',invorderbaar=euros(report['near']),gebouwen=euros(assets['property']),
                     spelers=euros(assets['players']),overdraagbaar=','.join(e.get('expendable',[])),
+                    bouwdepot=public_figure(assets,'cancel44'),vrijkomend_gebouw=public_figure(assets,'freed44'),
+                    gedwongen_stop=public_figure(report.get('current44') or {},'forced44'),
+                    dekking_tussentijds=public_figure(report.get('current44') or {},'total'),
+                    gedekt=int(liquid['backed']) if liquid else None,eerste_loondag=liquid.get('day'),
+                    vaste_inkomsten=public_figure(liquid,'receipts'),tijdig_inbaar=public_figure(liquid,'claims'),
+                    verplichtingen=public_figure(liquid,'obligations'),ruimte_na_loon=public_figure(liquid,'secured'),
+                    kredietlijn=public_figure(liquid,'line'),kredietreden=liquid.get('reason'),
+                    jaarmarge=public_figure(liquid,'structural'),na_reserveringen=public_figure(liquid,'yearEnd44'),
+                    na_voorwaardelijk=public_figure(liquid,'bankEnd44'),overig_vast=public_figure(liquid,'outstanding'),
                     aangeboden=assets.get('listed44'),actieve_belangstelling=assets.get('interest44'),
                     correctie_vraagprijs=public_figure(assets,'discount44'),netto_depot=public_figure(assets,'secured44'),
                     dag_overdracht=assets.get('delivery44') or None,dekking_jaar=euros(assets['total']),
@@ -244,6 +254,13 @@ for y in range(1,end+1):
             afwikkeling=total('writeoff22 rescue'),slot_berekend=closing,slot=v('closing'),verschil=v('closing')-closing,
             na_grens=euros(nextclub['cash']),nog_betalen=euros(b['balance9'].get('due',0)),nog_ontvangen=euros(b['balance9'].get('claim',0))))
         audit=entity.get('review43') or (judgement or {}).get('review43') or {}
+        eligible=public_figure(audit,'eligible44')
+        usable=public_figure(audit,'supported44' if audit.get('stalled44') else 'players') or 0
+        if eligible is None and audit:
+            eligible=euros(audit['total']-audit['players'])+usable
+        if audit:
+            assert eligible==euros(audit['total']-audit['players'])+usable,(y,c,eligible,audit)
+            assert not audit.get('market44') or sum(euros(k['extra']) for k in audit['market44'])==euros(audit['supported44'])
         review=[x for x in obs if x['event']=='review']
         shortages=[e for e in review if e['report']['shortfall']>0]
         periods=[x for x in (overdue['spelers_eerste'],overdue['trainer_eerste']) if x is not None]
@@ -255,6 +272,9 @@ for y in range(1,end+1):
             laagste_dag=lowest[1],verbod_open=int(start[8]>=6),verbod17=int(reg[8]>=6),verbod=int(max(actions)>=6),
             toezicht=int(max(actions)>=2),zwaarste=max(actions),eerste_signaal=next((x[1] for x in r if x[8]>0),None),
             loon_te_laat=int(bool(periods)),eerste_loon=min(periods,default=None),**overdue,
+            resultaat=public_figure(b['balance9'],'profit'),debetrente=v('interest'),hercontrole=len(review),
+            gedekt_rood=int(any(e['cash']<0 and (e['report'].get('liquidity44') or {}).get('backed') for e in review)),
+            tekort_positief=int(any(e['cash']>0 and (e['report'].get('liquidity44') or {}).get('shortage',0)>0 for e in review)),
             beschikbaar_krediet=sum(bool(e['credit'].get('ok')) for e in shortages),toetsen_tekort=len(shortages),
             opbrengst=earnings,kosten=operating,gewoon=ordinary,gewoon_opbouw=ordinary+paid-booked,transfer=market,
             verkoop=v('sales'),verkoop_nodig=int(v('sales')>0 and v('closing')>=0 and v('closing')-v('sales')<0),
@@ -265,10 +285,15 @@ for y in range(1,end+1):
             afwijking_zonder_prijs=euros(outlook['error'])-v('prizes')+euros(outlook.get('euro',0)) if outlook else None,
             loon_verschuldigd=booked,loon_betaald=paid,loonverschil=pay_gap,jaarbesluit=status,
             toets=public_figure(audit,'shortfall'),dekking=public_figure(audit,'total'),contractrechten=public_figure(audit,'players'),
+            bouwdepot=public_figure(audit,'cancel44'),vrijkomend_gebouw=public_figure(audit,'freed44'),
+            gedwongen_stop=public_figure(audit,'forced44'),stagnerend=int(bool(audit.get('stalled44'))),
+            dekking_na=public_figure(audit,'finalCoverage44'),toelaatbaar=eligible,bruikbare_rechten=usable if audit else None,
+            gesteund_recht=public_figure(audit,'supported44'),
+            getoetste_biedingen=', '.join(f"{z['id']} ({z['buyer']}) {euros(z['fee'])} bruto, {euros(z['net'])} netto, {euros(z['extra'])} extra" for z in audit.get('market44',[])),
             aangeboden=audit.get('listed44'),met_belangstelling=audit.get('interest44'),
             vraagprijs_correctie=public_figure(audit,'discount44'),overdracht=public_figure(audit,'secured44'),
             overdracht_dag=audit.get('delivery44') or None,
-            rechten_nodig=int(bool(audit and audit['total']>=audit['shortfall']>audit['total']-audit['players'])),
+            rechten_nodig=int(bool(audit and eligible>=euros(audit['shortfall'])>eligible-usable)),
             dagen_achter=audit.get('overdue'),failliet=int(status=='bankrupt'),dag=entity.get('day'),
             boedel=public_figure(entity,'claims11'),voldaan=public_figure(entity,'paid11'),open=public_figure(entity,'unpaid11'),
             nieuw_krediet=public_figure(entity,'loan'),boekslot=v('closing'),volgende_kas=euros(nextclub['cash']),
@@ -292,6 +317,8 @@ years=range(1,end+1)
 levels=['D1','D2','D3','D4','W']
 countries=sorted({x['land'] for x in yearly})
 for x in yearly:
+    prior=by.get((x['S']-1,x['id']),{})
+    x['verliesreeks']=1+(0 if prior.get('failliet') else prior.get('verliesreeks',0)) if (x['resultaat'] or 0)<0 else 0
     future=[by[y,x['id']] for y in range(x['S']+1,end+1)]
     x['volgende_problemen']=next((z['S'] for z in future if z['toezicht'] or z['loon_te_laat'] or z['failliet']),None)
     x['volgende_rood']=next((z['S'] for z in future if z['kortst']<0 or z['boekslot']<0),None)
@@ -437,6 +464,11 @@ def cashline(y):
     r=[x for x in ranked if x['S']==y]
     return [y,add(r,'kas'),median(x['kas'] for x in r),pct(add(r[:10],'kas'),add(r,'kas')),sum(x['kas']<0 for x in r),
             r[0]['club'],r[0]['kas'],r[-1]['club'],r[-1]['kas']]
+def liquidityline(y):
+    items=[x for x in yearly if x['S']==y]
+    return [y,sum(x['resultaat'] is not None for x in items),sum(x['verliesreeks']>0 for x in items),
+        sum(x['verliesreeks']>=2 for x in items),sum(x['boekslot']<0 for x in items),
+        sum(x['hercontrole']>0 for x in items),add(items,'gedekt_rood'),add(items,'tekort_positief')]
 def yearline(y):
     r=filtered(y)
     return [y,add(r,'loon_te_laat'),add(r,'toezicht'),add(r,'verbod'),sum(x['jaarbesluit']=='clear' for x in r),
@@ -483,7 +515,7 @@ example=max((x for x in fresh if x['volgende_rood']),key=lambda z:z['nood'],defa
 def by_amount(rows,key):
     return [mean(x[key] for x in rows),median(x[key] for x in rows)]
 def cost_trial():
-    return [[d['club'],d['S'],d['toets'],d['contractrechten'],d['aangeboden'],d['met_belangstelling'],
+    return [[d['club'],d['S'],d['toets'],d['bruikbare_rechten'],d['aangeboden'],d['met_belangstelling'],
       d['vraagprijs_correctie'],d['vervolg_verkoop'],d['volgende_duels'],d['volgende_uitspraak']]
       for d in based]
 def details(t):
@@ -502,6 +534,9 @@ parts=[
  f"De meetreeks omvat {len(yearly):,} clubjaren en {unique(yearly)} clubs tot en met S{end}. Alle bedragen zijn euro’s. Opening is de eerste ochtend. Toelating is de registratie na de beslissingen van dag 17. Duels zijn gespeelde clubwedstrijden. Een reglementaire uitslag telt apart. Onder toezicht betekent minimaal een waarschuwing op een meetmoment. Een oordeel bij de jaargrens staat in een aparte kolom. Geld bij een doorstart behoort aan een nieuwe rechtspersoon.",
  '## Elk seizoen afzonderlijk',
  table('S|Loon te laat|Toezicht|Verbod|Hersteld|Geen duel|Vastgoed verkocht|Failliet|Spelersloon opgebouwd|Spelersloon betaald',[yearline(y) for y in years]),
+ '## Verlies, kas en betaalruimte',
+ table('S|Bekend resultaat|Verlies|Tweede of later verliesjaar|Negatieve slotkas|Hercontrole|Gedekt rood bij controle|Positief met betaaltekort bij controle',[liquidityline(y) for y in years]),
+ 'De telling is per clubjaar. Verlies volgt uit de verandering van het eigen vermogen na correctie voor inbreng en uitkering. Na een doorstart begint een nieuwe reeks. Een onbekend resultaat onderbreekt de reeks. De slotkas komt rechtstreeks uit het geldboek. De laatste drie kolommen betreffen alleen de hercontroles bij bestaande aandacht, een termijn, roodstand of open loon. Een dossier kan in één jaar in beide laatste kolommen komen. De ene kolom vraagt een gedekte minstand, de andere een positief saldo dat met de tijdig inbare ontvangsten bij de eerstvolgende betalingen toch tekortschiet. Dit zijn waarnemingen tijdens de controle, geen telling van alle tijdelijke tekorten of daadwerkelijk opgenomen leningen. Zie herbeoordelingen44.csv voor de afzonderlijke bedragen en kredietredenen.',
  '## Verschil tussen de twee helften',
  table('Opening|Loon te laat|Alleen gespeeld|Verbod|Mediane kas|Clubs in beide helften|Rest in procentpunten',map(grade_stats,levels)),
  'In panel44.csv telt voor de vaste groep iedere club aan beide zijden even zwaar, ook als zij minder jaren op dat niveau uitkwam. Het resteffect is de verandering bij alle clubjaren min die bij dezelfde clubs. Dit omvat zowel wisseling van deelnemers als hun veranderde gewicht. landen44.csv bevat iedere combinatie van periode, land, niveau, openingsgroep of feitelijke indeling en wel of niet gespeeld. Het veld zonder deelname staat apart. Een club die na de eerste ochtend doorschuift kan in twee verschillende groepen staan.',
@@ -523,7 +558,8 @@ parts=[
   'Een positieve jaarafsluiting na noodverkoop met een later gemeten tekort kwam binnen de gemeten jaren niet voor.'),
  '### Wanneer gaf geschatte spelerswaarde de doorslag?',
  f"Bij {len(based)} jaarbeoordelingen bleef de club overeind met een tekort dat zonder geschatte spelersrechten groter was dan de dekking. Voor {len(continuing)} is een volledig volgend jaar bekend. In {sum((z['vervolg_verkoop'] or 0)<=0 for z in continuing)} daarvan werd dat hele volgende jaar geen verkoop- of verhuuropbrengst geboekt. Een positieve boeking bewijst geen tijdige verkoop van precies de getaxeerde speler. De laatste kolom volgt de club tot de eerstvolgende uitspraak of tot de reeksgrens.",
- table('Club|S|Tekort|Rechten|Aangeboden|Belangstelling|Vraagprijscorrectie|Volgend jaar verkocht of verhuurd|Duels daarna|Uitspraak S',
+ f"Bij {add(yearly,'stagnerend')} jaarbeoordelingen liep dezelfde wanbetaling na verplichte degradatie zonder verbetering door. Dan telt uitsluitend aanvullende onderbouwing per verkoopbaar spelersrecht. Bij {sum(bool(z['stagnerend'] and z['gesteund_recht']) for z in yearly)} van die beoordelingen ondersteunde een nog geldig slotbod de taxatie. clubjaren44.csv geeft de totale taxatie, de toegelaten waarde, de betreffende biedingen en de dekking na verplichte verkoop afzonderlijk. Een bod is geen ontvangst.",
+ table('Club|S|Tekort|Bruikbare rechten|Aangeboden|Belangstelling|Vraagprijscorrectie|Volgend jaar verkocht of verhuurd|Duels daarna|Uitspraak S',
        cost_trial()) if based else 'Geen zaak met uitsluitend deze afhankelijkheid.',
  '## Spreiding in de clubkassen',
  table('Opening|Totaal|Mediaan|Top 10 in %|Negatief|Hoogste|Bedrag|Laagste|Bedrag',[cashline(y) for y in range(1,end+2)]),
@@ -544,7 +580,7 @@ parts=[
         for x in yearly if not x['duels'] or x['jaarbesluit']=='refuse']) if refused or no_games else 'Er is geen clubjaar zonder duel of met geweigerde hogere licentie.',
  '## Uitspraken',
  table('S|Club|Dag|Eerste signaal|Eerste loon open|Opeisbaar|Dekking|Boedel|Open|Nieuw krediet|Aantal na grens',
-       [[x['S'],x['club'],x['dag'],x['eerste_signaal_club'],x['eerste_loon_club'],x['toets'],x['dekking'],x['boedel'],x['open'],x['nieuw_krediet'],x['volgende_bezetting']]
+       [[x['S'],x['club'],x['dag'],x['eerste_signaal_club'],x['eerste_loon_club'],x['toets'],x['toelaatbaar'],x['boedel'],x['open'],x['nieuw_krediet'],x['volgende_bezetting']]
        for x in failures]) if failures else 'Geen faillissement gemeten in deze reeks.'
 ]
 if (out/'kopie44.csv').exists():
@@ -568,7 +604,7 @@ if (out/'kopie44.csv').exists():
             best=max(actions,key=lambda z:(int(z['kopie_dag']),int(z['na_voorstel'] or -10**12)),default=None)
             start=by[c['S'],c['id']]
             parts.extend(['### '+c['club']+' in S'+str(c['S']),
-                f"Het jaar begon met € {fmt(start['kas'])} en {start['omvang']} spelers. Op d17 waren er {start['fit17']} fit. De club speelde {start['duels']} duels. De gewone exploitatie op basis van opgebouwd loon was € {fmt(start['gewoon_opbouw'])}. De vroegste waargenomen achterstand binnen deze rechtspersoon lag op {c['eerste_loon_club'] or 'geen geregistreerde datum'}. Bij de uitspraak stond € {fmt(c['toets'])} tegenover € {fmt(c['dekking'])} geschatte dekking. De uiteindelijke boedel was € {fmt(c['boedel'])}.",
+                f"Het jaar begon met € {fmt(start['kas'])} en {start['omvang']} spelers. Op d17 waren er {start['fit17']} fit. De club speelde {start['duels']} duels. De gewone exploitatie op basis van opgebouwd loon was € {fmt(start['gewoon_opbouw'])}. De vroegste waargenomen achterstand binnen deze rechtspersoon lag op {c['eerste_loon_club'] or 'geen geregistreerde datum'}. Bij de uitspraak stond € {fmt(c['toets'])} tegenover € {fmt(c['toelaatbaar'])} toegelaten dekking. De uiteindelijke boedel was € {fmt(c['boedel'])}.",
                 f"Van {len(rows)} controles op eerdere kopieën voldeden {len(actions)} varianten buiten de inschrijvingsraming aan hun voorwaarden. "+
                  (f"Een laatste aangetroffen mogelijkheid was {best['keuze']} op d{best['kopie_dag']}. De geraamde slotruimte voor die keuze was € {fmt(int(best['geraamd_slot']))}. Na de keuze was dat "+('€ '+fmt(int(best['na_voorstel'])) if best.get('na_voorstel') else 'niet afzonderlijk berekend')+'. Uitvoerbaarheid van één maatregel bewijst geen duurzaam herstel of volledige selectie.' if best else 'In de onderzochte varianten is geen uitvoerbare maatregel aangetroffen.'),
                 follow_up(c)])

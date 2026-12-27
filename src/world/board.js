@@ -82,12 +82,12 @@ function clubObjective(w){
 }
 function boardReport(w){
  const t=w.teams[w.club],plan=clubObjective(w),rows=standings(w,t.country,t.division),rank=rows.findIndex(x=>x.id===t.id)+1;
- const games=w.fixtures.filter(f=>f.sc&&[f.h,f.a].includes(t.id)).sort((a,b)=>a.day-b.day),league=games.filter(f=>f.type==='league'||f.type==='wait'&&f.pool21);
- const played=league.length,pts=f=>{const i=Number(f.a===t.id);return f.sc[i]>f.sc[1-i]?3:f.sc[i]===f.sc[1-i]?1:0};
+ const games=w.fixtures.filter(f=>f.sc&&!f.withdrawn22&&[f.h,f.a].includes(t.id)).sort((a,b)=>a.day-b.day),league=games.filter(f=>f.type==='league'||f.type==='wait'&&f.pool21);
+ const played=league.length,pts=f=>modWorldCompetitions.points44(f,Number(f.a===t.id));
  const points=league.slice(-4).map(pts),forecast=budgetForecast(w,t),move=projected(w,t);
  const values={rank:played?rank:0,up:+move.up,stay:+(w.day>=161&&!move.down&&!!w.pyramid[t.country]&&(rank!==7||games.some(f=>f.type==='playoff')||t.division===3&&w.pyramid[t.country][4].length<2)),europe:+move.europe,
  points:rows[rank-1]?.pts||0,wins:league.filter(f=>pts(f)===3).length,home:league.filter(f=>f.h===t.id).reduce((s,f)=>s+pts(f),0),
- clean:league.filter(f=>!f.sc[Number(f.h===t.id)]).length,cup:games.filter(f=>f.type==='cup'&&f.winner===t.id).length,
+ clean:league.filter(f=>!f.forfeit14&&!f.sc[Number(f.h===t.id)]).length,cup:games.filter(f=>f.type==='cup'&&f.winner===t.id).length,
  continental:games.filter(f=>f.type==='euro'&&f.stage<3).reduce((s,f)=>s+pts(f),0),build:+(t.buildYear===w.year),youth:plan.count,
  gain:Math.round(forecast.closing-plan.opening),sales:t.flows?.sales||0};
  const goals=plan.goals.map(g=>{
@@ -100,7 +100,9 @@ function boardReport(w){
  const results=t.division===4?0:Math.round(clamp((plan.place-rank)*4.5,-25,23)*progress);
  const form=points.length?Math.round((points.reduce((s,n)=>s+n,0)/points.length-(1.4+(4.5-plan.place)*.17))*Math.min(5,played)):0;
  const objectives=goals.reduce((sum,g)=>sum+g.weight*(g.final?g.met?5:-4:g.met&&(!g.until||w.day>=162)&&played>=4?1:0),0);
- const pressure=played&&t.cash<0?-6:0;
+ // Treat an uncovered payment as pressure on confidence. A temporary
+ // overdraft that is already covered is not a breach of trust.
+ const pressure=played&&!w.custom?Math.round(-6*modWorldFinance.strain44(w,t))||0:0;
  const relations=played?Math.round(clamp(((t.support20??50)-50)*.14-t.roster.filter(p=>p.mood17?.state>=2).length*.9+(patience-.5)*Math.max(0,-results)*.38+(!w.history[0]?.unemployed20&&w.history[0]?.club===w.club?((w.history[0].board?.trust||50)-50)*.08:0),-12,9)):0;
  const agreements=played?Math.round((w.private21?.trust[t.id]||0)*progress):0;
  const trust=clamp(50+results+form+objectives+pressure+relations+agreements,5,99);

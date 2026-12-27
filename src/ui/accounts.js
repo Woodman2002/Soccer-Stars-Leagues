@@ -36,17 +36,24 @@ function debtCard10(w,t,manage=false){
  if(w.custom||!t)return '';
  const d=modWorldFinance.debt10(w,t),cap=manage&&modWorldFinance.human9(w,t)&&d.limit;
  const due=d.service+d.overdraftInterest;
+ const x=t.insolvent22||t.outside42||!w.strength?.[t.country]?null:modWorldFinance.bridgeLine44(w,t);
  const year=d.schedule[0]?.year??(t.bank10?.year===w.year&&t.bank10.closed?w.year+1:w.year);
  const overdue=(t.salaryDue22||0)+(t.playerDue11||0);
  return '<section class="bank10"><div class="privateHead10"><span>CLUBKREDIET</span><strong>'+esc(t.name)+'</strong></div>'+
   '<div class="privateSplit10"><div><small>Lening</small><b>'+cash(d.principal)+'</b></div><div><small>Roodstand</small><b'+(d.overdraft?' class="over10"':'')+'>'+cash(d.overdraft)+'</b></div></div>'+
+  (x&&(d.overdraft||overdue||x.shortage||x.line)?
+   '<details class="line44"'+(x.shortage||d.overdraft?' open':'')+'><summary>Rekening-courant · '+
+    (overdue?'loon open':x.shortage?'tekort verwacht':x.backed?'betalingen gedekt':'controleer de dekking')+'</summary>'+
+    label9('Saldo na betalingen'+(x.day!=null?' · dag '+x.day:''),cash(x.secured))+
+    label9('Ruimte boven het banksaldo',cash(x.line))+
+    '<p>'+(x.reason?esc(x.reason)+' ':'')+'Deze ruimte geeft geen storting. De bank beoordeelt nieuwe verplichtingen opnieuw. Bekijk Toezicht voor de betaaldagen en verdere dekking.</p></details>':'')+
   (due?'<div class="privateTotal10"><span>Raming eind S'+year+'</span><b>'+cash(due)+'</b></div><small>Rente en aflossing · al verwerkt in de kasprognose</small>':'')+
   (overdue?'<p class="unpaid10">'+cash(overdue)+' aan lonen staat nog open naast deze schuld.</p>':'')+
   (d.principal||d.overdraft||due?'<details><summary>Rente en aflossing · S'+year+'</summary>'+
     label9('Aflossing',cash(d.due))+label9('Leenrente',cash(d.interest))+label9('Roodstandsrente',cash(d.overdraftInterest))+
     '<p>Hiervan is '+cash(d.accrued+d.overdraftAccrued)+' rente opgebouwd. We rekenen vanaf vandaag met dezelfde lening en roodstand.</p></details>':'')+
   debtSchedule10(d)+
-  '<details><summary>'+(d.limit?'Kredietruimte · '+cash(d.limit):'Geen nieuw krediet')+'</summary>'+
+  '<details><summary>'+(d.limit?'Kredietruimte · '+cash(d.limit):'Geen nieuwe lening')+'</summary>'+
   (d.reason?'<p>'+esc(d.reason)+'</p>':'')+
   '<p>De club betaalt per seizoen 5,5% rente op de lening en 4% op de roodstand. Beide tellen per dag. De club lost jaarlijks 24% van de restschuld af, afgerond op € 1.000, plus € 1.000. De laatste aflossing is maximaal het openstaande bedrag.</p>'+
   '<p>Een lening verhoogt de kas en de schuld. Aflossing verlaagt beide. Alleen rente telt als kosten.</p>'+
@@ -383,8 +390,9 @@ function financesOf(w,team){
  return '<div class="metrics">'+metric('Clubkas',cash(team.cash))+metric('Spelreputatie',Math.round(team.prestige))+'</div>'+accounts(w,team)+
   (years.length?'<h3>Club door de jaren</h3>'+years.map(h=>{
    const [balance,wages,eu,income,fees,rescue,investment]=money(h);
+   const result=modUiLicensing.profit44(h,team);
    const note=h.clubs?.[team.id]?.money?'':' · geen inschrijving';
-   return sheet('Seizoen '+h.year+note+' · '+cash(balance),row('Lonen',-wages,true)+row('Europees voetbal',eu,true)+row('Verkoop en verhuur',income)+row('Aankoop en huur',-fees)+row('Sanering',rescue)+row('Investeerder',investment));
+   return sheet('Seizoen '+h.year+note+' · '+cash(balance),(result!=null?row('Jaarresultaat',result,true):'')+row('Lonen',-wages,true)+row('Europees voetbal',eu,true)+row('Verkoop en verhuur',income)+row('Aankoop en huur',-fees)+row('Sanering',rescue)+row('Investeerder',investment));
   }).join(''):'');
 }
 
@@ -419,7 +427,7 @@ function worldAccounts(w){
  }).join('');
  const red=teams.filter(t=>t.cash<0);
  return sheet('Financiën per land en club',row('Alle clubkassen samen',sum(teams),true)+
-  '<p>'+red.length+' van '+teams.length+' clubs staan in het rood. Hun gezamenlijke tekort is '+cash(-sum(red)||0)+'.</p>'+
+  '<p>'+red.length+' van '+teams.length+' clubs staan in het rood. Hun gezamenlijke roodstand is '+cash(-sum(red)||0)+'.</p>'+
   (history?'<p>'+history+' Sportieve degradatie telt hier niet mee.</p>':'')+
   '<p>Kies een land en daarna een club voor de begroting en de licentiestatus.</p>'+league);
 }

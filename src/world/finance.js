@@ -1017,11 +1017,13 @@ function reserve14(w,buyer,prepaid,x){
     buyer.insolvent22||seller.insolvent22||closed11(w,buyer)||closed11(w,seller)||
     x.year!==w.year||x.day!==w.day||!Number.isInteger(x.day)||x.day<=26||x.day>=x.start||x.start!==164||
     !Number.isSafeInteger(x.fee)||x.fee<0||!Number.isSafeInteger(x.signing)||x.signing<0||
-    prepaid!==x.fee+x.signing||!Number.isSafeInteger((prepaid-(buyer.flows?.depot14||0))*1000)||!(buyer.cash>=prepaid)||
+    prepaid!==x.fee+x.signing||!Number.isSafeInteger((prepaid-(buyer.flows?.depot14||0))*1000)||
     round9(x.weekly)!==x.weekly||x.weekly<=0||x.weekly>100000||
     !seller.roster.some(p=>p.id===x.id&&!p.loan&&p.contract>0)||
     buyer.deposits14?.some(d=>d.id===x.id)||w.forward14?.some(d=>d.id===x.id))return false;
  const {id,from,to,fee,signing,weekly,year,day,start}=x;
+ const need=prepaid+dueNow42(w,buyer)+unpaid11(buyer);
+ if(bridgeRoom44(w,buyer,x.weekly,need)<need)return false;
  accrue10(w,buyer);
  (buyer.deposits14??=[]).push({id,from,to,fee,signing,weekly,year,day,start});
  buyer.cash=round9(buyer.cash-prepaid);
@@ -1448,8 +1450,7 @@ function outlook42(w,t,base,sponsor,pending41){
   if(match.withdrawn22)continue;
   const side=Number(match.a===t.id);
   if(match.type==='league'&&match.sc){
-   games++;const diff=match.sc[side]-match.sc[1-side];
-   points+=diff>0?3:diff===0?1:0;
+   games++;points+=modWorldCompetitions.points44(match,side);
   }
  }
  const prior=(w.history||[]).slice(0,4).map(h=>h.clubs?.[t.id]).filter(Boolean);
@@ -1734,6 +1735,132 @@ function loanBills44(t){
 function reserved44(w,t,loans=loanBills44(t)){
  return round9(modWorldDeals.due20(w,t)+loans);
 }
+// The current account already carries daily debit interest. A bank may
+// cover a player transaction until the next payroll from demonstrable,
+// uncollected proceeds. This is a spending limit, never a cash posting.
+// Price it again on acceptance: the previous purchase has already
+// reduced cash and its wages are now part of the payroll.
+// Only a synchronous read-only market list may share its quote.
+// Applications, acceptances, postings and later screens reprice it.
+let scan44=null;
+function withBridge44(w,t,read){
+ const previous=scan44;
+ try{
+  scan44={w,t,quote:null};
+  return read();
+ }finally{scan44=previous}
+}
+function bridgeLine44(w,t,budget){
+ if(!budget&&scan44?.w===w&&scan44.t===t)return scan44.quote??=lineTerms44(w,t);
+ return lineTerms44(w,t,budget);
+}
+function lineTerms44(w,t,budget){
+ const F=modWorldLicence,D=modWorldDeals;
+ const cash=round9(t?.cash||0),arrears=unpaid11(t||{});
+ const off={day:null,room:cash,line:0,backed:false,arrears,receipts:0,claims:0,obligations:0,
+  net:0,secured:cash,shortage:Math.max(0,-cash),structural:0,yearEnd44:cash,loan:0};
+ if(!t||w.custom||t.insolvent22||t.withdrawn22===w.year||!w.strength?.[t.country]||t.outside42)
+  return {...off,reason:'Geen actieve clubrekening.'};
+ const b=budget??budgetForecast(w,t),loan=charges10(w,t);
+ const pay=shortTerm42(w,t),day=pay.day,closed=day==null||w.day>=end16(w);
+ const enrolled=!t.pending22&&(w.registered42===w.year||
+    t.site37?.desk42?.year===w.year&&t.site37.desk42.confirmed);
+ const sponsor=enrolled&&t.commerce9?.year===w.year?guaranteedSponsor11(w,t):0;
+ const independent=!!t.site37?.letting42?.independent44;
+ const fixed=fraction=>enrolled?accruedIncome42(w,t,fraction):independent?venueIncome42(w,t,fraction):0;
+ const receiptsAt=fraction=>round9(Math.max(0,round9(fixed(fraction))-paidIncome11(w,t))+
+    Math.max(0,round9(sponsor*fraction)-paidSponsor11(w,t)));
+ const receipts=closed?0:receiptsAt(D.portion11(w,day));
+ // A forecast or a future conditional promotion cannot secure a draw.
+ // A transfer debtor must actually have the money beyond its own
+ // competing invoices, deferred tickets and immediately due payroll.
+ const transfer=(w.globe20?.bills||[]).some(x=>x.from===t.id&&!x.estate22);
+ const claims=transfer?F.liquidClaims43(w,w.year+Number(closed),closed?1:day,true).get(t.id)||0:0;
+ const deferred=t.commerce9?.year===w.year?t.commerce9.deferred||0:0;
+ const purchases=loanBills44(t);
+ let now=0,later=0,incoming=0;
+ for(const x of w.globe20?.bills||[]){
+  if(!billDue29(w,x))continue;
+  if(x.to===t.id){
+   if(x.year<w.year+Number(closed)||x.year===w.year+Number(closed)&&(x.day??1)<=(closed?1:day))now+=x.amount;
+   if(x.year!==w.year)later+=x.amount;
+  }
+  if(x.from===t.id&&x.year===w.year)incoming+=x.amount;
+ }
+ const purchaseNow=closed||day>=modWorldLoans.optionDay14(w)?purchases-t.roster.reduce((s,p)=>
+  s+(p.loan?.must28&&!closed?p.loan.purchase42?.later||0:0),0):0;
+ const obligations=round9(pay.total+now+purchaseNow+(closed?licenceCost42:0));
+ const net=round9(receipts+claims-obligations),secured=round9(cash+net),shortage=Math.max(0,-secured);
+ const reserved=round9(deferred+reserved44(w,t));
+ const outstanding=round9(Math.max(0,reserved-now-purchaseNow));
+ // Compare the remaining year with the bills that survive it.
+ // prudent29 already includes every current-season outgoing invoice,
+ // accrued wages and the current bank instalment. Do not charge twice.
+ const postponed=t.roster.reduce((s,p)=>s+(p.loan?.must28?p.loan.purchase42?.later||0:0),0);
+ const unsupported=enrolled?0:Math.max(0,b.income-(independent?venueIncome42(w,t):0));
+ const bonus=Math.max(0,sponsor9(w,t)-Math.max(sponsor,b.sponsorPaid11));
+ const yearEnd44=closed?round9(secured-outstanding):
+  round9(b.prudent29-Math.max(0,b.merit)-incoming+claims-bonus-deferred-later-postponed);
+ // Before registration an operating plan may include conditional
+ // rights. A bank may not advance against an unconfirmed entry.
+ const bankEnd44=round9(yearEnd44-unsupported);
+ const annual=settlement(w,t,null,1,true),contract=contract11(w,t);
+ const coach=contract?.renew22?.pay??contract?.pay??D.managerCost21(w,t);
+ const staff=Math.round(marketIncome(w,t)*(.008+t.manager*.000067));
+ const signed=horizon42(w,t,null,{},true).signed;
+ const wages=[...signed.values()].reduce((s,x)=>s+x.weekly,0);
+ // A regular home gate belongs in the annual operating outlook, never
+ // in the short-term collateral or cash available for a player.
+ const structural=round9(annual.income+sponsor+gatePlan41(w,t)-annual.operating-annual.maintenance-licenceCost42-staff-coach
+  -52*wages-loan.service-loan.overdraftInterest-modWorldFacilities.committed(w,t,true));
+ const due=dueNow42(w,t);
+ // A payroll already due today must clear today, even when the next
+ // cumulative pay calculation also includes the following wage week.
+ const fraction=D.portion11(w),week=Math.round(52*fraction);
+ const same=!closed&&week>0&&D.payDay11(w,week)===w.day;
+ const current=same?Math.max(0,round9(signedPayroll43(w,t,w.day,fraction)-(t.flows?.playerCost11||0)))+
+  (contract?.club===t.id?D.dueSalary10(w,contract,fraction):0):0;
+ const today=same&&current>0?round9(cash+receiptsAt(fraction)-current-due-arrears):Infinity;
+ const backed=!arrears&&!due&&today>=0&&secured>=0&&bankEnd44>=0;
+ const reason=closed?'De rekening-courant is gesloten bij de jaarafrekening.':
+  arrears||due?'Betaal eerst vervallen lonen en termijnen.':
+  F.banned(t,w.year)||t.watch11?.level>=3?'De bestaande beperking staat geen nieuwe roodstand toe.':
+  !enrolled?'Eerst inschrijven. Geen voorschot op voorwaardelijke rechten.':
+  today<0||secured<0?'De vaste inkomsten dekken de eerstvolgende betalingen niet.':
+  bankEnd44<0?'Na de vaste lasten en termijnen is de jaarafrekening niet gedekt.':'';
+ const days=closed?0:Math.max(0,day-w.day);
+ const view={day,days,weeks:pay.weeks,receipts,claims,obligations,net,secured,shortage,structural,today44:Number.isFinite(today)?today:null,
+  yearEnd44,bankEnd44,loan:loan.service,arrears,backed,outstanding,reason,room:cash,line:0};
+ if(!reason){
+  view.room=drawRoom44(w,t,view,0);
+  view.line=round9(view.room-cash);
+  if(!view.line)view.reason='Na reservering voor bestaande afspraken is geen extra krediet beschikbaar.';
+ }
+ return view;
+}
+function drawRoom44(w,t,q,weekly){
+ if(q.reason||!Number.isFinite(weekly))return t.cash;
+ const extra=Math.max(0,weekly),cash=round9(t.cash);
+ const salary=round9(52*extra*(1-modWorldDeals.portion11(w)));
+ const free=Math.min(q.today44??Infinity,q.secured-q.outstanding-q.weeks*extra,q.bankEnd44-salary);
+ const rate=.04*q.days/end16(w);
+ // Interest is charged only on the part below zero and rounded down
+ // here to whole available euros. Actual charges use actual euro-days.
+ const amount=Math.floor(1000*(free+cash*rate)/(1+rate)+1e-7)/1000;
+ return amount>=0?Math.max(cash,amount):cash;
+}
+function bridgeRoom44(w,t,weekly=0,needed=Infinity){
+ if(t.cash>=needed)return t.cash;
+ return drawRoom44(w,t,bridgeLine44(w,t),weekly);
+}
+function strain44(w,t){
+ const b=budgetForecast(w,t),q=bridgeLine44(w,t,b);
+ const before=w.day<=17&&w.registered42!==w.year&&!t.pending22;
+ const pay=before?shortTerm42(w,t):null;
+ const urgent=before?Math.max(0,q.shortage-Math.max(0,payCoverage42(w,t,pay)-q.receipts)):q.shortage;
+ const risk=Math.max(urgent,q.arrears,-q.yearEnd44,0);
+ return risk/(risk+Math.max(1,b?.income||0));
+}
 function commitment42(w,t,p=null,terms={},budget,through43=1){
  const summer=closed11(w,t)||w.finished&&terms.renew;
  const upfront=terms.fee??0,extra=terms.instalment??0;
@@ -1741,8 +1868,16 @@ function commitment42(w,t,p=null,terms={},budget,through43=1){
  const due=dueNow42(w,t);
  const loanBills=loanBills44(t);
  const today=t.cash-upfront,reserved=reserved44(w,t,loanBills);
+ const need=upfront>0&&today<due+unpaid11(t)-.0001;
+ const eligible=!terms.loan||!terms.must28&&!terms.purchase42;
+ const bridge=need&&eligible&&!terms.summer42&&!summer&&p?bridgeLine44(w,t,budget):null;
+ const extraWage=terms.group44?terms.group44.reduce((s,x)=>s+x.weekly,0):
+  terms.loan&&p?wage(p)*(terms.share??1):(terms.weekly||0)-(terms.renew&&p?wage(p):0);
+ const covered=bridge?.line>0&&drawRoom44(w,t,bridge,extraWage)>=upfront+extra;
+ const bridge44=covered?round9(Math.min(upfront,Math.max(0,-today))):0;
+ const interest44=covered?round9(bridge44*.04*bridge.days/end16(w)):0;
  const hard=!Number.isFinite(upfront)||upfront<0||!Number.isFinite(extra)||extra<0?'Ongeldige betaling.':
-  today<due+unpaid11(t)-.0001&&upfront>0?'Na opeisbare termijnen en achterstallige lonen is de directe betaling niet mogelijk.':'';
+  need&&!covered?'Na opeisbare termijnen en achterstallige lonen is de directe betaling niet mogelijk.':'';
  const free=round9(today-reserved-unpaid11(t));
  const review=terms.pending41&&new Set(terms.pending41).add(p);
  const plan=wagePlan10(w,t,review),policy=modWorldDeals.careerSupport21(w,t);
@@ -1806,7 +1941,7 @@ function commitment42(w,t,p=null,terms={},budget,through43=1){
   const payroll=round9(b.remaining11+charge),instalments=invoices.get(0)||0;
   const sponsor=Math.max(0,sponsor9(w,t)-Math.max(guaranteedSponsor11(w,t),paidSponsor11(w,t)));
   const aid=payrollShare42(w,t,1,b.payroll+charge)-(b.wageAid42||0);
-  const base=round9(b.closing-b.instalments-b.proceeds-b.merit-sponsor-charge-upfront-loanDue+aid);
+  const base=round9(b.closing-b.instalments-b.proceeds-b.merit-sponsor-charge-upfront-loanDue+aid-interest44);
   const income=b.income+aid-b.fixed11+Math.max(0,guaranteedSponsor11(w,t)-b.sponsorPaid11);
   const booked=outlook.entry,gates=gatePlan41(w,t,true);
   // If signing this particular player makes an open, pending entry
@@ -1923,7 +2058,7 @@ function commitment42(w,t,p=null,terms={},budget,through43=1){
  if(!warning&&owner&&!modWorldDeals.withinOwner21(t,upfront+extra,(terms.weekly||0)-(terms.renew?wage(p):0),w,true))
   warning='Deze afspraak wijkt af van je eigen budget.';
  const blocked=hard||(!owner&&reason)||'';
- return {rows,free,reserved,due,years,owner,warning,hard,outlook,upfront,today:round9(today),recurring:round9(plan.capacity),backing:round9(backing),ok:!blocked,reason:blocked};
+ return {rows,free,reserved,due,years,owner,warning,hard,bridge44,interest44,outlook,upfront,today:round9(today),recurring:round9(plan.capacity),backing:round9(backing),ok:!blocked,reason:blocked};
 }
 // Cash left after the obligations due at each date, in k€. This is a
 // forecast, never a posting. A negative amount can represent unpaid
@@ -2027,5 +2162,5 @@ function sustainableSigning(w,t,p,fee,relief=0,start=w.day,budget,terms={}){
  return commitment42(w,t,p,{...terms,weekly:wage(p),fee:immediate,start,relief},budget).ok;
 }
 
-return {groupRoom44,proposalPay43,reserved44,depositIndex44,paymentCalendar43,groundYear42,payrollShare42,accruedIncome42,venueRate42,shortTerm42,payCoverage42,licenceCost42,privateRoom42,bridge42,openingAccounts42,openingBasis42,openingCash42,sponsors42,sponsorAction42,commercial42,sales42,dueNow42,standing42,commitment42,closingRoom41,middlePrize41,marketIncome,gatePlan41,stadiumForecast,ref9,billDue29,reserve14,release14,refund14,paidSponsor11,guaranteedSponsor11,settleSponsor11,month11,settlePlayers11,accruePlayers11,playerCost11,agree11,closed11,paidIncome11,wagePlan10,debt10,charges10,accrue10,financeYear10,snapshot9,observe9,licence9,credit9,borrow9,balance9,saleDay9,round9,matchCrowd,gameSales9,preview9,sponsor9,prices9,human9,fans9,endSales9,budgetForecast,closeBooks,creditPrize,europeanRates,flow,openBooks,operatingIncome,prizeParts,settlement,splitPastWages,sustainableSigning};
+return {withBridge44,strain44,bridgeLine44,bridgeRoom44,groupRoom44,proposalPay43,reserved44,depositIndex44,paymentCalendar43,groundYear42,payrollShare42,accruedIncome42,venueRate42,shortTerm42,payCoverage42,licenceCost42,privateRoom42,bridge42,openingAccounts42,openingBasis42,openingCash42,sponsors42,sponsorAction42,commercial42,sales42,dueNow42,standing42,commitment42,closingRoom41,middlePrize41,marketIncome,gatePlan41,stadiumForecast,ref9,billDue29,reserve14,release14,refund14,paidSponsor11,guaranteedSponsor11,settleSponsor11,month11,settlePlayers11,accruePlayers11,playerCost11,agree11,closed11,paidIncome11,wagePlan10,debt10,charges10,accrue10,financeYear10,snapshot9,observe9,licence9,credit9,borrow9,balance9,saleDay9,round9,matchCrowd,gameSales9,preview9,sponsor9,prices9,human9,fans9,endSales9,budgetForecast,closeBooks,creditPrize,europeanRates,flow,openBooks,operatingIncome,prizeParts,settlement,splitPastWages,sustainableSigning};
 })();
