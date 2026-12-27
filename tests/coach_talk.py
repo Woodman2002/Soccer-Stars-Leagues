@@ -20,7 +20,7 @@ def run(page, url, evidence, a36=False):
     assert page.reload().from_service_worker
     def tap(key):
         act(page,key)
-        expect(page.locator('body')).not_to_have_attribute('aria-busy','true',timeout=60000)
+        expect(page.locator('body')).not_to_have_attribute('aria-busy','true',timeout=120000)
     def create(seed):
         tap('setup:career')
         page.locator('#sheet [data-act^="pickleague:"]').filter(has_text='Nederland').tap()

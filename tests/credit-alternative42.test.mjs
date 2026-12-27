@@ -20,7 +20,7 @@ function fixture(day,count=4){
  return {t,w,b};
 }
 
-test('Bij een inschrijvingsgat kan een club na het afwijzen van krediet overcapaciteit verkopen',()=>{
+test('Bij een inschrijvingsgat kan een club na het afwijzen van krediet bezittingen verkopen',()=>{
  for(const day of [7,14]){
   const {w,t}=fixture(day);
   const old=G.seats(t),cash=t.cash,due=t.playerDue11;
@@ -32,7 +32,9 @@ test('Bij een inschrijvingsgat kan een club na het afwijzen van krediet overcapa
   assert.equal(L.permit11(w,t,'transfer',0,1.56).ok,false);
   L.distress22(w);
   assert.ok(!t.debt20&&!t.arrangement11);
-  assert.ok(G.seats(t)<old&&G.seats(t)>3000);
+  assert.equal(t.lastSale.kind,day===7?'stand':'academy');
+  assert.equal(G.seats(t),day===7?3000:old);
+  assert.equal(t.site37.history.at(-1)[2],'sale');
   assert.ok(t.flows.liquidation>0);
   assert.equal(t.cash,F.round9(cash+t.flows.liquidation-due));
   assert.equal(t.playerDue11,0);
@@ -80,7 +82,9 @@ test('Een termijn van volgend jaar betaalt de lonen voor de inschrijving nog nie
  assert.equal(T.registrationGap42(w,t),1);
  assert.ok(before.near>=before.shortfall&&before.uncovered===0);
  L.distress22(w);
- assert.ok(G.seats(t)<old&&t.flows.liquidation>0);
+ assert.equal(G.seats(t),old);
+ assert.equal(t.lastSale.kind,'academy');
+ assert.ok(t.flows.liquidation>0);
  assert.equal(t.cash,F.round9(cash+t.flows.liquidation-due));
  assert.equal(t.playerDue11,0);
  assert.equal(payer.cash,100);

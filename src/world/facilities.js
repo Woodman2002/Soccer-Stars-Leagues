@@ -220,7 +220,7 @@ function ageSites(w,t){
   // A local part can fail even in a healthy complex. No event quota.
   const hazard=.0021*wear*use*(1+8*penalty(a.state))*(1+Math.min(1,a.age/35))*time;
   if(hash([w.seed,w.year,t.id,k,'defect'].join('/'))/4294967296<hazard){
-   const cost=Math.min(48,round((baseValue(k)+a.book)*.004*(1+penalty(a.state))));
+   const cost=Math.min(48,round((baseValue(k)+physicalBook42(a))*.004*(1+penalty(a.state))));
    t.cash=round(t.cash-cost);flow(t,'repairs37',-cost);
    g.faults=(g.faults||0)+1;
    if(cost>=6&&seen(w,t))modWorldMarket.note(w,t.name+' · '+buildings[k]+' · defecte installatie hersteld voor '+modWorldMarket.cash(cost));
@@ -228,6 +228,8 @@ function ageSites(w,t){
  }
  recalc(t);
 }
+// A purchased right is part of the asset but cannot wear out or break.
+const physicalBook42=a=>a.book-(a.purchased42||0);
 function resale42(t,k,book,recoverable){
  return Math.floor(Math.min(book,recoverable)*recovery[k]*(.48+.0052*state(t,k))/(1+(t.site37?.[k]?.age||0)*.012));
 }
@@ -235,7 +237,7 @@ const standCapital42=(t,count)=>capital('stand',upgrades(t,'stand'),count)+Math.
 function saleValue(w,t,k){
  if(!level(t,k)||job(t,k)||(!upgrades(t,k)&&!(k==='stand'&&seats(t)>3000)))return 0;
  const a=t.site37?.[k],v=a?.book??legacy(k,upgrades(t,k));
- if(k==='stand'&&t.commerce9?.year===w.year&&t.commerce9.remaining&&!t.commerce9.closed&&t.commerce9.members>3000)return 0;
+ if(k==='stand'&&t.commerce9?.year===w.year&&t.commerce9.remaining&&!t.commerce9.closed&&t.commerce9.members>Math.min(3000,seats(t)))return 0;
  const recoverable=k==='stand'?standCapital42(t,seats(t)):capital(k,upgrades(t,k));
  return resale42(t,k,v,recoverable);
 }
@@ -262,12 +264,12 @@ function expansions(t){
  const scale=(Math.min(room,large)-small)/(large-small);
  return {section,tier:{add:Math.min(room,large),scale,closure:.05+.09*scale}};
 }
-function buildingProposal(w,t,k,type='upgrade'){
+function buildingWork42(t,k,type='upgrade'){
  if(!Object.hasOwn(buildings,k)||!Object.hasOwn(works,type)||!t)return null;
  const n=level(t,k),a=t.site37?.[k],health=state(t,k),damage=100-health;
  const upgrade=type==='upgrade',expand=type==='tier'||type==='section';
  if((expand&&k!=='stand')||(!n&&!upgrade))return null;
- const count=seats(t),specs=spec[k],book=a?.book??legacy(k,Math.max(0,n-1));
+ const count=seats(t),specs=spec[k],book=a?.book!=null?physicalBook42(a):legacy(k,Math.max(0,n-1));
  const options=expand?expansions(t):null;
  if(expand&&!options.section)return null;
  if(expand&&!options.tier)type='section';
@@ -282,7 +284,18 @@ function buildingProposal(w,t,k,type='upgrade'){
   upgrade?Math.round((specs[5]+Math.max(0,n-1)*specs[6])*Math.sqrt(scale)*(n?1:1.55)):
   Math.max(6,Math.round((specs[5]+n*specs[6])*(.28+damage*.006)*fraction*Math.sqrt(scale)));
  const goal=deliveryState(t,k,type,add);
- const service=upgrade||expand?round(cost*specs[2]):0;
+ return {n,a,damage,upgrade,expand,type,extension,add,target,cost,days,goal,specs,count};
+}
+function buildingProposal(w,t,k,type='upgrade'){
+ const project=buildingWork42(t,k,type);
+ if(!project)return null;
+ const {n,a,damage,upgrade,expand,extension,add,target,days,goal,specs,count}=project;
+ type=project.type;
+ // Under a relocation agreement the basic park remains usable without
+ // buying development rights. Only the first new build acquires them.
+ const right42=k==='stand'&&(expand||upgrade)&&project.cost?t.site37?.right42||0:0;
+ const cost=project.cost+right42;
+ const service=upgrade||expand?round(project.cost*specs[2]):0;
  const annual=expense(t,k),maintenance=round(expense(t,k,t.site37?.mode||0,(a?.base||0)+service,goal)-annual);
  const staff29=upgrade&&n<10?round(talent29.overhead(t,{kind:k,level:target}).total-talent29.overhead(t).total):0;
  const annualChange=round(maintenance+staff29+Math.round(.0007*(count+add))-Math.round(.0007*count));
@@ -294,7 +307,7 @@ function buildingProposal(w,t,k,type='upgrade'){
   modWorldLicence.permit11(w,t,'project',cost,annualChange).reason||'';
  const closure=expand?extension.closure:type==='renew'?.1:type==='repair'?0:.04;
  const blocked=k==='stand'?Math.round(count*closure/100)*100:0;
- return {kind:k,type,level:n,target,cost,days,add,service,blocked,goal,maintenance,staff29,annual,annualChange,reason,sale:saleValue(w,t,k)};
+ return {kind:k,type,level:n,target,cost,right42,days,add,service,blocked,goal,maintenance,staff29,annual,annualChange,reason,sale:saleValue(w,t,k)};
 }
 const payables11=t=>round((t.playerDue11||0)+(t.salaryDue22||0));
 function buildFacility(w,t,k,type='upgrade'){
@@ -308,6 +321,7 @@ function buildFacility(w,t,k,type='upgrade'){
  (t.projects9??=[]).push([w.year,w.day,k,p.target,p.cost,p.maintenance,type]);
  const {cost,days,service,add,blocked,maintenance}=p;
  const b={kind:k,type,cost,service,maintenance,blocked,add,start:stamp(w),finish:stamp(w)+days,due:w.day+days,level:p.target};
+ if(p.right42)b.right42=p.right42;
  if(t.construction)t.parallel37=b;
  else{t.construction=b;(w.buildQueue??=[]).push(t.id)}
  return true;
@@ -330,8 +344,12 @@ function committed(w,t,wholeYear=false){
 }
 function progress(w,b){
  const pct=clamp((stamp(w)-b.start)/Math.max(1,b.finish-b.start),0,1);
- const paid=b.legacy?b.cost:round(b.cost*(.25+.75*pct));
- return {pct,paid,left:round(b.cost-paid),refund:pct<.5&&!b.legacy?round(b.cost-paid-.075*b.cost):0};
+ const right=b.right42||0,works=b.cost-right;
+ const paid=b.legacy?b.cost:round(works*(.25+.75*pct));
+ // The full rights deposit is released if delivery falls through. It
+ // does not extend the usual cancellation window for the construction.
+ const cancellable=pct<.5&&!b.legacy;
+ return {pct,paid,left:round(b.cost-paid),refund:cancellable?round(b.cost-paid-.075*works):0};
 }
 function removeJob(w,t,b){
  if(b===t.construction)t.construction=t.parallel37;
@@ -341,7 +359,7 @@ function removeJob(w,t,b){
 function cancel(w,t,k,forced=false){
  const b=job(t,k);
  if(!b||!forced&&(w.finished||!progress(w,b).refund))return false;
- const refund=progress(w,b).refund;
+ const refund=progress(w,b).refund||(forced&&b.right42)||0;
  if(refund){t.cash=round(t.cash+refund);flow(t,'projects',-refund)}
  log(w,t,k,'cancel',round(b.cost-refund));
  removeJob(w,t,b);
@@ -371,6 +389,7 @@ function finish(w,t,b){
   g.seats+=b.add;
   if(b.add)g.source='spel';
   if((b.type==='upgrade'&&b.level>1)||b.add)a.book+=b.cost;
+  if(k==='stand'&&b.right42){a.purchased42=b.right42;delete g.right42}
   a.base=round(a.base+b.service);
  });
  t.buildYear=w.year;
@@ -393,13 +412,36 @@ function completeBuildings(w){
  }
  return news;
 }
+// A reproducible route from the replacement ground. The same quotes and
+// delivery states apply in a real project. No cash, permit or build queue
+// is touched. Further wear and idle days between projects remain unknown.
+function rebuild42(t,right){
+ const target=seats(t),n=level(t,'stand'),stand={state:88,age:4,book:0,base:4};
+ const v={facilities:{stand:0},site37:{seats:Math.min(target,3000),stand}};
+ let cost=0,days=0,projects=0;
+ const order=type=>{
+  const q=buildingWork42(v,'stand',type);
+  cost+=q.cost;days+=q.days;projects++;
+  v.site37.seats+=q.add;
+  if(q.upgrade)v.facilities.stand++;
+  stand.state=q.goal;
+ };
+ while(seats(v)<target){
+  const next=expansions(v).tier;
+  order(next&&next.add<=target-seats(v)?'tier':'section');
+ }
+ while(level(v,'stand')<n)order('upgrade');
+ return {cost:cost+right,right,days,projects,level:n,seats:target,capacity:seats(v)};
+}
 function saleTerms11(w,t,k,p=buildingProposal(w,t,k)){
  const unpaid=payables11(t);
  if(!p?.sale||w.custom||w.finished||t.insolvent22||job(t,k)||t.cash>=unpaid)return null;
  const balance=round(t.cash+p.sale),paid=Math.min(Math.max(0,balance),unpaid);
  const base=k==='stand'?4:0;
  const saving=round(p.annual-expense(t,k,t.site37?.mode,base,88));
- return {...p,paid,saving,base,remaining:round(unpaid-paid),closing:round(balance-paid)};
+ const terms={...p,paid,saving,base,remaining:round(unpaid-paid),closing:round(balance-paid)};
+ if(k==='stand')terms.rebuild42=rebuild42(t,p.sale);
+ return terms;
 }
 function saleNeed42(w,t){
  const F=modWorldFinance;
@@ -409,71 +451,24 @@ function saleNeed42(w,t){
  const shortage=Math.max(0,-F.closingRoom41(w,t)-immediate);
  return {immediate,goal:immediate+shortage*(1-(t.board20?.risk??.5))};
 }
-// Selling a section leaves the shared structure, condition and home ground
-// intact. Only seats and their fit-out can leave the balance sheet. The
-// offer uses the same discount as a move, with no reset of age or wear.
-function standSale42(w,t,remove){
- const g=t.site37,a=g?.stand,old=seats(t),s=t.commerce9,F=modWorldFinance;
- const unpaid=payables11(t);
- if(!a?.book||!level(t,'stand')||job(t,'stand')||w.custom||w.finished||t.insolvent22)return null;
- const held=s?.year===w.year&&s.remaining&&!s.closed?s.members:0;
- // A move to the basic ground remains a separate, explicit decision.
- const block=500,limit=Math.floor((old-Math.max(3001,held))/block);
- const forecast=count=>F.stadiumForecast(w,t,{seats:count,stand:effective(t,'stand'),commerce:effective(t,'commerce')});
- const capitalNow=standCapital42(t,old);
- if(limit<1||!capitalNow)return null;
- // Protect existing members and ordinary ticket demand at current prices.
- let lo=0,hi=limit;
- while(lo<hi){
-  const mid=Math.ceil((lo+hi)/2),q=forecast(old-mid*block);
-  if(q.extraFans<0||q.tickets<0)hi=mid-1;else lo=mid;
- }
- if(!lo)return null;
- const quote=n=>{
-  const removed=capitalNow-standCapital42(t,old-n);
-  const fraction=removed/capitalNow,book=round(a.book*fraction);
-  const sale=resale42(t,'stand',book,removed);
-  return {book,sale,base:round(a.base-Math.max(0,a.base-4)*fraction)};
- };
- const max=lo*block;
- const {immediate,goal}=saleNeed42(w,t);
- if(remove===undefined){
-  hi=lo;lo=1;
-  while(lo<hi){
-   const mid=Math.floor((lo+hi)/2);
-   if(quote(mid*block).sale<goal)lo=mid+1;else hi=mid;
-  }
-  remove=lo*block;
- }
- if(!Number.isInteger(remove)||remove<=0||remove%block||remove>max)return null;
- const q=quote(remove),balance=round(t.cash+q.sale),paid=Math.min(Math.max(0,balance),unpaid);
- if(!q.sale)return null;
- const saving=round(expense(t,'stand')-expense(t,'stand',g.mode,q.base));
- return {...q,remove,max,maxSale:quote(max).sale,block,paid,saving,immediate,goal,remaining:round(unpaid-paid),closing:round(balance-paid),
-  income:forecast(old-remove).income};
-}
+// Never turn a withdrawn section order into the sale of a whole stadium.
+// Re-check immediate debt and the move on the day of acceptance.
 function emergencySale(w,t,k,remove=0,voluntary=false){
- // Never turn a superseded emergency authorisation into a voluntary sale.
- if(!voluntary&&t.cash>=payables11(t))return false;
- const p=remove===0?saleTerms11(w,t,k):k==='stand'&&standSale42(w,t,remove);
+ if(remove!==0||voluntary||t.cash>=payables11(t))return false;
+ const p=saleTerms11(w,t,k);
  if(!p)return false;
  const g=openSite(t),old=seats(t);
  change(w,t,()=>{
-  if(p.remove){
-   g.stand.book=round(g.stand.book-p.book);g.stand.base=p.base;
-   g.seats-=p.remove;g.source='spel';
-   return;
-  }
   if(k==='academy')t.academy=0;else t.facilities[k]=0;
   g[k]={state:88,age:4,book:0,base:p.base};
-  if(k==='stand'){g.seats=Math.min(old,3000);g.source='spel';g.moved=true}
+  if(k==='stand'){g.seats=Math.min(old,3000);g.source='spel';g.moved=true;g.right42=p.sale}
  });
  t.cash=round(t.cash+p.sale);flow(t,'liquidation',p.sale);
  modWorldFinance.settlePlayers11(w,t);modWorldDeals.settleSalary22(w,t);
  if(modWorldFinance.closed11(w,t)&&t.ledger)t.ledger.payroll=t.flows.playerPaid11||0;
  t.lastSale={year:w.year,kind:k,price:p.sale,paid:p.paid};
  log(w,t,k,'sale',p.sale,k==='stand'?old:0);
- if(seen(w,t))modWorldMarket.note(w,t.name+(voluntary?' · verkoop ':' · noodverkoop ')+(p.remove?p.remove+' plaatsen':buildings[k])+' voor '+modWorldMarket.cash(p.sale));
+ if(seen(w,t))modWorldMarket.note(w,t.name+' · noodverkoop '+buildings[k]+' voor '+modWorldMarket.cash(p.sale));
  return true;
 }
 function recover(w,t,early=false){
@@ -493,74 +488,25 @@ function recover(w,t,early=false){
  const shortage=need();
  // Minimise the damage per euro of arrears actually covered. Overselling
  // does not solve the same debt twice. A profitable ground is costly to lose.
- const partial=standSale42(local,t);
- const plan=partial||saleNeed42(local,t);
- const candidates=kinds.concat(partial?['section']:[]).map(kind=>{
-  const part=kind==='section'?partial:null,k=part?'stand':kind;
-  const amount=part?part.sale:saleValue(w,t,k);
+ const plan=saleNeed42(local,t);
+ const candidates=kinds.map(k=>{
+  const amount=saleValue(w,t,k);
   if(!amount)return null;
   const preference=k==='academy'?b.youth:k==='stand'||k==='commerce'?b.business:b.investment;
-  const income=part?part.income:k==='stand'||k==='commerce'?modWorldFinance.stadiumForecast(w,t,{
+  const income=k==='stand'||k==='commerce'?modWorldFinance.stadiumForecast(w,t,{
    seats:k==='stand'?Math.min(3000,seats(t)):seats(t),blocked:0,days:0,
    stand:k==='stand'?1:effective(t,'stand'),commerce:k==='commerce'?1:effective(t,'commerce')
   }).income:0;
-  const saving=part?part.saving:expense(t,k)-(k==='stand'?expense(t,k,t.site37.mode,4,88):0);
-  const loss=Math.max(0,(part?.book??t.site37[k].book)-amount);
+  const saving=expense(t,k)-(k==='stand'?expense(t,k,t.site37.mode,4,88):0);
+  const loss=Math.max(0,t.site37[k].book-amount);
   // A move can cost more over the board's horizon than it releases. Before
   // ticket sales we can instead pursue other assets or keep negotiating.
   if(early&&(-income-saving)*outlookYears(b)>Math.min(amount,plan.goal))return null;
   const damage=loss*(1+preference)+Math.max(-loss*.5,(-income-saving)*3);
   const help=Math.min(amount,shortage)+Math.max(0,Math.min(amount,plan.goal)-shortage)*(1-b.risk);
-  return {k,remove:part?.remove,score:help/(1+damage),covers:amount>=shortage};
+  return {k,score:help/(1+damage),covers:amount>=shortage};
  }).filter(Boolean).sort((a,b)=>Number(b.covers)-Number(a.covers)||b.score-a.score);
- if(candidates.length)emergencySale(local,t,candidates[0].k,candidates[0].remove);
-}
-// Review idle seats before registration, even when the last pay cheque
-// cleared. A temporary absence or an unsigned transfer isn't a vacancy.
-function capacityReview42(w,t){
- const b=t.board20,F=modWorldFinance,K=modWorldCompetitions,R=modWorldRecruitment;
- if(!b||w.custom||w.finished||w.day!==7||t.policy21||F.human9(w,t)||t.insolvent22||
-    t.withdrawn22===w.year||w.registered42===w.year||t.cash<payables11(t)||
-    t.pending22&&!K.registrationOpen42(w,t)||!Number.isFinite(K.registrationGap42(w,t))||
-    seats(t)<=3500||t.site37?.review42===1000*w.year+w.day)return false;
- const d=R.view14(w,t);
- if(!d.thin||d.wageRoom>=0)return false;
- const vacancies=Math.max(0,5+d.needSubs-d.ready42);
- if(!vacancies)return false;
- const plan=F.wagePlan10(w,t),policy=modWorldDeals.careerSupport21(w,t);
- const exposed=52*plan.weekly-plan.capacity;
- // Losing the right to compete puts income at risk. Do not book the
- // prospective rights, future offers or the proceeds before the sale.
- const atRisk=d.ready42<5?(t.pending22?plan.admission:plan.baseIncome):0;
- const reserve=Math.max(0,t.cash-payables11(t)-modWorldDeals.due20(w,t));
- const years=outlookYears(b);
- const wages=52*plan.weekly*vacancies/Math.max(1,t.roster.length);
- const short=exposed+wages;
- if(short<=0||short*years<=reserve)return false;
- const first=standSale42(w,t,500);
- if(!first)return false;
- // Compare the burden of keeping idle seating with the capital loss and
- // forgone future demand. Sell only up to the board's financing horizon.
- const runway=Math.max(1,years*(1-policy.risk));
- const need=short*runway-reserve*policy.room;
- if(need<=0)return false;
- let best,gain=0;
- for(let n=first.block;n<=first.max;n+=first.block){
-  const q=n===first.block?first:standSale42(w,t,n);
-  if(!q)continue;
-  const stress=F.stadiumForecast(w,t,{seats:seats(t)-n,stand:effective(t,'stand'),
-   commerce:effective(t,'commerce')},1+b.growth*b.business);
-  const relief=q.saving+Math.round(seats(t)*.0007)-Math.round((seats(t)-n)*.0007)+Math.min(q.income,stress.income);
-  const helped=Math.min(need,q.sale*policy.room+relief*runway);
-  const stake=atRisk*Math.min(1,helped/need);
-  const cost=(q.book-q.sale)*(1+b.tradition)/years;
-  const benefit=helped/runway+stake-cost;
-  if(benefit>gain){best=q;gain=benefit}
-  if(helped===need)break;
- }
- if(!best||!emergencySale(w,t,'stand',best.remove,true))return false;
- openSite(t).review42=1000*w.year+w.day;
- return true;
+ if(candidates.length)emergencySale(local,t,candidates[0].k);
 }
 // First credit review, before registration. A board may give genuine
 // negotiations or expected ticket receipts time, but neither counts as
@@ -759,6 +705,6 @@ function considerBuilding(w,t,tables=new Map()){
  if(best&&buildFacility(w,t,best.kind,best.type)&&seen(w,t))
   modWorldMarket.note(w,t.name+' · bestuur kiest voor '+works[best.type].toLowerCase()+' bij '+buildings[best.kind]+' · '+modWorldMarket.cash(best.cost));
 }
-return {capacityReview42,earlyReview42,weighted,support,departmentCost,supportOffer,setSupport,reviewSupport,saleTerms11,standSale42,capital,buildFacility,buildingProposal,buildings,capacity,completeBuildings,considerBuilding,emergencySale,initialiseGround,matchdayIncome,restructure,upgrades,
+return {earlyReview42,weighted,support,departmentCost,supportOffer,setSupport,reviewSupport,saleTerms11,capital,buildFacility,buildingProposal,buildings,capacity,completeBuildings,considerBuilding,emergencySale,initialiseGround,matchdayIncome,restructure,upgrades,
  works,policies,openSite,migrate,stamp,seats,maxSeats,expansions,available,level,state,effective,edge,jobs,job,committed,progress,cancel,closeProjects,ageSites,expense,policyCost,setPolicy,estimate,horizon37,attendance,comfortReview,saleValue,baseValue};
 })();

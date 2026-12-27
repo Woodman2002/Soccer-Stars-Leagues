@@ -3656,8 +3656,11 @@ function ownerView21(page){
    field('Pay','Jaarlonen (× € 1.000)',p.cap??Math.ceil(b.payroll))+'</div>'+quiet('Beschikbare kas na verplichtingen '+cash(cap)+'. Bestaande jaarlast '+cash(b.payroll)+'. De kaders beperken jouw eigen beslissingen niet. Voor een gedelegeerd jeugdcontract gelden ze wel.')+box(ownBtn21('policy','Kaders bewaren',true)+go('Organisatie','Stadion en financiering')));
  }
  if(page==='Organisatie'){
+  const sale=modWorldFinance.human9(w,a)&&modWorldFacilities.saleTerms11(w,a,'stand');
   return note+wrap('Kapitaal en aflossing',line15('Privé beschikbaar',cash(q.private21(w).cash),'Hieruit betaal je een kapitaalstorting')+line15('Clubkas',cash(a.cash),a.debt20?'Hieruit betaalt de club een extra aflossing':'')+
    field('Funds','Bedrag (× € 1.000)','',1)+box(ownBtn21('inject','Kapitaal storten')+(a.debt20?ownBtn21('debt','Extra aflossen'):'')))+
+   (sale?wrap('Stadion bij geldnood',line15('Noodverkoop hele stadion',cash(sale.sale),'De club verhuist direct naar een sportpark op niveau 1. Bij de eerste uitbreiding of comfortverbetering koop je de bouwrechten terug voor de verkoopprijs.')+
+    box(btn('site37:view:stand','Stadion en gevolgen bekijken'))):'')+
    wrap('Geld en organisatie',box(btn('office42:Geld:Overzicht:planCash42','Jaarplan')+
     btn('office42:Geld:Overzicht:sponsors42','Sponsors')+btn('office42:Geld:Overzicht:commercial42','Kaartprijzen')+
     btn('office42:Bestuur:Accommodatie','Accommodatie en personeel')))+

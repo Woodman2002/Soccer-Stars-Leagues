@@ -12,7 +12,7 @@ Zodra de markt open is kan een bestuur kandidaten voor verkoop aanwijzen. Het we
 
 Op dag 7 kan een bestuur al bouwplannen stopzetten of bezittingen aanbieden als er een ongedekt tekort is. Bij een volledige basis zijn een echte loonachterstand en een verwacht tekort aanleiding voor die vroege beslissing. Zijn er te weinig inzetbare spelers voor de inschrijving, dan kan het bestuur ook op dag 14 ingrijpen. Het bekijkt de volgende loonbetaling, de tot dan verschuldigde termijnen en de eerstvolgende reguliere inkomsten. Een club met voldoende spelers kan besluiten om nog te wachten op een concreet bod of de kaartverkoop. Een aangeboden speler is op zichzelf geen concreet bod.
 
-De club kan overtollige tribuneplaatsen gedeeltelijk verkopen. Bij het vroege besluit laat ze een verkoop achterwege als de netto-opbrengst die gedurende de gewone investeringshorizon wegvalt groter is dan het bedrag dat ze voor haar tekort kan gebruiken. Een latere herbeoordeling na de start van de kaartverkoop blijft bestaan. Er is geen automatische verkoop namens een eigenaar die daar zelf over beslist. De eigenaar kan zelf eerder ingrijpen. Ook na een verkoop kunnen de middelen tekortschieten en moeten benodigde spelers nog worden gevonden.
+Alleen het volledige stadion kan in een noodsituatie worden verkocht. De club verhuist naar een sportpark van niveau 1 met hooguit 3.000 plaatsen. Het bestuur weegt het verlies aan opbrengst over de investeringshorizon mee. De eigenaar kan zelf beslissen. De verkoopvoorwaarden en de eenmalige terugkoop van bouwrechten bij latere uitbreiding of een beter comfortniveau staan in [Noodverkoop van het hele stadion](deelverkoop-2.42.md).
 
 ## Loon en speelperspectief
 

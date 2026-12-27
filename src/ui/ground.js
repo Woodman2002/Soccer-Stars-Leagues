@@ -69,7 +69,7 @@ function bar(t,k){
 function work(w,b,compact){
  const q=G.progress(w,b),pct=Math.floor(q.pct*100);
  return '<span class="work37"><strong>'+G.works[b.type]+' · '+pct+'%</strong><progress max="100" value="'+pct+'"></progress>'+
-  '<small>Gereed '+date(b.finish)+'</small></span>'+(compact?'':line('Start',date(b.start))+line('Bouwsom',cash(b.cost))+line('Betaald',cash(q.paid))+line('Resterend in depot',cash(q.left)));
+  '<small>Gereed '+date(b.finish)+'</small></span>'+(compact?'':line('Start',date(b.start))+line('Projectsom',cash(b.cost))+line('Betaald',cash(q.paid))+line('Resterend in depot',cash(q.left)));
 }
 function running(t,k){
  const o=talent29.overhead(t);
@@ -83,7 +83,8 @@ function ground(w,t=w.teams[w.club]){
  const items=Object.entries(buildings).map(([k,label])=>{
   const n=G.level(t,k),b=G.job(t,k),staff=['medical','academy'].includes(k);
   const title=k==='stand'?esc(I.name(t)):label;
-  const info=k==='stand'?'<small>'+fmt(G.seats(t))+' plaatsen'+(r.fill==null?'':' · '+r.fill+'% bezet')+'</small>':'';
+  const info=k==='stand'?'<small>'+fmt(G.seats(t))+' plaatsen'+(r.fill==null?'':' · '+r.fill+'% bezet')+'</small>'+
+   (g.right42?'<small>Bouwrechten '+(b?.right42?'in depot ':'')+cash(g.right42)+'</small>':''):'';
   return '<div class="unit37 '+k+'">'+action('view:'+k,
    '<span class="title37">'+icon(k)+'<strong>'+title+'</strong><b>'+(n?n+'/10':'—')+'</b></span>'+info+
    (n?bar(t,k)+'<small>'+cash(running(t,k))+' per jaar</small>':'<small>Nog niet aanwezig</small>')+
@@ -116,6 +117,9 @@ function stadium(w,t){
  const active=s.year===w.year,voice=G.comfortReview(t);
  const feedback=voice.pressure>0?'Supporters vragen om meer comfort.':voice.mood>0?'Supporters waarderen het comfort.':'Het comfort voldoet aan de verwachtingen.';
  return '<div class="price37"><strong>'+esc(I.name(t))+'</strong><b>'+fmt(G.seats(t))+' plaatsen</b></div>'+
+  (g.right42?line('Bouwrechten sportpark',cash(g.right42))+
+   (G.job(t,'stand')?.right42?'<small>Dit bedrag zit in het bouwdepot. Bij oplevering krijgt de club de bouwrechten terug.</small>':
+    '<small>Spelen, onderhoud en renovatie kunnen doorgaan. De getoonde prijzen voor uitbreiden en comfort verbeteren zijn inclusief de eenmalige terugkoop van de bouwrechten.</small>'):'')+
   (G.available(t)!==G.seats(t)?line('Tijdens de bouw',fmt(G.available(t))):'')+
   line('Gemiddeld bezoek',s.count?fmt(mean)+' · '+fill+'%':'Nog geen duels')+
   (s.count?line('Uitverkocht',full+' van '+s.count):'')+
@@ -130,8 +134,7 @@ function stadium(w,t){
 function detail(w,t,k){
  const n=G.level(t,k),b=G.job(t,k),owner=modWorldFinance.human9(w,t),a=t.site37[k];
  const s=t.commerce9;
- const price=G.saleTerms11(w,t,k);
- const partial=owner&&k==='stand'&&G.standSale42(w,t);
+ const price=owner&&G.saleTerms11(w,t,k);
  const extensions=k==='stand'?Object.keys(G.expansions(t)):[];
  const full=k==='stand'&&!extensions.length;
  const description=full?'De maximale capaciteit van '+fmt(G.maxSeats)+' plaatsen is bereikt.':impact[k];
@@ -157,9 +160,9 @@ function detail(w,t,k){
     (invest&&(k==='stand'||k==='commerce')?'<small>'+(t.site37.markets?.some(r=>r[0]>=w.year-2)?'Raming na opening bij gelijke prijzen.':'Eerste raming, nog geen thuisduels gemeten.')+'</small>':'')+
     show('upgrade')+extensions.map(show).join('')+
     (n&&a.state<=99?fold('Herstellen en renoveren',(a.state>=82?'<p>Alles werkt goed. Herstel kan wachten.</p>':'')+['repair','part','renew'].map(show).join('')):''))+
-    (owner&&(price||partial)?action('sale:'+k,price?'Noodverkoop bekijken':'Tribune verkleinen','danger'):'')+
+    (price?action('sale:'+k,k==='stand'?'Noodverkoop hele stadion bekijken':'Noodverkoop bekijken','danger'):'')+
     (owner&&k==='stand'&&!price&&s?.year===w.year&&!s.closed&&s.remaining&&s.members>3000?
-     '<small>De verkochte seizoenkaarten passen niet in het vervangende stadion. Volledige verkoop is nu uitgesloten.</small>':''));
+     '<small>De verkochte seizoenkaarten passen niet op het sportpark. Noodverkoop van het stadion is nu uitgesloten.</small>':''));
 }
 function returns(t,p,b){
  const k=p.kind,renew=p.type!=='upgrade'&&!p.add;
@@ -195,40 +198,46 @@ function proposal(w,t,p){
  const last=p.add&&G.seats(t)+p.add===G.maxSeats;
  const title=last?'Laatste uitbreiding':comfort?'Stadioncomfort verbeteren':G.works[p.type];
  return '<div class="price37"><strong>'+title+'</strong><b>'+cash(p.cost)+'</b></div>'+difference+
+  (p.right42?line('Bouwwerk',cash(p.cost-p.right42))+line('Bouwrechten inbegrepen',cash(p.right42))+
+   '<small>De bouwrechten gaan mee in het depot. Bij oplevering zijn ze weer van de club. Bij annulering krijgt de club het bedrag voor de rechten volledig terug.</small>':'')+
   line('Staat bij oplevering',(p.level?Math.round(G.state(t,k))+'% → ':'')+(p.type==='renew'||!p.level?'':'ca. ')+Math.round(p.goal)+'%')+
   line('Bouwtijd',p.days+' dagen · '+date(G.stamp(w)+p.days))+line('Verandering jaarlast',signed(b.annual))+
   (p.blocked?'<small>Tijdelijk maximaal '+fmt(p.blocked)+' plaatsen dicht. Seizoenkaarten houden voorrang.</small>':'')+
   (concern?'<small class="voice37 concern37">Beter comfort kan de onvrede onder supporters verminderen.</small>':'')+
   returns(t,p,b)+
   (p.reason?'<p>'+esc(p.reason)+'</p>':owner?line('Kas na reservering',cash(t.cash-p.cost))+line('Geraamde eindkas',cash(b.after))+
-   '<small>De hele bouwsom gaat nu in depot.'+(b.after<0?' Let op, de geraamde eindkas wordt negatief.':'')+'</small>'+
+   '<small>Het hele bedrag gaat nu in depot.'+(b.after<0?' Let op, de geraamde eindkas wordt negatief.':'')+'</small>'+
    action('build:'+suffix,'Bevestig voor '+cash(p.cost),'primary'):
    '<p>Wat leg je het bestuur voor?</p>'+action('ask:'+suffix+':'+motives[0],motives[1],'primary')+
    action('ask:'+suffix+':'+argument[0],argument[1]))+
   action('view:'+k,'‹ Terug naar '+buildings[k]);
 }
-function saleProposal11(w,t,k,remove){
+function saleProposal11(w,t,k){
  const p=G.saleTerms11(w,t,k);
- const q=k==='stand'&&G.standSale42(w,t,remove);
- const partial=q?'<h3>Een deel van de tribune verkopen</h3>'+
-  '<p>Je blijft in '+esc(I.name(t))+'. Comfort en onderhoudsstaat blijven gelijk. Verkochte seizoenkaarten en de geraamde normale kaartvraag passen nog. Bij extra drukte kunnen inkomsten wegvallen.</p>'+
-  line('Nodig t/m volgende loonronde',cash(q.immediate))+
-  line('Plaatsen na verkoop',fmt(G.seats(t)-q.remove))+line('Opbrengst',cash(q.sale))+line('Direct naar lonen',cash(q.paid))+
-  line('Resterende clubkas',cash(q.closing))+line('Openstaand loon',cash(q.remaining))+
-  line('Boekverlies',cash(q.book-q.sale))+line('Minder onderhoud per jaar',cash(q.saving))+
-  line('Verschil thuisbaten per jaar (raming)',signed(q.income))+
-  (q.sale<q.immediate?'<small class="voice37 concern37">Er is nog '+cash(q.immediate-q.sale)+' nodig tot de komende loonbetaling.</small>':'')+
-  action('sellPart:stand:'+q.remove+':'+q.sale,'Verkoop '+fmt(q.remove)+' plaatsen voor '+cash(q.sale),'danger')+
-  (q.max>q.block?'<label>Ander aantal plaatsen (max. '+fmt(q.max)+') <input id="remove42" type="number" required inputmode="numeric" style="max-width:100%" min="'+q.block+'" max="'+q.max+'" step="'+q.block+'" value="'+q.remove+'"></label>'+
-   action('quotePart:stand','Herbereken per '+fmt(q.block)+' plaatsen'):''):'';
- if(!p)return partial+action('view:'+k,'Annuleren');
- return partial+'<h3>'+(k==='stand'?'Verhuizen naar een sportpark':'Definitief terug naar niveau 1')+'</h3>'+line('Opbrengst',cash(p.sale))+line('Direct naar lonen',cash(p.paid))+
-  line('Resterende clubkas',cash(p.closing))+line('Openstaand loon',cash(p.remaining))+line('Minder onderhoud per jaar',cash(p.saving))+
-  (k==='stand'?line('Boekverlies',cash(t.site37.stand.book-p.sale)):'')+
+ const cancel=action('view:'+k,'Annuleren');
+ if(!p)return '<p>Deze noodverkoop is niet meer mogelijk.</p>'+cancel;
+ const settlement=line('Direct naar lonen',cash(p.paid))+line('Resterende clubkas',cash(p.closing))+line('Openstaand loon',cash(p.remaining));
+ if(k==='stand'){
+  const seats=Math.min(3000,G.seats(t));
+  const forecast=modWorldFinance.stadiumForecast(w,t,{seats,stand:1,commerce:G.effective(t,'commerce')});
+  return '<div class="price37"><strong>Opbrengst hele stadion</strong><b>'+cash(p.sale)+'</b></div>'+
+   '<small class="voice37 concern37">Je raakt '+esc(I.name(t))+' definitief kwijt. Terugbouwen kost tijd en meer geld dan deze verkoop oplevert.</small>'+
+   '<p>De club verhuist direct naar een sportpark op niveau 1.</p>'+
+   line('Plaatsen',fmt(G.seats(t))+' → '+fmt(seats))+line('Boekverlies',cash(t.site37.stand.book-p.sale))+
+   '<div class="yield37 minus37"><div>Bouwrechten sportpark <strong>'+cash(p.sale)+'</strong></div>'+
+   '<small>De koper krijgt de bouwrechten. Bij de eerste uitbreiding of comfortverbetering koop je ze eenmalig terug voor de verkoopprijs. Tot die tijd kun je zonder terugkoop spelen, onderhouden en renoveren.</small></div>'+
+   settlement+
+   line('Thuisbaten per jaar · raming',signed(forecast.income))+line(p.saving<0?'Extra onderhoud per jaar':'Minder onderhoud per jaar',cash(Math.abs(p.saving)))+
+   fold('Wat verandert er per jaar?',
+    '<p>Raming bij dezelfde prijzen en divisie. De inkomsten uit thuisduels zijn na aftrek van de wedstrijdkosten. Het onderhoud staat hier los van.</p>'+
+    line('Kaarten',signed(forecast.tickets))+line('Winkel en horeca',signed(forecast.trade))+
+    line('Sponsor bij verlenging',signed(forecast.sponsor))+line('Effect wedstrijdkosten',signed(-forecast.events)))+
+   action('sell:stand','Hele stadion verkopen voor '+cash(p.sale),'danger')+cancel;
+ }
+ return '<h3>Definitief terug naar niveau 1</h3>'+line('Opbrengst',cash(p.sale))+settlement+line('Minder onderhoud per jaar',cash(p.saving))+
   '<p>Niveau '+p.level+' vervalt direct. De basisvoorziening heeft 88% technische staat. Andere projecten lopen door.</p>'+
-  (k==='stand'?'<p>Je verlaat '+esc(I.name(t))+' voor een eenvoudig sportpark met '+fmt(Math.min(3000,G.seats(t)))+' plaatsen.</p>':
-   '<p>'+({training:'Minder begeleiding bij trainingen.',medical:'Minder mogelijkheden voor herstel.',scouting:'Minder bereik en nauwkeurigheid.',academy:'Minder ontwikkelkansen voor de jeugd.',commerce:'Minder verkoopmogelijkheden bij thuisduels.'})[k]+'</p>')+
-   action('sell:'+k,'Verkopen en terug naar niveau 1','danger')+action('view:'+k,'Annuleren');
+  '<p>'+({training:'Minder begeleiding bij trainingen.',medical:'Minder mogelijkheden voor herstel.',scouting:'Minder bereik en nauwkeurigheid.',academy:'Minder ontwikkelkansen voor de jeugd.',commerce:'Minder verkoopmogelijkheden bij thuisduels.'})[k]+'</p>'+
+  action('sell:'+k,'Verkopen en terug naar niveau 1','danger')+cancel;
 }
 function policy(w,t,owner){
  const g=t.site37;
@@ -267,16 +276,7 @@ async function handle(w,t,cmd,button,persist){
    (result.answer==='Tegenvoorstel'?action('accept:'+k,'Voorstel en voorwaarde accepteren','primary'):'')+action('view:'+k,'Terug naar '+buildings[k]));
  }
  if(!owner)return;
- const saleTitle=()=>k==='stand'&&!G.saleTerms11(w,t,k)?'Tribune verkleinen':'Noodverkoop';
- if(op==='sale')return open(saleTitle(),saleProposal11(w,t,k));
- if((op==='quotePart'||op==='sellPart')&&k==='stand'){
-  const input=d.querySelector('#remove42');
-  if(input&&!input.reportValidity())return;
-  if(op==='quotePart'||input&&input.valueAsNumber!==+type)
-   return open(saleTitle(),saleProposal11(w,t,k,input?.valueAsNumber));
-  const q=G.standSale42(w,t,+type);
-  return persist(q&&q.sale===+arg&&G.emergencySale(w,t,k,q.remove,true)?'Tribune verkleind':'De verkoop is niet meer mogelijk');
- }
+ if(op==='sale')return open('Noodverkoop',saleProposal11(w,t,k));
  if(op==='sell')return persist(G.emergencySale(w,t,k)?'Noodverkoop verwerkt':'Verkoop niet mogelijk');
  if(op==='build'){
   const p=buildingProposal(w,t,k,type);
@@ -290,8 +290,11 @@ async function handle(w,t,cmd,button,persist){
  }
  if(op==='stop'&&G.job(t,k)){
   const b=G.job(t,k),q=G.progress(w,b);
-  return open('Bouw stopzetten',line('Terug uit depot',cash(q.refund))+line('Definitieve kosten',cash(b.cost-q.refund))+
-   '<p>Uitgevoerd werk en 7,5% annuleringskosten vervallen. Het niveau en de capaciteit blijven gelijk.</p>'+
+  return open('Bouw stopzetten',line('Terug uit depot',cash(q.refund))+
+   (b.right42?line('Waarvan bouwrechten',cash(b.right42))+
+    '<small>Het bedrag voor de bouwrechten komt volledig vrij. Bij een volgende uitbreiding of comfortverbetering moet de club ze alsnog terugkopen.</small>':'')+
+   line('Definitieve kosten',cash(b.cost-q.refund))+
+   '<p>De club betaalt het uitgevoerde werk en 7,5% van de bouwsom aan annuleringskosten. Het niveau en de capaciteit blijven gelijk.</p>'+
    action('cancel:'+k,'Project definitief stoppen','danger')+action('view:'+k,'Terug'));
  }
  if(op==='cancel')return persist(G.cancel(w,t,k)?'Project gestopt':'Annuleren niet meer mogelijk');
