@@ -261,7 +261,7 @@ test('LK9. Eén werkelijke bankboeking. Een offerte en een afgewezen herhaling w
   assert.deepEqual(posts,[[t.id,'principal20',200,21,200]]);
  }finally{F.flow=original}
 });
-for(const until of [9,4,2])test('LK10. Twente dag 3 vóór loting. Twee loonrondes met afkoopaanbod t/m dag '+until,()=>{
+for(const until of [9,4,2])test('LK10. Twente dag 3 vóór loting. Vijf loonrondes met afkoopaanbod t/m dag '+until,()=>{
  const expired=until<3,expires=until<7;
  const {w,t}=fixture();
  w.day=1;F.licence9(w,t);
@@ -287,13 +287,19 @@ for(const until of [9,4,2])test('LK10. Twente dag 3 vóór loting. Twee loonrond
  assert.deepEqual(audit(w,t),before);
  assert.equal(eur(need.due),expired?4000:0);
  assert.equal(eur(need.imminent),expires?4170:170);
- assert.equal(need.funding.amount,expires?5:1);
+ assert.equal(eur(need.peak44),4424);
+ assert.equal(need.peakDay44,17);
+ assert.equal(need.funding.amount,5);
+ if(!expires){
+  assert.ok(F.loanQuote44(w,t,1).serviceable);
+  assert.equal(eur(F.loanQuote44(w,t,1).peak44),3424);
+ }
  assert.ok(F.workingCapital44(w,t));
- assert.equal(t.debt20,expires?5:1);
+ assert.equal(t.debt20,5);
  assert.equal(t.salaryDue22,expired?0:4);
  assert.equal(w.private21.cash,expired?4:0);
- assert.equal(t.cash,until===4?5:1);
- for(const [day,week,cash] of [[3,1,until===4?4916:916],[7,2,830]]){
+ assert.equal(t.cash,expired?1:5);
+ for(const [day,week,cash] of [[3,1,expired?916:4916],[7,2,expires?830:4830],[17,5,576]]){
   w.day=day;F.month11(w,week/52);D.payroll21(w,week/52,t);
   assert.equal(eur(t.cash),cash);
   assert.equal(t.playerDue11,0);
@@ -346,5 +352,30 @@ test('LK12. N.E.C. kan alleen met voldoende vaste dekking de eerste saneringster
    assert.equal(t.cash,0);assert.equal(t.debt20,3);
    assert.equal(t.flows.principal20,3);
   }else assert.deepEqual(audit(w,t),before);
+ }
+});
+
+test('LK12. Een positief saldo op de betaaldag sluit een voorzienbaar tekort niet uit, ook zonder bod',()=>{
+ const {w,t}=fixture();
+ w.day=1;F.licence9(w,t);
+ w.day=3;t.cash=.05;
+ const quiet=structuredClone(w),other=quiet.teams[t.id];
+ other.cash=.5;
+ const q=F.mediaJudgment44(w,t,{advance:100,base:120,lower:90,higher:140});
+ assert.equal(eur(q.imminent),120);
+ assert.equal(eur(q.peak44),374);
+ assert.equal(q.riskChoice,'lenen');
+ assert.equal(q.funding.amount,1);
+ assert.ok(!t.media44);
+ assert.equal(F.workingCapital44(w,t),true);
+ assert.equal(t.debt20,1);
+ assert.equal(F.workingCapital44(quiet,other),false);
+ for(const [world,team,expected] of [[w,t,626],[quiet,other,76]]){
+  for(const [i,d] of [3,7,10,13,17].entries()){
+   world.day=d;
+   F.month11(world,(i+1)/52);D.payroll21(world,(i+1)/52,team);
+   assert.equal((team.salaryDue22||0)+(team.playerDue11||0),0);
+  }
+  assert.equal(eur(team.cash),expected);
  }
 });

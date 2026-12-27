@@ -50,16 +50,11 @@ def gate(d):
   return {x:int(q) for x,q in (s.split() for s in (probes/(file+'.log')).read_text().splitlines())}
  web=results('browser-reeks')
  assert set(web)==set('upgrade continuity43 snel44 media44 krediet44 prioriteit-markt44 vensters44 huur44 markt44 verhuur44 owner_office finance_plan coach_owner doorstroom42 international42 richting42 voorcontract42 mobile smal44 scout44 toezicht44 sponsors42 facilities stadium_limit coach_talk heritage42'.split())
- if web.get('media44')!=0:
-  assert results('herhaling')=={'media44':0}
-  assert "dag 1 van S2" in (probes/'media44.log').read_text()
-  assert (log/'leningen/mobiel/media44.py').read_bytes()==(home/'tests/media44.py').read_bytes()
-  verified=(probes/'media44-herhaling.log').read_text()
-  assert all(s in verified for s in ['(7, 320, 3, 1, 86)','(8, 390, 3, 1, 1921)','(12, 320, 7, 1, 757)','(13, 390, 1, 2, 656)','Lening € 11.000','0 uur'])
-  web['media44']=0
+ verified=(probes/'media44.log').read_text()
+ assert all(s in verified for s in ['(7, 320, 3, 1, 86)','(8, 390, 3, 1, 1921)','(12, 320, 7, 1, 757)','(13, 390, 1, 2, 656)','piek € 21.262','Lening € 11.000','0 uur'])
  diagnostics=results('proeven')
  tests=diagnostics
- assert set(tests)==set('engine basis-pariteit pariteit44 grensdagen44 daggrens44 inschrijving43 indeling43 begroting44 doorstart-prioriteit44 spelers44-ontwikkeling spelers44-archief restart-gewoon restart-scouting marktproef43 marktproef44 marktplan44 pakketten44 keuzepad44 veldpad44 belangstelling44 vrij44 verhouding44 leenproef44 leenrapport44 rol-sponsor rol-vergelijking sanering fondsen matrix kort archief trainer'.split())
+ assert set(tests)==set('engine loonpiek44 huurweging44 bankminuten44 basis-pariteit pariteit44 grensdagen44 daggrens44 inschrijving43 indeling43 begroting44 doorstart-prioriteit44 spelers44-ontwikkeling spelers44-archief restart-gewoon restart-scouting marktproef43 marktproef44 marktplan44 pakketten44 keuzepad44 veldpad44 belangstelling44 vrij44 verhouding44 leenproef44 leenrapport44 rol-sponsor rol-vergelijking sanering fondsen matrix kort archief trainer'.split())
  assert not any([*web.values(),*tests.values()]),{**web,**tests}
  assert [json.loads(row)["d"] for row in (probes/"grensdagen44.log").read_text().splitlines()]==[18,21,26,27,85,86,163,164,171,172]
  with open(log/'rol-sponsor/rolverschillen.csv',encoding='utf-8-sig') as f:roles=list(csv.DictReader(f,delimiter=';'))
@@ -67,6 +62,24 @@ def gate(d):
  assert all(v==x[k.replace('na_ai_','na_eigenaar_')] for x in roles for k,v in x.items() if k.startswith('na_ai_'))
  assert (log/'rol-sponsor/rolverschillen.csv').read_bytes()==(d/'data/rolverschillen.csv').read_bytes()
  assert (probes/'sanering.log').read_text().splitlines()==['unpaid 0 []','variable 0 []']
+ worker=hashlib.sha256((home/'dist/site/world/game-worker.js').read_bytes()).hexdigest()
+ for name in ['bankminuten44','loonpiek44','huurweging44']:
+  suffix='.jsonl' if name=='bankminuten44' else '.json'
+  assert (probes/(name+'.log')).read_bytes()==(d/'data'/(name+suffix)).read_bytes()
+ lp=json.loads((probes/'loonpiek44.log').read_text())
+ assert lp['worker']==worker and lp['negative']==23 and lp['borrowers']==5 and not lp['exposed']
+ assert all(x['loan']==x['exact']['amount'] for x in lp['rows'] if x['loan'])
+ old=json.loads((log/'loonpiek/voor.json').read_text())
+ assert old['input']==lp['input'] and len(old['exposed'])==2
+ rent=json.loads((probes/'huurweging44.log').read_text())
+ assert rent['worker']==worker and rent['loans']==173 and rent['short']==20
+ assert rent['calendarMismatches']==rent['consentConflicts']==0
+ assert all(not x['accepted'] for x in rent['negative']) and len(rent['negative'])==2
+ b,*deals=[json.loads(line) for line in (probes/'bankminuten44.log').read_text().splitlines()]
+ assert b['spel']==worker and len(deals)==75 and b['transfers']==77
+ assert lp['source']==b['bron']==rent['source']==old['worker']
+ subset={q['speler']:q['offerte'] for q in deals}
+ assert subset['Moussa Touré']>0 and all(subset[p]<0 for p in ['Tommaso Ferrari','Carlos Gómez','Fabian Maier','Marko Kostić'])
  loans=json.loads((probes/'leenproef44.log').read_text())
  assert loans['sha256']==(log/'gebouwd.txt').read_text().splitlines()[-1].split()[0]
  assert loans==json.loads((d/'data/leenproef44.json').read_text())
@@ -138,6 +151,8 @@ Ook 1fa3d1c bleef buiten de duurproef. Bij de extra controle op krediet kon een 
 In de combinatieproef met een beleggingsfonds kon een extra speler op dag 18 alsnog het vijfde veldslot vullen. Beide berekeningen speelden dezelfde derde wedstrijd. Voor het afzonderlijke verstekgeval zijn vervolgens alle al aanwezige spelers van die ploeg in de testkopie geblesseerd gemeld. De drie uitslagen, de volledige toestand en twee geïsoleerde jaargrenzen zijn opnieuw gecontroleerd. De duurproef bevat geen van deze ingrepen.
 
 De mobiele bankproef verwachtte in eerste instantie een tekort op dag 1 van S2. Na toetsing van de loonronde was al op dag 3 van S1 geld tekort. Het bedrag van beide tekorten is onafhankelijk getoetst en een aparte vroegste weigering in S2 toegevoegd. De volledige mobiele proef is met de ongewijzigde ZIP opnieuw uitgevoerd. Het eerdere log met de afwijking blijft bij de herhaling bewaard.
+
+De derde poging op e50c9a6 eindigde bij S1 dag 84. De 1.216 uitslagen zijn uitgesloten. De kopie vóór dag 91 hoort bij een onvoltooide stap. Mirandés en Dijon hielden ondanks kredietruimte voorspelbare tekorten van € 3.304 en € 630 over. De hercontrole van de vijf opnames op de bewaarde ochtend van dag 3 omvat 25 loonbetalingen. De goedgekeurde bedragen dekken de uit de getekende contracten bekende piek tot dag 17. De ingreep verhoogt de rente voor twee clubs. Bij de overige drie verandert het bedrag niet. Ook de waarschuwing voor de eigenaar, de nieuwe waardering van reserves, de instemming bij huur en de einddatum van een korte huur zijn opnieuw gecontroleerd. De afzonderlijke diagnose gebruikt 75 te koppelen binnenlandse offertes en 173 eerdere huurtransfers. De herbeoordeling van een prijs voert geen kalenderdag uit.
 
 De twaalf uitspraken, zeventien clubjaren zonder duel en elf reglementaire uitslagen uit de vorige rapportage blijven historische gegevens. De oorspronkelijke individuele bestanden waren niet aanwezig. Ook een gemeten werking in de huidige bundel is geen bewijs van de destijds afgewezen alternatieven. De mobiele controles gebruikten Chromium met aanraakemulatie.
 """

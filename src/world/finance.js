@@ -369,7 +369,7 @@ function bankReview44(w,t,term,forecast=budgetForecast(w,t)){
  if(shortage&&(!refusal||refusal.year>w.year||refusal.day>shortage.day))refusal=shortage;
  const reason=refusal?'Geen dekking op dag '+refusal.day+' van S'+refusal.year+
   '. Geraamd tekort '+modWorldMarket.cash(-refusal.cash)+'.':'';
- return {closing:rows[0].cash,dayOne:rows[1].dayOne44,next:rows[1].cash,low,bankLow,refusal,reason,serviceable:!refusal};
+ return {closing:rows[0].cash,dayOne:rows[1].dayOne44,next:rows[1].cash,low,bankLow,peak44:early.peak44,peakDay44:early.peakDay44,refusal,reason,serviceable:!refusal};
 }
 function loanQuote44(w,t,n){
  const {limit,reason}=offer10(w,t);
@@ -766,11 +766,35 @@ function earlyNeed44(w,t,budget){
  const nextPay=pay.day==null?0:receipts(modWorldDeals.portion11(w,pay.day));
  const first=round9(Math.max(0,due>0?due-t.cash:0,today>0?today+due-t.cash-receipts(portionNow):0));
  const next=round9(q.obligations-heldAt(pay.day??w.day)-q.claims-nextPay-t.cash);
- return {due,pay,first,next,imminent:q.backed?0:Math.max(first,next)};
+ const imminent=q.backed?0:Math.max(first,next);
+ // Before the ticket and sponsorship window, the intervening payrolls
+ // are known. A second draw will not be available. Compare cumulative
+ // amounts at each date, never sum the same shortfall over five weeks.
+ let peak44=imminent,peakDay44=imminent?(first>=next?w.day:pay.day):null;
+ if(pay.day!=null&&w.day<17){
+  const D=modWorldDeals,c=contract11(w,t),bills=w.globe20?.bills||[];
+  const outgoing=bills.filter(b=>b.to===t.id&&billDue29(w,b)&&b.year<=w.year);
+  const claims=bills.some(b=>b.from===t.id&&!b.estate22&&b.year<=w.year);
+  const dates=new Set(outgoing.filter(b=>b.year===w.year).map(b=>b.day??1));
+  for(const a of t.unpaid22||[])if(a.settlement34?.dueYear===w.year)dates.add(a.settlement34.dueDay+1);
+  let week=Math.floor(52*portionNow+1e-8);
+  for(let day=w.day+1;day<=17;day++){
+   if(D.payDay11(w,week+1)===day)week++;
+   else if(!dates.has(day))continue;
+   const part=week/52;
+   const coach=c?.club===t.id?D.dueSalary10(w,c,part):0;
+   const wages=Math.max(0,round9(signedPayroll43(w,t,day,part)-(t.flows?.playerCost11||0)));
+   const invoices=outgoing.reduce((sum,b)=>sum+(b.year<w.year||(b.day??1)<=day?b.amount:0),0);
+   const covered=claims?modWorldLicence.liquidClaims43(w,w.year,day,true).get(t.id)||0:0;
+   const gap=round9(pay.licence+pay.arrears-heldAt(day)+coach+wages+invoices-covered-receipts(part)-t.cash);
+   if(gap>peak44){peak44=gap;peakDay44=day}
+  }
+ }
+ return {due,pay,first,next,imminent,peak44,peakDay44};
 }
 function needMedia44(w,t){
  const budget=budgetForecast(w,t);
- const {due,pay,imminent}=earlyNeed44(w,t,budget);
+ const {due,pay,imminent,peak44,peakDay44}=earlyNeed44(w,t,budget);
  const plan=commitment42(w,t,null,{},budget),b=t.board20;
  const [current,next]=plan.rows;
  // The club already has an assessment of gates, uncertain prizes, entry,
@@ -793,7 +817,7 @@ function needMedia44(w,t){
  const salary=coach?.renew22?.pay??coach?.pay??modWorldDeals.managerCost21(w,t);
  const early=opening+portion*(settlement(w,t,null,1,true).income-next.payroll-salary);
  const renewals=round9(Math.max(0,portion*replacement-Math.max(0,early)));
- return {due,imminent,gap,closing:budget.closing,projected,buffer,annual,opening,
+ return {due,imminent,peak44,peakDay44,gap,closing:budget.closing,projected,buffer,annual,opening,
   replacement,succession,renewals,missing:cover.missing,form:plan.outlook.form,
   cashNext:next.cash,lowNext:next.downside,pay:budget.payroll};
 }
@@ -810,10 +834,21 @@ function fundingLoan44(w,t,n,amount){
  return {ok:true,amount,limit:offer.limit,term:offer.term,interest:offer.interest,due:offer.due,price,
   totalInterest:interest,closing:offer.closing,dayOne:offer.dayOne,next:offer.next,low:offer.low,bankLow:offer.bankLow,reason:offer.reason,serviceable:offer.serviceable};
 }
+// Do not take out a loan solely because a later payroll may be tight.
+// Where one is already needed, price both amounts on the same ledger.
+function workingQuote44(w,t,n,initial){
+ const small=initial??fundingLoan44(w,t,n,Math.ceil(n.imminent));
+ const size=Math.ceil(n.peak44);
+ if(!n.imminent||size<=small.amount||size>small.limit)return small;
+ const full=fundingLoan44(w,t,n,size);
+ if(!full.serviceable)return small;
+ const benefit=(n.peak44-small.amount)*(t.board20.debt+t.board20.immediate);
+ return !small.serviceable||full.price-small.price<benefit?full:small;
+}
 function preferLoan44(w,t,n,q){
  if(!q.serviceable||t.bank10?.year===w.year&&t.bank10.borrowed||t.flows?.principal20<0)return false;
  const b=t.board20;
- const value=n.imminent*(b.debt+b.immediate+Number(n.due>t.cash&&n.due>0));
+ const value=Math.min(q.amount,n.peak44)*(b.debt+b.immediate+Number(n.due>t.cash&&n.due>0));
  return q.price<value;
 }
 function mediaJudgment44(w,t,a=t.media44){
@@ -823,15 +858,15 @@ function mediaJudgment44(w,t,a=t.media44){
  const relief=(a.base-a.lower)*(1-n.form)**3;
  const burden=round9(a.base+chargeUp-relief);
  const cost=round9(burden-a.advance),future=round9(n.cashNext+a.advance-burden);
- const useful=Math.min(a.advance,Math.max(n.gap,n.renewals));
- const urgency=Math.min(useful,n.imminent);
+ const useful=Math.min(a.advance,Math.max(n.gap,n.renewals,n.imminent?n.peak44:0));
+ const urgency=n.imminent?Math.min(useful,n.peak44):0;
  const gain=round9((urgency+(useful-urgency)*(1-b.patience))*(1+b.immediate));
  const bank=fundingLoan44(w,t,n,Math.ceil(a.advance));
  const credit=bank.limit;
  // The comparison in the UI covers the whole offer. A smaller immediate
  // shortfall may qualify for a different loan. A larger one might not.
  const amount=Math.ceil(n.imminent||useful);
- const funding=amount===bank.amount?bank:fundingLoan44(w,t,n,amount);
+ const funding=workingQuote44(w,t,n,amount===bank.amount?bank:fundingLoan44(w,t,n,amount));
  const strain=Math.max(0,n.replacement-future);
  const extra=Math.max(0,strain-Math.max(0,n.replacement-n.cashNext));
  const low=n.lowNext+a.advance-a.lower;
@@ -841,7 +876,7 @@ function mediaJudgment44(w,t,a=t.media44){
  const bankPrice=funding.serviceable?funding.price:null;
  const alternative=n.imminent?preferLoan44(w,t,n,funding):funding.serviceable&&gain>bankPrice;
  // Compare net benefits. A small advance cannot cover a larger deficit.
- const gainBank=n.imminent?n.imminent*(1+b.immediate):gain;
+ const gainBank=n.imminent?Math.min(funding.amount,n.peak44)*(1+b.immediate):gain;
  const preferBank=alternative&&gainBank-bankPrice>Math.max(0,gain-price);
  const sign=!preferBank&&gain>price;
  return {...n,bank,funding,bankPrice,credit,burden,cost,future,price,gain,sign,
@@ -938,15 +973,21 @@ function workingCapital44(w,t,choice=null){
  if(!t.board20||human9(w,t)||t.policy21||t.insolvent22||t.debt20||w.finished||w.custom||
     t.pending22||t.withdrawn22===w.year||t.bank10?.year===w.year&&t.bank10.borrowed||t.flows?.principal20<0)return false;
  if(!choice){
-  if(!unpaid11(t)&&t.cash>=0&&!dueNow42(w,t))return false;
+  if(!unpaid11(t)&&t.cash>=0&&!dueNow42(w,t)){
+   // The payroll is booked just after this meeting. A positive opening
+   // balance need not be enough, even with no investor approaching.
+   const D=modWorldDeals,week=Math.round(52*D.portion11(w));
+   if(!week||D.payDay11(w,week)!==w.day)return false;
+   const pay=shortTerm42(w,t);
+   if(t.cash>=pay.total||(t.cash>=round9(pay.total-payCoverage42(w,t,pay))))return false;
+  }
   if(!credit9(w,t))return false;
   const line=bridgeLine44(w,t);
   if(line.backed||!line.shortage&&!(line.today44<0)&&!unpaid11(t)&&!dueNow42(w,t))return false;
  }else if(choice.riskChoice!=='lenen')return false;
  const need=choice??needMedia44(w,t);
  if(need.imminent<=0)return false;
- const amount=Math.ceil(need.imminent);
- const quote=choice?.funding??fundingLoan44(w,t,need,amount);
+ const quote=choice?.funding??workingQuote44(w,t,need),amount=quote.amount;
  if(!preferLoan44(w,t,need,quote)||!takeLoan44(w,t,amount,true))return false;
  modWorldDeals.news20(w,'Bestuur',t.name+' leent '+modWorldMarket.cash(amount)+' voor de eerstvolgende betalingen.',t.id);
  return true;

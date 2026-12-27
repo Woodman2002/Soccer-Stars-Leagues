@@ -238,7 +238,9 @@ function analyse(y,id,stages,postings){
     check((j.riskChoice==='rechten')===j.sign,tag+' afweging en besluit verschillen');
     const needed=Math.ceil(j.imminent||Math.min(offer.advance,Math.max(j.gap,j.renewals)));
     checkQuote(j.bank,Math.ceil(offer.advance),offer.day,tag+' gehele bod');
-    checkQuote(j.funding,needed,offer.day,tag+' financieringsbehoefte');
+    const extend=j.imminent>0&&j.funding?.amount>needed;
+    if(extend)check(j.funding.serviceable&&j.peak44>needed&&j.peakDay44<=17&&j.peakDay44>=offer.day,tag+' te grote opname');
+    checkQuote(j.funding,extend?Math.ceil(j.peak44):needed,offer.day,tag+' financieringsbehoefte');
     const k=j.funding;
     check(j.bankPrice===(k?.serviceable?k.price:null),tag+' gewogen prijs wijkt af van de relevante offerte');
     if(j.riskChoice==='lenen'){

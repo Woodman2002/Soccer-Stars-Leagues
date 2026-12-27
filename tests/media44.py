@@ -61,7 +61,7 @@ for(const signed of [false,true])for(const owner of [true,false]){
  assert.ok(F.credit9(w,t)>=Math.ceil(t.media44.advance));
  if(signed){
   // A separate invoice due today. Keep the actual day-two reservation
-  // unchanged. The club needs less than the full offered advance.
+  // unchanged. The first payment costs less than the offer, the later peak more.
   w.globe20.bills.push({year:w.year,day:w.day,to:t.id,from:'c0',amount:36});
   save(owner?'banktoets':'termijn',w);
   if(owner){
@@ -91,7 +91,8 @@ for(const signed of [false,true])for(const owner of [true,false]){
 assert.deepEqual(decisions[2],decisions[3]);
 assert.equal(decisions[2].advice.imminent,12.757);
 assert.equal(decisions[2].advice.riskChoice,'lenen');
-assert.equal(decisions[2].advice.funding.amount,13);
+assert.equal(decisions[2].advice.peak44,21.262);
+assert.equal(decisions[2].advice.funding.amount,22);
 assert.equal(decisions[2].advice.bank.amount,15);
 assert.deepEqual(decisions[0],decisions[1]);
 assert.equal(decisions[0].advice.sign,false);
@@ -261,7 +262,7 @@ def refused_loans(page,folder,initial):
     later=sum(x['amount'] for x in initial['globe20']['bills'] if x['to']==club['id'] and x['year']==2)
     assert later in (0,3)
     cases=[(13,390,1,2,656),(16,320,None,None,None)] if later else [
-        (7,320,3,1,86),(8,390,3,1,1921),(12,320,7,1,757),(13,320,None,None,None)]
+        (7,320,3,1,86),(8,390,3,1,1921),(12,320,7,1,757),(13,320,None,None,None),(22,390,None,None,None)]
     for principal,width,day,year,gap in cases:
         page.set_viewport_size(dict(width=width,height=740))
         details=page.locator('details').filter(has=page.locator('#biz9loan')).last
@@ -287,6 +288,12 @@ def refused_loans(page,folder,initial):
             expect(refused).to_have_count(0)
             expect(confirm).to_have_attribute('data-act',f'fund9:confirm:{principal}')
             amount_row(modal,'Naar de clubkas',principal*1000)
+            warning=modal.locator('#loanPeak44')
+            if principal==22:
+                expect(warning).to_have_count(0)
+            else:
+                expect(warning).to_contain_text(euros(21262-1000*principal)+' op dag 17')
+                expect(warning).to_contain_text('Bijlenen kan pas na volledige aflossing')
         clipped=modal.locator('.bank10,.bank10 *,button').evaluate_all(
             'els=>els.filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+1).map(e=>e.innerText)')
         assert not clipped,clipped[:5]
@@ -332,11 +339,12 @@ def test(browser, folder, mode, action=None):
                 expect(page.locator('#biz9loan,[data-act="fund9"]')).to_have_count(0)
                 comparison(card,offer,initial['day'])
                 if mode=='termijn':
-                    schedule=loan_schedule(13,initial['day'])
+                    schedule=loan_schedule(22,initial['day'])
                     amount_row(card,'Bij eerstvolgende betaling tekort',12757)
-                    amount_row(card,'Lening voor het directe tekort',13000)
+                    amount_row(card,'Grootste tekort vóór kaartverkoop op dag 17',21262)
+                    amount_row(card,'Lening inclusief latere betaalpiek',22000)
                     amount_row(card,'Rente voor dit tekort tot aflossing',sum(r[1] for r in schedule))
-                    print('Direct tekort € 12.757 · eigen offerte € 13.000 naast de vergelijking op € 15.000.',flush=True)
+                    print('Direct tekort € 12.757 · piek € 21.262 · eigen offerte € 22.000 naast de vergelijking op € 15.000.',flush=True)
             check_state(page,folder,initial,'held')
             print(mode,'· geen beslisknoppen en geen boeking, reservering intact.',flush=True)
             return

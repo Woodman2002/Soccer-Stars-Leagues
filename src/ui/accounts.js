@@ -75,6 +75,7 @@ function previewLoan10(w,t,n,q){
   label9('Leenrente hele looptijd',cash(interest))+
   label9('Totaal terug te betalen',cash(n+interest))+
   label9('Laagste geraamde jaareinde bij de bank',cash(q.bankLow))+
+  (q.peak44>0?'<p id="loanPeak44"><b>Na opname ontbreekt naar verwachting '+cash(q.peak44)+' op dag '+q.peakDay44+'.</b> Bijlenen kan pas na volledige aflossing. De raming telt de bekende lonen en rekeningen tot en met dag 17.</p>':'')+
   '<p>De bank rekent met gewone kaartverkoop. Minder publiek, degradatie en duurdere vervangers kunnen de betaling alsnog in gevaar brengen.</p>'+
   (d.accrued?'<p>Inclusief '+cash(d.accrued)+' eerder opgebouwde leenrente dit seizoen.</p>':'')+
   '<p>De eerste betaling volgt aan het einde van dit seizoen. Leenrente van 5,5% per seizoen telt vanaf de opname. Eventuele roodstandsrente komt daar nog bij.</p>'+
@@ -349,6 +350,7 @@ function mediaPanel44(w,t){
   '<small>De echte afdracht hangt af van de nieuwe rechten. Na promotie kan dat veel meer zijn dan de ontvangst. Zonder inschrijving krijgt het fonds niets en hoeft de club het bedrag niet terug te betalen.</small>'+
   (q?'<p>'+esc(q.why)+'. '+(offered?'Bestuursadvies':'Advies bij de beslissing')+' · '+(q.sign?'tekenen':'afzien')+'</p>'+
    (q.projected!=null?row('Dit seizoen zonder voorschot',q.projected,true)+row('Bij eerstvolgende betaling tekort',q.imminent,true)+
+    (q.peak44>q.imminent?row('Grootste tekort vóór kaartverkoop op dag '+q.peakDay44,q.peak44,true):'')+
     row('Opvolgingskosten na terugkeer en doorstroom',q.replacement,true)+
     row('Volgende eindkas zonder voorschot',q.cashNext,true):'')+
    row('Raming volgende eindkas bij akkoord',q.future,true)+row('Voorlopige banklimiet',q.credit,true)+
@@ -359,7 +361,7 @@ function mediaPanel44(w,t){
     (q.bank.serviceable?'De verwachte kas dekt de termijnen.':'Bank weigert. '+esc(q.bank.reason||'Onvoldoende dekking.'))+' De aflossing blijft verplicht bij degradatie.</small>':
     q.bank?'<small>De bank biedt onvoldoende krediet voor een gelijkwaardig bedrag.</small>':'')+
    (q.imminent&&q.funding&&q.funding.amount!==q.bank?.amount?
-    q.funding.ok?row('Lening voor het directe tekort',q.funding.amount,true)+
+    q.funding.ok?row(q.funding.amount>Math.ceil(q.imminent)?'Lening inclusief latere betaalpiek':'Lening voor het directe tekort',q.funding.amount,true)+
     row('Rente voor dit tekort tot aflossing',q.funding.totalInterest,true)+
     '<small>'+(q.funding.serviceable?'Deze termijnen passen in de raming.':'Bank weigert. '+esc(q.funding.reason||'Onvoldoende dekking.'))+'</small>':
     '<small>Het directe tekort past niet binnen de huidige kredietruimte.</small>':''):'')+

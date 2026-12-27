@@ -372,7 +372,8 @@ const labels27=['Geen van beide clubs','Alleen de verhuurder','Alleen de huurclu
 function chances27(w,t,p){
  const knows=t.roster.includes(p)||p.loan?.owner===t.id;
  const report=knows?p:modWorldRecruitment.report9(w,t,p);
- return modWorldRecruitment.minutes42(w,t,report,undefined,'now').share;
+ return modWorldRecruitment.minutes42(w,t,report,undefined,'now',undefined,
+  p.contract===1?halfLoanEnd42(w):undefined).share;
 }
 function profile27(t){
  const b=t.board20||{},s=modWorldDeals.staff20(t);
@@ -526,8 +527,17 @@ function review42(w,parent,club,p,report=modWorldRecruitment.report9(w,club,p)){
  const pathway={...path,needNow,nextRole,route,parentGap,scarcity,shortage,benchRisk};
  const guidance=path.training;
  const competition=missedMinutes42(w,club,report);
- return {a,b,home,chance:impact.share,blockedGrowth,gap,atRisk,guidance,needParent:need,report,competition,mem:memory27(w,parent,club),
+ // A last-year loan ends before the second half. Keep the scout's
+ // estimate, but do not promise time after the player has returned.
+ const chance=p.contract===1?modWorldRecruitment.minutes42(w,club,report,undefined,'now',undefined,halfLoanEnd42(w)).share:impact.share;
+ return {a,b,home,chance,blockedGrowth,gap,atRisk,guidance,needParent:need,report,competition,mem:memory27(w,parent,club),
   pathway,blocked:blocked&&!blocked.loan?blocked:null};
+}
+// Compare against staying before accepting terms. A competing bidder
+// can change the ranking, not the player's minimum for consent.
+function playerChoice44(u,base,weight,promise,time,credibility){
+ const covered=Math.min(time,promise)*credibility;
+ return base-weight*(u.minutes*(promise-covered)+u.security*Math.max(0,promise-time));
 }
 function offer27(w,parent,club,p,share,option,custom=null,side=0,review=null){
  // Minutes that the borrower grants can also block an owned prospect.
@@ -561,7 +571,9 @@ function offer27(w,parent,club,p,share,option,custom=null,side=0,review=null){
  const reassurance=pathway.away>0?Math.min(realistic,target)/pathway.away*pathway.credibility:0;
  const assurance=player.minutes*Math.max(0,pathway.gain)*reassurance*(1+trust)/(2+Number(send));
  const security=Number(option)*player.security*realistic*(retained?1:reassurance);
- const preference=pathway.player+assurance+security-player.security*Number(send)*(1-realistic)*(1-player.risk);
+ const base=pathway.player+assurance+security-player.security*Number(send)*(1-realistic)*(1-player.risk);
+ const service=pathway.minutesAway/pathway.possible;
+ const preference=playerChoice44(player,base,service,target,pathway.away,pathway.credibility);
  // Losing the last substitute and being short for a fixture are
  // different risks. The missing place is already in needNow.
  const lostDepth=Number(needParent<5)*home;
@@ -570,7 +582,6 @@ function offer27(w,parent,club,p,share,option,custom=null,side=0,review=null){
  const futureLoss=pathway.nextRole&&option&&p.available20!==w.year?a.patience*(1-home)*(retained?1:.5):0;
  // Salary relief is real. Recall protection offsets exposure but does
  // not generate revenue. Retaining a healthy starter is always an option.
- const service=pathway.minutesAway/pathway.possible;
  const promised=service*reassurance*Math.max(0,pathway.prospect);
  const ownerValue=pathway.gain*(.36+a.youth*.38)+share*a.finance*.45+trust*(.65+a.relations*.55)+
   promised*a.youth*.42-(send?.12:0)-Math.max(0,target-realistic)*.3+
@@ -586,7 +597,7 @@ function offer27(w,parent,club,p,share,option,custom=null,side=0,review=null){
   side!==1&&ownerValue+compensation<0?
   parent.name+' houdt hem liever zelf voor de beschikbare minuten, de bezetting en zijn ontwikkeling.' :
   side!==2&&tenantValue<-.05-b.patience*.2?club.name+' vindt de speelbelofte of het risico op terughalen te groot.':'';
- return {ok:!reason,reason,rights:deal.rights,goal:deal.goal,refund42,penalty42,cause42,preference,proposed,trust,ownerValue,tenantValue,count:mem.n,priority:trust*(1+a.relations)*2,cost42,chance,home,minutesHome:pathway.minutesHome,minutesAway:pathway.minutesAway,possible:pathway.possible,blocked:competition.player||blocked?.name,standby,development};
+ return {ok:!reason,reason,rights:deal.rights,goal:deal.goal,refund42,penalty42,cause42,preference,preferenceBase44:base,proposed,trust,ownerValue,tenantValue,count:mem.n,priority:trust*(1+a.relations)*2,cost42,chance,home,minutesHome:pathway.minutesHome,minutesAway:pathway.minutesAway,possible:pathway.possible,blocked:competition.player||blocked?.name,standby,development};
 }
 // Interest is based on the receiving club's estimate, including the place
 // it reports to a manager offering a loan. The parent never discloses a rank.
@@ -701,11 +712,9 @@ function preference42(w,parent,buyer,p,offer,answer){
  const u=modWorldDeals.persona20(p);
  // All offers are compared with the same option of staying. The
  // reliability of a promise only affects the minutes it can cover.
- const time=answer.share42,promise=pact.goal/100;
- const covered=Math.min(time,promise)*answer.credibility42;
  const weight=pact.minutesAway/Math.max(1,pact.possible);
- const player=pact.preference-weight*(u.minutes*(promise-covered)+
-  u.security*Math.max(0,promise-time));
+ // Re-evaluate the original terms, never deduct credibility twice.
+ const player=playerChoice44(u,pact.preferenceBase44,weight,pact.goal/100,answer.share42,answer.credibility42);
  const salary=52*wage(p)*remaining42(w,p);
  const proceeds=fee+(must28?option:0);
  const basis=salary+(must28?value(p):0);

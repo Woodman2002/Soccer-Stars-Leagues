@@ -48,7 +48,10 @@ test('VHB3. RWDM toetst het werkelijke tekort, geen automatische lening ter groo
  const q=F.mediaJudgment44(w,t);
  assert.equal(q.riskChoice,'lenen');assert(!q.sign);
  assert(q.funding.amount>q.bank.amount&&q.funding.serviceable);
- assert.equal(q.funding.amount,Math.ceil(q.imminent));
+ assert.equal(eur(q.imminent),41867);
+ assert.equal(eur(q.peak44),42785);
+ assert.equal(q.funding.amount,43);
+ assert.equal(eur(F.loanQuote44(w,t,42).peak44),785);
  const announced=structuredClone(w),u=announced.teams.c224;
  // A new payable amount now exceeds the lending limit. Re-read the
  // actual larger amount before releasing the competing offer.

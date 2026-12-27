@@ -555,7 +555,7 @@ function depth12(w,t,omit=null,pending41){
  const line=t.cash<=0&&!t.outside42&&w.strength?.[t.country]?modWorldFinance.bridgeLine44(w,t):null;
  const secured=roster42(w,t,1,pending41,true);
  const entryReady44=entryGroup43(w,t,1,secured).filter(p=>p!==omit).length;
- return {quoteCash44:t.cash,quoteYear44:w.year,quoteDay44:w.day,spendable44:line?.room??t.cash,backed44:!!line?.backed,entryReady44,coverDay42,ready42,near42:near,absences42:returnDays.size?{near,returnDays}:null,departing42:departures.length?new Set(departures.map(x=>x.id)):null,
+ return {quoteCash44:t.cash,quoteYear44:w.year,quoteDay44:w.day,spendable44:line?.room??t.cash,backed44:!!line?.backed,entryReady44,entryDate44:secured.day,coverDay42,ready42,near42:near,absences42:returnDays.size?{near,returnDays}:null,departing42:departures.length?new Set(departures.map(x=>x.id)):null,
   secured42:secured.players.filter(x=>x!==omit),available,pressure,target,workload,rehab,thin:pressure>0,quality,loss,fatigue,usable:n-cover,
   risk,fitness,europe,payroll,wageRoom,returning,needSubs,cover,rest,contingencies,future,plan,meetings:dates.length};
 }
@@ -928,11 +928,13 @@ function coverPlan42(t,d,players,next,q){
  if(!d?.plan||t.outside42||!d.secured42)return null;
  const plan=d.plan,secured=new Set(next.map(x=>x.id));
  const later=d.expected!=null;
- // One player cannot cover two simultaneous jobs, but a cluster of
- // matches can require more than one extra pair of legs. The recovery
- // estimate already includes rotation. Do not cap the staff forecast.
- const nextGroup=matchGroup42+(d.contingencies||0)+(later?d.rest||0:0);
- const required=nextGroup+(later?0:(d.rest||0)+(d.fitness||0)*plan.rotation);
+ // Five starters and the two substitute jobs describe a matchday. The
+ // same substitutes can absorb rotation and ordinary absences. Only
+ // uncovered workload creates additional demand. The next summer has
+ // its own turnover calculation, not today's fatigue or today's exits.
+ const normal=5+(d.needSubs??matchGroup42-5)+(d.contingencies||0);
+ const nextGroup=Math.max(matchGroup42,normal+(later?d.rest||0:0));
+ const required=Math.max(matchGroup42,normal+(d.rest||0)+(later?0:(d.fitness||0)*plan.rotation));
  const available=later?d.expected:Math.min(d.ready42??d.available??players.length,players.length);
  const immediate=Math.max(0,required-available);
  let expected=next.length,released=0;
@@ -1031,13 +1033,18 @@ function marginal42(t,p,need){
   const {immediate,reference}=need.coverPlan;
   const future=Math.max(need.coverPlan.future,need.coverPlan.registration||0);
   const dates=d.near42,back=Math.max(p.injuredUntil||0,p.suspended20||0);
-  const ready=back&&dates?.length?dates.filter(day=>day>=back).length/dates.length:1;
+  // The registration date is kept on the same calendar as the report,
+  // even when the vacancy is in the next season. An unavailable player
+  // can still strengthen the group afterwards, not fill this opening.
+  const entry=Number(!(back>d.entryDate44));
+  const ready=d.expected!=null?entry:back&&dates?.length?dates.filter(day=>day>=back).length/dates.length:
+   Number(!(back>d.coverDay42));
   const usable=unit14(overall(p)/Math.max(1,reference));
   const lasting=1/(1+Math.exp((p.age-33)/2.15));
   // Two missing colleagues do not let an injured candidate cover
   // twice as many dates. First limit the assignment to one person.
   result.shifts={now:unit14(immediate)*ready*modCorePlayers.capacity12(p.fit),
-   later:unit14(future)*d.plan.insight*lasting,usable};
+   later:entry*unit14(future)*d.plan.insight*lasting,usable};
  }
  need.changes?.set(p,result);
  return result;
@@ -1228,7 +1235,6 @@ function strategy42(w,t,p,need,sport,offer){
  const places=Math.max(5,d.target),annual=Math.max(0,plan.recurring);
  const years=weeks/52;
  const resource=Math.max(1,free+annual*Math.sqrt(years));
- const tied=Math.log1p(places*cost/resource);
  const squeeze=Math.log1p(places*exposed/resource)+Math.log1p(upfront/Math.max(1,free));
  const future=start>w.day||w.finished||w.day>=164;
  const expected=minutes42(w,t,p,deal.role,future?'next':undefined);
@@ -1240,6 +1246,29 @@ function strategy42(w,t,p,need,sport,offer){
  // depends on the report, likely exposure, age and any sell-on share.
  // This can soften only the cost of tying up resources, never the bill.
  const placement=placement42(w,t,p,expected.share,years);
+ // A fee for a player with almost no route onto the pitch competes with
+ // the price of an actual rotation job. Compare his forecast to an equal
+ // share of five places, not to the small role he was willing to accept.
+ // A missing substitute, a dated return, a successor on a longer deal
+ // and a credible development loan can change that comparison.
+ const investment=fee+deal.fee;
+ const relief=future?0:Math.min(x.shifts?.now||0,matchGroup42-(d.ready42??need.players.length));
+ let use=unit14(Math.max(expected.share*places/5,placement,relief));
+ if(use<1&&investment>0&&(deal.years>1||future)){
+  const next=future?expected:minutes42(w,t,p,deal.role,'next');
+  const back=Math.max(p.injuredUntil||0,p.suspended20||0);
+  const staffing=d.expected??need.coverPlan?.expected??matchGroup42;
+  const absent=back>d.entryDate44?0:Math.max(need.coverPlan?.registration||0,matchGroup42-staffing);
+  const opening=unit14(Math.max(next.share*places/5,absent));
+  const growth=Math.max(0,(p.potential??0)-overall(p));
+  const potential=growth/(1+growth+Math.max(0,need.q-overall(p)));
+  const prospect=potential*policy.youth*(p.confidence??0)/100;
+  use=Math.max(use,opening+(1-opening)*prospect);
+ }
+ // Only the economic appraisal changes. Count the payment exactly once,
+ // including a deferred part. Neither a scout nor a forecast grants cash.
+ const backing=Math.max(.001,resource*(1-policy.insight*(1-use)));
+ const tied=Math.log1p(places*((cost-investment)/resource+investment/backing));
  const marketable=(expected.share+placement)*(p.confidence??0)/100*(1-sellOn/100)*
   Math.max(0,years-1)/Math.max(1,years)/(1+Math.exp((p.age+years-29)/2));
  const risk=(1+policy.finance)*(1-policy.risk);
