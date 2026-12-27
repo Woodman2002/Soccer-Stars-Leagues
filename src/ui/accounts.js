@@ -289,6 +289,19 @@ function bindCash42(w){
   lab.oninput=lab.onchange=update;update();
  }
 }
+function fixedDetails42(w,t){
+ if(w.finished||t.insolvent22)return '';
+ const s=modWorldFinance.settlement(w,t);
+ // Committed transfers change this season's projected eligible payroll.
+ const aid=t.site37?.desk42?.payLimit?budgetForecast(w,t)?.wageAid42??s.wageAid42:0;
+ const parts=(s.venue42?row('Verhuur stadionruimtes',s.venue42)+
+  '<small>De zaalhuur buiten wedstrijden zit in de vaste inkomsten. Bij verkoop telt de oude huur tot de verhuizing mee.</small>':'')+
+  (aid?row('Loondekking dit seizoen',aid)+
+   '<small>Na de kostendeling gebruikt de bond het restant van de ingehouden nationale rechten van de club en de licentiegelden. De bijdrage dekt hooguit de helft van de verschuldigde lonen naar rato van de ontbrekende speeldagen. Het maximum staat bij inschrijving vast. De raming telt mee in de jaarinkomsten van dit seizoen en vervalt bij promotie.</small>':'')+
+  (s.relief42?row('Gezamenlijke bondsdiensten',s.relief42)+
+   '<small>Bij een korte wachtcompetitie betaalt de bond een deel van de administratie en exploitatie uit licentiegelden en het ingehouden deel van de landelijke rechten. De raming is al van de kosten afgetrokken en vervalt zonder inschrijving.</small>':'');
+ return parts?sheet('Al verrekend in de begroting · S'+w.year,parts):'';
+}
 function business9(w,t){
  if(w.custom||!t)return '';
  const plan=!t.insolvent22&&w.strength?.[t.country]?modWorldFinance.commitment42(w,t):null;
@@ -301,7 +314,7 @@ function business9(w,t){
   const fill=seats?Math.round(100*n/seats):0;
   return sheet('S'+year+' · '+fill+'% bezet · '+count9(fans)+' fans','<meter value="'+fill+'" max="100"></meter>'+label9('Seizoenkaarten',count9(m))+label9('Publiek / thuisduel',count9(n/Math.max(1,games)))+row('Abonnementen',passes,true)+row('Losse verkoop',singles,true)+row('Marge artikelen',shop-cost,true)+row('Organisatie',-event,true))
  }).join('')):'';
- return cashLab42(w,t,plan)+sponsorDesk42(w,t,s,active)+debtCard10(w,t,true)+'<section class="biz9"><div class="biz9-head"><div class="biz9-ring" style="--pct:'+pct+'%"><strong>'+(s.seats?pct+'%':'—')+'</strong></div><div><small>STADIONBEZETTING · S'+w.year+'</small><h3>'+count9(s.capacity)+' plaatsen</h3><span>'+count9(modWorldFinance.fans9(t))+' supporters</span></div></div>'+
+ return cashLab42(w,t,plan)+fixedDetails42(w,t)+sponsorDesk42(w,t,s,active)+debtCard10(w,t,true)+'<section class="biz9"><div class="biz9-head"><div class="biz9-ring" style="--pct:'+pct+'%"><strong>'+(s.seats?pct+'%':'—')+'</strong></div><div><small>STADIONBEZETTING · S'+w.year+'</small><h3>'+count9(s.capacity)+' plaatsen</h3><span>'+count9(modWorldFinance.fans9(t))+' supporters</span></div></div>'+
  '<div class="biz9-stats">'+spot('Seizoenkaarten',count9(holders))+spot('Vrij per duel',count9(s.capacity-holders))+spot('Gem. bezoek',s.count?count9(s.total/s.count):'—')+'</div>'+
  policies9(w,t,s,active)+sheet('Verkoop en bezoekers',label9('Thuisduels in abonnement',s.n)+
  (active?row('Seizoenkaarten ontvangen',s.money,true)+row('Nog niet verdiend',s.deferred)+row('Terugbetaald',-s.refund):

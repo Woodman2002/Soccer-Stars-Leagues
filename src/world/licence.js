@@ -347,10 +347,14 @@ function withdraw22(w,t){
  modWorldFinance.endSales9(w,t);
  modWorldFacilities.closeProjects(w,t);
  for(const k of Object.keys(modWorldFacilities.buildings))modWorldFacilities.emergencySale(w,t,k);
- modWorldFinance.accruePlayers11(w,t,part);delete t.payAdjustment;
+ // The final player payment and the federation's contribution use the
+ // same employment period, including work before a transfer.
+ modWorldFinance.accruePlayers11(w,t,part);
  const proRate=v=>modWorldFinance.round9(v*part);
- const income=proRate(budget.income),operating=budget.operating,maintenance=budget.maintenance,interest=modWorldFinance.charges10(w,t).overdraftAccrued;
- t.ledger={income,operating,maintenance,interest,merit:0,transition:0,gate:t.gateIncome||0,payroll:0,prizes:Math.round(t.prize||0)};
+ const income=modWorldFinance.accruedIncome42(w,t,part,budget.rights),operating=budget.operating,maintenance=budget.maintenance,interest=modWorldFinance.charges10(w,t).overdraftAccrued;
+ t.ledger={income,operating,maintenance,interest,merit:0,transition:0,gate:t.gateIncome||0,payroll:0,prizes:Math.round(t.prize||0),
+  relief42:budget.relief42,wageAid42:modWorldFinance.payrollShare42(w,t,part)};
+ delete t.payAdjustment;
  t.cash+=income-modWorldFinance.paidIncome11(w,t)-operating-maintenance-interest;t.gateIncome=0;t.prize=0;
  modWorldDeals.post20(t,'finance20',-modWorldFinance.charges10(w,t).accrued);
  modWorldFinance.settleSponsor11(w,t,part,true);

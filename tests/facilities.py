@@ -19,6 +19,8 @@ def check(p):
         bad=p.evaluate("""() => [...document.querySelectorAll('html,.grid37,.sites37 button,.project37,.project37 button,#sheet[open],.unit37,.biz9-form')]
          .filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>[e.className,e.innerText.slice(0,40),e.scrollWidth,e.clientWidth])""")
         assert not bad,bad[:4]
+        split=p.locator('.project37 .siteLine b span').evaluate_all("""nodes=>nodes.filter(n=>n.getClientRects().length>1).map(n=>n.innerText)""")
+        assert not split,split
 
 def load(p,backup):
     p.set_default_timeout(10000)
@@ -41,6 +43,11 @@ def tap(p,key):
     root.locator('[data-act="'+key+'"]:visible').first.tap()
     expect(p.locator('body')).not_to_have_attribute('aria-busy','true')
 
+def check_amount(project,label,amount,signed=False):
+    sign=('−' if amount<0 else '+' if amount>0 else '') if signed else ''
+    number=f'{round(abs(amount)*1000):,}'.replace(',','.')
+    expect(project.locator('.siteLine').filter(has_text=label).locator('b')).to_have_text(sign+'€ '+number)
+
 def rights(browser,folder,save,right):
     # Isolate a funded first comfort upgrade in a copy of the owner's
     # exported sports park. The sale and its immediate cash were tested first.
@@ -55,6 +62,7 @@ def rights(browser,folder,save,right):
         project=p.locator('.project37')
         expect(project).to_contain_text('Bouwrechten sportpark')
         expect(project).to_contain_text(amount)
+        check_amount(project,'Gebruik en service per jaar',save['teams']['c0']['site37']['rent42'])
         check(p)
         shot(p,'11-sportpark')
         project.locator('summary').filter(has_text='Herstellen').tap()
@@ -88,6 +96,7 @@ def rights(browser,folder,save,right):
         # The usual start payment plus cancellation fee apply only to works.
         assert cancelled['cash']==round(before-(job['cost']-right)*.325,3)
         assert cancelled['site37']['right42']==right and not cancelled.get('construction')
+        assert cancelled['site37']['rent42']==save['teams']['c0']['site37']['rent42']
         assert cancelled['facilities']['stand']==0 and cancelled['site37']['seats']==3000
         print('Bouwrechten bij renovatie, uitbreiding en comfort, reservering, herladen en annulering OK',flush=True)
 
@@ -142,18 +151,30 @@ D.payPrivate21(w,1000000,'Test');t.owner20='Privé';
 D.tradeOwner21(w,t,100,D.shareQuote22(w,t,100).ask);
 if(w.owner21.active!==t.id)throw Error('ownership');
 t.site37.training.state=61;if(process.argv[2]==='yes')t.cash=-500;
-console.log(JSON.stringify(G.saleTerms11(w,t,'stand')));
+const terms=G.saleTerms11(w,t,'stand'),venue=F.settlement(w,t).venue42;
+const forecast=terms&&F.stadiumForecast(w,t,{seats:3000,stand:1,commerce:G.effective(t,'commerce'),moved:true,support42:terms.support42});
+console.log(JSON.stringify({terms,venue,forecast}));
 writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
 """,str(backup),'yes' if debt else 'no'],check=True,stdout=-1)
-        terms=json.loads(setup.stdout)
+        detail=json.loads(setup.stdout)
+        terms=detail['terms']
         with install(browser,ZIP,touch=True) as p:
             load(p,backup)
+            if debt:
+                click(p,'tab:Menu')
+                click(p,'go15:Geld:')
+                figures=p.locator('details').filter(has=p.locator('summary').filter(has_text='Al verrekend in de begroting')).last
+                figures.locator('summary').first.tap()
+                expect(figures).to_contain_text('Verhuur stadionruimtes')
+                check(p)
             menu(p)
             if not debt:shot(p,'04-eigenaar',True)
             tap(p,'site37:view:stand')
             check(p)
             if debt:
                 rebuild=terms['rebuild42']
+                assert detail['venue']>0 and terms['rent42']>0
+                check_amount(p.locator('.project37'),'Zaalhuur dit seizoen',detail['venue'])
                 assert rebuild['cost']>terms['sale'] and rebuild['days']>0
                 assert (rebuild['level'],rebuild['seats'])==(8,35000)
                 tap(p,'site37:sale:stand')
@@ -166,6 +187,19 @@ writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
                 warning=project.locator('.voice37.concern37')
                 expect(warning).to_contain_text('definitief kwijt')
                 expect(warning).to_contain_text('Terugbouwen kost tijd en meer geld')
+                expect(warning).to_contain_text('De zaalhuur daalt')
+                f=detail['forecast']
+                assert f['venue42']<0
+                check_amount(project,'Gebruik en service per jaar',terms['rent42'])
+                check_amount(project,'Verschil zaalhuur per jaar',f['venue42'],True)
+                # Annual capacity costs before and after the move at PSV.
+                # Both the room rental and the fee must count exactly once.
+                check_amount(project,'Netto verschil per jaar',f['income']+terms['saving']+25-2,True)
+                expect(project).to_contain_text('vraag naar kaarten en fanartikelen')
+                support=terms['support42']
+                assert support['loss']>0 and support['missed']>0
+                expect(project).to_contain_text(f"{support['loss']} punten")
+                expect(project).to_contain_text(f"{support['missed']:,} vaste bezoekers".replace(',','.'))
                 agreement=project.locator('.yield37.minus37')
                 number=lambda n: f'{n:,}'.replace(',','.')
                 assert rebuild['right']==terms['sale']
@@ -177,6 +211,11 @@ writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
                 expect(project.locator('[data-act="site37:sell:stand"]')).to_contain_text(number(terms['sale']*1000))
                 assert not p.locator('#remove42,[data-act^="site37:sellPart:"],[data-act^="site37:quotePart:"]').count()
                 shot(p,'10-noodverkoop')
+                project.locator('summary').filter(has_text='netto verschil').tap()
+                check_amount(project,'Onderhoud en huur',terms['saving'],True)
+                check(p)
+                project.locator('details[open]').evaluate("(e)=>e.scrollIntoView({block:'center',behavior:'instant'})")
+                shot(p,'14-jaarverschil')
                 tap(p,'site37:sell:stand')
                 expect(p.locator('.unit37.stand')).to_contain_text('Sportpark Eindhoven')
                 expect(p.locator('.unit37.stand')).to_contain_text('Bouwrechten')
@@ -191,6 +230,7 @@ writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
                 assert sold['facilities']['stand']==0 and sold['site37']['seats']==3000
                 assert sold['site37']['moved'] and sold['site37']['stand']['book']==0
                 assert sold['site37']['right42']==terms['sale']
+                assert sold['site37']['rent42']==terms['rent42']
                 print('Noodverkoop met waarschuwing zonder herbouwraming, verhuizing en geschiedenis OK',flush=True)
                 rights(browser,folder,park,terms['sale'])
                 continue

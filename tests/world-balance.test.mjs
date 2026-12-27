@@ -150,11 +150,28 @@ test('Een positieve kas kan al nodig zijn voor de jaarrekening. Oud loon, sponso
  const b=F.budgetForecast(w,t);
  const room=F.closingRoom41(w,t);
  assert.ok(room<=t.cash);
- const locked=t.cash-room+125;
- t.facilities.maintenance+=locked;
+ const locked=F.round9(t.cash-room+125);
+ t.facilities.maintenance=F.round9(t.facilities.maintenance+locked);
  const constrained=F.closingRoom41(w,t);
  assert.ok(constrained<=money-124.99);
- assert.ok(!F.sustainableSigning(w,t,{week17:1},money-100));
+ // This board will not cover an expected deficit with a speculative
+ // sporting upside. The immediate payment still fits the cash balance.
+ t.board20.ambition=0;
+ const player={week17:1},offer=fee=>F.commitment42(w,t,player,{weekly:1,fee});
+ const expensive=F.round9(money-100),refused=offer(expensive);
+ assert.equal(refused.hard,'');
+ assert.equal(refused.today,100);
+ assert.ok(refused.rows[0].cash<0);
+ assert.match(refused.reason,/jaarafrekening/);
+ assert.ok(!F.sustainableSigning(w,t,player,expensive));
+ // Check both sides of the actual year-end limit in whole euros.
+ const limit=Math.round(offer(0).rows[0].cash*1000);
+ assert.ok(limit>0&&limit<Math.round(expensive*1000));
+ for(const euro of [-1,0,1]){
+  const fee=(limit+euro)/1000;
+  assert.equal(offer(fee).rows[0].cash,(0-euro)/1000);
+  assert.equal(F.sustainableSigning(w,t,player,fee),euro<=0);
+ }
  const later=F.closingRoom41(w,t,52,164);
  assert.ok(later>F.closingRoom41(w,t,52));
  assert.ok(Math.abs((constrained-later)-52*(1-D.portion11(w,164)))<.002);

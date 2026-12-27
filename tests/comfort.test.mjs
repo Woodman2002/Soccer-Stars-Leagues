@@ -95,23 +95,34 @@ test('prijs per stoel volgt het comfortniveau, uitbreiding blijft mogelijk bij m
  }
 });
 test('een bestuur kan voor de supporters investeren bij een kleine min, mits betaalbaar',()=>{
- // Controlled day-91 assessment without earlier projects, transfers or match results.
+ // The first commercial space is still under construction. No letting
+ // income or hospitality margin until that facility is actually open.
  const w=C.createWorld(null,23721);
- Object.values(w.teams).find(x=>x.name==='Oliveirense').cash=293.528;
- w.day=18;F.saleDay9(w);
- w.day=91;
  const t=Object.values(w.teams).find(x=>x.name==='Oliveirense');
+ t.cash=400;t.absent9=['commerce'];t.facilities.commerce=0;
+ Object.assign(t.site37.commerce,{book:0,base:0});
+ t.facilities.maintenance=G.policyCost(t,t.site37.mode);
+ F.groundYear42(w);
+ assert.equal(t.site37.letting42.rate,0);
+ w.day=18;F.saleDay9(w);
+ w.day=90;
  for(const f of w.fixtures)if(['league','wait'].includes(f.type)&&f.day<=w.day)G.matchdayIncome(w,f);
+ assert.ok(G.buildFacility(w,t,'commerce','upgrade'));
+ w.day=91;
+ assert.equal(G.level(t,'commerce'),0);
  assert.ok(G.comfortReview(t).pressure>0);
  const offer=G.buildingProposal(w,t,'stand','upgrade');
- assert.ok(G.estimate(w,t,offer).net<0);
+ const estimate=G.estimate(w,t,offer);
+ assert.equal(estimate.venue42,0);
+ assert.ok(estimate.income>0&&estimate.net<0&&estimate.net>-1);
  const poor=structuredClone(w);
  poor.teams[t.id].cash=0;
  G.considerBuilding(poor,poor.teams[t.id]);
- assert.equal(G.jobs(poor.teams[t.id]).length,0);
+ assert.deepEqual(G.jobs(poor.teams[t.id]).map(b=>b.kind),['commerce']);
+ assert.equal(poor.teams[t.id].cash,0);
  const start=t.cash;
  G.considerBuilding(w,t);
- assert.equal(t.construction?.kind,'stand');
- assert.equal(t.construction?.type,'upgrade');
+ assert.deepEqual(G.jobs(t).map(b=>b.kind),['commerce','stand']);
+ assert.equal(G.job(t,'stand').type,'upgrade');
  assert.equal(F.round9(start-t.cash),offer.cost);
 });

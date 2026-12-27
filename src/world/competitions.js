@@ -354,6 +354,7 @@ function registration22(w){
   leagueSetup22(w,c);waitSetup21(w,c);
  }
  if(review.size)replaceEurope11(w,last);
+ modWorldFinance.groundYear42(w,true);
  return news;
 }
 function waitSetup21(w,c){
@@ -372,34 +373,41 @@ function waitSetup21(w,c){
   field.push(...ids.slice(0,excess*2-field.length));
  }
  pairs(w,field,cupDays[0],'cup',c,0);
+ const {lists,days}=waitRounds42(wait,size,w.year);
  if(wait.length>=3){
-  let lists=rounds(wait);
-  const dates=leagueDays.slice();
-  if(lists.length>dates.length)dates.push(22,31,45,58,86,99,114,124,138);
-  if(lists.length>dates.length)for(let day=size>64?21:20;day<=146;day++){
-   if(!dates.includes(day)&&!cupDays.includes(day)&&!euDays.includes(day))dates.push(day);
-  }
-  dates.sort((a,b)=>a-b);
-  if(lists.length>dates.length){
-   // A mass restart can exceed the number of dates for two legs. Play
-   // every opponent once, with at most one home/away game difference.
-   const n=wait.length;
-   const index=new Map(wait.map((id,i)=>[id,i]));
-   lists=rounds(wait,false).map(round=>round.map(([h,a])=>{
-    const delta=(index.get(a)-index.get(h)+n)%n;
-    const home=2*delta===n?index.get(h)<index.get(a):2*delta<n;
-    return home===(w.year%2===1)?[h,a]:[a,h];
-   }));
-  }
-  if(lists.length>dates.length||size>128)throw Error('Te weinig vrije speeldagen voor de wachtcompetitie.');
   lists.forEach((list,k)=>{
-   const day=dates[Math.round(k*(dates.length-1)/(lists.length-1))];
-   list.forEach(([h,a])=>fixture(w,day,h,a,'wait',c,k,false,{pool21:true}));
+   list.forEach(([h,a])=>fixture(w,days[k],h,a,'wait',c,k,false,{pool21:true}));
   });
  }else if(wait.length===2){
-  const first=fixture(w,153,wait[0],wait[1],'wait',c,0);
-  fixture(w,157,wait[1],wait[0],'wait',c,1,true,{leg:first.id});
+  const first=fixture(w,days[0],wait[0],wait[1],'wait',c,0);
+  fixture(w,days[1],wait[1],wait[0],'wait',c,1,true,{leg:first.id});
  }
+}
+// The waiting competition has no draw. The same schedule can therefore
+// supply projected playing dates without creating fixtures or a cup tie.
+function waitRounds42(wait,size,year){
+ if(wait.length<2)return {lists:[],days:[]};
+ if(wait.length===2)return {lists:[],days:[153,157]};
+ let lists=rounds(wait);
+ const dates=leagueDays.slice();
+ if(lists.length>dates.length)dates.push(22,31,45,58,86,99,114,124,138);
+ if(lists.length>dates.length)for(let day=size>64?21:20;day<=146;day++){
+  if(!dates.includes(day)&&!cupDays.includes(day)&&!euDays.includes(day))dates.push(day);
+ }
+ dates.sort((a,b)=>a-b);
+ if(lists.length>dates.length){
+  // A mass restart can exceed the number of dates for two legs. Play
+  // every opponent once, with at most one home/away game difference.
+  const n=wait.length;
+  const index=new Map(wait.map((id,i)=>[id,i]));
+  lists=rounds(wait,false).map(round=>round.map(([h,a])=>{
+   const delta=(index.get(a)-index.get(h)+n)%n;
+   const home=2*delta===n?index.get(h)<index.get(a):2*delta<n;
+   return home===(year%2===1)?[h,a]:[a,h];
+  }));
+ }
+ if(lists.length>dates.length||size>128)throw Error('Te weinig vrije speeldagen voor de wachtcompetitie.');
+ return {lists,days:lists.map((_,k)=>dates[Math.round(k*(dates.length-1)/(lists.length-1))])};
 }
 function leagueSetup22(w,c){
   for(let d=0;d<4;d++){
@@ -415,6 +423,7 @@ function setupSeason(w){
   leagueSetup22(w,c);waitSetup21(w,c);
  }
  europeSetup11(w);
+ modWorldFinance.groundYear42(w);
 }
 function europeSetup11(w){
  w.euroGroups=[];
@@ -581,5 +590,5 @@ function updateEurope(w){
  if(points){w.co.push(points);w.co=w.co.slice(-5)}
  w.entries=entries;
 }
-return {qualifying28,reseat11,completeField11,registrationGap42,eligible22,registrationOpen42,registration22,enrol22,waitSetup21,waitOrder21,resolve21,decided21,settle21,customTies21,domesticTies21,afterDomestic,cupDays,divName,division,drawGroups,euDays,europeContribution,euros,fixture,initialCo,leagueDays,pairs,ranking,rounds,setupSeason,slots,standings,table,tickets,updateEurope};
+return {waitRounds42,qualifying28,reseat11,completeField11,registrationGap42,eligible22,registrationOpen42,registration22,enrol22,waitSetup21,waitOrder21,resolve21,decided21,settle21,customTies21,domesticTies21,afterDomestic,cupDays,divName,division,drawGroups,euDays,europeContribution,euros,fixture,initialCo,leagueDays,pairs,ranking,rounds,setupSeason,slots,standings,table,tickets,updateEurope};
 })();

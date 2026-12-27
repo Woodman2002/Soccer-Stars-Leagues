@@ -85,6 +85,14 @@ test('Een externe uitnodiging en schikking blijven bruikbaar na ontslag, herlade
  assert.match(UI.letter(w,letter),/Reageer vandaag/);
  assert.ok(T.bargain(w,r));
  assert.equal(T.propose(w,r,{...r.terms,pay:Math.ceil(.78*r.terms.pay),sign:0}),'');
+ // A live invitation cannot spend an insolvent employer's money. Test
+ // the same signed terms again with the settlement funded in cash.
+ const target=w.teams[id],opening=target.cash;
+ target.cash=-1;
+ assert.match(T.sign(w,r),/clubkas is onvoldoende/);
+ assert.ok(w.unemployed20);
+ assert.equal(T.current(w,id),r);
+ target.cash=round(Math.max(0,opening)+F.severance(w,target.boss20.deal21)+target.boss20.deal21.pay);
  assert.equal(T.sign(w,r),'');
  assert.equal(w.club,id);
  assert.equal(w.private21.contract.buyout,0);

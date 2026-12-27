@@ -32,8 +32,14 @@ test('Bij een inschrijvingsgat kan een club na het afwijzen van krediet bezittin
   assert.equal(L.permit11(w,t,'transfer',0,1.56).ok,false);
   L.distress22(w);
   assert.ok(!t.debt20&&!t.arrangement11);
-  assert.equal(t.lastSale.kind,day===7?'stand':'academy');
-  assert.equal(G.seats(t),day===7?3000:old);
+  // The day-seven arrears exceed any single department's sale value.
+  // Together training and medical cover the debt without a relocation.
+  const sales=t.site37.history.filter(r=>r[2]==='sale');
+  assert.deepEqual(sales.map(r=>r[1]).sort(),day===7?['medical','training']:['academy']);
+  assert.equal(t.lastSale.kind,sales.at(-1)[1]);
+  assert.equal(t.flows.liquidation,sales.reduce((sum,r)=>sum+r[4],0));
+  assert.equal(G.seats(t),old);
+  assert.ok(!t.site37.moved&&!t.site37.right42);
   assert.equal(t.site37.history.at(-1)[2],'sale');
   assert.ok(t.flows.liquidation>0);
   assert.equal(t.cash,F.round9(cash+t.flows.liquidation-due));

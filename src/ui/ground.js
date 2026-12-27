@@ -114,12 +114,19 @@ function history(t){
 }
 function stadium(w,t){
  const {s,full,fill,mean}=standReview(w,t),g=t.site37;
+ const venue=modWorldFinance.settlement(w,t).venue42;
  const active=s.year===w.year,voice=G.comfortReview(t);
  const feedback=voice.pressure>0?'Supporters vragen om meer comfort.':voice.mood>0?'Supporters waarderen het comfort.':'Het comfort voldoet aan de verwachtingen.';
  return '<div class="price37"><strong>'+esc(I.name(t))+'</strong><b>'+fmt(G.seats(t))+' plaatsen</b></div>'+
   (g.right42?line('Bouwrechten sportpark',cash(g.right42))+
    (G.job(t,'stand')?.right42?'<small>Dit bedrag zit in het bouwdepot. Bij oplevering krijgt de club de bouwrechten terug.</small>':
     '<small>Spelen, onderhoud en renovatie kunnen doorgaan. De getoonde prijzen voor uitbreiden en comfort verbeteren zijn inclusief de eenmalige terugkoop van de bouwrechten.</small>'):'')+
+  (g.rent42?line('Gebruik en service per jaar',cash(g.rent42))+
+   '<small>Het onderhoudsbudget bevat ook de huur van het sportpark en de servicekosten van het oude stadion. Bij terugkoop stopt de huur. De serviceafspraak blijft gelden.</small>':'')+
+  (g.service42?line('Servicecontract per jaar',cash(g.service42))+
+   '<small>Onderhoud en toezicht op het nieuwe terrein tellen mee voor dit bedrag. Alleen het resterende deel staat extra bij onderhoud.</small>':'')+
+  (venue?line('Zaalhuur dit seizoen',cash(venue))+
+   '<small>De vaste inkomsten bevatten de verhuur van ruimtes buiten wedstrijden. '+(g.rent42?'De oude verhuur telt tot de verhuizing mee. ':'')+'Bij de seizoensstart wordt het contract opnieuw bepaald.</small>':'')+
   (G.available(t)!==G.seats(t)?line('Tijdens de bouw',fmt(G.available(t))):'')+
   line('Gemiddeld bezoek',s.count?fmt(mean)+' · '+fill+'%':'Nog geen duels')+
   (s.count?line('Uitverkocht',full+' van '+s.count):'')+
@@ -180,6 +187,7 @@ function returns(t,p,b){
   fold('Hoe is dit berekend?',
    '<p>'+sample+' Zelfde prijzen en divisie, zonder bekers. De bedragen zijn verschillen per jaar.</p>'+
    line('Losse en seizoenkaarten',signed(b.tickets))+line('Winkel en horeca',signed(b.trade))+
+   (b.venue42?line('Zaalhuur bij nieuw contract',signed(b.venue42)):'')+
    line('Sponsor bij verlenging',signed(b.sponsor))+line('Wedstrijdorganisatie',signed(-b.events))+
    line('Vaste lasten',signed(-b.annual))+line('Netto per jaar',signed(b.net))+
    line('Bij 15% minder vraag',signed(b.downside))+
@@ -216,22 +224,35 @@ function saleProposal11(w,t,k){
  const p=G.saleTerms11(w,t,k);
  const cancel=action('view:'+k,'Annuleren');
  if(!p)return '<p>Deze noodverkoop is niet meer mogelijk.</p>'+cancel;
- const settlement=line('Direct naar lonen',cash(p.paid))+line('Resterende clubkas',cash(p.closing))+line('Openstaand loon',cash(p.remaining));
+ const amount=(label,value)=>line(label,'<span style="white-space:nowrap">'+value+'</span>');
+ const settlement=amount('Direct naar lonen',cash(p.paid))+amount('Resterende clubkas',cash(p.closing))+amount('Openstaand loon',cash(p.remaining));
  if(k==='stand'){
   const seats=Math.min(3000,G.seats(t));
-  const forecast=modWorldFinance.stadiumForecast(w,t,{seats,stand:1,commerce:G.effective(t,'commerce')});
+  const support=p.support42;
+  const forecast=modWorldFinance.stadiumForecast(w,t,{seats,stand:1,commerce:G.effective(t,'commerce'),moved:true,support42:support});
+  const missed=Math.round(support.missed),loss=fmt(support.loss);
+  // Rent is already in maintenance, room bookings in the revenue forecast.
+  const net=modWorldFinance.round9(forecast.income+p.saving+p.operations42);
   return '<div class="price37"><strong>Opbrengst hele stadion</strong><b>'+cash(p.sale)+'</b></div>'+
-   '<small class="voice37 concern37">Je raakt '+esc(I.name(t))+' definitief kwijt. Terugbouwen kost tijd en meer geld dan deze verkoop oplevert.</small>'+
-   '<p>De club verhuist direct naar een sportpark op niveau 1.</p>'+
-   line('Plaatsen',fmt(G.seats(t))+' → '+fmt(seats))+line('Boekverlies',cash(t.site37.stand.book-p.sale))+
+   '<small class="voice37 concern37">Je raakt '+esc(I.name(t))+' definitief kwijt en verhuist naar een sportpark op niveau 1. '+(forecast.venue42<0?'De zaalhuur daalt. ':'')+
+    'Je betaalt huur en houdt de serviceverplichtingen. Terugbouwen kost tijd en meer geld dan deze verkoop oplevert.</small>'+
+   line('Plaatsen',fmt(G.seats(t))+' → '+fmt(seats))+
+   (missed||support.loss?'<small>'+(missed?'Bij een gemiddeld thuisduel '+(missed===1?'past één vaste bezoeker':'passen naar schatting '+fmt(missed)+' vaste bezoekers')+' er niet meer bij. ':'')+
+    (support.loss?'De steun kan met '+loss+(support.loss===1?' punt':' punten')+' dalen. ':'')+
+    'Onvrede kan de vraag naar kaarten en fanartikelen verlagen.</small>':'')+
+   amount('Boekverlies',cash(t.site37.stand.book-p.sale))+
+   amount('Netto verschil per jaar · raming',signed(net))+
+   amount('Verschil zaalhuur per jaar',signed(forecast.venue42))+amount('Gebruik en service per jaar',cash(p.rent42))+
+   fold('Wat telt mee in het netto verschil?',
+    '<p>Een volledig jaar bij gelijke prijzen en divisie. Verkoopopbrengst en boekverlies zijn eenmalig. Dit seizoen telt de oude zaalhuur mee tot de verhuizing.</p>'+
+    amount('Kaarten',signed(forecast.tickets))+amount('Winkel en horeca',signed(forecast.trade))+
+    amount('Sponsor bij verlenging',signed(forecast.sponsor))+amount('Effect wedstrijdkosten',signed(-forecast.events))+
+    amount('Zaalhuur',signed(forecast.venue42))+amount('Onderhoud en huur',signed(p.saving))+
+    amount('Exploitatie plaatsen',signed(p.operations42))+
+    '<small>De zaalhuur telt bij de inkomsten mee. De huur van het sportpark en de servicekosten van het oude stadion zitten al in het onderhoud.</small>')+
    '<div class="yield37 minus37"><div>Bouwrechten sportpark <strong>'+cash(p.sale)+'</strong></div>'+
-   '<small>De koper krijgt de bouwrechten. Bij de eerste uitbreiding of comfortverbetering koop je ze eenmalig terug voor de verkoopprijs. Tot die tijd kun je zonder terugkoop spelen, onderhouden en renoveren.</small></div>'+
+   '<small>De koper krijgt de bouwrechten. Bij de eerste uitbreiding of comfortverbetering koop je ze eenmalig terug voor de verkoopprijs. Bij oplevering stopt de huur. Het servicecontract loopt door. Onderhoud en toezicht op de nieuwe locatie tellen dan mee voor dat contract.</small></div>'+
    settlement+
-   line('Thuisbaten per jaar · raming',signed(forecast.income))+line(p.saving<0?'Extra onderhoud per jaar':'Minder onderhoud per jaar',cash(Math.abs(p.saving)))+
-   fold('Wat verandert er per jaar?',
-    '<p>Raming bij dezelfde prijzen en divisie. De inkomsten uit thuisduels zijn na aftrek van de wedstrijdkosten. Het onderhoud staat hier los van.</p>'+
-    line('Kaarten',signed(forecast.tickets))+line('Winkel en horeca',signed(forecast.trade))+
-    line('Sponsor bij verlenging',signed(forecast.sponsor))+line('Effect wedstrijdkosten',signed(-forecast.events)))+
    action('sell:stand','Hele stadion verkopen voor '+cash(p.sale),'danger')+cancel;
  }
  return '<h3>Definitief terug naar niveau 1</h3>'+line('Opbrengst',cash(p.sale))+settlement+line('Minder onderhoud per jaar',cash(p.saving))+

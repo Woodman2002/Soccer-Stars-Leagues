@@ -10,13 +10,14 @@ function case42(id='c271',amount=120){
  return {w,t};
 }
 test('Nog vóór de inschrijving mag het bestuur een tekort opvangen en lonen betalen. De spelers komen niet vanzelf',()=>{
- const {w,t}=case42();
+ const {w,t}=case42('c16');
  t.roster.splice(4);
  assert.equal(K.registrationGap42(w,t),1);
  const before=t.cash,old=L.report11(w,t);
  assert.ok(old.deficit>0&&old.uncovered>0);
  L.distress22(w);
  assert.ok(t.flows.liquidation>0);
+ assert.ok(!t.site37.moved);
  assert.equal(t.cash,F.round9(before+t.flows.liquidation-5));
  assert.equal(t.playerDue11,0);
  assert.equal(K.registrationGap42(w,t),1);

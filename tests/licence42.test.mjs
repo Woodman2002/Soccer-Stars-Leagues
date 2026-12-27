@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
-const {world_career:C,world_competitions:K,world_deals:D,world_season_record:H,world_finance:F}=await engine();
+const {world_career:C,world_competitions:K,world_deals:D,world_season_record:H}=await engine();
 const sample=C.createWorld('c0',23901);
 const world=()=>structuredClone(sample);
 const reload=w=>JSON.parse(JSON.stringify(w));
@@ -72,22 +72,24 @@ test('Private overname, winst en aanvullend eigen vermogen. Uitbetaling vergt ee
  const price=D.shareQuote22(w,t,100).ask;
  D.payPrivate21(w,price+1000,'Loopbaan','c1');
  D.tradeOwner21(w,t,100,price);assert.equal(w.owner21.active,t.id);
- const bank=w.private21.cash,club=t.cash;
+ const euros=x=>Math.round(x*1000);
+ const bank=euros(w.private21.cash),club=euros(t.cash);
  D.ownerFund21(w,t,'inject',101);
- assert.equal(w.private21.cash,bank-101);assert.equal(t.cash,club+101);
+ assert.equal(euros(w.private21.cash),bank-101000);
+ assert.equal(euros(t.cash),club+101000);
  assert.equal(D.ownerDividend21(w,t),0);
  w.year++;t.ledger={year:1,balance9:{profit:200}};t.cash=10000;
  assert.ok(D.ownerDividend21(w,t)>=100);
  D.ownerFund21(w,t,'dividend',201);assert.equal(t.cash,10000);
  D.ownerFund21(w,t,'dividend',100);assert.equal(t.cash,9900);
- assert.equal(w.private21.cash,bank-1);
+ assert.equal(euros(w.private21.cash),bank-1000);
  D.ownerFund21(w,t,'dividend',100);assert.equal(t.cash,9900);
  for(const x of Object.values(w.teams))if(x.country===t.country&&x!==t)x.ledger={year:1,income:5000};
  w=reload(w);const club2=w.teams[t.id],offer=D.takeover42(w,club2);
  assert.ok(offer?.sale>0&&offer.sale<=offer.capital);
  D.sellControl42(w,club2,offer.sale+1);assert.equal(w.owner21.active,t.id);
  D.sellControl42(w,club2,offer.sale);assert.equal(w.owner21.active,null);
- assert.equal(w.private21.cash,F.round9(bank-1+offer.sale));
+ assert.equal(euros(w.private21.cash),bank-1000+euros(offer.sale));
  assert.equal(club2.cash,9900);assert.equal(D.validOwner21(w,Object.values(w.teams)),true);
 });
 test('Na promotie tellen alle uitslagen uit de gespeelde divisie mee voor het clubarchief',()=>{

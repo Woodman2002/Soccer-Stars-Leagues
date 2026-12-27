@@ -15,7 +15,7 @@ function market(fans=46000){
 }
 const offer=(w,t,type,k='stand')=>G.estimate(w,t,G.buildingProposal(w,t,k,type));
 
-test('een offerte telt gemiste verkoop, organisatie en vaste lasten elk eenmaal, zonder te boeken',()=>{
+test('een offerte telt gemiste verkoop, organisatie, zaalverhuur en vaste lasten elk eenmaal, zonder te boeken',()=>{
  const {w,t,games}=market(60000);
  const f=games[0];
  F.gameSales9(w,f,t,w.teams[f.a]);
@@ -24,7 +24,10 @@ test('een offerte telt gemiste verkoop, organisatie en vaste lasten elk eenmaal,
  const old=structuredClone(t),p=G.buildingProposal(w,t,'stand','tier');
  const q=G.estimate(w,t,p);
  assert.ok(q.lost>0&&q.net>0);
- assert.ok(Math.abs(q.net-q.tickets-q.trade-q.sponsor+q.events+q.annual)<.003);
+ const venue=F.venueRate42(w,t,{seats:G.seats(t)+p.add,stand:q.next});
+ assert.equal(q.venue42,F.round9(venue-F.venueRate42(w,t)));
+ assert.ok(q.venue42>0);
+ assert.ok(Math.abs(q.net-q.tickets-q.trade-q.sponsor-q.venue42+q.events+q.annual)<.003);
  assert.equal(q.years,Math.ceil((p.cost+q.lost)/q.net));
  assert.deepEqual(t,old);
  assert.ok(G.estimate(w,t,p,.65).net<q.net);
@@ -37,7 +40,8 @@ test('een extra vak verdient bij overcapaciteit geen geld, ook niet via de spons
  const q=offer(w,t,'section');
  assert.equal(q.extraFans,0);
  assert.equal(q.tickets,0);
- assert.ok(q.events>0&&q.sponsor<=0&&q.net<0);
+ assert.equal(q.events,0);
+ assert.ok(q.sponsor<=0&&q.net<0);
  assert.equal(q.years,null);
  t.commerce9.deal=0;
  assert.equal(offer(w,t,'upgrade','commerce').sponsor,0);

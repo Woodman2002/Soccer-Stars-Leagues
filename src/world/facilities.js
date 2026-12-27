@@ -132,8 +132,18 @@ function log(w,t,k,type,amount=0,previous=0,day=stamp(w)){
  const g=t.site37;
  (g.history??=[]).push([day,k,type,level(t,k),amount,k==='stand'?seats(t):0,previous]);
 }
-function expense(t,k,mode=t.site37?.mode||0,base=t.site37?.[k]?.base||0,condition=state(t,k)){
+function upkeep42(mode,base,condition){
  return round(base*([.74,1,1.35][mode+1]+.55*penalty(condition)));
+}
+function expense(t,k,mode=t.site37?.mode||0,base=t.site37?.[k]?.base||0,condition=state(t,k),project=null){
+ const ordinary=upkeep42(mode,base,condition),g=t.site37;
+ if(k!=='stand'||!g)return ordinary;
+ if(g.rent42&&!project?.right42)return round(ordinary+g.rent42);
+ // The site service agreement transfers to the rebuilt ground. Work
+ // performed there counts towards it, including security already in
+ // operations. Even a very small first stand cannot cancel the contract.
+ const service=project?.right42&&g.rent42?round(g.rent42-.055*project.right42):g.service42;
+ return service?Math.max(ordinary,round(service-Math.round(.0007*(seats(t)+(project?.add||0))))):ordinary;
 }
 function recalc(t){
  t.facilities.maintenance=round(kinds.reduce((s,k)=>s+expense(t,k),0));
@@ -296,7 +306,7 @@ function buildingProposal(w,t,k,type='upgrade'){
  const right42=k==='stand'&&(expand||upgrade)&&project.cost?t.site37?.right42||0:0;
  const cost=project.cost+right42;
  const service=upgrade||expand?round(project.cost*specs[2]):0;
- const annual=expense(t,k),maintenance=round(expense(t,k,t.site37?.mode||0,(a?.base||0)+service,goal)-annual);
+ const annual=expense(t,k),maintenance=round(expense(t,k,t.site37?.mode||0,(a?.base||0)+service,goal,{right42,add})-annual);
  const staff29=upgrade&&n<10?round(talent29.overhead(t,{kind:k,level:target}).total-talent29.overhead(t).total):0;
  const annualChange=round(maintenance+staff29+Math.round(.0007*(count+add))-Math.round(.0007*count));
  const reason=w.custom||w.finished||w.day>=end16(w)?'Seizoen afgesloten':t.insolvent22?'Club niet actief':
@@ -336,7 +346,7 @@ function committed(w,t,wholeYear=false){
   if(!portion)continue;
   const staff=b.type==='upgrade'?talent29.overhead(t,b).total-talent29.overhead(t).total:0;
   const goal=deliveryState(t,b.kind,b.type,b.add);
-  const upkeep=expense(t,b.kind,t.site37.mode,t.site37[b.kind].base+b.service,goal)-expense(t,b.kind);
+  const upkeep=expense(t,b.kind,t.site37.mode,t.site37[b.kind].base+b.service,goal,b)-expense(t,b.kind);
   const larger=Math.round((seats(t)+b.add)*.0007)-Math.round(seats(t)*.0007);
   total+=portion*(upkeep+larger+staff);
  }
@@ -389,7 +399,11 @@ function finish(w,t,b){
   g.seats+=b.add;
   if(b.add)g.source='spel';
   if((b.type==='upgrade'&&b.level>1)||b.add)a.book+=b.cost;
-  if(k==='stand'&&b.right42){a.purchased42=b.right42;delete g.right42}
+  if(k==='stand'&&b.right42){
+   a.purchased42=b.right42;
+   if(g.rent42)g.service42=round(g.rent42-.055*b.right42);
+   delete g.right42;delete g.rent42;
+  }
   a.base=round(a.base+b.service);
  });
  t.buildYear=w.year;
@@ -433,19 +447,51 @@ function rebuild42(t,right){
  while(level(v,'stand')<n)order('upgrade');
  return {cost:cost+right,right,days,projects,level:n,seats:target,capacity:seats(v)};
 }
+// A supporter can understand a rescue while still losing a place on
+// the terraces. Only trust changes here. Fan numbers, shopping and ticket
+// income then respond through the ordinary demand and attendance model.
+function reaction42(t,shortage,amount){
+ const s=attendance(t),old=seats(t),next=Math.min(old,3000);
+ const following=modWorldFinance.fans9(t),trust=t.support20??50;
+ const members=t.commerce9?.members||0;
+ const usual=Math.min(old,Math.max(members,s.matches?s.mean:following));
+ const missed=Math.max(0,Math.round(usual-next));
+ const displaced=missed/Math.max(1,usual);
+ const attachment=usual/old;
+ const lossOfHome=Math.max(0,1-next/old);
+ const amenities=Math.max(0,1-1/Math.max(1,effective(t,'stand')));
+ const need=Math.min(1,shortage/amount);
+ const protest=attachment*(4+6*lossOfHome+5*amenities)*(1-need)+15*displaced;
+ const loss=Math.min(trust,Math.round(protest*Math.min(1,(following+usual)/Math.max(old,1))));
+ return {loss,missed};
+}
 function saleTerms11(w,t,k,p=buildingProposal(w,t,k)){
  const unpaid=payables11(t);
  if(!p?.sale||w.custom||w.finished||t.insolvent22||job(t,k)||t.cash>=unpaid)return null;
  const balance=round(t.cash+p.sale),paid=Math.min(Math.max(0,balance),unpaid);
  const base=k==='stand'?4:0;
- const saving=round(p.annual-expense(t,k,t.site37?.mode,base,88));
+ // The emergency price buys liquidity, not a way out of the service
+ // obligations on the original site. The operator carries those fixed
+ // contracts and charges the club for them plus use of the replacement
+ // park at the ordinary financing rate. Buyback ends the rent.
+ const rent42=k==='stand'?round(p.annual+Math.round(.0007*seats(t))+.055*p.sale):0;
+ const saving=round(p.annual-upkeep42(t.site37?.mode||0,base,88)-rent42);
  const terms={...p,paid,saving,base,remaining:round(unpaid-paid),closing:round(balance-paid)};
- if(k==='stand')terms.rebuild42=rebuild42(t,p.sale);
+ if(k==='stand'){
+  terms.rebuild42=rebuild42(t,p.sale);
+  terms.rent42=rent42;
+  terms.support42=reaction42(t,unpaid-t.cash,p.sale);
+  // The shared desk may already pay part of the capacity charge. Compare
+  // the two full-year bills, keeping past accruals and annual rent separate.
+  const operating=club=>modWorldFinance.settlement(w,club,undefined,1,true).operating;
+  const count=Math.min(3000,seats(t));
+  terms.operations42=count===seats(t)?0:round(operating(t)-operating({...t,site37:{...t.site37,seats:count}}));
+ }
  return terms;
 }
 function saleNeed42(w,t){
- const F=modWorldFinance;
- const immediate=Math.max(0,round(F.shortTerm42(w,t).total+F.dueNow42(w,t)-t.cash));
+ const F=modWorldFinance,pay=F.shortTerm42(w,t);
+ const immediate=Math.max(0,round(pay.total-F.payCoverage42(w,t,pay)+F.dueNow42(w,t)-t.cash));
  // Both horizons already include overdue wages, so only consider the
  // additional seasonal shortfall. No proceeds enter the forecast.
  const shortage=Math.max(0,-F.closingRoom41(w,t)-immediate);
@@ -461,18 +507,24 @@ function emergencySale(w,t,k,remove=0,voluntary=false){
  change(w,t,()=>{
   if(k==='academy')t.academy=0;else t.facilities[k]=0;
   g[k]={state:88,age:4,book:0,base:p.base};
-  if(k==='stand'){g.seats=Math.min(old,3000);g.source='spel';g.moved=true;g.right42=p.sale}
+  if(k==='stand'){
+   g.seats=Math.min(old,3000);g.source='spel';g.moved=true;g.right42=p.sale;g.rent42=p.rent42;delete g.service42;
+   if(g.letting42?.year===w.year)g.letting42.end=Math.max(g.letting42.start,modWorldDeals.portion11(w));
+   t.support20=(t.support20??50)-p.support42.loss;
+  }
  });
  t.cash=round(t.cash+p.sale);flow(t,'liquidation',p.sale);
  modWorldFinance.settlePlayers11(w,t);modWorldDeals.settleSalary22(w,t);
  if(modWorldFinance.closed11(w,t)&&t.ledger)t.ledger.payroll=t.flows.playerPaid11||0;
  t.lastSale={year:w.year,kind:k,price:p.sale,paid:p.paid};
+ if(k==='stand')t.lastSale.support42=p.support42;
  log(w,t,k,'sale',p.sale,k==='stand'?old:0);
- if(seen(w,t))modWorldMarket.note(w,t.name+' · noodverkoop '+buildings[k]+' voor '+modWorldMarket.cash(p.sale));
+ if(seen(w,t))modWorldMarket.note(w,t.name+' · noodverkoop '+buildings[k]+' voor '+modWorldMarket.cash(p.sale)+
+  (p.support42?.loss?' · supporters protesteren tegen de verhuizing. Steun −'+p.support42.loss+'.':''));
  return true;
 }
-function recover(w,t,early=false){
- const need=()=>payables11(t)-t.cash;
+function recover(w,t,early=false,pending=0){
+ const need=()=>round(payables11(t)-t.cash);
  if(need()<=0)return;
  const local=w.finished?{...w,finished:false}:w;
  const cancellation=b=>Math.min(need(),progress(w,b).refund)/(1+b.cost-progress(w,b).refund);
@@ -486,27 +538,55 @@ function recover(w,t,early=false){
  if(need()<=0)return;
  const b=t.board20;
  const shortage=need();
- // Minimise the damage per euro of arrears actually covered. Overselling
- // does not solve the same debt twice. A profitable ground is costly to lose.
+ // Selling a profitable ground can worsen the next shortfall. Account
+ // for its new running costs once and its lost receipts separately.
  const plan=saleNeed42(local,t);
  const candidates=kinds.map(k=>{
-  const amount=saleValue(w,t,k);
-  if(!amount)return null;
+  const quote=saleTerms11(local,t,k);
+  if(!quote)return null;
+  const amount=quote.sale;
+  const saving=quote.saving+(quote.operations42||0);
   const preference=k==='academy'?b.youth:k==='stand'||k==='commerce'?b.business:b.investment;
   const income=k==='stand'||k==='commerce'?modWorldFinance.stadiumForecast(w,t,{
    seats:k==='stand'?Math.min(3000,seats(t)):seats(t),blocked:0,days:0,
+   moved:k==='stand'||!!t.site37?.right42,
+   support42:quote.support42,
    stand:k==='stand'?1:effective(t,'stand'),commerce:k==='commerce'?1:effective(t,'commerce')
   }).income:0;
-  const saving=expense(t,k)-(k==='stand'?expense(t,k,t.site37.mode,4,88):0);
   const loss=Math.max(0,t.site37[k].book-amount);
-  // A move can cost more over the board's horizon than it releases. Before
-  // ticket sales we can instead pursue other assets or keep negotiating.
   if(early&&(-income-saving)*outlookYears(b)>Math.min(amount,plan.goal))return null;
-  const damage=loss*(1+preference)+Math.max(-loss*.5,(-income-saving)*3);
+  // Tradition affects the board's willingness to give up the home ground.
+  // The financial forecast already accounts for the displaced supporters.
+  const community=(b.tradition??0)*(quote.support42?.loss||0)/100;
+  const damage=loss*(1+preference+community)+Math.max(-loss*.5,(-income-saving)*outlookYears(b));
   const help=Math.min(amount,shortage)+Math.max(0,Math.min(amount,plan.goal)-shortage)*(1-b.risk);
-  return {k,score:help/(1+damage),covers:amount>=shortage};
- }).filter(Boolean).sort((a,b)=>Number(b.covers)-Number(a.covers)||b.score-a.score);
- if(candidates.length)emergencySale(local,t,candidates[0].k);
+  return {k,amount,damage,score:help/(1+damage)};
+ }).filter(Boolean).sort((a,b)=>b.score-a.score);
+ // Five other departments give at most 31 combinations. Prefer the
+ // lowest total damage that can actually resolve today's arrears.
+ // Never add a stadium sale to an affordable combination, or sell
+ // another building just to accumulate a speculative surplus.
+ const other=candidates.filter(x=>x.k!=='stand');
+ let best;
+ for(let mask=1;mask<(1<<other.length);mask++){
+  const choice=other.filter((x,i)=>mask&(1<<i));
+  const amount=choice.reduce((s,x)=>s+x.amount,0);
+  if(amount<shortage||choice.some(x=>amount-x.amount>=shortage))continue;
+  const damage=choice.reduce((s,x)=>s+x.damage,0);
+  if(!best||damage<best.damage)best={choice,damage};
+ }
+ if(best){
+  for(const x of best.choice)if(need()>0)emergencySale(local,t,x.k);
+  return;
+ }
+ // Give a pending decision time if it could preserve the ground. It
+ // never funds an actual payment. Otherwise take only one relief step
+ // if even moving cannot clear the entire debt.
+ const possible=round(pending+other.reduce((s,x)=>s+x.amount,0));
+ if(early&&pending>0&&possible>=shortage)return;
+ const move=candidates.find(x=>x.k==='stand'&&x.amount>=shortage);
+ const action=move||candidates[0];
+ if(action)emergencySale(local,t,action.k);
 }
 // First credit review, before registration. A board may give genuine
 // negotiations or expected ticket receipts time, but neither counts as
@@ -525,12 +605,34 @@ function earlyReview42(w,t,a){
  if(t.site37?.review42===stamp)return false;
  const next=F.shortTerm42(w,t);
  const balance=t.cash-next.total-F.dueNow42(w,t);
- const rights=F.settlement(w,t).income;
  const due=modWorldDeals.portion11(w,next.day);
- const regular=Math.max(0,rights*due-F.paidIncome11(w,t))+
-  Math.max(0,F.guaranteedSponsor11(w,t)*due-F.paidSponsor11(w,t));
+ const regular=Math.max(0,F.accruedIncome42(w,t,due)-F.paidIncome11(w,t))+
+  (t.commerce9?.year===w.year?Math.max(0,F.guaranteedSponsor11(w,t)*due-F.paidSponsor11(w,t)):0);
  if(balance+regular>=0)return false;
- const bid=t.roster.some(p=>modWorldMarket.activeSale42(w,t,p));
+ // Only an executable bid can justify waiting. No projected wage
+ // savings, resale shares, future instalments or other bids for the
+ // same player are available to settle the immediate debt.
+ const M=modWorldMarket,D=modWorldDeals;
+ const deadline=urgent?16:18;
+ let bid=0;
+ for(const p of t.roster){
+  const consider=(fee,split=false)=>{
+   const share=w.teams[p.sellOn?.club]?D.resaleShare(p,t.id,fee):0;
+   bid=Math.max(bid,(split?Math.ceil(fee/2):fee)-share);
+  };
+  const due=M.decision42(w,t.id,p.id);
+  if(due>=w.day&&due<=deadline){
+   for(const offer of [M.strongest14(w,p),M.live28(w,p)]){
+    if(offer?.best.seller===t)consider(offer.best.fee,offer.best.deal.options20?.split);
+   }
+  }
+  for(const o of w.crossBids42||[]){
+   if(o.year!==w.year||o.id!==p.id||o.from!==t.id||o.due<w.day||o.due>deadline||o.loan||!o.authorized)continue;
+   const buyer=modWorldAbroad.employer42(w,o.to);
+   if(buyer&&modWorldAbroad.check42(w,buyer,t,p,o).deal)consider(o.fee);
+  }
+ }
+ let pending=bid;
  if(!urgent){
   const passes=t.pending22||t.commerce9?.year===w.year?0:F.preview9(w,t).money;
   const wait=b.patience+b.risk;
@@ -540,11 +642,11 @@ function earlyReview42(w,t,a){
   // Passes are already in the projected gate. Only count the remaining
   // gate once, discounted for timing and uncertainty. This can justify
   // waiting through the ticket sale, never spending projected cash.
-  const likely=passes+Math.max(0,gates-passes)*wait/2;
-  if(bid&&wait>b.finance||likely>=a.uncovered)return false;
+  pending+=passes+Math.max(0,gates-passes)*wait/2;
  }
+ if(pending>=a.shortfall)return false;
  openSite(t).review42=stamp;
- recover(w,t,true);
+ recover(w,t,true,pending);
  return true;
 }
 function restructure(w,t){
@@ -598,6 +700,7 @@ function estimate(w,t,p,demandScale=1){
  if(p.kind!=='commerce'&&p.kind!=='stand')return result;
  const delta=modWorldFinance.stadiumForecast(w,t,{
   seats:seats(t)+p.add,blocked:p.blocked,days:p.days,
+  moved:!!t.site37?.right42&&!p.right42,
   stand:p.kind==='stand'?next:effective(t,'stand'),
   commerce:p.kind==='commerce'?next:effective(t,'commerce')
  },demandScale);

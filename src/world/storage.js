@@ -209,6 +209,15 @@ function validProjects(w,teams){
   if(g!=null){
    const fee=x=>finite(x)&&x>=0&&x<=10000000;
    if(!whole(g.seats)||g.seats<1||g.seats>modWorldFacilities.maxSeats||![-1,0,1].includes(g.mode)||
+     g.service42!=null&&(!g.stand?.purchased42||g.right42||!fee(g.service42))||
+     g.rent42!=null&&(!g.right42||!fee(g.rent42)||g.rent42<=0)||
+     g.letting42!=null&&(!natural10(g.letting42.year)||g.letting42.year>w.year||!fee(g.letting42.rate)||
+       !fee(g.letting42.start)||!fee(g.letting42.end)||g.letting42.start>g.letting42.end||g.letting42.end>1||
+       typeof g.letting42.pending!=='boolean')||
+     g.desk42!=null&&(!natural10(g.desk42.year)||g.desk42.year>w.year||!natural10(g.desk42.dates)||!fee(g.desk42.limit)||
+       typeof g.desk42.eligible!=='boolean'||typeof g.desk42.confirmed!=='boolean'||
+       (g.desk42.payLimit!=null||g.desk42.invoices!=null)&&(!g.desk42.eligible||!g.desk42.confirmed||
+         !fee(g.desk42.payLimit)||!fee(g.desk42.invoices)))||
      g.right42!=null&&(!g.moved||!whole(g.right42)||g.right42<=0||!fee(g.right42)||levels.stand!==0||g.seats>3000)||
      !Object.keys(levels).every(k=>g[k]&&fee(g[k].book)&&fee(g[k].base)&&fee(g[k].age)&&fee(g[k].state)&&g[k].state<=100&&
        (g[k].purchased42==null||k==='stand'&&g.moved&&!g.right42&&whole(g[k].purchased42)&&g[k].purchased42>0&&g[k].purchased42<g[k].book)&&

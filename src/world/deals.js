@@ -4184,7 +4184,7 @@ function labourSurvey11(w){
  for(const t of Object.values(w.teams)){
   if(t.insolvent22||t.pending22||t.roster.length<5||!t.ledger?.income)continue;
   const positions=t.roster.map(base17),weight=positions.reduce((a,b)=>a+b,0);
-  const receipts=t.ledger.income+modWorldFinance.middlePrize41(w,t,t.ledger.division)+
+  const receipts=t.ledger.income-(t.ledger.wageAid42||0)+modWorldFinance.middlePrize41(w,t,t.ledger.division)+
    (t.flows?.sponsor20||0)+(t.ledger.leagueNet41??modWorldFinance.gatePlan41(w,t));
   const overhead=t.ledger.operating+t.ledger.maintenance+Math.max(0,-(t.flows?.staff20||0))+(t.flows?.coachPaid11||0)+2;
   const capacity=Math.max(0,receipts-overhead)/52;

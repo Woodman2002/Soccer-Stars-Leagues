@@ -8,12 +8,27 @@ function deficit(id='c271',cash=-109.594){
  t.cash=cash;
  return {w,t};
 }
-test('Volledige noodverkoop betaalt loon, boekt het verlies en verlaagt pas vanaf de verhuisdag de lasten',()=>{
+test('Noodverkoop rekent alleen de werkelijke daling van exploitatiekosten na bondsdiensten mee',()=>{
+ for(const id of ['c0','c32']){
+  const {w,t}=deficit(id,-1);
+  const before=F.settlement(w,t,undefined,1,true);
+  const gross=Math.round(G.seats(t)*.0007)-Math.round(3000*.0007);
+  const original=structuredClone(t),quote=G.saleTerms11(w,t,'stand');
+  assert.deepEqual(t,original);
+  assert.ok(G.emergencySale(w,t,'stand'));
+  const after=F.settlement(w,t,undefined,1,true);
+  assert.equal(quote.operations42,F.round9(before.operating-after.operating));
+  assert.equal(quote.operations42,F.round9(gross-before.relief42+after.relief42));
+  if(id==='c32')assert.ok(quote.operations42>0&&quote.operations42<gross);
+  else assert.equal(quote.operations42,gross);
+ }
+});
+test('Volledige noodverkoop betaalt loon, boekt het verlies en rekent vanaf de verhuisdag het gebruik van het sportpark',()=>{
  const {w,t}=deficit('c237',-1);
  w.day=20;t.playerDue11=10;
  const old=structuredClone(t),equity=F.balance9(w,t).equity,base=F.settlement(w,t);
  const p=G.saleTerms11(w,t,'stand');
- assert.ok(p.sale>11&&p.sale<old.site37.stand.book&&p.saving>0);
+ assert.ok(p.sale>11&&p.sale<old.site37.stand.book&&p.saving<0&&p.rent42>p.annual);
  assert.equal(p.paid,10);assert.equal(p.remaining,0);
  assert.deepEqual(t,old);
  assert.ok(G.emergencySale(w,t,'stand'));

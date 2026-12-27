@@ -17,8 +17,10 @@ test('Nieuwe loopbaan rekent openingssaldo één keer uit met dezelfde basis voo
   const t=w.teams[spec.id],human=user.teams[spec.id],original=Q.teamFrom(spec,seed);
   assert.deepEqual(first(t),first(original));
   assert.deepEqual(first(human),first(original));
-  const basis=budgets.get(t),cash=accounts.get(t);
-  assert.equal(t.cash,F.round9(cash.reserve+basis.income-basis.overhead-cash.payroll));
+  const cash=accounts.get(t),last=cash.last;
+  assert.equal(cash.payroll,F.round9(t.roster.reduce((s,p)=>s+52*Q.wage(p),0)));
+  assert.equal(cash.recent,F.round9(last.income-last.overhead-last.payroll));
+  assert.equal(t.cash,F.round9(cash.reserve+cash.recent));
   assert.equal(human.cash,t.cash);
   assert.equal(t.opening,t.cash);
   assert.equal(t.start9,F.balance9(w,t).equity);
@@ -33,6 +35,77 @@ test('Nieuwe loopbaan rekent openingssaldo één keer uit met dezelfde basis voo
  D.init17(saved);D.init20(saved);
  const {cash,opening,start9}=saved.teams.c0;
  assert.deepEqual([cash,opening,start9],[17.682,7,324]);
+});
+
+test('De voorgaande landelijke velden sluiten per grens en per jaar zonder een club dubbel te verplaatsen',()=>{
+ for(const country in w.strength){
+  const local=[...accounts.keys()].filter(t=>t.country===country);
+  let next=local.map(t=>t.division);
+  for(let ago=0;ago<=3;ago++){
+   const rows=local.map(t=>{
+    const a=accounts.get(t);
+    return ago?a.periods.find(x=>x.ago===ago):a.last;
+   });
+   const divisions=rows.map(row=>row.division);
+   const groups=[0,1,2,3,4].map(d=>local.filter((t,i)=>divisions[i]===d));
+   assert.deepEqual(groups.map(g=>g.length),[8,8,8,8,2]);
+   assert.ok(divisions.every((d,i)=>Math.abs(d-next[i])<=1));
+   for(let d=0;d<4;d++){
+    const up=divisions.filter((level,i)=>level===d+1&&next[i]===d).length;
+    const down=divisions.filter((level,i)=>level===d&&next[i]===d+1).length;
+    assert.ok(up===1||up===2);
+    assert.equal(down,up);
+   }
+   const year=w.year-ago-1,levels=groups.map(g=>g.reduce((n,t)=>n+t.rating,0)/g.length);
+   const previous={...w,year,finance30From:year,rights41From:year,strength:{...w.strength,[country]:levels}};
+   for(const [i,t] of local.entries()){
+    const {division,income,overhead,payroll}=rows[i];
+    const x=F.openingBasis42(previous,{...t,division},budgets.get(t).manager);
+    assert.equal(income,x.income);
+    assert.equal(overhead,x.overhead);
+    assert.ok(payroll>0);
+    if(ago)assert.equal(rows[i].result,F.round9(income-overhead-payroll));
+   }
+   next=divisions;
+  }
+ }
+});
+
+test('De raming is herleidbaar met de opgeslagen contracten, zonder oude geschiedenis aan de carrière toe te voegen',()=>{
+ const snapshot=JSON.stringify(w),saved=JSON.parse(snapshot);
+ const inputs=new Map(clubs.map(spec=>{
+  const t=saved.teams[spec.id];
+  assert.equal(t.site37.desk42.year,saved.year);
+  return [t,F.openingBasis42(saved,t,Q.teamFrom(spec,seed).manager)];
+ }));
+ const recalculated=F.openingAccounts42(saved,inputs);
+ let different=false;
+ for(const [t,a] of recalculated){
+  assert.deepEqual(a,accounts.get(w.teams[t.id]));
+  if(a.last.payroll!==a.payroll)different=true;
+ }
+ assert.ok(different);
+ assert.equal(JSON.stringify(saved),snapshot);
+});
+
+test('Een bestaande loonlijst blijft volledig verschuldigd bij een tegenvallende vroegere exploitatie',()=>{
+ const local=structuredClone(w),t=local.teams.c0;
+ // A four-year contract signed at seventeen has three years left.
+ // All nine jobs were already occupied. The board cannot reprice them.
+ for(const p of t.roster){
+  Object.assign(p,{age:18,contract:3});
+  p.week17=D.initialWage12(t,p,p.mood17.role,1);
+  assert.notEqual(p.week17,D.initialWage12(t,p,p.mood17.role,0));
+ }
+ const inputs=new Map([...budgets].filter(([x])=>x.country===t.country).map(([x,b])=>[local.teams[x.id],{...b}]));
+ const base=F.openingAccounts42(local,inputs).get(t);
+ assert.equal(base.last.payroll,base.payroll);
+ inputs.get(t).income=0;
+ inputs.get(t).overhead+=100;
+ const loss=F.openingAccounts42(local,inputs).get(t);
+ assert.equal(loss.last.payroll,base.payroll);
+ assert.equal(loss.last.overhead,F.round9(base.last.overhead+100));
+ assert.equal(loss.cash,F.round9(-loss.last.overhead-base.payroll));
 });
 
 test('Hogere loonkosten en onderhoud gebruiken echte ruimte. Eerdere liquide middelen en transfers zijn onzeker',()=>{
@@ -69,7 +142,7 @@ test('Een openingsverlies kan met een werkelijke noodverkoop worden opgevangen, 
 
 // Keep the club's liquid reserve equal in both income scenarios. With the
 // full opening reserve it could afford the player even after a weak season.
-const trialCash=4800;
+const trialCash=3500;
 test('Een aangeboden termijncontract op de deadline geeft bij te groot risico geen vordering of betaling',()=>{
  const local=C.createWorld('c0',123),{c0:b,c1:s}=local.teams,p=s.roster.at(-1);
  local.day=26;b.cash=trialCash;
@@ -143,7 +216,8 @@ test('Elke historische verkoop krijgt een andere betalende club en wordt één k
  let total=0,sales=0;
  for(const [t,a] of accounts){
   assert.deepEqual(backwards.get(t),a);
-  assert.equal(F.round9(a.operations+a.sales-a.purchases),a.reserve);
+  const euros=x=>Math.round(x*1000);
+  assert.equal(euros(a.operations)+euros(a.sales)-euros(a.purchases),euros(a.reserve));
   const transfers=a.entries.reduce((n,x)=>n+Math.round(x.amount*1000),0);
   assert.equal(transfers,Math.round((a.sales-a.purchases)*1000));
   total+=transfers;
@@ -173,6 +247,9 @@ test('Geen koopkracht bij andere werkgevers betekent geen vroegere transferopbre
  const poor=new Map([...budgets].map(([t,b])=>[t,{...b,income:0,maintenance:0}]));
  for(const a of F.openingAccounts42(w,poor).values()){
   assert.equal(a.sales,0);assert.equal(a.purchases,0);assert.equal(a.reserve,0);
+  assert.equal(a.last.income,0);
+  assert.ok(a.periods.every(x=>x.income===0&&x.result<0));
+  assert.equal(a.cash,F.round9(-a.last.overhead-a.last.payroll));
  }
 });
 

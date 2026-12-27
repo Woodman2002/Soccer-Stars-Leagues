@@ -137,6 +137,24 @@ function plans14(w,t){
  const finance=unit14(.53*(b.finance??.5)+.14*c.security/100+.15*c.thrift/100+.18*(1-risk));
  return {risk,rotation,insight,youth,ambition,finance,confidence,pressure};
 }
+// Forecast only the registered field as it stands. A new admission or
+// relegation changes the next assessment, never the existing fixtures.
+function waitDates42(w,t){
+ if(w.custom||!w.teams||t.pending22||t.insolvent22||t.withdrawn22===w.year)return [];
+ const cache=scan14?.w.teams===w.teams?(scan14.wait42??=new Map()):null;
+ let byClub=cache?.get(t.country);
+ if(!byClub){
+  const field=Object.values(w.teams).filter(x=>x.country===t.country&&!x.pending22&&!x.insolvent22&&x.withdrawn22!==w.year);
+  const ids=field.filter(x=>x.division===4).map(x=>x.id);
+  const {days,lists}=modWorldCompetitions.waitRounds42(ids,field.length,w.year+1);
+  byClub=new Map(ids.map(id=>[id,ids.length===2?days:[]]));
+  lists.forEach((list,k)=>{
+   for(const [h,a] of list){byClub.get(h).push(days[k]);byClub.get(a).push(days[k])}
+  });
+  cache?.set(t.country,byClub);
+ }
+ return byClub.get(t.id)||[];
+}
 function calendar14(w,t,next=w.finished||!w.custom&&w.day>=164){
  const dates=[];
  let europe=!!w.entries?.some(g=>g.includes(t.id)),cup=false,playoff=false;
@@ -150,7 +168,7 @@ function calendar14(w,t,next=w.finished||!w.custom&&w.day>=164){
    if(rank>=0)europe=modWorldCompetitions.tickets(order,rank,order.includes(winner)?winner:null).some(g=>g.includes(t.id));
   }
   if(t.division<4)dates.push(...modWorldCompetitions.leagueDays.map((d,i)=>t.division?({2:41,5:70,8:96}[i]??d):d));
-  else dates.push(...modWorldCompetitions.leagueDays.slice(0,Math.max(0,((tiers?.[4]?.length||2)-1)*2)));
+  else dates.push(...waitDates42(w,t));
   if(europe)dates.push(...modWorldCompetitions.euDays.slice(0,3));
   cup=true;
  }else{
@@ -733,7 +751,7 @@ function minutes42(w,t,p,role,scenario,pending41,until){
  }
  const base=roster42(w,t,future?1:0,pending41);
  let dates=calendar.dates;
- if(t.division>=4||t.pending22||t.withdrawn22===w.year){
+ if(t.pending22||t.insolvent22||t.withdrawn22===w.year){
   // Until admission there are only actual scheduled games.
   dates=future?[]:fixtures14(w,t).filter(f=>(f.h===t.id||f.a===t.id)&&!f.sc&&!f.withdrawn22&&f.day>=w.day).map(f=>f.day).sort((a,b)=>a-b);
  }
