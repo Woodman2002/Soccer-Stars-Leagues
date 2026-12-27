@@ -186,9 +186,19 @@ class Touch:
 
 
 def undo_drag(page, button):
-    # Separate the synthetic drag and tap into two gestures. Chromium can
-    # suppress the click if tap() follows dispatchTouchEvent immediately.
-    page.wait_for_timeout(180)
+    # On a narrow display Undo starts behind the fixed toolbar. Chromium
+    # can deliver touchend but suppress the click after a rapid drag.
+    # Paint the new hit target and separate the two touch gestures.
+    expect(button).to_be_enabled()
+    button.evaluate("""button => {
+        button.scrollIntoView({block:'center',behavior:'instant'});
+        return new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));
+    }""")
+    page.wait_for_timeout(350)
+    assert button.evaluate("""button => {
+        const r=button.getBoundingClientRect();
+        return button.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+    }""")
     button.tap()
     # Only one edit was legal. Undo must empty the history.
     expect(button).to_be_disabled()

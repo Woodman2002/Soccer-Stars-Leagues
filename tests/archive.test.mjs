@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
-const {world_career:C,world_season_record:S,world_deals:D,world_finance:F}=await engine();
+const {world_career:C,world_competitions:T,world_season_record:S,world_deals:D,world_finance:F}=await engine();
 globalThis.window={addEventListener(){}};
 globalThis.matchMedia=()=>({matches:false,addEventListener(){}});
 globalThis.document={addEventListener(){},documentElement:{classList:{toggle(){}}}};
@@ -61,15 +61,24 @@ test('Boedels tellen één keer per club en seizoen, ook in gemengde oude archie
   assert.equal(A.licenceHistory11({history:[]}), '');
 });
 
-test('Een herstart die pas na de inschrijfdatum aan vijf spelers komt bewaart het verlopen boekjaar',()=>{
+test('Een herstart die pas na de inschrijfdatum vijf spelers kan opstellen bewaart het verlopen boekjaar',()=>{
   const w=C.createWorld('c0',123),t=w.teams.c236;
   t.pending22=true;
   t.roster=t.roster.slice(0,3);
   t.opening=t.cash=-1000000;
   close(w);
+  assert.equal(t.roster.length,7);
+  assert.ok(!t.pending22&&t.licence.bankruptcies===1);
+  // Three unavailable players leave only four on registration day.
+  w.day=T.cupDays[0]-1;
+  for(const p of t.roster.slice(0,3))p.injuredUntil=w.day+1;
+  assert.equal(T.registrationGap42(w,t),1);
+  T.registration22(w);
   assert.ok(t.pending22&&t.licence.bankruptcies===1);
   // Only test the timing of the closing, using six late contracts.
   w.day=164;
+  assert.equal(T.registrationGap42(w,t),0);
+  assert.equal(T.enrol22(w,t),false);
   for(const p of w.free.splice(0,6)){
     F.splitPastWages(w,null,0,t,.05);
     D.sign17(p,t,w,{years:3,weekly:.05,fee:0,role:2});
@@ -78,9 +87,14 @@ test('Een herstart die pas na de inschrijfdatum aan vijf spelers komt bewaart he
   assert.ok(t.pending22&&t.roster.length>=5);
   close(w);
   assert.ok(!t.pending22&&t.roster.length>=5);
+  assert.equal(t.licence.bankruptcies,1);
   const h=w.history[0];
   assert.equal(h.clubs[t.id],undefined);
   assert.equal(h.unrankedMoney22?.[t.id]?.[0],t.ledger.closing);
   assert.equal(h.unrankedMoney22?.[t.id]?.[1],t.ledger.payroll);
-  assert.match(A.licenceHistory11(w),/faillissementen 1\./);
+  // The actual registration hearing also excludes Telstar, with only
+  // three contracts. Without any match receipts it fails in year two.
+  assert.deepEqual(w.estates22.map(e=>[e.id,e.year]),[[t.id,1],['c18',2]]);
+  assert.match(A.licenceHistory11({...w,estates22:w.estates22.slice(0,1)}),/faillissementen 1\./);
+  assert.match(A.licenceHistory11(w),/faillissementen 2\./);
 });

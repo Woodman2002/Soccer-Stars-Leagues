@@ -144,6 +144,14 @@ De lonen volgen het afgesproken huuraandeel en een reeds vastgelegde overstap of
 
 In `finance-short-term42.test.mjs` komen de bedragen van alle clubs in de openingswereld 23901 overeen met de eerste boekingen. Bij Heist in deze openingswereld komt boven op de licentie € 2.554 spelersloon en € 135 trainersloon, samen € 4.689. De controles omvatten ook gedeeltelijke aflossing van loonachterstand, beide kalenderlengtes, een voorcontract en een bindende koop na huur.
 
+### Doorstart na faillissement
+
+Bij faillissement vervallen de bestaande spelerscontracten en verliezen de aandeelhouders hun belang. Een zelf opgerichte club houdt op te bestaan. Een club uit de oorspronkelijke spelwereld kan in de wachtkamer opnieuw beginnen.
+
+Bij de opening van het eerstvolgende seizoen krijgt zo'n club automatisch zeven lokale semiprofs. Daarmee kan ze een vijftal en twee wissels opstellen. De spelers beginnen met een rating van 25 tot en met 39, gemiddeld rond 32. Het gemiddelde kan per groep verschillen. Ze tekenen voor één seizoen en verdienen loon volgens de gewone regels. Versterkingen, vervanging en contractverlenging verlopen vervolgens via de gewone markt. De club moet aan de normale inschrijvingseisen voldoen.
+
+De zeven spelers komen één keer per faillissement. Een latere blessure, verkoop, degradatie, geweigerde inschrijving of aflopend contract levert geen nieuwe groep op. Ook andere wachtkamerclubs en nieuw opgerichte clubs moeten hun selectie zelf samenstellen. De tussenproeven met Heist en Vizela dateren van vóór deze regeling.
+
 ### Welke uitgaven kan een club vóór de inschrijving dragen?
 
 Voor de herstart of oprichting van een club zonder inschrijving gebruiken de begroting en de inschrijfknop hetzelfde tijdvenster. De controle sluit op dag 17, na de laatste besluiten en vóór de eerste bekerdag. Ook op dag 17 kan de gebruiker na de afgesloten controle geen tweede inschrijving afdwingen. De club moet in de wachtkamer staan en over een stadion, trainingsveld en medische zorg beschikken. Een uitgesloten club, een club in een gekozen opbouwjaar of een club waarvan de wachtcompetitie of voorronde al begonnen is, kan niet rekenen op toelating dit seizoen. Voor de werkelijke inschrijving zijn daarnaast vijf inzetbare spelers nodig.

@@ -42,7 +42,7 @@ const r11=n=>modWorldFinance.round9(n);
 const wageDue11=t=>r11((t.salaryDue22||0)+(t.playerDue11||0));
 function licenceText(q){
  if(!q||q.action==='ok')return '';
- if(q.action==='bankrupt')return q.closed22?'Failliet. De club is opgeheven.':'Failliet. Contracten vervallen. Herstart vanuit de wachtkamer.'+(q.loan22?' Krediet '+modWorldMarket.cash(q.loan22)+' tegen 5,5% rente.':'');
+ if(q.action==='bankrupt')return q.closed22?'Failliet. De club is opgeheven.':'Failliet. De eigen spelers komen vrij. Herstart vanuit de wachtkamer.'+(q.loan22?' Krediet '+modWorldMarket.cash(q.loan22)+' tegen 5,5% rente.':'');
  if(q.action==='points')return q.points?'Aftrek van '+q.points+' competitiepunt'+(q.points===1?'':'en')+' in het nieuwe seizoen.':'Verhoogd toezicht in de wachtkamer.';
  return ({clear:'Financieel herstel. Het toezicht is opgeheven.',fine:'Financiële boete.',refuse:'Geen toelating tot een hogere divisie of Europees voetbal.',drop:'Eén niveau terug wegens aanhoudende wanbetaling.',deferred:'Nieuwe beoordeling volgend seizoen.'})[q.action]||names11[actions11.indexOf(q.action)]||'';
 }
@@ -426,19 +426,48 @@ function distress22(w){
  }
  return news;
 }
+// One local semi-professional squad when a new legal entity takes over.
+// No dependence on the former roster, the division average or the table.
+// Use the regular player factory, registry, individual skills and wage scale.
+function restartSquad42(w,t){
+ const {player,estimate12}=modCorePlayers,D=modWorldDeals;
+ const register=modWorldBirthdays.playerRegistry(w),year=w.year+1;
+ const origin={nat:modDataNations.LEAGUE[t.country],country:t.country,division:4};
+ for(let i=0;i<7;i++){
+  const seed=hash([w.seed,t.id,year,'herstart',i].join('/'));
+  const r=modCoreRandom.random(hash(seed+'/niveau'));
+  const p=player(origin,seed,32+Math.round(7*(r()+r()-1)),i,false,seed);
+  p.id='herstart-'+p.id;
+  register(p,t);
+  p.potential=estimate12(p,t);
+  p.contract=1;p.joined17=year;
+  t.roster.push(p);
+ }
+ for(const p of t.roster){
+  const role=D.fitRole(t,p);
+  D.reset17(p,role,t.id,year);
+  p.week17=D.initialWage12(t,p,role);
+  D.life20(p,t,w).events.push([year,0,'Doorstart',t.id,0,'']);
+ }
+}
 function restart22(w,t){
  if(t.founded21||!t.insolvent22&&!(t.pending22&&t.licence?.bankruptcies))return;
+ // Only consume the insolvency flag once. Missing the registration
+ // deadline, reloading or losing a player never starts another intake.
+ const fresh=t.insolvent22&&t.roster.length===0;
  if(t.insolvent22){delete t.insolvent22;t.watch11=null;t.licence.ban=false}
  if(t.bridge22){
   const b=t.bridge22;
   modWorldDeals.post20(t,'principal20',b.amount);t.debt20=t.licence.loan22=w.estates22[b.index].loan=b.amount;
   delete t.bridge22;
-  modWorldDeals.news20(w,'Bestuur',t.name+' · herstartkrediet '+modWorldMarket.cash(b.amount)+' tegen 5,5% rente. Inschrijving na het afsluiten van vijf contracten.',t.id);
+  modWorldDeals.news20(w,'Bestuur',t.name+' · herstartkrediet '+modWorldMarket.cash(b.amount)+' tegen 5,5% rente.',t.id);
  }
- // The new management must make its own offers in the regular market.
- // Releasing this club from estate supervision never fills the team.
- // The estate is closed. Even a club still short of players owes wages,
- // interest and the licence fee. Only registration waits for the squad.
+ if(fresh){
+  restartSquad42(w,t);
+  const weekly=t.roster.reduce((s,p)=>s+wage(p),0);
+  modWorldDeals.news20(w,'Bestuur',t.name+' begint opnieuw in de wachtkamer. Zeven lokale semiprofs tekenen voor één seizoen. Samen verdienen ze '+modWorldMarket.cash(weekly)+' per week.',t.id);
+ }
+ // Even a club awaiting admission owes wages, interest and licence fees.
  if(t.roster.length>=5)delete t.pending22;
 }
 function finishClosures22(w){

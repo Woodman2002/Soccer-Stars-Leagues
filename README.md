@@ -8,6 +8,8 @@ Onder **Selectie → Planning → Basis, bank en verwachte minuten** zie je wie 
 
 Scouts kunnen een jeugdspeler bij een andere opleiding volgen. Een talent kan meerdere voorstellen afwegen. Spelers onthouden afspraken, eerdere ervaring en de aanleiding voor een vertrekverzoek. De startselecties verschillen meer in leeftijd, contractduur en bankbezetting. Bestaande carrières houden hun spelers en lopende contracten.
 
+Na een faillissement maakt een oorspronkelijke club het volgende seizoen een [doorstart in de wachtkamer](docs/geld-wereld-2.42.md#doorstart-na-faillissement). Ze krijgt dan één keer zeven lokale semiprofs op jaarcontracten met een gemiddelde startrating rond 32. Daarna moet het bestuur zelf spelers behouden en aantrekken. Een zelf opgerichte club houdt bij faillissement op te bestaan.
+
 Lees de [wijzigingen en metingen](docs/verslag-2.42.md), [contracten en ambities](docs/contracten-2.42.md), [opleiding en ontwikkeling](docs/ontwikkeling-2.42.md) en [begroting en huur](docs/financien-2.42.md).
 
 ## Degradatie, promotie en contracten in 2.41
