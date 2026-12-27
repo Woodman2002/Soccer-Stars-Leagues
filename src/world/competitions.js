@@ -160,7 +160,23 @@ function customTies21(w){
  resolve21(w,'custom',table(w.custom,games,w.teams),[1],[w.day+3,w.day+6,w.day+9],{type:'decider',source:'custom',code:'Eigen competitie',label:'Titel eigen competitie'},games);
 }
 
-function ranking(w){const byYear=(a,b)=>{for(const y of w.co.slice(-5).reverse()){const d=(y[b.country]||0)-(y[a.country]||0);if(d)return d}return 0};return Object.keys(initialCo).map(c=>({country:c,points:w.co.slice(-5).reduce((s,y)=>s+(y[c]||0),0),last:w.co.at(-1)[c]})).sort((a,b)=>Math.round((b.points-a.points)*1000)||byYear(a,b))}
+function ranking(w){
+ // Do not reconstruct closed years from partial archives. Preserve the
+ // recorded thousandths, including those published by older versions.
+ const recent=w.co.slice(-5).reverse(),units=(y,c)=>Math.round((y[c]||0)*1000);
+ // A separate draw only breaks complete ties. Viewing a projection never
+ // advances the calendar's random stream or gives priority to a start rank.
+ const draw=shuffle(Object.keys(initialCo),random(hash([w.seed,w.year,'eu-tie'].join('/'))));
+ return draw.map(country=>({country,points:recent.reduce((s,y)=>s+units(y,country),0)/1000,last:recent[0][country]}))
+  .sort((a,b)=>{
+   if(a.points!==b.points)return b.points-a.points;
+   for(const y of recent){
+    const d=units(y,b.country)-units(y,a.country);
+    if(d)return d;
+   }
+   return 0;
+  });
+}
 function tickets(order,rank,cup){
  const [nc,ne,nf]=slots[rank],cl=order.slice(0,nc),rest=order.filter(x=>!cl.includes(x));
  const el=cup&&!cl.includes(cup)?[cup,...rest.filter(x=>x!==cup).slice(0,ne-1)]:rest.slice(0,ne);
@@ -540,16 +556,17 @@ function europeContribution(w){
  const points=Object.fromEntries(Object.keys(initialCo).map(c=>[c,0])),counts={...points};
  const gain=(id,p)=>points[w.teams[id].country]+=p;
  w.euroGroups.forEach((groups,k)=>{
-  const mult=[1,.6,.35][k],bonus=[2,1,.5][k];
+  // Integer twentieths through the last game, then a single half-up division.
+  const mult=[20,12,7][k],bonus=[40,20,10][k];
   const exits=(w.withdrawals22||[]).filter(x=>x.year===w.year&&x.cup===k).map(x=>x.club);
-  groups.flat().concat(exits).forEach(id=>{counts[w.teams[id].country]++;if(!k)gain(id,2)});
+  groups.flat().concat(exits).forEach(id=>{counts[w.teams[id].country]++;if(!k)gain(id,40)});
   for(const f of w.fixtures.filter(f=>f.type==='euro'&&f.code===String(k)&&f.sc)){
    const [a,b]=f.sc;if(!f.forfeit14?.double){gain(f.h,mult*(a>b?2:a===b?1:0));gain(f.a,mult*(b>a?2:b===a?1:0))}
    if([3,5].includes(f.stage)){gain(f.h,bonus);gain(f.a,bonus)}
    if(f.stage===5&&f.winner)gain(f.winner,bonus);
   }
  });
- for(const c in points)points[c]=counts[c]?Math.round(1000*points[c]/counts[c])/1000:0;
+ for(const c in points)points[c]=counts[c]?Math.floor((100*points[c]+counts[c])/(2*counts[c]))/1000:0;
  return points;
 }
 // Allocate from the sporting finish, with the coefficient order frozen on

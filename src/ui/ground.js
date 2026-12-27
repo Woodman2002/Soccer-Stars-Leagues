@@ -104,13 +104,24 @@ function history(t){
  let moved=false;
  return line('Afgerond bouw- en herstelwerk',cash(g.spent||0))+(g.history||[]).map(([day,k,type,n,cost,count,old])=>{
   const partial=k==='stand'&&type==='sale'&&count>3000;
-  const label=partial?'Tribune verkleind':type==='sale'?'Noodverkoop':type==='cancel'?'Geannuleerd':G.works[type];
+  const label=partial?'Tribune verkleind':type==='sale'?'Noodverkoop':type==='cancel'?'Geannuleerd':type==='service'?'Afkoop stadionservice':G.works[type];
   const move=k==='stand'&&type==='sale'&&!partial;
   const place=move&&!moved?esc(I.originalName(t))+' → '+esc(I.name(t)):'';
   moved||=move;
   return '<section><small>'+date(day)+' · '+buildings[k]+'</small>'+line(label,(type==='sale'?'+':'')+cash(cost))+
    '<small>Niveau '+n+(old?' · '+fmt(old)+' → '+fmt(count)+' plaatsen':'')+'</small>'+(place?'<small>'+place+'</small>':'')+'</section>';
  }).reverse().join('')+'<p>Grote wijzigingen sinds de invoering van het overzicht. Kleine reparaties tellen alleen mee in het totaal.</p>';
+}
+function serviceChoice44(w,t,confirm=false){
+ const p=G.serviceTerms44(w,t);
+ if(!p)return '';
+ const owner=modWorldFinance.human9(w,t);
+ return line('Afkoop stadionservice',cash(p.fee))+line('Lagere jaarlast',cash(p.saving))+
+  line('Besparing dit seizoen',cash(p.remaining))+line('Netto dit seizoen',signed(p.remaining-p.fee))+
+  '<small>De exploitant ontvangt direct één volledig jaar servicekosten. Eerder opgebouwde kosten en onderhoud blijven verschuldigd.'+
+  (p.rent?' De huur van het sportpark blijft '+cash(p.rent)+' per jaar. De bouwrechten blijven bij de exploitant.':'')+'</small>'+
+  (p.reason?'<p>'+esc(p.reason)+'</p>':owner?(confirm?action('payservice:stand','Betaal '+cash(p.fee)+' en beëindig service','primary'):
+   action('service:stand','Afkoop bekijken')):'');
 }
 function stadium(w,t){
  const {s,full,fill,mean}=standReview(w,t),g=t.site37;
@@ -122,10 +133,11 @@ function stadium(w,t){
    (G.job(t,'stand')?.right42?'<small>Dit bedrag zit in het bouwdepot. Bij oplevering krijgt de club de bouwrechten terug.</small>':
     '<small>Spelen, onderhoud en renovatie kunnen doorgaan. De getoonde prijzen voor uitbreiden en comfort verbeteren zijn inclusief de eenmalige terugkoop van de bouwrechten.</small>'):'')+
   (g.rent42?line('Gebruik en service per jaar',cash(g.rent42))+
-   '<small>Het onderhoudsbudget bevat ook de huur van het sportpark en de servicekosten van het oude stadion. Bij terugkoop stopt de huur. De serviceafspraak blijft gelden.</small>':'')+
+   '<small>Bij terugkoop stopt de huur van het sportpark. '+
+   (g.rent42>modWorldFinance.round9(.055*g.right42)?'De serviceafspraak blijft gelden.':'De stadionservice is afgekocht.')+'</small>':'')+
   (g.service42?line('Servicecontract per jaar',cash(g.service42))+
    '<small>Onderhoud en toezicht op het nieuwe terrein tellen mee voor dit bedrag. Alleen het resterende deel staat extra bij onderhoud.</small>':'')+
-  (venue?line('Zaalhuur dit seizoen',cash(venue))+
+  serviceChoice44(w,t)+(venue?line('Zaalhuur dit seizoen',cash(venue))+
    '<small>De vaste inkomsten bevatten de verhuur van ruimtes buiten wedstrijden. '+(g.rent42?'De oude verhuur telt tot de verhuizing mee. ':'')+'Bij de seizoensstart wordt het contract opnieuw bepaald.</small>':'')+
   (G.available(t)!==G.seats(t)?line('Tijdens de bouw',fmt(G.available(t))):'')+
   line('Gemiddeld bezoek',s.count?fmt(mean)+' · '+fill+'%':'Nog geen duels')+
@@ -243,6 +255,8 @@ function saleProposal11(w,t,k){
    amount('Boekverlies',cash(t.site37.stand.book-p.sale))+
    amount('Netto verschil per jaar · raming',signed(net))+
    amount('Verschil zaalhuur per jaar',signed(forecast.venue42))+amount('Gebruik en service per jaar',cash(p.rent42))+
+   amount('Vrijwillige afkoopsom service',cash(p.exit44))+
+   '<small>De exploitant aanvaardt beëindiging tegen één jaar servicekosten. Dit staat los van de huur en terugkoop van bouwrechten. De afkoopsom is niet in de raming verwerkt.</small>'+
    fold('Wat telt mee in het netto verschil?',
     '<p>Een volledig jaar bij gelijke prijzen en divisie. Verkoopopbrengst en boekverlies zijn eenmalig. Dit seizoen telt de oude zaalhuur mee tot de verhuizing.</p>'+
     amount('Kaarten',signed(forecast.tickets))+amount('Winkel en horeca',signed(forecast.trade))+
@@ -297,6 +311,8 @@ async function handle(w,t,cmd,button,persist){
    (result.answer==='Tegenvoorstel'?action('accept:'+k,'Voorstel en voorwaarde accepteren','primary'):'')+action('view:'+k,'Terug naar '+buildings[k]));
  }
  if(!owner)return;
+ if(op==='service'&&k==='stand')return open('Stadionservice afkopen',serviceChoice44(w,t,true)+action('view:stand','Annuleren'));
+ if(op==='payservice'&&k==='stand')return persist(G.endService44(w,t)?'Stadionservice afgekocht':'Afkoop niet meer mogelijk');
  if(op==='sale')return open('Noodverkoop',saleProposal11(w,t,k));
  if(op==='sell')return persist(G.emergencySale(w,t,k)?'Noodverkoop verwerkt':'Verkoop niet mogelijk');
  if(op==='build'){

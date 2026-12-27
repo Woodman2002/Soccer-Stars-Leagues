@@ -106,7 +106,7 @@ test('De bond verrekent aantoonbare kosten binnen de landelijke pot. Geen uitbet
  assert.equal(club.cash,cash);
  const no={...club,pending22:true};
  assert.equal(F.settlement(w,no).relief42,0);
- assert.equal(F.settlement(w,no).venue42,0);
+ assert.equal(F.settlement(w,no).venue42,s.venue42);assert.equal(F.settlement(w,no).rights,0);
  const original=F.settlement(w,club,null,.25);
  assert.ok(original.relief42>0&&original.relief42<s.relief42);
  const locked=structuredClone(club.site37.desk42);

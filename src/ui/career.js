@@ -1148,12 +1148,12 @@ function registrationPlan43(w,t){
  const action=owner?'office42:':'go15:';
  return '<section class="entry43"><details><summary><span>Inschrijving · S'+plan.year+' · dag 17</span><strong>'+plan.available+' inzetbaar · '+status+'</strong></summary>'+
   '<p>'+note+' De bond telt na de reacties op dag 17. Ook een stadion, trainingsveld en medische zorg zijn vereist.</p>'+
-  '<div class="figures43">'+unit('Nu in eigendom',plan.owned.length)+unit('Op inschrijfdatum',plan.players.length)+unit('Uitval verwacht',plan.unavailable.length)+'</div>'+
+  modUiLicensing.deadline44(w,t)+'<div class="figures43">'+unit('Nu in eigendom',plan.owned.length)+unit('Op inschrijfdatum',plan.players.length)+unit('Uitval verwacht',plan.unavailable.length)+'</div>'+
   '<h4>Verwachte sterkte</h4><div class="figures43">'+unit('Basis',plan.missing?'Onvolledig':avg(plan.five))+unit('Eerste wissels',avg(plan.bench.slice(0,2)))+unit('Overige bank',avg(plan.bench.slice(2)))+'</div>'+
   '<p>Gemiddelde rating per groep. De trainer gebruikt bekende kwaliteiten en de herstelverwachting. Een optie kan de bezetting nog veranderen.</p>'+
   '<div class="players43">'+plan.rows.map(({p,eligible,reason})=>'<div><span>'+esc(p.name)+'<small>'+esc(reason)+'</small></span><b>'+
    (eligible?(plan.five.includes(p)?'Basis':plan.bench.indexOf(p)<2?'Wissel':'Bank'):'Buiten raming')+'</b></div>').join('')+'</div>'+
-  next+budget+'<div class="actions">'+btn(action+'Selectie:Contracten','Contracten')+btn(action+'Transfers:Markt','Spelers zoeken')+btn(action+'Geld:Overzicht','Jaarplan')+'</div></details></section>';
+  next+budget+modUiTransferTerms.groupOffers44(w,t)+'<div class="actions">'+btn(action+'Selectie:Contracten','Contracten')+btn(action+'Transfers:Markt','Spelers zoeken')+btn(action+'Geld:Overzicht','Jaarplan')+'</div></details></section>';
 }
 function coverage42(w,t){
  const recruitment=modWorldRecruitment;
@@ -1275,7 +1275,7 @@ async function ownerMarketAction22(key,ref){
     (ready?line15('Marktwaarde',cash(modCorePlayers.value(p)),saleTerms14(t.id,p.id))+(!playing?quiet('Je mag biedingen ontvangen en houdt zelf het laatste woord. Een geldige vertrekclausule blijft bindend.'):''):quiet('De club kan deze speler nog niet afstaan. '+saleTerms14(t.id,p.id)))+
     sale+(loans?'<h3>Verhuren</h3>'+loanControls.replace('voor jouw club','voor de huurclub')+
      modUiTransferTerms.loanChoice42(w,p,true)+
-     label('Huurclub','<select id="borrower11"></select>')+modUiTransferTerms.inputs27()+btn('desk22:lend:'+id,'Verhuur bevestigen'):'')+btn('close','Sluiten'));
+     label('Huurclub','<select id="borrower11"></select>')+modUiTransferTerms.inputs27()+btn('desk22:lend:'+id,'Verhuur bevestigen')+foreignLoanButton44(t,p):'')+btn('close','Sluiten'));
    if(loans){
     const select=$('#borrower11'),mode=$('#saleoption'),share=$('#loanshare');
     const update=()=>{
@@ -2453,6 +2453,41 @@ function stepWarning42(p,buyer){
  if(p?.terms20?.step42!==true||p.loan||!buyer||!modWorldPrices.stepUp42(w,me(),buyer))return '';
  return '<p class="warning17">Deze club geldt als stap hoger. Je hebt medewerking beloofd bij een serieus, passend bod. Breek je die afspraak, dan schaadt dat het vertrouwen van de speler.</p>';
 }
+function foreignLoanButton44(t,p){
+ return w.day<=26&&p.contract>=2?btn('lease44:'+t.id+':'+p.id,'Buitenlandse huurclub zoeken'):'';
+}
+function lease44(t,p){
+ const B=modWorldAbroad;
+ if(!p||!modWorldDeals.controls42(w,t)||w.day>26||p.contract<2){toast('Verhuur is niet meer mogelijk.');return true}
+ modal('Buitenlandse verhuur','<section class="story26"><h3>'+esc(p.name)+'</h3>'+
+  quiet('De buitenlandse werkgever schat de inzet in zijn eigen competitie. Er komen geen officiële clubminuten bij. De speler keert na dit seizoen terug. Er is geen koopoptie of tussentijds opzegrecht.')+
+  label('Loonaandeel voor de huurclub','<select id="share44">'+options([[1,'100%'],[.75,'75%'],[.5,'50%'],[0,'0%']],1)+'</select>')+
+  label('Geïnteresseerde werkgevers','<select id="dest44"></select>')+
+  '<div id="leaseTerms44" aria-live="polite"></div><button id="submitLease44" class="primary">Voorstel goedkeuren</button></section>');
+ const select=$('#dest44'),share=$('#share44'),send=$('#submitLease44');
+ let offers=[];
+ function show(){
+  const o=offers.find(x=>x.t.id===select.value);
+  send.disabled=!o;
+  $('#leaseTerms44').innerHTML=o?line15('Huursom bij akkoord',cash(o.fee),esc(o.t.country))+
+   line15('Eigen loonaandeel',cash(wage(p)*(1-o.bid.share))+'/week','De speler kiest bij de afhandeling van de biedingen.'):
+   quiet('Er is nu geen passend voorstel met deze loonverdeling.');
+ }
+ function refresh(){
+  const previous=select.value;
+  offers=B.contacts44(w,t,p,+share.value);
+  select.innerHTML=options(offers.map(o=>[o.t.id,o.t.country]),previous);
+  show();
+ }
+ send.onclick=async()=>{
+  if(send.disabled||submitting29)return;
+  if(!B.lend44(w,t,p,+share.value,select.value)){refresh();toast('Het voorstel is gewijzigd.');return}
+  submitting29=true;send.disabled=true;
+  try{await saveWorld(w);$('#sheet').close();render();toast('Voorstel goedgekeurd. De speler beslist.')}
+  finally{submitting29=false}
+ };
+ select.onchange=show;share.onchange=refresh;refresh();return true;
+}
 function borderDesk42(){
  const deals=[...(w.crossBids42||[]),...(w.expiring42||[])].filter(o=>[o.to,o.from].includes(w.club));
  if(!deals.length)return '';
@@ -2462,7 +2497,8 @@ function borderDesk42(){
   return '<article class="bid17"><b>'+esc(p?.name||'Speler')+' · '+cash(o.fee)+'</b><small>'+esc(name(incoming?o.to:o.from))+
    ' · '+(o.expiry?'Bij contracteinde · onder voorbehoud':(o.loan?'Huur':'Transfer')+' · beslissing '+dateLabel(w,o.due))+'</small>'+
    (incoming&&!o.loan&&!o.expiry&&p?.terms20?.step42===true?stepWarning42(p,modWorldAbroad.employer42(w,o.to)):'')+
-   (incoming?(o.authorized?quiet('Toestemming verleend. De speler beslist.'):btn('allow42:'+o.id+':'+o.to,'Verkoop goedkeuren','primary tiny')):
+   (incoming&&o.loan?quiet('Tot het seizoenseinde · '+Math.round(100*o.share)+'% loon voor de huurclub · geen koopoptie of opzegrecht'):'')+
+   (incoming?(o.authorized?quiet('Toestemming verleend. De speler beslist.'):btn('allow42:'+o.id+':'+o.to,o.loan?'Verhuur goedkeuren':'Verkoop goedkeuren','primary tiny')):
     quiet(cash(o.weekly)+'/wk'+(o.loan?' · '+Math.round(100*o.share)+'% loon':' · '+o.years+' jaar · '+cash(o.sign)+' tekengeld')))+
    btn((o.expiry?'dropExpiry42:':'withdraw42:')+o.id+':'+o.to,incoming?'Weigeren':'Bod intrekken','tiny')+'</article>';
  }).join(''));
@@ -3354,7 +3390,7 @@ function campus29(){
  all.sort((u,v)=>hot(v.t,v.p)-hot(u.t,u.p)||modWorldDeals.potential12(w,t,v.p).estimate-modWorldDeals.potential12(w,t,u.p).estimate);
  const info=x.a?w.academy14?'Je staf bekijkt de eerste lichting op dag 1.':a?.year===w.year&&a.new29!=null?w.year===1?(a.new29?quantity(a.new29,'speler')+' in de eerste lichting.':'In de eerste lichting zijn er geen nieuwe kandidaten.'):a.new29+' nieuw · '+a.kept29+' gebleven · '+a.exited29+' vertrokken bij de seizoenswissel':'Je staf beoordeelt de spelers ieder seizoen.':'Bouw eerst een jeugdopleiding. Nieuwe kandidaten komen pas bij een volgende lichting.';
  const badges='<div class="strip29">'+metric('Opleiding',x.a?'Niv. '+modWorldFacilities.level(t,'academy'):'Geen')+metric('Trainer · jeugd',x.a?x.coach.youth+'/99':'–')+metric('Scouting',x.sc?'Niv. '+modWorldFacilities.level(t,'scouting'):'Extern')+'</div>';
- const explain='Je mag je eigen jeugd het hele seizoen een profcontract aanbieden. Zonder contract kan een speler in de transferperiode ook direct bij een andere club tekenen. Je krijgt niet altijd een waarschuwing.';
+ const explain='Je mag je eigen jeugd het hele seizoen een profcontract aanbieden. Zonder contract kan een speler in de transferperiode ook direct bij een andere club tekenen. Zijn zaakwaarnemer kan na een afwijzing of in de laatste transferperiode zelf bij bekende clubs informeren. Je krijgt niet altijd een waarschuwing.';
  const signed=t.roster.filter(p=>p.school29?.[4]===t.id);
  return panel('Jeugdopleiding',badges+quiet(info)+modUiGround.supportCard(w,t,'academy')+cost29(t)+
    (!x.a?jump('Bestuur','Accommodatie','Jeugdopleiding bouwen','primary'):'')+
@@ -3945,7 +3981,7 @@ function roster15(mode){
  const x=val(a.p,key),y=val(b.p,key);return x==null?Number(y!=null):y==null?-1:(inc?1:-1)*(typeof x==='string'?x.localeCompare(y):x-y)});
  if((mode==='Fitheid'||mode==='Groei')&&!w.custom){
   const cards=list.map(({p,i})=>modUiPlayerProfile.rosterRow12(w,t,p,i,mode)).join('');
-  const loans=mode==='Groei'&&loan.length?'<h3>Verhuurd</h3>'+loan.map(({p,t})=>line15(esc(p.name),overall(p),esc(t.name)+' · '+modCoreMatchStats.minuteText21(p.growth12?.year===w.year?p.growth12.loanMinutes||0:0)+'′ bij huurclub','loanProgress12:'+p.id)).join(''):'';
+  const loans=mode==='Groei'&&loan.length?'<h3>Verhuurd</h3>'+loan.map(({p,t})=>line15(esc(p.name),overall(p),esc(t.name)+' · '+(t.outside42?'geschatte inzet '+Math.round(p.growth12?.outside42||0)+'′':modCoreMatchStats.minuteText21(p.growth12?.year===w.year?p.growth12.loanMinutes||0:0)+'′ bij huurclub'),'loanProgress12:'+p.id)).join(''):'';
   return panel(mode,tabs15('filter15',[['','Alle'],...filters.map(x=>[x,x])],filter15)+
    '<div class="order16">Sorteer '+cols.map(c=>btn('sort15:'+c,(c==='Fit'?'Fitheid':c)+(c===key?inc?' ↑':' ↓':''),c===key?'sel':'')).join('')+'</div>'+
    quiet(mode==='Groei'?'Groei sinds de seizoensstart. Potentie is een schatting. Tik voor details en training.':'De ring toont de fitheid. Tik voor belasting, herstel en medisch advies.')+
@@ -4678,7 +4714,7 @@ function message27(t,p){
 function loansPanel27(team){
  if(!team)return '';
  const rows=team.roster.filter(p=>p.loan).map(p=>[p,team,'Gehuurd van '+name(p.loan.owner)]).concat(
-  modWorldLoans.onLoan22(w,team).map(p=>[p,list20().find(t=>t.roster.includes(p)),'Verhuurd']));
+  modWorldLoans.onLoan22(w,team).map(p=>[p,list20().concat(modWorldAbroad.schools42(w)).find(t=>t.roster.includes(p)),'Verhuurd']));
  if(!rows.length)return '';
  return '<h3>Huurafspraken</h3>'+rows.map(([p,t,h])=>line15(esc(p.name),p.loan.outside42?'Contract ›':'Contact ›',esc(h+(team===t?'':' aan '+t.name))+(p.loan.end42?' · terug op '+dateLabel(w,p.loan.end42):'')+' · '+message27(t,p),'contract27:'+p.id+':'+team.id)).join('');
 }
@@ -4695,7 +4731,7 @@ function history27(team){
 }
 function find27(id,my){
  if(!modWorldLoans.controlled27(w,my))return;
- const t=list20().find(c=>c.roster.some(x=>x.id===id&&x.loan));
+ const t=list20().concat(modWorldAbroad.schools42(w)).find(c=>c.roster.some(x=>x.id===id&&x.loan));
  const p=t?.roster.find(x=>x.id===id),parent=w.teams[p?.loan?.owner]||(p?.loan?.outside42&&modWorldAbroad.employer42(w,p.loan.owner));
  if(!parent||![parent.id,t.id].includes(my))return;
  return {p,t,parent,side:my===t.id?2:1};
@@ -4713,16 +4749,17 @@ function contract27(item,confirm=false,mutual=false){
  const recall=side===1,word=mutual?'Samen beëindigen':recall?'Terughalen':'Terugsturen';
  if(l.outside42){
   modal('Huurcontract','<section class="story26"><h3>'+esc(p.name)+'</h3>'+
-   line15('Gehuurd van',esc(parent.name),'Terugkeer na de laatste wedstrijd van dit seizoen')+
+   line15(recall?'Verhuurd aan':'Gehuurd van',esc(other.name),'Terugkeer na de laatste wedstrijd van dit seizoen')+
    line15('Huursom',cash(l.fee),'Geen koopoptie of tussentijds opzegrecht')+
-   line15('Eigen loonaandeel',cash(wage(p)*l.share)+'/week',Math.round(100*l.share)+'% van het contractloon')+
+   line15('Eigen loonaandeel',cash(wage(p)*(recall?1-l.share:l.share))+'/week',Math.round(100*(recall?1-l.share:l.share))+'% van het contractloon')+
    btn('story20:'+p.id,'Loopbaan en clubs','a21-film')+'</section>');
   return;
  }
- const agreement=modWorldLoans.mutual42(w,t,p,side);
+ const offer=modWorldLoans.invitation44(w,t,p,side);
+ const agreement=offer||modWorldLoans.mutual42(w,t,p,side);
  const barred=modWorldLoans.eligible27(w,t,p,side);
  const title=esc(p.name),partner=esc(other.name);
- const {refund,penalty,net}=modWorldLoans.settlement42(w,l,side,mutual);
+ const {refund,penalty,net}=modWorldLoans.settlement42(w,l,mutual&&offer?offer.by:side,mutual);
  const purchase=l.purchase42;
  const share=Math.round((l.share??1)*100);
  if(confirm&&(mutual?agreement:!barred)){
@@ -4736,7 +4773,7 @@ function contract27(item,confirm=false,mutual=false){
    line15('Nieuw weekloon voor jouw rekening',cash(recall?wage(p):0))+
    (remaining<5?'<p class="warning17">'+esc(t.name)+' houdt maar '+quantity(remaining,'inzetbare speler')+' over. Dat kan leiden tot reglementair verlies.</p>':'')+
    (w.training?.id===p.id||t.course12?.id===p.id?quiet('De individuele training bij de huurclub stopt.'):'')+
-   '<div class="actions">'+action('contract27','Terug')+action(mutual?'agree27':'finish27',word+' bevestigen','primary')+'</div></section>');return;
+   '<div class="actions">'+action('contract27','Terug')+action(mutual?offer?'accept44':'agree27':'finish27',word+' bevestigen','primary')+'</div></section>');return;
  }
  const trust=modWorldLoans.memory27(w,parent,t);
  let html='<section class="story26"><h3>'+title+' · '+partner+'</h3>'+
@@ -4768,7 +4805,9 @@ function contract27(item,confirm=false,mutual=false){
  }else html+=quiet('Dit contract is in een eerdere testbouw gesloten. De oorspronkelijke voorwaarden blijven geldig.');
  if(!barred)html+='<div class="actions">'+action('end27',word+'…')+'</div>';
  else if(a&&!w.finished)html+=quiet(barred);
- if(agreement)html+='<div class="actions">'+action('mutual27','Samen beëindigen…')+'</div>';
+ if(offer)html+=line15('Voorstel van '+partner,'Samen beëindigen','Reageer uiterlijk '+dateLabel(w,offer.until)+'. Zonder instemming blijft de afspraak gelden.')+
+  '<div class="actions">'+action('mutual27','Verrekening bekijken…','primary')+action('decline44','Voorstel afwijzen')+'</div>';
+ else if(agreement)html+='<div class="actions">'+action('mutual27','Samen beëindigen…')+'</div>';
  modal('Huurcontract',html+btn('story20:'+p.id,'Loopbaan en clubs','a21-film')+'</section>');
 }
 async function contact27(k,id,my){
@@ -4781,8 +4820,8 @@ async function contact27(k,id,my){
  try{
   if(await read('match/'+w.id)){toast('Rond eerst de lopende wedstrijd af.');return true}
   if(!find27(id,my)||busy)return true;
-  if(k==='finish27'||k==='agree27'){
-   const result=modWorldLoans.end27(w,t,p,side,false,k==='agree27');
+  if(k==='finish27'||k==='agree27'||k==='accept44'||k==='decline44'){
+   const result=k==='accept44'||k==='decline44'?modWorldLoans.answer44(w,t,p,side,k==='accept44'):modWorldLoans.end27(w,t,p,side,false,k==='agree27');
    if(!result){toast('Het contract staat dit niet toe.');return true}
    note(w,result);await saveWorld(w);sheet.close();render();toast(result);return true;
   }
@@ -4857,7 +4896,7 @@ async function careerAction(action,confirmed21=false,button=null){
   return modUiCoachTalk.act(w,v,id,saveWorld,go15,openCareer)
  }
  if(k.startsWith('cf34-')&&button){modUiCoachFinance.act(w,button);await saveWorld(w);render();return true}
- if(['contract27','plan27','request27','explain27','commit27','honest27','end27','finish27','mutual27','agree27'].includes(k))return contact27(k,v,id);
+ if(['contract27','plan27','request27','explain27','commit27','honest27','end27','finish27','mutual27','agree27','accept44','decline44'].includes(k))return contact27(k,v,id);
  if(k==='squad14')return squad14.action(w,render,action);
  if(k==='academy14')return academyAction29(v,id);
  if(k==='watchYouth29'||k==='unwatch29')return followYouth29(v,k==='unwatch29');
@@ -4960,6 +4999,7 @@ async function careerAction(action,confirmed21=false,button=null){
   return true;
  }
  if(['bid','rent42','expiry42'].includes(k)&&v?.startsWith('ext'))return foreign42(v,id,k==='rent42',k==='expiry42');
+ if(k==='lease44')return lease44(w.teams[v],w.teams[v]?.roster.find(a=>a.id===id));
  if(k==='allow42'||k==='withdraw42'||k==='dropExpiry42'){
   if(modWorldAbroad.decide42(w,v,id,k==='dropExpiry42'?'expiry':k==='allow42')){await saveWorld(w);render()}
   else toast('Het voorstel is verlopen.');
@@ -5282,7 +5322,7 @@ async function careerAction(action,confirmed21=false,button=null){
  else if(k==='tactics'){sheetTactics(v==='prep');return true}
  else if(k==='loanProgress12'){
   const item=outgoingLoans(w).find(({p})=>p.id===v);
-  if(item)modal(item.p.name,btn('contract27:'+item.p.id+':'+w.club,'Huurafspraken en contact','a21-film')+btn('story20:'+item.p.id,'Loopbaan','tiny')+modUiPlayerProfile.season12(w,item.p)+btn('clubview:'+item.t.id,'Naar '+esc(item.t.name),'tiny'));
+  if(item)modal(item.p.name,btn('contract27:'+item.p.id+':'+w.club,'Huurafspraken en contact','a21-film')+btn('story20:'+item.p.id,'Loopbaan','tiny')+modUiPlayerProfile.season12(w,item.p)+(item.t.outside42?quiet('De buitenlandse werkgever schat de inzet. Die telt niet als officiële minuten.'):btn('clubview:'+item.t.id,'Naar '+esc(item.t.name),'tiny')));
   return true;
  }
  else if(k==='player'){
@@ -5404,7 +5444,7 @@ async function careerAction(action,confirmed21=false,button=null){
   const p=me().roster.find(x=>x.id===v);if(!p||modWorldMarket.agreement14(w,p))return true;
   if(w.finished||!windowOpen(w)){modal('Verhuur · '+p.name,quiet(nextWindow14())+btn('close','Sluiten'));return true}
   modal('Verhuur · '+p.name,marketClock14()+loanControls+modUiTransferTerms.loanChoice42(w,p,true)+
-   label('Geïnteresseerde clubs','<select id="loanclub"></select>')+modUiTransferTerms.inputs27()+btn('confirmloanout:'+v,'Verhuur bevestigen','primary'));
+   label('Geïnteresseerde clubs','<select id="loanclub"></select>')+modUiTransferTerms.inputs27()+btn('confirmloanout:'+v,'Verhuur bevestigen','primary')+foreignLoanButton44(me(),p));
   const update=()=>{
    const clubs=loanDestinations(w,v,+$('#loanshare').value,$('#saleoption').value!=='no');
    const select=$('#loanclub'),previous=select.value;

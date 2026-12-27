@@ -145,6 +145,14 @@ test('Een financieel afgewezen meerjarenbod kan een kortere offerte opleveren. D
  w.teams={c0:{...w.teams.c0,roster:[]},c32:t};w.globe20.nations={};
  const pay=F.shortTerm42(w,t);
  t.cash=F.dueNow42(w,t)+pay.total-F.payCoverage42(w,t,pay)+50;
+ // The weekday lease of €22,340 now survives a missed registration.
+ // Losing that income cannot be a reason to run a deficit by signing.
+ const candidate=w.free.find(x=>x.id==='p4akdl1-0');
+ const single={years:1,weekly:1.677,fee:0};
+ assert.equal(F.commitment42(w,t,candidate,single).ok,false);
+ assert.equal(F.settlement(w,t).venue42,F.settlement(w,{...t,pending22:true}).venue42);
+ t.cash+=10;
+ assert.equal(F.commitment42(w,t,candidate,single).ok,true);
  for(const p of t.roster)p.contract=2;
  const original=D.aiDeal,records=[];
  D.aiDeal=(...args)=>{

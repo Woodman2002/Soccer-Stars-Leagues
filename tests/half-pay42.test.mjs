@@ -54,7 +54,18 @@ test('Geen verrekening met een achterstand, licentie, termijn of nog te verdiene
  assert.equal(F.dueNow42(w,t),2);
  assert.ok(F.commitment42(w,t,w.free[0],{weekly:1,years:1,fee:1}).hard);
  assert.equal(t.cash,17);
- for(const fields of [{pending22:true},{insolvent22:true},{withdrawn22:w.year},
+ const pending=structuredClone(t);pending.pending22=true;
+ const lease=pending.site37.letting42;
+ assert.ok(lease.independent44&&lease.rate>0);
+ assert.equal(F.settlement(w,pending).rights,0);
+ const rental=F.round9(lease.rate/52);
+ assert.equal(F.payCoverage42(w,pending,pay),rental);
+ const clone=structuredClone(w);clone.day=3;clone.teams.c102=structuredClone(pending);
+ F.month11(clone,1/52);
+ assert.equal(F.paidIncome11(clone,clone.teams.c102),rental);
+ delete lease.independent44;
+ assert.equal(F.payCoverage42(w,pending,pay),0);
+ for(const fields of [{insolvent22:true},{withdrawn22:w.year},
   {bank10:{year:w.year,closed:true}}]){
   assert.equal(F.payCoverage42(w,{...t,...fields},pay),0);
  }

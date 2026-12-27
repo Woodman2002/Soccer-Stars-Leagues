@@ -240,9 +240,30 @@ function history17(bar,read,write){
  let initial=read();
  function remember(){stack.push(read());if(stack.length>50)stack.shift();undo.disabled=false}
  function clean(){stack.length=0;initial=read();undo.disabled=true}
+ // Chromium can suppress the click immediately after a drag. Handle a
+ // completed touch once, leaving cancellation, keyboard and mouse intact.
+ let pressed=null,handled=null;
+ bar.onpointerdown=e=>{
+  handled=null;
+  const button=e.target.closest('button[data-edit17]');
+  if(e.pointerType==='touch'&&e.isPrimary&&button&&!button.disabled)pressed={button,id:e.pointerId};
+ };
+ bar.onpointercancel=bar.onlostpointercapture=e=>{
+  if(pressed?.id===e.pointerId)pressed=null;
+ };
+ bar.onpointerup=e=>{
+  if(pressed?.id!==e.pointerId)return;
+  const {button}=pressed;pressed=null;
+  if(button.disabled||!button.contains(document.elementFromPoint(e.clientX,e.clientY)))return;
+  handled=button;
+  apply(button.dataset.edit17);
+ };
  bar.onclick=e=>{
-  const key=e.target.closest('button')?.dataset.edit17;
-  if(!key)return;
+  const button=e.target.closest('button[data-edit17]');
+  if(!button||button.disabled||handled===button&&e.detail!==0)return;
+  apply(button.dataset.edit17);
+ };
+ function apply(key){
   if(key==='undo'){if(stack.length)write(stack.pop(),key)}
   else if(key==='reset'){remember();write(initial,key)}
   else if(key==='mirror'){

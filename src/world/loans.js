@@ -113,6 +113,9 @@ function purchase42(w,t,parent,price,custom,side){
 }
 function valid42(l){
  const x=l.purchase42,a=l.pact27;
+ const invite=a?.invite44;
+ if(invite!=null&&(![1,2].includes(invite.by)||!Number.isSafeInteger(invite.day)||invite.day<l.start||
+   !Number.isSafeInteger(invite.until)||invite.until<invite.day||l.must28||x||l.outside42||l.abroad44))return false;
  if(a?.refund42!=null&&!Object.hasOwn(returns42,a.refund42)||
     a?.penalty42!=null&&(!Number.isSafeInteger(a.penalty42)||a.penalty42<0||!Number.isSafeInteger(a.penalty42*1000))||
     a?.cause42!=null&&!['any','minutes','injuries','poor'].includes(a.cause42))return false;
@@ -294,7 +297,7 @@ function exerciseOption(w,club,p,final=false){
 }
 // A rented player lives in exactly one active roster, including fitness and appearances.
 function outgoingLoans(w){
- return Object.values(w.teams).filter(t=>t.id!==w.club)
+ return Object.values(w.teams).concat(modWorldAbroad.schools42(w)).filter(t=>t.id!==w.club)
   .flatMap(t=>t.roster.filter(p=>p.loan?.owner===w.club).map(p=>({p,t})));
 }
 // A reserve place belongs to the loan's parent, even if the manager changes jobs.
@@ -305,7 +308,7 @@ function onLoan22(w,team){
  let counts=reservations22.get(w.teams);
  if(!counts){
   counts=new Map();
-  for(const t of Object.values(w.teams))for(const p of t.roster){
+  for(const t of Object.values(w.teams).concat(modWorldAbroad.schools42(w)))for(const p of t.roster){
    const id=p.loan?.owner;
    if(id){if(!counts.has(id))counts.set(id,[]);counts.get(id).push(p)}
   }
@@ -789,9 +792,46 @@ function settlement42(w,l,side,mutual=false){
  const penalty=mutual?0:a?.penalty42||0;
  return {refund,penalty,net:modWorldFinance.round9(refund+(side===1?penalty:-penalty))};
 }
+// A request follows the active loan, not an inbox entry or the former coach.
+// The next match is the last opportunity before a fresh selection decision.
+function negotiable44(w,t,p){
+ const l=p?.loan,parent=w.teams[l?.owner];
+ return !!(l?.pact27&&parent&&w.teams[t.id]===t&&t.roster.includes(p)&&l.year===w.year&&!w.finished&&
+  !l.must28&&!l.purchase42&&!parent.insolvent22&&!t.insolvent22&&(!l.end42||l.end42>w.day)&&
+  !modWorldDeals.linked21(w,t.id,parent.id));
+}
+function invitation44(w,t,p,side){
+ const offer=p?.loan?.pact27?.invite44;
+ if(!offer||offer.by!==3-side||offer.day>w.day||offer.until<w.day||!negotiable44(w,t,p))return null;
+ const parent=w.teams[p.loan.owner];
+ if(!controlled27(w,side===1?parent.id:t.id)||controlled27(w,side===1?t.id:parent.id))return null;
+ return offer;
+}
+function invite44(w,t,p,by){
+ if(!negotiable44(w,t,p))return false;
+ const l=p.loan,parent=w.teams[l.owner],from=by===1?parent:t,to=by===1?t:parent;
+ if(![1,2].includes(by)||controlled27(w,from.id)||!controlled27(w,to.id))return false;
+ let until=l.end42?l.end42-1:end16(w);
+ for(const f of w.fixtures)if(!f.sc&&f.day>=w.day&&[f.h,f.a].some(id=>id===t.id||id===parent.id))until=Math.min(until,f.day);
+ const msg=from.name+' wil de huur van '+p.name+' in overleg beëindigen. Zonder akkoord loopt de huur door.';
+ l.pact27.invite44={by,day:w.day,until};
+ say27(w,p,by,'Zullen we de huur samen beëindigen? We zien te weinig ruimte voor speeltijd.');
+ return {loan27:[p.id,to.id,l.start,t.id,by],msg};
+}
+const consent44=Symbol('wederzijdse toestemming');
+function answer44(w,t,p,side,yes){
+ const offer=invitation44(w,t,p,side);
+ if(!offer||typeof yes!=='boolean')return false;
+ if(!yes){
+  delete p.loan.pact27.invite44;
+  say27(w,p,side,'We houden de huidige huurafspraak aan.');
+  return 'Het voorstel is afgewezen. De huur van '+p.name+' loopt door.';
+ }
+ return end27(w,t,p,offer.by,false,true,false,consent44);
+}
 function mutual42(w,t,p,side){
  const l=p?.loan,parent=w.teams[l?.owner];
- if(!l?.pact27||!parent||l.must28||l.purchase42||l.year!==w.year||w.finished||!t.roster.includes(p)||
+ if(!negotiable44(w,t,p)||
   ![1,2].includes(side)||controlled27(w,side===1?t.id:parent.id))return false;
  const q=progress27(w,t,p),cost=settlement42(w,l,side,true);
  const weeks=52*remaining42(w,p);
@@ -803,9 +843,9 @@ function mutual42(w,t,p,side){
  const benefit=Math.max(q.gap,home-chance,saving*(1+tenant.finance),p.injuredUntil>w.day?1-chance:0);
  return benefit>exposure42(w,t,p,tenant)+exposure42(w,t,p,tenant,true);
 }
-function end27(w,t,p,side=0,closing=false,mutual=false,paid=false){
+function end27(w,t,p,side=0,closing=false,mutual=false,paid=false,consent=null){
  const l=p.loan;
- if(!l||!t.roster.includes(p)||side&&(mutual?!mutual42(w,t,p,side):eligible27(w,t,p,side)))return false;
+ if(!l||!t.roster.includes(p)||side&&(mutual?consent!==consent44&&!mutual42(w,t,p,side):eligible27(w,t,p,side)))return false;
  const parent=w.teams[l.owner],early=!!side||closing;
  if(l.must28||l.purchase42){
   if(!closing&&!paid)return false;
@@ -936,6 +976,7 @@ function review27(w){
    const l=p.loan,a=l?.pact27;
    if(!a||l.year!==w.year||l.start>=w.day)continue;
    const parent=w.teams[l.owner],q=progress27(w,t,p);
+   if(a.invite44&&!invitation44(w,t,p,3-a.invite44.by))delete a.invite44;
    if(!parent||!q.available||q.available===a.seen)continue;
    a.seen=q.available;
    const userA=controlled27(w,parent.id),userB=controlled27(w,t.id);
@@ -959,11 +1000,16 @@ function review27(w){
    const threshold=.27+.44*patience+.11*(1-owner.risk);
    const risk=tenant.finance*l.share*wage(p)/Math.max(.001,t.roster.reduce((s,x)=>s+wage(x),0)/t.roster.length);
    const send=(1-playing)*(.33+risk*.52+tenant.now*.34)*exposure/(exposure+2.6)-chances27(w,t,p)*.33-(l.option?.13:0)+tenant.finance*settlement42(w,l,2).net/Math.max(1,t.cash,l.fee);
-   let action=0;
-   if(!userA&&(a.rights&1)&&!relief&&recall>threshold&&pressure>0)action=1;
-   else if(!userB&&(a.rights&2)&&send>.49+.36*tenant.patience+.14*tenant.relations+exposure42(w,t,p,tenant)+exposure42(w,t,p,tenant,true))action=2;
-   if(!action&&!userA&&!userB&&recall>threshold&&!relief&&mutual42(w,t,p,1)){
-    end27(w,t,p,1,false,true);continue
+   const wantsRecall=!userA&&!relief&&recall>threshold;
+   const wantsReturn=!userB&&send>.49+.36*tenant.patience+.14*tenant.relations+
+    exposure42(w,t,p,tenant)+exposure42(w,t,p,tenant,true);
+   const action=wantsRecall&&pressure>0&&!eligible27(w,t,p,1)?1:wantsReturn&&!eligible27(w,t,p,2)?2:0;
+   if(!action&&!a.invite44&&(wantsRecall||wantsReturn)){
+    const by=wantsRecall?1:2;
+    if(userA||userB){
+     const letter=invite44(w,t,p,by);
+     if(letter){news.push(letter);continue}
+    }else if(mutual42(w,t,p,by)&&end27(w,t,p,by,false,true))continue;
    }
    if(action){
     const reason=action===1?'Te weinig speeltijd bij de huurclub.':'De huurclub ziet te weinig perspectief op speeltijd.';
@@ -1018,6 +1064,12 @@ function resolve42(w,positions){
 }
 function returnLoans(w,closing=null,paid=false){
  const names=[];
+ for(const club of modWorldAbroad.schools42(w))for(const p of club.roster.slice()){
+  const l=p.loan;
+  if(!l?.abroad44||closing&&closing!==l.owner)continue;
+  if(modWorldAbroad.returnBorrowed44(w,club,p,closing,paid)&&controlled27(w,l.owner))
+   names.push(p.name+' naar '+w.teams[l.owner].name);
+ }
  for(const club of Object.values(w.teams)){
   for(const p of club.roster.slice()){
    if(!p.loan||closing&&closing!==club.id&&closing!==p.loan.owner)continue;
@@ -1074,5 +1126,5 @@ function reviewLoanOptions(w){
  return messages;
 }
 
-return {halfLoanEnd42,finishShort42,remaining42,resources42,pathway42,foregone42,valid42,securityDemand42,returns42,security42,triggers42,deposit42,upfront42,due42,clauses42,budget42,settlement42,mutual42,resolve42,tenant42,matches42,preference42,interest42,review42,canLend29,priced28,deposit28,optionDeal14,refund27,sign27,offer27,labels27,progress27,eligible27,talk27,end27,controlled27,review27,memory27,optionDay14,optionPermit14,loanCalendar42,hasLoanFixtures14,handoff12,loanFee12,loanPermit11,loanChange22,onLoan22,availablePlaces,borrow,buyLoan,lend,loanDestinations,loanTerms,outgoingLoans,returnLoans,reviewLoanOptions};
+return {halfLoanEnd42,finishShort42,remaining42,resources42,pathway42,foregone42,valid42,securityDemand42,returns42,security42,triggers42,deposit42,upfront42,due42,clauses42,budget42,settlement42,mutual42,invitation44,answer44,resolve42,tenant42,matches42,preference42,interest42,review42,canLend29,priced28,deposit28,optionDeal14,refund27,sign27,offer27,labels27,progress27,eligible27,talk27,end27,controlled27,review27,memory27,optionDay14,optionPermit14,loanCalendar42,hasLoanFixtures14,handoff12,loanFee12,loanPermit11,loanChange22,onLoan22,availablePlaces,borrow,buyLoan,lend,loanDestinations,loanTerms,outgoingLoans,returnLoans,reviewLoanOptions};
 })();

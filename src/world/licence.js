@@ -88,7 +88,9 @@ function facts11(w,t,publicView=false,claims){
  const recurring=r11(income+gate+(t.pending22?0:f.middlePrize41(w,t))-expenses-loan.due-due);
  const credit=shortfall?(f.agree11(w,t)?.amount||0):publicView?f.credit9(w,t):0;
  const uncovered=Math.max(0,r11(shortfall-near-credit));
- const reserve=r11(Math.max(0,cash-forecast+(done?0:budget.instalments))+due+b.deferred);
+ // Arrears are already deducted by limits11. Reserve only the new
+ // operating deficit in addition to those wages and the unpaid bills.
+ const reserve=r11(Math.max(0,cash-arrears-forecast+(done?0:budget.instalments))+due+b.deferred);
  return {cash,overdraft,coachDue,playerDue,arrears,available,shortfall,claims:b.claim,near,due,forecast,deficit,income,expenses,credit,
   uncovered,assets:b.assets,equity:b.equity,debt:b.debt,interest:r11(loan.interest+loan.overdraftInterest),service:loan.due,recurring,reserve};
 }
@@ -173,7 +175,11 @@ function capacity11(w,t,a,annual){
   const deduction=w.teams[p.sellOn?.club]?modWorldDeals.resaleShare(p,t.id,price):0;
   contracts++;players+=Math.max(0,price-deduction);
  }
- const receipts=annual?Math.max(0,a.recurring):Math.max(0,a.income-modWorldFinance.paidIncome11(w,t)-modWorldFinance.paidSponsor11(w,t));
+ // A full house is no security for wages. Before closing, only the
+ // outstanding signed minimum counts alongside uncollected fixed income.
+ const F=modWorldFinance;
+ const receipts=annual?Math.max(0,a.recurring):r11(Math.max(0,a.income-F.sponsor9(w,t)-F.paidIncome11(w,t))+
+  Math.max(0,F.guaranteedSponsor11(w,t)-F.paidSponsor11(w,t)));
  return {property,players,contracts,receipts,total:r11(property+players+receipts+a.near+a.credit)};
 }
 // Preserve what the hearing actually knew before liquidation, promotion
@@ -389,7 +395,10 @@ function withdraw22(w,t,review43){
  modWorldFinance.accruePlayers11(w,t,part);
  const proRate=v=>modWorldFinance.round9(v*part);
  const income=modWorldFinance.accruedIncome42(w,t,part,budget.rights),operating=budget.operating,maintenance=budget.maintenance,interest=modWorldFinance.charges10(w,t).overdraftAccrued;
+ const sales=t.commerce9?.year===w.year?t.commerce9:null;
  t.ledger={income,operating,maintenance,interest,merit:0,transition:0,gate:t.gateIncome||0,payroll:0,prizes:Math.round(t.prize||0),
+  division:t.division,leagueNet41:sales?.leagueNet41||0,leagueDates41:sales?.leagueDates41||0,leagueTrade42:sales?.leagueTrade42||0,
+  leaguePrice41:sales?.leaguePrice41??modWorldFinance.ref9(t),
   relief42:budget.relief42,wageAid42:modWorldFinance.payrollShare42(w,t,part)};
  delete t.payAdjustment;
  t.cash+=income-modWorldFinance.paidIncome11(w,t)-operating-maintenance-interest;t.gateIncome=0;t.prize=0;
@@ -430,8 +439,28 @@ function withdraw22(w,t,review43){
 }
 // Triage weekly and before every closing. A solvent club with credit in
 // good standing does not commit an offence by carrying debt.
+// A completed payment can reopen a file before the next weekly
+// hearing. A quote, a possible sale and a forecast cannot. Never
+// change sporting sanctions or discharge even one unpaid euro.
+function recheck44(w,t){
+ if(w.finished||w.custom||!t||w.teams[t.id]!==t||t.insolvent22||t.withdrawn22===w.year||
+    !(t.watch11?.level>=2||legacyBan42(t,w.year))||t.cash<0||wageDue11(t)||
+    t.cash<modWorldFinance.dueNow42(w,t))return false;
+ const a=facts11(w,t);
+ if(a.shortfall)return false;
+ delete t.deadline22;
+ return supervise11(w,t,a,severity11(w,t,a))||false;
+}
 function distress22(w){
- if(w.finished||w.custom||w.day<7||w.day%7)return [];
+ if(w.finished||w.custom)return [];
+ if(w.day<7||w.day%7){
+  const messages=[];
+  if(w.day<=17)for(const t of Object.values(w.teams)){
+   const message=recheck44(w,t);
+   if(message&&(t.id===w.club||w.owner21?.portfolio?.[t.id]))messages.push(message);
+  }
+  return messages;
+ }
  const news=[],checkAll=w.day%28===0||w.day===7,claims=liquidClaims43(w);
  for(const t of Object.values(w.teams)){
   if(t.insolvent22)continue;
@@ -587,5 +616,5 @@ function licenceReview(w,positions,notify){
  w.reviewed42=w.year;
 }
 
-return {openRestarts43,permit11,collectEstate11,distress22,finishClosures22,restart22,banned,disqualified,licenceReview,licenceText,report11,agree11};
+return {recheck44,openRestarts43,permit11,collectEstate11,distress22,finishClosures22,restart22,banned,disqualified,licenceReview,licenceText,report11,agree11};
 })();

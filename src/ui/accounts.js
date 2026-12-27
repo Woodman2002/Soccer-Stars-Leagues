@@ -139,7 +139,7 @@ function commitment42(w,t,p=null,terms={},preview=null){
   ' basisplaatsen komen deze zomer vrij. '+(next.cover.missing?'Nog '+next.cover.missing+' plekken zonder opvolger.':'De eigen reserves en aanwinsten kunnen doorschuiven.')+'</p>':'';
  const report=plan.rows.map(r=>{
   const c=r.cover;
-  const detail=row('Gewone inkomsten',r.income,true)+row('Vaste lasten buiten spelersloon',-r.fixed,true)+
+  const detail=(r.dayOne44!=null?row('Kas dag 1 na licentie en termijnen',r.dayOne44,true):'')+row('Gewone inkomsten',r.income,true)+row('Vaste lasten buiten spelersloon',-r.fixed,true)+
    row('Contractloon inclusief huuraandelen',-r.payroll,true)+row('Vaste termijnen',-r.instalments)+
    row('Verwachte kas zonder nieuwe deals',r.cash,true)+row('Kas bij tegenvallers',r.downside,true)+row('Kas bij meevallers',r.upside,true)+
    row('Apart bij lichten clubopties',-r.option)+row('Voorwaardelijke bedragen',-r.conditional)+
@@ -196,11 +196,11 @@ function sponsorDesk42(w,t,s,active){
   row('Verwacht restant',modWorldFinance.round9(modWorldFinance.sponsor9(w,t)-paid),true)+
   (s.perMatch42?row('Per uitverkocht Europees thuisduel',s.perMatch42)+row('Europese bonus verdiend',s.earned42,true):'')+
   (s.partner==='publiek'?'<small>54% van de basis ligt vast. De eindafrekening is afhankelijk van de bezette plaatsen.</small>':'')+
-  '<p>Het vaste bedrag wordt betaald via de loonweken na de start van de kaartverkoop. Variabele inkomsten volgen bij de afrekening.</p></section>';
+  '<p>De sponsor betaalt bij inschrijving via de loonweken vanaf de kaartverkoop. Zonder toelating vervalt de sponsoring. Variabele inkomsten volgen bij de afrekening.</p></section>';
  if(!desk?.open)return head+'<h3>Vind een sponsor</h3><p>Vergelijk een vaste bijdrage met inkomsten uit stadionbezetting of Europese thuisduels. Zonder handtekening vóór dag 18 ontvang je geen sponsorgeld.</p>'+
   '<button class="primary" data-act="sponsor42:search">Laat voorstellen ophalen</button></section>';
  const offers=modWorldFinance.sponsors42(w,t);
- return head+'<h3>Kies je hoofdsponsor</h3><small>Eén contract voor dit seizoen. Je mag per partij één hoger bedrag vragen. Een hoge eis kan het aanbod kosten.</small>'+
+ return head+'<h3>Kies je hoofdsponsor</h3><small>Eén contract voor dit seizoen, onder voorbehoud van inschrijving. Je mag per partij één hoger bedrag vragen. Een hoge eis kan het aanbod kosten.</small>'+
   (offers.length?offers.map(x=>'<article><small>'+esc(x.channel)+'</small><h4>'+esc(x.name)+'</h4>'+
    (x.reply==null?'<p>Teruggetrokken na je tegenbod.</p>':(x.asked!=null?'<p>Gevraagd +'+x.asked+'% · aangeboden +'+x.reply+'%</p>':'')+
    row('Gegarandeerd',x.guarantee,true)+row('Naar verwachting',x.expected,true)+
@@ -323,7 +323,7 @@ function fixedDetails42(w,t){
  // Committed transfers change this season's projected eligible payroll.
  const aid=t.site37?.desk42?.payLimit?budgetForecast(w,t)?.wageAid42??s.wageAid42:0;
  const parts=(s.venue42?row('Verhuur stadionruimtes',s.venue42)+
-  '<small>De zaalhuur buiten wedstrijden zit in de vaste inkomsten. Bij verkoop telt de oude huur tot de verhuizing mee.</small>':'')+
+  '<small>De zaalhuur zit in de vaste inkomsten. '+(t.site37?.letting42?.independent44?'De overeenkomst loopt ook zonder competitieduels door. ':'')+'Bij verkoop telt de huur tot de verhuizing mee.</small>':'')+
   (aid?row('Loondekking dit seizoen',aid)+
    '<small>Na de kostendeling gebruikt de bond het restant van de ingehouden nationale rechten van de club en de licentiegelden. De bijdrage dekt hooguit de helft van de verschuldigde lonen naar rato van de ontbrekende speeldagen. Het maximum staat bij inschrijving vast. De raming telt mee in de jaarinkomsten van dit seizoen en vervalt bij promotie.</small>':'')+
   (s.relief42?row('Gezamenlijke bondsdiensten',s.relief42)+
@@ -353,7 +353,7 @@ function business9(w,t){
  history+commitment42(w,t,null,{},plan)+clubBalance9(w,t,plan)+'</section>';
 }
 function movements(b,emit=row){
- return (!b.year?emit('Vaste inkomsten ontvangen',b.fixed11)+emit('Spelersloon betaald',-b.playerPaid11):'')+emit('Noodverkoop accommodatie',b.liquidation)+emit('Dagelijkse clubzaken',b.clubEvents)+emit('Verkoop en verhuur',b.sales)+emit('Aankoop en huur',-b.signings)+emit('Contractkosten',-b.fees)+emit('Gereserveerd in depot',b.depot14)+
+ return (!b.year?emit('Vaste inkomsten ontvangen',b.fixed11)+emit('Spelersloon betaald',-b.playerPaid11):'')+emit('Noodverkoop accommodatie',b.liquidation)+emit('Afkoop stadionservice',-b.serviceExit44)+emit('Dagelijkse clubzaken',(b.clubEvents||0)+(b.serviceExit44||0))+emit('Verkoop en verhuur',b.sales)+emit('Aankoop en huur',-b.signings)+emit('Contractkosten',-b.fees)+emit('Gereserveerd in depot',b.depot14)+
   emit('Opleiding, training en bouw',-b.projects)+emit('Nieuwe trainer',-b.coach)+emit('Losse verkoop en seizoenkaarten',b.gate)+emit('Winkelomzet',b.merch9)+emit('Horeca en hospitality',b.catering37)+emit('Incidenteel herstel',b.repairs37)+emit('Inkoop',b.goods9)+emit('Wedstrijdorganisatie',b.event9)+emit('Oprichting',b.registration9)+emit('Startaccommodatie',b.stadium9)+emit('Bondslicentie',b.licence9)+emit('Afwikkeling schulden',b.writeoff22)+
   emit('Bekerpremies',b.cup)+emit('Europese premies',b.europe)+emit('Overig prijzengeld',b.prizes-(b.europe||0)-(b.cup||0))+
   emit('Sponsoring',b.sponsor20)+emit('Personeel',b.staff20)+emit('Hoofdtrainer en afkoopsommen',b.coach21)+emit('Spelersbonussen',b.bonus)+emit('Termijncorrecties',b.term20)+emit('Leningen en aflossingen',b.principal20)+emit('Leenrente',b.finance20)+emit('Overname',b.takeover20)+emit('Inleg van eigenaren',b.ownerCapital21)+emit('Dividend',b.dividend21)+emit('Investeerder',b.investor)+emit('Schuldafwikkeling en doorstart',b.rescue);

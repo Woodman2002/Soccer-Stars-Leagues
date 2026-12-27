@@ -850,16 +850,20 @@ function feeRace42(w,s,p,t,current,fee,split=false){
  const ask=Math.min(clause,Math.max(min,current.ask,Math.round(other*(1+current.margin)/factor)));
  return {...current,min,ask,competition:true};
 }
+function liveCandidate44(w,p,x){
+ const r=tender28(w,x);
+ if(r?.best.seller&&x.due<=w.day){
+  const f=x.deal.options20;
+  const price=modWorldPrices.acceptance28(w,r.best.seller,p,r.buyer,{sellOn:x.sellOn,flags:f});
+  if(x.fee<feeRace42(w,r.best.seller,p,r.buyer,price,x.fee,f?.split).min)return;
+ }
+ return r;
+}
 function live28(w,p,exclude){
  let best;
  for(const x of w.tenders28||[]){
   if(x.id!==p.id||x.buyer===exclude?.id)continue;
-  const r=tender28(w,x);
-  if(r?.best.seller&&x.due<=w.day){
-   const f=x.deal.options20;
-   const price=modWorldPrices.acceptance28(w,r.best.seller,p,r.buyer,{sellOn:x.sellOn,flags:f});
-   if(x.fee<feeRace42(w,r.best.seller,p,r.buyer,price,x.fee,f?.split).min)continue;
-  }
+  const r=modWorldMarket.liveCandidate44(w,p,x);
   if(r&&(!best||r.score>best.score||r.score===best.score&&tie42(w,p,r.buyer,best.buyer)))best=r;
  }
  return best;
@@ -1027,7 +1031,7 @@ function resolve28(w,closing=false){
   // Expiry is tied to the first proposal, never reset by a second buyer.
   if(!closing&&first.due===w.day&&entries14(w).some(([a,list])=>
     list.some(o=>o.id===id&&o.state==='counter'&&o.reply29===w.day&&o.expires>=w.day)))continue;
-  const src=locate(w,first.owner,id),p=src?.[1],win=p&&live28(w,p);
+  const src=locate(w,first.owner,id),p=src?.[1],win=p&&modWorldMarket.live28(w,p);
   if(!win&&p?.terms20?.step42===true)
    for(const x of w.tenders28)if(x.id===id&&x.due<=w.day)declinedBid42(w,x);
   w.tenders28=w.tenders28.filter(x=>x.id!==id);
@@ -1560,5 +1564,5 @@ function annual(w,positions={},humanId=w.unemployed20?null:w.club,coachClaims34)
  }
 }
 
-return {expiryLeads42,activeSale42,feeRace42,declinedBid42,preOpen42,preCheck42,preFunds42,preDrop42,preBid42,preAlternatives42,summers42,resolvePre42,arrivePre42,endPre42,clearPre42,tie42,openingDuration42,openingJob42,openingExit42,tender28,finalReview42,alternatives42,updateLeagues,improve29,hold28,resolve28,live28,decision42,canBuy14,deferred14,agreement14,commitments14,schedule14,processForward14,cancelClub14,standing14,strongest14,lost14,bidDates14,intake12,youthScore14,wageCover11,canPromoteYouth11,permitBid11,survey21,scouting20,guess20,profile42,logBid,acceptCounter,annual,cash,initialFreeAgents,note,offer,renew,renewalTerms,optionTerms42,extendOption,revisedBid,saleQuote,scout,sell,settleOffers,shortlist,windowOpen,youth};
+return {liveCandidate44,expiryLeads42,activeSale42,feeRace42,declinedBid42,preOpen42,preCheck42,preFunds42,preDrop42,preBid42,preAlternatives42,summers42,resolvePre42,arrivePre42,endPre42,clearPre42,tie42,openingDuration42,openingJob42,openingExit42,tender28,finalReview42,alternatives42,updateLeagues,improve29,hold28,resolve28,live28,decision42,canBuy14,deferred14,agreement14,commitments14,schedule14,processForward14,cancelClub14,standing14,strongest14,lost14,bidDates14,intake12,youthScore14,wageCover11,canPromoteYouth11,permitBid11,survey21,scouting20,guess20,profile42,logBid,acceptCounter,annual,cash,initialFreeAgents,note,offer,renew,renewalTerms,optionTerms42,extendOption,revisedBid,saleQuote,scout,sell,settleOffers,shortlist,windowOpen,youth};
 })();

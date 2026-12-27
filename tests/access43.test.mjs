@@ -44,7 +44,7 @@ test('Inschrijvingsraming geeft geen voorschot en sluit bij gelijk deelnemersvel
   const a=K.registrationBudget43(w,t);
   assert.equal(before===JSON.stringify(w),true);
   assert.equal(a.year,w.year);
-  assert.equal(a.absent.income,0);
+  assert.equal(a.absent.income,a.entered.venue42);assert.equal(a.absent.rights,0);
   assert.equal(a.absent.sponsor,0);
   assert.equal(a.absent.gate,0);
   assert.equal(a.absent.payroll,a.entered.payroll);
@@ -78,9 +78,9 @@ test('Dag 17 na voorbereiding is nog open. Na beoordeling kan een vijfde geen de
  const saved=JSON.parse(JSON.stringify(w)),copy=saved.teams[t.id];
  for(const day of [17,18,80,172]){
   saved.day=day;
-  assert.equal(K.enrol22(saved,copy),false);assert.equal(F.budgetForecast(saved,copy).income,0);
+  assert.equal(K.enrol22(saved,copy),false);assert.equal(F.budgetForecast(saved,copy).income,F.settlement(saved,copy).venue42);
   assert.equal(R.registration43(saved,copy).year,2);
-  assert.equal(K.registrationBudget43(saved,copy).absent.income,0);
+  assert.equal(K.registrationBudget43(saved,copy).absent.income,F.venueRate42(saved,copy));
   assert.ok(!saved.fixtures.some(f=>f.h===t.id||f.a===t.id));
  }
 });

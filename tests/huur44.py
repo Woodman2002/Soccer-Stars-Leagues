@@ -1,0 +1,41 @@
+"""De echte opgeslagen huurbrief, reactie en boeking vanuit beide rollen."""
+from pathlib import Path
+from shutil import which
+from tempfile import TemporaryDirectory
+from subprocess import run
+from os import environ
+from owner_office import import_fixture, fits
+from coach_upgrade import install,export,DIST,ZIP
+from playwright.sync_api import sync_playwright,expect
+from facilities import tap
+import json
+with TemporaryDirectory(dir=DIST) as temp,sync_playwright() as pw:
+ folder=Path(temp)
+ run(['node','--test','tests/huur44.test.mjs'],env={**environ,'SSL_HUUR44':str(folder/'huur')},check=True)
+ b=pw.chromium.launch(executable_path=which('chromium') or which('google-chrome'))
+ for side in [1,2]:
+  src=json.loads((folder/f'huur{side}.json').read_text())['w']
+  player,my=src['news'][0]['loan27'][:2]
+  key=':'+player+':'+my
+  for yes in [False,True]:
+   with install(b,ZIP,touch=True) as page:
+    import_fixture(page,folder,f'huur{side}',320 if side==1 else 360)
+    if not page.locator('[data-act="letter:0"]:visible').count():
+        tap(page,'mailbox')
+    tap(page,'letter:0')
+    tap(page,'contract27'+key)
+    expect(page.locator('#sheet')).to_contain_text('Zonder instemming')
+    fits(page,'aanbod')
+    if yes:
+        tap(page,'mutual27'+key)
+        expect(page.locator('#sheet')).to_contain_text('4.000')
+        fits(page,'verrekening')
+    tap(page,('accept44' if yes else 'decline44')+key)
+    expect(page.locator('#sheet')).not_to_be_visible()
+    saved=export(page,folder/'na.json.gz')
+    for team in ['c0','c1']:
+        delta=saved['teams'][team]['cash']-src['teams'][team]['cash']
+        assert abs(delta-((-4 if team=='c0' else 4) if yes else 0))<1e-6
+    assert any(p['id']==player for p in saved['teams']['c0' if yes else 'c1']['roster'])
+    print(side,'aanvaard' if yes else 'geweigerd',flush=True)
+ b.close()

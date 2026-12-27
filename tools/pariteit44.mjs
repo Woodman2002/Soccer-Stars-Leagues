@@ -1,0 +1,62 @@
+import {engine} from '../tests/bundle.mjs';
+import {observeContinuity} from './continuity-audit.mjs';
+import {observeDecisions} from './decision-audit.mjs';
+import {observeLineups} from './lineup-audit.mjs';
+import {roundPool} from './round-pool.mjs';
+import {mkdtempSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+const before=!!process.env.SSL_SITE;
+async function setup(){
+ const {world_career:C,world_facilities:facilities,world_competitions:competitions,world_licence:licence,world_abroad:abroad,world_market:market,
+  world_prices:prices,world_recruitment:recruitment,world_loans:loans,core_players:players,world_deals:deals,
+  world_finance:finance,world_tactics:tactics,world_jobs:jobs,talent29:youth,world_international:international,
+  world_international_duty:duty}=await engine();
+ return {C,facilities,competitions,licence,abroad,market,prices,recruitment,loans,players,deals,finance,tactics,jobs,youth,international,duty};
+}
+const a=await setup(),b=await setup();
+const dir=mkdtempSync('dist/parallel-'),pool=roundPool(2,process.env.SSL_SITE);
+const start=performance.now(),w=a.C.createWorld(null,23901);
+console.log({dir,opening:performance.now()-start,navigation:w.club,clubs:Object.keys(w.teams).length});
+assert(Object.values(w.teams).every(t=>!a.deals.controls42(w,t.id)));
+const v=structuredClone(w),watch=observeDecisions(b,v,dir),money=observeContinuity(b,v,dir);
+observeLineups(b);
+const observed=!before&&(await import('./players44-audit.mjs')).observePlayers44(b,v,dir);
+function report(stage,ms){
+ watch.close(stage);money.flush();observed?.flush?.();
+ const sha=t=>createHash('sha256').update(JSON.stringify(t)).digest('hex');
+ const hash=sha(w);
+ console.log(JSON.stringify({stage,year:w.year,day:w.day,ms,hash,bytes:Buffer.byteLength(JSON.stringify(w)),peakKiB:process.resourceUsage().maxRSS,role:!!w.unemployed20}));
+ assert.equal(hash,sha(v),stage);
+}
+try{
+ for(const day of [0,17]){
+  // Isolated dates, without simulating an intervening season.
+  w.day=v.day=day;
+  const step={until:day,stop:false},t=performance.now();
+  a.C.advance(w,step);const ms=performance.now()-t;
+  await b.C.advanceInBatches(v,step,pool.batch);report('markt '+day,ms);
+ }
+ // The third fixture isolates a regulatory defeat. No ranked career is saved.
+ for(const ref of [w,v]){
+  ref.exact=true;ref.perHalf=20;
+  ref.fixtures=[];
+  for(const [h,away] of [['c0','c1'],['c2','c3'],['c4','c5']])
+   a.competitions.fixture(ref,18,h,away,'league','Nederland/0');
+  for(const p of ref.teams.c5.roster.slice(4))p.injuredUntil=28;
+ }
+ const opt={until:18,stop:false},startGames=performance.now();
+ a.C.advance(w,opt);
+ await b.C.advanceInBatches(v,opt,pool.batch);
+ report('twee duels en één uitval',performance.now()-startGames);
+ assert.ok(w.fixtures[2].forfeit14&&w.fixtures.slice(0,2).every(f=>f.stats));
+ for(const ref of [w,v]){
+  ref.day=172;ref.finished=true;ref.fixtures=[];
+  for(const c of Object.keys(a.competitions.initialCo)){
+   ref.pyramid[c]=[0,1,2,3,4].map(d=>a.competitions.division(ref,c,d));
+   ref.winners[c]=ref.pyramid[c][0][0];
+  }
+ }
+ const t=performance.now();assert(a.C.newSeason(w));const ms=performance.now()-t;
+ assert(b.C.newSeason(v));report('jaargrens (geïsoleerd)',ms);
+}finally{await pool.close()}

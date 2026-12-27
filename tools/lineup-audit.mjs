@@ -7,21 +7,36 @@ import {gzipSync} from 'node:zlib';
 const mean=xs=>xs.reduce((a,b)=>a+b,0)/xs.length;
 const round=n=>Math.round(n*1000)/1000;
 
-export function observeLineups({players,tactics},rows=new Map()){
+export function observeLineups({players,tactics,deals,duty},rows=new Map()){
   // Both sequential and pooled matches pass through this method on the
   // calendar thread. Save scalar observations outside the game object.
   const opening=tactics.opening18;
+  const absences=new Map();
+  if(deals?.match20){
+    const commit=deals.match20;
+    deals.match20=function(w,f,teams,played){
+      if(f.forfeit14)absences.set(f.id,teams.map(t=>{
+        const club=w.teams[t.id],who=club||t;
+        return {id:t.id,name:t.name,cash:club?.cash,roster:who.roster.map(p=>({
+          id:p.id,name:p.name,contract:p.contract,owner:p.loan?.owner,
+          injury:p.injuredUntil,suspension:p.suspended20,duty:!!club&&!!duty?.awayOnDuty(w,p),
+          fit:p.fit,available:t.roster.some(r=>r.id===p.id)
+        }))};
+      }));
+      return commit.apply(this,arguments);
+    };
+  }
   function lineup(w,m,s){
     const t=m.teams[s],club=w.teams[t.id],on=m.on[s];
     const entries=t.roster.map((p,i)=>({
-      id:p.id,name:p.name,age:p.age,rating:players.overall(p),fit:round(p.fit),
+      id:p.id,name:p.name,age:p.age,rating:players.overall(p),fit:round(p.fit),owner:p.loan?.owner||t.id,minutes:0,
       effective:players.overall(players.effective12(p)),start:on.includes(i),
       rested:t.line14?.rest?.includes(p.id)||false
     }));
     const first=entries.filter(p=>p.start);
     assert.equal(first.length,5);
     const unavailable=club.roster.filter(p=>!entries.some(e=>e.id===p.id)).map(p=>({
-      id:p.id,name:p.name,age:p.age,rating:players.overall(p),injured:p.injuredUntil>w.day,suspended:p.suspended20>w.day
+      id:p.id,name:p.name,age:p.age,rating:players.overall(p),injured:p.injuredUntil>w.day,suspended:p.suspended20>w.day,duty:!!duty?.awayOnDuty(w,p)
     }));
     return {
       club:club.id,name:club.name,division:club.division+1,coach:t.boss20?.id,coachName:t.boss20?.name,manager:t.manager,
@@ -38,8 +53,24 @@ export function observeLineups({players,tactics},rows=new Map()){
     }
     return match;
   };
+  if(deals){
+    const record=deals.record20;
+    deals.record20=function(w,t,p,f,m,s,i,minutes){
+      const team=rows.get(f.id)?.teams[s];
+      const entry=team?.entries.find(x=>x.id===p.id);
+      if(entry)entry.minutes=minutes;
+      return record.apply(this,arguments);
+    };
+  }
   function finish(w,dir,build){
-    const games=[];
+    const games=[],results=[];
+    for(const f of w.fixtures)if(f.sc){
+      results.push({id:f.id,day:f.day,h:f.h,a:f.a,type:f.type,code:f.code,stage:f.stage,sc:f.sc,
+        withdrawn:f.withdrawn22,forfeit:f.forfeit14,winner:f.winner,prizes:f.prizes,gate:f.gate,attendance:f.attendance,
+        absence:absences.get(f.id),sales:f.sales9,injuries:f.injuries21,capacity:f.capacity,stats:!!f.stats,shots:f.stats?.map(s=>s[2]),xg:f.expected,goals:f.goals?.length,
+        tie:f.tie21,changes:f.changes});
+    }
+    writeFileSync(dir+'/duels-'+w.year+'.json.gz',gzipSync(JSON.stringify({year:w.year,build,results})));
     let missing=0,forfeits=0;
     for(const f of w.fixtures){
       if(f.type==='intl'||!f.sc)continue;
@@ -56,7 +87,7 @@ export function observeLineups({players,tactics},rows=new Map()){
     const path=dir+'/season-'+w.year+'-lineups.json.gz',tmp=path+'.'+process.pid;
     writeFileSync(tmp,gzipSync(JSON.stringify(report)),{flag:'wx'});
     renameSync(tmp,path);
-    rows.clear();
+    rows.clear();absences.clear();
     return summary;
   }
   return {rows,finish};

@@ -16,7 +16,7 @@ function originSpec42(w,spec,seed,young){
  // The local pool is typically a football generation. A school has
  // fewer contacts abroad than a professional scouting network. Neither
  // the size nor the quality of this intake depends on available players.
- const roots=modWorldAbroad.foundation42(w,spec).reach*(17+3*(r()-r()));
+ const roots=(t?.reach42??modWorldAbroad.foundation42(w,spec).reach)*(17+3*(r()-r()));
  if(r()*(roots+mobility)<roots)return spec;
  const links=t?.roster?.filter(p=>p.nat!==home.c&&!p.young42)||[];
  const other=links.length&&r()*(links.length+mobility)<links.length?links[Math.floor(r()*links.length)].nat:null;

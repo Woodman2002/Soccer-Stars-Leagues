@@ -265,7 +265,8 @@ function post20(t,kind,amount){
 function clearArrears11(w,t){
  if(!t||t.insolvent22)return;
  if(t.playerDue11)modWorldFinance.settlePlayers11(w,t);
- if(t.salaryDue22)settleSalary22(w,t)
+ if(t.salaryDue22)settleSalary22(w,t);
+ modWorldLicence.recheck44(w,t);
 }
 function bill20(w,day){
  const g=w.globe20;if(!g)return;
@@ -1145,7 +1146,9 @@ function keptStep42(w,seller,buyer,p){
 }
 function renewPlan20(w,t,p,decision,pending41,review){
  // Optional test observer. No proposal is repeated for reporting.
+ let variant;
  function obstacle(key,reason){
+  if(variant){variant.decision=key;if(reason)variant.reason=reason}
   if(review){
    review[key]=(review[key]||0)+1;
    if(reason)review[key+'Reason']=reason;
@@ -1167,15 +1170,22 @@ function renewPlan20(w,t,p,decision,pending41,review){
    const cost=deal.fee+weekly*52*(deal.years-portion11(w));
    if(!review.cheapest||cost<review.cheapest.cost)review.cheapest={years:deal.years,role:deal.role,weekly,fee:deal.fee,cost};
   }
+  if(variant)Object.assign(variant,{weekly,fee:deal.fee});
   if(deal.fee>reserves)return obstacle('signing');
   const extra=Math.max(0,weekly-wage(p))*52;
   if(!decision.starter&&(decision.pressure>.12&&extra>reserves*(.1+.17*board.risk)||
      decision.pressure>.32&&weekly>wageAsk11(w,p)*1.12))return obstacle('policy');
-  const permit=renewPermit11(w,t,p,deal.fee,weekly,{...deal,pending41});
+  const audit=variant&&{};
+  const permit=renewPermit11(w,t,p,deal.fee,weekly,{...deal,pending41},audit);
+  if(variant){
+   if(permit.ok)variant.decision='possible';
+   if(audit.plan)variant.balances=audit.plan.rows.map(row=>[row.year,row.cash,row.delta]);
+  }
   return permit.ok||obstacle('funding',permit.reason);
  }
  for(const years of durations)for(const next of new Set(roles)){
   if(next<0||next>7||Math.abs(role-next)>1&&next!==old)continue;
+  if(review?.variants44)review.variants44.push(variant={years,role:next});
   const quote=proposal(w,t,p,t,years,next,undefined,pending41);
   const conditional=decision.bridge&&quote?.stepReview42;
   if(decision.exit&&!conditional){obstacle('exit',quote?.reason);continue}
@@ -1195,6 +1205,7 @@ function renewPlan20(w,t,p,decision,pending41,review){
  // contract without an advance or wage rise. The same negotiation
  // reprices the lost bonuses. No access to private wage demands here.
  for(const {quote,conditional} of alternatives){
+  if(review?.variants44)review.variants44.push(variant={years:quote.years,role:quote.role,plain:true});
   const flags=conditional||p.terms20?.step42?{step42:true,sign28:0}:{sign28:0};
   const q=negotiate20(w,t,p,quote,flags);
   if(!q?.willing){obstacle('refused',q?.reason);continue}
@@ -4879,7 +4890,7 @@ function agent28(w,t,p,league,europe,u=persona20(p),alone=false){
   if(o.id!==p.id||o.buyer===t.id||!o.deal17)return false;
   const club=w.teams[o.buyer],x=o.deal17;
   return !!club&&!club.insolvent22&&(x.options20?.split?Math.ceil(o.price/2):o.price)+x.fee<=club.cash&&
-    modWorldMarket.permitBid11(w,club,o.price,x.fee,x.weekly).ok;
+    modWorldMarket.permitBid11(w,club,o.price,x.fee,x.weekly,false,false,x.options20?.split?Math.floor(o.price/2):0).ok;
  });
  const peers=alone?[]:other.map(o=>o.deal17.weekly);
  // A conditional enquiry about an expiring player is not a job offer.

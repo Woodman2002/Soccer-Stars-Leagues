@@ -116,7 +116,11 @@ export function observeDecisions(audit,w,dir){
  wrap(deals,'renewPlan20',(args,run)=>{
   const [,t,p,assessment]=args;
   const review=args[5]??={};
-  const d=run();record('renewal',t,p,{previous:p.week17,accepted:!!d,weekly:d?.weekly,signing:d?.fee,
+  if(t.watch11?.level||t.playerDue11||t.roster.length<=7||assessment?.shortage>0)review.variants44=[];
+  const rivals=[...(w.preBids42||[]),...(w.tenders28||[]),...(w.crossBids42||[])].filter(x=>x.id===p.id)
+   .map(x=>[x.to??x.buyer,x.day??null,x.due]);
+  const d=run();record('renewal',t,p,{previous:p.week17,oldRole:p.mood17?.role,oldYears:p.contract,
+   cash:t.cash,arrears:t.playerDue11||0,watch:t.watch11?.level,rivals,accepted:!!d,weekly:d?.weekly,signing:d?.fee,
    years:d?.years,role:d?.role,pressure:assessment?.pressure,request:p.mood17?.request,
    listed:p.available20===w.year,review});
   return d
@@ -160,25 +164,66 @@ export function observeDecisions(audit,w,dir){
   }
   return r;
  });
+ // Observe the actual candidate check once. An earlier enquiry isn't
+ // a competing offer. A rejected, expired or unfunded bid is not valid.
+ const dates=new WeakMap(),crossChecks=new WeakMap();
+ let comparing;
+ wrap(market,'liveCandidate44',([,p,x],run)=>{
+  const result=run();
+  if(comparing?.player===p.id)comparing.bids.push({club:x.buyer,day:dates.get(x)??x.searchDay42??null,
+   due:x.due,owner:x.owner,fee:x.fee,valid:!!result});
+  return result;
+ });
+ wrap(market,'live28',([,p],run)=>{
+  const previous=comparing;
+  comparing={player:p.id,bids:[]};
+  const winner=run();
+  record('live-choices44',winner?.buyer,p,{bids:comparing.bids});
+  comparing=previous;
+  return winner;
+ });
+ wrap(abroad,'check42',([,,,,bid],run)=>{
+  const result=run();
+  if(bid?.due!=null)crossChecks.set(bid,{valid:!result.reason,reason:result.reason});
+  return result;
+ });
+ wrap(recruitment,'combinations44',([,t,options,held,heldPay],run)=>{
+  const result=run();
+  record('package44',t,null,{cash:t.cash,held,heldPay,
+   options:options.map(x=>[x.p.id,x.seller?.id||'free',x.deal.weekly,x.deal.fee,x.deal.years,x.fee,x.fit]),
+   alternatives:result.alternatives,chosen:result.selected?.map(x=>x.p.id)});
+  return result;
+ });
+ wrap(market,'endPre42',([,t],run)=>{
+  const before=(w.summer42||[]).filter(x=>x.from===t.id||x.to===t.id);
+  const result=run();
+  for(const x of before)if(!w.summer42?.includes(x))
+   record('pre-cancel44',t,null,{player:x.id,from:x.from,to:x.to,signing:x.signing,signed:x.day});
+  return result;
+ });
  wrap(market,'arrivePre42',(_,run)=>{
   const due=(w.summer42||[]).slice();
   const r=run();
   for(const o of due){
    const t=w.teams[o.to]||abroad.employer42(w,o.to);
    const p=t?.roster.find(x=>x.id===o.id);
-   record('pre-arrival',t,p,{player:o.id,prior:o.from,signed:o.day,registered:!!p,weekly:o.weekly,signing:o.signing,years:o.years,role:o.role});
+   const why=p?'registered':w.globe20?.retired?.some(x=>x[0]===o.id)?'retired':
+    !t||t.insolvent22?'employer':w.free.some(x=>x.id===o.id&&x.prior20?.club===o.from)?'linked':'registration';
+   record('pre-arrival',t,p,{player:o.id,to:o.to,prior:o.from,signed:o.day,registered:!!p,why,weekly:o.weekly,signing:o.signing,years:o.years,role:o.role});
   }
   return r;
  });
  wrap(market,'hold28',([,t,b],run)=>{
   const held=run();
+  const offer=held&&w.tenders28?.find(o=>o.id===b.p.id&&o.buyer===t.id);
+  if(offer&&!dates.has(offer))dates.set(offer,w.day);
   if(!b.seller){
    const d=b.deal;
    record('free-proposal',t,b.p,{...guide(b.p),opening:d.opening42,held,age:b.p.age,prior:b.p.prior20?.club,origin:b.p.origin42?.employer,weekly:d.weekly,signing:d.fee,role:d.role,years:d.years,
     due:held?w.tenders28?.find(o=>o.id===b.p.id&&o.buyer===t.id)?.due:undefined});
   }else{
    const d=b.deal;
-   record('transfer-proposal',t,b.p,{...guide(b.p),prior:b.seller.id,age:b.p.age,held,
+   record('transfer-proposal',t,b.p,{...guide(b.p),prior:b.seller.id,age:b.p.age,held,due:offer?.due,split:!!d.options20?.split,sellOn:b.sellOn,
     fee:b.fee,guaranteed:b.fee,weekly:d.weekly,opening:d.opening42,signing:d.fee,years:d.years,role:d.role});
   }
   return held;
@@ -228,7 +273,8 @@ export function observeDecisions(audit,w,dir){
   const r=run(),flows=w.foreignFlows42?.slice(mark)||[];
   for(const [id,bids] of Object.entries(Object.groupBy(due,o=>o.id))){
    const moved=flows.find(x=>x.id===id);
-   record('cross-resolution',null,null,{player:id,offers:bids,flow:moved??null});
+   record('cross-resolution',null,null,{player:id,offers:bids,flow:moved??null,
+    valid44:bids.map(b=>crossChecks.get(b)??{valid:false,reason:b.authorized?'not available':'no permission'})});
    if(moved&&w.teams[moved.club])track(w.teams[moved.club],'cross-market');
   }
   return r;

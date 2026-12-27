@@ -151,6 +151,29 @@ function signed20(p){
  return step+(parts.length?'<p class="muted">'+parts.join(' · ')+'</p>':'')
 }
 
+// An unanswered bid remains a scenario. Show only this club's own
+// written terms. A pending counter, loan or linked sale needs a new offer.
+function groupOffers44(w,t){
+ if(w.finished||w.custom||w.registered42===w.year||w.day>=modWorldCompetitions.cupDays[0])return '';
+ const list=t.id===w.club&&!w.unemployed20?w.offers:t.id===w.owner21?.active?t.offers22:null;
+ const offers=[];
+ for(const o of list||[]){
+  if(o.state!=='open'||o.expires<w.day||o.flags?.dependent)continue;
+  const seller=w.teams[o.owner],p=(seller?.roster||w.free).find(p=>p.id===o.id);
+  if(!p)continue;
+  offers.push({seller,p,fee:o.bid,deal:{willing:true,options20:o.flags,weekly:o.week17,fee:o.signing||0,years:o.years},
+    due:o.freeUntil42??o.transferUntil42??o.due});
+ }
+ if(!offers.length||modWorldCompetitions.registrationGap42(w,t)===0)return '';
+ const q=modWorldRecruitment.package44(w,t,offers);
+ const names=offers.map(x=>esc(x.p.name)+' · dag '+x.due).join(', ');
+ const detail=q.ids?'<p>Nu '+cash(q.fee)+' inclusief tekengeld · later '+cash(q.instalment)+
+   ' · extra loon '+cash(q.weekly)+' per week.</p><p>Ruimte na de eerste betaling op dag '+q.day+' <b>'+cash(q.room)+'</b>. '+
+   'Geraamde eindkas '+cash(q.cash)+'. Zonder deelname en bij tegenvallers '+cash(q.withoutEntry)+'.</p>':'';
+ return '<details class="entryCash43"><summary>'+ (offers.length===1?'Als het open bod slaagt':'Als alle '+offers.length+' open biedingen slagen')+'</summary>'+
+  '<p>'+names+'.</p>'+detail+'<p>'+esc(q.reason||'De gezamenlijke raming past binnen de huidige ruimte.')+
+  ' Alleen onvoorwaardelijke biedingen op de binnenlandse markt en vrije spelers. Geen akkoord of reservering. Bij een weigering kan deelname vervallen.</p></details>';
+}
 // Fixed for the open bid sheet. No proposed wage, fee or projected receipt
 // belongs in the club's existing short-term obligations.
 function shortTerm42(w,t){
@@ -207,7 +230,7 @@ function listen17(sheet,w,p,owner,years,refresh){
   const reason=closed?'Zijn club wil hem nu niet laten gaan zonder vervanger.':q.reason;
   const agent=modWorldDeals.agent28(w,t,p);
   sheet.querySelector('#sign28').placeholder=cash(modWorldDeals.proposal(w,t,p,w.teams[owner],+years.value,+role.value).fee);
-  const target=agent.offers?'Er ligt ook een ander voorstel. ':agent.interest.length?'Ook gevolgd door '+agent.interest.slice(0,3).map(id=>w.teams[id].name).join(', ')+'. ':'';
+  const target=agent.offers?'Er ligt ook een ander voorstel. ':agent.interest.length?'Ook gevolgd door '+agent.interest.slice(0,3).map(id=>w.teams[id]?.name||modWorldAbroad.employer42(w,id)?.name||id).join(', ')+'. ':'';
   const title=(cover?'De verkoper wil eerst een vervanger. Je kunt alvast bieden. ':'')+'Zaakwaarnemer · Hij hecht vooral aan '+agent.priority+'. '+target;
   const intro=q.renew?'':q.settled?'Hij zit goed en wil er financieel op vooruitgaan. ':q.need?'Hij staat open voor een nieuwe kans. ':'';
   msg.textContent=title+(reason||intro+'Hij vraagt '+cash(q.weekly)+' per week. Met deze rol verwacht hij gemiddeld '+Math.round(target17[q.role]*90)+' minuten per duel.');
@@ -448,5 +471,5 @@ function showCost(sheet,w,owner,p){
  }
 }
 
-return {loanChoice42,shortLoan42,returnDate42,bidClause42,shortTerm42,counterPlan42,optionPlan42,inputs27,bind27,read27,grade20,guess20,scouting20,knowledge20,flags20,signed20,contractControls,loanControls,showCost,terms17,listen17,mood17,request14,response14,projectedCash14,timingCost14};
+return {groupOffers44,loanChoice42,shortLoan42,returnDate42,bidClause42,shortTerm42,counterPlan42,optionPlan42,inputs27,bind27,read27,grade20,guess20,scouting20,knowledge20,flags20,signed20,contractControls,loanControls,showCost,terms17,listen17,mood17,request14,response14,projectedCash14,timingCost14};
 })();

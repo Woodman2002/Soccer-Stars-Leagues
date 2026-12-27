@@ -102,6 +102,7 @@ CHECK = """async original => {
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('checkpoint', type=Path)
+    parser.add_argument('--export',type=Path,help='Save the exact backup verified by Chromium')
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(dir=DIST) as temp, sync_playwright() as pw:
         directory = Path(temp)
@@ -124,6 +125,8 @@ def main():
                 body=js+f'\nwindow.storageForTest=module{store};'))
             page.goto(f'http://127.0.0.1:{server.server_port}/')
             print(json.dumps(page.evaluate(CHECK, json.loads(prepared.stdout))))
+            if args.export:
+                shutil.copyfile(directory/'record.dat',args.export)
         finally:
             browser.close()
             server.shutdown()

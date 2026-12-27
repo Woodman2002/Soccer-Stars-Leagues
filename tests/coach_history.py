@@ -21,9 +21,11 @@ console.log(JSON.stringify({seasons,cash:w.private21.cash,
  periods:w.hall32.spells.filter(s=>s.id==='me').map(s=>w.teams[s.c]?.name),seed:w.seed}));
 """
 
-def check(browser,source,folder):
+def check(browser,source,folder,export=None):
     backup=folder/'snapshot.json.gz'
     info=json.loads(check_output(['node','--input-type=module','-e',CONVERT,str(source),str(backup)]))
+    if export:
+        backup=export.resolve()
     print(info,flush=True)
     with install(browser,ZIP) as p:
         p.set_viewport_size(dict(width=384,height=854))
@@ -64,11 +66,12 @@ def check(browser,source,folder):
 if __name__=='__main__':
     parser=ArgumentParser()
     parser.add_argument('snapshots',type=Path,nargs='+')
+    parser.add_argument('--export',type=Path,help='Load the verified backup directly')
     args=parser.parse_args()
     with TemporaryDirectory(dir=DIST) as temp,sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=which('google-chrome') or which('chromium'))
         try:
             for src in args.snapshots:
-                check(browser,src,Path(temp))
+                check(browser,src,Path(temp),args.export)
         finally:
             browser.close()

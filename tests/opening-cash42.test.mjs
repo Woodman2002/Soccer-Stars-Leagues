@@ -140,37 +140,43 @@ test('Een openingsverlies kan met een werkelijke noodverkoop worden opgevangen, 
  assert.ok(!G.emergencySale(local,t,'stand'));
 });
 
-// Keep the club's liquid reserve equal in both income scenarios. With the
-// full opening reserve it could afford the player even after a weak season.
-const trialCash=3500;
-test('Een aangeboden termijncontract op de deadline geeft bij te groot risico geen vordering of betaling',()=>{
- const local=C.createWorld('c0',123),{c0:b,c1:s}=local.teams,p=s.roster.at(-1);
- local.day=26;b.cash=trialCash;
- // A weak season of actual gate receipts limits the player's confidence
- // in future pay even when the first instalment can be made in cash.
- b.ledger={leagueDates41:7,leagueNet41:600};
- const before=[b.cash,s.cash];
- assert.ok(M.offer(local,s.id,p.id,3245,3,0,undefined,undefined,{split:true}));
- M.settleOffers(local);
- assert.deepEqual([b.cash,s.cash],before);
- assert.match(local.news[0].msg,/zekerheid over de loonbetaling/);
- assert.equal(D.due20(local,b),0);
- assert.equal(local.globe20.bills.length,0);
-});
-
-test('Dezelfde termijntransfer kan wel met voldoende verwachte reguliere kaartverkoop',()=>{
- const local=C.createWorld('c0',123),{c0:b,c1:s}=local.teams,p=s.roster.at(-1);
- local.day=26;b.cash=trialCash;
- const before=[b.cash,s.cash],fee=3245,first=Math.ceil(fee/2);
- assert.ok(F.gatePlan41(local,b)>600);
- assert.ok(M.offer(local,s.id,p.id,fee,3,0,undefined,undefined,{split:true}));
- M.settleOffers(local);
- assert.ok(b.roster.includes(p)&&!s.roster.includes(p));
- assert.deepEqual([b.cash,s.cash],[before[0]-first-b.flows.fees,before[1]+first]);
- assert.equal(D.due20(local,b),fee-first);
- assert.equal(local.globe20.bills.length,1);
- assert.equal(local.globe20.bills[0].year,local.year+1);
-});
+// The former €3.5m case closes both seasons above zero at ordinary
+// gate income, but the second instalment is payable before that income.
+// A separate pair holds the club's cash at €4.7m in both gate scenarios.
+for(const trialCash of [3500,4700])for(const weakGate of [false,true]){
+ const accepted=trialCash===4700&&!weakGate;
+ test('Termijncontract op de deadline bij €'+trialCash+'k en '+(weakGate?'zwakke':'reguliere')+
+  ' recette · '+(accepted?'één betaling en vordering':'geen betaling of vordering'),()=>{
+  const local=C.createWorld('c0',123),{c0:b,c1:s}=local.teams,p=s.roster.at(-1);
+  local.day=26;b.cash=trialCash;
+  if(weakGate)b.ledger={leagueDates41:7,leagueNet41:600};
+  const before=[b.cash,s.cash],fee=3245,first=Math.ceil(fee/2),later=fee-first;
+  assert.equal(F.gatePlan41(local,b)>600,!weakGate);
+  assert.ok(M.offer(local,s.id,p.id,fee,3,0,undefined,undefined,{split:true}));
+  const bid=local.offers[0];
+  const plan=F.commitment42(local,b,p,{years:bid.years,weekly:bid.week17,fee:first+bid.signing,instalment:later});
+  assert.equal(plan.rows[1].dayOne44,F.round9(plan.rows[0].cash-later-F.licenceCost42));
+  assert.equal(plan.ok,accepted);
+  assert.equal(plan.rows[1].dayOne44>=0,accepted);
+  if(!weakGate||trialCash===4700)assert.ok(plan.rows[1].cash>0);
+  else assert.ok(plan.rows[1].cash<0);
+  if(!accepted&&plan.rows[1].cash>0)assert.match(plan.reason,/dag 1 van seizoen 2/);
+  M.settleOffers(local);
+  if(!accepted){
+   assert.ok(!b.roster.includes(p)&&s.roster.includes(p));
+   assert.deepEqual([b.cash,s.cash],before);
+   assert.match(local.news[0].msg,/zekerheid over de loonbetaling/);
+   assert.equal(D.due20(local,b),0);
+   assert.equal(local.globe20.bills.length,0);
+   return;
+  }
+  assert.ok(b.roster.includes(p)&&!s.roster.includes(p));
+  assert.deepEqual([b.cash,s.cash],[before[0]-first-b.flows.fees,before[1]+first]);
+  assert.equal(D.due20(local,b),later);
+  assert.equal(local.globe20.bills.length,1);
+  assert.equal(local.globe20.bills[0].year,local.year+1);
+ });
+}
 
 test('De uitspraak verwijst naar de daadwerkelijk vrijgevallen plaats, ook twee competities verder',()=>{
  for(const reverse of [false,true]){

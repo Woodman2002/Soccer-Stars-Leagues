@@ -63,9 +63,55 @@ function restartSave10(w){
  modWorldLicence.openRestarts43(w);
  return w;
 }
-const read=key=>request('readonly',s=>s.get(key)).then(unpack20).then(restartSave10);
+// Keep the window's last observed revision out of the football world and
+// exports. Read it with the career, then compare and write in ONE transaction.
+// Workers return a different object, so the key is the local career ID.
+const revisions44=new Map();
+async function read(key){
+ if(!key.startsWith('ssl-'))return request('readonly',s=>s.get(key));
+ const db=await database();
+ const [stored,revision]=await new Promise((resolve,reject)=>{
+  const tx=db.transaction('records','readonly'),s=tx.objectStore('records');
+  const data=s.get(key),meta=s.get('meta/'+key);
+  tx.oncomplete=()=>resolve([data.result,meta.result?.revision44??0]);
+  tx.onabort=()=>reject(tx.error||Error('Laden mislukt'));
+ });
+ const result=restartSave10(await unpack20(stored));
+ if(result)revisions44.set(key,revision);
+ return result;
+}
+async function commit44(id,write){
+ const db=await database();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('records','readwrite'),s=tx.objectStore('records');
+  const meta=s.get('meta/'+id);
+  let next,error;
+  meta.onsuccess=()=>{
+   const previous=meta.result?.revision44??0;
+   if((meta.result?previous:undefined)!==revisions44.get(id)){
+    error=Error('Deze carrière is in een ander venster gewijzigd of verwijderd. Herlaad het spel om verder te gaan.');
+    tx.abort();return;
+   }
+   next=previous+1;
+   try{
+    const summary=write(s,meta.result);
+    s.put({...summary,revision44:next},'meta/'+id);
+   }catch(e){error=e;tx.abort()}
+  };
+  tx.oncomplete=()=>{revisions44.set(id,next);resolve()};
+  tx.onabort=()=>reject(error||tx.error||Error('Opslaan mislukt'));
+ });
+}
 const keys=()=>request('readonly',s=>s.getAllKeys());
-const put=(key,value)=>request('readwrite',s=>s.put(value,key));
+function put(key,value){
+ if(!key.startsWith('match/ssl-'))return request('readwrite',s=>s.put(value,key));
+ const id=key.slice(6);
+ return commit44(id,(s,meta)=>{
+  if(!meta)throw Error('Carrière ontbreekt. Herlaad het spel.');
+  s.put(value,key);
+  return meta;
+ });
+}
 const remove=key=>request('readwrite',s=>s.delete(key));
 const finite=Number.isFinite;
 const whole=Number.isInteger;
@@ -212,9 +258,11 @@ function validProjects(w,teams){
    if(!whole(g.seats)||g.seats<1||g.seats>modWorldFacilities.maxSeats||![-1,0,1].includes(g.mode)||
      g.service42!=null&&(!g.stand?.purchased42||g.right42||!fee(g.service42))||
      g.rent42!=null&&(!g.right42||!fee(g.rent42)||g.rent42<=0)||
+     g.exit44!=null&&(!fee(g.exit44)||g.exit44<=0||
+       g.exit44!==modWorldFinance.round9(g.rent42?g.rent42-.055*g.right42:g.service42||0))||
      g.letting42!=null&&(!natural10(g.letting42.year)||g.letting42.year>w.year||!fee(g.letting42.rate)||
        !fee(g.letting42.start)||!fee(g.letting42.end)||g.letting42.start>g.letting42.end||g.letting42.end>1||
-       typeof g.letting42.pending!=='boolean')||
+       typeof g.letting42.pending!=='boolean'||g.letting42.independent44!=null&&typeof g.letting42.independent44!=='boolean')||
      g.desk42!=null&&(!natural10(g.desk42.year)||g.desk42.year>w.year||!natural10(g.desk42.dates)||!fee(g.desk42.limit)||
        typeof g.desk42.eligible!=='boolean'||typeof g.desk42.confirmed!=='boolean'||
        (g.desk42.payLimit!=null||g.desk42.invoices!=null)&&(!g.desk42.eligible||!g.desk42.confirmed||
@@ -228,7 +276,7 @@ function validProjects(w,teams){
      g.markets!=null&&(!Array.isArray(g.markets)||g.markets.length>14||!g.markets.every(r=>Array.isArray(r)&&r.length===4&&
        natural10(r[0])&&r[0]<=w.year&&natural10(r[1])&&natural10(r[2])&&finite(r[3])))||
      g.history!=null&&(!Array.isArray(g.history)||!g.history.every(x=>Array.isArray(x)&&natural10(x[0])&&Object.hasOwn(levels,x[1])&&
-       ['sale','cancel','upgrade','part','renew','section','tier'].includes(x[2])&&x.slice(3).every(finite))))return false;
+       ['service','sale','cancel','upgrade','part','renew','section','tier'].includes(x[2])&&x.slice(3).every(finite))))return false;
    if(!b)return !t.parallel37;
    const today=epoch16(w)/86400000+w.day;
    const validJob=j=>{
@@ -405,7 +453,7 @@ function validWorld(w){
  if(!teams.every(t=>t&&w.teams[t.id]===t&&/^c[0-9]+$/.test(t.id)&&typeof t.name==='string'&&whole(t.division)&&
  t.division>=0&&t.division<=4&&finite(t.manager)&&finite(t.prestige)&&finite(t.cash)&&Array.isArray(t.roster)&&
  (!w.custom||t.roster.length>=5)&&t.roster.length<=99&&
- (!t.intake14||natural10(t.intake14.year)&&Array.isArray(t.intake14.players)&&t.intake14.players.every(p=>validPlayer(p)&&p.contract>=1&&p.week17>0&&!p.loan&&(!p.race29||Number.isInteger(p.race29.due)&&p.race29.due>0&&p.race29.due<=end16(w)&&Array.isArray(p.race29.offers)&&new Set(p.race29.offers.map(o=>o.club)).size===p.race29.offers.length&&p.race29.offers.every(o=>(w.teams[o.club]||modWorldAbroad.employer42(w,o.club))&&[1,2,3,4].includes(o.years)&&Number.isFinite(o.weekly)&&o.weekly>0&&o.weekly<=100000))))&&t.roster.every(validPlayer)))return false;
+ (!t.intake14||natural10(t.intake14.year)&&Array.isArray(t.intake14.players)&&t.intake14.players.every(p=>validPlayer(p)&&p.contract>=1&&p.week17>0&&!p.loan&&(!p.race29||Number.isInteger(p.race29.due)&&p.race29.due>=0&&p.race29.due<=end16(w)&&Array.isArray(p.race29.offers)&&new Set(p.race29.offers.map(o=>o.club)).size===p.race29.offers.length&&p.race29.offers.every(o=>(w.teams[o.club]||modWorldAbroad.employer42(w,o.club))&&[1,2,3,4].includes(o.years)&&Number.isFinite(o.weekly)&&o.weekly>0&&o.weekly<=100000))))&&t.roster.every(validPlayer)))return false;
  if(w.youthReply42!=null){
   if(w.custom||w.finished||!Array.isArray(w.youthReply42)||!w.youthReply42.length)return false;
   const pending=new Set();
@@ -464,6 +512,17 @@ function validWorld(w){
    typeof b.authorized!=='boolean'||!(b.loan?[0,.5,.75,1]:[1]).includes(b.share)||
    !(w.teams[b.from]&&modWorldAbroad.employer42(w,b.to)||(w.teams[b.to]||b.to!==b.from&&!b.loan&&modWorldAbroad.employer42(w,b.to))&&modWorldAbroad.employer42(w,b.from)))))return false;
  const reserved=new Map();
+ for(const n of Object.values(w.globe20?.nations||{})){
+  if(n?.depth21!=null&&!Array.isArray(n.depth21))return false;
+  for(const p of n?.depth21||[])if(p?.loan){
+   const l=p.loan,c=p.sellOn;
+   if(!n.employer42||p.young42||p.contract<2||!l.outside42||l.abroad44!==true||!Object.hasOwn(w.teams,l.owner)||
+      l.year!==w.year||!natural10(l.start)||l.start>w.day||l.start>26||!safe28(l.fee)||![0,.5,.75,1].includes(l.share)||
+      l.option!==null||l.must28||l.purchase42||l.agreed17||l.pact27||l.end42!=null||l.paused17?.club!==l.owner||
+      c&&(![10,20].includes(c.percent)||!natural10(c.price)||!Object.hasOwn(w.teams,c.club)||c.holder!==l.owner))return false;
+   reserved.set(l.owner,(reserved.get(l.owner)||0)+1);
+  }
+ }
  for(const t of teams)for(const p of t.roster){
   const c=p.sellOn;
   if(c&&(![10,20].includes(c.percent)||!whole(c.price)||c.price<0||!Object.hasOwn(w.teams,c.club)||c.holder!==(p.loan?.owner||t.id)))return false;
@@ -499,7 +558,7 @@ function validWorld(w){
      !amount12(t.education42)||!amount12(t.reach42)||!t.intake14||t.roster!=null&&t.roster!==n.depth21))return false;
    if(!Array.isArray(n.depth21))return false;
    for(const p of n.depth21){
-    if(!validPlayer(p)||typeof p.id!=='string'||active.has(p.id)||p.loan||
+    if(!validPlayer(p)||typeof p.id!=='string'||active.has(p.id)||p.loan&&!p.loan.abroad44||
       t&&(!natural10(p.contract)||p.young42&&p.contract>0))return false;
     active.add(p.id);
    }
@@ -579,10 +638,11 @@ function importBackup(data,newId){
 async function saveWorld(w,clearMatch=false,match=null){
  w=modWorldDeals.world42(w);
  const packed=await pack20(w);
- return request('readwrite',s=>{
-  s.put(packed,w.id);s.put({...modUiLanding.summary31(w),id:w.id,club:modWorldDeals.ownerOnly21(w)?'Eigenaar · '+w.teams[w.owner21.active].name:w.unemployed20?'Zonder club':w.teams[w.club].name,year:w.year,custom:!!w.custom,updated:Date.now()},'meta/'+w.id);
+ return commit44(w.id,s=>{
+  s.put(packed,w.id);
   if(clearMatch)s.delete('match/'+w.id);
   else if(match)s.put(match,'match/'+w.id);
+  return {...modUiLanding.summary31(w),id:w.id,club:modWorldDeals.ownerOnly21(w)?'Eigenaar · '+w.teams[w.owner21.active].name:w.unemployed20?'Zonder club':w.teams[w.club].name,year:w.year,custom:!!w.custom,updated:Date.now()};
  });
 }
 function deleteWorld(id){return request('readwrite',s=>{s.delete(id);s.delete('meta/'+id);s.delete('match/'+id)})}

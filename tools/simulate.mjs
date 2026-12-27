@@ -4,6 +4,7 @@ import {copyFileSync,readFileSync, writeFileSync, mkdtempSync, unlinkSync,
 import {spawnSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
+import {gzipSync} from 'node:zlib';
 import {serialize, deserialize} from 'node:v8';
 import {parseArgs} from 'node:util';
 import assert from 'node:assert/strict';
@@ -14,7 +15,7 @@ import {cashSnapshot,marketSnapshot,season} from './season-audit.mjs';
 import {roundPool} from './round-pool.mjs';
 
 const {values:arg} = parseArgs({options:{
-  seed:{type:'string', default:'123'}, seasons:{type:'string', default:'1'},
+  observer:{type:'boolean'}, seed:{type:'string', default:'123'}, seasons:{type:'string', default:'1'},
   half:{type:'string'}, workers:{type:'string'}, steps:{type:'string'}, resume:{type:'boolean'}, audit:{type:'boolean'}, decisions:{type:'boolean'}, initial:{type:'string'}
 }});
 function number(key) {
@@ -46,7 +47,7 @@ globalThis.self = {};
 // Expose the same validation module as the browser for the optional audit.
 // Supply references to shared modules only, without booting the UI in Node.
 function diagnostics(){
-  const refs=['world/competitions.js','world/licence.js','world/abroad.js','world/market.js','world/prices.js','world/recruitment.js','world/loans.js','core/players.js','core/match-stats.js','core/formations.js','world/deals.js','world/finance.js','world/facilities.js','world/coach-talk.js','world/coach-finance.js','world/player-dialogue.js','world/tactics.js','world/jobs.js'];
+  const refs=['world/international.js','world/international-duty.js','world/competitions.js','world/licence.js','world/abroad.js','world/market.js','world/prices.js','world/recruitment.js','world/loans.js','core/players.js','core/match-stats.js','core/formations.js','world/deals.js','world/finance.js','world/facilities.js','world/coach-talk.js','world/coach-finance.js','world/player-dialogue.js','world/tactics.js','world/jobs.js'];
   const aliases=refs.map(path=>{
     const i=modules.indexOf(path);
     assert(i>=0,path);
@@ -54,7 +55,7 @@ function diagnostics(){
     return 'const mod'+id+'=module'+i+';';
   });
   return '\n'+aliases.join('\n')+'\n'+readFileSync('src/world/storage.js','utf8')+
-    '\nexport const audit={competitions:modWorldCompetitions,licence:modWorldLicence,abroad:modWorldAbroad,market:modWorldMarket,youth:talent29,deals:modWorldDeals,loans:modWorldLoans,prices:modWorldPrices,recruitment:modWorldRecruitment,jobs:modWorldJobs,tactics:modWorldTactics,players:modCorePlayers,finance:modWorldFinance,storage:modWorldStorage};';
+    '\nexport const audit={international:modWorldInternational,duty:modWorldInternationalDuty,competitions:modWorldCompetitions,licence:modWorldLicence,abroad:modWorldAbroad,market:modWorldMarket,youth:talent29,deals:modWorldDeals,loans:modWorldLoans,prices:modWorldPrices,recruitment:modWorldRecruitment,jobs:modWorldJobs,tactics:modWorldTactics,players:modCorePlayers,finance:modWorldFinance,facilities:modWorldFacilities,storage:modWorldStorage};';
 }
 const auditCode=arg.audit?diagnostics():'';
 writeFileSync(entry, code + '\nexport default module' + i + ';\n'+auditCode);
@@ -75,12 +76,18 @@ if (arg.resume) {
   roundBuild??=saved.roundBuild;
   w = saved.w;priorLineups=saved.lineups;
 } else {
-  w = arg.initial?deserialize(readFileSync(arg.initial)).w:career.createWorld('c0', seed);
+  w = arg.initial?deserialize(readFileSync(arg.initial)).w:career.createWorld(arg.observer?null:'c0', seed);
   assert.equal(w.year,1);assert.equal(w.day,0);assert.equal(w.seed,seed);
   if (half) w.perHalf = half;
+  if(arg.observer)w.exact=true;
 }
 const observer=arg.decisions&&observeDecisions(audit,w,dir);
 const continuity=arg.decisions&&observeContinuity(audit,w,dir);
+if(arg.observer){
+ assert(arg.audit && arg.decisions && !arg.initial && w.exact && w.unemployed20 && !w.owner21?.active && !w.coach);
+ assert(Object.values(w.teams).every(t=>!audit.deals.controls42(w,t.id)));
+}
+const observedPlayers=arg.decisions&&arg.observer&&(await import('./players44-audit.mjs')).observePlayers44(audit,w,dir);
 const lineups=audit&&observeLineups(audit,priorLineups);
 // The regular career has no user-founded teams. A regional applicant
 // may join when there is no eligible successor. Verify each identity
@@ -107,7 +114,7 @@ function checkClubs() {
 checkClubs();
 if(audit)assert(audit.storage.validWorld(w),'Ongeldige beginwereld bij de seizoenscontrole');
 assert(w.year <= seasons, 'Doel al bereikt. Verhoog --seasons voor een vervolg.');
-console.log(JSON.stringify({build, seed, seasons, perHalf:w.perHalf, clubs:count, node:process.versions.node,workers:pool?.size,roundBuild}));
+console.log(JSON.stringify({build, seed, seasons, perHalf:w.perHalf, exact:w.exact,role:w.unemployed20?"vrij":w.club, clubs:count, node:process.versions.node,workers:pool?.size,roundBuild}));
 try {
 while (w.year <= seasons && steps-- > 0) {
   const start = performance.now(), day = w.day, year = w.year;
@@ -115,13 +122,30 @@ while (w.year <= seasons && steps-- > 0) {
   let roundMs=0,batched=0;
   async function measureBatch(matches){
     const stamp=performance.now();
+    if(arg.observer)assert(matches.every(m=>!m.quick13));
     const results=await pool.batch(matches);
     roundMs+=performance.now()-stamp;batched+=matches.length;
     return results;
   }
   if(audit&&day===0&&(year===1||arg.resume))marketSnapshot(w,audit,dir,build,'opening');
-  const options={until:day+13,stop:false};
+  function checkpoint44(){
+    // Read-only replay inputs. Include the whole context, not only the distressed club.
+    const save=serialize({build,roundBuild,seed,half,node:process.versions.node,w});
+    writeFileSync(dir+'/before-'+w.year+'-'+w.day+(w.finished?'-close':'')+'.v8.gz',gzipSync(save,{level:1}),{flag:'wx'});
+  }
+  if(arg.observer){
+    assert(w.exact && w.unemployed20 && !w.owner21?.active && !w.coach && w.perHalf===half);
+    assert(Object.values(w.teams).every(t=>!audit.deals.controls42(w,t.id)));
+    checkpoint44();
+  }
   const advance=async opt=>pool?career.advanceInBatches(w,opt,measureBatch):career.advance(w,opt);
+  const options={until:day+13,stop:false};
+  if(arg.observer)for(const d of [17,26,86,164,172]){
+    if(day<d&&options.until>=d){
+      await advance({...options,until:d-1});
+      if(!w.finished)checkpoint44();
+    }
+  }
   if(audit&&day<=26&&options.until>=26){
     await advance({...options,until:26});
     assert.equal(w.day,27);
@@ -129,7 +153,7 @@ while (w.year <= seasons && steps-- > 0) {
   }
   if(w.day<=options.until)await advance(options);
   if(w.finished)continuity?.record('before-close');
-  continuity?.flush();
+  continuity?.flush();observedPlayers?.flush?.();
   if(observer)observer.close(w.finished?'last-match':'checkpoint');
   assert(w.finished || w.day > day, 'Kalender staat stil');
   if(audit&&day<=26&&w.day>26)marketSnapshot(w,audit,dir,build,'after-window');
@@ -140,7 +164,9 @@ while (w.year <= seasons && steps-- > 0) {
     scores:hash(JSON.stringify(played.map(f=>[f.id,f.h,f.a,f.sc,f.winner]))),
     moves:w.moves, youth:w.youth, retired:w.retired};
   if (w.finished) {
+    if(arg.observer)checkpoint44();
     assert.equal(played.length, w.fixtures.length);
+    if(arg.observer)assert(played.every(f=>!f.quick13));
     if(audit){
       const metrics=season(w,audit,dir,build);
       summary.lineups=lineups.finish(w,dir,build);
@@ -150,7 +176,7 @@ while (w.year <= seasons && steps-- > 0) {
     if(audit)marketSnapshot(w,audit,dir,build,'last-match');
     assert(career.newSeason(w) && w.year === year+1 && w.history[0].year === year);
     if(observer)observer.close('annual');
-    continuity?.record('opening');continuity?.flush();
+    continuity?.record('opening');continuity?.flush();observedPlayers?.flush?.();
     if(audit){
       // The annual contract review and retirement decisions happen after the last match.
       summary.cash=cashSnapshot(w,dir,build);

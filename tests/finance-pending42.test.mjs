@@ -8,6 +8,9 @@ function state(){
  assert.equal(t.division,4);
  const five=t.roster.splice(0,5),p=w.free[0];
  Object.assign(t,{pending22:true,roster:[],cash:0,licenceYear9:w.year});
+ // Isolate participation rights from any independently contracted room hire.
+ t.absent9=[...new Set([...(t.absent9||[]),'commerce'])];
+ t.site37.letting42.rate=0;
  t.board20.risk=1;
  w.fixtures=w.fixtures.filter(f=>f.h!==t.id&&f.a!==t.id);
  w.day=T.cupDays[0]-1;
@@ -23,7 +26,10 @@ test('Herstart tot en met de laatste inschrijfdag. Mogelijke rechten na extra la
  const open=check(),room=F.wagePlan10(w,t).admission;
  assert.equal(current.income,0);
  assert.equal(room,F.round9(entered.income-entered.operating+current.operating));
- assert.ok(room>0&&open.ok&&open.rows[0].cash>0&&open.rows[0].downside<0);
+ // An unregistered team cannot budget a full entry after one of five offers.
+ assert.ok(room>0&&!open.ok&&open.rows[0].cash<0&&open.rows[0].downside<0);
+ assert.equal(open.rows[0].income,0);
+ assert.equal(open.rows[0].registration42.missing,4);
  assert.equal(F.budgetForecast(w,t).income,0);
  assert.equal(open.today,t.cash);
  assert.equal(F.wagePlan10(w,t).outlook.current,0);

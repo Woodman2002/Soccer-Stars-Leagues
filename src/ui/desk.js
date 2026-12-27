@@ -22,6 +22,13 @@ function decision21(w,n){
  if(n.year!==w.year)return null;
  const txt=n.msg,offer=w.incoming,invite=w.invitation,job=w.jobOffer;
  const clubName=id=>w.teams[id]?.name||name(id);
+ if(n.loan27?.[4]){
+  const [id,club,start,tenant,by]=n.loan27,t=w.teams[tenant];
+  const p=t?.roster.find(x=>x.id===id&&x.loan?.start===start);
+  const proposal=p&&modWorldLoans.invitation44(w,t,p,3-by);
+  if(proposal&&proposal.day===n.day&&club===(by===1?t.id:p.loan.owner))
+   return {type:'loan',id:by===1?p.loan.owner:t.id,until:proposal.until};
+ }
  if(trainerInvite(txt)){
   const r=modWorldCoachTalk.active(w).find(x=>x.due===n.day&&
    (txt.startsWith(clubName(x.id)+' nodigt je uit')||x.id===w.club&&txt.startsWith('Het bestuur nodigt je uit')));
@@ -96,7 +103,8 @@ function letter(w,n){
  else if(current&&n.msg.includes('Scoutingrapport'))action=btn('go15:Scout:Rapporten','Bekijk rapport');
  else if(current&&n.loan27){
   const [id,club,start]=n.loan27;
-  if(modWorldLoans.controlled27(w,club)&&w.teams[club]?.roster.some(p=>p.id===id&&p.loan?.start===start))
+  if(active?.type==='loan')action=btn('contract27:'+esc(id)+':'+esc(club),'Voorstel bekijken','primary');
+  else if(!n.loan27[4]&&modWorldLoans.controlled27(w,club)&&w.teams[club]?.roster.some(p=>p.id===id&&p.loan?.start===start))
    action=btn('contract27:'+esc(id)+':'+esc(club),'Reageer op de verhuurder','primary');
   else action=btn('story20:'+esc(id),'Bekijk de loopbaan');
  }
@@ -185,8 +193,8 @@ function reportHTML(w,t){
   ['Eigen vermogen en dividend',(ledger.ownerCapital21||0)+(ledger.dividend21||0)],['Overig',ledger.other||0],['Eindkas',ledger.closing]
  ].filter(([label,n])=>Number.isFinite(n)))+departmentNote35(ledger)+'</section>';
  const wages=t.roster.map(p=>[p.name,wage(p)*(p.loan?.share??1)]);
- for(const other of Object.values(w.teams))for(const p of other.roster){
-  if(p.loan?.owner===t.id)wages.push([p.name+' · uitgeleend',wage(p)*(1-(p.loan.share??1))]);
+ for(const p of modWorldLoans.onLoan22(w,t)){
+  wages.push([p.name+' · uitgeleend',wage(p)*(1-(p.loan.share??1))]);
  }
  const d=modWorldFinance.debt10(w,t);
  const credit=d.principal||d.overdraft||d.service||d.overdraftInterest?'<section><h2>Clubkrediet</h2>'+table([['Lening nu',d.principal],['Roodstand nu',d.overdraft],['Roodstandsrente dit jaar',d.overdraftInterest],...d.schedule.map(x=>['S'+x.year+' · '+cash(x.due)+' aflossing + '+cash(x.interest)+' rente',x.due+x.interest]),['Totale leenrente bij dit schema',d.schedule.reduce((s,x)=>s+x.interest,0)]])+'<p>Raming zonder extra aflossingen. De kasprognose bevat al de rente en aflossing van dit seizoen.</p></section>':'';

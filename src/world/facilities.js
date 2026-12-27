@@ -37,7 +37,7 @@ function supportOffer(w,t,k,mode){
  const future=round(extra+committed(w,next,true)-committed(w,t,true));
  const change=modWorldFinance.round9(departmentCost(next,k,n,w)-departmentCost(t,k,n,w)+committed(w,next)-committed(w,t));
  const reason=w.finished||w.day>=end16(w)||modWorldFinance.closed11(w,t)?'Seizoen afgesloten':
-  t.insolvent22||t.pending22&&!modWorldTraining.preparing42(w,t)||t.withdrawn22===w.year?'Club niet actief':
+  t.insolvent22||t.pending22&&extra>=0&&!modWorldTraining.preparing42(w,t)||t.withdrawn22===w.year?'Club niet actief':
   previous===mode?'Huidige keuze':t.support35?.[k]?.year===w.year?'Volgend seizoen weer aanpasbaar':
   extra>0?modWorldLicence.permit11(w,t,'project',0,Math.max(extra,future)).reason:'';
  return {state,annual,extra,change,reason};
@@ -49,7 +49,7 @@ function setSupport(w,t,k,mode){
  return true;
 }
 function reviewSupport(w,t){
- if(w.custom||t.policy21||t.id===w.club&&!w.unemployed20||!t.board20||t.insolvent22||t.pending22||w.day!==20)return;
+ if(w.custom||t.policy21||t.id===w.club&&!w.unemployed20||!t.board20||t.insolvent22||w.day!==20)return;
  const b=t.board20,group=talent29.list(w,t);
  const hurt=t.roster.filter(p=>p.injuredUntil>w.day||modWorldTraining.health21.read(w,p).rehab).length;
  const needs={academy:b.youth*.65+modWorldDeals.staff20(t).youth/400+Math.min(.2,group.length*.03),
@@ -480,6 +480,9 @@ function saleTerms11(w,t,k,p=buildingProposal(w,t,k)){
  if(k==='stand'){
   terms.rebuild42=rebuild42(t,p.sale);
   terms.rent42=rent42;
+  // Only new contracts include the operator's agreed early termination
+  // option. Charge a full annual service fee, separate from ground rent.
+  terms.exit44=round(rent42-.055*p.sale);
   terms.support42=reaction42(t,unpaid-t.cash,p.sale);
   // The shared desk may already pay part of the capacity charge. Compare
   // the two full-year bills, keeping past accruals and annual rent separate.
@@ -488,6 +491,37 @@ function saleTerms11(w,t,k,p=buildingProposal(w,t,k)){
   terms.operations42=count===seats(t)?0:round(operating(t)-operating({...t,site37:{...t.site37,seats:count}}));
  }
  return terms;
+}
+function serviceTerms44(w,t){
+ const g=t?.site37,F=modWorldFinance;
+ if(!g?.exit44||w.custom||t.insolvent22||t.withdrawn22===w.year)return null;
+ const fee=g.exit44,rent=round(.055*(g.right42||0));
+ if(fee!==round(g.rent42?g.rent42-rent:g.service42||0))return null;
+ const next={...t,site37:{...g,rent42:rent,service42:0}};
+ const saving=round(expense(t,'stand')-expense(next,'stand'));
+ const remaining=round((1-modWorldDeals.portion11(w))*saving);
+ const pay=F.shortTerm42(w,t);
+ const free=round(t.cash-F.dueNow42(w,t)-pay.total);
+ const reason=w.finished||w.day>=end16(w)||F.closed11(w,t)?'Seizoen afgesloten':
+  job(t,'stand')?'Wacht op de oplevering van het stadion':
+  !(saving>0)?'Het onderhoud dekt de service al':
+  free<fee?'Onvoldoende kas na reservering voor termijnen en de eerstvolgende loonbetaling':
+  modWorldLicence.permit11(w,t,'project',fee,-saving).reason;
+ return {fee,rent,saving,remaining,free,reason};
+}
+function endService44(w,t){
+ const p=serviceTerms44(w,t);
+ if(!p||p.reason)return false;
+ const g=t.site37;
+ change(w,t,()=>{
+  if(g.rent42)g.rent42=p.rent;
+  delete g.exit44;delete g.service42;
+ });
+ t.cash=round(t.cash-p.fee);
+ flow(t,'clubEvents',-p.fee);
+ flow(t,'serviceExit44',p.fee); // memo only, included above
+ log(w,t,'stand','service',p.fee);
+ return true;
 }
 function saleNeed42(w,t){
  const F=modWorldFinance,pay=F.shortTerm42(w,t);
@@ -508,7 +542,7 @@ function emergencySale(w,t,k,remove=0,voluntary=false){
   if(k==='academy')t.academy=0;else t.facilities[k]=0;
   g[k]={state:88,age:4,book:0,base:p.base};
   if(k==='stand'){
-   g.seats=Math.min(old,3000);g.source='spel';g.moved=true;g.right42=p.sale;g.rent42=p.rent42;delete g.service42;
+   g.seats=Math.min(old,3000);g.source='spel';g.moved=true;g.right42=p.sale;g.rent42=p.rent42;g.exit44=p.exit44;delete g.service42;
    if(g.letting42?.year===w.year)g.letting42.end=Math.max(g.letting42.start,modWorldDeals.portion11(w));
    t.support20=(t.support20??50)-p.support42.loss;
   }
@@ -542,7 +576,7 @@ function recover(w,t,early=false,pending=0){
  // for its new running costs once and its lost receipts separately.
  const plan=saleNeed42(local,t);
  const candidates=kinds.map(k=>{
-  const quote=saleTerms11(local,t,k);
+  const quote=modWorldFacilities.saleTerms11(local,t,k);
   if(!quote)return null;
   const amount=quote.sale;
   const saving=quote.saving+(quote.operations42||0);
@@ -576,7 +610,7 @@ function recover(w,t,early=false,pending=0){
   if(!best||damage<best.damage)best={choice,damage};
  }
  if(best){
-  for(const x of best.choice)if(need()>0)emergencySale(local,t,x.k);
+  for(const x of best.choice)if(need()>0)modWorldFacilities.emergencySale(local,t,x.k);
   return;
  }
  // Give a pending decision time if it could preserve the ground. It
@@ -586,7 +620,7 @@ function recover(w,t,early=false,pending=0){
  if(early&&pending>0&&possible>=shortage)return;
  const move=candidates.find(x=>x.k==='stand'&&x.amount>=shortage);
  const action=move||candidates[0];
- if(action)emergencySale(local,t,action.k);
+ if(action)modWorldFacilities.emergencySale(local,t,action.k);
 }
 // First credit review, before registration. A board may give genuine
 // negotiations or expected ticket receipts time, but neither counts as
@@ -710,13 +744,13 @@ function estimate(w,t,p,demandScale=1){
 const outlookYears=b=>5+9*b.patience+4*b.investment;
 const horizon37=(t,p)=>Math.max(1,outlookYears(t.board20)*(p.kind==='stand'?1.75:1)-p.days/365);
 function considerBuilding(w,t,tables=new Map()){
- if(w.custom||t.insolvent22||!t.board20||t.policy21||t.pending22)return;
+ if(w.custom||t.insolvent22||!t.board20||t.policy21||modWorldFinance.human9(w,t))return;
  if(w.day===20)reviewSupport(w,t);
  const g=openSite(t),b=t.board20;
  if(g.decision===w.year*1000+w.day)return;
  g.decision=w.year*1000+w.day;
  let report=modWorldLicence.report11(w,t);
- if(report.shortfall&&(report.arrears||report.uncovered||t.licence?.years)){
+ if(!t.pending22&&report.shortfall&&(report.arrears||report.uncovered||t.licence?.years)){
   recover(w,t);report=modWorldLicence.report11(w,t);
  }
  const past=t.ledger,last=t.crowds9?.at(-1);
@@ -738,9 +772,15 @@ function considerBuilding(w,t,tables=new Map()){
  if(w.day===20){
   const protect=g.medical.state<72||g.training.state<75||g.stand.age>25;
   const previous=t.facilities.maintenance;
-  setPolicy(w,t,free<0||report.arrears?-1:protect&&surplus>previous*.45&&b.investment+b.patience>1?1:0);
+  setPolicy(w,t,free<0||report.arrears?-1:t.pending22?g.mode:protect&&surplus>previous*.45&&b.investment+b.patience>1?1:0);
   if(t.facilities.maintenance>previous)free-=t.facilities.maintenance-previous;
  }
+ // Compare the signed option with keeping cash in reserve. The board may
+ // prefer retaining the contract, especially once upkeep counts towards it.
+ const exit=modWorldFacilities.serviceTerms44(w,t);
+ if(exit&&!exit.reason&&exit.fee<free*(.3+.6*b.risk)&&
+    exit.fee<exit.saving*(outlookYears(b)-1)+exit.remaining&&modWorldFacilities.endService44(w,t))return;
+ if(t.pending22)return;
  // An owner can cover an up-front gap from private savings. The club
  // must still support the running costs and retain its operating buffer.
  const backing=modWorldFinance.privateRoom42(w,t);
@@ -808,6 +848,6 @@ function considerBuilding(w,t,tables=new Map()){
  if(best&&buildFacility(w,t,best.kind,best.type)&&seen(w,t))
   modWorldMarket.note(w,t.name+' · bestuur kiest voor '+works[best.type].toLowerCase()+' bij '+buildings[best.kind]+' · '+modWorldMarket.cash(best.cost));
 }
-return {earlyReview42,weighted,support,departmentCost,supportOffer,setSupport,reviewSupport,saleTerms11,capital,buildFacility,buildingProposal,buildings,capacity,completeBuildings,considerBuilding,emergencySale,initialiseGround,matchdayIncome,restructure,upgrades,
+return {serviceTerms44,endService44,earlyReview42,weighted,support,departmentCost,supportOffer,setSupport,reviewSupport,saleTerms11,capital,buildFacility,buildingProposal,buildings,capacity,completeBuildings,considerBuilding,emergencySale,initialiseGround,matchdayIncome,restructure,upgrades,
  works,policies,openSite,migrate,stamp,seats,maxSeats,expansions,available,level,state,effective,edge,jobs,job,committed,progress,cancel,closeProjects,ageSites,expense,policyCost,setPolicy,estimate,horizon37,attendance,comfortReview,saleValue,baseValue};
 })();

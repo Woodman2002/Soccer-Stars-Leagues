@@ -127,6 +127,7 @@ function recovery11(w,t,q){
  return '<section class="reg11">'+
   (stake?'<p>Je bezit <b>'+stake.pct+'%</b> van deze club. Bij faillissement vervallen je aandelen zonder vergoeding. De club kan je privérekening niet zelf aanspreken.</p>':'')+
   (trouble&&!t.insolvent22?'<h3>Herstelmogelijkheden</h3><p>'+
+   (q.restricted?'Voor opheffing moeten het achterstallige loon en de roodstand zijn betaald en de opeisbare termijnen gedekt zijn. De bond controleert dat vóór de volgende marktronde. ':'')+
    (q.arrears?'Openstaand loon blijft verschuldigd. ':'')+
    (q.deficit?'Verkoop spelers, verlaag de loonlast bij aflopende contracten en stel investeringen uit. ':'')+
    (q.shortfall&&!q.deficit?'De verwachte inkomsten zijn nog niet beschikbaar om nu te betalen. ':'')+
@@ -135,6 +136,20 @@ function recovery11(w,t,q){
   (issue?'<h3>Nieuwe aandelen</h3><p>De club zoekt '+cash(issue.cost)+' bij een minderheidsinvesteerder. Jouw belang kan van '+issue.held+'% naar '+issue.pct+'%. De volledige inleg gaat naar de club.</p>'+action('toezicht11:issue:'+esc(t.id),'Uitgifte beoordelen'):'')+
   (controls?'<div class="moves11">'+controls+'</div>':'')+
   (x?'<p>Laatste overbruggingslening · '+stamp(x)+' · '+cash(x.amount)+'</p>':'')+'</section>';
+}
+function deadline44(w,t,includeEntry=false){
+ if(w.custom||!t||t.insolvent22||t.outside42||!w.strength?.[t.country])return '';
+ const list=modWorldFinance.paymentCalendar43(w,t);
+ const urgent=list.find(s=>s.first),event=urgent?.first||list[0]?.events.find(x=>x.kind==='pay');
+ if(!event)return '';
+ const reason={pay:'loonronde',close:'afrekening',invoice:'termijnen of licentie',opening:'openstaande verplichtingen'};
+ const date='S'+(urgent||list[0]).year+' · dag '+event.day+' · '+reason[event.kind];
+ const entry=includeEntry&&modWorldCompetitions.registrationBudget43(w,t);
+ return '<p><b>'+(urgent?'Eerste geraamde tekort':'Volgende loonronde')+'</b><br>'+date+' · '+cash(event.cash)+
+  (urgent?'<br>Dit is de ruimte na betaling. Nog onzekere recettes tellen pas mee bij de afrekening.':'')+'</p>'+
+  (entry?'<p>Inschrijving S'+entry.year+' · dag 17<br>'+(entry.later?'Vast saldo vóór lonen':'Geraamde eindkas')+
+   ' zonder deelname '+cash(entry.later?entry.absent.net:entry.absent.closing)+', met deelname '+
+   cash(entry.later?entry.entered.net:entry.entered.closing)+'. De lopende contracten blijven gelden.</p>':'');
 }
 function clubReport11(w,t){
  if(w.custom||!t)return '';
@@ -150,7 +165,7 @@ function clubReport11(w,t){
  const report='<section class="control11 '+severity(q)+'"><div class="mast11">'+crest(t)+'<div><div class="kicker11">Financieel toezicht · '+stamp(w)+'</div><strong>'+esc(t.name)+'</strong></div></div>'+
  '<h2>'+symbol+esc(q.title)+'</h2><p>'+esc(q.reason)+'</p>'+measures11(q)+
  pair(micro('Clubkas',cash(q.cash),q.cash<0),micro('Loonachterstand',cash(q.arrears),q.arrears>0),micro('Direct tekort',cash(q.shortfall),q.shortfall>0),micro('Eindkas geraamd',cash(q.forecast),q.forecast<0))+
- plan11(q,w,t)+'</section>';
+ deadline44(w,t,true)+plan11(q,w,t)+'</section>';
  return '<div class="dossier11">'+report+recovery11(w,t,q)+'<section class="reg11">'+
  detail('Loonbetalingen · S'+w.year,payroll,q.arrears>0)+
  detail('Dekking van betalingen',amount('Roodstand',q.overdraft)+amount('Vrije kas na lonen',q.available)+amount('Opeisbaar tekort',q.shortfall)+amount('Inbaar op korte termijn',q.near)+amount('Kredietruimte volgens de bond',q.credit)+amount('Ongedekt tekort',q.uncovered,q.uncovered>0)+
@@ -161,9 +176,9 @@ function clubReport11(w,t){
   '<p>Eerdere seizoenen met financiële problemen · '+q.repeat+'</p>')+
  detail('Besluiten bij deze club · '+r.length,(t.licence?.action!=='bankrupt'?hearing43(t.licence?.review43):'')+(r.length?r.slice(0,6).map(x=>record11(w,x,false)).join(''):'<p>Voor deze club zijn geen besluiten geregistreerd.</p>')+estates.map(estate11).join('')+
   action('toezicht11:history:'+esc(t.id),'Open licentieregister'))+
- detail('Hoe beoordeelt de bond een club?','<p>De bond kijkt naar betaalbaarheid, eerder herstel, inkomsten en bezittingen. Een lening die de club kan aflossen hoeft geen gevolgen te hebben.</p><p>Bij oplopende tekorten kan de bond een herstelplan eisen, uitgaven beperken of transfers verbieden. Bij de jaarafsluiting kan langdurige of herhaalde wanbetaling met een structureel tekort leiden tot puntenaftrek in het nieuwe seizoen. De bond rekent één punt per begonnen week aan ongedekte jaarlasten, maximaal zes punten. Bij verder uitblijvend herstel kan een hogere of Europese licentie vervallen en daarna kan verplichte degradatie volgen.</p>'+
+ detail('Hoe beoordeelt de bond een club?','<p>De bond kijkt naar betaalbaarheid, eerder herstel, inkomsten en bezittingen. De wekelijkse toets kan tot een maatregel leiden. Na betaling beoordeelt de bond de beperking opnieuw vóór de volgende marktronde. Een sportieve straf blijft geldig. Een lening die de club kan aflossen hoeft geen gevolgen te hebben.</p><p>Bij oplopende tekorten kan de bond een herstelplan eisen, uitgaven beperken of transfers verbieden. Bij de jaarafsluiting kan langdurige of herhaalde wanbetaling met een structureel tekort leiden tot puntenaftrek in het nieuwe seizoen. De bond rekent één punt per begonnen week aan ongedekte jaarlasten, maximaal zes punten. Bij verder uitblijvend herstel kan een hogere of Europese licentie vervallen en daarna kan verplichte degradatie volgen.</p>'+
   '<p>Bij faillissement verliezen aandeelhouders hun belang. Een zelf opgerichte club houdt op te bestaan.</p>'+
   '<p>Een oorspronkelijke club maakt het volgende seizoen een doorstart in de wachtkamer. Ze krijgt dan eenmalig zeven lokale semiprofs met een jaarcontract. Hun startrating ligt tussen 25 en 39, gemiddeld rond 32. De gewone loonregels gelden. Daarna regelt de club zelf verlengingen en vervangers.</p>')+'</section></div>';
 }
-return {scale11,salary11,bindSalary11,disciplinaryList,notice,riskPanel,clubReport11,headline11,ordered11,record11,affected,agreement11,estate11};
+return {deadline44,scale11,salary11,bindSalary11,disciplinaryList,notice,riskPanel,clubReport11,headline11,ordered11,record11,affected,agreement11,estate11};
 })();
