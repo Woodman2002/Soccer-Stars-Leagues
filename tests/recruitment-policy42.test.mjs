@@ -42,14 +42,15 @@ test('Alle vijf plaatsen, de echte vervanger en de looptijd tellen apart mee bij
 test('Een aflopend loon drukt uitsluitend op de verschuldigde weken. Langlopende contracten en tegenbiedingen blijven meetellen',()=>{
  const w=structuredClone(sample),t=w.teams.c1,p=w.free[0];
  w.day=164;t.cash=7000;
- // The gate forecast includes match-day margin. Use a payroll above
- // that forecast but covered by cash for the remaining weeks.
- for(const x of t.roster){x.contract=1;x.week17=21}
+ // Include the revised gate and venue forecasts. The weekly margin
+ // falls short of the offer, but expiring wages still fit this year.
+ for(const x of t.roster){x.contract=1;x.week17=21.4}
  const q={fee:4,years:4,weekly:3,start:w.day};
  const first=F.commitment42(w,t,p,q),strain=R.funding42(w,t,p,q);
  assert.ok(first.ok&&first.rows.every(x=>x.cash>0));
  assert.ok(strain>0&&strain<1);
- assert.ok(q.weekly>R.view14(w,t).wageRoom);
+ const room=R.view14(w,t).wageRoom;
+ assert.ok(room>0&&q.weekly>room);
  assert.equal(R.funding42(w,t,p,q,first.rows[0].cash+1),Infinity);
  for(const x of t.roster)x.contract=4;
  assert.ok(!F.commitment42(w,t,p,q).ok);

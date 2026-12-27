@@ -49,6 +49,7 @@ writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
         for item in ['Spelers','Trainer','Loonachterstand','Licentie']:
             expect(existing.locator('.breakdown42')).to_contain_text(item)
         old=existing.inner_text()
+        expect(p.locator('#steps42')).to_have_text('Bied per € 1.000 voor de transfersom en het tekengeld. Het weekloon gaat per hele euro.')
         summary=p.locator('#outerProposal .breakdown42')
         for line in ['De club vraagt voor de transfer','De speler vraagt per week','Je betaalt direct','2.030.000','Over in de clubkas','497.970.000','173.784']:
             expect(summary).to_contain_text(line)

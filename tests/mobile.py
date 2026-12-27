@@ -489,16 +489,27 @@ def live(page,evidence):
     confirm.tap()
     expect(page.locator('#toast')).to_contain_text('Wissel')
     act(page,"plan21")
-    page.locator('#options21 [data-layout]').first.tap()
+    # In pass & play the tactic panel defaults to whoever is on turn
+    # when it opens. The turn clock resumes after the substitution.
+    # Select the same side even if its turn has already expired.
+    team=page.locator(f'#plan21 [data-side21="{side}"]')
+    if team.get_attribute("aria-pressed")!="true":
+        team.tap()
+    expect(team).to_have_attribute("aria-pressed","true")
+    layout=page.locator('#options21 [data-layout]').first
+    plan=layout.get_attribute('data-layout')
+    layout.tap()
+    expect(page.locator('#next17')).to_have_text(plan)
     expect(page.locator('#commit21')).to_have_text('Verder')
     page.locator('#commit21').tap()
-    report("Live", side=side, sub=True, plan=True)
 
     act(page,"pause")
     act(page,"exitlive")
     expect(page.locator(".landing31")).to_be_visible()
     saved=match_record(page,"direct")
-    assert saved["on"][side][1]==5 and saved["subs"][side]==1 and saved["pending21"][side]
+    assert saved["on"][side][1]==5 and saved["subs"][side]==1, (saved["on"],saved["subs"])
+    assert saved["pending21"][side] and saved["pending21"][side]["name"]==plan, saved["pending21"]
+    report("Live",side=side,sub=True,plan=plan,turn=saved["turn"],on=saved["on"][side])
     act(page,"resumefree")
     expect(page.locator("#turn")).to_have_text("Thuis aan zet")
     act(page,"pause")

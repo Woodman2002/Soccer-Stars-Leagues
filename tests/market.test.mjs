@@ -134,9 +134,11 @@ test('Drie bieders – één winnaar, tegenbod, afbreken en herbeoordelen na kas
 });
 
 test('Eerst verkopen – tekort, te lage loonruimte, geldige keten en verval',()=>{
-  for (const sale of [0,2200,9800]){
+  // Both sales cover the transfer and signing fee. The smaller sale
+  // leaves too little room for wages only with the smaller reserve.
+  for (const [reserveCash,sale,success] of [[1000,0,false],[1000,2200,false],[1000,9800,true],[1900,2200,true]]){
     const w=world(),{c0:b,c1:s}=w.teams,p=s.roster.at(-1),reserve=b.roster[5];
-    b.cash=1900;s.cash=30000;
+    b.cash=reserveCash;s.cash=30000;
     const price=2700;
     assert.equal(M.offer(w,s.id,p.id,price),false);
     assert.ok(M.offer(w,s.id,p.id,price,3,0,undefined,undefined,{dependent:true,today14:true}));
@@ -144,7 +146,7 @@ test('Eerst verkopen – tekort, te lage loonruimte, geldige keten en verval',()
     M.settleOffers(w);
     assert.equal(offer.wait20,'Wacht op verkoop');
     assert.equal(w.moves,0);
-    assert.equal(b.cash,1900);
+    assert.equal(b.cash,reserveCash);
     let fee=0;
     if(sale){
       const deal=D.aiDeal(w,s,reserve,b,sale);
@@ -153,16 +155,18 @@ test('Eerst verkopen – tekort, te lage loonruimte, geldige keten en verval',()
       I.submit28(w,s,{seller:b,p:reserve,fee:sale,deal});
       assert.ok(I.acceptInterest(w));
       assert.equal(I.acceptInterest(w),false);
+      assert.equal(b.cash,reserveCash+sale);
+      assert.ok(b.cash>=price+offer.signing);
     }
     for(w.day=1;w.day<=offer.expires+1;w.day++)M.settleOffers(w);
-    const success=sale===9800;
     assert.equal(owner(w,p),success?b.id:s.id);
     assert.equal(owner(w,reserve),sale?s.id:b.id);
     assert.equal(w.moves,Number(!!sale)+Number(success));
     assert.equal(w.offers.length,0);
-    assert.equal(b.cash,1900+sale-(success?price+offer.signing:0));
+    assert.equal(b.cash,reserveCash+sale-(success?price+offer.signing:0));
     assert.equal(s.cash,30000-sale-fee+(success?price:0));
-    if(sale===2200)assert.match(w.bidLog[0].reason17,/loon/);
+    if(sale&&!success)assert.match(w.bidLog[0].reason17,/Onvoldoende dekking voor het loon/);
+    if(!sale)assert.match(w.bidLog[0].reason17,/directe betaling/);
   }
 });
 

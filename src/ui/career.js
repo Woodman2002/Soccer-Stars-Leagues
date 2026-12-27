@@ -2356,7 +2356,7 @@ function preForm42(owner,id){
   label('Tekengeld bij ondertekening',input('preSign42',pending?.sign??q?.fee,1000))+
   '<div class="role42">'+label('Looptijd',choose('preYears42',[1,2,3,4].map(y=>[y,y+' jaar']),pending?.years||3))+
   label('Selectierol',choose('preRole42',modWorldDeals.roles17.map((title,i)=>[i,title]),pending?.role??q?.role??4))+'</div>'+
-  '<small id="stepsPre42">Weekloon per hele euro. Tekengeld in stappen van € 1.000,00.</small></div>';
+  '<small id="stepsPre42">Weekloon per hele euro. Tekengeld in stappen van € 1.000.</small></div>';
  modal('Voorcontract','<div id="preForm42" class="border42">'+intro+old+fields+
   '<div id="preQuote42" aria-live="polite"></div>'+modUiTransferTerms.shortTerm42(w,t)+
   '<small>Je kunt intrekken tot de speler tekent. Het akkoord is bindend. Bij faillissement, carrière-einde of een belangenconflict kan het vervallen. Het tekengeld blijft bij de speler.</small>'+
@@ -2369,7 +2369,7 @@ function preForm42(owner,id){
   const o=read(),wageOK=Number.isFinite(o.weekly)&&o.weekly>0,feeOK=Number.isFinite(o.sign);
   $('#prePay42').setAttribute('aria-invalid',String(!wageOK));$('#preSign42').setAttribute('aria-invalid',String(!feeOK));
   if(!wageOK||!feeOK){
-   quote.innerHTML=warning({reason:wageOK?'Kies tekengeld vanaf nul in stappen van € 1.000,00.':'Kies een positief weekloon in hele euro’s.'});
+   quote.innerHTML=warning({reason:wageOK?'Kies tekengeld vanaf nul in stappen van € 1.000.':'Kies een positief weekloon in hele euro’s.'});
    send.disabled=true;return;
   }
   const ask=B.contract42(w,t,null,p,o.years,o.role,o.sign),check=M.preCheck42(w,t,seller,p,o);
@@ -2453,7 +2453,7 @@ function foreign42(owner,id,loan=false,expiry=false){
   label('Weekloon dat je biedt',input('outerPay',old?.weekly||q?.weekly,1))+label('Tekengeld voor de speler',input('outerSign',old?.sign??q?.fee))+
   '<div class="role42">'+label('Looptijd',select('outerYears',[1,2,3,4].map(y=>[y,y+' jaar']),old?.years||3))+
   label('Selectierol',select('outerRole',modWorldDeals.roles17.map((title,i)=>[i,title]),old?.role??q?.role??4))+'</div>';
- const note=expiry?'Tekengeld gaat per € 1.000,00 en weekloon per hele euro.':loan?'Vul de huursom in stappen van € 1.000,00 in.':'Bied per € 1.000,00 voor de transfersom en het tekengeld. Het weekloon gaat per hele euro.';
+ const note=expiry?'Tekengeld gaat per € 1.000 en weekloon per hele euro.':loan?'Vul de huursom in stappen van € 1.000 in.':'Bied per € 1.000 voor de transfersom en het tekengeld. Het weekloon gaat per hele euro.';
  const editor='<div class="terms29">'+(expiry?'':label(loan?'Huursom voor de club':'Transfersom voor de club',input('outerCost',old?.fee??a.ask)))+controls+
   '<small id="steps42">'+note+'</small></div>'+modUiTransferTerms.shortTerm42(w,t)+'<div id="outerProposal"></div>';
  modal(p.name,inside+(problem?quiet(problem):editor)+'</div>');
@@ -2470,7 +2470,7 @@ function foreign42(owner,id,loan=false,expiry=false){
   for(const field of fields){
    const value=readField(field),salary=field.id==='outerPay';
    const message=!Number.isFinite(value)||salary&&value<=0?(salary?'Vul een positief weekloon in hele euro’s in.':
-    (field.id==='outerSign'?'Tekengeld':loan?'Huursom':'Transfersom')+' kan vanaf € 0,00 en alleen per € 1.000,00.'):'';
+    (field.id==='outerSign'?'Tekengeld':loan?'Huursom':'Transfersom')+' kan vanaf € 0 en alleen per € 1.000.'):'';
    field.setCustomValidity(message);field.setAttribute('aria-invalid',String(!!message));
    warning||=message;
   }

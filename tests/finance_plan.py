@@ -33,6 +33,15 @@ def run(p, folder, shots=None):
     tested_purchase=False
     for i in range(offers.count()):
         offers.nth(i).tap()
+        # A player in the final year can only be borrowed until winter.
+        # Verify the restriction, then find a full loan for the purchase test.
+        short=p.locator('input#buyoption[type="hidden"]')
+        if short.count():
+            expect(short).to_have_value('no')
+            expect(p.locator('#sheet')).to_contain_text('Geen koopoptie of koopverplichting')
+            expect(p.locator('select#buyoption')).to_have_count(0)
+            p.keyboard.press('Escape')
+            continue
         if p.locator('#buyoption option[value=must]').count():
             p.select_option('#buyoption','must')
             expect(p.locator('#right27')).to_be_disabled()

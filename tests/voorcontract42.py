@@ -89,6 +89,7 @@ def trial(browser,archive,folder,shots):
         send=page.locator('#submitPre42')
         expect(send).to_be_enabled()
         contract=page.locator('#preQuote42')
+        expect(page.locator('#stepsPre42')).to_have_text('Weekloon per hele euro. Tekengeld in stappen van € 1.000.')
         expect(contract).to_contain_text('Transfersom')
         expect(contract).to_contain_text('Vanaf volgend seizoen')
         for label in ('Over na tekengeld','Speler vraagt per week','Totaal inclusief tekengeld'):

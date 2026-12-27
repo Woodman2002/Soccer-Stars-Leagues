@@ -209,7 +209,8 @@ test('Een eenmalige reserve kan een kortere verlenging dragen. Een al beloofde t
  const plan=()=>D.renewPlan20(w,t,p,D.retention20(w,t,p));
  const long=plan();
  assert.ok(long.years>1);
- const bill={year:w.year+1,day:1,to:t.id,from:'c1',amount:24000};
+ // € 18 mln vrij na de termijn dekt twee jaar, maar geen drie.
+ const bill={year:w.year+1,day:1,to:t.id,from:'c1',amount:32000};
  w.globe20.bills.push(bill);
  const short=plan();
  assert.ok(short.years>=1&&short.years<long.years);
@@ -226,8 +227,8 @@ test('De resterende contractduur voor de begroting hangt niet af van de volgorde
  p.contract=1;
  t.division=1;
  D.movement11(w,t,{division:0});
- // Enough for three years only if the other contracts expire after one.
- t.cash=18000;
+ // € 11 mln dekt drie jaar als de andere contracten nog één jaar lopen.
+ t.cash=11000;
  const pending=new Set(t.roster.slice(1));
  const plan=todo=>D.renewPlan20(w,t,p,D.retention20(w,t,p),todo);
  for(const x of pending)x.contract=2;

@@ -191,7 +191,7 @@ function policies9(w,t,s,active){
  return sheet(owner?'Prijzen en sponsorcontract':'Prijsbeleid en sponsorcontract',
  (owner?'<div class="biz9-form">'+input('ticket','Los ticket · €')+input('pass','Seizoenkaart · €',0,active)+input('shirt','Shirt · €',23)+input('scarf','Sjaal · €',6)+premium+'</div>':
  label9('Los / seizoen',cash(s.ticket/1000)+' / '+cash(s.pass/1000))+label9('Topduels','+'+(s.premium||0)+'%')+label9('Shirt / sjaal',cash(s.shirt/1000)+' / '+cash(s.scarf/1000)))+
- '<p>De toeslag geldt alleen voor losse kaarten bij rivaliteit, Europese en knock-outduels. </p><p>'+(t.absent9?.includes('commerce')?'De clubwinkel opent pas bij commercie op niveau 1. ':'')+'Inkoop per verkocht shirt € 23,00 en per sjaal € 6,00. Hogere prijzen kunnen de vraag verlagen.</p>'+
+ '<p>De toeslag geldt alleen voor losse kaarten bij rivaliteit, Europese en knock-outduels. </p><p>'+(t.absent9?.includes('commerce')?'De clubwinkel opent pas bij commercie op niveau 1. ':'')+'Inkoop per verkocht shirt € 23 en per sjaal € 6. Hogere prijzen kunnen de vraag verlagen.</p>'+
  (owner?'<div class="biz9-form"><label>Activiteit bij thuisduels<select id="activity42">'+Object.entries(modWorldFinance.sales42).map(([k,v])=>'<option value="'+k+'" '+((s.activity||'normal')===k?'selected':'')+'>'+v+'</option>').join('')+'</select></label>'+
   '<label>Financieel risico (%)<input type="number" id="fiscal42" inputmode="numeric" min="0" max="100" value="'+Math.round(100*risk)+'"></label></div>'+
   '<small>Hoger risico laat de club voor dit seizoen rekenen op meer onzekere inkomsten en een groter deel van de reserves. Dit verandert geen uitslag of betaling.</small>'+

@@ -92,9 +92,9 @@ test('Een buitenlandse werkgever kan buiten zijn geplande zoektocht reageren, ui
 
 test('Een buitenlands scoutoordeel kan echte belangstelling opleveren, zonder extra terugbelronde op de zoekdag',()=>{
  const w=structuredClone(sample),[p]=openingO42(w,'p12pll9j-0');
- // Onderzoek de terugbeltermijn voor Méndez. In de nieuwe startmarkt
- // krijgt de eveneens beschikbare Gauthier anders het enige voorstel.
- w.free=w.free.filter(x=>x.id!=='p1dve6s6-0');
+ // Eén historisch vrij dossier. Laat de buitenlandse werkgever zelf
+ // scouten, kiezen en bieden, ook met de profs onder contract als optie.
+ w.free=[p];
  w.globe20.nations={nBEL:w.globe20.nations.nBEL};
  const away=B.employer42(w,'extBEL'),home=w.teams.c1;
  const players=away.roster.filter(x=>!x.young42).slice(0,4);
@@ -105,7 +105,7 @@ test('Een buitenlands scoutoordeel kan echte belangstelling opleveren, zonder ex
  contact(w,home,p);
  B.buyers42(w);
  assert.ok(w.follow28[p.id][away.id]>w.day);
- assert.ok(M.live28(w,p));
+ assert.equal(M.live28(w,p)?.buyer.id,away.id);
  const due=M.decision42(w,'free',p.id);
  assert.ok(due>w.day);
  assert.ok(!R.responses42(w).has(home.id));

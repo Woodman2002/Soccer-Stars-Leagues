@@ -266,7 +266,11 @@ test('Belangstelling voor korte huur is geen akkoord. Het gesprek volgt pas na e
  const w=world(),t=w.teams.c0,r=D.relations21,p=t.roster.find(q=>q.name==='Richard Muñoz');
  assert.equal(p.contract,1);
  assert.ok(r.pact(w,t,p,'loan'));
- const x=L.loanDestinations(w,p.id).find(q=>q.t.name==='Spezia');
+ // Spezia kan de vraagprijs voorschieten, maar houdt dan te weinig
+ // ruimte over voor het loon. Een lagere huursom past wel.
+ const spezia=Object.values(w.teams).find(q=>q.name==='Spezia');
+ spezia.cash=700;
+ const x=L.loanDestinations(w,p.id).find(q=>q.t===spezia);
  assert.ok(x);
  const b=x.t,cash=[t.cash,b.cash],terms={rights:0,goal:0,fee28:x.fee};
  const pact=L.offer27(w,t,b,p,1,false,terms,1);
