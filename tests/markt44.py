@@ -14,13 +14,14 @@ def create_fixtures(folder):
         z.extract('world/game-worker.js',folder)
     run(['node','--input-type=module','-e',"""
 import {engine} from './tests/bundle.mjs';
+import {oudeBeginstand} from './tests/beginstand.mjs';
 import {writeFileSync} from 'node:fs';
 const {world_career:C,world_market:M,world_deals:D}=await engine();
 const w=C.createWorld('c0',23901),t=w.teams.c0;
 const save=file=>writeFileSync(process.argv[1]+'/'+file+'.json',JSON.stringify({format:'ssl-backup-1',w}));
-w.follow28={'p14sptp6-0':{extBRA:4}};
-save('interesse');
-w.follow28={};
+const follow={'p14sptp6-0':{extBRA:4}};
+const old=oudeBeginstand(23901);old.follow28=follow;
+writeFileSync(process.argv[1]+'/interesse.json',JSON.stringify({format:'ssl-backup-1',w:old}));
 t.roster.splice(2);
 for(const p of w.free){
  const q=D.proposal(w,t,p,null,3);

@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// H5 herhaalt het oude concrete gesprek met de toenmalige concurrentie om speelminuten.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtempSync,readdirSync,readFileSync,rmSync} from 'node:fs';
@@ -101,8 +103,9 @@ test('H4 Een externe prognose gebruikt de geschatte kwaliteiten en geen interne 
  for(const i of [0,3])assert.ok(hurt.marks[i].high-hurt.marks[i].low>known.marks[i].high-known.marks[i].low);
 });
 
-test('H5 Een eerdere ontbrekende aanbieding sluit een talent niet buiten op de laatste marktdagen',()=>{
- const w=C.createWorld(null,23901);w.day=1;C.academy14.open(w);
+for(const version of ['2.46.1','actueel'])test('H5 '+version+' · Een eerdere ontbrekende aanbieding sluit een talent niet buiten op de laatste marktdagen',()=>{
+ const w=version==='actueel'?C.createWorld(null,23901):oudeBeginstand(23901,null);
+ w.day=1;C.academy14.open(w);
  const source=w.teams.c103,p=T.list(w,source).find(a=>a.id==='p1fd9qjy-0');
  assert.equal(P.overall(p),93);assert.equal(p.race29,undefined);assert.equal(p.declined29,undefined);
  const dates=[];
@@ -122,8 +125,17 @@ test('H5 Een eerdere ontbrekende aanbieding sluit een talent niet buiten op de l
   return request(world,t,origin,player,...args);
  };
  try{T.review(w);T.review(w)}finally{T.offer=request}
- assert.ok(bids.length);assert.equal(p.school29[4],target.id);
- assert.equal(target.roster.filter(x=>x.id===p.id).length,1);assert.ok(!T.list(w,source).includes(p));
+ assert.ok(bids.length);
+ if(version==='actueel'){
+  assert.deepEqual(bids,[['c38',64.665,3],['extPOL',70.219,3]]);
+  assert.equal(p.race29.due,172);assert.ok(T.list(w,source).includes(p));
+  // Alleen de beslisdag van de twee concrete biedingen, zonder verdere kalenderverwerking.
+  w.day=p.race29.due;T.conclude(w,source,p);
+  assert.equal(p.week17,64.665);assert.equal(p.race29,undefined);
+ }
+ const signed=version==='actueel'?w.teams.c38:target;
+ assert.equal(p.school29[4],signed.id);
+ assert.equal(signed.roster.filter(x=>x.id===p.id).length,1);assert.ok(!T.list(w,source).includes(p));
  assert.equal(p.school29[6],93);
  console.log('Gesprek en ondertekening',JSON.stringify({name:p.name,day:w.day,known:visible.size,bids,signed:p.school29}));
 });
@@ -304,6 +316,7 @@ const call=(w,p)=>{
 test('H10 Beide richtingen van een voorcontract betalen één premie en behouden de nationale keuze',async()=>{
  for(const [from,to,id] of [['c0','extGER','p11iec7e-1'],['extBRA','c0','p5bjffl-0']]){
   let w=world(),s=team(w,from),t=team(w,to),p=s.roster.find(q=>q.id===id);
+  if(!s.outside42)p.contract=1;
   if(!t.outside42)t.cash=500000;
   w.day=172;const nat=call(w,p),prior=t.cash;
   const q=B.contract42(w,t,null,p,3);assert.ok(q?.willing);
@@ -393,8 +406,8 @@ test('H12 Zelfde leeftijd, rating, inzet en begeleiding bij vier specialismen en
  console.log('Specialisten, volgorde kracht, precisie, massa en conditie',JSON.stringify({n:ids.length,means,high}));
 });
 
-test('H13 Eerste vijf, bank, leeftijden, contract en geschat verleden blijven per identiteit na import',async()=>{
- const w=world();
+for(const [version,count] of [['2.46.1',2448],['actueel',2397]])test('H13 '+version+' · Eerste vijf, bank, leeftijden, contract en geschat verleden blijven per identiteit na import',async()=>{
+ const w=version==='actueel'?world():oudeBeginstand(23901);
  const rows=v=>Object.values(v.teams).flatMap(t=>t.roster.slice().sort((a,b)=>P.overall(b)-P.overall(a)||a.id.localeCompare(b.id,'en'))
   .map((p,i)=>[t.id,i<5,p.id,p.age,p.contract,p.exposure42,P.overall(p)]));
  const original=rows(w);
@@ -407,6 +420,6 @@ test('H13 Eerste vijf, bank, leeftijden, contract en geschat verleden blijven pe
    age:values(3).reduce((a,b)=>a+b)/players.length,terms:[1,2,3,4].map(y=>values(4).filter(a=>a===y).length),
    minutes:[Math.min(...values(5)),Math.max(...values(5))]};
  });
- assert.equal(original.length,2448);assert.ok(groups.every(g=>g.terms.every(n=>n>0)));
+ assert.equal(original.length,count);assert.ok(groups.every(g=>g.terms.every(n=>n>0)));
  console.log('Basis en bank',JSON.stringify(groups));
 });

@@ -25,7 +25,8 @@ def nf(x):
 def md(title,rows):
     return '|'+title+'|\n'+'|---'*len(title.split('|'))+'|\n'+''.join('| '+' | '.join(nf(x) for x in r)+' |\n' for r in rows)+'\n'
 def fmt(name):
-    return Path('docs',name+'-2.43.md').read_text()
+    # The source links via the archive index. The assembled HTML has its own chapter anchors.
+    return Path('docs','archief',name+'-2.43.md').read_text().replace('](leeswijzer-2.43.md#','](#')
 def mean(xs):
     a=[v for v in xs if v is not None]
     return statistics.mean(a) if a else None

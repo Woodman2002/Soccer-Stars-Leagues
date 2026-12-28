@@ -5,7 +5,7 @@ const {advanceInBatches}=modWorldCareer;
 
 // A blocked nested worker or an unsupported browser falls back to the same
 // deterministic simulation, starting from the untouched input for that match.
-async function playDays(w,options={},progress=()=>{}){
+async function playDays(w,options={},progress=()=>{},pause){
  const lanes=Math.max(1,Math.min(3,Math.floor((globalThis.navigator?.hardwareConcurrency||2)/2)));
  const workers=[];
  async function batch(matches,day){
@@ -40,7 +40,14 @@ async function playDays(w,options={},progress=()=>{}){
   await Promise.all(Array.from({length:Math.min(lanes,matches.length)},(_,k)=>lane(k)));
   return results;
  }
- try{await advanceInBatches(w,options,batch)}
+ // Yield to input between stages in the main-thread fallback. A worker
+ // with a pause control waits only at completed calendar days.
+ async function stage(info){
+  progress(info);
+  if(typeof document!=='undefined')await new Promise(done=>setTimeout(done,0));
+  if(info.dayDone&&pause)return pause(info.day);
+ }
+ try{await advanceInBatches(w,options,batch,null,stage)}
  finally{for(const worker of workers)worker?.terminate()}
 }
 

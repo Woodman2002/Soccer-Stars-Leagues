@@ -12,9 +12,10 @@ def trial(browser,archive,folder,shots):
     backup=folder/'besluit.json'
     run(['node','--input-type=module','-e',"""
 import {engine} from './tests/bundle.mjs';
+import {oudeBeginstand} from './tests/beginstand.mjs';
 import {writeFileSync} from 'node:fs';
 const {world_career:C,world_deals:D,talent29:T}=await engine();
-const w=C.createWorld('c83',23901),t=w.teams.c98;
+const w=oudeBeginstand(23901,'c83'),t=w.teams.c98;
 t.owner20='Consortium';
 const price=D.shareQuote22(w,t,51).ask;
 D.payPrivate21(w,price+6500,'Loopbaan','c1');

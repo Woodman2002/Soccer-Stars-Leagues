@@ -9,6 +9,7 @@ from threading import Thread
 from zipfile import ZipFile
 
 from playwright.sync_api import sync_playwright, expect
+from wacht import wacht
 from browser import Handler, ROOT, DIST, ZIP
 from mobile import act, seed_next_draw
 
@@ -76,11 +77,11 @@ def run(browser, url, site):
       current().controls=[1];current().m.clock.aim=0;
     }""")
     act(page, "close")
-    page.wait_for_function("window.deliver && current().m.clock.aim>planned+10")
+    wacht(page, "window.deliver && current().m.clock.aim>planned+10", timeout=20000)
     assert page.evaluate("swaps===1 && current().m.subs[0]===0")
     assert page.evaluate("plannedSwap.turn===16 && current().m.lastSub?.[0]==null")
     page.evaluate("deliver()")
-    page.wait_for_function("current().m.subs[0]===1")
+    wacht(page, "current().m.subs[0]===1", timeout=20000)
     assert page.evaluate("current().m.changes.length===1 && current().m.clock.aim<clock.turnLimit(current().m)")
     # A hypothetical bench decision belongs to the clone until the shot is ready.
     # Only the committed change should affect the coach's next turn.

@@ -187,32 +187,179 @@ function grade21(v,mins){
  if(!(mins>=30))return null;
  return Math.min(100,Math.max(10,Math.round(60+10*gradeParts23(v,mins).reduce((a,b)=>a+b,0))));
 }
-// Fixed 12-bit LZW dictionary per report. JSON remains ordinary text for
-// backups. The packed form is only used when it actually saves space.
-function packReport23(report){
- const raw=JSON.stringify(report);
- if(typeof TextEncoder==='undefined'||typeof btoa!=='function')return raw;
- const bytes=new TextEncoder().encode(raw),dict=new Map(),output=[];
- let last=bytes[0],odd=-1;
- function emit(code){
-  if(odd<0){odd=code;return}
-  output.push(odd>>4,((odd&15)<<4)|(code>>8),code&255);odd=-1;
- }
- for(let i=1;i<bytes.length;i++){
-  const c=bytes[i],key=last*256+c,v=dict.get(key);
-  if(v!=null){last=v;continue}
-  emit(last);
-  if(dict.size<3840)dict.set(key,256+dict.size);
-  last=c;
- }
- emit(last);
- if(odd>=0)output.push(odd>>4,(odd&15)<<4);
- if(output.length*4/3+3>=raw.length)return raw;
- let str='';
- for(let i=0;i<output.length;i+=8192)str+=String.fromCharCode(...output.slice(i,i+8192));
- return 'L1:'+btoa(str);
+// M1 encodes the JSON value of a finished report. Small integers are common
+// in actions, coordinates and counters. Object names only need one byte.
+// Existing codes are immutable, even when a statistic is no longer collected.
+const reportKeys=('rows version23 extra23 shapes23 opening23 pauses23 xgFrom11 actions skips subs duration '+
+ 's i id name minutes grade parts start fit load startFit12 contacts12 impacts12 hurt v zones motm '+
+ 'turns direct power goals ownGoals fitStart21 touch23 fires bank positive21 att23 rails23 blocks saves21 xg21 def23 board23 target21 big21 bankGoals21 screen21 gain23 xa21 negative21 loss23 cuts21 counters21 created21 assists21 post23 exposed21 miss23 error21 close23 open23 '+
+ 'turn half score on points pushed22').split(' ');
+const reportKeyCodes=new Map(reportKeys.map((key,i)=>[key,i]));
+const reportByteLimit=262144,reportDepthLimit=16;
+// Backup import and the reader must agree about the lists consumed by
+// the analysis screens. Older reports can lack the extra layer entirely.
+function validReport(r){
+ const list=Array.isArray;
+ if(!list(r?.rows)||!r.rows.every(p=>p&&(p.s===0||p.s===1)&&Number.isInteger(p.i)&&typeof p.name==='string')||
+    !list(r.actions)||!r.actions.every(a=>list(a)&&a.length>=10))return false;
+ if(!r.version23)return true;
+ return list(r.extra23)&&r.extra23.length===r.actions.length&&
+  r.extra23.every(a=>a==null||list(a)&&list(a[5])&&list(a[6])&&list(a[7])&&list(a[8]))&&
+  r.rows.every(p=>p.v&&typeof p.v==='object'&&!list(p.v)&&(p.grade==null||list(p.parts)))&&
+  list(r.shapes23)&&r.shapes23.every(z=>z&&typeof z==='object')&&list(r.pauses23)&&r.pauses23.every(list);
 }
+// JSON is also the lossless escape for an extended schema, oversized report
+// or a lone surrogate. A decoder never accepts unknown object keys.
+function packReport23(report){
+ if(!validReport(report)||typeof btoa!=='function'||typeof TextEncoder==='undefined')return JSON.stringify(report);
+ const bytes=[],encoder=new TextEncoder(),buf=new DataView(new ArrayBuffer(8));
+ function count(n){
+  while(n>=128){bytes.push(128+(n%128));n=Math.floor(n/128)}
+  bytes.push(n);
+ }
+ function text(s){
+  if(s.length>reportByteLimit||/[\uD800-\uDFFF]/u.test(s)){compact=false;return}
+  const u=encoder.encode(s);
+  count(u.length);
+  for(const b of u)bytes.push(b);
+ }
+ let prev=[],compact=true;
+ function write(x,depth){
+  if(!compact)return;
+  if(depth>reportDepthLimit||bytes.length>reportByteLimit){compact=false;return}
+  if(typeof x==='number'){
+   if(Number.isSafeInteger(x)){
+    if(x>=-1&&x<223){bytes.push(x+1);return}
+    if(x>=223&&x<4096){bytes.push(224+(x>>8),x&255);return}
+    bytes.push(x<0?240:241);count(Math.abs(x));
+   }else if(Number.isFinite(x)){
+    const tenths=x*10;
+    if(Number.isSafeInteger(tenths)&&tenths>=0&&tenths/10===x){bytes.push(249);count(tenths);return}
+    bytes.push(242);buf.setFloat64(0,x);
+    for(let i=0;i<8;i++)bytes.push(buf.getUint8(i));
+   }else bytes.push(243);
+  }else if(x==null)bytes.push(243);
+  else if(typeof x==='string'){bytes.push(244);text(x)}
+  else if(typeof x==='boolean')bytes.push(x?245:246);
+  else if(Array.isArray(x)){
+   // The ten full position codes recur in consecutive shots. Equal
+   // entries need only one mask bit. Store other differences as signed
+   // integers without JS bitwise truncation of the original coordinates.
+   if(x.length===10&&!x.includes(undefined)&&x.every(n=>Number.isSafeInteger(n)&&n>=0&&n<1e12)&&x.some(n=>n>1e6)){
+    bytes.push(250);
+    let same=0;
+    for(let i=0;i<10;i++)if(x[i]===prev[i])same|=1<<i;
+    count(same);
+    for(let i=0;i<10;i++)if(!(same&(1<<i))){
+     const d=x[i]-(prev[i]||0);
+     count(d>=0?2*d:-2*d-1);
+    }
+    prev=x;
+   }else{
+    bytes.push(247);count(x.length);
+    for(const v of x)write(v,depth+1);
+   }
+  }else{
+   bytes.push(248);
+   for(const k of Object.keys(x))if(x[k]!==undefined){
+    const i=reportKeyCodes.get(k);
+    if(i==null){compact=false;return}
+    bytes.push(i);
+    write(x[k],depth+1);
+   }
+   bytes.push(255);
+  }
+ }
+ write(report,0);
+ if(!compact||bytes.length>reportByteLimit)return JSON.stringify(report);
+ let str='';
+ for(let i=0;i<bytes.length;i+=8192)str+=String.fromCharCode(...bytes.slice(i,i+8192));
+ return 'M1:'+btoa(str);
+}
+function readCompactReport(data){
+ function invalid(){throw Error('Ongeldig wedstrijdverslag')}
+ if(data.length>3+4*Math.ceil(reportByteLimit/3)||(data.length-3)%4)invalid();
+ const str=atob(data.slice(3));
+ if(str.length>reportByteLimit||btoa(str)!==data.slice(3))invalid();
+ const bytes=new Uint8Array(str.length);
+ for(let i=0;i<str.length;i++)bytes[i]=str.charCodeAt(i);
+ const view=new DataView(bytes.buffer),decoder=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true});
+ let pos=0,prev=[];
+ function byte(){
+  if(pos>=bytes.length)invalid();
+  return bytes[pos++];
+ }
+ function count(){
+  let n=0,factor=1;
+  for(let i=0;i<8;i++){
+   const b=byte();
+   n+=factor*(b&127);
+   if(b<128){
+    if(!Number.isSafeInteger(n)||i&&b===0)invalid();
+    return n;
+   }
+   factor*=128;
+  }
+  invalid();
+ }
+ function read(depth){
+  if(depth>reportDepthLimit)invalid();
+  const tag=byte();
+  if(tag<224)return tag-1;
+  if(tag<240)return (tag-224)*256+byte();
+  if(tag===240)return -count();
+  if(tag===241)return count();
+  if(tag===242){
+   if(pos+8>bytes.length)invalid();
+   const n=view.getFloat64(pos);pos+=8;
+   if(!Number.isFinite(n))invalid();
+   return n;
+  }
+  if(tag===243)return null;
+  if(tag===244){
+   const size=count(),start=pos;
+   if(size>bytes.length-pos)invalid();
+   pos+=size;
+   return decoder.decode(bytes.subarray(start,pos));
+  }
+  if(tag===245||tag===246)return tag===245;
+  if(tag===247){
+   const n=count(),array=[];
+   if(n>bytes.length-pos)invalid();
+   for(let i=0;i<n;i++)array.push(read(depth+1));
+   return array;
+  }
+  if(tag===248){
+   const x={};
+   for(let code=byte();code!==255;code=byte()){
+    const k=reportKeys[code];
+    if(k===undefined||Object.hasOwn(x,k))invalid();
+    x[k]=read(depth+1);
+   }
+   return x;
+  }
+  if(tag===249)return count()/10;
+  if(tag===250){
+   const same=count(),grid=[];
+   if(same>1023||same&&!prev.length)invalid();
+   for(let i=0;i<10;i++){
+    const d=same&(1<<i)?0:count();
+    const n=(prev[i]||0)+(d%2?-(d+1)/2:d/2);
+    if(n<0||n>=1e12)invalid();
+    grid.push(n);
+   }
+   prev=grid;
+   return grid;
+  }
+  invalid();
+ }
+ const report=read(0);
+ if(pos!==bytes.length||!validReport(report))invalid();
+ return report;
+}
+// Legacy saves use raw JSON or a 12-bit LZW dictionary per report.
 function unpackReport23(data){
+ if(data.startsWith('M1:'))return readCompactReport(data);
  if(!data.startsWith('L1:'))return JSON.parse(data);
  if(data.length>3000000)throw Error('Ongeldig rapport');
  const bytes=atob(data.slice(3)),dict=Array.from({length:256},(_,i)=>String.fromCharCode(i));
@@ -399,5 +546,5 @@ function finishTracking(m,goal,valid){
 
 function validStats(s){return Array.isArray(s)&&s.length===2&&s[0]?.length===s[1]?.length&&s.every(row=>Array.isArray(row)&&[7,statNames.length].includes(row.length)&&row.every(n=>Number.isSafeInteger(n)&&n>=0)&&row[3]+row[4]===row[2])}
 
-return {packReport23,unpackReport23,report21,grade21,minutes21,addMinutes21,minuteText21,ballContact,finishTracking,newStats,observeBall,startTracking,statNames,validStats};
+return {validReport,packReport23,unpackReport23,report21,grade21,minutes21,addMinutes21,minuteText21,ballContact,finishTracking,newStats,observeBall,startTracking,statNames,validStats};
 })();

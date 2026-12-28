@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// Gebruik voor de twee vaste tegenvragen en de aankoop met promotiebeding de oorspronkelijke drie werknemers.
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {engine} from './bundle.mjs';
@@ -10,8 +12,8 @@ const {world_storage:S}=await engine('ui/game.js','ui/month.js');
 const sample=C.createWorld('c0',123);
 const world=()=>structuredClone(sample);
 const reload=w=>JSON.parse(JSON.stringify(w));
-function own(i=0){
- const w=world(),t=w.teams.c0,p=t.roster[i];
+function own(i=0,w=world()){
+ const t=w.teams.c0,p=t.roster[i];
  t.cash=500000;p.contract=1;
  const q=D.proposal(w,t,p,t,3,p.mood17.role);
  assert.ok(q.willing,q.reason);
@@ -41,7 +43,7 @@ test('Individuele voorstellen volgen het dienstverband en de club. Een andere in
 });
 test('Hetzelfde tegenbod past in het gesprek van de manager en de AI. De speler kan de afkoop of de degradatieprijs terugonderhandelen.',()=>{
  for(const [i,key]of [[0,'dropPrice42'],[8,'releasePrice28']]){
-  const {w,t,p,ask}=own(i);
+  const {w,t,p,ask}=own(i,oudeBeginstand(123));
   const x=ask({buyout:true,release:true,releasePrice28:900000,dropPrice42:180000});
   const opening=D.euros17(.97*x.minimum);
   const computer=A.consult42(w,t,p,t.id,x,opening,'package');
@@ -174,7 +176,7 @@ test('Na een persoonlijke tegenvraag ligt ook een overgenomen voorstel vast in h
 
 test('Een uitgestelde aankoop houdt het promotierisico zichtbaar van handtekening tot betaling of annulering',()=>{
  for(const controlled of [true,false]){
-  const w=world(),b=w.teams.c8,s=w.teams.c0,p=s.roster[7];
+  const w=oudeBeginstand(123),b=w.teams.c8,s=w.teams.c0,p=s.roster[7];
   w.club=controlled?b.id:"c3";
   b.cash=500000;w.day=51;
   const amount=256,price=P.askingPrice(w,s,p,0,b);

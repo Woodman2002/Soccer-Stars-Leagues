@@ -1,7 +1,7 @@
 /*
  * Isolated opening and payroll replay, without discretionary purchases,
  * scouting, results or coaching changes. Use with the normal built site.
- * node tools/restart-probe.mjs > docs/doorstart-betaaldagen-2.43.csv
+ * node tools/restart-probe.mjs > docs/archief/doorstart-betaaldagen-2.43.csv
  */
 import assert from 'node:assert/strict';
 import {engine} from '../tests/bundle.mjs';

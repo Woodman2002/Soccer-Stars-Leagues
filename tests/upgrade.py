@@ -10,6 +10,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from playwright.sync_api import sync_playwright, expect
+from wacht import wacht
 from browser import Handler, ZIP, DIST, VERSION
 
 
@@ -56,7 +57,7 @@ def upgrade(context, url, directory):
     with ZipFile(ZIP) as archive:
         archive.extractall(directory / 'site')
     idle.evaluate('async () => (await navigator.serviceWorker.ready).update().then(()=>true)')
-    idle.wait_for_function('async () => !!(await navigator.serviceWorker.ready).waiting', timeout=120000)
+    wacht(idle, 'async () => !!(await navigator.serviceWorker.ready).waiting', timeout=120000)
     expect(idle.locator('.bottomnote')).to_contain_text(old)
     expect(page.locator('#sheet')).to_contain_text('Gepauzeerd')
     idle.close()

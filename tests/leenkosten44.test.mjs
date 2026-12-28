@@ -1,12 +1,15 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
+import {oudeBeginstand} from './beginstand.mjs';
 const {world_career:C,world_finance:F,world_deals:D,world_licence:V}=await engine();
 const sample=C.createWorld(null,23901);
+// De exacte loonweken, schikkingsruimte en bankmarges zijn die van de oude Twente- en N.E.C.-contracten.
+const fixed=oudeBeginstand(23901,null);
 const eur=x=>Math.round(x*1000);
 const audit=(w,t)=>structuredClone([t,w.private21,w.owner21,w.decisions11,w.globe20.news]);
-function fixture(id='c4',human=false){
- const w=structuredClone(sample),t=w.teams[id];
+function fixture(id='c4',human=false,opening=sample){
+ const w=structuredClone(opening),t=w.teams[id];
  if(human){
   const price=D.shareQuote22(w,t,51).ask;
   assert.ok(D.payPrivate21(w,price,'Opgebouwde spaarrekening','c1'));
@@ -106,8 +109,8 @@ test('LK3. De eerste nieuwe termijn bevat eerder opgebouwde rente, zonder een tw
  assert.equal(t.flows.principal20,130);
  assert.equal(t.debt20,130);
 });
-function arrears(human,expired=false){
- const {w,t}=fixture('c4',human);
+function arrears(human,expired=false,opening=fixed){
+ const {w,t}=fixture('c4',human,opening);
  w.day=20;F.accrue10(w,t);t.cash=-172;
  w.day=21;t.playerDue11=5;
  t.salaryDue22=4;
@@ -263,7 +266,7 @@ test('LK9. Eén werkelijke bankboeking. Een offerte en een afgewezen herhaling w
 });
 for(const until of [9,4,2])test('LK10. Twente dag 3 vóór loting. Vijf loonrondes met afkoopaanbod t/m dag '+until,()=>{
  const expired=until<3,expires=until<7;
- const {w,t}=fixture();
+ const {w,t}=fixture('c4',false,fixed);
  w.day=1;F.licence9(w,t);
  w.day=3;t.cash=0;
  t.salaryDue22=4;
@@ -334,7 +337,7 @@ test('LK11. Het krediet bij Almere City berust op dezelfde getekende sponsorinko
 });
 test('LK12. N.E.C. kan alleen met voldoende vaste dekking de eerste saneringstermijn betalen',()=>{
  for(const [id,guaranteed,margin] of [[null,0,-156474],[1,135540,-20934],[0,218000,61526]]){
-  const {w,t}=fixture('c5');t.cash=-3;
+  const {w,t}=fixture('c5',false,fixed);t.cash=-3;
   if(id!==null){
    F.sponsorAction42(w,t,'search',null,0,true);
    assert.match(F.sponsorAction42(w,t,'sign',id,0,true),/tekent/);
@@ -356,7 +359,7 @@ test('LK12. N.E.C. kan alleen met voldoende vaste dekking de eerste saneringster
 });
 
 test('LK12. Een positief saldo op de betaaldag sluit een voorzienbaar tekort niet uit, ook zonder bod',()=>{
- const {w,t}=fixture();
+ const {w,t}=fixture('c4',false,fixed);
  w.day=1;F.licence9(w,t);
  w.day=3;t.cash=.05;
  const quiet=structuredClone(w),other=quiet.teams[t.id];
@@ -377,5 +380,27 @@ test('LK12. Een positief saldo op de betaaldag sluit een voorzienbaar tekort nie
    assert.equal((team.salaryDue22||0)+(team.playerDue11||0),0);
   }
   assert.equal(eur(team.cash),expected);
+ }
+});
+
+test('LK13. Bij de actuele loonlast dekt € 200.000 de oudste posten maar niet de volgende betaaldag',()=>{
+ for(const owner of [false,true]){
+  const {w,t}=arrears(owner,true,sample);
+  const before=audit(w,t),q=F.loanQuote44(w,t,200);
+  assert.ok(q.ok&&!q.serviceable);
+  assert.equal(q.refusal.day,23);
+  assert.ok(q.refusal.cash<0);
+  assert.equal(F.takeLoan44(w,t,200,!owner),false);
+  assert.deepEqual(audit(w,t),before);
+  // Toets de geraamde tekorten tegen de verschuldigde posten van de zevende loonweek.
+  const team=structuredClone(t),copy=structuredClone(w);
+  copy.teams={[t.id]:team};
+  team.cash=F.round9(team.cash+200);
+  F.settlePlayers11(copy,team);D.settleSalary22(copy,team);
+  assert.equal(team.cash,19);
+  F.licence9(copy,team);
+  copy.day=23;
+  F.month11(copy,7/52);D.payroll21(copy,7/52,team);
+  assert.equal(q.refusal.cash,F.round9(team.cash-team.playerDue11-team.salaryDue22));
  }
 });

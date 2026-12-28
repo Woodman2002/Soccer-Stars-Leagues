@@ -1,8 +1,10 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// De oorspronkelijke vrije spelers, tekengelden en de koopsom van €58.000 horen bij elkaar.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
 const {world_career:C,world_competitions:K,world_market:M,world_deals:D,world_prices:P,world_recruitment:R,world_finance:F}=await engine();
-const sample=C.createWorld('c0',23901);
+const sample=oudeBeginstand(23901);
 
 function shortfall(ai=false,weekly=.1){
  const w=structuredClone(sample),t=w.teams.c0,s=w.teams.c1;

@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
+import {oudeBeginstand} from './beginstand.mjs';
 const {world_career:C,world_abroad:B,world_market:M,core_players:Q}=await engine();
 
 test('Openingsmarkt volgt de vorige werkgevers zonder vaste voorraad per land, divisie of leeftijd',()=>{
@@ -107,7 +108,7 @@ test('Dezelfde werknemer heeft bij een betaalde transfer één beslisdatum en ac
 
 test('Een prijsstijging op de beslisdag bereikt beide kopers, die alleen bij dekking kunnen tekenen',async()=>{
  const {world_deals:D,world_prices:P}=await engine();
- const base=C.createWorld('c0',23901),outcomes=[];
+ const base=oudeBeginstand(23901),outcomes=[];
  for(const computer of [false,true])for(const funded of [false,true]){
   const w=structuredClone(base),t=w.teams.c0,s=w.teams.c1,p=s.roster.find(p=>p.id==='p1ad8vj-7');
   t.cash=50000; // Eerst een betaalbaar bod, daarna eventueel kasverlies.
@@ -141,4 +142,23 @@ test('Een prijsstijging op de beslisdag bereikt beide kopers, die alleen bij dek
   outcomes.push([t.cash,s.cash,p.week17,p.contract]);
  }
  assert.deepEqual(outcomes.slice(0,2),outcomes.slice(2));
+});
+
+test('Een kas met dekking verplicht de koper niet boven zijn waardering door te bieden',async()=>{
+ const {world_deals:D,world_prices:P}=await engine();
+ const w=C.createWorld('c0',23901),t=w.teams.c0,s=w.teams.c1,p=s.roster.find(p=>p.id==='p1ad8vj-7');
+ t.cash=50000;w.unemployed20={year:w.year};
+ w.follow28={[p.id]:{c2:2,c3:2,c5:2}};
+ const deal=D.negotiate20(w,t,p,D.proposal(w,t,p,s,3),{});
+ deal.weekly=D.euros17(deal.weekly*1.15);
+ const fee=P.acceptance28(w,s,p,t,{}).min;
+ assert.ok(M.hold28(w,t,{seller:s,p,fee,deal}));
+ w.day=2;
+ const price=P.acceptance28(w,s,p,t,{}),before=[t.cash,s.cash];
+ assert.ok(price.min>fee&&price.ask>P.buyerLimit28(w,t,p)&&price.ask+deal.fee<t.cash);
+ const pending=w.tenders28[0];
+ M.settleOffers(w);M.resolve28(w,true);
+ assert.equal(pending.fee,fee);
+ assert.ok(s.roster.includes(p)&&!t.roster.includes(p));
+ assert.deepEqual([t.cash,s.cash],before);
 });

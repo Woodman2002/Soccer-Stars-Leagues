@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
+import {oudeBeginstand} from './beginstand.mjs';
 const {world_career:C,world_finance:F,world_facilities:G,world_deals:D,world_competitions:K,world_licence:V}=await engine();
 const sample=C.createWorld('c0',23901);
 const money=F.round9;
@@ -87,8 +88,9 @@ test('P4. Hersteltermijn eindigt op een toegestane beoordelingsdag of bij de jaa
  }
 });
 test('P5. Een herstelde vorige wanbetaling wist de rechten bij een later nieuw tekort niet uit',()=>{
- for(const paid of [true,false]){
-  const w=structuredClone(sample),t=w.teams.c48;
+ // Spelersrechten verschillen per selectie. Eigendom, termijnen en sanctie moeten gelijk blijven.
+ for(const [opening,rights] of [[oudeBeginstand(23901),63315],[sample,101701]])for(const paid of [true,false]){
+  const w=structuredClone(opening),t=w.teams.c48;
   w.year=3;w.day=0;
   t.licence={year:3,years:2,shortfall:5000,action:'drop'};
   t.watch11={ban:true,level:6,shortfall:5000,lateYear:2,lateDay:50,started:50,sinceYear:2};
@@ -98,7 +100,7 @@ test('P5. Een herstelde vorige wanbetaling wist de rechten bij een later nieuw t
   w.day=172;w.finished=true;
   const r=V.report11(w,t).recovery43;
   assert.equal(r.property,4721);
-  assert.equal(r.players,63315);
+  assert.equal(r.players,rights);
   V.licenceReview(w,{},()=>{});
   assert.equal(t.licence.review43.failed,!paid);
   assert.equal(!!t.insolvent22,!paid);

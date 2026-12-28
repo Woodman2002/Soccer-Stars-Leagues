@@ -1,8 +1,10 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// Herhaal de concrete huur- en minutenafwegingen met de oude concurrenten in de selectie.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
 const {world_career:C,world_deals:D,world_loans:L,world_recruitment:R}=await engine();
-const sample=C.createWorld(null,23901);
+const sample=oudeBeginstand(23901,null);
 function desk(from='c262',to='c226',id='p6hsh8b-8',stronger=true){
  const w=structuredClone(sample),s=w.teams[from],t=w.teams[to],p=s.roster.find(a=>a.id===id);
  // Two extra points for the competing fifth player keep the 45/50%
@@ -87,7 +89,7 @@ test('Huurweging 4. Einddatum geldt bij de huurder ook voor de inschatting en he
 });
 
 test('Een gemiste belofte levert geen voordeel op als de huurder nog minder minuten kan bieden',()=>{
- const w=C.createWorld('c0',123),t=w.teams.c0,s=w.teams.c1,p=s.roster[7];
+ const w=oudeBeginstand(123),t=w.teams.c0,s=w.teams.c1,p=s.roster[7];
  p.contract=3;p.available20=w.year;
  assert.equal(p.name,'Jens de Groot');
  const path=L.pathway42(w,s,t,p);

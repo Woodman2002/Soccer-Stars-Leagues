@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// De oorspronkelijke dividendruimte is nodig voor de proef met €52.000 lokale herinleg. De nieuwe opening rekent ook een fractie af.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -5,8 +7,8 @@ const {world_career:C,world_finance:F,world_deals:D,world_coach_finance:I,world_
 const sample=C.createWorld(null,123);
 const wallet=(w,t)=>w.owner21?.investors34?.[t.id]||0;
 const total=(w,t)=>F.round9(t.cash+wallet(w,t)+(w.owner21?.market42||0)+w.private21.cash);
-function profitable(){
- const w=structuredClone(sample),t=w.teams.c1;
+function profitable(w=structuredClone(sample)){
+ const t=w.teams.c1;
  // Controlled previous year. Prevent a change in natural opening earnings
  // from confounding the split between private and club accounts.
  Object.assign(t.board20,{business:1,investment:.4,growth:.1,finance:.8});
@@ -14,7 +16,7 @@ function profitable(){
  return {w,t};
 }
 test('Eigen middelen ontstaan pas na betaling. Dividend, marktfonds en kas sluiten tot op de euro',()=>{
- const {w,t}=profitable(),sum=total(w,t),cash=t.cash;
+ const {w,t}=profitable(oudeBeginstand(123,null)),sum=total(w,t),cash=t.cash;
  assert.equal(D.shareQuote22(w,t,5).investor.cash,0);
  assert.equal(wallet(w,t),0);
  assert.equal(D.invest42(w,t,1,true),false);
@@ -42,6 +44,21 @@ test('Eigen middelen ontstaan pas na betaling. Dividend, marktfonds en kas sluit
  assert.equal(D.shareQuote22(saved,saved.teams.c1,1).investor.cash,0);
  saved.owner21.market42=-1;
  assert.equal(I.validate(saved),false);
+});
+test('Dividend bij lagere loonruimte laat de niet herbelegde €200 op naam van de aandeelhouders staan',()=>{
+ const {w,t}=profitable(),sum=total(w,t),cash=t.cash;
+ D.shareholderDay42(w,t);
+ assert.equal(t.flows.dividend21,-63);
+ assert.equal(t.cash,F.round9(cash-63));
+ assert.equal(wallet(w,t),25.2);
+ assert.equal(w.owner21.market42,37.8);
+ assert.equal(w.owner21.origins44[t.country],37.8);
+ assert.equal(D.invest42(w,t,26,true),false);
+ assert.equal(D.invest42(w,t,25,true),true);
+ assert.equal(wallet(w,t),.2);
+ assert.equal(t.flows.ownerCapital21,25);
+ assert.equal(total(w,t),sum);
+ assert.ok(I.validate(JSON.parse(JSON.stringify(w))));
 });
 test('Geen dividend bij schuld, verlies, gebrek aan dekking of ledenbezit',()=>{
  for(const condition of [{debt20:1},{playerDue11:1},{owner20:'Ledenvereniging'},{ledger:{year:1,balance9:{profit:-1}}},{cash:1}]){

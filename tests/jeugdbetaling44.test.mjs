@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// De kasgrenzen voor p1gdhs1u-0 veronderstellen de loonlijst uit de eerdere start.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -5,8 +7,10 @@ const {world_career:C,world_finance:F,world_deals:D,world_competitions:K,world_r
 const sample=C.createWorld(null,23901);
 sample.day=1;
 C.academy14.open(sample);
+const opening=oudeBeginstand(23901,null);
+opening.day=1;C.academy14.open(opening);
 function school(cash=17){
- const w=structuredClone(sample),t=w.teams.c93,p=T.list(w,t).find(p=>p.id==='p1gdhs1u-0');
+ const w=structuredClone(opening),t=w.teams.c93,p=T.list(w,t).find(p=>p.id==='p1gdhs1u-0');
  w.day=2;t.cash=cash;t.licenceYear9=w.year;
  const d=R.view14(w,t);
  return {w,t,p,d};

@@ -11,9 +11,10 @@ def trial(browser,folder):
     backup=folder/'verhuur.json'
     run(['node','--input-type=module','-e',"""
 import {engine} from './tests/bundle.mjs';
+import {oudeBeginstand} from './tests/beginstand.mjs';
 import {writeFileSync} from 'node:fs';
 const {world_career:C}=await engine();
-const w=C.createWorld('c0',23901);
+const w=oudeBeginstand(23901);
 w.day=26;
 writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
 """,str(backup)],check=True)

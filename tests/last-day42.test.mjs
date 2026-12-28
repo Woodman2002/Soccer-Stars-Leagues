@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// De biedingen op de laatste dag gaan over de aangewezen aflopende contracten.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -8,7 +10,7 @@ globalThis.matchMedia??=()=>({matches:false,addEventListener(){}});
 globalThis.document??={addEventListener(){},documentElement:{classList:{toggle(){}}}};
 globalThis.location??=new URL('https://localhost/');
 const {world_storage:S}=await engine('ui/game.js','ui/month.js');
-const sample=C.createWorld('c35',23901);
+const sample=oudeBeginstand(23901,'c35');
 
 function lastPrecontract42(extra=0){
  const w=structuredClone(sample),buyer=w.teams.c35,seller=w.teams.c0;

@@ -1,10 +1,12 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
+import {oudeBeginstand} from './beginstand.mjs';
 const {world_career:C,world_recruitment:R,world_deals:D,world_loans:B,world_licence:L}=await engine();
-const sample=C.createWorld('c0',23901);
-function squad(n=9){
- const w=structuredClone(sample),t=w.teams.c1;
+// Nine signed players before seven contracts lapse. The current Feyenoord starts with eight.
+const sample=oudeBeginstand(23901);
+function squad(n=9,base=sample){
+ const w=structuredClone(base),t=w.teams.c1;
  t.roster=t.roster.slice(0,n);
  for(const p of t.roster)Object.assign(p,{age:25,contract:3,fit:100,injuredUntil:0,suspended20:0});
  return {w,t,read:()=>R.recruitmentNeed(t,R.depth12(w,t))};
@@ -85,4 +87,19 @@ test('Dezelfde selectie kan meer dan twee wissels nodig hebben bij opeenvolgende
  assert.deepEqual(t,before);
  for(const p of t.roster)p.fit=60;
  assert.ok(check(2).gap>heavy.gap);
+});
+
+test('Bankplanning · actuele beginselectie met acht profs telt de eerste twee uitvallers mee',()=>{
+ const base=C.createWorld('c0',23901);
+ const {t,read}=squad(8,base);
+ assert.equal(t.roster.length,8);
+ assert.equal(read().coverPlan,null);
+ t.roster[0].suspended20=40;
+ const first=read();
+ assert.equal(first.depth.available,7);
+ assert.ok(first.coverPlan.immediate>0&&first.coverPlan.immediate<1);
+ t.roster[1].suspended20=40;
+ const second=read();
+ assert.equal(second.depth.available,6);
+ assert.ok(second.coverPlan.immediate>first.coverPlan.immediate&&second.coverPlan.immediate>=1);
 });

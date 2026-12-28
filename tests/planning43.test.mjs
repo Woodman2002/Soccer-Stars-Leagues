@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// De verkoop- en loongevallen gebruiken de oude vraag en de kandidaat van €1.677.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtempSync,readFileSync,rmSync} from 'node:fs';
@@ -76,7 +78,7 @@ test('Inschrijving verwerkt gelijktijdig huur, koop, terugkeer, onderhandeling, 
 });
 
 function listing(){
- const w=structuredClone(sample),t=w.teams.c1,p=t.roster.find(a=>a.id==='p1ad8vj-7');
+ const w=oudeBeginstand(23901),t=w.teams.c1,p=t.roster.find(a=>a.id==='p1ad8vj-7');
  t.cash=100000;
  t.roster.forEach((x,i)=>{
   Object.assign(x,{contract:i<5?1:3,age:26,fit:100,potential:Math.max(x.potential,60)});
@@ -140,7 +142,7 @@ test('Zeven spelers na verkoop kunnen op de inschrijfdatum vier worden. Afwegen 
 });
 
 test('Een financieel afgewezen meerjarenbod kan een kortere offerte opleveren. De agent en de begroting beslissen opnieuw',()=>{
- const w=structuredClone(sample),t=w.teams.c32;
+ const w=oudeBeginstand(23901),t=w.teams.c32;
  t.roster.splice(4);
  w.teams={c0:{...w.teams.c0,roster:[]},c32:t};w.globe20.nations={};
  const pay=F.shortTerm42(w,t);

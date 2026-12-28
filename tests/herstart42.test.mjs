@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// De vervanging na de doorstart vergt dezelfde voorafgaande uitgaande huur.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -34,7 +36,7 @@ async function reload(w){
 }
 
 test('De eerste doorstart vervangt de failliete selectie door zeven lokale jaarcontracten met echte loonkosten',async()=>{
- let w=structuredClone(sample),t=w.teams.c0;
+ let w=oudeBeginstand(23901),t=w.teams.c0;
  const own=t.roster.map(p=>p.id),parent=w.teams.c34,borrower=w.teams.c19;
  const out=t.roster.find(p=>p.id==='p104gbqj-6'),incoming=parent.roster.find(p=>p.id==='pii32l3-5');
  assert.ok(L.lend(w,out.id,borrower.id));

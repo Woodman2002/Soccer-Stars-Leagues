@@ -73,6 +73,10 @@ def run(page, url, directory):
     expect(page).to_have_url(url)
     expect(page.locator("#offline")).to_contain_text("Gereed voor offline spelen", timeout=60000)
     expect(page.locator("body")).to_contain_text(VERSION.replace("-", " · ", 1).replace("-", " "))
+    pack=page.locator('#sslSongs')
+    expect(pack).to_contain_text('Clubliederen downloaden',timeout=15000)
+    pack.click()
+    expect(pack).to_contain_text('beschikbaar',timeout=90000)
     count = page.evaluate("""async () => {
       const names = await caches.keys();
       const cache = await caches.open(names.find(n => n.startsWith('ssl-table-v1:'+location.href+':')));

@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// De uitstelproef gebruikt de start waarin Almería de tiende beschikbare Zweed onder contract heeft.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -13,7 +15,7 @@ const save=async w=>(await S.readBackupFile(await S.backupFile({format:'ssl-back
 for(const [start,late,game,first,end] of [[39,40,41,40,44],[68,69,70,69,73],[96,96,96,97,98]]){
  test('T1 Late Zweedse oproep voor een competitieduel op dag '+game+' · ook bij herladen',async()=>{
   for(const left of [4,5]){
-   const w=world(),local=w.teams.c121;
+   const w=oudeBeginstand(23901),local=w.teams.c121;
    w.day=start;
    // Isolate this real national fixture and the real Almería schedule.
    // For the last window use the same national opponents on the later date.

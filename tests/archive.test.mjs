@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// Bij het tweede faillissement zijn de personeels- en betalingsverplichtingen van Telstar bepalend.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -62,7 +64,7 @@ test('Boedels tellen één keer per club en seizoen, ook in gemengde oude archie
 });
 
 test('Een herstart die pas na de inschrijfdatum vijf spelers kan opstellen bewaart het verlopen boekjaar',()=>{
-  const w=C.createWorld('c0',123),t=w.teams.c236;
+  const w=oudeBeginstand(123),t=w.teams.c236;
   t.pending22=true;
   t.roster=t.roster.slice(0,3);
   t.opening=t.cash=-1000000;

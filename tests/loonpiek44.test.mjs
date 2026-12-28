@@ -1,8 +1,10 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// De toets op de euro gebruikt in ieder alternatief dezelfde oude loonsom en beginsaldi.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
 const {world_career:C,world_finance:F,world_deals:D}=await engine();
-const sample=C.createWorld(null,23901);
+const sample=oudeBeginstand(23901,null);
 const eur=x=>Math.round(x*1000);
 const days=[3,7,10,13,17];
 

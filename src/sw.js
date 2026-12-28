@@ -1,7 +1,14 @@
 const PREFIX='ssl-table-v1:'+self.registration.scope+':';
 // GENERATED OFFLINE MANIFEST
 const home='./index.html';
-const isArt=key=>key.startsWith('./logos/')||key.startsWith('./flags/');
+const optional=new Set(songs),core=ASSETS.filter(key=>!optional.has(key));
+const bytes=new Map(ASSETS.map((key,i)=>[key,sizes[i]]));
+const sum=keys=>keys.reduce((total,k)=>total+bytes.get(k),0);
+async function verified(key,response){
+ if(response?.status!==200||response.redirected)return false;
+ const hash=await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer());
+ return Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')===integrity[key];
+}
 const files=new Set(ASSETS);
 const scope=self.registration.scope;
 
@@ -14,11 +21,7 @@ async function download(key){
   const response=await fetch(new Request(url.href,{cache:'reload',signal:controller.signal,redirect:'error'}));
   if(response.status!==200||response.redirected)throw Error(key);
   if(key!==home&&response.headers.get('content-type')?.includes('text/html'))throw Error(key);
-  if(integrity[key]){
-   const hash=await crypto.subtle.digest('SHA-256',await response.clone().arrayBuffer());
-   const hex=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
-   if(hex!==integrity[key])throw Error('Versieverschil '+key);
-  }
+  if(!await verified(key,response))throw Error('Versieverschil '+key);
   return response;
  }finally{clearTimeout(timeout)}
 }
@@ -38,31 +41,88 @@ async function repairLegacy(){
   await previous.put(home,new Response(html,{headers}));
  }
 }
-async function install(){
- try{await repairLegacy()}catch{/* A legacy cache must never block a clean install. */}
- const cache=await caches.open(CACHE);
- const ordered=[...ASSETS.filter(k=>!isArt(k)),...ASSETS.filter(isArt)];
- const load=async key=>{
+async function announce(message){
+ const pages=await self.clients.matchAll({includeUncontrolled:true,type:'window'});
+ for(const page of pages)if(page.url.startsWith(scope))page.postMessage(message);
+}
+async function batches(keys,operation){
+ for(let i=0;i<keys.length;i+=8){
+  const done=await Promise.allSettled(keys.slice(i,i+8).map(operation));
+  const failed=done.find(row=>row.status==='rejected');
+  if(failed)throw failed.reason;
+ }
+}
+async function copyVerified(key,cache,previous){
+ for(const other of previous){
+  try{
+   const hit=await other.match(key);
+   if(await verified(key,hit)){
+    if(other!==cache)await cache.put(key,hit);
+    return true;
+   }
+  }catch{/* An unreadable old entry is not a usable update. */}
+ }
+ return false;
+}
+async function populate(cache,keys,previous,kind){
+ const missing=[];
+ await batches(keys,async key=>{
+  if(!await copyVerified(key,cache,previous))missing.push(key);
+ });
+ const totalBytes=sum(missing);
+ let received=0,last=0;
+ const status=()=>announce({kind,received,totalBytes,count:keys.length-missing.length+last,total:keys.length});
+ await status();
+ await batches(missing,async key=>{
   for(let attempt=1;attempt<=3;attempt++){
    try{
     await cache.put(key,await download(key));
+    received+=bytes.get(key);last++;
+    if(last%8===0||last===missing.length)await status();
     return;
    }catch(error){
-    if(isArt(key))return;
-    if(attempt===3)throw error;
+    if(attempt===3||error.name==='QuotaExceededError')throw error;
     await new Promise(resolve=>setTimeout(resolve,350*attempt));
    }
   }
- };
+ });
+}
+async function install(){
+ try{await repairLegacy()}catch{/* A legacy cache must never block a clean install. */}
+ const previous=await Promise.all((await caches.keys()).filter(n=>n.startsWith(PREFIX)&&n!==CACHE).reverse().map(n=>caches.open(n)));
+ const cache=await caches.open(CACHE);
  try{
-  for(let i=0;i<ordered.length;i+=8){
-   await Promise.all(ordered.slice(i,i+8).map(load));
-   const pages=await self.clients.matchAll({includeUncontrolled:true,type:'window'});
-   for(const page of pages)if(page.url.startsWith(scope))page.postMessage({
-    kind:'offlineProgress',count:Math.min(i+8,ordered.length),total:ordered.length
-   });
-  }
+  await populate(cache,core,[cache,...previous],'offlineProgress');
+  const present=await cache.keys();
+  const urls=new Set(present.map(r=>r.url));
+  if(core.some(k=>!urls.has(new URL(k,scope).href)))throw Error('Onvolledige installatie');
  }catch(error){await caches.delete(CACHE);throw error}
+ // Carry forward existing club audio if possible. Never fetch it on install.
+ if(previous.length)try{await batches(songs,key=>copyVerified(key,cache,previous))}catch{}
+}
+async function audioStatus(){
+ const cache=await caches.open(CACHE);
+ const present=new Set((await cache.keys()).map(request=>request.url));
+ const remaining=songs.filter(key=>!present.has(new URL(key,scope).href));
+ return {kind:'songStatus',ready:remaining.length===0,totalBytes:sum(remaining),size:sum(songs)};
+}
+let audioJob;
+async function handleAudio(event){
+ if(event.data.kind==='checkSongs'){
+  event.source?.postMessage({...await audioStatus(),busy:!!audioJob});
+  return;
+ }
+ if(audioJob)return audioJob;
+ audioJob=(async()=>{
+  let failed=false;
+  try{
+   const cache=await caches.open(CACHE);
+   await populate(cache,songs,[cache],'songProgress');
+  }catch{failed=true}
+  finally{audioJob=null}
+  await announce({...await audioStatus(),failed});
+ })();
+ return audioJob;
 }
 self.addEventListener('install',event=>event.waitUntil(install()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
@@ -72,6 +132,9 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
 // Auto-activate only for a single idle home screen. With multiple clients
 // leave activation to the normal browser lifecycle.
 self.addEventListener('message',event=>{
+ if(['checkSongs','getSongs'].includes(event.data?.kind)){
+  event.waitUntil(handleAudio(event));return;
+ }
  if(event.data?.kind!=='idleHome')return;
  event.waitUntil((async()=>{
   const windows=(await self.clients.matchAll({includeUncontrolled:true,type:'window'})).filter(c=>c.url.startsWith(scope));
@@ -127,6 +190,7 @@ async function loadFile(key){
   const hit=await cache.match(key);
   if(hit?.status===200&&!hit.redirected)return hit;
  }catch{/* Online-only operation if the browser blocks storage. */}
+ if(optional.has(key))return new Response(null,{status:404});
  const fresh=await download(key);
  if(cache)try{await cache.put(key,fresh.clone())}catch{}
  return fresh;

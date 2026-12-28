@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
+import {oudeBeginstand} from './beginstand.mjs';
 
 globalThis.window={addEventListener(){}};
 globalThis.matchMedia=()=>({matches:false,addEventListener(){}});
@@ -8,7 +9,9 @@ globalThis.document={addEventListener(){},documentElement:{classList:{toggle(){}
 globalThis.location=new URL('https://localhost/');
 const {world_career:C,world_finance:F,world_deals:D,world_licence:V,world_competitions:K,
  world_market:M,ui_licensing:L}=await engine('ui/game.js','ui/month.js');
-const trainer=C.createWorld('c0',23901),neutral=C.createWorld(null,23901);
+const trainer=C.createWorld('c0',23901);
+// Alleen de oorspronkelijke N.E.C.-lasten bieden hier ruimte voor de getoonde regeling.
+const neutral=oudeBeginstand(23901,null);
 const plain=html=>html.replace(/<[^>]+>/g,' ').replace(/&nbsp;|\s+/g,' ').trim();
 const audit=(w,t)=>JSON.stringify([t,w.private21,w.owner21,w.decisions11,w.globe20.bills,w.news]);
 function report(w,t){

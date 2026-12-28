@@ -18,6 +18,8 @@ import {engine} from './tests/bundle.mjs';
 import {writeFileSync} from 'node:fs';
 const {world_career:C,talent29:Y}=await engine();
 const w=C.createWorld('c0',23903);
+// Same previously affordable scenario as JT3. The current unadjusted cash is tested separately in Node.
+w.teams.c0.cash=3879.219;w.teams.c172.cash=158.581;
 w.day=1;C.academy14.open(w);w.day=164;
 const {t,p}=Y.locate(w,'p1lkchag-2');
 Object.assign(p,{power:87,aim:87,mass:87,stamina:87});

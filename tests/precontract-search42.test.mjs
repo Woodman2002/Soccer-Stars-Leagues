@@ -1,3 +1,4 @@
+// Onderhandel in het laatste contractjaar, onafhankelijk van de nieuwe contractduur.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -124,7 +125,7 @@ test('Een al getekend zomerloon kan een tweede meerjarige aanwinst onbetaalbaar 
 });
 test('Een in de acht geregistreerde prof onderhandelt met een externe club over de rol na de zomer',()=>{
  const w=structuredClone(sample);w.day=86;
- const s=club(w,'c0'),t=club(w,'extGER'),p=registered(s,'p11iec7e-1');
+ const s=club(w,'c0'),t=club(w,'extGER'),p=registered(s,'p11iec7e-1');p.contract=1;
  const q=B.contract42(w,t,null,p,3);
  const expect=D.negotiate20(w,t,p,D.proposal(w,t,p,null,3,undefined,'expiry'),{});
  assert.ok(q.willing,q.reason);

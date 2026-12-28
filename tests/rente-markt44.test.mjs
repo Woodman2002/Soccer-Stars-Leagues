@@ -1,10 +1,12 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// Alle vier betaalroutes gebruiken de vaste koopsom van dezelfde prof.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
 
 const {world_career:C,world_competitions:K,world_market:M,world_deals:D,world_incoming:I,
  world_recruitment:R,world_finance:F}=await engine();
-const sample=C.createWorld('c0',23901);
+const sample=oudeBeginstand(23901);
 
 for(const route of ['inbox verkoper','bod manager','besluitdag AI','directe aankoop AI']){
  test('Termijnbetaling telt pas na de bankdag mee op beide rekeningen · '+route,()=>{

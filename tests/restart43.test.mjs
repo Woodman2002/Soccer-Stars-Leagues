@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// De concrete scoutopdracht en het vrije bod gebruiken hun gezamenlijke oude beginstand.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -304,7 +306,9 @@ test('Een late kandidaat keert via dezelfde inschrijving terug, ongeacht de hist
 });
 
 test('Een rapport vóór de deadline ondersteunt een concreet bod. Dezelfde informatie heft een nieuw verbod niet op',async()=>{
- const source=structuredClone(sample),id='p1e1in8a-0';
+ const source=oudeBeginstand(23901),id='p1e1in8a-0';
+ bankrupt(source,ids.map(id=>source.teams[id]));
+ close(source);
  J.changeEmployer(source,'c1',false,true);
  const free=source.free.find(p=>p.id===id);
  const initial=M.scouting20(source,free),cash=source.teams.c1.cash;

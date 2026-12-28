@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// Dijon en Mirandés worden getoetst op de historische grensbedragen voor loon en huur.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -11,7 +13,7 @@ function paid(w,t,n){
  }
 }
 test('Dijon vergelijkt twee haalbare verlengingen met dezelfde rol op de echte betaaldagen',()=>{
- const w=structuredClone(sample),t=w.teams.c196;
+ const w=oudeBeginstand(23901,null),t=w.teams.c196;
  // With the opening squad the first term is four seasons. Give that
  // signing fee (€2k) the same €212 margin as the historical two-year job.
  paid(w,t,1);w.day=5;t.cash=2.212;t.debt20=17;
@@ -44,7 +46,7 @@ test('Dijon vergelijkt twee haalbare verlengingen met dezelfde rol op de echte b
  assert.equal(D.renewPlan20(w,t,p,D.retention20(w,t,p)).fee,2);
 });
 function mirandes(){
- const w=structuredClone(sample),t=w.teams.c133,s=w.teams.c121;
+ const w=oudeBeginstand(23901,null),t=w.teams.c133,s=w.teams.c121;
  // A complete bench. Reproduce the payroll and a quoted wage split,
  // without importing a replay or running the game clock.
  t.roster[0].week17=2.678;t.roster[6].week17=.994;
@@ -100,7 +102,7 @@ test('Een gedeeltelijke betaling en een tweede bod tellen alleen voor de relevan
  assert.equal(t.cash,2.34);
 });
 test('Dijon houdt rekening met een eigen lopend bod, ook na herladen',()=>{
- const w=structuredClone(sample),t=w.teams.c196;
+ const w=oudeBeginstand(23901,null),t=w.teams.c196;
  paid(w,t,1);w.day=5;t.cash=2.212;t.debt20=17;
  const first=t.roster.find(a=>a.id==='pqv0co6-1'),p=t.roster.find(a=>a.id==='prezk24-7');
  F.splitPastWages(w,t,first.week17,t,1.848);

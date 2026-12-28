@@ -491,13 +491,20 @@ function openingExit42(previous,t,p,arrival,priorManager,previousTerm){
  D.reset17(p,role,t.id,previous.year-previousTerm);
  const place=R.allocation42(prior,prior.roster,0,t.board20.investment).find(x=>x.p===p).share;
  const d=D.retention20(previous,prior,p);
- const offer=d.retain&&D.renewPlan20(previous,prior,p,d);
+ const review={},offer=d.retain&&D.renewPlan20(previous,prior,p,d,undefined,review);
  const record={club:t.id,wage:p.week17,year:0,played42:previous.strength[t.country]?.[t.division],
   openingRole42:place,oldYears42:previousTerm};
  let reason;
  if(d.exit)reason='perspective';
  else if(!d.retain)reason='surplus';
- else if(!offer)reason='terms';
+ else if(!offer){
+  // Use only obstacles that actually arose. A mixed review can include
+  // a refusal followed by an acceptable but unaffordable alternative.
+  if(review.funding||review.signing)reason='funds';
+  else if(review.policy)reason='payPolicy';
+  else if(!review.offers&&review.refused)reason='refusedRole';
+  else reason='terms';
+ }
  else if(preferenceOpen42(previous,p,prior,prior,offer).wait)reason='wait';
  // An affordable renewal can still be passed up for the known replacement.
  // Compare their projected use and contractual cost at this club, including
@@ -561,6 +568,13 @@ function openingJob42(w,t,p,term,jobs){
  jobs.delete(match);
  return true;
 }
+// Invert the same professional pay scale used to quote contracts.
+// Salary is in thousands per week. Skill and final terms are still drawn
+// independently of the assumed job, for both an incumbent and a predecessor.
+function openingGrade(t,weekly){
+ const scale=modCorePlayers.scale11,reference=scale(t.rating);
+ return t.rating+Math.log(weekly/reference)/Math.log(scale(t.rating+1)/reference);
+}
 function initialFreeAgents(w,fresh){
  const pool=[],register=modWorldBirthdays.playerRegistry(w);
  // Nobody controls the previous employer. Its books are used only for
@@ -587,10 +601,11 @@ function initialFreeAgents(w,fresh){
  candidates.sort((a,b)=>hash(a.job.p.id+'/volgorde')-hash(b.job.p.id+'/volgorde'));
  for(const {job:{t,p:arrival,priorManager},r} of candidates){
   const expiry=r();
-  // Sample previous employees from the local mix of roles and age
-  // groups. Skills vary with the observed dispersion of team-mates.
-  const colleague=choose(t.roster,r),a=choose(t.roster,r),b2=choose(t.roster,r);
-  const base=overall(colleague)+(overall(a)-overall(b2))*r();
+  // Estimate the old job from the replacement and another paid role
+  // on the same payroll. Both wages carry their own negotiation history.
+  // Do not add a team-mate's entire star premium to another star.
+  const colleague=choose(t.roster,r);
+  const base=openingGrade(t,Math.sqrt(wage(arrival)*wage(colleague)));
   const seed=hash(arrival.id+'/vorige-overeenkomst');
   const p=player(t,seed,base,0,false,seed);
   p.age=colleague.age+1;
@@ -1660,5 +1675,5 @@ function annual(w,positions={},humanId=w.unemployed20?null:w.club,coachClaims34,
  }
 }
 
-return {entries14,cashDay44,liveCandidate44,expiryLeads42,activeSale42,feeRace42,declinedBid42,preOpen42,preReply44,preCheck42,preFunds42,preDrop42,preBid42,preAlternatives42,summers42,resolvePre42,arrivePre42,endPre42,clearPre42,tie42,openingDuration42,openingJob42,openingExit42,tender28,finalReview42,alternatives42,updateLeagues,improve29,hold28,resolve28,live28,decision42,canBuy14,deferred14,agreement14,commitments14,schedule14,processForward14,cancelClub14,standing14,strongest14,lost14,bidDates14,intake12,youthScore14,wageCover11,canPromoteYouth11,permitBid11,survey21,scouting20,guess20,profile42,logBid,acceptCounter,annual,cash,initialFreeAgents,note,offer,renew,renewalTerms,optionTerms42,extendOption,revisedBid,saleQuote,scout,sell,settleOffers,shortlist,windowOpen,youth};
+return {entries14,cashDay44,liveCandidate44,expiryLeads42,activeSale42,feeRace42,declinedBid42,preOpen42,preReply44,preCheck42,preFunds42,preDrop42,preBid42,preAlternatives42,summers42,resolvePre42,arrivePre42,endPre42,clearPre42,tie42,openingGrade,openingDuration42,openingJob42,openingExit42,tender28,finalReview42,alternatives42,updateLeagues,improve29,hold28,resolve28,live28,decision42,canBuy14,deferred14,agreement14,commitments14,schedule14,processForward14,cancelClub14,standing14,strongest14,lost14,bidDates14,intake12,youthScore14,wageCover11,canPromoteYouth11,permitBid11,survey21,scouting20,guess20,profile42,logBid,acceptCounter,annual,cash,initialFreeAgents,note,offer,renew,renewalTerms,optionTerms42,extendOption,revisedBid,saleQuote,scout,sell,settleOffers,shortlist,windowOpen,youth};
 })();

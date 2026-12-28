@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
+import {oudeBeginstand} from './beginstand.mjs';
 const {world_career:C,world_finance:F,world_facilities:G,world_deals:D,world_competitions:K,world_licence:V,world_market:M,world_prices:P,core_players:Q}=await engine();
 const sample=C.createWorld('c0',23901);
 const money=F.round9;
@@ -350,11 +351,14 @@ test('Vastgelegde overdracht telt netto als mogelijke dekking, pas als geld op d
  assert.ok(!t.roster.includes(p)&&b.roster.includes(p));
 });
 
-test('Dezelfde club krijgt een passende maatregel zonder voorgeschreven volgorde of extra geldstraf',()=>{
+// Hetzelfde ongegarandeerde tekort weegt anders bij de gestegen loonsom van Leeds.
+for(const [version,opening,uncovered] of [
+ ['2.46.1',oudeBeginstand(23901),'plan'],['actueel',sample,'oversight']
+])test(version+' · Dezelfde club krijgt een passende maatregel zonder voorgeschreven volgorde of extra geldstraf',()=>{
  for(const [cash,near,salary,day,late,expected] of [
-  [-1,10,0,7,false,'warning'],[-1,0,0,7,false,'plan'],[-2500,0,0,14,false,'oversight'],
+  [-1,10,0,7,false,'warning'],[-1,0,0,7,false,uncovered],[-2500,0,0,14,false,'oversight'],
   [-1000,0,5,14,false,'limit'],[-2500,0,0,28,true,'ban']]){
-  const w=structuredClone(sample),t=w.teams.c48;
+  const w=structuredClone(opening),t=w.teams.c48;
   w.day=day;t.cash=cash;t.policy21={};t.playerDue11=salary;t.debt20=1;
   if(near)w.globe20.bills=[{to:'c0',from:t.id,year:w.year,day:84,amount:near}];
   if(late)t.watch11={level:4,lateDay:0,lateYear:1,started:0,sinceYear:1,initial:100};
@@ -416,10 +420,14 @@ test('Voorlopig ontvangen rechten worden bij gemiste inschrijving volledig terug
  assert.equal(F.budgetForecast(w,t).closing,projected.closing);
 });
 
-test('PSV weigert om de reserve van jaar vier. De eigenaar kan het risico nemen zolang hij kan betalen',()=>{
- const w=structuredClone(sample),t=w.teams.c0,p=w.free[0];
+// Het aanbod van € 33.000 per week past nu wél. Toets beide kanten van de reservegrens.
+for(const [version,opening,weekly] of [
+ ['2.46.1',oudeBeginstand(23901),33],['actueel',sample,45]
+])test(version+' · PSV weigert om de reserve van jaar vier. De eigenaar kan het risico nemen zolang hij kan betalen',()=>{
+ const w=structuredClone(opening),t=w.teams.c0,p=w.free[0];
  for(const x of t.roster)x.contract=4;
- const offer={years:4,weekly:33,fee:10};
+ const offer={years:4,weekly,fee:10};
+ if(version==='actueel')assert.ok(F.commitment42(w,t,p,{...offer,weekly:33}).ok);
  const a=F.commitment42(w,t,p,offer);
  assert.match(a.reason,/reserve.*seizoen 4/);
  assert.equal(a.hard,'');assert.ok(a.rows.every(y=>y.cash>0));

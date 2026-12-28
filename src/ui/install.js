@@ -13,6 +13,24 @@ window.addEventListener('beforeinstallprompt',event=>{
 window.addEventListener('appinstalled',()=>{
  promptEvent=null;$('#installGame')?.remove();toast('Soccer Stars Leagues geïnstalleerd');
 });
+const mb=bytes=>(bytes/1e6).toLocaleString('nl-NL',{maximumFractionDigits:2})+' MB';
+let pack=null;
+function songs(){
+ const control=$('#sslSongs');
+ if(!control||!pack)return;
+ control.hidden=false;
+ control.disabled=pack.ready||pack.busy;
+ control.textContent=pack.ready?'Clubliederen beschikbaar · '+mb(pack.size):
+  pack.busy?'Clubliederen laden · '+mb(pack.received||0)+' van '+mb(pack.totalBytes):
+  (pack.failed?'Opnieuw proberen':'Clubliederen downloaden')+' · '+mb(pack.totalBytes);
+ const explain=$('#songsHint');
+ explain.textContent=pack.failed?'Download onderbroken. Je kunt gewoon offline spelen. Controleer je verbinding en vrije ruimte.':
+  pack.ready?'Ook offline te horen bij thuiswedstrijden.':'Optioneel. Het spel werkt ook zonder clubliederen.';
+}
+function inspectSongs(){
+ const worker=navigator.serviceWorker?.controller;
+ if(worker?.state==='activated')worker.postMessage({kind:'checkSongs'});
+}
 function refresh(){
  const el=$('#offline');
  if(!el)return;
@@ -22,6 +40,7 @@ function refresh(){
  else if(registration?.waiting)el.textContent='Update klaar · sluit andere spelvensters om bij te werken';
  else if(registration?.active?.state==='activated')el.textContent='Gereed voor offline spelen'+(registration.installing?' · update laden '+progress:'');
  else el.textContent=failure||'Offlinebestanden laden… '+progress;
+ songs();
  if(idle())registration?.waiting?.postMessage({kind:'idleHome'});
 }
 async function install(){
@@ -35,6 +54,17 @@ async function install(){
 function installArea(){
  const el=$('#offline');
  if(!el)return;
+ const box=document.createElement('section');
+ box.className='songInstall';
+ box.innerHTML='<button hidden id="sslSongs" aria-describedby="songsHint"></button><small id="songsHint" role="status"></small>';
+ el.parentElement.after(box);
+ $('#sslSongs').onclick=()=>{
+  const worker=navigator.serviceWorker?.controller;
+  if(!worker||!pack||pack.busy)return;
+  pack={...pack,busy:true,failed:false};
+  songs();worker.postMessage({kind:'getSongs'});
+ };
+ inspectSongs();
  if(production){
   const tip=document.createElement('p');tip.className='fixed-tip';
   tip.innerHTML='Dit is een versieadres. Exporteer een bestaande carrière vóór de overstap. <a href="'+address+'">Open het vaste speladres ↗</a>';
@@ -70,7 +100,7 @@ function watch(reg){
    if(worker.state==='redundant'&&!reg.active){
     failure='Offline laden onderbroken · controleer je verbinding';retryLater();
    }
-   if(worker.state==='activated'){attempts=0;clearTimeout(retryTimer);retryTimer=null}
+   if(worker.state==='activated'){inspectSongs();attempts=0;clearTimeout(retryTimer);retryTimer=null}
    setTimeout(refresh,0);
   });
   refresh();
@@ -84,11 +114,18 @@ if('serviceWorker' in navigator){
   const replace=!!previous&&previous!==sw.controller;
   previous=sw.controller;
   if(replace&&idle()&&!reloading){reloading=true;location.reload()}
-  else refresh();
+  else{refresh();inspectSongs()}
  });
  sw.addEventListener('message',event=>{
-  if(event.data?.kind!=='offlineProgress')return;
-  progress=Math.round(100*event.data.count/event.data.total)+'%';refresh();
+  const msg=event.data;
+  if(msg?.kind==='songStatus'||msg?.kind==='songProgress'){
+   if(event.source!==sw.controller)return;
+   pack=msg.kind==='songStatus'?msg:{...msg,busy:true};
+   modUiAudio.setClubAudio(!!pack.ready);
+   songs();return;
+  }
+  if(msg?.kind!=='offlineProgress')return;
+  progress=msg.totalBytes!=null?mb(msg.received)+' van '+mb(msg.totalBytes):Math.round(100*msg.count/msg.total)+'%';refresh();
  });
  async function check(){
   refresh();

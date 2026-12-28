@@ -9,6 +9,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 // The ledger stores thousands of euros. Only the view formats them.
 const euros=new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR'});
 const cash=n=>euros.format(n*1000||0).replace(/,00$/,'');
+// Two significant digits for estimates in the interface only. Signed amounts use cash().
+const estimateCash=n=>'≈ '+cash(Number((n||0).toPrecision(2)));
 const amount42=new Intl.NumberFormat('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2});
 const amountText42=n=>amount42.format(n*1000).replace(/,00$/,'');
 function readAmount42(text,step=1){
@@ -60,5 +62,7 @@ function quantity(n,one,many=one+'s'){
 const metric=(n,v)=>'<div class="metric"><small>'+esc(n)+'</small><b>'+esc(v)+'</b></div>';
 const newSeed=()=>crypto.getRandomValues(new Uint32Array(1))[0];
 
-return {$,btn,byId,cash,showEuros42,amountText42,readAmount42,crest,esc,flag,metric,modal,newSeed,quantity,options,specs,teamSelect,toast};
+// Single, measured chances are stored in thousandths. Both extremes are rounded.
+const shotChance=n=>n<5?'<0,01':n>=995?'>0,99':(n/1000).toFixed(2).replace('.',',');
+return {estimateCash,shotChance,$,btn,byId,cash,showEuros42,amountText42,readAmount42,crest,esc,flag,metric,modal,newSeed,quantity,options,specs,teamSelect,toast};
 })();

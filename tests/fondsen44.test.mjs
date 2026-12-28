@@ -1,13 +1,14 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
+import {oudeBeginstand} from './beginstand.mjs';
 
 globalThis.window={addEventListener(){}};
 globalThis.matchMedia=()=>({matches:false,addEventListener(){}});
 globalThis.document={addEventListener(){},documentElement:{classList:{toggle(){}}}};
 globalThis.location=new URL('https://localhost/');
 const {world_storage:S,world_coach_finance:UI}=await engine('ui/game.js','ui/month.js');
-const {world_career:C,world_deals:D,world_coach_finance:I}=await engine();
+const {world_career:C,world_deals:D,world_coach_finance:I,world_finance:F}=await engine();
 const sample=C.createWorld(null,123);
 const world=()=>structuredClone(sample);
 const countries=Object.keys(sample.strength);
@@ -29,7 +30,8 @@ function unchanged(w,tryIt){
 }
 
 test('Fonds 1 · dividend en vrije middelen bij faillissement behouden hun eigen herkomst',()=>{
- const w=world(),t=w.teams.c1;
+ // De oorspronkelijke selectie laat de volledige winst van € 200.000 toe als grondslag.
+ const w=oudeBeginstand(123,null),t=w.teams.c1;
  const start=units(t.cash);
  Object.assign(t.board20,{business:1,investment:.4,growth:.1,finance:.8});
  w.year=2;w.day=1;t.ledger={year:1,balance9:{profit:200}};
@@ -379,4 +381,27 @@ test('Fonds 15 · onboekbaar dividend laat kas, eigenaars, marktfonds en uitkeri
  assert.equal(units(t.cash),units(start)-1000);
  assert.equal(t.dividend21,w.year);
  assert.ok(D.validOwner21(w,Object.values(w.teams)));
+});
+
+test('Fonds 16 · bij hetzelfde winstbedrag begrenst de ruimte na loonreserve en onderhoud de uitkering',()=>{
+ const w=world(),t=w.teams.c1;
+ Object.assign(t.board20,{business:1,investment:.4,growth:.1,finance:.8});
+ w.year=2;w.day=1;t.ledger={year:1,balance9:{profit:200}};
+ const plan=F.budgetForecast(w,t);
+ assert.equal(D.ownerValue21(w,t).due,0);
+ assert.equal(F.dueNow42(w,t),0);
+ assert.equal(units(Math.min(t.cash,plan.prudent29)-plan.payroll/2-plan.maintenance),98003);
+ const start=units(t.cash);
+ // € 98.003 geeft 98 hele duizenden. Het bestuur keert 65% uit, afgerond naar beneden.
+ D.shareholderDay42(w,t);D.shareholderDay42(w,t);
+ assert.equal(t.flows.dividend21,-63);
+ assert.equal(units(w.owner21.investors34[t.id]),25200);
+ assert.deepEqual(I.funds44(w),{[t.country]:37.8});
+ assert.equal(units(t.cash)+sum(w.owner21.investors34)+units(w.owner21.market42),start);
+ t.licence={action:'bankrupt'};
+ D.ownerYear21(w,t,null);D.ownerYear21(w,t,null);
+ assert.deepEqual(I.funds44(w),{[t.country]:63});
+ assert.equal(anonymous(w),0);
+ assert.equal(units(t.cash)+sum(w.owner21.investors34)+units(w.owner21.market42),start);
+ assert.ok(I.validate(w));
 });

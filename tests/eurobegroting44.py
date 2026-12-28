@@ -25,6 +25,7 @@ writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
         expect(page.locator('.bar15')).to_contain_text('Benfica')
         tap(page,'tab:Menu')
         tap(page,'go15:Geld:')
+        page.get_by_role('button',name='Jaarplan, sponsors en publiek',exact=True).tap()
         for name in ['Meerjarenbegroting','Verwachtingen en keuzeruimte']:
             page.locator('summary').filter(has_text=name).first.tap()
         block=page.locator('details').filter(has=page.locator('summary').filter(has_text='Verwachtingen en keuzeruimte')).last

@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// Alleen de vergelijking met pushed242X.json vereist het oorspronkelijke verdedigende team met Tyrone Neslo.
 import {test} from 'node:test';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
@@ -249,7 +251,7 @@ function commitOne(w,f,teams,m){
 test('competitie en loopbaan tellen de schutter en eventuele assistgever precies eenmaal',()=>{
  const base=C.createWorld('c0',123);
  for(const kind of ['duw','eigen','assist','archief']){
-  const w=structuredClone(base),f=w.fixtures.find(x=>x.type==='league'&&x.h===previous.h&&x.a===previous.a);
+  const w=kind==='archief'?oudeBeginstand(123):structuredClone(base),f=w.fixtures.find(x=>x.type==='league'&&x.h===previous.h&&x.a===previous.a);
   const teams=[w.teams[f.h],w.teams[f.a]],p=teams[1].roster[0],[actor,mate]=teams[0].roster;
   const legacy=kind==='archief',own=kind==='eigen',assist=kind==='assist';
   const {m,shot}=position({teams,own,...(assist?{...pass,mate:[665,241]}:push)});

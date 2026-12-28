@@ -1,8 +1,10 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// De pensioenproef gaat over de leeftijd, de afweging en het contract van de oorspronkelijke veteraan.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
 const {world_career:C,world_deals:D}=await engine();
-const sample=C.createWorld('c0',23901);
+const sample=oudeBeginstand(23901);
 function veteran(){
  const w=structuredClone(sample),t=w.teams.c2,p=t.roster.find(x=>x.id==='p1omitp7-4');
  w.day=172;

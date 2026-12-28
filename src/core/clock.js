@@ -6,7 +6,7 @@ const {clamp}=modCoreRandom;
 function turnLimit(m,side=m.turn){
  // A substitution changes the next turn only.
  if(side===m.turn&&Number.isInteger(m.limit21)&&m.limit21>0)return m.limit21;
- return Math.max(1,Math.round(HZ*m.on[side].reduce((sum,i)=>sum+(m.teams[side].roster[i].out21?0:timeContribution(m.teams[side].roster[i])),0)));
+ return Math.max(1,Math.round((m.relaxedAim?1.5:1)*HZ*m.on[side].reduce((sum,i)=>sum+(m.teams[side].roster[i].out21?0:timeContribution(m.teams[side].roster[i])),0)));
 }
 const durationFor=n=>n>=25?300:n>=20?240:n<=6?60:n>=16?180:120;
 function makeClock(seconds){return {elapsed:0,regular:Math.round(seconds*HZ),aim:0,added:0}}

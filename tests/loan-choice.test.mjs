@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// Beide vaste huurkeuzes vergen de eerdere concurrentie en loonruimte.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -74,7 +76,7 @@ test('Onderhandeling – een huursom is voor de eigenaar, speeltijd en geloofwaa
 });
 
 test('Huurmarkt op dag nul – dezelfde voorstellen en één boeking bij omgekeerde clubvolgorde',()=>{
- const source=C.createWorld('c0',23901),id='pyxwhdq-6';
+ const source=oudeBeginstand(23901),id='pyxwhdq-6';
  const clubs=['c137','c87','c156'];
  // Keep two funded bidders in both permutations. The rival's original
  // reserve is needed to finance its bid under the new opening budgets.
@@ -135,7 +137,7 @@ test('Gratis 75 naast een eigen 52 – tijdelijke winst, verloren ontwikkeling e
 });
 
 test('Een mogelijk huurcontract geeft geen extra zoektocht na de clubbeslissing',()=>{
- const w=C.createWorld('c0',123),t=w.teams.c32,s=w.teams.c19,id='pnf7wj2-6';
+ const w=oudeBeginstand(123),t=w.teams.c32,s=w.teams.c19,id='pnf7wj2-6';
  const p=s.roster.find(q=>q.id===id);
  // The same funded waiting-room team on each desk.
  t.cash=183.254;

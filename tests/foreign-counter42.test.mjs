@@ -1,9 +1,11 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// De oorspronkelijke vrije speler en zijn grens van €203 horen bij dezelfde biedende clubs.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
 const {world_career:C,world_abroad:B,world_deals:D,world_market:M,world_recruitment:R}=await engine();
 
-const sample=C.createWorld('c0',23901);
+const sample=oudeBeginstand(23901);
 
 // Dezelfde speler en echte biedingen uit de openingswereld. Go Ahead en
 // de Belgische werkgever krijgen dezelfde vraag en hetzelfde openingsbod.

@@ -19,6 +19,8 @@ test('Alle stadiongeluiden, clubkeuze, voorrang, afwisseling en pauze',async()=>
  const slowBed=new Promise(resolve=>{releaseBed=resolve});
  const api=Function('window','document','fetch','performance',source+';return modUiAudio')(
   {AudioContext},{addEventListener(){}},async url=>({ok:true,arrayBuffer:()=>url.pathname.endsWith('/bed.mp3')?slowBed:url.pathname.split('/').pop()}),{now:()=>123});
+ // This test checks the complete, installed optional pack.
+ api.setClubAudio(true);
  const ready=()=>new Promise(resolve=>setImmediate(resolve));
  const local=()=>started.filter(x=>x.buffer.key.startsWith('roda'));
  const match=(id='c23')=>({m:{teams:[{id},{id:'c23'}]}});

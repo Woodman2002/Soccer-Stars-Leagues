@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// Houd bij de gepaarde blessureproeven de oorspronkelijke ploeggenoten en speelruimte van de scholier vast.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -8,18 +10,17 @@ globalThis.location=new URL('https://localhost/');
 const {world_storage:S}=await engine('ui/game.js','ui/month.js');
 const {world_career:C,world_deals:D,world_recruitment:R,talent29:T,core_ai:A}=await engine();
 const id='p1gmrbub-1',seed=23901;
-function opening(team){
- const w=C.createWorld(team,seed);
+function opening(team,w=C.createWorld(team,seed)){
  // Compare sporting choices while both offers are still fundable.
  w.teams.c95.cash=2479;
  w.teams.c98.cash=1720;
  w.day=1;C.academy14.open(w);
  return w;
 }
-const base=opening('c0');
+const current=opening('c0');
 // Isolate one real pupil and the employers being compared. Keep the actual
 // calendar, reports, staff, price survey, agents and signed jobs.
-function trial(day,club='c95',hamburg=true){
+function trial(day,club='c95',hamburg=true,base=current){
  const teams=Object.fromEntries(['c0','c95','c98',...(hamburg?['c83']:[])].map(key=>[key,structuredClone(base.teams[key])]));
  const w={...base,day,teams,club,news:[],globe20:{...base.globe20,nations:{}}};
  const school=teams.c95,buyer=teams.c98,p=T.list(w,school).find(x=>x.id===id);
@@ -28,9 +29,9 @@ function trial(day,club='c95',hamburg=true){
 }
 
 function choice(strength,rivalWage){
- const rows=[];
+ const rows=[],initial=opening('c0',oudeBeginstand(seed));
  for(const absence of [0,172]){
-  const {w,p,school,buyer}=trial(1,'c98',false);
+  const {w,p,school,buyer}=trial(1,'c98',false,initial);
   assert.equal(D.persona20(p).minutes,1);
   // Dezelfde uitgangsploeg in elk paar. Alleen de blessure varieert.
   for(const other of school.roster)for(const attr of ['power','aim','mass','stamina'])other[attr]+=strength;

@@ -12,9 +12,10 @@ def trial(browser,folder):
     backup=folder/'jeugd.json'
     facts=json.loads(check_output(['node','--input-type=module','-e',"""
 import {engine} from './tests/bundle.mjs';
+import {oudeBeginstand} from './tests/beginstand.mjs';
 import {writeFileSync} from 'node:fs';
 const {world_career:C,world_finance:F,talent29:T}=await engine();
-const w=C.createWorld('c93',23901),t=w.teams.c93;
+const w=oudeBeginstand(23901,'c93'),t=w.teams.c93;
 w.day=1;C.academy14.open(w);w.day=2;t.cash=22.01;t.licenceYear9=w.year;
 const p=T.list(w,t).find(a=>a.id==='p1gdhs1u-0');
 const q=y=>F.payPressure44(w,t,p,T.ask(w,t,t,p,1.424,y));

@@ -1,0 +1,132 @@
+function queue28(){
+ const list=modWorldIncoming.all28(w);
+ if(list.length<2)return '';
+ return panel('Alle ontvangen biedingen · '+list.length,list.slice().sort((a,b)=>a.until-b.until||b.price-a.price).map(o=>
+  line15(esc(o.name),cash(o.price),esc(name(o.buyer))+' · t/m '+dateLabel(w,o.until)+(o===w.incoming?' · geopend':''),'focus28:'+o.id+':'+o.buyer)).join(''));
+}
+function marketPanel28(){
+ if(w.finished)return '';
+ const t=me(),inbound=modWorldIncoming.all28(w),today=inbound.filter(x=>x.until===w.day).length+w.offers.filter(x=>x.expires===w.day).length;
+ const counter=w.offers.filter(x=>x.state==='counter').length;
+ const last=w.day===26||w.day===end16(w);
+ const attention=t.roster.filter(p=>!p.loan&&(p.contract===1||p.mood17?.state===3||w.follow28?.[p.id]));
+ const pitches=(w.pitches28||[]).map(x=>[x,w.free.find(p=>p.id===x.id)]).filter(([x,p])=>p&&!w.offers.some(o=>o.id===p.id));
+ const links='<div class="actions">'+(inbound.length&&page15!=='Ontvangen'?jump('Transfers','Ontvangen','Ontvangen · '+inbound.length):'')+
+  (counter&&page15!=='Tegenbod'?jump('Transfers','Tegenbod','Tegenbod · '+counter):'')+(last&&page15==='Ontvangen'?marketStep14():'')+'</div>';
+ const title=last?'Deadline Day · '+dateLabel(w):'Transferzaken';
+ const events=attention.map(p=>{
+  const clubs=modWorldDeals.agent28(w,t,p).interest;
+  const facts=[p.contract===1?'Loopt af':'',p.mood17?.state===3?'Wil vertrekken':'',clubs.length?'Gevolgd door '+clubs.slice(0,3).map(name).join(', ')+(clubs.length>3?' en '+(clubs.length-3)+' andere clubs':''):''].filter(Boolean);
+  return line15(esc(p.name),cash(value(p)),esc(facts.join(' · ')),'player:'+t.roster.indexOf(p)+':Beheer');
+ }).join('');
+ const rows=pitches.map(([a,p])=>line15(esc(p.name),cash(a.weekly)+'/wk',esc(modWorldRecruitment.observation42(w,me(),p).profile)+' · '+p.age+' jaar · '+modWorldDeals.roles17[a.role],'bid:free:'+p.id)).join('');
+ if(!last&&!events&&!rows&&!counter&&!inbound.length)return '';
+ return '<section class="hub28'+(last?' urgent28':'')+'"><strong>'+title+'</strong>'+
+  (today?'<p>'+today+' '+(today===1?'voorstel verloopt':'voorstellen verlopen')+' vandaag.</p>':'')+
+  (last?'<p>Reageer vóór de volgende kalenderstap. Clubtransfers worden vandaag beoordeeld.</p>':'')+links+
+  (events?'<details><summary>Interesse en contracten · '+attention.length+'</summary><small>Deze clubs volgen de speler. Recente doelpunten kunnen extra aandacht trekken. Een bod is nog onzeker.</small>'+events+'</details>':'')+
+  (rows?'<details><summary>Aangeboden door zaakwaarnemers · '+pitches.length+'</summary><small>Transfervrij · laatste looneis bij de aanbeveling</small>'+rows+'</details>':'')+'</section>';
+}
+
+function marketClock14(){
+ if(w.finished)return quiet('Het seizoen is afgesloten. Bieden kan weer bij de start van het nieuwe seizoen.');
+ const open=windowOpen(w),last=w.day<=26?26:end16(w);
+ const date=n=>'<span class="marketDate14">'+esc(dateLabel(w,n))+'</span>';
+ return '<div class="marketClock14"><b'+(open?'':' class="later14"')+'>'+
+  (open?'Directe transfers en huur · '+(last===w.day?'Deadline Day · ':'open t/m ')+date(last):'Nu kopen · aansluiting vanaf '+date(164))+'</b>'+
+  (open?'':'<span>Tot die datum blijft de speler bij zijn club. Huur is nu gesloten.</span>')+
+  (open?'<span>'+(last===w.day?'Laatste kalenderdag. Reageer vóór de volgende dag.':quantity(last-w.day,'dag','dagen')+' tot de deadline')+'</span>':'')+
+  '<span>Voorcontracten vanaf '+date(Math.ceil(end16(w)/2))+' · aansluiting volgend seizoen</span><span>Clubloze spelers en eerste profcontracten voor eigen jeugd · het hele seizoen</span>'+
+  '<small>Alle clubs kunnen dagelijks bieden en verkopen.'+(open?' Zodra de overstap rond is, kan een beschikbare speler meteen meedoen.':'')+'</small></div>';
+}
+function futureOffer14(owner,sale=false){
+ if(!modWorldMarket.deferred14(w,owner))return '';
+ const start=esc(dateLabel(w,164));
+ return '<div class="pendingDeal14"><b>'+(sale?'Vertrek vanaf ':'Aansluiting vanaf ')+start+'</b><span>'+
+  (sale?'Tot zijn vertrek hoort hij bij je selectie en betaal je zijn loon. De club ontvangt de transfersom bij de overstap.':
+   'Bij akkoord vóór de opening gaan de volledige transfersom en het tekengeld direct in depot. Hij blijft bij zijn club tot de overstap. Dan gaat ook zijn loon in. De looptijd telt vanaf de volgende voorbereiding.')+
+  '</span><small>Bij akkoord vanaf '+start+' gaat de transfer direct in.</small></div>';
+}
+function futureDeals14(t,open=false){
+ const {incoming,outgoing,weekly,paid}=modWorldMarket.commitments14(w,t);
+ const n=incoming.length+outgoing.length;
+ if(!n)return '';
+ const item=(a,join)=>{
+  const when=esc(dateLabel(w,a.start)),club=esc(name(join?a.from:a.to));
+  return '<div class="futureRow14"><b>'+esc(a.name)+'</b><span>'+when+' · '+(join?'van ':'naar ')+club+'</span>'+
+   '<small>'+(join?cash(a.fee)+' transfersom + '+cash(a.signing)+' tekengeld · '+cash(a.weekly)+'/wk · '+a.years+' '+(a.years===1?'seizoen':'seizoenen')+' · '+esc(modWorldDeals.roles17[a.role]||''):
+    cash(a.fee)+' transfersom bij vertrek')+'</small></div>';
+ };
+ return '<details class="futureDeals14"'+(open?' open':'')+'><summary>Vastgelegde transfers · '+n+
+  '<small>'+incoming.length+' in · '+outgoing.length+' uit · vanaf '+esc(dateLabel(w,164))+'</small></summary>'+
+  (incoming.length?'<h3>Inkomend</h3>'+incoming.map(a=>item(a,true)).join('')+
+   '<p>'+cash(paid)+' in depot, al afgeschreven. Extra loon vanaf de overstap · '+cash(weekly)+' per week.</p>':'')+
+  (outgoing.length?'<h3>Uitgaand</h3>'+outgoing.map(a=>item(a,false)).join('')+'<p>Je club betaalt het loon tot de overstap. De opbrengst kan lager uitvallen door een doorverkoopclausule.</p>':'')+
+  '</details>';
+}
+function saleTerms14(owner,id){
+ const t=w.teams[owner],p=t?.roster.find(x=>x.id===id);
+ const risk=p&&modWorldDeals.releaseRisk42(w,t,p);
+ if(risk?.next45){
+  const right=risk.expires45?'Zijn contract loopt af. Ook als je hem houdt, telt hij nog niet mee voor volgend seizoen.':
+   risk.option45?'Bij verkoop verlies je de optie om zijn contract te verlengen.':'Bij verkoop verlies je een speler voor volgend seizoen.';
+  return 'Dit seizoen speel je geen wedstrijden meer. '+right+' Voor de volgende inschrijving verwacht je zonder hem '+
+    risk.available+(risk.available===1?' inzetbare speler.':' inzetbare spelers.')+(risk.short?' Je hebt er vijf nodig.':'');
+ }
+ if(risk?.short)return 'Let op, na vertrek blijven er '+risk.available+' spelers '+(risk.later?'onder contract':'inzetbaar')+
+   '. Je kunt hierdoor de inschrijving missen of een wedstrijd reglementair verliezen.';
+ return modWorldMarket.deferred14(w,owner)?
+  'Controleer de bezetting bij de overstap. Alleen getekende transfers liggen vast.':
+  'Met minder dan vijf inzetbare spelers riskeer je reglementair verlies. Een opvolger is niet verzekerd.';
+}
+function pendingTerms14(o){
+ if(o.state!=='counter'&&o.due>=164)return 'Bij akkoord vanaf '+dateLabel(w,164)+' sluit hij direct aan.';
+ return 'Aansluiting vanaf '+dateLabel(w,164)+' · tot die datum blijft hij bij zijn club.';
+}
+function incomingAmount14(amount){
+ const terms=w.incoming?.deal17?.options20;
+ const p=me().roster.find(x=>x.id===w.incoming?.id);
+ const share=p&&w.teams[p.sellOn?.club]?modWorldDeals.resaleShare(p,w.club,amount):0;
+ const added=(share?' · '+cash(share)+' naar '+name(p.sellOn.club)+' uit eerdere doorverkoopafspraak · netto '+cash(amount-share):'')+
+  (terms?.extra?' · '+cash(terms.extra)+' extra bij promotie van de koper':'');
+ if(terms?.split)return cash(Math.ceil(amount/2))+' direct · '+cash(Math.floor(amount/2))+' volgend seizoen'+added;
+ return (modWorldMarket.deferred14(w,w.club)?'Transfersom bij overstap vanaf '+dateLabel(w,164)+' · ':'Directe transfersom ')+cash(amount)+added;
+}
+function marketStep14(){
+ if(w.finished)return '';
+ if(ownPending(w))return jump('Overzicht','','Naar de wedstrijd');
+ return btn('nextday',w.day>=end16(w)?'Seizoen afronden':'Volgende dag · '+dateLabel(w,w.day+1),'tiny');
+}
+function nextWindow14(){
+ return w.finished?'Het seizoen is afgesloten.':'Directe clubtransfers zijn weer mogelijk van '+dateLabel(w,164)+' tot en met '+dateLabel(w,end16(w))+'. Nieuwe huur kan alleen met wedstrijden in de huurperiode.';
+}
+function bidDates14(){
+ return '<div class="clauses20"><label><input id="today14" type="checkbox" aria-describedby="bidReply14"><span>Vandaag antwoord vragen<small>De speler kan ook voor een andere club kiezen.</small></span></label></div>'+
+  '<small class="bidDates14" id="bidReply14" aria-live="polite"></small>';
+}
+function feedback29(o){
+ const agreed=me().roster.some(p=>p.id===o.id);
+ toast(o.name+' · '+(o.state==='counter'?(o.personal17?'Nieuwe looneis · '+cash(o.personal17)+'/wk':'Tegenbod · '+cash(o.ask)):
+  o.reason17||o.wait20||(o.future14?'Overstap vastgelegd':agreed?'Contract getekend':o.state==='open'?'Reactie rond '+dateLabel(w,o.due):'Geen akkoord')));
+}
+function preWhen42(day){
+ return day===w.day?'vandaag':'op '+dateLabel(w,day);
+}
+function preSummary42(o){
+ const role=modWorldDeals.roles17[o.role]||'';
+ return esc(role)+' · '+quantity(o.years,'jaar','jaar')+' · '+cash(o.weekly)+'/wk'+
+  '<small>'+cash(o.signing??o.sign)+' tekengeld '+(o.summer42?'betaald':'bij akkoord')+'</small>';
+}
+function preEntry42(owner,p){
+ if(!owner||owner===w.club||owner==='free'||w.custom||w.unemployed20||p.contract!==1||p.loan||p.young42||p.coverSlot!=null)return '';
+ const signed=modWorldMarket.agreement14(w,p);
+ if(signed)return signed.summer42?'<div class="preNote42 pendingDeal14">'+esc(modUiPlayerProfile.moveText42(w,signed))+'</div>':'';
+ if(w.finished)return '';
+ const pending=w.preBids42?.find(o=>o.year===w.year&&o.id===p.id&&o.to===w.club);
+ const open=modWorldMarket.preOpen42(w,p),first=Math.ceil(end16(w)/2);
+ if(!open&&w.day>=first)return '';
+ return '<div class="preNote42 pendingDeal14"><b>'+(pending?'Je voorcontract ligt bij de speler':'Laatste contractjaar')+'</b>'+
+  '<small>'+(pending?'Besluit '+preWhen42(pending.due)+'.':open?'Zonder transfersom naar je club vanaf volgend seizoen.':
+   'Een voorcontract kan vanaf '+dateLabel(w,first)+'. De speler sluit dan volgend seizoen aan.')+'</small>'+
+  (open?btn('pre42:'+owner+':'+p.id,pending?'Voorstel bekijken':'Voorcontract aanbieden','a21-film'):'')+'</div>';
+}

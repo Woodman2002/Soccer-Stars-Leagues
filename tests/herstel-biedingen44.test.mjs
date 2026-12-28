@@ -1,8 +1,10 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// Gebruik de twintigjarige met waarde €189.000 en de bijbehorende verlengingsruimte.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
 const {world_career:C,world_market:M,world_deals:D,world_incoming:I,world_licence:V,world_recruitment:R,core_players:Q}=await engine();
-const sample=C.createWorld('c23',23901);
+const sample=oudeBeginstand(23901,'c23');
 
 function setup(amount=100,split=false){
  const w=structuredClone(sample),t=w.teams.c23,b=w.teams.c0;

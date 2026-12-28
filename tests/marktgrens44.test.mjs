@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// De twee oorspronkelijke biedgrenzen gaan over de oude vrije markt.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtempSync,readFileSync,rmSync} from 'node:fs';
@@ -8,7 +10,7 @@ import {observeDecisions} from '../tools/decision-audit.mjs';
 const {world_career:C,world_market:M,world_deals:D,world_recruitment:R,world_prices:P}=await engine();
 const sample=C.createWorld('c0',23901);
 test('Eerdere afwijzing geeft ruimte voor andere namen tot informatie of betaalmoment verandert',()=>{
- const w=structuredClone(sample),t=w.teams.c32;
+ const w=oudeBeginstand(23901),t=w.teams.c32;
  t.cash=3;t.roster.splice(2);
  w.teams={c0:{...w.teams.c0,roster:[]},c32:t};w.globe20.nations={};
  for(const p of t.roster)p.contract=2;
@@ -46,7 +48,7 @@ test('Eerdere afwijzing geeft ruimte voor andere namen tot informatie of betaalm
  }
 });
 test('Een vrije speler kan twee dagen later van werkgever veranderen, mits de nieuwe voorwaarden hem bevallen',()=>{
- const w=structuredClone(sample),first=w.teams.c0,second=w.teams.c1,p=w.free.find(x=>x.id==='pvjfsde-0');
+ const w=oudeBeginstand(23901),first=w.teams.c0,second=w.teams.c1,p=w.free.find(x=>x.id==='pvjfsde-0');
  const firstCash=first.cash,secondCash=second.cash;
  w.day=24;
  const initial=D.proposal(w,second,p,null,3);
@@ -81,7 +83,7 @@ test('Een voorcontract overleeft het faillissement van de oude club. Bij pensioe
  for(const why of ['pensioen','oud','nieuw']){
   const {world_market:market,world_deals:deals,world_abroad:abroad,core_players:players}=await engine();
   const w=structuredClone(sample),s=w.teams.c0,t=w.teams.c35,p=s.roster.find(a=>a.id==='p11iec7e-1');
-  w.day=86;
+  w.day=86;p.contract=1;
   const observer=observeDecisions({market,deals,abroad,players},w,dir);
   const cash=t.cash,quote=abroad.contract42(w,t,null,p,3);
   const reply=market.preBid42(w,t,s,p,{role:quote.role,years:quote.years,weekly:quote.weekly,sign:quote.fee});

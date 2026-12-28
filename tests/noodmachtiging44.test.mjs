@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
+import {oudeBeginstand} from './beginstand.mjs';
 globalThis.window={addEventListener(){}};
 globalThis.matchMedia=()=>({matches:false,addEventListener(){}});
 globalThis.document={addEventListener(){},documentElement:{classList:{toggle(){}}}};
@@ -8,8 +9,8 @@ globalThis.location=new URL('https://localhost/');
 const {world_career:C,world_finance:F,world_deals:D,world_facilities:G,world_licence:V}=await engine();
 const {world_storage:S}=await engine('ui/game.js','ui/month.js');
 const sample=C.createWorld(null,23901);
-function fixture(id='c14',stake=51){
- const w=structuredClone(sample),t=w.teams[id];
+function fixture(id='c14',stake=51,opening=sample){
+ const w=structuredClone(opening),t=w.teams[id];
  if(stake){
   const price=D.shareQuote22(w,t,stake).ask;
   assert.ok(D.payPrivate21(w,price+60,'Eerdere arbeid','c1'));
@@ -123,7 +124,7 @@ test('N5. Storting bij loonnood gaat bij beide vormen van zeggenschap ten laste 
 test('N6. Club en eigenaar krijgen dezelfde saneringsafspraak bij gelijk sponsorcontract, loon en schuld',()=>{
  const rows=[];
  for(const stake of [0,51]){
-  const {w,t}=fixture('c5',stake);
+  const {w,t}=fixture('c5',stake,oudeBeginstand(23901,null));
   w.day=3;t.cash=-3;
   F.sponsorAction42(w,t,'search',null,0,!stake);
   assert.match(F.sponsorAction42(w,t,'sign',0,0,!stake),/tekent/);
@@ -163,4 +164,19 @@ test('N8. Bij twee verkopen na de slotbetaling staan beide voorzieningen en verk
  assert.equal(notices.length,2);
  for(const [kind,amount] of [['academy','27.000'],['training','22.000']])
   assert.ok(notices.some(x=>x.msg.includes(G.buildings[kind])&&x.msg.includes(amount)));
+});
+
+test('N9. Hetzelfde vaste sponsorbedrag dekt de hogere loonlasten van de actuele selectie niet',()=>{
+ for(const stake of [0,51]){
+  const {w,t}=fixture('c5',stake);
+  w.day=3;t.cash=-3;
+  F.sponsorAction42(w,t,'search',null,0,!stake);
+  assert.match(F.sponsorAction42(w,t,'sign',0,0,!stake),/tekent/);
+  assert.equal(F.guaranteedSponsor11(w,t),218);
+  const before=structuredClone([t,w.private21,w.owner21]);
+  assert.equal(F.agree11(w,t).ok,false);
+  const actual=stake?V.agree11(w,t,true):F.agree11(w,t,true);
+  assert.equal(actual.ok,false);
+  assert.deepEqual([t,w.private21,w.owner21],before);
+ }
 });

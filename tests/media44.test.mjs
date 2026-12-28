@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
+import {oudeBeginstand} from './beginstand.mjs';
 globalThis.window={addEventListener(){}};
 globalThis.matchMedia=()=>({matches:false,addEventListener(){}});
 globalThis.document={addEventListener(){},documentElement:{classList:{toggle(){}}}};
@@ -8,9 +9,12 @@ globalThis.location=new URL('https://localhost/');
 const {world_licence:V,world_career:C,world_finance:F,world_deals:D,world_coach_finance:I}=await engine();
 const {world_storage:S}=await engine('ui/game.js','ui/month.js');
 const fresh=C.createWorld(null,23901);
+// De investeerders kiezen uit de hele markt. Alleen de oorspronkelijke
+// kas- en loonverhoudingen geven het hier onderzochte bod aan Cádiz.
+const opening=oudeBeginstand(23901,null);
 const euro=x=>Math.round(x*1000),sum=w=>Object.values(w.teams).reduce((n,t)=>n+euro(t.cash)+(t.media44?.status==='held'?euro(t.media44.advance):0),euro(w.owner21?.market42||0));
-function window(reverse=false){
- const w=structuredClone(fresh);w.day=2;
+function window(reverse=false,source=opening){
+ const w=structuredClone(source);w.day=2;
  // Same invested principal in the two countries. No change to a club.
  for(const country of ['België','Frankrijk'])assert(I.direct44(w,country,500));
  if(reverse)w.teams=Object.fromEntries(Object.entries(w.teams).reverse());
@@ -198,4 +202,28 @@ test('Lokale aandeelhouders laten gedekte roodstand staan. Bij een echte loonach
  assert.equal(F.bridge42(w,t),true);
  assert.equal(w.owner21.investors34[t.id],4790);
  assert.equal(t.cash,0);assert.equal(t.playerDue11,0);assert.equal(t.flows.ownerCapital21,210);
+});
+
+test('Actuele markt · reserveringen sluiten per land, ook bij een andere verdeling van de biedingen',()=>{
+ const w=window(false,fresh),reversed=window(true,fresh);
+ const offers=Object.values(w.teams).filter(t=>t.media44);
+ assert.ok(offers.length>0&&offers.length<272);
+ for(const t of Object.values(w.teams))assert.deepEqual(t.media44,reversed.teams[t.id].media44);
+ const combined=()=>Object.fromEntries(['België','Frankrijk'].map(country=>{
+  const assigned=offers.map(t=>t.media44).filter(a=>a.country===country&&['held','signed'].includes(a.status));
+  return [country,euro(I.funds44(w)[country]||0)+assigned.reduce((n,a)=>n+euro(a.advance),0)];
+ }));
+ const original={België:500000,Frankrijk:500000};
+ assert.deepEqual(combined(),original);
+ const balances=offers.map(t=>euro(t.cash));
+ w.day=3;F.mediaDay44(w);
+ assert.deepEqual(combined(),original);
+ const signed=offers.filter(t=>t.media44.status==='signed');
+ assert.ok(signed.length>0);
+ for(const [i,t] of offers.entries()){
+  const cash=t.media44.status==='signed'?euro(t.media44.advance):0;
+  assert.equal(euro(t.flows.investor||0),cash);
+  assert.equal(euro(t.cash)-balances[i],cash+euro(t.flows.principal20||0));
+ }
+ assert.ok(S.validWorld(w));
 });

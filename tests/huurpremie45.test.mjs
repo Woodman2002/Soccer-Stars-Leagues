@@ -1,11 +1,13 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// De grens van €41.000 bij terugkeer volgt uit de selectie van de oorspronkelijke verhuurder.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
 const {world_career:C,world_loans:L,world_finance:F}=await engine();
 const sample=C.createWorld('c0',123);
 const round=F.round9;
-function hire(trigger42,security42='none'){
- const w=structuredClone(sample),{c0:t,c1:s}=w.teams,p=s.roster[7];
+function hire(trigger42,security42='none',w=structuredClone(sample)){
+ const {c0:t,c1:s}=w.teams,p=s.roster[7];
  p.contract=3;p.available20=w.year;
  // Dezelfde gedekte optie en echte vacature als in finance-freedom.
  t.cash=8766.396;t.roster.splice(4);
@@ -173,7 +175,7 @@ test('Balans bij beide clubs na bewaren. Alleen een onvoorwaardelijk terug te st
 });
 
 test('Een euro te weinig voor de mogelijke terugkeer waarschuwt de club, maar verbiedt de afweging niet',()=>{
- const f=hire('promotion'),{w,s,p}=f;places(f);
+ const f=hire('promotion','none',oudeBeginstand(123)),{w,s,p}=f;places(f);
  p.terms20={title28:26,europe28:15};
  const plan=()=>F.commitment42(w,s);
  s.cash=round(s.cash+41-plan().rows[0].downside);

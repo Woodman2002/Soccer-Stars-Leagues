@@ -124,6 +124,11 @@ def career(page, evidence, inspect):
             page.locator(f'.rail15 [data-act="go15:{hub}:{tab}"]').tap()
             expect(page.locator(".rail15 .on")).to_contain_text(tab)
             result=expect_fit(page, hub+" / "+tab)
+            if hub=="Scout" and tab in ("Rapporten","Shortlist"):
+                # Both entries lead to the same dossier under Transfers.
+                expect(page.locator('.rail15 .on')).to_have_attribute('data-act','go15:Transfers:'+tab)
+                act(page,'tab:Menu')
+                act(page,'go15:Scout:')
             if not inspect and hub=="Selectie" and tab=="Planning":
                 page.set_viewport_size(dict(width=384,height=832))
                 page.locator(".cover42 summary").tap()
@@ -721,6 +726,9 @@ def main():
                 Object.defineProperty(navigator,'vibrate',{value:pattern=>{pulses.push(pattern);return true}});""")
             page.goto(url)
             expect(page.locator("#offline")).to_contain_text("Gereed voor offline spelen",timeout=60000)
+            if not args.inspect:
+                page.locator('#sslSongs').click()
+                expect(page.locator('#sslSongs')).to_contain_text('beschikbaar',timeout=90000)
             page.context.set_offline(True)
             assert page.reload().from_service_worker
             expect(page.locator(".landing31")).to_be_visible()

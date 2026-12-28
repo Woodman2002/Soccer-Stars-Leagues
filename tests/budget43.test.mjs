@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// De oude lonen en kasraming bepalen de tekorten in België en de twee vaste premies op dag 111.
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {engine} from './bundle.mjs';
@@ -13,7 +15,7 @@ const money=F.round9;
 // Recreate the quoted deficits at opening, not the missing S11 saves.
 // Hold forecasts constant and isolate an existing, uncompensated deficit.
 function fixture(deinze=false){
- const w=structuredClone(sample),t=w.teams[deinze?'c235':'c233'],p=t.roster[0];
+ const w=oudeBeginstand(23901),t=w.teams[deinze?'c235':'c233'],p=t.roster[0];
  t.board20.risk=0;
  for(const q of t.roster.slice(0,7))q.contract=1;
  p.week17=deinze?.183:.078;t.cash=deinze?9.05:34.07;
@@ -209,7 +211,7 @@ test('Vaste lonen blijven gescheiden van promotie, degradatie, opties en vrijgav
 
 test('Twee open voorcontracten van € 17.000 · één euro verschil bij de gelijktijdige afhandeling',()=>{
  for(const amount of [33.999,34])for(const reverse of [false,true]){
-  const w=structuredClone(sample),buyer=w.teams.c1,seller=w.teams.c0;
+  const w=oudeBeginstand(23901),buyer=w.teams.c1,seller=w.teams.c0;
   w.day=110;buyer.cash=amount;
   const targets=seller.roster.filter(x=>x.age<30&&!x.terms20?.extend).slice(0,2);
   if(reverse)targets.reverse();

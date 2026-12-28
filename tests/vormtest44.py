@@ -20,9 +20,10 @@ def trial(browser,archive,folder,shots):
     backup=folder/'oefening.json'
     run(['node','--input-type=module','-e',"""
 import {engine} from './tests/bundle.mjs';
+import {oudeBeginstand} from './tests/beginstand.mjs';
 import {writeFileSync} from 'node:fs';
-const {world_career:C,core_formations:F}=await engine();
-const w=C.createWorld('c0',23903),t=w.teams.c0;
+const {core_formations:F}=await engine();
+const w=oudeBeginstand(23903),t=w.teams.c0;
 t.formation=F.forms.Ruit;t.shapeName22='Ruit';w.formationBook.Oefenvorm=F.forms.Pressie;
 writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
 """,str(backup)],check=True)

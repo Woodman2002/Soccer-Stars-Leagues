@@ -1,3 +1,4 @@
+import {oudeBeginstand} from './beginstand.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -90,8 +91,8 @@ test('Een buitenlandse werkgever kan buiten zijn geplande zoektocht reageren, ui
  }
 });
 
-test('Een buitenlands scoutoordeel kan echte belangstelling opleveren, zonder extra terugbelronde op de zoekdag',()=>{
- const w=structuredClone(sample),[p]=openingO42(w,'p12pll9j-0');
+for(const start of ['2.46.1','actueel'])test(start+' · Een buitenlands scoutoordeel kan echte belangstelling opleveren, zonder extra terugbelronde op de zoekdag',()=>{
+ const w=start==='2.46.1'?oudeBeginstand(23901):structuredClone(sample),[p]=openingO42(w,'p12pll9j-0');
  // Eén historisch vrij dossier. Laat de buitenlandse werkgever zelf
  // scouten, kiezen en bieden, ook met de profs onder contract als optie.
  w.free=[p];
@@ -105,6 +106,20 @@ test('Een buitenlands scoutoordeel kan echte belangstelling opleveren, zonder ex
  contact(w,home,p);
  B.buyers42(w);
  assert.ok(w.follow28[p.id][away.id]>w.day);
+ if(start==='actueel'){
+  // Dezelfde scout volgt de vrije speler. Bij deze selectie scoort
+  // een huur uit de competitie hoger, dus voor Méndez volgt geen bod.
+  const bids=w.crossBids42.filter(x=>x.to===away.id);
+  assert.equal(bids.length,1);
+  const [bid]=bids;
+  assert.ok(bid.loan&&bid.due>w.day);
+  assert.ok(w.teams[bid.from].roster.some(x=>x.id===bid.id));
+  assert.ok(!M.live28(w,p));
+  assert.ok(!R.responses42(w).has(home.id));
+  w.day++;
+  assert.ok(!R.responses42(w).has(home.id));
+  return;
+ }
  assert.equal(M.live28(w,p)?.buyer.id,away.id);
  const due=M.decision42(w,'free',p.id);
  assert.ok(due>w.day);

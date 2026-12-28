@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// De vier vaste onderhandelings- en huurgrenzen horen bij de toenmalige spelers. De andere gevallen gebruiken de nieuwe selectie.
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {engine} from './bundle.mjs';
@@ -5,8 +7,7 @@ const {core_players:Q,world_career:C,world_deals:D,world_market:M,world_prices:P
 
 // Amounts use thousands of euros. Only tests fast-forward the calendar
 // between market events. No substitute match or transfer model is used.
-function world(){
-  const w=C.createWorld('c0',123);
+function world(w=C.createWorld('c0',123)){
   // Keep the four bidders' reserves from the original market scenario.
   // The deficit and withdrawal cases still change their actual cash.
   for(const [id,cash] of Object.entries({c0:8766.396,c1:7925.013,c2:5707.959,c3:3149.226})){
@@ -94,7 +95,7 @@ test('Cluboptie – behoud loon en rol, alleen een verlengingsbelofte is hiermee
 
 test('Drie bieders – één winnaar, tegenbod, afbreken en herbeoordelen na kasverlies',()=>{
   for (const action of ['pass','match','withdraw']){
-    const w=world(),{c0:b,c1:s,c2:r,c3:a}=w.teams,p=s.roster.at(-1),price=2600;
+    const w=world(oudeBeginstand(123)),{c0:b,c1:s,c2:r,c3:a}=w.teams,p=s.roster.at(-1),price=2600;
     const bids=[r,a].map((t,i)=>{
       const deal=D.aiDeal(w,t,p,s,price);
       assert.ok(deal);
@@ -137,7 +138,7 @@ test('Eerst verkopen – tekort, te lage loonruimte, geldige keten en verval',()
   // Both sales cover the transfer and signing fee. The smaller sale
   // leaves too little room for wages only with the smaller reserve.
   for (const [reserveCash,sale,success] of [[1000,0,false],[1000,2200,false],[1000,9800,true],[1900,2200,true]]){
-    const w=world(),{c0:b,c1:s}=w.teams,p=s.roster.at(-1),reserve=b.roster[5];
+    const w=world(oudeBeginstand(123)),{c0:b,c1:s}=w.teams,p=s.roster.at(-1),reserve=b.roster[5];
     b.cash=reserveCash;s.cash=30000;
     const price=2700;
     assert.equal(M.offer(w,s.id,p.id,price),false);
@@ -364,7 +365,7 @@ test('Transfervrij buiten de periode – tekengeld, geen koopsom en geen tweede 
 });
 
 test('Scoutinginteresse is geen bod en vervalt. Ambitie kan een hoger loon uitsluiten',()=>{
-  const w=world(),{c0:b,c1:s,c2:r,c33:low}=w.teams,p=s.roster.at(-1),star=b.roster[0];
+  const w=world(oudeBeginstand(123)),{c0:b,c1:s,c2:r,c33:low}=w.teams,p=s.roster.at(-1),star=b.roster[0];
   const info=()=>D.agent28(w,b,p);
   assert.deepEqual(info().interest,[]);
   P.follow28(w,r,p,R.plans14(w,r),1);
@@ -463,7 +464,7 @@ test('Contracteinde – ongebruikte cluboptie vervalt, AI kan dezelfde optie ben
 });
 
 test('Huur van een reserve – de verwachte selectiekrapte telt één keer',()=>{
-  const w=world(),p=w.teams.c0.roster[1],t=w.teams.c44;
+  const w=world(oudeBeginstand(123)),p=w.teams.c0.roster[1],t=w.teams.c44;
   p.contract=3;
   t.roster=t.roster.slice(0,6);
   const quote=L.loanDestinations(w,p.id,1,false).find(o=>o.t===t);

@@ -1,3 +1,4 @@
+// Een terugbelproef vereist een betaalbare indicatie. Beide begrotingen blijven actief.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -10,8 +11,14 @@ const {world_career:C,world_deals:D,talent29:Y}=await engine();
 const sample=C.createWorld('c0',23903);
 sample.day=1;C.academy14.open(sample);
 const id='p1lkchag-2';
-function fixture(age=18,key=id){
+function fixture(age=18,key=id,funded=true){
  const w=structuredClone(sample);w.day=164;
+ // Kas van deze twee clubs in de oorspronkelijke start 23903. De kandidaat,
+ // concurrentie, loonkosten en alle controles zijn van de actuele wereld.
+ if(funded){
+  w.teams.c0.cash=3879.219;
+  w.teams.c172.cash=158.581;
+ }
  const {t,p}=Y.locate(w,key);
  Object.assign(p,{power:87,aim:87,mass:87,stamina:87,age});
  assert.match(Y.ask(w,t,t,p).reason,/wacht op bevestiging/);
@@ -27,6 +34,19 @@ function first({w,t,p}){
  w.year++;t.intake14.year=w.year;w.day=0;
  Y.openContacts45(w);
 }
+test('JT13 · Zonder dekking maken PSV en Monaco in de actuele opening geen terugbelafspraak',()=>{
+ for(const funded of [false,true]){
+  const {w,t,p}=fixture(18,id,funded);
+  const buyer=w.teams.c172;
+  if(!funded){
+   assert.equal(t.cash,846.069);
+   assert.equal(buyer.cash,-520.206);
+  }
+  assert.equal(Y.canContact45(w,t,t,p),funded);
+  assert.equal(Y.canContact45(w,buyer,t,p,true),funded);
+  assert.equal(p.contact45,undefined);
+ }
+});
 test('JT1 · Kaart, weigering en laden maken geen aanvraag. Geen bod, kosten of voorrang bij doorgeven',async()=>{
  const {w,t,p}=fixture(),cash=t.cash;
  const q=Y.ask(w,t,t,p);

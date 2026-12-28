@@ -146,6 +146,18 @@ def run(page, url, evidence):
     act(page, "go15:Tactiek:")
     act(page, "go15:Tactiek:Voorbereiding")
     report(page, evidence, "voorbereiding")
+    # Both starts use c0 and seed 123. Creating the second game used to
+    # collide with the career ID of the custom competition.
+    act(page, "home")
+    assert page.reload().from_service_worker
+    expect(page.locator("#saves summary")).to_contain_text("2 carrières")
+    act(page, "load:ssl-123-c0-1")
+    expect(page.locator(".bar15")).to_contain_text("PSV")
+    act(page, "home")
+    page.locator("#saves summary").tap()
+    act(page,"load:ssl-123-c0")
+    expect(page.locator('[data-act="cplay"]').first).to_be_visible(timeout=60000)
+    report(page, evidence, "beide-standen", games=2)
     assert not errors, errors
     print("OK offline analysecentrum op 320 px, beide teams, bronnen, hervatten en landentoernooi")
 

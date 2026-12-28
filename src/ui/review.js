@@ -55,7 +55,7 @@ function jump21(match,shots,events,go,back){
  if(firstPen===0||match.high23)$('#from21').textContent=match.high23?'Eerste hoogtepunt':'Vanaf begin';
  const selected=shots[+$('#history20').value],hint=document.querySelector('#sheet .hint21');
  if(selected?.goalie!=null){$('#replayboard').dataset.spot='true';if(hint)hint.textContent='Strafschop '+(+$('#history20').value-firstPen+1)}
- else if(hint)hint.textContent=[selected?.time21?'Schot · '+selected.time21:'',selected?.xg21!=null?'xG '+(selected.xg21/1000).toFixed(2).replace('.',','):''].filter(Boolean).join(' · ');
+ else if(hint)hint.textContent=[selected?.time21?'Schot · '+selected.time21:'',selected?.xg21!=null?'xG '+modUiShared.shotChance(selected.xg21):''].filter(Boolean).join(' · ');
 
  if(tags.length){
   const nav=document.createElement('div');nav.className='a21-jumps';
@@ -85,7 +85,7 @@ function showReplay(match,index=-1,continuous=false,rate21=1,back){
  '<label class="reviewtime">Schotverloop <output id="replaytime"></output><input type="range" id="replaystep" aria-label="Tijdstip in de herhaling" min="0" max="'+(frames.length-1)+'" value="0"></label>'+
  '<div class="actions"><button id="reviewplay" class="primary">Pauzeren</button><button id="reviewrate">Snelheid 1×</button>'+ (shot.on&&shot.fitness?'<button id="practiseframe">Oefen vanuit dit beeld</button>':'')+'</div>');
  $('#history20').onchange=e=>showReplay(match,+e.target.value,continuous,speed,back);
- $('#history20').parentElement.insertAdjacentHTML('afterend','<div class="actions"><button id="from21">Vanaf aftrap</button><button id="prev21">Vorige</button><button id="next21">Volgende</button></div><p class="hint21">'+esc(shot.time21||'')+' · '+(shot.xg21!=null?'xG '+(shot.xg21/1000).toFixed(2).replace('.',','):'')+'</p>');
+ $('#history20').parentElement.insertAdjacentHTML('afterend','<div class="actions"><button id="from21">Vanaf aftrap</button><button id="prev21">Vorige</button><button id="next21">Volgende</button></div><p class="hint21">'+esc(shot.time21||'')+' · '+(shot.xg21!=null?'xG '+esc(modUiShared.shotChance(shot.xg21)):'')+'</p>');
  $('#from21').onclick=()=>showReplay(match,0,true,speed,back);
  $('#prev21').onclick=()=>showReplay(match,Math.max(0,index-1),continuous,speed,back);
  $('#next21').onclick=()=>showReplay(match,Math.min(shots.length-1,index+1),continuous,speed,back);

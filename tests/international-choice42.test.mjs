@@ -1,3 +1,4 @@
+import {oudeBeginstand} from './beginstand.mjs';
 import {originalApplicants} from './original-applicants.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -47,16 +48,26 @@ test('Internationaal aanbod. Wachten, leeftijd en een terugkeer naar het eigen l
  assert.ok(!firm.willing&&!check().willing);assert.equal(check().weekly,firm.weekly);
 });
 
-test('Een ooit kleine club kan een topspeler overtuigen. Een grote sportieve stap terug blijft ook mogelijk',()=>{
+test('Een grote sportieve stap terug blijft mogelijk voor de oorspronkelijke 90-plusser',()=>{
+ const w=oudeBeginstand(23901),t={...w.teams.c32,id:'zelf42',name:'FC Voorbeeld'};
+ w.teams[t.id]=t;
+ const outlier=Object.values(w.teams).flatMap(x=>x.roster).find(a=>a.id==='p1xwvdro-7');
+ assert.ok(Q.overall(outlier)>90&&D.persona20(outlier).ambition<.1);
+ release(w,w.teams[outlier.mood17.club],outlier);
+ assert.ok(D.proposal(w,t,outlier,null).willing);
+});
+
+test('Een ooit kleine club kan een topspeler overtuigen. Geringe ambitie op zich garandeert geen akkoord',()=>{
  const {w,s,p,top,pool}=dossier('MEX','pfx7s06-14');
  const t={...pool,id:'zelf42',name:'FC Voorbeeld'};
  w.teams[t.id]=t;
  const talk=()=>D.proposal(w,t,p,s);
  assert.ok(!talk().willing);
- const outlier=Object.values(w.teams).flatMap(x=>x.roster).find(a=>a.id==='p1xwvdro-7');
+ const outlier=Object.values(w.teams).flatMap(x=>x.roster).find(a=>a.id==='ph45248-0');
  assert.ok(Q.overall(outlier)>90&&D.persona20(outlier).ambition<.1);
  release(w,w.teams[outlier.mood17.club],outlier);
- assert.ok(D.proposal(w,t,outlier,null).willing);
+ // Lamine Sow is in deze start eveneens een prof met geringe ambitie, maar past.
+ assert.equal(D.proposal(w,t,outlier,null).willing,false);
  // Only current team, staff, reputation, finances and qualification
  // change. The original club id and birthplace stay the same.
  t.roster=t.roster.map((x,i)=>{

@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// Behoud de huuraanvraag voor Richard Muñoz met €700.000 kas bij Spezia.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -7,8 +9,7 @@ globalThis.matchMedia=()=>({matches:false,addEventListener(){}});
 globalThis.document={addEventListener(){},documentElement:{classList:{toggle(){}}}};
 globalThis.location=new URL('https://localhost/');
 const {world_storage:storage}=await engine('ui/game.js','ui/month.js');
-const world=()=>{
- const w=C.createWorld('c0',123);
+const world=(w=C.createWorld('c0',123))=>{
  // Renewal fixtures need a contract shorter than the proposed term.
  for(const i of [0,5])w.teams.c0.roster[i].contract=1;
  return w;
@@ -263,7 +264,7 @@ test('Gesprek over verhuur en terugkeer sluit aan op de echte leenperiode',()=>{
 });
 
 test('Belangstelling voor korte huur is geen akkoord. Het gesprek volgt pas na een haalbaar bod',()=>{
- const w=world(),t=w.teams.c0,r=D.relations21,p=t.roster.find(q=>q.name==='Richard Muñoz');
+ const w=world(oudeBeginstand(123)),t=w.teams.c0,r=D.relations21,p=t.roster.find(q=>q.name==='Richard Muñoz');
  assert.equal(p.contract,1);
  assert.ok(r.pact(w,t,p,'loan'));
  // Spezia kan de vraagprijs voorschieten, maar houdt dan te weinig

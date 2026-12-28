@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// Herhaal het aflopende contract en de concrete alternatieven van dezelfde prof op de oorspronkelijke loonlijst.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -5,7 +7,7 @@ const {world_career:C,world_market:M,world_deals:D,world_abroad:B,world_finance:
 const sample=C.createWorld('c0',23901);
 
 function offer(day=86,raise=0,owner=false){
- const w=structuredClone(sample);w.day=day;
+ const w=oudeBeginstand(23901);w.day=day;
  const s=w.teams.c0,t=w.teams.c35,p=s.roster.find(a=>a.id==='p10ofj4h-4');
  if(owner){
   w.club='c95';w.owner21={active:s.id,portfolio:{[s.id]:{pct:60}}};

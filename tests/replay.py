@@ -1,6 +1,7 @@
 """Browser regression for attribution in live, archived and partial films."""
 from functools import partial
 from http.server import ThreadingHTTPServer
+import gzip
 import json
 from pathlib import Path
 import shutil
@@ -24,10 +25,13 @@ def run(page, site, url):
     expect(page.locator(".landing31")).to_be_visible()
     # Actual shot, player rows and goal log from 2.42X, before the new scoring rule.
     archive = json.loads(Path(__file__).with_name("pushed242X.json").read_text())
-    page.evaluate("""() => {
-      const [,C]=testFilm;
-      window.teams=C.createWorld('c0',123).teams;
-    }""")
+    # Reuse the two historical squads. A newly generated career has different
+    # players from 2.47 onward, so it cannot reproduce this recorded shot.
+    with gzip.open(Path(__file__).parent / "beginstanden" / "123.json.gz") as source:
+        original=json.load(source)["w"]
+    assert original["seed"]==123
+    page.evaluate("teams => { window.teams=teams }",
+                  {key:original["teams"][key] for key in (archive["h"],archive["a"])})
 
     for mode in ("nieuw", "eigen", "archief"):
         expected = page.evaluate("""([mode,old]) => {

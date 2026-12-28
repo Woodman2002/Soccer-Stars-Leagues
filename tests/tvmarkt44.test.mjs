@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
+import {oudeBeginstand} from './beginstand.mjs';
 globalThis.window={addEventListener(){}};
 globalThis.matchMedia=()=>({matches:false,addEventListener(){}});
 globalThis.document={addEventListener(){},documentElement:{classList:{toggle(){}}}};
@@ -322,7 +323,8 @@ test('TV17 · per land moeten gewonnen, verloren en onbesliste duels een buitenl
  assert.equal(S.validWorld(changed),false);
 });
 test('TV18 · een bank telt de twee resterende uitkeringen mee, ook bij elf aflossingsjaren',()=>{
- const source=structuredClone(sample),w=structuredClone(sample),t=w.teams.c202;
+ // In de vastgelegde selectie ligt de laagste stand ná de tweede uitkering.
+ const w=oudeBeginstand(23901,null),source=structuredClone(w),t=w.teams.c202;
  for(let i=1;i<=4;i++){
   close(source,i===1?Array.from({length:9},()=>duel([3,1],0,t.id,en[0])):[]);
   source.year++;
@@ -348,15 +350,42 @@ test('TV18 · een bank telt de twee resterende uitkeringen mee, ook bij elf aflo
  assert.ok(F.takeLoan44(w,t,70,true));
  assert.equal(t.debt20,70);
 });
+test('TV18b · bij de nieuwe Bastia-selectie valt het dieptepunt al bij de eerste uitkering',()=>{
+ const source=structuredClone(sample),w=structuredClone(sample),t=w.teams.c202;
+ for(let i=1;i<=4;i++){
+  close(source,i===1?Array.from({length:9},()=>duel([3,1],0,t.id,en[0])):[]);
+  source.year++;
+ }
+ w.year=5;w.tv44=source.tv44;
+ w.day=1;F.saleDay9(w);w.day=3;
+ const neutral={...w};delete neutral.tv44;
+ const a=F.loanQuote44(w,t,70),b=F.loanQuote44(neutral,t,70);
+ const premium=F.tvValue44(w,t);
+ assert.equal(premium,1.828);
+ assert.equal(a.term,11);
+ assert.equal(a.bankLow,2.221);
+ assert.equal(a.bankLow,a.closing);
+ assert.equal(F.round9(a.bankLow-b.bankLow),premium);
+ assert.equal(F.round9(a.next-b.next),2*premium);
+ assert.ok(a.serviceable);
+});
 test('TV19 · een verkocht percentage van Elche volgt de nieuwe uitslagen en komt eenmaal bij het fonds',()=>{
- const games=score=>Array.from({length:9},()=>duel(score,0,'c131',en[0]));
- const w=structuredClone(sample),t=w.teams.c119;
- w.tv44=series(games([3,1])).tv44;w.year=2;w.day=2;
+ // De biedingen gaan bij de nieuwe kas en lonen naar andere clubs.
+ verifyTVShare(oudeBeginstand(23901,null),'c119',104.785);
+});
+test('TV19b · ook voor het actuele bod bij VVV-Venlo sluit de afdracht na veranderde uitslagen',()=>{
+ verifyTVShare(structuredClone(sample),'c28',14.292,'c0');
+});
+function verifyTVShare(w,id,offer,participant='c131'){
+ const games=score=>Array.from({length:9},()=>duel(score,0,participant,en[0]));
+ const t=w.teams[id];
+ w.tv44=series(games([3,1]),w).tv44;w.year=2;w.day=2;
  for(const country of ['België','Frankrijk'])assert(I.direct44(w,country,500));
  F.mediaDay44(w);
  const a=t.media44;
  assert.equal(a.status,'held');
  assert.equal(a.base,F.tvShare44(F.settlement(w,t,null,1,true).grossRights44,a.pct));
+ assert.equal(a.advance,offer);
  const expected=a.base,advance=a.advance,first=F.settlement(w,t),key=F.mediaKey44(a),cash=t.cash;
  assert(F.decideMedia44(w,t,true,key,true));
  assert.equal(F.round9(t.cash-cash),advance);
@@ -378,7 +407,7 @@ test('TV19 · een verkocht percentage van Elche volgt de nieuwe uitslagen en kom
  F.closeBooks(t,w.year,w);F.closeBooks(t,w.year,w);
  assert.equal(F.round9((I.funds44(w)[a.country]||0)-fund),actual.ceded44);
  console.log(t.name,'percentage',a.pct,'voorschot',advance,'verwacht',expected,'werkelijk',actual.ceded44);
-});
+}
 test('TV20 · afgesloten uitslag beïnvloedt het nieuwe pakket bij de echte jaarovergang en blijft laadbaar',()=>{
  const w=structuredClone(sample),t=w.teams.c0;
  w.finished=true;w.day=172;

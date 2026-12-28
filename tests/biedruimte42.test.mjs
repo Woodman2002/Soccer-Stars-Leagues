@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// De twee biedingen met €1,5 miljoen verschil gaan over de oorspronkelijke reserve van Ajax.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -80,9 +82,9 @@ test('Biedruimte · een werkgever kan bij tekort het bespaarde loon laten meeweg
  assert.ok(B.quote42(w,s,star,t).ask>0);
 });
 
-test('Biedruimte · alleen een uitvoerbaar concurrerend bod opent de prijs opnieuw. Na een tegenbod beslist de speler',()=>{
+for(const start of ['2.46.1','actueel'])test('Biedruimte '+start+' · alleen een uitvoerbaar concurrerend bod opent de prijs opnieuw. Na een tegenbod beslist de speler',()=>{
  for(const reverse of [false,true]){
-  const w=C.createWorld('c0',23901);w.unemployed20={year:w.year};w.day=10;
+  const w=start==='2.46.1'?oudeBeginstand(23901):C.createWorld('c0',23901);w.unemployed20={year:w.year};w.day=10;
   const s=w.teams.c2,t=w.teams.c1,b=w.teams.c0,p=s.roster.at(-1);
   p.available20=w.year;
   const rows=[t,b].map((club,i)=>{
@@ -107,8 +109,15 @@ test('Biedruimte · alleen een uitvoerbaar concurrerend bod opent de prijs opnie
   M.resolve28(w,true);
   assert.equal(x.fee,counter);
   assert.equal(w.globe20.transfers.length,1);
-  assert.equal(w.globe20.transfers[0][6],counter);
-  assert.ok(t.roster.includes(p));
+  if(start==='2.46.1'){
+   assert.equal(w.globe20.transfers[0][6],counter);
+   assert.ok(t.roster.includes(p));
+  }else{
+   // De nieuwe reserve verkiest het spelersaanbod van de tweede bieder.
+   assert.equal(w.globe20.transfers[0][6],y.fee);
+   assert.ok(b.roster.includes(p));
+   assert.ok(y.fee<counter);
+  }
  }
 });
 

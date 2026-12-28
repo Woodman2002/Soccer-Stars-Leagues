@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// Behoud de drie vaste kas- en aanvraaggevallen met de toenmalige vrije markt.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -105,7 +107,7 @@ test('Een echt tegenbod dat intussen vervalt kan niet met een nieuwe termijn wor
  assert.equal(t.cash,500);
 });
 test('Nieuw gemelde belangstelling of juist het wegvallen ervan maakt een eerdere afwijzing bespreekbaar',()=>{
- const w=structuredClone(sample),t=w.teams.c32;
+ const w=oudeBeginstand(23901),t=w.teams.c32;
  t.cash=3;t.roster.splice(2);
  w.teams={c0:{...w.teams.c0,roster:[]},c32:t};w.globe20.nations={};
  for(const p of t.roster)p.contract=2;
@@ -148,7 +150,7 @@ test('Hetzelfde aanvaarde tegenbod kan na intrekken van het mandaat niet worden 
  assert.equal(w.offers[0].bid,20);
 });
 test('Geen dubbele open aanvraag of tweede uitbetaling via aanvaarding na opslaan',()=>{
- const w=structuredClone(sample),t=w.teams.c0,p=w.free.find(x=>x.id==='pvjfsde-0');
+ const w=oudeBeginstand(23901),t=w.teams.c0,p=w.free.find(x=>x.id==='pvjfsde-0');
  w.day=24;
  const initial=t.cash;
  assert.ok(M.offer(w,'free',p.id,0,3,0,undefined,undefined,{today14:true}));
@@ -283,7 +285,7 @@ test('Een vervallen verkooprecht is ook bij een buitenlands verzoek geen toestem
  assert.equal(w.crossBids42.length,0);
 });
 test('De risicoafweging bij een jaartekort gebruikt dezelfde eerste loonronde als de zichtbare groepsraming',()=>{
- const w=structuredClone(sample),t=w.teams.c32;
+ const w=oudeBeginstand(23901),t=w.teams.c32;
  t.roster.splice(2);for(const p of t.roster)p.contract=1;
  t.roster[0].week17+=.499;
  const offers=w.free.slice(0,3).map((p,i)=>({p,seller:null,fee:0,deal:{weekly:.3,years:1,fee:2,willing:true},fit:4,due:i}));

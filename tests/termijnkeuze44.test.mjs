@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
+import {oudeBeginstand} from './beginstand.mjs';
+// Het bod voor Hermans berust op zijn oorspronkelijke loon, contract en de bezetting van beide clubs.
 const {world_career:C,world_competitions:K,world_market:M,world_deals:D,world_incoming:I,
  world_listings:A,world_recruitment:R,world_finance:F,world_prices:P,core_random:X}=await engine();
 
-const id='pwg68g8-6',sample=C.createWorld('c225',23901);
+const id='pwg68g8-6',sample=oudeBeginstand(23901,'c225');
 sample.day=17;K.registration22(sample);sample.registered42=sample.year;
 sample.day=20;F.month11(sample,6/52);D.payroll21(sample,6/52);
 // Isolate one buying desk, the selling manager and an existing solvent

@@ -82,7 +82,7 @@ function rosterPanel(state,side,save){
   function paint(){
    const about=$('[data-source21="halfForm"] .about17');if(about)about.innerHTML=describe17(form,selected);
    $('#halfStats17').innerHTML=player17(team.roster[ids[focus]],focus);
-   pitch.innerHTML=form.map(([x,y],k)=>team.roster[ids[k]].out21?'':'<button aria-label="Positie '+(k+1)+'" data-pos="'+k+'" style="left:'+x*200+'%;top:'+y*100+'%" class="'+(k===focus?'chosen':'')+'">'+(k+1)+'</button>').join('');
+   pitch.innerHTML=form.map(([x,y],k)=>team.roster[ids[k]].out21?'':'<button aria-label="Positie '+(k+1)+'" data-pos="'+k+'" style="'+modUiDrag.position(x,y)+'" class="'+(k===focus?'chosen':'')+'">'+(k+1)+'</button>').join('');
    showLanes(pitch,form,ids.map(id=>team.roster[id].out21));
    const first=m.breakDraft?.[side]?.on||active,remaining=left-ids.filter(i=>!first.includes(i)).length;
    $('[data-left23="'+side+'"]').textContent=remaining+(remaining===1?' wissel':' wissels')+' over';
@@ -137,7 +137,7 @@ function rosterPanel(state,side,save){
    else{
     if(team.roster[ids[focus]].out21)return;
     const r=pitch.getBoundingClientRect(),trial=structuredClone(form);
-    trial[focus]=modCoreFormations.clampPoint((e.clientX-r.left)/r.width/2,(e.clientY-r.top)/r.height);
+    trial[focus]=modUiDrag.point(r,e);
     if(!legal(trial)){$('#halfHint').textContent='Te dicht bij een andere speler.';return}
     history.remember();form=trial;edited();
    }
@@ -327,7 +327,7 @@ function setupEditor(input,menus){
  box.className='drawing33';
  box.innerHTML='<summary>Eigen opstelling maken</summary>'+
   '<p>Sleep een schijf of tik op een nummer en daarna op een vrije plek. Je aanpassingen gelden meteen voor dit duel.</p>'+
-  '<div class="formboard" aria-label="Eigen helft, aanval naar rechts"></div>'+
+  '<div class="formboard" aria-label="Eigen speelhelft"></div>'+
   tools17('tools-'+input.id)+'<div class="name33"><input maxlength="28" aria-label="Naam voor eigen opstelling" placeholder="Naam voor eigen opstelling"><button type="button">Bewaar</button></div>'+
   '<small role="status"></small><div class="confirm33" hidden><button type="button">Annuleer</button><button type="button">Vervang</button></div>';
  row.append(box);
@@ -348,7 +348,7 @@ function setupEditor(input,menus){
   row.querySelector('[data-reset21]').hidden=club;
   row.querySelectorAll('[data-layout]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.layout===name)));
   row.querySelector('.about17').innerHTML=club?'':describe17(points,name);
-  board.innerHTML=points.map(([x,y],i)=>'<button type="button" class="formdot '+(i===focus?'on':'')+'" data-slot="'+i+'" style="left:'+200*x+'%;top:'+100*y+'%">'+(i+1)+'</button>').join('');
+  board.innerHTML=points.map(([x,y],i)=>'<button type="button" class="formdot '+(i===focus?'on':'')+'" data-slot="'+i+'" style="'+modUiDrag.position(x,y)+'">'+(i+1)+'</button>').join('');
   showLanes(board,points);
   note.textContent=club?'Begin met Balans of kies bovenaan een opstelling.':name?'Gekozen voor dit duel.':'Alleen dit duel. Geef een naam om de vorm te bewaren.';
  }
@@ -371,7 +371,7 @@ function setupEditor(input,menus){
    [trial[i],trial[picked]]=[trial[picked],trial[i]];move(i,trial);return;
   }
   const r=board.getBoundingClientRect();
-  trial[focus]=modCoreFormations.clampPoint((e.clientX-r.left)/r.width/2,(e.clientY-r.top)/r.height);
+  trial[focus]=modUiDrag.point(r,e);
   const valid=legal(trial);move(focus,valid?trial:null,!valid);
  };
  function store(replace){
@@ -414,7 +414,7 @@ function shapePanel21(state,s,save,goal=false){
  '<div class="current21"><span>Actief<strong>'+esc(active.name)+'</strong></span><span>'+(goal?'Keuze':'Klaargezet')+'<strong id="next17"></strong></span></div>'+
  '<p class="hint21">'+(goal?'Kies de opstelling voor deze aftrap.':m.phase==='break'?'Kies een formatie voor de nieuwe helft.':'Een preset staat direct klaar voor na een goal of bij rust. Bevestig eigen wijzigingen. De klok loopt door.')+'</p>'+
  '<div id="options21"></div><details class="liveNote31"><summary>Toelichting op de opstelling</summary><div class="about17" id="liveAbout17"></div></details>'+
- '<div class="design21"><div><div class="formboard" id="edit21" aria-label="Eigen helft, aanval naar rechts"></div></div><div id="line21"></div></div>'+
+ '<div class="design21"><div><div class="formboard" id="edit21" aria-label="Eigen speelhelft"></div></div><div id="line21"></div></div>'+
  tools17('liveEdit17')+'<div id="liveStats17" class="stats17"></div>'+
  '<small id="status21" role="status">Sleep een nummer of tik twee spelers aan om ze om te wisselen.</small>'+
  '<div class="custom21"><input id="title21" aria-label="Naam voor eigen formatie" placeholder="Eigen variant" maxlength="28"><button id="store21">Bewaar</button></div>'+
@@ -450,7 +450,7 @@ function shapePanel21(state,s,save,goal=false){
   $('#liveAbout17').innerHTML=describe17(points,name);
   $('#liveStats17').innerHTML=player17(team.roster[m.on[s][focus]],focus);
   pane.querySelectorAll('[data-layout]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.layout===name)));
-  edit.innerHTML=points.map(([x,y],i)=>absent[i]?'':'<button type="button" class="formdot '+(i===focus?'on':'')+'" data-slot="'+i+'" style="left:'+200*x+'%;top:'+100*y+'%">'+(i+1)+'</button>').join('');
+  edit.innerHTML=points.map(([x,y],i)=>absent[i]?'':'<button type="button" class="formdot '+(i===focus?'on':'')+'" data-slot="'+i+'" style="'+modUiDrag.position(x,y)+'">'+(i+1)+'</button>').join('');
   showLanes(edit,points,absent);
   $('#line21').innerHTML=m.on[s].map((id,i)=>'<button data-id21="'+i+'" '+(absent[i]?'disabled':'')+' aria-pressed="'+(focus===i)+'"><b>'+(i+1)+'</b>'+esc(team.roster[id].name)+(absent[i]?' · uit':'')+'</button>').join('');
  }
@@ -480,7 +480,7 @@ function shapePanel21(state,s,save,goal=false){
  edit.onclick=e=>{
   if(e.target.dataset.slot!=null)return choose(+e.target.dataset.slot);
   const r=edit.getBoundingClientRect(),trial=structuredClone(points);
-  trial[focus]=modCoreFormations.clampPoint((e.clientX-r.left)/r.width/2,(e.clientY-r.top)/r.height);
+  trial[focus]=modUiDrag.point(r,e);
   move(focus,!absent[focus]&&legal(trial)?trial:null);
  };
  store.onclick=async()=>{

@@ -215,49 +215,68 @@ const {leagueDays,cupDays,euDays,euros,setupSeason,standings,ranking,initialCo,u
 const {setupInternational,initNations,callups,afterInternational,updateElo}=modWorldInternational;
 const {note,settleOffers,annual,initialFreeAgents}=modWorldMarket;
 
-// Only called by createWorld for a new career. Keep all five original
-// starters, including their exact individual strengths and specialisations.
-// A club can give similar work to apprentices, experienced reserves or
-// near starters, depending on the board, academy and current resources.
+// The career hires a starting group only once. Standalone matches and
+// custom cups keep the fixed exhibition teams from teamFrom.
 function openingRoster42(w,t,basis,fresh,history,priorManager){
  const b=t.board20,r=random(hash([w.seed,t.id,'beleid'].join('/')));
  const academy=modWorldFacilities.effective(t,'academy')/10;
  const youth=.45*b.youth+.27*academy+.28*(1-b.immediate);
- const depth=.35*b.investment+.22*(1-b.finance)+.24*b.ambition+.19*basis.cover;
  const ageCentre=27+6*(b.immediate-b.youth)+4*(r()-.5);
- const spread=6+6*r(),fifth=Math.min(...t.roster.slice(0,5).map(overall));
- // Higher commitment to rotation means fewer gaps between backup and
- // starter. Draw each contract independently and order the bank afterwards.
- const rotation=depth*.62+r()*.38;
- for(const [i,p] of t.roster.entries()){
+ const spread=6+6*r();
+ // Price five regulars plus the equivalent of two full-time salaries
+ // for rotation. This is a market reference, not a balance or a target.
+ const {player,scale11}=modCorePlayers;
+ const annual=52*scale11(t.rating),reference=7*annual;
+ const investment=(b.investment+b.risk+b.immediate)/3;
+ // Allow some headroom for replacing a player and for renegotiation.
+ // Past contracts can still be expensive after a downturn. Use relative
+ // coverage to price appointments, never guarantee a surplus or add cash.
+ const contingency=annual*(1-investment+b.finance);
+ const room=Math.max(0,basis.income-basis.overhead-contingency);
+ const cover=room/(reference+room);
+ const budget=reference*Math.exp((cover-.5)*(1+b.finance));
+ // Minimum coverage for five starters and two changes. Each other field
+ // player can have a deputy. A larger payroll can also favour depth over
+ // an expensive individual. Spend the envelopes before assessing talent.
+ const depth=(cover+b.investment+b.patience+youth)/4;
+ let size=7;
+ for(let place=2;place<5;place++)if(r()<depth)size++;
+ // A productive academy also makes an extra contract more plausible.
+ if(r()<youth*academy)size++;
+ const rotation=(depth+r())/2;
+ const reserveRate=(1+rotation)/3;
+ const premium=3*investment*r()**2;
+ const unit=budget/(5+premium+(size-5)*reserveRate);
+ for(let i=0;i<size;i++){
   const reserve=i>=5;
   const apprentice=r()<youth*(reserve?.51:.09);
-  p.age=apprentice?17+Math.floor(7*r()):Math.round(ageCentre+spread*(r()+r()-1));
-  // Do not pile the tails of the distribution on two fixed birthdays.
-  if(p.age<17){
-   const draw=random(hash(p.id+'/geboortejaar'));
-   while(p.age<17)p.age=Math.round(ageCentre+spread*(draw()+draw()-1));
+  let age=apprentice?17+Math.floor(7*r()):Math.round(ageCentre+spread*(r()+r()-1));
+  if(age<17){
+   const draw=random(hash([w.seed,t.id,i,'geboortejaar'].join('/')));
+   while(age<17)age=Math.round(ageCentre+spread*(draw()+draw()-1));
   }
-  if(reserve){
-   const distance=(1-rotation)*(2+13*r())+4*r()+(apprentice?Math.max(0,23-p.age)*r():0);
-   const target=Math.max(1,fifth-Math.round(Math.max(0,distance-2)));
-   // Preserve the player's specialisation. Rounding a skill at 99 may
-   // change the mean slightly, so check against the actual fifth player.
-   const change=target-overall(p);
-   for(const k of Object.keys(modCorePlayers.attributes))p[k]=clamp(p[k]+change,1,99);
-   p.profile=modCorePlayers.shape24(p);
-  }
-  const responsibility=reserve?Math.exp((overall(p)-fifth)/6):1;
+  // An employer may recruit above or below the expected pay grade.
+  // Age and education affect readiness, never an individual's aptitude.
+  const offer=unit*(reserve?reserveRate:i===0?1+premium:1);
+  const readiness=Math.max(0,23-age)*r()*(1-academy);
+  const level=modWorldMarket.openingGrade(t,offer/52)+
+   (4+4*(1-rotation))*(r()+r()-1)-readiness;
+  const seed=hash(w.seed+':'+t.id+':'+i);
+  const p=player(t,seed,level,i,apprentice,seed);
+  p.age=age;
+  t.roster.push(p);
+ }
+ t.roster.sort((a,b)=>overall(b)-overall(a));
+ const fifth=overall(t.roster[4]);
+ for(const [i,p] of t.roster.entries()){
+  const responsibility=i>=5?Math.exp((overall(p)-fifth)/6):1;
   const duration=modWorldMarket.openingDuration42(t,p,responsibility,r());
-  // A player may be in any remaining year of a contract. Seniority and
-  // role affect the length of the initial deal, never an automatic renewal.
   const oldest=Math.min(p.age-17,duration-1);
   p.contract=duration-oldest+Math.floor(r()*(oldest+1));
   history.set(p,duration-p.contract);
   if(p.contract===duration)fresh.push({t,p,priorManager});
   p.potential=modCorePlayers.estimate12(p,t);
  }
- t.roster.splice(5,4,...t.roster.slice(5).sort((a,b)=>overall(b)-overall(a)));
 }
 // Only the opening professionals have an unobserved playing history.
 // Use a normal league season as the common unit, even for an unattached
@@ -290,7 +309,7 @@ function createWorld(club='c0',seed=1,custom=null){
  const free=club===null&&!custom;
  if(free)club=clubs[seed%clubs.length].id;
  const specs=custom?clubs.filter(c=>custom.includes(c.id)):clubs;
- const w={v:1,calendar16:true,id:'ssl-'+seed+'-'+club,seed,year:1,day:0,club,teams:Object.fromEntries(specs.map(c=>[c.id,teamFrom(c,seed,custom?undefined:0)])),news:[],history:[],co:Array.from({length:5},()=>({...initialCo})),free:[],offers:[],moves:0,retired:0,youth:0,investments:0,restructures:0,exact:false,followLeague:!custom,custom,formationBook:{},strength:{},perHalf:20};
+ const w={v:1,calendar16:true,id:'ssl-'+seed+'-'+club,seed,year:1,day:0,club,teams:Object.fromEntries(specs.map(c=>[c.id,custom?teamFrom(c,seed):teamFrom(c,seed,0,false)])),news:[],history:[],co:Array.from({length:5},()=>({...initialCo})),free:[],offers:[],moves:0,retired:0,youth:0,investments:0,restructures:0,exact:false,followLeague:!custom,custom,formationBook:{},strength:{},perHalf:20};
  if(custom){w.seq=0;w.fixtures=[];rounds(custom).forEach((list,k)=>list.forEach(([h,a])=>fixture(w,k*4+1,h,a,'custom','Eigen competitie',k)));return w}
  for(const c in initialCo)w.strength[c]=Array.from({length:5},(_,d)=>{const a=specs.filter(t=>t.country===c&&t.division===d);return a.reduce((s,t)=>s+t.rating,0)/a.length});
  // The generic match constructor has no signed career contracts.
@@ -308,7 +327,7 @@ function createWorld(club='c0',seed=1,custom=null){
   modWorldDeals.openingBoard42(w,t);
   const basis=modWorldFinance.openingBasis42(w,t,manager);
   openingRoster42(w,t,basis,fresh,history,manager);
-  budgets.set(t,basis);
+  budgets.set(t,modWorldFinance.openingBasis42(w,t,manager));
  }
  modWorldDeals.init17(w,false,history);
  for(const [t,account] of modWorldFinance.openingAccounts42(w,budgets)){
@@ -549,7 +568,7 @@ function commitMatch(w,f,sc,winner,played=null,pool=null,prepared=null){
  if(played?.resolution)f.resolution=played.resolution;
  const measured21=played?modCoreMatchStats.report21(played):null;
  if(measured21){
-  if(played.quick13||!played.recordReplays&&!f.ko)f.packed23=modCoreMatchStats.packReport23(measured21);else f.analysis21=measured21;
+  if(played.quick13||!played.recordReplays)f.packed23=modCoreMatchStats.packReport23(measured21);else f.analysis21=measured21;
   const star=measured21.rows.find(x=>x.motm);
   f.summary23=[played.teams.map(t=>[t.boss20?.id||'',t.boss20?.name||'']),measured21.opening23||null,star?[star.id,star.name,star.s,star.grade]:null,
     [0,1].map(s=>['big21','saves21','ownGoals','assists21'].map(k=>measured21.rows.reduce((a,x)=>a+(x.s===s&&x.v[k]||0),0)))];
@@ -641,20 +660,27 @@ function ownPending(w){
 function advance(w,options={}){
  const run=calendarSteps(w,options,false);run.next();
 }
-async function advanceInBatches(w,options,batch){
- const run=calendarSteps(w,options,true);
+async function advanceInBatches(w,options,batch,onDay,stage){
+ const run=calendarSteps(w,options,true,onDay,!!stage);
  for(let step=run.next();!step.done;){
+  if(typeof step.value==='string'){
+   const done=step.value==='done';
+   const pause=await stage(done?{day:w.day-1,dayDone:true}:{day:w.day,stage:step.value});
+   step=run.next(done&&pause===true);continue;
+  }
   const result=await batch(step.value,w.day);
   if(!Array.isArray(result)||result.length!==step.value.length||result.some(m=>m?.phase!=='done'))
    throw Error('Onvolledige speeldag');
   step=run.next(result);
  }
 }
-function* calendarSteps(w,options,parallel){
+function* calendarSteps(w,options,parallel,onDay,stages=false){
  if(w.private21?.first34)return;
  if(!w.custom)hall32.sync(w);
  const limit=options.until??w.day+14,stop=options.stop!==false;
+ let arrive=options.arrive;
  while(!w.finished&&w.day<=limit){
+  if(stages)yield 'start';
   const ownerBids=w.teams[w.owner21?.active]?.offers22||[],ownerReply=ownerBids.some(o=>o.state==="open"&&o.due<=w.day);
   if(w.prepared!==w.day||ownerReply||!w.custom&&w.offers.some(o=>o.state==='open'&&o.due<=w.day)){
    const replies=!w.custom&&w.offers.some(o=>o.state==='open'&&o.due<=w.day);
@@ -677,8 +703,14 @@ function* calendarSteps(w,options,parallel){
      const decision=modWorldDeals.openingRecovery45(w,t);
      if(decision&&(modWorldDeals.controls42(w,t)||w.owner21?.portfolio?.[t.id]))dutyNews.push(decision);
     }
-    modWorldAbroad.migrate42(w);modWorldAbroad.activate42(w);modWorldAbroad.buyers42(w);
-    modWorldDeals.planWindow20(w);const orders=modWorldRecruitment.recruitBetweenSeasons(w,random(hash(w.seed+'/'+w.year+'/'+w.day+'/transfers')),true);
+    modWorldAbroad.migrate42(w);modWorldAbroad.activate42(w);
+    if(stages)yield 'market';
+    modWorldRecruitment.withFixtureIndex(w,()=>{
+     modWorldAbroad.buyers42(w);
+     modWorldDeals.planWindow20(w);
+    });
+    const orders=modWorldRecruitment.recruitBetweenSeasons(w,random(hash(w.seed+'/'+w.year+'/'+w.day+'/transfers')),true);
+    if(stages)yield 'clubs';
     dutyNews.push(...modWorldLoans.review27(w));modWorldDeals.day20(w);modWorldDeals.careerDay21(w);modWorldDeals.relations21.day(w);modWorldDeals.rent20(w,orders);dutyNews.push(...reviewLoanOptions(w),...completeBuildings(w));
     module14academy.review(w);
     if(w.day===14&&!w.unemployed20){
@@ -733,7 +765,7 @@ function* calendarSteps(w,options,parallel){
    if(stop&&!options.single&&w.unemployed20&&(deadline||injury16||dutyNews.some(msg=>typeof msg==="string"&&/trainer|reactie|sollicitatie|contractverlenging|vacature|gesprek/i.test(msg))))return;
    if(stop&&!options.single&&!w.unemployed20&&(injury16||w.day===26||w.day===end16(w)||(w.inbox28?.length||0)>oldOffers28||dutyNews.length||deadline||replies||report||w.invitation?.until===w.day||(w.incoming&&w.incoming!==previousInterest)))return;
   }
-  if(options.arrive===w.day)return;
+  if(arrive===w.day)return;
   if(w.day===2)modWorldFinance.earlyMedia44(w);
   if(w.youthReply42?.length)talent29.finishReplies42(w);
   if(!w.custom)modWorldAbroad.settle42(w);
@@ -809,6 +841,11 @@ function* calendarSteps(w,options,parallel){
   if(injury)w.alert16=true;
   for(const msg of birthdays(w))note(w,msg);
   if(w.invitation&&w.day>w.invitation.until)w.invitation=null;
+  onDay?.(w.day-1);
+  // A requested pause is an ordinary calendar arrival. Process the
+  // next morning as usual, including responses and automatic stops,
+  // so nobody can act on the new date before its scheduled decisions.
+  if(stages&&(yield 'done'))arrive=w.day;
  }
 }
 function newSeason(w,destination=null){

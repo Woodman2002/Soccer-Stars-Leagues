@@ -1,3 +1,4 @@
+// De looptijd wordt afzonderlijk gevarieerd bij hetzelfde actuele salaris, de jaarsluiting bij dezelfde loonlijst.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -40,7 +41,10 @@ test('Champions League is individueel. Deelname blijft gelden na uitschakeling, 
 
 test('Een lange loongarantie kan de geldelijke CL-voorkeur afdekken terwijl de sportieve eis blijft gelden',()=>{
  const {w,t,p}=champions();
- p.contract=4;p.week17=63.995;
+ // Op 18-jarige leeftijd verdiende deze speler in de oude start €63.995.
+ // Behoud nu zijn werkelijke salaris, zoals bij de driejarige tegenproef.
+ const weekly=p.week17;
+ p.contract=4;
  const withTicket=D.proposal(w,t,p,t);
  w.entries=[['c1'],[t.id],[]];
  const withoutTicket=D.proposal(w,t,p,t);
@@ -48,6 +52,14 @@ test('Een lange loongarantie kan de geldelijke CL-voorkeur afdekken terwijl de s
  assert.match(withoutTicket.reason,/alleen.*Champions League/);
  assert.equal(withTicket.weekly,withTicket.minimum);
  assert.equal(withoutTicket.weekly,withTicket.weekly);
+ // Bij een lagere garantie verschilt naast bereidheid ook de looneis.
+ assert.ok(weekly>63.995);
+ p.week17=63.995;
+ const reduced=D.proposal(w,t,p,t);
+ w.entries=[[t.id],['c1'],['c2']];
+ const placed=D.proposal(w,t,p,t);
+ assert.ok(placed.willing&&!reduced.willing);
+ assert.ok(reduced.weekly>placed.weekly&&placed.weekly>placed.minimum);
 });
 
 test('Werkelijke plaatsing in het seizoen van de afspraak telt ook voor een vrije speler, een optie en bij verlenging',()=>{
@@ -143,9 +155,12 @@ test('Ontwikkeling is eenmalig. Individuele belasting heeft invloed, de divisie 
  }
 });
 
-test('Een positieve kas kan al nodig zijn voor de jaarrekening. Oud loon, sponsor en termijnen tellen eenmaal',()=>{
+for(const extra of [0,1000])test('AZ, €'+extra*1000+' extra · Een positieve kas kan al nodig zijn voor de jaarrekening. Oud loon, sponsor en termijnen tellen eenmaal',()=>{
  const w=C.createWorld(null,24106),t=w.teams.c3;
  w.day=91;
+ // De werkelijke opening heeft al onvoldoende ruimte bij nul tekengeld.
+ // Met een afzonderlijke kasreserve zijn beide kanten van de grens bereikbaar.
+ t.cash=F.round9(t.cash+extra);
  const money=t.cash;
  const b=F.budgetForecast(w,t);
  const room=F.closingRoom41(w,t);
@@ -166,8 +181,12 @@ test('Een positieve kas kan al nodig zijn voor de jaarrekening. Oud loon, sponso
  assert.ok(!F.sustainableSigning(w,t,player,expensive));
  // Check both sides of the actual year-end limit in whole euros.
  const limit=Math.round(offer(0).rows[0].cash*1000);
- assert.ok(limit>0&&limit<Math.round(expensive*1000));
- for(const euro of [-1,0,1]){
+ if(extra)assert.ok(limit>0&&limit<Math.round(expensive*1000));
+ else{
+  assert.ok(limit<0);
+  assert.ok(!offer(0).ok&&!F.sustainableSigning(w,t,player,0));
+ }
+ if(extra)for(const euro of [-1,0,1]){
   const fee=(limit+euro)/1000;
   assert.equal(offer(fee).rows[0].cash,(0-euro)/1000);
   assert.equal(F.sustainableSigning(w,t,player,fee),euro<=0);

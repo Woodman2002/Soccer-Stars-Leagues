@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// p13swuhv-0 is de vrije speler met rating 60 uit de oude opening.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -139,7 +141,7 @@ test('Zonder eerder duel bepaalt de inschrijfdag van de nieuwe zomer of de schor
 
 test('In het gesloten venster kan een vrije reserve van 60 naast vijf of zes spelers van 78 tekenen',()=>{
  for(const [day,size] of [[34,5],[88,6],[66,7]])for(const room of [0,20]){
-  const w=structuredClone(sample),t=w.teams.c34;
+  const w=oudeBeginstand(23901),t=w.teams.c34;
   t.roster.splice(size);
   for(const p of t.roster)Object.assign(p,{power:78,aim:78,mass:78,stamina:78,fit:100,contract:3,
    age:26,profile:'Anker',potential:78,confidence:85,week17:Q.scale11(78)});

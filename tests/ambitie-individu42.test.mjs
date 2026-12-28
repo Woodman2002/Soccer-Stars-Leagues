@@ -1,14 +1,16 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// De twee salaris- en niveaugrenzen en de aflopende contracten zijn die van de oude selectie.
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {engine} from './bundle.mjs';
 const {world_career:C,world_abroad:B,world_deals:D,world_recruitment:R,world_market:M,core_players:Q}=await engine();
 const sample=C.createWorld('c0',23901);
-const fixture=()=>{const w=structuredClone(sample);w.day=87;return w};
+const fixture=(w=structuredClone(sample))=>{w.day=87;return w};
 const player=(t,id)=>t.roster.find(p=>p.id===id);
 const peak=w=>player(w.teams.c0,'p11iec7e-1');
 
 test('Een voorcontract geeft geen versoepeling wegens werkloosheid. Dezelfde speler zonder baan weegt dezelfde stap anders',()=>{
- const w=fixture(),t=w.teams.c9,s=w.teams.c0,p=peak(w);w.day=164;
+ const w=fixture(oudeBeginstand(23901)),t=w.teams.c9,s=w.teams.c0,p=peak(w);w.day=164;
  const terms=()=>B.contract42(w,t,null,p,3,7);
  const q=terms();
  assert.ok(M.preOpen42(w,p));
@@ -27,7 +29,7 @@ test('Een voorcontract geeft geen versoepeling wegens werkloosheid. Dezelfde spe
 });
 
 test('Geen opgelegde carrièreladder. Een 91 wil in de vierde divisie praten, een 60 kan veel loon bij een topclub weigeren',()=>{
- const w=fixture(),strong=player(w.teams.c103,'p1hhsogr-4'),down=w.teams.c24;
+ const w=fixture(oudeBeginstand(23901)),strong=player(w.teams.c103,'p1hhsogr-4'),down=w.teams.c24;
  assert.equal(Q.overall(strong),91);assert.equal(down.division,3);
  const step=B.contract42(w,down,null,strong,3,7);
  assert.ok(step.willing&&step.access42>.9);
@@ -43,7 +45,7 @@ test('Geen opgelegde carrièreladder. Een 91 wil in de vierde divisie praten, ee
 });
 
 test('Open contracten geven onzekerheid over speeltijd. Getekende vertrekkers tellen niet meer als concurrent',()=>{
- const w=fixture(),p=peak(w),t=w.teams.c36;
+ const w=fixture(oudeBeginstand(23901)),p=peak(w),t=w.teams.c36;
  const ask=()=>B.contract42(w,t,null,p,3);
  const q=ask(),path=R.minutes42(w,t,p,q.role,'next');
  assert.equal(q.share42,path.share);assert.ok(q.access42<q.share42);
@@ -92,7 +94,7 @@ test('Achterstallig spelersloon verandert de risicobeoordeling bij dezelfde posi
 });
 
 test('Een promotiekans of degradatierisico volgt uit al gespeelde duels. Een nog onbekende uitslag verandert geen offerte',()=>{
- const w=fixture(),p=peak(w),t=w.teams.c9;
+ const w=fixture(oudeBeginstand(23901)),p=peak(w),t=w.teams.c9;
  const ask=()=>B.contract42(w,t,null,p,3,7);
  const before=ask();
  const games=w.fixtures.filter(f=>f.type==='league'&&[f.h,f.a].includes(t.id));

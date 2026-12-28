@@ -1,11 +1,13 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// Behoud voor de twee saneringsproeven de bestaande resterende looptijden en inkomsten van N.E.C.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
 const {world_career:C,world_finance:F,world_deals:D}=await engine();
 const sample=C.createWorld(null,23901);
 const eur=x=>Math.round(x*1000);
-function fixture(id='c4',human=false){
- const w=structuredClone(sample),t=w.teams[id];
+function fixture(id='c4',human=false,w=structuredClone(sample)){
+ const t=w.teams[id];
  if(human){
   const price=D.shareQuote22(w,t,51).ask;
   assert.ok(D.payPrivate21(w,price,'Opgebouwde spaarrekening','c1'));
@@ -69,7 +71,7 @@ test('BS2. Rente en verplichte aflossing blijven verschuldigd bij onvoldoende ja
  }
 });
 function nec(){
- const {w,t}=fixture('c5');w.day=3;t.cash=-12;
+ const {w,t}=fixture('c5',false,oudeBeginstand(23901,null));w.day=3;t.cash=-12;
  F.sponsorAction42(w,t,'search',null,0,true);
  assert.match(F.sponsorAction42(w,t,'sign',0,0,true),/tekent/);
  assert.equal(F.guaranteedSponsor11(w,t),218);

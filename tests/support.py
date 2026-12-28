@@ -1,4 +1,4 @@
-"""Offline 2.34 -> 2.35 with both department choices, navigation and reload."""
+"""Offline import from 2.34 with both department choices, navigation and reload."""
 from argparse import ArgumentParser
 from pathlib import Path
 from shutil import which
@@ -8,7 +8,7 @@ from coach_upgrade import install,click,export,seed_next_draw,DIST,ZIP
 
 def check(p):
     assert p.evaluate("""() => document.documentElement.scrollWidth <= innerWidth &&
-        [...document.querySelectorAll('.support35,.support35 button,#sheet[open]')].every(e=>
+        [...document.querySelectorAll('.staff37,.support35,.support35 button,#sheet[open]')].every(e=>
           e.scrollWidth<=e.clientWidth+1)""")
 
 def run(browser,previous,folder):
@@ -54,6 +54,9 @@ def run(browser,previous,folder):
         p.screenshot(path=DIST/'medical35.png')
         print(p.locator('#sheet').inner_text())
         p.locator('[data-act="choose35:medical:1"]').tap()
+        expect(p.locator('.unit37.medical .staff37')).to_contain_text('Intensief')
+        click(p,'tab:Menu')
+        click(p,'go15:Selectie:')
         click(p,'go15:Selectie:Fitheid')
         expect(p.locator('.support35:visible')).to_contain_text('Intensief')
         check(p)
@@ -69,12 +72,19 @@ def run(browser,previous,folder):
         click(p,'tab:Overzicht')
         c=export(p,folder/'third.gz')
         t=c['teams']['c0']
+        for field, mode in [('medical', 1), ('academy', -1)]:
+            assert t['support35'][field] == dict(mode=mode, previous=0, year=b['year'], day=b['day'])
         for field in ('cash','roster','intake14'):
             assert t[field]==b['teams']['c0'][field]
         click(p,'tab:Menu')
         click(p,'go15:Geld:')
-        p.locator('.budget31 summary').click()
-        expect(p.locator('.budget31')).to_contain_text('voor de medische staf')
+        budget=p.get_by_role('button',name='Resterende begroting',exact=True)
+        budget.tap()
+        expect(budget).to_have_attribute('aria-pressed','true')
+        costs=p.get_by_role('region',name='Resterende begroting',exact=True).locator('.plan14 p')
+        expect(costs).to_be_visible()
+        expect(costs).to_contain_text('voor de medische staf')
+        expect(costs).to_contain_text('voor de jeugdopleiding inclusief begeleiding')
         check(p)
         click(p,'tab:Overzicht')
         click(p,'nextday')

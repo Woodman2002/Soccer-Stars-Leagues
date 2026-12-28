@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// AI en trainer gebruiken dezelfde oude loonlijst en perspectieven van de gelijke kandidaten.
 import {originalApplicants} from './original-applicants.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -30,7 +32,7 @@ test('Verhuur – volledig aandeel van één wedstrijd kan veel minder waard zij
 
 test('Huur – twee speeldagen in de wachtkamer kunnen genoeg zijn. Dezelfde inschrijving op dag 26 door mens en computer',()=>{
  const id='pnf7wj2-6';
- const w=C.createWorld('c0',123),{c32:t,c19:s}=w.teams,p=s.roster.find(q=>q.id===id);
+ const w=oudeBeginstand(123),{c32:t,c19:s}=w.teams,p=s.roster.find(q=>q.id===id);
  // The same funded waiting-room team on each desk.
  t.cash=183.254;
  w.day=26;
@@ -45,13 +47,13 @@ test('Huur – twee speeldagen in de wachtkamer kunnen genoeg zijn. Dezelfde ins
  assert.equal(p.loan.start,26);assert.equal(p.loan.owner,s.id);
  assert.equal(before-t.cash,p.loan.fee);
  assert.equal(w.deals.filter(x=>x.id===id).length,1);
- const manual=C.createWorld('c32',123),club=manual.teams.c32;
+ const manual=oudeBeginstand(123,'c32'),club=manual.teams.c32;
  club.cash=before;manual.day=26;
  const player=manual.teams.c19.roster.find(q=>q.id===id);
  assert.ok(L.borrow(manual,s.id,id,p.loan.share,false));
  assert.equal(player.loan.start,26);assert.equal(player.loan.fee,p.loan.fee);
  assert.equal(club.cash,t.cash);
- const late=C.createWorld('c32',123);
+ const late=oudeBeginstand(123,'c32');
  late.teams.c32.cash=before;late.day=27;
  assert.equal(M.windowOpen(late),false);
  assert.equal(L.borrow(late,s.id,id,p.loan.share,false),false);

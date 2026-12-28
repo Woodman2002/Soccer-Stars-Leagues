@@ -15,6 +15,7 @@ from threading import Thread
 from zipfile import ZipFile
 
 from playwright.sync_api import sync_playwright, expect
+from wacht import wacht
 from browser import Handler, ZIP, ROOT, DIST
 from mobile import Touch, pitch, seed_next_draw
 
@@ -65,7 +66,7 @@ def run(browser, url, site, args):
     touch = Touch(page)
     for i in range(args.goals):
         side = 1-i%2
-        page.wait_for_function("currentMatch().phase==='aim'")
+        wacht(page, "currentMatch().phase==='aim'", timeout=12000)
         page.evaluate("""side=>{
           const m=currentMatch();
           const points=[[92,245],[205,85],[202,390],[340,330],[475,248],[770,356],
@@ -87,14 +88,14 @@ def run(browser, url, site, args):
         assert page.evaluate('currentMatch().score') == expected
         if args.gpu and i==0:
             browser.new_browser_cdp_session().send('Browser.crashGpuProcess')
-            page.wait_for_function("loss.some(([id,ev])=>id==='board'&&ev==='contextrestored')")
+            wacht(page, "loss.some(([id,ev])=>id==='board'&&ev==='contextrestored')", timeout=12000)
             print('GPU',page.evaluate('loss'),flush=True)
         elif i%3==0:
             page.evaluate("loseLayers()")
         if i%2:
             page.locator('[data-act=skipgoal]').tap()
         expect(banner).to_be_hidden(timeout=12000)
-        page.wait_for_function("currentMatch().clock.aim>0")
+        wacht(page, "currentMatch().clock.aim>0", timeout=12000)
         # Sample the actual output, not the DOM or just the match state.
         result = page.evaluate("""()=>{
           const m=currentMatch(),c=document.querySelector('#board'),ctx=c.getContext('2d');
@@ -135,7 +136,7 @@ def run(browser, url, site, args):
             page.wait_for_timeout(240)
             assert page.evaluate("currentMatch().clock.elapsed")==before
             page.evaluate("board.dispatchEvent(new Event('contextrestored'))")
-            page.wait_for_function("start=>currentMatch().clock.elapsed>start",arg=before)
+            wacht(page, "start=>currentMatch().clock.elapsed>start",arg=before, timeout=12000)
         if i%3==1:
             page.locator('[data-act=pause]').tap()
             expect(page.locator('#sheet')).to_be_visible()
@@ -147,7 +148,7 @@ def run(browser, url, site, args):
         }""")
         if not args.solo or side:
             touch.drag(field(x,y),field(x+(-90 if side else 90),y))
-        page.wait_for_function("currentMatch().phase==='rolling'")
+        wacht(page, "currentMatch().phase==='rolling'", timeout=12000)
         assert not errors,errors
     print('OK',args.goals,'goals en aftrappen',flush=True)
 

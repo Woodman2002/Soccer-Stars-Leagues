@@ -37,6 +37,7 @@ def check(browser,archive,folder,name):
         load(page,folder/(name+'.json'))
         tap(page,'tab:Menu')
         tap(page,'go15:Geld:')
+        page.get_by_role('button',name='Jaarplan, sponsors en publiek',exact=True).tap()
         box=page.locator('#televisie44')
         detail=page.locator('details').filter(has=box).last
         if detail.get_attribute('open') is None:

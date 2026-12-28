@@ -1,3 +1,4 @@
+// Voor de inschrijvingsproef staan negen profs onder contract. Vijf zijn tijdelijk geschorst.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -78,6 +79,7 @@ test('Schorsing, blessure en herstel tellen op de eerste speeldag elk voor de ju
 
 test('Vóór dag 17 telt de inschrijving ook zonder gepubliceerde wedstrijden. Daarna telt de eerstvolgende speeldag',()=>{
  const {w,t,dates,read}=situation();
+ t.roster.splice(9);assert.equal(t.roster.length,9);
  dates();
  w.day=16;
  t.roster.slice(0,5).forEach(p=>p.suspended20=18);

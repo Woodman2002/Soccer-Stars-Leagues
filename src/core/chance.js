@@ -23,7 +23,7 @@ function readChance(m){
  t.chance=[Math.min(2,miss/(GOAL-POST-BALL)),depth/(W*.5),clear,Math.min(2,range*(sign*b.vx/speed)/Math.max(depth,10))];
 }
 
-// Logistic fit on 3,359 first threatening trajectories (see docs/096/kanswaarde).
+// Logistic fit on 3,359 first threatening trajectories (legacy method, see docs/kansen.md).
 const weights=[-10.01470553,-1.92204646,-.20959415,6.05744861,1.56683994,1.74695000,2.75897417,-.88411593];
 function chanceValue([miss,depth,clear,travel]){
  const features=[1,miss,depth,clear,travel,Number(miss<1),Number(travel>1),clear*Math.max(0,1-miss)];
@@ -91,6 +91,14 @@ function value10({same,one,two,wide}){
   +(same+one+two>0?1.671741:0);
  return Math.round(1000/(1+Math.exp(-z)));
 }
+// Fitted coefficients, in feature order. Keep the two stages paired with their
+// input vectors. These measure stability of a chosen launch and never guide AI play.
+const chanceWeights={
+ // successes by angle, near misses, distances, capacity and shot mechanics
+ initial:Object.freeze([1.83789528, 0.24973215, 0.15936963, -0.27122337, -2.35173583, 2.82360353, 0.04010666, -1.20080846, 0.00487684, 0.57756019, 1.30209282, -0.85642627, 2.70562978, 0.1613226, -0.97479203, 2.18527127, -0.1759078, -1.0087757]),
+ // initial log odds, joint hits, geometry, then closely spaced power probes
+ refine:Object.freeze([0.735288556, -1.243198242, 0.24469006, 0.549774532, 0.840330373, -2.310851262, -0.483916976, -0.12809109, 0.240126391, -0.38530667, -0.191588502, 0.660799336, 0.113507902, 5.484726178, 0.60925561])
+};
 function estimate10(board,turn,a,p){
  const trial=features10(board,turn,a,p);
  const {same,one,two,wide,close}=trial,b=board[10],d=board[a.slot];
@@ -98,7 +106,7 @@ function estimate10(board,turn,a,p){
  const initial23=((x)=>{
  const [s,o,t,w,c,d,h,r,f,acc,p,m,speed]=x,odds=(k,n)=>Math.log((k+.5)/(n+.5-k));
  const features=[odds(s,4),odds(o,6),odds(t,2),+(s+o+t>0),+(w>0),+(c>0),+(s===4),+(s===0),w/12,c/12,d/840,h/240,r/840,f/100,acc/100,p,m/2,speed/1200];
- const z=features.reduce((a,v,i)=>a+v*[1.83789528, 0.24973215, 0.15936963, -0.27122337, -2.35173583, 2.82360353, 0.04010666, -1.20080846, 0.00487684, 0.57756019, 1.30209282, -0.85642627, 2.70562978, 0.1613226, -0.97479203, 2.18527127, -0.1759078, -1.0087757][i],1.43665664);
+ const z=features.reduce((a,v,i)=>a+v*chanceWeights.initial[i],1.43665664);
  return s+o+t+w===0?0:Math.round(1000/(1+Math.exp(-z)));
 })(test23);
  const result={goals:trial.goals,near:trial.near,test23,xg:initial23,initial23};
@@ -117,7 +125,7 @@ function estimate10(board,turn,a,p){
  const [s,o,t,w,c,distance,h,r,fit,acc,pow]=test23;
  const z=Math.log((initial23+.5)/(1000.5-initial23));
  const inputs=[z,bits[1]+bits[2],bits[1]*bits[2],bits[5]+bits[9],bits[5]*bits[9],+(s>0),+(o>0),c/12,w/12,r/840,h/240,pow,acc/100,bits[12]+bits[13],bits[12]*bits[13]];
- const weights=[0.735288556, -1.243198242, 0.24469006, 0.549774532, 0.840330373, -2.310851262, -0.483916976, -0.12809109, 0.240126391, -0.38530667, -0.191588502, 0.660799336, 0.113507902, 5.484726178, 0.60925561];
+ const weights=chanceWeights.refine;
  let score=inputs.reduce((v,k,i)=>v+k*weights[i],-3.29112434);
  const hits=bits[12]+bits[13];
  result.test23.push(hits);

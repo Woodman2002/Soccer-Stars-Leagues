@@ -1,6 +1,7 @@
 """De richting volgt het echte schot. Test met Chromium op de offline Pages-ZIP."""
 from shutil import which
 from playwright.sync_api import sync_playwright,expect
+from wacht import wacht
 from coach_upgrade import install,click,seed_next_draw,DIST,ZIP
 
 
@@ -25,7 +26,7 @@ def check(browser):
         board=page.locator('#board')
         for w,h in [(320,568),(568,320),(390,844),(844,390)]:
             page.set_viewport_size(dict(width=w,height=h))
-            page.wait_for_function("()=>(document.querySelector('#arena22').dataset.dock==='portrait')===(innerWidth<innerHeight)")
+            wacht(page, "()=>(document.querySelector('#arena22').dataset.dock==='portrait')===(innerWidth<innerHeight)", timeout=10000)
             page.evaluate("document.fonts.ready")
             box=board.bounding_box()
             portrait=w<h
@@ -46,7 +47,7 @@ def check(browser):
             expect(angle).to_be_visible()
             touch('Start',pull,start)
             touch('Move',pull,(x-14*scale,y))
-            page.wait_for_function("document.querySelector('.heading42').textContent.startsWith('359,')")
+            wacht(page, "document.querySelector('.heading42').textContent.startsWith('359,')", timeout=10000)
             expect(gauge.locator('#pvalue')).to_have_text('100%')
             assert gauge.bounding_box()==before and board.bounding_box()==box
             assert gauge.evaluate('g=>g.scrollWidth<=g.clientWidth+1&&g.parentElement.scrollHeight<=44')

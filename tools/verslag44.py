@@ -9,7 +9,7 @@ import poort44
 root=Path(__file__).resolve().parents[1]
 folder=Path(sys.argv[1]) if len(sys.argv)>1 else root.parent/'Onderzoek-2.44'
 data=folder/'data'
-docs=root/'docs'
+docs=root/'docs'/'archief'
 version=(root/'VERSION').read_text().strip()
 report=folder.parent/f'Soccer-Stars-Leagues-{version}-Onderzoek.html'
 

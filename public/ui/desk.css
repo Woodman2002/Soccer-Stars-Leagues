@@ -2371,3 +2371,23 @@ body .staff32 .hero32>b small{letter-spacing:.5px}
 @media(min-width:700px){
  .dossier11 .control11:has(.besluit46)>.pair11{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Same layout as the match. The half pitch is 420 by 480 game units. */
+.pitch-dir b:after{content:" →"}
+#sheet .ease{display:flex;align-items:center;gap:12px;font-size:15px;line-height:1.45;margin-block:16px}
+#sheet .ease input{width:24px;height:24px;flex-shrink:0;accent-color:var(--lime,#cef342)}
+#sheet #levelHelp{font-size:15px;line-height:1.5}
+#sheet :is(.ease,#levelHelp,label)[hidden]{display:none}
+@media (orientation:portrait){
+ .pitch-dir b:after{content:" ↑"}
+ :is(#sheet,body) .tacticalPitch:is(#formation,#edit21,#halfPitch,.formboard){
+  aspect-ratio:8/7;background:repeating-linear-gradient(#165c48 0 12.5%,#1d6b52 12.5% 25%)
+ }
+ :is(#sheet,body) .tacticalPitch:is(#formation,#edit21,#halfPitch,.formboard) :is([data-pos],[data-slot]){
+  left:var(--across)!important;top:calc(100% - var(--forward))!important;width:11.25%;height:auto;aspect-ratio:1
+ }
+ .tacticalPitch .lanes33{width:87.5%;height:114.285714%;left:6.25%;top:-7.142857%;transform:rotate(-90deg)}
+ :is(#sheet,body) .tacticalPitch:before,:is(#sheet,body) .tacticalPitch:after{content:'';position:absolute;pointer-events:none;border:1px solid #b1e3cc99}
+ :is(#sheet,body) .tacticalPitch:before{left:24%;top:auto;bottom:0;height:26%;width:52%;border-bottom:none}
+ :is(#sheet,body) .tacticalPitch:after{left:36.46%;top:0;width:27.08%;height:15.48%;border-top:none;border-radius:0 0 50% 50%/0 0 100% 100%}
+}

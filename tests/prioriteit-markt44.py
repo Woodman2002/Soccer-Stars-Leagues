@@ -15,9 +15,10 @@ def fixture(folder,archive):
         source.extract('world/game-worker.js',folder)
     run(['node','--input-type=module','-e',"""
 import {engine} from './tests/bundle.mjs';
+import {oudeBeginstand} from './tests/beginstand.mjs';
 import {writeFileSync} from 'node:fs';
 const {world_career:C,world_competitions:K,world_deals:D,world_finance:F}=await engine();
-const w=C.createWorld('c0',23901),t=w.teams.c0;
+const w=oudeBeginstand(23901),t=w.teams.c0;
 w.day=17; K.registration22(w);w.registered42=w.year;
 for(const p of t.roster){p.week17=.1;p.contract=2}
 t.roster[0].contract=1;

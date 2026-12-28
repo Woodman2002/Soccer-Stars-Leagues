@@ -67,7 +67,7 @@ class ReleaseTests(unittest.TestCase):
 
     def test_variants_keep_shared_code_in_sync(self):
         def read(name):
-            return (build.SRC / name).read_text(encoding="utf-8")
+            return "".join(text for _, text in build.sections(name))
 
         def without_estimate(text):
             return re.sub(r"function estimate12\(.*?\n\}", "", text, flags=re.S)
@@ -77,6 +77,18 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual(read("world/coach-market.js").replace(
             "' doelreddend blok.':' doelreddende blokken.'", "' redding.':' reddingen.'"),
             read("world/coach-market.worker.js"))
+
+    def test_source_pieces_and_inactive_scores(self):
+        for target, paths in build.BUNDLES.items():
+            text = self.files[target].decode()
+            self.assertNotIn("sampleScore", text)
+            self.assertNotIn("scoreModel.rows", text)
+            self.assertNotIn("// include ", text)
+            for path in paths:
+                parts = [name for name, _ in build.sections(path) if name != path]
+                self.assertEqual(len(parts), len(set(parts)))
+        for module in ("ui/career.js", "world/deals.js"):
+            self.assertGreater(len(list(build.sections(module))), 2)
 
     def test_bad_release_is_rejected(self):
         path = build.DIST / build.NAME

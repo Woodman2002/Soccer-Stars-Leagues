@@ -3,6 +3,7 @@ from sys import argv
 from pathlib import Path
 from shutil import which
 from playwright.sync_api import sync_playwright,expect
+from wacht import wacht
 from mobile import act,seed_next_draw,Touch,center
 from coach_upgrade import install,ZIP
 with sync_playwright() as pw:
@@ -34,7 +35,7 @@ with sync_playwright() as pw:
     def check_cancel(expected):
         global cancelled
         cancelled+=1
-        page.wait_for_function('n=>cancel44.length>=n',arg=cancelled,timeout=2000)
+        wacht(page, 'n=>cancel44.length>=n',arg=cancelled,timeout=2000)
         assert page.evaluate('n=>cancel44[n-1]',cancelled)==expected
     for width,height in [(320,568),(360,800),(390,844)]:
         page.set_viewport_size(dict(width=width,height=height))

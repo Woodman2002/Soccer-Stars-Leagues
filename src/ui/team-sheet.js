@@ -199,7 +199,7 @@ function editor22(w,t,{pool,onApply,onBack,fixture=null,mount=null}){
  (national?'<p>'+esc(t.name)+' · De selectie blijft gelijk. Wissel een speler met de bank of sleep hem naar een andere plek.</p><button id="order44">Basisadvies van de staf</button>':'')+
  '<details class="layouts31"><summary>Opstellingen <span id="current31"></span></summary><div class="summary22"><span>Standaard · <b>'+esc(defaultName)+'</b></span><button type="button" class="tiny" id="revert22">Standaard laden</button></div>'+
  '<div id="choices22"></div><div class="about17" id="about17"></div></details>'+
- '<div class="pitch-dir"><span>Sleep een speler</span><b>Aanval →</b></div>'+
+ '<div class="pitch-dir"><span>Sleep een speler</span><b>Aanval</b></div>'+
  '<div class="canvas22"><div><div class="formboard" id="formation" aria-label="Eigen speelhelft"></div></div><div class="side31"><div id="pick31"></div>'+tools17('editTools17')+'<small id="hint22" role="status"></small><div id="starter22"></div></div></div>'+
  '<details class="profile31"><summary>Eigenschappen op deze plek</summary><div id="focus22" class="stats17"></div></details>'+
  '<details id="subs22"><summary>Kies een speler van de bank</summary><div id="reserves22"></div></details>'+
@@ -314,10 +314,10 @@ function editor22(w,t,{pool,onApply,onBack,fixture=null,mount=null}){
  function paint(){
   invalidatePreview?.();
   const p=five[focus];
-  wrap.querySelector('.pitch-dir b').textContent=(focus+1)+' · '+(p?.name||'Vrij')+'  →';
+  wrap.querySelector('.pitch-dir b').textContent=(focus+1)+' · '+(p?.name||'Vrij');
   $('#current31').textContent=(choice||'Eigen vorm')+(dirty?' •':'');
   $('#pick31').innerHTML='<b>'+ (focus+1)+' · '+esc(p?.name||'Vrij')+'</b><span>'+esc(p?.profile)+' · '+Math.round(p?.fit||0)+'%</span>';
-  board.innerHTML=points.map(([x,y],i)=>'<button type="button" aria-label="'+esc((i+1)+' · '+(five[i]?.name||'Vrij'))+'" class="formdot '+(i===focus?'on':'')+'" data-slot="'+i+'" style="left:'+x*200+'%;top:'+y*100+'%">'+(i+1)+'</button>').join('');
+  board.innerHTML=points.map(([x,y],i)=>'<button type="button" aria-label="'+esc((i+1)+' · '+(five[i]?.name||'Vrij'))+'" class="formdot '+(i===focus?'on':'')+'" data-slot="'+i+'" style="'+modUiDrag.position(x,y)+'">'+(i+1)+'</button>').join('');
   modUiSubstitutions.showLanes(board,points);
   const player=(p,i)=>'<button type="button" data-assignment="'+i+'" aria-pressed="'+(i===focus)+'"><b>'+(i<5?i+1:'↑')+'</b><span>'+esc(p?.name||'Vrije plek')+(p?'<small>'+esc(p.profile)+' · '+Math.round(p.fit)+'%</small></span><strong>'+overall(p)+'</strong>':'</span>')+'</button>';
   list.innerHTML=five.map(player).join('');
@@ -358,7 +358,7 @@ function editor22(w,t,{pool,onApply,onBack,fixture=null,mount=null}){
  board.onclick=e=>{
   if(e.target.dataset.slot!==undefined)return select(+e.target.dataset.slot);
   const r=board.getBoundingClientRect(),trial=structuredClone(points);
-  trial[focus]=modCoreFormations.clampPoint((e.clientX-r.left)/r.width/2,(e.clientY-r.top)/r.height);
+  trial[focus]=modUiDrag.point(r,e);
   moved(focus,legal(trial)?trial:null);
  };
  async function persist(operation,{apply=false,once=false,star=false,selectName='',notice='Opgeslagen in je carrière.'}={}){

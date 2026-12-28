@@ -15,10 +15,11 @@ def prepare(folder):
         archive.extract('world/game-worker.js', folder)
     run(['node', '--input-type=module', '-e', """
 import {engine} from './tests/bundle.mjs';
+import {oudeBeginstand} from './tests/beginstand.mjs';
 import {writeFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 const {world_career:C,world_deals:D,world_coach_finance:I,world_finance:F}=await engine();
-const sample=C.createWorld('c220',23901);
+const sample=oudeBeginstand(23901,'c220');
 const save=(name,w)=>writeFileSync(process.argv[1]+'/'+name+'.json',JSON.stringify({format:'ssl-backup-1',w}));
 function buy(w,t,pct){
  const bid=D.shareQuote22(w,t,pct).ask;
@@ -109,6 +110,10 @@ def open_money(page):
 
 
 def check_field(page, field, day):
+    topics=page.get_by_role('button',name='Jaarplan, sponsors en publiek',exact=True)
+    if topics.count() and topics.get_attribute('aria-pressed')=='false':
+        topics.tap()
+        expect(topics).to_have_attribute('aria-pressed','true')
     details=page.locator('details').filter(has=page.locator('#veldhuur44')).last
     if details.get_attribute('open') is None:
         details.locator('summary').first.tap()

@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// Behoud de onderlinge huurafweging op de toenmalige selecties.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -56,7 +58,7 @@ test('Een scout kan de huurder overtuigen zonder de minutenraming van speler en 
 });
 
 test('Na een verloren huurbod vergelijkt de club de tweede huur met de nog haalbare vaste aanstelling',()=>{
- const seed=C.createWorld('c0',23901);
+ const seed=oudeBeginstand(23901);
  // Jan's day-zero record in career 23901 before the free market changed.
  // The scenario needs a specific willing alternative, regardless of intake.
  seed.free=[{id:'p1twaqec-4',name:'Jan Wojciechowski',nat:'POL',age:30,fit:100,contract:0,starts:0,

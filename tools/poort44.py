@@ -10,7 +10,7 @@ def rows(doc):
   assert len(r)==5 and all(r), (doc,line)
   yield r
 def joined():
- root=home/'docs'/'44'
+ root=home/'docs'/'archief'/'44'
  a=json.loads((root/'nulmeting.json').read_text())
  assert len(a)==223 and len(set(t['code'] for t in a))==223
  expected={f'{g}{i:0{2 if g else 3}d}' for g,n in zip(['F','E','M','P','C','K','A','T',''],[17,8,15,15,10,8,15,12,123]) for i in range(1,n+1)}
@@ -25,7 +25,7 @@ def joined():
  assert set(by)==expected,expected.symmetric_difference(by)
  return [dict(t,**by[t['code']]) for t in a]
 def priorities():
- root=home/'docs'/'44'
+ root=home/'docs'/'archief'/'44'
  expected={f'{g}.{i:02}' for g,n in enumerate([11,9,14,9,10,10,9],start=1) for i in range(1,n+1)}
  rows={}
  for group,n in [('hoofd',24),('fin',11),('markt',19),('spelers',9),('krediet',9)]:

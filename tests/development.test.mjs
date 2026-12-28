@@ -10,13 +10,18 @@ const {world_storage:S}=await engine('ui/game.js','ui/month.js');
 const seed=23901,base=C.createWorld(null,seed),teams=Object.values(base.teams);
 const attributes=p=>Object.keys(P.attributes).map(k=>p[k]);
 
-test('nieuwe carrières variëren in leeftijd, bank en contracten en behouden het basisvijftal',()=>{
- const banks=new Set(),roles=new Set(),ages=new Set(),durations=new Set();
+test('nieuwe carrières variëren ook in omvang en basis, losse ploegen behouden hun volledige kern',()=>{
+ const banks=new Set(),roles=new Set(),ages=new Set(),durations=new Set(),sizes=new Set(),starters=new Set();
+ const custom=C.createWorld('c0',seed,teams.map(t=>t.id));
  for(const t of teams){
   const original=P.teamFrom(t,seed);
-  assert.equal(t.roster.length,9);
-  assert.equal(P.quality(t),P.quality(original));
-  assert.deepEqual(t.roster.slice(0,5).map(attributes),original.roster.slice(0,5).map(attributes));
+  const single=custom.teams[t.id];
+  assert.equal(single.roster.length,9);
+  assert.equal(P.quality(single),P.quality(original));
+  assert.deepEqual(single.roster.map(attributes),original.roster.map(attributes));
+  assert.ok(t.roster.length>=7);
+  sizes.add(t.roster.length);
+  starters.add(t.roster.slice(0,5).map(p=>P.overall(p)-t.rating).join('/'));
   banks.add(t.roster.slice(5).map(p=>P.overall(p)-t.rating).join('/'));
   for(const p of t.roster){
    assert.ok(p.contract>=1&&p.contract<=4&&p.week17>0);
@@ -26,6 +31,7 @@ test('nieuwe carrières variëren in leeftijd, bank en contracten en behouden he
   ages.add(t.roster.at(-1).age);
   roles.add(t.roster.at(-1).mood17.role);
  }
+ assert.ok(sizes.size>1&&starters.size>2);
  assert.ok(banks.size>2&&roles.size>1&&durations.size>1);
  assert.ok([...ages].some(n=>n<21)&&[...ages].some(n=>n>=30));
  const w=structuredClone(base),p=w.teams.c0.roster.at(-1);

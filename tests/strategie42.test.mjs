@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// De twee historische vrije spelers moeten in het Roda-scenario allebei betaalbaar zijn bij dezelfde kas.
 import {openingO42} from './openingO42.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -6,8 +8,9 @@ const {world_career:C,world_deals:D,world_recruitment:R,world_finance:F,core_pla
 const sample=C.createWorld('c0',23901);
 // De Roda-kas uit V maakt beide concrete pakketten betaalbaar.
 sample.teams.c23.cash=235.599;
-const fixture=()=>{
- const w=structuredClone(sample),t=w.teams.c23;
+const fixture=(w=structuredClone(sample))=>{
+ const t=w.teams.c23;
+ t.cash=sample.teams.c23.cash;
  const need=()=>R.recruitmentNeed(t,R.view14(w,t));
  const players=openingO42(w,'pulvodp-0','p1xgjdmm-0').sort((a,b)=>Q.overall(b)-Q.overall(a));
  assert.equal(players.length,2);
@@ -15,7 +18,7 @@ const fixture=()=>{
 };
 
 test('Zelfde twee haalbare contracten, alleen de financiële voorkeur wijzigt de keuze van Roda',()=>{
- const {w,t,players,need}=fixture();
+ const {w,t,players,need}=fixture(oudeBeginstand(23901));
  // These are actual conversations, including any counter from the agent.
  const options=players.map(p=>{
   const report=R.report9(w,t,p);

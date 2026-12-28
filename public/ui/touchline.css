@@ -649,3 +649,125 @@ button.prLink{display:grid;align-items:center;grid-template-columns:32px 1fr aut
 #app #media44 h3{font-size:17px;font-weight:700}
 #app #media44 .moneyrow{padding-block:5px}
 #app #planCash42 strong.loss44{color:#ffb598}
+
+/* Back-ups en opslag, ook in het pauzemenu bij een mislukte opslag. */
+#sheet .saveStatus,.backupNudge{background:#102334;border:1px solid #335269;border-radius:16px;padding:14px;display:grid;gap:10px;overflow-wrap:anywhere;color:#f1f8ff}
+#sheet .saveStatus :is(h3,p,dl,dd,label),.backupNudge p{margin:0}
+#sheet .saveStatus h3{font-size:17px}
+#sheet .saveStatus dl>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;padding:6px 0;border-bottom:1px solid #31495b;font-size:14px}
+#sheet .saveStatus dd{font-weight:700}
+#sheet .saveStatus :is(dt,small,p),.backupNudge p{color:#c6d9e8;font-size:14px;line-height:1.45}
+#sheet .saveStatus :is(button,dl,dl>div,dt,dd,label){min-width:0;max-width:100%;overflow-wrap:anywhere}
+#sheet .saveStatus label{display:flex;align-items:center;gap:10px;font-size:14px;min-height:44px}
+#sheet .saveStatus input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:#67f2cf}
+#sheet .saveStatus button,.backupNudge button{min-height:44px;font-size:14px;white-space:normal}
+#sheet .saveStatus [hidden]{display:none}
+.backupNudge{margin:10px 0;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.backupNudge div{grid-column:1/-1}
+#sheet .saveStatus{margin-bottom:16px}
+.songInstall{text-align:center;margin:10px auto 16px;max-width:340px}
+.songInstall [hidden]{display:none}
+.songInstall button{width:100%;min-height:44px;font-size:14px;white-space:normal;overflow-wrap:anywhere}
+.songInstall button:disabled{opacity:1;color:#c5f9e8;background:#16332f}
+.songInstall small:not(:empty){display:block;font-size:14px;color:#c6d9e8;margin:6px 0}
+
+/* Keep controls in the route itself. Details are a reversible view of the same players. */
+#app .marketList .viewOptions{display:flex;justify-content:flex-end}
+#app .marketList .viewMarket{font-size:14px;color:#96ffe5;background:none;border:none;padding:6px;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+#app .marketList .peakNote{font-size:14px;line-height:1.45;color:#bfd6e7;margin:4px auto 10px}
+#app .marketList .offer16{gap:7px;padding:12px}
+#app .marketList .offerhead16 strong{font-size:16px}
+#app .marketList :is(.tags16,.tags16 em,.abilities16,.money16,.offer16 small){font-size:13px;overflow-wrap:anywhere;white-space:normal}
+#app .marketList .abilities16{grid-template-columns:repeat(auto-fit,minmax(min(60px,100%),1fr));line-height:1.4}
+#app .marketList :is(input,button,select,summary),#app .pages15 .rail15 button{min-height:44px;min-width:44px;font-size:14px}
+#app .marketList .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:10px}
+#app .marketList .list>.actions{grid-column:1/-1}
+#app .marketList .list>.offer16{margin:0;min-width:0}
+#app .topics>[hidden]{display:none}
+#app .topicChoices{display:flex;flex-wrap:wrap;gap:8px;margin:12px auto}
+#app .topicChoices button{flex:1 1 144px;min-height:44px;background:#1a3049;font-size:15px;white-space:normal;line-height:1.35;color:#d9ecfb;border:1px solid #37526a}
+#app .topicChoices button[aria-pressed=true]{color:#10213a;background:#95efd2}
+#app .careerGuide{background:#122c42;border:1px solid #2f5163;padding:16px;border-radius:16px;margin-block:12px;color:#eff8ff}
+#app .careerGuide small{color:#86edcf;font-size:14px}
+#app .careerGuide h3{margin:6px 0;font-size:18px}
+#app .careerGuide p{margin:6px 0 12px;font-size:15px;line-height:1.5}
+#app .careerGuide button{min-height:44px}
+#app .rail15:not(.expanded15) button{width:max-content;max-width:none;white-space:nowrap;flex-shrink:0}
+#app .pages15 :where(small,.muted,.note20,.tiny,.quiet15,.plRisk,.plStats span,.pulse31 span){font-size:max(14px,.875rem);line-height:1.4}
+#app .pages15 :where(p,label,.grow,.row,summary){font-size:max(14px,.9375rem)}
+#app .pages15 :is(button,input:not([type=hidden]),select,summary):not(.formdot,[data-pos],.shirt22,[data-date],[data-slot]){min-height:44px;min-width:44px}
+#app .pages15 :is(button,select):not(.formdot,[data-pos],.shirt22,[data-slot]){font-size:max(14px,.875rem)}
+#app .marketList .sort31{display:flex;flex-wrap:wrap;gap:5px}
+#app .marketList .sort31 select{flex:1;min-width:84px}
+#app .marketList .sort31 details[open]{flex:1 1 100%}
+#app .marketList .sort31 .viewMarket{font-size:14px}
+#app .marketList .sort31 summary{display:flex;align-items:center;font-size:14px;cursor:pointer}
+#app .marketList .sort31 summary:before{display:none}
+#app .marketList .market-summary small{font-size:14px}
+#app .marketList .clock31>summary{color:#a1eddb}
+#app .marketList .clock31>summary:before{display:none}
+#app .marketList .clock31>summary:after{content:' · Termijnen';font-size:14px;color:#ceddeb}
+#app .marketList .clock31>summary{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+#app .pages15 :is(.plView,.vault31,.pulse31,.topics,.marketList) small{font-size:max(.875rem,14px)}
+#app .pages15 .plView summary{font-size:max(.9375rem,15px)}
+#app .pages15 .plStats :is(small,span){font-size:14px;overflow-wrap:anywhere}
+#app .pages15 .plView details:not(.entry43 details) summary{cursor:pointer;list-style:none}
+#app .plView .entry43>details>summary:before,#app .plView .panel>.cover42 summary:before{display:none}
+#app .plView .entry43>details>summary,#app .plView .cover42 summary{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#app .plView .entry43>details>summary:after,#app .plView .cover42 summary:after{content:'Bekijk';margin-inline-start:auto;text-decoration:underline;color:#9beed7;font-size:14px}
+#app .plView .entry43>details[open]>summary:after,#app .plView .cover42[open]>summary:after{content:'Sluit'}
+#app .pages15 :where(button,summary,select,input):focus-visible,#sheet :focus-visible{outline:3px solid #ffdc72;outline-offset:-3px}
+@media(min-width:380px){
+ #app .marketList .deal-quick:has(button:nth-child(5)){grid-template-columns:repeat(4,1fr) 1.8fr}
+ #app .marketList .deal-quick button:nth-child(5){grid-column:auto}
+ #app .marketList .deal-quick button{padding-inline:3px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+#app .badge15{font-size:12px;min-width:20px;min-height:20px}
+#app .legend22 span,#app .pages15 .legend22{font-size:13px}
+#app #coach22 #current31,#app #coach22 .pitch-dir b{white-space:normal;overflow-wrap:anywhere;line-height:1.35;height:auto}
+#app .marketList .deal-quick button,#app #editTools17 button,#app .squad-tools button{height:auto;white-space:normal;overflow-wrap:anywhere;min-width:0}
+#app #editTools17{display:flex;flex-wrap:wrap}
+#app #editTools17 button{flex:1 1 5.2em}
+#app .squad-tools{display:flex;flex-wrap:wrap}
+#app .squad-tools button{flex:1 1 9em}
+#app .marketList .deal-quick{display:flex;flex-wrap:wrap}
+#app .marketList .deal-quick button{flex:1 0 auto;max-width:100%;padding-inline:6px}
+#app .bar15 .badge15{height:auto;line-height:1.15;padding:.15em .3em}
+#app .marketList #markettext,#app .pages15 input:not([type=hidden],[type=checkbox],[type=radio]),#app .pages15 select{font-size:max(16px,1rem)}
+#app .vault31 h2,#app .pulse31 button,#app .topicChoices button{white-space:normal;overflow-wrap:anywhere;line-height:1.2}
+#app .topicChoices button{flex-basis:9.5em}
+#app .pulse31>div{flex-wrap:wrap}
+#app .pulse31>div button{flex-basis:7.8em}
+#app .cal28 :is(.today28 small,.stamp28 span,.txt28 small,small),#app .pages15 .sqCaptain{font-size:max(.8125rem,13px)}
+#app .cal28 .stamp28 b,#app #coach22 [data-assignment] b,#app #coach22 summary{height:auto;line-height:1.3}
+#app #coach22 [data-assignment] b{min-width:1em;min-height:1.4em}
+#app .pages15 button.player-tile{grid-template-columns:minmax(42px,max-content) minmax(0,1fr) auto;overflow-wrap:anywhere}
+#app .pages15 .player-grade{min-width:1.5em}
+#app .pages15 .sqRoom .sqFacts small,#sheet .sqDossier .sqFacts small{font-size:max(13px,.82rem);overflow-wrap:anywhere}
+#app #coach22 summary{line-height:1.55;padding-block:10px;overflow-wrap:anywhere}
+#app #coach22 .saveRow22{display:flex;flex-wrap:wrap}
+#app #coach22 .saveRow22 button{max-width:100%;height:auto;min-height:44px;min-width:44px;white-space:normal;overflow-wrap:anywhere}
+#app #coach22 summary{display:flex;align-items:center;min-height:44px}
+#app #coach22 summary::before{line-height:1;flex:none}
+#app .offerhead16>b{flex:none;white-space:nowrap}
+#app .offerhead16{flex-wrap:wrap}
+#app .offerhead16>span:nth-child(2){flex-basis:7em;overflow-wrap:anywhere}
+#app #coach22 .bind17,#app #coach22 .foot22 button{overflow-wrap:anywhere;white-space:normal;height:auto}
+#app #coach22 .foot22{flex-wrap:wrap}
+#app #coach22 .foot22 button{flex:1 1 min-content}
+/* Eight 44px flags and seven 4px gaps need at least 380px inside their card. */
+#app .pages15 .flags15{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(min-width:450px){#app .pages15 .flags15{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(orientation:portrait){
+ #sheet #coach22 #formation.tacticalPitch,#app #inline31 #coach22 #formation.tacticalPitch,#sheet #halfPitch.tacticalPitch,#plan21 #edit21.tacticalPitch{
+  aspect-ratio:8/7;background:radial-gradient(ellipse at 45% 20%,#42d29338,transparent 70%),repeating-linear-gradient(#125646 0 12.5%,#18614d 12.5% 25%)
+ }
+}
+@media(max-width:520px){
+ #app .pages15 .rail15[aria-label="Scouting"] button{width:auto;min-width:0;white-space:normal;overflow-wrap:anywhere;padding-inline:2px;line-height:1.35}
+}
+#sheet :is(#skip17,[data-term]){min-height:44px;min-width:44px;height:auto;font-size:max(14px,.875rem);white-space:normal;overflow-wrap:anywhere}
+#sheet :is(#amount,#deallength,#weekly17,#role17,#resale){min-height:44px;max-width:100%;font-size:max(16px,1rem)}

@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// Houd voor de vergelijking tussen €10.000 en €30.000 de historische loonlijst aan.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -8,9 +10,11 @@ globalThis.location=new URL('https://localhost/');
 const {world_career:C,world_licence:V,world_market:M,world_deals:D,world_abroad:B,world_finance:F,world_loans:L}=await engine();
 const {world_storage:S}=await engine('ui/game.js','ui/career.js');
 const original=C.createWorld('c0',23901);
-const fixture=()=>{
- const w=structuredClone(original);w.day=86;
+const fixture=(historical=false)=>{
+ const w=historical?oudeBeginstand(23901):structuredClone(original);w.day=86;
  const s=w.teams.c0,t=w.teams.c35,p=s.roster.find(a=>a.id==='p11iec7e-1');
+ assert.equal(p.contract,historical?1:3);
+ if(!historical)p.contract=1;
  assert.equal(p.contract,1);
  return {w,s,t,p};
 };
@@ -103,7 +107,7 @@ test('Bedenktijd wordt nooit verlengd met een herhaald bod. Intrekken en onvoldo
  }
 });
 test('Een beter contract bij de huidige werkgever kan een openstaand aanbod verslaan',()=>{
- const {w,s,t,p}=fixture();const initial=t.cash;
+ const {w,s,t,p}=fixture(true);const initial=t.cash;
  const proposal=offer(w,t,p,4);
  assert.ok(M.preBid42(w,t,s,p,proposal).deal);
  assert.match(M.renewalTerms(w,p.id,3,7,10).reason,/ander aanbod/);

@@ -229,7 +229,7 @@ function alternatives42(w,t,p,plan){
  }
  return {count,supply,best};
 }
-function terms28(w,club,p,resale=0,buyer=null,pos=position(w,club,p)){
+function terms28(w,club,p,resale=0,buyer=null,pos=position(w,club,p),onlyVeto=false){
  const {starter,surplus,talent,listed,growth,cover,depth:d}=pos,b=club.board20,plan=d.plan;
  const r=overall(p),role=p.mood17?.role??3,term=Math.max(0,p.contract-1);
  const group=pos.group?pos.group.five.concat(pos.group.bench):d.roster||club.roster;
@@ -262,6 +262,9 @@ function terms28(w,club,p,resale=0,buyer=null,pos=position(w,club,p)){
  const consideration=promised42(w,club,p,buyer)?1+plan.insight*b.patience:1;
  const loss=starter&&term>0&&!want&&risk/consideration>5+plan.risk*8+(1-plan.insight)*3;
  const replace=loss&&clause28(p)===Infinity&&!modWorldDeals.recoverySale11(w,club);
+ // The opening question asks only for the veto. No seller has been
+ // asked to set a price yet. Compute that later with the actual buyer.
+ if(onlyVeto)return {replace};
  const outlook=talent?Math.log1p(growth*.08*term*plan.youth):0;
  const saving=modCorePlayers.wage(p)*52/Math.max(1,modCorePlayers.valueFrom(r));
  const spare=idle?0:unit28(coverList.length-4-(d.needSubs||0)-(d.rest||0)-(d.future||0));
@@ -308,7 +311,7 @@ function terms28(w,club,p,resale=0,buyer=null,pos=position(w,club,p)){
 }
 function askingPrice(w,club,p,resale=0,buyer=null){return terms28(w,club,p,resale,buyer).ask}
 function closed17(w,club,p,buyer){
- return !!club&&(!modWorldDeals.sellerOpen11(w,club,p,buyer)||!promised42(w,club,p,buyer)&&terms28(w,club,p).replace);
+ return !!club&&(!modWorldDeals.sellerOpen11(w,club,p,buyer)||!promised42(w,club,p,buyer)&&terms28(w,club,p,0,null,undefined,true).replace);
 }
 // Estimate the sporting condition from information available to both
 // parties. The licence decision and the invoice still happen separately.
@@ -331,15 +334,14 @@ function promotionView42(w,t){
  const form=unit28(row.pts/(3*row.gp));
  return (4*prior+row.gp*form*form)/(4+row.gp);
 }
-function acceptance28(w,t,p,buyer,o){
- const x=terms28(w,t,p,o.sellOn||0,buyer);
+function acceptance28(w,t,p,buyer,o,x=terms28(w,t,p,o.sellOn||0,buyer),promotion){
  // The invoice is the actual amount agreed. A seller can only credit
  // the part it expects to collect, discounted for the chance of promotion.
  // An enormous speculative promise never buys the player on its own.
  const bonus=o.flags?.extra===true?modWorldDeals.promotionOffer42(buyer,p):o.flags?.extra;
  let xtra=0;
  if(buyer.division>0&&Number.isSafeInteger(bonus)&&bonus>0){
-  const chance=promotionView42(w,buyer);
+  const chance=promotion?promotion():promotionView42(w,buyer);
   const receipts=modWorldFinance.middlePrize41(w,buyer,buyer.division-1);
   const cover=Math.max(0,Math.min(x.floor,receipts||0));
   if(cover&&chance)xtra=chance*cover*(bonus/(bonus+cover));

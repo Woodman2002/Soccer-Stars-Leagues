@@ -1,8 +1,10 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// Herhaal de afgesproken huursom, resterende looptijd en kredietgrens.
 import {test} from 'node:test';
 import {engine} from './bundle.mjs';
 import assert from 'node:assert/strict';
 const {world_career:C,world_loans:L,world_finance:F,world_deals:D,world_competitions:K,world_recruitment:R,core_players:P}=await engine();
-const sample=C.createWorld('c0',23901);
+const sample=oudeBeginstand(23901);
 function fixture(cash=-200){
  const w=structuredClone(sample),t=w.teams.c0;
  w.day=1;F.saleDay9(w);

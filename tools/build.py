@@ -25,6 +25,29 @@ def symbol(path):
     return "mod" + "".join(word.capitalize() for word in re.split(r"[/\-]", path.split(".")[0]))
 
 
+def sections(path):
+    """Emit the ordered lexical pieces of one module. No wrapper or shared global per piece."""
+    root = SRC / path
+    raw = root.read_text(encoding="utf-8")
+    if "// include " not in raw:
+        yield path, raw
+        return
+    used = set()
+    offset = 0
+    for hit in re.finditer(r"^// include (.*)\n", raw, re.MULTILINE):
+        part = hit[1]
+        if not re.fullmatch(re.escape(root.name.split(".")[0]) + r"/[a-z][a-z0-9-]*\.js", part) or part in used:
+            raise ValueError(f"{path}: ongeldige of dubbele bronverwijzing {part}")
+        used.add(part)
+        snippet = root.parent / part
+        if snippet.is_symlink() or snippet.resolve().parent != root.parent / root.name.split(".")[0]:
+            raise ValueError(f"{path}: ongeldig pad {part}")
+        yield path, raw[offset:hit.start()]
+        yield snippet.relative_to(SRC).as_posix(), snippet.read_text(encoding="utf-8")
+        offset = hit.end()
+    yield path, raw[offset:]
+
+
 def bundle(target, modules, line_map):
     ids = {symbol(path): f"module{i}" for i, path in enumerate(modules)}
     if len(ids) != len(modules):
@@ -36,31 +59,51 @@ def bundle(target, modules, line_map):
     result = []
     line = 1
     for path in parts + modules:
-        text = (SRC / path).read_text(encoding="utf-8")
-        refs = set(REFERENCE.findall(text))
-        if unknown := refs - ids.keys():
-            raise ValueError(f"{target}, {path}: onbekende module {unknown}")
-        if path in modules and f"const {symbol(path)}=" not in text:
+        segments = list(sections(path))
+        if path in modules and not any(f"const {symbol(path)}=" in block for _, block in segments):
             raise ValueError(f"{path}: ontbrekende modulenaam {symbol(path)}")
-        line_map.append([target, line, path, sorted(refs - {symbol(path)})])
-        text = REFERENCE.sub(lambda m: ids[m[0]], text)
-        if target == "world/game-worker.js":
-            text = text.replace("new URL('../world/game-", "new URL('./game-")
-        result.append(text)
-        line += text.count("\n")
+        for source, text in segments:
+            if not text:
+                continue
+            refs = set(REFERENCE.findall(text))
+            if unknown := refs - ids.keys():
+                raise ValueError(f"{target}, {source}: onbekende module {unknown}")
+            line_map.append([target, line, source, sorted(refs - {symbol(path)})])
+            text = REFERENCE.sub(lambda m: ids[m[0]], text)
+            if target == "world/game-worker.js":
+                text = text.replace("new URL('../world/game-", "new URL('./game-")
+            result.append(text)
+            line += text.count("\n")
     return ("".join(result) + "\n").encode()
 
 
+def optional_club_audio():
+    # Use the same club map as the audio player, including the club goaltune.
+    text = (SRC / "ui/audio.js").read_text(encoding="utf-8")
+    urls = dict(re.findall(r"(\w+):new URL\('\.\./(assets/sound/[^']+)'", text))
+    clubs = text.split("const homeSounds=new Map([", 1)[1].split("]);", 1)[0]
+    names = {name for name in re.findall(r"'([^']+)'", clubs) if not re.fullmatch("c[0-9]+", name)}
+    if not names or names - urls.keys():
+        raise ValueError(f"Ontbrekend clubgeluid: {names - urls.keys()}")
+    return sorted({"./" + urls[key] for key in names})
+
+
 def offline_script(files):
-    # The cache ID depends on the exact JSON serialization used by build 32.1.
     integrity = {"./" + key: hashlib.sha256(files[key]).hexdigest()
                  for key in sorted(files) if key != "_headers"}
     data = json.dumps(integrity)
-    cache = hashlib.sha256(data.encode()).hexdigest()[:16]
+    sizes = [len(files[key[2:]]) for key in integrity]
+    songs = optional_club_audio()
+    if set(songs) - integrity.keys():
+        raise ValueError("Clubgeluid ontbreekt in de distributie")
+    template = (SRC / "sw.js").read_text(encoding="utf-8")
+    # A worker-only change also needs its own staging cache.
+    cache = hashlib.sha256((data + json.dumps(songs) + template).encode()).hexdigest()[:16]
     manifest = (f"const CACHE=PREFIX+'{cache}';\n"
                 f"const ASSETS={json.dumps(list(integrity))};\n"
-                f"const integrity={data};")
-    template = (SRC / "sw.js").read_text(encoding="utf-8")
+                f"const integrity={data};\n"
+                f"const sizes={json.dumps(sizes)};\n"
+                f"const songs={json.dumps(songs)};")
     marker = "// GENERATED OFFLINE MANIFEST"
     if template.count(marker) != 1:
         raise ValueError("Ongeldig serviceworker-sjabloon")
@@ -90,6 +133,10 @@ def compile_site():
         if target not in {"ui/game.js", "world/game-worker.js", "world/game-round.js"}:
             raise ValueError(f"Onbekend bundelpad: {target}")
         files[target] = bundle(target, modules, lines)
+    parts = {p.relative_to(SRC).as_posix() for p in SRC.glob("*/*/*.js")}
+    linked = {source for _, _, source, _ in lines if source.count("/") == 2}
+    if parts != linked:
+        raise ValueError(f"Controleer de bronverwijzingen: {parts ^ linked}")
     files["sw.js"] = offline_script(files)
     return files, lines
 

@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// Beide aantallen profs zijn vastgelegd voor dezelfde seed. De schoolinschrijvingen staan daar los van.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -175,8 +177,10 @@ const distribution=values=>{
  return {n:sorted.length,median:sorted[Math.floor(sorted.length/2)],thresholds:Object.fromEntries(levels.map(k=>[k,sorted.filter(x=>x>=k).length]))};
 };
 
-test('V6 De openingsmarkt en de schoolinschrijvingen zijn afzonderlijke populaties',()=>{
- const w=world(),people=students(w);
+for(const start of ['2.46.1','actueel'])test('V6 '+start+' · De openingsmarkt en de schoolinschrijvingen zijn afzonderlijke populaties',()=>{
+ const w=start==='2.46.1'?oudeBeginstand(23901,null):world();
+ if(start==='2.46.1'){w.day=1;C.academy14.open(w);}
+ const people=students(w);
  const adults=Object.values(w.teams).concat(B.schools42(w)).flatMap(t=>t.roster.filter(p=>!p.young42)).concat(w.free);
  const registered=I.registered42(w);
  assert.equal(registered.size,people.length+adults.length);
@@ -191,7 +195,8 @@ test('V6 De openingsmarkt en de schoolinschrijvingen zijn afzonderlijke populati
  const atLimit=people.reduce((s,[p])=>s+keys.filter(k=>p[k]===99).length,0);
  console.log('Verdeling op dezelfde datum',JSON.stringify({members,opening,abroad,atLimit}));
  assert.equal(opening.n,656);assert.equal(abroad.n,104);
- assert.equal(members.n,3550);
+ if(start==='2.46.1')assert.equal(members.n,3550);
+ else assert.equal(members.n,3485);
  assert.ok(opening.median<members.median);
  assert.ok(opening.thresholds[85]/opening.n<members.thresholds[85]/members.n);
  assert.ok(opening.thresholds[90]>0&&opening.thresholds[95]<opening.thresholds[90]);

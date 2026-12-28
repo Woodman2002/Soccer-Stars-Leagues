@@ -243,14 +243,24 @@ function sponsorDesk42(w,t,s,active){
  const desk=t.sponsor42?.year===w.year?t.sponsor42:null;
  const escrow=modWorldFinance.guaranteedSponsor11(w,t);
  const paid=modWorldFinance.paidSponsor11(w,t);
- const head='<section class="biz9 sponsors42" id="sponsors42"><small>HOOFDSPONSOR · S'+w.year+'</small>';
  const signed=desk?.signed;
+ const delegated=owner&&t.policy21?.sponsorMandate===true;
+ const later=active||signed||t.pending22||t.pricing9?.partner&&t.pricing9.activity==null&&!desk?.open;
+ const control=owner&&t.policy21&&!t.insolvent22?
+  '<p><b>'+(delegated?'Het bestuur kiest':'Je kiest zelf')+(later?' vanaf volgend seizoen.':'.')+'</b> '+
+  'Deze opdracht geldt alleen voor de hoofdsponsor. Het bestuur mag op dag 18 onderhandelen en één jaarcontract tekenen, vast of met publieks- of Europese bonus. Een tegenbod kan mislukken.</p>'+
+  '<p>Geldig tot intrekking of verlies van je meerderheid. Biedingen en contracten blijven gelden.</p>'+
+  '<button data-act="sponsor42:'+(delegated?'revoke':'delegate')+':'+esc(t.id)+'">'+
+  (delegated?'Hoofdsponsor weer zelf kiezen':'Hoofdsponsor aan bestuur overlaten')+'</button>':'';
+ const head='<section class="biz9 sponsors42" id="sponsors42"><small>HOOFDSPONSOR · S'+w.year+'</small>'+control;
  if(active||signed||!owner)return head+'<h3>'+esc(s.brand42||signed?.name||(active&&s.deal?'Lopend contract':'Geen getekend contract'))+'</h3>'+
   row('Vastgelegd',escrow,true)+row('Ontvangen',paid,true)+
   row('Verwacht restant',modWorldFinance.round9(modWorldFinance.sponsor9(w,t)-paid),true)+
   (s.perMatch42?row('Per uitverkocht Europees thuisduel',s.perMatch42)+row('Europese bonus verdiend',s.earned42,true):'')+
   (s.partner==='publiek'?'<small>54% van de basis ligt vast. De eindafrekening is afhankelijk van de bezette plaatsen.</small>':'')+
   '<p>De sponsor betaalt bij inschrijving via de loonweken vanaf de kaartverkoop. Zonder toelating vervalt de sponsoring. Variabele inkomsten volgen bij de afrekening.</p></section>';
+ if(delegated)return head+'<p>'+(t.pending22?'Zonder inschrijving ontvangt de club geen sponsorgeld.':
+  later?'De eerdere keuze voor dit seizoen blijft gelden.':'Tot de beslissing kun je de taak terugnemen en zelf onderhandelen. Zonder inschrijving ontvangt de club geen sponsorgeld.')+'</p></section>';
  if(!desk?.open)return head+'<h3>Vind een sponsor</h3><p>Vergelijk een vaste bijdrage met inkomsten uit stadionbezetting of Europese thuisduels. Zonder handtekening vóór dag 18 ontvang je geen sponsorgeld.</p>'+
   '<button class="primary" data-act="sponsor42:search">Laat voorstellen ophalen</button></section>';
  const offers=modWorldFinance.sponsors42(w,t);

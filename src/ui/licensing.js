@@ -248,7 +248,7 @@ function liquidity44(w,t,q){
   '<p>'+until+'. '+(q.arrears?'De club is al loon verschuldigd. ':x.shortage?'Een positief banksaldo kan te klein zijn voor de komende rekeningen. ':x.backed?'Er is genoeg geld voor de eerstvolgende betalingen. ':'')+
    'De bond beoordeelt het herstelvermogen van deze club. Roodstand of verlies alleen leidt niet tot faillissement.</p>'+
   (w.day<18&&x.shortage?'<p>De bank telt alleen zeker geld mee. Zolang je inschrijving niet vaststaat, telt het bestuur soms al inkomsten mee die de bank nog weglaat.</p>':'')+
-  amount('Vaste ontvangsten',x.receipts)+amount('Inbare termijnen',x.claims)+
+  amount('Vaste ontvangsten',x.receipts)+amount('Termijnen die je nog kunt innen',x.claims)+
   amount('Lonen en andere verplichtingen',x.obligations)+amount('Saldo na deze betalingen',x.secured,x.secured<0)+
   (x.shortage?amount('Nog te dekken',x.shortage,true):'')+
   detail('Rood staan',amount('Extra ruimte om te betalen',x.line)+

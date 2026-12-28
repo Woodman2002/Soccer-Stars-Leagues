@@ -1,17 +1,20 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
+import {oudeBeginstand} from './beginstand.mjs';
 const {world_career:C,world_finance:F,world_coach_finance:I}=await engine();
 const sample=C.createWorld(null,23901);
+// De oude financieringsbehoefte van MVV en RWDM hoort bij de volledige toenmalige markt.
+const fixed=oudeBeginstand(23901,null);
 const eur=x=>Math.round(x*1000);
-function open(){
- const w=structuredClone(sample);w.day=2;
+function open(source=fixed){
+ const w=structuredClone(source);w.day=2;
  for(const country of ['België','Frankrijk'])assert(I.direct44(w,country,500));
  F.mediaDay44(w);w.day=3;
  return w;
 }
 test('VHB1. Voor een volledig betaalbare opvolging is er geen financieringsbehoefte',()=>{
- const w=open(),t=w.teams.c35;
+ const w=open(sample),t=w.teams.c35;
  const a={advance:637.562,base:770.15,higher:770.15,lower:455.8};
  const q=F.mediaJudgment44(w,t,a);
  assert.equal(q.succession,0);assert.equal(q.renewals,0);
@@ -28,6 +31,7 @@ test('VHB2. Zelfde sponsorvoorstellen, advies en krediet voor eigenaar en bestuu
  human.teams[id].policy21={};
  const look=w=>F.mediaJudgment44(w,w.teams[id]);
  const initial=look(ai);
+ assert.ok(initial&&initial.riskChoice);
  for(const step of ['ongeopend','search','sign']){
   for(const w of [ai,human]){
    const t=w.teams[id];
@@ -66,7 +70,7 @@ test('VHB3. RWDM toetst het werkelijke tekort, geen automatische lening ter groo
  F.mediaDay44(w);assert.equal(t.flows.principal20,q.funding.amount);
 });
 test('VHB4. Zonder een bod kan een bestuur dezelfde werkkapitaallening kiezen. Een eigenaar tekent zelf.',()=>{
- const w=open(),t=w.teams.c224,another=structuredClone(sample);
+ const w=open(),t=w.teams.c224,another=structuredClone(fixed);
  another.day=w.day;
  const x=another.teams[t.id],q=F.mediaJudgment44(w,t);
  assert(!x.media44);F.mediaDay44(another);

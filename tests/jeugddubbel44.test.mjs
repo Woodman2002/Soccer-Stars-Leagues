@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// De twee beslissende aanbiedingen aan Philipp Zimmermann horen bij dezelfde beide oude loonlijsten.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -8,7 +10,7 @@ globalThis.location=new URL('https://localhost/');
 const {world_storage:S}=await engine('ui/game.js','ui/month.js');
 const {world_career:C,world_deals:D,talent29:T,world_recruitment:R}=await engine();
 const id='p1gmrbub-1',origin='c95',manager='c83',owner='c98';
-const sample=C.createWorld(manager,23901);
+const sample=oudeBeginstand(23901,'c83');
 const t=sample.teams[owner];
 t.owner20='Consortium';
 const price=D.shareQuote22(sample,t,51).ask;

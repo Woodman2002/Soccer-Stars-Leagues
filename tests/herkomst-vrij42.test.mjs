@@ -1,3 +1,4 @@
+// Sinds de nieuwe openingsmarkt is de eerdere verzamelreden uitgesplitst naar concrete beletselen.
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {engine} from './bundle.mjs';
@@ -7,7 +8,7 @@ test('Een vrije voorganger bewaart zijn echte beslisgrond, zonder verzonnen gesp
  const w=sample;
  const causes=new Set();
  for(const p of w.free){
-  assert.ok(['surplus','terms','perspective','replacement','wait'].includes(p.prior20.exit42));
+  assert.ok(['surplus','terms','perspective','replacement','wait','funds','payPolicy','refusedRole'].includes(p.prior20.exit42));
   assert.ok(p.age-p.prior20.oldYears42>=17);
   causes.add(p.prior20.exit42);
   assert.equal(p.mood17,undefined);assert.equal(p.week17,undefined);
@@ -15,6 +16,7 @@ test('Een vrije voorganger bewaart zijn echte beslisgrond, zonder verzonnen gesp
   assert.equal(p.prior20.share42,undefined);
  }
  assert.ok(causes.size>1);
+ assert.ok(causes.has('funds')&&causes.has('replacement'));
  assert.equal(w.moves,0);
  assert.deepEqual(C.createWorld('c23',23901).free,w.free);
  assert.deepEqual(C.createWorld('c236',23901).free,w.free);

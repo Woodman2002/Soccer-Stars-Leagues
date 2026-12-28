@@ -93,7 +93,7 @@ staan in het verslag. Voor het spelen is er een aparte back-up van seizoen 11.
 def main():
  assert not git('status','--porcelain')
  tested=(docs/'controles/spelcommit.txt').read_text().strip()
- assert not git('diff',tested,'--','src','tests','public','VERSION',package,'tools/simulate.mjs','docs/44')
+ assert not git('diff',tested,'--','src','tests','public','VERSION',package,'tools/simulate.mjs','docs/44','docs/archief/44')
  for name in ['gebouwd.txt','bronnen.sha256','meting.sha256','poort.sha256']:
   subprocess.run(['sha256sum','-c','--quiet',docs/'controles'/name],cwd=repo,check=True)
  assert sha(src/'after-10.v8')==sha(src/'world.v8')
@@ -145,7 +145,7 @@ De speelbare ZIP, het zelfstandige HTML-onderzoek en het importbestand van seizo
 - Broncode bevat het hele project behalve de al afzonderlijk geleverde Pages-ZIP. Met Python 3 en `python3 tools/build.py --release` in de bronmap bouw je die ZIP opnieuw. Het verschilbestand laat ook de test- en documentatiewijzigingen zien. De Git-bundel bevat de lokale geschiedenis vanaf de genoemde basis inclusief de ZIP. Met die basis aanwezig kan Git de bundel controleren en inlezen.
 - Meetgegevens bevat tabellen, de aanvullende onderzoeken en beide beoordelingen vooraf. Controles bevat de testlogboeken en de verificaties. De afgebroken pogingen zijn apart gehouden in groepen van drie. UITLEG.txt geeft de opdrachten om ook hun dagstanden exact terug te zetten.
 - De ruwe dagboeken, clubboeken, opstellingen en marktkeuzes staan bij Beslissingen-en-metingen. De tien V8-bestanden bij Jaaropeningen zijn exact de bewaarde toestanden na iedere overgang. De laatste daarvan is tevens de eindtoestand van de simulator. De herstelpunten per twee seizoenen bevatten de ochtenden en de toestand voor afrekening. De dagstanden zijn per seizoen samen gecomprimeerd. Voer het meegeleverde herstelprogramma uit volgens UITLEG.txt om de 52 oorspronkelijke meetbestanden per jaar byte voor byte terug te zetten. De controlelijst in ieder dagarchief geldt vanuit de uitgepakte map.
-- Alleen het gecomprimeerde JSON-bestand is een spelersback-up. Lees uitsluitend zelf geverifieerde V8-bestanden met dezelfde Node-versie als de simulatie. De beslislogboeken zijn gzip-bestanden met opeenvolgende leden. Python gzip leest al deze leden. Een regel is één registratie. Kolomnamen en berekeningen staan bij de meetprogramma’s en in docs/verslag-2.44.md.
+- Alleen het gecomprimeerde JSON-bestand is een spelersback-up. Lees uitsluitend zelf geverifieerde V8-bestanden met dezelfde Node-versie als de simulatie. De beslislogboeken zijn gzip-bestanden met opeenvolgende leden. Python gzip leest al deze leden. Een regel is één registratie. Kolomnamen en berekeningen staan bij de meetprogramma’s en in docs/archief/verslag-2.44.md.
 - Elk gegevensarchief bevat een lijst met SHA-256 per opgenomen bestand. Controleer de andere archieven vanaf de hoofdmap met `sha256sum -c CONTROLE-….sha256`. Een gewijzigde mapnaam vraagt om aanpassing van de controlepaden.
 """)
  output.append(record)

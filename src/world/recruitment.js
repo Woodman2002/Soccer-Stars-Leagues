@@ -564,21 +564,29 @@ function depth12(w,t,omit=null,pending41){
 }
 // During a single market scan the rosters and calendar are immutable.
 // Do not use this transient snapshot to validate actual transactions.
-let scan14;
+let scan14,schedule;
+// A renewal changes pay and depth. Only index today's fixture references
+// around that loop, never cache a squad, a bid or a cash balance here.
+function withFixtureIndex(w,fn){
+ const previous=schedule;
+ schedule={w};
+ try{return fn()}finally{schedule=previous}
+}
 // The event list cannot change inside a single market scan. Drop this
 // index with the scan so a reschedule, advance or reload always sees the
 // current matches. Preserve calendar order even for two-leg ties.
 function fixtures14(w,t){
- if(!scan14||scan14.w.fixtures!==w.fixtures)return w.fixtures||[];
- if(!scan14.fixtures){
+ const index=scan14||schedule;
+ if(!index||index.w.fixtures!==w.fixtures)return w.fixtures||[];
+ if(!index.fixtures){
   const byId=new Map();
   for(const f of w.fixtures||[]){
    let home=byId.get(f.h);if(!home)byId.set(f.h,home=[]);home.push(f);
    if(f.a!==f.h){let away=byId.get(f.a);if(!away)byId.set(f.a,away=[]);away.push(f)}
   }
-  scan14.fixtures=byId;
+  index.fixtures=byId;
  }
- return scan14.fixtures.get(t.id)||[];
+ return index.fixtures.get(t.id)||[];
 }
 function withViews14(w,fn){
  const previous=scan14;
@@ -1485,14 +1493,17 @@ function sharedUpside42(buyer,p,first,ask,limit){
 // A seller can quote a different price for delayed payment. Reopen
 // only the funding question, never a personal refusal. The shortlist
 // sees one viable offer and uses the full price to value the investment.
-function payment42(w,buyer,seller,p,terms,assess){
+function payment42(w,buyer,seller,p,terms,assess,promotion=()=>modWorldPrices.promotionView42(w,buyer),initial){
  const {first,limit,split,alternate,requested,sellOn,conditional}=terms;
  const release=seller?modWorldPrices.clause28(p):Infinity;
  for(const plan of alternate?[split,!split]:[split]){
   if(plan&&(!seller||first>=release))continue;
   let fee=first,extra=0;
   if(seller&&!requested){
-   const quote=bonus=>modWorldPrices.acceptance28(w,seller,p,buyer,{sellOn,flags:{split:plan,extra:bonus}});
+   // An instalment or a conditional bonus adjusts acceptance, not the
+   // underlying asking price. Never retain a price past this negotiation.
+   const basis=initial??modWorldPrices.terms28(w,seller,p,sellOn||0,buyer);
+   const quote=bonus=>modWorldPrices.acceptance28(w,seller,p,buyer,{sellOn,flags:{split:plan,extra:bonus}},basis,promotion);
    const answer=quote(0);
    // An agent reports acceptance or a counter. The confidential minimum
    // is never the amount of the club's revised bid.
@@ -1503,7 +1514,7 @@ function payment42(w,buyer,seller,p,terms,assess){
     if(bonus){
      const revised=quote(bonus);
      const bid=revised.min<=first?first:Math.min(limit,revised.ask);
-     const share=modWorldPrices.promotionView42(w,buyer);
+     const share=promotion();
      const risk=buyer.board20.risk,finance=buyer.board20.finance;
      const exposure=share===1?bonus:bonus*(share+(1-share)*finance)*(1-risk);
      // Keep the all-cash counter if the saving is not worth the risk.
@@ -1514,7 +1525,7 @@ function payment42(w,buyer,seller,p,terms,assess){
     }
     if(!plain&&!extra)continue;
    }
-  }else if(seller&&requested&&conditional&&terms.ask>first&&modWorldPrices.promotionView42(w,buyer)>0){
+  }else if(seller&&requested&&conditional&&terms.ask>first&&promotion()>0){
    // A listed price is public. Only the owner can judge this package.
    extra=sharedUpside42(buyer,p,first,terms.ask,limit);
   }
@@ -1853,6 +1864,10 @@ function desks14(w,r,mid,humanId){
    choices.push(x);choices.sort((a,b)=>b.fit-a.fit);
    if(choices.length>reach20)choices.pop();
   }
+  // League results do not change between two leads of this buyer.
+  // Discard before settlement, any reply and the next search.
+  let chance;
+  const promotion=()=>chance??=modWorldPrices.promotionView42(w,buyer);
   function consider(seller,p){
    if(seen.has(p.id)||modWorldDeals.linked21(w,buyer.id,seller?.id)||modWorldMarket.agreement14(w,p))return;
    seen.add(p.id);a.looked++;
@@ -1901,7 +1916,8 @@ function desks14(w,r,mid,humanId){
    const human=controlled(seller);
    if(human&&modWorldIncoming.both42(w).some(o=>o.id===p.id&&o.buyer===buyer.id))return;
    const limit=seller?modWorldPrices.ceiling28(w,buyer,report,forecast,need):0;
-   const price=seller?modWorldPrices.terms28(w,seller,p,0,buyer,quote(seller,p).pos??=modWorldPrices.position(w,seller,p)):null;
+   const desk=seller&&quote(seller,p),fresh=desk&&!desk.pos;
+   const price=seller?modWorldPrices.terms28(w,seller,p,0,buyer,desk.pos??=modWorldPrices.position(w,seller,p)):null;
    const published=human?modWorldPrices.publicAsk42(w,seller,p):undefined;
    const requested=published!=null;
    const ask=requested?Math.min(published,modWorldPrices.clause28(p)):price?.ask||0;
@@ -1992,7 +2008,9 @@ function desks14(w,r,mid,humanId){
      a.bids++;
      return {seller,p,fee,fit:proposalFit,deal,relief,reserve:reserve+weeks*deal.weekly,wageRoom,deferred,limit,sellOn};
     }
-   });
+   // If a previous inquiry supplied the position, the desk may have
+   // changed since. Keep the fresh appraisal at the point of acceptance.
+   },promotion,fresh&&!sellOn?price:undefined);
    shortlist(choice);
   }
   if(calls)for(const p of calls){
@@ -2311,5 +2329,5 @@ function stillPossible42(w,t,x){
  return !!modWorldMarket.tender28(w,{buyer:t.id,id:p.id,owner:seller?.id??'free',year:w.year,until:w.day,fee,deal,sellOn:x.sellOn});
 }
 
-return {spending44,bidDepth44,entryGap44,combinations44,package44,entryGroup43,registration43,placement42,handover42,spread42,watchCover42,coverPlan42,relief42,preCandidate42,summerRoster42,externalFuture42,resale45,strategy42,building42,payment42,stillPossible42,resolveBids42,funding42,initiative42,allocation42,responses42,signal42,known42,observation42,squad42,impact42,minutes42,marginal42,extras29,depth12,opening14,preference9,mandate14,fixtures14,attention14,exposure14,plans14,withViews14,invalidate14,view14,reserve14,report9,matchOffers9,recruitBetweenSeasons,recruitScore,recruitmentNeed};
+return {spending44,bidDepth44,entryGap44,combinations44,package44,entryGroup43,registration43,placement42,handover42,spread42,watchCover42,coverPlan42,relief42,preCandidate42,summerRoster42,externalFuture42,resale45,strategy42,building42,payment42,stillPossible42,resolveBids42,funding42,initiative42,allocation42,responses42,signal42,known42,observation42,squad42,impact42,minutes42,marginal42,extras29,depth12,opening14,preference9,mandate14,fixtures14,attention14,exposure14,plans14,withFixtureIndex,withViews14,invalidate14,view14,reserve14,report9,matchOffers9,recruitBetweenSeasons,recruitScore,recruitmentNeed};
 })();

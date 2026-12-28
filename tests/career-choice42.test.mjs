@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// De doorbraakproef begint bij een clubkwaliteit van 54,4.
 import {openingO42} from './openingO42.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -78,7 +80,7 @@ test('Een nieuw voorstel gebruikt gespeelde minuten en het toenmalige niveau van
  assert.equal(ask(regular).weekly,high.weekly);
 });
 function rise(id,division){
- const w=structuredClone(sample),t=w.teams.c23,p=t.roster.find(x=>x.id===id);
+ const w=oudeBeginstand(23901,'c23'),t=w.teams.c23,p=t.roster.find(x=>x.id===id);
  // Isolate player preferences. The club, payroll and other players are
  // identical whether the side is in tier one or three.
  t.division=division;

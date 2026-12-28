@@ -4,14 +4,14 @@ import csv,re,sys,json
 root=Path(__file__).resolve().parents[1]
 version=(root/'VERSION').read_text().strip()
 out=Path(sys.argv[1] if len(sys.argv)>1 else '../Onderzoek-2.44/data')
-codes={x['code'] for x in json.load(open(root/'docs/44/nulmeting.json'))}
+codes={x['code'] for x in json.load(open(root/'docs/archief/44/nulmeting.json'))}
 def write(name,rows):
  with open(out/(name+'.csv'),'w',encoding='utf-8-sig',newline='') as f:
   w=csv.writer(f,delimiter=';')
   w.writerows(rows)
 def original(name):
  rows=[]
- for line in (root/'docs'/f'{name}-2.43.md').read_text().splitlines():
+ for line in (root/'docs'/'archief'/f'{name}-2.43.md').read_text().splitlines():
   if not line.startswith('| ') or line.startswith(('| Onderdeel ','| Situatie ','| Handeling ')):continue
   rows.append([re.sub(r'\[([^]]+)\]\([^)]+\)',r'\1',t.strip()).replace('**','') for t in line.strip('|').split('|')])
  return rows

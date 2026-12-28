@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// De handmatige en automatische routes krijgen dezelfde bestaande Huesca- en Emmengroep.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -6,7 +8,7 @@ const {world_career:C,world_deals:D,world_loans:L,world_recruitment:R,world_comp
 // Two separate day-zero dossiers. Only the four returning contracts are
 // present in the waiting room. There is no draw for that club yet.
 // Prices, accounts, preferences and all four playing attributes are original.
-const opening=C.createWorld(null,23901);
+const opening=oudeBeginstand(23901,null);
 const receive={buyer:'c134',owner:'c230',player:'p1sb3lhy-6',name:'Seppe Lemmens',fee:4,share:1,held:10.248};
 const release={buyer:'c25',owner:'c32',player:'p1gibhy2-0',name:'Emre Bulut',fee:0,share:.75,held:0};
 const euro=x=>Math.round(x*1000);

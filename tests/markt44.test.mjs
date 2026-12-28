@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// Behoud het oorspronkelijke tekort en het daarbij passende pakket van de wachtkamerclub.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtempSync,readFileSync,rmSync} from 'node:fs';
@@ -69,7 +71,7 @@ test('Werkelijke verschillende offertes kunnen samen goedkoper zijn dan drie kee
 });
 
 test('Automatische keuze vergelijkt complete eigen offertes en weigeringen en kan dezelfde dag meer dan één speler benaderen',()=>{
- const w=structuredClone(sample),t=w.teams.c32;
+ const w=oudeBeginstand(23901),t=w.teams.c32;
  t.cash=20;t.roster.splice(2);for(const p of t.roster)p.contract=2;
  w.teams={c0:{...w.teams.c0,roster:[]},c32:t};w.globe20.nations={};
  const before=JSON.stringify(w),comparison=R.combinations44;

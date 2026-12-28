@@ -112,12 +112,15 @@ def run(page, url, evidence):
     expect(page.locator('[data-act^="makebid:"]')).to_be_hidden()
     fits("twijfel")
     act(page,"close")
-    # Seed 23901 starts with Legrand on the free list in this market.
+    # The current start has Robert on the free list, not Legrand.
     # Keep both the explicit search and the identity check on the result.
-    page.locator("#markettext").fill("Jordan Legrand")
+    page.locator("#markettext").fill("Wilfried Robert")
     page.locator("#markettext").press("Enter")
-    act(page, "bid:free:p14sptp6-0")
-    expect(page.locator("#sheet")).to_contain_text("Vrij bij de start van je carrière")
+    act(page, "bid:free:p1xuf0hv-0")
+    expect(page.locator("#sheet")).to_contain_text("Vrij bij de start · geschatte voorgeschiedenis")
+    expect(page.locator("#sheet")).to_contain_text("laatste club Paris FC")
+    expect(page.locator("#sheet")).to_contain_text("13.357 per week")
+    expect(page.locator("#sheet")).to_contain_text("De club kon de verlenging niet betalen.")
     expect(talk).to_contain_text("Concept")
     act(page,"playerTalk34:offer")
     expect(talk).to_contain_text("Persoonlijk akkoord")

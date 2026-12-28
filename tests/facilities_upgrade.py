@@ -1,4 +1,6 @@
 """Upgrade in place, keeping a club career in the same browser database."""
+from copy import deepcopy
+from wacht import wacht
 from coach_upgrade import click,export,seed_next_draw
 from browser import Handler,DIST,ZIP,VERSION
 from argparse import ArgumentParser
@@ -14,7 +16,7 @@ from shutil import which
 SCRIPTS=('ui/game.js','world/game-worker.js','world/game-round.js')
 
 def verify_cache(p,archive):
-    p.wait_for_function('() => !!navigator.serviceWorker.controller')
+    wacht(p, '() => !!navigator.serviceWorker.controller')
     names=p.evaluate("""async () => (await caches.keys()).filter(
         name => name.startsWith('ssl-table-v1:'+location.href+':'))""")
     assert len(names)==1,names
@@ -24,6 +26,40 @@ def verify_cache(p,archive):
                 p.evaluate('async path => (await (await fetch(path)).arrayBuffer()).byteLength',path)
             assert response.value.from_service_worker and response.value.body()==ar.read(path),path
     return names[0]
+
+def verify_upgrade(old,current,version):
+    # Remove *only* validated additions from a copy, then compare the entire
+    # export, including all previous foreign players in their original order.
+    restored=deepcopy(current)
+    year=old['year']
+    assert old['day']==1
+    assert restored.pop('rights41From')==year+1
+    assert restored.pop('externalRegistry42') is True
+    nations=restored['globe20']['nations']
+    players=0
+    for key,nation in nations.items():
+        code=key[1:]
+        club='ext'+code
+        employer=nation.pop('employer42')
+        assert employer['id']==club and employer['code']==code and employer['outside42'] is True,key
+        assert employer['opening42']==employer['cash']>0 and employer['receipts42']>0,key
+        assert 'roster' not in employer,key
+        squad=nation['depth21']
+        players+=len(squad)
+        ratings=[(p['power']+p['aim']+p['mass']+p['stamina']+2)//4 for p in squad]
+        for p,rating in zip(squad,ratings,strict=True):
+            role=max(0,7-sum(other>rating for other in ratings))
+            assert p.pop('origin42')==dict(code=code,employer=club,year=year,initial=True,rating=rating),p['id']
+            assert p.pop('mood17')==dict(club=club,role=role,year=year,recent=[],state=0,run=0,eligible=0,minutes=0),p['id']
+            assert p.pop('week17')>0,p['id']
+    assert (len(nations),players)==(87,1044)
+    for key,t in restored['teams'].items():
+        assert t['site37'],key
+        if version=='2.36':
+            assert t.pop('site37')['legacyYear']==year,key
+        assert t==old['teams'][key],key
+    assert restored==old
+    print('Preserved all fields, including',players,'players at',len(nations),'external employers',flush=True)
 
 def inspect(browser,folder,previous,version):
     site=folder/'site'
@@ -60,7 +96,7 @@ def inspect(browser,folder,previous,version):
         with ZipFile(ZIP) as ar:
             ar.extractall(site)
         p.evaluate('async () => (await navigator.serviceWorker.ready).update().then(()=>true)')
-        p.wait_for_function('async () => !!(await navigator.serviceWorker.ready).waiting',timeout=120000)
+        wacht(p, 'async () => !!(await navigator.serviceWorker.ready).waiting',timeout=120000)
         # Wait for the worker change and reload even when both builds show 2.37.
         with p.expect_event('load',timeout=60000):
             p.locator('header.mast [data-act=home]').click()
@@ -80,12 +116,7 @@ def inspect(browser,folder,previous,version):
                 assert b['teams'][key].get(k)==t.get(k),(key,k)
             for original,reopened in zip(t['roster'],b['teams'][key]['roster'],strict=True):
                 assert all(reopened[k]==v for k,v in original.items()),(key,original['id'])
-        assert {k:v for k,v in b.items() if k!='teams'}=={k:v for k,v in old.items() if k!='teams'}
-        assert b['teams'].keys()==old['teams'].keys()
-        for key,t in b['teams'].items():
-            assert t['site37'],key
-            before_migration={k:v for k,v in t.items() if k!='site37'} if version=='2.36' else t
-            assert before_migration==old['teams'][key],key
+        verify_upgrade(old,b,version)
         click(p,'nextday')
         c=export(p,folder/'next.gz')
         assert c['day']>b['day'] and not errors

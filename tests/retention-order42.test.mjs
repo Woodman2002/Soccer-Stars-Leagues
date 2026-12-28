@@ -1,8 +1,10 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// De gekozen aflopende contracten op de slotdag zijn vaste invoer van deze volgordeproeven.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
 const {world_career:C,world_deals:D,world_market:M,world_recruitment:R}=await engine();
-const sample=C.createWorld('c0',23901);
+const sample=oudeBeginstand(23901);
 // The original waiting-room case used a funded club. Keep its opening
 // cash for all desks, including the independent late-season replay.
 sample.teams.c32.cash=410;

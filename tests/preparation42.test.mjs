@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// De huurtoets gebruikt het oorspronkelijke perspectief van pq4uuyq-8.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -8,8 +10,7 @@ globalThis.location=new URL('https://localhost/');
 const {world_storage:S,ui_heritage42:H,ui_accounts:Accounts}=await engine('ui/game.js','ui/month.js');
 const {world_career:C,world_deals:D,world_loans:L,world_training:R,world_market:M,world_finance:F,
  world_day_events:E,world_competitions:K,world_facilities:G,world_season_record:A,talent29:T}=await engine();
-function start(club,seed){
- const w=C.createWorld(club,seed);
+function start(club,seed,w=C.createWorld(club,seed)){
  D.payPrivate21(w,10000,'Loopbaan','c1');
  const cfg={short:'MRC',place:'Haarlem',name:'Mercurius',country:'Nederland',stadium:'Oranjepark',capital:8000,
   colour:'#134e36',trim:'#f4b73d',away:'#e8e7dd',mark:'Kroon',vision:'Jeugd',wait42:true};
@@ -49,7 +50,7 @@ function closeYear(w){
  assert.ok(C.newSeason(w));
 }
 test('Vrijwillig opbouwjaar sluit seizoenshuur uit. Geen verruiming bij een ingetrokken licentie',()=>{
- const {w,t}=start('c0',23901),desk=D.office42(w,t);
+ const {w,t}=start('c0',23901,oudeBeginstand(23901)),desk=D.office42(w,t);
  const cash=t.cash;
  assert.ok(w.teams.c5.roster.some(p=>p.id==='pq4uuyq-8'));
  assert.ok(!L.hasLoanFixtures14(w,t));

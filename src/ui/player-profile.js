@@ -54,7 +54,7 @@ function projection(w,p){
  return '<div class="proj12">'+line('Geschat potentieel',a.low+'–'+a.high)+
  '<div class="scale12" aria-hidden="true"><i style="left:'+a.low+'%;width:'+(a.high-a.low)+'%"></i><b style="left:'+a.estimate+'%"></b></div>'+
  '<small>'+esc(a.label)+' · scoutvertrouwen '+a.confidence+'%</small>'+
- note('De scout ziet een mogelijke piek rond '+a.estimate+'. Dit is geen plafond. Het vertrouwen geeft aan hoeveel informatie hij heeft.')+outlook44(w,p)+'</div>';
+ note('De scout ziet een mogelijke piek rond '+a.estimate+'. Dit is geen plafond. De marge kan onder de huidige rating vallen doordat de scout de piek en de huidige vorm apart schat. Het vertrouwen geeft aan hoeveel informatie hij heeft.')+outlook44(w,p)+'</div>';
 }
 function mind24(w,p,team){
  const q=modWorldDeals.persona20(p),e=modWorldDeals.evidence24(p);

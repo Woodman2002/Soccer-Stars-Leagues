@@ -1,3 +1,4 @@
+// Bied binnen de acht landen in het laatste contractjaar, ook bij een langere startverbintenis.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -7,7 +8,7 @@ function setup(external=false,mode='ai'){
  const w=structuredClone(sample);w.day=86;
  const s=external?B.employer42(w,'extPOR'):w.teams.c0;
  const t=external?B.employer42(w,'extPOL'):w.teams.c35;
- const p=s.roster.find(a=>a.id===(external?'p420rcr-1':'p11iec7e-1'));
+ const p=s.roster.find(a=>a.id===(external?'p420rcr-1':'p11iec7e-1'));if(!external)p.contract=1;
  if(mode==='trainer')w.club=t.id;
  if(mode==='eigenaar'){
   w.club='c95';w.owner21={active:t.id,portfolio:{[t.id]:{pct:60}}};

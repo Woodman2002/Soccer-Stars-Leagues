@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// Voor de aflopende binnenlandse verbintenis geldt het oude loon bij de biedgrens van 24,3.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -5,7 +7,7 @@ const {world_career:C,world_market:M,world_deals:D,world_abroad:B,world_finance:
 const sample=C.createWorld('c0',23901);
 const terms={sign28:5,appearance:true,adjust:true,release:true};
 function scenario(external=false){
- const w=structuredClone(sample);w.day=172;
+ const w=external?structuredClone(sample):oudeBeginstand(23901);w.day=172;
  const employer=id=>w.teams[id]||B.employer42(w,id);
  const s=employer(external?'extPOR':'c0'),p=s.roster.find(a=>a.id===(external?'p420rcr-1':'p11iec7e-1'));
  assert.equal(p.contract,1);

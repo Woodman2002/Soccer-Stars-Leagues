@@ -1,3 +1,4 @@
+// De twee controles veronderstellen een ploeg van negen met de uitgaande speler erbij.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -56,6 +57,11 @@ test('Sportieve stap hangt van beide huidige clubs af. De afkoop blijft uitsluit
 
 test('Vier aflopende contracten maken de uitgestelde stap riskant. Een geweigerde afspraak heeft gevolgen',()=>{
  const w=world(),{c0:t,c1:s}=w.teams,p=s.roster.at(-1);
+ const remaining=s.roster.filter(x=>x!==p);
+ const expiring=remaining.filter(x=>x.contract===1);
+ assert.equal(expiring.length,4);
+ s.roster=[...remaining.filter(x=>x.contract>1).slice(0,4),...expiring,p];
+ assert.equal(s.roster.length,9);
  t.cash=50000;w.day=46;
  promise(w,s,p);
  const fee=P.acceptance28(w,s,p,t,{flags:{split:false}}).ask;
@@ -77,6 +83,8 @@ test('Onderhandeling over gewone prijs en betaling in termijnen. Directe en uitg
   w.day=route==='later'?46:26;
   promise(w,s,p);
   if(route==='later'){
+   s.roster=[...s.roster.filter(x=>x!==p).slice(0,8),p];
+   assert.equal(s.roster.length,9);
    for(const x of s.roster)if(x!==p&&x.contract===1)x.contract=2;
    assert.equal(D.releaseRisk42(w,s,p).available,8);
   }

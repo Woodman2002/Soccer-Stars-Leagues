@@ -23,12 +23,12 @@ function summary(w,c,details=false){
  const option=35-Math.round(t.board20.patience*6);
  return '<div class="ct34"><div class="ctHeading">'+crest(t)+'<div><small>HOOFDTRAINER  ·  S'+c.start+' – S'+c.until+'</small><strong>'+esc(t.name)+'</strong><span>'+when(w,c.start,c.startDay34??(c.start===w.year&&!c.signed34&&details?w.day:0))+' – '+when(w,c.until,c.until===w.year?end16(w):172)+'</span></div></div>'+
   '<div class="ctMoney"><div><small>Vast per seizoen</small><b>'+cash(c.pay)+'</b></div><div><small>Tekengeld</small><b>'+cash(c.sign)+'</b></div></div>'+
-  row('Opdracht',goal||(c.target==='stap hoger'?'Een stap boven het bestuursplan':'Primair bestuursdoel per seizoen'))+row('Zeggenschap',roles[c.freedom])+
+  row('Opdracht',goal||(c.target==='stap hoger'?'Een stap boven het bestuursplan':'Primair bestuursdoel per seizoen'))+row('Wat jij mag beslissen',roles[c.freedom])+
   row('Ontslag',c.fullExit?'Resterend vast loon':cash(c.exit))+row('Afkoop door nieuwe club',cash(c.buy))+
   (c.policy==='kas bewaken'?note(q.cashPledge45):'')+
   '<details><summary>Premies en afspraken</summary>'+
   bonusKeys.filter(k=>c[k]>0).map(k=>row(labels[k],cash(c[k]))).join('')+
-  note('De club betaalt de verdiende premies samen bij de jaarafsluiting. Je moet dan nog in dienst zijn. Handhaving geldt bij behoud van dezelfde divisie (1–4). Voor de beker telt winst van de nationale beker. Voor Europa telt het definitieve ticket. Het primaire doel staat in de bestuurskamer.')+
+  note('De club betaalt de verdiende premies samen bij de jaarafsluiting. Je moet dan nog in dienst zijn. Stap je later in, dan tellen alleen prestaties in competities waarin je de ploeg hebt geleid. Handhaving geldt bij behoud van dezelfde divisie (1–4). Voor de beker telt winst van de nationale beker. Voor Europa telt het definitieve ticket. Het primaire doel staat in de bestuurskamer.')+
   row('Loon bij promotie','+'+(c.raise34||0)+'%')+row('Loon bij degradatie','−'+(c.cut34||0)+'%')+
   note('Loonaanpassingen gelden vanaf volgend seizoen bij een doorlopend contract. Bij zelf opstappen ontvang je geen ontslagvergoeding.')+
   row('Verlenging',c.extend?'Eén keer een jaar':'Geen optie')+

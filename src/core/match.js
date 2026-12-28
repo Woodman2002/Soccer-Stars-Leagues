@@ -217,7 +217,7 @@ function skip21(m){
  finishTurn(m,-1);return true;
 }
 function advanceAim(m,ticks){
- if(m.phase!=='aim'||ticks<=0)return;
+ if(m.phase!=='aim'||ticks<=0||(m.practice&&m.relaxedAim&&!m.decider))return;
  const c=ensureClock(m),limit=m.practice&&!m.decider?Infinity:turnLimit(m);
  const n=Math.max(0,Math.min(Math.floor(ticks),limit-c.aim,m.decider?Infinity:boundary(m)-c.elapsed));
  c.aim+=n;if(!m.decider)c.elapsed+=n;

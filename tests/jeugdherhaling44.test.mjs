@@ -1,8 +1,10 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// De getoetste weigeringen gaan uit van de oorspronkelijke concurrenten voor speeltijd en looptijden.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
 const {world_career:C,world_recruitment:R,talent29:Y}=await engine();
-const sample=C.createWorld(null,23901);
+const sample=oudeBeginstand(23901,null);
 sample.day=1;C.academy14.open(sample);
 function trial(id,buyer,w=null){
  const opening=!w;

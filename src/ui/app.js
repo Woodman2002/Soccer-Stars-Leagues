@@ -13,9 +13,21 @@ const {openCareer,careerAction,getW}=modUiCareer;
 const {startLive,liveState,liveAction,dispose}=modUiLive;
 const {$,esc,btn,crest,byId,modal,toast,newSeed,teamSelect,options}=modUiShared;
 const {pickTeam,pickerAction}=modUiTeamPicker;
+modWorldStorage.onFailure=modUiSaves.failure;
 let view='home',setup='quick',chosen=[],homeGeneration=0;
 function help(){
- modal('Zo speel je','<h3>Richt met één vinger</h3><p>Tik op een eigen schijfje, trek terug en laat los. Verder trekken geeft meer kracht en een langere lijn. Schuif terug tot de pijl verdwijnt om te annuleren. De tijd loopt door. In het pauzemenu kun je de gevoeligheid instellen. Bij een hoge gevoeligheid trek je minder ver voor dezelfde kracht. De maximale kracht blijft gelijk.</p><h3>Richten met twee vingers</h3>'+modUiShotInput.aimHelp+'<p>Je kunt ook één vinger op de schijf houden en met de andere elders trekken. Til ook dan eerst de tweede vinger op om verder te richten en laat de eerste los om te schieten. Bij de boarding kun je na het selecteren ook ergens anders op het veld beginnen te slepen.</p><h3>Lees de tweede bal</h3><p>De rechte streep geeft de richting van je schijfje aan. Hoe langer de streep, hoe hoger de startsnelheid. Kracht en fitheid bepalen het maximum. Precisie bepaalt hoe fijn je kunt richten. Bereik laat zien hoe ver je schijf zonder botsing zou glijden. 50% is een half veld. De vijf spelers op het veld bepalen samen je bedenktijd. De hoek na een botsing schat je zelf in. Tik op een tegenstander voor zijn kwaliteiten.</p><details class="fold12"><summary>Wanneer is wisselen zinvol?</summary><p>Een schot of een botsing kost fitheid. Conditie bepaalt hoe lang een speler dat volhoudt. Zonder inspanning blijft zijn fitheid gelijk. Bij vermoeidheid nemen zijn kracht, precisie en bijdrage aan de bedenktijd af. Zijn massa blijft gelijk.</p><p>Vergelijk in het wisselmenu wat je basisspeler nu kan met de kwaliteiten van een invaller. Een fitte reserve brengt direct zijn eigen kracht en precisie mee.</p></details><details class="fold12"><summary>Herstel en ontwikkeling</summary><p>Kijk in Selectie bij Fitheid voor het medisch advies en de recente belasting. Een speler kan alweer mogen spelen terwijl zijn conditie en fitheid nog achterblijven. Ook een invalbeurt bij de nationale ploeg telt mee.</p><p>Bij Groei kun je zijn ontwikkeling volgen en extra training plannen. Een individueel blok duurt vier weken. De staf kan sessies overslaan voor rust of herstel. De prognose van de scout kan veranderen, ook nadat de speler de schatting voorbij is.</p></details><h3>Speel in twee helften</h3><p>De klok loopt tijdens het richten en tijdens elk schot. Standaard speel je twee helften van twee minuten. Bij 45:00, 90:00 en in de verlenging bij 105:00 en 120:00 wordt een lopend schot volledig uitgespeeld. Ook na meerdere kaatsen telt een doelpunt zodra de hele bal over de lijn is. De tijdbalk telt de seconden van je vijf veldspelers bij elkaar op. Als de balk leeg is, gaat de beurt over. Tik nogmaals op een speler om de selectie op te heffen. Gaat de bal vanuit de aftrap meteen in een van beide doelen, dan krijgt de tegenstander de aftrap bij dezelfde stand. Je kunt via je eigen net kaatsen. Alleen als het midden van de schijf na de zet achter je eigen doellijn ligt, komt de schijf terug op een vrije plek op de eigen helft.</p>'+modUiStatistics.goalHelp42+'<h3>Bewaar je positie</h3><p>Bij een wissel komt de invaller op dezelfde plek. Je mag per team twee spelers wisselen in de hele wedstrijd, inclusief rust en verlenging. Tijdens je eigen beurt kan dit vóór je schot. De bedenktijd verandert pas bij je volgende beurt. Bij ernstige uitval telt een noodwissel mee. Zonder wissel speel je verder met minder spelers. In de rust kun je de posities van je spelers vrij aanpassen.</p><h3>Opstellingen</h3><p>Maak je eigen opstelling bij Selectie of direct voor een los duel. Stippellijnen tonen vrije routes tussen je eigen schijven naar de middenstip. Bereik, precisie, de tegenstander en de echte balpositie kunnen de zet veranderen. Sleep een schijf of tik twee spelers aan om ze van plek te laten ruilen. Bewaar een variant met of zonder voorkeursspelers. Met de ster zet je hem vooraan in de tactiekbalk.</p><p>Tik onder Tactiek op een opstelling om die klaar te zetten voor de volgende aftrap na een geldig doelpunt of bij een nieuwe helft. Je bedenktijd loopt door. Met Plan wissen trek je de keuze in. Na een doelpunt kun je via Opstelling voor aftrap direct nog een andere kiezen. Van formatie veranderen kost geen wissel.</p><h3>Verlenging en strafschoppen</h3><p>Bij een gelijke totaalscore in een knock-outduel volgen twee extra helften van vijftien voetbalminuten. Kies je bij een los duel voor Golden Goal, dan beslist het eerste geldige doelpunt in de verlenging de wedstrijd. Blijft het na de verlenging gelijk, dan volgt bij beide spelvormen een strafschoppenserie. Je kunt bij Spelvorm ook direct voor strafschoppen kiezen.</p><p>Beide teams nemen maximaal vijf strafschoppen zolang de serie nog open is. Daarna beslist het eerste ongelijke paar. Pas als alle inzetbare veldspelers hebben geschoten begint hun volgorde opnieuw.</p>');
+ const chapters=[
+  ['Richt met één vinger','<p>Tik op een eigen schijfje, trek terug en laat los. Verder trekken geeft meer kracht en een langere lijn. Schuif terug tot de pijl verdwijnt om te annuleren. De tijd loopt door. In het pauzemenu kun je de gevoeligheid instellen. Bij een hoge gevoeligheid trek je minder ver voor dezelfde kracht. De maximale kracht blijft gelijk.</p>'],
+  ['Richten met twee vingers',''+modUiShotInput.aimHelp+'<p>Je kunt ook één vinger op de schijf houden en met de andere elders trekken. Til ook dan eerst de tweede vinger op om verder te richten en laat de eerste los om te schieten. Bij de boarding kun je na het selecteren ook ergens anders op het veld beginnen te slepen.</p>'],
+  ['Lees de tweede bal','<p>De rechte streep geeft de richting van je schijfje aan. Hoe langer de streep, hoe hoger de startsnelheid. Kracht en fitheid bepalen het maximum. Precisie bepaalt hoe fijn je kunt richten. Bereik laat zien hoe ver je schijf zonder botsing zou glijden. 50% is een half veld. De vijf spelers op het veld bepalen samen je bedenktijd. De hoek na een botsing schat je zelf in. Tik op een tegenstander voor zijn kwaliteiten.</p><details class="fold12"><summary>Wanneer is wisselen zinvol?</summary><p>Een schot of een botsing kost fitheid. Conditie bepaalt hoe lang een speler dat volhoudt. Zonder inspanning blijft zijn fitheid gelijk. Bij vermoeidheid nemen zijn kracht, precisie en bijdrage aan de bedenktijd af. Zijn massa blijft gelijk.</p><p>Vergelijk in het wisselmenu wat je basisspeler nu kan met de kwaliteiten van een invaller. Een fitte reserve brengt direct zijn eigen kracht en precisie mee.</p></details><details class="fold12"><summary>Herstel en ontwikkeling</summary><p>Kijk in Selectie bij Fitheid voor het medisch advies en de recente belasting. Een speler kan alweer mogen spelen terwijl zijn conditie en fitheid nog achterblijven. Ook een invalbeurt bij de nationale ploeg telt mee.</p><p>Bij Groei kun je zijn ontwikkeling volgen en extra training plannen. Een individueel blok duurt vier weken. De staf kan sessies overslaan voor rust of herstel. De prognose van de scout kan veranderen, ook nadat de speler de schatting voorbij is.</p></details>'],
+  ['Speel in twee helften','<p>De klok loopt tijdens het richten en tijdens elk schot. Standaard speel je twee helften van twee minuten. Bij 45:00, 90:00 en in de verlenging bij 105:00 en 120:00 wordt een lopend schot volledig uitgespeeld. Ook na meerdere kaatsen telt een doelpunt zodra de hele bal over de lijn is. De tijdbalk telt de seconden van je vijf veldspelers bij elkaar op. Als de balk leeg is, gaat de beurt over. Tik nogmaals op een speler om de selectie op te heffen. Gaat de bal vanuit de aftrap meteen in een van beide doelen, dan krijgt de tegenstander de aftrap bij dezelfde stand. Je kunt via je eigen net kaatsen. Alleen als het midden van de schijf na de zet achter je eigen doellijn ligt, komt de schijf terug op een vrije plek op de eigen helft.</p>'+modUiStatistics.goalHelp42+''],
+  ['Bewaar je positie','<p>Bij een wissel komt de invaller op dezelfde plek. Je mag per team twee spelers wisselen in de hele wedstrijd, inclusief rust en verlenging. Tijdens je eigen beurt kan dit vóór je schot. De bedenktijd verandert pas bij je volgende beurt. Bij ernstige uitval telt een noodwissel mee. Zonder wissel speel je verder met minder spelers. In de rust kun je de posities van je spelers vrij aanpassen.</p>'],
+  ['Opstellingen','<p>Maak je eigen opstelling bij Selectie of direct voor een los duel. Stippellijnen tonen vrije routes tussen je eigen schijven naar de middenstip. Bereik, precisie, de tegenstander en de echte balpositie kunnen de zet veranderen. Sleep een schijf of tik twee spelers aan om ze van plek te laten ruilen. Bewaar een variant met of zonder voorkeursspelers. Met de ster zet je hem vooraan in de tactiekbalk.</p><p>Tik onder Tactiek op een opstelling om die klaar te zetten voor de volgende aftrap na een geldig doelpunt of bij een nieuwe helft. Je bedenktijd loopt door. Met Plan wissen trek je de keuze in. Na een doelpunt kun je via Opstelling voor aftrap direct nog een andere kiezen. Van formatie veranderen kost geen wissel.</p>'],
+  ['Verlenging en strafschoppen','<p>Bij een gelijke totaalscore in een knock-outduel volgen twee extra helften van vijftien voetbalminuten. Kies je bij een los duel voor Golden Goal, dan beslist het eerste geldige doelpunt in de verlenging de wedstrijd. Blijft het na de verlenging gelijk, dan volgt bij beide spelvormen een strafschoppenserie. Je kunt bij Spelvorm ook direct voor strafschoppen kiezen.</p><p>Beide teams nemen maximaal vijf strafschoppen zolang de serie nog open is. Daarna beslist het eerste ongelijke paar. Pas als alle inzetbare veldspelers hebben geschoten begint hun volgorde opnieuw.</p>'],
+ ];
+ modal('Zo speel je','<label>Kies een onderwerp<select id="helpTopic">'+options(chapters.map(([title],i)=>[i,title]),0)+'</select></label><div id="helpBody" aria-live="polite"></div>');
+ const show=()=>$('#helpBody').innerHTML=chapters[$('#helpTopic').selectedIndex][1];
+ $('#helpTopic').onchange=show;show();
 }
 const cups16=[['Wereldkampioenschap','',32],['Europees kampioenschap','UEFA',16],['Copa América','CONMEBOL',8],['Afrika Cup','CAF',8],['Azië Cup','AFC',8],['Gold Cup','CONCACAF',8],['Nations League','UEFA',16]];
 let cup16=null,group16=0;
@@ -138,6 +150,14 @@ async function play16(){
  startLive(state,async s=>{dispose();await complete16(s.m)},show16);
 }
 
+// Only new careers and imports can choose another ID. A stale tab must
+// never turn a failed update into a new career or replace another save.
+async function saveSeparateCareer(id,create){
+ for(let n=0;;n++){
+  try{return await create(n?id+'-'+n:id)}
+  catch(e){if(e.name!=='CareerExistsError')throw e}
+ }
+}
 async function home(){
  delete $('#app').dataset.hub;view='home';const gen=++homeGeneration;
  $('#app').innerHTML='<div class="busy" role="status">Hoofdmenu openen…</div>';
@@ -172,7 +192,7 @@ function freeLive(s){
   modal(s.m.resolution==='Golden Goal'?'Eindstand · Golden Goal':'Eindstand',(s.m.directSeries?'<div class="pair">'+crest(a)+'<b>'+esc(a.name)+' '+score.join(' – ')+' '+esc(b.name)+'</b>'+crest(b)+'</div>':'')+(s.m.series?'<p>'+esc(s.m.teams[s.m.winner].name)+' wint '+s.m.series.goals.join('–')+' na strafschoppen.</p>':'')+(s.m.directSeries?shootoutReport(s.m.series?.attempts,[a.name,b.name]):matchDetail(s.m,[a.name,b.name]))+'<div class="actions">'+btn('replay:'+a.id+':'+b.id,'Revanche','primary')+btn('close','Speelkamer')+'</div>');freeLive.last=s;modUiReview.bindFilm21(s.m);
  },home);
 }
-function launchFree(mode,h,a,perHalf=20,level=null,plans=[],rule='match'){
+function launchFree(mode,h,a,perHalf=20,level=null,plans=[],rule='match',relaxed=false){
  const penalties=rule==='pen';
  const seed=newSeed(),ta=startClub(h,seed),tb=startClub(a,seed+7);
  if(!penalties)for(const [s,t] of [ta,tb].entries()){
@@ -180,6 +200,7 @@ function launchFree(mode,h,a,perHalf=20,level=null,plans=[],rule='match'){
   if(modCoreFormations.legal(plan?.points)){t.formation=plan.points;t.shapeName22=plan.name}
  }
  const m=createMatch(ta,tb,{seed,perHalf,penalties,ko:rule==='ko'||rule==='golden',goldenGoal:rule==='golden',first:mode==='training'?0:undefined});
+ if(relaxed&&!penalties)m.relaxedAim=true;
  const controls=mode==='local'||mode==='training'?[0,1]:[0];
  if(!penalties&&mode==='quick')modCoreMatch.setupCoaches(m,controls);
  m.directSeries=penalties;freeLive({m,controls,lab:mode==='training',level});
@@ -195,7 +216,21 @@ function config(type){
  const pick=(title,field,index)=>pickTeam(field,title,clubs[index].id);
  modal(({quick:'Losse wedstrijd',local:'Pass & play',training:'Oefenveld'})[type],pick('Thuis','homeclub',first)+pick('Uit','awayclub',other)+
  '<div class="grid"><label>Wedstrijdlengte<select id="length">'+options([['6','Kort · 2 × 30 sec'],['10','2 × 1 min'],['16','2 × 1½ min'],['20','2 × 2 min'],['25','2 × 2½ min']],'20')+'</select></label><label>Thuisformatie<select id="form">'+options([['club','Clubformatie'],...Object.keys({...forms,...modUiSubstitutions.library21()}).map(n=>[n,n])],'club')+'</select></label></div>'+
- (type!=='training'?'<label>Spelvorm<select id="dueltype"><option value="match">Wedstrijd</option><option value="ko">Knock-out</option><option value="golden">Golden Goal</option><option value="pen">Strafschoppen</option></select></label>':'')+(type==='quick'?'<label>Tegenstander<select id="level">'+options([['club','Clubtrainer'],['40','Lerend · 40'],['65','Ervaren · 65'],['92','Expert · 92']],'club')+'</select></label>':'')+btn('newfree',type==='training'?'Oefenveld openen':'Naar de aftrap','primary'));
+ (type!=='training'?'<label>Spelvorm<select id="dueltype"><option value="match">Wedstrijd</option><option value="ko">Knock-out</option><option value="golden">Golden Goal</option><option value="pen">Strafschoppen</option></select></label>':'')+(type==='quick'?'<label>Tegenstander<select id="level">'+options([['club','Clubtrainer'],['40','Lerend · 40'],['65','Ervaren · 65'],['92','Expert · 92']],'club')+'</select></label>':'')+
+ '<label class="ease"><input type="checkbox" id="relaxed"> Rustige stand · '+(type==='training'?'De wedstrijdklok staat stil bij het richten. Je hebt hier al onbeperkt tijd per beurt.':'Beide teams krijgen de helft meer bedenktijd per beurt. De wedstrijdklok loopt door.')+'</label>'+btn('newfree',type==='training'?'Oefenveld openen':'Naar de aftrap','primary'));
+ const level=$('#level');
+ if(level){
+  const help=document.createElement('p');
+  help.id='levelHelp';help.setAttribute('aria-live','polite');level.setAttribute('aria-describedby',help.id);
+  level.parentElement.after(help);
+  const explain=()=>help.textContent=({
+   club:'De clubtrainer leest het veld en zoekt zetten met de vaardigheden van deze club en trainer.',
+   40:'Lerend ziet posities minder scherp en onderzoekt minder mogelijkheden. Dit is een vast niveau.',
+   65:'Ervaren ziet posities scherper en vergelijkt meer schoten en mogelijke tegenzetten.',
+   92:'Expert schat posities nauwkeurig in en rekent verder vooruit. Ook deze trainer ziet het veld niet perfect.'
+  })[level.value];
+  level.addEventListener('change',explain);explain();
+ }
  const menus={...forms,...modUiSubstitutions.library21()};
  const form=$('#form'),parent=form.closest('.grid');
  parent.after(form.parentElement);modUiSubstitutions.setupEditor(form,menus);
@@ -215,7 +250,7 @@ function config(type){
    hint.textContent=duel.value==='golden'?'Bij gelijkspel wint het eerste doelpunt in de verlenging. Blijft het gelijk, dan volgen strafschoppen.':duel.value==='ko'?'Bij gelijkspel volgt een volledige verlenging en zo nodig een strafschoppenserie.':'';
    hint.hidden=!hint.textContent;
    const penalties=duel.value==='pen';
-   for(const node of document.querySelectorAll('#sheet .formSel21,#sheet label:has(#length)'))node.hidden=penalties;
+   for(const node of document.querySelectorAll('#sheet .formSel21,#sheet label:has(#length),#sheet .ease,#sheet #levelHelp,#sheet label:has(#level)'))node.hidden=penalties;
    launch.textContent=penalties?'Naar de strafschoppen':'Naar de aftrap';
   };
   duel.addEventListener('change',paintMode);paintMode()
@@ -231,8 +266,11 @@ async function importer(){
  const input=document.createElement('input');input.type='file';input.accept='.json,.gz,application/gzip,application/json';
  input.onchange=async()=>{try{
  const x=await readBackupFile(input.files[0]);
- await importBackup(x,'ssl-'+newSeed()+'-'+String(x?.w?.club||''));await home();toast('Back-up geïmporteerd als aparte carrière');
- }catch(e){toast(e.message)}};input.click();
+ await saveSeparateCareer('ssl-'+newSeed()+'-import',id=>importBackup(x,id));await home();toast('Back-up geïmporteerd als aparte carrière');
+ }catch(e){
+   toast(e.name==='QuotaExceededError'?'Te weinig opslagruimte om de back-up te openen. Je bestaande carrière blijft bewaard.':
+    e.name==='SyntaxError'||e.name==='TypeError'?'Ongeldige carrière. Het bestand is beschadigd of onvolledig.':e.message);
+  }};input.click();
 }
 let locked=false,pendingView=null;
 function guard16(){
@@ -286,28 +324,32 @@ document.addEventListener('click',async e=>{
  if(k==='play16'){await play16();return}
  if(k==='setup'){config(v);return}
  if(pickerAction(button,k,v,z))return;
- if(k==='replay'){d.close();const s=freeLive.last;launchFree(s.controls.length===2?'local':'quick',v,z,s.m.perHalf,s.level,null,s.m.directSeries?'pen':s.m.goldenGoal?'golden':s.m.ko?'ko':'match');return}
+ if(k==='replay'){d.close();const s=freeLive.last;launchFree(s.controls.length===2?'local':'quick',v,z,s.m.perHalf,s.level,null,s.m.directSeries?'pen':s.m.goldenGoal?'golden':s.m.ko?'ko':'match',s.m.relaxedAim);return}
  if(k==='newfree'){
  const a=$('#homeclub').value,b=$('#awayclub').value;if(a===b){toast('Kies twee verschillende teams');return}
- const len=+$('#length').value,lv=$('#level')?.value;const plans=[$('#form').plan33,$('#away21')?.plan33],rule=$('#dueltype')?.value;d.close();launchFree(setup,a,b,len,lv&&lv!=='club'?+lv:null,plans,rule);return
+ const len=+$('#length').value,lv=$('#level')?.value;const plans=[$('#form').plan33,$('#away21')?.plan33],rule=$('#dueltype')?.value,relaxed=$('#relaxed').checked;d.close();launchFree(setup,a,b,len,lv&&lv!=='club'?+lv:null,plans,rule,relaxed);return
  }
  if(k==='newcareer'||k==='newcustom'||k==='newavailable'){
  if(k==='newcareer'&&!byId[$('#homeclub').value])return;
  if(k==='newcustom'&&![4,6,8].includes(chosen.length)){toast('Kies vier, zes of acht clubs');return}
- const w=createWorld(k==='newavailable'?null:k==='newcustom'?chosen[0]:$('#homeclub').value,newSeed(),k==='newcustom'?chosen:null);if(k==='newcareer')modWorldCoachTalk.first(w);await saveWorld(w);d.close();view='career';await openCareer(w);return
+ const w=createWorld(k==='newavailable'?null:k==='newcustom'?chosen[0]:$('#homeclub').value,newSeed(),k==='newcustom'?chosen:null);if(k==='newcareer')modWorldCoachTalk.first(w);
+ try{await saveSeparateCareer(w.id,id=>{w.id=id;return saveWorld(w,false,null,true)})}catch(error){modUiSaves.failure(error,w,null);return}
+ const firstGuide=k==='newcareer'&&!modUiSaves.preferences('welcome').seen;
+ if(firstGuide)modUiSaves.change('welcome',{seen:true});
+ d.close();view='career';await openCareer(w,'Overzicht',firstGuide);return
  }
  if(k==='addclub'){const id=$('#addition').value;if(chosen.length<8&&!chosen.includes(id))chosen.push(id);customSheet();return}
  if(k==='removeclub'){chosen.splice(+v,1);customSheet();return}
  if(k==='load'){await load(v);return}
  if(k==='delete'){modal('Carrière verwijderen','<p>Deze opgeslagen carrière en de bijbehorende wedstrijd worden gewist.</p><div class="actions">'+btn('close','Annuleren')+btn('confirmdelete:'+v+':'+z,'Verwijderen','danger')+'</div>');return}
  if(k==='confirmdelete'){
-  try{await deleteWorld(v,Number(z))}
+  try{await deleteWorld(v,Number(z));modUiSaves.forget(v)}
   catch(e){d.close();await home();toast(e.message);return}
   d.close();await home();return
  }
  if(k==='resumefree'){const s=await read('match/free');if(s)freeLive(s);return}
  if(k==='import'){await importer();return}
- }catch(error){console.error(error);toast(error.message||'Actie kon niet worden afgerond')}
+ }catch(error){if(!error?.saveHandled){console.error(error);toast(error.message||'Actie kon niet worden afgerond')}}
  finally{
   locked=false;document.body.removeAttribute('aria-busy');guard16();
   if(pendingView){

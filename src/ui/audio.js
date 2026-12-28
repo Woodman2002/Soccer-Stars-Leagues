@@ -283,6 +283,8 @@ const louderSongs=new Set([
  'rodaForza','rodaKlap','rodaKoor','rodaMarkt','rodaTrom','spartaMars','telstar',
  'twenteHel','twenteStad','twenteTrom','twenteVak','willemII'
 ]);
+let clubAudio=false;
+function setClubAudio(available){clubAudio=available}
 const hasHomeSounds=id=>homeSounds.has(id);
 let atmosphere36=0,club,occupancy=1,crowdGain=1,tune,matchAudio,lastSong,candidate,quietTime,threshold,previousTime;
 function protest(state,coach){
@@ -314,7 +316,7 @@ function prepareSong(){
 }
 function homeCrowd(state,seats){
  const m=state?.m;
- club=m&&!m.practice?homeSounds.get(m.teams[0].id):null;
+ club=clubAudio&&m&&!m.practice?homeSounds.get(m.teams[0].id):null;
  bedKey=m&&noise21()<.5?'tribune':'bed';
  atmosphere36=seats?.atmosphere36||0;
  occupancy=crowdGain=1;
@@ -581,5 +583,5 @@ if(typeof document!=='undefined')document.addEventListener('visibilitychange',()
  else if(engine&&enabled)unlockSound();
 });
 
-return {blockSound,discontent,protest,hasHomeSounds,homeCrowd,shotSound21,penaltySound21,crowdBed,crowdLabel,cycleCrowd,impactSound,loadSamples,openingWhistle,playStadiumEvent,soundOn,stadium,stopStadium,toggleSound,unlockSound};
+return {setClubAudio,blockSound,discontent,protest,hasHomeSounds,homeCrowd,shotSound21,penaltySound21,crowdBed,crowdLabel,cycleCrowd,impactSound,loadSamples,openingWhistle,playStadiumEvent,soundOn,stadium,stopStadium,toggleSound,unlockSound};
 })();

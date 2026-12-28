@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
+import {oudeBeginstand} from './beginstand.mjs';
 const {data_clubs:{clubs},core_players:Q,world_career:C,world_deals:D,world_finance:F,
  world_market:M,world_competitions:K,world_facilities:G}=await engine();
 const seed=23901,w=C.createWorld(null,seed);
@@ -12,11 +13,10 @@ const accounts=F.openingAccounts42(w,budgets);
 
 test('Nieuwe loopbaan rekent openingssaldo één keer uit met dezelfde basis voor een trainer en een werkloze',()=>{
  const user=C.createWorld('c0',seed);
- const first=t=>t.roster.slice(0,5).map(p=>[p.id,p.name,p.nat,p.power,p.aim,p.mass,p.stamina]);
+ const first=t=>t.roster.map(p=>[p.id,p.name,p.nat,p.power,p.aim,p.mass,p.stamina]);
  for(const spec of clubs){
-  const t=w.teams[spec.id],human=user.teams[spec.id],original=Q.teamFrom(spec,seed);
-  assert.deepEqual(first(t),first(original));
-  assert.deepEqual(first(human),first(original));
+  const t=w.teams[spec.id],human=user.teams[spec.id];
+  assert.deepEqual(first(human),first(t));
   const cash=accounts.get(t),last=cash.last;
   assert.equal(cash.payroll,F.round9(t.roster.reduce((s,p)=>s+52*Q.wage(p),0)));
   assert.equal(cash.recent,F.round9(last.income-last.overhead-last.payroll));
@@ -26,8 +26,8 @@ test('Nieuwe loopbaan rekent openingssaldo één keer uit met dezelfde basis voo
   assert.equal(t.start9,F.balance9(w,t).equity);
   assert.deepEqual(t.flows,{});
  }
- assert.equal(Q.quality(w.teams.c6),Q.quality(w.teams.c7));
- assert.notEqual(w.teams.c6.cash,w.teams.c7.cash);
+ assert.equal(Q.quality(w.teams.c44),Q.quality(w.teams.c45));
+ assert.notEqual(w.teams.c44.cash,w.teams.c45.cash);
  const custom=C.createWorld('c0',seed,['c0','c1']);
  assert.equal(custom.teams.c0.cash,Q.teamFrom(clubs.find(c=>c.id==='c0'),seed).cash);
  const saved=JSON.parse(JSON.stringify(w));
@@ -91,7 +91,7 @@ test('De raming is herleidbaar met de opgeslagen contracten, zonder oude geschie
 test('Een bestaande loonlijst blijft volledig verschuldigd bij een tegenvallende vroegere exploitatie',()=>{
  const local=structuredClone(w),t=local.teams.c0;
  // A four-year contract signed at seventeen has three years left.
- // All nine jobs were already occupied. The board cannot reprice them.
+ // All jobs were already occupied. The board cannot reprice them.
  for(const p of t.roster){
   Object.assign(p,{age:18,contract:3});
   p.week17=D.initialWage12(t,p,p.mood17.role,1);
@@ -111,7 +111,7 @@ test('Een bestaande loonlijst blijft volledig verschuldigd bij een tegenvallende
 test('Hogere loonkosten en onderhoud gebruiken echte ruimte. Eerdere liquide middelen en transfers zijn onzeker',()=>{
  const t=structuredClone(w.teams.c0),basis=F.openingBasis42(w,t,t.manager);
  const start=F.openingCash42(w,t,basis);
- t.roster[8].week17=Q.wage(t.roster[8])+1;
+ t.roster.at(-1).week17=Q.wage(t.roster.at(-1))+1;
  const higher=F.openingCash42(w,t,basis);
  assert.equal(higher.reserve,start.reserve);
  assert.equal(higher.cash,F.round9(start.cash-52));
@@ -143,11 +143,13 @@ test('Een openingsverlies kan met een werkelijke noodverkoop worden opgevangen, 
 // The former €3.5m case closes both seasons above zero at ordinary
 // gate income, but the second instalment is payable before that income.
 // A separate pair holds the club's cash at €4.7m in both gate scenarios.
-for(const trialCash of [3500,4700])for(const weakGate of [false,true]){
- const accepted=trialCash===4700&&!weakGate;
- test('Termijncontract op de deadline bij €'+trialCash+'k en '+(weakGate?'zwakke':'reguliere')+
+// Preserve all four old boundaries. Lower actual wages in the new
+// opening can cover the weak gate too at 4700, but not at 4300.
+for(const old of [true,false])for(const trialCash of old?[3500,4700]:[3500,4300,4700])for(const weakGate of [false,true]){
+ const accepted=old?trialCash===4700&&!weakGate:trialCash===4700||trialCash===4300&&!weakGate;
+ test((old?'Oude start · ':'Nieuwe start · ')+'Termijncontract op de deadline bij €'+trialCash+'k en '+(weakGate?'zwakke':'reguliere')+
   ' recette · '+(accepted?'één betaling en vordering':'geen betaling of vordering'),()=>{
-  const local=C.createWorld('c0',123),{c0:b,c1:s}=local.teams,p=s.roster.at(-1);
+  const local=old?oudeBeginstand(123):C.createWorld('c0',123),{c0:b,c1:s}=local.teams,p=s.roster.at(-1);
   local.day=26;b.cash=trialCash;
   if(weakGate)b.ledger={leagueDates41:7,leagueNet41:600};
   const before=[b.cash,s.cash],fee=3245,first=Math.ceil(fee/2),later=fee-first;
@@ -158,7 +160,7 @@ for(const trialCash of [3500,4700])for(const weakGate of [false,true]){
   assert.equal(plan.rows[1].dayOne44,F.round9(plan.rows[0].cash-later-F.licenceCost42));
   assert.equal(plan.ok,accepted);
   assert.equal(plan.rows[1].dayOne44>=0,accepted);
-  if(!weakGate||trialCash===4700)assert.ok(plan.rows[1].cash>0);
+  if(!weakGate||trialCash>3500)assert.ok(plan.rows[1].cash>0);
   else assert.ok(plan.rows[1].cash<0);
   if(!accepted&&plan.rows[1].cash>0)assert.match(plan.reason,/dag 1 van seizoen 2/);
   M.settleOffers(local);

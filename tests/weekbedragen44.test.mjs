@@ -3,10 +3,13 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
+import {oudeBeginstand} from './beginstand.mjs';
 const {world_career:C,world_finance:F,world_deals:D,world_facilities:G,
  world_licence:V,world_market:M,world_loans:L,world_coach_finance:CF}=await engine();
 
 const sample=C.createWorld('c0',23901),round=F.round9;
+// De bedragen op de euro volgen de toenmalige contracten van c8 en c5.
+const fixed=oudeBeginstand(23901);
 const pay=(w,week)=>{
  w.day=D.payDay11(w,week);
  F.month11(w,week/52);D.payroll21(w,week/52);
@@ -16,8 +19,8 @@ function late(w,t,debt){
  t.cash=0;t.playerDue11=debt;t.licenceYear9=w.year;
  t.watch11={lateYear:w.year,lateDay:w.day-7,level:5,shortfall:debt};
 }
-function day119(id,debt){
- const w=structuredClone(sample),t=w.teams[id];
+function day119(id,debt,opening=sample){
+ const w=structuredClone(opening),t=w.teams[id];
  t.cash=1e5;pay(w,36);assert.equal(w.day,119);assert.ok(!t.salaryDue22&&!t.playerDue11);
  late(w,t,debt);
  return {w,t};
@@ -34,7 +37,7 @@ function afterPay(w,t,plan){
 
 test('Weekherstel · verlies van zes betaalde velduren en één euro veranderen de haalbare verkoop',()=>{
  for(const debt of [43.892,43.893,44]){
-  const {w,t}=day119('c8',debt);
+  const {w,t}=day119('c8',debt,fixed);
   const old=F.fieldUse44(w,t,36/52),next=F.fieldUse44(w,t,37/52),rooms=t.site37.letting42.rate;
   const lost=(next.used-old.used)*(old.rate-old.cost)/1000;
   assert.equal(next.used-old.used,6);assert.equal(lost,.138);
@@ -98,7 +101,7 @@ test('Weekherstel · bij verkoop van twee onderdelen vervalt hetzelfde veldinkom
 test('Hersteladvies · koop op dag 164 telt alleen voor het nog te betalen deel tot de volgende loonronde',()=>{
  // Neither day 162 nor day 164 is a regular weekly hearing. Use the same
  // advice available to the owner between hearings, then execute real terms.
- const base=C.createWorld('c0',123);
+ const base=oudeBeginstand(123); // De in deze overeenkomst getoetste koopoptie bedraagt € 2.560.000.
  for(const security42 of ['half','part','paid']){
   const w=structuredClone(base),t=w.teams.c0,s=w.teams.c1,p=s.roster[7];
   t.cash=8766.396;t.roster.splice(4);p.contract=3;p.available20=w.year;
@@ -208,7 +211,7 @@ test('Weekherstel · afkoop in beraad blijft een schuld zonder loonachterstand, 
 });
 
 test('Weekherstel · betaal alleen het werkelijk opeisbare loon tijdens een open schikking',()=>{
- const {w,t}=day119('c8',5);
+ const {w,t}=day119('c8',5,fixed);
  const bill=exitOffer(w,t),wallet=w.private21.cash;
  const a=V.report11(w,t),plan=G.recoveryPlan44(w,t);
  assert.equal(a.shortfall,5);assert.equal(a.settlement45,44);
@@ -263,7 +266,7 @@ test('Weekherstel · weigeren of verstrijken maakt het hele bedrag opeisbaar, in
 
 test('Herfinanciering · een open afkoopsom wordt eenmaal gereserveerd, nooit vervroegd gefinancierd',()=>{
  for(const held of [20,700]){
-  const w=structuredClone(sample),t=w.teams.c5;
+  const w=structuredClone(fixed),t=w.teams.c5;
   w.day=3;
   F.sponsorAction42(w,t,'search',null,0,true);
   assert.match(F.sponsorAction42(w,t,'sign',0,0,true),/tekent/);
@@ -290,7 +293,7 @@ test('Herfinanciering · een open afkoopsom wordt eenmaal gereserveerd, nooit ve
 
 test('Weekherstel · bij dezelfde achterstand verschuift één dag bedenktijd de afkoopsom voorbij de volgende loonronde',()=>{
  for(const day of [114,115]){
-  const w=structuredClone(sample),t=w.teams.c8;
+  const w=structuredClone(fixed),t=w.teams.c8;
   t.cash=0;w.day=day;
   const bill=exitOffer(w,t);
   assert.equal(bill.settlement34.dueDay,day+7);

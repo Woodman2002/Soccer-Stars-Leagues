@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// De nagerekende weekruimte hoort bij het aantal lopende contracten en de recette uit de oorspronkelijke start.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -8,6 +10,7 @@ const tune=(p,level)=>Object.assign(p,{power:level,aim:level,mass:level,stamina:
 
 test('Alle vijf plaatsen, de echte vervanger en de looptijd tellen apart mee bij dezelfde bank en kas',()=>{
  const w=structuredClone(sample),t=w.teams.c34;
+ t.roster.splice(9);assert.equal(t.roster.length,9);
  t.roster.forEach((p,i)=>tune(p,[84,83,82,81,80,54,53,52,51][i]));
  const p=tune({...t.roster[0],id:'kandidaat',potential:79,confidence:85},79);
  // Freeze the general workload to isolate the individual succession plan.
@@ -40,7 +43,7 @@ test('Alle vijf plaatsen, de echte vervanger en de looptijd tellen apart mee bij
 });
 
 test('Een aflopend loon drukt uitsluitend op de verschuldigde weken. Langlopende contracten en tegenbiedingen blijven meetellen',()=>{
- const w=structuredClone(sample),t=w.teams.c1,p=w.free[0];
+ const w=oudeBeginstand(23901),t=w.teams.c1,p=w.free[0];
  w.day=164;t.cash=7000;
  // Include the revised gate and venue forecasts. The weekly margin
  // falls short of the offer, but expiring wages still fit this year.

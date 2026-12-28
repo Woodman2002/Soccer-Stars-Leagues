@@ -1,16 +1,18 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
+import {oudeBeginstand} from './beginstand.mjs';
 globalThis.window={addEventListener(){}};
 globalThis.matchMedia=()=>({matches:false,addEventListener(){}});
 globalThis.document={addEventListener(){},documentElement:{classList:{toggle(){}}}};
 globalThis.location=new URL('https://localhost/');
 const {world_career:C,world_finance:F,world_deals:D,world_coach_finance:I,world_recruitment:R}=await engine();
 const {world_storage:S}=await engine('ui/game.js','ui/month.js');
-const sample=C.createWorld(null,23901);
+// Het bod van € 25.522 aan MVV hoort bij de markt waarop de oorspronkelijke pauzes zijn gemeten.
+const sample=oudeBeginstand(23901,null);
 const eur=x=>Math.round(x*1000);
-function copy(owner=true,funded=true){
- const w=structuredClone(sample),t=w.teams.c32;
+function copy(owner=true,funded=true,opening=sample,id='c32'){
+ const w=structuredClone(opening),t=w.teams[id];
  if(owner){
   const price=D.shareQuote22(w,t,51).ask;
   assert.ok(D.payPrivate21(w,price,'Opgebouwde spaarrekening','c1'));
@@ -135,4 +137,25 @@ test('Mgr6. Ook de autonome club kan vóór de volgende marktdag tekenen, met de
   }
  }
  assert.deepEqual(rows[1],rows[0]);
+});
+
+test('Mgr7. De actuele verdeling geeft Annecy een bereikbaar bod voor beide beheervormen',()=>{
+ const opening=C.createWorld(null,23901),amounts=[];
+ for(const controlled of [false,true]){
+  const {w,t}=copy(controlled,true,opening,'c191');
+  const before=eur(t.cash);
+  F.mediaDay44(w);
+  const a=t.media44;
+  assert.equal(a.status,'held');
+  assert.equal(eur(t.cash),before);
+  assert.ok(F.mediaJudgment44(w,t,a).sign);
+  const k=F.mediaKey44(a);
+  assert.equal(F.decideMedia44(w,t,true,k,controlled),false);
+  assert.ok(F.decideMedia44(w,t,true,k,!controlled));
+  assert.equal(a.day,2);
+  assert.equal(eur(t.cash)-before,eur(a.advance));
+  assert.ok(S.validWorld(JSON.parse(JSON.stringify(w))));
+  amounts.push([a.advance,a.base,a.country]);
+ }
+ assert.deepEqual(amounts[1],amounts[0]);
 });

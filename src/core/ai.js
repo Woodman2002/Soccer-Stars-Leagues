@@ -75,7 +75,13 @@ function surface(board,side,plan,weights){
   +(theirs-ours)*(.040+plan.protect*.035)+cover*(weights.cover+11+plan.hard*10-16*plan.buildup+plan.protect*34)
   +attack*(14+30*plan.buildup+plan.chase*18)-danger*(.25+.75*lanes)*(weights.danger+plan.protect*45)+corner*(10+plan.protect*105);
 }
-const defaultWeights={cover:17,danger:48,reply:.48};
+// Common tactical evaluation, before game-plan adjustments. These scores
+// compare opportunities on the visible board, independently of the result.
+const defaultWeights={
+ cover:17,   // reward a defended line back to goal
+ danger:48,  // cost of giving away an open attacking lane
+ reply:.48   // discount a projected (uncertain) counter-move
+};
 // Closed-form stopping distance for the moving disc. Discrete physics
 // remains authoritative. This inverse is only for proposing plausible power.
 const rollingRange=modCorePhysics.rollDistance;

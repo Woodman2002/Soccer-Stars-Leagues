@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// Herhaal Nuno Mendes bij het oorspronkelijke loon en de toenmalige kas van Plymouth.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -5,7 +7,7 @@ const {world_career:C,world_deals:D,world_loans:L,world_recruitment:R,world_comp
 
 // Use the ordinary transfer desk on day 0 only. No calendar advance,
 // isolated candidate list, rigged draw, wage override or price override.
-const original=C.createWorld(null,23901);
+const original=oudeBeginstand(23901,null);
 function ordinary(past){
  const w=structuredClone(original),t=w.teams.c67,parent=w.teams.c268;
  const p=parent.roster.find(a=>a.id==='p1rcyrpz-6');

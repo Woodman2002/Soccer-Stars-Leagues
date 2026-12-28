@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// Behoud de prijsverhouding van de oude belronde, de twee kopers en het vrije talent.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -14,8 +16,10 @@ const outside=(w,id='extBRA')=>B.employer42(w,id);
 function future(){
  const w=world(),t=w.teams.c1,s=w.teams.c3;
  w.day=131;
- const extra=s.roster.pop();
- t.roster.push(extra);D.reset17(extra,3,t.id,w.year);
+ t.roster.splice(10);
+ while(t.roster.length<10){
+  const extra=s.roster.pop();t.roster.push(extra);D.reset17(extra,3,t.id,w.year);
+ }
  for(const [i,p] of t.roster.entries()){
   Object.assign(p,{age:22,fit:100,contract:i<4?3:1,injuredUntil:0,suspended20:0});
   delete p.exit20;p.mood17.state=0;delete p.mood17.request;
@@ -58,8 +62,8 @@ test('Een verwachte verlenging is geen handtekening in het opvolgingsplan op de 
  assert.equal(R.squad42(w,t,3).players.length,0);
 });
 
-function foreign(){
- const w=world(),t=w.teams.c0,s=outside(w),p=s.roster[0],local=w.teams.c5,external=outside(w,'extGER');
+function foreign(w=world()){
+ const t=w.teams.c0,s=outside(w),p=s.roster[0],local=w.teams.c5,external=outside(w,'extGER');
  t.cash=local.cash=external.cash=500000;
  for(const x of local.roster)x.contract=3;
  P.follow28(w,local,p,R.plans14(w,local),9);
@@ -92,7 +96,7 @@ test('Alleen een geldig internationaal bod van gisteren bereikt eerdere volgers 
  assert.deepEqual(calls(),[]);
 });
 test('Een eerder gevolgde Braziliaan wordt bij een concurrerend bod ook op een rustige dag opnieuw afgewogen',()=>{
- const {w,t,s,p,local,due}=foreign();w.day=due;
+ const {w,t,s,p,local,due}=foreign(oudeBeginstand(23901));w.day=due;
  assert.equal(R.attention14(w,local,'markt'),false);
  const before=t.cash,old=local.cash;
  R.recruitBetweenSeasons(w,X.random(X.hash([w.seed,w.year,w.day,'transfers'].join('/'))),true);
@@ -109,7 +113,7 @@ test('Een eerder gevolgde Braziliaan wordt bij een concurrerend bod ook op een r
  B.settle42(w);assert.deepEqual([t.cash,local.cash,s.cash],outcome);
 });
 function mixed(human=false,weekly=9,first=false){
- const w=world(),t=w.teams.c0,s=w.teams.c1,b=outside(w);
+ const w=oudeBeginstand(23901),t=w.teams.c0,s=w.teams.c1,b=outside(w);
  const p=s.roster.find(p=>p.id==='p1ad8vj-7');
  t.cash=b.cash=500000;w.follow28={[p.id]:{c2:2,c3:2,c5:2}};
  if(!human)w.unemployed20={year:w.year};
@@ -173,7 +177,7 @@ test('Alle overige 358 werkgevers kunnen dezelfde prof een eigen baan voorleggen
 });
 test('Een vrij toptalent kan tussen echte AI-pakketten kiezen. De verliezer houdt zijn geld, de speler kan sportief afhaken',()=>{
  for(const reversed of [true,false]){
-  const w=world(),p=w.free.find(x=>x.id==='pp8a5z2-0');
+  const w=oudeBeginstand(23901),p=w.free.find(x=>x.id==='pp8a5z2-0');
   const teams=[w.teams.c36,w.teams.c136],prior=teams.map(t=>t.cash);
   assert.equal(p.age,18);assert.equal(Y.overall(p),88);
   assert.match(D.proposal(w,w.teams.c237,p,null,3).reason,/competitieniveau/i);

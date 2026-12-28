@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// In deze start heeft Feyenoord een overbodige reserve zonder eigen vertrekverzoek.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -9,7 +11,7 @@ globalThis.location=new URL('https://localhost/');
 const {world_storage:S}=await engine('ui/game.js','ui/month.js');
 const original=C.createWorld('c0',23901);
 test('Publieke verkoopbeslissing en zoektips voor dezelfde selectie, zonder rapport van de verkoper',()=>{
- const w=structuredClone(original);
+ const initial=oudeBeginstand(23901),w=structuredClone(initial);
  const {c0:mine,c1:s}=w.teams;
  const rows=R.withViews14(w,()=>P.leads42(w,s));
  const listed=rows.filter(x=>x.listed).map(x=>x.p);
@@ -18,7 +20,7 @@ test('Publieke verkoopbeslissing en zoektips voor dezelfde selectie, zonder rapp
  assert.ok(p);
  assert.deepEqual(Object.keys(rows.find(r=>r.p===p)).sort(),['listed','p','t']);
  assert.ok(!P.leads42(w,mine).some(x=>x.listed));
- assert.deepEqual(w,original);
+ assert.deepEqual(w,initial);
  // A newly signed reserve is no longer an automatic surplus listing.
  p.joined17=w.year;
  assert.equal(P.position(w,s,p).listed,false);

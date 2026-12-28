@@ -30,6 +30,7 @@ function resetPractice(m,scene=null){
  teams.forEach(t=>t.roster.forEach(p=>p.fit=100));
  const fresh=createMatch(...teams,{seed:m.seed,first:scene?.turn??0,perHalf:m.perHalf});
  fresh.recordReplays=true;
+ if(m.relaxedAim)fresh.relaxedAim=true;
  if(scene){
   scene.positions.forEach(([x,y],i)=>Object.assign(fresh.board[i],{x,y}));
   fresh.kick=false;

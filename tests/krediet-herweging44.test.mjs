@@ -1,10 +1,12 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// De zes grensgevallen vergen de partijen, contractduur en resterende leencapaciteit van toen.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
 const {world_career:C,world_loans:L,world_finance:F,world_deals:D,world_competitions:K,world_recruitment:R,world_market:M,world_prices:V,world_incoming:I,world_abroad:B,core_players:P}=await engine();
 // Same registered account and collectible claim as in krediet-huur44.
 // The manager has no mandate until explicitly attached to one party.
-const sample=C.createWorld(null,23901);
+const sample=oudeBeginstand(23901,null);
 function fixture(cash){
  const w=structuredClone(sample),t=w.teams.c0;
  w.day=1;F.saleDay9(w);

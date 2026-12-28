@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// De twee spelers met tegengestelde divisiewissels houden hun startloon en leeftijd.
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {engine} from './bundle.mjs';
@@ -35,7 +37,7 @@ test('Promotie en degradatie veranderen de toekomstige beloning. De afgelopen be
 // Only the standings are supplied. The actual licence, release, salary and
 // retirement passes decide the result. Nobody is signed on behalf of c1.
 test('Een sportieve vertrekwens overleeft het dossier en herladen. Een andere club op laag niveau krijgt dezelfde afweging',()=>{
- const w=world(),club=w.teams.c1,up=w.teams.c8,positions={};
+ const w=oudeBeginstand(23901,'c1'),club=w.teams.c1,up=w.teams.c8,positions={};
  const leaving=club.roster.find(p=>p.id==='p1ad8vj-7'),rising=up.roster.find(p=>p.id==='pqcasn9-0');
  const pay=leaving.week17,old=rising.week17;
  for(const t of [club,up])for(const p of t.roster){

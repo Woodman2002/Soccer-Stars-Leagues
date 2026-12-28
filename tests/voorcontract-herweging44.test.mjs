@@ -1,8 +1,10 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// Het aflopende contract van Antoine Durand en de concurrentie bij Roda zijn vaste invoer.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
 const {world_career:C,world_abroad:B,world_market:M,world_recruitment:R,world_finance:F}=await engine();
-const sample=C.createWorld('c203',23901);
+const sample=oudeBeginstand(23901,'c203');
 function parties(w,buyer='c23'){
  const s=w.teams.c203,p=s.roster.find(p=>p.id==='pgc49cr-3'),t=w.teams[buyer];
  const candidate=()=>R.preCandidate42(w,t,s,p,R.report9(w,t,p),R.recruitmentNeed(t,R.view14(w,t)));

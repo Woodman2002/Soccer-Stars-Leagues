@@ -21,9 +21,10 @@ def fixtures(archive, folder):
     # Isolate the last six months with unchanged players. No games are simulated.
     run(['node', '--input-type=module', '-e', """
 import {engine} from './tests/bundle.mjs';
+import {oudeBeginstand} from './tests/beginstand.mjs';
 import {writeFileSync} from 'node:fs';
 const {world_career:C,world_licence:V,world_market:M,world_deals:D,world_abroad:B}=await engine();
-const sample=C.createWorld('c0',23901);
+const sample=oudeBeginstand(23901);
 const save=(kind,w)=>writeFileSync(process.argv[1]+'/'+kind+'.json',JSON.stringify({format:'ssl-backup-1',w}));
 sample.teams.c0.cash=500000;
 sample.day=85;save('early',sample);
@@ -51,7 +52,7 @@ save('interest',sample);sample.day=r.due;
 M.resolvePre42(sample);
 if(!M.agreement14(sample,p)?.summer42||!seller.roster.includes(p))throw Error('Geen bindend akkoord');
 save('signed',sample);
-const release=C.createWorld('c35',23901);release.day=86;
+const release=oudeBeginstand(23901,'c35');release.day=86;
 const old=release.teams.c0,next=release.teams.c35,b=old.roster.find(a=>a.id==='p11iec7e-1');
 old.cash=-1e7;
 const q=B.contract42(release,next,null,b,3);
@@ -60,7 +61,7 @@ release.day=proposed.due;M.resolvePre42(release);
 for(const day of [91,98,105]){release.day=day;V.distress22(release)}
 if(!M.agreement14(release,b)?.summer42||!release.free.includes(b))throw Error('Akkoord is verloren');
 save('vrijgekomen',release);
-const wait=C.createWorld('c35',23901);wait.day=86;
+const wait=oudeBeginstand(23901,'c35');wait.day=86;
 const home=wait.teams.c0,city=wait.teams.c35,candidate=home.roster.find(a=>a.id==='p10ofj4h-4');
 candidate.mood17.promise20={kind:'sale'};
 const deal=B.contract42(wait,city,null,candidate,3);

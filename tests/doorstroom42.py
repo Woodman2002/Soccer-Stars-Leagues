@@ -18,9 +18,10 @@ def fixtures(archive,folder):
         source.extract('world/game-worker.js',folder)
     run(['node','--input-type=module','-e',"""
 import {engine} from './tests/bundle.mjs';
+import {oudeBeginstand} from './tests/beginstand.mjs';
 import {writeFileSync} from 'node:fs';
 const {world_career:C,world_deals:D,world_prices:P}=await engine();
-const sample=C.createWorld('c0',23901);
+const sample=oudeBeginstand(23901);
 for(const office of [false,true]){
  const w=structuredClone(sample),t=w.teams[office?'c2':'c0'];
  if(office){

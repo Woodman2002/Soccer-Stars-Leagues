@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
+import {oudeBeginstand} from './beginstand.mjs';
 
 const {world_career:C,world_finance:F,world_deals:D,world_competitions:K,world_licence:V}=await engine();
 // Only the registration and payroll entries used by this comparison.
@@ -15,8 +16,10 @@ function prepare(w){
  return w;
 }
 const sample=prepare(C.createWorld(null,23901));
-function fixture(id,owner=false){
- const w=structuredClone(sample),t=w.teams[id];
+// De vroegere loonlast bepaalt de grenzen voor Roda en de exacte loonronde bij Twente.
+const fixed=prepare(oudeBeginstand(23901,null));
+function fixture(id,owner=false,opening=sample){
+ const w=structuredClone(opening),t=w.teams[id];
  if(owner){
   const price=D.shareQuote22(w,t,51).ask;
   assert.ok(D.payPrivate21(w,price,'Opgebouwde spaarrekening','c1'));
@@ -90,7 +93,7 @@ test('RL3. Een eendaagse lening van €100.000 kost €32, aflossing wist de ren
 
 for(const mode of ['roodstand','achterstallig loon'])test('RL4. Roda JC kan geweigerde regeling bij '+mode+' niet via een ongedekte gewone lening omzeilen',()=>{
  for(const owner of [true,false]){
-  const {w,t}=fixture('c23',owner);
+  const {w,t}=fixture('c23',owner,fixed);
   t.cash=mode==='roodstand'?-10:0;
   if(mode!=='roodstand')t.playerDue11=10;
   const before=audit(w,t);
@@ -110,7 +113,7 @@ for(const mode of ['roodstand','achterstallig loon'])test('RL4. Roda JC kan gewe
 
 test('RL5. Roda JC heeft de betaling op de eerste dag van het volgende seizoen nodig, ook na een gedekte afsluiting',()=>{
  for(const owner of [false,true]){
-  const {w,t}=fixture('c23',owner);t.cash=-10;
+  const {w,t}=fixture('c23',owner,fixed);t.cash=-10;
   claim(w,t,2.72);
   const q=F.loanQuote44(w,t,10);
   assert.equal(q.low,-2.72);assert.equal(q.dayOne,-4.72);
@@ -150,8 +153,9 @@ test('RL6. Een negatieve clubkas wordt bij de jaarafsluiting niet buiten de kred
  }
 });
 
-test('RL7. Aanhoudend ongedekte roodstand leidt tot toezicht zonder nieuw trekkingsrecht',()=>{
- const {w,t}=fixture('c4',true);t.cash=-50;
+for(const [version,opening,first] of [['2.46.1',fixed,3],['actueel',sample,4]])
+test('RL7. '+version+' · Aanhoudend ongedekte roodstand leidt tot toezicht zonder nieuw trekkingsrecht',()=>{
+ const {w,t}=fixture('c4',true,opening);t.cash=-50;
  // Isolate successive hearings with the same unpaid balance. No match
  // or payroll is simulated and no verdict is imposed on the club.
  const levels=[];
@@ -160,7 +164,7 @@ test('RL7. Aanhoudend ongedekte roodstand leidt tot toezicht zonder nieuw trekki
   assert.equal(t.cash,-50);assert.equal(F.bridgeLine44(w,t).line,0);
   levels.push(t.watch11.level);
  }
- assert.deepEqual(levels,[3,5,6]);
+ assert.deepEqual(levels,[first,5,6]);
  assert.equal(F.charges10(w,t).overdraftAccrued,.651);
  assert.ok(V.banned(t,w.year));
 });
@@ -182,7 +186,7 @@ test('RL9. Twente moet met de lening de volgende loonronde halen, ook als het ja
    [1,0,0,43.681],[44,0,0,.681],[45,0,0,0],
    [1,1000,24,43.681],[1,43.680,22,.001],[1,43.681,22,0]
   ]){
-   const {w,t}=fixture('c4',owner);t.cash=-50;
+   const {w,t}=fixture('c4',owner,fixed);t.cash=-50;
    if(amount)claim(w,t,amount,day);
    const before=audit(w,t),line=F.bridgeLine44(w,t);
    assert.equal(line.day,23);

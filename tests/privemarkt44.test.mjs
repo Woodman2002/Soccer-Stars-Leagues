@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// Behoud de twee vaste lopende voorstellen en bijbehorende kasgrens.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -60,7 +62,7 @@ test('Afgeschermde markt 3. Eenzelfde waarnemer kan twee verschillende volglijst
  same(1,0);
 });
 function pending(){
- const w=C.createWorld(null,23901);w.day=1;
+ const w=oudeBeginstand(23901,null);w.day=1;
  const {c259:s,c266:t,c19:b}=w.teams,p=s.roster.find(x=>x.id==='pkqz6dd-8');
  assert.equal(p.name,'Yan Costa');assert.ok(R.known42(w,t,p,s));
  const fee=P.terms28(w,s,p,0,b).ask;
@@ -96,7 +98,7 @@ test('Afgeschermde markt 5. Na verlies van dekking kan Feirense de speler weer h
  assert.deepEqual([t.cash,s.cash],[before[0]-quote.fee,before[1]+quote.fee]);
 });
 test('Afgeschermde markt 6. Pas na intrekken van de gegeven buitenlandse toestemming kan de verhuurder direct binnenlands tekenen',()=>{
- const w=C.createWorld(null,23901);w.day=1;
+ const w=oudeBeginstand(23901,null);w.day=1;
  const {c259:s,c266:t}=w.teams,p=s.roster.find(x=>x.id==='pkqz6dd-8');
  w.club=s.id;w.unemployed20=false;
  const a=B.contacts44(w,s,p,1).find(x=>x.t.id==='extCHN');assert.ok(a);

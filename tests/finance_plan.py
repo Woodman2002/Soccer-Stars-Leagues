@@ -115,6 +115,7 @@ def run(p, folder, shots=None):
     p.locator('.hero31 [data-act^="load:"]').tap()
     act(p,'tab:Menu')
     act(p,'go15:Geld:')
+    p.get_by_role('button',name='Jaarplan, sponsors en publiek',exact=True).tap()
     book=p.locator('summary').filter(has_text='Meerjarenbegroting').first
     book.tap()
     expect(p.locator('body')).to_contain_text('Vrij na reserveringen')

@@ -183,7 +183,12 @@ test('Bekende titel- en bekerpremie van de trainer en eigenaar van een contract 
  assert.equal(F.budgetForecast(w,t).bonuses45,43);
  const won=plan();
  for(const k of ['cash','upside','downside'])assert.equal(round(a.rows[0][k]-won.rows[0][k]),15);
+ // De bestaande competitie eindigde op dag 146. Alleen de speler krijgt
+ // dan de titelpremie. Een beslissingsduel onder de nieuwe trainer levert
+ // ook diens aanspraak op, nog onafhankelijk van de beker.
  c.startDay34=151;
+ assert.equal(F.budgetForecast(w,t).bonuses45,7);
+ w.fixtures.push({type:'decider',source21:'league',h:t.id,a:ids[1],day:151,sc:[1,0],winner:t.id});
  assert.equal(F.budgetForecast(w,t).bonuses45,28);
  w.fixtures.push({type:'cup',h:t.id,a:ids[1],day:152,sc:[1,0],winner:t.id});
  assert.equal(F.budgetForecast(w,t).bonuses45,43);

@@ -7,8 +7,12 @@ function database(){
  if(!connection)connection=new Promise((resolve,reject)=>{
   const req=indexedDB.open(dbName,1);
   req.onupgradeneeded=()=>req.result.createObjectStore('records');
-  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
- });return connection;
+  req.onsuccess=()=>{
+   req.result.onclose=()=>{connection=null};
+   resolve(req.result);
+  };
+  req.onerror=()=>reject(req.error);
+ }).catch(error=>{connection=null;throw error});return connection;
 }
 async function request(mode,operation){
  const db=await database();return new Promise((resolve,reject)=>{
@@ -16,18 +20,38 @@ async function request(mode,operation){
   tx.oncomplete=()=>resolve(result?.result);tx.onabort=tx.onerror=()=>reject(tx.error||Error('Opslaan mislukt'));
  });
 }
-// The completed seasons and inactive players change only at the season boundary.
+// Keep closed history in the main window. Domestic admissions can change
+// last year's placement, and a deferred youth decision can append an exit
+// even after the season rollover. Transfer comparisons use two seasons.
+async function withRecentArchive(w,job,process){
+ const g=w.globe20;
+ if(!g||w.history.length<4||job==='season')return process(w);
+ const transfers=g.transfers||[];
+ const older=transfers.findIndex(row=>row[0]<w.year-1);
+ const recent=older<0?transfers:transfers.slice(0,older);
+ const next=await process({...w,history:w.history.slice(0,5),
+  globe20:{...g,yearly:[],retired:[],awards:[],transfers:recent}});
+ next.history=next.registered42!==w.registered42?[next.history[0],...w.history.slice(1)]:w.history;
+ const changed=next.globe20;
+ if(older>=0)changed.transfers=changed.transfers.concat(transfers.slice(older));
+ if(!g.transfers&&!changed.transfers.length)delete changed.transfers;
+ changed.retired=changed.retired.length?g.retired.concat(changed.retired):g.retired;
+ changed.yearly=g.yearly;
+ changed.awards=g.awards;
+ return next;
+}
+// Registration can amend the previous year's placements after the season boundary.
 // Cache the packed object by reference, preserving atomic writes of world + match.
 const compressed20=new WeakMap();
 async function pack20(w){
  if(!w.globe20||w.history.length<4||typeof CompressionStream!=='function'||typeof DecompressionStream!=='function')return w;
  const g=w.globe20;
  let tag=compressed20.get(g.retired);
- if(!tag||tag.year!==w.year||tag.length!==w.history.length||tag.hasPrestige!==!!w.prestige36){
+ if(!tag||tag.year!==w.year||tag.retiredCount!==g.retired.length||tag.length!==w.history.length||tag.registered42!==w.registered42||tag.hasPrestige!==!!w.prestige36){
   const archivedDeals=(g.transfers||[]).filter(x=>x[0]<w.year);
   const archive={history:w.history,retired:g.retired,awards:g.awards,yearly:g.yearly,archivedDeals};
   const blob=await backupFile(archive);
-  tag={year:w.year,hasPrestige:!!w.prestige36,length:w.history.length,deals:archivedDeals.length,blob};compressed20.set(g.retired,tag)
+  tag={year:w.year,retiredCount:g.retired.length,registered42:w.registered42,hasPrestige:!!w.prestige36,length:w.history.length,deals:archivedDeals.length,blob};compressed20.set(g.retired,tag)
  }
  const recent=(g.transfers||[]).filter(x=>x[0]>=w.year);
  if(recent.length+tag.deals!==(g.transfers||[]).length)throw Error('De transferhistorie is gewijzigd. Bewaar eerst een back-up.');
@@ -35,7 +59,7 @@ async function pack20(w){
 }
 async function unpack20(w){
  if(!w?.packed20)return w;
- const tag=w.packed20,p=await readBackupFile(tag.blob);
+ const tag=w.packed20,p=await readBackupFile(tag.blob,true);
  if(!Array.isArray(p.history)||tag.length!==p.history.length||tag.year!==w.year||!Array.isArray(p.retired))throw Error('Onvolledig seizoenarchief');
  w.history=p.history;Object.assign(w.globe20,{retired:p.retired,awards:p.awards,yearly:p.yearly});
  if(tag.deals!=null){
@@ -89,6 +113,81 @@ function restartSave10(w){
  modWorldLicence.openRestarts43(w);
  return w;
 }
+// Only immutable text goes into these records. Keep live matches, replay
+// tapes and the remaining world as structured clones, including shared
+// references. A fixture keeps its property position for exact JSON exports.
+const reportRange=id=>IDBKeyRange.bound([id],[id,[]]);
+const reportError=()=>Error('Een deel van de wedstrijdverslagen ontbreekt of is beschadigd. Importeer een back-up.');
+async function checksum(bytes){
+ const hash=await crypto.subtle.digest('SHA-256',bytes);
+ return Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
+}
+async function splitReports(world){
+ const groups=new Map(),index={},changes=new Map();
+ if(globalThis.crypto?.subtle&&typeof CompressionStream==='function'&&typeof DecompressionStream==='function'){
+  for(const f of world.fixtures)if(typeof f.packed23==='string'){
+   if(!groups.has(f.day))groups.set(f.day,[]);
+   groups.get(f.day).push([f.id,f.packed23]);
+  }
+ }
+ if(!groups.size)return {core:world,index,changes};
+ const core={...world,fixtures:world.fixtures.map(f=>typeof f.packed23==='string'?{...f,packed23:null}:f)};
+ const old=(await read('meta/'+world.id))?.reports;
+ const encoder=new TextEncoder();
+ // Compression must finish before the transaction opens. Never wait for
+ // a stream while a browser can auto-commit a partially written world.
+ await Promise.all([...groups].map(async([day,rows])=>{
+  const bytes=encoder.encode(JSON.stringify(rows)),hash=await checksum(bytes);
+  if(old?.[day]?.hash===hash){index[day]=old[day];return}
+  const stream=new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));
+  const blob=await new Response(stream).blob();
+  changes.set(day,blob);index[day]={hash,size:blob.size};
+ }));
+ core.reportDays=Object.keys(index).length;
+ return {core,index,changes};
+}
+function writeReports(store,id,old,{index,changes}){
+ for(const day of Object.keys(old||{}))if(!index[day])store.delete([id,+day]);
+ for(const [day,{hash}] of Object.entries(index)){
+  const blob=changes.get(+day);
+  if(blob)store.put(blob,[id,+day]);
+  else if(old?.[day]?.hash!==hash)throw reportError();
+ }
+}
+async function joinReports(world,index,parts){
+ const days=Object.keys(index||{}).map(Number).sort((a,b)=>a-b);
+ if(days.length!==(world?.reportDays??0)||days.length!==parts.length)throw reportError();
+ if(!days.length)return;
+ const fixtures=new Map(world.fixtures.map(f=>[f.id,f]));
+ await Promise.all(parts.map(async(blob,i)=>{
+  const day=days[i],entry=index[day];
+  if(blob.size!==entry.size)throw reportError();
+  const stream=blob.stream().pipeThrough(new DecompressionStream('gzip'));
+  const bytes=await new Response(stream).arrayBuffer();
+  if(await checksum(bytes)!==entry.hash)throw reportError();
+  for(const [id,text] of JSON.parse(new TextDecoder().decode(bytes))){
+   const f=fixtures.get(id);
+   if(f?.day!==day||f.packed23!==null||typeof text!=='string')throw reportError();
+   f.packed23=text;
+  }
+ }));
+ delete world.reportDays;
+}
+// Estimate payload, not a browser's quota (which covers every career, the
+// offline installation and other apps on this origin). Only on demand.
+async function careerInfo(id){
+ const db=await database();
+ const [core,meta,match]=await new Promise((ok,no)=>{
+  const tx=db.transaction('records','readonly'),s=tx.objectStore('records');
+  const rows=[id,'meta/'+id,'match/'+id].map(k=>s.get(k));
+  tx.oncomplete=()=>ok(rows.map(r=>r.result));tx.onabort=()=>no(tx.error);
+ });
+ if(!core)throw Error('Geen opgeslagen carrière');
+ const bytes=o=>o?new Blob([JSON.stringify(o)]).size:0;
+ const total=bytes(core)+bytes(meta)+bytes(match)+(core.packed20?.blob?.size||0)+
+  Object.values(meta?.reports||{}).reduce((n,r)=>n+r.size,0);
+ return {bytes:total,savedAt:meta?.savedAt??meta?.updated};
+}
 // Keep the window's last observed revision out of the football world and
 // exports. Read it with the career, then compare and write in ONE transaction.
 // Workers return a different object, so the key is the local career ID.
@@ -96,23 +195,44 @@ const revisions44=new Map();
 async function read(key){
  if(!key.startsWith('ssl-'))return request('readonly',s=>s.get(key));
  const db=await database();
- const [stored,revision]=await new Promise((resolve,reject)=>{
+ const [stored,metaData,parts]=await new Promise((resolve,reject)=>{
   const tx=db.transaction('records','readonly'),s=tx.objectStore('records');
   const data=s.get(key),meta=s.get('meta/'+key);
-  tx.oncomplete=()=>resolve([data.result,meta.result?.revision44??0]);
+  const chunks=s.getAll(reportRange(key));
+  tx.oncomplete=()=>resolve([data.result,meta.result,chunks.result]);
   tx.onabort=()=>reject(tx.error||Error('Laden mislukt'));
  });
+ await joinReports(stored,metaData?.reports,parts);
  const result=restartSave10(await unpack20(stored));
- if(result)revisions44.set(key,revision);
+ if(result)revisions44.set(key,metaData?.revision44??0);
  return result;
 }
-async function commit44(id,write,erase){
+// A second tab may have continued the same fixture in a newer revision.
+// Never combine that tab's board with this window's older in-memory world.
+async function exportMatch(id){
+ const db=await database();
+ return new Promise((ok,no)=>{
+  const tx=db.transaction('records','readonly'),s=tx.objectStore('records');
+  const meta=s.get('meta/'+id),match=s.get('match/'+id);
+  tx.oncomplete=()=>{
+   const current=meta.result&&(meta.result.revision44??0)===revisions44.get(id);
+   ok({stale:!current,match:current?match.result:null});
+  };
+  tx.onabort=()=>no(tx.error||Error('Lopend duel kon niet worden gelezen.'));
+ });
+}
+async function commit44(id,write,erase,createOnly=false){
  const db=await database();
  return new Promise((resolve,reject)=>{
   const tx=db.transaction('records','readwrite'),s=tx.objectStore('records');
+  const existing=createOnly?[s.count(id),s.count('match/'+id),s.count(reportRange(id))]:[];
   const meta=s.get('meta/'+id);
   let next,error;
   meta.onsuccess=()=>{
+   if(createOnly&&(meta.result||existing.some(r=>r.result))){
+    error=Object.assign(Error('Dit opslagnummer is al in gebruik. Probeer het opnieuw.'),{name:'CareerExistsError'});
+    tx.abort();return;
+   }
    const previous=meta.result?.revision44??0;
    // Deletions use the version shown when the menu was rendered, even
    // if this page never opened that particular career.
@@ -121,12 +241,12 @@ async function commit44(id,write,erase){
     tx.abort();return;
    }
    if(erase!=null){
-    s.delete(id);s.delete('meta/'+id);s.delete('match/'+id);return;
+    s.delete(id);s.delete('meta/'+id);s.delete('match/'+id);s.delete(reportRange(id));return;
    }
    next=previous+1;
    try{
     const summary=write(s,meta.result);
-    s.put({...summary,revision44:next},'meta/'+id);
+    s.put({...summary,revision44:next,savedAt:Date.now()},'meta/'+id);
    }catch(e){error=e;tx.abort()}
   };
   tx.oncomplete=()=>{
@@ -752,7 +872,7 @@ function validSeries(m){
 }
 function validSavedMatch(s,w){
  const f=w.fixtures.find(x=>x.id===s.fid),m=s.m;
- return f&&!f.sc&&(!m?.stats||validStats(m.stats))&&s.worldId===w.id&&s.year===w.year&&m&&[0,1].includes(m.turn)&&
+ return f&&!f.sc&&!m?.relaxedAim&&!m?.practice&&(!m?.stats||validStats(m.stats))&&s.worldId===w.id&&s.year===w.year&&m&&[0,1].includes(m.turn)&&
  ['aim','rolling','break','penalties','done'].includes(m.phase)&&(!m.series||validSeries(m))&&(m.phase!=='penalties'||!!m.series)&&Array.isArray(s.controls)&&(modWorldDeals.ownerMatch21(w,f)?(!s.controls.length||s.controls.length===1&&s.controls[0]===(f.h===w.owner21.active?0:1)&&(w.unemployed20||![f.h,f.a].includes(w.club))):s.controls.length===1&&s.controls[0]===(f.h===w.club||f.h===w.coach?0:1))&&Array.isArray(m.score)&&m.score.length===2&&m.score.every(x=>whole(x)&&x>=0)&&
  Array.isArray(m.teams)&&m.teams.length===2&&m.teams[0].id===f.h&&m.teams[1].id===f.a&&
  m.teams.every((t,side)=>Array.isArray(t.roster)&&t.roster.every(validPlayer)&&Array.isArray(m.on?.[side])&&m.on[side].length===5&&
@@ -769,25 +889,163 @@ function validPlans21(m){
  }
  return true;
 }
-function importBackup(data,newId){
- if(data?.format!=='ssl-backup-1'||!validWorld(restartSave10(data.w)))throw Error('Ongeldige carrière in dit back-upbestand');
- if(data.match&&(!validSavedMatch(data.match,data.w)||!validPlans21(data.match.m)))throw Error('De wedstrijd in deze back-up is onvolledig');
- // Only restore evidence available when this match began. Older saved
- // matches without a scouting report retain their original decisions.
- if(data.match?.m.opposition)modWorldOpposition.prepare(data.match.m,data.w,data.w.fixtures.find(f=>f.id===data.match.fid));
- data.w.id=newId;
- if(data.match)data.match.worldId=newId;
- return saveWorld(data.w,false,data.match);
+// Treat imported text as data before migrations or record lookups. The
+// UI must still escape output, including ordinary quotes and ampersands.
+// User-defined formation names can contain comparisons such as Laag<Hoog.
+const backupMarkup=/\x00|<[!/?]|<[A-Za-z][^<>]*>|<[A-Za-z][\w:.-]*\s+[\w:.-]+\s*=/;
+// A user may have typed literal markup as the name of a formation.
+// Allow only those exact slots, rendered with esc or textContent. A
+// historical name can outlive the formation in the user's library.
+function formationTitles({w,match,report}){
+ const fields=new WeakMap(),{goodName,ownShapes,lineupNames}=modWorldLineups;
+ function label(row,points,key='name'){
+  const title=row?.[key];
+  if(typeof title==='string'&&backupMarkup.test(title)&&goodName(title)&&modCoreFormations.legal(points))fields.set(row,key);
+ }
+ const plan=p=>label(p,p?.points);
+ function opening(pair){
+  if(Array.isArray(pair)&&pair.length===2)fields.set(pair,true);
+ }
+ function details(r){
+  opening(r?.opening23);
+  r?.shapes23?.forEach(plan);
+ }
+ function fixture(f){
+  plan(f.start17);opening(f.summary23?.[1]);details(f.analysis21);
+  // Raw JSON reports also exist. Validate their decoded contents below.
+  if(typeof f.packed23==='string')fields.set(f,'packed23');
+ }
+ function team(t){
+  label(t,t.formation,'shapeName22');
+  lineupNames.forEach((_,i)=>{const a=t.lineups?.[i];label(a,a?.formation)});
+ }
+ if(w){
+  const names=new Set(Object.keys(ownShapes(w)));
+  fields.set(w.formationBook,names);
+  if(w.formationPlayers22&&!Array.isArray(w.formationPlayers22))fields.set(w.formationPlayers22,names);
+  if(Array.isArray(w.stars17))fields.set(w.stars17,names);
+  const m=match?.m;
+  Object.values(w.teams).forEach(team);
+  m?.teams?.forEach(team);
+  for(const plans of [m?.active21,m?.pending21,m?.shapeEvents21])plans?.forEach(plan);
+  opening(m?.opening23);
+  w.fixtures.forEach(fixture);
+  for(const h of w.history){
+   h.reports?.forEach(fixture);
+   for(const line of h.scores||[])opening(line[12]?.[2]?.[1]);
+  }
+ }
+ details(report);
+ return fields;
 }
-async function saveWorld(w,clearMatch=false,match=null){
+function validBackupData(value,titles,depth=0){
+ if(depth>64)return false;
+ if(value==null||typeof value==='boolean')return true;
+ if(typeof value==='number')return Number.isFinite(value);
+ if(typeof value==='string')return !backupMarkup.test(value);
+ if(Array.isArray(value)){
+  for(const item of value)if(!validBackupData(item,titles,depth+1)){
+   const names=titles?.get(value);
+   if(!(names===true?modWorldLineups.goodName(item):names instanceof Set&&names.has(item)))return false;
+  }
+  return true;
+ }
+ if(typeof value!=='object')return false;
+ if(typeof value.id==='string'){
+  if(!/^[a-zA-Z0-9._-]{1,128}$/.test(value.id)||Object.hasOwn(Object.prototype,value.id)||value.id==='prototype')return false;
+  if(Object.hasOwn(value,'name')&&(typeof value.name!=='string'||!value.name.trim()))return false;
+  // Same alphabet and length as the manager's profile editor.
+  if(value.profileName34!=null&&(typeof value.profileName34!=='string'||!/^\p{L}[\p{L}\p{M} .’'\-]{0,47}$/u.test(value.profileName34)))return false;
+ }
+ const slot=titles?.get(value);
+ for(const key of Object.keys(value)){
+  if(Object.hasOwn(Object.prototype,key)||key==='prototype')return false;
+  if(backupMarkup.test(key)&&!(slot instanceof Set&&slot.has(key)))return false;
+  if(slot!==key&&!validBackupData(value[key],titles,depth+1))return false;
+ }
+ return true;
+}
+function validBackupReports(w){
+ const {validReport,unpackReport23}=modCoreMatchStats;
+ function complete(f){
+  if(!f||f.analysis21!=null&&!validReport(f.analysis21))return false;
+  if(!Object.hasOwn(f,'packed23'))return true;
+  if(typeof f.packed23!=='string'||f.packed23.length>4_000_000)return false;
+  const report=unpackReport23(f.packed23);
+  return validReport(report)&&validBackupData(report,formationTitles({report}));
+ }
+ // Also open the nested JSON that the player archive reads on demand.
+ for(const row of w.globe20?.retired||[]){
+  if(!Array.isArray(row))return false;
+  if(row.length>=10&&(typeof row[9]!=='string'||!validBackupData(parseBackupPart(row[9],false))))return false;
+ }
+ return w.fixtures.every(f=>f.day<=(w.calendar16?end16(w):320)&&complete(f))&&
+  w.history.every(h=>Number.isSafeInteger(h?.year)&&h.year>0&&h.year<w.year&&
+  (h.reports==null||Array.isArray(h.reports)&&h.reports.every(complete)));
+}
+function validBackupSchedule(w){
+ if(w.custom)return w.custom.every(id=>Object.hasOwn(w.teams,id))&&
+  new Set(w.fixtures.filter(f=>f.type==='custom').map(f=>f.h+'/'+f.a)).size===w.custom.length*(w.custom.length-1);
+ // Use each draw's participants, not next season's promoted/relegated
+ // clubs. After a withdrawal only voided results remain for that club.
+ const leagues=new Map();
+ for(const f of w.fixtures){
+  if(f.type!=='league'||f.withdrawn22)continue;
+  const group=leagues.get(f.code)||{ids:new Set(),pairs:new Set()};
+  const pair=f.h+'/'+f.a;
+  if(group.pairs.has(pair))return false;
+  group.ids.add(f.h).add(f.a);group.pairs.add(pair);
+  leagues.set(f.code,group);
+ }
+ if(leagues.size){
+  for(const {ids,pairs} of leagues.values())if(pairs.size!==ids.size*(ids.size-1))return false;
+  return true;
+ }
+ // Match leagueSetup22. A waiting club or a division without opponents
+ // need not have a fixture. A whole active league cannot be unscheduled.
+ const {initialCo,division}=modWorldCompetitions;
+ return !Object.keys(initialCo).some(c=>[0,1,2,3].some(d=>division(w,c,d).length>=2));
+}
+function validBackupWorld(data,newId){
+ const w=data?.w,careerId=id=>typeof id==='string'&&/^ssl-[a-zA-Z0-9._-]{1,124}$/.test(id);
+ return data?.format==='ssl-backup-1'&&careerId(newId)&&careerId(w?.id)&&!Object.hasOwn(w,'packed20')&&!Object.hasOwn(w,'reportDays')&&
+  Number.isSafeInteger(w.seed)&&w.seed>=0&&typeof w.club==='string'&&w.teams&&Object.hasOwn(w.teams,w.club)&&
+  Number.isSafeInteger(w.year)&&Number.isFinite(epoch16(w))&&w.day<=(w.calendar16?end16(w):320)&&
+  w.formationBook&&typeof w.formationBook==='object'&&!Array.isArray(w.formationBook)&&
+  validBackupData(data,formationTitles({w,match:data.match}))&&validWorld(restartSave10(w))&&
+  w.news.every(n=>n&&typeof n.msg==='string')&&
+  validBackupSchedule(w)&&validBackupReports(w);
+}
+function importBackup(data,newId){
+ let valid=false;
+ try{valid=validBackupWorld(data,newId)}catch{}
+ if(!valid)throw Error('Ongeldige carrière in dit back-upbestand');
+ const {w,match}=data;
+ if(match!=null){
+  try{
+   if(!validSavedMatch(match,w)||!validPlans21(match.m))throw Error();
+   // Only restore evidence available when this match began.
+   if(match.m.opposition)modWorldOpposition.prepare(match.m,w,w.fixtures.find(f=>f.id===match.fid));
+  }catch{throw Error('De wedstrijd in deze back-up is onvolledig')}
+ }
+ // Never overwrite an existing career, even on a local ID collision.
+ return saveWorld({...w,id:newId},false,match?{...match,worldId:newId}:null,true);
+}
+async function saveWorld(w,clearMatch=false,match=null,createOnly=false){
  w=modWorldDeals.world42(w);
- const packed=await pack20(w);
- return commit44(w.id,s=>{
-  s.put(packed,w.id);
-  if(clearMatch)s.delete('match/'+w.id);
-  else if(match)s.put(match,'match/'+w.id);
-  return {...modUiLanding.summary31(w),id:w.id,club:modWorldDeals.ownerOnly21(w)?'Eigenaar · '+w.teams[w.owner21.active].name:w.unemployed20?'Zonder club':w.teams[w.club].name,year:w.year,custom:!!w.custom,updated:Date.now()};
- });
+ try{
+  const packed=await splitReports(await pack20(w));
+  await commit44(w.id,(s,meta)=>{
+   writeReports(s,w.id,meta?.reports,packed);
+   s.put(packed.core,w.id);
+   if(clearMatch)s.delete('match/'+w.id);
+   else if(match)s.put(match,'match/'+w.id);
+   return {...modUiLanding.summary31(w),id:w.id,club:modWorldDeals.ownerOnly21(w)?'Eigenaar · '+w.teams[w.owner21.active].name:w.unemployed20?'Zonder club':w.teams[w.club].name,year:w.year,custom:!!w.custom,updated:Date.now(),reports:packed.index};
+  },null,createOnly);
+ }catch(error){
+  if(!createOnly)modWorldStorage.onFailure?.(error,w,clearMatch?null:match||undefined);
+  throw error;
+ }
 }
 function deleteWorld(id,revision=revisions44.get(id)){
  if(!Number.isSafeInteger(revision)||revision<0)throw Error('Open het hoofdmenu opnieuw om te verwijderen.');
@@ -825,7 +1083,18 @@ function stream32(data){
   pull(c){const {done,value}=rows.next();if(done)c.close();else c.enqueue(encoder.encode(value))}
  });
 }
+// Check for missing whole collections even where a fixture can't be
+// inferred from the rules (e.g. cups). Not a signature or trust boundary.
+function inventory({w,match}){
+ const clubs=Object.values(w.teams||{}),archive=w.globe20||{};
+ const count=(rows,k)=>rows.reduce((n,x)=>n+(x[k]?.length||0),0);
+ return [clubs.length,count(clubs,'roster'),w.free.length,w.fixtures.length,
+  w.fixtures.filter(f=>f.sc).length,w.fixtures.filter(f=>f.analysis21||f.packed23).length,
+  count(w.fixtures,'film21'),w.history.length,count(w.history,'scores'),count(w.history,'reports'),
+  archive.retired?.length||0,archive.transfers?.length||0,!!match];
+}
 async function backupFile(data){
+ if(data.format==='ssl-backup-1'&&data.w?.teams)data={...data,inventory1:inventory(data)};
  const w=data.w||data,zip=typeof CompressionStream==='function'&&typeof DecompressionStream==='function';
  let body;
  // Eight complete seasons already contain about 20 MB of match history.
@@ -838,15 +1107,40 @@ async function backupFile(data){
  if(zip)body=body.pipeThrough(new CompressionStream('gzip'));
  return new Blob([await new Response(body).blob()],{type:zip?'application/gzip':'application/json'});
 }
-async function readBackupFile(file){
+// External input has two budgets. A streamed archive may exceed the size
+// of one JS string, but each JSON part and the remaining header must fit.
+// The local season cache is written by this game and is not an import.
+const backupMiB=1024**2;
+function parseBackupPart(text,internal){
+ if(!internal){
+  // Reject excessive nesting before JSON.parse allocates all the arrays.
+  let quoted=false,depth=0;
+  for(let i=0;i<text.length;i++){
+   const c=text.charCodeAt(i);
+   if(quoted&&c===92){i++;continue}
+   if(c===34)quoted=!quoted;
+   if(quoted)continue;
+   if(c===91||c===123){
+    if(++depth>64)throw Error('Ongeldige carrière in dit back-upbestand');
+   }else if(c===93||c===125)depth--;
+  }
+ }
+ return JSON.parse(text);
+}
+async function readBackupFile(file,internal=false){
  if(!file?.size)throw Error('Kies een opgeslagen carrière.');
+ const tooLarge=()=>{throw Error('Het back-upbestand is te groot om veilig te openen.')};
+ const fileLimit=internal?Infinity:2048*backupMiB,partLimit=internal?Infinity:192*backupMiB;
+ if(!Number.isSafeInteger(file.size)||file.size<0||file.size>fileLimit)tooLarge();
  const header=new Uint8Array(await file.slice(0,2).arrayBuffer());
  const gzip=header[0]===31&&header[1]===139;
+ if(!internal&&(gzip?file.size>512*backupMiB:header[0]!==9&&file.size>partLimit))tooLarge();
  if(gzip&&typeof DecompressionStream!=='function')throw Error('Pak het .gz-bestand uit en kies daarna het JSON-bestand.');
- if(!gzip&&header[0]!==9)return JSON.parse(await file.text());
- const body=gzip?file.stream().pipeThrough(new DecompressionStream('gzip')):file.stream();
+ // Leave headroom for small, repetitive archives. Check the real bytes,
+ // not just the gzip metadata, and cancel the pipeline at the first excess.
+ const expanded=internal?Infinity:gzip?Math.min(fileLimit,8*backupMiB+64*file.size):file.size;
  const arrays=new Map(),decode=new TextDecoder('utf-8',{fatal:true});
- let first=true,legacy=false,head='',tail='',group=null;
+ let first=true,legacy=false,head='',tail='',group=null,step=0,total=0;
  const invalid=()=>{throw Error('Onvolledig seizoenarchief')};
  function line(s){
   if(first){first=false;if(s===mark32){head='{';return}legacy=true}
@@ -854,34 +1148,58 @@ async function readBackupFile(file){
   if(!group){
    const key=/"(\w+)":\[$/.exec(s)?.[1];
    if(!Object.hasOwn(batch32,key)||arrays.has(key))invalid();
-   head+=s;group=[];arrays.set(key,group);
+   head+=s;group=[];step=batch32[key];arrays.set(key,group);
   }else{
    const more=s.endsWith(',');
-   const items=JSON.parse('['+(more?s.slice(0,-1):s)+']');
-   if(!items.length)invalid();
+   const items=parseBackupPart('['+(more?s.slice(0,-1):s)+']',internal);
+   if(!items.length||!internal&&items.length>step)invalid();
    for(const item of items)group.push(item);
    if(!more)group=null;
   }
  }
- await body.pipeTo(new WritableStream({write(bytes){
-  const spans=decode.decode(bytes,{stream:true}).split('\n');
-  tail+=spans[0];
-  for(let i=1;i<spans.length;i++){line(tail);tail=spans[i]}
- }}));
- if(group)invalid();
- const result=JSON.parse(head+tail+decode.decode());
- for(const [key,items] of arrays){
-  const target=owner32(result.w||result,key);
-  if(!Array.isArray(target[key])||target[key].length)invalid();
-  target[key]=items;
+ try{
+  const body=gzip?file.stream().pipeThrough(new DecompressionStream('gzip')):file.stream();
+  await body.pipeTo(new WritableStream({write(bytes){
+   total+=bytes.byteLength;
+   if(total>expanded||(legacy||first)&&total>partLimit)tooLarge();
+   const text=decode.decode(bytes,{stream:true});
+   if(legacy){head+=text;return}
+   let start=0;
+   for(let end=text.indexOf('\n');end>=0;end=text.indexOf('\n',start)){
+    line(tail+text.slice(start,end));tail='';start=end+1;
+    if(legacy)break;
+   }
+   tail+=text.slice(start);
+   if(legacy){head+=tail;tail=''}
+   if(tail.length+head.length>partLimit)tooLarge();
+  }}));
+  if(group||!gzip&&total!==file.size)invalid();
+  const result=parseBackupPart(head+tail+decode.decode(),internal);
+  for(const [key,items] of arrays){
+   const target=owner32(result.w||result,key);
+   if(!Array.isArray(target[key])||target[key].length)invalid();
+   target[key]=items;
+  }
+  if(!internal&&result&&Object.hasOwn(result,'inventory1')){
+   const actual=inventory(result);
+   if(!Array.isArray(result.inventory1)||result.inventory1.length!==actual.length||
+      actual.some((value,i)=>value!==result.inventory1[i]))invalid();
+   delete result.inventory1;
+  }
+  return result;
+ }catch(error){
+  if(error instanceof TypeError||error instanceof SyntaxError)
+   throw Error('Ongeldige carrière. Het back-upbestand is beschadigd of onvolledig.');
+  throw error;
  }
- return result;
 }
-async function download(data,filename){
+async function download(data,filename,onCreated){
  const blob=await backupFile(data);
+ onCreated?.();
  const a=document.createElement('a'),url=URL.createObjectURL(blob);
- a.href=url;a.download=filename+(blob.type==='application/gzip'?'.gz':'');a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+ a.href=url;a.download=filename+(blob.type==='application/gzip'?'.gz':'');
+ try{a.click()}finally{setTimeout(()=>URL.revokeObjectURL(url),2000)}
 }
 
-return {restoreQueue45,backupFile,deleteWorld,download,importBackup,keys,put,read,readBackupFile,remove,saveWorld,validWorld};
+return {careerInfo,exportMatch,restoreQueue45,backupFile,deleteWorld,download,importBackup,withRecentArchive,keys,put,read,readBackupFile,remove,saveWorld,validWorld};
 })();

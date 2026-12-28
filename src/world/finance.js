@@ -79,9 +79,21 @@ function sponsors42(w,t){
   return {id,name,channel,partner:id===1?'publiek':'vast',deal,guarantee,expected,variable,price,asked,reply};
  }).filter(x=>x.price>0);
 }
+// The mandate belongs to this controlling owner's policy, never to the
+// sponsor desk. Changing it cannot reset a bid or unwind a signed deal.
 function sponsorAction42(w,t,mode,id,amount=0,automatic=false){
- if(!t||w.finished||w.custom||t.insolvent22||t.commerce9?.year===w.year||
-    (automatic?human9(w,t):!human9(w,t)))return 'De sponsorperiode is gesloten.';
+ if(!t||w.teams[t.id]!==t||w.finished||w.custom||t.insolvent22)return 'De sponsorperiode is gesloten.';
+ const owner=human9(w,t);
+ if(mode==='delegate'||mode==='revoke'){
+  if(automatic||!owner||!t.policy21||id!==t.id)return 'Alleen de eigenaar kan deze taak overdragen.';
+  if(mode==='delegate')t.policy21.sponsorMandate=true;
+  else delete t.policy21.sponsorMandate;
+  return (mode==='delegate'?'Het bestuur beslist over de volgende hoofdsponsor.':'Je kiest de volgende hoofdsponsor zelf.')+
+   ' Bestaande afspraken blijven gelden.';
+ }
+ const delegated=owner&&t.policy21?.sponsorMandate===true;
+ if(t.commerce9?.year===w.year||(automatic?owner&&(!delegated||w.day!==18):!owner||delegated))
+  return 'De sponsorperiode is gesloten.';
  if(t.sponsor42?.year!==w.year)t.sponsor42={year:w.year,asked:{}};
  const desk=t.sponsor42;
  if(desk.signed)return 'Het sponsorcontract ligt al vast.';
@@ -107,18 +119,24 @@ function sponsorAction42(w,t,mode,id,amount=0,automatic=false){
  return item.name+' tekent voor seizoen '+w.year+'. Uitbetaling via de loonweken bij inschrijving.';
 }
 function autoSponsor42(w,t){
- if(human9(w,t)||t.sponsor42?.year===w.year&&t.sponsor42.signed||t.pending22)return;
+ const owner=human9(w,t);
+ if(owner&&t.policy21?.sponsorMandate!==true||t.sponsor42?.year===w.year&&t.sponsor42.signed||t.pending22)return;
+ // Preserve a previous choice made with the old combined pricing form.
+ if(owner&&t.pricing9?.partner&&t.pricing9.activity==null&&!(t.sponsor42?.year===w.year&&t.sponsor42.open))return;
  const b=t.board20;
  const offers=sponsors42(w,t);
- if(!offers.length)return;
+ const failed=()=>{if(owner)modWorldMarket.note(w,t.name+' · Het bestuur kon geen hoofdsponsor vastleggen. Er is geen geldig aanbod meer.')};
+ if(!offers.length){failed();return}
  sponsorAction42(w,t,'search',null,0,true);
  for(const x of offers){
   const ask=Math.round(100*b.negotiation*b.risk*(.04+.1*b.business));
-  if(ask>0)sponsorAction42(w,t,'ask',x.id,ask,true);
+  if(ask>0&&x.asked==null)sponsorAction42(w,t,'ask',x.id,ask,true);
  }
  const score=x=>x.guarantee+(x.expected-x.guarantee)*(b.risk+b.business)/(1+b.finance);
  const best=sponsors42(w,t).filter(x=>x.reply!=null).sort((a,b)=>score(b)-score(a))[0];
- if(best)sponsorAction42(w,t,'sign',best.id,0,true);
+ if(!best){failed();return}
+ sponsorAction42(w,t,'sign',best.id,0,true);
+ if(owner&&t.sponsor42?.signed)modWorldMarket.note(w,t.name+' · Het bestuur koos '+best.name+' als hoofdsponsor. Bij inschrijving ontvangt de club minstens '+modWorldMarket.cash(best.guarantee)+'.');
 }
 function commercial42(w,t,policy){
  const capacity=cap9(t),stand=modWorldFacilities.effective(t,'stand'),retail=modWorldFacilities.effective(t,'commerce');
@@ -1059,7 +1077,7 @@ function saleDay9(w){
   accrue10(w,t);settlePlayers11(w,t);
   if(w.day===1&&t.board20)modWorldDeals.shareholderDay42(w,t);
   if(w.day>0&&w.day%7===0&&w.owner21?.investors34?.[t.id])bridge42(w,t);
-  if(w.day===14&&human9(w,t)&&!t.pending22&&t.commerce9?.year!==w.year&&
+  if(w.day===14&&human9(w,t)&&t.policy21?.sponsorMandate!==true&&!t.pending22&&t.commerce9?.year!==w.year&&
     !(t.sponsor42?.year===w.year&&t.sponsor42.signed)&&t.reminder42!==w.year&&sponsors42(w,t).length){
    t.reminder42=w.year;
    modWorldMarket.note(w,t.name+' · nog geen hoofdsponsor. Kies vóór dag 18 bij Geld een voorstel om dit seizoen sponsoring te ontvangen.');
@@ -1715,7 +1733,9 @@ function coachAwards45(w,t,place){
  if(!c||c.club!==t.id||c.start>w.year||c.until<w.year||c.released||c.awards34===w.year||
     t.pending22||t.withdrawn22===w.year||t.insolvent22)return 0;
  const goal=place&&c.bonus&&modWorldBoard.earnedGoal45(w,t,place);
- return (goal?.met?c.bonus:0)+(place===1?c.title||0:0)+(modWorldCoachFinance.cupEarned45(w,t,c)?c.cup34||0:0);
+ if(!goal?.met&&!(place===1&&c.title)&&!(c.cup34&&w.winners?.[t.country]===t.id))return 0;
+ const work=modWorldCoachFinance.bonusEligibility(w,t,c);
+ return (work.table&&goal?.met?c.bonus:0)+(work.table&&place===1?c.title||0:0)+(work.cup?c.cup34||0:0);
 }
 function budgetForecast(w,t){
  const level=w.strength[t.country]?.[t.division];
@@ -1907,19 +1927,22 @@ function priorPayroll42(t,period,ages,ago,r){
   return room>0?Math.min(room,bill)/Math.max(room,bill):1/bill;
  });
  const sum=weights.reduce((s,n)=>s+n,0);
+ // Later positions on a deeper bench can use the last occupied
+ // reserve job at a smaller employer as their wage reference.
+ const rateAt=(list,i)=>list[Math.min(i,list.length-1)];
  const jobs=t.roster.map((p,i)=>{
   if(ages[i]>ago)return p;
   let draw=r()*sum;
   const peer=group.find((x,k)=>(draw-=weights[k])<0)||group.at(-1);
-  return peer.roster[i];
+  return rateAt(peer.roster,i);
  });
  if(priorBill42(jobs)>room){
   // A cautious board can consider less expensive appointments. There is
   // no wage cut for an incumbent or guarantee that the books will balance.
   const cheaper=rates.findLast(a=>priorBill42(a)<=room)||rates[0];
   for(let i=0;i<jobs.length;i++){
-   if(ages[i]>ago||wage(jobs[i])<=wage(cheaper[i]))continue;
-   if(r()*(b.finance+b.risk)<b.finance)jobs[i]=cheaper[i];
+   if(ages[i]>ago||wage(jobs[i])<=wage(rateAt(cheaper,i)))continue;
+   if(r()*(b.finance+b.risk)<b.finance)jobs[i]=rateAt(cheaper,i);
   }
  }
  return jobs;
@@ -2652,7 +2675,7 @@ function lineTerms44(w,t,budget){
   (contract?.club===t.id?D.dueSalary10(w,contract,fraction):0):0;
  const today=same&&current>0?round9(cash+receiptsAt(fraction)-current-due-arrears):Infinity;
  const backed=!arrears&&!due&&today>=0&&secured>=0&&bankEnd44>=0;
- const reason=closed?'De rekening-courant is gesloten bij de jaarafrekening.':
+ const reason=closed?'Bij de jaarafrekening stopt de mogelijkheid om via de bank rood te staan.':
   arrears||due?'Betaal eerst vervallen lonen en termijnen.':
   F.banned(t,w.year)||t.watch11?.level>=3?'De bestaande beperking staat geen nieuwe roodstand toe.':
   !enrolled?'Eerst inschrijven. Geen voorschot op voorwaardelijke rechten.':

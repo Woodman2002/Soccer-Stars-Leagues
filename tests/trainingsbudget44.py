@@ -12,9 +12,10 @@ def trial(browser,folder,risk):
     backup=folder/'training.json'
     facts=json.loads(check_output(['node','--input-type=module','-e',"""
 import {engine} from './tests/bundle.mjs';
+import {oudeBeginstand} from './tests/beginstand.mjs';
 import {writeFileSync} from 'node:fs';
 const {world_career:C,world_finance:F,world_training:T}=await engine();
-const w=C.createWorld('c0',23901),t=w.teams.c0;
+const w=oudeBeginstand(23901),t=w.teams.c0;
 w.day=1;t.cash=Number(process.argv[2]);
 const i=t.roster.findIndex(a=>T.trainingFee(a)===9);
 const q=F.payPressure44(w,t,null,{fee:9});

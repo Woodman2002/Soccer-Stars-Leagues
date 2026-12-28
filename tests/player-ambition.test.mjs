@@ -1,3 +1,4 @@
+// Isoleer het niveauverlies door ook expliciet de eerder afgesproken rol te bieden.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -22,7 +23,9 @@ test('Een divisie lager kan tot een vertrekwens leiden. Zonder akkoord blijven l
    assert.equal(D.retention20(w,t,p).exit,true);
    const deal=D.proposal(w,t,p,t,4);
    assert.equal(deal.willing,false);
-   assert.match(deal.reason,/hoger niveau/);
+   const sameRole=D.proposal(w,t,p,t,4,p.mood17.role);
+   assert.equal(sameRole.willing,false);
+   assert.match(sameRole.reason,/hoger niveau/);
    assert.equal(D.renewPlan20(w,t,p,D.retention20(w,t,p)),undefined);
   }
   const p=leaving[0];

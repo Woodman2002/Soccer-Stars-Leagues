@@ -102,9 +102,23 @@ function tick(w){
  }
  if(!active)delete w.private21.settlementDue34;
 }
-function cupEarned45(w,t,c){
- return w.winners?.[t.country]===t.id&&(!c.startDay34||c.start!==w.year||w.fixtures.some(f=>
-  f.type==='cup'&&f.winner===t.id&&f.sc&&f.day>=c.startDay34));
+// A mid-season successor can earn an award only through the relevant
+// competition. The licensing decision itself is not a match. Keep the
+// existing entitlement for continuing and undated legacy contracts.
+function bonusEligibility(w,t,c,boss=t.boss20){
+ const winner=w.winners?.[t.country]===t.id;
+ if(c.start!==w.year||!c.startDay34)return {table:true,division:true,cup:winner,europe:true};
+ let table=false,playoff=false,cup=false;
+ for(const f of w.fixtures){
+  if(!f.sc||f.withdrawn22||f.day<c.startDay34||f.h!==t.id&&f.a!==t.id)continue;
+  const coach=f.summary23?.[0]?.[Number(f.a===t.id)]?.[0];
+  if(f.day===c.startDay34&&coach&&coach!==boss?.id)continue;
+  const type=f.type==='decider'?f.source21:f.type;
+  if(type==='league'||type==='wait')table=true;
+  if(type==='playoff')playoff=true;
+  if(type==='cup'&&winner&&f.winner===t.id)cup=true;
+ }
+ return {table,division:table||playoff,cup,europe:table||cup};
 }
 // A transition is synchronous. This list travels as an argument only.
 // It pins the manager at the final whistle even when replaced before the
@@ -115,15 +129,15 @@ function finishSeason(w,positions,qualified,claims=[]){
   if(!pos||!pos.place||!t||t.withdrawn22===w.year||t.licence?.action==='bankrupt'||t.insolvent22||t.pending22||c.awards34===w.year)continue;
   c.awards34=w.year;
   const up=t.division<pos.division,down=t.division>pos.division;
-  const cup=cupEarned45(w,t,c);
-  const goals={up,stay:!down&&pos.division<4,europe:qualified.has(club)};
-  const met=Object.hasOwn(goals,target.type)?goals[target.type]:target.met;
+  const work=bonusEligibility(w,t,c,boss);
+  const goals={up:up&&work.division,stay:!down&&pos.division<4&&work.division,europe:qualified.has(club)&&work.europe};
+  const met=Object.hasOwn(goals,target.type)?goals[target.type]:work.table&&target.met;
   const bonuses=[
    [met,'Doelpremie',c.bonus],
-   [pos.place===1&&pos.division<4,'Titelpremie',c.title],
-   [up,'Promotiepremie',c.promote],
-   [!up&&!down&&pos.division<4,'Handhavingspremie',c.stay34],
-   [cup,'Bekerpremie',c.cup34],
+   [work.table&&pos.place===1&&pos.division<4,'Titelpremie',c.title],
+   [goals.up,'Promotiepremie',c.promote],
+   [!up&&goals.stay,'Handhavingspremie',c.stay34],
+   [work.cup,'Bekerpremie',c.cup34],
    [goals.europe,'Europapremie',c.europe]
   ];
   for(const [earned,text,amount] of bonuses)if(earned&&amount)q.payCoach21(w,t,c,text,amount,user,boss);
@@ -292,5 +306,5 @@ function validate(w){
  }
  return true;
 }
-return {cupEarned45,start,remaining,severance,exit,expired,held45,arrears45,decide,tick,finishSeason,investors,transfer,balance44,allot42,funds44,direct44,take44,validate};
+return {bonusEligibility,start,remaining,severance,exit,expired,held45,arrears45,decide,tick,finishSeason,investors,transfer,balance44,allot42,funds44,direct44,take44,validate};
 })();

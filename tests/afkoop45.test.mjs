@@ -1,3 +1,5 @@
+import {oudeBeginstand} from './beginstand.mjs';
+// Bij de vergelijking voor Alavés zijn speler, afkoopsom en contract vast.
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {engine} from './bundle.mjs';
@@ -123,7 +125,7 @@ test('Aandelen volgen het actuele verkooprecht. Het prijskaartje, de sportieve k
  assert.equal(Q.value(p),value);assert.equal(Q.overall(p),level);assert.equal(s.cash,cash);
 });
 test('Alavés weegt bij dezelfde vraagprijs aan AZ het loonvoordeel van een laag afkoopbeding af tegen het verkooprecht.',()=>{
- const w=structuredClone(sample),t=w.teams.c113,s=w.teams.c3,p=s.roster.find(q=>q.id==='p2fqihf-8');
+ const w=oudeBeginstand(123),t=w.teams.c113,s=w.teams.c3,p=s.roster.find(q=>q.id==='p2fqihf-8');
  assert.equal(p.name,'Mees van der Meer');
  const cash=t.cash,price=P.askingPrice(w,s,p,0,t);
  const need=R.recruitmentNeed(t,R.view14(w,t)),report=R.report9(w,t,p);
