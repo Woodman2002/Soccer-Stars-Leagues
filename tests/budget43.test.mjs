@@ -52,7 +52,7 @@ for(const deinze of [false,true])test((deinze?'Deinze':'Tubize')+' · tekort beh
  assert.equal(years[0].deepest.day,172);
  assert.equal(years[1].recovery.day,deinze?36:13);
  const html=A.commitment42(w,t,p,terms);
- assert.match(html,/Eerste tekort · S1 · afrekening · dag 172/);
+ assert.match(html,/Eerste minstand · S1 · afrekening · dag 172/);
  assert.match(html,/Saldo aan het eind van het seizoen zonder dit voorstel/);
  assert.doesNotMatch(html,/undefined|NaN|Infinity|geen toestemming/);
  assert.deepEqual(t,snapshot);

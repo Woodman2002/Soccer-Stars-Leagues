@@ -146,17 +146,17 @@ function paymentCalendar43(w,t,p=null,terms={},preview=null){
  if(!seasons.length)return '';
  const urgent=seasons.find(s=>s.first);
  const date=e=>(e.kind==='close'?'afrekening · ':'')+'dag '+e.day;
- const heading=urgent?'Eerste tekort · S'+urgent.year+' · '+date(urgent.first):'Geen tekort verwacht';
+ const heading=urgent?'Eerste minstand · S'+urgent.year+' · '+date(urgent.first):'Geen minstand verwacht';
  return sheet('Betaaldagen · '+heading,
-  '<p>Ruimte na opeisbare bedragen en lonen. Een tekort kan ook onbetaald loon zijn. We tellen onzekere kaartverkoop en premies pas mee bij de schatting voor het hele seizoen. Daarna nemen we dezelfde divisie aan.</p>'+
+  '<p>Zo staat de club ervoor na de rekeningen en lonen. Nog te innen transfertermijnen en extra kredietruimte tellen hier niet mee. Een minstand hoeft dus geen betalingsprobleem te zijn. We tellen onzekere kaartverkoop en premies pas mee bij de schatting voor het hele seizoen. Daarna nemen we dezelfde divisie aan.</p>'+
   seasons.map(({year,first,deepest,recovery,events})=>{
    const end=events.at(-1),pay=events.find(e=>e.kind==='pay');
    return '<h4>S'+year+'</h4>'+
     (pay?row('Loonronde · '+date(pay),pay.cash,true):'')+
-    (first&&first!==deepest?row('Eerste tekort · '+date(first),first.cash,true):'')+
+    (first&&first!==deepest?row('Eerste minstand · '+date(first),first.cash,true):'')+
     row('Laagste ruimte · '+date(deepest),deepest.cash,true)+
     (p?row('Zonder dit voorstel op dat moment',deepest.without,true):'')+
-    (first?label9('Weer gedekt',recovery?date(recovery):'Dit seizoen nog niet'):'')+
+    (first?label9('Weer op nul of hoger',recovery?date(recovery):'Dit seizoen nog niet'):'')+
     (p?row('Saldo aan het eind van het seizoen zonder dit voorstel',end.without,true)+row('Saldo aan het eind van het seizoen met dit voorstel',end.cash,true)+
        row('Verschil opgeteld t/m S'+year,end.delta,true):row('Bij afrekening',end.cash,true));
   }).join('')+

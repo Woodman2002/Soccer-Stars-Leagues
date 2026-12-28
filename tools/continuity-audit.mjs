@@ -15,6 +15,32 @@ export function observeContinuity({licence,competitions,finance,players,faciliti
   evidence.get(w.year).push(JSON.stringify({year:w.year,day:w.day,id:t.id,event,division:t.division,
    cash:t.cash,players:t.playerDue11||0,coach:t.salaryDue22||0,watch:t.watch11?.level||0,pending:!!t.pending22,...data}));
  }
+ // Match proceeds are already booked on entry. Capture the exact
+ // settlement of outstanding wages separately from the other daily flows.
+ const due46=t=>t&&!t.insolvent22&&(t.playerDue11||t.salaryDue22);
+ const state46=t=>({cash:t.cash,players:t.playerDue11||0,coach:t.salaryDue22||0,watch:t.watch11?.level||0});
+ if(deals?.match20){
+  const match=deals.match20;
+  deals.match20=function(world,f,teams){
+   const entries=[];
+   if(world===w&&f.prizes&&f.type!=='intl')for(const [i,team] of teams.entries()){
+    const t=w.teams[team.id];
+    if(f.prizes[i]>0&&due46(t))entries.push([t,{route:'prize',fixture:f.id,prize:f.prizes[i],before:state46(t)}]);
+   }
+   const result=match.apply(this,arguments);
+   for(const [t,data] of entries)evidence44(t,'wagePayment46',data);
+   return result;
+  };
+ }
+ if(deals?.openingRecovery45){
+  const open=deals.openingRecovery45;
+  deals.openingRecovery45=function(world,t){
+   const before=world===w&&t.cash>0&&due46(t)?state46(t):null;
+   const result=open.apply(this,arguments);
+   if(before)evidence44(t,'wagePayment46',{route:'opening',fixture:null,prize:0,before});
+   return result;
+  };
+ }
  function site(t){
   const g=t.site37;
   return {seats:g?.seats,rent:g?.rent42,service:g?.service42,exit:g?.exit44,right:g?.right42,

@@ -81,7 +81,13 @@ export function observePlayers44({international:I,youth:Y,deals:D,abroad:B,playe
  wrap(Y,'conclude',()=>{deciding=true},(ok,s,_,origin,p)=>{
   deciding=false;push('antwoord',p.id,origin.id,ok?p.school29?.[4]:null);
  });
- wrap(Y,'route42',null,(status,s,_,t,p,year,open,progress)=>push('route',p.id,t.id,p.age,open,status,progress.before,progress.after));
+ wrap(Y,'route42',(_,t,p)=>p.contact45,(status,contact,_,t,p,year,open,progress)=>{
+  push('route',p.id,t.id,p.age,open,status,progress.before,progress.after);
+  // Keep the observed enquiry separate from a bid or a new contract.
+  // Copy the IDs because a later licence decision may narrow the list.
+  if(contact)push('terugbellen',p.id,t.id,contact.clubs.slice(),contact.after||null,
+   p.contact45?.clubs.slice()||[],p.contact45?.after||null,status);
+ });
  wrap(Y,'graduate',(_,t,p)=>{
   if(p.school29&&!p.school29[4]&&p.free20!=null)push('vrij contract',p.id,t.id,P.overall(p));
  });

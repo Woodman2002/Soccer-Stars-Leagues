@@ -1670,7 +1670,7 @@ function responses42(w,outside=false){
   const p=w.teams[o.owner]?.roster.find(x=>x.id===o.id);
   if(p&&!p.loan&&!modWorldMarket.agreement14(w,p))current.add(p);
  }
- if(free.size)for(const p of w.free)if(free.has(p.id))current.add(p);
+ if(free.size)for(const p of w.free)if(free.has(p.id)&&!modWorldMarket.agreement14(w,p))current.add(p);
  for(const p of current){
   const tracking=w.follow28[p.id];if(!tracking)continue;
   const clubs=Object.keys(tracking).filter(id=>tracking[id]>=w.day&&(outside?modWorldAbroad.employer42(w,id):w.teams[id]));
@@ -2107,7 +2107,7 @@ function desks14(w,r,mid,humanId){
   }
   if(active&&w.free.length){
    const origin=LEAGUE[buyer.country],profile=specialist29[nowNeed.attr];
-   const market=w.free.filter(p=>!seen.has(p.id)),reference=modCorePlayers.valueFrom(build?.reference??nowNeed.q);
+   const market=w.free.filter(p=>!seen.has(p.id)&&!modWorldMarket.agreement14(w,p)),reference=modCorePlayers.valueFrom(build?.reference??nowNeed.q);
    const contacts=modCoreRandom.random(modCoreRandom.hash([w.seed,w.year,w.day,buyer.id,buyer.boss20?.id,'vrij'].join('/')));
    const plan=nowNeed.coverPlan;
    // Re-use part of today's finite list for affordable cover. A shortlist

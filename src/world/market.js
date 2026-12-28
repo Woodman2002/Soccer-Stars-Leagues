@@ -350,7 +350,12 @@ function endPre42(w,t){
  if(w.preBids42?.length)w.preBids42=w.preBids42.filter(x=>x.from!==t.id&&x.to!==t.id);
  if(!w.summer42?.length)return;
  w.summer42=w.summer42.filter(x=>{
-  if(x.from!==t.id&&x.to!==t.id)return true;
+  // The old employer owes neither a player nor a fee. The player
+  // signed his new contract directly and waits until its start date.
+  if(x.to!==t.id){
+   if(x.from===t.id)announce14(w,x,x.name+' komt vrij door het faillissement van '+t.name+'. Het voorcontract blijft gelden vanaf volgend seizoen.');
+   return true;
+  }
   announce14(w,x,'Het voorcontract van '+x.name+' vervalt door het faillissement van '+t.name+'. Het betaalde tekengeld blijft bij de speler.');
   return false;
  });
@@ -619,7 +624,7 @@ function shortlist(w){
   const p=choose(pool,r);
   items.push({owner:t.id,p,sort:Math.abs(modWorldRecruitment.signal42(w,p,t)-q-1)+r()*21});
  }
- for(const p of w.free)items.push({owner:'free',p,sort:Math.abs(modWorldRecruitment.signal42(w,p,null)-q)+r()*12});
+ for(const p of w.free)if(!agreement14(w,p))items.push({owner:'free',p,sort:Math.abs(modWorldRecruitment.signal42(w,p,null)-q)+r()*12});
  return items.sort((a,b)=>a.sort-b.sort).slice(0,35);
 }
 function locate(w,owner,id){const roster=owner==='free'?w.free:w.teams[owner]?.roster;return roster&&[roster,roster.find(p=>p.id===id)]}
@@ -1240,7 +1245,7 @@ function settleOffers(w){
    modWorldPrices.acceptance28(w,seller,p,me,o),o.bid,o.flags?.split):{min:0,ask:0};
   const reservation=x.min;
   if(seller&&!x.competition&&o.bid<x.min&&insult42(seller,o.bid,x.min)){
-   o.state='done';o.insult28=true;o.reason17='Het bod ligt voor deze club te ver onder de kosten van vervanging.';note(w,p.name+' · '+o.reason17);continue
+   o.state='done';o.insult28=true;o.reason17=modWorldDeals.noFieldRisk45(w,seller,p)?'De verkoper vindt je bod te laag.':'Het bod ligt voor deze club te ver onder de kosten van vervanging.';note(w,p.name+' · '+o.reason17);continue
   }
   if(o.bid<reservation){
    if(o.revised||o.accepted28){
@@ -1525,7 +1530,8 @@ function annual(w,positions={},humanId=w.unemployed20?null:w.club,coachClaims34,
   // Expiring contracts join the list after the annual review. Entrants
   // present at the season opening already spent this season searching.
   const years=w.year-(p.free20??=p.prior20?.year??w.year)+(p.prior20?0:1);
-  if(modWorldDeals.stop12(w,null,p,years)){
+  const next=!!agreement14(w,p)?.summer42;
+  if(modWorldDeals.stop12(w,null,p,next?0:years,next)){
    modWorldDeals.retire20(w,p);
    if(!p.life20?.outside)w.retired++;
    const office=w.teams[w.owner21?.active]?.desk42;

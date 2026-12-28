@@ -22,7 +22,7 @@ def fixtures(archive, folder):
     run(['node', '--input-type=module', '-e', """
 import {engine} from './tests/bundle.mjs';
 import {writeFileSync} from 'node:fs';
-const {world_career:C,world_market:M,world_deals:D,world_abroad:B}=await engine();
+const {world_career:C,world_licence:V,world_market:M,world_deals:D,world_abroad:B}=await engine();
 const sample=C.createWorld('c0',23901);
 const save=(kind,w)=>writeFileSync(process.argv[1]+'/'+kind+'.json',JSON.stringify({format:'ssl-backup-1',w}));
 sample.teams.c0.cash=500000;
@@ -51,6 +51,15 @@ save('interest',sample);sample.day=r.due;
 M.resolvePre42(sample);
 if(!M.agreement14(sample,p)?.summer42||!seller.roster.includes(p))throw Error('Geen bindend akkoord');
 save('signed',sample);
+const release=C.createWorld('c35',23901);release.day=86;
+const old=release.teams.c0,next=release.teams.c35,b=old.roster.find(a=>a.id==='p11iec7e-1');
+old.cash=-1e7;
+const q=B.contract42(release,next,null,b,3);
+const proposed=M.preBid42(release,next,old,b,{weekly:q.weekly,sign:q.fee,role:q.role,years:3});
+release.day=proposed.due;M.resolvePre42(release);
+for(const day of [91,98,105]){release.day=day;V.distress22(release)}
+if(!M.agreement14(release,b)?.summer42||!release.free.includes(b))throw Error('Akkoord is verloren');
+save('vrijgekomen',release);
 const wait=C.createWorld('c35',23901);wait.day=86;
 const home=wait.teams.c0,city=wait.teams.c35,candidate=home.roster.find(a=>a.id==='p10ofj4h-4');
 candidate.mood17.promise20={kind:'sale'};
@@ -87,6 +96,24 @@ def fits(page,tag,shots):
 
 
 def trial(browser,archive,folder,shots):
+    with install(browser,archive,touch=True) as page:
+        load(page,folder/'vrijgekomen.json','Manchester City')
+        page.set_viewport_size(dict(width=320,height=568))
+        page.set_default_timeout(25000)
+        market(page)
+        card=page.locator('article.bid17').filter(has_text='Bradley Dupont')
+        expect(card).to_contain_text('getekend')
+        card.locator('[data-act="bid:free:'+BRADLEY+'"]').tap()
+        expect(page.locator('#sheet')).to_contain_text('Zijn vorige club is failliet.')
+        expect(page.locator('#sheet [data-act^="pre42:"],#sheet [data-act^="makebid:"]')).to_have_count(0)
+        fits(page,'vrijgekomen-320',shots)
+        tap(page,'close')
+        tap(page,'tab:Menu')
+        tap(page,'go15:Selectie:')
+        page.locator('.sqForward14 summary').first.tap()
+        page.locator('.sqForward14 [data-act="bid:free:'+BRADLEY+'"]').first.tap()
+        expect(page.locator('#sheet')).to_contain_text('Hij sluit volgend seizoen aan')
+        print('OK dossier na faillissement van vorige club via markt en selectie bij de koper.',flush=True)
     with install(browser,archive,touch=True) as page:
         load(page,folder/'buyer.json')
         page.set_default_timeout(25000)

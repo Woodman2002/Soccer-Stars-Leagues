@@ -5,7 +5,7 @@ globalThis.window={addEventListener(){}};
 globalThis.matchMedia=()=>({matches:false,addEventListener(){}});
 globalThis.document={addEventListener(){},documentElement:{classList:{toggle(){}}}};
 globalThis.location=new URL('https://localhost/');
-const {world_career:C,world_market:M,world_deals:D,world_abroad:B,world_finance:F,world_loans:L}=await engine();
+const {world_career:C,world_licence:V,world_market:M,world_deals:D,world_abroad:B,world_finance:F,world_loans:L}=await engine();
 const {world_storage:S}=await engine('ui/game.js','ui/career.js');
 const original=C.createWorld('c0',23901);
 const fixture=()=>{
@@ -123,6 +123,36 @@ test('Een extern bod en een binnenlands bod krijgen dezelfde beslisdag en eindco
  assert.ok(S.validWorld(copy(w)));
  assert.equal(F.round9(balance-other.cash),off.sign);
  w.finished=true;assert.ok(S.validWorld(copy(w)));
- M.endPre42(w,s);assert.equal(M.agreement14(w,p),null);
+ M.endPre42(w,s);assert.equal(M.agreement14(w,p).to,other.id);
+ M.endPre42(w,other);assert.equal(M.agreement14(w,p),null);
  assert.equal(F.round9(balance-other.cash),off.sign);
+});
+test('Failliete oude club kan een getekende afspraak niet opzeggen. Alleen met een bewijs van vrijgave is de tussenstand geldig',()=>{
+ const {w,s,t,p}=fixture(),bid=offer(w,t,p);
+ const balance=t.cash,reply=M.preBid42(w,t,s,p,bid);
+ w.day=reply.due;M.resolvePre42(w);
+ const pact=copy(M.agreement14(w,p));
+ s.cash=-1e7;
+ for(w.day=91;w.day<=105;w.day+=7)V.distress22(w);
+ w.day=105;
+ assert.ok(s.insolvent22);assert.ok(w.free.includes(p));
+ assert.deepEqual(copy(M.agreement14(w,p)),pact);
+ assert.equal(t.cash,balance-bid.sign);
+ assert.equal(M.summers42(w,t).weekly,bid.weekly);
+ assert.ok(S.validWorld(copy(w)));
+ for(const field of ['club','year','exit42']){
+  const broken=copy(w);
+  delete broken.free.find(x=>x.id===p.id).prior20[field];
+  assert.ok(!S.validWorld(broken),field);
+ }
+ const broken=copy(w);
+ broken.estates22[0].released11=[];
+ assert.ok(!S.validWorld(broken));
+ const another=B.employer42(w,'extGER'),d={weekly:1,fee:0,years:1,role:2,willing:true};
+ assert.ok(!B.signFree42(w,another,p,d));
+ assert.ok(!M.tender28(w,{buyer:'c2',owner:'free',id:p.id,year:w.year,until:w.day,fee:0,deal:d}));
+ w.year++;w.day=0;
+ M.arrivePre42(w);M.arrivePre42(w);
+ assert.equal(t.roster.filter(x=>x.id===p.id).length,1);assert.equal(p.week17,bid.weekly);
+ assert.equal(t.cash,balance-bid.sign);assert.ok(!w.free.includes(p));
 });

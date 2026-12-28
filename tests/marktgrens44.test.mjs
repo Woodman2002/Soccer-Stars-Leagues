@@ -75,7 +75,7 @@ test('Een vrije speler kan twee dagen later van werkgever veranderen, mits de ni
  assert.equal(second.cash,secondCash-775-2);
  assert.equal(p.week17,.79);assert.equal(w.moves,2);
 });
-test('Een betaalde voorovereenkomst vervalt bij pensioen of verlies van een werkgever, één keer zonder restitutie',async context=>{
+test('Een voorcontract overleeft het faillissement van de oude club. Bij pensioen of wegvallen van de nieuwe club vervalt het zonder restitutie',async context=>{
  const dir=mkdtempSync('dist/marktgrens44-');
  context.after(()=>rmSync(dir,{recursive:true}));
  for(const why of ['pensioen','oud','nieuw']){
@@ -98,16 +98,25 @@ test('Een betaalde voorovereenkomst vervalt bij pensioen of verlies van een werk
    const failed=why==='oud'?s:t;
    failed.insolvent22=true;
    market.endPre42(w,failed);market.endPre42(w,failed);
+   if(why==='oud'){
+    assert.equal(market.agreement14(w,p).to,t.id);
+    observer.flush();
+    s.roster.splice(s.roster.indexOf(p),1);
+    p.prior20={club:s.id,year:w.year,exit42:'insolvent'};p.contract=0;w.free.push(p);
+    w.year++;w.day=0;
+    market.arrivePre42(w);market.arrivePre42(w);
+   }
   }
   observer.close('einde');
   assert.equal(t.cash,cash-quote.fee);
-  assert.equal(t.roster.includes(p),false);
+  assert.equal(t.roster.includes(p),why==='oud');
   assert.equal(market.agreement14(w,p),null);
   assert.equal(market.summers42(w,t).weekly,0);
  }
  const rows=[1,2].flatMap(n=>gunzipSync(readFileSync(dir+'/season-'+n+'-events.jsonl.gz')).toString().trim().split('\n').map(JSON.parse));
  assert.equal(rows.filter(e=>e.event==='pre-decision'&&e.winner==='c35').length,3);
- assert.equal(rows.filter(e=>e.event==='pre-cancel44').length,2);
+ assert.equal(rows.filter(e=>e.event==='pre-cancel44').length,1);
+ assert.equal(rows.filter(e=>e.event==='pre-arrival'&&e.why==='registered').length,1);
  assert.equal(rows.filter(e=>e.event==='pre-arrival'&&e.why==='retired').length,1);
 });
 test('Een geldige latere concurrent kan winnen tot de echte beslisdag bij beide technische volgordes',async()=>{

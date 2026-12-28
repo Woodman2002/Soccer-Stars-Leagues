@@ -1,4 +1,4 @@
-# Zelf beslissen in Soccer Stars Leagues 2.45.3
+# Zelf beslissen in Soccer Stars Leagues 2.46
 
 ## Welke rol heb ik?
 
@@ -30,15 +30,35 @@ Vóór de inschrijving mag het bestuur al rekenen op inkomsten uit deelname. De 
 
 **Sponsor** en **Prijzen** openen andere keuzes. Een hoge prijs kan publiek kosten. Een hoger sponsorbod vragen kan de deal in gevaar brengen. Je kunt ook uitgaven uitstellen of iemand verkopen. Bij **Eigendom → Organisatie** kun je voor één jaar toestemming geven om na de laatste betaling bij geldnood een voorziening te verkopen. Dat kan zelfs het stadion zijn. Tot de afrekening kun je de toestemming weer intrekken. Zonder toestemming slaat je bestuur deze vrijwillige verkoop over.
 
+## Moet ik iets doen voor de licentiezitting?
+
+Je licentie is de toestemming om mee te doen. Bij **Geld → Toezicht** zie je bovenaan hoe je club ervoor staat. De beoordeling gaat automatisch. Je hoeft geen formulier in te vullen en kunt gewoon doorspelen.
+
+- Bij **Roodstand gedekt** verwacht de bank dat je de komende rekeningen kunt betalen. Rood staan kost wel rente. Bij **Bedragen en betaaldata** kun je zien waar het geld vandaan komt.
+- Bij **Loonachterstand** is een betaaldag al voorbij. Zodra de club geld beschikbaar heeft, betaalt ze het openstaande loon. Je kunt bijvoorbeeld een speler verkopen of een goedkoper contract proberen af te spreken. Als trainer beslist het bestuur over lenen. Als eigenaar met zeggenschap kun je een aanbod zelf bekijken. Bekijk de kosten voordat je tekent.
+- Bij een **herstelplan** staat er welke uitgaven nog mogen. Ook een eerste profcontract voor een eigen jeugdspeler moet wachten. Bij een **transferverbod** mag je wel verkopen. Heeft de bond al punten afgetrokken, dan krijg je die door betaling niet terug.
+
+Een **streefdatum** is het doel van het plan. Je kunt eerder herstellen. De maatregel stopt ook niet vanzelf op die datum. Een **nieuwe beoordeling** is de dag waarop de bond je club opnieuw bekijkt. Kijk in de kalender en tik op de afspraak om naar Toezicht te gaan. Bij de jaarafsluiting beslist de bond over het volgende seizoen.
+
 ## Een speler vertrekt
 
 Kijk bij **Selectie → Planning → Inschrijving** wie op tijd inzetbaar is. Je kunt bijvoorbeeld eerder verlengen, zelf opleiden, iemand huren, een transfervrije speler benaderen, een transfersom bieden of een andere opstelling proberen. Een speler kan weigeren. Een andere club kan hem voor zijn. Een gratis overstap kost nog steeds salaris en soms tekengeld.
 
 Onder **Scouting** en **Transfers** staan gevolgde jeugdspelers apart van profs. Ook een jeugdspeler buiten de acht landen kan op je lijst staan. Als twee van je clubs voor hetzelfde talent worden uitgenodigd, kun je per club beslissen. De speler kiest uiteindelijk zelf.
 
+Is de inschrijving definitief mislukt, kijk dan in **Selectie → Contracten**. Een speler die je nu niet meer kunt opstellen, kan volgend jaar alsnog belangrijk zijn. Let op de einddatum en een eventuele optie. Bij het aanbieden bepaal je zelf de vraagprijs. Bij een uitgestelde koop is het geld pas bij de overstap beschikbaar.
+
+Heb je al een voorcontract getekend met iemand die door het faillissement van zijn oude club vrijkomt, dan sluit hij aan op de afgesproken datum. Je betaalt zijn tekengeld één keer en zijn nieuwe loon vanaf de aansluiting. Stopt hij met voetballen of gaat jouw eigen club failliet, dan kun je het tekengeld kwijtraken.
+
 ## De speler tekent nog niet
 
 Kijk bij een eerste profcontract of voorcontract naar de verwachte speeltijd. Bij dezelfde rol en looptijd zie je het eerdere voorstel van jouw club als de speler dat dit seizoen heeft afgewezen of heeft besloten te wachten. Je kunt zelf opnieuw bieden, de looptijd veranderen of eerst een andere speler benaderen. Meer loon garandeert geen handtekening. Een speler die uitzicht wil op een basisplaats kan blijven twijfelen.
+
+## Een jeugdspeler wacht op de Champions League
+
+Open **Scouting → Jeugd** en bekijk zijn dossier. Wil hij zekerheid over plaatsing en kun je een contract betalen, dan kun je in de laatste transferperiode **Belangstelling doorgeven**. Je legt nog niets vast.
+
+Krijgt je club een ticket en kan hij nog in opleiding blijven, kijk dan op de eerste dag van het nieuwe seizoen opnieuw. Je kunt een voorstel doen of ervan afzien. Andere clubs mogen ook bieden. De speler kan alsnog weigeren.
 
 ## Ik wil mijn eigen speelwijze proberen
 
@@ -67,6 +87,8 @@ Dat geldt ook voor je jeugdspelers. Leg je een eerste profcontract voor, dan kan
 ## Kan ik na een achterstand weer zelf kiezen?
 
 Zodra je daadwerkelijk hebt betaald, kan de bond beperkingen opheffen. Kijk daarna opnieuw welke afspraken je kunt maken of beëindigen. Een verwachte verkoop is nog geen ontvangst. Een eerder opgelegde puntenstraf blijft staan.
+
+Je hoeft achterstallig loon niet zelf over te boeken. Zo betaalt de club met ontvangen bekergeld eerst de wedstrijdpremies en gebruikt ze het beschikbare geld voor openstaande lonen. Blijft er schuld over, dan kan de bond je nog steeds beperkingen opleggen.
 
 ## Wat als ik te weinig spelers heb?
 

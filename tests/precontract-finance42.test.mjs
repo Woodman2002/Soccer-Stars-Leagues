@@ -146,6 +146,9 @@ test('Werkelijke overeenkomst en nieuwe registratie. Het tekenbedrag wordt één
  same(F.budgetForecast(w,b).weekly,annual);
  const fail=structuredClone(w),other=fail.teams[b.id];
  M.endPre42(fail,fail.teams[s.id]);
+ same(F.wagePlan10(fail,other).weekly,annual+bid.weekly);
+ same(other.cash,50000-sign);
+ M.endPre42(fail,other);
  same(F.wagePlan10(fail,other).weekly,annual);
  same(other.cash,50000-sign);
  same(other.flows.fees,sign);

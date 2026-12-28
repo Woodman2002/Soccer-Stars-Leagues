@@ -34,3 +34,7 @@ De proeven betreffen onafhankelijke beslissingen of speeldagen. Een aangeboden e
 De afwegingen in X89 tot en met X93 raken 3.10, 3.12 tot en met 3.14 en 6.01 tot en met 6.10. Een dalende club kan te maken krijgen met onvoldoende fitte spelers én terugbetalingen aan abonnees. Een kort contract kan verlies beperken. Een bestuur kan de goedkoopste kandidaat sportief onvoldoende vinden. Bij Moreirense kwamen de jeugdspeler, het werkelijk gekozen contract en een te duur alternatief elk uit dezelfde oorspronkelijke ochtend. Een club kan nog steeds onvoldoende spelers vinden. Geen van de dertien eerdere uitslagen wordt vervangen.
 
 Bij Porto bleef de lage afkoopsom van Díaz geldig. Ook met een waardering die de doorverkoopruimte meeweegt kan een bestuur voor een lagere prijs kiezen. De verandering betreft de prijsinformatie waarover iedere partij kan beschikken en het afwegen van het risico. Clubnaam, historische rang en later succes geven geen voordeel.
+
+## Hercontrole op 2.46
+
+Voor 3.08, 3.12, 3.14 en 6.01–6.10 is geprobeerd een noodverkoop te onderhandelen, een bezettingsrisico te behouden, een uitgestelde overeenkomst te innen en een talent na een licentiebeslissing opnieuw te bereiken. Heist kon een speler met een doorlopend contract behouden. Bij TOP Oss bleef een achterstand bij de verkoper open. Bij de opleiding kan buiten de eerdere belangstellenden ook een andere bevoegde club bieden. De voorbeelden onder X96–X101 zijn vastgelegde beslissingen op kopieën. Welke keuze in de carrière zelf daadwerkelijk wordt gemaakt, blijft vrij.

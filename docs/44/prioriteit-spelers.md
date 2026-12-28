@@ -65,3 +65,7 @@ De laatste rij van V5 is opnieuw gecontroleerd op dezelfde 656 leerlingen en dez
 ## Plaats voor talent bij een kleine selectie
 
 De extra proef op 2.45.3 raakt 4.06 en 4.07. Bij Moreirense stopten drie spelers na S2 en ging een vierde naar Vizela. In de bewaarde S3 bleef de club na langdurig letsel met vier inzetbare profs zitten. In een nieuwe beoordeling van dag 35 op dezelfde gegevens past André Coelho uit de eigen opleiding voor €68 per week binnen de financiële toets. De club vindt zijn bijdrage onvoldoende en tekent een transfervrije speler. De aanvulling beoordeelt het risico op terugbetaling van al verkochte seizoenkaarten en toetst een kort contract met andere voorwaarden. De jeugdspeler krijgt geen voorrang en geen kunstmatige loopbaan. De afzonderlijke proef bewijst dat beide routes openstaan. Hoe vaak talenten doorstromen, vrij worden of stoppen, blijft aan de volledige nieuwe carrière.
+
+## Wachten op plaatsing in 2.46
+
+Voor 4.03, 4.06 en 4.09 is de stap tussen opleiding en profvoetbal rond de licentiezitting aangepast. Zie X101 en terugbellen45 voor twee bewaarde ochtenden per speler en de twee herberekende openingen met belangstelling. Via de geldige jeugdroute kan een buitenlandse leerling ook gewoon tekenen. Leeftijd, scouting, budget, persoonlijke eisen en de mogelijkheid ander werk te kiezen blijven gelden.

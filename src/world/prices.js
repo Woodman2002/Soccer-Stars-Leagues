@@ -241,7 +241,12 @@ function terms28(w,club,p,resale=0,buyer=null,pos=position(w,club,p)){
  }
  coverList.sort((a,b)=>b-a);
  const best=starter?(coverList[4]??coverList.at(-1)??r):(coverList[0]??r);
- const gap=Math.max(0,r-best),need=Math.max(0,cover.value);
+ // Do not charge a replacement or treat the deadline as a sporting
+ // emergency when the right ends before the club can field him again.
+ // His reputation, market value, pay, and personal terms still matter.
+ const idle=modWorldDeals.noFieldRisk45(w,club,p);
+ const coverValue=idle?0:cover.value;
+ const gap=idle?0:Math.max(0,r-best),need=Math.max(0,coverValue);
  const roleWeight=unit28((role+Number(starter)*3)/10);
  const affinity=bond28(w,club,buyer);
  const time=modWorldMarket.windowOpen(w)?1/(1+Math.max(0,(w.day<=26?26:end16(w))-w.day)):0;
@@ -250,7 +255,7 @@ function terms28(w,club,p,resale=0,buyer=null,pos=position(w,club,p)){
  const want=Number((p.mood17?.state===3||p.mood17?.request==='Transfer')||listed||surplus);
  const retention=(gap+need+Number(p.icon20===club.id)*4)*roleWeight*(.45+plan.ambition);
  const alternatives=coverList.filter(level=>level>=r-plan.rotation*5).length;
- const shortage=unit28((gap+need)/(1+alternatives)+Math.max(0,d.pressure));
+ const shortage=idle?0:unit28((gap+need)/(1+alternatives)+Math.max(0,d.pressure));
  const risk=retention*(1+time*shortage*(1+plan.insight))*(1-distress*plan.finance);
  // The reputational cost of breaking the promise can change a veto,
  // without discounting the replacement cost used in the market price.
@@ -259,13 +264,13 @@ function terms28(w,club,p,resale=0,buyer=null,pos=position(w,club,p)){
  const replace=loss&&clause28(p)===Infinity&&!modWorldDeals.recoverySale11(w,club);
  const outlook=talent?Math.log1p(growth*.08*term*plan.youth):0;
  const saving=modCorePlayers.wage(p)*52/Math.max(1,modCorePlayers.valueFrom(r));
- const spare=unit28(coverList.length-4-(d.needSubs||0)-(d.rest||0)-(d.future||0));
+ const spare=idle?0:unit28(coverList.length-4-(d.needSubs||0)-(d.rest||0)-(d.future||0));
  const displaced=starter?0:spare*unit28(alternatives-4)*(1-roleWeight);
  const expiry=1/(1+term+Math.max(0,growth)*plan.youth);
  const exposure=time*displaced*(plan.finance+distress)*(1-b.patience+plan.insight);
  const payrollRisk=Math.log1p(saving)*(1+Math.max(0,-d.wageRoom||0)/(1+modCorePlayers.wage(p)));
  const missedSale=exposure*(payrollRisk+expiry*(1+Number(p.mood17?.state>=2)));
- const urgency=want*(plan.finance*Math.log1p(Math.max(0,-cover.value))+.55*Number((p.mood17?.state===3||p.mood17?.request==='Transfer')));
+ const urgency=want*(plan.finance*Math.log1p(Math.max(0,-coverValue))+.55*Number((p.mood17?.state===3||p.mood17?.request==='Transfer')));
  const relief=listed&&pressure>0?Math.log1p(52*modCorePlayers.wage(p)/Math.max(1,modCorePlayers.valueFrom(r)))*distress*plan.finance:0;
  // Time on the market without a buyer can move a distressed board's
  // valuation. Recompute from the current quote, never compound discounts.

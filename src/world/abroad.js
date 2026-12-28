@@ -801,7 +801,7 @@ function buyers42(w){
  // discuss a summer contract when the same legal period has opened.
  // The older, conditional expression of interest remains available.
  const clubs=[...Object.values(w.teams),...schools];
- const pool=w.free.map(p=>({seller:null,p}));
+ const pool=w.free.filter(p=>!modWorldMarket.agreement14(w,p)).map(p=>({seller:null,p}));
  for(const seller of clubs)if(!seller.insolvent22)for(const p of seller.roster){
   if(p.young42||p.loan||!(p.contract>0)||modWorldMarket.agreement14(w,p))continue;
   if(!open&&!(seller.outside42&&p.contract===1)&&!modWorldMarket.preOpen42(w,p))continue;
@@ -972,7 +972,7 @@ function candidate42(w,t,seller,p,report,need,fit,policy,reserve,pledges){
 // Free agents can compete on the same tender as a local buyer without
 // a transfer fee. Only the employer pays the signing fee and wages.
 function freeOffer42(w,t,p,x){
- if(!t?.outside42||x.owner!=='free'||x.fee!==0||!p||p.loan||w.finished||!x.deal||w.year!==x.year||w.day>x.until)return;
+ if(!t?.outside42||x.owner!=='free'||x.fee!==0||!p||p.loan||modWorldMarket.agreement14(w,p)||w.finished||!x.deal||w.year!==x.year||w.day>x.until)return;
  const D=modWorldDeals,d=x.deal;
  if(!(d.weekly>0&&d.weekly<=100000)||!Number.isSafeInteger(d.fee)||d.fee<0||!canHire42(w,t,d))return;
  const q=D.negotiate20(w,t,p,D.proposal(w,t,p,null,d.years,d.role,'standalone'),{sign28:d.fee});
@@ -984,7 +984,7 @@ function freeOffer42(w,t,p,x){
  return {buyer:t,best,score:modWorldRecruitment.preference9(t,best),row:x};
 }
 function signFree42(w,t,p,deal){
- if(!w.free.includes(p)||!t.outside42||!canHire42(w,t,deal))return false;
+ if(!w.free.includes(p)||modWorldMarket.agreement14(w,p)||!t.outside42||!canHire42(w,t,deal))return false;
  w.free.splice(w.free.indexOf(p),1);
  t.cash=round(t.cash-deal.fee);t.fees42=round((t.fees42||0)+deal.fee);
  modWorldFinance.splitPastWages(w,null,0,t,deal.weekly);

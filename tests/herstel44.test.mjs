@@ -185,7 +185,7 @@ test('Het toezichtscherm geeft de eerste kritieke dag en beide kasramingen, ook 
  const w=structuredClone(sample),t=w.teams.c32;
  t.cash=-3;t.roster.length=4;
  const original=JSON.stringify(t),html=L.clubReport11(w,t);
- assert.match(html,/Eerste verwachte tekort/);
+ assert.match(html,/Eerste minstand in de raming/);
  assert.match(html,/S1 · dag 0/);
  assert.match(html,/zonder deelname .*met deelname/);
  assert.match(html,/Herstelmogelijkheden/);

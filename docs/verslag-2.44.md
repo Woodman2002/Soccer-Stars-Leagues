@@ -1,4 +1,4 @@
-# Herkomst en controle van Soccer Stars Leagues 2.45.3
+# Herkomst en controle van Soccer Stars Leagues 2.46
 
 [Zelf beslissen in het spel](keuzes-2.44.md) beschrijft de spelerskant. Deze tekst is bedoeld voor iemand die bedragen, beslissingen of de overdracht wil nalopen.
 
@@ -17,6 +17,8 @@ Poging negen op bc06e89 bereikte de opening van seizoen 3. De controle op de opg
 Poging tien op 68e9785 eindigde na de opening van seizoen 4. Zie de drie afsluitingen, de bewaarde ochtend op S4 dag 6 en de 6.836 afzonderlijk bewaarde uitslagen in poging10. De oude afkoopprijs woog onvoldoende mee bij een nieuwe aankoop. Bij een tekort aan fitte spelers onderschatte de begroting bovendien het verlies op seizoenkaarten en miste de club een betaalbaar alternatief. De correcties in 2.45.3 zijn afzonderlijk herhaald met eerdere biedingen en de stand van Moreirense op S3 dag 35. De uitkomst van de eerdere loopbaan verandert daarmee niet. De nieuwe toetsing staat in X89 en volgende.
 
 De test start nadat alle uitvoerbare controles op de nieuwe installatie zijn afgerond en `main` op GitHub en de lokale geteste revisie dezelfde commit hebben. De controle staat in `controles/github-start.txt`. Geen van de tien gestopte pogingen levert een stand, speler of uitslag aan een latere carrière.
+
+Poging elf op a07294c omvatte vijf complete seizoenen, met 11.480 uitslagen en 1.360 gecontroleerde clubboeken. De eerste ochtend van seizoen 6 staat in de opgeslagen wereld. Het laatste afzonderlijke herstelpunt is S6 dag 10. De verkoopafweging van niet-ingeschreven clubs, loonbetaling uit bekerprijzen en het voorcontract van De Santis zijn op afzonderlijke kopieën onderzocht. Ook de late belangstelling voor Shane Quinn krijgt een eigen tegenproef. Zie X96–X101, `poging11` en `controles/verkoop45`. De ochtenden blijven apart van de nieuwe carrière.
 
 ## Vóór de eindproef
 
@@ -92,7 +94,7 @@ for y in {1..10}; do
 done
 python3 tools/biedhistorie44.py
 python3 tools/verslag44.py
-python3 tools/rapporttest44.py ../Soccer-Stars-Leagues-2.45.3-Onderzoek.html
+python3 tools/rapporttest44.py ../Soccer-Stars-Leagues-2.46-Onderzoek.html
 ```
 
 Voor de zelfstandige HTML-uitgave gebruikt het project Python, Pandoc en de sjablonen in `tools/verslag44.*`. Het resultaat kan lokaal worden geopend. CSV-bestanden gebruiken een puntkomma als scheidingsteken. Afzonderlijke tabellen worden pas bij openen door de browser uitgepakt. De mobiele controle gebruikt Chromium en Playwright met aanraakbediening.
@@ -102,3 +104,7 @@ Voor de zelfstandige HTML-uitgave gebruikt het project Python, Pandoc en de sjab
 Een betaalrisico in het marktlog hoort bij de datum van afweging. Bij jeugd is de antwoorddatum vaak later. De koppeling in marktgevolgen44 gebruikt de laatste geldige bieding en controleert het antwoord en de ondertekening. Bij iedere nieuwe toets na een afwijzing bevat het spelerslog ook de toen geldende loonindicatie. Een sportief positief oordeel over een jeugdspeler onder de 70 is afzonderlijk zichtbaar om een latere financiële afweging te kunnen verklaren.
 
 De dagstand in het financiële dagboek hoort bij het einde van de dagelijkse spelhandelingen. De eerdere zitting blijft afzonderlijk geregistreerd voor clubs met een probleem. Een herstelde club kan diezelfde dag nog een verkoop of andere boeking hebben. De sluiting van het jaar en de opening erna zijn afzonderlijke meetmomenten. De cijfers van de zes afgebroken proeven staan los van de uiteindelijke cijfers. Onder meer waarnemerkopie44, herstelcasus44 en jeugddruk44 gebruiken momentopnamen uit de vijfde poging. De vergelijking van de jeugdbiedingen en voorcontracten na een weigering gebruikt de zesde poging.
+
+### Licenties in 2.46
+
+De controle van de spelwerking na poging elf is gevolgd door een volledige controle van de samengevoegde versie. De interne tussenbouw 2.45.4 is geen afzonderlijke carrière. De wijzigingen daartussen zijn beperkt tot de bediening, teksten, vormgeving, tests, documentatie en het versienummer. De bouwbestanden voor wereld en wedstrijden hebben dezelfde SHA-256. Zie X102–105 voor de toetsbare verschillen op het scherm. De browserproef controleert onder meer twee samenvallende maatregelen en de route vanaf de agenda bij verschillende schermformaten. De proeven meten geen leesbegrip bij echte spelers.

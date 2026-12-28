@@ -22,14 +22,14 @@ def check(p):
         split=p.locator('.project37 .siteLine b span').evaluate_all("""nodes=>nodes.filter(n=>n.getClientRects().length>1).map(n=>n.innerText)""")
         assert not split,split
 
-def load(p,backup):
+def load(p,backup,club='PSV'):
     p.set_default_timeout(10000)
     p.on('pageerror',lambda e: print('ERROR',e,flush=True))
     with p.expect_file_chooser() as picker:
         click(p,'import')
     picker.value.set_files(backup)
     p.locator('.hero31 [data-act^="load:"]').click()
-    expect(p.locator('.bar15')).to_contain_text('PSV')
+    expect(p.locator('.bar15')).to_contain_text(club)
 
 def menu(p):
     click(p,'tab:Menu')

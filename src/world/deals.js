@@ -264,6 +264,9 @@ function match20(w,f,teams,played){
    continue
   }
   const club=w.teams[t.id];if(!club)continue;
+  // A real cup or European payout arrived after today's payroll. The
+  // match bonuses have already been posted, also for the other side.
+  if(f.prizes?.[i]>0)clearArrears11(w,club);
   modWorldCoachMarket.match22(w,club,teams[1-i],f,i,played);
   const r=g.clubs[t.id]??={w:0,d:0,l:0,gf:0,ga:0};r[win?'w':loss?'l':'d']++;r.gf+=f.sc[i];r.ga+=f.sc[1-i];
   if((f.type==='league'||f.type==='wait')&&!f.forfeit14&&club.roster.length){
@@ -296,11 +299,23 @@ function post20(t,kind,amount){
 }
 // Only realised proceeds can cure arrears. An offer, add-on or future
 // instalment is never used for paying a wage early.
-function clearArrears11(w,t){
+function clearArrears11(w,t,opening=false){
  if(!t||t.insolvent22)return;
  if(t.playerDue11)modWorldFinance.settlePlayers11(w,t);
  if(t.salaryDue22)settleSalary22(w,t);
- modWorldLicence.recheck44(w,t);
+ const message=modWorldLicence.recheck44(w,t);
+ // The morning desk already delivers its own notice via dutyNews.
+ if(message&&!opening&&(controls42(w,t)||w.owner21?.portfolio?.[t.id]))modWorldMarket.note(w,message);
+ return message;
+}
+// A restored pre-market desk can still hold yesterday's net proceeds.
+// Pay only due claims. An open severance proposal remains a reservation.
+function openingRecovery45(w,t){
+ if(t.cash>0&&!t.insolvent22&&(t.playerDue11||t.salaryDue22)){
+  if(t.bank10?.year!==w.year||t.bank10.day!==w.day)modWorldFinance.accrue10(w,t);
+  return clearArrears11(w,t,true);
+ }
+ return modWorldLicence.recheck44(w,t);
 }
 function bill20(w,day){
  const g=w.globe20;if(!g)return;
@@ -1296,8 +1311,25 @@ function canRelease11(w,t,p){
  return !!t&&!t.insolvent22&&!!p&&!p.loan&&p.coverSlot==null&&p.contract>0&&
   t.roster.includes(p)&&!modWorldMarket.agreement14(w,p)
 }
+// A closed registration is distinct from a quiet week or a cup draw
+// still to come. Check the real calendar as well as the admission flag.
+function noFixtures45(w,t){
+ if(w.finished||w.custom||!t?.pending22||t.outside42||t.insolvent22||
+    (w.registered42!==w.year&&t.founded21?.wait42!==w.year))return false;
+ return !modWorldRecruitment.fixtures14(w,t).some(f=>!f.sc&&!f.withdrawn22&&
+  f.day>=w.day&&(f.h===t.id||f.a===t.id));
+}
+function noFieldRisk45(w,t,p){
+ return p?.contract===1&&!p.terms20?.extend&&noFixtures45(w,t)&&canRelease11(w,t,p);
+}
 function releaseRisk42(w,t,p,departures){
  const later=modWorldMarket.deferred14(w,t.id);
+ if(noFixtures45(w,t)){
+  const next=modWorldRecruitment.entryGroup43(w,t,1);
+  const available=next.filter(x=>x.id!==p.id&&!departures?.has(x.id)).length;
+  return {later,available,short:Math.max(0,5-available),next45:true,
+   expires45:noFieldRisk45(w,t,p),option45:p.contract===1&&!!p.terms20?.extend};
+ }
  let available=later?modWorldRecruitment.handover42(w,t,164,p,departures):0;
  if(later)return {later,available,short:Math.max(0,5-available)};
  for(const x of t.roster){
@@ -1313,6 +1345,9 @@ function combinedSale42(w,t,p,departures){
  const offer=departures?.get?.(p.id)?.best;
  if(controls42(w,t)||offer&&offer.fee>=modWorldPrices.clause28(p))return true;
  const gap=releaseRisk42(w,t,p,departures);
+ // Zero exposure cannot require a positive appetite for sporting risk.
+ // The buyer, the contract and the actual fee still need approval.
+ if(gap.expires45)return true;
  // A team may still have seven for today's match but be selling
  // one of the last five signed for registration. A player already
  // leaving in summer cannot create this second loss.
@@ -1341,6 +1376,8 @@ function combinedSale42(w,t,p,departures){
  const urgency=1/(1+time/7);
  // Losing one of two substitutes is a smaller exposure than losing
  // the last one. Only the current marginal decision is priced here.
+ // Only a right that could actually survive until the next entry
+ // can cost this club a place. Keep a live extension option at risk.
  const cover=gap.available>=7?0:gap.short||b.immediate/(gap.available-4);
  const pressure=forward+cover*(urgency+b.ambition+b.patience*(1-b.risk));
  const promised=offer&&p.terms20?.step42===true&&modWorldPrices.stepUp42(w,t,departures.get(p.id).buyer);
@@ -1365,7 +1402,7 @@ function sellerOpen11(w,t,p,buyer=null){
  if(controls42(w,t)||p.exit20||Number.isFinite(modWorldPrices.clause28(p)))return true;
  if(p.terms20?.step42===true&&modWorldPrices.stepUp42(w,t,buyer))return true;
  if(t.roster.length<=5&&!combinedSale42(w,t,p))return false;
- if(recoverySale11(w,t))return true;
+ if(noFieldRisk45(w,t,p)||recoverySale11(w,t))return true;
  const d=modWorldMarket.deferred14(w,t.id)?modWorldRecruitment.opening14(w,t):modWorldRecruitment.view14(w,t),plan=d.plan;
  const willing=p.mood17?.request==='Transfer'||p.mood17?.state===3||p.available20===w.year;
  const timing=w.finished?0:unitWindow14(w);
@@ -1416,7 +1453,7 @@ function listForRecovery11(w,t){
   const saving=wage(p)*weeks,ask=modWorldPrices.askingPrice(w,t,p);
   const silence=listingAge43(w,t,p)/(1+liveInterest42(w,t,p).length);
   const price=ask/(1+silence/(1+26*b.patience));
-  const importance=Math.max(0,decision.contribution)+(decision.starter?b.ambition*5:0)+Math.max(0,potential12(w,t,p).estimate-overall(p))*b.youth*(p.age<24?.6:0);
+  const importance=noFieldRisk45(w,t,p)?0:Math.max(0,decision.contribution)+(decision.starter?b.ambition*5:0)+Math.max(0,potential12(w,t,p).estimate-overall(p))*b.youth*(p.age<24?.6:0);
   const benefit=Math.min(price,gap)+Math.min(saving,exposed)*(1+b.finance);
   candidates.push({p,price,saving,score:benefit/(1+importance*(1+b.risk))})
  }
@@ -5347,5 +5384,5 @@ function needsScore(p,need){
 }
 const feeEstimate=(p,owner)=>owner==='free'?0:value(p);
 
-return {cashPledge45,netRoom44,listingAge43,clauseAmounts42,promotionOffer42,declinedStep42,keptStep42,horizons42,continuity42,previous42,freeReview42,comparison42,shareholderDay42,invest42,releaseRisk42,combinedSale42,liveInterest42,loanSearch42,takeover42,sellControl42,opening42,bid42,response42,office42,world42,controls42,playedLevel42,package42,ageRivalries41,league41,europe41,validateTerms21,stockMark22,payCoach21,creditCoach40,interimContract22,accrual10,dueSalary10,mandate21,agent28,expected25,brief24,closeCouncil24,councilDay24,experience24,evidence24,potential12,outlook44,confidence12,issue11,movement11,labourSurvey11,portion11,payDay11,canRelease11,recoverySale11,sellerOpen11,coachPermit11,renewPermit11,listForRecovery11,shareQuote22,stake22,settleSalary22,ownerDesk22,ownerDay22,extendCoach22,relations21,seasonStats21,awards21,planWindow20,renewPlan20,retention20,options20,negotiate20,spread20,due20,rent20,news20,roll20,post20,day20,season20,init20,openingBoard42,match20,board20,vision20,boardCheck20,life20,staff20,year20,equityResult21,private21,payPrivate21,syncCareer21,initCareer21,receivedSalary10,nextSalary10,salaryGuide10,applicant10,peakExtras10,wageBase21,managerCost21,payroll21,draftCoach21,managerExit21,canTalk21,questions21,moneyTerms21,coachDeal21,careerSupport21,topics21,roomMsg21,askChair21,checkChair21,careerDay21,settlementCareer21,startCareer21,character20,persona20,financial20,record20,retire20,log20,cycle12,instructionDay42,outsideDay42,estimate12,practice12,develop12,stop12,grow20,rival20,rivalry20,contractQuote,feeEstimate,needsScore,recordDeal,resaleProfit45,resaleShare,reset17,rotation17,proposal,init17,initialWage12,sign17,aiDeal,playTime,track17,fitRole,roles17,states17,target17,base17,rate17,trait17,euros17,outlook,openingOwner21,owner21,ownerOnly21,ownerMatch21,validOwner21,netOwner21,linked21,ownerValue21,tradeOwner21,ownerDividend21,ownerFund21,foundOwner21,directionOwner21,ownerStrategy21,withinOwner21,ownerCandidates21,offerOwner21,ownerDismiss21,ownerSelf21,talkOwner21,topicsOwner21,ownerYear21};
+return {openingRecovery45,cashPledge45,netRoom44,listingAge43,clauseAmounts42,promotionOffer42,declinedStep42,keptStep42,horizons42,continuity42,previous42,freeReview42,comparison42,shareholderDay42,invest42,noFieldRisk45,releaseRisk42,combinedSale42,liveInterest42,loanSearch42,takeover42,sellControl42,opening42,bid42,response42,office42,world42,controls42,playedLevel42,package42,ageRivalries41,league41,europe41,validateTerms21,stockMark22,payCoach21,creditCoach40,interimContract22,accrual10,dueSalary10,mandate21,agent28,expected25,brief24,closeCouncil24,councilDay24,experience24,evidence24,potential12,outlook44,confidence12,issue11,movement11,labourSurvey11,portion11,payDay11,canRelease11,recoverySale11,sellerOpen11,coachPermit11,renewPermit11,listForRecovery11,shareQuote22,stake22,settleSalary22,ownerDesk22,ownerDay22,extendCoach22,relations21,seasonStats21,awards21,planWindow20,renewPlan20,retention20,options20,negotiate20,spread20,due20,rent20,news20,roll20,post20,day20,season20,init20,openingBoard42,match20,board20,vision20,boardCheck20,life20,staff20,year20,equityResult21,private21,payPrivate21,syncCareer21,initCareer21,receivedSalary10,nextSalary10,salaryGuide10,applicant10,peakExtras10,wageBase21,managerCost21,payroll21,draftCoach21,managerExit21,canTalk21,questions21,moneyTerms21,coachDeal21,careerSupport21,topics21,roomMsg21,askChair21,checkChair21,careerDay21,settlementCareer21,startCareer21,character20,persona20,financial20,record20,retire20,log20,cycle12,instructionDay42,outsideDay42,estimate12,practice12,develop12,stop12,grow20,rival20,rivalry20,contractQuote,feeEstimate,needsScore,recordDeal,resaleProfit45,resaleShare,reset17,rotation17,proposal,init17,initialWage12,sign17,aiDeal,playTime,track17,fitRole,roles17,states17,target17,base17,rate17,trait17,euros17,outlook,openingOwner21,owner21,ownerOnly21,ownerMatch21,validOwner21,netOwner21,linked21,ownerValue21,tradeOwner21,ownerDividend21,ownerFund21,foundOwner21,directionOwner21,ownerStrategy21,withinOwner21,ownerCandidates21,offerOwner21,ownerDismiss21,ownerSelf21,talkOwner21,topicsOwner21,ownerYear21};
 })();

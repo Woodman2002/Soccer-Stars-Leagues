@@ -36,14 +36,14 @@ function forwardList14(w,t,readOnly=false){
  let summer='';
  if(w.summer42?.length){
   const deals=modWorldMarket.summers42(w,t);
-  const items=[...deals.incoming,...deals.outgoing].map(d=>{
+  const items=[...deals.incoming,...deals.outgoing.filter(d=>!modUiPlayerProfile.waiting45(w,d))].map(d=>{
    const coming=d.to===t.id,other=coming?d.from:d.to;
    const body=label((coming?'Van ':'Naar ')+(w.teams[other]||modWorldAbroad.employer42(w,other))?.name,d.name)+
     note(coming&&!readOnly?cash(d.weekly)+'/wk · '+d.years+' jaar':'Geen transfersom');
-   return readOnly?'<div class="sqLog">'+body+'</div>':btn(coming?'bid:'+other+':'+d.id:'player:'+t.roster.findIndex(p=>p.id===d.id)+':Contracten',body);
+   return readOnly?'<div class="sqLog">'+body+'</div>':btn(coming?'bid:'+(modUiPlayerProfile.waiting45(w,d)?'free':other)+':'+d.id:'player:'+t.roster.findIndex(p=>p.id===d.id)+':Contracten',body);
   });
   if(items.length)summer='<details class="sqExpand sqForward14"><summary>Voorcontracten · volgend seizoen · '+items.length+'</summary>'+
-   note('Tot de zomer speelt de speler bij zijn huidige club. Het nieuwe loon begint bij aansluiting.')+'<div class="sqHeads">'+items.join('')+'</div></details>';
+   note('De speler sluit volgend seizoen aan. Dan begint zijn nieuwe loon.')+'<div class="sqHeads">'+items.join('')+'</div></details>';
  }
  if(!w.forward14?.length)return summer;
  const {incoming,outgoing,paid,weekly}=modWorldMarket.commitments14(w,t);
@@ -2090,6 +2090,22 @@ function calendarEvents28(ff){
  const market=[['go15:Transfers:Markt','Transfermarkt']],board=[['go15:Bestuur:Overleg','Naar overleg']];
  registrationCalendar28(t,add);
  if(other&&other.id!==w.club&&w.day<=17)registrationCalendar28(other,add,true);
+ // A review is automatic. Do not mark a target as a decision or a
+ // mandatory response. Include the owner's club on its own account.
+ const monitored=new Set([!w.unemployed20&&!modWorldDeals.ownerOnly21(w)&&t,other]);
+ for(const club of monitored){
+  if(!club||club.insolvent22||w.finished)continue;
+  const review=modUiLicensing.review46(w,club),goal=club.watch11?.deadline;
+  const link=club===t&&!w.unemployed20&&!modWorldDeals.ownerOnly21(w)?'go15:Geld:Toezicht':'toezicht11:club:'+club.id;
+  const links=[[link,'Bekijk de situatie']];
+  if(review){
+   add(review,'money','Financieel toezicht',club.name+' · Nieuwe beoordeling',
+    'De bond kijkt of de club haar rekeningen kan betalen en of herstel nog haalbaar is. Je hoeft geen aanvraag te doen.',{links});
+   if(review>w.day)add(review-1,'money','Hersteltermijn',club.name+' · Morgen kijkt de bond opnieuw',
+    'Bekijk wat je nu nog kunt doen. Bij een verkoop telt het geld pas als de club het ontvangt.',{links,action:true});
+  }else if(goal>=w.day&&goal>0)add(goal,'money','Herstelplan',club.name+' · Streefdatum',
+   'Dit is het doel van het herstelplan. Een maatregel loopt vandaag niet vanzelf af.',{links});
+ }
  const last=end16(w),winter=at(164);
  add(26,'market','Deadline Day','Zomermarkt sluit','Laatste dag voor directe transfers en huur. Nieuwe spelers mogen meteen meedoen.',
   {detail:'Ook een speler die op '+at(26)+' tekent, mag meteen meedoen als hij beschikbaar is. Alleen een bod uitbrengen is niet genoeg. De eerdere clubcontrole staat hier los van.',links:market});
@@ -2097,7 +2113,8 @@ function calendarEvents28(ff){
   {detail:'Je kunt blijven bieden. Clubloze spelers en eigen jeugd die hun eerste profcontract tekenen, kunnen wel direct aansluiten.',links:market});
  add(164,'market','Transfers','Transfermarkt weer open','Afgesproken transfers gaan in. Je kunt weer direct kopen en huren t/m '+at(last)+'.',{links:market});
  add(last,'market','Deadline Day','Laatste transferdag','Rond openstaande deals af vóór de seizoenswissel.',{links:market});
- add(last,'club','Seizoen','Einde van het seizoen','De eindstand, clubfinanciën en contracten worden verwerkt.');
+ add(last,'club','Seizoen','Einde van het seizoen','De eindstand, clubfinanciën en contracten worden verwerkt.',
+  {detail:'De bond beslist automatisch over de licentie. Die bepaalt of en op welk niveau de club volgend seizoen mag meedoen.'});
  add(finals16(w),'club','Interlands','Internationale eindrondes','De eindtoernooien voor landenteams beginnen.',{links:[['go15:Interlands:Toernooien','Toernooien']]});
  for(const x of birthdays15())if(x.day<=last)add(x.day,'person','Verjaardag',x.p.name+' wordt '+x.age,'De leeftijd wordt automatisch bijgewerkt.',{links:[['player:'+x.i,'Spelersprofiel']]});
  const expiring=t.roster.filter(p=>p.contract===1&&!p.loan);
@@ -2130,8 +2147,6 @@ function calendarEvents28(ff){
   const salary=modWorldDeals.nextSalary10(w,w.private21.contract);
   if(salary)add(salary.day,'money','Automatisch','Trainersloon · '+cash(salary.amount),'Geplande betaling op je privérekening.',
    {detail:'Je club betaalt je weekloon automatisch als er genoeg geld in kas is. Bij een tekort kan een deel later komen. Je ziet het ontvangen bedrag bij Vermogen.',links:[['go15:Trainer:Vermogen','Mijn vermogen']]});
-  const deadline=t.watch11?.deadline;
-  if(deadline>=w.day)add(deadline,'money','Financieel toezicht','Herstelcontrole','De bond beoordeelt het financiële herstel van je club.',{action:true,links:[['go15:Geld:Toezicht','Bekijk voorwaarden']]});
   if(w.private21.contract?.until===w.year)add(last,'person','Contract','Je trainerscontract loopt af','Bekijk je afspraken voor volgend seizoen.',{links:[['go15:Trainer:Contract','Mijn contract']]});
  }
  if(w.invitation&&w.invitation.until>=w.day){
@@ -2318,6 +2333,12 @@ function futureDeals14(t,open=false){
 function saleTerms14(owner,id){
  const t=w.teams[owner],p=t?.roster.find(x=>x.id===id);
  const risk=p&&modWorldDeals.releaseRisk42(w,t,p);
+ if(risk?.next45){
+  const right=risk.expires45?'Zijn contract loopt af. Ook als je hem houdt, telt hij nog niet mee voor volgend seizoen.':
+   risk.option45?'Bij verkoop verlies je de optie om zijn contract te verlengen.':'Bij verkoop verlies je een speler voor volgend seizoen.';
+  return 'Dit seizoen speel je geen wedstrijden meer. '+right+' Voor de volgende inschrijving verwacht je zonder hem '+
+    risk.available+(risk.available===1?' inzetbare speler.':' inzetbare spelers.')+(risk.short?' Je hebt er vijf nodig.':'');
+ }
  if(risk?.short)return 'Let op, na vertrek blijven er '+risk.available+' spelers '+(risk.later?'onder contract':'inzetbaar')+
    '. Je kunt hierdoor de inschrijving missen of een wedstrijd reglementair verliezen.';
  return modWorldMarket.deferred14(w,owner)?
@@ -2385,11 +2406,11 @@ function preDesk42(){
  const asked=outgoing.map(p=>'<article class="bid17"><b>'+esc(p.name)+' · interesse van elders</b>'+
   '<small>De speler beslist '+preWhen42(modUiPlayerProfile.preDue42(w,t,p))+'. Je kunt hem nog proberen te behouden.</small>'+
   btn('renew:'+t.roster.indexOf(p),'Verlenging bespreken','a21-film')+'</article>').join('');
- const confirmed=[...signed.incoming,...signed.outgoing].map(o=>{
+ const confirmed=[...signed.incoming,...signed.outgoing.filter(o=>!modUiPlayerProfile.waiting45(w,o))].map(o=>{
   const arrival=o.to===t.id;
   return '<article class="bid17"><b>'+esc(o.name)+' · getekend</b><small>'+(arrival?'Komt van ':'Vertrekt naar ')+esc(name(arrival?o.from:o.to))+'</small>'+
    (arrival?preSummary42(o):'Blijft dit seizoen speelgerechtigd.')+
-   btn(arrival?'bid:'+o.from+':'+o.id:'player:'+t.roster.findIndex(p=>p.id===o.id),'Spelersdossier','tiny')+'</article>';
+   btn(arrival?'bid:'+(modUiPlayerProfile.waiting45(w,o)?'free':o.from)+':'+o.id:'player:'+t.roster.findIndex(p=>p.id===o.id),'Spelersdossier','tiny')+'</article>';
  }).join('');
  return panel('Voorcontracten',quiet('Aansluiting en nieuw loon vanaf volgend seizoen. Geen transfersom.')+asked+sent+confirmed);
 }
@@ -2415,7 +2436,7 @@ function preForm42(owner,id){
   '<small id="stepsPre42">Weekloon per hele euro. Tekengeld in stappen van € 1.000.</small></div>';
  modal('Voorcontract','<div id="preForm42" class="border42">'+intro+old+fields+
   '<div id="preQuote42" aria-live="polite"></div>'+modUiTransferTerms.shortTerm42(w,t)+
-  '<small>Je kunt intrekken tot de speler tekent. Het akkoord is bindend. Bij faillissement, carrière-einde of een belangenconflict kan het vervallen. Het tekengeld blijft bij de speler.</small>'+
+  '<small>Je kunt intrekken tot de speler tekent. Het akkoord is bindend. Het blijft geldig als zijn huidige club failliet gaat. Het kan vervallen als jouw club failliet gaat, als de speler stopt of bij een belangenconflict. Het tekengeld blijft bij de speler.</small>'+
   '<button id="submitPre42" type="button" class="primary">'+(pending?'Voorstel wijzigen':'Voorcontract aanbieden')+'</button>'+back+'</div>');
  const send=$('#submitPre42'),quote=$('#preQuote42');
  const read=()=>({weekly:readAmount42($('#prePay42').value,1),sign:readAmount42($('#preSign42').value,1000),years:+$('#preYears42').value,role:+$('#preRole42').value});
@@ -2664,7 +2685,7 @@ function transfer(){
    (w.finished?'':quiet('Je kunt nu al kopen voor de volgende periode. Voor directe versterking kun je terecht bij vrije spelers en je eigen jeugd.')+
    '<div class="actions">'+btn('freeMarket14','Vrije spelers','primary')+jump('Scout','Jeugd','Eigen jeugd')+'</div>'));
  }
- const free=()=>w.free.map(p=>({p,owner:'free'}));
+ const free=()=>w.free.filter(p=>!modWorldMarket.agreement14(w,p)).map(p=>({p,owner:'free'}));
  const external=()=>modWorldAbroad.schools42(w).flatMap(t=>t.roster.filter(p=>!p.young42).map(p=>({p,owner:t.id})));
  const pool=marketFilter==='watch'?watchedPlayers(w):marketFilter==='free'?free():marketFilter==='international'?[...external(),...free().filter(({p})=>p.prior20?.club?.startsWith('ext')||p.origin42)]:
   [...Object.values(w.teams).filter(t=>t!==me()).flatMap(t=>t.roster.map(p=>({p,owner:t.id}))),...external(),...free()];
@@ -3452,13 +3473,18 @@ function proposal29(t,p){
   const frozen=old&&old.weekly===weekly&&old.years===years&&old.owner42;
   const estimate=Number.isFinite(q.route)?statRow29('Verwachte speeltijd',Math.round(q.minutes)+' min · '+Math.round(q.route*100)+'%')+
    quiet('De staf schat de speelruimte bij de huidige bezetting. '+(q.credibility<.65?'Andere rolafspraken of directe concurrenten maken deze rol minder geloofwaardig.':'De speler beoordeelt zijn kansen zelf.')):'';
+  const contact=p.contact45?.year===w.year&&p.contact45?.clubs?.includes(mine.id);
+  const call=contact?quiet(p.contact45.after?'Het ticket is bevestigd. Doe vandaag een nieuw voorstel als de speler en de kosten bij je club passen.':
+   'Je belangstelling is doorgegeven. Alleen bij plaatsing en een nog open opleiding kan hij bij de seizoensstart terugkomen. Er ligt geen bod.'):
+   reason&&talent29.canContact45(w,mine,t,p)?btn('academy14:call:'+p.id,'Belangstelling doorgeven','primary send29')+
+    quiet('Bij plaatsing kan de zaakwaarnemer op de eerste dag terugkomen. Dit is geen bod en geeft geen voorrang.'):'';
   const previous=talent29.previous44(p,mine.id,q);
   const reminder=previous?quiet('Hij wees bij jouw club voor deze rol en looptijd '+cash(previous[0])+' per week af'+
    (previous[4]!=null?' met '+cash(previous[4])+' tekengeld':'')+'. '+
    (talent29.reconsider44(previous,q)?'Je kunt opnieuw bieden.':'Je voorstel lijkt erop. Je kunt zelf bieden of de voorwaarden aanpassen.')):'';
   $('#preview29').innerHTML=reminder+estimate+statRow29('Tekengeld',cash(q.fee))+statRow29('Loon per volledig seizoen',cash(q.weekly*52))+
    (weekly>0&&weekly<=100000?modUiAccounts.commitment42(w,mine,p,{years,weekly,fee:q.fee}):'')+
-   (reason?quiet(reason):(frozen?quiet('Je voorstel ligt al bij de speler.'):btn('academy14:send:'+p.id,old?old.owner42?'Voorstel aanpassen':'Voorstel zelf bevestigen':'Profcontract aanbieden','primary send29')))+
+   call+(reason?quiet(reason):(frozen?quiet('Je voorstel ligt al bij de speler.'):btn('academy14:send:'+p.id,old?old.owner42?'Voorstel aanpassen':'Voorstel zelf bevestigen':'Profcontract aanbieden','primary send29')))+
    quiet('Bij akkoord gaat hij direct naar je selectie. Dan betaal je tekengeld en vanaf die dag loon.'+(w.day>=164?' De slotdagen komen boven op de looptijd.':'')+(windowOpen(w)?' Hij kan meteen tekenen of aanbiedingen afwegen.':' Je eigen jeugd mag ook nu tekenen.'))
  }
  $('#wage29').oninput=refresh;$('#length29').onchange=refresh;refresh()
@@ -3468,6 +3494,11 @@ async function academyAction29(k,id){
  if(w.unemployed20||!z?.p||!talent29.seen(w,t,z.t,z.p)){toast('Deze speler is niet meer beschikbaar.');return true}
  const {p}=z;
  if(k==='inspect'){proposal29(z.t,p);return true}
+ if(k==='call'){
+  if(await read('match/'+w.id)){toast('Rond eerst de lopende wedstrijd af.');return true}
+  if(!talent29.contact45(w,t,z.t,p)){toast('Geen terugbelverzoek mogelijk.');return true}
+  await saveWorld(w);proposal29(z.t,p);return true
+ }
  if(k!=='send'||!$('#wage29')||!$('#length29'))return true;
  const fee=+$('#wage29').value,years=+$('#length29').value;
  if(!Number.isSafeInteger(fee)||fee<=0)return true;

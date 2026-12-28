@@ -53,3 +53,7 @@ De gerichte proeven [M-X38 tot en met M-X40](hercontrole-markt.md#aanvullende-he
 De eigen waarneming en de geraamde inzet bepalen hoeveel verkoopruimte een bestuur verwacht. Een lage afkoopsom kan het gevraagde salaris drukken en tegelijk een latere verkoop minder aantrekkelijk maken. De aanbiedingen van Alavés voor Van der Meer blijven allebei mogelijk. De club geeft bij dezelfde kas, rol en looptijd nu de voorkeur aan het duurdere loon zonder verplicht vertrekbedrag. Dit stelt geen ondergrens aan de koopsom, dwingt geen behoud van de speler af en boekt geen verkoopwinst vooraf.
 
 In de nieuwe proef tellen de getekende afspraken afzonderlijk van het aantal bedingen dat op een bepaalde dag nog geldt. Een geactiveerde clausule na degradatie betekent nog geen vertrek. Bij een volgende verkoop krijgen de oorspronkelijke aankoop, nieuwe tekenpremies, eventuele termijnen, rechten van eerdere clubs en het verschil vóór loon elk hun eigen plaats. Alleen een waargenomen transfer kan als doorgang gelden.
+
+## Geen wedstrijden meer en een andere werkgever op 2.46
+
+Bij 2.02, 2.04, 2.06, 5.03 en 5.08 zijn prijs, onderhandelingsruimte en betaling afzonderlijk vergeleken. De voorbeelden bij Heist, TOP Oss, Wolfsburg en Juve Stabia staan in X96–X98. Een te lage prijs kan nog steeds een tegenvraag opleveren. Voor 5.05 toont X100 bij Levante hoe de speler zijn handtekening kan nakomen ondanks het wegvallen van de oude club. Dagelijkse betaling aan de nieuwe speler begint pas na de aansluiting.

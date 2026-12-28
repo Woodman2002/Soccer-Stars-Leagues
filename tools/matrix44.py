@@ -2,6 +2,7 @@
 from pathlib import Path
 import csv,re,sys,json
 root=Path(__file__).resolve().parents[1]
+version=(root/'VERSION').read_text().strip()
 out=Path(sys.argv[1] if len(sys.argv)>1 else '../Onderzoek-2.44/data')
 codes={x['code'] for x in json.load(open(root/'docs/44/nulmeting.json'))}
 def write(name,rows):
@@ -37,7 +38,7 @@ for k,v in {
  42:'De eigenaar mag in LP2 een ander goedgekeurd bedrag dan het bestuur kiezen. De waarschuwing en kosten blijven zichtbaar. LP10 gebruikt hetzelfde advies.',
  46:'Tijdens de interlandperiode blijven opgeroepenen vast. Bondscoach44 laat de eigen basis en opstelling bij een interland kiezen, ook zonder club.'
 }.items():extra[k]=(extra.get(k,'')+' '+v).strip()
-a=[['Nr','Handeling','AI','Informatie','Voorwaarden','Beperking','Bevoegdheid en regel','Basistoets','Reikwijdte','Moment','Controle','Hercontrole 2.45']]
+a=[['Nr','Handeling','AI','Informatie','Voorwaarden','Beperking','Bevoegdheid en regel','Basistoets','Reikwijdte','Moment','Controle','Hercontrole '+version]]
 for n,(row,code,time) in enumerate(zip(actions,ref,timing),1):
  assert code in codes and len(row)==8,(n,code,row)
  if n==21:
@@ -54,7 +55,7 @@ proof='004 004 P07 P09 P09 P09 A09 A10 P03 P04 087 099 M08 070 M10 059 M04 M10 M
 prf='059 F06 M10 A07 A03 C05 061 P09 071 A09 C09 C08 C02 C07 K07 K01 P12 P14 055 056'.split()
 for title,table,refs,fields in [('behoud44',keep,proof,['Onderdeel','Beginsituatie vóór 2.43','Bevinding 2.43','Wijziging 2.43','Effect 2.43','Bewijs 2.43']),('praktijk44',pr,prf,['Proef','Uitkomst 2.43','Bewijs 2.43'])]:
  assert len(table)==len(refs)
- rows=[[*fields,'Hercontrole 2.45']]
+ rows=[[*fields,'Hercontrole '+version]]
  for row,code in zip(table,refs):
   assert len(row)==len(fields) and code in codes,(row,code)
   rows.append(row+[code])

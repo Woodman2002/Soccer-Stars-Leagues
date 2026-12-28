@@ -187,8 +187,13 @@ function career12(p){
 function moveDate42(w,d){
  return d.summer42?'volgend seizoen':modWorldCareer.dateLabel(w,d.start);
 }
+function waiting45(w,o){
+ return !!w.teams[o.from]?.insolvent22&&w.free.some(p=>p.id===o.id);
+}
 function moveText42(w,d){
  const employer=id=>w.teams[id]?.name||modWorldAbroad.employer42(w,id)?.name;
+ if(d.summer42&&waiting45(w,d))
+  return 'Voorcontract getekend. Zijn vorige club is failliet. Hij sluit volgend seizoen aan bij '+(employer(d.to)||'zijn nieuwe club')+'.';
  return (d.summer42?'Voorcontract getekend. Vertrekt volgend seizoen':'Vertrekt op '+moveDate42(w,d))+
   ' naar '+(employer(d.to)||'een andere club')+'. Tot dan blijft hij speelgerechtigd bij '+(employer(d.from)||'zijn huidige club')+'.';
 }
@@ -259,5 +264,5 @@ function preview12(players){
   return '<span>'+esc(p.name)+'</span><b>'+Math.round(p.fit)+'%</b><span>'+fmt(e.power,1)+'</span><span>'+fmt(e.aim,1)+'</span><span>'+e.stamina+'</span>';
  }).join('')+'</div>';
 }
-return {outlook44,moveDate42,moveText42,preDue42,playerDetails,bindProfile12,archive12,rosterRow12,gain12,season12,preview12};
+return {outlook44,waiting45,moveDate42,moveText42,preDue42,playerDetails,bindProfile12,archive12,rosterRow12,gain12,season12,preview12};
 })();
