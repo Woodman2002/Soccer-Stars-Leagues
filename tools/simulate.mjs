@@ -15,7 +15,7 @@ import {cashSnapshot,marketSnapshot,season} from './season-audit.mjs';
 import {roundPool} from './round-pool.mjs';
 
 const {values:arg} = parseArgs({options:{
-  observer:{type:'boolean'}, seed:{type:'string', default:'123'}, seasons:{type:'string', default:'1'},
+  passive:{type:'boolean'}, observer:{type:'boolean'}, seed:{type:'string', default:'123'}, seasons:{type:'string', default:'1'},
   half:{type:'string'}, workers:{type:'string'}, steps:{type:'string'}, resume:{type:'boolean'}, audit:{type:'boolean'}, decisions:{type:'boolean'}, initial:{type:'string'}
 }});
 function number(key) {
@@ -25,6 +25,11 @@ function number(key) {
 }
 const seed = number('seed'), seasons = number('seasons');
 const half = arg.half ? number('half') : undefined;
+// Passive audit = same unassigned trainer and full motor as observer, but
+// without writing a decision log and a full world at every licensing date.
+const passive=!!arg.passive,neutral=passive||arg.observer;
+if(passive)assert(arg.audit&&!arg.initial&&!arg.observer&&!arg.decisions&&half===20,
+  'Gebruik --passive met --half 20 --audit zonder andere observatiemodus');
 let steps = arg.steps ? number('steps') : Infinity;
 const dir = 'dist/sim-' + seed + '-' + (half ?? 'default');
 if (process.env.SSL_SIM_LOCK !== dir) {
@@ -72,14 +77,15 @@ if (arg.resume) {
   assert.equal(saved.node, process.versions.node, 'Gebruik dezelfde Node-versie');
   assert.equal(saved.seed, seed);
   assert.equal(saved.half, half);
+  assert.equal(!!saved.passive,passive,'Andere waarnemingsmodus, hervatten geweigerd');
   if(saved.roundBuild&&pool)assert.equal(saved.roundBuild,pool.hash,'Andere wedstrijdworker, hervatten geweigerd');
   roundBuild??=saved.roundBuild;
   w = saved.w;priorLineups=saved.lineups;
 } else {
-  w = arg.initial?deserialize(readFileSync(arg.initial)).w:career.createWorld(arg.observer?null:'c0', seed);
+  w = arg.initial?deserialize(readFileSync(arg.initial)).w:career.createWorld(neutral?null:'c0', seed);
   assert.equal(w.year,1);assert.equal(w.day,0);assert.equal(w.seed,seed);
   if (half) w.perHalf = half;
-  if(arg.observer)w.exact=true;
+  if(neutral)w.exact=true;
 }
 const observer=arg.decisions&&observeDecisions(audit,w,dir);
 const continuity=arg.decisions&&observeContinuity(audit,w,dir);
@@ -122,7 +128,7 @@ while (w.year <= seasons && steps-- > 0) {
   let roundMs=0,batched=0;
   async function measureBatch(matches){
     const stamp=performance.now();
-    if(arg.observer)assert(matches.every(m=>!m.quick13));
+    if(neutral)assert(matches.every(m=>!m.quick13));
     const results=await pool.batch(matches);
     roundMs+=performance.now()-stamp;batched+=matches.length;
     return results;
@@ -133,10 +139,10 @@ while (w.year <= seasons && steps-- > 0) {
     const save=serialize({build,roundBuild,seed,half,node:process.versions.node,w});
     writeFileSync(dir+'/before-'+w.year+'-'+w.day+(w.finished?'-close':'')+'.v8.gz',gzipSync(save,{level:1}),{flag:'wx'});
   }
-  if(arg.observer){
+  if(neutral){
     assert(w.exact && w.unemployed20 && !w.owner21?.active && !w.coach && w.perHalf===half);
     assert(Object.values(w.teams).every(t=>!audit.deals.controls42(w,t.id)));
-    checkpoint44();
+    if(arg.observer)checkpoint44();
   }
   const advance=async opt=>pool?career.advanceInBatches(w,opt,measureBatch):career.advance(w,opt);
   const options={until:day+13,stop:false};
@@ -169,7 +175,7 @@ while (w.year <= seasons && steps-- > 0) {
   if (w.finished) {
     if(arg.observer)checkpoint44();
     assert.equal(played.length, w.fixtures.length);
-    if(arg.observer)assert(played.every(f=>!f.quick13));
+    if(neutral)assert(played.every(f=>!f.quick13));
     if(audit){
       const metrics=season(w,audit,dir,build);
       summary.lineups=lineups.finish(w,dir,build);
@@ -200,7 +206,38 @@ while (w.year <= seasons && steps-- > 0) {
   }
   summary.clubs=checkClubs();
   summary.applicants=summary.clubs-count;
-  const data = serialize({build, roundBuild, seed, half, node:process.versions.node, w, lineups:lineups?.rows});
+  const data = serialize({build, roundBuild, seed, half, passive, node:process.versions.node, w, lineups:lineups?.rows});
+  if(passive){
+    // Persist the measured size separately from V8's restart format.
+    // Atomic overwrite also makes a repeated segment idempotent.
+    summary.rawBytes=Buffer.byteLength(JSON.stringify(w));
+    if(summary.finished||w.day===112){
+      const backup=await audit.storage.backupFile({format:'ssl-backup-1',w});
+      summary.backupBytes=backup.size;
+      summary.backupType=backup.type;
+    }
+    if(summary.finished){
+      const h=w.history[0];
+      summary.champions=h.champions;
+      summary.standings=Object.fromEntries(Object.entries(h.clubs).map(
+        ([id,{place,division,next,withdrawn11,uncontested22,money,sport42,admitted42,playoff42,vacancy,licence}])=>
+          [id,{place,division,next,withdrawn11,uncontested22,money,sport42,admitted42,playoff42,vacancy,licence:licence?.action}]));
+      summary.estates=(w.estates22||[]).filter(e=>e.year===year).map(
+        ({id,day,closed,unpaid,debt})=>({id,day,closed,unpaid,debt}));
+      summary.withdrawals=(w.withdrawals22||[]).filter(e=>e.year===year).map(
+        ({club,day,division})=>({club,day,division}));
+    }
+    assert(!summary.finished||summary.valid&&summary.afterValid&&!summary.issues,
+      'Eindejaarscontrole mislukt in seizoen '+year);
+    // Annual loan clauses settle after the last-match snapshot. The new
+    // opening can already contain arrivals dated next year. Keep only the
+    // closed year's register, in the step file rather than the console log.
+    const annualTransfers=summary.finished?(w.globe20.transfers||[]).filter(row=>row[0]===year):undefined;
+    const segment=dir+'/step-'+year+'-'+day+'.json';
+    const tmp=segment+'.'+process.pid;
+    writeFileSync(tmp,JSON.stringify({...summary,nextYear:w.year,bytes:data.length,annualTransfers}),{flag:'wx'});
+    renameSync(tmp,segment);
+  }
   const tmp = file + '.' + process.pid;
   writeFileSync(tmp, data, {flag:'wx'});
   renameSync(tmp, file);

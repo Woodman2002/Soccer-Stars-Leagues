@@ -30,7 +30,7 @@ function clubDossier(w,team,tab,fixtureRow){
   '<details class="prMore"'+(['identity','prestige','honours'].includes(tab)?'':' open')+'><summary>Meer clubgegevens</summary><div class="pills">'+tabs.slice(3).join('')+'</div></details>':
   '<div class="pills">'+tabs.join('')+'</div>';
  let html='';
- if(profile&&tab==='identity')html=modUiPrestige.identity(w,team);
+ if(profile&&tab==='identity')html=modUiNews.followButton(w,id)+modUiPrestige.identity(w,team);
  else if(profile&&tab==='prestige')html=modUiPrestige.explanation(w,team);
  else if(profile&&tab==='honours')html=modUiPrestige.honours(w,team);
  else if(tab==='directie'&&team.board20){

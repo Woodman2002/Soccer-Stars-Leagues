@@ -826,6 +826,22 @@ function explore(m,b,s,search,budget,kick,weights,plan,{deep=false,spent=0}={}){
  }
  return ranked;
 }
+// Four symmetric probes on the perceived pitch. Both axes have unit
+// variance and zero covariance. Only the distribution is known to the
+// planner. Even a very narrow line can still be worth the risk.
+function executionRisk(board,a,p,pressure,side){
+ const sigma=modCoreExecution.spread(p,pressure);
+ let goals=0,own=0;
+ for(const sign of [-1,1])for(const axis of [0,1]){
+  const trial=cloneBoard(board);
+  const shot=modCoreExecution.vary(a,p,sigma,axis?0:sign*Math.SQRT2,axis?sign*Math.SQRT2:0);
+  launch(trial,shot,powerLimit(p));
+  const result=settle(trial);
+  if(result.goal===side)goals++;
+  else if(result.goal>=0)own++;
+ }
+ return {goals,own,tries:4};
+}
 // Can a teammate actually shoot through this gap? Check both the contact
 // direction and the final board. A view of open net alone is insufficient.
 function shotThrough20(m,b,s,plan){
@@ -941,7 +957,7 @@ function chooseShot(m,level=null,weights=defaultWeights,trace=null){
  }))return {skip21:true,type:'Geen inzetbare energie'};
  const focus=m.ko||modCoreClock.objective19(m,side).stake||m.context?.[side]?.importance>.6;
  const plan20=positionPlan(m,side),opposition=positionPlan(m,1-side);
- // The three explicit quick-match settings replace the reading level.
+ // Explicit quick-match settings replace reading, never strength or launch physics.
  const reading=clubReading(m,side,plan20);
  const sight=clamp(level??reading.sight,1,99);
  level=clamp(level??reading.tactics,1,99);
@@ -964,6 +980,7 @@ function chooseShot(m,level=null,weights=defaultWeights,trace=null){
  const search={level,read,contactSpread};
  const budget=Math.round((18+breadth*(focus?38:30))*turnLimit(m)/1030*study);
  const ranked=explore(m,board,side,search,budget,m.kick,weights,plan20,{deep:true});
+ const rush=modCoreExecution.pressure(m);
  const replyTime=modCoreClock.reaction(m,1-side),both=replyTime+modCoreClock.reaction(m,side);
  const left=m.decider||!m.clock?Infinity:boundary(m)-m.clock.elapsed;
  if(trace){
@@ -1017,8 +1034,12 @@ function chooseShot(m,level=null,weights=defaultWeights,trace=null){
    // gets there. Once the ball has a diameter in reserve, save energy.
    const end=entry.copy[10],speed=Math.hypot(end.vx,end.vy);
    const reserve=modCorePhysics.rollDistance(speed,true)*Math.abs(end.vx)/(speed||1);
-   if(trace)entry.robust={scores,concede,samples,reserve};
-   entry.score=(scores*(530+120*plan20.chase)-concede*(560+170*plan20.protect)+continuation)/samples
+   const hand=executionRisk(board,a,p,rush,side);
+   if(trace)entry.robust={scores,concede,samples,reserve,hand};
+   // Pool motor and observation trials. A line with more margin now
+   // beats a precisely cut one when the taker is tired or rushed.
+   const scoreValue=530+120*plan20.chase,concedeCost=560+170*plan20.protect;
+   entry.score=((scores+hand.goals)*scoreValue-(concede+hand.own)*concedeCost+continuation)/(samples+hand.tries)
                 -effort20(p,a.power)*(1+(100-p.fit)*.04)-8*Math.max(0,1-reserve/(2*BALL));
    // Compare time to the line only among physically simulated finishes.
    // Preserve time for another goal. A final shot can roll past the whistle.
@@ -1145,7 +1166,14 @@ function chooseShot(m,level=null,weights=defaultWeights,trace=null){
     worst=Math.max(worst,loss);avg+=loss/samples;
    }
    entry.exposure=exposed/samples;
-   if(trace)entry.risk={worst,avg,concede,samples};
+   // Observation and execution are distinct. Offsetting the estimated
+   // position and the angle together could cancel a real threat.
+   let hand;
+   if(!m.kick&&(ourDepth<W/3||urgency)){
+    hand=executionRisk(board,a,player,rush,side);
+    entry.score-=hand.own/hand.tries*(530+plan.protect*78);
+   }
+   if(trace)entry.risk={worst,avg,concede,samples,hand};
    // Chasing a goal can justify leaving space. It does not make
    // directly knocking a ball into our own net any less costly.
    const appetite=clamp(1+.65*plan.protect-.66*plan.chase+(.5-plan.riskAppetite)*.32,.35,1.65);
@@ -1249,6 +1277,12 @@ function chooseShot(m,level=null,weights=defaultWeights,trace=null){
 function direct13(m,trace=null){
  return chooseShot(m,null,defaultWeights,trace);
 }
+// Do not draw the hand during planning. The worker and the watched match
+// release exactly once, with the same turn number, even after resuming.
+function computerShot(m,level=null,weights=defaultWeights,trace=null){
+ const aim=chooseShot(m,level,weights,trace);
+ return aim.skip21?aim:modCoreExecution.release(m,aim,active(m,aim.slot));
+}
 function simulate(m,levels=null,weights=null){
  ensureClock(m);m.coaches17=[true,true];
  if(m.quick13&&!m.count&&!m.expected)m.expected=[[0,0],[0,0]];
@@ -1260,12 +1294,12 @@ function simulate(m,levels=null,weights=null){
    advanceAim(m,Math.max(0,preparation(m)-m.clock.aim));
    if(m.phase!=='aim'||turn!==m.turn||decider!==m.decider)continue;
    autoSub(m,m.turn);
-   shoot(m,chooseShot(m,levels?.[m.turn],weights?.[m.turn]??defaultWeights));
+   shoot(m,computerShot(m,levels?.[m.turn],weights?.[m.turn]??defaultWeights));
   }
   while(m.phase==='rolling')tick(m);
  }
  return m;
 }
 
-return {planningGrid,landmark,direct13,candidates,chooseShot,defaultWeights,simulate,readingTime,counterRisk};
+return {planningGrid,landmark,direct13,candidates,chooseShot,computerShot,defaultWeights,simulate,readingTime,counterRisk};
 })();

@@ -79,7 +79,8 @@ function precisionBoard(m){
 // state. No match RNG draws or observations from the actual shot are used.
 function chance21(m,a,p){
  if(m.kick||m.decider||m.practice||!m.expected)return null;
- return modCoreChance.estimate10(m.board,m.turn,a,p);
+ return modCoreChance.estimateChance(m.board,m.turn,a.intent??a,p,
+  modCoreExecution.spread(p,modCoreExecution.pressure(m)));
 }
 
 // One gate for both controllers, including restored games whose clock is
@@ -108,7 +109,7 @@ function shoot(m,a){
   // One transition point preserves old reports, including a save resumed
   // with an old shot still rolling. Retain the immutable xg10 save field.
   if(prior21)m.xgFrom11??=m.count+1;
-  m.tracking.test23=prior21?.test23;m.tracking.power23=a.power;m.tracking.xg10=prior21?.xg;m.tracking.prior21=prior21?.goals;m.tracking.near21=prior21?.near;m.tracking.full20=a.power>=.9;m.tracking.kind20=a.type||'Handmatig';
+  m.tracking.test23=prior21?.test23;m.tracking.power23=a.power;m.tracking.xg10=prior21?.xg;m.tracking.prior21=prior21?12*prior21.xg/1000:undefined;m.tracking.near21=prior21?.near;m.tracking.full20=a.power>=.9;m.tracking.kind20=a.type||'Handmatig';
   const map=(m.heat20??=[Array(48).fill(0),Array(48).fill(0)])[m.turn],b=m.board[10];
   map[clamp(Math.floor(b.y*6/H),0,5)*8+clamp(Math.floor(b.x*8/W),0,7)]++;
  }

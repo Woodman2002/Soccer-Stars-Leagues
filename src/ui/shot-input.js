@@ -6,12 +6,19 @@ const fullPull=153, engageRadius=22, minPower=.035, fineLever=1000;
 // angle and the legal power range unchanged, including during a shoot-out.
 const settings=[['normaal',1],['hoog',.75],['laag',1.25]];
 let sensitivity=0,haptics=false,lastPulse=-Infinity;
+// Report a device limitation once, without printing stored values.
+const reported=new Set();
+function warn(action,error){
+ if(reported.has(action))return;
+ reported.add(action);
+ console.warn('Bediening · '+action+' niet beschikbaar ('+error.name+')');
+}
 const canVibrate=typeof navigator.vibrate==='function';
 try{
  const stored=localStorage.getItem('ssl-sensitivity');
  sensitivity=Math.max(0,settings.findIndex(([label])=>label===stored));
  haptics=canVibrate&&localStorage.getItem('ssl-haptics')==='on';
-}catch{}
+}catch(error){warn('voorkeuren lezen',error)}
 function preferences(){
  const {btn}=modUiShared;
  return btn('sensitivity','Gevoeligheid · '+settings[sensitivity][0])+
@@ -20,10 +27,10 @@ function preferences(){
 function changePreference(key){
  if(key==='sensitivity'){
   sensitivity=(sensitivity+1)%settings.length;
-  try{localStorage.setItem('ssl-sensitivity',settings[sensitivity][0])}catch{}
+  try{localStorage.setItem('ssl-sensitivity',settings[sensitivity][0])}catch(error){warn('gevoeligheid bewaren',error)}
  }else if(key==='haptics'&&canVibrate){
   haptics=!haptics;
-  try{localStorage.setItem('ssl-haptics',haptics?'on':'off')}catch{}
+  try{localStorage.setItem('ssl-haptics',haptics?'on':'off')}catch(error){warn('trillingsvoorkeur bewaren',error)}
   if(haptics)pulse('shot');
  }
 }
@@ -32,7 +39,7 @@ function pulse(event){
  const now=performance.now();
  if(event==='impact'&&now-lastPulse<180)return;
  lastPulse=now;
- try{navigator.vibrate(event==='goal'?[18,42,24]:event==='shot'?12:8)}catch{}
+ try{navigator.vibrate(event==='goal'?[18,42,24]:event==='shot'?12:8)}catch(error){warn('trillen',error)}
 }
 // Some touch browsers drop the click after a drag. Only replace the native
 // click for a separate, stationary tap that ends on the same button.
@@ -239,5 +246,5 @@ function bindShotInput(canvas,{project,select,legal,preview,submit,deselect,cent
  return reset;
 }
 const aimHelp='<p>Trek eerst de pijl tevoorschijn. Leg voor <b>fijn richten</b> je tweede vinger op het schijfje. Schuif dwars op de pijl. De punt draait langzaam mee en de kracht blijft gelijk. Laat je eerste vinger los om zo te schieten.</p><p>Wil je verder richten? Til je tweede vinger op. Voor een grotere draai zet je die vinger <b>naast</b> het schijfje en draai je eromheen. Schuif naar buiten voor meer kracht of naar binnen voor minder.</p>';
-return {bindActionTap,bindShotInput,pickDisc,preferences,changePreference,pulse,aimHelp};
+return {bindActionTap,bindShotInput,pickDisc,preferences,changePreference,pulse,aimHelp,sensitivity:()=>settings[sensitivity][0]};
 })();

@@ -101,7 +101,7 @@ function notice(w,t,shortcut=false){
   symbol+'<span><small>Financieel toezicht · '+esc(t.name)+'</small><b>'+esc(status46(t,q))+'</b>'+
   (q.arrears?'<span>Loonachterstand · '+cash(q.arrears)+'</span>':
    q.liquidity44?.shortage?'<span>'+shortage46(q.liquidity44)+'</span>':
-   q.deficit?'<span>Verwacht tekort · '+cash(q.deficit)+'</span>':'')+
+   q.deficit?'<span>Verwacht tekort aan het eind van dit seizoen · '+modUiShared.estimateCash(q.deficit)+'</span>':'')+
   (review46(w,t)?'<span>Nieuwe beoordeling · '+date46(w,review46(w,t))+'</span>':'')+'</span><i>›</i>','notice11 '+severity(q));
 }
 const riskPanel=(w,t)=>notice(w,t);

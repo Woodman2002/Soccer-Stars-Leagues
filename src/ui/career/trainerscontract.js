@@ -45,25 +45,59 @@ function privateRoom21(){
   Object.entries(a.balance).map(([k,v])=>line15(esc(k),cash(v))).join('')+'</details>')+
  unpaidView22()+annualPrivate22(a)+panel('Rekeningoverzicht',slice20(a.entries,([year,day,label,amount,balance,club])=>line15(esc(label)+(club?' · '+teamHC21(club):''),(amount>0?'+':'')+cash(amount),dateHC21({year,day})+' · saldo '+cash(balance))))
 }
+function chairTopics(){
+ const {topics21,brief24}=modWorldDeals;
+ const ask=(k,label=topics21[k])=>actHC21('ask',k,label,'hcAsk21');
+ const category=(label,items)=>'<h3>'+label+'</h3><div class="hcTopics21">'+items.join('')+'</div>';
+ const explain=Object.keys(brief24).map(k=>ask(k));
+ explain.push(jump('Trainer','Contract','Eigen contract','hcAsk21'));
+ const names={reserve:'Ruimte voor aankopen',wages:'Ruimte voor loon',mandate:'Zelf spelers kiezen',project:'Jeugd kansen geven',solvency:'De kas bewaken'};
+ const buildings=Object.keys(modWorldFacilities.buildings);
+ const requests=Object.keys(topics21).filter(k=>!Object.hasOwn(brief24,k)&&!buildings.includes(k));
+ return '<div class="chairTopics">'+category('Vraag de voorzitter',explain)+
+  category('Doe een voorstel',requests.map(k=>ask(k,names[k])))+
+  category('Vraag een investering',buildings.filter(k=>Object.hasOwn(topics21,k)).map(k=>ask(k)))+'</div>';
+}
 function chairRoom21(){
  if(w.unemployed20)return panel('Bestuur',quiet('Je hebt nog geen club.'));
  const a=modWorldDeals.syncCareer21(w),t=me(),r=boardReport(w),e=modWorldDeals.careerSupport21(w,t),finance=budgetForecast(w,t);
  const own=w.owner21?.active===w.club;
  const pending=a.promises.filter(p=>p.club===w.club),past=a.talks.filter(x=>x.club===w.club),due=a.invite;
- const group24=brief=>Object.entries(modWorldDeals.topics21).filter(([k])=>Object.hasOwn(modWorldDeals.brief24,k)===brief).map(([k,label])=>actHC21('ask',k,label,'hcAsk21')).join('');
- const links=group24(true)+jump('Trainer','Contract','Eigen contract','hcAsk21')+'</div><h3>Verzoeken en afspraken</h3><div class="hcTopics21">'+group24(false);
- const invite=due?'<div class="hcNote21"><h3>'+esc(t.board20.name)+'</h3>'+quiet(due.text)+'<div class="actions">'+
+ const offer=x=>x.answer==='Tegenvoorstel'&&x.year===w.year&&!w.finished&&past.find(v=>v.key===x.key)===x;
+ const ready=past.filter(offer).map(x=>'<article class="chairAnswer"><small>'+esc(modWorldDeals.topics21[x.key])+' · Tegenvoorstel</small><p>'+esc(x.text)+'</p>'+
+   actHC21('approve',x.key,'Ik accepteer de voorwaarde','primary')+'</article>').join('');
+ const respond=(key,label,terms)=>actHC21('answer',key,'<b>'+label+'</b><small>'+terms+'</small>','chairChoice');
+ const invite=due?'<article class="chairAnswer"><small>De voorzitter vraagt</small><p>'+esc(due.text)+'</p>'+
   (due.topic==='future'?jump('Trainer','Contract','Bespreek verlenging'):'')+
-  (due.topic==='deficit'?'':actHC21('answer','project','Jeugd kansen geven'))+actHC21('answer','solvency','Kas bewaken')+(due.topic==='deficit'?'':actHC21('answer','mandate','Mandaat aanvragen'))+actHC21('answer','hold','Geen toezegging')+'</div></div>':'';
- return panel('Overleg met de voorzitter','<div class="hcHero21"><small>'+teamHC21(w.club)+'</small><h3>'+esc(t.board20.name)+'</h3>'+esc(modWorldDeals.vision20(t.board20))+'</div>'+
- stats15(['Vertrouwen',r.trust+'/100'],['Prognose',amount15(finance.closing)],['Kasdekking',Math.round(100*e.room)+'%'])+
- quiet('Bij een nieuwe aankoop mag dit deel van de resterende kas toekomstige lonen dekken.')+
- (own?'':quiet(modWorldDeals.cashPledge45))+
- (own?quiet('Je bezit de meerderheid. Laat een onafhankelijk bestuur over je eigen beloning beslissen.'):w.finished?jump('Trainer','Contract','Contract en toekomst'):invite+'<h3>Wat wil je bespreken?</h3><details class="boardChoice31" open><summary>Advies en beoordeling</summary><div class="hcTopics21">'+group24(true)+jump('Trainer','Contract','Eigen contract','hcAsk21')+'</div></details><details class="boardChoice31"><summary>Verzoeken en afspraken</summary><div class="hcTopics21">'+group24(false)+'</div></details>'))+
- panel('Afspraken',empty15(pending.slice(0,8).map(x=>line15(esc(x.terms),esc(x.result||'Lopend'),'Tot en met S'+x.until+(x.closing45?' · Eindsaldo '+cash(x.closing45.cash)+' · Openstaand loon '+cash(x.closing45.due)+' · Over '+cash(x.closing45.net):''))).join(''),'Geen open afspraken.'))+
- panel('Gespreksverslag',slice20(past,x=>line15(esc(modWorldDeals.topics21[x.key]||x.chair),esc(x.answer),dateHC21(x)+' · '+esc(x.text))+
- (x.answer==='Tegenvoorstel'&&x.year===w.year&&!w.finished&&past.find(v=>v.key===x.key)===x?actHC21('approve',x.key,'Voorwaarde accepteren'):'')+
- (x.key==='retain'&&x.answer==='Akkoord'&&x.year===w.year?jump('Geld','Contracten','Naar contracten'):'')))
+  (due.topic==='deficit'?'':respond('project','Ik geef de jeugd een kans','Zes officiële speelbeurten in twee seizoenen'))+
+  respond('solvency','Ik bewaak de kas','Na de jaarafrekening en achterstallige lonen blijft minstens € 0 over')+
+  (due.topic==='deficit'?'':respond('mandate','Ik wil zelf spelers kiezen','Bij akkoord beloof je het hoofddoel te halen'))+
+  actHC21('answer','hold','Ik wil nu niets toezeggen','chairChoice')+'</article>':'';
+ const details='<div class="chairIdentity">'+crest(t)+'<div><b>'+esc(t.board20.name)+'</b><small>'+teamHC21(w.club)+' · '+esc(modWorldDeals.vision20(t.board20))+'</small></div></div>'+
+  '<div class="chairFacts"><div>Vertrouwen<b>'+r.trust+'/100</b></div><div>Kas einde seizoen<b>'+modUiShared.shortEstimate(finance.closing)+'</b></div></div>';
+ const history=slice20(past,x=>'<article class="chairHistory"><small>'+dateHC21(x)+' · '+esc(x.chair)+'</small><h3>'+esc(modWorldDeals.topics21[x.key]||'Overleg')+'</h3>'+
+  '<b>'+esc(x.answer)+'</b><p>'+esc(x.text)+'</p>'+
+  (x.key==='retain'&&x.answer==='Akkoord'&&x.year===w.year?jump('Geld','Contracten','Naar contracten'):'')+'</article>');
+ const promises=pending.map(x=>line15(esc(x.terms),esc(x.result||'Lopend'),'Tot en met S'+x.until+(x.closing45?' · Eindsaldo '+cash(x.closing45.cash)+' · Openstaand loon '+cash(x.closing45.due)+' · Over '+cash(x.closing45.net):''))).join('');
+ return panel('Overleg met de voorzitter',details+
+  (own?quiet('Je bezit de meerderheid. Laat een onafhankelijk bestuur over je eigen beloning beslissen.'):w.finished?jump('Trainer','Contract','Contract en toekomst'):ready+invite)+
+  (promises?'<h3>Afspraken</h3>'+promises:'')+
+  (!own&&!w.finished?chairTopics():'')+
+  quiet('Bij aankopen mag '+Math.round(100*e.room)+'% van de kas die overblijft meetellen voor toekomstige lonen.'))+
+  panel('Gespreksverslag',history||quiet('Hier kun je de antwoorden van de voorzitter teruglezen.'));
+}
+function chairRequest(key,caption,build,players){
+ const t=me(),q=modWorldDeals,question=q.brief24[key];
+ const cost=key==='assistant'?Math.max(1,Math.round(budgetForecast(w,t).income*.009)):build?.cost;
+ const request={reserve:'Mogen we meer van de kas gebruiken voor aankopen?',wages:'Kunnen we meer ruimte maken voor spelerslonen?',assistant:'Kunnen we tot de zomer een extra scout inschakelen?',retain:'Kunnen we meer loon bieden om een speler te houden?',solvency:'Ik wil geld opzijzetten voor de jaarafrekening.',goal:'Kunnen we het hoofddoel van dit seizoen aanpassen?',project:'Ik wil onze jeugd meer kansen geven.',mandate:'Kan ik meer zelf beslissen over aankopen?',policy:'Ik wil graag een andere koers bespreken.'};
+ const terms={reserve:'De clubkas blijft gelijk. De club mag een groter deel gebruiken om toekomstige lonen te dekken.',wages:'Je vraagt om meer ruimte binnen de bestaande clubkas.',assistant:'De club betaalt bij akkoord. Je lopende scoutingopdrachten duren dan korter.',retain:'Bij akkoord beloof je het contract te verlengen en de speler bij de club te houden.',solvency:q.cashPledge45,goal:'Je vraagt om een lichter doel vanwege blessures of financiële problemen.',project:'Bij akkoord beloof je in twee seizoenen minstens zes officiële speelbeurten voor de jeugd.',mandate:'In ruil beloof je het hoofddoel te halen. Bij een tegenvoorstel lees je eerst de nieuwe voorwaarde.'};
+ const detail=build?(build.reason||'Bouwtijd '+quantity(build.days,'dag','dagen')+'. Bij akkoord begint het werk direct.'):terms[key];
+ const proposal=question||request[key]||'Kunnen we investeren in '+caption.toLowerCase()+'?';
+ const costLine=cost&&!build?.reason?'<div class="chairCost"><small>Eenmalig uit de clubkas</small><b>'+cash(cost)+'</b></div>':'';
+ const choose=key==='retain'?empty15(players.map(p=>actHC21('keep',p.id,esc(p.name),'chairChoice')).join(''),'Er loopt geen eigen contract af.'):
+  build?.reason?'':actHC21('discuss',key,question?'Stel deze vraag':'Leg dit voorstel voor','primary');
+ modal(caption,'<section class="chairRequest"><div class="chairIdentity">'+crest(t)+'<div><b>'+esc(t.board20.name)+'</b><small>Voorzitter · '+teamHC21(t.id)+'</small></div></div>'+
+  '<div class="thread31">'+bubble31('Jij',proposal,true)+'</div>'+costLine+(detail?'<p>'+esc(detail)+'</p>':'')+choose+btn('close','Ik denk er nog over na')+'</section>');
 }
 async function careerClick21(k,v){
  const d=$('#sheet'),a=modWorldDeals.syncCareer21(w),t=w.teams[v],q=modWorldDeals;
@@ -75,9 +109,7 @@ async function careerClick21(k,v){
  if(k==='ask'){
   const caption=q.topics21[v],build=modWorldFacilities.buildingProposal(w,me(),v),players=me().roster.filter(p=>p.contract===1&&!p.loan);
   if(!caption)return true;
-  const details={reserve:'Een groter deel van de kas mag toekomstige loonkosten dekken na een aankoop.',wages:'Vraag extra ruimte om een hoger spelersloon te kunnen dragen.',assistant:'Huur een assistent in tot de zomer. Kost '+cash(Math.max(1,Math.round(budgetForecast(w,me()).income*.009)))+'.',retain:'Vraag extra loonruimte voor een speler met een aflopend contract.',solvency:'Reserveer meer kasgeld. '+q.cashPledge45,goal:'Vraag om een lichter primair doel bij blessures of financiële problemen.',project:'Beloof in twee seizoenen zes officiële speelbeurten voor de jeugd.',mandate:'Vraag ruimte voor eigen aankopen in ruil voor het halen van het hoofddoel.',policy:'Laat de voorzitter weten dat je een andere koers wilt.'};
-  modal(caption,'<div class="thread31">'+bubble31(me().board20.name,'Wat wil je voorstellen?')+'</div>'+quiet(build?(build.reason||'Investering '+cash(build.cost)+' · bouwtijd '+quantity(build.days,'dag','dagen')+'. Bij akkoord start de bouw direct.'):q.brief24[v]||details[v])+
-   (v==='retain'?empty15(players.map(p=>actHC21('keep',p.id,esc(p.name))).join(''),'Er loopt geen eigen contract af.'):build?.reason?'':actHC21('discuss',v,'Aan de voorzitter voorleggen','primary')));return true
+  chairRequest(v,caption,build,players);return true
  }
  if(['discuss','keep','approve','answer'].includes(k)){
   if(k==='answer'&&!a.invite)return true;
@@ -89,7 +121,7 @@ async function careerClick21(k,v){
    if((k==='answer'||k==='approve'&&a.invite?.proposal24===v)&&a.invite&&!r.error&&r.answer==='Akkoord'){q.roomMsg21(w,a.invite.topic,a.invite.text,'Besproken');delete a.invite}
   }
   if(r.error){modal('Overleg',quiet(r.error));return true}
-  await persist();modal(me().board20.name,'<div class="thread31">'+bubble31('Jij',k==='answer'&&v==='hold'?'Ik wil nu niets toezeggen.':q.topics21[k==='keep'?'retain':v]||'Ons overleg',true)+bubble31(r.answer,r.text)+'</div>'+(v==='futurePlan'?jump('Trainer','Contract','Contract bekijken'):v==='squadPlan'?jump('Selectie','Rollen','Speeltijd bekijken'):'')+(r.answer==='Tegenvoorstel'?actHC21('approve',v,'Voorwaarde accepteren','primary'):'')+actHC21('close','','Terug naar overleg'));return true
+  await persist();modal(me().board20.name,'<div class="thread31">'+bubble31('Jij',k==='answer'&&v==='hold'?'Ik wil nu niets toezeggen.':k==='discuss'&&q.brief24[v]||q.topics21[k==='keep'?'retain':v]||'Ons overleg',true)+bubble31(r.answer,r.text)+'</div>'+(v==='futurePlan'?jump('Trainer','Contract','Contract bekijken'):v==='squadPlan'?jump('Selectie','Rollen','Speeltijd bekijken'):'')+(r.answer==='Tegenvoorstel'?actHC21('approve',v,'Voorwaarde accepteren','primary'):'')+actHC21('close','','Terug naar overleg'));return true
  }
  if(k==='close'){d.close();go15('Bestuur','Overleg');return true}
  return true

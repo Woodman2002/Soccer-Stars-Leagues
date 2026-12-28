@@ -211,7 +211,10 @@ function checkDuel(shots,manual,final,restart){
 
     // From the new board compare the original input and a fresh AI decision.
     const chosen=ai.simulate(structuredClone(live));
-    assert.equal(chosen.lastShot.digest23,restart.chosen);
+    const oldChoice=structuredClone(live);
+    play(oldChoice,[...restart.input247,restart.chosen]);
+    finish(oldChoice);
+    assert.equal(chosen.lastShot.digest23,restart.hand);
     film.replayFrames(chosen.lastShot);
     finish(chosen);
     play(live,[...shots.at(-1).slice(0,3),restart.fixed]);
@@ -240,6 +243,7 @@ test('2.38 behoudt iedere schotbaan, ook na het doelpunt en de nieuwe aftrap',()
   ];
   checkDuel(shots,false,[null,[1,1]],{
     past:3434803824,present:3832856450,fixed:2005313043,chosen:2413804268,
+    input247:[9,-2.6927937030769655,1],hand:3393549827,
     plans:[
       {name:'Middenblok · breed',points:[
         [0.2622892126474498,0.9333333333333333],
@@ -283,6 +287,7 @@ test('2.39 behoudt iedere schotbaan bij een automatische en een handmatige start
     [7,-3.0350979873664103,1,373751237]
   ],true,[0,[1,0]],{
     past:1311079,present:3127763003,fixed:3553525801,chosen:1636714609,
+    input247:[7,-3.0350979873664103,0.87109375],hand:3044577964,
     plans:[
       {name:'Counter · centraal',points:[
         [0.0872758216716555,0.6519984707848427],
@@ -302,12 +307,72 @@ test('2.39 behoudt iedere schotbaan bij een automatische en een handmatige start
   });
 });
 
+// Captured from 2.47 f4699b8. Preserve every old input and checksum
+// independently of what the current trainer chooses to do.
+test('2.47 behoudt de twee volledige duels en de strafserie',()=>{
+  checkDuel([
+    [3,1.0288715940506574,1,843490370],
+    [6,1.432820973765615,1,958665705],
+    [0,2.0967325969271164,0.86484375,1146300519],
+    [6,2.8138725566325844,0.62375,2192751609],
+    [4,2.3891153712928364,0.16796875,1584344377],
+    [5,-3.104192741047058,0.84921875,83326681],
+    [8,2.7204371166955092,0.8515625,1037239196],
+    [4,3.0099091291878253,1,1736982094],
+    [5,2.5101941300741974,0.48828125,1038524989],
+    [4,0.1208304866765305,0.47265625,3491806651]
+  ],false,[1, [0, 3]]);
+  checkDuel([
+    [0,-0.028049934407051724,0.49609375,2257893451],
+    [6,2.5047833319161863,0.8406250000000001,111245536],
+    [0,-2.577533972604353,1,1162967065],
+    [5,-1.3325712914515948,1,3175702988],
+    [0,1.7822496784788249,1,3437626422],
+    [9,-2.734349161457783,0.4921875,2325576712],
+    [1,-3.0500899549415466,0.859375,3090623620],
+    [6,1.9113186074287554,1,3551244115],
+    [4,-0.5267340976078695,0.6742187500000001,2599733739],
+    [7,-0.26623666555845704,0.25390625,39029905]
+  ],true,[0, [1, 0]]);
+  const series=[
+    [0.03,0.03,-0.21738699165465086,0.6296010929435664,984973565],
+    [0.84,0.05,-2.9182566829554477,0.6958930463679948,493808255],
+    [-0.83,0.06,-0.21205750411731106,0.6036255936031176,2105009005],
+    [0.98,0.03,2.9688050576423546,0.6936926131245491,373595540],
+    [-0.85,0.02,-0.015250449774707733,0.6641537627243925,3349258574],
+    [-0.82,0.04,-2.921900859632465,0.6379026301066372,922883494],
+    [0.08,0.04,-0.2001014429038085,0.5498574638143975,1782964767]
+  ];
+  for(const worker of [main,round])for(const options of [{penalties:true},{durationSeconds:2,ko:true}]){
+    const pk=worker.core_penalties,m=game(options,worker.core_match);
+    while(m.phase!=='penalties'){
+      assert.ok(['aim','break'].includes(m.phase));
+      if(m.phase==='break')worker.core_match.resumeHalf(m);
+      else worker.core_match.advanceAim(m,worker.core_clock.preparation(m));
+    }
+    for(const side of [0,1])pk.confirmOrder(m,side);
+    for(const [dir,wait,angle,power,digest] of series){
+      assert.ok(pk.keeperChoice(m,dir,wait));
+      assert.ok(pk.revealTaker(m));
+      assert.ok(pk.penaltyShot(m,{angle,power}));
+      while(m.series.stage==='rolling')pk.penaltyTick(m);
+      const shot=m.penReplays21.at(-1);
+      assert.equal(shot.digest23,digest);
+      worker.core_replay.replayFrames(shot);
+      if(m.phase!=='done')assert.ok(pk.nextAttempt(m));
+    }
+    assert.deepEqual([m.phase,m.winner,m.series.goals],['done',0,[4,1]]);
+    assert.equal(m.series.attempts.length,7);
+    assert.equal(m.penReplays21.length,7);
+  }
+});
+
 test('volledig duel, identieke simulatie in beide workers en hervatten',()=>{
-  for(const [manual,winner,score] of [[false,1,[0,3]],[true,0,[1,0]]]){
+  for(const [manual,winner,score,count] of [[false,1,[0,1],10],[true,null,[1,1],11]]){
     const m=game();
     if(manual)assert.ok(M.shoot(m,AI.chooseShot(m,65)));
     const full=AI.simulate(structuredClone(m));
-    assert.deepEqual([full.phase,full.winner,full.score,full.count],['done',winner,score,10]);
+    assert.deepEqual([full.phase,full.winner,full.score,full.count],['done',winner,score,count]);
     assert.deepEqual(round.core_ai.simulate(structuredClone(m)),full);
 
     // Interrupt both paths during the first shot, before any contact settles.
@@ -315,7 +380,7 @@ test('volledig duel, identieke simulatie in beide workers en hervatten',()=>{
       m.coaches17=[true,true];
       M.advanceAim(m,main.core_clock.preparation(m));
       M.autoSub(m,m.turn);
-      assert.ok(M.shoot(m,AI.chooseShot(m)));
+      assert.ok(M.shoot(m,AI.computerShot(m)));
     }
     for(let i=0;i<20;i++)M.tick(m);
     assert.equal(m.phase,'rolling');
@@ -332,9 +397,9 @@ test('volledig duel, identieke simulatie in beide workers en hervatten',()=>{
 test('strafserie, verlenging en het opnieuw afspelen van strafschoppen', () => {
   for (const options of [{penalties:true}, {durationSeconds:2,ko:true}]) {
     const m = AI.simulate(game(options));
-    assert.deepEqual([m.phase,m.winner,m.series.goals],['done',0,[4,1]]);
-    assert.equal(m.series.attempts.length,7);
-    assert.equal(m.penReplays21.length,7);
+    assert.deepEqual([m.phase,m.winner,m.series.goals],['done',0,[4,2]]);
+    assert.equal(m.series.attempts.length,9);
+    assert.equal(m.penReplays21.length,9);
     for (const shot of m.penReplays21) replay.replayFrames(shot);
   }
 });

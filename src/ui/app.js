@@ -25,7 +25,7 @@ function help(){
   ['Opstellingen','<p>Maak je eigen opstelling bij Selectie of direct voor een los duel. Stippellijnen tonen vrije routes tussen je eigen schijven naar de middenstip. Bereik, precisie, de tegenstander en de echte balpositie kunnen de zet veranderen. Sleep een schijf of tik twee spelers aan om ze van plek te laten ruilen. Bewaar een variant met of zonder voorkeursspelers. Met de ster zet je hem vooraan in de tactiekbalk.</p><p>Tik onder Tactiek op een opstelling om die klaar te zetten voor de volgende aftrap na een geldig doelpunt of bij een nieuwe helft. Je bedenktijd loopt door. Met Plan wissen trek je de keuze in. Na een doelpunt kun je via Opstelling voor aftrap direct nog een andere kiezen. Van formatie veranderen kost geen wissel.</p>'],
   ['Verlenging en strafschoppen','<p>Bij een gelijke totaalscore in een knock-outduel volgen twee extra helften van vijftien voetbalminuten. Kies je bij een los duel voor Golden Goal, dan beslist het eerste geldige doelpunt in de verlenging de wedstrijd. Blijft het na de verlenging gelijk, dan volgt bij beide spelvormen een strafschoppenserie. Je kunt bij Spelvorm ook direct voor strafschoppen kiezen.</p><p>Beide teams nemen maximaal vijf strafschoppen zolang de serie nog open is. Daarna beslist het eerste ongelijke paar. Pas als alle inzetbare veldspelers hebben geschoten begint hun volgorde opnieuw.</p>'],
  ];
- modal('Zo speel je','<label>Kies een onderwerp<select id="helpTopic">'+options(chapters.map(([title],i)=>[i,title]),0)+'</select></label><div id="helpBody" aria-live="polite"></div>');
+ modal('Zo speel je',btn('firstSteps','Probeer het zelf · 3 min','wide')+'<label>Kies een onderwerp<select id="helpTopic">'+options(chapters.map(([title],i)=>[i,title]),0)+'</select></label><div id="helpBody" aria-live="polite"></div>');
  const show=()=>$('#helpBody').innerHTML=chapters[$('#helpTopic').selectedIndex][1];
  $('#helpTopic').onchange=show;show();
 }
@@ -161,15 +161,15 @@ async function saveSeparateCareer(id,create){
 async function home(){
  delete $('#app').dataset.hub;view='home';const gen=++homeGeneration;
  $('#app').innerHTML='<div class="busy" role="status">Hoofdmenu openen…</div>';
- let match=null,metas=[],savedCup16=null;
+ let match=null,metas=[],savedCup16=null,friends=null;
  try{
-  const [all,saved]=await Promise.race([Promise.all([keys(),read('match/free')]),new Promise((_,reject)=>setTimeout(()=>reject(Error('Lokale opslag reageert niet')),6000))]);match=saved;if(all.includes('cup16'))savedCup16=await read('cup16');
+  const [all,saved]=await Promise.race([Promise.all([keys(),read('match/free')]),new Promise((_,reject)=>setTimeout(()=>reject(Error('Lokale opslag reageert niet')),6000))]);match=saved;if(all.includes('friends-cup'))friends=await read('friends-cup');if(all.includes('cup16'))savedCup16=await read('cup16');
   metas=(await Promise.all(all.filter(k=>String(k).startsWith('meta/')).map(read))).filter(Boolean);
  }catch{toast('Lokale opslag is niet beschikbaar. Een los duel kan wel starten.')}
  if(view!=='home'||gen!==homeGeneration)return;
  metas.sort((a,b)=>b.updated-a.updated);
  const current=metas[0];
- if(current&&!current.division31)try{const old=await read(current.id);if(old)Object.assign(current,modUiLanding.summary31(old))}catch{}
+ if(current&&!current.division31)try{const old=await read(current.id);if(old)Object.assign(current,modUiLanding.summary31(old))}catch(error){console.warn('Carrièredetails niet beschikbaar',error.name)}
  if(view!=='home'||gen!==homeGeneration)return;
  $('#app').innerHTML=landing(!!(metas.length||match),current);
  modUiLanding.colour31($('.hero31'),current?.team31);
@@ -178,6 +178,7 @@ async function home(){
  $('#saves').innerHTML='<div class="headline31"><h2>Opgeslagen</h2>'+btn('import','Back-up importeren','tiny')+'</div>'+
  (match?'<div class="save31"><div><b>'+esc(match.m.teams[0].name)+' – '+esc(match.m.teams[1].name)+'</b><small>Los duel · '+match.m.score.join('–')+'</small></div>'+btn('resumefree','Hervatten','tiny')+'</div>':'')+
  (metas.length?'<details><summary>'+metas.length+(metas.length===1?' carrière':' carrières')+' beheren</summary>'+metas.map(saved).join('')+'</details>':!match?'<small>Je voortgang wordt op dit apparaat bewaard.</small>':'');
+ if(friends)$('[data-act="friendsCup"] small').textContent=friends.winner!=null?'Eindstand bekijken':'Hervatten · '+friends.players.length+' spelers';
  if(savedCup16){
   const tile=$('[data-act="setup:cup16"]');
   if(tile)tile.innerHTML=modUiNavigation.icon('Competities')+'<span>'+esc(savedCup16.title)+'<small>'+country16(savedCup16.id)+' · '+(savedCup16.winner?'Eindstand':'Hervatten')+'</small></span><i>›</i>';
@@ -208,16 +209,18 @@ function launchFree(mode,h,a,perHalf=20,level=null,plans=[],rule='match',relaxed
 }
 function config(type){
  setup=type;
- if(type==='career'){modal('Nieuwe carrière',btn('newavailable','Zonder club beginnen','wide')+pickTeam('homeclub','Jouw club',null,false)+'<div hidden>'+btn('newcareer','Carrière starten','primary wide')+'</div>');return}
+ if(type==='career'){modal('Nieuwe carrière',btn('newavailable','Zonder club beginnen','wide')+pickTeam('homeclub','Jouw club',null,false)+'<div hidden id="careerChoice">'+btn('previewClub','Bekijk de uitdaging','wide')+'<div role="status"></div>'+btn('newcareer','Carrière starten','primary wide')+'</div>');return}
  const first=34*(newSeed()%8),other=34*((first/34+1+newSeed()%7)%8);
  if(type==='custom'){
   chosen=[first,first+1,other,other+1].map(i=>clubs[i].id);customSheet();return;
  }
  const pick=(title,field,index)=>pickTeam(field,title,clubs[index].id);
- modal(({quick:'Losse wedstrijd',local:'Pass & play',training:'Oefenveld'})[type],pick('Thuis','homeclub',first)+pick('Uit','awayclub',other)+
+ modal(({quick:'Losse wedstrijd',local:'Pass & play',training:'Oefenveld'})[type],
+ (type==='training'?'<button type="button" id="measureShots"><b>Meet je schot</b><span>50 vaste doelen · alleen op dit toestel</span></button>':'')+pick('Thuis','homeclub',first)+pick('Uit','awayclub',other)+
  '<div class="grid"><label>Wedstrijdlengte<select id="length">'+options([['6','Kort · 2 × 30 sec'],['10','2 × 1 min'],['16','2 × 1½ min'],['20','2 × 2 min'],['25','2 × 2½ min']],'20')+'</select></label><label>Thuisformatie<select id="form">'+options([['club','Clubformatie'],...Object.keys({...forms,...modUiSubstitutions.library21()}).map(n=>[n,n])],'club')+'</select></label></div>'+
- (type!=='training'?'<label>Spelvorm<select id="dueltype"><option value="match">Wedstrijd</option><option value="ko">Knock-out</option><option value="golden">Golden Goal</option><option value="pen">Strafschoppen</option></select></label>':'')+(type==='quick'?'<label>Tegenstander<select id="level">'+options([['club','Clubtrainer'],['40','Lerend · 40'],['65','Ervaren · 65'],['92','Expert · 92']],'club')+'</select></label>':'')+
+ (type!=='training'?'<label>Spelvorm<select id="dueltype"><option value="match">Wedstrijd</option><option value="ko">Knock-out</option><option value="golden">Golden Goal</option><option value="pen">Strafschoppen</option></select></label>':'')+(type==='quick'?'<label>Tegenstander<select id="level">'+options([['club','Clubtrainer'],['40','Lerend · 40'],['52','Gevorderd · 52'],['65','Ervaren · 65'],['80','Sterk · 80'],['92','Expert · 92']],'club')+'</select></label>':'')+
  '<label class="ease"><input type="checkbox" id="relaxed"> Rustige stand · '+(type==='training'?'De wedstrijdklok staat stil bij het richten. Je hebt hier al onbeperkt tijd per beurt.':'Beide teams krijgen de helft meer bedenktijd per beurt. De wedstrijdklok loopt door.')+'</label>'+btn('newfree',type==='training'?'Oefenveld openen':'Naar de aftrap','primary'));
+ if(type==='training')$('#measureShots').onclick=modUiShotMeasurement.open;
  const level=$('#level');
  if(level){
   const help=document.createElement('p');
@@ -225,10 +228,12 @@ function config(type){
   level.parentElement.after(help);
   const explain=()=>help.textContent=({
    club:'De clubtrainer leest het veld en zoekt zetten met de vaardigheden van deze club en trainer.',
-   40:'Lerend ziet posities minder scherp en onderzoekt minder mogelijkheden. Dit is een vast niveau.',
+   40:'Lerend ziet posities grover en bekijkt vooral de eenvoudige schoten.',
+   52:'Gevorderd verkent meer snijhoeken en kijkt vaker naar een mogelijk antwoord.',
    65:'Ervaren ziet posities scherper en vergelijkt meer schoten en mogelijke tegenzetten.',
+   80:'Sterk verkent ook de volgende zet na een tegenaanval en vergelijkt meer routes.',
    92:'Expert schat posities nauwkeurig in en rekent verder vooruit. Ook deze trainer ziet het veld niet perfect.'
-  })[level.value];
+  })[level.value]+' Ook de computer kan misrichten. De spreiding is voorlopig geschat. Jouw schot krijgt geen extra afwijking.';
   level.addEventListener('change',explain);explain();
  }
  const menus={...forms,...modUiSubstitutions.library21()};
@@ -248,6 +253,7 @@ function config(type){
   parent.after(hint);
   const paintMode=()=>{
    hint.textContent=duel.value==='golden'?'Bij gelijkspel wint het eerste doelpunt in de verlenging. Blijft het gelijk, dan volgen strafschoppen.':duel.value==='ko'?'Bij gelijkspel volgt een volledige verlenging en zo nodig een strafschoppenserie.':'';
+   if(duel.value==='pen'&&level)hint.textContent='Bij strafschoppen telt de speler die schiet of keept. Het leesniveau geldt alleen voor het veldspel. Ook de computer kan misrichten.';
    hint.hidden=!hint.textContent;
    const penalties=duel.value==='pen';
    for(const node of document.querySelectorAll('#sheet .formSel21,#sheet label:has(#length),#sheet .ease,#sheet #levelHelp,#sheet label:has(#level)'))node.hidden=penalties;
@@ -302,6 +308,19 @@ document.addEventListener('click',async e=>{
  try{
  if(k==='close'){d.close();return}
  if(k==='help'){help();return}
+ if(k==='tacticsLab'){
+  const w=view==='career'?getW():null;
+  const club=w?.teams?.[w.club];
+  modUiTacticsLab.open(club?modCoreFormations.teamForm(club):null);return
+ }
+ if(k==='friendsCup'){await modUiFriendsCup.show();return}
+ if(k==='newFriends'){modUiFriendsCup.setup(true);return}
+ if(k==='drawFriends'){await modUiFriendsCup.start();return}
+ if(k==='playFriends'){
+  await modUiFriendsCup.play(async()=>{await home();await modUiFriendsCup.show()});
+  if(liveState())view='live';return
+ }
+ if(k==='firstSteps'){modUiFirstSteps.open();return}
  if(liveState()&&await liveAction(action))return;
  if(k==='home'){await home();return}
  if(view==='career'&&await careerAction(action,false,button))return;
@@ -323,7 +342,28 @@ document.addEventListener('click',async e=>{
  if(k==='sim16'){await complete16();return}
  if(k==='play16'){await play16();return}
  if(k==='setup'){config(v);return}
- if(pickerAction(button,k,v,z))return;
+ if(pickerAction(button,k,v,z)){
+  const choice=$('#careerChoice');
+  if(choice&&k==='pickteam'&&choice.preview?.club!==v){
+   choice.preview=null;choice.querySelector('[role=status]').replaceChildren();$('[data-act="previewClub"]').hidden=false;
+  }
+  return;
+ }
+ if(k==='previewClub'){
+  const chosen=$('#homeclub').value,choice=$('#careerChoice');
+  if(!choice||!byId[chosen])return;
+  const result=choice.querySelector('[role=status]');
+  result.textContent='Selectie, verwachtingen en begroting ophalen…';
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  if(!choice.isConnected||!d.open)return;
+  // A preview and a subsequent start share one world. No save on preview.
+  const preview=createWorld(chosen,choice.seed??=newSeed());
+  modWorldCoachTalk.first(preview);
+  result.innerHTML=modUiClubStart.challenge(preview,preview.teams[chosen]);
+  if(!choice.previewCleanup){d.addEventListener('close',()=>{choice.preview=null},{once:true});choice.previewCleanup=true}
+  choice.preview=preview;button.hidden=true;
+  return;
+ }
  if(k==='replay'){d.close();const s=freeLive.last;launchFree(s.controls.length===2?'local':'quick',v,z,s.m.perHalf,s.level,null,s.m.directSeries?'pen':s.m.goldenGoal?'golden':s.m.ko?'ko':'match',s.m.relaxedAim);return}
  if(k==='newfree'){
  const a=$('#homeclub').value,b=$('#awayclub').value;if(a===b){toast('Kies twee verschillende teams');return}
@@ -332,7 +372,10 @@ document.addEventListener('click',async e=>{
  if(k==='newcareer'||k==='newcustom'||k==='newavailable'){
  if(k==='newcareer'&&!byId[$('#homeclub').value])return;
  if(k==='newcustom'&&![4,6,8].includes(chosen.length)){toast('Kies vier, zes of acht clubs');return}
- const w=createWorld(k==='newavailable'?null:k==='newcustom'?chosen[0]:$('#homeclub').value,newSeed(),k==='newcustom'?chosen:null);if(k==='newcareer')modWorldCoachTalk.first(w);
+ const id=k==='newavailable'?null:k==='newcustom'?chosen[0]:$('#homeclub').value;
+ const choice=k==='newcareer'?$('#careerChoice'):null;
+ const w=choice?.preview?.club===id?choice.preview:createWorld(id,choice?.seed??newSeed(),k==='newcustom'?chosen:null);
+ if(k==='newcareer'&&!w.private21?.first34)modWorldCoachTalk.first(w);
  try{await saveSeparateCareer(w.id,id=>{w.id=id;return saveWorld(w,false,null,true)})}catch(error){modUiSaves.failure(error,w,null);return}
  const firstGuide=k==='newcareer'&&!modUiSaves.preferences('welcome').seen;
  if(firstGuide)modUiSaves.change('welcome',{seen:true});

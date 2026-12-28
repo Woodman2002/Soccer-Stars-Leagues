@@ -53,11 +53,13 @@ def run(browser, url, site):
         else:
             expect(p.locator('#relaxed')).not_to_be_checked()
             if setup=='quick':
-                for lv,text in [('club','clubtrainer'),('40','Lerend'),('65','Ervaren'),('92','Expert')]:
+                for lv,text in [('club','clubtrainer'),('40','Lerend'),('52','Gevorderd'),('65','Ervaren'),('80','Sterk'),('92','Expert')]:
                     p.select_option('#level',lv)
                     expect(p.locator('#levelHelp')).to_contain_text(text)
                 p.select_option('#dueltype','pen')
                 expect(p.locator('#relaxed')).to_be_hidden()
+                expect(p.locator('#level')).to_be_hidden()
+                expect(p.locator('#sheet')).to_contain_text('Het leesniveau geldt alleen voor het veldspel.')
                 p.select_option('#dueltype','match')
             p.locator('#relaxed').check()
             seed_next_draw(p,123)

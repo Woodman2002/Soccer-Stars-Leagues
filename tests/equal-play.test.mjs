@@ -80,7 +80,7 @@ function playPair(m,action){
   }
   compareBoards(human,m,!action.skip21&&m.lastShot.valid);
 }
-test('computerzetten zijn ook via de aanraakbediening uitvoerbaar, aan beide kanten',t=>{
+for(const decide of [A.direct13,A.computerShot])test('computerzetten zijn ook via de aanraakbediening uitvoerbaar, aan beide kanten · '+decide.name,t=>{
   let shots=0;
   for(const [i,h] of ['c68','c33','c23','c102'].entries()){
     const seed=23950+i;
@@ -95,7 +95,7 @@ test('computerzetten zijn ook via de aanraakbediening uitvoerbaar, aan beide kan
       M.advanceAim(m,K.preparation(m));
       if(m.phase!=='aim'||side!==m.turn)continue;
       M.autoSub(m,side);
-      const a=A.direct13(m);
+      const a=decide(m);
       if(!a.skip21)shots++;
       playPair(m,a);
     }

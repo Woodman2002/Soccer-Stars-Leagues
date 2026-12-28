@@ -257,7 +257,7 @@ def main():
     parser.add_argument("archive", nargs="?", type=Path, default=ZIP)
     parser.add_argument("--checkpoint", type=Path, action="append", default=[],
                         help="Trusted local after-Y.v8 from an earlier career, repeatable")
-    parser.add_argument("--old", type=Path, help="2.46.1 Pages ZIP for literal formation names")
+    parser.add_argument("--old", type=Path, help="2.46.1 or 2.47 Pages ZIP for literal formation names")
     args = parser.parse_args()
     archive = args.archive
     print(archive.name, hashlib.sha256(archive.read_bytes()).hexdigest(), flush=True)

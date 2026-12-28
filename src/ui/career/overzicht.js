@@ -4,7 +4,7 @@ function fixtureRow(f){
 let guideStep=null;
 async function openCareer(world,view='Overzicht',firstGuide=false){
  guideStep=firstGuide?0:null;
- places31.clear();migrate16(world);modWorldFacilities.migrate(world);modWorldPrestige.start(world);modWorldDeals.init17(world,true);modWorldDeals.init20(world);modWorldAbroad.migrate42(world);hall32.sync(world);modWorldCoachTalk.migrate(world);w=world;deskFilter22='free';deskPage22=0;search22='';proposed22=null;ownerSelected21='';ownerCountry21='';ownerStaff21='';coachView22={};trail=[];location20=level20=filter20=query20='';page20=pick20=0;scout20={};compare29=[];opponent29='';draft29=null;page15=routes(view)[0]?.[0]||'';tour15=cup15=group15=part15=year15=0;mail15='Alles';sort15=filter15=region15=bid15='';if(!w.custom)modWorldBoard.clubObjective(w);office='Bestuur';roundMode='Stand';round=null;marketFilter='all';marketSort='fit';transferSection='Markt';calendarMode='upcoming';internationalFocus='';rankingPage=0;archiveYear=null;archiveClub=w.club;marketMinima={};marketDetail={};selectedDay=null;marketNeed='';marketWage='';marketFee='';marketPage=0;marketText='';marketCountry='';tab=view;nation=me().country;div=Math.min(3,me().division);compTab='Stand';render();
+ places31.clear();migrate16(world);modWorldFacilities.migrate(world);modWorldPrestige.start(world);modWorldDeals.init17(world,true);modWorldDeals.init20(world);modWorldAbroad.migrate42(world);hall32.sync(world);modWorldCoachTalk.migrate(world);w=world;deskFilter22='free';deskPage22=0;search22='';proposed22=null;ownerSelected21='';ownerCountry21='';ownerStaff21='';coachView22={};trail=[];location20=level20=filter20=query20='';page20=pick20=0;scout20={};compare29=[];opponent29='';draft29=null;page15=routes(view)[0]?.[0]||'';tour15=cup15=group15=part15=year15=0;mail15='Alles';sort15=filter15=region15=bid15='';if(!w.custom)modWorldBoard.clubObjective(w);office='Bestuur';roundMode='Stand';round=null;marketFilter='all';marketSort='fit';transferSection='Markt';calendarMode='upcoming';internationalFocus='';rankingPage=0;archiveYear=null;archiveClub=w.club;marketMinima={};marketDetail={};selectedDay=null;marketNeed='';marketWage='';marketFee='';marketPage=0;marketText='';marketCountry='';tab=view;nation=me().country;div=Math.min(3,me().division);compTab='Stand';render();window.scrollTo(0,0);
 }
 function placementLedger11(nation,tier=null){
  if(!nation||w.custom)return '';
@@ -87,32 +87,13 @@ function shortText14(f,a){
 function moment31(t,label,line){
  return '<div class="moment31">'+crest(t)+'<small>'+esc(label)+'</small><h2>'+esc(t?.name)+'</h2><p>'+esc(line)+'</p></div>';
 }
-function dashboard31(next){
+function dashboard31(pending,invite){
  const t=me(),rank=t.division<4?standings(w,t.country,t.division):[],index=rank.findIndex(x=>x.id===t.id),entry=rank[index];
  const fit=t.roster.filter(p=>modWorldEmergency.playable(w,t,p)).length,hurt=t.roster.filter(p=>p.injuredUntil>w.day);
- const b=boardReport(w),offers=modWorldIncoming.all28(w),out=w.offers.filter(o=>o.state==='counter');
- const asks=t.roster.filter(p=>p.rel21?.ask),due=w.day<=26?26:end16(w);
- const items=[];
- const add=(act,text,urg=false)=>items.push(btn(act,'<span>'+esc(text)+'</span> ›','task31'+(urg?' now31':'')));
- if(w.private21?.invite)add('go15:Bestuur:Overleg','De voorzitter wil je spreken',true);
- if(modUiCoachFinance.settlements(w).length)add('go15:Trainer:Vermogen','Schikkingsvoorstel beoordelen',true);
- if(windowOpen(w)&&due-w.day<=3)add('go15:Transfers:Markt',w.day===due?'Transferdeadline vandaag':'Transferdeadline op '+dateLabel(w,due),w.day===due);
- if(out.length)add('go15:Transfers:Tegenbod',out.length+' tegenbod(en) · t/m '+dateLabel(w,Math.min(...out.map(o=>o.expires))),out.some(o=>o.expires===w.day));
- const pre=t.roster.filter(p=>preDue42(w,t,p)!=null);
- if(pre.length)add('go15:Transfers:Ontvangen','Voorcontract van elders · '+pre.map(p=>p.name).join(', '),true);
- if(offers.length>1)add('go15:Transfers:Ontvangen',offers.length+' biedingen ontvangen',offers.some(o=>o.until===w.day));
- if(fit<7||hurt.length)add('go15:Selectie:Fitheid',fit+' inzetbaar'+(hurt.length?' · geblesseerd: '+hurt.map(p=>p.name).join(', '):''),fit<5);
- if(!w.custom&&!t.insolvent22){
-  const next=modWorldRecruitment.registration43(w,t);
-  if(next.available<7||!next.venue)add('go15:Selectie:Planning','Inschrijving S'+next.year+' · '+next.available+' inzetbaar verwacht'+(!next.venue?' · controleer voorzieningen':''),next.missing>0||!next.venue);
- }
- if(asks.length)add(asks.length===1?'talk20:'+esc(asks[0].id):'go15:Selectie:Kleedkamer',asks.length===1?asks[0].name+' wil je spreken':asks.length+' gespreksverzoeken');
- const exp=t.roster.filter(p=>!p.loan&&p.contract===1&&!modWorldMarket.agreement14(w,p));
- if(exp.length&&end16(w)-w.day<=16)add('go15:Geld:Contracten',exp.length+' aflopende contracten');
- const alerts=items.length?'<div class="tasks31">'+items.join('')+'</div>':'';
+ const b=boardReport(w),alerts=decisionsToday(t,pending,invite,fit,hurt);
  const stat=(act,label,value)=>btn(act,'<small>'+label+'</small><b>'+esc(value)+'</b>','stat31');
  const stats='<section class="pulse31">'+stat('go15:Competities:'+(t.division===4?'Wachtkamer':''),'Stand',entry?.gp?(entry.shared21||index+1)+'e · '+entry.pts+' pt':t.division===4?'Wachtkamer':'–')+
- stat('go15:Selectie:Fitheid','Inzetbaar',fit+' / '+t.roster.length)+stat('go15:Bestuur:Bestuur','Vertrouwen',b.trust+' / 100')+stat('go15:Geld:Overzicht','Clubkas',cash(t.cash))+
+ stat('go15:Selectie:Fitheid','Inzetbaar',fit+' / '+t.roster.length)+stat('go15:Bestuur:Bestuur','Vertrouwen',b.trust+' / 100')+stat('go15:Geld:Overzicht','Clubkas',amount15(t.cash))+
  '<div>'+jump('Tactiek','Opstelling',ico('tactics')+' Tactiek')+jump('Selectie','Kleedkamer',ico('team')+' Kleedkamer')+'</div></section>';
  return {alerts,stats};
 }
@@ -127,7 +108,7 @@ function careerGuide(){
   ['Je geld','De kas is wat je nu hebt. Het verwachte saldo kan nog veranderen. Als trainer bespreek je geld met het bestuur.',['Geld','Overzicht','Financiën bekijken']]
  ][step];
  return '<aside class="careerGuide" aria-label="Korte uitleg"><small>Wegwijs · '+(step+1)+' van 5</small><h3>'+heading+'</h3><p>'+text+'</p><div class="actions">'+
-  (route?jump(...route):'')+btn('guideNext',step===4?'Klaar':'Volgende tip','primary')+(step<4?btn('guideSkip','Overslaan','tiny'):'')+'</div></aside>';
+  (route?jump(...route):btn('tryGuide','Zelf proberen · 3 min','primary'))+btn('guideNext',step===4?'Klaar':'Volgende tip','primary')+(step<4?btn('guideSkip','Overslaan','tiny'):'')+'</div></aside>';
 }
 function overview(){
  const next=w.fixtures.filter(f=>!f.sc&&owned(f)).sort((a,b)=>a.day-b.day)[0],pending=ownPending(w);
@@ -148,6 +129,8 @@ function overview(){
 
  const invite=w.invitation?panel(w.invitation.until===w.day?'Vandaag reageren · oefenduel':'Uitnodiging voor een oefenduel','<div class="row">'+crest(byId[w.invitation.club])+'<div class="grow"><b>'+esc(name(w.invitation.club))+'</b><small>'+dateLabel(w,w.invitation.day)+' · reageren t/m '+dateLabel(w,w.invitation.until)+'</small></div></div><div class="actions">'+btn('invite:yes','Inplannen','primary')+btn('invite:no','Afwijzen')+'</div>'):'';
  const recap=w.finished?'':quiet(w.custom?'Stopt bij je volgende duel.':w.day>=157?'Eindrondes vanaf '+dateLabel(w,finals16(w))+' · afsluiting op '+dateLabel(w,end16(w))+'.':pending?'':'Je stopt onderweg bij belangrijk nieuws.');
- const desk=w.custom?{alerts:'',stats:''}:dashboard31(next);
- return (w.invitation?.until===w.day?invite:'')+desk.alerts+notice(w,me(),true)+(w.custom?'':planning14.alert(w))+contractOffer(w)+careerGuide()+(w.incoming?panel('Transferbod',esc(name(w.incoming.buyer))+' biedt '+cash(w.incoming.price)+' voor '+esc(w.incoming.name)+'<div class="actions">'+btn('openbids','Bekijk bod','primary')+'</div>','accent'):'')+'<div class="grid">'+panel(title,subtitle+(story?'<p class="match-story"><b>'+esc(story.label)+'</b> '+esc(story.text)+'</p>':'')+(nextStake?'<p class="match-stake">'+esc(nextStake)+'</p>':'')+form+'<div class="actions">'+action+'</div>'+recap,'accent upcoming21')+desk.stats+(w.invitation?.until===w.day?'':invite)+panel(w.custom?'Competitie':'Clubhuis','<div class="metrics">'+metric('Beste vijf',me().roster.length<5?'–':quality(me()).toFixed(1).replace('.',','))+metric('Trainer',me().manager)+(w.custom?'':metric('Selectie',me().roster.length))+'</div><p class="muted">'+(w.custom?w.custom.length+' deelnemers · heen en terug':'Bestuursdoel · '+esc(modWorldBoard.clubObjective(w).goals[0].label))+'</p><div class="actions">'+(w.custom?'':jump('Scout','Jeugd','Jeugd')+jump('Wereld','Nieuws','Wereldnieuws'))+btn('rulesworld','Spelbeheer','tiny')+'</div>')+'</div>'+(!w.custom?panel('Inbox',mailbox(w,'Alles',true)):'');
+ const desk=w.custom?{alerts:'',stats:''}:dashboard31(pending,invite);
+ const actions='<div class="actions dayChoices">'+action+'</div>';
+ const today=!w.custom&&!w.finished&&!pending?'<section class="todayActions"><small>'+dateLabel(w)+' · '+esc(me().name)+'</small>'+actions+'</section>':'';
+ return today+desk.alerts+'<div class="grid">'+panel(title,subtitle+(!today?actions:'')+(story?'<p class="match-story"><b>'+esc(story.label)+'</b> '+esc(story.text)+'</p>':'')+(nextStake?'<p class="match-stake">'+esc(nextStake)+'</p>':'')+form+recap,'accent upcoming21')+desk.stats+careerGuide()+panel(w.custom?'Competitie':'Clubhuis','<div class="metrics">'+metric('Beste vijf',me().roster.length<5?'–':quality(me()).toFixed(1).replace('.',','))+metric('Trainer',me().manager)+(w.custom?'':metric('Selectie',me().roster.length))+'</div><p class="muted">'+(w.custom?w.custom.length+' deelnemers · heen en terug':'Bestuursdoel · '+esc(modWorldBoard.clubObjective(w).goals[0].label))+'</p><div class="actions">'+(w.custom?'':jump('Scout','Jeugd','Jeugd')+jump('Wereld','Nieuws','Wereldnieuws'))+btn('rulesworld','Spelbeheer','tiny')+'</div>')+'</div>'+(!w.custom?panel('Inbox',mailbox(w,'Alles',true)):'');
 }

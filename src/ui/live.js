@@ -96,7 +96,7 @@ function playerSheet22(m){
   '<div class="actions">'+btn('close','Terug naar veld','primary')+btn('deselect','Selectie wissen')+'</div>');
 }
 const human=()=>state.controls.includes(state.m.turn);
-const saveKey=()=>state.cupSeed!=null?'match/cup16':state.worldId?'match/'+state.worldId:'match/free';
+const saveKey=()=>state.friends?'match/friends':state.cupSeed!=null?'match/cup16':state.worldId?'match/'+state.worldId:'match/free';
 // Do not replay the time spent processing the release (including xG and
 // saving) as if the pieces had already been moving during that work.
 function startRollClock(){last=performance.now();acc=0}
@@ -126,6 +126,7 @@ function dispose(){
 function liveState(){return state}
 function startLive(s,finish,leave,seats,coach){
  dispose();unlockSound();state=s;selected=-1;signature='';last=0;acc=0;
+ modUiTacticLibrary.begin(s);
  const m=s.m;ensureClock(m);m.coaches17=[0,1].map(side=>!s.controls.includes(side));if(!m.series&&m.phase==='aim')restoreDiscs(m.board);m.practice=!!s.lab;m.recordReplays=true;document.body.classList.add('match');
  $('#app').innerHTML='<div id="arena22"><div class="top22"><div class="team22" id="homebadge">'+crest(m.teams[0])+'<b>'+esc(m.teams[0].name)+'</b></div><div class="score22"><b id="score"></b><small id="clock"></small></div><div class="team22" id="awaybadge"><b>'+esc(m.teams[1].name)+'</b>'+crest(m.teams[1])+'</div><strong id="turn"></strong><div class="turnmeter"><i></i><output></output></div></div><div class="boardbox"><div id="fieldnotice" aria-live="polite"></div><canvas aria-label="Speelveld met tien schijfjes" id="board"></canvas><div id="goalbanner" hidden><div class="goalcard"><span id="goalclubcrest"></span><div role="status"><small id="goalminute"></small><b>DOELPUNT</b><span id="goalside"></span><span id="goalscorer23"></span></div><button data-act="skipgoal" aria-label="Doelpuntviering overslaan">Verder ›</button></div><button id="goalShape17" data-act="goalShape17" hidden>Opstelling voor aftrap</button></div></div><div class="cardinfo" id="info"></div><div class="aux22"><div class="matchmeta">'+gauge+'</div><div id="extra22"></div></div><div class="matchtools" id="matchtools"></div><div id="pause22">'+btn('pause','Pauze')+'</div></div>';
  modUiAudio.homeCrowd(s,seats);
@@ -283,7 +284,7 @@ function startLive(s,finish,leave,seats,coach){
    worker??=new Worker(new URL('../world/game-worker.js',import.meta.url),{type:'module'});
    worker.onmessage=e=>{if(e.data?.id===task.id)finish(e.data.shot)};
    worker.onmessageerror=worker.onerror=e=>{e.preventDefault?.();finish(null)};
-   worker.postMessage({job:'shot',id:task.id,m:view,level});
+   worker.postMessage({job:'shot',id:task.id,m:view,level,planOnly:true});
   }catch{finish(null)}
  }
  function endPlan(){
@@ -292,13 +293,16 @@ function startLive(s,finish,leave,seats,coach){
   job=null;
  }
  function spendAim(ticks){
-  if(!job)return advanceAim(m,ticks);
+  // A spectator watches simulated preparation time. A cold first frame
+  // or a late answer costs wall time only. Live opponents pay every tick.
+  if(!job)return s.controls.length?advanceAim(m,ticks):undefined;
   const task=job,until=Math.max(0,task.at-m.clock.aim);
   if(ticks<until)return advanceAim(m,ticks);
   advanceAim(m,until);
   if(m.phase!=='aim'||m.turn!==task.side||m.count!==task.count)return;
-  const a=task.ready;
-  if(a){
+  const aim=task.ready;
+  if(!aim&&task.searching&&!s.controls.length)return;
+  if(aim){
    // Commit the planned substitution with its shot. A slow worker can
    // lose the turn, or be interrupted and resumed, before it is ready.
    if(task.swap){
@@ -310,6 +314,8 @@ function startLive(s,finish,leave,seats,coach){
     const change=m.changes.at(-1);toast('Wissel · '+change.out[0]+' → '+change.into[0]);
    }
    const plan=gamePlan(m,m.turn);
+   // Draw once, with the player and pressure at actual release, as for xG.
+   const a=aim.skip21?aim:modCoreExecution.release(m,aim,active(m,aim.slot));
    endPlan();
    if(shoot(m,a)){
     if(!a.skip21){
@@ -345,15 +351,33 @@ function startLive(s,finish,leave,seats,coach){
   if(text!==displayed){$('#clock').textContent=text;displayed=text}
  }
  // Fast-forward a spectator's playback only once the decision is ready.
- // Even a cold worker keeps paying normal live time while it thinks.
+ // Human matches always use the running live clock.
  const speed=()=>{
   if(m.phase==='aim'&&(!job||job.searching&&!job.ready))return 1;
   return !s.controls.length&&[2,4].includes(s.speed22)?s.speed22:1;
  };
+ // The new player must accept the device before any aiming time can
+ // elapse. A save is never an acknowledgement on a different device.
+ let accepted='';
+ const handTurn=()=>m.count+'/'+m.half+'/'+m.turn;
+ const passDevice=()=>s.friends&&m.phase==='aim'&&!m.series&&accepted!==handTurn();
+ function handOver(){
+  // An expired turn can still have its tactics editor on screen. Discard
+  // only the view. A plan already confirmed for the next kick stays put.
+  $('#plan21')?.remove();
+  stopGesture?.();selected=-1;
+  const side=m.turn,team=m.teams[side],turn=handTurn();
+  modal('Geef het toestel door','<div class="cupPass">'+crest(team)+'<h2>'+esc(s.friends.names[side])+' is aan zet</h2><p>'+esc(team.name)+' · '+m.score.join('–')+'</p>'+
+   '<p>Je tijd begint zodra je klaar bent.</p><button class="primary wide" id="friendReady">Ik ben klaar</button>'+btn('exitlive','Opslaan en naar de beker','wide')+'</div>');
+  $('#friendReady').onclick=()=>{
+   if(state!==s||turn!==handTurn())return;
+   accepted=turn;last=performance.now();acc=0;$('#sheet').close();
+  };
+ }
  // Pointer releases, AI decisions and menu events can arrive between
  // frames. Charge every completed aim tick before accepting the action.
  syncInput16=(now=performance.now())=>{
-  if(state!==s||boardLost||m.phase!=='aim'||celebration||$('#sheet').open)return false;
+  if(state!==s||passDevice()||boardLost||m.phase!=='aim'||celebration||$('#sheet').open)return false;
   if(!Number.isFinite(now)||now>performance.now()+1)now=performance.now();
   const elapsed=last?Math.max(0,now-last):0;last=Math.max(last,now);
   acc+=elapsed*speed();
@@ -376,6 +400,7 @@ function startLive(s,finish,leave,seats,coach){
    $('#plan21')?.remove();crowdBed(!$('#sheet').open&&m.series.stage!=='done',['aim','rolling'].includes(m.series.stage)?1.36:.77);penView??=shootoutView(state,save);penView.frame(ms);frame=requestAnimationFrame(loop);return;
   }
   const d=$('#sheet');
+  if(!d.open&&!document.hidden&&!celebration&&passDevice())handOver();
   if(!d.open&&!document.hidden){const active=effects.active();effects.update(ms);if(active&&!effects.active())priorBeat=null}
   const closeFinish=m.half>1&&m.clock.elapsed>.82*m.clock.regular&&Math.abs(m.score[0]+m.agg[0]-m.score[1]-m.agg[1])<=1;
   const danger=m.phase==='rolling'&&(m.tracking?.chance||m.tracking?.prior21>=3);
@@ -456,7 +481,7 @@ async function liveAction(action){
  const [key,arg]=action.split(':'),m=state.m,d=$('#sheet');
  if(!d.open&&m.phase==='aim'&&!celebration){
   const sameTurn=syncInput16?.();
-  if(!sameTurn&&key==='pass21')return true;
+  if(!sameTurn&&(key==='pass21'||state.friends&&['plan21','lineups','team','swap'].includes(key)))return true;
  }
  if(key!=='plan21')$('#plan21')?.remove();
  if(key==='pen'){penView?.action(arg,action.split(':')[2]);return true}
@@ -488,15 +513,15 @@ async function liveAction(action){
    (selected>=0?btn('profile22','Spelerskaart'):'');
   const score=m.series?m.series.goals:m.score;
   const subtitle=m.series?'Strafschoppen'+(m.directSeries?'':' · '+m.score.join('–')+' na verlenging'):clockText(m);
-  modal('Gepauzeerd',modUiMatchEffects.context23(m)+'<div class="pauseScore21"><div>'+crest(m.teams[0])+esc(m.teams[0].name)+'</div><strong>'+score.join(' – ')+'</strong><div>'+crest(m.teams[1])+esc(m.teams[1].name)+'</div></div><p class="context23">'+esc(subtitle)+'</p>'+modUiMatchEffects.requirements(m)+modUiMatchEffects.groupView(m)+'<div class="pauseMenu21">'+btn('close',!state.controls.length?'Verder kijken':'Verder spelen','primary')+btn('exitlive',state.worldId?'Opslaan en naar club':state.cupSeed!=null?'Opslaan en naar toernooi':'Opslaan en naar hoofdmenu')+(!state.worldId&&state.cupSeed==null?btn('leave16','Stoppen zonder opslaan','danger'):'')+'</div>'+(more?'<h3>Wedstrijd</h3><div class="actions">'+more+'</div>':'')+'<h3>Instellingen</h3><div class="actions">'+btn('sound','Geluid '+(soundOn()?'aan':'uit'))+btn('terrace','Publiek '+crowdLabel())+btn('motion','Minder beweging '+(quietMotion()?'aan':'uit'))+(state.controls.length?modUiShotInput.preferences():'')+btn('ruleslive','Bediening')+btn('opplive','Wedstrijdanalyse')+'</div>');
+  modal('Gepauzeerd',modUiMatchEffects.context23(m)+'<div class="pauseScore21"><div>'+crest(m.teams[0])+esc(m.teams[0].name)+'</div><strong>'+score.join(' – ')+'</strong><div>'+crest(m.teams[1])+esc(m.teams[1].name)+'</div></div><p class="context23">'+esc(subtitle)+'</p>'+modUiMatchEffects.requirements(m)+modUiMatchEffects.groupView(m)+'<div class="pauseMenu21">'+btn('close',!state.controls.length?'Verder kijken':'Verder spelen','primary')+btn('exitlive',state.worldId?'Opslaan en naar club':state.cupSeed!=null||state.friends?'Opslaan en naar toernooi':'Opslaan en naar hoofdmenu')+(!state.worldId&&!state.friends&&state.cupSeed==null?btn('leave16','Stoppen zonder opslaan','danger'):'')+'</div>'+(more?'<h3>Wedstrijd</h3><div class="actions">'+more+'</div>':'')+'<h3>Instellingen</h3><div class="actions">'+btn('sound','Geluid '+(soundOn()?'aan':'uit'))+btn('terrace','Publiek '+crowdLabel())+btn('motion','Minder beweging '+(quietMotion()?'aan':'uit'))+(state.controls.length?modUiShotInput.preferences():'')+btn('ruleslive','Bediening')+btn('opplive','Wedstrijdanalyse')+'</div>');
   modUiMatchEffects.bindProgramme(m);return true;
  }
  if(key==='matchstats'){stopGesture?.();modal('Wedstrijdcijfers',modUiMatchEffects.context23(m)+matchDetail(m,m.teams.map(t=>t.name)));modUiReview.bindFilm21(m,()=>liveAction('matchstats'));return true}
  if(key==='opplive'){opponentReport(m);return true}
  if(key==='review'){showReplay(m);return true}
  if(key==='ruleslive'){modal('Bediening','<p>Trek een eigen schijfje terug. Breng je vinger terug naar het vertrekpunt om te annuleren. Je kunt ook een schijf vasthouden en met je andere vinger elders trekken.</p><p>Bij <b>Inzet</b> zie je de richting van je schijfje op het scherm. De hoek loopt met de klok mee van 0° omhoog naar 90° rechts, 180° omlaag en 270° links. Elke richtstap hangt af van de precisie en fitheid van je speler. Volg het getal bij het fijnsturen als de pijl nauwelijks beweegt.</p>'+modUiShotInput.aimHelp+'<p>De pijl geeft de richting en gekozen kracht aan. Tik na selectie op de spelersnaam voor alle eigenschappen. Laat los om te spelen. Bij de rand kun je eerst je schijfje aantikken en daarna elders op het veld slepen.</p><p>Bij hoge gevoeligheid volstaat een kortere sleepbeweging. Een lage gevoeligheid geeft meer ruimte om de kracht te doseren. De maximale kracht blijft gelijk.</p><p>Je mag via je eigen doel kaatsen. Ligt het midden van de schijf na het uitrollen achter je eigen doellijn, dan komt die op een vrije plek op de eigen helft terug. Gaat de aftrap direct in een doel, dan krijgt de tegenstander een nieuwe aftrap. Na ieder schot krijgt de tegenstander een beurt. De klok loopt tijdens het richten en het bewegen van de bal op naar 45:00 en 90:00 en bij verlenging naar 105:00 en 120:00. De vijf spelers op het veld bepalen samen je bedenktijd. Als de balk leeg is, gaat de beurt over. Een al geschoten bal wordt uitgespeeld. In het pauzemenu staat de klok stil.</p>'+modUiStatistics.goalHelp42);return true}
- if(!state.worldId&&state.cupSeed==null&&key==='leave16'){modal('Wedstrijd beëindigen?','<p>Je kunt deze losse wedstrijd daarna niet meer hervatten.</p><div class="actions">'+btn('close','Verder spelen')+btn('discard16','Wedstrijd beëindigen','danger')+'</div>');return true}
- if(!state.worldId&&state.cupSeed==null&&key==='discard16'){const cb=startLive.leave;d.close();dispose();await modWorldStorage.remove('match/free');await cb();return true}
+ if(!state.worldId&&!state.friends&&state.cupSeed==null&&key==='leave16'){modal('Wedstrijd beëindigen?','<p>Je kunt deze losse wedstrijd daarna niet meer hervatten.</p><div class="actions">'+btn('close','Verder spelen')+btn('discard16','Wedstrijd beëindigen','danger')+'</div>');return true}
+ if(!state.worldId&&!state.friends&&state.cupSeed==null&&key==='discard16'){const cb=startLive.leave;d.close();dispose();await modWorldStorage.remove('match/free');await cb();return true}
  if(key==='exitlive'){if(!await storeMatch(state))return true;d.close();const cb=startLive.leave;dispose();await cb();return true}
  if(key==='plan21'){
   if(d.open)d.close();
@@ -525,11 +550,12 @@ async function liveAction(action){
  if(key==='lineups'||key==='team'){stopGesture?.();rosterPanel(state,key==='team'?+arg:state.controls.length===1?state.controls[0]:m.turn,save);return true}
  if(key==='swap'){if(state.controls.includes(+arg)&&$('#subout')?.selectedIndex>=0&&$('#subin')?.selectedIndex>=0&&substitute(m,+arg,+$('#subout').value,+$('#subin').value)){selected=-1;signature='';save();d.close();const c=m.changes.at(-1);toast('Wissel · '+c.out[0]+' → '+c.into[0])}return true}
 
- if(key==='second'){if(m.phase!=='break')return true;[0,1].filter(s=>!state.controls.includes(s)).forEach(s=>autoSub(m,s));resumeHalf(m);selected=-1;stadium('whistle');save();return true}
+ if(key==='second'){if(m.phase!=='break')return true;[0,1].filter(s=>!state.controls.includes(s)).forEach(s=>autoSub(m,s));resumeHalf(m);modUiTacticLibrary.begin(state);selected=-1;stadium('whistle');save();return true}
  if(key==='finish'){
   if(m.phase!=='done'||closing15===state)return true;
   closing15=state;
-  try{await startLive.finish(state)}finally{closing15=null}
+  const completed=state;
+  try{await startLive.finish(completed);modUiTacticLibrary.finish(completed)}finally{closing15=null}
   return true
  }
  if(key==='labreset'&&state.lab){modal('Oefensituatie','<div class="actions">'+['direct','band','dekking','combinatie','hoek','schuin','ruimtes','aftrap'].map((k,i)=>btn('scenario:'+k,['Vrije doelpoging','Via de boarding','Uitverdedigen','Combinatie','Bal uit de hoek','Schieten uit een scherpe hoek','Twee schietlijnen afdekken','Beginopstelling'][i])).join(' ')+btn('layoutlab','Veld indelen')+(state.practiceBefore?btn('retrylab','Schot opnieuw'):'')+'</div>');return true}

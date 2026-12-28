@@ -71,9 +71,13 @@ function showReplay(match,index=-1,continuous=false,rate21=1,back){
  if(index<0)index=shots.length-1;
  const shot=shots[index];
  if(!shot)return;
+ const contacts=[];
  let frames,seconds;
- try{({frames,seconds}=replayFrames(shot))}
+ try{({frames,seconds}=replayFrames(shot,contacts))}
  catch{modal('Herhaling niet beschikbaar','<p>Deze opname is onvolledig of de fysica wijkt af. Er wordt geen vervangende actie getoond.</p><button id="reviewBack23">Terug</button>');$('#reviewBack23').onclick=back||(()=>$('#sheet').close());return}
+ // Preserve the original four-tick slider, frame count and ball rotations.
+ // Extra frames between samples are only shown on deliberate contact jumps.
+ const samples=frames.filter(f=>f.step%4===0||f===frames.at(-1));
  const actions={'breed leggen':'De bal naar de zijkant spelen','dieptepass':'Ruimte in de diepte zoeken','plaatsen':'Met minder kracht plaatsen','schietlijn sluiten':'De vrije schiethoek afsluiten','aansluiten':'Aansluiten achter de bal','vrijspelen':'Een medespeler vrijspelen','terugzakken':'Terugzakken richting eigen doel','netkaats':'Via het eigen net uitverdedigen','doellijn ruimen':'Wegwerken van de lijn','doel':'Doelpoging','controle':'Gedoseerde doelpoging','bal via band':'Bal via de lange band','schijf via band':'Schijf via de lange band','combinatie':'Combinatieschot','ruimen':'Bal wegspelen','dekking':'Schietlijn afdekken','hoek opzoeken':'Bal in de hoek leggen'};
  const idea=shot.intent&&actions[shot.intent.type];
  const events=goalEvents(match,shots),scored=events.get(shot);
@@ -82,7 +86,7 @@ function showReplay(match,index=-1,continuous=false,rate21=1,back){
  const goal=shot.goalie!=null?shot.result:shot.valid?label+' voor '+match.teams[shot.goal].name:shot.goal>=0?'Directe aftrap vervallen':'';
  modal('Schotherhaling','<label>Wedstrijdmoment<select id="history20">'+modUiShared.options(shots.map((x,i)=>[String(i),(x.goalie!=null?'Strafschop · '+x.result:'Zet '+x.number+(x.chance21?' · Schot':''))+' · '+x.player+(events.get(x)?.own?' · Eigen doelpunt':x.valid?' · Goal':'')]).reverse(),String(index))+'</select></label><p class="reviewline">Zet van <b>'+esc(shot.player)+'</b> · '+Math.round(shot.power*100)+'% kracht · '+freeRange(Math.hypot(shot.board[shot.slot].vx,shot.board[shot.slot].vy))+'% veldbereik'+(goal?' · '+esc(goal):'')+'</p>'+(idea?'<p class="muted">Keuze trainer · '+esc(idea)+'<br>'+esc(shot.intent.reason)+'</p>':'')+
  '<canvas id="replayboard" aria-label="Herhaling van het laatste schot"></canvas>'+
- '<label class="reviewtime">Schotverloop <output id="replaytime"></output><input type="range" id="replaystep" aria-label="Tijdstip in de herhaling" min="0" max="'+(frames.length-1)+'" value="0"></label>'+
+ '<label class="reviewtime">Schotverloop <output id="replaytime"></output><input type="range" id="replaystep" aria-label="Tijdstip in de herhaling" min="0" max="'+(samples.length-1)+'" value="0"></label>'+
  '<div class="actions"><button id="reviewplay" class="primary">Pauzeren</button><button id="reviewrate">Snelheid 1×</button>'+ (shot.on&&shot.fitness?'<button id="practiseframe">Oefen vanuit dit beeld</button>':'')+'</div>');
  $('#history20').onchange=e=>showReplay(match,+e.target.value,continuous,speed,back);
  $('#history20').parentElement.insertAdjacentHTML('afterend','<div class="actions"><button id="from21">Vanaf aftrap</button><button id="prev21">Vorige</button><button id="next21">Volgende</button></div><p class="hint21">'+esc(shot.time21||'')+' · '+(shot.xg21!=null?'xG '+esc(modUiShared.shotChance(shot.xg21)):'')+'</p>');
@@ -90,16 +94,45 @@ function showReplay(match,index=-1,continuous=false,rate21=1,back){
  $('#prev21').onclick=()=>showReplay(match,Math.max(0,index-1),continuous,speed,back);
  $('#next21').onclick=()=>showReplay(match,Math.min(shots.length-1,index+1),continuous,speed,back);
  const canvas=$('#replayboard'),slider=$('#replaystep'),d=$('#sheet'),play=$('#reviewplay'),rate=$('#reviewrate');
- const rotations=ballRotations(frames);
+ const rotations=ballRotations(samples),contactRotations=ballRotations(frames);
  let position=0,playing=true,speed=rate21,last=null,frame=0,timer23;
+ let idx=0,selectedContact=-1;
+ const describe=i=>i===10?'Bal':(match.teams[Math.floor(i/5)]?.name||'Ploeg')+' '+(1+i%5);
+ const nav=document.createElement('div');
+ if(contacts.length){
+  nav.className='contactNav';
+  nav.innerHTML='<button type="button" id="contactBack">Vorig contact</button><button type="button" id="contactNext">Volgend contact</button><output aria-live="polite"></output>';
+  slider.parentElement.after(nav);
+  const [prev,next]=nav.querySelectorAll('button'),label=nav.querySelector('output');
+  function jump(direction){
+   let i=selectedContact;
+   if(i<0)i=direction===1?contacts.findIndex(c=>c.step>samples[idx].step):contacts.findLastIndex(c=>c.step<samples[idx].step);
+   else i+=direction;
+   const c=contacts[i];
+   if(!c)return;
+   clearTimeout(timer23);playing=false;selectedContact=i;position=c.step/HZ;
+   const other=c.b!=null?describe(c.b):c.kind==='post'?'Paal':'Band';
+   label.textContent=(i+1)+' van '+contacts.length+' · '+describe(c.a)+' – '+other;
+   paint();
+  }
+  prev.onclick=()=>jump(-1);next.onclick=()=>jump(1);
+  nav.refresh=()=>{
+   if(selectedContact<0&&label.textContent)label.textContent='';
+   prev.disabled=selectedContact>=0?!selectedContact:samples[idx].step<=contacts[0].step;
+   next.disabled=selectedContact>=0?selectedContact===contacts.length-1:samples[idx].step>=contacts.at(-1).step;
+  };
+ }
  jump21(match,shots,events,i=>showReplay(match,i,continuous,speed,back),back);
  rate.textContent='Snelheid '+String(speed).replace('.',',')+'×';
  function paint(){
-  const target=position*HZ;
-  let idx=Math.min(frames.length-1,Math.floor(target/4));
-  if(position>=seconds)idx=frames.length-1;
+  idx=position>=seconds?samples.length-1:Math.floor((position*HZ+1e-8)/4);
+  const contact=contacts[selectedContact];
+  const view=contact?frames[contact.index]:samples[idx];
+  const rotation=view===samples[idx]?rotations[idx]:contactRotations[contact.index];
+  nav.refresh?.();
   slider.value=idx;
-  draw(canvas,{replayRules:shot.rules??(shot.goalie!=null?4:1),board:frames[idx].board,ballRotation:rotations[idx],teams:match.teams,turn:shot.turn},shot.goalie==null?{selected:shot.slot}:{selected:shot.slot,visible:[shot.slot,shot.goalie],rotate:true,spot21:true});
+  slider.dataset.tick=view.step;
+  draw(canvas,{replayRules:shot.rules??(shot.goalie!=null?4:1),board:view.board,ballRotation:rotation,teams:match.teams,turn:shot.turn},shot.goalie==null?{selected:shot.slot}:{selected:shot.slot,visible:[shot.slot,shot.goalie],rotate:true,spot21:true});
   $('#replaytime').textContent=position.toFixed(1).replace('.',',')+' / '+seconds.toFixed(1).replace('.',',')+' s';
   play.textContent=playing?'Pauzeren':position>=seconds?'Opnieuw afspelen':'Afspelen';
  }
@@ -108,9 +141,9 @@ function showReplay(match,index=-1,continuous=false,rate21=1,back){
   if(last!==null&&playing){position=Math.min(seconds,position+(now-last)*speed/1000);if(position>=seconds){playing=false;if(continuous&&index+1<shots.length){paint();timer23=setTimeout(()=>{if(canvas.isConnected&&d.open&&!playing)showReplay(match,index+1,true,speed,back)},Math.max(90,360/speed));frame=requestAnimationFrame(loop);return}}}
   last=now;paint();frame=requestAnimationFrame(loop);
  }
- const practise=$('#practiseframe');if(practise)practise.onclick=()=>{cancelAnimationFrame(frame);const i=+slider.value;practiceFrame(match,shot,frames[i].board,i===0)};
- slider.oninput=()=>{clearTimeout(timer23);playing=false;position=frames[+slider.value].step/HZ;paint()};
- play.onclick=()=>{clearTimeout(timer23);if(position>=seconds)position=0;playing=!playing;last=null;paint()};
+ const practise=$('#practiseframe');if(practise)practise.onclick=()=>{cancelAnimationFrame(frame);const contact=contacts[selectedContact];const view=contact?frames[contact.index]:samples[idx];practiceFrame(match,shot,view.board,view.step===0)};
+ slider.oninput=()=>{selectedContact=-1;clearTimeout(timer23);playing=false;position=samples[+slider.value].step/HZ;paint()};
+ play.onclick=()=>{selectedContact=-1;clearTimeout(timer23);if(position>=seconds)position=0;playing=!playing;last=null;paint()};
  rate.onclick=()=>{speed=({1:2,2:4,4:.5,.5:1})[speed];rate.textContent='Snelheid '+String(speed).replace('.',',')+'×'};
  paint();frame=requestAnimationFrame(loop);
 }

@@ -4,6 +4,14 @@ Nederlandstalig schijfjesvoetbal met clubcarrière, los duel, pass & play, oefen
 
 [Zo speel je](docs/spel.md) · [Onderzoeksarchief](docs/archief/README.md) · [Ontwikkelen en testen](#ontwikkelen-en-testen)
 
+## Versie 2.48
+
+Kies **Zo speel je** om zelf te schieten, te wisselen en een speler een contract aan te bieden. In de carrière laat **Jij bent aan zet** zien welke beslissing als eerste nodig is. Via **Nieuws** kun je clubs volgen en zien welke geruchten uitkwamen.
+
+De computer schat het veld in en kan bij de uitvoering afwijken. Je eigen schot volgt je vinger met dezelfde precisiegrens als voor de computer. Op het **Oefenveld** kun je je nauwkeurigheid meten en de resultaten op je toestel bewaren. In het **Tactieklab** deel je opstellingen en vergelijk je gespeelde helften. In de **Vriendenbeker** geef je één toestel door aan twee tot zes spelers.
+
+De [meetresultaten en beperkingen](docs/verslag-2.48.md) horen bij deze versie. Zie ook [hoe xG werkt](docs/kansen.md). De speluitleg hieronder over opslag en eerdere carrières blijft van toepassing.
+
 ## Herziening 2.47
 
 In **Spelbeheer** zie je per carrière de geschatte grootte, de laatste spelopslag, de bescherming van je browser en wanneer je een export hebt gemaakt. Kies **Opslag beschermen** om de browser te vragen het spel bij ruimtegebrek te bewaren. Maak daarnaast een export buiten de browser. Controleer het bestand in je downloads. Je kunt de herinnering na een seizoen overslaan of helemaal uitzetten. Bij een opslagfout kun je de stand uit het open venster downloaden.

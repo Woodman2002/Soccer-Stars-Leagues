@@ -1,6 +1,14 @@
 function menu15(){
- if(w.unemployed20)return '<section class="hub15"><h2>Voetbalwereld</h2><div>'+['Competities','Europa','Interlands','Wereld','Trainer','Eigendom','Historie'].map(k=>jump(k,'',ico(hubs[k][0])+'<span>'+hubs[k][1]+'</span>','tile15')).join('')+'</div></section>';
- return [['Wedstrijddag',['Selectie','Tactiek','Kalender','Inbox']],['Clubzaken',['Transfers','Scout','Bestuur','Geld']],['Voetbalwereld',['Competities','Europa','Interlands','Wereld']],['Carrière',['Trainer','Eigendom','Statistieken','Historie']]].map(([title,keys],i)=>'<section class="hub15 tone'+i+'"><h2>'+title+'</h2><div>'+keys.map(k=>jump(k,'',ico(hubs[k][0])+badge15(k)+'<span>'+hubs[k][1]+'</span>','tile15')).join('')+'</div></section>').join('');
+ const descriptions={
+  Selectie:'Spelers, fitheid en contracten',Tactiek:'Opstelling en oefenduels',Kalender:'Programma en deadlines',Inbox:'Berichten en uitnodigingen',
+  Transfers:'Kopen, huren en verkopen',Scout:'Talenten en rapporten',Bestuur:'Overleg, doelen en stadion',Geld:'Clubkas, lonen en betalingen',
+  Competities:'Stand, beker en play-offs',Europa:'Toernooien en plaatsen',Interlands:'Landen en selecties',Wereld:'Nieuws en clubprestige',
+  Trainer:'Mijn contract en vacatures',Eigendom:'Clubs en aandelen',Statistieken:'Cijfers en prestaties',Historie:'Erelijst en records'
+ };
+ const sections=w.unemployed20?[['Voetbalwereld',['Competities','Europa','Interlands','Wereld','Trainer','Eigendom','Historie']]]:
+  [['Wedstrijddag',['Selectie','Tactiek','Kalender','Inbox']],['Clubzaken',['Transfers','Scout','Bestuur','Geld']],['Voetbalwereld',['Competities','Europa','Interlands','Wereld']],['Carrière',['Trainer','Eigendom','Statistieken','Historie']]];
+ const tile=k=>jump(k,'',ico(hubs[k][0])+(w.unemployed20?'':badge15(k))+'<span>'+hubs[k][1]+'</span><small>'+descriptions[k]+'</small>','tile15');
+ return sections.map(([title,keys],i)=>'<section class="hub15 tone'+i+'"><h2>'+title+'</h2><div>'+keys.map(tile).join('')+'</div></section>').join('');
 }
 const places31=new Map();
 function go15(k,p='',back=false,restore=false){
@@ -27,7 +35,7 @@ function go15(k,p='',back=false,restore=false){
  }
  if(k==='Competities'){compTab=page15==='Beker'?'Beker':'Stand';round=null;roundMode='Stand';if(div===4&&page15!=='Wachtkamer')div=3}
  if(k==='Bestuur')office=page15;
- if(!w.custom)recover(w,me());
+ if(!w.custom&&me().lastDay!=null&&me().lastDay<w.day)recover(w,me());
  render();window.scrollTo(0,y);
  if(page15==='Clubprestige'&&!y&&!back&&innerHeight<760)document.querySelector('.pr36')?.scrollIntoView({block:'start'});
 }

@@ -77,13 +77,15 @@ test('xG kan de beslissing, het schot, de klok of de score niet sturen',()=>{
       grades:r.rows.map(x=>[x.id,x.grade,x.parts,x.motm]),
       board:m.board,teams:m.teams,shots:m.shots20.map(({xg21,...shot})=>shot)};
   };
-  const expected=run(),original=C.estimate10;
+  const expected=run(),original=C.estimateChance;
   try {
     for(const xg of [0,1000]){
-      C.estimate10=(...args)=>({...original(...args),xg});
+      let measured=0;
+      C.estimateChance=(...args)=>{measured++;return {...original(...args),xg}};
       assert.deepEqual(run(),expected);
+      assert.ok(measured>0);
     }
-  }finally{C.estimate10=original}
+  }finally{C.estimateChance=original}
 });
 
 test('een eerder opgeslagen kans blijft bij hervatting gelijk, ook in het samengepakte verslag',()=>{
@@ -96,10 +98,14 @@ test('een eerder opgeslagen kans blijft bij hervatting gelijk, ook in het sameng
   while(m.phase==='rolling')M.tick(m);
   assert.equal(m.kick,false);
   const side=m.turn;
-  assert(M.shoot(m,{slot:6,angle:.400202885807617,power:1}));
+  const intended={slot:6,angle:.400202885807617,power:1};
+  const legacy=C.estimate10(m.board,side,intended,M.active(m,intended.slot));
+  assert(M.shoot(m,intended));
   // A legacy save contains its committed forecast and only the old probe pair.
   m.tracking.xg10=445;
-  m.tracking.test23=m.tracking.test23.slice(0,14);
+  m.tracking.prior21=legacy.goals;
+  m.tracking.near21=legacy.near;
+  m.tracking.test23=legacy.test23.slice(0,14);
   const resumed=structuredClone(m);
   while(resumed.phase==='rolling')M.tick(resumed);
   assert.equal(resumed.expected[side][1],445);

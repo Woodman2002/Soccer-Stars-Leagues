@@ -102,3 +102,17 @@ test('Een ongeldige landenlijst kan geen latere trekking of scherm beschadigen',
  w.euOrder11[0]=w.euOrder11[1];
  assert(!S.validWorld(w));
 });
+
+test('De coëfficiënten volgen de trainersclub in de kop, ook bij buitenlands clubbezit',()=>{
+ const w=C.createWorld('c0',23901);
+ w.owner21={active:'c95'};
+ const country=(focus)=>G.coefficients(w,focus).match(/class="summary44"><div><span>([^<]+)/)[1];
+ assert.equal(w.teams.c0.country,'Nederland');
+ assert.equal(w.teams.c95.country,'Duitsland');
+ assert.equal(country(),'Nederland');
+ assert.equal(country('België'),'België');
+ w.unemployed20=true;
+ assert.equal(country(),'Duitsland');
+ w.owner21.active=null;
+ assert.equal(country(),'Europese clubs');
+});

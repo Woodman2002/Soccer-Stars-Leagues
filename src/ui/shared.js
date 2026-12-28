@@ -11,6 +11,15 @@ const euros=new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR'});
 const cash=n=>euros.format(n*1000||0).replace(/,00$/,'');
 // Two significant digits for estimates in the interface only. Signed amounts use cash().
 const estimateCash=n=>'≈ '+cash(Number((n||0).toPrecision(2)));
+// Abbreviate comparisons only. Forms, confirmation and signed terms keep
+// the exact euro value. The sign and unit stay with the number on mobile.
+const millions=new Intl.NumberFormat('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2});
+function shortCash(n){
+ if(!Number.isFinite(n))return '–';
+ if(Math.abs(n)<1000)return cash(n);
+ return (n<0?'−':'')+'€\u00a0'+millions.format(Math.abs(n)/1000).replace(/,00$/,'')+'\u00a0mln';
+}
+const shortEstimate=n=>Math.abs(n)<1000?estimateCash(n):'≈ '+shortCash(n);
 const amount42=new Intl.NumberFormat('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2});
 const amountText42=n=>amount42.format(n*1000).replace(/,00$/,'');
 function readAmount42(text,step=1){
@@ -64,5 +73,5 @@ const newSeed=()=>crypto.getRandomValues(new Uint32Array(1))[0];
 
 // Single, measured chances are stored in thousandths. Both extremes are rounded.
 const shotChance=n=>n<5?'<0,01':n>=995?'>0,99':(n/1000).toFixed(2).replace('.',',');
-return {estimateCash,shotChance,$,btn,byId,cash,showEuros42,amountText42,readAmount42,crest,esc,flag,metric,modal,newSeed,quantity,options,specs,teamSelect,toast};
+return {estimateCash,shortCash,shortEstimate,shotChance,$,btn,byId,cash,showEuros42,amountText42,readAmount42,crest,esc,flag,metric,modal,newSeed,quantity,options,specs,teamSelect,toast};
 })();

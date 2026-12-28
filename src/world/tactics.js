@@ -3,7 +3,7 @@ const modWorldTactics=(()=>{
 const {teamForm,legal}=modCoreFormations;
 const {random,hash,clamp}=modCoreRandom;
 const {createMatch,shoot,tick,advanceAim}=modCoreMatch;
-const {chooseShot}=modCoreAi;
+const {computerShot}=modCoreAi;
 const {preparation}=modCoreClock;
 const {W,H}=modCorePhysics;
 
@@ -143,7 +143,7 @@ function trial(team,form,{rival,seed,side,margin}){
  for(let i=0;i<4&&m.phase==='aim';i++){
   advanceAim(m,preparation(m));
   if(m.phase!=='aim')break;
-  if(!shoot(m,chooseShot(m)))break;
+  if(!shoot(m,computerShot(m)))break;
   while(m.phase==='rolling')tick(m);
  }
  const b=m.board[10],progress=(side?W-b.x:b.x)/W;

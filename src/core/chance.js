@@ -31,6 +31,60 @@ function chanceValue([miss,depth,clear,travel]){
  return 1/(1+Math.exp(-logit));
 }
 
+// The intended launch is known before the ball moves. Integrate over the
+// controller's two independent normal errors without reading the match, its
+// seed, the drawn errors, the actual release or the score. For manual shots
+// the same spread is a reference for comparison, never a change to the input.
+//
+// Positive half of the 40 normal midpoint quantiles, rounded to 9 places:
+// statistics.NormalDist().inv_cdf((i + .5) / 40) for i = 20,...,39.
+// The fixed lattice pairs angle stratum i with power stratum (11*i+5)%40.
+// The stride is coprime to 40, covers each marginal exactly once, pairs
+// opposite errors and places ten samples in each quadrant. The bounded
+// cost is independent of the number of near misses or successful trials.
+const halfNormal=[
+ .031337982,.094137414,.157310685,.221118713,.285840875,
+ .351784345,.419295753,.488776411,.560703032,.635657014,
+ .714367440,.797776846,.887146559,.984234960,1.091620367,
+ 1.213339622,1.356311745,1.534120544,1.780464342,2.241402728
+];
+const quantiles=halfNormal.map(x=>-x).reverse().concat(halfNormal);
+function estimateChance(board,turn,aimed,p,spread=modCoreExecution.spread(p)){
+ const speed=modCorePlayers.powerLimit(p),tick=modCorePlayers.angleIncrement(p);
+ const axis=modCorePlayers.releaseAngle(p,aimed.angle),b=board[10],d=board[aimed.slot];
+ const start=Math.hypot((turn?0:W)-b.x,Math.max(0,Math.abs(b.y-H/2)-GOAL));
+ const counts=[0,0,0],trials=new Map(),samples=quantiles.length;
+ let near=Infinity,close=0,wide=0;
+ for(let i=0;i<samples;i++){
+  const sample=modCoreExecution.vary(aimed,p,spread,quantiles[i],quantiles[(11*i+5)%samples]);
+  // Snapping the angle and clipping power give some launches real mass,
+  // especially at full power. Count each occurrence but settle it only once.
+  const key=sample.angle+','+sample.power;
+  let r=trials.get(key);
+  if(!r){
+   const copy=modCorePhysics.cloneBoard(board);
+   modCorePhysics.launch(copy,sample,speed);
+   r=modCorePhysics.settle(copy,turn);
+   trials.set(key,r);
+  }
+  if(r.goal===turn)counts[Math.min(2,Math.round(Math.abs(sample.angle-axis)/tick))]++;
+  if(r.near<start-1e-8){
+   if(r.near<20)close++;
+   if(r.near<75)wide++;
+   near=Math.min(near,r.near);
+  }
+ }
+ // Keep the compact report: goals on the same direction, one step away,
+ // or further, then near misses. The final field stores the denominator
+ // where historical reports had a refinement count in [0,2].
+ const test23=[...counts,wide,close,Math.abs(b.x-(turn?0:W)),Math.abs(b.y-H/2),
+  Math.hypot(d.x-b.x,d.y-b.y),p.fit,modCorePlayers.precision12(p),aimed.power,d.m,speed,samples];
+ const goals=counts[0]+counts[1]+counts[2],xg=Math.round(1000*goals/samples);
+ return {goals,samples,near:near<20?1:near<75?2:near<155?3:4,test23,xg,initial23:xg};
+}
+
+// Historical diagnostics for archived games and the paired model comparison
+// in tools/xg-audit.mjs. New turns always use estimateChance above.
 // Diagnostic for archival Testbouw 10 captures only. A scorer is never
 // needed to assess the scoring chance of the team that starts a turn.
 function ownTrial10(board,turn,side){
@@ -152,5 +206,5 @@ function estimate10(board,turn,a,p){
  result.xg=Math.round(1000/(1+Math.exp(-score)));
  return result;
 }
-return {chanceValue,readChance,features10,ownTrial10,samples10,estimate10,value10};
+return {chanceValue,readChance,estimateChance,features10,ownTrial10,samples10,estimate10,value10};
 })();

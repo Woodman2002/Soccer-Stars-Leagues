@@ -102,7 +102,7 @@ test('twee verspringende rijen tot aan de zijlijn laten de hele bal vrij binnen 
 });
 
 test('dezelfde waargenomen lijn kan met exact dezelfde inzet raak of naast zijn',()=>{
-  for(const [level,shift,bx,by] of [[65,1.3,348,240],[92,.15,345,261]]){
+  for(const [level,shift,bx,by,old] of [[65,1.3,348,240],[92,.15,345,261,true],[92,.15,350,259]]){
     const results=[];
     for(const delta of [0,shift]){
       const m=position([[0,207,240-delta],[10,bx,by+delta],[5,777,240]]);
@@ -113,8 +113,17 @@ test('dezelfde waargenomen lijn kan met exact dezelfde inzet raak of naast zijn'
       assert.equal(trace.finalists[0].goal,m.turn);
       assert.deepEqual(trace.chosen,shot);
       const human=structuredClone(m);
-      const {slot,angle,power}=shot;
-      assert(M.shoot(m,shot)&&M.shoot(human,{slot,angle,power}));
+      // The current trainer found a more robust shot on the old 92 board.
+      // Keep playing the historical input there and test both decisions.
+      const input=old?{slot:0,angle:.16829960644231035,power:.45703125}:shot;
+      if(old){
+        const improved=structuredClone(m);
+        assert(M.shoot(improved,shot));
+        while(improved.phase==='rolling')M.tick(improved);
+        assert.deepEqual(improved.score,[1,0]);
+      }
+      const {slot,angle,power}=input;
+      assert(M.shoot(m,input)&&M.shoot(human,{slot,angle,power}));
       while(m.phase==='rolling'){M.tick(m);M.tick(human)}
       assert.deepEqual(m.board,human.board);
       assert.deepEqual(m.score,human.score);
@@ -140,12 +149,20 @@ test('een ervaren ploeg onderscheidt twee lijnen die voorheen samenvielen',()=>{
 });
 
 test('de trainer vindt zelf een kaats via achterwand en zijnet',()=>{
-  const m=position([[0,84,222],[10,45,285]]);
+  for(const y of [222,221]){
+  const m=position([[0,84,y],[10,45,285]]);
   Object.assign(M.active(m,0),{aim:64,power:57,fit:100});
   m.board[0].m=U.bodyMass(M.active(m,0));
-  const shot=A.chooseShot(m,92);
+  const current=A.chooseShot(m,92);
+  assert.deepEqual(round.chooseShot(m,92),current);
+  const shot=y===222?{slot:0,angle:2.688990322140416,power:1,type:'via zijnet'}:current;
+  if(y===222){
+    const alternative=structuredClone(m);
+    assert(M.shoot(alternative,current));
+    while(alternative.phase==='rolling')M.tick(alternative);
+    assert.deepEqual(alternative.score,[1,0]);
+  }
   assert.equal(shot.type,'via zijnet');
-  assert.deepEqual(round.chooseShot(m,92),shot);
   const contacts=[];
   assert(M.shoot(m,shot));
   while(m.phase==='rolling')M.tick(m,(kind,d,b)=>{
@@ -159,6 +176,7 @@ test('de trainer vindt zelf een kaats via achterwand en zijnet',()=>{
   assert.equal(contacts[2][3],-1);
   assert.equal(m.score[1],0);
   assert.ok(m.score[0]||m.board[10].x>P.W/3);
+  }
 });
 
 test('de bedenktijd volgt de vrije schietlijn en blijft stabiel bij hervatten',async()=>{

@@ -2,7 +2,17 @@
 
 Een speler kan vrij voor het doel staan en de bal bijna dwars raken. De meter schat de kans dat het team aan zet met die gekozen beweging scoort. Hij beoordeelt dus ook de richting en de kracht van de zet. Hij berekent geen theoretisch beste schot uit de positie. Daarbij kan een lastig uitziende kaats juist bij veel kleine afwijkingen in het doel belanden.
 
-## Registratie
+## Vanaf 2.48
+
+De meter probeert veertig kleine variaties op het gekozen schot op een kopie van het veld. Hij wisselt zowel de richting als de kracht. Een voorbeeld met tien doelpunten uit veertig pogingen geeft 0,25 xG. De schijf houdt bij alle pogingen zijn eigen richtstappen en maximale kracht. Een aftrap telt niet mee.
+
+Bij een computerschot is het plan bekend voordat de schutter loslaat. De meter kent de uiteindelijke afwijking niet. Bij een mens is de bedoeling achter de vingerbeweging onbekend. Hier is de invoer zelf het uitgangspunt. De extra pogingen gebeuren uitsluitend voor de statistiek. De schatting beschrijft hoe gevoelig die poging is voor kleine veranderingen en voorspelt niet hoe goed jij zelf richt.
+
+De varianten verdelen twee geschatte normale verdelingen in veertig gelijke stukken. Elke richting en elke kracht komt één keer aan bod, in verschillende combinaties. Ze worden vanuit de middens van de stukken berekend. Identieke uitkomsten na afronden van de richting en begrenzen van de kracht worden maar één keer doorgerekend en tellen met hun volle gewicht mee. Nul of veertig treffers in deze proef geven geen zekerheid. De [controle bij 2.48](verslag-2.48.md) vergelijkt verwachtingen met echte spelacties.
+
+Oude carrières en herhalingen houden hun eerder opgeslagen kansen. De meting hieronder hoort bij de vorige methode.
+
+## Registratie tot en met 2.47
 
 De berekening in [chance.js](../src/core/chance.js) gebruikt kopieën van het bord vóór de uitvoering. Ze beproeft nabije krachten en hoeken, eerst twaalf varianten en zo nodig twee of vier extra. Ook onder meer precisie, fitheid, afstand, massa en de krachtgrens tellen mee. De echte uitkomst is geen invoer. [match-stats.js](../src/core/match-stats.js) houdt de aanvallende kans bij. Een eigen doelpunt is een apart feit. Een pass, poging, schot op doel en doelpunt zijn verschillende waarnemingen. Ook een actie buiten de categorie schoten kan een kanswaarde hebben. Een aftrap telt hier niet mee.
 

@@ -1,6 +1,6 @@
 // world/worker.js
 const modWorldWorker=(()=>{
-const {chooseShot}=modCoreAi;
+const {chooseShot,computerShot}=modCoreAi;
 const {executeJob}=modWorldSimulationJobs;
 let answer;
 self.onmessage=async e=>{
@@ -9,7 +9,7 @@ self.onmessage=async e=>{
  }
  const {job,m,level}=e.data;
  try{
-  if(job==='shot')return self.postMessage({id:e.data.id,shot:chooseShot(m,level)});
+  if(job==='shot')return self.postMessage({id:e.data.id,shot:e.data.planOnly?chooseShot(m,level):computerShot(m,level)});
   const pause=e.data.checkDay?()=>new Promise(resolve=>{answer=resolve}):null;
   const w=await executeJob(e.data,progress=>self.postMessage({progress}),pause);
   self.postMessage({w});

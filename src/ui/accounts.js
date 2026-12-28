@@ -238,6 +238,32 @@ function clubBalance9(w,t,plan){
   '<p>Jaarlijkse bondslicentie '+cash(2)+' · '+(t.licenceYear9===w.year?'betaald, volgende betaling op dag 1 van seizoen '+(w.year+1):'nog te betalen op '+(w.day>1?'de jaarafrekening':'dag 1'))+'.</p>'+
   (wages?'<p>¹ Contracten na dit seizoen, inclusief terugkerende huurlingen, koopverplichtingen en getekende transfers. Niet-gelichte opties tellen niet mee.</p>':''));
 }
+// These are three alternatives for this season. Never reveal what a
+// sponsor would accept before the owner actually makes a counteroffer.
+function sponsorCard(x){
+ const title='<small>'+esc(x.channel)+'</small><h4>'+esc(x.name)+'</h4>';
+ if(x.reply==null)return '<article class="offerGone">'+title+'<p>Teruggetrokken na je tegenbod van +'+x.asked+'%.</p></article>';
+ const publicDeal=x.partner==='publiek';
+ const bonus=publicDeal?'Bij een vol stadion tot '+cash(modWorldFinance.round9(.62*x.deal))+' extra. Minder publiek betekent minder bonus.':
+  x.variable?cash(x.variable)+' extra per uitverkocht Europees thuisduel. Bij halfvolle tribunes krijg je de helft.':'Het bedrag blijft gelijk, ook bij minder publiek.';
+ const changed=x.asked!=null;
+ return '<article>'+title+'<div class="offerSum"><b>'+cash(x.guarantee)+'</b><small>vast bij inschrijving</small></div>'+
+  '<p>'+bonus+'</p>'+
+  (publicDeal||x.variable?'<div class="offerTotal">Verwacht totaal <b>'+modUiShared.shortEstimate(x.expected)+'</b></div>':'')+
+  (changed?'<p class="sponsorReply">Jij vroeg +'+x.asked+'%. '+esc(x.name)+' biedt +'+x.reply+'%.</p>':'')+
+  '<button class="primary" data-act="sponsor42:sign:'+x.id+'">Tekenen voor '+cash(x.guarantee)+' vast</button>'+
+  (changed?'':'<div class="sponsorBid"><label>Extra vragen (%)<input type="number" min="1" max="100" inputmode="numeric" id="askSponsor42-'+x.id+'" value="5" data-base="'+x.price+'" data-share="'+(publicDeal?.54:1)+'" aria-describedby="askValue-'+x.id+'"></label>'+
+   '<button data-act="sponsor42:ask:'+x.id+'">Onderhandelen</button><output id="askValue-'+x.id+'"></output></div>')+'</article>';
+}
+function showSponsorRequest(input){
+ const amount=input.valueAsNumber;
+ const output=input.closest('.sponsorBid').querySelector('output');
+ const button=input.closest('.sponsorBid').querySelector('button');
+ button.disabled=!input.validity.valid||!Number.isInteger(amount);
+ if(button.disabled){output.textContent='Kies een heel percentage van 1 tot 100.';return}
+ const request=modWorldFinance.sponsorAmount42(Number(input.dataset.base)*(1+amount/100));
+ output.textContent='Je vraagt '+cash(modWorldFinance.round9(request*Number(input.dataset.share)))+' vast.';
+}
 function sponsorDesk42(w,t,s,active){
  const owner=modWorldFinance.human9(w,t);
  const desk=t.sponsor42?.year===w.year?t.sponsor42:null;
@@ -247,33 +273,27 @@ function sponsorDesk42(w,t,s,active){
  const delegated=owner&&t.policy21?.sponsorMandate===true;
  const later=active||signed||t.pending22||t.pricing9?.partner&&t.pricing9.activity==null&&!desk?.open;
  const control=owner&&t.policy21&&!t.insolvent22?
-  '<p><b>'+(delegated?'Het bestuur kiest':'Je kiest zelf')+(later?' vanaf volgend seizoen.':'.')+'</b> '+
-  'Deze opdracht geldt alleen voor de hoofdsponsor. Het bestuur mag op dag 18 onderhandelen en één jaarcontract tekenen, vast of met publieks- of Europese bonus. Een tegenbod kan mislukken.</p>'+
-  '<p>Geldig tot intrekking of verlies van je meerderheid. Biedingen en contracten blijven gelden.</p>'+
+  '<aside class="sponsorRole"><b>'+(delegated?'Het bestuur kiest':'Je kiest zelf')+(later?' vanaf volgend seizoen.':'.')+'</b>'+
+  '<p>Met jouw toestemming mag het bestuur op '+modWorldCareer.dateLabel(w,18)+' onderhandelen en één jaarcontract tekenen, met of zonder bonus. Een tegenbod kan mislukken.</p>'+
+  '<p>Alleen voor de hoofdsponsor. Geldig tot je dit intrekt of je meerderheid verliest. Biedingen en contracten blijven gelden.</p>'+
   '<button data-act="sponsor42:'+(delegated?'revoke':'delegate')+':'+esc(t.id)+'">'+
-  (delegated?'Hoofdsponsor weer zelf kiezen':'Hoofdsponsor aan bestuur overlaten')+'</button>':'';
- const head='<section class="biz9 sponsors42" id="sponsors42"><small>HOOFDSPONSOR · S'+w.year+'</small>'+control;
+  (delegated?'Hoofdsponsor weer zelf kiezen':'Hoofdsponsor aan bestuur overlaten')+'</button></aside>':'';
+ const head='<section class="biz9 sponsors42" id="sponsors42"><small>HOOFDSPONSOR · S'+w.year+'</small>';
+ const end=control+'</section>';
  if(active||signed||!owner)return head+'<h3>'+esc(s.brand42||signed?.name||(active&&s.deal?'Lopend contract':'Geen getekend contract'))+'</h3>'+
   row('Vastgelegd',escrow,true)+row('Ontvangen',paid,true)+
   row('Verwacht restant',modWorldFinance.round9(modWorldFinance.sponsor9(w,t)-paid),true)+
   (s.perMatch42?row('Per uitverkocht Europees thuisduel',s.perMatch42)+row('Europese bonus verdiend',s.earned42,true):'')+
   (s.partner==='publiek'?'<small>54% van de basis ligt vast. De eindafrekening is afhankelijk van de bezette plaatsen.</small>':'')+
-  '<p>De sponsor betaalt bij inschrijving via de loonweken vanaf de kaartverkoop. Zonder toelating vervalt de sponsoring. Variabele inkomsten volgen bij de afrekening.</p></section>';
+  '<p>De sponsor betaalt bij inschrijving via de loonweken vanaf de kaartverkoop. Zonder toelating vervalt de sponsoring. Variabele inkomsten volgen bij de afrekening.</p>'+end;
  if(delegated)return head+'<p>'+(t.pending22?'Zonder inschrijving ontvangt de club geen sponsorgeld.':
-  later?'De eerdere keuze voor dit seizoen blijft gelden.':'Tot de beslissing kun je de taak terugnemen en zelf onderhandelen. Zonder inschrijving ontvangt de club geen sponsorgeld.')+'</p></section>';
- if(!desk?.open)return head+'<h3>Vind een sponsor</h3><p>Vergelijk een vaste bijdrage met inkomsten uit stadionbezetting of Europese thuisduels. Zonder handtekening vóór dag 18 ontvang je geen sponsorgeld.</p>'+
-  '<button class="primary" data-act="sponsor42:search">Laat voorstellen ophalen</button></section>';
+  later?'De eerdere keuze voor dit seizoen blijft gelden.':'Tot de beslissing kun je de taak terugnemen en zelf onderhandelen. Zonder inschrijving ontvangt de club geen sponsorgeld.')+'</p>'+end;
+ if(!desk?.open)return head+'<h3>Vind een sponsor</h3><p>Vergelijk een vaste bijdrage met inkomsten uit stadionbezetting of Europese thuisduels. Zonder handtekening vóór '+modWorldCareer.dateLabel(w,18)+' ontvang je geen sponsorgeld.</p>'+
+  '<button class="primary" data-act="sponsor42:search">Laat voorstellen ophalen</button>'+end;
  const offers=modWorldFinance.sponsors42(w,t);
- return head+'<h3>Kies je hoofdsponsor</h3><small>Eén contract voor dit seizoen, onder voorbehoud van inschrijving. Je mag per partij één hoger bedrag vragen. Een hoge eis kan het aanbod kosten.</small>'+
-  (offers.length?offers.map(x=>'<article><small>'+esc(x.channel)+'</small><h4>'+esc(x.name)+'</h4>'+
-   (x.reply==null?'<p>Teruggetrokken na je tegenbod.</p>':(x.asked!=null?'<p>Gevraagd +'+x.asked+'% · aangeboden +'+x.reply+'%</p>':'')+
-   row('Gegarandeerd',x.guarantee,true)+row('Naar verwachting',x.expected,true)+
-   (x.variable?row('Per vol Europees thuisduel',x.variable)+'<small>Bonus naar rato van de bezetting.</small>':
-    x.partner==='publiek'?'<small>54% vast plus maximaal 62% van het basisbedrag bij volle tribunes.</small>':'')+
-   (x.asked==null?'<div><label>Extra vragen (%)<input type="number" min="1" max="100" inputmode="numeric" id="askSponsor42-'+x.id+'" value="5"></label>'+
-    '<button data-act="sponsor42:ask:'+x.id+'">Onderhandelen</button></div>':'')+
-   '<button class="primary" data-act="sponsor42:sign:'+x.id+'">Tekenen voor '+cash(x.guarantee)+' vast</button>')+'</article>').join(''):
-   '<p>Nog geen voorstel. Het bereik en het aantal supporters bepalen de belangstelling.</p>')+'</section>';
+ return head+'<h3>Kies je hoofdsponsor</h3><small>Eén contract voor dit seizoen. Reageer vóór '+modWorldCareer.dateLabel(w,18)+'. Je kunt per sponsor één keer meer vragen. De sponsor kan dan afhaken.</small>'+
+  (offers.length?'<div class="sponsorOffers">'+offers.map(sponsorCard).join('')+'</div>':
+   '<p>Nog geen voorstel. Het bereik en het aantal supporters bepalen de belangstelling.</p>')+end;
 }
 function policies9(w,t,s,active){
  const input=(key,label,min=0,lock=false)=>'<label>'+label+'<input type="number" inputmode="numeric" id="biz9'+key+'" value="'+s[key]+'" min="'+min+'" '+(lock?'disabled':'')+'></label>';
@@ -288,7 +308,7 @@ function policies9(w,t,s,active){
   '<label>Financieel risico (%)<input type="number" id="fiscal42" inputmode="numeric" min="0" max="100" value="'+Math.round(100*risk)+'"></label></div>'+
   '<small>Hoger risico laat de club voor dit seizoen rekenen op meer onzekere inkomsten en een groter deel van de reserves. Dit verandert geen uitslag of betaling.</small>'+
   '<div class="commercial42" data-commercial42="'+t.id+'"></div>'+
-  '<p>'+(active?'Contract en seizoenkaarten liggen vast. Losse prijzen gelden voor volgende thuisduels.':'De verkoop van abonnementen begint op dag 18. Sponsoring regel je apart.')+'</p>'+
+  '<p>'+(active?'Contract en seizoenkaarten liggen vast. Losse prijzen gelden voor volgende thuisduels.':'De verkoop van abonnementen begint op '+modWorldCareer.dateLabel(w,18)+'. Sponsoring regel je apart.')+'</p>'+
   '<button class="primary" data-act="business9">Bewaar prijzen en beleid</button>':'<p>Het bestuur bepaalt de prijzen en contracten.</p>'),false,'commercial42');
 }
 function readPrices42(t){
@@ -340,6 +360,9 @@ function cashLab42(w,t,plan){
   '<small>Bij een divisiekeuze vervangt het verschil in uitzendrechten de kansraming. Extra uitgaven gelden eenmalig. Geen onzekere verkoopinkomsten of vervangingskosten geboekt.</small></section>';
 }
 function bindCash42(w){
+ for(const field of document.querySelectorAll('#sponsors42 .sponsorBid input')){
+  field.oninput=()=>showSponsorRequest(field);showSponsorRequest(field);
+ }
  const loan=document.getElementById('biz9loan');
  if(loan)loan.oninput=()=>{
   const n=loan.valueAsNumber,button=document.querySelector('[data-act="fund9"]');

@@ -21,12 +21,12 @@ const modUiPrestige=(()=>{
   const countries=Array.from(new Set(all.map(r=>r.team.country))).sort();
   return '<section class="pr36"><header><h2>Clubprestige</h2>'+
    '<p>'+all.length+' clubs · '+(all[0].prior?'Posities sinds '+all[0].reference:'Eerste meting')+'</p>'+
-   (mine?'<button id="prMine">'+crest(mine.team)+' Mijn club</button>':'')+'</header>'+
+   (mine?'<button id="prMine">'+crest(mine.team)+' Naar mijn plek · #'+mine.rank+'</button>':'')+'</header>'+
    '<details><summary>Hoe werkt de ranglijst?</summary><p>Nationale prestaties tellen voor 50% mee, Europese voor 25%, opgebouwde historie voor 15% en de vijf sterkste spelers op volle fitheid voor 10%. De selectie is actueel. De sportieve balans verandert bij de seizoensafsluiting.</p><p>De ranglijst heeft geen invloed op het spel. Tik op een club voor de opbouw en het verloop. De pijlen tonen plaatsen op de wereldlijst, ook bij een filter.</p>'+btn('go15:Wereld:Reputatie','Bestaande spelreputatie','tiny')+'</details>'+
    '<div class="prTools"><input id="prFind" type="search" aria-label="Zoek club" placeholder="Zoek club of plaats" maxlength="70">'+
    select('Country','Alle landen',countries.map(c=>[c,c]))+select('Tier','Alle niveaus',[0,1,2,3,4].map(d=>[String(d),divName(d)]))+'</div>'+
    '<div class="prCols"><span>#</span><span id="prCount" aria-live="polite">Clubs</span><span>Score</span><span>Pos.</span></div>'+
-   '<div id="prRows">'+all.map(r=>row(w,r)).join('')+'</div></section>';
+   '<div id="prRows" role="region" aria-label="Ranglijst clubs" tabindex="0">'+all.map(r=>row(w,r)).join('')+'</div></section>';
  }
  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f.]/g,'');
  function bind(w){
@@ -42,9 +42,11 @@ const modUiPrestige=(()=>{
     el.hidden=!(text.includes(norm(find.value.trim()))&&(!country.value||t.country===country.value)&&(!tier.value||t.division===+tier.value));
     if(!el.hidden)n++;
    }
-   document.getElementById('prCount').textContent=n?n+' clubs':'Geen clubs';
+   document.getElementById('prRows').scrollTop=0;
+   document.getElementById('prCount').textContent=n?n+(n===1?' club':' clubs'):'Geen clubs';
   };
   find.oninput=country.onchange=tier.onchange=apply;
+  apply();
   if(mine)mine.onclick=()=>{
    find.value=country.value=tier.value='';apply();
    const target=document.querySelector('.prSelf');
@@ -141,6 +143,34 @@ const modUiPrestige=(()=>{
    (icons.length?'<h3>Clublegendes</h3><p>Door de club geëerd na minstens 88 wedstrijden.</p>'+icons.map(([pid,[n,,y]])=>btn('story20:'+pid,esc(n)+' · S'+y,'tiny')).join(''):'')+
    (timeline.length?'<h3>Mijlpalen</h3>'+timeline.join(''):'')+'</div>';
  }
+ function supporters(w,t){
+  if(!Number.isFinite(t.support20))return '';
+  const support=Math.round(t.support20);
+  const last=w.history.find(y=>y.year<w.year&&Number.isFinite(y.clubs?.[t.id]?.staff20?.[2]));
+  const previous=last?.clubs[t.id].staff20[2];
+  const mood=support>=70?'Enthousiast':support>=55?'Positief':support>=45?'Afwachtend':support>=30?'Kritisch':'Onrustig';
+  return '<div class="prFans">'+line('Supporters · '+mood,support+'/100')+
+   '<meter min="0" max="100" value="'+support+'" aria-label="Supportersvertrouwen"></meter>'+
+   (last?'<small>Eind seizoen '+last.year+' · '+previous+'/100 · '+(support===previous?'onveranderd':
+    (support>previous?'+':'')+(support-previous)+' punten')+'</small>':'')+'</div>';
+ }
+ function coaches(w,t){
+  const h=w.hall32;
+  const spells=(h?.spells||[]).filter(s=>!s.national&&s.c===t.id&&!s.owner).reverse();
+  const date=d=>new Date(d*86400000).toLocaleDateString('nl-NL',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'});
+  const entries=spells.map(s=>{
+   const current=!s.end&&s.id===t.boss20?.id,name=h.names[s.id]||(current?t.boss20.name:'Onbekend');
+   return '<div><b>'+esc(name)+'</b><small>'+esc((s.partial?'Bekend vanaf ':'')+date(s.start)+
+    ' – '+(s.end?date(s.end):current?'nu':'einde onbekend')+(s.why?' · '+s.why:''))+'</small></div>';
+  });
+  // An old save can have appointment records without a reliable end date.
+  const known=entries.length?entries.join(''):(t.coachingHistory||[]).map(r=>
+   '<div><b>'+esc(r.name)+'</b><small>Aangesteld in seizoen '+esc(r.year)+' · '+esc(r.reason)+'</small></div>').join('');
+  return (t.boss20?line('Trainer',t.boss20.name):'')+
+   '<details class="prCoaches"><summary>Trainersgeschiedenis</summary>'+
+    (known||'<p>Nog geen aanstellingen vastgelegd.</p>')+
+    btn(profile(t.id,'staff'),'Trainer en aanstellingen')+'</details>';
+ }
  function identity(w,t){
   const info=modDataIdentity.clubs[t.id],primary=modWorldBoard.currentGoal45(w,t);
   const goals=primary?[primary,...(t.assignment?.year===w.year?t.assignment.goals?.slice(1)||[]:[])]:[];
@@ -152,7 +182,7 @@ const modUiPrestige=(()=>{
     return line(label,(level?level+'/10 · staat '+Math.round(F.state(t,k))+'%':'Afwezig')+
      (b?' · '+F.works[b.type]+' '+Math.floor(F.progress(w,b).pct*100)+'%':''));
    }).join('')+'</details>':'';
-  return '<div class="prBody">'+line('Stadion in het spel',n.toLocaleString('nl-NL')+' plaatsen')+
+  return '<div class="prBody">'+supporters(w,t)+coaches(w,t)+line('Stadion in het spel',n.toLocaleString('nl-NL')+' plaatsen')+
    (stadium?line(t.founded21||t.site37?.moved?'Thuisbasis':'Stadion in clubhistorie',stadium):'')+sites+
    (t.founded21?line('Opgericht','Seizoen '+t.founded21.year):info?.[4]||info?.[5]?'<h3>Vóór deze carrière</h3>'+(info[4]?'<p>'+esc(info[4])+'</p>':'')+
     (info[5]?(info[4]?'<details><summary>Sportieve achtergrond</summary><p>'+esc(info[5])+'</p></details>':'<p>'+esc(info[5])+'</p>'):''):'')+

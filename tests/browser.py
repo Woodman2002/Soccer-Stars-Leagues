@@ -85,7 +85,9 @@ def run(page, url, directory):
     with ZipFile(ZIP) as archive:
         assert count == len(archive.namelist()) - 2
     assert page.evaluate("!!navigator.serviceWorker.controller")
-    assert page.locator(".modes31 button").count() == 5
+    modes = page.locator(".modes31 button").evaluate_all("bs=>bs.map(b=>b.dataset.act)")
+    assert len(modes)==8 and set(modes)=={'setup:quick','setup:local','setup:training','setup:custom','setup:cup16',
+                                          'firstSteps','tacticsLab','friendsCup'}
     act("help")
     expect(page.locator("#sheet")).to_contain_text("Zo speel je")
     act("close")

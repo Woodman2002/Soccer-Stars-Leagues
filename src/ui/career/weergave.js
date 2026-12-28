@@ -27,14 +27,14 @@ function view15(){
   const follow=count?'<div class="followFast22">'+(w.owner21?.active?jump('Eigendom','Mijn club',ico('keys21')+' '+esc(name(w.owner21.active))):'')+jump('Eigendom','Mijn clubs',ico('cup')+' Mijn clubs · '+count)+jump('Trainer','Vermogen',ico('cash')+' Privévermogen')+'</div>':'';
   return follow+investorNews22()+(w.finished&&!w.custom?closing15()+board15():(t.pending22&&t.founded21?rosterPanel22(t):'')+overview())
  }
- if(tab==='Menu')return menu15()+(!w.custom&&!w.unemployed20?btn('guideAgain','Korte uitleg opnieuw bekijken','wide'):'');
+ if(tab==='Menu')return menu15()+btn('firstSteps','Schot, wissel en transfer oefenen','wide')+(!w.custom&&!w.unemployed20?btn('guideAgain','Korte uitleg opnieuw bekijken','wide'):'');
  if(tab==='Selectie')return isOwnerDesk42()?ownerContracts42(t):roster15(p);
  if(tab==='Tactiek'){
  if(p==='Opstelling')return squad();
  const next=w.fixtures.filter(f=>owned(f)&&!f.sc).sort((a,b)=>a.day-b.day);
  if(t.roster.length<5&&p==='Oefenduels')return panel('Oefenwedstrijden',quiet('Leg eerst minimaal vijf spelers vast.')+jump('Eigendom','Spelers','Spelers zoeken','primary'));
  if(p==='Oefenduels')return panel('Oefenwedstrijden',(!w.finished&&w.day<156?btn('friendly','Plan oefenduel','primary'):'')+empty15(w.fixtures.filter(f=>f.type==='friendly'&&owned(f)).map(fixtureRow).join('')));
- return panel('Wedstrijdvoorbereiding',empty15(next.slice(0,3).map(fixtureRow).join(''))+'<div class="actions">'+(next.length?btn('opposition','Analysecentrum'):'')+(ownPending(w)?btn('prep','Kies je vijf'):'')+btn('tactics','Formatie')+btn('lineups','Bewaar of kies opstelling')+jump('Selectie','Fitheid','Fitheid')+'</div>');
+ return panel('Wedstrijdvoorbereiding',empty15(next.slice(0,3).map(fixtureRow).join(''))+'<div class="actions">'+(next.length?btn('opposition','Analysecentrum'):'')+(ownPending(w)?btn('prep','Kies je vijf'):'')+btn('tactics','Formatie')+btn('lineups','Bewaar of kies opstelling')+btn('tacticsLab','Tactieklab')+jump('Selectie','Fitheid','Fitheid')+'</div>');
  }
  if(tab==='Kalender')return p==='Verjaardagen'?panel('Verjaardagen',birthdays15().map(x=>line15(esc(x.p.name),dateLabel(w,x.day),x.age+' jaar'+(x.day>end16(w)?' · seizoenspauze':''),'birthday15:'+x.day)).join('')):calendar();
  if(tab==='Transfers')return transfer15();
@@ -58,7 +58,7 @@ function render(){
  if(!w)return;
  if(w.private21?.first34){
   const app=$('#app');app.dataset.hub='Trainer';
-  app.innerHTML='<div class="pages15 ctStart">'+panel('Je eerste contract',modUiCoachTalk.conversation(w,modWorldCoachTalk.current(w,w.club)))+btn('home','Terug naar het hoofdmenu','tiny')+'</div>';
+  app.innerHTML='<div class="pages15 ctStart">'+panel('Je eerste contract',modUiCoachTalk.conversation(w,modWorldCoachTalk.current(w,w.club))+modUiClubStart.challenge(w,w.teams[w.club]))+btn('home','Terug naar het hoofdmenu','tiny')+'</div>';
   return
  }
  const t=me(),custom=w.custom;
@@ -71,7 +71,7 @@ function render(){
  $('#app').dataset.hub=tab;
  if(tab==='Eigendom'&&page15==='Clubhistorie')modUiHeritage42.bind(w,w.teams[w.owner21?.active]||null);
  if($('#inline31'))modUiTeamSheet.editor22(w,t,{pool:t.roster.filter(p=>modWorldEmergency.playable(w,t,p)),mount:$('#inline31'),onBack:render,onApply:()=>{render();toast('Basisopstelling ingesteld')}});
- bindTopics();modUiPrestige.bind(w);squad14.bind(w,render);planning14.bind(w,render);
+ bindTopics();modUiPrestige.bind(w);modUiNews.bind(w);squad14.bind(w,render);planning14.bind(w,render);
  bindOwner22();modUiAccounts.bindCash42(w);modUiLicensing.bindSalary11($('#ownSalary21'));
  if($('#ownCountry21'))$('#ownCountry21').onchange=e=>{ownerCountry21=e.target.value;ownerSelected21='';render()};
  if($('#ownClub21'))$('#ownClub21').onchange=e=>{ownerSelected21=e.target.value;render()};

@@ -16,11 +16,16 @@ const {values:arg} = parseArgs({options:{
 const seed=Number(arg.seed), games=Number(arg.games);
 assert(Number.isSafeInteger(seed) && Number.isSafeInteger(games) && games>0);
 const target='world/game-worker.js';
-const map=JSON.parse(readFileSync('src/bundles.json'))[target];
+const manifest=JSON.parse(readFileSync('src/bundles.json'))[target];
 const hash=data=>createHash('sha256').update(data).digest('hex');
 globalThis.self={};
 async function load(path) {
   const code=readFileSync(path+'/'+target, 'utf8');
+  // The reference ZIP for 2.47 predates the execution module. Never index
+  // an unknown worker with a mismatching manifest.
+  const map=hash(code)==='f87327a608e287efa6358c74546c372a2d3870a1203c258121471ec1fc3360cb'?
+    manifest.filter(path=>path!=='core/execution.js'):manifest;
+  assert.equal([...code.matchAll(/^const module\d+=/gm)].length,map.length,'Afwijkend werkpakket');
   const modules=map.map((name,i)=>JSON.stringify(name)+':module'+i);
   const source=code+'\nexport default {'+modules.join(',')+'};';
   const imported=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
@@ -29,11 +34,14 @@ async function load(path) {
 const worker=await load(arg.site);
 const ref=arg.reference ? await load(arg.reference) : worker;
 const {'world/career.js':career,'core/match.js':M,'core/ai.js':AI,
-       'core/chance.js':chance,'core/physics.js':P,'core/players.js':players,
+       'core/chance.js':chance,'core/physics.js':P,'core/players.js':players,'core/execution.js':execution,
        'core/match-stats.js':stats,'core/random.js':random}=worker;
 // Explore narrower legal powers on disagreements or at the power limit.
 // No result or RNG state is touched by these diagnostic trials.
 function study(board,s,a,p,result){
+  if(!arg.study&&!arg.boundary)return {};
+  // These optional diagnostics concern only the historical thresholds.
+  if(result.samples)result=chance.estimate10(board,s,a,p);
   const boundary=arg.boundary && a.power>.985 && result.test23[4]>0 &&
     (result.test23[13]===0||result.test23[13]===2);
   if(!boundary&&(!arg.study||result.test23[13]!==1))return {};
@@ -49,15 +57,17 @@ function study(board,s,a,p,result){
   const direction=pair(.015),inner=pair(.005);
   return {direction,inner};
 }
-const reference=ref['core/chance.js'].estimate10;
-const current=chance.estimate10;
-// In validation mode compare physical velocities, including launch rounding.
-// Check the selected shot on a copy, without advancing it to its outcome.
-function validate(board,s,a,p){
+const method=chance.estimateChance?'estimateChance':'estimate10';
+const reference=ref['core/chance.js'].estimateChance??ref['core/chance.js'].estimate10;
+const current=chance[method];
+// Compare physical velocities, including launch rounding. The old model
+// excluded the intended shot. Under the new model legal clipping can give
+// that shot substantial mass without knowledge of the actual execution.
+function validate(board,s,a,p,spread){
   const launch=P.launch,copy=P.cloneBoard(board),speed=players.powerLimit(p);
   const key=b=>[b[a.slot].vx,b[a.slot].vy].join(',');
   launch(copy,{...a,angle:players.releaseAngle(p,a.angle)},speed);
-  const seen=new Set([key(copy)]);
+  const seen=new Set(execution?[]:[key(copy)]);
   P.launch=(b,sample,limit)=>{
     assert.notEqual(b,board);
     assert.equal(sample.slot,a.slot);
@@ -68,8 +78,13 @@ function validate(board,s,a,p){
     seen.add(key(b));
   };
   try{
-    const result=current(board,s,a,p);
-    assert.equal(seen.size-1,12+2*(result.test23.length-13));
+    const result=current(board,s,a,p,spread);
+    if(execution){
+      assert.ok(seen.size>0&&seen.size<=result.samples);
+      assert.equal(result.test23[13],result.samples);
+      assert.equal(result.test23[0]+result.test23[1]+result.test23[2],result.goals);
+      assert.equal(result.xg,Math.round(1000*result.goals/result.samples));
+    }else assert.equal(seen.size-1,12+2*(result.test23.length-13));
     return result;
   }finally{P.launch=launch}
 }
@@ -77,8 +92,8 @@ assert(!arg.validate||!arg.timing,'Measure timing and validate in separate runs'
 const estimate=arg.validate ? validate : current;
 // Main-thread CPU time in microseconds. Alternate measurement order by game.
 const cpu=()=>{const {user,system}=process.threadCpuUsage();return user+system};
-function timed(fn,board,s,a,p){
-  const before=cpu(),result=fn(board,s,a,p);
+function timed(fn,board,s,a,p,spread){
+  const before=cpu(),result=fn(board,s,a,p,spread);
   return [result,cpu()-before];
 }
 const log=r=>console.log(JSON.stringify(r));
@@ -92,7 +107,7 @@ function analyse(report,expected) {
     const [same,one,two,wide,close,near,refined]=data[8];
     rows.push({s,x,y:+(a[9]===s),own:+!!(a[8]&256),bank:+!!(a[8]&4),contact:data[5].length/3,
       pow:data[2],dist:Math.abs((s?0:P.W)-a[5]),angle:Math.abs(a[6]-P.H/2),cover:a[10],
-      open:data[10],same,one,two,wide,close,near,refined});
+      open:data[10],same,one,two,wide,close,...(near>2?{samples:near}:{near,refined})});
   }
   for(const s of [0,1]){
     assert.equal(total[s],expected[s][1]);
@@ -126,20 +141,20 @@ if(arg.world){
     };
     const m=game(),original=arg.paired ? game() : null;
     const input=[],probes=[],noise=random.random(random.hash(seed+'/probes/'+i));
-    chance.estimate10=(board,s,a,p)=>{
+    chance[method]=(board,s,a,p,spread)=>{
       let result,old,timing;
       if(arg.timing){
         const first=i%2 ? reference : estimate,second=i%2 ? estimate : reference;
-        const left=timed(first,board,s,a,p),right=timed(second,board,s,a,p);
+        const left=timed(first,board,s,a,p,spread),right=timed(second,board,s,a,p,spread);
         const [current,previous]=i%2 ? [right,left] : [left,right];
         result=current[0];old=previous[0].xg;
         timing={newUs:current[1],oldUs:previous[1]};
       }else{
-        result=estimate(board,s,a,p);
-        old=reference===estimate ? result.xg : reference(board,s,a,p).xg;
+        result=estimate(board,s,a,p,spread);
+        old=reference===estimate ? result.xg : reference(board,s,a,p,spread).xg;
       }
       const [, , , , , , ,range,fit,precision,power,mass,speed]=result.test23;
-      input.push({...study(board,s,a,p,result),...timing,old,kind:a.type,range,fit,precision,power,mass,speed});
+      input.push({...study(board,s,a,p,result),...timing,old,kind:a.type,range,fit,precision,power,mass,speed,spread});
       if(arg.probes){
         const alternatives=AI.candidates(m,board,s,level??m.teams[s].manager);
         // Legal geometric aims, without ranking them on any simulated result.
@@ -147,10 +162,12 @@ if(arg.world){
           const action=kind==='afwijking' ? {...a,power:Math.max(.035,Math.min(1,a.power*(.91+.18*noise()))),
             angle:a.angle+(noise()<.5?-1:1)*players.angleIncrement(p)} : alternatives.find(v=>v.type===kind);
           if(!action)continue;
-          const actor=M.active(m,action.slot),variant=estimate(board,s,action,actor),x=variant.xg;
-          const old=reference===estimate ? x : reference(board,s,action,actor).xg;
+          const actor=M.active(m,action.slot),sigma=execution?.spread(actor,execution.pressure(m));
+          const variant=estimate(board,s,action,actor,sigma),x=variant.xg;
+          const old=reference===estimate ? x : reference(board,s,action,actor,sigma).xg;
           const copy=P.cloneBoard(board);
-          P.launch(copy,{...action,angle:players.releaseAngle(actor,action.angle)},players.powerLimit(actor));
+          const release=execution?execution.release(m,action,actor):action;
+          P.launch(copy,{...release,angle:players.releaseAngle(actor,release.angle)},players.powerLimit(actor));
           probes.push({...study(board,s,action,actor,variant),kind,x,old,y:+(P.settle(copy).goal===s)});
         }
       }
@@ -162,7 +179,10 @@ if(arg.world){
     const report=stats.report21(m);
     const rows=analyse(report,m.expected);
     assert.equal(rows.length,input.length);
-    rows.forEach((v,j)=>Object.assign(v,input[j]));
+    // The intent passed to the estimator deliberately contains no AI labels.
+    const measured=m.actions20.filter(a=>a.origin&&!(a.detail23[4]&256));
+    assert.equal(rows.length,measured.length);
+    rows.forEach((v,j)=>Object.assign(v,input[j],{kind:input[j].kind??measured[j].kind}));
     const outcomes=({winner,score,seed,on,subs,stats,clock,series,goals,injuries21,shots20,board,teams})=>
       ({winner,score,seed,on,subs,stats,clock,series,goals,injuries21,board,teams,
         replays:(shots20||[]).map(({xg21,...shot})=>shot)});
@@ -170,7 +190,7 @@ if(arg.world){
     let grades;
     if(arg.paired){
       // Intervention on xG only. All other code, decisions and inputs are identical.
-      chance.estimate10=arg.reference ? reference : (...args)=>({...estimate(...args),xg:0});
+      chance[method]=arg.reference ? reference : (...args)=>({...estimate(...args),xg:0});
       AI.simulate(original,levels);
       assert.deepEqual(outcomes(m),outcomes(original));
       if(!arg.reference)assert(original.expected.every(row=>row[1]===0));
@@ -184,7 +204,7 @@ if(arg.world){
       grades={players:changed.length,deltas:changed.filter(Boolean),
         star:report.rows.find(r=>r.motm)?.id!==prev.rows.find(r=>r.motm)?.id};
     }
-    chance.estimate10=estimate;
+    chance[method]=current;
     log({id:i,perHalf,level,score:m.score,home,away,digest,grades,rows,probes});
   }
 }

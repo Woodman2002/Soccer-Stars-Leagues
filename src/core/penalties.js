@@ -94,10 +94,17 @@ function keeperWait21(m){
  return Math.round(100*rng()*Math.min(.24,.065+Math.max(0,650-powerLimit(p))*.00045))/100;
 }
 function aiPenalty(m){
+ const slot=m.series.striker,p=playerAt(m,slot);
+ return modCoreExecution.release(m,{slot,...planPenalty(m)},p);
+}
+function planPenalty(m){
  const rng=stream(m,'schutter'),s=m.turn,sign=s?-1:1,p=playerAt(m,m.series.striker);
  const lane=chooseLane21(m,false,rng);
  // The earlier inset leaves room for the post, radial contact and the player's angular step.
- const target=lane*(42+18*rng())+(rng()-.5)*8;
+ // An uncertain taker leaves a larger margin to the post, without
+ // observing the keeper. The same execution model applies on both sides.
+ const error=modCoreExecution.spread(p,modCoreExecution.pressure(m));
+ const target=lane*(42+18*rng()-Math.min(14,150*error.angle))+(rng()-.5)*8;
  const distance=m.series.approach12??94;
  const speed=powerLimit(p),power=Math.min(1,(510+115*rng())/speed);
  const aim=y=>{

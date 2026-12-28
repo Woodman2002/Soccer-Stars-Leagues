@@ -483,6 +483,7 @@ function depth12(w,t,omit=null,pending41){
  let ready42=0;
  const returnDays=new Map();
  const marketChance=next||day<=26?unit14((26-day)/26):0;
+ const visits=dates.filter(d=>d-day<window);
  const ratings=players.map(overall).sort((a,b)=>b-a),five=ratings.slice(0,5);
  const quality=five.length?five.reduce((s,n)=>s+n,0)/five.length:null;
  const n=players.length,normal=Math.max(1,n);
@@ -506,9 +507,9 @@ function depth12(w,t,omit=null,pending41){
   // Estimate the medical shortfall over a month. Known call-ups and
   // suspensions need no guessing. A current knock can clear before kickoff.
   if(near.length&&absence>0)returnDays.set(p.id,day+absence);
-  const missing=dates.filter(d=>d-day<absence&&d-day<window).length;
-  const visits=dates.filter(d=>d-day<window).length;
-  outages+=.55*unit14(absence/window)+.45*(visits?missing/visits:unit14(absence/window));
+  let missing=0;
+  for(const d of visits)if(d-day<absence)missing++;
+  outages+=.55*unit14(absence/window)+.45*(visits.length?missing/visits.length:unit14(absence/window));
   const history=p.med12?.injuries||[];
   const previous=history.slice(0,5).reduce((s,a)=>s+(a.recurrence?1.5:1)/(1+Math.max(0,w.year-(a.year||w.year))),0);
   // Estimate ordinary recovery from facilities, recorded injuries and
@@ -723,20 +724,29 @@ function score42(t,p,style,load){
  return mean+shape-(1-fitness)*(mean*.28+load);
 }
 function rank42(t,players,load=0){
- const style=t.policy21?.wanted||(t.style<.33?'mass':t.style>.66?'power':'aim');
- const rows=players.map(p=>({p,score:score42(t,p,traits.includes(style)?style:'aim',load)}));
- // Greedy marginal contribution for each place. The first specialist
- // contributes more to variety than one duplicating the same profile.
- const used=new Set();
+ const preference=t.policy21?.wanted||(t.style<.33?'mass':t.style>.66?'power':'aim');
+ const style=traits.includes(preference)?preference:'aim';
+ // Calculate each specialist's contribution once. After a profile wins
+ // its first place, its other candidates revert to their base scores.
+ // Keep the strict comparison and original swaps, including tied scores.
+ const rows=players.map(p=>{
+  const score=score42(t,p,style,load);
+  const bonus=p.profile?Math.min(1.25,(Math.max(p.power,p.aim,p.mass,p.stamina)-overall(p))*.11):0;
+  return {p,score,value:score+bonus};
+ });
  for(let i=0;i<rows.length;i++){
   let best=i,high=-Infinity;
   for(let j=i;j<rows.length;j++){
-   const {p,score}=rows[j];
-   const distinct=p.profile&&!used.has(p.profile)?Math.min(1.25,(Math.max(p.power,p.aim,p.mass,p.stamina)-overall(p))*.11):0;
-   if(score+distinct>high){best=j;high=score+distinct}
+   const value=rows[j].value;
+   if(value>high){best=j;high=value}
   }
   const picked=rows[best];rows[best]=rows[i];rows[i]=picked;
-  picked.value=high;used.add(picked.p.profile);
+  picked.value=high;
+  const profile=picked.p.profile;
+  if(profile)for(let j=i+1;j<rows.length;j++){
+   const other=rows[j];
+   if(other.p.profile===profile)other.value=other.score;
+  }
  }
  return rows
 }
@@ -807,6 +817,15 @@ function registration43(w,t,offset=entryDay43(w,t)){
   five,bench,available:ranked.length,missing:5-five.length,quality:five.length===5?quality({roster:five}):null};
 }
 function squad42(w,t,offset=0,pending41){
+ // During one read-only round the signed rosters cannot change. Keep a
+ // player's private evaluation out of that cache. An incoming transfer
+ // may need an updated scout report, even in the middle of today's round.
+ const lists=scan14?.w===w&&!pending41&&scan14.squads?.get(offset);
+ if(!lists||modWorldMarket.commitments14(w,t).incoming.length)return rankSquad(w,t,offset,pending41);
+ if(!lists.has(t))lists.set(t,rankSquad(w,t,offset));
+ return lists.get(t);
+}
+function rankSquad(w,t,offset,pending41){
  const result=roster42(w,t,offset,pending41);
  const usable=result.players.filter(p=>!result.unavailable.includes(p));
  const ranked=rank42(t,usable).map(x=>x.p);
@@ -919,6 +938,16 @@ function playingTime42(w,t,p,role,group,signed,future,dates,offset,load,rotation
  const credibility=unit14(1-Math.max(0,target-share)*(1.55-trust*.65)-Math.max(0,promised+target-5)*(1-trust)*.16);
  return {games,next:!!future,minutes,share,credibility,role:expected}
 }
+function lostPlace(before,after){
+ const limit=Math.min(5,after.length);
+ for(let i=0;i<Math.min(5,before.length);i++){
+  const p=before[i].p;
+  let j=0;
+  while(j<limit&&p.id!==after[j].p.id)j++;
+  if(j===limit)return p;
+ }
+ return null
+}
 function change42(t,group,p,load=0,rotation=.5,ordered=null){
  const owned=group.some(x=>x.id===p.id);
  const without=owned?group.filter(x=>x.id!==p.id):group;
@@ -926,8 +955,10 @@ function change42(t,group,p,load=0,rotation=.5,ordered=null){
  const rank=b.findIndex(x=>x.p.id===p.id);
  // A shortage is a count, never an imaginary rating for an empty shirt.
  const vacancy=a.length<5;
- const gain=vacancy?0:b.slice(0,5).reduce((sum,x,i)=>sum+x.value-a[i].value,0);
- const displaced=rank<5?a.slice(0,5).find(x=>!b.slice(0,5).some(y=>y.p.id===x.p.id))?.p:null;
+ // Keep the original addition then subtraction, even for near ties.
+ let gain=0;
+ if(!vacancy)for(let i=0;i<5;i++)gain=gain+b[i].value-a[i].value;
+ const displaced=rank<5?lostPlace(a,b):null;
  let bench=0;
  for(let i=5;i<b.length;i++){
   const weight=Math.exp(-(i-5)/(1+rotation));
@@ -1767,6 +1798,9 @@ function desks14(w,r,mid,humanId){
    consider(row.t,row.p);n--;
   }
  }
+ // Cache only current and signed future line-ups, until awards begin.
+ scan14.squads=new Map([[0,new Map()]]);
+ if(!w.summer42?.length)scan14.squads.set(1,new Map());
  w.globe20.active=!open?[]:teams.flatMap(t=>modWorldPrices.leads42(w,t));
  // Credit terms depend only on this club's current financial commitments.
  // Scouting and submitting offers do not post anything. Discard the
@@ -1957,7 +1991,8 @@ function desks14(w,r,mid,humanId){
    const crowd=deferred?forecast.incoming.filter(x=>x.profile===observed.profile).length*(1+policy.insight):0;
    const choice=payment42(w,buyer,seller,p,{first:fee,ask,limit,split,alternate,requested,sellOn,conditional},({fee,now,plan,extra},review)=>{
     if(modWorldFinance.bridgeRoom44(w,buyer,0,pending+reserve+now)-pending-reserve<now){review.rejection='cash';a.priced++;return}
-    const fit=mistake*6+relationship*.047+availability+recruitScore(buyer,observed,0,need)+Math.min(3,priority)*.85+(observed.age<23?(b.youth-.4)*2+(staff.youth-buyer.manager)/25:0)+((p.mood17?.state===3||p.mood17?.request==='Transfer')?1.8:0)+(observed.profile&&!group.some(x=>x.profile===observed.profile)?1.2:0)+(mid&&forecast.thin?urgency*(1-policy.insight)*policy.ambition:0)-costOfWait-crowd;
+    const contribution=observed===report?fit0:recruitScore(buyer,observed,0,need);
+    const fit=mistake*6+relationship*.047+availability+contribution+Math.min(3,priority)*.85+(observed.age<23?(b.youth-.4)*2+(staff.youth-buyer.manager)/25:0)+((p.mood17?.state===3||p.mood17?.request==='Transfer')?1.8:0)+(observed.profile&&!group.some(x=>x.profile===observed.profile)?1.2:0)+(mid&&forecast.thin?urgency*(1-policy.insight)*policy.ambition:0)-costOfWait-crowd;
     if(fit>=0&&(choices.length<reach20||fit>choices.at(-1).fit)){
      const flags={split:plan,extra:extra||0,release:buyer.change20>0,adjust:b.finance>.6,extend:p.age<23&&b.youth>.6,appearance:p.age>30&&buyer.cash>fixed,
        promotion:buyer.division>0&&b.ambition>.6,title28:b.ambition>.65,europe28:b.europe>.5&&buyer.division===0,
@@ -2012,6 +2047,41 @@ function desks14(w,r,mid,humanId){
    // changed since. Keep the fresh appraisal at the point of acceptance.
    },promotion,fresh&&!sellOn?price:undefined);
    shortlist(choice);
+  }
+  // Keep only the public signal and valuation on this morning's listing.
+  // Do the individual observation, affordability and seller checks afresh.
+  function publicLeads(focus,profile,reference,funds,contacts,pressure){
+   const leads=[];
+   for(const x of w.globe20.active){
+    if(x.t===buyer||seen.has(x.p.id)||x.p.loan)continue;
+    const q=quote(x.t,x.p);
+    if(!q.publicLead){
+     const signal=q.signal??=signal42(w,x.p,x.t);
+     const estimate=q.estimate??=modCorePlayers.valueFrom(signal);
+     const price=Math.min(modWorldPrices.clause28(x.p),modWorldPrices.publicAsk42(w,x.t,x.p)??estimate);
+     // A nominal transfer fee still leaves the season's estimated wages.
+     const payroll=52*modCorePlayers.scale11(signal);
+     q.publicLead={estimate,price,youth:Math.tanh((25-x.p.age)/5),
+      valueDeal:Math.log((estimate+payroll)/(price+payroll))};
+    }
+    const {estimate,price,youth,valueDeal}=q.publicLead;
+    if(!x.listed&&!known42(w,buyer,x.p,x.t))continue;
+    const fit=focus&&observation42(w,buyer,x.p,staff).profile===profile?focus:0;
+    const talent=policy.youth*youth;
+    const local=Number(x.t.country===buyer.country)*(1-policy.insight);
+    const level=Math.abs(Math.log(estimate/reference));
+    const expensive=Math.log1p(price/Math.max(1,funds));
+    leads.push({x,rank:fit+talent+local-level+policy.finance*(valueDeal-expensive)});
+   }
+   const time=contacts*(1+policy.insight+Math.max(0,pressure));
+   leads.sort((a,b)=>b.rank-a.rank);
+   let used=0;
+   for(const {x} of leads){
+    if(used>=time)break;
+    if(!modWorldMarket.preOpen42(w,x.p)&&!(quote(x.t,x.p).open??=modWorldDeals.sellerOpen11(w,x.t,x.p))&&
+       !modWorldPrices.promised42(w,x.t,x.p,buyer))continue;
+    consider(x.t,x.p);used++;
+   }
   }
   if(calls)for(const p of calls){
    const owner=w.teams[p.mood17?.club]||modWorldAbroad.employer42(w,p.mood17?.club);
@@ -2091,37 +2161,7 @@ function desks14(w,r,mid,humanId){
     const seller=near.splice(j,1)[0];
     for(const p of seller.roster)if((!preOnly||modWorldMarket.preOpen42(w,p))&&known42(w,buyer,p,seller))consider(seller,p);
    }
-   if(w.globe20.active.length){
-    const leads=[];
-    for(const x of w.globe20.active){
-     if(x.t===buyer||seen.has(x.p.id)||x.p.loan)continue;
-     const q=quote(x.t,x.p);
-     const signal=q.signal??=signal42(w,x.p,x.t);
-     const estimate=q.estimate??=modCorePlayers.valueFrom(signal);
-     const price=q.publicPrice??=Math.min(modWorldPrices.clause28(x.p),modWorldPrices.publicAsk42(w,x.t,x.p)??estimate);
-     if(!x.listed&&!known42(w,buyer,x.p,x.t))continue;
-     const fit=focus&&observation42(w,buyer,x.p,staff).profile===profile?focus:0;
-     const talent=policy.youth*Math.tanh((25-x.p.age)/5);
-     const local=Number(x.t.country===buyer.country)*(1-policy.insight);
-     const level=Math.abs(Math.log(estimate/reference));
-     const expensive=Math.log1p(price/Math.max(1,funds));
-     // No fee is not a free season. Compare like terms using a public
-     // wage estimate until the agent quotes actual terms. A nominal
-     // one-thousand denominator would swamp football fit at price zero.
-     const payroll=52*modCorePlayers.scale11(signal);
-     const valueDeal=Math.log((estimate+payroll)/(price+payroll));
-     leads.push({x,rank:fit+talent+local-level+policy.finance*(valueDeal-expensive)});
-    }
-    const time=contacts*(1+policy.insight+Math.max(0,d.pressure));
-    leads.sort((a,b)=>b.rank-a.rank);
-    let used=0;
-    for(const {x} of leads){
-     if(used>=time)break;
-     if(!modWorldMarket.preOpen42(w,x.p)&&!(quote(x.t,x.p).open??=modWorldDeals.sellerOpen11(w,x.t,x.p))&&
-        !modWorldPrices.promised42(w,x.t,x.p,buyer))continue;
-     consider(x.t,x.p);used++;
-    }
-   }
+   if(w.globe20.active.length)publicLeads(focus,profile,reference,funds,contacts,d.pressure);
   }
   if(active&&w.free.length){
    const origin=LEAGUE[buyer.country],profile=specialist29[nowNeed.attr];
@@ -2223,6 +2263,7 @@ function desks14(w,r,mid,humanId){
   }
  }
  selling.clear();
+ scan14.squads=null;
  resolveBids42(w,desks20,mid,controlled);
  w.globe20.active=[];
  return orders;

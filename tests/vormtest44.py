@@ -16,17 +16,19 @@ def check(p):
           .filter(e=>e.scrollWidth>e.clientWidth+1).map(e=>[e.id,e.className,e.scrollWidth,e.clientWidth])""")
         assert not bad,(w,h,bad)
 
-def trial(browser,archive,folder,shots):
+def trial(browser,archive,folder,shots,legacy):
     backup=folder/'oefening.json'
     run(['node','--input-type=module','-e',"""
 import {engine} from './tests/bundle.mjs';
 import {oudeBeginstand} from './tests/beginstand.mjs';
 import {writeFileSync} from 'node:fs';
-const {core_formations:F}=await engine();
-const w=oudeBeginstand(23903),t=w.teams.c0;
-t.formation=F.forms.Ruit;t.shapeName22='Ruit';w.formationBook.Oefenvorm=F.forms.Pressie;
+const {core_formations:F,world_career:C}=await engine();
+const old=process.argv[2]==='old';
+const w=old?oudeBeginstand(23903):C.createWorld('c0',23903),t=w.teams.c0;
+t.formation=old?F.forms.Ruit:Array.from({length:5},(_,i)=>[.08,.1+.2*i]);
+t.shapeName22=old?'Ruit':'Eigen opstelling';w.formationBook.Oefenvorm=F.forms.Pressie;
 writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
-""",str(backup)],check=True)
+""",str(backup),"old" if legacy else "new"],check=True)
     before=json.loads(backup.read_text())['w']
     with install(browser,archive,touch=True) as p:
         load(p,backup)
@@ -59,6 +61,22 @@ writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
         print('OK gewijzigd tijdens de oefening, eerder advies vervalt')
         review.tap()
         expect(review).to_be_enabled(timeout=90000)
+        # Test both sides of the actual 2.48 validation, just as in the
+        # Node test. This old Ruit no longer improves in the holdout drill.
+        if legacy:
+            expect(msg).to_have_text('Geen variant deed het duidelijk beter. Je opstelling blijft staan.')
+            expect(adopt).to_be_hidden()
+            assert positions()==start
+            tap(p,'tab:Overzicht')
+            after=export(p,folder/'ongewijzigd.gz')
+            assert after['teams']['c0']['formation']==before['teams']['c0']['formation']
+            for field in ('year','day','fixtures','formationBook'):
+                assert after[field]==before[field],field
+            for field in ('roster','cash'):
+                assert after['teams']['c0'][field]==before['teams']['c0'][field],field
+            assert sum('game-worker.js' in url for url in workers)>=2
+            print('OK oude Ruit behouden na de controleoefeningen')
+            return
         expect(msg).to_contain_text('Een variant hielp')
         expect(adopt).to_be_visible()
         assert positions()==start
@@ -102,6 +120,7 @@ if __name__=='__main__':
     with TemporaryDirectory(dir=DIST) as temp,sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=which('chromium'))
         try:
-            trial(browser,opt.archive,Path(temp),opt.shots)
+            for legacy in (True,False):
+                trial(browser,opt.archive,Path(temp),opt.shots,legacy)
         finally:
             browser.close()

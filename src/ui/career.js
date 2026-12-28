@@ -28,6 +28,7 @@ function repertoire18(b){
 // include career/inschrijving.js
 // include career/planning.js
 // include career/clubkantoor.js
+// include career/besluiten.js
 // include career/overzicht.js
 // include career/wedstrijdgroep.js
 // include career/agenda.js

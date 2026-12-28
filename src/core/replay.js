@@ -38,26 +38,47 @@ function load21(f){
  }
  return {shots20,penReplays21,changes:f.changes,injuries21:f.injuries21};
 }
-function penaltyReplay21(record){
+// Keep the exact contact tick only for the viewer. The normal four-tick
+// sampling, checksums and stored films stay unchanged. Multiple impacts in
+// one tick share its final frame but remain individually selectable.
+function contactRecorder(board,contacts){
+ if(!contacts)return null;
+ return (kind,a,b)=>{
+  if(kind==='return')return;
+  contacts.push({kind,a:board.indexOf(a),b:b?board.indexOf(b):null});
+ };
+}
+function recordFrame(frames,board,n,sample,contacts){
+ const last=contacts?.at(-1);
+ const contact=last&&!last.step;
+ if(!sample&&!contact)return;
+ if(contact)for(let i=contacts.length-1;i>=0&&!contacts[i].step;i--){
+  Object.assign(contacts[i],{step:n,index:frames.length});
+ }
+ frames.push({step:n,board:cloneBoard(board)});
+}
+function penaltyReplay21(record,contacts){
  const board=cloneBoard(record.board),frames=[{step:0,board:cloneBoard(board)}];
  if(!Number.isInteger(record.ticks)||record.ticks<1||record.ticks>5*HZ)throw Error('Ongeldige strafschop');
  const g=board[record.goalie],t=board[record.slot],b=board[10];
+ const listen=contactRecorder(board,contacts);
  let digest;for(let i=0;i<record.ticks;i++){
   if(i===record.delay&&record.delay)g.vy=record.velocity;
-  step([t,g,b],null,record.rules??4);digest=digest23(board,digest);
-  if((i+1)%4===0||i+1===record.ticks)frames.push({step:i+1,board:cloneBoard(board)});
+  step([t,g,b],listen,record.rules??4);digest=digest23(board,digest);
+  recordFrame(frames,board,i+1,(i+1)%4===0||i+1===record.ticks,contacts);
  }
  verify23(record,board,record.ticks,null,digest);
  return {frames,seconds:record.ticks/HZ};
 }
 
-function replayFrames(record){
- if(record.goalie!=null)return penaltyReplay21(record);
+function replayFrames(record,contacts=null){
+ if(record.goalie!=null)return penaltyReplay21(record,contacts);
  const board=cloneBoard(record.board),frames=[{step:0,board:cloneBoard(board)}];
+ const listen=contactRecorder(board,contacts);
  let digest;for(let n=1;n<=1200;n++){
-  const result=step(board,null,n<=(record.previousSteps||0)?1:(record.rules??1));
+  const result=step(board,listen,n<=(record.previousSteps||0)?1:(record.rules??1));
   digest=digest23(board,digest);if(result!==-2)verify23(record,board,n,result,digest);
-  if(n%4===0||result!==-2)frames.push({step:n,board:cloneBoard(board)});
+  recordFrame(frames,board,n,n%4===0||result!==-2,contacts);
   if(result!==-2)return {frames,seconds:n/HZ,goal:result};
  }
  throw Error('Onvolledige schotherhaling');

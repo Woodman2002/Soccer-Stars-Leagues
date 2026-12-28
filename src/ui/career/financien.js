@@ -20,9 +20,9 @@ function finance31(t,b,f,closed){
  '<path d="M'+points.join(' L')+' V65 H6Z" fill="#70f1ce18"/><polyline fill="none" stroke="#7cf5cd" stroke-width="2.8" points="'+points.join(' ')+'"/>'+points.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="3" fill="#c6ffeb"><title>'+dateLabel(w,data[i][0])+' · '+cash(values[i])+'</title></circle>').join('')+'</svg><div class="legend31"><small>'+dateLabel(w,data[0][0])+' · '+cash(values[0])+'</small><small>'+dateLabel(w)+' · '+cash(t.cash)+'</small></div>':'';
  const bars=[['Ontvangsten',incoming],['Uitgaven',outgoing]].map(([k,n])=>'<div class="bar31"><span>'+k+'</span><b>'+cash(n)+'</b><i style="width:'+100*n/Math.max(1,incoming,outgoing)+'%"></i></div>').join('');
  const own=modWorldFinance.human9(w,t);
- return '<section class="vault31"><small>Clubkas · '+dateLabel(w)+'</small><h2>'+cash(t.cash)+'</h2>'+chart+
- '<div class="legend31"><b>'+ (closed?'Boekjaar afgesloten':'Verwacht saldo aan het eind van dit seizoen')+'</b><strong'+(forecast<0?' class="loss44"':'')+'>'+(Number.isFinite(forecast)?(closed?cash(forecast):modUiShared.estimateCash(forecast)):'–')+'</strong></div>'+(closed?'':'<small>Zonder toekomstige kaartverkoop.</small>')+'</section>'+
- modUiLicensing.riskPanel(w,t)+'<section class="pulse31">'+
+ return '<section class="vault31"><small>Clubkas · '+dateLabel(w)+'</small><h2>'+amount15(t.cash)+'</h2>'+chart+
+ '<div class="legend31"><b>'+ (closed?'Boekjaar afgesloten':'Verwacht saldo aan het eind van dit seizoen')+'</b><strong'+(forecast<0?' class="loss44"':'')+'>'+(Number.isFinite(forecast)?(closed?cash(forecast):modUiShared.shortEstimate(forecast)):'–')+'</strong></div>'+(closed?'':'<small>Zonder toekomstige kaartverkoop.</small>')+'</section>'+
+ (closed?'':modUiClubStart.money(w,t,b,q))+modUiLicensing.riskPanel(w,t)+'<section class="pulse31">'+
  ((t.media44?.status==='held'||own&&cap)?'<div>'+
   (t.media44?.status==='held'?'<button data-money44="media44">Bod bekijken</button>':'')+
   (own&&cap?'<button data-money44="loanEntry44">Lening bekijken</button>':'')+'</div>':'')+

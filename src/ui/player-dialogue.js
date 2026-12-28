@@ -1,14 +1,13 @@
 // ui/player-dialogue.js
 const modUiPlayerDialogue=(()=>{
-const {btn,esc,options,toast}=modUiShared;
-const {cash}=modUiShared;
+const {btn,cash,esc,options,toast}=modUiShared;
 const A=modWorldPlayerDialogue;
 const action=(k,text,style='')=>btn('playerTalk34:'+k,text,style);
 const date=(w,d)=>esc(modWorldCareer.dateLabel(w,d));
 function panel(){
  return '<section class="pTalk34" id="dialogue34"><div class="exchange34" aria-live="polite"></div>'+
  '<div class="edit34"><label>Wat wil je benadrukken?<select id="argument34">'+options(Object.entries(A.topics),'package')+'</select></label>'+
- action('offer','Voorleggen aan zaakwaarnemer','primary')+'</div><div class="timing34"></div></section>';
+ action('offer','Ik leg dit voorstel voor','primary')+'</div><div class="timing34"></div></section>';
 }
 function list(w){
  const t=w.teams[w.club];
@@ -38,12 +37,39 @@ function fill(sheet,x,years){
  }
  for(const field of sheet.querySelectorAll('[data-bonus34]'))field.value=x.flags[field.dataset.bonus34]*1000||'';
 }
+// Compare two proposals already exchanged with this club. Editing the
+// current draft does not change either column of this conversation.
+function compareOffers(mine,theirs){
+ const left=mine.flags,right=theirs.flags;
+ const row=(term,a,b,keep=false)=>a===b&&!keep?'':'<div><dt>'+esc(term)+'</dt><dd>'+esc(a)+
+  '</dd><dd'+(a!==b?' class="askedChange"':'')+'>'+esc(b)+'</dd></div>';
+ const money=(key,title,keep=false)=>row(title,cash(left[key]||0),cash(right[key]||0),keep);
+ const option=(key,title)=>row(title,left[key]?'Ja':'Nee',right[key]?'Ja':'Nee');
+ const role=x=>modWorldDeals.roles17[x.role];
+ return '<dl class="offerDiff"><div><dt>Voorstel</dt><dd>Je bood</dd><dd>Tegenbod</dd></div>'+
+  money('sign28','Tekengeld',true)+row('Per week',cash(mine.weekly),cash(theirs.weekly),true)+
+  row('Seizoenen',mine.years,theirs.years)+row('Rol',role(mine),role(theirs))+
+  Object.entries(A.extras).map(([key,title])=>money(key,title)).join('')+
+  money('releasePrice28','Afkoopsom')+money('dropPrice42','Bij degradatie')+
+  option('adjust','Loon bij klassewissel')+option('extend','Cluboptie')+option('step42','Stap hoger')+
+  '</dl>';
+}
+function currentTerms(x){
+ const extras=A.parts(x).slice(4);
+ return '<div class="myTerms"><span>Per week<b>'+cash(x.weekly)+'</b></span>'+
+  '<span>Tekengeld<b>'+cash(x.flags.sign28)+'</b></span></div>'+
+  '<small>'+esc([modWorldDeals.roles17[x.role],modUiShared.quantity(x.years,'seizoen','seizoenen'),...extras].join(' · '))+'</small>';
+}
 function bind(sheet,w,p,owner,years,refresh){
  const t=w.teams[w.club],box=sheet.querySelector('#dialogue34');
  const submit=sheet.querySelector('[data-act^="makebid:"],[data-act^="signrenew:"],[data-act^="sendpackage34:"],[data-act^="desk22:send:"]');
  const edit=box.querySelector('.edit34'),offer=edit.querySelector('button'),argument=edit.querySelector('select');
  const exchange=box.querySelector('.exchange34'),timing=box.querySelector('.timing34');
  const renew=owner===t.id,pending=w.offers.find(o=>o.id===p.id&&o.personal17);
+ // Keep signing and alternate replies together. For a bid, the date
+ // and financial conditions still precede the binding action.
+ const jump=sheet.querySelector('#focusPay');
+ if(renew&&jump)timing.before(sheet.querySelector('#reply17'),submit);
  const current=()=>A.find(w,t,p,owner);
  const initial=current();
  const restore=initial?.offer&&initial.offer.years>(renew?p.contract:0);
@@ -63,24 +89,43 @@ function bind(sheet,w,p,owner,years,refresh){
   submit.hidden=!agreed;
   submit.textContent=pending?'Wijziging bindend bevestigen':renew?'Verlenging ondertekenen':owner==='free'?'Bindend contract aanbieden':'Bindend bod uitbrengen';
   if(!agreed)submit.disabled=true;
+  else if(jump){
+   const label=renew?'Ik verleng dit contract':owner==='free'?'Ik bied dit contract aan':'Ik breng dit bod uit';
+   const term=modUiShared.quantity(draft.years,'seizoen','seizoenen');
+   submit.classList.add('contractAnswer');
+   submit.innerHTML=label+'<small>Bindend · '+term+' · '+cash(draft.weekly)+' per week</small>';
+  }
   const history=a?.log.length>1?'<details><summary>Eerdere berichten · '+(a.log.length-1)+'</summary>'+a.log.slice(1).reverse().map(([day,me,agent])=>
    '<p><b>'+date(w,day)+' · '+esc(me)+'</b><small>'+esc(agent)+'</small></p>').join('')+'</details>':'';
   const warning=stale?'Sinds ons akkoord zijn de omstandigheden veranderd. Bespreek de nieuwe looneis of het bezwaar hierboven.':state==='expired'?'De termijn is verstreken. Een nieuw gesprek kan andere voorwaarden opleveren.':a?.reply;
+  const counterFirst=state==='counter'&&a.counter&&!changed;
   const preview=state==='counter'&&a.counter?'<div class="counter34"><b>De zaakwaarnemer stelt voor</b>'+
-   text(A.parts(a.counter))+'<small>Wijzigingen tegenover je voorstel</small>'+changes(a.offer,a.counter)+action('copy','Tegenvoorstel invullen')+'</div>':'';
+   compareOffers(a.offer,a.counter)+action('copy','Ik neem dit over<small>Vul het tegenbod in als concept</small>',counterFirst?'primary':'')+'</div>':'';
   exchange.innerHTML='<header><b>'+(stale?'Herbeoordeling':state?A.labels[state]+' · ronde '+a.round:'Concept')+'</b>'+until+'</header>'+
-   (a?'<p>'+esc(warning)+'</p>'+preview+history:'<p>Bespreek eerst de persoonlijke voorwaarden. Je legt hiermee nog niets vast.</p>')+
-   (draft?'<div class="offer34"><b>'+(agreed?'Afgesproken pakket':'Jouw concept')+'</b>'+text(A.parts(draft))+
+   (a?'<p class="agentSays"><b>Zaakwaarnemer</b>'+esc(warning)+'</p>'+preview+(agreed?'':history):
+   '<p>Bespreek je voorstel. Dit gesprek legt nog niets vast.</p>')+
+   (draft?'<div class="offer34"><b>'+(agreed?'Afgesproken pakket':'Jouw concept')+'</b>'+currentTerms(draft)+
     '<small>'+start+(winter?'De looptijd komt bovenop het restant van dit seizoen. ':'')+'Einddatum '+contract16(w,draft.years+Number(winter))+'.</small>'+
     (changed?'<small>Wijzigingen tegenover je vorige voorstel</small>'+changes(a.offer,draft):a?.previous&&!agreed?changes(a.previous,a.offer):'')+'</div>':
     '<p class="warning17">Vul een geldig weekloon in hele euro’s in. Gebruik voor premies en tekengeld hele duizenden.</p>')+
-   (agreed?'<small>'+(renew?'Controleer de kosten en onderteken hieronder om te verlengen.':'Jouw bod is bindend zodra je het hieronder verstuurt. Bij akkoord en financiële dekking volgt ondertekening. De speler kan nog voor een ander bod kiezen.')+'</small>':'');
+   (agreed&&!renew?'<small>Je bod wordt bindend zodra je het verstuurt. De speler kan nog voor een ander bod kiezen. Ondertekening volgt bij akkoord en financiële dekking.</small>':'');
   edit.hidden=agreed||!['','agreed','counter'].includes(state);
   offer.disabled=!draft;
-  offer.textContent=state?'Aangepast voorstel bespreken':'Voorleggen aan zaakwaarnemer';
-  timing.innerHTML=(['counter','agreed'].includes(state)&&!a.asked&&a.until<limit?action('time','Bedenktijd vragen'):'')+
-   (['wait','counter','agreed'].includes(state)?action('pause','Gesprek afbreken'):'')+
-   (['pause','expired'].includes(state)||state==='closed'&&a.retry<=w.day?action('resume','Gesprek hervatten'):'');
+  offer.textContent=!state?'Ik leg dit voorstel voor':changed?'Ik bespreek dit nieuwe voorstel':'Ik licht mijn voorstel toe';
+  offer.classList.toggle('primary',!counterFirst);
+  timing.innerHTML=(agreed&&jump&&!renew?'<button type="button" class="primary" id="reviewTerms">Ik controleer de betaling</button>':'')+
+   (agreed&&jump?'<button type="button" id="reviseTerms">Ik stel iets anders voor</button>':'')+
+   (['counter','agreed'].includes(state)&&!a.asked&&a.until<limit?action('time','Ik wil meer bedenktijd'):'')+
+   (['wait','counter','agreed'].includes(state)?action('pause','Ik onderbreek het gesprek'):'')+
+   (['pause','expired'].includes(state)||state==='closed'&&a.retry<=w.day?action('resume','Ik wil verder praten'):'')+
+   (agreed?history:'');
+  if(agreed&&jump){
+   timing.querySelector('#reviseTerms').onclick=()=>jump.click();
+   if(!renew)timing.querySelector('#reviewTerms').onclick=()=>{
+    const cost=sheet.querySelector('#costpreview');
+    cost.tabIndex=-1;cost.focus({preventScroll:true});cost.scrollIntoView({block:'start'});
+   };
+  }
  }
  box.move34=move=>{
   const a=current();

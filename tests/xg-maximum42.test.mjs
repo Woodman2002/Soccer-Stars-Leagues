@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {engine} from './bundle.mjs';
-const {core_physics:P,core_players:U,core_chance:C}=await engine();
+const {core_physics:P,core_players:U,core_chance:C,core_execution:E}=await engine();
 
 // Observed before the seventh measured action of game 27, seed 73186.
 // The bank shot goes in for both of the wider, lower power probes.
@@ -37,6 +37,19 @@ test('Ook twee treffers bij minder kracht kunnen een onzekere kans op volle krac
  assert.ok(variants.every(([theta,power])=>theta!==angle||power!==shot.power));
  assert.deepEqual(estimate.test23.slice(13),[2,0]);
  assert.ok(estimate.xg>0&&estimate.xg<500);
+ // Compare the historical method above with the actual distribution of
+ // legal releases at the upper limit. Outward variations clip to full power.
+ const forecast=C.estimateChance(board,0,shot,player);
+ let goals=0;
+ for(let seed=24801001;seed<24801001+1024;seed++){
+  const copy=P.cloneBoard(board);
+  launch(copy,E.release({seed,half:1,count:7},shot,player),U.powerLimit(player));
+  goals+=+(P.settle(copy).goal===0);
+ }
+ assert.deepEqual(board,before);
+ assert.ok(forecast.xg>50&&forecast.xg<950);
+ assert.ok(Math.abs(forecast.xg/1000-goals/1024)<.08);
+ console.log({volleKracht:forecast.xg/1000,goals,draws:1024});
  // Only measure the real action separately, after computing its estimate.
  const trial=P.cloneBoard(board);
  launch(trial,{...shot,angle},U.powerLimit(player));

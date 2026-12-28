@@ -79,6 +79,24 @@ def run(page, site, url):
             assert page.evaluate("document.querySelector('#sheet').scrollWidth <= document.querySelector('#sheet').clientWidth")
 
         check_line("live")
+        hits=page.evaluate("""()=>{
+          const hits=[];
+          testFilm[2].replayFrames(liveFilm.lastShot,hits);
+          const slider=document.querySelector('#replaystep');
+          slider.value=0;slider.dispatchEvent(new Event('input'));
+          const ordinary=testFilm[2].replayFrames(liveFilm.lastShot).frames;
+          if(+slider.max!==ordinary.length-1)throw Error('Gewijzigde lengte van de oude film');
+          for(const hit of hits)hit.sample=ordinary.findLastIndex(f=>f.step<=hit.step);
+          return hits;
+        }""")
+        assert len(hits)>=2
+        for direction,indices in [('Next',range(len(hits))),('Back',range(len(hits)-2,-1,-1))]:
+            for i in indices:
+                page.locator('#contact'+direction).tap()
+                expect(page.locator('.contactNav output')).to_contain_text(f'{i+1} van {len(hits)}')
+                expect(page.locator('#replaystep')).to_have_value(str(hits[i]['sample']))
+                expect(page.locator('#replaystep')).to_have_attribute('data-tick',str(hits[i]['step']))
+            expect(page.locator('#contact'+direction)).to_be_disabled()
         page.evaluate("openReport()")
         page.locator(".a21-film").click()
         check_line("film")

@@ -400,9 +400,29 @@ function setupEditor(input,menus){
  confirm.lastElementChild.onclick=()=>store(true);
  paint();
 }
+// A queued shape is applied the instant a goal is awarded. At this
+// restart the manager may then confirm, replace or undo it before play
+// resumes. Keep only the final change relative to the preceding play.
+function confirmRestartShape(state,side){
+ const m=state.m;
+ modCoreMatch.resetBoard(m);
+ const here=e=>e.s===side&&e.half===m.half&&e.turn===m.count;
+ const last=m.shapeEvents21?.findLast(here);
+ if(!last)return;
+ const prior=m.shapeEvents21.findLast(e=>e.s===side&&e.half===m.half&&e.turn<m.count)
+  ??(state.controls.length===1&&state.halfStarts?.[m.half]);
+ const active=m.active21[side];
+ const changed=!legal(prior?.points)||!modCoreFormations.same18(prior.points,active.points);
+ m.shapeEvents21=m.shapeEvents21.filter(e=>!here(e)||changed&&e===last);
+ if(changed){last.name=active.name;last.points=structuredClone(active.points)}
+}
 function shapePanel21(state,s,save,goal=false){
  const m=state.m,team=m.teams[s],plan=m.pending21?.[s],active=m.active21?.[s]||{points:teamForm(team),name:'Start'};
- if(!state.controls.includes(s)||m.series||m.phase==='done')return;
+ // Half-time and the post-goal interval remain shared. While a friend's
+ // turn runs, even a stale editor may only change that person's side.
+ const ownTurn=state.friends&&!goal&&m.phase!=='break';
+ const allowed=()=>!ownTurn||m.turn===s&&['aim','rolling'].includes(m.phase);
+ if(!state.controls.includes(s)||!allowed()||m.series||m.phase==='done')return;
  const w=books22.get(m),designs=designs22(m),turn=m.count;
  const stars=()=>modWorldLineups.stars17(w||{});
  let absent=m.on[s].map(id=>!!team.roster[id].out21);
@@ -410,7 +430,7 @@ function shapePanel21(state,s,save,goal=false){
  $('#plan21')?.remove();
  const pane=document.createElement('aside');pane.id='plan21';pane.setAttribute('aria-label','Opstelling voorbereiden');
  pane.innerHTML='<div class="planTop21"><div><small>'+(goal?'AFTRAP NA DOELPUNT':'VOLGENDE AFTRAP')+'</small><h2>'+esc(team.name)+'</h2></div>'+(goal||m.phase==='break'?'':'<span id="planClock17"></span>')+'<button id="closePlan21" aria-label="Sluiten">×</button></div>'+
- (state.controls.length===2?'<div class="side21">'+state.controls.map(i=>'<button data-side21="'+i+'" aria-pressed="'+(s===i)+'">'+crest(m.teams[i])+esc(m.teams[i].name)+'</button>').join('')+'</div>':'')+
+ (state.controls.length===2&&!ownTurn?'<div class="side21">'+state.controls.map(i=>'<button data-side21="'+i+'" aria-pressed="'+(s===i)+'">'+crest(m.teams[i])+esc(m.teams[i].name)+'</button>').join('')+'</div>':'')+
  '<div class="current21"><span>Actief<strong>'+esc(active.name)+'</strong></span><span>'+(goal?'Keuze':'Klaargezet')+'<strong id="next17"></strong></span></div>'+
  '<p class="hint21">'+(goal?'Kies de opstelling voor deze aftrap.':m.phase==='break'?'Kies een formatie voor de nieuwe helft.':'Een preset staat direct klaar voor na een goal of bij rust. Bevestig eigen wijzigingen. De klok loopt door.')+'</p>'+
  '<div id="options21"></div><details class="liveNote31"><summary>Toelichting op de opstelling</summary><div class="about17" id="liveAbout17"></div></details>'+
@@ -461,6 +481,7 @@ function shapePanel21(state,s,save,goal=false){
   focus=i;paint();
  }
  pane.onclick=e=>{
+  if(!pane.isConnected||!allowed())return;
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.side21!=null)return shapePanel21(state,+b.dataset.side21,save,goal);
   if(b.dataset.id21!=null)return choose(+b.dataset.id21);
@@ -499,16 +520,13 @@ function shapePanel21(state,s,save,goal=false){
   }catch(err){message.textContent=err.message}finally{store.disabled=false}
  };
  $('#closePlan21').onclick=()=>pane.remove();
- $('#clear21').onclick=()=>{if(!goal){modCoreFormations.plan21(m,s,null);save();modUiShared.toast('Plan gewist')}pane.remove()};
+ $('#clear21').onclick=()=>{if(!goal&&pane.isConnected&&allowed()){modCoreFormations.plan21(m,s,null);save();modUiShared.toast('Plan gewist')}pane.remove()};
  $('#commit21').onclick=()=>{
-  if(goal&&(!pane.isConnected||m.count!==turn||!m.kick||m.phase!=='aim'||m.clock.aim!==0))return;
+  if(!pane.isConnected||!allowed()||goal&&(m.count!==turn||!m.kick||m.phase!=='aim'||m.clock.aim!==0))return;
   const queued=m.pending21?.[s];
   if(!goal&&queued?.name===name&&JSON.stringify(queued.points)===JSON.stringify(points)){pane.remove();return}
   if(!modCoreFormations.plan21(m,s,points,name))return;
-  if(goal){
-   m.shapeEvents21=(m.shapeEvents21||[]).filter(e=>e.s!==s||e.turn!==m.count||e.half!==m.half);
-   modCoreMatch.resetBoard(m);
-  }
+  if(goal)confirmRestartShape(state,s);
   save();pane.remove();modUiShared.toast(name+(goal?' · deze aftrap':' · volgende aftrap'))
  };
  cards();paint();

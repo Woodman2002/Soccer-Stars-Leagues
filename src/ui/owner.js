@@ -37,6 +37,10 @@ function decisions(w,t,desk,{dateLabel,name}){
   if(approval||contact&&!mine)add(Math.max(w.day,a.due-1),p.name+' · jeugd',
    approval?'Bevestig het concept van de trainer':'De speler vergelijkt voorstellen',control('Jeugd',p.id));
  }
+ for(const {p,offer} of modUiClubStart.loanReplies(w,t))
+  add(offer.until,'Huur eerder beëindigen · '+p.name,'Bekijk het voorstel','contract27:'+esc(p.id)+':'+esc(t.id));
+ if(t.media44?.status==='held'&&t.media44.year===w.year&&t.media44.until>=w.day&&modWorldFinance.human9(w,t))
+  add(t.media44.until,'Bod op mediarechten','Vergelijk het aanbod',control('Geld','Overzicht'));
  const options=t.roster.filter(p=>p.loan?.option&&!p.loan.must28&&!p.loan.purchase42);
  if(options.length)add(end,'Koopopties · '+options.length,'Vanaf '+dateLabel(w,modWorldLoans.optionDay14(w))+' · '+options.map(p=>p.name).join(', '),control('Transfers','Huur'));
  for(const p of [...t.roster,...modWorldLoans.onLoan22(w,t)])if(p.loan?.end42)
@@ -94,7 +98,7 @@ function home(w,t,ui){
   '<div class="oaStats42">'+stat('Clubkas',amount15(t.cash),control('Geld','Overzicht'))+stat('Prognose',amount15(cashPlan.closing),control('Geld','Prognose'))+
   stat('Inzetbaar',available+' / '+playerCount,control('Selectie','Contracten'))+'</div>'+
   (t.pending22?setup:fixture)+'<div class="oaMove42">'+controlMatch+'</div></section>'+
-  '<section class="oaQueue42"><h3>Te beslissen <span>'+rows.length+'</span></h3>'+
+  '<section class="oaQueue42"><h3>Jij bent aan zet <span>'+rows.length+'</span></h3>'+
   (rows.length?rows.slice(0,3).map(row).join('')+(rows.length>3?'<details><summary>Alle overige besluiten · '+(rows.length-3)+'</summary>'+rows.slice(3).map(row).join('')+'</details>':''):'<p>Geen openstaande besluiten.</p>')+
   '</section><div class="oaGroups42">'+
   unit('Selectie en markt',[

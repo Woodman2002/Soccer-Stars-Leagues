@@ -465,3 +465,27 @@ Een extern bestand doorloopt afzonderlijke controles van transport, tekst, struc
 ### Voortgang en trainersafrekening
 
 De dagverwerker geeft ook zonder wedstrijd een bericht na iedere voltooide dag. Het venster kan daardoor onderscheid maken tussen voortgang en een vastgelopen worker. De kalender, volgorde en beslissingen worden door dit bericht niet gewijzigd. De afzonderlijke reparatie aan de trainerpremies zit in `world/coach-finance.js`. De afrekening en de raming delen `bonusEligibility`. De instapdag van een oud contract loopt niet door in een verlenging die op de eerste dag van het nieuwe seizoen begint.
+
+## 2.48 · Uitvoering, uitleg en samen spelen
+
+### Schot en statistieken
+
+Een trainer in `core/ai.js` kiest met `chooseShot` een beweging op basis van zijn waarneming. De keuze weegt ook de kwetsbaarheid voor een onvaste uitvoering mee. De proefschoten kennen de trekking voor de echte uitvoering niet. `computerShot` geeft het plan eenmaal aan `core/execution.js`. Bij een live wedstrijd kan de worker met `planOnly` alleen het plan teruggeven. De spelpagina verwerkt de eventuele wissel en de verstreken bedenktijd voordat de computer loslaat. Het plan voor een strafschop gebruikt dezelfde spreiding. Het leesniveau van een los duel gaat over het veldspel.
+
+De spreiding van hoek en kracht is een schatting. Richtvermogen, actuele fitheid, weinig resterende tijd, de beslissende fase en strafschoppen spelen mee. De richting wordt aan de bestaande richtstap gebonden, de kracht blijft binnen dezelfde grenzen als bij een aanraking. De afgeschermde toevalsreeks gebruikt de wedstrijdseed, helft, beurtteller en het volgnummer van een eventuele strafschop. De hand van de gebruiker komt direct uit `ui/shot-input.js`. De spelregels krijgen de uiteindelijke beweging. De [kansberekening](kansen.md) gebruikt de voorgenomen richting en kracht.
+
+`core/replay.js` kan tijdens het controleren van een opname ook contacten verzamelen. De film en de controlesom van de fysica blijven gelijk. De tijdlijn gebruikt de vertrouwde vier stappen per beeld en het slotbeeld. `ui/review.js` kiest pas bij een sprong het exacte extra contactbeeld. Vallen meerdere contacten in dezelfde stap, dan delen ze het eindbeeld van die stap.
+
+### Toestel en carrière
+
+- `ui/first-steps.js` gebruikt een eigen oefensessie en voor het bieden een wegwerpwereld. `ui/shot-measurement.js` meet de invoer vóór afronding van de richting, afzonderlijk van die uitleg. De gebruiker kan de vijftig opdrachten onderbreken en zelf exporteren.
+- `ui/club-start.js` leest de werkelijke selectie, doelstelling en begroting. De clubkeuze gebruikt dezelfde wereld bij ondertekening. `ui/career/besluiten.js` sorteert de bestaande acties op datum en urgentie. De rekening op de eerstvolgende betaaldag en de begroting voor het hele jaar zijn afzonderlijk zichtbaar.
+- `ui/news.js` leest bestaande gebeurtenissen. Het volgt voor geruchten alleen belangstelling en biedingen die de gebruiker ook via het transferoverzicht kan zien. De bron, speler, twee clubs, uitgiftedag, termijn en het aantal al bekende transfers blijven bij de lokale voorkeuren van deze carrière. Alleen een latere definitieve overgang naar de genoemde club binnen de termijn telt. De beoordeling gebruikt de nog lopende berichten en de honderd recentste oudere. Het lezen van nieuws verbruikt geen speltrekking.
+- `ui/tactic-library.js` deelt de lokale opstellingen met de bestaande editor. De code begint met `SSL1.` en bevat de tien coördinaten als Float64, met een controlegetal tegen overtypfouten. De lezer controleert ook versie, lengte, canonieke vorm en geldige veldposities. Notities blijven achter op het toestel. `ui/tactics-lab.js` vergelijkt per helft de geometrie in de laatste 250 lokaal vastgelegde, afgeronde duels met één menselijke kant. De registratie begint bij de aftrap van de helft. Een helft met een andere opstelling bij een latere aftrap wordt apart gehouden.
+- `ui/friends-cup.js` gebruikt `friends-cup` voor de loting en `match/friends` voor het spel. De controle bij hervatten vergelijkt de loting, het duel en de teams. Als het toestel naar een volgende speler gaat, sluit de vorige tactiekeditor. Een volgende beurt start na bevestiging.
+
+### Transfers en controle
+
+`world/recruitment.js` hergebruikt de ongewijzigde uitgangsselecties binnen dezelfde marktronde, met aparte berekeningen bij een lopend bod of een gewijzigde situatie. De tijdelijke lijsten vervallen vóór het toewijzen van biedingen. De waardering van specialisten behoudt bij gelijke scores de oorspronkelijke vergelijkingsvolgorde. Ook de volgorde en hoeveelheid bekeken opties blijven controleerbaar.
+
+Voor lange proeven gebruikt `tools/simulate.mjs --passive --audit --half 20` een trainer zonder club en de volledige motor. Een checkpoint wordt na maximaal veertien dagen via een tijdelijk bestand vervangen. `--resume` controleert onder meer worker, seed en Node-versie. De uitvoer meet de ruwe wereld, de hervatbare Node-stand en de back-up van het spel apart. `tools/seizoenen.py` controleert de jaren en maakt de tabellen. De uitkomsten veranderen de wereld niet.

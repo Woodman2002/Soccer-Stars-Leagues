@@ -71,7 +71,7 @@ function coefficients(w,focus){
  const start=modWorldCompetitions.initialCo;
  const atStart=w.co.length===5&&w.co.every(y=>rows.every(r=>y[r.country]===start[r.country]));
  const played=Math.min(5,Math.max(0,lastYear-1)+Number(!atStart&&w.year===2));
- const selected=focus??w.teams?.[w.owner21?.active||(!w.unemployed20?w.club:null)]?.country;
+ const selected=focus??w.teams?.[(!w.unemployed20&&w.club)||w.owner21?.active]?.country;
  const index=rows.findIndex(r=>r.country===selected);
  const season=season44;
  const fmt=(n,d=2)=>Number(n).toFixed(d).replace('.',',');

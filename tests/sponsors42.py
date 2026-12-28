@@ -35,6 +35,27 @@ writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
         assert bar.locator('.scenarios42 b').all_inner_texts()!=before
         tap(p,'sponsor42:search')
         expect(p.locator('#sponsors42 article')).to_have_count(3)
+        expect(p.locator('#sponsors42')).to_contain_text('vóór 23 jul')
+        expect(p.locator('#toast')).to_be_hidden()
+        for width,height in [(320,568),(390,844),(1024,800)]:
+            p.set_viewport_size(dict(width=width,height=height))
+            proposals=p.locator('.sponsorOffers')
+            assert proposals.evaluate("e=>[e,...e.querySelectorAll('article,input,output,button')].every(x=>x.scrollWidth<=x.clientWidth+1)")
+            if args.shots:
+                p.locator('#sponsors42').evaluate("e=>e.scrollIntoView({block:'start'})")
+                p.screenshot(path=args.shots/('sponsor-'+str(width)+'.png'))
+        request=p.locator('#askValue-1')
+        expect(request).to_contain_text('Je vraagt')
+        p.locator('#askSponsor42-1').fill('0')
+        expect(request).to_contain_text('heel percentage')
+        expect(p.locator('[data-act="sponsor42:ask:1"]')).to_be_disabled()
+        p.locator('#askSponsor42-1').fill('7')
+        expect(request).to_contain_text('€')
+        expect(p.locator('[data-act="sponsor42:ask:1"]')).to_be_enabled()
+        price=p.locator('#askSponsor42-1').get_attribute('data-base')
+        assert float(price)>0
+        expected=p.evaluate("n=>new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR'}).format(Math.round(.54*Math.round(n*1.07)*1000)).replace(/,00$/,'')",float(price))
+        assert request.inner_text()=='Je vraagt '+expected+' vast.'
         p.locator('#askSponsor42-0').fill('100')
         tap(p,'sponsor42:ask:0')
         expect(p.locator('#sponsors42')).to_contain_text('Teruggetrokken')

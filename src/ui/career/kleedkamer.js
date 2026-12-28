@@ -52,14 +52,26 @@ function staffRoom21(){
  item('Scouting','Over de hele selectie is '+attributes[need].toLowerCase()+' onze laagste gemiddelde waarde. '+(scout>=3?'Gericht volgen helpt bij de vergelijking.':'Onze inschattingen zijn nog ruim.'),btn('focus21:'+need,'Zoek op '+attributes[need].toLowerCase(),'tiny'))+
  item('Directie',modWorldDeals.vision20(t.board20),jump('Bestuur','Bestuur','Doelstellingen')+(modWorldDeals.askChair21?jump('Bestuur','Overleg','Bestuursgesprek'):''))+'</div>');
 }
-function personal21(p,topic,reply=''){
+function responseType(key,text){
+ if(key.startsWith('yes-')||key==='confirm34')return 'Belofte';
+ if(key.startsWith('try-'))return 'Intentie';
+ if(key==='counter34'||key==='renegotiate')return 'Tegenvoorstel';
+ if(['reviewLater34','captain','mentor','mediate'].includes(key))return 'Actie';
+ if(key==='review')return 'Evaluatie';
+ return text.endsWith('?')?'Vraag':'Uitspraak';
+}
+function spokenLine(button){
+ return button.querySelector('.replyWords')?.textContent||button.textContent;
+}
+function personal21(p,topic,reply='',prior=null){
  const t=me(),i=t.roster.indexOf(p),id=esc(p.id),r=room21.ensure(w,t,p),a=p.mood17,l=p.life20,pc=modWorldDeals.persona20(p);
  const link=k=>t.roster.find(x=>x.id===r[k])?.name,request=r.ask&&room21.issues[r.ask];
  const info=room21.summary(w,t,p),forward=modWorldMarket.agreement14(w,p);
  const history=$('#sheet').open&&$('#thread31')?.dataset.person===p.id?$('#thread31').lines31||[]:[];
  const who=esc(p.name);
  const situation=esc(modWorldDeals.roles17[a.role])+' · '+esc(modWorldDeals.character20(p));
- const act=(name,text,cls='')=>name==='plain'&&a.promise20?.kind==='start'?'':btn('reply21:'+id+':'+name+':'+topic,esc(text),cls);
+ const act=(name,text,cls='')=>name==='plain'&&a.promise20?.kind==='start'?'':btn('reply21:'+id+':'+name+':'+topic,
+  '<small>'+responseType(name,text)+'</small><span class="replyWords">'+esc(text)+'</span>',('spokenReply '+cls).trim());
  const playPlan=room21.minutesPlan(w,t,p),meeting=r.later34;
  const d=a.departure42,route=modWorldRecruitment.minutes42(w,t,p,a.role);
  const status=d?.status==='paused'?'Uitgesteld':d?.status==='closed'?'Afgerond':'Open';
@@ -80,7 +92,7 @@ function personal21(p,topic,reply=''){
  const pick=k=>btn('topic21:'+id+':'+k,esc(topics21[k])+' <span>›</span>',k===issue24?'priority31':'');
  const groups=[['Mijn rol',['time','results','trust','group']],['Ontwikkeling en fitheid',['progress','training','health']],['Toekomst en afspraken',['contract','plans','agreement']]];
  const fav=issue24||(a.promise20||r.review?'agreement':p.injuredUntil>w.day?'health':'time');
- const menu=pick(fav)+groups.map(([name,keys])=>'<details name="topics31"><summary>'+name+'</summary>'+keys.filter(k=>k!==fav).map(pick).join('')+'</details>').join('');
+ const menu=(issue24?'<small>Verzoek van '+who+'</small>':a.promise20?'<small>Lopende afspraak</small>':'')+pick(fav)+groups.map(([name,keys])=>'<details name="topics31"><summary>'+name+'</summary>'+keys.filter(k=>k!==fav).map(pick).join('')+'</details>').join('');
  const pact=(kind,text)=>{
   if(forward&&['loan','role','sale','extend','bid','leave'].includes(kind)||!room21.can(w,t,p,kind))return '';
   return '<details class="offer31" name="pacts31"><summary>'+esc(room21.label[kind])+' afspreken</summary><p>'+esc(text)+'</p><div>'+act('try-'+kind,'Ik probeer het')+act('yes-'+kind,'Ik beloof het','primary')+'</div></details>';
@@ -129,11 +141,11 @@ function personal21(p,topic,reply=''){
     pact('sale','Op de transferlijst binnen 15 dagen of voor de seizoenswissel')+pact('leave','Een definitieve overstap binnen 100 dagen of voor de seizoenswissel')+
     (!p.loan&&!modWorldMarket.agreement14(w,p)?btn('listplayer:'+id,'Vraagprijs instellen')+(modWorldDeals.canRelease11(w,me(),p)&&modWorldLoans.canLend29(w,me(),p)?btn('loanout:'+id,'Huurclubs zoeken'):''):'');break;
    case 'contract':if(forward){body=quiet(moveText42(w,forward));break}body=quiet(cash(wage(p))+' per week · nog '+p.contract+' seizoen(en)'+(a.raise?' · wil een grotere rol':''))+
+    (!p.loan&&p.contract<4&&!w.finished&&!modWorldMarket.agreement14(w,p)?btn('renew:'+i,'Contract aanbieden'):'')+
     act('plain','Ik kan je plek in de basis niet beloven.')+act('stay','Ik zie een toekomst voor je bij de club.')+
     act('salary','Laten we je huidige salaris bespreken.')+later34+
     pact('pay','Binnen 21 dagen of voor de seizoenswissel het weekloon bespreken, zonder garantie op verhoging')+
-    pact('role','Een grotere contractrol binnen 35 dagen of voor de seizoenswissel')+pact('extend','Contract verlengen binnen 35 dagen of voor de seizoenswissel')+
-    (!p.loan&&p.contract<4&&!w.finished&&!modWorldMarket.agreement14(w,p)?btn('renew:'+i,'Contract aanbieden'):'');break;
+    pact('role','Een grotere contractrol binnen 35 dagen of voor de seizoenswissel')+pact('extend','Contract verlengen binnen 35 dagen of voor de seizoenswissel');break;
    case 'group':body=quiet(['Aanvoerder · '+room21.captain(t).name,link('mate')?'Goede band met '+link('mate'):'',link('rival')?'Frictie met '+link('rival'):'','Gewenning · '+describe21(r.settled)].filter(Boolean).join(' / '))+
     act('lead','Hoe zie jij je rol als leider?')+act('listen','Wat speelt er in de groep?')+act('conduct','Ik wil je aanspreken op je gedrag.')+(link('rival')?act('mediate','Bespreek de onderlinge spanning.'):'')+(t.captain21!==p.id?act('captain','Ik geef jou de aanvoerdersband.'):'');break;
    case 'progress':{
@@ -169,7 +181,12 @@ function personal21(p,topic,reply=''){
  let line=reply?older+thread.slice(-2).join(''):bubble31(p.name,intro);
  if(!reply&&thread.length)line='<details><summary>Vorige antwoorden</summary>'+thread.join('')+'</details>'+line;
  const end=btn('close','Afronden','tiny');
- modal(p.name,'<div class="thread31" id="thread31" data-person="'+id+'">'+header+'<div role="log" aria-live="polite">'+line+'</div>'+agreement21(p)+
+ const changed=prior!=null&&info.score!==prior;
+ const mood='<div class="talkMood"><span>Tevredenheid <b>'+(changed?prior+' → ':'')+info.score+'/100</b></span>'+
+  '<span>Vertrouwen <b>'+describe21(l.trust)+'</b></span></div>';
+ const feedback=changed?'<small class="talkFeedback" role="status">Tevredenheid '+(info.score>prior?'gestegen':'gedaald')+
+  ' van '+prior+' naar '+info.score+'.</small>':'';
+ modal(p.name,'<div class="thread31" id="thread31" data-person="'+id+'">'+header+mood+'<div role="log" aria-live="polite">'+line+feedback+'</div>'+agreement21(p)+
  '<div id="options31">'+body+'</div><div class="exit31">'+(title?btn('talk20:'+id,'‹ Onderwerpen','tiny'):'')+end+'</div>'+
  '<details><summary>Hoe voelt hij zich?</summary>'+stats15(['Moraal',describe21(r.feel)],['Tevreden',describe21(room21.satisfaction(t,p))],['Vertrouwen',describe21(l.trust)])+'</details></div>');
  const box=$('#thread31'),options=$('#options31');
@@ -178,7 +195,7 @@ function personal21(p,topic,reply=''){
   const moves=[...options.children].filter(x=>x.matches('button,details'));
   if(reply&&box.lines31.length){
    const last=box.lines31.at(-2);
-   for(const b of moves)if(b.matches('button')&&last===bubble31('Jij',b.textContent,true))b.remove();
+   for(const b of moves)if(b.matches('button')&&last===bubble31('Jij',spokenLine(b),true))b.remove();
   }
   const main=moves.filter(b=>b.isConnected);
   if(main.length>4){
@@ -196,7 +213,7 @@ function personal21(p,topic,reply=''){
  box.onclick=e=>{
   const b=e.target.closest('button[data-act^="reply21:"]');if(!b)return;
   const terms=b.closest('.offer31')?.querySelector('p')?.textContent;
-  box.say31=b.textContent+(terms?' · '+terms:'');
+  box.say31=spokenLine(b)+(terms?' · '+terms:'');
  };
 }
 function bubble31(name,line,mine=false){
@@ -213,13 +230,14 @@ async function socialAction21(k,v,id,topic){
  if(k==='reply21'){
   const box=$('#thread31'),answer=box?.say31;
   if(!box||!answer)return true;
+  const before=room21.satisfaction(me(),p);
   const reply=room21.answer(w,me(),p,id);
   if(!reply){
    const warn=document.createElement('p');warn.setAttribute('role','alert');warn.textContent='Deze keuze is niet meer beschikbaar. Bekijk je afspraken of kies een ander antwoord.';
    $('#options31').prepend(warn);warn.scrollIntoView({block:'nearest'});return true
   }
   box.lines31.push(bubble31('Jij',answer,true),bubble31(p.name,reply));
-  personal21(p,topic,reply);
+  personal21(p,topic,reply,before);
   const next=$('#options31');next.inert=true;
   const status=document.createElement('small');status.setAttribute('role','status');status.textContent='Opslaan…';next.before(status);
   try{await saveWorld(w);status.remove();render()}

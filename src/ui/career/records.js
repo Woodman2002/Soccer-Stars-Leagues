@@ -160,11 +160,9 @@ function world20(p){
  const g=w.globe20,all=list20(),sel=pick20<g.yearly.length?pick20:0,stamp=g.yearly[sel],h=w.history.find(x=>x.year===stamp?.year);
  const rank=all.slice().sort((a,b)=>b.prestige-a.prestige);
  if(p==='Nieuws'){
-  const items=g.news.filter(x=>!filter20||x[2]===filter20);
   return show20('Wereldnieuws',jump('Wereld','Clubprestige','Clubprestige · alle clubs ›','prOpen')+
-   modUiLicensing.headline11(w)+nav20('filter20',['','Transfers','Competitie','Trainers','Bestuur','Toezicht','Interlands','Loopbaan'],filter20)+
-   (!items.length?quiet(filter20?'Er is nog geen nieuws in deze rubriek.':'Hier lees je straks over transfers, uitslagen en trainerswissels.')+
-    (filter20?btn('filter20:','Alle berichten'):'<h3>Clubs met de hoogste reputatie</h3>'+rank.slice(0,5).map((t,i)=>club15(t,t.prestige.toFixed(1).replace('.',','),t.country+' · '+divName(t.division))).join('')):slice20(items,x=>line15(esc(x[3]),'›',x[2]+' · S'+x[0]+' · '+dateLabel({year:x[0]},x[1]),x[5]?'story20:'+x[5]:w.teams[x[4]]?'clubview:'+x[4]:'go15:Interlands:Toernooien'))))
+   modUiLicensing.headline11(w)+modUiNews.screen()+(!g.news.length?
+    '<details><summary>Clubs met de hoogste reputatie</summary>'+rank.slice(0,5).map(t=>club15(t,t.prestige.toFixed(1).replace('.',','),t.country+' · '+divName(t.division))).join('')+'</details>':''))
  }
  if(p==='Reputatie'){
   const cats={'Sportief':'sport','Historie':'history','Internationaal':'world','Financieel':'finance'};

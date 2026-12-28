@@ -2,13 +2,13 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
 const main=await engine();
-const {core_clock:K,core_strategy:G,core_match:M,core_ai:A,world_career:C,core_chance:Q}=main;
+const {core_clock:K,core_strategy:G,core_match:M,core_ai:A,world_career:C,core_chance:Q,core_execution:E}=main;
 const {teams}=C.createWorld('c0',123,['c0','c1','c2','c3']);
 const fixture=()=>M.createMatch(teams.c0,teams.c1,{seed:123,first:0});
 test('Een schatting hoort bij de gekozen zet vóór lancering, ook als het scorebord verandert',()=>{
  const m=fixture();m.kick=false;m.recordReplays=true;
  const a=A.chooseShot(m);
- const prior=Q.estimate10(m.board,m.turn,a,M.active(m,a.slot));
+ const p=M.active(m,a.slot),prior=Q.estimateChance(m.board,m.turn,a.intent??a,p,E.spread(p,E.pressure(m)));
  const saved=structuredClone(m);
  for(const score of [[0,0],[4,2],[0,9]]){
   const copy=structuredClone(m);copy.score=score;

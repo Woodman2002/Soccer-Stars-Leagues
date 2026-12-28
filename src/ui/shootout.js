@@ -69,7 +69,7 @@ function shootoutView(state,save){
    const pair=p.stage==='result'?Math.ceil(p.attempts.length/2):Math.floor(p.attempts.length/2)+1;
    const round=p.stage==='done'?'Eindstand':pair<=5?'Ronde '+pair+' van 5':'Sudden death · '+(pair-5);
    $('#penledger').innerHTML=bank(0)+'<small>'+round+(m.directSeries?'':' · ')+ (m.directSeries?'':m.score.join('–')+' na verlenging'+(m.leg?' · totaal '+m.score.map((n,s)=>n+m.agg[s]).join('–'):''))+'</small>'+bank(1);
-   const name=s=>esc(m.teams[s].name),last=p.attempts.at(-1),s=m.turn,local=state.controls.length===2;
+   const name=s=>esc(state.friends?.names[s]||m.teams[s].name),last=p.attempts.at(-1),s=m.turn,local=state.controls.length===2;
    let html='';
    if(p.stage==='order'){
     const side=orderSide();
@@ -88,6 +88,9 @@ function shootoutView(state,save){
     if(p.goals[s]+1>p.goals[1-s]+Math.max(0,5-taken)&&(p.attempts.length<10||p.attempts.length%2===1))html+='<small>Raak: '+esc(m.outcomes[s])+'</small>';
    }
    const action=$('#penaction'),scroll=p.stage==='order'&&action.dataset.side===String(orderSide())?action.scrollTop:0;
+   if(state.friends&&['order','keeper','aim'].includes(p.stage)){
+    html='<b class="cupTurn">'+name(activeSide)+' is aan zet</b> '+html;
+   }
    action.dataset.side=String(orderSide());action.innerHTML=html+instruction21();action.scrollTop=scroll;
    bind21();
   }
