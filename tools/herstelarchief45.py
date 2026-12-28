@@ -6,13 +6,48 @@ repo=Path(__file__).resolve().parents[1]
 restore=repo/'tools'/'herstelpunten45.mjs'
 def digest(path):
  with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def archived_days(src,cache,stopped=False):
+ """A previously packed day may have no additional loose copy.
+
+ The saved manifest is a complete list including dual SHA checks. Test
+ both the packed and loose versions before accepting mixed storage.
+ """
+ marker=src/'dagstanden45.json'
+ if not marker.exists():return {}
+ series=json.loads(marker.read_text())
+ files={}
+ for key,check in series.items():
+  y=int(key)
+  index=cache/f'S{y}.json'
+  data=cache/f'S{y}.v8.zst'
+  if digest(index)!=check:raise ValueError(index)
+  book=json.loads(index.read_text())
+  assert y==book['year'] and book['stopped']==stopped and digest(data)==book['series']
+  assert book['tool']==digest(restore)
+  if not stopped:assert len(book['items'])==52
+  assert len({x['file'] for x in book['items']})==len(book['items'])
+  for item in book['items']:
+   file=src/item['file']
+   assert file.parent==src and file.name.startswith('before-'+str(y)+'-')
+   assert not file.exists() or digest(file)==item['gzip']
+   files[file]=item['gzip']
+ return files
+
 def pack(src,cache,year,*,stopped=False):
  cache.mkdir(exist_ok=True,parents=True)
  names=sorted(src.glob(f'before-{year}-*.v8.gz'),key=lambda f:(int(f.name.split('-')[2].split('.')[0]),'close' in f.name))
- if stopped:assert names and src.parent.name.startswith('poging')
- else:assert len(names)==52 and (src/f'after-{year}.v8').exists()
+ if stopped:assert src.parent.name.startswith('poging')
+ else:assert (src/f'after-{year}.v8').exists()
  index=cache/f'S{year}.json'
  data=cache/f'S{year}.v8.zst'
+ record=src/'dagstanden45.json'
+ if record.exists() and str(year) in json.loads(record.read_text()):
+  sums={f.name:h for f,h in archived_days(src,cache,stopped).items() if f.name.startswith('before-'+str(year)+'-')}
+  assert set(f.name for f in names)<=set(sums)
+  assert sums and (stopped or len(sums)==52)
+  subprocess.run(['node',restore,index,'--check'],check=True)
+  return index,data
+ assert names and (stopped or len(names)==52)
  sums={f.name:digest(f) for f in names}
  if data.exists() and index.exists():
   book=json.loads(index.read_text())

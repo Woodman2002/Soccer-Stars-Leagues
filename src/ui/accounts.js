@@ -162,6 +162,21 @@ function paymentCalendar43(w,t,p=null,terms={},preview=null){
   }).join('')+
   '<small>Verwachte verkoop telt niet als beschikbaar geld. Vergelijk bij een tekort ook een korter contract of minder tekengeld. Controleer de kas opnieuw na ieder akkoord.</small>');
 }
+function seasonTickets45(b){
+ if(!b.refund45)return '';
+ const {risk45:n,atRisk45:atRisk}=b.passes45||{};
+ return row(n?'Verwachte terugbetaling seizoenkaarten':'Terug te betalen seizoenkaarten',-b.refund45)+
+  (n?'<p class="warning17">Met de huidige selectie '+(n===1?'loopt 1 thuisduel':'lopen '+n+' thuisduels')+
+   ' gevaar. Speel je '+(n===1?'dit duel':'deze duels')+' toch, dan hoef je naar schatting '+cash(atRisk)+' minder terug te betalen.</p>':'');
+}
+function homeSaving45(h){
+ if(!h?.dates||!(h.refund>0))return '';
+ return '<p class="warning17">Met deze speler kun je mogelijk '+h.dates+(h.dates===1?' extra thuisduel':' extra thuisduels')+
+  ' spelen. Het contract kost dit seizoen '+cash(h.cost)+'. Je hoeft dan naar schatting '+cash(h.refund)+
+  ' minder terug te betalen voor seizoenkaarten. Er komt nu geen geld bij.'+
+  (h.appearances?' Reken ook op maximaal '+cash(h.appearances)+' aan wedstrijdpremies voor de huidige selectie bij de geplande extra duels.':'')+
+  (h.loss?' De organisatie kost naar schatting '+cash(h.loss)+' meer dan de losse kaartverkoop oplevert.':'')+'</p>';
+}
 function commitment42(w,t,p=null,terms={},preview=null){
  if(!t||w.custom||t.insolvent22||!w.strength?.[t.country]||
     (p&&!(terms.weekly>0)&&!terms.loan)||!Number.isFinite(terms.fee??0))return '';
@@ -197,7 +212,7 @@ function commitment42(w,t,p=null,terms={},preview=null){
   p&&!plan.ok?'Het bestuur geeft geen toestemming. '+plan.reason:
   plan.warning?plan.warning+(p&&plan.owner?' Jij beslist als eigenaar.':''):'';
  const date=p&&!plan.hard?payText44(modWorldFinance.payPressure44(w,t,p,terms)):'';
- return (date?'<p class="warning17">'+esc(date)+'</p>':'')+(caution?'<p class="warning17">'+esc(caution)+'</p>':'')+warning+sheet(headline+' · '+(free<0?cash(-free)+' te dekken':cash(free)+' vrij in kas'),
+ return (date?'<p class="warning17">'+esc(date)+'</p>':'')+(caution?'<p class="warning17">'+esc(caution)+'</p>':'')+(p?homeSaving45(plan.rows[0]?.home45):'')+warning+sheet(headline+' · '+(free<0?cash(-free)+' te dekken':cash(free)+' vrij in kas'),
   row('Kas nu',t.cash,true)+row('Directe uitgave en nieuw depot',-plan.upfront)+row('Bestaande termijnen',-plan.reserved)+row('Nieuwe vaste termijn',-terms.instalment)+row('Verplichte overname na depot en voorschot',-loan)+
   row('Openstaande salarissen',-modWorldCoachFinance.arrears45(w,t))+
   (modWorldCoachFinance.held45(w,t)?row('Ontslagvergoeding in overleg',-modWorldCoachFinance.held45(w,t)):'')+row('Vrij na reserveringen',free,true)+
@@ -502,7 +517,7 @@ function accounts(w,t){
  const old=w.history.filter(h=>h.club===t.id&&h.finance&&h.year!==t.ledger?.year);
  if(t.ledger?.year===w.year)return riskPanel(w,t)+debtCard10(w,t)+sheet('Afgesloten boekjaar · S'+w.year,report(t.ledger))+europe(t.ledger)+old.map(h=>sheet('Seizoen '+h.year,report(h.finance))).join('');
  return riskPanel(w,t)+debtCard10(w,t)+commitment42(w,t)+
-  sheet('Begroting bij huidige selectie',row('Clubkas nu',t.cash,true)+row('Vaste inkomsten die je nog krijgt',b.income-(b.fixed11||0),true)+row('Premie eindstand',b.merit)+(b.bonuses45?row('Verdiende premies voor spelers en trainer',-b.bonuses45):'')+(b.refund45?row('Terug te betalen seizoenkaarten',-b.refund45):'')+row('Spelerslonen nog te betalen',-b.remaining11,true)+row('Bondslicentie',-b.licence)+row('Exploitatie',-b.operations+(b.planned37||0))+row('Na oplevering',-b.planned37)+row('Onderhoud',-b.maintenance)+row('Roodstandsrente',-b.interest)+row('Restant sponsoring min personeel',b.commercial)+row('Aflossing en leenrente',b.financing)+row('Termijnen',b.instalments)+row('Verplichte overnames na aanbetaling',-b.purchases)+(b.proceeds?row('Uit depot bij overstap',b.proceeds):'')+row('Verwacht saldo aan het eind van het seizoen',b.closing,true)+
+  sheet('Begroting bij huidige selectie',row('Clubkas nu',t.cash,true)+row('Vaste inkomsten die je nog krijgt',b.income-(b.fixed11||0),true)+row('Premie eindstand',b.merit)+(b.bonuses45?row('Verdiende premies voor spelers en trainer',-b.bonuses45):'')+seasonTickets45(b)+row('Spelerslonen nog te betalen',-b.remaining11,true)+row('Bondslicentie',-b.licence)+row('Exploitatie',-b.operations+(b.planned37||0))+row('Na oplevering',-b.planned37)+row('Onderhoud',-b.maintenance)+row('Roodstandsrente',-b.interest)+row('Restant sponsoring min personeel',b.commercial)+row('Aflossing en leenrente',b.financing)+row('Termijnen',b.instalments)+row('Verplichte overnames na aanbetaling',-b.purchases)+(b.proceeds?row('Uit depot bij overstap',b.proceeds):'')+row('Verwacht saldo aan het eind van het seizoen',b.closing,true)+
    '<p>Inclusief loonverdeling bij huur. De exploitatie hangt af van competitieniveau, capaciteit en selectieomvang. De eindstand telt mee zodra de ranglijst vaststaat. Nieuwe premies, transfers en een eventuele divisiewissel kunnen de raming veranderen.</p>')+
   sheet('Ontvangsten en uitgaven · S'+w.year,(t.opening!=null?row('Saldo aan het begin van het seizoen',t.opening,true):'')+movements(live)+row('Clubkas nu',t.cash,true))+
   europe(live)+(t.ledger&&!t.ledger.preEntry11?sheet('Afgelopen boekjaar',report(t.ledger)):'')+
@@ -556,5 +571,5 @@ function worldAccounts(w){
   '<p>Kies een land en daarna een club voor de begroting en de licentiestatus.</p>'+league);
 }
 
-return {payText44,bindCash42,confirm42,commitment42,paymentCalendar43,licenceHistory11,debtCard10,previewLoan10,business9,applyBusiness9,accounts,financesOf,worldAccounts,row,movements,report};
+return {seasonTickets45,payText44,bindCash42,confirm42,commitment42,paymentCalendar43,licenceHistory11,debtCard10,previewLoan10,business9,applyBusiness9,accounts,financesOf,worldAccounts,row,movements,report};
 })();

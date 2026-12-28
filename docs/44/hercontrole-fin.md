@@ -146,3 +146,13 @@ De werkelijke meetreeks gebruikt een werkloze waarnemer zonder clubbevoegdheid. 
 ## Aanvullende hercontrole op 2.45.2
 
 De cijfers van Famalicão combineren de teruggaaf met overgangsgeld en een extra premie. X81 en X84 behandelen het behoud van geld bij annulering en de werkelijke kas bij het bestuurlijk oordeel. Een belofte over het eindsaldo is een afzonderlijke afspraak. Er bestaat geen algemene sanctie voor een negatief banksaldo. Het saldo, opeisbaar loon en nog voorwaardelijke verplichtingen blijven apart.
+
+## Financiële gevolgen van een ontbrekende vijfde speler
+
+F05–F07, E04–E05, 023, 027–029, 041, 045, 047, 060 en 095 zijn opnieuw getoetst op de financiële gevolgen van nog speelbare thuiswedstrijden. Deze toets gebruikt de ochtend van dag 35 in seizoen 3 uit de afgebroken tiende poging. De twee versies van de proef zijn vastgelegd met `thuisduel45.mjs`, `voor.log` en `na.log`. Deze tegenproef telt niet mee als uitkomst van de duurtest.
+
+Bij Moreirense waren vijf spelers ingeschreven. Op dag 34 viel er een uit. De begroting telde desondanks zeven thuiswedstrijden mee, ook wanneer de ploeg er nog maar vier kon opstellen. Het verschil tussen niets doen en de vijfde plaats weer bezetten bleef daardoor buiten beeld. De oude contracttoets weigerde de trainer en het eigen bestuur een financieel verdedigbare aanvulling. Een rechtstreeks beslissende eigenaar kon het risico al aanvaarden.
+
+De raming in `passes45` gebruikt de gepubliceerde agenda, verschuldigde terugbetaling, bekende afwezigheid en openbare medische bandbreedte. `gatePlan41` berekent de losse ontvangsten uitsluitend voor de geraamde speeldagen. Een kandidaat kan alleen de dagen terugwinnen waarvoor hij een inzetbare vijfde speler zou zijn. De tegenstander moet eveneens kunnen spelen. De prognose blijft een verwachting. Pas een echt gespeelde wedstrijd maakt het bijbehorende deel van het abonnement definitief. De vaste sponsorvergoeding blijft staan. Een nog niet verdiende publiekstoeslag zonder aannemelijk thuisduel kan de begroting niet redden.
+
+De zeven proeven in [thuisduel45](../../tests/thuisduel45.test.mjs) toetsen onder meer identieke openbare medische prognoses, verschillende bevoegdheden, een tekort van één euro, een vertrekkende speler, aflopende huur, al afgehandelde wedstrijden, gebonden bezit en schulddekking, een transferverbod, de sponsorgarantie en eenmalige teruggave. Op dag 35 zijn de afzonderlijke ramingen voor de overige 271 clubs gelijk gebleven. In de volledige proef blijven de echte inschrijving, reacties, medische uitval, betaalde recettes, latere herstelkeuzes en achterstanden te volgen.

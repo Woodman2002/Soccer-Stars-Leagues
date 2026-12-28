@@ -1102,6 +1102,13 @@ function sponsor9(w,t){
   return sponsorValue11(t,q,true);
  }
  const s=t.commerce9?.year===w.year?t.commerce9:preview9(w,t);
+ // A crowd premium needs a credible home fixture. Preserve attendance
+ // already observed, signed minimums and any other known home game.
+ if(s===t.commerce9&&!s.closed&&s.partner==='publiek'&&!s.seats&&s.remaining){
+  const passes=passes45(w,t);
+  if(passes.risk45&&!passes.dates&&!calendar42(w,t).some(f=>f.h===t.id&&!f.sc&&!f.withdrawn22&&
+     f.type!=='intl'&&f.type!=='friendly'&&!s.covered.includes(f.id)))return sponsorValue11(t,s,false);
+ }
  return sponsorValue11(t,s,!s.closed&&(s.partner!=='publiek'||!finalCrowd45(w,t)));
 }
 // Do not distribute a year-end bonus through the normal wage instalments.
@@ -1403,18 +1410,84 @@ function marketIncome(w,t,d=t.division,future=false){
 // Once the passes are sold all of their proceeds are already in the bank.
 // Season passes stay on the ledger until a real game is played or
 // the unused balance is returned. Replicate the release rounding.
-function passes45(w,t){
+// Project the registered squad only.
+// Earlier and central returns both come from the public medical interval.
+// A scheduled recall or signed transfer counts only from its effective day.
+function coverageDates45(w,t){
+ const M=modWorldMarket,{incoming,outgoing}=M.commitments14(w,t);
+ const squad=(t.roster||[]).filter(p=>p.contract>0&&p.coverSlot==null&&p.loan?.owner!==t.id);
+ if(!outgoing.length&&squad.filter(p=>p.loan?.end42==null&&
+   !(p.injuredUntil>w.day||p.suspended20>w.day)).length>=5)return null;
+ const players=[];
+ function add(p,start,end){
+  const range=p.injuredUntil>w.day?modWorldTraining.health21.interval14(t,p,w.day):null;
+  const from=Math.max(start,p.suspended20||0);
+  players.push({early:Math.max(from,w.day+(range?.low||0)),usual:Math.max(from,w.day+(range?.estimate||0)),
+   end,appearance:p.terms20?.appearance||0});
+ }
+ for(const p of squad)add(p,w.day,Math.min(p.loan?.end42??Infinity,outgoing.find(x=>x.id===p.id)?.start??Infinity));
+ for(const p of modWorldLoans.onLoan22(w,t))if(p.loan.end42!=null&&!p.loan.must28)add(p,p.loan.end42,Infinity);
+ for(const x of incoming){
+  const p=w.teams[x.from]?.roster.find(a=>a.id===x.id);
+  if(p)add(p,x.start,Infinity);
+ }
+ // An international absence can postpone the fixture, it does not
+ // by itself entitle subscribers to a refund.
+ return (day,key,premiums=false)=>players.reduce((n,x)=>n+(day>=x[key]&&day<x.end?(premiums?x.appearance:1):0),0);
+}
+function leftover45(s,dates){
+ if(dates>=s.remaining)return 0;
+ let refund=s.deferred||0;
+ for(let i=0;i<dates;i++)refund=round9(refund-round9(refund/(s.remaining-i)));
+ return refund;
+}
+function candidate45(w,t,p,terms){
+ if(!p?.id||p.coverSlot!=null||terms.renew||terms.summer42||terms.group44||
+    t.roster.some(x=>x.id===p.id)||p.injuredUntil>w.day||p.suspended20>w.day||
+    modWorldMarket.agreement14(w,p))return false;
+ // A planning placeholder, expired intake or unregistered vacancy is
+ // never evidence of a viable signing. Use the real origin even when a
+ // scout supplies a separate report for an identifiable player.
+ const exists=a=>a.id===p.id&&a.coverSlot==null&&!(a.injuredUntil>w.day||a.suspended20>w.day);
+ const local=u=>u.intake14?.year===w.year&&modWorldFacilities.level(u,'academy')&&u.intake14.players?.some(exists);
+ if(!terms.loan&&(local(t)||w.free?.some(exists)))return true;
+ if(!modWorldMarket.windowOpen(w)&&(terms.start??w.day)<164)return false;
+ return Object.values(w.teams).some(u=>u!==t&&!u.insolvent22&&(u.roster.some(exists)||!terms.loan&&local(u)))||
+  Object.values(w.globe20?.nations||{}).some(n=>n.depth21?.some(exists));
+}
+function passes45(w,t,p=null,terms={}){
  const s=t.commerce9;
  if(s?.year!==w.year||s.closed||!s.remaining)return {dates:0,refund:0};
  if(!s.covered||!w.fixtures)return {dates:s.remaining,refund:0};
- let dates=0;
- for(const f of calendar42(w,t))if(f.h===t.id&&!f.sc&&!f.withdrawn22&&!s.played?.['duel:'+f.id]&&s.covered.includes(f.id))dates++;
- if(dates>=s.remaining)return {dates:s.remaining,refund:0};
- let refund=s.deferred||0;
- for(let i=0;i<dates;i++)refund=round9(refund-round9(refund/(s.remaining-i)));
- return {dates,refund};
+ const available=t.roster&&w.teams?coverageDates45(w,t):null;
+ let dates=0,early=0,total=0;
+ const arrival=available&&candidate45(w,t,p,terms);
+ for(const f of calendar42(w,t)){
+  if(f.h!==t.id||f.sc||f.withdrawn22||s.played?.['duel:'+f.id]||!s.covered.includes(f.id))continue;
+  total++;
+  if(!available||!(f.day>=w.day)){dates++;early++;continue}
+  const usual=available(f.day,'usual');
+  if(usual>=5){dates++;early++;continue}
+  const best=available(f.day,'early');
+  // Do not pledge a date a new hire cannot save. The other club may
+  // also be short, and borrowed help may have gone home by kickoff.
+  if(arrival&&f.day>=(terms.start??w.day)&&(!terms.loan||f.day<(terms.end42??Infinity))){
+   const other=w.teams[f.a];
+   const rival=other?.roster&&coverageDates45(w,other);
+   if(other&&!other.insolvent22&&other.withdrawn22!==w.year&&(!rival||rival(f.day,'usual')>=5)){
+    if(usual===4)dates++;
+    if(best>=5||best===4&&usual===4)early++;
+    continue;
+   }
+  }
+  if(best>=5)early++;
+ }
+ dates=Math.min(dates,s.remaining);
+ const refund=leftover45(s,dates),possible=Math.min(s.remaining,total);
+ if(dates===possible)return {dates,refund};
+ return {dates,refund,risk45:possible-dates,atRisk45:round9(refund-leftover45(s,possible)),early45:leftover45(s,early)};
 }
-function gatePlan41(w,t,remaining=false){
+function gatePlan41(w,t,remaining=false,passes=null){
  if(w.custom||t.pending22||t.insolvent22||t.withdrawn22===w.year)return 0;
  const b=t.ledger,s=t.commerce9?.year===w.year?t.commerce9:null;
  if(remaining&&s&&(s.closed||!s.remaining))return 0;
@@ -1431,7 +1504,7 @@ function gatePlan41(w,t,remaining=false){
   return b.leagueNet41*(t.division===4?1:7)/games*price;
  }
  const next=s?.closed||w.finished;
- const outstanding=active?passes45(w,t):null;
+ const outstanding=active?passes??passes45(w,t):null;
  if(remaining&&outstanding&&!outstanding.dates)return 0;
  const completed=active?.covered?active.covered.length-active.remaining:0;
  const n=active?.covered?completed+outstanding.dates:(next?(t.division===4?1:7):
@@ -1687,7 +1760,7 @@ function budgetForecast(w,t){
  const title45=place===1;
  const {size,bonuses,loanRisk45,repay45}=closingSquad45(w,t,title45);
  const bonuses45=closed11(w,t)?0:bonuses+coachAwards45(w,t,place);
- const refund45=passes45(w,t).refund;
+ const passes=passes45(w,t),refund45=passes.refund;
  const estimate=settlement(w,t,place?{place}:null,1,false,size);
  const {operating,maintenance,interest,merit}=estimate;
  const wageAid42=payrollShare42(w,t,1,payroll);
@@ -1708,7 +1781,7 @@ function budgetForecast(w,t){
  // Quote the future weekly commitment separately. Nothing from a
  // summer arrival is owed out of this year's remaining wages.
  const summer42=summerWeekly42(w,t);
- return {payroll,rawPay45,weekly,wageAid42,summer42,bonuses45,title45,refund45,loanRisk45,repay45,closingSize45:size,committed14:committed14(t)+summer42,futureCost14,proceeds,purchases,prudent29,protected29,remaining11,commercial,sponsorPaid11,financing,instalments,licence,income,fixed11,operations,planned37,maintenance,interest,merit,closing};
+ return {passes45:passes,payroll,rawPay45,weekly,wageAid42,summer42,bonuses45,title45,refund45,loanRisk45,repay45,closingSize45:size,committed14:committed14(t)+summer42,futureCost14,proceeds,purchases,prudent29,protected29,remaining11,commercial,sponsorPaid11,financing,instalments,licence,income,fixed11,operations,planned37,maintenance,interest,merit,closing};
 }
 
 // Amounts are in thousands of euros. Group & semi-final bonuses reward
@@ -2618,6 +2691,45 @@ function strain44(w,t){
  const risk=Math.max(urgent,q.arrears,-q.yearEnd44,0);
  return risk/(risk+Math.max(1,b?.income||0));
 }
+// A single, short offer can contain a loss on passes ALREADY paid for.
+// The avoided refund only affects the year-end comparison. No gate,
+// transfer, or sale of property is a receipt in the payroll calendar.
+function rescueHome45(w,t,p,terms,row,today,earmarked,lender){
+ const h=row.home45,G=modWorldFacilities,V=modWorldLicence,x=terms.options20;
+ const gross=Object.keys(G.buildings).reduce((n,k)=>n+(
+  k==='stand'||k==='training'&&fieldUse44(w,t)?.net>0?0:G.saleValue(w,t,k)),0);
+ // Do not pledge a ground or a school lease, a site under construction,
+ // or the equity already needed by the bank or other known creditors.
+ h.security=round9(Math.max(0,gross-earmarked-(lender.principal-lender.due)));
+ // Stress-test appearance premiums on the published schedule, including
+ // away matches. No minutes, goals or results are booked in advance.
+ const available=coverageDates45(w,t);
+ let first=Infinity;
+ h.appearances=0;
+ for(const f of calendar42(w,t)){
+  if(f.sc||f.withdrawn22||f.day<w.day||f.type==='intl'||f.type==='friendly'||
+    terms.loan&&f.day>=(terms.end42??Infinity)||available(f.day,'usual')!==4)continue;
+  h.appearances+=available(f.day,'usual',true);
+  if(f.h===t.id&&t.commerce9.covered.includes(f.id)&&available(f.day,'early')===4)first=Math.min(first,f.day);
+ }
+ h.gap=round9(Math.max(0,-row.downside+row.conditional+h.appearances));
+ if(!(h.protected>h.cost+h.loss+h.appearances)||!(terms.weekly>0)||terms.years!==1||terms.renew||terms.summer42||
+    terms.group44||terms.loan&&(terms.must28||terms.option!=null)||terms.instalment||terms.relief||
+    x&&(x.extra||x.extend||x.split||x.appearance||x.goal28||x.europe28||x.title28||x.promotion)||
+    (terms.start??w.day)!==w.day||w.day>=164||w.finished||w.custom||t.pending22||t.insolvent22||
+    t.withdrawn22===w.year||unpaid11(t)||t.watch11?.level>=3||h.security<h.gap||
+    t.cash<dueNow42(w,t)+h.cost||!V.permit11(w,t,terms.loan?'loan':'transfer',terms.fee||0,52*terms.weekly).ok)return false;
+ // Measure every invoice and pay run without a single future spectator.
+ // Never cause a fresh negative pay date. Existing gaps must be smaller
+ // than accessible recovery measures, including the no-return downside.
+ const preview={today,rows:[{...row,without:row.cash}]};
+ const {events}=paymentCalendar43(w,t,p,terms,preview,end16(w))[0];
+ for(const e of events)if(e.cash<0){
+  h.gap=Math.max(h.gap,-e.cash);
+  if(e.without>=0||e.kind!=='pay'||e.day<=first||h.gap>h.security)return false;
+ }
+ return true;
+}
 function commitment42(w,t,p=null,terms={},budget,through43=1){
  const summer=closed11(w,t)||w.finished&&terms.renew;
  const upfront=terms.fee??0,extra=terms.instalment??0;
@@ -2716,23 +2828,32 @@ function commitment42(w,t,p=null,terms={},budget,through43=1){
   // Remove incoming terms without cancelling an advance we must repay.
   const base=round9(b.closing-b.instalments-(b.repay45||0)-b.proceeds-b.merit-sponsor-charge-titleCost-overhead-upfront-loanDue+aid-interest44);
   const income=b.income+aid-b.fixed11+Math.max(0,sponsor9(w,t)-sponsor-b.sponsorPaid11);
-  const booked=outlook.entry,gates=gatePlan41(w,t,true);
+  const booked=outlook.entry,passes=b.passes45??passes45(w,t);
+  const addedDates=p&&passes.risk45?passes45(w,t,p,terms):passes;
+  const gates=gatePlan41(w,t,true,addedDates);
+  const saved=round9(passes.refund-addedDates.refund);
   // If signing this particular player makes an open, pending entry
   // immediately registrable, apply the known net rights once, only in
   // the projected season. Never credit today's balance or the downside.
   const entry=plan.admission||terms.group44?entryCase42(w,t,p,terms):null;
   const admission=entry?.completes?plan.admission:0;
   const ordinary=round9(booked+closingIncome42(w,t,undefined,gates)+sponsor*risk+outlook.merit+outlook.expected*risk+admission);
-  upside=round9(base+booked+outlook.cup+outlook.prize+closingIncome42(w,t,1,gates)+sponsor+outlook.award45.high+admission-instalments);
-  cash=round9(base+ordinary-instalments);
+  upside=round9(base+saved+booked+outlook.cup+outlook.prize+closingIncome42(w,t,1,gates)+sponsor+outlook.award45.high+admission-instalments);
+  cash=round9(base+saved+ordinary-instalments);
   downside=round9(base+booked+closingIncome42(w,t,0,gates)+outlook.award45.low-instalments);
-  const total=round9(today+income-base);
+  const total=round9(today+income-base-saved);
   rows.push({year:w.year,income:round9(income+ordinary),payroll,fixed:round9(total-payroll),instalments,
    conditional:loans(options)+(b.loanRisk45||0)+(conditional.get(0)||0)+t.roster.concat(modWorldLoans.onLoan22(w,t)).reduce((v,q)=>
      v+(q.loan&&(q.loan.owner!==t.id||q.loan.must28)||q.id===p?.id?0:currentAddOns(q.terms20)),0)+
      (terms.group44?terms.group44.reduce((n,x)=>n+currentAddOns(x.options20),0):terms.loan||terms.summer42?0:currentAddOns(terms.options20)),
    option:options.reduce((sum,l)=>sum+(l.purchase42?0:l.option),0),cash,downside,upside,remaining:true});
   if(entry)rows[0].registration42=entry;
+  if(saved>0){
+   const safe=round9((passes.early45??passes.refund)-(addedDates.early45??addedDates.refund));
+   const loss=round9(Math.max(0,gatePlan41(w,t,true,passes)-gates));
+   rows[0].home45={dates:addedDates.dates-passes.dates,refund:saved,protected:Math.min(saved,safe),loss,
+    cost:round9(upfront+extra+purchase+charge+overhead+titleCost+interest44),security:0,gap:0,relief:false};
+  }
   if(renewal){
    delta=round9(delta-charge-titleCost+aid);
    rows[0].without=round9(cash-delta);
@@ -2764,7 +2885,12 @@ function commitment42(w,t,p=null,terms={},budget,through43=1){
     }
    }
   }
-  backing+=round9(base+ordinary-today+unpaid11(t));
+  const home=rows[0].home45;
+  if(home&&reason&&!hard&&rescueHome45(w,t,p,terms,rows[0],today,earmarked,lender)){
+   home.relief=true;reason='';
+   warning='Ook met dit contract kan de club geld tekortkomen.';
+  }
+  backing+=round9(base+saved+ordinary-today+unpaid11(t));
  }
  // Retain a share of free cash only. Money set aside for a firm bill
  // is unavailable to other plans but can pay that very bill. Release it

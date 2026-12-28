@@ -1,4 +1,4 @@
-# Zelf beslissen in Soccer Stars Leagues 2.44
+# Zelf beslissen in Soccer Stars Leagues 2.45.3
 
 ## Welke rol heb ik?
 
@@ -67,3 +67,15 @@ Dat geldt ook voor je jeugdspelers. Leg je een eerste profcontract voor, dan kan
 ## Kan ik na een achterstand weer zelf kiezen?
 
 Zodra je daadwerkelijk hebt betaald, kan de bond beperkingen opheffen. Kijk daarna opnieuw welke afspraken je kunt maken of beëindigen. Een verwachte verkoop is nog geen ontvangst. Een eerder opgelegde puntenstraf blijft staan.
+
+## Wat als ik te weinig spelers heb?
+
+Met vier fitte spelers kun je geen wedstrijd beginnen. Bij **Geld → Prognose** zie je hoeveel thuisduels gevaar lopen en wat je dan waarschijnlijk moet terugbetalen voor seizoenkaarten. Kijk ook naar de datum waarop een geblesseerde speler kan terugkeren. Komt hij eerder terug, dan kan wachten goedkoper zijn.
+
+Je kunt een jeugdspeler een profcontract aanbieden of een beschikbare speler zoeken. Vergelijk bij een kort contract de kosten met het bedrag dat je mogelijk minder hoeft terug te betalen. Houd ook rekening met wedstrijdpremies. Het geld van de seizoenkaarten heb je al ontvangen. Na ondertekening staat er dus geen extra geld op de bank.
+
+## Wat kost een afkoopsom mij?
+
+Stel dat je €1.234.000 betaalt aan de vorige club en €1.000 tekengeld aan de speler. Je spreekt af dat hij voor €500.000 weg mag. Dan kun je bij een snel vertrek €735.000 minder terugkrijgen dan je hebt betaald, nog vóór het loon. Een andere club moet dat bedrag wel bieden en de speler moet willen vertrekken.
+
+Je kunt de voorgestelde prijs zelf aanpassen of zonder die afspraak onderhandelen. Een lagere afkoopsom kan de speler over de streep trekken. Een afkoopsom die alleen bij degradatie geldt, geeft hem die mogelijkheid pas als je degradeert. Bekijk beide bedragen voordat je tekent.

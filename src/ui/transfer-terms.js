@@ -197,15 +197,27 @@ function shortTerm42(w,t){
 function terms17(w,p,owner){
  const t=w.teams[w.club],role=t.id===owner&&p.mood17?p.mood17.role:modWorldRecruitment.minutes42(w,t,modWorldRecruitment.report9(w,t,p),undefined,t.id!==owner&&modWorldMarket.deferred14(w,owner)?'next':undefined).role;
  const opts=roles17.map((name,i)=>[String(i),name+' · '+Math.round(100*target17[i])+'%']).filter(([i])=>+i>1||p.age<=22||+i===role);
- return '<div class="terms17"><label class="pledge8">Rol en speeltijd<span class="pick8"><span aria-hidden="true"><b id="chosen8"></b><small id="share8"></small></span><select id="role17">'+options(opts,String(role))+'</select></span></label><div><label>Weekloon (€)<input type="number" step="1" min="1" inputmode="numeric" id="weekly17"></label><button type="button" class="tiny" id="ask17">Eis overnemen</button></div><div id="salaryRange11" aria-live="polite"></div><small id="agent17" aria-live="polite"></small></div>'+clauses20(w,t,p,owner)+'<div id="contractPlan42"></div>'+modUiPlayerDialogue.panel()+(owner===t.id?'':shortTerm42(w,t));
+ return '<div class="terms17"><label class="pledge8">Rol en speeltijd<span class="pick8"><span aria-hidden="true"><b id="chosen8"></b><small id="share8"></small></span><select id="role17">'+options(opts,String(role))+'</select></span></label><div><label>Weekloon (€)<input type="number" step="1" min="1" inputmode="numeric" id="weekly17"></label><button type="button" class="tiny" id="ask17">Eis overnemen</button></div><div id="salaryRange11" aria-live="polite"></div><small id="agent17" aria-live="polite"></small></div>'+clauses20(w,t,p,owner)+'<small id="clauseRisk45" class="warning17" aria-live="polite" hidden></small><div id="contractPlan42"></div>'+modUiPlayerDialogue.panel()+(owner===t.id?'':shortTerm42(w,t));
 }
 function listen17(sheet,w,p,owner,years,refresh){
  const role=sheet.querySelector('#role17'),pay=sheet.querySelector('#weekly17'),msg=sheet.querySelector('#agent17');
  const talk=modUiPlayerDialogue.bind(sheet,w,p,owner,years,update);
+ const input=sheet.querySelector('#amount'),risk=sheet.querySelector('#clauseRisk45');
+ const counter=w.offers.find(o=>o.id===p.id&&o.personal17&&o.owner===owner);
+ const transfer=owner!==w.club&&owner!=='free';
  function update(reset){
   sheet.querySelector('#chosen8').textContent=roles17[+role.value];
   sheet.querySelector('#share8').textContent=Math.round(100*target17[+role.value])+'% van de speeltijd';
-  const t=w.teams[w.club],f=flags20(),q=modWorldDeals.negotiate20(w,t,p,modWorldDeals.proposal(w,t,p,w.teams[owner],+years.value,+role.value),f);
+  // Use the entire offer, even when only half is due today. A restored
+  // or explicitly entered release amount stays fixed as the bid changes.
+  const fee=transfer?(input?Number(input.value)/1000:counter?.ask):0;
+  const amount=Number.isSafeInteger(fee)&&fee>0?fee:0;
+  const t=w.teams[w.club],f=flags20(),q=modWorldDeals.negotiate20(w,t,p,modWorldDeals.proposal(w,t,p,w.teams[owner],+years.value,+role.value),f,amount);
+  const x=q?.options20,loss=amount+(q?.fee||0)-(x?.buyout||0),drop=amount+(q?.fee||0)-(x?.dropPrice42||0);
+  const warnings=[];
+  if(amount&&x?.buyout&&loss>0)warnings.push('Bij afkoop voor '+cash(x.buyout)+' ontvang je '+cash(loss)+' minder dan je betaalt aan transfersom en tekengeld.');
+  if(amount&&x?.dropPrice42&&drop>0&&(!x.buyout||drop>loss))warnings.push('Bij degradatie kan hij voor '+cash(x.dropPrice42)+' weg. Dat is '+cash(drop)+' minder dan transfersom en tekengeld samen.');
+  risk.textContent=warnings.join(' ');risk.hidden=!warnings.length;
   for(const field of sheet.querySelectorAll('[data-price42]')){
    const key=field.dataset.price42;
    field.closest('label').hidden=!sheet.querySelector('[data-clause20="'+key+'"]').checked;
@@ -397,11 +409,12 @@ function timingCost14(sheet,w,owner,price,signing,start,id){
 }
 function projectedCash14(w,club){
  const budget=budgetForecast(w,club);
- return (outlay,weekly,start)=>{
+ return (outlay,weekly,start,plan)=>{
   if(!budget)return '';
   const rem=club.cash-outlay,weeks=52*(1-modWorldDeals.portion11(w,start));
   const interest=modWorldFinance.charges10(w,{...club,cash:rem}).overdraftInterest;
-  const amount=budget.closing-outlay-weekly*weeks+budget.interest-interest;
+  const current=plan?.rows[0];
+  const amount=current?.home45?current.cash:budget.closing-outlay-weekly*weeks+budget.interest-interest;
   return ' · verwacht saldo aan het eind van het seizoen '+cash(amount)+(amount<0?' (tekort)':'');
  };
 }
@@ -448,7 +461,7 @@ function showCost(sheet,w,owner,p){
   const scheduled=modWorldMarket.deferred14(w,owner);
   const fast=sheet.querySelector('#today14');
   if(fast&&modWorldMarket.bidDates14(w,owner,false,p.id).due===w.day)fast.closest('.clauses20').hidden=true;
-  el.textContent=(club.pending22?'De loonruimte gaat uit van toekomstige toelating. Tot die tijd ontbreken competitie-inkomsten. ':'')+(f.split?'Op dag 1 van het volgende seizoen volgt '+cash(amount-now)+'. Inclusief eerdere termijnen is '+cash(reserved)+' verschuldigd. ':'')+(f.dependent?'Onder voorbehoud van dekking · ':'')+((remaining<0&&!warn&&!f.dependent)?'De club komt rood te staan en betaalt daar rente over. ':'')+(warn?warn+' ':'')+(scheduled?timingCost14(sheet,w,owner,now,q.fee,start,p.id):'Tekengeld '+cash(q.fee)+' · ')+'Je betaalt bij akkoord '+cash(now+q.fee)+'. Daarna staat er in de clubkas '+cash(remaining)+closing(club.cash-remaining,weekly,start);
+  el.textContent=(club.pending22?'De loonruimte gaat uit van toekomstige toelating. Tot die tijd ontbreken competitie-inkomsten. ':'')+(f.split?'Op dag 1 van het volgende seizoen volgt '+cash(amount-now)+'. Inclusief eerdere termijnen is '+cash(reserved)+' verschuldigd. ':'')+(f.dependent?'Onder voorbehoud van dekking · ':'')+((remaining<0&&!warn&&!f.dependent)?'De club komt rood te staan en betaalt daar rente over. ':'')+(warn?warn+' ':'')+(scheduled?timingCost14(sheet,w,owner,now,q.fee,start,p.id):'Tekengeld '+cash(q.fee)+' · ')+'Je betaalt bij akkoord '+cash(now+q.fee)+'. Daarna staat er in de clubkas '+cash(remaining)+closing(club.cash-remaining,weekly,start,planning);
   const planBox=sheet.querySelector('#contractPlan42');
   if(planBox)planBox.innerHTML=planning?modUiAccounts.commitment42(w,club,p,terms,planning):'';
   const fullYears=q.years+(start>=164?1:0);

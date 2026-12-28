@@ -69,7 +69,7 @@ test('Ondertekening en herladen bevriezen bedragen bij beide kopers. Ook bij her
   const proposal=D.aiDeal(w,t,p,s,price,0,flags,price,p,{});
   assert.ok(proposal);
   const x=proposal.options20;
-  const recheck=()=>D.negotiate20(w,t,p,D.proposal(w,t,p,s,proposal.years,proposal.role),flags).options20;
+  const recheck=()=>D.negotiate20(w,t,p,D.proposal(w,t,p,s,proposal.years,proposal.role),flags,price).options20;
   assert.deepEqual(recheck(),x);
   if(ai){
    t.board20.finance=1-t.board20.finance;p.market28=[0,0,.5];
@@ -158,9 +158,11 @@ test('Na een persoonlijke tegenvraag ligt ook een overgenomen voorstel vast in h
  const o=w.offers.find(x=>x.id===p.id);
  assert.ok(o?.personal17);assert.equal(o.state,'counter');
  const flags={sign28:7,buyout:true,release:true};
- const z=D.negotiate20(w,t,p,D.proposal(w,t,p,s,2,q.role),flags);
+ const z=D.negotiate20(w,t,p,D.proposal(w,t,p,s,2,q.role),flags,o.ask);
  const a=A.respond(w,t,p,s.id,'offer',A.snapshot(z,D.euros17(z.weekly*1.12)),'security');
  assert.equal(a.phase,'agreed');
+ const other=D.negotiate20(w,t,p,D.proposal(w,t,p,s,2,q.role),a.offer.flags,o.ask*3);
+ for(const key of ['releasePrice28','dropPrice42'])assert.equal(other.options20[key],a.offer.flags[key]);
  assert.ok(M.improve29(w,p.id,Math.round(a.offer.weekly*1000),{...a.offer,flags}));
  for(const key of ['releasePrice28','dropPrice42']){
   assert.ok(a.offer.flags[key]>0);

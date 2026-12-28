@@ -5,7 +5,7 @@ The Pages build stays separate. This does not start or resume a career.
 from pathlib import Path
 from zipfile import ZipFile, ZIP_STORED, ZIP_DEFLATED
 import hashlib, json, subprocess
-from herstelarchief45 import ship_days, pack, restore
+from herstelarchief45 import ship_days, pack, restore, archived_days
 
 repo=Path(__file__).resolve().parents[1]
 parent=repo.parent
@@ -52,8 +52,10 @@ def stopped_packages(stops):
   for folder in folders:
    run=folder/'sim-23901-20'
    raw=files(folder)
-   days=sorted(run.glob('before-*.v8.gz'))
+   saved=archived_days(run,cache/folder.name,True)
+   days=sorted(set(run.glob('before-*.v8.gz'))|set(saved))
    hashes.append(marker(raw))
+   hashes.extend(f'{h}  {f.relative_to(parent)}\n' for f,h in saved.items() if not f.exists())
    members.update({f.relative_to(parent).as_posix():f for f in raw if f not in days})
    rel=run.relative_to(parent).as_posix()
    members[rel+'/herstelpunten45.mjs']=restore
@@ -117,6 +119,8 @@ def main():
  output.extend(stopped_packages(stops))
  raw=files(src)
  daily=[x for x in raw if x.name.startswith('before-') and x.name.endswith('.v8.gz')]
+ for f in archived_days(src,parent/('SSL-dagarchief-'+tested[:10])):
+  if not f.exists():daily.append(f)
  after=[x for x in raw if x.name.startswith('after-') and x.name.endswith('.v8')]
  assert len(after)==10
  other=[x for x in raw if x not in daily+after and x.name!='world.v8']

@@ -89,7 +89,7 @@ def reduce_year(year):
     # Cache only the rows of the completed year and arrivals at the next opening.
     source = src / f'season-{year}-events.jsonl.gz'
     log = src / f'herstel-{year}.jsonl.gz'
-    fingerprint = [2, source.stat().st_size, source.stat().st_mtime_ns, log.stat().st_size, log.stat().st_mtime_ns]
+    fingerprint = [3, source.stat().st_size, source.stat().st_mtime_ns, log.stat().st_size, log.stat().st_mtime_ns]
     target = cache / f'{year}.json.gz'
     if target.exists():
         result = load(target)
@@ -173,7 +173,9 @@ def reduce_year(year):
                 elif event == 'fee-opening':
                     key = (t, p, e['prior'])
                     if key not in quotes:
-                        quotes[key] = [day, e['marketValue'], e['ask'], e['openingFee'], e['estimate'], e['rating'], 0]
+                        # A foreign host has no sale price for a borrowed player.
+                        # Keep a missing quote distinct from an explicit zero.
+                        quotes[key] = [day, e['marketValue'], e.get('ask'), e['openingFee'], e['estimate'], e['rating'], 0]
                     quotes[key][-1] += 1
                 elif event in ('transfer-proposal', 'free-proposal'):
                     route = 'koop' if event == 'transfer-proposal' else 'vrij'
@@ -564,7 +566,7 @@ Vóór deze vrije aansluitingen waren {len(stronger)} contacten met een bij open
     dx = [r for r in repeat_buys if r[12]<=26]
     add(f"""## Vraagprijs, bieding en snelle verkoop
 
-Voor {fmt(len(placed))} afzonderlijke binnenlandse combinaties van speler, koper, verkoper en seizoen is een eerste verkenning van de prijs vastgelegd. {fmt(len(sold))} daarvan zijn ook aan een koop door diezelfde club op die dag of later te koppelen. De mediane verhouding tussen het berekende openingsbedrag en de indicatie was {fmt(med(r[10]/r[8] for r in placed if r[8] and r[10] is not None),3)}. De betaling bij de gekoppelde aankopen tegenover die eerste indicatie was {fmt(med(r[11]/r[8] for r in sold if r[8]),3)}. Markt44-prijs.csv bewaart de inschatting van de koper naast de echte rating. Een berekening zonder uiteindelijke koop levert geen kasdekking op.
+Voor {fmt(len(placed))} afzonderlijke binnenlandse combinaties van speler, koper, verkoper en seizoen is een eerste verkenning van de prijs vastgelegd. {fmt(len(sold))} daarvan zijn ook aan een koop door diezelfde club op die dag of later te koppelen. De mediane verhouding tussen het berekende openingsbedrag en de indicatie was {fmt(med(r[10]/r[8] for r in placed if r[8] and r[10] is not None),3)}. De betaling bij de gekoppelde aankopen tegenover die eerste indicatie was {fmt(med(r[11]/r[8] for r in sold if r[8]),3)}. Markt44-prijs.csv bewaart de inschatting van de koper naast de echte rating. Een berekening zonder uiteindelijke koop levert geen kasdekking op. Bij {fmt(sum(r[9] is None for r in estimates))} van alle eerste prijsverkenningen ontbreekt een vraagprijs. Een lege cel blijft onderscheiden van een uitdrukkelijk genoemde prijs van € 0. Een buitenlandse huurder kan bijvoorbeeld geen verkoopprijs noemen voor een speler die bij een andere club onder contract staat.
 
 Van {len(repeat_buys)} verkopen na een vrije handtekening in hetzelfde seizoen kwamen er {len(dx)} binnen 26 kalenderstappen. Bij {sum(r[21] is not None for r in dx)} daarvan was ook de latere koper eerder in onderhandeling over een vrij contract. In markt44-doorverkoop.csv wordt de ontvangen contractsom verminderd met het eerste tekengeld en het verschuldigde loon volgens de werkelijke betaalweken. Openstaande termijnen, voorwaardelijke premies en de uitkomst van het volgende contract kunnen kas en eindresultaat verder veranderen. De tweede club krijgt daarom een eigen bedragenkolom en looptijdpakket. Zonder een herkende offerte blijft de splitsing leeg.""")
     add(f"""## Verlengingen en beloning

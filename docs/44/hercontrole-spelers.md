@@ -116,3 +116,9 @@ De 2.45-kandidaat met spelmotor `176f0c8ab2e4…` doorliep 44 gerichte controles
 ## Aanvullende hercontrole op 2.45.2
 
 Een club kan een speler opleiden en een land kan hem oproepen zonder dat een werkloze trainer daarbij hoort. De controles van de meldingen en het interlandoverzicht staan bij X87 en X88. Zij behandelen ook het gelijktijdige belang in twee clubs, uitstel en vervanging. Het bewaren van oude berichten is bewust begrensd tot het niet verwijderen van de bestaande historie.
+
+## Hertoets bij langdurige uitval op 2.45.3
+
+P04, P05, 075 en 094 zijn heropend op de oude S3 van poging 10. De 13 reglementaire uitslagen in Portugal komen alle van één geldige inschrijving met vijf profs. Na Jamiro’s peesletsel op dag 34 bleven er tot dag 148 vier over. Uitstel bij Hoois interlands op dag 41, 70 en 96 bracht de duels naar dag 46, 75 en 100. Alle tegenstanders hadden genoeg spelers en niemand kreeg fictieve speelminuten. De gewone zoekroute liep vast op de betaalbaarheid van de vijfde speler. Na een geweigerde begroting kan een club bij bedreigde thuisduels nu ook één afzonderlijke prijs zonder bonussen en tekengeld laten berekenen. De speler, kas, licentie, afweging en ondertekening blijven beslissend.
+
+Op de ochtendkopie van dag 35 kiest Moreirense nu de transfervrije Hugo Martin voor één seizoen tegen €90 per week. De jeugdcommissie schat de goedkopere André Coelho sportief onvoldoende in. Tygo van Vliet valt op zijn beurt af op de betaalraming. Bij de afzonderlijke standen op dag 49 en 147 tekent niemand. Drie extra controles in `tests/thuisspelen45.test.mjs` bewaken ook normale afwijzingen, het uitblijven van een tweede noodvariant en een al geweigerde speler. De analyse van de echte oude duels en de afzonderlijke handtekeningproeven staan in de map controles/afkoop45/meer bij `uitslagen.csv`, `controle.log`, `resultaat.log` en `handtekening.mjs`. De dagkopieën zijn geen onderdeel van de nieuwe tienseizoenentest.

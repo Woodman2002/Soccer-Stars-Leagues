@@ -1211,6 +1211,14 @@ function placement42(w,t,p,share,years){
  }
  return chance*unit14((p.confidence??0)/100)*unit14((years-1)/years);
 }
+// Estimate from the buyer's report. Only a general exit right limits
+// the current sale. A relegation option becomes payable only if activated.
+function resale45(report,plan,options){
+ const rating=overall(report);
+ const runway=Math.max(0,(report.potential??rating)-rating)*plan.youth/(1+Math.exp((report.age-26)/3));
+ const reference=modCorePlayers.valueFrom(rating+runway);
+ return {reference,available:Math.min(reference,options?.buyout||Infinity)};
+}
 function strategy42(w,t,p,need,sport,offer){
  const {deal,fee,now=fee,start=w.day,held=0,heldPay=0,heldLater=0,delayedPay=0,school,futurePay=0,sellOn=0,absence=0}=offer;
  const F=modWorldFinance,D=modWorldDeals;
@@ -1305,7 +1313,16 @@ function strategy42(w,t,p,need,sport,offer){
  // including a deferred part. Neither a scout nor a forecast grants cash.
  const backing=Math.max(.001,resource*(1-policy.insight*(1-use)));
  const tied=Math.log1p(places*((cost-investment)/resource+investment/backing));
- const marketable=(expected.share+placement)*(p.confidence??0)/100*(1-sellOn/100)*
+ // A release can limit both estimated upside and recovery of the actual
+ // outlay. A sell-on share applies only to profit over the fixed price.
+ // Neither estimate is income or a floor under what a rival might bid.
+ let recoverable=1;
+ if(investment>0||sellOn||deal.options20?.buyout){
+  const {reference,available}=resale45(p,policy,deal.options20);
+  const share=D.resaleProfit45(fee,sellOn,available);
+  recoverable=(available-share)/Math.max(reference,investment);
+ }
+ const marketable=(expected.share+placement)*(p.confidence??0)/100*recoverable*
   Math.max(0,years-1)/Math.max(1,years)/(1+Math.exp((p.age+years-29)/2));
  const risk=(1+policy.finance)*(1-policy.risk);
  const retention=1-marketable*(t.board20?.growth??0);
@@ -1787,6 +1804,7 @@ function desks14(w,r,mid,humanId){
   const fixed=modWorldFinance.marketIncome(w,buyer);
   const build=nowNeed.build=building42(w,buyer,nowNeed,held,heldPay,delayedPay,school);
   const retention=build?.committed??held;
+  let missedHome;
   // Recent refusals inform only the allocation of fresh calls. They
   // cannot block a known contact, watchlist, counter or fresh deadline.
   const prior=buyer.quoted43;
@@ -1942,6 +1960,16 @@ function desks14(w,r,mid,humanId){
       const years=shorter?1:review.duration;
       for(const key of Object.keys(review))delete review[key];
       deal=modWorldDeals.aiDeal(w,buyer,p,seller,now,relief,{...flags,sign28:0},fee,report,review,years);
+     }
+     // A short contract can still carry the usual promotion or appearance
+     // bonus. If playable home dates are at risk, price a distinct, plain
+     // offer once. No personal refusal is reopened and the usual payment,
+     // sporting and final signature checks still apply.
+     if(!seller&&!deal&&review.rejection==='budget'&&w.day<164&&
+        (review.duration>1||review.proposedSigning>0||Object.keys(flags).some(key=>key!=='sign28'&&flags[key]))&&
+        (missedHome??=!!modWorldFinance.passes45(w,buyer).risk45)){
+      for(const key of Object.keys(review))delete review[key];
+      deal=modWorldDeals.aiDeal(w,buyer,p,null,0,0,{sign28:0},0,report,review,1);
      }
      if(!seller&&build){
       if(['permit','budget','player','wage','owner'].includes(review.rejection)){
@@ -2283,5 +2311,5 @@ function stillPossible42(w,t,x){
  return !!modWorldMarket.tender28(w,{buyer:t.id,id:p.id,owner:seller?.id??'free',year:w.year,until:w.day,fee,deal,sellOn:x.sellOn});
 }
 
-return {spending44,bidDepth44,entryGap44,combinations44,package44,entryGroup43,registration43,placement42,handover42,spread42,watchCover42,coverPlan42,relief42,preCandidate42,summerRoster42,externalFuture42,strategy42,building42,payment42,stillPossible42,resolveBids42,funding42,initiative42,allocation42,responses42,signal42,known42,observation42,squad42,impact42,minutes42,marginal42,extras29,depth12,opening14,preference9,mandate14,fixtures14,attention14,exposure14,plans14,withViews14,invalidate14,view14,reserve14,report9,matchOffers9,recruitBetweenSeasons,recruitScore,recruitmentNeed};
+return {spending44,bidDepth44,entryGap44,combinations44,package44,entryGroup43,registration43,placement42,handover42,spread42,watchCover42,coverPlan42,relief42,preCandidate42,summerRoster42,externalFuture42,resale45,strategy42,building42,payment42,stillPossible42,resolveBids42,funding42,initiative42,allocation42,responses42,signal42,known42,observation42,squad42,impact42,minutes42,marginal42,extras29,depth12,opening14,preference9,mandate14,fixtures14,attention14,exposure14,plans14,withViews14,invalidate14,view14,reserve14,report9,matchOffers9,recruitBetweenSeasons,recruitScore,recruitmentNeed};
 })();

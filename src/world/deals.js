@@ -1548,13 +1548,15 @@ function clauseReference42(p,q){
  if(q?.comparisonWeekly42==null||q.comparisonFee42==null)return {wageOffer,fee};
  return {wageOffer:q.comparisonWeekly42,fee:q.comparisonFee42};
 }
-function clauseAmounts42(w,t,p,q){
+// The event records the new employer, including a sale initiated by a manager.
+const acquisition45=kind=>['Transfervrij','Aankoop','Verkoop','Transfer','Concurrerend bod','Koopoptie'].includes(kind);
+function clauseAmounts42(w,t,p,q,guaranteed=0,signing){
  const u=persona20(p),board=t.board20||{};
  const years=q?.years??Math.max(1,p.contract||1);
  const work=q?.access42??target17[q?.role??p.mood17?.role]??.5;
  const {wageOffer,fee}=clauseReference42(p,q);
  const annual=52*wageOffer;
- const commitment=annual*years+fee;
+ const commitment=annual*years+(signing??fee);
  const career=Math.log1p(Math.max(0,32-p.age));
  const continuity=work*((board.ambition??.5)+(board.negotiation??.5));
  const future=career*(board.youth??.5)*(.5+work);
@@ -1562,8 +1564,11 @@ function clauseAmounts42(w,t,p,q){
  // A sale soon after investing in a player can leave a sizeable part
  // of the actual purchase cost unrecovered. Do not invent a fee for
  // free signings, and do not charge a new employer for an old purchase.
- const last=q?.renew&&p.life20?.events?.findLast(x=>x[3]===t.id&&['Transfer','Aankoop','Koopoptie','Transfervrij'].includes(x[2]));
- const spent=last?last[4]/(1+Math.max(0,w.year-last[0])):0;
+ // On purchase count the whole firm bid (including delayed instalments).
+ // The signing payment is already in commitment. No contingent extras,
+ // inherited price or automatic right to recover the outlay.
+ const last=q?.renew&&p.life20?.events?.findLast(x=>x[3]===t.id&&acquisition45(x[2]));
+ const spent=q?.renew?(last?last[4]/(1+Math.max(0,w.year-last[0])):0):guaranteed;
  const cover=commitment*(1+continuity+future)+spent;
  const ordinary=cover*(1+(board.finance??.5)+u.loyal)/(1+freedom);
  // Relegation changes the club's incentive to release committed wages
@@ -1584,11 +1589,11 @@ function promotionOffer42(t,p){
  const investment=(board.youth??.5)*Math.tanh((29-p.age)/7);
  return Math.max(1,Math.round(52*payroll/Math.max(1,pros.length)*ambition*(1+investment)/(1+(board.finance??.5))));
 }
-function options20(w,t,p,flags={},bases=modWorldPlayerDialogue.amounts(p),q){
+function options20(w,t,p,flags={},bases=modWorldPlayerDialogue.amounts(p),q,guaranteed=0){
  const x={appearance:0,promotion:0,adjust:!!flags.adjust,release:!!flags.release,extend:!!flags.extend,buyout:0,split:!!flags.split,
   extra:flags.extra===true?promotionOffer42(t,p):flags.extra||0};
  const buyout=flags.releasePrice28??(flags.buyout===true?null:flags.buyout);
- const draft=(flags.buyout&&buyout==null||x.release&&flags.dropPrice42==null)?clauseAmounts42(w,t,p,q):null;
+ const draft=(flags.buyout&&buyout==null||x.release&&flags.dropPrice42==null)?clauseAmounts42(w,t,p,q,guaranteed,flags.sign28):null;
  if(flags.buyout)x.buyout=buyout??draft.buyout;
  if(x.release)x.dropPrice42=flags.dropPrice42??draft.dropPrice42;
  // Boolean flags are the original proposal. A number is the negotiated
@@ -1602,7 +1607,7 @@ function options20(w,t,p,flags={},bases=modWorldPlayerDialogue.amounts(p),q){
  if(flags.step42!=null)x.step42=flags.step42;
  return x
 }
-function negotiate20(w,t,p,q,flags){
+function negotiate20(w,t,p,q,flags,guaranteed=0){
  if(!q||!flags)return q;
  const bases=modWorldPlayerDialogue.amounts(p);
  const money=n=>Number.isSafeInteger(n)&&n>0&&Number.isSafeInteger(n*1000);
@@ -1613,7 +1618,7 @@ function negotiate20(w,t,p,q,flags){
     flags.releasePrice28!=null&&(!flags.buyout||!money(flags.releasePrice28))||
     typeof flags.buyout==='number'&&flags.releasePrice28!=null&&flags.buyout!==flags.releasePrice28||
     [flags.buyout,flags.extra].some(x=>x!=null&&typeof x!=='boolean'&&x!==0&&!money(x)))return null;
- const x=options20(w,t,p,flags,bases,q),u=persona20(p);
+ const x=options20(w,t,p,flags,bases,q,guaranteed),u=persona20(p);
  const fee=flags.sign28??q.fee;
  if(flags.step42!=null&&(flags.step42!==true||!q.renew||p.loan||t.outside42||q.years<=p.contract))return null;
  if(x.step42&&q.stepReview42){
@@ -3672,12 +3677,13 @@ function ownerValue21(w,t){
  let players=0,unproven=0;
  for(const p of owned){
   if(!(p.contract>0))continue;
-  const price=modCorePlayers.value(p)*(.42+.106*p.contract);
+  // The published player estimate can exceed the rights this owner holds.
+  const price=Math.min(modWorldPrices.clause28(p),modCorePlayers.value(p)*(.42+.106*p.contract));
   let mark=price;
   const events=p.life20?.events||[];
   for(let i=events.length-1;i>=0;i--){
    const [year,day,kind,to,fee]=events[i];
-   if(to!==t.id||!['Transfervrij','Aankoop','Verkoop','Transfer','Concurrerend bod','Koopoptie'].includes(kind))continue;
+   if(to!==t.id||!acquisition45(kind))continue;
    const minutes=(p.life20.years||[]).reduce((n,r)=>n+(r[0]>=year&&r[1]===t.id?r[4]:0),0);
    // Three games is the characteristic observation period. An unplayed
    // contract never jumps to list value simply because the calendar flips.
@@ -5247,7 +5253,7 @@ function aiDeal(w,t,p,source,fee,relief=0,flags=null,guaranteed=fee,report,revie
  if(!q?.willing)return reject('player',q?.reason);
  // Contract options change what the player will accept. Agree on those
  // before negotiating the wage, just as in an offer from the manager.
- q=negotiate20(w,t,p,q,flags??{extend:p.age<23&&t.board20?.youth>.6,adjust:t.board20?.finance>.5});
+ q=negotiate20(w,t,p,q,flags??{extend:p.age<23&&t.board20?.youth>.6,adjust:t.board20?.finance>.5},source?guaranteed:0);
  if(!q)return reject('options');
  const policy=modWorldRecruitment.plans14(w,t),judgment=staff20(t).market/100;
  const deadline=modWorldPrices.urgency28(w,modWorldRecruitment.view14(w,t)),confidence=policy.confidence;
@@ -5293,9 +5299,12 @@ function rotation17(w,t,p,staff=staff20(t),traits=modCoreStrategy.traits22(t.bos
   (p.life20?.form||0)*.62+debt*(4+staff.management*.08);
 }
 
+function resaleProfit45(price,percent,fee){
+ return Math.round(Math.max(0,fee-price)*percent/100);
+}
 function resaleShare(p,from,fee){
  const c=p.sellOn;
- return c&&c.holder===from?Math.round(Math.max(0,fee-c.price)*c.percent/100):0;
+ return c&&c.holder===from?resaleProfit45(c.price,c.percent,fee):0;
 }
 function recordDeal(w,p,from,to,fee,type,by32){
  const loan=type==='Huur'||type==='Verhuur';
@@ -5338,5 +5347,5 @@ function needsScore(p,need){
 }
 const feeEstimate=(p,owner)=>owner==='free'?0:value(p);
 
-return {cashPledge45,netRoom44,listingAge43,clauseAmounts42,promotionOffer42,declinedStep42,keptStep42,horizons42,continuity42,previous42,freeReview42,comparison42,shareholderDay42,invest42,releaseRisk42,combinedSale42,liveInterest42,loanSearch42,takeover42,sellControl42,opening42,bid42,response42,office42,world42,controls42,playedLevel42,package42,ageRivalries41,league41,europe41,validateTerms21,stockMark22,payCoach21,creditCoach40,interimContract22,accrual10,dueSalary10,mandate21,agent28,expected25,brief24,closeCouncil24,councilDay24,experience24,evidence24,potential12,outlook44,confidence12,issue11,movement11,labourSurvey11,portion11,payDay11,canRelease11,recoverySale11,sellerOpen11,coachPermit11,renewPermit11,listForRecovery11,shareQuote22,stake22,settleSalary22,ownerDesk22,ownerDay22,extendCoach22,relations21,seasonStats21,awards21,planWindow20,renewPlan20,retention20,options20,negotiate20,spread20,due20,rent20,news20,roll20,post20,day20,season20,init20,openingBoard42,match20,board20,vision20,boardCheck20,life20,staff20,year20,equityResult21,private21,payPrivate21,syncCareer21,initCareer21,receivedSalary10,nextSalary10,salaryGuide10,applicant10,peakExtras10,wageBase21,managerCost21,payroll21,draftCoach21,managerExit21,canTalk21,questions21,moneyTerms21,coachDeal21,careerSupport21,topics21,roomMsg21,askChair21,checkChair21,careerDay21,settlementCareer21,startCareer21,character20,persona20,financial20,record20,retire20,log20,cycle12,instructionDay42,outsideDay42,estimate12,practice12,develop12,stop12,grow20,rival20,rivalry20,contractQuote,feeEstimate,needsScore,recordDeal,resaleShare,reset17,rotation17,proposal,init17,initialWage12,sign17,aiDeal,playTime,track17,fitRole,roles17,states17,target17,base17,rate17,trait17,euros17,outlook,openingOwner21,owner21,ownerOnly21,ownerMatch21,validOwner21,netOwner21,linked21,ownerValue21,tradeOwner21,ownerDividend21,ownerFund21,foundOwner21,directionOwner21,ownerStrategy21,withinOwner21,ownerCandidates21,offerOwner21,ownerDismiss21,ownerSelf21,talkOwner21,topicsOwner21,ownerYear21};
+return {cashPledge45,netRoom44,listingAge43,clauseAmounts42,promotionOffer42,declinedStep42,keptStep42,horizons42,continuity42,previous42,freeReview42,comparison42,shareholderDay42,invest42,releaseRisk42,combinedSale42,liveInterest42,loanSearch42,takeover42,sellControl42,opening42,bid42,response42,office42,world42,controls42,playedLevel42,package42,ageRivalries41,league41,europe41,validateTerms21,stockMark22,payCoach21,creditCoach40,interimContract22,accrual10,dueSalary10,mandate21,agent28,expected25,brief24,closeCouncil24,councilDay24,experience24,evidence24,potential12,outlook44,confidence12,issue11,movement11,labourSurvey11,portion11,payDay11,canRelease11,recoverySale11,sellerOpen11,coachPermit11,renewPermit11,listForRecovery11,shareQuote22,stake22,settleSalary22,ownerDesk22,ownerDay22,extendCoach22,relations21,seasonStats21,awards21,planWindow20,renewPlan20,retention20,options20,negotiate20,spread20,due20,rent20,news20,roll20,post20,day20,season20,init20,openingBoard42,match20,board20,vision20,boardCheck20,life20,staff20,year20,equityResult21,private21,payPrivate21,syncCareer21,initCareer21,receivedSalary10,nextSalary10,salaryGuide10,applicant10,peakExtras10,wageBase21,managerCost21,payroll21,draftCoach21,managerExit21,canTalk21,questions21,moneyTerms21,coachDeal21,careerSupport21,topics21,roomMsg21,askChair21,checkChair21,careerDay21,settlementCareer21,startCareer21,character20,persona20,financial20,record20,retire20,log20,cycle12,instructionDay42,outsideDay42,estimate12,practice12,develop12,stop12,grow20,rival20,rivalry20,contractQuote,feeEstimate,needsScore,recordDeal,resaleProfit45,resaleShare,reset17,rotation17,proposal,init17,initialWage12,sign17,aiDeal,playTime,track17,fitRole,roles17,states17,target17,base17,rate17,trait17,euros17,outlook,openingOwner21,owner21,ownerOnly21,ownerMatch21,validOwner21,netOwner21,linked21,ownerValue21,tradeOwner21,ownerDividend21,ownerFund21,foundOwner21,directionOwner21,ownerStrategy21,withinOwner21,ownerCandidates21,offerOwner21,ownerDismiss21,ownerSelf21,talkOwner21,topicsOwner21,ownerYear21};
 })();

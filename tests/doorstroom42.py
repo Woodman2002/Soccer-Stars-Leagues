@@ -168,9 +168,45 @@ def trial(browser,archive,folder,shots):
                 expect(page.locator('#stepBid42')).to_contain_text('geldt niet voor deze overstap')
             else:
                 expect(page.locator('#stepBid42')).to_contain_text('geen automatisch akkoord')
-                page.locator('.terms28 summary').tap()
+            page.locator('.terms28 summary').tap()
+            amount=page.locator('#amount')
+            general.check()
+            ask=page.locator('#releasePrice28')
+            drop=page.locator('#dropPrice42')
+            page.locator('[data-clause20="release"]').check()
+            # A larger amount changes only the suggested exit prices.
+            # An entered amount and an agreed package must remain fixed.
+            amount.fill('100000')
+            initial=[f.get_attribute('placeholder') for f in (ask,drop)]
+            amount.fill('1234000')
+            high=[f.get_attribute('placeholder') for f in (ask,drop)]
+            assert all(a and b and a!=b for a,b in zip(initial,high)),(key,initial,high)
+            page.locator('#sign28').fill('1000')
+            ask.fill('500000')
+            drop.fill('300000')
+            risk=page.locator('#clauseRisk45')
+            expect(risk).to_contain_text('735.000')
+            expect(risk).to_contain_text('935.000')
+            expect(risk).to_contain_text('Bij degradatie')
+            amount.fill('2234000')
+            expect(ask).to_have_value('500000')
+            expect(drop).to_have_value('300000')
+            expect(risk).to_contain_text('1.735.000')
+            page.set_viewport_size(dict(width=320,height=700))
+            risk.scroll_into_view_if_needed()
+            fits(page,key+'-beding',shots)
+            page.set_viewport_size(dict(width=390,height=844))
+            amount.fill('100000')
+            expect(risk).to_be_hidden()
+            amount.fill('1234000')
+            ask.fill('')
+            drop.fill('')
+            new=[f.get_attribute('placeholder') for f in (ask,drop)]
+            print('Afkoop',key,initial,new)
+            if not office:
                 split=page.locator('[data-clause20="split"]')
                 split.check()
+                assert new==[f.get_attribute('placeholder') for f in (ask,drop)]
                 page.locator('#amount').fill('1234000')
                 expect(page.locator('#costpreview')).not_to_contain_text('afkoopsom wordt ineens')
                 expect(split).to_be_checked()

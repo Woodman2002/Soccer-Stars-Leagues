@@ -92,10 +92,17 @@ export function observeDecisions(audit,w,dir){
    original:fee,previousAsk:current.ask,counter:reply.ask});
   return reply;
  });
+ // The submitted terms need not survive a second move on the same day.
+ // Record only scalar prices, before replacing the old terms and after
+ // the real signature. An explicit zero distinguishes absence from a
+ // missing observation in an earlier run.
+ const right45=p=>Math.min(p.exit20||Infinity,p.terms20?.buyout||Infinity);
+ const exit45=p=>Number.isFinite(right45(p))?right45(p):0;
+ const quote45=options=>({buyout45:options?.buyout||0,dropPrice45:options?.dropPrice42||0});
  wrap(deals,'sign17',([p,t,,deal],run)=>{
-  const before=guide(p),prior=p.mood17?.club??p.prior20?.club,age=p.age;
+  const before=guide(p),prior=p.mood17?.club??p.prior20?.club,age=p.age,previousExit45=exit45(p);
   const r=run();
-  record('signed',t,p,{...before,prior,age,opening:deal.opening42,weekly:p.week17,
+  record('signed',t,p,{...before,prior,age,previousExit45,exit45:exit45(p),...quote45(p.terms20),opening:deal.opening42,weekly:p.week17,
    years:p.contract,signing:deal.fee,role:deal.role});
   return r;
  });
@@ -233,6 +240,7 @@ export function observeDecisions(audit,w,dir){
   return r;
  });
  wrap(market,'hold28',([,t,b],run)=>{
+  const right=exit45(b.p);
   const held=run();
   const offer=held&&w.tenders28?.find(o=>o.id===b.p.id&&o.buyer===t.id);
   if(offer&&!dates.has(offer))dates.set(offer,w.day);
@@ -242,7 +250,7 @@ export function observeDecisions(audit,w,dir){
     due:held?w.tenders28?.find(o=>o.id===b.p.id&&o.buyer===t.id)?.due:undefined});
   }else{
    const d=b.deal;
-   record('transfer-proposal',t,b.p,{...guide(b.p),prior:b.seller.id,age:b.p.age,held,due:offer?.due,split:!!d.options20?.split,sellOn:b.sellOn,
+   record('transfer-proposal',t,b.p,{...guide(b.p),exit45:right,...quote45(d.options20),prior:b.seller.id,age:b.p.age,held,due:offer?.due,split:!!d.options20?.split,sellOn:b.sellOn,
     fee:b.fee,guaranteed:b.fee,weekly:d.weekly,opening:d.opening42,signing:d.fee,years:d.years,role:d.role});
   }
   return held;

@@ -751,7 +751,7 @@ function offer(w,owner,id,bid,years=3,sellOn=0,role,weekly,flags={},simultaneous
  if(owner==='free'&&bid!==0||deferred14(w,owner)&&(flags.split||flags.dependent))return false;
  const src=locate(w,owner,id),me=w.teams[w.club],p=src?.[1];
  if(!p||w.custom||agreement14(w,p))return false;
- const q=modWorldDeals.negotiate20(w,me,p,modWorldDeals.proposal(w,me,p,w.teams[owner],years,role),flags);
+ const q=modWorldDeals.negotiate20(w,me,p,modWorldDeals.proposal(w,me,p,w.teams[owner],years,role),flags,bid);
  if(!q||!q.willing)return false;
  if(owner!=='free'&&bid>=modWorldPrices.clause28(p)&&flags.split)return false;
  weekly??=q.weekly;
@@ -794,7 +794,7 @@ function improve29(w,id,weekly,package34=null){
  if(package34){
   const {years,role}=package34,f=o.flags||{};
   const flags={...package34.flags,split:f.split,dependent:f.dependent,extra:f.extra,today14:f.today14};
-  const q=modWorldDeals.negotiate20(w,buyer,p,modWorldDeals.proposal(w,buyer,p,w.teams[o.owner],years,role),flags);
+  const q=modWorldDeals.negotiate20(w,buyer,p,modWorldDeals.proposal(w,buyer,p,w.teams[o.owner],years,role),flags,o.ask);
   if(!q?.willing||pay<q.minimum||!permitBid11(w,buyer,o.ask,q.fee,pay,flags.dependent,false,flags.split?Math.floor(o.ask/2):0).ok||
     !modWorldPlayerDialogue.ready(w,buyer,p,o.owner,modWorldPlayerDialogue.snapshot(q,pay)))return false;
   o.years=years;o.role17=role;o.signing=q.fee;o.flags=agreedFlags42(flags,q.options20);
@@ -1395,8 +1395,7 @@ function saleQuote(w,id,sellOn=0){
  const buyer=w.teams[o.buyer];
  if(!buyer)return null;
  const report=modWorldRecruitment.report9(w,buyer,p),plan=modWorldRecruitment.plans14(w,buyer);
- const runway=Math.max(0,report.potential-overall(report))*plan.youth/(1+Math.exp((p.age-26)/3));
- const resale=modCorePlayers.valueFrom(overall(report)+runway);
+ const {available:resale}=modWorldRecruitment.resale45(report,plan,o.deal17?.options20);
  const upside=Math.max(0,resale-o.price);
  const share=sellOn/100*plan.finance*upside;
  const price=o.price===0?0:Math.min(modWorldPrices.clause28(p),Math.round(o.price/(1+share/o.price)));

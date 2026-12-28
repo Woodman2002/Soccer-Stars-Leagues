@@ -49,6 +49,35 @@ const get=id=>{if(!life.has(id))life.set(id,{id,jobs:[],routes:[],bids:[],agent:
 const bucket=(m,key,row)=>{if(!m.has(key))m.set(key,[]);m.get(key).push(row)};
 const country=[],results=[],flows=[],moves=[],parts=[],external=[],border=[],timeline=[],outsideFree=[];
 const entryRaw=new Map(),growth=new Map(),estimated=new Map(),schools=[],activity=[],quality=[];
+// The first log contains both S1 d1 and S1 d172 draws, followed by
+// S2 d0 abroad. Each intake starts at index 20 (domestic) or 0
+// (external), independently of other cohorts in the same log file.
+const arrivals=new Map(),openingPupils=new Map(),matchedDraws=new Set();
+function draw(club,cohort,education,raw,year,day,reconstructed=false){
+ const key=club+'/'+cohort,abroad=club.startsWith('ext');
+ assert(Number.isFinite(raw)&&Number.isFinite(education),key+' ongeldige invoer');
+ assert(Number.isInteger(cohort)&&cohort>=0&&cohort<=duration);
+ const index=arrivals.get(key)||0;
+ arrivals.set(key,index+1);
+ const seed=hash(abroad?[23901,cohort+1,club,index,'instroom'].join('/'):[23901,cohort,club,20+index,'youth'].join('/'));
+ const address=key+'/'+seed;
+ assert(!entryRaw.has(address),address+' dubbele trekking');
+ entryRaw.set(address,{raw,education,cohort,club,year,day,index,reconstructed});
+}
+function verifyDraw(id,school,year,level,initial){
+ const seed=parseInt(id.split('-')[0].slice(1),36),key=school+'/'+(year-1)+'/'+seed;
+ const obs=entryRaw.get(key);
+ assert(obs&&obs.club===school&&obs.cohort+1===year,id+' ontbrekende trekking '+key);
+ assert(!matchedDraws.has(key),id+' hergebruikte trekking '+key);
+ const r=random(hash(seed+'/vaardigheden')),scale=6+14*r();
+ const offsets=skills.map(()=>scale*(r()+r()-1));
+ const means=offsets.map(v=>obs.raw+v-avg(offsets));
+ const rounded=means.map(x=>Math.max(1,Math.min(99,Math.round(x))));
+ if(initial)assert.deepEqual(initial,rounded,id+' eerste attributen');
+ assert.equal(Math.round(avg(rounded)),level,id+' eerste rating');
+ matchedDraws.add(key);
+ return {obs,means,rounded};
+}
 for(let y=1;y<=duration+1;y++){
  const s=input(y,'opening'),pool=new Map();
  const add=(p,status,club,rank)=>{
@@ -62,6 +91,13 @@ for(let y=1;y<=duration+1;y++){
  }
  s.external42.forEach(p=>add(p,p.young42?'externe jeugd':'extern',p.club));
  s.academy42.forEach(p=>add(p,'jeugd',p.club));s.freeRegistration42.forEach(p=>add(p,'vrij'));
+ // The opening already includes newly generated pupils except at the
+ // playable schools in S1. Separate new intakes from returning pupils.
+ for(const p of [...s.academy42,...s.external42.filter(p=>p.young42)]){
+  if((p.entry??p.school?.[1])!==y)continue;
+  assert(!openingPupils.has(p.id),p.id+' dubbele instroom bij opening');
+  openingPupils.set(p.id,{club:p.club,year:y,level:p.rating});
+ }
  registries.push(pool);
  years.push({y,eco:s.externalEconomy42});
  for(const t of s.externalEconomy42){
@@ -69,14 +105,14 @@ for(let y=1;y<=duration+1;y++){
   if(y!==1)continue;
   const r=random(hash([23901,t.id,1,'opleiding buitenland'].join('/')));
   const cap=t.reach*(.5+r());
-  for(let i=0,wait=-Math.log(1-r());wait<cap;wait-=Math.log(1-r()),i++){
+  for(let wait=-Math.log(1-r());wait<cap;wait-=Math.log(1-r())){
    const raw=Y.entry42({seed:23901},t.id,0,t.education,r);
-   entryRaw.set(t.id+'/0/'+hash([23901,1,t.id,i,'instroom'].join('/')),{raw,education:t.education,cohort:0,club:t.id});
+   draw(t.id,0,t.education,raw,1,0,true);
   }
  }
 }
 for(let year=1;year<=duration;year++){
- const x=input(year,'players'),start=registries[year],end=registries[year+1],arrivals=new Map();
+ const x=input(year,'players'),start=registries[year],end=registries[year+1];
  const players=[...x.rows,...x.external42],byId=new Map(players.map(p=>[p.id,p]));
  assert.equal(players.length,byId.size);
  for(const p of players){
@@ -95,9 +131,9 @@ for(let year=1;year<=duration;year++){
   const a=['leerling','bod','agent','keuze','belang','antwoord','vrij contract','toets','einde','route','groei'].includes(key)?get(id):null;
   switch(key){
    case 'instroom':{
-    const j=arrivals.get(id)||0;arrivals.set(id,j+1);
-    const seed=hash(id.startsWith('ext')?[23901,t+1,id,j,'instroom'].join('/'):[23901,t,id,20+j,'youth'].join('/'));
-    entryRaw.set(id+'/'+t+'/'+seed,{raw:rest[1],education:rest[0],cohort:t,club:id});break;
+    assert(id.startsWith('ext')?t===year&&y===year+1&&d===0:
+     y===year&&(t===year&&d===172||year===1&&t===0&&d===1),id+' onverwachte instroomdatum '+yearDay(y,d));
+    draw(id,t,rest[0],rest[1],y,d);break;
    }
    case 'leerling':{
     const [cohort,name,nat,age,level,...values]=rest;
@@ -270,17 +306,15 @@ for(const a of pupils){
  paths.push([a.id,a.name,a.nat,a.school,origin(a),a.year,start?.[1],a.entryAge,a.level,a.observed,
   firstBid?.[0],firstBid?.[1],firstBid?.[2],firstBid?.[3],firstBid?.[6],a.contractYear,contract?.[1],a.contractClub,contract?.[3],
   a.contractLevel,active[0]?.year,debut?.[1],debut?.[2],debut?.[3],debut?.[4],!!a.ownGame,totalDays,route,status(a)]);
- const rawSeed=parseInt(a.id.split('-')[0].slice(1),36),raw=entryRaw.get(a.school+'/'+(a.year-1)+'/'+rawSeed);
- if(raw&&raw.club===a.school&&raw.cohort+1===a.year){
-  const r=random(hash(rawSeed+'/vaardigheden')),scale=6+14*r();
-  const offsets=skills.map(()=>scale*(r()+r()-1));
-  const means=offsets.map(v=>raw.raw+v-avg(offsets));
-  const simulated=means.map(x=>Math.max(1,Math.min(99,Math.round(x))));
-  if(a.initial)assert.deepEqual(a.initial,simulated,a.id+' eerste attributen');
-  assert.equal(Math.round(avg(simulated)),a.level,a.id+' eerste rating');
-  gifts.push([a.year,a.id,a.school,a.level,raw.education,raw.raw,...means,...simulated,
-   n(means,v=>v>=98.5&&v<99.5),n(means,v=>v>=99.5),n(simulated,v=>v===99)]);
+ const birth=openingPupils.get(a.id);
+ if(a.year>1||origin(a)==='extern'){
+  assert.deepEqual(birth,{club:a.school,year:a.year,level:a.level},a.id+' eerste registratie bij opening');
+  openingPupils.delete(a.id);
  }
+ const {obs,means,rounded}=verifyDraw(a.id,a.school,a.year,a.level,a.initial);
+ gifts.push([a.year,a.id,a.school,a.level,obs.education,obs.raw,...means,...rounded,
+  n(means,v=>v>=98.5&&v<99.5),n(means,v=>v>=99.5),n(rounded,v=>v===99),
+  obs.reconstructed?'reconstructie':'waarnemer',obs.year,obs.day,obs.index+1,!!a.initial]);
  if(a.level>=70){
   const desks=new Set([a.school,...a.known.flatMap(x=>x[2]),...a.bids.map(x=>x[2]),...a.reviews.map(x=>x[2])]);
   for(const id of desks){
@@ -381,7 +415,15 @@ csv('leeftijd','opening|leeftijd vanaf|clubspelers|beste vijf|overige|gem contra
 csv('kwaliteit','opening|grens vanaf|prof en vrij|% van allen|acht landen|extern|vrij|onder 21|uit gevolgde lichting|gem leeftijd|mediaan rating|beoordeeld|beoordeling ontbreekt|geen officiële clubminuten|daarvan wel externe raming|daarvan geen externe raming|geen activiteit inclusief interlands|vrij op beide openingen|vrij naar baan',quality);
 csv('wereld','opening|prof en vrij|85+|90+|93+|95+|beste 10|beste 50|acht landen|U21|leeftijd beste vijf|leeftijd overige|extern|vrij',worldRows);
 csv('grenzen','opening|grens|id|naam|route|vorige score|nieuwe score|lichting|opleiding|contract|debuut|opleider|club|status',tops);
-csv('instroom','lichting|id|opleider|rating|opleiding|basis|ruw kracht|ruw precisie|ruw massa|ruw conditie|kracht|precisie|massa|conditie|afgerond op 99|afgekapt op 99|99 totaal',gifts);
+// Newly generated pupils at the last opening have observed draws and a
+// registration but no completed year. Check them without adding a cohort.
+for(const [id,p] of openingPupils){
+ assert.equal(p.year,duration+1,id+' niet gevolgde eerdere instroom');
+ verifyDraw(id,p.club,p.year,p.level);
+}
+assert.equal(gifts.length,pupils.length,'ontbrekende leerling');
+assert.equal(matchedDraws.size,entryRaw.size,'ongekoppelde trekkingen');
+csv('instroom','lichting|id|opleider|rating|opleiding|basis|ruw kracht|ruw precisie|ruw massa|ruw conditie|kracht|precisie|massa|conditie|afgerond op 99|afgekapt op 99|99 totaal|bron basis|jaar trekking|dag trekking|volgnummer bij opleider in lichting|eerste kenmerken waargenomen',gifts);
 csv('ontwikkeling','jaar|speler|leeftijd|niveau|activiteit|eigenschap|begin|aanleg|ruimtefactor|extra|gewogen oefendagen|voor jaarafrekening|eerdere uitdaging|gemeten uitdaging|eind|verschil|eindprofiel',parts);
 assert.equal(schools.length,years.slice(0,-1).reduce((n,r)=>n+r.eco.length,0),'buitenlandse schoolrekeningen');
 csv('schoolbudget','jaar|werkgever|begin k€|eind k€|netto k€|ontvangsten|loon|transfers en premies|scouting|overige opbrengst|begin bereik|eind bereik|begin opleiding|eind opleiding|eigen promoties cumulatief|verwachte debutanten cumulatief|doorstroomraming|contract na vrije route cumulatief|elders getekend cumulatief',schools);
@@ -463,7 +505,7 @@ for(const a of [...examples]){
 if(examples.length)table('Naam|Jaar|Leeftijd|Sterkte|Opleiding|Positief bevonden|Voorstellen|Eerste baan|Eindstatus',
  examples.map(a=>[a.name,a.year,a.entryAge,a.level,label(a.school),new Set(a.reviews.filter(r=>r[3]==='belang'&&r[4]>0).map(r=>r[2])).size,a.bids.length,label(a.contractClub),status(a)]));
 say('## Uitzonderlijke waarden en ontwikkeling',
- 'De waarden in `instroom.csv` volgen de ongeronde individuele invoer door de vier eigenschappen heen. Voor de externe openingslichting is de eigen reeks trekkingen opnieuw gelezen met de waargenomen opleidingskwaliteit. De uitkomsten zijn gecontroleerd tegen de opgeslagen instroomrating en de eerste eigenschappen. Van '+pupils.length+' instromers zijn er '+gifts.length+' gekoppeld. Van hun '+(4*gifts.length)+' eigenschappen werden er '+sum(gifts.map(r=>r[14]))+' normaal op 99 afgerond en '+sum(gifts.map(r=>r[15]))+' na afronding boven 99 begrensd. Er begonnen '+n(gifts,r=>r[3]===99)+' personen op 99 en '+n(gifts,r=>r[3]>=90)+' op minstens 90.',
+ 'De waarden in `instroom.csv` volgen de ongeronde individuele invoer door de vier eigenschappen heen. Bij de '+n(gifts,r=>r[17]==='reconstructie')+' externe leerlingen van de eerste opening ontbreken de oorspronkelijke ongeronde trekkingen omdat zij al in de wereld stonden toen de waarneming begon. Hun invoer is gereconstrueerd uit de oorspronkelijke toevalsreeks en de opgeslagen opleidingskwaliteit. De overige '+n(gifts,r=>r[17]==='waarnemer')+' trekkingen zijn rechtstreeks waargenomen. De bron, datum en positie binnen de lichting staan per persoon in het bestand. De registratie op de slotopening telt nog '+openingPupils.size+' nieuwe leerlingen met gecontroleerde instroomrating en zonder gevolgd seizoen. Zij tellen hieronder niet mee. Bij '+gifts.length+' van '+pupils.length+' gevolgde instromers is de eerste rating gecontroleerd en bij '+n(gifts,r=>r[21])+' ook elk van de vier eerste eigenschappen. Van hun '+(4*gifts.length)+' eigenschappen werden er '+sum(gifts.map(r=>r[14]))+' normaal op 99 afgerond en '+sum(gifts.map(r=>r[15]))+' na afronding boven 99 begrensd. Er begonnen '+n(gifts,r=>r[3]===99)+' personen op 99 en '+n(gifts,r=>r[3]>=90)+' op minstens 90.',
  'De openingsgroep bevat alle profs en vrije spelers inclusief degenen die nog geen contract hadden. `grenzen.csv` scheidt per persoon behoud, eerste instroom, eigen groei, terugkeer, terugval en vertrek. Het huidige aantal is geen maat voor de kwaliteit van alle toekomstige opvolgers.');
 const endTop=[...last.values()].filter(p=>pro(p)&&p.level>=95);
 table('Grens|Start|Instroom|Eigen groei|Terugkeer|Terugval|Vertrek|Slot|Nieuwe jeugd ooit|Daarvan lager begonnen',

@@ -71,12 +71,12 @@ def gate(d):
   assert 'Actual value: 3.353' in (probes/'international42.log').read_text()
   assert 'herladen, transfer en registratie' in (probes/'international42-hertest.log').read_text()
   web.update(results('browser-hertest'))
- assert set(web)==set('upgrade continuity43 snel44 media44 krediet44 prioriteit-markt44 vensters44 huur44 markt44 verhuur44 owner_office finance_plan coach_owner doorstroom42 international42 richting42 voorcontract42 mobile smal44 scout44 toezicht44 sponsors42 facilities stadium_limit coach_talk heritage42 bondscoach44 vormtest44 noodmachtiging44 jeugdvolgen44 jeugddubbel44 coefficienten44 bekertickets44 tvmarkt44 trainingsbudget44 jeugdkeuze44 eurobegroting44 werkweek44 leeslast44 bouwrij45'.split())
+ assert set(web)==set('upgrade continuity43 snel44 media44 krediet44 prioriteit-markt44 vensters44 huur44 markt44 verhuur44 owner_office finance_plan coach_owner doorstroom42 international42 richting42 voorcontract42 mobile smal44 scout44 toezicht44 sponsors42 facilities stadium_limit coach_talk heritage42 bondscoach44 vormtest44 noodmachtiging44 jeugdvolgen44 jeugddubbel44 coefficienten44 bekertickets44 tvmarkt44 trainingsbudget44 jeugdkeuze44 eurobegroting44 werkweek44 leeslast44 bouwrij45 thuiskaart45'.split())
  verified=(probes/'media44.log').read_text()
  assert all(s in verified for s in ['(7, 320, 3, 1, 86)','(8, 390, 3, 1, 1921)','(12, 320, 7, 1, 757)','(13, 390, 1, 2, 656)','piek € 21.262','Lening € 11.000','0 uur'])
  diagnostics=results('proeven')
  tests=diagnostics
- assert set(tests)==set('engine slotposten45 slotbouw45 slotkas45 loonpiek44 huurweging44 bankminuten44 basis-pariteit pariteit44 grensdagen44 daggrens44 inschrijving43 indeling43 begroting44 doorstart-prioriteit44 spelers44-ontwikkeling spelers44-archief restart-gewoon restart-scouting marktproef43 marktproef44 marktplan44 pakketten44 keuzepad44 veldpad44 belangstelling44 vrij44 verhouding44 leenproef44 leenrapport44 rol-sponsor rol-vergelijking sanering fondsen fondsdag44 fondskeuze44 tvmarkt44 tekening44 jeugdgeld jeugdmeting44 loonherstel44 eindloon44 minutenraming44 heroverweging lozano herstelcasus waarnemer matrix kort archief trainer'.split())
+ assert set(tests)==set('engine slotposten45 slotbouw45 slotkas45 contractkeuze45 bedingtoets45 loonpiek44 huurweging44 bankminuten44 basis-pariteit pariteit44 grensdagen44 daggrens44 inschrijving43 indeling43 begroting44 doorstart-prioriteit44 spelers44-ontwikkeling spelers44-archief restart-gewoon restart-scouting marktproef43 marktproef44 marktplan44 pakketten44 keuzepad44 veldpad44 belangstelling44 vrij44 verhouding44 leenproef44 leenrapport44 rol-sponsor rol-vergelijking sanering fondsen fondsdag44 fondskeuze44 tvmarkt44 tekening44 jeugdgeld jeugdmeting44 loonherstel44 eindloon44 minutenraming44 heroverweging lozano herstelcasus waarnemer matrix kort archief trainer'.split())
  assert not any([*web.values(),*tests.values()]),{**web,**tests}
  assert [json.loads(row)["d"] for row in (probes/"grensdagen44.log").read_text().splitlines()]==[18,21,26,27,85,86,163,164,171,172]
  with open(log/'rol-sponsor/rolverschillen.csv',encoding='utf-8-sig') as f:roles=list(csv.DictReader(f,delimiter=';'))
@@ -254,6 +254,53 @@ def gate(d):
  assert all(opt['timing']['penalty']>contrast['sport'] for opt in contrast['options'])
  def series45(name):
   return [json.loads(x) for x in (probes/(name+'.log')).read_text().splitlines()]
+ # Re-evaluate only the contract decisions from the tenth attempt.
+ source10='67ca772bdc45ee6021e3dca35a4ce55c65edb347f83790e8dc3c6d25286fe09a'
+ earlier=log/'voor-bedingen'
+ assert (earlier/'gebouwd.txt').read_bytes()==(log/'gebouwd.txt').read_bytes()
+ for file,observer_path in [('bronnen.sha256','tests/decision-audit.test.mjs'),('meting.sha256','tools/decision-audit.mjs')]:
+  def signatures(folder):
+   return {line.split(maxsplit=1)[1]:line.split()[0] for line in (folder/file).read_text().splitlines()}
+  before,now=signatures(earlier),signatures(log)
+  assert before.keys()==now.keys() and {k for k in before if now[k]!=before[k]}=={observer_path}
+  assert hashlib.sha256((earlier/Path(observer_path).name).read_bytes()).hexdigest()==before[observer_path]
+ both=[json.loads(line) for line in (log/'afkoop45/gelijke-registratie.jsonl').read_text().splitlines()]
+ assert [(x['name'],len(x['stages'])) for x in both]==[('basis-pariteit',6),('pariteit44',6),('fondsen',10)]
+ for row in both:
+  assert row['counts']['regels']==sum(f[1] for f in row['files'])
+  assert row['counts']['signed']>row['counts']['transfer-proposal']>0 and row['counts']['buyout45']>0
+  assert [h for label,h in row['stages']]==[json.loads(line)['hash'] for line in (probes/(row['name']+'.log')).read_text().splitlines() if line.startswith('{"stage"')]
+ original=json.loads((log/'afkoop45/afkoop-geval-voor.json').read_text())
+ current=json.loads((probes/'bedingtoets45.log').read_text())
+ assert original['hash']==source10 and current['hash']==worker
+ assert [x['requoted'] for x in original['result']]==[7257,8535,780,246]
+ assert [x['requoted'] for x in current['result']]==[31210,18480,2770,619]
+ for old,new in zip(original['result'],current['result']):
+  assert all(new[k]==old[k] for k in ('id','buyer','employer','day','sourceDay','fee','sign','role','clause'))
+  assert new['unchanged'] and old['clauseReviewed']==new['clauseReviewed']==old['clause']
+ a,b=[x['result'][0] for x in (original,current)]
+ assert a['choices'][0][0]==1 and b['choices'][0][0]==19069 and dict(b['choices'])[1]>0
+ assert len({x['fixed']['score'] for x in a['strategies']})==1
+ assert len({x['fixed']['score'] for x in b['strategies']})>=3
+ actual=json.loads((probes/'contractkeuze45.log').read_text())
+ assert actual['worker']==worker and actual['original']==source10 and actual['day']==35
+ choice=actual['marktEnJeugd']
+ assert choice['before']==dict(count=5,fit=4,cash=177.667)
+ assert choice['after']['fit']==5 and choice['after']['cash']==choice['before']['cash']
+ winner,=choice['after']['gained']
+ assert winner['name']=='Hugo Martin' and winner['weekly']==.09 and winner['years']==1
+ phone=(probes/'thuiskaart45.log').read_text().splitlines()
+ assert len(phone)==4 and len(list((log/'afkoop45/thuis').glob('*.png')))==12
+ for i,role in enumerate(['trainer','eigenaar']):
+  data=json.loads(phone[2*i])
+  assert data['review']==worker and data['source']==source10 and data['role']==role and data['valid']
+  assert phone[2*i+1].startswith('OK '+role+' prognose en contract offline')
+  assert data['permitted'] and data['cash']==177.667 and not data['block']
+  ticket=data['home']
+  assert ticket['relief'] and ticket['dates']==7 and ticket['refund']==98.383 and ticket['protected']==28.109
+  assert ticket['cost']==3.811 and ticket['appearances']==12 and ticket['gap']<ticket['security']
+ for role in ['main','office']:
+  assert 'Afkoop '+role in (probes/'doorstroom42.log').read_text()
  oldqueue=[json.loads(line) for line in (log/'opslag45'/'slot-voor.log').read_text().splitlines()]
  newqueue=series45('slotbouw45')
  assert len(oldqueue)==len(newqueue)==2
@@ -428,6 +475,8 @@ Na een akkoord over een aangepast doel telt ook bij de uitbetaling dezelfde afsp
 
 Poging negen op bc06e89 leverde 2.252 en 2.269 uitslagen op. De eerste nieuwe opening was geldig. De tweede bevatte een verwijzing naar een geannuleerd bouwproject van Famalicão. In 2.45.2 zijn de beide oude jaarafsluitingen los herhaald, telkens op een kopie. Drie verwijzingen bij drie werken, dezelfde € 376.668 aan gemaakte kosten, geen tweede betaling. Chromium hervatte de oude opslag en importeerde de afzonderlijke back-up met alleen de verouderde verwijzing verwijderd. Een dubbel nummer en een dubbele speler werden terecht geweigerd. Bij twaalf trainers per afsluiting is bovendien de oude divisie bepalend gemaakt voor het opschrift van het afgesproken doel. X81 en volgende beschrijven de aanvullende controles op bestuur, markt en berichten.
 
+Poging tien op 68e9785 eindigde na drie afgesloten seizoenen en de eerste dagen van S4. De 6.836 uitslagen blijven afzonderlijk. Bij Moreirense telde de begroting onbespeelbare thuisduels mee en kon het bestuur een betaalbaar alternatief met vijf fitte spelers missen. De raming houdt nu rekening met de eigen bezetting, medische onzekerheid en te betalen premies. Een kort contract kan de teruggave beperken. In de kopie op S3 dag 35 contracteert de markt Hugo Martin. Ook een jeugdaanbod is financieel mogelijk, met een zichtbaar risico. Bij vier vroege doorverkopen kon de koper de afkoopprijs onvoldoende meewegen. Nieuwe schattingen en de waardering van de overblijvende verkoopruimte reageren op het bod. De vier getekende prijsafspraken bleven bij hertoetsing alle vier geldig. Zie X89 en volgende en de afzonderlijke bewijzen in controles/afkoop45.
+
 De twaalf uitspraken, zeventien clubjaren zonder duel en elf reglementaire uitslagen uit de vorige rapportage blijven historische gegevens. De oorspronkelijke individuele bestanden waren niet aanwezig. Ook een gemeten werking in de huidige bundel is geen bewijs van de destijds afgewezen alternatieven. De mobiele controles gebruikten Chromium met aanraakemulatie.
 """
 if __name__=='__main__':
@@ -438,7 +487,7 @@ if __name__=='__main__':
  if '--controle' in sys.argv:sys.exit(0)
  d=home.parent/'Onderzoek-2.44'
  pre=gate(d)
- s="""# Soccer Stars Leagues 2.45.2 · Hercontrole vóór de tien seizoenen
+ s="""# Soccer Stars Leagues 2.45.3 · Hercontrole vóór de tien seizoenen
 
 De 223 beoordelingen hieronder gaan vooraf aan de nieuwe wereld. Het is een tussenstand. De kolom aanvullend bewijs maakt onderscheid tussen een ontbrekende historische bron, een controle die de echte tien seizoenen vergt en een controle van het uiteindelijke rapport. De nulmeting op bron cf67acc is vóór de spelwijzigingen vastgelegd in 3c2fc3d. De tekst bij 001–123 onder de eerdere grond is de onderbouwing van destijds uit de projectdocumentatie. De aanduiding verdieping staat bij nieuw toegevoegde vragen.
 
