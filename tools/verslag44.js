@@ -192,12 +192,14 @@ function reviewClub(id){
   return '<section class="panel"><h3>'+esc(r.club)+'</h3>'+line('Niveau en plaats',r.gespeeld+(r.plaats?' · '+r.plaats:'')+' → '+r.volgend)+
    line('Beste vijf in eigendom',amount(r.eigen5)+' → '+amount(r.volgende5))+
    '<h4>Bij de opening</h4>'+line('Bestuur',f.bestuur)+line('Trainer',g.trainer)+line('Kas',money(f.kas))+line('Schuld',money(f.schuld))+
-   line('Na reserveringen',money(f.vrij))+line('Raming',f.risico_open)+line('Verwacht bij tegenval',money(f.tegenval))+
+   line('Na reserveringen',money(f.vrij))+line('Vaste verplichtingen en risico',f.risico_open)+line('Verwacht saldo aan het eind',money(f.raming))+line('Bij tegenvallers',money(f.tegenval))+
    '<h4>Keuzes op de markt</h4>'+line('Onderzochte spelers',amount(m.personen_onderzocht))+
    line('Aflopend bij verwachte vijf',amount(m.ervan_aflopend))+line('Vastgelegd vóór dag 86',amount(m.vastgelegd_voor_d86))+
    line('Nieuwe voorcontracten',amount(m.voorcontract_getekend))+line('Gekocht · vrij · gehuurd',[m.gekocht,m.vrij,m.gehuurd].map(amount).join(' · '))+
    line('Aankopen',money(f.aankopen))+line('Contractkosten',money(f.contractkosten))+line('Verkoop',money(f.verkoop))+
-   (f.grootste_aanwinst?line(day('Grootste aankoop',f.dag_aanwinst),f.grootste_aanwinst):'')+
+   (f.grootste_aanwinst?line(day('Grootste aankoop',f.dag_aanwinst),f.grootste_aanwinst+' · '+money(f.prijs)):'')+
+   (m.naam_sleutel?line('Lopend contract · '+m.naam_sleutel,m.uitkomst_sleutel||m.contractdaad):'')+
+   (m.naam_alternatief&&m.reden?line(day('Afgevallen · '+m.naam_alternatief,m.afgewezen_dag),m.reden):'')+
    (f.grootste_project?line(day('Project',f.dag_project),f.grootste_project):'')+
    (h?'<h4>Verhuur aan scholen</h4>'+line('Geleverde uren',amount(h.geleverde_uren))+line('Huur na veldkosten',money(h.veld_netto)):'')+
    (a?'<h4>Mediarechten</h4>'+line('Bruto · netto dit seizoen',money(a.bruto_rechten)+' · '+money(a.netto_rechten))+
@@ -207,13 +209,17 @@ function reviewClub(id){
         (num(a.voorschot_ontvangen)>0?line('Nu ontvangen',money(a.voorschot_ontvangen))+
          line('Later afgestaan',a.afrekening_bod_S?money(a.werkelijke_opbrengst_fonds)+' in S'+a.afrekening_bod_S:'Nog niet afgerekend'):''):
         line('Nieuw aanbod','Geen')):'')+
-   '<h4>Op het veld</h4>'+line('Opgesteld · tegenstander',amount(g.aftrap)+' · '+amount(g.tegenstander))+
-   line('Nieuwe spelers in de basis',amount(m.met_basisplaats))+line('Minuten onder 21',pct(g.U21_pct))+
+   '<h4>Op het veld</h4>'+line('Gemiddelde sterkte bij aftrap',num(g.duels)>0?amount(g.aftrap)+' tegen '+amount(g.tegenstander):'Geen gespeeld duel')+
+   line('Aanwinsten met een basisplek',amount(m.met_basisplaats))+
+   (num(m.na_laatste_duel)>0?line('Na het laatste duel gekomen',amount(m.na_laatste_duel))+
+    line('Van hen in de basis in S'+(+year+1),m.later_basis?amount(m.later_basis):'Buiten de meting'):'')+
+   line('Aandeel minuten onder 21',pct(g.U21_pct))+
    line('Duels zonder reserve',amount(g.zonder_reserve))+line('Ontslagen trainers',amount(g.ontslagen))+
    '<h4>Financieel gevolg</h4>'+line('Geleend',money(f.lening))+line('Afgelost',money(f.aflossing))+
    (f.maatregel?line(day('Eerste waargenomen maatregel',f.maatregeldag),f.maatregel):'')+
    (f.alternatief?line(day('Ook beschikbaar',f.alternatiefdag),f.alternatief):'')+
-   line('Jaarresultaat',money(f.resultaat))+line('Besluit',f.besluit)+line('Kas volgende opening',money(f.volgende_kas))+'</section>';
+   line('Jaarresultaat',money(f.resultaat))+line('Licentiebesluit',r.oordeel||f.besluit)+
+   line('Kas volgende opening',money(f.volgende_kas))+line('Nog te betalen bij opening',money(f.open_loon_volgend))+'</section>';
  }
  by('decide').innerHTML=profile(id)+profile(by('policyOther').value);
 }

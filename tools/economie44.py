@@ -1,4 +1,4 @@
-"""Read-only financial analysis. Inputs are the 2.44 observer logs, in k€.
+"""Read-only financial analysis. Inputs are the observer logs, in k€.
 
 Run after dossier43.mjs. Use only its completed annual steps. A new snapshot
 can arrive while the current report is being prepared.
@@ -609,7 +609,7 @@ def follow_up(x):
            euros(club['debt']),annual.get('scouting'),annual.get('loon_verschuldigd'),annual.get('gewoon_opbouw'),annual.get('nood'),annual.get('jaarbesluit')])
     return text+'\n\n'+table('S|Omvang|Zeven nog in eigendom|Fit 17|Duels|Beginkas|Schuld opening|Scouting|Spelersloon|Exploitatie|Noodverkoop|Besluit',tail)
 parts=[
- '# Geld, deelname en herstel in 2.44',
+ '# Geld, deelname en herstel in '+(Path(__file__).resolve().parents[1]/'VERSION').read_text().strip(),
  f"De meetreeks omvat {len(yearly):,} clubjaren en {unique(yearly)} clubs tot en met S{end}. Alle bedragen zijn euro’s. Opening is de eerste ochtend. Toelating is de registratie na de beslissingen van dag 17. Duels zijn gespeelde clubwedstrijden. Een reglementaire uitslag telt apart. Onder toezicht betekent minimaal een waarschuwing op een meetmoment. Een oordeel bij de jaargrens staat in een aparte kolom. Geld bij een doorstart behoort aan een nieuwe rechtspersoon.",
  '## Elk seizoen afzonderlijk',
  table('S|Loon te laat|Toezicht|Verbod|Hersteld|Geen duel|Vastgoed verkocht|Failliet|Spelersloon opgebouwd|Spelersloon betaald',[yearline(y) for y in years]),

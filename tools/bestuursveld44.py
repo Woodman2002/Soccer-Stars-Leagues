@@ -646,7 +646,7 @@ def main(root,folder):
     # Keep one row per club-year. Opening finances and all market amounts
     # are available under the same S and id in register44 and financien.
     keys='''S club id land niveau plaats volgend trainer trainerwissels ontslagen trainersloon_eur
-        risico_bestuur jeugd_bestuur duels wijzigingen zonder_reserve U21_pct huur_pct
+        risico_bestuur jeugd_bestuur duels aftrap tegenstander wijzigingen zonder_reserve U21_pct huur_pct
         eigen_jeugdcontracten daarvan_gebruikt U21_behouden U21_ontwikkeling nieuw_voor_d27 nieuw_minuten
         spelers_d27 dure_bank dure_bank_week_eur duur_onder_90 loon_betaald_eur loondruk_pct
         kas_start_eur kas_slot_eur groei_vijf licentie'''.split()

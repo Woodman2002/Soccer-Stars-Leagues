@@ -1150,10 +1150,11 @@ function reviewLoanOptions(w){
   const l=p.loan;
   if(!l?.must28)continue;
   if(exerciseOption(w,t,p)){
-   if([w.club,w.owner21?.active].some(id=>id===l.owner||id===t.id))
+   if(controlled27(w,l.owner)||controlled27(w,t.id))
     messages.push(t.name+' neemt '+p.name+' definitief over volgens de koopafspraak.');
   }else if(modWorldDeals.linked21(w,t.id,l.owner)||t.insolvent22||w.teams[l.owner]?.insolvent22){
-   end27(w,t,p,0,true);messages.push('Registratie van '+p.name+' vervalt. Het depot is terugbetaald.');
+   end27(w,t,p,0,true);
+   if(controlled27(w,l.owner)||controlled27(w,t.id))messages.push('Registratie van '+p.name+' vervalt. Het depot is terugbetaald.');
   }
  }
  for(const t of Object.values(w.teams)){
@@ -1173,7 +1174,7 @@ function reviewLoanOptions(w){
    const interest=(value(p)-l.option)/Math.max(1,l.option)+usage+
     role.value*.14+(risk.gap+next)*d.plan.insight-.7*cost*(1+d.plan.finance);
    if(interest<=0||l.agreed17?.willing===false)continue;
-   if(exerciseOption(w,t,p)&&[w.club,w.owner21?.active].some(id=>id===l.owner||id===t.id))
+   if(exerciseOption(w,t,p)&&(controlled27(w,l.owner)||controlled27(w,t.id)))
     messages.push(t.name+' licht de koopoptie op '+p.name+'.');
   }
  }

@@ -62,7 +62,8 @@ test('bestuur kan voor een bescheidener vak kiezen en controleert het opnieuw bi
  assert.equal(offer.answer,'Tegenvoorstel');
  assert.equal(offer.alternative37.type,'section');
  assert.equal(offer.alternative37.add,small.add);
- assert.match(offer.text,/kastekort/);
+ assert.match(offer.text,/na de jaarafrekening minstens € 0 overblijven/);
+ assert.match(offer.text,/loon af dat de club al had moeten betalen aan spelers en trainers/);
  assert.equal(t.cash,cash);
  assert.equal(G.jobs(t).length,0);
  const broke=structuredClone(w);

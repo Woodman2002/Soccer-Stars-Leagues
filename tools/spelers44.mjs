@@ -420,7 +420,7 @@ const compare=g=>{
 const weighted=[['alle',...compare(paired)],['specialisten',...compare(paired.filter(x=>x[4]==='true'))],
  ['jonger dan 25',...compare(paired.filter(x=>+x[0]<25))],['25 t/m 30',...compare(paired.filter(x=>+x[0]>=25&&+x[0]<=30))],
  ['ouder dan 30',...compare(paired.filter(x=>+x[0]>30))]];
-say('# Spelers en landen in 2.44',
+say('# Spelers en landen in '+readFileSync(new URL('../VERSION',import.meta.url),'utf8').trim(),
  'Startwaarde 23901, '+duration+' afgesloten seizoenen en '+(duration+1)+' openingen. De berekening leest de dagwaarnemingen, de registraties en de jaarafrekeningen. Elke code komt per opening één keer voor. Alle CSV-bestanden in dit hoofdstuk beginnen met `spelers44-`. Een lege cel staat voor een ontbrekende of niet toepasselijke meting.',
  '## Beroepsmarkt, leeftijd en uitstroom');
 table('Opening|Prof en vrij|85+|90+|93+|95+|Top 10|Top 50|Club|U21|Beste vijf jr|Overige jr|Extern|Vrij',worldRows);

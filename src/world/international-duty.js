@@ -10,10 +10,18 @@ function needsPostponement(w,team){
  const left=team.roster.filter(p=>modWorldEmergency.playable(w,team,p)).length;
  return absent.length>0&&(left<5||absent.length>=3&&team.roster.slice(0,5).filter(p=>awayOnDuty(w,p)).length>=2);
 }
+// A jobless manager's navigation anchor is not an employer. Read only
+// the recipients' squads here. National selection always uses the full pool.
+function localPlayers45(w){
+ const clubs=new Set([w.club,w.employer22,w.owner21?.active]);
+ return [...clubs].filter(id=>modWorldDeals.controls42(w,id)&&w.teams[id]).flatMap(id=>{
+  const t=w.teams[id];return [...t.roster,...(t.intake14?.players||[])];
+ });
+}
 function prepareDuty(w){
  const messages=[];
  if(w.nationalCamp&&(w.nationalCamp.year!==w.year||w.day>w.nationalCamp.end)){
-  const own=w.teams[w.club],back=[...own.roster,...(own.intake14?.players||[])].filter(p=>w.nationalCamp.members[p.id]);
+  const back=localPlayers45(w).filter(p=>w.nationalCamp.members[p.id]);
   if(back.length)messages.push('Terug van interland · '+back.map(p=>p.name).join(', '));
   delete w.nationalCamp;
  }
@@ -30,7 +38,7 @@ function prepareDuty(w){
   // Keep the original order of available call-ups. Only actual registered
   // players may replace an absence or complete an initially short bench.
   const I=modWorldInternational,people=I.registered42(w);
-  const own=w.teams[w.club],members={};
+  const own=new Set(localPlayers45(w)),members={};
   let pool;
   for(const [id,ids] of Object.entries(camp.squads)){
    const code=id.slice(1),selected=new Set();
@@ -46,7 +54,7 @@ function prepareDuty(w){
    for(let i=0;i<9;i++){
     if(keep[i]){squad.push(ids[i]);continue}
     const previous=people.get(ids[i]),sub=options.shift();
-    const call=w.calls15?.[0],local=p=>p&&(own.roster.includes(p)||own.intake14?.players.includes(p));
+    const call=w.calls15?.[0],local=p=>own.has(p);
     if(call?.start===camp.start&&call.year===w.year){
      if(local(sub))call.players.push({id:sub.id,name:sub.name,nat:sub.nat,sub16:true});
      const old=previous&&call.players.find(q=>q.id?q.id===previous.id:q.name===previous.name&&q.nat===previous.nat);
@@ -75,8 +83,11 @@ function prepareDuty(w){
  }
  const reserves16={};
  w.nationalCamp={year:w.year,start,end,squads,members,reserves16,lastRecovery16:w.day};
- const club=w.teams[w.club],ours=[...club.roster,...(club.intake14?.players||[])].filter(p=>awayOnDuty(w,p));
- (w.calls15??=[]).unshift({year:w.year,aug16:!!w.aug16,start,end,players:ours.map(p=>({id:p.id,name:p.name,nat:p.nat}))});w.calls15=w.calls15.slice(0,12);
+ const ours=localPlayers45(w).filter(p=>awayOnDuty(w,p));
+ if(!w.unemployed20||w.owner21?.active){
+  (w.calls15??=[]).unshift({year:w.year,aug16:!!w.aug16,start,end,players:ours.map(p=>({id:p.id,name:p.name,nat:p.nat}))});
+  w.calls15=w.calls15.slice(0,12);
+ }
  if(ours.length)messages.push('Op interlandreis · '+ours.map(p=>p.name).join(', '));
  postpone44(w,end,messages);
  return messages;
@@ -92,9 +103,9 @@ function postpone44(w,end,messages){
   let day=end+2;
   while(w.fixtures.some(other=>other!==f&&Math.abs(other.day-day)<2&&[other.h,other.a].some(id=>ids.includes(id))))day++;
   f.originalDay??=f.day;f.day=day;f.postponedFor=affected.id;
-  if(ids.includes(w.club))messages.push('Competitieduel uitgesteld · '+affected.name+' mist internationals. Zie de nieuwe datum in je kalender.');
+  if(ids.some(id=>modWorldDeals.controls42(w,id)))messages.push('Competitieduel uitgesteld · '+affected.name+' mist internationals. Zie de nieuwe datum in je kalender.');
  }
 }
 
-return {awayOnDuty,needsPostponement,prepareDuty};
+return {awayOnDuty,localPlayers45,needsPostponement,prepareDuty};
 })();

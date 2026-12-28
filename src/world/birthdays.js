@@ -46,7 +46,10 @@ function birthdays(w,initial=false){
   if(age>p.age&&own&&!initial)messages.push(p.name+' is vandaag '+age+' geworden.');
   p.age=age;
  }
- for(const t of Object.values(w.teams))for(const p of t.roster)update(p,t.id===w.club);
+ for(const t of Object.values(w.teams)){
+  const own=modWorldDeals.controls42(w,t);
+  for(const p of t.roster)update(p,own);
+ }
  for(const t of Object.values(w.teams))if(t.intake14?.year===w.year)for(const p of t.intake14.players)update(p,false);
  for(const p of w.free)update(p,false);
  for(const n of Object.values(w.globe20?.nations||{}))for(const p of n.depth21||[])update(p,false);

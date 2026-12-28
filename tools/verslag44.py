@@ -53,6 +53,7 @@ def results():
  print('Oordeel',Counter(x['eind'] for x in prior),'mutaties',sum(x['eind']!=x['voor'] for x in prior))
  return prior,extra
 titles={
+ 'eerste-inzet45':'Eerste contract · verwachte en gespeelde minuten','uitstel-bewijs45':'Interlands · oproepen en verplaatste wedstrijden',
  'weekbesluit45':'Achterstallig loon · verkoop of wachten',
  'investeerders44':'Beleggers · aanbod, keuze en afdracht','veldverhuur44':'Gemeente · uren en netto veldhuur','fondsbalansen44':'Vermogen per fondsland',
  'tvmarkt44':'Vaste tv-rechten per land en niveau','tvboek44':'Tv-markt en Europese resultaten','tvafrekening44':'Vaste rechten en tegenprestatie per club',
@@ -145,12 +146,12 @@ def main():
  stats=[('wedstrijden met uitslag',sum(r['games'] for r in results10)),('clubboeken',sum(r['clubBooks'] for r in results10)),('faillissementen',sum(r['closures'] for r in results10)),('beoordeelde punten',len(checks)+len(extra))]
  chapters=[
  ('beleid','Clubbeleid',[data/'bestuur44.md',data/'bestuursproef44.md',data/'beleid-geld44.md',data/'beleid-markt44.md',data/'beleid-veld44.md']),
- ('financien','Geld en herstel',[data/'economie44.md',data/'weekbesluit45.md',data/'posten44.md',notes('fin')]),
+ ('financien','Geld en herstel',[data/'economie44.md',data/'weekbesluit45.md',data/'posten44.md',data/'slotgeld-na.md',notes('fin')]),
  ('financiering','Gemeente en beleggers',[data/'tvmarkt44.md',data/'tvboek44.md',data/'keuze-belegger.md',data/'financiering44.md']),
  ('krediet','Krediet',[data/'krediet-na.md',data/'banktoets44.md', (docs/'44/prioriteit-krediet.md').read_text().split('## Rekenproef')[-1].join(['## Rekenproef',''])]),
  ('loopbanen','Clubontwikkeling',[data/'loopbanen44.md',data/'clubs-na.md']),
- ('markt','Transfers',[data/'markt44.md',data/'marktgevolgen44.md',data/'biedhistorie44.md',docs/'44/huurweging.md',notes('markt')]),
- ('generaties','Spelers',[data/'spelers44.md',data/'opvolgers44.md',data/'jeugdherhaling44.md',docs/'44/minutenraming.md',notes('spelers')]),
+ ('markt','Transfers',[data/'markt44.md',data/'marktgevolgen44.md',data/'biedhistorie44.md',data/'marktbesluiten45.md',docs/'44/huurweging.md',notes('markt')]),
+ ('generaties','Spelers',[data/'spelers44.md',data/'opvolgers44.md',data/'jeugdherhaling44.md',data/'spelers-verdieping45.md',docs/'44/minutenraming.md',notes('spelers')]),
  ('wedstrijden','Competities',[data/'competitie-na.md',data/'plaatsenboek44.md',docs/'44/bekertickets.md',data/'duels44.md']),
  ('bediening','Spelen en beheren',[data/'bediening-na.md',docs/'keuzes-2.44.md',data/'prestaties44.md']),
  ('grenzen','Spelregels',[docs/'grenzen-2.44.md',docs/'44/aanvullend.md']),

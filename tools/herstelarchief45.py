@@ -6,16 +6,17 @@ repo=Path(__file__).resolve().parents[1]
 restore=repo/'tools'/'herstelpunten45.mjs'
 def digest(path):
  with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
-def pack(src,cache,year):
+def pack(src,cache,year,*,stopped=False):
  cache.mkdir(exist_ok=True,parents=True)
  names=sorted(src.glob(f'before-{year}-*.v8.gz'),key=lambda f:(int(f.name.split('-')[2].split('.')[0]),'close' in f.name))
- assert len(names)==52 and (src/f'after-{year}.v8').exists()
+ if stopped:assert names and src.parent.name.startswith('poging')
+ else:assert len(names)==52 and (src/f'after-{year}.v8').exists()
  index=cache/f'S{year}.json'
  data=cache/f'S{year}.v8.zst'
  sums={f.name:digest(f) for f in names}
  if data.exists() and index.exists():
   book=json.loads(index.read_text())
-  if book['series']==digest(data) and book['tool']==digest(restore) and {e['file']:e['gzip'] for e in book['items']}==sums:return index,data
+  if book.get('stopped',False)==stopped and book['series']==digest(data) and book['tool']==digest(restore) and {e['file']:e['gzip'] for e in book['items']}==sums:return index,data
  with tempfile.TemporaryDirectory(dir=cache) as tmp:
   z=Path(tmp)/data.name
   out=Path(tmp)/index.name
@@ -27,7 +28,7 @@ def pack(src,cache,year):
      p.stdin.write(raw)
      rows.append(dict(file=f.name,size=len(raw),raw=hashlib.sha256(raw).hexdigest(),gzip=sums[f.name]))
    assert p.wait()==0
-  out.write_text(json.dumps(dict(year=year,items=rows,series=digest(z),tool=digest(restore)),indent=1))
+  out.write_text(json.dumps(dict(year=year,stopped=stopped,items=rows,series=digest(z),tool=digest(restore)),indent=1))
   subprocess.run(['node',restore,out,'--check'],check=True)
   z.replace(data)
   out.replace(index)

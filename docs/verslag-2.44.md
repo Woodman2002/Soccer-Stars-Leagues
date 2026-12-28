@@ -1,4 +1,4 @@
-# Herkomst en controle van Soccer Stars Leagues 2.45.1
+# Herkomst en controle van Soccer Stars Leagues 2.45.2
 
 [Zelf beslissen in het spel](keuzes-2.44.md) beschrijft de spelerskant. Deze tekst is bedoeld voor iemand die bedragen, beslissingen of de overdracht wil nalopen.
 
@@ -12,7 +12,9 @@ Op verzoek is de eerdere speelbare versie 2.44 op `804c5a1` afzonderlijk op GitH
 
 Poging acht sloot S1 af en bereikte in het opgeslagen dagboek S2 dag 28. Bij de analyse van S1 bleek dat St. Pauli na de laatste speelronde nog rekening kon houden met de kampioenspremie. De wijzigingen in 2.45.1 betreffen de premie, de overige al bekende verplichtingen, de vooraf vastgelegde trainersopdracht en de weergave van de jaarprognose. De [vergelijkingen X71 tot en met X77](44/aanvullend.md) verwijzen naar de bewaarde begrotingen en bedragen. De bijbehorende proeven staan in `tests/eindstand45.test.mjs`, `tools/slotposten45.mjs` en in de map `controles/plaatsgeld` van de controlebestanden.
 
-De test start nadat alle uitvoerbare controles op de nieuwe installatie zijn afgerond en `main` op GitHub en de lokale geteste revisie dezelfde commit hebben. De controle staat in `controles/github-start.txt`. Geen van de acht gestopte pogingen levert een stand, speler of uitslag aan een latere carrière.
+Poging negen op bc06e89 bereikte de opening van seizoen 3. De controle op de opgeslagen gegevens wees een bouwproject van Famalicão af. De 4.521 uitslagen van die versie blijven afzonderlijk bewaard. In 2.45.2 zijn de bouwrij en de herkenning van een eerder geannuleerde slotopdracht bij import hersteld. De [aanvullende bevindingen](44/aanvullend.md) behandelen ook de controle van de trainersafspraken, de begroting bij huur en de meldingen voor werkloze trainers. De oude jaarafsluitingen zijn op kopieën opnieuw doorgerekend met tools/slotbouw45.mjs. De oorspronkelijke ongeldige opening is als back-up in Chromium geladen met tests/bouwrij45.py.
+
+De test start nadat alle uitvoerbare controles op de nieuwe installatie zijn afgerond en `main` op GitHub en de lokale geteste revisie dezelfde commit hebben. De controle staat in `controles/github-start.txt`. Geen van de negen gestopte pogingen levert een stand, speler of uitslag aan een latere carrière.
 
 ## Vóór de eindproef
 
@@ -88,7 +90,7 @@ for y in {1..10}; do
 done
 python3 tools/biedhistorie44.py
 python3 tools/verslag44.py
-python3 tools/rapporttest44.py ../Soccer-Stars-Leagues-2.45.1-Onderzoek.html
+python3 tools/rapporttest44.py ../Soccer-Stars-Leagues-2.45.2-Onderzoek.html
 ```
 
 Voor de zelfstandige HTML-uitgave gebruikt het project Python, Pandoc en de sjablonen in `tools/verslag44.*`. Het resultaat kan lokaal worden geopend. CSV-bestanden gebruiken een puntkomma als scheidingsteken. Afzonderlijke tabellen worden pas bij openen door de browser uitgepakt. De mobiele controle gebruikt Chromium en Playwright met aanraakbediening.

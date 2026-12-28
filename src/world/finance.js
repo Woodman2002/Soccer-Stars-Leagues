@@ -485,11 +485,22 @@ function balance9(w,t){
   if(x.to===t.id)due+=x.amount;
   if(x.from===t.id&&!x.estate22)claim+=x.amount
  }
- for(const {loan:l} of t.roster){
+ for(const p of t.roster){
+  const l=p.loan;
   if(l?.must28)due+=modWorldLoans.due42(l);
-  else if(l?.purchase42)optional+=modWorldLoans.due42(l);
+  else if(l?.purchase42){
+   if(missedPurchase45(w,p,t))claim+=l.purchase42.advance||0;
+   else optional+=modWorldLoans.due42(l);
+  }
  }
- for(const {loan:l} of modWorldLoans.onLoan22(w,t))if(l.must28)claim+=l.option-(l.purchase42?.advance||0);
+ for(const p of modWorldLoans.onLoan22(w,t)){
+  const l=p.loan;
+  if(l.must28)claim+=l.option-(l.purchase42?.advance||0);
+  else if(l.purchase42?.advance){
+   if(missedPurchase45(w,p))due+=l.purchase42.advance;
+   else optional+=l.purchase42.advance;
+  }
+ }
  const ground=modWorldFacilities;
  let buildings=0;
  for(const k of Object.keys(ground.buildings)){
@@ -1589,22 +1600,42 @@ function staffCost45(w,t){
  return Math.round(marketIncome(w,t)*(.008+t.manager*.000067));
 }
 const heldLoan45=l=>!!(l&&!l.outside42&&(l.must28||l.purchase42));
+// A published finish is retained in clubSeasonRecords, even when the
+// licence hearing later changes the division. A promotion or European
+// berth, unlike a missed title, is not decided by this table alone.
+function missedPurchase45(w,p,tenant){
+ if(p.loan?.must28||p.loan?.purchase42?.trigger!=='title')return false;
+ const hint=w.teams[p.mood17?.club];
+ const t=tenant||(hint?.roster.includes(p)?hint:Object.values(w.teams).find(c=>c.roster.includes(p)));
+ const tiers=t&&w.pyramid?.[t.country];
+ return !!tiers&&[0,1,2,3].some(i=>tiers[i]?.indexOf(t.id)>0);
+}
 // Ordinary loans return before overhead is charged. Conditional purchases
 // are resolved after licensing, so the borrower still has the player.
 function closingSquad45(w,t,title){
  const book=modWorldMarket.commitments14(w,t);
- let size=book.incoming.length-book.outgoing.length,bonuses=0;
+ let size=book.incoming.length-book.outgoing.length,bonuses=0,loanRisk45=0,repay45=0;
  const departing=title&&book.outgoing.length?new Set(book.outgoing.map(x=>x.id)):null;
  for(const p of t.roster){
   if(p.coverSlot!=null)continue;
   if(!p.loan||heldLoan45(p.loan))size++;
   if(title&&!p.loan&&!departing?.has(p.id))bonuses+=p.terms20?.title28||0;
  }
- for(const p of modWorldLoans.onLoan22(w,t))if(!heldLoan45(p.loan)){
-  size++;if(title)bonuses+=p.terms20?.title28||0;
+ for(const p of modWorldLoans.onLoan22(w,t)){
+  const l=p.loan;
+  if(l.must28)continue;
+  const bonus=title?p.terms20?.title28||0:0,advance=l.purchase42?.advance||0;
+  if(!heldLoan45(l))size++;
+  else if(!missedPurchase45(w,p)){
+   // The old deal can still apply after resolve42. A failed purchase
+   // also returns the advance, but the escrow never reached the seller.
+   loanRisk45+=bonus+advance;
+   continue;
+  }
+  bonuses+=bonus;repay45+=advance;
  }
  if(title)for(const x of book.incoming)bonuses+=x.options20?.title28||0;
- return {size,bonuses};
+ return {size,bonuses,loanRisk45,repay45};
 }
 function coachAwards45(w,t,place){
  const c=contract11(w,t);
@@ -1619,11 +1650,17 @@ function budgetForecast(w,t){
  const {payroll:current,weekly}=playerCost11(w,t,1,true);
  // Separate the end-of-year estimate from what is safe to spend today.
  let after=t.deposits14?.reduce((s,x)=>s+52*x.weekly*(1-modWorldDeals.portion11(w,x.start)),0)||0;
- let released=0,proceeds=0,purchases=0;
+ let released=0,proceeds=0,purchases=0,returned45=0;
  const remainingWeeks=52*(1-modWorldDeals.portion11(w,modWorldLoans.optionDay14(w)));
  for(const p of t.roster){
   const l=p.loan;
-  if(!l?.must28)continue;
+  if(!l?.must28){
+   if(l?.purchase42&&missedPurchase45(w,p,t)){
+    proceeds+=modWorldLoans.deposit42(l);
+    returned45+=l.purchase42.advance||0;
+   }
+   continue;
+  }
   purchases+=modWorldLoans.due42(l)-(l.purchase42?.later||0);
   const delta=remainingWeeks*(l.agreed17.weekly-wage(p)*l.share);
   if(delta>0)after+=delta;else released-=delta;
@@ -1648,7 +1685,7 @@ function budgetForecast(w,t){
  // inform the scenarios, never the budget or an earlier salary run.
  const place=finalPlace45(w,t);
  const title45=place===1;
- const {size,bonuses}=closingSquad45(w,t,title45);
+ const {size,bonuses,loanRisk45,repay45}=closingSquad45(w,t,title45);
  const bonuses45=closed11(w,t)?0:bonuses+coachAwards45(w,t,place);
  const refund45=passes45(w,t).refund;
  const estimate=settlement(w,t,place?{place}:null,1,false,size);
@@ -1662,14 +1699,16 @@ function budgetForecast(w,t){
  const sponsorPaid11=paidSponsor11(w,t);
  const commercial=b?sponsor9(w,t)-sponsorPaid11-staffCost45(w,t)-modWorldDeals.managerCost21(w,t)-(t.salaryDue22||0):0;
  const financing=-charges10(w,t).service;
- const instalments=(w.globe20?.bills||[]).reduce((s,x)=>s+(x.year===w.year&&(!x.conditional||w.teams[x.to]?.division<x.base)?x.amount*((x.from===t.id)-(x.to===t.id)):0),0);
+ // Contractual refunds settle with the transfer, never as early wage
+ // cover. A deposit returns from escrow, an advance from the other club.
+ const instalments=returned45-repay45+(w.globe20?.bills||[]).reduce((s,x)=>s+(x.year===w.year&&(!x.conditional||w.teams[x.to]?.division<x.base)?x.amount*((x.from===t.id)-(x.to===t.id)):0),0);
  const fixed11=paidIncome11(w,t);
  const closing=closed11(w,t)?t.cash:round9(t.cash-licence-bonuses45-refund45+commercial+financing+instalments+proceeds-purchases+income-fixed11+merit-remaining11-operations-maintenance-interest);
- const prudent29=closed11(w,t)?t.cash:round9(closing-proceeds-(protected29-remaining11));
+ const prudent29=closed11(w,t)?t.cash:round9(closing-proceeds-returned45-(protected29-remaining11));
  // Quote the future weekly commitment separately. Nothing from a
  // summer arrival is owed out of this year's remaining wages.
  const summer42=summerWeekly42(w,t);
- return {payroll,rawPay45,weekly,wageAid42,summer42,bonuses45,title45,refund45,closingSize45:size,committed14:committed14(t)+summer42,futureCost14,proceeds,purchases,prudent29,protected29,remaining11,commercial,sponsorPaid11,financing,instalments,licence,income,fixed11,operations,planned37,maintenance,interest,merit,closing};
+ return {payroll,rawPay45,weekly,wageAid42,summer42,bonuses45,title45,refund45,loanRisk45,repay45,closingSize45:size,committed14:committed14(t)+summer42,futureCost14,proceeds,purchases,prudent29,protected29,remaining11,commercial,sponsorPaid11,financing,instalments,licence,income,fixed11,operations,planned37,maintenance,interest,merit,closing};
 }
 
 // Amounts are in thousands of euros. Group & semi-final bonuses reward
@@ -2632,7 +2671,7 @@ function commitment42(w,t,p=null,terms={},budget,through43=1){
  let backing=free+loanBills-nextBills,earmarked=nextBills;
  let warning='',reason='';
  const loans=options=>options.filter(l=>l.purchase42).reduce((n,l)=>n+conditionalCost(l),0);
- const options=t.roster.filter(q=>q.id!==p?.id&&q.loan?.option!=null&&!q.loan.must28).map(q=>q.loan);
+ const options=t.roster.filter(q=>q.id!==p?.id&&q.loan?.option!=null&&!q.loan.must28&&!missedPurchase45(w,q,t)).map(q=>q.loan);
  if(terms.loan&&terms.option!=null&&!terms.must28)options.push({...terms,agreed17:terms});
  const addOns=c=>c?(c.title28||0)+(c.europe28||0)+(c.promotion||0):0;
  const currentAddOns=c=>addOns(c)-(outlook.award45.settled?c?.title28||0:0);
@@ -2674,7 +2713,8 @@ function commitment42(w,t,p=null,terms={},budget,through43=1){
   const payroll=round9(b.remaining11+charge),instalments=invoices.get(0)||0;
   const sponsor=variableSponsor45(w,t);
   const aid=payrollShare42(w,t,1,b.payroll+charge)-(b.wageAid42||0);
-  const base=round9(b.closing-b.instalments-b.proceeds-b.merit-sponsor-charge-titleCost-overhead-upfront-loanDue+aid-interest44);
+  // Remove incoming terms without cancelling an advance we must repay.
+  const base=round9(b.closing-b.instalments-(b.repay45||0)-b.proceeds-b.merit-sponsor-charge-titleCost-overhead-upfront-loanDue+aid-interest44);
   const income=b.income+aid-b.fixed11+Math.max(0,sponsor9(w,t)-sponsor-b.sponsorPaid11);
   const booked=outlook.entry,gates=gatePlan41(w,t,true);
   // If signing this particular player makes an open, pending entry
@@ -2688,8 +2728,8 @@ function commitment42(w,t,p=null,terms={},budget,through43=1){
   downside=round9(base+booked+closingIncome42(w,t,0,gates)+outlook.award45.low-instalments);
   const total=round9(today+income-base);
   rows.push({year:w.year,income:round9(income+ordinary),payroll,fixed:round9(total-payroll),instalments,
-   conditional:loans(options)+(conditional.get(0)||0)+t.roster.concat(modWorldLoans.onLoan22(w,t)).reduce((v,q)=>
-     v+(q.loan&&q.loan.owner!==t.id||q.id===p?.id?0:currentAddOns(q.terms20)),0)+
+   conditional:loans(options)+(b.loanRisk45||0)+(conditional.get(0)||0)+t.roster.concat(modWorldLoans.onLoan22(w,t)).reduce((v,q)=>
+     v+(q.loan&&(q.loan.owner!==t.id||q.loan.must28)||q.id===p?.id?0:currentAddOns(q.terms20)),0)+
      (terms.group44?terms.group44.reduce((n,x)=>n+currentAddOns(x.options20),0):terms.loan||terms.summer42?0:currentAddOns(terms.options20)),
    option:options.reduce((sum,l)=>sum+(l.purchase42?0:l.option),0),cash,downside,upside,remaining:true});
   if(entry)rows[0].registration42=entry;

@@ -46,10 +46,36 @@ async function unpack20(w){
  delete w.packed20;return w
 }
 
+// Up to 2.45.1, a cancellation during the annual hearing could leave
+// an obsolete queue entry. Require both the paid project and the logged
+// closing-day cancellation. Never recreate jobs or replay a refund.
+function restoreQueue45(w){
+ const q=w?.buildQueue;
+ if(w?.v!==1||!w.teams||!Array.isArray(q)||!q.length||new Set(q).size!==q.length||
+    !Number.isInteger(w.year)||w.year<2||w.custom)return;
+ for(const id of [...q]){
+  if(typeof id!=='string'||!Object.hasOwn(w.teams,id))continue;
+  const t=w.teams[id],events=t?.site37?.history;
+  if(t?.id!==id||t.construction!=null||t.parallel37!=null||!Array.isArray(events)||!Array.isArray(t.projects9))continue;
+  const logged=events.some(x=>{
+   if(!Array.isArray(x)||x[2]!=='cancel'||!Number.isInteger(x[0]))return false;
+   // An older August calendar can have closed in the next civil year.
+   const year=new Date(x[0]*86400000).getUTCFullYear()-2025;
+   const august={year:w.lastAug16,aug16:true};
+   const closed=w.lastAug16===year-1&&[172,320].includes(x[0]-epoch16(august)/86400000)
+    ?year-1:x[0]===epoch16({year})/86400000+172?year:0;
+   if(!(closed>=1&&closed<w.year))return false;
+   return t.projects9.some(b=>Array.isArray(b)&&b[2]===x[1]&&Number.isInteger(b[0])&&
+    b[0]>=1&&b[0]<=closed&&Number.isFinite(b[4])&&b[4]>0&&b[4]>=x[4]);
+  });
+  if(logged)modWorldFacilities.dequeue45(w,t);
+ }
+}
 // Build 9 could keep a restarted club in liquidation if it had signed
 // fewer than five players. Restore only this known legacy case. No cash
 // is paid on load. The existing journal remains the source of the payable.
 function restartSave10(w){
+ restoreQueue45(w);
  if(w?.v!==1||!w.teams||!Array.isArray(w.estates22))return w;
  for(const t of Object.values(w.teams)){
   if(t?.insolvent22!==true||t.pending22!==true||t.founded21||t.bridge22||t.division!==4||
@@ -838,5 +864,5 @@ async function download(data,filename){
  a.href=url;a.download=filename+(blob.type==='application/gzip'?'.gz':'');a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 
-return {backupFile,deleteWorld,download,importBackup,keys,put,read,readBackupFile,remove,saveWorld,validWorld};
+return {restoreQueue45,backupFile,deleteWorld,download,importBackup,keys,put,read,readBackupFile,remove,saveWorld,validWorld};
 })();

@@ -13,7 +13,11 @@ const {year,items}=info;
 assert(Number.isInteger(year)&&year>0&&year<=10);
 const expected=[...Array.from({length:27},(_,i)=>i),...Array.from({length:21},(_,i)=>28+i*7),86,164,172,'172-close'];
 assert.equal(expected.length,52);
-assert.deepEqual(items.map(x=>x.file).sort(),expected.map(d=>'before-'+year+'-'+d+'.v8.gz').sort());
+const all=expected.map(d=>'before-'+year+'-'+d+'.v8.gz');
+const names=items.map(x=>x.file);
+if(info.stopped===true){
+ assert(names.length>0&&new Set(names).size===names.length&&names.every(s=>all.includes(s)));
+}else assert.deepEqual(names.sort(),all.sort());
 if(output!=='--check')mkdirSync(output,{recursive:true});
 const zstd=createZstdDecompress({params:{[constants.ZSTD_d_windowLogMax]:28}});
 const stream=compose(createReadStream(join(dir,'S'+year+'.v8.zst')),zstd);

@@ -94,7 +94,7 @@ function board20(w,t,reason){
   (t.boards20??=[]).unshift([prev.year,prev.name,vision20(prev),w.year,reason,t.owner20]);
   const text=t.name+' · '+b.name+' volgt '+prev.name+' op. '+reason+' · '+vision20(b)+'.';
   news20(w,'Bestuur',text,t.id);
-  if(w.club===t.id)modWorldMarket.note(w,'Bestuur · '+text+' De lopende afspraken blijven geldig.')
+  if(controls42(w,t))modWorldMarket.note(w,'Bestuur · '+text+' De lopende afspraken blijven geldig.')
  }
  b.until=w.year+3+Math.floor(roll20(w,id+'term')*6);t.board20=b;return b
 }
@@ -941,7 +941,7 @@ function develop12(w,t,p){
  (p.development??=[]).push(row);
  p.potential=estimate12(p,t);
  l.peak=Math.max(l.peak||0,after);
- if(t?.id===w.club&&before!==after)modWorldMarket.note(w,p.name+' · seizoensontwikkeling '+before+' → '+after);
+ if(controls42(w,t)&&before!==after)modWorldMarket.note(w,p.name+' · seizoensontwikkeling '+before+' → '+after);
  // Carryover from an injury is accounted for in summer(), after this step.
  l.lost=0;l.form=(l.form||0)*.38;
  if(p.rel21?.learning)p.rel21.learning=Math.round(p.rel21.learning*.4);
@@ -3194,21 +3194,70 @@ function councilDay24(w,t){
  }
  a.talks.length=Math.min(10,a.talks.length);
 }
-function closeCouncil24(w,t){
+const cashPledge45='Bij ‘Kas bewaken’ moet na de jaarafrekening minstens € 0 overblijven. We trekken het loon af dat de club al had moeten betalen aan spelers en trainers.';
+const treasury45=p=>p.key==='solvency'||p.key==='reserve'||p.key==='wages';
+// The decision to appoint or release a coach precedes the final cash
+// settlement. Keep that meeting separate from the promise made to the
+// outgoing board. These callbacks only live inside newSeason.
+function councilScore45(w,t,a,user,points,weight,pending,closing){
+ const id=t.id,manager=t.boss20.id,chair=t.board20.name,year=w.year;
+ const base=(a.trust[id]||0)*.62;
+ let done=false;
+ function finish(){
+  if(done)return;
+  done=true;
+  for(const p of pending){
+   // Liquidation may already have retired the manager's contract and
+   // promises. Never reward a funding injection into its successor.
+   if(p.result)continue;
+   if(t.insolvent22||t.withdrawn22===year||t.licence?.action==='bankrupt'&&t.licence.year===year+1){
+    p.result='Vervallen bij faillissement';continue;
+   }
+   const b=t.ledger;
+   if(b?.year!==year||!Number.isFinite(b.closing))throw Error('Ontbrekende jaarafrekening bij kasafspraak');
+   // The book already includes all cash payments. Count only the
+   // unpaid, matured remainder, not pending settlement proposals.
+   const due=modWorldCoachFinance.arrears45(w,t);
+   const cash=modWorldFinance.round9(b.closing),net=modWorldFinance.round9(cash-due),ok=net>=p.value;
+   p.result=ok?'Nagekomen':'Gemist';points+=ok?2:-3;
+   p.closing45={cash,due,net};
+   if(user){
+    const money=modWorldMarket.cash;
+    modWorldMarket.note(w,t.name+' · Kasafspraak '+(ok?'nagekomen':'gemist')+'. Eindsaldo '+money(cash)+
+     (due?', openstaand loon '+money(due)+', over '+money(net):'')+'.');
+   }
+  }
+  if(user&&points)hall32.link(w,manager,'b',id+'|'+chair,Math.sign(points)*3,points>0?'Bestuursafspraken nagekomen':'Bestuursafspraken gemist',false,points);
+  a.trust[id]=bound20(Math.round(user?base+points+weight:base+(points+weight)),-12,10);
+ }
+ if(pending.length)closing.push(finish);else finish();
+}
+function closeCouncil24(w,t,closing=[]){
  const a=t.council24;
- if(!a||a.manager!==t.boss20?.id||t.boss20.id==='me'||!t.board20||t.insolvent22||t.pending22||!t.roster.length)return;
- let points=0;
- const active=a.promises.filter(p=>!p.result);
- if(active.length){
+ if(!a)return;
+ if(a.manager!==t.boss20?.id){
+  for(const p of a.promises||[])if(!p.result&&treasury45(p))p.result='Einde dienstverband';
+  return;
+ }
+ if(t.boss20.id==='me'||!t.board20||t.insolvent22)return;
+ const active=a.promises.filter(p=>!p.result),pending=[];
+ let points=0,weight=0;
+ if(t.pending22||!t.roster.length){
+  // A missing fixture list supplies no sporting score, but this club
+  // still closes its books and owes its current staff their pay.
+  for(const p of active)if(treasury45(p)&&p.until<=w.year)pending.push(p);
+  if(!pending.length)return;
+ }else if(active.length){
   const r=modWorldBoard.boardReport(boardScope24(w,t));
   for(const p of active){
    if(p.until>w.year){if(p.key==='project')p.carried=(p.carried||0)+r.plan.count;continue}
-   const ok=p.key==='project'?r.plan.count+(p.carried||0)>=p.value:p.key==='solvency'?modWorldFinance.budgetForecast(w,t).closing>=p.value:r.goals[0].met;
+   if(treasury45(p)){pending.push(p);continue}
+   const ok=p.key==='project'?r.plan.count+(p.carried||0)>=p.value:r.goals[0].met;
    p.result=ok?'Nagekomen':'Gemist';points+=ok?2:-3;
   }
-  points+=(r.trust-50)*.07;
+  weight=(r.trust-50)*.07;
  }
- a.trust[t.id]=bound20(Math.round((a.trust[t.id]||0)*.62+points),-12,10);
+ councilScore45(w,t,a,false,points,weight,pending,closing);
  a.extra={};a.promises=a.promises.filter(p=>!p.result||p.until===w.year);
 }
 const topics21={results:"Resultaten",expectations:"Seizoensdoelen",squadPlan:"Selectiebeleid",cooperation:"Samenwerking",futurePlan:"Mijn toekomst",reserve:'Transferbudget',wages:'Salarisruimte',assistant:'Scoutingassistent',training:'Trainingsveld',scouting:'Scoutingcentrum',academy:'Jeugdopleiding',medical:'Medische post',stand:'Stadion',commerce:'Commerciële ruimte',retain:'Sleutelspeler houden',solvency:'Financieel herstel',goal:'Doel bijstellen',project:'Jeugdproject',mandate:'Meer zeggenschap',policy:'Beleid ter discussie'};
@@ -3228,7 +3277,7 @@ function mandate21(w,source){
  const a=private21(w),c=a.contract;
  if(!c||c.club!==w.club||w.unemployed20||!source)return;
  const t=w.teams[w.club],r=modWorldBoard.boardReport(w);
- if(c.policy==='kas bewaken')promise21(w,'solvency','Sluit af met een niet-negatieve kas',0);
+ if(c.policy==='kas bewaken')promise21(w,'solvency','Houd bij de jaarafrekening minstens € 0 over na aftrek van opeisbaar, onbetaald loon',0);
  if(c.plan==='jeugd'&&t.roster.some(p=>p.age<=21))promise21(w,'project','Geef jeugdspelers samen vijf officiële speelbeurten',5);
  const rank=c.target==='stap hoger'&&modWorldBoard.higherRank45(w,t);
  if(rank)promise21(w,'goal',rank===1?'Word kampioen':'Eindig bij de beste '+rank,rank);
@@ -3238,7 +3287,7 @@ function mandate21(w,source){
   a.extra??={};a.extra.reserve={year:w.year,club:t.id,value:.065}
  }
 }
-function settlementCareer21(w,reason,destination){
+function settlementCareer21(w,reason,destination,closing=[]){
  const a=syncCareer21(w),old=w.teams[w.club],c=a.contract;
  if(a.settled===w.year)return;
  a.settled=w.year;
@@ -3257,6 +3306,7 @@ function settlementCareer21(w,reason,destination){
  }
  if(c){
   const report=modWorldBoard.boardReport(w),club=w.club,until=c.until;
+  const pending=[];
   let points=0;
   for(const p of a.promises){
    if(p.result||p.club!==club)continue;
@@ -3264,14 +3314,13 @@ function settlementCareer21(w,reason,destination){
     if(p.key==='project')p.carried=(p.carried||0)+report.plan.count;
     continue
    }
-   const met=p.key==='reserve'||p.key==='wages'||p.key==='solvency'?modWorldFinance.budgetForecast(w,old).closing>=p.value:
-    p.key==='project'?report.plan.count+(p.carried||0)>=p.value:p.key==='retain'?old.roster.some(x=>x.id===p.value&&x.contract>1):
+   if(treasury45(p)&&p.until<=w.year){pending.push(p);continue}
+   const met=p.key==='project'?report.plan.count+(p.carried||0)>=p.value:p.key==='retain'?old.roster.some(x=>x.id===p.value&&x.contract>1):
     p.key==='goal'?report.rank<=p.value:p.key==='new'?old.roster.some(x=>!p.value.includes(x.id)):report.goals[0].met;
    const early=p.until>w.year;p.result=early?'Overgedragen':met?'Nagekomen':'Gemist';
    points+=early?0:met?2:-3
   }
-  if(points)hall32.link(w,old.boss20.id,'b',club+'|'+old.board20.name,Math.sign(points)*3,points>0?'Bestuursafspraken nagekomen':'Bestuursafspraken gemist',false,points);
-  a.trust[club]=bound20(Math.round((a.trust[club]||0)*.62+points+(report.trust-50)*.07),-12,10);
+  councilScore45(w,old,a,true,points,(report.trust-50)*.07,pending,closing);
   if(reason&&a.next?.club===club){
    modWorldCoachFinance.exit(w,old,a.next);
    a.contracts.unshift({...a.next,ended:w.year,reason:'Ontslag vóór verlenging'});
@@ -3416,7 +3465,7 @@ function askChair21(w,key,player='',accept=false,scheduled=false,request37=null)
     if(plan.room<=spend&&alt.cost<=f.closing&&(!alt.add||plan.cover>0&&(tight||plan.cover>review.cover))){
      const what=alt.add?alt.add.toLocaleString('nl-NL')+' extra plaatsen':G.works[altType].toLowerCase();
      return record('Tegenvoorstel',(tight?'We houden geld vrij voor de selectie.':review.reason)+
-      ' We stellen '+what+' voor. Dat kost '+money(alt.cost)+' en duurt '+alt.days+' dagen. Dit kan als je toezegt zonder kastekort af te sluiten.',
+      ' We stellen '+what+' voor. Dat kost '+money(alt.cost)+' en duurt '+alt.days+' dagen. We vragen je de kas te bewaken. '+cashPledge45,
       {alternative37:{type:altType,cost:alt.cost,target:alt.target,add:alt.add,argument}});
     }
    }
@@ -3447,7 +3496,7 @@ function askChair21(w,key,player='',accept=false,scheduled=false,request37=null)
   if(score< -6)return outcome(r.trust<43?'We willen eerst betere resultaten zien.':focus<.35?'Dit past niet bij onze huidige koers.':'De financiële ruimte is onvoldoende.');
   if(score<0&&!scheduled&&!accept&&w.day<end16(w)-6)return record('Uitgesteld','De directie bespreekt dit over vijf dagen opnieuw.',{due:w.day+5});
  }
- if(score<7&&!accept&&['wages','reserve','mandate','project'].includes(key))return record('Tegenvoorstel','We willen dit doen als je het seizoen met een niet-negatieve kas afsluit.');
+ if(score<7&&!accept&&['wages','reserve','mandate','project'].includes(key))return record('Tegenvoorstel','We willen dit doen als je de kas bewaakt. '+cashPledge45);
  if(key==='project'&&w.fixtures.filter(f=>!f.sc&&f.type!=='friendly'&&[f.h,f.a].includes(t.id)).length<6)return outcome('Te weinig duels voor een volledig jeugdtraject.');
  if(key==='project'&&!t.roster.some(p=>p.age<=21))return outcome('Er is nog geen geschikte jeugdspeler.');
  if(key==='goal'){
@@ -3463,17 +3512,17 @@ function askChair21(w,key,player='',accept=false,scheduled=false,request37=null)
  if(key==='assistant')post20(t,'staff20',-cost);
  if(key==='retain')promise21(w,key,'Verleng met '+playerObj?.name+' en houd hem bij de club',player);
  if(key==='project')promise21(w,key,'Minstens zes officiële speelbeurten voor de jeugd in twee seizoenen',6,2);
- if(key==='solvency'||accept)promise21(w,'solvency','Sluit af met een niet-negatieve kas',0);
+ if(key==='solvency'||accept)promise21(w,'solvency','Houd bij de jaarafrekening minstens € 0 over na aftrek van opeisbaar, onbetaald loon',0);
  if(key==='mandate'&&!accept)promise21(w,'target','Haal het primaire bestuursdoel',1);
  if(key==='policy'&&!a.invite)a.invite={year:w.year,day:w.day,topic:'policy',text:'Welke koers wil je met ons inslaan?'};
  extra[key]={year:w.year,club:t.id,value:key==='wages'?.09:key==='reserve'?.13:key==='retain'?player:1};
  if(ask){
-  const basis=accept?'Dan verwachten we dat je aan het eind van het seizoen niet rood staat.':review.commercial&&review.cover<1?'We willen vooruitlopen op groei.':'';
+  const basis=accept?'De afspraak over de kas geldt ook voor dit voorstel.':review.commercial&&review.cover<1?'We willen vooruitlopen op groei.':'';
   const plan=ask.add?'voor '+ask.add.toLocaleString('nl-NL')+' extra plaatsen':kind==='upgrade'?'voor niveau '+ask.target:'voor het herstel';
   return record('Akkoord',review.reason+(basis?' '+basis:'')+' We reserveren '+money(cost)+' '+plan+'. Het werk begint vandaag.');
  }
  return record('Akkoord',{
- reserve:'Er mag meer uit de kas naar aanwinsten. De kas zelf verandert niet.',wages:'Een groter deel van de reserve mag toekomstige lonen dekken.',assistant:'De assistent verkort de resterende scoutingopdrachten dit seizoen.',retain:'We reserveren extra loonruimte voor '+playerObj?.name+'. Doe zelf een verlengingsvoorstel.',mandate:'Je krijgt dit jaar meer ruimte voor aanwinsten.',project:'Jeugd krijgt voorrang. We evalueren de speelbeurten bij de jaarafsluiting.',solvency:'We reserveren meer kasgeld en sturen aan op een sluitende begroting.',policy:'Leg ons een alternatieve koers voor.',goal:t.assignment.goals[0].label
+ reserve:'Er mag meer uit de kas naar aanwinsten. De kas zelf verandert niet.',wages:'Een groter deel van de reserve mag toekomstige lonen dekken.',assistant:'De assistent verkort de resterende scoutingopdrachten dit seizoen.',retain:'We reserveren extra loonruimte voor '+playerObj?.name+'. Doe zelf een verlengingsvoorstel.',mandate:'Je krijgt dit jaar meer ruimte voor aanwinsten.',project:'Jeugd krijgt voorrang. We evalueren de speelbeurten bij de jaarafsluiting.',solvency:'We reserveren meer kasgeld. Je kasafspraak staat bij het overleg.',policy:'Leg ons een alternatieve koers voor.',goal:t.assignment.goals[0].label
  }[key]||'Opgenomen in de afspraken.')
 }
 function checkChair21(w,report){
@@ -4680,8 +4729,8 @@ function track17(w,t,p,fraction,minutes,started=false,injuredInMatch=false){
    const kept=a.total>=Math.max(1,3*target*.85);
    if(kept){m.run=0;m.state=0;if(!m.departure42)delete m.request}else{m.state=3;m.run=12;departure42(w,t,p,'Gemiste speeltijdafspraak');m.request='Transfer'}
    if(p.life20)p.life20.trust=bound20(p.life20.trust+(kept?9:-18),0,100);
-   if(t.id===w.club)modWorldMarket.note(w,p.name+(kept?' is tevreden met zijn minuten.':' vindt dat je de afspraak hebt geschonden en wil vertrekken.'));
-   delete m.promise20;m.spoken20=w.year;if(!kept){w.requests17=(w.requests17||0)+1;if(t.id===w.club)w.alert16=true}return
+   if(controls42(w,t))modWorldMarket.note(w,p.name+(kept?' is tevreden met zijn minuten.':' vindt dat je de afspraak hebt geschonden en wil vertrekken.'));
+   delete m.promise20;m.spoken20=w.year;if(!kept){w.requests17=(w.requests17||0)+1;if(controls42(w,t))w.alert16=true}return
   }
  }
  // Evidence accumulates only in eligible games. A player's tolerance is
@@ -4708,7 +4757,7 @@ function track17(w,t,p,fraction,minutes,started=false,injuredInMatch=false){
    if(!m.sport41&&!p.loan)departure42(w,t,p,thin?'Te weinig minuten':'Onvrede over de samenwerking');
    else if(p.loan)m.request='Transfer';
   }else if(m.departure42?.status!=='open')delete m.request;
-  if(m.recent.length>=8&&m.role<5&&rate>target+.26&&p.life20.form>.5&&!m.raise){m.raise=true;if(t.id===w.club)modWorldMarket.note(w,p.name+' wil bij zijn volgende contract een grotere rol.')}
+  if(m.recent.length>=8&&m.role<5&&rate>target+.26&&p.life20.form>.5&&!m.raise){m.raise=true;if(controls42(w,t))modWorldMarket.note(w,p.name+' wil bij zijn volgende contract een grotere rol.')}
  }
  if(prev===m.state)return;
  if(m.state===3&&m.request)w.requests17=(w.requests17||0)+1;
@@ -5255,7 +5304,7 @@ function recordDeal(w,p,from,to,fee,type,by32){
  if(share){
   modWorldMarket.cashDay44(w,w.teams[from],share,beneficiary);
   w.teams[from].cash-=share;beneficiary.cash+=share;flow(beneficiary,'sales',share);
-  if([from,c.club].includes(w.club))w.news.unshift({day:w.day,year:w.year,msg:'Doorverkoop · '+p.name+' · '+beneficiary.name+' ontvangt € '+(share*1000).toLocaleString('nl-NL')});
+  if([from,c.club].some(id=>controls42(w,id)))w.news.unshift({day:w.day,year:w.year,msg:'Doorverkoop · '+p.name+' · '+beneficiary.name+' ontvangt € '+(share*1000).toLocaleString('nl-NL')});
  }
  if(!loan)delete p.sellOn;
  if(!loan)talent29.sale(w,p,from,fee-share);
@@ -5289,5 +5338,5 @@ function needsScore(p,need){
 }
 const feeEstimate=(p,owner)=>owner==='free'?0:value(p);
 
-return {netRoom44,listingAge43,clauseAmounts42,promotionOffer42,declinedStep42,keptStep42,horizons42,continuity42,previous42,freeReview42,comparison42,shareholderDay42,invest42,releaseRisk42,combinedSale42,liveInterest42,loanSearch42,takeover42,sellControl42,opening42,bid42,response42,office42,world42,controls42,playedLevel42,package42,ageRivalries41,league41,europe41,validateTerms21,stockMark22,payCoach21,creditCoach40,interimContract22,accrual10,dueSalary10,mandate21,agent28,expected25,brief24,closeCouncil24,councilDay24,experience24,evidence24,potential12,outlook44,confidence12,issue11,movement11,labourSurvey11,portion11,payDay11,canRelease11,recoverySale11,sellerOpen11,coachPermit11,renewPermit11,listForRecovery11,shareQuote22,stake22,settleSalary22,ownerDesk22,ownerDay22,extendCoach22,relations21,seasonStats21,awards21,planWindow20,renewPlan20,retention20,options20,negotiate20,spread20,due20,rent20,news20,roll20,post20,day20,season20,init20,openingBoard42,match20,board20,vision20,boardCheck20,life20,staff20,year20,equityResult21,private21,payPrivate21,syncCareer21,initCareer21,receivedSalary10,nextSalary10,salaryGuide10,applicant10,peakExtras10,wageBase21,managerCost21,payroll21,draftCoach21,managerExit21,canTalk21,questions21,moneyTerms21,coachDeal21,careerSupport21,topics21,roomMsg21,askChair21,checkChair21,careerDay21,settlementCareer21,startCareer21,character20,persona20,financial20,record20,retire20,log20,cycle12,instructionDay42,outsideDay42,estimate12,practice12,develop12,stop12,grow20,rival20,rivalry20,contractQuote,feeEstimate,needsScore,recordDeal,resaleShare,reset17,rotation17,proposal,init17,initialWage12,sign17,aiDeal,playTime,track17,fitRole,roles17,states17,target17,base17,rate17,trait17,euros17,outlook,openingOwner21,owner21,ownerOnly21,ownerMatch21,validOwner21,netOwner21,linked21,ownerValue21,tradeOwner21,ownerDividend21,ownerFund21,foundOwner21,directionOwner21,ownerStrategy21,withinOwner21,ownerCandidates21,offerOwner21,ownerDismiss21,ownerSelf21,talkOwner21,topicsOwner21,ownerYear21};
+return {cashPledge45,netRoom44,listingAge43,clauseAmounts42,promotionOffer42,declinedStep42,keptStep42,horizons42,continuity42,previous42,freeReview42,comparison42,shareholderDay42,invest42,releaseRisk42,combinedSale42,liveInterest42,loanSearch42,takeover42,sellControl42,opening42,bid42,response42,office42,world42,controls42,playedLevel42,package42,ageRivalries41,league41,europe41,validateTerms21,stockMark22,payCoach21,creditCoach40,interimContract22,accrual10,dueSalary10,mandate21,agent28,expected25,brief24,closeCouncil24,councilDay24,experience24,evidence24,potential12,outlook44,confidence12,issue11,movement11,labourSurvey11,portion11,payDay11,canRelease11,recoverySale11,sellerOpen11,coachPermit11,renewPermit11,listForRecovery11,shareQuote22,stake22,settleSalary22,ownerDesk22,ownerDay22,extendCoach22,relations21,seasonStats21,awards21,planWindow20,renewPlan20,retention20,options20,negotiate20,spread20,due20,rent20,news20,roll20,post20,day20,season20,init20,openingBoard42,match20,board20,vision20,boardCheck20,life20,staff20,year20,equityResult21,private21,payPrivate21,syncCareer21,initCareer21,receivedSalary10,nextSalary10,salaryGuide10,applicant10,peakExtras10,wageBase21,managerCost21,payroll21,draftCoach21,managerExit21,canTalk21,questions21,moneyTerms21,coachDeal21,careerSupport21,topics21,roomMsg21,askChair21,checkChair21,careerDay21,settlementCareer21,startCareer21,character20,persona20,financial20,record20,retire20,log20,cycle12,instructionDay42,outsideDay42,estimate12,practice12,develop12,stop12,grow20,rival20,rivalry20,contractQuote,feeEstimate,needsScore,recordDeal,resaleShare,reset17,rotation17,proposal,init17,initialWage12,sign17,aiDeal,playTime,track17,fitRole,roles17,states17,target17,base17,rate17,trait17,euros17,outlook,openingOwner21,owner21,ownerOnly21,ownerMatch21,validOwner21,netOwner21,linked21,ownerValue21,tradeOwner21,ownerDividend21,ownerFund21,foundOwner21,directionOwner21,ownerStrategy21,withinOwner21,ownerCandidates21,offerOwner21,ownerDismiss21,ownerSelf21,talkOwner21,topicsOwner21,ownerYear21};
 })();

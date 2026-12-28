@@ -88,3 +88,7 @@ De eerste meetpoging is afgebroken. Er wordt geen seizoen uit overgenomen. De re
 | T10 | Na duurproef | Historische verstekken als elf echte tabelregels. De grafiek van één club houdt zijn volledige reeks. | Bijlage van de opdrachtgever bevat acht WK- en drie clubgevallen, met jaar en dag. | Teller, filters, telefoon, bladeren en CSV opnieuw toetsen in het gevulde verslag. |
 | T11 | Na duurproef | De mobiele installatie en het onderzoek hebben eigen bestanden. Bron, controlesommen en importeerbare export worden afzonderlijk gecontroleerd. | archive.py op een korte kopie, import in de offline ZIP en afwijzing dubbel spelers-ID. | Definitieve export van de opening van S11 en bundels. |
 | T12 | Na duurproef | De zes financiële onderdelen en de andere hoofdvragen krijgen afzonderlijke oordelen. Geen minimumaantal kampioenen, herstarters of groeiers. | Nulmeting per onderwerp en gerichte proeven voor afwijzen, aanvaarden, achteruitgaan en opklimmen. | Slotweging op werkelijke gegevens. |
+
+## Aanvullende hercontrole op 2.45.2
+
+De geldige stand van S2 werd bij de jaarovergang onbruikbaar door de annulering van een werk bij Famalicão. X81 en X82 behandelen de bouwrij, opslag en beperkte reparatie bij laden. X83 volgt het afgesproken doel in de trainershistorie. X87 en X88 toetsen welke club iemand vertegenwoordigt. De eerste onbevoegde berichten konden in de oude loopbaan bewaard zijn zonder zichtbare inbox. Daarvan blijft het origineel beschikbaar.

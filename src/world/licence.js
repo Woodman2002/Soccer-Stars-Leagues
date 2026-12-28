@@ -474,7 +474,7 @@ function resetClub(w,t){
  if(w.jobOffer?.id===t.id)delete w.jobOffer;
  for(const a of w.applications||[])if(a.id===t.id&&a.year===w.year&&a.state==='In behandeling')a.state='Ingetrokken';
  if(w.private21)for(const a of w.private21.talks)if(a.club===t.id&&!a.closed)a.closed=true;
- if(w.buildQueue)w.buildQueue=w.buildQueue.filter(id=>id!==t.id);
+ modWorldFacilities.dequeue45(w,t);
  if(t.boss20?.id!=='me'&&t.boss20&&!t.boss20.caretaker21&&!g.coaches.some(x=>x.id===t.boss20.id)){
   g.coaches.push({...t.boss20,rating:t.manager,style:t.style,jobs:[...(t.boss20.jobs||[]),t.id],deal21:null});
  }
@@ -632,7 +632,7 @@ function distress22(w){
   // after the morning market check, before today's other decisions.
   for(const t of Object.values(w.teams)){
    const message=recheck44(w,t);
-   if(message&&(t.id===w.club||w.owner21?.portfolio?.[t.id]))messages.push(message);
+   if(message&&(modWorldDeals.controls42(w,t)||w.owner21?.portfolio?.[t.id]))messages.push(message);
   }
   return messages;
  }
@@ -640,7 +640,7 @@ function distress22(w){
  const debtors=new Set((w.globe20?.bills||[]).filter(x=>modWorldFinance.billDue29(w,x)).map(x=>x.to));
  for(const t of Object.values(w.teams)){
   if(t.insolvent22)continue;
-  const interested=t.id===w.club||!!w.owner21?.portfolio?.[t.id];
+  const interested=modWorldDeals.controls42(w,t)||!!w.owner21?.portfolio?.[t.id];
   if(!checkAll&&!debtors.has(t.id)&&!t.watch11&&!legacyBan42(t,w.year)&&!t.deadline22&&t.cash>=0&&!wageDue11(t))continue;
   modWorldFinance.settlePlayers11(w,t);modWorldDeals.settleSalary22(w,t);
   let a=facts11(w,t,false,claims);
@@ -861,9 +861,9 @@ function licenceReview(w,positions,notify){
   if(pos){
    pos.next=t.division;pos.admitted42=!t.pending22;
    if(q.action!=='ok')pos.licence={...q};
-   if(pos.vacancy&&w.club===t.id&&w.teams[pos.vacancy])notify('Door de licentiebeslissing over '+w.teams[pos.vacancy].name+' komt er een plek vrij voor jouw club.');
+   if(pos.vacancy&&modWorldDeals.controls42(w,t)&&w.teams[pos.vacancy])notify('Door de licentiebeslissing over '+w.teams[pos.vacancy].name+' komt er een plek vrij voor jouw club.');
   }
-  if(q.action!=='ok'&&(t.id===w.club||disqualified(t)))notify(t.name+' · S'+year+' · '+licenceText(q));
+  if(q.action!=='ok'&&(modWorldDeals.controls42(w,t)||disqualified(t)))notify(t.name+' · S'+year+' · '+licenceText(q));
  }
  w.reviewed42=w.year;
 }

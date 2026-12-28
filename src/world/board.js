@@ -53,17 +53,17 @@ function openGoals45(w){
   t.objective45={year:w.year,type,target};
  }
 }
-function fixedGoal45(w,t){
+function fixedGoal45(w,t,division=t?.division){
  const g=t?.objective45;
  if(g?.year!==w.year)return null;
  const n=g.target;
- const label={up:t.division===4?'Stroom door naar divisie 4':'Promoveer rechtstreeks of via de play-offs',
+ const label={up:division===4?'Stroom door naar divisie 4':'Promoveer rechtstreeks of via de play-offs',
   stay:'Handhaaf je in deze divisie',points:'Haal '+n+' competitiepunten',europe:'Plaats je voor Europees voetbal',
   rank:n===1?'Word kampioen':'Eindig in de top '+n};
  return {type:g.type,target:n,label:label[g.type]};
 }
-function currentGoal45(w,t){
- return fixedGoal45(w,t)??(t?.assignment?.year===w.year?t.assignment.goals?.[0]:null);
+function currentGoal45(w,t,division){
+ return fixedGoal45(w,t,division)??(t?.assignment?.year===w.year?t.assignment.goals?.[0]:null);
 }
 // A separate contract promise needs room to outperform the club plan.
 // An existing rank mandate takes priority over an expected squad position.

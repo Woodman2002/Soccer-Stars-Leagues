@@ -142,3 +142,7 @@ In [weekherstel44](../../tests/weekherstel44.test.mjs), [weekbedragen44](../../t
 De gecombineerde reeks in fin-44-reeks.log heeft 206 geslaagde proeven zonder overslaan of mislukking. De exploitatiekopieën gebruiken dezelfde werkelijke boekingsfuncties en de Belgische seizoensindeling met vijf wachtclubs. Ze voeren geen uitslagen, nieuwe transfers of extra prijzen in. In de tweede kopie krijgt elk bestuur de gelegenheid één specifieke vrije speler te laten observeren. Het bepaalt zelf of en wanneer het de reis bestelt. De uitkomsten staan in doorstart-2.44.jsonl, doorstart-scouting44.jsonl en de twee bestanden met betaaldata. De gebruiker van de controlekopie is elders aangesteld.
 
 De werkelijke meetreeks gebruikt een werkloze waarnemer zonder clubbevoegdheid. De voorlopige cijfers en de experimenten hier vervangen geen enkele waarneming uit die reeks.
+
+## Aanvullende hercontrole op 2.45.2
+
+De cijfers van Famalicão combineren de teruggaaf met overgangsgeld en een extra premie. X81 en X84 behandelen het behoud van geld bij annulering en de werkelijke kas bij het bestuurlijk oordeel. Een belofte over het eindsaldo is een afzonderlijke afspraak. Er bestaat geen algemene sanctie voor een negatief banksaldo. Het saldo, opeisbaar loon en nog voorwaardelijke verplichtingen blijven apart.

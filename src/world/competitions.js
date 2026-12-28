@@ -408,7 +408,7 @@ function registrationBudget43(w,t){
 function registration22(w){
  const news=[],affected=new Set(),review=new Set(),last=w.history[0]?.clubs||{};
  for(const t of Object.values(w.teams)){
-  const relevant=t.id===w.owner21?.active||t.id===w.club;
+  const relevant=modWorldDeals.controls42(w,t);
   if(t.pending22){
    if(t.founded21?.wait42===w.year){if(relevant)news.push(t.name+' gebruikt dit seizoen voor de opbouw. Inschrijving is volgend seizoen mogelijk.');continue}
    if(enrol22(w,t)){

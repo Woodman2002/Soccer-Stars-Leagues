@@ -2,6 +2,10 @@
 
 Nederlandstalig schijfjesvoetbal met clubcarrière, los duel, pass & play, oefenveld, eigen competitie en landentoernooi. Het spel draait volledig in de browser. GitHub `main` bevat de bron, de bouwstap en één gecontroleerde distributie voor Pages.
 
+## Herziening 2.45.2
+
+Een club die bij de jaarafrekening de bouw stillegt, houdt geen verlopen opdracht in de werklijst. Bij het laden van een bestaande carrière kan het spel zo’n annulering aan de hand van de oude boekingen herstellen. De afspraak over de kas wordt afgerekend op het werkelijke saldo na aftrek van opeisbaar onbetaald loon. In de begroting tellen ook de mogelijke terugbetaling van een huurvoorschot en de premie bij terugkeer mee. De trainershistorie gebruikt de divisie waarin de opdracht gold. Persoonlijke berichten volgen de club waar je werkelijk werkt of zeggenschap hebt.
+
 ## Herziening 2.45.1
 
 Clubs en trainers spreken bij de opening een doel af. Alleen een goedgekeurde wijziging van die afspraak kan het doel voor de premie aanpassen. De eindstand begrenst de premie zodra de plaats vastligt. Bij het beoordelen van een aankoop tellen de terugkeer van huurlingen, de personeelskosten van het lopende seizoen, verdiende premies en terug te betalen seizoenkaarten mee. De bank blijft afzonderlijk kijken naar de dag waarop geld beschikbaar komt. De speelbare eerdere versies blijven op GitHub bewaard.

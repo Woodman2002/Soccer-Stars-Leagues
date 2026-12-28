@@ -25,6 +25,7 @@ function summary(w,c,details=false){
   '<div class="ctMoney"><div><small>Vast per seizoen</small><b>'+cash(c.pay)+'</b></div><div><small>Tekengeld</small><b>'+cash(c.sign)+'</b></div></div>'+
   row('Opdracht',goal||(c.target==='stap hoger'?'Een stap boven het bestuursplan':'Primair bestuursdoel per seizoen'))+row('Zeggenschap',roles[c.freedom])+
   row('Ontslag',c.fullExit?'Resterend vast loon':cash(c.exit))+row('Afkoop door nieuwe club',cash(c.buy))+
+  (c.policy==='kas bewaken'?note(q.cashPledge45):'')+
   '<details><summary>Premies en afspraken</summary>'+
   bonusKeys.filter(k=>c[k]>0).map(k=>row(labels[k],cash(c[k]))).join('')+
   note('De club betaalt de verdiende premies samen bij de jaarafsluiting. Je moet dan nog in dienst zijn. Handhaving geldt bij behoud van dezelfde divisie (1–4). Voor de beker telt winst van de nationale beker. Voor Europa telt het definitieve ticket. Het primaire doel staat in de bestuurskamer.')+
@@ -76,7 +77,7 @@ function form(w,t,r){
  const bool=(k)=>pick(k,[[0,'Nee'],[1,'Ja']],Number(!!c[k]));
  const grid=html=>'<div class="hcFields21">'+html+'</div>';
  const now=r?.now&&!w.finished&&!first;
- const policy=grid(pick('freedom',roles.map((x,i)=>[i,x]))+Object.entries(q.questions21).map(([k,a])=>pick(k,a.map(v=>[v,v]))).join(''));
+ const policy=grid(pick('freedom',roles.map((x,i)=>[i,x]))+Object.entries(q.questions21).map(([k,a])=>pick(k,a.map(v=>[v,v]))).join(''))+note(q.cashPledge45);
  const html='<div class="ct34"><div class="ctSpeech"><small>'+esc(t.board20.name)+' · voorzitter</small><p>'+esc(q.vision20(t.board20))+'</p></div>'+
   (app?'<h3>Jouw visie</h3>'+policy:note('Bedragen in duizenden euro’s. Het vaste loon geldt per seizoen. De club betaalt tekengeld bij aanvang.')+
    grid((now?pick('start',[[w.year,'Direct'],[w.year+1,'Volgend seizoen']]):'')+pick('years',[1,2,3,4].map(n=>[n,n+(n===1?' seizoen':' seizoenen')]))+number('pay')+number('sign')+bool('extend'))+

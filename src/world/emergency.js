@@ -78,7 +78,7 @@ function settle14(w,f,info,teams){
   modWorldDeals.match20(w,f,teams,{teams,forfeit14:info});hall32.match(w,f,teams,null);
   if(!w.unemployed20&&f.type==='league'&&[f.h,f.a].includes(w.club))modWorldBoard.boardMeeting(w);
  }
- if([f.h,f.a].some(id=>id===w.club||id===w.coach||id===w.owner21?.active))modWorldMarket.note(w,info.reason);
+ if([f.h,f.a].some(id=>id===w.coach||modWorldDeals.controls42(w,id)))modWorldMarket.note(w,info.reason);
  return true;
 }
 function registerCover(w,t,p){
@@ -104,7 +104,7 @@ function settleCover22(w,t,f,playing,appeared){
  if(!amount)return;
  amount=modWorldFinance.round9(amount);
  modWorldDeals.post20(t,'staff20',-amount);
- if(w.club===t.id||w.owner21?.active===t.id)modWorldMarket.note(w,t.name+' · bondspool voor dit duel · '+modWorldMarket.cash(amount)+' aan personeelskosten.');
+ if(modWorldDeals.controls42(w,t))modWorldMarket.note(w,t.name+' · bondspool voor dit duel · '+modWorldMarket.cash(amount)+' aan personeelskosten.');
 }
 
 return {registered,shortage14,outcome14,settle14,playable,registerCover,settleCover22};

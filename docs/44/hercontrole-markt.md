@@ -199,3 +199,7 @@ Van de zestien gerichte toetsen in `huurweging44` en `foreign-counter42` faalden
 ## Laatste toets op versie 2.45.1
 
 Bij Dijon staat op de bewaarde dag 17 € 522 open. De nieuwe raming bij dezelfde twee verlengingen en € 1.000 bij ondertekening sluit hierop aan. Op dag 10 geeft de huidige raming een euro meer tekort dan de toenmalige boeking. De oorzaak en de herberekening in halve euro’s staan bij X75 en de nacontrole van X43. Het vierjarige bod van € 596 zonder premie houdt nog steeds € 489 over. De prijs van de aankoop van Greco en het gevolg bij plaats vijf staan in X71. In de uitwerking van de bestuurstaken blijven een formeel herziene afspraak en een gewone verandering van de sterkte van de selectie uit elkaar. Zie X74 en X78–X80.
+
+## Aanvullende hercontrole op 2.45.2
+
+De aparte toets van het huurcontract bij Lyon, de voorwaardelijke terugkeer, teruggave van een voorschot en vrijval van het depot staan bij X85 en X86. De eigen begroting en die van de andere club mogen geen vroege besteding van een nog te ontvangen bedrag toestaan. De tegenproef bevat zowel een gemiste titel als een nog open beslissing over promotie.

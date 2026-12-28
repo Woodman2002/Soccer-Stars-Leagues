@@ -400,10 +400,16 @@ function projectSecurity44(w,t){
  }
  return {cancel44:round(cancel44),freed44:round(freed44),forced44:round(forced44)};
 }
+// Settlement can temporarily reopen actions with {...w,finished:false}.
+// All views still share the club and its queue. Keep those in sync.
+function dequeue45(w,t){
+ const index=w.buildQueue?.indexOf(t.id)??-1;
+ if(index>=0)w.buildQueue.splice(index,1);
+}
 function removeJob(w,t,b){
  if(b===t.construction)t.construction=t.parallel37;
  delete t.parallel37;
- if(!t.construction){delete t.construction;w.buildQueue=w.buildQueue?.filter(id=>id!==t.id)||[]}
+ if(!t.construction){delete t.construction;dequeue45(w,t)}
 }
 // Only an actual receipt can settle arrears. Keep the elapsed days in
 // overdraft, and let the annual hearing decide after the books close.
@@ -1029,6 +1035,6 @@ function considerBuilding(w,t,tables=new Map()){
  if(best&&buildFacility(w,t,best.kind,best.type)&&seen(w,t))
   modWorldMarket.note(w,t.name+' · bestuur kiest voor '+works[best.type].toLowerCase()+' bij '+buildings[best.kind]+' · '+modWorldMarket.cash(best.cost));
 }
-return {recoveryPlan44,weeklyReview44,closingOwner44,closingMandate44,projectSecurity44,cancelForRecovery44,serviceTerms44,endService44,earlyReview42,weighted,support,departmentCost,supportOffer,setSupport,reviewSupport,saleTerms11,capital,buildFacility,buildingProposal,buildings,capacity,completeBuildings,considerBuilding,emergencySale,initialiseGround,matchdayIncome,restructure,upgrades,
+return {dequeue45,recoveryPlan44,weeklyReview44,closingOwner44,closingMandate44,projectSecurity44,cancelForRecovery44,serviceTerms44,endService44,earlyReview42,weighted,support,departmentCost,supportOffer,setSupport,reviewSupport,saleTerms11,capital,buildFacility,buildingProposal,buildings,capacity,completeBuildings,considerBuilding,emergencySale,initialiseGround,matchdayIncome,restructure,upgrades,
  works,policies,openSite,migrate,stamp,seats,maxSeats,expansions,available,level,state,effective,edge,jobs,job,committed,progress,cancel,closeProjects,ageSites,expense,policyCost,setPolicy,estimate,horizon37,attendance,comfortReview,saleValue,baseValue};
 })();

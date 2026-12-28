@@ -5,7 +5,7 @@ The Pages build stays separate. This does not start or resume a career.
 from pathlib import Path
 from zipfile import ZipFile, ZIP_STORED, ZIP_DEFLATED
 import hashlib, json, subprocess
-from herstelarchief45 import ship_days
+from herstelarchief45 import ship_days, pack, restore
 
 repo=Path(__file__).resolve().parents[1]
 parent=repo.parent
@@ -38,6 +38,56 @@ def ship(label,items):
  print(path.name,len(items),path.stat().st_size,flush=True)
  return path
 
+def stopped_packages(stops):
+ # Keep each trial in its own tree. The original, uncompressed state
+ # and the exact original gzip stream have both been verified by pack.
+ cache=parent/'SSL-oude-dagstanden'
+ for first in range(0,len(stops),3):
+  folders=stops[first:first+3]
+  label='Afgebroken-pogingen-'+str(first+1)+'-'+str(first+len(folders))
+  path=dest/(label+'.zip')
+  commands=[]
+  members={}
+  hashes=[]
+  for folder in folders:
+   run=folder/'sim-23901-20'
+   raw=files(folder)
+   days=sorted(run.glob('before-*.v8.gz'))
+   hashes.append(marker(raw))
+   members.update({f.relative_to(parent).as_posix():f for f in raw if f not in days})
+   rel=run.relative_to(parent).as_posix()
+   members[rel+'/herstelpunten45.mjs']=restore
+   for y in sorted(set(int(f.name.split('-')[1]) for f in days)):
+    entries=pack(run,cache/folder.name,y,stopped=True)
+    for f in entries:members[rel+'/'+f.name]=f
+    commands.append(f'node {rel}/herstelpunten45.mjs {rel}/S{y}.json {rel}')
+  note=f"""Afgebroken proeven, buiten het eindresultaat
+
+Na uitpakken vind je de invoer en logboeken onder Onderzoek-2.44.
+Voor de exacte oorspronkelijke bestanden vóór een dag of jaarafsluiting
+gebruik je in de uitgepakte hoofdmap deze opdrachten met Node 24.22.3
+op Linux. Het script overschrijft geen bestaande bestanden.
+
+"""+'\n'.join(commands)+f"""
+
+Controleer daarna vanuit dezelfde map alle oorspronkelijke bestanden.
+sha256sum --check CONTROLE-{label}.sha256
+
+De dagstanden zijn van eerdere, onderbroken versies. De versies en redenen
+staan in het verslag. Voor het spelen is er een aparte back-up van seizoen 11.
+"""
+  with ZipFile(path,'w',allowZip64=True) as z:
+   for name,f in members.items():
+    z.write(f,name,compress_type=ZIP_STORED if f.suffix in ('.gz','.zip','.zst') else ZIP_DEFLATED,compresslevel=5)
+   z.writestr('CONTROLE-'+label+'.sha256',''.join(hashes))
+   z.writestr('UITLEG.txt',note)
+  with ZipFile(path) as z:
+   assert z.testzip() is None and len(z.infolist())==len(members)+2
+   for name,f in members.items():
+    with z.open(name) as part:assert hashlib.file_digest(part,'sha256').hexdigest()==sha(f)
+  print(path.name,len(members),path.stat().st_size,flush=True)
+  yield path
+
 def main():
  assert not git('status','--porcelain')
  tested=(docs/'controles/spelcommit.txt').read_text().strip()
@@ -62,8 +112,9 @@ def main():
  output.extend([archive,bundle,changes])
  output.append(ship('Meetgegevens',files(docs/'data')+sorted(docs.glob('*.md'))))
  output.append(ship('Controles',files(docs/'controles')))
- stops=sorted(x for x in docs.glob('poging*') if x.is_dir())
- output.append(ship('Afgebroken-pogingen',[x for fold in stops for x in files(fold)]))
+ stops=sorted((x for x in docs.glob('poging*') if x.is_dir()),key=lambda x:int(x.name[6:]))
+ assert [x.name for x in stops]==['poging'+str(n+1) for n in range(len(stops))]
+ output.extend(stopped_packages(stops))
  raw=files(src)
  daily=[x for x in raw if x.name.startswith('before-') and x.name.endswith('.v8.gz')]
  after=[x for x in raw if x.name.startswith('after-') and x.name.endswith('.v8')]
@@ -88,7 +139,7 @@ De speelbare ZIP, het zelfstandige HTML-onderzoek en het importbestand van seizo
 **Uitgangspunt 2.43** `{base}`
 
 - Broncode bevat het hele project behalve de al afzonderlijk geleverde Pages-ZIP. Met Python 3 en `python3 tools/build.py --release` in de bronmap bouw je die ZIP opnieuw. Het verschilbestand laat ook de test- en documentatiewijzigingen zien. De Git-bundel bevat de lokale geschiedenis vanaf de genoemde basis inclusief de ZIP. Met die basis aanwezig kan Git de bundel controleren en inlezen.
-- Meetgegevens bevat tabellen, de aanvullende onderzoeken en beide beoordelingen vooraf. Controles bevat de testlogboeken en de verificaties. De afgebroken pogingen zijn apart gehouden.
+- Meetgegevens bevat tabellen, de aanvullende onderzoeken en beide beoordelingen vooraf. Controles bevat de testlogboeken en de verificaties. De afgebroken pogingen zijn apart gehouden in groepen van drie. UITLEG.txt geeft de opdrachten om ook hun dagstanden exact terug te zetten.
 - De ruwe dagboeken, clubboeken, opstellingen en marktkeuzes staan bij Beslissingen-en-metingen. De tien V8-bestanden bij Jaaropeningen zijn exact de bewaarde toestanden na iedere overgang. De laatste daarvan is tevens de eindtoestand van de simulator. De herstelpunten per twee seizoenen bevatten de ochtenden en de toestand voor afrekening. De dagstanden zijn per seizoen samen gecomprimeerd. Voer het meegeleverde herstelprogramma uit volgens UITLEG.txt om de 52 oorspronkelijke meetbestanden per jaar byte voor byte terug te zetten. De controlelijst in ieder dagarchief geldt vanuit de uitgepakte map.
 - Alleen het gecomprimeerde JSON-bestand is een spelersback-up. Lees uitsluitend zelf geverifieerde V8-bestanden met dezelfde Node-versie als de simulatie. De beslislogboeken zijn gzip-bestanden met opeenvolgende leden. Python gzip leest al deze leden. Een regel is één registratie. Kolomnamen en berekeningen staan bij de meetprogramma’s en in docs/verslag-2.44.md.
 - Elk gegevensarchief bevat een lijst met SHA-256 per opgenomen bestand. Controleer de andere archieven vanaf de hoofdmap met `sha256sum -c CONTROLE-….sha256`. Een gewijzigde mapnaam vraagt om aanpassing van de controlepaden.

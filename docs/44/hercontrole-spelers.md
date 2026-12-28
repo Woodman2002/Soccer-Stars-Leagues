@@ -112,3 +112,7 @@ De 2.45-kandidaat met spelmotor `176f0c8ab2e4…` doorliep 44 gerichte controles
 * **Verhuur.** Bij Hugo Koné leidde het verschil in verwachte speeltijd bij PSG en PSV tot een ander huurvoorstel. `krediet-herweging44` toetst nu € 3.000 bij zeven kassaldi, de toegang van beide clubs, verlies van dekking, loonachterstand en een verbod. De vroegere € 442.000 blijft afzonderlijk getoetst via een handmatig voorstel met dezelfde rechten en dekking. Beide clubs boeken hetzelfde bedrag met tegengesteld teken.
 
 **P13–P15 en 094.** Bij de passieve controle van poging 7 waren 1.008 geregistreerde landendagen volledig bezet tot het aantal beschikbare spelers met een maximum van negen. Acht vervangingen volgden op letsel. Alle 148 interlands zijn gespeeld. Nieuw-Caledonië had bij de volgende opening vier spelers na het vertrek van Joël Wakanumune. Het land speelde in het onderzochte jaar geen wedstrijd. Voor deze bond blijft de daadwerkelijke beschikbaarheid op een latere speeldag een afzonderlijke onderzoeksvraag.
+
+## Aanvullende hercontrole op 2.45.2
+
+Een club kan een speler opleiden en een land kan hem oproepen zonder dat een werkloze trainer daarbij hoort. De controles van de meldingen en het interlandoverzicht staan bij X87 en X88. Zij behandelen ook het gelijktijdige belang in twee clubs, uitstel en vervanging. Het bewaren van oude berichten is bewust begrensd tot het niet verwijderen van de bestaande historie.

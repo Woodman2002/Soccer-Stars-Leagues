@@ -376,7 +376,7 @@ function arrivePre42(w){
 }
 function agreement14(w,p){return book14(w)?.players.get(p?.id??p)||book14(w,w.summer42||null)?.players.get(p?.id??p)||null}
 function commitments14(w,t){return book14(w)?.parties.get(t?.id??t)||none14}
-function local14(w,x){return [w.club,w.employer22,w.owner21?.active].some(id=>id===x.from||id===x.to)}
+function local14(w,x){return modWorldDeals.controls42(w,x.from)||modWorldDeals.controls42(w,x.to)}
 function announce14(w,x,text){if(local14(w,x))note(w,text)}
 function schedule14(w,buyer,seller,p,fee,deal,sellOn=0){
  if(!seller||!buyer||buyer===seller||!p||!deal?.willing||!deferred14(w,seller.id)||
@@ -1646,7 +1646,7 @@ function annual(w,positions={},humanId=w.unemployed20?null:w.club,coachClaims34,
    policy.after=modWorldFinance.round9(modWorldFinance.wagePlan10(w,t).weekly*52);
    const text=t.name+' · Na degradatie en contractclausules gaat de jaarlijkse spelersloonsom bij de selectieherziening van '+cash(policy.before)+' naar '+cash(policy.after)+'. Van de vrije reserves wilde het bestuur in beginsel '+cash(policy.available)+' voor extra loonlasten gebruiken.';
    modWorldDeals.news20(w,'Bestuur',text,t.id);
-   if(t.id===w.club||w.owner21?.portfolio?.[t.id])note(w,text);
+   if(modWorldDeals.controls42(w,t)||w.owner21?.portfolio?.[t.id])note(w,text);
   }
   if(t.ledger)t.ledger.payroll=t.flows?.playerPaid11||0;
   modWorldFacilities.ageSites(w,t);

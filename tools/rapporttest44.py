@@ -82,6 +82,8 @@ with sync_playwright() as pw,tempfile.TemporaryDirectory() as temp:
    loc('#policyOther').select_option('c1')
    expect(loc('#decide section')).to_have_count(2)
    assert 'PSV' in loc('#decide h3').first.inner_text()
+   strength=loc('#decide .statline').filter(has_text='Gemiddelde sterkte bij aftrap').locator('b')
+   assert all(' tegen ' in v and '—' not in v for v in strength.all_inner_texts()) and strength.count()==2
    original=loc('#decide').inner_text()
    loc('#policyYear').select_option('10')
    expect(loc('#decide section')).to_have_count(2)
