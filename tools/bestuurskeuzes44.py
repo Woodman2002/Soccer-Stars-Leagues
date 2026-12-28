@@ -89,20 +89,21 @@ def games(y, build):
     info = load(src / f'season-{y}-lineups.json.gz')
     assert (info['year'], info['perHalf'], info['build'], info['missing']) == (y, 20, build, 0)
     minutes = defaultdict(Counter)
-    count = Counter()
+    count, last = Counter(), Counter()
     for game in info['games']:
         if game['type'] in ('intl', 'friendly'):
             continue
         for side in game['teams']:
             t = side['club']
             count[t] += 1
+            last[t] = max(last[t], game['day'])
             assert sum(p['start'] for p in side['entries']) == 5
             for p in side['entries']:
                 person = minutes[t, p['id']]
                 person['starts'] += int(p['start'])
                 person['sub'] += int(not p['start'] and p['minutes'] > 0)
                 person['minutes'] += p['minutes']
-    return count, minutes
+    return count, minutes, last
 
 
 obstacles = {'funding': 'financiering', 'budget': 'begroting', 'signing': 'tekengeld',
@@ -214,7 +215,7 @@ def snapshot(y):
     for c in data['clubs'].values():
         names.update((p['id'], p['name']) for p in c['roster'])
     for k in ('external42', 'freeRegistration42', 'academy42'):
-        names.update((p['id'], p['name']) for p in data.get(k, []))
+        names.update((p['id'], p['name']) for p in data.get(k, []) if p.get('name'))
     return data['clubs'], plan['clubs']
 
 
@@ -243,13 +244,28 @@ def result(rec):
             f"{rec['volgende_beschikbaar']} voorzien bij S{rec['seizoen']+1}")
 
 
+follow = {}
 clubs, plans = snapshot(1)
 for y in range(1, end + 1):
     print(f'Bestuurskeuzes S{y}', flush=True)
     next_clubs, next_plans = snapshot(y + 1)
     labels = {t: c['name'] for t, c in clubs.items()}
     policy = board(y, build)
-    played, minutes = games(y, build)
+    played, minutes, last = games(y, build)
+    # Count the actual first following season separately. Its opening alone
+    # cannot prove a single minute. Do not match an appearance at another club.
+    for t, (prev, people) in follow.items():
+        prev['later_basis'] = sum(bool(minutes[t, p]['starts']) for p in people)
+        prev['later_alleen_ingevallen'] = sum(not minutes[t, p]['starts'] and bool(minutes[t, p]['sub']) for p in people)
+        prev['later_zonder_inzet'] = len(people) - prev['later_basis'] - prev['later_alleen_ingevallen']
+        for p, arrival in people.items():
+            use = minutes[t, p]
+            charge = amount(arrival['som']) or 0
+            status = 'late-start' if use['starts'] else 'late-sub' if use['sub'] else 'late-no'
+            cases[status].append(((charge, use['minutes']), [description(prev), tagged(p),
+                    prev['laatste_duel'], arrival['dag'], arrival['route'], cash(charge), 'S'+str(y),
+                    f"{use['starts']} basis, {use['sub']} inval, {num(use['minutes'])} min"]))
+    follow = {}
     focus, arrivals = {}, {}
     for t in clubs:
         own = set(plans[t]['owned'])
@@ -285,6 +301,16 @@ for y in range(1, end + 1):
         # only once for his recorded starts and substitute minutes.
         fresh = arrivals[t] - set(found(club))
         roles = [minutes[t, p] for p in fresh]
+        # An action after a club's own last match need not be a missed opportunity.
+        # Do not assume order within a day or physical availability of a player.
+        inactive = {p for p in fresh if not minutes[t, p]['starts'] and not minutes[t, p]['sub']}
+        first_day = {p: min((a for a in deals[key] if a['speler'] == p), key=lambda x: int(x['dag'])) for p in sorted(inactive)}
+        joined_late = {p: a for p, a in first_day.items() if played[t] and int(a['dag']) > last[t]}
+        same_day = sum(played[t] > 0 and int(a['dag']) == last[t] for a in first_day.values())
+        later_games = sum(int(a['dag']) < last[t] for a in first_day.values())
+        empty = 0 if played[t] else len(inactive)
+        assert len(joined_late) + same_day + later_games + empty == len(inactive)
+        assert len(inactive) + sum(bool(m['starts'] or m['sub']) for m in roles) == len(fresh)
         late = [e for e in promises[key] if e['afloop'] == 'registered']
         r = {'seizoen': y, 'club': t, 'clubnaam': club['name'], 'land': club['country'],
              'divisie': club['division'], 'risico': b.get('risk'), 'financieel': b.get('finance'),
@@ -349,6 +375,10 @@ for y in range(1, end + 1):
                  zekerheid=report[1] if len(report) > 1 else None, kas_toets=eur(failed.get('cash')),
                  prijs_toets=eur(failed.get('guaranteed')), loon_toets=eur(failed.get('proposedWeekly')),
                  reden=issue(failed) if failed else None)
+        r.update(laatste_duel=last[t] if played[t] else None, na_laatste_duel=len(joined_late),
+                 op_laatste_dueldag=same_day, latere_duels_zonder_inzet=later_games, geen_clubduel=empty,
+                 later_basis=None, later_alleen_ingevallen=None, later_zonder_inzet=None)
+        follow[t] = (r, joined_late)
         all_rows.append(r)
         club_id = description(r)
         if sale:
@@ -464,7 +494,7 @@ for y in range(1, end + 1):
                 continue
             stats = minutes[t, q]
             wager = amount(x['som'])
-            cases['start' if stats['starts'] else 'sub' if stats['sub'] else 'unused'].append(
+            cases['start' if stats['starts'] else 'sub' if stats['sub'] else 'unused' if last[t] > day else 'after-games'].append(
                 ((wager, stats['minutes']), [club_id + f' d{day}', tagged(q), cash(eur(quote['cash'])),
                  f"{num(report[0])} / {x['rating']}", cash(wager), cash(amount(x['weekloon'])),
                  f"{stats['starts']} basis, {stats['sub']} inval, {num(stats['minutes'])} min", result(r)]))
@@ -515,10 +545,22 @@ def totals(group):
             total('alleen_ingevallen'), sum(r['volgende_beschikbaar'] < 5 for r in group)]
 
 
+def second(group):
+    total = lambda k: sum(r[k] for r in group)
+    line = [total(k) for k in ('na_laatste_duel', 'op_laatste_dueldag', 'latere_duels_zonder_inzet', 'geen_clubduel')]
+    assert sum(line) == total('nieuwe_personen') - total('met_basisplaats') - total('alleen_ingevallen')
+    if group[0]['seizoen'] == end:
+        return line + ['–'] * 3
+    later = [total(k) for k in ('later_basis', 'later_alleen_ingevallen', 'later_zonder_inzet')]
+    assert sum(later) == line[0]
+    return line + later
+
+
 sample = pair()
 with_sale = [r for r in all_rows if r['eerste_verkoop_vijf']]
 with_spend = [r for r in with_sale if r['latere_sommen_koop'] > 0]
-summary = [f'# Wat de clubs op de spelersmarkt besloten in S1 tot en met S{end}', f"""
+period = 'S1' if end == 1 else f'S1 tot en met S{end}'
+summary = [f'# Wat de clubs op de spelersmarkt besloten in {period}', f"""
 De {len(all_rows)} clubjaren staan in [clubbeleid-markt44.csv](clubbeleid-markt44.csv). Elke regel verbindt de opening, het echte overleg, de contracten, de officiële optredens en de opening erna. Kas en kenmerken van het bestuur zijn momentopnamen. De kalender bepaalt de volgorde. De verbanden bewijzen geen oorzakelijk effect van één speler of één bestuurskenmerk.
 
 ## Behoud en bezetting
@@ -561,11 +603,23 @@ Hier tellen alleen een werkelijk getekende verlenging van een van de vijf en een
 
 Uit de afzonderlijke afwijzingen per clubjaar tonen we waar mogelijk zowel een financieel of bestuurlijk bezwaar als een andere reden. Een concrete reden en de hoogste schatting gaan voor. Een leeg loonbedrag is geen aanbod tegen nul salaris.
 
+## Na het laatste duel getekend
+
+Welke nieuwkomers bleven zonder officiële inzet in het jaar van binnenkomst? De eerste vier kolommen verdelen deze spelers naar de eerste registratiedag bij deze club. De laatste drie volgen alleen wie na het laatste duel kwam, bij dezelfde club in het direct volgende seizoen.
+
+{table('S|Na laatste duel|Zelfde dag|Club speelde later|Geen officieel duel|Later basis|Later alleen ingevallen|Later geen inzet', [[y, *second([r for r in all_rows if r['seizoen'] == y])] for y in range(1, end + 1)])}
+
+De dag van het laatste officiële duel kan per club verschillen. Als de club nog speelde, kan een speler alsnog ontbroken hebben door blessure, verhuur of vertrek. Een leeg vervolg betekent dat de volgende wedstrijdkalender nog niet is onderzocht.
+
+{table('Clubjaar|Speler|Laatste duel|Ingeschreven|Route|Som|Vervolg|Inzet zelfde club', chosen('late-start', 'late-sub', 'late-no'))}
+
+Per uitkomst heeft de hoogste vaste transfersom voorrang, daarna de meeste minuten. Een nieuwe overeenkomst of tussentijds vertrek kan het vervolg mede verklaren.
+
 ## Instroom, concurrerende clubs en minuten
 
 {table('Club en dag|Speler|Kas bij overleg|Scout / rating|Transfersom|Weekloon|Gebruik in jaar|Afloop', chosen('start', 'sub', 'unused'))}
 
-Dit zijn de duurste aankopen met dezelfde dag een genoteerde positieve onderhandeling per vorm van inzet. De scoutschatting is die uit het overleg. De rating komt uit de overdracht. Een late aankoop of blessure kan de beschikbare speeltijd beperken. Deze vergelijking bewijst geen foute aankoop.
+Dit zijn de duurste aankopen met dezelfde dag een genoteerde positieve onderhandeling per vorm van inzet. Bij de aankopen zonder inzet staat hier alleen een geval waarin de club daarna nog speelde. De scoutschatting is die uit het overleg. De rating komt uit de overdracht. Een late aankoop of blessure kan de beschikbare speeltijd beperken. Deze vergelijking bewijst geen foute aankoop.
 
 {table('Club en dag|Vrije speler|Geldig|Keuze|Ander bod|Gebruik in jaar', chosen('lower', 'higher'))}
 

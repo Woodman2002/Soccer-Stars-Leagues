@@ -756,7 +756,7 @@ function recoveryPlan44(w,t,a){
  const s=t.commerce9;
  if(!urgent&&s?.year===w.year&&s.remaining&&w.fixtures.some(f=>f.h===t.id&&f.day>=w.day&&f.day<=pay.day&&
    !f.sc&&!f.withdrawn22&&s.covered?.includes(f.id))){
-  result.gate=round(Math.max(0,F.gatePlan41(w,t,true))/s.remaining);
+  result.gate=round(Math.max(0,F.gatePlan41(w,t,true))/Math.max(1,F.passes45(w,t).dates));
   if(result.gate*(b.risk+b.patience)/2>=gap-result.pending)
    return wait('De eerstvolgende thuiswedstrijd kan geld opleveren.');
  }

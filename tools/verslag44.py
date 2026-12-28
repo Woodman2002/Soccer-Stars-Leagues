@@ -10,7 +10,8 @@ root=Path(__file__).resolve().parents[1]
 folder=Path(sys.argv[1]) if len(sys.argv)>1 else root.parent/'Onderzoek-2.44'
 data=folder/'data'
 docs=root/'docs'
-report=folder.parent/'Soccer-Stars-Leagues-2.45-Onderzoek.html'
+version=(root/'VERSION').read_text().strip()
+report=folder.parent/f'Soccer-Stars-Leagues-{version}-Onderzoek.html'
 
 def markdown(body):
  # Keep references to code, test names and files inside the text. A
@@ -67,7 +68,7 @@ titles={
  'beleid-trainers44':'Trainerwisselingen','beleid-inzet44':'Inzet en salaris per speler','roosters44':'Competitieplanning en marktniveau','europanetto44':'Europese opbrengst per club',
  'competities43-landen':'Coëfficiënten en nieuwe tickets','competities43-europaduels':'Premies per ronde','competities43-campagnes':'Begroting en Europees vervolg',
  'recettes44':'Opbrengsten per clubjaar','postenboeken44':'Hoofdsom, rente en aflossingen','postenfacturen44':'Factuur en afwikkeling','postenregels44':'Individuele boekingen',
- 'verstek44':'Reglementaire uitslagen · 2.43 en 2.45','verzuim44':'Uitval per speler',
+ 'verstek44':f'Reglementaire uitslagen · 2.43 en {version}','verzuim44':'Uitval per speler',
  'basis44':'Werkelijke opstellingen en speelminuten','landniveau44':'Land, niveau en periode','cohorten44':'Vaste en wisselende meetgroepen',
  'rang44':'Individuele wisselingen in de beste vijf','bijdrage-vijf':'Uitsplitsing van de verandering','bijdragen44':'Herkomst van de groei',
  'marktvenster44':'Vijfde speler, zesde speler en vacatures','latereinstroom44':'Later onder 55 en vergelijkbare starters',
@@ -128,7 +129,7 @@ def build(checks,extra,summary,stats,chapters,tab):
   sections.append('<section id="'+key+'"><article>'+markdown(source)+'</article></section>')
  metrics='<div class="metrics">'+''.join('<div><b>'+simple(v)+'</b><span>'+html.escape(k)+'</span></div>' for k,v in stats)+'</div>'
  page=(root/'tools/verslag44.html').read_text()
- for key,replacement in [('STATS',metrics),('SUMMARY',markdown(summary)),('CONTENT','\n'.join(sections)),('JS',(root/'tools/verslag44.js').read_text()),('JSON',dump(dict(checks=checks,priorities=extra,groups=groups,topics=topics,tables=tab)))]:
+ for key,replacement in [('VERSION',version),('STATS',metrics),('SUMMARY',markdown(summary)),('CONTENT','\n'.join(sections)),('JS',(root/'tools/verslag44.js').read_text()),('JSON',dump(dict(checks=checks,priorities=extra,groups=groups,topics=topics,tables=tab)))]:
   assert '@@'+key+'@@' in page
   page=page.replace('@@'+key+'@@',replacement)
  assert not re.search(r'@@[A-Z]+@@',page)

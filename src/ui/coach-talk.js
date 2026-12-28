@@ -18,7 +18,8 @@ function when(w,y,day){
 }
 function summary(w,c,details=false){
  if(!c)return note('Je hebt geen lopend clubcontract.');
- const t=w.teams[c.club],goal=t.assignment?.year===c.start?t.assignment.goals?.[0]?.label:null;
+ const t=w.teams[c.club],goal=c.start<=w.year&&c.until>=w.year?
+  modWorldBoard.currentGoal45(w,t)?.label:null;
  const option=35-Math.round(t.board20.patience*6);
  return '<div class="ct34"><div class="ctHeading">'+crest(t)+'<div><small>HOOFDTRAINER  ·  S'+c.start+' – S'+c.until+'</small><strong>'+esc(t.name)+'</strong><span>'+when(w,c.start,c.startDay34??(c.start===w.year&&!c.signed34&&details?w.day:0))+' – '+when(w,c.until,c.until===w.year?end16(w):172)+'</span></div></div>'+
   '<div class="ctMoney"><div><small>Vast per seizoen</small><b>'+cash(c.pay)+'</b></div><div><small>Tekengeld</small><b>'+cash(c.sign)+'</b></div></div>'+

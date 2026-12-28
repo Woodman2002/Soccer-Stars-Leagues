@@ -109,7 +109,18 @@ test('Dijon houdt rekening met een eigen lopend bod, ook na herladen',()=>{
  assert.equal(F.payPressure44(w,t,p,terms),null);
  w.tenders28=[{buyer:t.id,id:'andere',owner:'free',year:1,due:7,until:7,fee:0,deal:{weekly:.1,fee:1}}];
  const pressure=F.payPressure44(w,t,p,terms);
- assert.deepEqual([pressure.first,pressure.day,pressure.peak],[7,17,.871]);
+ // The first player saves €16/week, the second €15, both from
+ // halfway through week 2. Cumulative wages in week 5 are €60,111.50.
+ // The pending signing holds a further 3.5 weeks of €100 and €1,000.
+ const day17=F.paymentCalendar43(w,t,p,terms)[0].events.find(x=>x.day===17&&x.kind==='pay');
+ const payroll=Math.round(12013*5+1.5*(16+15));
+ assert.equal(payroll,60112);
+ const available=2212-1000+(62821-12564)-(payroll-12044)-(3654-731);
+ assert.equal(available,478);
+ assert.equal(day17.cash,available/1000);
+ assert.deepEqual([pressure.first,pressure.day,pressure.peak],[7,17,(1000+350-available)/1000]);
+ assert.equal(pressure.extra,.872);
+ assert.equal(pressure.without,0);
  const copy=JSON.parse(JSON.stringify(w));
  assert.deepEqual(F.payPressure44(copy,copy.teams.c196,p,terms),pressure);
  assert.equal(F.payPressure44(w,t,p,{...terms,weekly:.608,fee:0}),null);

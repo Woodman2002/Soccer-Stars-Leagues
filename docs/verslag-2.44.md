@@ -1,4 +1,4 @@
-# Herkomst en controle van Soccer Stars Leagues 2.45
+# Herkomst en controle van Soccer Stars Leagues 2.45.1
 
 [Zelf beslissen in het spel](keuzes-2.44.md) beschrijft de spelerskant. Deze tekst is bedoeld voor iemand die bedragen, beslissingen of de overdracht wil nalopen.
 
@@ -8,9 +8,11 @@ De bewaarde basis is 2.43 op `cf67acc8bcc8ad0e503b2cdbffc6aee8900d4dbd`. Het SHA
 
 ## Afzonderlijke versies
 
-Op verzoek is de eerdere speelbare versie 2.44 op `804c5a1` afzonderlijk op GitHub bewaard. De zevende poging sloot één seizoen af met 2.252 uitslagen. De wekelijkse herstelkeuze, de kasruimte bij een schikking en de raming van speeltijd vroegen daarna om verbeteringen. Zie de [aanvullende gevallen X64 tot en met X70](44/aanvullend.md) en de [vergelijking met werkelijke opstellingen](44/minutenraming.md). De interne mapnaam `Onderzoek-2.44` en bestaande scriptnamen blijven behouden om de verwijzingen naar de originele meetgegevens geldig te houden. De nieuwe versie en haar distributie heten 2.45.
+Op verzoek is de eerdere speelbare versie 2.44 op `804c5a1` afzonderlijk op GitHub bewaard. De zevende poging sloot één seizoen af met 2.252 uitslagen. De wekelijkse herstelkeuze, de kasruimte bij een schikking en de raming van speeltijd vroegen daarna om verbeteringen. Zie de [aanvullende gevallen X64 tot en met X70](44/aanvullend.md) en de [vergelijking met werkelijke opstellingen](44/minutenraming.md). De interne mapnaam `Onderzoek-2.44` en bestaande scriptnamen blijven behouden om de verwijzingen naar de originele meetgegevens geldig te houden. De daaropvolgende versie 2.45 is vóór poging acht onder `5371442` op GitHub bewaard.
 
-De test start nadat alle uitvoerbare controles op de nieuwe installatie zijn afgerond en `main` op GitHub en de lokale geteste revisie dezelfde commit hebben. De controle staat in `controles/github-start.txt`. Geen van de zeven gestopte pogingen levert een stand, speler of uitslag aan een latere carrière.
+Poging acht sloot S1 af en bereikte in het opgeslagen dagboek S2 dag 28. Bij de analyse van S1 bleek dat St. Pauli na de laatste speelronde nog rekening kon houden met de kampioenspremie. De wijzigingen in 2.45.1 betreffen de premie, de overige al bekende verplichtingen, de vooraf vastgelegde trainersopdracht en de weergave van de jaarprognose. De [vergelijkingen X71 tot en met X77](44/aanvullend.md) verwijzen naar de bewaarde begrotingen en bedragen. De bijbehorende proeven staan in `tests/eindstand45.test.mjs`, `tools/slotposten45.mjs` en in de map `controles/plaatsgeld` van de controlebestanden.
+
+De test start nadat alle uitvoerbare controles op de nieuwe installatie zijn afgerond en `main` op GitHub en de lokale geteste revisie dezelfde commit hebben. De controle staat in `controles/github-start.txt`. Geen van de acht gestopte pogingen levert een stand, speler of uitslag aan een latere carrière.
 
 ## Vóór de eindproef
 
@@ -49,7 +51,9 @@ De invoer 20 gebruikt de bestaande tijdschaal van de motor. Een normale helft du
 
 ## Het onderzoek opnieuw opbouwen
 
-Pak de afzonderlijke gegevensarchieven uit met hun mappenstructuur. De gegevensmap ligt naast de bronmap. De ruwe dagboeken, jaaropeningen en herstelpunten liggen in de bronmap. De onderstaande opdrachten lezen de uitgepakte gegevens. De nummers 43 in sommige bestandsnamen verwijzen naar de hergebruikte meetmethode. De twee expliciete paden voorkomen vermenging met de basisversie. Handgeschreven beoordelingen en de historische vergelijking zijn als bron meegeleverd.
+Pak de afzonderlijke gegevensarchieven uit met hun mappenstructuur. Elk archief met twee seizoenen bevat `UITLEG.txt`. Maak de meetbestanden daaruit terug met `node herstelpunten45.mjs S1.json /pad/naar/Soccer-Stars-Leagues/dist/sim-23901-20` en pas het nummer per jaar aan. De controle met `--check` in plaats van de doelmap vereist geen wegschrijven van het oorspronkelijke bestand. Gebruik voor dezelfde gzip-uitvoer Node 24.22.3 onder Linux. Er worden geen spelobjecten ingelezen bij het terugzetten. De afzonderlijke Zstandard-reeksen kunnen ook met zstd en een venster van 256 MiB opnieuw worden gelezen volgens de index. Alleen het maken van deze archieven gebruikt het lokale programma zstd. Het spel en de import van seizoen 11 hebben dit niet nodig.
+
+De gegevensmap ligt naast de bronmap. De ruwe dagboeken, jaaropeningen en herstelpunten liggen in de bronmap. De onderstaande opdrachten lezen de uitgepakte gegevens. De nummers 43 in sommige bestandsnamen verwijzen naar de hergebruikte meetmethode. De twee expliciete paden voorkomen vermenging met de basisversie. Handgeschreven beoordelingen en de historische vergelijking zijn als bron meegeleverd.
 
 ```bash
 d=dist/sim-23901-20
@@ -84,7 +88,7 @@ for y in {1..10}; do
 done
 python3 tools/biedhistorie44.py
 python3 tools/verslag44.py
-python3 tools/rapporttest44.py ../Soccer-Stars-Leagues-2.45-Onderzoek.html
+python3 tools/rapporttest44.py ../Soccer-Stars-Leagues-2.45.1-Onderzoek.html
 ```
 
 Voor de zelfstandige HTML-uitgave gebruikt het project Python, Pandoc en de sjablonen in `tools/verslag44.*`. Het resultaat kan lokaal worden geopend. CSV-bestanden gebruiken een puntkomma als scheidingsteken. Afzonderlijke tabellen worden pas bij openen door de browser uitgepakt. De mobiele controle gebruikt Chromium en Playwright met aanraakbediening.

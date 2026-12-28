@@ -142,7 +142,8 @@ const modUiPrestige=(()=>{
    (timeline.length?'<h3>Mijlpalen</h3>'+timeline.join(''):'')+'</div>';
  }
  function identity(w,t){
-  const info=modDataIdentity.clubs[t.id],goals=t.assignment?.goals||[];
+  const info=modDataIdentity.clubs[t.id],primary=modWorldBoard.currentGoal45(w,t);
+  const goals=primary?[primary,...(t.assignment?.year===w.year?t.assignment.goals?.slice(1)||[]:[])]:[];
   const stadium=modWorldInvestment.name(t);
   const F=modWorldFacilities,n=F.seats(t);
   const sites=t.site37?'<details><summary>Voorzieningen</summary>'+

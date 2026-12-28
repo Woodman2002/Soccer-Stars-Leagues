@@ -153,7 +153,24 @@ function dijon(){
 }
 const a=mirandes(),b=dijon();
 assert.equal(b.choices[0].calendar.pressure.first,10);
-assert.equal(b.choices[0].calendar.pressure.extra,.521);
+// Day 5 is midway between paydays 1 and 2. Both wage changes took
+// effect then. Round the total only once, including exact half euros.
+const arr=b.choices[0].calendar;
+const sourceTeam=read(6).teams.c196;
+assert.equal(Math.round(sourceTeam.payAdjustment*1e6),46500);
+assert.equal(Math.round(sourceTeam.roster.reduce((s,p)=>s+p.week17,0)*1000),12013);
+const cash=b.actual.slice(1,6).map(x=>round(x.cash-x.coachDue-x.playersDue));
+assert.deepEqual(cash,[.212,.016,-.162,-.342,-.522]);
+const current=cash.map((v,i)=>{
+ if(!i)return v;
+ const before=read([0,8,11,14,18][i]).teams.c196;
+ const wages=Math.round((12013*(i+1)*2+93)/2);
+ assert.equal(Math.round(before.flows.playerCost11*1000),wages-Number(i===2));
+ assert.equal(F.playerCost11(read(6),sourceTeam,(i+1)/52).payroll,wages/1000);
+ return round(v+before.flows.playerCost11-wages/1000);
+});
+assert.deepEqual(arr.events.map(x=>x.cash),current);
+assert.equal(arr.pressure.extra,-cash.at(-1));
 assert.equal(b.choices[1].calendar.pressure,null);
 assert.equal(a.comparisons[0].fixedPressure.extra,1.675);
 assert.equal(a.comparisons[0].fixedPressure.without,.094);
@@ -163,7 +180,7 @@ assert.match(UI.payText44(a.comparisons[0].fixedPressure),/1.769.*1.675/);
 console.log(JSON.stringify({snapshotBuild:source,observedBuild:check,pressureAvailable:!!F.payPressure44,
  units:'k€',notes:[
  'S1 poging 4. De werkelijke standen na een dag zijn de volgende opgeslagen voorstanden.',
- 'De kalender is een berekening op de beslisdag. Opeenvolgende afrondingen kunnen een euro verschillen.',
+ 'De kalender voegt beide loonwijzigingen vóór afronding samen. Op dag 10 rondde de oude boeking van € 36.085,50 naar beneden af. De huidige raming rondt af op € 36.086.',
  'De risicoproef wijzigt alleen de voorkeur van Mirandés op een geïsoleerde kopie. De oorspronkelijke huur blijft gelijk. De aparte shortlist laat een nieuw voorstel voor alleen die speler zien.',
  'Bij Dijon is de eerste loonswijziging afzonderlijk verwerkt. De tweede offerte zonder premie is een vergelijking bij gelijkblijvende overige clausules. Er is niets uitgevoerd.'
  ],mirandes:a,dijon:b},null,2));

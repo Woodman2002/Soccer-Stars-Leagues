@@ -323,7 +323,7 @@ function createWorld(club='c0',seed=1,custom=null){
  modWorldPrestige.start(w);
  return w;
 }
-function setObjective(w){clubObjective(w)}
+function setObjective(w){clubObjective(w);modWorldBoard.openGoals45(w)}
 function inviteFriendly(w){
  if(w.unemployed20)return;
  const own=w.teams[w.club];
@@ -658,7 +658,10 @@ function* calendarSteps(w,options,parallel){
    const report=!w.custom&&((talent29.orders42(w).some(o=>o.due===w.day))||w.training?.due===w.day);
    const deadline=!w.custom&&((w.jobOffer?.until===w.day&&!w.jobOffer.signed)||modWorldIncoming.both42(w).some(o=>o.until===w.day)||w.offers.some(o=>o.state==='counter'&&o.expires===w.day));
    const previousInterest=w.incoming,oldOffers28=w.inbox28?.length||0;
-   if(!w.birthCalendar&&!w.custom)birthdays(w,true);if(!w.custom)clubObjective(w);
+   if(!w.birthCalendar&&!w.custom)birthdays(w,true);if(!w.custom){
+    clubObjective(w);
+    if(w.teams[w.club].objective45?.year!==w.year)modWorldBoard.openGoals45(w);
+   }
    if(w.prepared!==w.day)recoverDay12(w);
    if(!w.custom)modWorldMarket.processForward14(w);
    const dutyNews=w.custom?[]:prepareDuty(w);
@@ -820,6 +823,7 @@ function newSeason(w,destination=null){
  const reason=dismissal(w);
  if(!destination&&!w.quit20&&(reason||w.private21?.resign&&!w.private21?.next))w.quit20=true;
  for(const t of Object.values(w.teams))modWorldDeals.closeCouncil24(w,t);
+ const staff45=new Map(Object.values(w.teams).map(t=>[t.id,modWorldFinance.staffCost45(w,t)]));
  const coachClaims34=modWorldDeals.settlementCareer21(w,reason,destination);
  const leaving=reason?'Ontslag':destination?'Overstap':w.private21?.contract?.until<=w.year?'Einde contract':'Vrijwillig vertrek';
  if(w.quit20&&!destination&&!w.unemployed20){
@@ -863,7 +867,7 @@ function newSeason(w,destination=null){
   (my.boss20.jobs??=[]).push(my.id);
   modWorldJobs.cover(w,my,w.year+1);modWorldJobs.clearDesk(w);
  }
- reviewCoaches(w,destination);annual(w,w.history[0].clubs,destination??(w.unemployed20?null:w.club),coachClaims34);
+ reviewCoaches(w,destination);annual(w,w.history[0].clubs,destination??(w.unemployed20?null:w.club),coachClaims34,staff45);
  // Outside renewals and competing bids for next season still need
  // the same post-licence field as the domestic contract decisions.
  modWorldAbroad.close42(w);

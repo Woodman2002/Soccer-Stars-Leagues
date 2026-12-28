@@ -5,13 +5,15 @@ The Pages build stays separate. This does not start or resume a career.
 from pathlib import Path
 from zipfile import ZipFile, ZIP_STORED, ZIP_DEFLATED
 import hashlib, json, subprocess
+from herstelarchief45 import ship_days
 
 repo=Path(__file__).resolve().parents[1]
 parent=repo.parent
 docs=parent/'Onderzoek-2.44'
-dest=parent/'SSL-2.45'
+version=(repo/'VERSION').read_text().strip()
+dest=parent/('SSL-'+version)
 src=repo/'dist/sim-23901-20'
-stem='Soccer-Stars-Leagues-2.45-'
+stem='Soccer-Stars-Leagues-'+version+'-'
 package='Soccer-Stars-Leagues-'+(repo/'VERSION').read_text().strip()+'-Pages.zip'
 base='cf67acc8bcc8ad0e503b2cdbffc6aee8900d4dbd'
 def sha(path):
@@ -73,9 +75,9 @@ def main():
  for n in range(1,11,2):
   days=[x for x in daily if int(x.name.split('-')[1]) in (n,n+1)]
   assert len(days)==104,len(days)
-  output.append(ship(f'Herstelpunten-S{n}-S{n+1}',days))
+  output.append(ship_days(src,dest,parent/('SSL-dagarchief-'+tested[:10]),n))
  record=dest/'LEESMIJ.md'
- record.write_text(f"""# Soccer Stars Leagues 2.45
+ record.write_text(f"""# Soccer Stars Leagues {version}
 
 De speelbare ZIP, het zelfstandige HTML-onderzoek en het importbestand van seizoen 11 hebben ieder hun eigen download. De controlesommen in SHA256SUMS zijn relatief aan de map boven de bronmap.
 
@@ -87,9 +89,9 @@ De speelbare ZIP, het zelfstandige HTML-onderzoek en het importbestand van seizo
 
 - Broncode bevat het hele project behalve de al afzonderlijk geleverde Pages-ZIP. Met Python 3 en `python3 tools/build.py --release` in de bronmap bouw je die ZIP opnieuw. Het verschilbestand laat ook de test- en documentatiewijzigingen zien. De Git-bundel bevat de lokale geschiedenis vanaf de genoemde basis inclusief de ZIP. Met die basis aanwezig kan Git de bundel controleren en inlezen.
 - Meetgegevens bevat tabellen, de aanvullende onderzoeken en beide beoordelingen vooraf. Controles bevat de testlogboeken en de verificaties. De afgebroken pogingen zijn apart gehouden.
-- De ruwe dagboeken, clubboeken, opstellingen en marktkeuzes staan bij Beslissingen-en-metingen. De tien V8-bestanden bij Jaaropeningen zijn exact de bewaarde toestanden na iedere overgang. De laatste daarvan is tevens de eindtoestand van de simulator. De herstelpunten per twee seizoenen bevatten de ochtenden en de toestand voor afrekening. Samen herstellen de ZIP-bestanden de verwachte structuur naast en in de bronmap.
+- De ruwe dagboeken, clubboeken, opstellingen en marktkeuzes staan bij Beslissingen-en-metingen. De tien V8-bestanden bij Jaaropeningen zijn exact de bewaarde toestanden na iedere overgang. De laatste daarvan is tevens de eindtoestand van de simulator. De herstelpunten per twee seizoenen bevatten de ochtenden en de toestand voor afrekening. De dagstanden zijn per seizoen samen gecomprimeerd. Voer het meegeleverde herstelprogramma uit volgens UITLEG.txt om de 52 oorspronkelijke meetbestanden per jaar byte voor byte terug te zetten. De controlelijst in ieder dagarchief geldt vanuit de uitgepakte map.
 - Alleen het gecomprimeerde JSON-bestand is een spelersback-up. Lees uitsluitend zelf geverifieerde V8-bestanden met dezelfde Node-versie als de simulatie. De beslislogboeken zijn gzip-bestanden met opeenvolgende leden. Python gzip leest al deze leden. Een regel is één registratie. Kolomnamen en berekeningen staan bij de meetprogramma’s en in docs/verslag-2.44.md.
-- Elk gegevensarchief bevat een lijst met SHA-256 per opgenomen bestand. Controleer vanaf de hoofdmap met `sha256sum -c CONTROLE-….sha256`. Een gewijzigde mapnaam vraagt om aanpassing van de controlepaden.
+- Elk gegevensarchief bevat een lijst met SHA-256 per opgenomen bestand. Controleer de andere archieven vanaf de hoofdmap met `sha256sum -c CONTROLE-….sha256`. Een gewijzigde mapnaam vraagt om aanpassing van de controlepaden.
 """)
  output.append(record)
  (dest/'SHA256SUMS').write_text(marker(output))

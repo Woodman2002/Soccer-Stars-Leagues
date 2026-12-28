@@ -344,9 +344,9 @@ function bankReview44(w,t,term,forecast=budgetForecast(w,t)){
  const shortage=early.next>0&&early.pay.day!=null?{year:w.year,day:early.pay.day,cash:-early.next}:null;
  // Ordinary league sales are a projection. Eliminate hypothetical
  // transfers, bonuses, promotion, new equity and unsigned sponsorship.
- const variable=Math.max(0,sponsor9(w,t)-Math.max(guaranteedSponsor11(w,t),paidSponsor11(w,t)));
+ const variable=variableSponsor45(w,t);
  const unsettled=bills.reduce((n,x)=>n+(x.from===t.id&&x.year===w.year&&billDue29(w,x)?x.amount:0),0);
- let cash=round9(forecast.prudent29-Math.max(0,forecast.merit)-unsettled-variable+
+ let cash=round9(forecast.prudent29-unsettled-variable+
   gatePlan41(w,t,true)+plan.outlook.entry);
  const cost=settlement(w,t,null,1,true),annual=cost.income+gatePlan41(w,t);
  let bankLow=Infinity;
@@ -431,8 +431,8 @@ function agree11(w,t,confirm=false){
  const {interest,due,overdraftInterest,schedule}=debt10(w,copy);
  const forecast=budgetForecast(w,copy);
  const incoming=(w.globe20?.bills||[]).reduce((s,b)=>b.from===t.id&&b.year===w.year&&(!b.conditional||w.teams[b.to]?.division<b.base)?s+b.amount:s,0);
- const variable=Math.max(0,sponsor9(w,t)-Math.max(guaranteedSponsor11(w,t),paidSponsor11(w,t)));
- if(!forecast||round9(forecast.prudent29-Math.max(0,forecast.merit)-incoming-variable)<0)
+ const variable=variableSponsor45(w,t);
+ if(!forecast||round9(forecast.prudent29-incoming-variable)<0)
   return reject('Zonder extra ontvangsten kan de club de eerste termijn bij de jaarafsluiting niet betalen.');
  const year=w.year,term=schedule.length,totalInterest=round9(schedule.reduce((s,x)=>s+x.interest,0));
  const review=bankReview44(w,copy,term,forecast);
@@ -1091,7 +1091,25 @@ function sponsor9(w,t){
   return sponsorValue11(t,q,true);
  }
  const s=t.commerce9?.year===w.year?t.commerce9:preview9(w,t);
- return sponsorValue11(t,s,!s.closed);
+ return sponsorValue11(t,s,!s.closed&&(s.partner!=='publiek'||!finalCrowd45(w,t)));
+}
+// Do not distribute a year-end bonus through the normal wage instalments.
+// Once the play-offs have been drawn there can be no unknown competitive
+// home date. Turnout can still change if a home game remains to be played.
+function finalCrowd45(w,t){
+ if(!w.pyramid?.[t.country]){
+  // Both finals are drawn before the last possible withdrawal hearing.
+  // An unresolved tie or a possible home play-off keeps turnout open.
+  if(w.day<=modWorldLicence.lastHearing45)return false;
+  const place=finalPlace45(w,t);
+  if(!place||place===7)return false;
+ }
+ return !calendar42(w,t).some(f=>f.h===t.id&&!f.sc&&!f.withdrawn22&&f.type!=='intl'&&f.type!=='friendly');
+}
+function variableSponsor45(w,t){
+ const sales=t.commerce9;
+ if(sales?.year===w.year&&(sales.partner==='vast'||sales.closed||finalCrowd45(w,t)))return 0;
+ return Math.max(0,sponsor9(w,t)-Math.max(guaranteedSponsor11(w,t),paidSponsor11(w,t)));
 }
 function guaranteedSponsor11(w,t){
  const s=t.commerce9;
@@ -1372,6 +1390,19 @@ function marketIncome(w,t,d=t.division,future=false){
 }
 // Keep the full-year estimate separate from the cash still to arrive.
 // Once the passes are sold all of their proceeds are already in the bank.
+// Season passes stay on the ledger until a real game is played or
+// the unused balance is returned. Replicate the release rounding.
+function passes45(w,t){
+ const s=t.commerce9;
+ if(s?.year!==w.year||s.closed||!s.remaining)return {dates:0,refund:0};
+ if(!s.covered||!w.fixtures)return {dates:s.remaining,refund:0};
+ let dates=0;
+ for(const f of calendar42(w,t))if(f.h===t.id&&!f.sc&&!f.withdrawn22&&!s.played?.['duel:'+f.id]&&s.covered.includes(f.id))dates++;
+ if(dates>=s.remaining)return {dates:s.remaining,refund:0};
+ let refund=s.deferred||0;
+ for(let i=0;i<dates;i++)refund=round9(refund-round9(refund/(s.remaining-i)));
+ return {dates,refund};
+}
 function gatePlan41(w,t,remaining=false){
  if(w.custom||t.pending22||t.insolvent22||t.withdrawn22===w.year)return 0;
  const b=t.ledger,s=t.commerce9?.year===w.year?t.commerce9:null;
@@ -1389,7 +1420,10 @@ function gatePlan41(w,t,remaining=false){
   return b.leagueNet41*(t.division===4?1:7)/games*price;
  }
  const next=s?.closed||w.finished;
- const n=active?.covered?.length??(next?(t.division===4?1:7):
+ const outstanding=active?passes45(w,t):null;
+ if(remaining&&outstanding&&!outstanding.dates)return 0;
+ const completed=active?.covered?active.covered.length-active.remaining:0;
+ const n=active?.covered?completed+outstanding.dates:(next?(t.division===4?1:7):
   calendar42(w,t).filter(f=>f.h===t.id&&cover9(f)&&!f.withdrawn22&&!f.sc).length);
  if(!n)return 0;
  const q=active&&Number.isFinite(active.money)?active:quote9(w,t,n);
@@ -1407,13 +1441,13 @@ function gatePlan41(w,t,remaining=false){
  const match=turnout37(q,capacity,true,pull,0,false,crowd,ref9(t));
  const day=margin37(w,t,q,match,stand,G.effective(t,'commerce'));
  const net=day.net+day.revenue-day.cost+(legacy?0:day.hospitality)-day.organisation;
- return round9(remaining&&active?active.remaining*net:q.money+n*net);
+ return round9(remaining&&active?outstanding.dates*net:q.money-(outstanding?.refund||0)+n*net);
 }
 // The parent pays in full outside the agreed loan dates. On the return
 // date end27 transfers the already earned share to both pay adjustments.
 const loanUntil42=(w,l)=>l.end42==null?1:modWorldDeals.portion11(w,l.end42);
 const loanShare42=(w,l)=>l?.end42!=null&&w.day>=l.end42?0:l?.share??1;
-function playerCost11(w,t,portion=1){
+function playerCost11(w,t,portion=1,exact=false){
  let payroll=t.payAdjustment||0,weekly=0;
  const borrowed=l=>Math.max(0,Math.min(portion,loanUntil42(w,l))-modWorldDeals.portion11(w,l.start))*(l.share??1);
  for(const p of t.roster){
@@ -1425,9 +1459,16 @@ function playerCost11(w,t,portion=1){
   const pay=wage(p),l=p.loan;
   weekly+=pay*(1-loanShare42(w,l));payroll+=pay*52*(portion-borrowed(l));
  }
- return {payroll:round9(payroll),weekly};
+ return {payroll:exact?payroll:payEuro45(payroll),weekly};
 }
-function signedPayroll43(w,t,day,portion){
+function payEuro45(payroll){
+ // At a half euro, summation order (notably a loan returning after
+ // week 52) must not change the invoice. Preserve legacy fractional pay
+ // outside a tolerance of one ten-millionth of one euro.
+ const euros=payroll*1000,half=Math.floor(euros)+.5;
+ return Math.round(Math.abs(euros-half)<1e-7?half:euros)/1000;
+}
+function signedPayroll43(w,t,day,portion,exact=false){
  const D=modWorldDeals;
  // Only binding changes before the pay date alter the current payroll.
  // Fees, deposits and a possible purchase option are not wages.
@@ -1449,7 +1490,7 @@ function signedPayroll43(w,t,day,portion){
    change-=after*wage(p)*(1-p.loan.share);
  }
  const team=change?{...t,payAdjustment:(t.payAdjustment||0)+change}:t;
- return playerCost11(w,team,portion).payroll;
+ return playerCost11(w,team,portion,exact).payroll;
 }
 // Gross cash to cover the first pay date after today. On a pay date,
 // the cumulative amount also covers today's charge if it has not been
@@ -1542,10 +1583,40 @@ function refund14(w,buyer,x){
  buyer.cash=round9(buyer.cash+x.fee+x.signing);
  return true;
 }
+// The staff charge covers the expiring season. Quote it before the
+// club changes coach, reputation or division during the transition.
+function staffCost45(w,t){
+ return Math.round(marketIncome(w,t)*(.008+t.manager*.000067));
+}
+const heldLoan45=l=>!!(l&&!l.outside42&&(l.must28||l.purchase42));
+// Ordinary loans return before overhead is charged. Conditional purchases
+// are resolved after licensing, so the borrower still has the player.
+function closingSquad45(w,t,title){
+ const book=modWorldMarket.commitments14(w,t);
+ let size=book.incoming.length-book.outgoing.length,bonuses=0;
+ const departing=title&&book.outgoing.length?new Set(book.outgoing.map(x=>x.id)):null;
+ for(const p of t.roster){
+  if(p.coverSlot!=null)continue;
+  if(!p.loan||heldLoan45(p.loan))size++;
+  if(title&&!p.loan&&!departing?.has(p.id))bonuses+=p.terms20?.title28||0;
+ }
+ for(const p of modWorldLoans.onLoan22(w,t))if(!heldLoan45(p.loan)){
+  size++;if(title)bonuses+=p.terms20?.title28||0;
+ }
+ if(title)for(const x of book.incoming)bonuses+=x.options20?.title28||0;
+ return {size,bonuses};
+}
+function coachAwards45(w,t,place){
+ const c=contract11(w,t);
+ if(!c||c.club!==t.id||c.start>w.year||c.until<w.year||c.released||c.awards34===w.year||
+    t.pending22||t.withdrawn22===w.year||t.insolvent22)return 0;
+ const goal=place&&c.bonus&&modWorldBoard.earnedGoal45(w,t,place);
+ return (goal?.met?c.bonus:0)+(place===1?c.title||0:0)+(modWorldCoachFinance.cupEarned45(w,t,c)?c.cup34||0:0);
+}
 function budgetForecast(w,t){
  const level=w.strength[t.country]?.[t.division];
  if(level==null)return null;
- const {payroll:current,weekly}=playerCost11(w,t);
+ const {payroll:current,weekly}=playerCost11(w,t,1,true);
  // Separate the end-of-year estimate from what is safe to spend today.
  let after=t.deposits14?.reduce((s,x)=>s+52*x.weekly*(1-modWorldDeals.portion11(w,x.start)),0)||0;
  let released=0,proceeds=0,purchases=0;
@@ -1569,30 +1640,36 @@ function budgetForecast(w,t){
   released+=52*wage(p)*(1-modWorldDeals.portion11(w,x.start));
   proceeds+=x.fee-modWorldDeals.resaleShare(p,t.id,x.fee);
  }
- const futureCost14=round9(after-released);
- const payroll=round9(current+futureCost14);
+ const rawPay45=current+after-released;
+ const payroll=payEuro45(rawPay45),futureCost14=round9(payroll-payEuro45(current));
  const remaining11=round9(Math.max(0,payroll-(t.flows?.playerCost11||0))+(t.playerDue11||0));
- const protected29=round9(Math.max(0,current+after-(t.flows?.playerCost11||0))+(t.playerDue11||0));
- const rank=w.pyramid?.[t.country]?.[t.division]?.indexOf(t.id);
- const estimate=settlement(w,t,rank>=0?{place:rank+1}:null);
+ const protected29=round9(Math.max(0,payEuro45(current+after)-(t.flows?.playerCost11||0))+(t.playerDue11||0));
+ // The base budget includes only a settled place. Partial standings
+ // inform the scenarios, never the budget or an earlier salary run.
+ const place=finalPlace45(w,t);
+ const title45=place===1;
+ const {size,bonuses}=closingSquad45(w,t,title45);
+ const bonuses45=closed11(w,t)?0:bonuses+coachAwards45(w,t,place);
+ const refund45=passes45(w,t).refund;
+ const estimate=settlement(w,t,place?{place}:null,1,false,size);
  const {operating,maintenance,interest,merit}=estimate;
  const wageAid42=payrollShare42(w,t,1,payroll);
  const income=round9(estimate.income-estimate.wageAid42+wageAid42);
  const planned37=modWorldFacilities.committed(w,t);
  const operations=round9(operating+planned37);
- const b=t.board20,fixed=marketIncome(w,t);
+ const b=t.board20;
  const licence=licenceDue42(w,t);
  const sponsorPaid11=paidSponsor11(w,t);
- const commercial=b?sponsor9(w,t)-sponsorPaid11-Math.round(fixed*(.008+t.manager*.000067))-modWorldDeals.managerCost21(w,t)-(t.salaryDue22||0):0;
+ const commercial=b?sponsor9(w,t)-sponsorPaid11-staffCost45(w,t)-modWorldDeals.managerCost21(w,t)-(t.salaryDue22||0):0;
  const financing=-charges10(w,t).service;
  const instalments=(w.globe20?.bills||[]).reduce((s,x)=>s+(x.year===w.year&&(!x.conditional||w.teams[x.to]?.division<x.base)?x.amount*((x.from===t.id)-(x.to===t.id)):0),0);
  const fixed11=paidIncome11(w,t);
- const closing=closed11(w,t)?t.cash:round9(t.cash-licence+commercial+financing+instalments+proceeds-purchases+income-fixed11+merit-remaining11-operations-maintenance-interest);
+ const closing=closed11(w,t)?t.cash:round9(t.cash-licence-bonuses45-refund45+commercial+financing+instalments+proceeds-purchases+income-fixed11+merit-remaining11-operations-maintenance-interest);
  const prudent29=closed11(w,t)?t.cash:round9(closing-proceeds-(protected29-remaining11));
  // Quote the future weekly commitment separately. Nothing from a
  // summer arrival is owed out of this year's remaining wages.
  const summer42=summerWeekly42(w,t);
- return {payroll,weekly,wageAid42,summer42,committed14:committed14(t)+summer42,futureCost14,proceeds,purchases,prudent29,protected29,remaining11,commercial,sponsorPaid11,financing,instalments,licence,income,fixed11,operations,planned37,maintenance,interest,merit,closing};
+ return {payroll,rawPay45,weekly,wageAid42,summer42,bonuses45,title45,refund45,closingSize45:size,committed14:committed14(t)+summer42,futureCost14,proceeds,purchases,prudent29,protected29,remaining11,commercial,sponsorPaid11,financing,instalments,licence,income,fixed11,operations,planned37,maintenance,interest,merit,closing};
 }
 
 // Amounts are in thousands of euros. Group & semi-final bonuses reward
@@ -1901,12 +1978,13 @@ function grossFixed44(w,t,division,rate,future=false){
 }
 // Loans and permanent wages need twelve months at today's rates. The
 // season ledger alone retains time already spent under previous policies.
-function settlement(w,t,position,portion=1,annual=false){
+const rosterCost45=(t,base,size)=>Math.round((t.pending22?0:base*.019)+size*.18);
+function settlement(w,t,position,portion=1,annual=false,size=t.roster.length){
  const {division=t.division,place}=position||{};
  const rate=rights41(w,t,division,annual),{base,pool,retained=0}=rate;
  // Allocate part of the shared rights to the finishing position, with
  // nine equal units per two participants. No club-specific prize premium.
- const merit=division>=4||!place?0:Math.round(pool==null?base*(4.5-place)*.035:pool*.065*(9-place));
+ const merit=prize45(rate,division,place);
  const delta=division===t.division?0:marketIncome(w,t,t.division,annual)-base;
  const transition=Math.round(Math.abs(delta)*(division>t.division?.15:.10));
  // The service desk handles the fan base, not the players' pay scales.
@@ -1921,7 +1999,7 @@ function settlement(w,t,position,portion=1,annual=false){
  costs.teaching=round9(costs.teaching+school);costs.medical=round9(costs.medical+care);
  costs.network=round9(costs.network*portion+scouts);
  // Carve standard care out of the existing general costs once.
- const general=Math.round((t.pending22?0:base*.019)+t.roster.length*.18)+Math.round(modWorldFacilities.seats(t)*.0007);
+ const general=rosterCost45(t,base,size)+Math.round(modWorldFacilities.seats(t)*.0007);
  const grossRights44=grossFixed44(w,t,division,rate,annual);
  const ceded44=mediaCut44(w,t,grossRights44,w.year+Number(annual));
  const rights=round9(grossRights44-ceded44);
@@ -1977,14 +2055,91 @@ function calendar42(w,t){
  if(!w.fixtures)return [];
  let c=calendars42.get(w.fixtures);
  if(!c||c.n!==w.fixtures.length){
-  c={n:w.fixtures.length,byTeam:new Map()};
-  for(const f of w.fixtures)for(const id of [f.h,f.a]){
-   if(!c.byTeam.has(id))c.byTeam.set(id,[]);
-   c.byTeam.get(id).push(f);
+  c={n:w.fixtures.length,byTeam:new Map(),leagues:new Map()};
+  for(const f of w.fixtures){
+   if(f.type==='league'){
+    if(!c.leagues.has(f.code))c.leagues.set(f.code,[]);
+    c.leagues.get(f.code).push(f);
+   }
+   for(const id of [f.h,f.a]){
+    if(!c.byTeam.has(id))c.byTeam.set(id,[]);
+    c.byTeam.get(id).push(f);
+   }
   }
   calendars42.set(w.fixtures,c);
  }
  return c.byTeam.get(t.id)||[];
+}
+const prize45=({base,pool},division,place)=>division>=4||!place?0:
+ Math.round(pool==null?base*(4.5-place)*.035:pool*.065*(9-place));
+// Public results only. Keep the fixtures in the index, never a table,
+// a ruling or a score. A result can change within the current date.
+function rankRange45(w,t,finalOnly=false){
+ if(w.custom||t.division>=4||t.pending22||t.withdrawn22===w.year||t.insolvent22)return null;
+ const published=w.pyramid?.[t.country]?.[t.division];
+ if(published){
+  const n=published.indexOf(t.id)+1;
+  return n?{best:n,worst:n,settled:true}:null;
+ }
+ if(!w.fixtures||w.day<modWorldCompetitions.leagueDays[0])return null;
+ calendar42(w,t);
+ const K=modWorldCompetitions,code=t.country+'/'+t.division;
+ const games=calendars42.get(w.fixtures).leagues.get(code);
+ if(!games?.length)return null;
+ const open=games.some(f=>!f.sc&&!f.withdrawn22);
+ // Another club may still withdraw, voiding its completed fixtures.
+ const irrevocable=w.day>modWorldLicence.lastHearing45;
+ if(finalOnly&&!irrevocable)return null;
+ const ids=new Set();
+ for(const f of games)if(!f.withdrawn22){ids.add(f.h);ids.add(f.a)}
+ if(!ids.has(t.id))return null;
+ if(!open){
+  const key='league:'+code;
+  const rows=K.decided21(w,key,K.table([...ids],games,w.teams,true,w.year));
+  const index=rows.findIndex(x=>x.id===t.id),shared=rows[index].shared21;
+  if(!shared)return {best:index+1,worst:index+1,settled:irrevocable};
+  const job=w.tie21?.[key],band=job?.frontier?.find(a=>a.ids.includes(t.id));
+  if(band)return {best:band.at+1,worst:band.at+band.ids.length,settled:false};
+  const n=(job?.ids?.indexOf(t.id)??-1)+1;
+  if(n)return {best:n,worst:n,settled:true};
+  return {best:shared,worst:shared+rows.filter(x=>x.shared21===shared).length-1,settled:false};
+ }
+ // In an unfinished competition, points already out of reach constrain
+ // both ends. Never use a temporary tiebreaker to decide a future tie.
+ const scores=new Map();
+ for(const id of ids){
+  const l=w.teams[id]?.licence;
+  const pts=-(l?.year==null||l.year===w.year?l?.points||0:0);
+  scores.set(id,{pts,max:pts});
+ }
+ for(const f of games)if(!f.withdrawn22)for(let i=0;i<2;i++){
+  const row=scores.get(i?f.a:f.h);
+  if(f.sc){const pts=K.points44(f,i);row.pts+=pts;row.max+=pts}
+  else row.max+=3;
+ }
+ const own=scores.get(t.id);
+ let best=1,worst=1;
+ for(const other of scores.values())if(other!==own){
+  if(other.pts>own.max)best++;
+  if(other.max>=own.pts)worst++;
+ }
+ return {best,worst,settled:irrevocable&&best===worst};
+}
+function finalPlace45(w,t){
+ const range=rankRange45(w,t,true);
+ return range?.settled?range.best:0;
+}
+function currentAward45(w,t,estimate){
+ const range=rankRange45(w,t);
+ const missing=t.division>=4||t.withdrawn22===w.year||t.insolvent22||
+  t.pending22&&!modWorldCompetitions.registrationOpen42(w,t);
+ if(missing)return {place:0,merit:0,low:0,high:0};
+ const {best=1,worst=8,settled=false}=range||{};
+ const rate=rights41(w,t),prize=n=>prize45(rate,t.division,n);
+ const place=Math.max(best,Math.min(worst,estimate));
+ const high=prize(best),low=settled?high:Math.min(0,prize(worst));
+ const merit=best===worst?high:round9(rate.pool==null?rate.base*(4.5-place)*.035:rate.pool*.065*(9-place));
+ return {place,merit:Math.min(high,Math.max(merit,prize(worst))),low,high,best,worst,settled};
 }
 // A projection has no route into the fixture generator, team rating or
 // result. The opening estimate is evaluated against like-for-like revenue.
@@ -2026,7 +2181,8 @@ function outlook42(w,t,base,sponsor,pending41){
  const currentCode=w.entries?.findIndex(ids=>ids.includes(t.id))??-1;
  if(!entry&&currentCode>=0&&!(f.entry>0)&&w.day<modWorldCompetitions.euDays[0]&&!t.pending22)
   entry=Math.round(4300*europeanRates[currentCode]);
- const place=+(8-7*form).toFixed(2);
+ const predicted=+(8-7*form).toFixed(2);
+ const award45=currentAward45(w,t,predicted);
  const previous=ledger?.outlook42;
  const error=previous?Math.abs(previous.error)/Math.max(1,previous.income):0;
  const reliability=1/(1+finance*error);
@@ -2037,7 +2193,7 @@ function outlook42(w,t,base,sponsor,pending41){
  const exposed=own.reduce((n,p)=>n+Number(expiry(p)||p.age>32),0)/Math.max(1,own.length);
  const conviction=reliability*(1-exposed*(1-risk));
  const middle=middlePrize41(w,t,t.division,true);
- const merit=middle*(9-place)/4.5;
+ const merit=middle*(9-predicted)/4.5;
  const runs=prior.filter(h=>h.money?.[2]>0);
  const seasons=prior.length+1;
  const history=runs.reduce((n,h)=>n+h.money[2],0);
@@ -2062,10 +2218,10 @@ function outlook42(w,t,base,sponsor,pending41){
  const ordinary=base+sponsor+Math.min(gates,gates*reliability)+merit+cupEstimate+upside*risk-downside*(1-risk);
  const forecast=ordinary+nextEurope;
  const cautious=base+known-downside+Math.min(0,gates);
- const receipt=base+sponsor+gates+merit+received+entry+(f.cup||0)+expected;
+ const receipt=base+sponsor+gates+award45.merit+received+entry+(f.cup||0)+expected;
  const appetite=risk*(board.immediate??.5);
  const budget=(n,low=cautious,high=ambitious)=>round9(n+(high-n)*appetite-(n-low)*(1-risk)*finance*(1-conviction));
- return {place,merit:round9(merit),entry,known,received,prize,cup,expected,form,current:round9(receipt),repeat:round9(repeat),
+ return {place:award45.place,merit:award45.merit,award45,entry,known,received,prize,cup,expected,form,current:round9(receipt),repeat:round9(repeat),
   confidence:conviction,advance:round9(advance),setback:round9(setback),cautious:round9(cautious),
   normal:round9(forecast),ambitious:round9(ambitious),estimated:budget(forecast),
   movement:[-downside,upside*risk-downside*(1-risk),upside],
@@ -2136,11 +2292,11 @@ function closingRoom41(w,t,annual=0,start=w.day,budget){
  if(w.custom||closed11(w,t)||t.pending22)return today;
  const b=budget??budgetForecast(w,t);
  if(!b)return today;
- // Only a signed sponsor minimum is certain. An enterprising board may
+ // Earned closing premiums are included only in the closing total. A board may
  // also count part of the uncollected domestic gate and sponsor upside.
- const sponsor=Math.max(0,sponsor9(w,t)-Math.max(guaranteedSponsor11(w,t),paidSponsor11(w,t)));
+ const sponsor=variableSponsor45(w,t);
  const risk=t.board20?.risk??0;
- const expected=b.prudent29-b.instalments-Math.max(0,b.merit)-sponsor+closingIncome42(w,t)+risk*sponsor;
+ const expected=b.prudent29-b.instalments-sponsor+closingIncome42(w,t)+risk*sponsor;
  const first=annual*(1-modWorldDeals.portion11(w,start));
  return round9(Math.min(today,expected-first));
 }
@@ -2261,11 +2417,12 @@ function entryCase42(w,t,p,terms){
 }
 // Only the portion after the handover changes employer or wage. The
 // final pay run and a mid-week comparison use the same boundaries.
-function proposalPay43(w,p,terms,portion=1){
+function proposalPay43(w,p,terms,portion=1,base=0){
  if(!p||terms.summer42)return 0;
  // An open offer only starts earning on the proposed registration date.
  // Use the ordinary fractional pay weeks and round after adding the group.
- if(terms.group44)return round9(52*terms.group44.reduce((sum,x)=>
+ const cost=delta=>round9(payEuro45(base+delta)-payEuro45(base));
+ if(terms.group44)return cost(52*terms.group44.reduce((sum,x)=>
   sum+x.weekly*Math.max(0,portion-modWorldDeals.portion11(w,x.due??w.day)),0));
  const start=modWorldDeals.portion11(w,terms.start??w.day);
  const until=terms.loan?Math.min(portion,loanUntil42(w,terms)):portion;
@@ -2273,13 +2430,14 @@ function proposalPay43(w,p,terms,portion=1){
  const full=terms.loan&&terms.must28?Math.max(0,until-Math.max(start,modWorldDeals.portion11(w,modWorldLoans.optionDay14(w)))):0;
  const change=terms.loan?(terms.share??1)*wage(p)*(part-full)+(terms.weekly||0)*full:
    ((terms.weekly||0)-(terms.renew?wage(p):(terms.relief||0)/52))*part;
- return round9(change*52);
+ return cost(change*52);
 }
 // One calculation for the board and its visible scenario. Later advances
 // remain in the full commitment but fall outside this first payday.
 function groupRoom44(w,t,p,terms,held=0,heldPay=0){
  const pay=shortTerm42(w,t);
- const firstPay=proposalPay43(w,p,terms,modWorldDeals.portion11(w,pay.day));
+ const at=modWorldDeals.portion11(w,pay.day);
+ const firstPay=proposalPay43(w,p,terms,at,signedPayroll43(w,t,pay.day,at,true));
  const dueFees=terms.group44.reduce((n,x)=>n+(x.due<=pay.day?x.fee:0),0);
  const room=round9(t.cash-dueNow42(w,t)-dueFees-held-pay.total+payCoverage42(w,t,pay)-firstPay-pay.weeks*heldPay);
  return {firstPay,room:room===0?0:room,day:pay.day};
@@ -2358,9 +2516,9 @@ function lineTerms44(w,t,budget){
  // accrued wages and the current bank instalment. Do not charge twice.
  const postponed=t.roster.reduce((s,p)=>s+(p.loan?.must28?p.loan.purchase42?.later||0:0),0);
  const unsupported=enrolled?0:Math.max(0,b.income-(independent?venueIncome42(w,t):0));
- const bonus=Math.max(0,sponsor9(w,t)-Math.max(sponsor,b.sponsorPaid11));
+ const bonus=enrolled?variableSponsor45(w,t):Math.max(0,sponsor9(w,t)-b.sponsorPaid11);
  const yearEnd44=closed?round9(secured-outstanding):
-  round9(b.prudent29-Math.max(0,b.merit)-incoming+claims-bonus-deferred-later-postponed);
+  round9(b.prudent29-incoming+claims-bonus-deferred+(b.refund45||0)-later-postponed);
  // Before registration an operating plan may include conditional
  // rights. A bank may not advance against an unconfirmed entry.
  const bankEnd44=round9(yearEnd44-unsupported);
@@ -2477,6 +2635,7 @@ function commitment42(w,t,p=null,terms={},budget,through43=1){
  const options=t.roster.filter(q=>q.id!==p?.id&&q.loan?.option!=null&&!q.loan.must28).map(q=>q.loan);
  if(terms.loan&&terms.option!=null&&!terms.must28)options.push({...terms,agreed17:terms});
  const addOns=c=>c?(c.title28||0)+(c.europe28||0)+(c.promotion||0):0;
+ const currentAddOns=c=>addOns(c)-(outlook.award45.settled?c?.title28||0:0);
  const openingBills44=new Map([[1,nextBills]]);
  const contingent=terms.group44?terms.group44.reduce((n,x)=>n+(x.options20?.extra||0),0):terms.options20?.extra||0;
  const invoices=new Map([[1,nextBills]]),conditional=new Map([[1,promisedPromotion42(w,t)+contingent]]);
@@ -2497,12 +2656,26 @@ function commitment42(w,t,p=null,terms={},budget,through43=1){
  for(const l of options)limit=Math.max(limit,l.agreed17?.years||0);
  if(!summer){
   const b=budget??budgetForecast(w,t);
-  const charge=proposalPay43(w,p,terms);
+  const charge=proposalPay43(w,p,terms,1,b.rawPay45);
+  const added=p&&!terms.renew&&!terms.summer42&&(!terms.loan||heldLoan45(terms))?
+   terms.group44?.length??Number(!t.roster.some(x=>x.id===p.id&&!x.loan)):0;
+  let overhead=0;
+  if(added&&b.closingSize45!=null){
+   const fixed=marketIncome(w,t),n=b.closingSize45;
+   const increase=rosterCost45(t,fixed,n+added)-rosterCost45(t,fixed,n);
+   if(increase)overhead=t.division===4?
+    round9(settlement(w,t,null,1,false,n+added).operating-b.operations+(b.planned37||0)):increase;
+  }
+  // An immediate signature can replace an existing title clause. A
+  // summer agreement and a loan option settled after licensing cannot.
+  const titleCost=b.title45&&p&&!terms.summer42&&!terms.loan?
+   (terms.group44?terms.group44.reduce((n,x)=>n+(x.options20?.title28||0),0):
+    (terms.options20?.title28||0)-(existing?.terms20?.title28||0)):0;
   const payroll=round9(b.remaining11+charge),instalments=invoices.get(0)||0;
-  const sponsor=Math.max(0,sponsor9(w,t)-Math.max(guaranteedSponsor11(w,t),paidSponsor11(w,t)));
+  const sponsor=variableSponsor45(w,t);
   const aid=payrollShare42(w,t,1,b.payroll+charge)-(b.wageAid42||0);
-  const base=round9(b.closing-b.instalments-b.proceeds-b.merit-sponsor-charge-upfront-loanDue+aid-interest44);
-  const income=b.income+aid-b.fixed11+Math.max(0,guaranteedSponsor11(w,t)-b.sponsorPaid11);
+  const base=round9(b.closing-b.instalments-b.proceeds-b.merit-sponsor-charge-titleCost-overhead-upfront-loanDue+aid-interest44);
+  const income=b.income+aid-b.fixed11+Math.max(0,sponsor9(w,t)-sponsor-b.sponsorPaid11);
   const booked=outlook.entry,gates=gatePlan41(w,t,true);
   // If signing this particular player makes an open, pending entry
   // immediately registrable, apply the known net rights once, only in
@@ -2510,18 +2683,18 @@ function commitment42(w,t,p=null,terms={},budget,through43=1){
   const entry=plan.admission||terms.group44?entryCase42(w,t,p,terms):null;
   const admission=entry?.completes?plan.admission:0;
   const ordinary=round9(booked+closingIncome42(w,t,undefined,gates)+sponsor*risk+outlook.merit+outlook.expected*risk+admission);
-  upside=round9(base+booked+outlook.cup+outlook.prize+closingIncome42(w,t,1,gates)+sponsor+middlePrize41(w,t)*8/4.5+admission-instalments);
+  upside=round9(base+booked+outlook.cup+outlook.prize+closingIncome42(w,t,1,gates)+sponsor+outlook.award45.high+admission-instalments);
   cash=round9(base+ordinary-instalments);
-  downside=round9(base+booked+closingIncome42(w,t,0,gates)-instalments);
+  downside=round9(base+booked+closingIncome42(w,t,0,gates)+outlook.award45.low-instalments);
   const total=round9(today+income-base);
   rows.push({year:w.year,income:round9(income+ordinary),payroll,fixed:round9(total-payroll),instalments,
    conditional:loans(options)+(conditional.get(0)||0)+t.roster.concat(modWorldLoans.onLoan22(w,t)).reduce((v,q)=>
-     v+(q.loan&&q.loan.owner!==t.id||q.id===p?.id?0:addOns(q.terms20)),0)+
-     (terms.group44?terms.group44.reduce((n,x)=>n+addOns(x.options20),0):terms.loan&&!terms.must28?0:addOns(terms.options20)),
+     v+(q.loan&&q.loan.owner!==t.id||q.id===p?.id?0:currentAddOns(q.terms20)),0)+
+     (terms.group44?terms.group44.reduce((n,x)=>n+currentAddOns(x.options20),0):terms.loan||terms.summer42?0:currentAddOns(terms.options20)),
    option:options.reduce((sum,l)=>sum+(l.purchase42?0:l.option),0),cash,downside,upside,remaining:true});
   if(entry)rows[0].registration42=entry;
   if(renewal){
-   delta=round9(delta-charge+aid);
+   delta=round9(delta-charge-titleCost+aid);
    rows[0].without=round9(cash-delta);
    rows[0].delta=delta;
   }
@@ -2720,7 +2893,7 @@ function payPressure44(w,t,p=null,terms={},offers=null){
  const at=D.portion11(w,worst.day);
  const active=t.roster||[];
  const weekly=active.reduce((a,x)=>a+wage(x)*(x.loan?.share??1),0)/Math.max(1,active.length);
- const cost=Math.max(weekly,worst.extra,fee+proposalPay43(w,p,terms,at));
+ const cost=Math.max(weekly,worst.extra,fee+proposalPay43(w,p,terms,at,signedPayroll43(w,t,worst.day,at,true)));
  const risk=t.board20?.risk??.5,finance=t.board20?.finance??.5;
  const penalty=(5+5*finance+6*(1-risk))*worst.extra/cost;
  return {...worst,penalty,reserved:held,reservedPay:heldPay};
@@ -2810,7 +2983,7 @@ function paymentCalendar43(w,t,p=null,terms={},preview=null,through=null){
    if(!x.week)continue;
    const fraction=x.week/52;
    if(now){
-    const payroll=signedPayroll43(w,t,day,fraction);
+    const raw=signedPayroll43(w,t,day,fraction,true),payroll=payEuro45(raw);
     const trainer=coach?.club===t.id?D.dueSalary10(w,coach,fraction):0;
     const commercial=day>=18||t.commerce9?.year===year?
      Math.max(0,round9(sponsor*fraction)-paidSponsor11(w,t)):0;
@@ -2818,7 +2991,7 @@ function paymentCalendar43(w,t,p=null,terms={},preview=null,through=null){
     const net=wages=>Math.max(0,round9(gross+payrollShare42(w,t,fraction,wages))-paidIncome11(w,t))+
      commercial-trainer-Math.max(0,wages-(t.flows?.playerCost11||0));
     unchanged=net(payroll);
-    running=p?net(round9(payroll+proposalPay43(w,p,terms,fraction))):unchanged;
+    running=p?net(round9(payroll+proposalPay43(w,p,terms,fraction,raw))):unchanged;
    }else{
     // At unchanged terms, only the rights and rent can be prorated.
     // Unknown sponsor, gates, prize and operating settlement stay at close.
@@ -2841,5 +3014,5 @@ function sustainableSigning(w,t,p,fee,relief=0,start=w.day,budget,terms={}){
  return commitment42(w,t,p,{...terms,weekly:wage(p),fee:immediate,start,relief},budget).ok;
 }
 
-return {tvTable44,tvValue44,tvShare44,liveOffers44,payPressure44,earlyMedia44,workingAdvice44,workingCapital44,loanQuote44,takeLoan44,mediaCut44,mediaWindow44,decideMedia44,mediaKey44,mediaJudgment44,mediaDay44,fieldUse44,withBridge44,strain44,bridgeLine44,bridgeRoom44,groupRoom44,proposalPay43,reserved44,depositIndex44,paymentCalendar43,groundYear42,payrollShare42,accruedIncome42,venueRate42,shortTerm42,payCoverage42,licenceCost42,privateRoom42,bridge42,openingAccounts42,openingBasis42,openingCash42,sponsors42,sponsorAction42,commercial42,sales42,dueNow42,standing42,commitment42,closingRoom41,middlePrize41,marketIncome,gatePlan41,stadiumForecast,ref9,billDue29,reserve14,release14,refund14,paidSponsor11,guaranteedSponsor11,settleSponsor11,month11,settlePlayers11,accruePlayers11,playerCost11,agree11,closed11,paidIncome11,wagePlan10,debt10,charges10,accrue10,financeYear10,snapshot9,observe9,licence9,credit9,borrow9,balance9,saleDay9,round9,matchCrowd,gameSales9,preview9,sponsor9,prices9,human9,fans9,endSales9,budgetForecast,closeBooks,creditPrize,europeanRates,flow,openBooks,operatingIncome,prizeParts,settlement,splitPastWages,sustainableSigning};
+return {passes45,staffCost45,tvTable44,tvValue44,tvShare44,liveOffers44,payPressure44,earlyMedia44,workingAdvice44,workingCapital44,loanQuote44,takeLoan44,mediaCut44,mediaWindow44,decideMedia44,mediaKey44,mediaJudgment44,mediaDay44,fieldUse44,withBridge44,strain44,bridgeLine44,bridgeRoom44,groupRoom44,proposalPay43,reserved44,depositIndex44,paymentCalendar43,groundYear42,payrollShare42,accruedIncome42,venueRate42,shortTerm42,payCoverage42,licenceCost42,privateRoom42,bridge42,openingAccounts42,openingBasis42,openingCash42,sponsors42,sponsorAction42,commercial42,sales42,dueNow42,standing42,commitment42,closingRoom41,middlePrize41,marketIncome,gatePlan41,stadiumForecast,ref9,billDue29,reserve14,release14,refund14,paidSponsor11,guaranteedSponsor11,settleSponsor11,month11,settlePlayers11,accruePlayers11,playerCost11,agree11,closed11,paidIncome11,wagePlan10,debt10,charges10,accrue10,financeYear10,snapshot9,observe9,licence9,credit9,borrow9,balance9,saleDay9,round9,matchCrowd,gameSales9,preview9,sponsor9,prices9,human9,fans9,endSales9,budgetForecast,closeBooks,creditPrize,europeanRates,flow,openBooks,operatingIncome,prizeParts,settlement,splitPastWages,sustainableSigning};
 })();

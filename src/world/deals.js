@@ -317,9 +317,7 @@ function bill20(w,day){
  });
  for(const id of recipients)clearArrears11(w,w.teams[id]);
 }
-function financial20(w,t,pos){
- const b=t.board20,rep=t.rep20,q=modCorePlayers.quality(t),income=modWorldFinance.marketIncome(w,t);
- const staff=Math.round(income*(.008+t.manager*.000067));
+function financial20(w,t,pos,staff=modWorldFinance.staffCost45(w,t)){
  modWorldFinance.settleSponsor11(w,t,1,true);post20(t,'staff20',-staff);
  modWorldFinance.financeYear10(w,t);
 }
@@ -3077,7 +3075,7 @@ function coachDeal21(w,id,inputs,argument=0){
  const fitPolicy=terms.policy==='kas bewaken'?b.finance*4-2:terms.policy==='investeren'?(b.risk+b.investment-b.finance-.5)*3:0;
  const horizon=terms.horizon==='direct resultaat'?b.immediate*4-2:b.growth*4-2;
  const style=terms.style==='flexibel'?0:(t.style-.5)*(terms.style==='aanvallen'?6:-6);
- const score=fit.score+plan+fitPolicy+horizon+style+(terms.target==='stap hoger'?1:0);
+ const score=fit.score+plan+fitPolicy+horizon+style+(terms.target==='stap hoger'&&modWorldBoard.higherRank45(w,t)?1:0);
  const cap=base*bound20(1.20+score*.012+.13*b.ambition-.1*b.negotiation-.05*(terms.years-2)-.08*(terms.freedom-1)+(terms.extend?0:.03),.73,1.76);
  // Signing money is due in full on day one. A coach can leave or
  // renegotiate next year, so later years cannot fund this first payment.
@@ -3232,7 +3230,8 @@ function mandate21(w,source){
  const t=w.teams[w.club],r=modWorldBoard.boardReport(w);
  if(c.policy==='kas bewaken')promise21(w,'solvency','Sluit af met een niet-negatieve kas',0);
  if(c.plan==='jeugd'&&t.roster.some(p=>p.age<=21))promise21(w,'project','Geef jeugdspelers samen vijf officiële speelbeurten',5);
- if(c.target==='stap hoger'&&r.plan.place>1&&t.division<4)promise21(w,'goal','Eindig bij de beste '+(r.plan.place-1),r.plan.place-1);
+ const rank=c.target==='stap hoger'&&modWorldBoard.higherRank45(w,t);
+ if(rank)promise21(w,'goal',rank===1?'Word kampioen':'Eindig bij de beste '+rank,rank);
  if(c.plan==='gerichte aankoop'&&modWorldLoans.availablePlaces(w,t)>0&&t.cash>0)promise21(w,'new','Trek een versterking aan',t.roster.map(x=>x.id));
  if(c.horizon==='direct resultaat')promise21(w,'target','Haal het primaire bestuursdoel',1);
  if(c.policy==='investeren'&&t.cash>0&&modWorldFinance.budgetForecast(w,t).closing>0){
@@ -3250,7 +3249,10 @@ function settlementCareer21(w,reason,destination){
   if(!o||o.club!==t.id||o.start>w.year||o.until<w.year)continue;
   const order=w.pyramid[t.country][t.division],place=order.indexOf(t.id)+1;
   if(!place||t.pending22||t.insolvent22||o.released)continue;
-  const target=user?modWorldBoard.boardReport(w).goals[0]:{type:'rank',met:place<=order.slice().sort((x,y)=>modCorePlayers.quality(w.teams[y])-modCorePlayers.quality(w.teams[x])).indexOf(t.id)+1};
+  // A legacy career already on its closing screen may have no recorded
+  // mandate. Retain its old calculation only for this one settlement.
+  const target=modWorldBoard.earnedGoal45(w,t,place)??(user?modWorldBoard.boardReport(w).goals[0]:
+   {type:'rank',met:place<=order.slice().sort((x,y)=>modCorePlayers.quality(w.teams[y])-modCorePlayers.quality(w.teams[x])).indexOf(t.id)+1});
   claims.push({club:t.id,c:o,boss:t.boss20,user,target});
  }
  if(c){
@@ -3453,7 +3455,9 @@ function askChair21(w,key,player='',accept=false,scheduled=false,request37=null)
   if(victims<2&&modCorePlayers.quality(t)>=r.plan.q-3&&!modWorldFinance.strain44(w,t))return outcome('De selectie en de financiën zijn voldoende voor het afgesproken doel.');
   if(g.type==='rank'&&g.target<6){g.target++;w.target=g.target;g.label='Eindig in de top '+g.target}
   else if(g.type==='points'&&g.target>10){g.target-=2;g.label='Haal '+g.target+' competitiepunten'}
-  else return outcome('Er is geen verdedigbaar alternatief voor dit doel.')
+  else return outcome('Er is geen verdedigbaar alternatief voor dit doel.');
+  // Only an accepted revision by the board replaces the annual mandate.
+  t.objective45={year:w.year,type:g.type,target:g.target};
  }
  if(ask&&!modWorldFacilities.buildFacility(w,t,key,kind))return outcome('Project inmiddels niet meer uitvoerbaar.');
  if(key==='assistant')post20(t,'staff20',-cost);

@@ -102,6 +102,10 @@ function tick(w){
  }
  if(!active)delete w.private21.settlementDue34;
 }
+function cupEarned45(w,t,c){
+ return w.winners?.[t.country]===t.id&&(!c.startDay34||c.start!==w.year||w.fixtures.some(f=>
+  f.type==='cup'&&f.winner===t.id&&f.sc&&f.day>=c.startDay34));
+}
 // A transition is synchronous. This list travels as an argument only.
 // It pins the manager at the final whistle even when replaced before the
 // annual licensing decisions assign the actual divisions and tickets.
@@ -111,8 +115,7 @@ function finishSeason(w,positions,qualified,claims=[]){
   if(!pos||!pos.place||!t||t.withdrawn22===w.year||t.licence?.action==='bankrupt'||t.insolvent22||t.pending22||c.awards34===w.year)continue;
   c.awards34=w.year;
   const up=t.division<pos.division,down=t.division>pos.division;
-  const cup=w.winners[t.country]===club&&(!c.startDay34||c.start!==w.year||w.fixtures.some(f=>
-    f.type==='cup'&&f.winner===club&&f.sc&&f.day>=c.startDay34));
+  const cup=cupEarned45(w,t,c);
   const goals={up,stay:!down&&pos.division<4,europe:qualified.has(club)};
   const met=Object.hasOwn(goals,target.type)?goals[target.type]:target.met;
   const bonuses=[
@@ -289,5 +292,5 @@ function validate(w){
  }
  return true;
 }
-return {start,remaining,severance,exit,expired,held45,arrears45,decide,tick,finishSeason,investors,transfer,balance44,allot42,funds44,direct44,take44,validate};
+return {cupEarned45,start,remaining,severance,exit,expired,held45,arrears45,decide,tick,finishSeason,investors,transfer,balance44,allot42,funds44,direct44,take44,validate};
 })();

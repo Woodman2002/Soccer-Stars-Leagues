@@ -103,7 +103,7 @@ function facts11(w,t,publicView=false,claims){
  const uncovered=liquidity44.backed?0:Math.max(0,r11(shortfall-near-credit));
  // Arrears are already deducted by limits11. Reserve only the new
  // operating deficit in addition to those wages and the unpaid bills.
- const reserve=r11(Math.max(0,cash-arrears-forecast+(done?0:budget.instalments))+due+b.deferred);
+ const reserve=r11(Math.max(0,cash-arrears-forecast+(done?0:budget.instalments-budget.refund45))+due+b.deferred);
  return {liquidity44,cash,overdraft,coachDue,settlement45,playerDue,arrears,available,shortfall,claims:b.claim,near,due,forecast,deficit,income,expenses,credit,
   uncovered,assets:b.assets,equity:b.equity,debt:b.debt,interest:r11(loan.interest+loan.overdraftInterest),service:loan.due,recurring,reserve};
 }
@@ -616,11 +616,12 @@ function recheck44(w,t){
 }
 // The international break and the closing phase cannot host a
 // mid-season withdrawal. Give the first real hearing after 14 days.
+const lastHearing45=Math.floor(144/7)*7;
 function hearing44(day){
- return day>=21&&day<=144&&day%7===0&&(day<93||day>102);
+ return day>=21&&day<=lastHearing45&&day%7===0&&(day<93||day>102);
 }
 function deadline44(w){
- for(let day=w.day+14;day<=144;day+=7)if(hearing44(day))return day;
+ for(let day=w.day+14;day<=lastHearing45;day+=7)if(hearing44(day))return day;
  return end16(w);
 }
 function distress22(w){
@@ -867,5 +868,5 @@ function licenceReview(w,positions,notify){
  w.reviewed42=w.year;
 }
 
-return {securedSales44,closingBids44,liquidClaims43,recheck44,openRestarts43,permit11,collectEstate11,distress22,finishClosures22,restart22,banned,disqualified,licenceReview,licenceText,report11,agree11};
+return {lastHearing45,securedSales44,closingBids44,liquidClaims43,recheck44,openRestarts43,permit11,collectEstate11,distress22,finishClosures22,restart22,banned,disqualified,licenceReview,licenceText,report11,agree11};
 })();

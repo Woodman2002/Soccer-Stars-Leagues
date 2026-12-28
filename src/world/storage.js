@@ -517,6 +517,9 @@ function validWorld(w){
  !Array.isArray(w.news)||!Array.isArray(w.offers)||!Array.isArray(w.free)||!w.formationBook||!validPrestige36(w))return false;
  const teams=Object.values(w.teams);
  for(const t of teams){
+  const g=t?.objective45;
+  if(g!=null&&(!whole(g.year)||g.year<1||g.year>w.year||!whole(g.target)||g.target<1||
+    !['rank','points','up','stay','europe'].includes(g.type)||g.target>(g.type==='rank'?8:g.type==='points'?42:1)))return false;
   const c=t?.preAcademy42;
   if(c!=null&&(!four12(c,amount12)||!natural10(c[0])||!natural10(c[1])||!natural10(c[3])||
     c[0]>w.year||c[1]>366||c[2]>c[1]+1e-6||c[3]>366))return false;

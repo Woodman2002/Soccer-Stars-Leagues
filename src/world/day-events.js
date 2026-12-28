@@ -14,7 +14,7 @@ function proposal12(w,t){
  const free=Math.max(0,t.cash-modWorldDeals.due20(w,t)-(t.commerce9?.deferred||0));
  const staff=modCoreStrategy.staff20(t),board=t.board20||{};
  // A prudent projection is a planning choice, not a second licence test.
- const cautious=Math.max(0,Math.min(free,forecast.prudent29-Math.max(0,forecast.merit||0)));
+ const cautious=Math.max(0,Math.min(free,forecast.prudent29));
  const budget=(cautious+(free-cautious)*(board.risk??.5))*((board.investment??.5)*.11+.045);
  if(!(budget>0))return null;
  const rng=random(hash([w.seed,w.year,w.day,t.id,'ontwikkelgesprek'].join('/')));

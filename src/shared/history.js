@@ -194,7 +194,9 @@ const hall32=(()=>{
   const own=strength(teams[s]),opp=strength(teams[1-s]);
   const abs=t?Math.max(0,t.roster.length-teams[s].roster.length):0;
   const money=t&&rival?Math.tanh((Math.log1p(Math.max(0,t.cash))-Math.log1p(Math.max(0,rival.cash)))/3):0;
-  const ambition=t?.policy21?.goal??t?.assignment?.place??(t&&t.id===w.club?w.target:null);
+  const goal=t?.objective45;
+  const ambition=goal?.year===w.year?(goal.type==='rank'?goal.target:null):
+   t?.assignment?.year===w.year?t.assignment.place:null;
   const target=Number.isFinite(ambition)?bound((4.5-ambition)/4,-1,1):0;
   const opponentAbs=rival?Math.max(0,rival.roster.length-teams[1-s].roster.length):0;
   const expected=Math.tanh((own!=null&&opp!=null?(own-opp)/23:0)+.1*money+.07*target-.04*(abs-opponentAbs));
@@ -355,7 +357,9 @@ const hall32=(()=>{
    const id=t.boss20?.id,rows=y.form[id]?.filter(r=>r[1]===c&&r[2]===k);
    if(rows?.length){
     const place=modWorldDeals.expected25(w,t,w.pyramid[t.country][x.division]);
-    const goal=t.assignment?.place??place;
+    const objective=t.objective45;
+    const goal=objective?.year===w.year?(objective.type==='rank'?objective.target:place):
+     t.assignment?.year===w.year?t.assignment.place??place:place;
     const delta=bound((place-x.place)*1.45+(goal-x.place)*.55,-10,10)*Math.min(1,rows.length/10);
     y.final[id]=Math.round(delta);
     link(w,id,'c',c,Math.round(3+delta),'Seizoen '+w.year+' · plaats '+x.place,true,Math.round(2+1.3*delta));

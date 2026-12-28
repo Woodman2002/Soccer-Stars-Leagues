@@ -1511,7 +1511,7 @@ function canPromoteYouth11(w,t,p){
 
  return !modWorldCoachFinance.arrears45(w,t)&&!(t.watch11?.level>=3)&&wageCover11(w,t,wage(p));
 }
-function annual(w,positions={},humanId=w.unemployed20?null:w.club,coachClaims34){
+function annual(w,positions={},humanId=w.unemployed20?null:w.club,coachClaims34,staff45){
  // Settle the season in the league actually played. A provisional
  // sporting promotion does not trigger a cash bonus or a salary change.
  for(const t of Object.values(w.teams))if(positions[t.id]&&t.withdrawn22!==w.year)t.division=positions[t.id].division;
@@ -1557,7 +1557,7 @@ function annual(w,positions={},humanId=w.unemployed20?null:w.club,coachClaims34)
   t.ledger.leagueDates41=sales?.leagueDates41||0;
   t.ledger.leaguePrice41=sales?.leaguePrice41??modWorldFinance.ref9(t);
   t.cash+=budget.income-modWorldFinance.paidIncome11(w,t)+budget.merit+budget.transition-budget.operating-budget.maintenance-budget.interest;
-  t.prize=0;t.gateIncome=0;modWorldDeals.financial20(w,t,positions[t.id]);modWorldFinance.settlePlayers11(w,t);t.ledger.payroll=t.flows?.playerPaid11||0;modWorldDeals.settleSalary22(w,t);modWorldDeals.boardCheck20(w,t);
+  t.prize=0;t.gateIncome=0;modWorldDeals.financial20(w,t,positions[t.id],staff45?.get(t.id));modWorldFinance.settlePlayers11(w,t);t.ledger.payroll=t.flows?.playerPaid11||0;modWorldDeals.settleSalary22(w,t);modWorldDeals.boardCheck20(w,t);
  }
  modWorldDeals.labourSurvey11(w);
  for(const t of Object.values(w.teams))if(t.withdrawn22!==w.year)restructure(w,t);

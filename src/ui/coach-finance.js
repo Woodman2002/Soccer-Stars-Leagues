@@ -48,7 +48,7 @@ function money(w){
  let terms='';
  if(c){
   const until=next||a.resign?Math.min(c.until,w.year):c.until;
-  const goal=w.teams[c.club]?.assignment?.goals?.[0]?.label;
+  const goal=modWorldBoard.currentGoal45(w,w.teams[c.club])?.label;
   const rewards=[[goal||'Primair bestuursdoel',c.bonus],['Promotie naar een hogere divisie',c.promote],['In dezelfde divisie blijven',c.stay34],['Kampioen van de divisie',c.title],['Nationale beker winnen',c.cup34],['Europees ticket behalen',c.europe]].filter(x=>x[1]>0);
   terms='<details class="salaryGuide10 cf34"><summary>Toekomstig loon en mogelijke premies</summary>'+
    row('Resterend vast loon',cash(finance.remaining(w,{...c,until})),'Lopend contract bij huidig loon tot en met S'+until)+

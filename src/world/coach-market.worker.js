@@ -317,7 +317,7 @@ function year22(w,t,standing,titles,score){
  if(!r||r.year!==w.year||r.club!==t.id)return b&&modWorldJobs.currentSpell(w,t)?{score:0,wins:0,awards:0}:{score,wins:w.globe20.clubs[t.id]?.w||0,awards:titles.length};
  const all=w.globe20.clubs[t.id]||{},games=r.w+r.d+r.l;
  const shared=!!r.owner||games!==(all.w||0)+(all.d||0)+(all.l||0);
- Object.assign(r,{place:standing.place,next:standing.next,goal:t.policy21?.goal||t.assignment?.place||null,titles,shared});
+ Object.assign(r,{place:standing.place,next:standing.next,goal:modWorldBoard.currentGoal45(w,t)?.label||null,ownerGoal45:t.policy21?.goal||null,titles,shared});
  // In shared seasons only the coach's own games count. Relative strength
  // remains context for the result, never a multiplier on the pitch.
  const personal=shared?(games?((r.w-r.l)*2+(r.opposition-r.base)*.05)/games:0):score;

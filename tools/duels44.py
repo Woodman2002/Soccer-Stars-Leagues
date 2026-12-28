@@ -5,6 +5,9 @@ De V8-bestanden komen uitsluitend uit deze lokale, vertrouwde proef.
 """
 import csv
 import gzip
+import hashlib
+import os
+import re
 import json
 import math
 import subprocess
@@ -34,10 +37,19 @@ function load(day){
 const early=load(26),end=load(stop);
 const calendar=f=>({id:f.id,day:f.day,h:f.h,a:f.a,type:f.type,code:f.code,stage:f.stage,group:f.group,ko:f.ko,source:f.source21});
 const planned=new Map(early.fixtures.map(f=>[f.id,calendar(f)]));
+// Do not fold a subsequent change of date into the day-26 programme.
+const latest=f=>({...calendar(f),originalDay:f.originalDay,postponedFor:f.postponedFor});
+const closed=end.fixtures.map(latest);
 const exits=(end.withdrawals22||[]).filter(x=>x.year===end.year);
-for(const day of new Set(exits.filter(x=>x.cancelled11.some(id=>!planned.has(id))).map(x=>x.day))){
+for(const day of new Set(exits.filter(x=>x.cancelled11.length).map(x=>x.day))){
  const prior=load(day);
- for(const f of prior.fixtures)if(!planned.has(f.id))planned.set(f.id,calendar(f));
+ // Withdrawals erase unplayed fixtures. Preserve their last dated record,
+ // including any move that preceded the cancellation.
+ const lost=new Set(exits.filter(x=>x.day===day).flatMap(x=>x.cancelled11));
+ for(const f of prior.fixtures)if(lost.has(f.id)){
+  if(!planned.has(f.id))planned.set(f.id,calendar(f));
+  closed.push(latest(f));
+ }
 }
 const clubs={};
 for(const [id,t] of Object.entries(early.teams)){
@@ -67,7 +79,7 @@ for(const f of end.fixtures)if(f.sc){
 }
 const post=stop==='172-close'?deserialize(readFileSync(dir+'/after-'+y+'.v8')):null;
 if(post)assert.equal(post.build,build);
-console.log(JSON.stringify({planned:[...planned.values()],clubs,archived,market:early.strength,
+console.log(JSON.stringify({planned:[...planned.values()],closed,clubs,archived,market:early.strength,
  next:post?.w.strength,names:Object.fromEntries(N.nations.map(n=>['n'+n.c,n.n])),
  euro:early.euroGroups,national:early.natGroups,winners:end.winners,
  tours:early.tournaments.map(({start,count,title,places})=>({start,count,title,places}))}));
@@ -132,6 +144,15 @@ def signature(f):
     return tuple(f.get(k) for k in ('day','h','a','type','code','stage'))
 
 
+def game_version(build):
+    site=Path(os.environ.get('SSL_SITE') or 'dist/site')
+    assert hashlib.sha256((site/'world/game-worker.js').read_bytes()).hexdigest()==build,'Onjuiste spelmotor'
+    # An archived run may use a different release than the current checkout.
+    version=re.search(r'<p class="bottomnote">([0-9]+(?:[.][0-9]+)+) · ',(site/'ui/game.js').read_text(encoding='utf-8'))
+    assert version,'Spelversie ontbreekt op het openingsscherm'
+    return version[1]
+
+
 def historical():
     rows=[]
     for y,d,kind,club,count in [(6,51,'Beker','FC Dordrecht',4),(7,118,'Competitie','Roeselare',4),
@@ -169,9 +190,41 @@ def dates(level,n,size):
     return [days[jsround(k*(len(days)-1)/(count-1))] for k in range(count)],full
 
 
+def dated_programme(y,known,games,closed,cancelled):
+    """Match the original draw to the last record and the results independently."""
+    assert set(closed)==set(games)|set(cancelled),(y,'Onvolledige laatste kalender')
+    for key,f in closed.items():
+        if key in games:
+            assert signature(games[key])==signature(f),(y,key,'Uitslag wijkt af van de laatste kalender')
+        supplied='originalDay' in f or 'postponedFor' in f
+        if key not in known:
+            assert not supplied,(y,key,'Uitstel zonder geplande afspraak')
+            continue
+        plan=known[key]
+        if plan['day']==f['day']:
+            assert not supplied and signature(f)==signature(plan),(y,key,'Afwijking van het programma')
+            continue
+        assert f.get('originalDay')==plan['day'] and f.get('postponedFor') in (plan['h'],plan['a']),(
+            y,key,'Onjuist of ontbrekend uitstelbewijs')
+        assert plan['type']=='league' and signature(f)==signature(dict(plan,day=f['day'])),(
+            y,key,'Alleen de competitiedatum mag veranderen')
+        # International duty ends on day 44, 73 or 98. As in postpone44
+        # reserve a recovery day and avoid both teams' adjacent fixtures.
+        window={41:(39,44),70:(68,73),96:(96,98)}.get(plan['day'])
+        assert window and any(g['type']=='intl' and window[0]<=g['day']<=window[1]
+                              for g in closed.values()),(y,key,'Geen interlandperiode')
+        busy={g['day'] for k,g in closed.items() if k!=key and
+              {g['h'],g['a']}.intersection((f['h'],f['a']))}
+        day=window[1]+2
+        while any(abs(day-d)<2 for d in busy):
+            day+=1
+        assert f['day']==day,(y,key,'Onjuiste inhaaldatum',f['day'],day)
+
+
 def calendars(doc,games,raw):
     y=doc['year']
     known=indexed(raw['planned'])
+    closed=indexed(raw['closed'])
     initial=indexed(doc['games'])
     active=set()
     for c,tiers in doc['fields'].items():
@@ -190,7 +243,7 @@ def calendars(doc,games,raw):
         assert doc['statements'][who]['departure'] and e['year']==y and e['day']>26
         for key in e['cancelled11']:
             assert key not in games and key not in cancelled,(y,who,key)
-            f=known[key]
+            f=closed[key]
             assert who in (f['h'],f['a']) and f['day']>=e['day']
             cancelled[key]=e
         for key in e['played11']:
@@ -201,11 +254,9 @@ def calendars(doc,games,raw):
             assert len([k for k in e['cancelled11'] if signature(known[k])==signature(f)])==1
     assert void=={k for k,f in games.items() if f.get('withdrawn')}
     assert {e['club'] for e in doc['exits']}=={i for i,t in doc['statements'].items() if t['departure']}
-    for k,f in known.items():
-        if k not in games:
-            assert k in cancelled,(y,k,'Vervallen zonder intrekking')
-        else:
-            assert signature(games[k])==signature(f),(y,k,'Afwijking van het programma')
+    for k in known.keys()-games.keys():
+        assert k in cancelled,(y,k,'Vervallen zonder intrekking')
+    dated_programme(y,known,games,closed,cancelled)
     assert set(initial)=={k for k,f in [*games.items(),*known.items()] if f['type'] in ('league','wait')}
     for k,f in initial.items():
         assert signature(f)==signature(known[k])
@@ -387,7 +438,7 @@ def side(f,s,raw,lineup):
     return metrics,actual
 
 
-def absence(y,f,rows):
+def absence(y,f,rows,version):
     day=f['day']
     info=f['forfeit']
     sides=f['absence']
@@ -424,7 +475,7 @@ def absence(y,f,rows):
     assert f.get('winner')==(None if info.get('winner') is None else sides[info['winner']]['id'])
     first=absent.index(True)
     a,b=sides[first],sides[1-first]
-    return dict(herkomst='2.45 · meting',seizoen=y,dag=day,competitie=label(f),partij=a['name'],
+    return dict(herkomst=version+' · meting',seizoen=y,dag=day,competitie=label(f),partij=a['name'],
         tegenstander=b['name'],beschikbaar=numbers[first],tegen_beschikbaar=numbers[1-first],
         score='–'.join(str(f['sc'][s]) for s in [first,1-first]),oorzaak=info['reason'],duel=f['id'],
         zijde=['thuis','uit'][first],uitslag_soort='dubbel verstek' if all(absent) else 'reglementair',
@@ -589,7 +640,7 @@ def validate_minutes(y,players,clocks,rows):
     return count
 
 
-def season(root,doc,dossier,campaigns,out,build):
+def season(root,doc,dossier,campaigns,out,build,version):
     y=doc['year']
     assert (root/f'after-{y}.v8').is_file()
     def load(suffix):
@@ -623,11 +674,13 @@ def season(root,doc,dossier,campaigns,out,build):
     clocks=defaultdict(lambda:[0,0])
     clubs=doc['statements']
     planned=indexed(raw['planned'])
+    confirmed=indexed(raw['closed'])
     names={**raw['names'],**{i:t['name'] for i,t in clubs.items()}}
     for key,e in cancelled.items():
-        f=planned[key]
+        f=confirmed[key]
         winner=next((x['winner'] for x in e['voided'] if signature(x)==signature(f)),None)
         out['annuleringen44'].append(dict(seizoen=y,dag=f['day'],duel=key,competitie=label(f),code=f['code'],
+            oorspronkelijke_dag=planned[key]['day'],uitgesteld_voor_id=f.get('postponedFor'),
             thuis=names[f['h']],uit=names[f['a']],uitvaller=names[e['club']],uitval_op=e['day'],
             rechtstreeks_door=names.get(winner),gepland_dag26=f['type'] in ('league','wait')))
     teams=defaultdict(Counter)
@@ -652,7 +705,7 @@ def season(root,doc,dossier,campaigns,out,build):
         if ff:
             archived=[x for x in defaults if signature(x)==signature(f)]
             assert len(archived)==1 and archived[0]['sc']==f['sc'] and archived[0]['forfeit14']==ff
-            out['verstek44'].append(absence(y,f,out['verzuim44']))
+            out['verstek44'].append(absence(y,f,out['verzuim44'],version))
         sale=raw['clubs'].get(f['h'],{}).get('sale')
         cash=receipts(f,sale)
         pair=[]
@@ -698,6 +751,9 @@ def season(root,doc,dossier,campaigns,out,build):
                 if not s:
                     e.update(cash)
         row=dict(seizoen=y,dag=day,duel=i,competitie=label(f),code=f['code'],fase=f['stage'],
+                 oorspronkelijke_dag=planned[i]['day'] if i in planned else day,
+                 uitgesteld_voor_id=confirmed[i].get('postponedFor'),
+                 uitgesteld_voor=names.get(confirmed[i].get('postponedFor')),
                  soort=kind,land=clubs.get(f['h'],{}).get('country'),
                  niveau=TIERS[clubs[f['h']]['level']-1] if kind in ('league','wait') else None,
                  thuis=names.get(f['h'],f['h']),uit=names.get(f['a'],f['a']),thuis_id=f['h'],uit_id=f['a'],
@@ -803,6 +859,15 @@ def markdown(o):
         calendar.append([f'S{y}',sum(r['clubs']<8 for r in a),total(a,'vrije_beurten'),num(plan),
                          total(a,'geannuleerd'),total(a,'reglementair'),num(starts),num(17920-starts),total(a,'precies_vijf')])
     table(['Seizoen','Kleiner veld','Vrij','Gepland','Afgelast','Verstek','Basis','Tekort','Zonder reserve'],calendar)
+    moved=[r for r in o['duels44'] if r['uitgesteld_voor_id']]
+    line(f"Bij {num(len(moved))} uitslagen week de speeldatum af van het oorspronkelijke programma. "
+         "De controle koppelt elke verplaatsing aan een interlandperiode, een van beide clubs en de eerste vrije datum "
+         "met een hersteldag. De loting en vrije beurten volgen het oorspronkelijke programma. In duels44.csv staat "
+         "naast de oorspronkelijke datum ook de werkelijke speeldag. Eventuele afgelastingen staan afzonderlijk in annuleringen44.csv.")
+    if moved:
+        table(['Seizoen','Oorspronkelijk','Gespeeld op','Aantal'],
+              [[f'S{y}',before,after,n] for (y,before,after),n in sorted(Counter(
+                  (r['seizoen'],r['oorspronkelijke_dag'],r['dag']) for r in moved).items())])
     line("De oude proef meldde in S7 en S9 telkens 17.770 basisplaatsen. Een verkleining van acht naar zeven clubs zou "
          "56 − 42 = 14 duels kosten. Met de ene bekende reglementaire competitieuitslag in elk van beide jaren verklaart "
          "dat rekenkundig 150 ontbrekende basisplaatsen. Het oude rooster op dag 26 ontbreekt. De precieze verdeling "
@@ -896,9 +961,10 @@ def main(root,folder):
     out=defaultdict(list)
     out['verstek44']=historical()
     build=read(root/'season-1.json')['build']
+    version=game_version(build)
     for y,(doc,summary) in enumerate(zip(rosters,results),1):
         assert doc['year']==summary['year']==y and (root/f'season-{y+1}-opening.json.gz').is_file()
-        season(root,doc,summary,campaigns,out,build)
+        season(root,doc,summary,campaigns,out,build,version)
     assert len(campaigns)==len(out['europanetto44'])
     text=markdown(out)
     for name in ['verzuim44','annuleringen44']:

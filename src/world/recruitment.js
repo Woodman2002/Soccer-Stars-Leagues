@@ -453,7 +453,7 @@ function opening14(w,t,d=view14(w,t)){
  // Deposits have already left cash. Do not spend sales receipts before
  // delivery. Keep a buffer against the remaining payroll, debt service
  // and other bills, without treating uncertain prize money as income.
- const erosion=budget?Math.max(0,t.cash-budget.prudent29+budget.merit):0;
+ const erosion=budget?Math.max(0,t.cash-budget.prudent29):0;
  const reserve=erosion*plan.finance*(1-plan.risk*.5);
  const shortfall=Math.max(0,5-expected,5-(d.entryReady44??Infinity));
  const gap=Math.max(shortfall,5+d.needSubs-expected);

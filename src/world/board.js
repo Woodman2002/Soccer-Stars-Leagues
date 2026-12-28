@@ -20,24 +20,79 @@ function projected(w,t){
  const europe=!!ids&&tickets(w.pyramid[t.country].flat().filter(eligible),ranking(w).findIndex(x=>x.country===t.country),eligible(cup)?cup:null).flat().includes(t.id);
  return {up,down,europe};
 }
-function clubObjective(w){
- const t=w.teams[w.club],old=t.assignment;
- if(old?.year===w.year&&old.goals)return old;
+// This draw is local to the club and year. The full career still consumes
+// exactly the same random choices for the manager's secondary goals.
+function openingGoal45(w,t){
  const r=random(hash([w.seed,t.id,w.year,'plan15'].join('/'))),teams=Object.values(w.teams).filter(x=>x.country===t.country&&x.division===t.division);
  const power=x=>x.roster.map(overall).sort((a,b)=>b-a).slice(0,5).reduce((a,b)=>a+b,0)/5;
  const recent=x=>w.history.slice(0,2).reduce((sum,h)=>{const a=h.clubs?.[x.id];return sum+(a?.division===t.division?(4.5-a.place)*.22:0)},0);
  const score=x=>power(x)*.8+x.prestige*.2+recent(x)+clamp(x.cash/valueFrom(power(x))-1.6,-2,2)*.7;
  teams.sort((a,b)=>score(b)-score(a));
- const place=teams.indexOf(t)+1,wait=t.division===4,q=power(t),b=budgetForecast(w,t);
+ const place=teams.indexOf(t)+1,wait=t.division===4,q=power(t);
  const pick=arr=>arr[Math.floor(r()*arr.length)],goal=(type,label,target=1)=>({type,label,target});
  const top=wait?1:clamp(place-(place>=3&&place<=5&&t.board20?.ambition>.78&&score(teams[place-2])-score(t)<3?1:0)+(place===1&&teams[1]&&score(t)-score(teams[1])<3?1:place<5&&r()<.4?1:0),1,6);
- const priorTarget=w.target;w.target=top;
  const pts=clamp(Math.round(19+(score(t)-teams.reduce((s,x)=>s+score(x),0)/teams.length)*.76),9,31);
  let primary=goal('rank',top===1?'Word kampioen':'Eindig in de top '+top,top);
  if(wait||t.division&&place<=2&&r()<.55)primary=goal('up',wait?'Stroom door naar divisie 4':'Promoveer rechtstreeks of via de play-offs');
  else if(place>=6&&r()<.62)primary=goal('stay','Handhaaf je in deze divisie');
  else if(place>=3&&r()<.38)primary=goal('points','Haal '+pts+' competitiepunten',pts);
  else if(!t.division&&place>=2&&place<=3&&!disqualified(t)&&r()<.42)primary=goal('europe','Plaats je voor Europees voetbal');
+ // A continuing promotion or Europe plan already counts once in the
+ // review. Set the annual mandate before either role can view the club.
+ const carry=t.assignment?.year===w.year-1&&t.assignment.goals?.find(g=>g.until>=w.year&&!g.completed);
+ if(carry&&carry.base===t.division&&carry.type===primary.type)
+  primary=goal('rank',top===1?'Word kampioen':'Eindig in de top '+top,top);
+ return {r,place,wait,q,pick,goal,top,pts,primary};
+}
+function openGoals45(w){
+ if(w.custom)return;
+ for(const t of Object.values(w.teams)){
+  if(t.objective45?.year===w.year)continue;
+  const known=t.assignment?.year===w.year&&t.assignment?.goals?.[0];
+  const {type,target}=known||openingGoal45(w,t).primary;
+  t.objective45={year:w.year,type,target};
+ }
+}
+function fixedGoal45(w,t){
+ const g=t?.objective45;
+ if(g?.year!==w.year)return null;
+ const n=g.target;
+ const label={up:t.division===4?'Stroom door naar divisie 4':'Promoveer rechtstreeks of via de play-offs',
+  stay:'Handhaaf je in deze divisie',points:'Haal '+n+' competitiepunten',europe:'Plaats je voor Europees voetbal',
+  rank:n===1?'Word kampioen':'Eindig in de top '+n};
+ return {type:g.type,target:n,label:label[g.type]};
+}
+function currentGoal45(w,t){
+ return fixedGoal45(w,t)??(t?.assignment?.year===w.year?t.assignment.goals?.[0]:null);
+}
+// A separate contract promise needs room to outperform the club plan.
+// An existing rank mandate takes priority over an expected squad position.
+function higherRank45(w,t){
+ if(!t||t.division>=4)return 0;
+ const g=currentGoal45(w,t);
+ const place=g?.type==='rank'?g.target:t.assignment?.year===w.year?t.assignment.place:openingGoal45(w,t).place;
+ return place>1?place-1:0;
+}
+// Points and rank can be known before licensing. Promotion, survival and
+// European qualification always use the subsequent licence ruling.
+function earnedGoal45(w,t,place){
+ const g=fixedGoal45(w,t);
+ if(!g)return null;
+ let met=false;
+ if(place&&g.type==='rank')met=place<=g.target;
+ if(place&&g.type==='points'){
+  const row=standings(w,t.country,t.division).find(r=>r.id===t.id);
+  met=!!row&&row.pts>=g.target;
+ }
+ return {...g,met};
+}
+function clubObjective(w){
+ const t=w.teams[w.club],old=t.assignment;
+ if(old?.year===w.year&&old.goals)return old;
+ const opening=openingGoal45(w,t),{r,place,wait,q,pick,goal,top,pts}=opening;
+ const fixed=fixedGoal45(w,t),primary=fixed||opening.primary;
+ const priorTarget=w.target;w.target=top;
+ const b=budgetForecast(w,t);
  const pool=[];
  const veteran=t.roster.filter(p=>p.age>=29&&!p.loan).sort((a,b)=>overall(b)-overall(a))[0];
  if(veteran&&t.roster.length>=9&&b.weekly>0&&b.closing<t.cash&&modCorePlayers.wage(veteran)>.08*b.weekly)pool.push({...goal('paycut','Verlaag het totale weekloon met 4%',4),initial:b.weekly});
@@ -67,7 +122,7 @@ function clubObjective(w){
  }
  let plan=old?.year===w.year-1?old.goals?.find(g=>g.until>w.year-1&&!g.completed):null;
  if(!plan&&!wait&&place>=3&&place<=6&&r()<.55&&!['up','europe'].includes(primary.type))plan={...goal(t.division?'up':'europe',t.division?'Promoveer naar divisie '+t.division:'Plaats je voor Europa'),until:w.year+2,base:t.division,weight:2};
- if(plan&&plan.base===t.division){
+ if(plan&&plan.base===t.division&&(!fixed||fixed.type!==plan.type)){
   if(goals[0].type===plan.type)goals[0]=goal('rank',top===1?'Word kampioen':'Eindig in de top '+top,top),goals[0].weight=3;
   goals.push(plan);
  }
@@ -78,6 +133,7 @@ function clubObjective(w){
   if(old.type==='youth'||old.type==='cup')goals.push({...goal(old.type,old.type==='cup'?'Win nationale bekerduels':'Geef spelers t/m 22 officiële speelbeurten',Math.max(1,old.target)),weight:1});
   else if(old.type==='balance'&&old.target>0)goals.push({...goal('reserve','Behoud je kasreserve',old.target),weight:1});
  }
+ if(fixed)goals[0]={...fixed,weight:3};
  return t.assignment={year:w.year,goals,place,q,opening:t.opening??t.cash,count:old?.year===w.year&&old.type==='youth'?old.count:0};
 }
 function boardReport(w){
@@ -123,5 +179,5 @@ function boardMeeting(w){
  t.review={year:w.year,day:w.day,trust:b.trust,rank:b.rank,msg};note(w,msg+' · plaats '+b.rank+' · '+b.goals[0].label);
 }
 
-return {projected,boardMeeting,boardReport,clubObjective,investAcademy,objectiveProgress};
+return {openGoals45,fixedGoal45,currentGoal45,higherRank45,earnedGoal45,projected,boardMeeting,boardReport,clubObjective,investAcademy,objectiveProgress};
 })();
