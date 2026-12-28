@@ -61,12 +61,13 @@ test('Na een verloren huurbod vergelijkt de club de tweede huur met de nog haalb
  // The scenario needs a specific willing alternative, regardless of intake.
  seed.free=[{id:'p1twaqec-4',name:'Jan Wojciechowski',nat:'POL',age:30,fit:100,contract:0,starts:0,
   power:72,aim:68,mass:73,stamina:72,profile:'Allrounder',potential:71,birth:{key:519,year:1996},exposure42:2862}];
- // Keep the original rival funded so it can win the first loan.
- seed.teams.c87.cash=2307.519;
- // Exclude other clubs from this loan round.
- for(const t of Object.values(seed.teams))if(!['c137','c156','c87','c84'].includes(t.id))t.insolvent22=true;
- for(const state of ['beschikbaar','elders','loon','reservering']){
-  const w=structuredClone(seed),{c137:owner,c156:buyer,c87:rival,c84:other}=w.teams;
+ // Ajax can outbid Palermo for the same player with its opening funds.
+ // Retain the former Schalke comparison too. Palermo now narrowly wins it.
+ for(const state of ['Schalke','beschikbaar','elders','loon','reservering']){
+  const w=structuredClone(seed),{c137:owner,c156:buyer,c84:other}=w.teams;
+  const rival=state==='Schalke'?w.teams.c87:w.teams.c2;
+  if(state==='Schalke')rival.cash=2307.519;
+  for(const t of Object.values(w.teams))if(![owner,buyer,rival,other].includes(t))t.insolvent22=true;
   const first=owner.roster.find(p=>p.id==='pyxwhdq-6');
   const second=other.roster.find(p=>p.id==='pvsdesk-5');
   const [free]=w.free;
@@ -78,17 +79,29 @@ test('Na een verloren huurbod vergelijkt de club de tweede huur met de nog haalb
   assert.ok(R.stillPossible42(w,buyer,fixed));
   const order=(players,choices=[])=>({seen:new Set(players.map(x=>x.id)),pledged:new Set(),held:0,heldPay:0,choices});
   const orders=new Map([[buyer,order([first,second],[fixed])],[rival,order([first])]]);
-  const desk=D.loanSearch42(w);
+  const desk=D.loanSearch42(w),leaders=[];
   for(const [club,options] of orders){
    const d=R.view14(w,club);
    const bids=desk.shortlist(club,d,R.recruitmentNeed(club,d),options);
    assert.equal(bids[0]?.p.id,first.id);
+   leaders.push(bids[0].player+bids[0].ownerScore);
    if(club===buyer){
     assert.equal(bids[1]?.p.id,second.id);
     assert.ok(bids[0].score>fixed.fit&&fixed.fit>bids[1].score);
    }
    options.discussed=new Set(bids.map(b=>b.p.id));
   }
+  if(state==='Schalke'){
+   assert.ok(leaders[0]>leaders[1]);
+   const cash=buyer.cash;
+   desk.settle(orders);
+   assert.ok(buyer.roster.includes(first)&&first.loan.owner===owner.id);
+   assert.ok(w.free.includes(free)&&other.roster.includes(second));
+   assert.equal(buyer.cash,cash-first.loan.fee);
+   assert.equal(w.deals.filter(x=>x.to===buyer.id).length,1);
+   continue;
+  }
+  assert.ok(leaders[1]>leaders[0]);
   // Conditions change between discussing the options and awarding the loans.
   if(state==='elders')w.free.splice(w.free.indexOf(free),1);
   if(state==='loon')fixed.deal.weekly=.01;

@@ -1356,7 +1356,7 @@ function combinedSale42(w,t,p,departures){
 // payroll, an overdraft or an uncovered recovery plan may trade depth for
 // liquidity. A completed sale can remove that need before the next offer.
 function recoverySale11(w,t){
- if(t.playerDue11>0||t.salaryDue22>0)return true;
+ if(modWorldCoachFinance.arrears45(w,t)>0)return true;
  if(t.cash<0&&(t.outside42||!modWorldFinance.bridgeLine44(w,t).backed))return true;
  const watch=t.watch11;
  return !!(watch?.level>=3&&(watch.deficit>0||watch.shortfall>0)&&
@@ -1406,7 +1406,7 @@ function listForRecovery11(w,t){
  const gap=Math.max(0,(t.salaryDue22||0)+(t.playerDue11||0)-(covered?0:cash),watch?.shortfall||0,(watch?.deficit||0)*b.finance,
    exposed-Math.max(0,cash)*careerSupport21(w,t).room);
  if(!gap)return;
- if(!exposed&&!t.salaryDue22&&!t.playerDue11&&(cash>=0||covered)&&!(watch?.level>=3))return;
+ if(!exposed&&!modWorldCoachFinance.arrears45(w,t)&&(cash>=0||covered)&&!(watch?.level>=3))return;
  const candidates=[];
  const start=modWorldMarket.deferred14(w,t.id)?164:w.day;
  const weeks=52*(1-portion11(w,start));

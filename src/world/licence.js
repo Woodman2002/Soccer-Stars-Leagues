@@ -20,13 +20,15 @@ function permit11(w,t,kind,fee,annual,relief=0){
  const q=t.watch11,ban=banned(t,w.year);
  const signing=kind==='transfer'||kind==='loan';
  if(ban&&signing)return no('Transferverbod. Ook nieuwe huur- en vrije contracten zijn uitgesloten.');
- const due=(t.salaryDue22||0)+(t.playerDue11||0);
- if(kind!=='transfer'&&fee>0&&modWorldFinance.dueNow42(w,t)>0&&fee>t.cash-due-modWorldFinance.dueNow42(w,t)+.0001)
+ const due=modWorldCoachFinance.arrears45(w,t),reserved=wageDue11(t);
+ if(reserved>due&&fee>0&&fee>t.cash-reserved+.0001)
+  return no('Houd genoeg geld vrij voor de ontslagvergoeding zolang het overleg loopt.');
+ if(kind!=='transfer'&&fee>0&&modWorldFinance.dueNow42(w,t)>0&&fee>t.cash-reserved-modWorldFinance.dueNow42(w,t)+.0001)
   return no('De clubkas is gereserveerd voor lonen en bindende transfertermijnen.');
  if(!ban&&!(q?.level>=3)&&!due)return yes;
  if(kind==='project'&&(ban||due||q?.level>=4))return no('Eerst de betalingsachterstand en het herstelplan afwikkelen.');
  const cap=limits11(t,ban?6:q?.level||0);
- if(fee>Math.max(0,t.cash-due)+.0001||cap.maxFee!=null&&fee>cap.maxFee+.0001)return no('Deze betaling overschrijdt de vrije kas onder toezicht.');
+ if(fee>Math.max(0,t.cash-reserved)+.0001||cap.maxFee!=null&&fee>cap.maxFee+.0001)return no('Deze betaling overschrijdt de vrije kas onder toezicht.');
  if(cap.maxWage!=null&&(cap.maxWage>0?fee:0)+Math.max(0,annual-relief)>cap.maxWage+.0001)return no('De extra loonsom of onderhoudslast valt buiten het herstelbudget.');
  if(due&&(annual>relief||fee>0))return no('Los eerst de openstaande lonen af.');
  return yes;
@@ -81,12 +83,13 @@ function liquidClaims43(w,year=w.year+1,day=Infinity,bank=false){
 function facts11(w,t,publicView=false,claims){
  const f=modWorldFinance,b=f.balance9(w,t),loan=f.charges10(w,t);
  const done=f.closed11(w,t),budget=f.budgetForecast(w,t);
- const cash=r11(t.cash),overdraft=Math.max(0,-cash),coachDue=t.salaryDue22||0,playerDue=t.playerDue11||0,arrears=wageDue11(t);
- const available=Math.max(0,r11(cash-arrears)),shortfall=Math.max(0,r11(arrears-cash));
+ const settlement45=modWorldCoachFinance.held45(w,t);
+ const cash=r11(t.cash),overdraft=Math.max(0,-cash),coachDue=r11((t.salaryDue22||0)-settlement45),playerDue=t.playerDue11||0,arrears=r11(wageDue11(t)-settlement45);
+ const available=Math.max(0,r11(cash-arrears-settlement45)),shortfall=Math.max(0,r11(arrears-cash));
  const near=(claims??liquidClaims43(w)).get(t.id)||0;
  let due=0;
  for(const x of w.globe20?.bills||[])if(x.to===t.id&&x.year<=w.year+1&&f.billDue29(w,x))due+=x.amount;
- const forecast=r11(done?cash-arrears:budget.prudent29);
+ const forecast=r11(done?cash-arrears-settlement45:budget.prudent29);
  const deficit=Math.max(0,-forecast);
  const contract=t.id===w.club&&!w.unemployed20&&w.private21?.contract?.club===t.id?w.private21.contract:t.boss20?.deal21;
  const base=f.marketIncome(w,t);
@@ -101,7 +104,7 @@ function facts11(w,t,publicView=false,claims){
  // Arrears are already deducted by limits11. Reserve only the new
  // operating deficit in addition to those wages and the unpaid bills.
  const reserve=r11(Math.max(0,cash-arrears-forecast+(done?0:budget.instalments))+due+b.deferred);
- return {liquidity44,cash,overdraft,coachDue,playerDue,arrears,available,shortfall,claims:b.claim,near,due,forecast,deficit,income,expenses,credit,
+ return {liquidity44,cash,overdraft,coachDue,settlement45,playerDue,arrears,available,shortfall,claims:b.claim,near,due,forecast,deficit,income,expenses,credit,
   uncovered,assets:b.assets,equity:b.equity,debt:b.debt,interest:r11(loan.interest+loan.overdraftInterest),service:loan.due,recurring,reserve};
 }
 function severity11(w,t,a){
@@ -250,6 +253,22 @@ function supportedBids44(w){
  }
  return sales;
 }
+function securedSales44(w,t,by=Infinity){
+ const F=modWorldFinance,D=modWorldDeals;
+ let secured44=0,delivery44=0;
+ // A signed deferred sale is no longer a transferable player right.
+ // Separately assess its deposited fee, excluding signing bonus and
+ // sell-on share. A conflict or missing counterpart precludes delivery.
+ for(const x of modWorldMarket.commitments14(w,t).outgoing){
+  const buyer=w.teams[x.to],p=t.roster.find(a=>a.id===x.id);
+  if(!p?.contract||p.loan||x.year!==w.year||w.day>x.start||x.start>by||buyer?.insolvent22||
+     F.depositIndex44(w,buyer,x)<0||F.closed11(w,buyer)||F.closed11(w,t)||
+     D.linked21(w,x.to,x.from)||buyer.roster.some(a=>a.id===x.id))continue;
+  const amount=Math.max(0,x.fee-(w.teams[p.sellOn?.club]?D.resaleShare(p,t.id,x.fee):0));
+  if(amount){secured44+=amount;delivery44=x.start}
+ }
+ return {secured44,delivery44};
+}
 function capacity11(w,t,a,annual,sales){
  const G=modWorldFacilities;
  const projects=G.projectSecurity44(w,t),{cancel44,freed44}=projects;
@@ -261,7 +280,7 @@ function capacity11(w,t,a,annual,sales){
  // agree a sale may pledge the registration. A buyout can limit the
  // seller's proceeds, and a previous employer may be owed a share.
  const D=modWorldDeals,P=modWorldPrices,F=modWorldFinance;
- let contracts=0,players=0,discount44=0,listed44=0,interest44=0,secured44=0,delivery44=0;
+ let contracts=0,players=0,discount44=0,listed44=0,interest44=0;
  let supported44=0;const market44=[];
  const net=(p,v)=>Math.max(0,v-(w.teams[p.sellOn?.club]?D.resaleShare(p,t.id,v):0));
  for(const p of t.roster){
@@ -289,17 +308,7 @@ function capacity11(w,t,a,annual,sales){
    market44.push({id:p.id,buyer:bid.buyer,fee:bid.fee,net:amount,previous,extra});
   }
  }
- // A signed deferred sale is no longer a transferable player right.
- // Separately assess its deposited fee, excluding signing bonus and
- // sell-on share. A conflict or missing counterpart precludes delivery.
- for(const x of modWorldMarket.commitments14(w,t).outgoing){
-  const buyer=w.teams[x.to],p=t.roster.find(a=>a.id===x.id);
-  if(!p?.contract||p.loan||x.year!==w.year||w.day>x.start||buyer?.insolvent22||
-     F.depositIndex44(w,buyer,x)<0||F.closed11(w,buyer)||F.closed11(w,t)||
-     D.linked21(w,x.to,x.from)||buyer.roster.some(a=>a.id===x.id))continue;
-  const amount=net(p,x.fee);
-  if(amount){secured44+=amount;delivery44=x.start}
- }
+ const {secured44,delivery44}=securedSales44(w,t);
  // A full house is no security for wages. Before closing, only the
  // outstanding signed minimum counts alongside uncollected fixed income.
  const receipts=annual?Math.max(0,a.recurring):r11(Math.max(0,a.income-F.sponsor9(w,t)-F.paidIncome11(w,t))+
@@ -598,7 +607,7 @@ function withdraw22(w,t,review43){
 // change sporting sanctions or discharge even one unpaid euro.
 function recheck44(w,t){
  if(w.finished||w.custom||!t||w.teams[t.id]!==t||t.insolvent22||t.withdrawn22===w.year||
-    !(t.watch11?.level>=2||legacyBan42(t,w.year))||t.cash<0||wageDue11(t)||
+    !(t.watch11?.level>=2||legacyBan42(t,w.year))||t.cash<0||modWorldCoachFinance.arrears45(w,t)||
     t.cash<modWorldFinance.dueNow42(w,t))return false;
  const a=facts11(w,t);
  if(a.shortfall)return false;
@@ -650,6 +659,10 @@ function distress22(w){
      !t.policy21&&!modWorldFinance.human9(w,t)&&board&&
      (a.arrears||t.watch11?.shortfall||board.debt+board.finance>board.risk)&&
      modWorldFacilities.cancelForRecovery44(w,t)){
+   a=facts11(w,t,false,claims);
+   recovery=a.uncovered>0&&capacity11(w,t,a,false);
+  }
+  if(a.arrears&&a.shortfall&&modWorldFacilities.weeklyReview44(w,t,a)?.sold){
    a=facts11(w,t,false,claims);
    recovery=a.uncovered>0&&capacity11(w,t,a,false);
   }
@@ -854,5 +867,5 @@ function licenceReview(w,positions,notify){
  w.reviewed42=w.year;
 }
 
-return {closingBids44,liquidClaims43,recheck44,openRestarts43,permit11,collectEstate11,distress22,finishClosures22,restart22,banned,disqualified,licenceReview,licenceText,report11,agree11};
+return {securedSales44,closingBids44,liquidClaims43,recheck44,openRestarts43,permit11,collectEstate11,distress22,finishClosures22,restart22,banned,disqualified,licenceReview,licenceText,report11,agree11};
 })();

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {engine} from './bundle.mjs';
 const {world_career:C,world_deals:D,world_market:M,world_competitions:K,
- world_licence:V,world_abroad:B,world_international:I,world_recruitment:R}=await engine();
+ world_licence:V,world_loans:L,world_abroad:B,world_international:I,world_recruitment:R}=await engine();
 const sample=C.createWorld('c1',23901);
 const world=()=>structuredClone(sample);
 const reload=w=>JSON.parse(JSON.stringify(w));
@@ -103,25 +103,54 @@ test('Een buitenlandse werkgever bewaart bij afloop de verdiende beloning en het
 
 test('Bij gelijke externe huurvoorwaarden kan de speler zelf weigeren of voor de minuten kiezen, onder beide beheervormen',()=>{
  const base=C.createWorld('c0',23901);
+ let reference;
  for(const ai of [false,true]){
   const w=structuredClone(base),t=w.teams.c0,s=B.employer42(w,'extBRA'),p=s.roster.find(p=>p.id==='p5lj14k-7');
   if(ai)w.unemployed20={year:w.year};
   t.cash=500000;
   const q=B.quote42(w,s,p,t,true,1);
   assert.equal(q.reason,'');
-  const bid={loan:true,share:1,fee:q.ask},balance=t.cash;
+  const bid={loan:true,share:1,fee:q.ask},balance=t.cash,seller=s.cash;
   const minutes=club=>R.minutes42(w,club,p,undefined,'now').minutes;
-  assert.ok(minutes(t)<minutes(s));
-  const refusal=B.submit42(w,t,s,p,bid);
-  assert.match(refusal.reason,/blijft liever/);
-  assert.equal(t.cash,balance);assert.ok(!w.crossBids42?.length);
+  const home=minutes(s),full=minutes(t);
+  const refuses=()=>{
+   assert.ok(minutes(t)<home);
+   assert.equal(L.pathway42(w,s,t,p).willing,false);
+   assert.match(B.submit42(w,t,s,p,bid).reason,/blijft liever/);
+   assert.ok(!w.crossBids42?.length&&!p.loan&&s.roster.includes(p));
+   assert.equal(t.cash,balance);assert.equal(s.cash,seller);
+  };
+  refuses();
+  // Vier blessures verbeteren het perspectief, maar de vijf eigen
+  // beschikbare spelers blijven samen voorrang houden op deze huurling.
   for(const x of t.roster.slice(0,4))x.injuredUntil=172;
-  assert.ok(minutes(t)>minutes(s));
+  const improved=minutes(t);
+  assert.ok(improved>full);
+  refuses();
+  // Eén vrije plek in de basis. Huursom, loon en thuisperspectief blijven gelijk.
+  t.roster[4].injuredUntil=172;
+  const vacancy=minutes(t);
+  assert.equal(minutes(s),home);assert.ok(vacancy>home);
+  assert.ok(L.pathway42(w,s,t,p).willing);
   const accepted=B.submit42(w,t,s,p,bid);
-  assert.equal(accepted.reason,'');
-  w.day=accepted.due;B.settle42(w);
+  assert.equal(accepted.reason,'');assert.ok(accepted.due>w.day);
+  assert.equal(t.cash,balance);assert.equal(s.cash,seller);
+  assert.equal(w.crossBids42.length,1);
+  // Als de plaats op de beslisdag weer bezet is vervalt hetzelfde bod.
+  const changed=reload(w),buyer=changed.teams[t.id],parent=B.employer42(changed,s.id);
+  delete buyer.roster[4].injuredUntil;
+  changed.day=accepted.due;B.settle42(changed);
+  assert.equal(changed.crossBids42.length,0);
+  assert.ok(parent.roster.some(x=>x.id===p.id&&!x.loan));
+  assert.equal(buyer.cash,balance);assert.equal(parent.cash,seller);
+  w.day=accepted.due;B.settle42(w);B.settle42(w);
+  assert.ok(t.roster.includes(p)&&!s.roster.includes(p));
   assert.equal(p.loan.owner,s.id);assert.equal(p.loan.share,1);
   assert.equal(p.loan.fee,q.ask);assert.equal(t.cash,balance-q.ask);
+  assert.equal(s.cash,Math.round((seller+q.ask)*1000)/1000);
+  assert.equal(w.foreignFlows42.filter(x=>x.id===p.id&&x.loan).length,1);
+  const outcome={full,improved,vacancy,home,fee:p.loan.fee,due:accepted.due};
+  if(ai)assert.deepEqual(outcome,reference);else reference=outcome;
  }
 });
 

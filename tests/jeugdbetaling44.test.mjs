@@ -13,7 +13,13 @@ function school(cash=17){
 }
 test('De eerste profaanbieding weegt de betaaldata, ook als het jaarbudget volstaat',()=>{
  const {w,t,p,d}=school();
- const q=T.ask(w,t,t,p,1.424,3);
+ const q=T.ask(w,t,t,p,1.383,3);
+ // The earlier wage remains available to a human. Different projected
+ // minutes change the current proposal, never a submitted amount.
+ const earlier=T.ask(w,t,t,p,1.424,3);
+ assert.equal(earlier.weekly,1.424);
+ assert.equal(earlier.fee,3);
+ assert.equal(T.blocked(w,t,t,p,earlier),'');
  const timing=F.payPressure44(w,t,p,q),sport=T.wanted(w,t,t,p,d,R.recruitmentNeed(t,d));
  assert.equal(T.blocked(w,t,t,p,q),'');assert.ok(sport>0&&timing.penalty>sport);
  assert.equal(timing.without,0);assert.equal(timing.day,17);
@@ -21,8 +27,8 @@ test('De eerste profaanbieding weegt de betaaldata, ook als het jaarbudget volst
  assert.ok(!p.race29&&t.cash===17);
  t.cash=100;
  const offer=T.approach42(w,t,t,p,R.view14(w,t));
- assert.equal(offer.q.years,3);assert.equal(offer.q.weekly,1.424);assert.equal(offer.q.fee,3);
- assert.equal(offer.q.role,q.role);
+ assert.equal(offer.q.years,3);assert.equal(offer.q.weekly,1.383);assert.equal(offer.q.fee,3);
+ assert.equal(offer.q.role,q.role);assert.equal(q.role,1);
 });
 test('Een open jeugdvoorstel reserveert alleen eigen middelen en bij vervangen nooit dubbel',()=>{
  const {w,t,p,d}=school(100);
@@ -35,6 +41,9 @@ test('Een open jeugdvoorstel reserveert alleen eigen middelen en bij vervangen n
   assert.deepEqual([a.held,a.heldPay,b.held,b.heldPay],[fee,pay,0,0]);
   assert.equal(F.liveOffers44(v,v.teams.c95).held,0);
  };
+ check(w,3,1.383);
+ check(JSON.parse(JSON.stringify(w)),3,1.383);
+ assert.equal(T.offer(w,t,t,p,1.424,3,true),'');
  check(w,3,1.424);
  check(JSON.parse(JSON.stringify(w)),3,1.424);
  assert.equal(T.offer(w,t,t,p,1.5,3,true),'');
@@ -56,7 +65,7 @@ test('Bij een tweede keuze tellen het tekengeld en de lonen pas vanaf de afgespr
  const mean=F.paymentCalendar43(w,t,p,{...q,start:p.race29.due})[0].events.find(x=>x.day===17&&x.kind==='pay');
  assert.ok(mean.cash<0);
  assert.equal(before.without,-mean.cash);assert.equal(before.extra,1);
- assert.equal(before.reserved,3);assert.equal(before.reservedPay,1.424);
+ assert.equal(before.reserved,3);assert.equal(before.reservedPay,1.383);
  const other=t.roster[0],renew={weekly:other.week17,fee:1,renew:true};
  assert.equal(D.continuity42(w,t,other,D.retention20(w,t,other),renew).timing.without,before.without);
  assert.deepEqual(F.payPressure44(w,t,null,{fee:1},F.liveOffers44(w,t)),before);

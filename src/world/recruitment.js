@@ -812,7 +812,12 @@ function squad42(w,t,offset=0,pending41){
 function allocation42(t,players,load,rotation){
  const rows=rank42(t,players,load);
  if(rows.length<=5){for(const x of rows)x.share=Number(rows.length===5);return rows}
- const width=1.5+rotation*2+Math.min(1,load*.24);
+ // A regular start is chosen on five actual assignments. The match
+ // coach also values continuity before replacing a fit starter. One
+ // point near the fifth player matters, even with extensive rotation.
+ // Outside employers distribute estimated activity directly instead.
+ const spread=t.outside42||t.historical44?1.5+rotation*2:(1+rotation)*.5;
+ const width=spread+Math.min(1,load*.24);
  for(const x of rows)x.odds=Math.exp((x.score-rows[4].score)/width);
  let lo=0,hi=rows.length;
  // Share = odds/(odds + price). Increase price for large squads.

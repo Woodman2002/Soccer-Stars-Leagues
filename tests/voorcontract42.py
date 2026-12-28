@@ -155,7 +155,10 @@ def trial(browser,archive,folder,shots):
         for width,height in [(320,568),(568,320),(390,844)]:
             page.set_viewport_size(dict(width=width,height=height))
             expect(details).to_contain_text('geloofwaardiger perspectief op speeltijd')
-            expect(details).to_contain_text('8.939')
+            expect(details).to_contain_text('9.077 per week')
+            expect(details).to_contain_text('102.000 tekengeld')
+            expect(details).to_contain_text('volgend seizoen 2 minuten speeltijd')
+            expect(details).to_contain_text('9.342')
             expect(details).to_contain_text('Dit lijkt op je eerdere bod')
             expect(submit).to_be_enabled()
             fits(page,f'na-wachten-{width}',shots)

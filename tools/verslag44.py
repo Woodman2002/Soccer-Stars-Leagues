@@ -10,7 +10,7 @@ root=Path(__file__).resolve().parents[1]
 folder=Path(sys.argv[1]) if len(sys.argv)>1 else root.parent/'Onderzoek-2.44'
 data=folder/'data'
 docs=root/'docs'
-report=folder.parent/'Soccer-Stars-Leagues-2.44-Onderzoek.html'
+report=folder.parent/'Soccer-Stars-Leagues-2.45-Onderzoek.html'
 
 def markdown(body):
  # Keep references to code, test names and files inside the text. A
@@ -52,6 +52,7 @@ def results():
  print('Oordeel',Counter(x['eind'] for x in prior),'mutaties',sum(x['eind']!=x['voor'] for x in prior))
  return prior,extra
 titles={
+ 'weekbesluit45':'Achterstallig loon · verkoop of wachten',
  'investeerders44':'Beleggers · aanbod, keuze en afdracht','veldverhuur44':'Gemeente · uren en netto veldhuur','fondsbalansen44':'Vermogen per fondsland',
  'tvmarkt44':'Vaste tv-rechten per land en niveau','tvboek44':'Tv-markt en Europese resultaten','tvafrekening44':'Vaste rechten en tegenprestatie per club',
  'plaatsenboek44':'Landenlijst, beker en deelname per seizoen','kopie44':'Laatste mogelijkheden per beslisdatum','herstartspelers44':'Spelers na een doorstart',
@@ -66,7 +67,7 @@ titles={
  'beleid-trainers44':'Trainerwisselingen','beleid-inzet44':'Inzet en salaris per speler','roosters44':'Competitieplanning en marktniveau','europanetto44':'Europese opbrengst per club',
  'competities43-landen':'Coëfficiënten en nieuwe tickets','competities43-europaduels':'Premies per ronde','competities43-campagnes':'Begroting en Europees vervolg',
  'recettes44':'Opbrengsten per clubjaar','postenboeken44':'Hoofdsom, rente en aflossingen','postenfacturen44':'Factuur en afwikkeling','postenregels44':'Individuele boekingen',
- 'verstek44':'Reglementaire uitslagen · 2.43 en 2.44','verzuim44':'Uitval per speler',
+ 'verstek44':'Reglementaire uitslagen · 2.43 en 2.45','verzuim44':'Uitval per speler',
  'basis44':'Werkelijke opstellingen en speelminuten','landniveau44':'Land, niveau en periode','cohorten44':'Vaste en wisselende meetgroepen',
  'rang44':'Individuele wisselingen in de beste vijf','bijdrage-vijf':'Uitsplitsing van de verandering','bijdragen44':'Herkomst van de groei',
  'marktvenster44':'Vijfde speler, zesde speler en vacatures','latereinstroom44':'Later onder 55 en vergelijkbare starters',
@@ -143,12 +144,12 @@ def main():
  stats=[('wedstrijden met uitslag',sum(r['games'] for r in results10)),('clubboeken',sum(r['clubBooks'] for r in results10)),('faillissementen',sum(r['closures'] for r in results10)),('beoordeelde punten',len(checks)+len(extra))]
  chapters=[
  ('beleid','Clubbeleid',[data/'bestuur44.md',data/'bestuursproef44.md',data/'beleid-geld44.md',data/'beleid-markt44.md',data/'beleid-veld44.md']),
- ('financien','Geld en herstel',[data/'economie44.md',data/'posten44.md',notes('fin')]),
+ ('financien','Geld en herstel',[data/'economie44.md',data/'weekbesluit45.md',data/'posten44.md',notes('fin')]),
  ('financiering','Gemeente en beleggers',[data/'tvmarkt44.md',data/'tvboek44.md',data/'keuze-belegger.md',data/'financiering44.md']),
  ('krediet','Krediet',[data/'krediet-na.md',data/'banktoets44.md', (docs/'44/prioriteit-krediet.md').read_text().split('## Rekenproef')[-1].join(['## Rekenproef',''])]),
  ('loopbanen','Clubontwikkeling',[data/'loopbanen44.md',data/'clubs-na.md']),
  ('markt','Transfers',[data/'markt44.md',data/'marktgevolgen44.md',data/'biedhistorie44.md',docs/'44/huurweging.md',notes('markt')]),
- ('generaties','Spelers',[data/'spelers44.md',data/'opvolgers44.md',data/'jeugdherhaling44.md',notes('spelers')]),
+ ('generaties','Spelers',[data/'spelers44.md',data/'opvolgers44.md',data/'jeugdherhaling44.md',docs/'44/minutenraming.md',notes('spelers')]),
  ('wedstrijden','Competities',[data/'competitie-na.md',data/'plaatsenboek44.md',docs/'44/bekertickets.md',data/'duels44.md']),
  ('bediening','Spelen en beheren',[data/'bediening-na.md',docs/'keuzes-2.44.md',data/'prestaties44.md']),
  ('grenzen','Spelregels',[docs/'grenzen-2.44.md',docs/'44/aanvullend.md']),

@@ -53,6 +53,16 @@ function exit(w,t,c,user=true){
  return amount;
 }
 const expired=(w,s)=>w.year>s.dueYear||w.year===s.dueYear&&w.day>s.dueDay;
+// A severance negotiation remains a full liability, but it is not
+// an unpaid wage before rejection or the end of the response period.
+function held45(w,t,day=w.day){
+ if(!t?.salaryDue22)return 0;
+ return round((t.unpaid22||[]).reduce((sum,x)=>sum+(x.settlement34&&
+  !expired({year:w.year,day},x.settlement34)?x.amount:0),0));
+}
+function arrears45(w,t){
+ return round((t.salaryDue22||0)+(t.playerDue11||0)-held45(w,t));
+}
 function decide(w,t,bill,action,amount){
  const s=bill?.settlement34;
  if(!s||!bill.user||w.teams[t?.id]!==t||!t.unpaid22.includes(bill)||!['counter','accept','reject'].includes(action))return false;
@@ -279,5 +289,5 @@ function validate(w){
  }
  return true;
 }
-return {start,remaining,severance,exit,expired,decide,tick,finishSeason,investors,transfer,balance44,allot42,funds44,direct44,take44,validate};
+return {start,remaining,severance,exit,expired,held45,arrears45,decide,tick,finishSeason,investors,transfer,balance44,allot42,funds44,direct44,take44,validate};
 })();

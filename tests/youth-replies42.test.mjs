@@ -27,30 +27,50 @@ function trial(day,club='c95',hamburg=true){
  return {w,p,school,buyer}
 }
 
-test('Bij gelijke rol en rivaliserend bod kan alleen de extra speelruimte de keuze keren',()=>{
+function choice(strength,rivalWage){
  const rows=[];
  for(const absence of [0,172]){
   const {w,p,school,buyer}=trial(1,'c98',false);
   assert.equal(D.persona20(p).minutes,1);
+  // Dezelfde uitgangsploeg in elk paar. Alleen de blessure varieert.
+  for(const other of school.roster)for(const attr of ['power','aim','mass','stamina'])other[attr]+=strength;
   school.roster[0].injuredUntil=absence;
   assert.equal(T.offer(w,buyer,school,p,5.986,2),'');
   T.review(w);
   const bid=p.race29.offers.find(o=>o.club===school.id);
   assert.ok(bid);
   const q=T.ask(w,school,school,p,bid.weekly,bid.years);
-  const rival=T.ask(w,buyer,school,p,6.19,2);
+  const rival=T.ask(w,buyer,school,p,rivalWage,2);
   assert.ok(q.accept&&rival.accept);
-  assert.equal(T.offer(w,buyer,school,p,6.19,2),'');
+  assert.equal(T.offer(w,buyer,school,p,rivalWage,2),'');
   if(p.race29){w.day=p.race29.due;T.review(w)}
   rows.push({absence,role:q.role,years:q.years,minutes:Math.round(q.minutes),ask:q.indication,bid:q.weekly,score:q.score,rival:rival.score,destination:p.school29[4]});
  }
- const [a,b]=rows;
+ console.log(JSON.stringify({seed,id,strength,rivalWage,rows}));
+ return rows;
+}
+
+test('Bij een vrijwel zekere basisplaats levert de blessure van een andere speler nauwelijks ruimte op',()=>{
+ const [a,b]=choice(0,6.19);
+ assert.equal(a.minutes,1260);
+ assert.equal(a.minutes,b.minutes);
+ assert.equal(a.ask,b.ask);assert.equal(a.bid,b.bid);
+ assert.equal(a.role,b.role);assert.equal(a.years,b.years);
+ assert.equal(a.rival,b.rival);
+ assert.ok(a.score>a.rival&&b.score>b.rival);
+ assert.deepEqual([a.destination,b.destination],['c95','c95']);
+});
+
+test('Bij gelijke rol en rivaliserend bod kan alleen de extra speelruimte de keuze keren',()=>{
+ // Zet een gelijkwaardiger selectie tegenover dezelfde leerling. De
+ // keuze van Dresden en de biedronde blijven in beide situaties gelijk.
+ const rows=choice(5,6.28),[a,b]=rows;
  assert.equal(a.role,b.role);assert.equal(a.years,b.years);
  assert.ok(a.minutes<b.minutes&&a.ask>b.ask&&a.bid>b.bid);
  assert.equal(a.rival,b.rival);
  assert.ok(a.score<a.rival&&b.score>b.rival);
  assert.deepEqual(rows.map(x=>x.destination),['c98','c95']);
- console.log(JSON.stringify({seed,id,rows}));
+
 });
 
 test('Vroeg besluit en normale bedenktijd. Een uitnodiging blijft vertrouwelijk en de klok start niet opnieuw',()=>{

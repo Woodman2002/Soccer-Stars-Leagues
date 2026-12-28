@@ -184,13 +184,14 @@ test('Een vrij toptalent kan tussen echte AI-pakketten kiezen. De verliezer houd
    assert.ok(fit>0);
    return {buyer:t,choices:[{p,seller:null,fee:0,deal,fit}]};
   });
-  assert.deepEqual(desks.map(d=>d.choices[0].deal.weekly),[36.249,38.304]);
+  assert.deepEqual(desks.map(d=>d.choices[0].deal.weekly),[35.271,36.775]);
+  assert.equal(desks[1].choices[0].deal.fee,208);
   assert.deepEqual(teams.map(t=>Y.quality(t)),[89,87]);
   R.resolveBids42(w,reversed?desks.reverse():desks);
   assert.deepEqual(w.tenders28.map(x=>x.due),[2,2]);assert.ok(w.free.includes(p));
   w.day=2;M.resolve28(w,true);M.resolve28(w,true);
   assert.equal(w.moves,1);assert.equal(p.mood17.club,'c136');
-  assert.equal(teams[0].cash,prior[0]);assert.equal(teams[1].cash,prior[1]-216);
+  assert.equal(teams[0].cash,prior[0]);assert.equal(teams[1].cash,prior[1]-208);
   assert.deepEqual(teams.map(t=>Y.quality(t)),[89,87.6]);
  }
 });

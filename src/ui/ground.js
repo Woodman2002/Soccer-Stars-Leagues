@@ -80,6 +80,7 @@ function ground(w,t=w.teams[w.club]){
  const g=t.site37,owner=modWorldFinance.human9(w,t),r=standReview(w,t);
  const annual=Object.keys(buildings).reduce((sum,k)=>sum+running(t,k),0);
  const jobs=G.jobs(t).length;
+ const advice=owner&&G.recoveryPlan44(w,t);
  const items=Object.entries(buildings).map(([k,label])=>{
   const n=G.level(t,k),b=G.job(t,k),staff=['medical','academy'].includes(k);
   const title=k==='stand'?esc(I.name(t)):label;
@@ -95,6 +96,9 @@ function ground(w,t=w.teams[w.club]){
  return '<div class="sites37"><div class="overview37"><div><small>'+(owner?'Eigenaar':'Bestuur')+' · clubkas</small><strong>'+cash(t.cash)+'</strong></div>'+
   action('policy','Onderhoud <b>'+G.policies[(g?.mode||0)+1]+' ›</b>','policy37')+'</div>'+
   '<div class="summary37"><span>Jaarlast <b>'+cash(annual)+'</b></span><span>'+(jobs?jobs+(jobs===1?' project':' projecten')+' in uitvoering':owner?'Zelf investeren':'Bestuur beslist')+'</span></div>'+
+  (advice?'<p class="hint37"><b>Achterstallig loon · '+cash(advice.arrears)+'</b><br>'+
+   (advice.choice.length?'Advies van de staf. Bekijk de verkoop van '+advice.choice.map(k=>esc(buildings[k])).join(' en ')+
+    ' voor '+cash(advice.proceeds)+'. Je beslist zelf.':esc(advice.reason))+'</p>':'')+
   '<div class="grid37">'+items+'</div>'+
   (last?action('log','Geschiedenis van de clubvoorzieningen ›','link37'):'')+
   '<p class="hint37">Niveau bepaalt de mogelijkheden. Zolang de staat goed is, kan renovatie wachten. '+(owner?'Kies een voorziening om te investeren.':'Je kunt een investering aan het bestuur voorleggen.')+'</p></div>';

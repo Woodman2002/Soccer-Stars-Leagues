@@ -2,6 +2,10 @@
 
 Nederlandstalig schijfjesvoetbal met clubcarrière, los duel, pass & play, oefenveld, eigen competitie en landentoernooi. Het spel draait volledig in de browser. GitHub `main` bevat de bron, de bouwstap en één gecontroleerde distributie voor Pages.
 
+## Herziening 2.45
+
+Bij achterstallig loon beoordeelt het bestuur ook tussen de bouwvergaderingen of verkoop nog zin heeft. Als eigenaar beslis je zelf. De betaaldagen na een tekenpremie en de verwachte speeltijd van reserves wegen door bij contracten en huur. De [controlebeschrijving](docs/verslag-2.44.md) scheidt de onderbroken carrière op 2.44 van de nieuwe test.
+
 ## Je eigen clubbeleid in 2.44
 
 [Zelf beslissen](docs/keuzes-2.44.md) helpt bij geldzorgen, onderhandelingen, een eigen opstelling en meerdere rollen. [Onderzoek en overdracht](docs/verslag-2.44.md) beschrijft de onderbouwing en de controlebestanden.

@@ -37,7 +37,7 @@ writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
         expect(p.locator('#sheet')).to_contain_text('Brazilië')
         expect(p.locator('#outerYears')).to_have_value('3')
         expect(p.locator('#outerRole')).to_have_value('0')
-        expect(p.locator('#outerPay')).to_have_value('3.342')
+        expect(p.locator('#outerPay')).to_have_value('3.353')
         amount=p.locator('#outerCost')
         expect(amount).to_have_value('2.022.000')
         expect(p.locator('#outerSign')).to_have_value('8.000')
@@ -51,7 +51,7 @@ writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
         old=existing.inner_text()
         expect(p.locator('#steps42')).to_have_text('Bied per € 1.000 voor de transfersom en het tekengeld. Het weekloon gaat per hele euro.')
         summary=p.locator('#outerProposal .breakdown42')
-        for line in ['De club vraagt voor de transfer','De speler vraagt per week','Je betaalt direct','2.030.000','Over in de clubkas','497.970.000','173.784']:
+        for line in ['De club vraagt voor de transfer','De speler vraagt per week','Je betaalt direct','2.030.000','Over in de clubkas','497.970.000','174.356']:
             expect(summary).to_contain_text(line)
         for bad in ['0,01','-1.000,00','1e6','42.6.77000','4.200,00','','20,000','5000.00']:
             amount.fill(bad)
@@ -66,7 +66,12 @@ writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
         p.locator('#outerPay').fill('35000,00')
         expect(summary).to_contain_text('1.820.000')
         assert existing.inner_text()==old
+        # The earlier price remains a valid manual input. Recalculate both
+        # annual amounts, then send the new personal quote on the next visit.
         p.locator('#outerPay').fill('3.342,00')
+        expect(summary).to_contain_text('173.784')
+        p.locator('#outerPay').fill('3.353,00')
+        expect(summary).to_contain_text('174.356')
         p.locator('#outerPay').blur()
         for width,height in [(320,568),(568,320),(390,844)]:
             p.set_viewport_size(dict(width=width,height=height))
@@ -94,7 +99,7 @@ writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
         click(p,'tab:Overzicht')
         first=export(p,folder/'bieding.gz')
         offer=next(o for o in first['crossBids42'] if o['id']==ident)
-        assert offer['due']==2 and offer['role']==0 and offer['weekly']==3.342
+        assert offer['due']==2 and offer['role']==0 and offer['weekly']==3.353
         assert first['teams']['c0']['cash']==500000
         assert p.reload().from_service_worker
         p.locator('.hero31 [data-act^="load:"]').tap()
@@ -113,7 +118,7 @@ writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
         assert all(x['id']!=ident for x in abroad)
         assert sum(x['id']==ident for t in teams.values() for x in t['roster'])==1
         bought=next(x for x in home['roster'] if x['id']==ident)
-        assert bought['week17']==3.342 and bought['contract']==3
+        assert bought['week17']==3.353 and bought['contract']==3
         assert len([x for x in end['foreignFlows42'] if x['id']==ident])==1
         print('OK landfilter, rol, huurweigering, tegenbod, opslaan, herladen, transfer en registratie',home['cash'])
 

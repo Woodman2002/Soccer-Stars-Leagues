@@ -476,7 +476,9 @@ function openingDuration42(t,p,responsibility,draw){
 function openingExit42(previous,t,p,arrival,priorManager,previousTerm){
  const D=modWorldDeals,R=modWorldRecruitment;
  const group=t.roster.filter(x=>x!==arrival).map(x=>({...x,contract:x.contract+1}));
- const prior={...t,manager:priorManager??t.manager,boss20:{id:'M'+previous.seed+t.id},
+ // Historical jobs have no observed team sheet or substitutions.
+ // Keep their wider dispersion confined to these temporary employers.
+ const prior={...t,historical44:true,manager:priorManager??t.manager,boss20:{id:'M'+previous.seed+t.id},
   roster:[...group,p]};
  previous.teams[t.id]=prior;
  const role=D.fitRole(prior,p);
@@ -538,7 +540,7 @@ function openingJob42(w,t,p,term,jobs){
  // Was the named hire actually willing to accept his observed job on
  // these terms, coming from this employer? There is no fictitious bid,
  // second contract, fee, appearance or transaction in the career.
- const target={...buyer,manager:priorManager??buyer.manager,boss20:{id:'M'+w.seed+buyer.id},
+ const target={...buyer,historical44:true,manager:priorManager??buyer.manager,boss20:{id:'M'+w.seed+buyer.id},
   roster:buyer.roster.filter(a=>a!==x).map(a=>({...a,contract:a.contract+1}))};
  const worker={...x,contract:1},former={...t,roster:t.roster.filter(a=>a!==p)};
  const role=D.fitRole(former,worker);
@@ -1032,8 +1034,15 @@ function comparisonQuote42(w,t,p,terms,weekly,other,agent){
  agent??=D.agent28(w,t,p);
  if(score===other.score||agent.firm<=agent.patience)return {lost:true};
  const value=D.package42(t,p,terms);
- const parity=terms.reference42*Math.exp(other.score/(4+4*D.persona20(p).money))-value.extras;
- return {lost:true,counter:Math.max(terms.weekly,Math.ceil(parity*1000)/1000,D.euros17(weekly+.001))};
+ const reference=Math.max(.001,terms.comparisonReference42??terms.reference42??D.base17(p));
+ const parity=reference*Math.exp(other.score/(4+4*D.persona20(p).money))-value.extras;
+ // Let the player test the two whole-euro offers around parity. Matching
+ // another package can leave him preferring the other employer. Quote
+ // only his own minimum to the club, never the competing terms.
+ const pay=Math.max(terms.weekly,Math.floor(parity*1000)/1000,D.euros17(weekly+.001));
+ const level=modWorldRecruitment.preference9(t,{p,deal:{...terms,weekly:pay}});
+ const enough=level>other.score||level===other.score&&!tie42(w,p,other.buyer,t);
+ return {lost:true,counter:enough?pay:D.euros17(pay+.001)};
 }
 // The price or the player's demands may have changed since the seller
 // first agreed to wait. Give a computer desk the same chance to accept a
@@ -1345,7 +1354,7 @@ function finalReview42(w,t,unresolved=null){
   const d=changed?modWorldDeals.retention20(w,t,p):item.d;
   if(!d.retain&&!d.bridge)continue;
   const available=modWorldFinance.bridgeRoom44(w,t,0,modWorldDeals.due20(w,t));
-  const exposed=t.playerDue11||t.salaryDue22||available<modWorldDeals.due20(w,t)||t.watch11?.level>=3;
+  const exposed=modWorldCoachFinance.arrears45(w,t)||available<modWorldDeals.due20(w,t)||t.watch11?.level>=3;
   if(p.terms20?.extend&&available>=0&&!exposed&&p.mood17?.state!==3&&extendOption(w,t,p)){changed=true;continue}
   // renewPlan20 has already obtained permission for these exact years,
   // the agent's terms and the immediate fee. Today's annualised payroll
@@ -1500,7 +1509,7 @@ function wageCover11(w,t,extra=0,fee=0){
 }
 function canPromoteYouth11(w,t,p){
 
- return !t.playerDue11&&!t.salaryDue22&&!(t.watch11?.level>=3)&&wageCover11(w,t,wage(p));
+ return !modWorldCoachFinance.arrears45(w,t)&&!(t.watch11?.level>=3)&&wageCover11(w,t,wage(p));
 }
 function annual(w,positions={},humanId=w.unemployed20?null:w.club,coachClaims34){
  // Settle the season in the league actually played. A provisional

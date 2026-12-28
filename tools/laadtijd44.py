@@ -16,7 +16,7 @@ from playwright.sync_api import sync_playwright,expect
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=which('chromium') or which('google-chrome'))
  for run in range(3):
-  items=[('2.43',Path(sys.argv[1])),('2.44',ZIP)]
+  items=[('2.43',Path(sys.argv[1])),(Path('VERSION').read_text().strip(),ZIP)]
   for label,archive in (items[::-1] if run%2 else items):
    with TemporaryDirectory(dir=DIST) as temp:
     with ZipFile(archive) as z:

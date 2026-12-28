@@ -1,10 +1,16 @@
-# Herkomst en controle van Soccer Stars Leagues 2.44
+# Herkomst en controle van Soccer Stars Leagues 2.45
 
 [Zelf beslissen in het spel](keuzes-2.44.md) beschrijft de spelerskant. Deze tekst is bedoeld voor iemand die bedragen, beslissingen of de overdracht wil nalopen.
 
 ## Uitgangspunt
 
 De bewaarde basis is 2.43 op `cf67acc8bcc8ad0e503b2cdbffc6aee8900d4dbd`. Het SHA-256 van het originele archief is `be106abda830f303ae6da4ccc634e6a6b2f29a0769b4ec5fa21974844b7b60ff`. De oorspronkelijke nulmeting staat in `3c2fc3d`. De vier bestanden `docs/44/hercontrole-*.md` behandelen de 123 eerdere en 100 aanvullende eisen. De vijf bestanden `docs/44/prioriteit-*.md` beantwoorden de 63 extra vragen en de negen eisen over krediet. De oorspronkelijke rapporttekst en de oude loopbaan per dag waren niet volledig beschikbaar. De eerdere club- en spelersvoorbeelden uit de opdracht, de oude projectdocumentatie en een eigen herberekening zijn daarom onderscheiden.
+
+## Afzonderlijke versies
+
+Op verzoek is de eerdere speelbare versie 2.44 op `804c5a1` afzonderlijk op GitHub bewaard. De zevende poging sloot één seizoen af met 2.252 uitslagen. De wekelijkse herstelkeuze, de kasruimte bij een schikking en de raming van speeltijd vroegen daarna om verbeteringen. Zie de [aanvullende gevallen X64 tot en met X70](44/aanvullend.md) en de [vergelijking met werkelijke opstellingen](44/minutenraming.md). De interne mapnaam `Onderzoek-2.44` en bestaande scriptnamen blijven behouden om de verwijzingen naar de originele meetgegevens geldig te houden. De nieuwe versie en haar distributie heten 2.45.
+
+De test start nadat alle uitvoerbare controles op de nieuwe installatie zijn afgerond en `main` op GitHub en de lokale geteste revisie dezelfde commit hebben. De controle staat in `controles/github-start.txt`. Geen van de zeven gestopte pogingen levert een stand, speler of uitslag aan een latere carrière.
 
 ## Vóór de eindproef
 
@@ -61,6 +67,7 @@ python3 tools/markt43.py "$d" "$o"
 python3 tools/markt44.py "$d" "$o"
 python3 tools/posten44.py "$d" "$o"
 python3 tools/economie44.py "$d" "$o"
+python3 tools/weekbesluit45.py "$d" "$o"
 python3 tools/loopbanen44.py "$d" "$o"
 node tools/spelers44.mjs "$d" "$o"
 python3 tools/opvolgers44.py "$d" "$o"
@@ -77,7 +84,7 @@ for y in {1..10}; do
 done
 python3 tools/biedhistorie44.py
 python3 tools/verslag44.py
-python3 tools/rapporttest44.py ../Soccer-Stars-Leagues-2.44-Onderzoek.html
+python3 tools/rapporttest44.py ../Soccer-Stars-Leagues-2.45-Onderzoek.html
 ```
 
 Voor de zelfstandige HTML-uitgave gebruikt het project Python, Pandoc en de sjablonen in `tools/verslag44.*`. Het resultaat kan lokaal worden geopend. CSV-bestanden gebruiken een puntkomma als scheidingsteken. Afzonderlijke tabellen worden pas bij openen door de browser uitgepakt. De mobiele controle gebruikt Chromium en Playwright met aanraakbediening.

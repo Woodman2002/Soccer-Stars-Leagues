@@ -51,7 +51,9 @@ function decisions(w,t,desk,{dateLabel,name}){
   add(terms.dueDay??end,p.name+' · clubafspraak',terms.goal+' · '+terms.deadline,route('Spelers'));
  }
  if(t.policy21?.request)add(w.day,'Verzoek hoofdtrainer',t.policy21.request,route('Overleg'));
- if(t.playerDue11||t.salaryDue22)add(w.day,'Achterstallig loon',cash((t.playerDue11||0)+(t.salaryDue22||0)),control('Geld','Toezicht'));
+ const arrears=modWorldCoachFinance.arrears45(w,t),held=modWorldCoachFinance.held45(w,t);
+ if(arrears)add(w.day,'Achterstallig loon',cash(arrears),control('Geld','Toezicht'));
+ if(held)add(w.day,'Ontslagvergoeding in overleg',cash(held)+' gereserveerd',control('Geld','Toezicht'));
  return rows.sort((a,b)=>a.day-b.day);
 }
 function home(w,t,ui){

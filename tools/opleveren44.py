@@ -9,9 +9,10 @@ import hashlib, json, subprocess
 repo=Path(__file__).resolve().parents[1]
 parent=repo.parent
 docs=parent/'Onderzoek-2.44'
-dest=parent/'SSL-2.44'
+dest=parent/'SSL-2.45'
 src=repo/'dist/sim-23901-20'
-stem='Soccer-Stars-Leagues-2.44-'
+stem='Soccer-Stars-Leagues-2.45-'
+package='Soccer-Stars-Leagues-'+(repo/'VERSION').read_text().strip()+'-Pages.zip'
 base='cf67acc8bcc8ad0e503b2cdbffc6aee8900d4dbd'
 def sha(path):
  with path.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
@@ -38,13 +39,13 @@ def ship(label,items):
 def main():
  assert not git('status','--porcelain')
  tested=(docs/'controles/spelcommit.txt').read_text().strip()
- assert not git('diff',tested,'--','src','tests','public','VERSION',stem+'Pages.zip','tools/simulate.mjs','docs/44')
+ assert not git('diff',tested,'--','src','tests','public','VERSION',package,'tools/simulate.mjs','docs/44')
  for name in ['gebouwd.txt','bronnen.sha256','meting.sha256','poort.sha256']:
   subprocess.run(['sha256sum','-c','--quiet',docs/'controles'/name],cwd=repo,check=True)
  assert sha(src/'after-10.v8')==sha(src/'world.v8')
  assert len([r for r in (docs/'controles/sim.jsonl').read_text().splitlines() if json.loads(r).get('finished')])==10
  dest.mkdir(exist_ok=True)
- output=[repo/'dist'/(stem+'Pages.zip'),parent/(stem+'Onderzoek.html'),parent/(stem+'S11.json.gz')]
+ output=[repo/'dist'/(package),parent/(stem+'Onderzoek.html'),parent/(stem+'S11.json.gz')]
  for item in output:assert item.stat().st_size>10000
  bundle=dest/'Wijzigingen.bundle'
  git('bundle','create',str(bundle),'HEAD','^'+base)
@@ -74,7 +75,7 @@ def main():
   assert len(days)==104,len(days)
   output.append(ship(f'Herstelpunten-S{n}-S{n+1}',days))
  record=dest/'LEESMIJ.md'
- record.write_text(f"""# Soccer Stars Leagues 2.44
+ record.write_text(f"""# Soccer Stars Leagues 2.45
 
 De speelbare ZIP, het zelfstandige HTML-onderzoek en het importbestand van seizoen 11 hebben ieder hun eigen download. De controlesommen in SHA256SUMS zijn relatief aan de map boven de bronmap.
 

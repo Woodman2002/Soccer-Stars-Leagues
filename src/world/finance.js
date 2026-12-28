@@ -413,7 +413,8 @@ function agree11(w,t,confirm=false){
  if(t.debt20)return reject('Eerst de lopende lening aflossen. Samenvoegen is niet toegestaan.');
  if(t.arrangement11?.year===w.year||t.bank10?.year===w.year&&t.bank10.borrowed||t.flows?.principal20<0)
   return reject('Dit seizoen is al krediet gebruikt. De bank financiert geen aflossingen.');
- const salary=unpaid11(t),overdraft=round9(Math.max(0,-t.cash));
+ const held=modWorldCoachFinance.held45(w,t);
+ const salary=round9(unpaid11(t)-held),overdraft=round9(Math.max(0,-t.cash));
  const amount=Math.ceil(round9(salary-t.cash));
  if(amount<=0)return reject('Er is geen ongedekte roodstand of loonachterstand.');
  if((t.salaryDue22||0)!==round9((t.unpaid22||[]).reduce((s,x)=>s+x.amount,0)))return reject('Controleer de openstaande loonposten.');
@@ -425,7 +426,8 @@ function agree11(w,t,confirm=false){
  if(full>round9(surplus-reserve+salary))return reject('Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.');
  const copy={...t,bank10:t.bank10&&{...t.bank10}};
  accrue10(w,copy);
- copy.debt20=amount;copy.cash=round9(t.cash+amount-salary);copy.salaryDue22=0;copy.playerDue11=0;copy.unpaid22=[];
+ copy.debt20=amount;copy.cash=round9(t.cash+amount-salary);copy.salaryDue22=held;copy.playerDue11=0;
+ copy.unpaid22=held?t.unpaid22.filter(x=>x.settlement34&&!modWorldCoachFinance.expired(w,x.settlement34)):[];
  const {interest,due,overdraftInterest,schedule}=debt10(w,copy);
  const forecast=budgetForecast(w,copy);
  const incoming=(w.globe20?.bills||[]).reduce((s,b)=>b.from===t.id&&b.year===w.year&&(!b.conditional||w.teams[b.to]?.division<b.base)?s+b.amount:s,0);
@@ -438,7 +440,7 @@ function agree11(w,t,confirm=false){
  if(confirm===true){
   accrue10(w,t);
   t.debt20=amount;modWorldDeals.post20(t,'principal20',amount);t.cash=round9(t.cash);
-  settlePlayers11(w,t);modWorldDeals.settleSalary22(w,t,true);
+  settlePlayers11(w,t);modWorldDeals.settleSalary22(w,t);
   t.arrangement11={year,day:w.day,amount,salary,overdraft};
  }
  return {ok:true,reason:'',amount,salary,overdraft,year,interest,due,overdraftInterest,term,totalInterest};
@@ -713,9 +715,9 @@ function privateRoom42(w,t){
  return Math.floor(cash*share*(b.investment+b.risk+b.patience)/3);
 }
 function bridge42(w,t){
- const gap=Math.ceil(round9(unpaid11(t)+dueNow42(w,t)-t.cash));
+ const gap=Math.ceil(round9(modWorldCoachFinance.arrears45(w,t)+dueNow42(w,t)-t.cash));
  if(gap<=0||t.bridge42?.year===w.year&&t.bridge42.day===w.day)return false;
- if(!unpaid11(t)&&!dueNow42(w,t)&&bridgeLine44(w,t).backed)return false;
+ if(!modWorldCoachFinance.arrears45(w,t)&&!dueNow42(w,t)&&bridgeLine44(w,t).backed)return false;
  const limit=privateRoom42(w,t);
  if(!limit)return false;
  const v=modWorldDeals.ownerValue21(w,t),b=t.board20;
@@ -747,8 +749,7 @@ function mediaRates44(w,t){
  return {base,lower:t.division===4?base:rate(t.division+1),higher:!t.division?base:rate(t.division-1)};
 }
 function earlyNeed44(w,t,budget){
- const heldAt=day=>round9((t.unpaid22||[]).reduce((sum,x)=>sum+(x.settlement34&&
-  !modWorldCoachFinance.expired({year:w.year,day},x.settlement34)?x.amount:0),0));
+ const heldAt=day=>modWorldCoachFinance.held45(w,t,day);
  const held=heldAt(w.day);
  const due=round9(unpaid11(t)-held+dueNow42(w,t));
  const q=bridgeLine44(w,t,budget);
@@ -765,7 +766,7 @@ function earlyNeed44(w,t,budget){
   (t.commerce9?.year===w.year?Math.max(0,round9(guaranteedSponsor11(w,t)*part)-paidSponsor11(w,t)):0);
  const nextPay=pay.day==null?0:receipts(modWorldDeals.portion11(w,pay.day));
  const first=round9(Math.max(0,due>0?due-t.cash:0,today>0?today+due-t.cash-receipts(portionNow):0));
- const next=round9(q.obligations-heldAt(pay.day??w.day)-q.claims-nextPay-t.cash);
+ const next=round9(q.obligations-q.claims-nextPay-t.cash);
  const imminent=q.backed?0:Math.max(first,next);
  // Before the ticket and sponsorship window, the intervening payrolls
  // are known. A second draw will not be available. Compare cumulative
@@ -2314,7 +2315,7 @@ function bridgeLine44(w,t,budget){
 }
 function lineTerms44(w,t,budget){
  const F=modWorldLicence,D=modWorldDeals;
- const cash=round9(t?.cash||0),arrears=unpaid11(t||{});
+ const cash=round9(t?.cash||0),arrears=t?modWorldCoachFinance.arrears45(w,t):0;
  const off={day:null,room:cash,line:0,backed:false,arrears,receipts:0,claims:0,obligations:0,
   net:0,secured:cash,shortage:Math.max(0,-cash),structural:0,yearEnd44:cash,loan:0};
  if(!t||w.custom||t.insolvent22||t.withdrawn22===w.year||!w.strength?.[t.country]||t.outside42)
@@ -2347,7 +2348,8 @@ function lineTerms44(w,t,budget){
  }
  const purchaseNow=closed||day>=modWorldLoans.optionDay14(w)?purchases-t.roster.reduce((s,p)=>
   s+(p.loan?.must28&&!closed?p.loan.purchase42?.later||0:0),0):0;
- const obligations=round9(pay.total+now+purchaseNow+(closed?licenceCost42:0));
+ const held=closed?0:modWorldCoachFinance.held45(w,t,day);
+ const obligations=round9(pay.total-held+now+purchaseNow+(closed?licenceCost42:0));
  const net=round9(receipts+claims-obligations),secured=round9(cash+net),shortage=Math.max(0,-secured);
  const reserved=round9(deferred+reserved44(w,t));
  const outstanding=round9(Math.max(0,reserved-now-purchaseNow));
@@ -2678,7 +2680,11 @@ function payPressure44(w,t,p=null,terms={},offers=null){
  const D=modWorldDeals,now=D.portion11(w),fee=terms.fee||0;
  if(!fee&&(!p||terms.summer42||terms.renew&&terms.weekly<=wage(p)))return null;
  const {held=0,heldPay=0,delayedPay=0,school}=offers??liveOffers44(w,t,p?.id);
- const through=Math.max(17,D.payDay11(w,Math.floor(now*52+1e-8)+1));
+ // At opening, the sale of season tickets starts a new commercial
+ // period. After that, assess a month of pay dates, including all
+ // remaining weeks of the season when the final window is shorter.
+ const week=Math.floor(now*52+1e-8);
+ const through=w.day<17?17:D.payDay11(w,Math.min(52,week+Math.ceil(52/12)));
  const bills=w.globe20?.bills||[];
  let instalments=0,claims=false;
  for(const x of bills)if(x.year<=w.year&&billDue29(w,x)){

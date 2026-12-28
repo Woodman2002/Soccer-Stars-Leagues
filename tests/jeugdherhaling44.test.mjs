@@ -53,8 +53,23 @@ for(const [id,buyer] of [['pqa2o2d-0','c104'],['pqa2o2d-0','c108'],['p123i1xp-2'
   assert.ok(Y.list(w,o).includes(p)&&!t.roster.includes(p));
   console.log(p.name,t.name,a.years,'j',a.weekly,'ander voorstel',next()?.years);
  });
+test('Go Ahead kan Thompson op een gewone werkdag direct overtuigen bij de eerste duur',()=>{
+ const {p,t,o,w,next}=trial('perkz5r-0','c8');
+ w.day=1;
+ const q=next(),path=R.minutes42(w,t,R.report9(w,t,p),undefined,'now');
+ assert.equal(q.minutes,path.minutes);
+ assert.equal(q.years,3);assert.equal(q.role,7);
+ assert.equal(Y.offer(w,t,o,p,q.weekly,q.years,true),'');
+ w.day=p.race29.due;
+ assert.ok(Y.conclude(w,o,p));
+ assert.equal(p.school29[4],t.id);
+ console.log(p.name,t.name,w.day,q.weekly,Math.round(q.minutes));
+});
 test('Nieuwe duur kan uitkomst bieden zonder een club achteraf het antwoord te laten lezen',()=>{
  const {p,t,o,w,next,refuse}=trial('perkz5r-0','c8');
+ // At maximum emphasis on cost control the same board offers a
+ // different salary. Neither the pupil nor his response is modified.
+ t.board20.finance=1;
  const terms=new Set(),attempts=[];
  w.day=1;
  while(terms.size<4){

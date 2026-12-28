@@ -92,6 +92,14 @@ export function observeContinuity({licence,competitions,finance,players,faciliti
     expendable:deals&&t.roster.filter(p=>deals.canRelease11(w,t,p)).map(p=>p.id)});
   }
  }
+ if(G?.weeklyReview44){
+  const review=G.weeklyReview44;
+  G.weeklyReview44=function(...args){
+   const result=review.apply(this,args);
+   if(result)evidence44(args[1],'weeklyRecovery',{plan:result});
+   return result;
+  };
+ }
  if(G)for(const method of ['saleTerms11','serviceTerms44','emergencySale','endService44']){
   const inner=G[method];if(!inner)continue;
   G[method]=function(...args){

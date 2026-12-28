@@ -206,6 +206,7 @@ function clubReport11(w,t){
  const book=t.ledger?.year===w.year?t.ledger:t.flows;
  const payroll=amount('Vaste inkomsten ontvangen',book?.fixed11||0)+amount('Sponsorgeld ontvangen',book?.sponsor20||0)+amount('Spelersloon dit seizoen',book?.playerCost11||0)+amount('Spelersloon betaald',book?.playerPaid11||0)+amount('Spelersloon open',q.playerDue,q.playerDue>0)+
   amount('Trainersloon betaald',book?.coachPaid11||0)+amount('Trainersloon open',q.coachDue,q.coachDue>0)+
+  (q.settlement45?amount('Ontslagvergoeding in overleg',q.settlement45)+'<p>Houd het hele bedrag vrij. Als er geen akkoord komt, betaalt de club de volledige vergoeding.</p>':'')+
   '<p>De club betaalt elke loonweek. Op de verkorte spelkalender passen 52 loonweken in een seizoen. Betaalde bedragen kunnen ook aflossingen van oude loonachterstanden bevatten.</p>';
  const report='<section class="control11 '+severity(q)+'"><div class="mast11">'+crest(t)+'<div><div class="kicker11">Financieel toezicht · '+stamp(w)+'</div><strong>'+esc(t.name)+'</strong></div></div>'+
  '<h2>'+symbol+esc(q.title)+'</h2><p>'+esc(q.reason)+'</p>'+measures11(q)+

@@ -14,10 +14,21 @@ function hire(terms={},buy=true){
  t.cash=8766.396; // Reserve from the funded buyout scenario, before opening cash changed.
  p.contract=3;p.available20=w.year;
  if(terms.trigger42==='promotion')t.division=1;
- assert.equal(L.borrow(w,s.id,p.id,.75,buy,{rights:0,goal:0,must28:buy,...terms}),false);
- t.roster.splice(4); // Een echte vacature maakt deze huur aantrekkelijk.
+ const agreement={rights:0,goal:0,must28:buy,...terms};
  const [opening,seller]=[t.cash,s.cash];
- const ok=L.borrow(w,s.id,p.id,.75,buy,{rights:0,goal:0,must28:buy,...terms});
+ const full=L.pathway42(w,s,t,p);
+ assert.ok(full.minutesAway<full.minutesHome&&!full.willing);
+ const rejected=L.offer27(w,s,t,p,.75,buy,agreement,2);
+ assert.ok(rejected.preference<0&&!rejected.ok);
+ assert.equal(L.borrow(w,s.id,p.id,.75,buy,agreement),false);
+ assert.equal(t.cash,opening);assert.equal(s.cash,seller);
+ assert.ok(!p.loan&&s.roster.includes(p)&&!t.roster.includes(p));
+ // Dezelfde speler en afspraken, nu met een echte vacature.
+ t.roster.splice(4);
+ const open=L.pathway42(w,s,t,p);
+ assert.equal(open.minutesHome,full.minutesHome);
+ assert.ok(open.minutesAway>open.minutesHome&&open.willing);
+ const ok=L.borrow(w,s.id,p.id,.75,buy,agreement);
  assert.ok(ok,JSON.stringify(terms));
  return {w,t,s,p,opening,seller,l:p.loan};
 }

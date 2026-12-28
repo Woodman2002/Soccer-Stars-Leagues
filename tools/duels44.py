@@ -424,7 +424,7 @@ def absence(y,f,rows):
     assert f.get('winner')==(None if info.get('winner') is None else sides[info['winner']]['id'])
     first=absent.index(True)
     a,b=sides[first],sides[1-first]
-    return dict(herkomst='2.44 · meting',seizoen=y,dag=day,competitie=label(f),partij=a['name'],
+    return dict(herkomst='2.45 · meting',seizoen=y,dag=day,competitie=label(f),partij=a['name'],
         tegenstander=b['name'],beschikbaar=numbers[first],tegen_beschikbaar=numbers[1-first],
         score='–'.join(str(f['sc'][s]) for s in [first,1-first]),oorzaak=info['reason'],duel=f['id'],
         zijde=['thuis','uit'][first],uitslag_soort='dubbel verstek' if all(absent) else 'reglementair',

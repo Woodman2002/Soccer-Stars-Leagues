@@ -92,7 +92,7 @@ const due42=l=>l?.option?l.option-deposit42(l)-(l.purchase42?.advance||0):0;
 function securityDemand42(w,t,parent,price){
  const available=Math.max(0,t.cash-modWorldDeals.due20(w,t)-(t.salaryDue22||0)-(t.playerDue11||0));
  const scrutiny=parent.board20.finance*(1-parent.board20.risk);
- const distress=!!(t.salaryDue22||t.playerDue11||t.watch11?.level>=3||t.ledger?.closing<0);
+ const distress=!!(modWorldCoachFinance.arrears45(w,t)||t.watch11?.level>=3||t.ledger?.closing<0);
  const exposure=Math.max(0,price-available)/Math.max(1,price);
  return scrutiny*(exposure+Number(distress));
 }
@@ -431,7 +431,11 @@ function pathway42(w,parent,buyer,p){
  // appearances. Loyalty and the value of the current role survive a move.
  const stageValue=stage*(stage<0?minutesHome:minutesAway)/possible;
  const attachment=u.loyal*home*(unsettled?1-u.risk:1);
- const motivation=(request?u.minutes:0)+missed*u.fight*(1-u.patience);
+ // Missing a promised role can increase the value of recovered minutes.
+ // It cannot make a smaller opportunity more attractive. An explicit
+ // loan request and the training environment remain independent motives.
+ const recovered=Math.min(missed,Math.max(0,gain));
+ const motivation=(request?u.minutes:0)+recovered*u.fight*(1-u.patience);
  const competition=u.ambition*(stageValue+Math.min(0,there.challenge-here.challenge)*(1-u.adapt));
  const development=u.pro*(prospect+training)/(1+Number(p.age>29)*u.security);
  const player=gain*u.minutes+competition+development+motivation-attachment-

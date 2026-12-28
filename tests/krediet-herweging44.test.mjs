@@ -19,6 +19,9 @@ function fixture(cash){
 
 const loanId='p1psoe5z-6',saleId='pqyto1n-7';
 
+// The fee follows projected service at both clubs. Retain the former
+// larger amount below as an explicit manual offer against the same credit.
+const loanFee=3,originalFee=442;
 function application(cash){
  const {w,t}=fixture(cash),s=w.teams.c170,p=s.roster.find(a=>a.id===loanId);
  const Q=D.loanSearch42(w);
@@ -28,22 +31,22 @@ function application(cash){
  const depth={...d,spendable44:F.bridgeRoom44(w,t,0,P.valueFrom(R.recruitmentNeed(t,d).q))};
  const a=Q.shortlist(t,depth,R.recruitmentNeed(t,depth),options);
  assert.equal(a.length,1);assert.equal(a[0].p,p);assert.ok(a[0].score>0);
- assert.equal(a[0].share,1);assert.equal(a[0].fee,442);
+ assert.equal(a[0].share,1);assert.equal(a[0].fee,loanFee);
  assert.ok(L.loanPermit11(w,t,p,a[0]).ok);
  const fund=F.bridgeRoom44(w,t,p.week17);
- assert.ok(fund>442);
+ assert.ok(fund>originalFee);
  options.discussed=new Set([p.id]);
  return {w,t,s,p,fund,settle:()=>Q.settle(new Map([[t,options]]))};
 }
 test('Krediet bij herbeoordeling 1. De besproken huur van Hugo Koné blijft uitvoerbaar aan beide kanten van nul',()=>{
- for(const cash of [-.001,0,.001,100]){
+ for(const cash of [-.001,0,.001,2.999,3,3.001,100]){
   const {w,t,s,p,fund,settle}=application(cash),balance=s.cash;
   assert.equal(t.cash,cash);
   settle();
   console.log('huur',p.name,cash,fund,t.cash);
   assert.ok(t.roster.includes(p)&&!s.roster.includes(p));
   assert.equal(p.loan.owner,s.id);assert.equal(p.loan.share,1);
-  assert.equal(t.cash,cash-442);assert.equal(s.cash,balance+442);
+  assert.equal(t.cash,cash-loanFee);assert.equal(s.cash,balance+loanFee);
   assert.equal(w.globe20.bills.at(-1).amount,1000);
  }
 });
@@ -53,10 +56,10 @@ test('Krediet bij herbeoordeling 2. De bestemming is zowel via de huurder als vi
   w.club=asLender?s.id:t.id;w.unemployed20=null;
   if(asLender){
    const dest=L.loanDestinations(w,loanId,1,false).find(a=>a.t===t);
-   assert.equal(dest?.fee,442);
+   assert.equal(dest?.fee,loanFee);
   }
   assert.ok(asLender?L.lend(w,loanId,t.id,1,false):L.borrow(w,s.id,loanId,1,false));
-  assert.equal(t.cash,.001-442);
+  assert.equal(t.cash,.001-loanFee);
   assert.ok(t.roster.some(a=>a.id===loanId));
  }
 });
@@ -70,6 +73,21 @@ test('Krediet bij herbeoordeling 3. De eerder besproken huur vervalt bij gewijzi
   settle();
   assert.ok(!t.roster.includes(p)&&s.roster.includes(p),reason);
   assert.equal(t.cash,.001);assert.equal(s.cash,balance);
+ }
+});
+test('De huurder kan het vroegere bedrag van € 442.000 onder dezelfde kredietregels blijven aanbieden',()=>{
+ for(const cash of [-.001,0,.001,100]){
+  const {w,t}=fixture(cash),s=w.teams.c170,p=s.roster.find(a=>a.id===loanId),before=s.cash;
+  w.club=t.id;w.unemployed20=null;
+  const pact=L.offer27(w,s,t,p,1,false,null,2);
+  assert.ok(pact.ok);
+  const terms={fee28:originalFee,goal:pact.goal,rights:pact.rights};
+  assert.ok(L.borrow(w,s.id,loanId,1,false,terms));
+  assert.equal(p.loan.fee,originalFee);
+  assert.equal(t.cash,cash-originalFee);
+  assert.equal(s.cash,before+originalFee);
+  assert.equal(w.globe20.bills.at(-1).amount,1000);
+  assert.ok(t.roster.includes(p)&&!s.roster.includes(p));
  }
 });
 function seller(cash){

@@ -3,17 +3,17 @@ import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
 const {world_career:C,world_abroad:B,world_market:M,world_recruitment:R,world_finance:F}=await engine();
 const sample=C.createWorld('c203',23901);
-function parties(w){
- const s=w.teams.c203,p=s.roster.find(p=>p.id==='pgc49cr-3'),t=w.teams.c23;
+function parties(w,buyer='c23'){
+ const s=w.teams.c203,p=s.roster.find(p=>p.id==='pgc49cr-3'),t=w.teams[buyer];
  const candidate=()=>R.preCandidate42(w,t,s,p,R.report9(w,t,p),R.recruitmentNeed(t,R.view14(w,t)));
  return {w,s,t,p,candidate};
 }
 // Antoine Durand has played the full game at Caen. Three interested
 // employers and a crowded selection at Roda make waiting worthwhile.
-function fixture(){
- const x=parties(structuredClone(sample)),{w,s,t,p,candidate}=x;
+function fixture(buyer='c23'){
+ const x=parties(structuredClone(sample),buyer),{w,s,t,p,candidate}=x;
  w.day=97;p.mood17.recent=[1];w.follow28={[p.id]:{c12:125,c25:125,c31:130}};
- for(const q of t.roster.filter(q=>q.contract===1).slice(0,4))q.contract=2;
+ if(buyer==='c23')for(const q of t.roster.filter(q=>q.contract===1).slice(0,4))q.contract=2;
  for(const q of t.roster)q.mood17.role=7;
  const {bid}=candidate();
  return {...x,bid};
@@ -48,7 +48,7 @@ test('Na een echte afwijzing voor speeltijd herhaalt de club morgen geen identie
 test('Een gewijzigde rol wist een al afgewezen rol niet, de mens kan zelf beslissen',()=>{
  const x=fixture();wait(x);
  const {w,t,s,p,bid}=x;
- const other={...bid,role:bid.role-1,weekly:F.round9(bid.weekly+.08)};
+ const other={...bid,role:bid.role-1,weekly:F.round9(bid.weekly+.01)};
  assert.equal(M.preReply44(w,t,s,p,other),null);
  wait(x,other);
  assert.equal(M.preReply44(w,t,s,p).role,other.role);
@@ -59,7 +59,7 @@ test('Een gewijzigde rol wist een al afgewezen rol niet, de mens kan zelf beslis
  assert.ok(answer.deal,answer.reason);
 });
 test('Een echte salarisstap of meer verwachte minuten opent de afweging opnieuw',()=>{
- const x=fixture();wait(x);
+ const x=fixture('c15');wait(x);
  const {w,t,s,p,bid,candidate}=x;
  const review=diff=>M.preReply44(w,t,s,p,{...bid,...diff});
  assert.equal(review({weekly:F.round9(bid.weekly+.001)}).improved,false);
@@ -95,7 +95,7 @@ test('Ook een externe werkgever onthoudt de echte afwijzing en rekent met het vo
  assert.equal(candidate()?.bid,undefined);
 });
 test('Een geweigerd voorstel bewaart de inschatting van de bieddag, geen later gewisselde rol of hoogte van een ander bod',()=>{
- const {w,s,p,t,bid}=fixture(),u=B.employer42(w,'extSCO');
+ const {w,s,p,t,bid}=fixture('c15'),u=B.employer42(w,'extSCO');
  const first=M.preBid42(w,t,s,p,bid);
  const expected=Math.round(R.minutes42(w,t,R.report9(w,t,p),bid.role,'next').minutes);
  const q=B.contract42(w,u,null,p,3);

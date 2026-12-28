@@ -38,7 +38,7 @@ function debtCard10(w,t,manage=false,advice=null){
  const due=d.service+d.overdraftInterest;
  const x=t.insolvent22||t.outside42||!w.strength?.[t.country]?null:modWorldFinance.bridgeLine44(w,t);
  const year=d.schedule[0]?.year??(t.bank10?.year===w.year&&t.bank10.closed?w.year+1:w.year);
- const overdue=(t.salaryDue22||0)+(t.playerDue11||0);
+ const overdue=modWorldCoachFinance.arrears45(w,t),held=modWorldCoachFinance.held45(w,t);
  return '<section class="bank10"><div class="privateHead10"><span>CLUBKREDIET</span><strong>'+esc(t.name)+'</strong></div>'+
   '<div class="privateSplit10"><div><small>Lening</small><b>'+cash(d.principal)+'</b></div><div><small>Roodstand</small><b'+(d.overdraft?' class="over10"':'')+'>'+cash(d.overdraft)+'</b></div></div>'+
   (x&&(d.overdraft||overdue||x.shortage||x.line)?
@@ -48,6 +48,7 @@ function debtCard10(w,t,manage=false,advice=null){
     label9('Toegestane roodstand',cash(x.line))+
     '<p>'+(x.reason?esc(x.reason)+' ':'')+'Dit is de ruimte om rood te staan. Bij elke nieuwe uitgave kijkt de bank opnieuw. Bij Toezicht zie je wat je wanneer moet betalen.</p></details>':'')+
   (due?'<div class="privateTotal10"><span>Te betalen eind S'+year+'</span><b>'+cash(due)+'</b></div><small>Rente en aflossing zijn al van het verwachte saldo afgetrokken.</small>':'')+
+  (held?'<p>Over de ontslagvergoeding loopt nog overleg. Houd '+cash(held)+' vrij tot er een besluit is.</p>':'')+
   (overdue?'<p class="unpaid10">'+cash(overdue)+' aan lonen staat nog open naast deze schuld.</p>':'')+
   (d.principal||d.overdraft||due?'<details><summary>Rente en aflossing · S'+year+'</summary>'+
     label9('Aflossing',cash(d.due))+label9('Leenrente',cash(d.interest))+label9('Roodstandsrente',cash(d.overdraftInterest))+
@@ -198,7 +199,8 @@ function commitment42(w,t,p=null,terms={},preview=null){
  const date=p&&!plan.hard?payText44(modWorldFinance.payPressure44(w,t,p,terms)):'';
  return (date?'<p class="warning17">'+esc(date)+'</p>':'')+(caution?'<p class="warning17">'+esc(caution)+'</p>':'')+warning+sheet(headline+' · '+(free<0?cash(-free)+' te dekken':cash(free)+' vrij in kas'),
   row('Kas nu',t.cash,true)+row('Directe uitgave en nieuw depot',-plan.upfront)+row('Bestaande termijnen',-plan.reserved)+row('Nieuwe vaste termijn',-terms.instalment)+row('Verplichte overname na depot en voorschot',-loan)+
-  row('Openstaande salarissen',-(t.playerDue11||0)-(t.salaryDue22||0))+row('Vrij na reserveringen',free,true)+
+  row('Openstaande salarissen',-modWorldCoachFinance.arrears45(w,t))+
+  (modWorldCoachFinance.held45(w,t)?row('Ontslagvergoeding in overleg',-modWorldCoachFinance.held45(w,t)):'')+row('Vrij na reserveringen',free,true)+
   row('Loonruimte vóór spelersloon per jaar',plan.recurring,true)+
   paymentCalendar43(w,t,p,terms,plan)+
   (booked?'<p>'+cash(booked)+' staat al in depot en is van de kas af.</p>':'')+

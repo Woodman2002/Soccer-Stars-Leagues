@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import {engine} from '../tests/bundle.mjs';
 const src=process.argv[2]||'../Onderzoek-2.44/poging5/sim-23901-20';
 const build=createHash('sha256').update(readFileSync((process.env.SSL_SITE||'dist/site')+'/world/game-worker.js')).digest('hex');
-const {world_deals:D,world_finance:F,world_recruitment:R,talent29:T}=await engine();
+const {world_deals:D,world_finance:F,world_recruitment:R,world_career:C,talent29:T}=await engine();
 const source='d864d8d10bafed5e5bbc130a14d47592c15b2fc65ec6c700ca1b3fc0761dfd96';
 function state(d){
  const {build,w}=deserialize(gunzipSync(readFileSync(src+'/before-1-'+d+'.v8.gz')));
@@ -23,6 +23,33 @@ const bid=student.race29.offers.find(x=>x.club===original.id);
 assert.deepEqual([bid.weekly,bid.fee,bid.years,student.race29.due],[1.42,3,3,6]);
 const offer=q=>q?{weekly:q.weekly,fee:q.fee,years:q.years,role:q.role}:null;
 const dates=(w,t,p,q)=>F.paymentCalendar43(w,t,p,q,null,17)[0].events.map(x=>[x.day,x.kind,x.without,x.cash]);
+function measure(t,action){
+ const options=[],inner=F.payPressure44;
+ F.payPressure44=function(v,c,a,terms){
+  const r=inner.apply(this,arguments);
+  if(c===t&&a?.id===id&&terms.academy44)options.push({terms:offer(terms),timing:r});
+  return r;
+ };
+ try{return {options,result:action()}}finally{F.payPressure44=inner}
+}
+// The historical morning must keep its observed roster and cash. Compare
+// with an isolated, untraded opening squad where Walter is a sporting fit.
+function contrast(){
+ const w=C.createWorld(null,23901);
+ w.day=1;C.academy14.open(w);w.day=2;
+ const t=w.teams.c93,p=T.list(w,t).find(a=>a.id===id);
+ t.cash=17;t.licenceYear9=w.year;
+ const d=R.view14(w,t);
+ const sport=T.wanted(w,t,t,p,d,R.recruitmentNeed(t,d));
+ const {options,result}=measure(t,()=>T.approach42(w,t,t,p,d));
+ assert.ok(sport>0&&options.length===4&&!result);
+ assert.ok(options.every(x=>x.timing?.penalty>sport));
+ const cash=t.cash;
+ t.cash=100;
+ const ample=T.approach42(w,t,t,p,R.view14(w,t));
+ assert.ok(ample&&!p.race29);
+ return {club:t.name,player:p.name,day:w.day,cash,sport,options,selected:offer(result?.q),ampleCash:t.cash,ample:offer(ample.q)};
+}
 function early(){
  const w=state(2),t=w.teams.c93,p=T.list(w,t).find(x=>x.id===id),d=R.view14(w,t);
  const sport=T.wanted(w,t,t,p,d,R.recruitmentNeed(t,d));
@@ -30,14 +57,7 @@ function early(){
  const timing=F.payPressure44(w,t,p,q),later=F.payPressure44(w,t,p,actual);
  assert.equal(timing.peak,3.813);assert.equal(later.peak,2.275);
  const selected=T.approach42(w,t,t,p,d);
- const options=[];
- const inner=F.payPressure44;
- F.payPressure44=function(v,c,a,terms){
-  const r=inner.apply(this,arguments);
-  if(c===t&&a?.id===id&&terms.academy44)options.push({terms:offer(terms),timing:r});
-  return r;
- };
- try{T.review(w)}finally{F.payPressure44=inner}
+ const {options}=measure(t,()=>T.review(w));
  assert.equal(w.day,2);
  const submitted=p.race29?.offers.find(x=>x.club===t.id)??null;
  return {club:t.name,player:p.name,age:p.age,cash:t.cash,risk:t.board20.risk,finance:t.board20.finance,
@@ -66,6 +86,6 @@ function observed(w){
   const t=w.teams[k];return [k,[t.name,t.cash,t.playerDue11||0,t.salaryDue22||0,t.debt20||0,t.flows?.missions29||0]];
  }));
 }
-const result={source,build,unit:'kEUR',opening:early(),renewal:competing(),due:close(),
+const result={source,build,unit:'kEUR',opening:early(),contrast:contrast(),renewal:competing(),due:close(),
  previous:Object.fromEntries([4,8,11,14,16,18,19].map(day=>[day,observed(state(day))]))};
 console.log(JSON.stringify(result,null,2));
