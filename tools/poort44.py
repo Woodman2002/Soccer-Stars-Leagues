@@ -81,7 +81,7 @@ def gate(d):
  def build_files(name):
   return {x.split()[1]:x.split()[0] for x in name.read_text().splitlines()}
  previous_files=build_files(log/'voor-licentie/gebouwd.txt')
- current_files=build_files(log/'gebouwd.txt')
+ current_files=build_files(log/'voor-huur/gebouwd.txt')
  for component in ('world/game-round.js','world/game-worker.js','ui/game.js'):
   key='dist/site/'+component
   assert (previous_files[key]==current_files[key])==component.startswith('world/')
@@ -105,6 +105,33 @@ def gate(d):
    assert len(table)==n+1 and table[0][-1]=='Hercontrole '+version
  for text in [' ms',' beoordelingen',' CPU ms',' selectie']:
   assert version+text in (d/'data/prestaties44.md').read_text()
+ # The two UI-only comparisons above end at the signed 2.46 ZIP.
+ # The loan fix changes the world and UI bundles, without changing match rules.
+ signed=build_files(log/'gebouwd.txt')
+ assert current_files['dist/site/world/game-worker.js']=='0528ed38a62e20baf48f68729293470f8f9b4af82405846fe074c15668b263c3'
+ assert current_files['dist/Soccer-Stars-Leagues-2.46-Pages.zip']=='65461f07e59d86b3b3a773e88442881d183725ffcb643c7d72e651c196ec47da'
+ for key in ['ui/game.js','world/game-round.js','world/game-worker.js']:
+  assert (current_files['dist/site/'+key]==signed['dist/site/'+key])==(key=='world/game-round.js')
+ rent=log/'huur46'
+ previous_rent=(rent/'voor.log').read_text()
+ assert 'ℹ fail 3' in previous_rent and 'ℹ pass 5' in previous_rent
+ assert set(re.findall(r'^✖ Huur vóór inschrijving (\d+)\.',previous_rent,re.M))=={'1','3','7'}
+ for result in ((rent/'na.log').read_text(),(log/'definitief.log').read_text()):
+  assert set(re.findall(r'^✔ Huur vóór inschrijving (\d+)\.',result,re.M))>=set('12345678')
+ assert 'ℹ pass 35' in (rent/'gericht.log').read_text()
+ assert 'ℹ fail 1' in (rent/'initiatief-voor.log').read_text()
+ assert 'ℹ pass 1' in (rent/'initiatief-na.log').read_text()
+ assert '✔ Gewone AI-marktronde. Plymouth kan zijn vijfde speler huren' in (log/'definitief.log').read_text()
+ for f in ('initiatief-voor.log','initiatief-na.log'):
+  choices=[json.loads(line) for line in (rent/f).read_text().splitlines() if line.startswith('{"past"')]
+  assert len(choices)==2 and all(c['seen']==175 for c in choices)
+  assert [c['chosen'] for c in choices]==[False,True] and not choices[0]['joined']
+  assert choices[1]['joined']==(f=='initiatief-na.log')
+
+ attempts=[json.loads(line) for line in (d/'poging12/logs/sim.jsonl').read_text().splitlines()]
+ assert attempts[0]['build']==current_files['dist/site/world/game-worker.js']
+ assert [(x['year'],x['games']) for x in attempts[1:] if x['finished']]==[(1,2252),(2,2269)]
+ assert (attempts[-1]['year'],attempts[-1]['day'],attempts[-1]['games'])==(3,28,144)
  verified=(probes/'media44.log').read_text()
  assert all(s in verified for s in ['(7, 320, 3, 1, 86)','(8, 390, 3, 1, 1921)','(12, 320, 7, 1, 757)','(13, 390, 1, 2, 656)','piek € 21.262','Lening € 11.000','0 uur'])
  diagnostics=results('proeven')
@@ -567,6 +594,8 @@ Poging elf op a07294c is onderbroken met vijf geldige seizoenen en 11.480 uitsla
 
 Voor 2.46 zijn elf gerichte licentieproeven toegevoegd. De bond gebruikt dezelfde berekening als in de tussenbouw. De schermen maken nu onderscheid tussen een gedekte minstand en een gemiste betaling, tussen een streefdatum en een echte beoordeling en tussen reeds opgelegde puntenaftrek en wat je op de markt mag. Bij N.E.C. kan de bevoegde eigenaar een bankofferte openen en bij een zitting is het haalbare bod zichtbaar in de erkende waarde. De drie offline routes zijn ook op 320, 568 en 390 pixels gecontroleerd. Bij de tussenbouw waren drie oudere meetbestanden niet uitgepakt. De oorspronkelijke foutmeldingen, controlesommen en geslaagde herhalingen zijn bewaard. Alle drie komen in de volledige toets van deze versie opnieuw voor.
 
+De twaalfde poging op 251ab31 is onderbroken bij dag 28 van seizoen 3. In de eerste twee jaren waren 4.521 uitslagen, 544 clubboeken en 104 herstelpunten gecontroleerd. De 144 uitslagen in het derde seizoen horen ook bij die poging. Twee gerichte proeven toonden dat de AI zonder inschrijving geen aanvaarde huur kon afronden of een haalbare verhuur kon aanbieden. De gebruiker kon dat wel. De instellingen van de betrokken clubs in die voorbeelden zijn nagebootst. Een afwijzing na de inschrijving op dag 17 sloot de huurmogelijkheid bovendien pas op de volgende dag. In 2.46.1 gelden de rechten van de verhuurder en de speelkansen van de huurder afzonderlijk. De oude ZIP faalt op drie van de acht controles. De hertoets slaagt voor alle acht. Er is geen reden om de gespeelde wedstrijden uit deze poging aan aangepaste uitslagen toe te schrijven.
+
 De twaalf uitspraken, zeventien clubjaren zonder duel en elf reglementaire uitslagen uit de vorige rapportage blijven historische gegevens. De oorspronkelijke individuele bestanden waren niet aanwezig. Ook een gemeten werking in de huidige bundel is geen bewijs van de destijds afgewezen alternatieven. De mobiele controles gebruikten Chromium met aanraakemulatie.
 """
 if __name__=='__main__':
@@ -577,7 +606,7 @@ if __name__=='__main__':
  if '--controle' in sys.argv:sys.exit(0)
  d=home.parent/'Onderzoek-2.44'
  pre=gate(d)
- s="""# Soccer Stars Leagues 2.46 · Hercontrole vóór de tien seizoenen
+ s="""# Soccer Stars Leagues 2.46.1 · Hercontrole vóór de tien seizoenen
 
 De 223 beoordelingen hieronder gaan vooraf aan de nieuwe wereld. Het is een tussenstand. De kolom aanvullend bewijs maakt onderscheid tussen een ontbrekende historische bron, een controle die de echte tien seizoenen vergt en een controle van het uiteindelijke rapport. De nulmeting op bron cf67acc is vóór de spelwijzigingen vastgelegd in 3c2fc3d. De tekst bij 001–123 onder de eerdere grond is de onderbouwing van destijds uit de projectdocumentatie. De aanduiding verdieping staat bij nieuw toegevoegde vragen.
 

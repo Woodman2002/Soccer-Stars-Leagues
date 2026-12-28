@@ -38,3 +38,7 @@ Bij Porto bleef de lage afkoopsom van Díaz geldig. Ook met een waardering die d
 ## Hercontrole op 2.46
 
 Voor 3.08, 3.12, 3.14 en 6.01–6.10 is geprobeerd een noodverkoop te onderhandelen, een bezettingsrisico te behouden, een uitgestelde overeenkomst te innen en een talent na een licentiebeslissing opnieuw te bereiken. Heist kon een speler met een doorlopend contract behouden. Bij TOP Oss bleef een achterstand bij de verkoper open. Bij de opleiding kan buiten de eerdere belangstellenden ook een andere bevoegde club bieden. De voorbeelden onder X96–X101 zijn vastgelegde beslissingen op kopieën. Welke keuze in de carrière zelf daadwerkelijk wordt gemaakt, blijft vrij.
+
+## Aanvullende toets van 6.07 en 6.09 in 2.46.1
+
+Bij de eerdere inschrijvingsproeven kon een overeenkomst worden getekend door de gebruiker. De afhandeling van dezelfde huur door een zelfstandig bestuur van een club zonder definitieve toelating viel buiten die steekproef. Bij Huesca en MVV werd de besproken huur in 2.46 overgeslagen. In 2.46.1 slagen alle acht proeven van huurdeelname46. X108 onderscheidt het recht om iemand te verhuren van de resterende speelgelegenheid bij de huurder. Er is geen plicht om een vijfde speler te vinden of om hem te houden.

@@ -2676,7 +2676,10 @@ function rent20(w,orders){
 }
 function loanSearch42(w){
  const L=modWorldLoans,R=modWorldRecruitment;
- const teams=Object.values(w.teams).filter(t=>!controls42(w,t)&&!t.insolvent22&&!t.pending22);
+ // A club without admission can lend out a player. As a borrower it
+ // can still assemble its first five before the registration cut-off.
+ // Keep the fixture check in shortlist and loanPermit11 at settlement.
+ const teams=Object.values(w.teams).filter(t=>!controls42(w,t)&&!t.insolvent22&&t.withdrawn22!==w.year);
  const offers=[];
  function offered(t,p){
   if(!t.roster.includes(p)||!L.canLend29(w,t,p)||L.pendingLoan44(w,t,p)||!sellerOpen11(w,t,p))return false;

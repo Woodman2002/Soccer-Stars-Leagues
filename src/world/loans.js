@@ -63,7 +63,10 @@ function hasLoanFixtures14(w,t,from=w.day,until=end16(w)+1){
  if(!t||w.finished||w.custom||t.insolvent22||t.withdrawn22===w.year)return false;
  // Voluntarily skipping the entire competitive year also rules out a
  // season loan, even when the new club has booked exhibition games.
- if(t.pending22)return t.founded21?.wait42!==w.year&&t.division===4&&from<modWorldCompetitions.cupDays[0]&&modWorldCompetitions.cupDays[0]<until;
+ // The last application can be considered on day 17, but no longer
+ // after registration has closed, even on that same calendar day.
+ if(t.pending22)return w.registered42!==w.year&&t.founded21?.wait42!==w.year&&t.division===4&&
+  from<modWorldCompetitions.cupDays[0]&&modWorldCompetitions.cupDays[0]<until;
  return modWorldRecruitment.fixtures14(w,t).some(f=>!f.sc&&!f.withdrawn22&&f.type!=='intl'&&f.day>=from&&
   f.day<until&&f.day<=end16(w)&&(f.h===t.id||f.a===t.id));
 }

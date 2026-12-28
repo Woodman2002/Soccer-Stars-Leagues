@@ -2,6 +2,10 @@
 
 Nederlandstalig schijfjesvoetbal met clubcarrière, los duel, pass & play, oefenveld, eigen competitie en landentoernooi. Het spel draait volledig in de browser. GitHub `main` bevat de bron, de bouwstap en één gecontroleerde distributie voor Pages.
 
+## Herziening 2.46.1
+
+Een club in de wachtkamer kan een vijfde speler huren zolang inschrijving nog mogelijk is. Ook het AI-bestuur kan die huur nu afronden. Heeft je club zelf geen programma, dan kun je nog steeds een speler aan een andere club met wedstrijden uitlenen. De speler, beide clubs en de financiële toets moeten het toelaten. Een afgewezen club zonder wedstrijden kan na het inschrijvingsbesluit op dag 17 geen nieuwe speler meer huren voor dat seizoen.
+
 ## Herziening 2.46
 
 Bij **Geld → Toezicht** staat bovenaan wat de club nog moet betalen, wat je mag doen en wanneer de bond opnieuw kijkt. Een streefdatum is een richtpunt. Een echte beoordeling staat apart in de kalender. Je hoeft je nergens voor aan te melden. De bond kijkt vanzelf naar de gevolgen van je keuzes.

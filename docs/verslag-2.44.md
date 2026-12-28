@@ -1,4 +1,4 @@
-# Herkomst en controle van Soccer Stars Leagues 2.46
+# Herkomst en controle van Soccer Stars Leagues 2.46.1
 
 [Zelf beslissen in het spel](keuzes-2.44.md) beschrijft de spelerskant. Deze tekst is bedoeld voor iemand die bedragen, beslissingen of de overdracht wil nalopen.
 
@@ -94,7 +94,7 @@ for y in {1..10}; do
 done
 python3 tools/biedhistorie44.py
 python3 tools/verslag44.py
-python3 tools/rapporttest44.py ../Soccer-Stars-Leagues-2.46-Onderzoek.html
+python3 tools/rapporttest44.py ../Soccer-Stars-Leagues-2.46.1-Onderzoek.html
 ```
 
 Voor de zelfstandige HTML-uitgave gebruikt het project Python, Pandoc en de sjablonen in `tools/verslag44.*`. Het resultaat kan lokaal worden geopend. CSV-bestanden gebruiken een puntkomma als scheidingsteken. Afzonderlijke tabellen worden pas bij openen door de browser uitgepakt. De mobiele controle gebruikt Chromium en Playwright met aanraakbediening.
@@ -108,3 +108,7 @@ De dagstand in het financiële dagboek hoort bij het einde van de dagelijkse spe
 ### Licenties in 2.46
 
 De controle van de spelwerking na poging elf is gevolgd door een volledige controle van de samengevoegde versie. De interne tussenbouw 2.45.4 is geen afzonderlijke carrière. De wijzigingen daartussen zijn beperkt tot de bediening, teksten, vormgeving, tests, documentatie en het versienummer. De bouwbestanden voor wereld en wedstrijden hebben dezelfde SHA-256. Zie X102–105 voor de toetsbare verschillen op het scherm. De browserproef controleert onder meer twee samenvallende maatregelen en de route vanaf de agenda bij verschillende schermformaten. De proeven meten geen leesbegrip bij echte spelers.
+
+### Gelijke toegang tot huur in 2.46.1
+
+De reeds gepubliceerde 2.46 is de basis van de correctie. De huurder krijgt een eigen toets op mogelijke wedstrijden. De verhuurder blijft benaderbaar zolang die over het contract mag beslissen. De afhandeling vraagt opnieuw om geld, toestemming en een plaats in de selectie. Zie X108, de acht voorbeelden in tests/huurdeelname46.test.mjs en de logs in controles/huur46. De oorspronkelijke tussenstanden staan bij poging 12 en tellen niet mee bij de uitkomsten van de nieuwe carrière.

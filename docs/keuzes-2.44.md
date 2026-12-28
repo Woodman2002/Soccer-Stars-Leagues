@@ -1,4 +1,4 @@
-# Zelf beslissen in Soccer Stars Leagues 2.46
+# Zelf beslissen in Soccer Stars Leagues 2.46.1
 
 ## Welke rol heb ik?
 
@@ -39,6 +39,12 @@ Je licentie is de toestemming om mee te doen. Bij **Geld → Toezicht** zie je b
 - Bij een **herstelplan** staat er welke uitgaven nog mogen. Ook een eerste profcontract voor een eigen jeugdspeler moet wachten. Bij een **transferverbod** mag je wel verkopen. Heeft de bond al punten afgetrokken, dan krijg je die door betaling niet terug.
 
 Een **streefdatum** is het doel van het plan. Je kunt eerder herstellen. De maatregel stopt ook niet vanzelf op die datum. Een **nieuwe beoordeling** is de dag waarop de bond je club opnieuw bekijkt. Kijk in de kalender en tik op de afspraak om naar Toezicht te gaan. Bij de jaarafsluiting beslist de bond over het volgende seizoen.
+
+## Kan ik huren als ik nog maar vier spelers heb?
+
+Ja, als je nog kunt meedoen. Een gehuurde speler telt mee bij de club waar hij speelt. Een akkoord kan dus het verschil maken bij de inschrijving. Controleer daarnaast de beschikbaarheid van je spelers en je accommodatie. Op dag 17 kunnen afspraken nog meetellen tot de bond beslist.
+
+Heeft je club dit seizoen geen wedstrijden meer en is de inschrijving definitief voorbij, dan kun je nog een speler uitlenen. Je kunt zo op loon besparen. Kijk eerst of je de speler bij zijn terugkeer kunt betalen en wat er overblijft van zijn contract.
 
 ## Een speler vertrekt
 

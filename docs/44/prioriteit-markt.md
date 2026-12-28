@@ -57,3 +57,7 @@ In de nieuwe proef tellen de getekende afspraken afzonderlijk van het aantal bed
 ## Geen wedstrijden meer en een andere werkgever op 2.46
 
 Bij 2.02, 2.04, 2.06, 5.03 en 5.08 zijn prijs, onderhandelingsruimte en betaling afzonderlijk vergeleken. De voorbeelden bij Heist, TOP Oss, Wolfsburg en Juve Stabia staan in X96–X98. Een te lage prijs kan nog steeds een tegenvraag opleveren. Voor 5.05 toont X100 bij Levante hoe de speler zijn handtekening kan nakomen ondanks het wegvallen van de oude club. Dagelijkse betaling aan de nieuwe speler begint pas na de aansluiting.
+
+## Aanvullende toets van 2.04 en 5.07 in 2.46.1
+
+Bij de eerdere inschrijvingsproeven kon een overeenkomst worden getekend door de gebruiker. De afhandeling van dezelfde huur door een zelfstandig bestuur van een club zonder definitieve toelating viel buiten die steekproef. Bij Huesca en MVV werd de besproken huur in 2.46 overgeslagen. In 2.46.1 slagen alle acht proeven van huurdeelname46. X108 onderscheidt het recht om iemand te verhuren van de resterende speelgelegenheid bij de huurder. Er is geen plicht om een vijfde speler te vinden of om hem te houden.
