@@ -1,12 +1,12 @@
 # Soccer Stars Leagues · 2.48 → 3.0
 
-## SSL 3.0 · Bedieningsproef en clubschijven
+## SSL 3.0 · Bediening en herstel
 
-De toestelproeven tellen pas mee na gebruik op de echte telefoon en iPad. Het testverslag onderscheidt schermmetingen, uitgevoerde handelingen en controles na opslaan. De oorspronkelijke opdracht en onderzoeksstand van seizoen 1, dag 153 blijven bewaard.
+De doelpuntkaart past bij grote tekst. Bieden en bladeren in een tweede clubkantoor zijn opnieuw getest. Bekijk de twaalf punten van de eindronde of filter op de resterende interfacepunten. Echte toestelproeven en luisteren blijven apart. Het spelonderzoek staat op seizoen 1, dag 153.
 
-**2.082 van 2.282 afgevinkt** · 67 bezig · 130 open · 2 geblokkeerd · 0 besluit nodig · 1 buiten opdracht
+**2.086 van 2.282 afgevinkt** · 63 bezig · 130 open · 2 geblokkeerd · 0 besluit nodig · 1 buiten opdracht
 
-Interface 153 van 164 · Oorspronkelijke opdracht 1.889 van 2.067 · Clubwissels 5 van 5 · Video 35 van 46
+Interface 157 van 164 · Oorspronkelijke opdracht 1.889 van 2.067 · Clubwissels 5 van 5 · Video 35 van 46
 
 [Zoeken en filteren](voortgang.html) · [Volledige opdracht](werkopdracht.md) · [Onderzoek](onderzoek-3.0.md)
 
@@ -23,19 +23,16 @@ Geen open vragen
 
 ## Laatste controles
 
-- ✓ **UI-26-14**  De releaseproef op 558c058e, 165 afzonderlijke browserproeven, bediening op twee breedtes en ruimtemetingen op zes tabletmaten zijn herhaald. De tabellen interface-proeven-3.0.tsv, interface-metingen-3.0.tsv en interface-bediening-3.0.tsv scheiden de gemeten uitkomsten. De fysieke toestelproef heeft een apart leeg formulier.
-- ✓ **UI-27-02**  Heropende fouten in navigatie, concepten, financiën, kalender en eerste tik na typen zijn hersteld en op 558c058e opnieuw gecontroleerd. De extra rondes over de club- en spelersverwijzingen, betalingen, archief, toetsenbord en hervatten zijn geslaagd. Zie interface-eindcontrole-3.0.md.
-- ✓ **UI-23-02**  Op 558c058e zijn alle 3.360 speltests geslaagd, inclusief rollen, training, bevoegdheden, opslag, regels en ontwikkeling. 124 gepaarde wedstrijden, 452 treffers en de bijbehorende films zijn identiek aan de controlereeks met dezelfde kaatsregels. Geen aanpassing van de wedstrijdmotor voor de nieuwe opstelling.
+- ✓ **UI-21-04**  3cad5fe5. Bij Spelers en Staf komt de eerste nieuwe kaart in beeld en krijgt focus. Drie schermformaten en liggend met toetsenbord. Zoekterm, selectie, vergelijking, shortlist, 272 kassen en herladen gecontroleerd. Ook oprichting, ontwerp, verkoop, huur en staf opnieuw doorlopen.
+- ✓ **UI-14-05**  3cad5fe5. Op 320 en 390 px contract, tegenvoorstel en huur vanuit het tweede kantoor met vertraagde bevestiging. Extra controle op gewone markt, intrekken, weigering, nieuw pakket, archief, selectie, betalingen en offline herladen. Zie interface-vervolg-3.0.md.
+- ✓ **UI-05-12**  Na herstel in het tweede kantoor werken de eerste tik op Verder en offline hervatten ook bij trage opslag. Op 3cad5fe5 bevestigen eigenaarsbod348.py en eigenaarshuur349.py zowel de reactie om 11.30 uur als de volgende ochtend om 09.00 uur. doorklikken346.py vergelijkt vijf stops met doorspoelen.
 
 ## Nu in onderzoek
 
-- **UI-21-04**  Heropend op a2571786. Na Volgende en Vorige begint de nieuwe spelerslijst op 320 px buiten beeld. Opnieuw meten na herstel en ook staf, filters, terugkeer en herladen controleren.
-- **UI-05-12, UI-14-05**  Heropend op a2571786. Bij een bod vanuit het tweede kantoor wordt Verder al zichtbaar terwijl de opslag nog loopt. De eerste tik kan daardoor wegvallen.
-- **UI-24-03**  Heropend op 558c058e. Bij dubbele tekst op 568 × 320 mist de aftrapknop 8,95 px onderaan de doelpuntviering. Bij 320 px breekt Volendam af binnen het woord. Nader controleren na herstel.
-- **UI-26-11**  Op 558c058e zijn per breedte 1.018 tabwissels en 1.800 andere acties uitgevoerd, naast herhaalde ingangen. Extra proeven omvatten onder meer akkoord, afwijzing, te weinig dekking, annuleren, offline herladen en traag opslaan. Niet elke combinatie van rol, seizoen en samenlopende beslissingen uit de dynamische routes is aangetoond.
-- **UI-04-01**  Op 558c058e zijn 5.914 actieve elementen afzonderlijk bediend en 24 uitgeschakelde elementen verklaard. De vervolgproef omvat 778 club- en 416 speleringangen en de terugweg. Voor een voorwaardelijke handeling bewijst een geopend venster nog geen transactie. Zie interface-bediening-3.0.tsv en interface-eindcontrole-3.0.md.
+- **UI-04-01**  Op 3cad5fe5 zijn op 228 weergaven 5.914 actieve elementen bereikbaar. De actuele klikproef en afzonderlijke uitkomstcontroles staan in het verslag. Voor alle rechten, spelmomenten en afwijzingen samen is geen sluitend bewijs van de eindtoestand.
+- **UI-26-11**  Extra controles op 3cad5fe5 bij Eigendom, Spelers en Staf. Aanbod, tegenvoorstel en huur ook met vertraagde opslag en na herladen. Bevestigen, weigeren en intrekken zijn in verschillende scenario’s gecontroleerd. De bewijslast voor elke mogelijke vervolgkeuze is nog niet rond.
+- **UI-20-05**  3cad5fe5. Zes doelpuntproeven, acht hervattingen of overgeslagen vieringen, verslag, speler, film, score en het audiosignaal zijn getest. De hoorbare balans, vertraging en sfeer op telefoon en iPad moeten nog op de echte toestellen worden beoordeeld.
 - **UI-28-01**  Op 558c058e zijn 114 bestemmingen op twee telefoon- en zes tabletmaten, twee carrières met elk 272 clubprofielen en 124 duels gecontroleerd. De praktijkbeoordeling met systeemranden, appwissels en geluid ontbreekt nog.
-- **UI-20-05**  In 124 duels 452 goals, 21 assists en 11 eigen goals. Zes goals met nieuwe aftrap, spelersprofiel, film, uitslag en gecontroleerde spelhervatting. Op 558c058e zijn fluit, tribune, effecten, pauze en dempen met Web Audio gemeten. Luisteren en de beleving op fysieke toestellen staan nog open.
 - **00-09**  Voor de reparatie van het kooprisico zijn 4.279 clubuitslagen en 544 clubjaren gecontroleerd. De nieuwe reeks krijgt een eigen kalendercontrole. De historische vraag H-K04 blijft apart staan.
 - **08-09, 08-15, VID-12-01, 169, 624**  Testversie 8eb6abc5. Het vernieuwde profiel, koop, huur, scouting en terugkeer naar het bod zijn op telefoonformaten getest. De 14 profielgevallen zijn ook met grotere tekst bekeken. De overige routes, eerdere carrières en nieuwe schermvoorbeelden volgen nog.
 - **VID-11-03**  De eerste veldmeting in 883c5570 telt 4.208 opstellingen. Veertien keer waren er minder dan zeven inzetbare spelers. Ik controleer ook welke spelers daadwerkelijk invallen en waarom clubs toch uitlenen.
@@ -100,7 +97,7 @@ Geen open vragen
 - ✓ **UI-04-03**  Hersteld en opnieuw getest op 558c058e. Huurmarkt bewaart de eerdere zoektekst, pagina en het filter bij Terug. Ook opstelling, aandelen, clubrelaties, scoutopdrachten, onderhandelingen, beoordelingen en financiële verslagen keren terug naar de juiste ingang. Bewijs in interface-eindcontrole-3.0.md.
 - ✓ **UI-04-04**  bibliotheek345.py toetst maken, hernoemen, kopiëren en verwijderen. Bedragen bij weigering, onvoldoende geld, annuleren en een dubbele tik zijn in contracten, training, transfer en accommodatie getoetst. Onbekende waarden zijn apart beproefd.
 
-### U05 Carrièreoverzicht · 14 van 15
+### U05 Carrièreoverzicht · 15 van 15
 
 - ✓ **UI-05-01**  clubkleuren346.py en interface346.py controleren clubkop, kleur, menu en inbox in nieuwe carrières. De klok is ook na herladen in klok346.py gecontroleerd.
 - ✓ **UI-05-02**  Via de vier kengetallen naar bestuur, doelen, financiën en toezicht en terug. Beschikbaarheid verwijst naar de eigen spelers. Zie interface346.py en thuiskaart49.py.
@@ -111,6 +108,7 @@ Geen open vragen
 - ✓ **UI-05-09**  beslissen346.py controleert zestien situaties, waaronder uitgesteld overleg op de laatste antwoorddag, twee tegenvoorstellen, een tweede club, werkloosheid, loonachterstand, concurrerende biedingen, uitnodigingen en mediarechten. Na antwoorden verdwijnt alleen de afgehandelde taak.
 - ✓ **UI-05-10**  begroting346.py op 558c058e. PSV, Ajax en Excelsior op dagen 0, 1 en 3. Kas, vrij bedrag, geboekt resultaat, raming en eindkas sluiten aan. Inclusief negatieve kas en uitgesteld loon. Geen boeking door het openen van de prognose.
 - ✓ **UI-05-11**  De zes snelkoppelingen, mobiele onderbalk en het behoud van de oorspronkelijke acties zijn in de kaart- en navigatieproeven vergeleken. Zie thuiskaart49.py en mobile.py.
+- ✓ **UI-05-12**  Na herstel in het tweede kantoor werken de eerste tik op Verder en offline hervatten ook bij trage opslag. Op 3cad5fe5 bevestigen eigenaarsbod348.py en eigenaarshuur349.py zowel de reactie om 11.30 uur als de volgende ochtend om 09.00 uur. doorklikken346.py vergelijkt vijf stops met doorspoelen.
 - ✓ **UI-05-13**  Bij 12.00 uur een tegenvoorstel, om 13.00 uur een antwoord. Na hervatten blijft één duel en één brief over. Op 23.59 uur blijft de oorspronkelijke uitnodiging intact bij teruggaan. Met en zonder pauze bij een aankoop van € 2.022.000 dezelfde kas, één aankoop en één bericht.
 - ✓ **UI-05-14**  doorklikken346.py vergelijkt vijf tikken op Verder met doorspoelen. Stappen om 10.00, 12.00 en 16.00 uur, daarna tweemaal om 09.00 uur. Gelijke berichten, biedingen en clubkassen. klok346.py en scoutpost346.py verifiëren herladen en gelijktijdige brieven.
 - ✓ **UI-05-15**  Op de sluitingsdag reageerde Sparta om 23.00 uur op een bod van 22.00 uur, zowel akkoord als weigering bij aparte biedingen. Het bod van 23.00 uur verliep om 23.59 uur. marktroute346.py en tweekantoren346.test.mjs controleren ook herladen en de kassen van beide clubs.
@@ -169,10 +167,11 @@ Geen open vragen
 - ✓ **UI-13-01, UI-13-03**  markt346.py, scoutkaart49.py en scoutpost346.py controleren tarieven, capaciteit, twee opdrachten in hetzelfde land en het precieze resultaat per brief. Ook een leeg rapport en een tweede kantoor zijn getest.
 - ✓ **UI-13-02, UI-13-04**  jeugdrapport346.py en scoutpost346.py controleren het inplannen, herschikken en verwijderen van reizen, kosten per vertrek, spelers, rapport, instellingen en terugkeer naar markt, relaties, jeugd en verlanglijst.
 
-### U14 Transfermarkt · 5 van 6
+### U14 Transfermarkt · 6 van 6
 
 - ✓ **UI-14-01, UI-14-02, UI-14-03**  markt346.py doorloopt de marktsoorten, twaalf kolommen op beide plaatsen, nul en onbekende waarden en terugkeer uit het profiel. De bedragen zijn gecontroleerd met markt- en onderhandelingsproeven.
 - ✓ **UI-14-04**  marktroute346.py, huurvoorstel49.py, scoutpost346.py en markt346.py volgen biedingen, rapporten, contacten en bewaarde spelers vanaf een profiel. Ook de onbeschikbare acties en de sluitingsdag zijn gecontroleerd.
+- ✓ **UI-14-05**  3cad5fe5. Op 320 en 390 px contract, tegenvoorstel en huur vanuit het tweede kantoor met vertraagde bevestiging. Extra controle op gewone markt, intrekken, weigering, nieuw pakket, archief, selectie, betalingen en offline herladen. Zie interface-vervolg-3.0.md.
 - ✓ **UI-14-06**  De eerste tik op huurdetails na typen komt aan. huurdetail346.py, marktkeuze346.py en tegenbod346.py toetsen de voorwaarden, depot, loon, bedenktijd en antwoorden inclusief herladen.
 
 ### U15 Financiën · 6 van 6
@@ -212,10 +211,11 @@ Geen open vragen
 - ✓ **UI-20-07, UI-20-08**  assist346.test.mjs toetst via een ploeggenoot, verdediger, eigen doel, eerdere saves en doelpuntenpremie met de echte schotverwerking. De 11 eigen doelpunten in de gepaarde proef blijven gelijk.
 - ✓ **UI-20-09, UI-20-10**  uitslag346.py volgt de 0–1 van De Vries en de assist van Mahabier in de uitslag, selectie en film. verslag346.py opent 17 grafiekpunten en 19 veldmomenten, wisselt van perspectief en toetst de terugweg.
 
-### U21 Overige schermen · 10 van 11
+### U21 Overige schermen · 11 van 11
 
 - ✓ **UI-21-01**  competitieroutes346.py vergelijkt 224 duels met 32 standregels, 33 bekeruitslagen, vier play-offs, het tweeluik en alle acht landskampioenen en finalerapporten na de jaarwisseling. indeling49.py toetst wachtkamer en inschrijving.
 - ✓ **UI-21-02, UI-21-03**  leagues346.py opent de Europese en internationale tabbladen bij drie breedtes en dubbele tekst. Landen, leeftijdsgroepen, klassement, beide clubs en spelers zijn doorgelopen. De toernooiproef eindigde met een winnaar van de Copa América.
+- ✓ **UI-21-04**  3cad5fe5. Bij Spelers en Staf komt de eerste nieuwe kaart in beeld en krijgt focus. Drie schermformaten en liggend met toetsenbord. Zoekterm, selectie, vergelijking, shortlist, 272 kassen en herladen gecontroleerd. Ook oprichting, ontwerp, verkoop, huur en staf opnieuw doorlopen.
 - ✓ **UI-21-05**  Test archiefkeuzes346 op 558c058e. Geen loze pijlen in het eerste seizoen. Beide grenzen en de keuzelijst gecontroleerd bij drie transferseizoenen en twee jaarboeken. Per seizoen tellen koop, huur en vrije transfers op tot 663, 996 en 154. Per trainer zijn de uitslagen aan de per competitie opgeslagen cijfers getoetst.
 - ✓ **UI-21-06**  Voorbereiding en wedstrijdhistorie via trainertactiek346.py, voorbereiden49.py, dagprogramma49.py en competitieroutes346.py. In het analysecentrum zijn beide teams en bronnen geopend en hervat. De tien regels in de kleedkamer en 40/100 tevredenheid in het profiel en gesprek zijn vergeleken.
 - ✓ **UI-21-07**  spelbeheer346.py, beheer49.py, save_ui.py en uitleg.py leveren op fb94bbb1 bewijs voor zes rollen, alle vijftien combinaties van duur en verslagen, post, clubkeuze, uitleg en export. De zeven actuele brieven van seizoen twee zijn apart van de zes archiefbrieven verwerkt. De kas van het tweede kantoor volgt de clubkop.
@@ -236,9 +236,10 @@ Geen open vragen
 - ✓ **UI-23-02**  Op 558c058e zijn alle 3.360 speltests geslaagd, inclusief rollen, training, bevoegdheden, opslag, regels en ontwikkeling. 124 gepaarde wedstrijden, 452 treffers en de bijbehorende films zijn identiek aan de controlereeks met dezelfde kaatsregels. Geen aanpassing van de wedstrijdmotor voor de nieuwe opstelling.
 - ✓ **UI-23-03**  Oude carrières en herhalingen blijven leesbaar. Gerichte regressieproeven voor gemengde historische registraties, oude brieven zonder opdrachtnummer en oudere saves zonder dagklok. Zie oudebediening49.py, scoutpost346.test.mjs en speeldag346.test.mjs.
 
-### U24 Staande telefoon · 4 van 7
+### U24 Staande telefoon · 5 van 7
 
 - ✓ **UI-24-01**  Op 558c058e zijn de lettergrootte en afbreking op 228 weergaven en 7.618 contrastmetingen op 242 weergaven getoetst. De test vergelijkt elk gemeten scherm met de volledige route-inventaris. De clubrol boven de tribune heeft een donkere ondergrond.
+- ✓ **UI-24-03**  Heropend en hersteld. Op 3cad5fe5 meet doelpuntviering348.py in zes schermproeven geen afsnijding meer, ook op 568 × 320 met 200% tekst. De 228 schermproeven tellen 14.436 tekstmetingen zonder overloop of afkapping. Eerdere proeven met volle en lege lijsten, grote bedragen en profielprijzen staan in de eindcontrole.
 - ✓ **UI-24-04**  Bij twee breedtes zijn bereikbare aanraakzones ten opzichte van de vaste navigatie gemeten. Scrollen, slepen, formulieren, vensters en keuzelijsten zijn in mobiele emulatie bediend. De vijf schijven zijn in te zoomen.
 - ✓ **UI-24-05**  grotecarriere346.py en appcarriere346.py meten dezelfde oudere carrière met 272 clubs bij 384 × 832 in de browser en een geïnstalleerd zelfstandig Chromium-venster op Linux. Offline herladen, afbeeldingen, navigatietijden en JavaScript-geheugen gemeten. Na sluiten en opnieuw starten zijn club, datum, tijdstip en post gelijk. De aparte Android-toestelcontrole blijft open.
 - ✓ **UI-24-06**  Op 558c058e zijn 114 bestemmingen per maat gemeten in zes tabletvensters van 507 tot 1366 pixels. tablettactiek346.py controleert draaien, afbreken, slepen, wisselen, rugnummer en terugkeer vanuit het spelersprofiel. Geen fysiek apparaat.
