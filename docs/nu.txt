@@ -1,2 +1,2 @@
-SSL 3.0 · Competitiestatistieken en oefenduels
-De nieuwste speelversie is 18731be6. Terug bewaart de gekozen competitie. Vanuit de Wachtkamer opent een geldige divisie. Een uitnodiging en een bevestigd oefenduel hebben een eigen status. De fysieke telefoon- en iPad-proeven staan nog open.
+SSL 3.0 · Overdracht en hercontrole
+Speelversie 18731be6. Bekijk de 36 heropende punten via ‘Clubs en economie’. Claude krijgt de volledige resterende opdracht en controleert ook eerdere vinkjes. De fysieke telefoon- en iPad-proeven staan nog open.

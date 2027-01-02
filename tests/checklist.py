@@ -154,6 +154,23 @@ def check():
         assert page.locator('#rest').get_attribute('aria-pressed')=='true'
         page.click('#clear')
         assert page.locator('#list article:not([hidden])').count()==len(rows)
+        # Dezelfde selectie moet bruikbaar blijven als een deel opnieuw is afgevinkt.
+        clubs=set('H-C08 H-104 V-3.08 H-C07 40-39 40-40 H-E03 V-1.06 40-08 40-09 40-10 40-24 H-C10 H-105 V-3.09 40-26 40-27 40-29 40-30 V-3.10 V-3.11 25-05 H-E04 26-09 H-K07 H-F16 27-20 H-114 H-115 226 227 12-09 13-02 13-05 203 12-31'.split())
+        bewezen={k for k in clubs if rows[k][3]=='Getoetst'}
+        page.tap('#clubs')
+        assert len(clubs)==36 and visible()==clubs
+        assert f'{len(bewezen)} van de 36 opnieuw getoetst' in page.inner_text('#info')
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        page.fill('#q','40-39')
+        gevonden={k for k in clubs if '40-39' in ' '.join((k, rows[k][2],rows[k][4]))}
+        assert visible()==gevonden and '40-39' in gevonden
+        page.reload()
+        assert page.locator('#clubs').get_attribute('aria-pressed')=='true' and visible()==gevonden
+        page.fill('#q','')
+        page.click('button[value=Getoetst]')
+        assert visible()==bewezen
+        page.tap('#clubs')
+        assert page.locator('#list article:not([hidden])').count()==len(rows)
         page.click('#ronde')
         page.click('#interface')
         assert ui==set(page.locator('#list article:not([hidden]) b').all_text_contents())

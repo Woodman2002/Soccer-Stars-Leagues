@@ -24,6 +24,7 @@ __questions__
 <h2 id="controle">Controlelijst</h2><div id="filters" hidden><div id="states"></div><div id="buttons">
 <button id="ronde" aria-pressed="false">Laatste 12 interfacepunten</button>
 <button id="rest" aria-pressed="false">Resterende interfacepunten</button>
+<button id="clubs" aria-pressed="false">Clubs en economie</button>
 <button id="interface" aria-pressed="false">Alleen interface</button><button id="video" aria-pressed="false">Alleen video en aanvullingen</button><button id="clear">Wis filters</button></div>
 <div class="filters"><input type="search" placeholder="Zoek nummer, club of onderwerp" aria-label="Zoek" id="q"><select id="group" aria-label="Kies onderwerp"><option value="">Alle onderwerpen</option></select></div></div>
 <p id="info" role="status">Kies een onderwerp om de punten te bekijken.</p><div id="list">__groups__</div>
@@ -40,26 +41,30 @@ const topics=[...$('list').querySelectorAll('details')].map(d=>{
 });
 // De twaalf die bij de start van de eindronde open waren, ook na afvinken.
 const ronde=new Set('UI-04-01 UI-15-01 UI-20-05 UI-22-02 UI-23-02 UI-24-02 UI-24-07 UI-26-11 UI-26-14 UI-27-02 UI-28-01 UI-28-02'.split(' '));
-const rest=new Set(),klaar=new Set();
+// De aan het begin van de hercontrole heropende punten blijven als groep vindbaar.
+const clubs=new Set('H-C08 H-104 V-3.08 H-C07 40-39 40-40 H-E03 V-1.06 40-08 40-09 40-10 40-24 H-C10 H-105 V-3.09 40-26 40-27 40-29 40-30 V-3.10 V-3.11 25-05 H-E04 26-09 H-K07 H-F16 27-20 H-114 H-115 226 227 12-09 13-02 13-05 203 12-31'.split(' '));
+const rest=new Set(),klaar=new Set(),herzien=new Set();
+const selecties=new Map([['ronde',ronde],['rest',rest],['clubs',clubs]]);
 for(const {rows} of topics)for(const [a,s] of rows){
  const id=a.firstElementChild.textContent;
- if(s==='Getoetst'){if(ronde.has(id))klaar.add(id)}
+ if(s==='Getoetst'){if(ronde.has(id))klaar.add(id);if(clubs.has(id))herzien.add(id)}
  else if(id.startsWith('UI-'))rest.add(id);
 }
 $('rest').textContent+=' ('+rest.size+')';
+$('clubs').textContent+=' ('+clubs.size+')';
 let state='',video=false,ui=false,focus='';
 function kies(keuze){
  focus=focus===keuze?'':keuze;
  state='';video=false;ui=false;$('group').value='';$('q').value='';draw();
 }
-for(const id of ['ronde','rest'])$(id).onclick=()=>kies(id);
+for(const id of selecties.keys())$(id).onclick=()=>kies(id);
 for(const [s,t] of [['','Alles'],['Bezig','Bezig'],['Getoetst','Afgevinkt'],['Open','Open'],['Geblokkeerd','Geblokkeerd'],['Besluit','Besluit nodig'],['Buiten opdracht','Buiten opdracht']]){
  const n=topics.reduce((n,g)=>n+g.rows.filter(r=>!s||r[1]===s).length,0);if(!n&&s)continue;
  const b=document.createElement('button');b.value=s;b.textContent=t+'  '+fmt(n);b.onclick=()=>{state=s;draw()};$('states').append(b);
 }
 function draw(save=true){
- const subset=focus==='ronde'?ronde:focus==='rest'?rest:null;
- for(const id of ['ronde','rest'])$(id).setAttribute('aria-pressed',String(focus===id));
+ const subset=selecties.get(focus);
+ for(const id of selecties.keys())$(id).setAttribute('aria-pressed',String(focus===id));
  $('interface').setAttribute('aria-pressed',String(ui));
  $('video').setAttribute('aria-pressed',String(video));
  const search=normal($('q').value.trim()),g=$('group').value;
@@ -74,6 +79,7 @@ function draw(save=true){
  }
  $('info').textContent=total?total===1?'1 punt gevonden.':fmt(total)+' punten gevonden.'+(subset||video||g||search||state&&state!=='Open'?'':' Kies een onderwerp voor de details.'):'Geen resultaten. Wis de filters of kies een ander onderwerp.';
  if(focus==='ronde')$('info').textContent=klaar.size+' van de 12 afgevinkt. '+$('info').textContent;
+ if(focus==='clubs')$('info').textContent=herzien.size+' van de '+clubs.size+' opnieuw getoetst. '+$('info').textContent;
  if(!save)return;
  const params=new URLSearchParams();
  if(focus)params.set('selectie',focus);
@@ -92,7 +98,7 @@ function restore(){
  state=[...$('states').children].some(b=>b.value===s)?s:'';
  ui=params.get('ui')==='1';
  video=params.get('video')==='1';
- focus=!ui&&!video&&['rest','ronde'].includes(params.get('selectie'))?params.get('selectie'):'';
+ focus=!ui&&!video&&selecties.has(params.get('selectie'))?params.get('selectie'):'';
  $('group').value=params.get('groep')||'';
  if(!$('group').value)$('group').value='';
  $('q').value=params.get('zoek')||'';
