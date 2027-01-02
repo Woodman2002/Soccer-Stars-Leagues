@@ -382,11 +382,11 @@ function updateSong(t,amount,intensity){
  // Integreer de kans over actieve speeltijd, onafhankelijk van de beeldfrequentie.
  // Na gezang of een goal groeit de kans geleidelijk vanuit stilte.
  quietTime+=dt;
- const buildup=Math.min(1,quietTime/(matchAudio.last?24:10));
- threshold-=dt*buildup*buildup*intensity*intensity/(matchAudio.last?40:21);
+ const buildup=Math.min(1,quietTime/(matchAudio.last?18:8));
+ threshold-=dt*buildup*buildup*intensity*intensity/(matchAudio.last?21:13);
  if(threshold>0||chant||t-lastGoalAt21<8)return;
  // Geef een enkel clublied meer ruimte tussen twee uitvoeringen.
- if(candidate===matchAudio.last&&quietTime<72)return;
+ if(matchAudio.last&&quietTime<(candidate===matchAudio.last?30:8))return;
  chant=sample(engine,master,candidate,0);
  if(chant){
   chant.local=true;
