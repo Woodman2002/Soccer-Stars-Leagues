@@ -1,5 +1,14 @@
 # Volledige vervolgopdracht voor Claude
 
+## Vaste opdracht bij iedere fout
+
+**Los iedere fout die je tegenkomt op en blijf verbeteren en hertesten tot het goed werkt.** Dit geldt voor het hele spel, in elke fase van het werk. Doe dit ook bij eerder afgevinkte onderdelen, bij toevallige vondsten buiten het huidige onderwerp en bij fouten die pas na veel seizoenen optreden. Alleen melden of op een lijst zetten is onvoldoende.
+
+- Heropen direct alle getroffen controlepunten. Koppel een nieuwe vondst zonder eigen code aan een apart foutdossier. Behoud de oorspronkelijke nummering en de oudere metingen. Leg vast wat er gebeurde, wat volgens de regels had moeten gebeuren en wat de gevolgen zijn voor andere onderdelen.
+- Bewaar bij een langetermijnfout de laatste goede stand en de eerste afwijking met versie, startwaarde, land, club, seizoen, dag, tijd en beslissingen. Zoek de eerste verkeerde berekening of keuze, ook als het zichtbare gevolg pas jaren later optreedt. Onderzoek alle clubs, spelstanden en schermen die dezelfde logica gebruiken.
+- Maak een herhaalbare proef die de fout op de oude versie laat zien. Herstel de oorzaak in de bron en controleer ook al ontstane onjuiste gegevens. Voorkom verlies van geldige voortgang en dubbele correcties. Herhaal de proef vanaf vóór de oorzaak, ga voorbij het oorspronkelijke foutmoment en volg ook de latere gevolgen. Toets vervolgens andere startwaarden, grensgevallen en de gekoppelde systemen. Vergelijk veranderingen in AI-gedrag en uitkomsten met de spelregels. Een verrassende, geldige uitslag mag blijven bestaan.
+- Blijkt de oplossing onvolledig of ontstaat elders een probleem, herhaal dan het onderzoek, de reparatie en de hertest. Laat een regressietest achter. Sluit pas als de oorzaak aantoonbaar is weggenomen en de gevolgen kloppen. Bij een echte externe blokkade blijft het punt open met de exacte herhaalstappen. Werk zelfstandig verder aan het overige werk en hervat de geblokkeerde reparatie zodra dit kan.
+
 ## Wat je overneemt
 
 Werk de volledige resterende opdracht voor Soccer Stars Leagues zelfstandig af. De 36 opnieuw geopende punten vormen het begin van de verdieping. Ze begrenzen het werk niet. Loop bij overname alle 2.282 punten na, inclusief alle vinkjes, de vijf clubwissels, videoaanvullingen, de interface en de uitzonderingen. Volg ook de volledige opdrachttekst, de bijlagen, besluiten en latere gebruikersaanwijzingen. Houd de zeven ontwikkelfasen uit de overdracht aan. Gebruik per onderwerp zowel het oorspronkelijk gevraagde gedrag als het bestaande spel. Herstel een ontbrekend onderdeel ook als het op geen enkele schermafdruk stond.
