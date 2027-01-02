@@ -55,7 +55,7 @@ test('Alle stadiongeluiden, clubkeuze, voorrang, afwisseling en pauze',async()=>
  advance(1000);
  const song=local().at(-1);
  assert.equal(song.buffer.key,state.terrace.last+'.mp3');
- checkBoost(song,.092*.5*.625,4);
+ checkBoost(song,.092*.5*.625,7);
  assert.equal(started.find(s=>s.buffer.key==='smallBed.mp3').amp.gain.value,.075*.625);
  api.stadium('ball');
  assert.equal(started.at(-1).amp.gain.value,.72);
@@ -64,7 +64,7 @@ test('Alle stadiongeluiden, clubkeuze, voorrang, afwisseling en pauze',async()=>
  const goal=local().at(-1);
  assert.equal(goal.buffer.key,'rodaGoal.mp3');
  assert.equal(goal.when,ctx.currentTime+.35);
- checkBoost(goal,.06*.5,4);
+ checkBoost(goal,.06*.5,14);
  api.stadium('awayGoal');
  assert.ok(goal.stopped);
  assert.equal(local().length,2);
@@ -114,7 +114,7 @@ test('Alle stadiongeluiden, clubkeuze, voorrang, afwisseling en pauze',async()=>
   api.crowdBed(true);
   advance(900);
   assert.equal(started.at(-1).buffer.key,(last===first?second:first)+'.mp3');
-  checkBoost(started.at(-1),.092*.8*.5,started.at(-1).buffer.key==='feyenoord.mp3'?4:6);
+  checkBoost(started.at(-1),.092*.8*.5,started.at(-1).buffer.key==='feyenoord.mp3'?7:9);
  }
 
  const ajax=match('c2');
@@ -124,7 +124,7 @@ test('Alle stadiongeluiden, clubkeuze, voorrang, afwisseling en pauze',async()=>
  assert.equal(ajax.terrace.last,'ajaxZang');
  await ready();
  api.crowdBed(true);
- advance(119);
+ advance(71);
  assert.ok(!started.some(x=>x.buffer.key.startsWith('ajax')));
  for(const [id,prefix] of Object.entries({c0:'psv',c238:'benfica.mp3',c81:'unionBerlin.mp3',c88:'kaiserslautern.mp3',c82:'koeln.mp3',c74:'frankfurt.mp3',c69:'dortmund.mp3',c209:'charleroi.mp3',c208:'gent.mp3',c204:'unionSG.mp3',c213:'mechelen.mp3',c219:'beerschot.mp3',c52:'sunderland.mp3',c46:'palace.mp3',c50:'westHam.mp3',c34:'arsenal.mp3',c48:'leeds.mp3',c41:'newcastle.mp3',c78:'gladbach.mp3',c76:'werder.mp3',c139:'juve.mp3',c68:'bayern.mp3',c243:'vitoriaSC.mp3',c240:'porto.mp3',c239:'sporting.mp3',c241:'braga.mp3',c107:'bilbao.mp3',c112:'sevilla.mp3',c102:'barca.mp3',c105:'betis.mp3',c104:'atletico.mp3',c143:'atalanta.mp3',c142:'lazio.mp3',c136:'inter.mp3',c138:'milan.mp3',c140:'napoli.mp3',c187:'nantes.mp3',c173:'lyon.mp3',c185:'asse.mp3',c170:'psg.mp3',c175:'lens.mp3',c95:'magdeburg.mp3',c92:'bochum.mp3',c84:'hertha.mp3',c72:'stuttgart.mp3',c91:'nuernberg.mp3',c111:'rayo.mp3',c109:'valencia.mp3',c156:'palermo.mp3',c147:'genoa.mp3',c145:'fiorentina.mp3',c61:'portsmouth.mp3',c47:'forest.mp3',c45:'everton.mp3',c38:'villa.mp3',c37:'chelsea.mp3',c35:'manCity.mp3',c177:'strasbourg.mp3',c202:'bastia.mp3',c210:'stvv.mp3',c83:'hsv.mp3',c89:'stPauli.mp3',c207:'genk.mp3',c211:'antwerp.mp3',c137:'roma.mp3',c21:'rkc.mp3',c20:'almere.mp3',c31:'eindhoven.mp3',c30:'oss.mp3',c19:'volendam.mp3',c11:'fortuna.mp3',c32:'mvv.mp3',c29:'dordrecht.mp3',c14:'excelsior.mp3',c25:'emmen.mp3',c212:'standard.mp3',c206:'anderlecht.mp3',c205:'brugge.mp3',c28:'vvv.mp3',c27:'denBosch.mp3',c12:'pec.mp3',c7:'heerenveen.mp3',c6:'utrecht.mp3',c8:'eagles.mp3',c15:'cambuur.mp3',c87:'schalke.mp3',c5:'nec.mp3',c40:'spurs.mp3',c39:'manUtd.mp3',c10:'groningen.mp3',c13:'heracles.mp3',c33:'helmond.mp3',c26:'vitesse.mp3',c24:'graafschap.mp3',c1:'feyenoord',c2:'ajaxZang.mp3',c3:'az',c9:'spartaMars.mp3',c18:'telstar.mp3',c16:'ado',c17:'nac',c22:'willemII',c4:'twente',c36:'liverpool',c98:'dresden',c103:'realMadrid',c171:'marseille'})){
   api.stopStadium();
@@ -225,7 +225,7 @@ test('Alle stadiongeluiden, clubkeuze, voorrang, afwisseling en pauze',async()=>
    for(let j=0;j<3000&&started.length===before;j++)advance(1);
    assert.equal(started.length,before+1);
    assert.ok(started.at(-1).buffer.key.startsWith(id==='c4'?'twente':'roda'));
-   checkBoost(started.at(-1),.092*.8*.5,4);
+   checkBoost(started.at(-1),.092*.8*.5,7);
    started.at(-1).onended();
    await ready();
   }
@@ -279,7 +279,7 @@ test('Alle stadiongeluiden, clubkeuze, voorrang, afwisseling en pauze',async()=>
   if(!factor)return assert.equal(started.length,before);
   const song=started.at(-1);
   assert.equal(song.buffer.key,'benfica.mp3');
-  checkBoost(song,.092*factor,6);
+  checkBoost(song,.092*factor,9);
  }
  assert.equal(api.crowdLabel(),'zacht');
  await benfica(40000,40000,.5);

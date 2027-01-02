@@ -296,9 +296,9 @@ const homeSounds=new Map([
  ['c98',{songs:['dresden']}],
  ['c103',{songs:['realMadrid']}],
  ['c171',{songs:['marseille']}],
- ['c23',{goal:'rodaGoal',goalGain:.06*10**(4/20),songs:['rodaTrom','rodaKlap','rodaForza','rodaKoor','rodaMarkt']}]
+ ['c23',{goal:'rodaGoal',goalGain:.06*10**(14/20),songs:['rodaTrom','rodaKlap','rodaForza','rodaKoor','rodaMarkt']}]
 ]);
-// EBU R128 per MP3. Opnamen boven −20 LUFS krijgen +4 dB, zachtere +6 dB.
+// EBU R128 per MP3. Opnamen boven −20 LUFS krijgen +7 dB, zachtere +9 dB.
 const louderSongs=new Set([
  'ajaxZang','az','dresden','feyenoord','liverpool','marseille','nac','realMadrid',
  'rodaForza','rodaKlap','rodaKoor','rodaMarkt','rodaTrom','spartaMars','telstar',
@@ -382,15 +382,15 @@ function updateSong(t,amount,intensity){
  // Integreer de kans over actieve speeltijd, onafhankelijk van de beeldfrequentie.
  // Na gezang of een goal groeit de kans geleidelijk vanuit stilte.
  quietTime+=dt;
- const buildup=Math.min(1,quietTime/(matchAudio.last?36:15));
- threshold-=dt*buildup*buildup*intensity*intensity/(matchAudio.last?64:34);
+ const buildup=Math.min(1,quietTime/(matchAudio.last?24:10));
+ threshold-=dt*buildup*buildup*intensity*intensity/(matchAudio.last?40:21);
  if(threshold>0||chant||t-lastGoalAt21<8)return;
  // Geef een enkel clublied meer ruimte tussen twee uitvoeringen.
- if(candidate===matchAudio.last&&quietTime<120)return;
+ if(candidate===matchAudio.last&&quietTime<72)return;
  chant=sample(engine,master,candidate,0);
  if(chant){
   chant.local=true;
-  chant.baseGain=(visitorSong49?awayVoice49:homeVoice49)*.092*10**((louderSongs.has(candidate)?4:6)/20);
+  chant.baseGain=(visitorSong49?awayVoice49:homeVoice49)*.092*10**((louderSongs.has(candidate)?7:9)/20);
   matchAudio.last=lastSong=candidate;
   nextStand21=t+25+noise21()*18;
  }
@@ -512,6 +512,11 @@ function playStadiumEvent(ctx,output,event,strength=1,level=1){
  // Beperk eerst de piek, zodat ook een late goal het verschil in opkomst behoudt.
  const peak=Math.min(.99,gain*volume*Math.min(1.3,Math.max(0,strength)));
  const played=sample(ctx,output,key,ambient&&ctx===engine?peak*crowdGain*supporters:peak,false,rate);
+ // Laat de eerste uitbarsting staan en maak pas bij de start van de thuistune ruimte.
+ if(goal&&ctx===engine&&tune&&played){
+  const gain=played.amp.gain;
+  gain.setTargetAtTime(gain.value*.62,ctx.currentTime+.35,.28);
+ }
  if(ambient&&ctx===engine)reaction=played;
  return played;
 }
