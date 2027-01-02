@@ -1,3 +1,18 @@
+# Soccer Stars Leagues 3.0 · Overdracht na de hertest
+
+Deze uitgave is te herkennen aan SHA-256 `3cad5fe57515b77b7caa9609551c90d62697b9e28c0f3c9c59bc1889420c232a`. De spelbestanden zijn gelijk aan de lokale tussencommit `bcbe3af0`. De complete stand met het bewijs staat op tak `overdracht/ssl-3.0-3cad5fe5`, als vervolg op `checkpoint/ssl-3.0-558c058e` (`680bc440`). Controleer de exacte commit in BEGIN-HIER.md van het overdrachtspakket en de ZIP opnieuw. Houd `main` en de publieke speelversie ongemoeid.
+
+- Lees [de interactieve checklist](voortgang.html) met de twee nieuwe filters voor de oorspronkelijke twaalf en de resterende interfacepunten. De [hertest](interface-vervolg-3.0.md) vult de [vorige metingen](interface-eindcontrole-3.0.md) aan. Oud bewijs blijft aan de toenmalige ZIP gekoppeld.
+- Controleer de doelpuntkaart bij dubbele tekstgrootte, bieden vanuit het tweede clubkantoor, Verder bij trage opslag en de paginering van spelers en staf. De [toestelproef](toestelproef-3.0.html) hoort bij deze build. Houd fysieke bediening en luisteren open totdat daarvoor echte verslagen bestaan.
+- De werkmap `work` is gebaseerd op 2.48. De wijzigingen van 3.0 staan daar ook als lokale bestanden. Ga in een schone kopie verder op basis van de overdrachtstak. Gebruik in de bestaande map geen reset of automatische overschrijving.
+- Houd de onderzoekswereld apart. De oude meetbundels in `onderzoek-343.tar` verschillen **alle drie** van deze uitgave. De stand van seizoen 1, dag 153 is uitgelezen zonder door te simuleren. Hervat pas na opdracht.
+
+## Archief van eerdere overdrachten
+
+De aanwijzingen hieronder horen telkens bij de genoemde oudere uitgave.
+
+---
+
 # Soccer Stars Leagues 3.0 · Pauze na de interfacecontrole
 
 **Pauzepunt** Bewaar de speelbare ZIP en de voortgang op de aparte GitHub-tak `checkpoint/ssl-3.0-558c058e`. Deze tak volgt op `checkpoint/ssl-3.0-4c5d2dca`. Laat de bestaande takken, zichtbaarheid, hoofdversie en uitrol ongemoeid. De afspraak is om hier te stoppen. Hervat de overige ontwikkeling pas op verzoek.
