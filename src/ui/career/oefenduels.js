@@ -20,7 +20,7 @@ function friendlyClub(){
  const games=w.fixtures.filter(f=>f.type==='friendly'&&owned(f)).sort((a,b)=>a.day-b.day);
  const create=!w.finished&&w.day<156?btn('friendly','Plan oefenduel','primary'):'';
  return panel('Oefenwedstrijden',create+friendlyOfferButtons()+empty15(games.map(f=>fixtureRow(f)+
-  (f.day>w.day&&!f.sc?btn('sparCancel:'+esc(f.id),'Afzeggen','tiny'):'')).join('')));
+  (f.day>w.day&&!f.sc?btn('sparCancel:'+esc(f.id),'Afzeggen','tiny'):'')).join(''),'Nog geen oefenduels bevestigd.'));
 }
 function friendlyList(first){
  const schedule=modWorldCareer.friendlySchedule(w);

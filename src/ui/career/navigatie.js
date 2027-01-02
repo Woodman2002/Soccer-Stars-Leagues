@@ -64,7 +64,8 @@ function location49(){
  const focus=root?.contains(document.activeElement)?document.activeElement?.dataset.act:null;
  const loc={tab,page:page15,scroll:scrollY,club:w.club,ownerDesk,topics,expanded,focus,
   fields:{location20,level20,filter20,query20,page20,pick20,sort15,filter15,asc,part15}};
- if(tab==='Competities')loc.league={nation,div,compTab,round,roundMode};
+ // Ook de statistieken gebruiken de gedeelde land- en divisiekeuze.
+ if(tab==='Competities'||(tab==='Statistieken'&&page15==='Competitie'))loc.league={nation,div,compTab,round,roundMode};
  if(tab==='Europa')loc.europe={cup15};
  if(tab==='Interlands')loc.nations={internationalFocus,tour15,group15,region15,rankingPage};
  if(tab==='Geld')loc.books={year15,cup15,nation};
@@ -162,9 +163,12 @@ function go15(k,p='',back=false,restore=false,drillDown=false){
   transferSection=['Scouting','Transacties'].includes(page15)?page15:['Markt','Shortlist'].includes(page15)?'Markt':'Biedingen';
   if((page15==='Shortlist')!==(marketFilter==='watch')&&['Shortlist','Markt'].includes(page15)){marketFilter=page15==='Shortlist'?'watch':'all';marketPage=0;marketText=marketCountry=marketNeed=marketWage=marketFee='';marketMinima={};marketDetail={}}
  }
- if(k==='Competities'){compTab=page15==='Beker'?'Beker':'Stand';round=null;roundMode='Stand';if(div===4&&page15!=='Wachtkamer')div=3}
+ if(k==='Competities'){compTab=page15==='Beker'?'Beker':'Stand';round=null;roundMode='Stand'}
  if(k==='Bestuur')office=page15;
  if(dest)restore49(dest);
+ // De Wachtkamer is geen vijfde divisie. Kies dezelfde geldige competitie
+ // in het klassement en de statistieken wanneer de gebruiker daaruit komt.
+ if(div===4&&((k==='Competities'&&page15!=='Wachtkamer')||(k==='Statistieken'&&page15==='Competitie')))div=3;
  if(!w.custom&&me().lastDay!=null&&me().lastDay<w.day)recover(w,me());
  render();resume49(dest);window.scrollTo(0,dest?.scroll||0);
  if(page15==='Clubprestige'&&!dest?.scroll&&!back&&innerHeight<760)document.querySelector('.pr36')?.scrollIntoView({block:'start'});
