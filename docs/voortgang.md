@@ -4,9 +4,9 @@
 
 De doelpuntkaart past bij grote tekst. Bieden en bladeren in een tweede clubkantoor zijn opnieuw getest. Bekijk de twaalf punten van de eindronde of filter op de resterende interfacepunten. Echte toestelproeven en luisteren blijven apart. Het spelonderzoek staat op seizoen 1, dag 153.
 
-**2.085 van 2.282 afgevinkt** · 64 bezig · 130 open · 2 geblokkeerd · 0 besluit nodig · 1 buiten opdracht
+**2.086 van 2.282 afgevinkt** · 63 bezig · 130 open · 2 geblokkeerd · 0 besluit nodig · 1 buiten opdracht
 
-Interface 157 van 164 · Oorspronkelijke opdracht 1.888 van 2.067 · Clubwissels 5 van 5 · Video 35 van 46
+Interface 157 van 164 · Oorspronkelijke opdracht 1.889 van 2.067 · Clubwissels 5 van 5 · Video 35 van 46
 
 [Zoeken en filteren](voortgang.html) · [Volledige opdracht](werkopdracht.md) · [Onderzoek](onderzoek-3.0.md)
 
@@ -23,16 +23,15 @@ Geen open vragen
 
 ## Laatste controles
 
+- ✓ **UI-22-02**  Werkgevers, rollen, kas, club- en spelerskennis vergeleken met de spelwereld. Op 3cad5fe5 zijn twee keer 272 clubprofielen gecontroleerd. Ook stand, strafpunten, wedstrijden en gemiddelden zijn vanuit de bronnen nagerekend. Zie interface-vervolg-3.0.md.
+- ✓ **KV-05**  De eerdere vergelijking met Kaatsvoetbal 17 en 18 blijft bewaard. Heropend en herhaald op 3cad5fe5. Na verlopen eerst het bod voor 15 juli, na afwijzen de uitnodiging voor 18 juli met het tweede bod voor 20 juli intact. Ook de bevestiging, dubbele tekst, omweg via Inbox en terugkeer zijn gecontroleerd. De meting omvat geen menselijke leestijd. Zie kalender-3.0.md.
 - ✓ **UI-15-01**  Op 3cad5fe5 vergeleek begroting346.py clubkas, resultaat, lonen, achterstand en eindkas op drie dagen bij PSV, Ajax en Excelsior. Financieel toezicht, herstel en de gevolgen van verkoop zijn apart getoetst met financieelpad346.py. De status van een licentie volgt het besluit.
-- ✓ **UI-21-04**  3cad5fe5. Bij Spelers en Staf komt de eerste nieuwe kaart in beeld en krijgt focus. Drie schermformaten en liggend met toetsenbord. Zoekterm, selectie, vergelijking, shortlist, 272 kassen en herladen gecontroleerd. Ook oprichting, ontwerp, verkoop, huur en staf opnieuw doorlopen.
-- ✓ **UI-14-05**  3cad5fe5. Op 320 en 390 px contract, tegenvoorstel en huur vanuit het tweede kantoor met vertraagde bevestiging. Extra controle op gewone markt, intrekken, weigering, nieuw pakket, archief, selectie, betalingen en offline herladen. Zie interface-vervolg-3.0.md.
 
 ## Nu in onderzoek
 
-- **KV-05**  Heropend op 3cad5fe5. De eerdere hervatproef verwachtte na het verlopen direct de uitnodiging van FC Twente. De kaart toont een bod met een eerdere antwoordtermijn. Beide gevallen worden afzonderlijk gecontroleerd aan de hand van de export.
+- **UI-04-01**  Op 3cad5fe5 is voor 5.914 actieve ingangen de eerste reactie vastgelegd. De meettabel vermeldt de 24 tijdelijk onbeschikbare elementen apart. Er is nog geen bewijs voor het eindresultaat van alle mogelijke vervolgkeuzes. Zie interface-vervolg-3.0.md.
 - **UI-26-11**  In 3cad5fe5 zijn extra routes via de tweede club, een bod in een verouderd venster, het herstelbestand, 64 afgewezen gesprekken, 36 verlengingen en 36 weigeringen beproefd. Deze uitkomsten bewijzen de onderzochte trajecten. Voor andere handelingen en combinaties van rechten en spelstanden ontbreekt nog sluitend bewijs.
 - **UI-28-01**  In Chromium zijn 114 bestemmingen op twee telefoon- en zes tabletformaten gemeten. Ook een eigen club, tactiek, opstelling, onderhandeling, opslaan en hervatten zijn beproefd. Het geïntegreerde oordeel vereist nog een echte telefoon en iPad en de resterende vervolgkeuzes.
-- **UI-04-01**  Op 3cad5fe5 zijn op 228 weergaven 5.914 actieve elementen bereikbaar. De actuele klikproef en afzonderlijke uitkomstcontroles staan in het verslag. Voor alle rechten, spelmomenten en afwijzingen samen is geen sluitend bewijs van de eindtoestand.
 - **UI-20-05**  3cad5fe5. Zes doelpuntproeven, acht hervattingen of overgeslagen vieringen, verslag, speler, film, score en het audiosignaal zijn getest. De hoorbare balans, vertraging en sfeer op telefoon en iPad moeten nog op de echte toestellen worden beoordeeld.
 - **00-09**  Voor de reparatie van het kooprisico zijn 4.279 clubuitslagen en 544 clubjaren gecontroleerd. De nieuwe reeks krijgt een eigen kalendercontrole. De historische vraag H-K04 blijft apart staan.
 - **08-09, 08-15, VID-12-01, 169, 624**  Testversie 8eb6abc5. Het vernieuwde profiel, koop, huur, scouting en terugkeer naar het bod zijn op telefoonformaten getest. De 14 profielgevallen zijn ook met grotere tekst bekeken. De overige routes, eerdere carrières en nieuwe schermvoorbeelden volgen nog.
@@ -228,7 +227,7 @@ Geen open vragen
 ### U22 Echte spelinformatie · 3 van 3
 
 - ✓ **UI-22-01**  De selectietabel en statistieken gebruiken alleen SSL-gegevens. Geen kaarten of nieuwe spelersrollen toegevoegd. Echte assists volgen het latere besluit over kaatsen.
-- ✓ **UI-22-02**  Naam, embleem, werkgevers, actuele rollen en spelerskennis vergeleken met de spelwereld. De kasbedragen van 272 clubs sluiten per land en divisie aan. Boekhouding, kasraming, resultaat en bondsbesluit zijn afzonderlijk gecontroleerd. Geen verzonnen alternatieven voor onbekende cijfers. Zie interface-eindcontrole-3.0.md.
+- ✓ **UI-22-02**  Werkgevers, rollen, kas, club- en spelerskennis vergeleken met de spelwereld. Op 3cad5fe5 zijn twee keer 272 clubprofielen gecontroleerd. Ook stand, strafpunten, wedstrijden en gemiddelden zijn vanuit de bronnen nagerekend. Zie interface-vervolg-3.0.md.
 - ✓ **UI-22-03**  kanscijfers346.test.mjs onderscheidt een gemeten nul en ontbrekende kansmeting. markt346.py en clubselectie345.py controleren onbekend, bereik, mogelijke piek en eigen gegevens.
 
 ### U23 Behoud en samenhang · 3 van 3
@@ -300,12 +299,13 @@ Geen open vragen
 - ✓ **H-005**  De 47 oudere handelingen gekoppeld aan rol, zichtbare gegevens, bevoegdheid en termijn. Zie rollen-3.0.md.
 - ✓ **H-022**  De overdracht noemt licentiestatus en uitgaven voor jeugdscouting. Oude export in 3.0 geopend en herladen. De clubs beoordeelden weer 21 contracten. Bij Tubize veranderde de tweede reis van € 442 in deze proef de licentie. Betaaldata, kas en twaalf mobiele controles getoetst. De losse historische patch is hier niet gevonden. Zie jeugdreizen/herkomst.md.
 
-### KV Verplichte vergelijking met Kaatsvoetbal · 14 van 16
+### KV Verplichte vergelijking met Kaatsvoetbal · 15 van 16
 
 - ✓ **KV-01**  Gescheiden spelmappen en lokale Chromium-profielen. Beide versies, controlesommen, datum en omgeving staan in onderzoek-3.0.md. Kaatsvoetbal 17.0 is ongewijzigd.
 - ✓ **KV-02**  In docs/keuzes-kaatsvoetbal-3.0.md staan wens, ontwerp en gespeelde proef apart. De 468 bestanden van versie 18.0 b2 en de 461 van 17.0 b1 zijn vergeleken met de aangeleverde archieven. Drie gespeelde starts bij ADO met verschillende uitslagen zijn teruggelezen na hervatten.
 - ✓ **KV-03**  De vergelijking per taak verbindt dezelfde rol en fase bij ADO in beide spellen, met een afzonderlijke jeugdproef bij NAC in Kaatsvoetbal. Verslag, contractgesprek, kas en opslag zijn in beide spellen nagegaan. De eigen spelregels van SSL en ontbrekende tegenhangers hebben een aparte proef en een duidelijke afbakening in docs/meting-3.0/bediening/kaats18.md en docs/keuzes-kaatsvoetbal-3.0.md.
 - ✓ **KV-04**  Per taak zijn de voordelen, de grenzen en de gekozen bediening vergeleken in docs/keuzes-kaatsvoetbal-3.0.md. Nieuwe doorklik, eigen fysica, de twee uitslagen in een tweeluik en concrete tegenvoorbeelden uit versie 18 zijn gecontroleerd. De afzonderlijke opdrachten voor gebruikersonderzoek en lange reeksen behouden hun eigen status.
+- ✓ **KV-05**  De eerdere vergelijking met Kaatsvoetbal 17 en 18 blijft bewaard. Heropend en herhaald op 3cad5fe5. Na verlopen eerst het bod voor 15 juli, na afwijzen de uitnodiging voor 18 juli met het tweede bod voor 20 juli intact. Ook de bevestiging, dubbele tekst, omweg via Inbox en terugkeer zijn gecontroleerd. De meting omvat geen menselijke leestijd. Zie kalender-3.0.md.
 - ✓ **KV-06**  weergave06, vooraf06 en replay. Elf zetten, drie goals, pijl en werkelijke laatste schijfcontacten in beide richtingen. Terugkijken, pauzeren, vertragen, hoogtepunten, hervatten en afzonderlijk oefenen. Kaatsvoetbalbron analysis16, ui16 en film17 vergeleken.
 - ✓ **KV-07**  Wissels bij rust en kennis van de opstelling vergeleken met fitness10 en ai15. In SSL kreeg de specialist zijn eigen bereik en bleef een geheime rustwissel buiten het tegenplan.
 - ✓ **KV-08**  rollenvergelijking49.py vergeleek ADO in beide spellen, inclusief de gehele ploeg, trainingslast en herstel, scout en jeugd. Lucas Willems stroomde door. Bij Nico Koch kostten zeven momenten precisie samen € 8.000. Op de kaart van David Delgado kwamen de twee duels overeen met de registratie. Zie vergelijking-selectie-loopbaan-3.0.md.

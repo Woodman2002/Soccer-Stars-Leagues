@@ -56,3 +56,30 @@ De aanvullende proef `vensterbod.py` zet een contractaanbod aan Fabian Kaiser kl
 De back-up is in een nieuw, offline browserprofiel geïmporteerd. De stand bevatte het bod. De eerste tik op **Verder** stopte om 11.30 uur en die tijd stond er na heropenen nog. Zie `vensterproef349.log`. Bij de eerste opzet sloot de browserautomatisering de bevestigingsvraag automatisch. Daardoor werd het bod niet verstuurd en bleef de editor terecht open. In `vensterbod349.log` staat die eerste uitkomst. De herhaling controleert afbreken en aanvaarden afzonderlijk.
 
 Ook bij geforceerd ruimtegebrek kon een herstelbestand worden gemaakt. Toen een tabblad werd gesloten tijdens het schrijven bleef de voorgaande wereld met de metadata en de speeldagen intact. De onafhankelijke tests voor een verdwenen speeldag, een oud verwijderverzoek, een onvolledige import en de terugweg vanuit het hoofdmenu staan in `rechten349.log`.
+
+### Bevoegdheden, cijfers en onderlinge koppelingen
+
+| Proef op de uitgepakte site | Gecontroleerde uitkomst |
+| --- | --- |
+| Na ontslag en zonder club | Na ontslag bij PSV is het oude kantoor alleen nog te lezen. Solliciteren blijft mogelijk. Drie procedures zijn afzonderlijk geweigerd, getekend of afgesloten. Na een wisseling van bevoegdheid werd een oude kasvoorwaarde niet meer aangeboden. |
+| Directie en trainer | Eén kandidaat wees beperktere vrijheid af. De andere trad in dienst met één boeking van € 7.000 tekengeld. De test onderscheidde een tegenbod, een akkoord, uitstel en een weigering. |
+| Media en clubfinanciën | Eerst annuleren, daarna bevestigen boekte eenmaal € 10.408 in het fonds of in de clubkas volgens de gekozen besteding. Een ingetrokken bod van Cádiz liet het dossier van een andere club ongemoeid. |
+| Beloften en selectie | Een afspraak over 52 speelminuten werd actief bij ondertekening. Een afzonderlijke proef bewaarde de toezegging van 197 minuten en een intentie apart. Het spel verving niemand automatisch in het vijftal. Bij PSV en ADO werden elk negen profielen met sortering en terugkeer gecontroleerd. |
+| Sportieve cijfers | Twee wedstrijden met samen vijf doelpunten voor en twee tegen leverden vier punten op. Na drie strafpunten bleef één punt staan. Nulwaarden, gemiddelden en de bronwedstrijden zijn vergeleken. |
+| Clubbeheer | Het stadionplan, de zes voorzieningen en de raming zijn gecontroleerd in de rollen van trainer en eigenaar. Bij gecontroleerde stadiongroottes van 120.000, 149.500 en 136.000 is de maximale uitbreiding getest. Na hervatten was er geen tweede betaling. |
+| Scouting en oefenduel | Twee reizen van € 695 elk, twee rapporten om 09.00 uur en twee brieven om 12.00 uur, inclusief een leeg rapport. Na offline herladen kloppen de verlanglijst en de leesstatus. Bij een uitnodiging voor een oefenduel was er na het tegenvoorstel één nieuwe aanvraag. De oude brief was afgehandeld. Dag en kas bleven gelijk. |
+| Menu en financiën | De zoekproef kwam vanuit 114 bestemmingen terug met de oorspronkelijke zoekterm. De proef met gecombineerde voorkeuren doorliep 16 tegels, 120 weergaven, 198 uitgeklapte details en 163 vervolgkoppelingen. Via Overzicht, Boekhouding en Prognose zijn de focus en terugweg vanuit Verslagen en Contracten met aanraking, Enter en spatie gecontroleerd. |
+
+Zie de afzonderlijke logboeken `rechten349.log` en `koppelingen349.log`. Dit zijn voorbeelden uit proefcarrières. Ze gelden per gekozen spelstand en rol.
+
+### De kalender en de eerstvolgende reactie
+
+KV-05 is heropend toen de oude proef direct na het verlopen van een oefenvoorstel de uitnodiging van FC Twente verwachtte. Met de actuele wereld kon dat de eerdere transfertermijn verhullen. Bij offline openen op 14 juli toont PSV correct een bod voor 15 juli. De aangescherpte proef weigert alleen dit bod via de transferlijst, heropent de carrière en vergelijkt de overgebleven uitnodiging voor 18 juli en de andere bieding voor 20 juli met de export. Het accepteren van het tegenvoorstel van Feyenoord leverde in de andere proef één thuisduel op 14 juli op. De [kalendernotitie](kalender-3.0.md) bevat de volgorde en de behouden gegevens. De spelcode kon gelijk blijven.
+
+In de eerdere logboeken `achterstand349.log`, `hervatproef349.log` en `kalenderpad349.log` staan de te beperkte aannames, eerst over de uitnodiging en daarna over een lege lijst na de afwijzing. De nieuwe proef controleert de identiteit en voorwaarden van het andere bod. Beide uitkomsten zijn bevestigd in `voorrang349.log`.
+
+### Wat de bedieningstabel bewijst
+
+De [bedieningstabel voor deze ZIP](interface-bediening-3cad5fe5.tsv) heeft per breedte 2.969 regels. Van de 2.957 actieve ingangen zijn er 2.818 verschillende combinaties van actie en scherm. Er zijn 1.800 gewone acties en 1.018 tabcombinaties, aangevuld met 139 herhaalde ingangen. Apart gecontroleerd zijn onder meer 389 clubverwijzingen en 208 spelersverwijzingen per breedte. De overige twaalf bedieningselementen per breedte waren in de beginsituatie uitgeschakeld. De tabel is opnieuw uit de meetbestanden opgebouwd. Afgezien van de ZIP-identificatie komen alle regels overeen met de meting op 558c058e.
+
+Een invoer, een bevestigingsvraag, een geopende kaart of een eerste overgang is bewijs van die specifieke reactie. De 5.914 actieve ingangen vertegenwoordigen dus geen 5.914 volledig doorgespeelde loopbanen. De afzonderlijke scenario’s hierboven leggen de verdere gevolgen vast. Voor UI-04-01 en UI-26-11 is er nog geen bewijs voor iedere vervolgkeuze, combinatie van rechten en dynamische toestand.

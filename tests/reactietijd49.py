@@ -10,6 +10,7 @@ from zipfile import ZipFile
 from playwright.sync_api import sync_playwright,expect
 from coach_upgrade import install,DIST,ZIP,export
 from vergelijkbediening49 import Check
+from facilities import tap
 from lezen import LARGE
 
 def make(archive,root):
@@ -151,7 +152,52 @@ def trial(p,root,version,shots,accept=False):
     assert len(games)==int(accept)
     if accept:assert games[0]['day']==9
     assert p.reload().from_service_worker
-    expect(tile).to_contain_text(name if accept else who('c4'),timeout=30000)
+    if accept:
+        expect(tile).to_contain_text('14 jul · Thuis tegen '+name,timeout=30000)
+    else:
+        # The July 13 friendly has expired. On July 14 the transfer bid
+        # expires before the other invitation. Read both from the export.
+        bid,invite=saved['incoming'],saved['invitation']
+        print('Termijnen',saved['day'],bid['name'],bid['until'],who(invite['club']),invite['until'],flush=True)
+        # A later bid must survive declining the urgent one. The invitation
+        # falls between the two, so the remaining bid must not hide it.
+        later,=saved['inbox28']
+        assert later['until']==15 and later['owner']==saved['club'] and later['id']!=bid['id']
+        print('Tweede termijn',later['name'],later['until'],flush=True)
+        assert saved['day']==9 and bid['until']==10 and invite['until']==13
+        assert bid['owner']==saved['club'] and invite['club']=='c4'
+        player=next(x for x in saved['teams'][bid['owner']]['roster'] if x['id']==bid['id'])
+        assert player['name']==bid['name']
+        title='Bod op '+player['name']+' · '+who(bid['owner'])+' · t/m 15 jul'
+        expect(tile).to_contain_text(title,timeout=30000)
+        expect(tile).not_to_contain_text('tegenvoorstel')
+        print('Na verlopen',tile.inner_text().replace('\n',' '),flush=True)
+        r.photo('bod-eerst')
+        tile.locator('[data-act^="load:"]').tap()
+        expect(badge).to_contain_text('14 jul',timeout=30000)
+        tap(p,'tab:Transfers')
+        tap(p,'go15:Transfers:Ontvangen')
+        offer=p.locator('.offerReceived49')
+        expect(offer).to_contain_text(player['name'])
+        expect(offer).to_contain_text('Geldig t/m 15 jul')
+        tap(p,'declineincoming')
+        expect(offer).to_contain_text(later['name'])
+        expect(offer).to_contain_text('Geldig t/m 20 jul')
+        expect(offer).not_to_contain_text(player['name'])
+        tap(p,'tab:Overzicht')
+        after=export(p,root/'afgewezen.gz')
+        assert not after.get('inbox28')
+        for field in ('id','buyer','owner','name','until','price'):
+            assert after['incoming'][field]==later[field],field
+        assert after['invitation']==invite and after['day']==saved['day']
+        assert not after.get('friendlyRequests')
+        for key,t in saved['teams'].items():
+            assert t['cash']==after['teams'][key]['cash']
+            assert [x['id'] for x in t['roster']]==[x['id'] for x in after['teams'][key]['roster']]
+        assert p.reload().from_service_worker
+        expect(tile).to_contain_text('Uitnodiging '+who(invite['club'])+' · t/m 18 jul',timeout=30000)
+        expect(tile).not_to_contain_text(player['name'])
+        expect(tile).not_to_contain_text(later['name'])
     expect(tile).not_to_contain_text('tegenvoorstel')
     print(version,'na herladen',tile.inner_text().replace('\n',' '),flush=True)
     r.photo('opnieuw')
@@ -179,6 +225,8 @@ if __name__=='__main__':
                     with install(browser,archive,touch=True) as p:
                         try:trial(p,root,key,opt.shots,key=='inplannen')
                         except Exception as e:
+                            import traceback
+                            traceback.print_exc()
                             p.screenshot(path=opt.shots/(key+'-fout.png'))
                             print('Fout',key,str(e)[:330],p.locator('body').inner_text()[:460],flush=True)
                             failed.append(key)

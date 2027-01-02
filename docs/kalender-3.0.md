@@ -137,3 +137,9 @@ Na bewust laten verlopen verscheen de uitnodiging van FC Twente opnieuw. Na acce
 Herhaling met een lokale map van de gebruikersversie en de eerdere SSL-export via `tests/vergelijkbediening49.py --kaatsvoetbal MAP --before ZIP` en `tests/reactietijd49.py --before ZIP` met Python. Zonder de eerdere export voert de tweede proef beide nieuwe uitkomsten uit. De regelcontroles staan in `tests/startkaart49.test.mjs`.
 
 [Gemeten bediening](meting-3.0/bediening/bediening.txt) en [hervatten met twee concurrerende termijnen](meting-3.0/bediening/voorrang.txt) geven de taken, doelen, zoektijden en herlaaduitkomsten in volgorde.
+
+## KV-05 opnieuw gecontroleerd op 3cad5fe5
+
+Bij het herhalen van de eerdere kalenderproef verwachtte de test op 14 juli nog altijd de uitnodiging van FC Twente. De actuele PSV-carrière bevat inmiddels twee biedingen met andere antwoorddagen. De eerste kaart hoort bij de vroegste nog open reactie. De export en de transferlijst tonen het bod op Milan Hoekstra tot en met 15 juli. De uitnodiging van FC Twente loopt tot en met 18 juli en het bod op Boaz Kuipers tot en met 20 juli.
+
+De test volgt nu het bod op Hoekstra naar Transfers en wijst alleen dat bod af. De kaart toont bij opnieuw openen de uitnodiging voor 18 juli. Het andere bod blijft met dezelfde speler, beide clubs, prijs en termijn beschikbaar. De 272 kassen en selecties zijn vergeleken. Het accepteren van het eerdere tegenvoorstel van Feyenoord levert in de andere proef precies één thuisduel op 14 juli op. Deze aanpassing betreft de test en de bewijsvoering. De prioriteitsregel in de spelcode bleef gelijk.
