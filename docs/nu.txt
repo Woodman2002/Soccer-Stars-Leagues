@@ -1,2 +1,2 @@
-SSL 3.0 · Stadiongeluid en eindcontrole
-De nieuwste speelversie is a5a791a8. De tribunes reageren op spanning, rivaliteit, de stand en recente nederlagen. Controleer bij de resterende interfacepunten wat per route is bewezen en wat op telefoon en iPad nog moet worden beoordeeld. Het onderzoek wacht bij seizoen 1, dag 153.
+SSL 3.0 · Competitiestatistieken en oefenduels
+De nieuwste speelversie is 18731be6. Terug bewaart de gekozen competitie. Vanuit de Wachtkamer opent een geldige divisie. Een uitnodiging en een bevestigd oefenduel hebben een eigen status. De fysieke telefoon- en iPad-proeven staan nog open.

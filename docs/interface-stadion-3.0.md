@@ -1,8 +1,24 @@
-# SSL 3.0 · Bediening, tribunes en herstel
+# SSL 3.0 · Competitiestatistieken en oefenduels
 
-[Speelbare ZIP](../Soccer-Stars-Leagues-3.0-Pages.zip) · [Checklist](voortgang.html) · [Toestelproef](toestelproef-3.0.html) · [Eerdere bedieningstest](interface-vervolg-3.0.md)
+[Speelbare ZIP](../Soccer-Stars-Leagues-3.0-Pages.zip) · [Checklist](voortgang.html) · [Toestelproef](toestelproef-3.0.html)
 
-Controleer de SHA-256 van het bestand. Verschillende proefversies heten 3.0.
+De laatste spelversie heeft SHA-256 `18731be6b407865ee9919ec9206dad6cff47af406f086df796231ec7ab312749`. De spelbestanden zijn gelijk aan commit `7d537566775af3c1aaf2670b7d05cf1ec9b23271`. Deze twee schermen gebruiken dezelfde spelwereld en dezelfde bedragen als voorheen. De gekozen competitie bepaalt nu ook na een omweg welke cijfers zichtbaar zijn.
+
+## Drie verbeteringen tijdens de eindcontrole
+
+De proef `python3 tests/competitieterug353.py` liep in Chromium met een tijdelijke nieuwe carrière, offline vanaf de Pages-ZIP. Op 390 × 844 en 820 × 1180 pixels zijn per formaat vijf fouten op a5a791a8 aangetoond en op 18731be6 opnieuw getest.
+
+| Onderdeel | Wat misging | Wat de herhaling bevestigde |
+| --- | --- | --- |
+| UI-21-05 · Statistieken | Een andere competitie overschreef de filters. Na een omweg via het menu toonde PSV Nederland en Divisie 1. Na zoeken en terug met de browser bleven Spanje en Divisie 2 staan. | De competitiecijfers openen weer met de oorspronkelijke keuze. Beide routes bewaren het land, het divisienummer en de bijbehorende kop. Getoetst met Duitsland in Divisie 3 en Engeland in Divisie 4. |
+| UI-21-01 · Wachtkamer | Via de stand van MVV Maastricht nam Statistieken de Wachtkamer over als competitiefilter. Geen enkele divisieknop was actief. | Bij overgang naar reguliere competitiecijfers is de vierde divisie actief. Terug keert de speler naar de Nederlandse Wachtkamer terug. MVV blijft daar ingedeeld. |
+| UI-26-08 · Oefenduels | Zowel bij een onbeantwoorde uitnodiging als na afzeggen stond er “Nog geen gegevens voor dit seizoen”. | Bij nul bevestigingen staat er “Nog geen oefenduels bevestigd.” Aanvaarden van de uitnodiging van Gil Vicente voegt één duel op 20 juli toe. Het sluiten van het afzegvenster behoudt de boeking. Na bevestigde afzegging staat er geen duel meer op die datum. |
+
+Herhaal na een wijziging ook `tests/competitieroutes346.py` met de beschreven seizoensstand en `tests/uitnodigingsroute49.py`. Gebruik voor de proef met een fysiek toestel de nieuwste ZIP en het bijbehorende lege formulier. De onderstaande audiometingen en de eerder uitgevoerde ketens horen bij de daar vermelde referentieversie.
+
+## Eerdere meting a5a791a8 · Bediening, tribunes en herstel
+
+De volgende SHA-256 identificeert de voorgaande meting op a5a791a8.
 
 ```
 a5a791a80377445227db1554f3428e9aa7315341f230901fcceb01d26c28c5bd

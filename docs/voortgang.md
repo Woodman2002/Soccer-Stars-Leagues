@@ -1,8 +1,8 @@
 # Soccer Stars Leagues · 2.48 → 3.0
 
-## SSL 3.0 · Stadiongeluid en eindcontrole
+## SSL 3.0 · Competitiestatistieken en oefenduels
 
-De nieuwste speelversie is a5a791a8. De tribunes reageren op spanning, rivaliteit, de stand en recente nederlagen. Controleer bij de resterende interfacepunten wat per route is bewezen en wat op telefoon en iPad nog moet worden beoordeeld. Het onderzoek wacht bij seizoen 1, dag 153.
+De nieuwste speelversie is 18731be6. Terug bewaart de gekozen competitie. Vanuit de Wachtkamer opent een geldige divisie. Een uitnodiging en een bevestigd oefenduel hebben een eigen status. De fysieke telefoon- en iPad-proeven staan nog open.
 
 **2.086 van 2.282 afgevinkt** · 63 bezig · 130 open · 2 geblokkeerd · 0 besluit nodig · 1 buiten opdracht
 
@@ -23,9 +23,9 @@ Geen open vragen
 
 ## Laatste controles
 
-- ✓ **UI-27-02**  Op 3cad5fe5 zijn vier heropende interfacepunten opnieuw gecontroleerd. De doelpuntkaart past bij grote tekst. Bieden blokkeert tot de opslag gereed is. Nieuwe pagina’s met spelers en staf komen in beeld. KV-05 is heropend en nagelopen met drie concurrerende termijnen. De acht tests voor termijnen en betalingen zijn daarna alle geslaagd.
-- ✓ **UI-26-14**  De herhaling op 3cad5fe5 omvat de uitgave, 228 telefoonweergaven, 684 tabletweergaven, alle eerste reacties en vervolgproeven. Zie interface-vervolg-3.0.md en de tabellen interface-bediening-3cad5fe5.tsv en interface-metingen-3cad5fe5.tsv. De eerdere 165 browserproeven horen bij 558c058e. Fysieke controle blijft apart.
-- ✓ **UI-23-02**  Op 3cad5fe5 slaagden alle 3.360 speltests zonder overgeslagen gevallen. De carrièreworker en wedstrijdworker zijn bytegelijk aan 558c058e. De opstellingsproef controleerde spelers en coördinaten bij de aftrap. De eerdere vergelijking van 124 duels blijft apart herkenbaar.
+- ✓ **UI-27-02**  Op 3cad5fe5 zijn vier heropende interfacepunten opnieuw gecontroleerd. De doelpuntkaart past bij grote tekst. Bieden blokkeert tot de opslag gereed is. Nieuwe pagina’s met spelers en staf komen in beeld. KV-05 is heropend en nagelopen met drie concurrerende termijnen. De acht tests voor termijnen en betalingen zijn daarna alle geslaagd. Op 18731be6 zijn UI-21-01, UI-21-05 en UI-26-08 heropend en opnieuw getoetst na tien afwijkingen op twee formaten. Zie interface-stadion-3.0.md.
+- ✓ **UI-26-08**  uitnodigingsroute49.py opent vanuit het overzicht de uitnodiging en het tegenvoorstel. Na annuleren en alsnog versturen op de laatste reactiedag staat na herladen één verzoek open. Dag en kas bleven gelijk. De onduidelijke uitnodiging is opnieuw onderzocht. Op 18731be6 controleert competitieterug353.py het verschil tussen de uitnodiging, de kalenderboeking, behouden en afzeggen op twee formaten.
+- ✓ **UI-21-05**  Test archiefkeuzes346 op 558c058e. Geen loze pijlen in het eerste seizoen. Beide grenzen en de keuzelijst gecontroleerd bij drie transferseizoenen en twee jaarboeken. Per seizoen tellen koop, huur en vrije transfers op tot 663, 996 en 154. Per trainer zijn de uitslagen aan de per competitie opgeslagen cijfers getoetst. Heropend en hersteld op 18731be6. competitieterug353.py controleert via menu en browser dat de oorspronkelijke competitie en actieve filters terugkeren.
 
 ## Nu in onderzoek
 
@@ -213,10 +213,10 @@ Geen open vragen
 
 ### U21 Overige schermen · 11 van 11
 
-- ✓ **UI-21-01**  competitieroutes346.py vergelijkt 224 duels met 32 standregels, 33 bekeruitslagen, vier play-offs, het tweeluik en alle acht landskampioenen en finalerapporten na de jaarwisseling. indeling49.py toetst wachtkamer en inschrijving.
+- ✓ **UI-21-01**  competitieroutes346.py vergelijkt 224 duels met 32 standregels, 33 bekeruitslagen, vier play-offs, het tweeluik en alle acht landskampioenen en finalerapporten na de jaarwisseling. indeling49.py toetst wachtkamer en inschrijving. Heropend en hersteld op 18731be6. Vanaf MVV toont Statistieken Divisie 4. Twee keer terug opent weer de Nederlandse Wachtkamer.
 - ✓ **UI-21-02, UI-21-03**  leagues346.py opent de Europese en internationale tabbladen bij drie breedtes en dubbele tekst. Landen, leeftijdsgroepen, klassement, beide clubs en spelers zijn doorgelopen. De toernooiproef eindigde met een winnaar van de Copa América.
 - ✓ **UI-21-04**  3cad5fe5. Bij Spelers en Staf komt de eerste nieuwe kaart in beeld en krijgt focus. Drie schermformaten en liggend met toetsenbord. Zoekterm, selectie, vergelijking, shortlist, 272 kassen en herladen gecontroleerd. Ook oprichting, ontwerp, verkoop, huur en staf opnieuw doorlopen.
-- ✓ **UI-21-05**  Test archiefkeuzes346 op 558c058e. Geen loze pijlen in het eerste seizoen. Beide grenzen en de keuzelijst gecontroleerd bij drie transferseizoenen en twee jaarboeken. Per seizoen tellen koop, huur en vrije transfers op tot 663, 996 en 154. Per trainer zijn de uitslagen aan de per competitie opgeslagen cijfers getoetst.
+- ✓ **UI-21-05**  Test archiefkeuzes346 op 558c058e. Geen loze pijlen in het eerste seizoen. Beide grenzen en de keuzelijst gecontroleerd bij drie transferseizoenen en twee jaarboeken. Per seizoen tellen koop, huur en vrije transfers op tot 663, 996 en 154. Per trainer zijn de uitslagen aan de per competitie opgeslagen cijfers getoetst. Heropend en hersteld op 18731be6. competitieterug353.py controleert via menu en browser dat de oorspronkelijke competitie en actieve filters terugkeren.
 - ✓ **UI-21-06**  Voorbereiding en wedstrijdhistorie via trainertactiek346.py, voorbereiden49.py, dagprogramma49.py en competitieroutes346.py. In het analysecentrum zijn beide teams en bronnen geopend en hervat. De tien regels in de kleedkamer en 40/100 tevredenheid in het profiel en gesprek zijn vergeleken.
 - ✓ **UI-21-07**  spelbeheer346.py, beheer49.py, save_ui.py en uitleg.py leveren op fb94bbb1 bewijs voor zes rollen, alle vijftien combinaties van duur en verslagen, post, clubkeuze, uitleg en export. De zeven actuele brieven van seizoen twee zijn apart van de zes archiefbrieven verwerkt. De kas van het tweede kantoor volgt de clubkop.
 - ✓ **UI-21-08**  De nieuwe clubkeuze, ondertekening, eerder opgeslagen carrières, export en het offline laden via de serviceworker zijn gecontroleerd in welkom346.py, oudebediening49.py en interface346.py.
@@ -258,7 +258,7 @@ Geen open vragen
 - ✓ **UI-26-04**  scoutpost346.py start vanuit het menu twee opdrachten in hetzelfde land. De juiste speler en het lege rapport openen onafhankelijk. Toevoegen, verwijderen, terugkeer, focus en leesstatus zijn na herladen gecontroleerd.
 - ✓ **UI-26-05, UI-26-07**  trainertactiek346.py volgt de trainer naar de voormalige club en terug. Via Maand en wedstrijdvoorbereiding naar de editor en aftrap, met thuis- en uitwedstrijd en offline hervatting.
 - ✓ **UI-26-06**  kasroute346.py volgt een open termijn van € 800.000 naar Clubkas en Boekhouding en terug. Op de bankdag ook de lening van € 30.500 gevolgd. Tijd en kas veranderen niet door kijken.
-- ✓ **UI-26-08**  uitnodigingsroute49.py opent vanuit het overzicht de uitnodiging en het tegenvoorstel. Na annuleren en alsnog versturen op de laatste reactiedag staat na herladen één verzoek open. Dag en kas bleven gelijk.
+- ✓ **UI-26-08**  uitnodigingsroute49.py opent vanuit het overzicht de uitnodiging en het tegenvoorstel. Na annuleren en alsnog versturen op de laatste reactiedag staat na herladen één verzoek open. Dag en kas bleven gelijk. De onduidelijke uitnodiging is opnieuw onderzocht. Op 18731be6 controleert competitieterug353.py het verschil tussen de uitnodiging, de kalenderboeking, behouden en afzeggen op twee formaten.
 - ✓ **UI-26-09**  clubselectie345.py en clubkleuren346.py bevestigen terugkeer uit het spelersprofiel bij eigen en andere clubs, met behoud van kolommen, filters en sortering.
 - ✓ **UI-26-10**  In alle drie opstellingsroutes zijn een andere vaste plaats geweigerd en de bestaande plaats bevestigd zonder het concept te wissen. In Tactiek zijn ook een training, een geannuleerde verkoop en de contractreactie gecontroleerd. De reserve heeft na de wissel via Enter zichtbare focus op 568 bij 320.
 - ✓ **UI-26-12**  Nieuwe en bestaande carrières met verschillende functies, landen, seizoenen, clubs, selecties, saldi en transferperiodes gecontroleerd. Waar nodig zijn het lege rapport, de eerste instroom, de ontbrekende historie en betalingsachterstanden apart opgezet. Zie interface-controle-3.0.md.
@@ -268,7 +268,7 @@ Geen open vragen
 ### U27 Onafhankelijke beoordeling · 2 van 2
 
 - ✓ **UI-27-01**  De bestaande clubdossiers en selectie zijn behouden. Het spelersprofiel heeft extra clubkleur. Meer ruimte voor de kalender en extra actieve besluiten op het overzicht voorkomen onleesbare tekst of verlies van acties.
-- ✓ **UI-27-02**  Op 3cad5fe5 zijn vier heropende interfacepunten opnieuw gecontroleerd. De doelpuntkaart past bij grote tekst. Bieden blokkeert tot de opslag gereed is. Nieuwe pagina’s met spelers en staf komen in beeld. KV-05 is heropend en nagelopen met drie concurrerende termijnen. De acht tests voor termijnen en betalingen zijn daarna alle geslaagd.
+- ✓ **UI-27-02**  Op 3cad5fe5 zijn vier heropende interfacepunten opnieuw gecontroleerd. De doelpuntkaart past bij grote tekst. Bieden blokkeert tot de opslag gereed is. Nieuwe pagina’s met spelers en staf komen in beeld. KV-05 is heropend en nagelopen met drie concurrerende termijnen. De acht tests voor termijnen en betalingen zijn daarna alle geslaagd. Op 18731be6 zijn UI-21-01, UI-21-05 en UI-26-08 heropend en opnieuw getoetst na tien afwijkingen op twee formaten. Zie interface-stadion-3.0.md.
 
 ### U28 Einddoel en hervatting · 0 van 2
 

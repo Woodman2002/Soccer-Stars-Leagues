@@ -1,12 +1,12 @@
-# SSL 3.0 · Checkpoint a5a791a8
+# SSL 3.0 · Checkpoint 18731be6
 
-Ga verder vanaf `checkpoint/ssl-3.0-a5a791a8`. De spelbestanden zijn gelijk aan `d02cfacf3d2acd22b3c25a0d992ba93d61d48076`. De overdrachtscommit omvat ook de bijgewerkte tests en documentatie. Controleer de SHA-256 van `Soccer-Stars-Leagues-3.0-Pages.zip` na het bouwen.
+Ga verder vanaf `checkpoint/ssl-3.0-18731be6`. De spelbestanden zijn gelijk aan `7d537566775af3c1aaf2670b7d05cf1ec9b23271`. De overdrachtscommit omvat ook de bijgewerkte tests en documentatie. Controleer de SHA-256 van `Soccer-Stars-Leagues-3.0-Pages.zip` na het bouwen.
 
 ```
-a5a791a80377445227db1554f3428e9aa7315341f230901fcceb01d26c28c5bd
+18731be6b407865ee9919ec9206dad6cff47af406f086df796231ec7ab312749
 ```
 
-Open [actuele controle](interface-stadion-3.0.md), [checklist](voortgang.html), [toestelproef](toestelproef-3.0.html) en [volledige werkopdracht](werkopdracht.md). Het doel is de bestaande spelstand en vormgeving te behouden. Het oorspronkelijke duuronderzoek staat stil bij seizoen 1, dag 153. Vraag de eigenaar bij een nieuwe opdracht welke reeks wordt hervat als dat nog niet duidelijk is.
+Open [actuele controle](interface-stadion-3.0.md), [checklist](voortgang.html), [toestelproef](toestelproef-3.0.html) en [volledige werkopdracht](werkopdracht.md). Het doel is de bestaande spelstand en vormgeving te behouden. Het oorspronkelijke duuronderzoek staat stil bij seizoen 1, dag 153. Lees voor de volgende opdracht het volledige overzicht met de aangepaste terugroutes en de nog benodigde praktijkproeven. De eigenaar wil daarna vooral aan de overige onderdelen verder werken.
 
 ## Historische handleiding bij 3cad5fe5
 

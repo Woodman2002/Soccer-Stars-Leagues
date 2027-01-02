@@ -1,6 +1,6 @@
 # Soccer Stars Leagues 3.0 op telefoon en iPad
 
-Gebruik voor deze proef de **geteste Pages-versie**. De SHA-256 van het ZIP-bestand is `a5a791a80377445227db1554f3428e9aa7315341f230901fcceb01d26c28c5bd`. Een versienummer alleen onderscheidt de testversies van 3.0 niet.
+Gebruik voor deze proef de **geteste Pages-versie**. De SHA-256 van het ZIP-bestand is `18731be6b407865ee9919ec9206dad6cff47af406f086df796231ec7ab312749`. Een versienummer alleen onderscheidt de testversies van 3.0 niet.
 
 ## Voor je begint
 
