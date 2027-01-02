@@ -389,3 +389,11 @@ body:not(.match) #sheet:not(:has(.dossier345,.identity344)) .sheetbody .result34
 #sheet .ssl-report .lab23 .mark23{min-width:2.5em;text-align:center;margin:0 0 3px 4px;font:700 1.09rem/1.2 var(--ssl-title)}
 #sheet .ssl-report .lab23 .goals06 .side230{color:var(--mint)}
 #sheet .ssl-report .lab23 .goals06 .side231{color:var(--peach)}
+/* Goal controls stay tappable when the board is short or text enlarged. */
+body.match #arena22 #goalbanner{container-type:size}
+body.match #arena22 .goalcard>div{
+ line-height:1.18;max-height:max(56px,calc(100cqh - 80px));overflow:auto;
+ pointer-events:auto;touch-action:pan-y;
+}
+body.match #arena22 .goalcard button{font:700 clamp(14px,.8rem,19px)/1.15 var(--ssl-title)}
+body.match #arena22 .goalcard span{font-size:clamp(13px,.8rem,20px)}
