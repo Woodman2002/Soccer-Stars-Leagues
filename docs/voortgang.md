@@ -23,9 +23,9 @@ Geen open vragen
 
 ## Laatste controles
 
-- ✓ **UI-22-02**  Werkgevers, rollen, kas, club- en spelerskennis vergeleken met de spelwereld. Op 3cad5fe5 zijn twee keer 272 clubprofielen gecontroleerd. Ook stand, strafpunten, wedstrijden en gemiddelden zijn vanuit de bronnen nagerekend. Zie interface-vervolg-3.0.md.
-- ✓ **KV-05**  De eerdere vergelijking met Kaatsvoetbal 17 en 18 blijft bewaard. Heropend en herhaald op 3cad5fe5. Na verlopen eerst het bod voor 15 juli, na afwijzen de uitnodiging voor 18 juli met het tweede bod voor 20 juli intact. Ook de bevestiging, dubbele tekst, omweg via Inbox en terugkeer zijn gecontroleerd. De meting omvat geen menselijke leestijd. Zie kalender-3.0.md.
-- ✓ **UI-15-01**  Op 3cad5fe5 vergeleek begroting346.py clubkas, resultaat, lonen, achterstand en eindkas op drie dagen bij PSV, Ajax en Excelsior. Financieel toezicht, herstel en de gevolgen van verkoop zijn apart getoetst met financieelpad346.py. De status van een licentie volgt het besluit.
+- ✓ **UI-27-02**  Op 3cad5fe5 zijn vier heropende interfacepunten opnieuw gecontroleerd. De doelpuntkaart past bij grote tekst. Bieden blokkeert tot de opslag gereed is. Nieuwe pagina’s met spelers en staf komen in beeld. KV-05 is heropend en nagelopen met drie concurrerende termijnen. De acht tests voor termijnen en betalingen zijn daarna alle geslaagd.
+- ✓ **UI-26-14**  De herhaling op 3cad5fe5 omvat de uitgave, 228 telefoonweergaven, 684 tabletweergaven, alle eerste reacties en vervolgproeven. Zie interface-vervolg-3.0.md en de tabellen interface-bediening-3cad5fe5.tsv en interface-metingen-3cad5fe5.tsv. De eerdere 165 browserproeven horen bij 558c058e. Fysieke controle blijft apart.
+- ✓ **UI-23-02**  Op 3cad5fe5 slaagden alle 3.360 speltests zonder overgeslagen gevallen. De carrièreworker en wedstrijdworker zijn bytegelijk aan 558c058e. De opstellingsproef controleerde spelers en coördinaten bij de aftrap. De eerdere vergelijking van 124 duels blijft apart herkenbaar.
 
 ## Nu in onderzoek
 
@@ -233,7 +233,7 @@ Geen open vragen
 ### U23 Behoud en samenhang · 3 van 3
 
 - ✓ **UI-23-01**  Dezelfde carrières gebruikt voor club, spelersprofiel, tabel en nieuws in clubnieuws346.py en profielpad346.py. marktroute346.py en betalingscontrole49.py volgen het bod via contract en boeking bij beide clubs. herstelkennis49.py controleert de weergave tijdens en na een blessure.
-- ✓ **UI-23-02**  Op 558c058e zijn alle 3.360 speltests geslaagd, inclusief rollen, training, bevoegdheden, opslag, regels en ontwikkeling. 124 gepaarde wedstrijden, 452 treffers en de bijbehorende films zijn identiek aan de controlereeks met dezelfde kaatsregels. Geen aanpassing van de wedstrijdmotor voor de nieuwe opstelling.
+- ✓ **UI-23-02**  Op 3cad5fe5 slaagden alle 3.360 speltests zonder overgeslagen gevallen. De carrièreworker en wedstrijdworker zijn bytegelijk aan 558c058e. De opstellingsproef controleerde spelers en coördinaten bij de aftrap. De eerdere vergelijking van 124 duels blijft apart herkenbaar.
 - ✓ **UI-23-03**  Oude carrières en herhalingen blijven leesbaar. Gerichte regressieproeven voor gemengde historische registraties, oude brieven zonder opdrachtnummer en oudere saves zonder dagklok. Zie oudebediening49.py, scoutpost346.test.mjs en speeldag346.test.mjs.
 
 ### U24 Staande telefoon · 5 van 7
@@ -263,12 +263,12 @@ Geen open vragen
 - ✓ **UI-26-10**  In alle drie opstellingsroutes zijn een andere vaste plaats geweigerd en de bestaande plaats bevestigd zonder het concept te wissen. In Tactiek zijn ook een training, een geannuleerde verkoop en de contractreactie gecontroleerd. De reserve heeft na de wissel via Enter zichtbare focus op 568 bij 320.
 - ✓ **UI-26-12**  Nieuwe en bestaande carrières met verschillende functies, landen, seizoenen, clubs, selecties, saldi en transferperiodes gecontroleerd. Waar nodig zijn het lege rapport, de eerste instroom, de ontbrekende historie en betalingsachterstanden apart opgezet. Zie interface-controle-3.0.md.
 - ✓ **UI-26-13**  De 228 telefoonweergaven op 558c058e zijn opnieuw vergeleken met de vorige meting. Gericht bekeken bij onder meer Tactiek, profiel, nieuws en voorbereiding. De prijs van € 397.000 loopt ook bij 200% tekst niet meer uit de kaart. Zie de meettabel en het verslag.
-- ✓ **UI-26-14**  De releaseproef op 558c058e, 165 afzonderlijke browserproeven, bediening op twee breedtes en ruimtemetingen op zes tabletmaten zijn herhaald. De tabellen interface-proeven-3.0.tsv, interface-metingen-3.0.tsv en interface-bediening-3.0.tsv scheiden de gemeten uitkomsten. De fysieke toestelproef heeft een apart leeg formulier.
+- ✓ **UI-26-14**  De herhaling op 3cad5fe5 omvat de uitgave, 228 telefoonweergaven, 684 tabletweergaven, alle eerste reacties en vervolgproeven. Zie interface-vervolg-3.0.md en de tabellen interface-bediening-3cad5fe5.tsv en interface-metingen-3cad5fe5.tsv. De eerdere 165 browserproeven horen bij 558c058e. Fysieke controle blijft apart.
 
 ### U27 Onafhankelijke beoordeling · 2 van 2
 
 - ✓ **UI-27-01**  De bestaande clubdossiers en selectie zijn behouden. Het spelersprofiel heeft extra clubkleur. Meer ruimte voor de kalender en extra actieve besluiten op het overzicht voorkomen onleesbare tekst of verlies van acties.
-- ✓ **UI-27-02**  Heropende fouten in navigatie, concepten, financiën, kalender en eerste tik na typen zijn hersteld en op 558c058e opnieuw gecontroleerd. De extra rondes over de club- en spelersverwijzingen, betalingen, archief, toetsenbord en hervatten zijn geslaagd. Zie interface-eindcontrole-3.0.md.
+- ✓ **UI-27-02**  Op 3cad5fe5 zijn vier heropende interfacepunten opnieuw gecontroleerd. De doelpuntkaart past bij grote tekst. Bieden blokkeert tot de opslag gereed is. Nieuwe pagina’s met spelers en staf komen in beeld. KV-05 is heropend en nagelopen met drie concurrerende termijnen. De acht tests voor termijnen en betalingen zijn daarna alle geslaagd.
 
 ### U28 Einddoel en hervatting · 0 van 2
 
