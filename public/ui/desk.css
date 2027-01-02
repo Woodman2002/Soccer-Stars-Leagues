@@ -2348,7 +2348,7 @@ svg.lanes33{position:absolute;inset:0;width:100%;height:100%;overflow:visible;po
 .cfExit34 input,.cfExit34 button{width:100%;min-height:44px;white-space:normal;height:auto}
 .cfExit34 input{font-size:16px}
 .cfExit34 details button{background:#ffdf9a;color:#142239}
-@media(max-width:390px){.cf34 .privateSplit10{grid-template-columns:1fr}.cfExit34{padding:10px}.cfExit34 .privateHead10{flex-wrap:wrap}}
+@media(max-width:390px){.cf34 .privateSplit10{grid-template-columns:1fr}.cf34 .privateSplit10>div+div{padding-left:0;border-left:0}.cfExit34{padding:10px}.cfExit34 .privateHead10{flex-wrap:wrap}}
 #sheet .choice34 {display:grid;gap:8px;min-width:0;padding:12px;background:#133e3c;border-radius:12px;margin:6px 0 10px}
 #sheet .choice34 small {color:#bce4dd;font-size:13px}
 #sheet .choice34 button {min-height:44px;width:100%;margin:0;white-space:normal}

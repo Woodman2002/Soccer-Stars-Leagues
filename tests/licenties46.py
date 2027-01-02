@@ -62,6 +62,9 @@ for(const mode of ['rood','plan','zitting']){
                 if hidden.count():hidden.locator('> summary').tap()
                 event.locator('summary').tap()
                 event.locator('[data-act="go15:Geld:Toezicht"]').tap()
+            ruling=page.locator('.dossier11 .licence346')
+            expect(ruling).to_contain_text('Licentie · S1 · '+('−2 punten' if mode=='zitting' else 'Geen besluit'))
+            expect(ruling).to_contain_text('Inschrijving · S1 · Ingeschreven')
             lead=page.locator('.besluit46')
             expect(lead.locator('h2')).to_have_text(status)
             if mode=='zitting':
@@ -84,6 +87,12 @@ for(const mode of ['rood','plan','zitting']){
             if mode!='rood':
                 page.locator('.dossier11 [data-act="go15:Selectie:Contracten"]').tap()
                 expect(page.locator('.sqRoom')).to_be_visible()
+            tap(page,'tab:Menu')
+            tap(page,'go15:Geld:')
+            health=page.locator('.health346')
+            expect(health.locator('button').filter(has_text='Toezicht').locator('b')).to_have_text(status)
+            expect(health.locator('button').filter(has_text='Licentie').locator('b')).to_have_text(
+                '−2 punten' if mode=='zitting' else 'Geen besluit')
             assert not errors,errors
             print('OK',mode,'320, 568 en 390 pixels. Toezicht en betaaldata offline.',flush=True)
 

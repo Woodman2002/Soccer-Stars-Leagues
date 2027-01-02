@@ -1,3 +1,12 @@
+function hit345(x,y,nodes,radius=14){
+ let nearest=null,best=Infinity;
+ for(const node of nodes){
+  const b=node.getBoundingClientRect();
+  const d=Math.hypot(x-b.left-b.width/2,y-b.top-b.height/2);
+  if(d<best&&d<=Math.max(radius,b.width/2+3)){best=d;nearest=node}
+ }
+ return nearest;
+}
 // One gesture owns the list and the pitch until release. Previews never
 // change either the draft or its undo stack, even on a lost pointer.
 function gestures345(wrap,board,read,done){
@@ -9,15 +18,6 @@ function gestures345(wrap,board,read,done){
  const inside=(rect,x,y)=>x>=rect.left&&x<rect.right&&y>=rect.top&&y<rect.bottom;
  const discs=()=>[...board.querySelectorAll('[data-slot]')];
  let gesture=null,suppress=false;
- function hit(x,y,nodes,radius=14){
-  let nearest=null,best=Infinity;
-  for(const node of nodes){
-   const b=node.getBoundingClientRect();
-   const d=Math.hypot(x-b.left-b.width/2,y-b.top-b.height/2);
-   if(d<best&&d<=Math.max(radius,b.width/2+3)){best=d;nearest=node}
-  }
-  return nearest;
- }
  function preview(g){
   const {clientX:x,clientY:y}=g;
   const r=board.getBoundingClientRect();
@@ -32,7 +32,7 @@ function gestures345(wrap,board,read,done){
     g.pick={swap:index};text=g.who+' ↔ '+(g.people[index]?.name||'vrije plek');
    }else text=g.index===index?g.who:'Kies een basisspeler';
   }else if(pos&&board.contains(pos)&&inside(r,x,y)){
-   const dest=!g.onField&&hit(x,y,g.discs);
+   const dest=!g.onField&&hit345(x,y,g.discs);
    if(dest){
     const index=+dest.dataset.slot;
     if(index!==g.index){
@@ -140,11 +140,12 @@ function gestures345(wrap,board,read,done){
   g.events.abort();
   g.source.classList.remove('moving345');g.mark?.classList.remove('landing345');
   g.ghost?.remove();g.marker?.remove();board.classList.remove('dragging345');
-  suppress=!!g.mode||!release;
+  suppress=g.moved||!release;
   if(g.button.hasPointerCapture?.(g.id))g.button.releasePointerCapture(g.id);
   if(g.mode!=='drag'||!wrap.isConnected)return;
   modUiSubstitutions.showLanes(board,g.points);
-  if(!release||!g.moved){
+  if(release&&!g.moved)return;
+  if(!release){
    hint.textContent='Verplaatsing afgebroken. De oude plek blijft staan.';return;
   }
   if(!g.pick){
@@ -157,11 +158,11 @@ function gestures345(wrap,board,read,done){
   if(gesture||e.isPrimary===false||e.button!==0)return;
   suppress=false;
   const row=e.target.closest('[data-assignment]'),field=board.contains(e.target);
-  if(!row&&!field||e.target.closest('[data-person345]'))return;
+  if(!row&&!field)return;
   const nodes=discs();
   // Pick up the nearest disc within the extended touch area. Keep
   // the existing precision for the drop and all pitch coordinates.
-  const source=row||hit(e.clientX,e.clientY,nodes,22);
+  const source=row||hit345(e.clientX,e.clientY,nodes,22);
   if(!source)return;
   const index=+(row?source.dataset.assignment:source.dataset.slot),{points,five,bench}=read();
   const people=five.concat(bench),p=people[index];

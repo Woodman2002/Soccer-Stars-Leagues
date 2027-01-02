@@ -183,7 +183,7 @@ async function manageScout49(k,v){
  else delete t.waitScout49;
  try{await saveWorld(w)}catch(e){if(active.length)t.waitScout49=active;else delete t.waitScout49;throw e}
  if(k==='queueScout49'){
-  draft29=null;$('#sheet').close();go15('Scout','Rapporten');
+  draft29=null;$('#sheet').close();goDetail347('Scout','Rapporten');
   toast('In de wachtrij gezet. Er is niets betaald.');
  }else render();
  return true;

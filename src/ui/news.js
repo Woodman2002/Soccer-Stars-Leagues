@@ -191,9 +191,10 @@ function occasion32(f){
 }
 function fixtureHeadline49(f,name){
  const score=name(f.h)+' '+f.sc.join('–')+' '+name(f.a);
- if(f.forfeit14)return score+' · reglementair';
+ const withdrawn=f.type==='league'&&f.withdrawn22?' · telt niet mee voor de stand':'';
+ if(f.forfeit14)return score+' · reglementair'+withdrawn;
  const detail=f.leg&&modWorldCareer.waitDecision49(f,f.winner&&name(f.winner));
- return score+(detail||(f.pens?' · strafschoppen '+f.pens.join('–'):''))+details32(f);
+ return score+(detail||(f.pens?' · strafschoppen '+f.pens.join('–'):''))+details32(f)+withdrawn;
 }
 // An archived result headline stores the winner. Recover the opponent
 // and the report only when the old names, date and score agree. A later
@@ -346,7 +347,7 @@ function events(w){
  for(const f of w.fixtures){
   if(!club(w,f.h)||!club(w,f.a))continue;
   if(!f.sc){
-   if(!w.finished&&f.day>=w.day)for(const id of [f.h,f.a])
+   if(!f.withdrawn22&&!w.finished&&f.day>=w.day)for(const id of [f.h,f.a])
     if(!future.has(id)||future.get(id).day>f.day)future.set(id,f);
    continue;
   }
@@ -373,7 +374,10 @@ function events(w){
   const label=highlight346(row);
   if(label)row.highlight=label;
  }
- return items.sort((a,b)=>b.year-a.year||b.date-a.date||Number(!!b.highlight)-Number(!!a.highlight)).concat(schedule);
+ // Highlight is a tie-breaker, not permission to hide a later event behind
+ // an older one. Undated times stay blank on screen, also in old seasons.
+ return items.sort((a,b)=>b.year-a.year||b.date-a.date||
+  (b.minute346??0)-(a.minute346??0)||Number(!!b.highlight)-Number(!!a.highlight)).concat(schedule);
 }
 
 function year32(w,club){
@@ -449,8 +453,11 @@ function digest346(w,t,digest){
   const tag=planned?'Programma':own?'Mijn club':local(r)?divName(t.division):r.kind;
   const clubId=own?t.id:r.teams.find(id=>w.teams[id]);
   const image=clubId?modUiShared.crest(w.teams[clubId]):'';
+  // Use a compact headline on the narrow home card. The article, search
+  // and archive keep the full announcement from the ownership transaction.
+  const headline=r.title.replace(/ krijgt een nieuwe meerderheidsaandeelhouder\.$/,' · Meerderheid in nieuwe handen');
   return '<button type="button" class="headline346" data-read346="'+i+'"><i class="cover346 '+cover346(r)+'">'+image+'</i>'+
-   '<span><small><em>'+esc(tag)+'</em> '+esc(day(w,r.year,r.date)+modWorldMarket.clock346.stamp(r))+'</small><b>'+esc(r.title)+'</b></span></button>';
+   '<span><small><em>'+esc(tag)+'</em> '+esc(day(w,r.year,r.date)+modWorldMarket.clock346.stamp(r))+'</small><b>'+esc(headline)+'</b></span></button>';
  }).join('')||'<p class="muted">Nog geen berichten dit seizoen.</p>';
  for(const button of digest.querySelectorAll('[data-read346]'))button.onclick=()=>read346(w,pick[+button.dataset.read346]);
 }
@@ -536,7 +543,7 @@ function bind(w){
     }
     editions.set(same,r);
    }
-   const key=!rumourView&&r.date<=(r.year<w.year?Infinity:w.day)?stamp(r)+'/'+r.kind:r;
+   const key=!rumourView&&r.date<=(r.year<w.year?Infinity:w.day)?stamp(r)+'/'+(r.minute346??'')+'/'+r.kind:r;
    if(!groups.has(key))groups.set(key,[]);
    groups.get(key).push(r);
   }
@@ -552,7 +559,7 @@ function bind(w){
   const pagination=last?'<div class="newsPages">'+(page?tab('back','Vorige',false):'<span></span>')+
    '<small>'+(page+1)+' / '+(last+1)+'</small>'+(page<last?tab('next','Volgende',false):'')+'</div>':'';
   const lead=part[0];
-  const front=!rumourView&&lead?'<button type="button" class="lead346 '+cover346(lead)+'" data-read346="0"><small>'+esc(lead.highlight||lead.kind)+' · '+esc(day(w,lead.year,lead.date))+'</small><b>'+esc(lead.title)+'</b><span>'+esc(lead.source)+' ›</span></button>':'';
+  const front=!rumourView&&lead?'<button type="button" class="lead346 '+cover346(lead)+'" data-read346="0"><small>'+esc(lead.highlight||lead.kind)+' · '+esc(day(w,lead.year,lead.date)+modWorldMarket.clock346.stamp(lead))+'</small><b>'+esc(lead.title)+'</b><span>'+esc(lead.source)+' ›</span></button>':'';
   container.querySelector('#front346').innerHTML=front;
   container.querySelector('#list346').innerHTML='<div class="newsTabs">'+tab('stories','Nieuws',!rumourView)+tab('claims','Geruchten · '+relevant.length,rumourView)+'</div>'+
    '<div class="newsScope">'+choices.map(s=>tab(s,s,s===scope)).join('')+'</div>'+

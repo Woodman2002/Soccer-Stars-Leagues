@@ -1,4 +1,25 @@
 let submitting29=false;
+// Keep the offer editor on screen until IndexedDB confirms the write.
+// Showing the next screen earlier exposes a Verder button while the app
+// is still locked. Never replay a tap that might advance the clock twice.
+async function saveOffer347(dialog,button){
+ const block=event=>event.preventDefault();
+ const controls=Array.from(dialog.querySelectorAll('button:enabled,input:enabled,select:enabled,textarea:enabled'));
+ const label=button?.textContent;
+ submitting29=true;
+ dialog.addEventListener('cancel',block);
+ for(const field of controls)field.disabled=true;
+ if(button)button.textContent='Bod opslaan…';
+ try{
+  await saveWorld(w);
+  dialog.close();
+ }finally{
+  dialog.removeEventListener('cancel',block);
+  if(button)button.textContent=label;
+  for(const field of controls)field.disabled=false;
+  submitting29=false;
+ }
+}
 function confirmOffer42(desk,p,owner,price,years,role,weekly,flags){
  if(!p)return false;
  const team=desk.teams[desk.club];
@@ -15,6 +36,14 @@ function confirmReply42(desk,o,price=o.ask,weekly=o.personal17??o.week17){
 // callback, but rebuild the player from the current save after a response.
 // Detached player controls could otherwise show stale terms or a stale slot.
 function renewalBack346(d,button,p){
+ const plan=d.querySelector('.sheetbody > .return345');
+ if(plan?.refreshPlan347){
+  const back=modUiShared.return345(null,()=>{
+   if(!d.querySelector('#dialogue34')?.inert)plan.refreshPlan347();
+  },'Terug naar de opstelling');
+  back.refreshPlan347=plan.refreshPlan347;
+  return;
+ }
  const parent=d.querySelector('.sheetbody > [data-roster345]');
  if(!parent||!button?.closest?.('.player12')||!d.contains(button))return;
  const world=getW(),club=w.club,pid=p.id,top=d.scrollTop,y=d.querySelector('.sheetbody').scrollTop;
@@ -43,6 +72,11 @@ async function careerAction(action,confirmed21=false,button=null){
  if(!w||busy||submitting29)return false;
  const [k,v,id]=action.split(':'),d=$('#sheet');
  const backAfter=['train','reorder','signrenew'].includes(k)&&d.open&&d.querySelector('.sheetbody > [data-roster345]');
+ const plan=d.open&&d.querySelector('.sheetbody > .return345');
+ // These workflows can replace the roster or open another office. Ask
+ // before leaving a live draft, just like navigation outside the editor.
+ if(plan?.dirtyPlan347?.()&&['proposeExit','loanout','listplayer','contract27','talk20','topic21'].includes(k)
+    &&!confirm('Je verlaat de opstellingseditor. Je wijzigingen in de opstelling zijn nog niet opgeslagen. Toch doorgaan?'))return true;
  if(isOwnerDesk42()&&!modWorldDeals.validOffice49(w)){
   d.close();switchDesk42(false);tab='Eigendom';page15='Mijn club';render();
   toast('Je hebt geen zeggenschap meer over deze club.');return true;
@@ -143,7 +177,9 @@ async function careerAction(action,confirmed21=false,button=null){
   const box=d.querySelector('#dialogue34');
   if(d.open&&box?.move34?.(v)){
    box.inert=true;
-   try{await saveWorld(w);render()}finally{box.inert=false}
+   // An agent's intermediate reply updates the dialogue in place. The
+   // parent editor still owns its unsaved five, positions and undo stack.
+   try{await saveWorld(w);if(!plan?.refreshPlan347)render()}finally{box.inert=false}
   }
   return true;
  }
@@ -166,10 +202,10 @@ async function careerAction(action,confirmed21=false,button=null){
   compare29=compare29.filter(x=>comparisonSource29(x).p);
   const old=compare29.includes(v);
   if(old)compare29=compare29.filter(x=>x!==v);
-  else if(compare29.length>=2){d.close();go15('Scout','Vergelijken');toast('Wis eerst één van de twee spelers.');return true}
+  else if(compare29.length>=2){d.close();goDetail347('Scout','Vergelijken');toast('Wis eerst één van de twee spelers.');return true}
   else if(comparisonSource29(v).p)compare29.push(v);
   d.close();
-  if(compare29.length===2){$('#toast').hidden=true;go15('Scout','Vergelijken')}
+  if(compare29.length===2){$('#toast').hidden=true;goDetail347('Scout','Vergelijken')}
   else if(page15==='Vergelijken'&&tab==='Scout')render();
   else toast(old?'Uit vergelijking verwijderd.':'Toegevoegd. Kies een tweede speler.');return true
  }
@@ -281,6 +317,7 @@ async function careerAction(action,confirmed21=false,button=null){
   return true
  }
  if(k==='old20'){
+  if(tab==='Historie'&&page15!=='Seizoenen')push49();
   archiveYear=+v;
   if(id)archiveClub=id;
   go15('Historie','Seizoenen');return true
@@ -338,6 +375,7 @@ async function careerAction(action,confirmed21=false,button=null){
   if(!modUiAccounts.confirm42(w,me(),p,modWorldMarket.optionTerms42(p)))return true;
   if(!modWorldMarket.extendOption(w,me(),p,result)){toast(result.reason);return true}
   note(w,p.name+' blijft een extra seizoen.');
+  if(plan?.refreshPlan347){await saveWorld(w);plan.refreshPlan347();return true}
   d.close();await saveWorld(w);render();return true
  }
  if(w.finished&&(k==='season'||k==='quit20')){
@@ -386,6 +424,8 @@ async function careerAction(action,confirmed21=false,button=null){
  if(k==='filter15'){filter15=v;render();return true}
  if(k==='rent15'||k==='freeMarket14'){
   if(d.open)d.close();
+  // Bewaar de zoekopdracht voordat de snelkoppeling de marktfilters vervangt.
+  if(tab==='Transfers'&&page15!=='Markt')push49();
   marketFilter=k==='rent15'?'loan':'free';marketText=marketCountry=marketNeed=marketWage=marketFee='';
   marketMinima={};marketDetail={};marketPage=0;go15('Transfers','Markt');return true
  }
@@ -413,7 +453,7 @@ async function careerAction(action,confirmed21=false,button=null){
   if(!country)return true;
   if(k==='division346'){
    const old=location49();nation=country;div=0;deskOrigin49=old;
-   go15('Competities','Competitie',false,false,true);
+   goDetail347('Competities','Competitie');
   }else{
    const line=$('[data-contribution346="'+v+'"]');
    if(line){
@@ -427,7 +467,7 @@ async function careerAction(action,confirmed21=false,button=null){
   if(tab==='Interlands'&&(page15!=='Selecties'||v!==internationalFocus))push49();
   internationalFocus=v;go15('Interlands','Selecties');return true}
  if(k==='boardroom'){d.close();if(tab==='Geld')push49();go15('Geld','Contracten');return true}
- if(k==='office'){d.close();go15(v==='Financiën'?'Geld':'Bestuur',v==='Financiën'?'Overzicht':v);return true}
+ if(k==='office'){d.close();goDetail347(v==='Financiën'?'Geld':'Bestuur',v==='Financiën'?'Overzicht':v);return true}
  if(k==='topics21'){const pane=$('#topics21');pane.hidden=!pane.hidden;$('.topicToggle21').setAttribute('aria-expanded',String(!pane.hidden));return true}
  if(k==='mailbox'){
   d.close();mail15=v||'Alles';
@@ -440,14 +480,17 @@ async function careerAction(action,confirmed21=false,button=null){
   return true;
  }
  if(k==='intl14'){d.close();go15('Interlands');return true}
- if(k==='openscout'){d.close();go15('Transfers','Scouting');return true}
+ if(k==='openscout'){d.close();goDetail347('Transfers','Scouting');return true}
  if(k==='ownerBids14'){if(d.open)d.close();go15('Eigendom','Spelers');return true}
  if(k==='focus28'){
   if(modWorldIncoming.focus28(w,v,id)){await saveWorld(w);d.close();go15('Transfers','Ontvangen')}else toast('Dit bod is vervallen.');
   return true;
  }
- if(k==='openbids'){d.close();go15('Transfers',v==='counter'?'Tegenbod':v!=='sent'&&(w.incoming||modWorldLoans.requests49(w).length)?'Ontvangen':'Verstuurd');return true}
- if(k==='clubarchive'){archiveClub=v;archiveYear=Number(id);d.close();go15('Historie');return true}
+ if(k==='openbids'){d.close();goDetail347('Transfers',v==='counter'?'Tegenbod':v!=='sent'&&(w.incoming||modWorldLoans.requests49(w).length)?'Ontvangen':'Verstuurd');return true}
+ if(k==='clubarchive'){
+  if(tab==='Historie'&&page15!=='Seizoenen')push49();
+  archiveClub=v;archiveYear=Number(id);d.close();go15('Historie');return true
+ }
  if(k==='dealview'){page15='Markt';marketFilter=v;marketText=$('#markettext')?.value.trim()??marketText;marketPage=0;render();return true}
  const invite=k==='confirmlist'&&$('#saleScope49')?.value==='invite';
  const moneyField={makebid:'amount',confirmlist:invite?null:'listask',askincoming:'askprice',finalbid:'revised'}[k];
@@ -469,7 +512,7 @@ async function careerAction(action,confirmed21=false,button=null){
   item.read=true;await saveWorld(w);render();modal(modUiDesk.category(item.msg,item),letter(w,item));return true;
  }
  if(k==='readjob'||k==='signjob'||k==='jobno'){
-  d.close();go15('Trainer','Gesprekken');return true
+  d.close();goDetail347('Trainer','Gesprekken');return true
  }
  if(k==='financial14'){d.close();if(tab==='Geld')push49();year15=0;go15('Geld','Verslagen');return true}
  if(k==='export16'){
@@ -743,7 +786,7 @@ async function careerAction(action,confirmed21=false,button=null){
  d.close();const paused=await run('advance',{until:end16(w)});selectedDay=w.day;tab='Overzicht';render();scrollTo(0,0);
  if(!paused&&!w.finished&&!ownPending(w)&&!dismissalToday())toast(modWorldCareer.calendarReplies(w).length||w.invitation?.until===w.day||w.friendlyRequests?.some(x=>x.until===w.day)?'Laatste reactiedag · bekijk je acties in de agenda.':!w.custom&&w.day===26?'Laatste dag voor directe clubtransfers en huur · '+dateLabel(w,26):w.news.find(n=>n.year===w.year&&n.day===w.day)?.msg||'Er staat een beslissing open.');
  return true}
- if(k==='jobs'){d.close();go15('Trainer','Vacatures');return true}
+ if(k==='jobs'){d.close();goDetail347('Trainer','Vacatures');return true}
  if(k==='cplay'||k==='csim'){
   const f=ownPending(w);
   if(f&&modUiTeamSheet.lateAbsence(w,f).length&&!modWorldDeals.ownerMatch21(w,f)){
@@ -936,8 +979,16 @@ async function careerAction(action,confirmed21=false,button=null){
    if(!modUiAccounts.confirm42(w,me(),null,{fee:trainingFee(p)}))return true;
    if(!scheduleTraining(w,p.id,$('#trainattr')?.value,request)){toast('Geen toestemming voor dit trainingsblok. Controleer het budget en de financiële beperkingen.');return true}
   }
+  if(plan?.refreshPlan347){
+   await saveWorld(w);plan.refreshPlan347();return true;
+  }
   if(!backAfter)d.close()}
- else if(k==='reorder'){const i=+$('#pos').value,j=+v,r=me().roster;[r[j],r[i]]=[r[i],r[j]];if(!backAfter)d.close()}
+ else if(k==='reorder'){
+  const i=+$('#pos').value,j=+v,r=me().roster;
+  if(plan?.refreshPlan347&&i===j){plan.click();return true}
+  if(plan?.dirtyPlan347?.()&&!confirm('Deze selectieplaats verandert de basisopstelling. Je wijzigingen in de opstellingseditor gaan verloren. Toch toewijzen?'))return true;
+  [r[j],r[i]]=[r[i],r[j]];if(!backAfter)d.close()
+ }
  else if(k==='proposeExit'){proposeExit(v);return true}
  else if(k==='checkExit'||k==='approveExit'){
   const seen=signedExits.get(button);
@@ -989,8 +1040,12 @@ async function careerAction(action,confirmed21=false,button=null){
    $('#reply17').textContent=q?.reason||(!q?.affordable?'Controleer je budget.':'Hij wijst je loonbod af en vraagt '+cash(q.weekly)+' per week.');return true;
   }
   const withdrawn=$('#withdrawOnRenew49')?.checked&&modWorldListings.withdraw49(w,v);
+  const notice='Contract verlengd t/m '+contract16(w,y)+(withdrawn?' · Verkoopaanbod ingetrokken':'');
+  if(plan?.refreshPlan347){
+   await saveWorld(w);plan.refreshPlan347();toast(notice);return true;
+  }
   if(!backAfter)d.close();
-  toast('Contract verlengd t/m '+contract16(w,y)+(withdrawn?' · Verkoopaanbod ingetrokken':''));
+  toast(notice);
  }
  else if(k==='listplayer'){
   if(modWorldMarket.agreement14(w,me().roster.find(x=>x.id===v))){toast('De overstap ligt al vast.');return true}
@@ -1136,13 +1191,18 @@ async function careerAction(action,confirmed21=false,button=null){
   if(!offer(w,v,id,readEuros49($('#amount'))/1000,+$('#deallength').value,v==='free'?0:Number(d.querySelector('#resale')?.value||0),+$('#role17').value,readEuros49($('#weekly17'))/1000,{...modUiTransferTerms.flags20(),...modUiTransferTerms.request14(d)})){
    toast(!modWorldMarket.canBuy14(w,v)?nextWindow14():'Controleer het budget, de selectieruimte en lopende biedingen.');return true
   }
-  d.close();
   const o=w.offers.find(o=>o.id===id);
-  if(o.due===w.day){
-   modWorldMarket.clock346.send(w,o);
-   go15('Transfers','Verstuurd');
+  const today=o.due===w.day;
+  if(today)modWorldMarket.clock346.send(w,o);
+  await saveOffer347(d,button);
+  if(today){
+   goDetail347('Transfers','Verstuurd');
    toast(o.name+' · bod verstuurd om '+clockText346());
-  }else toast('Bod verstuurd · geldig t/m '+dateLabel(w,o.expires));
+  }else{
+   render();
+   toast('Bod verstuurd · geldig t/m '+dateLabel(w,o.expires));
+  }
+  return true;
  }
  // A live counter from the agent may be answered with an entirely new
  // personal package. Interclub terms and the original deadline stand.
@@ -1158,11 +1218,20 @@ async function careerAction(action,confirmed21=false,button=null){
    if(!modWorldMarket.improve29(w,v,readEuros49($('#weekly17')),deal)){
     toast('Controleer de gemaakte afspraken, je budget en de termijn.');return true;
    }
-   d.close();feedback29(o);await saveWorld(w);render();return true;
+   await saveOffer347(d,button);render();feedback29(o);return true;
   }
   modal('Tegenvoorstel · '+p.name,authority49()+
    quiet('Zijn zaakwaarnemer vraagt '+cash(o.personal17)+'/wk. De clubs houden de transfersom op '+cash(o.ask)+'. Reageer uiterlijk op '+dateLabel(w,o.expires)+'.')+
    contractControls+modUiTransferTerms.terms17(w,p,o.owner)+'<div id="costpreview"></div>'+btn('sendpackage34:'+p.id,'Wijziging bevestigen','primary wide'));
+  // A saved conversation replaces the offer card behind the dialog.
+  // Keep the new "Gesprek hervatten" button reachable after closing it.
+  if(button)d.addEventListener('close',()=>{
+   if(d.open||button.isConnected||!w?.offers?.includes(o))return;
+   if(document.activeElement!==document.body&&!d.contains(document.activeElement))return;
+   const current=Array.from(document.querySelectorAll('.offerReply49 button')).find(el=>el.dataset.act===action);
+   current?.focus({preventScroll:true});
+   current?.scrollIntoView({block:'nearest'});
+  },{once:true});
   const term=$('#deallength');
   for(const field of d.querySelectorAll('[data-clause20]')){
    const key=field.dataset.clause20;
@@ -1192,13 +1261,13 @@ async function careerAction(action,confirmed21=false,button=null){
   const o=w.offers.find(x=>x.id===v&&x.state==='counter'&&x.personal17);
   if(!o)return true;
   modal('Tegenvoorstel aan '+o.name,authority49()+'<p>Jouw aanbod '+cash(o.week17)+' per week. Zijn zaakwaarnemer vraagt '+cash(o.personal17)+'. De andere voorwaarden blijven gelijk.</p>'+
-    label('Nieuw weekloon (€)','<input id="pay29" type="text" required data-euros="1" inputmode="numeric" data-min="'+(Math.round(o.week17*1000)+1)+'" value="'+Math.round(o.personal17*1000)+'">')+
+    label('Nieuw weekloon (€)','<input id="pay29" type="text" required data-euros="1" inputmode="numeric" aria-describedby="cost29" data-min="'+(Math.round(o.week17*1000)+1)+'" value="'+Math.round(o.personal17*1000)+'">')+
     '<div id="contractPlan42"></div><p role="status" id="cost29"></p>'+btn('sendpay29:'+v,'Voorstel laten beoordelen','primary'));
   const input=$('#pay29');input.oninput=()=>{
    const pay=readEuros49(input),ok=Number.isSafeInteger(pay)&&pay>Math.round(o.week17*1000)&&pay<=100000000;
    const check=ok&&modWorldMarket.permitBid11(w,me(),o.ask,o.signing,pay/1000,o.flags?.dependent,false,o.flags?.split?Math.floor(o.ask/2):0);
    modUiTransferTerms.showPlan49($('#contractPlan42'),ok?modUiTransferTerms.counterPlan42(w,me(),o,{weekly:pay/1000}):'');
-   $('#cost29').textContent=!ok?'Bied meer dan je vorige weekloon in hele euro’s.':!check.ok?check.reason:
+   $('#cost29').textContent=!ok?'Vul een weekloon in hele euro’s in, hoger dan '+cash(o.week17)+' en maximaal '+cash(100000)+'.':!check.ok?check.reason:
      cash(52*pay/1000)+' per volledig seizoen. De speler kan dit laatste voorstel afwijzen.';
    d.querySelector('[data-act^="sendpay29:"]').disabled=!check?.ok;
   };input.oninput();return true
@@ -1213,15 +1282,29 @@ async function careerAction(action,confirmed21=false,button=null){
   const input=$('#revised');
   input.oninput=()=>{modUiTransferTerms.showPlan49($('#contractPlan42'),modUiTransferTerms.counterPlan42(w,me(),o,{price:readEuros49(input)/1000}))};
   input.oninput();return true}
- else if(k==='finalbid'){const counter=w.offers.find(x=>x.id===v);if(counter&&!confirmReply42(w,counter,readEuros49($('#revised'))/1000))return true;if(!revisedBid(w,v,readEuros49($('#revised'))/1000)){toast('Bied in hele duizenden tussen je bod en de vraagprijs. Controleer ook budget en deadline.');return true}d.close();const offer29=w.offers.find(o=>o.id===v);modWorldMarket.clock346.send(w,offer29);if(offer29.at346){go15('Transfers','Verstuurd');toast('Tegenvoorstel verstuurd om '+clockText346())}else feedback29(offer29)}
+ else if(k==='finalbid'){
+  const counter=w.offers.find(x=>x.id===v),price=readEuros49($('#revised'))/1000;
+  if(counter&&!confirmReply42(w,counter,price))return true;
+  if(!revisedBid(w,v,price)){toast('Bied in hele duizenden tussen je bod en de vraagprijs. Controleer ook budget en deadline.');return true}
+  const offer29=w.offers.find(o=>o.id===v);
+  modWorldMarket.clock346.send(w,offer29);
+  await saveOffer347(d,button);
+  if(offer29.at346){
+   goDetail347('Transfers','Verstuurd');
+   toast('Tegenvoorstel verstuurd om '+clockText346());
+  }else{render();feedback29(offer29)}
+  return true;
+ }
  else if(k==='accept'){const o=w.offers.find(x=>x.id===v);if(o&&!confirmReply42(w,o))return true;if(!o||!acceptCounter(w,o.id,Number(id||0))){toast(o?.reason17||'Controleer de deadline, selectieruimte en clubkas');if(o?.state!=='done')return true}else feedback29(o)}
  else if(k==='cancel'){
   const index=w.offers.findIndex(x=>x.id===v);
   if(index<0)return true;
-  modWorldMarket.logBid(w,w.offers[index],'Ingetrokken');w.offers.splice(index,1);
+  const offer=w.offers[index];
+  modWorldMarket.logBid(w,offer,'Ingetrokken');w.offers.splice(index,1);
+  toast(offer.name?'Bod op '+offer.name+' ingetrokken.':'Bod ingetrokken.');
  }
  else return false;
- const changed29=['accept','cancel','approveSale49','declineincoming','askincoming','makebid','finalbid'].includes(k);
+ const changed29=['accept','cancel','approveSale49','declineincoming','askincoming'].includes(k);
  if(changed29)submitting29=true;
  try{
   await saveWorld(w);render();

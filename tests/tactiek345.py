@@ -16,6 +16,7 @@ from facilities import load,tap
 from mobile import Touch,center
 from wacht import wacht
 from lezen import CHECK,LARGE
+from tactiek346 import PITCH,check_pick
 
 def scenario(root,club):
     path=root/(club+'.json')
@@ -25,8 +26,7 @@ import {writeFileSync} from 'node:fs';
 const {world_career:C,core_players:P}=await engine();
 const id=process.argv[2],w=C.createWorld(id,23903),t=w.teams[id];
 t.formation=[[.1,.5],[.23,.16],[.23,.84],[.41,.28],[.41,.72]];
-// Bij vijf schijven dicht op elkaar hebben dezelfde vrije plaatsen voor
-// verschillende namen de voorkeur. Controleer ook dit geldige patroon.
+// In een krappe hoek moeten alle nummers leesbaar en afzonderlijk te kiezen zijn.
 if(id==='c16'){
  t.formation=[[.394264,.09],[.412195,.258378],[.292164,.377247],[.294594,.09],[.302219,.207106]];
  ['Robin van der Langenaam','Jaap van der Groep','Eva Klein','Thijs Stede','Jan Vandenberg'].forEach((name,i)=>t.roster[i].name=name);
@@ -61,19 +61,48 @@ def layout(p,shots,club):
             assert not any([data['over'],data['hidden'],data['small']]),(club,w,scale,data)
             if scale==2:
                 p.evaluate('normal()')
-        assert p.locator('#formation').evaluate("""b=>{
-          const rect=n=>n.getBoundingClientRect();
-          const dots=[...b.querySelectorAll('.formdot')].map(rect);
-          const labels=[...b.querySelectorAll('.tag345')].filter(e=>getComputedStyle(e).visibility==='visible').map(rect);
-          const turf=rect(b.querySelector('.turf345'));
-          return labels.length===5&&dots.length===5&&labels.every((a,i)=>
-            a.left>=turf.left&&a.right<=turf.right&&a.top>=turf.top&&a.bottom<=turf.bottom&&
-            labels.every((v,k)=>k===i||v.right<=a.left||v.left>=a.right||v.bottom<=a.top||v.top>=a.bottom)&&
-            dots.every(v=>{
-              const x=v.left+v.width/2,y=v.top+v.height/2;
-              return Math.hypot(Math.max(a.left-x,0,x-a.right),Math.max(a.top-y,0,y-a.bottom))>=v.width/2-.2;
-            }));
-        }"""),(club,w)
+        failures=p.locator('#coach22').evaluate(PITCH)
+        assert not failures,(club,w,failures)
+        if club=='c16' and w==320:
+            # De tien spelers van ADO maken de eerste rij werkelijk onzichtbaar.
+            # Tik ook de andere vier afzonderlijk aan in de drukke hoek.
+            roll=p.locator('.roll345')
+            old=roll.evaluate("""e=>{
+                e.scrollTop=e.scrollHeight;
+                const first=e.querySelector('.candidate345').getBoundingClientRect();
+                return [e.scrollTop,first.bottom-e.getBoundingClientRect().top];
+            }""")
+            assert old[1]<=0,('eerste speler staat nog in beeld',old)
+            touch=Touch(p)
+            top=p.locator('#formation').bounding_box()['y']
+            for i in [0,1,2,3,4,0]:
+                disc=p.locator(f'#formation [data-slot="{i}"]')
+                # De uitgebreide tikzones raken elkaar. Toets het resultaat
+                # van één aanraking precies in het midden, zonder hertikken.
+                if i==3:
+                    # Een rustige tik op nummer 88 mag geen sleep starten
+                    # en ook nummer 87 er vlak naast niet kiezen.
+                    touch.send('Start',center(disc))
+                    p.wait_for_timeout(250)
+                    expect(p.locator('.drag345')).to_have_count(0)
+                    touch.send('End')
+                else:
+                    p.touchscreen.tap(*center(disc))
+                check_pick(p,i,True)
+                assert abs(p.locator('#formation').bounding_box()['y']-top)<1
+                if i==3:
+                    expect(p.locator('#pick31 .focusDisc345')).to_have_text('88')
+                    p.locator('#pick31 button').tap()
+                    expect(p.locator('#sheetTitle49')).to_have_text('Thijs Stede')
+                    p.locator('.return345').tap()
+                    check_pick(p,i,True)
+                p.touchscreen.tap(*center(disc))
+                check_pick(p,i,False)
+            pos=roll.evaluate('e=>e.scrollTop')
+            assert pos<old[0]
+            print('ADO · eerste speler terug in beeld, lijst van',old[0],'naar',pos,'px',flush=True)
+            expect(p.locator('#cancel22')).to_be_disabled()
+            roll.evaluate('e=>e.scrollTop=0')
 
 def check_values(p,team,times):
     l=p.locator
@@ -87,7 +116,6 @@ def check_values(p,team,times):
             e.querySelector('.metric345').textContent,
             Number(e.querySelector('.person345').dataset.act.split(':')[1])])""")
         field=l('#formation .formdot').all_text_contents()
-        stats=l('#formation .metric345').all_text_contents()
         assert len(rows)==len(players)
         for i,(name,shirt,value,index) in enumerate(rows):
             player=players[index]
@@ -104,7 +132,12 @@ def check_values(p,team,times):
                 target=str(player[key])
             assert value==target,(name,key,value,target)
             if i<5:
-                assert field[i]==shirt and stats[i]==value
+                assert field[i]==shirt
+            if i==0:
+                # De kaart houdt de basisrating, ook bij een andere statistiek.
+                overall=(sum(player[k] for k in ['power','aim','mass','stamina'])+2)//4
+                expect(l('#pick31 button')).to_contain_text(player['name'])
+                expect(l('#pick31 .focusRating345 strong')).to_have_text(str(overall))
         assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
 
 def interactions(p,modal=False):
@@ -131,13 +164,13 @@ def interactions(p,modal=False):
     expect(l('#hint22')).to_contain_text('op plek')
     trial=state()
     assert trial[0][1]==before[0][5] and trial[0][5]==before[0][1] and trial[1]==before[1]
+    check_pick(p,1,False)
     l('#display345').select_option('power')
     for route in ['link','close','escape','history']:
+        target=l('#pick31 button') if route=='link' else row(1)
+        target.scroll_into_view_if_needed()
         prior=p.evaluate("()=>[scrollY,document.querySelector('.roll345').scrollTop,document.querySelector('#sheet').scrollTop]")
-        if route=='link':
-            l('#formation [data-person345="1"]').tap()
-        else:
-            row(1).tap()
+        target.tap()
         expect(l('#sheet .player12')).to_be_visible()
         expect(l('#sheetTitle49')).to_have_text(trial[0][1])
         if route=='link':
@@ -152,6 +185,7 @@ def interactions(p,modal=False):
         expect(l('#sheet .player12:visible')).to_have_count(0)
         expect(l('#display345')).to_have_value('power')
         assert state()==trial
+        check_pick(p,1,False)
         after=p.evaluate("()=>[scrollY,document.querySelector('.roll345').scrollTop,document.querySelector('#sheet').scrollTop]")
         assert after[:3 if modal else 2]==prior[:3 if modal else 2],(route,prior,after)
     undo(before)

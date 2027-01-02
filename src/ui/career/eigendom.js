@@ -175,7 +175,7 @@ async function ownerAction21(key,id){
  const q=modWorldDeals,z=q.owner21(w),a=w.teams[z.active],t=w.teams[ownerSelected21],get=id=>$('#own'+id+'21')?.value,num=id=>Number(get(id))/(['Bid','Payout','Funds','Salary','Transfer','Pay'].includes(id)?1000:1);
  let text='';
  if(['self','selfok','hire','dismiss','sell','bid','talk','takeover','transferControl','payout','dividend'].includes(key)&&await read('match/'+w.id)){ownerNote21='Rond eerst de lopende wedstrijd af.';render();return true}
- if(key==='show'){ownerSelected21=id;ownerCountry21=w.teams[id].country;go15('Eigendom','Aandelen');return true}
+ if(key==='show'){ownerSelected21=id;ownerCountry21=w.teams[id].country;goDetail347('Eigendom','Aandelen');return true}
  if(key==='invite'){ownerStaff21=id||'';coachView22.ask='';render();scrollTo(0,0);return true}
  if(key==='review22'){
   proposed22=null;

@@ -628,9 +628,9 @@ function bind27(w,parent,t,p,share,option,side,submit,blocked=false,quote=null){
  const planning=document.querySelector('#rentPlan42');
  const refundHint=document.querySelector('#refundHint49');
  refundHint.hidden=true;
- if(planning)planning.textContent='';
  el.closest('fieldset').disabled=!parent||!t;
  if(!parent||!t){
+  showPlan49(planning,'');
   el.onchange=field.oninput=null;output.textContent='Geen huurvoorstel beschikbaar.';submit.disabled=true;return;
  }
  const propose=custom=>modWorldLoans.offer27(w,parent,t,p,share,option,custom,side);
@@ -658,7 +658,7 @@ function bind27(w,parent,t,p,share,option,side,submit,blocked=false,quote=null){
   document.querySelector('#exitTerms42').hidden=must;
   const summary=document.querySelector('#loanpreview');
   if(summary)summary.textContent='';
-  if(planning)planning.textContent='';
+  let plan='';
   const info=output.nextElementSibling;
   if(mode&&info?.tagName==='SMALL')info.hidden=must;
   if(mode&&quote&&q.ok){
@@ -689,7 +689,7 @@ function bind27(w,parent,t,p,share,option,side,submit,blocked=false,quote=null){
      }
     }
     const decision=side===2&&q.blocked?'Minder uitzicht op minuten voor '+esc(q.blocked)+'.':side===1&&q.standby>0?'Bij uitval verlies je een beschikbare vervanger.':'';
-    planning.innerHTML='<div class="loanDecision42"><b>'+(q.goalChance49==null?modUiShared.minuteShare49(q.chance)+' speeltijd bij roulatie':
+    plan='<div class="loanDecision42"><b>'+(q.goalChance49==null?modUiShared.minuteShare49(q.chance)+' speeltijd bij roulatie':
      'Staf verwacht '+modUiShared.minuteShare49(q.goalChance49)+' van de inzetbare minuten in officiële duels')+'</b><small>Eigen loonlast tot teruggave of overname '+cash(totalWage)+
       '. '+outlook+gap+next+' '+decision+'</small></div>'+
       (side===1?pausedPact49(w,parent,p):'')+
@@ -711,6 +711,7 @@ function bind27(w,parent,t,p,share,option,side,submit,blocked=false,quote=null){
      (side===2&&option&&agreed17?'Bij koop zonder extra tekengeld · '+modUiShared.quantity(agreed17.years,'seizoen','seizoenen')+' als '+roles17[agreed17.role]+' voor '+cash(agreed17.weekly)+'/wk.':'');
    }
   }
+  showPlan49(planning,plan);
   const history=initial.count?'Eerdere huurervaring van '+parent.name+' met '+t.name+' · '+(initial.trust>.08?'positief':initial.trust<-.08?'negatief':'gemengd')+' ('+initial.count+'). ':'';
   output.textContent=history+(q.ok?(q.detail||'De andere club kan met deze afspraken instemmen.'):q.reason);
   output.classList.toggle('warning17',!q.ok);submit.disabled=blocked||!q.ok;
@@ -726,7 +727,8 @@ function bind27(w,parent,t,p,share,option,side,submit,blocked=false,quote=null){
   if(must){if(!el.disabled)el.dataset.was=el.value;el.value='0'}
   else if(el.disabled)el.value=el.dataset.was||'0';
   el.disabled=must;
-  for(const entry of document.querySelectorAll('#exitTerms42 select,#buyTerms42 select,#games42,#penalty42'))entry.onchange=entry.oninput=update;
+  for(const entry of document.querySelectorAll('#exitTerms42 select,#buyTerms42 select'))entry.onchange=update;
+  for(const entry of document.querySelectorAll('#games42,#penalty42'))entry.oninput=update;
  }
  el.onchange=field.oninput=update;update();
 }

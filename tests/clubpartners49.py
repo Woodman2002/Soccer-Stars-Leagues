@@ -69,7 +69,7 @@ def check(browser,folder,invitation):
         pair=first['partners49']['pairs'][key]
         if invitation: assert pair['until']==2 and 'invite' not in pair
         else: assert pair['invite']['from']=='c0' and pair['invite']['expires']==7
-        p.reload()
+        assert p.reload().from_service_worker
         p.locator('.hero31 [data-act^="load:"]').first.tap()
         expect(p.locator('.bar15')).to_contain_text('PSV')
         tap(p,'tab:Transfers')
@@ -84,9 +84,19 @@ def check(browser,folder,invitation):
         expect(panel).to_contain_text('Geen samenwerking')
         expect(panel.locator('[data-act$=":propose"]')).to_have_count(0)
         tap(p,'clubview:c3')
+        profile=p.locator('#sheet[open] .dossier345[data-club="c3"][data-tab="identity"]')
+        expect(profile).to_be_visible()
         tap(p,'clubpair49:c3')
         expect(panel).to_contain_text('Geen samenwerking')
+        # Het kruis in de onderliggende relatie keert terug naar het clubprofiel.
+        expect(p.locator('#sheet .sheetbody > .return345')).to_contain_text('Club · AZ')
         tap(p,'close')
+        expect(profile.locator('[data-act="clubpair49:c3"]')).to_be_focused()
+        p.locator('#sheet .backClub345').tap()
+        expect(panel).to_contain_text('PSV en AZ')
+        expect(panel).to_contain_text('Geen samenwerking')
+        tap(p,'close')
+        expect(p.locator('#sheet')).to_be_hidden()
         tap(p,'tab:Overzicht')
         last=export(p,folder/'laatste.json')
         assert cash=={k:v['cash'] for k,v in last['teams'].items()}

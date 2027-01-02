@@ -237,8 +237,15 @@ def board(p,key,z,w,folder,images):
         staff=p.locator('.pages15 [data-act="go15:Eigendom:Staf"]')
         expect(staff).to_be_visible()
         shot(p,images,'dubbele-rol',staff)
-        old=p.evaluate('scrollY')
+        # A tap can first scroll a partially visible button into view. Capture
+        # the actual departure position, with or without a centred screenshot.
+        staff.evaluate("""e=>{
+          window.staffScroll346=null;
+          e.addEventListener('pointerdown',()=>{window.staffScroll346=scrollY},{once:true});
+        }""")
         staff.tap()
+        old=p.evaluate('window.staffScroll346')
+        assert old is not None
         expect(p.locator('.cmHead22')).to_contain_text(t['boss20']['name'])
         expect(p.locator('.cmGrid22')).to_be_visible()
         expect(p.locator('[data-act="own21:hire"],[data-act="own21:selfok"]')).to_have_count(0)
@@ -246,7 +253,9 @@ def board(p,key,z,w,folder,images):
         expect(staff).to_be_visible()
         expect(p.locator('.pages15')).to_contain_text('eigenaar en trainer van dezelfde club')
         expect(p.locator('.cmGrid22,.coachVacancy49')).to_have_count(0)
-        assert abs(p.evaluate('scrollY')-old)<=2
+        restored=p.evaluate('scrollY')
+        print('Trainersmarkt · scroll bij aanraken en na terugkeer',old,restored,flush=True)
+        assert restored==old,(old,restored)
         expect(p.locator('[data-act^="ct34:apply:"],[data-act^="ct34:interest:"]')).to_have_count(0)
     else:
         tap(p,'career21:ask:mandate')

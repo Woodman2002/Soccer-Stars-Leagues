@@ -18,13 +18,29 @@ from mobile import act,begin_match,match_record,pitch,Touch
 # counters above the threshold, never export or record audio data.
 METER="""(() => {
  const paths=new WeakMap(),amps=new WeakMap(),meters=new Map();
+ // Keep timings separate from the frequency counters. Playback alone does
+ // not prove that the signal made it through its gain and the compressor.
+ const whistle={}, fetchClip=window.fetch, play=AudioBufferSourceNode.prototype.start;
+ const sinceRequest=()=>Math.round(performance.now()-whistle.request);
+ window.fetch=function(url,...args){
+  if(String(url).endsWith('/whistle.mp3'))whistle.request=performance.now();
+  return fetchClip.call(this,url,...args);
+ };
+ AudioBufferSourceNode.prototype.start=function(...args){
+  const result=play.apply(this,args);
+  if(paths.get(this.buffer)==='whistle'){
+   whistle.started=sinceRequest();
+   this.addEventListener('ended',()=>{whistle.ended=sinceRequest()},{once:true});
+  }
+  return result;
+ };
  const bytes=Response.prototype.arrayBuffer, decode=BaseAudioContext.prototype.decodeAudioData;
  Response.prototype.arrayBuffer=async function(...args) {
   const b=await bytes.apply(this,args); if(this.url.endsWith(".mp3"))paths.set(b,this.url.split('/').pop().split('.')[0]);return b;
  };
  BaseAudioContext.prototype.decodeAudioData=function(data,...args) {
   const k=paths.get(data), p=decode.call(this,data,...args);
-  if(k)p.then(b=>paths.set(b,k),()=>{});
+  if(k)p.then(b=>{paths.set(b,k);if(k==='whistle')whistle.decoded=sinceRequest()},()=>{});
   return p;
  };
  const connect=AudioNode.prototype.connect, disconnect=AudioNode.prototype.disconnect;
@@ -51,10 +67,14 @@ METER="""(() => {
   ticks++;
   for(const {an,name} of meters.values()) {
    an.getFloatFrequencyData(bins);
-   if(bins.some(bin=>bin>-90))totals[name]=(totals[name]||0)+1;
+   if(bins.some(bin=>bin>-90)){
+    if(name==='whistle'&&whistle.firstSignal==null)whistle.firstSignal=sinceRequest();
+    totals[name]=(totals[name]||0)+1;
+   }
   }
  },15);
- window.probe={reset,read:()=>({ctx:master?.context.state||'none',
+ window.probe={reset,opening:()=>({decoded:whistle.decoded,started:whistle.started,
+  firstSignal:whistle.firstSignal,ended:whistle.ended}),read:()=>({ctx:master?.context.state||'none',
   output:master?.constructor.name||'none',elapsed:Math.round(((master?.context.currentTime||0)-time)*1000),ticks,totals})};
 })();"""
 beds={'bed','tribune','smallBed','fullBed'}
@@ -83,10 +103,14 @@ def run(p,switch):
         act(p,'close')
     begin_match(p,'local')
     p.wait_for_timeout(1450)
+    times=p.evaluate('probe.opening()')
+    print('Whistle ms from request',switch or 'normal',times,flush=True)
     if switch=='sound':
         silent(p)
     else:
         opening=phase(p,'kickoff')
+        assert times['decoded'] is not None, times
+        assert (times['started'] is not None)==(switch!='effects'), times
         assert bool(opening & beds)==(switch!='terrace'), opening
         assert ('whistle' in opening)==(switch!='effects'), opening
     act(p,'pause')

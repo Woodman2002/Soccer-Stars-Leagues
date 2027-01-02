@@ -19,6 +19,7 @@ from coach_upgrade import install,export,ZIP
 from facilities import load,tap
 from trainer346 import fixture
 from mobile import Touch,center,match_record
+from tactiek346 import PITCH
 from terugroute49 import finish,android,snap,position,restored
 
 FORM='Tegen Roda'
@@ -164,6 +165,8 @@ def matchday(p,folder,w,f,photo):
     root=get('#sheet #coach22')
     root.locator(f'#choices22 [data-layout="{FORM}"]').tap()
     assert team(root)[:5]==players and points(root)==design
+    failures=root.evaluate(PITCH)
+    assert not failures,('eenmalige opstelling', failures)
     root.locator('#display345').select_option('power')
     root.locator('#editTools17 [data-edit17=mirror]').tap()
     assert points(root)!=design

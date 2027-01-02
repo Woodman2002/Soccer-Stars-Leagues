@@ -32,57 +32,57 @@ public/ui/startup.js	8	event	.onclick=async()=>{try{const reg=await navigator.se
 public/ui/startup.js	21	event	.addEventListener('online',()=>{if(document.getElementById('startup'))location.reload()});
 public/ui/startup.js	23	event	.addEventListener('error',event=>{
 src/ui/accounts.js	19	venster	<details class="budget-sheet"'+(part?' data-plan-part="'+esc(part)+'"':'')+(id?' id="'+esc(id)+'"':'')+(o
-src/ui/accounts.js	95	venster	<details class="bankCalendar10"><summary>Betalen in '+seasons.length+(seasons.length===1?' termijn':' ter
-src/ui/accounts.js	117	venster	<details class="line44"'+(x.shortage||d.overdraft?' open':'')+'><summary>Rood staan · '+
-src/ui/accounts.js	125	venster	<details><summary>Rente en aflossing · '+contract16(w,year-w.year+1)+'</summary>'+
-src/ui/accounts.js	130	venster	<details'+(manage?' id="loanEntry44"':'')+'><summary>'+(d.limit?'Voorlopige limiet · '+cash(d.limit):'Gee
-src/ui/accounts.js	133	actie	<button data-money44="suggest" data-amount="'+advice.amount+'">Vul adviesbedrag in · '+cash(advice.amount
-src/ui/accounts.js	134	veld	<input id="biz9loan" type="number" inputmode="numeric" min="1000" step="1000" max="'+(1000*cap)+'" placeh
-src/ui/accounts.js	135	actie	<button data-act="fund9">Lening bekijken</button>':'')+
-src/ui/accounts.js	135	actie	data-act="fund9">Lening bekijken</button>':'')+
-src/ui/accounts.js	136	venster	<details><summary>Hoe rekent de bank?</summary>'+
-src/ui/accounts.js	171	venster	<details class="loanMath44"><summary>Hoe rekent de bank?</summary>'+
-src/ui/accounts.js	199	venster	confirm(facts.filter(Boolean).join('\n')+'\nToch akkoord gaan?');
-src/ui/accounts.js	305	actie	<button type="button" class="primary" data-act="go15:Bestuur:Overleg">Naar overleg zonder te tekenen</but
-src/ui/accounts.js	305	actie	data-act="go15:Bestuur:Overleg">Naar overleg zonder te tekenen</button></aside>';
-src/ui/accounts.js	415	actie	<button data-act="advies49:'+esc(club)+':'+(chosen?'uit':x.id)+'">'+
-src/ui/accounts.js	415	actie	data-act="advies49:'+esc(club)+':'+(chosen?'uit':x.id)+'">'+
-src/ui/accounts.js	419	actie	<button class="primary" data-act="sponsor42:sign:'+x.id+'">Tekenen voor '+cash(x.guarantee)+' vast</butto
-src/ui/accounts.js	419	actie	data-act="sponsor42:sign:'+x.id+'">Tekenen voor '+cash(x.guarantee)+' vast</button>'+
-src/ui/accounts.js	420	veld	<input type="number" min="1" max="100" inputmode="numeric" id="askSponsor42-'+x.id+'" value="5" data-base
-src/ui/accounts.js	421	actie	<button data-act="sponsor42:ask:'+x.id+'">Onderhandelen</button><output id="askValue-'+x.id+'"></output><
-src/ui/accounts.js	421	actie	data-act="sponsor42:ask:'+x.id+'">Onderhandelen</button><output id="askValue-'+x.id+'"></output></div>')+
-src/ui/accounts.js	444	actie	<button data-act="sponsor42:'+(delegated?'revoke':'delegate')+':'+esc(t.id)+'">'+
-src/ui/accounts.js	444	actie	data-act="sponsor42:'+(delegated?'revoke':'delegate')+':'+esc(t.id)+'">'+
-src/ui/accounts.js	465	actie	<button class="primary" data-act="sponsor42:search">Laat voorstellen ophalen</button>'+end;
-src/ui/accounts.js	465	actie	data-act="sponsor42:search">Laat voorstellen ophalen</button>'+end;
-src/ui/accounts.js	472	veld	<input type="number" inputmode="numeric" id="biz9'+key+'" value="'+s[key]+'" min="'+min+'" '+(lock?'disab
-src/ui/accounts.js	474	veld	<select id="biz9premium">'+[0,15,30].map(n=>'<option value="'+n+'" '+(n===(s.premium||0)?'selected':'')+'
-src/ui/accounts.js	480	veld	<select id="activity42">'+Object.entries(modWorldFinance.sales42).map(([k,v])=>'<option value="'+k+'" '+(
-src/ui/accounts.js	481	veld	<input type="number" id="fiscal42" inputmode="numeric" min="0" max="100" value="'+Math.round(100*risk)+'"
-src/ui/accounts.js	485	actie	<button class="primary" data-act="business9">Bewaar prijzen en beleid</button>':trainer31(w,t)?
-src/ui/accounts.js	485	actie	data-act="business9">Bewaar prijzen en beleid</button>':trainer31(w,t)?
-src/ui/accounts.js	622	veld	<select data-change42>'+
-src/ui/accounts.js	625	veld	<input data-spend42 type="number" inputmode="numeric" min="0" value="0"></label></div>'+
-src/ui/accounts.js	626	veld	<input type="checkbox" data-keep42="'+(52*modCorePlayers.wage(x))+'"><span>'+
-src/ui/accounts.js	634	event	.oninput=()=>showSponsorRequest(field);showSponsorRequest(field);
-src/ui/accounts.js	637	event	.oninput=()=>{
-src/ui/accounts.js	638	actie	data-act="fund9"]');
-src/ui/accounts.js	642	event	.onclick=()=>{
-src/ui/accounts.js	676	event	.oninput=group.onchange=update;update();
-src/ui/accounts.js	676	event	.onchange=update;update();
-src/ui/accounts.js	698	event	.oninput=lab.onchange=update;update();
-src/ui/accounts.js	698	event	.onchange=update;update();
-src/ui/accounts.js	726	actie	<button data-act="media44:yes:'+key+'">Teken voor '+cash(a.advance)+'</button><button data-act="media44:n
-src/ui/accounts.js	726	actie	data-act="media44:yes:'+key+'">Teken voor '+cash(a.advance)+'</button><button data-act="media44:no:'+key+
-src/ui/accounts.js	726	actie	<button data-act="media44:no:'+key+'">Afwijzen</button></div>':'')+
-src/ui/accounts.js	726	actie	data-act="media44:no:'+key+'">Afwijzen</button></div>':'')+
-src/ui/accounts.js	727	venster	<details id="compare44" class="budget-sheet"><summary>'+(offered?'Vergelijk met lenen':'Afspraak en berek
-src/ui/accounts.js	749	actie	<button data-money44="loanEntry44">Bekijk zelf een lening</button>':'')+
-src/ui/accounts.js	768	venster	<details><summary>Hoe verandert het bedrag?</summary><p>Je eigen publiek en de sterkte van de divisie bep
-src/ui/accounts.js	880	actie	btn('toezicht11:club:'+esc(team.id),'Openbaar clubrapport');
-src/ui/accounts.js	919	actie	<button class="cash-rank" data-act="clubpage:'+esc(t.id)+':money">'+crest(t)+'<span>'+esc(t.name)+'</span
-src/ui/accounts.js	919	actie	data-act="clubpage:'+esc(t.id)+':money">'+crest(t)+'<span>'+esc(t.name)+'</span><b class="'+(t.cash<0?'mi
+src/ui/accounts.js	144	venster	<details class="bankCalendar10"><summary>Betalen in '+seasons.length+(seasons.length===1?' termijn':' ter
+src/ui/accounts.js	166	venster	<details class="line44"'+(x.shortage||d.overdraft?' open':'')+'><summary>Rood staan · '+
+src/ui/accounts.js	174	venster	<details><summary>Rente en aflossing · '+contract16(w,year-w.year+1)+'</summary>'+
+src/ui/accounts.js	179	venster	<details'+(manage?' id="loanEntry44"':'')+'><summary>'+(d.limit?'Voorlopige limiet · '+cash(d.limit):'Gee
+src/ui/accounts.js	182	actie	<button data-money44="suggest" data-amount="'+advice.amount+'">Vul adviesbedrag in · '+cash(advice.amount
+src/ui/accounts.js	183	veld	<input id="biz9loan" type="number" inputmode="numeric" min="1000" step="1000" max="'+(1000*cap)+'" placeh
+src/ui/accounts.js	184	actie	<button data-act="fund9">Lening bekijken</button>':'')+
+src/ui/accounts.js	184	actie	data-act="fund9">Lening bekijken</button>':'')+
+src/ui/accounts.js	185	venster	<details><summary>Hoe rekent de bank?</summary>'+
+src/ui/accounts.js	220	venster	<details class="loanMath44"><summary>Hoe rekent de bank?</summary>'+
+src/ui/accounts.js	248	venster	confirm(facts.filter(Boolean).join('\n')+'\nToch akkoord gaan?');
+src/ui/accounts.js	354	actie	<button type="button" class="primary" data-act="go15:Bestuur:Overleg">Naar overleg zonder te tekenen</but
+src/ui/accounts.js	354	actie	data-act="go15:Bestuur:Overleg">Naar overleg zonder te tekenen</button></aside>';
+src/ui/accounts.js	464	actie	<button data-act="advies49:'+esc(club)+':'+(chosen?'uit':x.id)+'">'+
+src/ui/accounts.js	464	actie	data-act="advies49:'+esc(club)+':'+(chosen?'uit':x.id)+'">'+
+src/ui/accounts.js	468	actie	<button class="primary" data-act="sponsor42:sign:'+x.id+'">Tekenen voor '+cash(x.guarantee)+' vast</butto
+src/ui/accounts.js	468	actie	data-act="sponsor42:sign:'+x.id+'">Tekenen voor '+cash(x.guarantee)+' vast</button>'+
+src/ui/accounts.js	469	veld	<input type="number" min="1" max="100" inputmode="numeric" id="askSponsor42-'+x.id+'" value="5" data-base
+src/ui/accounts.js	470	actie	<button data-act="sponsor42:ask:'+x.id+'">Onderhandelen</button><output id="askValue-'+x.id+'"></output><
+src/ui/accounts.js	470	actie	data-act="sponsor42:ask:'+x.id+'">Onderhandelen</button><output id="askValue-'+x.id+'"></output></div>')+
+src/ui/accounts.js	493	actie	<button data-act="sponsor42:'+(delegated?'revoke':'delegate')+':'+esc(t.id)+'">'+
+src/ui/accounts.js	493	actie	data-act="sponsor42:'+(delegated?'revoke':'delegate')+':'+esc(t.id)+'">'+
+src/ui/accounts.js	514	actie	<button class="primary" data-act="sponsor42:search">Laat voorstellen ophalen</button>'+end;
+src/ui/accounts.js	514	actie	data-act="sponsor42:search">Laat voorstellen ophalen</button>'+end;
+src/ui/accounts.js	521	veld	<input type="number" inputmode="numeric" id="biz9'+key+'" value="'+s[key]+'" min="'+min+'" '+(lock?'disab
+src/ui/accounts.js	523	veld	<select id="biz9premium">'+[0,15,30].map(n=>'<option value="'+n+'" '+(n===(s.premium||0)?'selected':'')+'
+src/ui/accounts.js	529	veld	<select id="activity42">'+Object.entries(modWorldFinance.sales42).map(([k,v])=>'<option value="'+k+'" '+(
+src/ui/accounts.js	530	veld	<input type="number" id="fiscal42" inputmode="numeric" min="0" max="100" value="'+Math.round(100*risk)+'"
+src/ui/accounts.js	534	actie	<button class="primary" data-act="business9">Bewaar prijzen en beleid</button>':trainer31(w,t)?
+src/ui/accounts.js	534	actie	data-act="business9">Bewaar prijzen en beleid</button>':trainer31(w,t)?
+src/ui/accounts.js	671	veld	<select data-change42>'+
+src/ui/accounts.js	674	veld	<input data-spend42 type="number" inputmode="numeric" min="0" value="0"></label></div>'+
+src/ui/accounts.js	675	veld	<input type="checkbox" data-keep42="'+(52*modCorePlayers.wage(x))+'"><span>'+
+src/ui/accounts.js	683	event	.oninput=()=>showSponsorRequest(field);showSponsorRequest(field);
+src/ui/accounts.js	686	event	.oninput=()=>{
+src/ui/accounts.js	687	actie	data-act="fund9"]');
+src/ui/accounts.js	691	event	.onclick=()=>{
+src/ui/accounts.js	725	event	.oninput=group.onchange=update;update();
+src/ui/accounts.js	725	event	.onchange=update;update();
+src/ui/accounts.js	747	event	.oninput=lab.onchange=update;update();
+src/ui/accounts.js	747	event	.onchange=update;update();
+src/ui/accounts.js	775	actie	<button data-act="media44:yes:'+key+'">Teken voor '+cash(a.advance)+'</button><button data-act="media44:n
+src/ui/accounts.js	775	actie	data-act="media44:yes:'+key+'">Teken voor '+cash(a.advance)+'</button><button data-act="media44:no:'+key+
+src/ui/accounts.js	775	actie	<button data-act="media44:no:'+key+'">Afwijzen</button></div>':'')+
+src/ui/accounts.js	775	actie	data-act="media44:no:'+key+'">Afwijzen</button></div>':'')+
+src/ui/accounts.js	776	venster	<details id="compare44" class="budget-sheet"><summary>'+(offered?'Vergelijk met lenen':'Afspraak en berek
+src/ui/accounts.js	798	actie	<button data-money44="loanEntry44">Bekijk zelf een lening</button>':'')+
+src/ui/accounts.js	817	venster	<details><summary>Hoe verandert het bedrag?</summary><p>Je eigen publiek en de sterkte van de divisie bep
+src/ui/accounts.js	929	actie	btn('toezicht11:club:'+esc(team.id),'Openbaar clubrapport');
+src/ui/accounts.js	968	actie	<button class="cash-rank" data-act="clubpage:'+esc(t.id)+':money">'+crest(t)+'<span>'+esc(t.name)+'</span
+src/ui/accounts.js	968	actie	data-act="clubpage:'+esc(t.id)+':money">'+crest(t)+'<span>'+esc(t.name)+'</span><b class="'+(t.cash<0?'mi
 src/ui/analysis.js	36	venster	<details class="fold29 pairHelp49"><summary>Hoe berekenen we het totaal?</summary>'+
 src/ui/analysis.js	60	venster	modal('Wedstrijdanalyse',score+comparison(a.name,b.name,rows)+'<small>Gemiddelden van de spelers op het v
 src/ui/analysis.js	110	venster	<details><summary>Vergelijk met je selectie'+(tracked.length?' of verlanglijst':'')+'</summary><label>Ver
@@ -256,199 +256,205 @@ src/ui/career/aandelen.js	236	venster	toast('Vul een hele inleg vanaf '+cash(cos
 src/ui/career/aandelen.js	240	venster	toast('Spaardoel bewaard · '+cash(n));return true
 src/ui/career/aandelen.js	245	event	.oninput=()=>input.setCustomValidity('')}
 src/ui/career/aandelen.js	263	venster	toast(key==='clear'?'Spaardoel gewist':'Spaardoel bewaard');return true;
-src/ui/career/acties.js	32	actie	data-act="renew:'+index+'"]')||body.querySelector('.morePlayer49'))?.focus({preventScroll:true});
-src/ui/career/acties.js	39	venster	modal('Vergelijk spelers',modUiStatistics.players23(w));
-src/ui/career/acties.js	40	venster	modal('Wedstrijdanalyse',(!w.custom?modUiShared.btn('players23','Vergelijk spelers','a21-film'):'')+modUi
-src/ui/career/acties.js	40	actie	btn('players23','Vergelijk spelers','a21-film'):'')+modUiStatistics.archive23(w));
-src/ui/career/acties.js	48	venster	toast('Je hebt geen zeggenschap meer over deze club.');return true;
-src/ui/career/acties.js	66	venster	toast('Dit verslag is niet beschikbaar.');
-src/ui/career/acties.js	90	actie	data-act="cplay"]');
-src/ui/career/acties.js	106	venster	toast(v==='allow'?'Alleen eigen jeugdcontracten gedelegeerd':'Je beslist weer zelf over elk jeugdcontract
-src/ui/career/acties.js	115	venster	toast('Dit bod is vervallen.');return true}
-src/ui/career/acties.js	136	venster	toast('Dit is een sportieve keuze van de aangestelde trainer.');return true;
-src/ui/career/acties.js	157	venster	toast('Rond je lopende wedstrijd eerst af.');return true}
-src/ui/career/acties.js	169	venster	toast('Wis eerst één van de twee spelers.');return true}
-src/ui/career/acties.js	174	venster	toast(old?'Uit vergelijking verwijderd.':'Toegevoegd. Kies een tweede speler.');return true
-src/ui/career/acties.js	183	venster	modal('Onvoldoende spelers',shortText14(f,missing)+'<div class="actions">'+btn('close','Terug')+btn('csim
-src/ui/career/acties.js	183	actie	btn('close','Terug')+btn('csim','Reglement toepassen','primary')+'</div>');
-src/ui/career/acties.js	183	actie	btn('csim','Reglement toepassen','primary')+'</div>');
-src/ui/career/acties.js	196	venster	toast('Kies een veelvoud van € 1.000 binnen de kredietruimte.');return true}
-src/ui/career/acties.js	197	venster	modal('Lening controleren',authority49(t)+review+'<div class="actions">'+(q.serviceable?btn('fund9:confir
-src/ui/career/acties.js	197	actie	btn('fund9:confirm:'+n,'Lening afsluiten','primary'):'')+btn('close','Terug')+'</div>');
-src/ui/career/acties.js	197	actie	btn('close','Terug')+'</div>');
-src/ui/career/acties.js	205	venster	toast('De club of de leenvoorwaarden zijn gewijzigd. Bekijk de lening opnieuw.');return true
-src/ui/career/acties.js	212	venster	confirm(question))return true;
-src/ui/career/acties.js	213	venster	toast('De aanbieding is niet meer geldig.');return true}
-src/ui/career/acties.js	214	venster	toast(yes?'Verkoop van mediarechten bevestigd.':'Bod afgewezen.');
-src/ui/career/acties.js	221	venster	toast(msg);
-src/ui/career/acties.js	230	venster	toast(msg);
-src/ui/career/acties.js	234	venster	confirm(offer.name+' tekenen voor dit seizoen? Vast '+cash(offer.guarantee)+'. Andere voorstellen vervall
-src/ui/career/acties.js	237	venster	toast(msg);
-src/ui/career/acties.js	241	venster	toast(msg);return true
-src/ui/career/acties.js	244	venster	modal('Trainersgegevens',modUiCoachRecord.editor(w));return true}
-src/ui/career/acties.js	247	venster	toast('Vul een naam in met letters en kies een land.');return true
-src/ui/career/acties.js	249	venster	toast('Trainersgegevens opgeslagen.');
-src/ui/career/acties.js	279	venster	modal(k==='hall32'?'Erelijst':k==='case32'?'Prijzen · '+(w.hall32.names[v]||'Speler'):'Trainersprofiel',(
-src/ui/career/acties.js	279	actie	<button class="back26 tiny">‹ Terug</button>':'')+body);
-src/ui/career/acties.js	280	event	.onclick=back;
-src/ui/career/acties.js	296	venster	toast('Dit gesprek is niet meer beschikbaar.');return true;
-src/ui/career/acties.js	308	venster	toast('Dit voorstel is niet meer open.');return true}
-src/ui/career/acties.js	310	venster	toast('Voorstel voor een voorcontract ingetrokken.')}finally{submitting29=false}
-src/ui/career/acties.js	317	venster	toast('Het voorstel is verlopen.');
-src/ui/career/acties.js	328	venster	confirm('Opdracht stoppen? Je krijgt geen rapport.'+
-src/ui/career/acties.js	330	venster	toast('Opdracht gestopt. Reiskosten blijven betaald.')}
-src/ui/career/acties.js	337	venster	toast('Deze cluboptie is niet meer beschikbaar.');return true}
-src/ui/career/acties.js	339	venster	toast(result.reason);return true}
-src/ui/career/acties.js	349	venster	modal('Zelf vertrekken?', '<section class="quit49">'+quiet('Je stopt na dit seizoen als trainer van '+me(
-src/ui/career/acties.js	351	actie	btn('close','Terug')+btn('quit20:confirm49:'+w.club,'Vertrek bevestigen','primary')+'</div></section>');
-src/ui/career/acties.js	351	actie	btn('quit20:confirm49:'+w.club,'Vertrek bevestigen','primary')+'</div></section>');
-src/ui/career/acties.js	365	venster	toast('Je hebt nog geen club.');return true}
-src/ui/career/acties.js	394	venster	toast('Valt in de seizoenspauze. De leeftijd wordt automatisch bijgewerkt.');return true;
-src/ui/career/acties.js	446	venster	toast('Dit bod is vervallen.');
-src/ui/career/acties.js	458	venster	toast('Gebruik een bedrag in hele duizenden euro’s, bijvoorbeeld € 800.000.');
-src/ui/career/acties.js	469	venster	modal(modUiDesk.category(item.msg,item),letter(w,item));return true;
-src/ui/career/acties.js	483	venster	modal(team.name,squadTable(w,team,id,dir)+btn('clubpage:'+v+':squad','Clubprofiel'));return true;
-src/ui/career/acties.js	483	actie	btn('clubpage:'+v+':squad','Clubprofiel'));return true;
-src/ui/career/acties.js	489	venster	toast('Deze wedstrijd staat niet meer op het programma.');
-src/ui/career/acties.js	559	actie	btn(other?'office42:Selectie:Planning':'go15:Selectie:Planning','Bekijk planning · '+(other?'eigenaar':'t
-src/ui/career/acties.js	566	venster	modal(concerns.length?'Deelname in gevaar':'Laatste dag om te reageren',
-src/ui/career/acties.js	567	actie	btn('go15:Kalender:Agenda','Terug naar de agenda','tiny'):btn('close','Annuleren','tiny')):'')+
-src/ui/career/acties.js	567	actie	btn('close','Annuleren','tiny')):'')+
-src/ui/career/acties.js	570	actie	btn((club===property?.id?'office42:Jeugd:':'academy14:inspect:')+p.id,'Voorstel bekijken · '+esc(name(clu
-src/ui/career/acties.js	574	actie	btn(calendarReplyRoute(x),title);
-src/ui/career/acties.js	576	actie	btn('sparOffer:'+esc(x.club),'Tegenvoorstel van '+esc(name(x.club))+' bekijken')).join('')+
-src/ui/career/acties.js	577	actie	btn((w.unemployed20||o.from!==w.club?'office42:Transfers:':'go15:Transfers:')+'Internationaal',
-src/ui/career/acties.js	580	actie	btn('openbids','Ontvangen · '+received29,'primary'):'')+
-src/ui/career/acties.js	581	actie	btn('openbids:counter','Tegenbod · '+replies29,'primary'):'')+'</div>':'')+
-src/ui/career/acties.js	583	actie	btn('office42:Transfers:Ontvangen','Ontvangen · '+received,'primary'):'')+
-src/ui/career/acties.js	584	actie	btn('office42:Transfers:Tegenbod','Tegenbod · '+counters,'primary'):'')+'</div>':'')+
-src/ui/career/acties.js	585	actie	btn('expire21:'+action,concerns.length?(count?'Laten verlopen en doorgaan':'Toch doorgaan'):count===2?'Be
-src/ui/career/acties.js	605	actie	data-act="arrive:'+target+'"]'))return true;
-src/ui/career/acties.js	618	venster	toast(reached?'Datum bereikt · '+when:when+' · '+reason);
-src/ui/career/acties.js	623	venster	modal('Wedstrijdselecties',lineupNames.map((title,i)=>{
-src/ui/career/acties.js	625	actie	btn('uselineup:'+i,'Opstellen','primary'):'')+btn('storelineup:'+i,stored?'Huidige basis overnemen':'Huid
-src/ui/career/acties.js	625	actie	btn('storelineup:'+i,stored?'Huidige basis overnemen':'Huidige basis bewaren')+'</div></section>';
-src/ui/career/acties.js	628	venster	toast('Spelers en formatie bewaard')}return careerAction('lineups')}
-src/ui/career/acties.js	631	venster	toast('Wedstrijdselectie opgesteld');
-src/ui/career/acties.js	677	actie	data-act="'+action+'"]');
-src/ui/career/acties.js	688	actie	data-act="showfilters"]').setAttribute('aria-expanded',String(!x.hidden));
-src/ui/career/acties.js	697	actie	data-act="showfilters"]').setAttribute('aria-expanded','true');
-src/ui/career/acties.js	716	venster	toast(v==='yes'?'Oefenduel tegen '+name(invitation.club)+' ingepland op '+dateLabel(w,invitation.day)+'.'
-src/ui/career/acties.js	717	venster	toast('Deze datum is niet meer beschikbaar');
-src/ui/career/acties.js	723	venster	toast(msg);
-src/ui/career/acties.js	730	venster	modal(modUiGround.label35(v),modUiGround.supportSheet(w,team,v));
-src/ui/career/acties.js	732	venster	toast(modUiGround.label35(v)+' aangepast');
-src/ui/career/acties.js	744	venster	toast(modWorldCareer.calendarReplies(w).length||w.invitation?.until===w.day||w.friendlyRequests?.some(x=>
-src/ui/career/acties.js	766	venster	toast('Kies vijf inzetbare spelers');return true}
-src/ui/career/acties.js	774	venster	toast('Opslaan mislukt. De vorige vijf blijven staan.');return true;
-src/ui/career/acties.js	791	venster	toast('Er is nog geen tegenstander bekend.');return true}
-src/ui/career/acties.js	795	actie	btn('prep',modWorldCareer.shortage14(w,f)?'Bekijk spelerstekort':'Kies je vijf','primary'):'';
-src/ui/career/acties.js	796	actie	btn('archive23','Alle seizoenen'),reportLinks346());
-src/ui/career/acties.js	811	veld	<select id="inboxCount49">'+options([['all','Ongelezen dit seizoen'],['actions','Actie nodig']],
-src/ui/career/acties.js	814	venster	modal('Spelbeheer',modUiSaves.panel(base)+notice+figures+review+
-src/ui/career/acties.js	815	venster	<details id="manual49" class="fold12"><summary>Spelregels en uitleg · versie '+modUiLanding.version+'</su
-src/ui/career/acties.js	817	venster	<details id="controls49" class="fold12"><summary>Geluid en bediening</summary>'+
-src/ui/career/acties.js	819	veld	<select id="careerlength">'+options([['6','1 minuut'],['10','2 minuten'],['16','3 minuten'],['20','4 minu
-src/ui/career/acties.js	820	veld	<select id="exact">'+options([['fast','Compact'],['league','Eigen competitie uitgebreid'],['exact','Alles
-src/ui/career/acties.js	821	venster	<details class="fold12"><summary>Wat verandert er per keuze?</summary><p>Je kunt bij elke keuze de cijfer
-src/ui/career/acties.js	825	actie	btn('setworld','Bewaren','primary')+'</div>');
-src/ui/career/acties.js	828	event	.onchange=()=>{
-src/ui/career/acties.js	851	venster	toast('Kies verschillende beschikbare spelers');return true}
-src/ui/career/acties.js	852	venster	toast('Interlandselectie opgeslagen');
-src/ui/career/acties.js	858	venster	toast('Deze oefeninterland is niet meer mogelijk.');return true}
-src/ui/career/acties.js	859	venster	toast(name(f.h)+' – '+name(f.a)+' staat in de kalender.');
-src/ui/career/acties.js	862	venster	toast('Deze afspraak staat al vast.');return true}
-src/ui/career/acties.js	863	venster	toast('Oefeninterland afgezegd.');
-src/ui/career/acties.js	869	venster	modal('Bondscoachfunctie',quiet(esc(active+' '+office))+
-src/ui/career/acties.js	870	veld	<select id="coach">'+options([['','Geen bondscoach'],...choices],w.coach||'')+'</select>')+
-src/ui/career/acties.js	872	actie	btn('setcoach','Bevestigen','primary')+btn('close','Annuleren','tiny'));
-src/ui/career/acties.js	872	actie	btn('close','Annuleren','tiny'));
-src/ui/career/acties.js	884	venster	modal(item.p.name,btn('contract27:'+item.p.id+':'+w.club,'Huurafspraken en contact','a21-film')+btn('stor
-src/ui/career/acties.js	884	actie	btn('contract27:'+item.p.id+':'+w.club,'Huurafspraken en contact','a21-film')+btn('story20:'+item.p.id,'L
-src/ui/career/acties.js	884	actie	btn('story20:'+item.p.id,'Loopbaan','tiny')+modUiPlayerProfile.season12(w,item.p)+(item.t.outside42?(item
-src/ui/career/acties.js	884	actie	btn('clubview:'+item.t.id,'Naar '+esc(item.t.name),'tiny')));
-src/ui/career/acties.js	895	venster	modal(title,quiet(esc(text))+empty15(players.map(({p,i})=>line15(esc(p.name),block?'Schema ›':'Bekijk ›',
-src/ui/career/acties.js	895	actie	line15(esc(p.name),block?'Schema ›':'Bekijk ›',
-src/ui/career/acties.js	902	venster	modal('Training · '+p.name,btn('training49','‹ Spelers','tiny')+course49(t,p,v));
-src/ui/career/acties.js	902	actie	btn('training49','‹ Spelers','tiny')+course49(t,p,v));
-src/ui/career/acties.js	911	veld	<select id="pos">'+options(places,v)+'</select>')+
-src/ui/career/acties.js	912	actie	btn('reorder:'+v,'Positie toewijzen','primary');
-src/ui/career/acties.js	917	actie	btn('renew:'+v,'Contract verlengen'):'')+
-src/ui/career/acties.js	918	actie	btn('extend20:'+p.id,'Cluboptie lichten (+1 jaar)'):'')+
-src/ui/career/acties.js	920	actie	btn('listplayer:'+p.id,modWorldListings.listing49(w,me(),p)?'Verkoopaanbod wijzigen':'Op transferlijst')+
-src/ui/career/acties.js	921	actie	btn('proposeExit:'+p.id,'Ontbinding bespreken'):'');
-src/ui/career/acties.js	922	venster	modal(p.name,(p.loan?btn('contract27:'+p.id+':'+w.club,'Huurafspraken en contact','a21-film'):'')+playerD
-src/ui/career/acties.js	922	actie	btn('contract27:'+p.id+':'+w.club,'Huurafspraken en contact','a21-film'):'')+playerDetails(p,w,null,{page
-src/ui/career/acties.js	932	venster	toast('Het schema is niet veranderd.');return true}
-src/ui/career/acties.js	933	venster	toast('Resterende sessies aangepast.');
-src/ui/career/acties.js	935	venster	toast('Zonder extra sessies is geen boeking nodig.');return true}
-src/ui/career/acties.js	937	venster	toast('Geen toestemming voor dit trainingsblok. Controleer het budget en de financiële beperkingen.');ret
-src/ui/career/acties.js	945	venster	toast('Open het actuele contract opnieuw.');return true
-src/ui/career/acties.js	950	venster	modal('Ontbinding controleren',exitReview(t,p,offer));
-src/ui/career/acties.js	951	actie	data-act="approveExit"]'),seen);
-src/ui/career/acties.js	956	venster	toast('Rond je lopende wedstrijd eerst af.');return true}
-src/ui/career/acties.js	958	venster	toast('De situatie is gewijzigd. Bespreek de voorwaarden opnieuw.');return true
-src/ui/career/acties.js	960	venster	toast(p.name+' is nu transfervrij.');return true
-src/ui/career/acties.js	966	venster	toast(p&&modWorldMarket.agreement14(w,p)?'De speler heeft al een overstap afgesproken.':'Je kunt dit cont
-src/ui/career/acties.js	969	venster	modal('Contract van '+p.name,'<div class="renew15">'+modUiTransferTerms.offerStart(w,p,w.club,authority49
-src/ui/career/acties.js	970	actie	btn('signrenew:'+p.id,'Contract aanbieden','primary wide')+'</div>');
-src/ui/career/acties.js	975	actie	line15('Verschil per week',(delta>0?'+ ':'')+cash(delta))+line15('Verschil per loonjaar',(delta>0?'+ ':''
-src/ui/career/acties.js	975	actie	line15('Verschil per loonjaar',(delta>0?'+ ':'')+cash(delta*52))+(modWorldDeals.due20(w,me())>0?line15('V
-src/ui/career/acties.js	975	actie	line15('Vaste transfertermijnen',cash(modWorldDeals.due20(w,me()))):'');
-src/ui/career/acties.js	980	event	.onclick=()=>{years.value=el.dataset.term;update($('#ask17')?.getAttribute('aria-pressed')==='true'&&!mod
-src/ui/career/acties.js	993	venster	toast('Contract verlengd t/m '+contract16(w,y)+(withdrawn?' · Verkoopaanbod ingetrokken':''));
-src/ui/career/acties.js	996	venster	toast('De overstap ligt al vast.');return true}
-src/ui/career/acties.js	1000	venster	modal(p.name+' aanbieden','<p>'+saleTerms14(w.club,p.id)+'</p>'+(listing?btn('unlist:'+v,'Van lijst halen
-src/ui/career/acties.js	1000	actie	btn('unlist:'+v,'Van lijst halen'):btn('close','Sluiten')));return true
-src/ui/career/acties.js	1000	actie	btn('close','Sluiten')));return true
-src/ui/career/acties.js	1007	venster	toast('Controleer de speler, de vraagprijs en de gekozen club.');return true
-src/ui/career/acties.js	1009	venster	toast(direct?'Besloten aanbod bewaard':'Speler op de transferlijst');
-src/ui/career/acties.js	1012	venster	toast('Dit aanbod is niet meer beschikbaar.');return true}
-src/ui/career/acties.js	1013	venster	toast('Aanbod ingetrokken');
-src/ui/career/acties.js	1037	venster	modal('Tegenprijs voor '+o.name,authority49()+futureOffer14(w.club,true)+
-src/ui/career/acties.js	1038	actie	line15('Bod van '+esc(name(o.buyer)),cash(o.price),o.sellOn?o.sellOn+'% van de doorverkoopwinst':'Zonder
-src/ui/career/acties.js	1039	veld	<input id="askprice" data-euros="1000" inputmode="numeric" data-min="'+(o.price+1)*1000+'" type="text" re
-src/ui/career/acties.js	1042	actie	btn('askincoming','Tegenprijs versturen','primary'));
-src/ui/career/acties.js	1043	actie	data-act="askincoming"]');
-src/ui/career/acties.js	1051	event	.oninput=preview;preview();
-src/ui/career/acties.js	1056	venster	toast('Kies een hoger bedrag vóór de deadline');return true}
-src/ui/career/acties.js	1057	venster	toast(w.news[0]?.msg||'Tegenvoorstel verwerkt')
-src/ui/career/acties.js	1064	venster	toast('Het gecontroleerde bod is niet meer geldig. Open de bieding opnieuw.');return true;
-src/ui/career/acties.js	1067	venster	toast(received.name+' · '+(modWorldMarket.deferred14(w,w.club)?'Vertrek vastgelegd':'Verkocht aan '+name(
-src/ui/career/acties.js	1071	venster	toast(low?'Deze reactie is niet meer mogelijk.':'Dit bod staat niet meer open.');return true}
-src/ui/career/acties.js	1077	venster	toast('Je kunt deze speler niet meer volgen.');return true}
-src/ui/career/acties.js	1085	venster	toast(active?'Van je verlanglijst gehaald.':'Bewaard in Transfers · Verlanglijst.');
-src/ui/career/acties.js	1094	venster	modal('Verhuur · '+p.name,authority49()+listing+quiet(w.finished||!windowOpen(w)?nextWindow14():'Nu niet
-src/ui/career/acties.js	1094	actie	btn('close','Sluiten'));
-src/ui/career/acties.js	1097	venster	modal('Verhuur · '+p.name,authority49()+marketClock14()+listing+loanControls+modUiTransferTerms.loanChoic
-src/ui/career/acties.js	1098	veld	<select id="loanclub"></select>')+modUiTransferTerms.inputs27(w)+btn('confirmloanout:'+v,'Verhuur bevesti
-src/ui/career/acties.js	1098	actie	btn('confirmloanout:'+v,'Verhuur bevestigen','primary')+foreignLoanButton44(me(),p));
-src/ui/career/acties.js	1115	event	.onchange=$('#saleoption').onchange=$('#loanclub').onchange=update;update();
-src/ui/career/acties.js	1115	event	.onchange=$('#loanclub').onchange=update;update();
-src/ui/career/acties.js	1115	event	.onchange=update;update();
-src/ui/career/acties.js	1120	venster	toast('De huurvoorwaarden zijn gewijzigd');return true}
-src/ui/career/acties.js	1125	venster	toast(terms?modWorldLoans.loanPermit11(w,me(),w.teams[v].roster.find(x=>x.id===id),terms).reason||'Geen a
-src/ui/career/acties.js	1128	venster	toast('Voorstel verstuurd · verwacht antwoord op '+dateLabel(w,pending.review49));
-src/ui/career/acties.js	1137	venster	toast(!modWorldMarket.canBuy14(w,v)?nextWindow14():'Controleer het budget, de selectieruimte en lopende b
-src/ui/career/acties.js	1144	venster	toast(o.name+' · bod verstuurd om '+clockText346());
-src/ui/career/acties.js	1145	venster	toast('Bod verstuurd · geldig t/m '+dateLabel(w,o.expires));
-src/ui/career/acties.js	1153	venster	toast('Het tegenvoorstel is niet meer beschikbaar.');return true;
-src/ui/career/acties.js	1159	venster	toast('Controleer de gemaakte afspraken, je budget en de termijn.');return true;
-src/ui/career/acties.js	1163	venster	modal('Tegenvoorstel · '+p.name,authority49()+
-src/ui/career/acties.js	1165	actie	btn('sendpackage34:'+p.id,'Wijziging bevestigen','primary wide'));
-src/ui/career/acties.js	1194	venster	modal('Tegenvoorstel aan '+o.name,authority49()+'<p>Jouw aanbod '+cash(o.week17)+' per week. Zijn zaakwaa
-src/ui/career/acties.js	1195	veld	<input id="pay29" type="text" required data-euros="1" inputmode="numeric" data-min="'+(Math.round(o.week1
-src/ui/career/acties.js	1196	actie	btn('sendpay29:'+v,'Voorstel laten beoordelen','primary'));
-src/ui/career/acties.js	1197	event	.oninput=()=>{
-src/ui/career/acties.js	1209	venster	toast('Controleer je loonruimte en de reactietermijn.');return true}
-src/ui/career/acties.js	1210	venster	toast(o.reason17||o.wait20||(o.future14?'Overstap vastgelegd':me().roster.some(x=>x.id===v)?'Contract get
-src/ui/career/acties.js	1212	venster	modal('Laatste tegenvoorstel',authority49()+futureOffer14(o.owner)+'<p>Jouw bod '+cash(o.bid)+' · vraagpr
-src/ui/career/acties.js	1212	veld	<input type="text" required id="revised" data-euros="1000" inputmode="numeric" value="'+Math.round((o.ask
-src/ui/career/acties.js	1212	actie	btn('finalbid:'+o.id,'Laatste bod versturen','primary'));
-src/ui/career/acties.js	1214	event	.oninput=()=>{modUiTransferTerms.showPlan49($('#contractPlan42'),modUiTransferTerms.counterPlan42(w,me(),
-src/ui/career/acties.js	1216	venster	toast('Bied in hele duizenden tussen je bod en de vraagprijs. Controleer ook budget en deadline.');return
-src/ui/career/acties.js	1216	venster	toast('Tegenvoorstel verstuurd om '+clockText346())}else feedback29(offer29)}
-src/ui/career/acties.js	1217	venster	toast(o?.reason17||'Controleer de deadline, selectieruimte en clubkas');if(o?.state!=='done')return true}
+src/ui/career/acties.js	10	event	.addEventListener('cancel',block);
+src/ui/career/acties.js	61	actie	data-act="renew:'+index+'"]')||body.querySelector('.morePlayer49'))?.focus({preventScroll:true});
+src/ui/career/acties.js	68	venster	modal('Vergelijk spelers',modUiStatistics.players23(w));
+src/ui/career/acties.js	69	venster	modal('Wedstrijdanalyse',(!w.custom?modUiShared.btn('players23','Vergelijk spelers','a21-film'):'')+modUi
+src/ui/career/acties.js	69	actie	btn('players23','Vergelijk spelers','a21-film'):'')+modUiStatistics.archive23(w));
+src/ui/career/acties.js	79	venster	confirm('Je verlaat de opstellingseditor. Je wijzigingen in de opstelling zijn nog niet opgeslagen. Toch
+src/ui/career/acties.js	82	venster	toast('Je hebt geen zeggenschap meer over deze club.');return true;
+src/ui/career/acties.js	100	venster	toast('Dit verslag is niet beschikbaar.');
+src/ui/career/acties.js	124	actie	data-act="cplay"]');
+src/ui/career/acties.js	140	venster	toast(v==='allow'?'Alleen eigen jeugdcontracten gedelegeerd':'Je beslist weer zelf over elk jeugdcontract
+src/ui/career/acties.js	149	venster	toast('Dit bod is vervallen.');return true}
+src/ui/career/acties.js	170	venster	toast('Dit is een sportieve keuze van de aangestelde trainer.');return true;
+src/ui/career/acties.js	193	venster	toast('Rond je lopende wedstrijd eerst af.');return true}
+src/ui/career/acties.js	205	venster	toast('Wis eerst één van de twee spelers.');return true}
+src/ui/career/acties.js	210	venster	toast(old?'Uit vergelijking verwijderd.':'Toegevoegd. Kies een tweede speler.');return true
+src/ui/career/acties.js	219	venster	modal('Onvoldoende spelers',shortText14(f,missing)+'<div class="actions">'+btn('close','Terug')+btn('csim
+src/ui/career/acties.js	219	actie	btn('close','Terug')+btn('csim','Reglement toepassen','primary')+'</div>');
+src/ui/career/acties.js	219	actie	btn('csim','Reglement toepassen','primary')+'</div>');
+src/ui/career/acties.js	232	venster	toast('Kies een veelvoud van € 1.000 binnen de kredietruimte.');return true}
+src/ui/career/acties.js	233	venster	modal('Lening controleren',authority49(t)+review+'<div class="actions">'+(q.serviceable?btn('fund9:confir
+src/ui/career/acties.js	233	actie	btn('fund9:confirm:'+n,'Lening afsluiten','primary'):'')+btn('close','Terug')+'</div>');
+src/ui/career/acties.js	233	actie	btn('close','Terug')+'</div>');
+src/ui/career/acties.js	241	venster	toast('De club of de leenvoorwaarden zijn gewijzigd. Bekijk de lening opnieuw.');return true
+src/ui/career/acties.js	248	venster	confirm(question))return true;
+src/ui/career/acties.js	249	venster	toast('De aanbieding is niet meer geldig.');return true}
+src/ui/career/acties.js	250	venster	toast(yes?'Verkoop van mediarechten bevestigd.':'Bod afgewezen.');
+src/ui/career/acties.js	257	venster	toast(msg);
+src/ui/career/acties.js	266	venster	toast(msg);
+src/ui/career/acties.js	270	venster	confirm(offer.name+' tekenen voor dit seizoen? Vast '+cash(offer.guarantee)+'. Andere voorstellen vervall
+src/ui/career/acties.js	273	venster	toast(msg);
+src/ui/career/acties.js	277	venster	toast(msg);return true
+src/ui/career/acties.js	280	venster	modal('Trainersgegevens',modUiCoachRecord.editor(w));return true}
+src/ui/career/acties.js	283	venster	toast('Vul een naam in met letters en kies een land.');return true
+src/ui/career/acties.js	285	venster	toast('Trainersgegevens opgeslagen.');
+src/ui/career/acties.js	315	venster	modal(k==='hall32'?'Erelijst':k==='case32'?'Prijzen · '+(w.hall32.names[v]||'Speler'):'Trainersprofiel',(
+src/ui/career/acties.js	315	actie	<button class="back26 tiny">‹ Terug</button>':'')+body);
+src/ui/career/acties.js	316	event	.onclick=back;
+src/ui/career/acties.js	333	venster	toast('Dit gesprek is niet meer beschikbaar.');return true;
+src/ui/career/acties.js	345	venster	toast('Dit voorstel is niet meer open.');return true}
+src/ui/career/acties.js	347	venster	toast('Voorstel voor een voorcontract ingetrokken.')}finally{submitting29=false}
+src/ui/career/acties.js	354	venster	toast('Het voorstel is verlopen.');
+src/ui/career/acties.js	365	venster	confirm('Opdracht stoppen? Je krijgt geen rapport.'+
+src/ui/career/acties.js	367	venster	toast('Opdracht gestopt. Reiskosten blijven betaald.')}
+src/ui/career/acties.js	374	venster	toast('Deze cluboptie is niet meer beschikbaar.');return true}
+src/ui/career/acties.js	376	venster	toast(result.reason);return true}
+src/ui/career/acties.js	387	venster	modal('Zelf vertrekken?', '<section class="quit49">'+quiet('Je stopt na dit seizoen als trainer van '+me(
+src/ui/career/acties.js	389	actie	btn('close','Terug')+btn('quit20:confirm49:'+w.club,'Vertrek bevestigen','primary')+'</div></section>');
+src/ui/career/acties.js	389	actie	btn('quit20:confirm49:'+w.club,'Vertrek bevestigen','primary')+'</div></section>');
+src/ui/career/acties.js	403	venster	toast('Je hebt nog geen club.');return true}
+src/ui/career/acties.js	434	venster	toast('Valt in de seizoenspauze. De leeftijd wordt automatisch bijgewerkt.');return true;
+src/ui/career/acties.js	486	venster	toast('Dit bod is vervallen.');
+src/ui/career/acties.js	501	venster	toast('Gebruik een bedrag in hele duizenden euro’s, bijvoorbeeld € 800.000.');
+src/ui/career/acties.js	512	venster	modal(modUiDesk.category(item.msg,item),letter(w,item));return true;
+src/ui/career/acties.js	526	venster	modal(team.name,squadTable(w,team,id,dir)+btn('clubpage:'+v+':squad','Clubprofiel'));return true;
+src/ui/career/acties.js	526	actie	btn('clubpage:'+v+':squad','Clubprofiel'));return true;
+src/ui/career/acties.js	532	venster	toast('Deze wedstrijd staat niet meer op het programma.');
+src/ui/career/acties.js	602	actie	btn(other?'office42:Selectie:Planning':'go15:Selectie:Planning','Bekijk planning · '+(other?'eigenaar':'t
+src/ui/career/acties.js	609	venster	modal(concerns.length?'Deelname in gevaar':'Laatste dag om te reageren',
+src/ui/career/acties.js	610	actie	btn('go15:Kalender:Agenda','Terug naar de agenda','tiny'):btn('close','Annuleren','tiny')):'')+
+src/ui/career/acties.js	610	actie	btn('close','Annuleren','tiny')):'')+
+src/ui/career/acties.js	613	actie	btn((club===property?.id?'office42:Jeugd:':'academy14:inspect:')+p.id,'Voorstel bekijken · '+esc(name(clu
+src/ui/career/acties.js	617	actie	btn(calendarReplyRoute(x),title);
+src/ui/career/acties.js	619	actie	btn('sparOffer:'+esc(x.club),'Tegenvoorstel van '+esc(name(x.club))+' bekijken')).join('')+
+src/ui/career/acties.js	620	actie	btn((w.unemployed20||o.from!==w.club?'office42:Transfers:':'go15:Transfers:')+'Internationaal',
+src/ui/career/acties.js	623	actie	btn('openbids','Ontvangen · '+received29,'primary'):'')+
+src/ui/career/acties.js	624	actie	btn('openbids:counter','Tegenbod · '+replies29,'primary'):'')+'</div>':'')+
+src/ui/career/acties.js	626	actie	btn('office42:Transfers:Ontvangen','Ontvangen · '+received,'primary'):'')+
+src/ui/career/acties.js	627	actie	btn('office42:Transfers:Tegenbod','Tegenbod · '+counters,'primary'):'')+'</div>':'')+
+src/ui/career/acties.js	628	actie	btn('expire21:'+action,concerns.length?(count?'Laten verlopen en doorgaan':'Toch doorgaan'):count===2?'Be
+src/ui/career/acties.js	648	actie	data-act="arrive:'+target+'"]'))return true;
+src/ui/career/acties.js	661	venster	toast(reached?'Datum bereikt · '+when:when+' · '+reason);
+src/ui/career/acties.js	666	venster	modal('Wedstrijdselecties',lineupNames.map((title,i)=>{
+src/ui/career/acties.js	668	actie	btn('uselineup:'+i,'Opstellen','primary'):'')+btn('storelineup:'+i,stored?'Huidige basis overnemen':'Huid
+src/ui/career/acties.js	668	actie	btn('storelineup:'+i,stored?'Huidige basis overnemen':'Huidige basis bewaren')+'</div></section>';
+src/ui/career/acties.js	671	venster	toast('Spelers en formatie bewaard')}return careerAction('lineups')}
+src/ui/career/acties.js	674	venster	toast('Wedstrijdselectie opgesteld');
+src/ui/career/acties.js	720	actie	data-act="'+action+'"]');
+src/ui/career/acties.js	731	actie	data-act="showfilters"]').setAttribute('aria-expanded',String(!x.hidden));
+src/ui/career/acties.js	740	actie	data-act="showfilters"]').setAttribute('aria-expanded','true');
+src/ui/career/acties.js	759	venster	toast(v==='yes'?'Oefenduel tegen '+name(invitation.club)+' ingepland op '+dateLabel(w,invitation.day)+'.'
+src/ui/career/acties.js	760	venster	toast('Deze datum is niet meer beschikbaar');
+src/ui/career/acties.js	766	venster	toast(msg);
+src/ui/career/acties.js	773	venster	modal(modUiGround.label35(v),modUiGround.supportSheet(w,team,v));
+src/ui/career/acties.js	775	venster	toast(modUiGround.label35(v)+' aangepast');
+src/ui/career/acties.js	787	venster	toast(modWorldCareer.calendarReplies(w).length||w.invitation?.until===w.day||w.friendlyRequests?.some(x=>
+src/ui/career/acties.js	809	venster	toast('Kies vijf inzetbare spelers');return true}
+src/ui/career/acties.js	817	venster	toast('Opslaan mislukt. De vorige vijf blijven staan.');return true;
+src/ui/career/acties.js	834	venster	toast('Er is nog geen tegenstander bekend.');return true}
+src/ui/career/acties.js	838	actie	btn('prep',modWorldCareer.shortage14(w,f)?'Bekijk spelerstekort':'Kies je vijf','primary'):'';
+src/ui/career/acties.js	839	actie	btn('archive23','Alle seizoenen'),reportLinks346());
+src/ui/career/acties.js	854	veld	<select id="inboxCount49">'+options([['all','Ongelezen dit seizoen'],['actions','Actie nodig']],
+src/ui/career/acties.js	857	venster	modal('Spelbeheer',modUiSaves.panel(base)+notice+figures+review+
+src/ui/career/acties.js	858	venster	<details id="manual49" class="fold12"><summary>Spelregels en uitleg · versie '+modUiLanding.version+'</su
+src/ui/career/acties.js	860	venster	<details id="controls49" class="fold12"><summary>Geluid en bediening</summary>'+
+src/ui/career/acties.js	862	veld	<select id="careerlength">'+options([['6','1 minuut'],['10','2 minuten'],['16','3 minuten'],['20','4 minu
+src/ui/career/acties.js	863	veld	<select id="exact">'+options([['fast','Compact'],['league','Eigen competitie uitgebreid'],['exact','Alles
+src/ui/career/acties.js	864	venster	<details class="fold12"><summary>Wat verandert er per keuze?</summary><p>Je kunt bij elke keuze de cijfer
+src/ui/career/acties.js	868	actie	btn('setworld','Bewaren','primary')+'</div>');
+src/ui/career/acties.js	871	event	.onchange=()=>{
+src/ui/career/acties.js	894	venster	toast('Kies verschillende beschikbare spelers');return true}
+src/ui/career/acties.js	895	venster	toast('Interlandselectie opgeslagen');
+src/ui/career/acties.js	901	venster	toast('Deze oefeninterland is niet meer mogelijk.');return true}
+src/ui/career/acties.js	902	venster	toast(name(f.h)+' – '+name(f.a)+' staat in de kalender.');
+src/ui/career/acties.js	905	venster	toast('Deze afspraak staat al vast.');return true}
+src/ui/career/acties.js	906	venster	toast('Oefeninterland afgezegd.');
+src/ui/career/acties.js	912	venster	modal('Bondscoachfunctie',quiet(esc(active+' '+office))+
+src/ui/career/acties.js	913	veld	<select id="coach">'+options([['','Geen bondscoach'],...choices],w.coach||'')+'</select>')+
+src/ui/career/acties.js	915	actie	btn('setcoach','Bevestigen','primary')+btn('close','Annuleren','tiny'));
+src/ui/career/acties.js	915	actie	btn('close','Annuleren','tiny'));
+src/ui/career/acties.js	927	venster	modal(item.p.name,btn('contract27:'+item.p.id+':'+w.club,'Huurafspraken en contact','a21-film')+btn('stor
+src/ui/career/acties.js	927	actie	btn('contract27:'+item.p.id+':'+w.club,'Huurafspraken en contact','a21-film')+btn('story20:'+item.p.id,'L
+src/ui/career/acties.js	927	actie	btn('story20:'+item.p.id,'Loopbaan','tiny')+modUiPlayerProfile.season12(w,item.p)+(item.t.outside42?(item
+src/ui/career/acties.js	927	actie	btn('clubview:'+item.t.id,'Naar '+esc(item.t.name),'tiny')));
+src/ui/career/acties.js	938	venster	modal(title,quiet(esc(text))+empty15(players.map(({p,i})=>line15(esc(p.name),block?'Schema ›':'Bekijk ›',
+src/ui/career/acties.js	938	actie	line15(esc(p.name),block?'Schema ›':'Bekijk ›',
+src/ui/career/acties.js	945	venster	modal('Training · '+p.name,btn('training49','‹ Spelers','tiny')+course49(t,p,v));
+src/ui/career/acties.js	945	actie	btn('training49','‹ Spelers','tiny')+course49(t,p,v));
+src/ui/career/acties.js	954	veld	<select id="pos">'+options(places,v)+'</select>')+
+src/ui/career/acties.js	955	actie	btn('reorder:'+v,'Positie toewijzen','primary');
+src/ui/career/acties.js	960	actie	btn('renew:'+v,'Contract verlengen'):'')+
+src/ui/career/acties.js	961	actie	btn('extend20:'+p.id,'Cluboptie lichten (+1 jaar)'):'')+
+src/ui/career/acties.js	963	actie	btn('listplayer:'+p.id,modWorldListings.listing49(w,me(),p)?'Verkoopaanbod wijzigen':'Op transferlijst')+
+src/ui/career/acties.js	964	actie	btn('proposeExit:'+p.id,'Ontbinding bespreken'):'');
+src/ui/career/acties.js	965	venster	modal(p.name,(p.loan?btn('contract27:'+p.id+':'+w.club,'Huurafspraken en contact','a21-film'):'')+playerD
+src/ui/career/acties.js	965	actie	btn('contract27:'+p.id+':'+w.club,'Huurafspraken en contact','a21-film'):'')+playerDetails(p,w,null,{page
+src/ui/career/acties.js	975	venster	toast('Het schema is niet veranderd.');return true}
+src/ui/career/acties.js	976	venster	toast('Resterende sessies aangepast.');
+src/ui/career/acties.js	978	venster	toast('Zonder extra sessies is geen boeking nodig.');return true}
+src/ui/career/acties.js	980	venster	toast('Geen toestemming voor dit trainingsblok. Controleer het budget en de financiële beperkingen.');ret
+src/ui/career/acties.js	989	venster	confirm('Deze selectieplaats verandert de basisopstelling. Je wijzigingen in de opstellingseditor gaan ve
+src/ui/career/acties.js	996	venster	toast('Open het actuele contract opnieuw.');return true
+src/ui/career/acties.js	1001	venster	modal('Ontbinding controleren',exitReview(t,p,offer));
+src/ui/career/acties.js	1002	actie	data-act="approveExit"]'),seen);
+src/ui/career/acties.js	1007	venster	toast('Rond je lopende wedstrijd eerst af.');return true}
+src/ui/career/acties.js	1009	venster	toast('De situatie is gewijzigd. Bespreek de voorwaarden opnieuw.');return true
+src/ui/career/acties.js	1011	venster	toast(p.name+' is nu transfervrij.');return true
+src/ui/career/acties.js	1017	venster	toast(p&&modWorldMarket.agreement14(w,p)?'De speler heeft al een overstap afgesproken.':'Je kunt dit cont
+src/ui/career/acties.js	1020	venster	modal('Contract van '+p.name,'<div class="renew15">'+modUiTransferTerms.offerStart(w,p,w.club,authority49
+src/ui/career/acties.js	1021	actie	btn('signrenew:'+p.id,'Contract aanbieden','primary wide')+'</div>');
+src/ui/career/acties.js	1026	actie	line15('Verschil per week',(delta>0?'+ ':'')+cash(delta))+line15('Verschil per loonjaar',(delta>0?'+ ':''
+src/ui/career/acties.js	1026	actie	line15('Verschil per loonjaar',(delta>0?'+ ':'')+cash(delta*52))+(modWorldDeals.due20(w,me())>0?line15('V
+src/ui/career/acties.js	1026	actie	line15('Vaste transfertermijnen',cash(modWorldDeals.due20(w,me()))):'');
+src/ui/career/acties.js	1031	event	.onclick=()=>{years.value=el.dataset.term;update($('#ask17')?.getAttribute('aria-pressed')==='true'&&!mod
+src/ui/career/acties.js	1045	venster	toast(notice);return true;
+src/ui/career/acties.js	1048	venster	toast(notice);
+src/ui/career/acties.js	1051	venster	toast('De overstap ligt al vast.');return true}
+src/ui/career/acties.js	1055	venster	modal(p.name+' aanbieden','<p>'+saleTerms14(w.club,p.id)+'</p>'+(listing?btn('unlist:'+v,'Van lijst halen
+src/ui/career/acties.js	1055	actie	btn('unlist:'+v,'Van lijst halen'):btn('close','Sluiten')));return true
+src/ui/career/acties.js	1055	actie	btn('close','Sluiten')));return true
+src/ui/career/acties.js	1062	venster	toast('Controleer de speler, de vraagprijs en de gekozen club.');return true
+src/ui/career/acties.js	1064	venster	toast(direct?'Besloten aanbod bewaard':'Speler op de transferlijst');
+src/ui/career/acties.js	1067	venster	toast('Dit aanbod is niet meer beschikbaar.');return true}
+src/ui/career/acties.js	1068	venster	toast('Aanbod ingetrokken');
+src/ui/career/acties.js	1092	venster	modal('Tegenprijs voor '+o.name,authority49()+futureOffer14(w.club,true)+
+src/ui/career/acties.js	1093	actie	line15('Bod van '+esc(name(o.buyer)),cash(o.price),o.sellOn?o.sellOn+'% van de doorverkoopwinst':'Zonder
+src/ui/career/acties.js	1094	veld	<input id="askprice" data-euros="1000" inputmode="numeric" data-min="'+(o.price+1)*1000+'" type="text" re
+src/ui/career/acties.js	1097	actie	btn('askincoming','Tegenprijs versturen','primary'));
+src/ui/career/acties.js	1098	actie	data-act="askincoming"]');
+src/ui/career/acties.js	1106	event	.oninput=preview;preview();
+src/ui/career/acties.js	1111	venster	toast('Kies een hoger bedrag vóór de deadline');return true}
+src/ui/career/acties.js	1112	venster	toast(w.news[0]?.msg||'Tegenvoorstel verwerkt')
+src/ui/career/acties.js	1119	venster	toast('Het gecontroleerde bod is niet meer geldig. Open de bieding opnieuw.');return true;
+src/ui/career/acties.js	1122	venster	toast(received.name+' · '+(modWorldMarket.deferred14(w,w.club)?'Vertrek vastgelegd':'Verkocht aan '+name(
+src/ui/career/acties.js	1126	venster	toast(low?'Deze reactie is niet meer mogelijk.':'Dit bod staat niet meer open.');return true}
+src/ui/career/acties.js	1132	venster	toast('Je kunt deze speler niet meer volgen.');return true}
+src/ui/career/acties.js	1140	venster	toast(active?'Van je verlanglijst gehaald.':'Bewaard in Transfers · Verlanglijst.');
+src/ui/career/acties.js	1149	venster	modal('Verhuur · '+p.name,authority49()+listing+quiet(w.finished||!windowOpen(w)?nextWindow14():'Nu niet
+src/ui/career/acties.js	1149	actie	btn('close','Sluiten'));
+src/ui/career/acties.js	1152	venster	modal('Verhuur · '+p.name,authority49()+marketClock14()+listing+loanControls+modUiTransferTerms.loanChoic
+src/ui/career/acties.js	1153	veld	<select id="loanclub"></select>')+modUiTransferTerms.inputs27(w)+btn('confirmloanout:'+v,'Verhuur bevesti
+src/ui/career/acties.js	1153	actie	btn('confirmloanout:'+v,'Verhuur bevestigen','primary')+foreignLoanButton44(me(),p));
+src/ui/career/acties.js	1170	event	.onchange=$('#saleoption').onchange=$('#loanclub').onchange=update;update();
+src/ui/career/acties.js	1170	event	.onchange=$('#loanclub').onchange=update;update();
+src/ui/career/acties.js	1170	event	.onchange=update;update();
+src/ui/career/acties.js	1175	venster	toast('De huurvoorwaarden zijn gewijzigd');return true}
+src/ui/career/acties.js	1180	venster	toast(terms?modWorldLoans.loanPermit11(w,me(),w.teams[v].roster.find(x=>x.id===id),terms).reason||'Geen a
+src/ui/career/acties.js	1183	venster	toast('Voorstel verstuurd · verwacht antwoord op '+dateLabel(w,pending.review49));
+src/ui/career/acties.js	1192	venster	toast(!modWorldMarket.canBuy14(w,v)?nextWindow14():'Controleer het budget, de selectieruimte en lopende b
+src/ui/career/acties.js	1200	venster	toast(o.name+' · bod verstuurd om '+clockText346());
+src/ui/career/acties.js	1203	venster	toast('Bod verstuurd · geldig t/m '+dateLabel(w,o.expires));
+src/ui/career/acties.js	1213	venster	toast('Het tegenvoorstel is niet meer beschikbaar.');return true;
+src/ui/career/acties.js	1219	venster	toast('Controleer de gemaakte afspraken, je budget en de termijn.');return true;
+src/ui/career/acties.js	1223	venster	modal('Tegenvoorstel · '+p.name,authority49()+
+src/ui/career/acties.js	1225	actie	btn('sendpackage34:'+p.id,'Wijziging bevestigen','primary wide'));
+src/ui/career/acties.js	1228	event	.addEventListener('close',()=>{
+src/ui/career/acties.js	1263	venster	modal('Tegenvoorstel aan '+o.name,authority49()+'<p>Jouw aanbod '+cash(o.week17)+' per week. Zijn zaakwaa
+src/ui/career/acties.js	1264	veld	<input id="pay29" type="text" required data-euros="1" inputmode="numeric" aria-describedby="cost29" data-
+src/ui/career/acties.js	1265	actie	btn('sendpay29:'+v,'Voorstel laten beoordelen','primary'));
+src/ui/career/acties.js	1266	event	.oninput=()=>{
+src/ui/career/acties.js	1278	venster	toast('Controleer je loonruimte en de reactietermijn.');return true}
+src/ui/career/acties.js	1279	venster	toast(o.reason17||o.wait20||(o.future14?'Overstap vastgelegd':me().roster.some(x=>x.id===v)?'Contract get
+src/ui/career/acties.js	1281	venster	modal('Laatste tegenvoorstel',authority49()+futureOffer14(o.owner)+'<p>Jouw bod '+cash(o.bid)+' · vraagpr
+src/ui/career/acties.js	1281	veld	<input type="text" required id="revised" data-euros="1000" inputmode="numeric" value="'+Math.round((o.ask
+src/ui/career/acties.js	1281	actie	btn('finalbid:'+o.id,'Laatste bod versturen','primary'));
+src/ui/career/acties.js	1283	event	.oninput=()=>{modUiTransferTerms.showPlan49($('#contractPlan42'),modUiTransferTerms.counterPlan42(w,me(),
+src/ui/career/acties.js	1288	venster	toast('Bied in hele duizenden tussen je bod en de vraagprijs. Controleer ook budget en deadline.');return
+src/ui/career/acties.js	1294	venster	toast('Tegenvoorstel verstuurd om '+clockText346());
+src/ui/career/acties.js	1298	venster	toast(o?.reason17||'Controleer de deadline, selectieruimte en clubkas');if(o?.state!=='done')return true}
+src/ui/career/acties.js	1304	venster	toast(offer.name?'Bod op '+offer.name+' ingetrokken.':'Bod ingetrokken.');
 src/ui/career/agenda.js	35	actie	<button data-act="prepday49:'+esc(g.id)+'" class="prepDate49" aria-label="'+
 src/ui/career/agenda.js	35	actie	data-act="prepday49:'+esc(g.id)+'" class="prepDate49" aria-label="'+
 src/ui/career/agenda.js	39	actie	btn(act,ico(icon)+text)).join('')+'</div>';
@@ -537,13 +543,13 @@ src/ui/career/competitie.js	124	actie	<button data-act="'+esc(act+':'+id)+'" cla
 src/ui/career/competitie.js	124	actie	data-act="'+esc(act+':'+id)+'" class="'+(on?'sel':'')+'" aria-pressed="'+on+'">'+text+'</button>';
 src/ui/career/competitie.js	128	actie	btn(action,body,'item15'):'<div class="item15">'+body+'</div>';
 src/ui/career/competitie.js	147	actie	tabs15(k,keys.map(x=>[x,x||'Alles']),current);
-src/ui/career/competitie.js	157	actie	btn('year20:'+Math.min(y+1,g.yearly.length-1),'‹','tiny')+'<label><select aria-label="Selecteer seizoen"
-src/ui/career/competitie.js	157	veld	<select aria-label="Selecteer seizoen" id="year20">'+options(g.yearly.map((s,i)=>[String(i),'Seizoen '+s.
-src/ui/career/competitie.js	157	actie	btn('year20:'+Math.max(0,y-1),'›','tiny')+'</div>'
-src/ui/career/competitie.js	161	actie	<button class="tiny" disabled>'+text+'</button>':btn('list20:'+target,text,'tiny');
-src/ui/career/competitie.js	161	actie	btn('list20:'+target,text,'tiny');
-src/ui/career/competitie.js	164	veld	<input type="search" id="query20" placeholder="'+esc(label)+'" aria-label="'+esc(label)+'" value="'+esc(q
-src/ui/career/competitie.js	164	actie	btn('query20','Zoek')+'</div>';
+src/ui/career/competitie.js	162	actie	<button type="button" class="tiny" aria-label="'+esc(hint)+'" title="'+esc(hint)+'" '+
+src/ui/career/competitie.js	163	actie	data-act="year20:'+target+'"':'disabled')+'>'+arrow+'</button>'
+src/ui/career/competitie.js	167	veld	<select aria-label="'+esc(title)+'" id="year20">'+options(items,String(index))+'</select></label>'+
+src/ui/career/competitie.js	175	actie	<button class="tiny" disabled>'+text+'</button>':btn('list20:'+target,text,'tiny');
+src/ui/career/competitie.js	175	actie	btn('list20:'+target,text,'tiny');
+src/ui/career/competitie.js	178	veld	<input type="search" id="query20" placeholder="'+esc(label)+'" aria-label="'+esc(label)+'" value="'+esc(q
+src/ui/career/competitie.js	178	actie	btn('query20','Zoek')+'</div>';
 src/ui/career/eigendom.js	6	veld	<input id="own'+id+'21" data-euros49 type="number" step="1000" min="'+min+'" required inputmode="numeric"
 src/ui/career/eigendom.js	23	actie	btn('own21:'+k,text,primary?'primary':'tiny');
 src/ui/career/eigendom.js	41	venster	modal('Mogelijk tekort bij de jaarafrekening','<section class="closing44">'+line15(esc(t.name),cash(t.cas
@@ -662,65 +668,65 @@ src/ui/career/favorieten.js	27	actie	<button data-act="unpin49:'+kind+':'+esc(en
 src/ui/career/favorieten.js	27	actie	data-act="unpin49:'+kind+':'+esc(encodeURIComponent(id))+
 src/ui/career/favorieten.js	60	venster	<details id="pins49"><summary>'+ico("star")+'Mijn favorieten</summary><div></div></details>';
 src/ui/career/favorieten.js	88	venster	toast(ids.has(id)?'Bewaard in Menu › Mijn favorieten':'Uit favorieten verwijderd');
-src/ui/career/financien.js	20	venster	toast('Deze kaspost is niet meer beschikbaar.');
-src/ui/career/financien.js	33	venster	modal('Kaspost · S'+w.year,'<section class="balance346">'+
-src/ui/career/financien.js	40	actie	jump(...more)+(page15==='Boekhouding'?'':jump('Geld','Boekhouding','Boekhouding'))+btn('close','Terug')+'
-src/ui/career/financien.js	40	actie	jump('Geld','Boekhouding','Boekhouding'))+btn('close','Terug')+'</div>');
-src/ui/career/financien.js	40	actie	btn('close','Terug')+'</div>');
-src/ui/career/financien.js	43	actie	btn('flow346:'+i,'<span>'+esc(label)+'</span><b class="'+(n<0?'negative346':'positive346')+'">'+
-src/ui/career/financien.js	54	actie	btn('go15:Geld:'+act,'<small>'+title+'</small><b class="'+(n<0?'minus21':'')+'">'+
-src/ui/career/financien.js	71	actie	btn('go15:Geld:'+act,ico(icon)+'<span>'+label+'</span>'+
-src/ui/career/financien.js	76	actie	btn('go15:Geld:Toezicht',ico('shield')+'<span>Licentie</span><b class="'+(q.level>=2?'negative346':q.leve
-src/ui/career/financien.js	84	actie	btn('go15:Geld:Boekhouding',ico('coins')+'<span>Kasstromen · S'+w.year+'</span>'+ico('next'),'section346'
-src/ui/career/financien.js	85	actie	<button data-act="go15:Geld:Boekhouding" aria-label="Bekijk het kasboek" class="openVolume346"></button>'
-src/ui/career/financien.js	85	actie	data-act="go15:Geld:Boekhouding" aria-label="Bekijk het kasboek" class="openVolume346"></button>'+totals+
-src/ui/career/financien.js	86	venster	<details><summary>'+chart+
-src/ui/career/financien.js	92	actie	btn('go15:Geld:'+act,ico(icon)+'<span>'+label+'</span>','accountRoute49');
-src/ui/career/financien.js	93	actie	<button data-money44="'+id+'">'+ico(icon)+'<span>'+title+'</span></button>';
-src/ui/career/financien.js	102	actie	btn('go15:Geld:Toezicht','<span class="payCaption49">'+ico('calendar')+'Eerstvolgende betaling</span>'+
-src/ui/career/financien.js	115	venster	<details class="explain49"><summary>'+(brief.reserved?'Waarvoor is geld gereserveerd?':'Hoe werken reserv
-src/ui/career/financien.js	126	actie	<button class="cashDoor346" data-act="go15:Geld:Boekhouding" aria-label="Clubkas '+esc(cash(t.cash))+' ·
-src/ui/career/financien.js	126	actie	data-act="go15:Geld:Boekhouding" aria-label="Clubkas '+esc(cash(t.cash))+' · Boekhouding">'+ico('next')+'
-src/ui/career/financien.js	127	actie	<button data-act="reserve346" aria-label="Reserveringen en betaalruimte" class="reserveDoor346">'+ico('ne
-src/ui/career/financien.js	127	actie	data-act="reserve346" aria-label="Reserveringen en betaalruimte" class="reserveDoor346">'+ico('next')+'</
-src/ui/career/financien.js	135	actie	jump('Bestuur','Accommodatie',ico('tactics')+'Accommodatie','accountRoute49')+
-src/ui/career/financien.js	140	actie	jump('Eigendom','Beleid','Als eigenaar budgetten instellen'):quiet('Als trainer onderhandel je over spele
-src/ui/career/financien.js	140	actie	jump('Bestuur','Overleg','Naar bestuursoverleg'))+
-src/ui/career/financien.js	161	venster	<details class="budget-sheet"><summary>Geboekt per wedstrijd</summary>'+
-src/ui/career/financien.js	172	venster	<details class="budget-sheet transferBreakdown49"><summary>Bedragen per soort transfer</summary>'+summary
-src/ui/career/financien.js	185	venster	<details class="budget-sheet loanShares49"><summary>Jouw deel van het weekloon</summary>'+
-src/ui/career/financien.js	193	venster	<details class="budget-sheet"><summary>'+esc(p.name)+' · '+(l.must28?'Koopplicht':'Voorwaardelijke koop')
-src/ui/career/financien.js	206	actie	btn('financial14',ico('file')+' Financieel verslag','download15');
-src/ui/career/financien.js	208	actie	jump('Geld','Boekhouding',ico('list')+' Boekhouding')+
-src/ui/career/financien.js	209	actie	jump('Geld','Afspraken',ico('file')+' Termijnen')+jump('Geld','Contracten',ico('team')+' Lonen')+'</nav>'
-src/ui/career/financien.js	209	actie	jump('Geld','Contracten',ico('team')+' Lonen')+'</nav>';
-src/ui/career/financien.js	216	actie	jump('Eigendom','Beleid','Budgetten bepalen'):jump('Bestuur','Overleg','Overleg met het bestuur'))+
-src/ui/career/financien.js	216	actie	jump('Bestuur','Overleg','Overleg met het bestuur'))+
-src/ui/career/financien.js	217	actie	btn('financial14','Financieel verslag','tiny');
-src/ui/career/financien.js	225	actie	line15(crest(x)+esc(x.name),amount15(x.cash),esc(status)+(x.debt20?' · Lening '+cash(x.debt20):''),'clubp
-src/ui/career/financien.js	228	actie	tabs15('part15',[0,1,2,3,4].map(d=>[d,d===4?'Wacht':'D'+(d+1)]),part15)+clubs.filter(x=>x.division===part
-src/ui/career/financien.js	228	actie	btn('toezicht11:land:'+esc(nation),'Openbaar licentieregister · '+esc(nation))+
-src/ui/career/financien.js	235	actie	tabs15('year15',[[0,'Huidig'],...list.map(h=>[h.year,'S'+h.year])],chosen?.year||0):'';
-src/ui/career/financien.js	236	actie	btn('export16:'+t.id+':'+(chosen?.year||0),'Verslag S'+(chosen?.year||w.year)+' opslaan','primary');
-src/ui/career/financien.js	237	actie	btn('boardroom','Contracten bekijken'):'')+'</div><div class="report16">'+content+'</div>');
-src/ui/career/financien.js	246	actie	tabs15('cup15',euros.map((n,i)=>[i,['Champions','Europa','Conference'][i]]),cup15)+
-src/ui/career/financien.js	247	actie	jump('Europa','','Bekijk de toernooien'));
-src/ui/career/financien.js	253	actie	jump('Transfers','Transacties','Bekijk transacties')+jump('Geld','Afspraken','Openstaande termijnen'));
-src/ui/career/financien.js	253	actie	jump('Geld','Afspraken','Openstaande termijnen'));
-src/ui/career/financien.js	261	actie	jump('Geld','Toezicht','Controleer de dekking')+'<details class="budget-sheet"><summary>Alle inkomsten en
-src/ui/career/financien.js	261	venster	<details class="budget-sheet"><summary>Alle inkomsten en uitgaven</summary>'+row('Clubkas nu',t.cash,true
-src/ui/career/financien.js	276	venster	<details class="leasePeriod346"><summary>'+ico('calendar')+esc(deadline)+'</summary>'+marketClock14()+'</
-src/ui/career/financien.js	277	actie	btn('rent15',ico('search')+'Huurmarkt','primary')+jump('Transfers','Clubrelaties',ico('deal')+'Clubrelati
-src/ui/career/financien.js	277	actie	jump('Transfers','Clubrelaties',ico('deal')+'Clubrelaties')+
-src/ui/career/financien.js	278	actie	jump('Selectie','',ico('team')+'Verhuur via spelersprofiel')+'</div>';
-src/ui/career/financien.js	280	actie	line15(esc(p.name),esc(name(p.loan.owner)),terms(p)+'<br>'+message27(t,p),'contract27:'+p.id+':'+t.id)+bt
-src/ui/career/financien.js	280	actie	btn('player:'+t.roster.indexOf(p)+':Beheer',p.loan.option!=null?'Speler en koopoptie':'Spelersprofiel','t
-src/ui/career/financien.js	280	actie	line15(esc(p.name),esc(borrower.name),terms(p)+'<br>'+message27(borrower,p),'contract27:'+p.id+':'+t.id)+
-src/ui/career/financien.js	280	actie	btn('loanProgress12:'+p.id,'Ontwikkeling','tiny')).join(''),'Geen uitgaande huur.')+history27(t));
-src/ui/career/financien.js	282	actie	tabs15('bid15',['','Afgerond','Vastgelegd','Afgewezen','Ander aanbod','Verlopen','Ingetrokken'].map(x=>[x
-src/ui/career/financien.js	282	actie	line15(esc(x.name),esc(x.state),'S'+x.year+' · '+dateLabel(x,x.day)+modWorldMarket.clock346.stamp(x)+' ·
-src/ui/career/financien.js	296	actie	btn('sport346:'+k,'<small>'+label+'</small><b>'+value+'</b>','scoreCard346')).join('')+'</div>';
-src/ui/career/financien.js	309	actie	line15(esc(LEAGUE[title]?'Beker '+title:title),crest(byId[id])+esc(own),final?'Finale · '+final.f.sc.join
+src/ui/career/financien.js	21	venster	toast('Deze kaspost is niet meer beschikbaar.');
+src/ui/career/financien.js	34	venster	modal('Kaspost · S'+w.year,'<section class="balance346">'+
+src/ui/career/financien.js	41	actie	jump(...more)+(page15==='Boekhouding'?'':jump('Geld','Boekhouding','Boekhouding'))+btn('close','Terug')+'
+src/ui/career/financien.js	41	actie	jump('Geld','Boekhouding','Boekhouding'))+btn('close','Terug')+'</div>');
+src/ui/career/financien.js	41	actie	btn('close','Terug')+'</div>');
+src/ui/career/financien.js	44	actie	btn('flow346:'+i,'<span>'+esc(label)+'</span><b class="'+(n<0?'negative346':'positive346')+'">'+
+src/ui/career/financien.js	55	actie	btn('go15:Geld:'+act,'<small>'+title+'</small><b class="'+(n<0?'minus21':'')+'">'+
+src/ui/career/financien.js	72	actie	btn('go15:Geld:'+act,ico(icon)+'<span>'+label+'</span>'+
+src/ui/career/financien.js	75	actie	btn('go15:Geld:Toezicht',ico(icon)+'<span>'+label+'</span><b class="'+tone+'">'+esc(title)+'</b><small>'+
+src/ui/career/financien.js	93	actie	btn('go15:Geld:Boekhouding',ico('coins')+'<span>Kasstromen · S'+w.year+'</span>'+ico('next'),'section346'
+src/ui/career/financien.js	94	actie	<button data-act="go15:Geld:Boekhouding" aria-label="Bekijk het kasboek" class="openVolume346"></button>'
+src/ui/career/financien.js	94	actie	data-act="go15:Geld:Boekhouding" aria-label="Bekijk het kasboek" class="openVolume346"></button>'+totals+
+src/ui/career/financien.js	95	venster	<details><summary>'+chart+
+src/ui/career/financien.js	101	actie	btn('go15:Geld:'+act,ico(icon)+'<span>'+label+'</span>','accountRoute49');
+src/ui/career/financien.js	102	actie	<button data-money44="'+id+'">'+ico(icon)+'<span>'+title+'</span></button>';
+src/ui/career/financien.js	111	actie	btn('go15:Geld:Toezicht','<span class="payCaption49">'+ico('calendar')+'Eerstvolgende betaling</span>'+
+src/ui/career/financien.js	124	venster	<details class="explain49"><summary>'+(brief.reserved?'Waarvoor is geld gereserveerd?':'Hoe werken reserv
+src/ui/career/financien.js	135	actie	<button class="cashDoor346" data-act="go15:Geld:Boekhouding" aria-label="Clubkas '+esc(cash(t.cash))+' ·
+src/ui/career/financien.js	135	actie	data-act="go15:Geld:Boekhouding" aria-label="Clubkas '+esc(cash(t.cash))+' · Boekhouding">'+ico('next')+'
+src/ui/career/financien.js	136	actie	<button data-act="reserve346" aria-label="Reserveringen en betaalruimte" class="reserveDoor346">'+ico('ne
+src/ui/career/financien.js	136	actie	data-act="reserve346" aria-label="Reserveringen en betaalruimte" class="reserveDoor346">'+ico('next')+'</
+src/ui/career/financien.js	144	actie	jump('Bestuur','Accommodatie',ico('tactics')+'Accommodatie','accountRoute49')+
+src/ui/career/financien.js	149	actie	jump('Eigendom','Beleid','Als eigenaar budgetten instellen'):quiet('Als trainer onderhandel je over spele
+src/ui/career/financien.js	149	actie	jump('Bestuur','Overleg','Naar bestuursoverleg'))+
+src/ui/career/financien.js	170	venster	<details class="budget-sheet"><summary>Geboekt per wedstrijd</summary>'+
+src/ui/career/financien.js	181	venster	<details class="budget-sheet transferBreakdown49"><summary>Bedragen per soort transfer</summary>'+summary
+src/ui/career/financien.js	194	venster	<details class="budget-sheet loanShares49"><summary>Jouw deel van het weekloon</summary>'+
+src/ui/career/financien.js	202	venster	<details class="budget-sheet"><summary>'+esc(p.name)+' · '+(l.must28?'Koopplicht':'Voorwaardelijke koop')
+src/ui/career/financien.js	215	actie	btn('financial14',ico('file')+' Financieel verslag','download15');
+src/ui/career/financien.js	217	actie	jump('Geld','Boekhouding',ico('list')+' Boekhouding')+
+src/ui/career/financien.js	218	actie	jump('Geld','Afspraken',ico('file')+' Termijnen')+jump('Geld','Contracten',ico('team')+' Lonen')+'</nav>'
+src/ui/career/financien.js	218	actie	jump('Geld','Contracten',ico('team')+' Lonen')+'</nav>';
+src/ui/career/financien.js	225	actie	jump('Eigendom','Beleid','Budgetten bepalen'):jump('Bestuur','Overleg','Overleg met het bestuur'))+
+src/ui/career/financien.js	225	actie	jump('Bestuur','Overleg','Overleg met het bestuur'))+
+src/ui/career/financien.js	226	actie	btn('financial14','Financieel verslag','tiny');
+src/ui/career/financien.js	234	actie	line15(crest(x)+esc(x.name),amount15(x.cash),esc(status)+(x.debt20?' · Lening '+cash(x.debt20):''),'clubp
+src/ui/career/financien.js	237	actie	tabs15('part15',[0,1,2,3,4].map(d=>[d,d===4?'Wacht':'D'+(d+1)]),part15)+clubs.filter(x=>x.division===part
+src/ui/career/financien.js	237	actie	btn('toezicht11:land:'+esc(nation),'Openbaar licentieregister · '+esc(nation))+
+src/ui/career/financien.js	244	actie	tabs15('year15',[[0,'Huidig'],...list.map(h=>[h.year,'S'+h.year])],chosen?.year||0):'';
+src/ui/career/financien.js	245	actie	btn('export16:'+t.id+':'+(chosen?.year||0),'Verslag S'+(chosen?.year||w.year)+' opslaan','primary');
+src/ui/career/financien.js	246	actie	btn('boardroom','Contracten bekijken'):'')+'</div><div class="report16">'+content+'</div>');
+src/ui/career/financien.js	255	actie	tabs15('cup15',euros.map((n,i)=>[i,['Champions','Europa','Conference'][i]]),cup15)+
+src/ui/career/financien.js	256	actie	jump('Europa','','Bekijk de toernooien'));
+src/ui/career/financien.js	262	actie	jump('Transfers','Transacties','Bekijk transacties')+jump('Geld','Afspraken','Openstaande termijnen'));
+src/ui/career/financien.js	262	actie	jump('Geld','Afspraken','Openstaande termijnen'));
+src/ui/career/financien.js	271	actie	jump('Geld','Toezicht','Controleer de dekking')+'<details class="budget-sheet"><summary>Alle inkomsten en
+src/ui/career/financien.js	271	venster	<details class="budget-sheet"><summary>Alle inkomsten en uitgaven</summary>'+row('Clubkas nu',t.cash,true
+src/ui/career/financien.js	286	venster	<details class="leasePeriod346"><summary>'+ico('calendar')+esc(deadline)+'</summary>'+marketClock14()+'</
+src/ui/career/financien.js	287	actie	btn('rent15',ico('search')+'Huurmarkt','primary')+jump('Transfers','Clubrelaties',ico('deal')+'Clubrelati
+src/ui/career/financien.js	287	actie	jump('Transfers','Clubrelaties',ico('deal')+'Clubrelaties')+
+src/ui/career/financien.js	288	actie	jump('Selectie','',ico('team')+'Verhuur via spelersprofiel')+'</div>';
+src/ui/career/financien.js	290	actie	line15(esc(p.name),esc(name(p.loan.owner)),terms(p)+'<br>'+message27(t,p),'contract27:'+p.id+':'+t.id)+bt
+src/ui/career/financien.js	290	actie	btn('player:'+t.roster.indexOf(p)+':Beheer',p.loan.option!=null?'Speler en koopoptie':'Spelersprofiel','t
+src/ui/career/financien.js	290	actie	line15(esc(p.name),esc(borrower.name),terms(p)+'<br>'+message27(borrower,p),'contract27:'+p.id+':'+t.id)+
+src/ui/career/financien.js	290	actie	btn('loanProgress12:'+p.id,'Ontwikkeling','tiny')).join(''),'Geen uitgaande huur.')+history27(t));
+src/ui/career/financien.js	292	actie	tabs15('bid15',['','Afgerond','Vastgelegd','Afgewezen','Ander aanbod','Verlopen','Ingetrokken'].map(x=>[x
+src/ui/career/financien.js	292	actie	line15(esc(x.name),esc(x.state),'S'+x.year+' · '+dateLabel(x,x.day)+modWorldMarket.clock346.stamp(x)+' ·
+src/ui/career/financien.js	306	actie	btn('sport346:'+k,'<small>'+label+'</small><b>'+value+'</b>','scoreCard346')).join('')+'</div>';
+src/ui/career/financien.js	319	actie	line15(esc(LEAGUE[title]?'Beker '+title:title),crest(byId[id])+esc(own),final?'Finale · '+final.f.sc.join
 src/ui/career/huur.js	3	actie	btn('loanout:'+p.id,listed?'Op huurlijst · Huurclubs zoeken':'Huurclubs zoeken'):'';
 src/ui/career/huur.js	9	actie	btn('advertiseRent49',listed?'Van huurlijst halen':'Aanbieden voor verhuur','tiny')+
 src/ui/career/huur.js	25	venster	toast('Rond eerst de lopende wedstrijd af.');return true}
@@ -993,51 +999,51 @@ src/ui/career/navigatie.js	48	actie	btn('manage49','Spelbeheer, uitleg en back-u
 src/ui/career/navigatie.js	49	actie	btn('openPins49','Mijn favorieten','route49'):'')+hits.map(({k,p,icon})=>jump(k,p,ico(icon)+'<span>'+esc(
 src/ui/career/navigatie.js	49	actie	jump(k,p,ico(icon)+'<span>'+esc(hubs[k][1]+' · '+routeLabel49(k,p))+'</span>','route49')).join('')+
 src/ui/career/navigatie.js	52	event	.onkeydown=e=>{
-src/ui/career/navigatie.js	142	venster	toast('Je hebt nog geen club.');return}
-src/ui/career/navigatie.js	168	actie	btn('back15',ico('back')+' Terug')+jump('Eigendom','Belangen','Alle belangen')+'</div>';
-src/ui/career/navigatie.js	168	actie	jump('Eigendom','Belangen','Alle belangen')+'</div>';
-src/ui/career/navigatie.js	171	actie	<button data-act="back15" aria-label="Terug">'+ico('back')+'<span>Terug</span></button><h2>'+ico(menu?'me
-src/ui/career/navigatie.js	171	actie	data-act="back15" aria-label="Terug">'+ico('back')+'<span>Terug</span></button><h2>'+ico(menu?'menu':tab=
-src/ui/career/navigatie.js	172	actie	jump(tab,p,ico(i)+'<span>'+esc(routeLabel49(tab,p))+'</span>',p===page15?'on':'')).join('')+'</nav>':'');
-src/ui/career/navigatie.js	183	venster	<details class="chairBudget49"><summary>Waar rekent de club op?</summary>'+
-src/ui/career/navigatie.js	185	actie	line15('Verwachte eindplaats','rond '+Math.round(o.place),'Op basis van de selectie, uitslagen en eerdere
-src/ui/career/navigatie.js	186	actie	line15('Inkomsten volgend seizoen',cash(plan.next),'Raming van het bestuur')+
-src/ui/career/navigatie.js	187	actie	line15('Vrije kas voor toekomstige lonen',Math.round(100*funding.room)+'%','Deel van het geld dat na verp
-src/ui/career/navigatie.js	190	actie	jump('Geld','','Bekijk begroting')+'</details>';
-src/ui/career/navigatie.js	194	actie	btn('clubpage:'+esc(t.id),crest(t)+'<span><b>'+esc(t.name)+'</b><small>'+esc(t.country)+' · '+esc(divName
-src/ui/career/navigatie.js	195	actie	jump('Bestuur','Supporters',ico('team')+'Supporters <strong>'+(Number.isFinite(t.support20)?Math.round(t.
-src/ui/career/navigatie.js	196	actie	jump('Bestuur','Directie',ico('bank')+'Directie <strong>'+esc(t.board20?.name||'–')+'</strong>');
-src/ui/career/navigatie.js	197	actie	jump('Bestuur','Accommodatie','<span>'+ico('tactics')+'Accommodatie'+ico('next')+'</span>'+
-src/ui/career/navigatie.js	203	actie	jump('Bestuur','Accommodatie','<span>'+ico('chart')+'Faciliteiten'+ico('next')+'</span>'+levels,'site346'
-src/ui/career/navigatie.js	239	venster	<details class="goalBasis49"><summary>Waarom deze doelen?</summary>'+
-src/ui/career/navigatie.js	244	venster	<details class="scoreExplain21"><summary>Hoe wordt het vertrouwen berekend?</summary><div><span>Startvert
-src/ui/career/navigatie.js	250	actie	jump('Bestuur','Overleg',w.private21?.invite?'Reageren':'Overleg')+'</div>'+
-src/ui/career/navigatie.js	252	actie	jump('Geld','','Begroting')+jump('Geld','Contracten','Contracten')+jump('Inbox','','Inbox')+'</div>');
-src/ui/career/navigatie.js	252	actie	jump('Geld','Contracten','Contracten')+jump('Inbox','','Inbox')+'</div>');
-src/ui/career/navigatie.js	252	actie	jump('Inbox','','Inbox')+'</div>');
-src/ui/career/navigatie.js	268	actie	tabs15('filter15',[['','Iedereen'],['watch','Aandacht · '+watch.length]],filter15)+
-src/ui/career/navigatie.js	270	actie	btn('player:'+all.indexOf(p),'<span class="player17"><b>'+esc(p.name)+'</b><small>'+overall(p)+' ›</small
-src/ui/career/navigatie.js	270	actie	jump('Selectie','Contracten','Naar contracten'));
-src/ui/career/navigatie.js	284	actie	line15(esc(p.name),overall(p),esc(t.name)+' · '+(t.outside42?'geschatte inzet '+Math.round(p.growth12?.ou
-src/ui/career/navigatie.js	285	actie	tabs15('filter15',[['','Alle'],...filters.map(x=>[x,x])],filter15)+
-src/ui/career/navigatie.js	286	actie	btn('sort15:'+c,(c==='Fit'?'Fitheid':c)+(c===key?inc?' ↑':' ↓':''),c===key?'sel':'')).join('')+'</div>'+
-src/ui/career/navigatie.js	294	actie	btn('player:'+i,esc(p.name)+'<small>'+p.age+' jaar · '+overall(p)+'</small><small>'+(modWorldDeals.roles1
-src/ui/career/navigatie.js	294	actie	btn('renew:'+i,'Verlengen',urgent?'sign16':'tiny'):btn('player:'+i,'Profiel','tiny'))+'</div></article>'
-src/ui/career/navigatie.js	294	actie	btn('player:'+i,'Profiel','tiny'))+'</div></article>'
-src/ui/career/navigatie.js	296	actie	tabs15('filter15',[['','Alle'],...filters.map(x=>[x,x])],filter15)+
-src/ui/career/navigatie.js	297	actie	btn('sort15:'+c,c+(c===key?inc?' ↑':' ↓':''),c===key?'sel':'')).join('')+'</div>'+
-src/ui/career/navigatie.js	298	actie	line15(esc(p.name),cash(wage(p)*(1-(p.loan.share??1))), 'Verhuurd aan '+esc(t.name)+(p.loan.end42?' · ter
-src/ui/career/navigatie.js	302	actie	btn('player:'+i,esc(p.name)+'<small class="'+(/Loopt af|Blessure/.test(status)?'warn15':'')+'">'+status+'
-src/ui/career/navigatie.js	305	actie	btn('tactics',modUiSubstitutions.miniature21(teamForm(t))+'Opstelling · '+esc(t.shapeName22||modCoreForma
-src/ui/career/navigatie.js	306	actie	tabs15('filter15',[['','Alle'],...filters.map(x=>[x,x])],filter15)+
-src/ui/career/navigatie.js	307	actie	btn('sort15:'+c,c+(c===key?inc?' ↑':' ↓':''))+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></ta
-src/ui/career/navigatie.js	309	actie	line15(esc(p.name),cash(wage(p)*(1-(p.loan.share??1))), 'Verhuurd aan '+esc(t.name)+(p.loan.end42?' · ter
-src/ui/career/navigatie.js	309	actie	jump('Tactiek','','Bekijk de opstelling'):''));
-src/ui/career/navigatie.js	311	actie	<button data-act="country:'+x+'" aria-pressed="'+(x===nation)+'" aria-label="'+esc(x)+'">'+flag(LEAGUE[x]
-src/ui/career/navigatie.js	311	actie	data-act="country:'+x+'" aria-pressed="'+(x===nation)+'" aria-label="'+esc(x)+'">'+flag(LEAGUE[x])+'</but
-src/ui/career/navigatie.js	312	actie	tabs15('tier15',[0,1,2,3].map(d=>[d,'Div. '+(d+1)]),div);
-src/ui/career/navigatie.js	313	actie	line15(crest(t)+esc(t.name),right,sub,w.teams[t.id]?'clubview:'+t.id:''):line15('Onbekende club',right,su
-src/ui/career/navigatie.js	313	actie	line15('Onbekende club',right,sub);
+src/ui/career/navigatie.js	147	venster	toast('Je hebt nog geen club.');return}
+src/ui/career/navigatie.js	173	actie	btn('back15',ico('back')+' Terug')+jump('Eigendom','Belangen','Alle belangen')+'</div>';
+src/ui/career/navigatie.js	173	actie	jump('Eigendom','Belangen','Alle belangen')+'</div>';
+src/ui/career/navigatie.js	176	actie	<button data-act="back15" aria-label="Terug">'+ico('back')+'<span>Terug</span></button><h2>'+ico(menu?'me
+src/ui/career/navigatie.js	176	actie	data-act="back15" aria-label="Terug">'+ico('back')+'<span>Terug</span></button><h2>'+ico(menu?'menu':tab=
+src/ui/career/navigatie.js	177	actie	jump(tab,p,ico(i)+'<span>'+esc(routeLabel49(tab,p))+'</span>',p===page15?'on':'')).join('')+'</nav>':'');
+src/ui/career/navigatie.js	188	venster	<details class="chairBudget49"><summary>Waar rekent de club op?</summary>'+
+src/ui/career/navigatie.js	190	actie	line15('Verwachte eindplaats','rond '+Math.round(o.place),'Op basis van de selectie, uitslagen en eerdere
+src/ui/career/navigatie.js	191	actie	line15('Inkomsten volgend seizoen',cash(plan.next),'Raming van het bestuur')+
+src/ui/career/navigatie.js	192	actie	line15('Vrije kas voor toekomstige lonen',Math.round(100*funding.room)+'%','Deel van het geld dat na verp
+src/ui/career/navigatie.js	195	actie	jump('Geld','','Bekijk begroting')+'</details>';
+src/ui/career/navigatie.js	199	actie	btn('clubpage:'+esc(t.id),crest(t)+'<span><b>'+esc(t.name)+'</b><small>'+esc(t.country)+' · '+esc(divName
+src/ui/career/navigatie.js	200	actie	jump('Bestuur','Supporters',ico('team')+'Supporters <strong>'+(Number.isFinite(t.support20)?Math.round(t.
+src/ui/career/navigatie.js	201	actie	jump('Bestuur','Directie',ico('bank')+'Directie <strong>'+esc(t.board20?.name||'–')+'</strong>');
+src/ui/career/navigatie.js	202	actie	jump('Bestuur','Accommodatie','<span>'+ico('tactics')+'Accommodatie'+ico('next')+'</span>'+
+src/ui/career/navigatie.js	208	actie	jump('Bestuur','Accommodatie','<span>'+ico('chart')+'Faciliteiten'+ico('next')+'</span>'+levels,'site346'
+src/ui/career/navigatie.js	244	venster	<details class="goalBasis49"><summary>Waarom deze doelen?</summary>'+
+src/ui/career/navigatie.js	249	venster	<details class="scoreExplain21"><summary>Hoe wordt het vertrouwen berekend?</summary><div><span>Startvert
+src/ui/career/navigatie.js	255	actie	jump('Bestuur','Overleg',w.private21?.invite?'Reageren':'Overleg')+'</div>'+
+src/ui/career/navigatie.js	257	actie	jump('Geld','','Begroting')+jump('Geld','Contracten','Contracten')+jump('Inbox','','Inbox')+'</div>');
+src/ui/career/navigatie.js	257	actie	jump('Geld','Contracten','Contracten')+jump('Inbox','','Inbox')+'</div>');
+src/ui/career/navigatie.js	257	actie	jump('Inbox','','Inbox')+'</div>');
+src/ui/career/navigatie.js	273	actie	tabs15('filter15',[['','Iedereen'],['watch','Aandacht · '+watch.length]],filter15)+
+src/ui/career/navigatie.js	275	actie	btn('player:'+all.indexOf(p),'<span class="player17"><b>'+esc(p.name)+'</b><small>'+overall(p)+' ›</small
+src/ui/career/navigatie.js	275	actie	jump('Selectie','Contracten','Naar contracten'));
+src/ui/career/navigatie.js	289	actie	line15(esc(p.name),overall(p),esc(t.name)+' · '+(t.outside42?'geschatte inzet '+Math.round(p.growth12?.ou
+src/ui/career/navigatie.js	290	actie	tabs15('filter15',[['','Alle'],...filters.map(x=>[x,x])],filter15)+
+src/ui/career/navigatie.js	291	actie	btn('sort15:'+c,(c==='Fit'?'Fitheid':c)+(c===key?inc?' ↑':' ↓':''),c===key?'sel':'')).join('')+'</div>'+
+src/ui/career/navigatie.js	299	actie	btn('player:'+i,esc(p.name)+'<small>'+p.age+' jaar · '+overall(p)+'</small><small>'+(modWorldDeals.roles1
+src/ui/career/navigatie.js	299	actie	btn('renew:'+i,'Verlengen',urgent?'sign16':'tiny'):btn('player:'+i,'Profiel','tiny'))+'</div></article>'
+src/ui/career/navigatie.js	299	actie	btn('player:'+i,'Profiel','tiny'))+'</div></article>'
+src/ui/career/navigatie.js	301	actie	tabs15('filter15',[['','Alle'],...filters.map(x=>[x,x])],filter15)+
+src/ui/career/navigatie.js	302	actie	btn('sort15:'+c,c+(c===key?inc?' ↑':' ↓':''),c===key?'sel':'')).join('')+'</div>'+
+src/ui/career/navigatie.js	303	actie	line15(esc(p.name),cash(wage(p)*(1-(p.loan.share??1))), 'Verhuurd aan '+esc(t.name)+(p.loan.end42?' · ter
+src/ui/career/navigatie.js	307	actie	btn('player:'+i,esc(p.name)+'<small class="'+(/Loopt af|Blessure/.test(status)?'warn15':'')+'">'+status+'
+src/ui/career/navigatie.js	310	actie	btn('tactics',modUiSubstitutions.miniature21(teamForm(t))+'Opstelling · '+esc(t.shapeName22||modCoreForma
+src/ui/career/navigatie.js	311	actie	tabs15('filter15',[['','Alle'],...filters.map(x=>[x,x])],filter15)+
+src/ui/career/navigatie.js	312	actie	btn('sort15:'+c,c+(c===key?inc?' ↑':' ↓':''))+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></ta
+src/ui/career/navigatie.js	314	actie	line15(esc(p.name),cash(wage(p)*(1-(p.loan.share??1))), 'Verhuurd aan '+esc(t.name)+(p.loan.end42?' · ter
+src/ui/career/navigatie.js	314	actie	jump('Tactiek','','Bekijk de opstelling'):''));
+src/ui/career/navigatie.js	316	actie	<button data-act="country:'+x+'" aria-pressed="'+(x===nation)+'" aria-label="'+esc(x)+'">'+flag(LEAGUE[x]
+src/ui/career/navigatie.js	316	actie	data-act="country:'+x+'" aria-pressed="'+(x===nation)+'" aria-label="'+esc(x)+'">'+flag(LEAGUE[x])+'</but
+src/ui/career/navigatie.js	317	actie	tabs15('tier15',[0,1,2,3].map(d=>[d,'Div. '+(d+1)]),div);
+src/ui/career/navigatie.js	318	actie	line15(crest(t)+esc(t.name),right,sub,w.teams[t.id]?'clubview:'+t.id:''):line15('Onbekende club',right,su
+src/ui/career/navigatie.js	318	actie	line15('Onbekende club',right,sub);
 src/ui/career/oefenduels.js	15	actie	btn('sparOffer:'+esc(x.club),crest(w.teams[x.club])+'<span><small>'+label+' · '+(x.due!=null?'antwoord op
 src/ui/career/oefenduels.js	21	actie	btn('friendly','Plan oefenduel','primary'):'';
 src/ui/career/oefenduels.js	23	actie	btn('sparCancel:'+esc(f.id),'Afzeggen','tiny'):'')).join('')));
@@ -1257,8 +1263,9 @@ src/ui/career/prijzen.js	249	venster	<details><summary>Vaakste winnaars</summary
 src/ui/career/prijzen.js	249	actie	line15(esc(pn(id)),n,'',person(id,['T','S'].includes(type)))).join('')+'</details>':'')+
 src/ui/career/prijzen.js	250	actie	line15(esc(pn(x[2])),esc(season(y)),esc([prize(x),label(x[0]),mon(x[4]),club(x[3]),x[1]==='G'?quantity(x[
 src/ui/career/prijzen.js	256	actie	line15('#'+(ranked.findIndex(v=>v.g===r.g)+1)+' · '+esc(pn(r.id)),r.g,esc([...r.clubs].map(club).join(' ·
-src/ui/career/prijzen.js	272	event	.addEventListener('change',e=>{if(e.target.matches('[data-q32]'))navigate(e.target)});
-src/ui/career/prijzen.js	273	event	.addEventListener('click',e=>{
+src/ui/career/prijzen.js	273	event	.addEventListener('input',e=>{if(e.target.matches('[data-q32="minimum"]'))navigate(e.target)});
+src/ui/career/prijzen.js	274	event	.addEventListener('change',e=>{if(e.target.matches('[data-q32]:not([data-q32="minimum"])'))navigate(e.tar
+src/ui/career/prijzen.js	275	event	.addEventListener('click',e=>{
 src/ui/career/records.js	32	venster	modal(club?team26(club):'Spelerrecords','<section class="story26">'+(back?'<button class="back26">‹ Terug
 src/ui/career/records.js	32	actie	<button class="back26">‹ Terug</button>':'')+
 src/ui/career/records.js	33	veld	<select id="scope26">'+options([['','Wereldwijd'],...[...keys].sort().map(k=>[k,modUiStatistics.compName2
@@ -1273,11 +1280,8 @@ src/ui/career/records.js	104	event	.oninput=()=>fill();fill();
 src/ui/career/records.js	107	event	.onchange=e=>draw(e.target.value);
 src/ui/career/records.js	117	actie	line15(esc(n),'S'+since+'–'+until,esc(v+' · '+why))).join(''),'Eerste bestuur in deze carrière.'))
 src/ui/career/records.js	122	actie	line15(esc(n),'S'+y,'Loopbaan ›','story20:'+id)).join('')))
-src/ui/career/records.js	136	veld	<select aria-label="Land ontvangende club" id="location20">'+options([['','Alle landen'],...Array.from(ne
-src/ui/career/records.js	136	veld	<select id="level20" aria-label="Niveau ontvangende club">'+options([['','Alle niveaus'],...[0,1,2,3].map
-src/ui/career/records.js	138	actie	btn('year20:'+Math.min(pick20+1,g.yearly.length),'‹','tiny')+'<label><select aria-label="Transferseizoen"
-src/ui/career/records.js	138	veld	<select aria-label="Transferseizoen" id="year20">'+options(options20.map(([k,n])=>[String(k),n]),String(p
-src/ui/career/records.js	138	actie	btn('year20:'+Math.max(0,pick20-1),'›','tiny')+'</div>';
+src/ui/career/records.js	137	veld	<select aria-label="Land ontvangende club" id="location20">'+options([['','Alle landen'],...Array.from(ne
+src/ui/career/records.js	137	veld	<select id="level20" aria-label="Niveau ontvangende club">'+options([['','Alle niveaus'],...[0,1,2,3].map
 src/ui/career/records.js	149	venster	<details class="find20"><summary>Contracten en transfersommen</summary>'+
 src/ui/career/records.js	150	actie	line15('Transfersommen',amount15(tx.filter(x=>group(x)==='Koop').reduce((s,x)=>s+x[6],0)),'Exclusief teke
 src/ui/career/records.js	151	actie	line15('Verlengingen',seasonStats?.renew||0,'Waarvan vroegtijdig '+(seasonStats?.early||0)):'')+
@@ -1451,47 +1455,47 @@ src/ui/career/selectie.js	58	actie	btn(coming?'bid:'+(waiting?'free':other)+':'+
 src/ui/career/selectie.js	60	venster	<details class="sqExpand sqForward14"><summary>Voorcontracten · volgend seizoen · '+items.length+'</summa
 src/ui/career/selectie.js	77	actie	btn(arrival?'bid:'+esc(d.from)+':'+esc(d.id):'player:'+t.roster.findIndex(p=>p.id===d.id)+':Groep',info);
 src/ui/career/selectie.js	80	venster	<details class="sqExpand sqForward14"><summary>Transfers op '+esc(start)+' · '+esc(heading)+'</summary>'+
-src/ui/career/selectie.js	231	actie	<button data-act="renew:'+i+'" class="sqRenew49" aria-label="Verlengen met '+esc(p.name)+'">Verlengen <sp
-src/ui/career/selectie.js	231	actie	data-act="renew:'+i+'" class="sqRenew49" aria-label="Verlengen met '+esc(p.name)+'">Verlengen <span aria-
-src/ui/career/selectie.js	233	actie	btn('player:'+i+':Beheer','<span class="sqTerm49">'+body+'</span>'+compare+(modWorldDeals.signedToday49(w
-src/ui/career/selectie.js	263	actie	btn('talk20:'+id,ask?'Reageer op verzoek':'Gesprek starten','sqLink');
-src/ui/career/selectie.js	271	actie	btn('player:'+i+(section?':'+section:''),ident+state+compare+issue+content,'sqBody')+link+'</article>';
-src/ui/career/selectie.js	288	venster	<details class="sqEntry49"'+(issues?' open':'')+'><summary>Inschrijving</summary>'+body+'</details>'};
-src/ui/career/selectie.js	295	actie	btn('player:'+r.i+':Groep',label(r.rel.captain,r.p.name))).join('');
-src/ui/career/selectie.js	299	actie	btn('suggest14','Basisadvies','primary'):'',btn('lineups','Opstellingen'),btn('tactics','Formatie')):'';
-src/ui/career/selectie.js	299	actie	btn('lineups','Opstellingen'),btn('tactics','Formatie')):'';
-src/ui/career/selectie.js	299	actie	btn('tactics','Formatie')):'';
-src/ui/career/selectie.js	300	venster	<details class="sqChoose49"><summary>Opstelling</summary>'+
-src/ui/career/selectie.js	302	actie	btn('training49',w.training?'Trainingsschema · '+esc(w.training.name):'Extra training','trainLink49'):'';
-src/ui/career/selectie.js	305	actie	btn('go15:Selectie:Fitheid','Fitheid bekijken'):'',btn('go15:Selectie:Planning','Bekijk de planning','pri
-src/ui/career/selectie.js	305	actie	btn('go15:Selectie:Planning','Bekijk de planning','primary'),btn('go15:Transfers:Markt','Spelers zoeken')
-src/ui/career/selectie.js	305	actie	btn('go15:Transfers:Markt','Spelers zoeken')):plan&&!entry?.issues?'':btn('go15:Selectie:Planning','Bekij
-src/ui/career/selectie.js	305	actie	btn('go15:Selectie:Planning','Bekijk de planning'));
-src/ui/career/selectie.js	308	actie	btn('speech21','Teamtoespraak'),btn('staff21','Staf raadplegen')):'');
-src/ui/career/selectie.js	308	actie	btn('staff21','Staf raadplegen')):'');
-src/ui/career/selectie.js	330	venster	<details class="sqExpand"><summary>Basis, fitste vijf of hoogste rating?</summary>'+
-src/ui/career/selectie.js	336	venster	<details class="sqExpand"><summary>Wat merk ik op het veld?</summary>'+
-src/ui/career/selectie.js	352	actie	<button type="button" data-perf49="'+key+'" aria-label="Sorteer op '+desc+'">'+label+'</button></th>';
-src/ui/career/selectie.js	357	actie	btn('player:'+i+':Speeltijd',esc(p.name))+'</th>'+
-src/ui/career/selectie.js	363	venster	<details class="sqExpand"><summary>Hoe lees ik deze cijfers?</summary><p>Min. staat voor gespeelde minute
-src/ui/career/selectie.js	395	veld	<select data-sq="'+key+'">'+options(items,s[key])+'</select></label>';
-src/ui/career/selectie.js	399	venster	<details class="sqExpand"><summary>Verhuurd · '+loan.length+'</summary><div class="sqHeads">'+
-src/ui/career/selectie.js	400	actie	btn('loanProgress12:'+esc(p.id),label(p.name,club.name)+(mode==='Waarde'?loanPay(w,p,club):note('Eigen we
-src/ui/career/selectie.js	408	veld	<input type="search" data-sq="q" maxlength="80" aria-label="Zoek op naam, land, profiel, rugnummer of rol
-src/ui/career/selectie.js	408	actie	<button type="button" class="sqToggle" aria-expanded="'+s.more+'" aria-controls="sqFilterPanel">'+modUiCl
-src/ui/career/selectie.js	410	actie	<button type="button" class="sqOrder" aria-label="Sorteerrichting wisselen, nu '+(s.asc?'oplopend':'aflop
-src/ui/career/selectie.js	412	actie	<button type="button" aria-label="Wis filters" class="sqReset">Wis</button></div></div></div>':'';
-src/ui/career/selectie.js	417	actie	<button type="button" data-cards49="'+i+'" aria-pressed="'+(!!s.cards===!!i)+'">'+title+'</button>').join
-src/ui/career/selectie.js	443	event	.onclick=()=>{s.cards=!!Number(b.dataset.cards49);draw()};
-src/ui/career/selectie.js	444	event	.onclick=e=>{
-src/ui/career/selectie.js	452	event	.onclick=()=>{s.more=!s.more;extra.hidden=!s.more;toggle.setAttribute('aria-expanded',String(s.more))};
-src/ui/career/selectie.js	458	event	.onclick=()=>{s.asc=!s.asc;draw()};
-src/ui/career/selectie.js	459	event	.onclick=()=>{
-src/ui/career/selectie.js	517	actie	btn('squad14:'+key+':'+id,text,'sqSet');
-src/ui/career/selectie.js	518	veld	<select id="'+id+'">'+options(pairs,String(sel))+'</select></label>';
-src/ui/career/selectie.js	530	actie	btn('talk20:'+id,'Ga in gesprek','primary')+(p.mood17?.promise20||r.review?btn('topic21:'+id+':agreement'
-src/ui/career/selectie.js	530	actie	btn('topic21:'+id+':agreement','Afspraak bespreken'):'')+'</div>':'')+
-src/ui/career/selectie.js	556	venster	toast(({cap:'Aanvoerders bijgewerkt',role:'Rol bijgewerkt',shirt:'Rugnummer bewaard'})[key]);
+src/ui/career/selectie.js	218	actie	<button data-act="renew:'+i+'" class="sqRenew49" aria-label="Verlengen met '+esc(p.name)+'">Verlengen <sp
+src/ui/career/selectie.js	218	actie	data-act="renew:'+i+'" class="sqRenew49" aria-label="Verlengen met '+esc(p.name)+'">Verlengen <span aria-
+src/ui/career/selectie.js	220	actie	btn('player:'+i+':Beheer','<span class="sqTerm49">'+body+'</span>'+compare+(modWorldDeals.signedToday49(w
+src/ui/career/selectie.js	250	actie	btn('talk20:'+id,ask?'Reageer op verzoek':'Gesprek starten','sqLink');
+src/ui/career/selectie.js	258	actie	btn('player:'+i+(section?':'+section:''),ident+state+compare+issue+content,'sqBody')+link+'</article>';
+src/ui/career/selectie.js	275	venster	<details class="sqEntry49"'+(issues?' open':'')+'><summary>Inschrijving</summary>'+body+'</details>'};
+src/ui/career/selectie.js	282	actie	btn('player:'+r.i+':Groep',label(r.rel.captain,r.p.name))).join('');
+src/ui/career/selectie.js	286	actie	btn('suggest14','Basisadvies','primary'):'',btn('lineups','Opstellingen'),btn('tactics','Formatie')):'';
+src/ui/career/selectie.js	286	actie	btn('lineups','Opstellingen'),btn('tactics','Formatie')):'';
+src/ui/career/selectie.js	286	actie	btn('tactics','Formatie')):'';
+src/ui/career/selectie.js	287	venster	<details class="sqChoose49"><summary>Opstelling</summary>'+
+src/ui/career/selectie.js	289	actie	btn('training49',w.training?'Trainingsschema · '+esc(w.training.name):'Extra training','trainLink49'):'';
+src/ui/career/selectie.js	292	actie	btn('go15:Selectie:Fitheid','Fitheid bekijken'):'',btn('go15:Selectie:Planning','Bekijk de planning','pri
+src/ui/career/selectie.js	292	actie	btn('go15:Selectie:Planning','Bekijk de planning','primary'),btn('go15:Transfers:Markt','Spelers zoeken')
+src/ui/career/selectie.js	292	actie	btn('go15:Transfers:Markt','Spelers zoeken')):plan&&!entry?.issues?'':btn('go15:Selectie:Planning','Bekij
+src/ui/career/selectie.js	292	actie	btn('go15:Selectie:Planning','Bekijk de planning'));
+src/ui/career/selectie.js	295	actie	btn('speech21','Teamtoespraak'),btn('staff21','Staf raadplegen')):'');
+src/ui/career/selectie.js	295	actie	btn('staff21','Staf raadplegen')):'');
+src/ui/career/selectie.js	317	venster	<details class="sqExpand"><summary>Basis, fitste vijf of hoogste rating?</summary>'+
+src/ui/career/selectie.js	323	venster	<details class="sqExpand"><summary>Wat merk ik op het veld?</summary>'+
+src/ui/career/selectie.js	339	actie	<button type="button" data-perf49="'+key+'" aria-label="Sorteer op '+desc+'">'+label+'</button></th>';
+src/ui/career/selectie.js	344	actie	btn('player:'+i+':Speeltijd',esc(p.name))+'</th>'+
+src/ui/career/selectie.js	350	venster	<details class="sqExpand"><summary>Hoe lees ik deze cijfers?</summary><p>Min. staat voor gespeelde minute
+src/ui/career/selectie.js	382	veld	<select data-sq="'+key+'">'+options(items,s[key])+'</select></label>';
+src/ui/career/selectie.js	386	venster	<details class="sqExpand"><summary>Verhuurd · '+loan.length+'</summary><div class="sqHeads">'+
+src/ui/career/selectie.js	387	actie	btn('loanProgress12:'+esc(p.id),label(p.name,club.name)+(mode==='Waarde'?loanPay(w,p,club):note('Eigen we
+src/ui/career/selectie.js	395	veld	<input type="search" data-sq="q" maxlength="80" aria-label="Zoek op naam, land, profiel, rugnummer of rol
+src/ui/career/selectie.js	395	actie	<button type="button" class="sqToggle" aria-expanded="'+s.more+'" aria-controls="sqFilterPanel">'+modUiCl
+src/ui/career/selectie.js	397	actie	<button type="button" class="sqOrder" aria-label="Sorteerrichting wisselen, nu '+(s.asc?'oplopend':'aflop
+src/ui/career/selectie.js	399	actie	<button type="button" aria-label="Wis filters" class="sqReset">Wis</button></div></div></div>':'';
+src/ui/career/selectie.js	404	actie	<button type="button" data-cards49="'+i+'" aria-pressed="'+(!!s.cards===!!i)+'">'+title+'</button>').join
+src/ui/career/selectie.js	430	event	.onclick=()=>{s.cards=!!Number(b.dataset.cards49);draw()};
+src/ui/career/selectie.js	431	event	.onclick=e=>{
+src/ui/career/selectie.js	439	event	.onclick=()=>{s.more=!s.more;extra.hidden=!s.more;toggle.setAttribute('aria-expanded',String(s.more))};
+src/ui/career/selectie.js	445	event	.onclick=()=>{s.asc=!s.asc;draw()};
+src/ui/career/selectie.js	446	event	.onclick=()=>{
+src/ui/career/selectie.js	504	actie	btn('squad14:'+key+':'+id,text,'sqSet');
+src/ui/career/selectie.js	505	veld	<select id="'+id+'">'+options(pairs,String(sel))+'</select></label>';
+src/ui/career/selectie.js	517	actie	btn('talk20:'+id,'Ga in gesprek','primary')+(p.mood17?.promise20||r.review?btn('topic21:'+id+':agreement'
+src/ui/career/selectie.js	517	actie	btn('topic21:'+id+':agreement','Afspraak bespreken'):'')+'</div>':'')+
+src/ui/career/selectie.js	548	venster	toast(({cap:'Aanvoerders bijgewerkt',role:'Rol bijgewerkt',shirt:'Rugnummer bewaard'})[key]);
 src/ui/career/spelersbod.js	7	actie	<button type="button" class="'+style+'" data-bid-step="'+key+'"'+(id?' id="'+id+'"':'')+'>'+
 src/ui/career/spelersbod.js	12	actie	<button type="button" class="wish344" data-act="watch:'+esc(v)+':'+esc(p.id)+'" aria-pressed="'+active+'"
 src/ui/career/spelersbod.js	12	actie	data-act="watch:'+esc(v)+':'+esc(p.id)+'" aria-pressed="'+active+'">'+
@@ -1831,9 +1835,9 @@ src/ui/career/transfermarkt.js	398	actie	btn('dealview:all','Zoek bij alle spele
 src/ui/career/transfermarkt.js	398	actie	btn('clearfilters','Toon iedereen','tiny'))+'</div>')+pager+'</div>','marketList market346')+(compact?mor
 src/ui/career/transfermarkt.js	424	actie	jump('Geld','Transfers','Naar de boekingen'):''))+panel('Wereldmarkt',list(recent.filter(d=>d.from!==w.cl
 src/ui/career/transfermarkt.js	428	actie	jump('Transfers','Te koop','Transferlijst')))+queue28();
-src/ui/career/transfermarkt.js	429	actie	jump('Transfers','Verstuurd','Bekijk je biedingen'):quiet('Geen lopende koopbiedingen.')+jump('Transfers'
-src/ui/career/transfermarkt.js	429	actie	jump('Transfers','Bodarchief','Afgehandelde biedingen')))+'<div class="actions">'+marketStep14()+'</div>'
-src/ui/career/transfermarkt.js	432	actie	jump('Selectie','Contracten','Naar de selectie')));
+src/ui/career/transfermarkt.js	431	actie	jump('Transfers','Verstuurd','Bekijk je biedingen'):
+src/ui/career/transfermarkt.js	432	actie	jump('Transfers','Bodarchief','Afgehandelde biedingen'));
+src/ui/career/transfermarkt.js	437	actie	jump('Selectie','Contracten','Naar de selectie')));
 src/ui/career/verwerken.js	8	actie	<button type="button" id="stopDay">Stop na deze dag</button></div><p id="daysDone" class="quiet"></p>':''
 src/ui/career/verwerken.js	10	event	.onclick=()=>{
 src/ui/career/verwerken.js	42	venster	toast(clockText346()+(current?' · '+current.msg:modWorldMarket.clock346.deadline(w)?' · Deadline Day · sl
@@ -2017,25 +2021,25 @@ src/ui/coach-record.js	13	veld	<select data-q32="'+key+'">'+options(list,String(
 src/ui/coach-record.js	35	veld	<input id="nameCoach34" maxlength="48" autocomplete="name" value="'+esc(me.name)+'"></label>'+
 src/ui/coach-record.js	36	veld	<select id="natCoach34">'+options([['','Kies een land'],...list.map(n=>[n.c,n.n])],R.code(me.origin22)||'
 src/ui/coach-record.js	38	actie	btn('profile34:save','Gegevens opslaan','primary')+'</div>'
-src/ui/coach-record.js	135	actie	btn('bio32:me:Profiel','<span>Mijn positie <b>#'+mine.rank+'</b></span><span>Reputatie <b>'+mine.rep+'</b
-src/ui/coach-record.js	141	veld	<input type="number" min="0" inputmode="numeric" placeholder="Alle" data-q32="minimum" value="'+(minimum|
-src/ui/coach-record.js	143	venster	<details class="rankHelp49"><summary>Hoe telt deze ranglijst?</summary>'+note(history?explanation+' Rang
-src/ui/coach-record.js	146	actie	btn('bio32:'+escapeId(r.id)+':Profiel',
-src/ui/coach-record.js	174	venster	<details data-uitleg49><summary>Hoe telt de praktijk mee?</summary>'+
-src/ui/coach-record.js	183	venster	<details><summary>Hoe ontwikkel ik me?</summary>'+
-src/ui/coach-record.js	266	actie	line15('Duurste '+(side?'verkoop':'aankoop'),cash(high.fee),esc([w.hall32.names[high.pid],name(w,high.clu
-src/ui/coach-record.js	299	actie	line15(title+' · '+esc(name(w,row[9])),row[3]+'–'+row[4],esc(date(v.at)+' · '+competition(row[2])),result
-src/ui/coach-record.js	303	actie	line15(esc(title),record(x),quantity(x.games,'duel')+' · '+x.gf+'–'+x.ga+' goals'+(x.lg?' · '+quantity(x.
-src/ui/coach-record.js	309	actie	line15(esc(name(w,r[1])+' – '+name(w,r[9])),r[3]+'–'+r[4],esc([date(v.at),competition(r[2]),side,extra,ex
-src/ui/coach-record.js	324	actie	line15('Europa / interlands',a.euro+' / '+a.intl)+
-src/ui/coach-record.js	325	actie	line15('Titels / bekers',count(x=>x[1]==='C'&&x[0].startsWith('league/'))+' / '+count(x=>x[1]==='C'&&x[0]
-src/ui/coach-record.js	326	actie	line15('Promoties / degradaties',count(x=>x[1]==='U')+' / '+count(x=>x[1]==='D'))+
-src/ui/coach-record.js	327	actie	line15('Teamprijzen / individueel',count(x=>x[1]==='C')+' / '+count(x=>x[1]==='T')):
-src/ui/coach-record.js	360	actie	line15('S'+y.y+' · '+esc(result?result[0]+' · '+divName(result[1]):name(w,c)),record(a),esc(findings.filt
-src/ui/coach-record.js	368	actie	line15('Duurste aankoop',cash(costly.fee),esc([w.hall32.names[costly.pid]||'Naam onbekend',date(costly.at
-src/ui/coach-record.js	369	actie	line15((w.teams[s.c]?modUiShared.crest(w.teams[s.c]):'')+esc(name(w,s.c)),quantity(a.games,'duel'),esc((s
-src/ui/coach-record.js	376	actie	line15('Langste dienstverband',quantity(duration(w,longest),'dag','dagen'),esc(name(w,longest.c)+' · '+pe
-src/ui/coach-record.js	377	actie	line15('Europa',quantity(eu.length,'duel'),esc(unique(eu.map(v=>v.row[2])).map(k=>{
+src/ui/coach-record.js	138	actie	btn('bio32:'+escapeId(r.id)+':Profiel',
+src/ui/coach-record.js	154	actie	btn('bio32:me:Profiel','<span>Mijn positie <b>#'+mine.rank+'</b></span><span>Reputatie <b>'+mine.rep+'</b
+src/ui/coach-record.js	160	veld	<input type="number" min="0" max="'+Number.MAX_SAFE_INTEGER+'" inputmode="numeric" placeholder="Alle" dat
+src/ui/coach-record.js	162	venster	<details class="rankHelp49"><summary>Hoe telt deze ranglijst?</summary>'+note(history?explanation+' Rang
+src/ui/coach-record.js	189	venster	<details data-uitleg49><summary>Hoe telt de praktijk mee?</summary>'+
+src/ui/coach-record.js	198	venster	<details><summary>Hoe ontwikkel ik me?</summary>'+
+src/ui/coach-record.js	281	actie	line15('Duurste '+(side?'verkoop':'aankoop'),cash(high.fee),esc([w.hall32.names[high.pid],name(w,high.clu
+src/ui/coach-record.js	314	actie	line15(title+' · '+esc(name(w,row[9])),row[3]+'–'+row[4],esc(date(v.at)+' · '+competition(row[2])),result
+src/ui/coach-record.js	318	actie	line15(esc(title),record(x),quantity(x.games,'duel')+' · '+x.gf+'–'+x.ga+' goals'+(x.lg?' · '+quantity(x.
+src/ui/coach-record.js	324	actie	line15(esc(name(w,r[1])+' – '+name(w,r[9])),r[3]+'–'+r[4],esc([date(v.at),competition(r[2]),side,extra,ex
+src/ui/coach-record.js	339	actie	line15('Europa / interlands',a.euro+' / '+a.intl)+
+src/ui/coach-record.js	340	actie	line15('Titels / bekers',count(x=>x[1]==='C'&&x[0].startsWith('league/'))+' / '+count(x=>x[1]==='C'&&x[0]
+src/ui/coach-record.js	341	actie	line15('Promoties / degradaties',count(x=>x[1]==='U')+' / '+count(x=>x[1]==='D'))+
+src/ui/coach-record.js	342	actie	line15('Teamprijzen / individueel',count(x=>x[1]==='C')+' / '+count(x=>x[1]==='T')):
+src/ui/coach-record.js	375	actie	line15('S'+y.y+' · '+esc(result?result[0]+' · '+divName(result[1]):name(w,c)),record(a),esc(findings.filt
+src/ui/coach-record.js	383	actie	line15('Duurste aankoop',cash(costly.fee),esc([w.hall32.names[costly.pid]||'Naam onbekend',date(costly.at
+src/ui/coach-record.js	384	actie	line15((w.teams[s.c]?modUiShared.crest(w.teams[s.c]):'')+esc(name(w,s.c)),quantity(a.games,'duel'),esc((s
+src/ui/coach-record.js	391	actie	line15('Langste dienstverband',quantity(duration(w,longest),'dag','dagen'),esc(name(w,longest.c)+' · '+pe
+src/ui/coach-record.js	392	actie	line15('Europa',quantity(eu.length,'duel'),esc(unique(eu.map(v=>v.row[2])).map(k=>{
 src/ui/coach-talk.js	12	actie	btn('ct34:'+k+':'+esc(id),label,cls);
 src/ui/coach-talk.js	43	venster	<details><summary>Premies en afspraken</summary>'+
 src/ui/coach-talk.js	60	venster	<details><summary>'+esc(title)+'</summary>'+body+'</details>';
@@ -2049,23 +2053,23 @@ src/ui/coach-talk.js	244	veld	<input id="ct-'+k+'" type="number" step="1" inputm
 src/ui/coach-talk.js	280	venster	modal(t.name,html);
 src/ui/coach-talk.js	285	event	.addEventListener('change',showRule);plan.addEventListener('change',showRule);showRule();
 src/ui/coach-talk.js	285	event	.addEventListener('change',showRule);showRule();
-src/ui/coach-talk.js	328	event	.addEventListener('input',preview);box.addEventListener('change',preview);preview()
-src/ui/coach-talk.js	328	event	.addEventListener('change',preview);preview()
-src/ui/coach-talk.js	333	actie	<button class="ctCompact"'+palette346(t)+' data-act="ct34:open:'+esc(t.id)+'">'+crest(t)+'<span><b>'+esc(
-src/ui/coach-talk.js	333	actie	data-act="ct34:open:'+esc(t.id)+'">'+crest(t)+'<span><b>'+esc(t.name)+'</b><small>'+esc(r.state)+' · '+du
-src/ui/coach-talk.js	346	actie	btn('go15:Trainer:Vacatures','Bekijk vacatures','primary')+'</div>','ct34',offers?12:3)+
-src/ui/coach-talk.js	354	venster	<details class="coachVacancy49"'+palette346(t)+'><summary>'+crest(t)+'<span><b>'+esc(t.name)+'</b><small>
-src/ui/coach-talk.js	356	actie	btn('clubview:'+t.id,'Club bekijken','viewEmployer346')+
-src/ui/coach-talk.js	367	actie	btn('go15:Eigendom:Staf','Bekijk de trainersmarkt','viewEmployer346'):
-src/ui/coach-talk.js	374	venster	toast('Dit gesprek staat niet meer in het archief.');return true}
-src/ui/coach-talk.js	375	venster	modal(w.teams[club]?.name||w.defunct22?.[club]?.name||'Sollicitatie','<div class="ct34 coachDialogue">'+h
-src/ui/coach-talk.js	382	venster	modal(t.name,conversation(w,r));return true}
-src/ui/coach-talk.js	385	venster	modal('Direct opstappen',studyExit(w)+note('Je krijgt alleen het nog verschuldigde loon. Openstaande bedr
-src/ui/coach-talk.js	386	actie	btn('close','Blijven')+'</div>');return true
-src/ui/coach-talk.js	399	venster	toast('Het bestuur wil nu niet verder praten.');return true}
-src/ui/coach-talk.js	430	venster	toast(a.next?'Voorcontract ondertekend':'Contract ondertekend');
-src/ui/coach-talk.js	437	venster	toast(msg);return true}
-src/ui/coach-talk.js	442	venster	modal(t.name,conversation(w,r));
+src/ui/coach-talk.js	338	event	.addEventListener('input',preview);box.addEventListener('change',preview);preview()
+src/ui/coach-talk.js	338	event	.addEventListener('change',preview);preview()
+src/ui/coach-talk.js	343	actie	<button class="ctCompact"'+palette346(t)+' data-act="ct34:open:'+esc(t.id)+'">'+crest(t)+'<span><b>'+esc(
+src/ui/coach-talk.js	343	actie	data-act="ct34:open:'+esc(t.id)+'">'+crest(t)+'<span><b>'+esc(t.name)+'</b><small>'+esc(r.state)+' · '+du
+src/ui/coach-talk.js	356	actie	btn('go15:Trainer:Vacatures','Bekijk vacatures','primary')+'</div>','ct34',offers?12:3)+
+src/ui/coach-talk.js	364	venster	<details class="coachVacancy49"'+palette346(t)+'><summary>'+crest(t)+'<span><b>'+esc(t.name)+'</b><small>
+src/ui/coach-talk.js	366	actie	btn('clubview:'+t.id,'Club bekijken','viewEmployer346')+
+src/ui/coach-talk.js	377	actie	btn('go15:Eigendom:Staf','Bekijk de trainersmarkt','viewEmployer346'):
+src/ui/coach-talk.js	384	venster	toast('Dit gesprek staat niet meer in het archief.');return true}
+src/ui/coach-talk.js	385	venster	modal(w.teams[club]?.name||w.defunct22?.[club]?.name||'Sollicitatie','<div class="ct34 coachDialogue">'+h
+src/ui/coach-talk.js	392	venster	modal(t.name,conversation(w,r));return true}
+src/ui/coach-talk.js	395	venster	modal('Direct opstappen',studyExit(w)+note('Je krijgt alleen het nog verschuldigde loon. Openstaande bedr
+src/ui/coach-talk.js	396	actie	btn('close','Blijven')+'</div>');return true
+src/ui/coach-talk.js	409	venster	toast('Het bestuur wil nu niet verder praten.');return true}
+src/ui/coach-talk.js	440	venster	toast(a.next?'Voorcontract ondertekend':'Contract ondertekend');
+src/ui/coach-talk.js	447	venster	toast(msg);return true}
+src/ui/coach-talk.js	452	venster	modal(t.name,conversation(w,r));
 src/ui/competition-guide.js	54	venster	<details class="qualification"><summary>Europese plaatsen voor S'+(w.year+1)+' · '+year+'/'+String(year+1
 src/ui/competition-guide.js	55	actie	btn('go15:Competities:Coëfficiënten','Bekijk de landenlijst','tiny')+'</details>';
 src/ui/competition-guide.js	143	actie	btn('clubview:'+t.id,crest(t)+'<span>'+esc(t.name)+restart(t)+'</span><span aria-hidden="true">›</span>',
@@ -2158,7 +2162,7 @@ src/ui/desk.js	510	venster	<details class="prNotes49"><summary>'+(internal?'Over
 src/ui/desk.js	527	actie	btn('financial14','Financieel verslag ›');
 src/ui/desk.js	533	actie	btn('financial14','Financieel verslag ›')+btn('boardroom','Contracten en loonlasten')+'</div>';
 src/ui/desk.js	533	actie	btn('boardroom','Contracten en loonlasten')+'</div>';
-src/ui/desk.js	655	actie	href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+src/ui/desk.js	659	actie	href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
 src/ui/device-settings.js	9	venster	<details class="fold12"><summary>Wanneer is wisselen zinvol?</summary><p>Een schot of een botsing kost fi
 src/ui/device-settings.js	9	venster	<details class="fold12"><summary>Herstel en ontwikkeling</summary><p>Kijk in Selectie bij Fitheid voor he
 src/ui/device-settings.js	17	veld	<select id="helpTopic">'+options(chapters49().map(([title],i)=>[i,title]),0)+'</select></label><div id="h
@@ -2174,8 +2178,8 @@ src/ui/device-settings.js	52	actie	btn('resetDevice','Herstel deze instellingen'
 src/ui/device-settings.js	71	venster	toast('Instellingen hersteld');
 src/ui/device-settings.js	73	actie	data-act="'+key+'"]')?.focus({preventScroll:true});
 src/ui/device-settings.js	75	venster	toast('Niet alles kon worden opgeslagen. Controleer je keuzes bij het volgende bezoek.');
-src/ui/discs.js	113	event	.addEventListener('contextlost',()=>{
-src/ui/discs.js	126	event	.addEventListener('load',paint,{once:true});
+src/ui/discs.js	119	event	.addEventListener('contextlost',()=>{
+src/ui/discs.js	132	event	.addEventListener('load',paint,{once:true});
 src/ui/drag.js	51	event	.onpointerdown=e=>{
 src/ui/drag.js	78	event	.addEventListener(key,interrupt,settings);
 src/ui/drag.js	79	event	.addEventListener('visibilitychange',()=>{if(document.hidden)interrupt()},settings);
@@ -2203,8 +2207,8 @@ src/ui/fixture-report.js	17	actie	btn('clubview:'+esc(id),label,'inlineClub345')
 src/ui/fixture-report.js	20	actie	<button class="score346" aria-label="'+result+' · alle doelpunten">'+result+'</button>':result;
 src/ui/fixture-report.js	36	venster	<details class="matchGate49"><summary>Bezoek en opbrengst</summary>'+content+'</details>':'';
 src/ui/fixture-report.js	53	venster	modal('Wedstrijduitslag',banner+
-src/ui/fixture-report.js	55	actie	btn('close','Verder','primary'));
-src/ui/fixture-report.js	63	event	.onclick=()=>{
+src/ui/fixture-report.js	56	actie	btn('close','Verder','primary'));
+src/ui/fixture-report.js	64	event	.onclick=()=>{
 src/ui/friends-cup.js	98	event	.onsuccess=()=>{
 src/ui/friends-cup.js	109	event	.onabort=()=>reject(error||tx.error||Error('Beker opslaan mislukt'));
 src/ui/friends-cup.js	110	event	.oncomplete=()=>resolve(change?updated:{cup:header.result,active:active.result});
@@ -2308,8 +2312,8 @@ src/ui/lesson-pitch.js	75	event	.addEventListener('blur',cancel);
 src/ui/licensing.js	39	event	.addEventListener('input',update);update();
 src/ui/licensing.js	42	venster	<details class="fold11"'+(open?' open':'')+'><summary>'+esc(label)+'</summary>'+content+'</details>';
 src/ui/licensing.js	46	actie	btn(id,label,prominent?'primary':'tiny');
-src/ui/licensing.js	128	actie	btn((w.club===t.id&&!w.unemployed20?'go15:Geld:Toezicht':'toezicht11:club:'+esc(t.id)),
-src/ui/licensing.js	178	actie	btn('toezicht11:register:'+(personal?'mine':'all'),symbol+'<span><small>Licentiecommissie · '+stamp(recor
+src/ui/licensing.js	161	actie	btn((w.club===t.id&&!w.unemployed20?'go15:Geld:Toezicht':'toezicht11:club:'+esc(t.id)),
+src/ui/licensing.js	211	actie	btn('toezicht11:register:'+(personal?'mine':'all'),symbol+'<span><small>Licentiecommissie · '+stamp(recor
 src/ui/live.js	29	venster	toast('Wissel · '+change.out[0]+' → '+change.into[0]);
 src/ui/live.js	99	actie	btn(key,(controls346[key]||'')+text,cls);
 src/ui/live.js	111	actie	<button data-act="lineups" aria-label="'+esc(label+' · '+desc)+'" title="'+esc(desc)+'">'+
@@ -2392,32 +2396,32 @@ src/ui/news.js	23	actie	<button class="newsFollow" data-act="followClub:'+esc(id
 src/ui/news.js	23	actie	data-act="followClub:'+esc(id)+'" aria-pressed="'+on+'">'+
 src/ui/news.js	173	venster	<details class="newsSource"><summary>Interview na '+esc(q.duel.label)+'</summary>'+
 src/ui/news.js	177	actie	btn('publish32:'+esc(q.f.id)+':'+i,
-src/ui/news.js	395	venster	<details class="newsSource"><summary>Terugblik · S'+h.year+' · '+esc(name)+'</summary>'+
-src/ui/news.js	397	actie	btn('old20:'+h.year+':'+esc(club),'Jaarboek en wedstrijden','newsItem')+'</details>';
-src/ui/news.js	424	actie	btn('clubview:'+esc(id),
-src/ui/news.js	426	actie	btn('bio32:'+esc(encodeURIComponent(id))+':Profiel',
-src/ui/news.js	432	actie	btn(esc(r.link),action+' ›','primary wide') : '')+staff+related+'</article>';
-src/ui/news.js	433	venster	modal('Clubnieuws',content);
-src/ui/news.js	435	event	.onclick=()=>{
-src/ui/news.js	452	actie	<button type="button" class="headline346" data-read346="'+i+'"><i class="cover346 '+cover346(r)+'">'+imag
-src/ui/news.js	455	event	.onclick=()=>read346(w,pick[+button.dataset.read346]);
-src/ui/news.js	458	veld	<input id="findNews346" type="search" aria-label="Zoek in het nieuws" placeholder="Zoek in het nieuws…" m
-src/ui/news.js	479	veld	<select data-news="'+key+'">'+options(list,String(value))+'</select></label>';
-src/ui/news.js	480	actie	<button data-front="'+esc(key)+'" aria-pressed="'+yes+'">'+esc(label)+'</button>';
-src/ui/news.js	499	venster	<details class="newsSource"><summary>Hoe vaak kloppen de bronnen?</summary>'+
-src/ui/news.js	507	actie	btn('clubview:'+esc(id),esc(w.teams[id].name))).join('')+'</div>':'';
-src/ui/news.js	514	actie	btn('story20:'+esc(r.id),esc(r.name)+' · Loopbaan','tiny')+
-src/ui/news.js	515	actie	btn('clubview:'+esc(id),
-src/ui/news.js	520	actie	<button type="button" class="open346" data-read346="'+part.indexOf(r)+'" aria-label="Lees bericht · '+esc
-src/ui/news.js	521	actie	btn(esc(r.link),text,'newsItem'):'<button type="button" data-read346="'+part.indexOf(r)+'">'+text+'</butt
-src/ui/news.js	521	actie	<button type="button" data-read346="'+part.indexOf(r)+'">'+text+'</button>')+'</div>';
-src/ui/news.js	546	venster	<details><summary>Dezelfde kop op '+others.length+
-src/ui/news.js	549	venster	<details open><summary>'+esc(r.kind)+' · '+day(w,r.year,r.date)+
-src/ui/news.js	555	actie	<button type="button" class="lead346 '+cover346(lead)+'" data-read346="0"><small>'+esc(lead.highlight||le
-src/ui/news.js	567	event	.onclick=()=>read346(w,part[+button.dataset.read346]);
-src/ui/news.js	570	event	.oninput=e=>{
-src/ui/news.js	577	event	.onchange=e=>{
-src/ui/news.js	587	event	.onclick=e=>{
+src/ui/news.js	399	venster	<details class="newsSource"><summary>Terugblik · S'+h.year+' · '+esc(name)+'</summary>'+
+src/ui/news.js	401	actie	btn('old20:'+h.year+':'+esc(club),'Jaarboek en wedstrijden','newsItem')+'</details>';
+src/ui/news.js	428	actie	btn('clubview:'+esc(id),
+src/ui/news.js	430	actie	btn('bio32:'+esc(encodeURIComponent(id))+':Profiel',
+src/ui/news.js	436	actie	btn(esc(r.link),action+' ›','primary wide') : '')+staff+related+'</article>';
+src/ui/news.js	437	venster	modal('Clubnieuws',content);
+src/ui/news.js	439	event	.onclick=()=>{
+src/ui/news.js	459	actie	<button type="button" class="headline346" data-read346="'+i+'"><i class="cover346 '+cover346(r)+'">'+imag
+src/ui/news.js	462	event	.onclick=()=>read346(w,pick[+button.dataset.read346]);
+src/ui/news.js	465	veld	<input id="findNews346" type="search" aria-label="Zoek in het nieuws" placeholder="Zoek in het nieuws…" m
+src/ui/news.js	486	veld	<select data-news="'+key+'">'+options(list,String(value))+'</select></label>';
+src/ui/news.js	487	actie	<button data-front="'+esc(key)+'" aria-pressed="'+yes+'">'+esc(label)+'</button>';
+src/ui/news.js	506	venster	<details class="newsSource"><summary>Hoe vaak kloppen de bronnen?</summary>'+
+src/ui/news.js	514	actie	btn('clubview:'+esc(id),esc(w.teams[id].name))).join('')+'</div>':'';
+src/ui/news.js	521	actie	btn('story20:'+esc(r.id),esc(r.name)+' · Loopbaan','tiny')+
+src/ui/news.js	522	actie	btn('clubview:'+esc(id),
+src/ui/news.js	527	actie	<button type="button" class="open346" data-read346="'+part.indexOf(r)+'" aria-label="Lees bericht · '+esc
+src/ui/news.js	528	actie	btn(esc(r.link),text,'newsItem'):'<button type="button" data-read346="'+part.indexOf(r)+'">'+text+'</butt
+src/ui/news.js	528	actie	<button type="button" data-read346="'+part.indexOf(r)+'">'+text+'</button>')+'</div>';
+src/ui/news.js	553	venster	<details><summary>Dezelfde kop op '+others.length+
+src/ui/news.js	556	venster	<details open><summary>'+esc(r.kind)+' · '+day(w,r.year,r.date)+
+src/ui/news.js	562	actie	<button type="button" class="lead346 '+cover346(lead)+'" data-read346="0"><small>'+esc(lead.highlight||le
+src/ui/news.js	574	event	.onclick=()=>read346(w,part[+button.dataset.read346]);
+src/ui/news.js	577	event	.oninput=e=>{
+src/ui/news.js	584	event	.onchange=e=>{
+src/ui/news.js	594	event	.onclick=e=>{
 src/ui/opposition.js	29	actie	<button type="button" data-compare346="'+i+'" aria-label="'+esc(title)+'"><b>'+label+'</b></button>':'<b>
 src/ui/opposition.js	70	venster	modal('Wedstrijdverslag','<p class="muted">'+esc(stamp)+'</p>'+
 src/ui/opposition.js	97	actie	<button data-team37="'+s+'" type="button">'+crest(t)+'<b>'+esc(t.name)+'</b>'+
@@ -2633,17 +2637,17 @@ src/ui/shared.js	219	veld	<select id="'+id+'">'+Array.from(groups,([country,a])=
 src/ui/shared.js	248	event	.addEventListener('input',paint);
 src/ui/shared.js	249	event	.addEventListener(event,paint);
 src/ui/shared.js	263	event	.onclick=()=>{
-src/ui/shared.js	279	event	.addEventListener('keydown',e=>{
-src/ui/shared.js	288	event	.addEventListener('cancel',e=>{
-src/ui/shared.js	293	event	.addEventListener('click',e=>{
-src/ui/shared.js	294	actie	data-act="close"], #sheet .sheetbody:has(> .result346) > [data-act="close"]');
-src/ui/shared.js	294	actie	data-act="close"]');
-src/ui/shared.js	310	venster	modal(title,html){
-src/ui/shared.js	318	actie	<button class="close" aria-label="Sluiten" data-act="close">×</button></header><div class="sheetbody">'+h
-src/ui/shared.js	318	actie	data-act="close">×</button></header><div class="sheetbody">'+html+'</div>';
-src/ui/shared.js	324	venster	.showModal();d.scrollTop=0;return}
-src/ui/shared.js	335	event	.addEventListener('close',e=>{if(e.target.id==='sheet'&&e.target.querySelector('#toast'))document.body.ap
-src/ui/shared.js	336	venster	toast(msg){const el=$('#toast');const sheet=$('#sheet');const root=sheet.open?sheet:document.body;if(el.p
+src/ui/shared.js	280	event	.addEventListener('keydown',e=>{
+src/ui/shared.js	289	event	.addEventListener('cancel',e=>{
+src/ui/shared.js	294	event	.addEventListener('click',e=>{
+src/ui/shared.js	295	actie	data-act="close"], #sheet .sheetbody:has(> .result346) > [data-act="close"]');
+src/ui/shared.js	295	actie	data-act="close"]');
+src/ui/shared.js	311	venster	modal(title,html){
+src/ui/shared.js	319	actie	<button class="close" aria-label="Sluiten" data-act="close">×</button></header><div class="sheetbody">'+h
+src/ui/shared.js	319	actie	data-act="close">×</button></header><div class="sheetbody">'+html+'</div>';
+src/ui/shared.js	325	venster	.showModal();d.scrollTop=0;return}
+src/ui/shared.js	336	event	.addEventListener('close',e=>{if(e.target.id==='sheet'&&e.target.querySelector('#toast'))document.body.ap
+src/ui/shared.js	337	venster	toast(msg){const el=$('#toast');const sheet=$('#sheet');const root=sheet.open?sheet:document.body;if(el.p
 src/ui/shootout.js	15	actie	btn('pause','Pauze')+'</div>';
 src/ui/shootout.js	21	actie	<button data-move="'+i+'" data-step="'+d+'" aria-label="'+esc(a.name)+(d===1?' later':' eerder')+'" '+(p.
 src/ui/shootout.js	23	actie	<button id="advies21">Advies herstellen</button>'+btn('pen:order','Bevestig volgorde','primary')+'</div>'
@@ -2729,67 +2733,67 @@ src/ui/statistics.js	633	venster	<details data-half49="'+i+'"><summary>'+label+'
 src/ui/statistics.js	636	venster	<details data-stats49><summary>Wedstrijdtabel en periodes</summary>'+halves+players+timeline+'</details>'
 src/ui/statistics.js	641	event	.addEventListener('click',e=>{
 src/ui/substitutions.js	69	actie	btn('team:'+s,crest(t)+esc(t.name)+'<small data-left23="'+s+'">'+count+(count===1?' wissel':' wissels')+'
-src/ui/substitutions.js	74	actie	<button id="unschedule22">Plan wissen</button>':'</span>')+'</div>';
-src/ui/substitutions.js	75	venster	modal('Opstelling na rust',tabs+status+'<select aria-label="Formatie" id="halfForm">'+options([['','Huidi
-src/ui/substitutions.js	75	veld	<select aria-label="Formatie" id="halfForm">'+options([['','Huidige formatie'],...Object.keys(menu).map(k
-src/ui/substitutions.js	75	actie	<button class="primary" id="setFive">Opstelling opslaan</button></div>');
-src/ui/substitutions.js	78	event	.onclick=()=>{
-src/ui/substitutions.js	94	actie	<button aria-label="Positie '+(k+1)+'" data-pos="'+k+'" style="'+modUiDrag.position(x,y)+'" class="'+(k==
-src/ui/substitutions.js	103	actie	<button class="breakChoice21" '+(locked?'disabled':'')+' '+(sub?'data-replace21="'+i+'"':'data-active21="
-src/ui/substitutions.js	107	event	.onclick=e=>{
-src/ui/substitutions.js	139	event	.onclick=e=>{
-src/ui/substitutions.js	157	event	.onclick=()=>{
-src/ui/substitutions.js	167	actie	<button class="ssl-player" data-inspect="'+i+'" aria-pressed="false"><strong class="'+modUiShared.rating3
-src/ui/substitutions.js	171	veld	<select hidden id="subout">'+choose(active,true)+'</select><select hidden id="subin">'+choose(reserves,fa
-src/ui/substitutions.js	171	veld	<select hidden id="subin">'+choose(reserves,false)+'</select><div id="subdelta"></div>'+btn('swap:'+side,
-src/ui/substitutions.js	171	actie	btn('swap:'+side,'Wissel bevestigen','primary')+'</div>':'';
-src/ui/substitutions.js	172	venster	modal('Spelers & wissels',tabs+'<p>'+message+'</p><div id="subprofile"></div><h3>Op het veld</h3><small>'
-src/ui/substitutions.js	178	actie	data-act="swap:'+side+'"]');
-src/ui/substitutions.js	192	event	.onclick=()=>{
-src/ui/substitutions.js	244	actie	<button type="button" data-edit17="undo" disabled>Ongedaan</button><button type="button" data-edit17="mir
-src/ui/substitutions.js	244	actie	<button type="button" data-edit17="mirror">Spiegelen</button>'+
-src/ui/substitutions.js	245	actie	<button type="button" data-edit17="reset">Herstellen</button>':'')+
-src/ui/substitutions.js	246	venster	<details class="adjust49"><summary>Fijn afstellen</summary><div>'+arrows.map(([key,label,icon])=>'<button
-src/ui/substitutions.js	246	actie	<button type="button" aria-label="Eén stap naar '+label+'" data-edit17="'+key+'">'+icon+'</button>').join
-src/ui/substitutions.js	259	event	.onpointerdown=e=>{
-src/ui/substitutions.js	264	event	.onpointercancel=bar.onlostpointercapture=e=>{
-src/ui/substitutions.js	264	event	.onlostpointercapture=e=>{
-src/ui/substitutions.js	267	event	.onpointerup=e=>{
-src/ui/substitutions.js	274	event	.onclick=e=>{
-src/ui/substitutions.js	286	venster	toast('Te weinig ruimte om te spiegelen.');
-src/ui/substitutions.js	306	actie	<button type="button" class="preset21" data-layout="'+esc(k)+'" aria-pressed="'+(k===selected)+'" aria-la
-src/ui/substitutions.js	314	actie	<button type="button" class="tiny" data-reset21 '+(selected==='club'?'hidden':'')+'>Clubformatie</button>
-src/ui/substitutions.js	317	event	.onclick=e=>{
-src/ui/substitutions.js	352	veld	<input maxlength="28" aria-label="Naam voor eigen opstelling" placeholder="Naam voor eigen opstelling"><b
-src/ui/substitutions.js	352	actie	<button type="button">Bewaar</button></div>'+
-src/ui/substitutions.js	353	actie	<button type="button">Annuleer</button><button type="button">Vervang</button></div>';
-src/ui/substitutions.js	353	actie	<button type="button">Vervang</button></div>';
-src/ui/substitutions.js	372	actie	<button type="button" class="formdot '+(i===focus?'on':'')+'" data-slot="'+i+'" style="'+modUiDrag.positi
-src/ui/substitutions.js	387	event	.onclick=e=>{
-src/ui/substitutions.js	417	event	.addEventListener('detach33',()=>{name='';history.clean();paint()});
-src/ui/substitutions.js	418	event	.oninput=()=>{confirm.hidden=true};
-src/ui/substitutions.js	419	event	.onclick=()=>store(false);
-src/ui/substitutions.js	420	event	.onclick=()=>{confirm.hidden=true;note.textContent='Bewaren geannuleerd.'};
-src/ui/substitutions.js	421	event	.onclick=()=>store(true);
-src/ui/substitutions.js	454	actie	<button id="closePlan21" aria-label="Sluiten">×</button></div>'+
-src/ui/substitutions.js	455	actie	<button data-side21="'+i+'" aria-pressed="'+(s===i)+'">'+crest(m.teams[i])+esc(m.teams[i].name)+'</button
-src/ui/substitutions.js	458	veld	<select id="bookLive49" class="wide" aria-label="Eigen opstelling kiezen"></select>'+
-src/ui/substitutions.js	459	venster	<details class="liveNote31"><summary>Toelichting op de opstelling</summary><div class="about17" id="liveA
-src/ui/substitutions.js	463	veld	<input id="title21" aria-label="Naam voor eigen formatie" placeholder="Eigen variant" maxlength="28"><but
-src/ui/substitutions.js	463	actie	<button id="store21">Bewaar</button></div>'+
-src/ui/substitutions.js	464	actie	<button id="clear21">'+(goal?'Annuleren':'Plan wissen')+'</button><button class="primary" id="commit21">K
-src/ui/substitutions.js	464	actie	<button class="primary" id="commit21">Klaarzetten</button></div>';
-src/ui/substitutions.js	488	event	.onchange=()=>{
-src/ui/substitutions.js	505	actie	<button type="button" class="formdot '+(i===focus?'on':'')+'" data-slot="'+i+'" style="'+modUiDrag.positi
-src/ui/substitutions.js	507	actie	<button data-id21="'+i+'" '+(absent[i]?'disabled':'')+' aria-pressed="'+(focus===i)+'"><b>'+(i+1)+'</b>'+
-src/ui/substitutions.js	515	event	.onclick=e=>{
-src/ui/substitutions.js	536	event	.onclick=e=>{
-src/ui/substitutions.js	542	event	.onclick=async()=>{
-src/ui/substitutions.js	560	event	.onclick=()=>pane.remove();
-src/ui/substitutions.js	561	event	.onclick=()=>{if(!goal&&pane.isConnected&&allowed()){modCoreFormations.plan21(m,s,null);save();modUiShare
-src/ui/substitutions.js	561	venster	toast('Plan gewist')}pane.remove()};
-src/ui/substitutions.js	562	event	.onclick=()=>{
-src/ui/substitutions.js	568	venster	toast(name+(goal?' · deze aftrap':' · volgende aftrap'))
+src/ui/substitutions.js	75	actie	<button id="unschedule22">Plan wissen</button>':'</span>')+'</div>';
+src/ui/substitutions.js	76	venster	modal('Opstelling na rust',tabs+status+'<select aria-label="Formatie" id="halfForm">'+options([['','Huidi
+src/ui/substitutions.js	76	veld	<select aria-label="Formatie" id="halfForm">'+options([['','Huidige formatie'],...Object.keys(menu).map(k
+src/ui/substitutions.js	76	actie	<button class="primary" id="setFive">Opstelling opslaan</button></div>');
+src/ui/substitutions.js	79	event	.onclick=()=>{
+src/ui/substitutions.js	95	actie	<button aria-label="'+number(ids[k],k)+' · '+esc(team.roster[ids[k]].name)+'" data-pos="'+k+'" style="'+m
+src/ui/substitutions.js	104	actie	<button class="breakChoice21" '+(locked?'disabled':'')+' '+(sub?'data-replace21="'+i+'"':'data-active21="
+src/ui/substitutions.js	108	event	.onclick=e=>{
+src/ui/substitutions.js	140	event	.onclick=e=>{
+src/ui/substitutions.js	158	event	.onclick=()=>{
+src/ui/substitutions.js	168	actie	<button class="ssl-player" data-inspect="'+i+'" aria-pressed="false"><strong class="'+modUiShared.rating3
+src/ui/substitutions.js	172	veld	<select hidden id="subout">'+choose(active,true)+'</select><select hidden id="subin">'+choose(reserves,fa
+src/ui/substitutions.js	172	veld	<select hidden id="subin">'+choose(reserves,false)+'</select><div id="subdelta"></div>'+btn('swap:'+side,
+src/ui/substitutions.js	172	actie	btn('swap:'+side,'Wissel bevestigen','primary')+'</div>':'';
+src/ui/substitutions.js	173	venster	modal('Spelers & wissels',tabs+'<p>'+message+'</p><div id="subprofile"></div><h3>Op het veld</h3><small>'
+src/ui/substitutions.js	179	actie	data-act="swap:'+side+'"]');
+src/ui/substitutions.js	193	event	.onclick=()=>{
+src/ui/substitutions.js	245	actie	<button type="button" data-edit17="undo" disabled>Ongedaan</button><button type="button" data-edit17="mir
+src/ui/substitutions.js	245	actie	<button type="button" data-edit17="mirror">Spiegelen</button>'+
+src/ui/substitutions.js	246	actie	<button type="button" data-edit17="reset">Herstellen</button>':'')+
+src/ui/substitutions.js	247	venster	<details class="adjust49"><summary>Fijn afstellen</summary><div>'+arrows.map(([key,label,icon])=>'<button
+src/ui/substitutions.js	247	actie	<button type="button" aria-label="Eén stap naar '+label+'" data-edit17="'+key+'">'+icon+'</button>').join
+src/ui/substitutions.js	260	event	.onpointerdown=e=>{
+src/ui/substitutions.js	265	event	.onpointercancel=bar.onlostpointercapture=e=>{
+src/ui/substitutions.js	265	event	.onlostpointercapture=e=>{
+src/ui/substitutions.js	268	event	.onpointerup=e=>{
+src/ui/substitutions.js	275	event	.onclick=e=>{
+src/ui/substitutions.js	287	venster	toast('Te weinig ruimte om te spiegelen.');
+src/ui/substitutions.js	307	actie	<button type="button" class="preset21" data-layout="'+esc(k)+'" aria-pressed="'+(k===selected)+'" aria-la
+src/ui/substitutions.js	315	actie	<button type="button" class="tiny" data-reset21 '+(selected==='club'?'hidden':'')+'>Clubformatie</button>
+src/ui/substitutions.js	318	event	.onclick=e=>{
+src/ui/substitutions.js	353	veld	<input maxlength="28" aria-label="Naam voor eigen opstelling" placeholder="Naam voor eigen opstelling"><b
+src/ui/substitutions.js	353	actie	<button type="button">Bewaar</button></div>'+
+src/ui/substitutions.js	354	actie	<button type="button">Annuleer</button><button type="button">Vervang</button></div>';
+src/ui/substitutions.js	354	actie	<button type="button">Vervang</button></div>';
+src/ui/substitutions.js	373	actie	<button type="button" class="formdot '+(i===focus?'on':'')+'" data-slot="'+i+'" style="'+modUiDrag.positi
+src/ui/substitutions.js	388	event	.onclick=e=>{
+src/ui/substitutions.js	418	event	.addEventListener('detach33',()=>{name='';history.clean();paint()});
+src/ui/substitutions.js	419	event	.oninput=()=>{confirm.hidden=true};
+src/ui/substitutions.js	420	event	.onclick=()=>store(false);
+src/ui/substitutions.js	421	event	.onclick=()=>{confirm.hidden=true;note.textContent='Bewaren geannuleerd.'};
+src/ui/substitutions.js	422	event	.onclick=()=>store(true);
+src/ui/substitutions.js	456	actie	<button id="closePlan21" aria-label="Sluiten">×</button></div>'+
+src/ui/substitutions.js	457	actie	<button data-side21="'+i+'" aria-pressed="'+(s===i)+'">'+crest(m.teams[i])+esc(m.teams[i].name)+'</button
+src/ui/substitutions.js	460	veld	<select id="bookLive49" class="wide" aria-label="Eigen opstelling kiezen"></select>'+
+src/ui/substitutions.js	461	venster	<details class="liveNote31"><summary>Toelichting op de opstelling</summary><div class="about17" id="liveA
+src/ui/substitutions.js	465	veld	<input id="title21" aria-label="Naam voor eigen formatie" placeholder="Eigen variant" maxlength="28"><but
+src/ui/substitutions.js	465	actie	<button id="store21">Bewaar</button></div>'+
+src/ui/substitutions.js	466	actie	<button id="clear21">'+(goal?'Annuleren':'Plan wissen')+'</button><button class="primary" id="commit21">K
+src/ui/substitutions.js	466	actie	<button class="primary" id="commit21">Klaarzetten</button></div>';
+src/ui/substitutions.js	490	event	.onchange=()=>{
+src/ui/substitutions.js	507	actie	<button type="button" class="formdot '+(i===focus?'on':'')+'" data-slot="'+i+'" style="'+modUiDrag.positi
+src/ui/substitutions.js	509	actie	<button data-id21="'+i+'" '+(absent[i]?'disabled':'')+' aria-pressed="'+(focus===i)+'"><b>'+number(id,i)+
+src/ui/substitutions.js	517	event	.onclick=e=>{
+src/ui/substitutions.js	538	event	.onclick=e=>{
+src/ui/substitutions.js	544	event	.onclick=async()=>{
+src/ui/substitutions.js	562	event	.onclick=()=>pane.remove();
+src/ui/substitutions.js	563	event	.onclick=()=>{if(!goal&&pane.isConnected&&allowed()){modCoreFormations.plan21(m,s,null);save();modUiShare
+src/ui/substitutions.js	563	venster	toast('Plan gewist')}pane.remove()};
+src/ui/substitutions.js	564	event	.onclick=()=>{
+src/ui/substitutions.js	570	venster	toast(name+(goal?' · deze aftrap':' · volgende aftrap'))
 src/ui/tactic-library.js	260	venster	toast('Uitslag verwerkt. Geen ruimte voor deze vergelijking in het Tactieklab.')}
 src/ui/tactics-lab.js	6	actie	<button type="button" class="'+style+'" id="'+id+'">'+text+'</button>';
 src/ui/tactics-lab.js	17	actie	<button data-entry="'+i+'">'+preview(p)+'<span><b>'+esc(name)+'</b><small>'+esc([entry.target&&'Tegen '+e
@@ -2851,41 +2855,41 @@ src/ui/team-picker.js	97	actie	btn('pickroot','‹ Land','pickBack49')+badge49(L
 src/ui/team-picker.js	99	actie	btn('pickdivision:'+v+':'+d,'<span>'+division(d)+'</span><i aria-hidden="true">'+list.slice(0,3).map(c=>c
 src/ui/team-picker.js	102	actie	btn('pickleague:'+v,'‹ '+country,'pickBack49')+division(+z)+'</div>'+choices(clubs.filter(c=>c.country===
 src/ui/team-picker.js	103	actie	btn('pickroot','‹ Clubs','pickBack49')+'Nationale teams</div>'+search49(true)+'<div id="national-results"
-src/ui/team-sheet/bewerken.js	23	actie	<button type="button" class="switch345" aria-label="'+esc(action+' · '+text)+'" aria-pressed="'+(picked==
-src/ui/team-sheet/bewerken.js	24	actie	<button type="button" class="person345" aria-label="'+esc('Profiel van '+p.name+', nummer '+n+', '+measur
-src/ui/team-sheet/bewerken.js	24	actie	data-act="'+esc(profileOf(p))+'">'+
-src/ui/team-sheet/bewerken.js	60	event	.addEventListener('scroll',scrollCue345,{passive:true});
-src/ui/team-sheet/bewerken.js	74	actie	<button type="button" class="formdot'+(i===focus?' on':'')+'" data-slot="'+i+'" style="'+modUiDrag.positi
-src/ui/team-sheet/bewerken.js	79	actie	<button type="button" data-act="'+esc(profileOf(p))+'"><b>'+numberOf(p)+' · '+esc(p.name)+'</b>'+
-src/ui/team-sheet/bewerken.js	79	actie	data-act="'+esc(profileOf(p))+'"><b>'+numberOf(p)+' · '+esc(p.name)+'</b>'+
-src/ui/team-sheet/bewerken.js	103	actie	<button type="button" data-out345="'+i+'"'+(valid?'':' disabled')+'><b>'+numberOf(p)+'</b>'+esc(p.name)+(
-src/ui/team-sheet/bewerken.js	105	event	.onclick=e=>{
-src/ui/team-sheet/bewerken.js	110	event	.onclick=()=>swapDialog.close();
-src/ui/team-sheet/bewerken.js	111	venster	.showModal();
-src/ui/team-sheet/bewerken.js	134	event	.onclick=e=>{
-src/ui/team-sheet/bewerken.js	138	event	.onclick=e=>{
-src/ui/team-sheet/bewerken.js	147	event	.onchange=()=>{
-src/ui/team-sheet/bewerken.js	151	event	.onclick=()=>{
-src/ui/team-sheet/bewerken.js	164	event	.addEventListener('click',e=>{
-src/ui/team-sheet/slepen.js	156	event	.addEventListener('pointerdown',e=>{
-src/ui/team-sheet/slepen.js	180	event	.addEventListener(key,cancel,settings);
-src/ui/team-sheet/slepen.js	181	event	.addEventListener('pointerdown',ev=>{if(ev.pointerId!==g.id)cancel()},{...settings,capture:true});
-src/ui/team-sheet/slepen.js	182	event	.addEventListener('keydown',ev=>{if(ev.key==='Escape'){ev.preventDefault();cancel()}},settings);
-src/ui/team-sheet/slepen.js	183	event	.addEventListener('visibilitychange',()=>{if(document.hidden)cancel()},settings);
-src/ui/team-sheet/slepen.js	184	event	.addEventListener('pointermove',move,{...settings,passive:false});
-src/ui/team-sheet/slepen.js	185	event	.addEventListener(kind,end,settings);
-src/ui/team-sheet/slepen.js	187	event	.addEventListener('contextmenu',e=>{if(gesture)e.preventDefault()});
-src/ui/team-sheet/slepen.js	188	event	.addEventListener('click',e=>{
-src/ui/team-sheet/veld.js	29	veld	<select id="display345" aria-label="Statistiek op het veld">'+options(Object.entries(measurements345),'ra
+src/ui/team-sheet/bewerken.js	24	actie	<button type="button" class="switch345" aria-label="'+esc(action+' · '+n+' · '+text)+'" aria-pressed="'+(
+src/ui/team-sheet/bewerken.js	25	actie	<button type="button" class="person345" aria-label="'+esc('Profiel van '+p.name+', nummer '+n+', '+measur
+src/ui/team-sheet/bewerken.js	25	actie	data-act="'+esc(profileOf(p))+'">'+
+src/ui/team-sheet/bewerken.js	61	event	.addEventListener('scroll',scrollCue345,{passive:true});
+src/ui/team-sheet/bewerken.js	78	actie	<button type="button" class="formdot'+(i===focus?' on':'')+'" data-slot="'+i+'" style="'+modUiDrag.positi
+src/ui/team-sheet/bewerken.js	84	actie	<button type="button" data-act="'+esc(profileOf(p))+'">'+
+src/ui/team-sheet/bewerken.js	84	actie	data-act="'+esc(profileOf(p))+'">'+
+src/ui/team-sheet/bewerken.js	119	actie	<button type="button" data-out345="'+i+'"'+(valid?'':' disabled')+'><b>'+numberOf(p)+'</b>'+esc(p.name)+(
+src/ui/team-sheet/bewerken.js	121	event	.onclick=e=>{
+src/ui/team-sheet/bewerken.js	126	event	.onclick=()=>swapDialog.close();
+src/ui/team-sheet/bewerken.js	127	venster	.showModal();
+src/ui/team-sheet/bewerken.js	159	event	.onclick=e=>{
+src/ui/team-sheet/bewerken.js	165	event	.onclick=e=>{
+src/ui/team-sheet/bewerken.js	176	event	.onchange=()=>{
+src/ui/team-sheet/bewerken.js	180	event	.onclick=()=>{
+src/ui/team-sheet/bewerken.js	192	event	.addEventListener('click',e=>{
+src/ui/team-sheet/slepen.js	157	event	.addEventListener('pointerdown',e=>{
+src/ui/team-sheet/slepen.js	181	event	.addEventListener(key,cancel,settings);
+src/ui/team-sheet/slepen.js	182	event	.addEventListener('pointerdown',ev=>{if(ev.pointerId!==g.id)cancel()},{...settings,capture:true});
+src/ui/team-sheet/slepen.js	183	event	.addEventListener('keydown',ev=>{if(ev.key==='Escape'){ev.preventDefault();cancel()}},settings);
+src/ui/team-sheet/slepen.js	184	event	.addEventListener('visibilitychange',()=>{if(document.hidden)cancel()},settings);
+src/ui/team-sheet/slepen.js	185	event	.addEventListener('pointermove',move,{...settings,passive:false});
+src/ui/team-sheet/slepen.js	186	event	.addEventListener(kind,end,settings);
+src/ui/team-sheet/slepen.js	188	event	.addEventListener('contextmenu',e=>{if(gesture)e.preventDefault()});
+src/ui/team-sheet/slepen.js	189	event	.addEventListener('click',e=>{
+src/ui/team-sheet/veld.js	29	veld	<select id="display345" aria-label="Statistiek in de selectie">'+options(Object.entries(measurements345),
 src/ui/team-sheet/veld.js	31	actie	<button type="button" id="zoom345" aria-label="Veld vergroten" aria-pressed="false">'+pitchIcon345('M9 4H
-src/ui/team-sheet/veld.js	38	actie	<button id="cancel22" type="button" aria-label="Wijzigingen herstellen">'+pitchIcon345('M4 4v6h6M4 10a8 8
-src/ui/team-sheet/veld.js	39	actie	<button id="save22" type="button">'+pitchIcon345('M4 4h13l3 3v13H4z M8 4v6h8V4 M8 20v-6h8v6')+'<span>Opsl
-src/ui/team-sheet/veld.js	44	actie	<button type="button">Annuleren</button></dialog>'+
-src/ui/team-sheet/veld.js	45	venster	<details class="profile31"><summary>Ploegklok</summary><div id="focus22" class="stats17"></div>'+
-src/ui/team-sheet/veld.js	47	venster	<details id="diff49"><summary></summary><div></div></details>'+
-src/ui/team-sheet/veld.js	48	venster	<details id="drill44"><summary>Testen</summary><p>Je staf vergelijkt je vijf met andere opstellingen bij
-src/ui/team-sheet/veld.js	48	actie	<button id="review44">Start vergelijking</button><p id="verdict44" role="status"></p><button id="try44" h
-src/ui/team-sheet/veld.js	48	actie	<button id="try44" hidden>Probeer het advies</button></details>':'')+
+src/ui/team-sheet/veld.js	39	actie	<button id="cancel22" type="button" aria-label="Wijzigingen herstellen">'+pitchIcon345('M4 4v6h6M4 10a8 8
+src/ui/team-sheet/veld.js	40	actie	<button id="save22" type="button">'+pitchIcon345('M4 4h13l3 3v13H4z M8 4v6h8V4 M8 20v-6h8v6')+'<span>Opsl
+src/ui/team-sheet/veld.js	45	actie	<button type="button">Annuleren</button></dialog>'+
+src/ui/team-sheet/veld.js	46	venster	<details class="profile31"><summary>Ploegklok</summary><div id="focus22" class="stats17"></div>'+
+src/ui/team-sheet/veld.js	48	venster	<details id="diff49"><summary></summary><div></div></details>'+
+src/ui/team-sheet/veld.js	49	venster	<details id="drill44"><summary>Testen</summary><p>Je staf vergelijkt je vijf met andere opstellingen bij
+src/ui/team-sheet/veld.js	49	actie	<button id="review44">Start vergelijking</button><p id="verdict44" role="status"></p><button id="try44" h
+src/ui/team-sheet/veld.js	49	actie	<button id="try44" hidden>Probeer het advies</button></details>':'')+
 src/ui/team-sheet.js	41	venster	modal(lineupNames[slot],'<p>'+reason+'</p>'+missing.map(id=>'<p>'+esc(missingName(w,t,id))+'</p>').join('
 src/ui/team-sheet.js	41	actie	<button id="leave49">Terug</button>');
 src/ui/team-sheet.js	42	event	.onclick=back;
@@ -2913,89 +2917,89 @@ src/ui/team-sheet.js	195	event	.onclick=()=>render(false);modes[1].onclick=()=>r
 src/ui/team-sheet.js	195	event	.onclick=()=>render(true);
 src/ui/team-sheet.js	196	event	.onclick=onDone;$('#use14').onclick=()=>persist(true);render(false);
 src/ui/team-sheet.js	196	event	.onclick=()=>persist(true);render(false);
-src/ui/team-sheet.js	206	veld	<select id="readygroup">'+options(choices.map(k=>[k,lineupNames[k]]),choices[0])+'</select></label>'+btn(
-src/ui/team-sheet.js	206	actie	btn('readygroup','Alleen dit duel')+'</div>':'';
-src/ui/team-sheet.js	220	actie	<button id="prompt14">Basisadvies en rotatie</button></div>'+
-src/ui/team-sheet.js	221	venster	<details class="match-selection"'+(late.length?' open':'')+'><summary>Spelers per startpositie kiezen</su
-src/ui/team-sheet.js	221	veld	<select data-slot="'+i+'">'+options(pool.map(x=>[x.id,x.name+' · '+x.profile+' · '+modUiShared.fitness49(
-src/ui/team-sheet.js	222	actie	btn('readyfive','Deze vijf opstellen','primary')+'</details>'+absence14(w,userTeam);
-src/ui/team-sheet.js	239	venster	modal(title,'<p class="muted">'+esc(fixtureName(f))+' · '+esc(dateLabel(w,f.day))+'</p><h3>'+esc(t.name)+
-src/ui/team-sheet.js	239	actie	<button class="editPreview31" data-act="tactics:prep"><span>Opstelling bewerken · '+esc(t.shapeName22||mo
-src/ui/team-sheet.js	239	actie	data-act="tactics:prep"><span>Opstelling bewerken · '+esc(t.shapeName22||modCoreFormations.label21(teamFo
-src/ui/team-sheet.js	240	venster	<details class="fold12"><summary>Spelkracht bij huidige fitheid</summary><p>'+modUiPlayerProfile.fieldLin
-src/ui/team-sheet.js	240	venster	<details class="fold12"><summary>Beschikbare wissels</summary><p>'+availability+'</p></details><div class
-src/ui/team-sheet.js	240	actie	btn('cplay',resumed?'Hervatten':'Aftrappen','primary')+btn('csim',resumed?'Rest simuleren':'Simuleren')+'
-src/ui/team-sheet.js	240	actie	btn('csim',resumed?'Rest simuleren':'Simuleren')+'</div>'+modUiShared.simulationHint49(resumed));
-src/ui/team-sheet.js	242	actie	data-act="'+a+'"]').disabled=true;
-src/ui/team-sheet.js	247	event	.onclick=()=>suggest14(w,userTeam,()=>teamSheet(w,f,modWorldCareer.matchFor(w,f),side,false),f);
-src/ui/team-sheet.js	254	veld	<input type="checkbox" data-rest14="'+esc(p.id)+'" '+(resting.has(p.id)?'checked':'')+'>Rust · '+esc(p.na
-src/ui/team-sheet.js	255	event	.onchange=e=>e.target.checked?resting.add(e.target.dataset.rest14):resting.delete(e.target.dataset.rest14
-src/ui/team-sheet.js	258	event	.onchange=()=>{
-src/ui/team-sheet.js	266	actie	<button type="button" id="new17" aria-label="Nieuwe opstelling opslaan">＋ Nieuwe</button></div>'+
-src/ui/team-sheet.js	268	actie	<button id="order44">Basisadvies van de staf</button>':'<button id="apply22">Als startopstelling</button>
-src/ui/team-sheet.js	268	actie	<button id="apply22">Als startopstelling</button>')+
-src/ui/team-sheet.js	269	actie	<button id="once17">Alleen dit duel</button>':'')+'</div>'+
-src/ui/team-sheet.js	270	venster	<details id="examples345"><summary>Standaardformaties</summary><div id="presets345"></div><div class="abo
-src/ui/team-sheet.js	271	venster	<details id="settings345"><summary>Voorkeuren</summary>'+
-src/ui/team-sheet.js	272	veld	<input type="checkbox" id="bind17" '+(ready?'checked':'disabled')+'>Spelers bij deze opstelling bewaren</
-src/ui/team-sheet.js	273	actie	<button type="button" id="revert22">Startopstelling laden</button><button type="button" id="star17" class
-src/ui/team-sheet.js	273	actie	<button type="button" id="star17" class="star17">Favoriet</button>'+
-src/ui/team-sheet.js	275	venster	<details id="device22"><summary>Op dit toestel</summary><p>Kopieer de vijf posities voor losse duels. Je
-src/ui/team-sheet.js	275	actie	<button id="copy33">Kopie op toestel bewaren</button><small id="deviceNote33" role="status"></small><div
-src/ui/team-sheet.js	278	actie	<button id="rename345">Hernoemen</button><button id="duplicate22">Dupliceren</button>'+
-src/ui/team-sheet.js	278	actie	<button id="duplicate22">Dupliceren</button>'+
-src/ui/team-sheet.js	279	actie	<button id="favourite345">Favoriet</button><button id="delete22">Verwijderen</button></div>'+
-src/ui/team-sheet.js	279	actie	<button id="delete22">Verwijderen</button></div>'+
-src/ui/team-sheet.js	280	veld	<form id="name345" hidden><label for="formname">Naam</label><input id="formname" maxlength="28" autocompl
-src/ui/team-sheet.js	280	veld	<input id="formname" maxlength="28" autocomplete="off" placeholder="Naam voor je opstelling">'+
-src/ui/team-sheet.js	281	veld	<input type="checkbox" id="remember345">Spelers onthouden</label>'+
-src/ui/team-sheet.js	282	veld	<input type="checkbox" id="start345">Als startopstelling instellen</label>'+
-src/ui/team-sheet.js	283	actie	<button type="submit" id="submit345">Opslaan</button></form>'+
-src/ui/team-sheet.js	284	actie	<button id="yes22">Bevestigen</button></div>'+
-src/ui/team-sheet.js	285	actie	<button id="no22">Annuleren</button></dialog></section>';
-src/ui/team-sheet.js	312	venster	modal('Opstellingseditor',contents);
-src/ui/team-sheet.js	328	event	.onclick=async()=>{
-src/ui/team-sheet.js	345	event	.onclick=()=>{
-src/ui/team-sheet.js	368	venster	.showModal();
-src/ui/team-sheet.js	371	event	.onclick=()=>{if(!working)popup.close()};
-src/ui/team-sheet.js	372	event	.oncancel=e=>{if(working)e.preventDefault()};
-src/ui/team-sheet.js	373	venster	ask(text,ok,label='Bevestigen'){
-src/ui/team-sheet.js	376	event	.onclick=()=>{if(!working){popup.close();ok()}};
-src/ui/team-sheet.js	383	venster	ask('Je hebt wijzigingen die nog niet zijn opgeslagen. Wil je die weggooien?',fn,'Wijzigingen weggooien')
-src/ui/team-sheet.js	423	venster	ask('‘'+key+'’ op dit toestel vervangen?',write,'Vervangen');else write();
-src/ui/team-sheet.js	425	event	.onclick=()=>isCustom()?copyDevice345(choice):name345('device');
-src/ui/team-sheet.js	426	event	.onclick=e=>{
-src/ui/team-sheet.js	459	venster	ask('De gewijzigde posities vervangen? Je gekozen vijf blijven staan.',load,'Posities vervangen');
-src/ui/team-sheet.js	480	actie	<button type="button" class="more345" data-manage="'+esc(k)+'" aria-label="'+esc('Beheer '+name)+'" aria-
-src/ui/team-sheet.js	484	actie	<button type="button" class="tpl345" data-layout="'+esc(k)+'" aria-pressed="false">'+
-src/ui/team-sheet.js	491	event	.onclick=e=>{
-src/ui/team-sheet.js	497	event	.onclick=e=>{
-src/ui/team-sheet.js	542	actie	<button type="button" data-replace49="'+i+'">Plek '+(i+1)+' · '+esc(missingName(w,t,id))+'<small>Op deze
-src/ui/team-sheet.js	546	event	.onclick=e=>{
-src/ui/team-sheet.js	595	venster	toast(once?'Opstelling voor dit duel ingesteld':'Basisopstelling ingesteld');
-src/ui/team-sheet.js	604	venster	toast(notice);
-src/ui/team-sheet.js	640	event	.oninput=()=>{errors.textContent=''};
-src/ui/team-sheet.js	641	event	.onsubmit=e=>{
-src/ui/team-sheet.js	661	event	.onclick=()=>name345('rename',k);
-src/ui/team-sheet.js	662	event	.onclick=()=>name345('copy',k);
-src/ui/team-sheet.js	664	event	.onclick=()=>favourite345(k);
-src/ui/team-sheet.js	665	event	.onclick=()=>ask('‘'+k+'’ verwijderen? Je startopstelling blijft op het veld staan.',()=>{
-src/ui/team-sheet.js	665	venster	ask('‘'+k+'’ verwijderen? Je startopstelling blijft op het veld staan.',()=>{
-src/ui/team-sheet.js	684	venster	ask('Er ontbreekt iemand uit je vaste basis. Wil je de gekozen vijf ook na terugkeer als vaste basis houd
-src/ui/team-sheet.js	685	venster	ask('Niet iedereen is inzetbaar. Wil je de bewaarde spelers vervangen door deze vijf?',run,'Deze vijf bew
-src/ui/team-sheet.js	691	venster	ask('‘'+choice+'’ bijwerken en als startopstelling gebruiken?',()=>update345(true),'Bijwerken en starten'
-src/ui/team-sheet.js	695	event	.onchange=()=>{changed();paint()};
-src/ui/team-sheet.js	696	event	.onclick=()=>update345();
-src/ui/team-sheet.js	697	event	.onclick=()=>name345('new');
-src/ui/team-sheet.js	698	event	.onclick=()=>favourite345(choice);
-src/ui/team-sheet.js	699	event	.onclick=()=>maybe(loadBase345);
-src/ui/team-sheet.js	700	event	.onclick=restore345;
-src/ui/team-sheet.js	701	event	.onclick=()=>{
-src/ui/team-sheet.js	707	event	.onclick=()=>apply(false);
-src/ui/team-sheet.js	708	event	.onclick=()=>apply(true);
-src/ui/team-sheet.js	713	event	.onclick=()=>{if(!working)maybe(onBack)};
-src/ui/team-sheet.js	718	event	.addEventListener('cancel',dismiss);
-src/ui/team-sheet.js	719	event	.addEventListener('close',()=>dialog.removeEventListener('cancel',dismiss),{once:true});
+src/ui/team-sheet.js	213	veld	<select id="readygroup">'+options(choices.map(k=>[k,lineupNames[k]]),choices[0])+'</select></label>'+btn(
+src/ui/team-sheet.js	213	actie	btn('readygroup','Alleen dit duel')+'</div>':'';
+src/ui/team-sheet.js	227	actie	<button id="prompt14">Basisadvies en rotatie</button></div>'+
+src/ui/team-sheet.js	228	venster	<details class="match-selection"'+(late.length?' open':'')+'><summary>Spelers per startpositie kiezen</su
+src/ui/team-sheet.js	228	veld	<select data-slot="'+i+'">'+options(pool.map(x=>[x.id,x.name+' · '+x.profile+' · '+modUiShared.fitness49(
+src/ui/team-sheet.js	229	actie	btn('readyfive','Deze vijf opstellen','primary')+'</details>'+absence14(w,userTeam);
+src/ui/team-sheet.js	246	venster	modal(title,'<p class="muted">'+esc(fixtureName(f))+' · '+esc(dateLabel(w,f.day))+'</p><h3>'+esc(t.name)+
+src/ui/team-sheet.js	246	actie	<button class="editPreview31" data-act="tactics:prep"><span>Opstelling bewerken · '+esc(t.shapeName22||mo
+src/ui/team-sheet.js	246	actie	data-act="tactics:prep"><span>Opstelling bewerken · '+esc(t.shapeName22||modCoreFormations.label21(teamFo
+src/ui/team-sheet.js	247	venster	<details class="fold12"><summary>Spelkracht bij huidige fitheid</summary><p>'+modUiPlayerProfile.fieldLin
+src/ui/team-sheet.js	247	venster	<details class="fold12"><summary>Beschikbare wissels</summary><p>'+availability+'</p></details><div class
+src/ui/team-sheet.js	247	actie	btn('cplay',resumed?'Hervatten':'Aftrappen','primary')+btn('csim',resumed?'Rest simuleren':'Simuleren')+'
+src/ui/team-sheet.js	247	actie	btn('csim',resumed?'Rest simuleren':'Simuleren')+'</div>'+modUiShared.simulationHint49(resumed));
+src/ui/team-sheet.js	249	actie	data-act="'+a+'"]').disabled=true;
+src/ui/team-sheet.js	254	event	.onclick=()=>suggest14(w,userTeam,()=>teamSheet(w,f,modWorldCareer.matchFor(w,f),side,false),f);
+src/ui/team-sheet.js	261	veld	<input type="checkbox" data-rest14="'+esc(p.id)+'" '+(resting.has(p.id)?'checked':'')+'>Rust · '+esc(p.na
+src/ui/team-sheet.js	262	event	.onchange=e=>e.target.checked?resting.add(e.target.dataset.rest14):resting.delete(e.target.dataset.rest14
+src/ui/team-sheet.js	265	event	.onchange=()=>{
+src/ui/team-sheet.js	273	actie	<button type="button" id="new17" aria-label="Nieuwe opstelling opslaan">＋ Nieuwe</button></div>'+
+src/ui/team-sheet.js	275	actie	<button id="order44">Basisadvies van de staf</button>':'<button id="apply22">Als startopstelling</button>
+src/ui/team-sheet.js	275	actie	<button id="apply22">Als startopstelling</button>')+
+src/ui/team-sheet.js	276	actie	<button id="once17">Alleen dit duel</button>':'')+'</div>'+
+src/ui/team-sheet.js	277	venster	<details id="examples345"><summary>Standaardformaties</summary><div id="presets345"></div><div class="abo
+src/ui/team-sheet.js	278	venster	<details id="settings345"><summary>Voorkeuren</summary>'+
+src/ui/team-sheet.js	279	veld	<input type="checkbox" id="bind17" '+(ready?'checked':'disabled')+'>Spelers bij deze opstelling bewaren</
+src/ui/team-sheet.js	280	actie	<button type="button" id="revert22">Startopstelling laden</button><button type="button" id="star17" class
+src/ui/team-sheet.js	280	actie	<button type="button" id="star17" class="star17">Favoriet</button>'+
+src/ui/team-sheet.js	282	venster	<details id="device22"><summary>Op dit toestel</summary><p>Kopieer de vijf posities voor losse duels. Je
+src/ui/team-sheet.js	282	actie	<button id="copy33">Kopie op toestel bewaren</button><small id="deviceNote33" role="status"></small><div
+src/ui/team-sheet.js	285	actie	<button id="rename345">Hernoemen</button><button id="duplicate22">Dupliceren</button>'+
+src/ui/team-sheet.js	285	actie	<button id="duplicate22">Dupliceren</button>'+
+src/ui/team-sheet.js	286	actie	<button id="favourite345">Favoriet</button><button id="delete22">Verwijderen</button></div>'+
+src/ui/team-sheet.js	286	actie	<button id="delete22">Verwijderen</button></div>'+
+src/ui/team-sheet.js	287	veld	<form id="name345" hidden><label for="formname">Naam</label><input id="formname" maxlength="28" autocompl
+src/ui/team-sheet.js	287	veld	<input id="formname" maxlength="28" autocomplete="off" placeholder="Naam voor je opstelling">'+
+src/ui/team-sheet.js	288	veld	<input type="checkbox" id="remember345">Spelers onthouden</label>'+
+src/ui/team-sheet.js	289	veld	<input type="checkbox" id="start345">Als startopstelling instellen</label>'+
+src/ui/team-sheet.js	290	actie	<button type="submit" id="submit345">Opslaan</button></form>'+
+src/ui/team-sheet.js	291	actie	<button id="yes22">Bevestigen</button></div>'+
+src/ui/team-sheet.js	292	actie	<button id="no22">Annuleren</button></dialog></section>';
+src/ui/team-sheet.js	319	venster	modal('Opstellingseditor',contents);
+src/ui/team-sheet.js	335	event	.onclick=async()=>{
+src/ui/team-sheet.js	352	event	.onclick=()=>{
+src/ui/team-sheet.js	375	venster	.showModal();
+src/ui/team-sheet.js	378	event	.onclick=()=>{if(!working)popup.close()};
+src/ui/team-sheet.js	379	event	.oncancel=e=>{if(working)e.preventDefault()};
+src/ui/team-sheet.js	380	venster	ask(text,ok,label='Bevestigen'){
+src/ui/team-sheet.js	383	event	.onclick=()=>{if(!working){popup.close();ok()}};
+src/ui/team-sheet.js	390	venster	ask('Je hebt wijzigingen die nog niet zijn opgeslagen. Wil je die weggooien?',fn,'Wijzigingen weggooien')
+src/ui/team-sheet.js	430	venster	ask('‘'+key+'’ op dit toestel vervangen?',write,'Vervangen');else write();
+src/ui/team-sheet.js	432	event	.onclick=()=>isCustom()?copyDevice345(choice):name345('device');
+src/ui/team-sheet.js	433	event	.onclick=e=>{
+src/ui/team-sheet.js	466	venster	ask('De gewijzigde posities vervangen? Je gekozen vijf blijven staan.',load,'Posities vervangen');
+src/ui/team-sheet.js	487	actie	<button type="button" class="more345" data-manage="'+esc(k)+'" aria-label="'+esc('Beheer '+name)+'" aria-
+src/ui/team-sheet.js	491	actie	<button type="button" class="tpl345" data-layout="'+esc(k)+'" aria-pressed="false">'+
+src/ui/team-sheet.js	498	event	.onclick=e=>{
+src/ui/team-sheet.js	504	event	.onclick=e=>{
+src/ui/team-sheet.js	549	actie	<button type="button" data-replace49="'+i+'">Plek '+(i+1)+' · '+esc(missingName(w,t,id))+'<small>Op deze
+src/ui/team-sheet.js	553	event	.onclick=e=>{
+src/ui/team-sheet.js	602	venster	toast(once?'Opstelling voor dit duel ingesteld':'Basisopstelling ingesteld');
+src/ui/team-sheet.js	611	venster	toast(notice);
+src/ui/team-sheet.js	647	event	.oninput=()=>{errors.textContent=''};
+src/ui/team-sheet.js	648	event	.onsubmit=e=>{
+src/ui/team-sheet.js	668	event	.onclick=()=>name345('rename',k);
+src/ui/team-sheet.js	669	event	.onclick=()=>name345('copy',k);
+src/ui/team-sheet.js	671	event	.onclick=()=>favourite345(k);
+src/ui/team-sheet.js	672	event	.onclick=()=>ask('‘'+k+'’ verwijderen? Je startopstelling blijft op het veld staan.',()=>{
+src/ui/team-sheet.js	672	venster	ask('‘'+k+'’ verwijderen? Je startopstelling blijft op het veld staan.',()=>{
+src/ui/team-sheet.js	691	venster	ask('Er ontbreekt iemand uit je vaste basis. Wil je de gekozen vijf ook na terugkeer als vaste basis houd
+src/ui/team-sheet.js	692	venster	ask('Niet iedereen is inzetbaar. Wil je de bewaarde spelers vervangen door deze vijf?',run,'Deze vijf bew
+src/ui/team-sheet.js	698	venster	ask('‘'+choice+'’ bijwerken en als startopstelling gebruiken?',()=>update345(true),'Bijwerken en starten'
+src/ui/team-sheet.js	702	event	.onchange=()=>{changed();paint()};
+src/ui/team-sheet.js	703	event	.onclick=()=>update345();
+src/ui/team-sheet.js	704	event	.onclick=()=>name345('new');
+src/ui/team-sheet.js	705	event	.onclick=()=>favourite345(choice);
+src/ui/team-sheet.js	706	event	.onclick=()=>maybe(loadBase345);
+src/ui/team-sheet.js	707	event	.onclick=restore345;
+src/ui/team-sheet.js	708	event	.onclick=()=>{
+src/ui/team-sheet.js	714	event	.onclick=()=>apply(false);
+src/ui/team-sheet.js	715	event	.onclick=()=>apply(true);
+src/ui/team-sheet.js	720	event	.onclick=()=>{if(!working)maybe(onBack)};
+src/ui/team-sheet.js	725	event	.addEventListener('cancel',dismiss);
+src/ui/team-sheet.js	726	event	.addEventListener('close',()=>dialog.removeEventListener('cancel',dismiss),{once:true});
 src/ui/tournament-panels/jaarboek.js	42	actie	<button type="button" aria-label="Seizoen '+y+' · '+text(n)+'" aria-pressed="'+(y===selected.year)+'" dat
 src/ui/tournament-panels/jaarboek.js	59	venster	<details><summary>Veranderingen van S'+previous.year+' naar S'+selected.year+'</summary>'+
 src/ui/tournament-panels/jaarboek.js	90	actie	btn('story20:'+esc(pid),text,'item15'):'<div class="item15">'+text+'</div>';
@@ -3078,23 +3082,23 @@ src/ui/transfer-terms.js	634	event	.onchange=field.oninput=null;output.textConte
 src/ui/transfer-terms.js	634	event	.oninput=null;output.textContent='Geen huurvoorstel beschikbaar.';submit.disabled=true;return;
 src/ui/transfer-terms.js	642	veld	<input id="fee28" type="text" data-euros="1000" inputmode="numeric"></label><label class="price28">Koopso
 src/ui/transfer-terms.js	642	veld	<input id="price28" type="text" data-euros="1000" data-min="1000" inputmode="numeric"></label><small>Bedr
-src/ui/transfer-terms.js	725	event	.oninput=price.oninput=update;price.disabled=price.closest('label').hidden=!option;
-src/ui/transfer-terms.js	725	event	.oninput=update;price.disabled=price.closest('label').hidden=!option;
-src/ui/transfer-terms.js	729	event	.onchange=entry.oninput=update;
-src/ui/transfer-terms.js	729	event	.oninput=update;
-src/ui/transfer-terms.js	731	event	.onchange=field.oninput=update;update();
-src/ui/transfer-terms.js	731	event	.oninput=update;update();
-src/ui/transfer-terms.js	734	veld	<select id="loanshare">'+options([['1','100%'],['0.75','75%'],['0.5','50%'],['0','0%']],'1')+'</select></
-src/ui/transfer-terms.js	851	venster	<details class="offerDraft49"><summary>Voorstel van je staf</summary><div class="staffDraft49">'+
-src/ui/transfer-terms.js	854	actie	<button type="button" id="staffDraft49">'+(above?'Vul het hogere bod in':'Vul dit voorstel in')+'</button
-src/ui/transfer-terms.js	855	actie	<button type="button" id="restoreQuote49">Vul de gevraagde bedragen in</button>':'')+
-src/ui/transfer-terms.js	927	event	.onclick=()=>{bid.value=String(ask*1000);update(false)};
-src/ui/transfer-terms.js	931	event	.onclick=()=>{
-src/ui/transfer-terms.js	941	event	.oninput=()=>update(false);
-src/ui/transfer-terms.js	943	event	.onchange=()=>update(false);
+src/ui/transfer-terms.js	726	event	.oninput=price.oninput=update;price.disabled=price.closest('label').hidden=!option;
+src/ui/transfer-terms.js	726	event	.oninput=update;price.disabled=price.closest('label').hidden=!option;
+src/ui/transfer-terms.js	730	event	.onchange=update;
+src/ui/transfer-terms.js	731	event	.oninput=update;
+src/ui/transfer-terms.js	733	event	.onchange=field.oninput=update;update();
+src/ui/transfer-terms.js	733	event	.oninput=update;update();
+src/ui/transfer-terms.js	736	veld	<select id="loanshare">'+options([['1','100%'],['0.75','75%'],['0.5','50%'],['0','0%']],'1')+'</select></
+src/ui/transfer-terms.js	853	venster	<details class="offerDraft49"><summary>Voorstel van je staf</summary><div class="staffDraft49">'+
+src/ui/transfer-terms.js	856	actie	<button type="button" id="staffDraft49">'+(above?'Vul het hogere bod in':'Vul dit voorstel in')+'</button
+src/ui/transfer-terms.js	857	actie	<button type="button" id="restoreQuote49">Vul de gevraagde bedragen in</button>':'')+
+src/ui/transfer-terms.js	929	event	.onclick=()=>{bid.value=String(ask*1000);update(false)};
+src/ui/transfer-terms.js	933	event	.onclick=()=>{
+src/ui/transfer-terms.js	943	event	.oninput=()=>update(false);
 src/ui/transfer-terms.js	945	event	.onchange=()=>update(false);
-src/ui/transfer-terms.js	958	event	.onchange=option.onchange=update;update();
-src/ui/transfer-terms.js	958	event	.onchange=update;update();
+src/ui/transfer-terms.js	947	event	.onchange=()=>update(false);
+src/ui/transfer-terms.js	960	event	.onchange=option.onchange=update;update();
+src/ui/transfer-terms.js	960	event	.onchange=update;update();
 src/ui/trial.js	10	venster	toast('Er zijn twee vijftallen nodig voor de vergelijking.');return}
 src/ui/trial.js	18	venster	modal('Proefschot','<div class="seg" id="trial-picks">'+players.map((p,i)=>'<button data-index="'+i+'">'+
 src/ui/trial.js	18	actie	<button data-index="'+i+'">'+esc(p.name)+'</button>').join('')+'</div>'+

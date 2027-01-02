@@ -82,23 +82,10 @@ function forwardList14(w,t,readOnly=false){
    note('De aankopen blijven tot de overstap bij hun huidige club. Hun nieuwe loon begint bij aansluiting.')+rows(incoming):'')+
   (outgoing.length?note('De verkoopopbrengst komt bij de overstap binnen.')+rows(outgoing):'')+'</details>';
 }
-// A separate club register keeps shirts independent from both saved formations
-// and player objects, which change clubs during a loan. Old saves need no migration.
 function numbers(t){
- const used=new Set(),entries=[];
- for(const p of t.roster){
-  const n=t.shirts14?.[p.id];
-  if(Number.isSafeInteger(n)&&n>0&&n<=Math.max(99,t.roster.length)&&!used.has(n)){entries.push([p.id,n]);used.add(n)}
- }
- const seen=new Set(entries.map(([id])=>id));
- let next=1;
- for(const p of t.roster){
-  if(seen.has(p.id))continue;
-  while(used.has(next))next++;
-  entries.push([p.id,next]);used.add(next);
- }
- if(seen.size!==t.roster.length||Object.keys(t.shirts14||{}).length!==t.roster.length)t.shirts14=Object.fromEntries(entries);
- return t.shirts14||{};
+ const kit=modUiShared.shirtNumbers(t);
+ if(kit!==t.shirts14&&t.roster.length)t.shirts14=kit;
+ return kit;
 }
 function perf(w,t,p,scope,year=w.year){
  const records=(p.life20?.detail21||[]).filter(r=>r[0]===year&&(!t||r[1]===t.id)&&(!scope||r[2]===scope)&&!r[2].startsWith('intl/'));
@@ -550,9 +537,14 @@ async function action(w,render,route){
   if(Number.isInteger(n)&&n>=1&&n<=Math.max(99,t.roster.length)&&!Object.values(map).includes(n)){map[id]=n;changed=true}
  }
  if(changed){
-  await modWorldStorage.saveWorld(w);render();
+  await modWorldStorage.saveWorld(w);
+  const plan=d.querySelector('.sheetbody > .return345');
   const back=d.querySelector('.sheetbody > [data-roster345]');
-  if(back)back.click();else d.close();
+  if(plan?.refreshPlan347)plan.refreshPlan347();
+  else{
+   render();
+   if(back)back.click();else d.close();
+  }
   toast(({cap:'Aanvoerders bijgewerkt',role:'Rol bijgewerkt',shirt:'Rugnummer bewaard'})[key]);
  }
  else{

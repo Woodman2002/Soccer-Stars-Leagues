@@ -241,3 +241,29 @@ test('Transferregister behoudt een grote overname zonder private ratings of verz
  assert.equal(transfer().highlight,'Uitgelicht');
  assert.doesNotMatch(transfer().title,/€|85|gratis|zonder huursom/);
 });
+
+test('Een later bericht staat boven het uitgelichte nieuws van twaalf uur en houdt zijn tijd in het register',()=>{
+ const w=start(),[a,b,c]=w.teams.c0.roster;
+ // Een nieuwe overdracht krijgt een andere tijd. Twee gelijktijdige
+ // berichten behouden hun volgorde zonder een tijd aan oud nieuws toe te voegen.
+ w.minute346=720;
+ D.recordDeal(w,a,'c0','c1',14000,'Transfer');
+ w.minute346=960;
+ D.recordDeal(w,b,'c0','c2',10,'Transfer');
+ D.recordDeal(w,c,'c0','c3',12,'Transfer');
+ const before=fingerprint(w);
+ const items=N.events(w).filter(r=>r.kind==='Transfers');
+ assert.equal(items.length,3);
+ assert.deepEqual(items.map(i=>i.minute346),[960,960,720]);
+ assert.equal(items[2].highlight,'Uitgelicht');
+ assert.deepEqual(items.map(i=>i.link),[c,b,a].map(p=>'story20:'+p.id));
+ assert.equal(fingerprint(w),before);
+});
+
+test('Na terugtrekking blijft een gespeeld competitieduel opvraagbaar, herkenbaar buiten de stand',()=>{
+ const w=start(),f=w.fixtures.find(r=>r.type==='league'&&r.h===w.club);
+ w.day=f.day;
+ f.sc=[2,1];f.withdrawn22=true;
+ const played=N.events(w).find(e=>e.link==='report:'+f.id);
+ assert.match(played.title,/2–1 .*telt niet mee voor de stand/);
+});

@@ -426,7 +426,12 @@ function transfer(){
  if(transferSection==='Biedingen'){
   const listed=saleListings(w);
   if(page15==='Ontvangen')return nav+rentRequests49()+(bidCard||panel('Ontvangen biedingen',quiet('Er zijn geen openstaande koopbiedingen op jouw spelers.')+jump('Transfers','Te koop','Transferlijst')))+queue28();
-  if(page15!=='Te koop')return nav+(page15==='Verstuurd'?waitingRent49():'')+panel(page15==='Tegenbod'?'Actie nodig · tegenbiedingen':'Verstuurde biedingen',(o||(w.offers.length?quiet('Je wacht nog op een reactie.')+jump('Transfers','Verstuurd','Bekijk je biedingen'):quiet('Geen lopende koopbiedingen.')+jump('Transfers','Bodarchief','Afgehandelde biedingen')))+'<div class="actions">'+marketStep14()+'</div>');
+  if(page15!=='Te koop'){
+   const heading=page15==='Tegenbod'?(o?'Actie nodig · tegenbiedingen':'Tegenbiedingen'):'Verstuurde biedingen';
+   const offers=o||(w.offers.length?quiet('Je wacht nog op een reactie.')+jump('Transfers','Verstuurd','Bekijk je biedingen'):
+    quiet('Geen lopende koopbiedingen.')+jump('Transfers','Bodarchief','Afgehandelde biedingen'));
+   return nav+(page15==='Verstuurd'?waitingRent49():'')+panel(heading,offers+'<div class="actions">'+marketStep14()+'</div>');
+  }
   return nav+panel(listed.some(x=>x.listing.target49)?'Aangeboden spelers':'Op de transferlijst',
    '<p class="saleWindow49">'+ico('calendar')+esc(saleWindow49())+'</p>'+
    (listed.length?listed.map(offeredPlayer49).join(''):quiet('Open een speler en kies ‘Op transferlijst’ bij Beheer.')+jump('Selectie','Contracten','Naar de selectie')));

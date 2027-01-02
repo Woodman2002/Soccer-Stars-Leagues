@@ -285,18 +285,26 @@ function form(w,t,r){
  choice.addEventListener('change',showRule);plan.addEventListener('change',showRule);showRule();
  if(app)return;
  const box=$('#sheet .coachDraft'),review=box.querySelector('.coachReview');
+ // On touch, the salary field can fire change between pressing the
+ // summary and the click. Keep the actual target in the document.
+ const offerLabel=document.createElement('small');
+ box.querySelector('button.primary').append(offerLabel);
  // The form is local until the user actually proposes. Use the same
  // units, input validity rules and full-euro formatter as the contract.
- let savedSign;
+ function suspend(field,blocked){
+  if(field.disabled===blocked)return;
+  if(blocked){field.dataset.draft=field.value;field.value='0'}
+  else field.value=field.dataset.draft;
+  field.disabled=blocked;
+ }
  function preview(){
   const proposal={...c};
   const fee=box.querySelector('#ct-sign');
   const start=extension?w.year+1:Number(box.querySelector('#ct-start')?.value??c.start);
   const end=start+Number(box.querySelector('#ct-years').value)-1;
   const blocked=T.signReason49(w,t,end);
-  if(blocked&&!fee.disabled){savedSign=fee.value;fee.value='0'}
-  if(!blocked&&fee.disabled)fee.value=savedSign;
-  fee.disabled=!!blocked;
+  suspend(fee,!!blocked);
+  suspend(box.querySelector('#ct-exit'),box.querySelector('#ct-fullExit').value==='1');
   proposal.start=start;
   let valid=true;
   for(const field of box.querySelectorAll('input,select')){
@@ -323,7 +331,9 @@ function form(w,t,r){
   const argument=$('#ct-argument').value;
   review.innerHTML=(valid?changes?'<h3>Mijn wijzigingen</h3>'+changes:note('Je neemt alle voorwaarden over.'):note('Controleer de gemarkeerde bedragen of percentages.'))+
    (argument==='none'?'':'<div class="ctSpeech coachVoice ctMine"><small>Jij</small><p>'+esc(T.arguments34[argument])+'</p></div>');
-  box.querySelector('button.primary').innerHTML='Dit stel ik voor'+(valid?'<small>'+(extension?extra49(extension,proposal.years):duration(proposal.years))+' · '+cash(proposal.pay)+' per seizoen</small>':'')
+  const label=valid?(extension?extra49(extension,proposal.years):duration(proposal.years))+' · '+cash(proposal.pay)+' per seizoen':'';
+  offerLabel.hidden=!valid;
+  if(offerLabel.textContent!==label)offerLabel.textContent=label;
  }
  box.addEventListener('input',preview);box.addEventListener('change',preview);preview()
 }
@@ -438,7 +448,7 @@ async function act(w,k,id,save,go,reset){
  await save(w);d.close();
  if(a.first34){await reset(w);return true}
  if(k==='decline'||k==='stop'){await reset(w);return true}
- go('Trainer',k==='available'?'Vacatures':'Gesprekken');
+ go('Trainer',k==='available'?'Vacatures':'Gesprekken',false,false,k==='invite');
  if(r&&k!=='available')modal(t.name,conversation(w,r));
  return true
 }

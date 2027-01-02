@@ -60,6 +60,22 @@ test('Eerste concept, vrij pakket, tegenvoorstel, akkoord, herladen en precies Ã
  assert.equal(w.private21.contracts.length,1);
  assert.equal(reload(w).private21.contract.pay,c.pay);
 });
+test('Restloon vervangt een vaste ontslagvergoeding en is geen korting op die vergoeding',()=>{
+ const original=newGame();
+ assert.ok(T.first(original));
+ function offer(fullExit,exit){
+  const w=structuredClone(original),r=T.current(w,w.club);
+  assert.ok(r.terms.exit>0);
+  assert.equal(T.propose(w,r,{...r.terms,fullExit,exit},'trade'),'');
+  return r
+ }
+ const rest=offer(true,0);
+ assert.match(rest.message,/nog geen concessie/);
+ assert.equal(rest.sent.exit,0);
+ assert.deepEqual(offer(true,9999),rest);
+ const fixed=offer(false,0);
+ assert.match(fixed.message,/We zien je concessie/);
+});
 test('Direct vrij of na afwijzing, geen fictief dienstverband of salaris en tijd kan doorlopen',()=>{
  for(const team of [null,'c0']){
   const w=newGame(team);

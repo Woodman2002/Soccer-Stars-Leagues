@@ -65,7 +65,8 @@ test('Na een noodwissel staat de invaller op het veld en is één wissel over',(
  assert.ok(into>=5);
  const html=render(m);
  assert.equal(html.match(/class="shirt22"/g).length,5);
- assert.ok(html.includes('<b>2</b>Speler-'+into));
+ assert.ok(html.includes('<b>'+(into+1)+'</b>Speler-'+into));
+ assert.doesNotMatch(html,/class="shirt22"[^>]*>2</);
  const bench=html.split('Beschikbare wissels')[1];
  assert.ok(bench.includes('Speler-'+other));
  assert.ok(!bench.includes('Speler-'+into));
@@ -89,4 +90,19 @@ test('In een hervatte strafschoppenserie zijn de reserves geen beschikbare wisse
  const html=render(m);
  assert.match(html,/strafschoppenserie/i);
  assert.doesNotMatch(html,/Speler-5|Speler-6/);
+});
+
+test('Een eenmalige opstelling behoudt eigen rugnummers bij terugkeer uit de wedstrijd',()=>{
+ const m=start(7),club=w.teams[m.teams[0].id];
+ const old=club.shirts14;
+ try{
+  club.shirts14={[m.teams[0].roster[4].id]:99};
+  [m.on[0][0],m.on[0][4]]=[4,0];
+  const html=render(m);
+  assert.match(html,/<b>99<\/b>Speler-4/);
+  assert.match(html,/class="shirt22"[^>]*>99</);
+  assert.deepEqual(club.shirts14,{[m.teams[0].roster[4].id]:99});
+ }finally{
+  if(old===undefined)delete club.shirts14;else club.shirts14=old;
+ }
 });

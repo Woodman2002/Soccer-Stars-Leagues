@@ -44,7 +44,7 @@ Ook schermen zonder afzonderlijk beeld volgen het centrale ontwerp. Het [registe
 | app.js | 44 | 25 | 9 | 16 |
 | audio.js | 0 | 0 | 0 | 2 |
 | career/aandelen.js | 54 | 11 | 2 | 5 |
-| career/acties.js | 60 | 115 | 9 | 9 |
+| career/acties.js | 60 | 119 | 9 | 11 |
 | career/agenda.js | 29 | 4 | 1 | 0 |
 | career/besluiten.js | 4 | 1 | 0 | 0 |
 | career/biedingen.js | 10 | 4 | 1 | 0 |
@@ -65,8 +65,8 @@ Ook schermen zonder afzonderlijk beeld volgen het centrale ontwerp. Het [registe
 | career/opleidingen.js | 18 | 14 | 2 | 0 |
 | career/overzicht.js | 44 | 4 | 0 | 0 |
 | career/planning.js | 12 | 14 | 2 | 5 |
-| career/prijzen.js | 38 | 4 | 1 | 2 |
-| career/records.js | 46 | 10 | 5 | 4 |
+| career/prijzen.js | 38 | 4 | 1 | 3 |
+| career/records.js | 44 | 10 | 4 | 4 |
 | career/scoutarchief.js | 8 | 4 | 2 | 0 |
 | career/scouting.js | 59 | 36 | 8 | 5 |
 | career/selectie.js | 28 | 10 | 3 | 5 |

@@ -223,7 +223,10 @@
  background:linear-gradient(165deg,#031321d9,#06152395 43%,#061724ea 83%),var(--ssl-stadium,none) center/cover,var(--ssl-panel);
  border-color:var(--ssl-accent);border-radius:var(--ssl-round);
 }
-#app .prep49 .prepMeta49{color:#ebf3fc;border-color:#cfebff41}
+#app .prep49 .prepMeta49{
+ color:#ebf3fc;border-color:#cfebff41;background:#031321ef;
+ margin:-.2rem -.85rem 0;padding:.2rem .85rem 0;border-radius:var(--ssl-round) var(--ssl-round) 0 0;
+}
 #app .prep49 .prepRole346{display:block;color:var(--ssl-accent);font:700 1.08rem/1.2 var(--ssl-title);margin-bottom:.1rem}
 #app .prep49 h3.prepCoach346{display:flex;align-items:center;gap:.56rem;margin-top:1rem}
 #app .prep49 .prepCrest346{width:1.75rem;height:1.75rem;object-fit:contain;flex:none}

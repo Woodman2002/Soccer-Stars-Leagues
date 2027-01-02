@@ -51,6 +51,7 @@ function fixtureReport(f,year,identity,playerLink,club){
  const prize=(Array.isArray(f.prizes)?f.prizes:[]).flatMap((fee,i)=>fee?['<p>'+esc(names[i])+' ontvangt '+cash(fee)+' prijzengeld.</p>']:[]).join('');
  const banner='<section class="result346"><p class="matchStamp49">'+modUiNavigation.icon('Kalender')+esc(fixtureName(f))+' · '+esc(dateLabel({year,aug16:f.aug16},f.day))+'</p>'+score+halfTime49(f)+'</section>';
  modal('Wedstrijduitslag',banner+
+ (f.type==='league'&&f.withdrawn22?'<p>Een van de clubs is uit de competitie genomen. Deze uitslag telt niet mee voor de stand.</p>':'')+
  (f.forfeit14?'<h3>Reglementaire uitslag</h3><p>De wedstrijd is niet gespeeld. '+esc(f.forfeit14.reason||'')+'</p>'+(available.length?'<h4>Beschikbare spelers</h4><p>'+available.join('<br>')+'</p>':''):'')+
  (f.forfeit14?'':matchDetail(f,names,playerLink,links))+prize+attendance49(f,names[0])+btn('close','Verder','primary'));
  bindReport346(f,names,links);

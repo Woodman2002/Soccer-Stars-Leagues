@@ -636,7 +636,11 @@ function reportHTML(w,t,selected=null){
  const d=modWorldFinance.debt10(w,t);
  const credit=d.principal||d.overdraft||d.service||d.overdraftInterest?'<section><h2>Clubkrediet</h2>'+table([['Lening nu',d.principal],['Roodstand nu',d.overdraft],['Roodstandsrente dit jaar',d.overdraftInterest],...d.schedule.map(x=>['S'+x.year+' · '+cash(x.due)+' aflossing + '+cash(x.interest)+' rente',x.due+x.interest]),['Totale leenrente bij dit schema',d.schedule.reduce((s,x)=>s+x.interest,0)]])+'<p>Raming zonder extra aflossingen. De kasprognose bevat al de rente en aflossing van dit seizoen.</p></section>':'';
  const r=w.custom?null:modWorldLicence.report11(w,t),book=ledger?.year===w.year?ledger:t.flows;
- const licence=r?'<section><h2>Financieel toezicht · '+esc(r.title)+'</h2><p>'+esc(r.reason)+'</p>'+table([['Vaste inkomsten al ontvangen',book?.fixed11||0],['Sponsorgeld ontvangen',book?.sponsor20||0],['Betaald trainersloon',book?.coachPaid11||0],['Achterstallig trainersloon',r.coachDue],...(r.settlement45?[['Ontslagvergoeding in overleg',r.settlement45]]:[]),['Betaald spelersloon',book?.playerPaid11||0],['Achterstallig spelersloon',r.playerDue],['Opeisbaar tekort',r.shortfall],['Ongedekt na vorderingen en kredietruimte',r.uncovered],['Vrije kas na lonen',r.available]])+'</section>':'';
+ const licence=r?'<section><h2>Financieel toezicht · '+esc(modUiLicensing.status46(t,r))+'</h2>'+modUiLicensing.licenceLine347(w,t)+'<p>'+esc(r.reason)+'</p>'+table([['Vaste inkomsten al ontvangen',book?.fixed11||0],['Sponsorgeld ontvangen',book?.sponsor20||0],['Betaald trainersloon',book?.coachPaid11||0],['Achterstallig trainersloon',r.coachDue],...(r.settlement45?[['Ontslagvergoeding in overleg',r.settlement45]]:[]),['Betaald spelersloon',book?.playerPaid11||0],['Achterstallig spelersloon',r.playerDue],['Opeisbaar tekort',r.shortfall],['Ongedekt na vorderingen en kredietruimte',r.uncovered],['Vrije kas na lonen',r.available]])+'</section>':'';
+ const estimate=rows.length?modUiAccounts.resultForecast347(w,t):null;
+ const result=estimate?'<section><h2>Verwacht resultaat · S'+w.year+'</h2>'+
+  (estimate.profit==null?'':table([...estimate.rows,['Verwacht resultaat',estimate.profit]]))+
+  '<p>'+esc(estimate.note)+'</p></section>':'';
  const current=ledger?.year===w.year?'':'<section><h2>Ontvangsten en uitgaven · S'+w.year+'</h2>'+table([
   ['Saldo aan het begin van het seizoen',t.opening],...modUiAccounts.cashRows49(modUiAccounts.current49(t,w.year)).map(([k,n])=>[k,n,true,true]),['Clubkas nu',t.cash]
  ])+'</section>';
@@ -644,7 +648,7 @@ function reportHTML(w,t,selected=null){
  const transfers=transferLines49(w,t,(w.deals||[]).filter(d=>d.year===w.year));
  const deals=Array.from(transfers,([d,{day,parts}])=>parts.map(([kind,n],i)=>[
   d.name+' · '+(i===0?day+' · '+d.type+' · ':'')+kind,n,true,true])).flat();
- const html=head+'<header>Seizoen '+w.year+' · '+dateLabel(w)+'<h1>'+esc(t.name)+'</h1>Huidige kas · '+cash(t.cash)+'</header>'+(rows.length?'<section><h2>Prognose tot de seizoensafsluiting</h2>'+table([['Kas nu',t.cash],...rows,['Verwacht saldo aan het eind van het seizoen',budgetForecast(w,t).closing]])+departmentNote35(modWorldFinance.settlement(w,t))+'</section>':'')+current+periods+licence+credit+prior+
+ const html=head+'<header>Seizoen '+w.year+' · '+dateLabel(w)+'<h1>'+esc(t.name)+'</h1>Huidige kas · '+cash(t.cash)+'</header>'+(rows.length?'<section><h2>Prognose tot de seizoensafsluiting</h2>'+table([['Kas nu',t.cash],...rows,['Verwacht saldo aan het eind van het seizoen',budgetForecast(w,t).closing]])+departmentNote35(modWorldFinance.settlement(w,t))+'</section>':'')+result+current+periods+licence+credit+prior+
  (deals.length?'<h2>Transfers dit seizoen</h2><p>Boekingen per speler, vóór uitgestelde termijnen. Contractkosten, depot en termijncorrecties staan apart in het kasboek.</p>'+table(deals):'')+
  '<h2>Weekloon van de selectie</h2>'+table([...wages,['Totaal inclusief uitgeleende spelers',budgetForecast(w,t).weekly]])+'</html>';
  return html;

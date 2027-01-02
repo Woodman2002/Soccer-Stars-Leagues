@@ -123,8 +123,9 @@ function fansView20(t){
 }
 let location20="",level20="";
 function marketDesk20(g){
- const season=pick20===0?w.year:g.yearly[pick20-1]?.year;
- const seasonStats=pick20===0?g.activity:g.yearly[pick20-1]?.market;
+ const index=pick20>0&&pick20<=g.yearly.length?pick20:0;
+ const season=index===0?w.year:g.yearly[index-1].year;
+ const seasonStats=index===0?g.activity:g.yearly[index-1].market;
  const archived=w.history.find(y=>y.year===season);
  const group=x=>['Huur','Verhuur'].includes(x[7])?'Huur':x[4]==='free'?'Vrij':'Koop';
  const clubName=id=>archived?modUiTournamentPanels.title33(w,archived,id):name(id);
@@ -134,8 +135,7 @@ function marketDesk20(g){
  const tx=all.filter(x=>(!location20||country(x[5])===location20)&&(!level20||String(division(x))===level20));
  const paid=tx.filter(x=>group(x)==='Koop').length,free=tx.filter(x=>group(x)==='Vrij').length,total=tx.length,rent=total-paid-free;
  const scope='<div class="scope20"><select aria-label="Land ontvangende club" id="location20">'+options([['','Alle landen'],...Array.from(new Set([...list20().map(t=>t.country),...(g.transfers||[]).map(r=>country(r[5])).filter(Boolean)])).sort().map(k=>[k,k])],location20)+'</select><select id="level20" aria-label="Niveau ontvangende club">'+options([['','Alle niveaus'],...[0,1,2,3].map(i=>[String(i),'Divisie '+(1+i)]),['4','Wachtkamer']],level20)+'</select></div>';
- const options20=[[0,'Nu · seizoen '+w.year],...g.yearly.map((x,i)=>[i+1,'Seizoen '+x.year])];
- const switcher='<div class="season20">'+btn('year20:'+Math.min(pick20+1,g.yearly.length),'‹','tiny')+'<label><select aria-label="Transferseizoen" id="year20">'+options(options20.map(([k,n])=>[String(k),n]),String(pick20))+'</select></label>'+btn('year20:'+Math.max(0,pick20-1),'›','tiny')+'</div>';
+ const switcher=seasonPicker20(['Nu · seizoen '+w.year,...g.yearly.map(x=>'Seizoen '+x.year)],index,'Transferseizoen');
  const composition=total?'<div class="bar20" aria-label="Verdeling overstappen">'+[paid,free,rent].map((n,i)=>'<i style="width:'+100*n/total+'%"></i>').join('')+'</div>':'';
  const split=paid+free?Math.round(free/(paid+free)*100):0;
  const selected=[location20,level20==='4'?'Wachtkamer':level20?'Divisie '+(1+Number(level20)):''].filter(Boolean).join(' · ');

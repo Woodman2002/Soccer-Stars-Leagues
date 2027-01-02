@@ -11,7 +11,8 @@ from tempfile import TemporaryDirectory
 from playwright.sync_api import expect, sync_playwright
 from coach_upgrade import ZIP, export, install
 from mobile import Touch, act, center, seed_next_draw
-from tactiek346 import FRAME, RENDER
+from profielpad346 import part
+from tactiek346 import FRAME, RENDER, check_pick
 from terugroute49 import android
 
 STAAND = (820, 1180)
@@ -45,6 +46,22 @@ def enter(page):
     expect(page.locator('#coach22')).to_be_visible()
     expect(page.locator('#toast')).not_to_be_visible()
     page.evaluate(FRAME)
+
+
+def renumber(page):
+    # Gebruik de echte profielactie, zodat een vast volgnummer in de
+    # opstellingseditor niet voor het rugnummer van de speler kan doorgaan.
+    act(page,'tab:Selectie')
+    reserve=page.locator('#app .line345[data-act="player:5"]')
+    pid=reserve.get_attribute('data-person345')
+    expect(reserve.locator('.sqShirt b')).not_to_have_text('99')
+    reserve.tap()
+    part(page,'Groep')
+    page.select_option('#sqKit','99')
+    act(page,'squad14:shirt:'+pid)
+    expect(reserve.locator('.sqShirt b')).to_have_text('99')
+    act(page,'tab:Overzicht')
+    return pid
 
 
 def state(page):
@@ -129,9 +146,10 @@ def gestures(page,shots):
         frame(page)
         if shots:
             page.screenshot(path=shots/f'tactiek-{dims[0]}.png')
-        print(dims,'· veld, vijf schijven, labels, rugnummers en acht weergaven',flush=True)
+        print(dims,'· alleen rugnummers op de vijf schijven en acht weergaven in de lijst',flush=True)
 
     before=state(page)
+    expect(loc('[data-assignment="5"] .switch345 b')).to_have_text('99')
     touch.drag(hit(row(5)),hit(slot(1)),'Cancel')
     assert state(page)==before
     expect(loc('#cancel22')).to_be_disabled()
@@ -140,6 +158,8 @@ def gestures(page,shots):
     expected=before[0].copy()
     expected[1],expected[5]=expected[5],expected[1]
     assert state(page)==(expected,before[1])
+    check_pick(page,1,False)
+    expect(slot(1)).to_have_text('99')
     selector.select_option('power')
     move(page,touch,.15,.43)
     draft=state(page)
@@ -160,11 +180,16 @@ def gestures(page,shots):
     assert state(page)==(expected,draft[1])
     move(page,touch,.18,.55)
     draft=state(page)
-    loc('#formation [data-person345="2"]').tap()
+    slot(2).tap()
+    check_pick(page,2,True)
+    loc('#pick31 button').tap()
     expect(loc('#sheetTitle49')).to_have_text(expected[2])
     android(page)
     expect(selector).to_have_value('power')
     assert state(page)==draft
+    check_pick(page,2,True)
+    slot(2).tap()
+    check_pick(page,2,False)
 
     # Draai terwijl een speler al opgetild is. Een geannuleerd gebaar
     # mag geen nieuwe wissel of verplaatsing vastleggen.
@@ -194,6 +219,8 @@ def gestures(page,shots):
     expect(selector).to_have_value('power')
     names,points=state(page)
     assert names[:5]==draft[0][:5] and sorted(names)==sorted(draft[0]) and points==draft[1]
+    expect(slot(1)).to_have_text('99')
+    check(page)
 
     size(page,STAAND)
     move(page,touch,.16,.50)
@@ -207,13 +234,14 @@ def gestures(page,shots):
     return saved
 
 
-def persistence(page,folder,saved):
+def persistence(page,folder,saved,pid):
     act(page,'tab:Overzicht')
     world=export(page,folder/'tablet.gz')
     team=world['teams']['c23']
     assert team['shapeName22']==NAAM and team['formation']==world['formationBook'][NAAM]
     assert [a['name'] for a in team['roster'][:5]]==saved[0][:5]
     assert [a['id'] for a in team['roster'][:5]]==world['formationPlayers22'][NAAM]
+    assert team['roster'][1]['id']==pid and team['shirts14'][pid]==99
     assert max(abs(a-b) for xy,uv in zip(team['formation'],saved[1]) for a,b in zip(xy,uv))<1e-6
     assert page.reload().from_service_worker
     size(page,LIGGEND)
@@ -225,7 +253,14 @@ def persistence(page,folder,saved):
         expect(page.locator('#current31')).to_have_text(NAAM)
         expect(page.locator('#apply22')).to_be_disabled()
         assert state(page)==saved
-    print('Startopstelling · naam en selectie in dialoog behouden, bijgewerkt, geëxporteerd en offline herladen',flush=True)
+        disc=page.locator('#formation [data-slot="1"]')
+        expect(disc).to_have_text('99')
+        disc.tap()
+        check_pick(page,1,True)
+        expect(page.locator('#pick31 button')).to_contain_text(team['roster'][1]['name'])
+        disc.tap()
+        check_pick(page,1,False)
+    print('Startopstelling · gewijzigd rugnummer 99, speler en selectie na wissel, opslaan, export en offline herladen',flush=True)
 
 
 def run(archive,shots):
@@ -239,9 +274,10 @@ def run(archive,shots):
                 page.emulate_media(reduced_motion='reduce')
                 size(page,STAAND)
                 start(page)
+                pid=renumber(page)
                 enter(page)
                 saved=gestures(page,shots)
-                persistence(page,Path(tmp),saved)
+                persistence(page,Path(tmp),saved,pid)
         finally:
             browser.close()
 

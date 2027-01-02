@@ -1,15 +1,14 @@
-# Soccer Stars Leagues 3.0 · Mobiele interface, Verder en kalender
+# Soccer Stars Leagues 3.0 · Pauze na de interfacecontrole
 
-De visuele en functionele vernieuwing heeft voorrang. De latere opdracht om pas na afronding te pushen en daarna zelfstandig door te gaan vervangt de eerdere wachtinstructie hieronder. Bewaar alle andere werkzaamheden. De onderzoeksstand van seizoen 1, dag 153 is ongewijzigd.
+**Pauzepunt** Bewaar de speelbare ZIP en de voortgang op de aparte GitHub-tak `checkpoint/ssl-3.0-558c058e`. Deze tak volgt op `checkpoint/ssl-3.0-4c5d2dca`. Laat de bestaande takken, zichtbaarheid, hoofdversie en uitrol ongemoeid. De afspraak is om hier te stoppen. Hervat de overige ontwikkeling pas op verzoek.
 
-- Lokale werkkopie op `work` met basis `b4d956af`. Gebruik `bash tools/install.sh --check` bij hervatten en behoud lokale wijzigingen en nieuwe bestanden.
-- De actuele Pages-ZIP staat in `dist/Soccer-Stars-Leagues-3.0-Pages.zip`. SHA-256 `4c5d2dca67789635707a77e2810029d066c15940de3390eb5c428764b22408a6`. Deze versie is nog niet naar GitHub gepusht.
-- De [checklist](voortgang.html) bevat 152 getoetste interfacepunten op 164. Alle 2.118 oorspronkelijke punten zijn behouden. Het [testverslag](interface-controle-3.0.md) geeft de dekking en grenzen per route. De [inventaris](interface-3.0.md) verwijst naar de [bediening in de bron](interface-acties.tsv).
-- Afgerond voor deze ZIP zijn 27 distributieproeven, 3349 speltests, de gewone browsercontrole en 93 aanvullende browserproeven. Dezelfde zes clubtabs en vier loopbaantabs per club zijn bij alle 272 clubs bekeken in twee carrières. Zie de [meetgrenzen](interface-controle-3.0.md#grenzen-van-de-controle).
-- Test de eigen club met `python3 tests/clubontwerp346.py` en `python3 tests/eigenclub346.py`. Voor een tablet zijn er `tests/tablet346.py` en `tests/tablettactiek346.py`. Herhaal op een echte iPad ook draaien, het gedeelde venster en offline starten.
-- Controleer als volgende de nog openstaande varianten van vensters, foutmeldingen en detailacties. Leg de werkelijke uitkomst en de terugweg vast. Test op een echte staande telefoon in de browser en als geïnstalleerde PWA, inclusief toetsenbord, systeembalken, scrollen, geluid en pauzeren. Houd de grens tussen mobiele emulatie en een toestelproef expliciet.
-- De trainer heeft in de spelwereld een seizoensleeftijd. Een geboortedatum ontbreekt. De raming van de clubkas is geen berekening van toekomstige winst. Behoud dit onderscheid in tekst en controles.
-- De eerdere aparte downloadtak met de oude clubpagina-ZIP is een historisch testpunt. Publiceer na volledige verificatie de actuele versie volgens de opdracht. Vervolg daarna de oorspronkelijke checklist in de bewaarde volgorde.
+- De [Pages-ZIP](../Soccer-Stars-Leagues-3.0-Pages.zip) heeft SHA-256 `558c058ed7ef80c89a4561fd58833164baf95e15a4d60faf54bee2f966b4ee1b`. Versie 3.0 alleen onderscheidt de tussenstanden niet.
+- Gebruik in de bestaande werkmap `bash tools/install.sh --check`. De lokale tak `work` is gebaseerd op `b4d956af`. Behoud de wijzigingen in de werkmap. In een schone kopie is de checkpoint de bron van deze versie. Controleer de hash voor hergebruik.
+- Bekijk de [interactieve voortgang](voortgang.html), de [eindcontrole](interface-eindcontrole-3.0.md) en de [toestelproef](toestelproef-3.0.md). Zowel de 164 interfacepunten als de 2.118 andere opdrachten staan in de checklist. De toestelproeven en een echte luisterbeoordeling vereisen nog praktijkgegevens.
+- Op het veld staat alleen het rugnummer. De kaart toont de gekozen speler en de basisrating. Verplaats en wissel via dezelfde posities als in de wedstrijd. De klok, de kalender en de details van de financiële prognose zijn in de eindcontrole beschreven.
+- De lopende onderzoeksreeks op `2dfb8903`, startwaarde 23901, staat nog op seizoen 1, dag 153 met 2.178 uitslagen. Verifieer bij hervatten de oorspronkelijke worker en methode voordat je reeksen vergelijkt. Het spelonderzoek is tijdens deze oplevering niet voortgezet.
+
+Vanaf de scheidingslijn volgt historische informatie over oudere builds. De actuele overdracht hierboven is leidend.
 
 ---
 

@@ -151,10 +151,24 @@ function byPlayer20(id){
  for(const t of list20()){const p=t.roster.find(p=>p.id===id);if(p)return {t,p}}
  const p=w.free.find(x=>x.id===id);return p?{p}:{}
 }
+// Season lists run from newest to oldest. Do not offer a trip to the
+// current selection at either boundary, including the first career season.
+function seasonPicker20(labels,index,title){
+ if(!labels.length)return '';
+ if(labels.length===1)return '<div class="season20"><strong>'+esc(labels[0])+'</strong></div>';
+ const turn=(target,text,arrow)=>{
+  const available=target>=0&&target<labels.length;
+  const hint=available?text+' · '+labels[target]:'Geen '+text.toLowerCase()+' beschikbaar';
+  return '<button type="button" class="tiny" aria-label="'+esc(hint)+'" title="'+esc(hint)+'" '+
+   (available?'data-act="year20:'+target+'"':'disabled')+'>'+arrow+'</button>'
+ };
+ const items=labels.map((label,i)=>[String(i),label]);
+ return '<div class="season20">'+turn(index+1,'Vorig seizoen','‹')+
+  '<label><select aria-label="'+esc(title)+'" id="year20">'+options(items,String(index))+'</select></label>'+
+  turn(index-1,'Volgend seizoen','›')+'</div>'
+}
 function switch20(g){
- const y=Math.min(pick20,g.yearly.length-1);
- if(y<0)return '';
- return '<div class="season20">'+btn('year20:'+Math.min(y+1,g.yearly.length-1),'‹','tiny')+'<label><select aria-label="Selecteer seizoen" id="year20">'+options(g.yearly.map((s,i)=>[String(i),'Seizoen '+s.year]),String(y))+'</select></label>'+btn('year20:'+Math.max(0,y-1),'›','tiny')+'</div>'
+ return seasonPicker20(g.yearly.map(s=>'Seizoen '+s.year),Math.min(pick20,g.yearly.length-1),'Selecteer seizoen')
 }
 function slice20(rows,draw){
  const total=Math.ceil(rows.length/16),page=Math.max(0,Math.min(page20,total-1));

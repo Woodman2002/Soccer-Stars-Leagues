@@ -82,7 +82,7 @@ const modUiCoachRecord=(()=>{
     ppg:t.lg?t.pts/t.lg:null,measured:marks.length,better,over:marks.length?100*better/marks.length:null}
   })
  }
- function ranking(w,opts={},query=''){
+ function ranking(w,opts={},query='',live=null){
   const all=R.ranking(w),mine=all.find(x=>x.id==='me');
   const role=r=>r.t?r.t.country:r.c?'nation':'open';
   const club=r=>{
@@ -94,7 +94,9 @@ const modUiCoachRecord=(()=>{
   const places=unique(all.map(r=>r.t?.country).filter(Boolean)).sort((a,b)=>a.localeCompare(b,'nl'));
   const metric=Object.hasOwn(measures49,opts.metric)?opts.metric:'score',history=metric!=='score';
   const data=H.years(w),cut=opts.season&&history?data.filter(y=>y.y===+opts.season):data;
-  const minimum=history&&Number.isSafeInteger(+opts.minimum)&&+opts.minimum>0?+opts.minimum:0;
+  const field=live?.querySelector('[data-q32="minimum"]');
+  const minimum=Number(opts.minimum??0);
+  const invalid=history&&(field?.validity.badInput||!Number.isSafeInteger(minimum)||minimum<0);
   const place=history&&opts.place==='open'?'':opts.place||'';
   const roster=new Map(all.map(r=>[r.id,r]));
   const clubs=new Map();
@@ -107,7 +109,8 @@ const modUiCoachRecord=(()=>{
   const search=talent29.searchKey49(query);
   const matches=r=>(!opts.origin||opts.origin===r.b.origin22)&&(!search||talent29.searchKey49([r.b.name,club(r),r.b.origin22].join(' ')).includes(search));
   let rows;
-  if(history){
+  if(invalid)rows=[];
+  else if(history){
    const scores=comparisons49(w,cut,{c,nation:place});
    const sample=s=>metric==='over'?s.measured:metric==='ppg'?s.lg:s.games;
    rows=scores.filter(s=>s[metric]!=null&&s.games&&sample(s)>=minimum).map(s=>{
@@ -131,6 +134,22 @@ const modUiCoachRecord=(()=>{
   if(history)for(const z of Object.values(w.hall32.people))if(z.o&&!source.includes(z.o))source.push(z.o);
   const info=r=>!history?r.highlight?achievement(r.highlight):'':metric==='over'?r.stats.better+' van '+quantity(r.stats.measured,'gemeten duel','gemeten duels'):
    metric==='ppg'?quantity(r.stats.pts,'punt','punten')+' uit '+quantity(r.stats.lg,'duel'):quantity(r.stats.games,'duel')+' · '+record(r.stats)+' (W/G/V)';
+  const pager=(rows.length>20?pick('p','Trainers',Array.from({length:Math.ceil(rows.length/20)},(_,i)=>[String(i),(i*20+1)+' – '+Math.min(rows.length,i*20+20)+' van '+rows.length]),page):'');
+  const results=invalid?'<p role="status" class="caption32">Vul bij Min. duels een heel getal van 0 of hoger in.</p>':(rows.slice(page*20,page*20+20).map(r=>btn('bio32:'+escapeId(r.id)+':Profiel',
+    '<span class="rankPosition34">#'+r.rank+'<small>'+position(r)+'</small></span><span><b>'+esc(r.b.name)+'</b><small>'+country(r.b.origin22)+' · '+esc(r.past?'Eerdere trainer':(history&&(r.c||r.national)?'Nu bij ':'')+club(r))+'</small>'+
+    (info(r)?'<small>'+esc(info(r))+'</small>':'')+'</span><span class="rankPoints34">'+
+    (history?(metric==='over'?Math.round(r.value)+'%':metric==='balance'?withSign49(r.value):rounded49(r.value)):r.score+'<small>Rep. '+r.rep+'</small>')+
+    '</span>','rankRow34'+(r.id==='me'?' me34':''))).join('')||note(history?'Geen gemeten resultaten met deze filters.':'Geen trainers met deze filters.'));
+  // The keyboard must keep focus as the minimum changes. Replacing the
+  // whole ranking on blur would also swallow the first tap on a result.
+  if(live){
+   const filters=live.querySelector('.filters32');
+   field.setAttribute('aria-invalid',String(invalid));
+   filters.querySelector('[data-q32="p"]')?.closest('label').remove();
+   if(pager)filters.insertAdjacentHTML('beforeend',pager);
+   live.querySelector('.rankResults346').innerHTML=results;
+   return;
+  }
   return '<section class="staff32 ranks34" data-rank34="'+esc(query)+'">'+
    (!history&&mine?btn('bio32:me:Profiel','<span>Mijn positie <b>#'+mine.rank+'</b></span><span>Reputatie <b>'+mine.rep+'</b></span><span>Score <b>'+mine.score+'</b></span>','standing34'):'')+
    '<div class="filters32">'+pick('metric','Rangschik op',metricOpt,metric)+
@@ -138,16 +157,12 @@ const modUiCoachRecord=(()=>{
    pick('place',history?'Land van de ploeg':'Werkgever',[['',history?'Alle ploegen':'Alle werkgevers'],...(history?[]:[['open','Zonder club']]),['nation','Bondscoaches'],...places.map(c=>[c,c])],place)+
    (place==='nation'||place==='open'?'':pick('club',history?'Bij deze club':'Huidige club',[['','Alle clubs'],...[...clubs].sort((a,b)=>a[1].localeCompare(b[1],'nl'))],c))+
    pick('origin','Nationaliteit',[['','Alle landen'],...source.sort((a,b)=>a.localeCompare(b,'nl')).map(n=>[n,n])],opts.origin)+
-   (history?'<label>Min. duels<input type="number" min="0" inputmode="numeric" placeholder="Alle" data-q32="minimum" value="'+(minimum||'')+'"></label>':'')+
-   (rows.length>20?pick('p','Trainers',Array.from({length:Math.ceil(rows.length/20)},(_,i)=>[String(i),(i*20+1)+' – '+Math.min(rows.length,i*20+20)+' van '+rows.length]),page):'')+'</div>'+
+   (history?'<label>Min. duels<input type="number" min="0" max="'+Number.MAX_SAFE_INTEGER+'" inputmode="numeric" placeholder="Alle" data-q32="minimum" aria-invalid="'+invalid+'" value="'+esc(opts.minimum??'')+'"></label>':'')+
+   pager+'</div>'+
    '<details class="rankHelp49"><summary>Hoe telt deze ranglijst?</summary>'+note(history?explanation+' Rang binnen de gekozen periode en ploegen, ook voor gestopte trainers. Vergelijk ook het aantal duels. Naam en nationaliteit beperken de weergave.':
     'Wereldpositie op basis van reputatie (70%) en prestaties tegenover verwachting in de laatste drie seizoenen (30%). Alleen een eerdere maandafsluiting levert een vergelijking op. Filters veranderen de wereldpositie niet.')+
    note('De rang zelf geeft geen voordeel bij aanstelling of op het veld.')+'</details>'+
-   (rows.slice(page*20,page*20+20).map(r=>btn('bio32:'+escapeId(r.id)+':Profiel',
-    '<span class="rankPosition34">#'+r.rank+'<small>'+position(r)+'</small></span><span><b>'+esc(r.b.name)+'</b><small>'+country(r.b.origin22)+' · '+esc(r.past?'Eerdere trainer':(history&&(r.c||r.national)?'Nu bij ':'')+club(r))+'</small>'+
-    (info(r)?'<small>'+esc(info(r))+'</small>':'')+'</span><span class="rankPoints34">'+
-    (history?(metric==='over'?Math.round(r.value)+'%':metric==='balance'?withSign49(r.value):rounded49(r.value)):r.score+'<small>Rep. '+r.rep+'</small>')+
-    '</span>','rankRow34'+(r.id==='me'?' me34':''))).join('')||note(history?'Geen gemeten resultaten met deze filters.':'Geen trainers met deze filters.'))+'</section>'
+   '<div class="rankResults346">'+results+'</div></section>'
  }
  const basis={attack:'Goals voor, gecorrigeerd voor de sterkte van beide ploegen en afwezigen',defence:'Goals tegen in verhouding tot de beschikbare selecties en de gemiddelde score',
   management:'Resultaat tegenover verwachting, inclusief middelen en clubdoel',adapt:'Resultaat tegen sterkere teams of bij afwezigen',

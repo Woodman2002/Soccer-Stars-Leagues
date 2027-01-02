@@ -465,11 +465,17 @@ body:not(.match) #app .home346 .letter14{align-content:start;background:none;pad
 #app .treasury49 h2.cashLoss49{color:var(--ssl-bad)}
 #app .treasury49 .reserves49{margin:0;border-top:1px solid #7fa8bd61;padding:6px 0 0}
 #app .treasury49 .reserves49>div{color:#dfeafa;font:500 1rem/1.2 var(--ssl-title)}
-#app .financial346{grid-template-columns:repeat(auto-fit,minmax(min(100%,6.7rem),1fr))}
+#app .financial346{container:finance346 / inline-size;grid-template-columns:repeat(auto-fit,minmax(min(100%,6.7rem),1fr))}
+#app .financial346+.financial346{margin-top:7px}
 #app .financial346 .ledgerStat346{gap:4px;padding:8px;align-content:start}
 #app .financial346 .ledgerStat346 svg{height:1.37rem;width:1.37rem}
 #app .financial346 .ledgerStat346 small{color:#c8d8e6;font-size:.9rem}
 #app .financial346 .ledgerStat346 b{font:700 1.14rem/1.08 var(--ssl-title)}
+@media(min-width:521px){
+ #app .financial346 .ledgerStat346{grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:7px}
+ #app .financial346 .ledgerStat346 svg{grid-row:1/4}
+}
+#app .licence346{border-inline-start:3px solid var(--ssl-accent);padding:4px 10px;line-height:1.35}
 #app .books346{grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
 #app .books346>.box346{padding:1px 11px 8px;box-shadow:none}
 #app .books346 .box346 h3{margin:8px 0;font:700 1.17rem var(--ssl-title)}
@@ -499,8 +505,14 @@ body:not(.match) #app .home346 .letter14{align-content:start;background:none;pad
 #app[data-hub=Geld] .moneyrow{gap:8px;align-items:center}
 @media(max-width:21.5rem){
  #app .boardSites346{grid-template-columns:minmax(0,1fr)}
- #app .financial346 .ledgerStat346:last-child:nth-child(odd){grid-column:1/-1;grid-template-columns:auto 1fr;align-items:center}
+}
+/* Drie kaarten van 6,7rem en twee tussenruimtes van 7px. */
+@container finance346 (width < calc(20.1rem + 14px)){
+ #app .financial346 .ledgerStat346:last-child:nth-child(odd){grid-column:1/-1;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:7px}
  #app .financial346 .ledgerStat346:last-child:nth-child(odd) svg{grid-row:1/4}
+}
+@container finance346 (width < 22rem){
+ #app .financial346 .ledgerStat346{padding-inline:6px}
 }
 @media(max-width:22rem){
  #app .home346 .office346{grid-template-columns:100%}

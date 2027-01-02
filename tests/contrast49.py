@@ -180,11 +180,11 @@ def run(browser,archive,folder,width,all_pages,shots):
             def capture(page,folder,width,key):
                 page.evaluate('async()=>{await document.fonts.ready;scrollTo(0,0)}')
                 return view(key)
-            saved=schermen.inspect
-            try:
-                schermen.inspect=capture
-                schermen.walk(p,folder,width)
-            finally:schermen.inspect=saved
+            # walk binds its default visitor at definition time. Replacing
+            # schermen.inspect later used to yield screenshots without samples.
+            start=len(rows)
+            visits=schermen.walk(p,folder,width,visit=capture)
+            assert rows[start:]==visits and len(visits)>=111
     return rows
 
 if __name__=='__main__':

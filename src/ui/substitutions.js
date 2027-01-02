@@ -69,6 +69,7 @@ function rosterPanel(state,side,save){
   return btn('team:'+s,crest(t)+esc(t.name)+'<small data-left23="'+s+'">'+count+(count===1?' wissel':' wissels')+' over</small>',s===side?'chosen':'');
  }).join('')+'</div>';
  if(rest&&mine){
+  const number=modUiTeamSheet.matchNumbers(books22.get(m),team);
   const ids=active.slice(),menu=designs22(m);let selected=m.pending21?.[side]?.name||m.active21?.[side]?.name||'',form=structuredClone(m.pending21?.[side]?.points||teamForm(team)),focus=0;
   const now=m.active21?.[side]?.name||modCoreFormations.label21(teamForm(team)),later=m.pending21?.[side]?.name;
   const status='<div class="halfStatus22"><span>Actief · <b>'+esc(now)+'</b>'+(later?'<br>Klaar na rust · <b>'+esc(later)+'</b></span><button id="unschedule22">Plan wissen</button>':'</span>')+'</div>';
@@ -90,8 +91,8 @@ function rosterPanel(state,side,save){
   });
   function paint(){
    const about=$('[data-source21="halfForm"] .about17');if(about)about.innerHTML=describe17(form,selected);
-   $('#halfStats17').innerHTML=player17(team.roster[ids[focus]],focus)+'<span>'+fieldLine49(ids.map(i=>team.roster[i]),m)+'</span>';
-   pitch.innerHTML=form.map(([x,y],k)=>team.roster[ids[k]].out21?'':'<button aria-label="Positie '+(k+1)+'" data-pos="'+k+'" style="'+modUiDrag.position(x,y)+'" class="'+(k===focus?'chosen':'')+'">'+(k+1)+'</button>').join('');
+   $('#halfStats17').innerHTML=player17(team.roster[ids[focus]],number(ids[focus],focus)-1)+'<span>'+fieldLine49(ids.map(i=>team.roster[i]),m)+'</span>';
+   pitch.innerHTML=form.map(([x,y],k)=>team.roster[ids[k]].out21?'':'<button aria-label="'+number(ids[k],k)+' · '+esc(team.roster[ids[k]].name)+'" data-pos="'+k+'" style="'+modUiDrag.position(x,y)+'" class="'+(k===focus?'chosen':'')+'">'+number(ids[k],k)+'</button>').join('');
    showLanes(pitch,form,ids.map(id=>team.roster[id].out21));
    const first=m.breakDraft?.[side]?.on||active,remaining=left-ids.filter(i=>!first.includes(i)).length;
    $('[data-left23="'+side+'"]').textContent=remaining+(remaining===1?' wissel':' wissels')+' over';
@@ -100,7 +101,7 @@ function rosterPanel(state,side,save){
     const p=team.roster[i],limited=p.hurt21?' · beperkt':'';
     const sub=k==null;
     const locked=p.out21||sub&&(remaining<=0&&!first.includes(i)&&first.includes(ids[focus])||team.roster[ids[focus]].out21);
-    return '<button class="breakChoice21" '+(locked?'disabled':'')+' '+(sub?'data-replace21="'+i+'"':'data-active21="'+k+'"')+' aria-pressed="'+(k===focus)+'"><b>'+(sub?'↑':k+1)+'</b><span>'+esc(p.name)+(p===captain?' <em class="arm14" title="Aanvoerder">A</em>':'')+'<small>'+esc(p.profile)+' · '+(p.out21?'Uitgevallen':speed(p)+' bereik'+limited)+'</small>'+liveLine12(p)+'</span><strong class="'+modUiShared.rating346(overall(p))+'">'+overall(p)+'</strong></button>';
+    return '<button class="breakChoice21" '+(locked?'disabled':'')+' '+(sub?'data-replace21="'+i+'"':'data-active21="'+k+'"')+' aria-pressed="'+(k===focus)+'"><b>'+(sub?'↑':number(i,k))+'</b><span>'+esc(p.name)+(p===captain?' <em class="arm14" title="Aanvoerder">A</em>':'')+'<small>'+esc(p.profile)+' · '+(p.out21?'Uitgevallen':speed(p)+' bereik'+limited)+'</small>'+liveLine12(p)+'</span><strong class="'+modUiShared.rating346(overall(p))+'">'+overall(p)+'</strong></button>';
    };
    const bench=team.roster.map((p,i)=>i).filter(i=>!used.includes(i)&&!ids.includes(i));
    $('#five').innerHTML=change+'<div class="breakLabel21">Veld <span>'+remaining+' wissel'+(remaining===1?'':'s')+' over</span></div>'+ids.map((i,k)=>playerButton(i,k)).join('')+(bench.length?'<div class="breakLabel21">Wisselbank</div>'+bench.map(i=>playerButton(i)).join(''):'');
@@ -445,6 +446,7 @@ function shapePanel21(state,s,save,goal=false){
  const allowed=()=>!ownTurn||m.turn===s&&['aim','rolling'].includes(m.phase);
  if(!state.controls.includes(s)||!allowed()||m.series||m.phase==='done')return;
  const w=books22.get(m),designs=designs22(m),turn=m.count;
+ const number=modUiTeamSheet.matchNumbers(w,team);
  const stars=()=>modWorldLineups.stars17(w||{});
  let absent=m.on[s].map(id=>!!team.roster[id].out21);
  let points=structuredClone(plan?.points||active.points),name=plan?.name||active.name,focus=Math.max(0,absent.indexOf(false)),from=null;
@@ -469,7 +471,7 @@ function shapePanel21(state,s,save,goal=false){
   if(out.some((v,i)=>v!==absent[i])){
    absent=out;from=null;if(absent[focus])focus=Math.max(0,absent.indexOf(false));
    message.textContent='Een speler is uitgevallen. Controleer de bezetting.';cards();paint();
-  }else $('#liveStats17').innerHTML=player17(team.roster[m.on[s][focus]],focus);
+  }else $('#liveStats17').innerHTML=player17(team.roster[m.on[s][focus]],number(m.on[s][focus],focus)-1);
  };
  if(goal)pane.dataset.goal17='1';
  if(m.phase!=='break')pane.dataset.beforeBreak='1';$('#app').appendChild(pane);
@@ -500,11 +502,11 @@ function shapePanel21(state,s,save,goal=false){
   const queued=pending&&name===pending.name&&JSON.stringify(pending.points)===JSON.stringify(points);
   $('#commit21').textContent=goal?'Nu opstellen':queued?'Verder':'Klaarzetten';
   $('#liveAbout17').innerHTML=describe17(points,name);
-  $('#liveStats17').innerHTML=player17(team.roster[m.on[s][focus]],focus);
+  $('#liveStats17').innerHTML=player17(team.roster[m.on[s][focus]],number(m.on[s][focus],focus)-1);
   pane.querySelectorAll('[data-layout]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.layout===name)));
-  edit.innerHTML=points.map(([x,y],i)=>absent[i]?'':'<button type="button" class="formdot '+(i===focus?'on':'')+'" data-slot="'+i+'" style="'+modUiDrag.position(x,y)+'">'+(i+1)+'</button>').join('');
+  edit.innerHTML=points.map(([x,y],i)=>absent[i]?'':'<button type="button" class="formdot '+(i===focus?'on':'')+'" data-slot="'+i+'" style="'+modUiDrag.position(x,y)+'">'+number(m.on[s][i],i)+'</button>').join('');
   showLanes(edit,points,absent);
-  $('#line21').innerHTML=m.on[s].map((id,i)=>'<button data-id21="'+i+'" '+(absent[i]?'disabled':'')+' aria-pressed="'+(focus===i)+'"><b>'+(i+1)+'</b>'+esc(team.roster[id].name)+(absent[i]?' · uit':'')+'</button>').join('');
+  $('#line21').innerHTML=m.on[s].map((id,i)=>'<button data-id21="'+i+'" '+(absent[i]?'disabled':'')+' aria-pressed="'+(focus===i)+'"><b>'+number(id,i)+'</b>'+esc(team.roster[id].name)+(absent[i]?' · uit':'')+'</button>').join('');
  }
  function choose(i){
   if(absent[i])return;

@@ -2,9 +2,11 @@
 
 De [ontwikkelchecklist](voortgang.html) onderscheidt afzonderlijke geslaagde proeven, werk in uitvoering en ontbrekende toestelcontrole. De [inventaris](interface-3.0.md) en [vindplaatsen](interface-acties.tsv) helpen een route in de code terug te vinden. Een regel in die inventaris zegt niets over het resultaat van een handeling.
 
-De Pages-ZIP bevat 560 bestanden. SHA-256 `4c5d2dca67789635707a77e2810029d066c15940de3390eb5c428764b22408a6`.
+Dit verslag bewaart de metingen van de eerdere ZIP. Zie [de actuele eindcontrole](interface-eindcontrole-3.0.md) voor de nieuwe schijven, licenties, rekenregels en meetresultaten.
 
-## Uitkomst van deze bouwversie
+De eerdere Pages-ZIP bevatte 560 bestanden. SHA-256 `4c5d2dca67789635707a77e2810029d066c15940de3390eb5c428764b22408a6`.
+
+## Uitkomst op 4c5d2dca
 
 De distributie doorstond 27 installatie- en distributieproeven, 3.349 speltests, de standaardbrowsercontrole en 93 aanvullende browserproeven. Alle 560 bestanden in de publicatiemap en de ZIP zijn vergeleken. De ZIP staat ook in de hoofdmap van de checkout. De controle gebruikt de versie van het spel uit de ZIP. De 93 aanvullende browserproeven variëren van een enkele afgebakende route tot het doorlopen van de hele clubwereld.
 
@@ -76,7 +78,7 @@ Het wereldrecord **Meeste clubgoals** gebruikt de bewaarde clubteller. De ongefi
 
 Op de versie met de nieuwe kaatsregel (`ae1f5561`) en de eerdere versie (`933f4186`) zijn de acties gepaard vergeleken. Met `tools/verify-tactics.mjs` zijn tweemaal dezelfde 124 wedstrijden met helften van 60 seconden gespeeld. De films en uitslagen zijn gelijk. Bij 23 van de 452 doelpunten verandert de geregistreerde maker. In 17 daarvan is ook een assist toegekend. De elf eigen doelpunten blijven gelijk. De 27 gerichte proeven in `assist346.test.mjs` gebruiken de schotverwerking van het spel, met onder meer de kaats via een ploeggenoot, via een verdediger, een eigen doelpunt en hervatten van een oudere zet.
 
-## Uitleg bij financiële cijfers
+## Uitleg bij financiële cijfers op 4c5d2dca
 
 Het geboekte resultaat volgt de vermogensvergelijking. De prognose van het spel rekent de clubkas vooruit en bevat geen toekomstig eigen vermogen. Het dashboard noemt die raming daarom **verwachte eindkas**. Extra kaartverkoop en de voorzichtige raming bij toezicht hebben een eigen grondslag. Een kaspost bundelt soms ontvangsten en betalingen. De verdeling en de grootste posten tonen in dat geval nettobedragen. Bij onvolledige gegevens mag een ontbrekend bedrag geen nul suggereren.
 

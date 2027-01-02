@@ -3,7 +3,7 @@ function artPosition346(i){
  return '--x:'+(i%4*100/3)+'%;--y:'+Math.floor(i/4)*100/3+'%';
 }
 function detailArt346(hub,page){
- const themes={Geld:{Afspraken:13,Contracten:0,Boekhouding:14,Premies:8,Transfers:4},Bestuur:{Overleg:13,Directie:12,Erelijst:15},Wereld:{Trainers:12,Spelers:0,Transfers:4,Prijzen:8,Records:15},Eigendom:{Boekingen:7,Aandelen:14,Oprichten:6,Spelers:0,Wedstrijden:1}};
+ const themes={Geld:{Afspraken:13,Contracten:0,Boekhouding:14,Premies:8,Transfers:4},Bestuur:{Overleg:13,Directie:12,Erelijst:15},Wereld:{Trainers:12,Spelers:0,Transfers:4,Prijzen:8,Records:15},Eigendom:{Belangen:14,Boekingen:7,Aandelen:14,Oprichten:6,Spelers:0,Wedstrijden:1}};
  const i=themes[hub]?.[page]??hubArt346.indexOf(hub);
  return i<0?'':';'+artPosition346(i);
 }
@@ -130,6 +130,11 @@ function resume49(loc){
 }
 function push49(loc=location49()){
  trail.push(loc);if(trail.length>16)trail.shift();
+}
+// Een knop in de inhoud opent een vervolgscherm, ook binnen hetzelfde onderdeel.
+// De tabbladen boven de inhoud blijven op hetzelfde niveau.
+function goDetail347(k,p){
+ go15(k,p,false,false,true);
 }
 function go15(k,p='',back=false,restore=false,drillDown=false){
  if(isOwnerDesk42()&&(!['Transfers','Scout','Selectie','Geld','Bestuur','Competities','Europa'].includes(k)||back&&!back.ownerDesk)){

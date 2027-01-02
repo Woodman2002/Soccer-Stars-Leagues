@@ -77,6 +77,55 @@ function payrollForecast49(w,t,b){
   changeRow49('Per saldo',b.instalments,true)+
   '<p>Latere seizoenen tellen hier niet mee. Verplichte overnames en bedragen uit depot staan apart. Een ontvangst telt pas als beschikbare kas wanneer de betaler heeft betaald.</p>');
 }
+// Estimate profit from the same cash scenario as the budget. The season
+// accounts measure net assets, not receipts. Clear only balances that this
+// scenario settles. No offer, credit, ledger or season rule reads this view.
+function resultForecast347(w,t,b=budgetForecast(w,t),v=modWorldFinance.snapshot9(w,t)){
+ const F=modWorldFinance,L=modWorldLoans,G=modWorldFacilities;
+ const missing=note=>({profit:null,rows:[],note});
+ if(!Number.isFinite(v?.profit))return missing('De openingsbalans ontbreekt.');
+ if(!Number.isFinite(b?.closing)||t.insolvent22||t.withdrawn22===w.year||F.closed11(w,t)||w.custom)
+  return missing('Er is geen lopende jaarbegroting.');
+ // Instalments due in a later year remain on the balance sheet. A mandatory
+ // purchase may also create a new unpaid instalment at registration.
+ let later=0;
+ for(const x of w.globe20?.bills||[])if(x.year>w.year&&F.billDue29(w,x)){
+  if(x.to===t.id)later-=x.amount;
+  if(x.from===t.id&&!x.estate22)later+=x.amount;
+ }
+ for(const [players,side] of [[t.roster,-1],[L.onLoan22(w,t),1]])for(const p of players){
+  const l=p.loan,x=l?.purchase42;
+  if(!x)continue;
+  if(!l.must28&&(x.deposit||x.advance))
+   return missing('Een voorwaardelijke overname met een depot of voorschot staat nog open.');
+  if(l.must28&&x.later&&!L.blockedPurchase49(w,p))later+=side*x.later;
+ }
+ // Renovation and repair leave work in progress when delivered. An
+ // expansion or upgrade keeps its capital value. Use the actual finish date.
+ let repairs=0;
+ for(const job of G.jobs(t)){
+  if(job.add||job.type==='upgrade'||job.finish>G.stamp(w)+end16(w)-w.day)continue;
+  repairs+=job.cost;
+ }
+ const changes=[
+  ['Geboekt resultaat',v.profit],['Resterende kasmutatie',F.round9(b.closing-v.cash)],
+  ['Aflossing van de lening',F.charges10(w,t).due],
+  ['Eerder geboekte lonen en vergoedingen',F.round9(v.playerDue+v.salaryDue)],
+  ['Vooruitontvangen seizoenkaarten',v.deferred],
+  ['Eerder ontvangen mediageld',t.media44?.year+1===w.year?v.mediaAdvance44:0],
+  ['Wijziging transfertermijnen',F.round9(later-v.claim+v.due)],
+  ['Vrijval van het transferdepot',-v.depot14],['Oplevering van herstelwerk',-repairs]
+ ];
+ if(!changes.every(([,n])=>Number.isFinite(n)))return missing('Er ontbreken gegevens op de balans.');
+ const profit=F.round9(changes.reduce((sum,[,n])=>sum+n,0));
+ return {profit,rows:changes.filter(([,n],i)=>i<2||n!==0),note:
+  'We rekenen met dezelfde eindkas als de begroting, zonder nieuwe kaartverkoop of nieuwe afspraken. Aflossingen verlagen de schuld. Betalingen van al geboekte kosten tellen niet opnieuw als verlies. De eindstand en nieuwe besluiten kunnen de raming veranderen.'};
+}
+function resultDetails347(q){
+ if(q.profit==null)return '<p>Geen resultaatraming. '+esc(q.note)+'</p>';
+ return sheet('Verwacht resultaat · '+cash(q.profit),q.rows.map(([label,n])=>changeRow49(label,n,true)).join('')+
+  changeRow49('Verwacht resultaat',q.profit,true)+'<p>'+esc(q.note)+'</p>',false,'resultForecast347');
+}
 function balance49(v){
  const rows=[
   ['Bank',Math.max(0,v.cash),true],['Accommodatie en bouw',v.buildings,true],['Te ontvangen termijnen',v.claim],['Transferdepot',v.depot14],
@@ -925,5 +974,5 @@ function worldAccounts(w){
   '<p>Kies een land en daarna een club voor de begroting en de licentiestatus.</p>'+league);
 }
 
-return {transferCash346,historicFunding346,transferReceipts49,instalments49,billLine49,bankLine49,bankPayment49,billNames49,paymentDate49,transferRows49,available49,payrollForecast49,months49,current49,cashRows49,yearRows49,balance49,ticketRisk49,seasonTickets45,payText44,bindCash42,confirm42,commitment42,paymentCalendar43,licenceHistory11,debtCard10,previewLoan10,business9,applyBusiness9,accounts,financesOf,worldAccounts,row,movements,report};
+return {resultForecast347,resultDetails347,transferCash346,historicFunding346,transferReceipts49,instalments49,billLine49,bankLine49,bankPayment49,billNames49,paymentDate49,transferRows49,available49,payrollForecast49,months49,current49,cashRows49,yearRows49,balance49,ticketRisk49,seasonTickets45,payText44,bindCash42,confirm42,commitment42,paymentCalendar43,licenceHistory11,debtCard10,previewLoan10,business9,applyBusiness9,accounts,financesOf,worldAccounts,row,movements,report};
 })();

@@ -268,6 +268,7 @@ function return345(button,restore,label='Terug'){
  pendingReturn345=back;
  // An ignored action must never attach its return link to the next click.
  setTimeout(()=>{if(pendingReturn345===back)pendingReturn345=null},0);
+ return back;
 }
 function profileReturn345(d){
  return d?.querySelector('header .backClub345, .sheetbody > .return345, .sheetbody .back26:not([hidden])');
@@ -398,5 +399,23 @@ function minuteLabel49(n,limit){
 }
 const fieldKey49='<p>De pijlen naast de clubnamen wijzen naar het doel van de tegenstander. De ploeg met de gele pijl is aan zet. De thuisschijven hebben een metalen rand. Je herkent de uitploeg aan de lichte, effen ring.</p>'+
  '<p>Bij de wisselknop zie je hoeveel wissels je nog hebt. Staan er twee aantallen? Dan staat de thuisploeg links en de uitploeg rechts. Op de spelerskaart staan K voor kracht en P voor precisie. Het percentage geeft de fitheid aan.</p>';
-return {sheetPalette346,rating346,hasReturn345,return345,fitness49,cashSum49,emblem22,byStrength49,reconnectCrest49,fieldKey49,minuteLabel49,minuteEstimate49,minuteShare49,simulationHint49,changeCash49,crowdReport,short49,retryCrest,estimateCash,shortCash,shortEstimate,shotChance,shotLabel,$,btn,byId,cash,showEuros42,amountText42,readAmount42,readEuros49,crest,esc,flag,metric,modal,newSeed,quantity,options,specs,teamSelect,toast};
+// A separate club register keeps shirts independent from both saved formations
+// and player objects, which change clubs during a loan. Old saves need no migration.
+function shirtNumbers(t){
+ const used=new Set(),entries=[];
+ for(const p of t.roster){
+  const n=t.shirts14?.[p.id];
+  if(Number.isSafeInteger(n)&&n>0&&n<=Math.max(99,t.roster.length)&&!used.has(n)){entries.push([p.id,n]);used.add(n)}
+ }
+ const seen=new Set(entries.map(([id])=>id));
+ let next=1;
+ for(const p of t.roster){
+  if(seen.has(p.id))continue;
+  while(used.has(next))next++;
+  entries.push([p.id,next]);used.add(next);
+ }
+ if(seen.size!==t.roster.length||Object.keys(t.shirts14||{}).length!==t.roster.length)return Object.fromEntries(entries);
+ return t.shirts14||{};
+}
+return {shirtNumbers,sheetPalette346,rating346,hasReturn345,return345,fitness49,cashSum49,emblem22,byStrength49,reconnectCrest49,fieldKey49,minuteLabel49,minuteEstimate49,minuteShare49,simulationHint49,changeCash49,crowdReport,short49,retryCrest,estimateCash,shortCash,shortEstimate,shotChance,shotLabel,$,btn,byId,cash,showEuros42,amountText42,readAmount42,readEuros49,crest,esc,flag,metric,modal,newSeed,quantity,options,specs,teamSelect,toast};
 })();

@@ -8,7 +8,9 @@ from zipfile import ZipFile
 from playwright.sync_api import sync_playwright,expect
 from coach_upgrade import install,export,ZIP,DIST
 from facilities import tap,load
+from doorklikken346 import tap as advance
 from cijfers49 import check
+from interface346 import euros
 
 def prepare(folder):
     with ZipFile(ZIP) as z:z.extract('world/game-worker.js',folder)
@@ -125,11 +127,111 @@ def free(p,d):
     expect(p.locator('body')).to_contain_text('Leiderschap · Les 1')
     print('Zonder club op eigen kosten inschrijven, geen clubkeuze, afspraak in kalender.',flush=True)
 
+def combined(p,d):
+    """Twee gelijktijdige opleidingen, één les per dag en alleen gevolgde lessen betalen."""
+    p.emulate_media(reduced_motion='reduce')
+    p.set_viewport_size(dict(width=320,height=660))
+    load(p,d/'stand.json')
+    p.set_default_timeout(45000)
+    study(p)
+    for key,name,count,price,share,mode,day in (
+        ('youth','Talentontwikkeling',6,145,50,'day',6),
+        ('market','Scouting',7,150,0,'own',7),
+    ):
+        tap(p,f'study49:choose:{key}:')
+        expect(p.locator('#sheetTitle49')).to_have_text(name)
+        expect(p.locator('.studySheet49')).to_contain_text(f'{count} lessen van € {price}')
+        p.locator('#educationShare49').select_option(str(share))
+        p.locator('#educationTime49').select_option(mode)
+        tap(p,f'study49:check:{key}:')
+        offer=p.locator('#studyOffer49')
+        total=count*price
+        club=total*share//100
+        split=f'privé {euros((total-club)/1000)} · club {euros(club/1000)}'
+        expect(offer).to_contain_text(split)
+        dates=offer.locator('.lessonDates346 li')
+        expect(dates).to_have_count(count)
+        expect(dates.first).to_have_text(f'{day} jul')
+        tap(p,f'study49:confirm:{key}:')
+        card=p.locator('section.studyCard49').filter(has_text=name)
+        expect(card).to_contain_text(f'0 van {count} lessen')
+        expect(card).to_contain_text(f'Volgende les op {day} jul')
+        expect(p.locator(f'.studyGrid49 [data-act="study49:choose:{key}:"]')).to_have_count(0)
+        print(f'{name} · {count} lessen · {split} · eerste les {day} jul',flush=True)
+    tap(p,'tab:Kalender')
+    for day,course in enumerate(('Talentontwikkeling','Scouting'),start=1):
+        lesson=p.locator('.schedule28 .entry28').filter(has_text=course+' · Les 1')
+        expect(lesson).to_have_count(1)
+        lesson.locator('summary').tap()
+        expect(lesson.locator(f'[data-act="day:{day}"]')).to_be_visible()
+        expect(lesson).to_contain_text('Je assistent verzorgt de training.' if day==1 else 'Studie in eigen tijd.')
+        lesson.locator('[data-act="go15:Trainer:Opleidingen"]').tap()
+        expect(p.locator('.pages15')).to_have_attribute('data-page','Opleidingen')
+        expect(p.locator('section.studyCard49').filter(has_text=course)).to_contain_text(f'Volgende les op {day+5} jul')
+        tap(p,'back15')
+        expect(lesson).to_have_js_property('open',True)
+        expect(lesson).to_be_in_viewport()
+    tap(p,'tab:Overzicht')
+    start=export(p,d/'dubbel.gz')
+    team=start['teams']['c0']
+    youth,market=start['education49']['people']['me']['plans']
+    assert (youth['terms'],market['terms'])==([50,True],[0,False])
+    assert all(not q['lessons'] and q['selfPaid']==q['clubPaid']==0 for q in (youth,market))
+    assert start['private21']['cash']==10 and not team['flows'].get('projects')
+    del start
+    expected=[]
+    for day,amount in ((1,72),(2,222)):
+        advance(p,'nextday')
+        expect(p.locator('.bar15')).to_contain_text(f'{5+day} jul')
+        assert p.reload().from_service_worker
+        p.locator('.hero31 [data-act^="load:"]').first.tap()
+        expect(p.locator('.bar15')).to_contain_text(f'{5+day} jul')
+        paid=export(p,d/f'lesdag{day}.gz')
+        youth,market=paid['education49']['people']['me']['plans']
+        assert (youth['done'],market['done'])==(1,day-1)
+        # € 145 op 50% is de eerste les € 73 voor de club, de rest privé.
+        assert youth['lessons'][0][:4]==[paid['year'],1,.072,.073]
+        assert youth['lessons'][0][4] and youth['clubPaid']==.073 and youth['selfPaid']==.072
+        assert market['lessons']==([[paid['year'],2,.15,0,'']] if day==2 else [])
+        assert market['clubPaid']==0 and market['selfPaid']==(day-1)*.15
+        entries=[e[2:4] for e in paid['private21']['entries'] if e[2].startswith('Opleiding · ')]
+        expected.insert(0,['Opleiding · Talentontwikkeling',-.072] if day==1 else ['Opleiding · Scouting',-.15])
+        assert entries==expected
+        assert paid['private21']['cash']==(10000-amount)/1000
+        club=paid['teams']['c0']
+        assert club['flows']['projects']==.073 and club['flows']['licence9']==-2
+        assert round((team['cash']-club['cash'])*1000)==2073
+        print(f'{day+5} jul · offline herladen · privé € {amount} betaald · PSV € 73 plus licentie € 2.000',flush=True)
+    study(p)
+    for key,name,own,share in (('market','Scouting',150,0),('youth','Talentontwikkeling',72,73)):
+        card=p.locator('section.studyCard49').filter(has_text=name)
+        card.locator('summary').tap()
+        expect(card).to_contain_text(f'Privé € {own} · club € {share}')
+        tap(p,f'study49:reviewStop:{key}')
+        tap(p,'close')
+        expect(card).to_contain_text('Bezig')
+        tap(p,f'study49:reviewStop:{key}')
+        tap(p,f'study49:stop:{key}')
+        expect(card).to_contain_text('Gestopt')
+        expect(p.locator(f'.studyGrid49 [data-act="study49:choose:{key}:"]')).to_have_count(1)
+    assert p.reload().from_service_worker
+    p.locator('.hero31 [data-act^="load:"]').first.tap()
+    expect(p.locator('.bar15')).to_contain_text('7 jul')
+    after=export(p,d/'gestopt.gz')
+    plans=after['education49']['people']['me']['plans']
+    assert len(plans)==2 and all(q['state']=='stopped' and q['done']==1 for q in plans)
+    assert after['private21']==paid['private21']
+    assert after['teams']['c0']['cash']==club['cash'] and after['teams']['c0']['flows']==club['flows']
+    tap(p,'tab:Kalender')
+    for course in ('Talentontwikkeling','Scouting'):
+        expect(p.locator('.schedule28')).not_to_contain_text(course+' · Les 2')
+    print('Beide stops geannuleerd en daarna bevestigd. Na herladen geen nieuwe les, afschrijving of terugboeking.',flush=True)
+
 if __name__=='__main__':
     with TemporaryDirectory(dir=DIST) as temp,sync_playwright() as pw:
         browser=pw.chromium.launch(executable_path=which('chromium'))
         try:
             d=Path(temp);prepare(d)
-            for test in (training,free,ui):
+            for test in (combined,training,free,ui):
                 with install(browser,ZIP,touch=True) as p:test(p,d)
         finally:browser.close()

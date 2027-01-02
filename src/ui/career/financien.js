@@ -9,6 +9,7 @@ function netResult346(snapshot,closed){
   row(closed?'Eigen vermogen bij afsluiting':'Eigen vermogen nu',snapshot.closing,true)+
   row('Kapitaalmutaties',snapshot.funding,true,true)+
   row(title,snapshot.profit,true,true)+
+  (closed?'':quiet('Dit is het resultaat tot vandaag. Onder Prognose zie je de raming voor het hele seizoen en de verwachte eindkas.'))+
   quiet('Het resultaat is de verandering van het eigen vermogen, gecorrigeerd voor kapitaalmutaties. Geld lenen verandert de kas en de schuld tegelijk.')+'</section>';
 }
 // Values below are booked totals, never reconstructed transactions.
@@ -64,16 +65,24 @@ function finance31(t,b,f,closed,plan){
  '<path d="M'+points.join(' L')+' V65 H6Z" fill="#70f1ce18"/><polyline fill="none" stroke="#7cf5cd" stroke-width="2.8" points="'+points.join(' ')+'"/>'+points.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="3" fill="#c6ffeb"><title>'+dateLabel(w,data[i][0])+' · '+cash(values[i])+'</title></circle>').join('')+'</svg><div class="legend31"><small>'+dateLabel(w,data[0][0])+' · '+cash(values[0])+'</small><small>'+dateLabel(w)+' · '+cash(t.cash)+'</small></div>':'';
  // An opening balance is not a forecast and financing is not revenue.
  // The accounting snapshot is equity net of owner contributions. The
- // budget projects cash, not year-end equity or an invented profit.
+ // profit estimate adjusts the expected cash change for balance items.
  const hue=n=>!Number.isFinite(n)||n===0?'':n<0?'negative346':'positive346';
  const totalLine=(title,n,delta=false)=>'<div><span>'+esc(title)+'</span><b class="'+hue(n)+'">'+
   (Number.isFinite(n)?(delta?modUiShared.changeCash49(n):cash(n)):'Onbekend')+'</b></div>';
  const amount=(act,icon,label,n,tag)=>btn('go15:Geld:'+act,ico(icon)+'<span>'+label+'</span>'+
   '<b class="'+hue(n)+'">'+(Number.isFinite(n)?cash(n):'Onbekend')+'</b><small>'+esc(tag)+'</small>','ledgerStat346');
+ const licence=modUiLicensing.licence346(w,t);
+ const status=(icon,label,title,tone,note)=>btn('go15:Geld:Toezicht',ico(icon)+'<span>'+label+'</span><b class="'+tone+'">'+esc(title)+'</b><small>'+esc(note)+'</small>','ledgerStat346');
+ const estimate=closed?null:modUiAccounts.resultForecast347(w,t,b,snap);
  const summary='<section class="financial346">'+
   amount('Boekhouding','chart',closed?'Jaarresultaat':'Geboekt resultaat',snap.profit,'S'+w.year+(closed?'':' · t/m '+dateLabel(w)))+
+  (estimate?amount('Prognose','chart','Verwacht resultaat',estimate.profit,estimate.profit==null?'Zie prognose':'Raming · S'+w.year):'')+
   (!closed&&b?amount('Prognose','up','Verwachte eindkas',b.closing,'Zonder nieuwe kaartverkoop'):'')+
-  btn('go15:Geld:Toezicht',ico('shield')+'<span>Licentie</span><b class="'+(q.level>=2?'negative346':q.level?'warning346':'positive346')+'">'+esc(q.title)+'</b><small>Toezicht ›</small>','ledgerStat346')+'</section>';
+  '</section><section class="financial346 health346" aria-label="Financiële gezondheid">'+
+  amount('Boekhouding','bank','Eigen vermogen',closed?snap.closing:q.equity,closed?'Bij afsluiting':'Actuele balans')+
+  status('shield','Licentie',licence.title,licence.tone,'Jaarbesluit · S'+licence.year)+
+  status('flag','Toezicht',modUiLicensing.status46(t,q),
+   q.level>=2||q.arrears?'negative346':q.level||q.liquidity44?.shortage||q.deficit||q.overdraft&&!q.liquidity44?.backed?'warning346':'positive346',q.arrears?'Openstaand loon · '+cash(q.arrears):'Geen loonachterstand')+'</section>';
  const volume=incoming+outgoing;
  const pie=reconcile&&volume>0?'<i class="ring346" aria-hidden="true" style="--pct:'+100*incoming/volume+'%">'+ico('coins')+'</i>':'';
  const totals=reconcile?'<div class="mix346">'+pie+'<div class="money346">'+totalLine('Ontvangsten',incoming)+totalLine('Uitgaven',-outgoing)+totalLine('Kasmutatie',diff,true)+'</div></div>':
@@ -258,7 +267,8 @@ function finance15(){
   const brief=modUiClubStart.money(w,t,b,modWorldLicence.report11(w,t),plan);
   const headline=brief||stats15(['Verwachte kas',amount15(b.closing)],['Verandering',modUiShared.changeCash49(b.closing-t.cash)])+
    quiet('Zonder toekomstige kaartverkoop.');
-  return panel('Jaarprognose',headline+modUiAccounts.ticketRisk49(b)+modUiAccounts.payrollForecast49(w,t,b)+modUiAccounts.paymentCalendar43(w,t)+jump('Geld','Toezicht','Controleer de dekking')+'<details class="budget-sheet"><summary>Alle inkomsten en uitgaven</summary>'+row('Clubkas nu',t.cash,true)+row('Vaste inkomsten die je nog krijgt',b.income-(b.fixed11||0),true)+row('Premie eindstand',b.merit)+(b.bonuses45?row('Verdiende premies voor spelers en trainer',-b.bonuses45):'')+modUiAccounts.seasonTickets45(b,false)+row('Spelerslonen nog te betalen',-b.remaining11,true)+row('Bondslicentie',-b.licence)+row('Exploitatie',-b.operations+(b.planned37||0),true)+row('Na oplevering',-b.planned37)+row('Onderhoud',-b.maintenance,true)+row('Roodstandsrente',-b.interest)+row('Restant sponsoring min personeel',b.commercial)+row('Aflossing en leenrente',b.financing)+row('Termijnen',b.instalments)+(b.purchases?row('Verplichte overnames na aanbetaling',-b.purchases):'')+modUiAccounts.transferRows49(b)+row('Verwacht saldo aan het eind van het seizoen',b.closing,true)+quiet(w.finance30From>w.year?'Voor dit lopende seizoen blijven de oude tarieven gelden. Vanaf volgend seizoen veranderen de vaste inkomsten en de kosten voor publieksdiensten en grote thuiswedstrijden.':'In de exploitatie zit '+cash(modWorldFinance.settlement(w,t).medical35)+' voor medische begeleiding en '+cash(modWorldFinance.settlement(w,t).school29)+' voor de jeugdopleiding. Ook competitie, selectie, stadioncapaciteit en scouting tellen mee. '+(modWorldFinance.settlement(w,t).services30?'In dit bedrag zit '+amount15(modWorldFinance.settlement(w,t).services30)+' voor administratie, media en supporters. ':'')+'De organisatie van thuiswedstrijden betaal je per duel. Bij grote opkomsten stijgen de kosten per bezoeker.')+quiet('De eindstand telt mee zodra die vaststaat. Nieuwe premies, licenties en divisiewissels kunnen het saldo aan het eind van het seizoen nog veranderen.')+'</details>'+downloadBtn)+modUiAccounts.debtCard10(w,t);
+  const result=modUiAccounts.resultDetails347(modUiAccounts.resultForecast347(w,t,b));
+  return panel('Jaarprognose',result+headline+modUiAccounts.ticketRisk49(b)+modUiAccounts.payrollForecast49(w,t,b)+modUiAccounts.paymentCalendar43(w,t)+jump('Geld','Toezicht','Controleer de dekking')+'<details class="budget-sheet"><summary>Alle inkomsten en uitgaven</summary>'+row('Clubkas nu',t.cash,true)+row('Vaste inkomsten die je nog krijgt',b.income-(b.fixed11||0),true)+row('Premie eindstand',b.merit)+(b.bonuses45?row('Verdiende premies voor spelers en trainer',-b.bonuses45):'')+modUiAccounts.seasonTickets45(b,false)+row('Spelerslonen nog te betalen',-b.remaining11,true)+row('Bondslicentie',-b.licence)+row('Exploitatie',-b.operations+(b.planned37||0),true)+row('Na oplevering',-b.planned37)+row('Onderhoud',-b.maintenance,true)+row('Roodstandsrente',-b.interest)+row('Restant sponsoring min personeel',b.commercial)+row('Aflossing en leenrente',b.financing)+row('Termijnen',b.instalments)+(b.purchases?row('Verplichte overnames na aanbetaling',-b.purchases):'')+modUiAccounts.transferRows49(b)+row('Verwacht saldo aan het eind van het seizoen',b.closing,true)+quiet(w.finance30From>w.year?'Voor dit lopende seizoen blijven de oude tarieven gelden. Vanaf volgend seizoen veranderen de vaste inkomsten en de kosten voor publieksdiensten en grote thuiswedstrijden.':'In de exploitatie zit '+cash(modWorldFinance.settlement(w,t).medical35)+' voor medische begeleiding en '+cash(modWorldFinance.settlement(w,t).school29)+' voor de jeugdopleiding. Ook competitie, selectie, stadioncapaciteit en scouting tellen mee. '+(modWorldFinance.settlement(w,t).services30?'In dit bedrag zit '+amount15(modWorldFinance.settlement(w,t).services30)+' voor administratie, media en supporters. ':'')+'De organisatie van thuiswedstrijden betaal je per duel. Bij grote opkomsten stijgen de kosten per bezoeker.')+quiet('De eindstand telt mee zodra die vaststaat. Nieuwe premies, licenties en divisiewissels kunnen het saldo aan het eind van het seizoen nog veranderen.')+'</details>'+downloadBtn)+modUiAccounts.debtCard10(w,t);
  }
  const entries=modUiAccounts.cashRows49(current).map(([label,n],index)=>entry346(label,n,index)).join('');
  return panel('Boekhouding · S'+w.year,stats15(['Saldo aan het begin van het seizoen',t.opening==null?'Onbekend':cash(t.opening)],['Mutatie',t.opening==null?'Onbekend':modUiShared.changeCash49(t.cash-t.opening)])+'<div class="entries346">'+empty15(entries,'Nog geen kasbewegingen.')+'</div>'+row('Clubkas nu',t.cash,true)+netResult346(modWorldFinance.snapshot9(w,t),false)+downloadBtn);

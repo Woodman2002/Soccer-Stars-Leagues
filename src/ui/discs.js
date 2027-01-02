@@ -71,7 +71,7 @@ function stripe346(t,s){
  const strip=apparel42(t,s);
  return {shirt:strip?.shirt||supporterColor(t,s),accent:strip?.accent||modUiPrestige.trim49(t)};
 }
-function skin(t,s,r,im){
+function skin(t,s,r,im,numbered=false){
  const size=r*2+16,scale=3,canvas=document.createElement('canvas');
  canvas.width=canvas.height=Math.ceil(size*scale);
  const c=canvas.getContext('2d');c.scale(scale,scale);c.translate(size/2,size/2);
@@ -87,11 +87,17 @@ function skin(t,s,r,im){
  }
  circle(c,0,0,r-7.5);const face=c.createLinearGradient(0,-r,0,r);
  face.addColorStop(0,'#fffdf4');face.addColorStop(.62,'#f1efe1');face.addColorStop(1,'#c7cbbd');c.fillStyle=face;c.fill();
- if(kit)kitFace42(c,kit,r);
+ if(numbered){
+  // The formation uses the actual match rim and strip. Keep the centre
+  // free for a high-contrast shirt number, including on patterned kits.
+  const plate=c.createLinearGradient(0,-r,0,r);
+  plate.addColorStop(0,'#274458');plate.addColorStop(.58,'#07131f');plate.addColorStop(1,'#020a11');
+  c.fillStyle=plate;c.fill();
+ }else if(kit)kitFace42(c,kit,r);
  if(im){
   const w=(kit?r*1.26:2*r-15.5)/Math.max(im.naturalWidth,im.naturalHeight);
   c.save();circle(c,0,0,r-6.8);c.clip();c.drawImage(im,-im.naturalWidth*w/2,-im.naturalHeight*w/2,im.naturalWidth*w,im.naturalHeight*w);c.restore();
- }else{
+ }else if(!numbered){
   c.fillStyle='#1b3035';c.textAlign='center';c.font='bold '+r*.6+'px sans-serif';c.fillText(t.name.slice(0,2).toUpperCase(),0,r*.18);
  }
  // The away side keeps one light rim, even when both kits match.
@@ -126,5 +132,14 @@ function watchCrests(teams,paint){
  for(const im of pictures)im.addEventListener('load',paint,{once:true});
  return ()=>{for(const im of pictures)im.removeEventListener('load',paint)};
 }
-return {drawDisc,supporterColor,stripe346,watchCrests};
+// Render once per editor. Crop the shadow margin so the face still spans
+// the exact physical diameter. Text stays in the accessible HTML button.
+function numberedFace(t){
+ const r=28,face=skin(t,0,r,null,true);
+ const canvas=document.createElement('canvas'),margin=8*face.width/(2*r+16);
+ canvas.width=canvas.height=face.width-2*margin;
+ canvas.getContext('2d').drawImage(face,-margin,-margin);
+ return 'url("'+canvas.toDataURL()+'")';
+}
+return {drawDisc,supporterColor,stripe346,watchCrests,numberedFace};
 })();

@@ -261,6 +261,7 @@ const cabinet32=(()=>{
   const root=el.closest('.staff32');if(!root)return;
   const opts=Object.fromEntries([...root.querySelectorAll('[data-q32]')].map(e=>[e.dataset.q32,e.value]));
   if(el.dataset.q32!=='p')delete opts.p;
+  if(el.dataset.q32==='minimum')return modUiCoachRecord.ranking(w,opts,root.dataset.rank34,root);
   if(root.hasAttribute('data-rank34'))root.outerHTML=modUiCoachRecord.ranking(w,opts,root.dataset.rank34);
   else if(root.dataset.coach32)root.outerHTML=profile(root.dataset.coach32,tab||root.dataset.tab32,tab?(el.dataset.season346?{s:el.dataset.season346}:{}):opts);
   else{
@@ -269,7 +270,8 @@ const cabinet32=(()=>{
    root.outerHTML=centre({...opts,view})
   }
  }
- document.addEventListener('change',e=>{if(e.target.matches('[data-q32]'))navigate(e.target)});
+ document.addEventListener('input',e=>{if(e.target.matches('[data-q32="minimum"]'))navigate(e.target)});
+ document.addEventListener('change',e=>{if(e.target.matches('[data-q32]:not([data-q32="minimum"])'))navigate(e.target)});
  document.addEventListener('click',e=>{
   const b=e.target.closest('[data-bio32],[data-switch32],[data-coach-tab346],[data-coach-value346]');if(!b)return;
   if(b.dataset.coachTab346||b.dataset.coachValue346)b.closest('.coach346').scrollIntoView({block:'start',behavior:'instant'});

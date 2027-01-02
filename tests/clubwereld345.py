@@ -193,6 +193,9 @@ def inspect(p,file,*,fresh=False,players=False):
           background((why,...args)=>bad.push([id,'identity na speler',why,...args]));
         }
         await click($('#sheet .close'));
+        // Laat de browser het gesloten venster verwerken. Zonder een
+        // tekenmoment blijven duizenden vensters in één taak hangen.
+        await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)));
         elapsed.push(performance.now()-start);
       }
       return {clubs:seen.size,profiles:profiles.size,sections:sections.size,tabs:elapsed.length*tabs.length,backgrounds:backgrounds.size,min:Math.min(...sizes),max:Math.max(...sizes),errors:bad.length,first:bad.slice(0,12)};

@@ -11,7 +11,7 @@ function fixtureRow(f){
  const title=f.stats?'Cijfers':'Uitslag';
  const result=f.sc&&inCompetition?btn('report:'+f.id,score+'<small>'+title+'</small>','scoreCard346'):
   score+(f.sc?btn('report:'+f.id,title,'tiny'):'');
- return '<div class="row fixtureRow49"><div class="grow"><b>'+label(f.h,true)+(inCompetition?'<span class="pairDash346"> – </span>':' – ')+label(f.a,false)+'</b><small>'+esc(dateLabel(w,f.day))+' · '+esc([repeats?'Rivalenduel':rivalry,fixtureName(f)].filter(Boolean).join(' · '))+(f.type==='euro'?' · '+(f.stage<3?'Poule '+String.fromCharCode(65+f.group):f.stage===5?'Finale':'Halve finale'):'')+(f.forfeit14?' · reglementair':'')+(f.postponedFor?' · verplaatst wegens interlands':'')+(f.resolution&&!f.forfeit14?' · '+esc(f.resolution)+(f.winner?' · '+esc(name(f.winner)):''):'')+'</small></div>'+result+'</div>';
+ return '<div class="row fixtureRow49"><div class="grow"><b>'+label(f.h,true)+(inCompetition?'<span class="pairDash346"> – </span>':' – ')+label(f.a,false)+'</b><small>'+esc(dateLabel(w,f.day))+' · '+esc([repeats?'Rivalenduel':rivalry,fixtureName(f)].filter(Boolean).join(' · '))+(f.type==='euro'?' · '+(f.stage<3?'Poule '+String.fromCharCode(65+f.group):f.stage===5?'Finale':'Halve finale'):'')+(f.forfeit14?' · reglementair':'')+(f.type==='league'&&f.withdrawn22?' · telt niet mee voor de stand':'')+(f.postponedFor?' · verplaatst wegens interlands':'')+(f.resolution&&!f.forfeit14?' · '+esc(f.resolution)+(f.winner?' · '+esc(name(f.winner)):''):'')+'</small></div>'+result+'</div>';
 }
 let guideStep=null,pausedFixture49=null;
 const continuing49=f=>!!f&&pausedFixture49?.id===f.id&&pausedFixture49.year===w.year;
@@ -182,7 +182,7 @@ function moment31(t,label,line){
  return '<div class="moment31">'+crest(t)+'<small>'+esc(label)+'</small><h2>'+esc(t?.name)+'</h2>'+summary+'</div>';
 }
 function pulse346(t,b){
- const goal=modWorldBoard.clubObjective(w).goals[0],watch=modWorldLicence.report11(w,t);
+ const goal=modWorldBoard.clubObjective(w).goals[0],licence=modUiLicensing.licence346(w,t);
  const aim={rank:goal.target===1?'Kampioen':'Top '+goal.target,stay:'Handhaving',up:'Promotie',points:goal.target+' punten',europe:'Europa'}[goal.type]||goal.label;
  const stat=(act,icon,label,value,tone='',more='')=>{
   const body=ico(icon)+'<small>'+label+'</small><b class="'+tone+'">'+esc(value)+'</b>'+more;
@@ -192,7 +192,7 @@ function pulse346(t,b){
  return stat('go15:Bestuur:Bestuur','deal','Vertrouwen',b.trust+' / 100','','<progress aria-label="Bestuursvertrouwen" max="100" value="'+b.trust+'"></progress>')+
   stat('go15:Bestuur:Bestuur','target','Doelstelling',aim)+
   stat('go15:Geld:Overzicht','coins','Clubkas',amount15(t.cash),t.cash<0?'negative346':'positive346')+
-  stat('go15:Geld:Toezicht','shield','Licentie',watch.title,watch.level>=2?'negative346':watch.level?'warning346':'positive346');
+  stat('go15:Geld:Toezicht','shield','Licentie'+(licence.year===w.year?'':' S'+licence.year),licence.title,licence.tone);
 }
 function dashboard31(pending,invite,next){
  const t=me(),rank=t.division<4?standings(w,t.country,t.division):[];
@@ -262,7 +262,7 @@ function overview(extra=''){
  const semi=next?.type==='euro'&&[3,4].includes(next.stage);
  const title=w.finished?'Seizoen afgerond':final?'Finale':semi?'Halve finale · '+(next.leg?'terugwedstrijd':'heenwedstrijd'):
   next?.type==='playoff'?programme49(next):next?.tie21?'Beslissingsduel':pending?'Wedstrijddag':next?'Volgende wedstrijd':w.day>=157?'Interlands en clubzaken':'Kalender';
- const results=w.fixtures.filter(f=>f.sc&&f.type==='league'&&[f.h,f.a].includes(w.club)).sort((a,b)=>a.day-b.day).slice(-5);
+ const results=w.fixtures.filter(f=>f.sc&&!f.withdrawn22&&f.type==='league'&&[f.h,f.a].includes(w.club)).sort((a,b)=>a.day-b.day).slice(-5);
  const form=results.length?'<div class="recent-form"><span>Competitievorm</span>'+results.map(f=>{
   const side=f.h===w.club?0:1,delta=f.sc[side]-f.sc[1-side],mark=delta>0?'W':delta<0||f.forfeit14?.double?'V':'G';
   const hint=({W:'Winst',G:'Gelijkspel',V:'Verlies'})[mark]+' · '+name(f.h)+' '+f.sc.join('–')+' '+name(f.a);

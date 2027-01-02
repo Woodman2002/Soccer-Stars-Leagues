@@ -158,6 +158,14 @@ def check(p, folder, shots):
     trainer = desk(p, PSV)
     different(owner, trainer, ('achtergrond carrière', 'clubbalk'))
     photo(p, shots, '02-trainer')
+    # The compact headline must still open the complete, original article.
+    headline = p.locator('.headline346').filter(has_text='Magdeburg')
+    expect(headline.locator('b')).to_have_text('Magdeburg · Meerderheid in nieuwe handen')
+    headline.tap()
+    expect(p.locator('#sheet .story346 h3')).to_have_text('Magdeburg krijgt een nieuwe meerderheidsaandeelhouder.')
+    p.keyboard.press('Escape')
+    expect(p.locator('#sheet')).to_be_hidden()
+    assert desk(p, PSV) == trainer
     chart(p)
     world = desk(p, PSV)
     home, home_player = visit(p, PSV, shots)

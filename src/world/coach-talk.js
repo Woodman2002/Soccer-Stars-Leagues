@@ -310,12 +310,14 @@ function bargain(w,r){
  refresh(w);return true
 }
 function argument(w,r,c,key){
- const t=w.teams[r.id],b=t.board20,prior=r.sent||r.terms;
+ const t=w.teams[r.id],b=t.board20,previous=r.sent||r.terms;
+ // Older drafts could retain a fixed amount even when rest salary replaced it.
+ const prior=previous.fullExit?{...previous,exit:0}:previous;
  const track=modWorldCoachRecord.track(w,'me'),hasOffer=offers(w).find(x=>x.id!==r.id&&!own(w,w.teams[x.id]));
  const last=hall32.me(w).record22?.at(-1);
- const repeated=!!r.used[key],conceded=c.pay<prior.pay||c.sign<prior.sign||c.years<prior.years||c.exit<prior.exit;
+ const repeated=!!r.used[key],conceded=c.pay<prior.pay||c.sign<prior.sign||c.years<prior.years||(!c.fullExit&&c.exit<prior.exit);
  const response=(points,text,walk=false)=>({points,text,walk});
- if(r.used.last&&r.sent&&[...q.moneyTerms21,'years','freedom','extend','fullExit','raise34','cut34','stay34','cup34'].some(k=>r.sent[k]!==c[k])){
+ if(r.used.last&&r.sent&&[...q.moneyTerms21,'years','freedom','extend','fullExit','raise34','cut34','stay34','cup34'].some(k=>prior[k]!==c[k])){
   r.cred-=2;delete r.used.last;
   return response(-3,'Je noemde het vorige voorstel al je uiterste bod. Hoe serieus moeten we dit nemen?',r.cred< -4)
  }
@@ -353,6 +355,7 @@ function propose(w,r,terms,key='none'){
  const t=w.teams[r.id];
  if(!q.validateTerms21(terms,!!extension49(w,t))||!validExtras(terms)||terms.club!==r.id)return 'Controleer de bedragen, looptijd en afspraken.';
  const c={...terms,until:terms.start+terms.years-1};
+ if(c.fullExit)c.exit=0;
  const dateError=termError49(w,t,c);if(dateError)return dateError;
  if(c.start===w.year&&!w.private21.first34&&(!r.now||w.finished||!jobs.vacancy(w,t)?.now))return 'Directe aanstelling is niet meer mogelijk. Kies volgend seizoen.';
  const test={...r,used:{...r.used}},arg=argument(w,test,c,key);

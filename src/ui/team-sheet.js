@@ -195,9 +195,16 @@ function suggest14(w,t,onDone,fixture){
  modes[0].onclick=()=>render(false);modes[1].onclick=()=>render(true);
  $('#leave14').onclick=onDone;$('#use14').onclick=()=>persist(true);render(false);
 }
+// The match roster is reordered for one-off plans and substitutions.
+// Resolve the number by player ID without writing to the career on preview.
+function matchNumbers(w,t){
+ const club=w?.teams?.[t.id];
+ const kit=club&&!w.custom?modUiShared.shirtNumbers(club):null;
+ return (index,slot)=>kit?.[t.roster[index]?.id]??slot+1;
+}
 function teamSheet(w,f,m,side,resumed){
  const t=m.teams[side],opp=m.teams[1-side];
- const current=m.on[side].map(i=>t.roster[i]);
+ const current=m.on[side].map(i=>t.roster[i]),number=matchNumbers(w,t);
  const title=resumed?'Wedstrijd hervatten':'Wedstrijdvoorbereiding';
  const note=m.stakes?.[side]?.label||(m.occasion==='Rivalenduel'?'':m.occasion)||'';
  const stories=modUiRivalry.banner(w,f)+fixtureStories(w,f).map(s=>'<p class="match-story"><b>'+esc(s.label)+'</b> '+esc(s.text)+'</p>').join('');
@@ -225,8 +232,8 @@ function teamSheet(w,f,m,side,resumed){
  const out=current.filter(p=>p.out21);
  const draft=m.phase==='break'?m.breakDraft?.[side]?.on:null;
  const points=draft&&m.pending21?.[side]?.points||teamForm(t);
- const field='<div class="lineup-pitch field22">'+points.map(([x,y],i)=>!current[i]||current[i].out21?'':'<span class="shirt22" style="left:'+100*y+'%;top:'+(100-200*x)+'%">'+(i+1)+'</span>').join('')+'</div>'+
- '<ol class="sheetRoster22">'+current.map((p,i)=>p.out21?'':'<li><b>'+(i+1)+'</b>'+esc(p.name)+(p===captain?' <em class="arm14" title="Aanvoerder">A</em>':'')+'<small>'+(p.hurt21?'Beperkt inzetbaar':esc(p.profile))+' · '+modUiShared.fitness49(p.fit)+'%</small></li>').join('')+'</ol>'+
+ const field='<div class="lineup-pitch field22">'+points.map(([x,y],i)=>!current[i]||current[i].out21?'':'<span class="shirt22" style="left:'+100*y+'%;top:'+(100-200*x)+'%">'+number(m.on[side][i],i)+'</span>').join('')+'</div>'+
+ '<ol class="sheetRoster22">'+current.map((p,i)=>p.out21?'':'<li><b>'+number(m.on[side][i],i)+'</b>'+esc(p.name)+(p===captain?' <em class="arm14" title="Aanvoerder">A</em>':'')+'<small>'+(p.hurt21?'Beperkt inzetbaar':esc(p.profile))+' · '+modUiShared.fitness49(p.fit)+'%</small></li>').join('')+'</ol>'+
  (out.length?'<p>Uitgevallen · '+out.map(p=>esc(p.name)).join(', ')+'</p>':'');
  const pending=draft?m.on[side].filter(i=>!draft.includes(i)).length:0;
  const left=modCoreMatch.remainingSubs(m,side)-pending;
@@ -722,5 +729,5 @@ function editor22(w,t,{pool,onApply,onBack,fixture=null,mount=null}){
 
 }
 
-return {teamSheet,editor22,suggest14,absence14,useGroup,lateAbsence};
+return {teamSheet,matchNumbers,editor22,suggest14,absence14,useGroup,lateAbsence};
 })();

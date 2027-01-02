@@ -54,6 +54,10 @@ const date46=(w,day)=>modWorldCareer.dateLabel(w,day)+' · dag '+day;
 function status46(t,q,caution=false){
  if(t.insolvent22)return 'Faillissement';
  if(q.ban)return 'Transferverbod';
+ // A points deduction survives restoration of the spending rights. Show
+ // any current restriction alongside the separate annual decision.
+ if(t.watch11?.level>=2&&['points','drop','refuse'].includes(q.action))
+  return modWorldLicence.licenceText(t.watch11)||q.title;
  if(q.level>=2)return q.title;
  if(q.arrears)return 'Loon nog niet betaald';
  if(q.overdraft&&q.liquidity44?.backed)return 'Roodstand gedekt';
@@ -69,6 +73,35 @@ function shortage46(w,x){
  const when=period?' '+period:x.bankEnd44!=null?' bij de jaarovergang':'';
  return (x.awaitingEntry44?'Zonder inschrijving verwacht de bank een tekort':'Tekort volgens de bank')+
   when+' · '+cash(x.shortage);
+}
+// The annual decision, the weekly review and the licence fee run on
+// different dates. A negative budget is not a decision on admission.
+function licence346(w,t){
+ const l=t.licence;
+ const year=l?.year===w.year+1?w.year+1:w.year;
+ const state=(title,tone,detail)=>({year,title,tone,detail});
+ if(t.insolvent22||t.withdrawn22===w.year)return state('Failliet','negative346','De club is dit seizoen uit de competitie genomen.');
+ if(l?.year!==year||!l.action){
+  return state('Geen besluit','warning346','Er is geen jaarbesluit geregistreerd voor dit seizoen. De bond beoordeelt de licentie voor het volgende seizoen bij de jaarafsluiting.');
+ }
+ const detail=modWorldLicence.licenceText(l);
+ if(l.action==='bankrupt')return state('Failliet','negative346',detail);
+ if(l.action==='refuse')return state('Hoger niveau geweigerd','negative346',detail);
+ if(l.action==='drop')return state('Degradatie','negative346',detail);
+ if(l.action==='points')return state(l.points?'−'+l.points+(l.points===1?' punt':' punten'):'Onder toezicht','negative346',detail);
+ if(free(l))return state('In orde','positive346',detail||'Bij de jaarcontrole is geen maatregel opgelegd.');
+ return state('Met voorwaarden','warning346',detail||'Bekijk het besluit van de bond in het register.');
+}
+// Registration is a separate check. An otherwise healthy team can miss
+// the squad or facilities requirement, or enter the waiting competition.
+function licenceLine347(w,t){
+ const l=licence346(w,t);
+ const entry=t.insolvent22||t.withdrawn22===w.year?'Teruggetrokken':
+  t.founded21?.wait42===w.year?'Opbouwjaar':
+  w.registered42===w.year?(t.pending22?'Niet ingeschreven':'Ingeschreven'):
+  t.pending22?'Nog niet ingeschreven':'Controle volgt';
+ return '<p class="licence346"><b>Licentie · S'+l.year+' · '+esc(l.title)+'</b><br>'+esc(l.detail)+
+  '<br><b>Inschrijving · S'+w.year+' · '+entry+'</b></p>';
 }
 function decision46(w,t,q){
  const title=status46(t,q),review=review46(w,t),cap=t.watch11?.level||0;
@@ -421,7 +454,7 @@ function publicReport49(w,t,q,rows,estates){
  return '<div class="dossier11"><section class="control11 '+severity(current)+'"><div class="mast11">'+crest(t)+
   '<div><div class="kicker11"><span>Openbaar clubrapport</span> <span>'+stamp(w)+'</span></div><strong>'+esc(t.name)+'</strong></div></div>'+
   decision46(w,t,current)+'</section><section class="reg11">'+amount('Clubkas',t.cash,t.cash<0)+
-  history+'<p>De lopende begroting en betaalafspraken zijn alleen zichtbaar bij je eigen club.</p>'+
+  licenceLine347(w,t)+history+'<p>De lopende begroting en betaalafspraken zijn alleen zichtbaar bij je eigen club.</p>'+
   shareholder49(w,t)+publication+estates.map(x=>estate11(x,w)).join('')+action('toezicht11:history:'+esc(t.id),'Open licentieregister')+'</section></div>';
 }
 function clubReport11(w,t){
@@ -451,6 +484,7 @@ function clubReport11(w,t){
   bond+
   deadline44(w,t,true)+plan11(q,w,t);
  return '<div class="dossier11">'+report+recovery11(w,t,q)+'<section class="reg11">'+
+  licenceLine347(w,t)+
   detail('Bedragen en betaaldata',figures)+'</section>'+liquidity44(w,t,q)+'<section class="reg11">'+
  detail('Loonbetalingen · S'+w.year,payroll,q.arrears>0)+
  detail('Dekking van betalingen',amount('Roodstand',q.overdraft)+amount('Vrije kas na lonen',q.available)+amount('Nodig voor loon en roodstand',q.shortfall)+amount('Inbaar op korte termijn',q.near)+amount('Kredietruimte volgens de bond',q.credit)+amount('Ongedekt tekort',q.uncovered,q.uncovered>0)+
@@ -467,5 +501,5 @@ function clubReport11(w,t){
   '<p>Bij faillissement verliezen aandeelhouders hun belang. Een zelf opgerichte club houdt op te bestaan.</p>'+
   '<p>Een oorspronkelijke club maakt het volgende seizoen een doorstart in de wachtkamer. Ze krijgt dan eenmalig zeven lokale semiprofs met een jaarcontract. Hun startrating ligt tussen 25 en 39, gemiddeld rond 32. De gewone loonregels gelden. Daarna regelt de club zelf verlengingen en vervangers.</p>')+'</section></div>';
 }
-return {payWindow49,shortage46,loanEntry49,licenceEvent49,paymentEvents49,spending49,publicStatus49,review46,profit44,deadline44,weeklySchedule49,scale11,salary11,bindSalary11,disciplinaryList,notice,riskPanel,clubReport11,headline11,ordered11,record11,affected,agreement11,estate11};
+return {status46,licence346,licenceLine347,payWindow49,shortage46,loanEntry49,licenceEvent49,paymentEvents49,spending49,publicStatus49,review46,profit44,deadline44,weeklySchedule49,scale11,salary11,bindSalary11,disciplinaryList,notice,riskPanel,clubReport11,headline11,ordered11,record11,affected,agreement11,estate11};
 })();

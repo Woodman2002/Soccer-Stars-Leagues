@@ -48,7 +48,7 @@
  display:grid;grid-template-columns:minmax(44px,min-content) minmax(0,1fr);align-items:stretch;box-shadow:inset 0 1px #30475d8c;position:relative;
  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none;
 }
-#coach22 .candidate345.focus345 {background:#0e263a;box-shadow:inset 2px 0 var(--pitch-accent)}
+#coach22 .candidate345.focus345 {background:linear-gradient(90deg,color-mix(in srgb,var(--pitch-accent) 24%,#112a3e),#102639);box-shadow:inset 3px 0 var(--pitch-accent)}
 #coach22 .candidate345.moving345{background:#29435c}
 #coach22 .candidate345.landing345{box-shadow:inset 0 0 0 2px var(--pitch-accent);background:#314b63}
 #coach22 .roll345 :is(#starter22,#reserves22) .candidate345 button{
@@ -59,11 +59,11 @@
 }
 #coach22 .roll345 :is(#starter22,#reserves22) .candidate345 .switch345{min-width:min-content;padding:0;justify-content:center}
 #coach22 .roll345 :is(#starter22,#reserves22) .switch345 b{
- display:grid;place-items:center;font:650 .78rem/1 var(--ssl-font);width:max(24px,1.72em);height:max(24px,1.72em);
- aspect-ratio:1;border:2px solid var(--pitch-accent);background:#031021;color:white;border-radius:50%;
+ display:grid;place-items:center;font:700 14px/1 var(--ssl-title);width:max(29px,1.8em);height:max(29px,1.8em);
+ background:#08131c var(--pitch-disc) center/100% 100% no-repeat;color:#fff;border-radius:50%;
 }
-#coach22 .roll345 :is(#starter22,#reserves22) .switch345[aria-pressed=true] b{
- background:var(--pitch-accent);color:var(--pitch-ink);
+#coach22 .roll345 :is(#starter22,#reserves22) .focus345 .switch345 b{
+ box-shadow:0 0 0 2px #fff08c,0 1px 5px #010811;
 }
 /* At normal sizes the two figures stay centred and flush to the edges.
    At increased text sizes let the badge wrap as a single unit. */
@@ -72,8 +72,7 @@
  display:block;white-space:normal;overflow-wrap:anywhere;word-break:normal;flex:1 1 2.45em;
  font:530 .8rem/1.18 var(--ssl-font);min-width:0;max-width:100%;
 }
-#coach22 .roll345 :is(#starter22,#reserves22) .person345 strong.metric345,
-#coach22 .tag345 strong.metric345 {
+#coach22 .roll345 :is(#starter22,#reserves22) .person345 strong.metric345 {
  display:inline-grid;place-items:center;min-width:2.05em;min-height:1.45em;padding:1px .28em;
  white-space:nowrap;letter-spacing:0;text-align:center;margin:0 0 0 auto;
  font:680 .78rem/1.1 var(--ssl-font);flex:none;border-radius:1em;font-variant-numeric:tabular-nums;
@@ -83,18 +82,16 @@
 #coach22 #formation{grid-area:pitch;min-width:0;container-type:inline-size}
 #app #inline31 #coach22 #formation.tacticalPitch,#sheet #coach22 #formation.tacticalPitch{
  --grass:0deg;position:relative;width:min(100%,490px);max-width:100%;border-radius:10px;
- background:none;box-shadow:none;margin-block:7px calc(var(--runoff) + var(--reserve345,0px));touch-action:pan-y pinch-zoom;
+ background:none;box-shadow:none;margin-block:7px var(--runoff);touch-action:pan-y pinch-zoom;
 }
 #coach22 #formation .turf345{
- position:absolute;inset:-7px 0 calc(-1 * var(--runoff) - var(--reserve345,0px));border-radius:11px;pointer-events:none;z-index:-1;
+ position:absolute;inset:-7px 0 calc(-1 * var(--runoff));border-radius:11px;pointer-events:none;z-index:-1;
  background:radial-gradient(ellipse at 45% 28%,#4bb93131,transparent 78%),repeating-linear-gradient(var(--grass),#044224 0 11%,#08532b 11% 22%);
  box-shadow:inset 0 0 0 2px var(--pitch-accent),0 0 0 1px #041221,0 6px 15px #01132136;
 }
 #coach22 #formation .turf345:before{
- content:"";position:absolute;inset:7px 2px calc(var(--runoff) + var(--reserve345,0px));border-block:1px solid #cae9ce8a;
+ content:"";position:absolute;inset:7px 2px var(--runoff);border-block:1px solid #cae9ce8a;
 }
-#coach22 #formation .pointers345{position:absolute;inset:0;width:100%;stroke:#effff4a6;stroke-width:1.25;pointer-events:none}
-#coach22 #formation.dragging345 .pointers345{display:none}
 #coach22 #formation .lanes33 path{stroke:#ffdb58;stroke-opacity:.58;stroke-width:2.6;stroke-dasharray:11 8}
 #coach22 #formation .lanes33 circle{stroke:var(--pitch-accent);stroke-width:4}
 #coach22 #formation.tacticalPitch .formdot,#coach22 #formation.tacticalPitch .marker345 {
@@ -107,35 +104,24 @@
 }
 /* Keep a usable touch target on narrow devices without making the visible
    disc any bigger than the physical one or moving its centre. */
-#coach22 #formation.tacticalPitch button.formdot{min-width:24px;min-height:24px;background:none;border:0;box-shadow:none}
-#coach22 #formation.tacticalPitch button.formdot::after{inset:min(-2px,calc(50% - 22px))}
-#coach22 #formation.tacticalPitch button.formdot::before{
+#coach22 #formation.tacticalPitch button.formdot,#coach22 #formation.tacticalPitch .marker345{
+ min-width:24px;min-height:24px;background:none;border:0;box-shadow:none;
+ font:700 clamp(12px,5.1cqi,26px)/1 var(--ssl-title);font-variant-numeric:tabular-nums;
+ color:white;text-shadow:0 1px 2px #00111c;
+}
+#coach22 #formation.tacticalPitch button.formdot::after{inset:calc(50% - min(22px,var(--clearance) * 1cqi))}
+#coach22 #formation.tacticalPitch :is(button.formdot,.marker345)::before{
  content:"";position:absolute;box-sizing:border-box;pointer-events:none;z-index:-1;
- width:12.85cqi;aspect-ratio:1;border:2px solid var(--pitch-accent);border-radius:50%;
- background:linear-gradient(160deg,#14202c 5%,#030d17 70%);box-shadow:inset 0 2px 3px #ffffff18,0 2px 4px #03161b;
+ width:12.85cqi;aspect-ratio:1;border-radius:50%;background:#08131c var(--pitch-disc) center/100% 100% no-repeat;
+ box-shadow:0 2px 2px #001014,0 3px 6px #0009;
 }
-#coach22 #formation.tacticalPitch button.on::before{box-shadow:0 0 0 2px #fcffff70,0 2px 6px #030921}
-#coach22 #formation.tacticalPitch button:is(:focus-visible,[aria-pressed=true],.landing345){color:var(--pitch-ink);z-index:4}
+#coach22 #formation.tacticalPitch button.on::before{box-shadow:0 0 0 2px #fff08c,0 0 9px 2px #ffcf1099,0 3px 5px #0009}
 #coach22 #formation.tacticalPitch button:is(:focus-visible,[aria-pressed=true],.landing345)::before,
-#coach22 #formation.tacticalPitch .marker345 {background:var(--pitch-accent);color:var(--pitch-ink);border-color:white;z-index:4}
-#coach22 #formation.tacticalPitch button:is(:focus-visible,[aria-pressed=true],.landing345)::before{z-index:-1}
+#coach22 #formation.tacticalPitch .marker345::before{outline:2px solid #fff08c;box-shadow:0 0 0 4px #052333,0 0 11px 3px #ffcf1099}
 #coach22 #formation.tacticalPitch button.moving345 {opacity:.4}
-#coach22 #formation.tacticalPitch .marker345{pointer-events:none;font-style:normal}
-#coach22 #formation.tacticalPitch .marker345.bad345{color:#fff;border-color:#fff;background:#ab2636}
+#coach22 #formation.tacticalPitch .marker345{pointer-events:none;z-index:4}
+#coach22 #formation.tacticalPitch .marker345.bad345::before{background:#971a2d;box-shadow:0 0 0 4px #ff7488}
 #coach22 #formation.tacticalPitch .marker345[hidden]{display:none}
-/* Let a visible name receive the tap even where a nearby disc extends
-   its touch area. The metric and empty space still pass events through. */
-#coach22 #formation .tag345 {
- position:absolute;display:flex;flex-direction:column;align-items:center;gap:1px;
- pointer-events:none;z-index:5;max-width:33%;width:max-content;font:560 clamp(14px,4cqi,17px)/1.1 var(--ssl-title);
- color:#fff;white-space:nowrap;text-shadow:0 1px 3px #000;
-}
-#coach22 #formation .tag345>span{display:block;max-width:100%;padding:0 2px;overflow:hidden;text-overflow:ellipsis;color:white;background:#00121094;border-radius:4px}
-#coach22 #formation .tag345 strong.metric345{font-size:clamp(12px,3.25cqi,16px);text-shadow:none;margin:0}
-#coach22 #formation.dense345 .tag345,#coach22 #formation.dense345 .tag345 strong.metric345{font-size:clamp(12px,3cqi,15px)}
-#coach22 #formation.dragging345 .tag345{visibility:hidden}
-#coach22 #formation .tag345 [data-person345]{cursor:pointer;pointer-events:auto;touch-action:pan-y pinch-zoom}
-#coach22 #formation .tag345 [data-person345]:hover{text-decoration:underline}
 #coach22 .laneInfo33{grid-area:lane;font-size:.76rem;line-height:1.25;color:var(--ssl-muted);text-align:center;text-wrap:balance;margin:0 0 4px;overflow-wrap:anywhere}
 .drag345 {
  position:fixed;z-index:9000;pointer-events:none;font:700 .88rem/1.3 Inter,sans-serif;
@@ -143,16 +129,25 @@
  background:#10243a;border:2px solid var(--pitch-accent);max-width:calc(100vw - 12px);overflow-wrap:anywhere;
 }
 .drag345.bad345{border-color:#ff9b9b}
-#coach22 .controls345{grid-area:controls;display:grid;gap:7px;min-width:0;align-self:stretch;align-content:space-between}
-#coach22 .controls345 #pick31 {display:block;padding:0;min-width:0}
-#coach22 .controls345 #pick31 button {
- display:grid;justify-items:start;gap:2px;border:1px solid var(--pitch-line);border-radius:8px;
- background:var(--ssl-panel);text-align:left;padding:.4rem .55rem;width:100%;min-height:48px;
+#coach22 .controls345{grid-area:controls;display:grid;gap:7px;min-width:0;align-self:stretch;align-content:start}
+#coach22 .editor345 #pick31{display:block;min-width:0;margin:0 0 7px}
+#coach22 .editor345 #pick31 button{
+ display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:8px;
+ border:1px solid var(--pitch-line);border-left:3px solid var(--pitch-accent);border-radius:11px;
+ background:linear-gradient(105deg,color-mix(in srgb,var(--pitch-accent) 13%,#0d2130),#061624 74%);
+ text-align:left;padding:6px 9px;width:100%;min-height:55px;white-space:normal;
 }
-#coach22 .controls345 #pick31 button b{
- font:610 .84rem/1.16 var(--ssl-font);max-width:100%;overflow-wrap:anywhere;color:white;
+#coach22 .editor345 #pick31 .focusDisc345{
+ display:grid;place-items:center;width:36px;max-width:none;aspect-ratio:1;border-radius:50%;font:700 18px/1 var(--ssl-title);
+ background:#08131c var(--pitch-disc) center/100% 100% no-repeat;box-shadow:0 0 0 2px #fff08c;color:white;
 }
-#coach22 .controls345 #pick31 button small{color:#c3d4ea;font-size:.78rem}
+#coach22 .editor345 #pick31 button span{display:grid;min-width:0;gap:1px;overflow-wrap:anywhere}
+#coach22 .editor345 #pick31 button span b{font:700 1.12rem/1.1 var(--ssl-title);max-width:100%;color:white}
+#coach22 .editor345 #pick31 button small{color:#c3d4ea;font:500 .9rem/1.1 var(--ssl-title)}
+#coach22 .editor345 #pick31 .focusRating345{justify-items:center}
+#coach22 .editor345 #pick31 strong{font:700 1.02rem/1.18 var(--ssl-title);color:var(--ssl-rating-ink);background:var(--ssl-rating);border-radius:1em;padding:0 10px}
+#coach22 .editor345 #pick31 svg{width:16px;color:var(--pitch-accent)}
+#coach22 .pitchTip345{display:block;font:500 .94rem/1.18 var(--ssl-title);text-align:center;color:#c5d5e7;grid-column:1/-1}
 #app #coach22 .controls345 #editTools17,#sheet #coach22 .controls345 #editTools17{
  display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:5px;width:100%;margin:0;justify-content:stretch;
 }
@@ -196,28 +191,35 @@
 #coach22 .switchDialog345 button b{color:var(--pitch-accent)}
 #coach22 .switchDialog345>button{background:#173049;border-radius:10px;justify-content:center;border:1px solid var(--pitch-line)}
 @media(orientation:portrait){
- #coach22{--runoff:clamp(42px,12cqi,52px)}
+ #coach22{--runoff:clamp(23px,6cqi,40px)}
  #coach22 #formation .turf345:after{
   content:"";position:absolute;height:calc(var(--runoff) * .32);left:36%;width:28%;
-  bottom:calc(var(--runoff) * .68 - 1px + var(--reserve345,0px));border:1px solid #cae9ce85;border-top:0;
+  bottom:calc(var(--runoff) * .68 - 1px);border:1px solid #cae9ce85;border-top:0;
   background:repeating-linear-gradient(45deg,transparent 0 3px,#c3e9ee44 3px 4px),repeating-linear-gradient(-45deg,transparent 0 3px,#c3e9ee44 3px 4px)
  }
 
  #coach22 #formation.tacticalPitch .formdot,#coach22 #formation.tacticalPitch .marker345{width:11.25%}
- #coach22 #formation.tacticalPitch button.formdot::before{width:11.25cqi}
+ #coach22 #formation.tacticalPitch :is(button.formdot,.marker345)::before{width:11.25cqi}
  #coach22 #formation.tacticalPitch .marker345{left:var(--across)!important;top:calc(100% - var(--forward))!important}
 }
 @media(orientation:landscape){
  #app #inline31 #coach22 #formation.tacticalPitch,#sheet #coach22 #formation.tacticalPitch{--grass:90deg}
+ #coach22 #formation.tacticalPitch button.formdot::after{inset:calc(50% - min(22px,var(--clearance) * 8cqi / 7))}
+}
+/* Keep a legible surname next to wider values such as the action time. */
+@container(max-width:425px){
+ #coach22 .roll345 :is(#starter22,#reserves22) .candidate345 .person345 {padding-right:4px}
+ #coach22 .roll345 :is(#starter22,#reserves22) .candidate345 .person345 span{font:600 .94rem/1.1 var(--ssl-title);flex-basis:1.75em}
+ #coach22 .roll345 :is(#starter22,#reserves22) .candidate345 .person345 strong.metric345:not(.ssl-rating346){font:610 .91rem/1.1 var(--ssl-title);min-height:1.28em;padding-inline:.2em}
 }
 @container(max-width:355px){
+ #coach22 .editor345 #pick31 button{min-height:calc(4rem + 11px)}
+ #coach22 .work345,#coach22 .tacticBar345{grid-template-columns:minmax(0,44fr) minmax(0,56fr)}
  #coach22 .candidate345{grid-template-columns:minmax(44px,min-content) minmax(0,1fr)}
- #coach22 .roll345 :is(#starter22,#reserves22) .candidate345 .person345 {padding-right:4px}
- #coach22 .roll345 :is(#starter22,#reserves22) .candidate345 .person345 span{font:600 .91rem/1.08 var(--ssl-title);flex-basis:1.75em}
+ #coach22 .roll345 :is(#starter22,#reserves22) .candidate345 .person345 span{font-size:.86rem;line-height:1.08}
  #coach22 .roll345 :is(#starter22,#reserves22) .candidate345 .person345 strong.metric345{font-size:.75rem;padding-inline:.18em}
- #coach22 .roll345 :is(#starter22,#reserves22) .candidate345 .person345 strong.metric345:not(.ssl-rating346){font:610 .91rem/1.1 var(--ssl-title);min-height:1.28em;padding-inline:.2em}
  #coach22 .controls345 .store345 button{flex-direction:column}
- #coach22 .controls345 #editTools17 .adjust49 summary{line-height:1.05}
+ #coach22 .controls345 #editTools17 .adjust49 summary{font:600 .9rem/1.06 var(--ssl-title);padding-inline:0;text-wrap:balance}
  #coach22 .tacticBar345 label svg{display:none}
  #coach22 .tacticBar345 select{padding-left:.5rem}
  #coach22 .controls345 #editTools17 .adjust49>div{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -231,4 +233,3 @@
 #coach22 .editor345.zoom345 .work345{grid-template-areas:'pitch pitch' 'group controls' 'group lane';grid-template-rows:auto minmax(240px,auto) auto}
 #coach22 .editor345.zoom345 #zoom345 {background:#213b50}
 #coach22 .editor345.zoom345 .group345{min-height:280px}
-#coach22 .editor345.zoom345 .tag345 {font-size:1.04rem}

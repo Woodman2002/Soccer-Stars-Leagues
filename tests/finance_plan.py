@@ -27,7 +27,15 @@ def proposed_exits(p):
             expect(p.locator('.none8')).to_contain_text('Je ziet aangeboden spelers')
             p.get_by_role('button',name='Zoek bij alle spelers',exact=True).tap()
             act(p,'bid:'+key)
-            act(p,'watch:'+key)
+            # The profile and the list now each have their own star.
+            # The profile stays open so the player can still be scouted.
+            watch=p.locator(f'#sheet [data-act="watch:{key}"]')
+            expect(watch).to_have_attribute('aria-pressed','false')
+            watch.tap()
+            expect(watch).to_have_attribute('aria-pressed','true')
+            p.keyboard.press('Escape')
+            expect(p.locator('#sheet')).to_be_hidden()
+            expect(p.locator(f'.pages15 [data-act="watch:{key}"]')).to_have_attribute('aria-pressed','true')
             act(p,'dealview:loan')
             expect(p.locator('#markettext')).to_have_value(name)
         expect(card).to_contain_text('Huur navragen')

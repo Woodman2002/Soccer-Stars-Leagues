@@ -478,7 +478,7 @@ async function sendScout29(){
    return true;
   });
   if(!sent){toast('Controleer de opdracht, het bedrag en je budget.');return true}
-  draft29=null;$('#sheet').close();go15('Scout','Rapporten')
+  draft29=null;$('#sheet').close();goDetail347('Scout','Rapporten')
  }finally{submitting29=false}
  return true
 }
