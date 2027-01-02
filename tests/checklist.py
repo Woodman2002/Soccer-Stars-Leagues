@@ -132,11 +132,29 @@ def check():
             assert not errors, errors
             print('OK', 'interactief' if script else 'zonder scripts')
             page.close()
-        page=browser.new_page(viewport={'width':320,'height':770})
+        page=browser.new_page(viewport={'width':320,'height':770},has_touch=True)
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.route('https://ssl.test/voortgang.html',lambda route:route.fulfill(content_type='text/html; charset=utf-8',body=source))
         page.goto('https://ssl.test/voortgang.html')
         page.get_by_role('link',name='Controlelijst').click()
+        ronde=set(('UI-04-01 UI-15-01 UI-20-05 UI-22-02 UI-23-02 UI-24-02 UI-24-07 '
+                   'UI-26-11 UI-26-14 UI-27-02 UI-28-01 UI-28-02').split())
+        resterend={k for k in ui if rows[k][3]!='Getoetst'}
+        visible=lambda:set(page.locator('#list article:visible b').all_text_contents())
+        page.tap('#ronde')
+        assert len(ronde)==12 and visible()==ronde
+        assert f'{len(ronde-resterend)} van de 12 afgevinkt' in page.inner_text('#info')
+        page.click('button[value=Getoetst]')
+        assert visible()==ronde-resterend
+        page.click('#rest')
+        assert visible()==resterend
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        page.reload()
+        assert visible()==resterend
+        assert page.locator('#rest').get_attribute('aria-pressed')=='true'
+        page.click('#clear')
+        assert page.locator('#list article:not([hidden])').count()==len(rows)
+        page.click('#ronde')
         page.click('#interface')
         assert ui==set(page.locator('#list article:not([hidden]) b').all_text_contents())
         page.click('#video')

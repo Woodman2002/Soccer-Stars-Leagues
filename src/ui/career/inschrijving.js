@@ -226,7 +226,7 @@ function marketOwner22(t){
   }).join('')||quiet('Geen spelers gevonden.'))+
   '<div class="actions">'+(deskPage22?bn('prev','Vorige'):'')+'<small>'+quantity(list.length,'speler')+' · '+(deskPage22+1)+' / '+Math.max(1,Math.ceil(list.length/12))+'</small>'+(list.length>(deskPage22+1)*12?bn('next','Volgende'):'')+'</div>'));
 }
-async function ownerMarketAction22(key,ref,full=0){
+async function ownerMarketAction22(key,ref,full=0,button=null){
  const t=w.teams[w.owner21?.active],d=$('#sheet'),q=modWorldDeals;
  if(!t)return true;
  if(key==='filter'){deskFilter22=ref;deskPage22=0;search22=''}
@@ -274,8 +274,8 @@ async function ownerMarketAction22(key,ref,full=0){
   }else if(!playing&&ready&&!listed&&key==='advertise'&&modWorldListings.invite49(q.office42(w,t),id)){
    msg='Aangeboden zonder vraagprijs'
   }else{toast(saleTerms14(t.id,p.id));return true}
-  if(d.open)d.close();
-  await saveWorld(w)
+  if(d.open)await saveOffer347(d,button,'Opslaan…');
+  else await saveWorld(w);
  }
  if(key==='edit'||key==='edited'){
   const o=(t.id===w.club&&!w.unemployed20?w.offers:t.offers22||[]).find(x=>x.id===ref&&x.state==='counter');
@@ -300,8 +300,8 @@ async function ownerMarketAction22(key,ref,full=0){
    return done;
   });
   if(!ok){toast('Controleer bedrag, deadline en budget.');return true}
-  d.close();msg=o.reason17||o.wait20||(o.future14?'Overstap vastgelegd':o.state==='done'?'Voorstel beoordeeld':'Tegenvoorstel verstuurd');
-  await saveWorld(w)
+  msg=o.reason17||o.wait20||(o.future14?'Overstap vastgelegd':o.state==='done'?'Voorstel beoordeeld':'Tegenvoorstel verstuurd');
+  await saveOffer347(d,button);
  }
  if(['yes','no','open','send','loan'].includes(key)){
   const [owner,id]=ref.split(','),s=w.teams[owner],p=modWorldMarket.registeredPlayer(w,owner,id);
@@ -366,13 +366,23 @@ async function ownerMarketAction22(key,ref,full=0){
    return ok;
   });
   if(!ok){toast(restriction||'Geen akkoord. Controleer het budget, de selectieruimte en lopende biedingen.');return true}
-  if(d.open)d.close();
   const hold=key==='loan'&&modWorldLoans.waiting49(desk).find(r=>r.id===id);
   if(hold)msg='Voorstel verstuurd · verwacht antwoord op '+dateLabel(w,hold.review49);
   msg=msg||({no:'Bod ingetrokken',yes:'Tegenbod aanvaard',loan:'Huurcontract ondertekend',send:'Bod uitgebracht'})[key];
-  await saveWorld(w);
+  if(d.open)await saveOffer347(d,button);
+  else await saveWorld(w);
  }
- render();if(msg)toast(msg);return true;
+ render();
+ if(key==='next'||key==='prev'){
+  const first=$('.deskSearch22 + .item15');
+  if(first){
+   if(!first.matches('button'))first.tabIndex=-1;
+   first.focus({preventScroll:true});
+   first.scrollIntoView({block:'start',behavior:'instant'});
+  }
+ }
+ if(msg)toast(msg);
+ return true;
 }
 function annualPrivate22(a){
  const period=new Map(),num=x=>Math.round(x*1000)/1000;

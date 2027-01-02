@@ -209,7 +209,13 @@ async function coachAction22(key,id){
  render();
  if(keep)scrollTo(0,top);
  else if(key==='compare'&&document.querySelector('.cmPick22'))document.querySelector('.cmPick22').scrollIntoView({block:'start'});
- else if(['filter','reset','clear','stars','all','page'].includes(key))document.querySelector('.cmGrid22')?.closest('.cmWrap22')?.scrollIntoView({block:'start'});
+ else if(['filter','reset','clear','stars','all','page'].includes(key)){
+  const grid=$('.cmGrid22');
+  if(key==='page'||$('.cmPick22 .cmCompare22')){
+   grid?.querySelector('button')?.focus({preventScroll:true});
+   grid?.scrollIntoView({block:'start',behavior:'instant'});
+  }else grid?.closest('.cmWrap22')?.scrollIntoView({block:'start'});
+ }
  else scrollTo(0,0);
  return true;
 }

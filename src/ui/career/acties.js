@@ -2,14 +2,14 @@ let submitting29=false;
 // Keep the offer editor on screen until IndexedDB confirms the write.
 // Showing the next screen earlier exposes a Verder button while the app
 // is still locked. Never replay a tap that might advance the clock twice.
-async function saveOffer347(dialog,button){
+async function saveOffer347(dialog,button,progress='Bod opslaan…'){
  const block=event=>event.preventDefault();
  const controls=Array.from(dialog.querySelectorAll('button:enabled,input:enabled,select:enabled,textarea:enabled'));
  const label=button?.textContent;
  submitting29=true;
  dialog.addEventListener('cancel',block);
  for(const field of controls)field.disabled=true;
- if(button)button.textContent='Bod opslaan…';
+ if(button)button.textContent=progress;
  try{
   await saveWorld(w);
   dialog.close();
@@ -289,7 +289,7 @@ async function careerAction(action,confirmed21=false,button=null){
  if(k==='coach22')return coachAction22(v,id);
  if(k==='desk22'){
   if(v==='yes'&&button&&!button.isConnected)return true;
-  return ownerMarketAction22(v,id,Number(action.split(':')[3]||0));
+  return ownerMarketAction22(v,id,Number(action.split(':')[3]||0),button);
  }
  if(k==='own21')return ownerAction21(v,id);
  if(k==='orderScout49'&&$('#sortScout49')){
