@@ -309,21 +309,57 @@ function setClubAudio(available){clubAudio=available}
 const hasHomeSounds=id=>homeSounds.has(id);
 let homeVoice49=1,awayVoice49=.77,awayClub49,visitorSong49=false;
 let atmosphere36=0,club,occupancy=1,crowdGain=1,tune,matchAudio,lastSong,candidate,quietTime,threshold,previousTime;
+// Alleen bekende uitslagen tellen mee. Neem nooit een gesimuleerde uitslag
+// van later op dezelfde wedstrijddag mee in de sfeer bij de aftrap.
+function standForm(w,f){
+ if(!f||w.custom||['friendly','intl'].includes(f.type))return null;
+ const sides=[f.h,f.a];
+ const games=[[],[]];
+ for(const game of w.fixtures){
+  if(game.day>=f.day||!Number.isInteger(game.day)||game.forfeit14||game.withdrawn22||
+     !['league','cup','euro','wait','playoff','supercup'].includes(game.type)||
+     !Array.isArray(game.sc)||game.sc.length!==2||!game.sc.every(v=>Number.isSafeInteger(v)&&v>=0))continue;
+  for(const [side,id] of sides.entries()){
+   if(id!==game.h&&id!==game.a)continue;
+   const own=Number(id===game.a);
+   games[side].push({day:game.day,lost:game.sc[own]<game.sc[1-own]});
+  }
+ }
+ return sides.map((id,i)=>{
+  let losses=0;
+  for(const game of games[i].sort((a,b)=>b.day-a.day)){
+   if(!game.lost||losses===3)break;
+   losses++;
+  }
+  return {losses,country:w.teams[id]?.country};
+ });
+}
+let form=null,liveMatch,awayBurst=false;
+const voice=side=>side?awayVoice49:homeVoice49;
+function behind(m,side){
+ // Geen protest bij een voorsprong over twee wedstrijden of een gelijke stand.
+ const other=1-side,diff=m.score[other]-m.score[side];
+ return Math.max(0,Math.min(diff,diff+(m.agg?.[other]||0)-(m.agg?.[side]||0)));
+}
 function protest(state,coach){
  const m=state.m;
- if(!coach||coach.boss20?.id!=='me'||!['Nederland','België'].includes(coach.country)||
-    !Number.isFinite(coach.support20)||coach.support20>=29||state.protested||m.practice||
-    m.phase!=='aim'||m.half<2||m.clock.elapsed<=m.clock.regular*.75)return false;
- const side=m.teams.findIndex(team=>team.id===coach.id);
- if(side<0||m.score[side]>=m.score[1-side]||!enabled||!crowdLevel||!crowdGain||
+ if(state.protested||m.practice||m.series||m.phase!=='aim'||m.half<2||
+    m.clock.elapsed<=m.clock.regular*.75||!enabled||!crowdLevel||!crowdGain||
     document.hidden||engine?.state!=='running'||engine.currentTime-lastGoalAt21<8||
-    !banks.get(engine)?.schaam)return false;
+    tune||booing()||!banks.get(engine)?.schaam)return false;
+ const side=m.score[0]<m.score[1]?0:1,deficit=behind(m,side);
+ if(!deficit||!voice(side))return false;
+ const own=coach?.boss20?.id==='me'&&m.teams[side].id===coach.id;
+ const country=form?.[side]?.country||(own&&coach.country);
+ if(!['Nederland','België'].includes(country))return false;
+ const fedUp=own&&Number.isFinite(coach.support20)&&coach.support20<29;
+ if(!fedUp&&deficit<3&&(form?.[side]?.losses||0)<2)return false;
  releaseReaction();
  stopSong();
  if(chant)chant.src.stop();
  chant=sample(engine,master,'schaam',0);
  chant.local=true;
- chant.protest=side?.65:1;
+ chant.protest=side?Math.min(.85,voice(side)*.65/.77):voice(side);
  quietTime=0;
  state.protested=true;
  return true;
@@ -341,10 +377,14 @@ function prepareSong(){
 }
 function homeCrowd(state,seats){
  const m=state?.m;
+ liveMatch=m;
+ form=seats?.form||null;
+ awayBurst=false;
+ nextStand21=0;
  awayClub49=null;visitorSong49=false;
  club=clubAudio&&m&&!m.practice?homeSounds.get(m.teams[0].id):null;
  bedKey=m&&noise21()<.5?'tribune':'bed';
- atmosphere36=seats?.atmosphere36||0;
+ atmosphere36=Math.max(0,Math.min(1,seats?.atmosphere36||0));
  occupancy=crowdGain=homeVoice49=1;awayVoice49=.77;
  previousTime=null;
  matchAudio=null;
@@ -386,7 +426,8 @@ function updateSong(t,amount,intensity){
  threshold-=dt*buildup*buildup*intensity*intensity/(matchAudio.last?21:13);
  if(threshold>0||chant||t-lastGoalAt21<8)return;
  // Geef een enkel clublied meer ruimte tussen twee uitvoeringen.
- if(matchAudio.last&&quietTime<(candidate===matchAudio.last?30:8))return;
+ const rest=candidate===matchAudio.last?30:8;
+ if(matchAudio.last&&quietTime<rest/Math.max(1,Math.min(1.55,intensity)))return;
  chant=sample(engine,master,candidate,0);
  if(chant){
   chant.local=true;
@@ -476,7 +517,8 @@ function playStadiumEvent(ctx,output,event,strength=1,level=1){
  const ambient=audience.has(event),volume=[0,.52,1][ambient?level:effectsLevel];
  if(!volume)return;
  const goal=['goal','awayGoal'].includes(event);
- const supporters=event==='goal'?homeVoice49:event==='awayGoal'?awayVoice49:1;
+ const visiting=event==='awayGoal';
+ const supporters=event==='goal'?homeVoice49:visiting?awayVoice49:1;
  if(goal&&ctx===engine){
   if(club||awayClub49){
    stopSong();
@@ -485,12 +527,18 @@ function playStadiumEvent(ctx,output,event,strength=1,level=1){
    if(event==='goal'&&crowdGain&&club?.goal&&songsEnabled&&clubAudio)tune=sample(ctx,output,club.goal,(club.goalGain??.06)*volume*occupancy,false,1,.35);
   }
   lastGoalAt21=ctx.currentTime;
+  awayBurst=visiting;
   if(chant){chant.src.stop();chant=null}
   if(!supporters){releaseReaction();return}
-  const pool=event==='goal'?['goal','thuis','roar','uitbarsting','stadiongoal']:['awayGoal','uit','uitbarsting','stadiongoal'];
+  const pool=event==='goal'?['goal','thuis','roar','uitbarsting','stadiongoal']:['awayGoal','uit'];
   const special=bedKey==='smallBed'?['localGoal','smallGoal']:strength>=1.3?['lateGoal']:[];
   const preferred=event==='goal'?special.filter(key=>banks.get(ctx)[key]&&key!==lastCheer):[];
-  const available=preferred.length?preferred:pool.filter(key=>banks.get(ctx)[key]&&key!==lastCheer);
+  const ready=pool.filter(key=>banks.get(ctx)[key]);
+  const fresh=ready.filter(key=>key!==lastCheer);
+  // Een uitdoelpunt heeft twee eigen, kortere opnamen. Alleen als beide
+  // ontbreken valt het spel terug op het algemene stadiongeluid.
+  const available=preferred.length?preferred:fresh.length?fresh:ready.length?ready:
+   ['uitbarsting','stadiongoal'].filter(key=>banks.get(ctx)[key]);
   if(available.length)lastCheer=event=available[Math.floor(noise21()*available.length)];
  }
  if(event==='miss'&&ctx===engine){
@@ -500,14 +548,14 @@ function playStadiumEvent(ctx,output,event,strength=1,level=1){
  const contact={rail:['disc',.16,.76]}[event];
  const [key,gain,rate]=contact||[event,clips[event],1];if(!gain)return;
  if(ambient&&ctx===engine){
-  if(!goal&&ctx.currentTime-lastGoalAt21<2.8)return;
+  if(!goal&&(ctx.currentTime-lastGoalAt21<2.8||chant?.protest))return;
   if(!crowdGain||!banks.get(ctx)?.[key])return;
   if(event==='fluiten'||event==='booWhistles'){
-   if(chant?.protest)return;
    if(chant){chant.src.stop();chant=null}
    quietTime=0;
   }
   releaseReaction();strength*=1.1;
+  if(visiting)strength*=1.12;
  }
  // Beperk eerst de piek, zodat ook een late goal het verschil in opkomst behoudt.
  const peak=Math.min(.99,gain*volume*Math.min(1.3,Math.max(0,strength)));
@@ -577,12 +625,14 @@ function blockSound(block){
  stadium(homeSave&&!chant?.protest&&banks.get(engine)?.applause?'applause':'save');
 }
 function discontent(m,stronger){
- if(chant?.protest||m.practice||m.phase!=='aim'||m.half!==2||
-    m.clock.elapsed<=m.clock.regular*.75||m.score[0]>=m.score[1])return false;
- const heavy=m.score[1]-m.score[0]>=3;
- if(!heavy&&!stronger)return false;
- if(!crowdGain)return false;
- return !!stadium(heavy&&banks.get(engine)?.booWhistles?'booWhistles':'fluiten');
+ if(chant?.protest||m.practice||m.series||m.phase!=='aim'||m.half!==2||
+    !crowdGain||!crowdLevel||!enabled||engine?.state!=='running'||tune||engine.currentTime-lastGoalAt21<2.8)return false;
+ const side=m.score[0]<m.score[1]?0:1,deficit=behind(m,side);
+ if(!deficit||!voice(side))return false;
+ const streak=(form?.[side]?.losses||0)>=2;
+ const heavy=deficit>=3||streak&&deficit>=2;
+ if(m.clock.elapsed<=m.clock.regular*(streak?.55:.75)||!heavy&&!streak&&!stronger)return false;
+ return !!stadium(heavy&&banks.get(engine)?.booWhistles?'booWhistles':'fluiten',voice(side));
 }
 function penaltySound21(p){
  const a=p.attempts.at(-1);
@@ -608,19 +658,27 @@ function crowdBed(active,intensity=1){
  const t=engine.currentTime,amount=audible?crowdGain*(crowdLevel===1?.5:1):0;
  if((club||awayClub49)&&songsEnabled&&clubAudio){
   const participation=club&&awayClub49?1:club?homeVoice49:awayVoice49;
-  updateSong(t,amount,intensity*participation);
+  const standSide=visitorSong49?1:0;
+  const struggling=liveMatch?.half===2&&behind(liveMatch,standSide)>=2;
+  const tension=intensity*(1+.35*atmosphere36);
+  updateSong(t,amount,tension*participation*(struggling?.68:1));
  }
  const duck=t-lastGoalAt21<2.8;
- const stand=chant?.local?amount*(chant.protest?clips.schaam*chant.protest:chant.baseGain):intensity>1.17&&!duck&&!tune&&!booing()?amount*clips.stands:0;
+ const lift=(1+.38*atmosphere36)*(1+.38*Math.max(0,intensity-1));
+ const stand=chant?.local?amount*(chant.protest?clips.schaam*chant.protest:chant.baseGain*lift):
+  intensity>1.17&&!duck&&!tune&&!booing()?amount*clips.stands*lift:0;
  // Een tribune valt af en toe in. Geen lus van hetzelfde korte gezang.
- if(stand&&!chant&&t>=nextStand21&&(!candidate||threshold>0||!banks.get(engine)[candidate])){
+ if(stand&&!chant&&t>=nextStand21&&(!songsEnabled||!candidate||threshold>0||!banks.get(engine)[candidate])){
   chant=sample(engine,master,'stands',0,false,.97+noise21()*.06);
   if(chant)nextStand21=t+(18+noise21()*22)/(1+.3*atmosphere36);
  }
  if(chant&&chant.level!==stand){chant.level=stand;chant.amp.gain.setTargetAtTime(stand,t,stand?.4:.13)}
  // Compenseer de gemeten luidheid van de bron ten opzichte van -20,9 LUFS.
  const trim=crowd.key==='bed'?.733:crowd.key==='tribune'?1.122:1;
- const level=amount*clips.bed*trim*Math.min(1.5,intensity)*(duck?.6:1);
+ // Bij een uitgoal valt het thuisvak even stil. Houd het uitvak apart
+ // hoorbaar, zonder de omvang van het uitpubliek kunstmatig op te hogen.
+ const dip=awayBurst?.19+.4*awayVoice49:.6;
+ const level=amount*clips.bed*trim*Math.min(1.5,intensity)*(duck?dip:1);
  if(level!==crowd.level){const rising=level>(crowd.level??0);crowd.level=level;crowd.amp.gain.setTargetAtTime(level,t,rising?.32:.12)}
 }
 function stopStadium(fade=false){
@@ -655,5 +713,5 @@ if(typeof document!=='undefined')document.addEventListener('visibilitychange',()
  else if(engine&&enabled)unlockSound();
 });
 
-return {songsAvailable:()=>clubAudio,songsOn:()=>songsEnabled,toggleSongs,effectsLabel,cycleEffects,resetSound,setClubAudio,blockSound,discontent,protest,hasHomeSounds,homeCrowd,shotSound21,penaltySound21,crowdBed,crowdLabel,cycleCrowd,impactSound,loadSamples,openingWhistle,playStadiumEvent,soundOn,stadium,stopStadium,toggleSound,unlockSound};
+return {standForm,songsAvailable:()=>clubAudio,songsOn:()=>songsEnabled,toggleSongs,effectsLabel,cycleEffects,resetSound,setClubAudio,blockSound,discontent,protest,hasHomeSounds,homeCrowd,shotSound21,penaltySound21,crowdBed,crowdLabel,cycleCrowd,impactSound,loadSamples,openingWhistle,playStadiumEvent,soundOn,stadium,stopStadium,toggleSound,unlockSound};
 })();

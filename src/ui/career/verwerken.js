@@ -67,7 +67,10 @@ async function resumeWorldMatch(state){
  if(fixture&&state.m){
   if(!state.controls.length&&modWorldDeals.ownerMatch21(w,fixture))state.watchSide=fixture.h===w.owner21.active?0:1;
   const name36=modUiRivalry.label(w,fixture);
-  if(name36&&seats)seats={...seats,atmosphere36:fixture.ko?.95:fixture.type==='league'?.65:.5};
+  const rivalry=w.custom?0:modWorldDeals.rivalry20(w,fixture.h,fixture.a);
+  const base=name36?(fixture.ko?1:fixture.type==='league'?.85:.65):0;
+  const form=modUiAudio.standForm(w,fixture);
+  if(form||base)seats={...seats,form,atmosphere36:Math.max(base,Math.min(1,rivalry/12))};
   if(fixture.type==='wait'&&fixture.leg&&!state.m.forfeit14)
    state.m.outcomes=state.m.teams.map(t=>modWorldCareer.waitOutcome49(fixture,t.name));
   modUiMatchEffects.describe23(state.m,fixture,name36);

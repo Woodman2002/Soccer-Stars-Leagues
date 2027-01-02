@@ -177,7 +177,9 @@ function startLive(s,finish,leave,seats,coach){
  modUiTacticLibrary.begin(s);
  const m=s.m;ensureClock(m);m.coaches17=[0,1].map(side=>!s.controls.includes(side));if(!m.series&&m.phase==='aim')restoreDiscs(m.board);m.practice=!!s.lab;m.recordReplays=true;document.body.classList.add('match');
  $('#app').innerHTML='<div id="arena22"><div class="top22"><div class="team22" id="homebadge">'+crest(m.teams[0])+arrow49+'<b>'+esc(m.teams[0].name)+'</b></div><div class="score22"><b id="score"></b><small id="clock" role="timer" aria-label="Wedstrijdklok"></small></div><div class="team22" id="awaybadge"><b>'+esc(m.teams[1].name)+'</b>'+arrow49+crest(m.teams[1])+'</div><strong id="turn"></strong><div class="turnmeter"><i></i><output aria-label="Resterende actietijd" aria-live="off"></output></div></div><div class="boardbox"><div id="fieldnotice" aria-live="polite"></div><canvas aria-label="Speelveld met tien schijfjes" id="board"></canvas><div id="goalbanner" hidden><div class="goalcard"><span id="goalclubcrest"></span><div role="status"><small id="goalminute"></small><b>DOELPUNT</b><span id="goalside"></span><span id="goalscorer23"></span></div><button data-act="skipgoal" aria-label="Doelpuntviering overslaan">Verder ›</button></div><button id="goalShape17" data-act="goalShape17" hidden>Opstelling voor aftrap</button></div></div><div class="cardinfo" id="info"></div><div class="aux22"><div class="matchmeta">'+gauge+'</div><div id="extra22"></div></div><div class="matchtools" id="matchtools"></div><div id="pause22">'+btn('pause','Pauze')+'</div></div>';
- shirtBands346(m.teams);modUiAudio.homeCrowd(s,seats);
+ shirtBands346(m.teams);
+ const derby=!s.fid&&!m.practice&&modUiRivalry.rivalry(m.teams[0].id,m.teams[1].id);
+ modUiAudio.homeCrowd(s,derby?{...seats,atmosphere36:.85}:seats);
  const crowd=modUiStadium.standPlan49(seats);
  if(!m.count&&!m.clock.elapsed&&!m.series&&!s.lab)openingWhistle();
  const board=$('#board'),effects=matchEffects(),occasion=arenaOccasion(m);
@@ -440,7 +442,7 @@ function startLive(s,finish,leave,seats,coach){
   }
   advanceAim(m,ticks-until);
  }
- let booed=false,nearPlayed=false,contact49='',displayed='',lastSave=performance.now();
+ let nearPlayed=false,contact49='',displayed='',lastSave=performance.now();
  const meter=arena.querySelector('.turnmeter'),seconds=meter.lastElementChild;
  let shownTime='',meterScale=-1;
  function refreshClock(){
@@ -562,10 +564,10 @@ function startLive(s,finish,leave,seats,coach){
    if(m.count!==started||m.phase!==phase||m.decider!==wasDecider){
     contact49='';
     let restart=false,msg=m.injuries21?.filter(x=>x.count===m.count-1).map(x=>x.text).join(' · ')||'';
-    if(m.score.join()===scoreBefore&&modUiAudio.protest(state,coach))booed=true;
-    if(!booed&&!m.practice&&m.half===2&&m.score[0]<m.score[1]&&m.score.join()===scoreBefore&&m.phase==='aim'){
-     const level=s=>m.on[s].reduce((v,i)=>v+overall(m.teams[s].roster[i]),0)/5;
-     booed=modUiAudio.discontent(m,level(0)>level(1)+10);
+    if(!s.protested&&!m.practice&&m.half===2&&m.score[0]!==m.score[1]&&m.score.join()===scoreBefore&&m.phase==='aim'){
+     const side=m.score[0]<m.score[1]?0:1;
+     const level=n=>m.on[n].reduce((v,i)=>v+overall(m.teams[n].roster[i]),0)/5;
+     if(!modUiAudio.protest(s,coach)&&!s.booed&&modUiAudio.discontent(m,level(side)>level(1-side)+10))s.booed=true;
     }
     if(m.phase==='break'||m.phase==='done')stadium(m.phase==='done'?'finish':'whistle');
     if(m.score.join()!==scoreBefore){
