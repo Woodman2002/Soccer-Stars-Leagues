@@ -8,7 +8,7 @@ Nederlandstalig schijfjesvoetbal met clubcarrière, los duel, pass & play, oefen
 
 De clubkleuren komen terug in het carrièreoverzicht, het menu en de profielen. **Verder** stopt bij de volgende gebeurtenis of aan het begin van de volgende dag. Kies in de kalender een datum om verder vooruit te gaan. Bekijk in een uitslag de maker van een doelpunt, een eventuele assist en de bijbehorende zet.
 
-[Speluitleg](docs/spel.md) · [Schermen en routes](docs/interface-3.0.md) · [Wat is getest](docs/interface-controle-3.0.md) · [Interactieve checklist](docs/voortgang.html)
+[Speluitleg](docs/spel.md) · [Schermen en routes](docs/interface-3.0.md) · [Laatste hertest](docs/interface-vervolg-3.0.md) · [Eerdere controles](docs/interface-controle-3.0.md) · [Interactieve checklist](docs/voortgang.html)
 
 ## Versie 2.48
 

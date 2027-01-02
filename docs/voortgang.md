@@ -23,16 +23,16 @@ Geen open vragen
 
 ## Laatste controles
 
+- ✓ **UI-15-01**  Op 3cad5fe5 vergeleek begroting346.py clubkas, resultaat, lonen, achterstand en eindkas op drie dagen bij PSV, Ajax en Excelsior. Financieel toezicht, herstel en de gevolgen van verkoop zijn apart getoetst met financieelpad346.py. De status van een licentie volgt het besluit.
 - ✓ **UI-21-04**  3cad5fe5. Bij Spelers en Staf komt de eerste nieuwe kaart in beeld en krijgt focus. Drie schermformaten en liggend met toetsenbord. Zoekterm, selectie, vergelijking, shortlist, 272 kassen en herladen gecontroleerd. Ook oprichting, ontwerp, verkoop, huur en staf opnieuw doorlopen.
 - ✓ **UI-14-05**  3cad5fe5. Op 320 en 390 px contract, tegenvoorstel en huur vanuit het tweede kantoor met vertraagde bevestiging. Extra controle op gewone markt, intrekken, weigering, nieuw pakket, archief, selectie, betalingen en offline herladen. Zie interface-vervolg-3.0.md.
-- ✓ **UI-05-12**  Na herstel in het tweede kantoor werken de eerste tik op Verder en offline hervatten ook bij trage opslag. Op 3cad5fe5 bevestigen eigenaarsbod348.py en eigenaarshuur349.py zowel de reactie om 11.30 uur als de volgende ochtend om 09.00 uur. doorklikken346.py vergelijkt vijf stops met doorspoelen.
 
 ## Nu in onderzoek
 
+- **UI-26-11**  In 3cad5fe5 zijn extra routes via de tweede club, een bod in een verouderd venster, het herstelbestand, 64 afgewezen gesprekken, 36 verlengingen en 36 weigeringen beproefd. Deze uitkomsten bewijzen de onderzochte trajecten. Voor andere handelingen en combinaties van rechten en spelstanden ontbreekt nog sluitend bewijs.
+- **UI-28-01**  In Chromium zijn 114 bestemmingen op twee telefoon- en zes tabletformaten gemeten. Ook een eigen club, tactiek, opstelling, onderhandeling, opslaan en hervatten zijn beproefd. Het geïntegreerde oordeel vereist nog een echte telefoon en iPad en de resterende vervolgkeuzes.
 - **UI-04-01**  Op 3cad5fe5 zijn op 228 weergaven 5.914 actieve elementen bereikbaar. De actuele klikproef en afzonderlijke uitkomstcontroles staan in het verslag. Voor alle rechten, spelmomenten en afwijzingen samen is geen sluitend bewijs van de eindtoestand.
-- **UI-26-11**  Extra controles op 3cad5fe5 bij Eigendom, Spelers en Staf. Aanbod, tegenvoorstel en huur ook met vertraagde opslag en na herladen. Bevestigen, weigeren en intrekken zijn in verschillende scenario’s gecontroleerd. De bewijslast voor elke mogelijke vervolgkeuze is nog niet rond.
 - **UI-20-05**  3cad5fe5. Zes doelpuntproeven, acht hervattingen of overgeslagen vieringen, verslag, speler, film, score en het audiosignaal zijn getest. De hoorbare balans, vertraging en sfeer op telefoon en iPad moeten nog op de echte toestellen worden beoordeeld.
-- **UI-28-01**  Op 558c058e zijn 114 bestemmingen op twee telefoon- en zes tabletmaten, twee carrières met elk 272 clubprofielen en 124 duels gecontroleerd. De praktijkbeoordeling met systeemranden, appwissels en geluid ontbreekt nog.
 - **00-09**  Voor de reparatie van het kooprisico zijn 4.279 clubuitslagen en 544 clubjaren gecontroleerd. De nieuwe reeks krijgt een eigen kalendercontrole. De historische vraag H-K04 blijft apart staan.
 - **08-09, 08-15, VID-12-01, 169, 624**  Testversie 8eb6abc5. Het vernieuwde profiel, koop, huur, scouting en terugkeer naar het bod zijn op telefoonformaten getest. De 14 profielgevallen zijn ook met grotere tekst bekeken. De overige routes, eerdere carrières en nieuwe schermvoorbeelden volgen nog.
 - **VID-11-03**  De eerste veldmeting in 883c5570 telt 4.208 opstellingen. Veertien keer waren er minder dan zeven inzetbare spelers. Ik controleer ook welke spelers daadwerkelijk invallen en waarom clubs toch uitlenen.
@@ -176,7 +176,7 @@ Geen open vragen
 
 ### U15 Financiën · 6 van 6
 
-- ✓ **UI-15-01**  begroting346.py op 558c058e. PSV, Ajax en Excelsior op dagen 0, 1 en 3. Kas, vrij bedrag, geboekt resultaat, raming en eindkas sluiten aan. Inclusief negatieve kas en uitgesteld loon. Geen boeking door het openen van de prognose.
+- ✓ **UI-15-01**  Op 3cad5fe5 vergeleek begroting346.py clubkas, resultaat, lonen, achterstand en eindkas op drie dagen bij PSV, Ajax en Excelsior. Financieel toezicht, herstel en de gevolgen van verkoop zijn apart getoetst met financieelpad346.py. De status van een licentie volgt het besluit.
 - ✓ **UI-15-02, UI-15-03**  Controle van de kasgrafiek, voorwaarden, verplichtingen en betaling via interface346.py, afspraken346.py, kasroute346.py, geldkaart49.py en kasboek49.py. De termijncorrectie van € 400.000 is het saldo van € 800.000 in en € 400.000 uit.
 - ✓ **UI-15-04**  financieelpad346.py, sponsors42.py, licenties46.py en kasboek49.py toetsen sponsoring, wedstrijd, winkel, onderhoud, termijnen, herstel en rechten van trainer en eigenaar. Bij € 17.000 rood en € 3.000 loonachterstand gaf een lening van € 20.000 na verwerking één registerbesluit, kas nul en € 20.000 schuld. Ook 60 aanvullende rekenproeven zijn geslaagd.
 - ✓ **UI-15-05**  licenties46.py en financieelpad346.py op 558c058e. Betaaldata, roodstand, herstelplan en zitting. Club, financiële kaart, detail en export onderscheiden het jaarbesluit van de actuele maatregel. Trainer en eigenaar gecontroleerd bij onderhoud, bouw en sponsor. 392 kleurmetingen met kleurbetekenis346.py.
