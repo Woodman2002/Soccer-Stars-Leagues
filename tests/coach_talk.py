@@ -1,5 +1,6 @@
 """Offline release test with touch, keyboard-sized viewport, reload and exits."""
 from argparse import ArgumentParser
+import re
 from functools import partial
 from http.server import ThreadingHTTPServer
 from shutil import which
@@ -41,11 +42,11 @@ def run(page, url, evidence, a36=False):
     create(13)
     fit('Eerste-contract')
     tap('ct34:edit:c0')
-    page.locator('#ct-pay').fill('330')
+    page.locator('#ct-pay').fill('330000')
     page.locator('#ct-years').select_option('3')
     page.locator('summary',has_text='Premies en salarisaanpassing').tap()
-    page.locator('#ct-stay34').fill('10')
-    page.locator('#ct-cup34').fill('30')
+    page.locator('#ct-stay34').fill('10000')
+    page.locator('#ct-cup34').fill('30000')
     page.locator('#ct-raise34').fill('7')
     page.locator('#ct-argument').select_option('project')
     page.set_viewport_size({'width':412 if a36 else 384,'height':480})
@@ -66,6 +67,23 @@ def run(page, url, evidence, a36=False):
     expect(page.locator('.bar15')).to_contain_text('PSV')
     tap('tab:Menu')
     tap('go15:Trainer:')
+    inbox=page.locator('.bar15 .post15')
+    view=page.viewport_size
+    for width in [320,390,844]:
+        page.set_viewport_size(dict(width=width,height=view['height']))
+        expect(inbox).to_have_accessible_name(re.compile(r'Inbox.*Ongelezen'))
+        expect(inbox.locator('svg')).to_be_visible()
+        expect(inbox.locator('[data-mail-count]')).to_be_visible()
+        assert inbox.evaluate('''b=>{
+          const rect=b.getBoundingClientRect();
+          return rect.width>=44 && rect.height>=44 && ['svg','[data-mail-count]'].every(k=>{
+            const child=b.querySelector(k),piece=child.getBoundingClientRect();
+            return piece.left>=rect.left && piece.right<=rect.right &&
+              child.scrollWidth<=child.clientWidth+1;
+          });
+        }''')
+        assert not expect_fit(page,'Trainer en postvak')['clipped']
+    page.set_viewport_size(view)
     for tab in ['Contract','Investeringen','Vermogen','Gesprekken','Vacatures','Ranglijst','Cijfers','Loopbaan','Contract']:
         tap('go15:Trainer:'+tab)
         assert page.locator('.panel:visible,.ranks34:visible').count(),tab

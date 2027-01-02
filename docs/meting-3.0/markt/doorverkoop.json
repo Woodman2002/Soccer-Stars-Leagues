@@ -1,0 +1,147 @@
+{
+  "hash": "64a47649a46907a720f9aa62c59562ff0ed033eed13ebfc4321aaf81be7e7b67",
+  "player": "Josh Thompson",
+  "proposals": [
+    [
+      "c90",
+      1.664,
+      3,
+      2,
+      17
+    ],
+    [
+      "c214",
+      1.666,
+      3,
+      2,
+      2
+    ],
+    [
+      "c60",
+      1.973,
+      3,
+      5,
+      2
+    ]
+  ],
+  "observedDay0": 90,
+  "firstSeen": 10,
+  "quote": [
+    [
+      10,
+      443433,
+      "budget",
+      [
+        58,
+        55,
+        381
+      ]
+    ],
+    [
+      16,
+      428891,
+      "budget",
+      [
+        58,
+        55,
+        374
+      ]
+    ],
+    [
+      17,
+      428891,
+      "budget",
+      [
+        58,
+        55,
+        375
+      ]
+    ],
+    [
+      21,
+      644725,
+      "akkoord",
+      [
+        58,
+        55,
+        481
+      ]
+    ]
+  ],
+  "movements": [
+    {
+      "club": "Portsmouth",
+      "day21": 332365,
+      "day22": 332365,
+      "change": 0
+    },
+    {
+      "club": "Hannover 96",
+      "day21": 469768,
+      "day22": 722768,
+      "change": 253000
+    },
+    {
+      "club": "Bochum",
+      "day21": 644725,
+      "day22": 387725,
+      "change": -257000
+    }
+  ],
+  "alternatives": [
+    {
+      "kind": "scouting",
+      "cost": 179000,
+      "employer": "Hannover 96",
+      "changeSeller": 0,
+      "cashBuyer": 465725
+    },
+    {
+      "kind": "training",
+      "cost": 338000,
+      "employer": "Hannover 96",
+      "changeSeller": 0,
+      "cashBuyer": 306725
+    },
+    {
+      "kind": "commerce",
+      "cost": 503000,
+      "employer": "Hannover 96",
+      "changeSeller": 0,
+      "cashBuyer": 141725
+    }
+  ],
+  "earlier": {
+    "appearance": 0,
+    "promotion": 10,
+    "adjust": false,
+    "release": false,
+    "extend": false,
+    "buyout": 253,
+    "split": false,
+    "extra": 0,
+    "title28": 8,
+    "sign28": 17,
+    "releasePrice28": 253
+  },
+  "later": {
+    "appearance": 0,
+    "promotion": 10,
+    "adjust": false,
+    "release": false,
+    "extend": true,
+    "buyout": 0,
+    "split": false,
+    "extra": 0,
+    "title28": 8
+  },
+  "euro": {
+    "firstSigning": 17000,
+    "earned": 9429,
+    "secondSigning": 4000,
+    "playerToSale": 30429,
+    "sellerNet": 226571,
+    "buyerThisYear": 327829,
+    "buyerTerm": 489133
+  }
+}

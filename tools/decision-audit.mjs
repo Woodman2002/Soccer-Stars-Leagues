@@ -99,10 +99,16 @@ export function observeDecisions(audit,w,dir){
  const right45=p=>Math.min(p.exit20||Infinity,p.terms20?.buyout||Infinity);
  const exit45=p=>Number.isFinite(right45(p))?right45(p):0;
  const quote45=options=>({buyout45:options?.buyout||0,dropPrice45:options?.dropPrice42||0});
+ // A later renewal can rewrite the clauses, even before the next
+ // checkpoint. Copy scalar commitments at each signature. An absent
+ // terms49 field in an older archive means unknown, not zero.
+ const clauses49=x=>({appearance:x?.appearance||0,goal28:x?.goal28||0,promotion:x?.promotion||0,
+  title28:x?.title28||0,europe28:x?.europe28||0,adjust:!!x?.adjust,extend:!!x?.extend});
  wrap(deals,'sign17',([p,t,,deal],run)=>{
   const before=guide(p),prior=p.mood17?.club??p.prior20?.club,age=p.age,previousExit45=exit45(p);
+  const previousTerms49=clauses49(p.terms20);
   const r=run();
-  record('signed',t,p,{...before,prior,age,previousExit45,exit45:exit45(p),...quote45(p.terms20),opening:deal.opening42,weekly:p.week17,
+  record('signed',t,p,{...before,prior,age,previousTerms49,terms49:clauses49(p.terms20),previousExit45,exit45:exit45(p),...quote45(p.terms20),opening:deal.opening42,weekly:p.week17,
    years:p.contract,signing:deal.fee,role:deal.role});
   return r;
  });

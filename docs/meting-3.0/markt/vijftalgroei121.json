@@ -1,0 +1,4981 @@
+{
+  "bron": "99e825dc4a1599e30c8ef087c4d000fc438ed255fb026dde808d7e570f447510",
+  "lage_start": 38,
+  "alle": {
+    "mogelijk": 2720,
+    "meetbaar": 2637,
+    "gestegen": 1565,
+    "gedaald": 852,
+    "groei": 0.32499,
+    "wissels": 3123,
+    "ook_gebleven": 1405,
+    "duurder": 1554,
+    "duurder_zonder_stijging": 304,
+    "bronnen": {
+      "blijver": {
+        "plaatsen": 10062,
+        "gemiddeld": 0.09215
+      },
+      "bank": {
+        "plaatsen": 663,
+        "gemiddeld": -0.22368
+      },
+      "jeugd": {
+        "plaatsen": 80,
+        "gemiddeld": 0.01118
+      },
+      "andere_opleiding": {
+        "plaatsen": 259,
+        "gemiddeld": 0.07636
+      },
+      "vrij": {
+        "plaatsen": 601,
+        "gemiddeld": 0.16417
+      },
+      "voorcontract": {
+        "plaatsen": 892,
+        "gemiddeld": 0.19886
+      },
+      "koop": {
+        "plaatsen": 613,
+        "gemiddeld": 0.02727
+      },
+      "herstart": {
+        "plaatsen": 15,
+        "gemiddeld": -0.02131
+      }
+    },
+    "zonder": {
+      "vrij": {
+        "clubjaren": 1054,
+        "spelers": 1725,
+        "volledig": 1027,
+        "zelfde_vijfsterkte": 612,
+        "sterkere_vijf": 415,
+        "jaarwinst_weg": 115,
+        "jaarwinst": 661
+      },
+      "voorcontract": {
+        "clubjaren": 994,
+        "spelers": 1306,
+        "volledig": 992,
+        "zelfde_vijfsterkte": 240,
+        "sterkere_vijf": 752,
+        "jaarwinst_weg": 241,
+        "jaarwinst": 709
+      },
+      "koop": {
+        "clubjaren": 1301,
+        "spelers": 2145,
+        "volledig": 1287,
+        "zelfde_vijfsterkte": 795,
+        "sterkere_vijf": 492,
+        "jaarwinst_weg": 107,
+        "jaarwinst": 751
+      }
+    }
+  },
+  "eerste": {
+    "mogelijk": 38,
+    "meetbaar": 38,
+    "gestegen": 34,
+    "gedaald": 4,
+    "groei": 1.71579,
+    "wissels": 63,
+    "ook_gebleven": 47,
+    "duurder": 32,
+    "duurder_zonder_stijging": 0,
+    "bronnen": {
+      "blijver": {
+        "plaatsen": 127,
+        "gemiddeld": 0.17895
+      },
+      "bank": {
+        "plaatsen": 2,
+        "gemiddeld": -0.07895
+      },
+      "jeugd": {
+        "plaatsen": 5,
+        "gemiddeld": 0.11053
+      },
+      "andere_opleiding": {
+        "plaatsen": 12,
+        "gemiddeld": 0.42544
+      },
+      "vrij": {
+        "plaatsen": 9,
+        "gemiddeld": 0.20307
+      },
+      "voorcontract": {
+        "plaatsen": 17,
+        "gemiddeld": 0.51009
+      },
+      "koop": {
+        "plaatsen": 18,
+        "gemiddeld": 0.36667
+      },
+      "herstart": {
+        "plaatsen": 0,
+        "gemiddeld": 0.0
+      }
+    },
+    "zonder": {
+      "vrij": {
+        "clubjaren": 13,
+        "spelers": 15,
+        "volledig": 13,
+        "zelfde_vijfsterkte": 5,
+        "sterkere_vijf": 8,
+        "jaarwinst_weg": 1,
+        "jaarwinst": 12
+      },
+      "voorcontract": {
+        "clubjaren": 13,
+        "spelers": 20,
+        "volledig": 13,
+        "zelfde_vijfsterkte": 1,
+        "sterkere_vijf": 12,
+        "jaarwinst_weg": 0,
+        "jaarwinst": 12
+      },
+      "koop": {
+        "clubjaren": 18,
+        "spelers": 28,
+        "volledig": 17,
+        "zelfde_vijfsterkte": 4,
+        "sterkere_vijf": 13,
+        "jaarwinst_weg": 5,
+        "jaarwinst": 16
+      }
+    }
+  },
+  "laag": {
+    "mogelijk": 380,
+    "meetbaar": 337,
+    "gestegen": 245,
+    "gedaald": 74,
+    "groei": 1.07893,
+    "wissels": 512,
+    "ook_gebleven": 294,
+    "duurder": 210,
+    "duurder_zonder_stijging": 11,
+    "bronnen": {
+      "blijver": {
+        "plaatsen": 1173,
+        "gemiddeld": 0.14481
+      },
+      "bank": {
+        "plaatsen": 81,
+        "gemiddeld": -0.30465
+      },
+      "jeugd": {
+        "plaatsen": 15,
+        "gemiddeld": 0.03289
+      },
+      "andere_opleiding": {
+        "plaatsen": 42,
+        "gemiddeld": 0.16853
+      },
+      "vrij": {
+        "plaatsen": 225,
+        "gemiddeld": 0.7405
+      },
+      "voorcontract": {
+        "plaatsen": 98,
+        "gemiddeld": 0.29369
+      },
+      "koop": {
+        "plaatsen": 41,
+        "gemiddeld": 0.09575
+      },
+      "herstart": {
+        "plaatsen": 10,
+        "gemiddeld": -0.09258
+      }
+    },
+    "zonder": {
+      "vrij": {
+        "clubjaren": 185,
+        "spelers": 365,
+        "volledig": 172,
+        "zelfde_vijfsterkte": 40,
+        "sterkere_vijf": 132,
+        "jaarwinst_weg": 41,
+        "jaarwinst": 160
+      },
+      "voorcontract": {
+        "clubjaren": 98,
+        "spelers": 124,
+        "volledig": 98,
+        "zelfde_vijfsterkte": 14,
+        "sterkere_vijf": 84,
+        "jaarwinst_weg": 11,
+        "jaarwinst": 89
+      },
+      "koop": {
+        "clubjaren": 90,
+        "spelers": 117,
+        "volledig": 88,
+        "zelfde_vijfsterkte": 55,
+        "sterkere_vijf": 33,
+        "jaarwinst_weg": 6,
+        "jaarwinst": 71
+      }
+    }
+  },
+  "laag_vijf_jaar": {
+    "mogelijk": 190,
+    "meetbaar": 177,
+    "gestegen": 135,
+    "gedaald": 35,
+    "groei": 0.98757,
+    "wissels": 262,
+    "ook_gebleven": 164,
+    "duurder": 109,
+    "duurder_zonder_stijging": 2,
+    "bronnen": {
+      "blijver": {
+        "plaatsen": 623,
+        "gemiddeld": 0.17175
+      },
+      "bank": {
+        "plaatsen": 39,
+        "gemiddeld": -0.2307
+      },
+      "jeugd": {
+        "plaatsen": 14,
+        "gemiddeld": 0.05923
+      },
+      "andere_opleiding": {
+        "plaatsen": 27,
+        "gemiddeld": 0.19021
+      },
+      "vrij": {
+        "plaatsen": 87,
+        "gemiddeld": 0.42524
+      },
+      "voorcontract": {
+        "plaatsen": 59,
+        "gemiddeld": 0.31836
+      },
+      "koop": {
+        "plaatsen": 31,
+        "gemiddeld": 0.13484
+      },
+      "herstart": {
+        "plaatsen": 5,
+        "gemiddeld": -0.08136
+      }
+    },
+    "zonder": {
+      "vrij": {
+        "clubjaren": 79,
+        "spelers": 136,
+        "volledig": 75,
+        "zelfde_vijfsterkte": 15,
+        "sterkere_vijf": 60,
+        "jaarwinst_weg": 18,
+        "jaarwinst": 71
+      },
+      "voorcontract": {
+        "clubjaren": 51,
+        "spelers": 72,
+        "volledig": 51,
+        "zelfde_vijfsterkte": 4,
+        "sterkere_vijf": 47,
+        "jaarwinst_weg": 6,
+        "jaarwinst": 47
+      },
+      "koop": {
+        "clubjaren": 54,
+        "spelers": 73,
+        "volledig": 52,
+        "zelfde_vijfsterkte": 28,
+        "sterkere_vijf": 24,
+        "jaarwinst_weg": 5,
+        "jaarwinst": 43
+      }
+    }
+  },
+  "per_jaar": [
+    {
+      "mogelijk": 272,
+      "meetbaar": 271,
+      "gestegen": 215,
+      "gedaald": 41,
+      "groei": 0.8738,
+      "wissels": 264,
+      "ook_gebleven": 191,
+      "duurder": 192,
+      "duurder_zonder_stijging": 16,
+      "bronnen": {
+        "blijver": {
+          "plaatsen": 1091,
+          "gemiddeld": 0.20517
+        },
+        "bank": {
+          "plaatsen": 27,
+          "gemiddeld": -0.08524
+        },
+        "jeugd": {
+          "plaatsen": 19,
+          "gemiddeld": 0.04391
+        },
+        "andere_opleiding": {
+          "plaatsen": 70,
+          "gemiddeld": 0.25018
+        },
+        "vrij": {
+          "plaatsen": 43,
+          "gemiddeld": 0.15025
+        },
+        "voorcontract": {
+          "plaatsen": 54,
+          "gemiddeld": 0.18524
+        },
+        "koop": {
+          "plaatsen": 51,
+          "gemiddeld": 0.12429
+        },
+        "herstart": {
+          "plaatsen": 0,
+          "gemiddeld": 0.0
+        }
+      },
+      "zonder": {
+        "vrij": {
+          "clubjaren": 66,
+          "spelers": 76,
+          "volledig": 66,
+          "zelfde_vijfsterkte": 27,
+          "sterkere_vijf": 39,
+          "jaarwinst_weg": 10,
+          "jaarwinst": 54
+        },
+        "voorcontract": {
+          "clubjaren": 72,
+          "spelers": 85,
+          "volledig": 72,
+          "zelfde_vijfsterkte": 24,
+          "sterkere_vijf": 48,
+          "jaarwinst_weg": 12,
+          "jaarwinst": 63
+        },
+        "koop": {
+          "clubjaren": 132,
+          "spelers": 180,
+          "volledig": 131,
+          "zelfde_vijfsterkte": 89,
+          "sterkere_vijf": 42,
+          "jaarwinst_weg": 8,
+          "jaarwinst": 107
+        }
+      }
+    },
+    {
+      "mogelijk": 272,
+      "meetbaar": 268,
+      "gestegen": 192,
+      "gedaald": 56,
+      "groei": 0.63209,
+      "wissels": 269,
+      "ook_gebleven": 156,
+      "duurder": 202,
+      "duurder_zonder_stijging": 30,
+      "bronnen": {
+        "blijver": {
+          "plaatsen": 1071,
+          "gemiddeld": 0.19925
+        },
+        "bank": {
+          "plaatsen": 53,
+          "gemiddeld": -0.10578
+        },
+        "jeugd": {
+          "plaatsen": 7,
+          "gemiddeld": 0.01816
+        },
+        "andere_opleiding": {
+          "plaatsen": 31,
+          "gemiddeld": 0.10896
+        },
+        "vrij": {
+          "plaatsen": 31,
+          "gemiddeld": 0.12575
+        },
+        "voorcontract": {
+          "plaatsen": 80,
+          "gemiddeld": 0.21517
+        },
+        "koop": {
+          "plaatsen": 67,
+          "gemiddeld": 0.07058
+        },
+        "herstart": {
+          "plaatsen": 0,
+          "gemiddeld": 0.0
+        }
+      },
+      "zonder": {
+        "vrij": {
+          "clubjaren": 57,
+          "spelers": 79,
+          "volledig": 56,
+          "zelfde_vijfsterkte": 33,
+          "sterkere_vijf": 23,
+          "jaarwinst_weg": 4,
+          "jaarwinst": 42
+        },
+        "voorcontract": {
+          "clubjaren": 95,
+          "spelers": 132,
+          "volledig": 95,
+          "zelfde_vijfsterkte": 29,
+          "sterkere_vijf": 66,
+          "jaarwinst_weg": 25,
+          "jaarwinst": 76
+        },
+        "koop": {
+          "clubjaren": 166,
+          "spelers": 273,
+          "volledig": 165,
+          "zelfde_vijfsterkte": 107,
+          "sterkere_vijf": 58,
+          "jaarwinst_weg": 15,
+          "jaarwinst": 112
+        }
+      }
+    },
+    {
+      "mogelijk": 272,
+      "meetbaar": 267,
+      "gestegen": 177,
+      "gedaald": 72,
+      "groei": 0.41199,
+      "wissels": 337,
+      "ook_gebleven": 143,
+      "duurder": 183,
+      "duurder_zonder_stijging": 34,
+      "bronnen": {
+        "blijver": {
+          "plaatsen": 998,
+          "gemiddeld": 0.12959
+        },
+        "bank": {
+          "plaatsen": 70,
+          "gemiddeld": -0.20256
+        },
+        "jeugd": {
+          "plaatsen": 9,
+          "gemiddeld": 0.04045
+        },
+        "andere_opleiding": {
+          "plaatsen": 18,
+          "gemiddeld": 0.06866
+        },
+        "vrij": {
+          "plaatsen": 33,
+          "gemiddeld": 0.06679
+        },
+        "voorcontract": {
+          "plaatsen": 119,
+          "gemiddeld": 0.28901
+        },
+        "koop": {
+          "plaatsen": 88,
+          "gemiddeld": 0.02004
+        },
+        "herstart": {
+          "plaatsen": 0,
+          "gemiddeld": 0.0
+        }
+      },
+      "zonder": {
+        "vrij": {
+          "clubjaren": 89,
+          "spelers": 123,
+          "volledig": 89,
+          "zelfde_vijfsterkte": 62,
+          "sterkere_vijf": 27,
+          "jaarwinst_weg": 6,
+          "jaarwinst": 66
+        },
+        "voorcontract": {
+          "clubjaren": 122,
+          "spelers": 167,
+          "volledig": 122,
+          "zelfde_vijfsterkte": 22,
+          "sterkere_vijf": 100,
+          "jaarwinst_weg": 31,
+          "jaarwinst": 96
+        },
+        "koop": {
+          "clubjaren": 161,
+          "spelers": 281,
+          "volledig": 159,
+          "zelfde_vijfsterkte": 92,
+          "sterkere_vijf": 67,
+          "jaarwinst_weg": 15,
+          "jaarwinst": 98
+        }
+      }
+    },
+    {
+      "mogelijk": 272,
+      "meetbaar": 267,
+      "gestegen": 153,
+      "gedaald": 93,
+      "groei": 0.19625,
+      "wissels": 347,
+      "ook_gebleven": 143,
+      "duurder": 153,
+      "duurder_zonder_stijging": 30,
+      "bronnen": {
+        "blijver": {
+          "plaatsen": 988,
+          "gemiddeld": 0.09738
+        },
+        "bank": {
+          "plaatsen": 79,
+          "gemiddeld": -0.23933
+        },
+        "jeugd": {
+          "plaatsen": 6,
+          "gemiddeld": 0.00087
+        },
+        "andere_opleiding": {
+          "plaatsen": 23,
+          "gemiddeld": 0.0611
+        },
+        "vrij": {
+          "plaatsen": 60,
+          "gemiddeld": 0.10893
+        },
+        "voorcontract": {
+          "plaatsen": 109,
+          "gemiddeld": 0.20628
+        },
+        "koop": {
+          "plaatsen": 65,
+          "gemiddeld": 0.01496
+        },
+        "herstart": {
+          "plaatsen": 5,
+          "gemiddeld": -0.05393
+        }
+      },
+      "zonder": {
+        "vrij": {
+          "clubjaren": 112,
+          "spelers": 171,
+          "volledig": 109,
+          "zelfde_vijfsterkte": 66,
+          "sterkere_vijf": 43,
+          "jaarwinst_weg": 9,
+          "jaarwinst": 66
+        },
+        "voorcontract": {
+          "clubjaren": 112,
+          "spelers": 156,
+          "volledig": 111,
+          "zelfde_vijfsterkte": 27,
+          "sterkere_vijf": 84,
+          "jaarwinst_weg": 21,
+          "jaarwinst": 75
+        },
+        "koop": {
+          "clubjaren": 135,
+          "spelers": 220,
+          "volledig": 132,
+          "zelfde_vijfsterkte": 78,
+          "sterkere_vijf": 54,
+          "jaarwinst_weg": 10,
+          "jaarwinst": 72
+        }
+      }
+    },
+    {
+      "mogelijk": 272,
+      "meetbaar": 264,
+      "gestegen": 158,
+      "gedaald": 93,
+      "groei": 0.27955,
+      "wissels": 311,
+      "ook_gebleven": 135,
+      "duurder": 150,
+      "duurder_zonder_stijging": 33,
+      "bronnen": {
+        "blijver": {
+          "plaatsen": 1009,
+          "gemiddeld": 0.09545
+        },
+        "bank": {
+          "plaatsen": 65,
+          "gemiddeld": -0.22576
+        },
+        "jeugd": {
+          "plaatsen": 8,
+          "gemiddeld": 0.00669
+        },
+        "andere_opleiding": {
+          "plaatsen": 20,
+          "gemiddeld": 0.0303
+        },
+        "vrij": {
+          "plaatsen": 61,
+          "gemiddeld": 0.10676
+        },
+        "voorcontract": {
+          "plaatsen": 98,
+          "gemiddeld": 0.23655
+        },
+        "koop": {
+          "plaatsen": 59,
+          "gemiddeld": 0.02955
+        },
+        "herstart": {
+          "plaatsen": 0,
+          "gemiddeld": 0.0
+        }
+      },
+      "zonder": {
+        "vrij": {
+          "clubjaren": 127,
+          "spelers": 212,
+          "volledig": 124,
+          "zelfde_vijfsterkte": 78,
+          "sterkere_vijf": 46,
+          "jaarwinst_weg": 12,
+          "jaarwinst": 77
+        },
+        "voorcontract": {
+          "clubjaren": 107,
+          "spelers": 136,
+          "volledig": 107,
+          "zelfde_vijfsterkte": 23,
+          "sterkere_vijf": 84,
+          "jaarwinst_weg": 24,
+          "jaarwinst": 76
+        },
+        "koop": {
+          "clubjaren": 125,
+          "spelers": 198,
+          "volledig": 125,
+          "zelfde_vijfsterkte": 75,
+          "sterkere_vijf": 50,
+          "jaarwinst_weg": 13,
+          "jaarwinst": 72
+        }
+      }
+    },
+    {
+      "mogelijk": 272,
+      "meetbaar": 260,
+      "gestegen": 145,
+      "gedaald": 90,
+      "groei": 0.17308,
+      "wissels": 322,
+      "ook_gebleven": 135,
+      "duurder": 135,
+      "duurder_zonder_stijging": 26,
+      "bronnen": {
+        "blijver": {
+          "plaatsen": 978,
+          "gemiddeld": 0.07077
+        },
+        "bank": {
+          "plaatsen": 69,
+          "gemiddeld": -0.26327
+        },
+        "jeugd": {
+          "plaatsen": 9,
+          "gemiddeld": 0.00801
+        },
+        "andere_opleiding": {
+          "plaatsen": 25,
+          "gemiddeld": 0.05485
+        },
+        "vrij": {
+          "plaatsen": 69,
+          "gemiddeld": 0.09694
+        },
+        "voorcontract": {
+          "plaatsen": 88,
+          "gemiddeld": 0.14995
+        },
+        "koop": {
+          "plaatsen": 62,
+          "gemiddeld": 0.05583
+        },
+        "herstart": {
+          "plaatsen": 0,
+          "gemiddeld": 0.0
+        }
+      },
+      "zonder": {
+        "vrij": {
+          "clubjaren": 116,
+          "spelers": 181,
+          "volledig": 114,
+          "zelfde_vijfsterkte": 63,
+          "sterkere_vijf": 51,
+          "jaarwinst_weg": 16,
+          "jaarwinst": 75
+        },
+        "voorcontract": {
+          "clubjaren": 103,
+          "spelers": 128,
+          "volledig": 103,
+          "zelfde_vijfsterkte": 28,
+          "sterkere_vijf": 75,
+          "jaarwinst_weg": 30,
+          "jaarwinst": 71
+        },
+        "koop": {
+          "clubjaren": 117,
+          "spelers": 191,
+          "volledig": 116,
+          "zelfde_vijfsterkte": 66,
+          "sterkere_vijf": 50,
+          "jaarwinst_weg": 10,
+          "jaarwinst": 65
+        }
+      }
+    },
+    {
+      "mogelijk": 272,
+      "meetbaar": 256,
+      "gestegen": 140,
+      "gedaald": 87,
+      "groei": 0.34531,
+      "wissels": 327,
+      "ook_gebleven": 151,
+      "duurder": 135,
+      "duurder_zonder_stijging": 35,
+      "bronnen": {
+        "blijver": {
+          "plaatsen": 953,
+          "gemiddeld": 0.05078
+        },
+        "bank": {
+          "plaatsen": 75,
+          "gemiddeld": -0.21198
+        },
+        "jeugd": {
+          "plaatsen": 2,
+          "gemiddeld": -0.00859
+        },
+        "andere_opleiding": {
+          "plaatsen": 16,
+          "gemiddeld": 0.05042
+        },
+        "vrij": {
+          "plaatsen": 69,
+          "gemiddeld": 0.23211
+        },
+        "voorcontract": {
+          "plaatsen": 104,
+          "gemiddeld": 0.24983
+        },
+        "koop": {
+          "plaatsen": 61,
+          "gemiddeld": -0.01725
+        },
+        "herstart": {
+          "plaatsen": 0,
+          "gemiddeld": 0.0
+        }
+      },
+      "zonder": {
+        "vrij": {
+          "clubjaren": 111,
+          "spelers": 202,
+          "volledig": 106,
+          "zelfde_vijfsterkte": 67,
+          "sterkere_vijf": 39,
+          "jaarwinst_weg": 13,
+          "jaarwinst": 64
+        },
+        "voorcontract": {
+          "clubjaren": 105,
+          "spelers": 134,
+          "volledig": 104,
+          "zelfde_vijfsterkte": 21,
+          "sterkere_vijf": 83,
+          "jaarwinst_weg": 30,
+          "jaarwinst": 71
+        },
+        "koop": {
+          "clubjaren": 114,
+          "spelers": 203,
+          "volledig": 111,
+          "zelfde_vijfsterkte": 66,
+          "sterkere_vijf": 45,
+          "jaarwinst_weg": 12,
+          "jaarwinst": 56
+        }
+      }
+    },
+    {
+      "mogelijk": 272,
+      "meetbaar": 258,
+      "gestegen": 122,
+      "gedaald": 110,
+      "groei": -0.03798,
+      "wissels": 295,
+      "ook_gebleven": 117,
+      "duurder": 126,
+      "duurder_zonder_stijging": 30,
+      "bronnen": {
+        "blijver": {
+          "plaatsen": 995,
+          "gemiddeld": 0.02016
+        },
+        "bank": {
+          "plaatsen": 78,
+          "gemiddeld": -0.31298
+        },
+        "jeugd": {
+          "plaatsen": 5,
+          "gemiddeld": -0.00039
+        },
+        "andere_opleiding": {
+          "plaatsen": 18,
+          "gemiddeld": 0.04127
+        },
+        "vrij": {
+          "plaatsen": 68,
+          "gemiddeld": 0.12742
+        },
+        "voorcontract": {
+          "plaatsen": 75,
+          "gemiddeld": 0.12835
+        },
+        "koop": {
+          "plaatsen": 51,
+          "gemiddeld": -0.0418
+        },
+        "herstart": {
+          "plaatsen": 0,
+          "gemiddeld": 0.0
+        }
+      },
+      "zonder": {
+        "vrij": {
+          "clubjaren": 132,
+          "spelers": 225,
+          "volledig": 130,
+          "zelfde_vijfsterkte": 82,
+          "sterkere_vijf": 48,
+          "jaarwinst_weg": 12,
+          "jaarwinst": 71
+        },
+        "voorcontract": {
+          "clubjaren": 91,
+          "spelers": 122,
+          "volledig": 91,
+          "zelfde_vijfsterkte": 23,
+          "sterkere_vijf": 68,
+          "jaarwinst_weg": 19,
+          "jaarwinst": 56
+        },
+        "koop": {
+          "clubjaren": 113,
+          "spelers": 180,
+          "volledig": 113,
+          "zelfde_vijfsterkte": 72,
+          "sterkere_vijf": 41,
+          "jaarwinst_weg": 5,
+          "jaarwinst": 59
+        }
+      }
+    },
+    {
+      "mogelijk": 272,
+      "meetbaar": 264,
+      "gestegen": 137,
+      "gedaald": 106,
+      "groei": 0.11667,
+      "wissels": 314,
+      "ook_gebleven": 111,
+      "duurder": 138,
+      "duurder_zonder_stijging": 27,
+      "bronnen": {
+        "blijver": {
+          "plaatsen": 1006,
+          "gemiddeld": 0.0553
+        },
+        "bank": {
+          "plaatsen": 70,
+          "gemiddeld": -0.32746
+        },
+        "jeugd": {
+          "plaatsen": 7,
+          "gemiddeld": -0.01477
+        },
+        "andere_opleiding": {
+          "plaatsen": 13,
+          "gemiddeld": 0.0453
+        },
+        "vrij": {
+          "plaatsen": 81,
+          "gemiddeld": 0.32865
+        },
+        "voorcontract": {
+          "plaatsen": 78,
+          "gemiddeld": 0.10187
+        },
+        "koop": {
+          "plaatsen": 60,
+          "gemiddeld": -0.00859
+        },
+        "herstart": {
+          "plaatsen": 5,
+          "gemiddeld": -0.06364
+        }
+      },
+      "zonder": {
+        "vrij": {
+          "clubjaren": 125,
+          "spelers": 227,
+          "volledig": 121,
+          "zelfde_vijfsterkte": 70,
+          "sterkere_vijf": 51,
+          "jaarwinst_weg": 18,
+          "jaarwinst": 74
+        },
+        "voorcontract": {
+          "clubjaren": 91,
+          "spelers": 112,
+          "volledig": 91,
+          "zelfde_vijfsterkte": 20,
+          "sterkere_vijf": 71,
+          "jaarwinst_weg": 23,
+          "jaarwinst": 63
+        },
+        "koop": {
+          "clubjaren": 122,
+          "spelers": 231,
+          "volledig": 120,
+          "zelfde_vijfsterkte": 73,
+          "sterkere_vijf": 47,
+          "jaarwinst_weg": 11,
+          "jaarwinst": 57
+        }
+      }
+    },
+    {
+      "mogelijk": 272,
+      "meetbaar": 262,
+      "gestegen": 126,
+      "gedaald": 104,
+      "groei": 0.22977,
+      "wissels": 337,
+      "ook_gebleven": 123,
+      "duurder": 140,
+      "duurder_zonder_stijging": 43,
+      "bronnen": {
+        "blijver": {
+          "plaatsen": 973,
+          "gemiddeld": -0.01145
+        },
+        "bank": {
+          "plaatsen": 77,
+          "gemiddeld": -0.27061
+        },
+        "jeugd": {
+          "plaatsen": 8,
+          "gemiddeld": 0.01539
+        },
+        "andere_opleiding": {
+          "plaatsen": 25,
+          "gemiddeld": 0.04553
+        },
+        "vrij": {
+          "plaatsen": 86,
+          "gemiddeld": 0.30204
+        },
+        "voorcontract": {
+          "plaatsen": 87,
+          "gemiddeld": 0.22475
+        },
+        "koop": {
+          "plaatsen": 49,
+          "gemiddeld": 0.01954
+        },
+        "herstart": {
+          "plaatsen": 5,
+          "gemiddeld": -0.09542
+        }
+      },
+      "zonder": {
+        "vrij": {
+          "clubjaren": 119,
+          "spelers": 229,
+          "volledig": 112,
+          "zelfde_vijfsterkte": 64,
+          "sterkere_vijf": 48,
+          "jaarwinst_weg": 15,
+          "jaarwinst": 72
+        },
+        "voorcontract": {
+          "clubjaren": 96,
+          "spelers": 134,
+          "volledig": 96,
+          "zelfde_vijfsterkte": 23,
+          "sterkere_vijf": 73,
+          "jaarwinst_weg": 26,
+          "jaarwinst": 62
+        },
+        "koop": {
+          "clubjaren": 116,
+          "spelers": 188,
+          "volledig": 115,
+          "zelfde_vijfsterkte": 77,
+          "sterkere_vijf": 38,
+          "jaarwinst_weg": 8,
+          "jaarwinst": 53
+        }
+      }
+    }
+  ],
+  "eerste_clubs": [
+    {
+      "club": "c19",
+      "naam": "FC Volendam",
+      "jaar": 1,
+      "start": 53.6,
+      "eind": 59.0,
+      "aantal": [
+        10,
+        11
+      ],
+      "jaarloon": [
+        425724,
+        757016
+      ],
+      "verschil": 5.4,
+      "verdrongen": 3,
+      "gebleven": 2,
+      "buiten_vijf": [
+        [
+          "p1wu4snp-8",
+          52,
+          true
+        ],
+        [
+          "p1xy37fl-4",
+          52,
+          false
+        ],
+        [
+          "p1yi2etj-2",
+          53,
+          true
+        ]
+      ],
+      "weekloon_reserves": {
+        "p1wu4snp-8": 872,
+        "p1yi2etj-2": 946
+      },
+      "behouden": [
+        [
+          "p1y82t4k-3",
+          56,
+          56
+        ],
+        [
+          "pxk8d-0",
+          55,
+          55
+        ]
+      ],
+      "nieuw": [
+        [
+          "p1q7s5tn-0",
+          "Rodrigo Correa",
+          "vrij",
+          56,
+          1158
+        ],
+        [
+          "p1v6380s-4",
+          "Riechedly Floranus",
+          "andere_opleiding",
+          63,
+          2591
+        ],
+        [
+          "p49qk7r-0",
+          "Gonzalo Iglesias",
+          "andere_opleiding",
+          65,
+          3419
+        ]
+      ],
+      "koopsommen": {},
+      "weglaten": {
+        "vrij": 58.4,
+        "voorcontract": 59.0,
+        "koop": 59.0
+      },
+      "bijdrage": {
+        "andere_opleiding": 4.66667,
+        "blijver": 0.0,
+        "vrij": 0.73333
+      },
+      "minuten": {
+        "p1q7s5tn-0": 1313.0,
+        "p1v6380s-4": 1440,
+        "p49qk7r-0": 1170
+      },
+      "minuten_reserves": {
+        "p1wu4snp-8": 32.6,
+        "p1yi2etj-2": 0
+      }
+    },
+    {
+      "club": "c22",
+      "naam": "Willem II",
+      "jaar": 1,
+      "start": 52.8,
+      "eind": 54.8,
+      "aantal": [
+        10,
+        10
+      ],
+      "jaarloon": [
+        361972,
+        442000
+      ],
+      "verschil": 2.0,
+      "verdrongen": 1,
+      "gebleven": 1,
+      "buiten_vijf": [
+        [
+          "py6udt7-4",
+          51,
+          true
+        ]
+      ],
+      "weekloon_reserves": {
+        "py6udt7-4": 712
+      },
+      "behouden": [
+        [
+          "pxwus48-5",
+          51,
+          52
+        ],
+        [
+          "pz0t6w4-1",
+          55,
+          58
+        ],
+        [
+          "pzksea2-3",
+          54,
+          55
+        ],
+        [
+          "pzurzz1-2",
+          53,
+          54
+        ]
+      ],
+      "nieuw": [
+        [
+          "p1alqqob-5",
+          "Lee Jin-su",
+          "voorcontract",
+          55,
+          1408
+        ]
+      ],
+      "koopsommen": {},
+      "weglaten": {
+        "vrij": 54.8,
+        "voorcontract": 54.0,
+        "koop": 54.8
+      },
+      "bijdrage": {
+        "blijver": 1.2,
+        "voorcontract": 0.8
+      },
+      "minuten": {
+        "p1alqqob-5": 1414.8
+      },
+      "minuten_reserves": {
+        "py6udt7-4": 535.0
+      }
+    },
+    {
+      "club": "c23",
+      "naam": "Roda JC Kerkrade",
+      "jaar": 1,
+      "start": 54.8,
+      "eind": 56.2,
+      "aantal": [
+        8,
+        9
+      ],
+      "jaarloon": [
+        363740,
+        439348
+      ],
+      "verschil": 1.4,
+      "verdrongen": 1,
+      "gebleven": 1,
+      "buiten_vijf": [
+        [
+          "p130ctxw-4",
+          50,
+          true
+        ]
+      ],
+      "weekloon_reserves": {
+        "p130ctxw-4": 694
+      },
+      "behouden": [
+        [
+          "p11wef60-0",
+          56,
+          56
+        ],
+        [
+          "p126e0uz-1",
+          57,
+          59
+        ],
+        [
+          "p12gdmjy-2",
+          55,
+          55
+        ],
+        [
+          "p12qd88x-3",
+          56,
+          57
+        ]
+      ],
+      "nieuw": [
+        [
+          "p1d2ns12-6",
+          "Adrián Zubimendi",
+          "vrij",
+          54,
+          1082
+        ]
+      ],
+      "koopsommen": {},
+      "weglaten": {
+        "vrij": 56.2,
+        "voorcontract": 56.2,
+        "koop": 56.2
+      },
+      "bijdrage": {
+        "blijver": 0.6,
+        "vrij": 0.8
+      },
+      "minuten": {
+        "p1d2ns12-6": 1131.8
+      },
+      "minuten_reserves": {
+        "p130ctxw-4": 0
+      }
+    },
+    {
+      "club": "c24",
+      "naam": "De Graafschap",
+      "jaar": 1,
+      "start": 50.2,
+      "eind": 51.4,
+      "aantal": [
+        9,
+        12
+      ],
+      "jaarloon": [
+        254956,
+        348452
+      ],
+      "verschil": 1.2,
+      "verdrongen": 3,
+      "gebleven": 3,
+      "buiten_vijf": [
+        [
+          "p1ro3rrt-8",
+          49,
+          true
+        ],
+        [
+          "p1t21s8o-3",
+          50,
+          true
+        ],
+        [
+          "p1tc1dxn-2",
+          49,
+          true
+        ]
+      ],
+      "weekloon_reserves": {
+        "p1ro3rrt-8": 613,
+        "p1t21s8o-3": 684,
+        "p1tc1dxn-2": 544
+      },
+      "behouden": [
+        [
+          "p1tm0zmm-1",
+          53,
+          52
+        ],
+        [
+          "p1uzz03h-4",
+          50,
+          51
+        ]
+      ],
+      "nieuw": [
+        [
+          "p197d0mz-6",
+          "Lars Janssen",
+          "koop",
+          51,
+          780
+        ],
+        [
+          "p1m3d8uu-5",
+          "Habib Jakobs",
+          "vrij",
+          52,
+          736
+        ],
+        [
+          "pa6jeph-5",
+          "Hayato Suzuki",
+          "voorcontract",
+          51,
+          767
+        ]
+      ],
+      "koopsommen": {
+        "p197d0mz-6": 188000
+      },
+      "weglaten": {
+        "vrij": 51.0,
+        "voorcontract": 51.2,
+        "koop": 51.2
+      },
+      "bijdrage": {
+        "blijver": 0.0,
+        "koop": 0.33333,
+        "voorcontract": 0.33333,
+        "vrij": 0.53333
+      },
+      "minuten": {
+        "p197d0mz-6": 1083.4,
+        "p1m3d8uu-5": 1125,
+        "pa6jeph-5": 828.1
+      },
+      "minuten_reserves": {
+        "p1ro3rrt-8": 323.1,
+        "p1t21s8o-3": 598.9,
+        "p1tc1dxn-2": 549.8
+      }
+    },
+    {
+      "club": "c25",
+      "naam": "FC Emmen",
+      "jaar": 1,
+      "start": 49.0,
+      "eind": 50.6,
+      "aantal": [
+        10,
+        9
+      ],
+      "jaarloon": [
+        224796,
+        275756
+      ],
+      "verschil": 1.6,
+      "verdrongen": 2,
+      "gebleven": 2,
+      "buiten_vijf": [
+        [
+          "p1x38mi-0",
+          46,
+          true
+        ],
+        [
+          "p272ubh-1",
+          47,
+          true
+        ]
+      ],
+      "weekloon_reserves": {
+        "p1x38mi-0": 529,
+        "p272ubh-1": 450
+      },
+      "behouden": [
+        [
+          "p1d418k-2",
+          51,
+          51
+        ],
+        [
+          "p1n3mxj-3",
+          51,
+          51
+        ],
+        [
+          "pt4tum-4",
+          50,
+          50
+        ]
+      ],
+      "nieuw": [
+        [
+          "p1ewmgnj-3",
+          "Melle de Graaf",
+          "jeugd",
+          48,
+          511
+        ],
+        [
+          "p7la3zr-0",
+          "Sander van der Linden",
+          "andere_opleiding",
+          53,
+          902
+        ]
+      ],
+      "koopsommen": {},
+      "weglaten": {
+        "vrij": 50.6,
+        "voorcontract": 50.6,
+        "koop": 50.6
+      },
+      "bijdrage": {
+        "andere_opleiding": 1.3,
+        "blijver": 0.0,
+        "jeugd": 0.3
+      },
+      "minuten": {
+        "p1ewmgnj-3": 157.1,
+        "p7la3zr-0": 1344.3
+      },
+      "minuten_reserves": {
+        "p1x38mi-0": 47.3,
+        "p272ubh-1": 22.7
+      }
+    },
+    {
+      "club": "c26",
+      "naam": "Vitesse",
+      "jaar": 1,
+      "start": 47.6,
+      "eind": 46.8,
+      "aantal": [
+        8,
+        8
+      ],
+      "jaarloon": [
+        181896,
+        123812
+      ],
+      "verschil": -0.8,
+      "verdrongen": 1,
+      "gebleven": 0,
+      "buiten_vijf": [
+        [
+          "pjwy8p3-4",
+          46,
+          false
+        ]
+      ],
+      "weekloon_reserves": {},
+      "behouden": [
+        [
+          "pij0888-1",
+          48,
+          48
+        ],
+        [
+          "pisztx7-0",
+          53,
+          53
+        ],
+        [
+          "pj2zfm6-3",
+          47,
+          47
+        ],
+        [
+          "pjcz1b5-2",
+          44,
+          44
+        ]
+      ],
+      "nieuw": [
+        [
+          "pjmyn04-5",
+          "Luuk van der Linden",
+          "bank",
+          42,
+          176
+        ]
+      ],
+      "koopsommen": {},
+      "weglaten": {
+        "vrij": 46.8,
+        "voorcontract": 46.8,
+        "koop": 46.8
+      },
+      "bijdrage": {
+        "bank": -0.8,
+        "blijver": 0.0
+      },
+      "minuten": {
+        "pjmyn04-5": 270
+      },
+      "minuten_reserves": {}
+    },
+    {
+      "club": "c27",
+      "naam": "FC Den Bosch",
+      "jaar": 1,
+      "start": 51.0,
+      "eind": 51.6,
+      "aantal": [
+        7,
+        12
+      ],
+      "jaarloon": [
+        235716,
+        344708
+      ],
+      "verschil": 0.6,
+      "verdrongen": 1,
+      "gebleven": 1,
+      "buiten_vijf": [
+        [
+          "plnpyoy-2",
+          49,
+          true
+        ]
+      ],
+      "weekloon_reserves": {
+        "plnpyoy-2": 638
+      },
+      "behouden": [
+        [
+          "pjzscj4-4",
+          54,
+          54
+        ],
+        [
+          "pl3qrb0-0",
+          48,
+          50
+        ],
+        [
+          "pldqczz-1",
+          51,
+          50
+        ],
+        [
+          "plxpkdx-3",
+          53,
+          53
+        ]
+      ],
+      "nieuw": [
+        [
+          "p1wk56yq-9",
+          "Mats Dijkstra",
+          "voorcontract",
+          51,
+          638
+        ]
+      ],
+      "koopsommen": {},
+      "weglaten": {
+        "vrij": 51.6,
+        "voorcontract": 51.2,
+        "koop": 51.6
+      },
+      "bijdrage": {
+        "blijver": 0.2,
+        "voorcontract": 0.4
+      },
+      "minuten": {
+        "p1wk56yq-9": 1260
+      },
+      "minuten_reserves": {
+        "plnpyoy-2": 240.6
+      }
+    },
+    {
+      "club": "c28",
+      "naam": "VVV-Venlo",
+      "jaar": 1,
+      "start": 48.2,
+      "eind": 50.8,
+      "aantal": [
+        10,
+        10
+      ],
+      "jaarloon": [
+        189852,
+        240760
+      ],
+      "verschil": 2.6,
+      "verdrongen": 1,
+      "gebleven": 1,
+      "buiten_vijf": [
+        [
+          "pyxm8v0-3",
+          45,
+          true
+        ]
+      ],
+      "weekloon_reserves": {
+        "pyxm8v0-3": 439
+      },
+      "behouden": [
+        [
+          "pynmn61-4",
+          48,
+          49
+        ],
+        [
+          "pz7lujz-2",
+          47,
+          47
+        ],
+        [
+          "pzhlg8y-1",
+          50,
+          50
+        ],
+        [
+          "pzrl1xx-0",
+          51,
+          52
+        ]
+      ],
+      "nieuw": [
+        [
+          "p18wjpgo-4",
+          "Boaz Willems",
+          "jeugd",
+          56,
+          1090
+        ]
+      ],
+      "koopsommen": {},
+      "weglaten": {
+        "vrij": 50.8,
+        "voorcontract": 50.8,
+        "koop": 50.8
+      },
+      "bijdrage": {
+        "blijver": 0.4,
+        "jeugd": 2.2
+      },
+      "minuten": {
+        "p18wjpgo-4": 1470
+      },
+      "minuten_reserves": {
+        "pyxm8v0-3": 0
+      }
+    },
+    {
+      "club": "c29",
+      "naam": "FC Dordrecht",
+      "jaar": 1,
+      "start": 49.4,
+      "eind": 55.8,
+      "aantal": [
+        9,
+        11
+      ],
+      "jaarloon": [
+        232492,
+        450892
+      ],
+      "verschil": 6.4,
+      "verdrongen": 4,
+      "gebleven": 4,
+      "buiten_vijf": [
+        [
+          "p15xezfs-2",
+          45,
+          true
+        ],
+        [
+          "p167el4r-3",
+          43,
+          true
+        ],
+        [
+          "p16rdsip-1",
+          47,
+          true
+        ],
+        [
+          "p17lcllm-4",
+          52,
+          true
+        ]
+      ],
+      "weekloon_reserves": {
+        "p15xezfs-2": 400,
+        "p167el4r-3": 282,
+        "p16rdsip-1": 497,
+        "p17lcllm-4": 859
+      },
+      "behouden": [
+        [
+          "p16he6tq-0",
+          60,
+          60
+        ]
+      ],
+      "nieuw": [
+        [
+          "p1anim9s-5",
+          "Luuk van Leeuwen",
+          "voorcontract",
+          53,
+          1052
+        ],
+        [
+          "p2i7vxi-1",
+          "Jan Fischer",
+          "voorcontract",
+          55,
+          1243
+        ],
+        [
+          "p8hrf8m-8",
+          "Mason Davies",
+          "voorcontract",
+          56,
+          1346
+        ],
+        [
+          "pppzfrv-0",
+          "Destiny Ricci",
+          "vrij",
+          55,
+          986
+        ]
+      ],
+      "koopsommen": {},
+      "weglaten": {
+        "vrij": 55.0,
+        "voorcontract": 51.4,
+        "koop": 55.8
+      },
+      "bijdrage": {
+        "blijver": 0.0,
+        "voorcontract": 4.75,
+        "vrij": 1.65
+      },
+      "minuten": {
+        "p1anim9s-5": 144.2,
+        "p2i7vxi-1": 1710,
+        "p8hrf8m-8": 1600.9,
+        "pppzfrv-0": 1669.1
+      },
+      "minuten_reserves": {
+        "p15xezfs-2": 0,
+        "p167el4r-3": 0,
+        "p16rdsip-1": 0,
+        "p17lcllm-4": 11.0
+      }
+    },
+    {
+      "club": "c30",
+      "naam": "TOP Oss",
+      "jaar": 1,
+      "start": 48.6,
+      "eind": 49.4,
+      "aantal": [
+        9,
+        10
+      ],
+      "jaarloon": [
+        185016,
+        229320
+      ],
+      "verschil": 0.8,
+      "verdrongen": 1,
+      "gebleven": 1,
+      "buiten_vijf": [
+        [
+          "pnuyng-0",
+          45,
+          true
+        ]
+      ],
+      "weekloon_reserves": {
+        "pnuyng-0": 355
+      },
+      "behouden": [
+        [
+          "p17u61e-2",
+          47,
+          47
+        ],
+        [
+          "p1htrqd-3",
+          49,
+          48
+        ],
+        [
+          "p1yl0luo-4",
+          51,
+          51
+        ],
+        [
+          "pxukcf-1",
+          51,
+          52
+        ]
+      ],
+      "nieuw": [
+        [
+          "ps79tbr-0",
+          "Máximo Ledesma",
+          "koop",
+          49,
+          551
+        ]
+      ],
+      "koopsommen": {
+        "ps79tbr-0": 141000
+      },
+      "weglaten": {
+        "vrij": 49.4,
+        "voorcontract": 49.4,
+        "koop": 48.6
+      },
+      "bijdrage": {
+        "blijver": 0.0,
+        "koop": 0.8
+      },
+      "minuten": {
+        "ps79tbr-0": 1292.6
+      },
+      "minuten_reserves": {
+        "pnuyng-0": 456.3
+      }
+    },
+    {
+      "club": "c31",
+      "naam": "FC Eindhoven",
+      "jaar": 1,
+      "start": 44.0,
+      "eind": 45.4,
+      "aantal": [
+        8,
+        9
+      ],
+      "jaarloon": [
+        125528,
+        147732
+      ],
+      "verschil": 1.4,
+      "verdrongen": 2,
+      "gebleven": 1,
+      "buiten_vijf": [
+        [
+          "pxt8zr2-3",
+          42,
+          false
+        ],
+        [
+          "pz7707x-6",
+          41,
+          true
+        ]
+      ],
+      "weekloon_reserves": {
+        "pz7707x-6": 250
+      },
+      "behouden": [
+        [
+          "pxj9e23-0",
+          46,
+          47
+        ],
+        [
+          "py38lg1-2",
+          45,
+          46
+        ],
+        [
+          "pyn7stz-4",
+          46,
+          46
+        ]
+      ],
+      "nieuw": [
+        [
+          "p1z0a2qt-9",
+          "Jesse de Vries",
+          "koop",
+          43,
+          331
+        ],
+        [
+          "pqaeq34-3",
+          "Niels van der Heijden",
+          "jeugd",
+          45,
+          314
+        ]
+      ],
+      "koopsommen": {
+        "p1z0a2qt-9": 93000
+      },
+      "weglaten": {
+        "vrij": 45.4,
+        "voorcontract": 45.4,
+        "koop": 45.0
+      },
+      "bijdrage": {
+        "blijver": 0.4,
+        "jeugd": 0.7,
+        "koop": 0.3
+      },
+      "minuten": {
+        "p1z0a2qt-9": 278.5,
+        "pqaeq34-3": 248.3
+      },
+      "minuten_reserves": {
+        "pz7707x-6": 0
+      }
+    },
+    {
+      "club": "c32",
+      "naam": "MVV Maastricht",
+      "jaar": 1,
+      "start": 43.2,
+      "eind": 44.4,
+      "aantal": [
+        9,
+        9
+      ],
+      "jaarloon": [
+        108316,
+        128388
+      ],
+      "verschil": 1.2,
+      "verdrongen": 1,
+      "gebleven": 1,
+      "buiten_vijf": [
+        [
+          "p1f4dhh7-7",
+          41,
+          true
+        ]
+      ],
+      "weekloon_reserves": {
+        "p1f4dhh7-7": 232
+      },
+      "behouden": [
+        [
+          "p1fed366-4",
+          42,
+          43
+        ],
+        [
+          "p1fycak4-2",
+          43,
+          44
+        ],
+        [
+          "p1g8bw93-3",
+          43,
+          43
+        ],
+        [
+          "p1gibhy2-0",
+          47,
+          48
+        ]
+      ],
+      "nieuw": [
+        [
+          "ptjf886-0",
+          "Pape Ndzana",
+          "koop",
+          44,
+          444
+        ]
+      ],
+      "koopsommen": {
+        "ptjf886-0": 56000
+      },
+      "weglaten": {
+        "vrij": 44.4,
+        "voorcontract": 44.4,
+        "koop": 44.0
+      },
+      "bijdrage": {
+        "blijver": 0.6,
+        "koop": 0.6
+      },
+      "minuten": {
+        "ptjf886-0": 1343.6
+      },
+      "minuten_reserves": {
+        "p1f4dhh7-7": 58.7
+      }
+    },
+    {
+      "club": "c33",
+      "naam": "Helmond Sport",
+      "jaar": 1,
+      "start": 40.4,
+      "eind": 42.6,
+      "aantal": [
+        9,
+        12
+      ],
+      "jaarloon": [
+        82628,
+        133640
+      ],
+      "verschil": 2.2,
+      "verdrongen": 2,
+      "gebleven": 2,
+      "buiten_vijf": [
+        [
+          "p18w5la3-2",
+          38,
+          true
+        ],
+        [
+          "p1ak37fx-4",
+          39,
+          true
+        ]
+      ],
+      "weekloon_reserves": {
+        "p18w5la3-2": 171,
+        "p1ak37fx-4": 210
+      },
+      "behouden": [
+        [
+          "p18m5zl4-3",
+          39,
+          39
+        ],
+        [
+          "p19656z2-1",
+          42,
+          42
+        ],
+        [
+          "p19g4so1-0",
+          44,
+          46
+        ]
+      ],
+      "nieuw": [
+        [
+          "pjdqlvk-5",
+          "Carlos Mena",
+          "voorcontract",
+          44,
+          439
+        ],
+        [
+          "pxt8zr2-3",
+          "Florian Brandon",
+          "koop",
+          42,
+          312
+        ]
+      ],
+      "koopsommen": {
+        "pxt8zr2-3": 67000
+      },
+      "weglaten": {
+        "vrij": 42.6,
+        "voorcontract": 41.6,
+        "koop": 42.0
+      },
+      "bijdrage": {
+        "blijver": 0.4,
+        "koop": 0.7,
+        "voorcontract": 1.1
+      },
+      "minuten": {
+        "pjdqlvk-5": 510,
+        "pxt8zr2-3": 437.3
+      },
+      "minuten_reserves": {
+        "p18w5la3-2": 17.3,
+        "p1ak37fx-4": 0
+      }
+    },
+    {
+      "club": "c169",
+      "naam": "Brescia",
+      "jaar": 1,
+      "start": 52.2,
+      "eind": 49.0,
+      "aantal": [
+        8,
+        7
+      ],
+      "jaarloon": [
+        300768,
+        192348
+      ],
+      "verschil": -3.2,
+      "verdrongen": 3,
+      "gebleven": 0,
+      "buiten_vijf": [
+        [
+          "pr3bejv-4",
+          56,
+          false
+        ],
+        [
+          "prxa7ms-1",
+          53,
+          false
+        ],
+        [
+          "psh9f0q-3",
+          50,
+          false
+        ]
+      ],
+      "weekloon_reserves": {},
+      "behouden": [
+        [
+          "prdb08u-7",
+          49,
+          49
+        ],
+        [
+          "psr90pp-2",
+          53,
+          53
+        ]
+      ],
+      "nieuw": [
+        [
+          "p1bwdo73-6",
+          "Lorenzo Longo",
+          "koop",
+          51,
+          784
+        ],
+        [
+          "p1eajj9t-5",
+          "Brice Lalie",
+          "koop",
+          48,
+          492
+        ],
+        [
+          "ppb7gs5-7",
+          "Pedro Fernandes",
+          "koop",
+          44,
+          329
+        ]
+      ],
+      "koopsommen": {
+        "p1bwdo73-6": 333000,
+        "p1eajj9t-5": 113000,
+        "ppb7gs5-7": 69000
+      },
+      "weglaten": {
+        "vrij": 49.0,
+        "voorcontract": 49.0,
+        "koop": null
+      },
+      "bijdrage": {
+        "blijver": 0.0,
+        "koop": -3.2
+      },
+      "minuten": {
+        "p1bwdo73-6": 115.7,
+        "p1eajj9t-5": 4.3,
+        "ppb7gs5-7": 0
+      },
+      "minuten_reserves": {}
+    },
+    {
+      "club": "c202",
+      "naam": "Bastia",
+      "jaar": 1,
+      "start": 53.4,
+      "eind": 54.4,
+      "aantal": [
+        9,
+        10
+      ],
+      "jaarloon": [
+        321724,
+        394888
+      ],
+      "verschil": 1.0,
+      "verdrongen": 1,
+      "gebleven": 1,
+      "buiten_vijf": [
+        [
+          "p8fyqzt-4",
+          51,
+          true
+        ]
+      ],
+      "weekloon_reserves": {
+        "p8fyqzt-4": 793
+      },
+      "behouden": [
+        [
+          "p8pycos-3",
+          54,
+          54
+        ],
+        [
+          "p8zxydr-2",
+          53,
+          53
+        ],
+        [
+          "p99xk2q-1",
+          56,
+          55
+        ],
+        [
+          "p9jx5rp-0",
+          53,
+          53
+        ]
+      ],
+      "nieuw": [
+        [
+          "p1938c8v-0",
+          "Olivier Kana",
+          "andere_opleiding",
+          57,
+          1367
+        ]
+      ],
+      "koopsommen": {},
+      "weglaten": {
+        "vrij": 54.4,
+        "voorcontract": 54.4,
+        "koop": 54.4
+      },
+      "bijdrage": {
+        "andere_opleiding": 1.2,
+        "blijver": -0.2
+      },
+      "minuten": {
+        "p1938c8v-0": 1380
+      },
+      "minuten_reserves": {
+        "p8fyqzt-4": 0
+      }
+    },
+    {
+      "club": "c203",
+      "naam": "Caen",
+      "jaar": 1,
+      "start": 53.0,
+      "eind": 54.4,
+      "aantal": [
+        7,
+        11
+      ],
+      "jaarloon": [
+        251940,
+        439140
+      ],
+      "verschil": 1.4,
+      "verdrongen": 1,
+      "gebleven": 1,
+      "buiten_vijf": [
+        [
+          "pgw3gqp-1",
+          50,
+          true
+        ]
+      ],
+      "weekloon_reserves": {
+        "pgw3gqp-1": 558
+      },
+      "behouden": [
+        [
+          "pg24nns-2",
+          54,
+          54
+        ],
+        [
+          "pgc49cr-3",
+          53,
+          55
+        ],
+        [
+          "pgm3v1q-0",
+          56,
+          57
+        ],
+        [
+          "phq29tm-4",
+          52,
+          52
+        ]
+      ],
+      "nieuw": [
+        [
+          "p1grz6ck-0",
+          "Jorge Marín",
+          "vrij",
+          54,
+          1087
+        ]
+      ],
+      "koopsommen": {},
+      "weglaten": {
+        "vrij": 54.0,
+        "voorcontract": 54.4,
+        "koop": 54.4
+      },
+      "bijdrage": {
+        "blijver": 0.6,
+        "vrij": 0.8
+      },
+      "minuten": {
+        "p1grz6ck-0": 460.1
+      },
+      "minuten_reserves": {
+        "pgw3gqp-1": 0
+      }
+    },
+    {
+      "club": "c226",
+      "naam": "Eupen",
+      "jaar": 1,
+      "start": 53.6,
+      "eind": 54.0,
+      "aantal": [
+        9,
+        9
+      ],
+      "jaarloon": [
+        357864,
+        410384
+      ],
+      "verschil": 0.4,
+      "verdrongen": 0,
+      "gebleven": 0,
+      "buiten_vijf": [],
+      "weekloon_reserves": {},
+      "behouden": [
+        [
+          "p1eq0u7s-1",
+          51,
+          51
+        ],
+        [
+          "p1f00fwr-0",
+          60,
+          61
+        ],
+        [
+          "p1fa01lq-3",
+          55,
+          56
+        ],
+        [
+          "p1ftz8zo-5",
+          50,
+          49
+        ],
+        [
+          "p1g3yuon-4",
+          52,
+          53
+        ]
+      ],
+      "nieuw": [],
+      "koopsommen": {},
+      "weglaten": {
+        "vrij": 54.0,
+        "voorcontract": 54.0,
+        "koop": 54.0
+      },
+      "bijdrage": {
+        "blijver": 0.4
+      },
+      "minuten": {},
+      "minuten_reserves": {}
+    },
+    {
+      "club": "c227",
+      "naam": "Lierse",
+      "jaar": 1,
+      "start": 51.8,
+      "eind": 53.2,
+      "aantal": [
+        9,
+        9
+      ],
+      "jaarloon": [
+        280956,
+        319644
+      ],
+      "verschil": 1.4,
+      "verdrongen": 1,
+      "gebleven": 1,
+      "buiten_vijf": [
+        [
+          "p1gj6iww-4",
+          46,
+          true
+        ]
+      ],
+      "weekloon_reserves": {
+        "p1gj6iww-4": 403
+      },
+      "behouden": [
+        [
+          "p1hn4xos-0",
+          53,
+          53
+        ],
+        [
+          "p1hx4jdr-1",
+          54,
+          54
+        ],
+        [
+          "p1i7452q-2",
+          51,
+          51
+        ],
+        [
+          "p1ih3qrp-3",
+          55,
+          55
+        ]
+      ],
+      "nieuw": [
+        [
+          "p1x73gv1-3",
+          "Kevin Machado",
+          "andere_opleiding",
+          53,
+          873
+        ]
+      ],
+      "koopsommen": {},
+      "weglaten": {
+        "vrij": 53.2,
+        "voorcontract": 53.2,
+        "koop": 53.2
+      },
+      "bijdrage": {
+        "andere_opleiding": 1.4,
+        "blijver": 0.0
+      },
+      "minuten": {
+        "p1x73gv1-3": 622.3
+      },
+      "minuten_reserves": {
+        "p1gj6iww-4": 0
+      }
+    },
+    {
+      "club": "c228",
+      "naam": "Francs Borains",
+      "jaar": 1,
+      "start": 48.6,
+      "eind": 53.2,
+      "aantal": [
+        7,
+        10
+      ],
+      "jaarloon": [
+        169572,
+        334048
+      ],
+      "verschil": 4.6,
+      "verdrongen": 3,
+      "gebleven": 1,
+      "buiten_vijf": [
+        [
+          "p1v4muuk-3",
+          45,
+          false
+        ],
+        [
+          "p1vemgjj-2",
+          48,
+          true
+        ],
+        [
+          "p1vom28i-1",
+          46,
+          false
+        ]
+      ],
+      "weekloon_reserves": {
+        "p1vemgjj-2": 466
+      },
+      "behouden": [
+        [
+          "p1uun95l-4",
+          50,
+          50
+        ],
+        [
+          "p1vylnxh-0",
+          54,
+          53
+        ]
+      ],
+      "nieuw": [
+        [
+          "p1g109sf-5",
+          "Mehdi Ezzalzouli",
+          "koop",
+          56,
+          1192
+        ],
+        [
+          "p1hpwksb-0",
+          "Kevin Willems",
+          "vrij",
+          51,
+          861
+        ],
+        [
+          "psk7m71-8",
+          "Abdelhamid Hamidi",
+          "voorcontract",
+          56,
+          1165
+        ]
+      ],
+      "koopsommen": {
+        "p1g109sf-5": 381000
+      },
+      "weglaten": {
+        "vrij": 52.6,
+        "voorcontract": 51.8,
+        "koop": 51.8
+      },
+      "bijdrage": {
+        "blijver": -0.2,
+        "koop": 1.93333,
+        "voorcontract": 1.93333,
+        "vrij": 0.93333
+      },
+      "minuten": {
+        "p1g109sf-5": 1438.6,
+        "p1hpwksb-0": 279.5,
+        "psk7m71-8": 1440
+      },
+      "minuten_reserves": {
+        "p1vemgjj-2": 0
+      }
+    },
+    {
+      "club": "c229",
+      "naam": "Lokeren",
+      "jaar": 1,
+      "start": 46.8,
+      "eind": 51.2,
+      "aantal": [
+        9,
+        12
+      ],
+      "jaarloon": [
+        164268,
+        304252
+      ],
+      "verschil": 4.4,
+      "verdrongen": 3,
+      "gebleven": 2,
+      "buiten_vijf": [
+        [
+          "p3fp3ug-2",
+          45,
+          true
+        ],
+        [
+          "p49nwxd-1",
+          45,
+          true
+        ],
+        [
+          "p53mq0a-4",
+          45,
+          false
+        ]
+      ],
+      "weekloon_reserves": {
+        "p3fp3ug-2": 362,
+        "p49nwxd-1": 355
+      },
+      "behouden": [
+        [
+          "p3popjf-3",
+          49,
+          49
+        ],
+        [
+          "p3zob8e-0",
+          50,
+          51
+        ]
+      ],
+      "nieuw": [
+        [
+          "p108719-7",
+          "Fabian Zimmermann",
+          "voorcontract",
+          51,
+          693
+        ],
+        [
+          "p14ha5sc-11",
+          "Faisal Waad",
+          "voorcontract",
+          51,
+          828
+        ],
+        [
+          "pbnu1kc-4",
+          "Riccardo Ferri",
+          "andere_opleiding",
+          54,
+          1083
+        ]
+      ],
+      "koopsommen": {},
+      "weglaten": {
+        "vrij": 51.2,
+        "voorcontract": 49.2,
+        "koop": 51.2
+      },
+      "bijdrage": {
+        "andere_opleiding": 1.8,
+        "blijver": 0.2,
+        "voorcontract": 2.4
+      },
+      "minuten": {
+        "p108719-7": 1547.7,
+        "p14ha5sc-11": 1560,
+        "pbnu1kc-4": 0
+      },
+      "minuten_reserves": {
+        "p3fp3ug-2": 268.6,
+        "p49nwxd-1": 0
+      }
+    },
+    {
+      "club": "c230",
+      "naam": "Virton",
+      "jaar": 1,
+      "start": 48.6,
+      "eind": 50.0,
+      "aantal": [
+        8,
+        9
+      ],
+      "jaarloon": [
+        178308,
+        223808
+      ],
+      "verschil": 1.4,
+      "verdrongen": 1,
+      "gebleven": 1,
+      "buiten_vijf": [
+        [
+          "p1sv2svw-0",
+          47,
+          true
+        ]
+      ],
+      "weekloon_reserves": {
+        "p1sv2svw-0": 477
+      },
+      "behouden": [
+        [
+          "p1rr4e40-4",
+          49,
+          50
+        ],
+        [
+          "p1t52ekv-1",
+          48,
+          48
+        ],
+        [
+          "p1tf209u-2",
+          50,
+          50
+        ],
+        [
+          "p1tp1lyt-3",
+          49,
+          49
+        ]
+      ],
+      "nieuw": [
+        [
+          "p1l776fo-0",
+          "Serge Moutoussamy",
+          "andere_opleiding",
+          53,
+          795
+        ]
+      ],
+      "koopsommen": {},
+      "weglaten": {
+        "vrij": 50.0,
+        "voorcontract": 50.0,
+        "koop": 50.0
+      },
+      "bijdrage": {
+        "andere_opleiding": 1.2,
+        "blijver": 0.2
+      },
+      "minuten": {
+        "p1l776fo-0": 1350
+      },
+      "minuten_reserves": {
+        "p1sv2svw-0": 291.9
+      }
+    },
+    {
+      "club": "c231",
+      "naam": "Seraing",
+      "jaar": 1,
+      "start": 48.8,
+      "eind": 49.0,
+      "aantal": [
+        8,
+        10
+      ],
+      "jaarloon": [
+        205348,
+        228228
+      ],
+      "verschil": 0.2,
+      "verdrongen": 1,
+      "gebleven": 1,
+      "buiten_vijf": [
+        [
+          "p1qac9t4-1",
+          46,
+          true
+        ]
+      ],
+      "weekloon_reserves": {
+        "p1qac9t4-1": 425
+      },
+      "behouden": [
+        [
+          "p1qkbvi3-0",
+          51,
+          52
+        ],
+        [
+          "p1qubh72-3",
+          49,
+          48
+        ],
+        [
+          "p1r4b2w1-2",
+          48,
+          47
+        ],
+        [
+          "p1roaa9z-4",
+          50,
+          49
+        ]
+      ],
+      "nieuw": [
+        [
+          "pp17v36-6",
+          "Ibrahima Samassékou",
+          "koop",
+          49,
+          517
+        ]
+      ],
+      "koopsommen": {
+        "pp17v36-6": 158000
+      },
+      "weglaten": {
+        "vrij": 49.0,
+        "voorcontract": 49.0,
+        "koop": 48.2
+      },
+      "bijdrage": {
+        "blijver": -0.4,
+        "koop": 0.6
+      },
+      "minuten": {
+        "pp17v36-6": 1318.6
+      },
+      "minuten_reserves": {
+        "p1qac9t4-1": 0
+      }
+    },
+    {
+      "club": "c232",
+      "naam": "Heist",
+      "jaar": 1,
+      "start": 45.2,
+      "eind": 49.0,
+      "aantal": [
+        9,
+        10
+      ],
+      "jaarloon": [
+        152620,
+        252512
+      ],
+      "verschil": 3.8,
+      "verdrongen": 3,
+      "gebleven": 3,
+      "buiten_vijf": [
+        [
+          "p194g2tg-2",
+          44,
+          true
+        ],
+        [
+          "p19efoif-3",
+          44,
+          true
+        ],
+        [
+          "p19yevwd-1",
+          43,
+          true
+        ]
+      ],
+      "weekloon_reserves": {
+        "p194g2tg-2": 343,
+        "p19efoif-3": 335,
+        "p19yevwd-1": 268
+      },
+      "behouden": [
+        [
+          "p18kgvfi-4",
+          43,
+          43
+        ],
+        [
+          "p19ofa7e-0",
+          52,
+          51
+        ]
+      ],
+      "nieuw": [
+        [
+          "p1fmw0rw-7",
+          "Francisco",
+          "vrij",
+          50,
+          936
+        ],
+        [
+          "p1vom28i-1",
+          "Théo François",
+          "koop",
+          48,
+          527
+        ],
+        [
+          "p1xy37fl-4",
+          "Roshon Isenia",
+          "voorcontract",
+          53,
+          930
+        ]
+      ],
+      "koopsommen": {
+        "p1vom28i-1": 201000
+      },
+      "weglaten": {
+        "vrij": 47.6,
+        "voorcontract": 47.0,
+        "koop": 48.0
+      },
+      "bijdrage": {
+        "blijver": -0.2,
+        "koop": 0.86667,
+        "voorcontract": 1.86667,
+        "vrij": 1.26667
+      },
+      "minuten": {
+        "p1fmw0rw-7": 1440,
+        "p1vom28i-1": 1440,
+        "p1xy37fl-4": 1440
+      },
+      "minuten_reserves": {
+        "p194g2tg-2": 1440,
+        "p19efoif-3": 0,
+        "p19yevwd-1": 0
+      }
+    },
+    {
+      "club": "c233",
+      "naam": "Tubize",
+      "jaar": 1,
+      "start": 42.6,
+      "eind": 44.2,
+      "aantal": [
+        8,
+        9
+      ],
+      "jaarloon": [
+        102804,
+        116740
+      ],
+      "verschil": 1.6,
+      "verdrongen": 3,
+      "gebleven": 2,
+      "buiten_vijf": [
+        [
+          "p11s9rug-3",
+          43,
+          true
+        ],
+        [
+          "p12c8z8e-1",
+          41,
+          true
+        ],
+        [
+          "p12m8kxd-0",
+          42,
+          false
+        ]
+      ],
+      "weekloon_reserves": {
+        "p11s9rug-3": 266,
+        "p12c8z8e-1": 244
+      },
+      "behouden": [
+        [
+          "p1229djf-2",
+          44,
+          45
+        ],
+        [
+          "p13q6zp9-4",
+          43,
+          43
+        ]
+      ],
+      "nieuw": [
+        [
+          "p1gt64lv-5",
+          "Romain Cools",
+          "koop",
+          42,
+          255
+        ],
+        [
+          "pntya39-0",
+          "Ruben Willems",
+          "vrij",
+          46,
+          345
+        ],
+        [
+          "pwzsqow-4",
+          "Wout Dupont",
+          "jeugd",
+          45,
+          263
+        ]
+      ],
+      "koopsommen": {
+        "p1gt64lv-5": 37000
+      },
+      "weglaten": {
+        "vrij": 43.2,
+        "voorcontract": 44.2,
+        "koop": 44.0
+      },
+      "bijdrage": {
+        "blijver": 0.2,
+        "jeugd": 0.6,
+        "koop": 0.0,
+        "vrij": 0.8
+      },
+      "minuten": {
+        "p1gt64lv-5": 122.1,
+        "pntya39-0": 266.2,
+        "pwzsqow-4": 270
+      },
+      "minuten_reserves": {
+        "p11s9rug-3": 56.5,
+        "p12c8z8e-1": 184.6
+      }
+    },
+    {
+      "club": "c234",
+      "naam": "Knokke",
+      "jaar": 1,
+      "start": 42.6,
+      "eind": 46.0,
+      "aantal": [
+        10,
+        13
+      ],
+      "jaarloon": [
+        108940,
+        177008
+      ],
+      "verschil": 3.4,
+      "verdrongen": 3,
+      "gebleven": 3,
+      "buiten_vijf": [
+        [
+          "pb6lm5q-2",
+          44,
+          true
+        ],
+        [
+          "pbgl7up-3",
+          40,
+          true
+        ],
+        [
+          "pbqktjo-4",
+          38,
+          true
+        ]
+      ],
+      "weekloon_reserves": {
+        "pb6lm5q-2": 205,
+        "pbgl7up-3": 226,
+        "pbqktjo-4": 173
+      },
+      "behouden": [
+        [
+          "pammers-0",
+          46,
+          46
+        ],
+        [
+          "pawm0gr-1",
+          45,
+          47
+        ]
+      ],
+      "nieuw": [
+        [
+          "p2ekoss-1",
+          "Kevin Traoré",
+          "andere_opleiding",
+          46,
+          325
+        ],
+        [
+          "pdkqm3w-8",
+          "André Teixeira",
+          "voorcontract",
+          46,
+          505
+        ],
+        [
+          "pduq7sv-9",
+          "Enner Estupiñán",
+          "voorcontract",
+          45,
+          357
+        ]
+      ],
+      "koopsommen": {},
+      "weglaten": {
+        "vrij": 46.0,
+        "voorcontract": 45.2,
+        "koop": 46.0
+      },
+      "bijdrage": {
+        "andere_opleiding": 1.06667,
+        "blijver": 0.4,
+        "voorcontract": 1.93333
+      },
+      "minuten": {
+        "p2ekoss-1": 1527.3,
+        "pdkqm3w-8": 1435.5,
+        "pduq7sv-9": 812.1
+      },
+      "minuten_reserves": {
+        "pb6lm5q-2": 720.3,
+        "pbgl7up-3": 0,
+        "pbqktjo-4": 0
+      }
+    },
+    {
+      "club": "c235",
+      "naam": "Deinze",
+      "jaar": 1,
+      "start": 39.6,
+      "eind": 41.0,
+      "aantal": [
+        8,
+        11
+      ],
+      "jaarloon": [
+        71708,
+        101920
+      ],
+      "verschil": 1.4,
+      "verdrongen": 2,
+      "gebleven": 2,
+      "buiten_vijf": [
+        [
+          "p771z3y-7",
+          37,
+          true
+        ],
+        [
+          "p8kzzkt-2",
+          39,
+          true
+        ]
+      ],
+      "weekloon_reserves": {
+        "p771z3y-7": 150,
+        "p8kzzkt-2": 173
+      },
+      "behouden": [
+        [
+          "p6x2dez-4",
+          39,
+          40
+        ],
+        [
+          "p7r16hw-1",
+          43,
+          44
+        ],
+        [
+          "p810s6v-0",
+          40,
+          40
+        ]
+      ],
+      "nieuw": [
+        [
+          "p11zhvhp-8",
+          "Thijs van der Meer",
+          "voorcontract",
+          41,
+          228
+        ],
+        [
+          "p17vc7al-5",
+          "Thomas de Boer",
+          "voorcontract",
+          40,
+          225
+        ]
+      ],
+      "koopsommen": {},
+      "weglaten": {
+        "vrij": 41.0,
+        "voorcontract": 40.2,
+        "koop": 41.0
+      },
+      "bijdrage": {
+        "blijver": 0.4,
+        "voorcontract": 1.0
+      },
+      "minuten": {
+        "p11zhvhp-8": 1380,
+        "p17vc7al-5": 703.9
+      },
+      "minuten_reserves": {
+        "p771z3y-7": 0,
+        "p8kzzkt-2": 193.8
+      }
+    },
+    {
+      "club": "c236",
+      "naam": "Oostende",
+      "jaar": 1,
+      "start": 33.8,
+      "eind": 33.4,
+      "aantal": [
+        8,
+        7
+      ],
+      "jaarloon": [
+        40976,
+        37024
+      ],
+      "verschil": -0.4,
+      "verdrongen": 0,
+      "gebleven": 0,
+      "buiten_vijf": [],
+      "weekloon_reserves": {},
+      "behouden": [
+        [
+          "ph82u3k-2",
+          31,
+          31
+        ],
+        [
+          "phi2fsj-3",
+          36,
+          36
+        ],
+        [
+          "phs21hi-0",
+          36,
+          35
+        ],
+        [
+          "pi21n6h-1",
+          37,
+          36
+        ],
+        [
+          "piw0g9e-4",
+          29,
+          29
+        ]
+      ],
+      "nieuw": [],
+      "koopsommen": {},
+      "weglaten": {
+        "vrij": 33.4,
+        "voorcontract": 33.4,
+        "koop": 33.4
+      },
+      "bijdrage": {
+        "blijver": -0.4
+      },
+      "minuten": {},
+      "minuten_reserves": {}
+    },
+    {
+      "club": "c237",
+      "naam": "Roeselare",
+      "jaar": 1,
+      "start": 30.0,
+      "eind": 30.2,
+      "aantal": [
+        7,
+        6
+      ],
+      "jaarloon": [
+        21892,
+        22464
+      ],
+      "verschil": 0.2,
+      "verdrongen": 0,
+      "gebleven": 0,
+      "buiten_vijf": [],
+      "weekloon_reserves": {},
+      "behouden": [
+        [
+          "pihk7mp-4",
+          34,
+          33
+        ],
+        [
+          "pirjtbo-3",
+          28,
+          28
+        ],
+        [
+          "pj1jf0n-2",
+          29,
+          30
+        ],
+        [
+          "pjbj0pm-1",
+          25,
+          26
+        ],
+        [
+          "pjlimel-0",
+          34,
+          34
+        ]
+      ],
+      "nieuw": [],
+      "koopsommen": {},
+      "weglaten": {
+        "vrij": 30.2,
+        "voorcontract": 30.2,
+        "koop": 30.2
+      },
+      "bijdrage": {
+        "blijver": 0.2
+      },
+      "minuten": {},
+      "minuten_reserves": {}
+    },
+    {
+      "club": "c262",
+      "naam": "Felgueiras",
+      "jaar": 1,
+      "start": 54.8,
+      "eind": 52.8,
+      "aantal": [
+        9,
+        9
+      ],
+      "jaarloon": [
+        438100,
+        312104
+      ],
+      "verschil": -2.0,
+      "verdrongen": 1,
+      "gebleven": 0,
+      "buiten_vijf": [
+        [
+          "p49vnoj-0",
+          62,
+          false
+        ]
+      ],
+      "weekloon_reserves": {},
+      "behouden": [
+        [
+          "p3zw1zk-1",
+          51,
+          52
+        ],
+        [
+          "p4jv9di-3",
+          54,
+          54
+        ],
+        [
+          "p4tuv2h-2",
+          55,
+          55
+        ],
+        [
+          "p5du2gf-4",
+          52,
+          52
+        ]
+      ],
+      "nieuw": [
+        [
+          "p5nto5e-7",
+          "Nélson Pires",
+          "bank",
+          51,
+          729
+        ]
+      ],
+      "koopsommen": {},
+      "weglaten": {
+        "vrij": 52.8,
+        "voorcontract": 52.8,
+        "koop": 52.8
+      },
+      "bijdrage": {
+        "bank": -2.2,
+        "blijver": 0.2
+      },
+      "minuten": {
+        "p5nto5e-7": 115.9
+      },
+      "minuten_reserves": {}
+    },
+    {
+      "club": "c263",
+      "naam": "Académica",
+      "jaar": 1,
+      "start": 51.6,
+      "eind": 55.4,
+      "aantal": [
+        10,
+        11
+      ],
+      "jaarloon": [
+        299468,
+        496756
+      ],
+      "verschil": 3.8,
+      "verdrongen": 3,
+      "gebleven": 2,
+      "buiten_vijf": [
+        [
+          "pg2n1cn-1",
+          53,
+          true
+        ],
+        [
+          "pgcmn1m-2",
+          49,
+          false
+        ],
+        [
+          "pgmm8ql-3",
+          50,
+          true
+        ]
+      ],
+      "weekloon_reserves": {
+        "pg2n1cn-1": 891,
+        "pgmm8ql-3": 693
+      },
+      "behouden": [
+        [
+          "peop0vs-4",
+          53,
+          52
+        ],
+        [
+          "pfsnfno-0",
+          53,
+          54
+        ]
+      ],
+      "nieuw": [
+        [
+          "p109ikgl-7",
+          "Désiré Girard",
+          "voorcontract",
+          57,
+          1668
+        ],
+        [
+          "p1nq63k5-1",
+          "Pape Fofana",
+          "andere_opleiding",
+          53,
+          901
+        ],
+        [
+          "pxp9t7k-0",
+          "Jules Touré",
+          "andere_opleiding",
+          61,
+          1973
+        ]
+      ],
+      "koopsommen": {},
+      "weglaten": {
+        "vrij": 55.4,
+        "voorcontract": 54.4,
+        "koop": 55.4
+      },
+      "bijdrage": {
+        "andere_opleiding": 2.53333,
+        "blijver": 0.0,
+        "voorcontract": 1.26667
+      },
+      "minuten": {
+        "p109ikgl-7": 1350,
+        "p1nq63k5-1": 653.1,
+        "pxp9t7k-0": 1350
+      },
+      "minuten_reserves": {
+        "pg2n1cn-1": 480.1,
+        "pgmm8ql-3": 0
+      }
+    },
+    {
+      "club": "c264",
+      "naam": "Portimonense",
+      "jaar": 1,
+      "start": 54.0,
+      "eind": 54.2,
+      "aantal": [
+        9,
+        9
+      ],
+      "jaarloon": [
+        353028,
+        297336
+      ],
+      "verschil": 0.2,
+      "verdrongen": 2,
+      "gebleven": 0,
+      "buiten_vijf": [
+        [
+          "pvul7vg-3",
+          56,
+          false
+        ],
+        [
+          "pw4ktkf-2",
+          50,
+          false
+        ]
+      ],
+      "weekloon_reserves": {},
+      "behouden": [
+        [
+          "pvklm6h-4",
+          54,
+          55
+        ],
+        [
+          "pwekf9e-1",
+          55,
+          55
+        ],
+        [
+          "pwok0yd-0",
+          55,
+          54
+        ]
+      ],
+      "nieuw": [
+        [
+          "p1h0n5mb-7",
+          "Nicolò Galli",
+          "koop",
+          53,
+          807
+        ],
+        [
+          "pvrskp1-0",
+          "Kelechi Ansah",
+          "vrij",
+          54,
+          741
+        ]
+      ],
+      "koopsommen": {
+        "p1h0n5mb-7": 239000
+      },
+      "weglaten": {
+        "vrij": 53.0,
+        "voorcontract": 54.2,
+        "koop": 53.2
+      },
+      "bijdrage": {
+        "blijver": 0.0,
+        "koop": 0.0,
+        "vrij": 0.2
+      },
+      "minuten": {
+        "p1h0n5mb-7": 519.3,
+        "pvrskp1-0": 723.6
+      },
+      "minuten_reserves": {}
+    },
+    {
+      "club": "c265",
+      "naam": "Paços de Ferreira",
+      "jaar": 1,
+      "start": 53.0,
+      "eind": 53.4,
+      "aantal": [
+        9,
+        9
+      ],
+      "jaarloon": [
+        305916,
+        337168
+      ],
+      "verschil": 0.4,
+      "verdrongen": 1,
+      "gebleven": 1,
+      "buiten_vijf": [
+        [
+          "p13ocrj5-1",
+          51,
+          true
+        ]
+      ],
+      "weekloon_reserves": {
+        "p13ocrj5-1": 754
+      },
+      "behouden": [
+        [
+          "p12udyg8-2",
+          54,
+          55
+        ],
+        [
+          "p134dk57-3",
+          54,
+          53
+        ],
+        [
+          "p13ed5u6-0",
+          52,
+          52
+        ],
+        [
+          "p14ibkm2-4",
+          54,
+          54
+        ]
+      ],
+      "nieuw": [
+        [
+          "ptwel7u-0",
+          "Diogo Rodrigues",
+          "andere_opleiding",
+          53,
+          858
+        ]
+      ],
+      "koopsommen": {},
+      "weglaten": {
+        "vrij": 53.4,
+        "voorcontract": 53.4,
+        "koop": 53.4
+      },
+      "bijdrage": {
+        "andere_opleiding": 0.4,
+        "blijver": 0.0
+      },
+      "minuten": {
+        "ptwel7u-0": 944.2
+      },
+      "minuten_reserves": {
+        "p13ocrj5-1": 0
+      }
+    },
+    {
+      "club": "c266",
+      "naam": "Feirense",
+      "jaar": 1,
+      "start": 52.8,
+      "eind": 55.8,
+      "aantal": [
+        10,
+        10
+      ],
+      "jaarloon": [
+        322452,
+        453804
+      ],
+      "verschil": 3.0,
+      "verdrongen": 2,
+      "gebleven": 2,
+      "buiten_vijf": [
+        [
+          "pkhp0ng-1",
+          49,
+          true
+        ],
+        [
+          "pmzlfw7-8",
+          51,
+          true
+        ]
+      ],
+      "weekloon_reserves": {
+        "pkhp0ng-1": 528,
+        "pmzlfw7-8": 781
+      },
+      "behouden": [
+        [
+          "pjnq7kj-4",
+          56,
+          57
+        ],
+        [
+          "pl1o81e-3",
+          54,
+          54
+        ],
+        [
+          "plbntqd-2",
+          54,
+          54
+        ]
+      ],
+      "nieuw": [
+        [
+          "p17vzigm-7",
+          "Cédric Goossens",
+          "koop",
+          56,
+          1254
+        ],
+        [
+          "p31vvvr-8",
+          "Paul Berger",
+          "voorcontract",
+          58,
+          1555
+        ]
+      ],
+      "koopsommen": {
+        "p17vzigm-7": 304000
+      },
+      "weglaten": {
+        "vrij": 55.8,
+        "voorcontract": 54.8,
+        "koop": 55.0
+      },
+      "bijdrage": {
+        "blijver": 0.2,
+        "koop": 1.2,
+        "voorcontract": 1.6
+      },
+      "minuten": {
+        "p17vzigm-7": 1347.5,
+        "p31vvvr-8": 1316.7
+      },
+      "minuten_reserves": {
+        "pkhp0ng-1": 0,
+        "pmzlfw7-8": 145.0
+      }
+    },
+    {
+      "club": "c267",
+      "naam": "Belenenses",
+      "jaar": 1,
+      "start": 53.0,
+      "eind": 53.6,
+      "aantal": [
+        10,
+        10
+      ],
+      "jaarloon": [
+        354588,
+        364572
+      ],
+      "verschil": 0.6,
+      "verdrongen": 1,
+      "gebleven": 1,
+      "buiten_vijf": [
+        [
+          "po79209-3",
+          50,
+          true
+        ]
+      ],
+      "weekloon_reserves": {
+        "po79209-3": 701
+      },
+      "behouden": [
+        [
+          "pnda8xc-0",
+          57,
+          57
+        ],
+        [
+          "pnn9umb-1",
+          55,
+          55
+        ],
+        [
+          "pnx9gba-2",
+          51,
+          51
+        ],
+        [
+          "poh8np8-4",
+          52,
+          52
+        ]
+      ],
+      "nieuw": [
+        [
+          "p2dit4p-4",
+          "João Silva",
+          "andere_opleiding",
+          53,
+          852
+        ]
+      ],
+      "koopsommen": {},
+      "weglaten": {
+        "vrij": 53.6,
+        "voorcontract": 53.6,
+        "koop": 53.6
+      },
+      "bijdrage": {
+        "andere_opleiding": 0.6,
+        "blijver": 0.0
+      },
+      "minuten": {
+        "p2dit4p-4": 334.5
+      },
+      "minuten_reserves": {
+        "po79209-3": 33.5
+      }
+    },
+    {
+      "club": "c268",
+      "naam": "Mafra",
+      "jaar": 1,
+      "start": 51.8,
+      "eind": 53.0,
+      "aantal": [
+        9,
+        11
+      ],
+      "jaarloon": [
+        253760,
+        342160
+      ],
+      "verschil": 1.2,
+      "verdrongen": 1,
+      "gebleven": 1,
+      "buiten_vijf": [
+        [
+          "p1q90cy3-2",
+          49,
+          true
+        ]
+      ],
+      "weekloon_reserves": {
+        "p1q90cy3-2": 615
+      },
+      "behouden": [
+        [
+          "p1pz0r94-3",
+          53,
+          53
+        ],
+        [
+          "p1qizyn2-1",
+          51,
+          52
+        ],
+        [
+          "p1qszkc1-0",
+          52,
+          54
+        ],
+        [
+          "p1rwxz3x-4",
+          54,
+          55
+        ]
+      ],
+      "nieuw": [
+        [
+          "p1u5mwbe-0",
+          "Duarte Lopes",
+          "jeugd",
+          51,
+          826
+        ]
+      ],
+      "koopsommen": {},
+      "weglaten": {
+        "vrij": 53.0,
+        "voorcontract": 53.0,
+        "koop": 53.0
+      },
+      "bijdrage": {
+        "blijver": 0.8,
+        "jeugd": 0.4
+      },
+      "minuten": {
+        "p1u5mwbe-0": 500.0
+      },
+      "minuten_reserves": {
+        "p1q90cy3-2": 0
+      }
+    },
+    {
+      "club": "c269",
+      "naam": "Oliveirense",
+      "jaar": 1,
+      "start": 51.2,
+      "eind": 51.4,
+      "aantal": [
+        9,
+        9
+      ],
+      "jaarloon": [
+        280748,
+        268268
+      ],
+      "verschil": 0.2,
+      "verdrongen": 0,
+      "gebleven": 0,
+      "buiten_vijf": [],
+      "weekloon_reserves": {},
+      "behouden": [
+        [
+          "p1wr7uu6-4",
+          48,
+          49
+        ],
+        [
+          "p1xb7284-2",
+          48,
+          48
+        ],
+        [
+          "p1xl6nx3-3",
+          53,
+          53
+        ],
+        [
+          "p1xv69m2-0",
+          51,
+          51
+        ],
+        [
+          "p1y55vb1-1",
+          56,
+          56
+        ]
+      ],
+      "nieuw": [],
+      "koopsommen": {},
+      "weglaten": {
+        "vrij": 51.4,
+        "voorcontract": 51.4,
+        "koop": 51.4
+      },
+      "bijdrage": {
+        "blijver": 0.2
+      },
+      "minuten": {},
+      "minuten_reserves": {}
+    },
+    {
+      "club": "c270",
+      "naam": "Amarante",
+      "jaar": 1,
+      "start": 45.4,
+      "eind": 45.8,
+      "aantal": [
+        8,
+        8
+      ],
+      "jaarloon": [
+        134420,
+        179712
+      ],
+      "verschil": 0.4,
+      "verdrongen": 1,
+      "gebleven": 0,
+      "buiten_vijf": [
+        [
+          "pel38im-2",
+          45,
+          false
+        ]
+      ],
+      "weekloon_reserves": {},
+      "behouden": [
+        [
+          "pe1414o-0",
+          50,
+          49
+        ],
+        [
+          "peb3mtn-1",
+          43,
+          44
+        ],
+        [
+          "pev2u7l-3",
+          45,
+          45
+        ],
+        [
+          "pf52fwk-4",
+          44,
+          45
+        ]
+      ],
+      "nieuw": [
+        [
+          "pygtzi6-7",
+          "Melle Vos",
+          "koop",
+          46,
+          517
+        ]
+      ],
+      "koopsommen": {
+        "pygtzi6-7": 81000
+      },
+      "weglaten": {
+        "vrij": 45.8,
+        "voorcontract": 45.8,
+        "koop": 45.4
+      },
+      "bijdrage": {
+        "blijver": 0.2,
+        "koop": 0.2
+      },
+      "minuten": {
+        "pygtzi6-7": 498.5
+      },
+      "minuten_reserves": {}
+    },
+    {
+      "club": "c271",
+      "naam": "Boavista",
+      "jaar": 1,
+      "start": 28.6,
+      "eind": 38.4,
+      "aantal": [
+        8,
+        8
+      ],
+      "jaarloon": [
+        18928,
+        79560
+      ],
+      "verschil": 9.8,
+      "verdrongen": 3,
+      "gebleven": 2,
+      "buiten_vijf": [
+        [
+          "panxk63-4",
+          26,
+          false
+        ],
+        [
+          "pbhwd90-1",
+          25,
+          true
+        ],
+        [
+          "pcbv6bx-2",
+          29,
+          true
+        ]
+      ],
+      "weekloon_reserves": {
+        "pbhwd90-1": 37,
+        "pcbv6bx-2": 71
+      },
+      "behouden": [
+        [
+          "pbrvyxz-0",
+          34,
+          34
+        ],
+        [
+          "pc1vkmy-3",
+          29,
+          30
+        ]
+      ],
+      "nieuw": [
+        [
+          "p17bczwn-7",
+          "Sander de Graaf",
+          "koop",
+          37,
+          168
+        ],
+        [
+          "p8e55lx-8",
+          "Facundo Araújo",
+          "koop",
+          48,
+          696
+        ],
+        [
+          "prnalxt-6",
+          "Boubacar Diatta",
+          "koop",
+          43,
+          354
+        ]
+      ],
+      "koopsommen": {
+        "p17bczwn-7": 23000,
+        "p8e55lx-8": 284000,
+        "prnalxt-6": 43000
+      },
+      "weglaten": {
+        "vrij": 38.4,
+        "voorcontract": 38.4,
+        "koop": 28.0
+      },
+      "bijdrage": {
+        "blijver": 0.2,
+        "koop": 9.6
+      },
+      "minuten": {
+        "p17bczwn-7": 390,
+        "p8e55lx-8": 390,
+        "prnalxt-6": 390
+      },
+      "minuten_reserves": {
+        "pbhwd90-1": 0,
+        "pcbv6bx-2": 0
+      }
+    }
+  ],
+  "grootste": [
+    {
+      "club": "c61",
+      "naam": "Portsmouth",
+      "jaar": 9,
+      "start": 34.2,
+      "eind": 54.4,
+      "aantal": [
+        7,
+        9
+      ],
+      "jaarloon": [
+        39728,
+        540384
+      ],
+      "verschil": 20.2,
+      "verdrongen": 5,
+      "gebleven": 0,
+      "buiten_vijf": [
+        [
+          "herstart-p1dwqego-4",
+          33,
+          false
+        ],
+        [
+          "herstart-p1e6q05n-5",
+          33,
+          false
+        ],
+        [
+          "herstart-p1egplum-6",
+          37,
+          false
+        ],
+        [
+          "herstart-p1faoexj-1",
+          33,
+          false
+        ],
+        [
+          "herstart-p1funmbh-3",
+          35,
+          false
+        ]
+      ],
+      "weekloon_reserves": {},
+      "behouden": [],
+      "nieuw": [
+        [
+          "p1f4iccq-0",
+          "Saud Al-Shahrani",
+          "vrij",
+          52,
+          921
+        ],
+        [
+          "p1ndsqb8-5",
+          "Adrián Garrido",
+          "vrij",
+          65,
+          4348
+        ],
+        [
+          "p8gsmi9-1",
+          "Borja Sánchez",
+          "voorcontract",
+          53,
+          1088
+        ],
+        [
+          "p95mgo-6",
+          "Gijs van den Heuvel",
+          "vrij",
+          51,
+          912
+        ],
+        [
+          "pzwnmw-0",
+          "Tim Bos",
+          "andere_opleiding",
+          51,
+          1065
+        ]
+      ],
+      "koopsommen": {},
+      "weglaten": {
+        "vrij": null,
+        "voorcontract": 54.0,
+        "koop": 54.4
+      },
+      "bijdrage": {
+        "andere_opleiding": 3.36,
+        "voorcontract": 3.76,
+        "vrij": 13.08
+      }
+    },
+    {
+      "club": "c100",
+      "naam": "Greuther Fürth",
+      "jaar": 10,
+      "start": 33.4,
+      "eind": 48.6,
+      "aantal": [
+        7,
+        8
+      ],
+      "jaarloon": [
+        36088,
+        231608
+      ],
+      "verschil": 15.2,
+      "verdrongen": 5,
+      "gebleven": 0,
+      "buiten_vijf": [
+        [
+          "herstart-pcgi9nc-0",
+          31,
+          false
+        ],
+        [
+          "herstart-pcqhvcb-1",
+          36,
+          false
+        ],
+        [
+          "herstart-pd0hh1a-2",
+          35,
+          false
+        ],
+        [
+          "herstart-pdah2q9-3",
+          32,
+          false
+        ],
+        [
+          "herstart-pduga47-5",
+          33,
+          false
+        ]
+      ],
+      "weekloon_reserves": {},
+      "behouden": [],
+      "nieuw": [
+        [
+          "p1cfo5kl-2",
+          "Tyler Hughes",
+          "koop",
+          48,
+          557
+        ],
+        [
+          "p1hfv6h7-0",
+          "Hugo Coppens",
+          "vrij",
+          45,
+          474
+        ],
+        [
+          "p1ockgpm-2",
+          "Noussair Dräger",
+          "vrij",
+          51,
+          941
+        ],
+        [
+          "p1r521mc-5",
+          "Fotis Christodoulou",
+          "vrij",
+          52,
+          1047
+        ],
+        [
+          "p5phmcy-0",
+          "Levi Meijer",
+          "vrij",
+          47,
+          601
+        ]
+      ],
+      "koopsommen": {
+        "p1cfo5kl-2": 75000
+      },
+      "weglaten": {
+        "vrij": null,
+        "voorcontract": 48.6,
+        "koop": 47.6
+      },
+      "bijdrage": {
+        "koop": 2.92,
+        "vrij": 12.28
+      }
+    },
+    {
+      "club": "c14",
+      "naam": "Excelsior",
+      "jaar": 9,
+      "start": 33.6,
+      "eind": 44.0,
+      "aantal": [
+        7,
+        12
+      ],
+      "jaarloon": [
+        36452,
+        168584
+      ],
+      "verschil": 10.4,
+      "verdrongen": 5,
+      "gebleven": 0,
+      "buiten_vijf": [
+        [
+          "herstart-pkw6v6g-0",
+          38,
+          false
+        ],
+        [
+          "herstart-pl66gvf-1",
+          32,
+          false
+        ],
+        [
+          "herstart-pm059yc-4",
+          32,
+          false
+        ],
+        [
+          "herstart-pma4vnb-5",
+          31,
+          false
+        ],
+        [
+          "herstart-pmk4hca-6",
+          35,
+          false
+        ]
+      ],
+      "weekloon_reserves": {},
+      "behouden": [],
+      "nieuw": [
+        [
+          "p100m3eh-18",
+          "Tunde Chukwu",
+          "vrij",
+          48,
+          627
+        ],
+        [
+          "p1kkr3z6-3",
+          "Tiago Jesus",
+          "vrij",
+          41,
+          252
+        ],
+        [
+          "p1qac9t4-1",
+          "Mattéo Blanc",
+          "vrij",
+          42,
+          333
+        ],
+        [
+          "p5v1p9c-4",
+          "Rúben Soares",
+          "vrij",
+          43,
+          316
+        ],
+        [
+          "pammers-0",
+          "Maxime Simon",
+          "vrij",
+          46,
+          592
+        ]
+      ],
+      "koopsommen": {},
+      "weglaten": {
+        "vrij": null,
+        "voorcontract": 44.0,
+        "koop": 44.0
+      },
+      "bijdrage": {
+        "vrij": 10.4
+      }
+    },
+    {
+      "club": "c202",
+      "naam": "Bastia",
+      "jaar": 9,
+      "start": 50.6,
+      "eind": 61.0,
+      "aantal": [
+        6,
+        10
+      ],
+      "jaarloon": [
+        410124,
+        918060
+      ],
+      "verschil": 10.4,
+      "verdrongen": 2,
+      "gebleven": 1,
+      "buiten_vijf": [
+        [
+          "pbqktjo-4",
+          34,
+          true
+        ],
+        [
+          "phi2fsj-3",
+          36,
+          false
+        ]
+      ],
+      "weekloon_reserves": {
+        "pbqktjo-4": 112
+      },
+      "behouden": [
+        [
+          "p1938c8v-0",
+          61,
+          61
+        ],
+        [
+          "p1bhlq6z-0",
+          63,
+          63
+        ],
+        [
+          "peec3s6-0",
+          59,
+          59
+        ]
+      ],
+      "nieuw": [
+        [
+          "p13ibyc9-4",
+          "Wilfried Laurent",
+          "vrij",
+          61,
+          2856
+        ],
+        [
+          "puhb7js-0",
+          "Karim Sobhi",
+          "andere_opleiding",
+          61,
+          2230
+        ]
+      ],
+      "koopsommen": {},
+      "weglaten": {
+        "vrij": 60.2,
+        "voorcontract": 61.0,
+        "koop": 61.0
+      },
+      "bijdrage": {
+        "andere_opleiding": 5.2,
+        "blijver": 0.0,
+        "vrij": 5.2
+      }
+    },
+    {
+      "club": "c236",
+      "naam": "Oostende",
+      "jaar": 9,
+      "start": 33.2,
+      "eind": 43.4,
+      "aantal": [
+        9,
+        11
+      ],
+      "jaarloon": [
+        47164,
+        143052
+      ],
+      "verschil": 10.2,
+      "verdrongen": 4,
+      "gebleven": 3,
+      "buiten_vijf": [
+        [
+          "herstart-p1p4hqsg-1",
+          33,
+          true
+        ],
+        [
+          "herstart-p1pehchf-0",
+          32,
+          true
+        ],
+        [
+          "herstart-p1qifr9b-4",
+          32,
+          true
+        ],
+        [
+          "herstart-p1r2eyn9-6",
+          32,
+          false
+        ]
+      ],
+      "weekloon_reserves": {
+        "herstart-p1p4hqsg-1": 133,
+        "herstart-p1pehchf-0": 107,
+        "herstart-p1qifr9b-4": 90
+      },
+      "behouden": [
+        [
+          "herstart-p1q8g5kc-5",
+          37,
+          39
+        ]
+      ],
+      "nieuw": [
+        [
+          "p1z0a2qt-9",
+          "Jesse de Vries",
+          "vrij",
+          42,
+          289
+        ],
+        [
+          "p3fp3ug-2",
+          "Antoine Michel",
+          "vrij",
+          41,
+          333
+        ],
+        [
+          "p5dmbp9-5",
+          "Jordi Dumont",
+          "voorcontract",
+          44,
+          539
+        ],
+        [
+          "pgcmn1m-2",
+          "Arthur Barbosa",
+          "vrij",
+          51,
+          760
+        ]
+      ],
+      "koopsommen": {},
+      "weglaten": {
+        "vrij": 35.8,
+        "voorcontract": 42.4,
+        "koop": 43.4
+      },
+      "bijdrage": {
+        "blijver": 0.4,
+        "voorcontract": 2.35,
+        "vrij": 7.45
+      }
+    }
+  ],
+  "groei": {
+    "mogelijk": 1565,
+    "meetbaar": 1565,
+    "gestegen": 1565,
+    "gedaald": 0,
+    "groei": 1.3223,
+    "wissels": 1943,
+    "ook_gebleven": 1299,
+    "duurder": 1250,
+    "duurder_zonder_stijging": 0,
+    "bronnen": {
+      "blijver": {
+        "plaatsen": 5882,
+        "gemiddeld": 0.21764
+      },
+      "bank": {
+        "plaatsen": 121,
+        "gemiddeld": 0.00087
+      },
+      "jeugd": {
+        "plaatsen": 60,
+        "gemiddeld": 0.03269
+      },
+      "andere_opleiding": {
+        "plaatsen": 222,
+        "gemiddeld": 0.14304
+      },
+      "vrij": {
+        "plaatsen": 476,
+        "gemiddeld": 0.35062
+      },
+      "voorcontract": {
+        "plaatsen": 695,
+        "gemiddeld": 0.42191
+      },
+      "koop": {
+        "plaatsen": 369,
+        "gemiddeld": 0.15553
+      },
+      "herstart": {
+        "plaatsen": 0,
+        "gemiddeld": 0.0
+      }
+    },
+    "zonder": {
+      "vrij": {
+        "clubjaren": 661,
+        "spelers": 1118,
+        "volledig": 645,
+        "zelfde_vijfsterkte": 324,
+        "sterkere_vijf": 321,
+        "jaarwinst_weg": 115,
+        "jaarwinst": 661
+      },
+      "voorcontract": {
+        "clubjaren": 709,
+        "spelers": 938,
+        "volledig": 709,
+        "zelfde_vijfsterkte": 120,
+        "sterkere_vijf": 589,
+        "jaarwinst_weg": 241,
+        "jaarwinst": 709
+      },
+      "koop": {
+        "clubjaren": 751,
+        "spelers": 1106,
+        "volledig": 749,
+        "zelfde_vijfsterkte": 424,
+        "sterkere_vijf": 325,
+        "jaarwinst_weg": 107,
+        "jaarwinst": 751
+      }
+    }
+  },
+  "doorverkopen": [
+    {
+      "naam": "Josh Thompson",
+      "jaar": 1,
+      "verkoper": "Hannover 96",
+      "groei": 0.6,
+      "koper": "Bochum",
+      "in_dienst": false,
+      "beste_vijf": false
+    },
+    {
+      "naam": "Pape Ndzana",
+      "jaar": 1,
+      "verkoper": "FC Dordrecht",
+      "groei": 6.4,
+      "koper": "MVV Maastricht",
+      "in_dienst": true,
+      "beste_vijf": true
+    },
+    {
+      "naam": "Jesse van der Veen",
+      "jaar": 2,
+      "verkoper": "Juve Stabia",
+      "groei": 0.0,
+      "koper": "Rayo Vallecano",
+      "in_dienst": true,
+      "beste_vijf": false
+    },
+    {
+      "naam": "Daniel Costa",
+      "jaar": 2,
+      "verkoper": "Stoke City",
+      "groei": 0.0,
+      "koper": "Elche",
+      "in_dienst": true,
+      "beste_vijf": false
+    },
+    {
+      "naam": "Robin Hoffmann",
+      "jaar": 3,
+      "verkoper": "Lyon",
+      "groei": 0.6,
+      "koper": "Sevilla",
+      "in_dienst": true,
+      "beste_vijf": false
+    },
+    {
+      "naam": "Elias Larsen",
+      "jaar": 5,
+      "verkoper": "Auxerre",
+      "groei": 0.8,
+      "koper": "Ajax",
+      "in_dienst": false,
+      "beste_vijf": false
+    },
+    {
+      "naam": "Samuel Leite",
+      "jaar": 5,
+      "verkoper": "Villarreal",
+      "groei": 0.6,
+      "koper": null,
+      "in_dienst": null,
+      "beste_vijf": null
+    },
+    {
+      "naam": "Óscar Vega",
+      "jaar": 6,
+      "verkoper": "Ajax",
+      "groei": 2.4,
+      "koper": "Gent",
+      "in_dienst": false,
+      "beste_vijf": false
+    },
+    {
+      "naam": "Moritz Schröder",
+      "jaar": 7,
+      "verkoper": "Juventus",
+      "groei": -4.8,
+      "koper": "Mallorca",
+      "in_dienst": false,
+      "beste_vijf": false
+    },
+    {
+      "naam": "Lewis Lewis",
+      "jaar": 7,
+      "verkoper": "Athletic Bilbao",
+      "groei": 2.4,
+      "koper": "Newcastle United",
+      "in_dienst": true,
+      "beste_vijf": true
+    },
+    {
+      "naam": "Dries Peeters",
+      "jaar": 7,
+      "verkoper": "Roeselare",
+      "groei": null,
+      "koper": "Heist",
+      "in_dienst": false,
+      "beste_vijf": false
+    },
+    {
+      "naam": "Malick Graf",
+      "jaar": 7,
+      "verkoper": "Sint-Truiden",
+      "groei": -1.4,
+      "koper": "Strasbourg",
+      "in_dienst": true,
+      "beste_vijf": false
+    },
+    {
+      "naam": "Tyler Hall",
+      "jaar": 8,
+      "verkoper": "VfB Stuttgart",
+      "groei": -0.8,
+      "koper": "Manchester City",
+      "in_dienst": true,
+      "beste_vijf": false
+    },
+    {
+      "naam": "Shamar Cephas",
+      "jaar": 8,
+      "verkoper": "Bayer Leverkusen",
+      "groei": -0.2,
+      "koper": "Roma",
+      "in_dienst": true,
+      "beste_vijf": false
+    },
+    {
+      "naam": "Edson Giménez",
+      "jaar": 9,
+      "verkoper": "Villarreal",
+      "groei": -0.4,
+      "koper": "Liverpool",
+      "in_dienst": true,
+      "beste_vijf": false
+    },
+    {
+      "naam": "Fernando Delgado",
+      "jaar": 9,
+      "verkoper": "Torino",
+      "groei": 0.8,
+      "koper": "Lille",
+      "in_dienst": true,
+      "beste_vijf": false
+    },
+    {
+      "naam": "David Navarro",
+      "jaar": 9,
+      "verkoper": "Roma",
+      "groei": -3.2,
+      "koper": "Crystal Palace",
+      "in_dienst": true,
+      "beste_vijf": false
+    },
+    {
+      "naam": "Alexis Almirón",
+      "jaar": 10,
+      "verkoper": "Bournemouth",
+      "groei": -0.6,
+      "koper": "West Ham",
+      "in_dienst": true,
+      "beste_vijf": false
+    },
+    {
+      "naam": "Danny Johnson",
+      "jaar": 10,
+      "verkoper": "Stoke City",
+      "groei": 1.4,
+      "koper": "SC Cambuur",
+      "in_dienst": true,
+      "beste_vijf": false
+    }
+  ],
+  "andere_volgorde": {
+    "eerste": {
+      "mogelijk": 38,
+      "meetbaar": 38,
+      "gestegen": 34,
+      "gedaald": 4,
+      "groei": 1.71579,
+      "wissels": 65,
+      "ook_gebleven": 45,
+      "duurder": 32,
+      "duurder_zonder_stijging": 0,
+      "bronnen": {
+        "blijver": {
+          "plaatsen": 125,
+          "gemiddeld": 0.16316
+        },
+        "bank": {
+          "plaatsen": 4,
+          "gemiddeld": -0.08421
+        },
+        "jeugd": {
+          "plaatsen": 6,
+          "gemiddeld": 0.13158
+        },
+        "andere_opleiding": {
+          "plaatsen": 12,
+          "gemiddeld": 0.42544
+        },
+        "vrij": {
+          "plaatsen": 8,
+          "gemiddeld": 0.18377
+        },
+        "voorcontract": {
+          "plaatsen": 17,
+          "gemiddeld": 0.51184
+        },
+        "koop": {
+          "plaatsen": 18,
+          "gemiddeld": 0.38421
+        },
+        "herstart": {
+          "plaatsen": 0,
+          "gemiddeld": 0.0
+        }
+      },
+      "zonder": {
+        "vrij": {
+          "clubjaren": 13,
+          "spelers": 15,
+          "volledig": 13,
+          "zelfde_vijfsterkte": 5,
+          "sterkere_vijf": 8,
+          "jaarwinst_weg": 1,
+          "jaarwinst": 12
+        },
+        "voorcontract": {
+          "clubjaren": 13,
+          "spelers": 20,
+          "volledig": 13,
+          "zelfde_vijfsterkte": 1,
+          "sterkere_vijf": 12,
+          "jaarwinst_weg": 0,
+          "jaarwinst": 12
+        },
+        "koop": {
+          "clubjaren": 18,
+          "spelers": 28,
+          "volledig": 17,
+          "zelfde_vijfsterkte": 4,
+          "sterkere_vijf": 13,
+          "jaarwinst_weg": 5,
+          "jaarwinst": 16
+        }
+      }
+    },
+    "alle": {
+      "mogelijk": 2720,
+      "meetbaar": 2637,
+      "gestegen": 1565,
+      "gedaald": 852,
+      "groei": 0.32499,
+      "wissels": 3146,
+      "ook_gebleven": 1391,
+      "duurder": 1554,
+      "duurder_zonder_stijging": 304,
+      "bronnen": {
+        "blijver": {
+          "plaatsen": 10039,
+          "gemiddeld": 0.09261
+        },
+        "bank": {
+          "plaatsen": 690,
+          "gemiddeld": -0.22979
+        },
+        "jeugd": {
+          "plaatsen": 79,
+          "gemiddeld": 0.01153
+        },
+        "andere_opleiding": {
+          "plaatsen": 256,
+          "gemiddeld": 0.07673
+        },
+        "vrij": {
+          "plaatsen": 593,
+          "gemiddeld": 0.16816
+        },
+        "voorcontract": {
+          "plaatsen": 893,
+          "gemiddeld": 0.19791
+        },
+        "koop": {
+          "plaatsen": 620,
+          "gemiddeld": 0.02915
+        },
+        "herstart": {
+          "plaatsen": 15,
+          "gemiddeld": -0.02131
+        }
+      },
+      "zonder": {
+        "vrij": {
+          "clubjaren": 1054,
+          "spelers": 1725,
+          "volledig": 1027,
+          "zelfde_vijfsterkte": 612,
+          "sterkere_vijf": 415,
+          "jaarwinst_weg": 115,
+          "jaarwinst": 661
+        },
+        "voorcontract": {
+          "clubjaren": 994,
+          "spelers": 1306,
+          "volledig": 992,
+          "zelfde_vijfsterkte": 240,
+          "sterkere_vijf": 752,
+          "jaarwinst_weg": 241,
+          "jaarwinst": 709
+        },
+        "koop": {
+          "clubjaren": 1301,
+          "spelers": 2145,
+          "volledig": 1287,
+          "zelfde_vijfsterkte": 795,
+          "sterkere_vijf": 492,
+          "jaarwinst_weg": 107,
+          "jaarwinst": 751
+        }
+      }
+    }
+  }
+}

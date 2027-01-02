@@ -1,0 +1,628 @@
+{
+  "hash": "7a57192ce45c0c5412926ff049d9ca83e69a138fcffb92c146b153df30ff7ffc",
+  "seed": 23901,
+  "node": "24.22.3",
+  "previousHash": "5754cbaf8eeb40ea87b7ee444b1f75a64530dceff54105834da598485f735085",
+  "requests": [
+    {
+      "id": "p1g8750v-4",
+      "owner": "c239",
+      "buyer": "c176",
+      "year": 1,
+      "day": 15,
+      "until": 20,
+      "fee": 4,
+      "share": 0.75,
+      "option": null,
+      "weekly": 12.9,
+      "goal": 77,
+      "rights": 3,
+      "refund42": "rest",
+      "cause42": "minutes",
+      "penalty42": 0
+    }
+  ],
+  "duels": [
+    {
+      "day": 20,
+      "name": "Damian Malinowski",
+      "id": "p1dzm8uc-1",
+      "owner": "RB Leipzig",
+      "winner": "Real Sociedad",
+      "rivals": [
+        {
+          "player": "Damian Malinowski",
+          "from": "RB Leipzig",
+          "to": "Real Sociedad",
+          "fee": 783,
+          "share": 1,
+          "goal": 78,
+          "rights": 3,
+          "refund42": "full",
+          "cause42": "poor",
+          "penalty42": 0,
+          "option": null,
+          "week": 15.9,
+          "salaryRelief": 731400,
+          "playerScore": 0.15673707957203833,
+          "ownerScore": 0.5652103019662538,
+          "tenantScore": 2.2616067919991787
+        },
+        {
+          "player": "Damian Malinowski",
+          "from": "RB Leipzig",
+          "to": "Monaco",
+          "fee": 1446,
+          "share": 0,
+          "goal": 79,
+          "rights": 1,
+          "refund42": "full",
+          "cause42": "any",
+          "penalty42": 0,
+          "option": null,
+          "week": 15.9,
+          "salaryRelief": 0,
+          "playerScore": 0.014877509695042791,
+          "ownerScore": 0.624869773710885,
+          "tenantScore": 5.465297344539175
+        }
+      ]
+    }
+  ],
+  "orders": {
+    "listed": false,
+    "known": [
+      [
+        "Real Sociedad",
+        true,
+        true
+      ],
+      [
+        "Monaco",
+        true,
+        true
+      ]
+    ],
+    "orders": 3,
+    "ownerBids": false
+  },
+  "auto": "Real Sociedad",
+  "human": {
+    "trace": [
+      {
+        "player": "Damian Malinowski",
+        "from": "RB Leipzig",
+        "to": "Real Sociedad",
+        "fee": 783,
+        "share": 1,
+        "goal": 78,
+        "rights": 3,
+        "refund42": "full",
+        "cause42": "poor",
+        "penalty42": 0,
+        "option": null,
+        "week": 15.9,
+        "salaryRelief": 731400,
+        "playerScore": 0.15673707957203833,
+        "ownerScore": 0.5652103019662538,
+        "tenantScore": 2.2616067919991787
+      },
+      {
+        "player": "Damian Malinowski",
+        "from": "RB Leipzig",
+        "to": "Monaco",
+        "fee": 1446,
+        "share": 0,
+        "goal": 79,
+        "rights": 1,
+        "refund42": "full",
+        "cause42": "any",
+        "penalty42": 0,
+        "option": null,
+        "week": 15.9,
+        "salaryRelief": 0,
+        "playerScore": 0.014877509695042791,
+        "ownerScore": 0.624869773710885,
+        "tenantScore": 5.465297344539175
+      },
+      {
+        "player": "Damian Malinowski",
+        "from": "RB Leipzig",
+        "to": "Monaco",
+        "fee": 1446,
+        "share": 0,
+        "goal": 79,
+        "rights": 1,
+        "refund42": "full",
+        "cause42": "any",
+        "penalty42": 0,
+        "option": null,
+        "week": 15.9,
+        "salaryRelief": 0,
+        "playerScore": 0.014877509695042791,
+        "ownerScore": 0.624869773710885,
+        "tenantScore": 5.465297344539175
+      }
+    ],
+    "requested": [
+      "Real Sociedad",
+      "Monaco"
+    ],
+    "answers": [
+      {
+        "buyer": "Real Sociedad",
+        "day": 20,
+        "fee": 783,
+        "share": 1,
+        "goal": 78,
+        "cashDelta": [
+          -783000,
+          783000
+        ]
+      },
+      {
+        "buyer": "Monaco",
+        "day": 20,
+        "fee": 1446,
+        "share": 0,
+        "goal": 79,
+        "cashDelta": [
+          -1446000,
+          1446000
+        ]
+      }
+    ]
+  },
+  "lastDay": {
+    "comparison": {
+      "automatic": {
+        "rounds": [
+          [
+            {
+              "player": "Gustavo Oliveira",
+              "from": "Sporting CP",
+              "to": "Fulham",
+              "fee": 537,
+              "share": 0,
+              "goal": 82,
+              "rights": 1,
+              "refund42": "rest",
+              "cause42": "minutes",
+              "penalty42": 0,
+              "option": null,
+              "week": 12.1,
+              "salaryRelief": 0,
+              "playerScore": 1.269018907726767,
+              "ownerScore": 1.3132316860507558,
+              "tenantScore": 5.445005452408935,
+              "won": true,
+              "standby": 0
+            },
+            {
+              "player": "Gustavo Oliveira",
+              "from": "Sporting CP",
+              "to": "Lyon",
+              "fee": 550,
+              "share": 0,
+              "goal": 73,
+              "rights": 1,
+              "refund42": "rest",
+              "cause42": "minutes",
+              "penalty42": 0,
+              "option": null,
+              "week": 12.1,
+              "salaryRelief": 0,
+              "playerScore": 1.201632762720321,
+              "ownerScore": 1.2090612103584932,
+              "tenantScore": 0.8819997441242489,
+              "won": false,
+              "standby": 0
+            },
+            {
+              "player": "Boubacar Soumah",
+              "from": "Lille",
+              "to": "Lyon",
+              "fee": 326,
+              "share": 1,
+              "goal": 65,
+              "rights": 3,
+              "refund42": "half",
+              "cause42": "any",
+              "penalty42": 9,
+              "option": null,
+              "week": 9,
+              "salaryRelief": 396000,
+              "playerScore": 0.6509426513150838,
+              "ownerScore": 0.6444981758383069,
+              "tenantScore": 0.6044919633287417,
+              "won": false,
+              "standby": 0.36411256065424197
+            }
+          ],
+          [
+            {
+              "player": "Boubacar Soumah",
+              "from": "Lille",
+              "to": "Lyon",
+              "fee": 326,
+              "share": 1,
+              "goal": 65,
+              "rights": 3,
+              "refund42": "half",
+              "cause42": "any",
+              "penalty42": 9,
+              "option": null,
+              "week": 9,
+              "salaryRelief": 396000,
+              "playerScore": 0.6600295150231142,
+              "ownerScore": 0.6507514513717582,
+              "tenantScore": 1.6169735258649842,
+              "won": true,
+              "standby": 0.36411256065424197
+            }
+          ]
+        ],
+        "requests": [],
+        "initial": [
+          "Fulham",
+          "Lyon"
+        ],
+        "final": [
+          "Fulham",
+          "Lyon"
+        ]
+      },
+      "human": {
+        "rounds": [
+          [
+            {
+              "player": "Gustavo Oliveira",
+              "from": "Sporting CP",
+              "to": "Fulham",
+              "fee": 537,
+              "share": 0,
+              "goal": 82,
+              "rights": 1,
+              "refund42": "rest",
+              "cause42": "minutes",
+              "penalty42": 0,
+              "option": null,
+              "week": 12.1,
+              "salaryRelief": 0,
+              "playerScore": 1.269018907726767,
+              "ownerScore": 1.2959542858517363,
+              "tenantScore": 5.445005452408935,
+              "won": true,
+              "standby": 0.017277400199019407
+            },
+            {
+              "player": "Gustavo Oliveira",
+              "from": "Sporting CP",
+              "to": "Lyon",
+              "fee": 550,
+              "share": 0,
+              "goal": 73,
+              "rights": 1,
+              "refund42": "rest",
+              "cause42": "minutes",
+              "penalty42": 0,
+              "option": null,
+              "week": 12.1,
+              "salaryRelief": 0,
+              "playerScore": 1.201632762720321,
+              "ownerScore": 1.1917838101594738,
+              "tenantScore": 0.8819997441242489,
+              "won": false,
+              "standby": 0.017277400199019407
+            },
+            {
+              "player": "Boubacar Soumah",
+              "from": "Lille",
+              "to": "Lyon",
+              "fee": 326,
+              "share": 1,
+              "goal": 65,
+              "rights": 3,
+              "refund42": "half",
+              "cause42": "any",
+              "penalty42": 9,
+              "option": null,
+              "week": 9,
+              "salaryRelief": 396000,
+              "playerScore": 0.6509426513150838,
+              "ownerScore": 0.6444981758383069,
+              "tenantScore": 0.6044919633287417,
+              "won": false,
+              "standby": 0.36411256065424197
+            }
+          ],
+          [
+            {
+              "player": "Boubacar Soumah",
+              "from": "Lille",
+              "to": "Lyon",
+              "fee": 326,
+              "share": 1,
+              "goal": 65,
+              "rights": 3,
+              "refund42": "half",
+              "cause42": "any",
+              "penalty42": 9,
+              "option": null,
+              "week": 9,
+              "salaryRelief": 396000,
+              "playerScore": 0.6600295150231142,
+              "ownerScore": 0.6507514513717582,
+              "tenantScore": 1.6169735258649842,
+              "won": true,
+              "standby": 0.36411256065424197
+            }
+          ]
+        ],
+        "requests": [
+          [
+            "c49",
+            26,
+            26
+          ]
+        ],
+        "initial": [
+          "Sporting CP",
+          "Lyon"
+        ],
+        "final": [
+          "Fulham",
+          "Lyon"
+        ]
+      },
+      "former": {
+        "rounds": [
+          [
+            {
+              "player": "Gustavo Oliveira",
+              "from": "Sporting CP",
+              "to": "Fulham",
+              "fee": 537,
+              "share": 0,
+              "goal": 82,
+              "rights": 1,
+              "refund42": "rest",
+              "cause42": "minutes",
+              "penalty42": 0,
+              "option": null,
+              "week": 12.1,
+              "salaryRelief": 0,
+              "playerScore": 1.269018907726767,
+              "ownerScore": 1.2959542858517363,
+              "tenantScore": 5.445005452408935,
+              "won": true,
+              "standby": 0.017277400199019407
+            },
+            {
+              "player": "Gustavo Oliveira",
+              "from": "Sporting CP",
+              "to": "Lyon",
+              "fee": 550,
+              "share": 0,
+              "goal": 73,
+              "rights": 1,
+              "refund42": "rest",
+              "cause42": "minutes",
+              "penalty42": 0,
+              "option": null,
+              "week": 12.1,
+              "salaryRelief": 0,
+              "playerScore": 1.201632762720321,
+              "ownerScore": 1.1917838101594738,
+              "tenantScore": 0.8819997441242489,
+              "won": false,
+              "standby": 0.017277400199019407
+            },
+            {
+              "player": "Boubacar Soumah",
+              "from": "Lille",
+              "to": "Lyon",
+              "fee": 326,
+              "share": 1,
+              "goal": 65,
+              "rights": 3,
+              "refund42": "half",
+              "cause42": "any",
+              "penalty42": 9,
+              "option": null,
+              "week": 9,
+              "salaryRelief": 396000,
+              "playerScore": 0.6509426513150838,
+              "ownerScore": 0.6444981758383069,
+              "tenantScore": 0.6044919633287417,
+              "won": false,
+              "standby": 0.36411256065424197
+            }
+          ],
+          [
+            {
+              "player": "Gustavo Oliveira",
+              "from": "Sporting CP",
+              "to": "Lyon",
+              "fee": 17,
+              "share": 1,
+              "goal": 74,
+              "rights": 3,
+              "refund42": "rest",
+              "cause42": "minutes",
+              "penalty42": 0,
+              "option": null,
+              "week": 12.1,
+              "salaryRelief": 532400,
+              "playerScore": 1.1020075640683191,
+              "ownerScore": 1.0595663994882203,
+              "tenantScore": 1.750552875494959,
+              "won": true,
+              "standby": 0.017277400199019407
+            },
+            {
+              "player": "Boubacar Soumah",
+              "from": "Lille",
+              "to": "Lyon",
+              "fee": 326,
+              "share": 1,
+              "goal": 65,
+              "rights": 3,
+              "refund42": "half",
+              "cause42": "any",
+              "penalty42": 9,
+              "option": null,
+              "week": 9,
+              "salaryRelief": 396000,
+              "playerScore": 0.6600295150231142,
+              "ownerScore": 0.6507514513717582,
+              "tenantScore": 1.6169735258649842,
+              "won": false,
+              "standby": 0.36411256065424197
+            }
+          ]
+        ],
+        "requests": [
+          [
+            "c49",
+            26,
+            26
+          ],
+          [
+            "c173",
+            26,
+            26
+          ]
+        ],
+        "initial": [
+          "Sporting CP",
+          "Lille"
+        ],
+        "final": [
+          "Fulham",
+          "Lille"
+        ]
+      },
+      "visibility": {
+        "names": [
+          [
+            "p1hc5jsr-8",
+            "Gustavo Oliveira",
+            26
+          ],
+          [
+            "p1f48q8z-0",
+            "Wilmar Castro",
+            26
+          ],
+          [
+            "p1gi6qpu-7",
+            "Bruno Silva",
+            26
+          ],
+          [
+            "p1eu94k0-1",
+            "Rui Fonseca",
+            26
+          ]
+        ],
+        "active": {
+          "pressure": -0.9495020915588785,
+          "future": 0.42221520000000007,
+          "needNow": 0.017277400199019407,
+          "loss": 0.36
+        },
+        "unemployed": {
+          "pressure": -1.2853550915588778,
+          "future": 0.08636220000000001,
+          "needNow": 0,
+          "loss": 0.36
+        },
+        "empty": {
+          "pressure": -1.2853550915588778,
+          "future": 0.08636220000000001,
+          "needNow": 0,
+          "loss": 0.36
+        },
+        "cleared": [
+          {
+            "player": "Gustavo Oliveira",
+            "from": "Sporting CP",
+            "to": "Fulham",
+            "fee": 537,
+            "share": 0,
+            "goal": 82,
+            "rights": 1,
+            "refund42": "rest",
+            "cause42": "minutes",
+            "penalty42": 0,
+            "option": null,
+            "week": 12.1,
+            "salaryRelief": 0,
+            "playerScore": 1.269018907726767,
+            "ownerScore": 1.3132316860507558,
+            "tenantScore": 5.445005452408935,
+            "won": true,
+            "standby": 0
+          },
+          {
+            "player": "Gustavo Oliveira",
+            "from": "Sporting CP",
+            "to": "Lyon",
+            "fee": 550,
+            "share": 0,
+            "goal": 73,
+            "rights": 1,
+            "refund42": "rest",
+            "cause42": "minutes",
+            "penalty42": 0,
+            "option": null,
+            "week": 12.1,
+            "salaryRelief": 0,
+            "playerScore": 1.201632762720321,
+            "ownerScore": 1.2090612103584932,
+            "tenantScore": 0.8819997441242489,
+            "won": false,
+            "standby": 0
+          },
+          {
+            "player": "Boubacar Soumah",
+            "from": "Lille",
+            "to": "Lyon",
+            "fee": 326,
+            "share": 1,
+            "goal": 65,
+            "rights": 3,
+            "refund42": "half",
+            "cause42": "any",
+            "penalty42": 9,
+            "option": null,
+            "week": 9,
+            "salaryRelief": 396000,
+            "playerScore": 0.6509426513150838,
+            "ownerScore": 0.6444981758383069,
+            "tenantScore": 0.6044919633287417,
+            "won": false,
+            "standby": 0.36411256065424197
+          }
+        ]
+      }
+    },
+    "receipt": {
+      "buyer": "Fulham",
+      "day": 26,
+      "fee": 537,
+      "share": 0,
+      "goal": 82,
+      "cashDelta": [
+        -537000,
+        537000
+      ]
+    },
+    "day": 27,
+    "destinations": [
+      "Fulham",
+      "Lyon"
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{"spel": "KV", "taak": "nieuw", "zoek_ms": 170, "knop": 1, "direct": true, "tekst": "Nieuwe carrière\nKies een club, of begin "}
+{"spel": "KV", "taak": "nieuw", "ms": 727, "acties": 1}
+{"spel": "KV", "taak": "clubkeuze", "zoek_ms": 47, "knop": null, "direct": false, "tekst": ""}
+{"spel": "KV", "taak": "clubkeuze", "ms": 422, "acties": 1}
+{"spel": "KV", "taak": "start", "zoek_ms": 52, "knop": 9, "direct": true, "tekst": "Start carrière"}
+{"spel": "KV", "taak": "start", "ms": 5678, "acties": 1}
+{"spel": "KV", "taak": "menu", "zoek_ms": 51, "knop": 39, "direct": true, "tekst": "MENU"}
+{"spel": "KV", "taak": "menu", "ms": 508, "acties": 1}
+{"spel": "KV", "taak": "afsluiten", "zoek_ms": 16, "knop": 27, "direct": false, "tekst": "Hoofdmenu"}
+{"spel": "KV", "taak": "afsluiten", "ms": 325, "acties": 1}
+{"spel": "KV", "taak": "hervat", "zoek_ms": 18, "knop": 1, "direct": true, "tekst": "Carrière voortzetten"}
+{"spel": "KV", "taak": "hervat", "ms": 760, "acties": 1}
+{"spel": "KV", "taak": "agenda", "zoek_ms": 57, "knop": 4, "direct": true, "tekst": "Open de kalender"}
+{"spel": "KV", "taak": "agenda", "ms": 918, "acties": 1}
+{"spel": "KV", "taak": "terug", "zoek_ms": 11, "knop": 1, "direct": true, "tekst": "Terug naar Overzicht"}
+{"spel": "KV", "taak": "terug", "ms": 423, "acties": 1}
+{"spel": "KV", "taak": "dag", "zoek_ms": 102, "knop": 6, "direct": true, "tekst": "Volgende dag"}
+{"spel": "KV", "taak": "dag", "ms": 1955, "acties": 1}
+{"spel": "KV", "taak": "verkeerde-ingang", "zoek_ms": 13, "knop": 2, "direct": true, "tekst": "Inbox, 4 ongelezen"}
+{"spel": "KV", "taak": "verkeerde-ingang", "ms": 600, "acties": 1}
+{"spel": "KV", "taak": "herstel", "zoek_ms": 12, "knop": 1, "direct": true, "tekst": "Terug naar Overzicht"}
+{"spel": "KV", "taak": "herstel", "ms": 389, "acties": 1}
+{"spel": "KV", "taak": "contract-lezen", "zoek_ms": 104, "knop": 27, "direct": false, "tekst": "Bekijk het voorstel"}
+{"spel": "KV", "taak": "contract-lezen", "ms": 885, "acties": 1}
+{"spel": "voor", "taak": "nieuw", "zoek_ms": 102, "knop": 3, "direct": true, "tekst": "Nieuwe carrière\n→"}
+{"spel": "voor", "taak": "contract-lezen", "zoek_ms": 13, "knop": 21, "direct": true, "tekst": "Carrière starten"}
+{"versie": "voor", "taak": "contract-lezen", "ms": 3077, "acties": 1, "route": ["newcareer"]}
+{"spel": "voor", "taak": "hervat", "zoek_ms": 8, "knop": 3, "direct": true, "tekst": "Carrière hervatten\n→"}
+{"versie": "voor", "taak": "hervat", "ms": 743, "acties": 1, "route": ["load:ssl-23901-c16"]}
+{"spel": "voor", "taak": "agenda", "zoek_ms": 16, "knop": 8, "direct": true, "tekst": "Kalender"}
+{"versie": "voor", "taak": "agenda", "ms": 410, "acties": 1, "route": ["tab:Kalender"]}
+{"spel": "voor", "taak": "terug", "zoek_ms": 34, "knop": 10, "direct": true, "tekst": "Terug"}
+{"versie": "voor", "taak": "terug", "ms": 496, "acties": 1, "route": ["back15"]}
+{"spel": "voor", "taak": "dag", "zoek_ms": 14, "knop": 14, "direct": true, "tekst": "Eén dag verder"}
+{"versie": "voor", "taak": "dag", "ms": 20046, "acties": 1, "route": ["nextday"]}
+{"spel": "voor", "taak": "verkeerde-ingang", "zoek_ms": 13, "knop": 4, "direct": true, "tekst": "Inbox\n5"}
+{"versie": "voor", "taak": "verkeerde-ingang", "ms": 434, "acties": 1, "route": ["go15:Inbox:"]}
+{"spel": "voor", "taak": "herstel", "zoek_ms": 29, "knop": 10, "direct": true, "tekst": "Terug"}
+{"versie": "voor", "taak": "herstel", "ms": 575, "acties": 1, "route": ["back15"]}
+{"spel": "na", "taak": "nieuw", "zoek_ms": 116, "knop": 3, "direct": true, "tekst": "Nieuwe carrière\n→"}
+{"spel": "na", "taak": "contract-lezen", "zoek_ms": 34, "knop": 21, "direct": true, "tekst": "Carrière starten"}
+{"versie": "na", "taak": "contract-lezen", "ms": 4246, "acties": 1, "route": ["newcareer"]}
+{"spel": "na", "taak": "hervat", "zoek_ms": 10, "knop": 3, "direct": true, "tekst": "Carrière hervatten\n→"}
+{"versie": "na", "taak": "hervat", "ms": 908, "acties": 1, "route": ["load:ssl-23901-c16"]}
+{"spel": "na", "taak": "agenda", "zoek_ms": 35, "knop": 8, "direct": true, "tekst": "Kalender"}
+{"versie": "na", "taak": "agenda", "ms": 1007, "acties": 1, "route": ["tab:Kalender"]}
+{"spel": "na", "taak": "terug", "zoek_ms": 10, "knop": 10, "direct": true, "tekst": "Terug"}
+{"versie": "na", "taak": "terug", "ms": 516, "acties": 1, "route": ["back15"]}
+{"spel": "na", "taak": "dag", "zoek_ms": 65, "knop": 14, "direct": true, "tekst": "Eén dag verder"}
+{"versie": "na", "taak": "dag", "ms": 26183, "acties": 1, "route": ["nextday"]}
+{"spel": "na", "taak": "verkeerde-ingang", "zoek_ms": 13, "knop": 4, "direct": true, "tekst": "Inbox\n5"}
+{"versie": "na", "taak": "verkeerde-ingang", "ms": 409, "acties": 1, "route": ["go15:Inbox:"]}
+{"spel": "na", "taak": "herstel", "zoek_ms": 12, "knop": 10, "direct": true, "tekst": "Terug"}
+{"versie": "na", "taak": "herstel", "ms": 318, "acties": 1, "route": ["back15"]}

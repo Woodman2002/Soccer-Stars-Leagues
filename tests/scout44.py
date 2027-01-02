@@ -12,8 +12,8 @@ def view(page,label):
     expect(summary).to_have_count(1)
     summary.tap()
     body=page.locator('#sheet .fold12[open]').filter(has_text='Over een jaar')
-    expect(body.locator('.line12')).to_have_count(5)
-    for text in ['Rating nu','Schotkracht','Precisie','Massa','Conditie','geschatte marge']:
+    expect(body.locator('.line12')).to_have_count(6)
+    for text in ['Bij volledige fitheid','Verwacht over een jaar','Schotkracht','Precisie','Massa','Conditie','geschatte marge']:
         expect(body).to_contain_text(text)
     for width,height in [(320,568),(360,760),(390,844),(568,320)]:
         page.set_viewport_size(dict(width=width,height=height))
@@ -54,6 +54,7 @@ writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
         page.locator('#markettext').fill('Rafael Nascimento')
         tap(page,'findmarket')
         tap(page,'bid:extBRA:p5bjffl-0')
+        page.locator('#sheet .foreignBid49 [data-bid-step=quality]').tap()
         expect(page.locator('#sheet')).to_contain_text('Mogelijke piek')
         view(page,'Buitenlandse club')
         assert page.reload().from_service_worker

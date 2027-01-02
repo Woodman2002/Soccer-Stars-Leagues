@@ -54,8 +54,8 @@ for(const deinze of [false,true])test((deinze?'Deinze':'Tubize')+' · tekort beh
  assert.equal(years[0].deepest.day,172);
  assert.equal(years[1].recovery.day,deinze?36:13);
  const html=A.commitment42(w,t,p,terms);
- assert.match(html,/Eerste minstand · S1 · afrekening · dag 172/);
- assert.match(html,/Saldo aan het eind van het seizoen zonder dit voorstel/);
+ assert.match(html,/Eerste minstand · afrekening · 24 dec 2026/);
+ assert.match(html,/Eindsaldo zonder voorstel/);
  assert.doesNotMatch(html,/undefined|NaN|Infinity|geen toestemming/);
  assert.deepEqual(t,snapshot);
  assert.deepEqual(F.paymentCalendar43(JSON.parse(JSON.stringify(w)),t,p,terms),years);
@@ -168,7 +168,10 @@ test('Dezelfde grens voor de zichtbare begroting en toestemming, ook bij delegat
  assert.match(display(),/Het bestuur geeft geen toestemming/);
  t.policy21={cap:52*F.wagePlan10(w,t).weekly};
  assert.match(assess().reason,/salarisbudget/);
- assert.match(display(),/Mandaat.*salarisbudget/);
+ const warning=display();
+ assert.match(warning,/De eigenaar bepaalt de loongrens\./);
+ assert.ok(warning.includes(assess().reason));
+ assert.doesNotMatch(warning,/Jij beslist als eigenaar|Licentievoorwaarden/);
  assert.ok(D.renewPermit11(w,t,p,0,terms.weekly,terms).ok);
  w.owner21={active:t.id};
  assert.ok(assess().ok);
@@ -235,4 +238,22 @@ test('Twee open voorcontracten van € 17.000 · één euro verschil bij de geli
   assert.equal(plan.rows[0].payroll,book.rows[0].payroll);
   assert.equal(plan.rows[1].payroll,money(book.rows[1].payroll+52*M.summers42(w,buyer).weekly));
  }
+});
+
+test('Oud seizoen van 320 dagen gevolgd door twee gewone jaren met eigen betaaldatums',()=>{
+ const {w,t}=fixture();
+ w.long16=true;w.aug16=true;
+ const plan=F.commitment42(w,t,null,{},undefined,2);
+ const calendar=F.paymentCalendar43(w,t,null,{},plan);
+ assert.equal(calendar.length,3);
+ for(const [i,season] of calendar.entries()){
+  const days=season.events.filter(e=>e.kind==='pay').map(e=>e.day);
+  const number=i?172:320;
+  assert.deepEqual(days,Array.from({length:52},(_,n)=>Math.round(number*(n+1)/52)));
+  assert.equal(season.events.at(-1).day,number);
+  assert.equal(season.events.at(-1).cash,plan.rows[i].cash);
+ }
+ assert.deepEqual(U.paymentCalendar43(w,t,null,{},plan),calendar);
+ const html=A.paymentCalendar43(w,t,null,{},plan);
+ for(const stamp of ['11 aug 2026','8 jul 2027','8 jul 2028'])assert.ok(html.includes(stamp),stamp);
 });

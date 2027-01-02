@@ -26,3 +26,16 @@ test('Geen stille afronding of extra nullen voor een onregelmatig bod',()=>{
  assert.ok(Number.isNaN(read('2.001,00',1000)));
  assert.equal(read('2.001,00'),2.001);
 });
+test('De editor leest hele euro’s zonder een bedrag bij te sturen',()=>{
+ const read=(value,euros='1',min='0')=>UI.readEuros49({value,dataset:{euros,min}});
+ for(const raw of ['900719','900.719','€ 900.719,00'])assert.equal(read(raw),900719);
+ assert.equal(read('0','1000'),0);
+ assert.equal(read('1.234.000','1000'),1234000);
+ assert.equal(read('1.000.000.000.000','1000'),1e12);
+ for(const value of ['','-1','1e3','1.23','20.001,01','1.000.000.000.001']){
+  assert.ok(Number.isNaN(read(value)),value);
+ }
+ assert.ok(Number.isNaN(read('2.001','1000')));
+ assert.ok(Number.isNaN(read('0','1','1')));
+ assert.ok(Number.isNaN(read('123.000','1000','124000')));
+});

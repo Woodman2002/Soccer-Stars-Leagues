@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
+import {voorLoonstap49} from './startloon49.mjs';
 import {oudeBeginstand} from './beginstand.mjs';
 const {world_career:C,world_emergency:E,core_players:P,world_deals:D,world_market:M}=await engine();
 const sample=C.createWorld(null,23901);
@@ -47,7 +48,15 @@ test('Vorige baan levert een loonschaal, geen tweede sterpremie en geen harde ra
 });
 
 test('Vrije spelers uit het topsegment wegen rol, werkgever en werkelijk vorig loon afzonderlijk',()=>{
- const w=structuredClone(sample),t=w.teams.c0,domestic=w.teams.c31,elite=w.teams.c170;
+ const old=topOffers(voorLoonstap49()),current=topOffers(structuredClone(sample));
+ assert.ok(old.some(([yes])=>yes)&&old.some(([yes])=>!yes));
+ // Bij de nieuwe start behoren Moore en Sørensen tot de vrije spelers. Zij
+ // wachten allebei op een club die beter bij hun sportieve ambitie past.
+ for(const id of ['p3zikg6-0','p1nw7jgf-0'])
+  assert.deepEqual(current.find(([,,,player])=>player===id),[false,true,false,id]);
+});
+function topOffers(w){
+ const t=w.teams.c0,domestic=w.teams.c31,elite=w.teams.c170;
  const top=w.free.filter(p=>P.overall(p)>=90);
  assert.ok(top.length>=2);
  const proposals=top.map(p=>{
@@ -64,11 +73,11 @@ test('Vrije spelers uit het topsegment wegen rol, werkgever en werkelijk vorig l
   const other=structuredClone(p);
   other.prior20.wage/=2;
   assert.ok(D.proposal(w,t,other,null,3).weekly<a.weekly);
-  return [a.willing,b.willing,c.willing];
+  return [a.willing,b.willing,c.willing,p.id];
  });
- assert.ok(proposals.some(([yes])=>yes)&&proposals.some(([yes])=>!yes));
  assert.ok(proposals.some(([,high,low])=>high&&!low));
-});
+ return proposals;
+}
 
 test('De twee echte oude beginsaves behouden de volledige personeelslijst bij importcontrole',async()=>{
  globalThis.window={addEventListener(){}};

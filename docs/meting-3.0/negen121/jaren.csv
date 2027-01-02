@@ -1,0 +1,33 @@
+S;club;id;klasse;duels;kas_begin;loon_begin;spelers;besluit;tekort;dekking;boedel;kas_volgend
+6;Excelsior;c14;2;16;63713;0;9;verbod;295116;6145000;;0
+7;Excelsior;c14;2;15;0;298116;6;puntenaftrek;382051;3998000;;-22103
+8;Excelsior;c14;2;0;-22103;361948;3;failliet;856172;839000;856172;17000
+9;Excelsior;c14;5;4;17000;0;7;volgen;;;;50260
+6;FC Emmen;c25;4;11;-6533;1000;7;hersteld;;;;200886
+7;FC Emmen;c25;4;13;200886;0;5;uitgavenbeperking;33735;1496000;;-32488
+8;FC Emmen;c25;4;13;-32488;1247;5;puntenaftrek;78718;799000;;-38916
+9;FC Emmen;c25;4;0;-38916;39918;3;failliet;211963;76000;211963;17000
+6;VVV-Venlo;c28;4;11;143778;0;10;volgen;;;;9237
+7;VVV-Venlo;c28;3;15;9237;0;5;toezicht;35219;2785000;;-35219
+8;VVV-Venlo;c28;3;0;-35219;0;4;hogere licentie geweigerd;376991;1185000;;-77629
+9;VVV-Venlo;c28;5;0;-77629;299362;2;hogere licentie geweigerd;578939;640000;;-128429
+6;Portsmouth;c61;4;15;1916410;0;9;uitgavenbeperking;82065;13525000;;0
+7;Portsmouth;c61;4;15;0;86065;6;puntenaftrek;489776;8222000;;0
+8;Portsmouth;c61;4;0;0;489776;3;failliet;691292;606000;691292;79000
+9;Portsmouth;c61;5;3;79000;0;7;geen;;;;120065
+6;Greuther Fürth;c100;5;4;251223;0;12;geen;;;;681303
+7;Greuther Fürth;c100;4;15;681303;0;8;toezicht;103885;4475000;;-62885
+8;Greuther Fürth;c100;5;5;-62885;0;9;hogere licentie geweigerd;158411;1569000;;-105044
+9;Greuther Fürth;c100;5;0;-105044;53367;4;failliet;512968;378000;512968;79000
+6;Lokeren;c229;3;17;316128;0;5;toezicht;44701;1861000;;-44701
+7;Lokeren;c229;3;15;-44701;1000;8;verbod;57922;1725705;;-38922
+8;Lokeren;c229;4;14;-38922;0;6;puntenaftrek;140782;962000;;-71303
+9;Lokeren;c229;4;15;-71303;69479;5;failliet;145383;113222;145383;5000
+6;Deinze;c235;4;15;40083;0;12;uitgavenbeperking;34433;2211000;;-29694
+7;Deinze;c235;4;16;-29694;4739;6;puntenaftrek;117966;1128000;;-44080
+8;Deinze;c235;4;0;-44080;73886;2;failliet;305911;0;305911;5000
+9;Deinze;c235;5;4;5000;0;7;toezicht;5850;109000;;6150
+6;Académico Viseu;c253;1;17;273375;0;11;geen;;;;648308
+7;Académico Viseu;c253;2;16;648308;0;10;volgen;;;;194003
+8;Académico Viseu;c253;3;17;194003;0;6;verbod;230649;9738000;;-68246
+9;Académico Viseu;c253;4;0;-68246;140403;3;failliet;606280;0;606280;14000

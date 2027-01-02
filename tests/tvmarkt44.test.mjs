@@ -1,12 +1,14 @@
+import {voorDuurEnClubs49} from './clubstart49.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
+import {voorLoonstap49} from './startloon49.mjs';
 import {oudeBeginstand} from './beginstand.mjs';
 globalThis.window={addEventListener(){}};
 globalThis.matchMedia=()=>({matches:false,addEventListener(){}});
 globalThis.document={addEventListener(){},documentElement:{classList:{toggle(){}}}};
 globalThis.location=new URL('https://localhost/');
-const {world_career:C,world_finance:F,world_competitions:K,core_players:P,world_deals:D,world_licence:V,world_coach_finance:I}=await engine();
+const {data_clubs:Clubs,world_career:C,world_finance:F,world_competitions:K,core_players:P,world_deals:D,world_licence:V,world_coach_finance:I}=await engine();
 const {world_storage:S}=await engine('ui/game.js','ui/month.js');
 const sample=C.createWorld(null,23901);
 const nl=K.division(sample,'Nederland',0),en=K.division(sample,'Engeland',0);
@@ -350,8 +352,16 @@ test('TV18 · een bank telt de twee resterende uitkeringen mee, ook bij elf aflo
  assert.ok(F.takeLoan44(w,t,70,true));
  assert.equal(t.debt20,70);
 });
-test('TV18b · bij de nieuwe Bastia-selectie valt het dieptepunt al bij de eerste uitkering',()=>{
- const source=structuredClone(sample),w=structuredClone(sample),t=w.teams.c202;
+test('TV18b · de eerste uitkering maakt de lening voor Bastia vóór de loonstappen betaalbaar',()=>{
+ bankTV(voorLoonstap49(),2.221,false);
+});
+const earlier49=voorDuurEnClubs49(C,F,Clubs);
+test('TV18c · in beide situaties bij Bastia telt op het dieptepunt alleen de eerste uitkering',()=>{
+ bankTV(structuredClone(earlier49),44.709,true);
+ bankTV(structuredClone(sample),2.323,false);
+});
+function bankTV(w,low,withoutPremium){
+ const source=structuredClone(w),t=w.teams.c202;
  for(let i=1;i<=4;i++){
   close(source,i===1?Array.from({length:9},()=>duel([3,1],0,t.id,en[0])):[]);
   source.year++;
@@ -363,29 +373,66 @@ test('TV18b · bij de nieuwe Bastia-selectie valt het dieptepunt al bij de eerst
  const premium=F.tvValue44(w,t);
  assert.equal(premium,1.828);
  assert.equal(a.term,11);
- assert.equal(a.bankLow,2.221);
+ assert.equal(a.bankLow,low);
+ assert.equal(b.serviceable,withoutPremium);
+ if(low===2.323){
+  // Positive closing cash alone does not cover the next opening day.
+  assert.equal(b.bankLow,.495);
+  assert.match(b.reason,/6 jul 2031.*1\.505/);
+  assert.equal(a.next,87.028);
+  assert.equal(b.next,83.372);
+ }
  assert.equal(a.bankLow,a.closing);
  assert.equal(F.round9(a.bankLow-b.bankLow),premium);
  assert.equal(F.round9(a.next-b.next),2*premium);
  assert.ok(a.serviceable);
-});
+}
 test('TV19 · een verkocht percentage van Elche volgt de nieuwe uitslagen en komt eenmaal bij het fonds',()=>{
  // De biedingen gaan bij de nieuwe kas en lonen naar andere clubs.
  verifyTVShare(oudeBeginstand(23901,null),'c119',104.785);
 });
-test('TV19b · ook voor het actuele bod bij VVV-Venlo sluit de afdracht na veranderde uitslagen',()=>{
- verifyTVShare(structuredClone(sample),'c28',14.292,'c0');
+test('TV19b · de oorspronkelijke afdracht van VVV-Venlo volgt de uitslag',()=>{
+ verifyTVShare(voorLoonstap49(),'c28',14.292,'c0',10);
 });
-function verifyTVShare(w,id,offer,participant='c131'){
+test('TV19c · bij de nieuwe verdeling krijgt VVV-Venlo een kleiner bod. Ook dat wordt eenmaal afgerekend',()=>{
+ verifyTVShare(structuredClone(earlier49),'c28',5.714,'c0',4);
+});
+test('TV19d · meer ruimte bij de fondsen geeft beide selecties een groter bod op dezelfde rechten',()=>{
+ for(const w of [voorLoonstap49(),structuredClone(earlier49)]){
+  const {a}=prepareTVShare(w,'c28','c0',1000);
+  assert.equal(a.country,'België');
+  assert.equal(a.pct,11);
+  assert.ok(a.advance>14.292);
+ }
+});
+test('TV19e · in de huidige opening krijgt VVV bij beide fondsgroottes geen voorschot',()=>{
+ for(const capital of [500,1000]){
+  const w=structuredClone(sample),t=w.teams.c28;
+  assert.equal(t.cash,57.423);
+  mediaRound(w,'c0',capital);
+  assert.equal(t.media44,undefined);
+  assert.equal(t.cash,57.423);
+  assert.equal(F.settlement(w,t,null,1,true).ceded44,0);
+ }
+});
+function mediaRound(w,participant,capital){
  const games=score=>Array.from({length:9},()=>duel(score,0,participant,en[0]));
- const t=w.teams[id];
  w.tv44=series(games([3,1]),w).tv44;w.year=2;w.day=2;
- for(const country of ['België','Frankrijk'])assert(I.direct44(w,country,500));
+ for(const country of ['België','Frankrijk'])assert(I.direct44(w,country,capital));
  F.mediaDay44(w);
+ return games;
+}
+function prepareTVShare(w,id,participant,capital=500){
+ const t=w.teams[id],games=mediaRound(w,participant,capital);
  const a=t.media44;
  assert.equal(a.status,'held');
  assert.equal(a.base,F.tvShare44(F.settlement(w,t,null,1,true).grossRights44,a.pct));
+ return {a,t,games};
+}
+function verifyTVShare(w,id,offer,participant='c131',pct){
+ const {a,t,games}=prepareTVShare(w,id,participant);
  assert.equal(a.advance,offer);
+ if(pct!=null)assert.equal(a.pct,pct);
  const expected=a.base,advance=a.advance,first=F.settlement(w,t),key=F.mediaKey44(a),cash=t.cash;
  assert(F.decideMedia44(w,t,true,key,true));
  assert.equal(F.round9(t.cash-cash),advance);

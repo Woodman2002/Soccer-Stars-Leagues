@@ -1,0 +1,62 @@
+id;club;begin;eerste;vanaf;tot;einde;dagen;eerdere_opheffing;terugval_na_dagen;jaar
+c14;Excelsior;S1 d7;uitgavenbeperking;7;S1 d20;hersteld;13;;;1
+c32;MVV Maastricht;S1 d7;uitgavenbeperking;7;S1 d20;hersteld;13;;;1
+c178;Brest;S1 d7;uitgavenbeperking;7;S2 d7;hersteld;172;;;1
+c232;Heist;S1 d7;uitgavenbeperking;7;S1 d20;hersteld;13;;;1
+c235;Deinze;S1 d7;uitgavenbeperking;7;S1 d18;hersteld;11;;;1
+c232;Heist;S1 d35;uitgavenbeperking;35;S1 d42;hersteld;7;S1 d20;15;1
+c232;Heist;S1 d49;uitgavenbeperking;49;S1 d51;hersteld;2;S1 d42;7;1
+c232;Heist;S1 d172;toezicht;172;S2 d2;hersteld;2;S1 d51;121;1
+c233;Tubize;S2 d105;uitgavenbeperking;277;S2 d164;hersteld;59;;;2
+c61;Portsmouth;S2 d112;uitgavenbeperking;284;S2 d119;hersteld;7;;;2
+c61;Portsmouth;S2 d126;uitgavenbeperking;298;S2 d172;hersteld;46;S2 d119;7;2
+c232;Heist;S2 d161;verbod;333;S5 d35;failliet;390;S2 d2;159;2
+c268;Mafra;S2 d161;uitgavenbeperking;333;S2 d168;hersteld;7;;;2
+c231;Seraing;S2 d172;toezicht;344;S3 d2;hersteld;2;;;2
+c233;Tubize;S2 d172;toezicht;344;S3 d18;hersteld;18;S2 d164;8;2
+c32;MVV Maastricht;S2 d172;toezicht;344;S3 d2;hersteld;2;S1 d20;324;2
+c231;Seraing;S3 d7;verbod;351;S3 d18;hersteld;11;S3 d2;5;3
+c32;MVV Maastricht;S3 d14;verbod;358;S3 d18;hersteld;4;S3 d2;12;3
+c32;MVV Maastricht;S3 d172;puntenaftrek;516;S4 d18;hersteld;18;S3 d18;154;3
+c32;MVV Maastricht;S4 d21;verbod;537;S4 d28;hersteld;7;S4 d18;3;4
+c32;MVV Maastricht;S4 d35;verbod;551;S4 d52;hersteld;17;S4 d28;7;4
+c32;MVV Maastricht;S4 d70;verbod;586;S4 d71;hersteld;1;S4 d52;18;4
+c32;MVV Maastricht;S4 d77;verbod;593;S5 d18;hersteld;113;S4 d71;6;4
+c61;Portsmouth;S4 d161;uitgavenbeperking;677;S4 d164;hersteld;3;S2 d172;333;4
+c233;Tubize;S4 d172;toezicht;688;S5 d2;hersteld;2;S3 d18;326;4
+c268;Mafra;S5 d112;uitgavenbeperking;800;S8 d10;hersteld;414;S2 d168;460;5
+c32;MVV Maastricht;S5 d172;herstelplan;860;S6 d1;hersteld;1;S5 d18;154;5
+c57;West Brom;S5 d172;toezicht;860;S6 d2;hersteld;2;;;5
+c233;Tubize;S5 d172;puntenaftrek;860;S6 d3;hersteld;3;S5 d2;170;5
+c231;Seraing;S6 d7;uitgavenbeperking;867;S6 d18;hersteld;11;S3 d18;505;6
+c235;Deinze;S6 d42;uitgavenbeperking;902;S6 d91;hersteld;49;S1 d18;884;6
+c14;Excelsior;S6 d49;uitgavenbeperking;909;S6 d91;hersteld;42;S1 d20;889;6
+c14;Excelsior;S6 d98;uitgavenbeperking;958;S8 d172;failliet;418;S6 d91;7;6
+c28;VVV-Venlo;S6 d98;uitgavenbeperking;958;S6 d172;hersteld;74;;;6
+c131;Cádiz;S6 d105;uitgavenbeperking;965;S6 d172;hersteld;67;;;6
+c61;Portsmouth;S6 d168;uitgavenbeperking;1028;S8 d172;failliet;348;S4 d164;348;6
+c227;Lierse;S6 d172;toezicht;1032;S7 d18;hersteld;18;;;6
+c231;Seraing;S6 d172;uitgavenbeperking;1032;S7 d18;hersteld;18;S6 d18;154;6
+c233;Tubize;S6 d172;toezicht;1032;S8 d21;hersteld;193;S6 d3;169;6
+c235;Deinze;S6 d172;uitgavenbeperking;1032;S7 d51;hersteld;51;S6 d91;81;6
+c32;MVV Maastricht;S6 d172;toezicht;1032;S7 d2;hersteld;2;S6 d1;171;6
+c264;Portimonense;S7 d7;uitgavenbeperking;1039;S7 d18;hersteld;11;;;7
+c28;VVV-Venlo;S7 d14;uitgavenbeperking;1046;S7 d18;hersteld;4;S6 d172;14;7
+c32;MVV Maastricht;S7 d14;verbod;1046;S7 d18;hersteld;4;S7 d2;12;7
+c57;West Brom;S7 d28;uitgavenbeperking;1060;S7 d172;hersteld;144;S6 d2;198;7
+c232;Heist;S7 d91;uitgavenbeperking;1123;S8 d52;hersteld;133;;;7
+c235;Deinze;S7 d112;verbod;1144;S8 d172;failliet;232;S7 d51;61;7
+c264;Portimonense;S7 d112;uitgavenbeperking;1144;S7 d172;hersteld;60;S7 d18;94;7
+c32;MVV Maastricht;S7 d147;verbod;1179;S8 d18;hersteld;43;S7 d18;129;7
+c131;Cádiz;S7 d172;uitgavenbeperking;1204;S8 d0;hersteld;0;S6 d172;172;7
+c28;VVV-Venlo;S7 d172;toezicht;1204;;lopend;;S7 d18;154;7
+c231;Seraing;S7 d172;puntenaftrek;1204;S8 d52;hersteld;52;S7 d18;154;7
+c231;Seraing;S8 d70;verbod;1274;S8 d71;hersteld;1;S8 d52;18;8
+c231;Seraing;S8 d105;verbod;1309;S8 d112;hersteld;7;S8 d71;34;8
+c231;Seraing;S8 d119;verbod;1323;;lopend;;S8 d112;7;8
+c268;Mafra;S8 d133;verbod;1337;S8 d172;hersteld;39;S8 d10;123;8
+c232;Heist;S8 d154;uitgavenbeperking;1358;;lopend;;S8 d52;102;8
+c227;Lierse;S8 d172;toezicht;1376;;lopend;;S7 d18;326;8
+c233;Tubize;S8 d172;herstelplan;1376;;lopend;;S8 d21;151;8
+c32;MVV Maastricht;S8 d172;herstelplan;1376;;lopend;;S8 d18;154;8
+c57;West Brom;S8 d172;toezicht;1376;;lopend;;S7 d172;172;8

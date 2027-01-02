@@ -33,7 +33,14 @@ test('Dijon vergelijkt twee haalbare verlengingen met dezelfde rol op de echte b
  const a=D.continuity42(w,t,p,d,signing),b=D.continuity42(w,t,p,d,q);
  assert.equal(a.timing.first,10);assert.equal(a.timing.day,17);
  assert.equal(b.timing,null);assert.ok(b.margin>a.margin);
- const normal=M.renewalTerms({...w,club:t.id},p.id,q.years,q.role,q.weekly,q.options20);
+ // The historical cash boundary uses an unemployed observer. Keeping a
+ // club id alone cannot grant access to negotiations. Compare the same
+ // terms from the club's authorised desk, preserving the AI's roster.
+ const termsFor=desk=>M.renewalTerms(desk,p.id,q.years,q.role,q.weekly,q.options20);
+ assert.ok(w.unemployed20);
+ assert.equal(termsFor({...w,club:t.id}),null);
+ const normal=termsFor({...w,club:t.id,unemployed20:null});
+ assert.ok(normal);
  assert.ok(normal.accept&&normal.affordable);
  assert.equal(p.contract,1);assert.equal(t.cash,2.212);
  // With only the actual opening balance after the first renewal, the
@@ -57,31 +64,80 @@ function mirandes(){
  assert.equal(R.building42(w,t,need),null);
  return {w,t,s,p,r,need};
 }
-test('Een nulhuursom kan loonbetaling verdringen. Risico verandert de afweging, niet de vergunning',()=>{
+function mirandesReports(published){
  const {w,t,s,p,r}=mirandes();
  const terms={share:.75,fee:0};
- function assess(risk){
+ // The first observation was measured with worker 7f445440cb9b. The
+ // historical comparison (dc394cfc) had confidence, but no margin49.
+ const latest={...r};
+ if(published){
+  assert.equal(latest.margin49,2.75);
+  assert.equal(latest.margin49,M.margin49(p,latest.confidence));
+ }else delete latest.margin49;
+ const earlier={...latest,power:67,mass:56,stamina:57,week17:3.141410662425402};
+ assert.equal(p.name,'Darwin Yotún');
+ assert.equal(p.week17,2.233);
+ assert.deepEqual([r.power,r.aim,r.mass,r.stamina,r.confidence],[68,81,57,58,55]);
+ function assess(risk,report){
   t.board20.risk=risk;
-  const review=L.review42(w,s,t,p,r),pact=L.offer27(w,s,t,p,terms.share,false,{goal:83,rights:1,refund42:"none",cause42:"any"},0,review);
+  const review=L.review42(w,s,t,p,report),pact=L.offer27(w,s,t,p,terms.share,false,{goal:83,rights:1,refund42:'none',cause42:'any'},0,review);
   assert.ok(pact.ok&&L.loanPermit11(w,t,p,terms).ok);
-  return L.tenant42(w,t,p,pact,terms,review);
+  const q=L.tenant42(w,t,p,pact,terms,review);
+  if(published){
+   // Keep the offer, wage, confidence and financial checks fixed. In this
+   // covered squad the lower estimate replaces the smaller generic discount.
+   const prior={...report};
+   delete prior.margin49;
+   const old=L.tenant42(w,t,p,pact,terms,{...review,report:prior});
+   assert.deepEqual(q.timing,old.timing);
+   assert.equal(q.burden,old.burden);
+   const exact={...prior,confidence:100},low={...exact},plan=review.depth.plan;
+   for(const key of ['power','aim','mass','stamina'])low[key]-=report.margin49;
+   const [central,downside]=[exact,low].map(x=>R.recruitScore(t,x,0,review.need,true));
+   const adjusted=central-(central-downside)*(1-plan.risk)*plan.insight;
+   assert.ok(adjusted<old.interest&&old.interest<central);
+   close(q.interest,adjusted);
+   close(old.score-q.score,old.interest-q.interest);
+  }
+  return q;
  }
- // At .1 the ordinary annual review already refuses this contract.
- // At .35 it passes and only the dated choice tips the decision.
  t.board20.risk=.1;
  assert.equal(L.loanPermit11(w,t,p,terms).ok,false);
- const daring=assess(.983),caution=assess(.35);
- for(const q of [daring,caution]){
-  assert.equal(q.timing.day,17);
-  assert.equal(q.timing.without,.094);
-  assert.equal(q.timing.extra,1.675);
-  assert.equal(q.timing.peak,1.769);
-  assert.equal(q.unfunded,false);
+ const [past,now]=[earlier,latest].map(report=>{
+  const daring=assess(.983,report),caution=assess(.35,report);
+  for(const q of [daring,caution]){
+   assert.equal(q.timing.day,17);
+   assert.equal(q.timing.without,.094);
+   assert.equal(q.timing.extra,1.675);
+   assert.equal(q.timing.peak,1.769);
+   assert.equal(q.unfunded,false);
+  }
+  assert.ok(daring.timing.penalty<caution.timing.penalty);
+  assert.ok(daring.score>0&&daring.score>caution.score);
+  return {daring,caution};
+ });
+ assert.ok(past.caution.score<0&&past.caution.score+past.caution.timing.penalty>0);
+ assert.ok(now.caution.interest>past.caution.interest);
+ assert.ok(now.caution.score>past.caution.score);
+ for(const key of ['daring','caution']){
+  assert.equal(now[key].timing.penalty,past[key].timing.penalty);
+  assert.equal(now[key].burden,past[key].burden);
  }
- assert.ok(daring.timing.penalty<caution.timing.penalty);
- assert.ok(daring.score>0&&caution.score<0);
  t.cash=5;
- assert.equal(assess(.35).timing,null);
+ for(const report of [earlier,latest]){
+  const safe=assess(.35,report);
+  assert.equal(safe.timing,null);
+  assert.ok(safe.score>0);
+ }
+ return {past,now};
+}
+test('Mirandés zonder gepubliceerde scoutmarge. Het tweede rapport maakt nulhuur bij hetzelfde loon aantrekkelijk',()=>{
+ const {now}=mirandesReports(false);
+ assert.ok(now.caution.score>0);
+});
+test('Mirandés met scoutmarge. Bij nulhuur weegt het loonrisico voor het behoedzame bestuur ook na het tweede rapport zwaarder',()=>{
+ const {now}=mirandesReports(true);
+ assert.ok(now.caution.score<0&&now.caution.score+now.caution.timing.penalty>0);
 });
 test('Een gedeeltelijke betaling en een tweede bod tellen alleen voor de relevante loonronde',()=>{
  const {w,t,r,need}=mirandes();

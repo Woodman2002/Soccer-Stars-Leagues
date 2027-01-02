@@ -66,16 +66,19 @@ test('Twee ondertekeningen op één dag bewaren afkoop van verkoper, bod en nieu
  async function route(observe){
   const {world_career:C,world_deals:deals,world_market:market,world_prices:prices,core_players:players}=await engine();
   const w=C.createWorld('c0',23901),s=w.teams.c1,b=w.teams.c2,p=s.roster.at(-1);
-  w.day=21;p.terms20={buyout:1200,release:true,dropPrice42:870};p.exit20=870;
+  w.day=21;p.terms20={appearance:3,title28:14,adjust:true,buyout:1200,release:true,dropPrice42:870};p.exit20=870;
   const dir=mkdtempSync('dist/beding-');
   t.after(()=>rmSync(dir,{recursive:true}));
   const log=observe&&observeDecisions({deals,market,players,prices},w,dir);
-  const deal={...deals.proposal(w,b,p,s,3,2),options20:{buyout:2150,release:true,dropPrice42:970}};
+  const deal={...deals.proposal(w,b,p,s,3,2),options20:{appearance:6,goal28:8,europe28:10,promotion:13,extend:true,buyout:2150,release:true,dropPrice42:970}};
   const held=market.hold28(w,b,{seller:s,p,fee:870,deal},true);
   assert.ok(held);
   // Only test the actual observation boundaries. No completion or transfer
   // is inferred merely from a tender being entered.
   deals.sign17(p,s,w,{...deal,renew:true});
+  // A change in place after signature must affect only the next
+  // observation of the previous contract, never the first new one.
+  p.terms20.appearance=9;
   deals.sign17(p,s,w,{...deal,renew:true,options20:{}});
   if(log){
    log.close('checkpoint');
@@ -85,6 +88,11 @@ test('Twee ondertekeningen op één dag bewaren afkoop van verkoper, bod en nieu
    const amounts=x=>[x.exit45,x.buyout45,x.dropPrice45];
    assert.deepEqual(amounts(proposals[0]),[870,2150,970]);
    assert.deepEqual(events.filter(e=>e.event==='signed').map(x=>[x.previousExit45,...amounts(x)]),[[870,2150,2150,970],[2150,0,0,0]]);
+   const none={appearance:0,goal28:0,promotion:0,title28:0,europe28:0,adjust:false,extend:false};
+   const agreed={...none,appearance:6,goal28:8,europe28:10,promotion:13,extend:true};
+   assert.deepEqual(events.filter(e=>e.event==='signed').map(x=>[x.previousTerms49,x.terms49]),[
+    [{...none,appearance:3,title28:14,adjust:true},agreed],[{...agreed,appearance:9},none]
+   ]);
   }
   return JSON.stringify(w);
  }

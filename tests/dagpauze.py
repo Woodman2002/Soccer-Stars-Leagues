@@ -36,6 +36,10 @@ with TemporaryDirectory(dir=DIST) as directory, sync_playwright() as pw:
             seed_next_draw(page,4711)
             click(page,'newavailable')
             initial=export(page, folder/'begin.gz')
+            expect(page.locator('[data-act=nextday]')).to_have_text('Verder')
+            expect(page.locator('[data-act=freeDay20]')).to_have_text('Tot een week verder')
+            expect(page.locator('[data-act=clock346]')).to_be_visible()
+            expect(page.locator('[data-act=advance],[data-act^="arrive:"]')).to_have_count(0)
             first=pause(page,folder,initial)
             assert page.reload().from_service_worker
             page.locator('.hero31 [data-act^="load:"]').first.tap()
@@ -64,5 +68,22 @@ assert.deepStrictEqual(JSON.parse(JSON.stringify(first)),a(process.argv[2]));
             second=export(page,folder/'dag-2.gz')
             assert second['day']==second['prepared']==initial['day']+2
             print('Offline hervat, dag',second['day'],'ochtend voorbereid')
+            # Los van de weekknop kan een vrije trainer een tijd kiezen of precies één dag doorgaan.
+            page.locator('[data-act=clock346]').tap()
+            wait=page.locator('#sheet [data-act^="wait346:"]').first
+            target=int(wait.get_attribute('data-act').split(':')[1])
+            moment=wait.text_content()
+            wait.tap()
+            expect(page.locator('body')).not_to_have_attribute('aria-busy','true',timeout=90000)
+            expect(page.locator('[data-act=clock346]')).to_have_text(moment)
+            later=export(page,folder/'later.gz')
+            assert later['day']==second['day'] and later['minute346']==target
+            assert later['fixtures']==second['fixtures']
+            assert {k:t['cash'] for k,t in later['teams'].items()}=={k:t['cash'] for k,t in second['teams'].items()}
+            click(page,'nextday')
+            next_day=export(page,folder/'volgende.gz')
+            assert next_day['day']==next_day['prepared']==later['day']+1
+            expect(page.locator('[data-act=freeDay20]')).to_be_visible()
+            print('Vrije trainer kon wachten tot',moment,'en doorgaan naar dag',next_day['day'])
     finally:
         browser.close()

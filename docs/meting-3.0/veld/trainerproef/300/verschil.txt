@@ -1,0 +1,12 @@
+anders [ 'f285' ]
+.stamp "aeffe217489520a0057352f4b1d179a4e75ce8853f991fa590b2990e84b7b577" "fb4269b3ad28f1e0ca249df139c4ac5015655a52ce87716cb568977d83c497aa"
+.rows.21.raw.teams.0.cash 4160.566 4161.086
+.rows.21.raw.teams.0.flows.projects 25.679999999999996 25.159999999999997
+.rows.21.raw.teams.0.flows.missions29 4.68 4.16
+.rows.21.raw.teams.0.mission29.0 "plxttnl-2" "p12wpa71-3"
+.rows.21.raw.teams.0.mission29.1 31 30
+.rows.21.raw.teams.0.mission29.2 "c53" "c142"
+.rows.21.raw.teams.0.mission29.3 27 26
+.rows.21.raw.teams.0.mission29.5 "Engeland" "Italië"
+.rows.21.raw.teams.0.studies42.0 ["p12wpa71-3",30,"c142",26,0.52,"Italië"] undefined
+.rows.21.prepared "64ab1040a0faf1e44ecff5349253ae8e2629bd89f663605e1efc577609bedeae" "a30708b5f4ba2c8e60b0bc08c4d08855b892b10aa203f4119d0ba56735da1322"

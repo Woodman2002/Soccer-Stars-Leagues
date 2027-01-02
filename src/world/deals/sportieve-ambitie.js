@@ -104,10 +104,19 @@ function league41(w,t,p,source,u=persona20(p),wait=source?0:searchYears41(w,p)){
  const reason=hard?'Het competitieniveau past niet bij zijn ambitie. Hij tekent alleen op een hoger niveau.':'';
  return {step,pressure,preference,hard,label,reason};
 }
+// The offer screen and the player use the same sporting season. A
+// provisional entry can still be lost at the day 17 registration check.
+function offerSeason49(w,t,source,purpose){
+ return w.year+Number(purpose!=='loan'&&(w.finished||w.day>=164||nextSeason41(w,t,source,purpose)));
+}
 function nextSeason41(w,t,source,purpose){
  // A temporary loan ends this season. An agreed purchase option or
  // deferred signing binds the player for the following one.
  return purpose==='option'||purpose==='expiry'||!['loan','academy'].includes(purpose)&&!!(source&&source!==t&&modWorldMarket.deferred14(w,source.id));
+}
+function promotionPact49(w,t,a,year){
+ return a?.kind==='promotion'&&a.season===year&&a.coach===t.boss20?.id&&
+  modWorldPrices.promotionResult49(w,t)!==0;
 }
 function levelChoice41(w,t,p,u=persona20(p),closing=false,league=league41(w,t,p,t,u),europe=europe41(w,t,p,t,closing,false,u)){
  const m=p.mood17;
@@ -122,7 +131,7 @@ function levelChoice41(w,t,p,u=persona20(p),closing=false,league=league41(w,t,p,
  const security=(u.money+u.security)*Math.tanh(salary)*(1+p.contract);
  const attachment=3*u.loyal+2*u.patience+2*u.minutes*share+Math.max(0,p.age-29)*u.home*.45;
  const trust=relations21.bond(t,p);
- const pact=m.promise20?.kind==='promotion'&&m.promise20.season===year&&m.promise20.coach===t.boss20?.id;
+ const pact=promotionPact49(w,t,m.promise20,year);
  const missed=m.failedPromotion42||p.rel21?.failedPromotion41;
  const doubt=missed?missed.weight/Math.max(1,year-missed.year):0;
  const belief=pact?(m.promise20.hard?5:2)*u.patience*trust/(60*(1+doubt)):0;
@@ -194,7 +203,7 @@ function resolveDeparture42(w,t,p,reason,wait=false){
  if(!wait)delete m.sport41;
  if(['sale','leave','loan'].includes(p.rel21?.ask))delete p.rel21.ask;
  log20(w,p,wait?'Vertrek uitgesteld':'Vertrekwens afgerond',t.id,0,reason);
- if(controls42(w,t))modWorldMarket.note(w,p.name+' · '+reason);
+ if(controls42(w,t))modWorldMarket.note(w,p.name+' · '+reason,t.id);
 }
 function reviewLevel41(w,t,p,closing=false){
  const m=p.mood17;
@@ -231,10 +240,15 @@ function reviewLevel41(w,t,p,closing=false){
    return;
   }
  }
- if(m.promise20?.kind==='promotion'){
+ if(promotionPact49(w,t,m.promise20,w.year+Number(closing||w.finished))){
   if(d.status==='open')resolveDeparture42(w,t,p,'Ik wacht de promotie af.',true);
   if(!m.run)m.state=0;
   return;
+ }
+ // Only a promotion pledge can pause this request. Resume its normal
+ // review without judging the promise before the licence decision.
+ if(d.status==='paused'){
+  d.status='open';d.noRenew=!!d.sporting;m.request=d.request;delete d.reason;
  }
  const raised=t.division<d.division||d.cause==='Champions League'&&europe41(w,t,p,t,closing).qualified;
  // Review the actual objection. A breakthrough or a transfer approach
@@ -257,7 +271,6 @@ function reviewLevel41(w,t,p,closing=false){
   resolveDeparture42(w,t,p,raised||d.sporting?'Het sportieve perspectief voldoet weer.':'Ik krijg nu genoeg kansen en wil blijven.');
   if(!m.run)m.state=0;
  }else if(due){
-  if(d.status==='paused'){d.status='open';d.noRenew=!!d.sporting;m.request=d.request;delete d.reason}
   d.review=w.year+Number(w.day>=end16(w));d.reviewDay=w.day>=end16(w)?26:Math.min(end16(w),w.day+35);
   d.eligible=m.eligible;d.last=closing?'Na de seizoensafrekening wil ik nog steeds een andere stap zetten.':'Mijn verzoek staat nog open.';
  }

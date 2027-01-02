@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
-const {world_career:C,world_competitions:K,world_recruitment:R}=await engine();
+const {world_career:C,world_competitions:K,world_recruitment:R,world_emergency:E}=await engine();
 const sample=C.createWorld('c0',23901);
 function field(count=2){
  const w=structuredClone(sample),t=w.teams.c32,s=w.teams.c33;
@@ -30,19 +30,45 @@ test('Bij twee ingeschreven deelnemers tellen alleen de twee bekende speeldagen 
  assert.deepEqual(R.minutes42(w,t,p,7),minutes[0]);
 });
 test('Herstel tussen de twee duels geeft alleen minuten voor de return, zonder onhaalbare belofte',()=>{
- const {w,t,p}=field();
- t.roster.splice(5);
- const offset=R.squad42(w,t,1).day;
- p.injuredUntil=offset+153;
- const ready=path(w,t,p);
+ const H=C.health21;
+ function plan(day,extra=0){
+  const {w,t,p}=field();
+  t.roster.splice(5);
+  const offset=R.squad42(w,t,1).day;
+  // Dezelfde diagnose rond twaalf maanden, gesteld op verschillende
+  // dagen. Alleen de gepubliceerde prognose bepaalt de planning.
+  w.day=offset+day-360;
+  H.injury(w,p,{days:360+extra,kind:'Knieblessure'},t);
+  const forecast=H.interval14(t,p,w.day);
+  assert.equal(w.day+forecast.estimate,offset+day);
+  const result=path(w,t,p);
+  assert.equal(result.games,2);
+  assert.equal(result.minutes,90*result.available);
+  if(day===154){
+   p.suspended20=offset+158;
+   assert.equal(path(w,t,p).minutes,0);
+  }
+  // Op de wedstrijddag geldt de werkelijke medische vrijgave.
+  H.summer({...w,day:172},p,t);
+  if(day===154){
+   assert.equal(p.suspended20,158);
+   delete p.suspended20;
+  }
+  for(const date of [153,157])
+   assert.equal(E.playable({...w,year:w.year+1,day:date},t,p),date>=day+extra);
+  return {forecast,result};
+ }
+ const {result:ready}=plan(153);
  assert.equal(ready.minutes,180);
- p.injuredUntil++;
- const back=path(w,t,p);
- assert.equal(back.games,2);assert.equal(back.minutes,90);
+ const {result:back}=plan(154);
+ assert.equal(back.minutes,90);
  assert.equal(back.share,.5);assert.ok(back.credibility<ready.credibility);
- p.suspended20=offset+158;
- assert.equal(path(w,t,p).minutes,0);
- delete p.suspended20;delete p.injuredUntil;t.roster.pop();
+ assert.equal(plan(157).result.minutes,90);
+ assert.equal(plan(158).result.minutes,0);
+ // Eén dag vóór of na de heenwedstrijd geeft vooraf hetzelfde advies.
+ assert.deepEqual(plan(153,-1),plan(153,1));
+ const {w,t,p}=field();
+ t.roster.splice(4);
  assert.equal(path(w,t,p).minutes,0);
 });
 test('Bij een voorcontract telt de speler precies eenmaal bij de nieuwe club en blijft hij tot de zomer beschikbaar',()=>{
@@ -72,17 +98,33 @@ test('Geen invulling bij één deelnemer of een geweigerde inschrijving. Een gew
  assert.equal(path(w,t,p).games,14);
 });
 test('Een grotere wachtcompetitie gebruikt de echte speeldata per club, inclusief vrije ronden en eenmalige ontmoetingen',()=>{
- for(const count of [3,4,9,13,64,95]){
+ // De laatste dubbele competitie telt 58 clubs. Bij 59 levert de
+ // oneven groep meer ronden op dan er vrije speeldagen zijn.
+ for(const [count,legs] of [[3,2],[4,2],[9,2],[13,2],[58,2],[59,1],[64,1],[95,1],[96,1]]){
   const {w,t,p}=field(count);
   const next={...w,year:w.year+1,seq:0,fixtures:[]};
   K.waitSetup21(next,t.country);
   const dates=next.fixtures.filter(f=>f.type==='wait'&&(f.h===t.id||f.a===t.id)).map(f=>f.day);
-  assert.equal(dates.length,(count-1)*(count>=64?1:2));
+  assert.equal(dates.length,(count-1)*legs);
   assert.equal(new Set(dates).size,dates.length);
   assert.equal(path(w,t,p).games,dates.length);
   const split=Math.floor(dates.length/2);
   t.roster.splice(5);
-  p.injuredUntil=R.squad42(w,t,1).day+dates[split];
-  assert.equal(path(w,t,p).minutes,90*(dates.length-split));
+  const offset=R.squad42(w,t,1).day;
+  // Een schorsing is op de einddatum voorbij. Controleer ook een vrije
+  // ronde en het einde van het programma aan de hand van het wedstrijdschema.
+  for(const d of [dates[0],dates[split],dates.at(-1)])for(const extra of [0,1]){
+   p.suspended20=offset+d+extra;
+   const available=dates.filter(day=>day>=d+extra).length;
+   const actual=path(w,t,p);
+   assert.equal(actual.available,available);
+   assert.equal(actual.minutes,90*available);
+  }
+  delete p.suspended20;
+  // Bij een oude blessure zonder dossier kent de staf alleen de raming.
+  p.injuredUntil=offset+dates[split];
+  const estimate=w.day+C.health21.interval14(t,p,w.day).estimate;
+  const predicted=dates.filter(day=>offset+day>=estimate).length;
+  assert.equal(path(w,t,p).minutes,90*predicted);
  }
 });

@@ -1,0 +1,7 @@
+../scratch/controle327/slot341@1-172 6a32d8df 23901 S 1 dag 172 slot huur 96 overige bewegingen 0
+oordeel {'gehaald': 79, 'gemist': 14, 'geen': 3}
+nul {'gespeeld': 96}
+vervolg {'geen': 95, 'gemist': 1}
+veldcontrole {'gelijk': 96}
+gemist ondanks elke keer speeltijd 4 ongebruikte beurten 60 waarvan 5 sterkere 57
+Carlos Suárez Auxerre slot doel 81 → 81 voor 251.375 / 450 na 807.890625 / 1020 log% None gemist

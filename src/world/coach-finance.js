@@ -5,6 +5,35 @@ const modWorldCoachFinance=(()=>{
 const {round9:round}=modWorldFinance;
 const q=modWorldDeals;
 const fair=n=>Number.isFinite(n)&&n>=0&&Number.isSafeInteger(Math.round(n*1000))&&round(n)===n;
+// A future personal agreement is in private21. A club's independent
+// hire already has a future contract. Both mature on the opening day.
+// Until then this is earmarked money, not an unpaid wage or a posting.
+function forthcoming49(w,t){
+ if(!t||t.insolvent22)return null;
+ w=q.world42(w);
+ const next=w.private21?.next;
+ const c=next?.club===t.id?next:t.boss20?.deal21?.arrival49?t.boss20.deal21:null;
+ return c&&c.club===t.id&&c.start===w.year+1&&!c.released&&!c.started34?c:null
+}
+// Only the hiring club can owe a buyout. At renewal no one moves.
+// A full salary settlement is calculated on departure, so a change
+// after this season cannot charge the current salary a second time.
+function handover49(view,t,c){
+ const w=q.world42(view),a=w.private21;
+ if(!w.unemployed20&&t.id===w.club)return {buy:0,exit:0};
+ const old=a?.contract,other=t.boss20?.deal21;
+ const buy=!w.unemployed20&&old?.until>=c.start&&!old.released&&
+  !modWorldJobs.dismissal(w)?old.buy||0:0;
+ const at=c.start>w.year?{...w,finished:true}:w;
+ const exit=other?.until>=c.start?severance(at,other):0;
+ return {buy,exit}
+}
+function changeDue49(view,t){
+ const w=q.world42(view),a=w.private21;
+ if(!a?.next||a.next.club!==t.id||a.settled===w.year||!forthcoming49(w,t))return 0;
+ const {buy,exit}=handover49(w,t,a.next);
+ return round(buy+exit)
+}
 function start(w,t,c){
  if(!t||!c||c.club!==t.id||c.start!==w.year||c.started34||c.released)return false;
  c.started34=true;
@@ -15,15 +44,79 @@ function start(w,t,c){
  if(c.sign)q.payCoach21(w,t,c,'Tekengeld',c.sign,t.boss20?.id==='me');
  return true;
 }
+// A savings comparison never reserves money. Assess only pay still to
+// be booked this season. Unpaid bills already appear in the club ledger.
+function savings49(view,target){
+ const w=q.world42(view),a=w.private21,c=a?.contract;
+ const gap=round(Math.max(0,target-(a?.cash||0)));
+ const active=!!c&&c.club===w.club&&c.start<=w.year&&c.until>=w.year&&
+  !c.released&&!w.unemployed20&&!w.finished&&a.settled!==w.year&&!w.teams[c.club]?.insolvent22;
+ const pay=active?q.dueSalary10(w,c,1):0;
+ let day=null;
+ if(gap>0&&gap<=pay)for(let week=1;week<=52;week++){
+  const due=q.payDay11(w,week);
+  if(due>=w.day&&q.dueSalary10(w,c,week/52)>=gap){day=due;break}
+ }
+ return {gap,day,pay};
+}
+// Show real offers rather than claiming that a fraction of an appraisal
+// buys control. Only called when the financial comparison is requested.
+function opportunities49(view,country){
+ const w=q.world42(view);
+ let small=null,control=null;
+ for(const t of Object.values(w.teams)){
+  if(t.country!==country||t.insolvent22||t.pending22||t.owner20==='Ledenvereniging')continue;
+  const v=q.ownerValue21(w,t);
+  if(!v.max)continue;
+  const quote=qty=>({id:t.id,pct:qty+v.held,qty,ask:q.shareQuote22(w,t,qty).ask});
+  if(!v.held){
+   const item=quote(1);
+   if(!small||item.ask<small.ask)small=item;
+  }
+  if(v.held>=51||w.owner21?.active||v.held+v.max<51||t.licence?.action==='bankrupt'||
+     w.jobOffer?.signed&&w.jobOffer.id===t.id||w.private21?.next?.club===t.id)continue;
+  const item=quote(51-v.held);
+  if(!control||item.ask<control.ask)control=item;
+ }
+ return {small,control};
+}
+// The current campaign and up to five complete future wage years
+// fit on the club's planning calendar. A new deal can start next year.
+function extraYears49(w,c){
+ const held=Math.max(0,c.until-w.year);
+ return held?[1,2].filter(n=>held+n<=5):[1,2,3,4]
+}
+// A club can re-employ someone before their previous term would have
+// ended. It pays a fresh premium only for a later end date. Historic
+// appointments without an observed end date cannot prove a duplicate.
+function signing49(w,t,b,pay,until){
+ if(b?.jobs?.includes(t.id)&&w.hall32?.spells.some(s=>
+  s.id===b.id&&s.c===t.id&&!s.national&&s.contractUntil49>=until))return 0;
+ return Math.round(pay*.04)
+}
 function remaining(w,c){
  if(!c||c.until<w.year)return 0;
  const years=c.until-Math.max(w.year,c.start)+1;
  const accrued=c.start>w.year?0:Math.max(c.paidYear===w.year?c.paid||0:0,q.accrual10(c.pay,w.finished?1:q.portion11(w)));
- return round(Math.max(0,c.pay*years-accrued));
+ const renewal=c.renew22,renewed=renewal?Math.max(0,c.until-Math.max(w.year,renewal.start)+1):0;
+ return round(Math.max(0,c.pay*(years-renewed)+(renewal?.pay??0)*renewed-accrued));
 }
 function severance(w,c){
  if(!c||c.released||c.until<w.year||w.finished&&c.until===w.year)return 0;
  return c.fullExit?remaining(w,c):c.exit||0;
+}
+// Presentation and execution use the same outgoing person and wage cut-off.
+// An owner stepping down voluntarily has no dismissal fee.
+function hire49(w,t,o,pay,years){
+ const self=t.boss20.id==='me',old=self?w.private21?.contract:t.boss20.deal21;
+ const due=q.dueSalary10(w,old,q.portion11(w));
+ const exit=self||t.boss20.caretaker21?0:severance(w,old);
+ const until=w.year+years-1,sign=signing49(w,t,o.person,pay,until);
+ const upfront=sign+exit+o.buyout;
+ const room=round(t.cash-due-(t.salaryDue22||0)-(t.playerDue11||0)-modWorldFinance.dueNow42(w,t));
+ const issue=room<upfront?'Te weinig kasgeld voor de afkoopsom, het tekengeld en de eindafrekening.':'';
+ return {due,exit,sign,upfront,room,issue,cost:round(upfront+due),until,nextExit:Math.ceil(.25*pay),
+  remaining:remaining(w,{start:w.year,until,pay})};
 }
 // A settlement is an offer *on the original payable*. The club never
 // receives a discount by waiting, by paying late or by changing managers.
@@ -160,8 +253,8 @@ function finishSeason(w,positions,qualified,claims=[]){
   for(const id of Object.keys(w.owner21?.portfolio||{}))q.stockMark22(w,id);
  }
 }
-// The external shareholders hold 100 minus the recorded stake. They use
-// their own funds. Neither a sale nor a purchase taps the club treasury.
+// The local holders and the external fund use
+// their own savings. No sale or purchase taps the club treasury.
 function investors(w,t,v){
  const holder=w.owner21?.portfolio?.[t.id];
  const name=holder?.old||t.owner20||'Lokale aandeelhouders';
@@ -306,5 +399,5 @@ function validate(w){
  }
  return true;
 }
-return {bonusEligibility,start,remaining,severance,exit,expired,held45,arrears45,decide,tick,finishSeason,investors,transfer,balance44,allot42,funds44,direct44,take44,validate};
+return {changeDue49,handover49,forthcoming49,extraYears49,signing49,savings49,opportunities49,hire49,bonusEligibility,start,remaining,severance,exit,expired,held45,arrears45,decide,tick,finishSeason,investors,transfer,writable44,balance44,allot42,funds44,direct44,take44,validate};
 })();

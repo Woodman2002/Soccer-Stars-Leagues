@@ -21,14 +21,16 @@ function watchedPlayers(w){
  return found;
 }
 
-const {contractQuote,feeEstimate}=modWorldDeals;
+const {contractQuote}=modWorldDeals;
 const {loanTerms}=modWorldLoans;
 const {wage}=modCorePlayers;
 const {btn}=modUiShared;
-const priorities=[['creator','Precisie','aim'],['shooter','Kracht','power'],['anchor','Anker','mass'],['talent','Talent','potential']];
+const priorities=[['creator','Regisseur','aim','Vooral precisie'],['shooter','Afmaker','power','Kracht en precisie'],['anchor','Anker','mass','Massa en conditie'],['talent','Talent','potential','Leeftijd en groei']];
 function quickNeeds(selected){
- return '<div class="needs" role="group" aria-label="Voorrang bij zoeken">'+priorities.map(([key,title])=>
-  '<button aria-pressed="'+(key===selected)+'" data-act="prioritise:'+key+'">'+title+'</button>').join('')+'</div>';
+ return '<div class="staffNeeds49"><span id="needTitle49">Voorrang in het stafadvies</span>'+
+  '<div class="needs" id="marketneed" role="group" aria-labelledby="needTitle49">'+priorities.map(([key,title,,detail])=>
+  '<button type="button" aria-pressed="'+(key===selected)+'" data-act="prioritise:'+key+'"><b>'+title+'</b><small>'+detail+'</small></button>').join('')+'</div>'+
+  '<small>Kies wie bovenaan komt. Stel bij Kwaliteit je minimumeisen in.</small></div>';
 }
 function candidateStat(p,need){
  const key=priorities.find(([id])=>need===id)?.[2]||Object.keys(attributes).sort((a,b)=>p[b]-p[a])[0];
@@ -36,30 +38,48 @@ function candidateStat(p,need){
 }
 // In the rental view both the listed price and the user's limits refer to
 // the deal shown on opening the profile (loan with full wage contribution).
-function marketQuote(w,owner,p,rental){
- const report=modWorldRecruitment.report9(w,w.teams[w.club],p);
+function marketQuote(w,owner,p,rental,withOption=true){
  const external=modWorldAbroad.employer42(w,owner);
+ // An unavailable purchase has no editable draft. A scout's opinion of
+ // the player's ability never substitutes for a wage or asking price.
+ if(p.loan||modWorldMarket.agreement14(w,p))return rental?null:{
+  fee:null,cost:null,weekly:null,tag:p.loan?'Verhuurd':'Overstap vastgelegd',safe:false};
  if(external&&rental){
   const q=modWorldAbroad.quote42(w,external,p,w.teams[w.club],true);
   if(q.reason)return null;
+  if(!q.listed){
+   if(!modWorldRecruitment.known42(w,w.teams[w.club],p,external))return null;
+   return {fee:null,cost:null,weekly:null,tag:'Zonder koopoptie'};
+  }
   const allowed=modWorldMarket.permitBid11(w,w.teams[w.club],q.ask,0,wage(p));
-  return {fee:q.ask,cost:q.ask,weekly:wage(p),safe:allowed.ok,tag:allowed.ok?'Zonder koopoptie':'Buiten kaders'};
+  return {fee:q.ask,cost:q.ask,weekly:wage(p),safe:allowed.ok,tag:allowed.ok?'Zonder koopoptie':allowed.reason};
  }
- if(p.loan)return rental?null:{fee:modCorePlayers.value(report),cost:0,weekly:report.week17,tag:'Verhuurd',safe:false};
- if(modWorldMarket.agreement14(w,p))return rental?null:{fee:modCorePlayers.value(report),cost:modCorePlayers.value(report),weekly:modCorePlayers.scale11(modWorldMarket.guess20(w,p,'rating')[2]),tag:'Overstap vastgelegd',safe:false};
  if(rental){
-  const terms=p.contract>1&&loanTerms(w,owner,p.id)||loanTerms(w,owner,p.id,1,false);
+  const seller=w.teams[owner],buyer=w.teams[w.club],L=modWorldLoans;
+  if(!seller||seller===buyer||seller.withdrawn22===w.year||!L.canLend29(w,seller,p)||
+     L.pendingLoan44(w,seller,p)||modWorldDeals.linked21(w,owner,buyer.id))return null;
+  if(!modWorldDeals.listedLoan49(w,seller,p)){
+   if(!modWorldRecruitment.known42(w,buyer,p,seller))return null;
+   // A direct enquiry may still be declined. Do not silently run it
+   // just to fill a list, rank by price or satisfy a budget filter.
+   return {fee:null,cost:null,weekly:null,tag:p.contract===1?'Alleen korte huur':''};
+  }
+  const terms=withOption&&p.contract>1&&loanTerms(w,owner,p.id)||loanTerms(w,owner,p.id,1,false);
   if(!terms)return null;
   const consent=modWorldLoans.loanPermit11(w,w.teams[w.club],p,terms);
   const tag=terms.end42?'Korte huur tot '+modWorldCareer.dateLabel(w,terms.end42):terms.option?'Met koopoptie':'Zonder koopoptie';
-  return {fee:terms.fee,cost:terms.fee,weekly:wage(p),safe:consent.ok,tag:consent.ok?tag:'Buiten kaders'};
+  return {fee:terms.fee,cost:terms.fee,weekly:wage(p),safe:consent.ok,tag:consent.ok?tag:consent.reason};
  }
- // Until contact, estimate the package from the scouting report only.
+ // Apply the budget to the exact editable offer prepared by the staff.
  // A filter must not resolve the private negotiation for every player.
- const t=w.teams[w.club],seller=external||w.teams[owner],contract=contractQuote(report,3),fee=feeEstimate(report,owner);
- const allowed=modWorldMarket.permitBid11(w,t,fee,contract.fee,contract.weekly).ok&&modWorldDeals.withinOwner21(t,fee,contract.weekly,w);
- const tag=!allowed?'Buiten kaders':p.mood17?.state===3?'Wil weg':!modWorldRecruitment.known42(w,t,p,seller)?'Nog niet gevolgd':external?'Internationaal':'';
- return {fee,cost:fee+contract.fee,weekly:contract.weekly,tag,safe:allowed};
+ const report=modWorldRecruitment.report9(w,w.teams[w.club],p);
+ const t=w.teams[w.club],seller=external||w.teams[owner],contract=contractQuote(report,3);
+ const published=seller?modWorldPrices.publicAsk42(w,seller,p):undefined;
+ const worth=value(report),fee=seller?published??worth:0;
+ const check=modWorldMarket.permitBid11(w,t,fee,contract.fee,contract.weekly);
+ const allowed=check.ok&&modWorldDeals.withinOwner21(t,fee,contract.weekly,w);
+ const tag=!allowed?check.reason||'Stafvoorstel boven het bestuursbudget':p.mood17?.state===3?'Wil weg':!modWorldRecruitment.known42(w,t,p,seller)?'Nog niet gevolgd':external?'Internationaal':'';
+ return {fee,worth,published,signing:contract.fee,cost:fee+contract.fee,weekly:contract.weekly,tag,safe:allowed};
 
 }
 function activeFilters(country,need,fee,pay,stats){
@@ -71,17 +91,17 @@ function activeFilters(country,need,fee,pay,stats){
 const {options}=modUiShared;
 const {nations}=modDataNations;
 const {overall,value}=modCorePlayers;
-const numeric={minAge:'Leeftijd vanaf',maxAge:'Leeftijd t/m',rating:'Rating vanaf',potential:'Potentieel vanaf',price:'Max. waarde (€)',contract:'Contract t/m (jaar)'};
+const numeric={minAge:'Leeftijd vanaf',maxAge:'Leeftijd t/m',rating:'Rating vanaf',potential:'Potentieel vanaf',price:'Max. marktwaarde (€)',contract:'Contract t/m (jaar)'};
 function detailedFilters(w,f){
  const select=(key,label,items)=>'<label>'+label+'<select data-market="'+key+'">'+options([['','Alle'],...items],f[key]||'')+'</select></label>';
  const clubs=[...Object.values(w.teams),...modWorldAbroad.schools42(w)].filter(t=>t.id!==w.club).sort((a,b)=>a.name.localeCompare(b.name)).map(t=>[t.id,t.name]);
  return '<div class="ssl-filter">'+select('nat','Nationaliteit',nations.map(n=>[n.c,n.n]).sort((a,b)=>a[1].localeCompare(b[1])))+
  select('division','Competitieniveau',[0,1,2,3,4].map(d=>[String(d),d===4?'Wachtkamer':'Divisie '+(d+1)]))+
  select('club','Club',clubs)+select('state','Status',[['ready','Beschikbaar'],['hurt','Geblesseerd'],['loan','Verhuurd'],['signed','Onder contract'],['free','Zonder contract'],['last','Aflopend contract'],['bid','Lopend bod'],['bench','Geschatte reserve'],['starter','Geschatte basis']])+
- Object.entries(numeric).map(([k,label])=>'<label>'+label+'<input type="number" min="0" inputmode="numeric" placeholder="Alle" data-market="'+k+'" value="'+esc(k==='price'&&f[k]!=null?Math.round(f[k]*1000):f[k]||'')+'"></label>').join('')+'</div>';
+ Object.entries(numeric).map(([k,label])=>'<label>'+label+'<input '+(k==='price'?'type="text" data-euros="1"':'type="number" min="0"')+' inputmode="numeric" placeholder="Alle" data-market="'+k+'" value="'+esc(k==='price'&&f[k]!=null?Math.round(f[k]*1000):f[k]||'')+'"></label>').join('')+'</div>';
 }
 function readDetail(root){
- return Object.fromEntries([...root.querySelectorAll('[data-market]')].filter(e=>e.value!=='').map(e=>[e.dataset.market,e.dataset.market==='price'?Number(e.value)/1000:e.value]));
+ return Object.fromEntries([...root.querySelectorAll('[data-market]')].filter(e=>e.value!=='').map(e=>[e.dataset.market,e.dataset.market==='price'?modUiShared.readEuros49(e)/1000:e.value]));
 }
 function matchesDetail(w,p,owner,f){
  const t=w.teams[owner]||modWorldAbroad.employer42(w,owner);

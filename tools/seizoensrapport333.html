@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spelonderzoek · Soccer Stars Leagues 3.0</title>
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}html{font:100%/1.55 system-ui,sans-serif;color:#142d40;background:#f3f6f7;scroll-padding-top:1rem}
+body{margin:0}header{background:#102a40;color:#eff8ff;border-top:.36rem solid #33d8aa}main,.shell{max-width:71rem;margin:auto;padding:1.55rem clamp(.8rem,4vw,2.1rem)}main{padding-top:.6rem}h1,h2,h3{line-height:1.17;letter-spacing:-.025em;margin:.4em 0;overflow-wrap:anywhere}h1{font-size:clamp(1.7rem,5vw,3rem)}h2{font-size:1.45rem}h3{font-size:1.12rem;margin-top:1.35rem}
+p{margin:.65rem 0;max-width:83ch}p,summary,li,code,label,a,button,strong{overflow-wrap:anywhere}
+.kicker{font-size:.84rem;letter-spacing:.085em;text-transform:uppercase;color:#7ce6c4;font-weight:700}
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(12rem,100%),1fr));gap:1rem;margin-top:1.6rem}
+.counts div{border-top:1px solid #567282;padding-top:.45rem;color:#c3d6e0;font-size:.92rem}.counts b{display:block;color:white;font-size:1.5rem;font-variant-numeric:tabular-nums}
+nav{display:flex;flex-wrap:wrap;gap:.22rem .75rem;margin:.5rem 0}a{color:#026755;font-weight:650;text-underline-offset:.2em}
+nav a,.back{display:inline-flex;align-items:center;min-height:2.75rem}
+section,.search{border:1px solid #d5e0e6;background:white;padding:clamp(.75rem,2.6vw,1.6rem);margin:.9rem 0;border-radius:.75rem;min-width:0}
+section:target{border-color:#008776;box-shadow:inset .22rem 0 #008776}
+.muted,.notes{color:#415b6e;font-size:.94rem}.notes{border-left:.21rem solid #008776;padding-left:.8rem;margin-top:1rem}
+.scroll{overflow:auto;max-height:70vh;position:relative;margin:1rem 0;overscroll-behavior-x:contain}
+table{width:100%;border-spacing:0;font-variant-numeric:tabular-nums;font-size:.91rem;text-align:right}
+td,th{border-bottom:1px solid #dee6e9;padding:.61rem .78rem;line-height:1.38}
+td{white-space:nowrap}th{position:sticky;top:0;background:#e9f4f2;color:#14473e;white-space:normal;vertical-align:bottom;z-index:1}
+td:first-child,th:first-child{text-align:left;font-weight:650}tr:nth-child(even) td{background:#f6f9fa}tr:hover td{background:#e5f7f3}
+#reg333-filters>div{min-width:0;max-width:100%}#reg333-tabel{text-align:left}#reg333-tabel td:last-child{white-space:normal;min-width:12rem}
+.search,form,.pair{display:flex;flex-wrap:wrap;align-items:end;gap:.8rem}
+label{display:flex;flex-direction:column;gap:.32rem;font-size:.92rem;font-weight:650;min-width:0;max-width:100%}
+input,select,button{font:inherit;font-weight:500;max-width:100%;min-width:0;min-height:2.8rem;border:1px solid #8296a3;border-radius:.38rem;background:white;color:#142d40;padding:.45rem .65rem}
+button{color:white;background:#086553;border-color:#086553;cursor:pointer;font-size:.92rem}button:hover{background:#14374e}
+:focus-visible{outline:3px solid #cb6406;outline-offset:3px}.search label{flex:1 1 17rem}.search output{flex-basis:100%}
+details{margin-top:.65rem;border-top:1px solid #d8e2e8;min-width:0}summary{cursor:pointer;font-weight:700;color:#056451;padding:.8rem .1rem}details>p{margin-top:.2rem}
+code{font-size:.9em;white-space:pre-wrap}footer{margin-top:1.2rem}
+@media(max-width:32rem){h2{font-size:1.24rem}.counts{grid-template-columns:repeat(auto-fit,minmax(min(8rem,100%),1fr))}td,th{padding:.52rem .55rem}.scroll{max-height:60vh}nav a{min-height:2.3rem}}
+@media print{body,main,.shell,header{background:white;color:black;padding:0}nav,.search,form,button,.back{display:none!important}.scroll{overflow:visible;max-height:none}table{font-size:8pt}td,th{padding:.17rem .35rem;white-space:normal}section{border:0}.kicker,.counts b,.counts div{color:black}th{position:static}h2,h3{break-after:avoid}}
+</style>
+<body id="boven">
+<header><div class="shell">
+<div class="kicker">Soccer Stars Leagues &nbsp; / &nbsp; 3.0</div>
+<h1>Hoe ontwikkelen de clubs zich?</h1>
+<p>%%SUB%%</p>
+<div class="counts">%%COUNTS%%</div></div></header>
+<main>
+<nav aria-label="Onderdelen">%%NAV%%</nav>
+<div class="search" hidden id="zoekvak"><label for="zoek">Zoek in de hoofdstukken en clubnamen<input type="search" placeholder="Bijvoorbeeld huur of Rayo Vallecano" id="zoek"></label><button type="button" id="wis">Alles tonen</button><output id="gevonden"></output></div>
+%%CONTENTS%%
+<footer><a class="back" href="#boven">Terug naar boven</a></footer>
+</main>
+<script>
+(()=>{
+const id=x=>document.getElementById(x);
+const key=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('nl').trim();
+const chapters=Array.from(document.querySelectorAll('main>section'));
+const search=id('zoek'), links=Array.from(document.querySelectorAll('nav a'));
+const original=new Map(chapters.map(el=>[el,key(el.textContent)]));
+const club=id('clubkeus'), clubs=Array.from(club.options);
+function pick(){
+ const c=club.value;
+ const option=club.selectedOptions[0];
+ id('clubnaam').textContent=option.textContent;
+ document.querySelectorAll('#loopbaan tbody tr').forEach(tr=>{tr.hidden=tr.dataset.team!==c});
+}
+function show(){
+ const q=key(search.value), matches=clubs.filter(o=>key(o.textContent).includes(q));
+ let n=0;
+ for(const el of chapters){
+  const yes=original.get(el).includes(q);
+  el.hidden=!yes;
+  if(yes)n++;
+  const link=links.find(a=>a.hash==='#'+el.id);if(link)link.hidden=!yes;
+  el.querySelectorAll('details').forEach(d=>{d.open=!!q&&key(d.textContent).includes(q)});
+ }
+ if(q&&matches.length){club.value=matches[0].value;pick()}
+ id('gevonden').textContent=q?(n===0?'Geen hoofdstukken gevonden.':n+' van '+chapters.length+' hoofdstukken'+(matches.length?' · '+matches.length+' club'+(matches.length===1?'':'s'):'')):'Alle '+n+' hoofdstukken';
+}
+club.onchange=pick;
+id('zoekvak').hidden=false;
+id('wis').onclick=()=>{search.value='';show();search.focus()};
+search.addEventListener('input',show);
+window.addEventListener('hashchange',()=>{const dest=id(location.hash.slice(1));if(dest?.hidden){search.value='';show();dest.scrollIntoView()}});
+pick();show();
+})();
+</script>
+</body></html>

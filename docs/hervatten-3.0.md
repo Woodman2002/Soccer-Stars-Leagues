@@ -1,0 +1,24 @@
+# Soccer Stars Leagues 3.0 · voortgang na hervatten
+
+De actieve bron staat in `/workspace/Soccer-Stars-Leagues` op de lokale tak `work`. De oorspronkelijke pauzestand is bewaard. Houd het spel in elke spelvorm minstens zo duidelijk als Kaatsvoetbal 18. Behoud de eigen stijl en laat belangrijke keuzes, data en werkelijke bedragen direct zien. Controleer mobiel en offline. Werk per punt en vink alleen bewezen punten af.
+
+De [volledige opdracht](werkopdracht.md), [keuzes](besluiten-3.0.md), [vragen](vragen.txt), [interactieve lijst](voortgang.html) en [tekstlijst](voortgang.md) staan lokaal. Pas `docs/nu.txt` en de bewijsregels aan via `python3 tools/voortgang.py`. Zie [de proeven sinds de pauze](bediening-vervolg-3.0.md) en de [marktcontrole](meting-3.0/markt/looptijdbod49.md).
+
+## Werkstand 238
+
+- Het lokale herstelpunt van 237 is `refs/ssl/lokaal/20261230T164048Z`. In deze kopie is het verslag van de bediening bijgewerkt tot en met de koop, jeugd, inbox, de vier uitnodigingen en de twee PSV-markten. De nieuwe bron bevat ook een compacter trainingsschema en de taalcontrole rond het volgen van nul of één sessie.
+- De gerichte reeks op 237 slaagde met 164 controles, naast vijf afzonderlijke selectieproeven. Beide upgrades zijn geslaagd. De opening van seizoen 2 is onderzocht. Van de verouderde verwijzingen in de groep zijn er 127 te verklaren. Lees [wat er bij de eerste import gebeurt](bediening-vervolg-3.0.md).
+- De volledige reeks op 238 loopt in `/workspace/scratch/controle238/alles.log`. Een geslaagde deelreeks is geen bewijs voor een volledige reeks. Vergelijk ook de SHA-256 van het geteste pakket vóór oplevering. De oudere dubbele reeks op 232 is onderbroken bij de huurbiedingen. Controle 221 is van vóór de herzieningen aan de bediening.
+- Controleer de [proef van Portsmouth](meting-3.0/portsmouth121/README.md) met de beslissingen op eerdere dagen. Op dag 17 konden voorstellen nog worden ingediend. Alle antwoorden vielen pas na de inschrijving. Die vergelijking veronderstelt dat het bestuur de lening neemt. De oorspronkelijke club deed dat niet.
+- De eerste acht jaren van 121, twaalf uitspraken en het externe verloop staan in [de meetmap](meting-3.0/acht121/README.md). De tienseizoenenmeting is weer actief met dezelfde vaste motor. Verifieer de aansluitingen, betaalstromen, nieuwe faillissementen en de opening van elk seizoen, inclusief seizoen 11. Bewaar de ruwe bestanden buiten de Pages-ZIP.
+
+## Oorspronkelijke overdracht ter referentie
+
+## Bewijs en grenzen
+
+* De [clubwissels](clubwissels-3.0.md) zijn apart geverifieerd. 272 actuele clubs, 14 lijsten in zes clubmodi buiten carrières en 40 lijsten bij de carrièrekeuze. Ipswich en Hull hebben 69, Middlesbrough 67. Deportivo heeft 70. Bestaande spellen behouden de historische nummers, resultaten en wapens.
+* In controle 217 slaagden 105 gerichte motorproeven en 19 pakketcontroles. De daaropvolgende controle bij dubbele tekstgrootte vond de genoemde overloop. Deze resultaten gelden voor hun eigen versies. Controle 218 is de laatst opgeslagen werkversie. De ZIP is vergeleken met de bron en alle drie JavaScriptbundels zijn syntactisch gecontroleerd. De volledige eindcontrole moet nog worden gedaan. Er is niets gepubliceerd.
+* De volledige oude reeks 194 had 23 mislukkingen op 2.499 proeven. Diverse afzonderlijke gevallen zijn inmiddels hersteld en opnieuw getest. De oudere reeksen 206, 208 en 212 zijn geen vrijgavecontrole van 218. Herhaal op de actuele bron na de correcties `bash tools/install.sh --test`. Test ook de echte ZIP via het Pages-subpad, de offline herstart, de update uit 2.48 en een oudere versie van 3.0.
+* Bij hervatten eerst AGENTS.md en .agents/skills/soccer-stars-start/SKILL.md lezen. Voer `bash tools/install.sh --check` uit en behoud alle lokale wijzigingen. De laatst gehaalde basis is `b4d956afcf1b800042e0b48221356738945f4e1b`. De werkstand heeft een afzonderlijke lokale herstelreferentie en Git-bundel. De tak is niet verplaatst.
+* De pauzemap is `/workspace/SSL-3.0-werk/pauze-20261230-1505`. Lees daar ook de deeloverdrachten, de logboeken en de lijst gepauzeerde processen. De map `/workspace/scratch` bevat de aparte meetwerelden en alle tussenresultaten. De laatste werkwijzigingen en de nog niet geïntegreerde deelproeven zijn gescheiden.
+* De tienseizoenenmeting op de oudere, vaste motor 121 heeft een controlepunt in seizoen 8. De laatste vastgelegde voortgang bij pauzeren was dag 70. Controleer bij hervatten de processen op identiteit en status. Hervat alleen de bijbehorende gepauzeerde meetprocessen als ze nog bestaan. Bij een herstart zonder die processen in `/workspace/scratch/controle121` de oorspronkelijke opdracht `node tools/simulate.mjs --seed 23901 --seasons 10 --half 20 --workers 2 --audit --observer --decisions --compact --resume` gebruiken. Geen nieuwe motor bij een oudere meetwereld plaatsen. De reeks van tien seizoenen is nog niet klaar.

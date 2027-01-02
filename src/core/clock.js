@@ -3,10 +3,17 @@ const modCoreClock=(()=>{
 const {HZ}=modCorePhysics;
 const {timeContribution}=modCorePlayers;
 const {clamp}=modCoreRandom;
+// Preview and active countdown use the same sum and the same final rounding.
+// The preview is never allowed to read or overwrite a frozen turn.
+const ticksFor=(seconds,relaxed)=>Math.max(1,Math.round((relaxed?1.5:1)*HZ*seconds));
+const contribution=p=>p.out21?0:timeContribution(p);
+function fieldTicks(players,relaxed=false){
+ return ticksFor(players.reduce((sum,p)=>sum+contribution(p),0),relaxed);
+}
 function turnLimit(m,side=m.turn){
  // A substitution changes the next turn only.
  if(side===m.turn&&Number.isInteger(m.limit21)&&m.limit21>0)return m.limit21;
- return Math.max(1,Math.round((m.relaxedAim?1.5:1)*HZ*m.on[side].reduce((sum,i)=>sum+(m.teams[side].roster[i].out21?0:timeContribution(m.teams[side].roster[i])),0)));
+ return ticksFor(m.on[side].reduce((sum,i)=>sum+contribution(m.teams[side].roster[i]),0),m.relaxedAim);
 }
 const durationFor=n=>n>=25?300:n>=20?240:n<=6?60:n>=16?180:120;
 function makeClock(seconds){return {elapsed:0,regular:Math.round(seconds*HZ),aim:0,added:0}}
@@ -131,5 +138,5 @@ function timing(m){
 }
 function preparation(m){return timing(m).ticks}
 
-return {objective19,timePressure,timing,reaction,boundary,clockText,durationFor,ensureClock,makeClock,preparation,progress,turnLimit};
+return {fieldTicks,objective19,timePressure,timing,reaction,boundary,clockText,durationFor,ensureClock,makeClock,preparation,progress,turnLimit};
 })();

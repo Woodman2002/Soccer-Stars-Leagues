@@ -1,0 +1,87 @@
+{
+  "build": "f8562ac4cc9409ff04a6ab7539982167d869acc8e2dd5944519be098240bc48d",
+  "node": "24.22.3",
+  "snapshot": "38642b14f8c684ee032dbaebe82188ae7c7fca98af94d78974e1f8ece4a0f4ad",
+  "seed": 23901,
+  "year": 2,
+  "day": 56,
+  "moves": [
+    [
+      2,
+      0,
+      "p1er2h9s-2",
+      "Levi Koster",
+      "free",
+      "c44",
+      0,
+      "Transfervrij",
+      61
+    ],
+    [
+      2,
+      2,
+      "p1er2h9s-2",
+      "Levi Koster",
+      "c44",
+      "c49",
+      775,
+      "Transfer",
+      61
+    ],
+    [
+      2,
+      10,
+      "p1er2h9s-2",
+      "Levi Koster",
+      "c49",
+      "c47",
+      937,
+      "Transfer",
+      61
+    ],
+    [
+      2,
+      19,
+      "p1er2h9s-2",
+      "Levi Koster",
+      "c47",
+      "c44",
+      1120,
+      "Transfer",
+      61
+    ],
+    [
+      2,
+      21,
+      "p1er2h9s-2",
+      "Levi Koster",
+      "c44",
+      "c39",
+      788,
+      "Transfer",
+      61
+    ]
+  ],
+  "bills": [
+    {
+      "year": 3,
+      "day": 1,
+      "to": "c47",
+      "from": "c49",
+      "amount": 97,
+      "name": "Levi Koster",
+      "base": 1,
+      "conditional": true
+    },
+    {
+      "year": 3,
+      "day": 1,
+      "to": "c44",
+      "from": "c47",
+      "amount": 116,
+      "name": "Levi Koster",
+      "base": 1,
+      "conditional": true
+    }
+  ]
+}

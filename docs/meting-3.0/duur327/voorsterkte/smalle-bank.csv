@@ -1,0 +1,30 @@
+jaar;dag;duel;club;naam;reeks;start;zomer;aanwezig;bank;gehuurd;verhuurd;afwezig;interland;blessure;schorsing;ontbrekend
+1;41;f64;c45;Everton;league;8;8;8;1;0;1;2;2;0;0;Rasmus Lehtonen, Christian Lee
+1;41;f66;c44;Brentford;league;8;8;8;1;1;1;2;2;0;0;Dylan Vaughan, Filip Kamiński
+1;70;f77;c44;Brentford;league;8;8;8;1;1;1;2;2;0;0;Dylan Vaughan, Filip Kamiński
+1;70;f79;c45;Everton;league;8;8;8;1;0;1;2;2;0;0;Rasmus Lehtonen, Christian Lee
+1;70;f79;c48;Leeds United;league;9;9;9;1;1;1;3;3;0;0;Raphaël Dupont, Kenneth Boateng, Marko Kostić
+1;27;f231;c138;AC Milan;league;8;6;6;1;0;3;0;0;0;0;
+1;70;f307;c151;Parma;league;8;8;8;1;0;0;2;1;1;0;Domenico De Luca, Abdou Dieng
+1;96;f317;c151;Parma;league;8;8;8;1;0;0;2;1;1;0;Domenico De Luca, Abdou Dieng
+1;41;f521;c113;Alavés;league;7;8;8;1;1;2;2;2;0;0;Pontus Karlsson, Calvin Okeke
+1;70;f534;c113;Alavés;league;7;8;8;1;1;2;2;2;0;0;Pontus Karlsson, Calvin Okeke
+1;90;f942;c177;Strasbourg;league;10;7;6;1;0;3;0;0;0;0;
+1;104;f945;c177;Strasbourg;league;10;7;6;1;0;3;0;0;0;0;
+1;104;f947;c170;Paris Saint-Germain;league;9;7;7;1;0;3;1;0;1;0;Désiré Robert
+1;111;f948;c177;Strasbourg;league;10;7;6;1;0;3;0;0;0;0;
+1;118;f953;c177;Strasbourg;league;10;7;6;1;0;3;0;0;0;0;
+1;41;f976;c178;Brest;league;7;7;7;0;0;0;2;2;0;0;Willum Einarsson, Jørgen Pedersen
+1;70;f988;c178;Brest;league;7;7;7;0;0;0;2;2;0;0;Willum Einarsson, Jørgen Pedersen
+1;41;f1433;c246;Moreirense;league;8;7;7;1;0;1;1;1;0;0;Riechedly Hooi
+1;70;f1447;c246;Moreirense;league;8;7;7;1;0;1;1;1;0;0;Riechedly Hooi
+1;107;f2155;c177;Strasbourg;cup;10;7;6;1;0;3;0;0;0;0;
+2;41;f66;c46;Crystal Palace;league;10;8;8;1;1;2;2;2;0;0;Óscar Enciso, Irakli Gelashvili
+2;96;f91;c45;Everton;league;9;8;8;1;1;2;2;2;0;0;Rasmus Lehtonen, Sebastián Correa
+2;41;f123;c53;Coventry City;league;8;7;8;1;1;1;2;2;0;0;Evan Byrne, Dylan Vaughan
+2;70;f132;c53;Coventry City;league;8;7;8;1;1;1;2;2;0;0;Evan Byrne, Dylan Vaughan
+2;111;f722;c68;Bayern München;league;9;7;7;1;0;3;1;0;1;0;Vanja Božič
+2;118;f725;c68;Bayern München;league;9;7;7;1;0;3;1;0;1;0;Vanja Božič
+2;41;f749;c76;Werder Bremen;league;9;8;8;1;1;2;2;2;0;0;Cenk Uçar, Khvicha Lobjanidze
+2;121;f2198;c68;Bayern München;euro;9;7;7;1;0;3;1;0;1;0;Vanja Božič
+2;128;f2199;c68;Bayern München;euro;9;7;7;1;0;3;1;0;1;0;Vanja Božič

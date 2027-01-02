@@ -49,7 +49,9 @@ test('De spelerskaart volgt de eigen raming of de scout. De contractreactie blij
   const report=source===t?p:R.report9(w,t,p);
   const a=R.minutes42(w,t,report,source===t?p.mood17?.role:undefined);
   const text=UI.knowledge20(w,p);
-  assert.ok(text.includes('Minutenraming '+Math.round(100*a.share)+'% · '+Math.round(a.minutes)+' min in '+a.games+' duels'));
+  const pct=a.share>0&&a.share<.01?'<1%':a.share>.99&&a.share<1?'>99%':Math.round(100*a.share)+'%';
+  const min=a.minutes>0&&a.minutes<1?'<1':Math.round(a.minutes).toLocaleString('nl-NL');
+  assert.ok(text.includes('Minutenraming '+pct+' · '+min+' min in '+a.games+' duels'),p.name);
   const actual=R.minutes42(w,t,p,a.role);
   const quote=D.proposal(w,t,p,source,3,a.role);
   close(quote.share42,actual.share);

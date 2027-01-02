@@ -12,31 +12,39 @@ const {saveWorld,deleteWorld,validWorld,importBackup,readBackupFile,keys,read,pu
 const {openCareer,careerAction,getW}=modUiCareer;
 const {startLive,liveState,liveAction,dispose}=modUiLive;
 const {$,esc,btn,crest,byId,modal,toast,newSeed,teamSelect,options}=modUiShared;
-const {pickTeam,pickerAction}=modUiTeamPicker;
+const {pickTeam,pickerAction,bindSearch49,showChoice49,strength49}=modUiTeamPicker;
 modWorldStorage.onFailure=modUiSaves.failure;
 let view='home',setup='quick',chosen=[],homeGeneration=0;
 function help(){
- const chapters=[
-  ['Richt met één vinger','<p>Tik op een eigen schijfje, trek terug en laat los. Verder trekken geeft meer kracht en een langere lijn. Schuif terug tot de pijl verdwijnt om te annuleren. De tijd loopt door. In het pauzemenu kun je de gevoeligheid instellen. Bij een hoge gevoeligheid trek je minder ver voor dezelfde kracht. De maximale kracht blijft gelijk.</p>'],
-  ['Richten met twee vingers',''+modUiShotInput.aimHelp+'<p>Je kunt ook één vinger op de schijf houden en met de andere elders trekken. Til ook dan eerst de tweede vinger op om verder te richten en laat de eerste los om te schieten. Bij de boarding kun je na het selecteren ook ergens anders op het veld beginnen te slepen.</p>'],
-  ['Lees de tweede bal','<p>De rechte streep geeft de richting van je schijfje aan. Hoe langer de streep, hoe hoger de startsnelheid. Kracht en fitheid bepalen het maximum. Precisie bepaalt hoe fijn je kunt richten. Bereik laat zien hoe ver je schijf zonder botsing zou glijden. 50% is een half veld. De vijf spelers op het veld bepalen samen je bedenktijd. De hoek na een botsing schat je zelf in. Tik op een tegenstander voor zijn kwaliteiten.</p><details class="fold12"><summary>Wanneer is wisselen zinvol?</summary><p>Een schot of een botsing kost fitheid. Conditie bepaalt hoe lang een speler dat volhoudt. Zonder inspanning blijft zijn fitheid gelijk. Bij vermoeidheid nemen zijn kracht, precisie en bijdrage aan de bedenktijd af. Zijn massa blijft gelijk.</p><p>Vergelijk in het wisselmenu wat je basisspeler nu kan met de kwaliteiten van een invaller. Een fitte reserve brengt direct zijn eigen kracht en precisie mee.</p></details><details class="fold12"><summary>Herstel en ontwikkeling</summary><p>Kijk in Selectie bij Fitheid voor het medisch advies en de recente belasting. Een speler kan alweer mogen spelen terwijl zijn conditie en fitheid nog achterblijven. Ook een invalbeurt bij de nationale ploeg telt mee.</p><p>Bij Groei kun je zijn ontwikkeling volgen en extra training plannen. Een individueel blok duurt vier weken. De staf kan sessies overslaan voor rust of herstel. De prognose van de scout kan veranderen, ook nadat de speler de schatting voorbij is.</p></details>'],
-  ['Speel in twee helften','<p>De klok loopt tijdens het richten en tijdens elk schot. Standaard speel je twee helften van twee minuten. Bij 45:00, 90:00 en in de verlenging bij 105:00 en 120:00 wordt een lopend schot volledig uitgespeeld. Ook na meerdere kaatsen telt een doelpunt zodra de hele bal over de lijn is. De tijdbalk telt de seconden van je vijf veldspelers bij elkaar op. Als de balk leeg is, gaat de beurt over. Tik nogmaals op een speler om de selectie op te heffen. Gaat de bal vanuit de aftrap meteen in een van beide doelen, dan krijgt de tegenstander de aftrap bij dezelfde stand. Je kunt via je eigen net kaatsen. Alleen als het midden van de schijf na de zet achter je eigen doellijn ligt, komt de schijf terug op een vrije plek op de eigen helft.</p>'+modUiStatistics.goalHelp42+''],
-  ['Bewaar je positie','<p>Bij een wissel komt de invaller op dezelfde plek. Je mag per team twee spelers wisselen in de hele wedstrijd, inclusief rust en verlenging. Tijdens je eigen beurt kan dit vóór je schot. De bedenktijd verandert pas bij je volgende beurt. Bij ernstige uitval telt een noodwissel mee. Zonder wissel speel je verder met minder spelers. In de rust kun je de posities van je spelers vrij aanpassen.</p>'],
-  ['Opstellingen','<p>Maak je eigen opstelling bij Selectie of direct voor een los duel. Stippellijnen tonen vrije routes tussen je eigen schijven naar de middenstip. Bereik, precisie, de tegenstander en de echte balpositie kunnen de zet veranderen. Sleep een schijf of tik twee spelers aan om ze van plek te laten ruilen. Bewaar een variant met of zonder voorkeursspelers. Met de ster zet je hem vooraan in de tactiekbalk.</p><p>Tik onder Tactiek op een opstelling om die klaar te zetten voor de volgende aftrap na een geldig doelpunt of bij een nieuwe helft. Je bedenktijd loopt door. Met Plan wissen trek je de keuze in. Na een doelpunt kun je via Opstelling voor aftrap direct nog een andere kiezen. Van formatie veranderen kost geen wissel.</p>'],
-  ['Verlenging en strafschoppen','<p>Bij een gelijke totaalscore in een knock-outduel volgen twee extra helften van vijftien voetbalminuten. Kies je bij een los duel voor Golden Goal, dan beslist het eerste geldige doelpunt in de verlenging de wedstrijd. Blijft het na de verlenging gelijk, dan volgt bij beide spelvormen een strafschoppenserie. Je kunt bij Spelvorm ook direct voor strafschoppen kiezen.</p><p>Beide teams nemen maximaal vijf strafschoppen zolang de serie nog open is. Daarna beslist het eerste ongelijke paar. Pas als alle inzetbare veldspelers hebben geschoten begint hun volgorde opnieuw.</p>'],
- ];
- modal('Zo speel je',btn('firstSteps','Probeer het zelf · 3 min','wide')+'<label>Kies een onderwerp<select id="helpTopic">'+options(chapters.map(([title],i)=>[i,title]),0)+'</select></label><div id="helpBody" aria-live="polite"></div>');
- const show=()=>$('#helpBody').innerHTML=chapters[$('#helpTopic').selectedIndex][1];
- $('#helpTopic').onchange=show;show();
+ modal('Zo speel je',btn('firstSteps','Probeer het zelf · 3 min','wide')+modUiDeviceSettings.handbook()+modUiDeviceSettings.panel());
+ modUiDeviceSettings.bindHandbook();
 }
 const cups16=[['Wereldkampioenschap','',32],['Europees kampioenschap','UEFA',16],['Copa América','CONMEBOL',8],['Afrika Cup','CAF',8],['Azië Cup','AFC',8],['Gold Cup','CONCACAF',8],['Nations League','UEFA',16]];
 let cup16=null,group16=0;
+function cupTab49(key,label,current,group=false){
+ return '<button data-act="'+key+'" class="'+(current?'sel':'')+'" aria-pressed="'+current+'"'+
+  (group?' aria-label="Groep '+label+'"':'')+'>'+label+'</button>';
+}
 const country16=id=>crest(byId[id])+' '+esc(byId[id].name);
 const entries16=k=>modDataNations.nations.filter(n=>!cups16[k][1]||n.k===cups16[k][1]).sort((a,b)=>a.n.localeCompare(b.n,'nl')).map(n=>'n'+n.c);
 function cupMenu16(k=0){
  const [title,,size]=cups16[k];
  const ids=entries16(k);
- modal('Landentoernooi','<div class="pills15">'+cups16.map(([t],i)=>btn('pickcup:'+i,['WK','EK','Copa América','Afrika Cup','Azië Cup','Gold Cup','Nations League'][i],k===i?'sel':'')).join('')+'</div><h3>'+title+'</h3><p>'+size+' landen · groepen van vier · de beste twee gaan door. Bij een gelijke stand telt het onderlinge resultaat. Blijft de keuze open, dan volgt een beslissingsduel.</p><label>Jouw land<select id="land16">'+options(ids.map(id=>[id,byId[id].name+' · '+byId[id].rating]),ids.includes('nNED')?'nNED':ids[0])+'</select></label><div class="grid"><label>Spelers<select id="local16"><option value="1">Alleen tegen de computer</option><option value="2">Pass & play · deel je scherm</option></select></label><label>Per helft<select id="time16">'+options([['6','30 seconden'],['10','1 minuut'],['16','1½ minuut'],['20','2 minuten'],['25','2½ minuut']],'20')+'</select></label></div><p class="muted">Bij Pass & play bestuurt de tweede speler telkens de tegenstander.</p>'+btn('draw16:'+k,'Loting starten','primary wide'));
+ modal('Landentoernooi','<div class="pills15 cupSelect49">'+cups16.map(([t],i)=>cupTab49('pickcup:'+i,['WK','EK','Copa América','Afrika Cup','Azië Cup','Gold Cup','Nations League'][i],k===i)).join('')+'</div>'+
+  '<h3>'+title+'</h3><p>'+size+' landen · groepen van vier · de beste twee gaan door.</p>'+
+  strength49('Jouw land')+'<label><select aria-label="Jouw land en basissterkte" id="land16">'+options(ids.map(id=>[id,byId[id].name+' · '+byId[id].rating]),ids.includes('nNED')?'nNED':ids[0])+'</select></label>'+
+  '<div class="grid"><label>Spelers<select id="local16"><option value="1">Tegen de computer</option><option value="2">Samen spelen</option></select></label>'+
+  '<label>Per helft<select id="time16">'+options([['6','30 seconden'],['10','1 minuut'],['16','1½ minuut'],['20','2 minuten'],['25','2½ minuut']],'20')+'</select></label></div>'+
+  '<small id="cupShare49">De tweede speler bestuurt steeds de tegenstander op hetzelfde toestel.</small>'+
+  btn('draw16:'+k,'Loting starten','primary wide')+
+  '<details class="origin49"><summary>Stand en simuleren</summary><p>'+modUiCompetitionGuide.tieOrder49+' Zijn de eerste twee plaatsen nog onbeslist? Dan volgt een beslissingsduel.</p>'+
+  '<p>Simuleer vóór de aftrap of speel zelf. Na uitschakeling kun je per ronde simuleren.</p></details>');
+ modUiTeamPicker.titleBreak49('Landen');
+ modUiTeamPicker.titleBreak49('Wereld',$('#sheet h3'));
+ showChoice49($('#land16'),true);
+ showChoice49($('#local16'));showChoice49($('#time16'));
+ const share=()=>$('#cupShare49').hidden=$('#local16').value!=='2';
+ $('#local16').addEventListener('change',share);share();
 }
 function draw16(k){
  const [title,,size]=cups16[k],id=$('#land16').value,seed=newSeed(),r=modCoreRandom.random(seed);
@@ -129,13 +137,22 @@ async function show16(){
  view='cup16';
  const f=next16(c),saved=await read('match/cup16'),live=saved&&saved.cupSeed===c.seed&&saved.round16===c.round;
  const pairing=x=>'<div class="cuprow16"><span>'+country16(x.h)+'</span><b>'+(x.sc?x.sc.join('–'):'vs')+(x.pens?'<small>pen. '+x.pens.join('–')+'</small>':'')+'</b><span>'+country16(x.a)+'</span></div>';
- const actions=c.winner?'<h2>Winnaar · '+country16(c.winner)+'</h2>':f?pairing(f)+'<div class="actions">'+btn('play16',live?'Hervatten':'Zelf spelen','primary')+(live?'':btn('sim16','Simuleren'))+btn('cupAnalysis','Analysecentrum')+'</div>':(c.games.some(x=>x.round===c.round&&x.tie21)?'<p>De beslissingsduels bepalen de plaatsing.</p>':'<p>'+country16(c.id)+' is uitgeschakeld.</p>')+btn('sim16','Volgende ronde volgen','primary');
+ const actions=c.winner?'<h2>Winnaar · '+country16(c.winner)+'</h2>':f?pairing(f)+'<div class="actions">'+btn('play16',live?'Hervatten':'Zelf spelen','primary')+(live?'':btn('sim16','Simuleren'))+btn('cupAnalysis','Analysecentrum')+'</div><p class="muted">'+(live?'Dit duel speel je zelf uit. Bij de volgende aftrap kun je weer kiezen.':'Kies vóór de aftrap. Simuleren speelt de hele ronde uit.')+'</p>':(c.games.some(x=>x.round===c.round&&x.tie21)?'<p>De beslissingsduels bepalen de plaatsing.</p>':'<p>'+country16(c.id)+' is uitgeschakeld.</p>')+btn('sim16','Volgende ronde volgen','primary');
+ const groupRows=cupRows16(c,group16);
+ const boundary=groupRows[1]?.shared21==null||groupRows[1].shared21!==groupRows[2]?.shared21;
+ function groupRow(r,i){
+  const mark=r.shared21?r.shared21+'= ':i+1+'. ';
+  const label=(r.shared21?'Gedeelde plaats '+r.shared21:'Plaats '+(i+1))+' · '+byId[r.id].name+(r.decided21?' na beslissingsduel':'');
+  const style=(r.id===c.id?'me':'')+(i===1&&boundary?' cutoff49':'');
+  return '<tr class="'+style+'"><td aria-label="'+esc(label)+'">'+mark+country16(r.id)+(r.decided21?' ✓':'')+'</td><td>'+r.gp+'</td><td>'+r.gf+'–'+r.ga+'</td><td>'+r.pts+'</td></tr>';
+ }
+ const key=(groupRows.some(r=>r.shared21)?' · = gedeelde plaats':'')+(groupRows.some(r=>r.decided21)?' · ✓ na beslissingsduel':'');
  let rounds='';
  for(let i=c.round;i>=0;i--){
   const games=c.games.filter(x=>x.round===i&&(x.group==null||x.group===group16));
   rounds+='<h3>'+round16(c,i)+'</h3>'+games.map(x=>pairing(x)+(x.analysis21?btn('review23:'+c.games.indexOf(x),'Analyse bekijken','a21-film'):'')).join('');
  }
- $('#app').innerHTML='<div class="cup16"><div class="actions">'+btn('home','‹ Hoofdmenu')+btn('replace16','Nieuw toernooi')+'</div><section class="panel accent"><small>'+esc(c.title)+' · '+(c.local?'Pass & play':'Solo')+'</small><h2>'+(c.winner?'Eindstand':round16(c,c.round))+'</h2>'+actions+'</section><section class="panel"><div class="pills15">'+c.groups.map((g,i)=>btn('grp16:'+i,String.fromCharCode(65+i),group16===i?'sel':'')).join('')+'</div><table><thead><tr><th>Groep '+String.fromCharCode(65+group16)+'</th><th>G</th><th>Saldo</th><th>P</th></tr></thead><tbody>'+cupRows16(c,group16).map((r,i)=>'<tr class="'+(r.id===c.id?'me':'')+'"><td>'+country16(r.id)+'</td><td>'+r.gp+'</td><td>'+r.gf+'–'+r.ga+'</td><td>'+r.pts+'</td></tr>').join('')+'</tbody></table>'+rounds+'</section></div>';
+ $('#app').innerHTML='<div class="cup16"><div class="actions">'+btn('home','‹ Hoofdmenu')+btn('replace16','Nieuw toernooi')+'</div><section class="panel accent"><small>'+esc(c.title)+' · '+(c.local?'Pass & play':'Solo')+'</small><h2>'+(c.winner?'Eindstand':round16(c,c.round))+'</h2>'+actions+'</section><section class="panel"><div class="pills15">'+c.groups.map((g,i)=>cupTab49('grp16:'+i,String.fromCharCode(65+i),group16===i,true)).join('')+'</div><table><thead><tr><th>Groep '+String.fromCharCode(65+group16)+'</th><th aria-label="Gespeeld">G</th><th aria-label="Doelpunten voor en tegen">V–T</th><th aria-label="Punten">Pt</th></tr></thead><tbody>'+groupRows.map(groupRow).join('')+'</tbody></table><p class="muted">De eerste twee gaan door'+key+'.</p>'+rounds+'</section></div>';
  scrollTo(0,0);
 }
 async function play16(){
@@ -154,34 +171,88 @@ async function play16(){
 // never turn a failed update into a new career or replace another save.
 async function saveSeparateCareer(id,create){
  for(let n=0;;n++){
-  try{return await create(n?id+'-'+n:id)}
+  const next=n?id+'-'+n:id;
+  try{await create(next);modUiSaves.remember(next);return}
   catch(e){if(e.name!=='CareerExistsError')throw e}
  }
+}
+// Up to 2.48 both practice and standalone matches used match/free.
+// Re-read both records under a write lock so another tab can neither
+// lose a newer duel nor have its already separated practice replaced.
+async function separatePractice(){
+ const db=await modWorldStorage.database();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('records','readwrite'),store=tx.objectStore('records');
+  const old=store.get('match/free'),present=store.count(modUiLive.practiceKey);
+  let error;
+  present.onsuccess=()=>{
+   if(!old.result?.lab||present.result)return;
+   try{store.put(old.result,modUiLive.practiceKey);store.delete('match/free')}
+   catch(e){error=e;tx.abort()}
+  };
+  tx.onabort=()=>reject(error||tx.error||Error('Oefenveld apart bewaren is mislukt.'));
+  tx.oncomplete=()=>resolve({match:old.result?.lab?null:old.result,practice:!!old.result?.lab||!!present.result});
+ });
 }
 async function home(){
  delete $('#app').dataset.hub;view='home';const gen=++homeGeneration;
  $('#app').innerHTML='<div class="busy" role="status">Hoofdmenu openen…</div>';
- let match=null,metas=[],savedCup16=null,friends=null;
+ let match=null,practice=false,metas=[],detached=[],damaged=[],savedCup16=null,friends=null;
  try{
-  const [all,saved]=await Promise.race([Promise.all([keys(),read('match/free')]),new Promise((_,reject)=>setTimeout(()=>reject(Error('Lokale opslag reageert niet')),6000))]);match=saved;if(all.includes('friends-cup'))friends=await read('friends-cup');if(all.includes('cup16'))savedCup16=await read('cup16');
-  metas=(await Promise.all(all.filter(k=>String(k).startsWith('meta/')).map(read))).filter(Boolean);
+  const [all,saved]=await Promise.race([Promise.all([keys(),read('match/free')]),new Promise((_,reject)=>setTimeout(()=>reject(Error('Lokale opslag reageert niet')),6000))]);
+  practice=all.includes(modUiLive.practiceKey);
+  if(saved?.lab)({match,practice}=await separatePractice());else match=saved;
+  if(all.includes('friends-cup'))friends=await read('friends-cup');if(all.includes('cup16'))savedCup16=await read('cup16');
+  const indices=all.filter(k=>typeof k==='string'&&k.startsWith('meta/'));
+  metas=(await Promise.all(indices.map(read))).filter((m,i)=>{
+   if(modWorldStorage.usableSummary(indices[i].slice(5),m))return true;
+   damaged.push('Carrièreoverzicht');return false;
+  });
+  const known=new Set(metas.map(m=>m.id));
+  detached=all.filter(id=>modWorldStorage.careerId(id)&&!known.has(id));
+  // A damaged summary in one mode must not block other saves or backup import.
+  const duel=match?.m;
+  if(match&&(!duel?.teams?.[0]?.name||!duel.teams[1]?.name||!Array.isArray(duel.score))){
+   damaged.push('Los duel');match=null;
+  }
+  if(friends&&!Array.isArray(friends.players)){damaged.push('Vriendenbeker');friends=null}
+  if(savedCup16&&!byId[savedCup16.id]){damaged.push('Landentoernooi');savedCup16=null}
  }catch{toast('Lokale opslag is niet beschikbaar. Een los duel kan wel starten.')}
  if(view!=='home'||gen!==homeGeneration)return;
- metas.sort((a,b)=>b.updated-a.updated);
+ modUiSaves.sortCareers(metas);
  const current=metas[0];
- if(current&&!current.division31)try{const old=await read(current.id);if(old)Object.assign(current,modUiLanding.summary31(old))}catch(error){console.warn('Carrièredetails niet beschikbaar',error.name)}
+ if(current&&(!current.division31||!current.next31||current.priority49!==1))try{
+  await modWorldStorage.refreshTile49(current);
+ }catch(error){console.warn('Carrièredetails niet beschikbaar',error.name)}
  if(view!=='home'||gen!==homeGeneration)return;
- $('#app').innerHTML=landing(!!(metas.length||match),current);
+ // Older saves could be written before the founder's first render.
+ // Never infer their design from a different career with the same ID.
+ for(const m of metas){
+  const t=m.team31;
+  if(!t||t.logo||!/^c[0-9]+$/.test(t.id)||clubs.some(c=>c.id===t.id)||modDataClubs.former.some(c=>c.id===t.id))continue;
+  try{await modWorldStorage.refreshTile49(m,true)}
+  catch(error){console.warn('Carrièrelogo niet beschikbaar',error.name)}
+  if(view!=='home'||gen!==homeGeneration)return;
+ }
+ $('#app').innerHTML=landing(!!(metas.length||match||practice),current);
  modUiLanding.colour31($('.hero31'),current?.team31);
  window.scrollTo(0,0);
  const saved=(s,i)=>'<div class="save31">'+crest(s.team31||Object.values(byId).find(t=>t.name===s.club))+'<div><b>'+esc(s.club)+'</b><small>'+esc(s.division31||(s.custom?'Eigen competitie':'Carrière'))+' · S'+s.year+'</small></div>'+(i?btn('load:'+esc(s.id),'Open','tiny'):'<small>Actief</small>')+btn('delete:'+esc(s.id)+':'+(s.revision44??0),'Verwijder','tiny')+'</div>';
  $('#saves').innerHTML='<div class="headline31"><h2>Opgeslagen</h2>'+btn('import','Back-up importeren','tiny')+'</div>'+
- (match?'<div class="save31"><div><b>'+esc(match.m.teams[0].name)+' – '+esc(match.m.teams[1].name)+'</b><small>Los duel · '+match.m.score.join('–')+'</small></div>'+btn('resumefree','Hervatten','tiny')+'</div>':'')+
+ (damaged.length?'<p role="status">Niet leesbaar · '+[...new Set(damaged)].join(', ')+'. Je gegevens zijn niet gewist.</p>':'')+
+ detached.map(id=>'<div class="save31"><div style="overflow-wrap:anywhere"><b>Spelgegevens gevonden</b><small>'+esc(id)+
+  ' · Het overzicht is onvolledig. Je kunt een aparte carrière maken en deze zelf controleren. De bron blijft bewaard.</small></div>'+
+  btn('recoverCareer:'+id,'Kopie herstellen','tiny')+'</div>').join('')+
+ (match?'<div class="save31"><div><b>'+esc(match.m.teams[0].name)+' – '+esc(match.m.teams[1].name)+'</b><small>'+(match.controls?.length===2?'Pass &amp; play':'Los duel')+' · '+esc(match.m.score.join('–'))+'</small></div>'+btn('resumefree','Hervatten','tiny')+'</div>':'')+
+ (practice?'<div class="save31"><div><b>Oefenveld</b><small>Opgeslagen oefensituatie</small></div>'+btn('resumelab','Hervatten','tiny')+'</div>':'')+
  (metas.length?'<details><summary>'+metas.length+(metas.length===1?' carrière':' carrières')+' beheren</summary>'+metas.map(saved).join('')+'</details>':!match?'<small>Je voortgang wordt op dit apparaat bewaard.</small>':'');
  if(friends)$('[data-act="friendsCup"] small').textContent=friends.winner!=null?'Eindstand bekijken':'Hervatten · '+friends.players.length+' spelers';
  if(savedCup16){
   const tile=$('[data-act="setup:cup16"]');
-  if(tile)tile.innerHTML=modUiNavigation.icon('Competities')+'<span>'+esc(savedCup16.title)+'<small>'+country16(savedCup16.id)+' · '+(savedCup16.winner?'Eindstand':'Hervatten')+'</small></span><i>›</i>';
+  if(tile){
+   const team=byId[savedCup16.id];
+   tile.innerHTML=modUiLanding.mode346(savedCup16.title,team.name+' · '+(savedCup16.winner?'Eindstand':'Hervatten'),10,team);
+  }
  }
  clearTimeout(window.bootTimer);installArea();
 
@@ -189,7 +260,7 @@ async function home(){
 const startClub=(id,seed)=>teamFrom(byId[id],seed);
 function freeLive(s){
  view='live';startLive(s,async s=>{
-  const [a,b]=s.m.teams,score=s.m.score.slice();await remove('match/free');dispose();await home();
+  const [a,b]=s.m.teams,score=s.m.score.slice();await remove(modUiLive.saveKey(s));dispose();await home();
   modal(s.m.resolution==='Golden Goal'?'Eindstand · Golden Goal':'Eindstand',(s.m.directSeries?'<div class="pair">'+crest(a)+'<b>'+esc(a.name)+' '+score.join(' – ')+' '+esc(b.name)+'</b>'+crest(b)+'</div>':'')+(s.m.series?'<p>'+esc(s.m.teams[s.m.winner].name)+' wint '+s.m.series.goals.join('–')+' na strafschoppen.</p>':'')+(s.m.directSeries?shootoutReport(s.m.series?.attempts,[a.name,b.name]):matchDetail(s.m,[a.name,b.name]))+'<div class="actions">'+btn('replay:'+a.id+':'+b.id,'Revanche','primary')+btn('close','Speelkamer')+'</div>');freeLive.last=s;modUiReview.bindFilm21(s.m);
  },home);
 }
@@ -209,18 +280,30 @@ function launchFree(mode,h,a,perHalf=20,level=null,plans=[],rule='match',relaxed
 }
 function config(type){
  setup=type;
- if(type==='career'){modal('Nieuwe carrière',btn('newavailable','Zonder club beginnen','wide')+pickTeam('homeclub','Jouw club',null,false)+'<div hidden id="careerChoice">'+btn('previewClub','Bekijk de uitdaging','wide')+'<div role="status"></div>'+btn('newcareer','Carrière starten','primary wide')+'</div>');return}
+ if(type==='career'){modal('Nieuwe carrière',
+  pickTeam('homeclub','Jouw club',null,false)+'<div hidden id="careerChoice">'+btn('previewClub','Bekijk de club en je opdracht','wide')+'<div role="status"></div>'+btn('newcareer','Carrière starten','primary wide')+'</div>'+
+  btn('newavailable','Zonder club beginnen','wide')+'<details class="origin49"><summary>Hoe werkt dat zonder club?</summary>'+
+  '<p>Je kunt solliciteren of als bondscoach aan de slag. Na ontslag behoud je je vermogen, je resultaten en een eventuele baan als bondscoach.</p></details>');
+  bindSearch49($('#homeclub').closest('.picker'));return}
  const first=34*(newSeed()%8),other=34*((first/34+1+newSeed()%7)%8);
  if(type==='custom'){
   chosen=[first,first+1,other,other+1].map(i=>clubs[i].id);customSheet();return;
  }
  const pick=(title,field,index)=>pickTeam(field,title,clubs[index].id);
- modal(({quick:'Losse wedstrijd',local:'Pass & play',training:'Oefenveld'})[type],
- (type==='training'?'<button type="button" id="measureShots"><b>Meet je schot</b><span>50 vaste doelen · alleen op dit toestel</span></button>':'')+pick('Thuis','homeclub',first)+pick('Uit','awayclub',other)+
+ modal(({quick:'Los duel',local:'Samen spelen',training:'Oefenveld'})[type],
+ (type==='local'?btn('friendsLocal','Vriendenbeker · 2 tot 6 spelers ›','wide')+'<h3>Duel met z’n tweeën</h3><small>Ieder bestuurt één team. Geef het toestel na je zet door. Bij strafschoppen kiest de keeper in het geheim.</small>':'')+
+ (type==='quick'?'<small>Jij speelt thuis tegen de computer.</small>':'')+
+ (type==='training'?'<button type="button" id="measureShots"><b>Meet je schot</b><span>50 vaste doelen · alleen op dit toestel</span></button><button type="button" id="comparePractice49"><b>Kracht of precisie?</b><span>Probeer hetzelfde schot met twee spelers</span></button><small>Op het oefenveld bestuur je beide teams. Je oefensituatie wordt apart bewaard.</small>':'')+
+ strength49('Teams')+pick('Thuis','homeclub',first)+pick('Uit','awayclub',other)+
  '<div class="grid"><label>Wedstrijdlengte<select id="length">'+options([['6','Kort · 2 × 30 sec'],['10','2 × 1 min'],['16','2 × 1½ min'],['20','2 × 2 min'],['25','2 × 2½ min']],'20')+'</select></label><label>Thuisformatie<select id="form">'+options([['club','Clubformatie'],...Object.keys({...forms,...modUiSubstitutions.library21()}).map(n=>[n,n])],'club')+'</select></label></div>'+
- (type!=='training'?'<label>Spelvorm<select id="dueltype"><option value="match">Wedstrijd</option><option value="ko">Knock-out</option><option value="golden">Golden Goal</option><option value="pen">Strafschoppen</option></select></label>':'')+(type==='quick'?'<label>Tegenstander<select id="level">'+options([['club','Clubtrainer'],['40','Lerend · 40'],['52','Gevorderd · 52'],['65','Ervaren · 65'],['80','Sterk · 80'],['92','Expert · 92']],'club')+'</select></label>':'')+
- '<label class="ease"><input type="checkbox" id="relaxed"> Rustige stand · '+(type==='training'?'De wedstrijdklok staat stil bij het richten. Je hebt hier al onbeperkt tijd per beurt.':'Beide teams krijgen de helft meer bedenktijd per beurt. De wedstrijdklok loopt door.')+'</label>'+btn('newfree',type==='training'?'Oefenveld openen':'Naar de aftrap','primary'));
- if(type==='training')$('#measureShots').onclick=modUiShotMeasurement.open;
+ (type!=='training'?'<label>Spelvorm<select id="dueltype"><option value="match">Wedstrijd</option><option value="ko">Knock-out</option><option value="golden">Golden Goal</option><option value="pen">Strafschoppen</option></select></label>':'')+(type==='quick'?'<label>Niveau van de computer<select id="level">'+options([['club','Clubtrainer'],['40','Lerend'],['52','Gevorderd'],['65','Ervaren'],['80','Sterk'],['92','Expert']],'club')+'</select></label>':'')+
+ '<label class="ease"><input type="checkbox" id="relaxed"> Rustige stand · '+(type==='training'?'De wedstrijdklok staat stil bij het richten. Je hebt hier al onbeperkt tijd per beurt.':'Beide teams krijgen de helft meer bedenktijd per beurt. De wedstrijdklok loopt door.')+'</label>'+
+ (type==='training'?'':'<p class="muted" id="kickRule49">Een goal uit de aftrap telt niet. De tegenstander trapt dan af.</p>')+
+ btn('newfree',type==='training'?'Oefenveld openen':'Naar de aftrap','primary'));
+ if(type==='training'){
+  $('#measureShots').onclick=modUiShotMeasurement.open;
+  $('#comparePractice49').onclick=modUiPractice.compareShots49;
+ }
  const level=$('#level');
  if(level){
   const help=document.createElement('p');
@@ -256,17 +339,38 @@ function config(type){
    if(duel.value==='pen'&&level)hint.textContent='Bij strafschoppen telt de speler die schiet of keept. Het leesniveau geldt alleen voor het veldspel. Ook de computer kan misrichten.';
    hint.hidden=!hint.textContent;
    const penalties=duel.value==='pen';
-   for(const node of document.querySelectorAll('#sheet .formSel21,#sheet label:has(#length),#sheet .ease,#sheet #levelHelp,#sheet label:has(#level)'))node.hidden=penalties;
+   for(const node of document.querySelectorAll('#sheet .formSel21,#sheet label:has(#length),#sheet .ease,#sheet #levelHelp,#sheet #kickRule49,#sheet label:has(#level)'))node.hidden=penalties;
    launch.textContent=penalties?'Naar de strafschoppen':'Naar de aftrap';
   };
   duel.addEventListener('change',paintMode);paintMode()
  }
+ for(const field of [duel,level,$('#length')])if(field)showChoice49(field);
 }
 function customSheet(){
- modal('Eigen competitie','<p>Kies vier, zes of acht clubs. De eerste club bestuur je zelf. Iedereen speelt een thuis- en een uitwedstrijd.</p>'+pickTeam('addition','Toevoegen',clubs.find(t=>!chosen.includes(t.id)).id,false)+btn('addclub','Club toevoegen','tiny')+chosen.map((id,i)=>'<div class="row">'+crest(byId[id])+'<span class="grow">'+esc(byId[id].name)+(i===0?' · jij':'')+'</span>'+btn('removeclub:'+i,'×','tiny')+'</div>').join('')+btn('newcustom','Competitie starten','primary'));
+ const full=chosen.length===8;
+ const add=full?'':pickTeam('addition','Toevoegen',clubs.find(t=>!chosen.includes(t.id)).id,false)+btn('addclub','Club toevoegen','wide');
+ const selected=chosen.map((id,i)=>{
+  const t=byId[id];
+  const text=esc(t.name),owner=i===0;
+  return '<div><button data-act="ownCustom49:'+i+'" aria-pressed="'+owner+'">'+crest(t)+'<span>'+text+
+   (owner?'<small>Jouw club</small>':'')+'</span><strong class="'+modUiShared.rating346(t.rating)+'" aria-label="Basissterkte '+t.rating+'">'+t.rating+'</strong></button>'+
+   '<button data-act="removeclub:'+i+'" aria-label="Verwijder '+text+'">×</button></div>';
+ }).join('');
+ const ready=[4,6,8].includes(chosen.length);
+ modal('Eigen competitie','<p>Kies 4, 6 of 8 clubs. Tik in de lijst op de club die jij wilt besturen.</p>'+
+  strength49('Clubs')+add+'<section class="customTeams49"><h3>'+chosen.length+(chosen.length===1?' club':' clubs')+' gekozen</h3>'+selected+'</section>'+
+  '<button class="primary wide" data-act="newcustom"'+(ready?'':' disabled')+'>Competitie starten</button>'+
+  '<details class="origin49"><summary>Hoe werkt de competitie?</summary><p>Iedereen speelt thuis en uit tegen elke andere club. Speel of simuleer je eigen duels. Bij een onbesliste titel volgen beslissingsduels.</p></details>');
 }
 async function load(id){
- const w=await read(id);if(!validWorld(w))throw Error('Deze carrière kan niet worden geopend');view='career';await openCareer(w);
+ try{
+  const w=await read(id);
+  if(w?.id!==id||!validWorld(w))throw Error('Deze carrière kan niet worden geopend');
+  view='career';await openCareer(w);modUiSaves.remember(id);
+ }catch(e){
+  if(view!=='home')await home();
+  modUiSaves.recovery(e);
+ }
 }
 async function importer(){
  const input=document.createElement('input');input.type='file';input.accept='.json,.gz,application/gzip,application/json';
@@ -278,11 +382,16 @@ async function importer(){
     e.name==='SyntaxError'||e.name==='TypeError'?'Ongeldige carrière. Het bestand is beschadigd of onvolledig.':e.message);
   }};input.click();
 }
-let locked=false,pendingView=null;
+let locked=false,pendingView=null,comparingCoach=null;
+// Routes already restore their own state and position. A browser restoring
+// the previous history entry afterwards can jump to an unrelated screen.
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 function guard16(){
  if((liveState()||view==='career'||view==='cup16')&&!history.state?.ssl16)history.pushState({ssl16:true},'');
 }
 window.addEventListener('popstate',async()=>{
+ const library=$('dialog.libraryDialog345[open],dialog.switchDialog345[open]');
+ if(library){if(library.dispatchEvent(new Event('cancel',{cancelable:true})))library.close();guard16();return}
  if($('#sheet').open){const d=$('#sheet');if(d.dispatchEvent(new Event('cancel',{cancelable:true})))d.close();guard16();return}
  if($('#inline31')?.guard31){guard16();$('#inline31').guard31(()=>careerAction('back15'));return}
  if(locked){guard16();return}
@@ -301,19 +410,28 @@ document.addEventListener('click',async e=>{
  }
  if(locked){
   if((view==='career'&&button.dataset.act.startsWith('tab:'))||button.dataset.act==='home')pendingView=button.dataset.act;
+  // Two different comparison cards can be tapped faster than IndexedDB
+  // can write a career. Replay the other choice on the newly rendered
+  // list. Never queue a transaction, duplicate toggle or stale node.
+  else if(comparingCoach&&!pendingView&&button.dataset.act.startsWith('coach22:compare:')&&
+          button.dataset.act!==comparingCoach&&button.closest('.cmGrid22'))pendingView=button.dataset.act;
   return;
  }
  const action=button.dataset.act,[k,v,z]=action.split(':'),d=$('#sheet');
+ if(k==='coach22'&&v==='compare')comparingCoach=action;
  locked=true;document.body.setAttribute('aria-busy','true');
  try{
  if(k==='close'){d.close();return}
+ if(modUiDeviceSettings.change(k,button))return;
+ if(k==='device'){modal('Geluid en bediening',modUiDeviceSettings.panel()+btn('help','Spelregels en uitleg','wide'));return}
  if(k==='help'){help();return}
  if(k==='tacticsLab'){
   const w=view==='career'?getW():null;
   const club=w?.teams?.[w.club];
   modUiTacticsLab.open(club?modCoreFormations.teamForm(club):null);return
  }
- if(k==='friendsCup'){await modUiFriendsCup.show();return}
+ if(k==='friendsCup'||k==='friendsLocal'){await modUiFriendsCup.show();return}
+ if(k==='eraseFriends'){await modUiFriendsCup.erase(home);return}
  if(k==='newFriends'){modUiFriendsCup.setup(true);return}
  if(k==='drawFriends'){await modUiFriendsCup.start();return}
  if(k==='playFriends'){
@@ -332,7 +450,7 @@ document.addEventListener('click',async e=>{
  if(k==='grp16'){group16=+v;await show16();return}
  if(k==='review23'){
   const f=cup16?.games?.[Number(v)];if(!f?.analysis21)return;
-  const report=()=>{modal('Landentoernooi · '+f.sc.join('–'),matchDetail(f,[f.h,f.a].map(id=>byId[id].name)));modUiReview.bindFilm21(f,report)};report();return
+  modal('Landentoernooi · '+f.sc.join('–'),matchDetail(f,[f.h,f.a].map(id=>byId[id].name)));modUiReview.bindFilm21(f);return
  }
  if(k==='cupAnalysis'){
   const f=next16(cup16);
@@ -345,7 +463,8 @@ document.addEventListener('click',async e=>{
  if(pickerAction(button,k,v,z)){
   const choice=$('#careerChoice');
   if(choice&&k==='pickteam'&&choice.preview?.club!==v){
-   choice.preview=null;choice.querySelector('[role=status]').replaceChildren();$('[data-act="previewClub"]').hidden=false;
+   choice.style.cssText=modUiPrestige.palette346(byId[v]);
+   choice.hidden=false;choice.preview=null;choice.querySelector('[role=status]').replaceChildren();$('[data-act="previewClub"]').hidden=false;
   }
   return;
  }
@@ -364,7 +483,7 @@ document.addEventListener('click',async e=>{
   choice.preview=preview;button.hidden=true;
   return;
  }
- if(k==='replay'){d.close();const s=freeLive.last;launchFree(s.controls.length===2?'local':'quick',v,z,s.m.perHalf,s.level,null,s.m.directSeries?'pen':s.m.goldenGoal?'golden':s.m.ko?'ko':'match',s.m.relaxedAim);return}
+ if(k==='replay'){d.close();const s=freeLive.last;launchFree(s.lab?'training':s.controls.length===2?'local':'quick',v,z,s.m.perHalf,s.level,null,s.m.directSeries?'pen':s.m.goldenGoal?'golden':s.m.ko?'ko':'match',s.m.relaxedAim);return}
  if(k==='newfree'){
  const a=$('#homeclub').value,b=$('#awayclub').value;if(a===b){toast('Kies twee verschillende teams');return}
  const len=+$('#length').value,lv=$('#level')?.value;const plans=[$('#form').plan33,$('#away21')?.plan33],rule=$('#dueltype')?.value,relaxed=$('#relaxed').checked;d.close();launchFree(setup,a,b,len,lv&&lv!=='club'?+lv:null,plans,rule,relaxed);return
@@ -381,19 +500,42 @@ document.addEventListener('click',async e=>{
  if(firstGuide)modUiSaves.change('welcome',{seen:true});
  d.close();view='career';await openCareer(w,'Overzicht',firstGuide);return
  }
- if(k==='addclub'){const id=$('#addition').value;if(chosen.length<8&&!chosen.includes(id))chosen.push(id);customSheet();return}
+ if(k==='addclub'){const id=$('#addition').value;if(chosen.includes(id)){toast(byId[id].name+' speelt al mee. Kies een andere club.');return}if(chosen.length<8)chosen.push(id);customSheet();return}
+ if(k==='ownCustom49'){
+  if(+v>0&&chosen[+v]){chosen.unshift(...chosen.splice(+v,1));customSheet();$('[data-act="ownCustom49:0"]').focus()}
+  return
+ }
  if(k==='removeclub'){chosen.splice(+v,1);customSheet();return}
  if(k==='load'){await load(v);return}
+ if(k==='recoverCareer'){
+  try{
+   await saveSeparateCareer('ssl-'+newSeed()+'-herstel',id=>modWorldStorage.recoverCareer(v,id));
+   await home();toast('Hersteld als aparte carrière. Controleer de kopie.');
+  }catch(error){
+   if(error.name==='QuotaExceededError')toast('Te weinig ruimte voor een herstelkopie. De oorspronkelijke gegevens zijn bewaard.');
+   else modUiSaves.recovery(error);
+  }
+  return
+ }
  if(k==='delete'){modal('Carrière verwijderen','<p>Deze opgeslagen carrière en de bijbehorende wedstrijd worden gewist.</p><div class="actions">'+btn('close','Annuleren')+btn('confirmdelete:'+v+':'+z,'Verwijderen','danger')+'</div>');return}
  if(k==='confirmdelete'){
   try{await deleteWorld(v,Number(z));modUiSaves.forget(v)}
   catch(e){d.close();await home();toast(e.message);return}
   d.close();await home();return
  }
- if(k==='resumefree'){const s=await read('match/free');if(s)freeLive(s);return}
- if(k==='import'){await importer();return}
- }catch(error){if(!error?.saveHandled){console.error(error);toast(error.message||'Actie kon niet worden afgerond')}}
+ if(k==='resumefree'||k==='resumelab'){
+  modUiAudio.unlockSound();
+  const lab=k==='resumelab',s=await read(lab?modUiLive.practiceKey:'match/free');
+  if(s&&!!s.lab===lab)freeLive(s);else await home();
+  return
+ }
+ if(k==='import'){if(d.open)d.close();await importer();return}
+ }catch(error){
+  if(pendingView?.startsWith('coach22:'))pendingView=null;
+  if(!error?.saveHandled&&!error?.jobHandled){console.error(error);toast(error.message||'Actie kon niet worden afgerond')}
+ }
  finally{
+  comparingCoach=null;
   locked=false;document.body.removeAttribute('aria-busy');guard16();
   if(pendingView){
    const destination=pendingView;pendingView=null;

@@ -109,10 +109,31 @@ function opening42(w,t,report,quote,{urgency=0,premium=0,renew=false,pending41}=
   .13*pressure+premium;
  const localWeight=.25+.42*(1-skill);
  const worth=Math.exp(localWeight*Math.log(anchor/quote)+judgement)*quote;
- return {opening:euros17(wageOffer),argument,ceiling:euros17(Math.max(wageOffer,worth)),anchor};
+ // The valuation predates the offer. A normal step must never
+ // increase that ceiling or change a decision to match exact terms.
+ const ceiling=euros17(Math.max(wageOffer,worth));
+ const opening=wageOffer===quote?quote:modCorePlayers.weeklyOffer49(wageOffer,0,ceiling);
+ return {opening,argument,ceiling,anchor};
+}
+// A club can point to the earning opportunities in its *existing* offer
+// if they could bridge the difference with the communicated counter.
+// Use public scoring history and the club's forecast of official minutes.
+// Neither the wage budget nor the player's own valuation changes here.
+function discussBonus49(w,t,p,report,q,shortfall,pending41){
+ const x=q.options20;
+ const history={goals:p.life20?.goals,minutes:p.life20?.min};
+ if(!x?.appearance&&!(x?.goal28&&history.goals))return false;
+ const R=modWorldRecruitment;
+ const path=R.minutes42(w,t,report,q.role,undefined,pending41);
+ const years=q.years-Number(q.renew||!path.next);
+ const next=path.next?path:years?R.minutes42(w,t,report,q.role,'next',pending41):null;
+ const pay=R.exposure49(q,history,path.next?null:path,next,years);
+ return pay>0&&pay>=shortfall*payWeeks49(q);
 }
 function bid42(w,t,p,q,report,options={}){
  if(!q?.willing||!report)return null;
+ const contact=options.owner&&modWorldPlayerDialogue.contact49(w,t,p,options.owner);
+ if(contact?.next>w.day)return null;
  const plan=opening42(w,t,report,q.weekly,options);
  const opening=plan.opening;
  const reply=response42(w,t,p,q,opening);
@@ -121,21 +142,43 @@ function bid42(w,t,p,q,report,options={}){
  if(reply.agreed)return {...q,weekly:opening,opening42:opening};
  if(!reply.counter)return null;
  if(reply.counter<=plan.ceiling)return {...q,weekly:reply.counter,opening42:opening};
- if(w.finished||t.outside42||!options.owner||plan.argument==='package')return null;
- const answer=modWorldPlayerDialogue.consult42(w,t,p,options.owner,q,opening,plan.argument);
+ if(w.finished||t.outside42||!options.owner)return null;
+ let argument=plan.argument;
+ if(argument==='package'){
+  if(!discussBonus49(w,t,p,report,q,reply.counter-plan.ceiling,options.pending41))return null;
+  argument='bonus';
+ }
+ const answer=modWorldPlayerDialogue.consult42(w,t,p,options.owner,q,opening,argument,contact?.phase==='wait');
+ if(options.review&&(answer?.phase==='closed'||answer?.phase==='wait')){
+  const {id,boss,year,owner,phase}=answer;
+  options.review.contact49={id,boss,year,owner,phase,next:phase==='closed'?answer.retry:answer.next};
+ }
  if(answer?.phase==='agreed')return {...q,weekly:opening,opening42:opening};
- if(answer?.phase!=='counter'||!answer.counter||plan.argument==='final')return null;
+ if(answer?.phase!=='counter'||!answer.counter||argument==='final')return null;
  const x=answer.counter;
  const revised=negotiate20(w,t,p,proposal(w,t,p,employer42(w,options.owner),x.years,x.role),{...q.options20,...x.flags,
   extend:!!x.flags.extend,adjust:!!x.flags.adjust,release:!!x.flags.release});
  if(!revised?.willing||!response42(w,t,p,revised,x.weekly).agreed)return null;
- const guaranteed=x.weekly+(revised.fee-q.fee)/(52*x.years);
+ const guaranteed=x.weekly+weeklySigning49(revised.fee-q.fee,payWeeks49(revised));
  if(guaranteed>plan.ceiling)return null;
  return {...revised,weekly:x.weekly,opening42:opening};
 }
 // Compare expiry dates on the same calendar. A summer arrival starts
 // a season later than an immediate renewal. A borrowed player who goes
 // home is not an expiring employment contract of the borrowing club.
+// New players negotiate one to four seasons. An incumbent may add one
+// or two years to an existing agreement. The financial plan covers the
+// current campaign plus five complete future seasons, including options.
+const renewalLimit49=6;
+function signedToday49(w,t,p){
+ const signed=p?.role42;
+ return !!signed&&signed.club===t?.id&&signed.year===w.year&&signed.day===w.day;
+}
+function renewalYears49(p){
+ const periods=[1,2,3,4];
+ for(const years of [p.contract+1,p.contract+2])if(years>4&&years<=renewalLimit49)periods.push(years);
+ return periods;
+}
 function horizons42(w,t,p,summer=false,decision=null,pending41){
  const b=t.board20,r=overall(p),estimate=decision?potential12(w,t,p).estimate:p.potential;
  const growth=Number.isFinite(estimate)?estimate-r:0;
@@ -161,7 +204,7 @@ function horizons42(w,t,p,summer=false,decision=null,pending41){
  for(const x of modWorldMarket.commitments14(w,t).incoming)add(x.years+1,x.role);
  const attention=((b.skill??b.negotiation)+b.patience+b.finance)/3;
  const cost=y=>(y-duration)**2+attention*Math.log1p(ending.get(y+Number(summer))||0);
- return [1,2,3,4].filter(y=>!decision||summer||w.finished||y>p.contract).sort((a,b)=>cost(a)-cost(b));
+ return (decision&&!summer&&!w.finished?renewalYears49(p):[1,2,3,4]).filter(y=>!decision||summer||w.finished||y>p.contract).sort((a,b)=>cost(a)-cost(b));
 }
 // Record a sporting promise separately from a release clause. Only a
 // real, feasible bid refused by the employer can break that promise.
@@ -182,7 +225,7 @@ function declinedStep42(w,seller,p,buyer,fee){
   r.link=bound20(r.link-5,-18,18);
  }
  relations21.request(w,seller,p,'trust');
- if(controls42(w,seller))modWorldMarket.note(w,p.name+' verliest vertrouwen na het afwijzen van '+buyer.name+'. Je had medewerking aan een stap hoger beloofd.');
+ if(controls42(w,seller))modWorldMarket.note(w,p.name+' verliest vertrouwen na het afwijzen van '+buyer.name+'. Je had medewerking aan een stap hoger beloofd.',seller.id);
  return true;
 }
 function keptStep42(w,seller,buyer,p){
@@ -209,7 +252,7 @@ function renewPlan20(w,t,p,decision,pending41,review){
   }
   return false;
  }
- if(decision.exit&&!decision.bridge)return;
+ if(decision.exit&&!decision.bridge||!w.finished&&signedToday49(w,t,p))return;
  if(w.finished)pending41??=new Set();
  const board=t.board20;
  const reserves=Math.max(0,t.cash-due20(w,t));
@@ -221,7 +264,7 @@ function renewPlan20(w,t,p,decision,pending41,review){
   const weekly=deal?.weekly;
   if(!weekly)return obstacle('negotiation');
   if(review){
-   const cost=deal.fee+weekly*52*(deal.years-portion11(w));
+   const cost=deal.fee+weekly*payWeeks49(deal);
    if(!review.cheapest||cost<review.cheapest.cost)review.cheapest={years:deal.years,role:deal.role,weekly,fee:deal.fee,cost};
   }
   if(variant)Object.assign(variant,{weekly,fee:deal.fee});
@@ -245,12 +288,21 @@ function renewPlan20(w,t,p,decision,pending41,review){
   const quote=proposal(w,t,p,t,years,next,undefined,pending41);
   const conditional=decision.bridge&&quote?.stepReview42;
   if(decision.exit&&!conditional){obstacle('exit',quote?.reason);continue}
-  let deal=negotiate20(w,t,p,quote,{
+  const promise=quote?.willing&&modWorldPlayerDialogue.aiPact49(w,t,p,quote);
+  const flags={
+   ...(promise?{pact49:promise}:{}),
    extend:p.age<23&&t.board20.youth>.6,adjust:t.board20.finance>.5,goal28:p.power>p.aim&&t.board20.immediate>.61,
    title28:t.board20.ambition>.7,promotion:t.division>0&&t.board20.ambition>.58,europe28:t.division===0&&t.board20.europe>.5,
    ...(conditional||p.terms20?.step42?{step42:true}:{}),
    buyout:board.ambition>board.negotiation&&p.age<25,release:board.risk>.55,appearance:board.finance>board.risk&&p.age>=27
-  });
+  };
+  let deal=negotiate20(w,t,p,quote,flags);
+  // A step-up clause can reopen a previously refused extension. The
+  // buyer considers a personal plan once, only after that obstacle is gone.
+  if(deal?.willing&&!quote.willing&&deal.options20?.step42){
+   const plan=modWorldPlayerDialogue.aiPact49(w,t,p,deal);
+   if(plan)deal=negotiate20(w,t,p,quote,{...flags,pact49:plan});
+  }
   if(!deal?.willing){obstacle('refused',deal?.reason);continue}
   if(review)review.offers=(review.offers||0)+1;
   const bid={urgency:Number(p.contract===1&&decision.starter),renew:true,owner:t.id,pending41};

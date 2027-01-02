@@ -1,0 +1,402 @@
+﻿reeks;id;speler;club;naam;eerste_bod;tekendag;andere_volgers;voor_tekenen;voor_bod;toen_actief;actief_en_positief;eerder_berekend;eerder_positief;daarna_bericht;later_berekend;andere_bieders;snel
+v241s1;ppjdhza-4;Finn Singh;c60;Stoke City;0;0;0;0;0;0;0;0;0;0;0;0;1
+v241s1;p17izsmx-0;Harry Jackson;c171;Marseille;1;1;2;1;1;1;0;1;0;0;0;0;1
+v241s1;przzg75-2;Ethan Hill;c59;Norwich City;1;1;0;0;0;0;0;0;0;0;0;0;1
+v241s1;p1x35bvy-2;Tino Mills;c4;FC Twente;5;5;15;13;13;13;6;12;6;0;0;0;1
+v241s1;p1nt835o-3;Lewis Barnes;c12;PEC Zwolle;3;3;5;5;5;5;2;2;2;0;0;0;1
+v241s1;p38ri6n-0;Charlie Murray;c259;Penafiel;7;9;5;5;5;4;1;2;1;0;1;0;0
+v241s1;pslg9fb-1;Freddie Stevens;c92;Bochum;10;11;6;5;5;5;1;2;1;0;0;0;0
+v241s1;p1twaqec-4;Jan Wojciechowski;c187;Nantes;5;6;15;14;11;11;2;8;2;0;1;0;0
+v241s1;p1fjfhhz-4;Tommaso Rizzo;c151;Parma;2;4;11;10;2;2;0;2;0;0;5;2;0
+v241s1;pygi9en-4;Christos Athanasiou;c266;Feirense;2;2;1;0;0;0;0;0;0;0;0;0;1
+v241s1;p1dsr3rg-2;Yassine Khenissi;c20;Almere City;0;0;0;0;0;0;0;0;0;0;0;0;1
+v241s1;p44hifi-0;Riccardo Ferrari;c63;Bristol City;14;15;12;10;10;6;0;5;1;0;2;0;0
+v241s1;po0038h-1;Stefano Esposito;c121;Almería;7;8;10;8;8;7;3;3;3;0;1;0;0
+v241s1;p1u2iupd-0;Lisandro Palacios;c120;Getafe;5;6;14;13;8;8;2;7;2;0;1;1;0
+v241s1;pbk9a1q-4;Pedro López;c77;Mainz 05;2;4;7;6;3;3;1;3;1;0;2;1;0
+v241s1;p8nbnxy-2;Rayan Girard;c7;sc Heerenveen;20;21;23;22;20;6;1;14;6;0;1;1;0
+v241s1;pfup3op-0;Iván Iglesias;c57;West Brom;0;2;5;5;0;0;0;0;0;0;3;2;0
+v241s1;p18xgn3b-2;Piotr Grabowski;c203;Caen;15;15;2;2;2;0;0;0;0;0;0;0;1
+v241s1;pjxpmk4-4;Iván Aguirre;c135;Zaragoza;10;12;14;12;7;5;0;2;0;0;2;1;0
+v241s1;pteqnfs-3;László Mikuš;c87;Schalke 04;7;7;10;9;9;9;3;7;3;0;0;0;1
+v241s1;p1h4433v-2;Youssef Gharbi;c88;Kaiserslautern;3;3;4;3;3;3;1;2;1;0;0;0;1
+v241s1;puho9lv-4;Luca Kaiser;c60;Stoke City;0;2;6;5;0;0;0;0;0;0;2;1;0
+v241s1;p1a8g4hu-1;Moritz Richter;c225;Patro Eisden;6;8;5;5;4;4;2;2;2;0;0;0;0
+v241s1;pgnmiyd-4;Jan Lehmann;c216;Zulte Waregem;24;24;16;13;13;4;0;7;2;0;0;0;1
+v241s1;p10ewpfk-1;Moussa Petit;c87;Schalke 04;0;0;0;0;0;0;0;0;0;0;0;0;1
+v241s1;p1bx3v2r-1;Jordan Morel;c150;Frosinone;5;7;13;11;6;6;0;3;0;0;2;1;0
+v241s1;p1c4ug7v-0;Malo Diaby;c256;Torreense;4;5;9;8;5;5;1;1;1;0;0;0;0
+v241s1;pq9ip6w-3;Sékou Nkoudou;c165;Spezia;2;2;3;1;1;1;0;0;0;0;0;0;1
+v241s1;p1klbjq2-0;Mattéo Fofana;c160;Modena;26;26;8;8;8;4;0;6;0;0;0;0;1
+v241s1;p37lzcd-0;Wilfried Durand;c206;Anderlecht;7;17;10;10;5;4;0;0;0;0;2;2;0
+v241s1;p1qd2pyj-2;Quinten de Jong;c131;Cádiz;7;9;12;10;9;9;3;5;3;0;2;0;0
+v241s1;p17fqmmw-0;Quinten Kok;c252;Tondela;3;5;9;9;5;5;4;4;4;0;2;1;0
+v241s1;p85an2o-2;Malo Morel;c267;Belenenses;13;13;4;3;3;2;0;0;0;0;0;0;1
+v241s1;p15y6wy6-1;Terem Kyereh;c14;Excelsior;5;6;4;3;3;3;0;0;0;0;1;1;0
+v241s1;pbl54wx-0;Daniel Alves;c87;Schalke 04;3;4;10;7;4;4;1;3;1;0;3;1;0
+v241s1;peehhbq-1;Rafael Leite;c21;RKC Waalwijk;26;26;12;11;11;4;0;7;1;0;0;0;1
+v241s1;p17vkabs-4;Dries Michiels;c63;Bristol City;20;22;30;28;23;13;5;17;10;0;4;1;0
+v241s1;p1r5ggd7-2;Arne Mertens;c201;Amiens;4;4;6;3;3;3;2;2;2;0;0;0;1
+v241s1;p1wh2e6b-2;Daizen Fujita;c195;Guingamp;16;16;4;4;4;3;1;2;1;0;0;0;1
+v241s2;p1v6380s-4;Nawaf Al-Hajri;c91;Nürnberg;1;1;0;0;0;0;0;0;0;0;0;0;1
+v241s2;pjg7mxk-6;Alessandro D'Angelo;c11;Fortuna Sittard;0;0;1;0;0;0;0;0;0;0;0;0;1
+v241s2;pyxm8v0-3;Noah Dijkstra;c26;Vitesse;23;23;2;2;2;2;0;2;0;0;0;0;1
+v241s2;p1n8p1yp-8;Morgan Holt;c268;Mafra;1;3;4;1;0;0;0;0;0;0;1;0;0
+v241s2;p4tzmap-5;Dominik Klein;c102;FC Barcelona;1;3;6;4;2;2;0;1;0;0;3;0;0
+v241s2;p1lz4yim-5;Tobias Lange;c2;Ajax;15;15;6;5;5;1;0;2;1;0;0;0;1
+v241s2;pmv29yn-7;Lamine Mballa;c207;Genk;16;18;4;4;4;1;0;1;0;0;0;0;0
+v241s2;p177s0qg-5;Eric Masuaku;c247;Arouca;1;1;1;1;1;1;0;0;0;0;0;0;1
+v241s2;p46t3w3-4;Tunde Ogunleye;c173;Lyon;9;9;3;3;3;2;1;2;1;0;0;0;1
+v241s2;ple4usd-1;Nicolò Grasso;c174;Lille;3;5;1;1;0;0;0;0;0;0;0;0;0
+v241s2;p1fwrgws-4;Fabio Rizzo;c46;Crystal Palace;6;6;1;0;0;0;0;0;0;0;0;0;1
+v241s2;pag5smc-2;Andrea Romano;c223;Dender;2;2;0;0;0;0;0;0;0;0;0;0;1
+v241s2;pra427q-5;Matteo Santoro;c9;Sparta Rotterdam;8;8;3;3;3;2;0;1;0;0;0;0;1
+v241s2;p1cmnyts-1;Antonio De Santis;c9;Sparta Rotterdam;11;11;4;4;4;2;0;1;0;0;0;0;1
+v241s2;p11sj8v1-3;Stefano Rossi;c12;PEC Zwolle;3;5;4;4;3;3;1;1;1;0;0;0;0
+v241s2;p14252xy-0;Kevin Gómez;c119;Elche;0;0;1;0;0;0;0;0;0;0;0;0;1
+v241s2;p13upukm-6;Raúl González;c158;Verona;2;2;3;2;2;2;0;1;0;0;0;0;1
+v241s2;pnc5ewt-8;Junior Diomandé;c29;FC Dordrecht;9;9;1;1;1;1;0;1;0;0;0;0;1
+v241s2;pd6wtsv-5;Elias Simon;c166;Sampdoria;1;3;4;3;1;1;0;0;0;0;1;0;0
+v241s2;p3ycedd-7;Jordi De Smet;c211;Antwerp;15;17;2;2;2;1;0;1;0;0;0;0;0
+v241s2;p4tn4bb-7;Yari Maes;c237;Roeselare;21;21;0;0;0;0;0;0;0;0;0;0;1
+v241s2;pbd26t0-8;Maksym Kuzmenko;c132;Tenerife;0;0;0;0;0;0;0;0;0;0;0;0;1
+v241s2;p1xnc139-5;Nuno Rodrigues;c78;Borussia Mönchengladbach;23;23;6;6;6;1;0;1;0;0;0;0;1
+v241s2;pwl99jh-0;Luuk Janssen;c21;RKC Waalwijk;0;0;0;0;0;0;0;0;0;0;0;0;1
+v241s2;p1butcdx-3;Omar Abdelaziz;c161;Catanzaro;10;12;5;5;4;3;0;3;0;0;1;0;0
+v241s2;p16vo1dh-1;Harvey Barnes;c184;Reims;23;23;8;8;8;1;0;5;0;0;0;0;1
+v241s2;p1l2n7kx-4;Nico Müller;c265;Paços de Ferreira;1;3;4;4;0;0;0;0;0;0;0;1;0
+v241s2;p13wm2gr-3;Leon Herrmann;c122;Racing Santander;18;18;3;3;3;0;0;1;0;0;0;0;1
+v241s2;px0octr-1;Pedro Torres;c39;Manchester United;10;11;5;5;5;4;1;3;1;0;0;0;0
+v241s2;pj2zd3f-2;David Cruz;c251;Nacional;19;19;1;1;1;1;1;1;1;0;0;0;1
+v241s2;p12hcnar-4;Borja Pérez;c27;FC Den Bosch;0;0;0;0;0;0;0;0;0;0;0;0;1
+v241s2;putv1sl-0;Marco Martini;c49;Fulham;0;15;3;3;0;0;0;0;0;0;1;1;0
+v241s2;p1nsq6f2-4;Nicolò Santoro;c225;Patro Eisden;8;8;4;4;4;3;1;3;1;0;0;0;1
+v241s2;pxp9t7k-0;Jules Touré;c197;Pau;4;6;3;2;2;2;0;2;0;0;1;0;0
+v241s2;p1ajcmtd-3;Mohamed Kharbouch;c40;Tottenham;18;20;8;8;8;3;0;4;1;0;0;0;0
+v241s2;psn6ql2-0;Duarte Antunes;c260;Chaves;17;17;2;2;2;1;0;2;0;0;0;0;1
+v241s2;plcu13d-4;Federico Gentile;c77;Mainz 05;8;10;6;6;6;4;1;4;1;0;1;1;0
+v241s2;pq96s1s-0;João Pires;c13;Heracles Almelo;4;4;0;0;0;0;0;0;0;0;0;0;1
+e653bd9;pwnc13l-0;Song Min-kyu;c117;Girona;3;4;13;12;7;7;2;7;2;11;11;1;0
+e653bd9;pvjfsde-0;Patrick;c19;FC Volendam;0;1;8;8;0;0;0;0;0;7;6;4;0
+e653bd9;p1qyby3p-0;Wout van der Meer;c69;Borussia Dortmund;0;1;11;5;0;0;0;0;0;4;10;2;0
+e653bd9;pi3s82l-0;Hugo Dubois;c201;Amiens;0;2;7;6;0;0;0;0;0;6;5;0;0
+e653bd9;p9mv9ec-0;Finn Peters;c167;Bari;22;23;12;10;10;8;3;10;4;7;8;0;0
+e653bd9;p15a10bc-0;Paik Hyeon-gyu;c123;Las Palmas;3;3;8;7;7;7;4;7;4;0;0;0;1
+e653bd9;p12pll9j-0;Martín Méndez;extPAN;Club buiten de speelbare competities · Panama;1;3;5;4;3;3;2;2;2;4;5;0;0
+e653bd9;p1wp34ej-0;Daniel Leite;c22;Willem II;0;0;5;0;0;0;0;0;0;0;0;0;1
+e653bd9;p23su5z-0;Nathan Coulibaly;c61;Portsmouth;1;2;8;5;4;4;2;4;2;5;7;0;0
+e653bd9;pwizaq1-0;Dejan Radovanović;c171;Marseille;1;3;14;10;2;2;0;2;0;8;13;3;0
+e653bd9;p1xuf0hv-0;Wilfried Robert;c171;Marseille;0;2;6;3;0;0;0;0;0;2;5;1;0
+e653bd9;pumuo6d-0;Henrique Jesus;c4;FC Twente;1;2;6;6;2;2;1;2;1;6;5;0;0
+e653bd9;plm69u3-0;Jens Visser;c32;MVV Maastricht;21;22;19;18;17;14;2;16;4;13;10;1;0
+e653bd9;p1ewqqji-0;Jelle Jacobs;c29;FC Dordrecht;10;12;10;9;5;3;0;5;0;6;6;1;0
+e653bd9;p1g3fm3i-0;Moussa Mukau;c114;Osasuna;3;5;28;21;11;11;2;9;2;20;24;4;0
+e653bd9;p1h1iy8m-0;André Matos;c231;Seraing;12;14;9;8;6;6;3;4;3;8;7;0;0
+e653bd9;p1bnjvn-0;Maximilian Meyer;c163;Cesena;0;1;8;4;0;0;0;0;0;4;8;0;0
+e653bd9;p13swuhv-0;Caio Melo;c259;Penafiel;6;8;29;28;21;21;6;17;6;26;21;2;0
+e653bd9;pgu6rck-0;Gijs Jansen;c27;FC Den Bosch;21;22;7;7;5;5;1;5;1;0;0;1;0
+e653bd9;p1ct4c6c-0;Benedikt Lehmann;c219;Beerschot;2;3;11;6;4;4;3;4;3;6;10;2;0
+e653bd9;p1624rje-0;Hélio Tavares;c110;Celta Vigo;2;4;24;19;5;5;1;4;1;16;22;8;0
+e653bd9;p14pcazo-0;Ben Jackson;c60;Stoke City;3;5;5;5;5;5;4;4;4;4;0;1;0
+e653bd9;pu70ka7-0;Raoul Lombardi;extUSA;Club buiten de speelbare competities · Verenigde Staten;0;0;4;0;0;0;0;0;0;0;0;0;1
+e653bd9;pmbwr14-0;Jonas Schröder;c214;Westerlo;2;4;27;20;11;11;5;9;5;19;21;2;0
+e653bd9;p1qq99cu-0;Gianluca Villa;c92;Bochum;10;12;12;12;11;8;3;10;5;9;6;1;0
+e653bd9;p1bhz6h8-0;Siebe Dupont;c88;Kaiserslautern;2;3;10;8;6;6;3;3;3;8;7;2;0
+e653bd9;pn84zkx-0;Stopira Duarte;c24;De Graafschap;17;17;12;12;12;7;0;9;2;0;0;0;1
+e653bd9;p1sg4a6y-0;Ollie Ellis;c59;Norwich City;1;3;11;8;3;3;1;2;1;8;9;0;0
+e653bd9;p1q7mz07-0;Pedro Marques;c264;Portimonense;17;18;21;21;20;13;4;16;6;13;11;0;0
+e653bd9;p1hhliom-0;Fidan Ramadani;c12;PEC Zwolle;3;5;8;6;3;3;1;3;1;6;5;0;0
+e653bd9;p1lnvl4n-0;Mykola Oliynyk;c95;Magdeburg;0;1;19;14;0;0;0;0;0;10;15;6;0
+e653bd9;p1ote2s4-0;Sead Mujić;c4;FC Twente;0;2;14;11;0;0;0;0;0;9;13;3;0
+e653bd9;p1bfaxh9-0;Murilo Teixeira;c111;Rayo Vallecano;3;4;18;14;11;11;6;10;6;13;14;4;0
+e653bd9;pj4uewa-0;Conor Smith;c174;Lille;0;2;6;3;0;0;0;0;0;1;5;3;0
+e653bd9;p1idbbiu-0;Hugo Mendy;extSOL;Club buiten de speelbare competities · Salomonseilanden;5;7;11;10;8;8;7;8;7;8;8;2;0
+e653bd9;p17ry1ec-0;Gonzalo Sánchez;c153;Lecce;3;3;7;3;3;3;1;1;1;0;0;0;1
+e653bd9;pex3nxd-0;Zakaria Zerrouki;c234;Knokke;4;6;8;7;6;6;5;6;5;7;4;0;0
+e653bd9;pp8a5z2-0;Lewis Wilson;c137;Roma;0;2;12;8;0;0;0;0;0;7;11;1;0
+e653bd9;pgxztly-0;Ravel Latibeaudiere;c45;Everton;2;4;22;18;10;10;5;10;5;17;19;4;0
+e653bd9;p1kg5pcx-0;Noussair El Amrani;c44;Brentford;0;0;0;0;0;0;0;0;0;0;0;0;1
+e653bd9;pds04av-0;Íñigo Vázquez;c210;Sint-Truiden;0;0;1;0;0;0;0;0;0;0;0;1;0
+e653bd9;p1pnehky-0;Yaser Muñoz;c256;Torreense;23;25;7;7;7;7;2;5;2;7;4;0;0
+e653bd9;p154015u-0;Christian Samassékou;c100;Greuther Fürth;22;23;7;7;7;5;0;6;0;5;3;0;0
+e653bd9;pjao9f0-0;Santiago Ruiz;c226;Eupen;1;2;10;8;5;5;3;3;3;8;6;0;0
+e653bd9;pprn50l-0;Yan Cavalcanti;c11;Fortuna Sittard;9;11;25;24;17;13;7;12;8;20;17;1;0
+e653bd9;pf7ud1o-0;Sandro Greco;c196;Dijon;11;13;28;24;21;18;4;18;4;17;20;2;0
+e653bd9;p1foy32j-0;Junior Ngamaleu;c95;Magdeburg;1;2;18;14;7;7;4;6;4;14;18;1;0
+e653bd9;p1tlcewm-0;Nacho Fernández;c69;Borussia Dortmund;0;2;11;6;0;0;0;0;0;3;9;3;0
+e653bd9;pcggxfw-0;Charlie Stevens;c120;Getafe;2;3;14;8;7;7;4;7;4;6;11;5;0
+e653bd9;p196qlqi-0;Magnus Karlsen;c71;RB Leipzig;0;2;11;8;0;0;0;0;0;7;11;1;0
+e653bd9;p1foyi60-0;Íñigo Cortés;c156;Palermo;0;0;5;0;0;0;0;0;0;0;0;2;0
+e653bd9;p43ywqj-0;Emmanuel Addo;c10;FC Groningen;0;0;5;0;0;0;0;0;0;0;0;1;0
+e653bd9;p1om6x7f-0;Lennart König;extCIV;Club buiten de speelbare competities · Ivoorkust;0;0;5;0;0;0;0;0;0;0;0;1;0
+e653bd9;p8a7pr7-0;Arthur Martin;c232;Heist;24;25;10;10;10;10;2;7;2;6;5;1;0
+e653bd9;p1kb37e4-0;Sékou Mbuku;c89;St. Pauli;2;2;6;5;5;5;2;4;2;0;0;0;1
+e653bd9;poom0dx-0;Koen Bakker;c169;Brescia;22;22;11;9;9;6;3;9;4;0;0;0;1
+e653bd9;p11mq2p8-0;Luca Leone;c67;Plymouth Argyle;1;3;17;12;5;5;2;5;2;10;13;3;0
+e653bd9;prq6zy0-0;Aitor Jiménez;c186;Troyes;1;3;9;7;2;2;2;2;2;6;8;2;0
+e653bd9;pw8szbk-0;Rodrigo Lozano;c242;Famalicão;2;4;7;4;2;2;0;2;0;3;5;2;0
+e653bd9;p1aol9yk-0;Hugo Zubimendi;c136;Inter;1;2;3;3;1;1;0;1;0;2;2;1;0
+e653bd9;p1kgkhlo-0;Rodrigo Castillo;c93;Darmstadt;0;2;15;12;0;0;0;0;0;9;11;3;0
+e653bd9;pn6h7y5-0;Julien Renard;c219;Beerschot;0;2;6;6;0;0;0;0;0;5;5;1;0
+e653bd9;pf9ge9t-0;Dominik Vogel;c98;Dynamo Dresden;1;2;9;7;4;4;3;3;3;6;7;1;0
+e653bd9;p1mznqf7-0;Wilfried Gauthier;c72;VfB Stuttgart;2;3;7;4;4;4;1;4;1;4;7;1;0
+e653bd9;p14sptp6-0;Jordan Legrand;extUZB;Club buiten de speelbare competities · Oezbekistan;4;5;16;15;13;13;3;9;3;13;5;2;0
+e653bd9;p16wpd56-0;Tom Sissoko;c98;Dynamo Dresden;0;0;8;0;0;0;0;0;0;0;0;0;1
+e653bd9;p18fj69t-0;Sven Kuipers;c213;Mechelen;6;8;32;31;22;19;8;18;9;25;15;1;0
+e653bd9;pdp6ytt-0;Martin Bakambu;c222;Lommel;5;7;14;13;7;7;2;4;2;10;9;0;0
+e653bd9;psw7gp8-0;João Silva;c160;Modena;1;3;11;9;3;3;1;2;1;8;7;2;0
+e653bd9;pwcw91t-0;Bobby Bailey;extARG;Club buiten de speelbare competities · Argentinië;0;0;2;0;0;0;0;0;0;0;0;0;1
+e653bd9;p1s1ultx-0;Wilfried Diallo;c5;N.E.C.;4;5;8;5;3;3;1;3;1;5;8;1;0
+e653bd9;p1udu5qe-0;Riccardo Valentini;c57;West Brom;3;4;17;14;11;11;3;8;3;13;10;3;0
+e653bd9;pazpr98-0;Jan Krüger;c165;Spezia;4;4;9;6;6;6;0;4;0;0;0;0;1
+e653bd9;pq7sk1z-0;Ibrahima Elia;c232;Heist;20;22;16;16;14;11;4;11;5;12;9;1;0
+e653bd9;pss0wty-0;Íñigo Cruz;c118;Levante;0;2;12;9;0;0;0;0;0;7;11;3;0
+e653bd9;pbhg75s-0;Giacomo Ricci;extCIV;Club buiten de speelbare competities · Ivoorkust;1;3;8;7;3;3;2;3;2;6;8;2;0
+e653bd9;pxyxll8-0;Álvaro Ramos;c36;Liverpool;1;3;10;8;2;2;0;2;0;8;10;2;0
+e653bd9;p1dzzx8s-0;Pedro Calvo;c44;Brentford;1;2;9;7;4;4;3;4;3;7;8;0;0
+e653bd9;puxfzir-0;James Dawson;c231;Seraing;25;26;22;21;20;13;2;19;4;14;13;1;0
+e653bd9;pt8fji3-0;Hugo Cunha;c91;Nürnberg;1;1;3;1;1;1;1;1;1;0;0;0;1
+e653bd9;p9la7nm-0;Oisín O'Neill;extJAM;Club buiten de speelbare competities · Jamaica;0;1;8;3;0;0;0;0;0;3;6;0;0
+e653bd9;p4akdl1-0;Kamil Kamiński;c89;St. Pauli;1;3;10;8;3;3;1;1;1;7;5;2;0
+e653bd9;pr7qmpi-0;Bryan Diatta;c183;Auxerre;1;2;12;9;7;7;3;6;3;9;10;1;0
+e653bd9;px8jlf9-0;Sam Jones;c164;Juve Stabia;4;4;0;0;0;0;0;0;0;0;0;0;1
+e653bd9;p3dq0g2-0;Borja Díaz;c127;Málaga;0;2;9;5;0;0;0;0;0;5;7;1;0
+e653bd9;pu5pu6u-0;Lamine Seck;c210;Sint-Truiden;0;2;9;5;0;0;0;0;0;4;6;2;0
+e653bd9;pe1g7mx-0;Toni Kovačić;c72;VfB Stuttgart;2;3;15;11;5;5;3;5;3;10;14;4;0
+e653bd9;px2hcfy-0;Alessandro D'Angelo;c104;Atlético Madrid;6;7;18;15;14;13;7;14;8;11;9;2;0
+e653bd9;p1ccvg3o-0;Senne Cools;c222;Lommel;0;1;15;10;0;0;0;0;0;10;14;0;0
+v243s1;p1kg5pcx-0;Noussair El Amrani;c44;Brentford;0;0;0;0;0;;;0;0;;0;0;1
+v243s1;p1wp34ej-0;Daniel Leite;c22;Willem II;0;0;6;0;0;;;0;0;;0;0;1
+v243s1;pwcw91t-0;Bobby Bailey;extARG;;0;0;2;0;0;;;0;0;;0;0;1
+v243s1;p1om6x7f-0;Lennart König;extCIV;;0;0;4;0;0;;;0;0;;0;1;0
+v243s1;p1foyi60-0;Íñigo Cortés;extNOR;;0;0;4;0;0;;;0;0;;0;1;0
+v243s1;pu70ka7-0;Raoul Lombardi;extUSA;;0;0;3;0;0;;;0;0;;0;0;1
+v243s1;pds04av-0;Íñigo Vázquez;c210;Sint-Truiden;0;0;1;0;0;;;0;0;;0;1;0
+v243s1;p43ywqj-0;Emmanuel Addo;c10;FC Groningen;0;0;4;0;0;;;0;0;;0;1;0
+v243s1;pt8fji3-0;Hugo Cunha;c91;Nürnberg;1;1;2;1;1;;;1;1;;0;0;1
+v243s1;p9la7nm-0;Oisín O'Neill;extJAM;;0;1;5;1;0;;;0;0;;4;0;0
+v243s1;p1qyby3p-0;Wout van der Meer;c72;VfB Stuttgart;0;1;10;6;0;;;0;0;;7;3;0
+v243s1;p1lnvl4n-0;Mykola Oliynyk;c88;Kaiserslautern;0;1;17;14;0;;;0;0;;12;6;0
+v243s1;pvjfsde-0;Patrick;c19;FC Volendam;0;1;8;8;0;;;0;0;;5;5;0
+v243s1;p1ccvg3o-0;Senne Cools;c222;Lommel;0;1;16;10;0;;;0;0;;15;0;0
+v243s1;p1bnjvn-0;Maximilian Meyer;c163;Cesena;0;1;7;4;0;;;0;0;;7;0;0
+v243s1;pazpr98-0;Jan Krüger;c165;Spezia;2;2;4;4;4;;;2;0;;0;0;1
+v243s1;p1ote2s4-0;Sead Mujić;c4;FC Twente;0;2;16;12;0;;;0;0;;15;3;0
+v243s1;p1xuf0hv-0;Wilfried Robert;c155;Monza;0;2;6;5;0;;;0;0;;5;1;0
+v243s1;pn6h7y5-0;Julien Renard;c186;Troyes;0;2;6;5;0;;;0;0;;6;0;0
+v243s1;p3dq0g2-0;Borja Díaz;c127;Málaga;0;2;7;6;0;;;0;0;;6;1;0
+v243s1;p196qlqi-0;Magnus Karlsen;c71;RB Leipzig;0;2;7;6;0;;;0;0;;7;1;0
+v243s1;psw7gp8-0;João Silva;c266;Feirense;0;2;8;4;0;;;0;0;;7;0;0
+v243s1;pp8a5z2-0;Lewis Wilson;c36;Liverpool;0;2;14;10;0;;;0;0;;13;0;0
+v243s1;p1tlcewm-0;Nacho Fernández;c69;Borussia Dortmund;0;2;8;6;0;;;0;0;;7;2;0
+v243s1;pj4uewa-0;Conor Smith;c115;Espanyol;0;2;1;1;0;;;0;0;;1;0;0
+v243s1;p1kgkhlo-0;Rodrigo Castillo;c128;Leganés;0;2;15;12;0;;;0;0;;12;2;0
+v243s1;pss0wty-0;Íñigo Cruz;c118;Levante;0;2;11;7;0;;;0;0;;10;3;0
+v243s1;pu5pu6u-0;Lamine Seck;c210;Sint-Truiden;0;2;12;7;0;;;0;0;;9;2;0
+v243s1;p23su5z-0;Nathan Coulibaly;extUZB;;1;2;9;5;3;;;3;2;;7;1;0
+v243s1;pumuo6d-0;Henrique Jesus;c4;FC Twente;1;2;5;5;3;;;3;1;;4;0;0
+v243s1;p1foy32j-0;Junior Ngamaleu;c95;Magdeburg;1;2;18;13;6;;;5;4;;17;1;0
+v243s1;pwnc13l-0;Song Min-kyu;c171;Marseille;1;2;5;3;3;;;2;0;;5;0;0
+v243s1;pe1g7mx-0;Toni Kovačić;c137;Roma;1;2;7;3;2;;;2;1;;7;1;0
+v243s1;p1aol9yk-0;Hugo Zubimendi;c34;Arsenal;1;2;4;2;1;;;1;0;;3;1;0
+v243s1;p1dzzx8s-0;Pedro Calvo;c44;Brentford;1;2;11;8;5;;;5;3;;11;1;0
+v243s1;pr7qmpi-0;Bryan Diatta;c183;Auxerre;1;2;10;8;6;;;5;3;;8;1;0
+v243s1;p1kb37e4-0;Sékou Mbuku;c67;Plymouth Argyle;2;2;6;5;5;;;4;4;;0;1;0
+v243s1;p15a10bc-0;Paik Hyeon-gyu;c123;Las Palmas;3;3;10;7;7;;;6;4;;0;0;1
+v243s1;pex3nxd-0;Zakaria Zerrouki;c226;Eupen;1;3;4;4;1;;;1;1;;2;1;0
+v243s1;pmbwr14-0;Jonas Schröder;extJPN;;1;3;15;12;5;;;5;4;;13;1;0
+v243s1;p11mq2p8-0;Luca Leone;c61;Portsmouth;1;3;15;11;2;;;2;2;;11;5;0
+v243s1;prq6zy0-0;Aitor Jiménez;c88;Kaiserslautern;1;3;6;6;3;;;3;3;;5;1;0
+v243s1;p4akdl1-0;Kamil Kamiński;c89;St. Pauli;1;3;11;9;4;;;2;1;;8;2;0
+v243s1;pwizaq1-0;Dejan Radovanović;c106;Villarreal;1;3;10;9;1;;;1;0;;9;2;0
+v243s1;pi3s82l-0;Hugo Dubois;c219;Beerschot;1;3;12;7;2;;;1;1;;9;1;0
+v243s1;pbhg75s-0;Giacomo Ricci;c9;Sparta Rotterdam;1;3;2;2;2;;;2;1;;2;0;0
+v243s1;pjao9f0-0;Santiago Ruiz;c15;SC Cambuur;2;3;10;9;7;;;5;4;;6;0;0
+v243s1;pcggxfw-0;Charlie Stevens;c54;Southampton;2;3;9;6;4;;;4;3;;6;2;0
+v243s1;p14sptp6-0;Jordan Legrand;c225;Patro Eisden;2;3;16;14;13;;;9;5;;8;2;0
+v243s1;p1bhz6h8-0;Siebe Dupont;c225;Patro Eisden;2;3;6;5;5;;;4;3;;4;0;0
+v243s1;p1s1ultx-0;Wilfried Diallo;c12;PEC Zwolle;2;3;7;6;3;;;3;1;;4;2;0
+v243s1;p17ry1ec-0;Gonzalo Sánchez;c211;Antwerp;4;4;9;9;9;;;7;4;;0;0;1
+v243s1;p16wpd56-0;Tom Sissoko;c165;Spezia;4;4;23;13;13;;;11;9;;0;0;1
+v243s1;p1624rje-0;Hélio Tavares;c174;Lille;2;4;22;18;6;;;5;1;;19;6;0
+v243s1;pgxztly-0;Ravel Latibeaudiere;extCOD;;2;4;21;15;11;;;10;7;;17;4;0
+v243s1;pw8szbk-0;Rodrigo Lozano;c242;Famalicão;2;4;11;4;1;;;1;0;;9;2;0
+v243s1;pxyxll8-0;Álvaro Ramos;c70;Bayer Leverkusen;2;4;13;8;4;;;4;0;;13;0;0
+v243s1;p1bfaxh9-0;Murilo Teixeira;c111;Rayo Vallecano;3;4;17;11;7;;;5;3;;10;4;0
+v243s1;p1sg4a6y-0;Ollie Ellis;c216;Zulte Waregem;3;5;14;9;6;;;5;1;;12;3;0
+v243s1;p18fj69t-0;Sven Kuipers;c93;Darmstadt;3;5;19;17;11;;;8;5;;11;0;0
+v243s1;p1udu5qe-0;Riccardo Valentini;c11;Fortuna Sittard;4;5;18;18;17;;;13;5;;12;0;0
+v243s1;p1ct4c6c-0;Benedikt Lehmann;c57;West Brom;4;5;12;7;3;;;3;3;;8;2;0
+v243s1;p14pcazo-0;Ben Jackson;extNZL;;4;6;8;8;6;;;4;4;;1;0;0
+v243s1;p13swuhv-0;Caio Melo;extSVK;;4;6;21;16;9;;;8;5;;15;2;0
+v243s1;p1ewqqji-0;Jelle Jacobs;c28;VVV-Venlo;4;6;3;3;2;;;2;1;;2;1;0
+v243s1;p1mznqf7-0;Wilfried Gauthier;c40;Tottenham;5;6;24;21;12;;;12;2;;19;7;0
+v243s1;p1g3fm3i-0;Moussa Mukau;c175;Lens;5;7;37;27;16;;;14;4;;33;8;0
+v243s1;pf9ge9t-0;Dominik Vogel;c191;Annecy;6;7;19;14;13;;;12;7;;13;2;0
+v243s1;p1hhliom-0;Fidan Ramadani;c200;Laval;7;9;12;12;8;;;6;3;;9;1;0
+v243s1;pf7ud1o-0;Sandro Greco;c97;Arminia Bielefeld;8;10;16;13;10;;;8;2;;12;0;0
+v243s1;px2hcfy-0;Alessandro D'Angelo;c234;Knokke;9;10;18;18;14;;;12;8;;10;2;0
+v243s1;p12pll9j-0;Martín Méndez;c104;Atlético Madrid;3;11;22;21;5;;;4;3;;15;4;0
+v243s1;pprn50l-0;Yan Cavalcanti;c11;Fortuna Sittard;9;11;25;23;18;;;8;5;;13;2;0
+v243s1;p19lr1jf-0;Brecht Maes;c231;Seraing;12;14;0;0;0;;;0;0;;0;0;0
+v243s1;p1q7mz07-0;Pedro Marques;extCUW;;16;16;10;9;9;;;6;4;;0;0;1
+v243s1;pdp6ytt-0;Martin Bakambu;c91;Nürnberg;15;17;22;21;19;;;12;5;;8;0;0
+v243s1;pn84zkx-0;Stopira Duarte;c168;Carrarese;18;18;5;5;5;;;3;0;;0;0;1
+v243s1;p1idbbiu-0;Hugo Mendy;c91;Nürnberg;16;18;16;16;12;;;12;6;;7;2;0
+v243s1;plm69u3-0;Jens Visser;c29;FC Dordrecht;19;20;11;10;7;;;5;0;;6;0;0
+v243s1;p1daeeb8-0;Niels Vos;c32;MVV Maastricht;22;22;4;2;2;;;2;0;;0;0;1
+v243s1;puxfzir-0;James Dawson;c24;De Graafschap;21;22;14;13;10;;;9;3;;7;2;0
+v243s1;p1h1iy8m-0;André Matos;c269;Oliveirense;21;23;17;15;12;;;9;3;;10;0;0
+v243s1;pgu6rck-0;Gijs Jansen;c64;Derby County;22;23;9;7;4;;;3;1;;4;1;0
+v243s1;pq7sk1z-0;Ibrahima Elia;c166;Sampdoria;22;24;18;16;14;;;10;5;;8;2;0
+v243s1;px8jlf9-0;Sam Jones;c167;Bari;22;24;6;6;5;;;5;2;;3;0;0
+v243s1;pa631qy-0;Pedro Rocha;c27;FC Den Bosch;23;24;16;14;13;;;9;4;;9;0;0
+v243s1;poom0dx-0;Koen Bakker;c32;MVV Maastricht;25;25;12;11;11;;;9;5;;0;0;1
+v243s1;p1qq99cu-0;Gianluca Villa;c166;Sampdoria;23;25;28;27;24;;;20;9;;13;0;0
+v243s2;pc0wdjs-3;Lorenzo De Luca;c126;Granada;0;0;17;0;0;;;0;0;;0;0;1
+v243s2;p1er2h9s-2;Levi Koster;c44;Brentford;0;0;8;0;0;;;0;0;;0;0;1
+v243s2;p1l3ngry-1;Ruslan Ponomarenko;c5;N.E.C.;0;0;9;0;0;;;0;0;;0;0;1
+v243s2;pqtv2ry-8;Rhys Wood;extCRO;;0;0;3;0;0;;;0;0;;0;0;1
+v243s2;p1dbp7vg-4;Robin Klein;extRSA;;0;0;8;0;0;;;0;0;;0;0;1
+v243s2;psxu2pn-15;Lucas Méndez;c136;Inter;0;0;8;0;0;;;0;0;;0;1;0
+v243s2;pni2wcn-0;Alexandru Sârbu;c82;1. FC Köln;0;1;14;9;0;;;0;0;;11;1;0
+v243s2;p1scdnes-4;Lewis Shaw;c24;De Graafschap;0;1;9;8;0;;;0;0;;5;1;0
+v243s2;p1na85mx-0;Alexis Paz;c95;Magdeburg;0;1;2;2;0;;;0;0;;2;0;0
+v243s2;p1fsp9vs-0;Gonzalo Hurtado;c71;RB Leipzig;0;1;7;5;0;;;0;0;;4;1;0
+v243s2;p239vpq-2;Lewis Johnson;c156;Palermo;0;1;16;11;0;;;0;0;;10;0;0
+v243s2;p1le7i8p-8;Jorge Justiniano;c164;Juve Stabia;0;1;17;9;0;;;0;0;;15;1;0
+v243s2;p67daj-0;Josué Nazon;c6;FC Utrecht;0;1;16;7;0;;;0;0;;10;0;0
+v243s2;p16lgykt-4;Ricardo;c261;Leixões;0;1;16;14;0;;;0;0;;11;0;0
+v243s2;p156ylsg-3;Gianluca Moretti;c266;Feirense;0;1;25;13;0;;;0;0;;19;2;0
+v243s2;p7hlw8n-4;Karim Mansour;extISR;;1;1;8;2;2;;;0;0;;0;0;1
+v243s2;pcohmp5-2;Wout de Vries;c97;Arminia Bielefeld;2;2;10;10;10;;;5;2;;0;0;1
+v243s2;p18bfktb-1;Florian Durand;c230;Virton;0;2;16;13;0;;;0;0;;10;3;0
+v243s2;pj2zd3f-2;David Cruz;c49;Fulham;0;2;6;4;0;;;0;0;;5;0;0
+v243s2;p126t9oa-1;Charlie Cole;c252;Tondela;0;2;16;13;0;;;0;0;;14;0;0
+v243s2;p1tx1uss-0;Kevin Yotún;c124;Eibar;0;2;9;8;0;;;0;0;;6;0;0
+v243s2;p8gsmi9-1;Borja Sánchez;c29;FC Dordrecht;0;2;8;7;0;;;0;0;;7;0;0
+v243s2;po1wvdb-0;Raúl Romero;c21;RKC Waalwijk;0;2;10;7;0;;;0;0;;5;0;0
+v243s2;pq75hop-1;Noussair Benali;c248;Rio Ave;1;2;30;23;17;;;15;4;;26;2;0
+v243s2;pbnu1kc-4;Riccardo Ferri;c66;Oxford United;1;2;29;24;17;;;14;5;;20;4;0
+v243s2;p4b1p8p-2;Christian N'Guessan;c251;Nacional;1;2;10;7;4;;;2;1;;6;1;0
+v243s2;p14erj7z-0;Vladyslav Tkachenko;c86;Elversberg;1;2;22;18;11;;;9;3;;13;2;0
+v243s2;p1qpfrj7-1;Rodrigo Alonso;c82;1. FC Köln;1;2;8;8;5;;;3;0;;7;0;0
+v243s2;plzijk0-3;Fermín Prieto;c251;Nacional;1;2;10;7;7;;;3;2;;4;1;0
+v243s2;pk3xx76-4;Jahmali Lowe;c173;Lyon;1;2;5;4;2;;;1;0;;4;0;0
+v243s2;p1butcdx-3;Kasper Friis;c69;Borussia Dortmund;1;3;19;12;8;;;6;2;;16;1;0
+v243s2;p11y960-2;Mathis Diaby;c233;Tubize;1;3;8;6;1;;;1;0;;6;0;0
+v243s2;p11bemww-1;Anzor Kiteishvili;c62;Leicester City;1;3;25;15;4;;;3;0;;21;3;0
+v243s2;p1j9yf75-3;Samuel Rocha;extNOR;;2;3;9;9;7;;;4;0;;6;0;0
+v243s2;p1k2ze7a-5;Mason Thompson;c227;Lierse;2;3;20;19;18;;;12;3;;10;2;0
+v243s2;pxp9t7k-0;Jules Touré;c135;Zaragoza;2;4;22;17;8;;;6;2;;14;1;0
+v243s2;p9zp6nv-3;Sem de Jong;c223;Dender;2;4;28;26;19;;;9;0;;16;0;0
+v243s2;pi305nt-3;Ravel Bailey;c57;West Brom;2;4;20;18;13;;;5;2;;11;0;0
+v243s2;pii2d4y-0;Finn Dekker;c44;Brentford;3;4;18;15;10;;;8;4;;12;1;0
+v243s2;p16hobi3-4;Wesley Moura;extUSA;;3;5;14;12;8;;;8;2;;11;1;0
+v243s2;piwpw0w-9;Martin Tapsoba;c265;Paços de Ferreira;3;5;28;22;13;;;8;4;;20;1;0
+v243s2;p150xlkq-4;Riccardo Lombardi;c57;West Brom;3;5;31;24;18;;;8;3;;21;1;0
+v243s2;p1ryghnw-2;Alfie Jones;c66;Oxford United;3;5;28;24;20;;;13;7;;20;1;0
+v243s2;p8pjsnx-8;Marcel Lang;c242;Famalicão;4;5;36;31;23;;;17;5;;21;0;0
+v243s2;p12hcnar-4;Borja Pérez;c260;Chaves;4;5;8;6;5;;;2;1;;3;1;0
+v243s2;p39b7rx-1;Jesús Rojas;c58;Sheffield United;4;6;23;21;13;;;9;5;;12;1;0
+v243s2;p1m56mxg-1;Mario Cortés;c64;Derby County;5;6;19;13;12;;;5;2;;10;0;0
+v243s2;p8fi4n3-3;Rubén García;c32;MVV Maastricht;5;6;12;11;9;;;6;3;;5;0;0
+v243s2;p12pwft0-0;Daniel Costa;c228;Francs Borains;6;8;36;35;29;;;21;4;;18;1;0
+v243s2;pzji63r-4;Moritz Fuchs;c198;Clermont;6;8;26;26;21;;;13;4;;10;0;0
+v243s2;pqkyprd-2;Javier Gallego;extOMA;;6;8;35;31;19;;;12;3;;21;3;0
+v243s2;p1pnazok-3;Firas Al-Otaibi;c261;Leixões;8;9;45;42;39;;;31;16;;25;3;0
+v243s2;prw3u7w-2;Dani Lozano;c198;Clermont;8;9;19;18;15;;;11;5;;9;0;0
+v243s2;pq96s1s-0;João Pires;c225;Patro Eisden;0;9;40;37;0;;;0;0;;36;2;0
+v243s2;pf4sm6q-0;Dexter Nicholson;c201;Amiens;8;10;50;48;42;;;33;3;;30;1;0
+v243s2;p154015u-0;Christian Samassékou;c270;Amarante;9;10;8;8;8;;;6;3;;3;0;0
+v243s2;phs21hi-0;Arthur Jacobs;c270;Amarante;10;11;9;9;9;;;7;1;;4;0;0
+v243s2;px7g1q4-2;Nacho Ortega;c210;Sint-Truiden;12;14;48;42;37;;;23;6;;21;4;0
+v243s2;p1v6380s-4;Riechedly Floranus;c135;Zaragoza;14;16;73;72;63;;;44;3;;42;3;0
+v243s2;p1okai8q-3;Tobias Walter;extSOL;;15;16;40;40;39;;;30;3;;20;1;0
+v243s2;pmyy7f4-8;Mohammed Chukwu;c101;Preußen Münster;15;17;65;60;56;;;38;8;;37;2;0
+v243s2;p21ghe0-20;Noah Roth;c20;Almere City;15;21;82;78;62;;;43;14;;51;6;0
+v243s2;ph2hzzf-3;Maxime Coulibaly;c29;FC Dordrecht;19;21;57;53;49;;;32;8;;27;3;0
+v243s2;p6fxhns-2;Rhys Simpson;c246;Moreirense;20;22;45;42;37;;;27;3;;22;1;0
+v243s2;p75lese-6;Ahn Tae-hwan;c260;Chaves;6;22;92;88;38;;;26;3;;65;4;0
+v243s2;p1lhbkn-4;Fernando Romero;c246;Moreirense;21;23;55;54;49;;;32;2;;26;1;0
+v243s2;p1y1kjub-0;Tommaso Rizzo;c246;Moreirense;21;23;29;29;26;;;18;3;;11;0;0
+v243s2;p1gocrq4-0;Nayef Dräger;c19;FC Volendam;22;23;29;29;26;;;16;5;;9;0;0
+v243s2;p1k9h4d7-4;Rasmus Lehtinen;c269;Oliveirense;24;25;28;26;26;;;22;9;;10;0;0
+v257;pwnc13l-0;Song Min-kyu;c105;Real Betis;0;1;10;6;0;0;0;0;0;6;9;1;0
+v257;p1rgw0vq-0;Marcus Murray;c224;RWDM;3;4;19;16;9;9;7;9;7;16;11;0;0
+v257;p1bs2xvu-0;Duarte Mota;c257;Farense;1;3;10;9;4;4;2;3;2;8;8;1;0
+v257;pqf3lsv-0;Youssouf Mendy;c155;Monza;3;5;47;43;19;19;9;18;9;40;41;5;0
+v257;pu2o99f-0;Tunde Nwosu;c92;Bochum;4;5;28;23;21;21;9;17;9;23;18;0;0
+v257;p1jd986-0;Nuno Pinto;c226;Eupen;4;6;17;15;11;11;8;11;8;13;9;2;0
+v257;p1xuf0hv-0;Wilfried Robert;c113;Alavés;0;2;31;18;0;0;0;0;0;13;28;5;0
+v257;p1ovmlty-0;Tajon Campbell;c76;Werder Bremen;2;3;18;11;9;9;5;7;5;11;14;0;0
+v257;p1wmgtmm-0;Milan van der Heijden;c140;Napoli;3;4;32;23;15;15;4;15;4;22;31;3;0
+v257;p7px0wc-0;Rafael;c163;Cesena;2;3;5;3;2;2;1;2;1;3;5;1;0
+v257;p1qyv9d9-0;Javier Serrano;c60;Stoke City;0;1;5;3;0;0;0;0;0;3;5;0;0
+v257;p9uv4zz-0;Sergio Castro;c205;Club Brugge;1;3;36;24;10;10;4;10;4;22;34;2;0
+v257;pvy7xg9-0;Noah Veenstra;c27;FC Den Bosch;19;21;13;10;6;4;0;5;1;7;7;2;0
+v257;p1o02ojp-0;Jannik Meyer;c258;Vizela;7;9;50;46;33;30;6;32;7;43;39;0;0
+v257;pit7nw8-0;Aurélien Coulibaly;c211;Antwerp;0;1;10;8;0;0;0;0;0;7;9;1;0
+v257;p8yyogy-0;Adrien Vincent;c57;West Brom;2;3;30;18;13;13;7;13;7;17;28;2;0
+v257;pmq6mfu-0;Kenneth Kerk;c228;Francs Borains;2;2;1;0;0;0;0;0;0;0;0;0;1
+v257;pulvodp-0;David Gutiérrez;c90;Hannover 96;1;2;17;13;11;11;4;10;4;13;15;1;0
+v257;p1l8ytqr-0;Lander Peeters;c124;Eibar;2;4;40;31;17;17;8;15;8;29;31;2;0
+v257;p102v9jj-0;Adrián Álvarez;c136;Inter;1;2;10;6;4;4;0;4;0;6;10;2;0
+v257;p1ote2s4-0;Sead Mujić;c245;Santa Clara;0;2;23;17;0;0;0;0;0;13;21;5;0
+v257;pz76hpw-0;Javier León;c79;Augsburg;2;3;29;20;14;14;7;13;7;18;24;3;0
+v257;ph4yccl-0;Eric Fofana;c19;FC Volendam;2;3;19;18;14;14;12;13;12;17;10;2;0
+v257;p1qs5ky8-0;Sokol Basha;c61;Portsmouth;0;1;19;15;0;0;0;0;0;14;16;3;0
+v257;pano6dl-0;Rodrigo Gómez;c74;Eintracht Frankfurt;4;6;41;34;21;21;9;18;9;29;28;4;0
+v257;pi1wvy1-0;Florian Fuchs;c77;Mainz 05;2;2;8;6;6;6;1;5;1;0;0;0;1
+v257;pdq3k3i-0;Jonas Schneider;c251;Nacional;0;12;33;32;0;0;0;0;0;26;32;1;0
+v257;pgxztly-0;Ravel Latibeaudiere;c108;Real Sociedad;0;2;22;13;0;0;0;0;0;11;20;4;0
+v257;pntya39-0;Ruben Willems;c31;FC Eindhoven;9;11;12;12;11;9;2;10;3;9;8;1;0
+v257;p9rrtaf-0;Jorge Alonso;c214;Westerlo;0;2;21;13;0;0;0;0;0;13;20;1;0
+v257;p1c3oaz1-0;Kevin Krüger;c124;Eibar;0;2;29;22;0;0;0;0;0;18;24;5;0
+v257;p1pnehky-0;Yaser Muñoz;c101;Preußen Münster;0;2;7;4;0;0;0;0;0;4;7;1;0
+v257;p17kj2q9-0;Patrick Semedo;extUSA;Club buiten de speelbare competities · Verenigde Staten;3;4;32;26;20;20;10;18;10;25;29;7;0
+v257;p1xah4j6-0;Niels Hendriks;c225;Patro Eisden;5;6;27;27;22;22;6;20;6;24;17;2;0
+v257;p1fb83ua-0;Maximilian Krüger;c200;Laval;0;1;13;9;0;0;0;0;0;6;10;5;0
+v257;pvrskp1-0;Kelechi Ansah;c18;Telstar;3;5;15;13;8;8;6;8;6;12;9;1;0
+v257;p3zikg6-0;Andreas Sørensen;c136;Inter;0;1;15;10;0;0;0;0;0;9;14;1;0
+v257;p101hord-0;Luke Evans;c54;Southampton;0;2;23;18;0;0;0;0;0;12;22;6;0
+v257;plkupgu-0;Arthur Lambert;c0;PSV;0;2;27;16;0;0;0;0;0;13;23;4;0
+v257;p10kd9c6-0;Calvin Okeke;c70;Bayer Leverkusen;2;3;25;15;13;13;8;13;8;14;22;2;0
+v257;p1tazl8v-0;Sebastián Correa;c171;Marseille;1;3;26;19;5;5;4;5;4;18;24;4;0
+v257;p3l9lg1-0;Carlos Sornoza;c57;West Brom;0;2;12;10;0;0;0;0;0;8;10;4;0
+v257;p1tlcewm-0;Nacho Fernández;extCRO;Club buiten de speelbare competities · Kroatië;0;0;6;0;0;0;0;0;0;0;0;0;1
+v257;pcggxfw-0;Charlie Stevens;c244;Gil Vicente;0;1;8;7;0;0;0;0;0;7;7;0;0
+v257;p196qlqi-0;Magnus Karlsen;c245;Santa Clara;0;2;19;15;0;0;0;0;0;15;18;0;0
+v257;p4yr7i7-0;Fabian Kaiser;c61;Portsmouth;1;2;16;10;4;4;4;4;4;10;14;0;0
+v257;p1grz6ck-0;Jorge Marín;c262;Felgueiras;7;8;19;18;16;14;9;14;9;13;12;2;0
+v257;p86deko-0;Sitiveni Rua;c165;Spezia;1;3;21;14;9;9;8;9;8;13;18;3;0
+v257;p5xgag3-0;Javier González;c77;Mainz 05;4;5;56;34;25;25;9;23;9;34;54;7;0
+v257;p19mrxa3-0;Iker Gutiérrez;c175;Lens;0;1;20;12;0;0;0;0;0;10;17;2;0
+v257;p15q898m-0;Arnór Skúlason;c228;Francs Borains;0;1;3;2;0;0;0;0;0;2;2;0;0
+v257;p18fj69t-0;Sven Kuipers;c10;FC Groningen;0;2;20;16;0;0;0;0;0;13;16;3;0
+v257;p18fxx1y-0;Nicolò Martinelli;c107;Athletic Bilbao;0;2;28;21;0;0;0;0;0;19;26;5;0
+v257;pmd5je4-0;Youssouf Mukau;c7;sc Heerenveen;2;2;7;5;5;5;4;5;4;0;0;1;0
+v257;p10r6gwr-0;Brian Píriz;c182;Lorient;0;1;13;8;0;0;0;0;0;7;11;1;0
+v257;ptnwx9w-0;Francisco Cunha;c235;Deinze;19;21;6;5;3;3;0;3;0;4;4;1;0
+v257;pv7i4b5-0;Jamal Berger;c5;N.E.C.;0;0;3;0;0;0;0;0;0;0;0;0;1
+v257;p1hpwksb-0;Kevin Willems;c228;Francs Borains;1;3;15;10;6;6;2;6;2;10;12;1;0
+v257;p1udu5qe-0;Riccardo Valentini;c11;Fortuna Sittard;3;4;49;39;25;25;12;23;12;36;41;4;0
+v257;pjzz44f-0;Jordan Thomas;c169;Brescia;22;24;13;13;13;10;1;10;3;9;9;1;0
+v257;pptyt3u-0;Paul Becker;c63;Bristol City;0;0;6;0;0;0;0;0;0;0;0;0;1
+v257;p1exv9ag-0;Dirk de Bruijn;c203;Caen;0;2;8;6;0;0;0;0;0;6;8;0;0
+v257;p1hzz2q9-0;Felipe Militão;c233;Tubize;17;19;23;20;20;14;4;17;9;14;14;0;0
+v257;p1u6pigx-0;Aaron Mills;c192;Rodez;4;6;17;13;10;10;1;9;1;13;13;0;0
+v257;p4q96k1-0;Davide Ferrara;c18;Telstar;0;2;1;1;0;0;0;0;0;1;0;0;0
+v257;pnzu788-0;Dani Pérez;c193;Dunkerque;0;0;7;0;0;0;0;0;0;0;0;0;1
+v257;pcmxttm-0;Leonardo Militão;c118;Levante;2;3;27;20;16;16;9;15;9;19;20;4;0
+v257;pfe7z8n-0;Nicolas Ewane;c118;Levante;1;2;21;16;7;7;3;6;3;15;18;2;0
+v257;p1jzcoyw-0;Duje Grgić;c162;Empoli;4;5;26;24;19;19;8;16;8;24;12;0;0
+v257;p11lyg49-0;Enzo Richard;c29;FC Dordrecht;0;2;9;6;0;0;0;0;0;5;4;1;0
+v257;p40d4do-0;Óscar Campbell;c217;OH Leuven;0;1;11;5;0;0;0;0;0;5;10;0;0
+v257;p1wefo88-0;Thiago Melo;c31;FC Eindhoven;8;9;18;17;16;13;5;13;6;13;12;2;0
+v257;prwp43c-0;Rami El Idrissi;c19;FC Volendam;2;4;34;27;15;15;7;14;7;27;29;1;0
+v257;psxptr7-0;Daniele Serra;c89;St. Pauli;0;2;19;17;0;0;0;0;0;17;18;1;0
+v257;pui6is7-0;Nicolò Colombo;c16;ADO Den Haag;0;2;5;4;0;0;0;0;0;4;4;0;0
+v257;p1nw7jgf-0;Ben Moore;c36;Liverpool;0;2;13;8;0;0;0;0;0;7;12;1;0
+v257;pe1g7mx-0;Toni Kovačić;c174;Lille;0;1;13;8;0;0;0;0;0;8;13;0;0
+v257;px2hcfy-0;Alessandro D'Angelo;c10;FC Groningen;0;1;14;10;0;0;0;0;0;7;11;3;0

@@ -1,0 +1,219 @@
+jaar,club,id,speler,verhuurder,partner_op_dag27,start,huursom,doel,minuten,inzetbaar,gemist,ratingverschil,eindreden,afloop,vervolg,volgende
+1,c0,p1mxlqu8-4,Wilfried Fofana,c74,0,25,943000,63,1603.875,1620,0,0,seizoenseinde,,verhuurder,c74
+1,c2,pbdfxqr-8,Gabi Abu,c172,0,18,84000,81,1680.928125,1710,0,0,seizoenseinde,,verhuurder,c172
+1,c7,pefqepi-5,Alejandro Garrido,c109,0,3,716000,74,1440,1440,0,0,seizoenseinde,,verhuurder,c109
+1,c11,pr70cv2-1,Marco Werner,c86,0,16,123000,0,1299.575,1350,,0,seizoenseinde,,verhuurder,c86
+1,c12,pkaax7z-5,Fernando León,c124,0,17,78000,80,373.21875,810,1,0,normal,86,verhuurder,c124
+1,c14,prcz8q5-3,Antoine Michel,c195,0,19,108000,80,1427.4625,1470,0,0,seizoenseinde,,verhuurder,c195
+1,c19,p11gf1nt-5,Eloy Martina,c14,0,10,0,72,1310.496875,1350,0,0,seizoenseinde,,verhuurder,c14
+1,c37,pps7rlg-7,Désiré Girard,c170,0,19,2429000,68,1530,1530,0,0,seizoenseinde,,verhuurder,c170
+1,c42,p1pks1a5-1,Dominik Hofmann,c69,0,17,1312000,69,1518.909375,1560,0,0,seizoenseinde,,verhuurder,c69
+1,c44,p1fortd6-0,Luke Walker,c34,0,19,939000,79,1650,1650,0,0,seizoenseinde,,verhuurder,c34
+1,c49,p1xxrsr5-6,Eduardo Militão,c35,0,9,983000,70,1380,1380,0,0,seizoenseinde,,verhuurder,c35
+1,c50,p9n6rwu-5,Terem Amankwah,c37,0,5,1096000,74,750,750,0,0,normal,86,verhuurder,c37
+1,c50,pepflt6-3,Simone Rinaldi,c44,0,17,959000,70,1770,1770,0,0,seizoenseinde,,verhuurder,c44
+1,c55,p1c5yzm-4,Osman Asante,c54,0,23,226000,67,1260,1260,0,0,seizoenseinde,,verhuurder,c54
+1,c56,p1ogwbfy-5,Amadou Mukau,c46,0,20,206000,60,660,660,0,0,normal,86,huurder,c56
+1,c57,poo5k4i-2,Jurien Martha,extCUW,0,15,136000,0,453.325,1080,,0,seizoenseinde,,buiten de 272,
+1,c71,p1yvft68-8,Jarell Moore,c34,0,0,335000,79,59.259375,270,1,0,recall,49,andere club,c40
+1,c71,pjwf099-7,Pablo Ramos,c102,0,8,1282000,78,1710,1710,0,0,seizoenseinde,,verhuurder,c102
+1,c72,p1hingta-6,Noussair Amoura,c38,0,4,484000,71,859.31875,1350,1,0,seizoenseinde,,verhuurder,c38
+1,c72,p1g6bur5-5,João Almeida,c104,0,6,1361000,67,974.103125,1237.296875,0,0,seizoenseinde,,verhuurder,c104
+1,c72,p1iskxp3-6,Marco Brandt,c68,0,23,1455000,65,720,720,0,0,normal,86,verhuurder,c68
+1,c74,p1yij469-7,Tommaso Ferrara,c137,0,15,1457000,64,1350,1350,0,0,seizoenseinde,,verhuurder,c137
+1,c74,p1vzukwc-9,Josh Jackson,c35,0,23,1190000,66,1350,1350,0,0,seizoenseinde,,verhuurder,c35
+1,c83,pkkcijg-2,Karl Diatta,c179,0,17,676000,68,1370.246875,1620,0,0,seizoenseinde,,verhuurder,c179
+1,c87,p7xnt0i-3,Antonio Santoro,c147,0,1,317000,80,1620,1620,0,0,seizoenseinde,,verhuurder,c147
+1,c89,p1ko2h1s-2,Jamal Schmidt,c90,0,24,184000,78,1364.65,1440,0,0,seizoenseinde,,verhuurder,c90
+1,c90,pnjs57h-6,Lennart Walter,c75,0,11,166000,75,1530,1530,0,0,seizoenseinde,,verhuurder,c75
+1,c95,p1ek7aep-3,Onni Heikkinen,c92,0,24,170000,64,1321.1625,1350,0,0,seizoenseinde,,verhuurder,c92
+1,c96,p77sksh-4,Taiwo Nnamdi,c17,0,23,268000,0,1350,1350,,0,seizoenseinde,,verhuurder,c17
+1,c104,pq27daf-6,Malo Coulibaly,c170,0,9,1525000,65,1171.33125,1530,0,0,seizoenseinde,,verhuurder,c170
+1,c104,p145rknk-3,Jorge Castro,c102,0,20,2583000,71,1512.559375,1530,0,0,seizoenseinde,,verhuurder,c102
+1,c105,prdw8aq-4,Alessandro Romano,c139,0,14,1308000,61,1292.38125,1530,0,0,seizoenseinde,,verhuurder,c139
+1,c106,p3hhqm2-3,Kristóf Fekete,c71,0,1,395000,72,1330.78125,1560,0,0,seizoenseinde,,verhuurder,c71
+1,c106,p1qz1lx6-2,Duarte Ferreira,c238,0,9,983000,64,945.440625,1560,1,0,seizoenseinde,,verhuurder,c238
+1,c109,p1pl3lgb-5,Tiago Oliveira,c238,0,17,504000,75,174.290625,360,1,0,recall,52,verhuurder,c238
+1,c109,p1fmcnd7-7,Rui Rodrigues,c104,0,26,1298000,68,1620,1620,0,0,seizoenseinde,,verhuurder,c104
+1,c114,pzxues6-3,Diego Vázquez,c121,0,4,783000,0,1108.365625,1440,,0,seizoenseinde,,verhuurder,c121
+1,c114,prnvtzp-5,Andreas Huber,c139,0,26,433000,68,540,540,0,0,normal,86,huurder,c114
+1,c115,p1yq627o-5,Borja Álvarez,c107,0,1,513000,80,720,720,0,0,normal,86,huurder,c115
+1,c125,pqrfdhz-5,Adrián Peña,c245,0,17,361000,61,1157.246875,1350,0,0,seizoenseinde,,verhuurder,c245
+1,c129,pgd58vg-1,Javier Alonso,c125,0,18,26000,84,1348.128125,1350,0,0,seizoenseinde,,verhuurder,c125
+1,c132,pz7rc1m-5,Javier Cortés,c116,0,0,226000,80,1440,1440,0,0,seizoenseinde,,verhuurder,c116
+1,c136,p1jck531-4,Niklas Klein,c68,0,0,5330000,0,1440,1440,,0,seizoenseinde,,verhuurder,c68
+1,c146,po0dzxx-6,Ludvig Gustafsson,c48,0,16,233000,75,1110.778125,1170,0,0,seizoenseinde,,verhuurder,c48
+1,c155,p14gstlt-8,Silvan Widmer,c141,0,1,313000,69,1260,1260,0,0,seizoenseinde,,verhuurder,c141
+1,c155,pnqee8y-7,Sam Moore,c48,1,22,265000,69,1162.61875,1440,0,0,seizoenseinde,,verhuurder,c48
+1,c156,p9llf6c-9,Pietro Russo,c147,0,14,21000,73,1338.025,1350,0,0,seizoenseinde,,verhuurder,c147
+1,c156,p1sp8ygy-5,Mathias Van den Bossche,c206,0,16,66000,80,1349.65625,1350,0,0,seizoenseinde,,verhuurder,c206
+1,c157,p1pyk8k6-7,Malick Zimmermann,c79,0,25,260000,61,1470,1470,0,0,seizoenseinde,,verhuurder,c79
+1,c159,p1q5gz5c-1,Tom Michel,c187,0,6,82000,80,1545.2875,1574.71875,0,0,seizoenseinde,,verhuurder,c187
+1,c164,p1j6ag1f-0,Hamza Jaziri,c17,0,5,384000,0,1350,1350,,0,seizoenseinde,,verhuurder,c17
+1,c172,pet4t5c-8,Stuart Ferguson,c45,0,13,948000,85,1457.13125,1530,0,0,seizoenseinde,,verhuurder,c45
+1,c173,pxg5ymz-0,Ross Stewart,c40,0,16,862000,69,140.378125,360,1,0,recall,52,verhuurder,c40
+1,c174,ps4ksxm-0,Danny Cole,c50,0,13,1917000,0,1710,1710,,0,seizoenseinde,,verhuurder,c50
+1,c174,p173u3m1-2,Jamie Wright,c39,0,19,867000,0,1683.803125,1710,,0,seizoenseinde,,verhuurder,c39
+1,c175,p1o6wpqz-6,Dexter Nicholson,c46,0,11,386000,63,671.75,1440,1,0,seizoenseinde,,verhuurder,c46
+1,c177,p60pehq-2,Ivo Grgić,c70,0,1,1371000,76,1440,1440,0,0,seizoenseinde,,verhuurder,c70
+1,c179,pezarre-7,Abdou Ba,c172,0,15,39000,76,1350,1350,0,0,seizoenseinde,,verhuurder,c172
+1,c179,pewbr6g-6,Conor Brown,c43,0,20,503000,67,720,720,0,0,normal,86,huurder,c179
+1,c184,pvqg23l-5,Malo Faure,c171,0,3,250000,76,789.853125,810,0,0,normal,86,buiten de 272,
+1,c184,pf9adgd-6,Kamaldeen Danso,c172,0,4,34000,79,1350,1350,0,0,seizoenseinde,,verhuurder,c172
+1,c185,pioz8uy-6,Rodolfo Velázquez,c45,0,2,535000,77,720,720,0,0,normal,86,verhuurder,c45
+1,c185,pefbkdg-5,Maxime Mendy,c172,0,5,0,79,1440,1440,0,0,seizoenseinde,,verhuurder,c172
+1,c187,p1423wpk-7,Clément Girard,c174,0,1,63000,83,1440,1440,0,0,seizoenseinde,,verhuurder,c174
+1,c188,p1xlahsn-5,Ibrahim Lambert,c177,0,13,503000,74,1350,1350,0,0,seizoenseinde,,verhuurder,c177
+1,c191,pd867kg-3,André Kouassi,c178,0,9,282000,85,810,810,0,0,normal,86,andere club,c87
+1,c194,pycp51j-6,Robin Müller,c77,1,19,50000,76,1350,1350,0,1,seizoenseinde,,verhuurder,c77
+1,c195,pi2pb9y-5,Warren Camara,c181,0,26,0,74,1607.975,1620,0,0,seizoenseinde,,verhuurder,c181
+1,c204,p1xns726-7,Josh Roberts,c35,1,25,1048000,76,1440,1440,0,0,seizoenseinde,,verhuurder,c35
+1,c207,p56xhkc-0,Serge Traoré,c183,0,22,1069000,76,1710,1710,0,0,seizoenseinde,,verhuurder,c183
+1,c208,p1hoqbn6-7,Alexandre Fofana,c204,0,2,212000,77,1437.340625,1440,0,0,seizoenseinde,,verhuurder,c204
+1,c208,p1en3z34-4,Antoine Vincent,c173,0,13,635000,75,1440,1440,0,0,seizoenseinde,,verhuurder,c173
+1,c210,p1xjiu77-7,Siebe Janssens,c207,0,25,112000,70,1114.05625,1350,0,0,seizoenseinde,,verhuurder,c207
+1,c214,p1e0830r-1,Matthias Weber,c92,0,13,329000,74,1587.921875,1620,0,0,seizoenseinde,,verhuurder,c92
+1,c226,p10rzmhh-4,Fernando Moreno,c134,0,19,43000,76,1616.85625,1620,0,0,seizoenseinde,,verhuurder,c134
+1,c232,p87pbr2-8,Georges Ndzana,c221,0,5,24000,73,1350,1350,0,0,seizoenseinde,,verhuurder,c221
+1,c241,p1f736h2-6,Samuel Ofori,c173,0,26,326000,82,1530,1530,0,0,seizoenseinde,,verhuurder,c173
+1,c243,p1ptbxe-2,Mikel Iglesias,c106,0,24,654000,80,1431.509375,1431.509375,0,0,seizoenseinde,,verhuurder,c106
+1,c244,p1q4i4kh-2,Kevin Jacobs,c6,0,20,541000,66,923.5875,1118.00625,0,0,seizoenseinde,,verhuurder,c6
+1,c245,pvj4fmx-3,Jhon Jáder Lucumí,c155,0,5,493000,0,790.73125,1530,,1,seizoenseinde,,verhuurder,c155
+1,c245,p1wxiv13-10,Jeremy Valencia,c43,1,13,430000,72,1530,1530,0,0,seizoenseinde,,verhuurder,c43
+1,c245,p1j8taon-1,Marius Halvorsen,c78,0,20,290000,76,1269.921875,1404.725,0,0,seizoenseinde,,verhuurder,c78
+1,c246,pkxey44-0,Koen van den Berg,c187,0,10,340000,87,810,810,0,0,normal,86,verhuurder,c187
+1,c249,p1ndpse3-7,Geovany Matos,c243,0,25,0,74,1552.515625,1560,0,0,seizoenseinde,,verhuurder,c243
+1,c252,paqhfv1-0,Eduardo Correia,c255,0,4,83000,67,1402.875,1560,0,0,seizoenseinde,,verhuurder,c255
+1,c254,p1nhky86-6,Paul Schneider,c143,0,24,0,79,1620,1620,0,0,seizoenseinde,,verhuurder,c143
+1,c255,p94mhxo-6,Nuno Antunes,c254,0,7,67000,66,861.853125,1470,1,0,seizoenseinde,,verhuurder,c254
+1,c260,p6d39v7-7,Jamie Cooper,c900066,0,1,62000,78,1350,1350,0,0,seizoenseinde,,verhuurder,c900066
+2,c1,p1oqvx4x-4,Kevon Moore,c46,0,24,1429000,70,1530,1530,0,0,seizoenseinde,,verhuurder,c46
+2,c4,prgzyk1-0,Florian Hartmann,c86,0,10,1523000,0,1980,1980,,0,seizoenseinde,,verhuurder,c86
+2,c4,p1qmuh2v-7,Gabriel,c144,0,15,0,80,1956.55625,1980,0,0,seizoenseinde,,verhuurder,c144
+2,c5,pwd38pu-6,Davide Gallo,c155,0,3,376000,73,1350,1350,0,0,seizoenseinde,,verhuurder,c155
+2,c8,p1hzgp9w-7,Leonardo Costa,c242,0,4,223000,79,777,810,0,0,normal,86,andere club,c1
+2,c8,p1j6ag1f-0,Hamza Jaziri,c17,0,6,217000,0,715.859375,810,,0,normal,86,andere club,c130
+2,c8,p11wf8as-7,Quinten van der Heijden,c4,0,10,156000,82,216.721875,450,1,0,recall,56,andere club,c204
+2,c12,p10pjowl-2,Ar'jany Celestina,c13,0,20,203000,0,702.803125,720,,0,normal,86,andere club,c8
+2,c12,p1cx6tw0-9,Julian Neumann,c84,0,26,47000,76,1440,1440,0,0,seizoenseinde,,verhuurder,c84
+2,c14,pgei1zj-3,Oliver Wood,c58,0,1,212000,80,1394.5125,1394.5125,0,0,seizoenseinde,,verhuurder,c58
+2,c15,p1q4i4kh-2,Kevin Jacobs,c6,0,3,453000,69,810,810,0,0,normal,86,andere club,c900133
+2,c16,p1cxary5-7,Joël Kaï,c209,0,9,192000,67,1316.715625,1350,0,0,seizoenseinde,,verhuurder,c209
+2,c16,pgpe2ah-6,Romell Maldonado,extHON,0,18,38000,0,1160.35625,1440,,0,seizoenseinde,,buiten de 272,
+2,c20,pgd58vg-1,Javier Alonso,c125,0,13,403000,85,1440,1440,0,0,seizoenseinde,,verhuurder,c125
+2,c23,p1ie1wvi-0,Sam Dawson,c65,0,20,97000,76,1507.115625,1530,0,0,seizoenseinde,,verhuurder,c65
+2,c37,p3q66wq-6,Gonzalo Gallego,c34,0,5,4437000,75,1980,1980,0,0,seizoenseinde,,verhuurder,c34
+2,c38,p1xxrsr5-6,Eduardo Militão,c35,0,12,940000,75,753.04375,810,0,0,normal,86,andere club,c36
+2,c39,p7dy2tj-4,Marko Pavić,c142,0,13,3670000,72,900,900,0,0,normal,86,verhuurder,c142
+2,c39,p19l2b11-1,Nemanja Kostić,c36,0,16,1895000,78,1800,1800,0,0,seizoenseinde,,verhuurder,c36
+2,c41,p1o6u0ta-4,Endri Zhegrova,c69,0,7,1954000,63,0,180,1,0,return,35,verhuurder,c69
+2,c41,pjwf099-7,Pablo Ramos,c102,0,8,1303000,78,1594.865625,1620,0,0,seizoenseinde,,verhuurder,c102
+2,c41,p1jck531-4,Niklas Klein,c68,0,25,6459000,71,1620,1620,0,0,seizoenseinde,,verhuurder,c68
+2,c47,pfgayke-4,Mohamed Kharbouch,c43,0,9,1019000,68,777.50625,810,0,0,normal,86,huurder,c47
+2,c50,p56xhkc-0,Serge Traoré,c183,0,1,1016000,74,810,810,0,0,normal,86,huurder,c50
+2,c50,puy9je8-9,Ethan Morgan,c40,0,7,97000,80,1163.95625,1170,0,0,seizoenseinde,,verhuurder,c40
+2,c56,pyk2h47-3,Enzo Laurent,extFIN,0,17,320000,0,394.33125,1080,,0,seizoenseinde,,buiten de 272,
+2,c57,pr2t8es-6,Wesley Diaby,c180,0,16,4000,72,19.4625,180,1,0,recall,35,verhuurder,c180
+2,c60,pem481b-6,Atonio Raikoti,c178,0,21,131000,83,1350,1350,0,0,seizoenseinde,,verhuurder,c178
+2,c64,p1mc037m-4,Niklas Meyer,c90,0,10,64000,83,1350,1350,0,0,seizoenseinde,,verhuurder,c90
+2,c64,pc9qpwf-6,Thiago Batista,c82,0,24,112000,78,1207.10625,1260,0,0,seizoenseinde,,verhuurder,c82
+2,c65,pil1h7c-2,Jonas Klein,c98,0,11,111000,0,1413.378125,1440,,1,seizoenseinde,,verhuurder,c98
+2,c900067,p1b48md3-1,Rodrigo Gil,c245,0,12,617000,66,1440,1440,0,0,seizoenseinde,,verhuurder,c245
+2,c69,peswyfl-6,Santiago Rojas,c103,0,19,2206000,74,979.18125,990,0,0,normal,86,buiten de 272,
+2,c70,p1pb3zrc-4,Geovany Costa,c34,0,21,1007000,74,1350,1350,0,0,seizoenseinde,,verhuurder,c34
+2,c71,p2c9g8k-0,Louis François,c142,0,5,3699000,76,1067.309375,1080,0,0,normal,86,buiten de 272,
+2,c72,pv89537-8,Ben Hill,c40,0,20,601000,52,402.93125,810,1,0,normal,86,buiten de 272,
+2,c75,p1yvft68-8,Jarell Moore,c40,0,3,2550000,77,1428.05625,1440,0,0,seizoenseinde,,verhuurder,c40
+2,c75,p3hhqm2-3,Kristóf Fekete,c71,0,23,1089000,71,1063.515625,1440,0,0,seizoenseinde,,verhuurder,c71
+2,c78,p173u3m1-2,Jamie Wright,c39,0,18,800000,72,1440,1440,0,0,seizoenseinde,,verhuurder,c39
+2,c79,pet4t5c-8,Stuart Ferguson,c45,0,6,977000,86,621.028125,630,0,0,normal,86,andere club,c111
+2,c83,pd8izwp-1,Florian Koch,c72,0,0,661000,78,802.0125,810,0,0,normal,86,verhuurder,c72
+2,c83,pepflt6-3,Simone Rinaldi,c44,0,4,897000,72,758.103125,810,0,0,normal,86,verhuurder,c44
+2,c83,pepq0eh-4,Raúl Serrano,c109,0,25,678000,77,1490.515625,1530,0,0,seizoenseinde,,verhuurder,c109
+2,c85,p7i0385-0,Thijs Huisman,c8,0,0,794000,63,1341.596875,1350,0,1,seizoenseinde,,verhuurder,c8
+2,c86,pxz134m-0,Dominik Schulz,c73,1,9,99000,87,1118.659375,1118.659375,0,0,seizoenseinde,,verhuurder,c73
+2,c89,preoe6m-6,Théo Moreau,c205,1,2,24000,78,1350,1350,0,0,seizoenseinde,,verhuurder,c205
+2,c91,pn8b5q8-4,George Johnson,c58,0,20,61000,79,1689.521875,1710,0,0,seizoenseinde,,verhuurder,c58
+2,c92,pgxs1x7-6,Jens van Leeuwen,c0,0,12,515000,84,1440,1440,0,0,seizoenseinde,,verhuurder,c0
+2,c93,py2pjck-7,Marco Fischer,c77,0,6,0,82,1323.80625,1350,0,0,seizoenseinde,,verhuurder,c77
+2,c100,p7gs873-7,Shin Seung-ho,c206,1,1,0,79,1385.846875,1440,0,0,seizoenseinde,,verhuurder,c206
+2,c104,p1w9u6lb-8,Mason Fletcher,c35,0,8,0,38,497.440625,2100,1,0,seizoenseinde,,verhuurder,c35
+2,c105,pur4xb-1,Tomás,c41,0,26,1992000,73,1815.56875,1830,0,0,seizoenseinde,,verhuurder,c41
+2,c106,pya4rpw-5,Jarell Williams,c40,0,2,24000,69,1680.5375,1800,0,0,seizoenseinde,,verhuurder,c40
+2,c106,ph11mp4-0,Fraser Anderson,c45,0,4,2907000,0,1259.759375,1295.0625,,0,seizoenseinde,,verhuurder,c45
+2,c107,prdw8aq-4,Alessandro Romano,c139,0,13,113000,71,1655.4125,1800,0,0,seizoenseinde,,verhuurder,c139
+2,c108,p15u4jg-0,Christian Concha,c106,0,23,1710000,71,1190.75,1260,0,0,seizoenseinde,,verhuurder,c106
+2,c109,pzw38n0-0,Junya Matsumoto,c45,0,8,2712000,0,720,720,,0,normal,86,buiten de 272,
+2,c109,pjcfsvb-5,Alejandro Delgado,c102,0,9,3641000,72,720,720,0,0,normal,86,verhuurder,c102
+2,c110,p193b6b8-16,Unai Martín,extCZE,0,26,642000,0,1432.090625,1440,,0,seizoenseinde,,buiten de 272,
+2,c111,pecheol-5,Lennart Friedrich,c72,0,16,736000,76,1380.38125,1440,0,0,seizoenseinde,,verhuurder,c72
+2,c111,pjmfeka-6,Sergio Blanco,c102,0,18,991000,76,810,810,0,0,normal,86,buiten de 272,
+2,c114,p1c2m2rp-8,Georges Mbuku,c73,1,1,563000,76,704.69375,810,0,0,normal,86,verhuurder,c73
+2,c114,p60pehq-2,Ivo Grgić,c70,0,14,1206000,71,1530,1530,0,0,seizoenseinde,,verhuurder,c70
+2,c118,p917mi-7,Mikel Sanz,c107,0,19,61000,63,1097.8,1440,0,0,seizoenseinde,,verhuurder,c107
+2,c124,p5n9teg-5,Noah Schouten,c2,0,4,47000,85,1556.490625,1560,0,0,seizoenseinde,,verhuurder,c2
+2,c124,p1s59r30-7,Romain Janssens,c206,0,24,261000,85,1009.559375,1560,1,0,seizoenseinde,,verhuurder,c206
+2,c125,p1q5gz5c-1,Tom Michel,c187,0,20,251000,72,1314.775,1440,0,0,seizoenseinde,,verhuurder,c187
+2,c126,p1ko2h1s-2,Jamal Schmidt,c90,0,26,259000,84,1584.1125,1740,0,0,seizoenseinde,,verhuurder,c90
+2,c129,p1ogcplb-5,Ondrej Tóth,c89,0,3,180000,68,83.475,90,0,0,normal,86,andere club,c61
+2,c900133,piezn5z-5,Andreas Sørensen,c106,0,14,640000,73,1170,1170,0,0,seizoenseinde,,verhuurder,c106
+2,c900133,p19455h4-3,Marcos Garrido,c105,0,15,502000,74,1350,1350,0,0,seizoenseinde,,verhuurder,c105
+2,c136,p145rknk-3,Jorge Castro,c102,0,8,4088000,74,2057.6,2070,0,0,seizoenseinde,,verhuurder,c102
+2,c136,pqm6kod-4,Ismaël Roy,c170,0,23,2701000,69,2070,2070,0,0,seizoenseinde,,verhuurder,c170
+2,c138,pilpo31-0,Kerem Kara,c0,0,2,2421000,0,925.859375,2070,,0,seizoenseinde,,verhuurder,c0
+2,c138,podiz6u-3,Raoul Gallo,c136,0,26,290000,85,1962.690625,1980,0,0,seizoenseinde,,verhuurder,c136
+2,c140,p1ym0ana-0,Nicolas Conté,c239,0,8,2589000,74,1440,1440,0,0,seizoenseinde,,verhuurder,c239
+2,c141,p1k2z657-1,Kevin Fernandes,c103,0,23,1561000,67,1417.39375,1440,0,0,seizoenseinde,,verhuurder,c103
+2,c147,pej3rd0-3,Patrick Pina,c112,0,19,719000,73,1709.56875,1710,0,1,seizoenseinde,,verhuurder,c112
+2,c148,p1kom6kq-9,Alessandro Mariani,c145,0,23,350000,65,1241.109375,1350,0,0,seizoenseinde,,verhuurder,c145
+2,c153,p1cnb696-6,Moritz König,c209,0,4,223000,75,1041.55625,1041.55625,0,0,seizoenseinde,,verhuurder,c209
+2,c153,p81k1ms-3,André Simões,c142,0,5,282000,77,1470,1470,0,0,seizoenseinde,,verhuurder,c142
+2,c155,ph28oux-1,Joep de Bruijn,c1,0,2,669000,69,1470,1470,0,0,seizoenseinde,,verhuurder,c1
+2,c155,pdvr7bk-7,Hamza Berrada,c109,0,22,359000,75,1470,1470,0,0,seizoenseinde,,verhuurder,c109
+2,c157,p19a4pal-2,Arne Desmet,c208,0,0,301000,61,1313.365625,1350,0,0,seizoenseinde,,verhuurder,c208
+2,c157,p1of13xi-6,Rubén López,c115,0,26,103000,58,954.446875,1350,0,0,seizoenseinde,,verhuurder,c115
+2,c158,pv94txy-2,Mattia Bruno,c155,0,24,190000,67,709.7875,720,0,0,normal,86,andere club,c11
+2,c164,p7145wh-0,Emre Çetin,c95,0,17,163000,79,810,810,0,0,normal,86,andere club,c253
+2,c171,p4o1mgm-0,Rayan Faure,c175,0,17,2475000,75,1743.71875,1800,0,0,seizoenseinde,,verhuurder,c175
+2,c172,p1rbxpxm-1,Mattia Costa,c138,0,21,1830000,75,1411.628125,1500,0,0,seizoenseinde,,verhuurder,c138
+2,c173,p1vzukwc-9,Josh Jackson,c35,0,22,822000,65,720,720,0,0,normal,86,huurder,c173
+2,c175,pugnagi-3,Loris Moser,extHUN,0,20,168000,0,839.065625,1170,,0,seizoenseinde,,buiten de 272,
+2,c177,pwew6l4-4,Fraser Wallace,c49,0,5,1037000,72,1158.128125,1800,1,0,seizoenseinde,,verhuurder,c49
+2,c177,p1fg9ty1-2,Pedro Antunes,c245,0,17,632000,66,574.05625,900,1,0,normal,86,andere club,c79
+2,c178,p1en3z34-4,Antoine Vincent,c173,0,24,420000,69,1620,1620,0,0,seizoenseinde,,verhuurder,c173
+2,c181,pf6bcvf-7,Ante Kovačević,c43,0,10,705000,70,1350,1350,0,0,seizoenseinde,,verhuurder,c43
+2,c181,pfjothe-1,Íñigo Cano,c108,0,22,412000,66,1577.609375,1620,0,0,seizoenseinde,,verhuurder,c108
+2,c183,pf9adgd-6,Kamaldeen Danso,c172,0,13,340000,78,1380,1380,0,0,seizoenseinde,,verhuurder,c172
+2,c184,puwh90o-6,Wellington Mendes,c171,1,1,293000,74,720,720,0,0,normal,86,andere club,c105
+2,c184,p1bdx2rj-9,Shin Jae-sung,extJOR,0,23,235000,0,1297.36875,1350,,0,seizoenseinde,,buiten de 272,
+2,c185,p4y185l-1,Bradley Durand,c175,0,10,781000,66,1526.38125,1530,0,0,seizoenseinde,,verhuurder,c175
+2,c188,pxsc36l-2,Kwabena Osayi,c176,0,22,143000,70,1440,1440,0,0,seizoenseinde,,verhuurder,c176
+2,c196,p77sksh-4,Taiwo Nnamdi,c17,0,26,218000,0,1303.725,1350,,0,seizoenseinde,,verhuurder,c17
+2,c205,p18r3hy4-2,Kervin Pereira,c138,0,25,661000,63,1372.56875,1800,0,0,seizoenseinde,,verhuurder,c138
+2,c210,pzdv7e8-1,Adrián Peña,c121,0,4,456000,0,1710,1710,,0,seizoenseinde,,verhuurder,c121
+2,c211,p7cbl9d-4,Robin Berger,c80,0,11,82000,75,1348.653125,1380,0,0,seizoenseinde,,verhuurder,c80
+2,c211,p1w7chbs-0,Mathis Perrin,c177,0,14,862000,75,750,750,0,0,normal,86,andere club,c43
+2,c219,p1bdmabd-7,Archie White,c52,0,0,16000,86,1620,1620,0,0,seizoenseinde,,verhuurder,c52
+2,c224,pl3n2ds-7,Kenny Gomes,extCPV,0,21,14000,0,486.853125,1380,,0,seizoenseinde,,buiten de 272,
+2,c226,ps6rlo-6,Charlie Cooper,c54,0,26,165000,65,840,840,0,0,normal,86,andere club,c243
+2,c231,p1bdlg4j-1,Rigoberto Benguché,c212,0,11,170000,72,1350,1350,0,0,seizoenseinde,,verhuurder,c212
+2,c238,parxjd-7,Rhys Wood,c41,0,5,362000,60,1585.86875,1740,0,0,seizoenseinde,,verhuurder,c41
+2,c240,ponikvt-2,Matteo Colombo,c136,0,17,2059000,86,1858.265625,1890,0,0,seizoenseinde,,verhuurder,c136
+2,c241,ps4ksxm-0,Danny Cole,c50,0,0,1940000,90,990,990,0,0,normal,86,andere club,c75
+2,c241,pd1hznc-5,Mason Jones,c44,0,3,1238000,74,1800,1800,0,0,seizoenseinde,,verhuurder,c44
+2,c245,p1mytiq6-2,Gijs Kok,extNED,0,7,485000,0,1331.740625,1350,,0,seizoenseinde,,buiten de 272,
+2,c245,p1r1bcb4-3,Wilmar Moreno,c206,0,14,1430000,82,1170,1170,0,0,seizoenseinde,,verhuurder,c206
+2,c247,p16as7jn-4,Antoine Traoré,c183,0,9,133000,67,1271.1625,1350,0,0,seizoenseinde,,verhuurder,c183
+2,c247,p1ijfwnu-5,Nuno Carvalho,c242,0,26,204000,69,1114.9,1350,0,0,seizoenseinde,,verhuurder,c242
+2,c249,p127dokm-1,Moussa Thomas,c185,0,6,313000,80,1350,1350,0,0,seizoenseinde,,verhuurder,c185
+2,c251,p136gli4-3,Samuel Eze,c156,0,5,3000,79,1377.121875,1380,0,0,seizoenseinde,,verhuurder,c156
+2,c252,p1o4jya5-0,Yari De Clercq,c211,0,13,3000,72,1574.646875,1620,0,0,seizoenseinde,,verhuurder,c211
+2,c252,p1qpg6ja-3,Warren Durand,c187,0,21,80000,77,1618.05,1620,0,0,seizoenseinde,,verhuurder,c187
+2,c254,plqbadk-5,Rafael Almeida,c244,0,7,0,79,1350.125,1470,0,0,seizoenseinde,,verhuurder,c244
+2,c256,p1u1t7bx-7,Jack Wright,c59,0,21,100000,72,1455.928125,1455.928125,0,0,seizoenseinde,,verhuurder,c59
+2,c259,pne8wje-3,Bruno Carvalho,c244,0,0,239000,82,720,720,0,0,normal,86,andere club,c5
+2,c259,p1fivyvk-20,Amine Mathlouthi,c190,0,2,20000,80,1319.44375,1350,0,0,seizoenseinde,,verhuurder,c190
+2,c267,prjksl5-6,Antonio Fabbri,c154,0,12,126000,75,1440,1440,0,0,seizoenseinde,,verhuurder,c154
+2,c267,p1j0uqq5-6,Henrique Machado,c253,0,24,64000,64,1350,1350,0,0,seizoenseinde,,verhuurder,c253
+2,c268,pasnbvm-5,Sékou Ewane,c59,0,19,59000,72,720,720,0,0,normal,86,andere club,c91
+2,c269,pviux70-5,Bruno Cruz,c248,0,0,0,81,1429.5875,1440,0,0,seizoenseinde,,verhuurder,c248

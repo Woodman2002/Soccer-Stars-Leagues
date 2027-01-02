@@ -1,0 +1,193 @@
+{
+ "old": "f8562ac4cc9409ff04a6ab7539982167d869acc8e2dd5944519be098240bc48d",
+ "current": "abc3cf05450d69edbe0df11aef43cf6836e8c3f96fa87443a4cb1f5aeb541862",
+ "seed": 23901,
+ "id": "p1t52ekv-1",
+ "results": [
+  {
+   "engine": "2.43",
+   "insolvent": false,
+   "valid": true,
+   "atDay105": "Virton",
+   "spent": 3000,
+   "next": "MVV Maastricht",
+   "registered": 1,
+   "events": [
+    [
+     1,
+     87,
+     "Voorcontract",
+     "c32",
+     0.8,
+     "Vanaf seizoen 2"
+    ],
+    [
+     1,
+     172,
+     "Contract afgelopen",
+     "c230",
+     0,
+     ""
+    ],
+    [
+     2,
+     0,
+     "Contract",
+     "c32",
+     0.8,
+     "Sterspeler · 1 jr"
+    ],
+    [
+     2,
+     0,
+     "Transfervrij",
+     "c32",
+     0,
+     "free"
+    ]
+   ]
+  },
+  {
+   "engine": "2.43",
+   "insolvent": true,
+   "valid": false,
+   "atDay105": "zonder club",
+   "spent": 3000,
+   "next": "vrij",
+   "registered": 0,
+   "events": [
+    [
+     1,
+     87,
+     "Voorcontract",
+     "c32",
+     0.8,
+     "Vanaf seizoen 2"
+    ],
+    [
+     1,
+     105,
+     "Faillissement",
+     "c230",
+     0,
+     ""
+    ]
+   ]
+  },
+  {
+   "engine": "3.0",
+   "insolvent": false,
+   "valid": true,
+   "atDay105": "Virton",
+   "spent": 3000,
+   "next": "MVV Maastricht",
+   "registered": 1,
+   "events": [
+    [
+     1,
+     87,
+     "Voorcontract",
+     "c32",
+     0.8,
+     "Vanaf seizoen 2"
+    ],
+    [
+     1,
+     172,
+     "Contract afgelopen",
+     "c230",
+     0,
+     "",
+     "preSigned42"
+    ],
+    [
+     2,
+     0,
+     "Contract",
+     "c32",
+     0.8,
+     "Sterspeler · 1 jr"
+    ],
+    [
+     2,
+     0,
+     "Voorcontract uitgevoerd",
+     "c32",
+     0,
+     ""
+    ],
+    [
+     2,
+     0,
+     "Transfervrij",
+     "c32",
+     0,
+     "free"
+    ]
+   ]
+  },
+  {
+   "engine": "3.0",
+   "insolvent": true,
+   "valid": true,
+   "atDay105": "zonder club",
+   "spent": 3000,
+   "next": "MVV Maastricht",
+   "registered": 1,
+   "events": [
+    [
+     1,
+     87,
+     "Voorcontract",
+     "c32",
+     0.8,
+     "Vanaf seizoen 2"
+    ],
+    [
+     1,
+     105,
+     "Voorcontract blijft geldig",
+     "c32",
+     0,
+     "Faillissement oude werkgever"
+    ],
+    [
+     1,
+     105,
+     "Faillissement",
+     "c230",
+     0,
+     ""
+    ],
+    [
+     2,
+     0,
+     "Contract",
+     "c32",
+     0.8,
+     "Sterspeler · 1 jr"
+    ],
+    [
+     2,
+     0,
+     "Voorcontract uitgevoerd",
+     "c32",
+     0,
+     ""
+    ],
+    [
+     2,
+     0,
+     "Transfervrij",
+     "c32",
+     0,
+     "free"
+    ]
+   ]
+  }
+ ],
+ "fresh": {
+  "years": 3,
+  "reason": "Dit kan alleen in de laatste zes contractmaanden van een eigen profspeler."
+ }
+}

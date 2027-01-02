@@ -172,6 +172,27 @@ def compare_live(p,path):
     expect(p.locator('#labResults tbody tr').first.locator('td').first).to_have_text('1')
     expect(p.locator('#labResults tbody tr').nth(1).locator('td').first).to_have_text('2')
     snap(p,path,'vergelijk-duel')
+    assert all(r.get('spells') and r.get('opposition') for r in rows)
+    minutes=sum(t['stop']-t['start'] for r in rows for t in r['spells'])
+    assert abs(minutes-90)<1e-6
+    expect(p.locator('#labResults tbody tr').nth(2).locator('td').first).to_have_text('90')
+    p.set_viewport_size(dict(width=320,height=568))
+    p.locator('.labLog>summary').first.tap()
+    p.locator('.labLog details summary').first.tap()
+    detail=p.locator('.labLog details').first
+    expect(detail).to_contain_text(rows[0]['opponent'])
+    for name in rows[0]['spells'][0]['five']:expect(detail).to_contain_text(name)
+    expect(detail).to_contain_text('–'.join(map(str,score)))
+    snap(p,path,'vergelijk-ploeg')
+    p.locator('#labBack').tap()
+    p.locator('#labNew').tap()
+    p.locator('#labTarget').fill(rows[0]['opponent'])
+    expect(p.locator('#labPast')).to_contain_text('eerdere opening')
+    p.locator('#labPast summary').tap()
+    expect(p.locator('#labPast svg')).to_have_count(1)
+    snap(p,path,'eerdere-aftrap')
+    p.locator('#labTarget').fill('Geen tegenstander met deze naam')
+    expect(p.locator('#labPast svg')).to_have_count(0)
     print('Helften in één echt duel, voor en tegen',score)
 
 def run(p,path):

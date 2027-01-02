@@ -1,0 +1,23 @@
+jaar;dag;duel;club;naam;reeks;start;zomer;aanwezig;bank;gehuurd;verhuurd;afwezig;interland;blessure;schorsing;ontbrekend
+1;41;f64;c45;Everton;league;8;8;8;1;0;1;2;2;0;0;Rasmus Lehtonen, Christian Lee
+1;41;f66;c44;Brentford;league;8;8;8;1;0;0;2;2;0;0;Marko Kostić, Dylan Vaughan
+1;70;f76;c42;Brighton;league;9;8;8;1;0;2;2;1;1;0;Reece Palmer, Taras Kravchenko
+1;70;f77;c44;Brentford;league;8;8;8;1;0;0;2;2;0;0;Marko Kostić, Dylan Vaughan
+1;70;f77;c46;Crystal Palace;league;11;9;9;1;0;1;3;3;0;0;Irakli Gelashvili, Samuel Bello, Jesús Jiménez
+1;96;f89;c43;Bournemouth;league;10;8;8;1;0;3;2;1;1;0;Rúben Nunes, Oussama Kaci
+1;41;f293;c151;Parma;league;8;7;7;1;0;1;1;1;0;0;Abdou Dieng
+1;41;f294;c144;Bologna;league;9;7;7;0;0;2;2;2;0;0;Leonidas Bianchi, Frederik Poulsen
+1;70;f306;c144;Bologna;league;9;7;7;0;0;2;2;2;0;0;Leonidas Bianchi, Frederik Poulsen
+1;70;f307;c151;Parma;league;8;7;7;1;0;1;1;1;0;0;Abdou Dieng
+1;96;f317;c151;Parma;league;8;7;7;1;0;1;1;1;0;0;Abdou Dieng
+1;41;f976;c178;Brest;league;7;7;7;1;0;0;1;1;0;0;Willum Einarsson
+1;70;f988;c178;Brest;league;7;7;7;1;0;0;1;1;0;0;Willum Einarsson
+1;83;f992;c178;Brest;league;7;7;7;1;0;0;1;0;1;0;Théo Petit
+1;41;f1433;c246;Moreirense;league;8;7;7;1;0;1;1;1;0;0;Riechedly Hooi
+1;70;f1447;c246;Moreirense;league;8;7;7;1;0;1;1;1;0;0;Riechedly Hooi
+2;70;f306;c144;Bologna;league;9;8;8;1;0;1;2;2;0;0;Leonidas Bianchi, Frederik Poulsen
+2;41;f522;c106;Villarreal;league;10;8;8;1;0;2;2;2;0;0;Andrija Ilić, Facundo De León
+2;70;f534;c106;Villarreal;league;10;8;8;1;0;2;2;2;0;0;Andrija Ilić, Facundo De León
+2;41;f750;c73;Freiburg;league;10;7;7;0;0;3;2;2;0;0;Nicolai Nielsen, Bryan Yotún
+2;96;f774;c73;Freiburg;league;10;7;7;1;0;3;1;1;0;0;Bryan Yotún
+2;161;f2477;c100;Greuther Fürth;playoff;7;7;7;1;0;0;1;0;1;0;Youssef Berrada

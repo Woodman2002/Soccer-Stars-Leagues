@@ -47,16 +47,27 @@ function forecastAfter(w,t,p=null,terms={},preview=null){
    volgend_slot:euro(plan.rows[1]?.cash),piek_na:test.gap,dag_piek_na:test.gap?test.low.day:'',
    eerste_tekort_na:test.first?.day??'',eerste_post_na:test.first?.phase??''};
 }
+// Optioneel alleen de openingsstand en de inschrijvingsdag van de
+// risicoclubs uit aftrap49. De gewone volledige analyse blijft beschikbaar.
+const selection=process.argv[4]==='--inschrijving'?JSON.parse(readFileSync(process.argv[5])):null;
+if(selection){
+ assert.equal(selection.build,build);
+ assert.equal(selection.seed,23901);
+ assert.ok(Number.isInteger(selection.years)&&selection.years>0);
+ assert.ok(Array.isArray(selection.focus));
+}
 const rows=[];
 const all=readdirSync(src);
-for(let year=1;year<=10;year++){
+for(let year=1;year<=(selection?.years||10);year++){
+ const focus=selection?.focus.filter(([y])=>y===year).map(([,id])=>id);
+ const names=JSON.stringify(focus);
  const done=src+'/after-'+year+'.v8';
  if(!existsSync(done))break;
- const cache=out+'/herstel-kopie-'+year+'.json';
+ const cache=out+(selection?'/inschrijving-kopie-':'/herstel-kopie-')+year+'.json';
  const after=hash(done);
  if(existsSync(cache)){
   const old=JSON.parse(readFileSync(cache));
-  if(old.analysis===analysis&&old.build===build&&old.after===after){rows.push(...old.data);continue}
+  if(old.analysis===analysis&&old.build===build&&old.after===after&&old.names===names){rows.push(...old.data);continue}
  }
  const first=new Map(),threat=new Set(),closures=new Set(),pending=new Map();
  const choose=(id,event,day,data={})=>{
@@ -64,6 +75,13 @@ for(let year=1;year<=10;year++){
   const previous=first.get(key);
   if(!previous||previous.day>day)first.set(key,{id,event,day,...data});
  };
+ if(focus){
+  for(const id of focus){
+   threat.add(id);
+   choose(id,'opening',0);
+   choose(id,'inschrijving',17);
+  }
+ }else{
  for await(const r of lines('continuity-'+year+'.jsonl.gz',()=>true)){
   const id=r[3],stage=r[2],day=r[1];if(r[0]!==year)continue;
   if(r[8]>=3||r[14]||r[9]||r[10]<5||r[5]||r[6]||r[4]<0)threat.add(id);
@@ -96,6 +114,7 @@ for(let year=1;year<=10;year++){
    variants.find(z=>z.reason)?.reason||variants.at(-1)?.decision||'geen akkoord',offers:variants.length};
   choose(e.club,'eerste afwijzing',e.day,x);
   if(closures.has(e.club))choose(e.club,'afgewezen '+e.player,e.day,x);
+ }
  }
  const snapshots=all.map(file=>[file,file.match(/^before-(\d+)-(\d+)\.v8\.gz$/)])
   .filter(([,m])=>m&&+m[1]===year).map(([file,m])=>({file,day:+m[2]})).sort((a,b)=>b.day-a.day);
@@ -199,7 +218,7 @@ for(let year=1;year<=10;year++){
      assert.ok(G.endService44(u,club));
      add('afkoop bestaande service',true,'',{...info,kas_na:euro(club.cash),...forecastAfter(u,club)});
     }
-   }
+   }else if(selection)add('afkoop bestaande service',false,'Geen afkoopbare serviceclausule');
    const loan=F.agree11(w,t);
    if(loan.ok){
     const u=copy(),club=u.teams[id],agreement=F.agree11(u,club,true);
@@ -227,7 +246,15 @@ for(let year=1;year<=10;year++){
       achterstand_na:euro((club.playerDue11||0)+(club.salaryDue22||0)),...forecastAfter(u,club)});
    }
    for(const k of Object.keys(G.buildings)){
-    const terms=G.saleTerms11(w,t,k);if(!terms)continue;
+    const terms=G.saleTerms11(w,t,k);
+    if(!terms){
+     if(selection){
+      const reason=G.jobs(t).some(b=>b.kind===k)?'Bouw loopt nog':
+       !G.buildingProposal(w,t,k)?.sale?'Geen verkoopbare waarde':'Geen recht op noodverkoop';
+      add('verkoop '+k,false,reason);
+     }
+     continue;
+    }
     const u=copy(),club=u.teams[id];
     assert.ok(G.emergencySale(u,club,k));
     const facts=()=>({ontvangst:euro(terms.sale),kas_na:euro(club.cash),achterstand_na:euro((club.playerDue11||0)+(club.salaryDue22||0)),
@@ -242,9 +269,9 @@ for(let year=1;year<=10;year++){
    }
   }
  }
- writeFileSync(cache,JSON.stringify({analysis,build,after,data}));
+ writeFileSync(cache,JSON.stringify({analysis,build,after,names,data}));
  rows.push(...data);console.log({year,clubs:threat.size,checkpoints:pending.size,comparisons:data.length});
 }
 const keys=[...new Set(rows.flatMap(r=>Object.keys(r)))];
 const csv=val=>'"'+String(val??'').replaceAll('"','""').replaceAll('\n',' ')+'"';
-if(rows.length)writeFileSync(out+'/kopie44.csv','\uFEFF'+[keys.join(';'),...rows.map(r=>keys.map(k=>csv(r[k])).join(';'))].join('\n')+'\n');
+if(rows.length)writeFileSync(out+(selection?'/Inschrijfkeuzes.csv':'/kopie44.csv'),'\uFEFF'+[keys.join(';'),...rows.map(r=>keys.map(k=>csv(r[k])).join(';'))].join('\n')+'\n');

@@ -1,0 +1,321 @@
+start;fase;groep;route;extern;vergelijkbaar;aantal;verschil_som;bijdrage
+1;jaarwisseling;hele selectie;behouden;0;1;4986;46;2.6067030192
+1;jaarwisseling;hele selectie;doorstart;0;0;7;239;
+1;jaarwisseling;hele selectie;terugkeer;0;1;931;72507;38.0286947319
+1;jaarwisseling;hele selectie;terugkeer;1;1;261;19329;-79.0433869077
+1;jaarwisseling;hele selectie;vertrek;0;1;1397;-104282;-34.3190713607
+1;jaarwisseling;hele selectie;voorcontract;0;1;204;14624;-2.7954690379
+1;jaarwisseling;hele selectie;voorcontract;1;1;116;8832;26.1548167125
+1;jaarwisseling;vijf;behouden;0;0;4;-1;
+1;jaarwisseling;vijf;behouden;0;1;2365;-26;-5.2
+1;jaarwisseling;vijf;doorstart;0;0;5;179;
+1;jaarwisseling;vijf;naar bank;0;1;141;-10909;85.44
+1;jaarwisseling;vijf;terugkeer;0;1;296;23477;-153.48
+1;jaarwisseling;vijf;terugkeer;1;1;28;2143;-26.6
+1;jaarwisseling;vijf;uit bank;0;1;301;22487;-262.76
+1;jaarwisseling;vijf;vertrek;0;0;1;-71;
+1;jaarwisseling;vijf;vertrek;0;1;684;-54412;15.8
+1;jaarwisseling;vijf;voorcontract;0;1;112;8467;-23.36
+1;jaarwisseling;vijf;voorcontract;1;1;88;6897;-5.04
+1;markt;hele selectie;behouden;0;1;4580;42;4.4945498945
+1;markt;hele selectie;huur;0;1;785;62065;391.8740165532
+1;markt;hele selectie;huur;1;1;11;829;-1.9814920034
+1;markt;hele selectie;jeugd;0;1;110;8190;-40.4196210965
+1;markt;hele selectie;koop;0;1;317;23786;-45.4147317535
+1;markt;hele selectie;koop;1;1;15;1140;-1.1530015439
+1;markt;hele selectie;vertrek;0;1;1857;-142656;126.1988779373
+1;markt;hele selectie;vrije markt;0;1;182;12213;-144.8283226909
+1;markt;hele selectie;vrije markt;1;1;76;4891;-64.8418370684
+1;markt;vijf;behouden;0;0;2;0;
+1;markt;vijf;behouden;0;1;2286;14;2.8
+1;markt;vijf;huur;0;1;641;51021;173.08
+1;markt;vijf;huur;1;1;4;319;-1.16
+1;markt;vijf;jeugd;0;1;28;2303;6.24
+1;markt;vijf;koop;0;1;115;9452;-2.4
+1;markt;vijf;koop;1;1;5;413;-0.76
+1;markt;vijf;naar bank;0;1;371;-27804;164.44
+1;markt;vijf;uit bank;0;1;60;4762;-46.24
+1;markt;vijf;vertrek;0;0;2;-133;
+1;markt;vijf;vertrek;0;1;538;-42830;129.0
+1;markt;vijf;vrije markt;0;1;49;4027;16.4
+1;markt;vijf;vrije markt;1;1;7;539;1.8
+1;speeljaar;hele selectie;behouden;0;1;5554;214;21.6724664225
+1;speeljaar;hele selectie;jeugd;0;1;124;8767;-116.758142154
+1;speeljaar;hele selectie;koop;0;1;208;15309;-34.289569343
+1;speeljaar;hele selectie;koop;1;1;6;473;0.9659090909
+1;speeljaar;hele selectie;terugkeer;0;1;316;24673;-10.5662807235
+1;speeljaar;hele selectie;vertrek;0;0;2;-93;
+1;speeljaar;hele selectie;vertrek;0;1;520;-38270;62.9621332377
+1;speeljaar;hele selectie;vrije markt;0;1;154;9367;-231.8482292777
+1;speeljaar;hele selectie;vrije markt;1;1;21;1323;-29.0368525764
+1;speeljaar;vijf;behouden;0;1;2909;82;16.4
+1;speeljaar;vijf;jeugd;0;1;11;838;-5.08
+1;speeljaar;vijf;koop;0;1;83;6708;-15.36
+1;speeljaar;vijf;koop;1;1;2;162;-2.4
+1;speeljaar;vijf;naar bank;0;1;80;-6177;56.24
+1;speeljaar;vijf;terugkeer;0;1;46;3753;-7.0
+1;speeljaar;vijf;uit bank;0;1;135;10297;-99.92
+1;speeljaar;vijf;vertrek;0;0;2;-93;
+1;speeljaar;vijf;vertrek;0;1;206;-16620;1.08
+1;speeljaar;vijf;vrije markt;0;1;9;667;-1.96
+2;jaarwisseling;hele selectie;behouden;0;1;5112;146;10.7566572317
+2;jaarwisseling;hele selectie;doorstart;0;0;7;222;
+2;jaarwisseling;hele selectie;doorstart;0;1;7;228;-26.4285714286
+2;jaarwisseling;hele selectie;terugkeer;0;1;487;35130;16.2493593097
+2;jaarwisseling;hele selectie;terugkeer;1;1;125;8568;-38.7293085329
+2;jaarwisseling;hele selectie;vertrek;0;1;1484;-101480;-75.0962751617
+2;jaarwisseling;hele selectie;voorcontract;0;1;325;21753;0.5041637399
+2;jaarwisseling;hele selectie;voorcontract;1;1;90;6305;16.302567638
+2;jaarwisseling;vijf;behouden;0;0;15;-1;
+2;jaarwisseling;vijf;behouden;0;1;2299;202;40.4
+2;jaarwisseling;vijf;doorstart;0;0;10;334;
+2;jaarwisseling;vijf;naar bank;0;1;154;-10660;80.64
+2;jaarwisseling;vijf;terugkeer;0;1;211;15799;-89.2
+2;jaarwisseling;vijf;terugkeer;1;1;17;1230;-10.36
+2;jaarwisseling;vijf;uit bank;0;0;7;424;
+2;jaarwisseling;vijf;uit bank;0;1;374;25319;-338.32
+2;jaarwisseling;vijf;vertrek;0;0;19;-1309;
+2;jaarwisseling;vijf;vertrek;0;1;702;-52050;-46.96
+2;jaarwisseling;vijf;voorcontract;0;1;187;13343;-18.72
+2;jaarwisseling;vijf;voorcontract;1;1;67;4821;-16.68
+2;markt;hele selectie;behouden;0;1;5096;42;4.1660755911
+2;markt;hele selectie;huur;0;1;761;57167;402.7141940312
+2;markt;hele selectie;huur;1;1;3;219;0.5342056933
+2;markt;hele selectie;jeugd;0;1;83;5569;-21.6141756546
+2;markt;hele selectie;koop;0;1;177;12191;-19.2297072757
+2;markt;hele selectie;koop;1;1;2;145;0.5717171717
+2;markt;hele selectie;vertrek;0;1;1003;-71124;31.0138122211
+2;markt;hele selectie;vrije markt;0;1;242;13695;-184.1626131494
+2;markt;hele selectie;vrije markt;1;1;82;5047;-50.5539107265
+2;markt;vijf;behouden;0;0;18;0;
+2;markt;vijf;behouden;0;1;2344;14;2.8
+2;markt;vijf;huur;0;0;4;270;
+2;markt;vijf;huur;0;1;632;47842;271.04
+2;markt;vijf;huur;1;1;1;69;-0.64
+2;markt;vijf;jeugd;0;0;1;63;
+2;markt;vijf;jeugd;0;1;28;2026;11.44
+2;markt;vijf;koop;0;1;75;5736;1.48
+2;markt;vijf;koop;1;1;2;145;-1.4
+2;markt;vijf;naar bank;0;1;444;-30407;198.36
+2;markt;vijf;uit bank;0;1;29;2083;-19.52
+2;markt;vijf;vertrek;0;0;4;-309;
+2;markt;vijf;vertrek;0;1;377;-28194;76.36
+2;markt;vijf;vrije markt;0;0;2;117;
+2;markt;vijf;vrije markt;0;1;47;3025;17.48
+2;markt;vijf;vrije markt;1;0;2;112;
+2;markt;vijf;vrije markt;1;1;7;449;0.2
+2;speeljaar;hele selectie;behouden;0;1;5920;198;19.6577727828
+2;speeljaar;hele selectie;jeugd;0;1;104;6905;-25.4932772418
+2;speeljaar;hele selectie;koop;0;1;189;12217;-68.6885163236
+2;speeljaar;hele selectie;koop;1;1;3;216;-0.1145454545
+2;speeljaar;hele selectie;terugkeer;0;1;187;13410;-2.6228099563
+2;speeljaar;hele selectie;vertrek;0;0;2;-111;
+2;speeljaar;hele selectie;vertrek;0;1;524;-34975;76.8556931939
+2;speeljaar;hele selectie;vrije markt;0;1;162;9193;-141.427096029
+2;speeljaar;hele selectie;vrije markt;1;1;31;1861;-15.3906863948
+2;speeljaar;vijf;behouden;0;0;9;0;
+2;speeljaar;vijf;behouden;0;1;2862;90;18.0
+2;speeljaar;vijf;jeugd;0;1;32;2189;0.96
+2;speeljaar;vijf;koop;0;1;54;3954;-1.36
+2;speeljaar;vijf;koop;1;1;2;142;-2.04
+2;speeljaar;vijf;naar bank;0;1;115;-7546;74.96
+2;speeljaar;vijf;terugkeer;0;1;37;2784;-4.12
+2;speeljaar;vijf;uit bank;0;1;153;10968;-102.2
+2;speeljaar;vijf;vertrek;0;0;3;-167;
+2;speeljaar;vijf;vertrek;0;1;203;-15229;-4.8
+2;speeljaar;vijf;vrije markt;0;1;32;2044;1.84
+2;speeljaar;vijf;vrije markt;1;1;8;503;-1.44
+3;jaarwisseling;hele selectie;behouden;0;1;5202;289;25.645979021
+3;jaarwisseling;hele selectie;doorstart;0;1;21;692;-66.3095238095
+3;jaarwisseling;hele selectie;terugkeer;0;1;263;18011;3.6442328526
+3;jaarwisseling;hele selectie;terugkeer;1;1;98;6315;-32.8618957747
+3;jaarwisseling;hele selectie;vertrek;0;1;1441;-90162;-66.7454781446
+3;jaarwisseling;hele selectie;voorcontract;0;1;313;19502;33.7609160556
+3;jaarwisseling;hele selectie;voorcontract;1;1;60;4043;13.8521500859
+3;jaarwisseling;vijf;behouden;0;0;26;-8;
+3;jaarwisseling;vijf;behouden;0;1;2337;351;70.2
+3;jaarwisseling;vijf;doorstart;0;0;15;515;
+3;jaarwisseling;vijf;naar bank;0;1;145;-9232;65.8
+3;jaarwisseling;vijf;terugkeer;0;1;91;6477;-42.16
+3;jaarwisseling;vijf;terugkeer;1;0;1;58;
+3;jaarwisseling;vijf;terugkeer;1;1;18;1221;-11.92
+3;jaarwisseling;vijf;uit bank;0;0;9;477;
+3;jaarwisseling;vijf;uit bank;0;1;432;26956;-399.0
+3;jaarwisseling;vijf;vertrek;0;0;37;-2131;
+3;jaarwisseling;vijf;vertrek;0;1;648;-44349;-65.96
+3;jaarwisseling;vijf;voorcontract;0;1;212;13769;-24.76
+3;jaarwisseling;vijf;voorcontract;1;1;40;2758;-2.0
+3;markt;hele selectie;behouden;0;1;5364;48;4.6452602953
+3;markt;hele selectie;huur;0;1;535;37633;288.9803391902
+3;markt;hele selectie;huur;1;1;1;71;0.4444444444
+3;markt;hele selectie;jeugd;0;1;107;6640;-9.70816644
+3;markt;hele selectie;koop;0;1;102;6193;-41.2089463258
+3;markt;hele selectie;koop;1;1;1;65;0.1875
+3;markt;hele selectie;vertrek;0;1;590;-39010;52.4584872086
+3;markt;hele selectie;vrije markt;0;1;258;13727;-151.7681351126
+3;markt;hele selectie;vrije markt;1;1;72;4205;-16.5617661659
+3;markt;vijf;behouden;0;0;24;0;
+3;markt;vijf;behouden;0;1;2497;27;5.4
+3;markt;vijf;huur;0;0;2;118;
+3;markt;vijf;huur;0;1;472;33413;213.16
+3;markt;vijf;huur;1;1;1;71;0.08
+3;markt;vijf;jeugd;0;0;4;218;
+3;markt;vijf;jeugd;0;1;39;2645;6.36
+3;markt;vijf;koop;0;0;1;57;
+3;markt;vijf;koop;0;1;39;2671;-1.84
+3;markt;vijf;koop;1;1;1;65;-0.44
+3;markt;vijf;naar bank;0;0;2;-109;
+3;markt;vijf;naar bank;0;1;473;-29610;238.96
+3;markt;vijf;uit bank;0;1;27;1785;-21.12
+3;markt;vijf;vertrek;0;1;190;-13522;16.12
+3;markt;vijf;vrije markt;0;0;1;56;
+3;markt;vijf;vrije markt;0;1;65;3778;34.36
+3;markt;vijf;vrije markt;1;0;1;59;
+3;markt;vijf;vrije markt;1;1;19;1164;6.36
+3;speeljaar;hele selectie;behouden;0;1;5955;195;18.3959457209
+3;speeljaar;hele selectie;jeugd;0;1;102;6398;1.4491607194
+3;speeljaar;hele selectie;koop;0;1;109;5692;-96.5353838918
+3;speeljaar;hele selectie;terugkeer;0;1;113;7745;11.5115196431
+3;speeljaar;hele selectie;vertrek;0;1;485;-28442;143.5489914459
+3;speeljaar;hele selectie;vrije markt;0;1;309;17202;-107.1570908152
+3;speeljaar;hele selectie;vrije markt;1;1;55;3216;-2.1743038835
+3;speeljaar;vijf;behouden;0;0;13;0;
+3;speeljaar;vijf;behouden;0;1;2852;92;18.4
+3;speeljaar;vijf;jeugd;0;1;47;3061;4.68
+3;speeljaar;vijf;koop;0;1;22;1514;-1.04
+3;speeljaar;vijf;naar bank;0;1;178;-10552;107.0
+3;speeljaar;vijf;terugkeer;0;1;30;2225;17.44
+3;speeljaar;vijf;uit bank;0;1;106;7152;-70.32
+3;speeljaar;vijf;vertrek;0;1;150;-10523;6.0
+3;speeljaar;vijf;vrije markt;0;1;103;6286;12.32
+3;speeljaar;vijf;vrije markt;1;1;20;1205;-2.48
+4;jaarwisseling;hele selectie;behouden;0;1;5215;186;15.6104229104
+4;jaarwisseling;hele selectie;doorstart;0;0;21;679;
+4;jaarwisseling;hele selectie;doorstart;0;1;49;1583;-139.0071428571
+4;jaarwisseling;hele selectie;terugkeer;0;1;107;7042;9.3592633755
+4;jaarwisseling;hele selectie;terugkeer;1;1;37;2323;-5.1034090769
+4;jaarwisseling;hele selectie;vertrek;0;1;1413;-81211;-46.8093825647
+4;jaarwisseling;hele selectie;voorcontract;0;1;334;19866;49.387021674
+4;jaarwisseling;hele selectie;voorcontract;1;1;49;3084;8.5470565976
+4;jaarwisseling;vijf;behouden;0;0;53;-8;
+4;jaarwisseling;vijf;behouden;0;1;2271;364;72.8
+4;jaarwisseling;vijf;doorstart;0;0;45;1513;
+4;jaarwisseling;vijf;doorstart;0;1;5;169;-15.6
+4;jaarwisseling;vijf;naar bank;0;1;190;-11081;93.6
+4;jaarwisseling;vijf;terugkeer;0;1;47;3263;-12.24
+4;jaarwisseling;vijf;terugkeer;1;1;13;850;-5.36
+4;jaarwisseling;vijf;uit bank;0;0;21;1048;
+4;jaarwisseling;vijf;uit bank;0;1;441;24968;-414.2
+4;jaarwisseling;vijf;vertrek;0;0;76;-4336;
+4;jaarwisseling;vijf;vertrek;0;1;579;-36758;-78.6
+4;jaarwisseling;vijf;voorcontract;0;1;229;14149;-12.96
+4;jaarwisseling;vijf;voorcontract;1;1;34;2201;-2.44
+4;markt;hele selectie;behouden;0;1;5457;44;4.2962814963
+4;markt;hele selectie;huur;0;1;416;28235;253.0819210711
+4;markt;hele selectie;jeugd;0;1;92;5074;1.4151894402
+4;markt;hele selectie;koop;0;1;100;5213;-44.3091511805
+4;markt;hele selectie;koop;1;1;3;208;0.4875
+4;markt;hele selectie;vertrek;0;1;332;-19485;55.4270691297
+4;markt;hele selectie;vrije markt;0;1;333;16141;-118.0352429051
+4;markt;hele selectie;vrije markt;1;1;72;4185;3.4853812223
+4;markt;vijf;behouden;0;0;60;0;
+4;markt;vijf;behouden;0;1;2483;24;4.8
+4;markt;vijf;huur;0;0;2;144;
+4;markt;vijf;huur;0;1;370;25178;270.12
+4;markt;vijf;jeugd;0;0;7;361;
+4;markt;vijf;jeugd;0;1;43;2560;11.92
+4;markt;vijf;koop;0;0;2;107;
+4;markt;vijf;koop;0;1;34;1992;4.44
+4;markt;vijf;koop;1;1;1;77;1.36
+4;markt;vijf;naar bank;0;0;4;-192;
+4;markt;vijf;naar bank;0;1;495;-27942;225.68
+4;markt;vijf;uit bank;0;1;14;832;-11.04
+4;markt;vijf;vertrek;0;0;6;-368;
+4;markt;vijf;vertrek;0;1;112;-7546;2.76
+4;markt;vijf;vrije markt;0;0;8;404;
+4;markt;vijf;vrije markt;0;1;115;6030;74.48
+4;markt;vijf;vrije markt;1;0;2;111;
+4;markt;vijf;vrije markt;1;1;30;1827;21.88
+4;speeljaar;hele selectie;behouden;0;1;6044;193;18.1211732712
+4;speeljaar;hele selectie;jeugd;0;1;97;5646;18.2011150886
+4;speeljaar;hele selectie;koop;0;1;95;4524;-81.607945442
+4;speeljaar;hele selectie;terugkeer;0;1;44;2898;11.1806127758
+4;speeljaar;hele selectie;vertrek;0;0;3;-161;
+4;speeljaar;hele selectie;vertrek;0;1;426;-22313;136.1206827203
+4;speeljaar;hele selectie;vrije markt;0;1;301;15841;-7.2854116254
+4;speeljaar;hele selectie;vrije markt;1;1;47;2587;10.9979256147
+4;speeljaar;vijf;behouden;0;0;22;0;
+4;speeljaar;vijf;behouden;0;1;2796;111;22.2
+4;speeljaar;vijf;jeugd;0;1;49;3062;19.64
+4;speeljaar;vijf;koop;0;1;20;1195;-2.16
+4;speeljaar;vijf;naar bank;0;1;239;-12565;130.08
+4;speeljaar;vijf;terugkeer;0;0;2;129;
+4;speeljaar;vijf;terugkeer;0;1;13;907;12.36
+4;speeljaar;vijf;uit bank;0;1;74;4800;-51.96
+4;speeljaar;vijf;vertrek;0;0;4;-191;
+4;speeljaar;vijf;vertrek;0;1;110;-7230;-6.24
+4;speeljaar;vijf;vrije markt;0;1;162;9001;67.0
+4;speeljaar;vijf;vrije markt;1;1;31;1749;15.08
+5;jaarwisseling;hele selectie;behouden;0;1;1270;46;4.9966838717
+5;jaarwisseling;hele selectie;doorstart;0;0;21;678;
+5;jaarwisseling;hele selectie;doorstart;0;1;21;670;-46.4357142857
+5;jaarwisseling;hele selectie;terugkeer;0;1;3;180;0.6304713805
+5;jaarwisseling;hele selectie;terugkeer;1;1;3;179;1.3856060606
+5;jaarwisseling;hele selectie;vertrek;0;1;347;-18016;6.5193425384
+5;jaarwisseling;hele selectie;voorcontract;0;1;69;3908;17.8119900911
+5;jaarwisseling;hele selectie;voorcontract;1;1;5;311;0.8892575102
+5;jaarwisseling;vijf;behouden;0;0;20;3;
+5;jaarwisseling;vijf;behouden;0;1;555;116;23.2
+5;jaarwisseling;vijf;doorstart;0;0;25;839;
+5;jaarwisseling;vijf;doorstart;0;1;5;164;2.4
+5;jaarwisseling;vijf;naar bank;0;1;37;-2039;19.96
+5;jaarwisseling;vijf;terugkeer;0;1;1;70;0.08
+5;jaarwisseling;vijf;terugkeer;1;0;1;60;
+5;jaarwisseling;vijf;terugkeer;1;1;1;63;-0.36
+5;jaarwisseling;vijf;uit bank;0;0;9;411;
+5;jaarwisseling;vijf;uit bank;0;1;102;5093;-128.36
+5;jaarwisseling;vijf;vertrek;0;0;33;-1714;
+5;jaarwisseling;vijf;vertrek;0;1;128;-7459;-30.92
+5;jaarwisseling;vijf;voorcontract;0;1;52;3136;-5.6
+5;jaarwisseling;vijf;voorcontract;1;1;4;263;1.0
+5;markt;hele selectie;behouden;0;1;1316;10;0.9329476079
+5;markt;hele selectie;huur;0;1;62;4048;45.1910443723
+5;markt;hele selectie;jeugd;0;1;25;1200;3.4649746928
+5;markt;hele selectie;koop;0;1;44;1937;-14.8415913902
+5;markt;hele selectie;vertrek;0;1;53;-2646;21.209464174
+5;markt;hele selectie;vrije markt;0;1;111;5250;5.6984943297
+5;markt;hele selectie;vrije markt;1;1;17;948;2.1591545029
+5;markt;vijf;behouden;0;0;25;0;
+5;markt;vijf;behouden;0;1;597;7;1.4
+5;markt;vijf;huur;0;1;54;3555;56.6
+5;markt;vijf;jeugd;0;0;1;48;
+5;markt;vijf;jeugd;0;1;15;800;5.96
+5;markt;vijf;koop;0;0;1;47;
+5;markt;vijf;koop;0;1;14;705;20.6
+5;markt;vijf;naar bank;0;0;2;-64;
+5;markt;vijf;naar bank;0;1;136;-6600;72.48
+5;markt;vijf;uit bank;0;1;2;122;-1.32
+5;markt;vijf;vertrek;0;0;3;-168;
+5;markt;vijf;vertrek;0;1;12;-757;0.36
+5;markt;vijf;vrije markt;0;0;4;174;
+5;markt;vijf;vrije markt;0;1;56;2832;51.44
+5;markt;vijf;vrije markt;1;1;7;411;7.48
+5;speeljaar;hele selectie;behouden;0;1;1450;27;2.4968586969
+5;speeljaar;hele selectie;jeugd;0;1;31;1561;10.675830156
+5;speeljaar;hele selectie;koop;0;1;22;1022;-20.7201337955
+5;speeljaar;hele selectie;terugkeer;0;1;7;444;1.4722527473
+5;speeljaar;hele selectie;vertrek;0;0;4;-203;
+5;speeljaar;hele selectie;vertrek;0;1;121;-5603;45.896447556
+5;speeljaar;hele selectie;vrije markt;0;1;95;4924;23.9585916764
+5;speeljaar;hele selectie;vrije markt;1;1;12;686;3.646361395
+5;speeljaar;vijf;behouden;0;0;12;0;
+5;speeljaar;vijf;behouden;0;1;653;19;3.8
+5;speeljaar;vijf;jeugd;0;1;21;1103;6.24
+5;speeljaar;vijf;koop;0;1;3;199;1.4
+5;speeljaar;vijf;naar bank;0;1;88;-4260;59.52
+5;speeljaar;vijf;terugkeer;0;0;1;62;
+5;speeljaar;vijf;uit bank;0;1;16;1004;-10.84
+5;speeljaar;vijf;vertrek;0;0;4;-203;
+5;speeljaar;vijf;vertrek;0;1;19;-1210;1.32
+5;speeljaar;vijf;vrije markt;0;1;60;3188;26.84
+5;speeljaar;vijf;vrije markt;1;1;7;410;2.32

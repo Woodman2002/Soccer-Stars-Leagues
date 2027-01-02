@@ -1,0 +1,23 @@
+stap;jaar;club;id;speler;code;contract;week;signaal;toestand;onvrede;naar;werkgever;reden_of_naam
+naar het seizoen;9;VVV-Venlo;c28;Pedro Ferreira;pfsnfno-0;2;1453;Competitieniveau;open;3;club;c28;VVV-Venlo
+naar het seizoen;9;VVV-Venlo;c28;Diogo Silva;p8o4raw-7;1;1396;Achterstallig spelersloon;open;3;vrij;;refusedRole
+naar het seizoen;9;Plymouth Argyle;c67;Ryan King;pvb4vfw-4;1;2730;Achterstallig spelersloon;open;3;vrij;;refusedRole
+naar het seizoen;9;Plymouth Argyle;c67;David Procházka;p1ablcte-11;1;2154;Achterstallig spelersloon;closed;0;club;c88;Kaiserslautern
+naar het seizoen;9;Plymouth Argyle;c67;Giovanni Greco;p1u5gdw4-1;1;1316;Degradatie;closed;0;club;c167;Bari
+naar het seizoen;9;Plymouth Argyle;c67;Tino Turner;pu76go0-0;2;1169;;;0;club;c67;Plymouth Argyle
+naar het seizoen;9;Plymouth Argyle;c67;Tom Martin;p28pmr2-6;1;1179;Achterstallig spelersloon;open;3;vrij;;refusedRole
+naar het seizoen;9;Plymouth Argyle;c67;George Wood;pxo5ccb-3;1;99;Te weinig minuten;closed;3;extern;extCHN;extCHN
+naar het seizoen;9;Cádiz;c131;Antoine Abubakar;p18iqkqb-1;2;7677;;;0;club;c131;Cádiz
+naar het seizoen;9;Cádiz;c131;Ibrahim Guerin;pvsdoq4-1;2;3774;Achterstallig spelersloon;closed;0;club;c131;Cádiz
+naar het seizoen;9;Cádiz;c131;Orlando Carrasquilla;p1kwy7a7-2;1;1185;Te weinig minuten;open;3;vrij;;refusedRole
+naar het seizoen;9;Cádiz;c131;Lander Coppens;p639yyg-7;2;954;;;2;club;c131;Cádiz
+naar het seizoen;9;Cádiz;c131;Jelle Mertens;pg8znb-5;1;903;Te weinig minuten;closed;3;club;c212;Standard
+naar het seizoen;9;Cádiz;c131;Mees Wolters;p1ue5kjf-3;1;2389;;;0;club;c24;De Graafschap
+naar het seizoen;9;Cádiz;c131;Óscar Zubimendi;p1b4i2b-3;2;835;Te weinig minuten;open;3;club;c131;Cádiz
+naar het seizoen;9;Cádiz;c131;Fábio Matos;pgznye3-1;2;762;Te weinig minuten;open;3;club;c131;Cádiz
+na het seizoen;10;Plymouth Argyle;c67;Tino Turner;pu76go0-0;2;1153;;;0;vrij;;insolvent
+na het seizoen;10;Cádiz;c131;Antoine Abubakar;p18iqkqb-1;1;7677;Degradatie;closed;0;club;c172;Monaco
+na het seizoen;10;Cádiz;c131;Ibrahim Guerin;pvsdoq4-1;1;3321;Degradatie;open;0;vrij;;insolvent
+na het seizoen;10;Cádiz;c131;Lander Coppens;p639yyg-7;1;840;;;0;vrij;;insolvent
+na het seizoen;10;Cádiz;c131;Óscar Zubimendi;p1b4i2b-3;1;735;Te weinig minuten;open;0;vrij;;insolvent
+na het seizoen;10;Cádiz;c131;Fábio Matos;pgznye3-1;1;671;Te weinig minuten;open;3;vrij;;insolvent

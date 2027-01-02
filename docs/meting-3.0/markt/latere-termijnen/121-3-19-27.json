@@ -1,0 +1,1059 @@
+{
+  "seed": 23901,
+  "old": "99e825dc4a1599e30c8ef087c4d000fc438ed255fb026dde808d7e570f447510",
+  "round": "9f1c13a1e6077636f4cc4280899e8bb8cceef94e11d8c72eefa02475a6773f42",
+  "former": "b6b05c69d69584e66a85f1b50f3f4b557da9b71671e352a49b94d27c5b634cca",
+  "current": "bfdff603f3bcda180375f73ce0d87e614e03093537ad997115d74a2d15517743",
+  "checks": [
+    [
+      19,
+      "2a82ec47bcbbff79d7186673d0d045ece9adfd66f31af208287db9942cd9a51f"
+    ],
+    [
+      27,
+      "e4fd722fcd59c05000032c44dbd3ad6db10a0be81780b8469462f96144311697"
+    ]
+  ],
+  "year": 3,
+  "first": 19,
+  "day": 27,
+  "calls": 2502,
+  "finite": 2502,
+  "later": 65,
+  "positive": 1,
+  "lower": 0,
+  "clubs": 3,
+  "key": "b35b57ecabc50761a3bef71125a5c4258bad50f715170d91d27038d8cb4d4662",
+  "affected": [
+    {
+      "day": 20,
+      "club": "Getafe",
+      "id": "c120",
+      "player": "ppmquc9-9",
+      "name": "Hussein Kareem",
+      "price": 190000,
+      "now": 190000,
+      "sign": 2000,
+      "salary": 934,
+      "years": 2,
+      "ending": 4,
+      "later": 0,
+      "opening": 347133,
+      "cost": 283532,
+      "oldRisk": 183,
+      "newRisk": 234964,
+      "oldGrade": -2.4535111814857307,
+      "newGrade": -2.8166924543364713,
+      "warning": "De betaling op dag 1 van seizoen 4 is niet volledig gedekt.",
+      "bills": [
+        {
+          "year": 4,
+          "day": 1,
+          "player": "João Pires",
+          "recipient": "Auxerre",
+          "amount": 556000
+        }
+      ],
+      "before": [
+        {
+          "year": 3,
+          "opening": null,
+          "closing": 445831
+        },
+        {
+          "year": 4,
+          "opening": -112169,
+          "closing": 1042437
+        },
+        {
+          "year": 5,
+          "opening": 1040437,
+          "closing": 3772151
+        },
+        {
+          "year": 6,
+          "opening": 3770151,
+          "closing": 6518349
+        }
+      ],
+      "rows": [
+        {
+          "year": 3,
+          "opening": null,
+          "prior": 0,
+          "closing": 210867,
+          "pay": 2674494,
+          "fixed": 446040,
+          "instalments": 0,
+          "income": 2354642
+        },
+        {
+          "year": 4,
+          "opening": -347133,
+          "prior": 347133,
+          "closing": 758905,
+          "pay": 1750268,
+          "fixed": 462944,
+          "instalments": 556000,
+          "income": 3317250
+        },
+        {
+          "year": 5,
+          "opening": 756905,
+          "prior": 0,
+          "closing": 3488619,
+          "pay": 124592,
+          "fixed": 462944,
+          "instalments": 0,
+          "income": 3317250
+        },
+        {
+          "year": 6,
+          "opening": 3486619,
+          "prior": 0,
+          "closing": 6234817,
+          "pay": 108108,
+          "fixed": 462944,
+          "instalments": 0,
+          "income": 3317250
+        }
+      ]
+    },
+    {
+      "day": 20,
+      "club": "Wolves",
+      "id": "c51",
+      "player": "p1cgnnb3-7",
+      "name": "Willian Estupiñán",
+      "price": 1190000,
+      "now": 1190000,
+      "sign": 8000,
+      "salary": 3007,
+      "years": 3,
+      "ending": 5,
+      "later": 0,
+      "opening": 100659,
+      "cost": 1649050,
+      "oldRisk": 47929,
+      "newRisk": 100659,
+      "oldGrade": -0.7060299428611372,
+      "newGrade": -0.7250652197629361,
+      "warning": "De betaling op dag 1 van seizoen 4 is niet volledig gedekt.",
+      "bills": [
+        {
+          "year": 4,
+          "day": 1,
+          "player": "Josh Ellis",
+          "recipient": "Manchester United",
+          "amount": 5287000
+        }
+      ],
+      "before": [
+        {
+          "year": 3,
+          "opening": null,
+          "closing": 6525663
+        },
+        {
+          "year": 4,
+          "opening": 1236663,
+          "closing": 2920902
+        },
+        {
+          "year": 5,
+          "opening": 2918902,
+          "closing": 5735597
+        },
+        {
+          "year": 6,
+          "opening": 5733597,
+          "closing": 10928460
+        },
+        {
+          "year": 7,
+          "opening": 10926460,
+          "closing": 16330987
+        }
+      ],
+      "rows": [
+        {
+          "year": 3,
+          "opening": null,
+          "prior": 0,
+          "closing": 5188341,
+          "pay": 4527278,
+          "fixed": 827599,
+          "instalments": 0,
+          "income": 4476828
+        },
+        {
+          "year": 4,
+          "opening": -100659,
+          "prior": 100659,
+          "closing": 1427216,
+          "pay": 3876652,
+          "fixed": 845330,
+          "instalments": 5287000,
+          "income": 6247857
+        },
+        {
+          "year": 5,
+          "opening": 1425216,
+          "prior": 0,
+          "closing": 4085547,
+          "pay": 2744196,
+          "fixed": 845330,
+          "instalments": 0,
+          "income": 6247857
+        },
+        {
+          "year": 6,
+          "opening": 4083547,
+          "prior": 0,
+          "closing": 9278410,
+          "pay": 209664,
+          "fixed": 845330,
+          "instalments": 0,
+          "income": 6247857
+        },
+        {
+          "year": 7,
+          "opening": 9276410,
+          "prior": 0,
+          "closing": 14680937,
+          "pay": 0,
+          "fixed": 845330,
+          "instalments": 0,
+          "income": 6247857
+        }
+      ]
+    },
+    {
+      "day": 20,
+      "club": "Wolves",
+      "id": "c51",
+      "player": "puyelpn-0",
+      "name": "Robin Fischer",
+      "price": 1604000,
+      "now": 1604000,
+      "sign": 5000,
+      "salary": 4036,
+      "years": 2,
+      "ending": 4,
+      "later": 0,
+      "opening": 558993,
+      "cost": 2004528,
+      "oldRisk": 555342,
+      "newRisk": 558993,
+      "oldGrade": -2.2400115701220376,
+      "newGrade": -2.2411970273175577,
+      "warning": "De betaling op dag 1 van seizoen 4 is niet volledig gedekt.",
+      "bills": [
+        {
+          "year": 4,
+          "day": 1,
+          "player": "Josh Ellis",
+          "recipient": "Manchester United",
+          "amount": 5287000
+        }
+      ],
+      "before": [
+        {
+          "year": 3,
+          "opening": null,
+          "closing": 6525663
+        },
+        {
+          "year": 4,
+          "opening": 1236663,
+          "closing": 2920902
+        },
+        {
+          "year": 5,
+          "opening": 2918902,
+          "closing": 5735597
+        },
+        {
+          "year": 6,
+          "opening": 5733597,
+          "closing": 10928460
+        },
+        {
+          "year": 7,
+          "opening": 10926460,
+          "closing": 16330987
+        }
+      ],
+      "rows": [
+        {
+          "year": 3,
+          "opening": null,
+          "prior": 0,
+          "closing": 4730007,
+          "pay": 4574612,
+          "fixed": 827599,
+          "instalments": 0,
+          "income": 4476828
+        },
+        {
+          "year": 4,
+          "opening": -558993,
+          "prior": 558993,
+          "closing": 915374,
+          "pay": 3930160,
+          "fixed": 845330,
+          "instalments": 5287000,
+          "income": 6247857
+        },
+        {
+          "year": 5,
+          "opening": 913374,
+          "prior": 0,
+          "closing": 3730069,
+          "pay": 2587832,
+          "fixed": 845330,
+          "instalments": 0,
+          "income": 6247857
+        },
+        {
+          "year": 6,
+          "opening": 3728069,
+          "prior": 0,
+          "closing": 8922932,
+          "pay": 209664,
+          "fixed": 845330,
+          "instalments": 0,
+          "income": 6247857
+        },
+        {
+          "year": 7,
+          "opening": 8920932,
+          "prior": 0,
+          "closing": 14325459,
+          "pay": 0,
+          "fixed": 845330,
+          "instalments": 0,
+          "income": 6247857
+        }
+      ]
+    },
+    {
+      "day": 20,
+      "club": "Wolves",
+      "id": "c51",
+      "player": "psqhs5v-8",
+      "name": "Julian Werner",
+      "price": 1346000,
+      "now": 1346000,
+      "sign": 9000,
+      "salary": 2810,
+      "years": 4,
+      "ending": 6,
+      "later": 0,
+      "opening": 248597,
+      "cost": 1922620,
+      "oldRisk": 186951,
+      "newRisk": 248597,
+      "oldGrade": -1.402348527489095,
+      "newGrade": -1.4216666375899907,
+      "warning": "De betaling op dag 1 van seizoen 4 is niet volledig gedekt.",
+      "bills": [
+        {
+          "year": 4,
+          "day": 1,
+          "player": "Josh Ellis",
+          "recipient": "Manchester United",
+          "amount": 5287000
+        }
+      ],
+      "before": [
+        {
+          "year": 3,
+          "opening": null,
+          "closing": 6525663
+        },
+        {
+          "year": 4,
+          "opening": 1236663,
+          "closing": 2920902
+        },
+        {
+          "year": 5,
+          "opening": 2918902,
+          "closing": 5735597
+        },
+        {
+          "year": 6,
+          "opening": 5733597,
+          "closing": 10928460
+        },
+        {
+          "year": 7,
+          "opening": 10926460,
+          "closing": 16330987
+        }
+      ],
+      "rows": [
+        {
+          "year": 3,
+          "opening": null,
+          "prior": 0,
+          "closing": 5040403,
+          "pay": 4518216,
+          "fixed": 827599,
+          "instalments": 0,
+          "income": 4476828
+        },
+        {
+          "year": 4,
+          "opening": -248597,
+          "prior": 248597,
+          "closing": 1289522,
+          "pay": 3866408,
+          "fixed": 845330,
+          "instalments": 5287000,
+          "income": 6247857
+        },
+        {
+          "year": 5,
+          "opening": 1287522,
+          "prior": 0,
+          "closing": 3958097,
+          "pay": 2733952,
+          "fixed": 845330,
+          "instalments": 0,
+          "income": 6247857
+        },
+        {
+          "year": 6,
+          "opening": 3956097,
+          "prior": 0,
+          "closing": 9004840,
+          "pay": 355784,
+          "fixed": 845330,
+          "instalments": 0,
+          "income": 6247857
+        },
+        {
+          "year": 7,
+          "opening": 9002840,
+          "prior": 0,
+          "closing": 14407367,
+          "pay": 0,
+          "fixed": 845330,
+          "instalments": 0,
+          "income": 6247857
+        }
+      ]
+    },
+    {
+      "day": 20,
+      "club": "Wolves",
+      "id": "c51",
+      "player": "p97ekpx-0",
+      "name": "Luiz Rodrigues",
+      "price": 1542000,
+      "now": 1542000,
+      "sign": 8000,
+      "salary": 2919,
+      "years": 4,
+      "ending": 6,
+      "later": 0,
+      "opening": 448611,
+      "cost": 2139638,
+      "oldRisk": 362962,
+      "newRisk": 448611,
+      "oldGrade": -0.9689039956410272,
+      "newGrade": -0.9939154451870771,
+      "warning": "De betaling op dag 1 van seizoen 4 is niet volledig gedekt.",
+      "bills": [
+        {
+          "year": 4,
+          "day": 1,
+          "player": "Josh Ellis",
+          "recipient": "Manchester United",
+          "amount": 5287000
+        }
+      ],
+      "before": [
+        {
+          "year": 3,
+          "opening": null,
+          "closing": 6525663
+        },
+        {
+          "year": 4,
+          "opening": 1236663,
+          "closing": 2920902
+        },
+        {
+          "year": 5,
+          "opening": 2918902,
+          "closing": 5735597
+        },
+        {
+          "year": 6,
+          "opening": 5733597,
+          "closing": 10928460
+        },
+        {
+          "year": 7,
+          "opening": 10926460,
+          "closing": 16330987
+        }
+      ],
+      "rows": [
+        {
+          "year": 3,
+          "opening": null,
+          "prior": 0,
+          "closing": 4840389,
+          "pay": 4523230,
+          "fixed": 827599,
+          "instalments": 0,
+          "income": 4476828
+        },
+        {
+          "year": 4,
+          "opening": -448611,
+          "prior": 448611,
+          "closing": 1083840,
+          "pay": 3872076,
+          "fixed": 845330,
+          "instalments": 5287000,
+          "income": 6247857
+        },
+        {
+          "year": 5,
+          "opening": 1081840,
+          "prior": 0,
+          "closing": 3746747,
+          "pay": 2739620,
+          "fixed": 845330,
+          "instalments": 0,
+          "income": 6247857
+        },
+        {
+          "year": 6,
+          "opening": 3744747,
+          "prior": 0,
+          "closing": 8787822,
+          "pay": 361452,
+          "fixed": 845330,
+          "instalments": 0,
+          "income": 6247857
+        },
+        {
+          "year": 7,
+          "opening": 8785822,
+          "prior": 0,
+          "closing": 14190349,
+          "pay": 0,
+          "fixed": 845330,
+          "instalments": 0,
+          "income": 6247857
+        }
+      ]
+    },
+    {
+      "day": 20,
+      "club": "Wolves",
+      "id": "c51",
+      "player": "p1y36zzk-2",
+      "name": "Gustav Lindberg",
+      "price": 1641000,
+      "now": 1641000,
+      "sign": 10000,
+      "salary": 3338,
+      "years": 4,
+      "ending": 6,
+      "later": 0,
+      "opening": 568885,
+      "cost": 2325276,
+      "oldRisk": 535581,
+      "newRisk": 568885,
+      "oldGrade": -0.8986082950105634,
+      "newGrade": -0.9078428479014042,
+      "warning": "De betaling op dag 1 van seizoen 4 is niet volledig gedekt.",
+      "bills": [
+        {
+          "year": 4,
+          "day": 1,
+          "player": "Josh Ellis",
+          "recipient": "Manchester United",
+          "amount": 5287000
+        }
+      ],
+      "before": [
+        {
+          "year": 3,
+          "opening": null,
+          "closing": 6525663
+        },
+        {
+          "year": 4,
+          "opening": 1236663,
+          "closing": 2920902
+        },
+        {
+          "year": 5,
+          "opening": 2918902,
+          "closing": 5735597
+        },
+        {
+          "year": 6,
+          "opening": 5733597,
+          "closing": 10928460
+        },
+        {
+          "year": 7,
+          "opening": 10926460,
+          "closing": 16330987
+        }
+      ],
+      "rows": [
+        {
+          "year": 3,
+          "opening": null,
+          "prior": 0,
+          "closing": 4720115,
+          "pay": 4542504,
+          "fixed": 827599,
+          "instalments": 0,
+          "income": 4476828
+        },
+        {
+          "year": 4,
+          "opening": -568885,
+          "prior": 568885,
+          "closing": 941778,
+          "pay": 3893864,
+          "fixed": 845330,
+          "instalments": 5287000,
+          "income": 6247857
+        },
+        {
+          "year": 5,
+          "opening": 939778,
+          "prior": 0,
+          "closing": 3582897,
+          "pay": 2761408,
+          "fixed": 845330,
+          "instalments": 0,
+          "income": 6247857
+        },
+        {
+          "year": 6,
+          "opening": 3580897,
+          "prior": 0,
+          "closing": 8602184,
+          "pay": 383240,
+          "fixed": 845330,
+          "instalments": 0,
+          "income": 6247857
+        },
+        {
+          "year": 7,
+          "opening": 8600184,
+          "prior": 0,
+          "closing": 14004711,
+          "pay": 0,
+          "fixed": 845330,
+          "instalments": 0,
+          "income": 6247857
+        }
+      ]
+    },
+    {
+      "day": 20,
+      "club": "Wolves",
+      "id": "c51",
+      "player": "p1bq2ojc-0",
+      "name": "Lennart Krüger",
+      "price": 1182000,
+      "now": 1182000,
+      "sign": 6000,
+      "salary": 2298,
+      "years": 4,
+      "ending": 6,
+      "later": 0,
+      "opening": 58045,
+      "cost": 1652196,
+      "oldRisk": 0,
+      "newRisk": 58045,
+      "oldGrade": -0.04960376067755412,
+      "newGrade": -0.06923518148575347,
+      "warning": "De betaling op dag 1 van seizoen 4 is niet volledig gedekt.",
+      "bills": [
+        {
+          "year": 4,
+          "day": 1,
+          "player": "Josh Ellis",
+          "recipient": "Manchester United",
+          "amount": 5287000
+        }
+      ],
+      "before": [
+        {
+          "year": 3,
+          "opening": null,
+          "closing": 6525663
+        },
+        {
+          "year": 4,
+          "opening": 1236663,
+          "closing": 2920902
+        },
+        {
+          "year": 5,
+          "opening": 2918902,
+          "closing": 5735597
+        },
+        {
+          "year": 6,
+          "opening": 5733597,
+          "closing": 10928460
+        },
+        {
+          "year": 7,
+          "opening": 10926460,
+          "closing": 16330987
+        }
+      ],
+      "rows": [
+        {
+          "year": 3,
+          "opening": null,
+          "prior": 0,
+          "closing": 5230955,
+          "pay": 4494664,
+          "fixed": 827599,
+          "instalments": 0,
+          "income": 4476828
+        },
+        {
+          "year": 4,
+          "opening": -58045,
+          "prior": 58045,
+          "closing": 1506698,
+          "pay": 3839784,
+          "fixed": 845330,
+          "instalments": 5287000,
+          "income": 6247857
+        },
+        {
+          "year": 5,
+          "opening": 1504698,
+          "prior": 0,
+          "closing": 4201897,
+          "pay": 2707328,
+          "fixed": 845330,
+          "instalments": 0,
+          "income": 6247857
+        },
+        {
+          "year": 6,
+          "opening": 4199897,
+          "prior": 0,
+          "closing": 9275264,
+          "pay": 329160,
+          "fixed": 845330,
+          "instalments": 0,
+          "income": 6247857
+        },
+        {
+          "year": 7,
+          "opening": 9273264,
+          "prior": 0,
+          "closing": 14677791,
+          "pay": 0,
+          "fixed": 845330,
+          "instalments": 0,
+          "income": 6247857
+        }
+      ]
+    },
+    {
+      "day": 20,
+      "club": "Wolves",
+      "id": "c51",
+      "player": "pmnl13r-10",
+      "name": "Clément Robert",
+      "price": 2079000,
+      "now": 2079000,
+      "sign": 11000,
+      "salary": 4202,
+      "years": 4,
+      "ending": 6,
+      "later": 0,
+      "opening": 1047629,
+      "cost": 2938804,
+      "oldRisk": 1028696,
+      "newRisk": 1047629,
+      "oldGrade": 0.7097772476825197,
+      "newGrade": 0.7052798814932526,
+      "warning": "De betaling op dag 1 van seizoen 4 is niet volledig gedekt.",
+      "bills": [
+        {
+          "year": 4,
+          "day": 1,
+          "player": "Josh Ellis",
+          "recipient": "Manchester United",
+          "amount": 5287000
+        }
+      ],
+      "before": [
+        {
+          "year": 3,
+          "opening": null,
+          "closing": 6525663
+        },
+        {
+          "year": 4,
+          "opening": 1236663,
+          "closing": 2920902
+        },
+        {
+          "year": 5,
+          "opening": 2918902,
+          "closing": 5735597
+        },
+        {
+          "year": 6,
+          "opening": 5733597,
+          "closing": 10928460
+        },
+        {
+          "year": 7,
+          "opening": 10926460,
+          "closing": 16330987
+        }
+      ],
+      "rows": [
+        {
+          "year": 3,
+          "opening": null,
+          "prior": 0,
+          "closing": 4241371,
+          "pay": 4582248,
+          "fixed": 827599,
+          "instalments": 0,
+          "income": 4476828
+        },
+        {
+          "year": 4,
+          "opening": -1047629,
+          "prior": 1047629,
+          "closing": 418106,
+          "pay": 3938792,
+          "fixed": 845330,
+          "instalments": 5287000,
+          "income": 6247857
+        },
+        {
+          "year": 5,
+          "opening": 416106,
+          "prior": 0,
+          "closing": 3014297,
+          "pay": 2806336,
+          "fixed": 845330,
+          "instalments": 0,
+          "income": 6247857
+        },
+        {
+          "year": 6,
+          "opening": 3012297,
+          "prior": 0,
+          "closing": 7988656,
+          "pay": 428168,
+          "fixed": 845330,
+          "instalments": 0,
+          "income": 6247857
+        },
+        {
+          "year": 7,
+          "opening": 7986656,
+          "prior": 0,
+          "closing": 13391183,
+          "pay": 0,
+          "fixed": 845330,
+          "instalments": 0,
+          "income": 6247857
+        }
+      ]
+    },
+    {
+      "day": 21,
+      "club": "Getafe",
+      "id": "c120",
+      "player": "ppmquc9-9",
+      "name": "Hussein Kareem",
+      "price": 190000,
+      "now": 190000,
+      "sign": 2000,
+      "salary": 921,
+      "years": 2,
+      "ending": 4,
+      "later": 0,
+      "opening": 346228,
+      "cost": 281951,
+      "oldRisk": 0,
+      "newRisk": 234059,
+      "oldGrade": -2.4180668385135937,
+      "newGrade": -2.7773594186011192,
+      "warning": "De betaling op dag 1 van seizoen 4 is niet volledig gedekt.",
+      "bills": [
+        {
+          "year": 4,
+          "day": 1,
+          "player": "João Pires",
+          "recipient": "Auxerre",
+          "amount": 556000
+        }
+      ],
+      "before": [
+        {
+          "year": 3,
+          "opening": null,
+          "closing": 445831
+        },
+        {
+          "year": 4,
+          "opening": -112169,
+          "closing": 1042437
+        },
+        {
+          "year": 5,
+          "opening": 1040437,
+          "closing": 3772151
+        },
+        {
+          "year": 6,
+          "opening": 3770151,
+          "closing": 6518349
+        }
+      ],
+      "rows": [
+        {
+          "year": 3,
+          "opening": null,
+          "prior": 0,
+          "closing": 211772,
+          "pay": 2617599,
+          "fixed": 443059,
+          "instalments": 0,
+          "income": 2293594
+        },
+        {
+          "year": 4,
+          "opening": -346228,
+          "prior": 346228,
+          "closing": 760486,
+          "pay": 1749592,
+          "fixed": 462944,
+          "instalments": 556000,
+          "income": 3317250
+        },
+        {
+          "year": 5,
+          "opening": 758486,
+          "prior": 0,
+          "closing": 3490200,
+          "pay": 124592,
+          "fixed": 462944,
+          "instalments": 0,
+          "income": 3317250
+        },
+        {
+          "year": 6,
+          "opening": 3488200,
+          "prior": 0,
+          "closing": 6236398,
+          "pay": 108108,
+          "fixed": 462944,
+          "instalments": 0,
+          "income": 3317250
+        }
+      ]
+    },
+    {
+      "day": 23,
+      "club": "Verona",
+      "id": "c158",
+      "player": "p1bhb9h7-1",
+      "name": "Jonas Michiels",
+      "price": 654000,
+      "now": 654000,
+      "sign": 5000,
+      "salary": 3986,
+      "years": 1,
+      "ending": 3,
+      "later": 404706,
+      "opening": 404706,
+      "cost": 838370,
+      "oldRisk": 165327,
+      "newRisk": 404706,
+      "oldGrade": -2.95537477462174,
+      "newGrade": -3.239404270494923,
+      "warning": "De betaling op dag 1 van seizoen 4 is niet volledig gedekt.",
+      "bills": [
+        {
+          "year": 4,
+          "day": 1,
+          "player": "Felix Kaiser",
+          "recipient": "Kaiserslautern",
+          "amount": 780000
+        }
+      ],
+      "before": [
+        {
+          "year": 3,
+          "opening": null,
+          "closing": 1215664
+        },
+        {
+          "year": 4,
+          "opening": 433664,
+          "closing": 1102973
+        },
+        {
+          "year": 5,
+          "opening": 1100973,
+          "closing": 2930766
+        }
+      ],
+      "rows": [
+        {
+          "year": 3,
+          "opening": null,
+          "prior": 0,
+          "closing": 377294,
+          "pay": 2377388,
+          "fixed": 524817,
+          "instalments": 0,
+          "income": 2522208
+        },
+        {
+          "year": 4,
+          "opening": -404706,
+          "prior": 0,
+          "closing": 264603,
+          "pay": 2299908,
+          "fixed": 544817,
+          "instalments": 780000,
+          "income": 3512034
+        },
+        {
+          "year": 5,
+          "opening": 262603,
+          "prior": 0,
+          "closing": 2092396,
+          "pay": 1139424,
+          "fixed": 544817,
+          "instalments": 0,
+          "income": 3512034
+        }
+      ]
+    }
+  ]
+}

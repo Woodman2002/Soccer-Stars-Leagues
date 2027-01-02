@@ -1,0 +1,380 @@
+{
+  "hash": "f134624df9859abc685e85c6992881aad81cbcd0727b0012cdc479d2d25cb631",
+  "seed": 23901,
+  "clubs": 272,
+  "program": 256,
+  "series": {
+    "reputatie eigen club": {
+      "clubs": 256,
+      "pressure": 0,
+      "order": 0,
+      "selection": 0,
+      "strength": 0,
+      "rating": 0,
+      "stronger": 0,
+      "maxDiff": 0
+    },
+    "reputatie tegenstander": {
+      "clubs": 256,
+      "pressure": 0,
+      "order": 0,
+      "selection": 0,
+      "strength": 0,
+      "rating": 0,
+      "stronger": 0,
+      "maxDiff": 0
+    },
+    "clubnaam": {
+      "clubs": 256,
+      "pressure": 0,
+      "order": 0,
+      "selection": 0,
+      "strength": 0,
+      "rating": 0,
+      "stronger": 0,
+      "maxDiff": 0
+    },
+    "afkorting": {
+      "clubs": 256,
+      "pressure": 0,
+      "order": 0,
+      "selection": 0,
+      "strength": 0,
+      "rating": 0,
+      "stronger": 0,
+      "maxDiff": 0
+    },
+    "basislabel": {
+      "clubs": 256,
+      "pressure": 0,
+      "order": 0,
+      "selection": 0,
+      "strength": 0,
+      "rating": 0,
+      "stronger": 0,
+      "maxDiff": 0
+    },
+    "ongeslagen": {
+      "clubs": 256,
+      "pressure": 0,
+      "order": 0,
+      "selection": 0,
+      "strength": 0,
+      "rating": 0,
+      "stronger": 0,
+      "maxDiff": 0
+    },
+    "titels": {
+      "clubs": 256,
+      "pressure": 0,
+      "order": 0,
+      "selection": 0,
+      "strength": 0,
+      "rating": 0,
+      "stronger": 0,
+      "maxDiff": 0
+    },
+    "history": {
+      "clubs": 256,
+      "pressure": 0,
+      "order": 0,
+      "selection": 0,
+      "strength": 0,
+      "rating": 0,
+      "stronger": 0,
+      "maxDiff": 0
+    },
+    "sport": {
+      "clubs": 256,
+      "pressure": 0,
+      "order": 0,
+      "selection": 0,
+      "strength": 0,
+      "rating": 0,
+      "stronger": 0,
+      "maxDiff": 0
+    },
+    "world": {
+      "clubs": 256,
+      "pressure": 0,
+      "order": 0,
+      "selection": 0,
+      "strength": 0,
+      "rating": 0,
+      "stronger": 0,
+      "maxDiff": 0
+    },
+    "archief": {
+      "clubs": 256,
+      "pressure": 0,
+      "order": 0,
+      "selection": 0,
+      "strength": 0,
+      "rating": 0,
+      "stronger": 0,
+      "maxDiff": 0
+    },
+    "oud niveau": {
+      "clubs": 256,
+      "pressure": 0,
+      "order": 0,
+      "selection": 0,
+      "strength": 0,
+      "rating": 0,
+      "stronger": 0,
+      "maxDiff": 0
+    },
+    "verborgen selectie": {
+      "clubs": 256,
+      "pressure": 0,
+      "order": 0,
+      "selection": 0,
+      "strength": 0,
+      "rating": 0,
+      "stronger": 0,
+      "maxDiff": 0
+    },
+    "reserves omgewisseld": {
+      "clubs": 256,
+      "pressure": 0,
+      "order": 0,
+      "selection": 0,
+      "strength": 0,
+      "rating": 0,
+      "stronger": 0,
+      "maxDiff": 0
+    },
+    "rotatie en reputatie": {
+      "clubs": 256,
+      "pressure": 0,
+      "order": 0,
+      "selection": 0,
+      "strength": 0,
+      "rating": 0,
+      "stronger": 0,
+      "maxDiff": 0
+    },
+    "lager en hoger tegenpeil": {
+      "clubs": 256,
+      "pressure": 256,
+      "order": 18,
+      "selection": 18,
+      "strength": 18,
+      "rating": 13,
+      "stronger": 17,
+      "maxDiff": 2.799999999999997,
+      "example": {
+        "ref": {
+          "id": "c212",
+          "name": "Standard",
+          "rival": "Beerschot",
+          "fixture": "f1652",
+          "pressure": -0.19550001910328868,
+          "five": [
+            "pccy0py-2",
+            "pcwx83w-4",
+            "pcmxmex-3",
+            "pe0vmvs-8",
+            "pc2yf0z-1"
+          ],
+          "strength": 62.3,
+          "rating": 65.4
+        },
+        "trial": {
+          "id": "c212",
+          "name": "Standard",
+          "rival": "Beerschot",
+          "fixture": "f1652",
+          "pressure": -0.5205000191032888,
+          "five": [
+            "pccy0py-2",
+            "pcwx83w-4",
+            "pbsytc0-0",
+            "pcmxmex-3",
+            "pc2yf0z-1"
+          ],
+          "strength": 65.1,
+          "rating": 65.8
+        }
+      }
+    },
+    "rotatie": {
+      "clubs": 256,
+      "pressure": 0,
+      "order": 243,
+      "selection": 243,
+      "strength": 238,
+      "rating": 243,
+      "stronger": 24,
+      "maxDiff": 6,
+      "example": {
+        "ref": {
+          "id": "c98",
+          "name": "Dynamo Dresden",
+          "rival": "Fortuna Düsseldorf",
+          "fixture": "f854",
+          "pressure": 0.3725463881790638,
+          "five": [
+            "p1vngddm-4",
+            "p1uthkap-1",
+            "p1ujhylq-0",
+            "p1tzir7s-2",
+            "p1u9icwr-3"
+          ],
+          "strength": 62.5,
+          "rating": 60
+        },
+        "trial": {
+          "id": "c98",
+          "name": "Dynamo Dresden",
+          "rival": "Fortuna Düsseldorf",
+          "fixture": "f854",
+          "pressure": 0.3725463881790638,
+          "five": [
+            "p1vdgron-7",
+            "p1tzir7s-2",
+            "p1slkqqx-9",
+            "pkzdxr7-10",
+            "p1u9icwr-3"
+          ],
+          "strength": 56.5,
+          "rating": 56.8
+        }
+      }
+    },
+    "eerdere resultaten trainer": {
+      "clubs": 256,
+      "pressure": 0,
+      "order": 0,
+      "selection": 0,
+      "strength": 0,
+      "rating": 0,
+      "stronger": 0,
+      "maxDiff": 0
+    },
+    "dagselectie als bron advies": {
+      "clubs": 256,
+      "pressure": 0,
+      "order": 0,
+      "selection": 0,
+      "strength": 0,
+      "rating": 0,
+      "stronger": 0,
+      "maxDiff": 0
+    },
+    "herziening zonder ingreep": {
+      "clubs": 256,
+      "pressure": 242,
+      "order": 1,
+      "selection": 1,
+      "strength": 1,
+      "rating": 1,
+      "stronger": 0,
+      "maxDiff": 0.8000000000000043,
+      "example": {
+        "ref": {
+          "id": "c231",
+          "name": "Seraing",
+          "rival": "Knokke",
+          "fixture": "f1764",
+          "pressure": -0.19744292676448824,
+          "five": [
+            "p1s89hnx-6",
+            "p1roaa9z-4",
+            "p1r4b2w1-2",
+            "p1qkbvi3-0",
+            "p1qubh72-3"
+          ],
+          "strength": 50.1,
+          "rating": 48.6
+        },
+        "trial": {
+          "id": "c231",
+          "name": "Seraing",
+          "rival": "Knokke",
+          "fixture": "f1764",
+          "pressure": -0.15277626009782164,
+          "five": [
+            "p1r4b2w1-2",
+            "p1qubh72-3",
+            "p1roaa9z-4",
+            "p1qac9t4-1",
+            "p1qkbvi3-0"
+          ],
+          "strength": 49.3,
+          "rating": 48.8
+        }
+      }
+    }
+  },
+  "previous": "6a32d8df6e74ade5babf464f5b0cadea0fa64b0c917e781aae530d03ea9a77e1",
+  "duel": {
+    "id": "f58",
+    "clubs": [
+      "c45",
+      "c47"
+    ],
+    "variants": [
+      "naam",
+      "prestige",
+      "rang",
+      "verleden",
+      "reeks",
+      "titels",
+      "startniveau"
+    ],
+    "five": [
+      [
+        "pswxrx4-0",
+        "ptgwzb2-2",
+        "ptqwl01-3",
+        "pu0w6p0-4",
+        "pukve2y-6"
+      ],
+      [
+        "p116bteq-4",
+        "p11gbf3p-5",
+        "pzie78w-2",
+        "p102demu-0",
+        "pzsdsxv-3"
+      ]
+    ],
+    "public41": [
+      82,
+      79.8
+    ],
+    "field": [
+      80.3,
+      83.5
+    ],
+    "score": [
+      3,
+      4
+    ],
+    "actions": 37,
+    "quick": true
+  },
+  "draft": {
+    "a": {
+      "five": [
+        "p10cd0bt-1",
+        "p11gbf3p-5",
+        "pzsdsxv-3",
+        "p116bteq-4",
+        "pzie78w-2"
+      ],
+      "advice": -0.24853265316287682
+    },
+    "absent": "pzsdsxv-3",
+    "b": {
+      "five": [
+        "p10cd0bt-1",
+        "p11gbf3p-5",
+        "p102demu-0",
+        "p116bteq-4",
+        "pzie78w-2"
+      ],
+      "advice": -0.24853265316287682
+    }
+  }
+}

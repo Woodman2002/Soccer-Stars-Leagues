@@ -1,0 +1,113 @@
+{
+  "seed": 23901,
+  "date": [
+    5,
+    17
+  ],
+  "vacancies": 10,
+  "considered": 8,
+  "formerPlayers": 32,
+  "interviews": 256,
+  "affordable": 96,
+  "willing": 84,
+  "exHired": 0,
+  "totalHired": 3,
+  "cases": [
+    {
+      "club": "FC Volendam",
+      "applicants": 128,
+      "affordable": 0,
+      "accepted": 0,
+      "former": 32,
+      "quoted": 0,
+      "willing": 0,
+      "exHired": false,
+      "first": null,
+      "remaining": 0.532
+    },
+    {
+      "club": "Cagliari",
+      "applicants": 132,
+      "affordable": 132,
+      "accepted": 128,
+      "former": 32,
+      "quoted": 32,
+      "willing": 32,
+      "exHired": false,
+      "first": "Wannes Bogaert",
+      "remaining": 4786.768
+    },
+    {
+      "club": "Saint-Étienne",
+      "applicants": 127,
+      "affordable": 0,
+      "accepted": 0,
+      "former": 32,
+      "quoted": 0,
+      "willing": 0,
+      "exHired": false,
+      "first": null,
+      "remaining": 17.667
+    },
+    {
+      "club": "Union SG",
+      "applicants": 128,
+      "affordable": 128,
+      "accepted": 127,
+      "former": 32,
+      "quoted": 32,
+      "willing": 32,
+      "exHired": false,
+      "first": "Marco Giordano",
+      "remaining": 8058.265
+    },
+    {
+      "club": "La Louvière",
+      "applicants": 126,
+      "affordable": 126,
+      "accepted": 79,
+      "former": 32,
+      "quoted": 32,
+      "willing": 20,
+      "exHired": false,
+      "first": "Robin Richter",
+      "remaining": 106.772
+    },
+    {
+      "club": "Tubize",
+      "applicants": 125,
+      "affordable": 0,
+      "accepted": 0,
+      "former": 32,
+      "quoted": 0,
+      "willing": 0,
+      "exHired": false,
+      "first": null,
+      "remaining": 1.619
+    },
+    {
+      "club": "Knokke",
+      "applicants": 125,
+      "affordable": 0,
+      "accepted": 0,
+      "former": 32,
+      "quoted": 0,
+      "willing": 0,
+      "exHired": false,
+      "first": null,
+      "remaining": 0.5750000000000002
+    },
+    {
+      "club": "Oostende",
+      "applicants": 125,
+      "affordable": 0,
+      "accepted": 0,
+      "former": 32,
+      "quoted": 0,
+      "willing": 0,
+      "exHired": false,
+      "first": null,
+      "remaining": 0.554
+    }
+  ]
+}

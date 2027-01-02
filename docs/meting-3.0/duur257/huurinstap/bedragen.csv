@@ -1,0 +1,9 @@
+jaar,club,naam,land,aandeel,beoordeeld,laagste_euro,laagste_weekloon,vraagprijs_nul,speler,werkgever_na_speler,ook_huurder,licentie_en_budget,haalbaar,positieve_waardering,eerste_blokkade
+5,c19,FC Volendam,Nederland,0,1521,1000,0,0,106,97,97,0,0,0,Deze betaling overschrijdt de vrije kas onder toezicht.
+5,c19,FC Volendam,Nederland,0.5,1521,1000,8.5,0,106,92,92,0,0,0,Deze betaling overschrijdt de vrije kas onder toezicht.
+5,c19,FC Volendam,Nederland,0.75,1521,0,12.75,16,106,90,90,0,0,0,Deze betaling overschrijdt de vrije kas onder toezicht.
+5,c19,FC Volendam,Nederland,1,1521,0,17,72,106,88,88,0,0,0,Deze betaling overschrijdt de vrije kas onder toezicht.
+8,c11,Fortuna Sittard,Nederland,0,1555,0,0,12,881,837,837,12,11,11,Er dreigt een tekort bij de jaarafrekening.
+8,c11,Fortuna Sittard,Nederland,0.5,1555,0,8,84,881,837,837,0,0,0,Er dreigt een tekort bij de jaarafrekening.
+8,c11,Fortuna Sittard,Nederland,0.75,1555,0,12,170,881,837,837,0,0,0,Er dreigt een tekort bij de jaarafrekening.
+8,c11,Fortuna Sittard,Nederland,1,1555,0,16,277,881,835,835,0,0,0,Er dreigt een tekort bij de jaarafrekening.

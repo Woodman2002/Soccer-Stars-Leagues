@@ -4,10 +4,12 @@ const {btn,esc,crest,toast}=modUiShared;
 const {dateLabel}=modWorldCareer;
 const {cash}=modUiShared;
 const q=modWorldDeals,finance=modWorldCoachFinance;
-const row=(text,value,hint='')=>'<div class="item15"><span>'+esc(text)+(hint?'<small>'+esc(hint)+'</small>':'')+'</span><strong>'+esc(value)+'</strong></div>';
+const row=(text,value,hint='',tone='')=>'<div class="item15"><span>'+esc(text)+(hint?'<small>'+esc(hint)+'</small>':'')+'</span><strong'+(tone?' class="'+tone+'"':'')+'>'+esc(value)+'</strong></div>';
 const desc=text=>'<p class="muted">'+esc(text)+'</p>';
 const panel=(title,body)=>'<section class="panel cf34"><h2>'+esc(title)+'</h2>'+body+'</section>';
-const change=amount=>'<b class="'+(amount>0?'gain34':amount<0?'loss34':'')+'">'+(amount>0?'+':'')+cash(amount)+'</b>';
+const resultTone=amount=>amount>0?'gain34':amount<0?'loss34':'';
+const resultLine=(text,amount,hint)=>row(text,cash(amount),hint,resultTone(amount));
+const change=amount=>'<b class="'+resultTone(amount)+'">'+(amount>0?'+':'')+cash(amount)+'</b>';
 const stat=(key,amount)=>'<div><small>'+esc(key)+'</small>'+change(amount)+'</div>';
 function settlements(w){
  if(!w.private21?.settlementDue34)return [];
@@ -75,17 +77,17 @@ function shares(w){
  const offers=Object.values(w.teams).filter(t=>!t.pending22&&!t.insolvent22&&t.owner20!=='Ledenvereniging'&&!z?.portfolio?.[t.id]).flatMap(t=>{
   const v=q.ownerValue21(w,t);
   if(!v.max)return [];
-  return [{id:t.id,name:t.name,country:t.country,ask:Math.ceil(v.value/100*v.premium)}];
+  return [{id:t.id,name:t.name,country:t.country,ask:q.sharePrice49(v,t.board20,1,v.held)}];
  }).sort((a,b)=>a.ask-b.ask).slice(0,5);
  const cashNow=w.private21.cash;
  return panel('Mijn investeringen','<div class="private10"><div class="privateHead10"><span>GESCHATTE WAARDE</span><strong>Seizoen '+w.year+'</strong></div><b>'+cash(hold.value)+'</b><small>Op de bank · '+cash(cashNow)+'</small>'+
   '<div class="privateSplit10">'+stat('Gerealiseerd',pnl.realised)+stat('Ongerealiseerd',pnl.unrealised)+'</div></div>'+
-  row('Resterende kostprijs',cash(pnl.basis))+row('Dividend ontvangen',cash(hold.dividends))+row('Totaal resultaat',cash(hold.result),'Inclusief dividend en afgeschreven belangen')+
+  row('Resterende kostprijs',cash(pnl.basis))+row('Dividend ontvangen',cash(hold.dividends))+resultLine('Totaal resultaat',hold.result,'Inclusief dividend en afgeschreven belangen')+
   desc('Een waardestijging komt pas op je rekening bij verkoop. Bij faillissement kun je je hele inleg verliezen.')+
   '<div class="actions">'+btn('go15:Eigendom:Aandelen','Aandelenmarkt','primary')+btn('go15:Eigendom:Boekingen','Alle boekingen')+btn('go15:Trainer:Vermogen','Privérekening')+'</div>')+
   stakes+panel('Kleine belangen',desc('De laagste vraagprijzen voor 1% in een andere club. De verkoper ontvangt je geld. Het geeft je geen trainersbaan of toegang tot de clubkas.')+
    (offers.map(o=>btn('own21:show:'+o.id,'<span>'+esc(o.name)+'<small>'+esc(o.country)+' · '+(o.ask<=cashNow?'Binnen je saldo':'Nog '+cash(o.ask-cashNow)+' nodig')+'</small></span><strong>'+cash(o.ask)+'</strong>','item15')).join('')||desc('Geen nieuwe belangen beschikbaar.')));
 }
 function render(w,tab){return tab==='shares'?shares(w):money(w)}
-return {render,act,settlements};
+return {render,act,settlements,resultLine};
 })();

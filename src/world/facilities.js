@@ -28,19 +28,42 @@ function departmentCost(t,k,n,w=null,portion=1){
  const base=k==='medical'?2:Math.round(n*(.9+.38*n));
  return modWorldFinance.round9(weighted(w,t,k,m=>m<0?base*.6:m>0?base+2+n*n:base,portion));
 }
+// The annual tariff at the current building, this year's projected invoice
+// and the next accounting year's charge differ when work spans the summer.
+// Site accrual already contains past changes of level or ownership.
+function supportInvoice49(w,t,k){
+ const n=level(t,k),annual=departmentCost(t,k,n);
+ const b=job(t,k),rate49=b?.type==='upgrade'?departmentCost(t,k,b.level):annual;
+ const prior=t.site37?.accrual;
+ const elapsed=prior?.year===w.year?prior.values[k==='academy'?1:2]||0:0;
+ // Match the actual delivery journal. A single rounded fraction of the
+ // tariff difference can be one euro off when the staff also changed.
+ const invoice=(season,past)=>{
+  const base=departmentCost(t,k,n,season);
+  if(!b||b.type!=='upgrade')return round(base+past);
+  const served=modWorldDeals.portion11(season,b.finish-epoch16(season)/86400000);
+  if(served===1)return round(base+past);
+  const old=departmentCost(t,k,n,season,served);
+  const booked=departmentCost(t,k,b.level,season,served);
+  return round(departmentCost(t,k,b.level,season)+round(old-booked+past));
+ };
+ const before49=round(departmentCost(t,k,n,w)+elapsed);
+ const season49=invoice(w,elapsed),next49=invoice({year:w.year+1},0);
+ return {annual,season49,next49,rate49,committed49:round(season49-before49)}
+}
 function supportOffer(w,t,k,mode){
  if(!departments.includes(k)||![-1,0,1].includes(mode)||!t||w.custom||t.absent9?.includes(k))return null;
  const n=upgrades(t,k)+1;
  const previous=support(t,k),state={mode,previous,year:w.year,day:w.day};
- const next={...t,support35:{...t.support35,[k]:state}};
- const annual=departmentCost(next,k,n),extra=round(annual-departmentCost(t,k,n));
- const future=round(extra+committed(w,next,true)-committed(w,t,true));
- const change=modWorldFinance.round9(departmentCost(next,k,n,w)-departmentCost(t,k,n,w)+committed(w,next)-committed(w,t));
+ const next=previous===mode?t:{...t,support35:{...t.support35,[k]:state}};
+ const bill=supportInvoice49(w,next,k),extra=round(bill.annual-departmentCost(t,k,n));
+ const prior=previous===mode?bill:supportInvoice49(w,t,k);
+ const future=round(bill.rate49-prior.rate49),change=round(bill.season49-prior.season49);
  const reason=w.finished||w.day>=end16(w)||modWorldFinance.closed11(w,t)?'Seizoen afgesloten':
   t.insolvent22||t.pending22&&extra>=0&&!modWorldTraining.preparing42(w,t)||t.withdrawn22===w.year?'Club niet actief':
   previous===mode?'Huidige keuze':t.support35?.[k]?.year===w.year?'Volgend seizoen weer aanpasbaar':
   extra>0?modWorldLicence.permit11(w,t,'project',0,Math.max(extra,future)).reason:'';
- return {state,annual,extra,change,reason};
+ return {state,...bill,extra,change,reason};
 }
 function setSupport(w,t,k,mode){
  const offer=supportOffer(w,t,k,mode);
@@ -61,7 +84,7 @@ function reviewSupport(w,t){
   if(!high)continue;
   const priority=needs[k]+(hash([w.seed,w.year,t.id,k,'staf'].join('/'))%1000)/4000;
   const mode=free<=0||books.arrears||priority<.36?-1:
-   priority>.84&&high.annual<free*(.025+.055*b.risk)&&high.annual<books.income*.035?1:0;
+   priority>.84&&high.rate49<free*(.025+.055*b.risk)&&high.rate49<books.income*.035?1:0;
   setSupport(w,t,k,mode);
  }
 }
@@ -82,6 +105,9 @@ function initialiseGround(t){
  openSite(t,true);
 }
 // Club IDs in data/clubs order. Sources and estimates: docs/stadions-2.37.md
+// New club IDs are independent of founding counters and of their
+// predecessors' positions in the original stadium table.
+const additionalSeats={c900066:30311,c900067:25586,c900133:32490};
 const initialSeats=[
  35119,51117,55865,19478,30205,12650,23750,26400,10400,11026,22550,12000,13250,12080,4400,15000,15000,19000,3625,6984,4501,7500,14637,19200,12600,8301,21248,8500,8000,4100,4560,4200,10000,3600,
  60704,61000,61276,40022,37000,74244,62850,52264,31876,11307,17250,52769,25194,30445,37645,27782,62500,31750,48095,32609,32384,21944,34742,26804,32050,27359,30089,20867,32261,27000,33597,22200,12500,17000,
@@ -125,7 +151,7 @@ const maxSeats=150000;
 const seats=t=>t.site37?.seats??capacity[upgrades(t,'stand')];
 const jobs=t=>t.construction?(t.parallel37?[t.construction,t.parallel37]:[t.construction]):[];
 const job=(t,k)=>t.construction?.kind===k?t.construction:t.parallel37?.kind===k?t.parallel37:null;
-const available=t=>Math.max(t.commerce9?.remaining&&!t.commerce9.closed?t.commerce9.members:0,seats(t)-(job(t,'stand')?.blocked||0));
+const available=(t,blocked=job(t,'stand')?.blocked||0)=>Math.max(t.commerce9?.remaining&&!t.commerce9.closed?t.commerce9.members:0,seats(t)-blocked);
 const stamp=w=>epoch16(w)/86400000+w.day;
 const seen=(w,t)=>t.id===w.owner21?.active||t.id===w.club&&!w.unemployed20;
 function log(w,t,k,type,amount=0,previous=0,day=stamp(w)){
@@ -148,6 +174,25 @@ function expense(t,k,mode=t.site37?.mode||0,base=t.site37?.[k]?.base||0,conditio
 function recalc(t){
  t.facilities.maintenance=round(kinds.reduce((s,k)=>s+expense(t,k),0));
 }
+// A compressed week has either n or n+1 days. Each working date is
+// therefore an integer number of these parts, also on the older calendar.
+// Accumulate euro × time before rounding the one annual invoice.
+function serviceYear49(w){
+ const days=Math.floor(end16(w)/52);
+ return 52*days*(days+1);
+}
+function serviceParts49(w,annual,portion){
+ const ticks=serviceYear49(w)*portion;
+ // A caller can also supply a scenario fraction unrelated to a date.
+ const n=Math.round(ticks);
+ return Math.round(1000*annual)*(Math.abs(n-ticks)<=2*Number.EPSILON*serviceYear49(w)?n:ticks);
+}
+function maintenance49(w,t,portion=1,extra=0){
+ const a=t.site37?.accrual;
+ const prior=a?.year===w.year?a.values[0]:0;
+ const invoice=serviceParts49(w,t.facilities?.maintenance||0,portion);
+ return Math.round((invoice+Math.round(prior*1000*serviceYear49(w))+extra)/serviceYear49(w))/1000;
+}
 // Snapshot only the elapsed difference when a contract, level or policy
 // changes. Yesterday's charge survives a sale, with no daily billing loop.
 function elapsed(w,t){
@@ -158,11 +203,16 @@ function change(w,t,apply){
  const g=t.site37,old=elapsed(w,t);
  apply();recalc(t);
  const now=elapsed(w,t),prior=g.accrual?.year===w.year?g.accrual.values:[];
- g.accrual={year:w.year,values:old.map((x,i)=>round(x-now[i]+(prior[i]||0)))};
+ const values=old.map((x,i)=>round(x-now[i]+(prior[i]||0)));
+ // The carry is an elapsed adjustment. It is not a payment or a
+ // rounded tariff. Earlier whole-euro carries remain exactly representable.
+ const ticks=1000*serviceYear49(w);
+ values[0]=(Math.round(old[0]*ticks)-Math.round(now[0]*ticks)+Math.round((prior[0]||0)*ticks))/ticks;
+ g.accrual={year:w.year,values};
 }
 function openSite(t,fresh=false){
  if(t.site37)return t.site37;
- const id=Number(t.id?.slice(1)),real=fresh&&initialSeats[id];
+ const id=Number(t.id?.slice(1)),real=fresh&&(additionalSeats[t.id]??initialSeats[id]);
  const g=t.site37={seats:real?Math.round(real/500)*500:capacity[upgrades(t,'stand')],mode:0,source:real?(estimated.has(id)?'raming':'lijst'):'spel'};
  // Existing saves keep their exact annual bill and replacement value.
  const total=kinds.reduce((s,k)=>s+upkeep(k,upgrades(t,k)),0);
@@ -181,14 +231,30 @@ function openSite(t,fresh=false){
  }
  return g;
 }
+// Retain the match capacity, even if a sale or renovation later changes it.
+// Older competitions may supply an attendance figure without a capacity.
+function updateRecord(site,w,day,attendance,capacity){
+ if(!(attendance>(site.record||0)))return;
+ site.record=attendance;
+ if(Number.isInteger(day)&&day>=0&&day<320&&Number.isInteger(capacity)&&capacity>=attendance&&capacity<=maxSeats)site.record49=[w.year,day,capacity,w.aug16?1:0];
+ else delete site.record49;
+}
 function migrate(w){
  if(w.custom)return;
  const records=new Map();
- for(const f of w.fixtures||[])if(f.attendance)records.set(f.h,Math.max(f.attendance,records.get(f.h)||0));
+ for(const f of w.fixtures||[])if(f.attendance>(records.get(f.h)?.attendance||0))records.set(f.h,f);
  for(const t of Object.values(w.teams)){
-  if(t.site37||!t.facilities)continue;
-  const g=openSite(t);
-  g.record=records.get(t.id)||0;
+  if(!t.facilities)continue;
+  const existing=t.site37,g=openSite(t),f=records.get(t.id);
+  if(!g.record49&&f&&f.attendance>=(g.record||0)){
+   // Backfill only with a real matching home attendance, never using
+   // today's seat count as a proxy for an older stadium.
+   const observation={};
+   updateRecord(observation,w,f.day,f.attendance,f.capacity);
+   Object.assign(g,observation);
+  }
+  if(existing)continue;
+  g.record??=0;
   g.fixed=upgrades(t,'commerce');g.legacyYear=w.year;
   const b=t.construction;
   if(b){
@@ -358,17 +424,20 @@ function buildFacility(w,t,k,type='upgrade'){
 // in forecasts. Re-evaluate staffing and policy at today's rates.
 function committed(w,t,wholeYear=false){
  if(!t.construction)return 0;
- let total=0;
+ let total=0,adjusted=0;
  for(const b of jobs(t)){
-  const portion=wholeYear?1:1-modWorldDeals.portion11(w,b.due);
+  const portion=wholeYear?1:1-modWorldDeals.portion11(w,b.finish-epoch16(w)/86400000);
   if(!portion)continue;
-  const staff=b.type==='upgrade'?talent29.overhead(t,b).total-talent29.overhead(t).total:0;
+  const staff=b.type!=='upgrade'?0:!wholeYear&&departments.includes(b.kind)?
+   supportInvoice49(w,t,b.kind).committed49:portion*(talent29.overhead(t,b).total-talent29.overhead(t).total);
   const goal=deliveryState(t,b.kind,b.type,b.add);
   const upkeep=expense(t,b.kind,t.site37.mode,t.site37[b.kind].base+b.service,goal,b)-expense(t,b.kind);
   const larger=Math.round((seats(t)+b.add)*.0007)-Math.round(seats(t)*.0007);
-  total+=portion*(upkeep+larger+staff);
+  adjusted+=serviceParts49(w,upkeep,portion);
+  total+=portion*larger+staff;
  }
- return round(total);
+ const care=wholeYear?adjusted/serviceYear49(w)/1000:maintenance49(w,t,1,adjusted)-maintenance49(w,t);
+ return round(total+care);
 }
 function progress(w,b){
  const pct=clamp((stamp(w)-b.start)/Math.max(1,b.finish-b.start),0,1);
@@ -533,6 +602,8 @@ function saleTerms11(w,t,k,p=buildingProposal(w,t,k)){
  const terms={...p,paid,saving,base,remaining:round(unpaid-paid),closing:round(balance-paid)};
  if(k==='stand'){
   terms.fieldLoss44=fieldLoss44(w,t);
+  const care=modWorldFinance.groundCare46;
+  terms.careLoss46=round(care(w,t)-care(w,t,modWorldDeals.portion11(w)));
   terms.rebuild42=rebuild42(t,p.sale);
   terms.rent42=rent42;
   // Only new contracts include the operator's agreed early termination
@@ -556,7 +627,9 @@ function serviceTerms44(w,t){
  if(fee!==round(g.rent42?g.rent42-rent:g.service42||0))return null;
  const next={...t,site37:{...g,rent42:rent,service42:0}};
  const saving=round(expense(t,'stand')-expense(next,'stand'));
- const remaining=round((1-modWorldDeals.portion11(w))*saving);
+ const relief=serviceParts49(w,saving,1-modWorldDeals.portion11(w));
+ const discount=F.groundCare46(w,t);
+ const remaining=round(Math.max(0,maintenance49(w,t)-discount)-Math.max(0,maintenance49(w,t,1,-relief)-discount));
  const pay=F.shortTerm42(w,t);
  const free=round(t.cash-F.reserved44(w,t)-(t.commerce9?.deferred||0)-pay.total);
  const reason=w.finished||w.day>=end16(w)||F.closed11(w,t)?'Seizoen afgesloten':
@@ -603,8 +676,10 @@ function emergencySale(w,t,k,remove=0,voluntary=false,options){
    g.seats=Math.min(old,3000);g.source='spel';g.moved=true;g.right42=p.sale;g.rent42=p.rent42;
    if(p.exit44)g.exit44=p.exit44;else delete g.exit44;
    delete g.service42;
+   const care=g.desk42?.care46;
+   if(care&&g.desk42.year===w.year)care.end=Math.min(care.end,Math.max(care.start,modWorldDeals.portion11(w)));
    if(g.letting42?.year===w.year)g.letting42.end=Math.min(g.letting42.end,Math.max(g.letting42.start,modWorldDeals.portion11(w)));
-   t.support20=(t.support20??50)-p.support42.loss;
+   modWorldDeals.support49(w,t,(t.support20??50)-p.support42.loss,'ground');
   }
  });
  modWorldFinance.accrue10(w,t);
@@ -627,7 +702,7 @@ function cancelForRecovery44(w,t){
   if(need()<=0)break;
   if(cancel(local,t,b.kind)){
    changed=true;
-   if(seen(w,t))modWorldMarket.note(w,t.name+' staakt de bouw bij '+buildings[b.kind]+' om de achterstand te betalen.');
+   if(seen(w,t))modWorldMarket.note(w,t.name+' staakt de bouw bij '+buildings[b.kind]+' om de achterstand te betalen.',t.id);
   }
  }
  return changed;
@@ -638,10 +713,15 @@ function rescueOptions44(w,t,early,shortage,coversNext){
  // Selling a profitable ground can worsen the next shortfall. Account
  // for its new running costs once and its lost receipts separately.
  const plan=saleNeed42(w,t);
+ // Quote the two mutually exclusive routes before the board weighs future
+ // costs. The figures explain a refusal and never enter the ranking.
+ let ground=0,departments=0;
  const candidates=kinds.map(k=>{
   const quote=modWorldFacilities.saleTerms11(w,t,k);
   if(!quote)return null;
   const amount=quote.sale;
+  if(k==='stand')ground=amount;
+  else departments+=amount;
   const saving=quote.saving+(quote.operations42||0);
   const preference=k==='academy'?b.youth:k==='stand'||k==='commerce'?b.business:b.investment;
   const income=k==='stand'||k==='commerce'?modWorldFinance.stadiumForecast(w,t,{
@@ -651,11 +731,12 @@ function rescueOptions44(w,t,early,shortage,coversNext){
    stand:k==='stand'?1:effective(t,'stand'),commerce:k==='commerce'?1:effective(t,'commerce')
   }).income:0;
   const loss=Math.max(0,t.site37[k].book-amount);
-  if(early&&(-income-saving)*outlookYears(b)+quote.fieldLoss44>Math.min(amount,plan.goal))return null;
+  const lostServices=quote.fieldLoss44+(quote.careLoss46||0);
+  if(early&&(-income-saving)*outlookYears(b)+lostServices>Math.min(amount,plan.goal))return null;
   // Tradition affects the board's willingness to give up the home ground.
   // The financial forecast already accounts for the displaced supporters.
   const community=(b.tradition??0)*(quote.support42?.loss||0)/100;
-  const damage=loss*(1+preference+community)+Math.max(-loss*.5,(-income-saving)*outlookYears(b))+quote.fieldLoss44;
+  const damage=loss*(1+preference+community)+Math.max(-loss*.5,(-income-saving)*outlookYears(b))+lostServices;
   const help=Math.min(amount,shortage)+Math.max(0,Math.min(amount,plan.goal)-shortage)*(1-b.risk);
   return {k,amount,damage,score:help/(1+damage)};
  }).filter(Boolean).sort((a,b)=>b.score-a.score);
@@ -673,7 +754,7 @@ function rescueOptions44(w,t,early,shortage,coversNext){
   if(!best||damage<best.damage)best={choice,damage};
   if(coversNext&&(!backed||damage<backed.damage)&&coversNext(choice,amount))backed={choice,damage};
  }
- return {best:backed||best,other,candidates};
+ return {best:backed||best,other,candidates,gross:Math.max(ground,departments)};
 }
 function recover(w,t,early=false,pending=0){
  const need=()=>round(payables11(w,t)-t.cash);
@@ -785,10 +866,14 @@ function recoveryPlan44(w,t,a){
   return losses.get(key);
  }
  const coversNext=(choice,amount)=>round(amount-gap-lostIncome(choice))>=0;
- const {best,candidates}=rescueOptions44(w,t,true,a.shortfall,coversNext);
+ const {best,candidates,gross}=rescueOptions44(w,t,true,a.shortfall,coversNext);
  const move=candidates.find(x=>x.k==='stand'&&x.amount>=a.shortfall);
  const proposal=best?.choice||(move?[move]:[]);
- if(!proposal.length)return wait('Geen passende verkoop die de hele achterstand dekt.');
+ if(!proposal.length){
+  if(!gross)return wait('Er is nu geen voorziening die de club kan verkopen.');
+  if(gross<a.shortfall)return wait('De beschikbare verkoopopties dekken het tekort niet volledig.');
+  return wait('Verkoop kan het tekort nu dekken. De staf raadt dit af vanwege de verwachte extra kosten of gemiste inkomsten.');
+ }
  const proceeds=proposal.reduce((n,x)=>n+x.amount,0);
  if(!best&&!urgent)return wait('Verhuizing zou de club te veel kosten.');
  result.lost=lostIncome(proposal);
@@ -805,6 +890,13 @@ function weeklyReview44(w,t,a){
  for(const kind of plan.choice)if(modWorldFacilities.emergencySale(w,t,kind))sold++;
  return {...plan,sold};
 }
+function payBalance49(w,t,next){
+ const F=modWorldFinance;
+ const due=modWorldDeals.portion11(w,next.day);
+ const regular=Math.max(0,F.accruedIncome42(w,t,due)-F.paidIncome11(w,t))+
+  (t.commerce9?.year===w.year?Math.max(0,F.round9(F.guaranteedSponsor11(w,t)*due)-F.paidSponsor11(w,t)):0);
+ return F.round9(t.cash-next.total-F.dueNow42({...w,day:next.day},t)+regular);
+}
 // First credit review, before registration. A board may give genuine
 // negotiations or expected ticket receipts time, but neither counts as
 // cash. A short roster has less time to find someone after a refinancing.
@@ -815,17 +907,15 @@ function earlyReview42(w,t,a){
  // Project known returns on the registration date. The bank decision
  // has already been made. An unused offer or a receivable counted for
  // supervision cannot settle wages before the next bill run on day 84.
- const gap=modWorldCompetitions.registrationGap42({...w,day:17},t);
+ // Before registration use the same reported recovery estimate and
+ // signed changes of employer as the club's recruitment desk.
+ const gap=modWorldRecruitment.entryGap44(w,t);
  const urgent=gap>0&&Number.isFinite(gap);
  if(!urgent&&(!a.uncovered||!a.arrears||!a.deficit||w.day===14))return false;
  const stamp=1000*w.year+w.day;
  if(t.site37?.review42===stamp)return false;
  const next=F.shortTerm42(w,t);
- const balance=t.cash-next.total-F.dueNow42(w,t);
- const due=modWorldDeals.portion11(w,next.day);
- const regular=Math.max(0,F.accruedIncome42(w,t,due)-F.paidIncome11(w,t))+
-  (t.commerce9?.year===w.year?Math.max(0,F.guaranteedSponsor11(w,t)*due-F.paidSponsor11(w,t)):0);
- if(balance+regular>=0)return false;
+ if(payBalance49(w,t,next)>=0)return false;
  // Only an executable bid can justify waiting. No projected wage
  // savings, resale shares, future instalments or other bids for the
  // same player are available to settle the immediate debt.
@@ -914,13 +1004,13 @@ function comfortReview(t){
  const mood=pressure>0?-.12*pressure:.06*clamp(-gap-.5,0,2);
  return {known:true,pressure,mood};
 }
-function estimate(w,t,p,demandScale=1){
+function estimate(w,t,p,demandScale=1,breakdown=false){
  const annual=p.annualChange;
  const next=p.target-Math.min(2.4,p.target*.45)*penalty(p.goal);
  const result={annual,next,income:null,net:null,years:null,lost:p.fieldLoss44||0,extraFans:0,sample:0};
  if(p.kind!=='commerce'&&p.kind!=='stand')return result;
  const delta=modWorldFinance.stadiumForecast(w,t,{
-  seats:seats(t)+p.add,blocked:p.blocked,days:p.days,
+  seats:seats(t)+p.add,blocked:p.blocked,days:p.days,breakdown,
   moved:!!t.site37?.right42&&!p.right42,
   stand:p.kind==='stand'?next:effective(t,'stand'),
   commerce:p.kind==='commerce'?next:effective(t,'commerce')
@@ -930,7 +1020,38 @@ function estimate(w,t,p,demandScale=1){
 }
 const outlookYears=b=>5+9*b.patience+4*b.investment;
 const horizon37=(t,p)=>Math.max(1,outlookYears(t.board20)*(p.kind==='stand'?1.75:1)-p.days/365);
-function considerBuilding(w,t,tables=new Map()){
+// Opening service decisions share the ordinary investment policy. A
+// forecast can justify retaining cash but cannot itself pay the fee.
+function projectRoom49(t,report,down,atRisk=false){
+ const b=t.board20;
+ return Math.min(report.forecast,report.available,t.cash-report.reserve)-
+  report.expenses*(.28+.3*b.finance-.18*b.risk+(down?.15:atRisk?.1:0))-report.debt*.18;
+}
+function serviceDecision49(w,t,exit,free){
+ const b=t.board20;
+ return !!exit&&!exit.reason&&exit.fee<free*(.3+.6*b.risk)&&
+  exit.fee<exit.saving*(outlookYears(b)-1)+exit.remaining&&modWorldFacilities.endService44(w,t);
+}
+function openingService49(w,t){
+ if(w.day!==0||!t.site37?.exit44||w.custom||t.insolvent22||!t.board20||t.policy21||modWorldFinance.human9(w,t))return false;
+ const exit=modWorldFacilities.serviceTerms44(w,t);
+ if(!exit||exit.reason)return false;
+ const report=modWorldLicence.report11(w,t);
+ const free=projectRoom49(t,report,t.ledger?.division<t.division);
+ if(free<=exit.fee)return false;
+ // If the registration is incomplete, protect the same wage estimate
+ // the recruitment desk uses for the remaining places. No claim is booked.
+ const R=modWorldRecruitment,depth=R.view14(w,t);
+ if(depth.entryReady44<5){
+  const plan=R.recruitmentNeed(t,depth).coverPlan;
+  const provision=plan&&plan.registration*52*Math.min(plan.weekly,modCorePlayers.scale11(plan.reference));
+  if(!Number.isFinite(provision)||exit.fee+provision>exit.free)return false;
+ }
+ return serviceDecision49(w,t,exit,free);
+}
+// Optional audit of the actual alternatives on a review day. Never store
+// this scratch table in a save or read it back into the decision.
+function considerBuilding(w,t,tables=new Map(),audit){
  if(w.custom||t.insolvent22||!t.board20||t.policy21||modWorldFinance.human9(w,t))return;
  if(w.day===20)reviewSupport(w,t);
  const g=openSite(t),b=t.board20;
@@ -954,8 +1075,7 @@ function considerBuilding(w,t,tables=new Map()){
  }
  const ordinary=report.income+gate*(gate<0?1:down?.45:atRisk?.6:.76);
  const surplus=ordinary-report.expenses-report.service;
- let free=Math.min(report.forecast,report.available,t.cash-report.reserve)-
-  report.expenses*(.28+.3*b.finance-.18*b.risk+(down?.15:atRisk?.1:0))-report.debt*.18;
+ let free=projectRoom49(t,report,down,atRisk);
  if(w.day===20){
   const protect=g.medical.state<72||g.training.state<75||g.stand.age>25;
   const previous=t.facilities.maintenance;
@@ -965,8 +1085,7 @@ function considerBuilding(w,t,tables=new Map()){
  // Compare the signed option with keeping cash in reserve. The board may
  // prefer retaining the contract, especially once upkeep counts towards it.
  const exit=modWorldFacilities.serviceTerms44(w,t);
- if(exit&&!exit.reason&&exit.fee<free*(.3+.6*b.risk)&&
-    exit.fee<exit.saving*(outlookYears(b)-1)+exit.remaining&&modWorldFacilities.endService44(w,t))return;
+ if(serviceDecision49(w,t,exit,free))return;
  if(t.pending22)return;
  // An owner can cover an up-front gap from private savings. The club
  // must still support the running costs and retain its operating buffer.
@@ -1024,7 +1143,10 @@ function considerBuilding(w,t,tables=new Map()){
    const value=priority+proceeds-longCost*(1+.4*plan.finance+.3*(1-trend));
    // The full project price still enters longCost. A shareholder
    // contribution does not create an annual maintenance budget.
-   if(contribution&&annual>surplus-reserve+proceeds)continue;
+   const unaffordable=contribution&&annual>surplus-reserve+proceeds;
+   if(audit)audit.push({kind:k,type,cost:p.cost,contribution,free,capitalRoom,annual,lost,proceeds,
+    priority,longCost,value,unaffordable:!!unaffordable});
+   if(unaffordable)continue;
    if(value>score){best={...p,contribution};score=value}
   }
  }
@@ -1035,6 +1157,6 @@ function considerBuilding(w,t,tables=new Map()){
  if(best&&buildFacility(w,t,best.kind,best.type)&&seen(w,t))
   modWorldMarket.note(w,t.name+' · bestuur kiest voor '+works[best.type].toLowerCase()+' bij '+buildings[best.kind]+' · '+modWorldMarket.cash(best.cost));
 }
-return {dequeue45,recoveryPlan44,weeklyReview44,closingOwner44,closingMandate44,projectSecurity44,cancelForRecovery44,serviceTerms44,endService44,earlyReview42,weighted,support,departmentCost,supportOffer,setSupport,reviewSupport,saleTerms11,capital,buildFacility,buildingProposal,buildings,capacity,completeBuildings,considerBuilding,emergencySale,initialiseGround,matchdayIncome,restructure,upgrades,
- works,policies,openSite,migrate,stamp,seats,maxSeats,expansions,available,level,state,effective,edge,jobs,job,committed,progress,cancel,closeProjects,ageSites,expense,policyCost,setPolicy,estimate,horizon37,attendance,comfortReview,saleValue,baseValue};
+return {payBalance49,pendingSale44,buildingWork42,maintenance49,openingService49,supportInvoice49,updateRecord,dequeue45,recoveryPlan44,weeklyReview44,closingOwner44,closingMandate44,projectSecurity44,cancelForRecovery44,serviceTerms44,endService44,earlyReview42,weighted,support,departmentCost,supportOffer,setSupport,reviewSupport,saleTerms11,capital,buildFacility,buildingProposal,buildings,capacity,completeBuildings,considerBuilding,emergencySale,initialiseGround,matchdayIncome,restructure,upgrades,
+ works,policies,upkeep42,openSite,migrate,stamp,seats,maxSeats,expansions,available,level,state,effective,edge,jobs,job,committed,progress,cancel,closeProjects,ageSites,expense,policyCost,setPolicy,estimate,horizon37,attendance,comfortReview,saleValue,baseValue};
 })();

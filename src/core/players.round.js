@@ -15,5 +15,5 @@ function estimate12(p,t){
  return clamp(current+Math.round(Math.max(0,upside)),1,99)
 }
 // include players/vaardigheden.js
-return {shotLimit,shape24,offerYouth14,ability12,estimate12,assess12,injuryLoad12,exert12,kickCost12,pause12,capacity12,precision12,effective12,scale11,aimRange,angleIncrement,attributes,bodyMass,insight,overall,player,powerLimit,quality,releaseAngle,teamFrom,timeContribution,value,valueFrom,wage};
+return {shotLimit,shape24,offerYouth14,ability12,projection49,estimate12,assess12,injuryLoad12,exert12,kickCost12,pause12,capacity12,precision12,effective12,scale11,aimRange,angleIncrement,attributes,bodyMass,insight,overall,player,powerLimit,quality,releaseAngle,teamFrom,timeContribution,value,valueFrom,wage,weeklyStep49,weeklyOffer49};
 })();

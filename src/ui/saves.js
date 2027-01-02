@@ -10,12 +10,23 @@ function preferences(id){
 }
 function change(id,values){
  const data={...preferences(id),...values};
- try{localStorage.setItem(key(id),JSON.stringify(data));memory.delete(id)}
+ try{localStorage.setItem(key(id),JSON.stringify(data));memory.delete(id);return true}
  catch{memory.set(id,data);toast('Deze voorkeur geldt alleen zolang dit venster open blijft.')}
 }
+// Opening a career need not write the world. Keep this preference
+// separate from savedAt, which must describe an actual commit.
+function remember(id){
+ change('active',{id,at:Date.now()});
+}
+function sortCareers(rows){
+ const last=preferences('active');
+ const rank=row=>Math.max(row.savedAt??row.updated??0,last.id===row.id?last.at||0:0);
+ rows.sort((a,b)=>rank(b)-rank(a)||Number(b.id===last.id)-Number(a.id===last.id));
+}
 function forget(id){
+ if(preferences('active').id===id)change('active',{id:null,at:0});
  memory.delete(id);
- try{localStorage.removeItem(key(id))}catch{}
+ try{localStorage.removeItem(key(id))}catch(error){console.warn('Lokale herinnering niet gewist',error.name)}
 }
 function reminder(w){
  const pref=preferences(w.id);
@@ -48,6 +59,7 @@ function attach(w){
   field.textContent='Ongeveer '+(bytes/(mb?1e6:1000)).toLocaleString('nl-NL',{maximumFractionDigits:mb?1:0})+(mb?' MB':' kB');
  }).catch(()=>{field.textContent=time.textContent='Onbekend'});
  function show(secure,canAsk,attempt=false){
+  status.dataset.state=secure?'safe':secure===false||attempt?'warning':'unknown';
   status.textContent=secure?'Beschermd':attempt?'Geen toestemming':secure===false?'Niet beschermd':'Onbekend';
   help.textContent=secure?'Je browser beschermt je spel bij ruimtegebrek. Als je de sitegegevens wist, verdwijnt je carrière.':
    canAsk?'Bij ruimtegebrek kan je browser je spel wissen. Vraag de browser je spel te bewaren.':
@@ -103,7 +115,17 @@ function dismiss(w){
  change(w.id,{dismissed:w.year});
  $('.backupNudge')?.remove();
 }
+function recovery(error){
+ const reports=error?.message?.includes('wedstrijdverslagen');
+ const reason=reports?'Een deel van de wedstrijdverslagen ontbreekt of is beschadigd.':
+  'De opgeslagen gegevens zijn onvolledig of tijdelijk niet leesbaar.';
+ modal('Carrière niet geopend','<div class="saveStatus" role="alert"><p>'+reason+
+  ' De opgeslagen stand is niet gewijzigd.</p><p>Staat deze carrière nog open in een ander venster? Houd dat open en maak daar een back-up. Je kunt ook een eerder bestand gebruiken.</p>'+
+  '<p>Een geïmporteerde back-up komt naast je andere carrières te staan.</p>'+
+  btn('import','Back-up importeren','primary')+btn('close','Terug naar het hoofdmenu')+'</div>');
+}
 function failure(error,w,match){
+ console.warn('Carrière niet bewaard',w.year,w.day,error?.name,error?.message);
  if(error&&Object.isExtensible(error))error.saveHandled=true;
  // Let the calling editor finish rolling back an invalid change before
  // replacing its dialog. Keep a worker's failed result available here.
@@ -131,5 +153,5 @@ function failure(error,w,match){
   };
  },0);
 }
-return {preferences,change,attach,dismiss,exportCareer,failure,forget,panel,reminder};
+return {preferences,change,remember,sortCareers,recovery,attach,dismiss,exportCareer,failure,forget,panel,reminder};
 })();

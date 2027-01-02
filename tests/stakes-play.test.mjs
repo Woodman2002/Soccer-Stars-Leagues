@@ -1,3 +1,4 @@
+import {calendar48} from './kalender48.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -99,10 +100,20 @@ test('de beste nummer twee heeft aan één punt genoeg bij twee onderlinge slotd
   assert.equal(K.objective19({context,score:[1,1]},0).secure,true);
 });
 
-test('dezelfde titelgrens voor de jager en de koploper, ook in de rondeworker',()=>{
+for(const previous of [true,false])test('dezelfde titelgrens voor de jager en de koploper, ook in de rondeworker · '+(previous?'2.48':'gespreid'),()=>{
   const w=C.createWorld('c0',123,['c0','c1','c2','c3']);
   const prior=[[0,1],[1,0],[1,0],[1,0],[0,0],[0,0],[0,1],[0,3],[0,1],[0,3]];
-  prior.forEach((sc,i)=>w.fixtures[i].sc=sc);
+  // Preserve previous results per pair, never by position in a new draw.
+  const layout=structuredClone(w);
+  calendar48(layout,'c0');
+  if(previous)w.fixtures=layout.fixtures;
+  const rename=id=>previous?id:({c0:'c0',c1:'c3',c2:'c1',c3:'c2'})[id];
+  prior.forEach((sc,i)=>{
+    const {h,a}=layout.fixtures[i];
+    const game=w.fixtures.find(x=>x.h===rename(h)&&x.a===rename(a));
+    assert.ok(game.day<w.fixtures[10].day);
+    game.sc=sc;
+  });
   const f=w.fixtures[10];
   w.day=f.day;
   unknownResults(w,f);

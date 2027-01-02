@@ -1,0 +1,332 @@
+{
+  "build": "99e825dc4a1599e30c8ef087c4d000fc438ed255fb026dde808d7e570f447510",
+  "worker": "3e30c1985f22bc1024efe372256a77cf08c4b3dd3edd4fec0133205d78c4f8bb",
+  "id": "ptjf886-0",
+  "seller": "c29",
+  "club": "c32",
+  "days": [
+    {
+      "day": 22,
+      "pending": true,
+      "tx": []
+    },
+    {
+      "day": 23,
+      "pending": false,
+      "tx": [
+        [
+          1,
+          23,
+          "p19lt99o-6",
+          "Jens Mulder",
+          "c21",
+          "c32",
+          154,
+          "Transfer",
+          46
+        ],
+        [
+          1,
+          23,
+          "p12w86mc-7",
+          "Bilal El Mansouri",
+          "c233",
+          "c32",
+          23,
+          "Transfer",
+          36
+        ]
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "stage": "bod",
+      "day": 22,
+      "due": 23,
+      "fee": 56,
+      "weekly": 0.46,
+      "cash": 324.034,
+      "contract": 8,
+      "eligible": true,
+      "permission": true,
+      "reason": "",
+      "willing": true,
+      "wageAccepted": true,
+      "seller": true,
+      "delivery": false,
+      "funding": true,
+      "issue": "",
+      "forecast": [
+        [
+          1,
+          224.66,
+          null
+        ],
+        [
+          2,
+          210.283,
+          222.66
+        ],
+        [
+          3,
+          247.022,
+          208.283
+        ],
+        [
+          4,
+          320.109,
+          245.022
+        ]
+      ],
+      "pending": [
+        [
+          "p19lt99o-6",
+          "c21",
+          23,
+          154,
+          0.496,
+          4
+        ],
+        [
+          "ptjf886-0",
+          "c29",
+          23,
+          56,
+          0.46,
+          2
+        ]
+      ]
+    },
+    {
+      "stage": "keuze",
+      "day": 23,
+      "due": 23,
+      "fee": 56,
+      "weekly": 0.46,
+      "cash": 324.034,
+      "contract": 8,
+      "eligible": true,
+      "permission": true,
+      "reason": "",
+      "willing": true,
+      "wageAccepted": true,
+      "seller": true,
+      "delivery": false,
+      "funding": true,
+      "issue": "",
+      "forecast": [
+        [
+          1,
+          224.813,
+          null
+        ],
+        [
+          2,
+          210.436,
+          222.813
+        ],
+        [
+          3,
+          247.175,
+          208.436
+        ],
+        [
+          4,
+          320.262,
+          245.175
+        ]
+      ],
+      "pending": [
+        [
+          "p19lt99o-6",
+          "c21",
+          23,
+          154,
+          0.496,
+          4
+        ],
+        [
+          "ptjf886-0",
+          "c29",
+          23,
+          56,
+          0.46,
+          2
+        ]
+      ]
+    },
+    {
+      "stage": "keuze",
+      "day": 23,
+      "due": 23,
+      "fee": 56,
+      "weekly": 0.46,
+      "cash": 215.14999999999998,
+      "contract": 10,
+      "eligible": false,
+      "permission": true,
+      "reason": "",
+      "willing": true,
+      "wageAccepted": true,
+      "seller": true,
+      "delivery": false,
+      "funding": false,
+      "issue": "Het bestuur wil meer reserve houden voor seizoen 2.",
+      "forecast": [
+        [
+          1,
+          87.643,
+          null
+        ],
+        [
+          2,
+          -35.314,
+          8.643
+        ],
+        [
+          3,
+          -30.155,
+          -37.314
+        ],
+        [
+          4,
+          11.352,
+          -32.155
+        ],
+        [
+          5,
+          99.347,
+          9.352
+        ]
+      ],
+      "pending": [
+        [
+          "ptjf886-0",
+          "c29",
+          23,
+          56,
+          0.46,
+          2
+        ]
+      ]
+    }
+  ],
+  "drafts": [
+    {
+      "day": 22,
+      "player": "ptjf886-0",
+      "signed": 8,
+      "score": 8.731034582909423,
+      "fee": 56,
+      "weekly": 0.46,
+      "years": 2,
+      "held": 78,
+      "heldPay": 0.496,
+      "heldLater": 77,
+      "delayedPay": 0,
+      "futurePay": 0,
+      "pending": [
+        [
+          "p19lt99o-6",
+          "c21",
+          23,
+          154,
+          0.496,
+          4,
+          true
+        ]
+      ],
+      "forecast": [
+        [
+          1,
+          224.66,
+          null
+        ],
+        [
+          2,
+          210.283,
+          222.66
+        ],
+        [
+          3,
+          247.022,
+          208.283
+        ],
+        [
+          4,
+          320.109,
+          245.022
+        ]
+      ]
+    },
+    {
+      "day": 23,
+      "player": "p12w86mc-7",
+      "signed": 8,
+      "score": 0.21774353375822808,
+      "fee": 23,
+      "weekly": 0.13,
+      "years": 4,
+      "held": 136,
+      "heldPay": 1.196,
+      "heldLater": 77,
+      "delayedPay": 0,
+      "futurePay": 0,
+      "school": [
+        {
+          "day": 24,
+          "fee": 1,
+          "weekly": 0.24
+        }
+      ],
+      "pending": [
+        [
+          "p19lt99o-6",
+          "c21",
+          23,
+          154,
+          0.496,
+          4,
+          true
+        ],
+        [
+          "ptjf886-0",
+          "c29",
+          23,
+          56,
+          0.46,
+          2,
+          false
+        ]
+      ],
+      "forecast": [
+        [
+          1,
+          273.663,
+          null
+        ],
+        [
+          2,
+          276.446,
+          271.663
+        ],
+        [
+          3,
+          306.425,
+          274.446
+        ],
+        [
+          4,
+          372.752,
+          304.425
+        ],
+        [
+          5,
+          459.775,
+          370.752
+        ]
+      ]
+    }
+  ]
+}

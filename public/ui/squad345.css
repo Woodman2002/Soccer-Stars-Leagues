@@ -1,0 +1,386 @@
+/* Clubselectie. De kleuren komen van het clubdossier, ook bij eigen tenues. */
+:is(#sheet,#app) .roster345{
+ container:roster / inline-size;
+ display:grid;grid-template-columns:minmax(0,1fr);gap:.55rem;
+ color:var(--ink);font-family:var(--ssl-font,inherit);font-variant-numeric:tabular-nums;line-height:1.28;
+}
+:is(#sheet,#app) .roster345 [hidden]{display:none}
+:is(#sheet,#app) .roster345 :is(button,input,select){margin:0;box-shadow:none}
+:is(#sheet,#app) .roster345 :is(button,input,summary):focus-visible,
+:is(#sheet,#app) .roster345 .picker345:focus-within{outline:2px solid var(--accent);outline-offset:-2px}
+:is(#sheet,#app) .roster345 .top345{
+ display:flex;align-items:center;justify-content:space-evenly;flex-wrap:wrap;
+ padding:.52rem .1rem;border:1px solid var(--edge);border-left:4px solid var(--accent);
+ background:linear-gradient(115deg,var(--panel-hi),var(--panel));
+ color:var(--ink);border-radius:.7rem;row-gap:.45rem;
+}
+:is(#sheet,#app) .roster345 .top345>b{
+ display:flex;align-items:center;gap:.32rem;padding-inline:.35rem;
+ font-size:1rem;letter-spacing:-.03em;line-height:1.2;
+}
+:is(#sheet,#app) .roster345 .top345 svg{color:var(--accent);flex:none}
+:is(#sheet,#app) .roster345 .top345 span{
+ display:grid;gap:.12rem;text-align:center;padding:0 .42rem;
+ border-left:1px solid var(--edge);font-size:.77rem;color:var(--muted);
+}
+:is(#sheet,#app) .roster345 .top345 span b{font-size:.97rem;color:var(--ink)}
+:is(#sheet,#app) .roster345 :is(.find345,.columns345,.scope345,.filters345){
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.42rem;
+}
+:is(#sheet,#app) .roster345 .find345{grid-template-columns:minmax(0,1fr) minmax(5.5rem,max-content)}
+:is(#sheet,#app) .roster345 :is(.find345 label,.picker345,button[data-toggle345],.filters345 button){
+ position:relative;display:flex;align-items:center;gap:.4rem;
+ border:1px solid var(--edge);border-radius:.58rem;background:var(--panel);
+ padding:.43rem .63rem;min-height:44px;min-width:0;margin:0;
+ color:var(--ink);font-size:.9rem;font-weight:650;line-height:1.25;
+}
+:is(#sheet,#app) .roster345 .find345 label{padding:0 0 0 .66rem;background:var(--base);gap:0;overflow:hidden}
+:is(#sheet,#app) .roster345 .find345 label:focus-within{outline:2px solid var(--accent);outline-offset:-2px}
+:is(#sheet,#app) .roster345 .find345 input{
+ padding:.4rem .42rem;min-height:42px;width:100%;min-width:0;
+ background:none;border:none;color:var(--ink);font-size:1rem;font-weight:500;outline:0;
+}
+:is(#sheet,#app) .roster345 .find345 input::placeholder{font-size:.87rem;color:var(--muted);opacity:1}
+body:not(.match) :is(#sheet,#app) .roster345 .find345 label input[type=search]{background:transparent}
+:is(#sheet,#app) .roster345 :is([data-toggle345],.filters345 button){justify-content:center}
+:is(#sheet,#app) .roster345 [data-toggle345] span:empty{display:none}
+:is(#sheet,#app) .roster345 :is([data-toggle345][aria-expanded=true],[data-toggle345]:has(span:not(:empty))){
+ color:var(--accent);border-color:var(--accent);background:var(--panel-hi)
+}
+:is(#sheet,#app) .roster345 :is(.find345,.picker345) svg{flex:none;color:var(--accent)}
+:is(#sheet,#app) .roster345 .find345 label svg{color:var(--muted)}
+:is(#sheet,#app) .roster345 .picker345{cursor:pointer;justify-content:space-between;font-size:.86rem}
+:is(#sheet,#app) .roster345 .picker345 span{margin-right:auto;overflow-wrap:anywhere;letter-spacing:-.012em}
+:is(#sheet,#app) .roster345 .picker345 select{
+ position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;
+ font-size:1rem;min-height:0;
+}
+:is(#sheet,#app) .roster345 .fields345{display:grid;gap:.45rem}
+:is(#sheet,#app) .roster345 .columns345 .picker345{
+ background:linear-gradient(135deg,var(--panel-hi),var(--panel));color:var(--ink)
+}
+:is(#sheet,#app) .roster345 .picker345 svg:last-of-type{width:15px}
+:is(#sheet,#app) .roster345 .scope345{grid-template-columns:minmax(0, .8fr) minmax(0,1.2fr)}
+:is(#sheet,#app) .roster345 .scope345 .picker345{font-size:.82rem}
+:is(#sheet,#app) .roster345 .results345{min-width:0}
+:is(#sheet,#app) .roster345 .count345{
+ display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;
+ color:var(--muted);font-size:.88rem;line-height:1.35;
+}
+:is(#sheet,#app) .roster345 .count345:empty,
+:is(#sheet,#app) .roster345 .filters345:not([hidden])~.results345 .count345 button{display:none}
+:is(#sheet,#app) .roster345 .count345 button{
+ color:var(--accent);font-size:.86rem;min-height:44px;border:0;background:none;padding:.25rem .4rem;
+}
+:is(#sheet,#app) .roster345 .list345{
+ --stats:var(--first,4.4rem) var(--second,4.4rem);
+ border:1px solid var(--edge);border-radius:.7rem;
+ background:var(--panel);color:var(--ink);
+}
+:is(#sheet,#app) .roster345 .list345[data-columns="1"]{--stats:var(--first,4.4rem)}
+:is(#sheet,#app) .roster345 :is(.sort345,button.line345){
+ display:grid;align-items:center;grid-template-columns:minmax(0,1fr) var(--stats) 13px;
+ padding:0 .4rem;gap:.25rem;
+}
+:is(#sheet,#app) .roster345 .sort345{position:sticky;top:var(--pin,0px);z-index:1;border-radius:.65rem .65rem 0 0;background:var(--panel-hi)}
+:is(#sheet,#app) .roster345 .sort345 button{
+ position:relative;display:flex;align-items:center;justify-content:center;gap:.08rem;
+ padding:.38rem 0;min-height:44px;
+ font-size:.8rem;color:var(--muted);font-weight:650;line-height:1.2;
+ border:0;background:none;border-radius:.2rem;min-width:0;
+}
+:is(#sheet,#app) .roster345 .sort345 button span{width:max-content;white-space:nowrap;flex:none}
+:is(#sheet,#app) .roster345 .sort345 button:first-child{justify-content:flex-start;padding-inline:.24rem}
+:is(#sheet,#app) .roster345 .sort345 svg{width:13px;height:13px;flex:none;stroke-width:2.7}
+:is(#sheet,#app) .roster345 .sort345 [aria-pressed=true]{color:var(--accent)}
+:is(#sheet,#app) .roster345 .sort345 [aria-pressed=true]::after{
+ position:absolute;bottom:0;left:8%;width:84%;height:3px;background:var(--accent);border-radius:1rem;content:''
+}
+:is(#sheet,#app) .roster345 button.line345{
+ scroll-margin-top:52px;
+ width:100%;min-height:3.58rem;min-width:0;padding-block:.46rem;
+ background:none;color:var(--ink);border:0;border-top:1px solid var(--edge);
+ border-radius:0;font:inherit;line-height:1.3;text-align:left;
+}
+:is(#sheet,#app) .roster345 button.line345:last-child{border-radius:0 0 .65rem .65rem}
+:is(#sheet,#app) .roster345 button.line345:is(:hover,:active,:focus-visible){background:var(--panel-hi)}
+:is(#sheet,#app) .roster345 .line345>svg{width:13px;justify-self:end;stroke-width:2.7;color:var(--muted)}
+:is(#sheet,#app) .roster345 .person345{display:flex;align-items:center;gap:.5rem;min-width:0}
+:is(#sheet,#app) .roster345 .name345{display:grid;gap:.16rem;min-width:0;overflow-wrap:anywhere}
+:is(#sheet,#app) .roster345 .name345>b{
+ color:var(--ink);font-size:.93rem;letter-spacing:-.025em;font-weight:700;line-height:1.21;text-wrap:pretty;
+}
+:is(#sheet,#app) .roster345 .name345 small{
+ color:var(--muted);font-size:.78rem;line-height:1.3;margin:0;font-weight:500;letter-spacing:-.015em
+}
+:is(#sheet,#app) .roster345 img.flag{display:inline-block;width:1.03rem;height:.74rem;vertical-align:-.05rem;margin:0 .26rem 0 0}
+:is(#sheet,#app) .roster345 :is(.sqShirt,.jersey345){
+ display:grid;place-items:center;position:relative;isolation:isolate;flex:0 0 2.06rem;
+ aspect-ratio:42/39;padding-top:4px;
+}
+:is(#sheet,#app) .roster345 :is(.sqShirt,.jersey345) svg{
+ position:absolute;inset:0;width:100%;height:100%;z-index:-1;
+ fill:var(--club);stroke:#f6fafdd0;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;
+}
+:is(#sheet,#app) .roster345 :is(.sqShirt,.jersey345) svg path:last-child{fill:none;stroke-width:2;stroke:var(--trim)}
+:is(#sheet,#app) .roster345 .sqShirt svg .sqTrim49,
+:is(#sheet,#app) .roster345 .jersey345 svg path:nth-child(2){fill:var(--trim);stroke:none}
+:is(#sheet,#app) .roster345 .sqShirt b{
+ min-width:1em;background:#071727;border-radius:.17rem;
+ color:white;font-size:.78rem;padding-inline:.08rem;line-height:1.08;text-align:center;text-shadow:none;
+}
+:is(#sheet,#app) .roster345 .stat345{display:grid;place-items:center;gap:.28rem;text-align:center;color:var(--ink);min-width:0}
+:is(#sheet,#app) .roster345 .stat345 strong{
+ display:block;width:max-content;font-size:.91rem;letter-spacing:-.012em;font-weight:670;
+ line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+:is(#sheet,#app) .roster345 .stat345 .grade345{
+ min-width:2.12rem;padding:.19rem .33rem;border-radius:.45rem;color:var(--ssl-rating-ink,#061526);
+ background:var(--ssl-rating,#c6d3e2);font-size:.98rem;font-weight:800;
+}
+:is(#sheet,#app) .roster345 .stat345 .unknown345{color:var(--muted)}
+:is(#sheet,#app) .roster345 .stat345 .cash345{color:var(--ink);font-size:.86rem}
+:is(#sheet,#app) .roster345 .stat345 i{
+ display:block;height:4px;border-radius:4px;width:3rem;max-width:95%;
+ background:linear-gradient(to right,#73e6b6 var(--pct),var(--edge) var(--pct));
+}
+:is(#sheet,#app) .roster345 .stack345 .sort345{grid-template-columns:repeat(3,minmax(0,1fr))}
+:is(#sheet,#app) .roster345 .stack345[data-columns="1"] .sort345{grid-template-columns:repeat(2,minmax(0,1fr))}
+:is(#sheet,#app) .roster345 .stack345 .sort345 button span{white-space:normal;width:auto;overflow-wrap:anywhere;flex:0 1 auto}
+:is(#sheet,#app) .roster345 .stack345 button.line345{grid-template-columns:repeat(2,minmax(0,1fr));padding-inline:.65rem;row-gap:.44rem}
+:is(#sheet,#app) .roster345 .stack345 .person345{grid-column:1/-1;grid-row:1;padding-right:1rem}
+:is(#sheet,#app) .roster345 .stack345 .line345>svg{grid-column:-2;grid-row:1}
+/* Keep the numbers aligned with their own column headers even when
+   a long currency amount needs the entire second line of a player. */
+:is(#sheet,#app) .roster345 .stack345:not(.wide345)[data-columns="2"] :is(button.line345,.sort345){
+ grid-template-columns:var(--label) minmax(var(--first),1fr) minmax(var(--second),1fr);
+ padding-inline:.4rem;
+}
+:is(#sheet,#app) .roster345 .stack345:not(.wide345)[data-columns="2"] .person345+.stat345{grid-column:2}
+:is(#sheet,#app) .roster345 .stack345 .stat345+.stat345{border-left:1px solid var(--edge)}
+:is(#sheet,#app) .roster345 .stack345[data-columns="1"] .stat345,
+:is(#sheet,#app) .roster345 .wide345 .stat345{grid-column:1/-1}
+:is(#sheet,#app) .roster345 .wide345 .stat345+.stat345{border-left:0}
+:is(#sheet,#app) .roster345 .wide345 .stat345{display:flex;flex-wrap:wrap;gap:.3rem;align-items:center;justify-content:space-between}
+:is(#sheet,#app) .roster345 .wide345 .stat345::before{content:attr(data-caption);font-size:.82rem;color:var(--muted)}
+:is(#sheet,#app) .roster345 .wide345 .stat345 strong{margin-left:auto}
+:is(#sheet,#app) .roster345 .notes345{margin:0;color:var(--muted);padding:0;background:none;border:0}
+:is(#sheet,#app) .roster345 .notes345 summary{font-size:.86rem;color:var(--muted);padding:.5rem .3rem;min-height:44px}
+:is(#sheet,#app) .roster345 .notes345 p{font-size:.86rem;color:var(--muted);line-height:1.48}
+/* One ADO table in both the dossier and the manager's own selection.
+   Only the manager has team actions, a captain and availability notices. */
+#app .sqRoom.own345{
+ --sq-ice:var(--accent);--sq-mute:var(--muted);--sq-line:var(--edge);
+ --sq-club:var(--club);--sq-trim:var(--trim);--sq-ink:var(--ink);
+ margin-top:.4rem;
+}
+#app .own345 .top345 .age345{display:none}
+#app .sqRoom.own345[data-sq-page] .sqLead{
+ display:block;border:0;border-radius:0;background:none;margin:0;padding:0;overflow:visible;
+}
+#app .own345 .sqLead::before,#app .own345 .sqLead::after,
+#app .own345 .trainLink49::after{display:none}
+#app .own345 .sqLead .sqExpand:last-child:not([open]){margin-bottom:0}
+#app .own345 .sqLead .sqActions345{display:flex;flex-wrap:wrap;gap:.38rem;align-items:flex-start}
+#app .own345 .sqActions345 :is(.sqChoose49,.sqEntry49),#app .own345 .sqActions345 .trainLink49{
+ flex:1 1 auto;width:auto;min-width:0;margin:0;padding:0;border:0;background:none;
+}
+#app .own345 .sqActions345 details[open]{flex-basis:100%}
+#app .own345 .sqActions345 :is(details>summary,.trainLink49){
+ min-height:44px;display:flex;justify-content:center;align-items:center;gap:.42rem;
+ margin:0;padding:.4rem .5rem;font-size:.84rem;font-weight:650;line-height:1.25;
+ background:var(--panel);color:var(--ink);border:1px solid var(--edge);
+ border-radius:.58rem;letter-spacing:-.012em;list-style:none;cursor:pointer;
+}
+#app .own345 .sqActions345 details>summary::-webkit-details-marker{display:none}
+#app .own345 .sqActions345 details>summary::before{display:none}
+#app .own345 .sqActions345 details>summary::after{
+ content:"";display:block;width:.44rem;height:.44rem;border:solid var(--accent);border-width:0 2px 2px 0;
+ transform:rotate(45deg);margin:0 0 .18rem;flex:none;
+}
+#app .own345 .sqActions345 details[open]>summary{color:var(--accent);border-color:var(--accent)}
+#app .own345 .sqActions345 details[open]>summary::after{transform:rotate(225deg);margin:.18rem 0 0}
+#app .own345 .sqLead .sqLinks .primary{background:var(--accent);border:1px solid var(--accent);color:var(--on-accent)}
+#app .own345 .sqLead :is(.sqLinks,.sqHeads) button:not(.primary){background:var(--panel-hi);color:var(--ink);border-color:var(--edge)}
+#app .own345 .sqLead :is(.sqNote,.sqAlert){padding:.23rem .36rem;font-size:.84rem}
+#app .own345 .roster345 .filters345 button{font-size:.84rem;padding-inline:.4rem}
+#app .own345 .roster345 [data-lineup345][aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+#app .own345 .roster345 .sqShirt .captain345{
+ display:block;position:absolute;top:calc(50% + .61rem);right:0;
+ background:var(--accent);color:var(--on-accent);border:1px solid var(--panel);border-radius:.23rem;
+ font-size:.75rem;font-weight:800;font-style:normal;line-height:1;padding:.02rem .16rem;
+}
+#app .own345 .roster345 .name345 .absent345{color:#ffb6a4}
+#app .own345 .roster345 .name345 .warn345{color:#ffdb97}
+#app .own345 .roster345 .stat345 .words345{
+ white-space:normal;max-width:9rem;font-size:.84rem;overflow-wrap:anywhere;
+}
+@container roster (min-width:26rem){
+ #app .own345 .top345 .age345{display:grid}
+}
+@media(max-height:640px){
+ #app .own345 .roster345{gap:.29rem}
+ #app .own345 .top345{padding:.32rem .12rem}
+ #app .own345 .top345>b{font-size:.84rem}
+ #app .own345 .top345 svg{display:none}
+ #app .own345 .top345 span:not(.age345){display:flex;align-items:center;gap:.22rem}
+ #app .own345 .top345 span b{font-size:.86rem}
+ #app .own345 .sort345 button{min-height:40px}
+}
+@container roster (max-width:21rem){
+ #app .own345 .sqActions345 :is(details>summary,.trainLink49){
+  font-size:.78rem;gap:.27rem;padding-inline:.28rem;letter-spacing:-.022em;
+ }
+}
+@container roster (max-width:20rem){
+ :is(#sheet,#app) .roster345 .person345{gap:.32rem}
+ :is(#sheet,#app) .roster345 .picker345{padding:.35rem .44rem;gap:.24rem}
+ :is(#sheet,#app) .roster345 .picker345{font-size:.81rem}
+ :is(#sheet,#app) .roster345 .room345 svg:first-child{display:none}
+ :is(#sheet,#app) .roster345 .top345 span{font-size:.75rem;letter-spacing:-.02em}
+ :is(#sheet,#app) .roster345 .top345>b{padding-inline:.25rem;font-size:.91rem}
+ :is(#sheet,#app) .roster345 .top345 span{padding-inline:.3rem}
+ :is(#sheet,#app) .roster345 .top345 svg{width:16px}
+ :is(#sheet,#app) .roster345 :is(.sqShirt,.jersey345){flex-basis:1.8rem}
+ :is(#sheet,#app) .roster345 .name345>b{font-size:.89rem}
+ :is(#sheet,#app) .roster345 .name345 small{font-size:.77rem}
+}
+@container roster (max-width:16rem){
+ :is(#sheet,#app) .roster345 :is(.columns345,.scope345,.filters345,.find345){grid-template-columns:minmax(0,1fr)}
+}
+@container roster (min-width:32rem){
+ :is(#sheet,#app) .roster345 .columns345 .picker345{padding:.55rem .85rem}
+ :is(#sheet,#app) .roster345 .list345{--stats:minmax(var(--first),1fr) minmax(var(--second),1fr)}
+ :is(#sheet,#app) .roster345 .list345[data-columns="1"]{--stats:minmax(var(--first),1fr)}
+ :is(#sheet,#app) .roster345 .list345:not(.stack345) :is(.sort345,button.line345){grid-template-columns:minmax(0,2fr) var(--stats) 18px;padding-inline:.9rem}
+ :is(#sheet,#app) .roster345 .name345>b{font-size:1rem}
+}
+
+/* A club in a player's passport is a real route, also for youth profiles. */
+#sheet .passport344 span .inlineClub345{
+ min-width:44px;min-height:44px;max-width:100%;padding:.17rem .35rem;
+ color:#f1f8ff;background:#133048a3;line-height:1.16;border-radius:.48rem;
+ white-space:normal;overflow-wrap:anywhere;box-shadow:inset 0 0 0 1px #acd9ed38
+}
+#sheet .passport344 .inlineClub345 .crest{width:1.54rem;height:1.54rem}
+#sheet .passport344 span .inlineClub345::after{
+ content:"";width:.39rem;height:.39rem;border:solid #a6dfef;border-width:2px 2px 0 0;
+ transform:rotate(45deg);margin:0 .13rem 0 auto;flex:none
+}
+/* The same club palette, numbers and controls as the main player list. */
+#app .sqRoom.squadDetail346{
+ --sq-ice:var(--accent);--sq-ink:var(--ink);--sq-line:var(--edge);--sq-mute:var(--muted);
+ font-variant-numeric:tabular-nums;color:var(--ink);font-family:var(--ssl-font)
+}
+#app .sqRoom.squadDetail346[data-sq-page] .sqLead{
+ background:linear-gradient(115deg,var(--panel-hi),var(--panel));
+ padding:.64rem .73rem;border:1px solid var(--edge);
+ border-left:4px solid var(--accent);border-radius:.7rem
+}
+#app .squadDetail346 .sqLead::before,#app .squadDetail346 .sqLead::after{display:none}
+#app .squadDetail346 .sqLead h2{font:700 1.24rem/1.14 var(--ssl-title);margin:0 0 .45rem}
+#app .squadDetail346 .sqLead .sqFacts{margin-top:0}
+#app .squadDetail346 :is(.sqLead .sqExpand summary,.sqLinks button,.sqLink,.perfStyle49 button,.sqRenew49){font:700 1rem/1.18 var(--ssl-title)}
+#app .squadDetail346 .sqFacts b{letter-spacing:0;font:700 1.07rem/1.15 var(--ssl-title);overflow-wrap:normal}
+#app .sqRoom.squadDetail346 .sqLead .sqFacts b{font-size:1.16rem}
+#app .pages15 .squadDetail346 :is(.sqFacts small,.sqNote,.sqWho small,.sqTerm49 small,.sqTally){
+ font:500 .955rem/1.23 var(--ssl-title);letter-spacing:0
+}
+#app .squadDetail346 .sqFacts b,#app .squadDetail346 .sqPay49 b{white-space:nowrap}
+#app .squadDetail346 .sqGrid:not(:has(.perf49)),#app .squadDetail346 .perf49{
+ border:1px solid var(--edge);background:var(--panel);border-radius:.7rem
+}
+#app .squadDetail346 .sqGrid article.sqCard{border-bottom:1px solid var(--edge)}
+#app .squadDetail346 .sqGrid article.sqCard:is(.sqDue49,:has(.sqAlert:not(:empty))){background:var(--panel-hi)}
+#app .squadDetail346 .sqGrid article.sqCard:last-child{border-bottom:0}
+#app .squadDetail346 .sqCard .sqName49{font:700 1.13rem/1.13 var(--ssl-title);letter-spacing:.01em;text-wrap:pretty}
+#app .squadDetail346 .sqWho{grid-template-columns:2.24rem minmax(0,1fr) auto;gap:.45rem}
+#app .squadDetail346 :is(.sqWho,.sqTerm49) .ssl-rating346{
+ display:inline-block;min-width:2.12rem;text-align:center;padding:.15rem .3rem;
+ background:var(--ssl-rating);color:var(--ssl-rating-ink);font:700 1.08rem/1.15 var(--ssl-title);
+ letter-spacing:0;border-radius:.4rem
+}
+#app .squadDetail346 .sqTerm49 .sqRating49{min-width:1.5rem;padding:.06rem .2rem;font-size:.95rem;margin-inline-start:.12rem;border-radius:.26rem}
+#app .squadDetail346 .sqDeal49 .sqPay49 b{font:700 1.09rem/1.16 var(--ssl-title);letter-spacing:0}
+#app .squadDetail346 .sqDeal49 .sqRenew49{color:var(--accent)}
+#app .squadDetail346 .sqCard .sqState{font:600 .94rem/1.16 var(--ssl-title);margin-top:.53rem}
+#app .squadDetail346 .sqState:not(.sqWatch,.sqOut){color:var(--ssl-good)}
+#app .squadDetail346 .sqCard .sqLink,#app .squadDetail346 :is(.sqSearch button,.sqExtras button,.sqLinks button:not(.primary),.sqHeads button,.sqTools select){
+ background:var(--panel-hi);color:var(--ink);border-color:var(--edge)
+}
+#app .squadDetail346 .sqSearch button,#app .squadDetail346 .sqSearch label{
+ display:flex;align-items:center;gap:.4rem;min-height:44px;
+ font:700 .97rem/1.15 var(--ssl-title);padding:.38rem .55rem;
+ border:1px solid var(--edge);border-radius:.58rem;background:var(--panel);color:var(--ink)
+}
+#app .squadDetail346 .sqSearch svg{flex:none;color:var(--accent)}
+#app .squadDetail346 .sqSearch label{padding-block:0}
+body:not(.match) #app .sqRoom.squadDetail346 .sqSearch input[type=search]{border:0;box-shadow:none;background:none;min-height:44px;padding:0;color:var(--ink)}
+#app .squadDetail346 .sqSearch input::placeholder{font:500 1rem/1.1 var(--ssl-title);color:var(--muted)}
+#app .squadDetail346 .sqSearch button[aria-expanded=true],
+#app .squadDetail346 .sqSearch label:focus-within{border-color:var(--accent);background:var(--panel-hi);color:var(--accent)}
+#app .squadDetail346 .sqExtras select{font:500 1rem/1.12 var(--ssl-title)}
+#app .squadDetail346 .perfStyle49{border:1px solid var(--edge);background:var(--panel)}
+#app .squadDetail346 .perfStyle49 button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+#app .squadDetail346 .perf49 thead,#app .squadDetail346 .perf49 tr:is(:focus-within,:hover){background:var(--panel-hi);color:var(--ink)}
+#app .squadDetail346 .perf49 tbody tr+tr :is(td,th),#app .squadDetail346 .perf49.stacked49 tbody tr+tr{border-color:var(--edge)}
+#app .squadDetail346 .perf49 tbody th button,#app .squadDetail346 .perf49 thead button{font:600 1rem/1.16 var(--ssl-title)}
+#app .squadDetail346 .perf49 th[aria-sort]:not([aria-sort=none]) button{color:var(--accent)}
+#app .squadDetail346 .perf49 tbody td:last-child{color:var(--muted)}
+#app .squadDetail346 .perf49 tbody td b{background:var(--panel-hi);color:var(--accent)}
+#app .squadDetail346 .perfSeason49 b{padding-left:0;border-left:none;font:700 1.1rem/1.1 var(--ssl-title)}
+#app .squadDetail346 .sqLead .support35{
+ display:grid;grid-template-columns:1fr auto;align-items:center;
+ gap:.25rem .4rem;padding:.54rem .56rem;background:var(--base);
+ border:1px solid var(--edge);border-radius:.62rem;margin:.5rem 0
+}
+#app .squadDetail346 .support35 strong{font:700 1.07rem/1.16 var(--ssl-title)}
+#app .squadDetail346 .support35 small{font:500 .92rem/1.16 var(--ssl-title);margin:0}
+#app .squadDetail346 .support35 footer{grid-column:2;grid-row:1/3;margin:0}
+#app .squadDetail346 .support35 button{
+ background:var(--accent);color:var(--on-accent);margin:0;
+ padding:.45rem .48rem;font:700 .95rem/1.14 var(--ssl-title)
+}
+@container selection49 (max-width:20em){
+ #app .squadDetail346 .sqSearch button{padding-inline:.43rem;gap:.22rem}
+ #app .squadDetail346 .sqSearch input::placeholder{font-size:.92rem}
+ #app .squadDetail346 .sqLead .support35{grid-template-columns:1fr}
+ #app .squadDetail346 .support35 footer{grid-column:auto;grid-row:auto}
+}
+@container selection49 (max-width:16em){
+ #app .squadDetail346 .sqTerm49 .sqRating49{white-space:normal}
+ #app .squadDetail346 .sqWho{grid-template-columns:2.24rem minmax(0,1fr)}
+ #app .squadDetail346 .sqWho>.ssl-rating346{grid-column:1/-1;justify-self:start}
+ #app .squadDetail346 .sqCard .sqState{display:flex;flex-wrap:wrap}
+ #app .squadDetail346 .sqCard .sqState .sqMeter{flex:auto;min-width:2rem}
+}
+/* An exact rating keeps its meaning in every detail. Only the player's
+   passport uses the large numeral itself, without a second panel. */
+#sheet .identity344>strong.rating344.ssl-rating346{color:var(--ssl-rating)}
+#sheet #plan14 .pick14 strong.ssl-rating346,
+#sheet .sheetbody .renewRating49.ssl-rating346,
+:is(#app,#sheet) .pair49 .pairRating346{
+ display:inline-block;padding:.18rem .34rem;border-radius:.42rem;
+ background:var(--ssl-rating);color:var(--ssl-rating-ink);
+ font:700 1.11rem/1.12 var(--ssl-title);letter-spacing:0;
+ min-width:2rem;text-align:center
+}
+#sheet .sheetbody .renewRating49.ssl-rating346{display:grid;padding:.32rem .48rem}
+#sheet .sheetbody .renewRating49.ssl-rating346 small{font:600 .88rem/1.08 var(--ssl-title);color:inherit}
+#sheet #plan14 .pick14>span>strong{font:700 1.1rem/1.16 var(--ssl-title)}
+#sheet #plan14 .pick14 small{font:500 .96rem/1.2 var(--ssl-title)}
+#sheet #plan14 .pick14>b{background:var(--ssl-accent);color:var(--ssl-ink)}
+#sheet .sheetbody :is([data-act^="trainPage49:"],.blockPrice49) b{font:700 1.1rem/1.12 var(--ssl-title)}
+#sheet .sheetbody [data-act^="trainPage49:"] small{font:500 .97rem/1.15 var(--ssl-title)}
+#sheet .sheetbody [data-act^="trainPage49:"] strong{font:700 1rem/1.12 var(--ssl-title);color:var(--ssl-accent)}
+#sheet .sheetbody .slots49 label{font:600 1.02rem/1.18 var(--ssl-title);min-height:44px}
+#sheet .sheetbody .slots49 label:has(input:checked){background:color-mix(in srgb,var(--ssl-accent) 9%,#061625);border-color:var(--ssl-accent)}
+#sheet .sheetbody button[data-act^="train:"]:not(:disabled){background:linear-gradient(108deg,#28eecb,#70f4b7);color:#03201e}
+#sheet .sheetbody .room21>button[data-act^="speech21:"]{
+ font:600 1.08rem/1.2 var(--ssl-title);border:var(--ssl-border);background:var(--ssl-card);color:#faffff;
+ min-height:46px;padding:.65rem .8rem;border-left:3px solid var(--ssl-accent)
+}
+#sheet .sheetbody .room21>section.voice21{border:var(--ssl-border);background:var(--ssl-card);padding:.7rem;border-radius:12px}
+#sheet .sheetbody .room21>section.voice21 b{font:700 1.12rem/1.16 var(--ssl-title);color:var(--ssl-accent)}
+#sheet .sheetbody .room21>section.voice21 small{font:500 1rem/1.18 var(--ssl-title)}
+#sheet .sheetbody .room21>section.voice21 button{font:700 1.03rem/1.16 var(--ssl-title)}

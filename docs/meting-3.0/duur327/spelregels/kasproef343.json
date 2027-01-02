@@ -1,0 +1,28 @@
+{
+  "bron": "c1f2e14bfd77f111843e8f04ee52b612f3eeac7a6e4d890420dd6f9e8c621c8c",
+  "build": "2dfb89039df74d2bddeec34837cca1bb7d858db8f28770f45ab7a13470871cfa",
+  "jaar": 1,
+  "days": [
+    {
+      "world": "61dd22ed30810e1a4a5759f2c168c03035c394ae2af5809ec76208ccabfa2e02",
+      "state": "66044d4934a27cbe8353f48b0c036e96d8ea24ac0a1c234141ef0ff262c7cfb1",
+      "opeisbaar": 0,
+      "facturen": 0,
+      "nieuw": 0,
+      "posten": 0,
+      "mutaties": 4,
+      "bytes": 7455
+    },
+    {
+      "world": "b5e3415483fedb9bb563ea4a488be1baca5e841329f059cd523aea15affd7a59",
+      "state": "e555ac8b80c97ef866834b5d5f905a7d2ab859a85fbbf99aeadb993291b8c9c3",
+      "opeisbaar": 0,
+      "facturen": 0,
+      "nieuw": 1,
+      "posten": 0,
+      "mutaties": 23,
+      "bytes": 7823
+    }
+  ],
+  "dubbele_facturen": 4
+}

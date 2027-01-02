@@ -1,0 +1,169 @@
+{
+  "werkers": {
+    "wereld": "6a32d8df6e74ade5babf464f5b0cadea0fa64b0c917e781aae530d03ea9a77e1",
+    "wedstrijd": "12300f6493807a2adfc4ce815659f1aaa4bdbb60febad40d6e3adf610ba15b06"
+  },
+  "beoordeling": [
+    {
+      "n": 5,
+      "initial": 35,
+      "mark": 0,
+      "after": 35,
+      "mean": 35
+    },
+    {
+      "n": 5,
+      "initial": 60,
+      "mark": 0,
+      "after": 60,
+      "mean": 60
+    },
+    {
+      "n": 5,
+      "initial": 85,
+      "mark": 0,
+      "after": 85,
+      "mean": 85
+    },
+    {
+      "n": 6,
+      "initial": 35,
+      "mark": 0,
+      "after": 40,
+      "mean": 37
+    },
+    {
+      "n": 6,
+      "initial": 60,
+      "mark": 0,
+      "after": 60,
+      "mean": 60
+    },
+    {
+      "n": 6,
+      "initial": 85,
+      "mark": 0,
+      "after": 80,
+      "mean": 83
+    },
+    {
+      "n": 12,
+      "initial": 35,
+      "mark": -100,
+      "after": 35,
+      "mean": 36
+    },
+    {
+      "n": 12,
+      "initial": 35,
+      "mark": 0,
+      "after": 40,
+      "mean": 37
+    },
+    {
+      "n": 12,
+      "initial": 35,
+      "mark": 100,
+      "after": 40,
+      "mean": 37
+    },
+    {
+      "n": 12,
+      "initial": 60,
+      "mark": -100,
+      "after": 55,
+      "mean": 59
+    },
+    {
+      "n": 12,
+      "initial": 60,
+      "mark": 0,
+      "after": 60,
+      "mean": 60
+    },
+    {
+      "n": 12,
+      "initial": 60,
+      "mark": 100,
+      "after": 65,
+      "mean": 61
+    },
+    {
+      "n": 12,
+      "initial": 85,
+      "mark": -100,
+      "after": 80,
+      "mean": 83
+    },
+    {
+      "n": 12,
+      "initial": 85,
+      "mark": 0,
+      "after": 80,
+      "mean": 83
+    },
+    {
+      "n": 12,
+      "initial": 85,
+      "mark": 100,
+      "after": 85,
+      "mean": 84
+    }
+  ],
+  "andereTrainer": [
+    {
+      "initial": 35,
+      "lower": 47,
+      "equal": 72,
+      "higher": 9,
+      "min": 30,
+      "max": 40
+    },
+    {
+      "initial": 60,
+      "lower": 47,
+      "equal": 74,
+      "higher": 7,
+      "min": 55,
+      "max": 65
+    },
+    {
+      "initial": 85,
+      "lower": 46,
+      "equal": 76,
+      "higher": 6,
+      "min": 80,
+      "max": 90
+    }
+  ],
+  "echteInvoer": {
+    "season": 1,
+    "day": 111,
+    "teams": 272,
+    "coaches": 229,
+    "neg": 110,
+    "pos": 119,
+    "negativeButUp": 22,
+    "positiveButDown": 61,
+    "strongestNegativeUp": {
+      "club": "c252",
+      "team": "Tondela",
+      "id": "M23901c252",
+      "coach": "Miguel Machado",
+      "n": 10,
+      "sum": -484,
+      "initial": 41,
+      "after": 43
+    },
+    "strongestPositiveDown": {
+      "club": "c127",
+      "team": "Málaga",
+      "id": "M23901c127",
+      "coach": "Aleix Romero",
+      "n": 10,
+      "sum": 554,
+      "initial": 76,
+      "after": 75
+    }
+  }
+}

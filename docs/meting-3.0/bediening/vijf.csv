@@ -1,0 +1,49 @@
+werkstand;versie;taak;ms;tikken;invoer;vergissingen;verloren;route
+228;voor;omweg-vijf;323;2;0;1;0;go15:Inbox: → back15
+228;voor;vijf;1503;3;5;;;prep → Spelers per startpositie kie → speler kiezen → speler kiezen → speler kiezen → speler kiezen → speler kiezen → readyfive
+228;voor;opstelling-sluiten;207;1;0;;;close
+228;voor;omweg-aftrap;710;2;0;1;0;go15:Inbox: → back15
+228;voor;opstelling-controleren;398;3;0;;;prep → Spelers per startpositie kie → close
+228;voor;aftrap;535;1;0;;;cplay
+228;voor;omweg-koop;421;2;0;1;0;go15:Inbox: → back15
+228;voor;koop;2991;8;2;;;tab:Transfers → #markettext invullen → findmarket → bid:c9:pxygpb8-6 → skip17 → #amount invullen → ask17 → today14 → playerTalk34:offer → makebid:c9:pxygpb8-6
+228;voor;omweg-verleng;627;2;0;1;0;go15:Inbox: → back15
+228;voor;verleng;3519;6;0;;;tab:Selectie → go15:Selectie:Contracten → renew:1 → ask17 → playerTalk34:offer → signrenew:p11iec7e-1
+228;voor;omweg-kapitaal;467;2;0;1;0;go15:Inbox: → back15
+228;voor;kapitaal;1510;5;1;;;tab:Menu → go15:Eigendom: → go15:Eigendom:Organisatie → #ownFunds21 invullen → own21:inject → own21:injectok10:200
+228;na;omweg-vijf;350;2;0;1;0;go15:Inbox: → back15
+228;na;vijf;1646;3;5;;;prep → Spelers per startpositie kie → speler kiezen → speler kiezen → speler kiezen → speler kiezen → speler kiezen → readyfive
+228;na;opstelling-sluiten;159;1;0;;;close
+228;na;omweg-aftrap;357;2;0;1;0;go15:Inbox: → back15
+228;na;opstelling-controleren;1010;3;0;;;prep → Spelers per startpositie kie → close
+228;na;aftrap;621;1;0;;;cplay
+228;na;omweg-koop;1855;2;0;1;0;go15:Inbox: → back15
+228;na;koop;3777;8;2;;;tab:Transfers → #markettext invullen → findmarket → bid:c9:pxygpb8-6 → skip17 → #amount invullen → ask17 → today14 → playerTalk34:offer → makebid:c9:pxygpb8-6
+228;na;omweg-verleng;1015;2;0;1;0;go15:Inbox: → back15
+228;na;verleng;2179;6;0;;;tab:Selectie → go15:Selectie:Contracten → renew:1 → ask17 → playerTalk34:offer → signrenew:p11iec7e-1
+228;na;omweg-kapitaal;366;2;0;1;0;go15:Inbox: → back15
+228;na;kapitaal;1078;5;1;;;tab:Menu → go15:Eigendom: → go15:Eigendom:Organisatie → #ownFunds21 invullen → own21:inject → own21:injectok10:200
+232;voor;omweg-vijf;407;2;0;1;0;go15:Inbox: → back15
+232;voor;vijf;1378;3;5;;;prep → Spelers per startpositie kie → speler kiezen → speler kiezen → speler kiezen → speler kiezen → speler kiezen → readyfive
+232;voor;opstelling-sluiten;271;1;0;;;close
+232;voor;omweg-aftrap;1404;2;0;1;0;go15:Inbox: → back15
+232;voor;opstelling-controleren;1051;3;0;;;prep → Spelers per startpositie kie → close
+232;voor;aftrap;1941;1;0;;;cplay
+232;voor;omweg-koop;336;2;0;1;0;go15:Inbox: → back15
+232;voor;koop;3779;8;2;;;tab:Transfers → #markettext invullen → findmarket → bid:c9:pxygpb8-6 → skip17 → #amount invullen → ask17 → today14 → playerTalk34:offer → makebid:c9:pxygpb8-6
+232;voor;omweg-verleng;437;2;0;1;0;go15:Inbox: → back15
+232;voor;verleng;1873;6;0;;;tab:Selectie → go15:Selectie:Contracten → renew:1 → ask17 → playerTalk34:offer → signrenew:p11iec7e-1
+232;voor;omweg-kapitaal;386;2;0;1;0;go15:Inbox: → back15
+232;voor;kapitaal;1367;5;1;;;tab:Menu → go15:Eigendom: → go15:Eigendom:Organisatie → #ownFunds21 invullen → own21:inject → own21:injectok10:200
+232;na;omweg-vijf;465;2;0;1;0;go15:Inbox: → back15
+232;na;vijf;1076;3;5;;;prep → Spelers per startpositie kie → speler kiezen → speler kiezen → speler kiezen → speler kiezen → speler kiezen → readyfive
+232;na;opstelling-sluiten;200;1;0;;;close
+232;na;omweg-aftrap;1221;2;0;1;0;go15:Inbox: → back15
+232;na;opstelling-controleren;707;3;0;;;prep → Spelers per startpositie kie → close
+232;na;aftrap;871;1;0;;;cplay
+232;na;omweg-koop;506;2;0;1;0;go15:Inbox: → back15
+232;na;koop;5629;8;2;;;tab:Transfers → #markettext invullen → findmarket → bid:c9:pxygpb8-6 → skip17 → #amount invullen → ask17 → today14 → playerTalk34:offer → makebid:c9:pxygpb8-6
+232;na;omweg-verleng;463;2;0;1;0;go15:Inbox: → back15
+232;na;verleng;2760;6;0;;;tab:Selectie → go15:Selectie:Contracten → renew:1 → ask17 → playerTalk34:offer → signrenew:p11iec7e-1
+232;na;omweg-kapitaal;388;2;0;1;0;go15:Inbox: → back15
+232;na;kapitaal;1628;5;1;;;tab:Menu → go15:Eigendom: → go15:Eigendom:Organisatie → #ownFunds21 invullen → own21:inject → own21:injectok10:200

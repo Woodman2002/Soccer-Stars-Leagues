@@ -1,0 +1,43 @@
+﻿plan;jaar;dag;club;id;speler;niveau;jaren;weekloon;open_aanbod;verkoopbereid;afkoop;vraagprijs;ondergrens;ruimste_koper;maximaal_bedrag;kopers_met_budget;gesprek_mogelijk;live_belangstelling
+behoud;2;0;Arsenal;ph45248-0;Lamine Sow;96;2;83824;0;0;;379430000;327267000;Paris Saint-Germain;46212000;0;0;0
+behoud;2;0;Manchester City;peuwzxj-0;Owen Thomas;97;2;97434;0;1;;523053000;488305000;Paris Saint-Germain;46084000;0;0;0
+behoud;2;0;Manchester City;p4hkmco-3;Renan Dias;98;1;142949;0;0;;1526044000;1335918000;Paris Saint-Germain;45722000;0;0;0
+behoud;2;0;Bayern München;p1xmvs2p-0;Gio Martinez;98;2;128179;0;0;;800231000;686200000;Paris Saint-Germain;46240000;0;0;0
+behoud;2;0;Bayern München;p1x2wkor-2;Leon Hartmann;97;3;112446;0;0;;890979000;764016000;Paris Saint-Germain;46247000;0;0;0
+behoud;2;0;FC Barcelona;p1kuz5fc-0;Raúl López;99;2;139044;0;0;;904221000;803815000;Paris Saint-Germain;45834000;0;0;0
+behoud;2;0;Real Madrid;p1j5qaml-2;Nahuel Barco;95;2;95715;0;0;;551820000;458432000;Paris Saint-Germain;46285000;0;0;0
+behoud;2;0;Paris Saint-Germain;p1oypl32-1;Elias De Clercq;96;2;75244;0;1;;326792000;302226000;Arsenal;38703000;0;0;0
+herbouw;2;0;Bayern München;p1xmvs2p-0;Gio Martinez;98;2;128179;1;1;;729132000;672180000;Paris Saint-Germain;46240000;0;0;0
+herbouw;2;0;Bayern München;p1x2wkor-2;Leon Hartmann;97;3;112446;1;1;;811691000;748290000;Paris Saint-Germain;46247000;0;0;0
+behoud;2;17;Arsenal;ph45248-0;Lamine Sow;96;2;83824;0;0;;474079000;408904000;Paris Saint-Germain;57738000;0;0;5
+behoud;2;17;Manchester City;peuwzxj-0;Owen Thomas;97;2;97434;0;1;;615500000;574611000;Paris Saint-Germain;57624000;0;0;14
+behoud;2;17;Manchester City;p4hkmco-3;Renan Dias;98;1;142949;0;0;;685909000;600453000;Paris Saint-Germain;57295000;0;0;8
+behoud;2;17;Bayern München;p1xmvs2p-0;Gio Martinez;98;2;128179;0;0;;1169274000;1000867000;Paris Saint-Germain;57762000;0;0;0
+behoud;2;17;Bayern München;p1x2wkor-2;Leon Hartmann;97;3;112446;0;1;;1069435000;985413000;Paris Saint-Germain;57768000;0;0;5
+behoud;2;17;FC Barcelona;p1kuz5fc-0;Raúl López;99;2;139044;0;0;;1106710000;983087000;Paris Saint-Germain;57396000;0;0;0
+behoud;2;17;Real Madrid;p1j5qaml-2;Nahuel Barco;95;2;95715;0;0;;557073000;462796000;Paris Saint-Germain;57788000;0;0;4
+behoud;2;17;Paris Saint-Germain;p1oypl32-1;Elias De Clercq;96;2;75244;0;1;;480881000;444732000;Arsenal;42301000;0;0;6
+herbouw;2;17;Bayern München;p1xmvs2p-0;Gio Martinez;98;2;128179;1;1;;1065635000;981912000;Paris Saint-Germain;57762000;0;0;4
+herbouw;2;17;Bayern München;p1x2wkor-2;Leon Hartmann;97;3;112446;1;1;;1069357000;985341000;Paris Saint-Germain;57768000;0;0;5
+behoud;2;22;Bayern München;p1xmvs2p-0;Gio Martinez;98;2;128179;0;0;;1181420000;1010083000;Paris Saint-Germain;57682000;0;0;0
+behoud;2;22;Bayern München;p1x2wkor-2;Leon Hartmann;97;3;112446;0;1;;1140268000;1050343000;Paris Saint-Germain;57683000;0;0;10
+herbouw;2;22;Bayern München;p1xmvs2p-0;Gio Martinez;98;2;128179;1;1;;1077940000;992930000;Paris Saint-Germain;57682000;0;0;7
+herbouw;2;22;Bayern München;p1x2wkor-2;Leon Hartmann;97;3;112446;1;1;;1140206000;1050286000;Paris Saint-Germain;57683000;0;0;10
+behoud;2;27;Bayern München;p1xmvs2p-0;Gio Martinez;98;2;128179;0;0;;1310848000;1117648000;Paris Saint-Germain;51610000;0;0;0
+behoud;2;27;Bayern München;p1x2wkor-2;Leon Hartmann;97;3;112446;0;1;;1186521000;1092127000;Paris Saint-Germain;51622000;0;0;16
+herbouw;2;27;Bayern München;p1xmvs2p-0;Gio Martinez;98;2;128179;1;1;;1195128000;1100049000;Paris Saint-Germain;51610000;0;0;15
+herbouw;2;27;Bayern München;p1x2wkor-2;Leon Hartmann;97;3;112446;1;1;;1186482000;1092091000;Paris Saint-Germain;51622000;0;0;16
+behoud;2;164;Arsenal;ph45248-0;Lamine Sow;96;2;83824;0;0;;1466518000;1264889000;Paris Saint-Germain;62877000;0;0;2
+behoud;2;164;Manchester City;peuwzxj-0;Owen Thomas;97;2;97434;1;1;;1413217000;1319318000;Paris Saint-Germain;62119000;0;0;1
+behoud;2;164;Manchester City;p4hkmco-3;Renan Dias;98;2;141675;0;0;;181088000;158523000;Paris Saint-Germain;62875000;0;0;2
+behoud;2;164;Bayern München;p1xmvs2p-0;Gio Martinez;98;2;128179;0;0;;2342927000;1997877000;Paris Saint-Germain;63281000;0;0;0
+behoud;2;164;Bayern München;p1x2wkor-2;Leon Hartmann;97;3;112446;0;0;;243765000;207865000;Paris Saint-Germain;63279000;0;0;1
+behoud;2;164;FC Barcelona;p1kuz5fc-0;Raúl López;99;2;139044;0;0;;902446000;799739000;Paris Saint-Germain;63195000;0;0;0
+behoud;2;164;Real Madrid;p1j5qaml-2;Nahuel Barco;95;2;95715;0;0;;690763000;577797000;Paris Saint-Germain;62145000;0;0;2
+behoud;2;164;Paris Saint-Germain;p1oypl32-1;Elias De Clercq;96;2;75244;0;0;;713269000;614649000;Real Madrid;44416000;0;0;2
+herbouw;2;164;Bayern München;p1xmvs2p-0;Gio Martinez;98;2;128179;1;1;;2131010000;1961616000;Paris Saint-Germain;63281000;0;0;1
+herbouw;2;164;Bayern München;p1x2wkor-2;Leon Hartmann;97;3;112446;1;1;;222398000;204720000;Paris Saint-Germain;63279000;0;0;1
+behoud;2;172;Bayern München;p1xmvs2p-0;Gio Martinez;98;3;110380;0;0;;5236277000;4465114000;Paris Saint-Germain;60346000;0;0;0
+behoud;2;172;Bayern München;p1x2wkor-2;Leon Hartmann;97;3;112446;0;0;;4311866000;3676844000;Paris Saint-Germain;60344000;0;0;5
+herbouw;2;172;Bayern München;p1xmvs2p-0;Gio Martinez;98;2;128179;1;1;;2966278000;2730489000;Paris Saint-Germain;60346000;0;0;10
+herbouw;2;172;Bayern München;p1x2wkor-2;Leon Hartmann;97;3;112446;1;1;;3513602000;3234306000;Paris Saint-Germain;60344000;0;0;12

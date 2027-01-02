@@ -1,0 +1,56 @@
+﻿S;id;club;start_kas;start_eigen;start_fit;toets17_eigen;toets17_huur;toets17_fit;toets17_eigen_fit;toets17_kas;toets17_achterstand;toets17_voorzieningen_mis;inschrijving
+1;c11;Fortuna Sittard;389538;10;10;10;0;10;10;298267;0;;toegelaten
+1;c18;Telstar;57832;7;7;9;0;9;9;17202;0;;toegelaten
+1;c25;FC Emmen;88530;10;10;11;0;11;11;66613;0;;toegelaten
+1;c58;Sheffield United;745215;8;8;9;0;9;9;665608;0;;toegelaten
+1;c242;Famalicão;-1193829;9;9;9;1;10;9;-999211;203798;;toegelaten
+2;c11;Fortuna Sittard;842755;12;12;12;0;12;12;779345;0;;toegelaten
+2;c18;Telstar;20256;9;9;9;0;9;9;0;1306;;toegelaten
+2;c25;FC Emmen;77340;11;11;11;0;11;11;137324;0;;toegelaten
+2;c58;Sheffield United;616361;9;9;8;0;8;8;670587;0;;toegelaten
+2;c242;Famalicão;644774;10;10;8;1;9;8;381986;0;;toegelaten
+3;c11;Fortuna Sittard;151835;11;11;11;0;11;11;90563;0;;toegelaten
+3;c18;Telstar;45684;9;9;9;0;9;9;14178;0;;toegelaten
+3;c25;FC Emmen;-28191;9;9;9;0;9;9;-12601;31177;;toegelaten
+3;c58;Sheffield United;14697;5;5;7;0;7;7;0;18563;;toegelaten
+3;c242;Famalicão;830556;10;10;8;2;10;8;267773;0;;toegelaten
+4;c11;Fortuna Sittard;57862;11;11;11;0;11;11;0;6645;;toegelaten
+4;c18;Telstar;-52002;10;10;10;1;11;10;0;13371;;toegelaten
+4;c25;FC Emmen;244201;6;6;9;0;9;9;0;2279;;toegelaten
+4;c58;Sheffield United;801262;10;10;10;2;12;10;45959;0;;toegelaten
+4;c242;Famalicão;1702507;12;12;10;0;10;10;2616617;0;;toegelaten
+5;c11;Fortuna Sittard;836495;11;11;12;0;12;12;99300;0;;toegelaten
+5;c18;Telstar;32424;9;9;9;0;9;9;0;9740;;toegelaten
+5;c25;FC Emmen;225480;13;13;12;1;13;12;166598;0;;toegelaten
+5;c58;Sheffield United;1202708;8;8;7;4;11;7;896541;0;;toegelaten
+5;c242;Famalicão;2388440;9;9;8;2;10;8;2076869;0;;toegelaten
+6;c11;Fortuna Sittard;1111125;12;12;12;0;12;12;982449;0;;toegelaten
+6;c18;Telstar;0;7;7;7;0;7;7;0;87116;;toegelaten
+6;c25;FC Emmen;-58494;10;10;10;0;10;10;0;64835;;toegelaten
+6;c58;Sheffield United;505383;9;9;12;0;12;12;582504;0;;toegelaten
+6;c242;Famalicão;1264296;10;10;10;0;10;10;1039768;0;;toegelaten
+7;c11;Fortuna Sittard;294153;8;8;8;0;8;8;162255;0;;toegelaten
+7;c18;Telstar;113283;11;11;11;0;11;11;67467;0;;toegelaten
+7;c25;FC Emmen;0;7;7;10;2;12;10;83197;0;;toegelaten
+7;c58;Sheffield United;-116120;9;9;8;1;9;8;778756;0;;toegelaten
+7;c242;Famalicão;207221;9;9;9;0;9;9;116310;0;;toegelaten
+8;c11;Fortuna Sittard;139119;4;4;4;0;4;4;103903;0;;gemist
+8;c18;Telstar;0;8;8;8;0;8;8;0;296183;;toegelaten
+8;c25;FC Emmen;25668;9;9;10;0;10;10;40537;0;;toegelaten
+8;c58;Sheffield United;57344;10;10;10;0;10;10;0;8580;;toegelaten
+8;c242;Famalicão;0;5;5;5;0;5;5;0;915081;;toegelaten
+9;c11;Fortuna Sittard;-102727;3;3;3;0;3;3;-86727;292023;;gemist
+9;c18;Telstar;-1990;4;4;4;0;4;4;0;367638;;gemist
+9;c25;FC Emmen;0;9;9;8;0;8;8;0;43549;;toegelaten
+9;c58;Sheffield United;-130334;8;8;7;0;7;7;279544;0;;toegelaten
+9;c242;Famalicão;-23244;4;4;2;0;2;2;0;493598;;gemist
+10;c11;Fortuna Sittard;-75802;2;2;2;0;2;2;-29802;462847;;gemist
+10;c18;Telstar;17000;7;7;12;0;12;12;3832;0;;toegelaten
+10;c25;FC Emmen;-11851;7;7;6;0;6;6;0;283;;toegelaten
+10;c58;Sheffield United;1390;4;4;9;0;9;9;7418;0;;toegelaten
+10;c242;Famalicão;14000;7;7;10;0;10;10;2784;0;;toegelaten
+11;c11;Fortuna Sittard;17000;7;7;12;0;12;12;1850;0;;toegelaten
+11;c18;Telstar;13834;10;10;11;0;11;11;1211;0;;toegelaten
+11;c25;FC Emmen;75433;11;11;11;0;11;11;83653;0;;toegelaten
+11;c58;Sheffield United;73847;12;12;12;0;12;12;73567;0;;toegelaten
+11;c242;Famalicão;61154;10;10;10;1;11;10;19282;0;;toegelaten

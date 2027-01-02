@@ -97,9 +97,18 @@ test('Drie bieders – één winnaar, tegenbod, afbreken en herbeoordelen na kas
   for (const action of ['pass','match','withdraw']){
     const w=world(oudeBeginstand(123)),{c0:b,c1:s,c2:r,c3:a}=w.teams,p=s.roster.at(-1),price=2600;
     const bids=[r,a].map((t,i)=>{
-      const deal=D.aiDeal(w,t,p,s,price);
-      assert.ok(deal);
+      // Submit the two deliberate wage premiums directly. A board that
+      // does not like the default terms need not make a third opening
+      // offer first. Both proposals face the actual permit and reply.
+      const role=R.minutes42(w,t,R.report9(w,t,p)).role;
+      const deal=D.negotiate20(w,t,p,D.proposal(w,t,p,s,3,role),{},price);
+      assert.ok(deal?.willing);
       deal.weekly=D.euros17(deal.weekly*(i?1.3:2));
+      assert.ok(D.response42(w,t,p,deal,deal.weekly).agreed);
+      assert.ok(M.permitBid11(w,t,price,deal.fee,deal.weekly).ok);
+      assert.ok(D.withinOwner21(t,price,deal.weekly,w));
+      assert.ok(F.sustainableSigning(w,t,{...p,week17:deal.weekly},
+        price+deal.fee+D.due20(w,t),0,w.day,null,deal));
       return {seller:s,p,fee:price,deal};
     });
     assert.ok(M.offer(w,s.id,p.id,price));
@@ -166,7 +175,14 @@ test('Eerst verkopen – tekort, te lage loonruimte, geldige keten en verval',()
     assert.equal(w.offers.length,0);
     assert.equal(b.cash,reserveCash+sale-(success?price+offer.signing:0));
     assert.equal(s.cash,30000-sale-fee+(success?price:0));
-    if(sale&&!success)assert.match(w.bidLog[0].reason17,/Onvoldoende dekking voor het loon/);
+    if(sale&&!success){
+      assert.equal(w.bidLog[0].reason17,'Er dreigt een tekort bij de jaarafrekening.');
+      const letter=w.news.find(n=>n.msg.includes('Contract afgewezen')&&n.msg.includes(p.name));
+      assert.ok(letter?.msg.includes(w.bidLog[0].reason17));
+      assert.doesNotMatch(letter.msg,/wil meer zekerheid over de loonbetaling/);
+      assert.match(letter.msg,/afrekening|seizoen|betaling|tekort|loonkosten|kas|dag/i);
+    }
+    if(success)assert.equal(w.news.find(n=>n.msg.includes(p.name+' tekent voor'))?.msg,p.name+' tekent voor 3 seizoenen.');
     if(!sale)assert.match(w.bidLog[0].reason17,/directe betaling/);
   }
 });
@@ -348,8 +364,15 @@ test('Verplichte overname – volledige koopsom in depot, eenmalig uitkeren of t
 });
 
 test('Transfervrij buiten de periode – tekengeld, geen koopsom en geen tweede inschrijving',()=>{
-  const w=world(),b=w.teams.c0,p=w.free[0],start=b.cash;
+  const w=world(),b=w.teams.c0,start=b.cash;
   w.day=51;
+  // A low wage can legitimately produce a zero signing fee. This
+  // payment test needs a player actually asking for an advance.
+  const p=w.free.find(x=>{
+    const q=D.proposal(w,b,x,undefined,3);
+    return q.willing&&q.fee>0&&M.permitBid11(w,b,0,q.fee,q.weekly).ok;
+  });
+  assert.ok(p);
   assert.equal(M.windowOpen(w,b.id),false);
   assert.equal(M.offer(w,'free',p.id,1),false);
   assert.equal(M.offer(w,'free',p.id,0,3,10),false);
@@ -464,16 +487,26 @@ test('Contracteinde – ongebruikte cluboptie vervalt, AI kan dezelfde optie ben
 });
 
 test('Huur van een reserve – de verwachte selectiekrapte telt één keer',()=>{
-  const w=world(oudeBeginstand(123)),p=w.teams.c0.roster[1],t=w.teams.c44;
-  p.contract=3;
+  const w=world(oudeBeginstand(123)),t=w.teams.c44;
   t.roster=t.roster.slice(0,6);
+  // The receiving scout determines the projected rank. The previous
+  // example now comes fourth, so select a real sixth man by that report.
+  const p=w.teams.c0.roster.find(a=>{
+    const level=Q.overall(R.report9(w,t,a));
+    return t.roster.filter(b=>Q.overall(b)>level).length===5;
+  });
+  assert.ok(p);
+  p.contract=3;
   const quote=L.loanDestinations(w,p.id,1,false).find(o=>o.t===t);
   assert.equal(quote?.place,6);
   const depth=R.view14(w,t),need=R.recruitmentNeed(t,depth),report=R.report9(w,t,p);
   assert.ok(depth.pressure>0);
   const estimate={...report,potential:Q.overall(report)};
-  const score=R.recruitScore(t,estimate,quote.fee,need,true);
-  // A reserve already benefits from shortage in coverScore14. Only
-  // the existing rank penalty remains outside the valuation.
+  // The receiving club evaluates minutes and cover independently of
+  // what it pays. The fee still matters at the funding and tenant checks.
+  const score=R.recruitScore(t,estimate,0,need,true);
+  assert.ok(quote.fee>0);
   assert.ok(Math.abs(quote.interest-(score-.4))<1e-8);
+  assert.equal(quote.interest,L.interest42(t,report,0,need).interest);
+  assert.equal(L.interest42(t,report,R.spending44(t,depth)+1,need).interest,-Infinity);
 });

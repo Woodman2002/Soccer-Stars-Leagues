@@ -1,9 +1,23 @@
+// The first pay period can be a fraction of a week. A new signing from
+// the second window also gets the complete seasons after this one, while
+// a renewal replaces the incumbent's wage immediately. Keep the calendar
+// adjustment separate so a counteroffer can change the number of years.
+function payOffset49(w,renew,start=w.day){
+ return w.finished?0:Number(!renew&&start>=164)-portion11(w,start);
+}
+function payWeeks49(q){
+ return 52*Math.max(0,Math.max(1,q.years||1)+(q.payOffset49||0));
+}
+// No weekly equivalent for an already expired, provisional term.
+function weeklySigning49(amount,weeks){
+ return weeks>0?(amount||0)/weeks:0;
+}
 // Value all routes in weekly thousands. A guaranteed signing payment,
- // optional year and conditional premia have different risk and timing.
+// optional year and conditional premia have different risk and timing.
 function package42(t,p,d){
  const u=persona20(p),x=d.options20||{};
  const share=d.share42??target17[d.role]??0;
- const exposure=d.games42??14,years=Math.max(1,d.years||1);
+ const exposure=d.games42??14;
  const games=exposure*bound20(share*1.25);
  const finishRate=(p.life20?.goals||0)/((p.life20?.min||0)/90+5);
  const rank=t.ledger?.merit||0,prospect=(1+Math.tanh((d.stage42??0)/10))*.5;
@@ -12,7 +26,7 @@ function package42(t,p,d){
   chance*((x.title28||0)+(t.division===0?x.europe28||0:x.promotion||0));
  const discount=(.5+.5*u.risk)/(1+u.security);
  const bonus=uncertain*discount/52;
- const guarantee=(d.fee||0)/(52*years);
+ const guarantee=weeklySigning49(d.fee,payWeeks49(d));
  const extras=guarantee+bonus;
  // A salary concession for opportunities is already in the quote. Compare
  // offers by their surplus over the player's valuation, never add minutes again.
@@ -20,7 +34,10 @@ function package42(t,p,d){
  // both packages qualify, don't charge that premium to the incumbent
  // a second time when the player chooses between those same offers.
  const value=(d.weekly+extras)/Math.max(.001,d.comparisonReference42??d.reference42??base17(p));
- return {bonus,guarantee,extras,score:Math.log(Math.max(.0001,value))*(4+4*u.money)};
+ // Personal plans may distinguish already acceptable jobs. They cannot
+ // replace money, alter the wage floor or waive any sporting condition.
+ const plan=x.pact49?modWorldPlayerDialogue.judge49(t,p,d,x.pact49).value:0;
+ return {bonus,guarantee,extras,score:Math.log(Math.max(.0001,value))*(4+4*u.money)+plan};
 }
 function liveInterest42(w,t,p){
  const visits=w.follow28?.[p.id]||{};
@@ -112,9 +129,9 @@ function proposal(w,t,p,source,years=3,role,purpose,pending41){
  const path=modWorldRecruitment.minutes42(w,t,p,role,purpose==='loan'?'now':purpose==='option'||expiry?'next':purpose==='academy'&&!w.finished&&w.day<164?'now':undefined,pending41,
   purpose==='loan'&&p.contract===1?modWorldLoans.halfLoanEnd42(w):undefined);
  role??=path.role;
- if(![1,2,3,4].includes(years)||!Number.isInteger(role)||!roles17[role])return null;
+ if(!(source===t&&!w.finished&&!purpose?renewalYears49(p):[1,2,3,4]).includes(years)||!Number.isInteger(role)||!roles17[role])return null;
  const u=persona20(p),wait=source?0:searchYears41(w,p);
- const europe=europe41(w,t,p,source,nextSeason41(w,t,source,purpose),purpose==='loan',u),league=league41(w,t,p,source,u,wait);
+ const europe=europe41(w,t,p,source,offerSeason49(w,t,source,purpose)>w.year,purpose==='loan',u),league=league41(w,t,p,source,u,wait);
  const access=prospect42(w,t,p,path,u,pending41);
  const a=outlook(w,t,p,source,wait,league,europe,purpose,u,access),m=p.mood17,up=role-path.role;
  const academy=purpose==='academy';
@@ -158,7 +175,14 @@ function proposal(w,t,p,source,years=3,role,purpose,pending41){
  // a new deal starts next season with its full term still to run.
  const elapsed=a.renew?(w.finished?1:portion11(w)):0;
  const oldRemaining=a.renew?Math.max(0,p.contract-elapsed):0;
- const newRemaining=w.finished?years:years-elapsed;
+ // A pre-contract starts after the books close. An ordinary deferred
+ // purchase already starts on day 164. A loan has no new employment
+ // contract and its separate purchase option includes the signing fee.
+ const future=expiry||purpose==='option'||purpose==='loan';
+ const start=!future&&nextSeason41(w,t,source,purpose)?164:w.day;
+ const offset=future?0:payOffset49(w,a.renew,start);
+ const newRemaining=years+offset;
+ const weeks=52*newRemaining;
  const certainty=oldRemaining*(.35+.65*u.security);
  const experience=Math.log1p((p.life20?.min||0)/900);
  const achievement=.045*Math.tanh(experience/2)*u.ambition+.08*Math.tanh((p.caps15||0)/15)*u.money;
@@ -196,9 +220,11 @@ function proposal(w,t,p,source,years=3,role,purpose,pending41){
   }
   const rival=alternative*(.52+.44*drive);
   const minimum=euros17(Math.max(quote*(.83+.14*agent.firm),guarantee,rival));
-  const weekly=euros17(Math.max(minimum,quote));
+  // The reservation price remains private and precise. Only the
+  // amount communicated to the club follows the usual wage steps.
+  const weekly=modCorePlayers.weeklyOffer49(quote,minimum);
   const fee=Math.round(weekly*(months+(years-1)*.7+drive*.6));
-  return {minimum,weekly,fee,reference42:weekly+fee/(52*years)};
+  return {minimum,weekly,fee,reference42:weekly+weeklySigning49(fee,weeks)};
  }
  const terms=price(agent,a.diff);
  if(a.renew&&agent.outsideRound){
@@ -213,8 +239,9 @@ function proposal(w,t,p,source,years=3,role,purpose,pending41){
   terms.comparisonFee42=own.fee;
  }
  const {weekly}=terms;
- if(a.renew&&agent.offers&&agent.alternative>weekly&&agent.patience*u.ambition>u.loyal&&role<=m?.role&&w.day<end16(w))reason='Zijn zaakwaarnemer wil eerst het andere aanbod bespreken.';
  const sporting=europe.reason||league.reason;
+ const weighing49=!sporting&&a.renew&&agent.offers&&agent.alternative>weekly&&agent.patience*u.ambition>u.loyal&&role<=m?.role&&w.day<end16(w);
+ if(weighing49)reason='Zijn zaakwaarnemer wil eerst het andere aanbod bespreken.';
  if(sporting)reason=a.reason;
  // The player can still accept work which ends this season. A binding
  // transfer for next year and a renewal require an intention to continue.
@@ -222,8 +249,10 @@ function proposal(w,t,p,source,years=3,role,purpose,pending41){
  const continues=years>1||purpose==='option'||w.finished||w.day>=164||nextSeason41(w,t,source,purpose);
  if((!reason||a.stepReview42)&&!academy&&purpose!=='loan'&&continues&&retirement42(w,p,true,u).stop)
   reason='Hij overweegt na dit seizoen te stoppen en wil nu niet voor volgend seizoen tekenen.';
+ else if(weighing49)a.weighing49=true;
  if(a.stepReview42&&(reason!==a.reason||years<=p.contract))delete a.stepReview42;
  return {...a,role,years,...terms,reason,willing:!reason,
+  ...(offset?{payOffset49:offset}:{}),
   share42:path.share,games42:path.games,credibility42:path.credibility,access42:access,
   stage42:(modCorePlayers.quality(t)??overall(p))-(marketLevel42(w,t)??overall(p)),
   ...(sporting?{sporting41:europe.hard||league.hard?'refused':'pending'}:{})};

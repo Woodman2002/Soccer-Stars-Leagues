@@ -1,0 +1,242 @@
+﻿seizoen;van;naar;n;leeftijd_oud;rating_oud;mediaan_weekloon_oud;rating_nieuw;mediaan_weekloon_nieuw;oud80;nieuw80;oud90;nieuw90
+1;nieuw;opleiding;699;;;;50.37;;0;2;0;0
+1;nieuw;speelbaar;185;;;;63.13;2650;0;4;0;1
+1;nieuw;extern;10;;;;67.2;3475.0;0;2;0;0
+1;nieuw;vrij;36;;;;54.39;;0;0;0;0
+1;nieuw;externe opleiding;111;;;;49.64;;0;0;0;0
+1;speelbaar;uit register;57;35;61.21;2000;;;4;0;0;0
+1;speelbaar;speelbaar;2315;25.85;64.12;3000;64.33;2900;234;237;38;39
+1;speelbaar;extern;16;27.44;69.94;5275.0;70.19;4325.0;3;3;0;0
+1;speelbaar;vrij;11;28.36;45.64;190;45.45;;1;1;0;0
+1;extern;uit register;30;33.6;66.47;3625.0;;;2;0;0;0
+1;extern;speelbaar;34;24.53;66.56;3675.0;66.76;3575.0;6;6;3;3
+1;extern;extern;924;26.23;65.74;3650.0;65.79;3700.0;69;76;5;5
+1;extern;vrij;14;27.57;59.14;1525.0;59.14;;1;1;1;1
+1;vrij;uit register;8;35;56.25;;;;0;0;0;0
+1;vrij;speelbaar;68;26.4;63.81;;63.91;2850.0;12;12;3;2
+1;vrij;extern;2;33.5;79.5;;79;18450.0;1;0;0;0
+1;vrij;vrij;1;23;26;;26;;0;0;0;0
+1;externe opleiding;uit register;54;18.06;43.94;;;;0;0;0;0
+1;externe opleiding;speelbaar;9;18;63.89;;64.44;2500;0;1;0;0
+1;externe opleiding;extern;4;18.5;70.5;;71.5;5600.0;1;1;0;0
+1;externe opleiding;vrij;9;18.44;56.33;;56.89;;0;0;0;0
+1;externe opleiding;externe opleiding;28;17.79;48.25;;48.79;;0;0;0;0
+2;nieuw;opleiding;542;;;;50.93;;0;11;0;0
+2;nieuw;externe opleiding;100;;;;49.54;;0;0;0;0
+2;opleiding;uit register;340;18.27;46.78;;;;0;0;0;0
+2;opleiding;opleiding;201;17.8;48.9;;49.62;;0;0;0;0
+2;opleiding;speelbaar;106;18.18;62.16;;62.98;2487.5;2;2;0;0
+2;opleiding;extern;4;18;66.25;;66.5;8850.0;0;0;0;0
+2;opleiding;vrij;48;18.04;54.56;;55.08;;0;0;0;0
+2;speelbaar;uit register;67;34.94;61.45;2420;;;4;0;1;0
+2;speelbaar;speelbaar;2456;25.97;64.68;3000.0;64.83;3300.0;253;257;44;47
+2;speelbaar;extern;27;26.85;65.7;2950;65.52;3700;1;1;0;0
+2;speelbaar;vrij;61;27.9;49.97;630;49.82;;2;2;0;0
+2;extern;uit register;22;34.55;63.55;3900.0;;;4;0;0;0
+2;extern;speelbaar;29;29.21;67.66;4850;67.45;6200;3;3;0;0
+2;extern;extern;840;26.74;66.53;3900.0;66.53;4050.0;75;71;5;5
+2;extern;vrij;65;29;58.25;1575;57.94;;0;0;0;0
+2;vrij;uit register;1;38;59;;;;0;0;0;0
+2;vrij;speelbaar;67;22.4;53.91;;54.27;1100;2;2;1;1
+2;vrij;extern;1;19;66;;67;4500;0;0;0;0
+2;vrij;vrij;2;28;43.5;;43.5;;0;0;0;0
+2;externe opleiding;uit register;76;18.34;45.68;;;;0;0;0;0
+2;externe opleiding;speelbaar;2;18.5;72.5;;73;9700.0;0;0;0;0
+2;externe opleiding;extern;9;17.78;59.67;;60.33;1725;0;0;0;0
+2;externe opleiding;vrij;11;18.09;51.64;;52.27;;0;0;0;0
+2;externe opleiding;externe opleiding;41;17.8;52.54;;53.24;;0;0;0;0
+3;nieuw;opleiding;577;;;;50.18;;0;8;0;0
+3;nieuw;externe opleiding;99;;;;50.7;;0;1;0;0
+3;opleiding;uit register;355;18.36;46.83;;;;1;0;0;0
+3;opleiding;opleiding;238;18.03;50.38;;51.11;;2;2;0;0
+3;opleiding;speelbaar;76;18.25;64.53;;65.2;3225.0;8;8;0;0
+3;opleiding;extern;7;18.57;61.14;;61.86;1725;0;0;0;0
+3;opleiding;vrij;67;18.42;54.18;;54.93;;0;0;0;0
+3;speelbaar;uit register;83;34.58;62.41;2650;;;5;0;2;0
+3;speelbaar;speelbaar;2359;26.2;65.37;3450;65.47;3652;250;261;44;43
+3;speelbaar;extern;49;26.71;68.29;5800;68.22;8200;4;4;0;0
+3;speelbaar;vrij;169;28.21;52.66;880;52.44;;5;5;2;1
+3;extern;uit register;37;35.16;66.54;6500;;;3;0;0;0
+3;extern;speelbaar;46;27.02;70.59;6250.0;70.67;8000.0;5;5;2;2
+3;extern;extern;709;27.03;66.8;4150;66.8;4150;64;62;3;3
+3;extern;vrij;89;29.31;61.4;2450;61.1;;0;0;0;0
+3;vrij;uit register;7;33;52.29;;;;1;0;0;0
+3;vrij;speelbaar;146;24.97;54.8;;54.86;1100.0;1;1;0;1
+3;vrij;extern;7;28;60.86;;61;3250;0;0;0;0
+3;vrij;vrij;27;30.48;48.81;;48.07;;0;0;0;0
+3;externe opleiding;uit register;68;18.28;46.13;;;;0;0;0;0
+3;externe opleiding;speelbaar;2;19.5;59;;60;4745.0;0;0;0;0
+3;externe opleiding;extern;8;18.5;62.62;;63;2512.5;0;0;0;0
+3;externe opleiding;vrij;15;18.33;55.53;;56.07;;0;0;0;0
+3;externe opleiding;externe opleiding;48;17.75;53.08;;53.96;;0;0;0;0
+4;nieuw;opleiding;546;;;;50.23;;0;5;0;1
+4;nieuw;externe opleiding;95;;;;50.6;;0;0;0;0
+4;opleiding;uit register;402;18.5;46.53;;;;0;0;0;0
+4;opleiding;opleiding;240;17.9;50.06;;50.74;;2;2;0;0
+4;opleiding;speelbaar;92;18.16;64.7;;65.58;3575.0;8;9;0;0
+4;opleiding;extern;11;18.27;60.45;;61.36;2025;0;0;0;0
+4;opleiding;vrij;70;18.49;54.01;;54.64;;0;0;0;0
+4;speelbaar;uit register;114;34.4;64.36;3275.0;;;15;0;3;0
+4;speelbaar;speelbaar;2250;26.41;65.78;3850.0;65.88;4050.0;252;259;42;40
+4;speelbaar;extern;37;28.14;70.27;5500;70.11;6900;5;5;0;0
+4;speelbaar;vrij;228;27.97;56.29;1300.0;56.07;;3;3;1;1
+4;extern;uit register;40;35.62;65.92;3850.0;;;4;0;0;0
+4;extern;speelbaar;39;27.21;71.9;6300;72;7200;5;5;0;0
+4;extern;extern;581;27.14;67.52;4750;67.53;4950;56;54;3;3
+4;extern;vrij;120;28.93;61.67;2187.5;61.33;;1;1;0;0
+4;vrij;uit register;34;32.65;50.85;;;;0;0;0;0
+4;vrij;speelbaar;190;25.36;56.24;;56.32;1325.0;5;5;1;1
+4;vrij;extern;29;29.45;62.59;;62.31;2650;0;0;0;0
+4;vrij;vrij;114;28.89;51.68;;51.29;;0;0;0;0
+4;externe opleiding;uit register;71;18.46;46.32;;;;0;0;0;0
+4;externe opleiding;speelbaar;6;18.5;71.33;;72.33;7600.0;1;1;0;0
+4;externe opleiding;extern;11;18.27;65.18;;65.73;4850;0;0;0;0
+4;externe opleiding;vrij;16;18.62;55.06;;55.69;;0;0;0;0
+4;externe opleiding;externe opleiding;43;17.91;53.35;;53.98;;0;0;0;0
+5;nieuw;opleiding;583;;;;50.38;;0;7;0;0
+5;nieuw;speelbaar;21;;;;33.1;105;0;0;0;0
+5;nieuw;externe opleiding;98;;;;49.82;;0;2;0;0
+5;opleiding;uit register;415;18.4;46.97;;;;0;0;0;0
+5;opleiding;opleiding;209;17.96;50.29;;50.98;;0;0;0;0
+5;opleiding;speelbaar;73;18.3;64.3;;65.08;3600;7;7;1;1
+5;opleiding;extern;17;18.59;56.88;;57.71;1200;0;0;0;0
+5;opleiding;vrij;72;18.36;54.69;;55.31;;0;0;0;0
+5;speelbaar;uit register;101;34.6;63.41;3200;;;9;0;1;0
+5;speelbaar;speelbaar;2241;26.64;66.04;4200;66.13;4200;263;274;39;43
+5;speelbaar;extern;53;27.62;66.47;4000;66.36;4650;2;2;0;0
+5;speelbaar;vrij;182;27.48;56.56;1387.5;56.49;;5;5;1;1
+5;extern;uit register;33;34.91;68.09;8400;;;3;0;0;0
+5;extern;speelbaar;32;28.56;75.72;12900.0;75.62;13800.0;7;7;2;2
+5;extern;extern;518;27.26;67.33;4700.0;67.31;4800.0;49;50;1;1
+5;extern;vrij;86;29.64;63.81;3275.0;63.45;;0;0;0;0
+5;vrij;uit register;77;31.48;52.86;;;;0;0;0;0
+5;vrij;speelbaar;212;26.49;57.32;;57.24;1737.5;3;3;1;1
+5;vrij;extern;69;27.7;63.81;;63.57;3250;1;1;0;0
+5;vrij;vrij;190;28.06;53.06;;52.61;;0;0;0;0
+5;externe opleiding;uit register;60;18.4;47.02;;;;0;0;0;0
+5;externe opleiding;extern;20;18.4;56.6;;57.1;1587.5;0;0;0;0
+5;externe opleiding;vrij;11;17.91;53.45;;54.36;;0;0;0;0
+5;externe opleiding;externe opleiding;47;18.02;55.04;;55.85;;0;1;0;0
+6;nieuw;opleiding;512;;;;49.65;;0;7;0;1
+6;nieuw;speelbaar;14;;;;32.21;94.5;0;0;0;0
+6;nieuw;externe opleiding;107;;;;50.25;;0;1;0;0
+6;opleiding;uit register;409;18.43;47.07;;;;0;0;0;0
+6;opleiding;opleiding;234;17.88;49.63;;50.35;;0;0;0;0
+6;opleiding;speelbaar;74;18.26;66.92;;67.66;3875.0;7;10;0;0
+6;opleiding;extern;17;18.12;60.59;;61.29;1625;0;0;0;0
+6;opleiding;vrij;58;18.31;54.81;;55.55;;0;0;0;0
+6;speelbaar;uit register;136;34.95;63.26;3750.0;;;11;0;1;0
+6;speelbaar;speelbaar;2196;26.92;66.14;4200.0;66.19;4400.0;270;270;43;45
+6;speelbaar;extern;61;28.52;66.7;4200;66.61;4750;3;4;0;0
+6;speelbaar;vrij;186;27.17;55.27;1100.0;55.19;;7;7;3;3
+6;extern;uit register;35;35.8;65.97;4750;;;1;0;0;0
+6;extern;speelbaar;33;29.27;75.48;14100;75.39;15400;9;9;0;0
+6;extern;extern;534;27.05;66.66;4425.0;66.64;4750.0;43;40;1;0
+6;extern;vrij;75;29.27;59.91;2075;59.57;;0;0;0;0
+6;vrij;uit register;79;32.23;55.11;;;;0;0;0;0
+6;vrij;speelbaar;221;26.11;57.29;;57.35;1475;4;4;1;1
+6;vrij;extern;72;26.83;62.61;;62.58;2500.0;1;1;0;0
+6;vrij;vrij;169;27.78;52.01;;51.57;;0;0;0;0
+6;externe opleiding;uit register;59;18.39;47.29;;;;0;0;0;0
+6;externe opleiding;extern;23;18.43;59.91;;60.52;1975;2;2;0;0
+6;externe opleiding;vrij;7;18.86;57.14;;58;;0;0;0;0
+6;externe opleiding;externe opleiding;56;17.98;52.48;;53.14;;1;1;0;0
+7;nieuw;opleiding;487;;;;49.11;;0;5;0;2
+7;nieuw;speelbaar;28;;;;31.29;84.0;0;0;0;0
+7;nieuw;externe opleiding;108;;;;49.74;;0;0;0;0
+7;opleiding;uit register;403;18.49;46.57;;;;0;0;0;0
+7;opleiding;opleiding;186;17.94;48.54;;49.16;;0;0;0;0
+7;opleiding;speelbaar;72;18.5;65.42;;66.18;4375.0;7;8;1;1
+7;opleiding;extern;12;18.5;63.5;;64.25;3200.0;0;0;0;0
+7;opleiding;vrij;73;18.41;53.89;;54.44;;0;0;0;0
+7;speelbaar;uit register;125;34.9;63.54;3900;;;5;0;0;0
+7;speelbaar;speelbaar;2193;27.19;66.15;4350;66.18;4500;279;282;43;43
+7;speelbaar;extern;48;27.44;70.02;6500.0;69.81;7400.0;3;3;1;1
+7;speelbaar;vrij;172;27.78;55.79;1250.0;55.54;;6;6;2;2
+7;extern;uit register;44;35.68;66.25;4350.0;;;3;0;0;0
+7;extern;speelbaar;26;28.31;72;12050.0;72;12200.0;5;6;0;0
+7;extern;extern;561;26.75;66.06;4400;66.03;4650;37;34;0;0
+7;extern;vrij;76;29.53;62.45;2400.0;62.08;;2;1;0;0
+7;vrij;uit register;85;31.55;51.62;;;;0;0;0;0
+7;vrij;speelbaar;247;25.88;55.23;;55.26;1125;7;7;3;3
+7;vrij;extern;48;26.56;64.15;;64.02;3600.0;0;0;0;0
+7;vrij;vrij;115;28.54;51.89;;51.43;;0;0;0;0
+7;externe opleiding;uit register;78;18.46;45.87;;;;0;0;0;0
+7;externe opleiding;speelbaar;2;17;68.5;;68.5;5550.0;0;0;0;0
+7;externe opleiding;extern;24;18.38;61.75;;62.54;2750.0;1;1;0;0
+7;externe opleiding;vrij;10;18.7;54.9;;55.9;;0;0;0;0
+7;externe opleiding;externe opleiding;49;18.04;53.2;;53.92;;1;1;0;0
+8;nieuw;opleiding;502;;;;49.14;;0;10;0;0
+8;nieuw;speelbaar;28;;;;33.5;117.5;0;0;0;0
+8;nieuw;externe opleiding;117;;;;49.09;;0;0;0;0
+8;opleiding;uit register;368;18.44;44.9;;;;0;0;0;0
+8;opleiding;opleiding;166;17.79;48.51;;49.26;;1;1;1;1
+8;opleiding;speelbaar;65;18.12;65.83;;66.51;5700;4;6;1;1
+8;opleiding;extern;16;17.94;62.69;;63.06;3300.0;0;0;0;0
+8;opleiding;vrij;58;18.26;55.17;;55.91;;0;0;0;0
+8;speelbaar;uit register;137;35.17;63.85;4150;;;9;0;2;0
+8;speelbaar;speelbaar;2153;27.31;65.93;4400;65.93;4500;283;284;44;39
+8;speelbaar;extern;69;28.75;68.9;5800;68.72;7900;8;8;0;0
+8;speelbaar;vrij;209;27.64;52.61;940;52.36;;3;3;1;1
+8;extern;uit register;40;35.17;67.4;6050.0;;;5;0;0;0
+8;extern;speelbaar;37;27.81;71.86;9100;71.78;10800;8;7;0;0
+8;extern;extern;537;26.57;66.35;4750;66.36;4800;25;28;1;1
+8;extern;vrij;79;28.47;60.2;2150;60.08;;0;0;0;0
+8;vrij;uit register;56;31.75;54.07;;;;0;0;0;0
+8;vrij;speelbaar;251;25.98;55.92;;55.91;1275;6;5;2;2
+8;vrij;extern;50;28.24;64.2;;64.14;3550.0;0;0;0;0
+8;vrij;vrij;89;28.89;49.93;;49.46;;1;1;0;0
+8;externe opleiding;uit register;76;18.59;46.55;;;;0;0;0;0
+8;externe opleiding;speelbaar;1;17;69;;70;5100;0;0;0;0
+8;externe opleiding;extern;30;18.23;57.93;;58.67;1787.5;0;0;0;0
+8;externe opleiding;vrij;9;18.56;58.11;;58.33;;0;0;0;0
+8;externe opleiding;externe opleiding;41;18.05;52.34;;53.12;;1;1;0;0
+9;nieuw;opleiding;522;;;;49.06;;0;10;0;2
+9;nieuw;speelbaar;49;;;;32.45;99;0;0;0;0
+9;nieuw;externe opleiding;97;;;;50.59;;0;0;0;0
+9;opleiding;uit register;370;18.35;45.38;;;;1;0;0;0
+9;opleiding;opleiding;195;17.78;48.84;;49.55;;1;1;0;0
+9;opleiding;speelbaar;57;18.23;67.21;;67.93;5800;8;9;1;1
+9;opleiding;extern;15;18.27;60.33;;61.13;2500;1;1;0;0
+9;opleiding;vrij;31;18.42;57.77;;58.26;;0;0;0;0
+9;speelbaar;uit register;144;35.1;64.33;4600.0;;;15;0;1;0
+9;speelbaar;speelbaar;2159;27.44;65.69;4250;65.7;4400;276;280;37;38
+9;speelbaar;extern;58;28.83;65.26;4976.0;65.14;4975.0;5;5;0;0
+9;speelbaar;vrij;174;27.64;52.24;1075.0;52.1;;6;7;4;4
+9;extern;uit register;43;35.88;67.26;6900;;;0;0;0;0
+9;extern;speelbaar;36;26.53;70.33;5950.0;70.44;7600.0;5;5;0;0
+9;extern;extern;554;26.4;65.89;4550.0;65.89;4650.0;30;29;1;1
+9;extern;vrij;69;30.06;64.13;3250;63.74;;1;1;0;0
+9;vrij;uit register;48;32.4;52.58;;;;0;0;0;0
+9;vrij;speelbaar;251;26.06;55.1;;55.12;1300;4;4;1;1
+9;vrij;extern;43;27.86;58.14;;57.95;2450;0;0;0;0
+9;vrij;vrij;102;29.15;49.07;;48.67;;0;0;0;0
+9;externe opleiding;uit register;75;18.33;45.79;;;;1;0;0;0
+9;externe opleiding;extern;21;18.43;56.33;;57.1;1425;0;0;0;0
+9;externe opleiding;vrij;15;18.13;55.93;;56.2;;0;0;0;0
+9;externe opleiding;externe opleiding;47;18;52.45;;53.11;;0;0;0;0
+10;nieuw;opleiding;506;;;;49.22;;0;7;0;2
+10;nieuw;speelbaar;14;;;;31.5;85.5;0;0;0;0
+10;nieuw;externe opleiding;98;;;;51.78;;0;0;0;0
+10;opleiding;uit register;392;18.36;45.48;;;;1;0;0;0
+10;opleiding;opleiding;172;17.83;47.25;;47.87;;0;0;0;0
+10;opleiding;speelbaar;85;18;65.05;;65.94;4900;10;11;2;3
+10;opleiding;extern;12;18.08;54.75;;55.25;970.0;0;0;0;0
+10;opleiding;vrij;56;18.34;55.93;;56.59;;0;0;0;0
+10;speelbaar;uit register;174;35.05;63.29;3861.0;;;16;0;1;0
+10;speelbaar;speelbaar;2184;27.45;65.03;4190.0;65.01;4259.0;278;285;39;35
+10;speelbaar;extern;55;28.15;65.13;4650;64.91;5300;3;3;0;0
+10;speelbaar;vrij;139;28.5;50.83;896;50.51;;1;1;0;0
+10;extern;uit register;47;35.55;65.21;5500;;;1;0;0;0
+10;extern;speelbaar;36;25.39;69.11;7300.0;69.5;8050.0;4;6;0;0
+10;extern;extern;538;26.32;65.04;4200.0;65.03;4200.0;30;30;1;1
+10;extern;vrij;70;30.03;62;3100.0;61.66;;0;0;0;0
+10;vrij;uit register;45;34.64;52.02;;;;0;0;0;0
+10;vrij;speelbaar;246;26.93;53.7;;53.63;1225.0;7;8;4;4
+10;vrij;extern;47;27.02;63.72;;63.7;3200;1;1;0;0
+10;vrij;vrij;53;30.87;47.72;;47.15;;0;0;0;0
+10;externe opleiding;uit register;67;18.7;47.36;;;;0;0;0;0
+10;externe opleiding;speelbaar;5;18.4;65;;66;4200;0;0;0;0
+10;externe opleiding;extern;23;18.3;57.43;;58.13;1750;0;0;0;0
+10;externe opleiding;vrij;6;18.5;51.83;;52;;0;0;0;0
+10;externe opleiding;externe opleiding;43;17.88;52.86;;53.47;;0;0;0;0

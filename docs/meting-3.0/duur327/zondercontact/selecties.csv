@@ -1,0 +1,9 @@
+jaar,id,club,begin,eigen,huur,totaal,volgend,partnerhuur,gemist
+1,c138,AC Milan,8,6,0,6,11,0,0
+1,c264,Portimonense,9,9,0,9,6,0,0
+2,c26,Vitesse,9,9,0,9,5,0,0
+2,c104,Atlético Madrid,7,4,4,8,10,0,2
+2,c141,Como,9,8,0,8,5,0,0
+2,c193,Dunkerque,7,8,2,10,6,0,1
+2,c200,Laval,10,9,0,9,4,0,0
+2,c217,OH Leuven,10,10,0,10,6,0,0

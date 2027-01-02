@@ -1,0 +1,123 @@
+{
+    "original": "99e825dc4a1599e30c8ef087c4d000fc438ed255fb026dde808d7e570f447510",
+    "worker": "3e30c1985f22bc1024efe372256a77cf08c4b3dd3edd4fec0133205d78c4f8bb",
+    "ui": "c08e414b5c038dd9063148a19294f38c99cbce73590c96886c1fd3d9b952b466",
+    "input": "ec92e4514935f6ac1903185e1e0aad2f700e843b5d65168ae1a8ceb464a62fce",
+    "mode": "nieuw",
+    "id": "pcbv6bx-2",
+    "clause": {
+        "club": "c271",
+        "holder": "c95",
+        "price": 4,
+        "percent": 10
+    },
+    "part": 0.5,
+    "originalRows": [
+        [
+            "pcbv6bx-2",
+            "c95",
+            "c199",
+            9,
+            0
+        ],
+        [
+            "pv5bob2-7",
+            "c95",
+            "c131",
+            153,
+            1
+        ]
+    ],
+    "opening": [
+        {
+            "id": "c271",
+            "cash": 80.201,
+            "sales": 0,
+            "signings": 4,
+            "holder": false,
+            "due": 0,
+            "proceeds": 0.5,
+            "expected": -4.612,
+            "cautious": -5.112,
+            "secured": 0
+        },
+        {
+            "id": "c95",
+            "cash": 248.629,
+            "sales": 0,
+            "signings": 0,
+            "holder": true,
+            "due": 0,
+            "proceeds": 161.5,
+            "expected": 190.225,
+            "cautious": 26.697,
+            "secured": 161.5
+        },
+        {
+            "id": "c199",
+            "cash": 160.839,
+            "sales": 0,
+            "signings": 317,
+            "deposit": 9,
+            "holder": false,
+            "due": 0,
+            "proceeds": 0,
+            "expected": 23.626,
+            "cautious": 23.626,
+            "secured": 0
+        }
+    ],
+    "before": true,
+    "after": {
+        "clubs": [
+            {
+                "id": "c271",
+                "cash": 80.701,
+                "sales": 0.5,
+                "signings": 4,
+                "holder": false,
+                "due": 0
+            },
+            {
+                "id": "c95",
+                "cash": 410.129,
+                "sales": 161.5,
+                "signings": 0,
+                "holder": false,
+                "due": 0
+            },
+            {
+                "id": "c199",
+                "cash": 160.839,
+                "sales": 0,
+                "signings": 326,
+                "holder": true,
+                "due": 0
+            }
+        ],
+        "events": [
+            {
+                "year": 3,
+                "day": 164,
+                "id": "pcbv6bx-2",
+                "name": "Gustavo Costa",
+                "from": "c95",
+                "to": "c199",
+                "fee": 9,
+                "type": "Transfer",
+                "share": 0.5,
+                "beneficiary": "c271"
+            }
+        ],
+        "sales": [
+            [
+                "pcbv6bx-2",
+                "c95",
+                21012,
+                8.5
+            ]
+        ],
+        "buys": []
+    },
+    "valid": true
+}

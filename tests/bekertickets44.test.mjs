@@ -131,7 +131,7 @@ test('De latere vijfjaarsperiode vervangt uitsluitend het oudste jaar. Loting en
  assert.equal(perCountry(w)[0].length,3);
  assert.deepEqual(w.euOrder11[0],country);
  const guide=UI.europeanPlaces(base,country);
- assert.match(guide,/nummer 2/i);assert.match(guide,/Conference League/);assert.match(guide,/dag 17/);
+ assert.match(guide,/nummer 2/i);assert.match(guide,/Conference League/);assert.match(guide,/22 jul 2027/);
 });
 test('Een oude licentie-uitspraak telt geen tweede jaar mee. De nieuwe Europese uitsluiting blijft bindend',()=>{
  const w=structuredClone(base),g=w.pyramid[country][0];
@@ -221,7 +221,7 @@ test('Toelating in archief, uitsluiting per jaar en toelichting van alle acht bo
  for(const [rank,c] of countries.entries()){
   const guide=UI.europeanPlaces(w,c),cl=rank<2?3:rank<6?2:1;
   assert.match(guide,/voor S2 · 2027\/28/);
-  assert.match(guide,/dag 17/);
+  assert.match(guide,/22 jul 2027/);
   assert.ok(guide.includes(cl+' CL · 1 EL · 1 Conference League.'));
   assert.equal(guide.includes('Wint nummer 4 de beker?'),rank>=6);
   assert.ok(guide.includes('Wint nummer '+(cl+1)+' zelf de beker?'));

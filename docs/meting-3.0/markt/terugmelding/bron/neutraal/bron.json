@@ -1,0 +1,19 @@
+{
+  "origineel": {
+    "mededinging49.py": "48a5fd7c4a5b2a9a0b4f25ac9eb92c6cb28b281b087ac0149370d4eef74fc7b9",
+    "vrijeopening49.py": "4a93956a7d2326000be38173c3f5f40fcd61f8fdc75374e4baf66fd4015e811b",
+    "round-pool.mjs": "ba08f69fd067816eb50f5016aa52dd5610e252e32cd1f80bbece807d9a149ae9",
+    "season-1-opening.json.gz": "0b0b657149b5c4aa18ade89e8c783fb5a53b8c38388829d6eb73e89235acc27d",
+    "season-1-deadline.json.gz": "8db99089acfc407239c47905e5e19cf318ecc8348c77ab7d39a54396b2c1ba1b",
+    "season-1-events.jsonl.gz": "1523f26608a3df92e1e9eae08594c5659a68938e07404d195c19704edc8d9770"
+  },
+  "bewaard": {
+    "mededinging49.py": "48a5fd7c4a5b2a9a0b4f25ac9eb92c6cb28b281b087ac0149370d4eef74fc7b9",
+    "vrijeopening49.py": "4a93956a7d2326000be38173c3f5f40fcd61f8fdc75374e4baf66fd4015e811b",
+    "round-pool.mjs": "ba08f69fd067816eb50f5016aa52dd5610e252e32cd1f80bbece807d9a149ae9",
+    "season-1-opening.json.gz": "0b0b657149b5c4aa18ade89e8c783fb5a53b8c38388829d6eb73e89235acc27d",
+    "season-1-deadline.json.gz": "8db99089acfc407239c47905e5e19cf318ecc8348c77ab7d39a54396b2c1ba1b",
+    "season-1-events.jsonl.gz": "ad60a19f4d7bc5609efab1037acb553ba33771e9ff3e7234ada59285e5d190f9"
+  },
+  "geselecteerd": 9678
+}

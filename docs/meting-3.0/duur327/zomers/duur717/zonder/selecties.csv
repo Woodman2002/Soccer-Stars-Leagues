@@ -1,0 +1,14 @@
+jaar,id,club,begin,eigen,huur,totaal,volgend,partnerhuur,gemist
+1,c100,Greuther Fürth,8,8,0,8,6,0,0
+1,c170,Paris Saint-Germain,9,6,0,6,10,0,0
+1,c215,Cercle Brugge,7,7,0,7,6,0,0
+1,c236,Oostende,7,7,0,7,6,0,0
+1,c268,Mafra,8,8,0,8,6,0,0
+2,c60,Stoke City,8,8,0,8,1,0,0
+2,c99,Fortuna Düsseldorf,9,8,0,8,6,0,0
+2,c127,Málaga,8,8,0,8,4,0,0
+2,c200,Laval,9,9,0,9,5,0,0
+2,c203,Caen,7,8,0,8,5,0,0
+2,c235,Deinze,10,9,0,9,6,0,0
+2,c255,Leiria,10,8,4,12,10,0,2
+2,c268,Mafra,6,8,1,9,5,0,0

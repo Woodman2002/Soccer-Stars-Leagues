@@ -6,14 +6,16 @@ globalThis.matchMedia=()=>({matches:false,addEventListener(){}});
 globalThis.document={addEventListener(){},documentElement:{classList:{toggle(){}}}};
 globalThis.location=new URL('https://localhost/');
 const {world_career:C,world_deals:D,world_jobs:J,world_coach_talk:T,hall32:H,
+ world_education:E,world_finance:F,world_coach_finance:Ledgers,
  core_match:M,core_clock:K,core_ai:A}=await engine();
 const {world_storage:S}=await engine('ui/game.js','ui/career.js');
 
 // These isolated fixtures exercise the board only. No set score is ever
 // used by the season runner or for conclusions about competition balance.
 const club='c68';
-function season(user=false){
+function season(user=false,prepare){
  const w=C.createWorld(user?club:'c0',23901),t=w.teams[club];
+ prepare?.(w,t);
  const matches=w.fixtures.filter(f=>f.type==='league'&&[f.a,f.h].includes(club)).sort((a,b)=>a.day-b.day);
  const lose=(f,win=false)=>{f.sc=(f.a===club)!==win?[2,0]:[0,2];f.winner=f.sc[0]?f.h:f.a};
  for(const f of matches.slice(0,7))lose(f);
@@ -112,4 +114,71 @@ test('Een divisielabel alleen verandert de speelsterkte en de gekozen zet niet',
   assert.ok(Number.isFinite(before.level));
   assert.equal(before.level,after.level);
  }
+});
+
+for(const user of [false,true])test('17-17 · '+(user?'Eigen trainer':'AI-trainer')+' krijgt één ontslag. Lesvervanging, interim en einde interim blijven afzonderlijk herkenbaar.',()=>{
+ const {round9:round}=F;
+ let id,assistant;
+ const {w,t}=season(user,(w,t)=>{
+  id=t.boss20.id;
+  // Actual accrued wages fund the lesson. The old world has no course records.
+  assert.equal(w.education49,undefined);
+  w.day=8;D.payroll21(w,D.portion11(w),t);
+  const quote=E.offer(w,id,'tactics',50,true);
+  assert.ok(quote.ok&&quote.share&&quote.leave);
+  assert.ok(E.enrol(w,quote).ok);
+  const p=E.current(w,id)[0];
+  const cash=t.cash,own=E.funds(w,t.boss20);
+  w.day=p.due;E.day(w);H.sync(w);
+  assistant=t.assistant40.id;
+  assert.equal(p.done,1);
+  assert.equal(t.lesson49.name,t.assistant40.name);
+  assert.equal(round(cash-t.cash),p.clubPaid);
+  assert.equal(round(own-E.funds(w,t.boss20)),p.selfPaid);
+  assert.equal(round(p.clubPaid+p.selfPaid),E.courses.tactics.fee);
+  assert.equal(t.boss20.id,id);
+  assert.ok(!H.data(w).spells.some(x=>x.id===assistant));
+  assert.ok(S.validWorld(JSON.parse(JSON.stringify(w))));
+  E.closeDay(w);
+ });
+ const p=E.current(w,id)[0],b=t.boss20,c=user?w.private21.contract:b.deal21;
+ E.day(w);
+ const cash=t.cash,own=E.funds(w,b),paid=p.clubPaid,total=round(D.dueSalary10(w,c,D.portion11(w))+Ledgers.severance(w,c));
+ J.coachInterest(w);
+ assert.equal(t.boss20.id,assistant);
+ assert.equal(t.assistant40,undefined);
+ assert.ok(t.boss20.caretaker21);
+ assert.equal(t.boss20.deal21.exit,0);
+ assert.equal(p.state,'paused','de clubafspraak eindigt op de ontslagdag');
+ assert.deepEqual(p.detached,[w.year,w.day]);
+ assert.equal(p.repaid,undefined);
+ if(user){
+  const bill=t.unpaid22.find(x=>x.settlement34);
+  assert.ok(Ledgers.decide(w,t,bill,'reject'));
+  assert.equal(w.unemployed20.boss.id,id);
+ }else assert.equal(w.globe20.coaches.filter(x=>x.id===id).length,1);
+ assert.equal(round(cash-t.cash),total);
+ assert.equal(round(E.funds(w,b)-own),total);
+ assert.equal(p.clubPaid,paid);
+ E.closeDay(w);
+ const save=JSON.parse(JSON.stringify(w)),u=save.teams[club];
+ assert.ok(S.validWorld(save));
+ H.sync(save);J.coachInterest(save);
+ assert.equal(u.cash,t.cash);
+ assert.equal(u.boss20.id,assistant);
+ const interim=u.boss20,until=save.day+28;
+ for(;save.day<until&&u.boss20.id===assistant;){
+  save.day+=7;J.coachInterest(save);
+ }
+ assert.equal(u.assistant40?.id,assistant);
+ assert.ok(!u.boss20.caretaker21);
+ assert.equal(round(t.cash-u.cash),round(interim.deal21.paid-t.boss20.deal21.paid+u.coachAppointment.fee+(u.coachAppointment.buyout||0)));
+ assert.ok(!save.globe20.coaches.some(x=>x.id===assistant));
+ const jobs=H.data(save).spells.filter(x=>x.c===club);
+ assert.deepEqual(jobs.map(x=>x.why),['Ontslag','Einde interim',undefined]);
+ assert.deepEqual(jobs.map(x=>x.id),[id,assistant,u.boss20.id]);
+ assert.equal(jobs[0].end,jobs[1].start);
+ assert.equal(jobs[1].end,jobs[2].start);
+ assert.equal(E.current(save,id)[0].clubPaid,paid);
+ assert.ok(S.validWorld(save));
 });

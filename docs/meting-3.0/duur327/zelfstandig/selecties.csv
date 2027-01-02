@@ -1,0 +1,14 @@
+jaar,id,club,begin,eigen,huur,totaal,volgend,partnerhuur,gemist
+1,c38,Aston Villa,8,3,4,7,9,0,0
+1,c178,Brest,7,7,0,7,4,0,0
+1,c271,Boavista,8,11,0,11,5,0,0
+2,c26,Vitesse,8,8,0,8,5,0,0
+2,c38,Aston Villa,9,4,5,9,9,0,1
+2,c41,Newcastle United,9,7,4,11,10,0,0
+2,c46,Crystal Palace,10,11,1,12,6,0,0
+2,c108,Real Sociedad,10,3,4,7,9,0,0
+2,c170,Paris Saint-Germain,10,6,0,6,11,0,0
+2,c178,Brest,4,2,0,2,3,0,0
+2,c189,Montpellier,8,7,4,11,9,0,2
+2,c200,Laval,10,9,0,9,5,0,0
+2,c217,OH Leuven,10,9,1,10,4,0,1

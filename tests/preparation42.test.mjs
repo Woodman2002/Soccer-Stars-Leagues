@@ -156,7 +156,10 @@ test('Van opbouw naar eerste inschrijving met betaalde opleiding, training en tw
  assert.equal(w.year,2);assert.equal(t.boss20.id,'me');
  assert.equal(w.history[0].rank,null);
  assert.deepEqual(A.archiveLines({...w.history[0],rank:0},t.id),[]);
- assert.match(H.screens.year(H.timeline(w,t)),/Geen geregistreerde eindklassering/);
+ assert.equal(w.history[0].heritage42[t.id].preparing49,true);
+ const year=H.screens.year(H.timeline(w,t));
+ assert.match(year,/Vrijwillig opbouwjaar\. Geen eindklassering\./);
+ assert.doesNotMatch(year,/teruggetrokken|inschrijving gemist|failliet verklaard|Plaats (0|null|undefined)/i);
  assert.equal(t.ledger.income,0);assert.equal(t.ledger.other,0);
  assert.ok(t.ledger.school29>0);
  assert.equal(t.intake14.year,w.year);

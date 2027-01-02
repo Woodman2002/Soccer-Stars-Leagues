@@ -1,0 +1,176 @@
+{
+  "hash": "329f59832f795bb0767ba4c7b09cac03265508d67fdb73413bb08c03f566453c",
+  "seed": 23901,
+  "node": "24.22.3",
+  "requests": [
+    {
+      "id": "p1g8750v-4",
+      "owner": "c239",
+      "buyer": "c176",
+      "year": 1,
+      "day": 15,
+      "until": 20,
+      "fee": 4,
+      "share": 0.75,
+      "option": null,
+      "weekly": 12.9,
+      "goal": 77,
+      "rights": 3,
+      "refund42": "rest",
+      "cause42": "minutes",
+      "penalty42": 0
+    }
+  ],
+  "duels": [
+    {
+      "day": 20,
+      "name": "Damian Malinowski",
+      "id": "p1dzm8uc-1",
+      "owner": "RB Leipzig",
+      "winner": "Real Sociedad",
+      "rivals": [
+        {
+          "player": "Damian Malinowski",
+          "from": "RB Leipzig",
+          "to": "Real Sociedad",
+          "fee": 783,
+          "share": 1,
+          "goal": 78,
+          "rights": 3,
+          "refund42": "full",
+          "cause42": "poor",
+          "penalty42": 0,
+          "option": null,
+          "week": 15.9,
+          "salaryRelief": 731400,
+          "playerScore": 0.15673707957203833,
+          "ownerScore": 0.5652103019662538,
+          "tenantScore": 2.2616067919991787
+        },
+        {
+          "player": "Damian Malinowski",
+          "from": "RB Leipzig",
+          "to": "Monaco",
+          "fee": 1446,
+          "share": 0,
+          "goal": 79,
+          "rights": 1,
+          "refund42": "full",
+          "cause42": "any",
+          "penalty42": 0,
+          "option": null,
+          "week": 15.9,
+          "salaryRelief": 0,
+          "playerScore": 0.014877509695042791,
+          "ownerScore": 0.624869773710885,
+          "tenantScore": 5.465297344539175
+        }
+      ]
+    }
+  ],
+  "orders": {
+    "listed": false,
+    "known": [
+      [
+        "Real Sociedad",
+        true,
+        true
+      ],
+      [
+        "Monaco",
+        true,
+        true
+      ]
+    ],
+    "orders": 3,
+    "ownerBids": false
+  },
+  "auto": "Real Sociedad",
+  "human": {
+    "trace": [
+      {
+        "player": "Damian Malinowski",
+        "from": "RB Leipzig",
+        "to": "Real Sociedad",
+        "fee": 783,
+        "share": 1,
+        "goal": 78,
+        "rights": 3,
+        "refund42": "full",
+        "cause42": "poor",
+        "penalty42": 0,
+        "option": null,
+        "week": 15.9,
+        "salaryRelief": 731400,
+        "playerScore": 0.15673707957203833,
+        "ownerScore": 0.5652103019662538,
+        "tenantScore": 2.2616067919991787
+      },
+      {
+        "player": "Damian Malinowski",
+        "from": "RB Leipzig",
+        "to": "Monaco",
+        "fee": 1446,
+        "share": 0,
+        "goal": 79,
+        "rights": 1,
+        "refund42": "full",
+        "cause42": "any",
+        "penalty42": 0,
+        "option": null,
+        "week": 15.9,
+        "salaryRelief": 0,
+        "playerScore": 0.014877509695042791,
+        "ownerScore": 0.624869773710885,
+        "tenantScore": 5.465297344539175
+      },
+      {
+        "player": "Damian Malinowski",
+        "from": "RB Leipzig",
+        "to": "Monaco",
+        "fee": 1446,
+        "share": 0,
+        "goal": 79,
+        "rights": 1,
+        "refund42": "full",
+        "cause42": "any",
+        "penalty42": 0,
+        "option": null,
+        "week": 15.9,
+        "salaryRelief": 0,
+        "playerScore": 0.014877509695042791,
+        "ownerScore": 0.624869773710885,
+        "tenantScore": 5.465297344539175
+      }
+    ],
+    "requested": [
+      "Real Sociedad",
+      "Monaco"
+    ],
+    "answers": [
+      {
+        "buyer": "Real Sociedad",
+        "day": 20,
+        "fee": 783,
+        "share": 1,
+        "goal": 78,
+        "cashDelta": [
+          -783000,
+          783000
+        ]
+      },
+      {
+        "buyer": "Monaco",
+        "day": 20,
+        "fee": 1446,
+        "share": 0,
+        "goal": 79,
+        "cashDelta": [
+          -1446000,
+          1446000
+        ]
+      }
+    ]
+  },
+  "deadline": null
+}

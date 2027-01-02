@@ -1,0 +1,32 @@
+[
+  {
+    "versie": "2.40",
+    "commit": "dccdc31ceef5bfed7dee7c25cd5860ee489ea10a",
+    "worker": "ceb904bf336fc8b695b607b33d0bb71cf606131504652a58dda0bf2401d3c3fd",
+    "seed": 23901,
+    "club": "c0",
+    "clubs": 272,
+    "bedrag": 2749454000,
+    "negatief": 0,
+    "minimum": 285000,
+    "mediaan": 2810000.0,
+    "maximum": 188453000,
+    "tien_rijkste": 1078444000,
+    "positief": 2749454000
+  },
+  {
+    "versie": "2.41",
+    "commit": "363bb09272d6951f9f367d74b38f03b110b285f7",
+    "worker": "787f3e284c4a3b0a1485f40198e8b21c130de0f2674ae5517490f3db3d94760d",
+    "seed": 23901,
+    "club": "c0",
+    "clubs": 272,
+    "bedrag": 2749454000,
+    "negatief": 0,
+    "minimum": 285000,
+    "mediaan": 2810000.0,
+    "maximum": 188453000,
+    "tien_rijkste": 1078444000,
+    "positief": 2749454000
+  }
+]

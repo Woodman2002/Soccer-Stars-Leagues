@@ -1,0 +1,65 @@
+Wereld;Veldkant;Aftrap;Vijf uit;Trainer uit;Trainer;Voor;Tegen;Acties;Pogingen;Op doel;Wissels;Eerste speler;Eerste keuze;SHA-256 van het duel inclusief alle metingen
+23901;links;Roda;23901;23901;Jari Mulder;1;1;21;5;3;1;Maxime Durand;dieptepass;4fed0afd18066f7d82ab3995767a509fae2eff3aaee1e53e71aa362f115af3cc
+23901;links;Roda;23901;23902;Jesse Dijkstra;1;1;21;4;2;1;Maxime Durand;dieptepass;a9831c143c09a3165578c8387209009e18f3f43a221684fb6dcf61db04261195
+23901;links;Roda;23902;23901;Jari Mulder;1;3;21;4;2;1;Joey Hendriks;plaatsen;f01d04084cc62c5471130e340a081297712433fea6e43c5fd61cad6a06cbf315
+23901;links;Roda;23902;23902;Jesse Dijkstra;2;1;20;4;4;1;Joey Hendriks;controle;8969ad928b1481422a0a4ae9833bb5f7bbe8b8ac0255b3c0cfce8a205354c71f
+23901;links;TOP;23901;23901;Jari Mulder;0;2;20;0;0;1;Jari de Vries;schijf via band;e4b2b115208bcb365aa6709cb6a3b2a1d1cc1dc08567e04d9515566805041b7a
+23901;links;TOP;23901;23902;Jesse Dijkstra;2;1;21;9;5;1;Jari de Vries;schijf via band;00c369b48cff20f5782fbe22a9955e829e198a09bb44e025c813488b7d3d721c
+23901;links;TOP;23902;23901;Jari Mulder;4;1;20;8;6;1;Mees Brouwer;hoek opzoeken;b074f24c0956a15c935251472d98bc2240e7346f5869a7c31ef9b7b0f7506d93
+23901;links;TOP;23902;23902;Jesse Dijkstra;1;1;21;4;2;1;Mees Brouwer;hoek opzoeken;90bc385ed42a88ec915aa104924d9e306c9848fd13a5097bd5861a5476df00a7
+23901;rechts;TOP;23901;23901;Jari Mulder;1;2;21;4;2;1;Jari de Vries;plaatsen;6fd8462a85743ca4d5ad567684f42c1e3fe943d4ce6778f1ba7c21c0371e0fce
+23901;rechts;TOP;23901;23902;Jesse Dijkstra;1;3;23;2;2;2;Jari de Vries;plaatsen;1986b17213f3b8fcdd7cba71ae0f5b1f4ace5defca84bba7cabb7f19cb9a9821
+23901;rechts;TOP;23902;23901;Jari Mulder;1;2;20;4;2;2;Karim Bouguerra;schijf via band;d03c55211e2d166ea091ed6812349f7de760caaf53e60fb9e484d82c6cdfd257
+23901;rechts;TOP;23902;23902;Jesse Dijkstra;0;1;21;5;3;1;Karim Bouguerra;schijf via band;acd2ead06bee40aa99c015fbc29fe488906daef0ab27f9749a2fc912de9bbd69
+23901;rechts;Roda;23901;23901;Jari Mulder;2;1;21;3;3;1;Seppe Janssens;plaatsen;9f9cafec7abea00025c47ab7b0ee39e774d99f9f23a4f54b99362987018a2443
+23901;rechts;Roda;23901;23902;Jesse Dijkstra;1;2;22;3;3;1;Seppe Janssens;plaatsen;3237a295c34f0be8a71304680509ab7947d0b904854a3a929122f0cce1b10ce1
+23901;rechts;Roda;23902;23901;Jari Mulder;3;0;20;5;3;1;Strahinja Stanković;plaatsen;5ff55a478d32c892b4f66cd7a9127a95aebb54b1d694e0ae09c4367f0365419f
+23901;rechts;Roda;23902;23902;Jesse Dijkstra;2;0;20;3;2;1;Strahinja Stanković;plaatsen;9a87265d7821119d7c1cbc32c90201ceef58bfc01024c8352a14b6de6079e4ae
+23902;links;Roda;23902;23902;Jesse Dijkstra;3;1;18;6;3;1;Mees Brouwer;hoek opzoeken;84cdf013d9d69263c3e92b31263ca689057ae396f82d4f55e592bfd90aa480b2
+23902;links;Roda;23902;23901;Jari Mulder;0;2;18;4;2;1;Mees Brouwer;hoek opzoeken;908087998588d9257779da24db7fa840bba65cfe66fab9e8c925a0fba8cb3fd7
+23902;links;Roda;23901;23902;Jesse Dijkstra;0;1;21;3;2;1;Jari de Vries;hoek opzoeken;1f1f21a5fa1f0479dcb247e15e6a98b3b2753b4dbffb57b9b51509ee9f06bd1b
+23902;links;Roda;23901;23901;Jari Mulder;1;0;20;9;4;1;Maxime Durand;dieptepass;d12b5d802f3dd0570a3a8115f75316f33b71e76fbdb6d214605cb51d2faceac6
+23902;links;TOP;23902;23902;Jesse Dijkstra;1;0;20;4;3;2;Strahinja Stanković;schijf wegspelen;4ae5e9d71a4a98fc09eeb7fa6b1b2dd1cdbfacf86e9f9503e95d76ebdf237e47
+23902;links;TOP;23902;23901;Jari Mulder;0;1;20;6;0;1;Strahinja Stanković;schijf wegspelen;ddfc28ebbd7a4247994b4532a818334e70fdee828dfb7ba71b17659f2bf4c5e1
+23902;links;TOP;23901;23902;Jesse Dijkstra;0;1;23;2;2;2;Jari de Vries;blok openbreken;e9d07730df36f2ffb5c494d638eda856f3f6a8d57f17aadc737b880af2d43c26
+23902;links;TOP;23901;23901;Jari Mulder;1;1;20;3;3;1;Maxime Durand;schijf wegspelen;5b1f8780faac6cc18ab315c56637e6abec51c0db97ec24f6e408664e4799c178
+23902;rechts;TOP;23902;23902;Jesse Dijkstra;5;1;21;8;6;1;Mees Brouwer;hoek opzoeken;27dd31516387e6b5927918408b0a5a86e027d0015592fe8bff0e368c4bb764d9
+23902;rechts;TOP;23902;23901;Jari Mulder;0;0;20;4;1;1;Strahinja Stanković;snijden;05b24ad06b317875c27f7cf3bcd2d8016cdf5db52fd0f0e26d77c88db396f686
+23902;rechts;TOP;23901;23902;Jesse Dijkstra;2;0;19;4;2;1;Noah Jansen;bal via band;c43b446f1573a5d99a6c1c87a3d2cefcb1aafee797ca54462148d096b4e4209b
+23902;rechts;TOP;23901;23901;Jari Mulder;0;0;19;7;2;1;Noah Jansen;bal via band;49f5d25bd206e88ba5c042ae11d763d3f4e141a788e036a245863df9a9d87e50
+23902;rechts;Roda;23902;23902;Jesse Dijkstra;2;1;19;4;2;1;Strahinja Stanković;hoek opzoeken;dbfd814b2856cb2b87d1eb57f78e3d8ab6e0d24dc5037e62053ae056203476ef
+23902;rechts;Roda;23902;23901;Jari Mulder;2;0;20;5;4;1;Strahinja Stanković;hoek opzoeken;419932efb8f3d22ab0b9d2838b4d2d22b908db7e06bb2b7d67fe7a2f7a505b89
+23902;rechts;Roda;23901;23902;Jesse Dijkstra;1;3;21;3;3;1;Maxime Durand;hoek opzoeken;604c23b81d0ef47e9d68b275f5acd827d434b2ab363b0d80ce7a39c4a56fa734
+23902;rechts;Roda;23901;23901;Jari Mulder;2;0;19;5;4;1;Maxime Durand;dieptepass;b261262c4299f2eb7e5deba8a7d2c9c183937ce26bed54ef6dce03949096005c
+23903;links;Roda;23903;23903;Thomas Koster;2;0;21;6;4;1;Rens Smit;controle;5e8a3c155a0e79c5fa8230e31b3953ce2bab06cf855f64ce4bf671a9ecf4ec77
+23903;links;Roda;23903;23904;Karim El Amrani;0;1;22;4;2;1;Rens Smit;controle;881198f42e10989c6ac4cfa25ac58522248960e81636521114249669256627f3
+23903;links;Roda;23904;23903;Thomas Koster;2;0;20;5;3;1;Junior Diop;controle;944f3bcc7458f6da0ae2b878e677fbf3620531b0331f5b66677cde48ec187a1c
+23903;links;Roda;23904;23904;Karim El Amrani;2;0;21;4;3;1;Milan Jacobs;bal via band;a748f3b719930206d38823c62e1cb4c4adf0e8bd3a8c47d655d94eb55225af0a
+23903;links;TOP;23903;23903;Thomas Koster;3;4;22;6;6;1;Rens Smit;bal via band;08e037065cc75146e6a5faa3e2639053ccbec5b27994314fd1160c335f7c71de
+23903;links;TOP;23903;23904;Karim El Amrani;4;0;22;5;4;1;Rens Smit;bal via band;b17189aa13b87d2895379a88ce363a2cb4a4575114b43552e053c67371a5f58c
+23903;links;TOP;23904;23903;Thomas Koster;4;0;22;6;5;1;Milan Jacobs;controle;311e024b9f516a30841a40e2397b0376fb4488d7f624dfca772a517627ef57a5
+23903;links;TOP;23904;23904;Karim El Amrani;1;0;22;4;3;2;Milan Jacobs;controle;d52e0491f509d227d1887999d0f62e7405b994076e4635b4d00c7234b97b0450
+23903;rechts;TOP;23903;23903;Thomas Koster;1;2;21;5;4;1;Tygo de Groot;snijden;2b8bc1c5bd4787e3da150796a491baa1a41e07ab39b87bb129eb36a493c831e2
+23903;rechts;TOP;23903;23904;Karim El Amrani;0;3;24;3;1;1;Tygo de Groot;snijden;6cfcba4c6b7c8a71b6a4af69d4403d7482980e9a740294e3b3c6ed0144aefe06
+23903;rechts;TOP;23904;23903;Thomas Koster;1;1;21;2;2;1;Koen Hendriks;snijden;a05fcd5141dd0124ee9ccd69caa1bec003508a40a0feb6acb90a2ceadcfc3282
+23903;rechts;TOP;23904;23904;Karim El Amrani;3;2;20;7;5;1;Koen Hendriks;snijden;5dbf756aa220d6f4a026866e86962e5c8c0178a6f98a927ec4b7e9517a5ce28e
+23903;rechts;Roda;23903;23903;Thomas Koster;0;1;22;3;1;1;Kenneth Pinas;doel;a2e4e4291a3c8ee2ee40064c118fa4c3690109fde8ab125771d95900900956d1
+23903;rechts;Roda;23903;23904;Karim El Amrani;2;1;22;5;5;1;Kenneth Pinas;doel;cf802f02f492925dc9d56aadcbae1268e662a491de889f79be9347362614db0b
+23903;rechts;Roda;23904;23903;Thomas Koster;2;0;20;4;3;1;Elseid Shehu;snijden;04509d3a0afde0c5be8ff96756ce9b1daad28c6c34e4802f8338a69c37a96276
+23903;rechts;Roda;23904;23904;Karim El Amrani;1;0;21;5;3;2;Elseid Shehu;snijden;d0abd164cca143802746cf2ef041d5247375604f1b8279de9ca29fbabc14dbb8
+23904;links;Roda;23904;23904;Karim El Amrani;2;6;22;5;4;1;Milan Jacobs;doel;760cfecb86be405382cc0a606b76345bd7c31056e34adc786ce5771f40df1d68
+23904;links;Roda;23904;23903;Thomas Koster;2;0;21;4;3;1;Milan Jacobs;doel;22d199baeedb24ab2dd6003821db44cbddf430263223994961cb5eb037da6654
+23904;links;Roda;23903;23904;Karim El Amrani;0;2;23;8;1;0;Kenneth Pinas;bal via band;d8b2ab0ee2ab69a3a55c2b94b1cafcf4d569cc585552dbc5ba117b4919042543
+23904;links;Roda;23903;23903;Thomas Koster;3;0;21;5;5;0;Kenneth Pinas;bal via band;0c51390561e05ee9a8825974832008ff25966a8f8d305d18319d5f267efa0be7
+23904;links;TOP;23904;23904;Karim El Amrani;1;1;23;3;3;1;Koen Hendriks;netkaats;b498f2e85a55a2cfcad54060a9793af2a0dcab2dc41b7fa0483308f9f46e412f
+23904;links;TOP;23904;23903;Thomas Koster;2;2;20;4;3;0;Koen Hendriks;netkaats;342a60f741d5f2e7256fde9b4c69bac61aecc8f599e237ddc13fba333c61c162
+23904;links;TOP;23903;23904;Karim El Amrani;1;4;22;4;3;1;Tygo de Groot;netkaats;383b6ea8a374f181bf7f66dd4bf0bd71ed86eb30ded5b95cf85f8bd2dcd8643a
+23904;links;TOP;23903;23903;Thomas Koster;1;3;21;3;2;0;Tygo de Groot;netkaats;d92b60b7a9b3a87eb8e96eda67a5e10e7b456ca37c988468654ca3d44b63fb73
+23904;rechts;TOP;23904;23904;Karim El Amrani;1;1;23;1;1;1;Koen Hendriks;doel;f77ba43486f182d16d1e28a812180442c90286461d7531e89dca62a0b76fd11d
+23904;rechts;TOP;23904;23903;Thomas Koster;2;0;20;4;2;1;Koen Hendriks;doel;ff558b655118291a64efda90cf1f50a3a8df3c09794da01520c2a358b3a4894a
+23904;rechts;TOP;23903;23904;Karim El Amrani;2;1;22;4;3;1;Tygo de Groot;doel;99a1d0d1b07fe5286bceca3d651d858eeda511d0dfbeb88fdf8ee702f59f300f
+23904;rechts;TOP;23903;23903;Thomas Koster;2;1;20;7;3;0;Tygo de Groot;doel;0e06a602dacaf00f548363d33dad2637267d41ccbeb5437d6dc5b47d7fa9c7e7
+23904;rechts;Roda;23904;23904;Karim El Amrani;2;0;21;5;3;0;Milan Jacobs;doel;0bdf83a8e15aca23dbaab9eb24813074cb06491d1cfe577aba36e6ce9a1dd089
+23904;rechts;Roda;23904;23903;Thomas Koster;2;0;20;6;5;0;Milan Jacobs;doel;38a0a7efddd2003e67ad1abaafde8cef22883d587ac8b821de0a772e9aaeee79
+23904;rechts;Roda;23903;23904;Karim El Amrani;3;0;20;5;4;1;Rens Smit;snijden;d240aa10d143f192ccf5f48427a487d07e783d1e4f77fbca515413bbc8397838
+23904;rechts;Roda;23903;23903;Thomas Koster;4;2;21;4;4;0;Rens Smit;snijden;80b2bae3f6b05e9b5a9ee6a3371307019c213c1160b53d0560e35e3e8133d636

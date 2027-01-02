@@ -1,3 +1,6 @@
+import {voorDuurEnClubs49,voorClubwissels49} from './clubstart49.mjs';
+import {voorKasduur49} from './startkas49.mjs';
+import {voorLoonstap49} from './startloon49.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -6,7 +9,7 @@ globalThis.window={addEventListener(){}};
 globalThis.matchMedia=()=>({matches:false,addEventListener(){}});
 globalThis.document={addEventListener(){},documentElement:{classList:{toggle(){}}}};
 globalThis.location=new URL('https://localhost/');
-const {world_career:C,world_finance:F,world_deals:D,world_coach_finance:I,world_recruitment:R}=await engine();
+const {data_clubs:K,world_career:C,world_finance:F,world_deals:D,world_coach_finance:I,world_recruitment:R}=await engine();
 const {world_storage:S}=await engine('ui/game.js','ui/month.js');
 // Het bod van € 25.522 aan MVV hoort bij de markt waarop de oorspronkelijke pauzes zijn gemeten.
 const sample=oudeBeginstand(23901,null);
@@ -139,14 +142,27 @@ test('Mgr6. Ook de autonome club kan vóór de volgende marktdag tekenen, met de
  assert.deepEqual(rows[1],rows[0]);
 });
 
-test('Mgr7. De actuele verdeling geeft Annecy een bereikbaar bod voor beide beheervormen',()=>{
- const opening=C.createWorld(null,23901),amounts=[];
+for(const [club,id,create,advance,period,other] of [
+ ['Annecy','c191',()=>voorLoonstap49(),63980,'eerdere lonen'],
+ ['Sporting CP','c239',()=>voorDuurEnClubs49(C,F,K),165751,'eerdere clubs en oude looptijden'],
+ ['Sporting CP','c239',()=>voorKasduur49(C,F),165690,'nieuwe clubs en oude looptijden'],
+ ['Sporting CP','c239',()=>voorClubwissels49(C,K,null),382912,'eerdere clubs en werkelijke looptijden',14735],
+ ['Sporting CP','c239',()=>C.createWorld(null,23901),382774,'actuele start',14735]
+])
+test('Mgr7. Beide beheervormen kunnen het echte mediabod aannemen bij '+club+' · '+period,()=>{
+ const amounts=[],opening=create();
  for(const controlled of [false,true]){
-  const {w,t}=copy(controlled,true,opening,'c191');
+  const {w,t}=copy(controlled,true,opening,id);
+  assert.equal(t.name,club);
   const before=eur(t.cash);
   F.mediaDay44(w);
   const a=t.media44;
-  assert.equal(a.status,'held');
+  assert.equal(a.status,'held');assert.equal(eur(a.advance),advance);
+  const second=structuredClone(w.teams.c191.media44);
+  if(id==='c239'){
+   if(other==null)assert.equal(second,undefined);
+   else assert.deepEqual([second.club,second.status,eur(second.advance)],['c191','held',other]);
+  }
   assert.equal(eur(t.cash),before);
   assert.ok(F.mediaJudgment44(w,t,a).sign);
   const k=F.mediaKey44(a);
@@ -154,6 +170,7 @@ test('Mgr7. De actuele verdeling geeft Annecy een bereikbaar bod voor beide behe
   assert.ok(F.decideMedia44(w,t,true,k,!controlled));
   assert.equal(a.day,2);
   assert.equal(eur(t.cash)-before,eur(a.advance));
+  if(id==='c239')assert.deepEqual(w.teams.c191.media44,second);
   assert.ok(S.validWorld(JSON.parse(JSON.stringify(w))));
   amounts.push([a.advance,a.base,a.country]);
  }

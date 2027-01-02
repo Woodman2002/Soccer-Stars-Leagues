@@ -51,5 +51,6 @@ async function sceneEditor(m,onApply){
  $('#sheet').addEventListener('close',()=>resize.disconnect(),{once:true});
 }
 
-return {sceneEditor};
+// include practice/schotproef.js
+return {sceneEditor,comparisonPitch49,comparisonShot49,example49,compareShots49};
 })();

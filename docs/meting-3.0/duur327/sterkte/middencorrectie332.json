@@ -1,0 +1,405 @@
+{
+ "121": {
+  "annual": {
+   "55-84": {
+    "change": 2103,
+    "down": 721,
+    "from_bench": 631,
+    "growth": 1169,
+    "growth_next": 1127,
+    "growth_prior": 1232,
+    "n": 2210,
+    "new5": 772124,
+    "old5": 770021,
+    "retained": 8379,
+    "rotation": 934,
+    "same_five": 464,
+    "up": 1315
+   },
+   "85+": {
+    "change": -96,
+    "down": 77,
+    "from_bench": 51,
+    "growth": -56,
+    "growth_next": -61,
+    "growth_prior": -54,
+    "n": 173,
+    "new5": 76911,
+    "old5": 77007,
+    "retained": 707,
+    "rotation": -40,
+    "same_five": 58,
+    "up": 61
+   },
+   "<55": {
+    "change": 2278,
+    "down": 54,
+    "from_bench": 52,
+    "growth": 152,
+    "growth_next": 149,
+    "growth_prior": 156,
+    "n": 254,
+    "new5": 62895,
+    "old5": 60617,
+    "retained": 809,
+    "rotation": 2126,
+    "same_five": 37,
+    "up": 189
+   },
+   "incomplete": {
+    "n": 83
+   }
+  },
+  "decade": {
+   "55-84": {
+    "change": 1514,
+    "down": 67,
+    "from_bench": 15,
+    "growth": 56,
+    "growth_next": 56,
+    "growth_prior": 55,
+    "n": 217,
+    "new5": 76490,
+    "old5": 74976,
+    "retained": 100,
+    "rotation": 1458,
+    "same_five": 0,
+    "up": 149
+   },
+   "85+": {
+    "change": -83,
+    "down": 6,
+    "from_bench": 3,
+    "growth": -7,
+    "growth_next": -7,
+    "growth_prior": -7,
+    "n": 11,
+    "new5": 4905,
+    "old5": 4988,
+    "retained": 11,
+    "rotation": -76,
+    "same_five": 0,
+    "up": 4
+   },
+   "<55": {
+    "change": 793,
+    "down": 5,
+    "from_bench": 1,
+    "growth": 20,
+    "growth_next": 20,
+    "growth_prior": 20,
+    "n": 37,
+    "new5": 9741,
+    "old5": 8948,
+    "retained": 7,
+    "rotation": 773,
+    "same_five": 0,
+    "up": 31
+   },
+   "incomplete": {
+    "n": 7
+   }
+  },
+  "players": {
+   "55-84 / 22-30": {
+    "change": 1983,
+    "closing": 1494,
+    "down": 1172,
+    "early": 489,
+    "early_up": 488,
+    "missing_next": 51,
+    "n": 10689,
+    "start": 10740,
+    "up": 2960
+   },
+   "55-84 / 31+": {
+    "change": -2803,
+    "closing": -2871,
+    "down": 2620,
+    "early": 68,
+    "early_up": 72,
+    "missing_next": 822,
+    "n": 5030,
+    "start": 5852,
+    "up": 225
+   },
+   "55-84 / <=21": {
+    "change": 2172,
+    "closing": 1887,
+    "down": 14,
+    "early": 285,
+    "early_up": 284,
+    "missing_next": 1,
+    "n": 3135,
+    "start": 3136,
+    "up": 1717
+   },
+   "85+ / 22-30": {
+    "change": 83,
+    "closing": 70,
+    "down": 76,
+    "early": 13,
+    "early_up": 13,
+    "missing_next": 2,
+    "n": 707,
+    "start": 709,
+    "up": 158
+   },
+   "85+ / 31+": {
+    "change": -185,
+    "closing": -189,
+    "down": 176,
+    "early": 4,
+    "early_up": 4,
+    "missing_next": 31,
+    "n": 338,
+    "start": 369,
+    "up": 16
+   },
+   "85+ / <=21": {
+    "change": 68,
+    "closing": 56,
+    "down": 0,
+    "early": 12,
+    "early_up": 12,
+    "n": 127,
+    "start": 127,
+    "up": 60
+   },
+   "<55 / 22-30": {
+    "change": 133,
+    "closing": 75,
+    "down": 462,
+    "early": 58,
+    "early_up": 58,
+    "missing_next": 16,
+    "n": 2879,
+    "start": 2895,
+    "up": 576
+   },
+   "<55 / 31+": {
+    "change": -705,
+    "closing": -711,
+    "down": 627,
+    "early": 6,
+    "early_up": 6,
+    "missing_next": 224,
+    "n": 1109,
+    "start": 1333,
+    "up": 36
+   },
+   "<55 / <=21": {
+    "change": 428,
+    "closing": 382,
+    "down": 10,
+    "early": 46,
+    "early_up": 45,
+    "missing_next": 1,
+    "n": 872,
+    "start": 873,
+    "up": 375
+   }
+  }
+ },
+ "257": {
+  "annual": {
+   "55-84": {
+    "change": 2169,
+    "down": 697,
+    "from_bench": 663,
+    "growth": 1246,
+    "growth_next": 1196,
+    "growth_prior": 1294,
+    "n": 2192,
+    "new5": 768570,
+    "old5": 766401,
+    "retained": 8245,
+    "rotation": 923,
+    "same_five": 455,
+    "up": 1314
+   },
+   "85+": {
+    "change": -115,
+    "down": 69,
+    "from_bench": 56,
+    "growth": -25,
+    "growth_next": -29,
+    "growth_prior": -22,
+    "n": 163,
+    "new5": 72629,
+    "old5": 72744,
+    "retained": 636,
+    "rotation": -90,
+    "same_five": 41,
+    "up": 69
+   },
+   "<55": {
+    "change": 2678,
+    "down": 54,
+    "from_bench": 51,
+    "growth": 226,
+    "growth_next": 221,
+    "growth_prior": 227,
+    "n": 272,
+    "new5": 67941,
+    "old5": 65263,
+    "retained": 849,
+    "rotation": 2452,
+    "same_five": 28,
+    "up": 207
+   },
+   "incomplete": {
+    "n": 93
+   }
+  },
+  "decade": {
+   "55-84": {
+    "change": 1177,
+    "down": 76,
+    "from_bench": 18,
+    "growth": 156,
+    "growth_next": 156,
+    "growth_prior": 156,
+    "n": 220,
+    "new5": 77189,
+    "old5": 76012,
+    "retained": 82,
+    "rotation": 1021,
+    "same_five": 0,
+    "up": 142
+   },
+   "85+": {
+    "change": -61,
+    "down": 8,
+    "from_bench": 1,
+    "growth": -2,
+    "growth_next": -4,
+    "growth_prior": -2,
+    "n": 11,
+    "new5": 4927,
+    "old5": 4988,
+    "retained": 11,
+    "rotation": -59,
+    "same_five": 0,
+    "up": 3
+   },
+   "<55": {
+    "change": 946,
+    "down": 8,
+    "from_bench": 0,
+    "growth": 28,
+    "growth_next": 28,
+    "growth_prior": 28,
+    "n": 37,
+    "new5": 9831,
+    "old5": 8885,
+    "retained": 8,
+    "rotation": 918,
+    "same_five": 0,
+    "up": 29
+   },
+   "incomplete": {
+    "n": 4
+   }
+  },
+  "players": {
+   "55-84 / 22-30": {
+    "change": 1988,
+    "closing": 1491,
+    "down": 1193,
+    "early": 497,
+    "early_up": 496,
+    "missing_next": 54,
+    "n": 10701,
+    "start": 10755,
+    "up": 2995
+   },
+   "55-84 / 31+": {
+    "change": -2708,
+    "closing": -2767,
+    "down": 2543,
+    "early": 59,
+    "early_up": 64,
+    "missing_next": 809,
+    "n": 4949,
+    "start": 5758,
+    "up": 220
+   },
+   "55-84 / <=21": {
+    "change": 2117,
+    "closing": 1858,
+    "down": 19,
+    "early": 259,
+    "early_up": 257,
+    "missing_next": 1,
+    "n": 3114,
+    "start": 3115,
+    "up": 1685
+   },
+   "85+ / 22-30": {
+    "change": 83,
+    "closing": 60,
+    "down": 85,
+    "early": 23,
+    "early_up": 23,
+    "missing_next": 3,
+    "n": 720,
+    "start": 723,
+    "up": 165
+   },
+   "85+ / 31+": {
+    "change": -188,
+    "closing": -193,
+    "down": 176,
+    "early": 5,
+    "early_up": 5,
+    "missing_next": 32,
+    "n": 330,
+    "start": 362,
+    "up": 13
+   },
+   "85+ / <=21": {
+    "change": 67,
+    "closing": 60,
+    "down": 0,
+    "early": 7,
+    "early_up": 7,
+    "n": 124,
+    "start": 124,
+    "up": 58
+   },
+   "<55 / 22-30": {
+    "change": 163,
+    "closing": 89,
+    "down": 403,
+    "early": 74,
+    "early_up": 74,
+    "missing_next": 13,
+    "n": 2675,
+    "start": 2688,
+    "up": 541
+   },
+   "<55 / 31+": {
+    "change": -635,
+    "closing": -639,
+    "down": 577,
+    "early": 4,
+    "early_up": 4,
+    "missing_next": 226,
+    "n": 1052,
+    "start": 1278,
+    "up": 35
+   },
+   "<55 / <=21": {
+    "change": 436,
+    "closing": 391,
+    "down": 6,
+    "early": 45,
+    "early_up": 44,
+    "n": 845,
+    "start": 845,
+    "up": 355
+   }
+  }
+ }
+}

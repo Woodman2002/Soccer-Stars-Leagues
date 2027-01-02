@@ -1,0 +1,90 @@
+<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SSL · Voortgang</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#152637;font:16px/1.49 system-ui,sans-serif}
+main{width:min(980px,94%);margin:24px auto 60px}header{background:#10273d;border-radius:20px;padding:clamp(18px,4vw,36px);color:white}
+header small{letter-spacing:.08em;text-transform:uppercase;color:#b3eadb;font-weight:700}
+h1{font-size:clamp(24px,4vw,36px);line-height:1.16;margin:12px 0} header p{color:#e0e9f1;margin:8px 0 16px}
+h2{font-size:20px;margin-top:24px}b{font-variant-numeric:tabular-nums}p{margin:6px 0}button,input,select{font:inherit;color:inherit;padding:10px 12px;border:1px solid #c0cdd6;background:white;border-radius:10px;min-height:44px}
+button,summary,select{cursor:pointer}button[aria-pressed=true]{background:#10273d;border-color:#10273d;color:white}button:hover,summary:hover{box-shadow:inset 0 0 0 2px #39988d}
+#states,.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}input,select{flex:1;min-width:0}select{max-width:100%}
+#work{background:#fff;border-radius:14px;padding:6px 20px}article{display:flex;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid #dfe6eb;overflow-wrap:anywhere}
+article:last-child{border:0}article>div{flex:1;min-width:0}article>b{color:#264c64;min-width:68px;font-size:15px}article small{display:block;color:#475f72;font-size:14px}
+details{margin:8px 0;background:white;border:1px solid #d7e0e5;border-radius:12px}summary{padding:15px;display:flex;align-items:center;gap:14px;list-style:none;border-radius:12px}summary:before{content:'+';font-size:22px;color:#0c7467}details[open] summary:before{content:'−'}summary strong{flex:1}summary small{color:#3f5a70;text-align:right;font-size:14px}details section{padding:0 20px}
+label,footer,#info{font-size:14px;color:#3c5668}em{display:inline-block;font-size:13px;font-weight:700;background:#e6edf2;color:#43596c;padding:2px 8px;border-radius:5px;font-style:normal}em.Bezig{background:#ffefc2;color:#744600}em.Getoetst{background:#dbf6ed;color:#085b45}em.Geblokkeerd,em.Besluit{background:#ffe5df;color:#8e3524}footer{margin-top:22px}#recent{font-size:15px;color:#b3eadb}
+@media(max-width:600px){main{margin-top:10px}input,select{flex-basis:100%}summary{padding:10px;gap:8px}article{display:block}article>b{display:block;margin-bottom:4px}#states button{font-size:14px;padding:8px}summary small{max-width:86px}#work,details section{padding:4px 14px}}
+</style>
+<style>[hidden]{display:none!important}summary strong{overflow-wrap:anywhere;min-width:0}#fresh{font-size:14px;color:#40576a}
+#recent strong{display:block;color:white;font-size:18px}#recent small{display:block;margin-top:8px;letter-spacing:normal;text-transform:none;font-weight:400;color:#d4e4ee}progress{width:100%;height:12px;accent-color:#54debd;display:block;margin:6px 0}
+nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}nav a,#refresh{color:#0e5148;background:white;border-radius:10px;padding:10px 12px;min-height:44px;text-decoration:none;font-size:15px;font-weight:600}nav a:hover{text-decoration:underline}#fresh{display:flex;align-items:center;gap:12px}#last{padding:4px 14px}#info,#buttons{margin:8px 0}#buttons{display:flex;gap:8px;flex-wrap:wrap}
+</style><main><header><small>Soccer Stars Leagues &nbsp; / &nbsp; 2.48 → 3.0</small><h1 id="current">__title__</h1><p id="step">__step__</p><div id="recent">__status__</div><nav><a href="#controle">Controlelijst</a><a href="#last">Laatste controles</a></nav></header>
+<p id="fresh"><span>Stand van __updated__. Open de werkruimtelink voor de nieuwste versie.</span><button hidden id="refresh">Vernieuwen</button></p>
+__questions__
+<h2>Waar ik aan werk</h2><section id="work">__work__</section>
+<h2>Laatste controles</h2><section id="last">__last__</section>
+<h2 id="controle">Controlelijst</h2><div id="filters" hidden><div id="states"></div><div id="buttons"><button id="interface" aria-pressed="false">Alleen interface</button><button id="video" aria-pressed="false">Alleen video en aanvullingen</button><button id="clear">Wis filters</button></div>
+<div class="filters"><input type="search" placeholder="Zoek nummer, club of onderwerp" aria-label="Zoek" id="q"><select id="group" aria-label="Kies onderwerp"><option value="">Alle onderwerpen</option></select></div></div>
+<p id="info" role="status">Kies een onderwerp om de punten te bekijken.</p><div id="list">__groups__</div>
+<footer>Alleen onderbouwde punten krijgen een vinkje. Het aantal vinkjes zegt weinig over de resterende werktijd. De lijst wordt vernieuwd na elke controlegroep. Een gedownloade kopie blijft een momentopname.</footer></main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('nl-NL'),normal=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const topics=[...$('list').querySelectorAll('details')].map(d=>{
+ const name=d.querySelector('strong').textContent;
+ $('group').add(new Option(name,d.dataset.code));
+ const rows=[...d.querySelectorAll('article')].map(a=>[a,a.dataset.state,normal([name,...[...a.querySelectorAll('b,p,small')].map(n=>n.textContent)].join(' '))]);
+ return {d,rows};
+});
+let state='',video=false,ui=false;
+for(const [s,t] of [['','Alles'],['Bezig','Bezig'],['Getoetst','Afgevinkt'],['Open','Open'],['Geblokkeerd','Geblokkeerd'],['Besluit','Besluit nodig'],['Buiten opdracht','Buiten opdracht']]){
+ const n=topics.reduce((n,g)=>n+g.rows.filter(r=>!s||r[1]===s).length,0);if(!n&&s)continue;
+ const b=document.createElement('button');b.value=s;b.textContent=t+'  '+fmt(n);b.onclick=()=>{state=s;draw()};$('states').append(b);
+}
+function draw(save=true){
+ $('interface').setAttribute('aria-pressed',String(ui));
+ $('video').setAttribute('aria-pressed',String(video));
+ const search=normal($('q').value.trim()),g=$('group').value;
+ for(const b of $('states').children)b.setAttribute('aria-pressed',String(b.value===state));
+ let total=0;
+ for(const {d,rows} of topics){
+  let n=0;
+  for(const [a,s,text] of rows){
+   a.hidden=!!(ui&&!d.dataset.code.startsWith("U")||video&&!a.firstElementChild.textContent.startsWith('VID-')||g&&g!==d.dataset.code||state&&state!==s||search&&!text.includes(search));if(!a.hidden)n++;
+  }
+  total+=n;d.hidden=!n;d.open=!!(n&&(video||g||search||state&&state!=='Open'));
+ }
+ $('info').textContent=total?total===1?'1 punt gevonden.':fmt(total)+' punten gevonden.'+(video||g||search||state&&state!=='Open'?'':' Kies een onderwerp voor de details.'):'Geen resultaten. Wis de filters of kies een ander onderwerp.';
+ if(!save)return;
+ const params=new URLSearchParams();
+ if(state)params.set('status',state);
+ if(ui)params.set('ui','1');
+ if(video)params.set('video','1');
+ if(g)params.set('groep',g);
+ if($('q').value)params.set('zoek',$('q').value);
+ // In een bestandsvoorbeeld kan de browser het bijwerken van de URL blokkeren.
+ try{history.replaceState(null,'',params.size?'#controle?'+params:'#controle')}catch{}
+
+}
+function restore(){
+ const params=new URLSearchParams(location.hash.split('?').slice(1).join('?'));
+ const s=params.get('status');
+ state=[...$('states').children].some(b=>b.value===s)?s:'';
+ ui=params.get('ui')==='1';
+ video=params.get('video')==='1';
+ $('group').value=params.get('groep')||'';
+ if(!$('group').value)$('group').value='';
+ $('q').value=params.get('zoek')||'';
+ draw(false);
+}
+$('interface').onclick=()=>{ui=!ui;video=false;$('group').value='';draw()};
+$('video').onclick=()=>{video=!video;ui=false;$('group').value='';draw()};
+$('clear').onclick=()=>{state='';video=false;ui=false;$('group').value='';$('q').value='';draw()};
+$('refresh').onclick=()=>location.reload();
+$('refresh').hidden=location.protocol==='about:';
+$('q').oninput=$('group').onchange=draw;
+restore();$('filters').hidden=false;
+document.querySelector('a[href="#controle"]').onclick=e=>{e.preventDefault();$('controle').scrollIntoView();$('q').focus({preventScroll:true})};
+document.querySelector('a[href="#last"]').onclick=e=>{e.preventDefault();$('last').scrollIntoView()};
+
+})();
+</script></html>

@@ -1,0 +1,12 @@
+Handtekeningen vrij, al vrije spelers, overig 79 79 []
+Vrij, andere volger, andere bieder, direct, eerder, actief, positief (79, 79, 55, 6, 3, 3, 2)
+Einddag met 76 []
+Direct [('Jamal Berger', 0, []), ('Paul Becker', 0, []), ('Nacho Fernández', 0, []), ('Kenneth Kerk', 2, []), ('Florian Fuchs', 2, ['c7']), ('Youssouf Mukau', 2, ['c162', 'c5', 'c245', 'c197', 'c77'])]
+Toetsen [{'day': 9, 'club': 'c233', 'original': True, 'personal': True, 'minimum': 0.298, 'low': False}, {'day': 10, 'club': 'c29', 'original': True, 'personal': True, 'minimum': 0.278, 'low': False}, {'day': 10, 'club': 'c31', 'original': True, 'personal': True, 'minimum': 0.294, 'low': False}, {'day': 23, 'club': 'c232', 'original': True, 'personal': True, 'minimum': 0.327, 'low': False}]
+Handtekeningen [(11, 'c29', 0.36, 1, True, 0.278), (25, 'c232', 0.44, 1, True, 0.325)]
+Vast loon naar tijd, direct na vaste kosten, incl. onbetaalde vordering 1560.0 49440.0 100440.0
+Antwerp None {'id': 'c211', 'naam': 'Antwerp', 'rol': 'club', 'kas': 835687, 'spelers': 8, 'gestart': 1, 'mandaat': 1, 'bevoegd': 1, 'actief': 1, 'bekeken': 109, 'gesprek': 16, 'akkoord': 15, 'positief': 7, 'huur': 0, 'huurEerst': 0, 'bod': 1, 'verbod': False, 'voorstelruimte': 24, 'afweging': 8, 'teDuur': 2, 'aankomst': [], 'lopend': [['pit7nw8-0', 1]]}
+[['bod', 'pit7nw8-0', 'Aurélien Coulibaly', True, 3800, 21000]]
+Antwerp c211 {'id': 'c211', 'naam': 'Antwerp', 'rol': 'gebruiker', 'kas': 835687, 'spelers': 8, 'gestart': 1, 'mandaat': 0, 'bevoegd': 0, 'actief': 0, 'bekeken': 0, 'gesprek': 0, 'akkoord': 0, 'positief': 0, 'huur': 0, 'huurEerst': 0, 'bod': 0, 'verbod': False, 'aankomst': [], 'lopend': []}
+[]
+Automatische clubs naar laatste stap Counter({'inactief': 176, 'bod': 62, 'actief': 15, 'gesprek': 12, 'akkoord': 5, 'positief': 2})

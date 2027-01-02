@@ -1,0 +1,30 @@
+{
+  "build": "99e825dc4a1599e30c8ef087c4d000fc438ed255fb026dde808d7e570f447510",
+  "bron": "8c704e6b89dcbff1924b527dbcd0f2e448b2658cb30d52d66dba2cec0efa3f5c",
+  "verschil": [
+    {
+      "club": "Roeselare",
+      "klasse": 4,
+      "kas": 5000,
+      "termijn": 5000
+    },
+    {
+      "club": "Heist",
+      "klasse": 4,
+      "kas": -5000,
+      "termijn": -5000
+    },
+    {
+      "club": "Sint-Truiden",
+      "klasse": 2,
+      "kas": 0,
+      "termijn": 0
+    },
+    {
+      "club": "Strasbourg",
+      "klasse": 3,
+      "kas": 0,
+      "termijn": 0
+    }
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "seed": 23901,
+  "y": 2,
+  "source": "d4ede470668f3ab5aa01de540b22fe5dcb7bcd2855ff663a388a206de0d6de79",
+  "build": "8d8bc89231116a80f468a83720eb5f0a14435156cba1585ba44f6ee5d6120950",
+  "round": "9f1c13a1e6077636f4cc4280899e8bb8cceef94e11d8c72eefa02475a6773f42",
+  "id": "p1je0wyb-5",
+  "item": {
+    "c250": {
+      "club": "Casa Pia",
+      "visits": [
+        {
+          "ask": 277000,
+          "limit": 157000,
+          "first": 65000,
+          "terms": [
+            {
+              "min": 272000,
+              "quote": 277000,
+              "split": false,
+              "extra": 0
+            },
+            {
+              "min": 272000,
+              "quote": 277000,
+              "split": false,
+              "extra": 33000
+            }
+          ],
+          "talks": []
+        }
+      ]
+    },
+    "c222": {
+      "club": "Lommel",
+      "visits": [
+        {
+          "ask": 277000,
+          "limit": 41000,
+          "first": 16000,
+          "terms": [
+            {
+              "min": 284000,
+              "quote": 290000,
+              "split": true,
+              "extra": 0
+            },
+            {
+              "min": 284000,
+              "quote": 290000,
+              "split": true,
+              "extra": 22000
+            },
+            {
+              "min": 272000,
+              "quote": 277000,
+              "split": false,
+              "extra": 0
+            },
+            {
+              "min": 272000,
+              "quote": 277000,
+              "split": false,
+              "extra": 22000
+            }
+          ],
+          "talks": []
+        }
+      ]
+    },
+    "c230": {
+      "club": "Virton",
+      "visits": [
+        {
+          "ask": 277000,
+          "limit": 16000,
+          "first": 13000,
+          "terms": [
+            {
+              "min": 272000,
+              "quote": 277000,
+              "split": false,
+              "extra": 0
+            },
+            {
+              "min": 266000,
+              "quote": 271000,
+              "split": false,
+              "extra": 8000
+            }
+          ],
+          "talks": []
+        }
+      ]
+    },
+    "c100": {
+      "club": "Greuther Fürth",
+      "visits": [
+        {
+          "ask": 277000,
+          "limit": 37000,
+          "first": 23000,
+          "terms": [
+            {
+              "min": 284000,
+              "quote": 290000,
+              "split": true,
+              "extra": 0
+            },
+            {
+              "min": 284000,
+              "quote": 290000,
+              "split": true,
+              "extra": 15000
+            },
+            {
+              "min": 272000,
+              "quote": 277000,
+              "split": false,
+              "extra": 0
+            },
+            {
+              "min": 272000,
+              "quote": 277000,
+              "split": false,
+              "extra": 15000
+            }
+          ],
+          "talks": []
+        }
+      ]
+    },
+    "c269": {
+      "club": "Oliveirense",
+      "visits": [
+        {
+          "ask": 277000,
+          "limit": 37000,
+          "first": 20000,
+          "terms": [
+            {
+              "min": 272000,
+              "quote": 277000,
+              "split": false,
+              "extra": 0
+            },
+            {
+              "min": 272000,
+              "quote": 277000,
+              "split": false,
+              "extra": 6000
+            }
+          ],
+          "talks": []
+        }
+      ]
+    },
+    "c270": {
+      "club": "Amarante",
+      "visits": [
+        {
+          "ask": 272000,
+          "limit": 82000,
+          "first": 59000,
+          "terms": [
+            {
+              "min": 267000,
+              "quote": 272000,
+              "split": false,
+              "extra": 0
+            },
+            {
+              "min": 267000,
+              "quote": 272000,
+              "split": false,
+              "extra": 21000
+            }
+          ],
+          "talks": []
+        }
+      ]
+    },
+    "c27": {
+      "club": "FC Den Bosch",
+      "visits": [
+        {
+          "ask": 277000,
+          "limit": 0,
+          "first": 0,
+          "terms": [
+            {
+              "min": 272000,
+              "quote": 277000,
+              "split": false,
+              "extra": 0
+            }
+          ],
+          "talks": []
+        }
+      ]
+    },
+    "c135": {
+      "club": "Zaragoza",
+      "visits": [
+        {
+          "ask": 277000,
+          "limit": 109000,
+          "first": 48000,
+          "terms": [
+            {
+              "min": 272000,
+              "quote": 277000,
+              "split": false,
+              "extra": 0
+            },
+            {
+              "min": 272000,
+              "quote": 277000,
+              "split": false,
+              "extra": 34000
+            }
+          ],
+          "talks": []
+        }
+      ]
+    }
+  }
+}

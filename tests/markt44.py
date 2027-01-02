@@ -7,6 +7,7 @@ from subprocess import run
 from zipfile import ZipFile
 from playwright.sync_api import sync_playwright,expect
 from facilities import install,load,tap,DIST,ZIP
+from verkoopruimte49 import DOUBLE
 
 
 def create_fixtures(folder):
@@ -43,24 +44,39 @@ def check(browser,folder,kind):
             page.locator('#markettext').fill('Jordan Legrand')
             page.locator('#markettext').press('Enter')
             tap(page,'bid:free:p14sptp6-0')
+            page.locator('#skip17').tap()
             box=page.locator('#agent17')
             expect(box).to_contain_text('Club buiten de speelbare competities')
         else:
             tap(page,'go15:Selectie:')
-            page.locator('.rail15 [data-act="go15:Selectie:Planning"]').tap()
+            tap(page,'go15:Selectie:Planning')
             page.locator('.entry43 summary').first.tap()
             box=page.locator('.entryCash43').filter(has_text='3 open biedingen')
-            box.locator('summary').tap()
-            expect(box).to_contain_text('Bij ondertekening inclusief tekengeld · dag')
-            expect(box).to_contain_text('Op de eerste betaaldag')
-            expect(box).to_contain_text('Ruimte na de eerste betaling')
-            expect(box).to_contain_text('Geen akkoord of reservering')
+            box.locator('summary').first.tap()
+            expect(box).to_contain_text('Je betaalt pas bij akkoord.')
+            expect(box).to_contain_text('Betaaldag · 8 jul')
+            expect(box.locator('li b')).to_have_text(['5 jul','5 jul','7 jul'])
+            expect(box.locator('details dl').first).not_to_be_visible()
+            box.locator('details summary').tap()
+            expect(box.locator('.cashSum49')).to_have_text(['€ 44.000','€ 5.060','€ 2.793','€ 6.602.045',
+                                                          '€ 12.000','€ 32.000','€ 9.248.016','€ 4.072.159'])
+            expect(box.locator('details dl').first.locator('dt')).to_have_text(['5 jul','7 jul'])
+            expect(box).to_contain_text('inclusief tekengeld')
+            expect(box).not_to_contain_text('dag 0')
         print(kind, box.inner_text(),flush=True)
         for width,height in [(320,568),(360,760),(390,844),(844,390)]:
             page.set_viewport_size(dict(width=width,height=height))
             box.scroll_into_view_if_needed()
             assert box.evaluate('e=>e.scrollWidth<=e.clientWidth+1')
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            if kind=='planning':
+                for scale in (1,2):
+                    if scale==2:page.evaluate(DOUBLE)
+                    bad=box.evaluate("""box=>[box,...box.querySelectorAll('dt,dd,div,summary,.cashSum49,span,b,li,p')].filter(
+                      e=>e.clientWidth&&(e.scrollWidth>e.clientWidth+1||e.matches('summary')&&e.clientHeight<44)
+                    ).map(e=>[e.className,e.innerText,e.clientWidth,e.scrollWidth])""")
+                    assert not bad,(width,scale,bad)
+                    if scale==2:page.evaluate('normal()')
         assert page.reload().from_service_worker
 
 

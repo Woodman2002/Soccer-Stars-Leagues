@@ -160,12 +160,18 @@ test('Opzegging – overeengekomen oorzaak, schadevergoeding, wederzijds overleg
  assert.ok(L.end27(w,t,p,1));
  same(t.cash,opening-l.fee+expected);same(s.cash,seller+l.fee-expected);
  assert.equal(p.suspended20,65);assert.equal(p.injuredUntil,69);
- const m=hire({rights:0,refund42:'full',penalty42:5},false);
- m.p.injuredUntil=100;
- assert.equal(L.end27(m.w,m.t,m.p,2),false);
- assert.ok(L.mutual42(m.w,m.t,m.p,2));
- assert.ok(L.end27(m.w,m.t,m.p,2,false,true));
- same(m.t.cash,m.opening);same(m.s.cash,m.seller);
+ // A new penalty needs a unilateral right. The tenant has none.
+ // The same old clause with no rights remains valid on an existing loan.
+ for(const legacy of [false,true]){
+  const m=hire({rights:1,refund42:'full',penalty42:5},false);
+  if(legacy)m.p.loan.pact27.rights=0;
+  assert.equal(L.settlement42(m.w,m.p.loan,2,true).penalty,0);
+  m.p.injuredUntil=100;
+  assert.equal(L.end27(m.w,m.t,m.p,2),false);
+  assert.ok(L.mutual42(m.w,m.t,m.p,2));
+  assert.ok(L.end27(m.w,m.t,m.p,2,false,true));
+  same(m.t.cash,m.opening);same(m.s.cash,m.seller);
+ }
 });
 test('Bewezen personeelskosten kunnen vertrek zonder transfersom rechtvaardigen. Speler, loon en club blijven beslissend',()=>{
  const w=world(),{c0:t,c1:s}=w.teams,p=s.roster.at(-1);

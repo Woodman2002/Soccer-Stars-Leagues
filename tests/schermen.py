@@ -56,9 +56,43 @@ def inspect(page,folder,width,key):
     page.screenshot(path=file,animations='disabled')
     return result
 
-def walk(page,folder,width):
+def office_palette(page,key):
+    """Meet het zichtbare verloop in de gecombineerde PSV/Magdeburg-carrière."""
+    colours=['c95','#2064c7','#ffffff'] if key.startswith('go15:Eigendom:') else ['c0','#e33445','#ffffff']
+    errors=page.evaluate("""([club,first,second])=>{
+      const errors=[];
+      const bar=document.querySelector('.bar15 .homeClub345');
+      if(bar?.dataset.act!=='clubpage:'+club)errors.push(['club',bar?.dataset.act]);
+      for(const selector of ['.bar15','.pages15','.nav15']){
+        const el=document.querySelector(selector);
+        if(!el){errors.push([selector,'ontbreekt']);continue}
+        const css=getComputedStyle(el),value=k=>css.getPropertyValue('--ssl-'+k).trim().toLowerCase();
+        if(value('club')!==first||value('trim')!==second)errors.push([selector,value('club'),value('trim')]);
+        const bg=selector==='.pages15'?getComputedStyle(el,'::before'):css;
+        if(!bg.backgroundImage.includes('gradient(')||bg.visibility!=='visible'||bg.display==='none')errors.push([selector,bg.backgroundImage]);
+        if(selector!=='.pages15')continue;
+        if(bg.position!=='fixed'||bg.pointerEvents!=='none'||bg.content==='none'||parseFloat(bg.height)<innerHeight-1)
+          errors.push(['schermvlak',bg.position,bg.content,bg.height,innerHeight]);
+        // Use the browser to resolve both the authored and the expected
+        // stops, so srgb and rgba serialisations can be compared.
+        const probe=document.createElement('span');
+        probe.style.cssText='position:fixed;visibility:hidden';
+        document.body.append(probe);
+        for(const [hex,amount] of [[first,20],[second,10]]){
+          probe.style.backgroundImage='radial-gradient(color-mix(in srgb,'+hex+' '+amount+'%,transparent),transparent)';
+          const stop=getComputedStyle(probe).backgroundImage.slice('radial-gradient('.length).split('),')[0];
+          if(!stop||!bg.backgroundImage.includes(stop))errors.push([selector,hex,bg.backgroundImage]);
+        }
+        probe.remove();
+      }
+      return errors;
+    }""",colours)
+    assert not errors,(key,errors)
+
+
+def walk(page,folder,width,visit=inspect,*,height=None):
     results=[]
-    page.set_viewport_size(dict(width=width,height=844 if width==390 else 568))
+    page.set_viewport_size(dict(width=width,height=height or (844 if width==390 else 568)))
     click(page,'tab:Menu')
     menu=page.locator('.hub15 [data-act^="go15:"]')
     sections=menu.evaluate_all("a=>a.map(b=>b.dataset.act)")
@@ -67,7 +101,8 @@ def walk(page,folder,width):
         if not menu.count():click(page,'tab:Menu')
         page.locator('.hub15 [data-act="'+target+'"]').first.tap()
         if target=='go15:Eigendom:':
-            results.append(inspect(page,folder,width,target+'Mijn club'))
+            office_palette(page,target+'Mijn club')
+            results.append(visit(page,folder,width,target+'Mijn club'))
             click(page,'go15:Eigendom:Belangen')
         rail=page.locator('.rail15 button[data-act]')
         links=rail.evaluate_all("a=>a.map(b=>b.dataset.act)")
@@ -79,9 +114,10 @@ def walk(page,folder,width):
                     click(page,'tab:Menu')
                     page.locator('.hub15 [data-act="'+target+'"]').first.tap()
                 page.locator('.rail15 [data-act="'+key+'"]').first.tap()
-                active=key.replace('go15:Scout:Rapporten','go15:Transfers:Rapporten').replace('go15:Scout:Shortlist','go15:Transfers:Shortlist')
+                active=key.replace('go15:Scout:Shortlist','go15:Transfers:Shortlist')
                 expect(page.locator('.rail15 .on')).to_have_attribute('data-act',active,timeout=3000)
-            results.append(inspect(page,folder,width,key))
+            office_palette(page,key)
+            results.append(visit(page,folder,width,key))
     assert len(set(m['page'] for m in results))>=111,len(results)
     return results
 
@@ -99,6 +135,7 @@ if __name__=='__main__':
         browser=pw.chromium.launch(executable_path=which('chromium') or which('google-chrome'))
         with install(browser,a.archive,touch=True) as page:
             import_fixture(page,source,'office',390)
+            expect(page.locator('#toast')).to_be_hidden(timeout=12000)
             results=walk(page,a.folder,390)+walk(page,a.folder,320)
             issues=[(v['page'],v['width'],v['overloop'],v['clip'])for v in results if v['clip'] or v['overloop']>1]
             if not a.inspect:assert not issues,issues

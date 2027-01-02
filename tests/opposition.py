@@ -53,6 +53,8 @@ def report(page, evidence, name, games=0, cup=False):
         sources = centre.locator(".sources37")
         sources.locator("summary").tap()
         expect(sources.locator(":scope > div")).to_have_count(games)
+        expect(sources.locator("small").first).not_to_be_visible()
+        sources.get_by_role('checkbox', name='Cijfers per duel').check()
         expect(sources.locator("small").first).to_be_visible()
         expect(sources.locator("small").first).to_contain_text("via de band")
         texts.append(sources.inner_text())

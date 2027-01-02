@@ -3,6 +3,7 @@
 // deviations are expressed in radians and fractions of the full drag length.
 const modCoreExecution=(()=>{
  const {clamp,hash,random}=modCoreRandom;
+ const minPower=.035;
  function pressure(m){
   if(m.series||m.decider)return 1;
   if(m.practice||!m.clock)return 0;
@@ -23,7 +24,7 @@ const modCoreExecution=(()=>{
  }
  function vary(a,p,sigma,zAngle,zPower){
   return {...a,angle:modCorePlayers.releaseAngle(p,a.angle+sigma.angle*zAngle),
-   power:clamp(a.power+sigma.power*zPower,.035,1)};
+   power:clamp(a.power+sigma.power*zPower,minPower,1)};
  }
  function release(m,a,p){
   if(a.skip21)return a;
@@ -35,5 +36,5 @@ const modCoreExecution=(()=>{
   actual.intent={slot:a.slot,angle:a.angle,power:a.power};
   return actual;
  }
- return {spread,pressure,vary,release};
+ return {minPower,spread,pressure,vary,release};
 })();

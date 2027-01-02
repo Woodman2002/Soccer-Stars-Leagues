@@ -1,0 +1,294 @@
+[
+  {
+    "proef": 121,
+    "jaar": 2,
+    "dag": 164,
+    "voor": {
+      "adjust": false,
+      "initial": [
+        {
+          "id": "paxausm-2",
+          "club": "c182",
+          "name": "Hugo Bertrand",
+          "contract": 2,
+          "weekly": 9528,
+          "pressure": 0.33302789547795797,
+          "leave": false,
+          "step": false,
+          "status": "paused",
+          "belief": 2.7372,
+          "pact": "promotion",
+          "blocked": false,
+          "estimated": 0,
+          "best": 7,
+          "worst": 7,
+          "rank": 7,
+          "remaining": []
+        }
+      ],
+      "decision": [
+        {
+          "id": "paxausm-2",
+          "club": "c182",
+          "name": "Hugo Bertrand",
+          "contract": 4,
+          "weekly": 9200,
+          "pressure": 0.4071574705509623,
+          "leave": false,
+          "step": false,
+          "status": "closed",
+          "belief": 2.7372,
+          "pact": "promotion",
+          "blocked": false,
+          "estimated": 0,
+          "best": 7,
+          "worst": 7,
+          "rank": 7,
+          "remaining": []
+        }
+      ],
+      "build": "99e825dc4a1599e30c8ef087c4d000fc438ed255fb026dde808d7e570f447510",
+      "worker": "8ad180ca40a5cf5b6df0bdce7bac9dd773f9e3b80abe49db50ceeacc6b0650f0"
+    },
+    "controle": {
+      "adjust": true,
+      "initial": [
+        {
+          "id": "paxausm-2",
+          "club": "c182",
+          "name": "Hugo Bertrand",
+          "contract": 2,
+          "weekly": 9528,
+          "pressure": 3.070184340172805,
+          "leave": true,
+          "step": false,
+          "status": "paused",
+          "belief": 0,
+          "pact": "promotion",
+          "blocked": false,
+          "estimated": 0,
+          "best": 7,
+          "worst": 7,
+          "rank": 7,
+          "remaining": []
+        }
+      ],
+      "decision": [
+        {
+          "id": "paxausm-2",
+          "club": "c182",
+          "name": "Hugo Bertrand",
+          "contract": 4,
+          "weekly": 9400,
+          "pressure": 3.045341565611169,
+          "leave": true,
+          "step": true,
+          "status": "closed",
+          "belief": 0,
+          "pact": "promotion",
+          "blocked": false,
+          "estimated": 0,
+          "best": 7,
+          "worst": 7,
+          "rank": 7,
+          "remaining": []
+        }
+      ],
+      "build": "99e825dc4a1599e30c8ef087c4d000fc438ed255fb026dde808d7e570f447510",
+      "worker": "8ad180ca40a5cf5b6df0bdce7bac9dd773f9e3b80abe49db50ceeacc6b0650f0"
+    },
+    "na": {
+      "build": "99e825dc4a1599e30c8ef087c4d000fc438ed255fb026dde808d7e570f447510",
+      "worker": "858d17b9e21b993173cac31c0b79d6edc22c1dca5ccd8429de3f8bc45c5f4674",
+      "adjust": false,
+      "initial": [
+        {
+          "id": "paxausm-2",
+          "club": "c182",
+          "name": "Hugo Bertrand",
+          "contract": 2,
+          "weekly": 9528,
+          "pressure": 3.070184340172805,
+          "leave": true,
+          "step": false,
+          "status": "paused",
+          "belief": 0,
+          "pact": "promotion",
+          "blocked": false,
+          "estimated": 0,
+          "best": 7,
+          "worst": 7,
+          "rank": 7,
+          "remaining": []
+        }
+      ],
+      "decision": [
+        {
+          "id": "paxausm-2",
+          "club": "c182",
+          "name": "Hugo Bertrand",
+          "contract": 4,
+          "weekly": 9400,
+          "pressure": 3.045341565611169,
+          "leave": true,
+          "step": true,
+          "status": "closed",
+          "belief": 0,
+          "pact": "promotion",
+          "blocked": false,
+          "estimated": 0,
+          "best": 7,
+          "worst": 7,
+          "rank": 7,
+          "remaining": []
+        }
+      ]
+    }
+  },
+  {
+    "proef": 257,
+    "jaar": 2,
+    "dag": 164,
+    "voor": {
+      "adjust": false,
+      "initial": [
+        {
+          "id": "paxausm-2",
+          "club": "c182",
+          "name": "Hugo Bertrand",
+          "contract": 2,
+          "weekly": 9500,
+          "pressure": -1.8775772928730485,
+          "leave": false,
+          "step": false,
+          "status": "paused",
+          "belief": 3.7363,
+          "pact": "promotion",
+          "blocked": false,
+          "estimated": 0,
+          "best": 5,
+          "worst": 5,
+          "rank": 5,
+          "remaining": []
+        }
+      ],
+      "decision": [
+        {
+          "id": "paxausm-2",
+          "club": "c182",
+          "name": "Hugo Bertrand",
+          "contract": 4,
+          "weekly": 9300,
+          "pressure": -1.8526182786164793,
+          "leave": false,
+          "step": false,
+          "status": "closed",
+          "belief": 3.7363,
+          "pact": "promotion",
+          "blocked": false,
+          "estimated": 0,
+          "best": 5,
+          "worst": 5,
+          "rank": 5,
+          "remaining": []
+        }
+      ],
+      "build": "b361f12fd3ab67985e66120a8720c578faecb1ccdea608eed26a3ec52989cf0f",
+      "worker": "8ad180ca40a5cf5b6df0bdce7bac9dd773f9e3b80abe49db50ceeacc6b0650f0"
+    },
+    "controle": {
+      "adjust": true,
+      "initial": [
+        {
+          "id": "paxausm-2",
+          "club": "c182",
+          "name": "Hugo Bertrand",
+          "contract": 2,
+          "weekly": 9500,
+          "pressure": 1.858719939600206,
+          "leave": false,
+          "step": false,
+          "status": "paused",
+          "belief": 0,
+          "pact": "promotion",
+          "blocked": false,
+          "estimated": 0,
+          "best": 5,
+          "worst": 5,
+          "rank": 5,
+          "remaining": []
+        }
+      ],
+      "decision": [
+        {
+          "id": "paxausm-2",
+          "club": "c182",
+          "name": "Hugo Bertrand",
+          "contract": 4,
+          "weekly": 9400,
+          "pressure": 1.8344589873214636,
+          "leave": false,
+          "step": false,
+          "status": "closed",
+          "belief": 0,
+          "pact": "promotion",
+          "blocked": false,
+          "estimated": 0,
+          "best": 5,
+          "worst": 5,
+          "rank": 5,
+          "remaining": []
+        }
+      ],
+      "build": "b361f12fd3ab67985e66120a8720c578faecb1ccdea608eed26a3ec52989cf0f",
+      "worker": "8ad180ca40a5cf5b6df0bdce7bac9dd773f9e3b80abe49db50ceeacc6b0650f0"
+    },
+    "na": {
+      "build": "b361f12fd3ab67985e66120a8720c578faecb1ccdea608eed26a3ec52989cf0f",
+      "worker": "858d17b9e21b993173cac31c0b79d6edc22c1dca5ccd8429de3f8bc45c5f4674",
+      "adjust": false,
+      "initial": [
+        {
+          "id": "paxausm-2",
+          "club": "c182",
+          "name": "Hugo Bertrand",
+          "contract": 2,
+          "weekly": 9500,
+          "pressure": 1.858719939600206,
+          "leave": false,
+          "step": false,
+          "status": "paused",
+          "belief": 0,
+          "pact": "promotion",
+          "blocked": false,
+          "estimated": 0,
+          "best": 5,
+          "worst": 5,
+          "rank": 5,
+          "remaining": []
+        }
+      ],
+      "decision": [
+        {
+          "id": "paxausm-2",
+          "club": "c182",
+          "name": "Hugo Bertrand",
+          "contract": 4,
+          "weekly": 9400,
+          "pressure": 1.8344589873214636,
+          "leave": false,
+          "step": false,
+          "status": "closed",
+          "belief": 0,
+          "pact": "promotion",
+          "blocked": false,
+          "estimated": 0,
+          "best": 5,
+          "worst": 5,
+          "rank": 5,
+          "remaining": []
+        }
+      ]
+    }
+  }
+]

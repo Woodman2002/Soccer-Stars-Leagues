@@ -122,7 +122,13 @@ function collect21(m,t,a,goal,attempt){
  function inc(e,k,n=1){e[k]=(e[k]||0)+n}
  if(attempt===2)inc(v,'target21');
  if(xg>=400)inc(v,'big21');
- if(a.bank&&a.converted)inc(v,'bankGoals21');
+ // Keep the launch, shot and xG attached to the initiator. A finish
+ // by a different teammate earns the goal, including goals off the rail.
+ if(a.converted){
+  const scorer=modCorePlayerEvents.scorer21(m,goal)?.[1]??index;
+  if(scorer!==index)a.scorer346=scorer;
+  if(a.bank)inc(modCorePlayerEvents.row(m,side,scorer),'bankGoals21');
+ }
  if(a.counter)inc(v,'counters21');
  if(t.block&&t.block21&&goal!==side){
   const [s,i,saved]=t.block21;
@@ -134,18 +140,22 @@ function collect21(m,t,a,goal,attempt){
  }
  // Only two different consecutive teammates in this action. An opposing touch breaks the chain.
  let end=touches.length-1;
- // Ignore trailing deflections on a goal. To earn an assist, another
- // player has to return the ball to the shooter. The shooter cannot set
- // up their own goal, even when a teammate had the final contact.
+ // Ignore trailing defending touches on a goal. A defending contact
+ // in between the two attacking touches still breaks the combination.
+ // For an older shot in motion, keep the old return-to-shooter rule.
  if(a.converted&&(t.shooter42||t.goalCredit21))while(end>=0&&!wasOwn(touches[end]))end--;
  const last=touches[end],prev=touches[end-1];
- const returnPass=!t.shooter42||last===side*32+t.shooter42[1];
- if(returnPass&&!a.ownGoal22&&(a.attack||xg)&&!own&&wasOwn(last)&&wasOwn(prev)&&prev!==last){
+ const combination=t.credit346||!t.shooter42||last===side*32+t.shooter42[1];
+ if(combination&&!a.ownGoal22&&(a.attack||xg)&&!own&&wasOwn(last)&&wasOwn(prev)&&prev!==last){
   const partner=modCorePlayerEvents.row(m,side,prev%32);
   // Preserve xA for the analysis even if the move never produced a shot.
   if(a.attack)inc(partner,'created21');
   inc(partner,'xa21',xg);a.creator=prev%32;
-  if(a.converted){inc(partner,'assists21');a.assist=true}
+  if(a.converted){
+   inc(partner,'assists21');a.assist=true;
+   const entry=m.goals?.at(-1);
+   if(t.credit346&&entry?.side===side)entry.assist346=m.teams[side].roster[a.creator].name;
+  }
  }
  // Losing the ball is not synonymous with a scheduled change of turn.
  const depth=side?W-m.board[10].x:m.board[10].x,progress=(m.board[10].x-t.xy21[0])*(side?-1:1);
@@ -391,7 +401,7 @@ function report21(m){
  }));
  rows.sort((a,b)=>b.grade-a.grade||b.minutes-a.minutes);
  if(m.phase==='done'&&rows[0]?.grade>60&&rows[0]?.grade!==rows[1]?.grade)rows[0].motm=true;
- return {rows,version23:m.measure23?1:0,extra23:(m.actions20||[]).filter(a=>a.origin).map(a=>a.detail23||null),shapes23:m.shapeEvents21||[],opening23:m.opening23,pauses23:m.pauses23||[],xgFrom11:m.xgFrom11,actions:(m.actions20||[]).filter(a=>a.origin).map(a=>[a.n,a.s,a.actor,a.h,Math.round(90*mappedClock21(m,a)*10)/10,...a.origin,a.xg,+a.attack+2*(+a.on)+4*(+a.bank)+8*(+a.counter)+16*(+!!a.afterLoss)+32*(+!!a.exposed)+64*(+!!a.post)+128*(+!!a.save)+256*(+!!a.ownGoal22),a.goal,a.cover,a.stop??-1,a.creator??-1]),skips:m.skips21||[0,0],subs:m.subs.slice(),duration:Math.max(1,m.clock.elapsed*90/m.clock.regular)};
+ return {rows,version23:m.measure23?1:0,extra23:(m.actions20||[]).filter(a=>a.origin).map(a=>a.detail23||null),shapes23:m.shapeEvents21||[],opening23:m.opening23,pauses23:m.pauses23||[],xgFrom11:m.xgFrom11,actions:(m.actions20||[]).filter(a=>a.origin).map(a=>[a.n,a.s,a.actor,a.h,Math.round(90*mappedClock21(m,a)*10)/10,...a.origin,a.xg,+a.attack+2*(+a.on)+4*(+a.bank)+8*(+a.counter)+16*(+!!a.afterLoss)+32*(+!!a.exposed)+64*(+!!a.post)+128*(+!!a.save)+256*(+!!a.ownGoal22),a.goal,a.cover,a.stop??-1,a.creator??-1,...(a.scorer346==null?[]:[a.scorer346])]),skips:m.skips21||[0,0],subs:m.subs.slice(),duration:Math.max(1,m.clock.elapsed*90/m.clock.regular)};
 }
 function mappedClock21(m,a){return a.clock/m.clock.regular}
 

@@ -1,0 +1,14 @@
+moment;variant;leeftijd;contract;sterkte;netto;tekort;marge
+slot;feitelijk;25;2;58;649000;578939;70061
+slot;jaar minder;25;1;58;606000;578939;27061
+slot;jaar ouder;26;2;58;627000;578939;48061
+slot;beide;26;1;58;585000;578939;6061
+voor;feitelijk;25;2;58;640000;578939;61061
+voor;jaar minder;25;1;58;598000;578939;19061
+voor;jaar ouder;26;2;58;619000;578939;40061
+voor;beide;26;1;58;578000;578939;-939
+na;feitelijk;25;2;58;640000;578939;61061
+na;jaar minder;25;1;58;598000;578939;19061
+na;jaar ouder;26;2;58;619000;578939;40061
+na;beide;26;1;58;578000;578939;-939
+opening;feitelijk;26;1;58;578000;578939;-939

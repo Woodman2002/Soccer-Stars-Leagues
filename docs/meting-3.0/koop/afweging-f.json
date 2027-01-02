@@ -1,0 +1,106 @@
+[
+  {
+    "van": 26,
+    "tot": 27,
+    "regels": [
+      " let exposed=0,other=0,uncovered=0,paid=terms.fee,coverUsed=0;\n"
+    ]
+  },
+  {
+    "van": 52,
+    "tot": 53,
+    "regels": [
+      "  // Cash includes earlier seasons, but not unsigned replacements.\n",
+      "  // Reserve only this year's estimate once in each annual pay gap.\n",
+      "  // Compare cumulative cash with the matching cumulative estimate.\n",
+      "  coverUsed+=policy.insight*cover;\n",
+      "  exposed=Math.max(exposed,Math.min(paid,coverUsed-room));\n"
+    ]
+  },
+  {
+    "van": 71,
+    "tot": 76,
+    "regels": [
+      " // The price of transfer rights depends on playing time. A vacant\n",
+      " // reserve place helps the sporting grade. Only a shortfall in the\n",
+      " // starting five can by itself justify a full match's use of the rights.\n"
+    ]
+  },
+  {
+    "van": 77,
+    "tot": 79,
+    "regels": [
+      " const relief=future?0:Math.min(x.shifts?.now||0,Math.max(0,5-(d.ready42??need.players.length)));\n",
+      " // placement42 estimates the extra minutes beyond the home share.\n",
+      " // Count only that increment, just as in the resale estimate below.\n",
+      " let route=unit14(expected.share+placement);\n",
+      " let use=unit14(Math.max(route*places/5,relief));\n"
+    ]
+  },
+  {
+    "van": 81,
+    "tot": 81,
+    "regels": [
+      "  route=Math.max(route,next.share);\n"
+    ]
+  },
+  {
+    "van": 83,
+    "tot": 84,
+    "regels": [
+      "  const absent=back>d.entryDate44?0:Math.max(need.coverPlan?.registration||0,5-staffing);\n"
+    ]
+  },
+  {
+    "van": 114,
+    "tot": 115,
+    "regels": [
+      " // A reserve who can realistically cover normal reserve minutes has\n",
+      " // no extra idle cost. Otherwise compare the unproductive rights with\n",
+      " // a normal salary over this contract. The benchmark is independent\n",
+      " // of the negotiated wage. A more expensive wage cannot buy approval.\n",
+      " const service=weeks*module3.scale11(overall(p));\n",
+      " const reserve=unit14(route/D.target17[2]);\n",
+      " const idle=fee*(1-use)*(1-reserve)*retention;\n",
+      " const pressure=uncovered*caution/flexibility+idle/Math.max(.001,service);\n",
+      " // A second binding offer can compete for the same cover. Consider\n",
+      " // the downside if our other outstanding offers are also accepted in\n",
+      " // time. They confer no registered places, starts or future contracts.\n",
+      " // Reprice only the current cover that could disappear in that case.\n",
+      " let overlap=0;\n",
+      " if(idle>0&&heldPay>0&&!future&&need.coverPlan?.immediate>0){\n",
+      "  const pending=new Set(),date=d.coverDay42;\n",
+      "  function include(o,due){\n",
+      "   if(o.id===p.id||o.year!=null&&o.year!==w.year||o.until<w.day||!(due>=w.day&&due<=date))return;\n",
+      "   const earlier=o.from?module27.employer42(w,o.from)?.roster.find(a=>a.id===o.id):\n",
+      "    module36.registeredPlayer(w,o.owner,o.id);\n",
+      "   if(!earlier||earlier.loan||w.nationalCamp?.end>=date&&module29.awayOnDuty(w,earlier))return;\n",
+      "   // Use the buyer's current estimate, including publicly known bans.\n",
+      "   const seen=report9(w,t,earlier);\n",
+      "   if(!(seen.injuredUntil>date||seen.suspended20>date))pending.add(o.id);\n",
+      "  }\n",
+      "  for(const o of w.tenders28||[])if(o.buyer===t.id&&!module36.deferred14(w,o.owner))include(o,o.due);\n",
+      "  for(const o of w.crossBids42||[])if(o.to===t.id)include(o,o.due);\n",
+      "  for(const o of module41.both42(w))if(o.buyer===t.id&&!module36.deferred14(w,o.owner))include(o,o.until);\n",
+      "  const count=pending.size+(school?.filter(o=>o.day>=w.day&&o.day<=date).length||0);\n",
+      "  if(count){\n",
+      "   // No penalty for an imagined surplus. At most the current gap\n",
+      "   // and the urgency it generated can be lost to concurrent bids.\n",
+      "   const plan=need.coverPlan,covered=Math.min(count,plan.immediate);\n",
+      "   const together={...need,depth:{...d,pressure:d.pressure-Math.min(covered,Math.max(0,d.pressure))},\n",
+      "    coverPlan:{...plan,immediate:plan.immediate-covered},changes:new WeakMap()};\n",
+      "   const ends=deal.years===1;\n",
+      "   const loss=recruitScore(t,p,0,need,false,false,ends)-recruitScore(t,p,0,together,false,false,ends);\n",
+      "   if(loss>0)overlap=Math.max(0,Math.min(sport,loss))*policy.insight*(1-use)*(1-reserve);\n",
+      "  }\n",
+      " }\n"
+    ]
+  },
+  {
+    "van": 118,
+    "tot": 119,
+    "regels": [
+      " const penalty=(timing?.penalty??0)+(Math.max(0,sport)*pressure+overlap)/(1+pressure)+\n"
+    ]
+  }
+]

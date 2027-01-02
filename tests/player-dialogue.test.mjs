@@ -1,5 +1,5 @@
 import {oudeBeginstand} from './beginstand.mjs';
-// Behoud de huuraanvraag voor Richard Muñoz met €700.000 kas bij Spezia.
+// Behoud de huuraanvraag van Spezia voor Richard Muñoz.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -75,7 +75,8 @@ test('Onderbreken, hervatten, bedenktijd, geldigheid en harde afwijzing voor een
  assert.equal(submit(w,t,p,x).phase,'agreed');
  assert.ok(A.validate(w));
  a.offer.flags.goal28=-1;assert.equal(A.validate(w),false);
- assert.equal(market(w,t,p,t.id,{goal28:.5}),null);
+ assert.equal(market(w,t,p,t.id,{goal28:.5}).options20.goal28,.5);
+ assert.equal(market(w,t,p,t.id,{goal28:.5001}),null);
  assert.equal(market(w,t,p,t.id,{appearance:-5}),null);
 });
 
@@ -271,8 +272,41 @@ test('Belangstelling voor korte huur is geen akkoord. Het gesprek volgt pas na e
  // ruimte over voor het loon. Een lagere huursom past wel.
  const spezia=Object.values(w.teams).find(q=>q.name==='Spezia');
  spezia.cash=700;
+ const high=L.loanDestinations(w,p.id).find(q=>q.t===spezia);
+ assert.ok(high);
+ assert.equal(high.fee,434);
+ const quote={rights:0,goal:0,fee28:high.fee};
+ const initial=L.offer27(w,t,spezia,p,1,false,quote,1);
+ assert.ok(initial.ok&&L.loanPermit11(w,spezia,p,high).ok);
+ // Worker dc394cfc covered the wage gap at €700k. Replay its report
+ // without the published margin, retaining the original confidence.
+ const review=L.review42(w,t,spezia,p),prior={...review.report};
+ assert.deepEqual([prior.confidence,prior.margin49],[59,2.75]);
+ delete prior.margin49;
+ const previous=L.tenant42(w,spezia,p,initial,high,L.review42(w,t,spezia,p,prior));
+ const current=L.tenant42(w,spezia,p,initial,high,review);
+ assert.ok(!previous.unfunded&&previous.score>0);
+ assert.equal(current.burden,previous.burden);
+ assert.equal(current.extra,previous.extra);
+ assert.equal(Math.round(current.extra*1000),153038);
+ assert.ok(current.interest<previous.interest&&current.unfunded);
+ const opening=[t.cash,spezia.cash];
+ assert.equal(L.lend(w,p.id,spezia.id,1,false,quote),false);
+ assert.deepEqual([t.cash,spezia.cash],opening);
+ assert.ok(t.roster.includes(p)&&!p.loan&&!spezia.roster.includes(p));
+ assert.equal(p.mood17.promise20.kind,'loan');
+ assert.equal(r.answer(w,t,p,'return34'),null);
+ // With €3k more in the same dossier the full rent is paid once.
+ const funded=structuredClone(w),buyer=funded.teams[spezia.id],owner=funded.teams[t.id];
+ buyer.cash=703;
+ assert.ok(L.lend(funded,p.id,buyer.id,1,false,quote));
+ assert.deepEqual([owner.cash,buyer.cash],[t.cash+high.fee,703-high.fee]);
+ assert.equal(buyer.roster.find(a=>a.id===p.id).loan.end42,86);
+ spezia.cash=684;
  const x=L.loanDestinations(w,p.id).find(q=>q.t===spezia);
  assert.ok(x);
+ assert.equal(x.fee,high.fee);
+ assert.ok(L.loanPermit11(w,spezia,p,x).ok);
  const b=x.t,cash=[t.cash,b.cash],terms={rights:0,goal:0,fee28:x.fee};
  const pact=L.offer27(w,t,b,p,1,false,terms,1);
  assert.ok(pact.ok);
@@ -284,6 +318,7 @@ test('Belangstelling voor korte huur is geen akkoord. Het gesprek volgt pas na e
  const fee=350;
  assert.ok(fee<x.fee);
  assert.ok(L.lend(w,p.id,b.id,1,false,{...terms,fee28:fee}));
+ assert.deepEqual([t.cash,b.cash],[cash[0]+fee,cash[1]-fee]);
  assert.equal(p.loan.end42,86);
  assert.equal(p.loan.fee,fee);
  assert.ok(p.life20.pacts34[0].kept);
@@ -315,4 +350,54 @@ test('Een concrete andere club leidt tot overleg en beraad. Een verlopen bod tel
  w.day=room.bid29(w,t,p).until+1;
  assert.equal(room.answer(w,t,p,'interest34'),null);
  assert.equal(D.agent28(w,t,p).offers,0);
+});
+
+test('13-06 · Eén of twee jaar erbij. Geen gelijke of kortere looptijd, dubbele handtekening of tweede betaling',()=>{
+ const sample=C.createWorld('c0',23901);
+ for(const i of [0,1,2])for(const extra of [1,2]){
+  let w=structuredClone(sample),t=w.teams.c0,p=t.roster[i];
+  const before=t.cash,current=p.contract,years=current+extra;
+  const q=M.renewalTerms(w,p.id,years,p.mood17.role);
+  assert.ok(q?.willing&&q.affordable,p.name+' '+years+' '+q?.reason);
+  const x=A.snapshot(q,q.weekly);
+  assert.deepEqual(D.renewalYears49(p).filter(n=>n>current).slice(0,2),[current+1,current+2]);
+  for(let n=1;n<=current;n++){
+   assert.equal(M.renewalTerms(w,p.id,n),null);
+   assert.equal(submit(w,t,p,{...x,years:n}),undefined);
+   assert.equal(renew(w,p,{...x,years:n}),false);
+  }
+  assert.equal(submit(w,t,p,x).phase,'agreed');
+  assert.equal(renew(w,p,{...x,weekly:q.weekly+.001}),false);
+  assert.deepEqual([p.contract,t.cash],[current,before]);
+  assert.ok(storage.validWorld(w));
+  w=reload(w);t=w.teams.c0;p=t.roster[i];
+  assert.ok(A.ready(w,t,p,t.id,x));
+  assert.ok(renew(w,p,x));
+  assert.ok(storage.validWorld(w));
+  w=reload(w);t=w.teams.c0;p=t.roster[i];
+  assert.equal(renew(w,p,x),false);
+  assert.equal(renew(w,p,{...x,years:years+1}),false);
+  assert.equal(M.renewalTerms(w,p.id,years+1),null);
+  assert.deepEqual([p.contract,p.role42.years,t.cash,p.week17],[years,years,before-q.fee,q.weekly]);
+  assert.deepEqual(w.private21,sample.private21);
+ }
+});
+
+test('13-06 · in het slotjaar nog één jaar erbij met een kleinere rol en lager loon',()=>{
+ const w=C.createWorld('c0',23901),t=w.teams.c0;
+ w.day=163;
+ const p=t.roster.find(x=>x.name==='Lars Brouwer');
+ assert.equal(p.contract,1);
+ const role=p.mood17.role,weekly=p.week17,before=t.cash;
+ const q=M.renewalTerms(w,p.id,2,role-1);
+ assert.ok(q.willing&&q.affordable&&q.accept,q.reason);
+ assert.ok(q.weekly<weekly);
+ const x=A.snapshot(q,q.weekly);
+ assert.equal(submit(w,t,p,x).phase,'agreed');
+ assert.ok(renew(w,p,x));
+ const loaded=reload(w),club=loaded.teams[t.id],player=club.roster.find(a=>a.id===p.id);
+ assert.ok(storage.validWorld(loaded));
+ assert.deepEqual([player.contract,player.mood17.role,player.week17,club.cash],[2,role-1,q.weekly,before-q.fee]);
+ assert.deepEqual([player.role42.day,player.role42.role],[163,role-1]);
+ console.log('Overbrugging',p.name,D.roles17[role],weekly,D.roles17[player.role42.role],player.week17,q.fee);
 });

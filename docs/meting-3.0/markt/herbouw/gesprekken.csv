@@ -1,0 +1,13 @@
+﻿jaar;dag;speler;id;stap;werkgever;club;rol;loon;getekend_voor;tekengeld;transfersom;afkoop_oud;afkoop_nieuw;akkoord;afwijzing;toelichting
+2;164;Gio Martinez;p1xmvs2p-0;renewal;;Bayern München;7;110380;3;415000;;;;True;;
+2;164;Gio Martinez;p1xmvs2p-0;signed;Bayern München;Bayern München;7;110380;3;415000;;0;0;;;
+3;0;Raphael Nwabali;pdqyl5n-4;renewal;;Manchester City;5;63235;4;209000;;;;True;;
+3;0;Raphael Nwabali;pdqyl5n-4;signed;Manchester City;Manchester City;5;63235;4;209000;;0;27278000;;;
+3;0;Raphael Nwabali;pdqyl5n-4;negotiation;Manchester City;Real Madrid;3;48946;3;108000;;;;True;;
+3;1;Raphael Nwabali;pdqyl5n-4;negotiation;Manchester City;Real Madrid;4;52293;3;116000;;;;True;;
+3;1;Raphael Nwabali;pdqyl5n-4;negotiation;Manchester City;Bayern München;5;50533;3;123000;;;;True;;
+3;1;Raphael Nwabali;pdqyl5n-4;transfer-proposal;Manchester City;Bayern München;5;50533;3;123000;27278000;27278000;62483000;;;
+3;1;Raphael Nwabali;pdqyl5n-4;signed;Manchester City;Bayern München;5;50533;3;123000;;27278000;62483000;;;
+3;25;Raphael Nwabali;pdqyl5n-4;negotiation;Bayern München;Napoli;7;64091;4;75000;;;;True;;
+3;25;Raphael Nwabali;pdqyl5n-4;transfer-proposal;Bayern München;Napoli;7;64091;4;75000;62483000;62483000;0;;;
+3;25;Raphael Nwabali;pdqyl5n-4;signed;Bayern München;Napoli;7;64091;4;75000;;62483000;0;;;

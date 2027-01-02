@@ -3,29 +3,67 @@ const modWorldPrices=(()=>{
 const {overall,value,quality}=modCorePlayers;
 const {hash,random}=modCoreRandom;
 
+// Old saves could retain a public price when the controlling owner left.
+// Read the share ledger newest first. Selling a minority stake is not a
+// transfer of control, and a new publication can postdate the handover.
+function formerSeller49(w,id,since){
+ const z=w.owner21;
+ let held=z?.portfolio?.[id]?.pct||0;
+ for(const x of z?.book||[]){
+  if(x.id!==id||x.year!==w.year||x.day<since)continue;
+  if(x.what==='Aandelen vervallen')return true;
+  const change=/^(Aankoop|Emissie|Verkoop) (\d+)%$/.exec(x.what);
+  if(!change)continue;
+  const before=held+(change[1]==='Verkoop'?1:-1)*Number(change[2]);
+  if(held<=50&&before>50)return true;
+  held=before;
+ }
+ return false;
+}
 // Zero is a published asking price. A listing cannot follow its player
 // to another employer or survive the end of the season.
-function publicAsk42(w,club,p){
+function publicAsk42(w,club,p,buyer=null){
  const row=w.saleListings?.[p.id];
- if(row&&row.owner===club.id&&row.season===w.year&&Number.isSafeInteger(row.ask)&&row.ask>=0)return row.ask;
+ if(!row||!club||row.owner!==club.id||row.season!==w.year||!Number.isSafeInteger(row.ask)||row.ask<0)return;
+ // A scouting report may be a copy. Check the actual registration.
+ if(!modWorldDeals.canRelease11(w,club,club.roster?.find(x=>x.id===p.id)))return;
+ const control=modWorldDeals.controls42(w,club);
+ if(Object.hasOwn(row,'target49')){
+  if(!control||!row.target49||buyer?.id!==row.target49||modWorldListings.recipient49(w,club,row.target49)!==buyer)return;
+ }else if(!control&&formerSeller49(w,club.id,row.day??0))return;
+ return row.ask;
+}
+// What the seller will quote when a particular buyer opens talks.
+// This is the price for a direct purchase without extras. It is not
+// a listing or a guarantee. Never supply an answer for a human seller.
+function openingAsk49(w,buyer,seller,p,basis){
+ const published=publicAsk42(w,seller,p,buyer);
+ if(published!=null)return published;
+ if(!buyer||!seller||seller===buyer||modWorldDeals.controls42(w,seller))return;
+ if(!basis&&!modWorldDeals.sellerOpen11(w,seller,p,buyer))return;
+ return (basis??terms28(w,seller,p,0,buyer)).ask;
+}
+// A human seller has not delegated an asking price. Keep the buyer's
+// private valuation on its own desk and respect a published zero.
+function humanDemand49(w,buyer,seller,p,report){
+ const published=publicAsk42(w,seller,p,buyer);
+ return {published,ask:Math.min(clause28(p),published??value(report))};
 }
 // Reassess unbound proposals against the current roster.
 function position(w,club,p,group){
- group??=modWorldRecruitment.squad42(w,club,modWorldMarket.deferred14(w,club.id)?'window':0);
+ group??=modWorldRecruitment.saleGroup49(w,club);
  const starter=group.five.some(x=>x.id===p.id);
- const depth=modWorldMarket.deferred14(w,club.id)?modWorldRecruitment.opening14(w,club):modWorldRecruitment.view14(w,club);
- const active=(w.offers||[]).some(o=>o.id===p.id&&o.state!=='done'&&o.expires>=w.day)||
-  w.tenders28?.some(o=>o.id===p.id&&o.until>=w.day)||modWorldIncoming.both42(w).some(o=>o.id===p.id);
- const cover=modWorldRecruitment.reserve14(w,club,p,active&&!depth.roster?
-  {...depth,pressure:depth.pressure-.35*depth.plan.insight*.45}:depth);
- const surplus=!starter&&cover.value<0&&depth.pressure<0;
+ const depth=modWorldMarket.deferred14(w,club.id)?modWorldRecruitment.opening14(w,club):modWorldRecruitment.saleView49(w,club,p);
+ const cover=modWorldRecruitment.reserve14(w,club,p,depth);
+ const optionStarter=modWorldRecruitment.optionStarter49(w,club,p,group);
+ const surplus=!starter&&!optionStarter&&cover.value<0&&depth.pressure<0;
  const growth=Math.max(0,modWorldDeals.potential12(w,club,p).estimate-overall(p));
  const talent=p.age<=22&&growth>=9;
  const listed=modWorldDeals.canRelease11(w,club,p)&&(p.available20===w.year||
   (modWorldDeals.controls42(w,club)?publicAsk42(w,club,p)!=null:
    p.mood17?.state===3||p.mood17?.request==='Transfer'||club.cash<0&&!depth.backed44&&p.contract<=2&&!talent||
    surplus&&!talent&&p.joined17!==w.year&&cover.value<-(1-depth.plan.finance)));
- return {starter,surplus,talent,listed,growth,cover,depth,group};
+ return {starter,optionStarter,surplus,talent,listed,growth,cover,depth,group};
 }
 // Share only the same listing decision as the transfer screen. A player
 // sounding out other clubs need not have permission to leave. Rumours
@@ -33,7 +71,7 @@ function position(w,club,p,group){
 function leads42(w,t){
  const rows=[];
  if(!t.roster.length||t.insolvent22)return rows;
- const group=modWorldRecruitment.squad42(w,t,modWorldMarket.deferred14(w,t.id)?'window':0);
+ const group=modWorldRecruitment.saleGroup49(w,t);
  for(const p of t.roster){
   if(!modWorldDeals.canRelease11(w,t,p))continue;
   const {listed,depth}=position(w,t,p,group);
@@ -116,7 +154,9 @@ function refresh28(w){
    const mid=peers[peers.length>>1];
    if(mid[0]!==p.id)comp=Math.tanh(mid[1])*peers.length/(peers.length+25)*.065;
   }
-  const followers=Object.keys(live[p.id]||{}).length;
+  // A dormant contact may resume after a ban. Until then the price
+  // index uses the same reachable clubs as the agent and the seller.
+  const followers=live[p.id]?modWorldDeals.liveInterest42(w,t,p).length:0;
   const absence=Math.max(0,(p.injuredUntil||0)-w.day);
   const visibility=t.id?Math.tanh(((t.rep20?.sport??r)+(w.strength[t.country]?.[t.division]??r)-2*r)/26)*.075:0;
   const next=comp+visibility+.042*Math.log1p(followers)-.09*listed/(total+6)-.22*absence/(absence+35);
@@ -143,10 +183,29 @@ function follow28(w,t,p,plan,fit,attr){
  const m=((w.follow28??={})[p.id]??={});
  m[t.id]=w.day+Math.ceil((1+plan.insight*5)*Math.log1p(1+fit)/(1+plan.pressure));
 }
+// One bilateral record per pair. A partly paid transfer claim is a
+// concern for its actual creditor, not a financial penalty for all clubs.
+// Distributions are already in the estate. Never post another payment.
+function tradeHistory49(w,a,b){
+ const x=a.trades28?.[b.id];
+ return x?Math.tanh(x[1]/(1+w.year-x[0])):0;
+}
+function paymentRisk49(w,seller,buyer){
+ let risk=0;
+ for(const e of w.estates22||[]){
+  if(e.id!==buyer.id||!e.unpaid11)continue;
+  let amount=0,unpaid=0;
+  for(const x of e.creditors11||[]){
+   if(x.kind!=='transfer'||x.from!==seller.id||x.estate22)continue;
+   amount+=x.amount;unpaid+=Math.max(0,x.amount-x.paid);
+  }
+  if(unpaid>0)risk+=unpaid/(amount+Math.max(0,seller.cash??0))/(1+Math.max(0,w.year-e.year));
+ }
+ return risk;
+}
 function bond28(w,a,b){
  if(!a||!b)return 0;
- const x=a.trades28?.[b.id];
- const history=x?Math.tanh(x[1]/(1+w.year-x[0])):0;
+ const history=tradeHistory49(w,a,b)-paymentRisk49(w,a,b);
  const derby=modWorldDeals.rivalry20(w,a.id,b.id);
  const loan=modWorldLoans.memory27(w,a,b).trust+modWorldLoans.memory27(w,b,a).trust;
  return Math.tanh(history+loan*.6-derby/(derby+6)*(a.board20?.tradition??.5));
@@ -212,7 +271,7 @@ function alternatives42(w,t,p,plan){
   if(!x||seller===t||x.loan||x.young42||modWorldMarket.agreement14(w,x)||
    !modWorldRecruitment.known42(w,t,x,seller))continue;
   const report=modWorldRecruitment.observation42(w,t,x),rating=overall(report);
-  const published=seller&&publicAsk42(w,seller,x);
+  const published=seller&&publicAsk42(w,seller,x,t);
   const quote=owner==='free'?0:Math.min(clause28(x),published??offer??modCorePlayers.valueFrom(rating));
   const downgrade=Math.max(0,r-rating);
   const fit=1/(1+downgrade+Number(p.profile!==report.profile)*plan.rotation);
@@ -230,17 +289,21 @@ function alternatives42(w,t,p,plan){
  return {count,supply,best};
 }
 function terms28(w,club,p,resale=0,buyer=null,pos=position(w,club,p),onlyVeto=false){
- const {starter,surplus,talent,listed,growth,cover,depth:d}=pos,b=club.board20,plan=d.plan;
+ const starter=pos.starter||pos.optionStarter;
+ const {surplus,talent,listed,growth,cover,depth:d}=pos,b=club.board20,plan=d.plan;
  const r=overall(p),role=p.mood17?.role??3,term=Math.max(0,p.contract-1);
  const group=pos.group?pos.group.five.concat(pos.group.bench):d.roster||club.roster;
  const coverList=[];
  for(const x of group){
-  if(x.id===p.id||x.injuredUntil>w.day||modWorldMarket.agreement14(w,x)?.from===club.id)continue;
+  if(x.id===p.id||!pos.group&&x.injuredUntil>w.day||modWorldMarket.agreement14(w,x)?.from===club.id)continue;
   const level=overall(x)+(x.profile===p.profile?1:-1);
   coverList.push(level);
  }
  coverList.sort((a,b)=>b-a);
- const best=starter?(coverList[4]??coverList.at(-1)??r):(coverList[0]??r);
+ // With fewer than five teammates the weakest starter is already
+ // needed on the field. He cannot fill this vacancy as well.
+ const missing=starter&&coverList.length<5;
+ const best=starter?(coverList[4]??r):(coverList[0]??r);
  // Do not charge a replacement or treat the deadline as a sporting
  // emergency when the right ends before the club can field him again.
  // His reputation, market value, pay, and personal terms still matter.
@@ -253,7 +316,8 @@ function terms28(w,club,p,resale=0,buyer=null,pos=position(w,club,p),onlyVeto=fa
  const pressure=Math.max(0,club.watch11?.shortfall||0,d.backed44?0:modWorldDeals.due20(w,club)-club.cash,-52*(d.wageRoom||0));
  const distress=pressure/(pressure+Math.max(1,modCorePlayers.valueFrom(quality(club))));
  const want=Number((p.mood17?.state===3||p.mood17?.request==='Transfer')||listed||surplus);
- const retention=(gap+need+Number(p.icon20===club.id)*4)*roleWeight*(.45+plan.ambition);
+ const attachment=need+Number(p.icon20===club.id)*4;
+ const retention=(gap+attachment)*roleWeight*(.45+plan.ambition);
  const alternatives=coverList.filter(level=>level>=r-plan.rotation*5).length;
  const shortage=idle?0:unit28((gap+need)/(1+alternatives)+Math.max(0,d.pressure));
  const risk=retention*(1+time*shortage*(1+plan.insight))*(1-distress*plan.finance);
@@ -267,7 +331,10 @@ function terms28(w,club,p,resale=0,buyer=null,pos=position(w,club,p),onlyVeto=fa
  if(onlyVeto)return {replace};
  const outlook=talent?Math.log1p(growth*.08*term*plan.youth):0;
  const saving=modCorePlayers.wage(p)*52/Math.max(1,modCorePlayers.valueFrom(r));
- const spare=idle?0:unit28(coverList.length-4-(d.needSubs||0)-(d.rest||0)-(d.future||0));
+ // Only count a player as surplus when his departure leaves a full
+ // matchday group. Financial distress and a wish to leave still matter.
+ const coverGoal=Math.max(modWorldRecruitment.matchGroup42-1,4+(d.needSubs||0)+(d.rest||0)+(d.future||0));
+ const spare=idle?0:unit28(coverList.length-coverGoal);
  const displaced=starter?0:spare*unit28(alternatives-4)*(1-roleWeight);
  const expiry=1/(1+term+Math.max(0,growth)*plan.youth);
  const exposure=time*displaced*(plan.finance+distress)*(1-b.patience+plan.insight);
@@ -283,12 +350,41 @@ function terms28(w,club,p,resale=0,buyer=null,pos=position(w,club,p),onlyVeto=fa
  const discount=markdown+relief+Math.log1p(missedSale)+Math.log1p(urgency)*(.20+.12*plan.finance)+distress*plan.finance*(1+time)*.66+
    (surplus||listed?Math.log1p(saving)*plan.finance:0);
  const market=alternatives42(w,club,p,plan);
- const shortageCost=modCorePlayers.valueFrom(r)*Math.expm1(Math.log(4)*gap/12);
+ // Scarcity can make the desk reluctant to sell at any price. Once
+ // the club actively puts the player up for sale with a known shortfall,
+ // distinguish that scarcity premium from the actual value lost by
+ // falling back to the available alternative. Only the part of his
+ // guaranteed annual wage that remains uncovered changes this estimate.
+ // A vacant position needs an entire replacement. A known candidate
+ // may be cheaper. Do not extrapolate the value of an imaginary player
+ // stronger than the departing starter from an unrelated teammate.
+ let shortageCost=modCorePlayers.valueFrom(r)*(missing&&!idle?1:Math.expm1(Math.log(4)*gap/12));
+ let retainRisk=risk;
+ if(term&&gap&&listed&&(pos.shortfall49!=null||p.available20===w.year)&&
+    !w.finished&&!club.outside42&&(pos.level49!=null||w.pyramid?.[club.country]||
+     modWorldFinance.sportingLevel49(w,club)!=null)){
+  const difference=modCorePlayers.valueFrom(r)-modCorePlayers.valueFrom(r-gap);
+  if(shortageCost>difference){
+   const plan49=pos.shortfall49==null?modWorldFinance.commitment42(w,club):null;
+   const deficit=pos.shortfall49??Math.max(0,-plan49.rows.find(x=>x.cover).cash);
+   const pay=52*modWorldDeals.saleWeek49(w,club,p,pos.level49??plan49?.outlook.field49?.division);
+   if(deficit>0&&pay>0){
+    const unbacked=Math.min(1,deficit/pay);
+    shortageCost+=(difference-shortageCost)*unbacked;
+    // That share of the quality loss is already priced below, against
+    // either a known alternative or the real fall in replacement value.
+    // Keep his independent reserve role and standing at the club.
+    retainRisk*=1-unbacked*gap/(gap+attachment);
+   }
+  }
+ }
  const replacement=market.count?Math.min(shortageCost,market.best):shortageCost;
  const opportunity=replacement*roleWeight*(.22+plan.ambition*.55)/(1+market.supply*plan.insight);
  const trust=recent28(w,club,p)*(1-distress)*(1+plan.insight)*(.24+.54*roleWeight)/(1+want);
  const horizon=(term-plan.finance)*(.08+.06*plan.insight);
- const keep=trust+Math.log1p(risk*(.18+.12*term))+outlook+horizon-.17*affinity;
+ // Good experiences can rebuild trust after a dispute. A good name
+ // alone never buys a reduction in a player's price or the asking margin.
+ const keep=trust+Math.log1p(retainRisk*(.18+.12*term))+outlook+horizon+.17*Math.max(0,-affinity);
  const preferred=club.policy21?.wanted||(club.style<.33?'mass':club.style>.66?'power':'aim');
  const fit=(p[preferred]-r)*(.14+.1*plan.insight)+(.5+plan.rotation)*(p.stamina-r)*.08;
  const ownCost=modCorePlayers.valueFrom(r+fit)*Math.exp(-Math.max(0,p.age-29)*plan.youth*.13);
@@ -311,21 +407,35 @@ function terms28(w,club,p,resale=0,buyer=null,pos=position(w,club,p),onlyVeto=fa
 }
 function askingPrice(w,club,p,resale=0,buyer=null){return terms28(w,club,p,resale,buyer).ask}
 function closed17(w,club,p,buyer){
- return !!club&&(!modWorldDeals.sellerOpen11(w,club,p,buyer)||!promised42(w,club,p,buyer)&&terms28(w,club,p,0,null,undefined,true).replace);
+ return !!club&&(!modWorldDeals.sellerOpen11(w,club,p,buyer,true)||!promised42(w,club,p,buyer)&&terms28(w,club,p,0,null,undefined,true).replace);
 }
 // Estimate the sporting condition from information available to both
 // parties. The licence decision and the invoice still happen separately.
-function promotionView42(w,t){
+// An unresolved route is distinct from a low (even zero) estimate. Only
+// sporting results count here. A later licence decision may reassign a place.
+function promotionResult49(w,t){
  const {country,division}=t;
  if(!division||t.pending22||t.withdrawn22===w.year||t.insolvent22)return 0;
  const final=w.pyramid?.[country]?.[division];
+ if(!final){
+  // A relegation play-off may still be open even when promotion is impossible.
+  const r=modWorldFinance.sportingRange49(w,t);
+  if(r?.alone||r?.best>2)return 0;
+  if(r?.settled&&r.best===1)return 1;
+ }
  if(final){
   if(final[0]===t.id)return division<4||final.length>=2?1:0;
   if(final[1]!==t.id)return 0;
-  const game=w.fixtures.find(f=>f.type==='playoff'&&f.code===country&&f.stage===division-1&&f.a===t.id);
+  const game=w.fixtures.find(f=>f.type==='playoff'&&f.code===country&&f.stage===division-1&&!f.withdrawn22&&f.a===t.id);
   if(!game)return 0;
   if(game.winner)return Number(game.winner===t.id);
  }
+ return null;
+}
+function promotionView42(w,t){
+ const result=promotionResult49(w,t);
+ if(result!==null)return result;
+ const {country,division}=t;
  const level=w.strength[country]?.[division];
  if(!Number.isFinite(level))return 0;
  const prior=unit28(((t.rep20?.sport??level)-level+8)/24);
@@ -333,6 +443,13 @@ function promotionView42(w,t){
  if(!row?.gp)return prior;
  const form=unit28(row.pts/(3*row.gp));
  return (4*prior+row.gp*form*form)/(4+row.gp);
+}
+// Only the seller evaluates the gap. A higher rival bid can raise the
+// requested fee without making the original offer unreasonable.
+function rejectOpening49(seller,offer,reply){
+ if(reply.competition||offer>=reply.min)return false;
+ const board=seller.board20;
+ return (reply.min-offer)*board.negotiation>Math.max(1,offer)*(board.patience+.2);
 }
 function acceptance28(w,t,p,buyer,o,x=terms28(w,t,p,o.sellOn||0,buyer),promotion){
  // The invoice is the actual amount agreed. A seller can only credit
@@ -412,7 +529,7 @@ function openingFee42(w,t,p,seller,report,d,ask,limit,invited=false){
  // includes the cost of the new job, even for a cheap transfer.
  const patience=b.patience??.5;
  const skill=(b.negotiation+modWorldDeals.staff20(t).market/100)/2;
- const listed=p.available20===w.year||publicAsk42(w,seller,p)!=null||p.mood17?.request==='Transfer';
+ const listed=p.available20===w.year||publicAsk42(w,seller,p,t)!=null||p.mood17?.request==='Transfer';
  const expiry=1/Math.max(1,report.contract-modWorldDeals.portion11(w));
  const base=Math.min(limit,ask);
  const pay=52*modCorePlayers.wage(report);
@@ -433,5 +550,5 @@ function buyerLimit28(w,t,p){
  const d=R.bidDepth44(w,t,modWorldMarket.deferred14(w,'club')?R.opening14(w,t):R.view14(w,t));
  return ceiling28(w,t,R.report9(w,t,p),d,R.recruitmentNeed(t,d));
 }
-return {promotionView42,openingFee42,stepUp42,promised42,refusesStep42,publicAsk42,leads42,alternatives42,recent28,askingPrice,position,closed17,terms28,acceptance28,ceiling28,buyerLimit28,urgency28,measure28,refresh28,follow28,bond28,remember28,moved28,clause28};
+return {promotionResult49,promotionView42,openingFee42,stepUp42,promised42,refusesStep42,publicAsk42,openingAsk49,humanDemand49,leads42,alternatives42,recent28,askingPrice,position,closed17,terms28,acceptance28,rejectOpening49,ceiling28,buyerLimit28,urgency28,measure28,refresh28,follow28,tradeHistory49,paymentRisk49,bond28,remember28,moved28,clause28};
 })();

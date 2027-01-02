@@ -73,6 +73,7 @@ class Audit:
         self.due = []
         self.term_index = defaultdict(list)
         self.receipts = Counter()
+        n = self.last_position = 0
         first = len(self.books)
         with gzip.open(self.src/f'journaal-{y}.jsonl.gz', 'rt', encoding='utf8') as f:
             for n, line in enumerate(f, 1):
@@ -87,11 +88,11 @@ class Audit:
                 if event == 'bank':
                     self.bank[e['id']].append(e)
                 if event == 'outstanding':
-                    self.track(e['bills'], e['day'], e['phase'])
+                    self.track(e['bills'], e['day'], e['phase'], n)
                 if event == 'invoice':
                     self.collect(e, n)
         if self.cash:
-            self.track(self.cash['bills'], 172, 'jaarovergang')
+            self.track(self.cash['bills'], 172, 'jaarovergang', n+1)
         if not self.start:
             self.issue('Geen journaal van de openingsdag', uncertain=True)
         for c in sorted(set(self.start) | set(self.cash.get('clubs', {})) | set(self.opening) | set(self.bank)):
@@ -246,7 +247,8 @@ class Audit:
         return (b['year'], b.get('day',1), b['to'], owner, euro(b['amount']), b.get('name',''),
                 int(bool(b.get('conditional'))), b.get('base'))
 
-    def track(self, bills, day, phase):
+    def track(self, bills, day, phase, line):
+        previous, self.last_position = self.last_position, line
         # The game stores no immutable invoice number. Match its full
         # financial key and keep multiplicity instead of deduplicating.
         seen = Counter()
@@ -260,7 +262,7 @@ class Audit:
                          dag_verval=key[1], betaler=key[2], ontvanger=key[3], bedrag=key[4], naam=key[5],
                          voorwaardelijk=key[6], basis=key[7], gelijk_exemplaar=seen[key], boedel=None,
                          behandeld_S=None, behandeld_dag=None, opeisbaar=None, divisie=None,
-                         status='open', uitstel_plus='', uitstel_min='', betaling_plus='', betaling_min='')
+                         status='open', laatste_stand=previous, eerste_stand=line, uitstel_plus='', uitstel_min='', betaling_plus='', betaling_min='')
                 self.pending[index] = q
                 self.invoices.append(q)
             q = self.pending[index]
@@ -393,7 +395,8 @@ class Audit:
                 continue
             pos, neg = (a,b) if a['bedrag']>0 else (b,a)
             candidate = [q for q in new if not q['uitstel_plus'] and q['betaler']==pos['id']
-                         and q['ontvanger']==neg['id'] and q['dag']>=a['dag'] and q['bedrag']<=pos['bedrag']]
+                         and q['ontvanger']==neg['id'] and q['dag']>=a['dag'] and q['bedrag']<=pos['bedrag']
+                         and q['laatste_stand']<a['regel']<b['regel']<q['eerste_stand']]
             if a['fase']=='spread20':
                 candidate = [q for q in candidate if q['bedrag']==pos['bedrag'] and q['dag']==a['dag']]
             elif a['fase'] in ('deposit28','end27'):
@@ -401,7 +404,12 @@ class Audit:
             else:
                 # A purchase after a rental nets the earlier advance
                 # against the full fee. Only the remainder is a new bill.
-                candidate = [q for q in candidate if q['fase']!='spread20']
+                # The phase of the first observation need not be the
+                # transaction that created a bill. A loan purchase may
+                # first be seen on the next transfer's spread20 check.
+                # Only pair entries in the proven observation interval.
+                if len({q['bedrag'] for q in candidate}) > 1:
+                    candidate = []
             candidate.sort(key=lambda q:(q['dag'], -q['bedrag'], q['factuur']))
             n = ''
             if candidate:

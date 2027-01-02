@@ -112,6 +112,16 @@ test('Geen loonaandeel is iets anders dan geen huursom – opslaan, terughaalrec
  same(F.playerCost11(w,s).payroll,home.payroll);
  same(F.playerCost11(w,t).payroll,away.payroll);
  w.day=54;p.suspended20=60;
+ // The date alone does not mean PSV could field the player. Keep both
+ // the original pro-rata case and the new protection before first use.
+ const unused=JSON.parse(JSON.stringify(w));
+ const club=unused.teams[t.id],suspended=club.roster.find(a=>a.id===p.id);
+ assert.equal(L.progress27(unused,club,suspended).available,0);
+ assert.match(L.end27(unused,club,suspended,1),/nog niet inzetbaar/);
+ same(club.cash,opening);
+ assert.equal(suspended.suspended20,60);
+ p.usage14={rows:[[w.year,t.id,'*',1,0,0,0,67,90,1]],recent:[]};
+ assert.equal(L.progress27(w,t,p).available,90);
  const expected=opening-p.loan.fee+L.refund27(w,p.loan);
  assert.equal(L.end27(w,t,p,2),false);
  assert.match(L.end27(w,t,p,1),/nog niet inzetbaar/);

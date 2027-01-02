@@ -28,10 +28,31 @@ function offerYouth14(w,t,p,year=w.year+1){
  if(!t.intake14.players.some(a=>a.id===p.id))t.intake14.players.push(p);
 }
 function valueFrom(rating){return 200*4**((rating-50)/10)}
+// A staff estimate starts with the observed qualities. The population
+// mean of 4 + 12 * aptitude is 10. Only the school or current employer
+// can use personal training records. Old saves may retain an internal
+// estimate based on aptitude, which is not an observation.
+function projection49(p,home=null,seen=p){
+ const r=overall(seen),age=p.age??26;
+ const room=1-(seen.power**2+seen.aim**2+seen.mass**2+seen.stamina**2)/(4*99**2);
+ const runway=1/(1+Math.exp((age-23)/3.2));
+ const recent=home?p.development?.slice(-3).filter(row=>Number.isFinite(row?.after)&&Number.isFinite(row.before)):null;
+ const trend=recent?.length?recent.reduce((sum,row)=>sum+row.after-row.before,0)/recent.length:0;
+ const hours=recent?.length?recent.reduce((sum,row)=>sum+(row.minutes||0)+(row.intl||0)+(row.outside42||0),0)/recent.length:p.life20?.min||0;
+ // An outside observer knows neither the next training site nor the
+ // next coach. Use the midpoint of both scales in that case.
+ const access=home?(home.facilities?.training||0)/10+(home.manager||0)/100:1;
+ const evidence=Math.min(1,hours/1200)+clamp(trend,-3,3)*.65+access*.7;
+ const upside=(10*room+evidence)*runway+.65*Math.max(0,trend);
+ return clamp(r+Math.round(Math.max(0,upside)),1,99)
+}
 // Market signal is distinct from talent, pay and a transfer's actual price.
-function value(p){
+function value(p,basis){
  const r=overall(p),age=p.age??26;
- const runway=Math.max(0,(p.potential??r)-r)/(1+Math.exp((age-25)/3));
+ // A report has a scout's projection. A real player's public reference
+ // uses current qualities and public experience only.
+ const peak=basis==='current'?r:p.confidence==null?projection49(p):p.potential??r;
+ const runway=Math.max(0,peak-r)/(1+Math.exp((age-25)/3));
  const years=Math.max(0,p.contract||0);
  const ageProfile=.14*Math.tanh((26-age)/5)-.036*Math.max(0,age-30);
  const health=Math.log1p(p.med12?.injuries?.length||0)*.035+Math.max(0,85-(p.fit??100))*.0006;
@@ -43,6 +64,30 @@ function value(p){
  const term=.17*Math.log((years+1)/3);
  const exponent=ageProfile+term+Math.log1p(runway*.022)+skill-health+proof+role*.23+(signal?.[2]||0);
  return Math.max(1,Math.round(valueFrom(r)*Math.exp(exponent)));
+}
+// Contract terms are in thousands of euros per week. Set the actual
+// generated offer before the affordability and acceptance checks. Never
+// change an accepted amount, a manually entered wage or a salary share.
+function weeklyStep49(amount){
+ return amount<.1?.001:amount<.25?.005:amount<1?.01:amount<2.5?.025:
+  amount<5?.05:amount<20?.1:amount<100?.5:1;
+}
+function weeklyOffer49(amount,minimum=0,maximum=Infinity){
+ if(!Number.isFinite(amount)||amount<0||!Number.isFinite(minimum)||minimum<0||
+  !(Number.isFinite(maximum)||maximum===Infinity)||maximum<minimum)return NaN;
+ // An exact whole euro must survive the conversion in either direction.
+ // Never raise a ceiling or lower a floor that contains part of a euro.
+ const edge=(x,round)=>{
+  const near=Math.round(x*1000);
+  return x===near/1000?near:round(x*1000);
+ };
+ const low=Math.max(amount>0?1:0,edge(minimum,Math.ceil)),high=edge(maximum,Math.floor);
+ if(low>high)return NaN;
+ const value=Math.min(high,Math.max(low,amount*1000)),step=weeklyStep49(value/1000)*1000;
+ const first=Math.ceil(low/step),last=Math.floor(high/step);
+ // If the whole agreed range lies between two ordinary steps, both
+ // boundaries still apply. Use the closest admissible whole euro.
+ return (first>last?Math.round(value):Math.max(first,Math.min(last,Math.round(value/step)))*step)/1000;
 }
 const scale11=rating=>.62*2.95**((rating-50)/10);
 function wage(p){return p.week17|| (p.salaryFactor||1)*scale11(overall(p))}

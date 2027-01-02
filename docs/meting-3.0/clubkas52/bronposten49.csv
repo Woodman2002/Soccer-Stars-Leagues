@@ -1,0 +1,5350 @@
+﻿seizoen;id;club;post;euro
+1;c0;PSV;income;3978060
+1;c0;PSV;merit;143000
+1;c0;PSV;prizes;120000
+1;c0;PSV;gate;3045014
+1;c0;PSV;sales;2880000
+1;c0;PSV;payroll;-4198660
+1;c0;PSV;operating;-330724
+1;c0;PSV;maintenance;-640086
+1;c0;PSV;signings;-6812000
+1;c0;PSV;fees;-190000
+1;c0;PSV;projects;-88500
+1;c0;PSV;coach;-11000
+1;c0;PSV;catering37;857776
+1;c0;PSV;event9;-700104
+1;c0;PSV;licence9;-2000
+1;c0;PSV;merch9;271208
+1;c0;PSV;goods9;-133928
+1;c0;PSV;coach21;-275032
+1;c0;PSV;sponsor20;546000
+1;c0;PSV;staff20;-49000
+1;c0;PSV;bonus;-119000
+1;c1;Feyenoord;income;2885944
+1;c1;Feyenoord;merit;573000
+1;c1;Feyenoord;prizes;120000
+1;c1;Feyenoord;gate;2198090
+1;c1;Feyenoord;sales;2917000
+1;c1;Feyenoord;payroll;-3100305
+1;c1;Feyenoord;operating;-283814
+1;c1;Feyenoord;maintenance;-433773
+1;c1;Feyenoord;signings;-6044000
+1;c1;Feyenoord;fees;-409000
+1;c1;Feyenoord;projects;-69675
+1;c1;Feyenoord;catering37;438717
+1;c1;Feyenoord;event9;-614449
+1;c1;Feyenoord;licence9;-2000
+1;c1;Feyenoord;merch9;204162
+1;c1;Feyenoord;goods9;-92406
+1;c1;Feyenoord;coach21;-298000
+1;c1;Feyenoord;sponsor20;486000
+1;c1;Feyenoord;staff20;-43000
+1;c1;Feyenoord;term20;2780000
+1;c2;Ajax;income;2702674
+1;c2;Ajax;merit;215000
+1;c2;Ajax;prizes;390000
+1;c2;Ajax;gate;2288075
+1;c2;Ajax;sales;2322000
+1;c2;Ajax;payroll;-4033158
+1;c2;Ajax;operating;-278534
+1;c2;Ajax;maintenance;-579672
+1;c2;Ajax;signings;-1641000
+1;c2;Ajax;fees;-63000
+1;c2;Ajax;projects;-52175
+1;c2;Ajax;coach;-9000
+1;c2;Ajax;catering37;607867
+1;c2;Ajax;event9;-577164
+1;c2;Ajax;licence9;-2000
+1;c2;Ajax;merch9;211267
+1;c2;Ajax;goods9;-95621
+1;c2;Ajax;coach21;-225520
+1;c2;Ajax;sponsor20;377000
+1;c2;Ajax;staff20;-43000
+1;c2;Ajax;bonus;-166000
+1;c3;AZ;income;2277412
+1;c3;AZ;merit;430000
+1;c3;AZ;prizes;390000
+1;c3;AZ;gate;1884883
+1;c3;AZ;sales;1023000
+1;c3;AZ;payroll;-2725661
+1;c3;AZ;operating;-234058
+1;c3;AZ;maintenance;-363628
+1;c3;AZ;fees;-136000
+1;c3;AZ;projects;-480000
+1;c3;AZ;catering37;311791
+1;c3;AZ;event9;-367316
+1;c3;AZ;licence9;-2000
+1;c3;AZ;merch9;148166
+1;c3;AZ;goods9;-66223
+1;c3;AZ;coach21;-209000
+1;c3;AZ;sponsor20;480203
+1;c3;AZ;staff20;-35000
+1;c3;AZ;bonus;-108000
+1;c4;FC Twente;income;2278672
+1;c4;FC Twente;merit;287000
+1;c4;FC Twente;gate;1499649
+1;c4;FC Twente;sales;1590000
+1;c4;FC Twente;payroll;-2760176
+1;c4;FC Twente;operating;-212792
+1;c4;FC Twente;maintenance;-200668
+1;c4;FC Twente;signings;-2887000
+1;c4;FC Twente;fees;-185000
+1;c4;FC Twente;projects;-75500
+1;c4;FC Twente;catering37;300967
+1;c4;FC Twente;event9;-426723
+1;c4;FC Twente;licence9;-2000
+1;c4;FC Twente;merch9;163614
+1;c4;FC Twente;goods9;-87060
+1;c4;FC Twente;coach21;-153000
+1;c4;FC Twente;sponsor20;281000
+1;c4;FC Twente;staff20;-32000
+1;c4;FC Twente;bonus;-271000
+1;c4;FC Twente;term20;1239000
+1;c5;N.E.C.;income;1678688
+1;c5;N.E.C.;merit;358000
+1;c5;N.E.C.;prizes;870000
+1;c5;N.E.C.;gate;1060586
+1;c5;N.E.C.;sales;1045000
+1;c5;N.E.C.;payroll;-2307597
+1;c5;N.E.C.;operating;-156236
+1;c5;N.E.C.;maintenance;-109930
+1;c5;N.E.C.;signings;-2373000
+1;c5;N.E.C.;fees;-91000
+1;c5;N.E.C.;projects;-46860
+1;c5;N.E.C.;catering37;189217
+1;c5;N.E.C.;event9;-242494
+1;c5;N.E.C.;licence9;-2000
+1;c5;N.E.C.;merch9;115149
+1;c5;N.E.C.;goods9;-58325
+1;c5;N.E.C.;coach21;-131000
+1;c5;N.E.C.;sponsor20;225000
+1;c5;N.E.C.;staff20;-26000
+1;c6;FC Utrecht;income;1616794
+1;c6;FC Utrecht;merit;502000
+1;c6;FC Utrecht;prizes;120000
+1;c6;FC Utrecht;gate;1436958
+1;c6;FC Utrecht;sales;1075000
+1;c6;FC Utrecht;payroll;-1944442
+1;c6;FC Utrecht;operating;-167594
+1;c6;FC Utrecht;maintenance;-190575
+1;c6;FC Utrecht;signings;-2317000
+1;c6;FC Utrecht;fees;-28000
+1;c6;FC Utrecht;projects;-44395
+1;c6;FC Utrecht;catering37;191854
+1;c6;FC Utrecht;event9;-355361
+1;c6;FC Utrecht;licence9;-2000
+1;c6;FC Utrecht;merch9;207279
+1;c6;FC Utrecht;goods9;-104991
+1;c6;FC Utrecht;coach21;-164000
+1;c6;FC Utrecht;sponsor20;203000
+1;c6;FC Utrecht;staff20;-26000
+1;c6;FC Utrecht;bonus;-29000
+1;c7;sc Heerenveen;income;1641738
+1;c7;sc Heerenveen;merit;72000
+1;c7;sc Heerenveen;transition;97000
+1;c7;sc Heerenveen;gate;1021003
+1;c7;sc Heerenveen;payroll;-2569038
+1;c7;sc Heerenveen;operating;-154886
+1;c7;sc Heerenveen;maintenance;-142253
+1;c7;sc Heerenveen;signings;-1596000
+1;c7;sc Heerenveen;fees;-50000
+1;c7;sc Heerenveen;projects;-46460
+1;c7;sc Heerenveen;catering37;149629
+1;c7;sc Heerenveen;event9;-238484
+1;c7;sc Heerenveen;licence9;-2000
+1;c7;sc Heerenveen;merch9;138047
+1;c7;sc Heerenveen;goods9;-62481
+1;c7;sc Heerenveen;coach21;-110000
+1;c7;sc Heerenveen;sponsor20;271000
+1;c7;sc Heerenveen;staff20;-23000
+1;c8;Go Ahead Eagles;income;823680
+1;c8;Go Ahead Eagles;merit;48000
+1;c8;Go Ahead Eagles;transition;36000
+1;c8;Go Ahead Eagles;prizes;870000
+1;c8;Go Ahead Eagles;gate;740783
+1;c8;Go Ahead Eagles;sales;745000
+1;c8;Go Ahead Eagles;payroll;-1187651
+1;c8;Go Ahead Eagles;operating;-107302
+1;c8;Go Ahead Eagles;maintenance;-76296
+1;c8;Go Ahead Eagles;signings;-2046000
+1;c8;Go Ahead Eagles;fees;-63000
+1;c8;Go Ahead Eagles;projects;-42720
+1;c8;Go Ahead Eagles;catering37;63329
+1;c8;Go Ahead Eagles;event9;-181470
+1;c8;Go Ahead Eagles;licence9;-2000
+1;c8;Go Ahead Eagles;merch9;100079
+1;c8;Go Ahead Eagles;goods9;-45297
+1;c8;Go Ahead Eagles;coach21;-59000
+1;c8;Go Ahead Eagles;sponsor20;170958
+1;c8;Go Ahead Eagles;staff20;-12000
+1;c8;Go Ahead Eagles;term20;1023000
+1;c9;Sparta Rotterdam;income;777205
+1;c9;Sparta Rotterdam;merit;24000
+1;c9;Sparta Rotterdam;transition;35000
+1;c9;Sparta Rotterdam;gate;633782
+1;c9;Sparta Rotterdam;sales;1283000
+1;c9;Sparta Rotterdam;payroll;-1185910
+1;c9;Sparta Rotterdam;operating;-107426
+1;c9;Sparta Rotterdam;maintenance;-56584
+1;c9;Sparta Rotterdam;fees;-164000
+1;c9;Sparta Rotterdam;projects;-189000
+1;c9;Sparta Rotterdam;coach;-3000
+1;c9;Sparta Rotterdam;catering37;36684
+1;c9;Sparta Rotterdam;event9;-141896
+1;c9;Sparta Rotterdam;licence9;-2000
+1;c9;Sparta Rotterdam;merch9;68112
+1;c9;Sparta Rotterdam;goods9;-29304
+1;c9;Sparta Rotterdam;coach21;-57936
+1;c9;Sparta Rotterdam;sponsor20;177560
+1;c9;Sparta Rotterdam;staff20;-11000
+1;c9;Sparta Rotterdam;bonus;-83000
+1;c10;FC Groningen;income;805048
+1;c10;FC Groningen;merit;120000
+1;c10;FC Groningen;gate;625048
+1;c10;FC Groningen;sales;722000
+1;c10;FC Groningen;payroll;-1577180
+1;c10;FC Groningen;operating;-109764
+1;c10;FC Groningen;maintenance;-91799
+1;c10;FC Groningen;signings;-667132
+1;c10;FC Groningen;fees;-133000
+1;c10;FC Groningen;projects;-38375
+1;c10;FC Groningen;catering37;54105
+1;c10;FC Groningen;event9;-158653
+1;c10;FC Groningen;licence9;-2000
+1;c10;FC Groningen;merch9;83997
+1;c10;FC Groningen;goods9;-36139
+1;c10;FC Groningen;coach21;-62000
+1;c10;FC Groningen;sponsor20;132000
+1;c10;FC Groningen;staff20;-12000
+1;c11;Fortuna Sittard;income;808248
+1;c11;Fortuna Sittard;merit;167000
+1;c11;Fortuna Sittard;prizes;2700000
+1;c11;Fortuna Sittard;gate;777915
+1;c11;Fortuna Sittard;sales;415000
+1;c11;Fortuna Sittard;payroll;-1115574
+1;c11;Fortuna Sittard;operating;-97595
+1;c11;Fortuna Sittard;maintenance;-58608
+1;c11;Fortuna Sittard;signings;-2404000
+1;c11;Fortuna Sittard;fees;-65000
+1;c11;Fortuna Sittard;projects;-41125
+1;c11;Fortuna Sittard;catering37;88179
+1;c11;Fortuna Sittard;event9;-225247
+1;c11;Fortuna Sittard;licence9;-2000
+1;c11;Fortuna Sittard;merch9;140068
+1;c11;Fortuna Sittard;goods9;-75528
+1;c11;Fortuna Sittard;coach21;-68000
+1;c11;Fortuna Sittard;sponsor20;98000
+1;c11;Fortuna Sittard;staff20;-12000
+1;c12;PEC Zwolle;income;655215
+1;c12;PEC Zwolle;merit;96000
+1;c12;PEC Zwolle;prizes;390000
+1;c12;PEC Zwolle;gate;646504
+1;c12;PEC Zwolle;sales;44000
+1;c12;PEC Zwolle;payroll;-920838
+1;c12;PEC Zwolle;operating;-91674
+1;c12;PEC Zwolle;maintenance;-71468
+1;c12;PEC Zwolle;signings;-437000
+1;c12;PEC Zwolle;fees;-30000
+1;c12;PEC Zwolle;projects;-33125
+1;c12;PEC Zwolle;catering37;53446
+1;c12;PEC Zwolle;event9;-188551
+1;c12;PEC Zwolle;licence9;-2000
+1;c12;PEC Zwolle;merch9;104633
+1;c12;PEC Zwolle;goods9;-50000
+1;c12;PEC Zwolle;coach21;-53000
+1;c12;PEC Zwolle;sponsor20;94000
+1;c12;PEC Zwolle;staff20;-11000
+1;c12;PEC Zwolle;bonus;-3000
+1;c13;Heracles Almelo;income;733480
+1;c13;Heracles Almelo;merit;144000
+1;c13;Heracles Almelo;gate;449869
+1;c13;Heracles Almelo;sales;1000
+1;c13;Heracles Almelo;payroll;-763311
+1;c13;Heracles Almelo;operating;-92089
+1;c13;Heracles Almelo;maintenance;-61403
+1;c13;Heracles Almelo;fees;-44000
+1;c13;Heracles Almelo;projects;-40430
+1;c13;Heracles Almelo;coach;-2000
+1;c13;Heracles Almelo;catering37;49471
+1;c13;Heracles Almelo;event9;-122819
+1;c13;Heracles Almelo;licence9;-2000
+1;c13;Heracles Almelo;merch9;70357
+1;c13;Heracles Almelo;goods9;-29635
+1;c13;Heracles Almelo;coach21;-25301
+1;c13;Heracles Almelo;sponsor20;116000
+1;c13;Heracles Almelo;staff20;-10000
+1;c14;Excelsior;income;619298
+1;c14;Excelsior;merit;72000
+1;c14;Excelsior;prizes;120000
+1;c14;Excelsior;gate;189799
+1;c14;Excelsior;sales;257000
+1;c14;Excelsior;liquidation;162000
+1;c14;Excelsior;payroll;-753137
+1;c14;Excelsior;operating;-78021
+1;c14;Excelsior;maintenance;-29793
+1;c14;Excelsior;interest;-925
+1;c14;Excelsior;signings;-312000
+1;c14;Excelsior;fees;-8000
+1;c14;Excelsior;projects;-27160
+1;c14;Excelsior;catering37;5071
+1;c14;Excelsior;event9;-54993
+1;c14;Excelsior;licence9;-2000
+1;c14;Excelsior;merch9;31215
+1;c14;Excelsior;goods9;-15811
+1;c14;Excelsior;coach21;-33000
+1;c14;Excelsior;sponsor20;109880
+1;c14;Excelsior;staff20;-10000
+1;c14;Excelsior;term20;156000
+1;c15;SC Cambuur;income;625892
+1;c15;SC Cambuur;merit;191000
+1;c15;SC Cambuur;transition;111000
+1;c15;SC Cambuur;prizes;1620000
+1;c15;SC Cambuur;gate;746362
+1;c15;SC Cambuur;sales;437000
+1;c15;SC Cambuur;payroll;-794663
+1;c15;SC Cambuur;operating;-87056
+1;c15;SC Cambuur;maintenance;-70943
+1;c15;SC Cambuur;signings;-1239000
+1;c15;SC Cambuur;fees;-32000
+1;c15;SC Cambuur;projects;-210200
+1;c15;SC Cambuur;coach;-2000
+1;c15;SC Cambuur;catering37;74522
+1;c15;SC Cambuur;event9;-217673
+1;c15;SC Cambuur;licence9;-2000
+1;c15;SC Cambuur;merch9;137205
+1;c15;SC Cambuur;goods9;-69497
+1;c15;SC Cambuur;coach21;-75103
+1;c15;SC Cambuur;sponsor20;78000
+1;c15;SC Cambuur;staff20;-10000
+1;c16;ADO Den Haag;income;478643
+1;c16;ADO Den Haag;merit;86000
+1;c16;ADO Den Haag;transition;36000
+1;c16;ADO Den Haag;gate;305488
+1;c16;ADO Den Haag;payroll;-708505
+1;c16;ADO Den Haag;operating;-84056
+1;c16;ADO Den Haag;maintenance;-71316
+1;c16;ADO Den Haag;signings;-163000
+1;c16;ADO Den Haag;fees;-38000
+1;c16;ADO Den Haag;projects;-36470
+1;c16;ADO Den Haag;catering37;22199
+1;c16;ADO Den Haag;event9;-84227
+1;c16;ADO Den Haag;licence9;-2000
+1;c16;ADO Den Haag;merch9;50085
+1;c16;ADO Den Haag;goods9;-24252
+1;c16;ADO Den Haag;coach21;-28000
+1;c16;ADO Den Haag;sponsor20;55000
+1;c16;ADO Den Haag;staff20;-6000
+1;c16;ADO Den Haag;bonus;-95000
+1;c17;NAC Breda;income;417466
+1;c17;NAC Breda;merit;62000
+1;c17;NAC Breda;gate;370982
+1;c17;NAC Breda;sales;109000
+1;c17;NAC Breda;payroll;-486061
+1;c17;NAC Breda;operating;-79050
+1;c17;NAC Breda;maintenance;-73769
+1;c17;NAC Breda;fees;-53000
+1;c17;NAC Breda;projects;-40375
+1;c17;NAC Breda;catering37;23212
+1;c17;NAC Breda;event9;-119160
+1;c17;NAC Breda;licence9;-2000
+1;c17;NAC Breda;merch9;65976
+1;c17;NAC Breda;goods9;-30664
+1;c17;NAC Breda;coach21;-27000
+1;c17;NAC Breda;sponsor20;59000
+1;c17;NAC Breda;staff20;-6000
+1;c17;NAC Breda;bonus;-5000
+1;c18;Telstar;income;396587
+1;c18;Telstar;merit;49000
+1;c18;Telstar;prizes;120000
+1;c18;Telstar;gate;252339
+1;c18;Telstar;payroll;-580837
+1;c18;Telstar;operating;-65526
+1;c18;Telstar;maintenance;-19516
+1;c18;Telstar;fees;-31000
+1;c18;Telstar;projects;-25975
+1;c18;Telstar;catering37;14218
+1;c18;Telstar;event9;-58212
+1;c18;Telstar;licence9;-2000
+1;c18;Telstar;merch9;32065
+1;c18;Telstar;goods9;-13975
+1;c18;Telstar;coach21;-29000
+1;c18;Telstar;sponsor20;97305
+1;c18;Telstar;staff20;-6000
+1;c19;FC Volendam;income;389808
+1;c19;FC Volendam;merit;37000
+1;c19;FC Volendam;gate;232896
+1;c19;FC Volendam;payroll;-551196
+1;c19;FC Volendam;operating;-63042
+1;c19;FC Volendam;maintenance;-28643
+1;c19;FC Volendam;fees;-40000
+1;c19;FC Volendam;projects;-40000
+1;c19;FC Volendam;catering37;13761
+1;c19;FC Volendam;event9;-79999
+1;c19;FC Volendam;licence9;-2000
+1;c19;FC Volendam;merch9;43915
+1;c19;FC Volendam;goods9;-23680
+1;c19;FC Volendam;coach21;-26000
+1;c19;FC Volendam;sponsor20;39000
+1;c19;FC Volendam;staff20;-5000
+1;c20;Almere City;income;349000
+1;c20;Almere City;merit;12000
+1;c20;Almere City;transition;18000
+1;c20;Almere City;prizes;120000
+1;c20;Almere City;gate;224991
+1;c20;Almere City;sales;414000
+1;c20;Almere City;payroll;-480995
+1;c20;Almere City;operating;-60076
+1;c20;Almere City;maintenance;-32929
+1;c20;Almere City;signings;-252000
+1;c20;Almere City;fees;-42000
+1;c20;Almere City;projects;-26625
+1;c20;Almere City;catering37;11691
+1;c20;Almere City;event9;-74526
+1;c20;Almere City;licence9;-2000
+1;c20;Almere City;merch9;41400
+1;c20;Almere City;goods9;-20970
+1;c20;Almere City;coach21;-26000
+1;c20;Almere City;sponsor20;50000
+1;c20;Almere City;staff20;-5000
+1;c20;Almere City;bonus;-3000
+1;c21;RKC Waalwijk;income;393496
+1;c21;RKC Waalwijk;merit;74000
+1;c21;RKC Waalwijk;prizes;120000
+1;c21;RKC Waalwijk;gate;374142
+1;c21;RKC Waalwijk;sales;381000
+1;c21;RKC Waalwijk;payroll;-652501
+1;c21;RKC Waalwijk;operating;-58491
+1;c21;RKC Waalwijk;maintenance;-41838
+1;c21;RKC Waalwijk;signings;-448000
+1;c21;RKC Waalwijk;fees;-59000
+1;c21;RKC Waalwijk;projects;-41680
+1;c21;RKC Waalwijk;catering37;46383
+1;c21;RKC Waalwijk;event9;-118712
+1;c21;RKC Waalwijk;licence9;-2000
+1;c21;RKC Waalwijk;merch9;69190
+1;c21;RKC Waalwijk;goods9;-30157
+1;c21;RKC Waalwijk;coach21;-26000
+1;c21;RKC Waalwijk;sponsor20;82657
+1;c21;RKC Waalwijk;staff20;-5000
+1;c22;Willem II;income;375268
+1;c22;Willem II;merit;25000
+1;c22;Willem II;gate;309188
+1;c22;Willem II;sales;146000
+1;c22;Willem II;payroll;-401140
+1;c22;Willem II;operating;-63736
+1;c22;Willem II;maintenance;-64885
+1;c22;Willem II;interest;-14
+1;c22;Willem II;signings;-303000
+1;c22;Willem II;fees;-9000
+1;c22;Willem II;projects;-24000
+1;c22;Willem II;catering37;34388
+1;c22;Willem II;event9;-102382
+1;c22;Willem II;licence9;-2000
+1;c22;Willem II;merch9;56077
+1;c22;Willem II;goods9;-24770
+1;c22;Willem II;coach21;-23000
+1;c22;Willem II;sponsor20;55000
+1;c22;Willem II;staff20;-5000
+1;c22;Willem II;term20;48000
+1;c23;Roda JC Kerkrade;income;308525
+1;c23;Roda JC Kerkrade;merit;99000
+1;c23;Roda JC Kerkrade;transition;27000
+1;c23;Roda JC Kerkrade;gate;230892
+1;c23;Roda JC Kerkrade;sales;61000
+1;c23;Roda JC Kerkrade;payroll;-472882
+1;c23;Roda JC Kerkrade;operating;-56897
+1;c23;Roda JC Kerkrade;maintenance;-58657
+1;c23;Roda JC Kerkrade;signings;-1000
+1;c23;Roda JC Kerkrade;fees;-16000
+1;c23;Roda JC Kerkrade;projects;-32000
+1;c23;Roda JC Kerkrade;catering37;6301
+1;c23;Roda JC Kerkrade;event9;-71666
+1;c23;Roda JC Kerkrade;licence9;-2000
+1;c23;Roda JC Kerkrade;merch9;38605
+1;c23;Roda JC Kerkrade;goods9;-16825
+1;c23;Roda JC Kerkrade;coach21;-30000
+1;c23;Roda JC Kerkrade;sponsor20;50000
+1;c23;Roda JC Kerkrade;staff20;-4000
+1;c23;Roda JC Kerkrade;bonus;-26000
+1;c24;De Graafschap;income;208941
+1;c24;De Graafschap;merit;40000
+1;c24;De Graafschap;prizes;390000
+1;c24;De Graafschap;gate;183570
+1;c24;De Graafschap;sales;99000
+1;c24;De Graafschap;payroll;-244451
+1;c24;De Graafschap;operating;-47020
+1;c24;De Graafschap;maintenance;-32879
+1;c24;De Graafschap;signings;-505000
+1;c24;De Graafschap;fees;-42000
+1;c24;De Graafschap;projects;-32915
+1;c24;De Graafschap;catering37;4816
+1;c24;De Graafschap;event9;-71010
+1;c24;De Graafschap;licence9;-2000
+1;c24;De Graafschap;merch9;26358
+1;c24;De Graafschap;goods9;-11257
+1;c24;De Graafschap;coach21;-4802
+1;c24;De Graafschap;sponsor20;30000
+1;c24;De Graafschap;staff20;-3000
+1;c24;De Graafschap;bonus;-18000
+1;c24;De Graafschap;term20;-37000
+1;c25;FC Emmen;income;191260
+1;c25;FC Emmen;merit;34000
+1;c25;FC Emmen;gate;139002
+1;c25;FC Emmen;sales;106000
+1;c25;FC Emmen;payroll;-293168
+1;c25;FC Emmen;operating;-44141
+1;c25;FC Emmen;maintenance;-30527
+1;c25;FC Emmen;fees;-22000
+1;c25;FC Emmen;projects;-40320
+1;c25;FC Emmen;catering37;7239
+1;c25;FC Emmen;event9;-54797
+1;c25;FC Emmen;licence9;-2000
+1;c25;FC Emmen;merch9;29284
+1;c25;FC Emmen;goods9;-13427
+1;c25;FC Emmen;coach21;-11269
+1;c25;FC Emmen;sponsor20;29000
+1;c25;FC Emmen;staff20;-2000
+1;c26;Vitesse;income;201457
+1;c26;Vitesse;merit;6000
+1;c26;Vitesse;transition;9000
+1;c26;Vitesse;gate;155125
+1;c26;Vitesse;sales;6000
+1;c26;Vitesse;payroll;-169384
+1;c26;Vitesse;operating;-49910
+1;c26;Vitesse;maintenance;-57432
+1;c26;Vitesse;signings;-30000
+1;c26;Vitesse;fees;-5000
+1;c26;Vitesse;projects;-10880
+1;c26;Vitesse;catering37;15411
+1;c26;Vitesse;event9;-56692
+1;c26;Vitesse;licence9;-2000
+1;c26;Vitesse;merch9;24977
+1;c26;Vitesse;goods9;-12094
+1;c26;Vitesse;coach21;-10000
+1;c26;Vitesse;sponsor20;21000
+1;c26;Vitesse;staff20;-2000
+1;c26;Vitesse;bonus;-50000
+1;c27;FC Den Bosch;income;205859
+1;c27;FC Den Bosch;merit;23000
+1;c27;FC Den Bosch;gate;166082
+1;c27;FC Den Bosch;sales;50000
+1;c27;FC Den Bosch;liquidation;9000
+1;c27;FC Den Bosch;payroll;-248864
+1;c27;FC Den Bosch;operating;-42141
+1;c27;FC Den Bosch;maintenance;-23757
+1;c27;FC Den Bosch;interest;-144
+1;c27;FC Den Bosch;signings;-36000
+1;c27;FC Den Bosch;fees;-11774
+1;c27;FC Den Bosch;projects;-340
+1;c27;FC Den Bosch;catering37;4893
+1;c27;FC Den Bosch;event9;-63194
+1;c27;FC Den Bosch;licence9;-2000
+1;c27;FC Den Bosch;merch9;24069
+1;c27;FC Den Bosch;goods9;-10779
+1;c27;FC Den Bosch;coach21;-7182
+1;c27;FC Den Bosch;sponsor20;30000
+1;c27;FC Den Bosch;staff20;-3000
+1;c27;FC Den Bosch;bonus;-18000
+1;c28;VVV-Venlo;income;197000
+1;c28;VVV-Venlo;merit;17000
+1;c28;VVV-Venlo;gate;123725
+1;c28;VVV-Venlo;sales;74000
+1;c28;VVV-Venlo;payroll;-242953
+1;c28;VVV-Venlo;operating;-44431
+1;c28;VVV-Venlo;maintenance;-24187
+1;c28;VVV-Venlo;fees;-12000
+1;c28;VVV-Venlo;projects;-32375
+1;c28;VVV-Venlo;catering37;3897
+1;c28;VVV-Venlo;event9;-42758
+1;c28;VVV-Venlo;licence9;-2000
+1;c28;VVV-Venlo;merch9;17540
+1;c28;VVV-Venlo;goods9;-7747
+1;c28;VVV-Venlo;coach21;-12000
+1;c28;VVV-Venlo;sponsor20;27000
+1;c28;VVV-Venlo;staff20;-2000
+1;c29;FC Dordrecht;income;155836
+1;c29;FC Dordrecht;merit;46000
+1;c29;FC Dordrecht;transition;16000
+1;c29;FC Dordrecht;gate;130387
+1;c29;FC Dordrecht;sales;30000
+1;c29;FC Dordrecht;payroll;-300009
+1;c29;FC Dordrecht;operating;-34092
+1;c29;FC Dordrecht;maintenance;-7668
+1;c29;FC Dordrecht;fees;-22000
+1;c29;FC Dordrecht;projects;-17360
+1;c29;FC Dordrecht;coach;-1000
+1;c29;FC Dordrecht;catering37;3335
+1;c29;FC Dordrecht;event9;-51845
+1;c29;FC Dordrecht;licence9;-2000
+1;c29;FC Dordrecht;merch9;28807
+1;c29;FC Dordrecht;goods9;-14141
+1;c29;FC Dordrecht;coach21;-21
+1;c29;FC Dordrecht;sponsor20;24943
+1;c29;FC Dordrecht;staff20;-2000
+1;c29;FC Dordrecht;bonus;-41000
+1;c30;TOP Oss;income;167000
+1;c30;TOP Oss;merit;28000
+1;c30;TOP Oss;prizes;150000
+1;c30;TOP Oss;gate;192910
+1;c30;TOP Oss;payroll;-221228
+1;c30;TOP Oss;operating;-34092
+1;c30;TOP Oss;maintenance;-10176
+1;c30;TOP Oss;signings;-138000
+1;c30;TOP Oss;fees;-12000
+1;c30;TOP Oss;projects;-32000
+1;c30;TOP Oss;catering37;5679
+1;c30;TOP Oss;event9;-74185
+1;c30;TOP Oss;licence9;-2000
+1;c30;TOP Oss;merch9;37018
+1;c30;TOP Oss;goods9;-15807
+1;c30;TOP Oss;coach21;-3450
+1;c30;TOP Oss;sponsor20;32285
+1;c30;TOP Oss;staff20;-2000
+1;c30;TOP Oss;term20;69000
+1;c31;FC Eindhoven;income;135714
+1;c31;FC Eindhoven;merit;11000
+1;c31;FC Eindhoven;gate;115846
+1;c31;FC Eindhoven;sales;60000
+1;c31;FC Eindhoven;payroll;-186610
+1;c31;FC Eindhoven;operating;-31974
+1;c31;FC Eindhoven;maintenance;-9520
+1;c31;FC Eindhoven;signings;-61000
+1;c31;FC Eindhoven;fees;-9000
+1;c31;FC Eindhoven;projects;-40305
+1;c31;FC Eindhoven;catering37;4182
+1;c31;FC Eindhoven;event9;-55219
+1;c31;FC Eindhoven;licence9;-2000
+1;c31;FC Eindhoven;merch9;27777
+1;c31;FC Eindhoven;goods9;-12437
+1;c31;FC Eindhoven;coach21;-11000
+1;c31;FC Eindhoven;sponsor20;24475
+1;c31;FC Eindhoven;staff20;-2000
+1;c31;FC Eindhoven;bonus;-3000
+1;c32;MVV Maastricht;income;104578
+1;c32;MVV Maastricht;gate;10793
+1;c32;MVV Maastricht;sales;44000
+1;c32;MVV Maastricht;liquidation;371000
+1;c32;MVV Maastricht;clubEvents;-35210
+1;c32;MVV Maastricht;payroll;-180373
+1;c32;MVV Maastricht;operating;-4180
+1;c32;MVV Maastricht;maintenance;-24448
+1;c32;MVV Maastricht;interest;-42
+1;c32;MVV Maastricht;signings;-104000
+1;c32;MVV Maastricht;fees;-4000
+1;c32;MVV Maastricht;projects;-32000
+1;c32;MVV Maastricht;catering37;357
+1;c32;MVV Maastricht;event9;-5531
+1;c32;MVV Maastricht;licence9;-2000
+1;c32;MVV Maastricht;merch9;2908
+1;c32;MVV Maastricht;goods9;-1514
+1;c32;MVV Maastricht;coach21;-4000
+1;c32;MVV Maastricht;sponsor20;10000
+1;c32;MVV Maastricht;staff20;-1000
+1;c33;Helmond Sport;income;106558
+1;c33;Helmond Sport;transition;9000
+1;c33;Helmond Sport;prizes;30000
+1;c33;Helmond Sport;gate;26867
+1;c33;Helmond Sport;payroll;-85521
+1;c33;Helmond Sport;operating;-4060
+1;c33;Helmond Sport;maintenance;-7257
+1;c33;Helmond Sport;fees;-10000
+1;c33;Helmond Sport;projects;-32000
+1;c33;Helmond Sport;catering37;2056
+1;c33;Helmond Sport;event9;-12223
+1;c33;Helmond Sport;licence9;-2000
+1;c33;Helmond Sport;merch9;5692
+1;c33;Helmond Sport;goods9;-3112
+1;c33;Helmond Sport;coach21;-2757
+1;c33;Helmond Sport;sponsor20;9000
+1;c33;Helmond Sport;staff20;-1000
+1;c33;Helmond Sport;bonus;-5000
+1;c34;Arsenal;income;23147916
+1;c34;Arsenal;merit;3236000
+1;c34;Arsenal;prizes;120000
+1;c34;Arsenal;gate;6174320
+1;c34;Arsenal;sales;2313000
+1;c34;Arsenal;payroll;-27567656
+1;c34;Arsenal;operating;-1140052
+1;c34;Arsenal;maintenance;-1544769
+1;c34;Arsenal;fees;-1242000
+1;c34;Arsenal;projects;-3189665
+1;c34;Arsenal;catering37;1758214
+1;c34;Arsenal;event9;-1264638
+1;c34;Arsenal;licence9;-2000
+1;c34;Arsenal;merch9;394016
+1;c34;Arsenal;goods9;-165422
+1;c34;Arsenal;coach21;-2467000
+1;c34;Arsenal;sponsor20;5712667
+1;c34;Arsenal;staff20;-347000
+1;c35;Manchester City;income;16738678
+1;c35;Manchester City;merit;2427000
+1;c35;Manchester City;prizes;1620000
+1;c35;Manchester City;gate;7462905
+1;c35;Manchester City;sales;9461000
+1;c35;Manchester City;payroll;-19960445
+1;c35;Manchester City;operating;-888918
+1;c35;Manchester City;maintenance;-1119393
+1;c35;Manchester City;signings;-8484000
+1;c35;Manchester City;fees;-1759000
+1;c35;Manchester City;projects;-236540
+1;c35;Manchester City;catering37;2533207
+1;c35;Manchester City;event9;-1827183
+1;c35;Manchester City;licence9;-2000
+1;c35;Manchester City;merch9;645813
+1;c35;Manchester City;goods9;-318915
+1;c35;Manchester City;coach21;-1711000
+1;c35;Manchester City;sponsor20;2639000
+1;c35;Manchester City;staff20;-269000
+1;c35;Manchester City;bonus;-265000
+1;c35;Manchester City;term20;4242000
+1;c36;Liverpool;income;13848512
+1;c36;Liverpool;merit;809000
+1;c36;Liverpool;prizes;390000
+1;c36;Liverpool;gate;8205605
+1;c36;Liverpool;sales;4499000
+1;c36;Liverpool;payroll;-18789817
+1;c36;Liverpool;operating;-785298
+1;c36;Liverpool;maintenance;-894677
+1;c36;Liverpool;signings;-7833000
+1;c36;Liverpool;fees;-646000
+1;c36;Liverpool;projects;-1452675
+1;c36;Liverpool;coach;-46000
+1;c36;Liverpool;catering37;2206529
+1;c36;Liverpool;event9;-1820929
+1;c36;Liverpool;licence9;-2000
+1;c36;Liverpool;merch9;531204
+1;c36;Liverpool;goods9;-223017
+1;c36;Liverpool;coach21;-1264000
+1;c36;Liverpool;sponsor20;3379019
+1;c36;Liverpool;staff20;-211000
+1;c36;Liverpool;bonus;-403000
+1;c37;Chelsea;income;9566056
+1;c37;Chelsea;merit;1214000
+1;c37;Chelsea;gate;3544462
+1;c37;Chelsea;sales;7995000
+1;c37;Chelsea;payroll;-10636252
+1;c37;Chelsea;operating;-594488
+1;c37;Chelsea;maintenance;-1332688
+1;c37;Chelsea;fees;-632000
+1;c37;Chelsea;projects;-145540
+1;c37;Chelsea;catering37;1055139
+1;c37;Chelsea;event9;-731179
+1;c37;Chelsea;licence9;-2000
+1;c37;Chelsea;merch9;245246
+1;c37;Chelsea;goods9;-99395
+1;c37;Chelsea;coach21;-834000
+1;c37;Chelsea;sponsor20;2375000
+1;c37;Chelsea;staff20;-164000
+1;c37;Chelsea;bonus;-390000
+1;c37;Chelsea;term20;-2527000
+1;c38;Aston Villa;income;9903600
+1;c38;Aston Villa;merit;2832000
+1;c38;Aston Villa;gate;3208045
+1;c38;Aston Villa;sales;5464000
+1;c38;Aston Villa;payroll;-11434849
+1;c38;Aston Villa;operating;-570488
+1;c38;Aston Villa;maintenance;-830130
+1;c38;Aston Villa;signings;-7752000
+1;c38;Aston Villa;fees;-246000
+1;c38;Aston Villa;projects;-265600
+1;c38;Aston Villa;catering37;1031538
+1;c38;Aston Villa;event9;-635077
+1;c38;Aston Villa;licence9;-2000
+1;c38;Aston Villa;merch9;251829
+1;c38;Aston Villa;goods9;-108347
+1;c38;Aston Villa;coach21;-987000
+1;c38;Aston Villa;sponsor20;2105000
+1;c38;Aston Villa;staff20;-161000
+1;c38;Aston Villa;bonus;-347000
+1;c39;Manchester United;income;9384661
+1;c39;Manchester United;merit;2023000
+1;c39;Manchester United;gate;4225844
+1;c39;Manchester United;sales;47000
+1;c39;Manchester United;payroll;-9076698
+1;c39;Manchester United;operating;-607129
+1;c39;Manchester United;maintenance;-782329
+1;c39;Manchester United;signings;-5564000
+1;c39;Manchester United;fees;-527000
+1;c39;Manchester United;projects;-1379070
+1;c39;Manchester United;catering37;1106667
+1;c39;Manchester United;event9;-1277797
+1;c39;Manchester United;licence9;-2000
+1;c39;Manchester United;merch9;383685
+1;c39;Manchester United;goods9;-181031
+1;c39;Manchester United;coach21;-876000
+1;c39;Manchester United;sponsor20;1382000
+1;c39;Manchester United;staff20;-147000
+1;c39;Manchester United;bonus;-394000
+1;c40;Tottenham;income;8966506
+1;c40;Tottenham;merit;1618000
+1;c40;Tottenham;gate;3246444
+1;c40;Tottenham;sales;5982000
+1;c40;Tottenham;payroll;-9651724
+1;c40;Tottenham;operating;-564014
+1;c40;Tottenham;maintenance;-833166
+1;c40;Tottenham;signings;-7708000
+1;c40;Tottenham;fees;-334000
+1;c40;Tottenham;projects;-98665
+1;c40;Tottenham;catering37;1205216
+1;c40;Tottenham;event9;-1029518
+1;c40;Tottenham;licence9;-2000
+1;c40;Tottenham;merch9;354573
+1;c40;Tottenham;goods9;-186282
+1;c40;Tottenham;coach21;-864000
+1;c40;Tottenham;sponsor20;1284000
+1;c40;Tottenham;staff20;-158000
+1;c40;Tottenham;term20;3064000
+1;c41;Newcastle United;income;9539668
+1;c41;Newcastle United;merit;405000
+1;c41;Newcastle United;transition;409000
+1;c41;Newcastle United;prizes;870000
+1;c41;Newcastle United;gate;4365434
+1;c41;Newcastle United;sales;5196000
+1;c41;Newcastle United;payroll;-9911975
+1;c41;Newcastle United;operating;-565014
+1;c41;Newcastle United;maintenance;-633346
+1;c41;Newcastle United;signings;-10719000
+1;c41;Newcastle United;fees;-542000
+1;c41;Newcastle United;projects;-67665
+1;c41;Newcastle United;coach;-29000
+1;c41;Newcastle United;catering37;1594521
+1;c41;Newcastle United;event9;-1342262
+1;c41;Newcastle United;licence9;-2000
+1;c41;Newcastle United;merch9;468975
+1;c41;Newcastle United;goods9;-246385
+1;c41;Newcastle United;coach21;-1031243
+1;c41;Newcastle United;sponsor20;1303000
+1;c41;Newcastle United;staff20;-155000
+1;c41;Newcastle United;bonus;-178000
+1;c41;Newcastle United;term20;1290000
+1;c42;Brighton;income;6584832
+1;c42;Brighton;merit;561000
+1;c42;Brighton;prizes;390000
+1;c42;Brighton;gate;2987835
+1;c42;Brighton;sales;1107000
+1;c42;Brighton;payroll;-7962273
+1;c42;Brighton;operating;-450506
+1;c42;Brighton;maintenance;-473474
+1;c42;Brighton;signings;-43000
+1;c42;Brighton;fees;-321000
+1;c42;Brighton;projects;-220500
+1;c42;Brighton;coach;-20000
+1;c42;Brighton;catering37;868213
+1;c42;Brighton;event9;-696094
+1;c42;Brighton;licence9;-2000
+1;c42;Brighton;merch9;273161
+1;c42;Brighton;goods9;-127317
+1;c42;Brighton;coach21;-697749
+1;c42;Brighton;sponsor20;1190000
+1;c42;Brighton;staff20;-103000
+1;c42;Brighton;bonus;-206000
+1;c43;Bournemouth;income;6205323
+1;c43;Bournemouth;merit;934000
+1;c43;Bournemouth;gate;1424408
+1;c43;Bournemouth;sales;2069000
+1;c43;Bournemouth;payroll;-8272203
+1;c43;Bournemouth;operating;-443506
+1;c43;Bournemouth;maintenance;-418822
+1;c43;Bournemouth;interest;-1215
+1;c43;Bournemouth;signings;-305000
+1;c43;Bournemouth;fees;-240000
+1;c43;Bournemouth;projects;-63555
+1;c43;Bournemouth;catering37;239329
+1;c43;Bournemouth;event9;-162290
+1;c43;Bournemouth;licence9;-2000
+1;c43;Bournemouth;merch9;75951
+1;c43;Bournemouth;goods9;-31887
+1;c43;Bournemouth;coach21;-355000
+1;c43;Bournemouth;sponsor20;1241000
+1;c43;Bournemouth;staff20;-102000
+1;c44;Brentford;income;5721800
+1;c44;Brentford;merit;1121000
+1;c44;Brentford;prizes;2700000
+1;c44;Brentford;gate;2061428
+1;c44;Brentford;sales;15412000
+1;c44;Brentford;payroll;-8032442
+1;c44;Brentford;operating;-402819
+1;c44;Brentford;maintenance;-402476
+1;c44;Brentford;signings;-11848000
+1;c44;Brentford;fees;-587000
+1;c44;Brentford;projects;-169330
+1;c44;Brentford;catering37;469778
+1;c44;Brentford;event9;-315020
+1;c44;Brentford;licence9;-2000
+1;c44;Brentford;merch9;146139
+1;c44;Brentford;goods9;-62873
+1;c44;Brentford;coach21;-524000
+1;c44;Brentford;sponsor20;1279955
+1;c44;Brentford;staff20;-96000
+1;c44;Brentford;bonus;-427000
+1;c45;Everton;income;5818360
+1;c45;Everton;merit;374000
+1;c45;Everton;transition;368000
+1;c45;Everton;gate;3216026
+1;c45;Everton;sales;20240000
+1;c45;Everton;payroll;-7961375
+1;c45;Everton;operating;-421040
+1;c45;Everton;maintenance;-739406
+1;c45;Everton;signings;-17042000
+1;c45;Everton;fees;-399000
+1;c45;Everton;projects;-125665
+1;c45;Everton;coach;-16000
+1;c45;Everton;catering37;885700
+1;c45;Everton;event9;-848886
+1;c45;Everton;licence9;-2000
+1;c45;Everton;merch9;284145
+1;c45;Everton;goods9;-122251
+1;c45;Everton;coach21;-484685
+1;c45;Everton;sponsor20;1009000
+1;c45;Everton;staff20;-85000
+1;c45;Everton;bonus;-377000
+1;c45;Everton;term20;6657000
+1;c46;Crystal Palace;income;5666175
+1;c46;Crystal Palace;merit;1308000
+1;c46;Crystal Palace;gate;2411492
+1;c46;Crystal Palace;sales;21449000
+1;c46;Crystal Palace;payroll;-6104721
+1;c46;Crystal Palace;operating;-478463
+1;c46;Crystal Palace;maintenance;-715146
+1;c46;Crystal Palace;signings;-12196000
+1;c46;Crystal Palace;fees;-130000
+1;c46;Crystal Palace;projects;-100080
+1;c46;Crystal Palace;catering37;686656
+1;c46;Crystal Palace;event9;-450516
+1;c46;Crystal Palace;licence9;-2000
+1;c46;Crystal Palace;merch9;189778
+1;c46;Crystal Palace;goods9;-80639
+1;c46;Crystal Palace;coach21;-468000
+1;c46;Crystal Palace;sponsor20;1241000
+1;c46;Crystal Palace;staff20;-89000
+1;c46;Crystal Palace;term20;-2834000
+1;c47;Nottingham Forest;income;5455320
+1;c47;Nottingham Forest;merit;187000
+1;c47;Nottingham Forest;transition;338000
+1;c47;Nottingham Forest;prizes;120000
+1;c47;Nottingham Forest;gate;1921326
+1;c47;Nottingham Forest;sales;10014000
+1;c47;Nottingham Forest;payroll;-5982986
+1;c47;Nottingham Forest;operating;-370508
+1;c47;Nottingham Forest;maintenance;-584221
+1;c47;Nottingham Forest;signings;-4251000
+1;c47;Nottingham Forest;fees;-294000
+1;c47;Nottingham Forest;projects;-125500
+1;c47;Nottingham Forest;catering37;563104
+1;c47;Nottingham Forest;event9;-392266
+1;c47;Nottingham Forest;licence9;-2000
+1;c47;Nottingham Forest;merch9;150802
+1;c47;Nottingham Forest;goods9;-61882
+1;c47;Nottingham Forest;coach21;-440000
+1;c47;Nottingham Forest;sponsor20;1113000
+1;c47;Nottingham Forest;staff20;-86000
+1;c47;Nottingham Forest;bonus;-74000
+1;c47;Nottingham Forest;term20;-2780000
+1;c48;Leeds United;income;5362018
+1;c48;Leeds United;merit;1495000
+1;c48;Leeds United;transition;512000
+1;c48;Leeds United;prizes;870000
+1;c48;Leeds United;gate;2765730
+1;c48;Leeds United;sales;780000
+1;c48;Leeds United;payroll;-7054728
+1;c48;Leeds United;operating;-375508
+1;c48;Leeds United;maintenance;-451109
+1;c48;Leeds United;signings;-794000
+1;c48;Leeds United;fees;-342000
+1;c48;Leeds United;projects;-103500
+1;c48;Leeds United;catering37;714114
+1;c48;Leeds United;event9;-764939
+1;c48;Leeds United;licence9;-2000
+1;c48;Leeds United;merch9;290896
+1;c48;Leeds United;goods9;-143650
+1;c48;Leeds United;coach21;-518000
+1;c48;Leeds United;sponsor20;863000
+1;c48;Leeds United;staff20;-80000
+1;c48;Leeds United;bonus;-1057000
+1;c49;Fulham;income;4806290
+1;c49;Fulham;merit;747000
+1;c49;Fulham;prizes;390000
+1;c49;Fulham;gate;3112300
+1;c49;Fulham;sales;1138000
+1;c49;Fulham;payroll;-4222515
+1;c49;Fulham;operating;-358724
+1;c49;Fulham;maintenance;-449146
+1;c49;Fulham;signings;-579000
+1;c49;Fulham;fees;-188000
+1;c49;Fulham;projects;-870500
+1;c49;Fulham;catering37;612949
+1;c49;Fulham;event9;-645195
+1;c49;Fulham;licence9;-2000
+1;c49;Fulham;merch9;243332
+1;c49;Fulham;goods9;-108759
+1;c49;Fulham;coach21;-445000
+1;c49;Fulham;sponsor20;1194232
+1;c49;Fulham;staff20;-82000
+1;c49;Fulham;bonus;-91000
+1;c50;West Ham;income;2582130
+1;c50;West Ham;merit;437000
+1;c50;West Ham;transition;377000
+1;c50;West Ham;prizes;120000
+1;c50;West Ham;gate;1997751
+1;c50;West Ham;sales;2000
+1;c50;West Ham;payroll;-3417298
+1;c50;West Ham;operating;-270383
+1;c50;West Ham;maintenance;-459008
+1;c50;West Ham;signings;-1113000
+1;c50;West Ham;fees;-83000
+1;c50;West Ham;projects;-32520
+1;c50;West Ham;catering37;501065
+1;c50;West Ham;event9;-541152
+1;c50;West Ham;licence9;-2000
+1;c50;West Ham;merch9;202657
+1;c50;West Ham;goods9;-91723
+1;c50;West Ham;coach21;-140000
+1;c50;West Ham;sponsor20;339000
+1;c50;West Ham;staff20;-36000
+1;c50;West Ham;term20;556000
+1;c51;Wolves;income;2325108
+1;c51;Wolves;merit;250000
+1;c51;Wolves;prizes;120000
+1;c51;Wolves;gate;1441249
+1;c51;Wolves;sales;4334000
+1;c51;Wolves;payroll;-4098250
+1;c51;Wolves;operating;-241488
+1;c51;Wolves;maintenance;-381155
+1;c51;Wolves;signings;-1013000
+1;c51;Wolves;fees;-200000
+1;c51;Wolves;projects;-33000
+1;c51;Wolves;coach;-6000
+1;c51;Wolves;catering37;417571
+1;c51;Wolves;event9;-393046
+1;c51;Wolves;licence9;-2000
+1;c51;Wolves;merch9;153748
+1;c51;Wolves;goods9;-68719
+1;c51;Wolves;coach21;-197000
+1;c51;Wolves;sponsor20;374000
+1;c51;Wolves;staff20;-33000
+1;c51;Wolves;term20;-647000
+1;c52;Sunderland;income;2537976
+1;c52;Sunderland;merit;499000
+1;c52;Sunderland;transition;354000
+1;c52;Sunderland;prizes;120000
+1;c52;Sunderland;gate;1275567
+1;c52;Sunderland;sales;6967000
+1;c52;Sunderland;payroll;-3134545
+1;c52;Sunderland;operating;-256042
+1;c52;Sunderland;maintenance;-344324
+1;c52;Sunderland;signings;-2859000
+1;c52;Sunderland;fees;-167000
+1;c52;Sunderland;projects;-40465
+1;c52;Sunderland;coach;-13000
+1;c52;Sunderland;catering37;361070
+1;c52;Sunderland;event9;-330502
+1;c52;Sunderland;licence9;-2000
+1;c52;Sunderland;merch9;128890
+1;c52;Sunderland;goods9;-52890
+1;c52;Sunderland;coach21;-50897
+1;c52;Sunderland;sponsor20;372000
+1;c52;Sunderland;staff20;-35000
+1;c52;Sunderland;bonus;-634000
+1;c52;Sunderland;term20;-1462000
+1;c53;Coventry City;income;2120374
+1;c53;Coventry City;merit;62000
+1;c53;Coventry City;transition;104000
+1;c53;Coventry City;gate;1274834
+1;c53;Coventry City;sales;383000
+1;c53;Coventry City;payroll;-2563597
+1;c53;Coventry City;operating;-207361
+1;c53;Coventry City;maintenance;-235373
+1;c53;Coventry City;signings;-854000
+1;c53;Coventry City;fees;-157000
+1;c53;Coventry City;projects;-64880
+1;c53;Coventry City;coach;-8000
+1;c53;Coventry City;catering37;327684
+1;c53;Coventry City;event9;-356103
+1;c53;Coventry City;licence9;-2000
+1;c53;Coventry City;merch9;141085
+1;c53;Coventry City;goods9;-63855
+1;c53;Coventry City;coach21;-167173
+1;c53;Coventry City;sponsor20;300000
+1;c53;Coventry City;staff20;-28000
+1;c53;Coventry City;bonus;-26000
+1;c54;Southampton;income;1960160
+1;c54;Southampton;merit;187000
+1;c54;Southampton;gate;1185110
+1;c54;Southampton;sales;1919000
+1;c54;Southampton;payroll;-2696432
+1;c54;Southampton;operating;-203416
+1;c54;Southampton;maintenance;-268787
+1;c54;Southampton;fees;-196000
+1;c54;Southampton;projects;-34000
+1;c54;Southampton;catering37;305643
+1;c54;Southampton;event9;-324866
+1;c54;Southampton;licence9;-2000
+1;c54;Southampton;merch9;132160
+1;c54;Southampton;goods9;-59816
+1;c54;Southampton;coach21;-140000
+1;c54;Southampton;sponsor20;320000
+1;c54;Southampton;staff20;-29000
+1;c54;Southampton;term20;-923000
+1;c55;Burnley;income;1568520
+1;c55;Burnley;merit;374000
+1;c55;Burnley;gate;690399
+1;c55;Burnley;sales;2645000
+1;c55;Burnley;payroll;-2203821
+1;c55;Burnley;operating;-155190
+1;c55;Burnley;maintenance;-152208
+1;c55;Burnley;signings;-3406000
+1;c55;Burnley;fees;-43000
+1;c55;Burnley;projects;-52715
+1;c55;Burnley;catering37;123732
+1;c55;Burnley;event9;-215879
+1;c55;Burnley;licence9;-2000
+1;c55;Burnley;merch9;134123
+1;c55;Burnley;goods9;-71368
+1;c55;Burnley;coach21;-121000
+1;c55;Burnley;sponsor20;182000
+1;c55;Burnley;staff20;-24000
+1;c55;Burnley;bonus;-10000
+1;c56;Middlesbrough;income;1707710
+1;c56;Middlesbrough;merit;125000
+1;c56;Middlesbrough;transition;74000
+1;c56;Middlesbrough;prizes;120000
+1;c56;Middlesbrough;gate;1238208
+1;c56;Middlesbrough;sales;4358000
+1;c56;Middlesbrough;payroll;-1706258
+1;c56;Middlesbrough;operating;-169898
+1;c56;Middlesbrough;maintenance;-180686
+1;c56;Middlesbrough;signings;-2011000
+1;c56;Middlesbrough;fees;-53000
+1;c56;Middlesbrough;projects;-434930
+1;c56;Middlesbrough;coach;-3000
+1;c56;Middlesbrough;catering37;292452
+1;c56;Middlesbrough;event9;-346684
+1;c56;Middlesbrough;licence9;-2000
+1;c56;Middlesbrough;merch9;134985
+1;c56;Middlesbrough;goods9;-58076
+1;c56;Middlesbrough;coach21;-125000
+1;c56;Middlesbrough;sponsor20;266000
+1;c56;Middlesbrough;staff20;-25000
+1;c56;Middlesbrough;term20;-1445000
+1;c57;West Brom;income;1358415
+1;c57;West Brom;merit;312000
+1;c57;West Brom;gate;826067
+1;c57;West Brom;payroll;-1732914
+1;c57;West Brom;operating;-146368
+1;c57;West Brom;maintenance;-147386
+1;c57;West Brom;fees;-223000
+1;c57;West Brom;projects;-47465
+1;c57;West Brom;coach;-4000
+1;c57;West Brom;catering37;159714
+1;c57;West Brom;event9;-278913
+1;c57;West Brom;licence9;-2000
+1;c57;West Brom;merch9;115860
+1;c57;West Brom;goods9;-59481
+1;c57;West Brom;coach21;-23114
+1;c57;West Brom;sponsor20;172000
+1;c57;West Brom;staff20;-21000
+1;c58;Sheffield United;income;988946
+1;c58;Sheffield United;merit;58000
+1;c58;Sheffield United;prizes;30000
+1;c58;Sheffield United;gate;619711
+1;c58;Sheffield United;sales;1996000
+1;c58;Sheffield United;payroll;-1392367
+1;c58;Sheffield United;operating;-129694
+1;c58;Sheffield United;maintenance;-156452
+1;c58;Sheffield United;signings;-1247000
+1;c58;Sheffield United;fees;-52000
+1;c58;Sheffield United;projects;-35010
+1;c58;Sheffield United;coach;-2000
+1;c58;Sheffield United;catering37;135422
+1;c58;Sheffield United;event9;-174661
+1;c58;Sheffield United;licence9;-2000
+1;c58;Sheffield United;merch9;76293
+1;c58;Sheffield United;goods9;-34531
+1;c58;Sheffield United;coach21;-74225
+1;c58;Sheffield United;sponsor20;148000
+1;c58;Sheffield United;staff20;-13000
+1;c58;Sheffield United;term20;-998000
+1;c59;Norwich City;income;1023920
+1;c59;Norwich City;merit;86000
+1;c59;Norwich City;gate;636392
+1;c59;Norwich City;sales;710000
+1;c59;Norwich City;payroll;-1138045
+1;c59;Norwich City;operating;-132509
+1;c59;Norwich City;maintenance;-162028
+1;c59;Norwich City;signings;-224000
+1;c59;Norwich City;fees;-34000
+1;c59;Norwich City;projects;-35440
+1;c59;Norwich City;catering37;106994
+1;c59;Norwich City;event9;-225337
+1;c59;Norwich City;licence9;-2000
+1;c59;Norwich City;merch9;135069
+1;c59;Norwich City;goods9;-71871
+1;c59;Norwich City;coach21;-55000
+1;c59;Norwich City;sponsor20;97000
+1;c59;Norwich City;staff20;-13000
+1;c59;Norwich City;bonus;-29000
+1;c60;Stoke City;income;891728
+1;c60;Stoke City;merit;173000
+1;c60;Stoke City;gate;581995
+1;c60;Stoke City;sales;960000
+1;c60;Stoke City;payroll;-1658970
+1;c60;Stoke City;operating;-137509
+1;c60;Stoke City;maintenance;-189248
+1;c60;Stoke City;signings;-1300000
+1;c60;Stoke City;fees;-63000
+1;c60;Stoke City;projects;-37580
+1;c60;Stoke City;catering37;77162
+1;c60;Stoke City;event9;-153259
+1;c60;Stoke City;licence9;-2000
+1;c60;Stoke City;merch9;96348
+1;c60;Stoke City;goods9;-43608
+1;c60;Stoke City;coach21;-69000
+1;c60;Stoke City;sponsor20;138000
+1;c60;Stoke City;staff20;-13000
+1;c60;Stoke City;bonus;-3000
+1;c61;Portsmouth;income;901772
+1;c61;Portsmouth;merit;115000
+1;c61;Portsmouth;prizes;120000
+1;c61;Portsmouth;gate;569195
+1;c61;Portsmouth;sales;848000
+1;c61;Portsmouth;payroll;-1366647
+1;c61;Portsmouth;operating;-114717
+1;c61;Portsmouth;maintenance;-91566
+1;c61;Portsmouth;signings;-803000
+1;c61;Portsmouth;fees;-138000
+1;c61;Portsmouth;projects;-32860
+1;c61;Portsmouth;catering37;58944
+1;c61;Portsmouth;event9;-167827
+1;c61;Portsmouth;licence9;-2000
+1;c61;Portsmouth;merch9;97614
+1;c61;Portsmouth;goods9;-48807
+1;c61;Portsmouth;coach21;-63000
+1;c61;Portsmouth;sponsor20;110000
+1;c61;Portsmouth;staff20;-13000
+1;c61;Portsmouth;term20;185000
+1;c62;Leicester City;income;945120
+1;c62;Leicester City;merit;144000
+1;c62;Leicester City;prizes;120000
+1;c62;Leicester City;gate;563599
+1;c62;Leicester City;sales;788000
+1;c62;Leicester City;payroll;-1003144
+1;c62;Leicester City;operating;-120764
+1;c62;Leicester City;maintenance;-137668
+1;c62;Leicester City;signings;-1143000
+1;c62;Leicester City;fees;-19000
+1;c62;Leicester City;projects;-44280
+1;c62;Leicester City;catering37;85543
+1;c62;Leicester City;event9;-151576
+1;c62;Leicester City;licence9;-2000
+1;c62;Leicester City;merch9;93260
+1;c62;Leicester City;goods9;-40646
+1;c62;Leicester City;coach21;-52000
+1;c62;Leicester City;sponsor20;121000
+1;c62;Leicester City;staff20;-12000
+1;c62;Leicester City;term20;429000
+1;c63;Bristol City;income;819943
+1;c63;Bristol City;merit;202000
+1;c63;Bristol City;transition;79000
+1;c63;Bristol City;prizes;390000
+1;c63;Bristol City;gate;701545
+1;c63;Bristol City;sales;1019000
+1;c63;Bristol City;payroll;-1498967
+1;c63;Bristol City;operating;-116180
+1;c63;Bristol City;maintenance;-114265
+1;c63;Bristol City;signings;-1359000
+1;c63;Bristol City;fees;-98000
+1;c63;Bristol City;projects;-45290
+1;c63;Bristol City;catering37;90317
+1;c63;Bristol City;event9;-207187
+1;c63;Bristol City;licence9;-2000
+1;c63;Bristol City;merch9;122424
+1;c63;Bristol City;goods9;-56137
+1;c63;Bristol City;coach21;-81000
+1;c63;Bristol City;sponsor20;109000
+1;c63;Bristol City;staff20;-13000
+1;c63;Bristol City;bonus;-41000
+1;c63;Bristol City;term20;563000
+1;c64;Derby County;income;780641
+1;c64;Derby County;merit;231000
+1;c64;Derby County;transition;79000
+1;c64;Derby County;gate;491837
+1;c64;Derby County;sales;1452000
+1;c64;Derby County;payroll;-1153175
+1;c64;Derby County;operating;-114310
+1;c64;Derby County;maintenance;-140560
+1;c64;Derby County;interest;-1020
+1;c64;Derby County;signings;-478000
+1;c64;Derby County;fees;-80000
+1;c64;Derby County;projects;-46620
+1;c64;Derby County;catering37;68674
+1;c64;Derby County;event9;-140153
+1;c64;Derby County;licence9;-2000
+1;c64;Derby County;merch9;92652
+1;c64;Derby County;goods9;-46930
+1;c64;Derby County;coach21;-50000
+1;c64;Derby County;sponsor20;94000
+1;c64;Derby County;staff20;-12000
+1;c64;Derby County;term20;119000
+1;c65;Watford;income;777992
+1;c65;Watford;merit;29000
+1;c65;Watford;transition;36000
+1;c65;Watford;gate;381138
+1;c65;Watford;payroll;-745991
+1;c65;Watford;operating;-103258
+1;c65;Watford;maintenance;-99716
+1;c65;Watford;fees;-17000
+1;c65;Watford;projects;-32410
+1;c65;Watford;catering37;48717
+1;c65;Watford;event9;-118850
+1;c65;Watford;licence9;-2000
+1;c65;Watford;merch9;66092
+1;c65;Watford;goods9;-27838
+1;c65;Watford;coach21;-54000
+1;c65;Watford;sponsor20;117000
+1;c65;Watford;staff20;-11000
+1;c65;Watford;bonus;-15000
+1;c66;Oxford United;income;588262
+1;c66;Oxford United;transition;54000
+1;c66;Oxford United;prizes;30000
+1;c66;Oxford United;gate;132276
+1;c66;Oxford United;payroll;-788950
+1;c66;Oxford United;operating;-13180
+1;c66;Oxford United;maintenance;-56279
+1;c66;Oxford United;signings;-57000
+1;c66;Oxford United;fees;-7000
+1;c66;Oxford United;projects;-46620
+1;c66;Oxford United;catering37;12188
+1;c66;Oxford United;event9;-44742
+1;c66;Oxford United;licence9;-2000
+1;c66;Oxford United;merch9;25560
+1;c66;Oxford United;goods9;-13122
+1;c66;Oxford United;coach21;-32000
+1;c66;Oxford United;sponsor20;51000
+1;c66;Oxford United;staff20;-6000
+1;c67;Plymouth Argyle;income;495004
+1;c67;Plymouth Argyle;gate;92646
+1;c67;Plymouth Argyle;sales;364000
+1;c67;Plymouth Argyle;payroll;-468815
+1;c67;Plymouth Argyle;operating;-11043
+1;c67;Plymouth Argyle;maintenance;-40129
+1;c67;Plymouth Argyle;signings;-27000
+1;c67;Plymouth Argyle;fees;-61000
+1;c67;Plymouth Argyle;projects;-33020
+1;c67;Plymouth Argyle;coach;-1000
+1;c67;Plymouth Argyle;catering37;8332
+1;c67;Plymouth Argyle;event9;-29833
+1;c67;Plymouth Argyle;licence9;-2000
+1;c67;Plymouth Argyle;merch9;15515
+1;c67;Plymouth Argyle;goods9;-6535
+1;c67;Plymouth Argyle;coach21;-17937
+1;c67;Plymouth Argyle;sponsor20;56000
+1;c67;Plymouth Argyle;staff20;-5000
+1;c67;Plymouth Argyle;bonus;-3000
+1;c68;Bayern München;income;20281950
+1;c68;Bayern München;merit;1413000
+1;c68;Bayern München;prizes;390000
+1;c68;Bayern München;gate;7639770
+1;c68;Bayern München;sales;2702000
+1;c68;Bayern München;payroll;-27984875
+1;c68;Bayern München;operating;-1023830
+1;c68;Bayern München;maintenance;-1703995
+1;c68;Bayern München;signings;-2270000
+1;c68;Bayern München;fees;-829000
+1;c68;Bayern München;projects;-321360
+1;c68;Bayern München;catering37;2736177
+1;c68;Bayern München;event9;-1910774
+1;c68;Bayern München;licence9;-2000
+1;c68;Bayern München;merch9;620568
+1;c68;Bayern München;goods9;-302816
+1;c68;Bayern München;coach21;-1747000
+1;c68;Bayern München;sponsor20;3748054
+1;c68;Bayern München;staff20;-294000
+1;c68;Bayern München;bonus;-552000
+1;c69;Borussia Dortmund;income;9444238
+1;c69;Borussia Dortmund;merit;942000
+1;c69;Borussia Dortmund;gate;4178596
+1;c69;Borussia Dortmund;sales;4132000
+1;c69;Borussia Dortmund;payroll;-11423354
+1;c69;Borussia Dortmund;operating;-570933
+1;c69;Borussia Dortmund;maintenance;-877814
+1;c69;Borussia Dortmund;signings;-2598000
+1;c69;Borussia Dortmund;fees;-498000
+1;c69;Borussia Dortmund;projects;-235640
+1;c69;Borussia Dortmund;catering37;1455948
+1;c69;Borussia Dortmund;event9;-1041754
+1;c69;Borussia Dortmund;licence9;-2000
+1;c69;Borussia Dortmund;merch9;355213
+1;c69;Borussia Dortmund;goods9;-156857
+1;c69;Borussia Dortmund;coach21;-769000
+1;c69;Borussia Dortmund;sponsor20;1610000
+1;c69;Borussia Dortmund;staff20;-146000
+1;c70;Bayer Leverkusen;income;7526040
+1;c70;Bayer Leverkusen;merit;471000
+1;c70;Bayer Leverkusen;transition;456000
+1;c70;Bayer Leverkusen;gate;3235083
+1;c70;Bayer Leverkusen;sales;11669000
+1;c70;Bayer Leverkusen;payroll;-10649880
+1;c70;Bayer Leverkusen;operating;-468460
+1;c70;Bayer Leverkusen;maintenance;-516226
+1;c70;Bayer Leverkusen;signings;-1212000
+1;c70;Bayer Leverkusen;fees;-427000
+1;c70;Bayer Leverkusen;projects;-265470
+1;c70;Bayer Leverkusen;coach;-24000
+1;c70;Bayer Leverkusen;catering37;865911
+1;c70;Bayer Leverkusen;event9;-614696
+1;c70;Bayer Leverkusen;licence9;-2000
+1;c70;Bayer Leverkusen;merch9;237669
+1;c70;Bayer Leverkusen;goods9;-102254
+1;c70;Bayer Leverkusen;coach21;-804096
+1;c70;Bayer Leverkusen;sponsor20;1486000
+1;c70;Bayer Leverkusen;staff20;-120000
+1;c70;Bayer Leverkusen;term20;-4719000
+1;c71;RB Leipzig;income;7295296
+1;c71;RB Leipzig;merit;1649000
+1;c71;RB Leipzig;prizes;120000
+1;c71;RB Leipzig;gate;3125727
+1;c71;RB Leipzig;sales;279000
+1;c71;RB Leipzig;payroll;-8115307
+1;c71;RB Leipzig;operating;-509895
+1;c71;RB Leipzig;maintenance;-766729
+1;c71;RB Leipzig;signings;-5668000
+1;c71;RB Leipzig;fees;-376000
+1;c71;RB Leipzig;projects;-113500
+1;c71;RB Leipzig;catering37;1208412
+1;c71;RB Leipzig;event9;-913231
+1;c71;RB Leipzig;licence9;-2000
+1;c71;RB Leipzig;merch9;347986
+1;c71;RB Leipzig;goods9;-182822
+1;c71;RB Leipzig;coach21;-681000
+1;c71;RB Leipzig;sponsor20;968000
+1;c71;RB Leipzig;staff20;-112000
+1;c71;RB Leipzig;bonus;-298000
+1;c71;RB Leipzig;term20;2834000
+1;c72;VfB Stuttgart;income;5967104
+1;c72;VfB Stuttgart;merit;1884000
+1;c72;VfB Stuttgart;prizes;120000
+1;c72;VfB Stuttgart;gate;3736114
+1;c72;VfB Stuttgart;sales;7448000
+1;c72;VfB Stuttgart;payroll;-8722075
+1;c72;VfB Stuttgart;operating;-420486
+1;c72;VfB Stuttgart;maintenance;-584569
+1;c72;VfB Stuttgart;signings;-10183000
+1;c72;VfB Stuttgart;fees;-563000
+1;c72;VfB Stuttgart;projects;-198600
+1;c72;VfB Stuttgart;catering37;1055752
+1;c72;VfB Stuttgart;event9;-918976
+1;c72;VfB Stuttgart;licence9;-2000
+1;c72;VfB Stuttgart;merch9;339744
+1;c72;VfB Stuttgart;goods9;-151851
+1;c72;VfB Stuttgart;coach21;-778000
+1;c72;VfB Stuttgart;sponsor20;1092941
+1;c72;VfB Stuttgart;staff20;-105000
+1;c72;VfB Stuttgart;bonus;-426000
+1;c73;Freiburg;income;5716691
+1;c73;Freiburg;merit;236000
+1;c73;Freiburg;transition;339000
+1;c73;Freiburg;gate;2528792
+1;c73;Freiburg;sales;579000
+1;c73;Freiburg;payroll;-7328485
+1;c73;Freiburg;operating;-379462
+1;c73;Freiburg;maintenance;-376049
+1;c73;Freiburg;signings;-993000
+1;c73;Freiburg;fees;-198000
+1;c73;Freiburg;projects;-68000
+1;c73;Freiburg;catering37;584390
+1;c73;Freiburg;event9;-610752
+1;c73;Freiburg;licence9;-2000
+1;c73;Freiburg;merch9;214662
+1;c73;Freiburg;goods9;-97158
+1;c73;Freiburg;coach21;-524000
+1;c73;Freiburg;sponsor20;1115000
+1;c73;Freiburg;staff20;-100000
+1;c74;Eintracht Frankfurt;income;5731148
+1;c74;Eintracht Frankfurt;merit;1178000
+1;c74;Eintracht Frankfurt;prizes;120000
+1;c74;Eintracht Frankfurt;gate;3702394
+1;c74;Eintracht Frankfurt;sales;342000
+1;c74;Eintracht Frankfurt;payroll;-8776192
+1;c74;Eintracht Frankfurt;operating;-372293
+1;c74;Eintracht Frankfurt;maintenance;-359653
+1;c74;Eintracht Frankfurt;signings;-1847000
+1;c74;Eintracht Frankfurt;fees;-1164000
+1;c74;Eintracht Frankfurt;projects;-161790
+1;c74;Eintracht Frankfurt;coach;-16000
+1;c74;Eintracht Frankfurt;catering37;901341
+1;c74;Eintracht Frankfurt;event9;-903473
+1;c74;Eintracht Frankfurt;licence9;-2000
+1;c74;Eintracht Frankfurt;merch9;317368
+1;c74;Eintracht Frankfurt;goods9;-141848
+1;c74;Eintracht Frankfurt;coach21;-406601
+1;c74;Eintracht Frankfurt;sponsor20;880000
+1;c74;Eintracht Frankfurt;staff20;-88000
+1;c74;Eintracht Frankfurt;bonus;-375000
+1;c74;Eintracht Frankfurt;term20;923000
+1;c75;Hoffenheim;income;4482146
+1;c75;Hoffenheim;merit;707000
+1;c75;Hoffenheim;prizes;2700000
+1;c75;Hoffenheim;gate;2563418
+1;c75;Hoffenheim;payroll;-5195241
+1;c75;Hoffenheim;operating;-317783
+1;c75;Hoffenheim;maintenance;-330844
+1;c75;Hoffenheim;signings;-4774000
+1;c75;Hoffenheim;fees;-115000
+1;c75;Hoffenheim;projects;-46040
+1;c75;Hoffenheim;catering37;460588
+1;c75;Hoffenheim;event9;-573991
+1;c75;Hoffenheim;licence9;-2000
+1;c75;Hoffenheim;merch9;211294
+1;c75;Hoffenheim;goods9;-89780
+1;c75;Hoffenheim;coach21;-471000
+1;c75;Hoffenheim;sponsor20;1146836
+1;c75;Hoffenheim;staff20;-77000
+1;c76;Werder Bremen;income;2578464
+1;c76;Werder Bremen;merit;550000
+1;c76;Werder Bremen;transition;392000
+1;c76;Werder Bremen;gate;1918953
+1;c76;Werder Bremen;sales;276000
+1;c76;Werder Bremen;payroll;-3772930
+1;c76;Werder Bremen;operating;-259011
+1;c76;Werder Bremen;maintenance;-455850
+1;c76;Werder Bremen;signings;-687000
+1;c76;Werder Bremen;fees;-244000
+1;c76;Werder Bremen;projects;-101370
+1;c76;Werder Bremen;catering37;438818
+1;c76;Werder Bremen;event9;-526498
+1;c76;Werder Bremen;licence9;-2000
+1;c76;Werder Bremen;merch9;184983
+1;c76;Werder Bremen;goods9;-78600
+1;c76;Werder Bremen;coach21;-259000
+1;c76;Werder Bremen;sponsor20;441000
+1;c76;Werder Bremen;staff20;-42000
+1;c76;Werder Bremen;bonus;-705000
+1;c77;Mainz 05;income;2506774
+1;c77;Mainz 05;merit;472000
+1;c77;Mainz 05;prizes;390000
+1;c77;Mainz 05;gate;1850328
+1;c77;Mainz 05;payroll;-4649967
+1;c77;Mainz 05;operating;-232244
+1;c77;Mainz 05;maintenance;-258389
+1;c77;Mainz 05;signings;-420000
+1;c77;Mainz 05;fees;-640000
+1;c77;Mainz 05;projects;-84310
+1;c77;Mainz 05;catering37;427675
+1;c77;Mainz 05;event9;-500133
+1;c77;Mainz 05;licence9;-2000
+1;c77;Mainz 05;merch9;180532
+1;c77;Mainz 05;goods9;-75039
+1;c77;Mainz 05;coach21;-216000
+1;c77;Mainz 05;sponsor20;498000
+1;c77;Mainz 05;staff20;-41000
+1;c78;Borussia Mönchengladbach;income;2419821
+1;c78;Borussia Mönchengladbach;merit;315000
+1;c78;Borussia Mönchengladbach;prizes;1620000
+1;c78;Borussia Mönchengladbach;gate;2557923
+1;c78;Borussia Mönchengladbach;sales;2889000
+1;c78;Borussia Mönchengladbach;payroll;-2531124
+1;c78;Borussia Mönchengladbach;operating;-238350
+1;c78;Borussia Mönchengladbach;maintenance;-291774
+1;c78;Borussia Mönchengladbach;fees;-69000
+1;c78;Borussia Mönchengladbach;projects;-39395
+1;c78;Borussia Mönchengladbach;catering37;372366
+1;c78;Borussia Mönchengladbach;event9;-651744
+1;c78;Borussia Mönchengladbach;licence9;-2000
+1;c78;Borussia Mönchengladbach;merch9;304378
+1;c78;Borussia Mönchengladbach;goods9;-124898
+1;c78;Borussia Mönchengladbach;coach21;-174000
+1;c78;Borussia Mönchengladbach;sponsor20;449000
+1;c78;Borussia Mönchengladbach;staff20;-35000
+1;c78;Borussia Mönchengladbach;term20;-476000
+1;c79;Augsburg;income;2456740
+1;c79;Augsburg;merit;79000
+1;c79;Augsburg;transition;95000
+1;c79;Augsburg;gate;1400826
+1;c79;Augsburg;sales;1782000
+1;c79;Augsburg;payroll;-3962369
+1;c79;Augsburg;operating;-224058
+1;c79;Augsburg;maintenance;-244343
+1;c79;Augsburg;signings;-2914000
+1;c79;Augsburg;fees;-137000
+1;c79;Augsburg;projects;-62720
+1;c79;Augsburg;coach;-8000
+1;c79;Augsburg;catering37;324767
+1;c79;Augsburg;event9;-351533
+1;c79;Augsburg;licence9;-2000
+1;c79;Augsburg;merch9;144250
+1;c79;Augsburg;goods9;-72125
+1;c79;Augsburg;coach21;-241238
+1;c79;Augsburg;sponsor20;339000
+1;c79;Augsburg;staff20;-36000
+1;c79;Augsburg;bonus;-67000
+1;c80;Wolfsburg;income;2161943
+1;c80;Wolfsburg;merit;629000
+1;c80;Wolfsburg;transition;366000
+1;c80;Wolfsburg;prizes;870000
+1;c80;Wolfsburg;gate;1829626
+1;c80;Wolfsburg;sales;720000
+1;c80;Wolfsburg;payroll;-3328627
+1;c80;Wolfsburg;operating;-207792
+1;c80;Wolfsburg;maintenance;-326473
+1;c80;Wolfsburg;signings;-3653000
+1;c80;Wolfsburg;fees;-372000
+1;c80;Wolfsburg;projects;-94860
+1;c80;Wolfsburg;catering37;551685
+1;c80;Wolfsburg;event9;-558221
+1;c80;Wolfsburg;licence9;-2000
+1;c80;Wolfsburg;merch9;243195
+1;c80;Wolfsburg;goods9;-123183
+1;c80;Wolfsburg;coach21;-282000
+1;c80;Wolfsburg;sponsor20;320000
+1;c80;Wolfsburg;staff20;-37000
+1;c80;Wolfsburg;bonus;-584000
+1;c80;Wolfsburg;term20;1826000
+1;c81;Union Berlin;income;2150893
+1;c81;Union Berlin;merit;236000
+1;c81;Union Berlin;gate;1337847
+1;c81;Union Berlin;payroll;-2189885
+1;c81;Union Berlin;operating;-215792
+1;c81;Union Berlin;maintenance;-224364
+1;c81;Union Berlin;fees;-174000
+1;c81;Union Berlin;projects;-44860
+1;c81;Union Berlin;catering37;258193
+1;c81;Union Berlin;repairs37;-2900
+1;c81;Union Berlin;event9;-331167
+1;c81;Union Berlin;licence9;-2000
+1;c81;Union Berlin;merch9;137906
+1;c81;Union Berlin;goods9;-68953
+1;c81;Union Berlin;coach21;-197000
+1;c81;Union Berlin;sponsor20;333000
+1;c81;Union Berlin;staff20;-36000
+1;c81;Union Berlin;bonus;-162000
+1;c82;1. FC Köln;income;2001430
+1;c82;1. FC Köln;merit;393000
+1;c82;1. FC Köln;gate;1046123
+1;c82;1. FC Köln;sales;72000
+1;c82;1. FC Köln;payroll;-2387669
+1;c82;1. FC Köln;operating;-222970
+1;c82;1. FC Köln;maintenance;-283872
+1;c82;1. FC Köln;signings;-420000
+1;c82;1. FC Köln;fees;-145000
+1;c82;1. FC Köln;projects;-45860
+1;c82;1. FC Köln;catering37;230927
+1;c82;1. FC Köln;event9;-305539
+1;c82;1. FC Köln;licence9;-2000
+1;c82;1. FC Köln;merch9;124884
+1;c82;1. FC Köln;goods9;-63256
+1;c82;1. FC Köln;coach21;-175000
+1;c82;1. FC Köln;sponsor20;245000
+1;c82;1. FC Köln;staff20;-33000
+1;c82;1. FC Köln;bonus;-65000
+1;c83;Hamburger SV;income;2161288
+1;c83;Hamburger SV;merit;157000
+1;c83;Hamburger SV;prizes;120000
+1;c83;Hamburger SV;gate;1402002
+1;c83;Hamburger SV;payroll;-2849609
+1;c83;Hamburger SV;operating;-215539
+1;c83;Hamburger SV;maintenance;-351660
+1;c83;Hamburger SV;signings;-1128000
+1;c83;Hamburger SV;fees;-95000
+1;c83;Hamburger SV;projects;-52430
+1;c83;Hamburger SV;catering37;320552
+1;c83;Hamburger SV;repairs37;-6128
+1;c83;Hamburger SV;event9;-354374
+1;c83;Hamburger SV;licence9;-2000
+1;c83;Hamburger SV;merch9;144828
+1;c83;Hamburger SV;goods9;-66409
+1;c83;Hamburger SV;coach21;-154000
+1;c83;Hamburger SV;sponsor20;284000
+1;c83;Hamburger SV;staff20;-31000
+1;c84;Hertha BSC;income;1626097
+1;c84;Hertha BSC;merit;361000
+1;c84;Hertha BSC;transition;99000
+1;c84;Hertha BSC;prizes;870000
+1;c84;Hertha BSC;gate;1014146
+1;c84;Hertha BSC;sales;697000
+1;c84;Hertha BSC;payroll;-1669285
+1;c84;Hertha BSC;operating;-214854
+1;c84;Hertha BSC;maintenance;-328809
+1;c84;Hertha BSC;signings;-385000
+1;c84;Hertha BSC;fees;-51000
+1;c84;Hertha BSC;projects;-33395
+1;c84;Hertha BSC;coach;-5000
+1;c84;Hertha BSC;catering37;150603
+1;c84;Hertha BSC;event9;-256763
+1;c84;Hertha BSC;licence9;-2000
+1;c84;Hertha BSC;merch9;157948
+1;c84;Hertha BSC;goods9;-71488
+1;c84;Hertha BSC;coach21;-110386
+1;c84;Hertha BSC;sponsor20;225000
+1;c84;Hertha BSC;staff20;-24000
+1;c84;Hertha BSC;bonus;-17000
+1;c85;Paderborn;income;1563975
+1;c85;Paderborn;merit;271000
+1;c85;Paderborn;gate;890267
+1;c85;Paderborn;sales;1427000
+1;c85;Paderborn;payroll;-1983548
+1;c85;Paderborn;operating;-211177
+1;c85;Paderborn;maintenance;-274913
+1;c85;Paderborn;signings;-761000
+1;c85;Paderborn;fees;-87000
+1;c85;Paderborn;projects;-49000
+1;c85;Paderborn;catering37;216873
+1;c85;Paderborn;event9;-208452
+1;c85;Paderborn;licence9;-2000
+1;c85;Paderborn;merch9;92785
+1;c85;Paderborn;goods9;-41995
+1;c85;Paderborn;coach21;-120000
+1;c85;Paderborn;sponsor20;299559
+1;c85;Paderborn;staff20;-23000
+1;c86;Elversberg;income;1469270
+1;c86;Elversberg;merit;225000
+1;c86;Elversberg;gate;491009
+1;c86;Elversberg;sales;1231000
+1;c86;Elversberg;payroll;-1517908
+1;c86;Elversberg;operating;-165562
+1;c86;Elversberg;maintenance;-202393
+1;c86;Elversberg;fees;-26000
+1;c86;Elversberg;projects;-44465
+1;c86;Elversberg;catering37;70207
+1;c86;Elversberg;event9;-119832
+1;c86;Elversberg;licence9;-2000
+1;c86;Elversberg;merch9;80445
+1;c86;Elversberg;goods9;-40747
+1;c86;Elversberg;coach21;-118000
+1;c86;Elversberg;sponsor20;191000
+1;c86;Elversberg;staff20;-23000
+1;c86;Elversberg;term20;-583000
+1;c87;Schalke 04;income;1322090
+1;c87;Schalke 04;merit;316000
+1;c87;Schalke 04;prizes;390000
+1;c87;Schalke 04;gate;1049486
+1;c87;Schalke 04;sales;1610000
+1;c87;Schalke 04;payroll;-1887405
+1;c87;Schalke 04;operating;-180652
+1;c87;Schalke 04;maintenance;-252563
+1;c87;Schalke 04;signings;-2837000
+1;c87;Schalke 04;fees;-63000
+1;c87;Schalke 04;projects;-46790
+1;c87;Schalke 04;coach;-3000
+1;c87;Schalke 04;catering37;130592
+1;c87;Schalke 04;event9;-282704
+1;c87;Schalke 04;licence9;-2000
+1;c87;Schalke 04;merch9;153800
+1;c87;Schalke 04;goods9;-67031
+1;c87;Schalke 04;coach21;-49295
+1;c87;Schalke 04;sponsor20;224000
+1;c87;Schalke 04;staff20;-19000
+1;c88;Kaiserslautern;income;1258708
+1;c88;Kaiserslautern;merit;135000
+1;c88;Kaiserslautern;prizes;120000
+1;c88;Kaiserslautern;gate;786482
+1;c88;Kaiserslautern;sales;1202000
+1;c88;Kaiserslautern;payroll;-1370806
+1;c88;Kaiserslautern;operating;-167163
+1;c88;Kaiserslautern;maintenance;-231318
+1;c88;Kaiserslautern;signings;-923000
+1;c88;Kaiserslautern;fees;-38000
+1;c88;Kaiserslautern;projects;-41290
+1;c88;Kaiserslautern;catering37;85540
+1;c88;Kaiserslautern;event9;-193425
+1;c88;Kaiserslautern;licence9;-2000
+1;c88;Kaiserslautern;merch9;115392
+1;c88;Kaiserslautern;goods9;-52912
+1;c88;Kaiserslautern;coach21;-114000
+1;c88;Kaiserslautern;sponsor20;165000
+1;c88;Kaiserslautern;staff20;-21000
+1;c88;Kaiserslautern;bonus;-38000
+1;c89;St. Pauli;income;1323280
+1;c89;St. Pauli;merit;90000
+1;c89;St. Pauli;transition;41000
+1;c89;St. Pauli;prizes;390000
+1;c89;St. Pauli;gate;1297970
+1;c89;St. Pauli;payroll;-1996691
+1;c89;St. Pauli;operating;-147348
+1;c89;St. Pauli;maintenance;-121929
+1;c89;St. Pauli;signings;-845000
+1;c89;St. Pauli;fees;-182000
+1;c89;St. Pauli;projects;-60440
+1;c89;St. Pauli;coach;-6000
+1;c89;St. Pauli;catering37;131303
+1;c89;St. Pauli;event9;-340743
+1;c89;St. Pauli;licence9;-2000
+1;c89;St. Pauli;merch9;178655
+1;c89;St. Pauli;goods9;-77864
+1;c89;St. Pauli;coach21;-130644
+1;c89;St. Pauli;sponsor20;189000
+1;c89;St. Pauli;staff20;-20000
+1;c89;St. Pauli;bonus;-69000
+1;c90;Hannover 96;income;1223830
+1;c90;Hannover 96;merit;180000
+1;c90;Hannover 96;prizes;120000
+1;c90;Hannover 96;gate;819840
+1;c90;Hannover 96;sales;1056000
+1;c90;Hannover 96;payroll;-2084341
+1;c90;Hannover 96;operating;-154368
+1;c90;Hannover 96;maintenance;-223068
+1;c90;Hannover 96;signings;-466000
+1;c90;Hannover 96;fees;-117000
+1;c90;Hannover 96;projects;-38440
+1;c90;Hannover 96;catering37;204465
+1;c90;Hannover 96;event9;-263522
+1;c90;Hannover 96;licence9;-2000
+1;c90;Hannover 96;merch9;116688
+1;c90;Hannover 96;goods9;-62091
+1;c90;Hannover 96;coach21;-110000
+1;c90;Hannover 96;sponsor20;138000
+1;c90;Hannover 96;staff20;-20000
+1;c90;Hannover 96;bonus;-34000
+1;c91;Nürnberg;income;1297141
+1;c91;Nürnberg;merit;45000
+1;c91;Nürnberg;transition;35000
+1;c91;Nürnberg;prizes;120000
+1;c91;Nürnberg;gate;821198
+1;c91;Nürnberg;liquidation;58000
+1;c91;Nürnberg;payroll;-1534258
+1;c91;Nürnberg;operating;-151591
+1;c91;Nürnberg;maintenance;-221427
+1;c91;Nürnberg;interest;-578
+1;c91;Nürnberg;signings;-327000
+1;c91;Nürnberg;fees;-22774
+1;c91;Nürnberg;projects;-32835
+1;c91;Nürnberg;catering37;101623
+1;c91;Nürnberg;event9;-204020
+1;c91;Nürnberg;licence9;-2000
+1;c91;Nürnberg;merch9;115305
+1;c91;Nürnberg;goods9;-50253
+1;c91;Nürnberg;coach21;-63000
+1;c91;Nürnberg;sponsor20;179000
+1;c91;Nürnberg;staff20;-18000
+1;c92;Bochum;income;1039419
+1;c92;Bochum;merit;173000
+1;c92;Bochum;prizes;30000
+1;c92;Bochum;gate;638731
+1;c92;Bochum;sales;11000
+1;c92;Bochum;payroll;-1398079
+1;c92;Bochum;operating;-128368
+1;c92;Bochum;maintenance;-148277
+1;c92;Bochum;signings;-444000
+1;c92;Bochum;fees;-52000
+1;c92;Bochum;projects;-45280
+1;c92;Bochum;catering37;108102
+1;c92;Bochum;event9;-175376
+1;c92;Bochum;licence9;-2000
+1;c92;Bochum;merch9;117772
+1;c92;Bochum;goods9;-60463
+1;c92;Bochum;coach21;-67000
+1;c92;Bochum;sponsor20;116000
+1;c92;Bochum;staff20;-14000
+1;c93;Darmstadt;income;940680
+1;c93;Darmstadt;merit;115000
+1;c93;Darmstadt;gate;519620
+1;c93;Darmstadt;sales;420000
+1;c93;Darmstadt;liquidation;58000
+1;c93;Darmstadt;payroll;-1314766
+1;c93;Darmstadt;operating;-113917
+1;c93;Darmstadt;maintenance;-111895
+1;c93;Darmstadt;interest;-458
+1;c93;Darmstadt;fees;-5000
+1;c93;Darmstadt;projects;-16410
+1;c93;Darmstadt;coach;-2000
+1;c93;Darmstadt;catering37;76793
+1;c93;Darmstadt;event9;-172030
+1;c93;Darmstadt;licence9;-2000
+1;c93;Darmstadt;merch9;108086
+1;c93;Darmstadt;goods9;-57513
+1;c93;Darmstadt;coach21;-50026
+1;c93;Darmstadt;sponsor20;102000
+1;c93;Darmstadt;staff20;-14000
+1;c94;Holstein Kiel;income;920170
+1;c94;Holstein Kiel;merit;202000
+1;c94;Holstein Kiel;transition;53000
+1;c94;Holstein Kiel;gate;484119
+1;c94;Holstein Kiel;payroll;-1225552
+1;c94;Holstein Kiel;operating;-124509
+1;c94;Holstein Kiel;maintenance;-127524
+1;c94;Holstein Kiel;signings;-490000
+1;c94;Holstein Kiel;fees;-50000
+1;c94;Holstein Kiel;projects;-33930
+1;c94;Holstein Kiel;catering37;75141
+1;c94;Holstein Kiel;event9;-134187
+1;c94;Holstein Kiel;licence9;-2000
+1;c94;Holstein Kiel;merch9;89386
+1;c94;Holstein Kiel;goods9;-44693
+1;c94;Holstein Kiel;coach21;-93000
+1;c94;Holstein Kiel;sponsor20;121000
+1;c94;Holstein Kiel;staff20;-14000
+1;c94;Holstein Kiel;bonus;-51000
+1;c95;Magdeburg;income;946732
+1;c95;Magdeburg;merit;144000
+1;c95;Magdeburg;gate;602734
+1;c95;Magdeburg;sales;429000
+1;c95;Magdeburg;payroll;-1371986
+1;c95;Magdeburg;operating;-131509
+1;c95;Magdeburg;maintenance;-165124
+1;c95;Magdeburg;signings;-100000
+1;c95;Magdeburg;fees;-57000
+1;c95;Magdeburg;projects;-34580
+1;c95;Magdeburg;catering37;74805
+1;c95;Magdeburg;event9;-177497
+1;c95;Magdeburg;licence9;-2000
+1;c95;Magdeburg;merch9;106428
+1;c95;Magdeburg;goods9;-53908
+1;c95;Magdeburg;coach21;-56000
+1;c95;Magdeburg;sponsor20;110000
+1;c95;Magdeburg;staff20;-14000
+1;c95;Magdeburg;bonus;-24000
+1;c95;Magdeburg;term20;50000
+1;c96;Karlsruher SC;income;1003227
+1;c96;Karlsruher SC;merit;58000
+1;c96;Karlsruher SC;gate;564831
+1;c96;Karlsruher SC;payroll;-1065823
+1;c96;Karlsruher SC;operating;-119717
+1;c96;Karlsruher SC;maintenance;-143148
+1;c96;Karlsruher SC;fees;-40000
+1;c96;Karlsruher SC;projects;-40375
+1;c96;Karlsruher SC;catering37;72447
+1;c96;Karlsruher SC;event9;-159525
+1;c96;Karlsruher SC;licence9;-2000
+1;c96;Karlsruher SC;merch9;91120
+1;c96;Karlsruher SC;goods9;-39712
+1;c96;Karlsruher SC;coach21;-58000
+1;c96;Karlsruher SC;sponsor20;139000
+1;c96;Karlsruher SC;staff20;-13000
+1;c97;Arminia Bielefeld;income;884616
+1;c97;Arminia Bielefeld;merit;231000
+1;c97;Arminia Bielefeld;transition;45000
+1;c97;Arminia Bielefeld;prizes;150000
+1;c97;Arminia Bielefeld;gate;645648
+1;c97;Arminia Bielefeld;sales;302000
+1;c97;Arminia Bielefeld;payroll;-1320532
+1;c97;Arminia Bielefeld;operating;-121302
+1;c97;Arminia Bielefeld;maintenance;-107906
+1;c97;Arminia Bielefeld;signings;-74000
+1;c97;Arminia Bielefeld;fees;-35000
+1;c97;Arminia Bielefeld;projects;-50790
+1;c97;Arminia Bielefeld;coach;-3000
+1;c97;Arminia Bielefeld;catering37;49712
+1;c97;Arminia Bielefeld;event9;-191185
+1;c97;Arminia Bielefeld;licence9;-2000
+1;c97;Arminia Bielefeld;merch9;106348
+1;c97;Arminia Bielefeld;goods9;-48764
+1;c97;Arminia Bielefeld;coach21;-85859
+1;c97;Arminia Bielefeld;sponsor20;109000
+1;c97;Arminia Bielefeld;staff20;-14000
+1;c97;Arminia Bielefeld;bonus;-36000
+1;c98;Dynamo Dresden;income;751430
+1;c98;Dynamo Dresden;merit;29000
+1;c98;Dynamo Dresden;transition;40000
+1;c98;Dynamo Dresden;gate;433650
+1;c98;Dynamo Dresden;payroll;-972670
+1;c98;Dynamo Dresden;operating;-112894
+1;c98;Dynamo Dresden;maintenance;-150649
+1;c98;Dynamo Dresden;signings;-72000
+1;c98;Dynamo Dresden;fees;-22000
+1;c98;Dynamo Dresden;projects;-32375
+1;c98;Dynamo Dresden;catering37;64589
+1;c98;Dynamo Dresden;event9;-116796
+1;c98;Dynamo Dresden;licence9;-2000
+1;c98;Dynamo Dresden;merch9;67596
+1;c98;Dynamo Dresden;goods9;-29082
+1;c98;Dynamo Dresden;coach21;-53000
+1;c98;Dynamo Dresden;sponsor20;133000
+1;c98;Dynamo Dresden;staff20;-11000
+1;c99;Fortuna Düsseldorf;income;737896
+1;c99;Fortuna Düsseldorf;merit;86000
+1;c99;Fortuna Düsseldorf;gate;298344
+1;c99;Fortuna Düsseldorf;sales;564000
+1;c99;Fortuna Düsseldorf;liquidation;112000
+1;c99;Fortuna Düsseldorf;payroll;-781221
+1;c99;Fortuna Düsseldorf;operating;-121358
+1;c99;Fortuna Düsseldorf;maintenance;-180902
+1;c99;Fortuna Düsseldorf;interest;-447
+1;c99;Fortuna Düsseldorf;fees;-30000
+1;c99;Fortuna Düsseldorf;projects;-24445
+1;c99;Fortuna Düsseldorf;coach;-2000
+1;c99;Fortuna Düsseldorf;catering37;39203
+1;c99;Fortuna Düsseldorf;event9;-96099
+1;c99;Fortuna Düsseldorf;licence9;-2000
+1;c99;Fortuna Düsseldorf;merch9;63020
+1;c99;Fortuna Düsseldorf;goods9;-32354
+1;c99;Fortuna Düsseldorf;coach21;-12885
+1;c99;Fortuna Düsseldorf;sponsor20;82000
+1;c99;Fortuna Düsseldorf;staff20;-10000
+1;c100;Greuther Fürth;income;551451
+1;c100;Greuther Fürth;gate;39342
+1;c100;Greuther Fürth;sales;115000
+1;c100;Greuther Fürth;liquidation;153000
+1;c100;Greuther Fürth;payroll;-676533
+1;c100;Greuther Fürth;operating;-12458
+1;c100;Greuther Fürth;maintenance;-53094
+1;c100;Greuther Fürth;interest;-217
+1;c100;Greuther Fürth;catering37;5698
+1;c100;Greuther Fürth;event9;-12570
+1;c100;Greuther Fürth;licence9;-2000
+1;c100;Greuther Fürth;merch9;8014
+1;c100;Greuther Fürth;goods9;-3881
+1;c100;Greuther Fürth;coach21;-16000
+1;c100;Greuther Fürth;sponsor20;53000
+1;c100;Greuther Fürth;staff20;-7000
+1;c100;Greuther Fürth;term20;-57000
+1;c101;Preußen Münster;income;466064
+1;c101;Preußen Münster;transition;46000
+1;c101;Preußen Münster;gate;48564
+1;c101;Preußen Münster;payroll;-609501
+1;c101;Preußen Münster;operating;-11008
+1;c101;Preußen Münster;maintenance;-48559
+1;c101;Preußen Münster;fees;-22000
+1;c101;Preußen Münster;projects;-38375
+1;c101;Preußen Münster;catering37;5827
+1;c101;Preußen Münster;event9;-15907
+1;c101;Preußen Münster;licence9;-2000
+1;c101;Preußen Münster;merch9;8896
+1;c101;Preußen Münster;goods9;-3929
+1;c101;Preußen Münster;coach21;-30000
+1;c101;Preußen Münster;sponsor20;65000
+1;c101;Preußen Münster;staff20;-5000
+1;c101;Preußen Münster;bonus;-35000
+1;c102;FC Barcelona;income;20218380
+1;c102;FC Barcelona;merit;787000
+1;c102;FC Barcelona;prizes;2700000
+1;c102;FC Barcelona;gate;6065480
+1;c102;FC Barcelona;sales;899000
+1;c102;FC Barcelona;payroll;-28508205
+1;c102;FC Barcelona;operating;-1013491
+1;c102;FC Barcelona;maintenance;-1152822
+1;c102;FC Barcelona;fees;-2141000
+1;c102;FC Barcelona;projects;-513620
+1;c102;FC Barcelona;coach;-58000
+1;c102;FC Barcelona;catering37;2171074
+1;c102;FC Barcelona;event9;-1458955
+1;c102;FC Barcelona;licence9;-2000
+1;c102;FC Barcelona;merch9;493024
+1;c102;FC Barcelona;goods9;-229793
+1;c102;FC Barcelona;coach21;-2152909
+1;c102;FC Barcelona;sponsor20;4205534
+1;c102;FC Barcelona;staff20;-303000
+1;c102;FC Barcelona;bonus;-1155000
+1;c103;Real Madrid;income;18115610
+1;c103;Real Madrid;merit;1837000
+1;c103;Real Madrid;prizes;390000
+1;c103;Real Madrid;gate;8745410
+1;c103;Real Madrid;sales;1580000
+1;c103;Real Madrid;payroll;-23890950
+1;c103;Real Madrid;operating;-958451
+1;c103;Real Madrid;maintenance;-1441122
+1;c103;Real Madrid;fees;-354000
+1;c103;Real Madrid;projects;-555670
+1;c103;Real Madrid;catering37;3132467
+1;c103;Real Madrid;event9;-2275753
+1;c103;Real Madrid;licence9;-2000
+1;c103;Real Madrid;merch9;726414
+1;c103;Real Madrid;goods9;-342737
+1;c103;Real Madrid;coach21;-1707000
+1;c103;Real Madrid;sponsor20;2683000
+1;c103;Real Madrid;staff20;-286000
+1;c103;Real Madrid;bonus;-442000
+1;c104;Atlético Madrid;income;11263510
+1;c104;Atlético Madrid;merit;1050000
+1;c104;Atlético Madrid;gate;4886181
+1;c104;Atlético Madrid;sales;1678000
+1;c104;Atlético Madrid;payroll;-11452628
+1;c104;Atlético Madrid;operating;-733621
+1;c104;Atlético Madrid;maintenance;-1589587
+1;c104;Atlético Madrid;signings;-3080000
+1;c104;Atlético Madrid;fees;-533000
+1;c104;Atlético Madrid;projects;-305120
+1;c104;Atlético Madrid;coach;-32000
+1;c104;Atlético Madrid;catering37;2031980
+1;c104;Atlético Madrid;event9;-1376442
+1;c104;Atlético Madrid;licence9;-2000
+1;c104;Atlético Madrid;merch9;482840
+1;c104;Atlético Madrid;goods9;-238436
+1;c104;Atlético Madrid;coach21;-808000
+1;c104;Atlético Madrid;sponsor20;1547000
+1;c104;Atlético Madrid;staff20;-162000
+1;c104;Atlético Madrid;bonus;-405000
+1;c105;Real Betis;income;7300130
+1;c105;Real Betis;merit;1575000
+1;c105;Real Betis;prizes;1620000
+1;c105;Real Betis;gate;4670870
+1;c105;Real Betis;sales;13314000
+1;c105;Real Betis;payroll;-8948193
+1;c105;Real Betis;operating;-470342
+1;c105;Real Betis;maintenance;-775841
+1;c105;Real Betis;signings;-10528000
+1;c105;Real Betis;fees;-771000
+1;c105;Real Betis;projects;-89205
+1;c105;Real Betis;catering37;1416197
+1;c105;Real Betis;event9;-1285287
+1;c105;Real Betis;licence9;-2000
+1;c105;Real Betis;merch9;458008
+1;c105;Real Betis;goods9;-216098
+1;c105;Real Betis;coach21;-646000
+1;c105;Real Betis;sponsor20;1075000
+1;c105;Real Betis;staff20;-108000
+1;c105;Real Betis;bonus;-1649000
+1;c105;Real Betis;term20;-4242000
+1;c106;Villarreal;income;5918326
+1;c106;Villarreal;merit;525000
+1;c106;Villarreal;transition;327000
+1;c106;Villarreal;gate;1739152
+1;c106;Villarreal;sales;363000
+1;c106;Villarreal;payroll;-6175940
+1;c106;Villarreal;operating;-389985
+1;c106;Villarreal;maintenance;-547484
+1;c106;Villarreal;interest;-406
+1;c106;Villarreal;signings;-189000
+1;c106;Villarreal;fees;-393000
+1;c106;Villarreal;projects;-42220
+1;c106;Villarreal;catering37;600249
+1;c106;Villarreal;event9;-348635
+1;c106;Villarreal;licence9;-2000
+1;c106;Villarreal;merch9;165332
+1;c106;Villarreal;goods9;-78007
+1;c106;Villarreal;coach21;-485000
+1;c106;Villarreal;sponsor20;1194253
+1;c106;Villarreal;staff20;-103000
+1;c107;Athletic Bilbao;income;5606552
+1;c107;Athletic Bilbao;merit;262000
+1;c107;Athletic Bilbao;transition;309000
+1;c107;Athletic Bilbao;gate;2718290
+1;c107;Athletic Bilbao;sales;540000
+1;c107;Athletic Bilbao;payroll;-5618083
+1;c107;Athletic Bilbao;operating;-394216
+1;c107;Athletic Bilbao;maintenance;-560250
+1;c107;Athletic Bilbao;signings;-1374000
+1;c107;Athletic Bilbao;fees;-178000
+1;c107;Athletic Bilbao;projects;-108040
+1;c107;Athletic Bilbao;catering37;719895
+1;c107;Athletic Bilbao;event9;-684823
+1;c107;Athletic Bilbao;licence9;-2000
+1;c107;Athletic Bilbao;merch9;229221
+1;c107;Athletic Bilbao;goods9;-98620
+1;c107;Athletic Bilbao;coach21;-531000
+1;c107;Athletic Bilbao;sponsor20;1154000
+1;c107;Athletic Bilbao;staff20;-101000
+1;c107;Athletic Bilbao;term20;687000
+1;c108;Real Sociedad;income;5804458
+1;c108;Real Sociedad;merit;1312000
+1;c108;Real Sociedad;prizes;120000
+1;c108;Real Sociedad;gate;3594217
+1;c108;Real Sociedad;sales;2121000
+1;c108;Real Sociedad;payroll;-7801398
+1;c108;Real Sociedad;operating;-379724
+1;c108;Real Sociedad;maintenance;-465286
+1;c108;Real Sociedad;signings;-611000
+1;c108;Real Sociedad;fees;-1352000
+1;c108;Real Sociedad;projects;-983790
+1;c108;Real Sociedad;catering37;841876
+1;c108;Real Sociedad;event9;-908811
+1;c108;Real Sociedad;licence9;-2000
+1;c108;Real Sociedad;merch9;324477
+1;c108;Real Sociedad;goods9;-153095
+1;c108;Real Sociedad;coach21;-564000
+1;c108;Real Sociedad;sponsor20;1029000
+1;c108;Real Sociedad;staff20;-101000
+1;c109;Valencia;income;4707428
+1;c109;Valencia;merit;2099000
+1;c109;Valencia;gate;2760784
+1;c109;Valencia;sales;8000
+1;c109;Valencia;payroll;-3913120
+1;c109;Valencia;operating;-341106
+1;c109;Valencia;maintenance;-385278
+1;c109;Valencia;signings;-4411000
+1;c109;Valencia;fees;-104000
+1;c109;Valencia;projects;-72000
+1;c109;Valencia;coach;-16000
+1;c109;Valencia;catering37;682782
+1;c109;Valencia;event9;-746156
+1;c109;Valencia;licence9;-2000
+1;c109;Valencia;merch9;261015
+1;c109;Valencia;goods9;-112297
+1;c109;Valencia;coach21;-326738
+1;c109;Valencia;sponsor20;861000
+1;c109;Valencia;staff20;-81000
+1;c109;Valencia;bonus;-106000
+1;c110;Celta Vigo;income;3220809
+1;c110;Celta Vigo;merit;586000
+1;c110;Celta Vigo;gate;1552180
+1;c110;Celta Vigo;sales;1636000
+1;c110;Celta Vigo;payroll;-5229207
+1;c110;Celta Vigo;operating;-269783
+1;c110;Celta Vigo;maintenance;-334460
+1;c110;Celta Vigo;signings;-1093000
+1;c110;Celta Vigo;fees;-252000
+1;c110;Celta Vigo;projects;-117240
+1;c110;Celta Vigo;catering37;379198
+1;c110;Celta Vigo;event9;-361059
+1;c110;Celta Vigo;licence9;-2000
+1;c110;Celta Vigo;merch9;149849
+1;c110;Celta Vigo;goods9;-67823
+1;c110;Celta Vigo;coach21;-205000
+1;c110;Celta Vigo;sponsor20;610364
+1;c110;Celta Vigo;staff20;-45000
+1;c110;Celta Vigo;bonus;-348000
+1;c111;Rayo Vallecano;income;3094080
+1;c111;Rayo Vallecano;merit;98000
+1;c111;Rayo Vallecano;transition;99000
+1;c111;Rayo Vallecano;prizes;390000
+1;c111;Rayo Vallecano;gate;1166955
+1;c111;Rayo Vallecano;sales;6171000
+1;c111;Rayo Vallecano;payroll;-3768451
+1;c111;Rayo Vallecano;operating;-290429
+1;c111;Rayo Vallecano;maintenance;-346149
+1;c111;Rayo Vallecano;signings;-3976000
+1;c111;Rayo Vallecano;fees;-173000
+1;c111;Rayo Vallecano;projects;-640465
+1;c111;Rayo Vallecano;coach;-17000
+1;c111;Rayo Vallecano;catering37;302103
+1;c111;Rayo Vallecano;event9;-217363
+1;c111;Rayo Vallecano;licence9;-2000
+1;c111;Rayo Vallecano;merch9;103306
+1;c111;Rayo Vallecano;goods9;-46758
+1;c111;Rayo Vallecano;coach21;-326166
+1;c111;Rayo Vallecano;sponsor20;469000
+1;c111;Rayo Vallecano;staff20;-50000
+1;c111;Rayo Vallecano;bonus;-255000
+1;c111;Rayo Vallecano;term20;-1239000
+1;c112;Sevilla;income;3142064
+1;c112;Sevilla;merit;781000
+1;c112;Sevilla;transition;400000
+1;c112;Sevilla;prizes;120000
+1;c112;Sevilla;gate;2077226
+1;c112;Sevilla;sales;2083000
+1;c112;Sevilla;payroll;-4240323
+1;c112;Sevilla;operating;-265488
+1;c112;Sevilla;maintenance;-363444
+1;c112;Sevilla;fees;-204000
+1;c112;Sevilla;projects;-45000
+1;c112;Sevilla;catering37;604545
+1;c112;Sevilla;event9;-577248
+1;c112;Sevilla;licence9;-2000
+1;c112;Sevilla;merch9;237162
+1;c112;Sevilla;goods9;-111898
+1;c112;Sevilla;coach21;-304000
+1;c112;Sevilla;sponsor20;493000
+1;c112;Sevilla;staff20;-44000
+1;c113;Alavés;income;2984930
+1;c113;Alavés;merit;195000
+1;c113;Alavés;prizes;390000
+1;c113;Alavés;gate;1651606
+1;c113;Alavés;sales;1063000
+1;c113;Alavés;payroll;-3995993
+1;c113;Alavés;operating;-241611
+1;c113;Alavés;maintenance;-289797
+1;c113;Alavés;signings;-3902000
+1;c113;Alavés;fees;-242000
+1;c113;Alavés;projects;-121555
+1;c113;Alavés;coach;-9000
+1;c113;Alavés;catering37;483127
+1;c113;Alavés;event9;-481901
+1;c113;Alavés;licence9;-2000
+1;c113;Alavés;merch9;207550
+1;c113;Alavés;goods9;-109041
+1;c113;Alavés;coach21;-260013
+1;c113;Alavés;sponsor20;387000
+1;c113;Alavés;staff20;-46000
+1;c113;Alavés;bonus;-192000
+1;c114;Osasuna;income;2757140
+1;c114;Osasuna;merit;488000
+1;c114;Osasuna;prizes;120000
+1;c114;Osasuna;gate;1576940
+1;c114;Osasuna;sales;5092000
+1;c114;Osasuna;payroll;-3631839
+1;c114;Osasuna;operating;-231367
+1;c114;Osasuna;maintenance;-195915
+1;c114;Osasuna;signings;-1466000
+1;c114;Osasuna;fees;-74000
+1;c114;Osasuna;projects;-61930
+1;c114;Osasuna;catering37;191596
+1;c114;Osasuna;event9;-323705
+1;c114;Osasuna;licence9;-2000
+1;c114;Osasuna;merch9;173768
+1;c114;Osasuna;goods9;-72226
+1;c114;Osasuna;coach21;-211000
+1;c114;Osasuna;sponsor20;477677
+1;c114;Osasuna;staff20;-41000
+1;c114;Osasuna;term20;-1826000
+1;c115;Espanyol;income;2717356
+1;c115;Espanyol;merit;683000
+1;c115;Espanyol;transition;385000
+1;c115;Espanyol;prizes;120000
+1;c115;Espanyol;gate;1703217
+1;c115;Espanyol;sales;30000
+1;c115;Espanyol;payroll;-3534327
+1;c115;Espanyol;operating;-242136
+1;c115;Espanyol;maintenance;-258124
+1;c115;Espanyol;signings;-1224000
+1;c115;Espanyol;fees;-153000
+1;c115;Espanyol;projects;-72940
+1;c115;Espanyol;catering37;340444
+1;c115;Espanyol;event9;-474422
+1;c115;Espanyol;licence9;-2000
+1;c115;Espanyol;merch9;186571
+1;c115;Espanyol;goods9;-89154
+1;c115;Espanyol;coach21;-65487
+1;c115;Espanyol;sponsor20;419000
+1;c115;Espanyol;staff20;-38000
+1;c115;Espanyol;bonus;-347000
+1;c116;Mallorca;income;2841766
+1;c116;Mallorca;merit;391000
+1;c116;Mallorca;gate;1225199
+1;c116;Mallorca;sales;103000
+1;c116;Mallorca;payroll;-3292710
+1;c116;Mallorca;operating;-234244
+1;c116;Mallorca;maintenance;-237501
+1;c116;Mallorca;signings;-276000
+1;c116;Mallorca;fees;-105000
+1;c116;Mallorca;projects;-105150
+1;c116;Mallorca;catering37;242713
+1;c116;Mallorca;event9;-319649
+1;c116;Mallorca;licence9;-2000
+1;c116;Mallorca;merch9;116343
+1;c116;Mallorca;goods9;-50055
+1;c116;Mallorca;coach21;-200000
+1;c116;Mallorca;sponsor20;511122
+1;c116;Mallorca;staff20;-40000
+1;c116;Mallorca;bonus;-52000
+1;c117;Girona;income;2490562
+1;c117;Girona;merit;293000
+1;c117;Girona;gate;950299
+1;c117;Girona;sales;305000
+1;c117;Girona;payroll;-3091333
+1;c117;Girona;operating;-208396
+1;c117;Girona;maintenance;-117719
+1;c117;Girona;signings;-837000
+1;c117;Girona;fees;-91000
+1;c117;Girona;projects;-65290
+1;c117;Girona;catering37;155720
+1;c117;Girona;event9;-201462
+1;c117;Girona;licence9;-2000
+1;c117;Girona;merch9;84945
+1;c117;Girona;goods9;-38447
+1;c117;Girona;coach21;-236000
+1;c117;Girona;sponsor20;522604
+1;c117;Girona;staff20;-43000
+1;c117;Girona;term20;418000
+1;c118;Levante;income;2236010
+1;c118;Levante;merit;187000
+1;c118;Levante;prizes;120000
+1;c118;Levante;gate;1315366
+1;c118;Levante;sales;115000
+1;c118;Levante;payroll;-2647069
+1;c118;Levante;operating;-225058
+1;c118;Levante;maintenance;-235716
+1;c118;Levante;signings;-1244000
+1;c118;Levante;fees;-57000
+1;c118;Levante;projects;-37000
+1;c118;Levante;catering37;375739
+1;c118;Levante;event9;-380776
+1;c118;Levante;licence9;-2000
+1;c118;Levante;merch9;166672
+1;c118;Levante;goods9;-88687
+1;c118;Levante;coach21;-151000
+1;c118;Levante;sponsor20;243000
+1;c118;Levante;staff20;-31000
+1;c118;Levante;bonus;-47000
+1;c119;Elche;income;2177064
+1;c119;Elche;merit;374000
+1;c119;Elche;prizes;870000
+1;c119;Elche;gate;1824609
+1;c119;Elche;payroll;-3108007
+1;c119;Elche;operating;-211396
+1;c119;Elche;maintenance;-222455
+1;c119;Elche;fees;-252000
+1;c119;Elche;projects;-74960
+1;c119;Elche;coach;-6000
+1;c119;Elche;catering37;249855
+1;c119;Elche;event9;-460994
+1;c119;Elche;licence9;-2000
+1;c119;Elche;merch9;259066
+1;c119;Elche;goods9;-129533
+1;c119;Elche;coach21;-147987
+1;c119;Elche;sponsor20;276000
+1;c119;Elche;staff20;-32000
+1;c119;Elche;bonus;-72000
+1;c120;Getafe;income;1944762
+1;c120;Getafe;merit;499000
+1;c120;Getafe;transition;112000
+1;c120;Getafe;gate;706992
+1;c120;Getafe;sales;5446000
+1;c120;Getafe;payroll;-2983365
+1;c120;Getafe;operating;-184130
+1;c120;Getafe;maintenance;-112183
+1;c120;Getafe;signings;-1391000
+1;c120;Getafe;fees;-266000
+1;c120;Getafe;projects;-37020
+1;c120;Getafe;catering37;83543
+1;c120;Getafe;event9;-127080
+1;c120;Getafe;licence9;-2000
+1;c120;Getafe;merch9;77500
+1;c120;Getafe;goods9;-31800
+1;c120;Getafe;coach21;-242000
+1;c120;Getafe;sponsor20;435303
+1;c120;Getafe;staff20;-32000
+1;c120;Getafe;bonus;-287000
+1;c121;Almería;income;1999917
+1;c121;Almería;merit;437000
+1;c121;Almería;prizes;120000
+1;c121;Almería;gate;928282
+1;c121;Almería;sales;782000
+1;c121;Almería;payroll;-2518743
+1;c121;Almería;operating;-194130
+1;c121;Almería;maintenance;-197077
+1;c121;Almería;fees;-52000
+1;c121;Almería;projects;-65485
+1;c121;Almería;catering37;274345
+1;c121;Almería;event9;-245426
+1;c121;Almería;licence9;-2000
+1;c121;Almería;merch9;111704
+1;c121;Almería;goods9;-49927
+1;c121;Almería;coach21;-154000
+1;c121;Almería;sponsor20;368000
+1;c121;Almería;staff20;-30000
+1;c122;Racing Santander;income;1951298
+1;c122;Racing Santander;merit;250000
+1;c122;Racing Santander;gate;1284470
+1;c122;Racing Santander;sales;4267000
+1;c122;Racing Santander;payroll;-2837444
+1;c122;Racing Santander;operating;-198970
+1;c122;Racing Santander;maintenance;-325012
+1;c122;Racing Santander;signings;-2581000
+1;c122;Racing Santander;fees;-76000
+1;c122;Racing Santander;projects;-41430
+1;c122;Racing Santander;catering37;334952
+1;c122;Racing Santander;event9;-303761
+1;c122;Racing Santander;licence9;-2000
+1;c122;Racing Santander;merch9;123396
+1;c122;Racing Santander;goods9;-51289
+1;c122;Racing Santander;coach21;-148000
+1;c122;Racing Santander;sponsor20;422431
+1;c122;Racing Santander;staff20;-30000
+1;c122;Racing Santander;term20;-1023000
+1;c123;Las Palmas;income;1728934
+1;c123;Las Palmas;merit;312000
+1;c123;Las Palmas;prizes;120000
+1;c123;Las Palmas;gate;1008780
+1;c123;Las Palmas;sales;135000
+1;c123;Las Palmas;payroll;-2504001
+1;c123;Las Palmas;operating;-183900
+1;c123;Las Palmas;maintenance;-226583
+1;c123;Las Palmas;fees;-97000
+1;c123;Las Palmas;projects;-49465
+1;c123;Las Palmas;catering37;198639
+1;c123;Las Palmas;event9;-274521
+1;c123;Las Palmas;licence9;-2000
+1;c123;Las Palmas;merch9;118007
+1;c123;Las Palmas;goods9;-56391
+1;c123;Las Palmas;coach21;-134000
+1;c123;Las Palmas;sponsor20;250000
+1;c123;Las Palmas;staff20;-27000
+1;c124;Eibar;income;1486176
+1;c124;Eibar;merit;62000
+1;c124;Eibar;transition;64000
+1;c124;Eibar;gate;387173
+1;c124;Eibar;sales;630000
+1;c124;Eibar;payroll;-1580830
+1;c124;Eibar;operating;-150898
+1;c124;Eibar;maintenance;-108235
+1;c124;Eibar;interest;-168
+1;c124;Eibar;signings;-538000
+1;c124;Eibar;fees;-13000
+1;c124;Eibar;projects;-33000
+1;c124;Eibar;catering37;81478
+1;c124;Eibar;event9;-104077
+1;c124;Eibar;licence9;-2000
+1;c124;Eibar;merch9;47487
+1;c124;Eibar;goods9;-24053
+1;c124;Eibar;coach21;-123000
+1;c124;Eibar;sponsor20;255574
+1;c124;Eibar;staff20;-25000
+1;c125;Real Oviedo;income;1535888
+1;c125;Real Oviedo;merit;125000
+1;c125;Real Oviedo;gate;961792
+1;c125;Real Oviedo;sales;997000
+1;c125;Real Oviedo;payroll;-1547979
+1;c125;Real Oviedo;operating;-168467
+1;c125;Real Oviedo;maintenance;-196005
+1;c125;Real Oviedo;signings;-1311000
+1;c125;Real Oviedo;fees;-46000
+1;c125;Real Oviedo;projects;-33860
+1;c125;Real Oviedo;catering37;105704
+1;c125;Real Oviedo;event9;-250410
+1;c125;Real Oviedo;licence9;-2000
+1;c125;Real Oviedo;merch9;143078
+1;c125;Real Oviedo;goods9;-71539
+1;c125;Real Oviedo;coach21;-123000
+1;c125;Real Oviedo;sponsor20;201000
+1;c125;Real Oviedo;staff20;-25000
+1;c125;Real Oviedo;term20;174000
+1;c126;Granada;income;1161298
+1;c126;Granada;merit;257000
+1;c126;Granada;transition;97000
+1;c126;Granada;prizes;120000
+1;c126;Granada;gate;887607
+1;c126;Granada;sales;207000
+1;c126;Granada;payroll;-1467412
+1;c126;Granada;operating;-131348
+1;c126;Granada;maintenance;-149176
+1;c126;Granada;fees;-81000
+1;c126;Granada;projects;-48790
+1;c126;Granada;catering37;203556
+1;c126;Granada;event9;-290748
+1;c126;Granada;licence9;-2000
+1;c126;Granada;merch9;124870
+1;c126;Granada;goods9;-59671
+1;c126;Granada;coach21;-82000
+1;c126;Granada;sponsor20;168000
+1;c126;Granada;staff20;-16000
+1;c127;Málaga;income;1153656
+1;c127;Málaga;merit;161000
+1;c127;Málaga;gate;705964
+1;c127;Málaga;sales;2906824
+1;c127;Málaga;payroll;-1698358
+1;c127;Málaga;operating;-147932
+1;c127;Málaga;maintenance;-154453
+1;c127;Málaga;signings;-1527000
+1;c127;Málaga;fees;-131000
+1;c127;Málaga;projects;-50810
+1;c127;Málaga;coach;-3000
+1;c127;Málaga;catering37;79726
+1;c127;Málaga;event9;-216979
+1;c127;Málaga;licence9;-2000
+1;c127;Málaga;merch9;106568
+1;c127;Málaga;goods9;-44296
+1;c127;Málaga;coach21;-79000
+1;c127;Málaga;sponsor20;186000
+1;c127;Málaga;staff20;-16000
+1;c127;Málaga;bonus;-24000
+1;c127;Málaga;term20;121000
+1;c128;Leganés;income;1109856
+1;c128;Leganés;merit;225000
+1;c128;Leganés;gate;612962
+1;c128;Leganés;sales;224000
+1;c128;Leganés;payroll;-1433084
+1;c128;Leganés;operating;-130183
+1;c128;Leganés;maintenance;-147945
+1;c128;Leganés;interest;-97
+1;c128;Leganés;fees;-47979
+1;c128;Leganés;projects;-30730
+1;c128;Leganés;catering37;81715
+1;c128;Leganés;event9;-161048
+1;c128;Leganés;licence9;-2000
+1;c128;Leganés;merch9;94520
+1;c128;Leganés;goods9;-39816
+1;c128;Leganés;coach21;-54000
+1;c128;Leganés;sponsor20;207610
+1;c128;Leganés;staff20;-16000
+1;c128;Leganés;bonus;-94000
+1;c129;Sporting Gijón;income;1108440
+1;c129;Sporting Gijón;merit;64000
+1;c129;Sporting Gijón;prizes;870000
+1;c129;Sporting Gijón;gate;743590
+1;c129;Sporting Gijón;sales;637000
+1;c129;Sporting Gijón;payroll;-1514346
+1;c129;Sporting Gijón;operating;-139183
+1;c129;Sporting Gijón;maintenance;-158511
+1;c129;Sporting Gijón;signings;-1178000
+1;c129;Sporting Gijón;fees;-34000
+1;c129;Sporting Gijón;projects;-36395
+1;c129;Sporting Gijón;coach;-3000
+1;c129;Sporting Gijón;catering37;154416
+1;c129;Sporting Gijón;event9;-226365
+1;c129;Sporting Gijón;licence9;-2000
+1;c129;Sporting Gijón;merch9;99996
+1;c129;Sporting Gijón;goods9;-50650
+1;c129;Sporting Gijón;coach21;-82000
+1;c129;Sporting Gijón;sponsor20;121000
+1;c129;Sporting Gijón;staff20;-16000
+1;c130;Valladolid;income;888415
+1;c130;Valladolid;merit;128000
+1;c130;Valladolid;prizes;420000
+1;c130;Valladolid;gate;728518
+1;c130;Valladolid;payroll;-1333722
+1;c130;Valladolid;operating;-117717
+1;c130;Valladolid;maintenance;-118174
+1;c130;Valladolid;signings;-810824
+1;c130;Valladolid;fees;-50000
+1;c130;Valladolid;projects;-43455
+1;c130;Valladolid;coach;-3000
+1;c130;Valladolid;catering37;62594
+1;c130;Valladolid;event9;-210615
+1;c130;Valladolid;licence9;-2000
+1;c130;Valladolid;merch9;123028
+1;c130;Valladolid;goods9;-59574
+1;c130;Valladolid;coach21;-36514
+1;c130;Valladolid;sponsor20;101000
+1;c130;Valladolid;staff20;-14000
+1;c131;Cádiz;income;990693
+1;c131;Cádiz;merit;96000
+1;c131;Cádiz;gate;505421
+1;c131;Cádiz;sales;312000
+1;c131;Cádiz;payroll;-991236
+1;c131;Cádiz;operating;-120886
+1;c131;Cádiz;maintenance;-109466
+1;c131;Cádiz;signings;-403000
+1;c131;Cádiz;fees;-58000
+1;c131;Cádiz;projects;-43440
+1;c131;Cádiz;catering37;46780
+1;c131;Cádiz;event9;-136181
+1;c131;Cádiz;licence9;-2000
+1;c131;Cádiz;merch9;81277
+1;c131;Cádiz;goods9;-39356
+1;c131;Cádiz;coach21;-72000
+1;c131;Cádiz;sponsor20;103000
+1;c131;Cádiz;staff20;-14000
+1;c131;Cádiz;term20;-156000
+1;c132;Tenerife;income;997676
+1;c132;Tenerife;merit;193000
+1;c132;Tenerife;gate;450416
+1;c132;Tenerife;payroll;-992766
+1;c132;Tenerife;operating;-125548
+1;c132;Tenerife;maintenance;-111500
+1;c132;Tenerife;signings;-933000
+1;c132;Tenerife;fees;-37000
+1;c132;Tenerife;projects;-40000
+1;c132;Tenerife;catering37;53765
+1;c132;Tenerife;event9;-119511
+1;c132;Tenerife;licence9;-2000
+1;c132;Tenerife;merch9;72884
+1;c132;Tenerife;goods9;-32988
+1;c132;Tenerife;coach21;-74000
+1;c132;Tenerife;sponsor20;156000
+1;c132;Tenerife;staff20;-14000
+1;c132;Tenerife;bonus;-14000
+1;c133;Mirandés;income;842450
+1;c133;Mirandés;merit;32000
+1;c133;Mirandés;transition;45000
+1;c133;Mirandés;prizes;30000
+1;c133;Mirandés;gate;403620
+1;c133;Mirandés;liquidation;172000
+1;c133;Mirandés;payroll;-1092621
+1;c133;Mirandés;operating;-91865
+1;c133;Mirandés;maintenance;-47809
+1;c133;Mirandés;interest;-1240
+1;c133;Mirandés;fees;-19000
+1;c133;Mirandés;projects;-16000
+1;c133;Mirandés;coach;-2000
+1;c133;Mirandés;catering37;72031
+1;c133;Mirandés;event9;-97962
+1;c133;Mirandés;licence9;-2000
+1;c133;Mirandés;merch9;44136
+1;c133;Mirandés;goods9;-20239
+1;c133;Mirandés;coach21;-42050
+1;c133;Mirandés;sponsor20;175394
+1;c133;Mirandés;staff20;-12000
+1;c134;Huesca;income;636045
+1;c134;Huesca;transition;61000
+1;c134;Huesca;gate;51144
+1;c134;Huesca;sales;279000
+1;c134;Huesca;payroll;-901446
+1;c134;Huesca;operating;-13080
+1;c134;Huesca;maintenance;-49622
+1;c134;Huesca;fees;-37000
+1;c134;Huesca;projects;-47480
+1;c134;Huesca;coach;-1000
+1;c134;Huesca;catering37;5129
+1;c134;Huesca;event9;-19125
+1;c134;Huesca;licence9;-2000
+1;c134;Huesca;merch9;9852
+1;c134;Huesca;goods9;-5058
+1;c134;Huesca;coach21;-36120
+1;c134;Huesca;sponsor20;63000
+1;c134;Huesca;staff20;-7000
+1;c134;Huesca;bonus;-3000
+1;c134;Huesca;term20;-50000
+1;c135;Zaragoza;income;598668
+1;c135;Zaragoza;gate;70334
+1;c135;Zaragoza;payroll;-591465
+1;c135;Zaragoza;operating;-13038
+1;c135;Zaragoza;maintenance;-70861
+1;c135;Zaragoza;fees;-18000
+1;c135;Zaragoza;projects;-32000
+1;c135;Zaragoza;catering37;6994
+1;c135;Zaragoza;event9;-28508
+1;c135;Zaragoza;licence9;-2000
+1;c135;Zaragoza;merch9;12996
+1;c135;Zaragoza;goods9;-6210
+1;c135;Zaragoza;coach21;-28000
+1;c135;Zaragoza;sponsor20;65000
+1;c135;Zaragoza;staff20;-6000
+1;c136;Inter;income;11170847
+1;c136;Inter;merit;1312000
+1;c136;Inter;prizes;1620000
+1;c136;Inter;gate;8324451
+1;c136;Inter;sales;6128000
+1;c136;Inter;payroll;-13714252
+1;c136;Inter;operating;-647167
+1;c136;Inter;maintenance;-1075940
+1;c136;Inter;signings;-5054000
+1;c136;Inter;fees;-563000
+1;c136;Inter;projects;-241820
+1;c136;Inter;coach;-25000
+1;c136;Inter;catering37;2785903
+1;c136;Inter;event9;-2599840
+1;c136;Inter;licence9;-2000
+1;c136;Inter;merch9;830981
+1;c136;Inter;goods9;-436573
+1;c136;Inter;coach21;-678178
+1;c136;Inter;sponsor20;1316000
+1;c136;Inter;staff20;-143000
+1;c136;Inter;bonus;-390000
+1;c136;Inter;term20;-537000
+1;c137;Roma;income;9051663
+1;c137;Roma;merit;1575000
+1;c137;Roma;prizes;2700000
+1;c137;Roma;gate;4652303
+1;c137;Roma;sales;23465000
+1;c137;Roma;payroll;-10480026
+1;c137;Roma;operating;-539457
+1;c137;Roma;maintenance;-676345
+1;c137;Roma;signings;-10557000
+1;c137;Roma;fees;-510000
+1;c137;Roma;projects;-218080
+1;c137;Roma;catering37;1538624
+1;c137;Roma;event9;-1310404
+1;c137;Roma;licence9;-2000
+1;c137;Roma;merch9;463198
+1;c137;Roma;goods9;-228736
+1;c137;Roma;coach21;-928000
+1;c137;Roma;sponsor20;1271000
+1;c137;Roma;staff20;-144000
+1;c137;Roma;term20;-6757000
+1;c138;AC Milan;income;7532112
+1;c138;AC Milan;merit;262000
+1;c138;AC Milan;transition;462000
+1;c138;AC Milan;prizes;390000
+1;c138;AC Milan;gate;3751452
+1;c138;AC Milan;sales;2078000
+1;c138;AC Milan;liquidation;299000
+1;c138;AC Milan;payroll;-8650737
+1;c138;AC Milan;operating;-482172
+1;c138;AC Milan;maintenance;-728050
+1;c138;AC Milan;interest;-2046
+1;c138;AC Milan;signings;-353000
+1;c138;AC Milan;fees;-398000
+1;c138;AC Milan;projects;-69610
+1;c138;AC Milan;coach;-35000
+1;c138;AC Milan;catering37;1010707
+1;c138;AC Milan;event9;-1013307
+1;c138;AC Milan;licence9;-2000
+1;c138;AC Milan;merch9;298103
+1;c138;AC Milan;goods9;-122323
+1;c138;AC Milan;coach21;-488460
+1;c138;AC Milan;sponsor20;1588000
+1;c138;AC Milan;staff20;-107000
+1;c138;AC Milan;term20;176000
+1;c139;Juventus;income;7465696
+1;c139;Juventus;merit;1837000
+1;c139;Juventus;gate;3514358
+1;c139;Juventus;sales;1761000
+1;c139;Juventus;payroll;-7744144
+1;c139;Juventus;operating;-475488
+1;c139;Juventus;maintenance;-610687
+1;c139;Juventus;signings;-1248000
+1;c139;Juventus;fees;-91000
+1;c139;Juventus;projects;-1066220
+1;c139;Juventus;catering37;820884
+1;c139;Juventus;event9;-810168
+1;c139;Juventus;licence9;-2000
+1;c139;Juventus;merch9;255437
+1;c139;Juventus;goods9;-104817
+1;c139;Juventus;coach21;-679000
+1;c139;Juventus;sponsor20;1624594
+1;c139;Juventus;staff20;-114000
+1;c140;Napoli;income;7263046
+1;c140;Napoli;merit;525000
+1;c140;Napoli;transition;462000
+1;c140;Napoli;prizes;120000
+1;c140;Napoli;gate;3552842
+1;c140;Napoli;sales;3590000
+1;c140;Napoli;payroll;-7562683
+1;c140;Napoli;operating;-491488
+1;c140;Napoli;maintenance;-623026
+1;c140;Napoli;fees;-308000
+1;c140;Napoli;projects;-164665
+1;c140;Napoli;catering37;947432
+1;c140;Napoli;event9;-1124609
+1;c140;Napoli;licence9;-2000
+1;c140;Napoli;merch9;347716
+1;c140;Napoli;goods9;-173858
+1;c140;Napoli;coach21;-678000
+1;c140;Napoli;sponsor20;1037000
+1;c140;Napoli;staff20;-127000
+1;c141;Como;income;6991984
+1;c141;Como;merit;787000
+1;c141;Como;gate;1158577
+1;c141;Como;sales;10493000
+1;c141;Como;payroll;-7004446
+1;c141;Como;operating;-450980
+1;c141;Como;maintenance;-456274
+1;c141;Como;signings;-9638000
+1;c141;Como;fees;-275000
+1;c141;Como;projects;-185560
+1;c141;Como;catering37;270843
+1;c141;Como;event9;-180037
+1;c141;Como;licence9;-2000
+1;c141;Como;merch9;89614
+1;c141;Como;goods9;-41768
+1;c141;Como;coach21;-568000
+1;c141;Como;sponsor20;1630288
+1;c141;Como;staff20;-111000
+1;c141;Como;bonus;-120000
+1;c141;Como;term20;4819000
+1;c142;Lazio;income;6840458
+1;c142;Lazio;merit;2099000
+1;c142;Lazio;prizes;390000
+1;c142;Lazio;gate;2823312
+1;c142;Lazio;sales;1285000
+1;c142;Lazio;payroll;-8889907
+1;c142;Lazio;operating;-471342
+1;c142;Lazio;maintenance;-619792
+1;c142;Lazio;signings;-1309000
+1;c142;Lazio;fees;-284000
+1;c142;Lazio;projects;-169775
+1;c142;Lazio;catering37;795474
+1;c142;Lazio;event9;-829255
+1;c142;Lazio;licence9;-2000
+1;c142;Lazio;merch9;301702
+1;c142;Lazio;goods9;-158505
+1;c142;Lazio;coach21;-806000
+1;c142;Lazio;sponsor20;860000
+1;c142;Lazio;staff20;-118000
+1;c142;Lazio;bonus;-643000
+1;c142;Lazio;term20;400000
+1;c143;Atalanta;income;6334479
+1;c143;Atalanta;merit;1050000
+1;c143;Atalanta;prizes;120000
+1;c143;Atalanta;gate;1905216
+1;c143;Atalanta;sales;6702000
+1;c143;Atalanta;payroll;-7716286
+1;c143;Atalanta;operating;-408009
+1;c143;Atalanta;maintenance;-543805
+1;c143;Atalanta;signings;-5195000
+1;c143;Atalanta;fees;-123000
+1;c143;Atalanta;projects;-54675
+1;c143;Atalanta;catering37;621265
+1;c143;Atalanta;event9;-397666
+1;c143;Atalanta;licence9;-2000
+1;c143;Atalanta;merch9;185380
+1;c143;Atalanta;goods9;-88586
+1;c143;Atalanta;coach21;-576000
+1;c143;Atalanta;sponsor20;929000
+1;c143;Atalanta;staff20;-98000
+1;c143;Atalanta;bonus;-167000
+1;c144;Bologna;income;3712310
+1;c144;Bologna;merit;629000
+1;c144;Bologna;transition;570000
+1;c144;Bologna;prizes;390000
+1;c144;Bologna;gate;2534990
+1;c144;Bologna;sales;9238000
+1;c144;Bologna;payroll;-4953554
+1;c144;Bologna;operating;-334016
+1;c144;Bologna;maintenance;-501682
+1;c144;Bologna;signings;-6022000
+1;c144;Bologna;fees;-210000
+1;c144;Bologna;projects;-102105
+1;c144;Bologna;catering37;829222
+1;c144;Bologna;event9;-692356
+1;c144;Bologna;licence9;-2000
+1;c144;Bologna;merch9;282148
+1;c144;Bologna;goods9;-139330
+1;c144;Bologna;coach21;-355000
+1;c144;Bologna;sponsor20;476000
+1;c144;Bologna;staff20;-49000
+1;c144;Bologna;bonus;-165000
+1;c145;Fiorentina;income;2977032
+1;c145;Fiorentina;merit;472000
+1;c145;Fiorentina;gate;1384015
+1;c145;Fiorentina;sales;7030000
+1;c145;Fiorentina;payroll;-3989764
+1;c145;Fiorentina;operating;-274162
+1;c145;Fiorentina;maintenance;-513984
+1;c145;Fiorentina;signings;-8059000
+1;c145;Fiorentina;fees;-128000
+1;c145;Fiorentina;projects;-576880
+1;c145;Fiorentina;catering37;372559
+1;c145;Fiorentina;event9;-334466
+1;c145;Fiorentina;licence9;-2000
+1;c145;Fiorentina;merch9;138721
+1;c145;Fiorentina;goods9;-66290
+1;c145;Fiorentina;coach21;-248000
+1;c145;Fiorentina;sponsor20;586992
+1;c145;Fiorentina;staff20;-47000
+1;c146;Torino;income;2332640
+1;c146;Torino;merit;79000
+1;c146;Torino;transition;95000
+1;c146;Torino;gate;1517640
+1;c146;Torino;sales;4375000
+1;c146;Torino;payroll;-2676473
+1;c146;Torino;operating;-224058
+1;c146;Torino;maintenance;-237585
+1;c146;Torino;signings;-4179000
+1;c146;Torino;fees;-117000
+1;c146;Torino;projects;-560000
+1;c146;Torino;coach;-7000
+1;c146;Torino;catering37;188843
+1;c146;Torino;event9;-375935
+1;c146;Torino;licence9;-2000
+1;c146;Torino;merch9;176391
+1;c146;Torino;goods9;-72381
+1;c146;Torino;coach21;-273568
+1;c146;Torino;sponsor20;431897
+1;c146;Torino;staff20;-37000
+1;c147;Genoa;income;2419284
+1;c147;Genoa;merit;236000
+1;c147;Genoa;prizes;870000
+1;c147;Genoa;gate;1565763
+1;c147;Genoa;payroll;-3216670
+1;c147;Genoa;operating;-244943
+1;c147;Genoa;maintenance;-231793
+1;c147;Genoa;signings;-2563000
+1;c147;Genoa;fees;-100000
+1;c147;Genoa;projects;-30860
+1;c147;Genoa;coach;-8000
+1;c147;Genoa;catering37;315956
+1;c147;Genoa;event9;-410562
+1;c147;Genoa;licence9;-2000
+1;c147;Genoa;merch9;160825
+1;c147;Genoa;goods9;-72791
+1;c147;Genoa;coach21;-292309
+1;c147;Genoa;sponsor20;389000
+1;c147;Genoa;staff20;-38000
+1;c147;Genoa;term20;906000
+1;c148;Udinese;income;2018180
+1;c148;Udinese;merit;315000
+1;c148;Udinese;gate;931312
+1;c148;Udinese;sales;3973000
+1;c148;Udinese;payroll;-2258711
+1;c148;Udinese;operating;-189308
+1;c148;Udinese;maintenance;-192134
+1;c148;Udinese;interest;-251
+1;c148;Udinese;signings;-383000
+1;c148;Udinese;fees;-49000
+1;c148;Udinese;projects;-45000
+1;c148;Udinese;catering37;133507
+1;c148;Udinese;event9;-257964
+1;c148;Udinese;licence9;-2000
+1;c148;Udinese;merch9;152845
+1;c148;Udinese;goods9;-81330
+1;c148;Udinese;coach21;-141000
+1;c148;Udinese;sponsor20;255000
+1;c148;Udinese;staff20;-31000
+1;c148;Udinese;term20;-1977000
+1;c149;Cagliari;income;2155588
+1;c149;Cagliari;merit;550000
+1;c149;Cagliari;transition;428000
+1;c149;Cagliari;prizes;390000
+1;c149;Cagliari;gate;1075896
+1;c149;Cagliari;sales;2723000
+1;c149;Cagliari;payroll;-1720103
+1;c149;Cagliari;operating;-196970
+1;c149;Cagliari;maintenance;-267893
+1;c149;Cagliari;signings;-1951000
+1;c149;Cagliari;fees;-81000
+1;c149;Cagliari;projects;-569930
+1;c149;Cagliari;coach;-6000
+1;c149;Cagliari;catering37;288628
+1;c149;Cagliari;event9;-288627
+1;c149;Cagliari;licence9;-2000
+1;c149;Cagliari;merch9;141944
+1;c149;Cagliari;goods9;-75530
+1;c149;Cagliari;coach21;-153500
+1;c149;Cagliari;sponsor20;290000
+1;c149;Cagliari;staff20;-33000
+1;c149;Cagliari;bonus;-72000
+1;c149;Cagliari;term20;-506000
+1;c150;Frosinone;income;2108208
+1;c150;Frosinone;merit;393000
+1;c150;Frosinone;gate;1257374
+1;c150;Frosinone;sales;2999000
+1;c150;Frosinone;payroll;-2728682
+1;c150;Frosinone;operating;-187262
+1;c150;Frosinone;maintenance;-158731
+1;c150;Frosinone;signings;-3301000
+1;c150;Frosinone;fees;-49000
+1;c150;Frosinone;projects;-49860
+1;c150;Frosinone;catering37;147700
+1;c150;Frosinone;event9;-244269
+1;c150;Frosinone;licence9;-2000
+1;c150;Frosinone;merch9;135966
+1;c150;Frosinone;goods9;-58497
+1;c150;Frosinone;coach21;-159000
+1;c150;Frosinone;sponsor20;415577
+1;c150;Frosinone;staff20;-32000
+1;c150;Frosinone;term20;-1499000
+1;c151;Parma;income;2050175
+1;c151;Parma;merit;157000
+1;c151;Parma;transition;66000
+1;c151;Parma;gate;1270119
+1;c151;Parma;sales;645000
+1;c151;Parma;payroll;-2482517
+1;c151;Parma;operating;-188131
+1;c151;Parma;maintenance;-274018
+1;c151;Parma;signings;-1081000
+1;c151;Parma;fees;-99000
+1;c151;Parma;projects;-66500
+1;c151;Parma;catering37;362147
+1;c151;Parma;event9;-369131
+1;c151;Parma;licence9;-2000
+1;c151;Parma;merch9;157876
+1;c151;Parma;goods9;-81052
+1;c151;Parma;coach21;-147000
+1;c151;Parma;sponsor20;257000
+1;c151;Parma;staff20;-30000
+1;c151;Parma;bonus;-93000
+1;c152;Sassuolo;income;1611526
+1;c152;Sassuolo;merit;316000
+1;c152;Sassuolo;transition;99000
+1;c152;Sassuolo;gate;1147329
+1;c152;Sassuolo;sales;487000
+1;c152;Sassuolo;payroll;-1898040
+1;c152;Sassuolo;operating;-171131
+1;c152;Sassuolo;maintenance;-233802
+1;c152;Sassuolo;interest;-29
+1;c152;Sassuolo;fees;-71000
+1;c152;Sassuolo;projects;-35930
+1;c152;Sassuolo;catering37;253298
+1;c152;Sassuolo;event9;-335386
+1;c152;Sassuolo;licence9;-2000
+1;c152;Sassuolo;merch9;140610
+1;c152;Sassuolo;goods9;-71222
+1;c152;Sassuolo;coach21;-112000
+1;c152;Sassuolo;sponsor20;187000
+1;c152;Sassuolo;staff20;-23000
+1;c152;Sassuolo;finance20;-3999
+1;c152;Sassuolo;bonus;-173000
+1;c152;Sassuolo;principal20;55000
+1;c153;Lecce;income;1426616
+1;c153;Lecce;merit;225000
+1;c153;Lecce;gate;912308
+1;c153;Lecce;sales;353000
+1;c153;Lecce;payroll;-2074312
+1;c153;Lecce;operating;-166006
+1;c153;Lecce;maintenance;-184541
+1;c153;Lecce;signings;-336000
+1;c153;Lecce;fees;-32000
+1;c153;Lecce;projects;-45930
+1;c153;Lecce;catering37;93493
+1;c153;Lecce;event9;-243351
+1;c153;Lecce;licence9;-2000
+1;c153;Lecce;merch9;135974
+1;c153;Lecce;goods9;-65841
+1;c153;Lecce;coach21;-121000
+1;c153;Lecce;sponsor20;165000
+1;c153;Lecce;staff20;-23000
+1;c153;Lecce;term20;-176000
+1;c154;Venezia;income;1426801
+1;c154;Venezia;merit;271000
+1;c154;Venezia;prizes;870000
+1;c154;Venezia;gate;1055853
+1;c154;Venezia;sales;1033000
+1;c154;Venezia;payroll;-1851910
+1;c154;Venezia;operating;-152113
+1;c154;Venezia;maintenance;-112260
+1;c154;Venezia;signings;-2117000
+1;c154;Venezia;fees;-109000
+1;c154;Venezia;projects;-40000
+1;c154;Venezia;catering37;134366
+1;c154;Venezia;event9;-211033
+1;c154;Venezia;licence9;-2000
+1;c154;Venezia;merch9;139867
+1;c154;Venezia;goods9;-63305
+1;c154;Venezia;coach21;-107000
+1;c154;Venezia;sponsor20;298465
+1;c154;Venezia;staff20;-21000
+1;c155;Monza;income;1515730
+1;c155;Monza;merit;361000
+1;c155;Monza;transition;99000
+1;c155;Monza;prizes;120000
+1;c155;Monza;gate;1142564
+1;c155;Monza;sales;182000
+1;c155;Monza;payroll;-2499172
+1;c155;Monza;operating;-154882
+1;c155;Monza;maintenance;-144503
+1;c155;Monza;fees;-292000
+1;c155;Monza;projects;-48000
+1;c155;Monza;catering37;248893
+1;c155;Monza;event9;-318537
+1;c155;Monza;licence9;-2000
+1;c155;Monza;merch9;140298
+1;c155;Monza;goods9;-67044
+1;c155;Monza;coach21;-153000
+1;c155;Monza;sponsor20;267680
+1;c155;Monza;staff20;-21000
+1;c155;Monza;bonus;-8000
+1;c156;Palermo;income;1446180
+1;c156;Palermo;merit;90000
+1;c156;Palermo;gate;979978
+1;c156;Palermo;sales;999000
+1;c156;Palermo;payroll;-1522251
+1;c156;Palermo;operating;-153594
+1;c156;Palermo;maintenance;-186333
+1;c156;Palermo;signings;-1217000
+1;c156;Palermo;fees;-110000
+1;c156;Palermo;projects;-40395
+1;c156;Palermo;catering37;266968
+1;c156;Palermo;event9;-308388
+1;c156;Palermo;licence9;-2000
+1;c156;Palermo;merch9;134134
+1;c156;Palermo;goods9;-71373
+1;c156;Palermo;coach21;-103000
+1;c156;Palermo;sponsor20;157000
+1;c156;Palermo;staff20;-20000
+1;c156;Palermo;bonus;-22000
+1;c157;Cremonese;income;1343469
+1;c157;Cremonese;merit;135000
+1;c157;Cremonese;gate;951045
+1;c157;Cremonese;sales;204000
+1;c157;Cremonese;payroll;-1868718
+1;c157;Cremonese;operating;-146163
+1;c157;Cremonese;maintenance;-145490
+1;c157;Cremonese;signings;-1464000
+1;c157;Cremonese;fees;-69000
+1;c157;Cremonese;projects;-52185
+1;c157;Cremonese;catering37;121202
+1;c157;Cremonese;event9;-198079
+1;c157;Cremonese;licence9;-2000
+1;c157;Cremonese;merch9;115960
+1;c157;Cremonese;goods9;-50539
+1;c157;Cremonese;coach21;-98000
+1;c157;Cremonese;sponsor20;248000
+1;c157;Cremonese;staff20;-19000
+1;c157;Cremonese;bonus;-50000
+1;c158;Verona;income;1306875
+1;c158;Verona;merit;180000
+1;c158;Verona;gate;719912
+1;c158;Verona;sales;1239000
+1;c158;Verona;payroll;-1653290
+1;c158;Verona;operating;-149368
+1;c158;Verona;maintenance;-183888
+1;c158;Verona;signings;-536000
+1;c158;Verona;fees;-79000
+1;c158;Verona;projects;-49185
+1;c158;Verona;catering37;103483
+1;c158;Verona;event9;-170946
+1;c158;Verona;licence9;-2000
+1;c158;Verona;merch9;100716
+1;c158;Verona;goods9;-43331
+1;c158;Verona;coach21;-103000
+1;c158;Verona;sponsor20;180000
+1;c158;Verona;staff20;-19000
+1;c159;Pisa;income;1213060
+1;c159;Pisa;merit;45000
+1;c159;Pisa;transition;59000
+1;c159;Pisa;prizes;120000
+1;c159;Pisa;gate;591988
+1;c159;Pisa;sales;1505000
+1;c159;Pisa;payroll;-1416944
+1;c159;Pisa;operating;-137614
+1;c159;Pisa;maintenance;-126696
+1;c159;Pisa;signings;-803000
+1;c159;Pisa;fees;-57000
+1;c159;Pisa;projects;-37000
+1;c159;Pisa;catering37;96945
+1;c159;Pisa;event9;-141122
+1;c159;Pisa;licence9;-2000
+1;c159;Pisa;merch9;95172
+1;c159;Pisa;goods9;-46084
+1;c159;Pisa;coach21;-100000
+1;c159;Pisa;sponsor20;189000
+1;c159;Pisa;staff20;-20000
+1;c159;Pisa;bonus;-32000
+1;c160;Modena;income;809584
+1;c160;Modena;merit;125000
+1;c160;Modena;gate;529404
+1;c160;Modena;sales;441000
+1;c160;Modena;payroll;-1139035
+1;c160;Modena;operating;-111302
+1;c160;Modena;maintenance;-83098
+1;c160;Modena;fees;-42000
+1;c160;Modena;projects;-54615
+1;c160;Modena;catering37;64284
+1;c160;Modena;event9;-191663
+1;c160;Modena;licence9;-2000
+1;c160;Modena;merch9;112332
+1;c160;Modena;goods9;-60572
+1;c160;Modena;coach21;-49000
+1;c160;Modena;sponsor20;77000
+1;c160;Modena;staff20;-11000
+1;c160;Modena;term20;-220000
+1;c161;Catanzaro;income;719405
+1;c161;Catanzaro;merit;146000
+1;c161;Catanzaro;gate;494368
+1;c161;Catanzaro;payroll;-1059272
+1;c161;Catanzaro;operating;-97894
+1;c161;Catanzaro;maintenance;-76809
+1;c161;Catanzaro;signings;-426000
+1;c161;Catanzaro;fees;-14000
+1;c161;Catanzaro;projects;-41080
+1;c161;Catanzaro;catering37;40175
+1;c161;Catanzaro;event9;-133466
+1;c161;Catanzaro;licence9;-2000
+1;c161;Catanzaro;merch9;71985
+1;c161;Catanzaro;goods9;-30323
+1;c161;Catanzaro;coach21;-55000
+1;c161;Catanzaro;sponsor20;108000
+1;c161;Catanzaro;staff20;-10000
+1;c162;Empoli;income;625977
+1;c162;Empoli;merit;104000
+1;c162;Empoli;gate;370356
+1;c162;Empoli;payroll;-938975
+1;c162;Empoli;operating;-95674
+1;c162;Empoli;maintenance;-99291
+1;c162;Empoli;signings;-23000
+1;c162;Empoli;fees;-11000
+1;c162;Empoli;projects;-49890
+1;c162;Empoli;catering37;59560
+1;c162;Empoli;event9;-114971
+1;c162;Empoli;licence9;-2000
+1;c162;Empoli;merch9;68532
+1;c162;Empoli;goods9;-29485
+1;c162;Empoli;coach21;-40000
+1;c162;Empoli;sponsor20;100000
+1;c162;Empoli;staff20;-9000
+1;c163;Cesena;income;659477
+1;c163;Cesena;merit;42000
+1;c163;Cesena;transition;39000
+1;c163;Cesena;prizes;120000
+1;c163;Cesena;gate;511620
+1;c163;Cesena;sales;392000
+1;c163;Cesena;payroll;-945136
+1;c163;Cesena;operating;-97089
+1;c163;Cesena;maintenance;-98937
+1;c163;Cesena;signings;-390000
+1;c163;Cesena;fees;-72000
+1;c163;Cesena;projects;-35610
+1;c163;Cesena;catering37;53289
+1;c163;Cesena;event9;-157396
+1;c163;Cesena;licence9;-2000
+1;c163;Cesena;merch9;85706
+1;c163;Cesena;goods9;-36100
+1;c163;Cesena;coach21;-38000
+1;c163;Cesena;sponsor20;108000
+1;c163;Cesena;staff20;-9000
+1;c163;Cesena;bonus;-14000
+1;c164;Juve Stabia;income;660637
+1;c164;Juve Stabia;merit;21000
+1;c164;Juve Stabia;transition;39000
+1;c164;Juve Stabia;gate;284580
+1;c164;Juve Stabia;sales;55000
+1;c164;Juve Stabia;payroll;-916066
+1;c164;Juve Stabia;operating;-89674
+1;c164;Juve Stabia;maintenance;-64617
+1;c164;Juve Stabia;fees;-49000
+1;c164;Juve Stabia;projects;-46020
+1;c164;Juve Stabia;coach;-2000
+1;c164;Juve Stabia;catering37;46255
+1;c164;Juve Stabia;event9;-91270
+1;c164;Juve Stabia;licence9;-2000
+1;c164;Juve Stabia;merch9;59950
+1;c164;Juve Stabia;goods9;-31900
+1;c164;Juve Stabia;coach21;-54821
+1;c164;Juve Stabia;sponsor20;87000
+1;c164;Juve Stabia;staff20;-9000
+1;c165;Spezia;income;649870
+1;c165;Spezia;merit;83000
+1;c165;Spezia;prizes;120000
+1;c165;Spezia;gate;281232
+1;c165;Spezia;sales;563000
+1;c165;Spezia;payroll;-1041584
+1;c165;Spezia;operating;-86675
+1;c165;Spezia;maintenance;-60065
+1;c165;Spezia;signings;-592000
+1;c165;Spezia;fees;-43000
+1;c165;Spezia;projects;-42310
+1;c165;Spezia;coach;-1000
+1;c165;Spezia;catering37;27485
+1;c165;Spezia;event9;-89925
+1;c165;Spezia;licence9;-2000
+1;c165;Spezia;merch9;57067
+1;c165;Spezia;goods9;-30772
+1;c165;Spezia;coach21;-53000
+1;c165;Spezia;sponsor20;69000
+1;c165;Spezia;staff20;-10000
+1;c165;Spezia;bonus;-11000
+1;c165;Spezia;term20;220000
+1;c166;Sampdoria;income;595800
+1;c166;Sampdoria;merit;167000
+1;c166;Sampdoria;transition;57000
+1;c166;Sampdoria;prizes;150000
+1;c166;Sampdoria;gate;411132
+1;c166;Sampdoria;sales;1057000
+1;c166;Sampdoria;payroll;-861121
+1;c166;Sampdoria;operating;-100056
+1;c166;Sampdoria;maintenance;-145028
+1;c166;Sampdoria;interest;-493
+1;c166;Sampdoria;signings;-392000
+1;c166;Sampdoria;fees;-45000
+1;c166;Sampdoria;projects;-49430
+1;c166;Sampdoria;coach;-1000
+1;c166;Sampdoria;catering37;57511
+1;c166;Sampdoria;event9;-128393
+1;c166;Sampdoria;licence9;-2000
+1;c166;Sampdoria;merch9;88328
+1;c166;Sampdoria;goods9;-45347
+1;c166;Sampdoria;coach21;-6437
+1;c166;Sampdoria;sponsor20;58000
+1;c166;Sampdoria;staff20;-7000
+1;c166;Sampdoria;bonus;-136000
+1;c167;Bari;income;626280
+1;c167;Bari;merit;62000
+1;c167;Bari;gate;368232
+1;c167;Bari;payroll;-607636
+1;c167;Bari;operating;-114056
+1;c167;Bari;maintenance;-210698
+1;c167;Bari;signings;-166000
+1;c167;Bari;fees;-14000
+1;c167;Bari;projects;-40750
+1;c167;Bari;catering37;64339
+1;c167;Bari;event9;-111418
+1;c167;Bari;licence9;-2000
+1;c167;Bari;merch9;71266
+1;c167;Bari;goods9;-31478
+1;c167;Bari;coach21;-42000
+1;c167;Bari;sponsor20;84000
+1;c167;Bari;staff20;-9000
+1;c167;Bari;bonus;-14000
+1;c168;Carrarese;income;361332
+1;c168;Carrarese;transition;48000
+1;c168;Carrarese;gate;21636
+1;c168;Carrarese;liquidation;54000
+1;c168;Carrarese;payroll;-511145
+1;c168;Carrarese;operating;-10437
+1;c168;Carrarese;maintenance;-53903
+1;c168;Carrarese;projects;-5590
+1;c168;Carrarese;catering37;3366
+1;c168;Carrarese;event9;-6139
+1;c168;Carrarese;licence9;-2000
+1;c168;Carrarese;merch9;3274
+1;c168;Carrarese;goods9;-1607
+1;c168;Carrarese;coach21;-25000
+1;c168;Carrarese;sponsor20;44000
+1;c168;Carrarese;staff20;-5000
+1;c168;Carrarese;bonus;-14000
+1;c169;Brescia;income;264735
+1;c169;Brescia;transition;34000
+1;c169;Brescia;prizes;150000
+1;c169;Brescia;gate;42439
+1;c169;Brescia;sales;203000
+1;c169;Brescia;liquidation;692000
+1;c169;Brescia;clubEvents;-61792
+1;c169;Brescia;payroll;-383437
+1;c169;Brescia;operating;-6417
+1;c169;Brescia;maintenance;-45246
+1;c169;Brescia;interest;-300
+1;c169;Brescia;signings;-654000
+1;c169;Brescia;fees;-4000
+1;c169;Brescia;projects;-17220
+1;c169;Brescia;coach;-1000
+1;c169;Brescia;catering37;2600
+1;c169;Brescia;event9;-16687
+1;c169;Brescia;licence9;-2000
+1;c169;Brescia;merch9;9597
+1;c169;Brescia;goods9;-5247
+1;c169;Brescia;coach21;-11648
+1;c169;Brescia;sponsor20;24000
+1;c169;Brescia;staff20;-4000
+1;c169;Brescia;bonus;-10000
+1;c169;Brescia;term20;-69000
+1;c170;Paris Saint-Germain;income;23029600
+1;c170;Paris Saint-Germain;merit;851000
+1;c170;Paris Saint-Germain;gate;5735080
+1;c170;Paris Saint-Germain;sales;8214000
+1;c170;Paris Saint-Germain;payroll;-22822326
+1;c170;Paris Saint-Germain;operating;-1137700
+1;c170;Paris Saint-Germain;maintenance;-1423119
+1;c170;Paris Saint-Germain;signings;-10076000
+1;c170;Paris Saint-Germain;fees;-328000
+1;c170;Paris Saint-Germain;projects;-2598770
+1;c170;Paris Saint-Germain;catering37;1427630
+1;c170;Paris Saint-Germain;event9;-861635
+1;c170;Paris Saint-Germain;licence9;-2000
+1;c170;Paris Saint-Germain;merch9;281764
+1;c170;Paris Saint-Germain;goods9;-114192
+1;c170;Paris Saint-Germain;coach21;-1837000
+1;c170;Paris Saint-Germain;sponsor20;4682000
+1;c170;Paris Saint-Germain;staff20;-352000
+1;c171;Marseille;income;4628520
+1;c171;Marseille;merit;681000
+1;c171;Marseille;prizes;390000
+1;c171;Marseille;gate;2978719
+1;c171;Marseille;sales;1189000
+1;c171;Marseille;payroll;-5422684
+1;c171;Marseille;operating;-384724
+1;c171;Marseille;maintenance;-552287
+1;c171;Marseille;signings;-1526000
+1;c171;Marseille;fees;-115000
+1;c171;Marseille;projects;-98520
+1;c171;Marseille;catering37;580393
+1;c171;Marseille;event9;-696321
+1;c171;Marseille;licence9;-2000
+1;c171;Marseille;merch9;229221
+1;c171;Marseille;goods9;-94061
+1;c171;Marseille;coach21;-442000
+1;c171;Marseille;sponsor20;767000
+1;c171;Marseille;staff20;-80000
+1;c172;Monaco;income;4695264
+1;c172;Monaco;merit;170000
+1;c172;Monaco;transition;243000
+1;c172;Monaco;prizes;120000
+1;c172;Monaco;gate;1838720
+1;c172;Monaco;sales;468000
+1;c172;Monaco;payroll;-5673379
+1;c172;Monaco;operating;-339724
+1;c172;Monaco;maintenance;-387965
+1;c172;Monaco;fees;-437000
+1;c172;Monaco;projects;-84000
+1;c172;Monaco;coach;-15000
+1;c172;Monaco;catering37;426128
+1;c172;Monaco;event9;-316136
+1;c172;Monaco;licence9;-2000
+1;c172;Monaco;merch9;143990
+1;c172;Monaco;goods9;-65170
+1;c172;Monaco;coach21;-459313
+1;c172;Monaco;sponsor20;1088206
+1;c172;Monaco;staff20;-75000
+1;c172;Monaco;bonus;-123000
+1;c173;Lyon;income;4697466
+1;c173;Lyon;merit;1192000
+1;c173;Lyon;prizes;1620000
+1;c173;Lyon;gate;3934294
+1;c173;Lyon;sales;3214000
+1;c173;Lyon;payroll;-5571514
+1;c173;Lyon;operating;-375724
+1;c173;Lyon;maintenance;-398372
+1;c173;Lyon;fees;-172000
+1;c173;Lyon;projects;-931000
+1;c173;Lyon;catering37;709514
+1;c173;Lyon;event9;-991843
+1;c173;Lyon;licence9;-2000
+1;c173;Lyon;merch9;327019
+1;c173;Lyon;goods9;-148009
+1;c173;Lyon;coach21;-419000
+1;c173;Lyon;sponsor20;687000
+1;c173;Lyon;staff20;-72000
+1;c173;Lyon;bonus;-152000
+1;c174;Lille;income;4878789
+1;c174;Lille;merit;511000
+1;c174;Lille;prizes;2700000
+1;c174;Lille;gate;3203101
+1;c174;Lille;sales;832000
+1;c174;Lille;payroll;-7075172
+1;c174;Lille;operating;-357693
+1;c174;Lille;maintenance;-463293
+1;c174;Lille;signings;-4394000
+1;c174;Lille;fees;-270000
+1;c174;Lille;projects;-172000
+1;c174;Lille;coach;-15000
+1;c174;Lille;catering37;738746
+1;c174;Lille;event9;-783203
+1;c174;Lille;licence9;-2000
+1;c174;Lille;merch9;285187
+1;c174;Lille;goods9;-129077
+1;c174;Lille;coach21;-519000
+1;c174;Lille;sponsor20;685000
+1;c174;Lille;staff20;-77000
+1;c174;Lille;bonus;-247000
+1;c175;Lens;income;4076080
+1;c175;Lens;merit;340000
+1;c175;Lens;transition;212000
+1;c175;Lens;prizes;120000
+1;c175;Lens;gate;2684460
+1;c175;Lens;sales;1112000
+1;c175;Lens;payroll;-3381317
+1;c175;Lens;operating;-313106
+1;c175;Lens;maintenance;-395062
+1;c175;Lens;signings;-5537000
+1;c175;Lens;fees;-171000
+1;c175;Lens;projects;-43000
+1;c175;Lens;catering37;622028
+1;c175;Lens;event9;-712374
+1;c175;Lens;licence9;-2000
+1;c175;Lens;merch9;253211
+1;c175;Lens;goods9;-114605
+1;c175;Lens;coach21;-286000
+1;c175;Lens;sponsor20;654000
+1;c175;Lens;staff20;-60000
+1;c176;Rennes;income;3760597
+1;c176;Rennes;merit;1021000
+1;c176;Rennes;prizes;870000
+1;c176;Rennes;gate;2466560
+1;c176;Rennes;sales;102000
+1;c176;Rennes;payroll;-4006407
+1;c176;Rennes;operating;-295783
+1;c176;Rennes;maintenance;-408128
+1;c176;Rennes;fees;-223000
+1;c176;Rennes;projects;-84500
+1;c176;Rennes;catering37;658199
+1;c176;Rennes;event9;-576595
+1;c176;Rennes;licence9;-2000
+1;c176;Rennes;merch9;245033
+1;c176;Rennes;goods9;-115612
+1;c176;Rennes;coach21;-401000
+1;c176;Rennes;sponsor20;694000
+1;c176;Rennes;staff20;-65000
+1;c176;Rennes;bonus;-326000
+1;c177;Strasbourg;income;3963686
+1;c177;Strasbourg;merit;1362000
+1;c177;Strasbourg;prizes;390000
+1;c177;Strasbourg;gate;2279096
+1;c177;Strasbourg;sales;4626000
+1;c177;Strasbourg;payroll;-4491949
+1;c177;Strasbourg;operating;-298901
+1;c177;Strasbourg;maintenance;-394653
+1;c177;Strasbourg;signings;-7556000
+1;c177;Strasbourg;fees;-163000
+1;c177;Strasbourg;projects;-525000
+1;c177;Strasbourg;catering37;563651
+1;c177;Strasbourg;event9;-570842
+1;c177;Strasbourg;licence9;-2000
+1;c177;Strasbourg;merch9;222271
+1;c177;Strasbourg;goods9;-100601
+1;c177;Strasbourg;coach21;-480000
+1;c177;Strasbourg;sponsor20;708260
+1;c177;Strasbourg;staff20;-66000
+1;c177;Strasbourg;bonus;-212000
+1;c177;Strasbourg;term20;3521000
+1;c178;Brest;income;2212174
+1;c178;Brest;merit;253000
+1;c178;Brest;prizes;120000
+1;c178;Brest;gate;847776
+1;c178;Brest;liquidation;693000
+1;c178;Brest;payroll;-2702481
+1;c178;Brest;operating;-207461
+1;c178;Brest;maintenance;-113007
+1;c178;Brest;interest;-5197
+1;c178;Brest;catering37;197598
+1;c178;Brest;event9;-241645
+1;c178;Brest;licence9;-2000
+1;c178;Brest;merch9;107987
+1;c178;Brest;goods9;-57461
+1;c178;Brest;sponsor20;292000
+1;c178;Brest;staff20;-31000
+1;c178;Brest;bonus;-12000
+1;c179;Nice;income;2266345
+1;c179;Nice;merit;317000
+1;c179;Nice;prizes;120000
+1;c179;Nice;gate;1305085
+1;c179;Nice;sales;920000
+1;c179;Nice;payroll;-2930424
+1;c179;Nice;operating;-216396
+1;c179;Nice;maintenance;-255254
+1;c179;Nice;signings;-17000
+1;c179;Nice;fees;-277000
+1;c179;Nice;projects;-58000
+1;c179;Nice;catering37;372314
+1;c179;Nice;event9;-388155
+1;c179;Nice;licence9;-2000
+1;c179;Nice;merch9;165372
+1;c179;Nice;goods9;-83764
+1;c179;Nice;coach21;-177000
+1;c179;Nice;sponsor20;257000
+1;c179;Nice;staff20;-34000
+1;c180;Toulouse;income;2170585
+1;c180;Toulouse;merit;507000
+1;c180;Toulouse;transition;284000
+1;c180;Toulouse;prizes;120000
+1;c180;Toulouse;gate;1646117
+1;c180;Toulouse;sales;508000
+1;c180;Toulouse;payroll;-2888754
+1;c180;Toulouse;operating;-217058
+1;c180;Toulouse;maintenance;-220379
+1;c180;Toulouse;signings;-1102000
+1;c180;Toulouse;fees;-117000
+1;c180;Toulouse;projects;-52395
+1;c180;Toulouse;catering37;313042
+1;c180;Toulouse;event9;-423811
+1;c180;Toulouse;licence9;-2000
+1;c180;Toulouse;merch9;160245
+1;c180;Toulouse;goods9;-69840
+1;c180;Toulouse;coach21;-254000
+1;c180;Toulouse;sponsor20;340000
+1;c180;Toulouse;staff20;-34000
+1;c181;Paris FC;income;2248080
+1;c181;Paris FC;merit;380000
+1;c181;Paris FC;prizes;120000
+1;c181;Paris FC;gate;1307474
+1;c181;Paris FC;sales;1750000
+1;c181;Paris FC;payroll;-2397380
+1;c181;Paris FC;operating;-219058
+1;c181;Paris FC;maintenance;-262276
+1;c181;Paris FC;fees;-217000
+1;c181;Paris FC;projects;-64000
+1;c181;Paris FC;catering37;303690
+1;c181;Paris FC;event9;-320141
+1;c181;Paris FC;licence9;-2000
+1;c181;Paris FC;merch9;128085
+1;c181;Paris FC;goods9;-55108
+1;c181;Paris FC;coach21;-152000
+1;c181;Paris FC;sponsor20;412000
+1;c181;Paris FC;staff20;-30000
+1;c181;Paris FC;bonus;-35000
+1;c181;Paris FC;term20;-418000
+1;c182;Lorient;income;1975786
+1;c182;Lorient;merit;190000
+1;c182;Lorient;gate;997266
+1;c182;Lorient;sales;502000
+1;c182;Lorient;payroll;-2765997
+1;c182;Lorient;operating;-179308
+1;c182;Lorient;maintenance;-162654
+1;c182;Lorient;signings;-1476000
+1;c182;Lorient;fees;-175000
+1;c182;Lorient;projects;-84150
+1;c182;Lorient;catering37;215001
+1;c182;Lorient;event9;-244308
+1;c182;Lorient;licence9;-2000
+1;c182;Lorient;merch9;104779
+1;c182;Lorient;goods9;-50070
+1;c182;Lorient;coach21;-155000
+1;c182;Lorient;sponsor20;362883
+1;c182;Lorient;staff20;-30000
+1;c183;Auxerre;income;1828920
+1;c183;Auxerre;merit;63000
+1;c183;Auxerre;transition;79000
+1;c183;Auxerre;gate;969160
+1;c183;Auxerre;sales;793000
+1;c183;Auxerre;payroll;-1967242
+1;c183;Auxerre;operating;-174131
+1;c183;Auxerre;maintenance;-184975
+1;c183;Auxerre;signings;-6000
+1;c183;Auxerre;fees;-141000
+1;c183;Auxerre;projects;-38290
+1;c183;Auxerre;catering37;183508
+1;c183;Auxerre;event9;-224008
+1;c183;Auxerre;licence9;-2000
+1;c183;Auxerre;merch9;88641
+1;c183;Auxerre;goods9;-38137
+1;c183;Auxerre;coach21;-151000
+1;c183;Auxerre;sponsor20;381086
+1;c183;Auxerre;staff20;-29000
+1;c183;Auxerre;bonus;-216000
+1;c184;Reims;income;1436336
+1;c184;Reims;merit;127000
+1;c184;Reims;transition;64000
+1;c184;Reims;gate;797586
+1;c184;Reims;sales;2576132
+1;c184;Reims;payroll;-2075827
+1;c184;Reims;operating;-150163
+1;c184;Reims;maintenance;-119601
+1;c184;Reims;signings;-1181000
+1;c184;Reims;fees;-108000
+1;c184;Reims;projects;-34765
+1;c184;Reims;catering37;78985
+1;c184;Reims;event9;-202257
+1;c184;Reims;licence9;-2000
+1;c184;Reims;merch9;108555
+1;c184;Reims;goods9;-47310
+1;c184;Reims;coach21;-126000
+1;c184;Reims;sponsor20;247000
+1;c184;Reims;staff20;-25000
+1;c184;Reims;term20;-810000
+1;c185;Saint-Étienne;income;1553112
+1;c185;Saint-Étienne;merit;443000
+1;c185;Saint-Étienne;transition;249000
+1;c185;Saint-Étienne;gate;1000824
+1;c185;Saint-Étienne;payroll;-1602226
+1;c185;Saint-Étienne;operating;-169163
+1;c185;Saint-Étienne;maintenance;-182255
+1;c185;Saint-Étienne;fees;-67000
+1;c185;Saint-Étienne;projects;-44000
+1;c185;Saint-Étienne;coach;-9000
+1;c185;Saint-Étienne;catering37;116850
+1;c185;Saint-Étienne;event9;-325076
+1;c185;Saint-Étienne;licence9;-2000
+1;c185;Saint-Étienne;merch9;177468
+1;c185;Saint-Étienne;goods9;-91110
+1;c185;Saint-Étienne;coach21;-55565
+1;c185;Saint-Étienne;sponsor20;176000
+1;c185;Saint-Étienne;staff20;-25000
+1;c185;Saint-Étienne;bonus;-104000
+1;c186;Troyes;income;1043608
+1;c186;Troyes;merit;261000
+1;c186;Troyes;transition;87000
+1;c186;Troyes;gate;619914
+1;c186;Troyes;sales;1834000
+1;c186;Troyes;payroll;-1837291
+1;c186;Troyes;operating;-141163
+1;c186;Troyes;maintenance;-145020
+1;c186;Troyes;signings;-1092000
+1;c186;Troyes;fees;-52000
+1;c186;Troyes;projects;-60480
+1;c186;Troyes;catering37;71156
+1;c186;Troyes;event9;-143667
+1;c186;Troyes;licence9;-2000
+1;c186;Troyes;merch9;89570
+1;c186;Troyes;goods9;-40034
+1;c186;Troyes;coach21;-117000
+1;c186;Troyes;sponsor20;165000
+1;c186;Troyes;staff20;-16000
+1;c186;Troyes;bonus;-76000
+1;c186;Troyes;term20;-629000
+1;c187;Nantes;income;1163800
+1;c187;Nantes;merit;130000
+1;c187;Nantes;gate;750516
+1;c187;Nantes;sales;1919000
+1;c187;Nantes;payroll;-1293323
+1;c187;Nantes;operating;-146614
+1;c187;Nantes;maintenance;-234490
+1;c187;Nantes;signings;-2007000
+1;c187;Nantes;fees;-31000
+1;c187;Nantes;projects;-24395
+1;c187;Nantes;catering37;85948
+1;c187;Nantes;event9;-178701
+1;c187;Nantes;licence9;-2000
+1;c187;Nantes;merch9;97908
+1;c187;Nantes;goods9;-40695
+1;c187;Nantes;coach21;-65000
+1;c187;Nantes;sponsor20;191000
+1;c187;Nantes;staff20;-17000
+1;c187;Nantes;term20;998000
+1;c188;Le Havre;income;1162176
+1;c188;Le Havre;merit;196000
+1;c188;Le Havre;gate;731973
+1;c188;Le Havre;sales;911000
+1;c188;Le Havre;payroll;-1263928
+1;c188;Le Havre;operating;-146614
+1;c188;Le Havre;maintenance;-167240
+1;c188;Le Havre;fees;-49000
+1;c188;Le Havre;projects;-33000
+1;c188;Le Havre;catering37;125724
+1;c188;Le Havre;event9;-226959
+1;c188;Le Havre;licence9;-2000
+1;c188;Le Havre;merch9;140553
+1;c188;Le Havre;goods9;-71193
+1;c188;Le Havre;coach21;-87000
+1;c188;Le Havre;sponsor20;135000
+1;c188;Le Havre;staff20;-16000
+1;c188;Le Havre;bonus;-28000
+1;c189;Montpellier;income;1098504
+1;c189;Montpellier;merit;228000
+1;c189;Montpellier;transition;79000
+1;c189;Montpellier;gate;658762
+1;c189;Montpellier;sales;1396000
+1;c189;Montpellier;payroll;-1288364
+1;c189;Montpellier;operating;-127694
+1;c189;Montpellier;maintenance;-148078
+1;c189;Montpellier;signings;-1547000
+1;c189;Montpellier;fees;-40000
+1;c189;Montpellier;projects;-47580
+1;c189;Montpellier;catering37;75762
+1;c189;Montpellier;event9;-192935
+1;c189;Montpellier;licence9;-2000
+1;c189;Montpellier;merch9;115932
+1;c189;Montpellier;goods9;-58722
+1;c189;Montpellier;coach21;-82000
+1;c189;Montpellier;sponsor20;121000
+1;c189;Montpellier;staff20;-14000
+1;c189;Montpellier;bonus;-1000
+1;c189;Montpellier;term20;530000
+1;c190;Metz;income;1115958
+1;c190;Metz;merit;163000
+1;c190;Metz;gate;601962
+1;c190;Metz;payroll;-1134216
+1;c190;Metz;operating;-138509
+1;c190;Metz;maintenance;-183029
+1;c190;Metz;fees;-50000
+1;c190;Metz;projects;-40000
+1;c190;Metz;catering37;84932
+1;c190;Metz;event9;-176621
+1;c190;Metz;licence9;-2000
+1;c190;Metz;merch9;106653
+1;c190;Metz;goods9;-50965
+1;c190;Metz;coach21;-79000
+1;c190;Metz;sponsor20;147000
+1;c190;Metz;staff20;-15000
+1;c190;Metz;bonus;-15000
+1;c191;Annecy;income;945365
+1;c191;Annecy;merit;33000
+1;c191;Annecy;transition;32000
+1;c191;Annecy;prizes;120000
+1;c191;Annecy;gate;548735
+1;c191;Annecy;sales;709000
+1;c191;Annecy;payroll;-1313367
+1;c191;Annecy;operating;-102595
+1;c191;Annecy;maintenance;-85590
+1;c191;Annecy;signings;-365000
+1;c191;Annecy;fees;-72000
+1;c191;Annecy;projects;-40360
+1;c191;Annecy;coach;-3000
+1;c191;Annecy;catering37;84395
+1;c191;Annecy;event9;-148195
+1;c191;Annecy;licence9;-2000
+1;c191;Annecy;merch9;91910
+1;c191;Annecy;goods9;-41598
+1;c191;Annecy;coach21;-89870
+1;c191;Annecy;sponsor20;135000
+1;c191;Annecy;staff20;-13000
+1;c191;Annecy;bonus;-14000
+1;c191;Annecy;term20;-300000
+1;c192;Rodez;income;793818
+1;c192;Rodez;merit;65000
+1;c192;Rodez;transition;28000
+1;c192;Rodez;prizes;390000
+1;c192;Rodez;gate;477966
+1;c192;Rodez;payroll;-1098941
+1;c192;Rodez;operating;-97894
+1;c192;Rodez;maintenance;-76945
+1;c192;Rodez;signings;-461000
+1;c192;Rodez;fees;-66000
+1;c192;Rodez;projects;-44710
+1;c192;Rodez;catering37;55777
+1;c192;Rodez;event9;-103999
+1;c192;Rodez;licence9;-2000
+1;c192;Rodez;merch9;67669
+1;c192;Rodez;goods9;-30627
+1;c192;Rodez;coach21;-58000
+1;c192;Rodez;sponsor20;181762
+1;c192;Rodez;staff20;-12000
+1;c192;Rodez;bonus;-44000
+1;c193;Dunkerque;income;797020
+1;c193;Dunkerque;merit;98000
+1;c193;Dunkerque;gate;245185
+1;c193;Dunkerque;sales;1407000
+1;c193;Dunkerque;payroll;-1395581
+1;c193;Dunkerque;operating;-99556
+1;c193;Dunkerque;maintenance;-67759
+1;c193;Dunkerque;signings;-754000
+1;c193;Dunkerque;fees;-66000
+1;c193;Dunkerque;projects;-45940
+1;c193;Dunkerque;coach;-2000
+1;c193;Dunkerque;catering37;31422
+1;c193;Dunkerque;event9;-63855
+1;c193;Dunkerque;licence9;-2000
+1;c193;Dunkerque;merch9;43917
+1;c193;Dunkerque;goods9;-22245
+1;c193;Dunkerque;coach21;-73987
+1;c193;Dunkerque;sponsor20;123000
+1;c193;Dunkerque;staff20;-13000
+1;c193;Dunkerque;bonus;-19000
+1;c194;Bordeaux;income;645587
+1;c194;Bordeaux;merit;37000
+1;c194;Bordeaux;prizes;120000
+1;c194;Bordeaux;gate;391270
+1;c194;Bordeaux;sales;149000
+1;c194;Bordeaux;payroll;-669965
+1;c194;Bordeaux;operating;-108089
+1;c194;Bordeaux;maintenance;-146221
+1;c194;Bordeaux;fees;-31000
+1;c194;Bordeaux;projects;-40410
+1;c194;Bordeaux;catering37;34606
+1;c194;Bordeaux;event9;-126721
+1;c194;Bordeaux;licence9;-2000
+1;c194;Bordeaux;merch9;71155
+1;c194;Bordeaux;goods9;-34002
+1;c194;Bordeaux;coach21;-34000
+1;c194;Bordeaux;sponsor20;80000
+1;c194;Bordeaux;staff20;-8000
+1;c194;Bordeaux;bonus;-17000
+1;c195;Guingamp;income;606604
+1;c195;Guingamp;merit;56000
+1;c195;Guingamp;prizes;30000
+1;c195;Guingamp;gate;471420
+1;c195;Guingamp;payroll;-758722
+1;c195;Guingamp;operating;-98258
+1;c195;Guingamp;maintenance;-103759
+1;c195;Guingamp;fees;-24000
+1;c195;Guingamp;projects;-40790
+1;c195;Guingamp;catering37;66284
+1;c195;Guingamp;event9;-146507
+1;c195;Guingamp;licence9;-2000
+1;c195;Guingamp;merch9;94383
+1;c195;Guingamp;goods9;-47807
+1;c195;Guingamp;coach21;-47000
+1;c195;Guingamp;sponsor20;73000
+1;c195;Guingamp;staff20;-9000
+1;c195;Guingamp;bonus;-1000
+1;c196;Dijon;income;653335
+1;c196;Dijon;merit;75000
+1;c196;Dijon;prizes;390000
+1;c196;Dijon;gate;379712
+1;c196;Dijon;sales;148000
+1;c196;Dijon;payroll;-811196
+1;c196;Dijon;operating;-85675
+1;c196;Dijon;maintenance;-95130
+1;c196;Dijon;signings;-521000
+1;c196;Dijon;fees;-38000
+1;c196;Dijon;projects;-32375
+1;c196;Dijon;catering37;65494
+1;c196;Dijon;event9;-115071
+1;c196;Dijon;licence9;-2000
+1;c196;Dijon;merch9;76428
+1;c196;Dijon;goods9;-35045
+1;c196;Dijon;coach21;-42000
+1;c196;Dijon;sponsor20;93000
+1;c196;Dijon;staff20;-9000
+1;c197;Pau;income;561140
+1;c197;Pau;merit;150000
+1;c197;Pau;transition;37000
+1;c197;Pau;prizes;870000
+1;c197;Pau;gate;274081
+1;c197;Pau;sales;277000
+1;c197;Pau;payroll;-826300
+1;c197;Pau;operating;-80675
+1;c197;Pau;maintenance;-51508
+1;c197;Pau;signings;-484000
+1;c197;Pau;fees;-64000
+1;c197;Pau;projects;-42150
+1;c197;Pau;catering37;21879
+1;c197;Pau;event9;-66819
+1;c197;Pau;licence9;-2000
+1;c197;Pau;merch9;44423
+1;c197;Pau;goods9;-20647
+1;c197;Pau;coach21;-67000
+1;c197;Pau;sponsor20;114663
+1;c197;Pau;staff20;-9000
+1;c197;Pau;bonus;-20000
+1;c198;Clermont;income;590403
+1;c198;Clermont;merit;131000
+1;c198;Clermont;transition;33000
+1;c198;Clermont;gate;321486
+1;c198;Clermont;sales;200000
+1;c198;Clermont;liquidation;140000
+1;c198;Clermont;payroll;-874436
+1;c198;Clermont;operating;-73817
+1;c198;Clermont;maintenance;-48078
+1;c198;Clermont;interest;-190
+1;c198;Clermont;fees;-12000
+1;c198;Clermont;catering37;32502
+1;c198;Clermont;event9;-96015
+1;c198;Clermont;licence9;-2000
+1;c198;Clermont;merch9;57080
+1;c198;Clermont;goods9;-24878
+1;c198;Clermont;coach21;-27000
+1;c198;Clermont;sponsor20;89000
+1;c198;Clermont;staff20;-8000
+1;c198;Clermont;bonus;-51000
+1;c199;Grenoble;income;613288
+1;c199;Grenoble;merit;19000
+1;c199;Grenoble;transition;29000
+1;c199;Grenoble;gate;349656
+1;c199;Grenoble;payroll;-513198
+1;c199;Grenoble;operating;-90302
+1;c199;Grenoble;maintenance;-127744
+1;c199;Grenoble;fees;-103000
+1;c199;Grenoble;projects;-32000
+1;c199;Grenoble;catering37;44015
+1;c199;Grenoble;event9;-110405
+1;c199;Grenoble;licence9;-2000
+1;c199;Grenoble;merch9;64618
+1;c199;Grenoble;goods9;-29629
+1;c199;Grenoble;coach21;-38000
+1;c199;Grenoble;sponsor20;76000
+1;c199;Grenoble;staff20;-8000
+1;c200;Laval;income;534524
+1;c200;Laval;merit;93000
+1;c200;Laval;gate;326976
+1;c200;Laval;sales;166000
+1;c200;Laval;payroll;-762484
+1;c200;Laval;operating;-89056
+1;c200;Laval;maintenance;-110232
+1;c200;Laval;fees;-83000
+1;c200;Laval;projects;-28300
+1;c200;Laval;catering37;43569
+1;c200;Laval;event9;-97702
+1;c200;Laval;licence9;-2000
+1;c200;Laval;merch9;58095
+1;c200;Laval;goods9;-24471
+1;c200;Laval;coach21;-44000
+1;c200;Laval;sponsor20;94000
+1;c200;Laval;staff20;-8000
+1;c201;Amiens;income;524876
+1;c201;Amiens;merit;112000
+1;c201;Amiens;prizes;30000
+1;c201;Amiens;gate;380100
+1;c201;Amiens;payroll;-660936
+1;c201;Amiens;operating;-74526
+1;c201;Amiens;maintenance;-42708
+1;c201;Amiens;signings;-138000
+1;c201;Amiens;fees;-24000
+1;c201;Amiens;projects;-40000
+1;c201;Amiens;coach;-2000
+1;c201;Amiens;catering37;22051
+1;c201;Amiens;event9;-121502
+1;c201;Amiens;licence9;-2000
+1;c201;Amiens;merch9;66801
+1;c201;Amiens;goods9;-29505
+1;c201;Amiens;coach21;-11833
+1;c201;Amiens;sponsor20;78000
+1;c201;Amiens;staff20;-8000
+1;c202;Bastia;income;393228
+1;c202;Bastia;transition;35000
+1;c202;Bastia;gate;31316
+1;c202;Bastia;payroll;-321739
+1;c202;Bastia;operating;-11068
+1;c202;Bastia;maintenance;-50907
+1;c202;Bastia;fees;-14000
+1;c202;Bastia;projects;-40000
+1;c202;Bastia;catering37;2299
+1;c202;Bastia;event9;-11556
+1;c202;Bastia;licence9;-2000
+1;c202;Bastia;merch9;7010
+1;c202;Bastia;goods9;-3780
+1;c202;Bastia;coach21;-23000
+1;c202;Bastia;sponsor20;28000
+1;c202;Bastia;staff20;-4000
+1;c202;Bastia;bonus;-14000
+1;c203;Caen;income;334465
+1;c203;Caen;gate;36073
+1;c203;Caen;payroll;-355420
+1;c203;Caen;operating;-9508
+1;c203;Caen;maintenance;-55768
+1;c203;Caen;fees;-18000
+1;c203;Caen;projects;-24410
+1;c203;Caen;catering37;4368
+1;c203;Caen;event9;-13664
+1;c203;Caen;licence9;-2000
+1;c203;Caen;merch9;8605
+1;c203;Caen;goods9;-4640
+1;c203;Caen;coach21;-19000
+1;c203;Caen;sponsor20;29000
+1;c203;Caen;staff20;-4000
+1;c204;Union SG;income;4916360
+1;c204;Union SG;merit;479000
+1;c204;Union SG;prizes;390000
+1;c204;Union SG;gate;693500
+1;c204;Union SG;payroll;-5278676
+1;c204;Union SG;operating;-371342
+1;c204;Union SG;maintenance;-459448
+1;c204;Union SG;fees;-180000
+1;c204;Union SG;projects;-102800
+1;c204;Union SG;catering37;252862
+1;c204;Union SG;event9;-137276
+1;c204;Union SG;licence9;-2000
+1;c204;Union SG;merch9;77557
+1;c204;Union SG;goods9;-40746
+1;c204;Union SG;coach21;-395000
+1;c204;Union SG;sponsor20;629000
+1;c204;Union SG;staff20;-77000
+1;c204;Union SG;bonus;-121000
+1;c205;Club Brugge;income;4774354
+1;c205;Club Brugge;merit;240000
+1;c205;Club Brugge;prizes;390000
+1;c205;Club Brugge;gate;3113898
+1;c205;Club Brugge;sales;683000
+1;c205;Club Brugge;payroll;-6896783
+1;c205;Club Brugge;operating;-374040
+1;c205;Club Brugge;maintenance;-662143
+1;c205;Club Brugge;signings;-298000
+1;c205;Club Brugge;fees;-458000
+1;c205;Club Brugge;projects;-104000
+1;c205;Club Brugge;coach;-26000
+1;c205;Club Brugge;catering37;889840
+1;c205;Club Brugge;event9;-589849
+1;c205;Club Brugge;licence9;-2000
+1;c205;Club Brugge;merch9;214716
+1;c205;Club Brugge;goods9;-88106
+1;c205;Club Brugge;coach21;-189609
+1;c205;Club Brugge;sponsor20;1010802
+1;c205;Club Brugge;staff20;-66000
+1;c206;Anderlecht;income;2354298
+1;c206;Anderlecht;merit;319000
+1;c206;Anderlecht;prizes;1620000
+1;c206;Anderlecht;gate;1662870
+1;c206;Anderlecht;sales;34000
+1;c206;Anderlecht;payroll;-2737250
+1;c206;Anderlecht;operating;-225027
+1;c206;Anderlecht;maintenance;-268784
+1;c206;Anderlecht;signings;-2649000
+1;c206;Anderlecht;fees;-225000
+1;c206;Anderlecht;projects;-47430
+1;c206;Anderlecht;catering37;227859
+1;c206;Anderlecht;event9;-391484
+1;c206;Anderlecht;licence9;-2000
+1;c206;Anderlecht;merch9;204933
+1;c206;Anderlecht;goods9;-88169
+1;c206;Anderlecht;coach21;-189000
+1;c206;Anderlecht;sponsor20;431000
+1;c206;Anderlecht;staff20;-37000
+1;c206;Anderlecht;bonus;-285000
+1;c207;Genk;income;2379161
+1;c207;Genk;merit;80000
+1;c207;Genk;transition;133000
+1;c207;Genk;prizes;120000
+1;c207;Genk;gate;1427707
+1;c207;Genk;sales;506000
+1;c207;Genk;payroll;-2798946
+1;c207;Genk;operating;-238350
+1;c207;Genk;maintenance;-259370
+1;c207;Genk;signings;-1087000
+1;c207;Genk;fees;-93000
+1;c207;Genk;projects;-44000
+1;c207;Genk;coach;-7000
+1;c207;Genk;catering37;297161
+1;c207;Genk;event9;-349712
+1;c207;Genk;licence9;-2000
+1;c207;Genk;merch9;133903
+1;c207;Genk;goods9;-60605
+1;c207;Genk;coach21;-221422
+1;c207;Genk;sponsor20;395000
+1;c207;Genk;staff20;-38000
+1;c207;Genk;bonus;-80000
+1;c208;Gent;income;2028297
+1;c208;Gent;merit;559000
+1;c208;Gent;prizes;120000
+1;c208;Gent;gate;1287094
+1;c208;Gent;sales;2201000
+1;c208;Gent;payroll;-2138449
+1;c208;Gent;operating;-199562
+1;c208;Gent;maintenance;-311796
+1;c208;Gent;signings;-2306000
+1;c208;Gent;fees;-146000
+1;c208;Gent;projects;-42500
+1;c208;Gent;catering37;246328
+1;c208;Gent;event9;-314807
+1;c208;Gent;licence9;-2000
+1;c208;Gent;merch9;121296
+1;c208;Gent;goods9;-52187
+1;c208;Gent;coach21;-182000
+1;c208;Gent;sponsor20;444112
+1;c208;Gent;staff20;-31000
+1;c208;Gent;bonus;-110000
+1;c208;Gent;term20;515000
+1;c209;Charleroi;income;1776774
+1;c209;Charleroi;merit;399000
+1;c209;Charleroi;gate;826392
+1;c209;Charleroi;sales;1034000
+1;c209;Charleroi;payroll;-2487053
+1;c209;Charleroi;operating;-171113
+1;c209;Charleroi;maintenance;-158842
+1;c209;Charleroi;signings;-1149000
+1;c209;Charleroi;fees;-37000
+1;c209;Charleroi;projects;-44860
+1;c209;Charleroi;catering37;174982
+1;c209;Charleroi;event9;-193015
+1;c209;Charleroi;licence9;-2000
+1;c209;Charleroi;merch9;88010
+1;c209;Charleroi;goods9;-40356
+1;c209;Charleroi;coach21;-159000
+1;c209;Charleroi;sponsor20;351830
+1;c209;Charleroi;staff20;-30000
+1;c210;Sint-Truiden;income;1819200
+1;c210;Sint-Truiden;merit;639000
+1;c210;Sint-Truiden;prizes;120000
+1;c210;Sint-Truiden;gate;686086
+1;c210;Sint-Truiden;sales;1058000
+1;c210;Sint-Truiden;payroll;-2189332
+1;c210;Sint-Truiden;operating;-162544
+1;c210;Sint-Truiden;maintenance;-113109
+1;c210;Sint-Truiden;signings;-1561000
+1;c210;Sint-Truiden;fees;-258000
+1;c210;Sint-Truiden;projects;-48820
+1;c210;Sint-Truiden;catering37;80550
+1;c210;Sint-Truiden;event9;-177565
+1;c210;Sint-Truiden;licence9;-2000
+1;c210;Sint-Truiden;merch9;112508
+1;c210;Sint-Truiden;goods9;-59866
+1;c210;Sint-Truiden;coach21;-188000
+1;c210;Sint-Truiden;sponsor20;236000
+1;c210;Sint-Truiden;staff20;-28000
+1;c210;Sint-Truiden;term20;508000
+1;c211;Antwerp;income;1510412
+1;c211;Antwerp;merit;160000
+1;c211;Antwerp;transition;89000
+1;c211;Antwerp;prizes;120000
+1;c211;Antwerp;gate;1243388
+1;c211;Antwerp;payroll;-2104925
+1;c211;Antwerp;operating;-145952
+1;c211;Antwerp;maintenance;-105790
+1;c211;Antwerp;signings;-1134000
+1;c211;Antwerp;fees;-171000
+1;c211;Antwerp;projects;-45765
+1;c211;Antwerp;catering37;122356
+1;c211;Antwerp;event9;-303987
+1;c211;Antwerp;licence9;-2000
+1;c211;Antwerp;merch9;161580
+1;c211;Antwerp;goods9;-77213
+1;c211;Antwerp;coach21;-124000
+1;c211;Antwerp;sponsor20;264242
+1;c211;Antwerp;staff20;-25000
+1;c211;Antwerp;term20;362000
+1;c212;Standard;income;1016060
+1;c212;Standard;merit;30000
+1;c212;Standard;transition;55000
+1;c212;Standard;prizes;870000
+1;c212;Standard;gate;805172
+1;c212;Standard;payroll;-1359230
+1;c212;Standard;operating;-136368
+1;c212;Standard;maintenance;-167731
+1;c212;Standard;signings;-702000
+1;c212;Standard;fees;-40000
+1;c212;Standard;projects;-40000
+1;c212;Standard;catering37;100966
+1;c212;Standard;event9;-233707
+1;c212;Standard;licence9;-2000
+1;c212;Standard;merch9;139491
+1;c212;Standard;goods9;-70655
+1;c212;Standard;coach21;-65000
+1;c212;Standard;sponsor20;109000
+1;c212;Standard;staff20;-15000
+1;c212;Standard;bonus;-60000
+1;c213;Mechelen;income;1015264
+1;c213;Mechelen;merit;208000
+1;c213;Mechelen;transition;133000
+1;c213;Mechelen;gate;782942
+1;c213;Mechelen;sales;331000
+1;c213;Mechelen;payroll;-1772920
+1;c213;Mechelen;operating;-126368
+1;c213;Mechelen;maintenance;-100549
+1;c213;Mechelen;signings;-720000
+1;c213;Mechelen;fees;-79000
+1;c213;Mechelen;projects;-35870
+1;c213;Mechelen;catering37;89864
+1;c213;Mechelen;event9;-195590
+1;c213;Mechelen;licence9;-2000
+1;c213;Mechelen;merch9;109530
+1;c213;Mechelen;goods9;-47736
+1;c213;Mechelen;coach21;-96000
+1;c213;Mechelen;sponsor20;200471
+1;c213;Mechelen;staff20;-15000
+1;c214;Westerlo;income;997200
+1;c214;Westerlo;merit;149000
+1;c214;Westerlo;gate;540803
+1;c214;Westerlo;sales;946000
+1;c214;Westerlo;payroll;-1868495
+1;c214;Westerlo;operating;-129183
+1;c214;Westerlo;maintenance;-99990
+1;c214;Westerlo;signings;-810000
+1;c214;Westerlo;fees;-81000
+1;c214;Westerlo;projects;-42370
+1;c214;Westerlo;coach;-2000
+1;c214;Westerlo;catering37;45185
+1;c214;Westerlo;event9;-96333
+1;c214;Westerlo;licence9;-2000
+1;c214;Westerlo;merch9;56564
+1;c214;Westerlo;goods9;-23511
+1;c214;Westerlo;coach21;-78000
+1;c214;Westerlo;sponsor20;223634
+1;c214;Westerlo;staff20;-15000
+1;c214;Westerlo;bonus;-8000
+1;c215;Cercle Brugge;income;876640
+1;c215;Cercle Brugge;merit;59000
+1;c215;Cercle Brugge;gate;694008
+1;c215;Cercle Brugge;sales;476000
+1;c215;Cercle Brugge;payroll;-1230295
+1;c215;Cercle Brugge;operating;-121302
+1;c215;Cercle Brugge;maintenance;-109117
+1;c215;Cercle Brugge;signings;-366000
+1;c215;Cercle Brugge;fees;-30000
+1;c215;Cercle Brugge;projects;-40410
+1;c215;Cercle Brugge;catering37;62410
+1;c215;Cercle Brugge;event9;-179747
+1;c215;Cercle Brugge;licence9;-2000
+1;c215;Cercle Brugge;merch9;101354
+1;c215;Cercle Brugge;goods9;-49077
+1;c215;Cercle Brugge;coach21;-59000
+1;c215;Cercle Brugge;sponsor20;114000
+1;c215;Cercle Brugge;staff20;-14000
+1;c216;Zulte Waregem;income;953856
+1;c216;Zulte Waregem;merit;89000
+1;c216;Zulte Waregem;prizes;390000
+1;c216;Zulte Waregem;gate;877707
+1;c216;Zulte Waregem;sales;1922000
+1;c216;Zulte Waregem;payroll;-1611210
+1;c216;Zulte Waregem;operating;-109717
+1;c216;Zulte Waregem;maintenance;-67713
+1;c216;Zulte Waregem;signings;-1469000
+1;c216;Zulte Waregem;fees;-76000
+1;c216;Zulte Waregem;projects;-45590
+1;c216;Zulte Waregem;coach;-3000
+1;c216;Zulte Waregem;catering37;75326
+1;c216;Zulte Waregem;event9;-190489
+1;c216;Zulte Waregem;licence9;-2000
+1;c216;Zulte Waregem;merch9;106539
+1;c216;Zulte Waregem;goods9;-45837
+1;c216;Zulte Waregem;coach21;-75193
+1;c216;Zulte Waregem;sponsor20;168000
+1;c216;Zulte Waregem;staff20;-14000
+1;c216;Zulte Waregem;bonus;-34000
+1;c216;Zulte Waregem;term20;-925000
+1;c217;OH Leuven;income;861250
+1;c217;OH Leuven;merit;238000
+1;c217;OH Leuven;transition;117000
+1;c217;OH Leuven;gate;551857
+1;c217;OH Leuven;sales;1080000
+1;c217;OH Leuven;payroll;-1100881
+1;c217;OH Leuven;operating;-105426
+1;c217;OH Leuven;maintenance;-67890
+1;c217;OH Leuven;signings;-1266000
+1;c217;OH Leuven;fees;-40000
+1;c217;OH Leuven;projects;-51770
+1;c217;OH Leuven;catering37;35209
+1;c217;OH Leuven;event9;-119606
+1;c217;OH Leuven;licence9;-2000
+1;c217;OH Leuven;merch9;65965
+1;c217;OH Leuven;goods9;-28750
+1;c217;OH Leuven;coach21;-87000
+1;c217;OH Leuven;sponsor20;159000
+1;c217;OH Leuven;staff20;-12000
+1;c217;OH Leuven;bonus;-9000
+1;c217;OH Leuven;term20;-185000
+1;c218;Beveren;income;883781
+1;c218;Beveren;merit;178000
+1;c218;Beveren;gate;551774
+1;c218;Beveren;sales;565000
+1;c218;Beveren;payroll;-947504
+1;c218;Beveren;operating;-115157
+1;c218;Beveren;maintenance;-108790
+1;c218;Beveren;signings;-1448000
+1;c218;Beveren;fees;-55000
+1;c218;Beveren;projects;-206395
+1;c218;Beveren;catering37;60350
+1;c218;Beveren;event9;-139175
+1;c218;Beveren;licence9;-2000
+1;c218;Beveren;merch9;81018
+1;c218;Beveren;goods9;-36670
+1;c218;Beveren;coach21;-70000
+1;c218;Beveren;sponsor20;155000
+1;c218;Beveren;staff20;-13000
+1;c218;Beveren;term20;724000
+1;c219;Beerschot;income;822100
+1;c219;Beerschot;merit;119000
+1;c219;Beerschot;prizes;2700000
+1;c219;Beerschot;gate;649297
+1;c219;Beerschot;sales;452000
+1;c219;Beerschot;liquidation;134000
+1;c219;Beerschot;payroll;-981613
+1;c219;Beerschot;operating;-89897
+1;c219;Beerschot;maintenance;-51873
+1;c219;Beerschot;interest;-825
+1;c219;Beerschot;signings;-2572000
+1;c219;Beerschot;fees;-84000
+1;c219;Beerschot;projects;-24000
+1;c219;Beerschot;catering37;19879
+1;c219;Beerschot;event9;-174564
+1;c219;Beerschot;licence9;-2000
+1;c219;Beerschot;merch9;102168
+1;c219;Beerschot;goods9;-52452
+1;c219;Beerschot;coach21;-35000
+1;c219;Beerschot;sponsor20;91000
+1;c219;Beerschot;staff20;-11000
+1;c219;Beerschot;term20;1286000
+1;c220;La Louvière;income;482360
+1;c220;La Louvière;merit;99000
+1;c220;La Louvière;transition;53000
+1;c220;La Louvière;prizes;120000
+1;c220;La Louvière;gate;428725
+1;c220;La Louvière;payroll;-735020
+1;c220;La Louvière;operating;-81260
+1;c220;La Louvière;maintenance;-55872
+1;c220;La Louvière;interest;-266
+1;c220;La Louvière;fees;-20000
+1;c220;La Louvière;projects;-24410
+1;c220;La Louvière;catering37;34908
+1;c220;La Louvière;event9;-114416
+1;c220;La Louvière;licence9;-2000
+1;c220;La Louvière;merch9;70836
+1;c220;La Louvière;goods9;-34300
+1;c220;La Louvière;coach21;-30000
+1;c220;La Louvière;sponsor20;63000
+1;c220;La Louvière;staff20;-7000
+1;c220;La Louvière;bonus;-15000
+1;c221;Kortrijk;income;454668
+1;c221;Kortrijk;merit;49000
+1;c221;Kortrijk;gate;415172
+1;c221;Kortrijk;sales;256000
+1;c221;Kortrijk;payroll;-543816
+1;c221;Kortrijk;operating;-87302
+1;c221;Kortrijk;maintenance;-88697
+1;c221;Kortrijk;signings;-700000
+1;c221;Kortrijk;fees;-34000
+1;c221;Kortrijk;projects;-40000
+1;c221;Kortrijk;catering37;30588
+1;c221;Kortrijk;event9;-114036
+1;c221;Kortrijk;licence9;-2000
+1;c221;Kortrijk;merch9;62701
+1;c221;Kortrijk;goods9;-27695
+1;c221;Kortrijk;coach21;-29000
+1;c221;Kortrijk;sponsor20;71000
+1;c221;Kortrijk;staff20;-6000
+1;c221;Kortrijk;bonus;-15000
+1;c222;Lommel;income;454008
+1;c222;Lommel;merit;62000
+1;c222;Lommel;prizes;390000
+1;c222;Lommel;gate;521905
+1;c222;Lommel;sales;183000
+1;c222;Lommel;payroll;-731278
+1;c222;Lommel;operating;-74471
+1;c222;Lommel;maintenance;-43451
+1;c222;Lommel;signings;-781000
+1;c222;Lommel;fees;-35000
+1;c222;Lommel;projects;-32410
+1;c222;Lommel;catering37;38986
+1;c222;Lommel;event9;-146345
+1;c222;Lommel;licence9;-2000
+1;c222;Lommel;merch9;89092
+1;c222;Lommel;goods9;-45739
+1;c222;Lommel;coach21;-26000
+1;c222;Lommel;sponsor20;58000
+1;c222;Lommel;staff20;-6000
+1;c222;Lommel;bonus;-4000
+1;c223;Dender;income;436860
+1;c223;Dender;merit;74000
+1;c223;Dender;prizes;870000
+1;c223;Dender;gate;384210
+1;c223;Dender;sales;258000
+1;c223;Dender;payroll;-620678
+1;c223;Dender;operating;-78056
+1;c223;Dender;maintenance;-76039
+1;c223;Dender;signings;-943000
+1;c223;Dender;fees;-7000
+1;c223;Dender;projects;-25290
+1;c223;Dender;catering37;45434
+1;c223;Dender;event9;-97689
+1;c223;Dender;licence9;-2000
+1;c223;Dender;merch9;66656
+1;c223;Dender;goods9;-32277
+1;c223;Dender;coach21;-20000
+1;c223;Dender;sponsor20;59000
+1;c223;Dender;staff20;-6000
+1;c224;RWDM;income;377240
+1;c224;RWDM;merit;37000
+1;c224;RWDM;gate;241749
+1;c224;RWDM;sales;215000
+1;c224;RWDM;payroll;-495743
+1;c224;RWDM;operating;-62552
+1;c224;RWDM;maintenance;-51244
+1;c224;RWDM;signings;-50000
+1;c224;RWDM;fees;-30000
+1;c224;RWDM;projects;-32680
+1;c224;RWDM;catering37;18706
+1;c224;RWDM;event9;-80366
+1;c224;RWDM;licence9;-2000
+1;c224;RWDM;merch9;46371
+1;c224;RWDM;goods9;-22765
+1;c224;RWDM;coach21;-25000
+1;c224;RWDM;sponsor20;46000
+1;c224;RWDM;staff20;-6000
+1;c224;RWDM;bonus;-4000
+1;c224;RWDM;term20;-74000
+1;c225;Patro Eisden;income;386832
+1;c225;Patro Eisden;merit;12000
+1;c225;Patro Eisden;transition;23000
+1;c225;Patro Eisden;gate;311530
+1;c225;Patro Eisden;sales;272000
+1;c225;Patro Eisden;payroll;-642941
+1;c225;Patro Eisden;operating;-63076
+1;c225;Patro Eisden;maintenance;-47096
+1;c225;Patro Eisden;signings;-79000
+1;c225;Patro Eisden;fees;-23000
+1;c225;Patro Eisden;projects;-40750
+1;c225;Patro Eisden;coach;-1000
+1;c225;Patro Eisden;catering37;35571
+1;c225;Patro Eisden;event9;-100963
+1;c225;Patro Eisden;licence9;-2000
+1;c225;Patro Eisden;merch9;62736
+1;c225;Patro Eisden;goods9;-34300
+1;c225;Patro Eisden;coach21;-32154
+1;c225;Patro Eisden;sponsor20;41000
+1;c225;Patro Eisden;staff20;-5000
+1;c226;Eupen;income;312617
+1;c226;Eupen;merit;86000
+1;c226;Eupen;gate;242106
+1;c226;Eupen;payroll;-407691
+1;c226;Eupen;operating;-50724
+1;c226;Eupen;maintenance;-18820
+1;c226;Eupen;signings;-148000
+1;c226;Eupen;fees;-17000
+1;c226;Eupen;projects;-33020
+1;c226;Eupen;coach;-1000
+1;c226;Eupen;catering37;6036
+1;c226;Eupen;event9;-74489
+1;c226;Eupen;licence9;-2000
+1;c226;Eupen;merch9;31130
+1;c226;Eupen;goods9;-14274
+1;c226;Eupen;coach21;-12661
+1;c226;Eupen;sponsor20;41000
+1;c226;Eupen;staff20;-4000
+1;c226;Eupen;bonus;-15000
+1;c226;Eupen;term20;74000
+1;c227;Lierse;income;263493
+1;c227;Lierse;merit;25000
+1;c227;Lierse;prizes;120000
+1;c227;Lierse;gate;254372
+1;c227;Lierse;payroll;-322054
+1;c227;Lierse;operating;-49910
+1;c227;Lierse;maintenance;-39936
+1;c227;Lierse;signings;-185000
+1;c227;Lierse;fees;-10000
+1;c227;Lierse;projects;-25095
+1;c227;Lierse;coach;-1000
+1;c227;Lierse;catering37;6820
+1;c227;Lierse;event9;-97110
+1;c227;Lierse;licence9;-2000
+1;c227;Lierse;merch9;39001
+1;c227;Lierse;goods9;-18129
+1;c227;Lierse;coach21;-11096
+1;c227;Lierse;sponsor20;34000
+1;c227;Lierse;staff20;-4000
+1;c228;Francs Borains;income;181366
+1;c228;Francs Borains;merit;33000
+1;c228;Francs Borains;transition;25000
+1;c228;Francs Borains;prizes;30000
+1;c228;Francs Borains;gate;152965
+1;c228;Francs Borains;sales;282000
+1;c228;Francs Borains;payroll;-315571
+1;c228;Francs Borains;operating;-41141
+1;c228;Francs Borains;maintenance;-24583
+1;c228;Francs Borains;signings;-266000
+1;c228;Francs Borains;fees;-16000
+1;c228;Francs Borains;projects;-36800
+1;c228;Francs Borains;catering37;14639
+1;c228;Francs Borains;event9;-52960
+1;c228;Francs Borains;licence9;-2000
+1;c228;Francs Borains;merch9;23598
+1;c228;Francs Borains;goods9;-9942
+1;c228;Francs Borains;coach21;-15000
+1;c228;Francs Borains;sponsor20;24000
+1;c228;Francs Borains;staff20;-2000
+1;c228;Francs Borains;bonus;-42000
+1;c228;Francs Borains;term20;57000
+1;c229;Lokeren;income;147606
+1;c229;Lokeren;merit;25000
+1;c229;Lokeren;gate;124100
+1;c229;Lokeren;sales;51000
+1;c229;Lokeren;payroll;-166305
+1;c229;Lokeren;operating;-38598
+1;c229;Lokeren;maintenance;-26836
+1;c229;Lokeren;signings;-57000
+1;c229;Lokeren;fees;-18000
+1;c229;Lokeren;projects;-8610
+1;c229;Lokeren;catering37;3501
+1;c229;Lokeren;event9;-44386
+1;c229;Lokeren;licence9;-2000
+1;c229;Lokeren;merch9;16859
+1;c229;Lokeren;goods9;-7101
+1;c229;Lokeren;coach21;-9000
+1;c229;Lokeren;sponsor20;22000
+1;c229;Lokeren;staff20;-2000
+1;c230;Virton;income;140836
+1;c230;Virton;merit;12000
+1;c230;Virton;prizes;120000
+1;c230;Virton;gate;134363
+1;c230;Virton;sales;105000
+1;c230;Virton;payroll;-238252
+1;c230;Virton;operating;-34890
+1;c230;Virton;maintenance;-8717
+1;c230;Virton;fees;-20000
+1;c230;Virton;projects;-24000
+1;c230;Virton;catering37;3484
+1;c230;Virton;event9;-50864
+1;c230;Virton;licence9;-2000
+1;c230;Virton;merch9;20871
+1;c230;Virton;goods9;-10392
+1;c230;Virton;coach21;-7200
+1;c230;Virton;sponsor20;15000
+1;c230;Virton;staff20;-2000
+1;c230;Virton;bonus;-22000
+1;c231;Seraing;income;139851
+1;c231;Seraing;merit;21000
+1;c231;Seraing;gate;116857
+1;c231;Seraing;payroll;-245993
+1;c231;Seraing;operating;-33092
+1;c231;Seraing;maintenance;-14306
+1;c231;Seraing;signings;-35000
+1;c231;Seraing;fees;-8000
+1;c231;Seraing;projects;-6100
+1;c231;Seraing;catering37;3009
+1;c231;Seraing;event9;-44169
+1;c231;Seraing;licence9;-2000
+1;c231;Seraing;merch9;18396
+1;c231;Seraing;goods9;-8908
+1;c231;Seraing;coach21;-10000
+1;c231;Seraing;sponsor20;18000
+1;c231;Seraing;staff20;-2000
+1;c231;Seraing;bonus;-5000
+1;c232;Heist;income;107903
+1;c232;Heist;merit;29000
+1;c232;Heist;prizes;120000
+1;c232;Heist;gate;86881
+1;c232;Heist;sales;14000
+1;c232;Heist;liquidation;244000
+1;c232;Heist;clubEvents;-26200
+1;c232;Heist;payroll;-162326
+1;c232;Heist;operating;-29818
+1;c232;Heist;maintenance;-18959
+1;c232;Heist;interest;-129
+1;c232;Heist;signings;-220000
+1;c232;Heist;fees;-17000
+1;c232;Heist;projects;-24340
+1;c232;Heist;catering37;2805
+1;c232;Heist;event9;-43984
+1;c232;Heist;licence9;-2000
+1;c232;Heist;merch9;24084
+1;c232;Heist;goods9;-12722
+1;c232;Heist;coach21;-4000
+1;c232;Heist;sponsor20;12000
+1;c232;Heist;staff20;-2000
+1;c232;Heist;bonus;-1000
+1;c233;Tubize;income;119178
+1;c233;Tubize;merit;4000
+1;c233;Tubize;transition;9000
+1;c233;Tubize;gate;71378
+1;c233;Tubize;sales;23000
+1;c233;Tubize;payroll;-150740
+1;c233;Tubize;operating;-31400
+1;c233;Tubize;maintenance;-20003
+1;c233;Tubize;signings;-24000
+1;c233;Tubize;fees;-7000
+1;c233;Tubize;projects;-9525
+1;c233;Tubize;catering37;5098
+1;c233;Tubize;event9;-32767
+1;c233;Tubize;licence9;-2000
+1;c233;Tubize;merch9;14476
+1;c233;Tubize;goods9;-7432
+1;c233;Tubize;coach21;-8000
+1;c233;Tubize;sponsor20;12000
+1;c233;Tubize;staff20;-2000
+1;c233;Tubize;bonus;-28000
+1;c234;Knokke;income;112677
+1;c234;Knokke;merit;16000
+1;c234;Knokke;gate;95484
+1;c234;Knokke;sales;73000
+1;c234;Knokke;payroll;-171534
+1;c234;Knokke;operating;-27170
+1;c234;Knokke;maintenance;-3080
+1;c234;Knokke;signings;-6000
+1;c234;Knokke;fees;-29000
+1;c234;Knokke;projects;-32915
+1;c234;Knokke;catering37;2902
+1;c234;Knokke;event9;-42491
+1;c234;Knokke;licence9;-2000
+1;c234;Knokke;merch9;15894
+1;c234;Knokke;goods9;-6789
+1;c234;Knokke;coach21;-7000
+1;c234;Knokke;sponsor20;26287
+1;c234;Knokke;staff20;-2000
+1;c234;Knokke;bonus;-14000
+1;c235;Deinze;income;81482
+1;c235;Deinze;merit;8000
+1;c235;Deinze;prizes;30000
+1;c235;Deinze;gate;67792
+1;c235;Deinze;payroll;-80205
+1;c235;Deinze;operating;-23078
+1;c235;Deinze;maintenance;-19135
+1;c235;Deinze;interest;-134
+1;c235;Deinze;signings;-6000
+1;c235;Deinze;fees;-10000
+1;c235;Deinze;projects;-320
+1;c235;Deinze;catering37;4683
+1;c235;Deinze;event9;-30913
+1;c235;Deinze;licence9;-2000
+1;c235;Deinze;merch9;13858
+1;c235;Deinze;goods9;-6802
+1;c235;Deinze;coach21;-4000
+1;c235;Deinze;sponsor20;10000
+1;c235;Deinze;staff20;-1000
+1;c235;Deinze;term20;3000
+1;c236;Oostende;income;42384
+1;c236;Oostende;gate;10053
+1;c236;Oostende;payroll;-40658
+1;c236;Oostende;operating;-3084
+1;c236;Oostende;maintenance;-13918
+1;c236;Oostende;projects;-7015
+1;c236;Oostende;catering37;429
+1;c236;Oostende;event9;-6481
+1;c236;Oostende;licence9;-2000
+1;c236;Oostende;merch9;2773
+1;c236;Oostende;goods9;-1538
+1;c236;Oostende;coach21;-1429
+1;c236;Oostende;sponsor20;4000
+1;c236;Oostende;staff20;-1000
+1;c237;Roeselare;income;43632
+1;c237;Roeselare;transition;8000
+1;c237;Roeselare;gate;11658
+1;c237;Roeselare;payroll;-42038
+1;c237;Roeselare;operating;-3159
+1;c237;Roeselare;maintenance;-23723
+1;c237;Roeselare;signings;-23000
+1;c237;Roeselare;projects;-1830
+1;c237;Roeselare;catering37;1033
+1;c237;Roeselare;event9;-6762
+1;c237;Roeselare;licence9;-2000
+1;c237;Roeselare;merch9;2941
+1;c237;Roeselare;goods9;-1336
+1;c237;Roeselare;coach21;-2000
+1;c237;Roeselare;sponsor20;4000
+1;c237;Roeselare;bonus;-8000
+1;c238;Benfica;income;6212604
+1;c238;Benfica;merit;694000
+1;c238;Benfica;prizes;1620000
+1;c238;Benfica;gate;4251553
+1;c238;Benfica;sales;169000
+1;c238;Benfica;payroll;-8634580
+1;c238;Benfica;operating;-471506
+1;c238;Benfica;maintenance;-737048
+1;c238;Benfica;fees;-193000
+1;c238;Benfica;projects;-129330
+1;c238;Benfica;catering37;1133449
+1;c238;Benfica;event9;-1121439
+1;c238;Benfica;licence9;-2000
+1;c238;Benfica;merch9;361658
+1;c238;Benfica;goods9;-161645
+1;c238;Benfica;coach21;-545000
+1;c238;Benfica;sponsor20;950000
+1;c238;Benfica;staff20;-91000
+1;c238;Benfica;bonus;-330000
+1;c239;Sporting CP;income;6545986
+1;c239;Sporting CP;merit;793000
+1;c239;Sporting CP;gate;3169764
+1;c239;Sporting CP;sales;462000
+1;c239;Sporting CP;payroll;-10482020
+1;c239;Sporting CP;operating;-454506
+1;c239;Sporting CP;maintenance;-672548
+1;c239;Sporting CP;signings;-829000
+1;c239;Sporting CP;fees;-586000
+1;c239;Sporting CP;projects;-173000
+1;c239;Sporting CP;catering37;1005629
+1;c239;Sporting CP;event9;-797548
+1;c239;Sporting CP;licence9;-2000
+1;c239;Sporting CP;merch9;294194
+1;c239;Sporting CP;goods9;-131492
+1;c239;Sporting CP;coach21;-547000
+1;c239;Sporting CP;sponsor20;1196916
+1;c239;Sporting CP;staff20;-92000
+1;c240;Porto;income;6127758
+1;c240;Porto;merit;595000
+1;c240;Porto;prizes;120000
+1;c240;Porto;gate;3009552
+1;c240;Porto;sales;8000
+1;c240;Porto;payroll;-6914879
+1;c240;Porto;operating;-440488
+1;c240;Porto;maintenance;-717963
+1;c240;Porto;signings;-6266000
+1;c240;Porto;fees;-167000
+1;c240;Porto;projects;-123220
+1;c240;Porto;catering37;918775
+1;c240;Porto;event9;-672270
+1;c240;Porto;licence9;-2000
+1;c240;Porto;merch9;236707
+1;c240;Porto;goods9;-99379
+1;c240;Porto;coach21;-426000
+1;c240;Porto;sponsor20;1162868
+1;c240;Porto;staff20;-82000
+1;c241;Braga;income;3226564
+1;c241;Braga;merit;496000
+1;c241;Braga;gate;2052739
+1;c241;Braga;sales;7461000
+1;c241;Braga;payroll;-3851363
+1;c241;Braga;operating;-304429
+1;c241;Braga;maintenance;-451243
+1;c241;Braga;signings;-2261000
+1;c241;Braga;fees;-96000
+1;c241;Braga;projects;-866790
+1;c241;Braga;catering37;390776
+1;c241;Braga;event9;-465071
+1;c241;Braga;licence9;-2000
+1;c241;Braga;merch9;164508
+1;c241;Braga;goods9;-70777
+1;c241;Braga;coach21;-248000
+1;c241;Braga;sponsor20;712845
+1;c241;Braga;staff20;-48000
+1;c241;Braga;term20;-3521000
+1;c242;Famalicão;income;2041586
+1;c242;Famalicão;merit;396000
+1;c242;Famalicão;prizes;2700000
+1;c242;Famalicão;gate;652658
+1;c242;Famalicão;sales;1448000
+1;c242;Famalicão;liquidation;1028000
+1;c242;Famalicão;payroll;-2044341
+1;c242;Famalicão;operating;-161385
+1;c242;Famalicão;maintenance;-45247
+1;c242;Famalicão;interest;-4963
+1;c242;Famalicão;signings;-2190000
+1;c242;Famalicão;fees;-86000
+1;c242;Famalicão;projects;-90745
+1;c242;Famalicão;catering37;16431
+1;c242;Famalicão;event9;-84085
+1;c242;Famalicão;licence9;-2000
+1;c242;Famalicão;merch9;34830
+1;c242;Famalicão;goods9;-14985
+1;c242;Famalicão;coach21;-136000
+1;c242;Famalicão;sponsor20;493835
+1;c242;Famalicão;staff20;-34000
+1;c242;Famalicão;bonus;-90000
+1;c242;Famalicão;term20;-724000
+1;c243;Vitória SC;income;1986056
+1;c243;Vitória SC;merit;99000
+1;c243;Vitória SC;transition;124000
+1;c243;Vitória SC;prizes;390000
+1;c243;Vitória SC;gate;1356720
+1;c243;Vitória SC;sales;1040000
+1;c243;Vitória SC;payroll;-2082786
+1;c243;Vitória SC;operating;-177898
+1;c243;Vitória SC;maintenance;-157211
+1;c243;Vitória SC;signings;-1295000
+1;c243;Vitória SC;fees;-183000
+1;c243;Vitória SC;projects;-54930
+1;c243;Vitória SC;coach;-3000
+1;c243;Vitória SC;catering37;146127
+1;c243;Vitória SC;event9;-329005
+1;c243;Vitória SC;licence9;-2000
+1;c243;Vitória SC;merch9;172534
+1;c243;Vitória SC;goods9;-79116
+1;c243;Vitória SC;coach21;-171000
+1;c243;Vitória SC;sponsor20;322000
+1;c243;Vitória SC;staff20;-33000
+1;c243;Vitória SC;bonus;-206000
+1;c243;Vitória SC;term20;-400000
+1;c244;Gil Vicente;income;1858390
+1;c244;Gil Vicente;merit;297000
+1;c244;Gil Vicente;prizes;870000
+1;c244;Gil Vicente;gate;1066812
+1;c244;Gil Vicente;sales;2035000
+1;c244;Gil Vicente;payroll;-1963694
+1;c244;Gil Vicente;operating;-175898
+1;c244;Gil Vicente;maintenance;-152812
+1;c244;Gil Vicente;signings;-4835000
+1;c244;Gil Vicente;fees;-141000
+1;c244;Gil Vicente;projects;-50465
+1;c244;Gil Vicente;catering37;123201
+1;c244;Gil Vicente;event9;-241459
+1;c244;Gil Vicente;licence9;-2000
+1;c244;Gil Vicente;merch9;148060
+1;c244;Gil Vicente;goods9;-70752
+1;c244;Gil Vicente;coach21;-180000
+1;c244;Gil Vicente;sponsor20;409767
+1;c244;Gil Vicente;staff20;-33000
+1;c244;Gil Vicente;bonus;-90000
+1;c244;Gil Vicente;term20;2414000
+1;c245;Santa Clara;income;1811276
+1;c245;Santa Clara;merit;198000
+1;c245;Santa Clara;transition;124000
+1;c245;Santa Clara;gate;956850
+1;c245;Santa Clara;sales;962000
+1;c245;Santa Clara;payroll;-1907866
+1;c245;Santa Clara;operating;-155163
+1;c245;Santa Clara;maintenance;-142405
+1;c245;Santa Clara;signings;-2052000
+1;c245;Santa Clara;fees;-53000
+1;c245;Santa Clara;projects;-52160
+1;c245;Santa Clara;catering37;160416
+1;c245;Santa Clara;event9;-194063
+1;c245;Santa Clara;licence9;-2000
+1;c245;Santa Clara;merch9;80061
+1;c245;Santa Clara;goods9;-34445
+1;c245;Santa Clara;coach21;-141000
+1;c245;Santa Clara;sponsor20;465145
+1;c245;Santa Clara;staff20;-29000
+1;c245;Santa Clara;bonus;-32000
+1;c245;Santa Clara;term20;638000
+1;c246;Moreirense;income;968932
+1;c246;Moreirense;merit;178000
+1;c246;Moreirense;gate;330362
+1;c246;Moreirense;sales;1269000
+1;c246;Moreirense;payroll;-1446091
+1;c246;Moreirense;operating;-123183
+1;c246;Moreirense;maintenance;-123616
+1;c246;Moreirense;interest;-78
+1;c246;Moreirense;signings;-747000
+1;c246;Moreirense;fees;-70000
+1;c246;Moreirense;projects;-19610
+1;c246;Moreirense;catering37;52265
+1;c246;Moreirense;event9;-76527
+1;c246;Moreirense;licence9;-2000
+1;c246;Moreirense;merch9;42559
+1;c246;Moreirense;goods9;-22646
+1;c246;Moreirense;coach21;-52000
+1;c246;Moreirense;sponsor20;122000
+1;c246;Moreirense;staff20;-14000
+1;c246;Moreirense;bonus;-97000
+1;c247;Arouca;income;976760
+1;c247;Arouca;merit;59000
+1;c247;Arouca;gate;384469
+1;c247;Arouca;sales;1034000
+1;c247;Arouca;payroll;-1654596
+1;c247;Arouca;operating;-121368
+1;c247;Arouca;maintenance;-84139
+1;c247;Arouca;signings;-847000
+1;c247;Arouca;fees;-80000
+1;c247;Arouca;projects;-46230
+1;c247;Arouca;coach;-3000
+1;c247;Arouca;catering37;34513
+1;c247;Arouca;event9;-62173
+1;c247;Arouca;licence9;-2000
+1;c247;Arouca;merch9;40200
+1;c247;Arouca;goods9;-17520
+1;c247;Arouca;coach21;-76795
+1;c247;Arouca;sponsor20;231877
+1;c247;Arouca;staff20;-15000
+1;c248;Rio Ave;income;936833
+1;c248;Rio Ave;merit;238000
+1;c248;Rio Ave;transition;166000
+1;c248;Rio Ave;prizes;390000
+1;c248;Rio Ave;gate;786827
+1;c248;Rio Ave;sales;3101000
+1;c248;Rio Ave;payroll;-1230934
+1;c248;Rio Ave;operating;-117840
+1;c248;Rio Ave;maintenance;-87678
+1;c248;Rio Ave;signings;-1571000
+1;c248;Rio Ave;fees;-52000
+1;c248;Rio Ave;projects;-203000
+1;c248;Rio Ave;catering37;61141
+1;c248;Rio Ave;event9;-236005
+1;c248;Rio Ave;licence9;-2000
+1;c248;Rio Ave;merch9;136917
+1;c248;Rio Ave;goods9;-72855
+1;c248;Rio Ave;coach21;-110000
+1;c248;Rio Ave;sponsor20;108000
+1;c248;Rio Ave;staff20;-15000
+1;c248;Rio Ave;term20;-303000
+1;c249;Estoril;income;901816
+1;c249;Estoril;merit;119000
+1;c249;Estoril;gate;472670
+1;c249;Estoril;sales;672000
+1;c249;Estoril;payroll;-1271789
+1;c249;Estoril;operating;-113548
+1;c249;Estoril;maintenance;-108997
+1;c249;Estoril;signings;-1836000
+1;c249;Estoril;fees;-153000
+1;c249;Estoril;projects;-160860
+1;c249;Estoril;coach;-2000
+1;c249;Estoril;catering37;46066
+1;c249;Estoril;event9;-101310
+1;c249;Estoril;licence9;-2000
+1;c249;Estoril;merch9;60350
+1;c249;Estoril;goods9;-26303
+1;c249;Estoril;coach21;-80000
+1;c249;Estoril;sponsor20;179653
+1;c249;Estoril;staff20;-13000
+1;c249;Estoril;bonus;-48000
+1;c249;Estoril;term20;583000
+1;c250;Casa Pia;income;770272
+1;c250;Casa Pia;merit;30000
+1;c250;Casa Pia;transition;28000
+1;c250;Casa Pia;gate;340770
+1;c250;Casa Pia;payroll;-1056037
+1;c250;Casa Pia;operating;-90725
+1;c250;Casa Pia;maintenance;-59220
+1;c250;Casa Pia;signings;-184000
+1;c250;Casa Pia;fees;-15000
+1;c250;Casa Pia;projects;-33500
+1;c250;Casa Pia;coach;-3000
+1;c250;Casa Pia;catering37;37194
+1;c250;Casa Pia;event9;-81216
+1;c250;Casa Pia;licence9;-2000
+1;c250;Casa Pia;merch9;50740
+1;c250;Casa Pia;goods9;-23266
+1;c250;Casa Pia;coach21;-62545
+1;c250;Casa Pia;sponsor20;174779
+1;c250;Casa Pia;staff20;-11000
+1;c251;Nacional;income;764495
+1;c251;Nacional;merit;208000
+1;c251;Nacional;transition;162000
+1;c251;Nacional;prizes;120000
+1;c251;Nacional;gate;245185
+1;c251;Nacional;sales;250000
+1;c251;Nacional;payroll;-897859
+1;c251;Nacional;operating;-96310
+1;c251;Nacional;maintenance;-69508
+1;c251;Nacional;signings;-463000
+1;c251;Nacional;fees;-28000
+1;c251;Nacional;projects;-32430
+1;c251;Nacional;catering37;32312
+1;c251;Nacional;event9;-68515
+1;c251;Nacional;licence9;-2000
+1;c251;Nacional;merch9;46984
+1;c251;Nacional;goods9;-24121
+1;c251;Nacional;coach21;-71000
+1;c251;Nacional;sponsor20;107000
+1;c251;Nacional;staff20;-12000
+1;c251;Nacional;bonus;-72000
+1;c252;Tondela;income;755098
+1;c252;Tondela;merit;89000
+1;c252;Tondela;prizes;120000
+1;c252;Tondela;gate;185685
+1;c252;Tondela;sales;436000
+1;c252;Tondela;payroll;-915953
+1;c252;Tondela;operating;-97556
+1;c252;Tondela;maintenance;-60536
+1;c252;Tondela;signings;-576000
+1;c252;Tondela;fees;-34000
+1;c252;Tondela;projects;-32410
+1;c252;Tondela;coach;-4000
+1;c252;Tondela;catering37;24956
+1;c252;Tondela;event9;-50274
+1;c252;Tondela;licence9;-2000
+1;c252;Tondela;merch9;26088
+1;c252;Tondela;goods9;-13214
+1;c252;Tondela;coach21;-65996
+1;c252;Tondela;sponsor20;102000
+1;c252;Tondela;staff20;-11000
+1;c253;Académico Viseu;income;755805
+1;c253;Académico Viseu;merit;149000
+1;c253;Académico Viseu;prizes;120000
+1;c253;Académico Viseu;gate;410450
+1;c253;Académico Viseu;sales;783000
+1;c253;Académico Viseu;payroll;-1095499
+1;c253;Académico Viseu;operating;-98894
+1;c253;Académico Viseu;maintenance;-55135
+1;c253;Académico Viseu;signings;-717000
+1;c253;Académico Viseu;fees;-45000
+1;c253;Académico Viseu;projects;-32000
+1;c253;Académico Viseu;catering37;34824
+1;c253;Académico Viseu;event9;-110170
+1;c253;Académico Viseu;licence9;-2000
+1;c253;Académico Viseu;merch9;68228
+1;c253;Académico Viseu;goods9;-32604
+1;c253;Académico Viseu;coach21;-62000
+1;c253;Académico Viseu;sponsor20;116000
+1;c253;Académico Viseu;staff20;-12000
+1;c253;Académico Viseu;bonus;-32000
+1;c254;Marítimo;income;572516
+1;c254;Marítimo;merit;51000
+1;c254;Marítimo;prizes;390000
+1;c254;Marítimo;gate;477155
+1;c254;Marítimo;payroll;-742636
+1;c254;Marítimo;operating;-83260
+1;c254;Marítimo;maintenance;-71159
+1;c254;Marítimo;fees;-24000
+1;c254;Marítimo;projects;-32000
+1;c254;Marítimo;catering37;47521
+1;c254;Marítimo;event9;-134452
+1;c254;Marítimo;licence9;-2000
+1;c254;Marítimo;merch9;77886
+1;c254;Marítimo;goods9;-35716
+1;c254;Marítimo;coach21;-35000
+1;c254;Marítimo;sponsor20;86000
+1;c254;Marítimo;staff20;-8000
+1;c254;Marítimo;bonus;-25000
+1;c255;Leiria;income;555504
+1;c255;Leiria;merit;119000
+1;c255;Leiria;gate;359758
+1;c255;Leiria;payroll;-684099
+1;c255;Leiria;operating;-90675
+1;c255;Leiria;maintenance;-102832
+1;c255;Leiria;interest;-4
+1;c255;Leiria;signings;-23000
+1;c255;Leiria;fees;-21000
+1;c255;Leiria;projects;-24750
+1;c255;Leiria;catering37;38445
+1;c255;Leiria;event9;-95035
+1;c255;Leiria;licence9;-2000
+1;c255;Leiria;merch9;54344
+1;c255;Leiria;goods9;-22890
+1;c255;Leiria;coach21;-30000
+1;c255;Leiria;sponsor20;90000
+1;c255;Leiria;staff20;-8000
+1;c256;Torreense;income;520920
+1;c256;Torreense;merit;17000
+1;c256;Torreense;transition;22000
+1;c256;Torreense;prizes;120000
+1;c256;Torreense;gate;112500
+1;c256;Torreense;payroll;-573159
+1;c256;Torreense;operating;-81260
+1;c256;Torreense;maintenance;-65334
+1;c256;Torreense;signings;-174000
+1;c256;Torreense;fees;-13000
+1;c256;Torreense;projects;-41720
+1;c256;Torreense;coach;-1000
+1;c256;Torreense;catering37;18174
+1;c256;Torreense;event9;-28269
+1;c256;Torreense;licence9;-2000
+1;c256;Torreense;merch9;16164
+1;c256;Torreense;goods9;-8298
+1;c256;Torreense;coach21;-44529
+1;c256;Torreense;sponsor20;62000
+1;c256;Torreense;staff20;-7000
+1;c256;Torreense;bonus;-32000
+1;c257;Farense;income;557395
+1;c257;Farense;merit;68000
+1;c257;Farense;prizes;120000
+1;c257;Farense;gate;359456
+1;c257;Farense;sales;768000
+1;c257;Farense;payroll;-678872
+1;c257;Farense;operating;-79056
+1;c257;Farense;maintenance;-68537
+1;c257;Farense;signings;-695000
+1;c257;Farense;fees;-76000
+1;c257;Farense;projects;-43470
+1;c257;Farense;coach;-2000
+1;c257;Farense;catering37;32384
+1;c257;Farense;event9;-94021
+1;c257;Farense;licence9;-2000
+1;c257;Farense;merch9;60843
+1;c257;Farense;goods9;-32808
+1;c257;Farense;coach21;-50782
+1;c257;Farense;sponsor20;61000
+1;c257;Farense;staff20;-8000
+1;c257;Farense;bonus;-14000
+1;c257;Farense;term20;37000
+1;c258;Vizela;income;548340
+1;c258;Vizela;merit;102000
+1;c258;Vizela;gate;348549
+1;c258;Vizela;sales;207000
+1;c258;Vizela;payroll;-672393
+1;c258;Vizela;operating;-81302
+1;c258;Vizela;maintenance;-61189
+1;c258;Vizela;signings;-171000
+1;c258;Vizela;fees;-45000
+1;c258;Vizela;projects;-41720
+1;c258;Vizela;catering37;50587
+1;c258;Vizela;event9;-86797
+1;c258;Vizela;licence9;-2000
+1;c258;Vizela;merch9;59846
+1;c258;Vizela;goods9;-27443
+1;c258;Vizela;coach21;-34000
+1;c258;Vizela;sponsor20;89000
+1;c258;Vizela;staff20;-7000
+1;c258;Vizela;bonus;-22000
+1;c259;Penafiel;income;498388
+1;c259;Penafiel;merit;136000
+1;c259;Penafiel;transition;30000
+1;c259;Penafiel;gate;359412
+1;c259;Penafiel;sales;273000
+1;c259;Penafiel;payroll;-693754
+1;c259;Penafiel;operating;-69465
+1;c259;Penafiel;maintenance;-35266
+1;c259;Penafiel;interest;-6
+1;c259;Penafiel;signings;-327000
+1;c259;Penafiel;fees;-4000
+1;c259;Penafiel;projects;-9020
+1;c259;Penafiel;coach;-1000
+1;c259;Penafiel;catering37;18789
+1;c259;Penafiel;event9;-91208
+1;c259;Penafiel;licence9;-2000
+1;c259;Penafiel;merch9;52420
+1;c259;Penafiel;goods9;-22846
+1;c259;Penafiel;coach21;-6518
+1;c259;Penafiel;sponsor20;92810
+1;c259;Penafiel;staff20;-7000
+1;c259;Penafiel;bonus;-25000
+1;c260;Chaves;income;432444
+1;c260;Chaves;merit;34000
+1;c260;Chaves;transition;17000
+1;c260;Chaves;gate;402585
+1;c260;Chaves;sales;349000
+1;c260;Chaves;payroll;-524631
+1;c260;Chaves;operating;-65042
+1;c260;Chaves;maintenance;-31180
+1;c260;Chaves;signings;-213000
+1;c260;Chaves;fees;-39000
+1;c260;Chaves;projects;-40790
+1;c260;Chaves;catering37;20951
+1;c260;Chaves;event9;-134772
+1;c260;Chaves;licence9;-2000
+1;c260;Chaves;merch9;73749
+1;c260;Chaves;goods9;-37355
+1;c260;Chaves;coach21;-34000
+1;c260;Chaves;sponsor20;52000
+1;c260;Chaves;staff20;-7000
+1;c260;Chaves;bonus;-10000
+1;c260;Chaves;term20;-48000
+1;c261;Leixões;income;415625
+1;c261;Leixões;merit;85000
+1;c261;Leixões;gate;331306
+1;c261;Leixões;sales;238000
+1;c261;Leixões;payroll;-537540
+1;c261;Leixões;operating;-68566
+1;c261;Leixões;maintenance;-42323
+1;c261;Leixões;signings;-259000
+1;c261;Leixões;fees;-53782
+1;c261;Leixões;projects;-43375
+1;c261;Leixões;catering37;31286
+1;c261;Leixões;event9;-102831
+1;c261;Leixões;licence9;-2000
+1;c261;Leixões;merch9;61582
+1;c261;Leixões;goods9;-28238
+1;c261;Leixões;coach21;-36000
+1;c261;Leixões;sponsor20;60000
+1;c261;Leixões;staff20;-7000
+1;c261;Leixões;bonus;-44000
+1;c261;Leixões;term20;-61000
+1;c262;Felgueiras;income;331744
+1;c262;Felgueiras;merit;10000
+1;c262;Felgueiras;transition;25000
+1;c262;Felgueiras;prizes;120000
+1;c262;Felgueiras;gate;260076
+1;c262;Felgueiras;payroll;-441887
+1;c262;Felgueiras;operating;-58042
+1;c262;Felgueiras;maintenance;-39454
+1;c262;Felgueiras;signings;-175000
+1;c262;Felgueiras;fees;-12000
+1;c262;Felgueiras;projects;-40340
+1;c262;Felgueiras;coach;-1000
+1;c262;Felgueiras;catering37;32873
+1;c262;Felgueiras;event9;-80837
+1;c262;Felgueiras;licence9;-2000
+1;c262;Felgueiras;merch9;53556
+1;c262;Felgueiras;goods9;-27495
+1;c262;Felgueiras;coach21;-23197
+1;c262;Felgueiras;sponsor20;38000
+1;c262;Felgueiras;staff20;-5000
+1;c262;Felgueiras;bonus;-16000
+1;c263;Académica;income;306572
+1;c263;Académica;merit;68000
+1;c263;Académica;transition;19000
+1;c263;Académica;prizes;420000
+1;c263;Académica;gate;349798
+1;c263;Académica;sales;57000
+1;c263;Académica;payroll;-339292
+1;c263;Académica;operating;-74491
+1;c263;Académica;maintenance;-93946
+1;c263;Académica;signings;-515000
+1;c263;Académica;fees;-24000
+1;c263;Académica;projects;-32375
+1;c263;Académica;catering37;22154
+1;c263;Académica;event9;-112476
+1;c263;Académica;licence9;-2000
+1;c263;Académica;merch9;68056
+1;c263;Académica;goods9;-34939
+1;c263;Académica;coach21;-26000
+1;c263;Académica;sponsor20;36000
+1;c263;Académica;staff20;-4000
+1;c263;Académica;bonus;-22000
+1;c264;Portimonense;income;322908
+1;c264;Portimonense;merit;59000
+1;c264;Portimonense;prizes;120000
+1;c264;Portimonense;gate;217539
+1;c264;Portimonense;sales;138000
+1;c264;Portimonense;payroll;-379138
+1;c264;Portimonense;operating;-55151
+1;c264;Portimonense;maintenance;-29582
+1;c264;Portimonense;signings;-415000
+1;c264;Portimonense;fees;-21000
+1;c264;Portimonense;projects;-32000
+1;c264;Portimonense;coach;-1000
+1;c264;Portimonense;catering37;14589
+1;c264;Portimonense;event9;-78675
+1;c264;Portimonense;licence9;-2000
+1;c264;Portimonense;merch9;36687
+1;c264;Portimonense;goods9;-17764
+1;c264;Portimonense;coach21;-11762
+1;c264;Portimonense;sponsor20;37000
+1;c264;Portimonense;staff20;-4000
+1;c264;Portimonense;bonus;-24000
+1;c265;Paços de Ferreira;income;330877
+1;c265;Paços de Ferreira;merit;20000
+1;c265;Paços de Ferreira;transition;24000
+1;c265;Paços de Ferreira;gate;274759
+1;c265;Paços de Ferreira;sales;215000
+1;c265;Paços de Ferreira;payroll;-353635
+1;c265;Paços de Ferreira;operating;-58982
+1;c265;Paços de Ferreira;maintenance;-48975
+1;c265;Paços de Ferreira;signings;-273000
+1;c265;Paços de Ferreira;fees;-9000
+1;c265;Paços de Ferreira;projects;-40000
+1;c265;Paços de Ferreira;catering37;25079
+1;c265;Paços de Ferreira;event9;-108246
+1;c265;Paços de Ferreira;licence9;-2000
+1;c265;Paços de Ferreira;merch9;60343
+1;c265;Paços de Ferreira;goods9;-28047
+1;c265;Paços de Ferreira;coach21;-19000
+1;c265;Paços de Ferreira;sponsor20;40000
+1;c265;Paços de Ferreira;staff20;-4000
+1;c266;Feirense;income;306853
+1;c266;Feirense;merit;39000
+1;c266;Feirense;prizes;900000
+1;c266;Feirense;gate;216410
+1;c266;Feirense;sales;590000
+1;c266;Feirense;payroll;-450256
+1;c266;Feirense;operating;-57151
+1;c266;Feirense;maintenance;-29074
+1;c266;Feirense;signings;-1380000
+1;c266;Feirense;fees;-16000
+1;c266;Feirense;projects;-34035
+1;c266;Feirense;coach;-1000
+1;c266;Feirense;catering37;18832
+1;c266;Feirense;event9;-80685
+1;c266;Feirense;licence9;-2000
+1;c266;Feirense;merch9;45714
+1;c266;Feirense;goods9;-20193
+1;c266;Feirense;coach21;-23999
+1;c266;Feirense;sponsor20;49000
+1;c266;Feirense;staff20;-4000
+1;c266;Feirense;bonus;-25000
+1;c266;Feirense;term20;-58000
+1;c267;Belenenses;income;353712
+1;c267;Belenenses;merit;49000
+1;c267;Belenenses;gate;198490
+1;c267;Belenenses;sales;402000
+1;c267;Belenenses;liquidation;41000
+1;c267;Belenenses;payroll;-343146
+1;c267;Belenenses;operating;-63212
+1;c267;Belenenses;maintenance;-69069
+1;c267;Belenenses;interest;-330
+1;c267;Belenenses;signings;-341000
+1;c267;Belenenses;fees;-10000
+1;c267;Belenenses;projects;-32750
+1;c267;Belenenses;catering37;28829
+1;c267;Belenenses;event9;-70779
+1;c267;Belenenses;licence9;-2000
+1;c267;Belenenses;merch9;41418
+1;c267;Belenenses;goods9;-17446
+1;c267;Belenenses;coach21;-13000
+1;c267;Belenenses;sponsor20;52000
+1;c267;Belenenses;staff20;-4000
+1;c268;Mafra;income;279253
+1;c268;Mafra;merit;78000
+1;c268;Mafra;transition;19000
+1;c268;Mafra;gate;35000
+1;c268;Mafra;payroll;-309517
+1;c268;Mafra;operating;-56736
+1;c268;Mafra;maintenance;-29656
+1;c268;Mafra;fees;-11000
+1;c268;Mafra;projects;-1230
+1;c268;Mafra;catering37;2693
+1;c268;Mafra;event9;-11395
+1;c268;Mafra;licence9;-2000
+1;c268;Mafra;merch9;5020
+1;c268;Mafra;goods9;-2302
+1;c268;Mafra;coach21;-29000
+1;c268;Mafra;sponsor20;52228
+1;c268;Mafra;staff20;-4000
+1;c269;Oliveirense;income;236278
+1;c269;Oliveirense;merit;29000
+1;c269;Oliveirense;gate;78264
+1;c269;Oliveirense;payroll;-278280
+1;c269;Oliveirense;operating;-43959
+1;c269;Oliveirense;maintenance;-11377
+1;c269;Oliveirense;fees;-16000
+1;c269;Oliveirense;projects;-680
+1;c269;Oliveirense;catering37;1907
+1;c269;Oliveirense;event9;-23313
+1;c269;Oliveirense;licence9;-2000
+1;c269;Oliveirense;merch9;9336
+1;c269;Oliveirense;goods9;-4122
+1;c269;Oliveirense;coach21;-20000
+1;c269;Oliveirense;sponsor20;48492
+1;c269;Oliveirense;staff20;-4000
+1;c270;Amarante;income;129730
+1;c270;Amarante;transition;27000
+1;c270;Amarante;gate;42208
+1;c270;Amarante;sales;15000
+1;c270;Amarante;payroll;-213597
+1;c270;Amarante;operating;-5970
+1;c270;Amarante;maintenance;-13661
+1;c270;Amarante;signings;-110000
+1;c270;Amarante;fees;-12000
+1;c270;Amarante;projects;-25875
+1;c270;Amarante;catering37;2498
+1;c270;Amarante;event9;-16085
+1;c270;Amarante;licence9;-2000
+1;c270;Amarante;merch9;9320
+1;c270;Amarante;goods9;-4852
+1;c270;Amarante;coach21;-8000
+1;c270;Amarante;sponsor20;11000
+1;c270;Amarante;staff20;-1000
+1;c270;Amarante;bonus;-24000
+1;c271;Boavista;income;56668
+1;c271;Boavista;transition;18000
+1;c271;Boavista;gate;13431
+1;c271;Boavista;sales;8000
+1;c271;Boavista;liquidation;1296000
+1;c271;Boavista;clubEvents;-109644
+1;c271;Boavista;payroll;-185319
+1;c271;Boavista;operating;-2985
+1;c271;Boavista;maintenance;-80735
+1;c271;Boavista;interest;-175
+1;c271;Boavista;signings;-695000
+1;c271;Boavista;fees;-6595
+1;c271;Boavista;projects;-37490
+1;c271;Boavista;catering37;639
+1;c271;Boavista;event9;-8396
+1;c271;Boavista;licence9;-2000
+1;c271;Boavista;merch9;3470
+1;c271;Boavista;goods9;-1635
+1;c271;Boavista;coach21;-1000
+1;c271;Boavista;sponsor20;6000
+1;c271;Boavista;staff20;-1000
+1;c271;Boavista;bonus;-11000
+1;c271;Boavista;term20;-3000

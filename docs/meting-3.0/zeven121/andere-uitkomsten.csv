@@ -1,0 +1,13 @@
+jaar;club;kas_begin;loon_opening;contracten_begin;duels;sluiting;jaarbesluit;verloop;na_verkoop;erkende_dekking;ruimte
+6;Genk;202566;0;9;17;51305;toezicht;172 toezicht;53695;11513000;11459305
+6;Roeselare;-9483;0;8;15;257679;hersteld;7 verbod, 19 hersteld;;;
+6;Académica;94223;0;9;15;-14268;toezicht;172 toezicht;14268;4489000;4474732
+6;Mafra;0;27646;9;16;0;puntenaftrek;172 puntenaftrek;166404;3390000;3223596
+7;Genk;51305;0;4;17;298747;hersteld;0 hersteld;;;
+7;Roeselare;257679;0;3;15;-12074;toezicht;172 toezicht;12074;527000;514926
+7;Académica;-14268;0;7;15;4077;hersteld;7 verbod, 18 hersteld;;;
+7;Mafra;0;153404;6;17;0;verbod;;8007;293054;285047
+8;Genk;298747;0;12;16;270260;volgen;;;;
+8;Roeselare;-12074;0;6;13;2486;volgen;7 verbod, 18 hersteld;;;
+8;Académica;4077;0;9;15;1375;geen;14 uitgavenbeperking, 18 hersteld;;;
+8;Mafra;0;8007;2;16;13198;hersteld;7 uitgavenbeperking, 10 hersteld, 133 verbod, 172 hersteld;;;

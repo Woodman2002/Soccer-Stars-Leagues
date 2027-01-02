@@ -1,0 +1,23 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {setup,D,F} from './verkoop31.mjs';
+test('Oprichter verkoopt alle aandelen. Het geld gaat naar privé en de contracten blijven bij de club.',()=>{
+ const {w,t,d,q}=setup();
+ const funding=()=>F.round9(w.owner21.market42+(w.owner21.investors34?.[t.id]||0));
+ const old=[w.private21.cash,funding(),t.cash];
+ const assets=()=>[t.founded21,t.name,t.short,t.boss20,t.site37,t.roster,t.cash,t.debt20,t.projects9,t.flows];
+ const current=structuredClone(assets());
+ assert.equal(D.takeover42(w,t).sale,q.sale);
+ assert.match(D.sellControl42(w,t,q.sale+1),/geen geldig/);
+ assert.equal(D.validOffice49(d),true);assert.deepEqual([w.private21.cash,funding(),t.cash],old);
+ assert.match(D.sellControl42(w,t,q.sale),/hele belang is verkocht/);
+ assert.equal(t.owner20,'Investeringsgroep');
+ assert.equal(w.owner21.active,null);assert.equal(w.owner21.portfolio[t.id],undefined);
+ assert.ok(!D.validOffice49(d)&&!D.office42(w,t));
+ assert.equal(w.owner21.acquisitions42.length,1);
+ assert.deepEqual(w.owner21.acquisitions42[0],{...q,id:t.id,day:w.day});
+ assert.deepEqual(assets(),current);
+ assert.match(D.sellControl42(w,t,q.sale),/geen geldig/);
+ assert.deepEqual([w.private21.cash,funding(),t.cash],[old[0]+q.sale,F.round9(old[1]-q.sale),old[2]]);
+ assert.equal(w.owner21.acquisitions42.length,1);
+});

@@ -67,7 +67,11 @@ test('Bij gelijke rol en rivaliserend bod kan alleen de extra speelruimte de keu
  // keuze van Dresden en de biedronde blijven in beide situaties gelijk.
  const rows=choice(5,6.28),[a,b]=rows;
  assert.equal(a.role,b.role);assert.equal(a.years,b.years);
- assert.ok(a.minutes<b.minutes&&a.ask>b.ask&&a.bid>b.bid);
+ assert.ok(a.minutes<b.minutes&&a.ask>b.ask);
+ // De kleinere loonvraag verandert de salaristrap van het aanbod niet.
+ // Zelfs met hetzelfde weekloon maakt de extra speeltijd hier verschil.
+ assert.equal(a.bid,b.bid);
+ assert.equal(a.bid,5.2);
  assert.equal(a.rival,b.rival);
  assert.ok(a.score<a.rival&&b.score>b.rival);
  assert.deepEqual(rows.map(x=>x.destination),['c98','c95']);

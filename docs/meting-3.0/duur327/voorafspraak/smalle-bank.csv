@@ -1,0 +1,20 @@
+jaar;dag;duel;club;naam;reeks;start;zomer;aanwezig;bank;gehuurd;verhuurd;afwezig;interland;blessure;schorsing;ontbrekend
+1;41;f64;c45;Everton;league;8;8;8;1;0;1;2;2;0;0;Rasmus Lehtonen, Christian Lee
+1;41;f66;c44;Brentford;league;8;8;8;1;1;1;2;2;0;0;Dylan Vaughan, Filip Kamiński
+1;70;f77;c44;Brentford;league;8;8;8;1;1;1;2;2;0;0;Dylan Vaughan, Filip Kamiński
+1;41;f294;c144;Bologna;league;9;7;7;0;0;2;2;2;0;0;Leonidas Bianchi, Frederik Poulsen
+1;70;f306;c144;Bologna;league;9;7;7;0;0;2;2;2;0;0;Leonidas Bianchi, Frederik Poulsen
+1;41;f521;c113;Alavés;league;7;8;8;1;1;2;2;2;0;0;Pontus Karlsson, Calvin Okeke
+1;70;f534;c113;Alavés;league;7;8;8;1;1;2;2;2;0;0;Pontus Karlsson, Calvin Okeke
+1;111;f723;c68;Bayern München;league;10;8;8;1;0;2;2;0;2;0;Leon Hartmann, Matthias Pichler
+1;70;f763;c83;Hamburger SV;league;9;8;8;1;0;1;2;2;0;0;Romano Fuchs, Kevin Lang
+1;41;f976;c178;Brest;league;7;7;7;1;0;0;1;1;0;0;Willum Einarsson
+1;70;f988;c178;Brest;league;7;7;7;0;0;0;2;2;0;0;Willum Einarsson, Jørgen Pedersen
+1;41;f1433;c246;Moreirense;league;8;7;7;1;0;1;1;1;0;0;Riechedly Hooi
+1;70;f1447;c246;Moreirense;league;8;7;7;1;0;1;1;1;0;0;Riechedly Hooi
+1;107;f2152;c68;Bayern München;cup;10;8;8;1;0;2;2;0;2;0;Leon Hartmann, Matthias Pichler
+2;41;f67;c43;Bournemouth;league;10;8;8;1;0;0;2;2;0;0;Josh Robinson, Rúben Nunes
+2;70;f77;c43;Bournemouth;league;10;8;8;1;0;0;2;2;0;0;Josh Robinson, Rúben Nunes
+2;70;f761;c72;VfB Stuttgart;league;9;9;9;1;2;2;3;3;0;0;Alexander Steiner, Veljko Mitrović, Otar Kvaratskhelia
+2;96;f773;c73;Freiburg;league;10;9;8;1;0;3;2;2;0;0;Bryan Yotún, Luis Fernando Velázquez
+2;18;f1593;c271;Boavista;cup;5;9;6;1;0;0;0;0;0;0;

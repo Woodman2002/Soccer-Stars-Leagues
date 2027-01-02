@@ -1,0 +1,45 @@
+﻿ochtend;soort;dag;club;id;naam;code;anders;voor_loon;voor_duel;voor_goal;voor_tekengeld;voor_jaren;voor_rol;voor_beraad;voor_prijs;na_loon;na_duel;na_goal;na_tekengeld;na_jaren;na_rol;na_beraad;na_prijs;heroverwogen;oorspronkelijke_afspraak
+3-0 (1);bod;0;Real Betis;c105;Fernando Ortiz;pfl0o4t-0;0;23500;0;17600;57000;3;6;0;5270000;23500;0;17600;57000;3;6;0;5270000;1;1
+3-0 (1);bod;0;Vitesse;c26;Louis Michel;p13q6zp9-4;0;320;0;220;3000;1;5;1;0;320;0;220;3000;1;5;1;0;1;1
+3-0 (1);bod;0;Wolves;c51;Josh Ellis;pm5k7i8-1;1;22000;9100;0;18000;1;7;0;10574000;22500;0;0;18000;1;7;0;10574000;1;0
+3-0 (1);contract;0;Wolves;c51;Josh Ellis;pm5k7i8-1;1;22000;9100;0;18000;1;7;;;22500;0;0;18000;1;7;;;0;
+4-0 (1);bod;0;Levante;c118;Nathan Sissoko;p1hz5vw4-4;1;19800;8000;13700;192000;1;7;1;0;20500;0;0;192000;1;7;1;0;1;0
+4-0 (1);bod;0;Catanzaro;c161;Louis Lemmens;p18ah9qj-7;1;170;63;0;1000;1;2;1;0;170;0;0;1000;1;2;1;0;1;0
+4-0 (1);bod;0;Lille;c174;Jean Singo;ppldu53-1;1;12400;0;8500;29000;3;3;1;1762000;12200;0;0;29000;3;3;1;1762000;1;0
+4-0 (1);bod;0;Union SG;c204;Jean Singo;ppldu53-1;1;12700;0;9000;40000;4;4;1;1762000;13000;0;0;40000;4;4;1;1762000;1;0
+4-0 (1);bod;0;West Ham;c50;Christian Mukau;p1vcexe7-0;1;9000;0;6400;73000;3;6;0;0;9200;0;0;73000;3;6;0;0;1;0
+4-0 (1);bod;0;Hannover 96;c90;Nathan Sissoko;p1hz5vw4-4;1;17900;7600;12900;191000;1;7;1;0;18500;0;0;191000;1;7;1;0;1;0
+4-0 (1);contract;0;West Ham;c50;Christian Mukau;p1vcexe7-0;1;9000;0;6400;73000;3;6;;;9200;0;0;73000;3;6;;;0;
+5-0 (1);bod;0;Sevilla;c112;Boubacar Soumah;p14a20eg-7;1;10100;3550;0;6000;1;7;1;3119000;10200;0;0;6000;1;7;1;3119000;1;0
+5-0 (1);bod;0;Lille;c174;Dani Fernández;p1nqmfu8-4;1;12900;0;8500;29000;3;5;0;7155000;13100;0;0;29000;3;5;0;7155000;1;0
+5-0 (1);bod;0;Felgueiras;c262;Lars van der Heijden;p1htrqd-3;1;680;0;420;8000;1;6;0;0;680;0;0;8000;1;6;0;0;1;0
+5-0 (1);bod;0;West Brom;c57;Matteo Gallo;p2o1f7r-1;1;3100;0;2075;14000;4;5;1;0;3200;0;0;14000;4;5;1;0;1;0
+5-0 (1);contract;0;Lille;c174;Dani Fernández;p1nqmfu8-4;1;12900;0;8500;29000;3;5;;;13100;0;0;29000;3;5;;;0;
+5-0 (1);contract;0;Felgueiras;c262;Lars van der Heijden;p1htrqd-3;1;680;0;420;8000;1;6;;;680;0;0;8000;1;6;;;0;
+6-0 (1);bod;0;Leicester City;c62;Piotr Wróbel;p1rbk4y4-1;1;5500;2275;0;10000;2;6;0;552000;5800;0;0;10000;2;6;0;552000;1;0
+6-0 (1);contract;0;Leicester City;c62;Piotr Wróbel;p1rbk4y4-1;1;5500;2275;0;10000;2;6;;;5800;0;0;10000;2;6;;;0;
+23901 (1);bod;0;Amarante;c270;Sven Kuipers;p18fj69t-0;1;2250;850;1450;18000;1;7;1;0;2200;0;0;18000;1;7;1;0;1;0
+23904 (1);bod;0;Frosinone;c150;Harvey Ellis;p14nhbnq-0;1;6400;2475;4250;27000;1;7;1;0;6700;0;0;27000;1;7;1;0;1;0
+4-0 (3);bod;0;Levante;c118;Nathan Sissoko;p1hz5vw4-4;1;19800;8000;13700;192000;1;7;1;0;20500;0;0;192000;1;7;1;0;1;0
+4-0 (3);bod;0;Catanzaro;c161;Louis Lemmens;p18ah9qj-7;1;170;63;0;1000;1;2;1;0;170;0;0;1000;1;2;1;0;1;0
+4-0 (3);bod;0;Lille;c174;Jean Singo;ppldu53-1;1;12400;0;8500;29000;3;3;1;1762000;12200;0;0;29000;3;3;1;1762000;1;0
+4-0 (3);bod;0;Union SG;c204;Jean Singo;ppldu53-1;1;12700;0;9000;40000;4;4;1;1762000;13000;0;0;40000;4;4;1;1762000;1;0
+4-0 (3);bod;0;West Ham;c50;Christian Mukau;p1vcexe7-0;1;9000;0;6400;73000;3;6;0;0;9200;0;0;73000;3;6;0;0;1;0
+4-0 (3);bod;0;Hannover 96;c90;Nathan Sissoko;p1hz5vw4-4;1;17900;7600;12900;191000;1;7;1;0;18500;0;0;191000;1;7;1;0;1;0
+4-0 (3);bod;1;Cesena;c163;Serge Moutoussamy;p1l776fo-0;1;1475;0;810;12000;4;6;1;0;1500;0;0;12000;4;6;1;0;1;0
+4-0 (3);bod;1;Sint-Truiden;c210;Luiz Rodrigues;p97ekpx-0;1;3600;0;2075;7000;3;0;1;1689000;3600;0;0;7000;3;0;1;1689000;1;0
+4-0 (3);bod;1;Chaves;c260;Takumi Yamamoto;p86q56i-0;1;190;0;110;0;3;5;1;0;190;0;0;0;3;5;1;0;1;0
+4-0 (3);bod;1;Borussia Mönchengladbach;c78;Callum Balogh;p3v98je-3;1;5600;2200;0;27000;2;5;1;0;5800;0;0;27000;2;5;1;0;1;0
+4-0 (3);bod;2;Lorient;c182;Renan Pereira;p1wz9sem-2;1;9300;0;6400;24000;3;6;0;788000;9400;0;0;24000;3;6;0;788000;1;0
+4-0 (3);bod;2;Beerschot;c219;Tobias Lehmann;p93ceie-6;1;4000;0;2150;7000;3;6;1;1601000;4050;0;0;7000;3;6;1;1601000;1;0
+4-0 (3);bod;2;Newcastle United;c41;George White;p1xek3eb-0;1;49000;18600;0;36000;1;6;0;12453000;50500;0;0;36000;1;6;0;12453000;1;0
+4-0 (3);bod;2;Borussia Mönchengladbach;c78;Sander van den Heuvel;pxf9ahw-2;1;;;;;;;;;2075;0;0;4000;3;0;0;813000;0;
+4-0 (3);contract;0;West Ham;c50;Christian Mukau;p1vcexe7-0;1;9000;0;6400;73000;3;6;;;9200;0;0;73000;3;6;;;0;
+4-0 (3);contract;1;Catanzaro;c161;Louis Lemmens;p18ah9qj-7;1;170;63;0;1000;1;2;;;170;0;0;1000;1;2;;;0;
+4-0 (3);contract;2;Cesena;c163;Serge Moutoussamy;p1l776fo-0;1;1475;0;810;12000;4;6;;;1500;0;0;12000;4;6;;;0;
+4-0 (3);contract;2;Strasbourg;c177;Nathan Sissoko;p1hz5vw4-4;1;20500;0;0;81000;1;5;;;19500;0;0;81000;1;5;;;0;
+4-0 (3);contract;2;Lorient;c182;Renan Pereira;p1wz9sem-2;1;9300;0;6400;24000;3;6;;;9400;0;0;24000;3;6;;;0;
+4-0 (3);contract;2;Sint-Truiden;c210;Luiz Rodrigues;p97ekpx-0;1;3600;0;2075;7000;3;0;;;3600;0;0;7000;3;0;;;0;
+4-0 (3);contract;2;Chaves;c260;Takumi Yamamoto;p86q56i-0;1;190;0;110;0;3;5;;;190;0;0;0;3;5;;;0;
+4-0 (3);contract;2;Newcastle United;c41;George White;p1xek3eb-0;1;49000;18600;0;36000;1;6;;;50500;0;0;36000;1;6;;;0;
+4-0 (3);contract;2;Borussia Mönchengladbach;c78;Sander van den Heuvel;pxf9ahw-2;1;;;;;;;;;2075;0;0;4000;3;0;;;0;

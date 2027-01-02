@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
-import {oudeBeginstand} from './beginstand.mjs';
+import {oudeBeginstand,fondsenBeginstand} from './beginstand.mjs';
 
 globalThis.window={addEventListener(){}};
 globalThis.matchMedia=()=>({matches:false,addEventListener(){}});
@@ -350,8 +350,14 @@ test('Fonds 14 · gewone koop en verkoop vereisen dat beide rekeningen op de eur
  assert.ok(D.validOwner21(w,Object.values(w.teams)));
 });
 
+function fondsOpening49(){
+ const w=fondsenBeginstand();
+ assert.ok(S.validWorld(w));
+ return w;
+}
+
 test('Fonds 15 · onboekbaar dividend laat kas, eigenaars, marktfonds en uitkeringsrecht intact',()=>{
- const w=world(),t=w.teams.c1,ask=D.shareQuote22(w,t,51).ask;
+ const w=fondsOpening49(),t=w.teams.c1,ask=D.shareQuote22(w,t,51).ask;
  const z=D.owner21(w);
  D.payPrivate21(w,ask,'Vorig inkomen','c1');
  D.tradeOwner21(w,t,51,ask);
@@ -384,7 +390,7 @@ test('Fonds 15 · onboekbaar dividend laat kas, eigenaars, marktfonds en uitkeri
 });
 
 test('Fonds 16 · bij hetzelfde winstbedrag begrenst de ruimte na loonreserve en onderhoud de uitkering',()=>{
- const w=world(),t=w.teams.c1;
+ const w=fondsOpening49(),t=w.teams.c1;
  Object.assign(t.board20,{business:1,investment:.4,growth:.1,finance:.8});
  w.year=2;w.day=1;t.ledger={year:1,balance9:{profit:200}};
  const plan=F.budgetForecast(w,t);
@@ -404,4 +410,50 @@ test('Fonds 16 · bij hetzelfde winstbedrag begrenst de ruimte na loonreserve en
  assert.equal(anonymous(w),0);
  assert.equal(units(t.cash)+sum(w.owner21.investors34)+units(w.owner21.market42),start);
  assert.ok(I.validate(w));
+});
+
+test('Fonds 17 · een nieuwe selectie keert alleen uit wat er na de verplichtingen overblijft',()=>{
+ const w=world(),t=w.teams.c1;
+ const ask=D.shareQuote22(w,t,51).ask;
+ D.payPrivate21(w,ask,'Vorig inkomen',t.id);
+ D.tradeOwner21(w,t,51,ask);
+ assert.equal(w.owner21.portfolio[t.id].pct,51);
+ w.year++;w.day=1;
+ t.ledger={year:1,balance9:{profit:200}};
+ const plan=F.budgetForecast(w,t);
+ const outstanding=Math.max(D.ownerValue21(w,t).due,F.dueNow42(w,t));
+ const room=units(Math.min(t.cash-outstanding,plan.prudent29)-plan.maintenance)-units(plan.payroll)/2;
+ const allowed=Math.max(0,Math.floor(Math.min(200000,room)/1000));
+ assert.equal(D.ownerDividend21(w,t),allowed);
+ const capture=()=>structuredClone([w.owner21,w.private21,t.cash,t.flows,t.dividend21]);
+ const before=capture();
+ D.ownerFund21(w,t,'dividend',allowed+1);
+ assert.deepEqual(capture(),before);
+ if(!allowed){
+  D.ownerFund21(w,t,'dividend');
+  assert.deepEqual(capture(),before);
+ }
+});
+
+test('Fonds 18 · een halve euro onder de grens is geen hele duizend, exact op de grens wel',()=>{
+ for(const [kosten,correctie,ruimte,verwacht] of [[3,0,98000,98],[4,0,97999,97],[2,1,97999.5,97],[1,1,98000.5,98]]){
+  const w=fondsOpening49(),t=w.teams.c1,ask=D.shareQuote22(w,t,51).ask;
+  D.payPrivate21(w,ask,'Vorig inkomen',t.id);
+  D.tradeOwner21(w,t,51,ask);
+  assert.equal(w.owner21.portfolio[t.id].pct,51);
+  w.year++;w.day=1;t.ledger={year:1,balance9:{profit:200}};
+  Object.assign(t.board20,{business:1,investment:.4,growth:.1,finance:.8});
+  t.cash=(units(t.cash)-kosten)/1000;
+  t.payAdjustment=correctie/1000;
+  const plan=F.budgetForecast(w,t);
+  assert.equal(units(2*(Math.min(t.cash,plan.prudent29)-plan.maintenance)-plan.payroll)/2,ruimte);
+  assert.equal(D.ownerDividend21(w,t),verwacht);
+  const kas=units(t.cash);
+  D.ownerFund21(w,t,'dividend',verwacht+1);
+  assert.equal(units(t.cash),kas);
+  D.ownerFund21(w,t,'dividend',verwacht);
+  assert.equal(units(t.cash),kas-1000*verwacht);
+  assert.equal(t.dividend21,w.year);
+  assert.ok(D.validOwner21(w,Object.values(w.teams)));
+ }
 });

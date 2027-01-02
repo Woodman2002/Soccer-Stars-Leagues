@@ -1,0 +1,361 @@
+[
+  {
+    "club": "Tubize",
+    "jaar": 10,
+    "dag": 172,
+    "oude_boedel_open": true,
+    "nieuwe_lening": 5000,
+    "jaarloon": 35672,
+    "scouting": {
+      "dag": 20,
+      "terug": 27,
+      "kosten": 442,
+      "kennis": 52
+    },
+    "kas_na_week_52": 9138,
+    "kas_na_besluiten": 9138,
+    "doorlopend": 6,
+    "spelers": [
+      {
+        "id": "herstart-p1qchupg-1",
+        "naam": "Toon Maes",
+        "weekloon": 129,
+        "besproken": 2,
+        "jaarbegroting": [
+          1884,
+          12824,
+          27890
+        ],
+        "tekengeld": 0,
+        "jaren": 3,
+        "nieuw_weekloon": 128
+      },
+      {
+        "id": "herstart-p1r6gnsd-2",
+        "naam": "Mathias Van Damme",
+        "weekloon": 159,
+        "besproken": 1,
+        "jaarbegroting": [
+          1884,
+          21929,
+          43084
+        ],
+        "tekengeld": 0,
+        "jaren": 3,
+        "nieuw_weekloon": 150
+      },
+      {
+        "id": "herstart-p1qwh23e-3",
+        "naam": "Vincent Ndao",
+        "weekloon": 80,
+        "besproken": 2,
+        "jaarbegroting": [
+          1884,
+          8792,
+          19826
+        ],
+        "tekengeld": 0,
+        "jaren": 3,
+        "nieuw_weekloon": 83
+      },
+      {
+        "id": "herstart-p1pij1mj-4",
+        "naam": "Ayoub Cherif",
+        "weekloon": 64,
+        "besproken": 2,
+        "jaarbegroting": [
+          1884,
+          19197,
+          40636
+        ],
+        "tekengeld": 0,
+        "jaren": 2,
+        "nieuw_weekloon": 58
+      },
+      {
+        "id": "herstart-p1p8jfxk-5",
+        "naam": "Théo David",
+        "weekloon": 79,
+        "besproken": 2,
+        "jaarbegroting": [
+          1884,
+          -572,
+          1098
+        ],
+        "tekengeld": 0,
+        "jaren": 3,
+        "nieuw_weekloon": 99
+      },
+      {
+        "id": "herstart-p1psinbi-7",
+        "naam": "Seppe Dumont",
+        "weekloon": 77,
+        "besproken": 2,
+        "jaarbegroting": [
+          1884,
+          4292,
+          10826
+        ],
+        "tekengeld": 0,
+        "jaren": 3,
+        "nieuw_weekloon": 92
+      },
+      {
+        "id": "herstart-p1oekmun-8",
+        "naam": "Yari Verstraete",
+        "weekloon": 98,
+        "besproken": 2,
+        "redenen": [
+          "Het bestuur wil meer reserve houden voor seizoen 11."
+        ],
+        "jaren": 1,
+        "nieuw_weekloon": 98
+      }
+    ]
+  },
+  {
+    "club": "Deinze",
+    "jaar": 10,
+    "dag": 172,
+    "oude_boedel_open": true,
+    "nieuwe_lening": 5000,
+    "jaarloon": 34372,
+    "scouting": {
+      "dag": 2,
+      "terug": 8,
+      "kosten": 419,
+      "kennis": 52
+    },
+    "kas_na_week_52": 13076,
+    "kas_na_besluiten": 13076,
+    "doorlopend": 6,
+    "spelers": [
+      {
+        "id": "herstart-piu7zpt-0",
+        "naam": "Lander Vandenberghe",
+        "weekloon": 90,
+        "besproken": 2,
+        "redenen": [
+          "Het bestuur wil meer reserve houden voor seizoen 11."
+        ],
+        "jaren": 1,
+        "nieuw_weekloon": 90
+      },
+      {
+        "id": "herstart-pik8e0u-1",
+        "naam": "Mathias Cools",
+        "weekloon": 117,
+        "besproken": 2,
+        "jaarbegroting": [
+          6469,
+          14939,
+          24519,
+          49090
+        ],
+        "tekengeld": 0,
+        "jaren": 3,
+        "nieuw_weekloon": 130
+      },
+      {
+        "id": "herstart-pia8sbv-2",
+        "naam": "Ilias Lemaire",
+        "weekloon": 107,
+        "besproken": 1,
+        "jaarbegroting": [
+          6469,
+          28685,
+          52011,
+          76392
+        ],
+        "tekengeld": 0,
+        "jaren": 4,
+        "nieuw_weekloon": 135
+      },
+      {
+        "id": "herstart-pi096mw-3",
+        "naam": "Bryan Guilavogui",
+        "weekloon": 127,
+        "besproken": 2,
+        "jaarbegroting": [
+          6469,
+          21604,
+          37849,
+          62325
+        ],
+        "tekengeld": 0,
+        "jaren": 3,
+        "nieuw_weekloon": 138
+      },
+      {
+        "id": "herstart-pjy6ehp-4",
+        "naam": "Christian Keïta",
+        "weekloon": 97,
+        "besproken": 2,
+        "jaarbegroting": [
+          6469,
+          2692,
+          4289,
+          29145
+        ],
+        "tekengeld": 0,
+        "jaren": 3,
+        "nieuw_weekloon": 116
+      },
+      {
+        "id": "herstart-pjo6ssq-5",
+        "naam": "Nathan Rousseau",
+        "weekloon": 39,
+        "besproken": 2,
+        "jaarbegroting": [
+          6469,
+          8629,
+          16163,
+          40924
+        ],
+        "tekengeld": 0,
+        "jaren": 3,
+        "nieuw_weekloon": 43
+      },
+      {
+        "id": "herstart-pje773r-6",
+        "naam": "Ilias Claes",
+        "weekloon": 84,
+        "besproken": 2,
+        "jaarbegroting": [
+          6469,
+          10770,
+          20445,
+          45111
+        ],
+        "tekengeld": 0,
+        "jaren": 2,
+        "nieuw_weekloon": 82
+      }
+    ]
+  },
+  {
+    "club": "Knokke",
+    "jaar": 10,
+    "dag": 172,
+    "oude_boedel_open": true,
+    "nieuwe_lening": 5000,
+    "jaarloon": 33904,
+    "scouting": {
+      "dag": 1,
+      "terug": 8,
+      "kosten": 442,
+      "kennis": 52
+    },
+    "kas_na_week_52": 15540,
+    "kas_na_besluiten": 15540,
+    "doorlopend": 7,
+    "spelers": [
+      {
+        "id": "herstart-p9mcl6u-0",
+        "naam": "Mathias Vandenberghe",
+        "weekloon": 87,
+        "besproken": 2,
+        "jaarbegroting": [
+          9920,
+          13467,
+          24884,
+          46976,
+          83264
+        ],
+        "tekengeld": 0,
+        "jaren": 3,
+        "nieuw_weekloon": 93
+      },
+      {
+        "id": "herstart-p9wc6vt-1",
+        "naam": "Arne Van Damme",
+        "weekloon": 120,
+        "besproken": 1,
+        "jaarbegroting": [
+          9920,
+          35260
+        ],
+        "tekengeld": 0,
+        "jaren": 2,
+        "nieuw_weekloon": 95
+      },
+      {
+        "id": "herstart-p92ddsw-2",
+        "naam": "Thibaut Pauwels",
+        "weekloon": 112,
+        "besproken": 2,
+        "jaarbegroting": [
+          9920,
+          17663,
+          33276,
+          54728,
+          90376
+        ],
+        "tekengeld": 0,
+        "jaren": 4,
+        "nieuw_weekloon": 105
+      },
+      {
+        "id": "herstart-p9cczhv-3",
+        "naam": "Thibaut Wouters",
+        "weekloon": 69,
+        "besproken": 2,
+        "jaarbegroting": [
+          9920,
+          32624,
+          61378,
+          91187
+        ],
+        "tekengeld": 0,
+        "jaren": 4,
+        "nieuw_weekloon": 63
+      },
+      {
+        "id": "herstart-paqazyq-4",
+        "naam": "Arthur Renard",
+        "weekloon": 115,
+        "besproken": 2,
+        "jaarbegroting": [
+          9920,
+          28481,
+          53092,
+          83542
+        ],
+        "tekengeld": 0,
+        "jaren": 3,
+        "nieuw_weekloon": 92
+      },
+      {
+        "id": "herstart-pagbe9r-7",
+        "naam": "Robbe Van den Bossche",
+        "weekloon": 53,
+        "besproken": 2,
+        "jaarbegroting": [
+          9920,
+          27302,
+          52554,
+          83645
+        ],
+        "tekengeld": 0,
+        "jaren": 2,
+        "nieuw_weekloon": 35
+      },
+      {
+        "id": "herstart-pbu9eqm-8",
+        "naam": "Toon Goossens",
+        "weekloon": 96,
+        "besproken": 2,
+        "jaarbegroting": [
+          9920,
+          22482,
+          42914,
+          69185,
+          104192
+        ],
+        "tekengeld": 0,
+        "jaren": 4,
+        "nieuw_weekloon": 105
+      }
+    ]
+  }
+]

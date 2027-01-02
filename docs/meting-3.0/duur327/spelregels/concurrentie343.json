@@ -1,0 +1,118 @@
+{
+  "hash": "2dfb89039df74d2bddeec34837cca1bb7d858db8f28770f45ab7a13470871cfa",
+  "trials": 16,
+  "seed": 23901,
+  "opening": {
+    "employers": 87,
+    "players": 1002,
+    "min": 5,
+    "max": 19,
+    "zero": 0,
+    "short": 0,
+    "positive": 87,
+    "exact": 0
+  },
+  "player": "Carlos Gil",
+  "id": "p1s636f3-0",
+  "seller": "extESP",
+  "purchase": "c0",
+  "lease": "extENG",
+  "cases": [
+    {
+      "offer": {
+        "fee": 6327,
+        "role": 2,
+        "weekly": 7.8,
+        "years": 3,
+        "sign": 20
+      },
+      "loan": {
+        "fee": 0,
+        "loan": true,
+        "share": 1
+      },
+      "canPay": true,
+      "due": 2,
+      "sale": 0,
+      "rent": 0.20896385156192504,
+      "winner": "extENG",
+      "cash": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "offer": {
+        "fee": 6327,
+        "role": 2,
+        "weekly": 8.6,
+        "years": 3,
+        "sign": 20
+      },
+      "loan": {
+        "fee": 0,
+        "loan": true,
+        "share": 1
+      },
+      "canPay": true,
+      "due": 2,
+      "sale": 0.7059668920187907,
+      "rent": 0.20896385156192504,
+      "winner": "c0",
+      "cash": [
+        6327,
+        -6347,
+        0
+      ]
+    },
+    {
+      "offer": {
+        "fee": 6327,
+        "role": 2,
+        "weekly": 9.8,
+        "years": 3,
+        "sign": 20
+      },
+      "loan": {
+        "fee": 0,
+        "loan": true,
+        "share": 1
+      },
+      "canPay": true,
+      "due": 2,
+      "sale": 1.651981150402925,
+      "rent": 0.20896385156192504,
+      "winner": "c0",
+      "cash": [
+        6327,
+        -6347,
+        0
+      ]
+    },
+    {
+      "offer": {
+        "fee": 6327,
+        "role": 2,
+        "weekly": 9.8,
+        "years": 3,
+        "sign": 20
+      },
+      "loan": {
+        "fee": 0,
+        "loan": true,
+        "share": 1
+      },
+      "canPay": false,
+      "due": 2,
+      "sale": "Te weinig geld voor de directe betaling.",
+      "rent": 0.20896385156192504,
+      "winner": "extENG",
+      "cash": [
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

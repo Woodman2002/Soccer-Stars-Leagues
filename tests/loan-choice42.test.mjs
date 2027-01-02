@@ -7,8 +7,9 @@ const {world_career:C,world_deals:D,world_loans:L,world_recruitment:R,world_abro
 
 test('Verhuur – extra minuten zijn geen loonbesparing. Loonnood en aantoonbare ontwikkelruimte tellen wel',()=>{
  const w=C.createWorld('c0',23901),{c137:owner,c156:t}=w.teams;
- const p=owner.roster.find(x=>x.id==='pyxwhdq-6');
- p.potential=Q.overall(p)-10;
+ // Bianchi has no projected gain at the start. Only an observed year
+ // of improvement can change the club's estimate in this comparison.
+ const p=owner.roster.find(x=>x.id==='p101uw5m-2');
  assert.ok(D.potential12(w,owner,p).estimate<=Q.overall(p));
  assert.ok(R.view14(w,owner).wageRoom>0&&!D.recoverySale11(w,owner));
  const fee=(gain,share=1,option=false)=>L.loanFee12(w,p,share,option,owner,t,
@@ -25,7 +26,8 @@ test('Verhuur – extra minuten zijn geen loonbesparing. Loonnood en aantoonbare
  assert.equal(fee(.8),fee(0));
  assert.equal(fee(.8,0),unpaid);
  owner.cash=cash;
- p.potential=Q.overall(p)+12;
+ const rating=Q.overall(p);
+ p.development=[{before:rating-3,after:rating,minutes:900}];
  assert.ok(D.potential12(w,owner,p).estimate>Q.overall(p));
  assert.ok(fee(.8)<fee(0));
 });
@@ -35,7 +37,7 @@ test('Buitenlandse verhuurder – het loonaandeel dat hij elders nog draagt telt
  const owner=A.schools42(w).find(s=>s.id==='extBRA');
  const p=owner.roster.find(x=>!x.young42&&x.contract>=2);
  const fee=()=>L.loanFee12(w,p,1,false,owner,t,{pathway:{home:.2,gain:0,prospect:0}});
- owner.receipts42=52*owner.roster.reduce((s,x)=>s+(x.young42?0:Q.wage(x)),0)+1;
+ owner.receipts42=A.tuition(owner)+52*owner.roster.reduce((s,x)=>s+(x.young42?0:Q.wage(x)),0)+1;
  owner.cash=1;
  const normal=fee();
  owner.outgoing42=[{id:'uitgeleend',weekly:Q.wage(p),share:1}];

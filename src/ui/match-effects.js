@@ -103,18 +103,34 @@ function groupView(m){
 function requirements(m){
  if(m.series||m.decider||m.practice||m.phase==='done')return '';
  const {esc}=modUiShared;
+ const goals=n=>modUiShared.quantity(n,'goal');
+ const fold=(rows,explain)=>'<details class="fold12" name="pause34"><summary>Wat staat er op het spel?</summary>'+rows+
+  '<small>'+explain+'</small></details>';
+ if(m.ko){
+  const extra=m.half>=3;
+  const tie=extra?'strafschoppen':'verlenging';
+  const rows=m.teams.map((team,side)=>{
+   const {margin}=modCoreClock.objective19(m,side);
+   const status=margin>0?'Deze stand volstaat voor winst':
+    margin<0?'Nog '+goals(-margin)+' voor '+tie+' en '+goals(1-margin)+' voor winst':
+    extra&&m.goldenGoal?'De volgende goal beslist':
+    (extra?'Bij deze stand volgen strafschoppen':'Bij deze stand volgt verlenging')+'. Nog 1 goal voor winst';
+   return '<div class="read16"><strong>'+esc(team.name)+'</strong><br><b>'+status+'</b></div>';
+  }).join('');
+  const rule=m.leg?'De twee uitslagen tellen samen. Uitdoelpunten tellen even zwaar. ':'';
+  return fold(rows,rule+'Dit geldt als de tegenstander niet meer scoort.'+
+   (m.goldenGoal&&!extra?' In de verlenging beslist de eerste goal.':''));
+ }
  const rows=m.teams.map((team,side)=>{
   const {stake,margin,minimum,short,optional}=modCoreClock.objective19(m,side);
   if(!stake?.label)return '';
-  const goals=n=>n+(n===1?' goal':' goals');
   const status=optional?'Nog '+goals(short)+' voor zekerheid':
    margin<minimum?'Nog '+goals(minimum-margin)+' nodig':
    stake.draw==='enough'?'Deze stand volstaat':'Vereiste marge gehaald';
   return '<div class="read16"><strong>'+esc(team.name)+'</strong><br>'+esc(stake.label)+
    '<br><b>'+status+'</b></div>';
  }).join('');
- return rows?'<details class="fold12" name="pause34"><summary>Wat staat er op het spel?</summary>'+rows+
-  '<small>Gebaseerd op de ranglijst vóór deze speelronde en de score in dit duel. Tussenstanden op andere velden zijn voor beide trainers onbekend.</small></details>':'';
+ return rows?fold(rows,'Gebaseerd op de ranglijst vóór deze speelronde en de score in dit duel. Tussenstanden op andere velden zijn voor beide trainers onbekend.'):'';
 }
 function resultMoment(m){
  if(m.phase!=='done')return '';

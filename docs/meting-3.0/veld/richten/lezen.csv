@@ -1,0 +1,49 @@
+duel,aan_zet,kwaliteiten,inschatting,beurten,zicht,tactiek,zetten_per_beurt,anders_bij_andere_inschatting,overslaan,pogingen,op_doel,goals,tegen_bij_eigen_beurt,xg,goal_alleen_met_deze_inschatting,goal_bij_beide_inschattingen
+Bayern–Helmond,Bayern,eigen,eigen,147,83.63,82.89,167.74,144,0,84,66,56,1,55.916,32,24
+Bayern–Helmond,Bayern,eigen,berekend met andere vier waarden,147,44.79,52.98,65.93,144,0,70,51,29,0,28.575,5,24
+Bayern–Helmond,Bayern,van andere vijf,eigen,147,83.63,82.89,140.44,135,0,32,24,16,0,17.1,9,7
+Bayern–Helmond,Bayern,van andere vijf,berekend met andere vier waarden,147,44.79,52.98,63.44,135,0,23,13,10,1,10.891,3,7
+Bayern–Helmond,Helmond,eigen,eigen,103,42.51,44.83,24.92,96,0,19,12,6,0,6.608,1,5
+Bayern–Helmond,Helmond,eigen,berekend met andere vier waarden,103,81.08,74.37,88.17,96,0,25,17,12,0,11.558,7,5
+Bayern–Helmond,Helmond,van andere vijf,eigen,103,42.51,44.83,25.68,101,0,35,26,16,2,16.983,3,13
+Bayern–Helmond,Helmond,van andere vijf,berekend met andere vier waarden,103,81.08,74.37,100.58,101,0,60,44,35,2,33.998,22,13
+Real–Barcelona,Real,eigen,eigen,101,81.95,82.08,165.6,53,0,53,40,30,2,32.65,3,27
+Real–Barcelona,Real,eigen,berekend met andere vier waarden,101,83.24,82.78,165.24,53,0,53,41,32,1,34.101,5,27
+Real–Barcelona,Real,van andere vijf,eigen,101,81.95,82.08,164.22,52,0,47,37,32,3,32.16,3,29
+Real–Barcelona,Real,van andere vijf,berekend met andere vier waarden,101,83.24,82.78,164.12,52,0,51,40,32,1,33.218,3,29
+Real–Barcelona,Barcelona,eigen,eigen,106,83.21,85.19,171.54,52,0,54,50,39,1,37.593,4,35
+Real–Barcelona,Barcelona,eigen,berekend met andere vier waarden,106,81.88,84.46,169.4,52,0,54,49,38,0,38.458,3,35
+Real–Barcelona,Barcelona,van andere vijf,eigen,106,83.21,85.19,173.73,53,0,59,48,37,0,38.024,2,35
+Real–Barcelona,Barcelona,van andere vijf,berekend met andere vier waarden,106,81.88,84.46,168.89,53,0,60,47,37,1,37.625,2,35
+Real–Helmond,Real,eigen,eigen,149,81.99,82.15,171.58,146,0,90,73,56,0,53.952,30,26
+Real–Helmond,Real,eigen,berekend met andere vier waarden,149,43.45,52.72,66.56,146,0,72,56,30,0,28.433,4,26
+Real–Helmond,Real,van andere vijf,eigen,149,81.99,82.15,145.21,135,0,41,32,23,0,21.066,9,14
+Real–Helmond,Real,van andere vijf,berekend met andere vier waarden,149,43.45,52.72,64.7,135,0,31,21,15,1,14.691,1,14
+Real–Helmond,Helmond,eigen,eigen,103,42.36,44.05,23.75,91,0,19,14,9,1,7.133,1,8
+Real–Helmond,Helmond,eigen,berekend met andere vier waarden,103,80.32,73.33,84.7,91,0,22,18,14,0,12.2,6,8
+Real–Helmond,Helmond,van andere vijf,eigen,103,42.36,44.05,23.94,100,0,44,34,19,1,17.715,3,16
+Real–Helmond,Helmond,van andere vijf,berekend met andere vier waarden,103,80.32,73.33,94.94,100,0,55,44,31,0,30.025,15,16
+Real–MVV,Real,eigen,eigen,143,81.95,82.06,172.27,137,0,92,73,56,1,49.717,33,23
+Real–MVV,Real,eigen,berekend met andere vier waarden,143,43.09,52.6,64.49,137,0,72,55,30,2,29.948,7,23
+Real–MVV,Real,van andere vijf,eigen,143,81.95,82.06,140.2,126,0,39,24,14,0,14.875,4,10
+Real–MVV,Real,van andere vijf,berekend met andere vier waarden,143,43.09,52.6,62.5,126,1,34,23,11,0,9.775,1,10
+Real–MVV,MVV,eigen,eigen,102,43.52,45.46,26.05,91,0,16,12,8,0,7.0,1,7
+Real–MVV,MVV,eigen,berekend met andere vier waarden,102,81.87,74.65,91.63,91,0,21,15,12,0,10.408,5,7
+Real–MVV,MVV,van andere vijf,eigen,102,43.52,45.46,26.88,102,0,46,34,17,1,19.851,1,16
+Real–MVV,MVV,van andere vijf,berekend met andere vier waarden,102,81.87,74.65,106.04,102,0,57,42,32,0,31.959,16,16
+Roda–Ajax,Roda,eigen,eigen,122,50.72,52.36,50.91,113,0,31,22,10,0,11.666,3,7
+Roda–Ajax,Roda,eigen,berekend met andere vier waarden,122,68.38,65.69,85.16,113,0,33,24,13,1,15.583,6,7
+Roda–Ajax,Roda,van andere vijf,eigen,122,50.72,52.36,52.25,112,0,45,28,17,1,18.559,5,12
+Roda–Ajax,Roda,van andere vijf,berekend met andere vier waarden,122,68.38,65.69,89.55,112,0,54,38,23,0,26.409,11,12
+Roda–Ajax,Ajax,eigen,eigen,138,69.91,69.37,113.09,132,0,66,44,30,0,28.108,14,16
+Roda–Ajax,Ajax,eigen,berekend met andere vier waarden,138,52.42,56.0,72.59,132,0,60,43,25,1,18.399,9,16
+Roda–Ajax,Ajax,van andere vijf,eigen,138,69.91,69.37,104.59,114,0,38,24,14,0,14.658,6,8
+Roda–Ajax,Ajax,van andere vijf,berekend met andere vier waarden,138,52.42,56.0,68.55,114,0,34,18,11,0,10.616,3,8
+Roda–Helmond,Roda,eigen,eigen,158,50.17,51.67,50.47,122,0,37,21,12,0,11.142,6,6
+Roda–Helmond,Roda,eigen,berekend met andere vier waarden,158,43.39,46.47,32.44,122,0,34,19,10,0,10.042,4,6
+Roda–Helmond,Roda,van andere vijf,eigen,158,50.17,51.67,49.18,119,0,41,21,11,0,11.0,3,8
+Roda–Helmond,Roda,van andere vijf,berekend met andere vier waarden,158,43.39,46.47,31.8,119,0,26,18,10,0,9.425,2,8
+Roda–Helmond,Helmond,eigen,eigen,160,42.58,44.84,27.62,110,1,24,15,9,0,7.9,1,8
+Roda–Helmond,Helmond,eigen,berekend met andere vier waarden,160,49.29,49.91,39.48,110,0,23,14,8,0,8.3,0,8
+Roda–Helmond,Helmond,van andere vijf,eigen,160,42.58,44.84,27.57,107,0,30,19,13,0,12.342,0,13
+Roda–Helmond,Helmond,van andere vijf,berekend met andere vier waarden,160,49.29,49.91,40.17,107,0,27,19,13,0,12.592,0,13

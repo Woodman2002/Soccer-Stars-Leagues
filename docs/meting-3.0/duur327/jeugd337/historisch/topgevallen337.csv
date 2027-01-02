@@ -1,0 +1,63 @@
+id;naam;opleiding;lichting;leeftijd_eerste_slot;instroom;eerste_contract;rating_contract;hoogste_slot_of_opening;hoogste_betaalde_opening;eerste_opening_90;eerste_opening_93;eerste_opening_95;minuten;status;rating
+p1rete3g-2;João;Benfica;1;18;72;1;72;87;87;;;;15570;club;87
+p1fd9qjy-0;Marcos Vidal;Real Madrid;1;18;93;1;93;95;95;2;2;7;18900;club;94
+p1lj0rol-2;Luis Mosquera;Alavés;1;17;63;2;66;85;85;;;;4160.56563;extern;85
+p1h62cxs-4;Serge Camara;Real Madrid;1;17;75;1;75;87;87;;;;15281.15625;club;87
+pvsi8p7-0;Nicolò Lombardi;AC Milan;1;19;85;1;85;86;86;;;;15548.18438;club;85
+p10g32fe-4;Nicolás Paz;Manchester City;1;17;77;1;77;90;90;10;;;12109.35625;club;90
+p1iz7edr-0;Kenneth Adebayo;Chelsea;2;19;78;2;78;86;86;;;;8145.175;extern;86
+p15tj5mo-4;Lukáš Benko;Borussia Dortmund;2;17;85;2;85;86;86;;;;10671.17813;club;86
+p708bvh-3;Aitor Alonso;Atlético Madrid;2;17;82;2;82;85;85;;;;12154.525;club;84
+p1grcsyl-1;Luca Schröder;Bayern München;3;19;87;3;87;91;91;8;;;10159.39062;club;91
+p1bfymbi-2;Kai Lehmann;Bayern München;3;18;86;3;87;92;92;6;;;12564.26875;club;92
+p95n68n-3;Jannik Müller;Bayern München;3;19;85;3;85;86;86;;;;11367.45938;club;85
+pd69w3o-0;Mario Moreno;Atlético Madrid;3;19;86;3;86;87;87;;;;12935.04688;club;87
+pv9q8ky-3;Javier Ruiz;Atlético Madrid;3;19;80;3;80;86;86;;;;9972.29375;club;86
+pqro43-0;Jorge Gallego;Atlético Madrid;3;17;77;3;77;85;85;;;;12341.54688;club;85
+pudp04c-0;Marco Krüger;RB Leipzig;3;18;77;3;77;87;87;;;;14650.55;club;87
+pr6u1rv-2;Giacomo Bianco;Lazio;3;19;86;3;86;89;89;;;;7263.31875;club;89
+phzak4g-2;Eric Tuanzebe;Paris Saint-Germain;3;17;83;4;84;87;87;;;;8758.19687;club;86
+p1vha0l1-0;Nawaf Abdulsalam;extQAT;3;18;65;4;68;85;85;;;;7004.07812;club;85
+pb26aeg-4;Kai Köhler;Chelsea;4;17;85;4;85;88;88;;;;12307.01562;club;88
+p1bxievo-1;Alfie Robinson;Arsenal;4;19;86;4;86;87;87;;;;9038.4625;club;87
+pntdt3n-1;David Cruz;Crystal Palace;4;17;77;4;77;85;85;;;;6408.19375;club;85
+p1y9bzex-4;Shane Quinn;Crystal Palace;4;20;87;5;88;88;88;;;;9441.0375;club;88
+p1c13iti-4;Ryan Shaw;Manchester United;4;19;78;4;78;88;88;;;;10951.50312;club;88
+p17a5wbs-2;Nathan Richard;Paris Saint-Germain;4;19;80;5;81;85;85;;;;7296.14063;club;85
+p1h0uvm0-4;Danny Harris;Crystal Palace;4;17;77;4;77;85;85;;;;0;extern;85
+pygm4iu-0;Leon Krause;Bayern München;4;17;78;4;78;86;86;;;;8418.15625;club;86
+p1jt9rsn-1;Alex Payne;Arsenal;5;18;90;5;90;96;96;6;7;9;4050;extern;96
+pwyfvjs-4;Luca Schulz;Bayern München;5;19;80;5;80;85;85;;;;8476.06875;club;85
+p1vcb2q0-0;Dominik Tóth;AC Milan;5;18;88;5;88;89;89;;;;12223.15625;club;89
+p1xt7ed2-2;Pape Diatta;Arsenal;6;18;84;6;84;85;85;;;;5387.61563;club;85
+p1umrh1e-1;Maximilian Schmidt;Mainz 05;6;19;81;6;81;89;89;;;;7146.28438;club;89
+pxtv15e-4;Javier Cortés;Real Betis;6;19;78;6;78;88;88;;;;6458.34375;club;88
+p1qocgmd-4;Mario Delgado;Real Madrid;6;17;78;6;79;85;85;;;;5617.10312;club;85
+pf5r8z9-4;Simon Kalulu;Real Betis;6;19;79;6;79;86;86;;;;7888.09687;club;86
+pn3vyj9-1;Iker Santos;Real Sociedad;6;19;82;6;82;87;87;;;;5485.8625;extern;87
+p17o9fmp-0;Milan Szabó;Inter;6;17;80;6;80;86;86;;;;6690;club;86
+p192o4s5-2;Wesley Roux;Paris Saint-Germain;6;19;80;6;80;85;85;;;;8400.75;club;85
+pnpqbaj-2;Kevin Méndez;extECU;6;19;83;6;83;86;86;;;;1809.05312;club;86
+p704376-0;Bryan Wan-Bissaka;extCOD;6;17;84;;;87;;;;;0;gestopt;
+phgf49p-0;Tim Weber;Bayern München;7;18;81;7;81;88;88;;;;2860.825;club;88
+p1hrndug-0;Óscar León;Real Madrid;7;20;90;7;90;91;91;8;;;5032.1875;club;91
+popt7q-2;Yuto Kimura;Real Madrid;7;17;82;7;83;88;88;;;;4530;club;88
+pqm1qqr-3;Rodrigo Muñoz;Atlético Madrid;7;19;87;7;87;88;88;;;;6885.25313;club;88
+p1scagr-2;Freddie Cooper;Arsenal;8;18;99;8;99;99;99;9;9;9;5490;club;99
+p1a61lgz-3;Marcus Walker;Manchester City;8;18;89;8;89;89;89;;;;4309.88437;club;89
+p1ascto5-0;Archie Evans;Manchester City;8;19;80;8;80;86;86;;;;2663.95312;club;86
+pf1xeti-0;Alejandro Marín;Real Betis;8;17;90;9;90;91;91;10;;;3960;club;91
+p15k2l12-4;Alex Osei;Manchester City;8;17;81;8;81;88;88;;;;3562.7375;club;88
+pkb9205-1;George Cooper;Manchester City;9;19;85;9;85;87;87;;;;3330;club;87
+p1rqans9-3;Gonzalo Molina;Paris Saint-Germain;9;17;87;9;87;89;89;;;;3060;club;89
+p1snu7z6-0;Jamiro Varela;Real Betis;9;18;84;9;84;85;85;;;;2206.10938;club;85
+p1mx35g-2;Iker Domínguez;Real Betis;9;19;89;10;89;91;91;11;;;1620;club;91
+p1z0pkvq-2;Boubacar Dieng;Paris Saint-Germain;9;19;85;;;85;;;;;0;gestopt;
+p17uzv1r-4;Frank Amoah;Manchester United;10;20;86;10;86;87;87;;;;1350;club;87
+p79wc7m-3;Jarell Wright;Liverpool;10;18;88;10;88;89;89;;;;1350;club;89
+p14yibvi-2;Lennart Schmidt;Eintracht Frankfurt;10;19;88;10;88;88;88;;;;2070;club;88
+p4r4r35-4;Íñigo Ramírez;Real Madrid;10;17;85;10;85;86;86;;;;1146.40625;club;86
+p12mazjs-3;Désiré Bonnet;Paris Saint-Germain;10;19;99;10;99;99;99;11;11;11;1620;club;99
+pk0jps3-2;Guillermo Guerrero;Paris Saint-Germain;10;18;90;10;90;91;91;11;;;495.0375;club;91
+pgtqgqu-4;Ibrahima Dieng;Paris Saint-Germain;10;17;85;;;85;;;;;0;gestopt;
+pl3zf33-4;Lucas Camara;Paris Saint-Germain;10;20;87;10;87;87;87;;;;1375.6625;club;87

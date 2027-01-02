@@ -1,0 +1,200 @@
+zoekterm,bestand,regel,fragment
+meetgrens,core/ai.js,24,")*sign<0)cover=Math.max(cover,1-clamp(distanceToSegment(p,ball,own)/95,0,1));"
+meetgrens,core/ai.js,75,*16)+ready*plan.press*12-straight*(116-68*plan.buildup+plan.protect*85-plan.chase*45)-exposure*(58+plan.protect*34+plan.stress*30+plan.banks*12)+
+historische 82%,core/ai.js,347,"for(const flank of [-1,1])for(const gain of [.42,.82]){"
+historische 82%,core/ai.js,388,"const reflected={x:wallX-(targetX-wallX)/.82,y:targetY};"
+historische 82%,core/ai.js,403,const depth=DEPTH-R-(at<0?-.82*at:at);
+meetgrens,core/ai.js,632,"score+=55*clamp(clearance/120,0,1);"
+meetgrens,core/ai.js,641,if(kick)score-=rush*(last*90+(steps+reactions>=left?160:0));
+meetgrens,core/ai.js,690,const count=2+Math.floor((level+plan.flex*30+plan.stalled*55+plan.block*30)/30);
+historische 82%,core/ai.js,786,"if(level>=76)tries.push([-delta,a.power*.82],[delta,a.power*.82]);"
+meetgrens,core/ai.js,921,"total+=result===s?530:result<0?surface(trial,s,plan,weights):-90;"
+meetgrens,core/ai.js,1293,reply.goal===side?-90:next?.goal<0 ? .8*reply.score+.2*next.score : reply.score;
+onderzoeksbestand,core/chance.js,26,"stic fit on 3,359 first threatening trajectories (legacy method, see docs/kansen.md)."
+onderzoeksbestand,core/chance.js,108,// in tools/xg-audit.mjs. New turns always use estimateChance above.
+meetgrens,core/clock.js,37,if(c.added&&m.phase==='rolling')return mm+'+'+Math.ceil(c.added*90/c.regular)+'′';
+meetgrens,core/formations.js,22,"<limit;j++)if(Math.hypot((x-others[j][0])*840,(y-others[j][1])*480)<55)return false;"
+historische 82%,core/formations.js,44,"'Alles vooruit':[[.22,.54],[.43,.19],[.46,.40],[.46,.61],[.43,.82]],"
+historische 82%,core/formations.js,250,return 1.8*Math.abs(d-desired)+.82*Math.abs(w-width)+.48*Math.abs(balance-shift)
+meetgrens,core/match-stats.js,35,packed.push((s*100+i)*1e9+Math.round(b.x+80)*1e6+Math.round(b.y)*1000+Math.round(p.fit));
+meetgrens,core/match-stats.js,84,"return weights.map(x=>Math.round(x*Math.min(1,.55+mins/70)*100)/100);"
+meetgrens,core/match-stats.js,164,"// The five game clocks have 80, 160, 240, 320 or 400 ticks per"
+meetgrens,core/match-stats.js,183,return (old+current)*90/m.clock.regular;
+oude aantallen,core/match-stats.js,240,}else bytes.push(243);
+oude aantallen,core/match-stats.js,241,}else if(x==null)bytes.push(243);
+oude aantallen,core/match-stats.js,263,bytes.push(248);
+oude aantallen,core/match-stats.js,318,if(tag===243)return null;
+oude aantallen,core/match-stats.js,332,if(tag===248){
+meetgrens,core/match-stats.js,394,"s20||[]).filter(a=>a.origin).map(a=>[a.n,a.s,a.actor,a.h,Math.round(90*mappedClock21(m,a)*10)/10,...a.origin,a.xg,+a.attack+2*(+a.on)+4*(+a.bank)"
+oude aantallen,core/match-stats.js,505,"const tally=m.expected[m.turn],xg=t.xg10??[0, 13, 73, 296, 340, 492, 525, 641, 785, 897, 922, 940, 963, 981, 997][t.prior21?t.prior21+2:M"
+historische 82%,core/match-stats.js,540,"ttempt===2,miss:!t.touch,bank:!!t.bank,counter,late:m.clock.elapsed>.82*m.clock.regular,margin:m.score[s]-m.score[1-s],full:!!t.full20});"
+uitgangswaarde,core/match.js,18,"const public41=options.public41??[home.rating,away.rating];"
+internationaal,core/match.js,18,"const public41=options.public41??[home.rating,away.rating];"
+internationaal,core/match.js,19,"const m={teams:[structuredClone(home),structuredClone(away)],public41,seed,first,turn:first,count:0,half:1,"
+oude aantallen,core/match.js,72,"const defenders=[[766,248],[692,100],[724,380],[611,80],[580,400]];"
+meetgrens,core/match.js,72,"const defenders=[[766,248],[692,100],[724,380],[611,80],[580,400]];"
+historische 82%,core/physics.js,28,"const e=railE(b,4,v,!ny?.82:!nx?.84:.91);"
+meetgrens,core/physics.js,62,"if(rules>=4&&(b.x<80||b.x>W-80)&&(b.y<80||b.y>H-80)){advanceCorner(b,event,0);return -1;}"
+historische 82%,core/physics.js,74,"-DEPTH:W+DEPTH-r;b.vx=(left?1:-1)*Math.abs(b.vx)*railE(b,rules,b.vx,.82)}"
+historische 82%,core/physics.js,84,"),1.82*Math.abs(b.vx));b.x=r;b.vx=Math.abs(b.vx)*railE(b,rules,b.vx,.82)}"
+historische 82%,core/physics.js,85,".82*Math.abs(b.vx));b.x=W-r;b.vx=-Math.abs(b.vx)*railE(b,rules,b.vx,.82)}"
+meetgrens,core/physics.js,163,if(rules>=4&&(b.x<80||b.x>W-80)&&(b.y<80||b.y>H-80)){
+historische 82%,core/physics.js,211,"const impulse=(1+railE(b,rules,speed,.82+.02*ny*ny))*speed;"
+historische 82%,core/physics.js,228,"const ix=nx&&nx*u<0?-(1+(net?.82:railE(b,rules,u,.82)))*u:0;"
+uitgangswaarde,core/players/vaardigheden.js,12,"function teamFrom(spec,seed=1,cash=Math.round(250+valueFrom(spec.rating)*1.6),exhibition=true){"
+uitgangswaarde,core/players/vaardigheden.js,13,"const r=random(hash(seed+'-'+spec.id)),base=spec.rating, offsets=[2,1,0,-1,-2,-4,-6,-8,-10];"
+meetgrens,core/players/vaardigheden.js,58,"nst health=Math.log1p(p.med12?.injuries?.length||0)*.035+Math.max(0,85-(p.fit??100))*.0006;"
+meetgrens,core/players/vaardigheden.js,121,mpact?(severity===1?'Kneuzing':severity===2?'Verstuikte enkel':days>80?'Kniebandletsel':'Enkelbandletsel'):
+meetgrens,core/players/vaardigheden.js,122,(severity===1?'Spierklachten':severity===2?'Verrekking':days>80?'Peesletsel':'Spierscheur');
+oude aantallen,core/players/vaardigheden.js,165,const launch6=k=>415+2.35*k+.012*k*k+.000390*k*k*k;
+historische 82%,core/practice.js,5,"ase=[[92,245],[205,85],[202,390],[340,330],[475,248],[770,356],[675,82],[684,404],[605,348],[575,146],[605,248]];"
+oude aantallen,core/practice.js,5,"const base=[[92,245],[205,85],[202,390],[340,330],[475,248],[770,356],[675,82],[684,404],[605,348],[575,146],[605,248]]"
+meetgrens,core/practice.js,5,"const base=[[92,245],[205,85],[202,390],[340,330],[475,248],[770,356],[675,82],[684,404],[605,348],[575"
+meetgrens,core/practice.js,11,"band:{4:[430,245],5:[758,241],8:[620,197],9:[573,268],10:[558,95]},"
+oude aantallen,core/practice.js,12,"dekking:{3:[255,340],4:[92,309],8:[266,198],9:[265,90],10:[139,242]},"
+meetgrens,core/practice.js,12,"dekking:{3:[255,340],4:[92,309],8:[266,198],9:[265,90],10:[139,242]},"
+meetgrens,core/strategy.js,44,const practice=minutes==null?.5:minutes/(minutes+2*14*90);
+internationaal,core/strategy.js,63,const expected=opening&&m.public41?m.public41[s]-m.public41[other]:0;
+historische 82%,core/strategy.js,97,"if(margin<0){pressure+=(.82+Math.min(-margin-1,2)*.13)*late;reason='Achterstand inlopen'}"
+onderzoeksbestand,data/clubs.js,2188,// Historical meetings from docs/clubwereld.md. See club-parity.test.mjs.
+onderzoeksbestand,data/identity.js,1,// data/identity.js · Bronnen en afbakening in docs/clubwereld.md
+onderzoeksbestand,data/pedigree.js,1,// data/pedigree.js · Bronnen en afbakening in docs/clubwereld.md
+meetgrens,shared/history.js,45,"const q=identity(b,t?.manager??u?.rating??b.rating??55,t?.style);"
+meetgrens,shared/history.js,114,"const add=(a,x)=>bound(Math.round(a+x*(1-Math.sign(x)*a/55)),-49,49);"
+meetgrens,shared/history.js,162,"const target=modWorldDeals.target17[r.role]??.5,part=r.m/90/Math.max(1,games);"
+meetgrens,shared/history.js,296,"const games=min/90,avg=marks?sum/marks:60,sd=Math.sqrt(Math.max(0,sq/Math.max(1,marks)-avg*av"
+extra sleutel,ui/first-steps.js,10,const exerciseSeed=23901;
+uitgangswaarde,world/abroad.js,32,const tradition=1/(1+Math.exp((58-spec.rating)/18));
+uitgangswaarde,world/abroad.js,70,const audience=52*modCorePlayers.scale11(spec.rating)*base.reach;
+uitgangswaarde,world/abroad.js,74,t.market42=quality(t)??spec.rating;
+meetgrens,world/abroad.js,233,"modWorldDeals.outsideDay42(w,p,t.education42,90*(shares?.get(p)||0),t.market42);"
+meetgrens,world/career.js,100,"nst p=m.teams[s].roster[i],duration=m.clock.regular?m.clock.elapsed*90/m.clock.regular:0;"
+meetgrens,world/career.js,102,const available=forced?p.left21*90/m.clock.regular:duration;
+uitgangswaarde,world/career.js,247,"const annual=52*scale11(t.rating),reference=7*annual;"
+meetgrens,world/career.js,305,"function startExperience42(p,season=14*90){"
+meetgrens,world/career.js,320,clubs.add(f.h);clubs.add(f.a);minutes+=2*90;
+vaste clubcode,world/career.js,327,"function createWorld(club='c0',seed=1,custom=null){"
+uitgangswaarde,world/career.js,335,"s.filter(t=>t.country===c&&t.division===d);return a.reduce((s,t)=>s+t.rating,0)/a.length});"
+meetgrens,world/career.js,342,"w.unemployed20={year:1,day:0,rating:55,rep:50,boss:modWorldCoachTalk.beginner()};"
+internationaal,world/career.js,537,"const public41=f.type==='intl'?teams.map(t=>modWorldInternational.publicSquad49(w,t)):"
+internationaal,world/career.js,539,"const m=createMatch(...sides,{public41,seed:hash([w.seed,w.year,f.id].join('/')),perHalf:w.perHalf,agg:aggregate("
+oude aantallen,world/career.js,872,"if([18,37,51,65,79,93,102,107,121,128,135,143,150,157].includes(w.day))afterDomestic(w,w.day);"
+meetgrens,world/career.js,872,"if([18,37,51,65,79,93,102,107,121,128,135,143,150,157].includes(w.day))afterDomestic(w,w.day);"
+meetgrens,world/career.js,1165,"p.schoolUse44=old+(1-old)*clamp(minutes/90,0,1);"
+meetgrens,world/coach-market/voorbeschouwing.js,15,er kwaliteit. Ik wil vanuit een compact blok uitbreken.':style.risk>55?'Ik wil druk zetten met één speler achter de bal.':'Ik kies voor een geslo
+meetgrens,world/coach-market/voorbeschouwing.js,17,"dCoreFormations.label21(modCoreFormations.teamForm(t))+'.',thin.fit<80?thin.name+' is '+Math.round(thin.fit)+'% fit. '+(fit.length>5?'Ik overweeg"
+meetgrens,world/coach-record.js,109,"v.records.set(id,{score,sample,reach:(opposition+prior49*55)/(sample+prior49)});return score"
+meetgrens,world/coach-talk.js,10,"2,year:1,jobs:[],reputation:50,style:.5,craft32:craft32.scores('me',55)});"
+meetgrens,world/competitions.js,8,"const leagueDays=[27,34,48,55,62,76,83,90,104,111,118,132,139,146];"
+oude aantallen,world/competitions.js,9,"const cupDays=[18,51,79,107,135,150],euDays=[37,65,93,121,128,143];"
+meetgrens,world/competitions.js,9,"const cupDays=[18,51,79,107,135,150],euDays=[37,65,93,121,128,143];"
+meetgrens,world/competitions.js,636,"ids).forEach((list,k)=>list.forEach(([h,a])=>fixture(w,d>0?({2:41,5:70,8:96}[k]??leagueDays[k]):leagueDays[k],h,a,'league',c+'/'+d,k)));"
+meetgrens,world/deals/archief-en-prijzen.js,34,"if(!l.outside&&(l.gp>=90||p.icon20))news20(w,'Loopbaan',p.name+' stopt na '+l.gp+' clubduels en '+l"
+meetgrens,world/deals/archief-en-prijzen.js,58,"const weight=bound20(1+(opp-70)*.009,.72,1.3)*(f.ko?1.12:1)*(f.type==='euro'||f.type==='intl'?1.06:1);"
+meetgrens,world/deals/archief-en-prijzen.js,104,"const played=q[17]/90,virtual=Math.max(0,(q[6]-q[17])/90),sample=q[6]/90;"
+meetgrens,world/deals/archief-en-prijzen.js,148,"const defence=list.filter(x=>x[10]>0).sort((a,b)=>b[10]/(b[17]/90+4)-a[10]/(a[17]/90+4));"
+meetgrens,world/deals/archief-en-prijzen.js,149,"const attack=list.filter(x=>x[11]>0).sort((a,b)=>b[11]/(b[6]/90+4)-a[11]/(a[6]/90+4));"
+meetgrens,world/deals/baanperspectief.js,49,"return path.minutes/(90*Math.max(1,dates,path.games));"
+historische 82%,world/deals/bestuursgesprekken.js,282,const need=health<82&&p.goal>health&&!p.add;
+historische 82%,world/deals/bestuursgesprekken.js,329,"if(repairs&&!need)score-=bound20((health-82)*1.1,0,16)*(1-b.risk*.5);"
+oude aantallen,world/deals/clubwaarde.js,92,const ordinary=272+applicants.length;
+meetgrens,world/deals/contractvoorstel.js,22,const finishRate=(p.life20?.goals||0)/((p.life20?.min||0)/90+5);
+oude aantallen,world/deals/eigenaarschap.js,2,"const id='c'+(272+(w.owner21?.foundings.length||0)),rating=bound20(Math.round(w.strength[cou"
+historische 82%,world/deals/eigenaarschap.js,118,"const data={Balans:[.47,.5,.5,.5],Jeugd:[.82,.35,.27,.68],Resultaat:[.27,.64,.82,.39],Herstel:[.50,.14,.35,.24]};"
+historische 82%,world/deals/kleedkamer.js,124,"l.trust=cap(50+.82*(bond(t,p)-50));"
+historische 82%,world/deals/kleedkamer.js,127,"if(!r&&l.coach21?.some(a=>a[0]===boss))l.trust=cap(50+.82*(bond(t,p)-50));"
+historische 82%,world/deals/kleedkamer.js,130,"oss,feel:56,settled:fresh?cap(36+41*trait17(p,'taal')+(local?18:0)):82,link:0,met:0};"
+meetgrens,world/deals/kleedkamer.js,150,"return cap(55*leadership(p)+13*tenured+12*Math.min(1,esteem/3)+"
+meetgrens,world/deals/kleedkamer.js,242,"add(((r.settled??70)-70)*.13,'Moet nog wennen','Voelt zich thuis');"
+meetgrens,world/deals/kleedkamer.js,269,"on(t,p),weight=influence(t,p),status=weight>=72?'Boegbeeld':weight>=55?'Invloedrijk':weight>=38?'Groepslid':'Weinig invloed';"
+meetgrens,world/deals/ondertekening-en-inzet.js,103,"(0,m.promise20.goal-m.promise20.total)/Math.max(1,m.promise20.left)/90*6:"
+meetgrens,world/deals/rol-en-speeltijd.js,94,"const strain=Math.max(0,(55-fit)/20);"
+meetgrens,world/deals/scouting.js,15,"nd20(Math.round(9+(level?10+level*4.4:0)+staff*.17+known+history),9,95);"
+historische 82%,world/deals/seizoensafsluiting.js,57,t.culture20.youth=.82*t.culture20.youth+.14*b.youth+.04*staff20(t).youth/100;
+meetgrens,world/deals/seizoensafsluiting.js,74,"const impact=row[5]*2+row[6]*.7+Math.min(16,row[4]/90)*.44+score*.45+overall(p)*.04;"
+meetgrens,world/deals/spelersgesprekken.js,16,"const perGame=Math.max(0,Math.min(90,route.minutes/route.available));"
+meetgrens,world/deals/spelersgesprekken.js,24,if(plan<m.role&&perGame>=90*target17[m.role])
+meetgrens,world/deals/spelersgesprekken.js,26,else if(plan<m.role||perGame<90*target17[m.role])
+meetgrens,world/deals/spelersgesprekken.js,28,else if(plan>m.role&&perGame<90*target17[plan])
+meetgrens,world/deals/spelersgesprekken.js,165,"else if(m.state||satisfaction(t,p)<48)reply=l.trust>=55?'Ik vertrouw je, maar ik ben nog niet tevreden met mijn situatie.':'Ik mis"
+meetgrens,world/deals/spelersgesprekken.js,216,"const compliment=action==='praise',good=l.last21.grade>=70||l.last21.motm,bad=l.last21.grade<55;"
+historische 82%,world/deals/spelersgesprekken.js,226,const accepts=u.adapt+.5*u.pro+l.trust/100>.82;
+historische 82%,world/deals/spelersgesprekken.js,265,score=u.pro+l.trust/100-.82;
+meetgrens,world/deals/spelersgesprekken.js,379,if(key==='pay'&&skill>55&&p.contract>1)action='salary';
+meetgrens,world/deals/spelersontwikkeling.js,217,"reduce((s,x)=>s+(x.year===w.year&&x.days>=20?Math.log1p((x.days-19)/90):0),0);"
+meetgrens,world/deals/spelerssignalen.js,24,if(r.ask==='recover'&&p.fit>=85)delete r.ask;
+historische 82%,world/deals/spelerssignalen.js,117,r.feel=cap(56+(r.feel-56)*(.82-.24*q.resilience)+event+medical+(r.mate&&playedNow?1:0));
+meetgrens,world/deals/toezeggingen.js,359,const minutes=details?.minutes??arg*90;
+meetgrens,world/deals/trainerscontract.js,95,if(prefs.security>78+17*t.board20.patience&&prefs.loyalty<55&&draft.freedom<2){
+meetgrens,world/deals/trainerscontract.js,270,const plan=terms.plan==='jeugd'?b.youth*(fit.skills.youth-55)*.32:terms.plan==='ervaren kern'?b.immediate*2-2*b.youth:terms.plan==='ger
+historische 82%,world/deals/trainerscontract.js,302,"n(1,terms.freedom),pay:Math.max(1,Math.floor(Math.min(terms.pay,cap*.82))),sign:Math.min(terms.sign,Math.floor(base*.07),available-buyout),buy:Mat"
+meetgrens,world/deals/trainerskeuze.js,88,if(years===1&&o.personality.security>55&&pay<Math.ceil(o.pay*1.12))return 'Voor één seizoen wil ik '+modWorldMarke
+meetgrens,world/deals/trainerskeuze.js,138,p.relation=55;p.focus=o.profile;
+historische 82%,world/deals/trainerskeuze.js,269,const wish=key==='attack'?.82:key==='defend'?.18:p.style;
+meetgrens,world/deals/trainerskeuze.js,312,dit seizoen af. Ik sta open voor verlenging. '+(character.security>55?'Ik heb liever zekerheid voor meerdere jaren.':'Een korter contract is bes
+meetgrens,world/deals.js,26,"if(w.day===85)for(const t of Object.values(w.teams))boardCheck20(w,t,true);"
+meetgrens,world/facilities.js,11,"Math.round(({medical:72,training:60,scouting:42,academy:74,commerce:85})[kind]*1.73**i);"
+vaste clubcode,world/facilities.js,93,"const reference={c103:[10,10,10,10,10,10],c170:[10,10,9,9,10,10],c68:[10,10,10,9,10,10],c2:[8,8,"
+vaste clubcode,world/facilities.js,100,"const schools={c0:8,c2:9,c3:8,c40:8,c54:7,c73:7,c107:9,c143:8,c176:8,c206:8,c207:8,c238:9,c2"
+onderzoeksbestand,world/facilities.js,107,// Club IDs in data/clubs order. Sources and estimates: docs/stadions-2.37.md
+vaste clubcode,world/facilities.js,110,"const additionalSeats={c900066:30311,c900067:25586,c900133:32490};"
+meetgrens,world/facilities.js,132,"academy:[74,1.74,.024,.23,1.75,85,32],"
+meetgrens,world/facilities.js,135,"commerce:[85,1.56,.031,.29,2.45,51,19]"
+historische 82%,world/facilities.js,147,"const penalty=n=>Math.min(1,Math.max(0,(82-n)/75)**1.55);"
+meetgrens,world/facilities.js,363,const days=expand?Math.round(90+218*extension.scale+add*.021+damage*.7):
+meetgrens,world/facilities.js,1070,if(w.day>70&&t.division<4){
+meetgrens,world/finance.js,800,"// Five four-hour daytime windows, less senior practice (90 minutes"
+meetgrens,world/finance.js,801,// each weekday) and two 90-minute academy sessions. Poor turf needs
+uitgangswaarde,world/finance.js,2152,"const mean=g=>g.reduce((n,t)=>n+t.rating,0)/g.length;"
+uitgangswaarde,world/finance.js,2165,const fit=t=>Math.exp(-Math.abs(t.rating-other)/6);
+internationaal,world/international.js,7,"n,country:n.n,division:0,logo:flagUrl(n.c),rating:clamp(Math.round(n.a5),32,96)});"
+internationaal,world/international.js,78,"const nat=modDataNations.pickNat(t.country,t.division,{r,youth:true,"
+internationaal,world/international.js,81,"if(nat!==local)family49(p,modDataNations.pickNat(t.country,t.division,{r:random(hash(seed+'/tweede ouder')),youth:true,"
+uitgangswaarde,world/international.js,111,const level=entry+observed*(spec.rating-group);
+meetgrens,world/jobs.js,51,"const skills=b.craft32||craft32.scores(b.id,55),track=modWorldCoachRecord.track(w,b.id);"
+meetgrens,world/jobs.js,56,"const expectations=clamp((q-55)*.17,-3,6)*(1-Math.min(1,games/24));"
+meetgrens,world/jobs.js,57,const focus=(skills.youth-55)*board.youth+(skills.social-55)*board.immediate+
+meetgrens,world/jobs.js,58,(identity<.4?skills.defence:identity>.6?skills.attack:skills.adapt)-55)*.6;
+meetgrens,world/jobs.js,160,erim||gap>=3+Math.round(t.board20.patience)&&w.day>=75&&t.support20<55;
+meetgrens,world/licence.js,673,return day>=21&&day<=lastHearing45&&day%7===0&&(day<93||day>102);
+meetgrens,world/loans/koopkans.js,9,// The wage forecast values an appearance at 80% of a full match.
+meetgrens,world/loans/koopkans.js,10,"// Reserves can come on as substitutes. As their minutes approach 90,"
+meetgrens,world/loans.js,536,return available?clamp27(minutes/(90*available)):0;
+meetgrens,world/loans.js,572,"const possible=90*Math.max(1,staying.games,moving.games);"
+meetgrens,world/loans.js,1166,const evidence=q.available/(q.available+90*(1+3*u.patience));
+meetgrens,world/loans.js,1189,"const q=progress27(w,t,p),style=profile27(parent),n=q.available/90;"
+meetgrens,world/loans.js,1604,"a.reviewAt=q.available+90*(1+b.patience+Math.max(0,trust));"
+meetgrens,world/loans.js,1682,"const exposure=q.available/90,playing=q.share;"
+meetgrens,world/loans.js,1690,const renewed=distinct?q.missed*q.since/(q.since+90):0;
+meetgrens,world/loans.js,1695,const relief=a.warning!=null&&q.available-a.warning<90*(.4+owner.patience*1.6)&&!renewed||
+meetgrens,world/market/ontbinding.js,10,const share=path.available?path.minutes/(90*path.available):null;
+uitgangswaarde,world/market.js,661,"const scale=modCorePlayers.scale11,reference=scale(t.rating);"
+uitgangswaarde,world/market.js,662,return t.rating+Math.log(weekly/reference)/Math.log(scale(t.rating+1)/reference);
+meetgrens,world/market.js,1497,"const games=Math.max(0,p.life20?.min||0)/90;"
+meetgrens,world/opposition.js,13,"const points=values.map(n=>[Math.floor(n/100)/140,n%100/80]);"
+meetgrens,world/player-dialogue.js,84,"=='minutes'&&d.credibility42==null?Math.max(0,a.goal-(a.total||0))/(90*a.left):0),0)/5;"
+meetgrens,world/prestige.js,41,const table=plays?clamp(93-17*r.division-2.55*(r.place-1)+.46*(level-77)):0;
+meetgrens,world/prices.js,116,"const evidence=Math.min(1,x.minutes/90)*weight;"
+meetgrens,world/prices.js,178,goals+=weight*(scored||0);games+=weight*minutes/90;
+meetgrens,world/recruitment.js,16,"const games=(p.life20?.min||0)/90,goals=p.life20?.goals||0;"
+meetgrens,world/recruitment.js,21,"ding=season?Math.min(1,((season.minutes||0)+(season.outside42||0))/(90*modWorldCompetitions.leagueDays.length)):"
+meetgrens,world/recruitment.js,206,"h(...modWorldCompetitions.leagueDays.map((d,i)=>t.division?({2:41,5:70,8:96}[i]??d):d));"
+meetgrens,world/recruitment.js,992,"// Distribute numerical residue over remaining room, never beyond 90'."
+meetgrens,world/recruitment.js,997,// simultaneously. Keep the actual deficit even when it exceeds 90 minutes.
+meetgrens,world/recruitment.js,999,const role=90*(modWorldDeals.target17[p.mood17?.role]||0);
+meetgrens,world/recruitment.js,1006,"const required=(goal,available,played)=>(goal*(available+90*games)-played)/games;"
+meetgrens,world/recruitment.js,1089,"const total=available+90*old.available,prior=played+old.minutes,after=played+next.minutes;"
+meetgrens,world/recruitment.js,1193,minutes+=90*count*rows[rank].share;
+meetgrens,world/recruitment.js,1199,friendlies++;practiceMinutes+=90*rows[rank].share;
+meetgrens,world/recruitment.js,1206,"const target=c&&official?Math.max(base,c.loan/90,day<=c.until?c.personal/90:0):base;"
+meetgrens,world/recruitment.js,1223,"const games=dates.length,share=games?minutes/(games*90):0;"
+meetgrens,world/recruitment.js,1259,"claim49:90*target,conflict49:competitive?conflict49/competitive:0}"
+meetgrens,world/recruitment.js,1655,const goals=(history?.goals||0)/((history?.minutes||0)/90+5);
+meetgrens,world/recruitment.js,1659,const games=minutes/90;
+meetgrens,world/storage.js,1487,}else if(c===93||c===125)depth--;
+historische 82%,world/tactics.js,172,for(let n=0;n<(team.manager>=82?4:team.manager>=60?3:2);n++){
+meetgrens,world/training.js,245,// Recent work per 90 with one neutral prior game. Time alone never
+meetgrens,world/training.js,248,"nst effort=(forms.reduce((s,x)=>s+(x.effort||0),0)+prior)/(1+sample/90);"
+meetgrens,world/training.js,261,"const fatigue=Math.max(0,90-p.fit)*.09+h.acute*.08+h.rebound*5.4;"
+meetgrens,world/training.js,317,"Math.max(0,(task.goal||0)-(task.total||0))/(90*Math.max(1,task.left||1))*(staff.social/100):0};"
+meetgrens,world/training.js,374,const unit=days>=85?30:days>=11?7:1;

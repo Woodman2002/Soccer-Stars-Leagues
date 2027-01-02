@@ -1,0 +1,29 @@
+jaar,club,naam,land,minuten,spelers,bereid,bereid_werkgever,bereid_huurder,samen,vraagprijs_nul,akkoord_kosteloos
+5,c19,FC Volendam,Nederland,nul,1521,106,0,1521,0,0,0
+5,c32,MVV Maastricht,Nederland,positief,1519,320,794,1519,268,0,0
+5,c236,Oostende,België,nul,1521,108,0,1521,0,0,0
+5,c268,Mafra,Portugal,nul,1522,74,0,1522,0,0,0
+6,c232,Heist,België,nul,1535,180,0,1535,0,0,0
+6,c234,Knokke,België,nul,1535,33,0,1535,0,0,0
+6,c236,Oostende,België,nul,1536,73,0,1536,0,0,0
+7,c29,FC Dordrecht,Nederland,nul,1467,96,0,1467,0,0,0
+7,c100,Greuther Fürth,Duitsland,nul,1467,177,0,1467,0,0,0
+7,c125,Real Oviedo,Spanje,nul,1466,139,0,1466,0,0,0
+7,c231,Seraing,België,positief,1464,844,1107,1464,767,10,0
+7,c234,Knokke,België,nul,1467,30,0,1467,0,0,0
+8,c11,Fortuna Sittard,Nederland,positief,1555,881,1157,1555,807,12,11
+8,c28,VVV-Venlo,Nederland,positief,1553,697,1145,1553,639,12,0
+8,c101,Preußen Münster,Duitsland,nul,1555,116,0,1555,0,0,0
+8,c125,Real Oviedo,Spanje,nul,1556,128,0,1556,0,0,0
+8,c178,Brest,Frankrijk,nul,1554,124,0,1554,0,0,0
+8,c230,Virton,België,positief,1553,613,1109,1553,569,2,0
+8,c270,Amarante,Portugal,nul,1554,142,0,1554,0,0,0
+9,c11,Fortuna Sittard,Nederland,nul,1489,181,0,1489,0,0,0
+9,c18,Telstar,Nederland,positief,1488,679,1117,1488,630,3,0
+9,c90,Hannover 96,Duitsland,nul,1489,129,0,1489,0,0,0
+9,c101,Preußen Münster,Duitsland,nul,1491,229,0,1491,0,0,0
+9,c242,Famalicão,Portugal,nul,1490,204,0,1490,0,0,0
+9,c270,Amarante,Portugal,nul,1491,100,0,1491,0,0,0
+10,c11,Fortuna Sittard,Nederland,nul,1540,176,0,1540,0,0,0
+10,c197,Pau,Frankrijk,positief,1538,1096,1178,1538,994,6,0
+10,c222,Lommel,België,positief,1538,720,1169,1538,667,5,0

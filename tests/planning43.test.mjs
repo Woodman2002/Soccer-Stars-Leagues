@@ -153,8 +153,12 @@ test('Een financieel afgewezen meerjarenbod kan een kortere offerte opleveren. D
  const single={years:1,weekly:1.677,fee:0};
  assert.equal(F.commitment42(w,t,candidate,single).ok,false);
  assert.equal(F.settlement(w,t).venue42,F.settlement(w,{...t,pending22:true}).venue42);
+ // Compare the same player and both proposed durations at two balances.
+ const limited=structuredClone(w);
  t.cash+=10;
  assert.equal(F.commitment42(w,t,candidate,single).ok,true);
+ function retry(w){
+ const t=w.teams.c32;
  for(const p of t.roster)p.contract=2;
  const original=D.aiDeal,records=[];
  D.aiDeal=(...args)=>{
@@ -164,9 +168,13 @@ test('Een financieel afgewezen meerjarenbod kan een kortere offerte opleveren. D
  };
  try{R.recruitBetweenSeasons(w,()=>.999,true)}finally{D.aiDeal=original}
  const replies=records.filter((x,i)=>records[i-1]?.rejection==='budget'&&records[i-1].p===x.p);
- assert.ok(replies.some(x=>x.ok&&x.duration===1&&x.proposedSigning===0));
- assert.ok(replies.some(x=>x.rejection==='budget'&&t.quoted43.ids.includes(x.p)));
  assert.ok(t.quoted43.ids.every(id=>!t.roster.some(x=>x.id===id)));
+ const retry=replies.find(x=>x.p===candidate.id);
+ assert.equal(retry.duration,1);assert.equal(retry.proposedSigning,0);
+ return [retry.ok,retry.rejection,t.quoted43.ids.includes(candidate.id)];
+ }
+ assert.deepEqual(retry(limited),[false,'budget',true]);
+ assert.deepEqual(retry(w),[true,undefined,false]);
 });
 
 test('De waarnemer kan overleg en ondertekening onderscheiden zonder de carrière te wijzigen',async context=>{

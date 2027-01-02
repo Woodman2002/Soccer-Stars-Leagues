@@ -162,12 +162,17 @@ for(const old of [true,false])for(const trialCash of old?[3500,4700]:[3500,4300,
   assert.equal(plan.rows[1].dayOne44>=0,accepted);
   if(!weakGate||trialCash>3500)assert.ok(plan.rows[1].cash>0);
   else assert.ok(plan.rows[1].cash<0);
-  if(!accepted&&plan.rows[1].cash>0)assert.match(plan.reason,/dag 1 van seizoen 2/);
+  if(!accepted&&plan.rows[1].cash>0)assert.match(plan.reason,/op 6 jul 2027 onvoldoende geld voor de betaling/);
   M.settleOffers(local);
   if(!accepted){
    assert.ok(!b.roster.includes(p)&&s.roster.includes(p));
    assert.deepEqual([b.cash,s.cash],before);
-   assert.match(local.news[0].msg,/zekerheid over de loonbetaling/);
+   // The board describes the failed payment date, even if the
+   // player's full annual salary would be affordable by year end.
+   assert.ok(plan.reason);
+   assert.equal(local.bidLog[0].reason17,plan.reason);
+   assert.ok(local.news[0].msg.includes(plan.reason),local.news[0].msg);
+   assert.doesNotMatch(local.news[0].msg,/wil meer zekerheid over de loonbetaling/);
    assert.equal(D.due20(local,b),0);
    assert.equal(local.globe20.bills.length,0);
    return;

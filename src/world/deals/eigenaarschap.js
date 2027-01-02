@@ -5,34 +5,47 @@ function openingOwner21(w,country){
  t.absent9=['academy','scouting','commerce'];t.academy=0;t.cash=0;t.support20=0;t.pending22=true;
  const fees={stadion:Math.round(modWorldFacilities.capacity[0]*.046),training:30,medisch:36,bondslicentie:modWorldFinance.licenceCost42};
  t.manager=modWorldCoachMarket.entrant25(w,'M'+w.seed+t.id);
- const base=modWorldFinance.marketIncome(w,{country,prestige:rating},4);
  const pay=interimPay10(w,t);
+ const service={pay,start:w.year,until:w.year,paidYear:w.year,paid:accrual10(pay,portion11(w))};
  const expenses=modWorldFinance.settlement(w,t);
- const running=expenses.operating+expenses.maintenance+Math.round(base*(.008+t.manager*.000067))+pay-accrual10(pay,portion11(w));
- return {club:t,fees,running,cost:Object.values(fees).reduce((a,b)=>a+b,0)}
+ const recurring={operating:expenses.operating,maintenance:expenses.maintenance,
+  staff:modWorldFinance.staffCost45(w,t),coach:dueSalary10(w,service,1)};
+ const running=modWorldFinance.round9(Object.values(recurring).reduce((a,b)=>a+b,0));
+ return {club:t,fees,recurring,running,first:nextSalary10(w,service),cost:Object.values(fees).reduce((a,b)=>a+b,0)}
 }
+function foundingText30(text){return String(text||'').normalize('NFC').trim().replace(/ +/g,' ')}
 const cuts42=['Banen','Dwars','Helften','Diagonaal','Effen'];
 function validKit42(k){
  return cuts42.includes(k.pattern)&&cuts42.includes(k.awayPattern42)&&['Rond','Ruit','Schild'].includes(k.shape)&&
   [k.colour,k.trim,k.away,k.awayTrim42].every(c=>typeof c==='string'&&/^#[a-f0-9]{6}$/i.test(c))&&
   k.colour.toLowerCase()!==k.trim.toLowerCase()&&k.away.toLowerCase()!==k.awayTrim42.toLowerCase();
 }
+function checkFounder346(w,config){
+ const {country,capital,colour,trim,mark,vision}=config,name=foundingText30(config.name),place=foundingText30(config.place);
+ if(!Object.hasOwn(modWorldCompetitions.initialCo,country)||!['Streep','Ruit','Ster','Bal','Kroon'].includes(mark)||!['Balans','Jeugd','Resultaat','Herstel'].includes(vision))return {field:'Land',error:'Kies een land, embleem en clubvisie.'};
+ const allowed=/^[\p{L}\p{M}0-9 .&'’()\-]{2,32}$/u;
+ const short=foundingText30(config.short??name.slice(0,3)).toUpperCase(),stadium=foundingText30(config.stadium??place+' Park'),away=config.away||trim;
+ for(const [field,value] of [['Place',place],['Name',name],['Stadium',stadium]]){
+  if(!allowed.test(value)||!/[\p{L}0-9]/u.test(value))return {field,error:'Vul clubnaam, plaats en stadionnaam in met elk 2 tot 32 tekens en minstens één letter of cijfer.'};
+ }
+ if(!/^[\p{L}0-9]{2,5}$/u.test(short))return {field:'Short',error:'Kies een afkorting van 2 tot 5 letters of cijfers.'};
+ if(Object.values(w.teams).some(t=>foundingText30(t.name).toLowerCase()===name.toLowerCase()))return {field:'Name',error:'Kies een unieke naam. Er is al een club met deze naam.'};
+ if(![colour,trim,away].every(x=>/^#[0-9a-f]{6}$/i.test(x))||colour.toLowerCase()===trim.toLowerCase())return {field:'Trim',error:'Kies twee verschillende clubkleuren.'};
+ const kit={colour,trim,away,awayTrim42:config.awayTrim42||colour,shape:config.shape||'Schild',
+  pattern:config.pattern||'Banen',awayPattern42:config.awayPattern42||config.pattern||'Banen'};
+ if(!validKit42(kit))return {field:'AwayTrim',error:'Kies voor elk tenue een geldig ontwerp en een afwijkende accentkleur.'};
+ return {country,capital,mark,vision,name,place,short,stadium,kit};
+}
 function foundOwner21(w,config){
  const z=owner21(w);
  if(w.custom||z.active||w.finished)return 'Oprichten kan tijdens het seizoen zonder ander meerderheidsbelang.';
- const {country,capital,colour,trim,mark,vision}=config,name=String(config.name||'').trim(),place=String(config.place||'').trim();
- if(!Object.hasOwn(modWorldCompetitions.initialCo,country)||!['Streep','Ruit','Ster','Bal','Kroon'].includes(mark)||!['Balans','Jeugd','Resultaat','Herstel'].includes(vision))return 'Kies een land, embleem en clubvisie.';
- const allowed=/^[\p{L}\p{M}0-9 .&'’()\-]{2,32}$/u;
- const short=String(config.short||name.slice(0,3)).trim().toUpperCase(),stadium=String(config.stadium||place+' Park').trim(),away=config.away||trim;
- if(!allowed.test(name)||!allowed.test(place)||!allowed.test(stadium)||!/^([\p{L}0-9]){2,5}$/u.test(short)||Object.values(w.teams).some(t=>t.name.toLowerCase()===name.toLowerCase()))return 'Kies een unieke naam, 2–5 letters voor je afkorting, een plaats en een stadionnaam.';
- if(![colour,trim,away].every(x=>/^#[0-9a-f]{6}$/i.test(x))||colour.toLowerCase()===trim.toLowerCase())return 'Kies twee verschillende clubkleuren.';
- const kit={colour,trim,away,awayTrim42:config.awayTrim42||colour,shape:config.shape||'Schild',
-  pattern:config.pattern||'Banen',awayPattern42:config.awayPattern42||config.pattern||'Banen'};
- if(!validKit42(kit))return 'Kies voor elk tenue een geldig ontwerp en een afwijkende accentkleur.';
+ const data=checkFounder346(w,config);
+ if(data.error)return data.error;
+ const {country,capital,mark,vision,name,place,short,stadium,kit}=data;
  const {club:t,cost,fees}=openingOwner21(w,country),id=t.id;
  if(!Number.isSafeInteger(capital)||capital<cost||!ownerEntry21(w,{name,id},-capital,'Oprichting'))return 'Investeer minimaal '+modWorldMarket.cash(cost)+' uit je eigen banksaldo voor de drie basisvoorzieningen en de eerste bondslicentie.';
  w.teams[id]=t;t.name=name;t.short=short;t.founded21={year:w.year,day:w.day,place,...kit,mark,short,stadium,fees};
- if(config.wait42===true)t.founded21.wait42=w.year;
+ if(config.wait42===true&&modWorldCompetitions.registrationPeriod30(w,country))t.founded21.wait42=w.year;
  modWorldFacilities.openSite(t);modWorldFinance.openBooks(t);post20(t,'ownerCapital21',capital);post20(t,'stadium9',fees.bondslicentie-cost);
  post20(t,'licence9',-fees.bondslicentie);t.licenceYear9=w.year;t.start9=0;
  init17(w);init20(w);modWorldBirthdays.birthdays(w,true);
@@ -49,32 +62,48 @@ function foundOwner21(w,config){
 // human desk. Holding shares without control does not create one.
 function controls42(w,t){
  const id=typeof t==='string'?t:t?.id;
- return !!id&&(w.owner21?.active===id||!w.unemployed20&&(w.club===id||w.employer22===id));
+ return !!id&&validOffice49(w)&&(w.owner21?.active===id||!w.unemployed20&&(w.club===id||w.employer22===id));
 }
 // Only desk-specific fields move with the role. All other changes, including
 // deadlines, fees and the single player registry, belong to the same world.
 // The view never goes to IndexedDB or to a worker.
 const source42=new WeakMap();
-const world42=w=>source42.get(w)||w;
+const world42=w=>source42.get(w)?.w||w;
+// A pending dialog can outlive the mandate, even if a new office for the
+// same club opens later. Recheck the office itself, not just the club ID.
+function validOffice49(view){
+ const desk=source42.get(view);
+ return !desk||desk.valid();
+}
 const deskKeys42=['incoming','inbox28','news28','watchlist','scout','reports15','pitches28','foreignBids42'];
 function office42(w,t){
  w=world42(w);
  if(!t||w.teams[t.id]!==t||t.id!==w.owner21?.active)return null;
  if(!w.unemployed20&&t.id===w.club)return w;
  const state=t.desk42??={watchlist:[],incoming:null};
- const extra={club:t.id,unemployed20:null,employer22:w.unemployed20?t.id:w.club,
-  otherBids14:w.unemployed20?null:{club:w.club,offers:w.offers,bidLog:w.bidLog??=[]}};
+ // The user can lose a job or join another employer while retaining
+ // control here. Resolve the other office and its live offers together.
+ const extra={club:t.id,unemployed20:null,
+  get employer22(){return w.unemployed20?t.id:w.club},
+  get otherBids14(){return w.unemployed20?null:{club:w.club,offers:w.offers,bidLog:w.bidLog??=[]}}};
  t.offers22??=[];t.bidLog22??=[];
+ const valid=()=>w.teams[t.id]===t&&w.owner21?.active===t.id&&t.desk42===state&&(!!w.unemployed20||t.id!==w.club);
  const key=k=>k==='offers'?'offers22':k==='bidLog'?'bidLog22':k;
  const owner=k=>k==='offers'||k==='bidLog'?t:deskKeys42.includes(k)?state:Object.hasOwn(extra,k)?extra:w;
+ const read=k=>{
+  if((deskKeys42.includes(k)||k==='offers'||k==='bidLog'||k==='otherBids14')&&!valid()){
+   return k==='offers'||k==='bidLog'||k==='watchlist'?[]:null;
+  }
+  return owner(k)[key(k)];
+ };
  const view=new Proxy(w,{
-  get:(_,k)=>owner(k)[key(k)],
-  set(_,k,v){owner(k)[key(k)]=v;return true},
-  deleteProperty(_,k){return delete owner(k)[key(k)]},
+  get:(_,k)=>read(k),
+  set(_,k,v){if(valid())owner(k)[key(k)]=v;return true},
+  deleteProperty(_,k){return !valid()||delete owner(k)[key(k)]},
   ownKeys:()=>[...new Set([...Object.keys(w),...Object.keys(extra),...deskKeys42])],
-  getOwnPropertyDescriptor:(_,k)=>({configurable:true,enumerable:true,writable:true,value:owner(k)[key(k)]})
+  getOwnPropertyDescriptor:(_,k)=>({configurable:true,enumerable:true,writable:true,value:read(k)})
  });
- source42.set(view,w);return view;
+ source42.set(view,{w,valid});return view;
 }
 function ownerDesk22(w,t,fn){
  const desk=!w.finished&&office42(w,t);

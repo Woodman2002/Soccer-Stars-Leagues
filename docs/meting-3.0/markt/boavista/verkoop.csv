@@ -1,0 +1,4 @@
+﻿S;id;club;land;opening;dag;type;gebouw;voor;ontvangst;toezicht_voor;toezicht_na;gedwongen;jaarafsluiting;loon_betaald;erna;plaatsen;plaatsen_na;onderhoud;onderhoud_na;huur_na;bouwrecht_na;steun;steun_na;opnieuw_rood_dag;later_rood
+1;c271;Boavista;Portugal;W;7;sale;training;-43472;7000;0;0;False;False;0;-36472;28500;28500;95224;93724;0;0;50;50;10;3
+1;c271;Boavista;Portugal;W;20;sale;stand;-22619;1289000;5;0;False;False;2282;1264099;28500;3000;93724;188619;180539;1289000;49,1;49,1;;3
+1;c271;Boavista;Portugal;W;20;settled;stand;1264099;-109644;0;0;False;False;0;1154455;3000;3000;188619;78975;70895;1289000;49,1;49,1;;3

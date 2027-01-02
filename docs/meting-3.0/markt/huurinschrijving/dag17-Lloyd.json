@@ -1,0 +1,240 @@
+{
+  "input": {
+    "source": "8670b909236cbeaf8048804dfd7b81c101b661f79a65ef4946ac54968653095b",
+    "hash": "5f9d7b1bfe240a704dba751b18e96c812e3bb8c991ef562d8e351b693a884264",
+    "test": "4f343826655c41dd79708bfe0efa80f4bdce20efa079ed464bb70b7b6caebe05",
+    "year": 6,
+    "day": 17
+  },
+  "choice": [
+    {
+      "id": "p1rszbzz-3",
+      "name": "Tino Lloyd",
+      "from": "c6",
+      "club": "FC Utrecht",
+      "weekly": 3.89,
+      "share": 1,
+      "weeks": 47,
+      "extra": 182.83,
+      "terms": {
+        "rights": 1,
+        "goal": 71,
+        "start": 66,
+        "home": 0,
+        "refund42": "none",
+        "cause42": "any"
+      },
+      "eligible": "",
+      "payout": 0,
+      "minutes": 0
+    },
+    {
+      "id": "p1rwqy92-4",
+      "name": "Pedro Teixeira",
+      "from": "c95",
+      "club": "Magdeburg",
+      "weekly": 8.697,
+      "share": 0.75,
+      "weeks": 47,
+      "extra": 306.569,
+      "terms": {
+        "rights": 0,
+        "goal": 0,
+        "start": 73,
+        "home": 1,
+        "refund42": "none",
+        "cause42": "any"
+      },
+      "eligible": "Deze club heeft geen eenzijdig beëindigingsrecht.",
+      "payout": 0,
+      "minutes": 0
+    },
+    {
+      "id": "p13obqi6-2",
+      "name": "Harvey Barnes",
+      "from": "c162",
+      "club": "Empoli",
+      "weekly": 2.634,
+      "share": 0.5,
+      "weeks": 47,
+      "extra": 61.899,
+      "terms": {
+        "rights": 1,
+        "goal": 81,
+        "start": 63,
+        "home": 0,
+        "refund42": "none",
+        "cause42": "any"
+      },
+      "eligible": "",
+      "payout": 0,
+      "minutes": 0
+    }
+  ],
+  "before": [
+    {
+      "club": "Sheffield United",
+      "active": true,
+      "gap": 1,
+      "size": 4,
+      "cash": 8.558,
+      "week": 10.361,
+      "annual": 541.103,
+      "nextDay": 20,
+      "receipts": 0,
+      "claims": 0,
+      "bills": 11.034,
+      "secured": -2.476,
+      "closing": -56.323,
+      "bankEnd": -654.383
+    },
+    {
+      "club": "FC Utrecht",
+      "active": true,
+      "gap": 0,
+      "size": 12,
+      "cash": 1570.618,
+      "week": 49.908,
+      "annual": 2472.839,
+      "nextDay": 20,
+      "receipts": 0,
+      "claims": 0,
+      "bills": 51.292,
+      "secured": 1519.326,
+      "closing": 142.111,
+      "bankEnd": -1075.683
+    },
+    {
+      "club": "Magdeburg",
+      "active": true,
+      "gap": 0,
+      "size": 12,
+      "cash": 410.168,
+      "week": 48.127,
+      "annual": 2497.983,
+      "nextDay": 20,
+      "receipts": 0,
+      "claims": 0,
+      "bills": 49.262,
+      "secured": 360.906,
+      "closing": -758.603,
+      "bankEnd": -2202.795
+    },
+    {
+      "club": "Empoli",
+      "active": true,
+      "gap": 0,
+      "size": 11,
+      "cash": 195.106,
+      "week": 18.678,
+      "annual": 958.289,
+      "nextDay": 20,
+      "receipts": 0,
+      "claims": 0,
+      "bills": 19.543,
+      "secured": 175.563,
+      "closing": -218.769,
+      "bankEnd": -1080.6
+    }
+  ],
+  "after": [
+    {
+      "club": "Sheffield United",
+      "active": true,
+      "gap": 0,
+      "size": 5,
+      "cash": 8.558,
+      "week": 14.251,
+      "annual": 723.933,
+      "nextDay": 20,
+      "receipts": 11.883,
+      "claims": 0,
+      "bills": 14.924,
+      "secured": 5.517,
+      "closing": -210.143,
+      "bankEnd": -282.143
+    },
+    {
+      "club": "FC Utrecht",
+      "active": true,
+      "gap": 0,
+      "size": 11,
+      "cash": 1570.618,
+      "week": 46.018,
+      "annual": 2290.009,
+      "nextDay": 20,
+      "receipts": 23.982,
+      "claims": 0,
+      "bills": 47.402,
+      "secured": 1547.198,
+      "closing": 324.941,
+      "bankEnd": 149.781
+    },
+    {
+      "club": "Magdeburg",
+      "active": true,
+      "gap": 0,
+      "size": 12,
+      "cash": 410.168,
+      "week": 48.127,
+      "annual": 2497.983,
+      "nextDay": 20,
+      "receipts": 26.875,
+      "claims": 0,
+      "bills": 49.262,
+      "secured": 387.781,
+      "closing": -758.603,
+      "bankEnd": -994.603
+    },
+    {
+      "club": "Empoli",
+      "active": true,
+      "gap": 0,
+      "size": 11,
+      "cash": 195.106,
+      "week": 18.678,
+      "annual": 958.289,
+      "nextDay": 20,
+      "receipts": 12.805,
+      "claims": 0,
+      "bills": 19.543,
+      "secured": 188.368,
+      "closing": -218.769,
+      "bankEnd": -414.769
+    }
+  ],
+  "touched": [
+    "c6",
+    "c58"
+  ],
+  "moved": [
+    {
+      "name": "Tino Lloyd",
+      "from": "c6",
+      "result": [
+        6,
+        17,
+        "Terug na huur",
+        "c58",
+        0,
+        "c6",
+        [
+          71,
+          0,
+          0,
+          0,
+          "recall",
+          0,
+          null,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "absent": [
+    "FC Volendam",
+    "Willem II",
+    "Boavista"
+  ]
+}

@@ -1,0 +1,15 @@
+jaar,id,club,begin,eigen,huur,totaal,volgend,partnerhuur,gemist
+1,c38,Aston Villa,8,4,4,8,9,0,1
+1,c64,Derby County,8,8,0,8,6,0,0
+1,c168,Carrarese,7,7,0,7,6,0,0
+1,c178,Brest,7,7,0,7,4,0,0
+1,c247,Arouca,7,7,4,11,8,0,1
+2,c26,Vitesse,8,11,0,11,6,0,0
+2,c38,Aston Villa,9,5,4,9,9,0,1
+2,c98,Dynamo Dresden,12,11,0,11,6,0,0
+2,c900133,Deportivo La Coruña,9,8,4,12,10,0,0
+2,c141,Como,7,8,2,10,5,0,1
+2,c160,Modena,9,8,0,8,6,0,0
+2,c164,Juve Stabia,7,7,0,7,3,0,0
+2,c195,Guingamp,9,9,0,9,6,0,0
+2,c227,Lierse,8,8,0,8,6,0,0

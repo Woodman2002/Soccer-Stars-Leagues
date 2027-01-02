@@ -220,22 +220,30 @@ def comparison(card,offer,day):
 
 def bank_round(page,folder,initial,offer):
     card=page.locator('#media44')
-    for confirm in [False,True]:
+    for attempt in ['cancel','stale','confirm']:
+        confirm=attempt=='confirm'
         principal,schedule=comparison(card,offer,initial['day'])
         page.set_viewport_size(dict(width=390 if confirm else 320,height=740))
         details=page.locator('details').filter(has=page.locator('#biz9loan')).last
         details.locator('summary').first.tap()
-        page.locator('#biz9loan').fill(str(principal))
+        entry=page.locator('#biz9loan')
+        assert entry.get_attribute('step')=='1000' and entry.get_attribute('min')=='1000'
+        if attempt=='cancel':
+            entry.fill('1234')
+            tap(page,'fund9')
+            expect(page.locator('#sheet[open]')).to_have_count(0)
+        entry.fill(str(principal*1000))
+        expect(page.locator('[data-act="fund9"]')).to_contain_text(euros(principal*1000))
         tap(page,'fund9')
         modal=page.locator('#sheet[open]')
-        amount_row(modal,'Naar de clubkas',principal*1000)
-        amount_row(modal,'Eerste betaling eind S1',schedule[0][0]+schedule[0][1])
+        amount_row(modal,'Je leent',principal*1000)
+        amount_row(modal,'Eerste betaling · 24 dec 2026',schedule[0][0]+schedule[0][1])
         amount_row(modal,'Totaal terug te betalen',principal*1000+sum(r[1] for r in schedule))
         assert not modal.locator('.loanMath44').evaluate('e=>e.open')
         modal.locator('.loanMath44 summary').tap()
-        amount_row(modal,'Aflossing eind S1',schedule[0][0])
-        amount_row(modal,'Leenrente eind S1',schedule[0][1])
-        amount_row(modal,'Leenrente hele looptijd',sum(r[1] for r in schedule))
+        amount_row(modal,'Aflossing · 24 dec 2026',schedule[0][0])
+        amount_row(modal,'Rente · 24 dec 2026',schedule[0][1])
+        amount_row(modal,'Rente op deze lening',sum(r[1] for r in schedule))
         modal.locator('.bankCalendar10 summary').tap()
         rows=modal.locator('.bankRow10')
         expect(rows).to_have_count(len(schedule))
@@ -245,7 +253,10 @@ def bank_round(page,folder,initial,offer):
         clipped=modal.locator('.bank10,.moneyrow,.bankRow10,button').evaluate_all(
             'els=>els.filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+1).map(e=>e.innerText)')
         assert not clipped,clipped[:5]
-        tap(page,'fund9:confirm:'+str(principal) if confirm else 'close')
+        if attempt=='stale':
+            entry.evaluate("e=>e.value=String(Number(e.value)-1000)")
+        tap(page,'fund9:confirm:'+str(principal) if attempt!='cancel' else 'close')
+        expect(page.locator('#sheet[open]')).to_have_count(0)
         if not confirm:
             check_state(page,folder,initial,'held')
             open_money(page)
@@ -283,8 +294,8 @@ def refused_loans(page,folder,initial):
         if details.get_attribute('open') is None:
             summary.tap()
         entry=page.locator('#biz9loan')
-        assert int(entry.get_attribute('max'))>=principal
-        entry.fill(str(principal))
+        assert int(entry.get_attribute('max'))>=principal*1000
+        entry.fill(str(principal*1000))
         tap(page,'fund9')
         modal=page.locator('#sheet[open]')
         refused=modal.locator('#loanRefused44')
@@ -292,19 +303,19 @@ def refused_loans(page,folder,initial):
         if gap:
             expect(refused).to_be_visible()
             expect(refused).to_contain_text('De bank weigert '+euros(principal*1000))
-            expect(refused).to_contain_text(f'dag {day} van S{year}')
-            expect(refused).to_contain_text('tekort '+euros(gap))
+            expect(refused).to_contain_text(f'{day+5} jul {2025+year}')
+            amount_row(refused,'Verwacht tekort',gap)
             expect(confirm).to_have_count(0)
             expect(modal.locator('.bankCalendar10')).to_have_count(0)
         else:
             expect(refused).to_have_count(0)
             expect(confirm).to_have_attribute('data-act',f'fund9:confirm:{principal}')
-            amount_row(modal,'Naar de clubkas',principal*1000)
+            amount_row(modal,'Je leent',principal*1000)
             warning=modal.locator('#loanPeak44')
             if principal==22:
                 expect(warning).to_have_count(0)
             else:
-                expect(warning).to_contain_text('op dag 17 nog '+euros(21262-1000*principal))
+                expect(warning).to_contain_text('op 22 jul 2026 nog '+euros(21262-1000*principal))
                 expect(warning).to_contain_text('Je kunt pas opnieuw lenen als deze lening is afgelost.')
         clipped=modal.locator('.bank10,.bank10 *,button').evaluate_all(
             'els=>els.filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+1).map(e=>e.innerText)')
@@ -340,8 +351,8 @@ def test(browser, folder, mode, action=None):
         card=page.locator('#media44')
         expect(card.locator('h3')).to_contain_text('Aanbod · fonds uit '+offer['country'])
         expect(card).to_contain_text('dag 2 tot en met dag 10')
-        expect(page.locator('.vault31')).to_contain_text('Verwacht saldo aan het eind van dit seizoen')
-        expect(page.locator('.vault31')).to_contain_text('Zonder toekomstige kaartverkoop')
+        expect(page.locator('.vault31')).not_to_contain_text('Verwacht saldo')
+        expect(page.locator('.vault31')).to_contain_text('Gereserveerd')
         assert not card.locator('#compare44').evaluate('e=>e.open')
         page.locator('.pulse31 [data-money44="media44"]').tap()
         expect(card.locator('h3')).to_be_in_viewport()
@@ -353,20 +364,20 @@ def test(browser, folder, mode, action=None):
                'els=>els.filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+1).map(e=>e.innerText)')
             assert not bad,(width,bad[:4])
         if mode=='banktoets':
-            expect(page.locator('.notice11').first).to_contain_text('Zonder inschrijving verwacht de bank een tekort op dag 7')
+            expect(page.locator('.notice11').first).to_contain_text('Zonder inschrijving verwacht de bank een tekort t/m de loonronde op 12 jul')
             expect(card).to_contain_text('Je bestuur rekent al op deelname.')
             routes=page.locator('.pulse31')
             for ref in ['planCash42','sponsors42','commercial42']:
                 routes.locator(f'[data-money44="{ref}"]').tap()
                 expect(page.locator('#'+ref)).to_be_in_viewport()
-            expect(card).to_contain_text('op dag 17 nog '+euros(7156))
+            expect(card).to_contain_text('op 22 jul nog '+euros(7156))
             expect(card).to_contain_text('lening van '+euros(22000))
             expect(card.locator('button.primary')).to_have_count(0)
             page.locator('.pulse31 [data-money44="loanEntry44"]').tap()
             suggestion=page.locator('[data-money44="suggest"]')
             expect(suggestion).to_be_in_viewport()
             suggestion.tap()
-            expect(page.locator('#biz9loan')).to_have_value('22')
+            expect(page.locator('#biz9loan')).to_have_value('22000')
             expect(page.locator('[data-act="fund9"]')).to_have_text('Bekijk lening van '+euros(22000))
             expect(page.locator('#sheet[open]')).to_have_count(0)
             print('Advies invullen € 22.000, wijzigen en annuleren · zonder boeking. Woorden in het bod',words,flush=True)
@@ -385,7 +396,7 @@ def test(browser, folder, mode, action=None):
                 if mode=='termijn':
                     schedule=loan_schedule(22,initial['day'])
                     amount_row(card,'Bij eerstvolgende betaling tekort',12757)
-                    amount_row(card,'Grootste tekort vóór kaartverkoop op dag 17',21262)
+                    amount_row(card,'Grootste tekort vóór kaartverkoop op 22 jul',21262)
                     amount_row(card,'Lening inclusief latere betaalpiek',22000)
                     amount_row(card,'Rente voor dit tekort tot aflossing',sum(r[1] for r in schedule))
                     print('Direct tekort € 12.757 · piek € 21.262 · eigen offerte € 22.000 naast de vergelijking op € 15.000.',flush=True)

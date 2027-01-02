@@ -1,0 +1,706 @@
+reeks;jaar;id;club;speler;naam;leeftijd;contract;jaarontwikkeling;gestopt;in_archief;waarde;over
+68;1;c100;Greuther Fürth;p1smry89-1;Jan Schneider;33;2;1;0;0;975000;975000
+68;1;c100;Greuther Fürth;p1scscja-0;Kevin Graf;29;4;1;0;0;880000;880000
+68;1;c100;Greuther Fürth;p1s2squb-3;Youssef Berrada;26;4;1;0;0;993000;993000
+68;1;c100;Greuther Fürth;p1rst55c-2;Bruno Kovač;31;3;1;0;0;591000;591000
+68;1;c100;Greuther Fürth;p1tgqrb6-4;Nikola Perić;29;2;1;0;0;539000;539000
+68;1;c100;Greuther Fürth;p1swrjx8-6;Jannik Neumann;32;2;1;0;0;256000;256000
+68;1;c100;Greuther Fürth;p1t6r5m7-7;Kevin Schröder;19;4;1;0;0;492000;492000
+68;1;c169;Brescia;prxa7ms-1;Matteo Bianco;40;2;1;1;1;178000;0
+68;1;c169;Brescia;psr90pp-2;Riccardo De Santis;39;3;1;0;0;218000;218000
+68;1;c169;Brescia;prdb08u-7;Nicolò Giordano;32;3;1;0;0;159000;159000
+68;1;c169;Brescia;ppb7gs5-7;Pedro Fernandes;29;2;1;0;0;86000;86000
+68;1;c169;Brescia;pmplu78-9;Geovany Pereira;26;2;1;0;0;59000;59000
+68;1;c169;Brescia;pvl4h4v-5;Rhys Dawson;29;2;1;0;0;143000;143000
+68;1;c169;Brescia;pp17v36-6;Ibrahima Samassékou;27;2;1;0;0;178000;178000
+68;1;c169;Brescia;pfz18zh-7;Logan Brito;34;2;1;0;0;20000;20000
+68;1;c169;Brescia;p13ocrj5-1;Patrick Mendes;32;2;1;0;0;164000;164000
+68;1;c178;Brest;p1ewkgat-4;Willum Einarsson;27;4;1;0;0;8947000;8947000
+68;1;c178;Brest;p1d8mu4z-2;Hugo Richard;26;4;1;0;0;9429000;9429000
+68;1;c178;Brest;p1dimfty-1;Jørgen Pedersen;26;3;1;0;0;6598000;6598000
+68;1;c178;Brest;p1ecl8wv-6;Mathis Lambert;31;2;1;0;0;2974000;2974000
+68;1;c26;Vitesse;pisztx7-0;Rami Djebbar;28;3;1;0;0;325000;325000
+68;1;c26;Vitesse;pij0888-1;Joey Blom;33;3;1;0;0;134000;134000
+68;1;c26;Vitesse;pj2zfm6-3;Koen de Vries;29;3;1;0;0;142000;142000
+68;1;c26;Vitesse;pjwy8p3-4;Joel Brandon;37;2;1;1;1;76000;0
+68;1;c26;Vitesse;pjcz1b5-2;Siem Veenstra;32;3;1;0;0;78000;78000
+68;1;c26;Vitesse;pjmyn04-5;Luuk van der Linden;28;3;1;0;0;74000;74000
+68;1;c26;Vitesse;pkgxg31-6;Sem de Boer;28;2;1;0;0;55000;55000
+68;1;c26;Vitesse;pk6xue2-7;Niels Bakker;37;2;1;0;0;23000;23000
+68;1;c26;Vitesse;ptnwx9w-0;Francisco Cunha;23;2;1;0;0;6000;6000
+68;1;c26;Vitesse;p149hd9y-8;Milan van den Heuvel;28;3;1;0;0;47000;47000
+68;1;c27;FC Den Bosch;pjzscj4-4;Mats van der Veen;23;2;1;0;0;445000;445000
+68;1;c27;FC Den Bosch;plxpkdx-3;Dhoraso Abena;25;3;1;0;0;377000;377000
+68;1;c27;FC Den Bosch;pldqczz-1;Koen Veenstra;29;3;1;0;0;214000;214000
+68;1;c27;FC Den Bosch;plnpyoy-2;Joep Kuipers;30;3;1;0;0;189000;189000
+68;1;c27;FC Den Bosch;pl3qrb0-0;Levi Blom;24;2;1;0;0;258000;258000
+68;1;c27;FC Den Bosch;pkjrjx2-6;Thijs Prins;31;3;1;0;0;60000;60000
+68;1;c27;FC Den Bosch;pvy7xg9-0;Noah Veenstra;23;2;1;0;0;28000;28000
+68;1;c27;FC Den Bosch;p1n8xc2z-4;Sem Verhoeven;18;3;1;0;0;117000;117000
+68;1;c27;FC Den Bosch;p7avj8d-0;Rami Zerrouki;28;2;1;0;0;5000;5000
+68;1;c66;Oxford United;prlku33-0;Alfie Harris;33;3;1;0;0;1222000;1222000
+68;1;c66;Oxford United;ps5k1h1-2;Freddie Cole;31;3;1;0;0;892000;892000
+68;1;c66;Oxford United;pqhmfb7-4;Harry Simpson;30;3;1;0;0;911000;911000
+68;1;c66;Oxford United;prvkfs2-3;Charlie Roberts;36;2;1;0;0;324000;324000
+68;1;c66;Oxford United;pq7mtm8-5;Tom Bennett;31;2;1;0;0;392000;392000
+68;1;c66;Oxford United;pr1lmp5-6;Kobbie White;39;2;1;0;0;111000;111000
+68;1;c66;Oxford United;pqrm106-7;Louis Pauwels;31;2;1;0;0;152000;152000
+68;1;c66;Oxford United;pf8o89q-6;Richard Murillo;30;3;1;0;0;59000;59000
+68;1;c95;Magdeburg;pid13qj-2;Kai Seidel;33;3;1;0;0;2336000;2336000
+68;1;c95;Magdeburg;pin0pfi-1;Felix Wolf;35;3;1;1;1;1889000;0
+68;1;c95;Magdeburg;pi31i1k-3;Kevin Friedrich;26;3;1;0;0;2313000;2313000
+68;1;c95;Magdeburg;pk0ypwd-4;Marco Weber;24;4;1;0;0;1517000;1517000
+68;1;c95;Magdeburg;pjqz47e-5;Clément Laurent;23;3;1;0;0;1640000;1640000
+68;1;c95;Magdeburg;pj6zwtg-7;Leon Köhler;34;2;1;0;0;448000;448000
+68;1;c95;Magdeburg;pjgziif-6;Leon Kaiser;30;3;1;0;0;506000;506000
+68;1;c95;Magdeburg;pxddzz-6;Óscar Herrera;24;3;1;0;0;166000;166000
+68;1;c95;Magdeburg;p1bs2xvu-0;Duarte Mota;24;3;1;0;0;354000;354000
+68;2;c100;Greuther Fürth;p1scscja-0;Kevin Graf;30;3;2;0;0;817000;817000
+68;2;c100;Greuther Fürth;p1s2squb-3;Youssef Berrada;27;3;2;0;0;1045000;1045000
+68;2;c100;Greuther Fürth;p1rst55c-2;Bruno Kovač;32;2;2;0;0;461000;461000
+68;2;c100;Greuther Fürth;p1tgqrb6-4;Nikola Perić;30;3;2;0;0;615000;615000
+68;2;c100;Greuther Fürth;p1t6r5m7-7;Kevin Schröder;20;3;2;0;0;502000;502000
+68;2;c100;Greuther Fürth;p1swrjx8-6;Jannik Neumann;33;3;2;0;0;250000;250000
+68;2;c124;Eibar;p1imtxmo-0;Anass El Mansouri;32;3;2;0;0;4391000;4391000
+68;2;c124;Eibar;p1iwtjbn-1;Diego Gil;26;3;2;0;0;3081000;3081000
+68;2;c124;Eibar;p1jqscek-4;Illia Klymenko;31;2;2;0;0;1697000;1697000
+68;2;c124;Eibar;p1ce3x9k-4;Daniel Suárez;21;3;2;0;0;2172000;2172000
+68;2;c124;Eibar;p1jgsqpl-3;Nacho Molina;25;2;2;0;0;1171000;1171000
+68;2;c124;Eibar;p2rwa6s-9;Moritz Maier;34;2;2;0;0;531000;531000
+68;2;c124;Eibar;p10glsod-9;Alessandro Ferrari;32;3;2;0;0;610000;610000
+68;2;c124;Eibar;p1karjsi-6;David Medina;24;2;2;0;0;93000;93000
+68;2;c135;Zaragoza;p10rrd69-0;Marcos Calvo;21;3;2;0;0;2029000;2029000
+68;2;c135;Zaragoza;p75la73-3;Iker Alonso;25;3;2;0;0;1387000;1387000
+68;2;c135;Zaragoza;p6bmh46-4;Aleix Vidal;34;3;2;0;0;445000;445000
+68;2;c135;Zaragoza;p6vloi4-2;Javier Méndez;28;2;2;0;0;799000;799000
+68;2;c135;Zaragoza;p7fkvw2-0;Borja Morales;30;2;2;0;0;434000;434000
+68;2;c135;Zaragoza;p6lm2t5-5;Mikel Hernández;30;3;2;0;0;342000;342000
+68;2;c135;Zaragoza;p9nhpfu-8;Pablo Molina;33;3;2;0;0;299000;299000
+68;2;c135;Zaragoza;psqei10-6;Nicolas Ondoa;21;4;2;0;0;2552000;2552000
+68;2;c14;Excelsior;penr2s2-0;Ties Jacobs;25;4;2;0;0;2022000;2022000
+68;2;c14;Excelsior;pedrh33-3;Nabil Bennani;28;3;2;0;0;1193000;1193000
+68;2;c14;Excelsior;pdjso06-4;Ties Veenstra;33;2;2;0;0;710000;710000
+68;2;c14;Excelsior;pexqoh1-1;Thijs van Leeuwen;26;3;2;0;0;1145000;1145000
+68;2;c14;Excelsior;pe3rve4-2;Stijn Vermeulen;23;2;2;0;0;979000;979000
+68;2;c14;Excelsior;pcztgm8-6;Sven de Bruijn;22;3;2;0;0;517000;517000
+68;2;c14;Excelsior;prvvyey-5;Aurélien Bernard;29;4;2;0;0;141000;141000
+68;2;c14;Excelsior;pqkyprd-2;Javier Gallego;19;4;2;0;0;723000;723000
+68;2;c169;Brescia;psr90pp-2;Riccardo De Santis;40;3;2;0;0;161000;161000
+68;2;c169;Brescia;p13ocrj5-1;Patrick Mendes;33;3;2;0;0;129000;129000
+68;2;c169;Brescia;prdb08u-7;Nicolò Giordano;33;2;2;1;1;127000;0
+68;2;c169;Brescia;pp17v36-6;Ibrahima Samassékou;28;3;2;0;0;182000;182000
+68;2;c169;Brescia;pvl4h4v-5;Rhys Dawson;30;3;2;0;0;131000;131000
+68;2;c169;Brescia;ppb7gs5-7;Pedro Fernandes;30;3;2;0;0;91000;91000
+68;2;c169;Brescia;pmplu78-9;Geovany Pereira;27;3;2;0;0;72000;72000
+68;2;c169;Brescia;pkgxg31-6;Sem de Boer;29;2;2;0;0;48000;48000
+68;2;c169;Brescia;p1fmw0rw-7;Francisco;34;3;2;0;0;148000;148000
+68;2;c222;Lommel;pvzahdz-0;Joey Hendriks;24;3;2;0;0;1194000;1194000
+68;2;c222;Lommel;ppctubb-3;Hugo Lemmens;25;3;2;0;0;1155000;1155000
+68;2;c222;Lommel;puvc2m3-4;Romain Wouters;33;2;2;0;0;547000;547000
+68;2;c222;Lommel;p13swuhv-0;Caio Melo;24;4;2;0;0;898000;898000
+68;2;c222;Lommel;pwj9orx-2;Théo Simon;31;2;2;0;0;473000;473000
+68;2;c222;Lommel;pvfba01-6;Raphael Asante;31;3;2;0;0;442000;442000
+68;2;c222;Lommel;pulcgx4-5;Raphaël Bertrand;31;3;2;0;0;216000;216000
+68;2;c222;Lommel;prbl8e4-1;Bobby Cephas;35;4;2;0;0;699000;699000
+68;2;c222;Lommel;p1omzxwq-8;Renato;35;2;2;1;1;86000;0
+68;2;c232;Heist;p1ujc2sf-2;Robbe De Smet;20;3;2;0;0;423000;423000
+68;2;c232;Heist;p19ofa7e-0;Eoin O'Brien;31;3;2;0;0;220000;220000
+68;2;c232;Heist;p1l153w3-7;Hugo Tavares;30;2;2;0;0;202000;202000
+68;2;c232;Heist;p1vom28i-1;Théo François;25;2;2;0;0;208000;208000
+68;2;c232;Heist;p19yevwd-1;Christian Tolo;32;3;2;0;0;57000;57000
+68;2;c232;Heist;p18ugh4h-5;Lucas Robert;34;2;2;0;0;19000;19000
+68;2;c232;Heist;p1focov5-5;Wout van der Linden;30;3;2;0;0;24000;24000
+68;2;c232;Heist;p9cklmk-6;Rúben Oliveira;32;2;2;0;0;273000;273000
+68;2;c236;Oostende;pi21n6h-1;Junior Bamba;37;2;2;0;0;18000;18000
+68;2;c236;Oostende;phi2fsj-3;Thibaut Coppens;32;2;2;0;0;16000;16000
+68;2;c236;Oostende;phs21hi-0;Arthur Jacobs;28;2;2;0;0;22000;22000
+68;2;c236;Oostende;ph82u3k-2;Arthur Jacobs;24;2;2;0;0;17000;17000
+68;2;c236;Oostende;piw0g9e-4;Ismaïla Abena;27;3;2;0;0;10000;10000
+68;2;c236;Oostende;pic18vg-6;Kobe Wouters;28;2;2;0;0;8000;8000
+68;2;c236;Oostende;pj601yd-5;Hugo Martin;27;2;2;0;0;3000;3000
+68;2;c236;Oostende;p1yqah1u-8;Thomas Mulder;34;3;2;0;0;99000;99000
+68;2;c236;Oostende;plz7xnz-0;Lucas van Beek;20;4;2;0;0;135000;135000
+68;2;c236;Oostende;petmsut-0;Romain Lambert;18;3;2;0;0;63000;63000
+68;2;c236;Oostende;pzbut26-0;Dries Van den Bossche;19;3;2;0;0;80000;80000
+68;2;c268;Mafra;p1rwxz3x-4;Henrique Ribeiro;26;2;2;0;0;427000;427000
+68;2;c268;Mafra;p1qszkc1-0;Michail Gray;24;2;2;0;0;662000;662000
+68;2;c268;Mafra;p1qizyn2-1;Eduardo Araújo;23;2;2;0;0;326000;326000
+68;2;c268;Mafra;p1q90cy3-2;Geovany Lopes;27;2;2;0;0;160000;160000
+68;2;c268;Mafra;p1w3dnqv-3;Kevin Moreira;20;2;2;0;0;163000;163000
+68;2;c268;Mafra;p1ol2qs9-8;Rodrigo Pires;19;3;2;0;0;82000;82000
+68;2;c268;Mafra;p1rmydey-5;Renato Leite;20;3;2;0;0;99000;99000
+68;2;c268;Mafra;p1w78ng8-6;Hugo Sousa;18;3;2;0;0;76000;76000
+68;2;c271;Boavista;p1je0wyb-5;Danilo Pereira;31;2;2;0;0;293000;293000
+68;2;c271;Boavista;pbrvyxz-0;Rúben Gonçalves;24;4;2;0;0;27000;27000
+68;2;c271;Boavista;pc1vkmy-3;Hiroki Fujita;20;3;2;0;0;17000;17000
+68;2;c271;Boavista;pbhwd90-1;Ryan Moreira;24;3;2;0;0;8000;8000
+68;2;c271;Boavista;p1r2z610-7;Willy;24;3;2;0;0;107000;107000
+68;3;c14;Excelsior;pedrh33-3;Nabil Bennani;29;2;3;0;0;1057000;1057000
+68;3;c14;Excelsior;pexqoh1-1;Thijs van Leeuwen;27;2;3;0;0;981000;981000
+68;3;c14;Excelsior;pqkyprd-2;Javier Gallego;20;3;3;0;0;723000;723000
+68;3;c14;Excelsior;pdjso06-4;Ties Veenstra;34;3;3;0;0;605000;605000
+68;3;c14;Excelsior;pe3rve4-2;Stijn Vermeulen;24;4;3;0;0;947000;947000
+68;3;c14;Excelsior;p1e0jxku-4;Leo Benko;29;3;3;0;0;233000;233000
+68;3;c14;Excelsior;p12xrr56-0;Mehdi El Amrani;19;3;3;0;0;866000;866000
+68;3;c14;Excelsior;ps5vk3x-4;Ondřej Pospíšil;29;3;3;0;0;150000;150000
+68;3;c169;Brescia;psr90pp-2;Riccardo De Santis;41;2;3;1;1;153000;0
+68;3;c169;Brescia;pp17v36-6;Ibrahima Samassékou;29;3;3;0;0;216000;216000
+68;3;c169;Brescia;p1fmw0rw-7;Francisco;35;3;3;0;0;148000;148000
+68;3;c169;Brescia;p13ocrj5-1;Patrick Mendes;34;2;3;0;0;75000;75000
+68;3;c169;Brescia;pvl4h4v-5;Rhys Dawson;31;2;3;0;0;104000;104000
+68;3;c169;Brescia;ppb7gs5-7;Pedro Fernandes;31;2;3;0;0;71000;71000
+68;3;c169;Brescia;pmplu78-9;Geovany Pereira;28;2;3;0;0;56000;56000
+68;3;c169;Brescia;pkgxg31-6;Sem de Boer;30;3;3;0;0;43000;43000
+68;3;c169;Brescia;psx5yho-16;Idrissa Coulibaly;29;3;3;0;0;156000;156000
+68;3;c169;Brescia;pl3qrb0-0;Levi Blom;26;3;3;0;0;319000;319000
+68;3;c169;Brescia;p14w9sb0-10;Kelechi Boateng;28;3;3;0;0;377000;377000
+68;3;c18;Telstar;p1x8l1ae-0;Mitchell Wilson;31;2;3;0;0;1078000;1078000
+68;3;c18;Telstar;p1cdgi3u-7;Dani Santos;22;3;3;0;0;1336000;1336000
+68;3;c18;Telstar;p1ycjg2a-4;Fabian Fuchs;28;3;3;0;0;754000;754000
+68;3;c18;Telstar;ps6uy9t-1;Thijs de Boer;21;2;3;0;0;1183000;1183000
+68;3;c18;Telstar;p1pw997e-9;Jens Kuipers;28;3;3;0;0;643000;643000
+68;3;c18;Telstar;p1xikmzd-1;Eloy Janga;30;2;3;0;0;425000;425000
+68;3;c18;Telstar;p1pnazok-3;Firas Al-Otaibi;27;2;3;0;0;415000;415000
+68;3;c18;Telstar;poycs6e-5;Sven van der Meer;25;3;3;0;0;434000;434000
+68;3;c18;Telstar;p1ymj1r9-5;Kevin van den Heuvel;25;2;3;0;0;297000;297000
+68;3;c18;Telstar;pvgqum9-9;Alexandre Durand;27;3;3;0;0;651000;651000
+68;3;c18;Telstar;p1woltwg-2;Joey Blom;21;3;3;0;0;671000;671000
+68;3;c231;Seraing;p1qkbvi3-0;Anass Chraibi;30;2;3;0;0;335000;335000
+68;3;c231;Seraing;pvam0hi-5;Geovany Monteiro;25;3;3;0;0;248000;248000
+68;3;c231;Seraing;p1roaa9z-4;Maximilian Weber;33;2;3;1;1;126000;0
+68;3;c231;Seraing;p1r4b2w1-2;Amadou Bamba;31;2;3;0;0;68000;68000
+68;3;c231;Seraing;p1ufzspj-6;Ayoub Djebbar;25;3;3;0;0;162000;162000
+68;3;c231;Seraing;p1s89hnx-6;Robbe Simon;34;2;3;0;0;37000;37000
+68;3;c231;Seraing;p15xezfs-2;Joey Visser;35;2;3;1;1;26000;0
+68;3;c231;Seraing;pimh2m-1;Robbe De Backer;20;2;3;0;0;67000;67000
+68;3;c231;Seraing;p8b0dvu-3;Olivier Touré;25;2;3;0;0;19000;19000
+68;3;c231;Seraing;puaq0kg-0;Toon Peeters;19;3;3;0;0;437000;437000
+68;3;c232;Heist;p1ujc2sf-2;Robbe De Smet;21;2;3;0;0;340000;340000
+68;3;c232;Heist;p19ofa7e-0;Eoin O'Brien;32;2;3;0;0;197000;197000
+68;3;c232;Heist;p19yevwd-1;Christian Tolo;33;2;3;0;0;30000;30000
+68;3;c232;Heist;p1focov5-5;Wout van der Linden;31;2;3;0;0;18000;18000
+68;3;c232;Heist;phi2fsj-3;Thibaut Coppens;33;3;3;0;0;23000;23000
+68;3;c232;Heist;ptpvtoz-1;Krépin Ewane;19;3;3;0;0;32000;32000
+68;3;c232;Heist;p1lz4yim-5;Tobias Lange;37;2;3;0;0;741000;741000
+68;3;c247;Arouca;p1w9e0me-0;Arthur Nunes;31;2;3;0;0;2652000;2652000
+68;3;c247;Arouca;p1vzeexf-3;Yan Nunes;29;2;3;0;0;2134000;2134000
+68;3;c247;Arouca;p1xdcfea-4;Tomás Rocha;26;4;3;0;0;2431000;2431000
+68;3;c247;Arouca;p16hobi3-4;Wesley Moura;20;2;3;0;0;2471000;2471000
+68;3;c247;Arouca;pv6r8xa-8;Adam Aouar;26;2;3;0;0;699000;699000
+68;3;c247;Arouca;p5nhigo-8;Andriy Tkachenko;29;2;3;0;0;520000;520000
+68;3;c247;Arouca;pm06hb5-7;Mason Palmer;28;3;3;0;0;292000;292000
+68;3;c247;Arouca;p1gj6iww-4;Jelle Vandenberghe;31;3;3;0;0;121000;121000
+68;3;c271;Boavista;p1r2z610-7;Willy;25;2;3;0;0;98000;98000
+68;3;c271;Boavista;pbrvyxz-0;Rúben Gonçalves;25;3;3;0;0;27000;27000
+68;3;c271;Boavista;pc1vkmy-3;Hiroki Fujita;21;2;3;0;0;17000;17000
+68;3;c271;Boavista;pbhwd90-1;Ryan Moreira;25;2;3;0;0;9000;9000
+68;3;c60;Stoke City;p1m6smtl-0;Aaron Palmer;30;2;3;0;0;3699000;3699000
+68;3;c60;Stoke City;p1lmtffn-2;Danny Palmer;26;2;3;0;0;2309000;2309000
+68;3;c60;Stoke City;p1u4vr07-1;Sofiane Meriah;20;3;3;0;0;2281000;2281000
+68;3;c60;Stoke City;p1lwt14m-1;Jamie Simpson;33;2;3;0;0;849000;849000
+68;3;c60;Stoke City;p1wzh6q0-7;Philipp Hofmann;29;3;3;0;0;1087000;1087000
+68;3;c60;Stoke City;p1mqru7j-6;Ben Palmer;34;2;3;0;0;222000;222000
+68;3;c60;Stoke City;pk299gc-8;Charlie Baker;22;2;3;0;0;401000;401000
+68;3;c60;Stoke City;p1a0401z-6;Brandley Anita;30;4;3;0;0;15000;15000
+68;3;c98;Dynamo Dresden;p1u9icwr-3;Mateusz Dąbrowski;23;2;3;0;0;1742000;1742000
+68;3;c98;Dynamo Dresden;p1tzir7s-2;Matthias Meyer;22;2;3;0;0;1918000;1918000
+68;3;c98;Dynamo Dresden;pcbdg80-8;Mojmír Fiala;29;3;3;0;0;1559000;1559000
+68;3;c98;Dynamo Dresden;p1djptbq-2;Nacho Castro;20;4;3;0;0;1656000;1656000
+68;3;c98;Dynamo Dresden;p1uthkap-1;Philipp Hartmann;25;2;3;0;0;641000;641000
+68;3;c98;Dynamo Dresden;p1vdgron-7;Paul Fuchs;23;4;3;0;0;513000;513000
+68;3;c98;Dynamo Dresden;p1slkqqx-9;Philipp Krause;27;3;3;0;0;207000;207000
+68;3;c98;Dynamo Dresden;p16ynu52-3;Leon Schmidt;21;3;3;0;0;813000;813000
+68;3;c98;Dynamo Dresden;p9mkg0p-0;Josh Robinson;20;4;3;0;0;821000;821000
+68;3;c98;Dynamo Dresden;pz44h4d-2;Yaser Mina;30;3;3;0;0;689000;689000
+68;4;c101;Preußen Münster;p1r6ub26-0;Niklas König;19;2;4;0;0;2061000;2061000
+68;4;c101;Preußen Münster;perb1zs-1;Ahmed Fahmy;22;3;4;0;0;1668000;1668000
+68;4;c101;Preußen Münster;p1gohz78-4;Ricardo Machado;20;2;4;0;0;1076000;1076000
+68;4;c101;Preußen Münster;p1wi8hp9-4;Moussa Sagna;20;3;4;0;0;993000;993000
+68;4;c101;Preußen Münster;pudo6yy-1;Tim Kaiser;30;3;4;0;0;488000;488000
+68;4;c101;Preußen Münster;p1wsdldy-8;Pedro Iglesias;28;3;4;0;0;1234000;1234000
+68;4;c11;Fortuna Sittard;p1nyc1cl-0;Andreas Andersen;29;2;4;0;0;2705000;2705000
+68;4;c11;Fortuna Sittard;p1nocfnm-1;Mehdi Alaoui;32;3;4;0;0;1627000;1627000
+68;4;c11;Fortuna Sittard;p1nectyn-2;Melle Veenstra;32;3;4;0;0;797000;797000
+68;4;c11;Fortuna Sittard;p13ja71e-5;Stian Johnsen;28;3;4;0;0;888000;888000
+68;4;c11;Fortuna Sittard;p1mudmkp-4;Siem de Boer;21;3;4;0;0;674000;674000
+68;4;c11;Fortuna Sittard;p1maef6r-6;Tim Vermeulen;34;3;4;0;0;199000;199000
+68;4;c11;Fortuna Sittard;p8fyqzt-4;Clément Thomas;31;2;4;0;0;218000;218000
+68;4;c11;Fortuna Sittard;p1mk3mg1-6;Tochukwu Kyereh;27;3;4;0;0;1690000;1690000
+68;4;c11;Fortuna Sittard;pwj9orx-2;Théo Simon;33;2;4;0;0;363000;363000
+68;4;c11;Fortuna Sittard;pqnigbb-4;Deiby García;24;3;4;0;0;261000;261000
+68;4;c162;Empoli;pytw06g-2;Luca Rizzo;29;4;4;0;0;1705000;1705000
+68;4;c162;Empoli;p10htmca-4;Giovanni Ricci;33;3;4;0;0;1377000;1377000
+68;4;c162;Empoli;pzdv7ke-0;Matteo Fontana;32;2;4;0;0;663000;663000
+68;4;c162;Empoli;pznut9d-1;Federico Giordano;24;2;4;0;0;1052000;1052000
+68;4;c162;Empoli;p1m56max-1;Pietro Ferraro;23;2;4;0;0;683000;683000
+68;4;c162;Empoli;p1x44eco-7;Daan Smit;27;2;4;0;0;163000;163000
+68;4;c162;Empoli;p1fj4d7m-2;Fabian Weber;19;3;4;0;0;1960000;1960000
+68;4;c162;Empoli;p1a9k8b8-0;Sander Huisman;23;3;4;0;0;1286000;1286000
+68;4;c162;Empoli;p1q1s2sz-9;Paul Werner;31;3;4;0;0;1221000;1221000
+68;4;c164;Juve Stabia;pbs5hdw-0;Destiny Coppola;36;2;4;1;1;1160000;0
+68;4;c164;Juve Stabia;p185z45l-6;Mathis Fofana;23;3;4;0;0;2602000;2602000
+68;4;c164;Juve Stabia;pe5mfr5-8;Kou Tanaka;25;2;4;0;0;615000;615000
+68;4;c164;Juve Stabia;p1g109sf-5;Mehdi Ezzalzouli;28;2;4;0;0;433000;433000
+68;4;c166;Sampdoria;p1b2pmu8-2;Harvey Murray;30;2;4;0;0;3500000;3500000
+68;4;c166;Sampdoria;pusvfwo-0;Stefano Villa;33;3;4;0;0;811000;811000
+68;4;c166;Sampdoria;p1hulyp8-2;Boubacar Tolo;37;4;4;0;0;566000;566000
+68;4;c166;Sampdoria;p12nvdc2-0;Nicolò Ferrari;23;3;4;0;0;329000;329000
+68;4;c166;Sampdoria;pszq6i3-6;İsmail Aydın;30;3;4;0;0;170000;170000
+68;4;c166;Sampdoria;p1qh0no-0;Jari van Beek;36;2;4;0;0;61000;61000
+68;4;c166;Sampdoria;p17u61e-2;Levi Veenstra;28;3;4;0;0;113000;113000
+68;4;c166;Sampdoria;pwg68g8-6;Matisse Hermans;31;2;4;0;0;60000;60000
+68;4;c19;FC Volendam;p1nsq6f2-4;Nicolò Santoro;20;3;4;0;0;1028000;1028000
+68;4;c19;FC Volendam;p1y82t4k-3;Lucas Prins;33;2;4;0;0;349000;349000
+68;4;c19;FC Volendam;pxk8d-0;Joep Vos;31;2;4;0;0;361000;361000
+68;4;c19;FC Volendam;p1xe401n-6;Ryan de Graaf;31;3;4;0;0;84000;84000
+68;4;c200;Laval;p19hsbwf-9;He Li;33;3;4;0;0;1353000;1353000
+68;4;c200;Laval;pxi0gcf-0;Tom Guerin;32;3;4;0;0;1222000;1222000
+68;4;c200;Laval;pxs021e-3;Hugo Thomas;31;4;4;0;0;851000;851000
+68;4;c200;Laval;pk3xx76-4;Jahmali Lowe;21;2;4;0;0;825000;825000
+68;4;c200;Laval;pwe21kj-4;Sofiane El Mansouri;39;2;4;1;1;301000;0
+68;4;c200;Laval;px6799k-5;Nélson Alves;24;2;4;0;0;507000;507000
+68;4;c200;Laval;p1ltdn5v-6;Philipp König;22;3;4;0;0;369000;369000
+68;4;c200;Laval;p16ig8ny-6;Dion Brandon;32;3;4;0;0;163000;163000
+68;4;c200;Laval;pumum40-1;Tiago Santos;29;3;4;0;0;1359000;1359000
+68;4;c200;Laval;p1dkbacx-8;Gabriele Rinaldi;26;4;4;0;0;338000;338000
+68;4;c203;Caen;pgm3v1q-0;Lucas Coulibaly;25;2;4;0;0;454000;454000
+68;4;c203;Caen;pgc49cr-3;Antoine Durand;22;2;4;0;0;637000;637000
+68;4;c203;Caen;pg24nns-2;Kevin Dubois;30;2;4;0;0;265000;265000
+68;4;c203;Caen;pdd49pz-3;Georges Kana;20;3;4;0;0;460000;460000
+68;4;c203;Caen;p1a72x0s-0;Martin Perković;22;2;4;0;0;220000;220000
+68;4;c203;Caen;pcmdrhh-3;Youssouf Camara;23;3;4;0;0;877000;877000
+68;4;c222;Lommel;pvzahdz-0;Joey Hendriks;26;4;4;0;0;1328000;1328000
+68;4;c222;Lommel;prbl8e4-1;Bobby Cephas;37;2;4;1;1;454000;0
+68;4;c222;Lommel;p13swuhv-0;Caio Melo;26;4;4;0;0;877000;877000
+68;4;c222;Lommel;puvc2m3-4;Romain Wouters;35;2;4;0;0;382000;382000
+68;4;c222;Lommel;pulcgx4-5;Raphaël Bertrand;33;3;4;0;0;195000;195000
+68;4;c222;Lommel;pk7peyh-6;Gonçalo Jesus;27;3;4;0;0;70000;70000
+68;4;c222;Lommel;pz5eemx-3;Nicolas Aké;20;3;4;0;0;81000;81000
+68;4;c222;Lommel;p1alb13u-1;Dion Sno;28;3;4;0;0;208000;208000
+68;4;c222;Lommel;p1o10os8-3;Juan Pablo Herrera;20;3;4;0;0;745000;745000
+68;4;c225;Patro Eisden;pxk4n84-2;Lander Leclercq;31;2;4;0;0;593000;593000
+68;4;c225;Patro Eisden;pxu48x3-3;Matisse Dumont;31;3;4;0;0;333000;333000
+68;4;c225;Patro Eisden;puvyw8d-8;Matteo Colombo;32;2;4;0;0;158000;158000
+68;4;c225;Patro Eisden;pwq5u57-7;Siebe Renard;27;2;4;0;0;191000;191000
+68;4;c225;Patro Eisden;pj1jf0n-2;Lander Dumont;25;3;4;0;0;10000;10000
+68;4;c225;Patro Eisden;paxx5v2-7;Tomás Teixeira;24;3;4;0;0;3000;3000
+68;4;c225;Patro Eisden;p1qzroie-2;Raphaël Gauthier;23;3;4;0;0;439000;439000
+68;4;c232;Heist;p1lz4yim-5;Tobias Lange;38;2;4;1;1;550000;0
+68;4;c232;Heist;p1ujc2sf-2;Robbe De Smet;22;4;4;0;0;356000;356000
+68;4;c232;Heist;p19ofa7e-0;Eoin O'Brien;33;3;4;0;0;171000;171000
+68;4;c232;Heist;p19yevwd-1;Christian Tolo;34;3;4;0;0;38000;38000
+68;4;c232;Heist;phi2fsj-3;Thibaut Coppens;34;2;4;0;0;30000;30000
+68;4;c255;Leiria;pmaqamm-0;Daniel Simões;19;3;4;0;0;6379000;6379000
+68;4;c255;Leiria;pam1z5p-0;Samuel;32;2;4;0;0;1589000;1589000
+68;4;c255;Leiria;psn6ql2-0;Duarte Antunes;22;3;4;0;0;1969000;1969000
+68;4;c255;Leiria;p9i3kdt-4;Nélson Silva;27;2;4;0;0;606000;606000
+68;4;c255;Leiria;pac2dgq-1;João Correia;25;2;4;0;0;856000;856000
+68;4;c255;Leiria;pth55vm-14;Mamadou Diarra;26;3;4;0;0;1322000;1322000
+68;4;c256;Torreense;p2h4klt-3;Kaio Cavalcanti;31;4;4;0;0;814000;814000
+68;4;c256;Torreense;p274ywu-2;Gustavo Souza;30;2;4;0;0;623000;623000
+68;4;c256;Torreense;pz3vlvf-3;Marco Colombo;26;2;4;0;0;655000;655000
+68;4;c256;Torreense;prwi14g-0;André Mendes;20;2;4;0;0;342000;342000
+68;4;c269;Oliveirense;prmyonc-0;Diogo Mota;22;3;4;0;0;201000;201000
+68;4;c269;Oliveirense;p1vn9g2a-8;Pedro Sousa;32;2;4;0;0;36000;36000
+68;4;c269;Oliveirense;p13g7e0a-5;Arthur Laurent;26;2;4;0;0;48000;48000
+68;4;c269;Oliveirense;p12w86mc-7;Bilal El Mansouri;23;3;4;0;0;48000;48000
+68;4;c269;Oliveirense;pckjmml-7;Dries Peeters;33;2;4;0;0;18000;18000
+68;4;c269;Oliveirense;p1ewmgnj-3;Melle de Graaf;21;3;4;0;0;220000;220000
+68;4;c269;Oliveirense;p6x2dez-4;Ismaïla Keïta;27;2;4;0;0;62000;62000
+68;4;c269;Oliveirense;p1c71qse-2;Diogo Oliveira;18;3;4;0;0;24000;24000
+68;4;c269;Oliveirense;p1ne2fiy-3;Thomas Asamoah;22;3;4;0;0;148000;148000
+68;4;c31;FC Eindhoven;pl7f62c-0;Sven de Graaf;21;2;4;0;0;300000;300000
+68;4;c31;FC Eindhoven;pxj9e23-0;Luuk Bakker;21;4;4;0;0;256000;256000
+68;4;c31;FC Eindhoven;pf9p5xy-1;Joe Amoah;20;3;4;0;0;199000;199000
+68;4;c31;FC Eindhoven;p13kc1bu-6;Mees Veenstra;31;2;4;0;0;90000;90000
+68;4;c31;FC Eindhoven;pff21lj-5;Tomás Rodrigues;29;2;4;0;0;31000;31000
+68;4;c32;MVV Maastricht;p1gibhy2-0;Emre Bulut;26;3;4;0;0;176000;176000
+68;4;c32;MVV Maastricht;pywgui5-8;Martim Gomes;25;2;4;0;0;216000;216000
+68;4;c32;MVV Maastricht;p9pj5dt-0;Boaz de Graaf;22;3;4;0;0;152000;152000
+68;4;c32;MVV Maastricht;puz7b3d-4;Malo Rousseau;21;2;4;0;0;108000;108000
+68;4;c32;MVV Maastricht;p1fycak4-2;Juninho Ellis;32;2;4;0;0;81000;81000
+68;4;c32;MVV Maastricht;p13i9i7v-3;Ricardo Sousa;20;3;4;0;0;146000;146000
+68;4;c32;MVV Maastricht;pb7wrk1-6;Bruno Machado;21;3;4;0;0;4000;4000
+68;4;c32;MVV Maastricht;p1a8p4p8-4;Arthur Claes;20;4;4;0;0;587000;587000
+68;4;c32;MVV Maastricht;pwzsqow-4;Wout Dupont;22;4;4;0;0;226000;226000
+68;4;c32;MVV Maastricht;pryiqd5-0;Fermín Jiménez;20;4;4;0;0;280000;280000
+68;4;c95;Magdeburg;pid13qj-2;Kai Seidel;36;3;4;0;0;2055000;2055000
+68;4;c95;Magdeburg;pi31i1k-3;Kevin Friedrich;29;3;4;0;0;2145000;2145000
+68;4;c95;Magdeburg;p18xfuui-0;Julián Ortiz;21;4;4;0;0;2765000;2765000
+68;4;c95;Magdeburg;pvhmpjh-2;Fabian Schneider;21;2;4;0;0;1882000;1882000
+68;4;c95;Magdeburg;pk0ypwd-4;Marco Weber;27;3;4;0;0;1211000;1211000
+68;4;c95;Magdeburg;pjqz47e-5;Clément Laurent;26;3;4;0;0;1386000;1386000
+68;4;c95;Magdeburg;pmklkfr-3;Ayman Al-Yahyaei;23;2;4;0;0;168000;168000
+68;4;c95;Magdeburg;p1hd5bzt-7;Senne Van den Bossche;24;2;4;0;0;110000;110000
+68;4;c95;Magdeburg;p93ceie-6;Tobias Lehmann;25;3;4;0;0;2319000;2319000
+121;1;c163;Cesena;pso22ol-0;Mattia Greco;35;2;1;0;0;1043000;1043000
+121;1;c163;Cesena;ps42van-2;Antonio Ferri;38;4;1;0;0;848000;848000
+121;1;c163;Cesena;pse2gzm-1;Matteo Grasso;28;3;1;0;0;1048000;1048000
+121;1;c163;Cesena;pra427q-5;Matteo Santoro;36;2;1;1;1;403000;0
+121;1;c163;Cesena;pru39lo-3;Tommaso Ferrari;34;3;1;0;0;426000;426000
+121;1;c163;Cesena;prk3nwp-4;Domenico Fabbri;27;2;1;0;0;466000;466000
+121;1;c163;Cesena;pr04gir-6;Salvatore De Luca;35;3;1;0;0;304000;304000
+121;1;c163;Cesena;puvyw8d-8;Matteo Colombo;29;4;1;0;0;277000;277000
+121;1;c163;Cesena;px2hcfy-0;Alessandro D'Angelo;34;3;1;0;0;982000;982000
+121;1;c167;Bari;p1cgcvl1-4;Raoul Bianco;27;4;1;0;0;987000;987000
+121;1;c167;Bari;p1bcegt5-0;Luca Parisi;27;3;1;0;0;632000;632000
+121;1;c167;Bari;p1b2ev46-1;Rodolfo Flores;28;3;1;0;0;581000;581000
+121;1;c167;Bari;p1asf9f7-2;Mattia Rinaldi;19;3;1;0;0;657000;657000
+121;1;c167;Bari;p1aifnq8-3;Alexandre Moreau;30;2;1;0;0;389000;389000
+121;1;c167;Bari;p1dkbacx-8;Gabriele Rinaldi;23;3;1;0;0;368000;368000
+121;1;c167;Bari;p1c6d9w2-5;Luca Longo;34;2;1;0;0;171000;171000
+121;1;c167;Bari;p1bme2i4-7;Raoul Greco;18;4;1;0;0;294000;294000
+121;1;c167;Bari;p1r4cxj0-4;Salvatore Colombo;19;3;1;0;0;265000;265000
+121;1;c167;Bari;p1gazvhe-6;Daan Blom;28;4;1;0;0;498000;498000
+121;1;c178;Brest;p1ewkgat-4;Willum Einarsson;27;4;1;0;0;9432000;9432000
+121;1;c178;Brest;p1d8mu4z-2;Hugo Richard;26;4;1;0;0;9519000;9519000
+121;1;c178;Brest;p1dimfty-1;Jørgen Pedersen;26;3;1;0;0;6917000;6917000
+121;1;c178;Brest;p1ecl8wv-6;Mathis Lambert;31;2;1;0;0;3023000;3023000
+121;1;c204;Union SG;p1giqev7-0;Olivier Boni;33;3;1;0;0;20258000;20258000
+121;1;c204;Union SG;p1hmotn3-4;Nathan De Smet;29;3;1;0;0;16621000;16621000
+121;1;c204;Union SG;p1g8qt68-1;Cédric Peeters;29;3;1;0;0;9564000;9564000
+121;1;c204;Union SG;p1h2pm95-2;Carlos Quiñónez;30;4;1;0;0;9659000;9659000
+121;1;c204;Union SG;p1gsq0k6-3;Lander Claes;29;3;1;0;0;8222000;8222000
+121;1;c204;Union SG;p1i6o111-6;Aurélien Fofana;32;3;1;0;0;4379000;4379000
+121;1;c204;Union SG;p1hcp7y4-5;Arne Hermans;28;3;1;0;0;5482000;5482000
+121;1;c204;Union SG;p1hwofc2-7;Piotr Majewski;17;4;1;0;0;5210000;5210000
+121;1;c232;Heist;p19ofa7e-0;Eoin O'Brien;30;3;1;0;0;219000;219000
+121;1;c232;Heist;p194g2tg-2;Ibrahim Koné;34;3;1;0;0;67000;67000
+121;1;c232;Heist;p19efoif-3;Lander De Smet;36;2;1;0;0;56000;56000
+121;1;c232;Heist;p19yevwd-1;Christian Tolo;31;4;1;0;0;64000;64000
+121;1;c232;Heist;p18kgvfi-4;Ibrahim Garnier;30;2;1;0;0;71000;71000
+121;1;c232;Heist;p18ugh4h-5;Lucas Robert;33;3;1;0;0;32000;32000
+121;1;c232;Heist;p18ah9qj-7;Louis Lemmens;29;3;1;0;0;38000;38000
+121;1;c232;Heist;p1vom28i-1;Théo François;24;3;1;0;0;205000;205000
+121;1;c232;Heist;p1fmw0rw-7;Francisco;33;3;1;0;0;167000;167000
+121;1;c256;Torreense;p1n5riw-0;Renato Coelho;28;3;1;0;0;1949000;1949000
+121;1;c256;Torreense;p2h4klt-3;Kaio Cavalcanti;28;3;1;0;0;809000;809000
+121;1;c256;Torreense;p1x5d7v-1;Kai Weber;31;2;1;0;0;492000;492000
+121;1;c256;Torreense;p274ywu-2;Gustavo Souza;27;3;1;0;0;590000;590000
+121;1;c256;Torreense;p2r46as-4;Nélson;32;2;1;0;0;512000;512000
+121;1;c256;Torreense;p313rzr-5;Hélio Pina;18;3;1;0;0;283000;283000
+121;1;c256;Torreense;p3b3doq-6;Henrique Vieira;31;2;1;0;0;135000;135000
+121;1;c256;Torreense;prwi14g-0;André Mendes;17;3;1;0;0;316000;316000
+121;1;c256;Torreense;pnbogu9-3;Shane Doherty;17;4;1;0;0;218000;218000
+121;1;c26;Vitesse;pisztx7-0;Rami Djebbar;28;3;1;0;0;322000;322000
+121;1;c26;Vitesse;pij0888-1;Joey Blom;33;3;1;0;0;133000;133000
+121;1;c26;Vitesse;pj2zfm6-3;Koen de Vries;29;3;1;0;0;147000;147000
+121;1;c26;Vitesse;pjwy8p3-4;Joel Brandon;37;2;1;1;1;80000;0
+121;1;c26;Vitesse;pjcz1b5-2;Siem Veenstra;32;3;1;0;0;76000;76000
+121;1;c26;Vitesse;pjmyn04-5;Luuk van der Linden;28;3;1;0;0;72000;72000
+121;1;c26;Vitesse;pkgxg31-6;Sem de Boer;28;2;1;0;0;42000;42000
+121;1;c26;Vitesse;pk6xue2-7;Niels Bakker;37;2;1;0;0;23000;23000
+121;1;c26;Vitesse;ptnwx9w-0;Francisco Cunha;23;2;1;0;0;8000;8000
+121;1;c262;Felgueiras;p4tuv2h-2;Fábio Jesus;33;3;1;0;0;373000;373000
+121;1;c262;Felgueiras;p4jv9di-3;Geovany Reis;33;3;1;0;0;330000;330000
+121;1;c262;Felgueiras;p5du2gf-4;Ricardo;27;3;1;0;0;301000;301000
+121;1;c262;Felgueiras;p3zw1zk-1;Ricardo Pires;31;2;1;0;0;234000;234000
+121;1;c262;Felgueiras;p5nto5e-7;Nélson Pires;28;2;1;0;0;229000;229000
+121;1;c262;Felgueiras;p5xt9ud-6;Rodrigo Moreira;28;4;1;0;0;246000;246000
+121;1;c262;Felgueiras;p53ugrg-5;Christ Conté;32;2;1;0;0;149000;149000
+121;1;c262;Felgueiras;p6hsh8b-8;Renato Pires;19;4;1;0;0;172000;172000
+121;1;c262;Felgueiras;p1yqah1u-8;Thomas Mulder;33;2;1;0;0;93000;93000
+121;1;c95;Magdeburg;pid13qj-2;Kai Seidel;33;3;1;0;0;2379000;2379000
+121;1;c95;Magdeburg;pin0pfi-1;Felix Wolf;35;3;1;1;1;1847000;0
+121;1;c95;Magdeburg;pi31i1k-3;Kevin Friedrich;26;3;1;0;0;2265000;2265000
+121;1;c95;Magdeburg;pk0ypwd-4;Marco Weber;24;4;1;0;0;1470000;1470000
+121;1;c95;Magdeburg;pjqz47e-5;Clément Laurent;23;3;1;0;0;1705000;1705000
+121;1;c95;Magdeburg;pj6zwtg-7;Leon Köhler;34;2;1;0;0;450000;450000
+121;1;c95;Magdeburg;pjgziif-6;Leon Kaiser;30;3;1;0;0;493000;493000
+121;1;c95;Magdeburg;pxddzz-6;Óscar Herrera;24;3;1;0;0;167000;167000
+121;1;c95;Magdeburg;p1bs2xvu-0;Duarte Mota;24;3;1;0;0;353000;353000
+121;2;c135;Zaragoza;p75la73-3;Iker Alonso;25;3;2;0;0;1337000;1337000
+121;2;c135;Zaragoza;p6bmh46-4;Aleix Vidal;34;3;2;0;0;448000;448000
+121;2;c135;Zaragoza;p6vloi4-2;Javier Méndez;28;2;2;0;0;777000;777000
+121;2;c135;Zaragoza;p7fkvw2-0;Borja Morales;30;2;2;0;0;304000;304000
+121;2;c135;Zaragoza;p6lm2t5-5;Mikel Hernández;30;3;2;0;0;345000;345000
+121;2;c135;Zaragoza;p9nhpfu-8;Pablo Molina;33;3;2;0;0;295000;295000
+121;2;c135;Zaragoza;p7pkhl1-1;Simon Tchakounté;29;3;2;0;0;202000;202000
+121;2;c135;Zaragoza;p5rn9q8-6;Pablo Hernández;32;2;2;0;0;74000;74000
+121;2;c135;Zaragoza;p1ekrbak-13;Ayman Shahin;33;3;2;0;0;1795000;1795000
+121;2;c135;Zaragoza;psn6ql2-0;Duarte Antunes;20;4;2;0;0;1640000;1640000
+121;2;c161;Catanzaro;pfn89ar-4;Alessandro Mancini;20;3;2;0;0;1886000;1886000
+121;2;c161;Catanzaro;p1c5q2gc-3;Mateusz Wróbel;19;2;2;0;0;2207000;2207000
+121;2;c161;Catanzaro;phb5vgl-2;Salvatore Longo;28;2;2;0;0;1294000;1294000
+121;2;c161;Catanzaro;pfd8nls-5;Leonardo Ricci;27;3;2;0;0;621000;621000
+121;2;c161;Catanzaro;pgr6o2n-0;Manuel Martini;22;3;2;0;0;649000;649000
+121;2;c161;Catanzaro;pfx7uzq-7;Yan Fonseca;19;2;2;0;0;546000;546000
+121;2;c161;Catanzaro;pg77gop-6;Francesco Serra;25;3;2;0;0;429000;429000
+121;2;c161;Catanzaro;piz3hmf-8;Tommaso Santoro;26;2;2;0;0;229000;229000
+121;2;c161;Catanzaro;p2o1f7r-1;Matteo Gallo;20;3;2;0;0;1896000;1896000
+121;2;c169;Brescia;psr90pp-2;Riccardo De Santis;40;2;2;0;0;143000;143000
+121;2;c169;Brescia;p1bwdo73-6;Lorenzo Longo;19;2;2;0;0;297000;297000
+121;2;c169;Brescia;prdb08u-7;Nicolò Giordano;33;2;2;1;1;123000;0
+121;2;c169;Brescia;p1eajj9t-5;Brice Lalie;33;2;2;0;0;111000;111000
+121;2;c169;Brescia;ppb7gs5-7;Pedro Fernandes;30;2;2;0;0;85000;85000
+121;2;c169;Brescia;p1h35qau-6;Joël Bianchi;29;3;2;0;0;76000;76000
+121;2;c169;Brescia;p150xlkq-4;Riccardo Lombardi;18;3;2;0;0;934000;934000
+121;2;c169;Brescia;pckjmml-7;Dries Peeters;31;2;2;0;0;20000;20000
+121;2;c222;Lommel;pvzahdz-0;Joey Hendriks;24;3;2;0;0;582000;582000
+121;2;c222;Lommel;puvc2m3-4;Romain Wouters;33;2;2;0;0;454000;454000
+121;2;c222;Lommel;p13swuhv-0;Caio Melo;24;2;2;0;0;839000;839000
+121;2;c222;Lommel;pwj9orx-2;Théo Simon;31;2;2;0;0;280000;280000
+121;2;c222;Lommel;pvfba01-6;Raphael Asante;31;3;2;0;0;476000;476000
+121;2;c222;Lommel;pulcgx4-5;Raphaël Bertrand;31;3;2;0;0;80000;80000
+121;2;c222;Lommel;p1nbpvm-7;Antonio Marino;25;3;2;0;0;186000;186000
+121;2;c222;Lommel;p11y960-2;Mathis Diaby;18;4;2;0;0;157000;157000
+121;2;c222;Lommel;pnuxh8j-7;Simon Keïta;30;3;2;0;0;185000;185000
+121;2;c230;Virton;p1l776fo-0;Serge Moutoussamy;19;2;2;0;0;585000;585000
+121;2;c230;Virton;p1tf209u-2;Rayan François;26;2;2;0;0;226000;226000
+121;2;c230;Virton;p1rr4e40-4;Nathan Desmet;19;3;2;0;0;290000;290000
+121;2;c230;Virton;p1tp1lyt-3;Soufiane Rekik;32;2;2;0;0;153000;153000
+121;2;c230;Virton;p1t52ekv-1;Ilias Michiels;28;2;2;0;0;170000;170000
+121;2;c230;Virton;p1sv2svw-0;Boubacar Kapuadi;26;3;2;0;0;148000;148000
+121;2;c230;Virton;p1sl376x-7;Arne Lemmens;23;2;2;0;0;79000;79000
+121;2;c230;Virton;p1s13zsz-5;Jordi Verhaegen;25;2;2;0;0;50000;50000
+121;2;c230;Virton;p1sb3lhy-6;Seppe Lemmens;28;2;2;0;0;43000;43000
+121;2;c230;Virton;p196u2ls-6;Hamza Amrani;33;3;2;0;0;271000;271000
+121;2;c231;Seraing;p1qkbvi3-0;Anass Chraibi;29;2;2;0;0;283000;283000
+121;2;c231;Seraing;p1roaa9z-4;Maximilian Weber;32;3;2;0;0;135000;135000
+121;2;c231;Seraing;pp17v36-6;Ibrahima Samassékou;28;3;2;0;0;219000;219000
+121;2;c231;Seraing;p1qubh72-3;Nathan Dubois;34;3;2;0;0;135000;135000
+121;2;c231;Seraing;p1r4b2w1-2;Amadou Bamba;30;3;2;0;0;162000;162000
+121;2;c231;Seraing;p1s89hnx-6;Robbe Simon;33;4;2;0;0;87000;87000
+121;2;c231;Seraing;poi55q9-1;Seppe Willems;20;2;2;0;0;100000;100000
+121;2;c231;Seraing;p1ry9vyy-7;Benjamin Fofana;33;3;2;0;0;44000;44000
+121;2;c231;Seraing;p1reaol0-5;Louis Michiels;33;2;2;0;0;41000;41000
+121;2;c232;Heist;p19ofa7e-0;Eoin O'Brien;31;3;2;0;0;223000;223000
+121;2;c232;Heist;p1fmw0rw-7;Francisco;34;3;2;0;0;153000;153000
+121;2;c232;Heist;p1vom28i-1;Théo François;25;2;2;0;0;240000;240000
+121;2;c232;Heist;p194g2tg-2;Ibrahim Koné;35;2;2;0;0;52000;52000
+121;2;c232;Heist;p19yevwd-1;Christian Tolo;32;3;2;0;0;58000;58000
+121;2;c232;Heist;p18ah9qj-7;Louis Lemmens;30;2;2;0;0;36000;36000
+121;2;c232;Heist;p18ugh4h-5;Lucas Robert;34;2;2;0;0;25000;25000
+121;2;c232;Heist;p1xy37fl-4;Roshon Isenia;28;3;2;0;0;374000;374000
+121;2;c232;Heist;p1ri853h-4;Yari Pauwels;17;3;2;0;0;70000;70000
+121;2;c232;Heist;p3fp3ug-2;Antoine Michel;28;4;2;0;0;120000;120000
+121;2;c233;Tubize;pntya39-0;Ruben Willems;34;2;2;0;0;92000;92000
+121;2;c233;Tubize;p1229djf-2;Dries Maes;31;2;2;0;0;80000;80000
+121;2;c233;Tubize;pwzsqow-4;Wout Dupont;20;2;2;0;0;155000;155000
+121;2;c233;Tubize;p1gt64lv-5;Romain Cools;28;3;2;0;0;58000;58000
+121;2;c233;Tubize;p12c8z8e-1;Siebe Hendrickx;22;4;2;0;0;86000;86000
+121;2;c233;Tubize;p1367sbb-6;Robbe Van Damme;30;2;2;0;0;17000;17000
+121;2;c251;Nacional;ptmrxoh-0;Tomás Lopes;27;3;2;0;0;1362000;1362000
+121;2;c251;Nacional;pt2sqaj-2;Freddie Baker;30;3;2;0;0;1665000;1665000
+121;2;c251;Nacional;psst4lk-3;Dominik Marić;32;3;2;0;0;774000;774000
+121;2;c251;Nacional;ptcsbzi-1;Hakan Akın;36;2;2;1;1;438000;0
+121;2;c251;Nacional;puqqcgd-4;Chinedu Sarpong;21;4;2;0;0;1037000;1037000
+121;2;c251;Nacional;pmk5op3-1;Jordan Fletcher;28;3;2;0;0;650000;650000
+121;2;c251;Nacional;pugqqre-5;Willian Gomes;20;2;2;0;0;725000;725000
+121;2;c251;Nacional;prev44p-8;Henrique Costa;31;2;2;0;0;355000;355000
+121;2;c251;Nacional;ptwrjdg-7;Manuel Pérez;28;4;2;0;0;271000;271000
+121;2;c251;Nacional;pu6r52f-6;Habib Diallo;29;2;2;0;0;293000;293000
+121;2;c271;Boavista;p8e55lx-8;Facundo Araújo;26;2;2;0;0;179000;179000
+121;2;c271;Boavista;pc1vkmy-3;Hiroki Fujita;20;3;2;0;0;18000;18000
+121;2;c271;Boavista;pbhwd90-1;Ryan Moreira;24;2;2;0;0;7000;7000
+121;2;c271;Boavista;padxyh4-5;Sidny Brito;24;2;2;0;0;5000;5000
+121;2;c31;FC Eindhoven;pxj9e23-0;Luuk Bakker;19;3;2;0;0;243000;243000
+121;2;c31;FC Eindhoven;pyn7stz-4;Thomas Smit;29;3;2;0;0;122000;122000
+121;2;c31;FC Eindhoven;py38lg1-2;Sander Bakker;22;3;2;0;0;159000;159000
+121;2;c31;FC Eindhoven;pqaeq34-3;Niels van der Heijden;20;2;2;0;0;134000;134000
+121;2;c31;FC Eindhoven;p1z0a2qt-9;Jesse de Vries;23;2;2;0;0;63000;63000
+121;2;c31;FC Eindhoven;pyd8750-5;Koen Hendriks;21;2;2;0;0;64000;64000
+121;2;c31;FC Eindhoven;pyx7eiy-7;Siem Postma;33;2;2;0;0;21000;21000
+121;2;c31;FC Eindhoven;p1f0i6sx-1;Melle de Vries;19;3;2;0;0;297000;297000
+121;2;c31;FC Eindhoven;pf9p5xy-1;Joe Amoah;18;3;2;0;0;159000;159000
+121;2;c32;MVV Maastricht;p1gibhy2-0;Emre Bulut;24;2;2;0;0;186000;186000
+121;2;c32;MVV Maastricht;p1fycak4-2;Juninho Ellis;30;3;2;0;0;84000;84000
+121;2;c32;MVV Maastricht;ptjf886-0;Pape Ndzana;33;2;2;0;0;67000;67000
+121;2;c32;MVV Maastricht;p1fed366-4;Sem Schouten;26;3;2;0;0;98000;98000
+121;2;c32;MVV Maastricht;p1f4dhh7-7;Koen Dekker;23;3;2;0;0;81000;81000
+121;2;c32;MVV Maastricht;pcohmp5-2;Wout de Vries;19;2;2;0;0;86000;86000
+121;2;c32;MVV Maastricht;p1eaeoea-8;Sander Huisman;24;4;2;0;0;24000;24000
+121;2;c32;MVV Maastricht;pmalyqs-2;Bryan Touré;32;2;2;0;0;196000;196000
+121;3;c164;Juve Stabia;pbs5hdw-0;Destiny Coppola;35;3;3;0;0;1321000;1321000
+121;3;c164;Juve Stabia;pcm4agt-3;Cédric Vandenberghe;33;2;3;0;0;989000;989000
+121;3;c164;Juve Stabia;p1cmnyts-1;Antonio De Santis;21;2;3;0;0;1826000;1826000
+121;3;c164;Juve Stabia;pjxpt9i-7;Stopira Moreira;30;2;3;0;0;91000;91000
+121;3;c164;Juve Stabia;p8epl80-8;Weston Wright;27;4;3;0;0;42000;42000
+121;3;c167;Bari;p1cgcvl1-4;Raoul Bianco;29;2;3;0;0;871000;871000
+121;3;c167;Bari;prisdzz-3;Stefano Ferrari;20;2;3;0;0;1225000;1225000
+121;3;c167;Bari;p71l643-2;Dirk Bos;28;3;3;0;0;760000;760000
+121;3;c167;Bari;p1bcegt5-0;Luca Parisi;29;3;3;0;0;429000;429000
+121;3;c167;Bari;p1b2ev46-1;Rodolfo Flores;30;3;3;0;0;605000;605000
+121;3;c167;Bari;p1gazvhe-6;Daan Blom;30;2;3;0;0;327000;327000
+121;3;c167;Bari;p1aifnq8-3;Alexandre Moreau;32;2;3;0;0;215000;215000
+121;3;c167;Bari;p1bme2i4-7;Raoul Greco;20;2;3;0;0;346000;346000
+121;3;c167;Bari;p1oqfd4-4;Fabian Weber;35;3;3;0;0;936000;936000
+121;3;c203;Caen;pgm3v1q-0;Lucas Coulibaly;24;3;3;0;0;761000;761000
+121;3;c203;Caen;pgc49cr-3;Antoine Durand;21;3;3;0;0;771000;771000
+121;3;c203;Caen;pg24nns-2;Kevin Dubois;29;3;3;0;0;327000;327000
+121;3;c203;Caen;p1grz6ck-0;Jorge Marín;37;2;3;0;0;216000;216000
+121;3;c203;Caen;p1a72x0s-0;Martin Perković;21;3;3;0;0;282000;282000
+121;3;c203;Caen;pw4ktkf-2;Renato Pires;23;2;3;0;0;253000;253000
+121;3;c230;Virton;p196u2ls-6;Hamza Amrani;34;2;3;0;0;252000;252000
+121;3;c230;Virton;p1rr4e40-4;Nathan Desmet;20;2;3;0;0;261000;261000
+121;3;c230;Virton;p1sv2svw-0;Boubacar Kapuadi;27;2;3;0;0;112000;112000
+121;3;c230;Virton;p1sl376x-7;Arne Lemmens;24;3;3;0;0;63000;63000
+121;3;c230;Virton;p1sb3lhy-6;Seppe Lemmens;29;2;3;0;0;33000;33000
+121;3;c232;Heist;p1xy37fl-4;Roshon Isenia;29;2;3;0;0;351000;351000
+121;3;c232;Heist;p19ofa7e-0;Eoin O'Brien;32;2;3;0;0;202000;202000
+121;3;c232;Heist;p1fmw0rw-7;Francisco;35;2;3;0;0;142000;142000
+121;3;c232;Heist;p3fp3ug-2;Antoine Michel;29;3;3;0;0;108000;108000
+121;3;c232;Heist;p194g2tg-2;Ibrahim Koné;36;3;3;0;0;35000;35000
+121;3;c232;Heist;p19yevwd-1;Christian Tolo;33;2;3;0;0;31000;31000
+121;3;c232;Heist;p1ri853h-4;Yari Pauwels;18;2;3;0;0;77000;77000
+121;3;c232;Heist;p18ugh4h-5;Lucas Robert;35;2;3;0;0;15000;15000
+121;3;c236;Oostende;phi2fsj-3;Thibaut Coppens;33;2;3;0;0;29000;29000
+121;3;c236;Oostende;phs21hi-0;Arthur Jacobs;29;2;3;0;0;26000;26000
+121;3;c236;Oostende;pi21n6h-1;Junior Bamba;38;3;3;1;1;16000;0
+121;3;c236;Oostende;ph82u3k-2;Arthur Jacobs;25;3;3;0;0;18000;18000
+121;3;c236;Oostende;piw0g9e-4;Ismaïla Abena;28;3;3;0;0;16000;16000
+121;3;c236;Oostende;pjbj0pm-1;Aurélien Fournier;24;3;3;0;0;9000;9000
+121;3;c236;Oostende;pbrvyxz-0;Rúben Gonçalves;25;3;3;0;0;27000;27000
+121;3;c237;Roeselare;plz7xnz-0;Lucas van Beek;21;3;3;0;0;143000;143000
+121;3;c237;Roeselare;pxydd64-0;Romain Cools;20;3;3;0;0;83000;83000
+121;3;c237;Roeselare;p180ho1k-6;Robbe Lemmens;25;3;3;0;0;44000;44000
+121;3;c237;Roeselare;p2vrs78-8;Hugo Durand;34;2;3;0;0;21000;21000
+121;3;c237;Roeselare;pj1jf0n-2;Lander Dumont;24;2;3;0;0;9000;9000
+121;3;c25;FC Emmen;p7la3zr-0;Sander van der Linden;19;3;3;0;0;698000;698000
+121;3;c25;FC Emmen;p1d418k-2;Kevin de Graaf;24;2;3;0;0;385000;385000
+121;3;c25;FC Emmen;pt4tum-4;Bram Janssen;24;2;3;0;0;332000;332000
+121;3;c25;FC Emmen;p1n3mxj-3;Niels Smit;32;3;3;0;0;217000;217000
+121;3;c25;FC Emmen;p1ewmgnj-3;Melle de Graaf;20;2;3;0;0;192000;192000
+121;3;c25;FC Emmen;p95mgo-6;Gijs van den Heuvel;21;3;3;0;0;138000;138000
+121;3;c25;FC Emmen;p1787z49-8;Milan van den Heuvel;25;3;3;0;0;20000;20000
+121;3;c25;FC Emmen;pc0kf8n-5;Dries Janssens;24;3;3;0;0;18000;18000
+121;3;c256;Torreense;p2h4klt-3;Kaio Cavalcanti;30;3;3;0;0;707000;707000
+121;3;c256;Torreense;p274ywu-2;Gustavo Souza;29;2;3;0;0;599000;599000
+121;3;c256;Torreense;prwi14g-0;André Mendes;19;2;3;0;0;438000;438000
+121;3;c256;Torreense;p313rzr-5;Hélio Pina;20;3;3;0;0;302000;302000
+121;3;c256;Torreense;pnbogu9-3;Shane Doherty;19;2;3;0;0;203000;203000
+121;3;c256;Torreense;ptnwx9w-0;Francisco Cunha;25;2;3;0;0;5000;5000
+121;3;c256;Torreense;p3mrl8j-7;Mohammed Khoukhi;27;3;3;0;0;398000;398000
+121;3;c27;FC Den Bosch;pjzscj4-4;Mats van der Veen;25;2;3;0;0;485000;485000
+121;3;c27;FC Den Bosch;plxpkdx-3;Dhoraso Abena;27;2;3;0;0;334000;334000
+121;3;c27;FC Den Bosch;pl3qrb0-0;Levi Blom;26;2;3;0;0;260000;260000
+121;3;c27;FC Den Bosch;p1wk56yq-9;Mats Dijkstra;35;2;3;0;0;146000;146000
+121;3;c27;FC Den Bosch;pldqczz-1;Koen Veenstra;31;2;3;0;0;129000;129000
+121;3;c27;FC Den Bosch;p1rbslql-3;Shurandy Maria;19;2;3;0;0;305000;305000
+121;3;c27;FC Den Bosch;p1n8xc2z-4;Sem Verhoeven;20;3;3;0;0;83000;83000
+121;3;c27;FC Den Bosch;p1u8ga1x-4;Olivier Wan-Bissaka;19;3;3;0;0;227000;227000
+121;3;c27;FC Den Bosch;p1tacls4-6;Medon Krasniqi;34;3;3;0;0;228000;228000
+121;3;c32;MVV Maastricht;pmalyqs-2;Bryan Touré;33;3;3;0;0;178000;178000
+121;3;c32;MVV Maastricht;p1gibhy2-0;Emre Bulut;25;4;3;0;0;196000;196000
+121;3;c32;MVV Maastricht;p1fycak4-2;Juninho Ellis;31;2;3;0;0;77000;77000
+121;3;c32;MVV Maastricht;p1fed366-4;Sem Schouten;27;2;3;0;0;78000;78000
+121;3;c32;MVV Maastricht;ptjf886-0;Pape Ndzana;34;2;3;0;0;52000;52000
+121;3;c32;MVV Maastricht;p1f4dhh7-7;Koen Dekker;24;2;3;0;0;73000;73000
+121;3;c32;MVV Maastricht;pz5eemx-3;Nicolas Aké;19;4;3;0;0;83000;83000
+121;3;c32;MVV Maastricht;p53ugrg-5;Christ Conté;34;2;3;0;0;120000;120000
+121;3;c32;MVV Maastricht;p1k8jxte-3;Jordi Michiels;18;4;3;0;0;234000;234000
+121;3;c32;MVV Maastricht;p1b58fvx-1;Oliver Pedersen;20;4;3;0;0;215000;215000
+121;3;c60;Stoke City;p1m6smtl-0;Aaron Palmer;30;2;3;0;0;3515000;3515000
+121;3;c60;Stoke City;pzz7lnm-10;Elias Larsen;36;2;3;0;0;2312000;2312000
+121;3;c60;Stoke City;p1lmtffn-2;Danny Palmer;26;3;3;0;0;2642000;2642000
+121;3;c60;Stoke City;p16vo1dh-1;Harvey Barnes;22;3;3;0;0;1056000;1056000
+121;3;c60;Stoke City;pewh3ff-3;Ibrahim David;32;2;3;0;0;698000;698000
+121;3;c60;Stoke City;porp21u-9;Ravel Gray;28;2;3;0;0;683000;683000
+121;3;c60;Stoke City;p1mqru7j-6;Ben Palmer;34;4;3;0;0;248000;248000
+121;3;c60;Stoke City;p7px0wc-0;Rafael;28;3;3;0;0;94000;94000
+121;3;c60;Stoke City;p1jzhio8-5;Onni Laine;29;3;3;0;0;655000;655000
+121;4;c100;Greuther Fürth;ppbsdw4-3;Tim Neumann;19;2;4;0;0;5010000;5010000
+121;4;c100;Greuther Fürth;p1smry89-1;Jan Schneider;36;2;4;0;0;841000;841000
+121;4;c100;Greuther Fürth;p1scscja-0;Kevin Graf;32;2;4;0;0;662000;662000
+121;4;c100;Greuther Fürth;p2r46as-4;Nélson;35;2;4;0;0;267000;267000
+121;4;c100;Greuther Fürth;p9jhlcu-9;Shurandy Hooi;30;2;4;0;0;194000;194000
+121;4;c124;Eibar;p1imtxmo-0;Anass El Mansouri;34;3;4;0;0;4129000;4129000
+121;4;c124;Eibar;p18rupoa-1;Eric Kanté;19;2;4;0;0;6082000;6082000
+121;4;c124;Eibar;p1iwtjbn-1;Diego Gil;28;4;4;0;0;3112000;3112000
+121;4;c124;Eibar;p1jqscek-4;Illia Klymenko;33;2;4;0;0;1389000;1389000
+121;4;c124;Eibar;p1jgsqpl-3;Nacho Molina;27;4;4;0;0;1149000;1149000
+121;4;c124;Eibar;pl67o88-4;Nicolás Benítez;32;2;4;0;0;649000;649000
+121;4;c124;Eibar;p1rl1pxs-6;Jamie Harris;25;2;4;0;0;548000;548000
+121;4;c124;Eibar;p191jqfu-11;Malakai Dau;29;3;4;0;0;154000;154000
+121;4;c162;Empoli;p17bptvh-4;Giovanni Fontana;19;2;4;0;0;4976000;4976000
+121;4;c162;Empoli;p18xfuui-0;Julián Ortiz;21;3;4;0;0;1299000;1299000
+121;4;c162;Empoli;pytw06g-2;Luca Rizzo;29;3;4;0;0;1467000;1467000
+121;4;c162;Empoli;p10htmca-4;Giovanni Ricci;33;2;4;0;0;1178000;1178000
+121;4;c162;Empoli;p1m56max-1;Pietro Ferraro;23;2;4;0;0;230000;230000
+121;4;c162;Empoli;p16cvdfl-8;Warren Garnier;27;2;4;0;0;275000;275000
+121;4;c162;Empoli;p195ltjc-4;Jaïro Bisoen;31;2;4;0;0;250000;250000
+121;4;c169;Brescia;p150xlkq-4;Riccardo Lombardi;20;2;4;0;0;987000;987000
+121;4;c169;Brescia;p1q68uwd-8;Niels Hendriks;34;2;4;0;0;430000;430000
+121;4;c169;Brescia;p9cklmk-6;Rúben Oliveira;34;2;4;0;0;215000;215000
+121;4;c169;Brescia;p1bwdo73-6;Lorenzo Longo;21;3;4;0;0;313000;313000
+121;4;c169;Brescia;p1a8ebgv-0;Raúl Miranda;20;2;4;0;0;57000;57000
+121;4;c17;NAC Breda;prghvjj-6;Serge Koné;27;3;4;0;0;1165000;1165000
+121;4;c17;NAC Breda;pvtn9rq-3;Ties Vermeulen;33;2;4;0;0;674000;674000
+121;4;c17;NAC Breda;p1na85mx-0;Alexis Paz;22;2;4;0;0;565000;565000
+121;4;c17;NAC Breda;pvjno2r-0;Sheraldo Abena;34;4;4;0;0;330000;330000
+121;4;c17;NAC Breda;p1kuqr6g-8;Kevin Tapia;36;2;4;0;0;229000;229000
+121;4;c17;NAC Breda;p11f64oy-6;Louis Bernard;27;3;4;0;0;176000;176000
+121;4;c17;NAC Breda;pcc4oru-2;Giacomo Ferraro;35;2;4;0;0;706000;706000
+121;4;c19;FC Volendam;p1v6380s-4;Riechedly Floranus;23;3;4;0;0;1423000;1423000
+121;4;c19;FC Volendam;p1q7s5tn-0;Rodrigo Correa;22;3;4;0;0;1001000;1001000
+121;4;c19;FC Volendam;pxk8d-0;Joep Vos;31;2;4;0;0;381000;381000
+121;4;c19;FC Volendam;p1xo3lqm-5;Andrija Jovanović;27;2;4;0;0;280000;280000
+121;4;c19;FC Volendam;p1jd986-0;Nuno Pinto;24;3;4;0;0;311000;311000
+121;4;c19;FC Volendam;p7h1ksx-6;Lander Laurent;28;3;4;0;0;11000;11000
+121;4;c224;RWDM;pr1x5c1-0;Cédric Mertens;28;3;4;0;0;1203000;1203000
+121;4;c224;RWDM;p1sp04po-2;Jamie Robinson;35;3;4;0;0;851000;851000
+121;4;c224;RWDM;pqrxjn2-1;Samuel Mendes;35;2;4;0;0;414000;414000
+121;4;c224;RWDM;p1nsq6f2-4;Nicolò Santoro;20;4;4;0;0;855000;855000
+121;4;c224;RWDM;p1jzcoyw-0;Duje Grgić;36;2;4;0;0;129000;129000
+121;4;c224;RWDM;p1hd5bzt-7;Senne Van den Bossche;24;2;4;0;0;120000;120000
+121;4;c224;RWDM;p49nwxd-1;Ilias Martin;27;2;4;0;0;92000;92000
+121;4;c224;RWDM;p1gdygdm-7;Seppe Willems;25;2;4;1;1;80000;0
+121;4;c224;RWDM;p1vom28i-1;Théo François;27;3;4;0;0;296000;296000
+121;4;c224;RWDM;pz110so-6;Bruno Fernandes;24;3;4;0;0;737000;737000
+121;4;c224;RWDM;p1kkr5hh-7;Pedro Cano;34;2;4;0;0;409000;409000
+121;4;c226;Eupen;p1fakkm-1;Robbe Michiels;21;3;4;0;0;955000;955000
+121;4;c226;Eupen;p9mkg0p-0;Josh Robinson;21;3;4;0;0;793000;793000
+121;4;c226;Eupen;p1fa01lq-3;Seppe Desmet;27;2;4;0;0;477000;477000
+121;4;c226;Eupen;p1eq0u7s-1;Thibaut De Backer;31;2;4;0;0;156000;156000
+121;4;c230;Virton;p1sl376x-7;Arne Lemmens;25;2;4;0;0;85000;85000
+121;4;c232;Heist;p3fp3ug-2;Antoine Michel;30;2;4;0;0;117000;117000
+121;4;c232;Heist;p194g2tg-2;Ibrahim Koné;37;2;4;1;1;45000;0
+121;4;c233;Tubize;p1lg1pzi-2;Wout Coppens;19;2;4;0;0;453000;453000
+121;4;c233;Tubize;pwzsqow-4;Wout Dupont;22;3;4;0;0;235000;235000
+121;4;c233;Tubize;p1229djf-2;Dries Maes;33;2;4;0;0;53000;53000
+121;4;c233;Tubize;p12c8z8e-1;Siebe Hendrickx;24;2;4;0;0;50000;50000
+121;4;c233;Tubize;p4jnimc-6;Youssouf Legrand;24;4;4;0;0;55000;55000
+121;4;c234;Knokke;pawm0gr-1;Kevin François;29;2;4;0;0;202000;202000
+121;4;c234;Knokke;p2ekoss-1;Kevin Traoré;22;4;4;0;0;294000;294000
+121;4;c234;Knokke;ptq5szw-1;Robbe Mertens;20;2;4;0;0;232000;232000
+121;4;c234;Knokke;pammers-0;Maxime Simon;23;4;4;0;0;180000;180000
+121;4;c234;Knokke;p13kc1bu-6;Mees Veenstra;31;2;4;0;0;91000;91000
+121;4;c234;Knokke;pduq7sv-9;Enner Estupiñán;28;4;4;0;0;86000;86000
+121;4;c234;Knokke;pyd8750-5;Koen Hendriks;23;3;4;0;0;54000;54000
+121;4;c234;Knokke;p1hfv6h7-0;Hugo Coppens;19;3;4;0;0;79000;79000
+121;4;c26;Vitesse;pisztx7-0;Rami Djebbar;31;2;4;0;0;278000;278000
+121;4;c26;Vitesse;p198zy7v-0;Rens van der Heijden;21;2;4;0;0;175000;175000
+121;4;c26;Vitesse;pij0888-1;Joey Blom;36;2;4;0;0;82000;82000
+121;4;c26;Vitesse;pj2zfm6-3;Koen de Vries;32;2;4;0;0;98000;98000
+121;4;c26;Vitesse;pwdmh5o-5;Sander Willems;37;3;4;1;1;53000;0
+121;4;c266;Feirense;pjnq7kj-4;Rui Coelho;25;4;4;0;0;916000;916000
+121;4;c266;Feirense;p1esx7oz-2;Bruno Machado;31;2;4;0;0;227000;227000
+121;4;c266;Feirense;p17vzigm-7;Cédric Goossens;33;2;4;0;0;174000;174000
+121;4;c266;Feirense;pl1o81e-3;André Campos;32;2;4;0;0;193000;193000
+121;4;c266;Feirense;plbntqd-2;Geovany Coelho;33;2;4;0;0;134000;134000
+121;4;c266;Feirense;pkhp0ng-1;Miguel Gonçalves;30;2;4;0;0;105000;105000
+121;4;c266;Feirense;pmplu78-9;Geovany Pereira;29;2;4;0;0;39000;39000
+121;4;c266;Feirense;p1816idf-7;Ilias Lemaire;27;3;4;0;0;1624000;1624000
+121;4;c266;Feirense;p186nngt-6;Nico Schulz;28;3;4;0;0;752000;752000
+121;4;c266;Feirense;p1a0svop-5;Rasmus Laine;35;3;4;0;0;699000;699000
+121;4;c271;Boavista;p8e55lx-8;Facundo Araújo;28;2;4;0;0;174000;174000
+121;4;c271;Boavista;p13i9i7v-3;Ricardo Sousa;20;3;4;0;0;143000;143000
+121;4;c271;Boavista;pz7707x-6;Jørgen Johansen;24;3;4;0;0;82000;82000
+121;4;c271;Boavista;pxykylc-1;Arber Aliti;20;3;4;0;0;40000;40000
+121;4;c271;Boavista;pbhwd90-1;Ryan Moreira;26;2;4;0;0;8000;8000
+121;4;c271;Boavista;pj601yd-5;Hugo Martin;29;2;4;0;0;4000;4000
+121;4;c271;Boavista;padxyh4-5;Sidny Brito;26;2;4;0;0;4000;4000
+121;4;c32;MVV Maastricht;pmalyqs-2;Bryan Touré;34;3;4;0;0;132000;132000
+121;4;c32;MVV Maastricht;p1gibhy2-0;Emre Bulut;26;3;4;0;0;184000;184000
+121;4;c32;MVV Maastricht;p53ugrg-5;Christ Conté;35;4;4;0;0;100000;100000
+121;4;c32;MVV Maastricht;p1k8jxte-3;Jordi Michiels;19;3;4;0;0;257000;257000
+121;4;c32;MVV Maastricht;p1b58fvx-1;Oliver Pedersen;21;3;4;0;0;248000;248000
+121;4;c32;MVV Maastricht;p1fycak4-2;Juninho Ellis;32;2;4;0;0;51000;51000
+121;4;c32;MVV Maastricht;pz5eemx-3;Nicolas Aké;20;3;4;0;0;57000;57000
+121;4;c65;Watford;p1u0b6xv-3;Sam Wright;19;3;4;0;0;9097000;9097000
+121;4;c65;Watford;papo8se-0;Jamie Robinson;29;3;4;0;0;2374000;2374000
+121;4;c65;Watford;p1a6f8xl-0;Kobbie Roberts;21;3;4;0;0;1521000;1521000
+121;4;c65;Watford;paznuhd-1;Tino Thompson;30;3;4;0;0;1145000;1145000
+121;4;c65;Watford;p1cdgi3u-7;Dani Santos;23;3;4;0;0;1535000;1535000
+121;4;c65;Watford;pb9ng6c-6;Liam Henderson;28;2;4;0;0;175000;175000
+121;4;c65;Watford;p1mqru7j-6;Ben Palmer;35;2;4;0;0;196000;196000

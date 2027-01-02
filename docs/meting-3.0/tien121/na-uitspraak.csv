@@ -1,0 +1,20 @@
+jaar;id;club;klasse;duels;uitspraak;tekort;dekking;boedel;kas_volgend;klasse_volgend;spelers_volgend;loonschuld_volgend;duels_volgend;uitspraak_volgend
+4;c230;Virton;5;5;failliet;138561;85000;138561;5000;5;7;0;1;toezicht
+5;c26;Vitesse;4;0;failliet;215567;69000;215567;17000;5;7;0;3;volgen
+5;c232;Heist;5;0;failliet;162254;67000;162254;5000;5;7;0;5;volgen
+6;c19;FC Volendam;3;0;failliet;344602;0;344602;17000;5;7;0;4;volgen
+6;c22;Willem II;4;0;failliet;361576;181000;361576;17000;5;7;0;4;geen
+6;c271;Boavista;5;0;failliet;192320;139000;192320;10000;5;7;0;4;geen
+7;c29;FC Dordrecht;2;0;failliet;412938;402000;412938;17000;5;7;0;1;volgen
+7;c234;Knokke;5;0;failliet;218424;195000;218424;5000;5;7;0;4;volgen
+7;c236;Oostende;4;0;failliet;160466;140000;160466;5000;5;7;0;4;volgen
+8;c14;Excelsior;2;0;failliet;856172;839000;856172;17000;5;7;0;4;volgen
+8;c61;Portsmouth;4;0;failliet;691292;606000;691292;79000;5;7;0;3;geen
+8;c235;Deinze;4;0;failliet;305911;0;305911;5000;5;7;0;4;toezicht
+9;c25;FC Emmen;4;0;failliet;211963;76000;211963;17000;5;7;0;1;volgen
+9;c100;Greuther Fürth;5;0;failliet;512968;378000;512968;79000;5;7;0;4;geen
+9;c229;Lokeren;4;15;failliet;145383;113222;145383;5000;5;7;0;4;toezicht
+9;c253;Académico Viseu;4;0;failliet;606280;0;606280;14000;5;7;0;4;toezicht
+10;c28;VVV-Venlo;5;0;failliet;538297;0;538297;17000;5;7;0;;
+10;c67;Plymouth Argyle;5;0;failliet;404163;255000;404163;70000;5;7;0;;
+10;c131;Cádiz;5;6;failliet;175057;0;175057;98000;5;7;0;;

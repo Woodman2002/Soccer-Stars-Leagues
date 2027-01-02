@@ -1,9 +1,13 @@
 // Compare a coaching career to leaving the sport. No minimum appearance
 // count, target share or reserved appointment. The labour market decides hiring.
 function afterPlaying26(w,p,t,l){
- if(l.outside||!(l.gp||l.caps))return;
+ // Actual seasons with an overseas employer can also inspire a coach.
+ // Use the separate learning record, never opening estimates (exposure42)
+ // or invented official appearances. A chosen career outside football stands.
+ const abroad=Number.isFinite(l.outside42)&&l.outside42>0?l.outside42:0;
+ if(l.outside||!(l.gp||l.caps||abroad))return;
  const q=persona20(p),lead=trait17(p,'leiden'),interest=1-trait17(p,'vak');
- const learning=trait17(p,'lesgeven'),experience=Math.log1p((l.min||0)+(l.countryMin21||0))/10;
+ const learning=trait17(p,'lesgeven'),experience=Math.log1p((l.min||0)+(l.countryMin21||0)+abroad)/10;
  const opportunity=(t?.academy||0)/10+(p.icon20?0.35:0);
  const attraction=1.6*interest+.75*learning+.62*lead+.46*q.ambition+.4*q.pro+.24*q.patience+.22*experience+.18*opportunity;
  const alternative=2.28+.58*q.security+.36*q.money+.28*trait17(p,'buiten voetbal');
@@ -15,15 +19,16 @@ function afterPlaying26(w,p,t,l){
 function retire20(w,p,t){
  const g=w.globe20;if(!g||!p.life20)return;
  const l=p.life20;modWorldDeals.relations21.archive(p,w);
+ modWorldMarket.retirePre42(w,p);
  if(p.development?.length)l.progress12=p.development.map(d=>[d.year,d.club,d.loan,d.attrs,d.delta,d.minutes,d.intl,...(d.outside42>0?[d.outside42]:[])]);
  const candidate=afterPlaying26(w,p,t,l);
  // The index already owns the counters. Keep the payload lazy and exclude
  // transient negotiation, form, injury and staff state.
- const archive={years:l.years,events:l.events,first:l.first,debut:l.debut,debutAge:l.debutAge,
-  firstRating42:l.firstRating42,outside42:l.outside42,origin42:p.origin42,
+ const archive={years:l.years,events:l.events,first:l.first,debut:l.debut,debutAge:l.debutAge,birth:p.birth,
+  firstRating42:l.firstRating42,outside42:l.outside42,origin42:p.origin42,dual49:p.dual49,friend49:l.friend49,
   firstGame26:l.firstGame26,firstCap26:l.firstCap26,countryGoals:l.countryGoals,countryMin21:l.countryMin21,
   school29:p.school29,departure42:p.mood17?.departure42,outside:l.outside,job29:l.job29,detail21:l.detail21,progress12:l.progress12,min:l.min,end26:w.year,endDay44:w.day,aug16:w.aug16||undefined,
-  character26:character20(p),role26:p.profile,coach26:candidate?1:undefined,pacts34:l.pacts34};
+  character26:character20(p,w.day),role26:p.profile,coach26:candidate?1:undefined,pacts34:l.pacts34};
  if(!archive.progress12?.length)archive.final26=attributes12(p);
  g.retired.push([p.id,p.name,p.nat,p.age,l.peak,l.gp,l.goals,l.caps,t?.id||p.prior20?.club||l.first,JSON.stringify(archive)]);
  if(!l.outside&&(l.gp>=90||p.icon20))news20(w,'Loopbaan',p.name+' stopt na '+l.gp+' clubduels en '+l.caps+' interlands.',t?.id,p.id);
@@ -94,24 +99,38 @@ function seasonStats21(w,f,teams,played,report){
 }
 function awards21(w,a,trainers,records){
  const g=w.globe20,all={},groups={},clubGoals={};
- function score(q){
+ function score(q,board){
   // Separate measured and quick exposures. Quick games have no individual defensive tracking.
   const played=q[17]/90,virtual=Math.max(0,(q[6]-q[17])/90),sample=q[6]/90;
   const measured=played>0?(q[15]+q[12]*.18+q[14]*.22)/(played+3):0;
   const attack=(q[11]-q[16])/(played+3);
   const virtualForm=q[16]/(virtual+4);
-  const row=w.track32?.world32?.[q[2]];
+  const row=board?.[q[2]];
   q[4]=+(row?hall32.playerScore(row):measured+.24*attack+virtualForm*.60+Math.log1p(sample)*.1).toFixed(4);
   return q
  }
  const byImpact=(u,v)=>v[4]-u[4]||v[12]-u[12]||v[6]-u[6];
+ function ranked(table,board){
+  // Pre-election observations and older saves have no closed board.
+  // Preserve their measured contributions, without inventing prizes.
+  if(!w.track32?.closed||!board)return Object.values(table).sort(byImpact);
+  return hall32.nominees33(board).flatMap(([id,row])=>{
+   const q=table[id];
+   if(!q)return [];
+   const nominee=q.slice();
+   nominee[1]=row[0];
+   return [nominee];
+  });
+ }
  const take=(x,limit=3)=>x.slice(0,limit).map(q=>q.slice(0,15).map((z,i)=>i!==6&&typeof z==='number'?Math.round(z*100)/100:z));
  const scorers=q=>{const max=Math.max(0,...q.map(r=>r[3]));return max?q.filter(r=>r[3]===max):[]};
  for(const [key,table] of Object.entries(g.measure21||{})){
-  const rows=Object.values(table).map(score).sort(byImpact);
+  const board=w.track32?.table?.[key];
+  const rows=Object.values(table).map(q=>score(q,board)).sort(byImpact);
   if(!rows.length)continue;
   const coaches=key.startsWith('league/')?trainers.filter(x=>w.teams[x[1]]?.country+'/'+records[x[1]]?.division===key.slice(7)):[];
-  groups[key]={top:take(rows),young:take(rows.filter(x=>x[5]<=20),1)[0],goals:take(scorers(rows),Infinity),coach:coaches[0]};
+  const nominees=ranked(table,board);
+  groups[key]={top:take(nominees),young:take(nominees.filter(x=>x[5]<=20),1)[0],goals:take(scorers(rows),Infinity),coach:coaches[0]};
   for(const q of rows){
    const b=all[q[2]]??=[q[0],q[1],q[2],0,0,q[5],...Array(12).fill(0)];
    if(!key.startsWith('intl/')){
@@ -121,13 +140,17 @@ function awards21(w,a,trainers,records){
    for(let i=3;i<18;i++)if(i!==4&&i!==5)b[i]=i===6||i===17?addMinutes21(b[i],q[i]):b[i]+q[i];
   }
  }
- const list=Object.values(all).map(score).sort(byImpact);delete w.track32.world32;
+ const world=w.track32?.world32;
+ const list=Object.values(all).map(q=>score(q,world)).sort(byImpact);
+ const nominees=ranked(all,world);
+ delete w.track32.world32;
  if(!list.length)return;
  const defence=list.filter(x=>x[10]>0).sort((a,b)=>b[10]/(b[17]/90+4)-a[10]/(a[17]/90+4));
  const attack=list.filter(x=>x[11]>0).sort((a,b)=>b[11]/(b[6]/90+4)-a[11]/(a[6]/90+4));
  const five=[];
- for(const q of [list[0],defence[0],attack[0],...list])if(q&&!five.includes(q)&&five.length<5)five.push(q);
- a.stars=take(five,5);a.nominees=take(list);a.talent=take(list.filter(q=>q[5]<=20),1)[0];
+ if(nominees.length)for(const q of [nominees[0],defence[0],attack[0],...nominees])
+  if(q&&!five.some(x=>x[2]===q[2])&&five.length<5)five.push(q);
+ a.stars=take(five,5);a.nominees=take(nominees);a.talent=take(nominees.filter(q=>q[5]<=20),1)[0];
  a.defence=take(defence,1)[0];a.attack=take(attack,1)[0];a.groups21=groups;
  a.scorers21=scorers(Object.values(clubGoals));a.scorer=a.scorers21[0];
  hall32.align(w,a);
@@ -174,9 +197,13 @@ function expected25(w,t,order,place=order.indexOf(t.id)+1){
 // This also covers a player sold or released before the award ceremony.
 function honours26(w,records){
  const clubs=new Map();
+ for(const f of w.fixtures)if(f.type==='supercup'&&f.winner){
+  if(!clubs.has(f.winner))clubs.set(f.winner,new Map());
+  clubs.get(f.winner).set('supercup/'+f.code,f.code);
+ }
  for(const [id,r] of Object.entries(records)){
   const t=w.teams[id];if(!t)continue;
-  const titles=new Map();
+  const titles=clubs.get(id)||new Map();
   if(r.place===1&&r.division<4)titles.set('league/'+t.country+'/'+r.division,r.division?'Divisie '+(r.division+1):'Landskampioen');
   if(r.place===1&&r.division===4&&w.pyramid[t.country]?.[4]?.length>=2)titles.set('wait/'+t.country,'Wachtcompetitie');
   if(w.winners[t.country]===id)titles.set('cup/'+t.country,'Beker '+t.country);

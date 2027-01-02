@@ -1,0 +1,153 @@
+﻿jaar;id;club;dag;moment;kas;loon_spelers;loon_trainer;toezicht;verbod;fit;eigen_doorlopend;huur;wacht_op_inschrijving;duels;uitspraak
+2;c178;Brest;0;opening;0;1019227;48000;6;1;4;3;0;0;18;clear
+2;c178;Brest;0;day;0;1019227;48000;6;1;2;1;0;0;18;clear
+2;c178;Brest;1;day;-2000;1019227;48000;6;1;2;1;;0;18;clear
+2;c178;Brest;2;day;0;975538;48000;6;1;2;1;;0;18;clear
+2;c178;Brest;3;day;0;956764;48923;6;1;2;1;;0;18;clear
+2;c178;Brest;6;day;0;489764;48923;6;1;1;0;;0;18;clear
+2;c178;Brest;7;day;993;0;0;1;0;1;0;0;0;18;clear
+2;c178;Brest;10;day;22166;0;0;1;0;5;3;;0;18;clear
+2;c178;Brest;12;day;22166;0;0;1;0;6;3;;0;18;clear
+2;c178;Brest;13;day;44190;0;0;1;0;8;4;;0;18;clear
+2;c178;Brest;14;day;44190;0;0;0;0;8;4;2;0;18;clear
+2;c178;Brest;15;day;36190;0;0;0;0;8;4;;0;18;clear
+2;c178;Brest;17;registration;56263;0;0;0;0;9;5;2;0;18;clear
+2;c178;Brest;17;day;56263;0;0;0;0;9;5;;0;18;clear
+2;c204;Union SG;0;opening;-175980;0;85000;4;0;8;8;0;0;19;clear
+2;c204;Union SG;0;day;-175980;0;85000;4;0;8;8;0;0;19;clear
+2;c204;Union SG;1;day;-177980;0;85000;4;0;8;8;;0;19;clear
+2;c204;Union SG;2;day;0;0;45675;4;0;8;8;;0;19;clear
+2;c204;Union SG;3;day;0;6968;53271;4;0;8;8;;0;19;clear
+2;c204;Union SG;7;day;0;13935;60867;6;1;8;8;0;0;19;clear
+2;c204;Union SG;10;day;0;20903;68463;6;1;8;8;;0;19;clear
+2;c204;Union SG;13;day;0;27870;76060;6;1;8;8;;0;19;clear
+2;c204;Union SG;14;day;0;27870;76060;6;1;8;8;0;0;19;clear
+2;c204;Union SG;16;day;0;27870;76060;6;1;7;7;;0;19;clear
+2;c204;Union SG;17;registration;0;33231;83656;6;1;7;7;0;0;19;clear
+2;c204;Union SG;17;day;0;33231;83656;6;1;7;7;;0;19;clear
+2;c256;Torreense;0;opening;18458;0;0;4;0;9;6;0;0;17;watch
+2;c256;Torreense;0;day;18458;0;0;1;0;9;6;0;0;17;watch
+2;c256;Torreense;1;day;16458;0;0;1;0;9;6;;0;17;watch
+2;c256;Torreense;3;day;11886;0;0;1;0;9;6;;0;17;watch
+2;c256;Torreense;7;day;7314;0;0;1;0;9;6;0;0;17;watch
+2;c256;Torreense;10;day;2742;0;0;1;0;9;6;;0;17;watch
+2;c256;Torreense;13;day;0;1157;673;1;0;9;6;;0;17;watch
+2;c256;Torreense;14;day;0;1157;673;6;1;9;6;0;0;17;watch
+2;c256;Torreense;17;registration;0;5056;1346;6;1;9;6;0;0;17;watch
+2;c256;Torreense;17;day;0;5056;1346;6;1;9;6;;0;17;watch
+3;c32;MVV Maastricht;0;opening;-9117;0;0;4;0;8;4;0;0;16;points
+3;c32;MVV Maastricht;0;day;-9117;0;0;4;0;8;6;0;0;16;points
+3;c32;MVV Maastricht;1;day;-11117;0;0;4;0;8;6;;0;16;points
+3;c32;MVV Maastricht;2;day;1267;0;0;1;0;8;6;;0;16;points
+3;c32;MVV Maastricht;3;day;732;0;0;1;0;8;6;;0;16;points
+3;c32;MVV Maastricht;7;day;198;0;0;1;0;8;6;0;0;16;points
+3;c32;MVV Maastricht;10;day;0;279;58;1;0;8;6;;0;16;points
+3;c32;MVV Maastricht;13;day;0;756;116;1;0;8;6;;0;16;points
+3;c32;MVV Maastricht;14;day;0;756;116;6;1;8;6;0;0;16;points
+3;c32;MVV Maastricht;17;registration;0;1233;173;6;1;8;6;0;0;16;points
+3;c32;MVV Maastricht;17;day;0;1233;173;6;1;8;6;;0;16;points
+3;c61;Portsmouth;0;opening;730218;0;0;1;0;3;1;0;0;19;ok
+3;c61;Portsmouth;0;day;730218;0;0;1;0;3;1;0;0;19;ok
+3;c61;Portsmouth;1;day;484218;0;0;1;0;5;3;;0;19;ok
+3;c61;Portsmouth;2;day;454218;0;0;1;0;6;5;;0;19;ok
+3;c61;Portsmouth;3;day;363421;0;0;1;0;7;6;;0;19;ok
+3;c61;Portsmouth;5;day;354976;0;0;1;0;7;6;;0;19;ok
+3;c61;Portsmouth;6;day;354976;0;0;1;0;8;6;;0;19;ok
+3;c61;Portsmouth;7;day;344395;0;0;1;0;8;6;1;0;19;ok
+3;c61;Portsmouth;10;day;333619;0;0;1;0;8;6;;0;19;ok
+3;c61;Portsmouth;11;day;333619;0;0;1;0;9;6;;0;19;ok
+3;c61;Portsmouth;13;day;322843;0;0;1;0;9;6;;0;19;ok
+3;c61;Portsmouth;14;day;322843;0;0;1;0;9;6;2;0;19;ok
+3;c61;Portsmouth;17;registration;312067;0;0;1;0;9;6;2;0;19;ok
+3;c61;Portsmouth;17;day;312067;0;0;1;0;9;6;;0;19;ok
+3;c127;Málaga;0;opening;239906;0;0;1;0;3;0;0;0;17;ok
+3;c127;Málaga;0;day;196906;0;0;1;0;4;2;0;0;17;ok
+3;c127;Málaga;1;day;186906;0;0;1;0;4;2;;0;17;ok
+3;c127;Málaga;3;day;176591;0;0;1;0;6;4;;0;17;ok
+3;c127;Málaga;4;day;161126;0;0;1;0;6;6;;0;17;ok
+3;c127;Málaga;5;day;53126;0;0;1;0;8;7;;0;17;ok
+3;c127;Málaga;7;day;57935;0;0;0;0;9;8;1;0;17;ok
+3;c127;Málaga;9;day;57470;0;0;0;0;9;8;;0;17;ok
+3;c127;Málaga;10;day;60512;0;0;0;0;9;8;;0;17;ok
+3;c127;Málaga;13;day;63556;0;0;0;0;9;8;;0;17;ok
+3;c127;Málaga;14;day;63556;0;0;0;0;9;8;1;0;17;ok
+3;c127;Málaga;15;day;63091;0;0;0;0;9;8;;0;17;ok
+3;c127;Málaga;17;registration;66133;0;0;0;0;9;8;1;0;17;ok
+3;c127;Málaga;17;day;66133;0;0;0;0;9;8;;0;17;ok
+3;c135;Zaragoza;0;opening;-69244;0;2000;4;0;10;7;0;0;15;clear
+3;c135;Zaragoza;0;day;-69244;0;2000;4;0;10;9;0;0;15;clear
+3;c135;Zaragoza;1;day;-71244;0;2000;4;0;10;9;;0;15;clear
+3;c135;Zaragoza;2;day;-10406;0;2000;4;0;10;9;;0;15;clear
+3;c135;Zaragoza;3;day;0;13479;2250;4;0;10;9;;0;15;clear
+3;c135;Zaragoza;6;day;0;13479;2250;4;0;11;9;;0;15;clear
+3;c135;Zaragoza;7;day;0;16528;2500;6;1;11;9;1;0;15;clear
+3;c135;Zaragoza;10;day;0;19576;2750;6;1;11;9;;0;15;clear
+3;c135;Zaragoza;13;day;0;22624;3000;6;1;11;9;;0;15;clear
+3;c135;Zaragoza;14;day;0;22624;3000;6;1;11;9;1;0;15;clear
+3;c135;Zaragoza;17;registration;0;25672;3250;6;1;11;9;1;0;15;clear
+3;c135;Zaragoza;17;day;0;25672;3250;6;1;11;9;;0;15;clear
+3;c222;Lommel;0;opening;-24759;0;0;2;0;9;6;0;0;15;clear
+3;c222;Lommel;0;day;-24759;0;0;2;0;9;6;0;0;15;clear
+3;c222;Lommel;1;day;-13759;0;0;2;0;9;6;;0;15;clear
+3;c222;Lommel;3;day;-9688;10166;58;2;0;9;6;;0;15;clear
+3;c222;Lommel;7;day;-5618;20332;115;6;1;9;6;0;0;15;clear
+3;c222;Lommel;10;day;-1525;30498;173;6;1;9;6;;0;15;clear
+3;c222;Lommel;13;day;0;38118;231;6;1;9;6;;0;15;clear
+3;c222;Lommel;14;day;0;38118;231;6;1;9;6;0;0;15;clear
+3;c222;Lommel;17;registration;0;44213;288;6;1;9;6;0;0;15;clear
+3;c222;Lommel;17;day;0;44213;288;6;1;9;6;;0;15;clear
+3;c230;Virton;0;opening;-22708;0;0;4;0;10;3;0;0;15;refuse
+3;c230;Virton;0;day;-22708;0;0;4;0;10;4;0;0;15;refuse
+3;c230;Virton;1;day;-24708;0;0;4;0;10;4;;0;15;refuse
+3;c230;Virton;3;day;-22001;5293;77;4;0;10;4;;0;15;refuse
+3;c230;Virton;7;day;-19295;10586;154;6;1;10;4;0;0;15;refuse
+3;c230;Virton;10;day;-16588;15879;231;6;1;10;4;;0;15;refuse
+3;c230;Virton;13;day;-13881;21172;308;6;1;10;4;;0;15;refuse
+3;c230;Virton;14;day;-13881;21172;308;6;1;10;4;0;0;15;refuse
+3;c230;Virton;17;registration;-11174;26465;385;6;1;10;4;0;0;15;refuse
+3;c230;Virton;17;day;-11174;26465;385;6;1;10;4;;0;15;refuse
+3;c231;Seraing;0;opening;-5123;0;0;4;0;9;6;0;0;15;clear
+3;c231;Seraing;0;day;-5123;0;0;4;0;9;7;0;0;15;clear
+3;c231;Seraing;1;day;-7123;0;0;4;0;9;7;;0;15;clear
+3;c231;Seraing;2;day;214;0;0;1;0;9;7;;0;15;clear
+3;c231;Seraing;3;day;0;874;115;1;0;9;7;;0;15;clear
+3;c231;Seraing;7;day;0;1961;231;6;1;9;7;0;0;15;clear
+3;c231;Seraing;10;day;0;3049;346;6;1;9;7;;0;15;clear
+3;c231;Seraing;13;day;0;4136;462;6;1;9;7;;0;15;clear
+3;c231;Seraing;14;day;0;4136;462;6;1;9;7;0;0;15;clear
+3;c231;Seraing;17;registration;0;5224;577;6;1;9;7;0;0;15;clear
+3;c231;Seraing;17;day;0;5224;577;6;1;9;7;;0;15;clear
+3;c232;Heist;0;opening;-9390;13411;462;6;1;10;6;0;0;15;refuse
+3;c232;Heist;0;day;-9390;13411;462;6;1;10;6;0;0;15;refuse
+3;c232;Heist;1;day;-11390;13411;462;6;1;10;6;;0;15;refuse
+3;c232;Heist;3;day;-9199;18210;539;6;1;10;6;;0;15;refuse
+3;c232;Heist;7;day;-7008;23009;616;6;1;10;6;0;0;15;refuse
+3;c232;Heist;10;day;-4817;27808;693;6;1;10;6;;0;15;refuse
+3;c232;Heist;13;day;-2626;32607;770;6;1;10;6;;0;15;refuse
+3;c232;Heist;14;day;-2626;32607;770;6;1;10;6;0;0;15;refuse
+3;c232;Heist;17;registration;-436;37406;847;6;1;10;6;0;0;15;refuse
+3;c232;Heist;17;day;-436;37406;847;6;1;10;6;;0;15;refuse
+3;c233;Tubize;0;opening;-1623;0;0;4;0;6;2;0;0;17;clear
+3;c233;Tubize;0;day;-1623;0;0;4;0;6;3;0;0;17;clear
+3;c233;Tubize;1;day;-3623;0;0;4;0;6;3;;0;17;clear
+3;c233;Tubize;3;day;-1596;1502;135;4;0;6;3;;0;17;clear
+3;c233;Tubize;7;day;0;2573;269;6;1;6;3;0;0;17;clear
+3;c233;Tubize;10;day;0;2048;404;6;1;6;3;;0;17;clear
+3;c233;Tubize;13;day;0;1523;538;6;1;6;3;;0;17;clear
+3;c233;Tubize;14;day;0;1523;538;6;1;6;3;0;0;17;clear
+3;c233;Tubize;17;registration;0;998;673;6;1;6;3;0;0;17;clear
+3;c233;Tubize;17;day;0;998;673;6;1;6;3;;0;17;clear
+3;c271;Boavista;0;opening;-2619;0;0;4;0;4;1;0;0;15;watch
+3;c271;Boavista;0;day;-2619;0;0;4;0;4;1;0;0;15;watch
+3;c271;Boavista;2;day;4502;0;0;0;0;4;1;;0;15;watch
+3;c271;Boavista;3;day;5801;0;0;0;0;4;1;;0;15;watch
+3;c271;Boavista;5;day;5481;0;0;0;0;4;1;;0;15;watch
+3;c271;Boavista;7;day;6781;0;0;0;0;4;1;0;0;15;watch
+3;c271;Boavista;9;day;6781;0;0;0;0;5;2;;0;15;watch
+3;c271;Boavista;10;day;8058;0;0;0;0;5;2;;0;15;watch
+3;c271;Boavista;11;day;8058;0;0;0;0;5;3;;0;15;watch
+3;c271;Boavista;13;day;9295;0;0;0;0;5;3;;0;15;watch
+3;c271;Boavista;14;day;9295;0;0;0;0;5;3;0;0;15;watch
+3;c271;Boavista;15;day;8975;0;0;0;0;5;3;;0;15;watch
+3;c271;Boavista;17;registration;10213;0;0;0;0;5;3;0;0;15;watch
+3;c271;Boavista;17;day;10213;0;0;0;0;5;3;;0;15;watch

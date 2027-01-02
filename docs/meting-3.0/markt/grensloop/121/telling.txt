@@ -1,0 +1,6 @@
+Wereld 23901 99e825dc4a1599e30c8ef087c4d000fc438ed255fb026dde808d7e570f447510 seizoenen 2
+1 3485 3649 {('huur', 'naar buiten'): 58, ('huur', 'extern onderling'): 27, ('huur', 'naar acht'): 9, ('overgang', 'extern onderling'): 1, ('overgang', 'naar buiten'): 4, ('overgang', 'naar acht'): 4, ('vrij', 'naar buiten'): 5, ('voorcontract', 'naar buiten'): 14, ('voorcontract', 'naar acht'): 19, ('voorcontract', 'extern onderling'): 34}
+2 3649 3728 {('huur', 'naar buiten'): 47, ('huur', 'extern onderling'): 17, ('overgang', 'naar acht'): 5, ('huur', 'naar acht'): 5, ('vrij', 'naar acht'): 15, ('voorcontract', 'naar buiten'): 26, ('voorcontract', 'naar acht'): 26, ('voorcontract', 'extern onderling'): 28}
+Vrije ondertekeningen ook bevestigd via besluit 20
+Aantal verschillende bieders in de bewaarde jeugdvoorstellen Counter({0: 178, 1: 29, 2: 7, 3: 1})
+Loopbaan [('ander werk vanuit opleiding', 129), ('externe jeugd', 41), ('club', 27), ('extern', 10), ('vrij', 8)]

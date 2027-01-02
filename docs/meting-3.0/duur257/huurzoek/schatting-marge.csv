@@ -1,0 +1,11 @@
+jaar,dag,club,spelers,huur,speler,gehuurd_op,bron,sterkte,plaats,verwacht_aandeel,doel_pct,interesse,score
+1,17,Valladolid,10,4,Yeferson Advíncula,18,rapport,71,2,0.999,74,2.973,1.504
+1,17,Valladolid,10,4,Yeferson Advíncula,18,controle,68,3,0.954,71,-0.525,
+1,19,sc Heerenveen,11,5,Gonzalo Ortiz,20,rapport,72,2,0.861,59,0.585,-0.279
+1,19,sc Heerenveen,11,5,Gonzalo Ortiz,20,controle,67,10,0.102,7,-4.805,
+1,19,Valladolid,11,5,Christ Touré,19,rapport,68,2,0.961,79,-0.118,
+1,19,Valladolid,11,5,Christ Touré,19,controle,65,7,0.394,32,-4.193,
+1,22,sc Heerenveen,12,6,Mamadou Diatta,23,rapport,73,2,0.926,69,1.073,0.062
+1,22,sc Heerenveen,12,6,Mamadou Diatta,23,controle,73,2,0.955,71,0.997,-0.03
+2,19,Udinese,11,5,Tihomir Velkovski,19,rapport,78,1,0.993,79,1.753,-0.154
+2,19,Udinese,11,5,Tihomir Velkovski,19,controle,76,1,0.931,74,-0.741,

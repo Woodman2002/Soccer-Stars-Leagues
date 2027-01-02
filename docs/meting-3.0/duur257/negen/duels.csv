@@ -1,0 +1,687 @@
+﻿proef;jaar;dag;club;naam;tegen;thuis;geregistreerd;trainer;niveau;keuze;basis;tegenbasis;voor;tegen_goals
+121;1;27;c150;Frosinone;Parma;1;9;Théo Leroy;65;Middenblok · breed;72.8;72.8;2;0
+121;1;34;c150;Frosinone;Fiorentina;0;9;Théo Leroy;65;Middenblok · breed 2;73;75.8;6;1
+121;1;41;c150;Frosinone;Udinese;1;9;Théo Leroy;65;Middenblok · breed 2;71.6;71.4;1;4
+121;1;55;c150;Frosinone;Bologna;0;9;Théo Leroy;65;Middenblok · breed 2;72.8;79.6;1;4
+121;1;62;c150;Frosinone;Torino;1;8;Théo Leroy;65;Middenblok · breed;72.8;73;0;4
+121;1;70;c150;Frosinone;Cagliari;0;8;Théo Leroy;65;Middenblok · breed 2;71.6;67.2;2;2
+121;1;83;c150;Frosinone;Genoa;1;8;Théo Leroy;65;Middenblok · breed 2;72.8;74.8;5;3
+121;1;90;c150;Frosinone;Fiorentina;1;8;Théo Leroy;65;Middenblok · breed 2;72.8;76.6;7;1
+121;1;96;c150;Frosinone;Udinese;0;8;Théo Leroy;65;Dubbel anker · breed;72.8;71.6;4;2
+121;1;111;c150;Frosinone;Bologna;1;8;Théo Leroy;65;Middenblok · breed 2;72.8;79.6;4;1
+121;1;118;c150;Frosinone;Torino;0;8;Théo Leroy;65;Middenblok · breed 2;72.8;73;1;6
+121;1;132;c150;Frosinone;Cagliari;1;8;Théo Leroy;65;Middenblok · breed;72.8;68.2;0;2
+121;1;139;c150;Frosinone;Genoa;0;8;Théo Leroy;65;Middenblok · breed 3;72.8;74;2;3
+121;1;146;c150;Frosinone;Parma;0;8;Théo Leroy;65;Middenblok · breed 2;72.8;72.4;3;1
+121;2;27;c150;Frosinone;Atalanta;1;8;Théo Leroy;64;Middenblok · breed 2;72.6;80.6;3;2
+121;2;34;c150;Frosinone;Sassuolo;0;8;Théo Leroy;64;Middenblok · breed 2;72.6;74.4;2;5
+121;2;41;c150;Frosinone;Fiorentina;1;8;Théo Leroy;64;Middenblok · breed 2;70.4;74;1;6
+121;2;55;c150;Frosinone;Verona;0;8;Théo Leroy;64;Middenblok · breed 2;72.6;69.6;2;4
+121;2;62;c150;Frosinone;Napoli;1;8;Théo Leroy;64;Middenblok · breed 2;72.6;80.6;2;6
+121;2;70;c150;Frosinone;Torino;1;8;Théo Leroy;64;Middenblok · breed 2;70.4;76.8;2;7
+121;2;83;c150;Frosinone;Genoa;0;8;Théo Leroy;64;Middenblok · breed;72.6;75.6;2;8
+121;2;90;c150;Frosinone;Sassuolo;1;8;Théo Leroy;64;Middenblok · breed 2;72.6;73.8;4;1
+121;2;96;c150;Frosinone;Fiorentina;0;8;Théo Leroy;64;Middenblok · breed 2;70.4;74.6;1;6
+121;2;111;c150;Frosinone;Verona;1;8;Théo Leroy;64;Middenblok · breed 2;72.6;69.4;5;2
+121;2;118;c150;Frosinone;Napoli;0;8;Théo Leroy;64;Middenblok · breed 2;72.6;80.8;2;6
+121;2;132;c150;Frosinone;Torino;0;8;Théo Leroy;64;Dubbel anker · breed;72.6;76.8;5;3
+121;2;139;c150;Frosinone;Genoa;1;8;Théo Leroy;64;Dubbel anker · breed;72.6;75.8;1;4
+121;2;146;c150;Frosinone;Atalanta;0;8;Théo Leroy;64;Dubbel anker · breed;72.6;80.8;1;6
+121;3;27;c150;Frosinone;Fiorentina;0;10;Théo Leroy;64;Middenblok · breed 2;76.2;76;5;1
+121;3;34;c150;Frosinone;Venezia;1;10;Théo Leroy;64;Middenblok · breed 2;76.2;70;1;6
+121;3;41;c150;Frosinone;Parma;0;10;Théo Leroy;64;Middenblok · breed;73.6;73.2;3;2
+121;3;55;c150;Frosinone;Spezia;1;11;Théo Leroy;64;Middenblok · breed 2;76.2;65;3;2
+121;3;62;c150;Frosinone;Lecce;0;11;Théo Leroy;64;Middenblok · breed;75.6;70.8;3;6
+121;3;70;c150;Frosinone;Sampdoria;0;11;Théo Leroy;64;Middenblok · breed;74.4;64.4;1;3
+121;3;83;c150;Frosinone;Empoli;1;11;Théo Leroy;64;Middenblok · breed 2;76.2;66.4;5;2
+121;3;90;c150;Frosinone;Venezia;0;10;Théo Leroy;64;Middenblok · breed 3;75.6;70;2;2
+121;3;96;c150;Frosinone;Parma;1;10;Théo Leroy;64;Middenblok · breed 3;75.6;73.2;7;2
+121;3;111;c150;Frosinone;Spezia;0;10;Théo Leroy;64;Middenblok · breed 3;75.6;65;3;0
+121;3;118;c150;Frosinone;Lecce;1;10;Théo Leroy;64;Counter · centraal;75.6;69.8;3;3
+121;3;132;c150;Frosinone;Sampdoria;1;10;Théo Leroy;64;Laag blok · centraal;75.6;65;1;0
+121;3;139;c150;Frosinone;Empoli;0;10;Théo Leroy;64;Middenblok · breed 2;75.6;67;1;4
+121;3;146;c150;Frosinone;Fiorentina;1;10;Théo Leroy;64;Hoge druk · breed;75.6;74.6;3;4
+121;4;27;c150;Frosinone;Verona;0;9;André Oliveira;54;Counter · centraal 2;75.6;71.4;6;1
+121;4;34;c150;Frosinone;Carrarese;1;9;André Oliveira;54;Counter · centraal 3;75.6;61.8;5;1
+121;4;41;c150;Frosinone;Spezia;0;9;André Oliveira;54;Counter · centraal 2;73;62;0;3
+121;4;55;c150;Frosinone;Pisa;0;9;André Oliveira;54;Counter · centraal 2;72.8;69.4;2;6
+121;4;62;c150;Frosinone;Parma;1;9;André Oliveira;54;Counter · centraal 2;75.6;72.2;1;3
+121;4;70;c150;Frosinone;Venezia;0;9;André Oliveira;54;Counter · centraal 3;73;69.6;3;4
+121;4;83;c150;Frosinone;Sampdoria;1;9;Tihomir Atanasov;57;Middenblok · breed;75.6;64.2;1;3
+121;4;90;c150;Frosinone;Carrarese;0;9;Klaus Vojvoda;71;Laag blok · centraal;75.6;62.2;2;3
+121;4;96;c150;Frosinone;Spezia;1;9;Klaus Vojvoda;71;Laag blok · links;73;62.4;7;0
+121;4;111;c150;Frosinone;Pisa;1;9;Klaus Vojvoda;71;Laag blok · links;75.6;69.4;1;5
+121;4;118;c150;Frosinone;Parma;0;9;Klaus Vojvoda;71;Middenblok · links;75.6;72.8;2;5
+121;4;132;c150;Frosinone;Venezia;1;9;Klaus Vojvoda;71;Laag blok · centraal;75.6;69.8;2;4
+121;4;139;c150;Frosinone;Sampdoria;0;9;Klaus Vojvoda;71;Laag blok · links;75.6;63.2;0;5
+121;4;146;c150;Frosinone;Verona;1;9;Tihomir Atanasov;57;Middenblok · breed 2;75.6;71.4;2;3
+121;5;27;c150;Frosinone;Palermo;1;10;Louis Garnier;78;Middenblok · centraal 5;73.4;67.8;5;1
+121;5;34;c150;Frosinone;Cremonese;0;10;Louis Garnier;78;Middenblok · centraal 5;73.4;67.4;3;3
+121;5;46;c150;Frosinone;Cesena;1;10;Louis Garnier;78;Middenblok · centraal 5;73.4;63.6;4;1
+121;5;55;c150;Frosinone;Modena;0;10;Louis Garnier;78;Middenblok · centraal 5;73.4;64.8;1;3
+121;5;62;c150;Frosinone;Catanzaro;1;10;Louis Garnier;78;Middenblok · centraal 5;73.4;55.4;5;1
+121;5;70;c150;Frosinone;Lecce;0;10;Louis Garnier;78;Middenblok · centraal 4;71.2;67.4;3;1
+121;5;83;c150;Frosinone;Juve Stabia;1;10;Louis Garnier;78;Middenblok · centraal 5;73.4;56.2;7;1
+121;5;90;c150;Frosinone;Cremonese;1;10;Louis Garnier;78;Middenblok · centraal 4;73.4;67.4;4;3
+121;5;96;c150;Frosinone;Cesena;0;10;Louis Garnier;78;Middenblok · centraal 4;73.4;62.4;2;5
+121;5;111;c150;Frosinone;Modena;1;11;Louis Garnier;78;Middenblok · centraal 5;73.4;64.8;4;3
+121;5;118;c150;Frosinone;Catanzaro;0;11;Louis Garnier;78;Laag blok · centraal 3;73.4;59.2;2;5
+121;5;132;c150;Frosinone;Lecce;1;11;Louis Garnier;78;Middenblok · centraal 5;73.4;67.6;1;6
+121;5;139;c150;Frosinone;Juve Stabia;0;11;Louis Garnier;78;Middenblok · centraal;73.4;57.4;2;4
+121;5;146;c150;Frosinone;Palermo;0;11;Louis Garnier;78;Middenblok · centraal;73.4;67.8;5;2
+121;6;27;c150;Frosinone;Brescia;1;10;Louis Garnier;77;Middenblok · centraal 4;68.6;52.2;6;3
+121;6;34;c150;Frosinone;Modena;0;10;Louis Garnier;77;Middenblok · centraal 5;68.6;66.4;3;0
+121;6;41;c150;Frosinone;Cesena;1;10;Louis Garnier;77;Middenblok · centraal 4;66.2;60.6;1;3
+121;6;55;c150;Frosinone;Empoli;1;10;Louis Garnier;77;Middenblok · centraal 5;69;62.2;2;1
+121;6;62;c150;Frosinone;Bari;0;10;Louis Garnier;77;Middenblok · centraal 5;69;65.2;2;6
+121;6;70;c150;Frosinone;Palermo;1;10;Louis Garnier;77;Middenblok · centraal 5;66.2;65.6;2;0
+121;6;83;c150;Frosinone;Cremonese;0;10;Louis Garnier;77;Middenblok · centraal 5;69;68.6;2;7
+121;6;90;c150;Frosinone;Modena;1;10;Louis Garnier;77;Middenblok · centraal 4;69.2;66.4;8;3
+121;6;96;c150;Frosinone;Cesena;0;10;Louis Garnier;77;Middenblok · centraal 4;69.2;60.6;2;3
+121;6;111;c150;Frosinone;Empoli;0;10;Louis Garnier;77;Middenblok · centraal;69.2;62.2;1;4
+121;6;118;c150;Frosinone;Bari;1;9;Louis Garnier;77;Middenblok · centraal 5;69.2;64.4;5;0
+121;6;132;c150;Frosinone;Palermo;0;9;Louis Garnier;77;Laag blok · centraal 3;69.2;65.6;3;1
+121;6;139;c150;Frosinone;Cremonese;1;9;Louis Garnier;77;Middenblok · centraal;69.2;68.6;2;4
+121;6;146;c150;Frosinone;Brescia;0;9;Louis Garnier;77;Middenblok · centraal 4;69.2;55;4;3
+121;7;27;c150;Frosinone;Juve Stabia;0;9;Piotr Jaworski;60;Laag blok · centraal;68;59.6;5;1
+121;7;34;c150;Frosinone;Lecce;0;9;Piotr Jaworski;60;Laag blok · centraal;68;67.4;1;1
+121;7;41;c150;Frosinone;Brescia;1;9;Piotr Jaworski;60;Laag blok · centraal;66.2;57;3;1
+121;7;55;c150;Frosinone;Empoli;0;9;Piotr Jaworski;60;Middenblok · centraal 4;68;59.4;1;2
+121;7;62;c150;Frosinone;Cesena;1;9;Piotr Jaworski;60;Middenblok · centraal 4;68;57;1;2
+121;7;70;c150;Frosinone;Bari;0;9;Piotr Jaworski;60;Middenblok · centraal 4;66.2;64.4;5;2
+121;7;83;c150;Frosinone;Palermo;1;9;Piotr Jaworski;60;Middenblok · centraal 4;68;66;5;3
+121;7;90;c150;Frosinone;Lecce;1;8;Piotr Jaworski;60;Laag blok · centraal;67;67.6;3;3
+121;7;96;c150;Frosinone;Brescia;0;8;Piotr Jaworski;60;Laag blok · centraal 2;67;57;3;3
+121;7;111;c150;Frosinone;Empoli;1;9;Piotr Jaworski;60;Laag blok · centraal;66.8;59.4;3;1
+121;7;118;c150;Frosinone;Cesena;0;9;Piotr Jaworski;60;Laag blok · centraal 2;67;58;3;6
+121;7;132;c150;Frosinone;Bari;1;9;Piotr Jaworski;60;Laag blok · centraal 2;66.8;64.6;2;4
+121;7;139;c150;Frosinone;Palermo;0;9;Piotr Jaworski;60;Laag blok · centraal 2;67;65.8;1;2
+121;7;146;c150;Frosinone;Juve Stabia;1;9;Piotr Jaworski;60;Middenblok · centraal 3;67;59.6;2;0
+121;8;27;c150;Frosinone;Fiorentina;1;8;Piotr Jaworski;60;Laag blok · centraal 2;65.4;76.4;3;3
+121;8;34;c150;Frosinone;Sassuolo;0;8;Piotr Jaworski;60;Laag blok · centraal 2;65.4;71;3;2
+121;8;41;c150;Frosinone;Monza;1;10;Piotr Jaworski;60;Laag blok · centraal;64.8;72;1;3
+121;8;55;c150;Frosinone;Pisa;0;10;Piotr Jaworski;60;Laag blok · centraal;63.6;69.6;6;2
+121;8;62;c150;Frosinone;Sampdoria;1;10;Piotr Jaworski;60;Middenblok · centraal 4;63.6;66.2;0;1
+121;8;70;c150;Frosinone;Cremonese;1;11;Piotr Jaworski;60;Middenblok · centraal 4;63.4;65.4;4;1
+121;8;83;c150;Frosinone;Palermo;0;11;Piotr Jaworski;60;Middenblok · centraal 4;64;67.8;0;4
+121;8;90;c150;Frosinone;Sassuolo;1;11;Piotr Jaworski;60;Laag blok · centraal;63.6;70;2;7
+121;8;96;c150;Frosinone;Monza;0;11;Piotr Jaworski;60;Laag blok · centraal;63;72.6;1;2
+121;8;111;c150;Frosinone;Pisa;1;11;Piotr Jaworski;60;Laag blok · centraal;63.6;69.6;1;3
+121;8;118;c150;Frosinone;Sampdoria;0;11;Piotr Jaworski;60;Middenblok · centraal;64;66.2;3;1
+121;8;132;c150;Frosinone;Cremonese;0;11;Piotr Jaworski;60;Middenblok · centraal 3;64;67;2;4
+121;8;139;c150;Frosinone;Palermo;1;11;Piotr Jaworski;60;Laag blok · compact;64;68.2;3;1
+121;8;146;c150;Frosinone;Fiorentina;0;11;Piotr Jaworski;60;Middenblok · centraal 4;64;77;0;5
+121;9;27;c150;Frosinone;Cesena;0;9;Piotr Jaworski;60;Middenblok · centraal 2;66.8;58.2;3;2
+121;9;34;c150;Frosinone;Modena;0;9;Piotr Jaworski;60;Laag blok · centraal;66.8;65;1;3
+121;9;41;c150;Frosinone;Brescia;1;9;Piotr Jaworski;60;Laag blok · centraal;66.8;57.6;2;3
+121;9;55;c150;Frosinone;Bari;0;10;Piotr Jaworski;60;Middenblok · centraal 2;65.8;63.2;0;2
+121;9;62;c150;Frosinone;Lecce;1;10;Piotr Jaworski;60;Laag blok · centraal;65.8;63.6;4;2
+121;9;70;c150;Frosinone;Palermo;0;10;Piotr Jaworski;60;Laag blok · centraal;65.4;67.8;2;1
+121;9;83;c150;Frosinone;Empoli;1;10;Piotr Jaworski;60;Middenblok · centraal 2;65.8;64;2;3
+121;9;90;c150;Frosinone;Modena;1;10;Piotr Jaworski;60;Laag blok · centraal;65.8;65;4;1
+121;9;96;c150;Frosinone;Brescia;0;10;Piotr Jaworski;60;Laag blok · centraal;66.8;57.6;3;4
+121;9;111;c150;Frosinone;Bari;1;10;Piotr Jaworski;60;Laag blok · centraal;66.8;63.2;3;0
+121;9;118;c150;Frosinone;Lecce;0;10;Piotr Jaworski;60;Middenblok · centraal 3;66;63.4;1;4
+121;9;132;c150;Frosinone;Palermo;1;10;Piotr Jaworski;60;Laag blok · centraal 2;66.8;67.8;3;4
+121;9;139;c150;Frosinone;Empoli;0;10;Piotr Jaworski;60;Middenblok · centraal;66.8;63;1;2
+121;9;146;c150;Frosinone;Cesena;1;10;Tihomir Atanasov;57;Middenblok · breed 4;66.6;60.2;0;3
+257;1;27;c37;Chelsea;Arsenal;1;7;Conor Thompson;73;Middenblok · centraal;86.6;93.8;3;4
+257;1;34;c37;Chelsea;Manchester City;0;7;Conor Thompson;73;Middenblok · rechts;86.6;91;4;3
+257;1;48;c37;Chelsea;Newcastle United;1;7;Conor Thompson;73;Hoge druk · rechts;86.6;84.4;4;2
+257;1;55;c37;Chelsea;Manchester United;0;7;Conor Thompson;73;Middenblok · rechts;86.6;82.6;3;6
+257;1;62;c37;Chelsea;Aston Villa;1;7;Conor Thompson;73;Hoge druk · rechts;86.6;85.4;2;5
+257;1;76;c37;Chelsea;Liverpool;0;7;Conor Thompson;73;Hoge druk · rechts;86.6;90.8;2;8
+257;1;83;c37;Chelsea;Tottenham;1;7;Conor Thompson;73;Middenblok · rechts;86.6;84.8;6;3
+257;1;90;c37;Chelsea;Manchester City;1;8;Conor Thompson;73;Middenblok · rechts;86.6;91.2;0;8
+257;1;104;c37;Chelsea;Newcastle United;0;8;Conor Thompson;73;Hoge druk · breed 2;86.6;83.6;0;7
+257;1;111;c37;Chelsea;Manchester United;1;8;Conor Thompson;73;Hoge druk · rechts;86.6;82.2;7;1
+257;1;118;c37;Chelsea;Aston Villa;0;8;Conor Thompson;73;Hoge druk · breed 3;86.6;85.2;7;4
+257;1;132;c37;Chelsea;Liverpool;1;8;Conor Thompson;73;Hoge druk · rechts;86.6;90.8;2;9
+257;1;139;c37;Chelsea;Tottenham;0;8;Conor Thompson;73;Alles vooruit · breed 4;86.6;84;5;4
+257;1;146;c37;Chelsea;Arsenal;0;8;Conor Thompson;73;Alles vooruit · breed 4;86.6;93.8;6;9
+257;1;27;c46;Crystal Palace;Leeds United;1;10;Alfie Roberts;69;Laag blok · compact;80.2;82.8;4;5
+257;1;34;c46;Crystal Palace;Bournemouth;0;10;Alfie Roberts;69;Laag blok · compact;80.2;81.8;4;4
+257;1;41;c46;Crystal Palace;Nottingham Forest;1;10;Alfie Roberts;69;Laag blok · compact;79.6;81.6;0;9
+257;1;55;c46;Crystal Palace;Fulham;0;10;Alfie Roberts;69;Laag blok · compact 4;80.2;77.4;5;1
+257;1;62;c46;Crystal Palace;Everton;1;10;Alfie Roberts;69;Laag blok · compact 4;80.2;86.4;5;6
+257;1;70;c46;Crystal Palace;Brentford;0;10;Alfie Roberts;69;Laag blok · compact 4;79.6;78.8;2;3
+257;1;83;c46;Crystal Palace;Brighton;1;10;Alfie Roberts;69;Laag blok · compact 2;80.2;83.6;4;2
+257;1;90;c46;Crystal Palace;Bournemouth;1;10;Alfie Roberts;69;Laag blok · compact;80.2;82.6;4;1
+257;1;96;c46;Crystal Palace;Nottingham Forest;0;10;Alfie Roberts;69;Laag blok · compact 4;80.2;83.6;1;6
+257;1;111;c46;Crystal Palace;Fulham;1;10;Alfie Roberts;69;Laag blok · centraal 4;80.2;77.2;9;3
+257;1;118;c46;Crystal Palace;Everton;0;10;Alfie Roberts;69;Laag blok · compact;80.2;86.4;2;5
+257;1;132;c46;Crystal Palace;Brentford;1;10;Alfie Roberts;69;Laag blok · compact;80.2;82.8;3;3
+257;1;139;c46;Crystal Palace;Brighton;0;10;Alfie Roberts;69;Laag blok · centraal 5;80.2;83.6;4;3
+257;1;146;c46;Crystal Palace;Leeds United;0;10;Alfie Roberts;69;Laag blok · centraal 5;80.2;81.8;6;3
+257;1;27;c137;Roma;Lazio;0;9;Piotr Grabowski;85;Hoge druk · centraal;84.4;83.2;1;8
+257;1;34;c137;Roma;Napoli;1;9;Piotr Grabowski;85;Hoge druk · centraal 2;84.4;83.6;3;5
+257;1;48;c137;Roma;Juventus;0;9;Piotr Grabowski;85;Middenblok · centraal;84.4;83.2;9;5
+257;1;55;c137;Roma;Como;1;9;Piotr Grabowski;85;Middenblok · centraal;84.4;81.6;8;1
+257;1;62;c137;Roma;AC Milan;0;9;Piotr Grabowski;85;Middenblok · centraal;84;84.4;1;5
+257;1;76;c137;Roma;Atalanta;1;9;Piotr Grabowski;85;Middenblok · centraal;84.4;81.2;8;2
+257;1;83;c137;Roma;Inter;0;9;Piotr Grabowski;85;Middenblok · centraal 2;84.4;90.6;2;6
+257;1;90;c137;Roma;Napoli;0;8;Piotr Grabowski;85;Middenblok · centraal;84;83.6;0;6
+257;1;104;c137;Roma;Juventus;1;8;Piotr Grabowski;85;Middenblok · centraal;84;83.4;6;3
+257;1;111;c137;Roma;Como;0;8;Piotr Grabowski;85;Middenblok · centraal;84;81.6;8;4
+257;1;118;c137;Roma;AC Milan;1;8;Piotr Grabowski;85;Middenblok · centraal 3;84;84.4;2;3
+257;1;132;c137;Roma;Atalanta;0;8;Piotr Grabowski;85;Middenblok · centraal;84;81.2;7;4
+257;1;139;c137;Roma;Inter;1;8;Piotr Grabowski;85;Hoge druk · centraal;84;90.2;5;6
+257;1;146;c137;Roma;Lazio;1;8;Piotr Grabowski;85;Hoge druk · centraal 2;84;83.4;4;0
+257;1;27;c123;Las Palmas;Getafe;0;9;Marcos Méndez;62;Laag blok · compact;70.8;74.4;3;4
+257;1;34;c123;Las Palmas;Elche;1;9;Marcos Méndez;62;Laag blok · compact;70.2;74.6;4;3
+257;1;41;c123;Las Palmas;Almería;0;9;Marcos Méndez;62;Laag blok · compact 5;69.4;71;3;1
+257;1;55;c123;Las Palmas;Levante;0;9;Marcos Méndez;62;Laag blok · compact 5;70.8;73.2;6;2
+257;1;62;c123;Las Palmas;Eibar;1;9;Marcos Méndez;62;Laag blok · compact 5;70.8;68.6;3;2
+257;1;70;c123;Las Palmas;Racing Santander;0;9;Marcos Méndez;62;Laag blok · compact 5;69.4;70.8;5;2
+257;1;83;c123;Las Palmas;Deportivo La Coruña;1;9;Marcos Méndez;62;Laag blok · compact 5;70.8;72.4;2;2
+257;1;90;c123;Las Palmas;Elche;0;9;Marcos Méndez;62;Laag blok · compact 5;70.8;74.6;3;4
+257;1;96;c123;Las Palmas;Almería;1;9;Marcos Méndez;62;Counter · compact;70.8;71.4;2;4
+257;1;111;c123;Las Palmas;Levante;1;9;Marcos Méndez;62;Counter · compact;70.8;73.2;9;1
+257;1;118;c123;Las Palmas;Eibar;0;9;Marcos Méndez;62;Counter · compact;70.8;68.6;4;1
+257;1;132;c123;Las Palmas;Racing Santander;1;9;Marcos Méndez;62;Counter · compact;70.8;71.8;1;1
+257;1;139;c123;Las Palmas;Deportivo La Coruña;0;9;Marcos Méndez;62;Counter · compact;70.8;72.4;5;1
+257;1;146;c123;Las Palmas;Getafe;1;9;Marcos Méndez;62;Middenblok · centraal;69.8;74.4;2;2
+257;2;27;c37;Chelsea;Newcastle United;0;8;Conor Thompson;72;Middenblok · rechts;86;84;4;8
+257;2;34;c37;Chelsea;Arsenal;1;8;Conor Thompson;72;Middenblok · rechts;86;94;1;10
+257;2;48;c37;Chelsea;Everton;0;8;Conor Thompson;72;Middenblok · rechts 2;86;83;4;3
+257;2;55;c37;Chelsea;Manchester City;0;8;Conor Thompson;72;Middenblok · breed 3;86;91.4;3;6
+257;2;62;c37;Chelsea;Aston Villa;1;8;Conor Thompson;72;Middenblok · rechts;86;88.6;5;3
+257;2;76;c37;Chelsea;Leeds United;0;8;Conor Thompson;72;Middenblok · rechts;85.8;81.8;3;5
+257;2;83;c37;Chelsea;Liverpool;1;8;Conor Thompson;72;Middenblok · rechts;86;91.2;6;2
+257;2;90;c37;Chelsea;Arsenal;0;9;Conor Thompson;72;Hoge druk · rechts;86;94;5;2
+257;2;104;c37;Chelsea;Everton;1;9;Conor Thompson;72;Hoge druk · rechts;86;82.2;6;2
+257;2;111;c37;Chelsea;Manchester City;1;9;Conor Thompson;72;Hoge druk · rechts;86;91.8;3;10
+257;2;118;c37;Chelsea;Aston Villa;0;9;Conor Thompson;72;Drie voorin · breed;86;87.6;5;6
+257;2;132;c37;Chelsea;Leeds United;1;9;Conor Thompson;72;Alles vooruit · breed;86;81.4;7;3
+257;2;139;c37;Chelsea;Liverpool;0;9;Conor Thompson;72;Middenblok · centraal;86;91.2;0;7
+257;2;146;c37;Chelsea;Newcastle United;1;9;Conor Thompson;72;Alles vooruit · breed 4;86;84;4;4
+257;2;27;c46;Crystal Palace;Tottenham;0;8;Alfie Roberts;71;Laag blok · centraal 4;83;86.4;2;3
+257;2;34;c46;Crystal Palace;Nottingham Forest;1;8;Alfie Roberts;71;Laag blok · compact;83;81.8;1;2
+257;2;46;c46;Crystal Palace;Brighton;0;8;Alfie Roberts;71;Laag blok · compact;83.2;84.4;5;1
+257;2;55;c46;Crystal Palace;Ipswich Town;1;8;Alfie Roberts;71;Laag blok · centraal 4;83;74.4;4;3
+257;2;62;c46;Crystal Palace;Manchester United;0;8;Alfie Roberts;71;Laag blok · compact;83;80;3;4
+257;2;75;c46;Crystal Palace;West Ham;0;8;Alfie Roberts;71;Laag blok · centraal 4;83.2;74.4;6;1
+257;2;83;c46;Crystal Palace;Bournemouth;1;8;Alfie Roberts;71;Laag blok · centraal 4;83.2;82.6;7;2
+257;2;90;c46;Crystal Palace;Nottingham Forest;0;8;Alfie Roberts;71;Laag blok · centraal 4;83.2;81;4;6
+257;2;96;c46;Crystal Palace;Brighton;1;8;Alfie Roberts;71;Laag blok · centraal 4;82;83.2;2;7
+257;2;111;c46;Crystal Palace;Ipswich Town;0;8;Alfie Roberts;71;Laag blok · centraal 4;83.2;74.4;2;4
+257;2;118;c46;Crystal Palace;Manchester United;1;8;Alfie Roberts;71;Laag blok · centraal 4;83.2;80.2;3;7
+257;2;132;c46;Crystal Palace;West Ham;1;8;Alfie Roberts;71;Laag blok · compact;83;74.4;4;1
+257;2;139;c46;Crystal Palace;Bournemouth;0;8;Alfie Roberts;71;Middenblok · centraal;83;82.6;2;4
+257;2;146;c46;Crystal Palace;Tottenham;1;8;Alfie Roberts;71;Middenblok · centraal;83.2;85.6;4;4
+257;2;27;c137;Roma;Napoli;0;8;Piotr Grabowski;85;Middenblok · centraal;85.2;85.2;4;3
+257;2;34;c137;Roma;Bologna;1;8;Piotr Grabowski;85;Middenblok · centraal;85.2;80.8;5;4
+257;2;48;c137;Roma;Como;0;8;Piotr Grabowski;85;Middenblok · centraal;84;83.2;5;4
+257;2;55;c137;Roma;AC Milan;1;8;Piotr Grabowski;85;Middenblok · centraal;85.2;85.2;4;3
+257;2;62;c137;Roma;Inter;0;8;Piotr Grabowski;85;Middenblok · centraal 3;85.2;90.6;0;8
+257;2;76;c137;Roma;Juventus;0;8;Piotr Grabowski;85;Middenblok · centraal;85.2;82;1;5
+257;2;83;c137;Roma;Lazio;1;8;Piotr Grabowski;85;Middenblok · centraal;84.8;82.8;6;5
+257;2;90;c137;Roma;Bologna;0;8;Piotr Grabowski;85;Middenblok · centraal;84;80.8;5;3
+257;2;104;c137;Roma;Como;1;8;Piotr Grabowski;85;Alles vooruit · centraal;84;82.2;9;2
+257;2;111;c137;Roma;AC Milan;0;8;Piotr Grabowski;85;Middenblok · centraal 3;84;85.2;2;2
+257;2;118;c137;Roma;Inter;1;8;Piotr Grabowski;85;Middenblok · centraal;84;90.6;2;8
+257;2;132;c137;Roma;Juventus;1;8;Piotr Grabowski;85;Alles vooruit · centraal;84;82;4;2
+257;2;139;c137;Roma;Lazio;0;8;Piotr Grabowski;85;Alles vooruit · centraal;84;83.6;2;5
+257;2;146;c137;Roma;Napoli;1;8;Piotr Grabowski;85;Middenblok · centraal;84;85.2;3;1
+257;2;27;c123;Las Palmas;Levante;1;11;Marcos Méndez;63;Laag blok · compact 5;71.2;72.8;7;1
+257;2;34;c123;Las Palmas;Leganés;0;11;Marcos Méndez;63;Laag blok · compact 5;71.2;70.6;2;0
+257;2;41;c123;Las Palmas;Almería;1;11;Marcos Méndez;63;Laag blok · compact 5;71.2;75.4;4;1
+257;2;55;c123;Las Palmas;Deportivo La Coruña;1;11;Marcos Méndez;63;Laag blok · compact 5;71.2;72;1;3
+257;2;62;c123;Las Palmas;Sevilla;0;11;Marcos Méndez;63;Laag blok · compact 5;71.6;74.4;4;1
+257;2;70;c123;Las Palmas;Racing Santander;1;11;Marcos Méndez;63;Laag blok · compact 5;71.6;72.2;2;2
+257;2;83;c123;Las Palmas;Elche;0;11;Marcos Méndez;63;Laag blok · compact 5;71.2;74.2;1;4
+257;2;90;c123;Las Palmas;Leganés;1;11;Marcos Méndez;63;Counter · compact;71.6;70.4;4;1
+257;2;96;c123;Las Palmas;Almería;0;11;Marcos Méndez;63;Counter · compact;71.6;75.4;2;5
+257;2;111;c123;Las Palmas;Deportivo La Coruña;0;11;Marcos Méndez;63;Laag blok · compact 5;71.6;72;0;7
+257;2;118;c123;Las Palmas;Sevilla;1;11;Marcos Méndez;63;Laag blok · compact 5;71.2;74.6;5;3
+257;2;132;c123;Las Palmas;Racing Santander;0;11;Marcos Méndez;63;Middenblok · centraal 2;71.2;72.2;4;3
+257;2;139;c123;Las Palmas;Elche;1;11;Marcos Méndez;63;Middenblok · centraal 4;71.2;74.2;5;2
+257;2;146;c123;Las Palmas;Levante;0;11;Marcos Méndez;63;Middenblok · centraal 4;71.6;73;6;1
+257;3;27;c37;Chelsea;Nottingham Forest;1;7;Conor Thompson;72;Hoge druk · rechts;87.2;81.4;2;5
+257;3;34;c37;Chelsea;Leeds United;0;7;Conor Thompson;72;Hoge druk · rechts;87.8;83.8;2;3
+257;3;48;c37;Chelsea;Aston Villa;1;8;Conor Thompson;72;Hoge druk · rechts 2;87.8;87.2;2;8
+257;3;55;c37;Chelsea;Newcastle United;0;8;Conor Thompson;72;Hoge druk · rechts 2;87.8;85.2;2;6
+257;3;62;c37;Chelsea;Liverpool;1;8;Conor Thompson;72;Middenblok · rechts;87.8;91.6;1;7
+257;3;76;c37;Chelsea;Arsenal;0;8;Thibaut Renard;53;Middenblok · centraal;87.8;93.2;2;7
+257;3;83;c37;Chelsea;Manchester City;1;8;Thibaut Renard;53;Middenblok · centraal 5;87.2;93.2;2;5
+257;3;90;c37;Chelsea;Leeds United;1;8;Mario Cruz;63;Dubbel anker · breed;87.2;83.8;2;6
+257;3;104;c37;Chelsea;Aston Villa;0;8;Mario Cruz;63;Dubbel anker · breed;87.2;87.2;4;5
+257;3;111;c37;Chelsea;Newcastle United;1;8;Mario Cruz;63;Drie voorin · breed 3;87.2;83.6;1;6
+257;3;118;c37;Chelsea;Liverpool;0;8;Mario Cruz;63;Dubbel anker · breed;87.2;91.6;3;4
+257;3;132;c37;Chelsea;Arsenal;1;8;Mario Cruz;63;Counter · centraal 3;86.8;94;4;3
+257;3;139;c37;Chelsea;Manchester City;0;8;Mario Cruz;63;Drie voorin · breed 2;87;93.2;1;9
+257;3;146;c37;Chelsea;Nottingham Forest;0;8;Mario Cruz;63;Drie voorin · breed 2;87.8;81.4;4;2
+257;3;27;c46;Crystal Palace;Tottenham;0;10;Michel Gerber;78;Laag blok · centraal 5;82.8;85.8;5;1
+257;3;34;c46;Crystal Palace;Bournemouth;0;10;Michel Gerber;78;Laag blok · centraal 5;83.2;83;3;2
+257;3;46;c46;Crystal Palace;Everton;1;10;Michel Gerber;78;Laag blok · compact 2;83.2;81.2;3;5
+257;3;55;c46;Crystal Palace;Manchester United;0;10;Michel Gerber;78;Laag blok · centraal 6;83.2;78.8;2;2
+257;3;62;c46;Crystal Palace;Coventry City;1;10;Michel Gerber;78;Laag blok · centraal 6;83.2;77.8;10;0
+257;3;75;c46;Crystal Palace;Brighton;0;10;Michel Gerber;78;Laag blok · compact 2;82.8;85.2;2;6
+257;3;83;c46;Crystal Palace;Ipswich Town;1;10;Michel Gerber;78;Laag blok · centraal 6;82.8;74.8;1;3
+257;3;90;c46;Crystal Palace;Bournemouth;1;10;Michel Gerber;78;Laag blok · centraal 6;83.2;83;8;2
+257;3;96;c46;Crystal Palace;Everton;0;10;Michel Gerber;78;Laag blok · centraal 6;83.2;82.2;5;4
+257;3;111;c46;Crystal Palace;Manchester United;1;10;Michel Gerber;78;Laag blok · centraal 6;82.8;78.8;6;1
+257;3;118;c46;Crystal Palace;Coventry City;0;10;Michel Gerber;78;Laag blok · compact 2;82.8;77.8;6;3
+257;3;132;c46;Crystal Palace;Brighton;1;10;Michel Gerber;78;Laag blok · compact 2;82.8;85;1;9
+257;3;139;c46;Crystal Palace;Ipswich Town;0;10;Michel Gerber;78;Middenblok · centraal 2;83.2;74;6;0
+257;3;146;c46;Crystal Palace;Tottenham;1;10;Michel Gerber;78;Middenblok · centraal 2;83.2;85.2;6;3
+257;3;27;c137;Roma;Bologna;0;8;Piotr Grabowski;84;Middenblok · centraal;85.2;84;2;4
+257;3;34;c137;Roma;Juventus;0;8;Piotr Grabowski;84;Middenblok · centraal;85.2;83.6;6;2
+257;3;48;c137;Roma;Cagliari;1;8;Piotr Grabowski;84;Middenblok · centraal;85.2;73.8;6;5
+257;3;55;c137;Roma;Lazio;0;8;Piotr Grabowski;84;Middenblok · centraal 5;85.2;83.2;7;4
+257;3;62;c137;Roma;Napoli;1;8;Piotr Grabowski;84;Middenblok · centraal;84.6;86.6;8;5
+257;3;76;c137;Roma;AC Milan;0;8;Piotr Grabowski;84;Middenblok · centraal 5;85.6;85.8;5;3
+257;3;83;c137;Roma;Inter;1;8;Piotr Grabowski;84;Middenblok · centraal 5;85;90.4;4;1
+257;3;90;c137;Roma;Juventus;1;9;Piotr Grabowski;84;Middenblok · centraal 5;85.6;84.4;8;2
+257;3;104;c137;Roma;Cagliari;0;9;Piotr Grabowski;84;Middenblok · centraal 5;85;72.8;4;1
+257;3;111;c137;Roma;Lazio;1;9;Piotr Grabowski;84;Laag blok · centraal;85.2;83.6;2;5
+257;3;118;c137;Roma;Napoli;0;9;Piotr Grabowski;84;Middenblok · centraal 5;84.8;86.6;6;4
+257;3;132;c137;Roma;AC Milan;1;9;Piotr Grabowski;84;Middenblok · centraal 5;85.4;85.8;5;3
+257;3;139;c137;Roma;Inter;0;9;Piotr Grabowski;84;Middenblok · centraal 5;85.4;90.4;3;2
+257;3;146;c137;Roma;Bologna;1;9;Piotr Grabowski;84;Middenblok · centraal;85.2;81.2;1;7
+257;3;27;c123;Las Palmas;Tenerife;0;9;Marcos Méndez;63;Laag blok · compact 5;73.8;65.4;4;1
+257;3;34;c123;Las Palmas;Racing Santander;0;9;Marcos Méndez;63;Laag blok · compact 5;73.8;73.4;1;4
+257;3;41;c123;Las Palmas;Girona;1;9;Marcos Méndez;63;Laag blok · compact 5;71.4;74.8;7;1
+257;3;55;c123;Las Palmas;Leganés;0;9;Marcos Méndez;63;Counter · compact;73.8;69;5;2
+257;3;62;c123;Las Palmas;Almería;1;9;Marcos Méndez;63;Laag blok · compact 5;73.8;72.2;5;5
+257;3;70;c123;Las Palmas;Sevilla;0;9;Marcos Méndez;63;Laag blok · compact 5;71.4;76;5;2
+257;3;83;c123;Las Palmas;Elche;1;9;Marcos Méndez;63;Laag blok · compact 5;73.8;74.6;3;1
+257;3;90;c123;Las Palmas;Racing Santander;1;9;Marcos Méndez;63;Laag blok · compact 5;73.8;73.4;10;0
+257;3;96;c123;Las Palmas;Girona;0;9;Marcos Méndez;63;Laag blok · compact 5;73.8;75;2;4
+257;3;111;c123;Las Palmas;Leganés;1;9;Marcos Méndez;63;Laag blok · compact 6;73.8;69;2;3
+257;3;118;c123;Las Palmas;Almería;0;9;Marcos Méndez;63;Counter · compact;73.8;72.2;5;0
+257;3;132;c123;Las Palmas;Sevilla;1;9;Marcos Méndez;63;Laag blok · compact 6;73.8;78.6;3;1
+257;3;139;c123;Las Palmas;Elche;0;9;Marcos Méndez;63;Laag blok · compact 6;73.8;74.6;4;2
+257;3;146;c123;Las Palmas;Tenerife;1;9;Marcos Méndez;63;Middenblok · centraal 2;73.8;65.8;4;1
+257;4;27;c46;Crystal Palace;Liverpool;0;11;Michel Gerber;78;Laag blok · centraal 6;84.4;92.4;2;7
+257;4;34;c46;Crystal Palace;Manchester City;1;11;Michel Gerber;78;Laag blok · compact 2;84.4;92.2;6;2
+257;4;48;c46;Crystal Palace;Arsenal;0;11;Michel Gerber;78;Laag blok · compact 2;84.4;94.2;1;11
+257;4;55;c46;Crystal Palace;Everton;1;11;Michel Gerber;78;Laag blok · centraal 6;83.8;83;7;0
+257;4;62;c46;Crystal Palace;Aston Villa;0;11;Michel Gerber;78;Laag blok · centraal 5;83.8;87.2;5;2
+257;4;76;c46;Crystal Palace;Leeds United;0;11;Michel Gerber;78;Laag blok · centraal 5;83.8;88.4;4;1
+257;4;83;c46;Crystal Palace;Nottingham Forest;1;11;Michel Gerber;78;Laag blok · compact 2;83.8;85.2;4;3
+257;4;90;c46;Crystal Palace;Manchester City;0;11;Michel Gerber;78;Laag blok · centraal 5;84.4;92.2;7;3
+257;4;104;c46;Crystal Palace;Arsenal;1;11;Michel Gerber;78;Laag blok · centraal 5;84.4;94.2;0;9
+257;4;111;c46;Crystal Palace;Everton;0;11;Loris Gerber;62;Middenblok · centraal;83.8;83.6;2;5
+257;4;118;c46;Crystal Palace;Aston Villa;1;11;Loris Gerber;62;Laag blok · centraal;83.8;87.2;3;7
+257;4;132;c46;Crystal Palace;Leeds United;1;11;Juninho Martina;72;Laag blok · compact;84.4;87.2;3;1
+257;4;139;c46;Crystal Palace;Nottingham Forest;0;11;Juninho Martina;72;Laag blok · centraal 5;83.8;84.2;5;1
+257;4;146;c46;Crystal Palace;Liverpool;1;11;Juninho Martina;72;Middenblok · breed 4;84.4;92.4;6;3
+257;4;27;c37;Chelsea;Bournemouth;1;9;Mario Cruz;65;Drie voorin · breed 2;86;83.8;6;2
+257;4;34;c37;Chelsea;Brighton;0;9;Mario Cruz;65;Dubbel anker · breed;86;81.4;7;2
+257;4;46;c37;Chelsea;Manchester United;1;9;Mario Cruz;65;Drie voorin · breed 2;86;81.2;4;2
+257;4;55;c37;Chelsea;Tottenham;1;9;Mario Cruz;65;Dubbel anker · breed;86;85.4;4;4
+257;4;62;c37;Chelsea;Ipswich Town;0;9;Mario Cruz;65;Dubbel anker · breed;86;74;5;1
+257;4;75;c37;Chelsea;Newcastle United;1;9;Mario Cruz;65;Dubbel anker · breed;86;84.8;4;4
+257;4;83;c37;Chelsea;West Ham;0;9;Mario Cruz;65;Drie voorin · breed 2;86;77;2;4
+257;4;90;c37;Chelsea;Brighton;1;9;Mario Cruz;65;Drie voorin · breed;86;82.6;6;1
+257;4;96;c37;Chelsea;Manchester United;0;9;Mario Cruz;65;Drie voorin · breed 2;83.8;79.8;6;4
+257;4;111;c37;Chelsea;Tottenham;0;9;Mario Cruz;65;Counter · centraal 3;86;83.6;7;1
+257;4;118;c37;Chelsea;Ipswich Town;1;9;Mario Cruz;65;Counter · centraal 3;86;74;4;2
+257;4;132;c37;Chelsea;Newcastle United;0;9;Mario Cruz;65;Drie voorin · breed;86;84.8;5;6
+257;4;139;c37;Chelsea;West Ham;1;9;Mario Cruz;65;Hoge druk · breed 2;86;77.8;3;6
+257;4;146;c37;Chelsea;Bournemouth;0;9;Mario Cruz;65;Drie voorin · breed 2;86;83.4;1;5
+257;4;27;c137;Roma;AC Milan;0;8;Piotr Grabowski;85;Middenblok · centraal 5;85.6;87;5;4
+257;4;34;c137;Roma;Lazio;1;8;Piotr Grabowski;85;Middenblok · centraal 5;86;83.6;4;4
+257;4;48;c137;Roma;Inter;0;9;Piotr Grabowski;85;Middenblok · centraal 5;85.8;89.8;5;2
+257;4;55;c137;Roma;Napoli;1;9;Piotr Grabowski;85;Middenblok · centraal 5;86;87;7;2
+257;4;62;c137;Roma;Udinese;0;9;Piotr Grabowski;85;Middenblok · centraal 5;86;76.6;1;2
+257;4;76;c137;Roma;Cagliari;1;9;Piotr Grabowski;85;Middenblok · centraal 5;85.8;74;1;4
+257;4;83;c137;Roma;Bologna;0;9;Piotr Grabowski;85;Middenblok · centraal;85.4;82.8;3;3
+257;4;90;c137;Roma;Lazio;0;9;Piotr Grabowski;85;Middenblok · centraal 5;85.4;83.6;2;3
+257;4;104;c137;Roma;Inter;1;9;Piotr Grabowski;85;Middenblok · centraal;86.2;89.8;4;3
+257;4;111;c137;Roma;Napoli;0;9;Piotr Grabowski;85;Middenblok · centraal 5;86.2;87;5;4
+257;4;118;c137;Roma;Udinese;1;9;Piotr Grabowski;85;Middenblok · centraal 5;86.2;76.6;5;3
+257;4;132;c137;Roma;Cagliari;0;9;Piotr Grabowski;85;Laag blok · centraal;86.2;74;3;4
+257;4;139;c137;Roma;Bologna;1;9;Piotr Grabowski;85;Alles vooruit · centraal 3;86.2;82.8;2;6
+257;4;146;c137;Roma;AC Milan;1;9;Piotr Grabowski;85;Alles vooruit · centraal 3;86.2;86;2;7
+257;4;27;c123;Las Palmas;Osasuna;1;10;Marcos Méndez;63;Laag blok · compact 5;72.6;77.8;2;3
+257;4;34;c123;Las Palmas;Real Sociedad;0;10;Marcos Méndez;63;Laag blok · compact 5;72.6;82.2;2;4
+257;4;41;c123;Las Palmas;Leganés;1;10;Marcos Méndez;63;Laag blok · compact 5;68.6;71.8;2;3
+257;4;55;c123;Las Palmas;Deportivo La Coruña;0;11;Marcos Méndez;63;Laag blok · compact 5;72.6;75.6;1;6
+257;4;62;c123;Las Palmas;Getafe;1;11;Marcos Méndez;63;Laag blok · compact 5;72.6;74.4;3;3
+257;4;70;c123;Las Palmas;Celta Vigo;1;11;Marcos Méndez;63;Laag blok · compact 5;68.8;77.8;0;6
+257;4;83;c123;Las Palmas;Real Betis;0;11;Marcos Méndez;63;Laag blok · centraal 2;72.6;83;3;5
+257;4;90;c123;Las Palmas;Real Sociedad;1;11;Marcos Méndez;63;Laag blok · compact 5;72.6;81.6;1;8
+257;4;96;c123;Las Palmas;Leganés;0;11;Marcos Méndez;63;Middenblok · centraal;72.2;72;4;5
+257;4;111;c123;Las Palmas;Deportivo La Coruña;1;11;Marcos Méndez;63;Laag blok · compact;72.6;73;0;6
+257;4;118;c123;Las Palmas;Getafe;0;11;Marcos Méndez;63;Laag blok · compact 2;72.6;72.4;2;0
+257;4;132;c123;Las Palmas;Celta Vigo;0;11;Marcos Méndez;63;Laag blok · compact 2;72.6;78.2;3;6
+257;4;139;c123;Las Palmas;Real Betis;1;11;Marcos Méndez;63;Middenblok · centraal 3;72.6;83.2;5;2
+257;4;146;c123;Las Palmas;Osasuna;0;11;Marcos Méndez;63;Laag blok · compact 2;72.6;77.8;4;2
+257;5;27;c46;Crystal Palace;Everton;0;9;Juninho Martina;73;Laag blok · centraal;86.8;84.2;2;8
+257;5;27;c37;Chelsea;Leeds United;1;7;Mario Cruz;65;Drie voorin · breed;84.6;82.8;2;5
+257;5;34;c46;Crystal Palace;Nottingham Forest;0;9;Juninho Martina;73;Laag blok · centraal 5;88;88.6;3;6
+257;5;34;c37;Chelsea;Aston Villa;0;8;Mario Cruz;65;Dubbel anker · breed;84.6;87;2;5
+257;5;48;c46;Crystal Palace;Leeds United;1;11;Juninho Martina;73;Laag blok · centraal;87;82.8;4;3
+257;5;48;c37;Chelsea;Newcastle United;1;9;Mario Cruz;65;Dubbel anker · breed;84.6;82.2;3;3
+257;5;55;c37;Chelsea;Arsenal;0;9;Mario Cruz;65;Dubbel anker · breed;85;94;4;1
+257;5;55;c46;Crystal Palace;Aston Villa;0;11;Juninho Martina;73;Laag blok · centraal;87;87;3;2
+257;5;62;c37;Chelsea;Nottingham Forest;1;9;Mario Cruz;65;Drie voorin · breed 2;85;88.8;3;4
+257;5;62;c46;Crystal Palace;Newcastle United;1;11;Juninho Martina;73;Laag blok · centraal;87;82.6;3;6
+257;5;76;c37;Chelsea;Everton;1;9;Mario Cruz;65;Drie voorin · breed 3;85;84.2;1;9
+257;5;76;c46;Crystal Palace;Arsenal;0;12;Juninho Martina;73;Laag blok · centraal 5;87;94;7;4
+257;5;83;c46;Crystal Palace;Chelsea;1;12;Juninho Martina;73;Laag blok · centraal;87;84.6;7;1
+257;5;83;c37;Chelsea;Crystal Palace;0;9;Mario Cruz;65;Dubbel anker · breed;84.6;87;1;7
+257;5;90;c46;Crystal Palace;Nottingham Forest;1;13;Juninho Martina;73;Laag blok · centraal 2;87;87.8;5;2
+257;5;90;c37;Chelsea;Aston Villa;1;10;Mario Cruz;65;Drie voorin · breed;85.6;87;2;7
+257;5;104;c46;Crystal Palace;Leeds United;0;13;Juninho Martina;73;Laag blok · centraal 5;87;82.8;5;1
+257;5;104;c37;Chelsea;Newcastle United;0;10;Mario Cruz;65;Drie voorin · breed;85.6;82.6;6;0
+257;5;111;c37;Chelsea;Arsenal;1;10;Mario Cruz;65;Drie voorin · breed 2;85.6;94;1;6
+257;5;111;c46;Crystal Palace;Aston Villa;1;13;Juninho Martina;73;Laag blok · compact;87;86.6;6;1
+257;5;118;c37;Chelsea;Nottingham Forest;0;10;Mario Cruz;65;Drie voorin · breed;85.6;87.8;2;5
+257;5;118;c46;Crystal Palace;Newcastle United;0;13;Juninho Martina;73;Laag blok · compact;88;82.6;7;3
+257;5;132;c37;Chelsea;Everton;0;10;Mario Cruz;65;Drie voorin · breed;85.6;84.2;1;5
+257;5;132;c46;Crystal Palace;Arsenal;1;13;Juninho Martina;73;Laag blok · centraal 2;87;94;0;8
+257;5;139;c37;Chelsea;Crystal Palace;1;10;Mario Cruz;65;Hoge druk · breed 4;85.6;84.6;0;5
+257;5;139;c46;Crystal Palace;Chelsea;0;13;Juninho Martina;73;Laag blok · centraal 2;84.6;85.6;5;0
+257;5;146;c46;Crystal Palace;Everton;1;13;Juninho Martina;73;Middenblok · breed 3;87;84.2;2;6
+257;5;146;c37;Chelsea;Leeds United;0;10;Thibaut Renard;53;Middenblok · centraal 6;85.6;82.8;2;5
+257;5;27;c137;Roma;Lazio;0;8;Mason Turner;70;Middenblok · breed 4;87.4;83.8;2;7
+257;5;34;c137;Roma;Sassuolo;1;8;Mason Turner;70;Middenblok · breed 4;87.4;75.6;1;5
+257;5;48;c137;Roma;Bologna;0;8;Mason Turner;70;Hoge druk · breed 2;87.4;82;1;8
+257;5;55;c137;Roma;Cagliari;1;8;Mason Turner;70;Hoge druk · centraal;87.4;76.4;1;4
+257;5;62;c137;Roma;Inter;0;8;Mason Turner;70;Middenblok · centraal 2;87.4;86.6;3;9
+257;5;76;c137;Roma;Juventus;1;8;Simone Ricci;63;Middenblok · centraal;87.4;81.8;3;5
+257;5;83;c137;Roma;AC Milan;0;8;Simone Ricci;63;Middenblok · breed;87.4;87.4;2;6
+257;5;90;c137;Roma;Sassuolo;0;9;Freddie Green;55;Hoge druk · breed 2;87.4;75;3;3
+257;5;104;c137;Roma;Bologna;1;9;Freddie Green;55;Hoge druk · breed 2;87;81.8;2;8
+257;5;111;c137;Roma;Cagliari;0;9;Freddie Green;55;Hoge druk · breed 3;87.2;76;0;6
+257;5;118;c137;Roma;Inter;1;9;Freddie Green;55;Middenblok · breed;87;84.8;2;3
+257;5;132;c137;Roma;Juventus;0;9;Freddie Green;55;Middenblok · centraal 2;87.4;81.8;1;7
+257;5;139;c137;Roma;AC Milan;1;9;Freddie Green;55;Middenblok · centraal 2;87;88.4;2;2
+257;5;146;c137;Roma;Lazio;1;9;Freddie Green;55;Middenblok · centraal 2;87.4;83.8;0;7
+257;5;27;c123;Las Palmas;Valladolid;1;10;Marcos Méndez;64;Laag blok · compact 2;76;65.8;6;2
+257;5;34;c123;Las Palmas;Tenerife;0;10;Marcos Méndez;64;Laag blok · compact 2;76;69.2;6;1
+257;5;41;c123;Las Palmas;Mallorca;1;10;Marcos Méndez;64;Laag blok · centraal;75;74.4;1;2
+257;5;55;c123;Las Palmas;Racing Santander;0;10;Marcos Méndez;64;Laag blok · compact 2;76;74.6;1;5
+257;5;62;c123;Las Palmas;Alavés;1;10;Marcos Méndez;64;Laag blok · compact 2;76;75;4;0
+257;5;70;c123;Las Palmas;Getafe;0;10;Marcos Méndez;64;Laag blok · compact 2;75;72.8;4;1
+257;5;83;c123;Las Palmas;Elche;1;10;Marcos Méndez;64;Laag blok · centraal;76;73.8;1;6
+257;5;90;c123;Las Palmas;Tenerife;1;10;Marcos Méndez;64;Laag blok · compact 2;76;69.4;7;1
+257;5;96;c123;Las Palmas;Mallorca;0;10;Marcos Méndez;64;Laag blok · compact 2;76;74.4;4;1
+257;5;111;c123;Las Palmas;Racing Santander;1;10;Marcos Méndez;64;Laag blok · compact 2;76;74.6;1;0
+257;5;118;c123;Las Palmas;Alavés;0;10;Marcos Méndez;64;Laag blok · centraal;76;75;5;1
+257;5;132;c123;Las Palmas;Getafe;1;10;Marcos Méndez;64;Laag blok · centraal;76;73.8;6;1
+257;5;139;c123;Las Palmas;Elche;0;10;Marcos Méndez;64;Laag blok · compact 6;76;73.8;2;4
+257;5;146;c123;Las Palmas;Valladolid;0;10;Marcos Méndez;64;Middenblok · centraal;76;66;4;1
+257;6;27;c46;Crystal Palace;Liverpool;1;9;Juninho Martina;73;Laag blok · centraal 2;87.2;93;5;3
+257;6;34;c46;Crystal Palace;Aston Villa;0;9;Juninho Martina;73;Laag blok · centraal 2;87.2;85.2;2;4
+257;6;48;c46;Crystal Palace;Nottingham Forest;1;10;Juninho Martina;73;Laag blok · centraal 2;87.2;87.8;6;2
+257;6;55;c46;Crystal Palace;Leeds United;0;10;Juninho Martina;73;Laag blok · centraal;87.2;82.6;1;2
+257;6;62;c46;Crystal Palace;Arsenal;1;10;Juninho Martina;73;Laag blok · compact 2;87.2;94.2;5;1
+257;6;76;c46;Crystal Palace;Newcastle United;1;10;Juninho Martina;73;Laag blok · breed 3;87.2;82.4;3;5
+257;6;83;c46;Crystal Palace;Everton;0;10;Juninho Martina;73;Laag blok · centraal 2;87.2;86.6;8;0
+257;6;90;c46;Crystal Palace;Aston Villa;1;11;Juninho Martina;73;Laag blok · centraal;87.2;87.2;2;6
+257;6;104;c46;Crystal Palace;Nottingham Forest;0;11;Juninho Martina;73;Laag blok · centraal 2;87.2;87.8;3;3
+257;6;111;c46;Crystal Palace;Leeds United;1;11;Juninho Martina;73;Laag blok · centraal;87.2;82.6;2;2
+257;6;118;c46;Crystal Palace;Arsenal;0;11;Juninho Martina;73;Laag blok · compact 2;87.2;94.2;6;4
+257;6;132;c46;Crystal Palace;Newcastle United;0;11;Juninho Martina;73;Middenblok · breed 2;87.2;82.4;4;3
+257;6;139;c46;Crystal Palace;Everton;1;11;Juninho Martina;73;Laag blok · centraal;87.2;86.6;7;1
+257;6;146;c46;Crystal Palace;Liverpool;0;11;Juninho Martina;73;Laag blok · centraal 2;87.2;93;6;2
+257;6;27;c37;Chelsea;Manchester United;0;8;Fabian Richter;71;Middenblok · centraal;82.6;83.8;5;3
+257;6;34;c37;Chelsea;Ipswich Town;1;8;Fabian Richter;71;Middenblok · rechts;82.6;76.4;1;3
+257;6;41;c37;Chelsea;Brighton;0;8;Fabian Richter;71;Middenblok · breed 2;79;77.4;5;1
+257;6;55;c37;Chelsea;Bournemouth;0;8;Fabian Richter;71;Middenblok · rechts;82.6;84;5;2
+257;6;62;c37;Chelsea;Manchester City;1;8;Fabian Richter;71;Middenblok · rechts;82.6;88.2;1;7
+257;6;70;c37;Chelsea;West Ham;0;9;Fabian Richter;71;Middenblok · breed 2;80;80.4;3;5
+257;6;83;c37;Chelsea;Tottenham;1;9;Fabian Richter;71;Middenblok · rechts;83.2;87;3;4
+257;6;90;c37;Chelsea;Ipswich Town;0;9;Fabian Richter;71;Middenblok · centraal;83.2;76;5;2
+257;6;96;c37;Chelsea;Brighton;1;9;Fabian Richter;71;Middenblok · breed 2;80;79.8;5;6
+257;6;111;c37;Chelsea;Bournemouth;1;9;Fabian Richter;71;Middenblok · centraal;83.2;84;9;3
+257;6;118;c37;Chelsea;Manchester City;0;9;Fabian Richter;71;Middenblok · centraal;83.2;87.8;3;5
+257;6;132;c37;Chelsea;West Ham;1;9;Fabian Richter;71;Middenblok · centraal;83.2;80.4;2;8
+257;6;139;c37;Chelsea;Tottenham;0;9;Fabian Richter;71;Middenblok · centraal;83.2;86.6;5;2
+257;6;146;c37;Chelsea;Manchester United;1;9;Fabian Richter;71;Counter · centraal;83.2;83.6;5;5
+257;6;27;c137;Roma;Genoa;0;8;Robin Werner;56;Middenblok · breed;85.2;76.4;3;2
+257;6;34;c137;Roma;Parma;0;8;Robin Werner;56;Drie voorin · breed;85.2;72.8;4;0
+257;6;46;c137;Roma;Como;1;8;Robin Werner;56;Drie voorin · breed;85.2;76.2;9;0
+257;6;55;c137;Roma;Sassuolo;0;8;Robin Werner;56;Drie voorin · breed;85.2;79;2;6
+257;6;62;c137;Roma;Monza;1;8;Robin Werner;56;Drie voorin · breed;85.2;74.2;6;1
+257;6;75;c137;Roma;Udinese;0;8;Robin Werner;56;Drie voorin · breed;85.2;71.2;7;1
+257;6;83;c137;Roma;Venezia;1;8;Robin Werner;56;Middenblok · breed 2;85.2;73.4;6;0
+257;6;90;c137;Roma;Parma;1;8;Robin Werner;56;Drie voorin · breed;85.2;72.8;6;0
+257;6;96;c137;Roma;Como;0;8;Robin Werner;56;Drie voorin · breed;79.2;75;6;0
+257;6;111;c137;Roma;Sassuolo;1;9;Robin Werner;56;Laag blok · centraal;85.4;79;2;3
+257;6;118;c137;Roma;Monza;0;9;Robin Werner;56;Drie voorin · breed;85.4;74.2;5;2
+257;6;132;c137;Roma;Udinese;1;10;Robin Werner;56;Drie voorin · breed;85.4;72.2;4;3
+257;6;139;c137;Roma;Venezia;0;10;Robin Werner;56;Laag blok · breed;85.4;73.8;0;5
+257;6;146;c137;Roma;Genoa;1;10;Robin Werner;56;Middenblok · breed 2;85.4;76.4;5;4
+257;6;27;c123;Las Palmas;Deportivo La Coruña;0;9;Marcos Méndez;66;Laag blok · compact 2;75.6;75.8;3;1
+257;6;34;c123;Las Palmas;Valencia;1;9;Marcos Méndez;66;Laag blok · compact 2;75.6;81.6;4;3
+257;6;41;c123;Las Palmas;Sevilla;0;9;Marcos Méndez;66;Laag blok · compact 2;75;78;3;3
+257;6;55;c123;Las Palmas;Athletic Bilbao;1;9;Marcos Méndez;66;Laag blok · compact 2;75.6;81;10;0
+257;6;62;c123;Las Palmas;Elche;0;9;Marcos Méndez;66;Laag blok · compact 2;75.6;75.4;5;2
+257;6;70;c123;Las Palmas;Celta Vigo;1;9;Marcos Méndez;66;Laag blok · centraal;75;81.2;5;1
+257;6;83;c123;Las Palmas;Osasuna;0;9;Marcos Méndez;66;Laag blok · compact 2;75.6;77.6;9;0
+257;6;90;c123;Las Palmas;Valencia;0;8;Marcos Méndez;66;Laag blok · centraal;75;80.8;4;1
+257;6;96;c123;Las Palmas;Sevilla;1;9;Marcos Méndez;66;Laag blok · centraal;74;77.6;1;3
+257;6;111;c123;Las Palmas;Athletic Bilbao;0;9;Marcos Méndez;66;Laag blok · compact 2;75;81.6;5;2
+257;6;118;c123;Las Palmas;Elche;1;9;Marcos Méndez;66;Laag blok · compact 2;75;74.6;2;3
+257;6;132;c123;Las Palmas;Celta Vigo;0;9;Marcos Méndez;66;Laag blok · centraal;75;80.4;5;2
+257;6;139;c123;Las Palmas;Osasuna;1;9;Marcos Méndez;66;Laag blok · compact 2;75;77.6;3;1
+257;6;146;c123;Las Palmas;Deportivo La Coruña;1;9;Marcos Méndez;66;Laag blok · compact 2;75;75.8;4;0
+257;7;27;c46;Crystal Palace;Newcastle United;0;10;Juninho Martina;74;Laag blok · centraal;88.6;83.8;4;6
+257;7;34;c46;Crystal Palace;Manchester City;1;10;Juninho Martina;74;Laag blok · centraal 2;88.6;89.6;7;2
+257;7;48;c46;Crystal Palace;Leeds United;0;10;Juninho Martina;74;Laag blok · centraal;88.6;83.2;5;1
+257;7;55;c46;Crystal Palace;Liverpool;1;10;Juninho Martina;74;Laag blok · centraal;88.6;92.8;5;3
+257;7;62;c46;Crystal Palace;Arsenal;0;10;Juninho Martina;74;Laag blok · centraal 2;88.6;93.8;2;3
+257;7;76;c46;Crystal Palace;Aston Villa;0;9;Juninho Martina;74;Laag blok · centraal;88.6;85.4;4;9
+257;7;83;c46;Crystal Palace;Nottingham Forest;1;9;Juninho Martina;74;Laag blok · compact 2;88.6;87.6;7;1
+257;7;90;c46;Crystal Palace;Manchester City;0;9;Juninho Martina;74;Middenblok · breed 2;88.6;88.4;6;2
+257;7;104;c46;Crystal Palace;Leeds United;1;9;Juninho Martina;74;Laag blok · centraal 2;88.6;83.2;4;1
+257;7;111;c46;Crystal Palace;Liverpool;0;9;Juninho Martina;74;Laag blok · centraal;88.6;92.8;1;7
+257;7;118;c46;Crystal Palace;Arsenal;1;9;Juninho Martina;74;Middenblok · breed 2;88.6;93.8;1;8
+257;7;132;c46;Crystal Palace;Aston Villa;1;9;Juninho Martina;74;Middenblok · breed 2;88.6;85;5;2
+257;7;139;c46;Crystal Palace;Nottingham Forest;0;9;Juninho Martina;74;Laag blok · compact 2;88.6;87.2;3;5
+257;7;146;c46;Crystal Palace;Newcastle United;1;9;Juninho Martina;74;Laag blok · compact 2;88.6;83.8;1;3
+257;7;27;c37;Chelsea;Ipswich Town;0;9;Fabian Richter;71;Middenblok · rechts;85.4;77;6;2
+257;7;34;c37;Chelsea;Everton;1;9;Fabian Richter;71;Middenblok · centraal;85.4;86.6;1;7
+257;7;46;c37;Chelsea;Burnley;0;9;Fabian Richter;71;Middenblok · centraal;85.4;77;5;2
+257;7;55;c37;Chelsea;Bournemouth;1;9;Fabian Richter;71;Middenblok · rechts;85.4;83.4;1;4
+257;7;62;c37;Chelsea;Tottenham;0;9;Fabian Richter;71;Middenblok · rechts;85.4;84.8;6;3
+257;7;75;c37;Chelsea;Brentford;0;9;Fabian Richter;71;Middenblok · rechts;85.4;80.8;5;3
+257;7;83;c37;Chelsea;Brighton;1;9;Fabian Richter;71;Middenblok · rechts;85.4;83.2;4;2
+257;7;90;c37;Chelsea;Everton;0;9;Fabian Richter;71;Middenblok · rechts;84.6;86.6;3;5
+257;7;96;c37;Chelsea;Burnley;1;9;Fabian Richter;71;Middenblok · centraal;83.6;77;0;5
+257;7;111;c37;Chelsea;Bournemouth;0;9;Fabian Richter;71;Middenblok · rechts;83.6;83.4;1;5
+257;7;118;c37;Chelsea;Tottenham;1;9;Fabian Richter;71;Middenblok · rechts;83.6;84.8;3;2
+257;7;132;c37;Chelsea;Brentford;1;9;Fabian Richter;71;Counter · centraal;83.6;80.8;8;2
+257;7;139;c37;Chelsea;Brighton;0;9;Fabian Richter;71;Hoge druk · breed;83.6;83.2;4;4
+257;7;146;c37;Chelsea;Ipswich Town;1;9;Fabian Richter;71;Hoge druk · breed 2;83.6;77;5;3
+257;7;27;c137;Roma;Inter;1;10;Robin Werner;56;Drie voorin · breed;86;84.6;6;2
+257;7;34;c137;Roma;Cagliari;0;10;Robin Werner;56;Drie voorin · breed;86;76.4;2;6
+257;7;48;c137;Roma;Lazio;1;10;Robin Werner;56;Drie voorin · breed;86;83;4;6
+257;7;55;c137;Roma;AC Milan;1;10;Robin Werner;56;Drie voorin · breed;86;88.8;2;7
+257;7;62;c137;Roma;Napoli;0;10;Robin Werner;56;Drie voorin · breed;86;84;6;1
+257;7;76;c137;Roma;Bologna;1;10;Robin Werner;56;Drie voorin · breed;86;82.4;4;5
+257;7;83;c137;Roma;Venezia;0;10;Robin Werner;56;Drie voorin · breed;86;75.2;3;4
+257;7;90;c137;Roma;Cagliari;1;10;Simone Ricci;63;Middenblok · breed;86;75.4;1;6
+257;7;104;c137;Roma;Lazio;0;10;Nico Schmid;78;Middenblok · breed;86;83;5;3
+257;7;111;c137;Roma;AC Milan;0;10;Nico Schmid;78;Middenblok · breed;86;88.8;5;2
+257;7;118;c137;Roma;Napoli;1;10;Nico Schmid;78;Middenblok · centraal 2;86;83.2;2;8
+257;7;132;c137;Roma;Bologna;0;10;Nico Schmid;78;Alles vooruit · centraal 3;86;82.4;3;7
+257;7;139;c137;Roma;Venezia;1;10;Nico Schmid;78;Middenblok · breed;86;74.8;4;1
+257;7;146;c137;Roma;Inter;0;10;Nico Schmid;78;Middenblok · centraal;86;84.6;6;5
+257;7;27;c123;Las Palmas;Villarreal;1;11;George Harris;81;Counter · centraal;77.2;88;2;10
+257;7;34;c123;Las Palmas;Rayo Vallecano;0;11;George Harris;81;Middenblok · breed 4;77.2;77.2;2;5
+257;7;48;c123;Las Palmas;Espanyol;1;11;George Harris;81;Middenblok · breed 3;77.2;79.6;3;1
+257;7;55;c123;Las Palmas;Real Madrid;0;11;George Harris;81;Counter · centraal;76.4;92.8;4;5
+257;7;62;c123;Las Palmas;Sevilla;1;11;George Harris;81;Middenblok · breed;77.2;79;7;1
+257;7;76;c123;Las Palmas;FC Barcelona;0;11;George Harris;81;Counter · centraal;77.2;93.2;4;2
+257;7;83;c123;Las Palmas;Atlético Madrid;1;11;Álvaro Castro;54;Laag blok · compact;76.8;88;1;5
+257;7;90;c123;Las Palmas;Rayo Vallecano;1;12;Álvaro Castro;54;Laag blok · compact 4;76.2;77.2;2;7
+257;7;104;c123;Las Palmas;Espanyol;0;12;Giacomo Coppola;56;Counter · centraal;77;79.4;2;3
+257;7;111;c123;Las Palmas;Real Madrid;1;12;Giacomo Coppola;56;Counter · centraal;77;92.8;3;3
+257;7;118;c123;Las Palmas;Sevilla;0;12;Giacomo Coppola;56;Middenblok · breed;77;79.6;5;2
+257;7;132;c123;Las Palmas;FC Barcelona;1;12;Giacomo Coppola;56;Middenblok · centraal 2;77;92.8;4;5
+257;7;139;c123;Las Palmas;Atlético Madrid;0;12;Giacomo Coppola;56;Middenblok · centraal 2;77.2;88;3;2
+257;7;146;c123;Las Palmas;Villarreal;0;12;Giacomo Coppola;56;Middenblok · breed;77;88.2;3;7
+257;8;27;c46;Crystal Palace;Newcastle United;1;8;Juninho Martina;74;Laag blok · centraal 3;89.2;82.8;7;1
+257;8;34;c46;Crystal Palace;Nottingham Forest;0;8;Juninho Martina;74;Laag blok · centraal 2;89.2;87;2;4
+257;8;48;c46;Crystal Palace;Everton;1;8;Juninho Martina;74;Laag blok · centraal 2;89.2;85;7;0
+257;8;55;c46;Crystal Palace;Aston Villa;1;8;Juninho Martina;74;Laag blok · centraal 3;89.2;85.6;4;3
+257;8;62;c46;Crystal Palace;Liverpool;0;8;Juninho Martina;74;Laag blok · centraal 3;89.2;92.8;7;2
+257;8;76;c46;Crystal Palace;Arsenal;1;8;Juninho Martina;74;Laag blok · centraal 3;89.2;95;2;6
+257;8;83;c46;Crystal Palace;Leeds United;0;8;Juninho Martina;74;Laag blok · centraal 3;89.2;82.8;2;5
+257;8;90;c46;Crystal Palace;Nottingham Forest;1;8;Juninho Martina;74;Laag blok · centraal 2;89.2;87;6;2
+257;8;104;c46;Crystal Palace;Everton;0;8;Juninho Martina;74;Laag blok · centraal 2;89.2;85;2;6
+257;8;111;c46;Crystal Palace;Aston Villa;0;8;Juninho Martina;74;Laag blok · centraal;89.2;85.8;0;4
+257;8;118;c46;Crystal Palace;Liverpool;1;8;Juninho Martina;74;Laag blok · centraal 3;89.2;92.8;7;4
+257;8;132;c46;Crystal Palace;Arsenal;0;8;Juninho Martina;74;Laag blok · compact 2;89.2;95.2;0;9
+257;8;139;c46;Crystal Palace;Leeds United;1;8;Juninho Martina;74;Middenblok · breed 4;89.2;82.8;3;5
+257;8;146;c46;Crystal Palace;Newcastle United;0;8;Juninho Martina;74;Middenblok · breed 3;89.2;82;5;2
+257;8;27;c37;Chelsea;Manchester City;1;8;Fabian Richter;70;Middenblok · rechts;84;88.8;4;3
+257;8;34;c37;Chelsea;West Ham;0;8;Fabian Richter;70;Middenblok · centraal;84;83;2;5
+257;8;46;c37;Chelsea;Brighton;1;9;Fabian Richter;70;Middenblok · rechts;84.2;83.2;1;6
+257;8;55;c37;Chelsea;Bournemouth;0;9;Fabian Richter;70;Middenblok · rechts;84.2;82.6;5;0
+257;8;62;c37;Chelsea;Tottenham;1;9;Fabian Richter;70;Middenblok · centraal;84.2;85.8;4;6
+257;8;75;c37;Chelsea;Burnley;0;9;Fabian Richter;70;Middenblok · rechts;84.2;75.6;2;5
+257;8;83;c37;Chelsea;Ipswich Town;1;9;Fabian Richter;70;Middenblok · breed 2;84.2;78.2;4;3
+257;8;90;c37;Chelsea;West Ham;1;10;Fabian Richter;70;Middenblok · centraal;84.2;82.4;0;7
+257;8;96;c37;Chelsea;Brighton;0;10;Fabian Richter;70;Middenblok · breed 2;83.4;83.2;2;4
+257;8;111;c37;Chelsea;Bournemouth;1;10;Fabian Richter;70;Middenblok · breed 2;84.2;83.2;6;3
+257;8;118;c37;Chelsea;Tottenham;0;10;Fabian Richter;70;Middenblok · breed 2;84.2;85.8;3;5
+257;8;132;c37;Chelsea;Burnley;1;10;Fabian Richter;70;Hoge druk · breed 2;84.2;75.8;6;2
+257;8;139;c37;Chelsea;Ipswich Town;0;10;Fabian Richter;70;Middenblok · breed 2;84.2;78.2;5;1
+257;8;146;c37;Chelsea;Manchester City;0;10;Fabian Richter;70;Counter · centraal;84.8;88.8;7;3
+257;8;27;c137;Roma;Inter;0;9;Nico Schmid;78;Hoge druk · centraal;86.2;84.6;1;3
+257;8;34;c137;Roma;Bologna;0;9;Nico Schmid;78;Middenblok · breed;86.2;81.6;1;3
+257;8;48;c137;Roma;Lazio;1;9;Nico Schmid;78;Hoge druk · centraal;86.2;83.6;3;5
+257;8;55;c137;Roma;Cagliari;0;9;Nico Schmid;78;Middenblok · breed;86.2;78;3;3
+257;8;62;c137;Roma;AC Milan;1;9;Nico Schmid;78;Middenblok · breed;86.2;89;2;6
+257;8;76;c137;Roma;Monza;0;9;Simone Ricci;63;Middenblok · centraal;86.2;72.8;4;1
+257;8;83;c137;Roma;Napoli;1;9;Harry White;96;Middenblok · breed;86.2;83.2;2;6
+257;8;90;c137;Roma;Bologna;1;12;Harry White;96;Middenblok · breed;86.2;81.6;5;2
+257;8;104;c137;Roma;Lazio;0;12;Harry White;96;Hoge druk · centraal;86.2;83.6;1;6
+257;8;111;c137;Roma;Cagliari;1;12;Harry White;96;Middenblok · breed;86.2;77.8;4;3
+257;8;118;c137;Roma;AC Milan;0;12;Harry White;96;Hoge druk · centraal;86.4;89.2;1;6
+257;8;132;c137;Roma;Monza;1;12;Harry White;96;Hoge druk · centraal 2;86.4;72.8;2;5
+257;8;139;c137;Roma;Napoli;0;12;Harry White;96;Hoge druk · centraal 2;86.4;83.8;3;4
+257;8;146;c137;Roma;Inter;1;12;Harry White;96;Hoge druk · centraal 2;86.4;85;3;7
+257;8;27;c123;Las Palmas;Racing Santander;1;10;Giacomo Coppola;55;Counter · centraal;76.2;76.6;6;0
+257;8;34;c123;Las Palmas;Real Betis;0;10;Giacomo Coppola;55;Counter · centraal;76;84.6;4;2
+257;8;41;c123;Las Palmas;Athletic Bilbao;1;10;Giacomo Coppola;55;Counter · centraal;75.2;75.8;4;4
+257;8;55;c123;Las Palmas;Sevilla;0;10;Giacomo Coppola;55;Counter · centraal;76;80.8;4;6
+257;8;62;c123;Las Palmas;Almería;1;10;Giacomo Coppola;55;Counter · centraal;76;72.8;6;3
+257;8;70;c123;Las Palmas;Girona;0;10;Giacomo Coppola;55;Counter · centraal;75.2;74.8;1;8
+257;8;83;c123;Las Palmas;Valencia;1;10;Giacomo Coppola;55;Counter · centraal;76;82.6;1;3
+257;8;90;c123;Las Palmas;Real Betis;1;9;Giacomo Coppola;55;Counter · centraal;76.2;84.6;2;4
+257;8;96;c123;Las Palmas;Athletic Bilbao;0;9;Giacomo Coppola;55;Counter · centraal;73.4;75.8;3;2
+257;8;111;c123;Las Palmas;Sevilla;1;9;Giacomo Coppola;55;Counter · centraal;76.2;79.6;1;3
+257;8;118;c123;Las Palmas;Almería;0;9;Giacomo Coppola;55;Counter · centraal;76.2;73.4;5;1
+257;8;132;c123;Las Palmas;Girona;1;9;Giacomo Coppola;55;Counter · centraal;76.2;74.8;1;8
+257;8;139;c123;Las Palmas;Valencia;0;9;Giacomo Coppola;55;Counter · centraal;76.2;83;4;1
+257;8;146;c123;Las Palmas;Racing Santander;0;9;Giacomo Coppola;55;Counter · centraal;76.2;76.2;4;3
+257;9;27;c46;Crystal Palace;Leeds United;1;9;Juninho Martina;74;Laag blok · centraal 3;89.2;85;4;3
+257;9;34;c46;Crystal Palace;Liverpool;0;9;Juninho Martina;74;Laag blok · centraal 2;89.2;92.6;6;4
+257;9;48;c46;Crystal Palace;Everton;1;9;Juninho Martina;74;Laag blok · centraal 3;89.2;84.8;4;3
+257;9;55;c46;Crystal Palace;Ipswich Town;1;9;Juninho Martina;74;Laag blok · centraal 3;89.2;79;7;0
+257;9;62;c46;Crystal Palace;Arsenal;0;9;Juninho Martina;74;Laag blok · centraal 2;89.2;95;2;5
+257;9;76;c46;Crystal Palace;Aston Villa;1;9;Juninho Martina;74;Laag blok · centraal 3;89.2;85.4;6;2
+257;9;83;c46;Crystal Palace;Burnley;0;9;Juninho Martina;74;Laag blok · centraal 3;89.2;78.4;3;3
+257;9;90;c46;Crystal Palace;Liverpool;1;9;Juninho Martina;74;Laag blok · centraal 2;89.2;92.6;2;8
+257;9;104;c46;Crystal Palace;Everton;0;9;Juninho Martina;74;Laag blok · centraal 3;89.2;85;1;6
+257;9;111;c46;Crystal Palace;Ipswich Town;0;9;Juninho Martina;74;Laag blok · centraal 2;89.2;78.8;6;1
+257;9;118;c46;Crystal Palace;Arsenal;1;9;Juninho Martina;74;Laag blok · centraal 3;89.2;94.6;8;1
+257;9;132;c46;Crystal Palace;Aston Villa;0;9;Juninho Martina;74;Middenblok · breed 2;89.2;85;3;2
+257;9;139;c46;Crystal Palace;Burnley;1;9;Juninho Martina;74;Laag blok · compact 2;89.2;76.6;5;3
+257;9;146;c46;Crystal Palace;Leeds United;0;9;Juninho Martina;74;Laag blok · centraal 3;89.2;84.4;3;4
+257;9;27;c37;Chelsea;Brighton;0;8;Fabian Richter;69;Middenblok · centraal;85;81.8;3;3
+257;9;34;c37;Chelsea;Bournemouth;0;8;Fabian Richter;69;Middenblok · rechts;85;82.4;1;6
+257;9;41;c37;Chelsea;Manchester United;1;9;Fabian Richter;69;Middenblok · centraal;80.8;81;1;3
+257;9;55;c37;Chelsea;Manchester City;0;9;Fabian Richter;69;Middenblok · centraal;85;87.6;1;5
+257;9;62;c37;Chelsea;Newcastle United;1;9;Fabian Richter;69;Middenblok · rechts;85;84.2;3;4
+257;9;75;c37;Chelsea;Nottingham Forest;0;9;Fabian Richter;69;Middenblok · centraal;85;88;3;1
+257;9;83;c37;Chelsea;Tottenham;1;9;Fabian Richter;69;Middenblok · rechts;85;85.2;3;0
+257;9;90;c37;Chelsea;Bournemouth;1;10;Fabian Richter;69;Middenblok · centraal;85;82.4;3;5
+257;9;96;c37;Chelsea;Manchester United;0;10;Fabian Richter;69;Middenblok · rechts;83.4;83;5;3
+257;9;111;c37;Chelsea;Manchester City;1;10;Fabian Richter;69;Middenblok · breed 2;85;87.6;0;7
+257;9;118;c37;Chelsea;Newcastle United;0;10;Fabian Richter;69;Hoge druk · breed 2;85;83.2;1;5
+257;9;132;c37;Chelsea;Nottingham Forest;1;10;Fabian Richter;69;Middenblok · breed 2;85;85;3;3
+257;9;139;c37;Chelsea;Tottenham;0;10;Fabian Richter;69;Hoge druk · breed;85;85.2;2;8
+257;9;146;c37;Chelsea;Brighton;1;10;Fabian Richter;69;Middenblok · centraal;85;80.2;3;4
+257;9;27;c137;Roma;Palermo;1;9;Paul Fuchs;73;Middenblok · centraal;81;69.4;4;3
+257;9;34;c137;Roma;Parma;0;9;Paul Fuchs;73;Middenblok · centraal 4;80.4;76.2;6;3
+257;9;46;c137;Roma;Fiorentina;1;9;Paul Fuchs;73;Middenblok · centraal;80.8;78.8;7;2
+257;9;55;c137;Roma;Sassuolo;0;9;Paul Fuchs;73;Middenblok · centraal;81;78.2;1;3
+257;9;62;c137;Roma;Venezia;1;9;Paul Fuchs;73;Middenblok · centraal;81;73.8;3;2
+257;9;70;c137;Roma;Genoa;0;10;Paul Fuchs;73;Middenblok · centraal;80.6;75.8;0;3
+257;9;83;c137;Roma;Lecce;1;10;Paul Fuchs;73;Middenblok · centraal 4;80.8;67.4;2;4
+257;9;90;c137;Roma;Parma;1;10;Paul Fuchs;73;Middenblok · centraal 4;81;75.2;4;7
+257;9;96;c137;Roma;Fiorentina;0;10;Paul Fuchs;73;Middenblok · centraal 4;81;78.8;4;2
+257;9;111;c137;Roma;Sassuolo;1;10;Paul Fuchs;73;Middenblok · centraal 4;81;76.2;6;3
+257;9;118;c137;Roma;Venezia;0;10;Paul Fuchs;73;Laag blok · centraal 2;81;74.4;2;6
+257;9;132;c137;Roma;Genoa;1;10;Paul Fuchs;73;Laag blok · centraal 2;80.8;76.8;2;2
+257;9;139;c137;Roma;Lecce;0;10;Paul Fuchs;73;Alles vooruit · centraal;80.8;67.8;3;4
+257;9;146;c137;Roma;Palermo;0;10;Simone Ricci;63;Hoge druk · centraal;81;69.4;8;3
+257;9;27;c123;Las Palmas;Real Madrid;1;7;Giacomo Coppola;55;Counter · centraal;77.6;92.2;3;5
+257;9;34;c123;Las Palmas;Leganés;1;7;Giacomo Coppola;55;Counter · centraal;77.6;71.2;1;4
+257;9;41;c123;Las Palmas;Elche;0;9;Giacomo Coppola;55;Counter · centraal;73.4;73.2;2;3
+257;9;55;c123;Las Palmas;Atlético Madrid;1;10;Giacomo Coppola;55;Counter · centraal;77.6;87.2;1;5
+257;9;62;c123;Las Palmas;Real Betis;0;10;Giacomo Coppola;55;Counter · centraal;77.6;83.6;6;4
+257;9;75;c123;Las Palmas;Valencia;1;10;Giacomo Coppola;55;Counter · centraal;77.6;83.2;1;5
+257;9;83;c123;Las Palmas;Racing Santander;0;10;Giacomo Coppola;55;Counter · centraal;77.6;78.4;2;2
+257;9;90;c123;Las Palmas;Leganés;0;11;Giacomo Coppola;55;Counter · centraal;77.6;70.4;5;1
+257;9;96;c123;Las Palmas;Elche;1;11;Giacomo Coppola;55;Counter · centraal;75.8;73.4;3;1
+257;9;111;c123;Las Palmas;Atlético Madrid;0;11;Giacomo Coppola;55;Counter · centraal;77.6;87.2;1;6
+257;9;118;c123;Las Palmas;Real Betis;1;11;Giacomo Coppola;55;Middenblok · breed;77.6;84.8;1;7
+257;9;132;c123;Las Palmas;Valencia;0;11;Giacomo Coppola;55;Counter · centraal;76.4;81.6;2;3
+257;9;139;c123;Las Palmas;Racing Santander;1;11;Giacomo Coppola;55;Counter · centraal;77.6;78.4;2;3
+257;9;146;c123;Las Palmas;Real Madrid;0;11;Giacomo Coppola;55;Middenblok · centraal;77.6;91.8;2;6
+257;10;27;c46;Crystal Palace;Burnley;0;10;Juninho Martina;74;Laag blok · centraal 3;89.6;79.6;1;5
+257;10;34;c46;Crystal Palace;Arsenal;0;10;Juninho Martina;74;Laag blok · centraal 2;89.6;93.6;3;6
+257;10;48;c46;Crystal Palace;Liverpool;1;10;Juninho Martina;74;Laag blok · centraal 2;89.6;92.4;6;2
+257;10;55;c46;Crystal Palace;Aston Villa;0;10;Juninho Martina;74;Laag blok · centraal;89.6;86.4;2;7
+257;10;62;c46;Crystal Palace;Everton;1;10;Juninho Martina;74;Laag blok · centraal 3;89.6;85.2;3;5
+257;10;76;c46;Crystal Palace;Leeds United;0;10;Juninho Martina;74;Laag blok · centraal 3;89.6;87.8;2;6
+257;10;83;c46;Crystal Palace;Manchester City;1;10;Loris Gerber;62;Laag blok · centraal 2;89.6;88.8;7;2
+257;10;90;c46;Crystal Palace;Arsenal;1;10;Loris Gerber;62;Laag blok · centraal 2;89.6;93.6;5;1
+257;10;104;c46;Crystal Palace;Liverpool;0;10;Lorenzo Bianchi;72;Laag blok · compact 3;89.6;92.4;4;5
+257;10;111;c46;Crystal Palace;Aston Villa;1;10;Lorenzo Bianchi;72;Middenblok · centraal 6;89.6;84.6;2;3
+257;10;118;c46;Crystal Palace;Everton;0;10;Lorenzo Bianchi;72;Laag blok · compact 4;89.6;85.2;6;3
+257;10;132;c46;Crystal Palace;Leeds United;1;10;Lorenzo Bianchi;72;Middenblok · centraal 7;89.6;87.6;4;4
+257;10;139;c46;Crystal Palace;Manchester City;0;10;Lorenzo Bianchi;72;Middenblok · centraal 4;89.6;88.8;2;4
+257;10;146;c46;Crystal Palace;Burnley;1;10;Lorenzo Bianchi;72;Laag blok · compact 3;89.6;79.6;7;2
+257;10;27;c37;Chelsea;Derby County;0;9;Brecht Simon;63;Laag blok · breed;81.2;69.8;3;1
+257;10;34;c37;Chelsea;Leicester City;1;9;Brecht Simon;63;Laag blok · breed 3;80.6;74.8;2;2
+257;10;41;c37;Chelsea;Coventry City;0;9;Brecht Simon;63;Laag blok · breed 3;81.2;74.2;1;3
+257;10;55;c37;Chelsea;Tottenham;1;9;Brecht Simon;63;Laag blok · breed 3;80.6;83.8;1;4
+257;10;62;c37;Chelsea;Sunderland;0;9;Brecht Simon;63;Laag blok · breed 3;81.2;67.8;4;4
+257;10;70;c37;Chelsea;West Brom;1;9;Brecht Simon;63;Middenblok · breed 2;81.2;69.4;6;3
+257;10;83;c37;Chelsea;Stoke City;0;9;Brecht Simon;63;Laag blok · breed 3;80.6;70.2;3;5
+257;10;90;c37;Chelsea;Leicester City;0;9;Brecht Simon;63;Laag blok · breed 3;79.6;74.4;2;4
+257;10;96;c37;Chelsea;Coventry City;1;9;Brecht Simon;63;Laag blok · breed 3;79.6;74.2;3;4
+257;10;111;c37;Chelsea;Tottenham;0;9;Thibaut Renard;53;Hoge druk · centraal 3;81.2;83.8;1;6
+257;10;118;c37;Chelsea;Sunderland;1;9;Thibaut Renard;53;Hoge druk · centraal 4;81.2;67.8;1;3
+257;10;132;c37;Chelsea;West Brom;0;9;Leonidas Okafor;85;Middenblok · centraal 2;81.2;69.2;3;2
+257;10;139;c37;Chelsea;Stoke City;1;9;Leonidas Okafor;85;Hoge druk · centraal;81.2;68.4;5;2
+257;10;146;c37;Chelsea;Derby County;1;9;Leonidas Okafor;85;Hoge druk · centraal;81.2;70.2;5;1
+257;10;27;c137;Roma;Cagliari;1;11;Thijs Vos;85;Laag blok · centraal 2;84.2;80;7;0
+257;10;34;c137;Roma;Genoa;0;11;Thijs Vos;85;Laag blok · centraal 4;83.8;76.2;5;4
+257;10;46;c137;Roma;Venezia;1;11;Thijs Vos;85;Laag blok · centraal 2;84;70.2;3;1
+257;10;55;c137;Roma;Frosinone;0;11;Thijs Vos;85;Laag blok · centraal 2;83.8;71.8;3;1
+257;10;62;c137;Roma;Sampdoria;1;11;Thijs Vos;85;Counter · centraal 2;83.8;70.8;5;2
+257;10;75;c137;Roma;Monza;0;11;Thijs Vos;85;Middenblok · centraal 2;83.8;75.6;2;3
+257;10;83;c137;Roma;Fiorentina;1;11;Thijs Vos;85;Laag blok · centraal 2;83.2;71.4;9;1
+257;10;90;c137;Roma;Genoa;1;11;Thijs Vos;85;Laag blok · centraal 2;83.4;76.8;7;0
+257;10;96;c137;Roma;Venezia;0;11;Thijs Vos;85;Laag blok · centraal 2;83.4;73.4;1;7
+257;10;111;c137;Roma;Frosinone;1;11;Thijs Vos;85;Counter · centraal 2;82.8;71.8;7;0
+257;10;118;c137;Roma;Sampdoria;0;11;Thijs Vos;85;Laag blok · centraal 4;82.8;70.6;0;4
+257;10;132;c137;Roma;Monza;1;11;Thijs Vos;85;Laag blok · centraal 4;82.8;73.8;5;1
+257;10;139;c137;Roma;Fiorentina;0;11;Thijs Vos;85;Counter · centraal 2;82.8;71.4;5;2
+257;10;146;c137;Roma;Cagliari;0;11;Thijs Vos;85;Counter · centraal 2;83.8;80;2;4
+257;10;27;c123;Las Palmas;Granada;0;9;Giacomo Coppola;56;Counter · centraal;77.6;76.2;0;3
+257;10;34;c123;Las Palmas;Almería;0;9;Giacomo Coppola;56;Counter · centraal;77.6;74;1;5
+257;10;41;c123;Las Palmas;Mallorca;1;9;Giacomo Coppola;56;Counter · centraal;77.6;72.6;1;1
+257;10;55;c123;Las Palmas;Athletic Bilbao;0;9;Giacomo Coppola;56;Counter · centraal;77.6;75.4;3;6
+257;10;62;c123;Las Palmas;Deportivo La Coruña;1;9;Giacomo Coppola;56;Counter · centraal;77.6;73.8;2;3
+257;10;70;c123;Las Palmas;Leganés;0;9;Álvaro Castro;55;Laag blok · compact 7;77.6;73.6;3;4
+257;10;83;c123;Las Palmas;Sporting Gijón;1;9;Álvaro Castro;55;Laag blok · compact 3;77.6;71;1;5
+257;10;90;c123;Las Palmas;Almería;1;10;Nicola Witkowski;67;Laag blok · breed;77.6;74;3;3
+257;10;96;c123;Las Palmas;Mallorca;0;10;Nicola Witkowski;67;Laag blok · breed;77.6;70.6;3;1
+257;10;111;c123;Las Palmas;Athletic Bilbao;1;10;Nicola Witkowski;67;Laag blok · breed;77.6;75.4;2;3
+257;10;118;c123;Las Palmas;Deportivo La Coruña;0;10;Nicola Witkowski;67;Laag blok · breed;77.6;73.8;4;2
+257;10;132;c123;Las Palmas;Leganés;1;10;Nicola Witkowski;67;Laag blok · centraal 3;77.6;74.2;1;7
+257;10;139;c123;Las Palmas;Sporting Gijón;0;10;Nicola Witkowski;67;Laag blok · breed;77.6;71;4;2
+257;10;146;c123;Las Palmas;Granada;1;10;Nicola Witkowski;67;Laag blok · breed;77.6;76.2;4;4

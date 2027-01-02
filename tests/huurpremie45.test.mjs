@@ -187,5 +187,7 @@ test('Een euro te weinig voor de mogelijke terugkeer waarschuwt de club, maar ve
  const tight=plan();
  assert.equal(tight.rows[0].downside,40.999);
  assert.match(tight.warning,/clausules/);
+ assert.ok(tight.warning.includes(F.cash(.001)+' ontstaan'));
+ assert.ok(tight.warning.includes('seizoen '+w.year+' '));
  assert.equal(tight.ok,true);
 });

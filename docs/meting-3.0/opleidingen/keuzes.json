@@ -1,0 +1,103 @@
+[
+  {
+    "seed": 23901,
+    "coaches": 271,
+    "withoutCourse": 178,
+    "withoutDiploma": 201,
+    "bySubject": {
+      "market": 51,
+      "youth": 10,
+      "social": 14,
+      "tactics": 34
+    },
+    "byStatus": {
+      "passed": 75,
+      "active": 29,
+      "stopped": 3,
+      "resit": 2
+    },
+    "courses": 109,
+    "submitted": 76,
+    "paidByClub": 22956,
+    "paidByCoach": 76239,
+    "lessons": 639,
+    "failedAttempts": 9,
+    "withoutMoney": 31,
+    "privateOnly": 68,
+    "sponsored": 41,
+    "fullFunding": 0,
+    "substitution": 400,
+    "paused": 0,
+    "returned": [
+      65,
+      172
+    ]
+  },
+  {
+    "seed": 12826,
+    "coaches": 271,
+    "withoutCourse": 168,
+    "withoutDiploma": 191,
+    "bySubject": {
+      "market": 57,
+      "social": 18,
+      "tactics": 31,
+      "youth": 11
+    },
+    "byStatus": {
+      "passed": 89,
+      "active": 26,
+      "stopped": 2
+    },
+    "courses": 117,
+    "submitted": 89,
+    "paidByClub": 26491,
+    "paidByCoach": 83214,
+    "lessons": 712,
+    "failedAttempts": 5,
+    "withoutMoney": 28,
+    "privateOnly": 75,
+    "sponsored": 42,
+    "fullFunding": 4,
+    "substitution": 497,
+    "paused": 0,
+    "returned": [
+      65,
+      172
+    ]
+  },
+  {
+    "seed": 821,
+    "coaches": 271,
+    "withoutCourse": 161,
+    "withoutDiploma": 190,
+    "bySubject": {
+      "market": 56,
+      "tactics": 30,
+      "youth": 28,
+      "social": 15
+    },
+    "byStatus": {
+      "passed": 87,
+      "active": 40,
+      "stopped": 1,
+      "resit": 1
+    },
+    "courses": 129,
+    "submitted": 100,
+    "paidByClub": 38544,
+    "paidByCoach": 76161,
+    "lessons": 747,
+    "failedAttempts": 7,
+    "withoutMoney": 21,
+    "privateOnly": 66,
+    "sponsored": 63,
+    "fullFunding": 3,
+    "substitution": 524,
+    "paused": 0,
+    "returned": [
+      65,
+      172
+    ]
+  }
+]

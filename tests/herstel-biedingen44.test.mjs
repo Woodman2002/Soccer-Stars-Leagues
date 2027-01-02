@@ -1,9 +1,9 @@
 import {oudeBeginstand} from './beginstand.mjs';
-// Gebruik de twintigjarige met waarde €189.000 en de bijbehorende verlengingsruimte.
+// Gebruik de twintigjarige met waarde €193.000 en de bijbehorende verlengingsruimte.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
-const {world_career:C,world_market:M,world_deals:D,world_incoming:I,world_licence:V,world_recruitment:R,core_players:Q}=await engine();
+const {world_career:C,world_birthdays:B,world_market:M,world_deals:D,world_incoming:I,world_licence:V,world_recruitment:R,core_players:Q}=await engine();
 const sample=oudeBeginstand(23901,'c23');
 
 function setup(amount=100,split=false){
@@ -14,12 +14,19 @@ function setup(amount=100,split=false){
  t.ledger={payroll:0};t.cash=-1000;b.cash=500000;
  for(const p of t.roster)p.contract=2;
  const p=t.roster.find(x=>x.id==='p13kc1bu-6');
- assert.equal(p.age,20);assert.equal(Q.value(p),189);
+ assert.equal(p.age,20);assert.equal(Q.value(p),193);
  const deal=D.aiDeal(w,b,p,t,split?Math.ceil(amount/2):amount,0,{split},amount,R.report9(w,b,p));
  assert.ok(deal);
  I.submit28(w,b,{seller:t,p,fee:amount,deal});
  assert.equal(M.saleQuote(w,p.id)?.price,amount);
  return {w,t,b,p};
+}
+// This fixture shifts the calendar to year 3 to reproduce a repeated
+// shortfall. Read the actual ages at the next opening from the calendar.
+function opening(w,t){
+ const roster=t.roster.map(p=>({...p,contract:p.contract-1}));
+ B.birthdays({...w,teams:{[t.id]:{...t,roster}},globe20:{},free:[],day:0,year:w.year+1},true);
+ return roster.reduce((s,p)=>s+Q.value(p),0);
 }
 function close(w){
  C.advance(w,{stop:false});
@@ -31,17 +38,20 @@ function ruling(w){
 }
 test('B1. Alleen de nog verhandelbare speler met een getoetst slotbod telt bij een herhaalde achterstand',()=>{
  const {w,t,b,p}=setup();
- const proof=structuredClone(w);
+ const proof=structuredClone(w),pending=w.incoming;
  assert.ok(M.sell(proof,p.id));assert.equal(proof.teams.c23.cash,-900);
  const total=V.report11(w,t).recovery43;
- assert.equal(total.property,940);assert.equal(total.players,1572);
+ assert.equal(total.property,940);assert.equal(total.players,1576);
  close(w);
  assert.equal(w.bidLog[0].state,'Verlopen');
+ assert.equal(M.saleQuote({...w,incoming:pending},p.id),null);
+ assert.equal(M.sell({...w,incoming:pending},p.id),false);
+ assert.ok(!M.canBuy14(w,t.id)&&!M.windowOpen(w,t.id));
  const replay=JSON.parse(JSON.stringify(w));
  const q=ruling(w);
  assert.equal(t.licence.action,'drop');
  assert.equal(q.stalled44,true);assert.equal(q.failed,false);
- assert.equal(q.players,1572);assert.equal(q.supported44,100);assert.equal(q.eligible44,1040);
+ assert.equal(q.players,opening(w,t));assert.equal(q.supported44,100);assert.equal(q.eligible44,1040);
  assert.equal(q.market44[0].id,p.id);assert.equal(q.market44[0].buyer,b.id);
  assert.equal(t.cash,-1000);assert.equal(b.cash,500000);assert.equal(w.moves,0);
  assert.equal(t.flows.liquidation,undefined);assert.ok(t.roster.includes(p));
@@ -118,11 +128,12 @@ test('B5. Twee geldige biedingen van dezelfde koper gebruiken geen dubbele kas',
 test('B6. Een gesloten verkoop brengt echt geld op, geen tweede waardering bij de hoorzitting',()=>{
  const {w,t,p,b}=setup();
  assert.ok(M.sell(w,p.id));
+ assert.equal(V.report11(w,t).recovery43.players,1576-193);
  close(w);
  const q=ruling(w);
  assert.ok(b.roster.includes(p));
  assert.equal(q.supported44,0);
- assert.equal(q.players,1572-189);assert.equal(q.eligible44,940);
+ assert.equal(q.players,opening(w,t));assert.equal(q.eligible44,940);
  assert.equal(t.cash,-900);assert.equal(t.licence.action,'drop');
 });
 test('B7. Manager en AI leggen op dezelfde dag hetzelfde verhandelbare recht voor',()=>{
@@ -183,4 +194,24 @@ test('B9. Geen dubbele registratie en geen ooit gedeeld bod als de huidige koper
   assert.equal(q.supported44,0,why);
   assert.equal(t.licence.action,'bankrupt',why);
  }
+});
+
+test('B10. Netto slotbod boven de resterende waarde telt één keer, nooit als ontvangen geld',()=>{
+ const {w,t,b,p}=setup(185);
+ const former=w.teams.c1;
+ const others=opening(w,{...t,roster:t.roster.filter(a=>a!==p)});
+ assert.ok(opening(w,t)-others<185);
+ p.sellOn={holder:t.id,price:180,percent:10,club:former.id};
+ const before=[b.cash,former.cash,t.cash];
+ const quote=M.saleQuote(w,p.id);
+ assert.equal(quote.price,185);assert.equal(quote.share,.5);
+ close(w);
+ const q=ruling(w);
+ assert.equal(q.players,others+184.5);
+ assert.equal(q.supported44,184.5);
+ assert.equal(q.eligible44,940+184.5);
+ assert.equal(q.discount44,0);
+ assert.equal(q.market44[0].net,184.5);
+ assert.deepEqual([b.cash,former.cash,t.cash],before);
+ assert.equal(w.moves,0);
 });

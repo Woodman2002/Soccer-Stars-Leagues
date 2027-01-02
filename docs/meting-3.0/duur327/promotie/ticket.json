@@ -1,0 +1,859 @@
+{
+ "packed": "8ff8b0a6b00045781e5c1d93059137e8683a3f0f6ac99e5544848eb48002be19",
+ "worker": "d4e6bda7624274ffbae9d47bac53107b7fb995c38cb0bcf96cbd0d2fab93539b",
+ "pairs": [
+  {
+   "land": "Engeland",
+   "a": "c38",
+   "b": "c41"
+  },
+  {
+   "land": "Italië",
+   "a": "c137",
+   "b": "c136"
+  },
+  {
+   "land": "Spanje",
+   "a": "c102",
+   "b": "c108"
+  },
+  {
+   "land": "Duitsland",
+   "a": "c69",
+   "b": "c74"
+  },
+  {
+   "land": "Frankrijk",
+   "a": "c171",
+   "b": "c173"
+  },
+  {
+   "land": "Nederland",
+   "a": "c6",
+   "b": "c7"
+  },
+  {
+   "land": "Portugal",
+   "a": "c238",
+   "b": "c240"
+  },
+  {
+   "land": "België",
+   "a": "c205",
+   "b": "c210"
+  }
+ ],
+ "base": {
+  "land": "origineel",
+  "digest": "abad8b005362b95ea9d0c99efb00f48109ab57f1bb788bc1df4751ee10408807",
+  "checks": {
+   "c38": {
+    "club": "Aston Villa",
+    "plaats": 5,
+    "kas": 9625245,
+    "inschrijving": 817000,
+    "raming": 19590333,
+    "loonruimte": 15815194,
+    "toets": [],
+    "vergelijk": [],
+    "kas_na": 9510245,
+    "bedragen": [],
+    "open": []
+   },
+   "c41": {
+    "club": "Newcastle United",
+    "plaats": 6,
+    "kas": 11266603,
+    "inschrijving": 0,
+    "raming": 16166897,
+    "loonruimte": 15007700,
+    "toets": [],
+    "vergelijk": [],
+    "kas_na": 11172603,
+    "bedragen": [],
+    "open": []
+   },
+   "c137": {
+    "club": "Roma",
+    "plaats": 4,
+    "kas": 7453798,
+    "inschrijving": 817000,
+    "raming": 16572249,
+    "loonruimte": 13885536,
+    "toets": [],
+    "vergelijk": [],
+    "kas_na": 7307798,
+    "bedragen": [],
+    "open": []
+   },
+   "c136": {
+    "club": "Inter",
+    "plaats": 5,
+    "kas": 5322585,
+    "inschrijving": 0,
+    "raming": 18790317,
+    "loonruimte": 15522946,
+    "toets": [
+     [
+      "Antonio Ferrara",
+      "c145",
+      1317000,
+      "budget",
+      null
+     ],
+     [
+      "Antonio Ferrara",
+      "c145",
+      2599000,
+      "budget",
+      null
+     ],
+     [
+      "Gianluca Rinaldi",
+      "c143",
+      1826000,
+      "budget",
+      null
+     ],
+     [
+      "Harvey Dawson",
+      "c49",
+      1960000,
+      "wage",
+      null
+     ],
+     [
+      "Freddie Clarke",
+      "c49",
+      2903000,
+      "wage",
+      null
+     ],
+     [
+      "Jamie Roberts",
+      "c49",
+      1811000,
+      "budget",
+      null
+     ],
+     [
+      "Tommaso Bianchi",
+      "c138",
+      3206000,
+      "wage",
+      null
+     ],
+     [
+      "Reece Evans",
+      "c49",
+      1984000,
+      "budget",
+      null
+     ],
+     [
+      "Vanja Ristić",
+      "c39",
+      3432000,
+      "budget",
+      null
+     ],
+     [
+      "Craig Kerr",
+      "c79",
+      2783000,
+      "player",
+      null
+     ],
+     [
+      "Lucas Méndez",
+      "vrij",
+      0,
+      "budget",
+      null
+     ]
+    ],
+    "vergelijk": [],
+    "kas_na": 5322585,
+    "bedragen": [],
+    "open": []
+   },
+   "c102": {
+    "club": "FC Barcelona",
+    "plaats": 3,
+    "kas": 12387417,
+    "inschrijving": 817000,
+    "raming": 32302527,
+    "loonruimte": 28086338,
+    "toets": [],
+    "vergelijk": [],
+    "kas_na": 12386827,
+    "bedragen": [],
+    "open": []
+   },
+   "c108": {
+    "club": "Real Sociedad",
+    "plaats": 4,
+    "kas": 10408731,
+    "inschrijving": 0,
+    "raming": 11222067,
+    "loonruimte": 7035010,
+    "toets": [
+     [
+      "Carlos Gómez",
+      "c104",
+      8257000,
+      "wage",
+      null
+     ],
+     [
+      "Freddie Clarke",
+      "c49",
+      2903000,
+      "wage",
+      null
+     ],
+     [
+      "Gonzalo Hurtado",
+      "vrij",
+      0,
+      "wage",
+      null
+     ]
+    ],
+    "vergelijk": [],
+    "kas_na": 10408731,
+    "bedragen": [],
+    "open": []
+   },
+   "c69": {
+    "club": "Borussia Dortmund",
+    "plaats": 3,
+    "kas": 6264161,
+    "inschrijving": 817000,
+    "raming": 18547097,
+    "loonruimte": 15223136,
+    "toets": [],
+    "vergelijk": [],
+    "kas_na": 6264161,
+    "bedragen": [],
+    "open": []
+   },
+   "c74": {
+    "club": "Eintracht Frankfurt",
+    "plaats": 4,
+    "kas": 5711264,
+    "inschrijving": 0,
+    "raming": 10928284,
+    "loonruimte": 9133993,
+    "toets": [],
+    "vergelijk": [],
+    "kas_na": 5711264,
+    "bedragen": [],
+    "open": []
+   },
+   "c171": {
+    "club": "Marseille",
+    "plaats": 3,
+    "kas": 4193701,
+    "inschrijving": 817000,
+    "raming": 9828160,
+    "loonruimte": 7522474,
+    "toets": [],
+    "vergelijk": [],
+    "kas_na": 4193701,
+    "bedragen": [],
+    "open": []
+   },
+   "c173": {
+    "club": "Lyon",
+    "plaats": 4,
+    "kas": 3937861,
+    "inschrijving": 0,
+    "raming": 9211738,
+    "loonruimte": 8289046,
+    "toets": [],
+    "vergelijk": [],
+    "kas_na": 3914861,
+    "bedragen": [],
+    "open": []
+   },
+   "c6": {
+    "club": "FC Utrecht",
+    "plaats": 3,
+    "kas": 3103560,
+    "inschrijving": 817000,
+    "raming": 4528049,
+    "loonruimte": 2439202,
+    "toets": [],
+    "vergelijk": [],
+    "kas_na": 3082560,
+    "bedragen": [],
+    "open": []
+   },
+   "c7": {
+    "club": "sc Heerenveen",
+    "plaats": 4,
+    "kas": 2525474,
+    "inschrijving": 0,
+    "raming": 3454182,
+    "loonruimte": 2920147,
+    "toets": [],
+    "vergelijk": [],
+    "kas_na": 2525474,
+    "bedragen": [],
+    "open": []
+   },
+   "c238": {
+    "club": "Benfica",
+    "plaats": 2,
+    "kas": 6260240,
+    "inschrijving": 817000,
+    "raming": 12511409,
+    "loonruimte": 8771307,
+    "toets": [],
+    "vergelijk": [],
+    "kas_na": 6260240,
+    "bedragen": [],
+    "open": []
+   },
+   "c240": {
+    "club": "Porto",
+    "plaats": 3,
+    "kas": 9099508,
+    "inschrijving": 0,
+    "raming": 11031331,
+    "loonruimte": 9360714,
+    "toets": [],
+    "vergelijk": [],
+    "kas_na": 9099508,
+    "bedragen": [],
+    "open": []
+   },
+   "c205": {
+    "club": "Club Brugge",
+    "plaats": 2,
+    "kas": 3083167,
+    "inschrijving": 817000,
+    "raming": 9865509,
+    "loonruimte": 7617471,
+    "toets": [],
+    "vergelijk": [],
+    "kas_na": 3083167,
+    "bedragen": [],
+    "open": []
+   },
+   "c210": {
+    "club": "Sint-Truiden",
+    "plaats": 3,
+    "kas": 788898,
+    "inschrijving": 0,
+    "raming": 3139848,
+    "loonruimte": 2963566,
+    "toets": [
+     [
+      "Adrien Vincent",
+      "c57",
+      574000,
+      "door",
+      4150
+     ]
+    ],
+    "vergelijk": [],
+    "kas_na": 788898,
+    "bedragen": [],
+    "open": []
+   },
+   "gesprek": {
+    "rol": 5,
+    "duur": 2,
+    "vraag": 19900,
+    "minimum": 17771,
+    "premie": 21000,
+    "bod": 15200,
+    "grens": 19717,
+    "akkoord": false,
+    "tegenbod": 19900
+   }
+  }
+ },
+ "variants": [
+  {
+   "land": "Engeland",
+   "digest": "40239d8680debfe2d0a47f43b220d4dbe1ec2c6d61d9a5efd9639bac58021e53",
+   "checks": {
+    "c38": {
+     "club": "Aston Villa",
+     "plaats": 5,
+     "kas": 9625245,
+     "inschrijving": 0,
+     "raming": 18553337,
+     "loonruimte": 15683460,
+     "toets": [],
+     "vergelijk": [],
+     "kas_na": 9507245,
+     "bedragen": [],
+     "open": []
+    },
+    "c41": {
+     "club": "Newcastle United",
+     "plaats": 6,
+     "kas": 11266603,
+     "inschrijving": 817000,
+     "raming": 17175355,
+     "loonruimte": 15132644,
+     "toets": [],
+     "vergelijk": [],
+     "kas_na": 11172603,
+     "bedragen": [],
+     "open": []
+    },
+    "gesprek": {
+     "rol": 5,
+     "duur": 2,
+     "vraag": 19900,
+     "minimum": 17771,
+     "premie": 21000,
+     "bod": 15200,
+     "grens": 19717,
+     "akkoord": false,
+     "tegenbod": 19900
+    }
+   }
+  },
+  {
+   "land": "Italië",
+   "digest": "0483b4f17967619920586ef99e8b15ab16b02b9a4c8592861cd2773431a70e3d",
+   "checks": {
+    "c137": {
+     "club": "Roma",
+     "plaats": 4,
+     "kas": 7453798,
+     "inschrijving": 0,
+     "raming": 15590871,
+     "loonruimte": 13730903,
+     "toets": [],
+     "vergelijk": [],
+     "kas_na": 7411798,
+     "bedragen": [],
+     "open": []
+    },
+    "c136": {
+     "club": "Inter",
+     "plaats": 5,
+     "kas": 5322585,
+     "inschrijving": 817000,
+     "raming": 19804289,
+     "loonruimte": 15636631,
+     "toets": [
+      [
+       "Gianluca Rinaldi",
+       "c143",
+       1826000,
+       "budget",
+       null
+      ],
+      [
+       "Harvey Dawson",
+       "c49",
+       1960000,
+       "wage",
+       null
+      ],
+      [
+       "Freddie Clarke",
+       "c49",
+       2903000,
+       "wage",
+       null
+      ],
+      [
+       "Jamie Roberts",
+       "c49",
+       1811000,
+       "budget",
+       null
+      ],
+      [
+       "Tommaso Bianchi",
+       "c138",
+       3206000,
+       "wage",
+       null
+      ],
+      [
+       "Reece Evans",
+       "c49",
+       1984000,
+       "budget",
+       null
+      ],
+      [
+       "Vanja Ristić",
+       "c39",
+       3432000,
+       "budget",
+       null
+      ],
+      [
+       "Craig Kerr",
+       "c79",
+       2783000,
+       "player",
+       null
+      ],
+      [
+       "Lucas Méndez",
+       "vrij",
+       0,
+       "budget",
+       null
+      ]
+     ],
+     "vergelijk": [],
+     "kas_na": 5208585,
+     "bedragen": [],
+     "open": []
+    },
+    "gesprek": {
+     "rol": 5,
+     "duur": 2,
+     "vraag": 19900,
+     "minimum": 17771,
+     "premie": 21000,
+     "bod": 15200,
+     "grens": 19717,
+     "akkoord": false,
+     "tegenbod": 19900
+    }
+   }
+  },
+  {
+   "land": "Spanje",
+   "digest": "d86b0b0d4dd28ac994ed7c9e8e0a69b64ae770519cf2ef4c701375bf46ad87e5",
+   "checks": {
+    "c102": {
+     "club": "FC Barcelona",
+     "plaats": 3,
+     "kas": 12387417,
+     "inschrijving": 0,
+     "raming": 31206753,
+     "loonruimte": 27809696,
+     "toets": [],
+     "vergelijk": [],
+     "kas_na": 12386827,
+     "bedragen": [],
+     "open": []
+    },
+    "c108": {
+     "club": "Real Sociedad",
+     "plaats": 4,
+     "kas": 10408731,
+     "inschrijving": 817000,
+     "raming": 12213653,
+     "loonruimte": 7095910,
+     "toets": [
+      [
+       "Carlos Gómez",
+       "c104",
+       8257000,
+       "door",
+       19200
+      ],
+      [
+       "Freddie Clarke",
+       "c49",
+       2903000,
+       "wage",
+       null
+      ],
+      [
+       "Vanja Ristić",
+       "c39",
+       3432000,
+       "wage",
+       null
+      ],
+      [
+       "Gonzalo Hurtado",
+       "vrij",
+       0,
+       "wage",
+       null
+      ]
+     ],
+     "vergelijk": [
+      {
+       "koop": [],
+       "huur": [
+        [
+         "Reece Palmer",
+         1.62859
+        ]
+       ]
+      }
+     ],
+     "kas_na": 7411731,
+     "bedragen": [
+      [
+       2,
+       0,
+       "p1kckqor-2",
+       "Reece Palmer",
+       "c42",
+       "c108",
+       2997,
+       "Huur",
+       86
+      ]
+     ],
+     "open": []
+    },
+    "gesprek": {
+     "rol": 4,
+     "duur": 2,
+     "vraag": 19200,
+     "minimum": 17037,
+     "premie": 21000,
+     "bod": 14800,
+     "grens": 19319,
+     "akkoord": false,
+     "tegenbod": 19200
+    }
+   }
+  },
+  {
+   "land": "Duitsland",
+   "digest": "5e9469fc040b607af4f89240c1c6446f7ec371493df6b5b7b4ed30f61cbcb946",
+   "checks": {
+    "c69": {
+     "club": "Borussia Dortmund",
+     "plaats": 3,
+     "kas": 6264161,
+     "inschrijving": 0,
+     "raming": 17512845,
+     "loonruimte": 14999131,
+     "toets": [],
+     "vergelijk": [],
+     "kas_na": 6264161,
+     "bedragen": [],
+     "open": []
+    },
+    "c74": {
+     "club": "Eintracht Frankfurt",
+     "plaats": 4,
+     "kas": 5711264,
+     "inschrijving": 817000,
+     "raming": 11922955,
+     "loonruimte": 9284430,
+     "toets": [],
+     "vergelijk": [],
+     "kas_na": 5711264,
+     "bedragen": [],
+     "open": []
+    },
+    "gesprek": {
+     "rol": 5,
+     "duur": 2,
+     "vraag": 19900,
+     "minimum": 17771,
+     "premie": 21000,
+     "bod": 15200,
+     "grens": 19717,
+     "akkoord": false,
+     "tegenbod": 19900
+    }
+   }
+  },
+  {
+   "land": "Frankrijk",
+   "digest": "80f82fe006fb6bdf693522bef60e6591979254b42d775ae519aed9e825f4a31f",
+   "checks": {
+    "c171": {
+     "club": "Marseille",
+     "plaats": 3,
+     "kas": 4193701,
+     "inschrijving": 0,
+     "raming": 8910968,
+     "loonruimte": 7332828,
+     "toets": [],
+     "vergelijk": [],
+     "kas_na": 4193701,
+     "bedragen": [],
+     "open": []
+    },
+    "c173": {
+     "club": "Lyon",
+     "plaats": 4,
+     "kas": 3937861,
+     "inschrijving": 817000,
+     "raming": 10111954,
+     "loonruimte": 8459407,
+     "toets": [],
+     "vergelijk": [],
+     "kas_na": 3915861,
+     "bedragen": [],
+     "open": []
+    },
+    "gesprek": {
+     "rol": 5,
+     "duur": 2,
+     "vraag": 19900,
+     "minimum": 17771,
+     "premie": 21000,
+     "bod": 15200,
+     "grens": 19717,
+     "akkoord": false,
+     "tegenbod": 19900
+    }
+   }
+  },
+  {
+   "land": "Nederland",
+   "digest": "d6998d1551e4f811564a69ccea1737b0a7e546cc6482aa318df57ec3a34f642b",
+   "checks": {
+    "c6": {
+     "club": "FC Utrecht",
+     "plaats": 3,
+     "kas": 3103560,
+     "inschrijving": 0,
+     "raming": 3680651,
+     "loonruimte": 2378825,
+     "toets": [],
+     "vergelijk": [],
+     "kas_na": 3103560,
+     "bedragen": [],
+     "open": []
+    },
+    "c7": {
+     "club": "sc Heerenveen",
+     "plaats": 4,
+     "kas": 2525474,
+     "inschrijving": 817000,
+     "raming": 4304350,
+     "loonruimte": 3097653,
+     "toets": [
+      [
+       "Jonas Mertens",
+       "c210",
+       1074000,
+       "door",
+       3500
+      ],
+      [
+       "Jonas Mertens",
+       "c210",
+       555000,
+       "door",
+       3500
+      ]
+     ],
+     "vergelijk": [],
+     "kas_na": 2525474,
+     "bedragen": [],
+     "open": []
+    },
+    "gesprek": {
+     "rol": 5,
+     "duur": 2,
+     "vraag": 19900,
+     "minimum": 17771,
+     "premie": 21000,
+     "bod": 15200,
+     "grens": 19717,
+     "akkoord": false,
+     "tegenbod": 19900
+    }
+   }
+  },
+  {
+   "land": "Portugal",
+   "digest": "46d639320ed8c6ec8baf4bd5562a3edcc56b6f1ea094026ed1e61e214c860c6c",
+   "checks": {
+    "c238": {
+     "club": "Benfica",
+     "plaats": 2,
+     "kas": 6260240,
+     "inschrijving": 0,
+     "raming": 11488332,
+     "loonruimte": 8584233,
+     "toets": [],
+     "vergelijk": [],
+     "kas_na": 6260240,
+     "bedragen": [],
+     "open": []
+    },
+    "c240": {
+     "club": "Porto",
+     "plaats": 3,
+     "kas": 9099508,
+     "inschrijving": 817000,
+     "raming": 12019338,
+     "loonruimte": 9674479,
+     "toets": [],
+     "vergelijk": [],
+     "kas_na": 9099508,
+     "bedragen": [],
+     "open": []
+    },
+    "gesprek": {
+     "rol": 5,
+     "duur": 2,
+     "vraag": 19900,
+     "minimum": 17771,
+     "premie": 21000,
+     "bod": 15200,
+     "grens": 19717,
+     "akkoord": false,
+     "tegenbod": 19900
+    }
+   }
+  },
+  {
+   "land": "België",
+   "digest": "d415165c278b90e74741fcdc02ccd60b30cd4392bcfffc75d02999139f265bfa",
+   "checks": {
+    "c205": {
+     "club": "Club Brugge",
+     "plaats": 2,
+     "kas": 3083167,
+     "inschrijving": 0,
+     "raming": 8952706,
+     "loonruimte": 7328535,
+     "toets": [],
+     "vergelijk": [],
+     "kas_na": 3083167,
+     "bedragen": [],
+     "open": []
+    },
+    "c210": {
+     "club": "Sint-Truiden",
+     "plaats": 3,
+     "kas": 788898,
+     "inschrijving": 817000,
+     "raming": 4000883,
+     "loonruimte": 3150228,
+     "toets": [],
+     "vergelijk": [],
+     "kas_na": 788898,
+     "bedragen": [],
+     "open": []
+    },
+    "gesprek": {
+     "rol": 5,
+     "duur": 2,
+     "vraag": 19900,
+     "minimum": 17771,
+     "premie": 21000,
+     "bod": 15200,
+     "grens": 19717,
+     "akkoord": false,
+     "tegenbod": 19900
+    }
+   }
+  }
+ ],
+ "controls": [
+  "abad8b005362b95ea9d0c99efb00f48109ab57f1bb788bc1df4751ee10408807",
+  "d86b0b0d4dd28ac994ed7c9e8e0a69b64ae770519cf2ef4c701375bf46ad87e5"
+ ]
+}

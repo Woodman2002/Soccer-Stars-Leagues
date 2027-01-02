@@ -7,17 +7,31 @@ const {hash,clamp}=modCoreRandom;
 const {note}=modWorldMarket;
 
 const {budgetForecast}=modWorldFinance;
-const {ranking,tickets}=modWorldCompetitions;
 const {disqualified}=modWorldLicence;
 const {random}=modCoreRandom;
+// The board assesses the same provisional field that the season close
+// will allocate. A previous licence ruling may have expired, and an
+// association may have to release a seat to another country.
+function europe49(w,t){
+ const K=modWorldCompetitions;
+ if(Object.keys(K.initialCo).every(c=>w.pyramid[c])){
+  const field=w.nextEntries41||K.qualifying28(w);
+  return field.some(ids=>ids.includes(t.id));
+ }
+ // A partially recorded older table only supports a domestic projection.
+ const rank=K.ranking(w).findIndex(r=>r.country===t.country);
+ if(rank<0)return false;
+ const ids=K.europeanOrder44(w.pyramid[t.country]);
+ const {order,cup}=K.europeanCandidates44(w,t.country,ids,w.winners[t.country]);
+ return K.tickets(order,rank,cup).some(ids=>ids.includes(t.id));
+}
 function projected(w,t){
  const ids=w.pyramid[t.country]?.[t.division],place=ids?.indexOf(t.id)+1;
  const match=w.fixtures.find(f=>f.type==='playoff'&&[f.h,f.a].includes(t.id));
  const contested=t.division<3||w.pyramid[t.country]?.[4]?.length>=2;
  const up=t.division>0&&(t.division<4||contested)&&(place===1||match?.a===t.id&&match.winner===t.id);
  const down=t.division<4&&contested&&(place===8||match?.h===t.id&&match.winner===match.a);
- const eligible=id=>w.teams[id]&&!disqualified(w.teams[id]),cup=w.winners[t.country];
- const europe=!!ids&&tickets(w.pyramid[t.country].flat().filter(eligible),ranking(w).findIndex(x=>x.country===t.country),eligible(cup)?cup:null).flat().includes(t.id);
+ const europe=!!ids&&!w.custom&&europe49(w,t);
  return {up,down,europe};
 }
 // This draw is local to the club and year. The full career still consumes
@@ -60,7 +74,7 @@ function fixedGoal45(w,t,division=t?.division){
  const label={up:division===4?'Stroom door naar divisie 4':'Promoveer rechtstreeks of via de play-offs',
   stay:'Handhaaf je in deze divisie',points:'Haal '+n+' competitiepunten',europe:'Plaats je voor Europees voetbal',
   rank:n===1?'Word kampioen':'Eindig in de top '+n};
- return {type:g.type,target:n,label:label[g.type]};
+ return {type:g.type,target:n,label:label[g.type],...(g.revision49?{revision49:g.revision49}:{})};
 }
 function currentGoal45(w,t,division){
  return fixedGoal45(w,t,division)??(t?.assignment?.year===w.year?t.assignment.goals?.[0]:null);
@@ -121,7 +135,14 @@ function clubObjective(w){
   if(['gain','build','sales','retain','role','paycut'].includes(g.type))for(let i=pool.length-1;i>=0;i--)if(['gain','build','sales','retain','role','paycut'].includes(pool[i].type))pool.splice(i,1);
  }
  let plan=old?.year===w.year-1?old.goals?.find(g=>g.until>w.year-1&&!g.completed):null;
- if(!plan&&!wait&&place>=3&&place<=6&&r()<.55&&!['up','europe'].includes(primary.type))plan={...goal(t.division?'up':'europe',t.division?'Promoveer naar divisie '+t.division:'Plaats je voor Europa'),until:w.year+2,base:t.division,weight:2};
+ // The club keeps the mandate if the chair changes. A different division
+ // ends this plan, independently of any new mandate in that division.
+ const closedPlan49=plan&&plan.base!==t.division?{
+  label:plan.label,until:plan.until,since:plan.since,
+  reason:t.division>plan.base?'Beëindigd na degradatie':'Beëindigd na promotie'
+ }:null;
+ if(closedPlan49)plan=null;
+ if(!plan&&!wait&&place>=3&&place<=6&&r()<.55&&!['up','europe'].includes(primary.type))plan={...goal(t.division?'up':'europe',t.division?'Promoveer naar divisie '+t.division:'Plaats je voor Europa'),until:w.year+2,base:t.division,weight:2,since:w.year,chair:t.board20?.name};
  if(plan&&plan.base===t.division&&(!fixed||fixed.type!==plan.type)){
   if(goals[0].type===plan.type)goals[0]=goal('rank',top===1?'Word kampioen':'Eindig in de top '+top,top),goals[0].weight=3;
   goals.push(plan);
@@ -134,13 +155,34 @@ function clubObjective(w){
   else if(old.type==='balance'&&old.target>0)goals.push({...goal('reserve','Behoud je kasreserve',old.target),weight:1});
  }
  if(fixed)goals[0]={...fixed,weight:3};
- return t.assignment={year:w.year,goals,place,q,opening:t.opening??t.cash,count:old?.year===w.year&&old.type==='youth'?old.count:0};
+ return t.assignment={year:w.year,goals,place,q,...(closedPlan49?{closedPlan49}:{}),opening:t.opening??t.cash,count:old?.year===w.year&&old.type==='youth'?old.count:0};
 }
-function boardReport(w){
+// Full match reports identify both coaches. Owner decisions also keep
+// a compact identity when a detailed match sheet was not available.
+function trainer45(f,club){
+ const side=f.h===club?0:f.a===club?1:-1;
+ if(side>=0)return f.trainers22?.[club]??f.summary23?.[0]?.[side]?.[0]
+}
+function started45(w,t){
+ const contract=t.boss20?.id==='me'?w.private21?.contract:t.boss20?.deal21;
+ return Math.max(contract?.club===t.id&&contract.start===w.year?contract.startDay34||0:0,
+  t.coachAppointment?.year===w.year?t.coachAppointment.day||0:0)
+}
+function boardReport(w,negotiation){
  const t=w.teams[w.club],plan=clubObjective(w),rows=standings(w,t.country,t.division),rank=rows.findIndex(x=>x.id===t.id)+1;
  const games=w.fixtures.filter(f=>f.sc&&!f.withdrawn22&&[f.h,f.a].includes(t.id)).sort((a,b)=>a.day-b.day),league=games.filter(f=>f.type==='league'||f.type==='wait'&&f.pool21);
  const played=league.length,pts=f=>modWorldCompetitions.points44(f,Number(f.a===t.id));
- const points=league.slice(-4).map(pts),forecast=budgetForecast(w,t),move=projected(w,t);
+ // The club retains the points and objectives. A predecessor's spell or
+ // owner-controlled game is not a new coach's recent form.
+ const boss=t.boss20?.id,since=started45(w,t);
+ const own=league.filter(f=>{
+  const id=trainer45(f,t.id);
+  return f.day>=since&&(!boss||!id||id===boss)&&!(f.human22===t.id&&boss!=='me');
+ });
+ const managed=own.length,recent=own.slice(-4),points=recent.map(pts),forecast=budgetForecast(w,t),move=projected(w,t);
+ const meeting=t.division===4?null:[4,8,12,14].find(n=>played<n);
+ const nextReview=meeting?w.fixtures.filter(f=>f.type==='league'&&!f.withdrawn22&&!f.sc&&[f.h,f.a].includes(t.id))
+  .sort((a,b)=>a.day-b.day)[meeting-played-1]?.day:null;
  const values={rank:played?rank:0,up:+move.up,stay:+(w.day>=161&&!move.down&&!!w.pyramid[t.country]&&(rank!==7||games.some(f=>f.type==='playoff')||t.division===3&&w.pyramid[t.country][4].length<2)),europe:+move.europe,
  points:rows[rank-1]?.pts||0,wins:league.filter(f=>pts(f)===3).length,home:league.filter(f=>f.h===t.id).reduce((s,f)=>s+pts(f),0),
  clean:league.filter(f=>!f.forfeit14&&!f.sc[Number(f.h===t.id)]).length,cup:games.filter(f=>f.type==='cup'&&f.winner===t.id).length,
@@ -152,18 +194,36 @@ function boardReport(w){
   const final=w.finished&&(!g.until||g.until<=w.year||met);
   return {...g,value,met,final};
  });
- const patience=t.board20?.patience??.5,progress=Math.min(1,played/6);
- const results=t.division===4?0:Math.round(clamp((plan.place-rank)*4.5,-25,23)*progress);
- const form=points.length?Math.round((points.reduce((s,n)=>s+n,0)/points.length-(1.4+(4.5-plan.place)*.17))*Math.min(5,played)):0;
- const objectives=goals.reduce((sum,g)=>sum+g.weight*(g.final?g.met?5:-4:g.met&&(!g.until||w.day>=162)&&played>=4?1:0),0);
+ const patience=t.board20?.patience??.5,progress=Math.min(1,managed/6);
+ const results=t.division===4||!managed?0:Math.round(clamp((plan.place-rank)*4.5,-25,23)*progress);
+ // Use the immutable matchday comparison already used for appointments
+ // and dismissals. Map the signed performance difference to the point
+ // range (a win and a loss are three points apart). Old results lacking
+ // the teams retain the original scale.
+ const observations=w.track32?.y===w.year?w.track32.form?.[boss]:null;
+ const sample=recent.map(f=>observations?.find(r=>r[0]===f.day&&r[1]===t.id&&r[2]===hall32.key(f)&&r[9]===(f.h===t.id?f.a:f.h)));
+ const measured=sample.filter(r=>Number.isFinite(r?.[5])).length;
+ const fallback=1.4+(4.5-plan.place)*.17;
+ const balance=points.reduce((sum,n,i)=>sum+(Number.isFinite(sample[i]?.[5])?1.5*sample[i][5]/100:n-fallback),0);
+ const formValue=total=>points.length?Math.round(total/points.length*Math.min(5,managed))||0:0;
+ const form=formValue(balance);
+ const objectives=goals.reduce((sum,g)=>sum+g.weight*(g.final?g.met?5:-4:g.met&&(!g.until||w.day>=162)&&managed>=4?1:0),0);
  // Treat an uncovered payment as pressure on confidence. A temporary
  // overdraft that is already covered is not a breach of trust.
- const pressure=played&&!w.custom?Math.round(-6*modWorldFinance.strain44(w,t))||0:0;
- const relations=played?Math.round(clamp(((t.support20??50)-50)*.14-t.roster.filter(p=>p.mood17?.state>=2).length*.9+(patience-.5)*Math.max(0,-results)*.38+(!w.history[0]?.unemployed20&&w.history[0]?.club===w.club?((w.history[0].board?.trust||50)-50)*.08:0),-12,9)):0;
- const agreements=played?Math.round((w.private21?.trust[t.id]||0)*progress):0;
- const trust=clamp(50+results+form+objectives+pressure+relations+agreements,5,99);
+ const pressure=managed&&!w.custom?Math.round(-6*modWorldFinance.strain44(w,t))||0:0;
+ const relations=managed?Math.round(clamp(((t.support20??50)-50)*.14-t.roster.filter(p=>p.mood17?.state>=2).length*.9+(patience-.5)*Math.max(0,-results)*.38+(!w.history[0]?.unemployed20&&w.history[0]?.club===w.club?((w.history[0].board?.trust||50)-50)*.08:0),-12,9)):0;
+ const agreements=managed?Math.round((w.private21?.trust[t.id]||0)*progress):0;
+ const confidence=recentForm=>clamp(50+results+recentForm+objectives+pressure+relations+agreements,5,99);
+ const trust=confidence(form);
+ if(negotiation){
+  // The full recent trend still matters to the board's willingness to
+  // renew. Price those same observations only via suitability. Older
+  // match sheets without a rating retain the original points fallback.
+  const unmeasured=points.reduce((sum,n,i)=>sum+(Number.isFinite(sample[i]?.[5])?0:n-fallback),0);
+  negotiation.payTrust=confidence(formValue(unmeasured));
+ }
  const {cost,reason}=buildingProposal(w,t,'academy');
- return {trust,agreements,relations,rank,played,points,patience,cost,reason,goals,results,form,objectives,pressure,move,plan};
+ return {trust,agreements,relations,rank,played,points,managed,measured,meeting,nextReview,patience,cost,reason,goals,results,form,objectives,pressure,move,plan};
 }
 function objectiveProgress(w){return boardReport(w).goals[0]}
 function investAcademy(w){
@@ -173,11 +233,12 @@ function investAcademy(w){
  note(w,'Uitbouw jeugdopleiding gestart');return true;
 }
 function boardMeeting(w){
+ if(w.owner21?.active===w.club)return;
  const b=boardReport(w),t=w.teams[w.club];if(![4,8,12,14].includes(b.played))return;
  const key=w.year+'/'+b.played;if(t.boardMeeting===key)return;
  t.boardMeeting=key;modWorldDeals.checkChair21(w,b);const msg=b.trust<50?'Het bestuur vraagt sportief herstel':b.trust>=75?'Het bestuur spreekt steun uit':'Het bestuur handhaaft de seizoensdoelstelling';
- t.review={year:w.year,day:w.day,trust:b.trust,rank:b.rank,msg};note(w,msg+' · plaats '+b.rank+' · '+b.goals[0].label);
+ t.review={year:w.year,day:w.day,aug16:!!w.aug16,chair:t.board20?.name,goal:b.goals[0].label,managed:b.managed,trust:b.trust,rank:b.rank,msg};note(w,msg+' · plaats '+b.rank+' · '+b.goals[0].label);
 }
 
-return {openGoals45,fixedGoal45,currentGoal45,higherRank45,earnedGoal45,projected,boardMeeting,boardReport,clubObjective,investAcademy,objectiveProgress};
+return {trainer45,started45,openGoals45,fixedGoal45,currentGoal45,higherRank45,earnedGoal45,projected,boardMeeting,boardReport,clubObjective,investAcademy,objectiveProgress};
 })();

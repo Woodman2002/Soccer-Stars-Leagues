@@ -1,5 +1,6 @@
 """Onderbreek een update in een eigen browserprofiel met een oudere ZIP."""
 import argparse
+from hashlib import sha256
 from functools import partial
 from http.server import ThreadingHTTPServer
 import json
@@ -10,7 +11,8 @@ from threading import Thread
 from zipfile import ZipFile
 from playwright.sync_api import sync_playwright,expect
 from browser import Handler, DIST, ZIP
-from coach_upgrade import click, seed_next_draw
+from coach_upgrade import click, export, seed_next_draw
+from clubgeluid38 import check_audio
 
 
 class UpdateServer(Handler):
@@ -18,10 +20,18 @@ class UpdateServer(Handler):
     failures = 0
 
     def do_GET(self):
-        if self.path.split('?')[0] == '/world/game-worker.js' and self.mode in ('missing','broken'):
+        if self.path.split('?')[0] == '/world/game-worker.js' and self.mode in ('missing','broken','corrupt'):
             UpdateServer.failures += 1
             if self.mode == 'missing':
                 self.send_error(404)
+            elif self.mode=='corrupt':
+                data=bytearray((Path(self.directory)/'world/game-worker.js').read_bytes())
+                data[len(data)//2]^=1
+                self.send_response(200)
+                self.send_header('Content-type','text/javascript')
+                self.send_header('Content-length',str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
             else:
                 self.send_response(200)
                 self.send_header('Content-type','text/javascript')
@@ -85,8 +95,11 @@ def run(browser, url, current, directory):
     expect(old.locator('.bottomnote')).to_contain_text(label)
     with ZipFile(current) as new:
         new.extractall(directory)
+        expected=[list(sha256(new.read(n)).digest()) for n in
+                  ('index.html','ui/game.js','world/game-worker.js','world/game-round.js')]
+        assert initial[1]!=expected, 'Geef een eerdere bouw op die andere spelbestanden bevat.'
     cdp=context.new_cdp_session(old)
-    for mode in ('missing','broken','full'):
+    for mode in ('missing','broken','corrupt','full'):
         UpdateServer.mode,UpdateServer.failures=mode,0
         if mode=='full':
             cdp.send('Storage.overrideQuotaForOrigin',{'origin':url,'quotaSize':1})
@@ -109,6 +122,8 @@ def run(browser, url, current, directory):
         click(old,'close')
         assert old.reload().from_service_worker
         if mode=='full':
+            before=export(p,directory/'oude-stand.json.gz')
+            assert before['perHalf']==6
             UpdateServer.mode='normal'
         context.set_offline(False)
     result=old.evaluate(UPDATE)
@@ -116,16 +131,35 @@ def run(browser, url, current, directory):
     expect(old.locator('.bottomnote')).to_contain_text(label)
     old.close()
     p.bring_to_front()
-    p.locator('header.mast [data-act=home]').click()
-    expect(p.locator('.bottomnote')).not_to_contain_text(label,timeout=90000)
+    # Two test builds may both say 3.0. Wait for the update's own navigation
+    # and compare the cached bytes to the supplied ZIP, even for equal labels.
+    with p.expect_event('framenavigated',predicate=lambda f:f==p.main_frame,timeout=90000):
+        p.locator('header.mast [data-act=home]').click()
     expect(p.locator('#offline')).to_contain_text('Gereed voor offline spelen',timeout=90000)
     context.set_offline(True)
     assert p.reload().from_service_worker
-    assert p.evaluate(CHECK)[0]!=initial[0]
+    key,hashes=p.evaluate(CHECK)
+    assert key!=initial[0] and hashes==expected
+    if current.resolve()==ZIP.resolve():
+        version=(Path(__file__).resolve().parents[1]/'VERSION').read_text().strip()
+        expect(p.locator('.bottomnote')).to_contain_text(version+' · ')
     print('Offline hervatting',label,'→',p.locator('.bottomnote').inner_text())
+    expect(p.locator('#sslSongs')).to_contain_text('downloaden',timeout=30000)
     p.locator('.hero31 [data-act^="load:"]').first.click()
+    after=export(p,directory/'nieuwe-stand.json.gz')
+    for key in ('id','day','year','seed','perHalf','fixtures'):
+        assert before[key]==after[key],key
     click(p,'rulesworld')
     expect(p.locator('#careerlength')).to_have_value('6')
+    click(p,'close')
+    p.locator('header.mast [data-act=home]').click()
+    context.set_offline(False)
+    p.locator('#sslSongs').click()
+    expect(p.locator('#sslSongs')).to_contain_text('beschikbaar',timeout=120000)
+    context.set_offline(True)
+    assert p.reload().from_service_worker
+    expect(p.locator('#sslSongs')).to_contain_text('beschikbaar',timeout=30000)
+    check_audio(p,current)
     context.close()
 
 

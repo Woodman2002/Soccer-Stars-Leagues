@@ -19,6 +19,9 @@ function issue11(w,t,confirm=false){
  if(!terms.affordable||confirm!==JSON.stringify([t.id,w.year,w.day,terms]))return null;
  if(!ownerEntry21(w,t,-cost,'Emissie '+qty+'%'))return null;
  const z=owner21(w),a=z.portfolio[t.id]??={since:w.year,pct:0,old:t.owner20};
+ // The two outside shareholders are diluted together. Keep the
+ // percentage sum integral even when both hold a fractional claim.
+ if(v.fund)z.fund49[t.id].pct=Math.round(v.fund*(100-pct)/(100-held));
  a.pct=pct;a.since=w.year;a.day=w.day;delete z.offers[t.id];chair21(w,t);
  modWorldFinance.accrue10(w,t);
  post20(t,'ownerCapital21',cost);clearArrears11(w,t);
@@ -27,11 +30,15 @@ function issue11(w,t,confirm=false){
  news20(w,'Toezicht',t.name+' haalt '+modWorldMarket.cash(cost)+' op via een aandelenuitgifte. Het herstel wordt opnieuw beoordeeld.',t.id);
  return terms;
 }
-function shareQuote22(w,t,qty){
- const v=ownerValue21(w,t),board=t.board20,control=qty+v.held>50&&v.held<=50;
+function sharePrice49(v,board,qty,held){
+ const control=qty+held>50&&held<=50;
  const concession=control?Math.max(0,.14+.32*board.tradition+.13*board.ambition-.2*v.pressure):0;
  // The premium is for control of the club, even if a single share tips the balance.
- const ask=Math.ceil(v.value*(qty/100*v.premium+concession));
+ return Math.ceil(v.value*(qty/100*v.premium+concession));
+}
+function shareQuote22(w,t,qty){
+ const v=ownerValue21(w,t),control=qty+v.held>50&&v.held<=50;
+ const ask=sharePrice49(v,t.board20,qty,v.held);
  const investor=modWorldCoachFinance.investors(w,t,v);
  const sale=Number.isSafeInteger(qty)&&qty>0&&qty<=investor.max?modWorldFinance.round9(investor.per*qty):0;
  return {control,ask,sale,investor}
@@ -56,16 +63,29 @@ function ownerEntry21(w,t,amount,what){
  owner21(w).book.unshift({year:w.year,day:w.day,id:t.id,amount,what});return true;
 }
 function chair21(w,t){
- const z=owner21(w),a=z.portfolio[t.id];
+ const z=owner21(w),a=z.portfolio[t.id],base=world42(w);
+ // Only a change of desk ends the seller's quoted prices. A continuing
+ // trainer keeps authority. Leave invitations without a price and actual
+ // bids alone. On acquisition, do not revive a former owner's private offer.
+ const trainer=!base.unemployed20&&base.club===t.id&&t.licence?.action!=='bankrupt';
+ if((a.pct>50)!==(z.active===t.id)&&!trainer){
+  modWorldLoans.closeRentDesk49(base,t);
+  for(const [id,row] of Object.entries(base.saleListings||{})){
+   if(row?.owner!==t.id)continue;
+   const player=t.roster.find(p=>p.id===id);
+   if(a.pct<=50||!player||modWorldPrices.publicAsk42(base,t,player)==null)delete base.saleListings[id];
+  }
+ }
  if(a.pct>50){
   const acquired=z.active!==t.id;
   z.active=t.id;
-  if(acquired)talent29.takeScouts42(w,t);
+  if(acquired){talent29.takeScouts42(w,t);delete t.agentReply49}
   t.owner20=a.pct===100?'Privébezit · jij':'Consortium · jij hebt de meerderheid';
   t.policy21??={style:t.style,vision:'Balans',goal:'Opbouwen',transfer:null,cap:null,relation:50};
  }else{
   if(z.active===t.id){
-   if(w.unemployed20||w.club!==t.id)talent29.leaveScouts42(w,t);
+   talent29.handover31(w,t);
+   if(w.unemployed20||w.club!==t.id){talent29.leaveScouts42(w,t);delete t.playerTalk34}
    z.active=null;delete t.policy21;delete t.desk42;delete t.offers22
   }
   t.owner20=a.old;
@@ -111,7 +131,7 @@ function sellControl42(w,t,expected){
  return 'Je hele belang is verkocht voor '+modWorldMarket.cash(q.sale)+'.';
 }
 function tradeOwner21(w,t,qty,bid){
- if(!t||w.teams[t.id]!==t||w.custom||!Number.isInteger(qty)||!qty)return 'Kies een heel percentage.';
+ if(!t||w.teams[t.id]!==t||w.custom||w.finished||t.insolvent22||!Number.isInteger(qty)||!qty)return 'Kies een heel percentage.';
  const v=ownerValue21(w,t),held=v.held,stake=held+qty;
  if(stake<0||stake>100)return 'Controleer je belang.';
  if(qty<0){
@@ -128,7 +148,7 @@ function tradeOwner21(w,t,qty,bid){
  if(stake>50&&w.owner21?.active&&w.owner21.active!==t.id)return 'Eén controlerend belang tegelijk. Verkoop eerst je meerderheid elders.';
  if(stake>50&&t.licence?.action==='bankrupt')return 'Wacht op de afronding van de doorstart.';
  if(!Number.isSafeInteger(bid)||bid<1)return 'Bied in hele duizenden euro’s.';
- const {ask:price,investor}=shareQuote22(w,t,qty);
+ const {ask:price}=shareQuote22(w,t,qty);
  if(bid<price){
   const z=owner21(w);
   const n=z.offers[t.id]?.year===w.year?z.offers[t.id].n+1:1;
@@ -136,8 +156,10 @@ function tradeOwner21(w,t,qty,bid){
   if(n>=3||bid<.55*price){z.refused[t.id]=w.year;return 'Het bod lag te laag. De eigenaar breekt de gesprekken af voor dit seizoen.'}
   return 'Tegenvoorstel voor '+qty+'% van de aandelen · '+modWorldMarket.cash(price)+'.';
  }
- if(!modWorldCoachFinance.transfer(w,t,bid,investor.cash,
+ const parts=sellers49(v,qty,bid);
+ if(!settleFund49(w,t,parts.toLocal,parts.toFund,
     ()=>ownerEntry21(w,t,-bid,'Aankoop '+qty+'%')))return 'De koopsom kan niet uit het beschikbare vermogen worden betaald.';
+ releaseFund49(w,t,parts.fund);
  const z=w.owner21;
  if(stake>50){if(w.jobOffer?.id===t.id)delete w.jobOffer;for(const x of w.applications||[])if(x.id===t.id&&x.state==='In behandeling')x.state='Teruggetrokken'}
  const a=z.portfolio[t.id]??={since:w.year,pct:0,old:t.owner20};
@@ -148,14 +170,17 @@ function tradeOwner21(w,t,qty,bid){
 function dividendLimit42(w,t){
  const b=t.ledger;
  if(!b||b.year!==w.year-1||w.finished||w.custom||t.insolvent22||t.pending22||t.owner20==='Ledenvereniging'||
-    t.salaryDue22||t.playerDue11||t.watch11?.level>=3||t.dividend21===w.year||t.licence?.years||t.cash<=0||t.debt20>0)return 0;
+    t.salaryDue22||t.playerDue11||modWorldLicence.restricted49(t,w.year)||t.dividend21===w.year||t.cash<=0||t.debt20>0)return 0;
  // Deposits, principal and advance tickets are not distributable profit.
  const profit=b.balance9?.profit??((b.net||0)-(b.ownerCapital21||0)-(b.takeover20||0)-(b.investor||0)-(b.rescue||0)-Math.max(0,b.principal20||0)-(b.liquidation||0));
  if(!(profit>0))return 0;
  const v=ownerValue21(w,t),plan=modWorldFinance.budgetForecast(w,t);
  const liabilities=Math.max(v.due,modWorldFinance.dueNow42(w,t));
- const room=Math.min(t.cash-liabilities,plan.prudent29)-plan.payroll*.5-plan.maintenance;
- return Math.max(0,Math.floor(Math.min(profit,room)));
+ // Cash and bills are kept in euros. Subtract in the same unit before
+ // taking whole thousands. Half of an odd payroll still reserves 50 cents.
+ const euros=n=>Math.round(n*1000);
+ const room=Math.min(euros(t.cash)-euros(liabilities),euros(plan.prudent29))-euros(plan.payroll)/2-euros(plan.maintenance);
+ return Math.max(0,Math.floor(Math.min(profit,room/1000)));
 }
 function ownerDividend21(w,t){
  const a=w.owner21?.portfolio?.[t.id];
@@ -170,10 +195,10 @@ function distribution42(w,t){
 }
 function payDividend42(w,t,payout){
  const pct=pct21(w,t.id),share=modWorldFinance.round9(payout*pct/100);
- const cash=w.owner21?.investors34?.[t.id]??0;
- const other=modWorldCoachFinance.balance44(payout,-share);
+ const fund=modWorldFinance.round9(payout*fundStake49(w,t.id)/100);
+ const other=modWorldCoachFinance.balance44(payout,-modWorldFinance.round9(share+fund));
  const left=modWorldCoachFinance.balance44(modWorldFinance.round9(t.cash),-payout);
- if(other==null||left==null||!modWorldCoachFinance.transfer(w,t,other,cash,
+ if(other==null||left==null||!settleFund49(w,t,other,fund,
     ()=>!share||ownerEntry21(w,t,share,'Dividend')))return false;
  post20(t,'dividend21',-payout);t.cash=left;t.dividend21=w.year;
  return true;
@@ -185,34 +210,43 @@ function shareholderDay42(w,t){
  if(!payout||!payDividend42(w,t,payout))return;
  // Some holders retain their share of the distribution for this club;
  // others commit it to acquiring a new interest. Never pledge it twice.
- const others=modWorldFinance.round9(payout-modWorldFinance.round9(payout*(a?.pct||0)/100));
+ const others=modWorldFinance.round9(payout-modWorldFinance.round9(payout*((a?.pct||0)+fundStake49(w,t.id))/100));
  modWorldCoachFinance.allot42(w,t,modWorldFinance.round9(others*(1-t.board20.investment)));
 }
 function invest42(w,t,n,external=false){
- if(!t||w.teams[t.id]!==t||t.insolvent22||w.custom||!Number.isSafeInteger(n)||n<=0)return false;
+ // Voluntary injections accept whole euros. The automatic investment
+ // process still budgets in whole thousands. Test both sides before debit.
+ if(!t||w.teams[t.id]!==t||t.insolvent22||w.custom||!validOffice49(w)||n<=0||
+    (external?!Number.isSafeInteger(n):w.finished||modWorldCoachFinance.balance44(0,n)==null))return false;
+ const before=modWorldFinance.round9(t.cash),after=modWorldFinance.round9(t.cash+n);
+ if(!Number.isSafeInteger(Math.round(after*1000))||modWorldFinance.round9(after-before)!==n)return false;
  if(external){
   const cash=w.owner21?.investors34?.[t.id]??0;
-  if(t.policy21||pct21(w,t.id)>=50||t.owner20==='Ledenvereniging'||n>cash||
+  if(t.policy21||pct21(w,t.id)+fundStake49(w,t.id)>=50||t.owner20==='Ledenvereniging'||n>cash||
     !modWorldCoachFinance.transfer(w,t,-n,cash))return false;
  }else if(pct21(w,t.id)<=50||w.owner21.active!==t.id||!ownerEntry21(w,t,-n,'Kapitaalstorting'))return false;
  modWorldFinance.accrue10(w,t);
  post20(t,'ownerCapital21',n);t.cash=modWorldFinance.round9(t.cash);clearArrears11(w,t);
  return true;
 }
+function repaymentRoom49(w,t){
+ const due=modWorldFinance.dueNow42(w,t)+(t.salaryDue22||0)+(t.playerDue11||0);
+ return Math.max(0,Math.min(t.debt20||0,Math.floor(t.cash-due)));
+}
 function ownerFund21(w,t,mode,n){
  const a=w.owner21?.portfolio?.[t?.id];
- if(!a||w.teams[t.id]!==t||t.insolvent22)return 'Je bezit geen actieve aandelen.';
+ if(!a||w.teams[t.id]!==t||t.insolvent22||!validOffice49(w)||w.custom)return 'Je bezit geen actieve aandelen.';
  if(mode==='dividend'){
   const limit=ownerDividend21(w,t);
   if(n!=null&&(!Number.isSafeInteger(n)||n<0||n>limit||a.pct<=50&&n&&n!==limit))return 'Kies een geldige uitkering binnen de beschikbare winst.';
-  const payout=n||limit,share=modWorldFinance.round9(payout*a.pct/100);
+  if(n===0)return 'Geen uitkering. De winst blijft bij de club.';
+  const payout=n??limit,share=modWorldFinance.round9(payout*a.pct/100);
   if(!payout||!payDividend42(w,t,payout))return 'Geen uitkeerbare winst of onvoldoende vrije kas.';
   return 'Dividend ontvangen · '+modWorldMarket.cash(share)+'.';
  }
- if(a.pct<=50||!Number.isSafeInteger(n)||n<=0)return 'Een meerderheid en een positief bedrag zijn nodig.';
+ if(a.pct<=50||n<=0||(mode==='inject'?modWorldCoachFinance.balance44(0,n)==null:!Number.isSafeInteger(n)))return 'Een meerderheid en een positief bedrag zijn nodig.';
  if(mode==='debt'){
-  const due=modWorldFinance.dueNow42(w,t)+(t.salaryDue22||0)+(t.playerDue11||0);
-  if(n>(t.debt20||0)||n>t.cash-due)return 'Betaal eerst opeisbare termijnen en achterstallige lonen. Controleer ook de restschuld.';
+  if(n>repaymentRoom49(w,t))return 'Betaal eerst opeisbare termijnen en achterstallige lonen. Controleer ook de restschuld.';
   modWorldFinance.accrue10(w,t);post20(t,'principal20',-n);t.debt20-=n;return t.debt20?'Extra aflossing geboekt.':'Lening afgelost. Opgebouwde rente volgt bij de jaarafsluiting.';
  }
  if(mode!=='inject'||!invest42(w,t,n))return 'Controleer je persoonlijke vermogen.';

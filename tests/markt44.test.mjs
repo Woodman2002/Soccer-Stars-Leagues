@@ -109,6 +109,9 @@ test('Eigenaar en manager kunnen hun eigen biedingen begroten zonder spelers te 
  w.club='c0';w.offers=[];assert.equal(UI.groupOffers44(w,t),'');
  w.owner21={active:t.id,portfolio:{[t.id]:{pct:65}}};t.offers22=rows;
  assert.equal(UI.groupOffers44(w,t),html);
+ delete rows[2].years;
+ assert.equal(UI.groupOffers44(w,t),html);
+ assert.ok(!Object.hasOwn(rows[2],'years'));
  rows[0].state='counter';assert.ok(UI.groupOffers44(w,t).includes('nog spelers'));
  assert.equal(t.roster.length,2);assert.equal(t.cash,500);
 });

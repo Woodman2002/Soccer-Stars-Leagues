@@ -8,27 +8,45 @@ const {advanceInBatches}=modWorldCareer;
 async function playDays(w,options={},progress=()=>{},pause){
  const lanes=Math.max(1,Math.min(3,Math.floor((globalThis.navigator?.hardwareConcurrency||2)/2)));
  const workers=[];
+ let serial=0;
+ // A lane can finish several fixtures. A delayed or repeated message
+ // belongs to the job that sent it, never to the current callback.
+ async function play(worker,match){
+  const roundJob=++serial;
+  let timer;
+  try{
+   return await new Promise((resolve,reject)=>{
+    timer=setTimeout(()=>reject(Error('Werkproces reageert niet')),30000);
+    worker.onmessage=({data})=>{
+     if(!Number.isSafeInteger(data?.roundJob))return reject(Error('Onbekend wedstrijdantwoord'));
+     if(data.roundJob!==roundJob)return;
+     if(data.error||!data.match)reject(Error(data.error||'Ontbrekend wedstrijdresultaat'));
+     else resolve(data.match);
+    };
+    worker.onmessageerror=worker.onerror=e=>{e.preventDefault?.();reject(Error('Werkproces gestopt'))};
+    worker.postMessage({roundJob,match});
+   });
+  }finally{clearTimeout(timer)}
+ }
  async function batch(matches,day){
   let next=0,completed=0;
   const results=new Array(matches.length);
   const notify=()=>progress({day,completed,total:matches.length});
   notify();
   async function lane(k){
-   if(!workers[k]&&typeof Worker==='function'&&lanes>1){
+   if(workers[k]===undefined&&typeof Worker==='function'&&lanes>1){
     try{workers[k]=new Worker(new URL('../world/game-round.js',import.meta.url),{type:'module'})}
     catch{workers[k]=null}
    }
    while(next<matches.length){
     const i=next++,job=matches[i],worker=workers[k];
     if(worker){
-     try{
-      results[i]=await new Promise((resolve,reject)=>{
-       const timer=setTimeout(()=>reject(Error('Werkproces reageert niet')),30000);
-       worker.onmessage=e=>{clearTimeout(timer);e.data.error?reject(Error(e.data.error)):resolve(e.data.match)};
-       worker.onmessageerror=worker.onerror=e=>{e.preventDefault?.();clearTimeout(timer);reject(Error('Werkproces gestopt'))};
-       worker.postMessage(job);
-      });
-     }catch{worker.terminate();workers[k]=null}
+     try{results[i]=await play(worker,job)}
+     catch{
+      // Stop retrying an unavailable lane on every day of this request.
+      worker.terminate();workers[k]=null;
+      progress({day,completed,total:matches.length,fallback:true});
+     }
     }
     if(!results[i]){
      if(typeof document!=='undefined')await new Promise(done=>setTimeout(done,0));

@@ -1,0 +1,322 @@
+jaar;id;club;eerder_gespeeld;eerder_resultaat;eerder_achterstand;speler;naam;leeftijd;rating;contract;gehuurd_van;wens;weekloon;laatste_grond;onderzoeken;varianten;mogelijk;dekking_ontbreekt;getekend;gebleven;gestopt;elders;spelers_open;inzetbaar_17;gemist;failliet
+2;c178;Brest;15;-224675;678549;p1dsm1ix-0;Théo Petit;28;81;1;;;19300;Competitieniveau;1;18;0;12;0;0;0;Lille;4;8;0;0
+2;c178;Brest;15;-224675;678549;p1ewkgat-4;Willum Einarsson;27;77;3;;Transfer;11300;;1;13;1;6;1;1;0;;4;8;0;0
+2;c178;Brest;15;-224675;678549;p1d8mu4z-2;Hugo Richard;26;75;4;;Transfer;10200;;0;0;0;0;0;1;0;;4;8;0;0
+2;c178;Brest;15;-224675;678549;p1cyn8g0-3;Wilmar Mina;31;75;1;;;9300;Competitieniveau;1;27;0;18;0;0;0;Wolfsburg;4;8;0;0
+2;c178;Brest;15;-224675;678549;p1dimfty-1;Jørgen Pedersen;26;74;4;;Transfer;9600;;2;41;1;24;1;1;0;;4;8;0;0
+2;c178;Brest;15;-224675;678549;p1ecl8wv-6;Mathis Lambert;31;70;2;;Transfer;6100;;0;0;0;0;0;1;0;;4;8;0;0
+2;c178;Brest;15;-224675;678549;p1emkulu-5;Benjamin Legrand;25;68;1;;;4150;Achterstallig spelersloon;0;0;0;0;0;0;0;;4;8;0;0
+4;c125;Real Oviedo;4;-380517;0;pgipdv3-0;Aitor León;29;72;1;;;6100;Gemiste afspraak · Promotie dit seizoen;35;210;0;0;0;0;0;Gent;3;11;0;0
+4;c125;Real Oviedo;4;-380517;0;pfeqz37-4;Hugo Prieto;19;70;1;;;3600;Gemiste afspraak · Promotie dit seizoen;33;297;0;0;0;0;0;Magdeburg;3;11;0;0
+4;c125;Real Oviedo;4;-380517;0;ph2ol91-2;Henrique Lopes;31;67;2;;Transfer;3200;;0;0;0;0;0;1;0;;3;11;0;0
+4;c125;Real Oviedo;4;-380517;0;pg8ps64-1;Martín Morales;27;65;1;;;3350;;76;2022;0;951;0;0;0;;3;11;0;0
+4;c125;Real Oviedo;4;-380517;0;pgsozk2-3;Óscar Aguirre;24;65;2;;Transfer;3150;;0;0;0;0;0;1;0;;3;11;0;0
+4;c125;Real Oviedo;4;-380517;0;pf4rde8-5;Íñigo Blanco;23;58;1;;Transfer;1250;Te weinig minuten;8;168;0;0;0;0;0;;3;11;0;0
+4;c125;Real Oviedo;4;-380517;0;pfyq6h5-6;Sergio Pérez;25;58;2;;Transfer;1425;;0;0;0;0;0;1;0;;3;11;0;0
+4;c164;Juve Stabia;16;-85190;0;pbs5hdw-0;Destiny Coppola;35;66;1;;;3750;;49;912;0;546;0;0;0;;4;6;0;0
+4;c164;Juve Stabia;16;-85190;0;pcm4agt-3;Cédric Vandenberghe;33;64;1;;;2325;;44;858;0;513;0;0;0;Sampdoria;4;6;0;0
+4;c164;Juve Stabia;16;-85190;0;p1cmnyts-1;Antonio De Santis;21;63;1;;;2050;Competitieniveau;19;189;0;9;0;0;0;Dunkerque;4;6;0;0
+4;c164;Juve Stabia;16;-85190;0;pcc4oru-2;Giacomo Ferraro;34;62;2;;;2550;;2;37;2;23;1;1;0;;4;6;0;0
+4;c164;Juve Stabia;16;-85190;0;pc2532v-1;Lorenzo Bianchi;38;61;2;;;2225;;0;0;0;0;0;0;1;;4;6;0;0
+4;c164;Juve Stabia;16;-85190;0;pao72m0-4;Renan Vieira;32;61;2;;;1900;;2;20;2;9;1;1;0;;4;6;0;0
+4;c164;Juve Stabia;16;-85190;0;ppb7gs5-7;Pedro Fernandes;31;44;3;;;340;Te weinig minuten;2;4;2;1;2;1;0;;4;6;0;0
+4;c164;Juve Stabia;16;-85190;0;prtof9m-7;Destiny Marini;25;63;3;;;3050;;0;0;0;0;1;1;0;;4;6;0;0
+4;c181;Paris FC;17;-436685;0;pjolffp-0;Théo Lefebvre;21;82;2;;;15700;;1;8;0;8;0;1;0;;4;10;0;0
+4;c181;Paris FC;17;-436685;0;pj4m81r-2;Mattéo Badiashile;29;71;1;;;5456;Achterstallig spelersloon;59;534;0;0;0;0;1;;4;10;0;0
+4;c181;Paris FC;17;-436685;0;po1uj52-8;Sékou Ba;24;71;3;;Transfer;5192;;0;0;0;0;0;1;0;;4;10;0;0
+4;c181;Paris FC;17;-436685;0;piummcs-3;Franck Bamba;33;70;1;;;3652;;46;1449;0;927;0;0;0;FC Utrecht;4;10;0;0
+4;c181;Paris FC;17;-436685;0;p19om2vl-0;Berkan Yıldız;36;70;3;;;6300;;0;0;0;0;0;0;1;;4;10;0;0
+4;c181;Paris FC;17;-436685;0;pb3zoxv-3;Eric Diakité;20;67;2;;;3200;;0;0;0;0;0;1;0;;4;10;0;0
+4;c181;Paris FC;17;-436685;0;pi0nt9v-6;Georges Diallo;31;63;1;;Transfer;2376;Te weinig minuten;0;0;0;0;0;0;0;;4;10;0;0
+4;c181;Paris FC;17;-436685;0;phqo7kw-7;Théo Lefebvre;31;62;1;;;2244;Te weinig minuten;32;960;0;825;0;0;0;Santa Clara;4;10;0;0
+4;c181;Paris FC;17;-436685;0;pianeyu-5;Mehdi Chaalali;28;62;2;;Transfer;2156;;0;0;0;0;0;1;0;;4;10;0;0
+4;c181;Paris FC;17;-436685;0;plwi8zh-8;Sékou Bissouma;29;70;1;;;3916;Degradatie;10;282;0;0;0;0;0;;4;10;0;0
+4;c19;FC Volendam;15;-374420;12361;prwp43c-0;Rami El Idrissi;29;58;1;;;1800;Degradatie;83;1521;0;1121;0;0;0;;4;5;0;0
+4;c19;FC Volendam;15;-374420;12361;p1l3ngry-1;Ruslan Ponomarenko;20;58;2;;Transfer;1775;;1;6;0;0;0;1;0;;4;5;0;0
+4;c19;FC Volendam;15;-374420;12361;p1y82t4k-3;Lucas Prins;32;55;2;;;1475;;0;0;0;0;0;1;0;;4;5;0;0
+4;c19;FC Volendam;15;-374420;12361;pxk8d-0;Joep Vos;30;55;1;;;1225;Degradatie;39;858;0;501;0;0;0;Caen;4;5;0;0
+4;c19;FC Volendam;15;-374420;12361;ph4yccl-0;Eric Fofana;32;54;1;;;1400;;83;1359;0;1;0;0;1;;4;5;0;0
+4;c19;FC Volendam;15;-374420;12361;p1xo3lqm-5;Andrija Jovanović;26;52;1;;Transfer;760;Te weinig minuten;66;894;0;0;0;0;0;;4;5;0;0
+4;c19;FC Volendam;15;-374420;12361;p3zw1zk-1;Ricardo Pires;33;51;1;;;730;Te weinig minuten;37;333;0;0;0;0;0;;4;5;0;0
+4;c19;FC Volendam;15;-374420;12361;p1ys20ii-1;Gijs van den Heuvel;32;51;2;;;790;;0;0;0;0;0;1;0;;4;5;0;0
+4;c19;FC Volendam;15;-374420;12361;pz3vlvf-3;Marco Colombo;25;58;3;;Transfer;2150;;0;0;0;0;1;1;0;;4;5;0;0
+4;c195;Guingamp;4;-388276;0;p1qjh27r-1;Abdou Doumbia;28;63;1;;;2200;Degradatie;48;288;0;0;0;0;0;Watford;4;6;0;0
+4;c195;Guingamp;4;-388276;0;p1q9hgis-0;Louis Dupont;26;61;1;;;1600;;71;1620;0;954;0;0;0;;4;6;0;0
+4;c195;Guingamp;4;-388276;0;p1qtgnwq-2;Daizen Sasaki;33;60;1;;;2400;;62;1609;2;1601;0;0;0;;4;6;0;0
+4;c195;Guingamp;4;-388276;0;p1r3g9lp-3;Eric Sylla;29;60;1;;;2150;;70;1839;1;1495;0;0;0;;4;6;0;0
+4;c195;Guingamp;4;-388276;0;p1p5j1qw-4;Jules Bonnet;27;59;1;;;1562;;42;1134;0;756;0;0;0;Patro Eisden;4;6;0;0
+4;c195;Guingamp;4;-388276;0;p1h02sem-3;Rafael Gomes;19;58;2;;Verhuur;1700;;0;0;0;0;0;1;0;;4;6;0;0
+4;c195;Guingamp;4;-388276;0;p1ppi94u-6;Brahim Abdi;24;58;2;;;1400;;0;0;0;0;0;1;0;;4;6;0;0
+4;c195;Guingamp;4;-388276;0;p1o1kmz0-8;Wesley Mercier;31;56;4;;Transfer;1225;Te weinig minuten;2;19;2;14;1;1;0;;4;6;0;0
+4;c195;Guingamp;4;-388276;0;p1pfinfv-5;Olivier Mballa;31;54;3;;;871;;2;34;2;24;1;1;0;;4;6;0;0
+4;c271;Boavista;3;-265768;0;p1l153w3-7;Hugo Tavares;31;50;2;;;840;;1;2;1;1;0;1;0;;4;8;0;0
+4;c271;Boavista;3;-265768;0;p13kc1bu-6;Mees Veenstra;30;46;1;;;500;;55;1887;0;1881;0;0;0;;4;8;0;0
+4;c271;Boavista;3;-265768;0;p1rj5oc6-3;Gonçalo Antunes;20;42;2;;;330;;2;15;2;13;1;1;0;;4;8;0;0
+4;c271;Boavista;3;-265768;0;pk9ry83-5;Rens van Leeuwen;33;41;1;;;300;;55;1132;0;351;0;0;1;;4;8;0;0
+4;c271;Boavista;3;-265768;0;p1ry9vyy-7;Benjamin Fofana;34;40;1;;;280;;45;1101;0;820;0;0;0;;4;8;0;0
+4;c271;Boavista;3;-265768;0;p18ah9qj-7;Louis Lemmens;31;39;1;;;220;;42;993;0;544;0;0;0;Portimonense;4;8;0;0
+4;c271;Boavista;3;-265768;0;pbrvyxz-0;Rúben Gonçalves;25;34;3;;;89;;1;1;1;0;1;1;0;;4;8;0;0
+4;c271;Boavista;3;-265768;0;pc1vkmy-3;Hiroki Fujita;21;30;2;;Verhuur;59;;0;0;0;0;0;1;0;;4;8;0;0
+4;c271;Boavista;3;-265768;0;p2haiyj-8;Lorenzo Galli;32;49;1;;;970;;50;1311;0;1305;1;0;0;;4;8;0;0
+4;c271;Boavista;3;-265768;0;p19vsuyn-7;Ruben Jacobs;35;51;1;;;1200;;19;474;0;468;1;0;0;;4;8;0;0
+5;c168;Carrarese;5;-320850;0;pvcunam-2;Francesco Rossi;27;63;1;;;1675;;34;612;0;408;0;0;0;Leixões;4;5;0;0
+5;c168;Carrarese;5;-320850;0;p1h59k7k-0;Edon Muçi;23;63;2;;;2450;;1;12;0;8;0;1;0;;4;5;0;0
+5;c168;Carrarese;5;-320850;0;pvmu8zl-3;Gabriele Grasso;28;59;1;;;1725;;36;981;0;732;0;0;0;Chaves;4;5;0;0
+5;c168;Carrarese;5;-320850;0;pgmq5ru-3;Giacomo De Luca;22;59;2;;;1775;;1;7;1;5;0;1;0;;4;5;0;0
+5;c168;Carrarese;5;-320850;0;pvwtuok-4;Mattia Barbieri;27;57;1;;Transfer;1525;Te weinig minuten;15;264;0;90;0;0;0;;4;5;0;0
+5;c168;Carrarese;5;-320850;0;pbnu1kc-4;Riccardo Ferri;22;55;3;;;1200;;0;0;0;0;0;1;0;;4;5;0;0
+5;c168;Carrarese;5;-320850;0;p1u5gdw4-1;Giovanni Greco;22;55;2;;Transfer;920;;0;0;0;0;0;1;0;;4;5;0;0
+5;c168;Carrarese;5;-320850;0;pw6tgdj-5;Destiny Lombardo;29;50;1;;Transfer;730;Te weinig minuten;0;0;0;0;0;0;0;;4;5;0;0
+5;c168;Carrarese;5;-320850;0;p1k9h4d7-4;Rasmus Lehtinen;32;45;1;;;350;Te weinig minuten;45;945;0;804;0;0;0;;4;5;0;0
+5;c19;FC Volendam;15;-71543;81288;p1l3ngry-1;Ruslan Ponomarenko;21;58;1;;Transfer;1775;Gemiste afspraak · Promotie dit seizoen;0;0;0;0;0;0;0;;2;2;1;1
+5;c19;FC Volendam;15;-71543;81288;pz3vlvf-3;Marco Colombo;26;58;2;;Transfer;2150;;0;0;0;0;0;1;0;;2;2;1;1
+5;c19;FC Volendam;15;-71543;81288;p1y82t4k-3;Lucas Prins;33;54;4;;;1100;;8;214;1;141;1;1;0;;2;2;1;1
+5;c19;FC Volendam;15;-71543;81288;p1ys20ii-1;Gijs van den Heuvel;33;50;1;;Transfer;790;Gemiste afspraak · Promotie dit seizoen;0;0;0;0;0;0;0;;2;2;1;1
+5;c19;FC Volendam;15;-71543;81288;pusmcls-0;Nuno Barbosa;20;55;4;c255;;790;;0;0;0;0;0;0;0;Leiria;2;2;1;1
+5;c196;Dijon;4;-184647;0;pqb15a8-3;Antoine Petit;27;63;1;;Transfer;2288;Degradatie;70;1252;0;663;0;0;0;;3;6;0;0
+5;c196;Dijon;4;-184647;0;ps8yd51-4;Boubacar Yao;30;62;2;;;2550;;1;8;1;2;0;1;0;;3;6;0;0
+5;c196;Dijon;4;-184647;0;pwzr4x7-3;Lucas Girard;20;61;1;;;2025;;45;891;0;560;0;0;0;Bastia;3;6;0;0
+5;c196;Dijon;4;-184647;0;pr4zyd5-0;Louis Vincent;32;60;3;;Transfer;2200;;36;969;1;800;1;1;0;;3;6;0;0
+5;c196;Dijon;4;-184647;0;pqv0co6-1;Youssouf Rousseau;31;59;1;;;1650;;78;2088;0;1518;0;0;0;;3;6;0;0
+5;c196;Dijon;4;-184647;0;proz5r3-6;Raphaël Mercier;31;54;3;;Transfer;890;;0;0;0;0;0;1;0;;3;6;0;0
+5;c236;Oostende;4;-41746;7339;p4tn4bb-7;Yari Maes;28;44;3;;;400;;76;1352;1;1274;1;1;0;;2;2;1;0
+5;c236;Oostende;4;-41746;7339;petmsut-0;Romain Lambert;20;40;1;;Transfer;180;Degradatie;64;1227;0;606;0;0;0;;2;2;1;0
+5;c236;Oostende;4;-41746;7339;p19q4ed0-7;Thomas Timmermans;33;39;1;;Transfer;200;Achterstallig spelersloon;68;1836;0;1566;0;0;0;;2;2;1;0
+5;c236;Oostende;4;-41746;7339;p11fq2i3-4;Julien Van Damme;21;39;4;;Transfer;165;;1;2;1;0;1;1;0;;2;2;1;0
+5;c236;Oostende;4;-41746;7339;phi2fsj-3;Thibaut Coppens;34;36;1;;Transfer;145;Achterstallig spelersloon;64;1536;0;1341;0;0;0;;2;2;1;0
+5;c257;Farense;15;-83774;0;pz44h4d-2;Yaser Mina;31;60;1;;;2002;;49;913;0;496;0;0;0;;3;9;0;0
+5;c257;Farense;15;-83774;0;p1c6o1m4-6;George Davies;27;60;1;;;1775;Degradatie;21;237;0;48;0;0;0;Real Oviedo;3;9;0;0
+5;c257;Farense;15;-83774;0;pxg6uyj-4;Danilo Henrique;29;59;2;;;1628;;2;27;2;22;1;1;0;;3;9;0;0
+5;c257;Farense;15;-83774;0;p2s39j6-3;Elvis Šehić;21;59;1;;;1825;Te weinig minuten;24;237;0;0;0;0;0;Cesena;3;9;0;0
+5;c257;Farense;15;-83774;0;pya5o1g-1;Lucas Moura;37;57;3;;;1175;;1;10;1;8;1;1;0;;3;9;0;0
+5;c257;Farense;15;-83774;0;pyu4vfe-3;Ricardo;38;56;3;;;1025;;2;12;2;6;2;0;1;;3;9;0;0
+5;c257;Farense;15;-83774;0;p1bs2xvu-0;Duarte Mota;27;54;1;;Transfer;590;Te weinig minuten;49;840;0;23;0;0;0;;3;9;0;0
+5;c268;Mafra;3;-33643;108657;p1nsq6f2-4;Nicolò Santoro;20;57;1;;Transfer;1175;Gemiste afspraak · Promotie dit seizoen;0;0;0;0;0;0;0;;1;1;1;1
+5;c268;Mafra;3;-33643;108657;p1u5mwbe-0;Duarte Lopes;21;51;1;;Transfer;790;Gemiste afspraak · Promotie dit seizoen;0;0;0;0;0;0;0;;1;1;1;1
+5;c268;Mafra;3;-33643;108657;p1ol2qs9-8;Rodrigo Pires;21;46;3;;Verhuur;320;Te weinig minuten;53;1583;1;477;1;1;0;;1;1;1;1
+5;c268;Mafra;3;-33643;108657;p1gdygdm-7;Seppe Willems;25;43;1;;Transfer;350;Achterstallig spelersloon;0;0;0;0;0;0;1;;1;1;1;1
+5;c268;Mafra;3;-33643;108657;p1rmydey-5;Renato Leite;22;43;1;;Transfer;225;Achterstallig spelersloon;0;0;0;0;0;0;0;;1;1;1;1
+5;c32;MVV Maastricht;5;-158169;57864;p1x30erb-4;Lars Smits;21;50;1;;Transfer;400;Degradatie;45;615;0;210;0;0;0;;4;4;1;1
+5;c32;MVV Maastricht;5;-158169;57864;p1gibhy2-0;Emre Bulut;26;48;2;;Transfer;640;;0;0;0;0;0;1;0;;4;4;1;1
+5;c32;MVV Maastricht;5;-158169;57864;pwy18yh-6;Maxime Garnier;26;48;2;;Transfer;660;;0;0;0;0;0;1;0;;4;4;1;1
+5;c32;MVV Maastricht;5;-158169;57864;p272ubh-1;Sebastian Graf;27;46;1;;Transfer;510;Achterstallig spelersloon;46;1656;0;1644;0;0;0;;4;4;1;1
+5;c32;MVV Maastricht;5;-158169;57864;pyqtl75-6;Sander Smit;26;46;2;;Transfer;530;;0;0;0;0;0;1;0;;4;4;1;1
+5;c32;MVV Maastricht;5;-158169;57864;pkromcf-0;Bruno Monteiro;32;46;1;;Transfer;550;Degradatie;53;1683;0;1587;0;0;0;;4;4;1;1
+5;c32;MVV Maastricht;5;-158169;57864;puz7b3d-4;Malo Rousseau;21;45;2;;Transfer;420;;0;0;0;0;0;1;0;;4;4;1;1
+5;c32;MVV Maastricht;5;-158169;57864;p9pj5dt-0;Boaz de Graaf;22;45;1;;;320;;68;1851;0;748;0;0;0;;4;4;1;1
+5;c32;MVV Maastricht;5;-158169;57864;p1fycak4-2;Juninho Ellis;32;44;1;;Transfer;370;Te weinig minuten;52;1248;0;814;0;0;0;;4;4;1;1
+5;c32;MVV Maastricht;5;-158169;57864;pcohmp5-2;Wout de Vries;21;43;1;;Transfer;270;Te weinig minuten;0;0;0;0;0;0;0;;4;4;1;1
+5;c32;MVV Maastricht;5;-158169;57864;p1f4dhh7-7;Koen Dekker;25;42;1;;Transfer;230;Te weinig minuten;48;1008;0;475;0;0;0;;4;4;1;1
+6;c229;Lokeren;15;-77368;0;pyk59qf-0;Fábio;38;55;2;;;1100;;1;4;0;0;0;0;1;;4;10;0;0
+6;c229;Lokeren;15;-77368;0;p1ktgbr5-6;Matthias Fuchs;30;54;1;;;660;Degradatie;36;667;0;277;0;0;0;;4;10;0;0
+6;c229;Lokeren;15;-77368;0;p1fwvmgv-6;Nuno Mendes;23;53;2;;;940;;1;10;0;4;0;1;0;;4;10;0;0
+6;c229;Lokeren;15;-77368;0;p3ycedd-7;Jordi De Smet;35;52;1;;;966;Degradatie;57;522;0;0;0;0;1;;4;10;0;0
+6;c229;Lokeren;15;-77368;0;p3zob8e-0;Maksym Petrenko;28;52;2;;Transfer;634;;1;10;0;4;0;1;0;;4;10;0;0
+6;c229;Lokeren;15;-77368;0;p14y4tni-4;Roshon Hooi;30;49;4;;Transfer;510;Te weinig minuten;1;16;1;7;1;1;0;;4;10;0;0
+6;c229;Lokeren;15;-77368;0;pz7lujz-2;Rens Vos;27;46;2;;Transfer;350;;1;2;1;0;1;1;0;;4;10;0;0
+6;c232;Heist;15;-52155;135460;p2jj4qh-4;Victor Onuoha;36;57;1;;Transfer;2200;Achterstallig spelersloon;0;0;0;0;0;0;0;;3;3;1;1
+6;c232;Heist;15;-52155;135460;p1i7452q-2;Loïs Laurent;37;50;1;;Transfer;890;Achterstallig spelersloon;0;0;0;0;0;0;1;;3;3;1;1
+6;c232;Heist;15;-52155;135460;p18rug6r-3;Antonio Moen;31;50;1;;Transfer;940;Achterstallig spelersloon;0;0;0;0;0;0;0;;3;3;1;1
+6;c232;Heist;15;-52155;135460;p19ofa7e-0;Eoin O'Brien;34;49;2;;;710;;1;2;1;0;0;1;0;;3;3;1;1
+6;c232;Heist;15;-52155;135460;p1ewmgnj-3;Melle de Graaf;22;49;2;;Transfer;760;;0;0;0;0;0;1;0;;3;3;1;1
+6;c232;Heist;15;-52155;135460;ph632fo-6;André Thiam;27;46;1;;;470;Te weinig minuten;0;0;0;0;0;0;0;Virton;3;3;1;1
+6;c232;Heist;15;-52155;135460;pwswdcc-9;Jens Visser;34;43;1;;Transfer;460;Te weinig minuten;0;0;0;0;0;0;1;;3;3;1;1
+6;c232;Heist;15;-52155;135460;p1s89hnx-6;Robbe Simon;36;42;2;;Transfer;280;Te weinig minuten;2;4;2;0;1;1;0;;3;3;1;1
+6;c234;Knokke;2;-73459;48877;pix40i4-2;Yari Lemaire;23;52;2;;Transfer;563;;0;0;0;0;0;1;0;;3;3;1;0
+6;c234;Knokke;2;-73459;48877;pawm0gr-1;Kevin François;30;50;1;;Transfer;484;Degradatie;21;153;0;0;0;0;0;;3;3;1;0
+6;c234;Knokke;2;-73459;48877;p1wr7uu6-4;Jamie Smith;32;49;1;;Transfer;590;Achterstallig spelersloon;31;651;0;303;0;0;0;;3;3;1;0
+6;c234;Knokke;2;-73459;48877;pammers-0;Maxime Simon;24;48;3;;Transfer;483;;0;0;0;0;0;1;0;;3;3;1;0
+6;c234;Knokke;2;-73459;48877;pb6lm5q-2;Kobe Bogaert;34;42;1;;Transfer;238;Te weinig minuten;58;1443;0;933;0;0;0;;3;3;1;0
+6;c234;Knokke;2;-73459;48877;pydn1h2-5;Ruben Bakker;26;41;1;;;198;Te weinig minuten;27;645;0;184;0;0;0;Deinze;3;3;1;0
+6;c234;Knokke;2;-73459;48877;pc0kf8n-5;Dries Janssens;26;31;2;;Transfer;40;;0;0;0;0;0;1;0;;3;3;1;0
+6;c234;Knokke;2;-73459;48877;pbhwd90-1;Ryan Moreira;27;26;1;;Transfer;32;Te weinig minuten;59;885;0;220;0;0;0;;3;3;1;0
+6;c236;Oostende;0;-50285;42719;p4tn4bb-7;Yari Maes;29;43;2;;Transfer;400;;0;0;0;0;0;1;0;;2;2;1;1
+6;c236;Oostende;0;-50285;42719;p11fq2i3-4;Julien Van Damme;22;39;3;;Transfer;165;;0;0;0;0;0;1;0;;2;2;1;1
+6;c264;Portimonense;1;-8310;0;p1uun95l-4;Adam Amoura;38;47;1;;;520;;59;681;0;0;0;0;1;;4;5;0;0
+6;c264;Portimonense;1;-8310;0;pko0pze-0;Wu Huang;22;47;3;;;390;;22;451;13;318;1;1;0;;4;5;0;0
+6;c264;Portimonense;1;-8310;0;pv0mesj-6;Bruno Pinto;24;47;2;;;480;Te weinig minuten;61;1469;1;775;1;1;0;;4;5;0;0
+6;c264;Portimonense;1;-8310;0;p16rdsip-1;Finn van Dijk;34;45;1;;;420;Te weinig minuten;0;0;0;0;0;0;0;Torreense;4;5;0;0
+6;c264;Portimonense;1;-8310;0;p1qac9t4-1;Mattéo Blanc;30;45;3;;;330;;1;14;1;11;1;1;0;;4;5;0;0
+6;c264;Portimonense;1;-8310;0;p1c7u5sc-1;Warren Blanc;21;34;3;;;75;;1;1;1;0;1;1;0;;4;5;0;0
+7;c100;Greuther Fürth;4;-81247;176268;p17f97pj-6;Jan Fischer;28;65;2;;Transfer;3850;;0;0;0;0;0;1;0;;1;1;1;1
+7;c100;Greuther Fürth;4;-81247;176268;p1s2squb-3;Youssef Berrada;31;63;1;;;2900;Degradatie;0;0;0;0;0;0;0;ADO Den Haag;1;1;1;1
+7;c100;Greuther Fürth;4;-81247;176268;prghvjj-6;Serge Koné;29;60;1;;Transfer;2425;Degradatie;0;0;0;0;0;0;0;;1;1;1;1
+7;c100;Greuther Fürth;4;-81247;176268;p14y61q7-8;Raphaël Touré;31;49;1;;;540;Te weinig minuten;0;0;0;0;0;0;0;Bordeaux;1;1;1;1
+7;c100;Greuther Fürth;4;-81247;176268;ph82u3k-2;Arthur Jacobs;28;31;1;;Transfer;51;Te weinig minuten;0;0;0;0;0;0;0;;1;1;1;1
+7;c100;Greuther Fürth;4;-81247;176268;pj1jf0n-2;Lander Dumont;27;28;1;;Transfer;75;Te weinig minuten;0;0;0;0;0;0;0;;1;1;1;1
+7;c125;Real Oviedo;4;-387522;160809;ph2ol91-2;Henrique Lopes;34;66;1;;;4850;Degradatie;27;162;0;0;0;0;0;Cercle Brugge;3;2;1;0
+7;c125;Real Oviedo;4;-387522;160809;pgsozk2-3;Óscar Aguirre;27;66;2;;Transfer;4600;;0;0;0;0;0;1;0;;3;2;1;0
+7;c125;Real Oviedo;4;-387522;160809;p1c6o1m4-6;George Davies;29;61;2;;Transfer;2350;;0;0;0;0;0;1;0;;3;2;1;0
+7;c125;Real Oviedo;4;-387522;160809;pf4rde8-5;Íñigo Blanco;26;58;1;;;1825;Te weinig minuten;0;0;0;0;0;0;0;Magdeburg;3;2;1;0
+7;c125;Real Oviedo;4;-387522;160809;pw7qmkg-2;Charlie Marsh;22;58;3;;Transfer;1450;;1;8;1;0;1;1;0;;3;2;1;0
+7;c125;Real Oviedo;4;-387522;160809;p1sv2svw-0;Boubacar Kapuadi;30;47;1;;Transfer;490;Te weinig minuten;1;21;0;12;0;0;0;;3;2;1;0
+7;c125;Real Oviedo;4;-387522;160809;p1q1n4jg-0;Pablo Peña;20;67;1;;;2025;Achterstallig spelersloon;5;90;0;30;0;0;0;Nürnberg;3;2;1;0
+7;c199;Grenoble;4;-361730;0;py8oz4l-1;Stefano Leone;36;64;1;;Transfer;4450;Degradatie;36;216;0;0;0;0;1;;3;11;0;0
+7;c199;Grenoble;4;-361730;0;psy81ic-4;Francesco Fontana;24;63;1;;Transfer;2325;Degradatie;36;552;0;294;0;0;0;;3;11;0;0
+7;c199;Grenoble;4;-361730;0;p1kryxf6-2;Pedro Ramos;28;62;1;;Transfer;2200;Gemiste promotiebelofte;36;252;0;0;0;0;0;;3;11;0;0
+7;c199;Grenoble;4;-361730;0;p1qlpuq9-2;Warren Bonnet;19;60;1;;Transfer;1775;Degradatie;36;828;0;471;0;0;0;;3;11;0;0
+7;c199;Grenoble;4;-361730;0;ptjpdw1-4;Stijn Brouwer;31;57;2;;;1425;;31;437;18;252;1;1;0;;3;11;0;0
+7;c199;Grenoble;4;-361730;0;p1abnp8u-2;Youssouf Dubois;34;56;3;;;1325;;9;175;1;136;1;1;0;;3;11;0;0
+7;c199;Grenoble;4;-361730;0;pay6oaz-5;Pietro Marchetti;35;56;4;;;1350;;8;216;1;8;1;1;0;;3;11;0;0
+7;c199;Grenoble;4;-361730;0;pg77gop-6;Francesco Serra;29;55;1;;Transfer;1325;Achterstallig spelersloon;42;378;0;0;0;0;1;;3;11;0;0
+7;c231;Seraing;15;15300;35682;pbsytc0-0;Noah Smits;38;58;3;;;1825;;1;2;1;0;1;1;0;;4;4;1;1
+7;c231;Seraing;15;15300;35682;p1lhbkn-4;Fernando Romero;24;56;2;;;1250;;1;8;0;4;0;1;0;;4;4;1;1
+7;c231;Seraing;15;15300;35682;p1qkbvi3-0;Anass Chraibi;33;52;1;;;820;Te weinig minuten;48;1278;0;795;0;0;0;;4;4;1;1
+7;c231;Seraing;15;15300;35682;pp9kfug-1;Theo Campbell;34;52;3;;;880;;1;2;1;0;1;1;0;;4;4;1;1
+7;c231;Seraing;15;15300;35682;p108719-7;Fabian Zimmermann;36;48;3;;;810;;0;0;0;0;0;0;1;;4;4;1;1
+7;c231;Seraing;15;15300;35682;pzji63r-4;Moritz Fuchs;25;48;2;;Transfer;460;;0;0;0;0;0;1;0;;4;4;1;1
+7;c234;Knokke;0;-51524;89967;pix40i4-2;Yari Lemaire;24;52;1;;Transfer;563;Degradatie;0;0;0;0;0;0;0;;1;1;1;1
+7;c234;Knokke;0;-51524;89967;pammers-0;Maxime Simon;25;48;2;;Transfer;483;;0;0;0;0;0;1;0;;1;1;1;1
+7;c29;FC Dordrecht;15;-205599;711383;p1n6j622-10;Rodolfo Algarañaz;31;63;1;;Transfer;3200;Achterstallig spelersloon;0;0;0;0;0;0;0;;2;1;1;1
+7;c29;FC Dordrecht;15;-205599;711383;p16he6tq-0;Finn Willems;33;61;1;;Transfer;2632;Achterstallig spelersloon;0;0;0;0;0;0;0;;2;1;1;1
+7;c29;FC Dordrecht;15;-205599;711383;p17rr84e-7;Bryan Kanté;22;61;2;;Transfer;2550;;0;0;0;0;0;1;0;;2;1;1;1
+7;c29;FC Dordrecht;15;-205599;711383;p1bzjhqt-9;Felix Seidel;34;60;1;;;2750;Achterstallig spelersloon;0;0;0;0;0;0;0;TOP Oss;2;1;1;1
+7;c29;FC Dordrecht;15;-205599;711383;prezk24-7;Ibrahim Diaby;23;56;2;;Transfer;1425;;0;0;0;0;0;1;0;;2;1;1;1
+8;c101;Preußen Münster;1;-389528;264695;p174fkro-7;Roy Hatagaya;26;62;2;;Transfer;2800;;0;0;0;0;0;1;0;;4;2;1;0
+8;c101;Preußen Münster;1;-389528;264695;p1bq2ojc-0;Sebastian Brandt;23;62;2;;Transfer;3100;;0;0;0;0;0;1;0;;4;2;1;0
+8;c101;Preußen Münster;1;-389528;264695;p1g71npr-4;Filip Schmid;25;60;3;;Transfer;2850;;0;0;0;0;0;1;0;;4;2;1;0
+8;c101;Preußen Münster;1;-389528;264695;p1r4zx7w-5;Christ Tuanzebe;23;59;1;;Transfer;1825;Achterstallig spelersloon;55;1374;0;745;0;0;0;;4;2;1;0
+8;c101;Preußen Münster;1;-389528;264695;pudo6yy-1;Tim Kaiser;33;58;1;;Transfer;1675;Achterstallig spelersloon;19;360;0;194;0;0;0;;4;2;1;0
+8;c101;Preußen Münster;1;-389528;264695;p8tm124-3;Christ Haïdara;32;57;1;;Transfer;1475;Te weinig minuten;10;96;0;0;0;0;0;;4;2;1;0
+8;c101;Preußen Münster;1;-389528;264695;p8gsmi9-1;Borja Sánchez;26;52;2;;Transfer;870;;0;0;0;0;0;1;0;;4;2;1;0
+8;c101;Preußen Münster;1;-389528;264695;p14w9sb0-10;Kelechi Boateng;32;52;1;;Transfer;820;Te weinig minuten;0;0;0;0;0;0;0;;4;2;1;0
+8;c11;Fortuna Sittard;16;-756034;0;p1b6o18d-1;Rayan Bertrand;25;70;1;;;6500;Degradatie;43;654;0;396;0;0;0;Levante;4;4;1;0
+8;c11;Fortuna Sittard;16;-756034;0;p1nyc1cl-0;Andreas Andersen;32;68;2;;;5700;;1;2;1;0;0;1;0;;4;4;1;0
+8;c11;Fortuna Sittard;16;-756034;0;p1nocfnm-1;Mehdi Alaoui;35;65;1;;;3950;Achterstallig spelersloon;54;1458;0;1141;0;0;0;Stoke City;4;4;1;0
+8;c11;Fortuna Sittard;16;-756034;0;pc199ki-6;Ibrahima Kakuta;34;64;1;;Transfer;3600;Degradatie;48;1248;0;1152;0;0;0;;4;4;1;0
+8;c11;Fortuna Sittard;16;-756034;0;pytw06g-2;Luca Rizzo;32;64;1;;Transfer;5100;Achterstallig spelersloon;60;1636;0;1482;0;0;0;;4;4;1;0
+8;c11;Fortuna Sittard;16;-756034;0;p1mrbcxu-5;Luke Harris;33;59;4;;Transfer;1650;Te weinig minuten;13;376;1;214;1;1;0;;4;4;1;0
+8;c11;Fortuna Sittard;16;-756034;0;p1pw997e-9;Jens Kuipers;32;59;3;;Transfer;1375;Te weinig minuten;28;425;1;266;1;1;0;;4;4;1;0
+8;c11;Fortuna Sittard;16;-756034;0;p1ltdn5v-6;Philipp König;25;55;4;;Transfer;940;Te weinig minuten;28;441;1;184;1;1;0;;4;4;1;0
+8;c125;Real Oviedo;0;-460654;325685;p1c6o1m4-6;George Davies;30;61;1;;;2350;Achterstallig spelersloon;0;0;0;0;0;0;0;RKC Waalwijk;1;1;1;1
+8;c125;Real Oviedo;0;-460654;325685;pw7qmkg-2;Charlie Marsh;23;58;2;;Transfer;1450;;0;0;0;0;0;1;0;;1;1;1;1
+8;c125;Real Oviedo;0;-460654;325685;pgsozk2-3;Óscar Aguirre;28;66;1;;;4600;Degradatie;0;0;0;0;0;0;0;Valladolid;1;1;1;1
+8;c157;Cremonese;3;-836461;0;p1fkgqve-4;Salvatore Rinaldi;31;67;1;;Transfer;4450;Degradatie;68;1224;0;1070;0;0;0;;2;12;0;0
+8;c157;Cremonese;3;-836461;0;p1egic3i-0;Pietro Costa;32;66;1;;;4200;Degradatie;42;504;0;240;0;0;0;St. Pauli;2;12;0;0
+8;c157;Cremonese;3;-836461;0;p1lyu2jz-8;Gavin Lavery;31;64;1;;Transfer;3200;Degradatie;17;153;0;0;0;0;0;;2;12;0;0
+8;c157;Cremonese;3;-836461;0;p14tbjs-8;Stefano Mancini;34;61;1;;Transfer;2650;Achterstallig spelersloon;24;648;0;540;0;0;0;;2;12;0;0
+8;c157;Cremonese;3;-836461;0;psyufdi-0;Osman Acheampong;38;61;3;;Transfer;2375;;0;0;0;0;0;1;0;;2;12;0;0
+8;c157;Cremonese;3;-836461;0;p1fugckd-5;Destiny Ferrara;33;60;1;;;2075;Te weinig minuten;48;1008;0;774;0;0;0;Paços de Ferreira;2;12;0;0
+8;c157;Cremonese;3;-836461;0;p3ocsoe-6;Enzo Thomas;31;59;1;;Transfer;2050;Achterstallig spelersloon;63;1323;0;767;0;0;0;;2;12;0;0
+8;c157;Cremonese;3;-836461;0;ptst8gf-7;Moussa Laurent;38;58;2;;;1650;;0;0;0;0;0;0;1;;2;12;0;0
+8;c157;Cremonese;3;-836461;0;p1jf813z-2;Mees de Bruijn;25;55;1;;;1075;Te weinig minuten;66;1219;0;386;0;0;0;Moreirense;2;12;0;0
+8;c157;Cremonese;3;-836461;0;pmias1x-8;Jaakko Lahtinen;29;55;2;;Transfer;1075;;0;0;0;0;0;1;0;;2;12;0;0
+8;c178;Brest;16;-538348;306000;p1d8mu4z-2;Hugo Richard;32;75;1;;;9293;Degradatie;24;408;0;178;0;0;0;AZ;3;3;1;1
+8;c178;Brest;16;-538348;306000;p1slg1d8-0;Daniele Gentile;27;72;1;;;10300;Degradatie;22;132;0;0;0;0;0;Paris FC;3;3;1;1
+8;c178;Brest;16;-538348;306000;p1ncp61p-9;Nathan Simon;29;65;2;;Transfer;3080;;0;0;0;0;0;1;0;;3;3;1;1
+8;c178;Brest;16;-538348;306000;pu1e731-1;Ryan Hill;22;58;3;;;1408;;0;0;0;0;0;1;0;;3;3;1;1
+8;c178;Brest;16;-538348;306000;p1ktgbr5-6;Matthias Fuchs;32;56;1;;Transfer;946;Te weinig minuten;1;27;0;9;0;0;0;;3;3;1;1
+8;c178;Brest;16;-538348;306000;p16vl8mr-2;Clément Rousseau;24;54;1;;Transfer;705;Te weinig minuten;19;399;0;10;0;0;0;;3;3;1;1
+8;c178;Brest;16;-538348;306000;p11y960-2;Mathis Diaby;23;54;2;;Transfer;740;;0;0;0;0;0;1;0;;3;3;1;1
+8;c178;Brest;16;-538348;306000;poih543-0;Mattéo Dubois;23;45;1;;Transfer;248;Onvrede over de samenwerking;1;24;0;0;0;0;0;;3;3;1;1
+8;c201;Amiens;15;169959;63964;p10l7bm1-3;Pape Jakobs;32;60;1;;;1775;Achterstallig spelersloon;0;0;0;0;0;0;0;RKC Waalwijk;3;8;0;0
+8;c201;Amiens;15;169959;63964;p1018483-1;Théo Fournier;32;60;2;;;1675;Te weinig minuten;2;27;2;11;1;1;0;;3;8;0;0
+8;c201;Amiens;15;169959;63964;p10v6xb0-4;Rayan Fofana;29;59;2;;Transfer;1900;;0;0;0;0;0;1;0;;3;8;0;0
+8;c201;Amiens;15;169959;63964;pn35w79-1;Antoine Laurent;24;59;1;;Transfer;1716;Achterstallig spelersloon;33;918;0;273;0;0;0;;3;8;0;0
+8;c201;Amiens;15;169959;63964;psd6r3q-10;Jacob Murray;31;59;3;;;1800;Te weinig minuten;1;22;1;9;1;1;0;;3;8;0;0
+8;c230;Virton;12;-205190;56662;pfoqks6-7;Carlos Aguirre;33;61;3;;Transfer;2850;;0;0;0;0;0;1;0;;4;4;1;1
+8;c230;Virton;12;-205190;56662;p6x8s1d-4;Mamadou Cissé;32;59;2;;Transfer;1900;;0;0;0;0;0;1;0;;4;4;1;1
+8;c230;Virton;12;-205190;56662;p1tf209u-2;Rayan François;31;51;2;;Transfer;730;;0;0;0;0;0;1;0;;4;4;1;1
+8;c230;Virton;12;-205190;56662;p197d0mz-6;Lars Janssen;26;51;2;;Transfer;820;;0;0;0;0;0;1;0;;4;4;1;1
+8;c230;Virton;12;-205190;56662;ph632fo-6;André Thiam;29;48;1;;Transfer;400;Te weinig minuten;0;0;0;0;0;0;0;;4;4;1;1
+8;c230;Virton;12;-205190;56662;p1rmydey-5;Renato Leite;25;44;1;;Transfer;270;Achterstallig spelersloon;44;924;0;535;0;0;0;;4;4;1;1
+8;c230;Virton;12;-205190;56662;pgcmn1m-2;Arthur Barbosa;27;50;1;;Transfer;730;Achterstallig spelersloon;24;618;0;534;1;0;0;;4;4;1;1
+8;c270;Amarante;5;-665534;164677;ptkqcxc-2;Geovany Machado;23;62;3;;Transfer;2420;;0;0;0;0;0;1;0;;4;3;1;0
+8;c270;Amarante;5;-665534;164677;pz3vlvf-3;Marco Colombo;29;58;2;;Transfer;1760;;0;0;0;0;0;1;0;;4;3;1;0
+8;c270;Amarante;5;-665534;164677;p8o4raw-7;Diogo Silva;29;57;1;;Transfer;1430;Degradatie;44;1188;0;786;0;0;0;;4;3;1;0
+8;c270;Amarante;5;-665534;164677;pkf0rla-12;Manolis Dimitriou;31;57;1;;;1298;Degradatie;0;0;0;0;0;0;0;Casa Pia;4;3;1;0
+8;c270;Amarante;5;-665534;164677;pvklm6h-4;Ethan MacDonald;40;52;1;;Transfer;801;Te weinig minuten;0;0;0;0;0;0;1;;4;3;1;0
+8;c270;Amarante;5;-665534;164677;peb3mtn-1;André Ribeiro;30;45;1;;;264;;42;882;0;591;0;0;0;Boavista;4;3;1;0
+8;c270;Amarante;5;-665534;164677;p19lt99o-6;Jens Mulder;27;48;2;;Transfer;600;;0;0;0;0;1;1;0;;4;3;1;0
+8;c270;Amarante;5;-665534;164677;p1je0wyb-5;Danilo Pereira;36;52;1;;Transfer;1325;Achterstallig spelersloon;0;0;0;0;1;0;0;;4;3;1;0
+8;c270;Amarante;5;-665534;164677;p1e2cn5-0;Josh Dawson;20;61;2;;Transfer;3400;;0;0;0;0;1;1;0;;4;3;1;0
+8;c28;VVV-Venlo;16;5233;65178;p18wjpgo-4;Boaz Willems;24;60;1;;Transfer;2275;Achterstallig spelersloon;0;0;0;0;0;0;0;;4;4;1;1
+8;c28;VVV-Venlo;16;5233;65178;p105k3mr-33;Florin Dinu;35;56;2;;Transfer;1900;;0;0;0;0;0;1;0;;4;4;1;1
+8;c28;VVV-Venlo;16;5233;65178;p1lxeqj1-2;Jere Laine;30;55;1;;Transfer;1350;Achterstallig spelersloon;0;0;0;0;0;0;0;;4;4;1;1
+8;c28;VVV-Venlo;16;5233;65178;pzrl1xx-0;Kenneth Mahabier;26;53;2;;Transfer;930;;0;0;0;0;0;1;0;;4;4;1;1
+8;c28;VVV-Venlo;16;5233;65178;p1uzfbhl-1;Sven van der Meer;22;45;3;;Transfer;270;;0;0;0;0;0;1;0;;4;4;1;1
+8;c28;VVV-Venlo;16;5233;65178;pv5l5by-2;Nikola Šarić;24;45;2;;;310;;0;0;0;0;0;1;0;;4;4;1;1
+9;c101;Preußen Münster;0;-428931;563432;p174fkro-7;Roy Hatagaya;27;62;1;;;2800;Achterstallig spelersloon;0;0;0;0;0;0;0;Sparta Rotterdam;1;1;1;1
+9;c101;Preußen Münster;0;-428931;563432;p8gsmi9-1;Borja Sánchez;27;52;1;;;870;Te weinig minuten;0;0;0;0;0;0;0;;1;1;1;1
+9;c101;Preußen Münster;0;-428931;563432;p1bq2ojc-0;Sebastian Brandt;24;62;1;;Transfer;3100;Degradatie;0;0;0;0;0;0;0;;1;1;1;1
+9;c11;Fortuna Sittard;0;-609593;271910;p1nyc1cl-0;Andreas Andersen;33;68;1;;;5700;Degradatie;60;1320;0;824;0;0;0;Stoke City;3;3;1;0
+9;c11;Fortuna Sittard;0;-609593;271910;p1mrbcxu-5;Luke Harris;34;58;3;;Transfer;1650;;0;0;0;0;0;1;0;;3;3;1;0
+9;c11;Fortuna Sittard;0;-609593;271910;p1pw997e-9;Jens Kuipers;33;58;2;;Transfer;1375;;0;0;0;0;0;1;0;;3;3;1;0
+9;c11;Fortuna Sittard;0;-609593;271910;p1ltdn5v-6;Philipp König;26;54;3;;Transfer;940;;0;0;0;0;0;1;0;;3;3;1;0
+9;c159;Pisa;3;-419678;0;p1svfn27-1;Luca Gallo;35;68;1;;;3696;;16;288;0;174;0;0;0;Rodez;4;10;0;0
+9;c159;Pisa;3;-419678;0;p1azfzt2-6;Sven Kok;29;67;1;;Transfer;2904;Degradatie;30;198;0;0;0;0;0;;4;10;0;0
+9;c159;Pisa;3;-419678;0;p75sr2r-8;Koen de Groot;31;66;3;;;5000;Degradatie;61;1143;1;630;1;1;0;;4;10;0;0
+9;c159;Pisa;3;-419678;0;p17z8f3h-4;Kevin Schulz;30;64;1;;;2596;Degradatie;0;0;0;0;0;0;0;;4;10;0;0
+9;c159;Pisa;3;-419678;0;peqmsxc-0;Juan Pablo Miranda;25;60;2;;Verhuur;1386;;1;8;0;0;0;1;0;;4;10;0;0
+9;c159;Pisa;3;-419678;0;p1uu5g85-1;Khuliso Ngcobo;20;60;2;;Transfer;1606;;0;0;0;0;0;1;0;;4;10;0;0
+9;c159;Pisa;3;-419678;0;p1utcux0-8;Giovanni Coppola;31;56;1;;;862;;41;855;0;611;0;0;0;;4;10;0;0
+9;c159;Pisa;3;-419678;0;p63pidn-3;Ricardo Jesus;22;54;3;;;800;Te weinig minuten;65;2301;1;451;1;1;0;;4;10;0;0
+9;c18;Telstar;17;-238056;361754;p16ucffj-2;George Green;35;64;1;;Transfer;6000;Achterstallig spelersloon;0;0;0;0;0;0;0;;4;4;1;1
+9;c18;Telstar;17;-238056;361754;p1p2f621-3;Hugo Vincent;24;60;2;;Transfer;2375;;0;0;0;0;0;1;0;;4;4;1;1
+9;c18;Telstar;17;-238056;361754;p1ycjg2a-4;Fabian Fuchs;33;58;1;;Transfer;2900;Achterstallig spelersloon;13;243;0;162;0;0;0;;4;4;1;1
+9;c18;Telstar;17;-238056;361754;p1xikmzd-1;Eloy Janga;35;55;2;;;1450;;0;0;0;0;0;1;0;;4;4;1;1
+9;c18;Telstar;17;-238056;361754;pvrskp1-0;Kelechi Ansah;34;53;1;;;950;Achterstallig spelersloon;13;405;0;270;0;0;0;;4;4;1;1
+9;c18;Telstar;17;-238056;361754;pwwe0jl-9;Jelle Verhaegen;29;52;1;;Transfer;870;Te weinig minuten;0;0;0;0;0;0;0;;4;4;1;1
+9;c18;Telstar;17;-238056;361754;p1x6ph9z-1;Nélson Oliveira;23;48;2;;Transfer;450;;0;0;0;0;0;1;0;;4;4;1;1
+9;c18;Telstar;17;-238056;361754;p1ufzspj-6;Ayoub Djebbar;30;48;2;;Transfer;470;;0;0;0;0;0;1;0;;4;4;1;1
+9;c242;Famalicão;15;262637;583596;pieu2hd-0;Tiago Correia;34;71;1;;;7300;Achterstallig spelersloon;0;0;0;0;0;0;0;Troyes;4;2;1;1
+9;c242;Famalicão;15;262637;583596;p1s9owcr-1;Fidan Uzuni;29;70;2;;Transfer;11900;;0;0;0;0;0;1;0;;4;2;1;1
+9;c242;Famalicão;15;262637;583596;pwas89u-7;Renato;25;63;3;;Transfer;2700;;0;0;0;0;0;1;0;;4;2;1;1
+9;c242;Famalicão;15;262637;583596;pv8gedr-7;Bartosz Wiśniewski;27;53;2;;Transfer;980;;0;0;0;0;0;1;0;;4;2;1;1
+9;c242;Famalicão;15;262637;583596;p1xe401n-6;Ryan de Graaf;35;41;2;;Transfer;350;;0;0;0;0;0;1;0;;4;2;1;1
+9;c270;Amarante;0;-449224;457227;ptkqcxc-2;Geovany Machado;24;62;2;;Transfer;2710;;0;0;0;0;0;1;0;;1;1;1;1
+9;c270;Amarante;0;-449224;457227;p1e2cn5-0;Josh Dawson;21;62;1;;Transfer;3400;Competitieniveau;0;0;0;0;0;0;0;;1;1;1;1
+9;c270;Amarante;0;-449224;457227;pz3vlvf-3;Marco Colombo;30;58;1;;Transfer;1971;Degradatie;0;0;0;0;0;0;0;;1;1;1;1
+9;c90;Hannover 96;15;-426812;160544;p1xvio1e-4;Dominik Weber;38;68;1;;;7700;Achterstallig spelersloon;67;468;0;0;0;0;1;;3;3;1;1
+9;c90;Hannover 96;15;-426812;160544;pg77vxm-6;Bence Mészáros;28;66;2;;Transfer;6000;;0;0;0;0;0;1;0;;3;3;1;1
+9;c90;Hannover 96;15;-426812;160544;p5df2pc-3;Lennart Lehmann;26;65;2;;Transfer;5200;;0;0;0;0;0;1;0;;3;3;1;1
+9;c90;Hannover 96;15;-426812;160544;pwmc7vh-6;Jannik Schulz;26;65;1;;;4150;Achterstallig spelersloon;45;954;0;636;0;0;0;TOP Oss;3;3;1;1
+9;c90;Hannover 96;15;-426812;160544;p1b9t56f-1;Jordi Pauwels;25;38;2;;Transfer;170;;0;0;0;0;0;1;0;;3;3;1;1
+9;c99;Fortuna Düsseldorf;15;-46280;0;p1nhb9bp-0;Lennart Krause;32;70;3;;;6500;Competitieniveau;1;2;1;0;1;1;0;;4;9;0;0
+9;c99;Fortuna Düsseldorf;15;-46280;0;p1en29bk-0;Dia Yosef;30;66;1;;;3200;;26;495;0;288;0;0;0;Genk;4;9;0;0
+9;c99;Fortuna Düsseldorf;15;-46280;0;psn6ql2-0;Duarte Antunes;26;64;2;;;2850;;1;8;1;5;0;1;0;;4;9;0;0
+9;c99;Fortuna Düsseldorf;15;-46280;0;p3wr6xi-4;Mohammed Onuoha;28;64;2;;;2150;;1;14;0;12;0;1;0;;4;9;0;0
+9;c99;Fortuna Düsseldorf;15;-46280;0;p1n7bnmq-1;Benedikt Fischer;27;62;1;;;2325;;41;1098;0;678;0;0;0;;4;9;0;0
+9;c99;Fortuna Düsseldorf;15;-46280;0;p1mdcujt-4;Lukas Scholz;31;61;2;;;1650;;1;10;0;8;0;1;0;;4;9;0;0
+9;c99;Fortuna Düsseldorf;15;-46280;0;p1mxc1xr-2;Ivo Petrović;32;60;1;;;1675;;27;402;0;141;0;0;0;Hamburger SV;4;9;0;0
+9;c99;Fortuna Düsseldorf;15;-46280;0;pvtn9rq-3;Ties Vermeulen;37;59;1;;Transfer;1700;Te weinig minuten;0;0;0;0;0;0;0;;4;9;0;0
+10;c11;Fortuna Sittard;0;-277428;449609;p1mrbcxu-5;Luke Harris;35;58;2;;Transfer;1650;;0;0;0;0;0;1;0;;2;2;1;1
+10;c11;Fortuna Sittard;0;-277428;449609;p1ltdn5v-6;Philipp König;27;54;2;;Transfer;940;;0;0;0;0;0;1;0;;2;2;1;1
+10;c145;Fiorentina;16;-2315289;0;p17o9fmp-0;Milan Szabó;20;84;3;;;47500;;0;0;0;0;0;1;0;;2;9;0;0
+10;c145;Fiorentina;16;-2315289;0;polh2vq-3;Andrea Bruno;38;79;2;;;27500;;1;8;0;0;0;0;1;;2;9;0;0
+10;c145;Fiorentina;16;-2315289;0;p1pyjm11-10;Johan Borja;33;79;2;;;28000;;1;2;1;1;0;1;0;;2;9;0;0
+10;c145;Fiorentina;16;-2315289;0;pfh8h59-6;Junya Ito;27;78;1;;;23500;;34;720;0;720;0;0;0;Standard;2;9;0;0
+10;c145;Fiorentina;16;-2315289;0;p1n1aymt-4;Damion Pinnock;36;74;1;;Transfer;15900;Te weinig minuten;0;0;0;0;0;0;1;;2;9;0;0
+10;c145;Fiorentina;16;-2315289;0;p1v4jikx-5;Yaser Rodríguez;32;72;1;;;8600;;41;519;0;51;0;0;0;Sampdoria;2;9;0;0
+10;c145;Fiorentina;16;-2315289;0;pv0mesj-6;Bruno Pinto;28;46;1;;;430;;3;63;0;54;1;0;0;;2;9;0;0
+10;c145;Fiorentina;16;-2315289;0;p19q4ed0-7;Thomas Timmermans;38;36;1;;;120;;3;46;0;37;1;0;0;;2;9;0;0
+10;c167;Bari;15;-390714;37624;p13twzeh-2;Francesco Gentile;26;69;2;;Transfer;8300;;0;0;0;0;0;1;0;;4;8;0;0
+10;c167;Bari;15;-390714;37624;p1nzgjvr-2;Marco Wagner;27;68;2;;;8400;;1;8;0;0;0;1;0;;4;8;0;0
+10;c167;Bari;15;-390714;37624;p1cgcvl1-4;Raoul Bianco;35;58;1;;Transfer;2125;Te weinig minuten;0;0;0;0;0;0;0;;4;8;0;0
+10;c167;Bari;15;-390714;37624;p1bwdo73-6;Lorenzo Longo;26;51;2;;;580;;1;12;0;4;0;1;0;;4;8;0;0
+10;c167;Bari;15;-390714;37624;p1252tuz-4;Andrea Mancini;20;50;2;;;470;;1;8;0;4;0;1;0;;4;8;0;0
+10;c197;Pau;16;-30343;169961;px388va-4;Ilias Jaziri;33;67;2;;Transfer;3784;;0;0;0;0;0;1;0;;4;4;1;1
+10;c197;Pau;16;-30343;169961;pxp9t7k-0;Jules Touré;27;66;1;;;3550;Degradatie;0;0;0;0;0;0;0;OH Leuven;4;4;1;1
+10;c197;Pau;16;-30343;169961;p1yf85xp-0;Riechedly Hooi;36;64;2;;Transfer;3212;;0;0;0;0;0;1;0;;4;4;1;1
+10;c197;Pau;16;-30343;169961;p123i1xp-2;Mamadou Keïta;26;63;2;;;2596;;1;12;0;4;0;1;0;;4;4;1;1
+10;c197;Pau;16;-30343;169961;pyh69c5-1;Louis Michel;38;59;1;;Transfer;2134;Achterstallig spelersloon;0;0;0;0;0;0;0;;4;4;1;1
+10;c197;Pau;16;-30343;169961;py76nn6-0;Louis Morin;27;59;3;;Transfer;1650;;1;19;1;9;1;1;0;;4;4;1;1
+10;c197;Pau;16;-30343;169961;p1e3msz2-4;Enzo Blanc;25;58;1;;Transfer;1056;Te weinig minuten;0;0;0;0;0;0;0;;4;4;1;1
+10;c222;Lommel;15;-27415;0;p1rl1pxs-6;Jamie Harris;30;59;4;;;2350;Degradatie;1;16;1;12;1;1;0;;4;4;1;0
+10;c222;Lommel;15;-27415;0;pp8cdvd-4;Bilal Benjelloun;36;59;2;;;1900;Achterstallig spelersloon;2;21;2;17;1;1;0;;4;4;1;0
+10;c222;Lommel;15;-27415;0;p1m04f23-4;Kenneth Kudus;37;54;1;;;1500;Te weinig minuten;67;507;0;0;0;0;1;;4;4;1;0
+10;c222;Lommel;15;-27415;0;p1t52ekv-1;Ilias Michiels;35;49;2;;;510;Te weinig minuten;2;33;2;29;1;1;0;;4;4;1;0
+10;c222;Lommel;15;-27415;0;pbhwd90-1;Ryan Moreira;31;26;2;;;39;;1;8;0;4;0;1;0;;4;4;1;0
+10;c237;Roeselare;15;-74583;0;p1f289ep-0;Ilias Dumont;23;60;2;;Transfer;1175;;0;0;0;0;0;1;0;;3;10;0;0
+10;c237;Roeselare;15;-74583;0;p1k2ze7a-5;Mason Thompson;30;52;1;;;980;;53;1044;0;917;0;0;0;;3;10;0;0
+10;c237;Roeselare;15;-74583;0;p3ed6zf-5;Raphaël Leroy;38;51;1;;;1025;;37;693;0;693;0;0;0;;3;10;0;0
+10;c237;Roeselare;15;-74583;0;p1n8xc2z-4;Sem Verhoeven;26;47;1;;Transfer;510;Te weinig minuten;0;0;0;0;0;0;0;;3;10;0;0
+10;c237;Roeselare;15;-74583;0;p1fed366-4;Sem Schouten;33;47;2;;;560;;1;2;1;0;0;1;0;;3;10;0;0
+10;c237;Roeselare;15;-74583;0;p146bbmf-4;Mathias Lambert;26;46;2;;;440;;0;0;0;0;0;1;0;;3;10;0;0
+10;c58;Sheffield United;4;-485780;0;p1j8a1tr-4;Marcus Marsh;28;74;1;;;8847;Degradatie;38;228;0;0;0;0;0;sc Heerenveen;4;9;0;0
+10;c58;Sheffield United;4;-485780;0;pth55vm-14;Mamadou Diarra;31;65;1;;;3597;Te weinig minuten;51;339;0;0;0;0;0;OH Leuven;4;9;0;0
+10;c58;Sheffield United;4;-485780;0;p1fi872w-2;Tim Postma;23;65;3;;Transfer;2992;;0;0;0;0;0;1;0;;4;9;0;0
+10;c58;Sheffield United;4;-485780;0;p3dzm72-4;Morgan Baker;37;63;2;;;2900;;2;3;2;0;1;1;0;;4;9;0;0
+10;c58;Sheffield United;4;-485780;0;pvbdqpp-0;Santiago Acosta;24;61;2;;Transfer;2020;Te weinig minuten;78;717;0;0;0;1;0;;4;9;0;0
+10;c58;Sheffield United;4;-485780;0;p4xyfcm-0;Tobias Fischer;26;55;4;;Verhuur;1010;Te weinig minuten;2;41;1;14;1;1;0;;4;9;0;0
+10;c58;Sheffield United;4;-485780;0;p1rga23q-1;Charlie Hughes;26;53;1;;;660;Te weinig minuten;41;861;0;480;0;0;0;Penafiel;4;9;0;0

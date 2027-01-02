@@ -1,4 +1,4 @@
-"""Vergelijk twee uitgepakte releases met dezelfde lokale carrière-export (S1)."""
+"""Vergelijk twee uitgepakte releases met dezelfde lokale carrière-export."""
 from argparse import ArgumentParser
 from functools import partial
 from http.server import ThreadingHTTPServer
@@ -14,7 +14,7 @@ from browser import Handler, ROOT, DIST, ZIP
 MEASURE = """async repeats=>{
  const S=window.storeTest, now=()=>performance.now(), raw=await (await fetch('./example')).blob();
  const {w}=await S.readBackupFile(raw), id=w.id;
- if(!S.validWorld(w)||w.year!==1)throw Error('Geen geldig eerste seizoen');
+ if(!S.validWorld(w)||!Number.isSafeInteger(w.year)||w.year<1)throw Error('Ongeldige carrière');
  const count=k=>w.fixtures.reduce((n,f)=>n+(f[k]?new Blob([JSON.stringify(f[k])]).size:0),0);
  const result={seed:w.seed,year:w.year,day:w.day,games:w.fixtures.filter(f=>f.sc).length,
   json:new Blob([JSON.stringify(w)]).size,packed23:count('packed23'),analysis21:count('analysis21'),
@@ -32,7 +32,7 @@ MEASURE = """async repeats=>{
    get.onerror=()=>no(get.error);get.onsuccess=()=>ok(get.result);
   })}finally{db.close()}
  }));
- result.payload=rows.reduce((n,r)=>n+(r instanceof Blob?r.size:new Blob([JSON.stringify(r)]).size),0);
+ result.payload=rows.reduce((n,r)=>n+(r instanceof Blob?r.size:new Blob([JSON.stringify(r)]).size+(r?.packed20?.blob?.size||0)),0);
  result.parts=rows.length;
  for(let i=0;i<repeats;i++){
   const t=now(),copy=structuredClone(w);result.clone.push(now()-t);

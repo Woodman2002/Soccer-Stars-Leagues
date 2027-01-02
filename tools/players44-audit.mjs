@@ -32,7 +32,12 @@ export function observePlayers44({international:I,youth:Y,deals:D,abroad:B,playe
   }
   for(const p of w.free)source.set(p.id,'vrij');
   for(const n of Object.values(w.globe20.nations))for(const p of n.depth21||[])source.set(p.id,p.young42?'jeugd extern':'extern');
-  for(const [id,p] of register)(groups['n'+p.nat]??=[]).push([id,source.get(id),I.available42(w,p)?'':p.injuredUntil>w.day?'letsel':'schorsing']);
+  for(const [id,p] of register){
+   const code=I.nation49?.(p)??p.nat;
+   const player=[id,source.get(id),I.available42(w,p)?'':p.injuredUntil>w.day?'letsel':'schorsing'];
+   if(p.dual49)player.push(p.nat,p.dual49.also);
+   (groups['n'+code]??=[]).push(player);
+  }
   const games=placed||w.fixtures.filter(f=>f.type==='intl'&&(admission||f.day===w.day));
   const ids=placed?new Set(placed.flatMap(f=>[f.h,f.a])):admission?Object.keys(w.globe20.nations):Object.keys(w.nationalCamp.squads);
   for(const id of ids){
@@ -120,7 +125,7 @@ export function observePlayers44({international:I,youth:Y,deals:D,abroad:B,playe
   for(const n of Object.values(w.globe20.nations)){
    const t=n.employer42,b=t?.years42?.at(-1),a=t?.alumni29;
    if(b?.year===w.year)push('opleiding extern',t.id,b.opening,b.closing,b.receipts,b.payroll,b.fees,b.scouts,b.proceeds,
-    t.reach42,t.education42,a?.promoted||0,a?.estimatedUse44||0,a?.trialContracts||0,a?.lost||0);
+    t.reach42,t.education42,a?.promoted||0,a?.estimatedUse44||0,a?.trialContracts||0,a?.lost||0,b.teaching??0);
   }
  });
  wrap(D,'startCareer21',()=>{flush();season=w.year;drawn.clear();camp(true);flush()});

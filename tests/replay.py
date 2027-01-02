@@ -16,7 +16,7 @@ def run(page, site, url):
     names = json.loads((ROOT / "src/bundles.json").read_text())["ui/game.js"]
     # Only the test page gets access to the modules. No production hooks.
     modules = ["core/match.js", "world/career.js", "core/replay.js",
-               "ui/review.js", "ui/shared.js", "core/match-stats.js", "ui/statistics.js"]
+               "ui/review.js", "ui/shared.js", "core/match-stats.js", "ui/statistics.js","core/formations.js","core/clock.js","ui/fixture-report.js"]
     aliases = [f"module{names.index(key)}" for key in modules]
     page.route("**/ui/game.js", lambda route: route.fulfill(
         content_type="application/javascript",
@@ -68,7 +68,11 @@ def run(page, site, url):
         def check_line(route):
             line = page.locator(".reviewline")
             print(route, line.inner_text(), flush=True)
-            expect(line).to_contain_text("Zet van " + expected["actor"])
+            expect(line.locator("b").first).to_have_text(expected["actor"])
+            if legacy:
+                expect(line).to_contain_text("Zet van " + expected["actor"])
+            else:
+                assert line.inner_text().count(expected["actor"]) == 1
             label = "Eigen doelpunt" if event["own"] else "Doelpunt"
             expect(line).to_contain_text(label + " van " + event["player"])
             if legacy:
@@ -90,6 +94,23 @@ def run(page, site, url):
           return hits;
         }""")
         assert len(hits)>=2
+        if mode=='nieuw':
+            page.emulate_media(reduced_motion='reduce')
+            page.evaluate("()=>testFilm[3].showReplay(liveFilm)")
+            expect(page.locator('#reviewplay')).to_have_text('Afspelen')
+            slider=page.locator('#replaystep')
+            expect(slider).to_have_value('0')
+            page.locator('#contactNext').press('Enter')
+            expected_tick=str(hits[0]['step'])
+            expect(slider).to_have_attribute('data-tick',expected_tick)
+            expect(page.locator('.contactNav output')).to_contain_text(expected['actor'])
+            for mode49 in ['all','off','recent']:
+                page.locator('#trace49').select_option(mode49)
+                expect(slider).to_have_attribute('data-tick',expected_tick)
+            slider.press('Home')
+            slider.evaluate("s=>{s.value=0;s.dispatchEvent(new Event('input'))}")
+            page.emulate_media(reduced_motion='no-preference')
+            print('OK minder beweging, toetsenbord, naam en drie balsporen',flush=True)
         for direction,indices in [('Next',range(len(hits))),('Back',range(len(hits)-2,-1,-1))]:
             for i in indices:
                 page.locator('#contact'+direction).tap()
@@ -100,6 +121,7 @@ def run(page, site, url):
         page.evaluate("openReport()")
         page.locator(".a21-film").click()
         check_line("film")
+        expect(page.locator('#planFilm49')).to_have_count(0 if legacy else 1)
         page.evaluate("openReport()")
         page.locator('[data-set23=tab][data-v=Schoten]').click()
         page.locator('[data-set23=play]').first.click()
@@ -108,9 +130,57 @@ def run(page, site, url):
         page.locator(".a21-film").click()
         check_line("zonder xG")
         assert page.evaluate("savedFilm.goals[0]") == event
+    page.evaluate("""()=>{
+      const {h,a,sc}=savedFilm;
+      const scoreOnly={h,a,sc,type:'league',stage:0,day:27};
+      testFilm[9].fixtureReport(scoreOnly,1,id=>teams[id].name);
+    }""")
+    expect(page.locator("#sheet .fixture-pair strong")).to_have_text(" – ".join(map(str,archive['sc'])))
+    expect(page.locator("#sheet .fixture-pair b")).to_have_text([original["teams"][archive[side]]["name"] for side in ('h','a')])
+    expect(page.locator("#sheet .a21-film,#sheet #practiseframe,#sheet [data-set23=play]")).to_have_count(0)
+    page.evaluate("""()=>{
+      const {h,a,sc,stats,goals}=savedFilm;
+      testFilm[9].fixtureReport({h,a,sc,stats,goals,summary23:true,type:'league',stage:0,day:27},1,id=>teams[id].name);
+    }""")
+    expect(page.locator("#sheet")).to_contain_text("Er is geen film opgeslagen.")
+    expect(page.locator("#sheet .ssl-goals li")).to_have_count(len(archive['goals']))
+    page.locator('#sheet [data-stats49]>summary').click()
+    expect(page.locator('#sheet [data-stats49]>.match-stats')).to_have_count(1)
+    for label,index in [('Zetten',0),('Doelpogingen',2),('Wissels',10)]:
+        if index>=len(archive['stats'][0]):continue
+        row=page.locator("#sheet .match-stats tr").filter(has_text=label)
+        expect(row.locator('td')).to_have_text([str(stats[index]) for stats in archive['stats']])
+    expect(page.locator("#sheet .a21-film,#sheet #practiseframe,#sheet [data-set23=play]")).to_have_count(0)
     page.evaluate("testFilm[3].showReplay({...liveFilm,goals:[{player:'Fout',side:1,half:1,own:true}]})")
     expect(page.locator(".reviewline")).not_to_contain_text("Fout")
     expect(page.locator(".reviewline")).not_to_contain_text("geduwd")
+    page.evaluate("""() => {
+      const [M,C,R,V,U,S,D,G,K]=testFilm;
+      const m=M.createMatch(...Object.values(teams),{seed:123,perHalf:6,first:0});
+      m.recordReplays=true;
+      const move=()=>{
+        if(!M.shoot(m,{slot:5*m.turn,angle:0,power:.09}))throw Error('Geen schot');
+        while(m.phase==='rolling')M.tick(m);
+      };
+      move();G.plan21(m,1,G.forms.Breed,'Flank <links>');move();
+      m.clock.elapsed=K.boundary(m)-1;M.advanceAim(m,1);M.resumeHalf(m);
+      move();move();
+      V.showReplay({...R.load21({film21:R.pack21(m)}),teams:m.teams});
+    }""")
+    panel=page.locator('#planFilm49')
+    panel.locator('summary').click()
+    expect(panel).to_contain_text('Flank <links>')
+    expect(panel).to_contain_text('Tweede helft · vanaf zet 3')
+    expect(panel).to_contain_text('Eerste helft · vanaf zet 1')
+    expect(panel.locator('svg')).to_have_count(4)
+    expect(panel.locator('links')).to_have_count(0)
+    for width in [320,390,844,1280]:
+        page.set_viewport_size(dict(width=width,height=740))
+        assert panel.evaluate("e=>e.scrollWidth<=e.clientWidth+1&&document.getElementById('sheet').scrollWidth<=innerWidth+1")
+    page.select_option('#history20','1')
+    expect(panel).not_to_contain_text('Flank <links>')
+    expect(panel.locator('svg')).to_have_count(2)
+    print("OK werkelijk plan vóór en na rust, inclusief naam en vier schermformaten")
     print("OK afwijkende historie toont geen onbevestigde doelpuntenmaker")
 
 

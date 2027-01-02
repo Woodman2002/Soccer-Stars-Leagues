@@ -1,0 +1,25 @@
+dag;toets;motor;speler;belangstelling;voorstel_in_aanmerking;betaalbare_termijnen;eerste_antwoord;laatste_antwoord;laagste_tekengeld
+7;na beoordeling;121;Kobbie Mills;1;0;0;;;2000
+7;na beoordeling;121;Danny Hill;1;0;0;;;1000
+7;na beoordeling;121;Marcus Ellis;0;0;2;9;9;0
+7;na beoordeling;121;Kevon Bell;0;0;4;10;10;0
+7;na beoordeling;actueel;Kobbie Mills;1;0;0;;;2000
+7;na beoordeling;actueel;Danny Hill;1;0;0;;;1000
+7;na beoordeling;actueel;Marcus Ellis;0;0;2;9;9;0
+7;na beoordeling;actueel;Kevon Bell;0;0;4;10;10;0
+14;na beoordeling;121;Kobbie Mills;1;0;0;;;2000
+14;na beoordeling;121;Danny Hill;1;0;0;;;1000
+14;na beoordeling;121;Marcus Ellis;0;0;2;16;16;0
+14;na beoordeling;121;Kevon Bell;0;0;4;16;16;0
+14;na beoordeling;actueel;Kobbie Mills;1;0;0;;;2000
+14;na beoordeling;actueel;Danny Hill;1;0;0;;;1000
+14;na beoordeling;actueel;Marcus Ellis;0;0;2;16;16;0
+14;na beoordeling;actueel;Kevon Bell;0;0;4;16;16;0
+17;ochtend;121;Kobbie Mills;1;0;0;;;2000
+17;ochtend;121;Danny Hill;1;0;0;;;1000
+17;ochtend;121;Marcus Ellis;0;0;2;19;19;0
+17;ochtend;121;Kevon Bell;0;0;4;20;20;0
+17;ochtend;actueel;Kobbie Mills;1;0;0;;;2000
+17;ochtend;actueel;Danny Hill;1;0;0;;;1000
+17;ochtend;actueel;Marcus Ellis;0;0;2;19;19;0
+17;ochtend;actueel;Kevon Bell;0;0;4;20;20;0

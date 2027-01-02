@@ -8,6 +8,7 @@ import json
 from playwright.sync_api import sync_playwright,expect
 from coach_upgrade import install,export,DIST,ZIP
 from facilities import load,tap
+from beslisagenda import layout as sizes
 
 def trial(browser,archive,folder,shots):
     late=folder/'laat.json'
@@ -47,8 +48,17 @@ writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
         expect(p.locator('#preview29')).to_contain_text('Belangstelling doorgeven')
         expect(p.locator('[data-act="academy14:send:'+pid+'"]')).to_have_count(0)
         layout(p,'vraag')
+        preview=p.locator('#preview29')
+        assert preview.inner_text().count('Champions League')==1
+        expect(preview).to_contain_text('5 juli 2027')
+        expect(preview).to_contain_text('jonger zijn dan 21')
+        sizes(p,None,'vraag','#preview29')
         tap(p,'academy14:call:'+pid)
         expect(p.locator('#preview29')).to_contain_text('belangstelling is doorgegeven',timeout=30000)
+        assert preview.inner_text().count('Champions League')==1
+        expect(preview).to_contain_text('geen bod en krijgt geen voorrang')
+        expect(preview).not_to_contain_text('wacht op bevestiging')
+        sizes(p,None,'contact','#preview29')
         assert p.reload().from_service_worker
         p.locator('.hero31 [data-act^="load:"]').first.tap()
         sheet(p)
@@ -70,16 +80,39 @@ w.entries=w.nextEntries41=[[t.id],[],[]];
 if(Y.route42(w,t,p,w.year+1,true,{before:87,after:87})!=='stay')throw Error('Geen herbeoordeling');
 delete w.nextEntries41;
 w.year++;w.day=0;t.intake14.year=w.year;Y.openContacts45(w);
+// 2.48 attached the player ID to a return call but stored no office.
+const mail=w.news.find(n=>n.youth29===p.id);
+delete mail.office32;
+mail.msg=p.name+' · Het Champions League-ticket van '+t.name+' is bevestigd. Bekijk vandaag bij Scouting › Jeugd opnieuw of je een voorstel wilt doen.';
 writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
 """,str(new)],check=True)
     with install(browser,archive,touch=True) as p:
-        load(p,new);sheet(p)
-        expect(p.locator('#preview29')).to_contain_text('ticket is bevestigd')
+        load(p,new)
+        tap(p,'tab:Menu')
+        tap(p,'go15:Kalender:')
+        tap(p,'go15:Kalender:Maand')
+        day=p.locator('#day28')
+        expect(day).to_contain_text('Sander van Vliet · Nieuw contact')
+        assert day.inner_text().count('Sander van Vliet')==1
+        sizes(p,None,'nieuw-contact','#day28 .entry28:has([data-act="academy14:inspect:'+pid+'"])')
+        day.locator('.entry28').filter(has_text='Sander van Vliet').locator('[data-act^="letter:"]').tap()
+        letter=p.locator('#sheet[open] .notice21')
+        expect(letter).to_contain_text('Sander van Vliet',timeout=30000)
+        expect(letter).not_to_contain_text('vandaag')
+        tap(p,'academy14:inspect:'+pid)
+        expect(p.locator('#sheet')).to_contain_text('Sander van Vliet')
+        expect(p.locator('#preview29')).to_contain_text('de Champions League gehaald')
         expect(p.locator('[data-act="academy14:call:'+pid+'"]')).to_have_count(0)
         layout(p,'bod')
+        sizes(p,None,'bod','#preview29')
         p.on('dialog',lambda dialog:dialog.accept())
         tap(p,'academy14:send:'+pid)
         expect(p.locator('#sheet')).not_to_be_visible(timeout=30000)
+        tap(p,'tab:Overzicht')
+        sheet(p)
+        expect(p.locator('.signal29')).to_contain_text('Jouw voorstel')
+        expect(p.locator('#preview29')).not_to_contain_text('Champions League')
+        tap(p,'close')
         tap(p,'tab:Overzicht')
         state=export(p,folder/'bod.gz')
         person=next(q for q in state['teams']['c0']['intake14']['players'] if q['id']==pid)

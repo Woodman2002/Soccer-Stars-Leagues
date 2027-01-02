@@ -122,3 +122,40 @@ test('Pass & play en gezamenlijk voorbereiden bij rust of na een doelpunt behoud
  both(true);
  m.phase='break';both(false);
 });
+test('Twee wissels verbruikt · alleen de vijf posities veranderen, ook bij hervatting met een andere selectie',()=>{
+ for(const side of [0,1]){
+  nodes.clear();
+  const teams=clubs.slice(0,2).map((t,i)=>({...U.teamFrom(t,4711+i),formation:G.forms.Balans}));
+  const state={controls:[side],m:M.createMatch(...teams,{seed:51328,first:side,perHalf:6})},m=state.m;
+  const title='Als wij achterstaan',roster=m.teams[side].roster;
+  const points=[[.115,.49],[.23,.14],[.25,.84],[.45,.29],[.43,.68]];
+  const book={formationBook:{[title]:points},formationPlayers22:{[title]:[4,2,7,0,3].map(i=>roster[i].id)}};
+  assert.ok(M.substitute(m,side,0,5));
+  assert.ok(M.substitute(m,side,1,6));
+  assert.equal(M.remainingSubs(m,side),0);
+  assert.deepEqual(m.on[side],[5,6,2,3,4]);
+  S.attach22(m,book);
+  let writes=0;
+  S.shapePanel21(state,side,()=>writes++);
+  const selectBook=select('#bookLive49');
+  assert.match(selectBook.innerHTML,/Als wij achterstaan/);
+  const old=structuredClone(m);
+  selectBook.value=title;
+  selectBook.onchange();
+  assert.equal(writes,1);
+  // No budget, minute, turn, position or player changes until the restart.
+  assert.deepEqual(m,{...old,pending21:m.pending21});
+  assert.equal(m.pending21[1-side],null);
+  const expected=[2,3,1,4,0].map(i=>points[i]);
+  assert.deepEqual(m.pending21[side].points,expected);
+  select('#commit21').onclick();
+  assert.equal(writes,1);
+  assert.equal(M.substitute(m,side,0,7),false);
+  m.count+=3;m.score[side]++;
+  M.resetBoard(m);
+  assert.deepEqual(m.active21[side].points,expected);
+  for(const field of ['on','subs','used'])assert.deepEqual(m[field],old[field]);
+  assert.equal(M.remainingSubs(m,side),0);
+  assert.deepEqual(book.formationBook[title],points);
+ }
+});

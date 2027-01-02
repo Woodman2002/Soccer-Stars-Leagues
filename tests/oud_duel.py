@@ -1,4 +1,4 @@
-"""Reopen a real 2.46.1 or 2.47 competition, with an earlier film and a live match.
+"""Reopen a real 2.46.1, 2.47 or 2.48 competition, with an earlier film and a live match.
 
 python3 tests/oud_duel.py path/to/Soccer-Stars-Leagues-2.46.1-Pages.zip [new-pages.zip]
 """
@@ -21,6 +21,8 @@ from mobile import Touch, act, pitch, seed_next_draw
 
 OLD_SHA = "63be6f1f3d55f5e85dd9a0905a82b4320801af27728e0873213401a2ebd973f6"
 ZIP_247 = "c913695b06acad60ca40b1d3657cadbf774088eafe429f907a61742906a61cfa"
+ZIP_248 = "e9fcf68304bfeded207a97adbd822e9fe3ca0fa96ac6fa0d766d10559562cca1"
+RELEASES = {OLD_SHA: "2.46.1", ZIP_247: "2.47", ZIP_248: "2.48"}
 SEED = 246147
 
 
@@ -30,8 +32,7 @@ def installation(browser, directory, source, tag):
     site = directory / tag
     digest = sha256(source.read_bytes()).hexdigest()
     if tag == 'oud':
-        expected = ZIP_247 if source.name == 'Soccer-Stars-Leagues-2.47-Pages.zip' else OLD_SHA
-        assert digest == expected, "Gebruik de gecontroleerde ZIP van 2.46.1 of 2.47"
+        assert digest in RELEASES, "Gebruik de gecontroleerde ZIP van 2.46.1, 2.47 of 2.48"
     print(tag, source.name, digest, flush=True)
     with ZipFile(source) as archive:
         archive.extractall(site)
@@ -45,7 +46,7 @@ def installation(browser, directory, source, tag):
         page.on("pageerror", lambda e: errors.append(str(e)))
         try:
             page.goto(f"http://127.0.0.1:{server.server_port}/")
-            label = ('2.47' if digest == ZIP_247 else '2.46.1') if tag == 'oud' else VERSION
+            label = RELEASES[digest] if tag == 'oud' else VERSION
             expect(page.locator('.bottomnote')).to_contain_text(label)
             expect(page.locator('#offline')).to_contain_text('Gereed voor offline spelen', timeout=90000)
             page.context.set_offline(True)
@@ -159,8 +160,12 @@ def film(page, fixture):
     return trace
 
 
-def archive(page, fixtures):
+def archive(page, fixtures, from_month=False):
     act(page, 'tab:Kalender')
+    if from_month:
+        expect(page.locator('[data-act="go15:Kalender:Maand"]')).to_have_attribute('aria-pressed','true')
+        act(page, 'go15:Kalender:Agenda')
+        expect(page.locator('[data-act="go15:Kalender:Agenda"]')).to_have_attribute('aria-pressed','true')
     act(page, 'agenda:past')
     traces = {}
     for fid, fixture in fixtures.items():

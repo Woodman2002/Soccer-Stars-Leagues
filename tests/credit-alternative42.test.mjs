@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
-const {world_career:C,world_finance:F,world_licence:L,world_competitions:T,world_facilities:G}=await engine();
+const {world_career:C,world_finance:F,world_licence:L,world_competitions:T,world_facilities:G,world_deals:D,talent29:Y}=await engine();
 const sample=C.createWorld('c0',23901);
 
 // Four contracts, real fixed income already paid and outstanding wages.
@@ -108,4 +108,90 @@ test('Een verwachte terugkeer op de inschrijfdag voorkomt onnodige noodverkoop',
   assert.equal(G.seats(t),old);
   assert.ok(!t.debt20&&!t.flows.liquidation);
  }
+});
+
+function school(day=7,count=2){
+ const result=fixture(day,count),{w,t}=result;
+ const intake=structuredClone(sample);
+ intake.day=1;C.academy14.open(intake);
+ t.intake14=intake.teams[t.id].intake14;
+ const loan=F.agree11(w,t);
+ assert.ok(loan.ok&&loan.entry49?.gap===5-count);
+ return {...result,loan};
+}
+
+test('Drie eigen jeugdspelers passen pas na de betaaldag. De afweging zelf betaalt en belooft niets',()=>{
+ const {w,t,b,loan}=school();
+ const before=JSON.stringify(w);
+ const plan=L.registrationLoan49(w,t,loan);
+ assert.deepEqual([plan.accept,plan.day,plan.fee,plan.wages,plan.liquid],[false,11,2,41.61,3.301]);
+ assert.equal(new Set(plan.players).size,3);
+ assert.equal(plan.margin,F.round9(loan.entry49.entered-loan.entry49.absent-loan.totalInterest-2-41.61));
+ assert.equal(JSON.stringify(w),before);
+ b.immediate=.9;
+ assert.ok(b.debt+b.finance<b.risk);
+ assert.deepEqual(L.registrationLoan49(w,t,loan),{...plan,accept:true});
+ assert.equal(t.debt20||0,0);
+ const trial=F.registrationView49(w,t,loan,true);
+ const accepted=F.agree11(w,t,true);
+ assert.deepEqual(accepted,loan);
+ assert.equal(t.cash,loan.entry49.liquid);
+ assert.equal(t.roster.length,2);
+ assert.equal(F.agree11(w,t,true).ok,false);
+ w.day=10;
+ F.month11(w,D.portion11(w));D.payroll21(w,D.portion11(w),t);
+ assert.equal(t.cash,plan.liquid);
+ assert.equal(t.debt20,loan.amount);
+ assert.deepEqual(F.shortTerm42(trial,trial.teams[t.id]),F.shortTerm42(w,t));
+});
+
+test('Geen kredietargument zonder tijd, eigen kandidaten of ruimte voor de groep',()=>{
+ const {w,t,b,loan}=school(14);
+ b.immediate=1;
+ assert.equal(F.registrationView49(w,t,loan,true),undefined);
+ assert.equal(L.registrationLoan49(w,t,loan),undefined);
+ const early=school();
+ early.t.intake14.players[0].suspended20=18;
+ assert.equal(L.registrationLoan49(early.w,early.t,early.loan),undefined);
+ early.t.intake14.players.shift();
+ assert.equal(L.registrationLoan49(early.w,early.t,early.loan),undefined);
+ const owner=school();
+ owner.t.policy21={};
+ assert.equal(L.registrationLoan49(owner.w,owner.t,owner.loan),undefined);
+});
+
+test('Een bewezen alternatief voor bankkrediet blijft beschikbaar bij een haalbare jeugdroute',()=>{
+ const {w,t,b,loan}=school(7,4);
+ b.immediate=1;
+ assert.equal(L.registrationLoan49(w,t,loan).accept,true);
+ const people=t.roster.map(p=>p.id);
+ L.distress22(w);
+ assert.equal(t.debt20||0,0);
+ assert.deepEqual(t.roster.map(p=>p.id),people);
+ assert.equal(t.playerDue11||0,0);
+ assert.ok(t.site37.history.some(r=>r[2]==='sale'));
+ assert.ok(t.intake14.players.every(p=>!p.race29));
+});
+
+test('Een geheim jeugdbod verandert het kredietplan van de opleider niet',()=>{
+ const {w,t,b,loan}=school();
+ b.immediate=1;
+ const plan=L.registrationLoan49(w,t,loan);
+ assert.ok(plan.accept&&plan.day===11);
+ const p=Y.list(w,t).find(x=>x.id===plan.players[0]);
+ const bid={club:'c0',weekly:.3,years:1,fee:0};
+ const race=p.race29={due:9,offers:[bid]};
+ assert.deepEqual(L.registrationLoan49(w,t,loan),plan);
+ assert.equal(Y.disclosed49(race,t.id,true).due,null);
+ assert.equal(Y.disclosed49(race,bid.club,false).due,9);
+ bid.notice=1;
+ assert.equal(Y.disclosed49(race,t.id,true).due,9);
+ assert.equal(Y.disclosed49(race,'c1',false).due,null);
+ assert.equal(L.registrationLoan49(w,t,loan),undefined);
+ delete bid.notice;
+ race.invited42=t.id;
+ assert.equal(Y.disclosed49(race,t.id,true).due,9);
+ assert.equal(L.registrationLoan49(w,t,loan),undefined);
+ race.due=12;
+ assert.deepEqual(L.registrationLoan49(w,t,loan),plan);
 });

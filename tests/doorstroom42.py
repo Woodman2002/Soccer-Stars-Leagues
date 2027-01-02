@@ -110,7 +110,7 @@ def trial(browser,archive,folder,shots):
             step.check()
             expect(general).to_be_checked()
             expect(release).to_be_checked()
-            expect(buyout).to_have_value('2525000')
+            expect(buyout).to_have_value('2.525.000')
             if not office:
                 # Keep the plain promise without any separate price clause.
                 general.uncheck()
@@ -134,7 +134,7 @@ def trial(browser,archive,folder,shots):
             if office:
                 expect(general).to_be_checked()
                 expect(release).to_be_checked()
-                expect(buyout).to_have_value('2525000')
+                expect(buyout).to_have_value('2.525.000')
             expect(step).to_be_checked()
             expect(sign).to_be_enabled()
             sign.tap()
@@ -145,6 +145,8 @@ def trial(browser,archive,folder,shots):
             tap(page,'player:0:Beheer')
             expect(page.locator('#signedStep42')).to_contain_text('Meewerken aan een stap hoger')
             expect(page.locator('#signedStep42')).not_to_contain_text('€')
+            expect(page.locator('#signedStep42')).to_contain_text('Doorbraak')
+            expect(page.locator('#signedStep42')).to_contain_text('na een trainerswissel')
             if office:
                 expect(page.locator('#sheet')).to_contain_text('Afkoop € 2.525.000')
                 expect(page.locator('#sheet')).to_contain_text('Degradatieclausule')
@@ -190,8 +192,8 @@ def trial(browser,archive,folder,shots):
             expect(risk).to_contain_text('935.000')
             expect(risk).to_contain_text('Bij degradatie')
             amount.fill('2234000')
-            expect(ask).to_have_value('500000')
-            expect(drop).to_have_value('300000')
+            expect(ask).to_have_value('500.000')
+            expect(drop).to_have_value('300.000')
             expect(risk).to_contain_text('1.735.000')
             page.set_viewport_size(dict(width=320,height=700))
             risk.scroll_into_view_if_needed()
@@ -226,6 +228,18 @@ def trial(browser,archive,folder,shots):
 
     with install(browser,archive,touch=True) as page:
         load(page,folder/'main.gz')
+        tap(page,'tab:Menu')
+        tap(page,'go15:Selectie:')
+        page.locator('.rail15 [data-act="go15:Selectie:Contracten"]').tap()
+        tap(page,'player:0:Beheer')
+        expect(page.locator('#signedStep42')).to_contain_text('Meewerken aan een stap hoger')
+        expect(page.locator('[data-act="renew:0"]')).to_have_count(0)
+        tap(page,'close')
+        tap(page,'tab:Overzicht')
+        page.locator('[data-act="nextday"]:visible').first.tap()
+        expect(page.locator('body')).not_to_have_attribute('aria-busy','true',timeout=30000)
+        if page.locator('#sheet[open]').count():
+            tap(page,'close')
         tap(page,'tab:Menu')
         tap(page,'go15:Selectie:')
         page.locator('.rail15 [data-act="go15:Selectie:Contracten"]').tap()

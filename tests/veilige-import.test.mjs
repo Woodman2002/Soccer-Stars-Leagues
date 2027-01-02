@@ -112,12 +112,15 @@ test('Een gearchiveerde opstelling kan uit de bibliotheek verdwenen zijn',async(
  const summary23=[[],detail.opening23];
  const raw=JSON.stringify(detail),packed=M.packReport23(detail);
  assert.match(packed,/^(M1|L1):/);
- Object.assign(w.fixtures[0],{summary23,analysis21:detail});
+ const plans49=[{name:title,points:T.forms.Breed},{name:'Ruit',points:T.forms.Ruit}];
+ Object.assign(w.fixtures[0],{summary23,analysis21:detail,film21:[[{plans49},[]]]});
  w.year=2;
  w.history=[{year:1,reports:[{summary23,packed23:raw},{packed23:packed}],
   scores:[[...Array(12).fill(null),[null,null,summary23]]]}];
  await checkImport(await S.readBackupFile(await S.backupFile(data)),true);
  for(const edit of [
+  b=>b.w.fixtures[0].film21[0][0].plans49[0].points=[],
+  b=>b.w.fixtures[0].film21[0][0].plans49[1].extra=title,
   b=>b.w.history[0].scores[0][12][2][0]=[title,null],
   b=>b.w.history[0].reports[0].packed23=JSON.stringify({...detail,rows:[{...report.rows[0],name:title}]}),
   b=>b.w.history[0].reports[1].packed23=M.packReport23({...detail,shapes23:[{name:title,points:[]}]}),

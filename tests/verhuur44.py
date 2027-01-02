@@ -44,6 +44,15 @@ writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
         assert page.reload().from_service_worker
         page.locator('.hero31 [data-act^="load:"]').tap()
         click(page,'nextday')
+        # Op Deadline Day blijft de internationale afspraak bij de
+        # avondstop nog in behandeling. Pas daarna sluiten de inschrijvingen.
+        expect(page.locator('.bar15')).to_contain_text('22:00')
+        evening=export(page,folder/'avond.gz')
+        assert evening['day']==first['day']==26 and evening['minute346']==22*60
+        assert [o for o in evening['crossBids42'] if o['id']==ident]==[offer]
+        assert any(p['id']==ident for p in evening['teams']['c0']['roster'])
+        assert evening['teams']['c0']['cash']==first['teams']['c0']['cash']
+        click(page,'nextday')
         end=export(page,folder/'verhuurd.gz')
         assert all(p['id']!=ident for p in end['teams']['c0']['roster'])
         foreign=end['globe20']['nations']['nBEL']['depth21']

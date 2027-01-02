@@ -1,0 +1,27 @@
+--- a/tools/simulate.mjs
++++ b/tools/simulate.mjs
+@@ -1,3 +1,4 @@
++import {gzipSync} from 'node:zlib';
+ // Run the built career engine, without changing the shipped JavaScript.
+ import {copyFileSync,readFileSync, writeFileSync, mkdtempSync, unlinkSync,
+         rmdirSync, renameSync, mkdirSync} from 'node:fs';
+@@ -108,7 +109,18 @@
+   const start = performance.now(), day = w.day, year = w.year;
+   if(audit&&day===0&&(year===1||arg.resume))marketSnapshot(w,audit,dir,build,'opening');
+   const options={until:day+13,stop:false};
+-  if(pool)await career.advanceInBatches(w,options,pool.batch);
++  if(pool)await career.advanceInBatches(w,options,async (jobs,d)=>{
++    const count=w.fixtures.filter(f=>f.type==='league'&&f.sc).length;
++    const keep=count<128 && w.fixtures.some(f=>f.day===d&&f.type==='league');
++    if(keep){
++      console.log('ronde',w.year,d,count,jobs.length);
++      const fixtures=w.fixtures.filter(f=>f.type==='league'&&f.day===d);
++      writeFileSync(dir+'/start-'+year+'-'+d+'.gz',gzipSync(serialize({fixtures,jobs})));
++    }
++    const result=await pool.batch(jobs);
++    if(keep)writeFileSync(dir+'/scores-'+year+'-'+d+'.json',JSON.stringify(result.map(m=>m.score)));
++    return result;
++  });
+   else career.advance(w,options);
+   assert(w.finished || w.day > day, 'Kalender staat stil');
+   if(audit&&day<=26&&w.day>26)marketSnapshot(w,audit,dir,build,'after-window');

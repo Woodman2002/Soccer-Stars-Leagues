@@ -1,3 +1,5 @@
+import {voorKasduur49} from './startkas49.mjs';
+import {voorLoonstap49} from './startloon49.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -5,7 +7,7 @@ import {oudeBeginstand} from './beginstand.mjs';
 const {world_career:C,world_finance:F,world_deals:D,world_licence:V}=await engine();
 const sample=C.createWorld(null,23901);
 // De exacte loonweken, schikkingsruimte en bankmarges zijn die van de oude Twente- en N.E.C.-contracten.
-const fixed=oudeBeginstand(23901,null);
+const fixed=oudeBeginstand(23901,null),prior=voorLoonstap49(),estimated=voorKasduur49(C,F);
 const eur=x=>Math.round(x*1000);
 const audit=(w,t)=>structuredClone([t,w.private21,w.owner21,w.decisions11,w.globe20.news]);
 function fixture(id='c4',human=false,opening=sample){
@@ -41,7 +43,7 @@ function compare(q,expected){
  assert.equal(q.amount,expected.reduce((s,x)=>s+x.due,0));
 }
 test('LK1. Sparta, € 29.000 op dag 3. Vervalkalender, rente en saldi tot de laatste aflossing',()=>{
- const {w,t}=fixture('c9'),before=audit(w,t);
+ const {w,t}=fixture('c9',false,prior),before=audit(w,t);
  const q=F.loanQuote44(w,t,29),expected=series(29,3);
  compare(q,expected);
  assert.equal(q.term,8);assert.equal(q.totalInterest,4.867);
@@ -64,6 +66,55 @@ test('LK1. Sparta, € 29.000 op dag 3. Vervalkalender, rente en saldi tot de la
  assert.equal(F.loanQuote44(w,t,1).ok,false);
  assert.equal(F.takeLoan44(w,t,29,true),false);
  assert.equal(t.flows.principal20,29);
+});
+test('LK1. Sparta met negatief beginsaldo bespaart debetrente, maar € 29.000 komt te vroeg op en € 50.000 past wel',()=>{
+ const {w,t}=fixture('c9',false,estimated),before=audit(w,t);
+ assert.equal(eur(t.cash),-34283);
+ const short=F.loanQuote44(w,t,29);compare(short,series(29,3));
+ assert.deepEqual(short.refusal,{year:1,day:3,cash:-11.209});
+ assert.equal(F.takeLoan44(w,t,29,true),false);
+ assert.deepEqual(audit(w,t),before);
+ const later=F.loanQuote44(w,t,41);
+ assert.deepEqual(later.refusal,{year:1,day:7,cash:-7.114});
+ assert.equal(F.takeLoan44(w,t,41,true),false);
+ assert.deepEqual(audit(w,t),before);
+ const q=F.loanQuote44(w,t,50),terms=series(50,3);
+ compare(q,terms);assert.ok(q.serviceable);
+ const base=F.commitment42(w,t,null,{},undefined,terms.length-1).rows;
+ let benefit=50000+Math.round(34283*4*169/17200);
+ const balances=terms.map(({due,interest},i)=>{
+  benefit-=due*1000+eur(interest);
+  return eur(base[i].cash)+benefit;
+ });
+ assert.equal(eur(q.closing),balances[0]);assert.equal(eur(q.next),balances[1]);
+ assert.equal(eur(q.low),Math.min(...balances));
+ assert.ok(F.takeLoan44(w,t,50,true));
+ assert.equal(eur(t.cash),15717);
+ assert.equal(t.flows.principal20,50);
+ assert.deepEqual(F.commitment42(w,t,null,{},undefined,terms.length-1).rows.map(r=>eur(r.cash)),balances);
+ assert.equal(F.takeLoan44(w,t,50,true),false);
+});
+test('LK1. Sparta kan vanuit de nieuwe opening alle drie de leningen zonder besparing op roodstand dragen',()=>{
+ for(const amount of [29,41,50]){
+  const {w,t}=fixture('c9'),before=audit(w,t);
+  assert.equal(eur(t.cash),653782);
+  const q=F.loanQuote44(w,t,amount),terms=series(amount,3);
+  assert.ok(q.serviceable);compare(q,terms);
+  assert.equal(eur(q.afterDraw49),653782+amount*1000);
+  assert.equal(q.accrued49,0);
+  assert.deepEqual(audit(w,t),before);
+  let balance=amount*1000;
+  const base=F.commitment42(w,t,null,{},undefined,terms.length-1).rows;
+  const closing=terms.map(({due,interest},i)=>{
+   balance-=due*1000+eur(interest);
+   return eur(base[i].cash)+balance;
+  });
+  assert.equal(eur(q.closing),closing[0]);assert.equal(eur(q.next),closing[1]);
+  assert.equal(eur(q.low),Math.min(...closing));
+  assert.ok(F.takeLoan44(w,t,amount,true));
+  assert.equal(eur(t.cash),653782+amount*1000);
+  assert.deepEqual(F.commitment42(w,t,null,{},undefined,terms.length-1).rows.map(r=>eur(r.cash)),closing);
+ }
 });
 test('LK2. Acht losse bankafrekeningen sluiten op de eerdere offerte en boeken elke post eenmaal',()=>{
  const {w,t}=fixture('c4',true),cash=eur(t.cash),expected=series(29,3);
@@ -102,6 +153,8 @@ test('LK3. De eerste nieuwe termijn bevat eerder opgebouwde rente, zonder een tw
  const q=F.loanQuote44(w,t,172);
  compare(q,series(172,86,172000*20));
  assert.equal(q.interest,5.83);
+ assert.equal(q.accrued49,1.1);
+ assert.equal(eur(q.interest-q.accrued49),4730);
  assert.equal(eur(q.closing)-eur(base),172000-42000-4730);
  assert.ok(F.takeLoan44(w,t,172));
  w.day=172;F.financeYear10(w,t);
@@ -131,6 +184,7 @@ for(const expired of [false,true])test('LK4. Ondiepe offerte en echte betaling m
  assert.match(F.borrow9(w,preview,200),/ontvangen/);
  assert.deepEqual(audit(w,t),before);
  assert.equal(preview.cash,expired?19:20);
+ assert.equal(q.afterDraw49,preview.cash);
  assert.equal(preview.salaryDue22,expired?0:1);assert.equal(preview.playerDue11,0);
  assert.equal(preview.unpaid22.length,expired?0:1);
  assert.equal(F.commitment42(w,preview).rows[0].cash,q.closing);
@@ -195,8 +249,8 @@ test('LK6. Voldoende jaaropbrengst helpt niet bij de betaaltermijn op de opening
  assert.equal(shifted.dayOne,ordinary.dayOne);assert.equal(shifted.next,q.next);
  assert.equal(shifted.low,q.low);
 });
-test('LK7. Een vastgelegde betaling in het voorlaatste aflossingsjaar overleeft het eerste begrotingsvenster',()=>{
- const {w,t}=fixture('c9');
+for(const [version,opening] of [['vroeger loon',prior],['geschatte aanvangsduur',estimated],['nu',sample]])test('LK7. Een vastgelegde betaling in het voorlaatste aflossingsjaar overleeft het eerste begrotingsvenster · '+version,()=>{
+ const {w,t}=fixture('c9',false,opening);
  const expected=series(29,3);
  const rows=F.commitment42(w,t,null,{},undefined,7).rows;
  const amount=Math.ceil(rows[6].cash+100);
@@ -204,14 +258,41 @@ test('LK7. Een vastgelegde betaling in het voorlaatste aflossingsjaar overleeft 
  w.globe20.bills.push(bill);
  const q=F.loanQuote44(w,t,29);
  assert.ok(q.ok&&q.closing>0&&q.next>0&&q.low<0&&!q.serviceable);
+ // Interest on a negative balance is calculated separately from loan interest.
+ const overdraft=extra=>Math.round(Math.max(0,-eur(t.cash)-extra)*4*169/17200);
+ const saved=overdraft(0)-overdraft(29000);
+ assert.equal(saved,opening===estimated?1139:0);
  const closing=rows.map((r,i)=>{
   const paid=expected.slice(0,i+1).reduce((n,x)=>n+x.due*1000+eur(x.interest),0);
-  return eur(r.cash)+29000-paid-(i>=6?amount*1000:0);
+  return eur(r.cash)+29000+saved-paid-(i>=6?amount*1000:0);
  });
  assert.equal(eur(q.low),Math.min(...closing));
  assert.equal(F.takeLoan44(w,t,29,true),false);
+ const loan=opening===estimated?50:29;
+ const q2=F.loanQuote44(w,t,loan);
+ assert.equal(q2.refusal.year,7);assert.equal(q2.refusal.day,65);
+ assert.equal(F.takeLoan44(w,t,loan,true),false);
  bill.conditional=true;bill.base=0;
- assert.ok(F.loanQuote44(w,t,29).serviceable);
+ assert.ok(F.loanQuote44(w,t,loan).serviceable);
+});
+test('LK7. Een verre factuur activeert geen extra licentietoets in het lopende jaar',()=>{
+ for(const invoiced of [false,true]){
+  const {w,t}=fixture('c9');
+  if(invoiced){w.day=1;F.licence9(w,t);w.day=3}
+  const before=F.loanQuote44(w,t,50);
+  assert.ok(before.serviceable);
+  const bill={to:t.id,from:'c0',amount:1,day:65,year:7};
+  w.globe20.bills.push(bill);
+  const after=F.loanQuote44(w,t,50);
+  assert.equal(after.closing,before.closing);assert.equal(after.next,before.next);
+  assert.equal(after.refusal,null);
+  assert.ok(after.serviceable);
+  bill.amount=8342;
+  const late=F.loanQuote44(w,t,50);
+  assert.equal(late.refusal.year,7);assert.equal(late.refusal.day,65);
+  assert.equal(late.serviceable,false);
+  assert.equal(F.takeLoan44(w,t,50,true),false);
+ }
 });
 test('LK8. Opname vergt dezelfde kredietruimte en actuele bevoegdheid. Toezicht en de eigen begroting blijven geldig',()=>{
  const {w,t}=fixture(),before=audit(w,t);
@@ -309,8 +390,8 @@ for(const until of [9,4,2])test('LK10. Twente dag 3 vóór loting. Vijf loonrond
   assert.equal(t.salaryDue22,until<day?0:4);
  }
 });
-test('LK11. Het krediet bij Almere City berust op dezelfde getekende sponsorinkomsten voor beide rollen',()=>{
- const {w,t}=fixture('c20');
+for(const [version,opening,limit] of [['vroeger loon',prior,68],['geschatte aanvangsduur',estimated,0],['nu',sample,6]])test('LK11. Het krediet bij Almere City berust op dezelfde getekende sponsorinkomsten voor beide rollen · '+version,()=>{
+ const {w,t}=fixture('c20',false,opening);
  const owner={...w,owner21:{...w.owner21,active:t.id,portfolio:{[t.id]:{pct:51}}}};
  const assess=view=>{
   const q=F.loanQuote44(view,t,1);
@@ -328,12 +409,31 @@ test('LK11. Het krediet bij Almere City berust op dezelfde getekende sponsorinko
  const withContract=assess(w);
  assert.ok(withContract[1]>withContract[2]);
  assert.deepEqual(assess(owner),withContract);
- assert.equal(withContract[0],68);
+ assert.equal(offer.guarantee,28.08);assert.equal(withContract[0],limit);
  // The same minimum, now fixed in full, has the same bank value.
  const guaranteed={...t,sponsor42:{year:w.year,signed:{partner:'vast',deal:offer.guarantee}}};
  assert.equal(F.credit9(w,guaranteed),withContract[0]);
- assert.ok(F.loanQuote44(w,t,68).ok);
- assert.equal(F.loanQuote44(w,t,69).ok,false);
+ if(limit)assert.ok(F.loanQuote44(w,t,limit).ok);
+ else assert.match(F.loanQuote44(w,t,1).reason,/rente en aflossing/);
+ assert.equal(F.loanQuote44(w,t,limit+1).ok,false);
+ if(opening===sample){
+  assert.equal(eur(t.cash),40994);
+  // A larger opening balance buys a credit indication. It cannot
+  // guarantee coverage when the guarantee expires after this season.
+  const q=F.loanQuote44(w,t,limit);
+  assert.deepEqual(q,F.loanQuote44(owner,t,limit));
+  assert.deepEqual(q.refusal,{year:2,day:172,cash:-12.476});
+  assert.match(q.reason,/24 dec 2027.*12\.476/);
+  const older={...w,aug16:true,long16:true};
+  const next=F.loanQuote44(older,t,limit);
+  assert.deepEqual(next.refusal,{year:2,day:172,cash:-12.479});
+  assert.match(next.reason,/24 dec 2027.*12\.479/);
+  assert.deepEqual(next,F.loanQuote44({...owner,aug16:true,long16:true},t,limit));
+  assert.equal(q.serviceable,false);
+  assert.equal(F.takeLoan44(w,t,limit,true),false);
+  assert.equal(F.takeLoan44(owner,t,limit),false);
+  assert.ok(!t.debt20);
+ }
 });
 test('LK12. N.E.C. kan alleen met voldoende vaste dekking de eerste saneringstermijn betalen',()=>{
  for(const [id,guaranteed,margin] of [[null,0,-156474],[1,135540,-20934],[0,218000,61526]]){

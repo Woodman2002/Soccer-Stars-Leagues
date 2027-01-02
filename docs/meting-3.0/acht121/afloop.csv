@@ -1,0 +1,19 @@
+id;club;speler;leeftijd;contract;loon;opening_S8;reden;signaal_voor_slot;status_voor_slot;onvrede_voor_slot
+c14;Excelsior;Alessandro Martini;31;2;4339;Excelsior;gebleven;;;0
+c14;Excelsior;Kyle Bouchard;35;2;4289;Excelsior;gebleven;;;0
+c14;Excelsior;Paul Werner;34;3;3301;Excelsior;gebleven;;;0
+c14;Excelsior;Destiny Ferrara;33;1;2584;Bari;andere club;Te weinig minuten;closed;0
+c14;Excelsior;Hayato Mori;38;1;2174;gestopt;loopbaan beëindigd;Achterstallig spelersloon;open;3
+c14;Excelsior;Livano Kuwas;33;1;2022;vrij;refusedRole;Te weinig minuten;open;3
+c61;Portsmouth;Ben White;21;2;4911;Portsmouth;gebleven;Achterstallig spelersloon;open;3
+c61;Portsmouth;Hugo Robert;26;1;5906;Valladolid;andere club;Competitieniveau;closed;1
+c61;Portsmouth;Íñigo Gutiérrez;35;1;6104;gestopt;loopbaan beëindigd;Degradatie;closed;0
+c61;Portsmouth;Elias Dahl;36;1;5142;gestopt;loopbaan beëindigd;Achterstallig spelersloon;open;3
+c61;Portsmouth;Ricardo Ramos;29;2;3135;Portsmouth;gebleven;Te weinig minuten;open;3
+c61;Portsmouth;Loïs Michiels;34;2;3519;Portsmouth;gebleven;;;0
+c235;Deinze;Bruno Fernandes;27;2;1981;Deinze;gebleven;Gemiste afspraak · Promotie dit seizoen;open;3
+c235;Deinze;Luuk van Leeuwen;30;1;1144;vrij;refusedRole;Gemiste afspraak · Promotie dit seizoen;open;3
+c235;Deinze;Mason Thompson;39;1;1315;gestopt;loopbaan beëindigd;Achterstallig spelersloon;open;3
+c235;Deinze;Pape Gueye;31;1;1082;vrij;refusedRole;Gemiste afspraak · Promotie dit seizoen;open;3
+c235;Deinze;Rodrigo Jiménez;23;2;773;Deinze;gebleven;Gemiste afspraak · Promotie dit seizoen;open;3
+c235;Deinze;Tunde Chukwu;31;1;617;vrij;refusedRole;Te weinig minuten;open;3

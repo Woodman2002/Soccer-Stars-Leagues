@@ -1,3 +1,4 @@
+import {calendar48} from './kalender48.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
@@ -7,8 +8,12 @@ const sample=C.createWorld('c0',23718);
 // Keep the construction budget used by the original stadium experiment.
 sample.teams.c0.cash=sample.teams.c0.opening=10233.931;
 const ask=(w,key,type,argument)=>D.askChair21(w,key,'',false,false,{type,argument});
-function playHomeGames(fans,blocked=false){
+function playHomeGames(fans,blocked=false,previous=false){
  const w=structuredClone(sample),t=w.teams.c0;
+ // In 2.48 PSV opened with seven consecutive home games. Hold the
+ // original sample fixed for the historical counter-offer experiment.
+ // Ticket demand depends on fixture id, year, opponent and seed.
+ if(previous)calendar48(w,'c0');
  t.fans9=fans;
  if(blocked)assert.ok(G.buildFacility(w,t,'stand','tier'));
  w.day=18;F.saleDay9(w);
@@ -51,8 +56,8 @@ test('tijdelijk gesloten plaatsen leveren geen blijvend tekort op in de beoordel
  assert.equal(G.jobs(t).length,0);
 });
 
-test('bestuur kan voor een bescheidener vak kiezen en controleert het opnieuw bij akkoord',()=>{
- const w=playHomeGames(42500),t=w.teams.c0;
+for(const [fans,previous] of [[42500,true],[40000,false]])test('bestuur kan voor een bescheidener vak kiezen en controleert het opnieuw bij akkoord · '+(previous?'2.48':'gespreid'),()=>{
+ const w=playHomeGames(fans,false,previous),t=w.teams.c0;
  const small=G.buildingProposal(w,t,'stand','section'),large=G.buildingProposal(w,t,'stand','tier');
  const cash=t.cash;
  assert.ok(cash>large.cost);
@@ -126,4 +131,12 @@ test('besturen kunnen de laatste plaatsen bouwen en mogen bij weinig vraag wacht
    assert.ok(!G.jobs(club).some(j=>j.add));
   }
  }
+});
+
+test('dezelfde aanhang kan bij grotere gemeten vraag een hele tribune verantwoorden',()=>{
+ const w=playHomeGames(42500),t=w.teams.c0;
+ const small=G.buildingProposal(w,t,'stand','section'),large=G.buildingProposal(w,t,'stand','tier');
+ assert.ok(G.estimate(w,t,large).net>G.estimate(w,t,small).net);
+ assert.equal(ask(w,'stand','tier','return').answer,'Akkoord');
+ assert.equal(t.construction.type,'tier');
 });

@@ -1,0 +1,2489 @@
+﻿jaar;id;club;duel;dag;soort;code;ronde;thuis;reglementair;winst;tegen;betaald
+1;c195;Guingamp;f1136;18;cup;Frankrijk;1;1;0;1;c202;30000
+1;c202;Bastia;f1136;18;cup;Frankrijk;1;0;0;0;c195;0
+1;c201;Amiens;f1137;18;cup;Frankrijk;1;1;0;1;c203;30000
+1;c203;Caen;f1137;18;cup;Frankrijk;1;0;0;0;c201;0
+1;c33;Helmond Sport;f1364;18;cup;Nederland;1;1;0;1;c32;30000
+1;c32;MVV Maastricht;f1364;18;cup;Nederland;1;0;0;0;c33;0
+1;c30;TOP Oss;f1365;18;cup;Nederland;1;1;0;1;c31;30000
+1;c31;FC Eindhoven;f1365;18;cup;Nederland;1;0;0;0;c30;0
+1;c270;Amarante;f1592;18;cup;Portugal;1;1;0;0;c266;0
+1;c266;Feirense;f1592;18;cup;Portugal;1;0;0;1;c270;30000
+1;c271;Boavista;f1593;18;cup;Portugal;1;1;0;0;c263;0
+1;c263;Académica;f1593;18;cup;Portugal;1;0;0;1;c271;30000
+1;c237;Roeselare;f1820;18;cup;België;1;1;0;0;c235;0
+1;c235;Deinze;f1820;18;cup;België;1;0;0;1;c237;30000
+1;c236;Oostende;f1821;18;cup;België;1;1;0;0;c228;0
+1;c228;Francs Borains;f1821;18;cup;België;1;0;0;1;c236;30000
+1;c67;Plymouth Argyle;f224;18;cup;Engeland;1;1;0;0;c66;0
+1;c66;Oxford United;f224;18;cup;Engeland;1;0;0;1;c67;30000
+1;c60;Stoke City;f225;18;cup;Engeland;1;1;0;0;c58;0
+1;c58;Sheffield United;f225;18;cup;Engeland;1;0;0;1;c60;30000
+1;c169;Brescia;f452;18;cup;Italië;1;1;0;1;c160;30000
+1;c160;Modena;f452;18;cup;Italië;1;0;0;0;c169;0
+1;c166;Sampdoria;f453;18;cup;Italië;1;1;0;1;c168;30000
+1;c168;Carrarese;f453;18;cup;Italië;1;0;0;0;c166;0
+1;c133;Mirandés;f680;18;cup;Spanje;1;1;0;1;c134;30000
+1;c134;Huesca;f680;18;cup;Spanje;1;0;0;0;c133;0
+1;c130;Valladolid;f681;18;cup;Spanje;1;1;0;1;c135;30000
+1;c135;Zaragoza;f681;18;cup;Spanje;1;0;0;0;c130;0
+1;c97;Arminia Bielefeld;f908;18;cup;Duitsland;1;1;0;1;c100;30000
+1;c100;Greuther Fürth;f908;18;cup;Duitsland;1;0;0;0;c97;0
+1;c92;Bochum;f909;18;cup;Duitsland;1;1;0;1;c101;30000
+1;c101;Preußen Münster;f909;18;cup;Duitsland;1;0;0;0;c92;0
+1;c54;Southampton;f1946;51;cup;Engeland;2;1;0;0;c47;0
+1;c47;Nottingham Forest;f1946;51;cup;Engeland;2;0;0;1;c54;120000
+1;c53;Coventry City;f1947;51;cup;Engeland;2;1;0;0;c61;0
+1;c61;Portsmouth;f1947;51;cup;Engeland;2;0;0;1;c53;120000
+1;c46;Crystal Palace;f1948;51;cup;Engeland;2;1;0;0;c34;0
+1;c34;Arsenal;f1948;51;cup;Engeland;2;0;0;1;c46;120000
+1;c43;Bournemouth;f1949;51;cup;Engeland;2;1;0;0;c42;0
+1;c42;Brighton;f1949;51;cup;Engeland;2;0;0;1;c43;120000
+1;c35;Manchester City;f1950;51;cup;Engeland;2;1;0;1;c64;120000
+1;c64;Derby County;f1950;51;cup;Engeland;2;0;0;0;c35;0
+1;c65;Watford;f1951;51;cup;Engeland;2;1;0;0;c63;0
+1;c63;Bristol City;f1951;51;cup;Engeland;2;0;0;1;c65;120000
+1;c49;Fulham;f1952;51;cup;Engeland;2;1;0;1;c37;120000
+1;c37;Chelsea;f1952;51;cup;Engeland;2;0;0;0;c49;0
+1;c62;Leicester City;f1953;51;cup;Engeland;2;1;0;1;c55;120000
+1;c55;Burnley;f1953;51;cup;Engeland;2;0;0;0;c62;0
+1;c45;Everton;f1954;51;cup;Engeland;2;1;0;0;c41;0
+1;c41;Newcastle United;f1954;51;cup;Engeland;2;0;0;1;c45;120000
+1;c66;Oxford United;f1955;51;cup;Engeland;2;1;0;0;c50;0
+1;c50;West Ham;f1955;51;cup;Engeland;2;0;0;1;c66;120000
+1;c56;Middlesbrough;f1956;51;cup;Engeland;2;1;0;1;c38;120000
+1;c38;Aston Villa;f1956;51;cup;Engeland;2;0;0;0;c56;0
+1;c59;Norwich City;f1957;51;cup;Engeland;2;1;0;0;c36;0
+1;c36;Liverpool;f1957;51;cup;Engeland;2;0;0;1;c59;120000
+1;c48;Leeds United;f1958;51;cup;Engeland;2;1;0;1;c39;120000
+1;c39;Manchester United;f1958;51;cup;Engeland;2;0;0;0;c48;0
+1;c58;Sheffield United;f1959;51;cup;Engeland;2;1;0;0;c51;0
+1;c51;Wolves;f1959;51;cup;Engeland;2;0;0;1;c58;120000
+1;c44;Brentford;f1960;51;cup;Engeland;2;1;0;1;c40;120000
+1;c40;Tottenham;f1960;51;cup;Engeland;2;0;0;0;c44;0
+1;c57;West Brom;f1961;51;cup;Engeland;2;1;0;0;c52;0
+1;c52;Sunderland;f1961;51;cup;Engeland;2;0;0;1;c57;120000
+1;c157;Cremonese;f1962;51;cup;Italië;2;1;0;0;c140;0
+1;c140;Napoli;f1962;51;cup;Italië;2;0;0;1;c157;120000
+1;c137;Roma;f1963;51;cup;Italië;2;1;0;1;c164;120000
+1;c164;Juve Stabia;f1963;51;cup;Italië;2;0;0;0;c137;0
+1;c153;Lecce;f1964;51;cup;Italië;2;1;0;0;c143;0
+1;c143;Atalanta;f1964;51;cup;Italië;2;0;0;1;c153;120000
+1;c161;Catanzaro;f1965;51;cup;Italië;2;1;0;0;c169;0
+1;c169;Brescia;f1965;51;cup;Italië;2;0;0;1;c161;120000
+1;c152;Sassuolo;f1966;51;cup;Italië;2;1;0;0;c142;0
+1;c142;Lazio;f1966;51;cup;Italië;2;0;0;1;c152;120000
+1;c146;Torino;f1967;51;cup;Italië;2;1;0;0;c154;0
+1;c154;Venezia;f1967;51;cup;Italië;2;0;0;1;c146;120000
+1;c159;Pisa;f1968;51;cup;Italië;2;1;0;1;c148;120000
+1;c148;Udinese;f1968;51;cup;Italië;2;0;0;0;c159;0
+1;c156;Palermo;f1969;51;cup;Italië;2;1;0;0;c166;0
+1;c166;Sampdoria;f1969;51;cup;Italië;2;0;0;1;c156;120000
+1;c149;Cagliari;f1970;51;cup;Italië;2;1;0;1;c145;120000
+1;c145;Fiorentina;f1970;51;cup;Italië;2;0;0;0;c149;0
+1;c141;Como;f1971;51;cup;Italië;2;1;0;0;c144;0
+1;c144;Bologna;f1971;51;cup;Italië;2;0;0;1;c141;120000
+1;c163;Cesena;f1972;51;cup;Italië;2;1;0;1;c158;120000
+1;c158;Verona;f1972;51;cup;Italië;2;0;0;0;c163;0
+1;c167;Bari;f1973;51;cup;Italië;2;1;0;0;c138;0
+1;c138;AC Milan;f1973;51;cup;Italië;2;0;0;1;c167;120000
+1;c155;Monza;f1974;51;cup;Italië;2;1;0;1;c139;120000
+1;c139;Juventus;f1974;51;cup;Italië;2;0;0;0;c155;0
+1;c150;Frosinone;f1975;51;cup;Italië;2;1;0;0;c147;0
+1;c147;Genoa;f1975;51;cup;Italië;2;0;0;1;c150;120000
+1;c151;Parma;f1976;51;cup;Italië;2;1;0;0;c165;0
+1;c165;Spezia;f1976;51;cup;Italië;2;0;0;1;c151;120000
+1;c162;Empoli;f1977;51;cup;Italië;2;1;0;0;c136;0
+1;c136;Inter;f1977;51;cup;Italië;2;0;0;1;c162;120000
+1;c123;Las Palmas;f1978;51;cup;Spanje;2;1;0;1;c125;120000
+1;c125;Real Oviedo;f1978;51;cup;Spanje;2;0;0;0;c123;0
+1;c129;Sporting Gijón;f1979;51;cup;Spanje;2;1;0;1;c116;120000
+1;c116;Mallorca;f1979;51;cup;Spanje;2;0;0;0;c129;0
+1;c128;Leganés;f1980;51;cup;Spanje;2;1;0;0;c119;0
+1;c119;Elche;f1980;51;cup;Spanje;2;0;0;1;c128;120000
+1;c104;Atlético Madrid;f1981;51;cup;Spanje;2;1;0;0;c105;0
+1;c105;Real Betis;f1981;51;cup;Spanje;2;0;0;1;c104;120000
+1;c126;Granada;f1982;51;cup;Spanje;2;1;0;1;c110;120000
+1;c110;Celta Vigo;f1982;51;cup;Spanje;2;0;0;0;c126;0
+1;c131;Cádiz;f1983;51;cup;Spanje;2;1;0;0;c121;0
+1;c121;Almería;f1983;51;cup;Spanje;2;0;0;1;c131;120000
+1;c108;Real Sociedad;f1984;51;cup;Spanje;2;1;0;1;c106;120000
+1;c106;Villarreal;f1984;51;cup;Spanje;2;0;0;0;c108;0
+1;c103;Real Madrid;f1985;51;cup;Spanje;2;1;0;1;c124;120000
+1;c124;Eibar;f1985;51;cup;Spanje;2;0;0;0;c103;0
+1;c115;Espanyol;f1986;51;cup;Spanje;2;1;0;1;c117;120000
+1;c117;Girona;f1986;51;cup;Spanje;2;0;0;0;c115;0
+1;c133;Mirandés;f1987;51;cup;Spanje;2;1;0;0;c130;0
+1;c130;Valladolid;f1987;51;cup;Spanje;2;0;0;1;c133;120000
+1;c109;Valencia;f1988;51;cup;Spanje;2;1;0;0;c111;0
+1;c111;Rayo Vallecano;f1988;51;cup;Spanje;2;0;0;1;c109;120000
+1;c114;Osasuna;f1989;51;cup;Spanje;2;1;0;1;c127;120000
+1;c127;Málaga;f1989;51;cup;Spanje;2;0;0;0;c114;0
+1;c112;Sevilla;f1990;51;cup;Spanje;2;1;0;1;c120;120000
+1;c120;Getafe;f1990;51;cup;Spanje;2;0;0;0;c112;0
+1;c118;Levante;f1991;51;cup;Spanje;2;1;0;1;c132;120000
+1;c132;Tenerife;f1991;51;cup;Spanje;2;0;0;0;c118;0
+1;c113;Alavés;f1992;51;cup;Spanje;2;1;0;1;c107;120000
+1;c107;Athletic Bilbao;f1992;51;cup;Spanje;2;0;0;0;c113;0
+1;c122;Racing Santander;f1993;51;cup;Spanje;2;1;0;0;c102;0
+1;c102;FC Barcelona;f1993;51;cup;Spanje;2;0;0;1;c122;120000
+1;c91;Nürnberg;f1994;51;cup;Duitsland;2;1;0;1;c95;120000
+1;c95;Magdeburg;f1994;51;cup;Duitsland;2;0;0;0;c91;0
+1;c79;Augsburg;f1995;51;cup;Duitsland;2;1;0;0;c90;0
+1;c90;Hannover 96;f1995;51;cup;Duitsland;2;0;0;1;c79;120000
+1;c89;St. Pauli;f1996;51;cup;Duitsland;2;1;0;1;c69;120000
+1;c69;Borussia Dortmund;f1996;51;cup;Duitsland;2;0;0;0;c89;0
+1;c72;VfB Stuttgart;f1997;51;cup;Duitsland;2;1;0;1;c94;120000
+1;c94;Holstein Kiel;f1997;51;cup;Duitsland;2;0;0;0;c72;0
+1;c88;Kaiserslautern;f1998;51;cup;Duitsland;2;1;0;1;c92;120000
+1;c92;Bochum;f1998;51;cup;Duitsland;2;0;0;0;c88;0
+1;c87;Schalke 04;f1999;51;cup;Duitsland;2;1;0;1;c85;120000
+1;c85;Paderborn;f1999;51;cup;Duitsland;2;0;0;0;c87;0
+1;c84;Hertha BSC;f2000;51;cup;Duitsland;2;1;0;1;c73;120000
+1;c73;Freiburg;f2000;51;cup;Duitsland;2;0;0;0;c84;0
+1;c93;Darmstadt;f2001;51;cup;Duitsland;2;1;0;0;c80;0
+1;c80;Wolfsburg;f2001;51;cup;Duitsland;2;0;0;1;c93;120000
+1;c68;Bayern München;f2002;51;cup;Duitsland;2;1;0;1;c99;120000
+1;c99;Fortuna Düsseldorf;f2002;51;cup;Duitsland;2;0;0;0;c68;0
+1;c70;Bayer Leverkusen;f2003;51;cup;Duitsland;2;1;0;0;c83;0
+1;c83;Hamburger SV;f2003;51;cup;Duitsland;2;0;0;1;c70;120000
+1;c78;Borussia Mönchengladbach;f2004;51;cup;Duitsland;2;1;0;1;c98;120000
+1;c98;Dynamo Dresden;f2004;51;cup;Duitsland;2;0;0;0;c78;0
+1;c81;Union Berlin;f2005;51;cup;Duitsland;2;1;0;0;c71;0
+1;c71;RB Leipzig;f2005;51;cup;Duitsland;2;0;0;1;c81;120000
+1;c76;Werder Bremen;f2006;51;cup;Duitsland;2;1;0;0;c97;0
+1;c97;Arminia Bielefeld;f2006;51;cup;Duitsland;2;0;0;1;c76;120000
+1;c74;Eintracht Frankfurt;f2007;51;cup;Duitsland;2;1;0;1;c82;120000
+1;c82;1. FC Köln;f2007;51;cup;Duitsland;2;0;0;0;c74;0
+1;c96;Karlsruher SC;f2008;51;cup;Duitsland;2;1;0;0;c75;0
+1;c75;Hoffenheim;f2008;51;cup;Duitsland;2;0;0;1;c96;120000
+1;c77;Mainz 05;f2009;51;cup;Duitsland;2;1;0;1;c86;120000
+1;c86;Elversberg;f2009;51;cup;Duitsland;2;0;0;0;c77;0
+1;c196;Dijon;f2010;51;cup;Frankrijk;2;1;0;1;c184;120000
+1;c184;Reims;f2010;51;cup;Frankrijk;2;0;0;0;c196;0
+1;c173;Lyon;f2011;51;cup;Frankrijk;2;1;0;1;c187;120000
+1;c187;Nantes;f2011;51;cup;Frankrijk;2;0;0;0;c173;0
+1;c185;Saint-Étienne;f2012;51;cup;Frankrijk;2;1;0;0;c180;0
+1;c180;Toulouse;f2012;51;cup;Frankrijk;2;0;0;1;c185;120000
+1;c172;Monaco;f2013;51;cup;Frankrijk;2;1;0;1;c188;120000
+1;c188;Le Havre;f2013;51;cup;Frankrijk;2;0;0;0;c172;0
+1;c175;Lens;f2014;51;cup;Frankrijk;2;1;0;1;c199;120000
+1;c199;Grenoble;f2014;51;cup;Frankrijk;2;0;0;0;c175;0
+1;c178;Brest;f2015;51;cup;Frankrijk;2;1;0;1;c190;120000
+1;c190;Metz;f2015;51;cup;Frankrijk;2;0;0;0;c178;0
+1;c197;Pau;f2016;51;cup;Frankrijk;2;1;0;1;c198;120000
+1;c198;Clermont;f2016;51;cup;Frankrijk;2;0;0;0;c197;0
+1;c201;Amiens;f2017;51;cup;Frankrijk;2;1;0;0;c171;0
+1;c171;Marseille;f2017;51;cup;Frankrijk;2;0;0;1;c201;120000
+1;c192;Rodez;f2018;51;cup;Frankrijk;2;1;0;1;c200;120000
+1;c200;Laval;f2018;51;cup;Frankrijk;2;0;0;0;c192;0
+1;c176;Rennes;f2019;51;cup;Frankrijk;2;1;0;1;c186;120000
+1;c186;Troyes;f2019;51;cup;Frankrijk;2;0;0;0;c176;0
+1;c181;Paris FC;f2020;51;cup;Frankrijk;2;1;0;1;c170;120000
+1;c170;Paris Saint-Germain;f2020;51;cup;Frankrijk;2;0;0;0;c181;0
+1;c191;Annecy;f2021;51;cup;Frankrijk;2;1;0;1;c183;120000
+1;c183;Auxerre;f2021;51;cup;Frankrijk;2;0;0;0;c191;0
+1;c195;Guingamp;f2022;51;cup;Frankrijk;2;1;0;0;c194;0
+1;c194;Bordeaux;f2022;51;cup;Frankrijk;2;0;0;1;c195;120000
+1;c189;Montpellier;f2023;51;cup;Frankrijk;2;1;0;0;c177;0
+1;c177;Strasbourg;f2023;51;cup;Frankrijk;2;0;0;1;c189;120000
+1;c193;Dunkerque;f2024;51;cup;Frankrijk;2;1;0;0;c179;0
+1;c179;Nice;f2024;51;cup;Frankrijk;2;0;0;1;c193;120000
+1;c174;Lille;f2025;51;cup;Frankrijk;2;1;0;1;c182;120000
+1;c182;Lorient;f2025;51;cup;Frankrijk;2;0;0;0;c174;0
+1;c2;Ajax;f2026;51;cup;Nederland;2;1;0;1;c9;120000
+1;c9;Sparta Rotterdam;f2026;51;cup;Nederland;2;0;0;0;c2;0
+1;c25;FC Emmen;f2027;51;cup;Nederland;2;1;0;0;c1;0
+1;c1;Feyenoord;f2027;51;cup;Nederland;2;0;0;1;c25;120000
+1;c0;PSV;f2028;51;cup;Nederland;2;1;0;1;c13;120000
+1;c13;Heracles Almelo;f2028;51;cup;Nederland;2;0;0;0;c0;0
+1;c24;De Graafschap;f2029;51;cup;Nederland;2;1;0;1;c10;120000
+1;c10;FC Groningen;f2029;51;cup;Nederland;2;0;0;0;c24;0
+1;c8;Go Ahead Eagles;f2030;51;cup;Nederland;2;1;0;1;c19;120000
+1;c19;FC Volendam;f2030;51;cup;Nederland;2;0;0;0;c8;0
+1;c6;FC Utrecht;f2031;51;cup;Nederland;2;1;0;1;c4;120000
+1;c4;FC Twente;f2031;51;cup;Nederland;2;0;0;0;c6;0
+1;c3;AZ;f2032;51;cup;Nederland;2;1;0;1;c33;120000
+1;c33;Helmond Sport;f2032;51;cup;Nederland;2;0;0;0;c3;0
+1;c12;PEC Zwolle;f2033;51;cup;Nederland;2;1;0;1;c27;120000
+1;c27;FC Den Bosch;f2033;51;cup;Nederland;2;0;0;0;c12;0
+1;c21;RKC Waalwijk;f2034;51;cup;Nederland;2;1;0;1;c22;120000
+1;c22;Willem II;f2034;51;cup;Nederland;2;0;0;0;c21;0
+1;c18;Telstar;f2035;51;cup;Nederland;2;1;0;1;c16;120000
+1;c16;ADO Den Haag;f2035;51;cup;Nederland;2;0;0;0;c18;0
+1;c17;NAC Breda;f2036;51;cup;Nederland;2;1;0;0;c14;0
+1;c14;Excelsior;f2036;51;cup;Nederland;2;0;0;1;c17;120000
+1;c30;TOP Oss;f2037;51;cup;Nederland;2;1;0;1;c29;120000
+1;c29;FC Dordrecht;f2037;51;cup;Nederland;2;0;0;0;c30;0
+1;c15;SC Cambuur;f2038;51;cup;Nederland;2;1;0;1;c23;120000
+1;c23;Roda JC Kerkrade;f2038;51;cup;Nederland;2;0;0;0;c15;0
+1;c26;Vitesse;f2039;51;cup;Nederland;2;1;0;0;c11;0
+1;c11;Fortuna Sittard;f2039;51;cup;Nederland;2;0;0;1;c26;120000
+1;c20;Almere City;f2040;51;cup;Nederland;2;1;0;1;c28;120000
+1;c28;VVV-Venlo;f2040;51;cup;Nederland;2;0;0;0;c20;0
+1;c5;N.E.C.;f2041;51;cup;Nederland;2;1;0;1;c7;120000
+1;c7;sc Heerenveen;f2041;51;cup;Nederland;2;0;0;0;c5;0
+1;c262;Felgueiras;f2042;51;cup;Portugal;2;1;0;1;c247;120000
+1;c247;Arouca;f2042;51;cup;Portugal;2;0;0;0;c262;0
+1;c263;Académica;f2043;51;cup;Portugal;2;1;0;1;c255;120000
+1;c255;Leiria;f2043;51;cup;Portugal;2;0;0;0;c263;0
+1;c267;Belenenses;f2044;51;cup;Portugal;2;1;0;0;c243;0
+1;c243;Vitória SC;f2044;51;cup;Portugal;2;0;0;1;c267;120000
+1;c239;Sporting CP;f2045;51;cup;Portugal;2;1;0;0;c252;0
+1;c252;Tondela;f2045;51;cup;Portugal;2;0;0;1;c239;120000
+1;c248;Rio Ave;f2046;51;cup;Portugal;2;1;0;1;c241;120000
+1;c241;Braga;f2046;51;cup;Portugal;2;0;0;0;c248;0
+1;c264;Portimonense;f2047;51;cup;Portugal;2;1;0;1;c245;120000
+1;c245;Santa Clara;f2047;51;cup;Portugal;2;0;0;0;c264;0
+1;c256;Torreense;f2048;51;cup;Portugal;2;1;0;1;c250;120000
+1;c250;Casa Pia;f2048;51;cup;Portugal;2;0;0;0;c256;0
+1;c253;Académico Viseu;f2049;51;cup;Portugal;2;1;0;1;c269;120000
+1;c269;Oliveirense;f2049;51;cup;Portugal;2;0;0;0;c253;0
+1;c242;Famalicão;f2050;51;cup;Portugal;2;1;0;1;c268;120000
+1;c268;Mafra;f2050;51;cup;Portugal;2;0;0;0;c242;0
+1;c258;Vizela;f2051;51;cup;Portugal;2;1;0;0;c254;0
+1;c254;Marítimo;f2051;51;cup;Portugal;2;0;0;1;c258;120000
+1;c261;Leixões;f2052;51;cup;Portugal;2;1;0;0;c257;0
+1;c257;Farense;f2052;51;cup;Portugal;2;0;0;1;c261;120000
+1;c259;Penafiel;f2053;51;cup;Portugal;2;1;0;0;c244;0
+1;c244;Gil Vicente;f2053;51;cup;Portugal;2;0;0;1;c259;120000
+1;c246;Moreirense;f2054;51;cup;Portugal;2;1;0;0;c266;0
+1;c266;Feirense;f2054;51;cup;Portugal;2;0;0;1;c246;120000
+1;c265;Paços de Ferreira;f2055;51;cup;Portugal;2;1;0;0;c240;0
+1;c240;Porto;f2055;51;cup;Portugal;2;0;0;1;c265;120000
+1;c251;Nacional;f2056;51;cup;Portugal;2;1;0;1;c249;120000
+1;c249;Estoril;f2056;51;cup;Portugal;2;0;0;0;c251;0
+1;c260;Chaves;f2057;51;cup;Portugal;2;1;0;0;c238;0
+1;c238;Benfica;f2057;51;cup;Portugal;2;0;0;1;c260;120000
+1;c231;Seraing;f2058;51;cup;België;2;1;0;0;c230;0
+1;c230;Virton;f2058;51;cup;België;2;0;0;1;c231;120000
+1;c223;Dender;f2059;51;cup;België;2;1;0;1;c215;120000
+1;c215;Cercle Brugge;f2059;51;cup;België;2;0;0;0;c223;0
+1;c227;Lierse;f2060;51;cup;België;2;1;0;1;c229;120000
+1;c229;Lokeren;f2060;51;cup;België;2;0;0;0;c227;0
+1;c228;Francs Borains;f2061;51;cup;België;2;1;0;0;c206;0
+1;c206;Anderlecht;f2061;51;cup;België;2;0;0;1;c228;120000
+1;c225;Patro Eisden;f2062;51;cup;België;2;1;0;0;c219;0
+1;c219;Beerschot;f2062;51;cup;België;2;0;0;1;c225;120000
+1;c232;Heist;f2063;51;cup;België;2;1;0;1;c233;120000
+1;c233;Tubize;f2063;51;cup;België;2;0;0;0;c232;0
+1;c212;Standard;f2064;51;cup;België;2;1;0;1;c217;120000
+1;c217;OH Leuven;f2064;51;cup;België;2;0;0;0;c212;0
+1;c222;Lommel;f2065;51;cup;België;2;1;0;1;c213;120000
+1;c213;Mechelen;f2065;51;cup;België;2;0;0;0;c222;0
+1;c234;Knokke;f2066;51;cup;België;2;1;0;0;c211;0
+1;c211;Antwerp;f2066;51;cup;België;2;0;0;1;c234;120000
+1;c226;Eupen;f2067;51;cup;België;2;1;0;0;c207;0
+1;c207;Genk;f2067;51;cup;België;2;0;0;1;c226;120000
+1;c220;La Louvière;f2068;51;cup;België;2;1;0;1;c235;120000
+1;c235;Deinze;f2068;51;cup;België;2;0;0;0;c220;0
+1;c216;Zulte Waregem;f2069;51;cup;België;2;1;0;1;c209;120000
+1;c209;Charleroi;f2069;51;cup;België;2;0;0;0;c216;0
+1;c221;Kortrijk;f2070;51;cup;België;2;1;0;0;c210;0
+1;c210;Sint-Truiden;f2070;51;cup;België;2;0;0;1;c221;120000
+1;c205;Club Brugge;f2071;51;cup;België;2;1;0;1;c224;120000
+1;c224;RWDM;f2071;51;cup;België;2;0;0;0;c205;0
+1;c208;Gent;f2072;51;cup;België;2;1;0;1;c218;120000
+1;c218;Beveren;f2072;51;cup;België;2;0;0;0;c208;0
+1;c204;Union SG;f2073;51;cup;België;2;1;0;1;c214;120000
+1;c214;Westerlo;f2073;51;cup;België;2;0;0;0;c204;0
+1;c50;West Ham;f2074;79;cup;Engeland;3;1;0;0;c44;0
+1;c44;Brentford;f2074;79;cup;Engeland;3;0;0;1;c50;270000
+1;c36;Liverpool;f2075;79;cup;Engeland;3;1;0;1;c47;270000
+1;c47;Nottingham Forest;f2075;79;cup;Engeland;3;0;0;0;c36;0
+1;c49;Fulham;f2076;79;cup;Engeland;3;1;0;1;c62;270000
+1;c62;Leicester City;f2076;79;cup;Engeland;3;0;0;0;c49;0
+1;c63;Bristol City;f2077;79;cup;Engeland;3;1;0;1;c52;270000
+1;c52;Sunderland;f2077;79;cup;Engeland;3;0;0;0;c63;0
+1;c35;Manchester City;f2078;79;cup;Engeland;3;1;0;1;c51;270000
+1;c51;Wolves;f2078;79;cup;Engeland;3;0;0;0;c35;0
+1;c42;Brighton;f2079;79;cup;Engeland;3;1;0;1;c34;270000
+1;c34;Arsenal;f2079;79;cup;Engeland;3;0;0;0;c42;0
+1;c61;Portsmouth;f2080;79;cup;Engeland;3;1;0;0;c48;0
+1;c48;Leeds United;f2080;79;cup;Engeland;3;0;0;1;c61;270000
+1;c41;Newcastle United;f2081;79;cup;Engeland;3;1;0;1;c56;270000
+1;c56;Middlesbrough;f2081;79;cup;Engeland;3;0;0;0;c41;0
+1;c143;Atalanta;f2082;79;cup;Italië;3;1;0;0;c142;0
+1;c142;Lazio;f2082;79;cup;Italië;3;0;0;1;c143;270000
+1;c144;Bologna;f2083;79;cup;Italië;3;1;0;1;c140;270000
+1;c140;Napoli;f2083;79;cup;Italië;3;0;0;0;c144;0
+1;c138;AC Milan;f2084;79;cup;Italië;3;1;0;1;c163;270000
+1;c163;Cesena;f2084;79;cup;Italië;3;0;0;0;c138;0
+1;c147;Genoa;f2085;79;cup;Italië;3;1;0;1;c159;270000
+1;c159;Pisa;f2085;79;cup;Italië;3;0;0;0;c147;0
+1;c136;Inter;f2086;79;cup;Italië;3;1;0;1;c165;270000
+1;c165;Spezia;f2086;79;cup;Italië;3;0;0;0;c136;0
+1;c155;Monza;f2087;79;cup;Italië;3;1;0;0;c149;0
+1;c149;Cagliari;f2087;79;cup;Italië;3;0;0;1;c155;270000
+1;c154;Venezia;f2088;79;cup;Italië;3;1;0;1;c169;270000
+1;c169;Brescia;f2088;79;cup;Italië;3;0;0;0;c154;0
+1;c137;Roma;f2089;79;cup;Italië;3;1;0;1;c166;270000
+1;c166;Sampdoria;f2089;79;cup;Italië;3;0;0;0;c137;0
+1;c111;Rayo Vallecano;f2090;79;cup;Spanje;3;1;0;1;c115;270000
+1;c115;Espanyol;f2090;79;cup;Spanje;3;0;0;0;c111;0
+1;c114;Osasuna;f2091;79;cup;Spanje;3;1;0;0;c130;0
+1;c130;Valladolid;f2091;79;cup;Spanje;3;0;0;1;c114;270000
+1;c108;Real Sociedad;f2092;79;cup;Spanje;3;1;0;0;c102;0
+1;c102;FC Barcelona;f2092;79;cup;Spanje;3;0;0;1;c108;270000
+1;c118;Levante;f2093;79;cup;Spanje;3;1;0;0;c129;0
+1;c129;Sporting Gijón;f2093;79;cup;Spanje;3;0;0;1;c118;270000
+1;c113;Alavés;f2094;79;cup;Spanje;3;1;0;1;c123;270000
+1;c123;Las Palmas;f2094;79;cup;Spanje;3;0;0;0;c113;0
+1;c126;Granada;f2095;79;cup;Spanje;3;1;0;0;c119;0
+1;c119;Elche;f2095;79;cup;Spanje;3;0;0;1;c126;270000
+1;c112;Sevilla;f2096;79;cup;Spanje;3;1;0;0;c103;0
+1;c103;Real Madrid;f2096;79;cup;Spanje;3;0;0;1;c112;270000
+1;c105;Real Betis;f2097;79;cup;Spanje;3;1;0;1;c121;270000
+1;c121;Almería;f2097;79;cup;Spanje;3;0;0;0;c105;0
+1;c74;Eintracht Frankfurt;f2098;79;cup;Duitsland;3;1;0;0;c87;0
+1;c87;Schalke 04;f2098;79;cup;Duitsland;3;0;0;1;c74;270000
+1;c90;Hannover 96;f2099;79;cup;Duitsland;3;1;0;0;c84;0
+1;c84;Hertha BSC;f2099;79;cup;Duitsland;3;0;0;1;c90;270000
+1;c80;Wolfsburg;f2100;79;cup;Duitsland;3;1;0;1;c97;270000
+1;c97;Arminia Bielefeld;f2100;79;cup;Duitsland;3;0;0;0;c80;0
+1;c78;Borussia Mönchengladbach;f2101;79;cup;Duitsland;3;1;0;1;c83;270000
+1;c83;Hamburger SV;f2101;79;cup;Duitsland;3;0;0;0;c78;0
+1;c72;VfB Stuttgart;f2102;79;cup;Duitsland;3;1;0;0;c75;0
+1;c75;Hoffenheim;f2102;79;cup;Duitsland;3;0;0;1;c72;270000
+1;c89;St. Pauli;f2103;79;cup;Duitsland;3;1;0;1;c71;270000
+1;c71;RB Leipzig;f2103;79;cup;Duitsland;3;0;0;0;c89;0
+1;c91;Nürnberg;f2104;79;cup;Duitsland;3;1;0;0;c77;0
+1;c77;Mainz 05;f2104;79;cup;Duitsland;3;0;0;1;c91;270000
+1;c68;Bayern München;f2105;79;cup;Duitsland;3;1;0;1;c88;270000
+1;c88;Kaiserslautern;f2105;79;cup;Duitsland;3;0;0;0;c68;0
+1;c177;Strasbourg;f2106;79;cup;Frankrijk;3;1;0;1;c178;270000
+1;c178;Brest;f2106;79;cup;Frankrijk;3;0;0;0;c177;0
+1;c179;Nice;f2107;79;cup;Frankrijk;3;1;0;0;c192;0
+1;c192;Rodez;f2107;79;cup;Frankrijk;3;0;0;1;c179;270000
+1;c171;Marseille;f2108;79;cup;Frankrijk;3;1;0;1;c181;270000
+1;c181;Paris FC;f2108;79;cup;Frankrijk;3;0;0;0;c171;0
+1;c197;Pau;f2109;79;cup;Frankrijk;3;1;0;1;c175;270000
+1;c175;Lens;f2109;79;cup;Frankrijk;3;0;0;0;c197;0
+1;c172;Monaco;f2110;79;cup;Frankrijk;3;1;0;0;c174;0
+1;c174;Lille;f2110;79;cup;Frankrijk;3;0;0;1;c172;270000
+1;c173;Lyon;f2111;79;cup;Frankrijk;3;1;0;1;c191;270000
+1;c191;Annecy;f2111;79;cup;Frankrijk;3;0;0;0;c173;0
+1;c194;Bordeaux;f2112;79;cup;Frankrijk;3;1;0;0;c196;0
+1;c196;Dijon;f2112;79;cup;Frankrijk;3;0;0;1;c194;270000
+1;c180;Toulouse;f2113;79;cup;Frankrijk;3;1;0;0;c176;0
+1;c176;Rennes;f2113;79;cup;Frankrijk;3;0;0;1;c180;270000
+1;c21;RKC Waalwijk;f2114;79;cup;Nederland;3;1;0;0;c11;0
+1;c11;Fortuna Sittard;f2114;79;cup;Nederland;3;0;0;1;c21;270000
+1;c15;SC Cambuur;f2115;79;cup;Nederland;3;1;0;1;c1;270000
+1;c1;Feyenoord;f2115;79;cup;Nederland;3;0;0;0;c15;0
+1;c20;Almere City;f2116;79;cup;Nederland;3;1;0;0;c8;0
+1;c8;Go Ahead Eagles;f2116;79;cup;Nederland;3;0;0;1;c20;270000
+1;c2;Ajax;f2117;79;cup;Nederland;3;1;0;1;c14;270000
+1;c14;Excelsior;f2117;79;cup;Nederland;3;0;0;0;c2;0
+1;c5;N.E.C.;f2118;79;cup;Nederland;3;1;0;1;c6;270000
+1;c6;FC Utrecht;f2118;79;cup;Nederland;3;0;0;0;c5;0
+1;c0;PSV;f2119;79;cup;Nederland;3;1;0;0;c12;0
+1;c12;PEC Zwolle;f2119;79;cup;Nederland;3;0;0;1;c0;270000
+1;c30;TOP Oss;f2120;79;cup;Nederland;3;1;0;0;c3;0
+1;c3;AZ;f2120;79;cup;Nederland;3;0;0;1;c30;270000
+1;c18;Telstar;f2121;79;cup;Nederland;3;1;0;0;c24;0
+1;c24;De Graafschap;f2121;79;cup;Nederland;3;0;0;1;c18;270000
+1;c238;Benfica;f2122;79;cup;Portugal;3;1;0;1;c262;270000
+1;c262;Felgueiras;f2122;79;cup;Portugal;3;0;0;0;c238;0
+1;c248;Rio Ave;f2123;79;cup;Portugal;3;1;0;1;c251;270000
+1;c251;Nacional;f2123;79;cup;Portugal;3;0;0;0;c248;0
+1;c242;Famalicão;f2124;79;cup;Portugal;3;1;0;1;c256;270000
+1;c256;Torreense;f2124;79;cup;Portugal;3;0;0;0;c242;0
+1;c253;Académico Viseu;f2125;79;cup;Portugal;3;1;0;0;c266;0
+1;c266;Feirense;f2125;79;cup;Portugal;3;0;0;1;c253;270000
+1;c257;Farense;f2126;79;cup;Portugal;3;1;0;0;c263;0
+1;c263;Académica;f2126;79;cup;Portugal;3;0;0;1;c257;270000
+1;c254;Marítimo;f2127;79;cup;Portugal;3;1;0;1;c252;270000
+1;c252;Tondela;f2127;79;cup;Portugal;3;0;0;0;c254;0
+1;c244;Gil Vicente;f2128;79;cup;Portugal;3;1;0;1;c240;270000
+1;c240;Porto;f2128;79;cup;Portugal;3;0;0;0;c244;0
+1;c243;Vitória SC;f2129;79;cup;Portugal;3;1;0;1;c264;270000
+1;c264;Portimonense;f2129;79;cup;Portugal;3;0;0;0;c243;0
+1;c230;Virton;f2130;79;cup;België;3;1;0;0;c216;0
+1;c216;Zulte Waregem;f2130;79;cup;België;3;0;0;1;c230;270000
+1;c220;La Louvière;f2131;79;cup;België;3;1;0;0;c223;0
+1;c223;Dender;f2131;79;cup;België;3;0;0;1;c220;270000
+1;c205;Club Brugge;f2132;79;cup;België;3;1;0;1;c208;270000
+1;c208;Gent;f2132;79;cup;België;3;0;0;0;c205;0
+1;c227;Lierse;f2133;79;cup;België;3;1;0;0;c204;0
+1;c204;Union SG;f2133;79;cup;België;3;0;0;1;c227;270000
+1;c222;Lommel;f2134;79;cup;België;3;1;0;1;c211;270000
+1;c211;Antwerp;f2134;79;cup;België;3;0;0;0;c222;0
+1;c219;Beerschot;f2135;79;cup;België;3;1;0;1;c232;270000
+1;c232;Heist;f2135;79;cup;België;3;0;0;0;c219;0
+1;c210;Sint-Truiden;f2136;79;cup;België;3;1;0;0;c206;0
+1;c206;Anderlecht;f2136;79;cup;België;3;0;0;1;c210;270000
+1;c212;Standard;f2137;79;cup;België;3;1;0;1;c207;270000
+1;c207;Genk;f2137;79;cup;België;3;0;0;0;c212;0
+1;c36;Liverpool;f2138;107;cup;Engeland;4;1;0;0;c44;0
+1;c44;Brentford;f2138;107;cup;Engeland;4;0;0;1;c36;480000
+1;c49;Fulham;f2139;107;cup;Engeland;4;1;0;0;c41;0
+1;c41;Newcastle United;f2139;107;cup;Engeland;4;0;0;1;c49;480000
+1;c42;Brighton;f2140;107;cup;Engeland;4;1;0;0;c48;0
+1;c48;Leeds United;f2140;107;cup;Engeland;4;0;0;1;c42;480000
+1;c63;Bristol City;f2141;107;cup;Engeland;4;1;0;0;c35;0
+1;c35;Manchester City;f2141;107;cup;Engeland;4;0;0;1;c63;480000
+1;c154;Venezia;f2142;107;cup;Italië;4;1;0;1;c144;480000
+1;c144;Bologna;f2142;107;cup;Italië;4;0;0;0;c154;0
+1;c147;Genoa;f2143;107;cup;Italië;4;1;0;1;c138;480000
+1;c138;AC Milan;f2143;107;cup;Italië;4;0;0;0;c147;0
+1;c136;Inter;f2144;107;cup;Italië;4;1;0;1;c142;480000
+1;c142;Lazio;f2144;107;cup;Italië;4;0;0;0;c136;0
+1;c149;Cagliari;f2145;107;cup;Italië;4;1;0;0;c137;0
+1;c137;Roma;f2145;107;cup;Italië;4;0;0;1;c149;480000
+1;c113;Alavés;f2146;107;cup;Spanje;4;1;0;0;c105;0
+1;c105;Real Betis;f2146;107;cup;Spanje;4;0;0;1;c113;480000
+1;c119;Elche;f2147;107;cup;Spanje;4;1;0;1;c111;480000
+1;c111;Rayo Vallecano;f2147;107;cup;Spanje;4;0;0;0;c119;0
+1;c130;Valladolid;f2148;107;cup;Spanje;4;1;0;0;c102;0
+1;c102;FC Barcelona;f2148;107;cup;Spanje;4;0;0;1;c130;480000
+1;c103;Real Madrid;f2149;107;cup;Spanje;4;1;0;0;c129;0
+1;c129;Sporting Gijón;f2149;107;cup;Spanje;4;0;0;1;c103;480000
+1;c77;Mainz 05;f2150;107;cup;Duitsland;4;1;0;0;c75;0
+1;c75;Hoffenheim;f2150;107;cup;Duitsland;4;0;0;1;c77;480000
+1;c89;St. Pauli;f2151;107;cup;Duitsland;4;1;0;0;c84;0
+1;c84;Hertha BSC;f2151;107;cup;Duitsland;4;0;0;1;c89;480000
+1;c80;Wolfsburg;f2152;107;cup;Duitsland;4;1;0;1;c68;480000
+1;c68;Bayern München;f2152;107;cup;Duitsland;4;0;0;0;c80;0
+1;c78;Borussia Mönchengladbach;f2153;107;cup;Duitsland;4;1;0;1;c87;480000
+1;c87;Schalke 04;f2153;107;cup;Duitsland;4;0;0;0;c78;0
+1;c173;Lyon;f2154;107;cup;Frankrijk;4;1;0;1;c196;480000
+1;c196;Dijon;f2154;107;cup;Frankrijk;4;0;0;0;c173;0
+1;c176;Rennes;f2155;107;cup;Frankrijk;4;1;0;1;c177;480000
+1;c177;Strasbourg;f2155;107;cup;Frankrijk;4;0;0;0;c176;0
+1;c171;Marseille;f2156;107;cup;Frankrijk;4;1;0;0;c174;0
+1;c174;Lille;f2156;107;cup;Frankrijk;4;0;0;1;c171;480000
+1;c192;Rodez;f2157;107;cup;Frankrijk;4;1;0;0;c197;0
+1;c197;Pau;f2157;107;cup;Frankrijk;4;0;0;1;c192;480000
+1;c11;Fortuna Sittard;f2158;107;cup;Nederland;4;1;0;1;c24;480000
+1;c24;De Graafschap;f2158;107;cup;Nederland;4;0;0;0;c11;0
+1;c5;N.E.C.;f2159;107;cup;Nederland;4;1;0;1;c2;480000
+1;c2;Ajax;f2159;107;cup;Nederland;4;0;0;0;c5;0
+1;c12;PEC Zwolle;f2160;107;cup;Nederland;4;1;0;0;c8;0
+1;c8;Go Ahead Eagles;f2160;107;cup;Nederland;4;0;0;1;c12;480000
+1;c3;AZ;f2161;107;cup;Nederland;4;1;0;0;c15;0
+1;c15;SC Cambuur;f2161;107;cup;Nederland;4;0;0;1;c3;480000
+1;c244;Gil Vicente;f2162;107;cup;Portugal;4;1;0;1;c243;480000
+1;c243;Vitória SC;f2162;107;cup;Portugal;4;0;0;0;c244;0
+1;c242;Famalicão;f2163;107;cup;Portugal;4;1;0;1;c254;480000
+1;c254;Marítimo;f2163;107;cup;Portugal;4;0;0;0;c242;0
+1;c263;Académica;f2164;107;cup;Portugal;4;1;0;0;c266;0
+1;c266;Feirense;f2164;107;cup;Portugal;4;0;0;1;c263;480000
+1;c248;Rio Ave;f2165;107;cup;Portugal;4;1;0;0;c238;0
+1;c238;Benfica;f2165;107;cup;Portugal;4;0;0;1;c248;480000
+1;c216;Zulte Waregem;f2166;107;cup;België;4;1;0;0;c212;0
+1;c212;Standard;f2166;107;cup;België;4;0;0;1;c216;480000
+1;c204;Union SG;f2167;107;cup;België;4;1;0;0;c206;0
+1;c206;Anderlecht;f2167;107;cup;België;4;0;0;1;c204;480000
+1;c222;Lommel;f2168;107;cup;België;4;1;0;0;c223;0
+1;c223;Dender;f2168;107;cup;België;4;0;0;1;c222;480000
+1;c219;Beerschot;f2169;107;cup;België;4;1;0;1;c205;480000
+1;c205;Club Brugge;f2169;107;cup;België;4;0;0;0;c219;0
+1;c35;Manchester City;f2186;135;cup;Engeland;5;1;0;1;c48;750000
+1;c48;Leeds United;f2186;135;cup;Engeland;5;0;0;0;c35;0
+1;c41;Newcastle United;f2187;135;cup;Engeland;5;1;0;0;c44;0
+1;c44;Brentford;f2187;135;cup;Engeland;5;0;0;1;c41;750000
+1;c154;Venezia;f2188;135;cup;Italië;5;1;0;0;c137;0
+1;c137;Roma;f2188;135;cup;Italië;5;0;0;1;c154;750000
+1;c136;Inter;f2189;135;cup;Italië;5;1;0;1;c147;750000
+1;c147;Genoa;f2189;135;cup;Italië;5;0;0;0;c136;0
+1;c102;FC Barcelona;f2190;135;cup;Spanje;5;1;0;1;c129;750000
+1;c129;Sporting Gijón;f2190;135;cup;Spanje;5;0;0;0;c102;0
+1;c119;Elche;f2191;135;cup;Spanje;5;1;0;0;c105;0
+1;c105;Real Betis;f2191;135;cup;Spanje;5;0;0;1;c119;750000
+1;c78;Borussia Mönchengladbach;f2192;135;cup;Duitsland;5;1;0;1;c80;750000
+1;c80;Wolfsburg;f2192;135;cup;Duitsland;5;0;0;0;c78;0
+1;c75;Hoffenheim;f2193;135;cup;Duitsland;5;1;0;1;c84;750000
+1;c84;Hertha BSC;f2193;135;cup;Duitsland;5;0;0;0;c75;0
+1;c197;Pau;f2194;135;cup;Frankrijk;5;1;0;0;c174;0
+1;c174;Lille;f2194;135;cup;Frankrijk;5;0;0;1;c197;750000
+1;c176;Rennes;f2195;135;cup;Frankrijk;5;1;0;0;c173;0
+1;c173;Lyon;f2195;135;cup;Frankrijk;5;0;0;1;c176;750000
+1;c15;SC Cambuur;f2196;135;cup;Nederland;5;1;0;1;c8;750000
+1;c8;Go Ahead Eagles;f2196;135;cup;Nederland;5;0;0;0;c15;0
+1;c11;Fortuna Sittard;f2197;135;cup;Nederland;5;1;0;1;c5;750000
+1;c5;N.E.C.;f2197;135;cup;Nederland;5;0;0;0;c11;0
+1;c266;Feirense;f2198;135;cup;Portugal;5;1;0;0;c242;0
+1;c242;Famalicão;f2198;135;cup;Portugal;5;0;0;1;c266;750000
+1;c244;Gil Vicente;f2199;135;cup;Portugal;5;1;0;0;c238;0
+1;c238;Benfica;f2199;135;cup;Portugal;5;0;0;1;c244;750000
+1;c219;Beerschot;f2200;135;cup;België;5;1;0;1;c212;750000
+1;c212;Standard;f2200;135;cup;België;5;0;0;0;c219;0
+1;c223;Dender;f2201;135;cup;België;5;1;0;0;c206;0
+1;c206;Anderlecht;f2201;135;cup;België;5;0;0;1;c223;750000
+1;c44;Brentford;f2202;150;cup;Engeland;6;1;0;1;c35;1080000
+1;c35;Manchester City;f2202;150;cup;Engeland;6;0;0;0;c44;0
+1;c136;Inter;f2203;150;cup;Italië;6;1;0;0;c137;0
+1;c137;Roma;f2203;150;cup;Italië;6;0;0;1;c136;1080000
+1;c105;Real Betis;f2204;150;cup;Spanje;6;1;0;0;c102;0
+1;c102;FC Barcelona;f2204;150;cup;Spanje;6;0;0;1;c105;1080000
+1;c75;Hoffenheim;f2205;150;cup;Duitsland;6;1;0;1;c78;1080000
+1;c78;Borussia Mönchengladbach;f2205;150;cup;Duitsland;6;0;0;0;c75;0
+1;c174;Lille;f2206;150;cup;Frankrijk;6;1;0;1;c173;1080000
+1;c173;Lyon;f2206;150;cup;Frankrijk;6;0;0;0;c174;0
+1;c11;Fortuna Sittard;f2207;150;cup;Nederland;6;1;0;1;c15;1080000
+1;c15;SC Cambuur;f2207;150;cup;Nederland;6;0;0;0;c11;0
+1;c238;Benfica;f2208;150;cup;Portugal;6;1;0;0;c242;0
+1;c242;Famalicão;f2208;150;cup;Portugal;6;0;0;1;c238;1080000
+1;c206;Anderlecht;f2209;150;cup;België;6;1;0;0;c219;0
+1;c219;Beerschot;f2209;150;cup;België;6;0;0;1;c206;1080000
+2;c203;Caen;f1136;18;cup;Frankrijk;1;1;0;1;c199;30000
+2;c199;Grenoble;f1136;18;cup;Frankrijk;1;0;0;0;c203;0
+2;c202;Bastia;f1137;18;cup;Frankrijk;1;1;0;1;c194;30000
+2;c194;Bordeaux;f1137;18;cup;Frankrijk;1;0;0;0;c202;0
+2;c26;Vitesse;f1364;18;cup;Nederland;1;1;0;0;c31;0
+2;c31;FC Eindhoven;f1364;18;cup;Nederland;1;0;0;1;c26;30000
+2;c32;MVV Maastricht;f1365;18;cup;Nederland;1;1;0;0;c33;0
+2;c33;Helmond Sport;f1365;18;cup;Nederland;1;0;0;1;c32;30000
+2;c262;Felgueiras;f1592;18;cup;Portugal;1;1;0;1;c265;30000
+2;c265;Paços de Ferreira;f1592;18;cup;Portugal;1;0;0;0;c262;0
+2;c271;Boavista;f1593;18;cup;Portugal;1;1;0;1;c270;30000
+2;c270;Amarante;f1593;18;cup;Portugal;1;0;0;0;c271;0
+2;c237;Roeselare;f1820;18;cup;België;1;1;0;1;c236;30000
+2;c236;Oostende;f1820;18;cup;België;1;0;0;0;c237;0
+2;c230;Virton;f1821;18;cup;België;1;1;0;1;c235;30000
+2;c235;Deinze;f1821;18;cup;België;1;0;0;0;c230;0
+2;c58;Sheffield United;f224;18;cup;Engeland;1;1;0;1;c65;30000
+2;c65;Watford;f224;18;cup;Engeland;1;0;0;0;c58;0
+2;c67;Plymouth Argyle;f225;18;cup;Engeland;1;1;0;0;c66;0
+2;c66;Oxford United;f225;18;cup;Engeland;1;0;0;1;c67;30000
+2;c168;Carrarese;f452;18;cup;Italië;1;1;0;1;c163;30000
+2;c163;Cesena;f452;18;cup;Italië;1;0;0;0;c168;0
+2;c169;Brescia;f453;18;cup;Italië;1;1;0;1;c164;30000
+2;c164;Juve Stabia;f453;18;cup;Italië;1;0;0;0;c169;0
+2;c135;Zaragoza;f680;18;cup;Spanje;1;1;0;1;c134;30000
+2;c134;Huesca;f680;18;cup;Spanje;1;0;0;0;c135;0
+2;c129;Sporting Gijón;f681;18;cup;Spanje;1;1;0;1;c133;30000
+2;c133;Mirandés;f681;18;cup;Spanje;1;0;0;0;c129;0
+2;c98;Dynamo Dresden;f908;18;cup;Duitsland;1;1;0;0;c101;0
+2;c101;Preußen Münster;f908;18;cup;Duitsland;1;0;0;1;c98;30000
+2;c96;Karlsruher SC;f909;18;cup;Duitsland;1;1;0;1;c100;30000
+2;c100;Greuther Fürth;f909;18;cup;Duitsland;1;0;0;0;c96;0
+2;c142;Lazio;f1824;37;euro;0;1;1;0;1;c34;4850000
+2;c34;Arsenal;f1824;37;euro;0;1;0;0;0;c142;4300000
+2;c109;Valencia;f1825;37;euro;0;1;1;0;1;c71;4850000
+2;c71;RB Leipzig;f1825;37;euro;0;1;0;0;0;c109;4300000
+2;c137;Roma;f1830;37;euro;0;1;1;0;0;c239;4300000
+2;c239;Sporting CP;f1830;37;euro;0;1;0;0;1;c137;4850000
+2;c1;Feyenoord;f1831;37;euro;0;1;1;0;0;c35;4300000
+2;c35;Manchester City;f1831;37;euro;0;1;0;0;1;c1;4850000
+2;c103;Real Madrid;f1836;37;euro;0;1;1;0;1;c210;4850000
+2;c210;Sint-Truiden;f1836;37;euro;0;1;0;0;0;c103;4300000
+2;c6;FC Utrecht;f1837;37;euro;0;1;1;0;0;c177;4300000
+2;c177;Strasbourg;f1837;37;euro;0;1;0;0;1;c6;4850000
+2;c173;Lyon;f1842;37;euro;0;1;1;0;1;c72;4850000
+2;c72;VfB Stuttgart;f1842;37;euro;0;1;0;0;0;c173;4300000
+2;c139;Juventus;f1843;37;euro;0;1;1;0;1;c38;4850000
+2;c38;Aston Villa;f1843;37;euro;0;1;0;0;0;c139;4300000
+2;c11;Fortuna Sittard;f1848;37;euro;1;1;1;0;0;c136;1634000
+2;c136;Inter;f1848;37;euro;1;1;0;0;1;c11;1843000
+2;c174;Lille;f1849;37;euro;1;1;1;0;0;c75;1634000
+2;c75;Hoffenheim;f1849;37;euro;1;1;0;0;1;c174;1843000
+2;c102;FC Barcelona;f1854;37;euro;1;1;1;0;1;c242;1843000
+2;c242;Famalicão;f1854;37;euro;1;1;0;0;0;c102;1634000
+2;c219;Beerschot;f1855;37;euro;1;1;1;0;0;c44;1634000
+2;c44;Brentford;f1855;37;euro;1;1;0;0;1;c219;1843000
+2;c105;Real Betis;f1860;37;euro;2;1;1;0;0;c208;817000
+2;c208;Gent;f1860;37;euro;2;1;0;0;1;c105;922000
+2;c176;Rennes;f1861;37;euro;2;1;1;0;0;c143;817000
+2;c143;Atalanta;f1861;37;euro;2;1;0;0;1;c176;922000
+2;c238;Benfica;f1866;37;euro;2;1;1;0;1;c68;922000
+2;c68;Bayern München;f1866;37;euro;2;1;0;0;0;c238;817000
+2;c3;AZ;f1867;37;euro;2;1;1;0;0;c39;817000
+2;c39;Manchester United;f1867;37;euro;2;1;0;0;1;c3;922000
+2;c57;West Brom;f1956;51;cup;Engeland;2;1;0;0;c50;0
+2;c50;West Ham;f1956;51;cup;Engeland;2;0;0;1;c57;120000
+2;c54;Southampton;f1957;51;cup;Engeland;2;1;0;0;c48;0
+2;c48;Leeds United;f1957;51;cup;Engeland;2;0;0;1;c54;120000
+2;c49;Fulham;f1958;51;cup;Engeland;2;1;0;0;c55;0
+2;c55;Burnley;f1958;51;cup;Engeland;2;0;0;1;c49;120000
+2;c46;Crystal Palace;f1959;51;cup;Engeland;2;1;0;1;c42;120000
+2;c42;Brighton;f1959;51;cup;Engeland;2;0;0;0;c46;0
+2;c62;Leicester City;f1960;51;cup;Engeland;2;1;0;1;c51;120000
+2;c51;Wolves;f1960;51;cup;Engeland;2;0;0;0;c62;0
+2;c64;Derby County;f1961;51;cup;Engeland;2;1;0;1;c56;120000
+2;c56;Middlesbrough;f1961;51;cup;Engeland;2;0;0;0;c64;0
+2;c37;Chelsea;f1962;51;cup;Engeland;2;1;0;0;c47;0
+2;c47;Nottingham Forest;f1962;51;cup;Engeland;2;0;0;1;c37;120000
+2;c44;Brentford;f1963;51;cup;Engeland;2;1;0;0;c41;0
+2;c41;Newcastle United;f1963;51;cup;Engeland;2;0;0;1;c44;120000
+2;c38;Aston Villa;f1964;51;cup;Engeland;2;1;0;1;c52;120000
+2;c52;Sunderland;f1964;51;cup;Engeland;2;0;0;0;c38;0
+2;c45;Everton;f1965;51;cup;Engeland;2;1;0;1;c59;120000
+2;c59;Norwich City;f1965;51;cup;Engeland;2;0;0;0;c45;0
+2;c58;Sheffield United;f1966;51;cup;Engeland;2;1;0;1;c36;120000
+2;c36;Liverpool;f1966;51;cup;Engeland;2;0;0;0;c58;0
+2;c34;Arsenal;f1967;51;cup;Engeland;2;1;0;1;c53;120000
+2;c53;Coventry City;f1967;51;cup;Engeland;2;0;0;0;c34;0
+2;c63;Bristol City;f1968;51;cup;Engeland;2;1;0;1;c39;120000
+2;c39;Manchester United;f1968;51;cup;Engeland;2;0;0;0;c63;0
+2;c66;Oxford United;f1969;51;cup;Engeland;2;1;0;1;c60;120000
+2;c60;Stoke City;f1969;51;cup;Engeland;2;0;0;0;c66;0
+2;c40;Tottenham;f1970;51;cup;Engeland;2;1;0;0;c43;0
+2;c43;Bournemouth;f1970;51;cup;Engeland;2;0;0;1;c40;120000
+2;c35;Manchester City;f1971;51;cup;Engeland;2;1;0;1;c61;120000
+2;c61;Portsmouth;f1971;51;cup;Engeland;2;0;0;0;c35;0
+2;c148;Udinese;f1972;51;cup;Italië;2;1;0;0;c159;0
+2;c159;Pisa;f1972;51;cup;Italië;2;0;0;1;c148;120000
+2;c161;Catanzaro;f1973;51;cup;Italië;2;1;0;1;c169;120000
+2;c169;Brescia;f1973;51;cup;Italië;2;0;0;0;c161;0
+2;c140;Napoli;f1974;51;cup;Italië;2;1;0;0;c150;0
+2;c150;Frosinone;f1974;51;cup;Italië;2;0;0;1;c140;120000
+2;c162;Empoli;f1975;51;cup;Italië;2;1;0;1;c166;120000
+2;c166;Sampdoria;f1975;51;cup;Italië;2;0;0;0;c162;0
+2;c152;Sassuolo;f1976;51;cup;Italië;2;1;0;0;c158;0
+2;c158;Verona;f1976;51;cup;Italië;2;0;0;1;c152;120000
+2;c155;Monza;f1977;51;cup;Italië;2;1;0;0;c151;0
+2;c151;Parma;f1977;51;cup;Italië;2;0;0;1;c155;120000
+2;c160;Modena;f1978;51;cup;Italië;2;1;0;0;c136;0
+2;c136;Inter;f1978;51;cup;Italië;2;0;0;1;c160;120000
+2;c146;Torino;f1979;51;cup;Italië;2;1;0;1;c138;120000
+2;c138;AC Milan;f1979;51;cup;Italië;2;0;0;0;c146;0
+2;c142;Lazio;f1980;51;cup;Italië;2;1;0;0;c168;0
+2;c168;Carrarese;f1980;51;cup;Italië;2;0;0;1;c142;120000
+2;c139;Juventus;f1981;51;cup;Italië;2;1;0;0;c143;0
+2;c143;Atalanta;f1981;51;cup;Italië;2;0;0;1;c139;120000
+2;c141;Como;f1982;51;cup;Italië;2;1;0;0;c154;0
+2;c154;Venezia;f1982;51;cup;Italië;2;0;0;1;c141;120000
+2;c156;Palermo;f1983;51;cup;Italië;2;1;0;0;c137;0
+2;c137;Roma;f1983;51;cup;Italië;2;0;0;1;c156;120000
+2;c147;Genoa;f1984;51;cup;Italië;2;1;0;1;c157;120000
+2;c157;Cremonese;f1984;51;cup;Italië;2;0;0;0;c147;0
+2;c167;Bari;f1985;51;cup;Italië;2;1;0;0;c165;0
+2;c165;Spezia;f1985;51;cup;Italië;2;0;0;1;c167;120000
+2;c144;Bologna;f1986;51;cup;Italië;2;1;0;1;c153;120000
+2;c153;Lecce;f1986;51;cup;Italië;2;0;0;0;c144;0
+2;c145;Fiorentina;f1987;51;cup;Italië;2;1;0;0;c149;0
+2;c149;Cagliari;f1987;51;cup;Italië;2;0;0;1;c145;120000
+2;c128;Leganés;f1988;51;cup;Spanje;2;1;0;0;c135;0
+2;c135;Zaragoza;f1988;51;cup;Spanje;2;0;0;1;c128;120000
+2;c125;Real Oviedo;f1989;51;cup;Spanje;2;1;0;0;c120;0
+2;c120;Getafe;f1989;51;cup;Spanje;2;0;0;1;c125;120000
+2;c130;Valladolid;f1990;51;cup;Spanje;2;1;0;1;c116;120000
+2;c116;Mallorca;f1990;51;cup;Spanje;2;0;0;0;c130;0
+2;c104;Atlético Madrid;f1991;51;cup;Spanje;2;1;0;1;c118;120000
+2;c118;Levante;f1991;51;cup;Spanje;2;0;0;0;c104;0
+2;c129;Sporting Gijón;f1992;51;cup;Spanje;2;1;0;0;c105;0
+2;c105;Real Betis;f1992;51;cup;Spanje;2;0;0;1;c129;120000
+2;c131;Cádiz;f1993;51;cup;Spanje;2;1;0;1;c115;120000
+2;c115;Espanyol;f1993;51;cup;Spanje;2;0;0;0;c131;0
+2;c108;Real Sociedad;f1994;51;cup;Spanje;2;1;0;1;c121;120000
+2;c121;Almería;f1994;51;cup;Spanje;2;0;0;0;c108;0
+2;c107;Athletic Bilbao;f1995;51;cup;Spanje;2;1;0;1;c132;120000
+2;c132;Tenerife;f1995;51;cup;Spanje;2;0;0;0;c107;0
+2;c106;Villarreal;f1996;51;cup;Spanje;2;1;0;1;c117;120000
+2;c117;Girona;f1996;51;cup;Spanje;2;0;0;0;c106;0
+2;c127;Málaga;f1997;51;cup;Spanje;2;1;0;1;c113;120000
+2;c113;Alavés;f1997;51;cup;Spanje;2;0;0;0;c127;0
+2;c111;Rayo Vallecano;f1998;51;cup;Spanje;2;1;0;0;c126;0
+2;c126;Granada;f1998;51;cup;Spanje;2;0;0;1;c111;120000
+2;c110;Celta Vigo;f1999;51;cup;Spanje;2;1;0;1;c123;120000
+2;c123;Las Palmas;f1999;51;cup;Spanje;2;0;0;0;c110;0
+2;c109;Valencia;f2000;51;cup;Spanje;2;1;0;0;c114;0
+2;c114;Osasuna;f2000;51;cup;Spanje;2;0;0;1;c109;120000
+2;c124;Eibar;f2001;51;cup;Spanje;2;1;0;0;c103;0
+2;c103;Real Madrid;f2001;51;cup;Spanje;2;0;0;1;c124;120000
+2;c102;FC Barcelona;f2002;51;cup;Spanje;2;1;0;1;c122;120000
+2;c122;Racing Santander;f2002;51;cup;Spanje;2;0;0;0;c102;0
+2;c119;Elche;f2003;51;cup;Spanje;2;1;0;1;c112;120000
+2;c112;Sevilla;f2003;51;cup;Spanje;2;0;0;0;c119;0
+2;c82;1. FC Köln;f2004;51;cup;Duitsland;2;1;0;1;c96;120000
+2;c96;Karlsruher SC;f2004;51;cup;Duitsland;2;0;0;0;c82;0
+2;c68;Bayern München;f2005;51;cup;Duitsland;2;1;0;1;c90;120000
+2;c90;Hannover 96;f2005;51;cup;Duitsland;2;0;0;0;c68;0
+2;c97;Arminia Bielefeld;f2006;51;cup;Duitsland;2;1;0;1;c72;120000
+2;c72;VfB Stuttgart;f2006;51;cup;Duitsland;2;0;0;0;c97;0
+2;c84;Hertha BSC;f2007;51;cup;Duitsland;2;1;0;1;c73;120000
+2;c73;Freiburg;f2007;51;cup;Duitsland;2;0;0;0;c84;0
+2;c93;Darmstadt;f2008;51;cup;Duitsland;2;1;0;1;c101;120000
+2;c101;Preußen Münster;f2008;51;cup;Duitsland;2;0;0;0;c93;0
+2;c77;Mainz 05;f2009;51;cup;Duitsland;2;1;0;1;c91;120000
+2;c91;Nürnberg;f2009;51;cup;Duitsland;2;0;0;0;c77;0
+2;c74;Eintracht Frankfurt;f2010;51;cup;Duitsland;2;1;0;0;c85;0
+2;c85;Paderborn;f2010;51;cup;Duitsland;2;0;0;1;c74;120000
+2;c99;Fortuna Düsseldorf;f2011;51;cup;Duitsland;2;1;0;0;c86;0
+2;c86;Elversberg;f2011;51;cup;Duitsland;2;0;0;1;c99;120000
+2;c71;RB Leipzig;f2012;51;cup;Duitsland;2;1;0;0;c75;0
+2;c75;Hoffenheim;f2012;51;cup;Duitsland;2;0;0;1;c71;120000
+2;c89;St. Pauli;f2013;51;cup;Duitsland;2;1;0;0;c81;0
+2;c81;Union Berlin;f2013;51;cup;Duitsland;2;0;0;1;c89;120000
+2;c92;Bochum;f2014;51;cup;Duitsland;2;1;0;0;c95;0
+2;c95;Magdeburg;f2014;51;cup;Duitsland;2;0;0;1;c92;120000
+2;c76;Werder Bremen;f2015;51;cup;Duitsland;2;1;0;1;c88;120000
+2;c88;Kaiserslautern;f2015;51;cup;Duitsland;2;0;0;0;c76;0
+2;c87;Schalke 04;f2016;51;cup;Duitsland;2;1;0;1;c94;120000
+2;c94;Holstein Kiel;f2016;51;cup;Duitsland;2;0;0;0;c87;0
+2;c78;Borussia Mönchengladbach;f2017;51;cup;Duitsland;2;1;0;0;c69;0
+2;c69;Borussia Dortmund;f2017;51;cup;Duitsland;2;0;0;1;c78;120000
+2;c79;Augsburg;f2018;51;cup;Duitsland;2;1;0;1;c80;120000
+2;c80;Wolfsburg;f2018;51;cup;Duitsland;2;0;0;0;c79;0
+2;c70;Bayer Leverkusen;f2019;51;cup;Duitsland;2;1;0;1;c83;120000
+2;c83;Hamburger SV;f2019;51;cup;Duitsland;2;0;0;0;c70;0
+2;c188;Le Havre;f2020;51;cup;Frankrijk;2;1;0;1;c182;120000
+2;c182;Lorient;f2020;51;cup;Frankrijk;2;0;0;0;c188;0
+2;c176;Rennes;f2021;51;cup;Frankrijk;2;1;0;0;c198;0
+2;c198;Clermont;f2021;51;cup;Frankrijk;2;0;0;1;c176;120000
+2;c193;Dunkerque;f2022;51;cup;Frankrijk;2;1;0;1;c170;120000
+2;c170;Paris Saint-Germain;f2022;51;cup;Frankrijk;2;0;0;0;c193;0
+2;c186;Troyes;f2023;51;cup;Frankrijk;2;1;0;0;c203;0
+2;c203;Caen;f2023;51;cup;Frankrijk;2;0;0;1;c186;120000
+2;c175;Lens;f2024;51;cup;Frankrijk;2;1;0;0;c200;0
+2;c200;Laval;f2024;51;cup;Frankrijk;2;0;0;1;c175;120000
+2;c171;Marseille;f2025;51;cup;Frankrijk;2;1;0;1;c191;120000
+2;c191;Annecy;f2025;51;cup;Frankrijk;2;0;0;0;c171;0
+2;c192;Rodez;f2026;51;cup;Frankrijk;2;1;0;0;c187;0
+2;c187;Nantes;f2026;51;cup;Frankrijk;2;0;0;1;c192;120000
+2;c183;Auxerre;f2027;51;cup;Frankrijk;2;1;0;0;c185;0
+2;c185;Saint-Étienne;f2027;51;cup;Frankrijk;2;0;0;1;c183;120000
+2;c184;Reims;f2028;51;cup;Frankrijk;2;1;0;1;c202;120000
+2;c202;Bastia;f2028;51;cup;Frankrijk;2;0;0;0;c184;0
+2;c172;Monaco;f2029;51;cup;Frankrijk;2;1;0;1;c178;120000
+2;c178;Brest;f2029;51;cup;Frankrijk;2;0;0;0;c172;0
+2;c177;Strasbourg;f2030;51;cup;Frankrijk;2;1;0;0;c179;0
+2;c179;Nice;f2030;51;cup;Frankrijk;2;0;0;1;c177;120000
+2;c197;Pau;f2031;51;cup;Frankrijk;2;1;0;1;c196;120000
+2;c196;Dijon;f2031;51;cup;Frankrijk;2;0;0;0;c197;0
+2;c195;Guingamp;f2032;51;cup;Frankrijk;2;1;0;0;c189;0
+2;c189;Montpellier;f2032;51;cup;Frankrijk;2;0;0;1;c195;120000
+2;c174;Lille;f2033;51;cup;Frankrijk;2;1;0;0;c180;0
+2;c180;Toulouse;f2033;51;cup;Frankrijk;2;0;0;1;c174;120000
+2;c181;Paris FC;f2034;51;cup;Frankrijk;2;1;0;1;c190;120000
+2;c190;Metz;f2034;51;cup;Frankrijk;2;0;0;0;c181;0
+2;c173;Lyon;f2035;51;cup;Frankrijk;2;1;0;1;c201;120000
+2;c201;Amiens;f2035;51;cup;Frankrijk;2;0;0;0;c173;0
+2;c18;Telstar;f2036;51;cup;Nederland;2;1;0;1;c5;120000
+2;c5;N.E.C.;f2036;51;cup;Nederland;2;0;0;0;c18;0
+2;c22;Willem II;f2037;51;cup;Nederland;2;1;0;0;c1;0
+2;c1;Feyenoord;f2037;51;cup;Nederland;2;0;0;1;c22;120000
+2;c19;FC Volendam;f2038;51;cup;Nederland;2;1;0;0;c7;0
+2;c7;sc Heerenveen;f2038;51;cup;Nederland;2;0;0;1;c19;120000
+2;c3;AZ;f2039;51;cup;Nederland;2;1;0;0;c20;0
+2;c20;Almere City;f2039;51;cup;Nederland;2;0;0;1;c3;120000
+2;c11;Fortuna Sittard;f2040;51;cup;Nederland;2;1;0;0;c14;0
+2;c14;Excelsior;f2040;51;cup;Nederland;2;0;0;1;c11;120000
+2;c4;FC Twente;f2041;51;cup;Nederland;2;1;0;1;c24;120000
+2;c24;De Graafschap;f2041;51;cup;Nederland;2;0;0;0;c4;0
+2;c12;PEC Zwolle;f2042;51;cup;Nederland;2;1;0;0;c6;0
+2;c6;FC Utrecht;f2042;51;cup;Nederland;2;0;0;1;c12;120000
+2;c23;Roda JC Kerkrade;f2043;51;cup;Nederland;2;1;0;0;c2;0
+2;c2;Ajax;f2043;51;cup;Nederland;2;0;0;1;c23;120000
+2;c16;ADO Den Haag;f2044;51;cup;Nederland;2;1;0;0;c25;0
+2;c25;FC Emmen;f2044;51;cup;Nederland;2;0;0;1;c16;120000
+2;c33;Helmond Sport;f2045;51;cup;Nederland;2;1;0;0;c28;0
+2;c28;VVV-Venlo;f2045;51;cup;Nederland;2;0;0;1;c33;120000
+2;c13;Heracles Almelo;f2046;51;cup;Nederland;2;1;0;1;c17;120000
+2;c17;NAC Breda;f2046;51;cup;Nederland;2;0;0;0;c13;0
+2;c0;PSV;f2047;51;cup;Nederland;2;1;0;0;c15;0
+2;c15;SC Cambuur;f2047;51;cup;Nederland;2;0;0;1;c0;120000
+2;c29;FC Dordrecht;f2048;51;cup;Nederland;2;1;0;0;c27;0
+2;c27;FC Den Bosch;f2048;51;cup;Nederland;2;0;0;1;c29;120000
+2;c9;Sparta Rotterdam;f2049;51;cup;Nederland;2;1;0;1;c30;120000
+2;c30;TOP Oss;f2049;51;cup;Nederland;2;0;0;0;c9;0
+2;c10;FC Groningen;f2050;51;cup;Nederland;2;1;0;0;c21;0
+2;c21;RKC Waalwijk;f2050;51;cup;Nederland;2;0;0;1;c10;120000
+2;c31;FC Eindhoven;f2051;51;cup;Nederland;2;1;0;0;c8;0
+2;c8;Go Ahead Eagles;f2051;51;cup;Nederland;2;0;0;1;c31;120000
+2;c260;Chaves;f2052;51;cup;Portugal;2;1;0;1;c255;120000
+2;c255;Leiria;f2052;51;cup;Portugal;2;0;0;0;c260;0
+2;c256;Torreense;f2053;51;cup;Portugal;2;1;0;0;c250;0
+2;c250;Casa Pia;f2053;51;cup;Portugal;2;0;0;1;c256;120000
+2;c258;Vizela;f2054;51;cup;Portugal;2;1;0;0;c247;0
+2;c247;Arouca;f2054;51;cup;Portugal;2;0;0;1;c258;120000
+2;c240;Porto;f2055;51;cup;Portugal;2;1;0;0;c246;0
+2;c246;Moreirense;f2055;51;cup;Portugal;2;0;0;1;c240;120000
+2;c257;Farense;f2056;51;cup;Portugal;2;1;0;1;c249;120000
+2;c249;Estoril;f2056;51;cup;Portugal;2;0;0;0;c257;0
+2;c244;Gil Vicente;f2057;51;cup;Portugal;2;1;0;0;c242;0
+2;c242;Famalicão;f2057;51;cup;Portugal;2;0;0;1;c244;120000
+2;c254;Marítimo;f2058;51;cup;Portugal;2;1;0;0;c252;0
+2;c252;Tondela;f2058;51;cup;Portugal;2;0;0;1;c254;120000
+2;c266;Feirense;f2059;51;cup;Portugal;2;1;0;1;c267;120000
+2;c267;Belenenses;f2059;51;cup;Portugal;2;0;0;0;c266;0
+2;c263;Académica;f2060;51;cup;Portugal;2;1;0;0;c245;0
+2;c245;Santa Clara;f2060;51;cup;Portugal;2;0;0;1;c263;120000
+2;c243;Vitória SC;f2061;51;cup;Portugal;2;1;0;0;c269;0
+2;c269;Oliveirense;f2061;51;cup;Portugal;2;0;0;1;c243;120000
+2;c253;Académico Viseu;f2062;51;cup;Portugal;2;1;0;1;c262;120000
+2;c262;Felgueiras;f2062;51;cup;Portugal;2;0;0;0;c253;0
+2;c264;Portimonense;f2063;51;cup;Portugal;2;1;0;0;c268;0
+2;c268;Mafra;f2063;51;cup;Portugal;2;0;0;1;c264;120000
+2;c271;Boavista;f2064;51;cup;Portugal;2;1;0;0;c239;0
+2;c239;Sporting CP;f2064;51;cup;Portugal;2;0;0;1;c271;120000
+2;c248;Rio Ave;f2065;51;cup;Portugal;2;1;0;0;c241;0
+2;c241;Braga;f2065;51;cup;Portugal;2;0;0;1;c248;120000
+2;c251;Nacional;f2066;51;cup;Portugal;2;1;0;1;c238;120000
+2;c238;Benfica;f2066;51;cup;Portugal;2;0;0;0;c251;0
+2;c259;Penafiel;f2067;51;cup;Portugal;2;1;0;1;c261;120000
+2;c261;Leixões;f2067;51;cup;Portugal;2;0;0;0;c259;0
+2;c214;Westerlo;f2068;51;cup;België;2;1;0;1;c230;120000
+2;c230;Virton;f2068;51;cup;België;2;0;0;0;c214;0
+2;c220;La Louvière;f2069;51;cup;België;2;1;0;0;c205;0
+2;c205;Club Brugge;f2069;51;cup;België;2;0;0;1;c220;120000
+2;c226;Eupen;f2070;51;cup;België;2;1;0;0;c224;0
+2;c224;RWDM;f2070;51;cup;België;2;0;0;1;c226;120000
+2;c210;Sint-Truiden;f2071;51;cup;België;2;1;0;0;c227;0
+2;c227;Lierse;f2071;51;cup;België;2;0;0;1;c210;120000
+2;c233;Tubize;f2072;51;cup;België;2;1;0;1;c231;120000
+2;c231;Seraing;f2072;51;cup;België;2;0;0;0;c233;0
+2;c217;OH Leuven;f2073;51;cup;België;2;1;0;0;c204;0
+2;c204;Union SG;f2073;51;cup;België;2;0;0;1;c217;120000
+2;c232;Heist;f2074;51;cup;België;2;1;0;0;c213;0
+2;c213;Mechelen;f2074;51;cup;België;2;0;0;1;c232;120000
+2;c234;Knokke;f2075;51;cup;België;2;1;0;0;c229;0
+2;c229;Lokeren;f2075;51;cup;België;2;0;0;1;c234;120000
+2;c222;Lommel;f2076;51;cup;België;2;1;0;0;c212;0
+2;c212;Standard;f2076;51;cup;België;2;0;0;1;c222;120000
+2;c223;Dender;f2077;51;cup;België;2;1;0;0;c215;0
+2;c215;Cercle Brugge;f2077;51;cup;België;2;0;0;1;c223;120000
+2;c237;Roeselare;f2078;51;cup;België;2;1;0;0;c221;0
+2;c221;Kortrijk;f2078;51;cup;België;2;0;0;1;c237;120000
+2;c211;Antwerp;f2079;51;cup;België;2;1;0;1;c225;120000
+2;c225;Patro Eisden;f2079;51;cup;België;2;0;0;0;c211;0
+2;c216;Zulte Waregem;f2080;51;cup;België;2;1;0;1;c218;120000
+2;c218;Beveren;f2080;51;cup;België;2;0;0;0;c216;0
+2;c208;Gent;f2081;51;cup;België;2;1;0;0;c206;0
+2;c206;Anderlecht;f2081;51;cup;België;2;0;0;1;c208;120000
+2;c219;Beerschot;f2082;51;cup;België;2;1;0;0;c209;0
+2;c209;Charleroi;f2082;51;cup;België;2;0;0;1;c219;120000
+2;c207;Genk;f2083;51;cup;België;2;1;0;1;c228;120000
+2;c228;Francs Borains;f2083;51;cup;België;2;0;0;0;c207;0
+2;c34;Arsenal;f1826;65;euro;0;2;1;0;1;c71;550000
+2;c71;RB Leipzig;f1826;65;euro;0;2;0;0;0;c34;0
+2;c142;Lazio;f1827;65;euro;0;2;1;0;0;c109;0
+2;c109;Valencia;f1827;65;euro;0;2;0;0;1;c142;550000
+2;c239;Sporting CP;f1832;65;euro;0;2;1;0;0;c35;0
+2;c35;Manchester City;f1832;65;euro;0;2;0;0;1;c239;550000
+2;c137;Roma;f1833;65;euro;0;2;1;0;1;c1;550000
+2;c1;Feyenoord;f1833;65;euro;0;2;0;0;0;c137;0
+2;c210;Sint-Truiden;f1838;65;euro;0;2;1;0;1;c177;550000
+2;c177;Strasbourg;f1838;65;euro;0;2;0;0;0;c210;0
+2;c103;Real Madrid;f1839;65;euro;0;2;1;0;1;c6;550000
+2;c6;FC Utrecht;f1839;65;euro;0;2;0;0;0;c103;0
+2;c72;VfB Stuttgart;f1844;65;euro;0;2;1;0;0;c38;0
+2;c38;Aston Villa;f1844;65;euro;0;2;0;0;1;c72;550000
+2;c173;Lyon;f1845;65;euro;0;2;1;0;1;c139;550000
+2;c139;Juventus;f1845;65;euro;0;2;0;0;0;c173;0
+2;c136;Inter;f1850;65;euro;1;2;1;0;1;c75;209000
+2;c75;Hoffenheim;f1850;65;euro;1;2;0;0;0;c136;0
+2;c11;Fortuna Sittard;f1851;65;euro;1;2;1;0;0;c174;0
+2;c174;Lille;f1851;65;euro;1;2;0;0;1;c11;209000
+2;c242;Famalicão;f1856;65;euro;1;2;1;0;0;c44;0
+2;c44;Brentford;f1856;65;euro;1;2;0;0;1;c242;209000
+2;c102;FC Barcelona;f1857;65;euro;1;2;1;0;1;c219;209000
+2;c219;Beerschot;f1857;65;euro;1;2;0;0;0;c102;0
+2;c208;Gent;f1862;65;euro;2;2;1;0;1;c143;105000
+2;c143;Atalanta;f1862;65;euro;2;2;0;0;0;c208;0
+2;c105;Real Betis;f1863;65;euro;2;2;1;0;0;c176;0
+2;c176;Rennes;f1863;65;euro;2;2;0;0;1;c105;105000
+2;c68;Bayern München;f1868;65;euro;2;2;1;0;0;c39;34000
+2;c39;Manchester United;f1868;65;euro;2;2;0;0;0;c68;34000
+2;c238;Benfica;f1869;65;euro;2;2;1;0;0;c3;0
+2;c3;AZ;f1869;65;euro;2;2;0;0;1;c238;105000
+2;c35;Manchester City;f2084;79;cup;Engeland;3;1;0;1;c58;270000
+2;c58;Sheffield United;f2084;79;cup;Engeland;3;0;0;0;c35;0
+2;c34;Arsenal;f2085;79;cup;Engeland;3;1;0;1;c38;270000
+2;c38;Aston Villa;f2085;79;cup;Engeland;3;0;0;0;c34;0
+2;c55;Burnley;f2086;79;cup;Engeland;3;1;0;1;c41;270000
+2;c41;Newcastle United;f2086;79;cup;Engeland;3;0;0;0;c55;0
+2;c62;Leicester City;f2087;79;cup;Engeland;3;1;0;0;c64;0
+2;c64;Derby County;f2087;79;cup;Engeland;3;0;0;1;c62;270000
+2;c63;Bristol City;f2088;79;cup;Engeland;3;1;0;1;c50;270000
+2;c50;West Ham;f2088;79;cup;Engeland;3;0;0;0;c63;0
+2;c45;Everton;f2089;79;cup;Engeland;3;1;0;1;c46;270000
+2;c46;Crystal Palace;f2089;79;cup;Engeland;3;0;0;0;c45;0
+2;c48;Leeds United;f2090;79;cup;Engeland;3;1;0;1;c43;270000
+2;c43;Bournemouth;f2090;79;cup;Engeland;3;0;0;0;c48;0
+2;c47;Nottingham Forest;f2091;79;cup;Engeland;3;1;0;1;c66;270000
+2;c66;Oxford United;f2091;79;cup;Engeland;3;0;0;0;c47;0
+2;c162;Empoli;f2092;79;cup;Italië;3;1;0;0;c137;0
+2;c137;Roma;f2092;79;cup;Italië;3;0;0;1;c162;270000
+2;c143;Atalanta;f2093;79;cup;Italië;3;1;0;1;c154;270000
+2;c154;Venezia;f2093;79;cup;Italië;3;0;0;0;c143;0
+2;c144;Bologna;f2094;79;cup;Italië;3;1;0;1;c147;270000
+2;c147;Genoa;f2094;79;cup;Italië;3;0;0;0;c144;0
+2;c161;Catanzaro;f2095;79;cup;Italië;3;1;0;0;c150;0
+2;c150;Frosinone;f2095;79;cup;Italië;3;0;0;1;c161;270000
+2;c158;Verona;f2096;79;cup;Italië;3;1;0;1;c136;270000
+2;c136;Inter;f2096;79;cup;Italië;3;0;0;0;c158;0
+2;c151;Parma;f2097;79;cup;Italië;3;1;0;0;c165;0
+2;c165;Spezia;f2097;79;cup;Italië;3;0;0;1;c151;270000
+2;c159;Pisa;f2098;79;cup;Italië;3;1;0;0;c149;0
+2;c149;Cagliari;f2098;79;cup;Italië;3;0;0;1;c159;270000
+2;c146;Torino;f2099;79;cup;Italië;3;1;0;0;c168;0
+2;c168;Carrarese;f2099;79;cup;Italië;3;0;0;1;c146;270000
+2;c103;Real Madrid;f2100;79;cup;Spanje;3;1;0;0;c108;0
+2;c108;Real Sociedad;f2100;79;cup;Spanje;3;0;0;1;c103;270000
+2;c120;Getafe;f2101;79;cup;Spanje;3;1;0;1;c135;270000
+2;c135;Zaragoza;f2101;79;cup;Spanje;3;0;0;0;c120;0
+2;c119;Elche;f2102;79;cup;Spanje;3;1;0;0;c107;0
+2;c107;Athletic Bilbao;f2102;79;cup;Spanje;3;0;0;1;c119;270000
+2;c127;Málaga;f2103;79;cup;Spanje;3;1;0;0;c102;0
+2;c102;FC Barcelona;f2103;79;cup;Spanje;3;0;0;1;c127;270000
+2;c110;Celta Vigo;f2104;79;cup;Spanje;3;1;0;1;c130;270000
+2;c130;Valladolid;f2104;79;cup;Spanje;3;0;0;0;c110;0
+2;c105;Real Betis;f2105;79;cup;Spanje;3;1;0;0;c106;0
+2;c106;Villarreal;f2105;79;cup;Spanje;3;0;0;1;c105;270000
+2;c126;Granada;f2106;79;cup;Spanje;3;1;0;0;c131;0
+2;c131;Cádiz;f2106;79;cup;Spanje;3;0;0;1;c126;270000
+2;c104;Atlético Madrid;f2107;79;cup;Spanje;3;1;0;1;c114;270000
+2;c114;Osasuna;f2107;79;cup;Spanje;3;0;0;0;c104;0
+2;c85;Paderborn;f2108;79;cup;Duitsland;3;1;0;0;c87;0
+2;c87;Schalke 04;f2108;79;cup;Duitsland;3;0;0;1;c85;270000
+2;c76;Werder Bremen;f2109;79;cup;Duitsland;3;1;0;0;c86;0
+2;c86;Elversberg;f2109;79;cup;Duitsland;3;0;0;1;c76;270000
+2;c84;Hertha BSC;f2110;79;cup;Duitsland;3;1;0;0;c69;0
+2;c69;Borussia Dortmund;f2110;79;cup;Duitsland;3;0;0;1;c84;270000
+2;c93;Darmstadt;f2111;79;cup;Duitsland;3;1;0;1;c81;270000
+2;c81;Union Berlin;f2111;79;cup;Duitsland;3;0;0;0;c93;0
+2;c68;Bayern München;f2112;79;cup;Duitsland;3;1;0;0;c75;0
+2;c75;Hoffenheim;f2112;79;cup;Duitsland;3;0;0;1;c68;270000
+2;c97;Arminia Bielefeld;f2113;79;cup;Duitsland;3;1;0;0;c70;0
+2;c70;Bayer Leverkusen;f2113;79;cup;Duitsland;3;0;0;1;c97;270000
+2;c77;Mainz 05;f2114;79;cup;Duitsland;3;1;0;0;c95;0
+2;c95;Magdeburg;f2114;79;cup;Duitsland;3;0;0;1;c77;270000
+2;c79;Augsburg;f2115;79;cup;Duitsland;3;1;0;0;c82;0
+2;c82;1. FC Köln;f2115;79;cup;Duitsland;3;0;0;1;c79;270000
+2;c171;Marseille;f2116;79;cup;Frankrijk;3;1;0;1;c185;270000
+2;c185;Saint-Étienne;f2116;79;cup;Frankrijk;3;0;0;0;c171;0
+2;c184;Reims;f2117;79;cup;Frankrijk;3;1;0;1;c173;270000
+2;c173;Lyon;f2117;79;cup;Frankrijk;3;0;0;0;c184;0
+2;c203;Caen;f2118;79;cup;Frankrijk;3;1;0;0;c179;0
+2;c179;Nice;f2118;79;cup;Frankrijk;3;0;0;1;c203;270000
+2;c188;Le Havre;f2119;79;cup;Frankrijk;3;1;0;1;c181;270000
+2;c181;Paris FC;f2119;79;cup;Frankrijk;3;0;0;0;c188;0
+2;c187;Nantes;f2120;79;cup;Frankrijk;3;1;0;1;c172;270000
+2;c172;Monaco;f2120;79;cup;Frankrijk;3;0;0;0;c187;0
+2;c180;Toulouse;f2121;79;cup;Frankrijk;3;1;0;1;c200;270000
+2;c200;Laval;f2121;79;cup;Frankrijk;3;0;0;0;c180;0
+2;c193;Dunkerque;f2122;79;cup;Frankrijk;3;1;0;1;c197;270000
+2;c197;Pau;f2122;79;cup;Frankrijk;3;0;0;0;c193;0
+2;c189;Montpellier;f2123;79;cup;Frankrijk;3;1;0;0;c198;0
+2;c198;Clermont;f2123;79;cup;Frankrijk;3;0;0;1;c189;270000
+2;c14;Excelsior;f2124;79;cup;Nederland;3;1;0;1;c1;270000
+2;c1;Feyenoord;f2124;79;cup;Nederland;3;0;0;0;c14;0
+2;c8;Go Ahead Eagles;f2125;79;cup;Nederland;3;1;0;1;c25;270000
+2;c25;FC Emmen;f2125;79;cup;Nederland;3;0;0;0;c8;0
+2;c21;RKC Waalwijk;f2126;79;cup;Nederland;3;1;0;0;c9;0
+2;c9;Sparta Rotterdam;f2126;79;cup;Nederland;3;0;0;1;c21;270000
+2;c27;FC Den Bosch;f2127;79;cup;Nederland;3;1;0;0;c18;0
+2;c18;Telstar;f2127;79;cup;Nederland;3;0;0;1;c27;270000
+2;c2;Ajax;f2128;79;cup;Nederland;3;1;0;0;c4;0
+2;c4;FC Twente;f2128;79;cup;Nederland;3;0;0;1;c2;270000
+2;c20;Almere City;f2129;79;cup;Nederland;3;1;0;1;c13;270000
+2;c13;Heracles Almelo;f2129;79;cup;Nederland;3;0;0;0;c20;0
+2;c28;VVV-Venlo;f2130;79;cup;Nederland;3;1;0;0;c6;0
+2;c6;FC Utrecht;f2130;79;cup;Nederland;3;0;0;1;c28;270000
+2;c15;SC Cambuur;f2131;79;cup;Nederland;3;1;0;0;c7;0
+2;c7;sc Heerenveen;f2131;79;cup;Nederland;3;0;0;1;c15;270000
+2;c269;Oliveirense;f2132;79;cup;Portugal;3;1;0;0;c251;0
+2;c251;Nacional;f2132;79;cup;Portugal;3;0;0;1;c269;270000
+2;c257;Farense;f2133;79;cup;Portugal;3;1;0;0;c246;0
+2;c246;Moreirense;f2133;79;cup;Portugal;3;0;0;1;c257;270000
+2;c247;Arouca;f2134;79;cup;Portugal;3;1;0;1;c260;270000
+2;c260;Chaves;f2134;79;cup;Portugal;3;0;0;0;c247;0
+2;c259;Penafiel;f2135;79;cup;Portugal;3;1;0;1;c241;270000
+2;c241;Braga;f2135;79;cup;Portugal;3;0;0;0;c259;0
+2;c266;Feirense;f2136;79;cup;Portugal;3;1;0;0;c253;0
+2;c253;Académico Viseu;f2136;79;cup;Portugal;3;0;0;1;c266;270000
+2;c250;Casa Pia;f2137;79;cup;Portugal;3;1;0;0;c239;0
+2;c239;Sporting CP;f2137;79;cup;Portugal;3;0;0;1;c250;270000
+2;c252;Tondela;f2138;79;cup;Portugal;3;1;0;0;c245;0
+2;c245;Santa Clara;f2138;79;cup;Portugal;3;0;0;1;c252;270000
+2;c242;Famalicão;f2139;79;cup;Portugal;3;1;0;1;c268;270000
+2;c268;Mafra;f2139;79;cup;Portugal;3;0;0;0;c242;0
+2;c227;Lierse;f2140;79;cup;België;3;1;0;1;c207;270000
+2;c207;Genk;f2140;79;cup;België;3;0;0;0;c227;0
+2;c221;Kortrijk;f2141;79;cup;België;3;1;0;0;c224;0
+2;c224;RWDM;f2141;79;cup;België;3;0;0;1;c221;270000
+2;c233;Tubize;f2142;79;cup;België;3;1;0;0;c211;0
+2;c211;Antwerp;f2142;79;cup;België;3;0;0;1;c233;270000
+2;c229;Lokeren;f2143;79;cup;België;3;1;0;0;c204;0
+2;c204;Union SG;f2143;79;cup;België;3;0;0;1;c229;270000
+2;c206;Anderlecht;f2144;79;cup;België;3;1;0;0;c213;0
+2;c213;Mechelen;f2144;79;cup;België;3;0;0;1;c206;270000
+2;c216;Zulte Waregem;f2145;79;cup;België;3;1;0;0;c212;0
+2;c212;Standard;f2145;79;cup;België;3;0;0;1;c216;270000
+2;c205;Club Brugge;f2146;79;cup;België;3;1;0;1;c215;270000
+2;c215;Cercle Brugge;f2146;79;cup;België;3;0;0;0;c205;0
+2;c209;Charleroi;f2147;79;cup;België;3;1;0;1;c214;270000
+2;c214;Westerlo;f2147;79;cup;België;3;0;0;0;c209;0
+2;c109;Valencia;f1828;93;euro;0;3;1;0;0;c34;0
+2;c34;Arsenal;f1828;93;euro;0;3;0;0;1;c109;550000
+2;c71;RB Leipzig;f1829;93;euro;0;3;1;0;0;c142;0
+2;c142;Lazio;f1829;93;euro;0;3;0;0;1;c71;550000
+2;c1;Feyenoord;f1834;93;euro;0;3;1;0;0;c239;180000
+2;c239;Sporting CP;f1834;93;euro;0;3;0;0;0;c1;180000
+2;c35;Manchester City;f1835;93;euro;0;3;1;0;1;c137;550000
+2;c137;Roma;f1835;93;euro;0;3;0;0;0;c35;0
+2;c6;FC Utrecht;f1840;93;euro;0;3;1;0;0;c210;0
+2;c210;Sint-Truiden;f1840;93;euro;0;3;0;0;1;c6;550000
+2;c177;Strasbourg;f1841;93;euro;0;3;1;0;0;c103;0
+2;c103;Real Madrid;f1841;93;euro;0;3;0;0;1;c177;550000
+2;c139;Juventus;f1846;93;euro;0;3;1;0;0;c72;0
+2;c72;VfB Stuttgart;f1846;93;euro;0;3;0;0;1;c139;550000
+2;c38;Aston Villa;f1847;93;euro;0;3;1;0;0;c173;0
+2;c173;Lyon;f1847;93;euro;0;3;0;0;1;c38;550000
+2;c174;Lille;f1852;93;euro;1;3;1;0;1;c136;209000
+2;c136;Inter;f1852;93;euro;1;3;0;0;0;c174;0
+2;c75;Hoffenheim;f1853;93;euro;1;3;1;0;1;c11;209000
+2;c11;Fortuna Sittard;f1853;93;euro;1;3;0;0;0;c75;0
+2;c219;Beerschot;f1858;93;euro;1;3;1;0;1;c242;209000
+2;c242;Famalicão;f1858;93;euro;1;3;0;0;0;c219;0
+2;c44;Brentford;f1859;93;euro;1;3;1;0;0;c102;0
+2;c102;FC Barcelona;f1859;93;euro;1;3;0;0;1;c44;209000
+2;c176;Rennes;f1864;93;euro;2;3;1;0;0;c208;34000
+2;c208;Gent;f1864;93;euro;2;3;0;0;0;c176;34000
+2;c143;Atalanta;f1865;93;euro;2;3;1;0;1;c105;105000
+2;c105;Real Betis;f1865;93;euro;2;3;0;0;0;c143;0
+2;c3;AZ;f1870;93;euro;2;3;1;0;0;c68;0
+2;c68;Bayern München;f1870;93;euro;2;3;0;0;1;c3;105000
+2;c39;Manchester United;f1871;93;euro;2;3;1;0;1;c238;105000
+2;c238;Benfica;f1871;93;euro;2;3;0;0;0;c39;0
+2;c34;Arsenal;f2148;107;cup;Engeland;4;1;0;0;c48;0
+2;c48;Leeds United;f2148;107;cup;Engeland;4;0;0;1;c34;480000
+2;c55;Burnley;f2149;107;cup;Engeland;4;1;0;0;c63;0
+2;c63;Bristol City;f2149;107;cup;Engeland;4;0;0;1;c55;480000
+2;c47;Nottingham Forest;f2150;107;cup;Engeland;4;1;0;0;c45;0
+2;c45;Everton;f2150;107;cup;Engeland;4;0;0;1;c47;480000
+2;c35;Manchester City;f2151;107;cup;Engeland;4;1;0;1;c64;480000
+2;c64;Derby County;f2151;107;cup;Engeland;4;0;0;0;c35;0
+2;c165;Spezia;f2152;107;cup;Italië;4;1;0;0;c144;0
+2;c144;Bologna;f2152;107;cup;Italië;4;0;0;1;c165;480000
+2;c150;Frosinone;f2153;107;cup;Italië;4;1;0;0;c137;0
+2;c137;Roma;f2153;107;cup;Italië;4;0;0;1;c150;480000
+2;c158;Verona;f2154;107;cup;Italië;4;1;0;0;c168;0
+2;c168;Carrarese;f2154;107;cup;Italië;4;0;0;1;c158;480000
+2;c149;Cagliari;f2155;107;cup;Italië;4;1;0;0;c143;0
+2;c143;Atalanta;f2155;107;cup;Italië;4;0;0;1;c149;480000
+2;c108;Real Sociedad;f2156;107;cup;Spanje;4;1;0;1;c107;480000
+2;c107;Athletic Bilbao;f2156;107;cup;Spanje;4;0;0;0;c108;0
+2;c131;Cádiz;f2157;107;cup;Spanje;4;1;0;1;c120;480000
+2;c120;Getafe;f2157;107;cup;Spanje;4;0;0;0;c131;0
+2;c106;Villarreal;f2158;107;cup;Spanje;4;1;0;1;c104;480000
+2;c104;Atlético Madrid;f2158;107;cup;Spanje;4;0;0;0;c106;0
+2;c102;FC Barcelona;f2159;107;cup;Spanje;4;1;0;1;c110;480000
+2;c110;Celta Vigo;f2159;107;cup;Spanje;4;0;0;0;c102;0
+2;c69;Borussia Dortmund;f2160;107;cup;Duitsland;4;1;0;0;c82;0
+2;c82;1. FC Köln;f2160;107;cup;Duitsland;4;0;0;1;c69;480000
+2;c93;Darmstadt;f2161;107;cup;Duitsland;4;1;0;1;c87;480000
+2;c87;Schalke 04;f2161;107;cup;Duitsland;4;0;0;0;c93;0
+2;c70;Bayer Leverkusen;f2162;107;cup;Duitsland;4;1;0;1;c95;480000
+2;c95;Magdeburg;f2162;107;cup;Duitsland;4;0;0;0;c70;0
+2;c75;Hoffenheim;f2163;107;cup;Duitsland;4;1;0;1;c86;480000
+2;c86;Elversberg;f2163;107;cup;Duitsland;4;0;0;0;c75;0
+2;c193;Dunkerque;f2164;107;cup;Frankrijk;4;1;0;1;c179;480000
+2;c179;Nice;f2164;107;cup;Frankrijk;4;0;0;0;c193;0
+2;c184;Reims;f2165;107;cup;Frankrijk;4;1;0;1;c187;480000
+2;c187;Nantes;f2165;107;cup;Frankrijk;4;0;0;0;c184;0
+2;c180;Toulouse;f2166;107;cup;Frankrijk;4;1;0;1;c188;480000
+2;c188;Le Havre;f2166;107;cup;Frankrijk;4;0;0;0;c180;0
+2;c198;Clermont;f2167;107;cup;Frankrijk;4;1;0;0;c171;0
+2;c171;Marseille;f2167;107;cup;Frankrijk;4;0;0;1;c198;480000
+2;c8;Go Ahead Eagles;f2168;107;cup;Nederland;4;1;0;1;c18;480000
+2;c18;Telstar;f2168;107;cup;Nederland;4;0;0;0;c8;0
+2;c7;sc Heerenveen;f2169;107;cup;Nederland;4;1;0;1;c9;480000
+2;c9;Sparta Rotterdam;f2169;107;cup;Nederland;4;0;0;0;c7;0
+2;c14;Excelsior;f2170;107;cup;Nederland;4;1;0;0;c6;0
+2;c6;FC Utrecht;f2170;107;cup;Nederland;4;0;0;1;c14;480000
+2;c20;Almere City;f2171;107;cup;Nederland;4;1;0;0;c4;0
+2;c4;FC Twente;f2171;107;cup;Nederland;4;0;0;1;c20;480000
+2;c259;Penafiel;f2172;107;cup;Portugal;4;1;0;1;c242;480000
+2;c242;Famalicão;f2172;107;cup;Portugal;4;0;0;0;c259;0
+2;c246;Moreirense;f2173;107;cup;Portugal;4;1;0;1;c245;480000
+2;c245;Santa Clara;f2173;107;cup;Portugal;4;0;0;0;c246;0
+2;c239;Sporting CP;f2174;107;cup;Portugal;4;1;0;1;c253;480000
+2;c253;Académico Viseu;f2174;107;cup;Portugal;4;0;0;0;c239;0
+2;c247;Arouca;f2175;107;cup;Portugal;4;1;0;0;c251;0
+2;c251;Nacional;f2175;107;cup;Portugal;4;0;0;1;c247;480000
+2;c209;Charleroi;f2176;107;cup;België;4;1;0;1;c224;480000
+2;c224;RWDM;f2176;107;cup;België;4;0;0;0;c209;0
+2;c211;Antwerp;f2177;107;cup;België;4;1;0;0;c213;0
+2;c213;Mechelen;f2177;107;cup;België;4;0;0;1;c211;480000
+2;c205;Club Brugge;f2178;107;cup;België;4;1;0;1;c227;480000
+2;c227;Lierse;f2178;107;cup;België;4;0;0;0;c205;0
+2;c204;Union SG;f2179;107;cup;België;4;1;0;1;c212;480000
+2;c212;Standard;f2179;107;cup;België;4;0;0;0;c204;0
+2;c35;Manchester City;f2180;121;euro;0;4;1;0;1;c142;5750000
+2;c142;Lazio;f2180;121;euro;0;4;0;0;0;c35;5200000
+2;c173;Lyon;f2182;121;euro;0;4;1;0;1;c103;5750000
+2;c103;Real Madrid;f2182;121;euro;0;4;0;0;0;c173;5200000
+2;c44;Brentford;f2184;121;euro;1;4;1;0;1;c75;2185000
+2;c75;Hoffenheim;f2184;121;euro;1;4;0;0;0;c44;1976000
+2;c136;Inter;f2186;121;euro;1;4;1;0;0;c102;2044000
+2;c102;FC Barcelona;f2186;121;euro;1;4;0;0;0;c136;2044000
+2;c68;Bayern München;f2188;121;euro;2;4;1;0;1;c208;1093000
+2;c208;Gent;f2188;121;euro;2;4;0;0;0;c68;988000
+2;c143;Atalanta;f2190;121;euro;2;4;1;0;0;c39;988000
+2;c39;Manchester United;f2190;121;euro;2;4;0;0;1;c143;1093000
+2;c142;Lazio;f2181;128;euro;0;5;1;0;0;c35;0
+2;c35;Manchester City;f2181;128;euro;0;5;0;0;1;c142;550000
+2;c103;Real Madrid;f2183;128;euro;0;5;1;0;0;c173;0
+2;c173;Lyon;f2183;128;euro;0;5;0;0;1;c103;550000
+2;c75;Hoffenheim;f2185;128;euro;1;5;1;0;0;c44;0
+2;c44;Brentford;f2185;128;euro;1;5;0;0;1;c75;209000
+2;c102;FC Barcelona;f2187;128;euro;1;5;1;0;1;c136;209000
+2;c136;Inter;f2187;128;euro;1;5;0;0;0;c102;0
+2;c208;Gent;f2189;128;euro;2;5;1;0;0;c68;0
+2;c68;Bayern München;f2189;128;euro;2;5;0;0;1;c208;105000
+2;c39;Manchester United;f2191;128;euro;2;5;1;0;1;c143;105000
+2;c143;Atalanta;f2191;128;euro;2;5;0;0;0;c39;0
+2;c35;Manchester City;f2202;135;cup;Engeland;5;1;0;1;c45;750000
+2;c45;Everton;f2202;135;cup;Engeland;5;0;0;0;c35;0
+2;c63;Bristol City;f2203;135;cup;Engeland;5;1;0;0;c48;0
+2;c48;Leeds United;f2203;135;cup;Engeland;5;0;0;1;c63;750000
+2;c144;Bologna;f2204;135;cup;Italië;5;1;0;1;c143;750000
+2;c143;Atalanta;f2204;135;cup;Italië;5;0;0;0;c144;0
+2;c137;Roma;f2205;135;cup;Italië;5;1;0;0;c168;0
+2;c168;Carrarese;f2205;135;cup;Italië;5;0;0;1;c137;750000
+2;c106;Villarreal;f2206;135;cup;Spanje;5;1;0;0;c108;0
+2;c108;Real Sociedad;f2206;135;cup;Spanje;5;0;0;1;c106;750000
+2;c131;Cádiz;f2207;135;cup;Spanje;5;1;0;0;c102;0
+2;c102;FC Barcelona;f2207;135;cup;Spanje;5;0;0;1;c131;750000
+2;c70;Bayer Leverkusen;f2208;135;cup;Duitsland;5;1;0;1;c93;750000
+2;c93;Darmstadt;f2208;135;cup;Duitsland;5;0;0;0;c70;0
+2;c75;Hoffenheim;f2209;135;cup;Duitsland;5;1;0;1;c82;750000
+2;c82;1. FC Köln;f2209;135;cup;Duitsland;5;0;0;0;c75;0
+2;c193;Dunkerque;f2210;135;cup;Frankrijk;5;1;0;0;c184;0
+2;c184;Reims;f2210;135;cup;Frankrijk;5;0;0;1;c193;750000
+2;c180;Toulouse;f2211;135;cup;Frankrijk;5;1;0;1;c171;750000
+2;c171;Marseille;f2211;135;cup;Frankrijk;5;0;0;0;c180;0
+2;c6;FC Utrecht;f2212;135;cup;Nederland;5;1;0;1;c7;750000
+2;c7;sc Heerenveen;f2212;135;cup;Nederland;5;0;0;0;c6;0
+2;c4;FC Twente;f2213;135;cup;Nederland;5;1;0;0;c8;0
+2;c8;Go Ahead Eagles;f2213;135;cup;Nederland;5;0;0;1;c4;750000
+2;c239;Sporting CP;f2214;135;cup;Portugal;5;1;0;1;c246;750000
+2;c246;Moreirense;f2214;135;cup;Portugal;5;0;0;0;c239;0
+2;c251;Nacional;f2215;135;cup;Portugal;5;1;0;1;c259;750000
+2;c259;Penafiel;f2215;135;cup;Portugal;5;0;0;0;c251;0
+2;c213;Mechelen;f2216;135;cup;België;5;1;0;1;c209;750000
+2;c209;Charleroi;f2216;135;cup;België;5;0;0;0;c213;0
+2;c204;Union SG;f2217;135;cup;België;5;1;0;0;c205;0
+2;c205;Club Brugge;f2217;135;cup;België;5;0;0;1;c204;750000
+2;c35;Manchester City;f2218;143;euro;0;6;1;0;1;c173;11800000
+2;c173;Lyon;f2218;143;euro;0;6;0;0;0;c35;6800000
+2;c44;Brentford;f2219;143;euro;1;6;1;0;0;c102;2584000
+2;c102;FC Barcelona;f2219;143;euro;1;6;0;0;1;c44;4484000
+2;c68;Bayern München;f2220;143;euro;2;6;1;0;0;c39;1292000
+2;c39;Manchester United;f2220;143;euro;2;6;0;0;1;c68;2242000
+2;c48;Leeds United;f2221;150;cup;Engeland;6;1;0;0;c35;0
+2;c35;Manchester City;f2221;150;cup;Engeland;6;0;0;1;c48;1080000
+2;c144;Bologna;f2222;150;cup;Italië;6;1;0;1;c168;1080000
+2;c168;Carrarese;f2222;150;cup;Italië;6;0;0;0;c144;0
+2;c102;FC Barcelona;f2223;150;cup;Spanje;6;1;0;0;c108;0
+2;c108;Real Sociedad;f2223;150;cup;Spanje;6;0;0;1;c102;1080000
+2;c75;Hoffenheim;f2224;150;cup;Duitsland;6;1;0;1;c70;1080000
+2;c70;Bayer Leverkusen;f2224;150;cup;Duitsland;6;0;0;0;c75;0
+2;c184;Reims;f2225;150;cup;Frankrijk;6;1;0;1;c180;1080000
+2;c180;Toulouse;f2225;150;cup;Frankrijk;6;0;0;0;c184;0
+2;c6;FC Utrecht;f2226;150;cup;Nederland;6;1;0;1;c8;1080000
+2;c8;Go Ahead Eagles;f2226;150;cup;Nederland;6;0;0;0;c6;0
+2;c239;Sporting CP;f2227;150;cup;Portugal;6;1;0;1;c251;1080000
+2;c251;Nacional;f2227;150;cup;Portugal;6;0;0;0;c239;0
+2;c205;Club Brugge;f2228;150;cup;België;6;1;0;0;c213;0
+2;c213;Mechelen;f2228;150;cup;België;6;0;0;1;c205;1080000
+3;c203;Caen;f1136;18;cup;Frankrijk;1;1;0;1;c202;30000
+3;c202;Bastia;f1136;18;cup;Frankrijk;1;0;0;0;c203;0
+3;c199;Grenoble;f1137;18;cup;Frankrijk;1;1;0;0;c196;0
+3;c196;Dijon;f1137;18;cup;Frankrijk;1;0;0;1;c199;30000
+3;c25;FC Emmen;f1364;18;cup;Nederland;1;1;0;1;c33;30000
+3;c33;Helmond Sport;f1364;18;cup;Nederland;1;0;0;0;c25;0
+3;c32;MVV Maastricht;f1365;18;cup;Nederland;1;1;0;0;c26;0
+3;c26;Vitesse;f1365;18;cup;Nederland;1;0;0;1;c32;30000
+3;c264;Portimonense;f1592;18;cup;Portugal;1;1;0;1;c262;30000
+3;c262;Felgueiras;f1592;18;cup;Portugal;1;0;0;0;c264;0
+3;c265;Paços de Ferreira;f1593;18;cup;Portugal;1;1;0;1;c270;30000
+3;c270;Amarante;f1593;18;cup;Portugal;1;0;0;0;c265;0
+3;c237;Roeselare;f1820;18;cup;België;1;1;0;1;c233;30000
+3;c233;Tubize;f1820;18;cup;België;1;0;0;0;c237;0
+3;c230;Virton;f1821;18;cup;België;1;1;0;1;c235;30000
+3;c235;Deinze;f1821;18;cup;België;1;0;0;0;c230;0
+3;c65;Watford;f224;18;cup;Engeland;1;1;0;1;c53;30000
+3;c53;Coventry City;f224;18;cup;Engeland;1;0;0;0;c65;0
+3;c67;Plymouth Argyle;f225;18;cup;Engeland;1;1;0;0;c58;0
+3;c58;Sheffield United;f225;18;cup;Engeland;1;0;0;1;c67;30000
+3;c162;Empoli;f452;18;cup;Italië;1;1;0;1;c167;30000
+3;c167;Bari;f452;18;cup;Italië;1;0;0;0;c162;0
+3;c164;Juve Stabia;f453;18;cup;Italië;1;1;0;1;c163;30000
+3;c163;Cesena;f453;18;cup;Italië;1;0;0;0;c164;0
+3;c135;Zaragoza;f680;18;cup;Spanje;1;1;0;1;c134;30000
+3;c134;Huesca;f680;18;cup;Spanje;1;0;0;0;c135;0
+3;c124;Eibar;f681;18;cup;Spanje;1;1;0;0;c133;0
+3;c133;Mirandés;f681;18;cup;Spanje;1;0;0;1;c124;30000
+3;c101;Preußen Münster;f908;18;cup;Duitsland;1;1;0;1;c94;30000
+3;c94;Holstein Kiel;f908;18;cup;Duitsland;1;0;0;0;c101;0
+3;c98;Dynamo Dresden;f909;18;cup;Duitsland;1;1;0;1;c100;30000
+3;c100;Greuther Fürth;f909;18;cup;Duitsland;1;0;0;0;c98;0
+3;c6;FC Utrecht;f1824;37;euro;0;1;1;0;1;c37;4850000
+3;c37;Chelsea;f1824;37;euro;0;1;0;0;0;c6;4300000
+3;c104;Atlético Madrid;f1825;37;euro;0;1;1;0;1;c144;4850000
+3;c144;Bologna;f1825;37;euro;0;1;0;0;0;c104;4300000
+3;c180;Toulouse;f1830;37;euro;0;1;1;0;1;c136;4850000
+3;c136;Inter;f1830;37;euro;0;1;0;0;0;c180;4300000
+3;c68;Bayern München;f1831;37;euro;0;1;1;0;0;c35;4300000
+3;c35;Manchester City;f1831;37;euro;0;1;0;0;1;c68;4850000
+3;c72;VfB Stuttgart;f1836;37;euro;0;1;1;0;1;c174;4850000
+3;c174;Lille;f1836;37;euro;0;1;0;0;0;c72;4300000
+3;c1;Feyenoord;f1837;37;euro;0;1;1;0;0;c34;4300000
+3;c34;Arsenal;f1837;37;euro;0;1;0;0;1;c1;4850000
+3;c103;Real Madrid;f1842;37;euro;0;1;1;0;0;c238;4300000
+3;c238;Benfica;f1842;37;euro;0;1;0;0;1;c103;4850000
+3;c217;OH Leuven;f1843;37;euro;0;1;1;0;0;c142;4300000
+3;c142;Lazio;f1843;37;euro;0;1;0;0;1;c217;4850000
+3;c213;Mechelen;f1848;37;euro;1;1;1;0;0;c108;1634000
+3;c108;Real Sociedad;f1848;37;euro;1;1;0;0;1;c213;1843000
+3;c75;Hoffenheim;f1849;37;euro;1;1;1;0;0;c239;1634000
+3;c239;Sporting CP;f1849;37;euro;1;1;0;0;1;c75;1843000
+3;c36;Liverpool;f1854;37;euro;1;1;1;0;1;c5;1843000
+3;c5;N.E.C.;f1854;37;euro;1;1;0;0;0;c36;1634000
+3;c137;Roma;f1855;37;euro;1;1;1;0;1;c184;1843000
+3;c184;Reims;f1855;37;euro;1;1;0;0;0;c137;1634000
+3;c204;Union SG;f1860;37;euro;2;1;1;0;0;c102;817000
+3;c102;FC Barcelona;f1860;37;euro;2;1;0;0;1;c204;922000
+3;c69;Borussia Dortmund;f1861;37;euro;2;1;1;0;0;c3;817000
+3;c3;AZ;f1861;37;euro;2;1;0;0;1;c69;922000
+3;c244;Gil Vicente;f1866;37;euro;2;1;1;0;1;c149;922000
+3;c149;Cagliari;f1866;37;euro;2;1;0;0;0;c244;817000
+3;c170;Paris Saint-Germain;f1867;37;euro;2;1;1;0;0;c48;817000
+3;c48;Leeds United;f1867;37;euro;2;1;0;0;1;c170;922000
+3;c38;Aston Villa;f1994;51;cup;Engeland;2;1;0;1;c57;120000
+3;c57;West Brom;f1994;51;cup;Engeland;2;0;0;0;c38;0
+3;c47;Nottingham Forest;f1995;51;cup;Engeland;2;1;0;1;c43;120000
+3;c43;Bournemouth;f1995;51;cup;Engeland;2;0;0;0;c47;0
+3;c51;Wolves;f1996;51;cup;Engeland;2;1;0;1;c37;120000
+3;c37;Chelsea;f1996;51;cup;Engeland;2;0;0;0;c51;0
+3;c46;Crystal Palace;f1997;51;cup;Engeland;2;1;0;1;c61;120000
+3;c61;Portsmouth;f1997;51;cup;Engeland;2;0;0;0;c46;0
+3;c52;Sunderland;f1998;51;cup;Engeland;2;1;0;0;c36;0
+3;c36;Liverpool;f1998;51;cup;Engeland;2;0;0;1;c52;120000
+3;c56;Middlesbrough;f1999;51;cup;Engeland;2;1;0;1;c66;120000
+3;c66;Oxford United;f1999;51;cup;Engeland;2;0;0;0;c56;0
+3;c58;Sheffield United;f2000;51;cup;Engeland;2;1;0;0;c55;0
+3;c55;Burnley;f2000;51;cup;Engeland;2;0;0;1;c58;120000
+3;c41;Newcastle United;f2001;51;cup;Engeland;2;1;0;1;c50;120000
+3;c50;West Ham;f2001;51;cup;Engeland;2;0;0;0;c41;0
+3;c40;Tottenham;f2002;51;cup;Engeland;2;1;0;1;c60;120000
+3;c60;Stoke City;f2002;51;cup;Engeland;2;0;0;0;c40;0
+3;c65;Watford;f2003;51;cup;Engeland;2;1;0;0;c64;0
+3;c64;Derby County;f2003;51;cup;Engeland;2;0;0;1;c65;120000
+3;c34;Arsenal;f2004;51;cup;Engeland;2;1;0;1;c59;120000
+3;c59;Norwich City;f2004;51;cup;Engeland;2;0;0;0;c34;0
+3;c42;Brighton;f2005;51;cup;Engeland;2;1;0;0;c45;0
+3;c45;Everton;f2005;51;cup;Engeland;2;0;0;1;c42;120000
+3;c35;Manchester City;f2006;51;cup;Engeland;2;1;0;1;c49;120000
+3;c49;Fulham;f2006;51;cup;Engeland;2;0;0;0;c35;0
+3;c44;Brentford;f2007;51;cup;Engeland;2;1;0;1;c48;120000
+3;c48;Leeds United;f2007;51;cup;Engeland;2;0;0;0;c44;0
+3;c63;Bristol City;f2008;51;cup;Engeland;2;1;0;1;c62;120000
+3;c62;Leicester City;f2008;51;cup;Engeland;2;0;0;0;c63;0
+3;c54;Southampton;f2009;51;cup;Engeland;2;1;0;0;c39;0
+3;c39;Manchester United;f2009;51;cup;Engeland;2;0;0;1;c54;120000
+3;c154;Venezia;f2010;51;cup;Italië;2;1;0;0;c139;0
+3;c139;Juventus;f2010;51;cup;Italië;2;0;0;1;c154;120000
+3;c145;Fiorentina;f2011;51;cup;Italië;2;1;0;1;c166;120000
+3;c166;Sampdoria;f2011;51;cup;Italië;2;0;0;0;c145;0
+3;c150;Frosinone;f2012;51;cup;Italië;2;1;0;0;c156;0
+3;c156;Palermo;f2012;51;cup;Italië;2;0;0;1;c150;120000
+3;c143;Atalanta;f2013;51;cup;Italië;2;1;0;0;c140;0
+3;c140;Napoli;f2013;51;cup;Italië;2;0;0;1;c143;120000
+3;c157;Cremonese;f2014;51;cup;Italië;2;1;0;1;c149;120000
+3;c149;Cagliari;f2014;51;cup;Italië;2;0;0;0;c157;0
+3;c147;Genoa;f2015;51;cup;Italië;2;1;0;1;c136;120000
+3;c136;Inter;f2015;51;cup;Italië;2;0;0;0;c147;0
+3;c155;Monza;f2016;51;cup;Italië;2;1;0;0;c164;0
+3;c164;Juve Stabia;f2016;51;cup;Italië;2;0;0;1;c155;120000
+3;c148;Udinese;f2017;51;cup;Italië;2;1;0;0;c142;0
+3;c142;Lazio;f2017;51;cup;Italië;2;0;0;1;c148;120000
+3;c138;AC Milan;f2018;51;cup;Italië;2;1;0;1;c159;120000
+3;c159;Pisa;f2018;51;cup;Italië;2;0;0;0;c138;0
+3;c151;Parma;f2019;51;cup;Italië;2;1;0;0;c162;0
+3;c162;Empoli;f2019;51;cup;Italië;2;0;0;1;c151;120000
+3;c153;Lecce;f2020;51;cup;Italië;2;1;0;0;c137;0
+3;c137;Roma;f2020;51;cup;Italië;2;0;0;1;c153;120000
+3;c168;Carrarese;f2021;51;cup;Italië;2;1;0;1;c169;120000
+3;c169;Brescia;f2021;51;cup;Italië;2;0;0;0;c168;0
+3;c160;Modena;f2022;51;cup;Italië;2;1;0;1;c165;120000
+3;c165;Spezia;f2022;51;cup;Italië;2;0;0;0;c160;0
+3;c158;Verona;f2023;51;cup;Italië;2;1;0;0;c144;0
+3;c144;Bologna;f2023;51;cup;Italië;2;0;0;1;c158;120000
+3;c146;Torino;f2024;51;cup;Italië;2;1;0;1;c141;120000
+3;c141;Como;f2024;51;cup;Italië;2;0;0;0;c146;0
+3;c152;Sassuolo;f2025;51;cup;Italië;2;1;0;1;c161;120000
+3;c161;Catanzaro;f2025;51;cup;Italië;2;0;0;0;c152;0
+3;c114;Osasuna;f2026;51;cup;Spanje;2;1;0;1;c109;120000
+3;c109;Valencia;f2026;51;cup;Spanje;2;0;0;0;c114;0
+3;c119;Elche;f2027;51;cup;Spanje;2;1;0;0;c103;0
+3;c103;Real Madrid;f2027;51;cup;Spanje;2;0;0;1;c119;120000
+3;c121;Almería;f2028;51;cup;Spanje;2;1;0;1;c110;120000
+3;c110;Celta Vigo;f2028;51;cup;Spanje;2;0;0;0;c121;0
+3;c129;Sporting Gijón;f2029;51;cup;Spanje;2;1;0;1;c104;120000
+3;c104;Atlético Madrid;f2029;51;cup;Spanje;2;0;0;0;c129;0
+3;c116;Mallorca;f2030;51;cup;Spanje;2;1;0;1;c122;120000
+3;c122;Racing Santander;f2030;51;cup;Spanje;2;0;0;0;c116;0
+3;c118;Levante;f2031;51;cup;Spanje;2;1;0;0;c111;0
+3;c111;Rayo Vallecano;f2031;51;cup;Spanje;2;0;0;1;c118;120000
+3;c131;Cádiz;f2032;51;cup;Spanje;2;1;0;0;c112;0
+3;c112;Sevilla;f2032;51;cup;Spanje;2;0;0;1;c131;120000
+3;c133;Mirandés;f2033;51;cup;Spanje;2;1;0;0;c128;0
+3;c128;Leganés;f2033;51;cup;Spanje;2;0;0;1;c133;120000
+3;c127;Málaga;f2034;51;cup;Spanje;2;1;0;1;c135;120000
+3;c135;Zaragoza;f2034;51;cup;Spanje;2;0;0;0;c127;0
+3;c132;Tenerife;f2035;51;cup;Spanje;2;1;0;0;c102;0
+3;c102;FC Barcelona;f2035;51;cup;Spanje;2;0;0;1;c132;120000
+3;c113;Alavés;f2036;51;cup;Spanje;2;1;0;1;c123;120000
+3;c123;Las Palmas;f2036;51;cup;Spanje;2;0;0;0;c113;0
+3;c105;Real Betis;f2037;51;cup;Spanje;2;1;0;0;c107;0
+3;c107;Athletic Bilbao;f2037;51;cup;Spanje;2;0;0;1;c105;120000
+3;c115;Espanyol;f2038;51;cup;Spanje;2;1;0;1;c108;120000
+3;c108;Real Sociedad;f2038;51;cup;Spanje;2;0;0;0;c115;0
+3;c120;Getafe;f2039;51;cup;Spanje;2;1;0;0;c106;0
+3;c106;Villarreal;f2039;51;cup;Spanje;2;0;0;1;c120;120000
+3;c130;Valladolid;f2040;51;cup;Spanje;2;1;0;0;c126;0
+3;c126;Granada;f2040;51;cup;Spanje;2;0;0;1;c130;120000
+3;c125;Real Oviedo;f2041;51;cup;Spanje;2;1;0;0;c117;0
+3;c117;Girona;f2041;51;cup;Spanje;2;0;0;1;c125;120000
+3;c92;Bochum;f2042;51;cup;Duitsland;2;1;0;0;c68;0
+3;c68;Bayern München;f2042;51;cup;Duitsland;2;0;0;1;c92;120000
+3;c78;Borussia Mönchengladbach;f2043;51;cup;Duitsland;2;1;0;1;c74;120000
+3;c74;Eintracht Frankfurt;f2043;51;cup;Duitsland;2;0;0;0;c78;0
+3;c79;Augsburg;f2044;51;cup;Duitsland;2;1;0;0;c90;0
+3;c90;Hannover 96;f2044;51;cup;Duitsland;2;0;0;1;c79;120000
+3;c73;Freiburg;f2045;51;cup;Duitsland;2;1;0;0;c82;0
+3;c82;1. FC Köln;f2045;51;cup;Duitsland;2;0;0;1;c73;120000
+3;c77;Mainz 05;f2046;51;cup;Duitsland;2;1;0;0;c80;0
+3;c80;Wolfsburg;f2046;51;cup;Duitsland;2;0;0;1;c77;120000
+3;c98;Dynamo Dresden;f2047;51;cup;Duitsland;2;1;0;0;c85;0
+3;c85;Paderborn;f2047;51;cup;Duitsland;2;0;0;1;c98;120000
+3;c101;Preußen Münster;f2048;51;cup;Duitsland;2;1;0;0;c81;0
+3;c81;Union Berlin;f2048;51;cup;Duitsland;2;0;0;1;c101;120000
+3;c70;Bayer Leverkusen;f2049;51;cup;Duitsland;2;1;0;0;c86;0
+3;c86;Elversberg;f2049;51;cup;Duitsland;2;0;0;1;c70;120000
+3;c97;Arminia Bielefeld;f2050;51;cup;Duitsland;2;1;0;1;c72;120000
+3;c72;VfB Stuttgart;f2050;51;cup;Duitsland;2;0;0;0;c97;0
+3;c89;St. Pauli;f2051;51;cup;Duitsland;2;1;0;0;c69;0
+3;c69;Borussia Dortmund;f2051;51;cup;Duitsland;2;0;0;1;c89;120000
+3;c95;Magdeburg;f2052;51;cup;Duitsland;2;1;0;1;c71;120000
+3;c71;RB Leipzig;f2052;51;cup;Duitsland;2;0;0;0;c95;0
+3;c99;Fortuna Düsseldorf;f2053;51;cup;Duitsland;2;1;0;1;c84;120000
+3;c84;Hertha BSC;f2053;51;cup;Duitsland;2;0;0;0;c99;0
+3;c91;Nürnberg;f2054;51;cup;Duitsland;2;1;0;0;c87;0
+3;c87;Schalke 04;f2054;51;cup;Duitsland;2;0;0;1;c91;120000
+3;c76;Werder Bremen;f2055;51;cup;Duitsland;2;1;0;0;c75;0
+3;c75;Hoffenheim;f2055;51;cup;Duitsland;2;0;0;1;c76;120000
+3;c83;Hamburger SV;f2056;51;cup;Duitsland;2;1;0;1;c96;120000
+3;c96;Karlsruher SC;f2056;51;cup;Duitsland;2;0;0;0;c83;0
+3;c88;Kaiserslautern;f2057;51;cup;Duitsland;2;1;0;1;c93;120000
+3;c93;Darmstadt;f2057;51;cup;Duitsland;2;0;0;0;c88;0
+3;c184;Reims;f2058;51;cup;Frankrijk;2;1;0;0;c174;0
+3;c174;Lille;f2058;51;cup;Frankrijk;2;0;0;1;c184;120000
+3;c170;Paris Saint-Germain;f2059;51;cup;Frankrijk;2;1;0;1;c201;120000
+3;c201;Amiens;f2059;51;cup;Frankrijk;2;0;0;0;c170;0
+3;c197;Pau;f2060;51;cup;Frankrijk;2;1;0;0;c189;0
+3;c189;Montpellier;f2060;51;cup;Frankrijk;2;0;0;1;c197;120000
+3;c194;Bordeaux;f2061;51;cup;Frankrijk;2;1;0;0;c191;0
+3;c191;Annecy;f2061;51;cup;Frankrijk;2;0;0;1;c194;120000
+3;c198;Clermont;f2062;51;cup;Frankrijk;2;1;0;0;c176;0
+3;c176;Rennes;f2062;51;cup;Frankrijk;2;0;0;1;c198;120000
+3;c195;Guingamp;f2063;51;cup;Frankrijk;2;1;0;1;c178;120000
+3;c178;Brest;f2063;51;cup;Frankrijk;2;0;0;0;c195;0
+3;c187;Nantes;f2064;51;cup;Frankrijk;2;1;0;1;c177;120000
+3;c177;Strasbourg;f2064;51;cup;Frankrijk;2;0;0;0;c187;0
+3;c182;Lorient;f2065;51;cup;Frankrijk;2;1;0;0;c190;0
+3;c190;Metz;f2065;51;cup;Frankrijk;2;0;0;1;c182;120000
+3;c188;Le Havre;f2066;51;cup;Frankrijk;2;1;0;0;c173;0
+3;c173;Lyon;f2066;51;cup;Frankrijk;2;0;0;1;c188;120000
+3;c172;Monaco;f2067;51;cup;Frankrijk;2;1;0;1;c192;120000
+3;c192;Rodez;f2067;51;cup;Frankrijk;2;0;0;0;c172;0
+3;c196;Dijon;f2068;51;cup;Frankrijk;2;1;0;0;c200;0
+3;c200;Laval;f2068;51;cup;Frankrijk;2;0;0;1;c196;120000
+3;c175;Lens;f2069;51;cup;Frankrijk;2;1;0;0;c180;0
+3;c180;Toulouse;f2069;51;cup;Frankrijk;2;0;0;1;c175;120000
+3;c193;Dunkerque;f2070;51;cup;Frankrijk;2;1;0;1;c183;120000
+3;c183;Auxerre;f2070;51;cup;Frankrijk;2;0;0;0;c193;0
+3;c186;Troyes;f2071;51;cup;Frankrijk;2;1;0;1;c181;120000
+3;c181;Paris FC;f2071;51;cup;Frankrijk;2;0;0;0;c186;0
+3;c171;Marseille;f2072;51;cup;Frankrijk;2;1;0;1;c203;120000
+3;c203;Caen;f2072;51;cup;Frankrijk;2;0;0;0;c171;0
+3;c179;Nice;f2073;51;cup;Frankrijk;2;1;0;1;c185;120000
+3;c185;Saint-Étienne;f2073;51;cup;Frankrijk;2;0;0;0;c179;0
+3;c23;Roda JC Kerkrade;f2074;51;cup;Nederland;2;1;0;0;c29;0
+3;c29;FC Dordrecht;f2074;51;cup;Nederland;2;0;0;1;c23;120000
+3;c28;VVV-Venlo;f2075;51;cup;Nederland;2;1;0;0;c9;0
+3;c9;Sparta Rotterdam;f2075;51;cup;Nederland;2;0;0;1;c28;120000
+3;c10;FC Groningen;f2076;51;cup;Nederland;2;1;0;1;c19;120000
+3;c19;FC Volendam;f2076;51;cup;Nederland;2;0;0;0;c10;0
+3;c11;Fortuna Sittard;f2077;51;cup;Nederland;2;1;0;0;c3;0
+3;c3;AZ;f2077;51;cup;Nederland;2;0;0;1;c11;120000
+3;c26;Vitesse;f2078;51;cup;Nederland;2;1;0;1;c30;120000
+3;c30;TOP Oss;f2078;51;cup;Nederland;2;0;0;0;c26;0
+3;c24;De Graafschap;f2079;51;cup;Nederland;2;1;0;0;c13;0
+3;c13;Heracles Almelo;f2079;51;cup;Nederland;2;0;0;1;c24;120000
+3;c0;PSV;f2080;51;cup;Nederland;2;1;0;1;c2;120000
+3;c2;Ajax;f2080;51;cup;Nederland;2;0;0;0;c0;0
+3;c18;Telstar;f2081;51;cup;Nederland;2;1;0;1;c15;120000
+3;c15;SC Cambuur;f2081;51;cup;Nederland;2;0;0;0;c18;0
+3;c12;PEC Zwolle;f2082;51;cup;Nederland;2;1;0;1;c22;120000
+3;c22;Willem II;f2082;51;cup;Nederland;2;0;0;0;c12;0
+3;c20;Almere City;f2083;51;cup;Nederland;2;1;0;0;c25;0
+3;c25;FC Emmen;f2083;51;cup;Nederland;2;0;0;1;c20;120000
+3;c8;Go Ahead Eagles;f2084;51;cup;Nederland;2;1;0;0;c7;0
+3;c7;sc Heerenveen;f2084;51;cup;Nederland;2;0;0;1;c8;120000
+3;c5;N.E.C.;f2085;51;cup;Nederland;2;1;0;1;c6;120000
+3;c6;FC Utrecht;f2085;51;cup;Nederland;2;0;0;0;c5;0
+3;c21;RKC Waalwijk;f2086;51;cup;Nederland;2;1;0;0;c1;0
+3;c1;Feyenoord;f2086;51;cup;Nederland;2;0;0;1;c21;120000
+3;c4;FC Twente;f2087;51;cup;Nederland;2;1;0;1;c17;120000
+3;c17;NAC Breda;f2087;51;cup;Nederland;2;0;0;0;c4;0
+3;c27;FC Den Bosch;f2088;51;cup;Nederland;2;1;0;0;c31;0
+3;c31;FC Eindhoven;f2088;51;cup;Nederland;2;0;0;1;c27;120000
+3;c16;ADO Den Haag;f2089;51;cup;Nederland;2;1;0;1;c14;120000
+3;c14;Excelsior;f2089;51;cup;Nederland;2;0;0;0;c16;0
+3;c253;Académico Viseu;f2090;51;cup;Portugal;2;1;0;1;c266;120000
+3;c266;Feirense;f2090;51;cup;Portugal;2;0;0;0;c253;0
+3;c248;Rio Ave;f2091;51;cup;Portugal;2;1;0;1;c268;120000
+3;c268;Mafra;f2091;51;cup;Portugal;2;0;0;0;c248;0
+3;c264;Portimonense;f2092;51;cup;Portugal;2;1;0;0;c254;0
+3;c254;Marítimo;f2092;51;cup;Portugal;2;0;0;1;c264;120000
+3;c265;Paços de Ferreira;f2093;51;cup;Portugal;2;1;0;0;c256;0
+3;c256;Torreense;f2093;51;cup;Portugal;2;0;0;1;c265;120000
+3;c250;Casa Pia;f2094;51;cup;Portugal;2;1;0;1;c244;120000
+3;c244;Gil Vicente;f2094;51;cup;Portugal;2;0;0;0;c250;0
+3;c247;Arouca;f2095;51;cup;Portugal;2;1;0;1;c249;120000
+3;c249;Estoril;f2095;51;cup;Portugal;2;0;0;0;c247;0
+3;c255;Leiria;f2096;51;cup;Portugal;2;1;0;0;c269;0
+3;c269;Oliveirense;f2096;51;cup;Portugal;2;0;0;1;c255;120000
+3;c245;Santa Clara;f2097;51;cup;Portugal;2;1;0;1;c257;120000
+3;c257;Farense;f2097;51;cup;Portugal;2;0;0;0;c245;0
+3;c260;Chaves;f2098;51;cup;Portugal;2;1;0;1;c259;120000
+3;c259;Penafiel;f2098;51;cup;Portugal;2;0;0;0;c260;0
+3;c271;Boavista;f2099;51;cup;Portugal;2;1;0;0;c246;0
+3;c246;Moreirense;f2099;51;cup;Portugal;2;0;0;1;c271;120000
+3;c243;Vitória SC;f2100;51;cup;Portugal;2;1;0;0;c240;0
+3;c240;Porto;f2100;51;cup;Portugal;2;0;0;1;c243;120000
+3;c261;Leixões;f2101;51;cup;Portugal;2;1;0;0;c251;0
+3;c251;Nacional;f2101;51;cup;Portugal;2;0;0;1;c261;120000
+3;c267;Belenenses;f2102;51;cup;Portugal;2;1;0;0;c258;0
+3;c258;Vizela;f2102;51;cup;Portugal;2;0;0;1;c267;120000
+3;c241;Braga;f2103;51;cup;Portugal;2;1;0;0;c239;0
+3;c239;Sporting CP;f2103;51;cup;Portugal;2;0;0;1;c241;120000
+3;c242;Famalicão;f2104;51;cup;Portugal;2;1;0;0;c238;0
+3;c238;Benfica;f2104;51;cup;Portugal;2;0;0;1;c242;120000
+3;c263;Académica;f2105;51;cup;Portugal;2;1;0;1;c252;120000
+3;c252;Tondela;f2105;51;cup;Portugal;2;0;0;0;c263;0
+3;c231;Seraing;f2106;51;cup;België;2;1;0;1;c220;120000
+3;c220;La Louvière;f2106;51;cup;België;2;0;0;0;c231;0
+3;c230;Virton;f2107;51;cup;België;2;1;0;0;c224;0
+3;c224;RWDM;f2107;51;cup;België;2;0;0;1;c230;120000
+3;c209;Charleroi;f2108;51;cup;België;2;1;0;1;c219;120000
+3;c219;Beerschot;f2108;51;cup;België;2;0;0;0;c209;0
+3;c225;Patro Eisden;f2109;51;cup;België;2;1;0;0;c207;0
+3;c207;Genk;f2109;51;cup;België;2;0;0;1;c225;120000
+3;c205;Club Brugge;f2110;51;cup;België;2;1;0;1;c222;120000
+3;c222;Lommel;f2110;51;cup;België;2;0;0;0;c205;0
+3;c236;Oostende;f2111;51;cup;België;2;1;0;1;c234;120000
+3;c234;Knokke;f2111;51;cup;België;2;0;0;0;c236;0
+3;c208;Gent;f2112;51;cup;België;2;1;0;1;c204;120000
+3;c204;Union SG;f2112;51;cup;België;2;0;0;0;c208;0
+3;c221;Kortrijk;f2113;51;cup;België;2;1;0;0;c216;0
+3;c216;Zulte Waregem;f2113;51;cup;België;2;0;0;1;c221;120000
+3;c223;Dender;f2114;51;cup;België;2;1;0;0;c217;0
+3;c217;OH Leuven;f2114;51;cup;België;2;0;0;1;c223;120000
+3;c232;Heist;f2115;51;cup;België;2;1;0;0;c227;0
+3;c227;Lierse;f2115;51;cup;België;2;0;0;1;c232;120000
+3;c214;Westerlo;f2116;51;cup;België;2;1;0;1;c237;120000
+3;c237;Roeselare;f2116;51;cup;België;2;0;0;0;c214;0
+3;c226;Eupen;f2117;51;cup;België;2;1;0;1;c215;120000
+3;c215;Cercle Brugge;f2117;51;cup;België;2;0;0;0;c226;0
+3;c229;Lokeren;f2118;51;cup;België;2;1;0;1;c228;120000
+3;c228;Francs Borains;f2118;51;cup;België;2;0;0;0;c229;0
+3;c210;Sint-Truiden;f2119;51;cup;België;2;1;0;0;c213;0
+3;c213;Mechelen;f2119;51;cup;België;2;0;0;1;c210;120000
+3;c212;Standard;f2120;51;cup;België;2;1;0;0;c206;0
+3;c206;Anderlecht;f2120;51;cup;België;2;0;0;1;c212;120000
+3;c218;Beveren;f2121;51;cup;België;2;1;0;1;c211;120000
+3;c211;Antwerp;f2121;51;cup;België;2;0;0;0;c218;0
+3;c37;Chelsea;f1826;65;euro;0;2;1;0;1;c144;550000
+3;c144;Bologna;f1826;65;euro;0;2;0;0;0;c37;0
+3;c6;FC Utrecht;f1827;65;euro;0;2;1;0;0;c104;0
+3;c104;Atlético Madrid;f1827;65;euro;0;2;0;0;1;c6;550000
+3;c136;Inter;f1832;65;euro;0;2;1;0;0;c35;0
+3;c35;Manchester City;f1832;65;euro;0;2;0;0;1;c136;550000
+3;c180;Toulouse;f1833;65;euro;0;2;1;0;0;c68;0
+3;c68;Bayern München;f1833;65;euro;0;2;0;0;1;c180;550000
+3;c174;Lille;f1838;65;euro;0;2;1;0;0;c34;0
+3;c34;Arsenal;f1838;65;euro;0;2;0;0;1;c174;550000
+3;c72;VfB Stuttgart;f1839;65;euro;0;2;1;0;0;c1;0
+3;c1;Feyenoord;f1839;65;euro;0;2;0;0;1;c72;550000
+3;c238;Benfica;f1844;65;euro;0;2;1;0;1;c142;550000
+3;c142;Lazio;f1844;65;euro;0;2;0;0;0;c238;0
+3;c103;Real Madrid;f1845;65;euro;0;2;1;0;1;c217;550000
+3;c217;OH Leuven;f1845;65;euro;0;2;0;0;0;c103;0
+3;c108;Real Sociedad;f1850;65;euro;1;2;1;0;0;c239;0
+3;c239;Sporting CP;f1850;65;euro;1;2;0;0;1;c108;209000
+3;c213;Mechelen;f1851;65;euro;1;2;1;0;1;c75;209000
+3;c75;Hoffenheim;f1851;65;euro;1;2;0;0;0;c213;0
+3;c5;N.E.C.;f1856;65;euro;1;2;1;0;0;c184;68000
+3;c184;Reims;f1856;65;euro;1;2;0;0;0;c5;68000
+3;c36;Liverpool;f1857;65;euro;1;2;1;0;0;c137;0
+3;c137;Roma;f1857;65;euro;1;2;0;0;1;c36;209000
+3;c102;FC Barcelona;f1862;65;euro;2;2;1;0;0;c3;0
+3;c3;AZ;f1862;65;euro;2;2;0;0;1;c102;105000
+3;c204;Union SG;f1863;65;euro;2;2;1;0;0;c69;34000
+3;c69;Borussia Dortmund;f1863;65;euro;2;2;0;0;0;c204;34000
+3;c149;Cagliari;f1868;65;euro;2;2;1;0;0;c48;0
+3;c48;Leeds United;f1868;65;euro;2;2;0;0;1;c149;105000
+3;c244;Gil Vicente;f1869;65;euro;2;2;1;0;0;c170;0
+3;c170;Paris Saint-Germain;f1869;65;euro;2;2;0;0;1;c244;105000
+3;c36;Liverpool;f2122;79;cup;Engeland;3;1;0;0;c40;0
+3;c40;Tottenham;f2122;79;cup;Engeland;3;0;0;1;c36;270000
+3;c45;Everton;f2123;79;cup;Engeland;3;1;0;0;c44;0
+3;c44;Brentford;f2123;79;cup;Engeland;3;0;0;1;c45;270000
+3;c41;Newcastle United;f2124;79;cup;Engeland;3;1;0;1;c56;270000
+3;c56;Middlesbrough;f2124;79;cup;Engeland;3;0;0;0;c41;0
+3;c39;Manchester United;f2125;79;cup;Engeland;3;1;0;1;c46;270000
+3;c46;Crystal Palace;f2125;79;cup;Engeland;3;0;0;0;c39;0
+3;c47;Nottingham Forest;f2126;79;cup;Engeland;3;1;0;1;c63;270000
+3;c63;Bristol City;f2126;79;cup;Engeland;3;0;0;0;c47;0
+3;c55;Burnley;f2127;79;cup;Engeland;3;1;0;1;c64;270000
+3;c64;Derby County;f2127;79;cup;Engeland;3;0;0;0;c55;0
+3;c35;Manchester City;f2128;79;cup;Engeland;3;1;0;1;c51;270000
+3;c51;Wolves;f2128;79;cup;Engeland;3;0;0;0;c35;0
+3;c34;Arsenal;f2129;79;cup;Engeland;3;1;0;0;c38;0
+3;c38;Aston Villa;f2129;79;cup;Engeland;3;0;0;1;c34;270000
+3;c138;AC Milan;f2130;79;cup;Italië;3;1;0;0;c168;0
+3;c168;Carrarese;f2130;79;cup;Italië;3;0;0;1;c138;270000
+3;c162;Empoli;f2131;79;cup;Italië;3;1;0;1;c164;270000
+3;c164;Juve Stabia;f2131;79;cup;Italië;3;0;0;0;c162;0
+3;c144;Bologna;f2132;79;cup;Italië;3;1;0;1;c160;270000
+3;c160;Modena;f2132;79;cup;Italië;3;0;0;0;c144;0
+3;c145;Fiorentina;f2133;79;cup;Italië;3;1;0;1;c156;270000
+3;c156;Palermo;f2133;79;cup;Italië;3;0;0;0;c145;0
+3;c147;Genoa;f2134;79;cup;Italië;3;1;0;1;c157;270000
+3;c157;Cremonese;f2134;79;cup;Italië;3;0;0;0;c147;0
+3;c146;Torino;f2135;79;cup;Italië;3;1;0;0;c142;0
+3;c142;Lazio;f2135;79;cup;Italië;3;0;0;1;c146;270000
+3;c139;Juventus;f2136;79;cup;Italië;3;1;0;1;c137;270000
+3;c137;Roma;f2136;79;cup;Italië;3;0;0;0;c139;0
+3;c140;Napoli;f2137;79;cup;Italië;3;1;0;1;c152;270000
+3;c152;Sassuolo;f2137;79;cup;Italië;3;0;0;0;c140;0
+3;c106;Villarreal;f2138;79;cup;Spanje;3;1;0;0;c114;0
+3;c114;Osasuna;f2138;79;cup;Spanje;3;0;0;1;c106;270000
+3;c111;Rayo Vallecano;f2139;79;cup;Spanje;3;1;0;1;c126;270000
+3;c126;Granada;f2139;79;cup;Spanje;3;0;0;0;c111;0
+3;c116;Mallorca;f2140;79;cup;Spanje;3;1;0;1;c117;270000
+3;c117;Girona;f2140;79;cup;Spanje;3;0;0;0;c116;0
+3;c102;FC Barcelona;f2141;79;cup;Spanje;3;1;0;1;c103;270000
+3;c103;Real Madrid;f2141;79;cup;Spanje;3;0;0;0;c102;0
+3;c115;Espanyol;f2142;79;cup;Spanje;3;1;0;1;c121;270000
+3;c121;Almería;f2142;79;cup;Spanje;3;0;0;0;c115;0
+3;c128;Leganés;f2143;79;cup;Spanje;3;1;0;1;c127;270000
+3;c127;Málaga;f2143;79;cup;Spanje;3;0;0;0;c128;0
+3;c113;Alavés;f2144;79;cup;Spanje;3;1;0;1;c107;270000
+3;c107;Athletic Bilbao;f2144;79;cup;Spanje;3;0;0;0;c113;0
+3;c129;Sporting Gijón;f2145;79;cup;Spanje;3;1;0;1;c112;270000
+3;c112;Sevilla;f2145;79;cup;Spanje;3;0;0;0;c129;0
+3;c82;1. FC Köln;f2146;79;cup;Duitsland;3;1;0;1;c81;270000
+3;c81;Union Berlin;f2146;79;cup;Duitsland;3;0;0;0;c82;0
+3;c75;Hoffenheim;f2147;79;cup;Duitsland;3;1;0;1;c88;270000
+3;c88;Kaiserslautern;f2147;79;cup;Duitsland;3;0;0;0;c75;0
+3;c85;Paderborn;f2148;79;cup;Duitsland;3;1;0;1;c90;270000
+3;c90;Hannover 96;f2148;79;cup;Duitsland;3;0;0;0;c85;0
+3;c95;Magdeburg;f2149;79;cup;Duitsland;3;1;0;1;c99;270000
+3;c99;Fortuna Düsseldorf;f2149;79;cup;Duitsland;3;0;0;0;c95;0
+3;c78;Borussia Mönchengladbach;f2150;79;cup;Duitsland;3;1;0;0;c80;0
+3;c80;Wolfsburg;f2150;79;cup;Duitsland;3;0;0;1;c78;270000
+3;c68;Bayern München;f2151;79;cup;Duitsland;3;1;0;1;c86;270000
+3;c86;Elversberg;f2151;79;cup;Duitsland;3;0;0;0;c68;0
+3;c69;Borussia Dortmund;f2152;79;cup;Duitsland;3;1;0;1;c83;270000
+3;c83;Hamburger SV;f2152;79;cup;Duitsland;3;0;0;0;c69;0
+3;c87;Schalke 04;f2153;79;cup;Duitsland;3;1;0;0;c97;0
+3;c97;Arminia Bielefeld;f2153;79;cup;Duitsland;3;0;0;1;c87;270000
+3;c174;Lille;f2154;79;cup;Frankrijk;3;1;0;0;c172;0
+3;c172;Monaco;f2154;79;cup;Frankrijk;3;0;0;1;c174;270000
+3;c186;Troyes;f2155;79;cup;Frankrijk;3;1;0;1;c191;270000
+3;c191;Annecy;f2155;79;cup;Frankrijk;3;0;0;0;c186;0
+3;c170;Paris Saint-Germain;f2156;79;cup;Frankrijk;3;1;0;0;c179;0
+3;c179;Nice;f2156;79;cup;Frankrijk;3;0;0;1;c170;270000
+3;c200;Laval;f2157;79;cup;Frankrijk;3;1;0;0;c180;0
+3;c180;Toulouse;f2157;79;cup;Frankrijk;3;0;0;1;c200;270000
+3;c193;Dunkerque;f2158;79;cup;Frankrijk;3;1;0;0;c190;0
+3;c190;Metz;f2158;79;cup;Frankrijk;3;0;0;1;c193;270000
+3;c173;Lyon;f2159;79;cup;Frankrijk;3;1;0;1;c176;270000
+3;c176;Rennes;f2159;79;cup;Frankrijk;3;0;0;0;c173;0
+3;c195;Guingamp;f2160;79;cup;Frankrijk;3;1;0;1;c189;270000
+3;c189;Montpellier;f2160;79;cup;Frankrijk;3;0;0;0;c195;0
+3;c171;Marseille;f2161;79;cup;Frankrijk;3;1;0;0;c187;0
+3;c187;Nantes;f2161;79;cup;Frankrijk;3;0;0;1;c171;270000
+3;c10;FC Groningen;f2162;79;cup;Nederland;3;1;0;1;c29;270000
+3;c29;FC Dordrecht;f2162;79;cup;Nederland;3;0;0;0;c10;0
+3;c4;FC Twente;f2163;79;cup;Nederland;3;1;0;0;c5;0
+3;c5;N.E.C.;f2163;79;cup;Nederland;3;0;0;1;c4;270000
+3;c7;sc Heerenveen;f2164;79;cup;Nederland;3;1;0;1;c3;270000
+3;c3;AZ;f2164;79;cup;Nederland;3;0;0;0;c7;0
+3;c9;Sparta Rotterdam;f2165;79;cup;Nederland;3;1;0;0;c13;0
+3;c13;Heracles Almelo;f2165;79;cup;Nederland;3;0;0;1;c9;270000
+3;c16;ADO Den Haag;f2166;79;cup;Nederland;3;1;0;0;c18;0
+3;c18;Telstar;f2166;79;cup;Nederland;3;0;0;1;c16;270000
+3;c12;PEC Zwolle;f2167;79;cup;Nederland;3;1;0;0;c31;0
+3;c31;FC Eindhoven;f2167;79;cup;Nederland;3;0;0;1;c12;270000
+3;c1;Feyenoord;f2168;79;cup;Nederland;3;1;0;0;c0;0
+3;c0;PSV;f2168;79;cup;Nederland;3;0;0;1;c1;270000
+3;c25;FC Emmen;f2169;79;cup;Nederland;3;1;0;1;c26;270000
+3;c26;Vitesse;f2169;79;cup;Nederland;3;0;0;0;c25;0
+3;c269;Oliveirense;f2170;79;cup;Portugal;3;1;0;0;c240;0
+3;c240;Porto;f2170;79;cup;Portugal;3;0;0;1;c269;270000
+3;c246;Moreirense;f2171;79;cup;Portugal;3;1;0;0;c250;0
+3;c250;Casa Pia;f2171;79;cup;Portugal;3;0;0;1;c246;270000
+3;c263;Académica;f2172;79;cup;Portugal;3;1;0;0;c248;0
+3;c248;Rio Ave;f2172;79;cup;Portugal;3;0;0;1;c263;270000
+3;c247;Arouca;f2173;79;cup;Portugal;3;1;0;0;c245;0
+3;c245;Santa Clara;f2173;79;cup;Portugal;3;0;0;1;c247;270000
+3;c251;Nacional;f2174;79;cup;Portugal;3;1;0;1;c238;270000
+3;c238;Benfica;f2174;79;cup;Portugal;3;0;0;0;c251;0
+3;c253;Académico Viseu;f2175;79;cup;Portugal;3;1;0;0;c258;0
+3;c258;Vizela;f2175;79;cup;Portugal;3;0;0;1;c253;270000
+3;c239;Sporting CP;f2176;79;cup;Portugal;3;1;0;1;c254;270000
+3;c254;Marítimo;f2176;79;cup;Portugal;3;0;0;0;c239;0
+3;c256;Torreense;f2177;79;cup;Portugal;3;1;0;0;c260;0
+3;c260;Chaves;f2177;79;cup;Portugal;3;0;0;1;c256;270000
+3;c208;Gent;f2178;79;cup;België;3;1;0;0;c213;0
+3;c213;Mechelen;f2178;79;cup;België;3;0;0;1;c208;270000
+3;c224;RWDM;f2179;79;cup;België;3;1;0;0;c209;0
+3;c209;Charleroi;f2179;79;cup;België;3;0;0;1;c224;270000
+3;c236;Oostende;f2180;79;cup;België;3;1;0;1;c227;270000
+3;c227;Lierse;f2180;79;cup;België;3;0;0;0;c236;0
+3;c226;Eupen;f2181;79;cup;België;3;1;0;0;c207;0
+3;c207;Genk;f2181;79;cup;België;3;0;0;1;c226;270000
+3;c216;Zulte Waregem;f2182;79;cup;België;3;1;0;1;c229;270000
+3;c229;Lokeren;f2182;79;cup;België;3;0;0;0;c216;0
+3;c217;OH Leuven;f2183;79;cup;België;3;1;0;0;c214;0
+3;c214;Westerlo;f2183;79;cup;België;3;0;0;1;c217;270000
+3;c205;Club Brugge;f2184;79;cup;België;3;1;0;1;c231;270000
+3;c231;Seraing;f2184;79;cup;België;3;0;0;0;c205;0
+3;c206;Anderlecht;f2185;79;cup;België;3;1;0;1;c218;270000
+3;c218;Beveren;f2185;79;cup;België;3;0;0;0;c206;0
+3;c104;Atlético Madrid;f1828;93;euro;0;3;1;0;1;c37;550000
+3;c37;Chelsea;f1828;93;euro;0;3;0;0;0;c104;0
+3;c144;Bologna;f1829;93;euro;0;3;1;0;0;c6;180000
+3;c6;FC Utrecht;f1829;93;euro;0;3;0;0;0;c144;180000
+3;c68;Bayern München;f1834;93;euro;0;3;1;0;1;c136;550000
+3;c136;Inter;f1834;93;euro;0;3;0;0;0;c68;0
+3;c35;Manchester City;f1835;93;euro;0;3;1;0;1;c180;550000
+3;c180;Toulouse;f1835;93;euro;0;3;0;0;0;c35;0
+3;c1;Feyenoord;f1840;93;euro;0;3;1;0;0;c174;0
+3;c174;Lille;f1840;93;euro;0;3;0;0;1;c1;550000
+3;c34;Arsenal;f1841;93;euro;0;3;1;0;1;c72;550000
+3;c72;VfB Stuttgart;f1841;93;euro;0;3;0;0;0;c34;0
+3;c217;OH Leuven;f1846;93;euro;0;3;1;0;1;c238;550000
+3;c238;Benfica;f1846;93;euro;0;3;0;0;0;c217;0
+3;c142;Lazio;f1847;93;euro;0;3;1;0;0;c103;0
+3;c103;Real Madrid;f1847;93;euro;0;3;0;0;1;c142;550000
+3;c75;Hoffenheim;f1852;93;euro;1;3;1;0;0;c108;0
+3;c108;Real Sociedad;f1852;93;euro;1;3;0;0;1;c75;209000
+3;c239;Sporting CP;f1853;93;euro;1;3;1;0;1;c213;209000
+3;c213;Mechelen;f1853;93;euro;1;3;0;0;0;c239;0
+3;c137;Roma;f1858;93;euro;1;3;1;0;1;c5;209000
+3;c5;N.E.C.;f1858;93;euro;1;3;0;0;0;c137;0
+3;c184;Reims;f1859;93;euro;1;3;1;0;1;c36;209000
+3;c36;Liverpool;f1859;93;euro;1;3;0;0;0;c184;0
+3;c69;Borussia Dortmund;f1864;93;euro;2;3;1;0;0;c102;0
+3;c102;FC Barcelona;f1864;93;euro;2;3;0;0;1;c69;105000
+3;c3;AZ;f1865;93;euro;2;3;1;0;0;c204;0
+3;c204;Union SG;f1865;93;euro;2;3;0;0;1;c3;105000
+3;c170;Paris Saint-Germain;f1870;93;euro;2;3;1;0;1;c149;105000
+3;c149;Cagliari;f1870;93;euro;2;3;0;0;0;c170;0
+3;c48;Leeds United;f1871;93;euro;2;3;1;0;1;c244;105000
+3;c244;Gil Vicente;f1871;93;euro;2;3;0;0;0;c48;0
+3;c38;Aston Villa;f2186;107;cup;Engeland;4;1;0;1;c47;480000
+3;c47;Nottingham Forest;f2186;107;cup;Engeland;4;0;0;0;c38;0
+3;c41;Newcastle United;f2187;107;cup;Engeland;4;1;0;0;c40;0
+3;c40;Tottenham;f2187;107;cup;Engeland;4;0;0;1;c41;480000
+3;c39;Manchester United;f2188;107;cup;Engeland;4;1;0;1;c35;480000
+3;c35;Manchester City;f2188;107;cup;Engeland;4;0;0;0;c39;0
+3;c44;Brentford;f2189;107;cup;Engeland;4;1;0;0;c55;0
+3;c55;Burnley;f2189;107;cup;Engeland;4;0;0;1;c44;480000
+3;c142;Lazio;f2190;107;cup;Italië;4;1;0;0;c145;0
+3;c145;Fiorentina;f2190;107;cup;Italië;4;0;0;1;c142;480000
+3;c162;Empoli;f2191;107;cup;Italië;4;1;0;1;c144;480000
+3;c144;Bologna;f2191;107;cup;Italië;4;0;0;0;c162;0
+3;c168;Carrarese;f2192;107;cup;Italië;4;1;0;0;c140;0
+3;c140;Napoli;f2192;107;cup;Italië;4;0;0;1;c168;480000
+3;c147;Genoa;f2193;107;cup;Italië;4;1;0;0;c139;0
+3;c139;Juventus;f2193;107;cup;Italië;4;0;0;1;c147;480000
+3;c114;Osasuna;f2194;107;cup;Spanje;4;1;0;0;c102;0
+3;c102;FC Barcelona;f2194;107;cup;Spanje;4;0;0;1;c114;480000
+3;c115;Espanyol;f2195;107;cup;Spanje;4;1;0;1;c129;480000
+3;c129;Sporting Gijón;f2195;107;cup;Spanje;4;0;0;0;c115;0
+3;c113;Alavés;f2196;107;cup;Spanje;4;1;0;0;c111;0
+3;c111;Rayo Vallecano;f2196;107;cup;Spanje;4;0;0;1;c113;480000
+3;c128;Leganés;f2197;107;cup;Spanje;4;1;0;0;c116;0
+3;c116;Mallorca;f2197;107;cup;Spanje;4;0;0;1;c128;480000
+3;c97;Arminia Bielefeld;f2198;107;cup;Duitsland;4;1;0;0;c85;0
+3;c85;Paderborn;f2198;107;cup;Duitsland;4;0;0;1;c97;480000
+3;c80;Wolfsburg;f2199;107;cup;Duitsland;4;1;0;1;c75;480000
+3;c75;Hoffenheim;f2199;107;cup;Duitsland;4;0;0;0;c80;0
+3;c95;Magdeburg;f2200;107;cup;Duitsland;4;1;0;0;c68;0
+3;c68;Bayern München;f2200;107;cup;Duitsland;4;0;0;1;c95;480000
+3;c69;Borussia Dortmund;f2201;107;cup;Duitsland;4;1;0;1;c82;480000
+3;c82;1. FC Köln;f2201;107;cup;Duitsland;4;0;0;0;c69;0
+3;c186;Troyes;f2202;107;cup;Frankrijk;4;1;0;1;c187;480000
+3;c187;Nantes;f2202;107;cup;Frankrijk;4;0;0;0;c186;0
+3;c190;Metz;f2203;107;cup;Frankrijk;4;1;0;0;c195;0
+3;c195;Guingamp;f2203;107;cup;Frankrijk;4;0;0;1;c190;480000
+3;c173;Lyon;f2204;107;cup;Frankrijk;4;1;0;0;c179;0
+3;c179;Nice;f2204;107;cup;Frankrijk;4;0;0;1;c173;480000
+3;c180;Toulouse;f2205;107;cup;Frankrijk;4;1;0;0;c172;0
+3;c172;Monaco;f2205;107;cup;Frankrijk;4;0;0;1;c180;480000
+3;c5;N.E.C.;f2206;107;cup;Nederland;4;1;0;0;c7;0
+3;c7;sc Heerenveen;f2206;107;cup;Nederland;4;0;0;1;c5;480000
+3;c18;Telstar;f2207;107;cup;Nederland;4;1;0;0;c10;0
+3;c10;FC Groningen;f2207;107;cup;Nederland;4;0;0;1;c18;480000
+3;c31;FC Eindhoven;f2208;107;cup;Nederland;4;1;0;1;c0;480000
+3;c0;PSV;f2208;107;cup;Nederland;4;0;0;0;c31;0
+3;c13;Heracles Almelo;f2209;107;cup;Nederland;4;1;0;0;c25;0
+3;c25;FC Emmen;f2209;107;cup;Nederland;4;0;0;1;c13;480000
+3;c245;Santa Clara;f2210;107;cup;Portugal;4;1;0;1;c239;480000
+3;c239;Sporting CP;f2210;107;cup;Portugal;4;0;0;0;c245;0
+3;c250;Casa Pia;f2211;107;cup;Portugal;4;1;0;0;c248;0
+3;c248;Rio Ave;f2211;107;cup;Portugal;4;0;0;1;c250;480000
+3;c258;Vizela;f2212;107;cup;Portugal;4;1;0;1;c240;480000
+3;c240;Porto;f2212;107;cup;Portugal;4;0;0;0;c258;0
+3;c260;Chaves;f2213;107;cup;Portugal;4;1;0;0;c251;0
+3;c251;Nacional;f2213;107;cup;Portugal;4;0;0;1;c260;480000
+3;c213;Mechelen;f2214;107;cup;België;4;1;0;0;c216;0
+3;c216;Zulte Waregem;f2214;107;cup;België;4;0;0;1;c213;480000
+3;c236;Oostende;f2215;107;cup;België;4;1;0;0;c214;0
+3;c214;Westerlo;f2215;107;cup;België;4;0;0;1;c236;480000
+3;c206;Anderlecht;f2216;107;cup;België;4;1;0;1;c207;480000
+3;c207;Genk;f2216;107;cup;België;4;0;0;0;c206;0
+3;c205;Club Brugge;f2217;107;cup;België;4;1;0;1;c209;480000
+3;c209;Charleroi;f2217;107;cup;België;4;0;0;0;c205;0
+3;c35;Manchester City;f2218;121;euro;0;4;1;0;1;c104;5750000
+3;c104;Atlético Madrid;f2218;121;euro;0;4;0;0;0;c35;5200000
+3;c103;Real Madrid;f2220;121;euro;0;4;1;0;0;c34;5200000
+3;c34;Arsenal;f2220;121;euro;0;4;0;0;1;c103;5750000
+3;c184;Reims;f2222;121;euro;1;4;1;0;0;c239;1976000
+3;c239;Sporting CP;f2222;121;euro;1;4;0;0;1;c184;2185000
+3;c108;Real Sociedad;f2224;121;euro;1;4;1;0;1;c137;2185000
+3;c137;Roma;f2224;121;euro;1;4;0;0;0;c108;1976000
+3;c170;Paris Saint-Germain;f2226;121;euro;2;4;1;0;0;c102;988000
+3;c102;FC Barcelona;f2226;121;euro;2;4;0;0;1;c170;1093000
+3;c3;AZ;f2228;121;euro;2;4;1;0;1;c48;1093000
+3;c48;Leeds United;f2228;121;euro;2;4;0;0;0;c3;988000
+3;c104;Atlético Madrid;f2219;128;euro;0;5;1;0;0;c35;0
+3;c35;Manchester City;f2219;128;euro;0;5;0;0;1;c104;550000
+3;c34;Arsenal;f2221;128;euro;0;5;1;0;1;c103;0
+3;c103;Real Madrid;f2221;128;euro;0;5;0;0;0;c34;550000
+3;c239;Sporting CP;f2223;128;euro;1;5;1;0;1;c184;209000
+3;c184;Reims;f2223;128;euro;1;5;0;0;0;c239;0
+3;c137;Roma;f2225;128;euro;1;5;1;0;0;c108;68000
+3;c108;Real Sociedad;f2225;128;euro;1;5;0;0;1;c137;68000
+3;c102;FC Barcelona;f2227;128;euro;2;5;1;0;1;c170;105000
+3;c170;Paris Saint-Germain;f2227;128;euro;2;5;0;0;0;c102;0
+3;c48;Leeds United;f2229;128;euro;2;5;1;0;0;c3;0
+3;c3;AZ;f2229;128;euro;2;5;0;0;1;c48;105000
+3;c39;Manchester United;f2246;135;cup;Engeland;5;1;0;0;c38;0
+3;c38;Aston Villa;f2246;135;cup;Engeland;5;0;0;1;c39;750000
+3;c55;Burnley;f2247;135;cup;Engeland;5;1;0;1;c40;750000
+3;c40;Tottenham;f2247;135;cup;Engeland;5;0;0;0;c55;0
+3;c162;Empoli;f2248;135;cup;Italië;5;1;0;0;c139;0
+3;c139;Juventus;f2248;135;cup;Italië;5;0;0;1;c162;750000
+3;c145;Fiorentina;f2249;135;cup;Italië;5;1;0;0;c140;0
+3;c140;Napoli;f2249;135;cup;Italië;5;0;0;1;c145;750000
+3;c116;Mallorca;f2250;135;cup;Spanje;5;1;0;0;c115;0
+3;c115;Espanyol;f2250;135;cup;Spanje;5;0;0;1;c116;750000
+3;c102;FC Barcelona;f2251;135;cup;Spanje;5;1;0;1;c111;750000
+3;c111;Rayo Vallecano;f2251;135;cup;Spanje;5;0;0;0;c102;0
+3;c80;Wolfsburg;f2252;135;cup;Duitsland;5;1;0;0;c85;0
+3;c85;Paderborn;f2252;135;cup;Duitsland;5;0;0;1;c80;750000
+3;c68;Bayern München;f2253;135;cup;Duitsland;5;1;0;1;c69;750000
+3;c69;Borussia Dortmund;f2253;135;cup;Duitsland;5;0;0;0;c68;0
+3;c195;Guingamp;f2254;135;cup;Frankrijk;5;1;0;0;c186;0
+3;c186;Troyes;f2254;135;cup;Frankrijk;5;0;0;1;c195;750000
+3;c172;Monaco;f2255;135;cup;Frankrijk;5;1;0;0;c179;0
+3;c179;Nice;f2255;135;cup;Frankrijk;5;0;0;1;c172;750000
+3;c10;FC Groningen;f2256;135;cup;Nederland;5;1;0;1;c31;750000
+3;c31;FC Eindhoven;f2256;135;cup;Nederland;5;0;0;0;c10;0
+3;c7;sc Heerenveen;f2257;135;cup;Nederland;5;1;0;1;c25;750000
+3;c25;FC Emmen;f2257;135;cup;Nederland;5;0;0;0;c7;0
+3;c245;Santa Clara;f2258;135;cup;Portugal;5;1;0;0;c248;0
+3;c248;Rio Ave;f2258;135;cup;Portugal;5;0;0;1;c245;750000
+3;c258;Vizela;f2259;135;cup;Portugal;5;1;0;1;c251;750000
+3;c251;Nacional;f2259;135;cup;Portugal;5;0;0;0;c258;0
+3;c214;Westerlo;f2260;135;cup;België;5;1;0;1;c205;750000
+3;c205;Club Brugge;f2260;135;cup;België;5;0;0;0;c214;0
+3;c216;Zulte Waregem;f2261;135;cup;België;5;1;0;0;c206;0
+3;c206;Anderlecht;f2261;135;cup;België;5;0;0;1;c216;750000
+3;c35;Manchester City;f2262;143;euro;0;6;1;0;1;c34;11800000
+3;c34;Arsenal;f2262;143;euro;0;6;0;0;0;c35;6800000
+3;c239;Sporting CP;f2263;143;euro;1;6;1;0;1;c108;4484000
+3;c108;Real Sociedad;f2263;143;euro;1;6;0;0;0;c239;2584000
+3;c102;FC Barcelona;f2264;143;euro;2;6;1;0;1;c3;2242000
+3;c3;AZ;f2264;143;euro;2;6;0;0;0;c102;1292000
+3;c38;Aston Villa;f2265;150;cup;Engeland;6;1;0;1;c55;1080000
+3;c55;Burnley;f2265;150;cup;Engeland;6;0;0;0;c38;0
+3;c140;Napoli;f2266;150;cup;Italië;6;1;0;0;c139;0
+3;c139;Juventus;f2266;150;cup;Italië;6;0;0;1;c140;1080000
+3;c115;Espanyol;f2267;150;cup;Spanje;6;1;0;1;c102;1080000
+3;c102;FC Barcelona;f2267;150;cup;Spanje;6;0;0;0;c115;0
+3;c68;Bayern München;f2268;150;cup;Duitsland;6;1;0;0;c85;0
+3;c85;Paderborn;f2268;150;cup;Duitsland;6;0;0;1;c68;1080000
+3;c179;Nice;f2269;150;cup;Frankrijk;6;1;0;1;c186;1080000
+3;c186;Troyes;f2269;150;cup;Frankrijk;6;0;0;0;c179;0
+3;c10;FC Groningen;f2270;150;cup;Nederland;6;1;0;0;c7;0
+3;c7;sc Heerenveen;f2270;150;cup;Nederland;6;0;0;1;c10;1080000
+3;c258;Vizela;f2271;150;cup;Portugal;6;1;0;0;c248;0
+3;c248;Rio Ave;f2271;150;cup;Portugal;6;0;0;1;c258;1080000
+3;c214;Westerlo;f2272;150;cup;België;6;1;0;1;c206;1080000
+3;c206;Anderlecht;f2272;150;cup;België;6;0;0;0;c214;0
+4;c203;Caen;f1136;18;cup;Frankrijk;1;1;0;0;c196;0
+4;c196;Dijon;f1136;18;cup;Frankrijk;1;0;0;1;c203;30000
+4;c199;Grenoble;f1137;18;cup;Frankrijk;1;1;0;1;c192;30000
+4;c192;Rodez;f1137;18;cup;Frankrijk;1;0;0;0;c199;0
+4;c24;De Graafschap;f1364;18;cup;Nederland;1;1;0;0;c33;0
+4;c33;Helmond Sport;f1364;18;cup;Nederland;1;0;0;1;c24;30000
+4;c32;MVV Maastricht;f1365;18;cup;Nederland;1;1;0;0;c25;0
+4;c25;FC Emmen;f1365;18;cup;Nederland;1;0;0;1;c32;30000
+4;c235;Deinze;f1820;18;cup;België;1;1;0;0;c230;0
+4;c230;Virton;f1820;18;cup;België;1;0;0;1;c235;30000
+4;c233;Tubize;f1821;18;cup;België;1;1;0;0;c237;0
+4;c237;Roeselare;f1821;18;cup;België;1;0;0;1;c233;30000
+4;c67;Plymouth Argyle;f224;18;cup;Engeland;1;1;0;0;c53;0
+4;c53;Coventry City;f224;18;cup;Engeland;1;0;0;1;c67;30000
+4;c59;Norwich City;f225;18;cup;Engeland;1;1;0;1;c65;30000
+4;c65;Watford;f225;18;cup;Engeland;1;0;0;0;c59;0
+4;c264;Portimonense;f2264;18;cup;Portugal;1;1;0;0;c270;0
+4;c270;Amarante;f2264;18;cup;Portugal;1;0;0;1;c264;30000
+4;c162;Empoli;f452;18;cup;Italië;1;1;0;1;c167;30000
+4;c167;Bari;f452;18;cup;Italië;1;0;0;0;c162;0
+4;c159;Pisa;f453;18;cup;Italië;1;1;0;0;c161;0
+4;c161;Catanzaro;f453;18;cup;Italië;1;0;0;1;c159;30000
+4;c125;Real Oviedo;f680;18;cup;Spanje;1;1;0;1;c134;30000
+4;c134;Huesca;f680;18;cup;Spanje;1;0;0;0;c125;0
+4;c133;Mirandés;f681;18;cup;Spanje;1;1;0;1;c135;30000
+4;c135;Zaragoza;f681;18;cup;Spanje;1;0;0;0;c133;0
+4;c98;Dynamo Dresden;f908;18;cup;Duitsland;1;1;0;1;c101;30000
+4;c101;Preußen Münster;f908;18;cup;Duitsland;1;0;0;0;c98;0
+4;c94;Holstein Kiel;f909;18;cup;Duitsland;1;1;0;0;c100;0
+4;c100;Greuther Fürth;f909;18;cup;Duitsland;1;0;0;1;c94;30000
+4;c104;Atlético Madrid;f1824;37;euro;0;1;1;0;0;c5;4300000
+4;c5;N.E.C.;f1824;37;euro;0;1;0;0;1;c104;4850000
+4;c34;Arsenal;f1825;37;euro;0;1;1;0;1;c139;4850000
+4;c139;Juventus;f1825;37;euro;0;1;0;0;0;c34;4300000
+4;c239;Sporting CP;f1830;37;euro;0;1;1;0;0;c180;4300000
+4;c180;Toulouse;f1830;37;euro;0;1;0;0;1;c239;4850000
+4;c103;Real Madrid;f1831;37;euro;0;1;1;0;0;c48;4300000
+4;c48;Leeds United;f1831;37;euro;0;1;0;0;1;c103;4850000
+4;c108;Real Sociedad;f1836;37;euro;0;1;1;0;1;c142;4850000
+4;c142;Lazio;f1836;37;euro;0;1;0;0;0;c108;4300000
+4;c68;Bayern München;f1837;37;euro;0;1;1;0;0;c174;4300000
+4;c174;Lille;f1837;37;euro;0;1;0;0;1;c68;4850000
+4;c204;Union SG;f1842;37;euro;0;1;1;0;0;c72;4300000
+4;c72;VfB Stuttgart;f1842;37;euro;0;1;0;0;1;c204;4850000
+4;c39;Manchester United;f1843;37;euro;0;1;1;0;1;c1;4850000
+4;c1;Feyenoord;f1843;37;euro;0;1;0;0;0;c39;4300000
+4;c179;Nice;f1848;37;euro;1;1;1;0;0;c115;1634000
+4;c115;Espanyol;f1848;37;euro;1;1;0;0;1;c179;1843000
+4;c7;sc Heerenveen;f1849;37;euro;1;1;1;0;0;c85;1634000
+4;c85;Paderborn;f1849;37;euro;1;1;0;0;1;c7;1843000
+4;c38;Aston Villa;f1854;37;euro;1;1;1;0;0;c214;1634000
+4;c214;Westerlo;f1854;37;euro;1;1;0;0;1;c38;1843000
+4;c144;Bologna;f1855;37;euro;1;1;1;0;1;c248;1843000
+4;c248;Rio Ave;f1855;37;euro;1;1;0;0;0;c144;1634000
+4;c37;Chelsea;f1860;37;euro;2;1;1;0;1;c143;922000
+4;c143;Atalanta;f1860;37;euro;2;1;0;0;0;c37;817000
+4;c69;Borussia Dortmund;f1861;37;euro;2;1;1;0;0;c238;817000
+4;c238;Benfica;f1861;37;euro;2;1;0;0;1;c69;922000
+4;c173;Lyon;f1866;37;euro;2;1;1;0;1;c213;922000
+4;c213;Mechelen;f1866;37;euro;2;1;0;0;0;c173;817000
+4;c114;Osasuna;f1867;37;euro;2;1;1;0;1;c3;922000
+4;c3;AZ;f1867;37;euro;2;1;0;0;0;c114;817000
+4;c45;Everton;f2265;51;cup;Engeland;2;1;0;0;c36;0
+4;c36;Liverpool;f2265;51;cup;Engeland;2;0;0;1;c45;120000
+4;c55;Burnley;f2266;51;cup;Engeland;2;1;0;1;c56;120000
+4;c56;Middlesbrough;f2266;51;cup;Engeland;2;0;0;0;c55;0
+4;c60;Stoke City;f2267;51;cup;Engeland;2;1;0;1;c63;120000
+4;c63;Bristol City;f2267;51;cup;Engeland;2;0;0;0;c60;0
+4;c61;Portsmouth;f2268;51;cup;Engeland;2;1;0;0;c64;0
+4;c64;Derby County;f2268;51;cup;Engeland;2;0;0;1;c61;120000
+4;c47;Nottingham Forest;f2269;51;cup;Engeland;2;1;0;1;c59;120000
+4;c59;Norwich City;f2269;51;cup;Engeland;2;0;0;0;c47;0
+4;c38;Aston Villa;f2270;51;cup;Engeland;2;1;0;0;c53;0
+4;c53;Coventry City;f2270;51;cup;Engeland;2;0;0;1;c38;120000
+4;c44;Brentford;f2271;51;cup;Engeland;2;1;0;0;c35;0
+4;c35;Manchester City;f2271;51;cup;Engeland;2;0;0;1;c44;120000
+4;c49;Fulham;f2272;51;cup;Engeland;2;1;0;0;c37;0
+4;c37;Chelsea;f2272;51;cup;Engeland;2;0;0;1;c49;120000
+4;c66;Oxford United;f2273;51;cup;Engeland;2;1;0;0;c62;0
+4;c62;Leicester City;f2273;51;cup;Engeland;2;0;0;1;c66;120000
+4;c39;Manchester United;f2274;51;cup;Engeland;2;1;0;1;c52;120000
+4;c52;Sunderland;f2274;51;cup;Engeland;2;0;0;0;c39;0
+4;c46;Crystal Palace;f2275;51;cup;Engeland;2;1;0;0;c34;0
+4;c34;Arsenal;f2275;51;cup;Engeland;2;0;0;1;c46;120000
+4;c51;Wolves;f2276;51;cup;Engeland;2;1;0;1;c50;120000
+4;c50;West Ham;f2276;51;cup;Engeland;2;0;0;0;c51;0
+4;c54;Southampton;f2277;51;cup;Engeland;2;1;0;1;c57;120000
+4;c57;West Brom;f2277;51;cup;Engeland;2;0;0;0;c54;0
+4;c40;Tottenham;f2278;51;cup;Engeland;2;1;0;0;c41;0
+4;c41;Newcastle United;f2278;51;cup;Engeland;2;0;0;1;c40;120000
+4;c48;Leeds United;f2279;51;cup;Engeland;2;1;0;0;c43;0
+4;c43;Bournemouth;f2279;51;cup;Engeland;2;0;0;1;c48;120000
+4;c42;Brighton;f2280;51;cup;Engeland;2;1;0;1;c58;120000
+4;c58;Sheffield United;f2280;51;cup;Engeland;2;0;0;0;c42;0
+4;c143;Atalanta;f2281;51;cup;Italië;2;1;0;1;c148;120000
+4;c148;Udinese;f2281;51;cup;Italië;2;0;0;0;c143;0
+4;c156;Palermo;f2282;51;cup;Italië;2;1;0;1;c153;120000
+4;c153;Lecce;f2282;51;cup;Italië;2;0;0;0;c156;0
+4;c150;Frosinone;f2283;51;cup;Italië;2;1;0;0;c136;0
+4;c136;Inter;f2283;51;cup;Italië;2;0;0;1;c150;120000
+4;c137;Roma;f2284;51;cup;Italië;2;1;0;0;c158;0
+4;c158;Verona;f2284;51;cup;Italië;2;0;0;1;c137;120000
+4;c164;Juve Stabia;f2285;51;cup;Italië;2;1;0;0;c140;0
+4;c140;Napoli;f2285;51;cup;Italië;2;0;0;1;c164;120000
+4;c161;Catanzaro;f2286;51;cup;Italië;2;1;0;0;c160;0
+4;c160;Modena;f2286;51;cup;Italië;2;0;0;1;c161;120000
+4;c145;Fiorentina;f2287;51;cup;Italië;2;1;0;0;c151;0
+4;c151;Parma;f2287;51;cup;Italië;2;0;0;1;c145;120000
+4;c154;Venezia;f2288;51;cup;Italië;2;1;0;1;c157;120000
+4;c157;Cremonese;f2288;51;cup;Italië;2;0;0;0;c154;0
+4;c169;Brescia;f2289;51;cup;Italië;2;1;0;0;c152;0
+4;c152;Sassuolo;f2289;51;cup;Italië;2;0;0;1;c169;120000
+4;c149;Cagliari;f2290;51;cup;Italië;2;1;0;1;c168;120000
+4;c168;Carrarese;f2290;51;cup;Italië;2;0;0;0;c149;0
+4;c138;AC Milan;f2291;51;cup;Italië;2;1;0;1;c166;120000
+4;c166;Sampdoria;f2291;51;cup;Italië;2;0;0;0;c138;0
+4;c141;Como;f2292;51;cup;Italië;2;1;0;0;c146;0
+4;c146;Torino;f2292;51;cup;Italië;2;0;0;1;c141;120000
+4;c155;Monza;f2293;51;cup;Italië;2;1;0;1;c162;120000
+4;c162;Empoli;f2293;51;cup;Italië;2;0;0;0;c155;0
+4;c144;Bologna;f2294;51;cup;Italië;2;1;0;1;c142;120000
+4;c142;Lazio;f2294;51;cup;Italië;2;0;0;0;c144;0
+4;c163;Cesena;f2295;51;cup;Italië;2;1;0;0;c147;0
+4;c147;Genoa;f2295;51;cup;Italië;2;0;0;1;c163;120000
+4;c139;Juventus;f2296;51;cup;Italië;2;1;0;0;c165;0
+4;c165;Spezia;f2296;51;cup;Italië;2;0;0;1;c139;120000
+4;c113;Alavés;f2297;51;cup;Spanje;2;1;0;0;c105;0
+4;c105;Real Betis;f2297;51;cup;Spanje;2;0;0;1;c113;120000
+4;c115;Espanyol;f2298;51;cup;Spanje;2;1;0;1;c110;120000
+4;c110;Celta Vigo;f2298;51;cup;Spanje;2;0;0;0;c115;0
+4;c133;Mirandés;f2299;51;cup;Spanje;2;1;0;0;c126;0
+4;c126;Granada;f2299;51;cup;Spanje;2;0;0;1;c133;120000
+4;c132;Tenerife;f2300;51;cup;Spanje;2;1;0;1;c106;120000
+4;c106;Villarreal;f2300;51;cup;Spanje;2;0;0;0;c132;0
+4;c130;Valladolid;f2301;51;cup;Spanje;2;1;0;0;c121;0
+4;c121;Almería;f2301;51;cup;Spanje;2;0;0;1;c130;120000
+4;c109;Valencia;f2302;51;cup;Spanje;2;1;0;1;c123;120000
+4;c123;Las Palmas;f2302;51;cup;Spanje;2;0;0;0;c109;0
+4;c117;Girona;f2303;51;cup;Spanje;2;1;0;0;c103;0
+4;c103;Real Madrid;f2303;51;cup;Spanje;2;0;0;1;c117;120000
+4;c129;Sporting Gijón;f2304;51;cup;Spanje;2;1;0;0;c116;0
+4;c116;Mallorca;f2304;51;cup;Spanje;2;0;0;1;c129;120000
+4;c102;FC Barcelona;f2305;51;cup;Spanje;2;1;0;1;c120;120000
+4;c120;Getafe;f2305;51;cup;Spanje;2;0;0;0;c102;0
+4;c107;Athletic Bilbao;f2306;51;cup;Spanje;2;1;0;1;c122;120000
+4;c122;Racing Santander;f2306;51;cup;Spanje;2;0;0;0;c107;0
+4;c104;Atlético Madrid;f2307;51;cup;Spanje;2;1;0;1;c128;120000
+4;c128;Leganés;f2307;51;cup;Spanje;2;0;0;0;c104;0
+4;c119;Elche;f2308;51;cup;Spanje;2;1;0;0;c108;0
+4;c108;Real Sociedad;f2308;51;cup;Spanje;2;0;0;1;c119;120000
+4;c114;Osasuna;f2309;51;cup;Spanje;2;1;0;1;c118;120000
+4;c118;Levante;f2309;51;cup;Spanje;2;0;0;0;c114;0
+4;c131;Cádiz;f2310;51;cup;Spanje;2;1;0;0;c125;0
+4;c125;Real Oviedo;f2310;51;cup;Spanje;2;0;0;1;c131;120000
+4;c112;Sevilla;f2311;51;cup;Spanje;2;1;0;1;c127;120000
+4;c127;Málaga;f2311;51;cup;Spanje;2;0;0;0;c112;0
+4;c111;Rayo Vallecano;f2312;51;cup;Spanje;2;1;0;0;c124;0
+4;c124;Eibar;f2312;51;cup;Spanje;2;0;0;1;c111;120000
+4;c80;Wolfsburg;f2313;51;cup;Duitsland;2;1;0;1;c83;120000
+4;c83;Hamburger SV;f2313;51;cup;Duitsland;2;0;0;0;c80;0
+4;c90;Hannover 96;f2314;51;cup;Duitsland;2;1;0;1;c70;120000
+4;c70;Bayer Leverkusen;f2314;51;cup;Duitsland;2;0;0;0;c90;0
+4;c93;Darmstadt;f2315;51;cup;Duitsland;2;1;0;1;c96;120000
+4;c96;Karlsruher SC;f2315;51;cup;Duitsland;2;0;0;0;c93;0
+4;c89;St. Pauli;f2316;51;cup;Duitsland;2;1;0;1;c85;120000
+4;c85;Paderborn;f2316;51;cup;Duitsland;2;0;0;0;c89;0
+4;c77;Mainz 05;f2317;51;cup;Duitsland;2;1;0;1;c99;120000
+4;c99;Fortuna Düsseldorf;f2317;51;cup;Duitsland;2;0;0;0;c77;0
+4;c84;Hertha BSC;f2318;51;cup;Duitsland;2;1;0;1;c100;120000
+4;c100;Greuther Fürth;f2318;51;cup;Duitsland;2;0;0;0;c84;0
+4;c78;Borussia Mönchengladbach;f2319;51;cup;Duitsland;2;1;0;0;c81;0
+4;c81;Union Berlin;f2319;51;cup;Duitsland;2;0;0;1;c78;120000
+4;c87;Schalke 04;f2320;51;cup;Duitsland;2;1;0;0;c74;0
+4;c74;Eintracht Frankfurt;f2320;51;cup;Duitsland;2;0;0;1;c87;120000
+4;c98;Dynamo Dresden;f2321;51;cup;Duitsland;2;1;0;0;c68;0
+4;c68;Bayern München;f2321;51;cup;Duitsland;2;0;0;1;c98;120000
+4;c97;Arminia Bielefeld;f2322;51;cup;Duitsland;2;1;0;1;c92;120000
+4;c92;Bochum;f2322;51;cup;Duitsland;2;0;0;0;c97;0
+4;c82;1. FC Köln;f2323;51;cup;Duitsland;2;1;0;1;c95;120000
+4;c95;Magdeburg;f2323;51;cup;Duitsland;2;0;0;0;c82;0
+4;c88;Kaiserslautern;f2324;51;cup;Duitsland;2;1;0;1;c75;120000
+4;c75;Hoffenheim;f2324;51;cup;Duitsland;2;0;0;0;c88;0
+4;c69;Borussia Dortmund;f2325;51;cup;Duitsland;2;1;0;0;c72;0
+4;c72;VfB Stuttgart;f2325;51;cup;Duitsland;2;0;0;1;c69;120000
+4;c76;Werder Bremen;f2326;51;cup;Duitsland;2;1;0;1;c71;120000
+4;c71;RB Leipzig;f2326;51;cup;Duitsland;2;0;0;0;c76;0
+4;c73;Freiburg;f2327;51;cup;Duitsland;2;1;0;1;c86;120000
+4;c86;Elversberg;f2327;51;cup;Duitsland;2;0;0;0;c73;0
+4;c91;Nürnberg;f2328;51;cup;Duitsland;2;1;0;0;c79;0
+4;c79;Augsburg;f2328;51;cup;Duitsland;2;0;0;1;c91;120000
+4;c189;Montpellier;f2329;51;cup;Frankrijk;2;1;0;0;c193;0
+4;c193;Dunkerque;f2329;51;cup;Frankrijk;2;0;0;1;c189;120000
+4;c190;Metz;f2330;51;cup;Frankrijk;2;1;0;0;c180;0
+4;c180;Toulouse;f2330;51;cup;Frankrijk;2;0;0;1;c190;120000
+4;c194;Bordeaux;f2331;51;cup;Frankrijk;2;1;0;1;c201;120000
+4;c201;Amiens;f2331;51;cup;Frankrijk;2;0;0;0;c194;0
+4;c177;Strasbourg;f2332;51;cup;Frankrijk;2;1;0;1;c175;120000
+4;c175;Lens;f2332;51;cup;Frankrijk;2;0;0;0;c177;0
+4;c184;Reims;f2333;51;cup;Frankrijk;2;1;0;1;c195;120000
+4;c195;Guingamp;f2333;51;cup;Frankrijk;2;0;0;0;c184;0
+4;c179;Nice;f2334;51;cup;Frankrijk;2;1;0;0;c196;0
+4;c196;Dijon;f2334;51;cup;Frankrijk;2;0;0;1;c179;120000
+4;c182;Lorient;f2335;51;cup;Frankrijk;2;1;0;0;c183;0
+4;c183;Auxerre;f2335;51;cup;Frankrijk;2;0;0;1;c182;120000
+4;c171;Marseille;f2336;51;cup;Frankrijk;2;1;0;0;c202;0
+4;c202;Bastia;f2336;51;cup;Frankrijk;2;0;0;1;c171;120000
+4;c173;Lyon;f2337;51;cup;Frankrijk;2;1;0;1;c172;120000
+4;c172;Monaco;f2337;51;cup;Frankrijk;2;0;0;0;c173;0
+4;c178;Brest;f2338;51;cup;Frankrijk;2;1;0;0;c186;0
+4;c186;Troyes;f2338;51;cup;Frankrijk;2;0;0;1;c178;120000
+4;c197;Pau;f2339;51;cup;Frankrijk;2;1;0;0;c176;0
+4;c176;Rennes;f2339;51;cup;Frankrijk;2;0;0;1;c197;120000
+4;c181;Paris FC;f2340;51;cup;Frankrijk;2;1;0;1;c200;120000
+4;c200;Laval;f2340;51;cup;Frankrijk;2;0;0;0;c181;0
+4;c199;Grenoble;f2341;51;cup;Frankrijk;2;1;0;0;c170;0
+4;c170;Paris Saint-Germain;f2341;51;cup;Frankrijk;2;0;0;1;c199;120000
+4;c198;Clermont;f2342;51;cup;Frankrijk;2;1;0;0;c187;0
+4;c187;Nantes;f2342;51;cup;Frankrijk;2;0;0;1;c198;120000
+4;c191;Annecy;f2343;51;cup;Frankrijk;2;1;0;1;c188;120000
+4;c188;Le Havre;f2343;51;cup;Frankrijk;2;0;0;0;c191;0
+4;c174;Lille;f2344;51;cup;Frankrijk;2;1;0;1;c185;120000
+4;c185;Saint-Étienne;f2344;51;cup;Frankrijk;2;0;0;0;c174;0
+4;c14;Excelsior;f2345;51;cup;Nederland;2;1;0;0;c16;0
+4;c16;ADO Den Haag;f2345;51;cup;Nederland;2;0;0;1;c14;120000
+4;c28;VVV-Venlo;f2346;51;cup;Nederland;2;1;0;0;c23;0
+4;c23;Roda JC Kerkrade;f2346;51;cup;Nederland;2;0;0;1;c28;120000
+4;c33;Helmond Sport;f2347;51;cup;Nederland;2;1;0;0;c11;0
+4;c11;Fortuna Sittard;f2347;51;cup;Nederland;2;0;0;1;c33;120000
+4;c9;Sparta Rotterdam;f2348;51;cup;Nederland;2;1;0;0;c0;0
+4;c0;PSV;f2348;51;cup;Nederland;2;0;0;1;c9;120000
+4;c12;PEC Zwolle;f2349;51;cup;Nederland;2;1;0;1;c8;120000
+4;c8;Go Ahead Eagles;f2349;51;cup;Nederland;2;0;0;0;c12;0
+4;c13;Heracles Almelo;f2350;51;cup;Nederland;2;1;0;1;c30;120000
+4;c30;TOP Oss;f2350;51;cup;Nederland;2;0;0;0;c13;0
+4;c3;AZ;f2351;51;cup;Nederland;2;1;0;1;c20;120000
+4;c20;Almere City;f2351;51;cup;Nederland;2;0;0;0;c3;0
+4;c6;FC Utrecht;f2352;51;cup;Nederland;2;1;0;1;c15;120000
+4;c15;SC Cambuur;f2352;51;cup;Nederland;2;0;0;0;c6;0
+4;c29;FC Dordrecht;f2353;51;cup;Nederland;2;1;0;0;c17;0
+4;c17;NAC Breda;f2353;51;cup;Nederland;2;0;0;1;c29;120000
+4;c2;Ajax;f2354;51;cup;Nederland;2;1;0;1;c19;120000
+4;c19;FC Volendam;f2354;51;cup;Nederland;2;0;0;0;c2;0
+4;c10;FC Groningen;f2355;51;cup;Nederland;2;1;0;0;c1;0
+4;c1;Feyenoord;f2355;51;cup;Nederland;2;0;0;1;c10;120000
+4;c25;FC Emmen;f2356;51;cup;Nederland;2;1;0;0;c4;0
+4;c4;FC Twente;f2356;51;cup;Nederland;2;0;0;1;c25;120000
+4;c21;RKC Waalwijk;f2357;51;cup;Nederland;2;1;0;1;c26;120000
+4;c26;Vitesse;f2357;51;cup;Nederland;2;0;0;0;c21;0
+4;c31;FC Eindhoven;f2358;51;cup;Nederland;2;1;0;1;c18;120000
+4;c18;Telstar;f2358;51;cup;Nederland;2;0;0;0;c31;0
+4;c7;sc Heerenveen;f2359;51;cup;Nederland;2;1;0;1;c22;120000
+4;c22;Willem II;f2359;51;cup;Nederland;2;0;0;0;c7;0
+4;c27;FC Den Bosch;f2360;51;cup;Nederland;2;1;0;0;c5;0
+4;c5;N.E.C.;f2360;51;cup;Nederland;2;0;0;1;c27;120000
+4;c239;Sporting CP;f2361;51;cup;Portugal;2;1;0;0;c257;0
+4;c257;Farense;f2361;51;cup;Portugal;2;0;0;1;c239;120000
+4;c262;Felgueiras;f2362;51;cup;Portugal;2;1;0;0;c253;0
+4;c253;Académico Viseu;f2362;51;cup;Portugal;2;0;0;1;c262;120000
+4;c254;Marítimo;f2363;51;cup;Portugal;2;1;0;0;c258;0
+4;c258;Vizela;f2363;51;cup;Portugal;2;0;0;1;c254;120000
+4;c242;Famalicão;f2364;51;cup;Portugal;2;1;0;1;c245;120000
+4;c245;Santa Clara;f2364;51;cup;Portugal;2;0;0;0;c242;0
+4;c243;Vitória SC;f2365;51;cup;Portugal;2;1;0;0;c244;0
+4;c244;Gil Vicente;f2365;51;cup;Portugal;2;0;0;1;c243;120000
+4;c270;Amarante;f2366;51;cup;Portugal;2;1;0;0;c269;0
+4;c269;Oliveirense;f2366;51;cup;Portugal;2;0;0;1;c270;120000
+4;c248;Rio Ave;f2367;51;cup;Portugal;2;1;0;1;c260;120000
+4;c260;Chaves;f2367;51;cup;Portugal;2;0;0;0;c248;0
+4;c265;Paços de Ferreira;f2368;51;cup;Portugal;2;1;0;1;c255;120000
+4;c255;Leiria;f2368;51;cup;Portugal;2;0;0;0;c265;0
+4;c247;Arouca;f2369;51;cup;Portugal;2;1;0;1;c249;120000
+4;c249;Estoril;f2369;51;cup;Portugal;2;0;0;0;c247;0
+4;c251;Nacional;f2370;51;cup;Portugal;2;1;0;1;c261;120000
+4;c261;Leixões;f2370;51;cup;Portugal;2;0;0;0;c251;0
+4;c250;Casa Pia;f2371;51;cup;Portugal;2;1;0;0;c241;0
+4;c241;Braga;f2371;51;cup;Portugal;2;0;0;1;c250;120000
+4;c240;Porto;f2372;51;cup;Portugal;2;1;0;1;c267;120000
+4;c267;Belenenses;f2372;51;cup;Portugal;2;0;0;0;c240;0
+4;c259;Penafiel;f2373;51;cup;Portugal;2;1;0;1;c256;120000
+4;c256;Torreense;f2373;51;cup;Portugal;2;0;0;0;c259;0
+4;c246;Moreirense;f2374;51;cup;Portugal;2;1;0;0;c268;0
+4;c268;Mafra;f2374;51;cup;Portugal;2;0;0;1;c246;120000
+4;c252;Tondela;f2375;51;cup;Portugal;2;1;0;0;c238;0
+4;c238;Benfica;f2375;51;cup;Portugal;2;0;0;1;c252;120000
+4;c263;Académica;f2376;51;cup;Portugal;2;1;0;0;c266;0
+4;c266;Feirense;f2376;51;cup;Portugal;2;0;0;1;c263;120000
+4;c232;Heist;f2377;51;cup;België;2;1;0;0;c222;0
+4;c222;Lommel;f2377;51;cup;België;2;0;0;1;c232;120000
+4;c215;Cercle Brugge;f2378;51;cup;België;2;1;0;0;c229;0
+4;c229;Lokeren;f2378;51;cup;België;2;0;0;1;c215;120000
+4;c225;Patro Eisden;f2379;51;cup;België;2;1;0;0;c227;0
+4;c227;Lierse;f2379;51;cup;België;2;0;0;1;c225;120000
+4;c210;Sint-Truiden;f2380;51;cup;België;2;1;0;0;c224;0
+4;c224;RWDM;f2380;51;cup;België;2;0;0;1;c210;120000
+4;c212;Standard;f2381;51;cup;België;2;1;0;1;c207;120000
+4;c207;Genk;f2381;51;cup;België;2;0;0;0;c212;0
+4;c205;Club Brugge;f2382;51;cup;België;2;1;0;1;c217;120000
+4;c217;OH Leuven;f2382;51;cup;België;2;0;0;0;c205;0
+4;c231;Seraing;f2383;51;cup;België;2;1;0;1;c234;120000
+4;c234;Knokke;f2383;51;cup;België;2;0;0;0;c231;0
+4;c218;Beveren;f2384;51;cup;België;2;1;0;1;c228;120000
+4;c228;Francs Borains;f2384;51;cup;België;2;0;0;0;c218;0
+4;c221;Kortrijk;f2385;51;cup;België;2;1;0;0;c204;0
+4;c204;Union SG;f2385;51;cup;België;2;0;0;1;c221;120000
+4;c237;Roeselare;f2386;51;cup;België;2;1;0;0;c208;0
+4;c208;Gent;f2386;51;cup;België;2;0;0;1;c237;120000
+4;c236;Oostende;f2387;51;cup;België;2;1;0;0;c211;0
+4;c211;Antwerp;f2387;51;cup;België;2;0;0;1;c236;120000
+4;c216;Zulte Waregem;f2388;51;cup;België;2;1;0;1;c209;120000
+4;c209;Charleroi;f2388;51;cup;België;2;0;0;0;c216;0
+4;c230;Virton;f2389;51;cup;België;2;1;0;0;c213;0
+4;c213;Mechelen;f2389;51;cup;België;2;0;0;1;c230;120000
+4;c219;Beerschot;f2390;51;cup;België;2;1;0;0;c226;0
+4;c226;Eupen;f2390;51;cup;België;2;0;0;1;c219;120000
+4;c220;La Louvière;f2391;51;cup;België;2;1;0;0;c223;0
+4;c223;Dender;f2391;51;cup;België;2;0;0;1;c220;120000
+4;c214;Westerlo;f2392;51;cup;België;2;1;0;0;c206;0
+4;c206;Anderlecht;f2392;51;cup;België;2;0;0;1;c214;120000
+4;c5;N.E.C.;f1826;65;euro;0;2;1;0;0;c139;0
+4;c139;Juventus;f1826;65;euro;0;2;0;0;1;c5;550000
+4;c104;Atlético Madrid;f1827;65;euro;0;2;1;0;0;c34;0
+4;c34;Arsenal;f1827;65;euro;0;2;0;0;1;c104;550000
+4;c180;Toulouse;f1832;65;euro;0;2;1;0;1;c48;550000
+4;c48;Leeds United;f1832;65;euro;0;2;0;0;0;c180;0
+4;c239;Sporting CP;f1833;65;euro;0;2;1;0;0;c103;180000
+4;c103;Real Madrid;f1833;65;euro;0;2;0;0;0;c239;180000
+4;c142;Lazio;f1838;65;euro;0;2;1;0;1;c174;550000
+4;c174;Lille;f1838;65;euro;0;2;0;0;0;c142;0
+4;c108;Real Sociedad;f1839;65;euro;0;2;1;0;0;c68;0
+4;c68;Bayern München;f1839;65;euro;0;2;0;0;1;c108;550000
+4;c72;VfB Stuttgart;f1844;65;euro;0;2;1;0;0;c1;0
+4;c1;Feyenoord;f1844;65;euro;0;2;0;0;1;c72;550000
+4;c204;Union SG;f1845;65;euro;0;2;1;0;0;c39;0
+4;c39;Manchester United;f1845;65;euro;0;2;0;0;1;c204;550000
+4;c115;Espanyol;f1850;65;euro;1;2;1;0;1;c85;209000
+4;c85;Paderborn;f1850;65;euro;1;2;0;0;0;c115;0
+4;c179;Nice;f1851;65;euro;1;2;1;0;0;c7;0
+4;c7;sc Heerenveen;f1851;65;euro;1;2;0;0;1;c179;209000
+4;c214;Westerlo;f1856;65;euro;1;2;1;0;1;c248;209000
+4;c248;Rio Ave;f1856;65;euro;1;2;0;0;0;c214;0
+4;c38;Aston Villa;f1857;65;euro;1;2;1;0;1;c144;209000
+4;c144;Bologna;f1857;65;euro;1;2;0;0;0;c38;0
+4;c143;Atalanta;f1862;65;euro;2;2;1;0;0;c238;0
+4;c238;Benfica;f1862;65;euro;2;2;0;0;1;c143;105000
+4;c37;Chelsea;f1863;65;euro;2;2;1;0;1;c69;105000
+4;c69;Borussia Dortmund;f1863;65;euro;2;2;0;0;0;c37;0
+4;c213;Mechelen;f1868;65;euro;2;2;1;0;0;c3;34000
+4;c3;AZ;f1868;65;euro;2;2;0;0;0;c213;34000
+4;c173;Lyon;f1869;65;euro;2;2;1;0;0;c114;0
+4;c114;Osasuna;f1869;65;euro;2;2;0;0;1;c173;105000
+4;c60;Stoke City;f2393;79;cup;Engeland;3;1;0;1;c36;270000
+4;c36;Liverpool;f2393;79;cup;Engeland;3;0;0;0;c60;0
+4;c47;Nottingham Forest;f2394;79;cup;Engeland;3;1;0;1;c51;270000
+4;c51;Wolves;f2394;79;cup;Engeland;3;0;0;0;c47;0
+4;c41;Newcastle United;f2395;79;cup;Engeland;3;1;0;0;c62;0
+4;c62;Leicester City;f2395;79;cup;Engeland;3;0;0;1;c41;270000
+4;c37;Chelsea;f2396;79;cup;Engeland;3;1;0;1;c55;270000
+4;c55;Burnley;f2396;79;cup;Engeland;3;0;0;0;c37;0
+4;c39;Manchester United;f2397;79;cup;Engeland;3;1;0;0;c35;0
+4;c35;Manchester City;f2397;79;cup;Engeland;3;0;0;1;c39;270000
+4;c53;Coventry City;f2398;79;cup;Engeland;3;1;0;1;c64;270000
+4;c64;Derby County;f2398;79;cup;Engeland;3;0;0;0;c53;0
+4;c43;Bournemouth;f2399;79;cup;Engeland;3;1;0;1;c34;270000
+4;c34;Arsenal;f2399;79;cup;Engeland;3;0;0;0;c43;0
+4;c54;Southampton;f2400;79;cup;Engeland;3;1;0;0;c42;0
+4;c42;Brighton;f2400;79;cup;Engeland;3;0;0;1;c54;270000
+4;c165;Spezia;f2401;79;cup;Italië;3;1;0;1;c146;270000
+4;c146;Torino;f2401;79;cup;Italië;3;0;0;0;c165;0
+4;c149;Cagliari;f2402;79;cup;Italië;3;1;0;0;c138;0
+4;c138;AC Milan;f2402;79;cup;Italië;3;0;0;1;c149;270000
+4;c160;Modena;f2403;79;cup;Italië;3;1;0;0;c144;0
+4;c144;Bologna;f2403;79;cup;Italië;3;0;0;1;c160;270000
+4;c136;Inter;f2404;79;cup;Italië;3;1;0;0;c151;0
+4;c151;Parma;f2404;79;cup;Italië;3;0;0;1;c136;270000
+4;c158;Verona;f2405;79;cup;Italië;3;1;0;0;c156;0
+4;c156;Palermo;f2405;79;cup;Italië;3;0;0;1;c158;270000
+4;c155;Monza;f2406;79;cup;Italië;3;1;0;0;c152;0
+4;c152;Sassuolo;f2406;79;cup;Italië;3;0;0;1;c155;270000
+4;c147;Genoa;f2407;79;cup;Italië;3;1;0;1;c143;270000
+4;c143;Atalanta;f2407;79;cup;Italië;3;0;0;0;c147;0
+4;c140;Napoli;f2408;79;cup;Italië;3;1;0;1;c154;270000
+4;c154;Venezia;f2408;79;cup;Italië;3;0;0;0;c140;0
+4;c126;Granada;f2409;79;cup;Spanje;3;1;0;0;c108;0
+4;c108;Real Sociedad;f2409;79;cup;Spanje;3;0;0;1;c126;270000
+4;c102;FC Barcelona;f2410;79;cup;Spanje;3;1;0;0;c103;0
+4;c103;Real Madrid;f2410;79;cup;Spanje;3;0;0;1;c102;270000
+4;c104;Atlético Madrid;f2411;79;cup;Spanje;3;1;0;1;c105;270000
+4;c105;Real Betis;f2411;79;cup;Spanje;3;0;0;0;c104;0
+4;c121;Almería;f2412;79;cup;Spanje;3;1;0;1;c125;270000
+4;c125;Real Oviedo;f2412;79;cup;Spanje;3;0;0;0;c121;0
+4;c115;Espanyol;f2413;79;cup;Spanje;3;1;0;1;c132;270000
+4;c132;Tenerife;f2413;79;cup;Spanje;3;0;0;0;c115;0
+4;c116;Mallorca;f2414;79;cup;Spanje;3;1;0;0;c112;0
+4;c112;Sevilla;f2414;79;cup;Spanje;3;0;0;1;c116;270000
+4;c114;Osasuna;f2415;79;cup;Spanje;3;1;0;1;c109;270000
+4;c109;Valencia;f2415;79;cup;Spanje;3;0;0;0;c114;0
+4;c107;Athletic Bilbao;f2416;79;cup;Spanje;3;1;0;1;c124;270000
+4;c124;Eibar;f2416;79;cup;Spanje;3;0;0;0;c107;0
+4;c76;Werder Bremen;f2417;79;cup;Duitsland;3;1;0;1;c80;270000
+4;c80;Wolfsburg;f2417;79;cup;Duitsland;3;0;0;0;c76;0
+4;c82;1. FC Köln;f2418;79;cup;Duitsland;3;1;0;0;c97;0
+4;c97;Arminia Bielefeld;f2418;79;cup;Duitsland;3;0;0;1;c82;270000
+4;c72;VfB Stuttgart;f2419;79;cup;Duitsland;3;1;0;0;c74;0
+4;c74;Eintracht Frankfurt;f2419;79;cup;Duitsland;3;0;0;1;c72;270000
+4;c88;Kaiserslautern;f2420;79;cup;Duitsland;3;1;0;0;c81;0
+4;c81;Union Berlin;f2420;79;cup;Duitsland;3;0;0;1;c88;270000
+4;c68;Bayern München;f2421;79;cup;Duitsland;3;1;0;0;c79;0
+4;c79;Augsburg;f2421;79;cup;Duitsland;3;0;0;1;c68;270000
+4;c73;Freiburg;f2422;79;cup;Duitsland;3;1;0;1;c89;270000
+4;c89;St. Pauli;f2422;79;cup;Duitsland;3;0;0;0;c73;0
+4;c84;Hertha BSC;f2423;79;cup;Duitsland;3;1;0;0;c77;0
+4;c77;Mainz 05;f2423;79;cup;Duitsland;3;0;0;1;c84;270000
+4;c93;Darmstadt;f2424;79;cup;Duitsland;3;1;0;0;c90;0
+4;c90;Hannover 96;f2424;79;cup;Duitsland;3;0;0;1;c93;270000
+4;c174;Lille;f2425;79;cup;Frankrijk;3;1;0;1;c180;270000
+4;c180;Toulouse;f2425;79;cup;Frankrijk;3;0;0;0;c174;0
+4;c173;Lyon;f2426;79;cup;Frankrijk;3;1;0;1;c181;270000
+4;c181;Paris FC;f2426;79;cup;Frankrijk;3;0;0;0;c173;0
+4;c177;Strasbourg;f2427;79;cup;Frankrijk;3;1;0;0;c176;0
+4;c176;Rennes;f2427;79;cup;Frankrijk;3;0;0;1;c177;270000
+4;c170;Paris Saint-Germain;f2428;79;cup;Frankrijk;3;1;0;1;c194;270000
+4;c194;Bordeaux;f2428;79;cup;Frankrijk;3;0;0;0;c170;0
+4;c187;Nantes;f2429;79;cup;Frankrijk;3;1;0;1;c186;270000
+4;c186;Troyes;f2429;79;cup;Frankrijk;3;0;0;0;c187;0
+4;c184;Reims;f2430;79;cup;Frankrijk;3;1;0;1;c202;270000
+4;c202;Bastia;f2430;79;cup;Frankrijk;3;0;0;0;c184;0
+4;c196;Dijon;f2431;79;cup;Frankrijk;3;1;0;1;c191;270000
+4;c191;Annecy;f2431;79;cup;Frankrijk;3;0;0;0;c196;0
+4;c183;Auxerre;f2432;79;cup;Frankrijk;3;1;0;1;c193;270000
+4;c193;Dunkerque;f2432;79;cup;Frankrijk;3;0;0;0;c183;0
+4;c11;Fortuna Sittard;f2433;79;cup;Nederland;3;1;0;1;c21;270000
+4;c21;RKC Waalwijk;f2433;79;cup;Nederland;3;0;0;0;c11;0
+4;c13;Heracles Almelo;f2434;79;cup;Nederland;3;1;0;1;c0;270000
+4;c0;PSV;f2434;79;cup;Nederland;3;0;0;0;c13;0
+4;c5;N.E.C.;f2435;79;cup;Nederland;3;1;0;1;c6;270000
+4;c6;FC Utrecht;f2435;79;cup;Nederland;3;0;0;0;c5;0
+4;c23;Roda JC Kerkrade;f2436;79;cup;Nederland;3;1;0;0;c16;0
+4;c16;ADO Den Haag;f2436;79;cup;Nederland;3;0;0;1;c23;270000
+4;c2;Ajax;f2437;79;cup;Nederland;3;1;0;1;c1;270000
+4;c1;Feyenoord;f2437;79;cup;Nederland;3;0;0;0;c2;0
+4;c17;NAC Breda;f2438;79;cup;Nederland;3;1;0;0;c4;0
+4;c4;FC Twente;f2438;79;cup;Nederland;3;0;0;1;c17;270000
+4;c7;sc Heerenveen;f2439;79;cup;Nederland;3;1;0;1;c31;270000
+4;c31;FC Eindhoven;f2439;79;cup;Nederland;3;0;0;0;c7;0
+4;c12;PEC Zwolle;f2440;79;cup;Nederland;3;1;0;0;c3;0
+4;c3;AZ;f2440;79;cup;Nederland;3;0;0;1;c12;270000
+4;c257;Farense;f2441;79;cup;Portugal;3;1;0;1;c259;270000
+4;c259;Penafiel;f2441;79;cup;Portugal;3;0;0;0;c257;0
+4;c253;Académico Viseu;f2442;79;cup;Portugal;3;1;0;0;c244;0
+4;c244;Gil Vicente;f2442;79;cup;Portugal;3;0;0;1;c253;270000
+4;c240;Porto;f2443;79;cup;Portugal;3;1;0;1;c242;270000
+4;c242;Famalicão;f2443;79;cup;Portugal;3;0;0;0;c240;0
+4;c241;Braga;f2444;79;cup;Portugal;3;1;0;0;c265;0
+4;c265;Paços de Ferreira;f2444;79;cup;Portugal;3;0;0;1;c241;270000
+4;c238;Benfica;f2445;79;cup;Portugal;3;1;0;1;c251;270000
+4;c251;Nacional;f2445;79;cup;Portugal;3;0;0;0;c238;0
+4;c247;Arouca;f2446;79;cup;Portugal;3;1;0;1;c258;270000
+4;c258;Vizela;f2446;79;cup;Portugal;3;0;0;0;c247;0
+4;c268;Mafra;f2447;79;cup;Portugal;3;1;0;0;c269;0
+4;c269;Oliveirense;f2447;79;cup;Portugal;3;0;0;1;c268;270000
+4;c266;Feirense;f2448;79;cup;Portugal;3;1;0;1;c248;270000
+4;c248;Rio Ave;f2448;79;cup;Portugal;3;0;0;0;c266;0
+4;c204;Union SG;f2449;79;cup;België;3;1;0;1;c222;270000
+4;c222;Lommel;f2449;79;cup;België;3;0;0;0;c204;0
+4;c206;Anderlecht;f2450;79;cup;België;3;1;0;1;c229;270000
+4;c229;Lokeren;f2450;79;cup;België;3;0;0;0;c206;0
+4;c205;Club Brugge;f2451;79;cup;België;3;1;0;0;c216;0
+4;c216;Zulte Waregem;f2451;79;cup;België;3;0;0;1;c205;270000
+4;c231;Seraing;f2452;79;cup;België;3;1;0;0;c226;0
+4;c226;Eupen;f2452;79;cup;België;3;0;0;1;c231;270000
+4;c227;Lierse;f2453;79;cup;België;3;1;0;1;c218;270000
+4;c218;Beveren;f2453;79;cup;België;3;0;0;0;c227;0
+4;c211;Antwerp;f2454;79;cup;België;3;1;0;0;c208;0
+4;c208;Gent;f2454;79;cup;België;3;0;0;1;c211;270000
+4;c212;Standard;f2455;79;cup;België;3;1;0;1;c223;270000
+4;c223;Dender;f2455;79;cup;België;3;0;0;0;c212;0
+4;c224;RWDM;f2456;79;cup;België;3;1;0;0;c213;0
+4;c213;Mechelen;f2456;79;cup;België;3;0;0;1;c224;270000
+4;c34;Arsenal;f1828;93;euro;0;3;1;0;1;c5;550000
+4;c5;N.E.C.;f1828;93;euro;0;3;0;0;0;c34;0
+4;c139;Juventus;f1829;93;euro;0;3;1;0;0;c104;0
+4;c104;Atlético Madrid;f1829;93;euro;0;3;0;0;1;c139;550000
+4;c103;Real Madrid;f1834;93;euro;0;3;1;0;1;c180;550000
+4;c180;Toulouse;f1834;93;euro;0;3;0;0;0;c103;0
+4;c48;Leeds United;f1835;93;euro;0;3;1;0;0;c239;0
+4;c239;Sporting CP;f1835;93;euro;0;3;0;0;1;c48;550000
+4;c68;Bayern München;f1840;93;euro;0;3;1;0;1;c142;550000
+4;c142;Lazio;f1840;93;euro;0;3;0;0;0;c68;0
+4;c174;Lille;f1841;93;euro;0;3;1;0;0;c108;0
+4;c108;Real Sociedad;f1841;93;euro;0;3;0;0;1;c174;550000
+4;c39;Manchester United;f1846;93;euro;0;3;1;0;0;c72;0
+4;c72;VfB Stuttgart;f1846;93;euro;0;3;0;0;1;c39;550000
+4;c1;Feyenoord;f1847;93;euro;0;3;1;0;0;c204;0
+4;c204;Union SG;f1847;93;euro;0;3;0;0;1;c1;550000
+4;c7;sc Heerenveen;f1852;93;euro;1;3;1;0;1;c115;209000
+4;c115;Espanyol;f1852;93;euro;1;3;0;0;0;c7;0
+4;c85;Paderborn;f1853;93;euro;1;3;1;0;0;c179;68000
+4;c179;Nice;f1853;93;euro;1;3;0;0;0;c85;68000
+4;c144;Bologna;f1858;93;euro;1;3;1;0;1;c214;209000
+4;c214;Westerlo;f1858;93;euro;1;3;0;0;0;c144;0
+4;c248;Rio Ave;f1859;93;euro;1;3;1;0;0;c38;0
+4;c38;Aston Villa;f1859;93;euro;1;3;0;0;1;c248;209000
+4;c69;Borussia Dortmund;f1864;93;euro;2;3;1;0;0;c143;0
+4;c143;Atalanta;f1864;93;euro;2;3;0;0;1;c69;105000
+4;c238;Benfica;f1865;93;euro;2;3;1;0;1;c37;105000
+4;c37;Chelsea;f1865;93;euro;2;3;0;0;0;c238;0
+4;c114;Osasuna;f1870;93;euro;2;3;1;0;0;c213;34000
+4;c213;Mechelen;f1870;93;euro;2;3;0;0;0;c114;34000
+4;c3;AZ;f1871;93;euro;2;3;1;0;0;c173;0
+4;c173;Lyon;f1871;93;euro;2;3;0;0;1;c3;105000
+4;c43;Bournemouth;f2457;107;cup;Engeland;4;1;0;0;c35;0
+4;c35;Manchester City;f2457;107;cup;Engeland;4;0;0;1;c43;480000
+4;c53;Coventry City;f2458;107;cup;Engeland;4;1;0;0;c42;0
+4;c42;Brighton;f2458;107;cup;Engeland;4;0;0;1;c53;480000
+4;c62;Leicester City;f2459;107;cup;Engeland;4;1;0;1;c47;480000
+4;c47;Nottingham Forest;f2459;107;cup;Engeland;4;0;0;0;c62;0
+4;c60;Stoke City;f2460;107;cup;Engeland;4;1;0;0;c37;0
+4;c37;Chelsea;f2460;107;cup;Engeland;4;0;0;1;c60;480000
+4;c151;Parma;f2461;107;cup;Italië;4;1;0;0;c144;0
+4;c144;Bologna;f2461;107;cup;Italië;4;0;0;1;c151;480000
+4;c165;Spezia;f2462;107;cup;Italië;4;1;0;0;c152;0
+4;c152;Sassuolo;f2462;107;cup;Italië;4;0;0;1;c165;480000
+4;c147;Genoa;f2463;107;cup;Italië;4;1;0;1;c156;480000
+4;c156;Palermo;f2463;107;cup;Italië;4;0;0;0;c147;0
+4;c138;AC Milan;f2464;107;cup;Italië;4;1;0;0;c140;0
+4;c140;Napoli;f2464;107;cup;Italië;4;0;0;1;c138;480000
+4;c103;Real Madrid;f2465;107;cup;Spanje;4;1;0;0;c115;0
+4;c115;Espanyol;f2465;107;cup;Spanje;4;0;0;1;c103;480000
+4;c112;Sevilla;f2466;107;cup;Spanje;4;1;0;0;c107;0
+4;c107;Athletic Bilbao;f2466;107;cup;Spanje;4;0;0;1;c112;480000
+4;c104;Atlético Madrid;f2467;107;cup;Spanje;4;1;0;1;c108;480000
+4;c108;Real Sociedad;f2467;107;cup;Spanje;4;0;0;0;c104;0
+4;c121;Almería;f2468;107;cup;Spanje;4;1;0;0;c114;0
+4;c114;Osasuna;f2468;107;cup;Spanje;4;0;0;1;c121;480000
+4;c81;Union Berlin;f2469;107;cup;Duitsland;4;1;0;1;c76;480000
+4;c76;Werder Bremen;f2469;107;cup;Duitsland;4;0;0;0;c81;0
+4;c73;Freiburg;f2470;107;cup;Duitsland;4;1;0;0;c77;0
+4;c77;Mainz 05;f2470;107;cup;Duitsland;4;0;0;1;c73;480000
+4;c74;Eintracht Frankfurt;f2471;107;cup;Duitsland;4;1;0;0;c79;0
+4;c79;Augsburg;f2471;107;cup;Duitsland;4;0;0;1;c74;480000
+4;c97;Arminia Bielefeld;f2472;107;cup;Duitsland;4;1;0;0;c90;0
+4;c90;Hannover 96;f2472;107;cup;Duitsland;4;0;0;1;c97;480000
+4;c187;Nantes;f2473;107;cup;Frankrijk;4;1;0;1;c183;480000
+4;c183;Auxerre;f2473;107;cup;Frankrijk;4;0;0;0;c187;0
+4;c174;Lille;f2474;107;cup;Frankrijk;4;1;0;1;c196;480000
+4;c196;Dijon;f2474;107;cup;Frankrijk;4;0;0;0;c174;0
+4;c176;Rennes;f2475;107;cup;Frankrijk;4;1;0;0;c170;0
+4;c170;Paris Saint-Germain;f2475;107;cup;Frankrijk;4;0;0;1;c176;480000
+4;c173;Lyon;f2476;107;cup;Frankrijk;4;1;0;1;c184;480000
+4;c184;Reims;f2476;107;cup;Frankrijk;4;0;0;0;c173;0
+4;c7;sc Heerenveen;f2477;107;cup;Nederland;4;1;0;1;c4;480000
+4;c4;FC Twente;f2477;107;cup;Nederland;4;0;0;0;c7;0
+4;c16;ADO Den Haag;f2478;107;cup;Nederland;4;1;0;0;c5;0
+4;c5;N.E.C.;f2478;107;cup;Nederland;4;0;0;1;c16;480000
+4;c2;Ajax;f2479;107;cup;Nederland;4;1;0;1;c3;480000
+4;c3;AZ;f2479;107;cup;Nederland;4;0;0;0;c2;0
+4;c11;Fortuna Sittard;f2480;107;cup;Nederland;4;1;0;0;c13;0
+4;c13;Heracles Almelo;f2480;107;cup;Nederland;4;0;0;1;c11;480000
+4;c247;Arouca;f2481;107;cup;Portugal;4;1;0;1;c244;480000
+4;c244;Gil Vicente;f2481;107;cup;Portugal;4;0;0;0;c247;0
+4;c269;Oliveirense;f2482;107;cup;Portugal;4;1;0;1;c265;480000
+4;c265;Paços de Ferreira;f2482;107;cup;Portugal;4;0;0;0;c269;0
+4;c266;Feirense;f2483;107;cup;Portugal;4;1;0;0;c240;0
+4;c240;Porto;f2483;107;cup;Portugal;4;0;0;1;c266;480000
+4;c257;Farense;f2484;107;cup;Portugal;4;1;0;0;c238;0
+4;c238;Benfica;f2484;107;cup;Portugal;4;0;0;1;c257;480000
+4;c208;Gent;f2485;107;cup;België;4;1;0;0;c213;0
+4;c213;Mechelen;f2485;107;cup;België;4;0;0;1;c208;480000
+4;c212;Standard;f2486;107;cup;België;4;1;0;0;c206;0
+4;c206;Anderlecht;f2486;107;cup;België;4;0;0;1;c212;480000
+4;c216;Zulte Waregem;f2487;107;cup;België;4;1;0;1;c227;480000
+4;c227;Lierse;f2487;107;cup;België;4;0;0;0;c216;0
+4;c226;Eupen;f2488;107;cup;België;4;1;0;0;c204;0
+4;c204;Union SG;f2488;107;cup;België;4;0;0;1;c226;480000
+4;c180;Toulouse;f2489;121;euro;0;4;1;0;0;c34;5200000
+4;c34;Arsenal;f2489;121;euro;0;4;0;0;1;c180;5750000
+4;c39;Manchester United;f2491;121;euro;0;4;1;0;1;c68;5750000
+4;c68;Bayern München;f2491;121;euro;0;4;0;0;0;c39;5200000
+4;c144;Bologna;f2493;121;euro;1;4;1;0;0;c115;2044000
+4;c115;Espanyol;f2493;121;euro;1;4;0;0;0;c144;2044000
+4;c7;sc Heerenveen;f2495;121;euro;1;4;1;0;0;c38;1976000
+4;c38;Aston Villa;f2495;121;euro;1;4;0;0;1;c7;2185000
+4;c173;Lyon;f2497;121;euro;2;4;1;0;1;c238;1093000
+4;c238;Benfica;f2497;121;euro;2;4;0;0;0;c173;988000
+4;c37;Chelsea;f2499;121;euro;2;4;1;0;1;c114;1093000
+4;c114;Osasuna;f2499;121;euro;2;4;0;0;0;c37;988000
+4;c34;Arsenal;f2490;128;euro;0;5;1;0;1;c180;550000
+4;c180;Toulouse;f2490;128;euro;0;5;0;0;0;c34;0
+4;c68;Bayern München;f2492;128;euro;0;5;1;0;1;c39;550000
+4;c39;Manchester United;f2492;128;euro;0;5;0;0;0;c68;0
+4;c115;Espanyol;f2494;128;euro;1;5;1;0;1;c144;209000
+4;c144;Bologna;f2494;128;euro;1;5;0;0;0;c115;0
+4;c38;Aston Villa;f2496;128;euro;1;5;1;0;1;c7;209000
+4;c7;sc Heerenveen;f2496;128;euro;1;5;0;0;0;c38;0
+4;c238;Benfica;f2498;128;euro;2;5;1;0;1;c173;105000
+4;c173;Lyon;f2498;128;euro;2;5;0;0;0;c238;0
+4;c114;Osasuna;f2500;128;euro;2;5;1;0;0;c37;0
+4;c37;Chelsea;f2500;128;euro;2;5;0;0;1;c114;105000
+4;c37;Chelsea;f2517;135;cup;Engeland;5;1;0;0;c62;0
+4;c62;Leicester City;f2517;135;cup;Engeland;5;0;0;1;c37;750000
+4;c42;Brighton;f2518;135;cup;Engeland;5;1;0;0;c35;0
+4;c35;Manchester City;f2518;135;cup;Engeland;5;0;0;1;c42;750000
+4;c152;Sassuolo;f2519;135;cup;Italië;5;1;0;0;c140;0
+4;c140;Napoli;f2519;135;cup;Italië;5;0;0;1;c152;750000
+4;c144;Bologna;f2520;135;cup;Italië;5;1;0;1;c147;750000
+4;c147;Genoa;f2520;135;cup;Italië;5;0;0;0;c144;0
+4;c104;Atlético Madrid;f2521;135;cup;Spanje;5;1;0;0;c114;0
+4;c114;Osasuna;f2521;135;cup;Spanje;5;0;0;1;c104;750000
+4;c107;Athletic Bilbao;f2522;135;cup;Spanje;5;1;0;0;c115;0
+4;c115;Espanyol;f2522;135;cup;Spanje;5;0;0;1;c107;750000
+4;c77;Mainz 05;f2523;135;cup;Duitsland;5;1;0;1;c79;750000
+4;c79;Augsburg;f2523;135;cup;Duitsland;5;0;0;0;c77;0
+4;c81;Union Berlin;f2524;135;cup;Duitsland;5;1;0;0;c90;0
+4;c90;Hannover 96;f2524;135;cup;Duitsland;5;0;0;1;c81;750000
+4;c187;Nantes;f2525;135;cup;Frankrijk;5;1;0;0;c173;0
+4;c173;Lyon;f2525;135;cup;Frankrijk;5;0;0;1;c187;750000
+4;c170;Paris Saint-Germain;f2526;135;cup;Frankrijk;5;1;0;0;c174;0
+4;c174;Lille;f2526;135;cup;Frankrijk;5;0;0;1;c170;750000
+4;c13;Heracles Almelo;f2527;135;cup;Nederland;5;1;0;0;c7;0
+4;c7;sc Heerenveen;f2527;135;cup;Nederland;5;0;0;1;c13;750000
+4;c5;N.E.C.;f2528;135;cup;Nederland;5;1;0;0;c2;0
+4;c2;Ajax;f2528;135;cup;Nederland;5;0;0;1;c5;750000
+4;c240;Porto;f2529;135;cup;Portugal;5;1;0;1;c247;750000
+4;c247;Arouca;f2529;135;cup;Portugal;5;0;0;0;c240;0
+4;c238;Benfica;f2530;135;cup;Portugal;5;1;0;0;c269;0
+4;c269;Oliveirense;f2530;135;cup;Portugal;5;0;0;1;c238;750000
+4;c216;Zulte Waregem;f2531;135;cup;België;5;1;0;1;c204;750000
+4;c204;Union SG;f2531;135;cup;België;5;0;0;0;c216;0
+4;c213;Mechelen;f2532;135;cup;België;5;1;0;1;c206;750000
+4;c206;Anderlecht;f2532;135;cup;België;5;0;0;0;c213;0
+4;c34;Arsenal;f2533;143;euro;0;6;1;0;1;c68;11800000
+4;c68;Bayern München;f2533;143;euro;0;6;0;0;0;c34;6800000
+4;c115;Espanyol;f2534;143;euro;1;6;1;0;0;c38;2584000
+4;c38;Aston Villa;f2534;143;euro;1;6;0;0;1;c115;4484000
+4;c238;Benfica;f2535;143;euro;2;6;1;0;1;c37;2242000
+4;c37;Chelsea;f2535;143;euro;2;6;0;0;0;c238;1292000
+4;c35;Manchester City;f2536;150;cup;Engeland;6;1;0;1;c62;1080000
+4;c62;Leicester City;f2536;150;cup;Engeland;6;0;0;0;c35;0
+4;c140;Napoli;f2537;150;cup;Italië;6;1;0;1;c144;1080000
+4;c144;Bologna;f2537;150;cup;Italië;6;0;0;0;c140;0
+4;c114;Osasuna;f2538;150;cup;Spanje;6;1;0;1;c115;1080000
+4;c115;Espanyol;f2538;150;cup;Spanje;6;0;0;0;c114;0
+4;c77;Mainz 05;f2539;150;cup;Duitsland;6;1;0;1;c90;1080000
+4;c90;Hannover 96;f2539;150;cup;Duitsland;6;0;0;0;c77;0
+4;c173;Lyon;f2540;150;cup;Frankrijk;6;1;0;0;c174;0
+4;c174;Lille;f2540;150;cup;Frankrijk;6;0;0;1;c173;1080000
+4;c2;Ajax;f2541;150;cup;Nederland;6;1;0;1;c7;1080000
+4;c7;sc Heerenveen;f2541;150;cup;Nederland;6;0;0;0;c2;0
+4;c269;Oliveirense;f2542;150;cup;Portugal;6;1;0;0;c240;0
+4;c240;Porto;f2542;150;cup;Portugal;6;0;0;1;c269;1080000
+4;c213;Mechelen;f2543;150;cup;België;6;1;0;0;c216;0
+4;c216;Zulte Waregem;f2543;150;cup;België;6;0;0;1;c213;1080000

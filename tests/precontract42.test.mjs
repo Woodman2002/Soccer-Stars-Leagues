@@ -7,7 +7,7 @@ globalThis.window={addEventListener(){}};
 globalThis.matchMedia=()=>({matches:false,addEventListener(){}});
 globalThis.document={addEventListener(){},documentElement:{classList:{toggle(){}}}};
 globalThis.location=new URL('https://localhost/');
-const {world_career:C,world_licence:V,world_market:M,world_deals:D,world_abroad:B,world_finance:F,world_loans:L}=await engine();
+const {world_player_dialogue:A,world_career:C,world_licence:V,world_market:M,world_deals:D,world_abroad:B,world_finance:F,world_loans:L}=await engine();
 const {world_storage:S}=await engine('ui/game.js','ui/career.js');
 const original=C.createWorld('c0',23901);
 const fixture=(historical=false)=>{
@@ -71,6 +71,15 @@ test('Na ondertekening behoudt de oude club de speler, de premie is betaald en h
  assert.ok(M.preBid42(w,t,s,p,bid).reason);
  const after=copy(w);
  assert.ok(S.validWorld(after));assert.deepEqual(M.agreement14(after,p.id),copy(x));
+ // A legally binding move must survive reloading and a higher renewal offer.
+ const employer=after.teams[s.id],current=employer.roster.find(o=>o.id===p.id);
+ assert.equal(A.canDiscuss49(after,current),false);
+ for(const years of [2,3,4]){
+  assert.equal(M.renewalTerms(after,p.id,years,bid.role,bid.weekly*2),null);
+  assert.equal(M.renew(after,p.id,years,bid.role,bid.weekly*2),false);
+ }
+ assert.equal(employer.cash,prior);
+ assert.deepEqual(M.agreement14(after,p.id),copy(x));
  for(const diff of [{day:85},{year:w.year+1},{fee:1},{years:-1},{id:'missing'},{from:t.id},{start:164},{weekly:-1},{name:'vervalst'}]){
   after.summer42[0]={...x,...diff};assert.equal(S.validWorld(after),false,JSON.stringify(diff));
  }

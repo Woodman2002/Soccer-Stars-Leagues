@@ -1,0 +1,223 @@
+{
+  "build": "f8562ac4cc9409ff04a6ab7539982167d869acc8e2dd5944519be098240bc48d",
+  "snapshot": "ddda0b1fa5d198cc0dd4f948108074474581303a10e1bd34e9482f93af8424e2",
+  "node": "24.22.3",
+  "continuation": {
+    "through": [
+      3,
+      0
+    ],
+    "count": 14,
+    "fast": 3,
+    "extra": {
+      "periode-2-126.jsonl.gz": "ff98a2f13060d88cc00ac4e7337bbacfe9228b8e1f00426dc7329a81c7985ed9",
+      "periode-2-140.jsonl.gz": "cf10472ea3348557f728bb6f38c4ba1980e7f000a73d1725aaac6fcf06c0886a",
+      "periode-2-154.jsonl.gz": "7ea272f68fbe442d768d9e8cc5e26da11613334a8a29ce68e1b2e0878da1a831",
+      "periode-2-168.jsonl.gz": "4f6c84cd5655a85dfd0761b84ae799ccc9448f5576b9e7deab23cf254b1d1020"
+    }
+  },
+  "effects": {
+    "c49": {
+      "name": "Fulham",
+      "tier": 3,
+      "amount": 0
+    },
+    "c47": {
+      "name": "Nottingham Forest",
+      "tier": 3,
+      "amount": 0
+    },
+    "c44": {
+      "name": "Brentford",
+      "tier": 2,
+      "amount": 0
+    }
+  },
+  "withBills": {
+    "source": {
+      "c49": {
+        "name": "Fulham",
+        "tier": 3,
+        "cash": 7188922,
+        "term": 0
+      },
+      "c47": {
+        "name": "Nottingham Forest",
+        "tier": 3,
+        "cash": 9397627,
+        "term": 0
+      },
+      "c44": {
+        "name": "Brentford",
+        "tier": 2,
+        "cash": 12935238,
+        "term": 0
+      }
+    },
+    "start": {
+      "c49": {
+        "name": "Fulham",
+        "tier": 3,
+        "cash": 7188922,
+        "term": 0
+      },
+      "c47": {
+        "name": "Nottingham Forest",
+        "tier": 3,
+        "cash": 9397627,
+        "term": 0
+      },
+      "c44": {
+        "name": "Brentford",
+        "tier": 2,
+        "cash": 12935238,
+        "term": 0
+      }
+    },
+    "end": {
+      "c49": {
+        "name": "Fulham",
+        "tier": 3,
+        "cash": 741922,
+        "term": -6445000
+      },
+      "c47": {
+        "name": "Nottingham Forest",
+        "tier": 3,
+        "cash": 10528627,
+        "term": 1133000
+      },
+      "c44": {
+        "name": "Brentford",
+        "tier": 2,
+        "cash": 13892238,
+        "term": 4157000
+      }
+    },
+    "repeated": {
+      "c49": {
+        "name": "Fulham",
+        "tier": 3,
+        "cash": 741922,
+        "term": -6445000
+      },
+      "c47": {
+        "name": "Nottingham Forest",
+        "tier": 3,
+        "cash": 10528627,
+        "term": 1133000
+      },
+      "c44": {
+        "name": "Brentford",
+        "tier": 2,
+        "cash": 13892238,
+        "term": 4157000
+      }
+    },
+    "bills": [
+      {
+        "year": 3,
+        "day": 1,
+        "to": "c47",
+        "from": "c49",
+        "amount": 97,
+        "name": "Levi Koster",
+        "base": 1,
+        "conditional": true
+      },
+      {
+        "year": 3,
+        "day": 1,
+        "to": "c44",
+        "from": "c47",
+        "amount": 116,
+        "name": "Levi Koster",
+        "base": 1,
+        "conditional": true
+      }
+    ]
+  },
+  "without": {
+    "source": {
+      "c49": {
+        "name": "Fulham",
+        "tier": 3,
+        "cash": 7188922,
+        "term": 0
+      },
+      "c47": {
+        "name": "Nottingham Forest",
+        "tier": 3,
+        "cash": 9397627,
+        "term": 0
+      },
+      "c44": {
+        "name": "Brentford",
+        "tier": 2,
+        "cash": 12935238,
+        "term": 0
+      }
+    },
+    "start": {
+      "c49": {
+        "name": "Fulham",
+        "tier": 3,
+        "cash": 7188922,
+        "term": 0
+      },
+      "c47": {
+        "name": "Nottingham Forest",
+        "tier": 3,
+        "cash": 9397627,
+        "term": 0
+      },
+      "c44": {
+        "name": "Brentford",
+        "tier": 2,
+        "cash": 12935238,
+        "term": 0
+      }
+    },
+    "end": {
+      "c49": {
+        "name": "Fulham",
+        "tier": 3,
+        "cash": 741922,
+        "term": -6445000
+      },
+      "c47": {
+        "name": "Nottingham Forest",
+        "tier": 3,
+        "cash": 10528627,
+        "term": 1133000
+      },
+      "c44": {
+        "name": "Brentford",
+        "tier": 2,
+        "cash": 13892238,
+        "term": 4157000
+      }
+    },
+    "repeated": {
+      "c49": {
+        "name": "Fulham",
+        "tier": 3,
+        "cash": 741922,
+        "term": -6445000
+      },
+      "c47": {
+        "name": "Nottingham Forest",
+        "tier": 3,
+        "cash": 10528627,
+        "term": 1133000
+      },
+      "c44": {
+        "name": "Brentford",
+        "tier": 2,
+        "cash": 13892238,
+        "term": 4157000
+      }
+    },
+    "bills": []
+  }
+}

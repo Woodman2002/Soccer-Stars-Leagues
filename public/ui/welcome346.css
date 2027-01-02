@@ -1,0 +1,184 @@
+/* Each save supplies its own colours, even when two careers happen to use
+   the same club id. Keep the buttons outside the decorative layers. */
+body:not(.match):has(.landing31) .mast,#app .landing31{max-width:920px;margin-inline:auto}
+#app .landing31{padding-bottom:calc(20px + env(safe-area-inset-bottom));font-family:var(--ssl-font)}
+#app .hero31{
+ --team:var(--ssl-accent);--badge:clamp(82px,24vw,126px);
+ border:1px solid color-mix(in srgb,var(--ssl-accent) 75%,#123b4a);
+ border-radius:16px;padding:clamp(13px,3.8vw,22px);background:#051423;
+ box-shadow:0 6px 18px #0005;
+}
+.hero31 .turf31{
+ inset:0;width:100%;height:100%;border:0;transform:none;box-shadow:none;
+ background:url(wedstrijd.webp) 66% center/cover;
+}
+.hero31 .turf31:before,.hero31 .turf31:after,.hero31 .turf31 i{display:none}
+#app .hero31 .art31:after{
+ background:linear-gradient(112deg,color-mix(in srgb,var(--team) 20%,transparent),transparent 54%,color-mix(in srgb,var(--ssl-trim) 9%,transparent)),
+  linear-gradient(90deg,#031322fa 0%,#041529dc 32%,#031425ba 59%,#03111b41 79%,#03101a1e),
+  linear-gradient(0deg,#021323 2%,transparent 56%);
+}
+#app .hero31 .art31:before{
+ content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+ background:linear-gradient(121deg,transparent 37%,color-mix(in srgb,var(--team) 65%,transparent) 46%,var(--team) 48%,#031521 48.2% 49.4%,var(--ssl-trim,var(--team)) 49.5% 51%,transparent 51.2%);
+ mask-image:linear-gradient(0deg,transparent 71%,#000);
+}
+#app .hero31 .disc31,#app .hero31 .ball31{z-index:2}
+#app .hero31 .disc31{
+ transform:none;border:1.5px solid #d5edf7;
+ background:linear-gradient(135deg,#83a6b0 4%,#e0f9ff 22%,#87999b 30%,#3f5055 70%,#deeeff 90%);
+ box-shadow:inset 0 0 0 1px #103346,0 3px 0 #273e52,0 8px 10px #0008;
+}
+#app .hero31 .disc31:before{
+ inset:4%;box-shadow:inset 0 0 0 5px var(--team),inset 0 0 0 6px #ffffff90;
+}
+#app .hero31 .main31 img{width:69%;height:69%;transform:none}
+#app .hero31:not(:has(.next31)) .copy31{min-height:calc(var(--badge) + 32px)}
+#app .hero31 .copy31{
+ width:min(63%,calc(100% - var(--badge) - 13px));
+ min-height:calc(var(--badge) + 24px);margin-bottom:13px;
+}
+#app .hero31 .main31{right:4%;top:48px;height:var(--badge)}
+#app .hero31 .rival31{top:8px;right:5%;width:32px;height:32px;font-size:15px}
+#app .hero31 .rival31:before{box-shadow:inset 0 0 0 2px var(--team)}
+#app .hero31 .ball31{right:calc(5% + 45px);top:10px;width:27px;height:27px}
+#app .hero31 .copy31 small{font-weight:750;color:#acf7e9;letter-spacing:.11em}
+#app .hero31 .copy31 h1{
+ margin:.28rem 0 .45rem;
+ font:700 clamp(25px,7.85vw,51px)/1.2 var(--ssl-title);
+ letter-spacing:.003em;color:#fff;text-shadow:0 1px 5px #010910;
+}
+#app .hero31 .copy31 p{font-size:.84rem;line-height:1.4;color:#edf6ff;text-shadow:0 1px 3px #020f1f}
+#app .hero31 .next31{
+ padding:.48rem .7rem;width:100%;font-size:.85rem;line-height:1.34;
+ background:#04182aea;color:#f1fcff;border-radius:8px;border-left:3px solid var(--team);
+}
+body:not(.match) #app .landing31 .hero31 button.primary{
+ border:1px solid transparent;padding:8px .95rem;font:700 1.24rem/1.14 var(--ssl-title);gap:8px;
+ border-radius:10px;background:linear-gradient(105deg,color-mix(in srgb,var(--ssl-accent),white 16%),var(--ssl-accent));
+ color:var(--ssl-ink);box-shadow:inset 0 1px 0 #fff6;
+}
+#app .landing31 .headline31{margin:.85rem 0 .48rem;gap:.45rem}
+#app .landing31 .headline31 h2{color:white;font:700 1.39rem/1.14 var(--ssl-title);letter-spacing:.005em}
+#app .landing31 .headline31 button{padding:.44rem .64rem;border:1px solid #25645e;color:#79f6dc;background:#07312f;border-radius:11px}
+#app .landing31 .songsHome49{margin:.38rem 0 0}
+#app .landing31 .songsHome49 #sslSongs{
+ background:linear-gradient(112deg,#12324b,#061a29);border:var(--ssl-border);border-radius:11px;
+ padding:.45rem .65rem;font-size:.84rem;color:var(--ssl-focus);
+}
+#app .landing31 .modes31{gap:8px}
+#app .landing31 .modes31 button{
+ position:relative;isolation:isolate;display:flex;align-items:flex-start;justify-content:flex-end;
+ gap:0;text-align:left;overflow:hidden;padding:.6rem .65rem;min-height:96px;
+ background:linear-gradient(125deg,#0f2c42,#031422 62%);border:var(--ssl-border);
+ border-radius:var(--ssl-round);box-shadow:inset 0 1px 1px #ffffff13;
+ font:700 1rem/1.12 var(--ssl-title);
+}
+#app .landing31 .modes31 .art346{
+ position:absolute;right:0;top:0;width:min(45%,84px);z-index:-1;
+ mask-image:linear-gradient(115deg,transparent 3%,#000 46%);
+}
+/* Start the scrim at the text, even when the phone doubles its size. */
+#app .landing31 .modes31 button>span:before{
+ content:"";position:absolute;inset:-.8rem 0 0;z-index:-1;
+ background:linear-gradient(180deg,transparent,#031322ab .99rem,#031322e9);box-shadow:0 .7rem .56rem #031322aa;
+}
+#app .landing31 .modes31 button>span{
+ position:relative;margin-top:1.5rem;width:100%;color:white;font-size:1.13em;
+ line-height:1.15;text-shadow:0 1px 3px #01111a;overflow-wrap:anywhere;
+}
+#app .landing31 .modes31 button small{font:500 .76rem/1.28 var(--ssl-font);color:#c9dcea}
+#app .landing31 .modes31 .crest{height:1em;width:1em;vertical-align:-.1em}
+#app .landing31 .modes31 button:is(:hover,:focus-visible){border-color:var(--ssl-focus);background:#0b3145}
+#app .landing31 .homeTools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.55rem),1fr));gap:7px;margin:.65rem 0 1rem}
+#app .landing31 .homeTools button{
+ display:flex;align-items:center;justify-content:center;gap:.38rem;
+ border-radius:11px;border:var(--ssl-border);background:var(--ssl-card);padding:.5rem;
+ color:#f1f7ff;font:700 1rem/1.1 var(--ssl-title);
+}
+#app .landing31 .homeTools svg{width:1.1rem;height:1.1rem;flex-shrink:0;color:var(--ssl-focus)}
+#app .landing31 #saves{padding:.7rem;border-radius:var(--ssl-round);background:var(--ssl-card);border:var(--ssl-border)}
+#app .landing31 #saves .headline31{margin:0 0 .6rem}
+#app .landing31 #saves summary{min-height:44px;font-weight:650;color:var(--ssl-focus)}
+#app .landing31 #saves b{font:700 1.03rem/1.16 var(--ssl-title)}
+#app .landing31 #saves small{font-size:.8rem;color:var(--ssl-muted)}
+#app .landing31 #saves .save31{border-color:var(--ssl-line)}
+#app .landing31 .save31 button{
+ padding:.4rem .58rem;min-height:44px;font-size:.84rem;line-height:1.15;
+ border:var(--ssl-border);color:#eaf5ff;background:#072139;
+}
+#app .landing31 .save31 button[data-act^="delete:"]{color:#ffb6b1;background:#301c22;border-color:#833c48}
+#app .landing31 .save31 .crest{width:32px;height:32px}
+#app .landing31 .bottomnote{font-size:.78rem;color:var(--ssl-muted);margin-block:1rem}
+#app .landing31 #installGame{width:100%;min-height:44px;max-width:none;border:var(--ssl-border);background:var(--ssl-card)}
+@media(max-width:355px){
+ #app .hero31 .copy31{width:calc(100% - var(--badge) - 9px)}
+ #app .landing31 .modes31 button{font-size:.96rem;padding:.54rem .5rem}
+}
+@media(min-width:650px){
+ #app .hero31 .art31:before{mask-image:linear-gradient(0deg,transparent 51%,#000)}
+ #app .hero31 .main31{right:8%}
+ #app .hero31 .ball31{right:calc(8% + 52px)}
+ #app .hero31 .rival31{right:8%}
+ #app .landing31 .modes31 button{min-height:121px}
+ #app .landing31 .modes31 button>span{font-size:1.3em}
+}
+/* New game and team selection. No hidden name or rating is used. */
+body:not(.match) #sheet :is(.picker,.customTeams49,.pickSelect49) strong.ssl-rating346{
+ display:inline-grid;place-items:center;min-width:1.62em;min-height:1.55em;padding:.1em;
+ font:700 1rem/1 var(--ssl-title);background:var(--ssl-rating);color:var(--ssl-rating-ink);border-radius:7px;
+}
+body:not(.match) #sheet:has(.picker,.customTeams49,#careerChoice,#friendEntries,#land16) .sheetbody>h3,
+body:not(.match) #sheet :is(.picker h3,.challengeBrief h3,.saveStatus h3,.notice49 h3,#deviceSettings h3,#deviceSettings h4){
+ font:700 1.18rem/1.14 var(--ssl-title);color:#f3faff;letter-spacing:0;
+}
+body:not(.match) #sheet :is(.picker button,.customTeams49 button,.deviceButtons button,#careerChoice button:not(.primary),.saveStatus button:not(.primary),[data-act=newavailable],#deviceDefault button){
+ border:var(--ssl-border);background:var(--ssl-card);color:#edf7ff;border-radius:11px;min-height:44px;
+}
+body:not(.match) #sheet :is(.picker button,.customTeams49 button) :is(.flag,.crest){filter:drop-shadow(0 1px 2px #0115288a)}
+body:not(.match) #sheet .picker .pick-grid button{font-weight:650;text-align:left}
+body:not(.match) #sheet .picker .pick-list button{font-size:.91rem;line-height:1.25}
+body:not(.match) #sheet .picker .pickBack49{background:#071624;color:var(--ssl-focus)}
+body:not(.match) #sheet .picker .picked{border:1px solid #429688;background:linear-gradient(107deg,#0f343a,#091d2d)}
+body:not(.match) #sheet .picker button small{color:#c0d8e6;font-size:.8rem}
+body:not(.match) #sheet .picker button:focus-visible{outline:2px solid var(--ssl-focus);outline-offset:-3px}
+body:not(.match) #sheet .picker .pick-list button:hover{border-color:var(--ssl-focus)}
+body:not(.match) #sheet .customTeams49 button[aria-pressed=true]{border-color:var(--ssl-focus);background:linear-gradient(100deg,#09463d,#0a1c29)}
+body:not(.match) #sheet .customTeams49 [data-act^="removeclub:"]{color:#ffb9b1;background:#311d28}
+body:not(.match) #sheet #careerChoice .challengeBrief{
+ border-radius:13px;border:var(--ssl-border);border-left:3px solid var(--ssl-accent);
+ background:linear-gradient(152deg,color-mix(in srgb,var(--ssl-club) 22%,#091e2e),#061727 65%);
+}
+body:not(.match) #sheet #careerChoice .challengeBrief>small{font-size:.84rem;color:#c5ddec}
+body:not(.match) #sheet #careerChoice .challengeBrief h3{margin:.25rem 0 .32rem;font-size:1.33rem}
+body:not(.match) #sheet #careerChoice .forecastLine49{border-color:#b0d6ed38}
+body:not(.match) #sheet #careerChoice button:not(.primary){border-color:#2a6765;background:linear-gradient(100deg,#0d3a3b,#061c2b);color:#91f5db}
+body:not(.match) #sheet #careerChoice .primary:not(:disabled,:has(.crest)){
+ background:var(--ssl-accent);color:var(--ssl-ink);font:700 1.16rem/1.12 var(--ssl-title)
+}
+body:not(.match) #sheet :is(.origin49,.challengeBrief) summary{color:var(--ssl-focus)}
+/* Game management. Error recovery keeps its own warning colours. */
+body:not(.match) #sheet:has(#saveTitle) .sheetbody{overflow-wrap:anywhere}
+body:not(.match) #sheet :is(.saveStatus:not([role=alert]),.notice49){
+ display:grid;grid-template-columns:minmax(0,1fr);margin-block:0 .7rem;padding:.75rem;
+ background:var(--ssl-card);border:var(--ssl-border);border-radius:var(--ssl-round);
+}
+body:not(.match) #sheet :is(.saveStatus,.notice49) h3{
+ margin:0 0 .72rem;display:flex;gap:.48rem;align-items:center;
+}
+body:not(.match) #sheet :is(.saveStatus,.notice49) h3:before{content:"";height:1.03em;width:4px;background:var(--ssl-accent);border-radius:3px}
+body:not(.match) #sheet .saveStatus :is(dt,dd){font-size:.85rem;line-height:1.35}
+body:not(.match) #sheet .saveStatus dd{font-weight:650;color:#fff}
+body:not(.match) #sheet .saveStatus dt{color:#bdd1e2}
+body:not(.match) #sheet .saveStatus button[hidden]{display:none}
+body:not(.match) #sheet .saveStatus #saveProtection[data-state=warning]{color:var(--ssl-warn)}
+body:not(.match) #sheet .saveStatus #saveProtection[data-state=safe]{color:var(--ssl-good)}
+body:not(.match) #sheet .saveStatus #saveResult,
+body:not(.match) #sheet .notice49 small,body:not(.match) #sheet .deviceStatus{color:var(--ssl-muted);font-size:.82rem;line-height:1.4}
+body:not(.match) #sheet .saveStatus #protectionHelp{color:#e1f1fc;font-size:.88rem}
+body:not(.match) #sheet #deviceSettings{margin-block:6px;border-color:var(--ssl-line)}
+body:not(.match) #sheet #deviceSettings h3{margin:.8rem 0}
+body:not(.match) #sheet .deviceButtons{grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr))}
+body:not(.match) #sheet .deviceButtons button{min-width:0;font:650 .88rem/1.29 var(--ssl-font)}
+body:not(.match) #sheet :is(#deviceSettings,#manual49,#controls49) summary{font-weight:650;color:var(--ssl-focus)}
+body:not(.match) #sheet:has(#saveTitle) [data-act=setworld]{min-height:44px;width:100%;font-size:1rem}

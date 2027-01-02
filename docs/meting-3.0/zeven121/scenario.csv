@@ -1,0 +1,7 @@
+S;id;club;land;opening;feitelijk;scenario;dag;kas;uitkomst;rechten;verhuur;sponsor;recettes;gemeente;velduren;rechten_bruto;afgestaan;exploitatie;onderhoud;staf;speler_rest;diensten;loonsteun;licentie;eerder_open;verschil_deelname
+7;c29;FC Dordrecht;Nederland;D2;Geen;entered;17;0;126947;400332;0;93960;87517;0;0;400332;0;39724;13796;7000;325848;0;0;0;174869;539885
+7;c29;FC Dordrecht;Nederland;D2;Geen;absent;17;0;-412938;0;0;0;0;0;0;0;0;2800;13796;2000;325848;0;0;0;174869;539885
+7;c234;Knokke;België;W;Geen;entered;17;0;-158333;45784;5926;5053;6044;0;0;45784;0;3067;494;1000;202258;18401;0;0;86667;60091
+7;c234;Knokke;België;W;Geen;absent;17;0;-218424;0;5926;0;0;0;0;0;0;3800;2971;1000;202258;0;0;0;86667;60091
+7;c236;Oostende;België;D4;Geen;entered;17;-41570;-108663;80332;0;12000;32571;0;0;80332;0;18028;36613;2000;117643;0;0;0;39814;109675
+7;c236;Oostende;België;D4;Geen;absent;17;-41570;-218338;0;0;0;0;0;0;0;0;3800;36613;1000;117643;0;0;0;39814;109675

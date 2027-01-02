@@ -55,7 +55,7 @@ test('L46.1 Een min van €200.000 met tijdige gedekte ontvangst geeft geen dire
  const {q,text,all}=report(w,t);
  assert(q.liquidity44.backed);assert.equal(q.arrears,0);assert.equal(q.uncovered,0);
  assert.match(text,/Roodstand gedekt/i);assert.doesNotMatch(all,/Direct tekort/i);
- assert.match(all,/Eerste minstand in de raming.*S1 · dag 21.*200\.000/i);
+ assert.match(all,/Eerste minstand in de raming.*26 jul 2026.*200\.000/i);
  assert.match(all,/Een minstand is geen betalingsachterstand/i);
  assert.match(all,/Zonder nog te innen transfertermijnen en extra kredietruimte/i);
  assert.doesNotMatch(all,/Eerste verwachte tekort/i);
@@ -247,5 +247,18 @@ test('L46.11 Een jeugdspeler zonder tekengeld mag vanaf het herstelplan geen eer
    }
    assert.equal(t.cash,cash);
   }
+ }
+});
+test('Oudere doorstart behoudt de oorspronkelijke kalender in het openbare en het eigen rapport',()=>{
+ const w=structuredClone(trainer);
+ w.year=2;w.lastAug16=1;
+ w.history=[{year:1,aug16:true}];
+ w.estates22=['c0','c1'].map(id=>({id,name:'Kalenderproef',day:17,year:1,closed:false,loan:3,
+  unpaid:3,unpaidCoach:0,unpaidPlayers11:0,debt:0,received:0,liquidation:0}));
+ for(const x of w.estates22){
+  assert.match(L.estate11(x,w),/Doorstart · S1 · 22 aug/);
+  const html=L.clubReport11(w,w.teams[x.id]);
+  assert.match(html,/Kalenderproef · Doorstart · S1 · 22 aug/);
+  assert.doesNotMatch(html,/Kalenderproef · Doorstart · S1 · 22 jul/);
  }
 });

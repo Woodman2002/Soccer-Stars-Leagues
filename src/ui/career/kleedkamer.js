@@ -64,21 +64,25 @@ function spokenLine(button){
  return button.querySelector('.replyWords')?.textContent||button.textContent;
 }
 function personal21(p,topic,reply='',prior=null){
- const t=me(),i=t.roster.indexOf(p),id=esc(p.id),r=room21.ensure(w,t,p),a=p.mood17,l=p.life20,pc=modWorldDeals.persona20(p);
+ const t=me(),i=t.roster.indexOf(p),id=esc(p.id),r=room21.ensure(w,t,p),a=p.mood17,l=p.life20,pc=modWorldDeals.persona20(p,w.day);
  const link=k=>t.roster.find(x=>x.id===r[k])?.name,request=r.ask&&room21.issues[r.ask];
  const info=room21.summary(w,t,p),forward=modWorldMarket.agreement14(w,p);
  const history=$('#sheet').open&&$('#thread31')?.dataset.person===p.id?$('#thread31').lines31||[]:[];
  const who=esc(p.name);
- const situation=esc(modWorldDeals.roles17[a.role])+' · '+esc(modWorldDeals.character20(p));
+ const situation=esc(modWorldDeals.roles17[a.role])+' · '+esc(modWorldDeals.character20(p,w.day));
  const act=(name,text,cls='')=>name==='plain'&&a.promise20?.kind==='start'?'':btn('reply21:'+id+':'+name+':'+topic,
   '<small>'+responseType(name,text)+'</small><span class="replyWords">'+esc(text)+'</span>',('spokenReply '+cls).trim());
  const playPlan=room21.minutesPlan(w,t,p),meeting=r.later34;
- const d=a.departure42,route=modWorldRecruitment.minutes42(w,t,p,a.role);
+ const d=a.departure42,outlook=topic==='time'&&room21.roleTalk11(w,t,p),route=outlook?.route;
  const status=d?.status==='paused'?'Uitgesteld':d?.status==='closed'?'Afgerond':'Open';
  const future=d?quiet([status+' · '+d.cause,d.reason||d.last,d.status==='open'?(d.noRenew?'Wil nu niet verlengen. ':'')+
   'Herbeoordeling uiterlijk S'+d.review+' · '+dateLabel({year:d.review,aug16:w.aug16},d.reviewDay)+'.':''].filter(Boolean).join(' · ')):'';
  const missed=a.failedPromotion42?quiet('Promotiebelofte uit seizoen '+a.failedPromotion42.year+' gemist. Dit speelt nog mee in zijn keuze.'):'';
- const estimate=route.games?quiet('Staframing voor '+quantity(route.games,'duel','duels')+' · '+Math.round(route.minutes)+' minuten ('+Math.round(route.share*100)+'%).'+(route.credibility<.65?' Een nieuwe toezegging is lastig waar te maken.':'')):'';
+ const estimate=route?quiet('Staframing voor de rest van dit seizoen · '+(route.minutes>0&&route.minutes<1?'minder dan een minuut':quantity(Math.round(route.minutes),'minuut','minuten'))+
+  ' in '+(route.available<route.games?route.available+' van '+quantity(route.games,'duel'):quantity(route.available,'duel','duels'))+
+  ' ('+modUiShared.minuteShare49(route.minutes/(90*route.available))+' van je inzetbare tijd). Je contract en eerdere afspraken blijven gelden.'+
+  (route.credibility<.65?' De staf twijfelt of er ruimte is voor een extra toezegging.':''))+
+  act('outlook11',outlook.line):quiet('De staf ziet voor dit seizoen geen resterend duel waarin je inzetbaar bent. Je contract en eerdere afspraken blijven gelden.');
 
  const minutes34=playPlan?'<section class="choice34"><b>Concept · '+playPlan.goal+' minuten</b><small>Drie beschikbare duels. Bij een gedwongen uitval vervalt die meting. Daarna volgt de evaluatie.</small>'+
   (playPlan.countered?'':act('counter34','Is '+(playPlan.goal-30)+' minuten ook bespreekbaar?'))+
@@ -86,9 +90,9 @@ function personal21(p,topic,reply='',prior=null){
   room21.can(w,t,p,'minutes')?(r.review&&!r.review.kept?act('review','Bespreek eerst de gemiste afspraak'):act('minutes34','Hoeveel minuten wil je concreet afspreken?')):'';
  const later34=meeting?.year===w.year&&!meeting.sent?quiet('Vervolggesprek op '+dateLabel(w,meeting.day)+'.'):
   !w.finished&&!a.promise20&&meeting?.year!==w.year&&w.day<end16(w)&&!forward?act('reviewLater34','Laten we hier later op terugkomen.'):'';
- const returned34=l.events?.some(e=>e[2]==='Terug na huur'&&e[3]===t.id&&e[0]>=w.year-1);
+ const returned34=!p.loan&&l.events?.some(e=>(e[2]==='Terug na huur'||e[2]==='Einde huur')&&e[3]===t.id&&e[0]>=w.year-1);
  const previous34=priorPacts34(l);
- const issue24={minutes:'time',role:'contract',group:'group',band:'group',conflict:'group',pay:'contract',extend:'contract',loan:'plans',sale:'plans',bid:'plans',leave:'plans',results29:'plans',drop29:'plans',missed29:'plans',retire:'plans',guide:'progress',review:'agreement',recover:'health',happy:'results',training:'training',pressure:'results',trust:'trust'}[r.ask];
+ const issue24={return34:'plans',minutes:'time',role:'contract',group:'group',band:'group',conflict:'group',pay:'contract',extend:'contract',loan:'plans',sale:'plans',bid:'plans',leave:'plans',results29:'plans',drop29:'plans',missed29:'plans',retire:'plans',guide:'progress',review:'agreement',recover:'health',happy:'results',training:'training',pressure:'results',trust:'trust'}[r.ask];
  const pick=k=>btn('topic21:'+id+':'+k,esc(topics21[k])+' <span>›</span>',k===issue24?'priority31':'');
  const groups=[['Mijn rol',['time','results','trust','group']],['Ontwikkeling en fitheid',['progress','training','health']],['Toekomst en afspraken',['contract','plans','agreement']]];
  const fav=issue24||(a.promise20||r.review?'agreement':p.injuredUntil>w.day?'health':'time');
@@ -116,8 +120,8 @@ function personal21(p,topic,reply='',prior=null){
     (r.review||a.promise20?btn('topic21:'+id+':agreement','Terugkomen op onze afspraak'):'');break;
    case 'training':{
     const b=l.block24,plan=[w.training,t.course12].find(x=>x?.id===p.id&&x.club===t.id);
-    body=(plan?quiet('Lopend · '+attributes[plan.attr]+' · '+(plan.trained21||0)+' sessies'):'')+
-     (b&&b.club===t.id?quiet('S'+b.year+' · '+dateLabel({...w,year:b.year},b.day)+' · '+attributes[b.attr]+' · '+b.sessions+' sessies · '+b.rest+' rustmomenten · '+(b.trained?b.before+' → '+b.after:'blok onderbroken'))+act('training','Wat vond je van je laatste trainingsblok?'):quiet('Er is bij deze club nog geen nieuw trainingsrapport.'))+
+    body=(plan?quiet('Lopend · '+attributes[plan.attr]+' · '+quantity(plan.trained21??0,'sessie')):'')+
+     (b&&b.club===t.id?quiet('S'+b.year+' · '+dateLabel({...w,year:b.year},b.day)+' · '+attributes[b.attr]+' · '+quantity(b.sessions,'sessie')+' · '+(b.rest??0)+' overgeslagen · '+(b.trained?b.before+' → '+b.after:'blok onderbroken'))+act('training','Wat vond je van je laatste trainingsblok?'):quiet('Er is bij deze club nog geen nieuw trainingsrapport.'))+
      act('focus','Aan welke eigenschap wil je werken?')+btn('player:'+i+':Groei','Individuele training');break}
    case 'time':body=quiet(modCoreMatchStats.minuteText21(a.year===w.year?a.minutes:0)+' min dit seizoen bij deze club · '+(a.recent.length?Math.round(modWorldDeals.rate17(p)*100)+'% in '+quantity(a.recent.length,'beschikbaar duel','beschikbare duels')+'. ':'Nog geen beschikbare duels. ')+'Richtpunt voor deze rol is '+Math.round(modWorldDeals.target17[a.role]*100)+'%.')+
     estimate+minutes34+act('plain','Ik kan geen basisplaats garanderen.')+later34+act('focus','Waar kun je jezelf nog verbeteren?')+
@@ -139,9 +143,9 @@ function personal21(p,topic,reply='',prior=null){
     (room21.bid29(w,t,p)||['results29','drop29','missed29','sale','leave','loan'].includes(r.ask)||a.state>=2?act('refuse','Ik wil je houden omdat ik je nodig heb. Dit gesprek wijst een bod niet af.'):'')+
     pact('bid','Het bod van '+(room21.bid29(w,t,p)?name(room21.bid29(w,t,p).buyer):'de koper')+' aanvaarden vóór de deadline. Een tegenbod kan de afspraak in gevaar brengen.')+(p.age>=32?act('retire','Overweeg je nog een seizoen?'):'')+
     pact('sale','Op de transferlijst binnen 15 dagen of voor de seizoenswissel')+pact('leave','Een definitieve overstap binnen 100 dagen of voor de seizoenswissel')+
-    (!p.loan&&!modWorldMarket.agreement14(w,p)?btn('listplayer:'+id,'Vraagprijs instellen')+(modWorldDeals.canRelease11(w,me(),p)&&modWorldLoans.canLend29(w,me(),p)?btn('loanout:'+id,'Huurclubs zoeken'):''):'');break;
-   case 'contract':if(forward){body=quiet(moveText42(w,forward));break}body=quiet(cash(wage(p))+' per week · nog '+p.contract+' seizoen(en)'+(a.raise?' · wil een grotere rol':''))+
-    (!p.loan&&p.contract<4&&!w.finished&&!modWorldMarket.agreement14(w,p)?btn('renew:'+i,'Contract aanbieden'):'')+
+    (!p.loan&&!modWorldMarket.agreement14(w,p)?btn('listplayer:'+id,'Vraagprijs instellen')+findTenants49(me(),p):'');break;
+   case 'contract':if(forward){body=quiet(moveText42(w,forward));break}body=quiet(cash(wage(p))+' per week · nog '+quantity(p.contract,'seizoen','seizoenen')+(modWorldDeals.signedToday49(w,t,p)?' · Vandaag getekend':'')+(a.raise?' · wil een grotere rol':''))+
+    (modWorldPlayerDialogue.canDiscuss49(w,p)?btn('renew:'+i,'Contract aanbieden'):'')+
     act('plain','Ik kan je plek in de basis niet beloven.')+act('stay','Ik zie een toekomst voor je bij de club.')+
     act('salary','Laten we je huidige salaris bespreken.')+later34+
     pact('pay','Binnen 21 dagen of voor de seizoenswissel het weekloon bespreken, zonder garantie op verhoging')+
@@ -157,7 +161,7 @@ function personal21(p,topic,reply='',prior=null){
     (l.last21?.year===w.year&&Number.isFinite(l.last21.grade)?quiet('Laatste gemeten duel · '+dateLabel(w,l.last21.day)+' · cijfer '+(l.last21.grade/10).toFixed(1).replace('.',',')+(l.last21.motm?' · speler van de wedstrijd':'')):'')+
     (l.last21?.year===w.year&&w.day-l.last21.day<=14&&Number.isFinite(l.last21.grade)?act('praise','Je recente prestaties verdienen een compliment.')+act('criticism','Je hebt te weinig gebracht.'):quiet('Geef feedback binnen veertien dagen na een beoordeeld duel.'))+
     act('consistency','Wat valt je op aan je recente cijfers?')+act('pressure','Hoe gaat het in knock-outduels?')+(milestone&&r.celebrated!==honour?act('milestone',recentPrize?'Gefeliciteerd met je prijs · '+l.award21.title:'Gefeliciteerd met je mijlpaal.'):'');break;
-   case 'health':body=quiet(p.injuredUntil>w.day?modWorldTraining.health21.advice(w,me(),p).estimate:'Fitheid '+Math.round(p.fit)+'%')+
+   case 'health':body=quiet(p.injuredUntil>w.day?modWorldTraining.health21.advice(w,me(),p).estimate:'Fitheid '+modUiShared.fitness49(p.fit)+'%')+
     act('care','Ik wil je belasting bespreken.')+pact('recover','Maximaal 45 minuten in je eerste beschikbare duel')+btn('staff21','Medisch advies');break;
    case 'agreement':body=previous34+(r.review?quiet((r.review.kept?'Nagekomen':'Niet gehaald')+' · '+room21.label[r.review.kind]+' · '+r.review.reason)+act('review','Laten we de afspraak evalueren.'):!a.promise20?quiet('Er staat geen afspraak open. Kies een onderwerp om iets af te spreken.'):'')+
     (info.canReview?act('renegotiate','Vraag uitstel vanwege veranderde omstandigheden'):'')+
@@ -229,7 +233,12 @@ async function socialAction21(k,v,id,topic){
  if(!p?.mood17){toast('Deze speler zit niet meer in je selectie.');return true}
  if(k==='reply21'){
   const box=$('#thread31'),answer=box?.say31;
-  if(!box||!answer)return true;
+  if(!box||!answer||box.dataset.person!==p.id)return true;
+  if(id==='outlook11'&&(topic!=='time'||room21.roleTalk11(w,me(),p)?.line!==answer)){
+   toast('De inschatting is veranderd. Bekijk de actuele speeltijd.');
+   personal21(p,'time');
+   return true
+  }
   const before=room21.satisfaction(me(),p);
   const reply=room21.answer(w,me(),p,id);
   if(!reply){
@@ -240,9 +249,29 @@ async function socialAction21(k,v,id,topic){
   personal21(p,topic,reply,before);
   const next=$('#options31');next.inert=true;
   const status=document.createElement('small');status.setAttribute('role','status');status.textContent='Opslaan…';next.before(status);
-  try{await saveWorld(w);status.remove();render()}
-  catch(error){status.textContent='Opslaan mislukt. Houd de carrière open en controleer je opslagruimte.';status.scrollIntoView({block:'nearest'})}
-  finally{next.inert=false}
+  // Reply options stay inert during the write. Remember dismissal of
+  // this conversation only. A replacement dialog can be a rescue prompt.
+  const sheet=next.closest('dialog');
+  let leave=false;
+  const dismiss=event=>{
+   if(!next.isConnected||event.type==='click'&&!event.target.closest('[data-act="close"]'))return;
+   event.preventDefault();event.stopPropagation();
+   leave=true;status.textContent='Het gesprek sluit zodra je antwoord is opgeslagen.';
+  };
+  sheet.addEventListener('cancel',dismiss);
+  sheet.addEventListener('click',dismiss);
+  try{
+   await saveWorld(w);
+   status.remove();render();
+   if(leave&&sheet.contains(next))sheet.close();
+  }catch(error){
+   status.textContent='Opslaan mislukt. Houd de carrière open en controleer je opslagruimte.';
+   status.scrollIntoView({block:'nearest'});
+  }finally{
+   sheet.removeEventListener('cancel',dismiss);
+   sheet.removeEventListener('click',dismiss);
+   next.inert=false;
+  }
  }else personal21(p,id);
  return true;
 }

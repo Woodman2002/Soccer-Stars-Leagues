@@ -1,0 +1,281 @@
+proef;jaar;dag;duel;tegen;trainer;niveau;tegen_trainer;sterkste;beschikbaar;basis;actueel;tegen_top;tegen_actueel;fit;bank;zelfde;minuten_eerste_vijf;intact;voor;na;spelers
+121;1;27;f1598;Antwerp;Habib Ndiaye;71;64;79.6;79.6;79.6;79.6;69.4;69.4;100;4;5;405;1;4;3;p1ql67o8-4 p1rz4853-1 p1sj3fj1-3 p4a0ewr-7 py6ht1q-0
+121;1;34;f1603;Sint-Truiden;Habib Ndiaye;71;56;79.6;79.6;79.6;79.6;70.8;70.8;100;4;5;423.9156;1;2;5;p1ql67o8-4 p1rz4853-1 p1sj3fj1-3 p4a0ewr-7 py6ht1q-0
+121;1;48;f1607;Genk;Habib Ndiaye;71;60;79.6;79.6;79.6;79.6;74;73.8;100;4;5;450;1;3;2;p1ql67o8-4 p1rz4853-1 p1sj3fj1-3 p4a0ewr-7 py6ht1q-0
+121;1;55;f1610;Union SG;Habib Ndiaye;71;75;79.6;79.6;79.2;79.2;79.8;79;100;4;4;360;0;4;3;p1ql67o8-4 p1rz4853-1 p1s93tu2-2 p1sj3fj1-3 p4a0ewr-7
+121;1;62;f1613;Charleroi;Habib Ndiaye;71;69;79.6;79.6;79.6;79.6;70.4;70.2;100;4;5;433.1031;1;2;5;p1ql67o8-4 p1rz4853-1 p1sj3fj1-3 p4a0ewr-7 py6ht1q-0
+121;1;76;f1616;Anderlecht;Habib Ndiaye;71;63;79.6;79.6;79.6;79.6;73.2;73.2;100;4;5;405;1;0;4;p1ql67o8-4 p1rz4853-1 p1sj3fj1-3 p4a0ewr-7 py6ht1q-0
+121;1;83;f1621;Gent;Habib Ndiaye;71;63;79.6;79.6;79.6;79.6;70.4;70.4;100;4;5;400.6656;1;1;9;p1ql67o8-4 p1rz4853-1 p1sj3fj1-3 p4a0ewr-7 py6ht1q-0
+121;1;90;f1627;Sint-Truiden;Habib Ndiaye;71;56;79.6;79.6;79.4;79.4;70.8;70.8;100;5;4;341.2969;0;1;3;p1ql67o8-4 p1r55f26-6 p1sj3fj1-3 p4a0ewr-7 py6ht1q-0
+121;1;104;f1631;Genk;Lamine Dayo;72;70;79.6;79.6;79.4;79.4;74;74;100;5;4;360;0;3;2;p1ql67o8-4 p1r55f26-6 p1sj3fj1-3 p4a0ewr-7 py6ht1q-0
+121;1;111;f1634;Union SG;Lamine Dayo;72;75;79.6;79.6;79;79;79.8;79.8;100;5;3;321.1094;0;6;3;p1ql67o8-4 p1r55f26-6 p1s93tu2-2 p1sj3fj1-3 p4a0ewr-7
+121;1;118;f1637;Charleroi;Antoine Dupont;59;69;79.6;79.6;79.4;79.4;70.4;70;100;5;4;360;0;7;2;p1ql67o8-4 p1r55f26-6 p1sj3fj1-3 p4a0ewr-7 py6ht1q-0
+121;1;132;f1640;Anderlecht;Antoine Dupont;59;63;79.6;79.6;79.4;79.4;73.2;73.2;100;5;4;360;0;6;1;p1ql67o8-4 p1r55f26-6 p1sj3fj1-3 p4a0ewr-7 py6ht1q-0
+121;1;139;f1645;Gent;Antoine Dupont;59;72;79.6;79.6;79.4;79.4;70.4;70.2;100;5;4;360.0;0;3;6;p1ql67o8-4 p1r55f26-6 p1sj3fj1-3 p4a0ewr-7 py6ht1q-0
+121;1;146;f1650;Antwerp;Antoine Dupont;59;64;79.6;79.6;79.4;79.4;69.4;69.4;100;5;4;360;0;4;2;p1ql67o8-4 p1r55f26-6 p1sj3fj1-3 p4a0ewr-7 py6ht1q-0
+121;2;27;f1597;Charleroi;Antoine Dupont;59;68;79.6;79.6;79.6;79.6;71.4;71.4;100;4;5;445.6062;1;2;6;p1ql67o8-4 p1rz4853-1 p1sj3fj1-3 pwnc13l-0 py6ht1q-0
+121;2;34;f1600;Mechelen;Antoine Dupont;59;70;79.6;79.6;79.4;79.4;67.4;67.4;100;4;4;360;0;3;0;p1ql67o8-4 p1rp4mg4-0 p1sj3fj1-3 pwnc13l-0 py6ht1q-0
+121;2;48;f1605;Genk;Antoine Dupont;59;62;79.6;79.6;79.6;79.6;73.6;73.6;100;4;5;417.6906;1;3;3;p1ql67o8-4 p1rz4853-1 p1sj3fj1-3 pwnc13l-0 py6ht1q-0
+121;2;55;f1610;Gent;Antoine Dupont;59;73;79.6;79.6;79.6;79.6;72.4;72.4;100;4;5;439.1812;1;1;4;p1ql67o8-4 p1rz4853-1 p1sj3fj1-3 pwnc13l-0 py6ht1q-0
+121;2;62;f1615;Sint-Truiden;Antoine Dupont;59;55;79.6;79.6;79.6;79.6;72.2;72.2;100;4;5;405;1;3;3;p1ql67o8-4 p1rz4853-1 p1sj3fj1-3 pwnc13l-0 py6ht1q-0
+121;2;76;f1619;Union SG;Antoine Dupont;59;75;79.6;79.6;79.4;79.4;79.4;79.4;100;4;4;398.2937;0;1;7;p1ql67o8-4 p1rp4mg4-0 p1sj3fj1-3 pwnc13l-0 py6ht1q-0
+121;2;83;f1622;Anderlecht;Lamine Dayo;72;63;79.6;79.6;79.6;79.4;74.2;74.2;99.205;4;5;420.0219;0;4;2;p1ql67o8-4 p1rz4853-1 p1sj3fj1-3 pwnc13l-0 py6ht1q-0
+121;2;90;f1624;Mechelen;Lamine Dayo;72;70;79.6;79.6;79.6;79.6;67.4;67.4;100;4;5;390.0094;1;4;0;p1ql67o8-4 p1rz4853-1 p1sj3fj1-3 pwnc13l-0 py6ht1q-0
+121;2;104;f1629;Genk;Przemysław Zając;79;62;79.6;79.6;79.4;79.4;73.6;73.6;100;4;4;360.0;0;5;2;p1ql67o8-4 p1rp4mg4-0 p1sj3fj1-3 pwnc13l-0 py6ht1q-0
+121;2;111;f1634;Gent;Przemysław Zając;79;73;79.6;79.4;79.4;79.4;72.4;71.6;100;3;4;360;0;7;3;p1ql67o8-4 p1rp4mg4-0 p1rz4853-1 p1sj3fj1-3 pwnc13l-0
+121;2;118;f1639;Sint-Truiden;Przemysław Zając;79;55;79.6;79.6;79.4;79.4;72.2;72.2;100;4;4;382.1687;0;3;1;p1ql67o8-4 p1rp4mg4-0 p1rz4853-1 p1sj3fj1-3 pwnc13l-0
+121;2;132;f1643;Union SG;Przemysław Zając;79;75;79.6;79.6;79.4;79.4;79.4;79.4;100;4;4;390.9781;0;3;3;p1ql67o8-4 p1rp4mg4-0 p1rz4853-1 p1sj3fj1-3 pwnc13l-0
+121;2;139;f1646;Anderlecht;Przemysław Zając;79;44;79.6;79.6;79.4;79.4;74.2;74.2;100;4;4;391.3125;0;3;6;p1ql67o8-4 p1rp4mg4-0 p1rz4853-1 p1sj3fj1-3 pwnc13l-0
+121;2;146;f1649;Charleroi;Przemysław Zając;79;68;79.6;79.6;79.4;79.4;71.4;71.4;100;4;4;360.0;0;3;5;p1ql67o8-4 p1rp4mg4-0 p1rz4853-1 p1sj3fj1-3 pwnc13l-0
+121;3;27;f1599;Charleroi;Przemysław Zając;79;69;79.2;79.2;78.4;78.4;73.6;73.4;100;5;5;403.1625;0;2;4;p1dnc1sn-3 p1ql67o8-4 p1rp4mg4-0 p1rz4853-1 p1sj3fj1-3
+121;3;34;f1602;Gent;Przemysław Zając;79;73;79.2;79.2;79;79;73.8;73.8;100;5;4;360.0;0;1;6;p1dnc1sn-3 p1py0vp5-1 p1ql67o8-4 p1rp4mg4-0 p1sj3fj1-3
+121;3;48;f1605;Anderlecht;Przemysław Zając;79;73;79.2;79.2;79;79;75.2;75.2;100;5;4;360.0;0;1;6;p1dnc1sn-3 p1py0vp5-1 p1ql67o8-4 p1rp4mg4-0 p1sj3fj1-3
+121;3;55;f1608;Union SG;Przemysław Zając;79;75;79.2;79.2;78.8;78.8;80.2;79.6;100;5;3;270;0;3;2;p1dnc1sn-3 p1py0vp5-1 p1ql67o8-4 p1sj3fj1-3 py6ht1q-0
+121;3;62;f1613;Sint-Truiden;Przemysław Zając;79;56;79.2;79.2;78.8;78.8;72.6;71.8;100;5;3;270.0;0;4;2;p1dnc1sn-3 p1py0vp5-1 p1ql67o8-4 p1sj3fj1-3 py6ht1q-0
+121;3;76;f1618;Westerlo;Przemysław Zając;79;72;79.2;79.2;78.8;78.8;69.4;69.4;100;5;3;331.0906;0;3;6;p1dnc1sn-3 p1py0vp5-1 p1ql67o8-4 p1sj3fj1-3 py6ht1q-0
+121;3;83;f1623;Beveren;Przemysław Zając;79;70;79.2;79.2;79.2;79.2;67.2;66.8;100;5;4;360.0;1;3;5;p1dnc1sn-3 p1py0vp5-1 p1ql67o8-4 p1rz4853-1 p1sj3fj1-3
+121;3;90;f1626;Gent;Przemysław Zając;79;73;79.2;79.2;78.8;78.8;73;72.8;100;6;3;270.0;0;6;3;p1dnc1sn-3 p1py0vp5-1 p1ql67o8-4 p1sj3fj1-3 py6ht1q-0
+121;3;104;f1629;Anderlecht;Przemysław Zając;79;73;79.2;79.2;79.2;79.2;74.2;73.8;100;6;4;336.7219;1;7;3;p1dnc1sn-3 p1py0vp5-1 p1ql67o8-4 p1rz4853-1 p1sj3fj1-3
+121;3;111;f1632;Union SG;Przemysław Zając;79;75;79.2;79.2;79;79;78.8;78.8;100;6;4;360;0;2;8;p1dnc1sn-3 p1py0vp5-1 p1ql67o8-4 p1rp4mg4-0 p1sj3fj1-3
+121;3;118;f1637;Sint-Truiden;Przemysław Zając;79;56;79.2;79.2;79;79;72.6;71.8;100;6;4;360.0;0;2;6;p1dnc1sn-3 p1py0vp5-1 p1ql67o8-4 p1rp4mg4-0 p1sj3fj1-3
+121;3;132;f1642;Westerlo;Przemysław Zając;79;72;79.2;79.2;79;79;69.4;69;100;6;4;352.3844;0;2;1;p1dnc1sn-3 p1py0vp5-1 p1ql67o8-4 p1rp4mg4-0 p1sj3fj1-3
+121;3;139;f1647;Beveren;Przemysław Zając;79;70;79.2;79.2;79.2;79.2;67.2;66.4;100;6;4;328.2625;1;2;5;p1dnc1sn-3 p1py0vp5-1 p1ql67o8-4 p1rz4853-1 p1sj3fj1-3
+121;3;146;f1651;Charleroi;Lamine Dayo;72;69;79.2;79.2;78.8;78.8;73.8;73.8;100;6;3;316.7687;0;2;1;p1dnc1sn-3 p1py0vp5-1 p1ql67o8-4 p1sj3fj1-3 py6ht1q-0
+121;4;27;f1596;Beveren;Harvey Williams;76;70;79.8;79.8;79.6;79.6;70;70;100;4;5;435.4125;0;0;5;p1b7bns8-0 p1dnc1sn-3 p1py0vp5-1 p1ql67o8-4 p1sj3fj1-3
+121;4;34;f1601;Gent;Harvey Williams;76;74;79.8;79.8;79.6;79.6;75.6;75.6;100;4;4;360.0;0;1;5;p1b7bns8-0 p1py0vp5-1 p1ql67o8-4 p1sj3fj1-3 po3hfd1-6
+121;4;48;f1606;Union SG;Harvey Williams;76;75;79.8;79.8;79.6;79.6;81.6;81.6;100;4;5;450;0;5;3;p1b7bns8-0 p1dnc1sn-3 p1py0vp5-1 p1ql67o8-4 p1sj3fj1-3
+121;4;55;f1611;Anderlecht;Harvey Williams;76;74;79.8;79.8;79.6;79.6;78.2;77.4;100;4;5;435.9219;0;2;5;p1b7bns8-0 p1dnc1sn-3 p1py0vp5-1 p1ql67o8-4 p1sj3fj1-3
+121;4;62;f1615;Beerschot;Harvey Williams;76;62;79.8;79.8;79.6;79.6;67;67;100;4;5;420.8906;0;6;2;p1b7bns8-0 p1dnc1sn-3 p1py0vp5-1 p1ql67o8-4 p1sj3fj1-3
+121;4;76;f1618;Standard;Harvey Williams;76;70;79.8;79.8;79.6;79.6;67.8;67.6;100;4;5;440.2188;0;2;3;p1b7bns8-0 p1dnc1sn-3 p1py0vp5-1 p1ql67o8-4 p1sj3fj1-3
+121;4;83;f1621;Sint-Truiden;Harvey Williams;76;57;79.8;79.8;79.6;79.6;72;71.6;100;4;4;360.0;0;4;4;p1b7bns8-0 p1py0vp5-1 p1ql67o8-4 p1sj3fj1-3 po3hfd1-6
+121;4;90;f1625;Gent;Harvey Williams;76;74;79.8;79.8;79.6;79.6;75.6;75.4;100;5;5;441.5375;0;2;3;p1b7bns8-0 p1dnc1sn-3 p1py0vp5-1 p1ql67o8-4 p1sj3fj1-3
+121;4;104;f1630;Union SG;Harvey Williams;76;75;79.8;79.8;79.6;79.6;81.6;80.6;100;5;5;447.0719;0;1;4;p1b7bns8-0 p1dnc1sn-3 p1py0vp5-1 p1ql67o8-4 p1sj3fj1-3
+121;4;111;f1635;Anderlecht;Lamine Dayo;72;74;79.8;79.8;79.6;79.6;76;76;100;5;4;360.0;0;2;4;p1b7bns8-0 p1py0vp5-1 p1ql67o8-4 p1sj3fj1-3 po3hfd1-6
+121;4;118;f1639;Beerschot;Lamine Dayo;72;62;79.8;79.8;79.6;79.6;67;66.6;100;5;4;368.1687;0;3;4;p1b7bns8-0 p1py0vp5-1 p1ql67o8-4 p1sj3fj1-3 po3hfd1-6
+121;4;132;f1642;Standard;Brecht Simon;63;70;79.8;79.8;79.8;79.8;67.8;67.8;100;5;4;284.1938;1;2;5;p1b7bns8-0 p1dnc1sn-3 p1py0vp5-1 p1ql67o8-4 po3hfd1-6
+121;4;139;f1645;Sint-Truiden;Brecht Simon;63;57;79.8;79.8;79.4;79.4;72;71.6;100;5;4;341.3156;0;5;1;p1b7bns8-0 p1dnc1sn-3 p1py0vp5-1 p1ql67o8-4 p1rp4mg4-0
+121;4;146;f1648;Beveren;Brecht Simon;63;70;79.8;79.8;79.2;79.2;70;70;100;5;3;361.1844;0;2;7;p1dnc1sn-3 p1py0vp5-1 p1ql67o8-4 p1rp4mg4-0 po3hfd1-6
+121;5;27;f2219;Standard;Brecht Simon;63;71;80.6;80.6;80.6;80.6;69.8;69.8;100;6;5;450;1;4;1;p1py0vp5-1 p1ql67o8-4 p1qpm3dc-10 pcjblli-10 ph8z4jj-2
+121;5;34;f2223;Gent;Brecht Simon;63;60;80.6;80.6;80.6;80.6;77.8;77.8;100;6;5;435.1;1;5;1;p1py0vp5-1 p1ql67o8-4 p1qpm3dc-10 pcjblli-10 ph8z4jj-2
+121;5;48;f2227;Union SG;Brecht Simon;63;74;80.6;80.6;80.6;80.6;79.2;79.2;100;6;5;433.6406;1;1;5;p1py0vp5-1 p1ql67o8-4 p1qpm3dc-10 pcjblli-10 ph8z4jj-2
+121;5;55;f2231;Beveren;Brecht Simon;63;70;80.8;80.8;80;80;71;70.6;100;6;4;360;0;4;3;p1py0vp5-1 p1ql67o8-4 p1qpm3dc-10 p1sj3fj1-3 ph8z4jj-2
+121;5;62;f2235;Westerlo;Brecht Simon;63;72;80.8;80.8;80.8;80.8;69;69;100;6;5;408.3906;1;3;6;p1py0vp5-1 p1ql67o8-4 p1qpm3dc-10 pcjblli-10 ph8z4jj-2
+121;5;76;f2239;Anderlecht;Brecht Simon;63;73;80.8;80.8;80.8;80.8;76;75.6;100;6;5;430.1438;1;3;5;p1py0vp5-1 p1ql67o8-4 p1qpm3dc-10 pcjblli-10 ph8z4jj-2
+121;5;83;f2243;Sint-Truiden;Brecht Simon;63;58;80.8;80.8;80;80;72;72;100;6;4;400.9219;0;0;6;p1py0vp5-1 p1ql67o8-4 p1qpm3dc-10 p1sj3fj1-3 ph8z4jj-2
+121;5;90;f2247;Gent;Brecht Simon;63;60;80.8;80.8;80.4;80.4;77.8;77.6;100;6;4;408.2375;0;2;8;p1dnc1sn-3 p1py0vp5-1 p1ql67o8-4 p1qpm3dc-10 ph8z4jj-2
+121;5;104;f2251;Union SG;Lamine Dayo;72;74;80.8;80.8;80.8;80.8;79.4;79.4;100;6;5;450;1;5;3;p1py0vp5-1 p1ql67o8-4 p1qpm3dc-10 pcjblli-10 ph8z4jj-2
+121;5;111;f2255;Beveren;Lamine Dayo;72;70;80.8;80.8;80.8;80.8;71.4;70.6;100;6;5;443.1687;1;7;2;p1py0vp5-1 p1ql67o8-4 p1qpm3dc-10 pcjblli-10 ph8z4jj-2
+121;5;118;f2259;Westerlo;Gonzalo Ramírez;83;72;80.8;80.8;79.6;79.6;69;69;100;6;3;384.0906;0;3;1;p1dnc1sn-3 p1py0vp5-1 p1ql67o8-4 p1sj3fj1-3 ph8z4jj-2
+121;5;132;f2263;Anderlecht;Gonzalo Ramírez;83;73;80.8;80.8;79.6;79.6;76;75.6;100;6;3;350.1594;0;5;1;p1dnc1sn-3 p1py0vp5-1 p1ql67o8-4 p1sj3fj1-3 ph8z4jj-2
+121;5;139;f2267;Sint-Truiden;Gonzalo Ramírez;83;58;80.8;80.8;79.8;79.8;72;72;100;6;3;353.925;0;2;2;p1dnc1sn-3 p1ql67o8-4 p1sj3fj1-3 pcjblli-10 ph8z4jj-2
+121;5;146;f2271;Standard;Gonzalo Ramírez;83;54;80.8;80.8;79.6;79.6;69.8;69.6;100;6;3;301.9656;0;4;5;p1dnc1sn-3 p1py0vp5-1 p1ql67o8-4 p1sj3fj1-3 ph8z4jj-2
+121;6;27;f1596;Gent;Gonzalo Ramírez;83;61;83.8;83.8;83.8;83.8;78.4;78.4;100;6;5;421.9125;1;3;2;p1c13iti-4 p1ql67o8-4 p4k00lq-4 pu0w6p0-4 pyq090c-2
+121;6;34;f1600;Union SG;Gonzalo Ramírez;83;74;83.8;83.8;83.2;83.2;79.2;79;100;6;4;360.0;0;8;0;p1c13iti-4 p1ql67o8-4 pu0w6p0-4 puiaqdc-25 pyq090c-2
+121;6;48;f1604;Beveren;Gonzalo Ramírez;83;72;83.8;83.8;83.8;83.8;73.6;72.6;100;6;5;450;1;2;4;p1c13iti-4 p1ql67o8-4 p4k00lq-4 pu0w6p0-4 pyq090c-2
+121;6;55;f1608;Mechelen;Gonzalo Ramírez;83;62;83.8;83.8;83.2;83.2;71.4;71.4;100;7;4;364.3375;0;4;5;p1c13iti-4 p1ql67o8-4 pu0w6p0-4 puiaqdc-25 pyq090c-2
+121;6;62;f1612;Charleroi;Gonzalo Ramírez;83;68;83.8;83.8;83.2;83.2;74.8;74.4;100;7;4;395.5719;0;2;5;p1c13iti-4 p1ql67o8-4 pu0w6p0-4 puiaqdc-25 pyq090c-2
+121;6;76;f1616;Anderlecht;Gonzalo Ramírez;83;74;83.8;83.8;83.2;83.2;76.8;76.6;100;7;4;360.0;0;4;3;p1c13iti-4 p1ql67o8-4 pu0w6p0-4 puiaqdc-25 pyq090c-2
+121;6;83;f1620;Sint-Truiden;Gonzalo Ramírez;83;58;83.8;83.8;83.6;83.6;72.2;72.2;100;7;4;360.0;0;5;1;p1c13iti-4 p1ql67o8-4 p4k00lq-4 pcjblli-10 pu0w6p0-4
+121;6;90;f1624;Union SG;Gonzalo Ramírez;83;74;83.8;83.8;82.6;82.6;79.2;79;100;7;3;374.1156;0;1;8;p1c13iti-4 p1py0vp5-1 p1ql67o8-4 pcjblli-10 pu0w6p0-4
+121;6;104;f1628;Beveren;Gonzalo Ramírez;83;72;83.8;83.8;82.8;82.8;73.8;72.2;100;7;3;368.7594;0;1;3;p1c13iti-4 p1dnc1sn-3 p1ql67o8-4 pcjblli-10 pu0w6p0-4
+121;6;111;f1632;Mechelen;Gonzalo Ramírez;83;62;83.8;83.8;82.6;82.6;71.4;71.4;100;7;3;320.6344;0;6;0;p1c13iti-4 p1dnc1sn-3 p1ql67o8-4 pu0w6p0-4 puiaqdc-25
+121;6;118;f1636;Charleroi;Gonzalo Ramírez;83;68;83.8;83.8;82.8;82.8;74.8;74.4;100;7;3;315;0;6;2;p1c13iti-4 p1dnc1sn-3 p1ql67o8-4 pcjblli-10 pu0w6p0-4
+121;6;132;f1640;Anderlecht;Gonzalo Ramírez;83;74;83.8;83.8;83.6;83.6;76.8;76.6;100;7;4;360.0;0;2;6;p1c13iti-4 p1ql67o8-4 p4k00lq-4 pcjblli-10 pu0w6p0-4
+121;6;139;f1644;Sint-Truiden;Gonzalo Ramírez;83;58;83.8;83.8;82.8;82.8;72.2;72.2;100;7;3;330.8938;0;1;3;p1c13iti-4 p1dnc1sn-3 p1ql67o8-4 pcjblli-10 pu0w6p0-4
+121;6;146;f1648;Gent;Gonzalo Ramírez;83;61;83.8;83.8;83.4;83.4;78.6;78.6;100;7;4;360;0;5;3;p1c13iti-4 p1ql67o8-4 p4k00lq-4 pu0w6p0-4 puiaqdc-25
+121;7;27;f2207;Charleroi;James Green;63;68;81;81;80.6;80.6;78;78;100;5;5;403.0969;0;5;0;p1py0vp5-1 p1ql67o8-4 p1vmtkxm-5 pcjblli-10 pd1rumk-1
+121;7;34;f2211;Gent;James Green;63;60;81;81;80.6;80.6;78.4;78;100;5;5;418.05;0;3;4;p1py0vp5-1 p1ql67o8-4 p1vmtkxm-5 pcjblli-10 pd1rumk-1
+121;7;48;f2215;Westerlo;James Green;63;71;81;81;81;81;68.6;68.6;100;5;4;360.0;1;2;2;p1dm0ctm-1 p1ql67o8-4 p1vmtkxm-5 pcjblli-10 pd1rumk-1
+121;7;55;f2219;Beerschot;James Green;63;61;81;81;81;81;69.6;69.4;100;5;4;360.0;1;6;2;p1dm0ctm-1 p1ql67o8-4 p1vmtkxm-5 pcjblli-10 pd1rumk-1
+121;7;62;f2223;Union SG;James Green;63;74;81;81;81;81;78;78;100;5;4;360.0;1;4;4;p1dm0ctm-1 p1ql67o8-4 p1vmtkxm-5 pcjblli-10 pd1rumk-1
+121;7;76;f2227;Anderlecht;James Green;63;75;81;81;81;81;78.4;77.2;100;5;4;360.0;1;3;6;p1dm0ctm-1 p1ql67o8-4 p1vmtkxm-5 pcjblli-10 pd1rumk-1
+121;7;83;f2231;Beveren;James Green;63;72;81;81;81;81;74.4;74.2;100;5;4;360.0;1;2;1;p1dm0ctm-1 p1ql67o8-4 p1vmtkxm-5 pcjblli-10 pd1rumk-1
+121;7;90;f2235;Gent;James Green;63;60;81;81;81;81;78.4;78.4;100;5;4;376.675;1;3;4;p1dm0ctm-1 p1ql67o8-4 p1vmtkxm-5 pcjblli-10 pd1rumk-1
+121;7;104;f2239;Westerlo;James Green;63;71;81;81;81;81;68.6;68.6;100;5;4;370.0969;1;1;6;p1dm0ctm-1 p1ql67o8-4 p1vmtkxm-5 pcjblli-10 pd1rumk-1
+121;7;111;f2243;Beerschot;James Green;63;61;81;81;81;81;69;69;100;5;4;360;1;3;3;p1dm0ctm-1 p1ql67o8-4 p1vmtkxm-5 pcjblli-10 pd1rumk-1
+121;7;118;f2247;Union SG;James Green;63;74;81;81;81;81;78;78;100;5;4;360;1;6;1;p1dm0ctm-1 p1ql67o8-4 p1vmtkxm-5 pcjblli-10 pd1rumk-1
+121;7;132;f2251;Anderlecht;James Green;63;75;81;81;81;81;78.4;77.4;100;5;4;360;1;1;7;p1dm0ctm-1 p1ql67o8-4 p1vmtkxm-5 pcjblli-10 pd1rumk-1
+121;7;139;f2255;Beveren;James Green;63;72;81;81;81;81;74.4;74.4;100;5;4;360;1;3;4;p1dm0ctm-1 p1ql67o8-4 p1vmtkxm-5 pcjblli-10 pd1rumk-1
+121;7;146;f2259;Charleroi;Lamine Dayo;72;68;81;81;80.6;80.6;78;78;100;5;4;360;0;2;3;p1dm0ctm-1 p1py0vp5-1 p1ql67o8-4 p1vmtkxm-5 pcjblli-10
+121;8;27;f2476;Anderlecht;Habib Ndiaye;70;75;80.2;80.2;80.2;80.2;78.4;78;100;5;5;405;1;3;5;p1iyn2et-0 p1ql67o8-4 p1vmtkxm-5 pptxb9w-3 pr0rqep-1
+121;8;34;f2481;Union SG;Habib Ndiaye;70;74;80.2;80.2;80.2;80.2;73.4;72.8;100;5;5;450;1;3;2;p1iyn2et-0 p1ql67o8-4 p1vmtkxm-5 pptxb9w-3 pr0rqep-1
+121;8;48;f2486;Gent;Habib Ndiaye;70;61;80.2;80.2;80.2;80.2;79;78.2;100;5;4;383.9281;1;4;4;p1ql67o8-4 p1vmtkxm-5 plwd90m-8 pptxb9w-3 pr0rqep-1
+121;8;55;f2490;Mechelen;Habib Ndiaye;70;63;80.2;80.2;80.2;80.2;73.2;73.2;100;5;4;366.5781;1;3;1;p1ql67o8-4 p1vmtkxm-5 plwd90m-8 pptxb9w-3 pr0rqep-1
+121;8;62;f2493;Charleroi;Habib Ndiaye;70;67;80.2;80.2;80.2;80.2;77.2;77.2;100;5;5;405;1;1;5;p1iyn2et-0 p1ql67o8-4 p1vmtkxm-5 pptxb9w-3 pr0rqep-1
+121;8;76;f2496;Beerschot;Habib Ndiaye;70;60;80.2;80.2;80.2;80.2;68.4;68.4;100;5;5;405;1;2;3;p1iyn2et-0 p1ql67o8-4 p1vmtkxm-5 pptxb9w-3 pr0rqep-1
+121;8;83;f2499;Beveren;Habib Ndiaye;70;74;80.2;80.2;80.2;80.2;75;74.8;100;5;4;385.0688;1;3;3;p1ql67o8-4 p1vmtkxm-5 plwd90m-8 pptxb9w-3 pr0rqep-1
+121;8;90;f2505;Union SG;Habib Ndiaye;70;74;80.2;80.2;80.2;80.2;73.4;72.8;100;5;5;399.2281;1;4;5;p1iyn2et-0 p1ql67o8-4 p1vmtkxm-5 pptxb9w-3 pr0rqep-1
+121;8;104;f2510;Gent;Lamine Dayo;72;61;80.2;80.2;80.2;80.2;79;79;100;5;4;378.2156;1;5;3;p1ql67o8-4 p1vmtkxm-5 plwd90m-8 pptxb9w-3 pr0rqep-1
+121;8;111;f2514;Mechelen;Lamine Dayo;72;63;80.2;80.2;80.2;80.2;73.2;73;100;5;5;405;1;3;7;p1iyn2et-0 p1ql67o8-4 p1vmtkxm-5 pptxb9w-3 pr0rqep-1
+121;8;118;f2517;Charleroi;Youssouf Tuanzebe;63;67;80.2;80.2;80.2;80.2;76.2;76.2;100;5;4;360.0;1;1;6;p1iyn2et-0 p1ql67o8-4 p1vmtkxm-5 plwd90m-8 pptxb9w-3
+121;8;132;f2520;Beerschot;Youssouf Tuanzebe;63;60;80.2;80.2;80.2;80.2;68.4;68.4;100;5;4;360.0;1;3;3;p1iyn2et-0 p1ql67o8-4 p1vmtkxm-5 plwd90m-8 pptxb9w-3
+121;8;139;f2523;Beveren;Youssouf Tuanzebe;63;74;80.2;80.2;80.2;80.2;75;74.4;100;5;4;360;1;6;4;p1iyn2et-0 p1ql67o8-4 p1vmtkxm-5 plwd90m-8 pptxb9w-3
+121;8;146;f2528;Anderlecht;Youssouf Tuanzebe;63;75;80.2;80.2;80.2;80.2;78.4;78;100;5;4;360;1;3;2;p1iyn2et-0 p1ql67o8-4 p1vmtkxm-5 plwd90m-8 pptxb9w-3
+121;9;27;f1581;Anderlecht;Youssouf Tuanzebe;65;75;79.2;79.2;79.2;79.2;79.2;79.2;100;5;5;416.9062;0;1;4;p1ql67o8-4 p1rm1w93-1 p1vmtkxm-5 p84xuj2-13 pr0rqep-1
+121;9;34;f1586;Mechelen;Youssouf Tuanzebe;65;63;79.2;79.2;79.2;79.2;73.4;73.4;100;5;5;450;1;5;2;p1ql67o8-4 p1rm1w93-1 p1vmtkxm-5 p84xuj2-13 pr0rqep-1
+121;9;48;f1591;Cercle Brugge;Youssouf Tuanzebe;65;60;79.2;79.2;79.2;79.2;69.2;69;100;5;5;420.7219;1;7;2;p1ql67o8-4 p1rm1w93-1 p1vmtkxm-5 p84xuj2-13 pr0rqep-1
+121;9;55;f1596;Union SG;Youssouf Tuanzebe;65;75;79.2;79.2;79.2;79.2;76.8;76.4;100;5;5;416.0063;1;4;4;p1ql67o8-4 p1rm1w93-1 p1vmtkxm-5 p84xuj2-13 pr0rqep-1
+121;9;62;f1600;Beveren;Youssouf Tuanzebe;65;75;79.2;79.2;79.2;79.2;73.8;73.8;100;5;4;369.3813;1;2;4;p1ql67o8-4 p1rm1w93-1 p1vmtkxm-5 p84xuj2-13 plwd90m-8
+121;9;76;f1603;Charleroi;Youssouf Tuanzebe;65;68;79.2;79.2;79.2;79.2;76;76;100;5;4;360.0;1;0;3;p1ql67o8-4 p1rm1w93-1 p1vmtkxm-5 p84xuj2-13 plwd90m-8
+121;9;83;f1606;Gent;Youssouf Tuanzebe;65;61;79.2;79.2;79.2;79.2;80.2;80.2;100;5;4;405;0;2;3;p1ql67o8-4 p1rm1w93-1 p1vmtkxm-5 p84xuj2-13 plwd90m-8
+121;9;90;f1610;Mechelen;Youssouf Tuanzebe;65;63;78.8;78.8;78.8;78.8;73.4;73.4;100;5;3;292.8813;1;0;6;p1py0vp5-1 p1ql67o8-4 p1vmtkxm-5 p84xuj2-13 plwd90m-8
+121;9;104;f1615;Cercle Brugge;Lamine Dayo;73;60;78.8;78.8;78.8;78.8;69.2;69;100;5;3;293.6094;1;6;4;p1py0vp5-1 p1ql67o8-4 p1vmtkxm-5 p84xuj2-13 plwd90m-8
+121;9;111;f1620;Union SG;Lamine Dayo;73;75;78.8;78.8;78.8;78.8;76.8;76.6;100;5;3;270;1;5;3;p1py0vp5-1 p1ql67o8-4 p1vmtkxm-5 p84xuj2-13 plwd90m-8
+121;9;118;f1624;Beveren;Joel Giménez;59;75;78.8;78.8;78.6;78.6;73.8;73.8;100;5;3;315;0;2;2;p1iyn2et-0 p1py0vp5-1 p1ql67o8-4 p1vmtkxm-5 p84xuj2-13
+121;9;132;f1627;Charleroi;Joel Giménez;59;68;78.8;78.8;78.8;78.8;75;75;100;5;3;315;1;1;5;p1py0vp5-1 p1ql67o8-4 p1vmtkxm-5 p84xuj2-13 plwd90m-8
+121;9;139;f1630;Gent;Joel Giménez;59;61;78.8;78.8;78.8;78.8;80.2;79.8;100;5;4;328.0281;0;3;6;p1py0vp5-1 p1ql67o8-4 p1vmtkxm-5 p84xuj2-13 pr0rqep-1
+121;9;146;f1633;Anderlecht;Joel Giménez;59;75;78.8;78.8;78.8;78.8;79.4;79.4;100;5;4;360;0;2;5;p1py0vp5-1 p1ql67o8-4 p1vmtkxm-5 p84xuj2-13 pr0rqep-1
+121;10;27;f1593;Charleroi;Joel Giménez;59;67;78;78;78;78;76.2;75.8;100;4;5;380.0875;1;3;3;p1iyn2et-0 p1ql67o8-4 p1vmtkxm-5 plwd90m-8 pr0rqep-1
+121;10;34;f1597;Mechelen;Joel Giménez;59;62;78;77.6;77.6;77.6;74;74;100;4;4;360;0;3;3;p1o5v8eb-4 p1ql67o8-4 p1vmtkxm-5 plwd90m-8 pr0rqep-1
+121;10;48;f1601;Gent;Joel Giménez;59;62;78;78;78;78;79.2;78.4;99.904;5;5;440.0688;0;3;5;p1iyn2et-0 p1ql67o8-4 p1vmtkxm-5 plwd90m-8 pr0rqep-1
+121;10;55;f1605;Beveren;Joel Giménez;59;76;78;78;78;78;74.2;74.2;100;5;5;450;1;4;3;p1iyn2et-0 p1ql67o8-4 p1vmtkxm-5 plwd90m-8 pr0rqep-1
+121;10;62;f1609;Anderlecht;Joel Giménez;59;75;78;78;78;78;80;80;100;5;5;416.0719;0;2;8;p1iyn2et-0 p1ql67o8-4 p1vmtkxm-5 plwd90m-8 pr0rqep-1
+121;10;76;f1613;Union SG;Joel Giménez;59;75;78;78;78;78;75.6;75.6;100;5;5;450;1;5;3;p1iyn2et-0 p1ql67o8-4 p1vmtkxm-5 plwd90m-8 pr0rqep-1
+121;10;83;f1617;Antwerp;Joel Giménez;59;83;78;78;78;78;73.2;72.8;100;5;5;427.8281;1;4;3;p1iyn2et-0 p1ql67o8-4 p1vmtkxm-5 plwd90m-8 pr0rqep-1
+121;10;90;f1621;Mechelen;Joel Giménez;59;62;78;78;78;78;74;73.6;100;5;5;450;1;2;3;p1iyn2et-0 p1ql67o8-4 p1vmtkxm-5 plwd90m-8 pr0rqep-1
+121;10;104;f1625;Gent;Joel Giménez;59;62;78;78;78;78;79.2;78.4;100;5;5;450;0;3;1;p1iyn2et-0 p1ql67o8-4 p1vmtkxm-5 plwd90m-8 pr0rqep-1
+121;10;111;f1629;Beveren;Joel Giménez;59;76;78;78;78;78;74.2;74.2;100;5;5;450;1;4;3;p1iyn2et-0 p1ql67o8-4 p1vmtkxm-5 plwd90m-8 pr0rqep-1
+121;10;118;f1633;Anderlecht;Joel Giménez;59;75;78;78;78;78;80;80;100;5;5;445.95;0;3;5;p1iyn2et-0 p1ql67o8-4 p1vmtkxm-5 plwd90m-8 pr0rqep-1
+121;10;132;f1637;Union SG;Joel Giménez;59;45;78;78;78;78;75.6;75.6;100;5;5;450;1;5;1;p1iyn2et-0 p1ql67o8-4 p1vmtkxm-5 plwd90m-8 pr0rqep-1
+121;10;139;f1641;Antwerp;Joel Giménez;59;83;78;78;78;78;71.6;71.2;99.751;5;5;434.2063;1;3;5;p1iyn2et-0 p1ql67o8-4 p1vmtkxm-5 plwd90m-8 pr0rqep-1
+121;10;146;f1645;Charleroi;Joel Giménez;59;67;78;78;78;78;76.2;75.8;100;5;5;450;1;2;4;p1iyn2et-0 p1ql67o8-4 p1vmtkxm-5 plwd90m-8 pr0rqep-1
+257;1;27;f1598;Antwerp;Habib Ndiaye;71;64;80.2;80.2;80;80;71;71;100;5;5;417.6094;0;5;2;p1opyvcr-4 p1ql67o8-4 p1r55f26-6 p1sj3fj1-3 p9uv4zz-0
+257;1;34;f1603;Sint-Truiden;Habib Ndiaye;71;56;80.2;80.2;80;80;71;71;100;5;5;443.325;0;3;3;p1opyvcr-4 p1ql67o8-4 p1r55f26-6 p1sj3fj1-3 p9uv4zz-0
+257;1;48;f1607;Genk;Habib Ndiaye;71;60;80.2;80.2;79.6;79.6;73.6;73.6;100;5;4;360;0;1;4;p1opyvcr-4 p1ql67o8-4 p1r55f26-6 p1rp4mg4-0 p9uv4zz-0
+257;1;55;f1610;Union SG;Habib Ndiaye;71;75;80.2;80.2;80.2;80;79.2;78.6;99.587;5;4;403.0406;0;3;5;p1opyvcr-4 p1pqttsy-8 p1ql67o8-4 p1sj3fj1-3 p9uv4zz-0
+257;1;62;f1613;Charleroi;Habib Ndiaye;71;69;80.2;80.2;80;80;70.6;70.6;100;5;5;450;0;1;4;p1opyvcr-4 p1ql67o8-4 p1r55f26-6 p1sj3fj1-3 p9uv4zz-0
+257;1;76;f1616;Anderlecht;Jelle Leclercq;50;63;80.2;80.2;80;80;74;74;100;5;5;425.7969;0;2;3;p1opyvcr-4 p1ql67o8-4 p1r55f26-6 p1sj3fj1-3 p9uv4zz-0
+257;1;83;f1621;Gent;Jelle Leclercq;50;63;80.2;80.2;80;80;70.2;70;100;5;5;391.2094;0;4;2;p1opyvcr-4 p1ql67o8-4 p1r55f26-6 p1sj3fj1-3 p9uv4zz-0
+257;1;90;f1627;Sint-Truiden;Martín Castillo;79;56;80.2;80.2;79.2;79.2;71;71;100;5;4;339.2781;0;3;2;p1ql67o8-4 p1r55f26-6 p1rp4mg4-0 p1sj3fj1-3 p9uv4zz-0
+257;1;104;f1631;Genk;Martín Castillo;79;60;80.2;80.2;80;80;73.8;73.4;100;5;5;405;0;2;2;p1opyvcr-4 p1ql67o8-4 p1r55f26-6 p1sj3fj1-3 p9uv4zz-0
+257;1;111;f1634;Union SG;Martín Castillo;79;75;80.2;80.2;80;80;79.4;79.4;100;5;5;450;0;3;6;p1opyvcr-4 p1ql67o8-4 p1r55f26-6 p1sj3fj1-3 p9uv4zz-0
+257;1;118;f1637;Charleroi;Martín Castillo;79;69;80.2;80.2;80;80;70.6;70.6;100;5;5;400.6406;0;6;2;p1opyvcr-4 p1ql67o8-4 p1r55f26-6 p1sj3fj1-3 p9uv4zz-0
+257;1;132;f1640;Anderlecht;Martín Castillo;79;63;80.2;80.2;80.2;80.2;74;74;100;5;4;343.8594;1;5;1;p1opyvcr-4 p1ql67o8-4 p1rp4mg4-0 p1sj3fj1-3 p9uv4zz-0
+257;1;139;f1645;Gent;Martín Castillo;79;63;80.2;80.2;80;80;70.2;70.2;100;5;5;431.7281;0;3;3;p1opyvcr-4 p1ql67o8-4 p1r55f26-6 p1sj3fj1-3 p9uv4zz-0
+257;1;146;f1650;Antwerp;Martín Castillo;79;64;80.2;80.2;80.2;80.2;71;71;100;5;4;389.6375;1;0;5;p1opyvcr-4 p1ql67o8-4 p1rp4mg4-0 p1sj3fj1-3 p9uv4zz-0
+257;2;27;f1597;Sint-Truiden;Martín Castillo;78;56;81.6;81.6;81.4;81.4;70.8;70.8;100;4;5;450;0;4;2;p16kj01t-2 p1ql67o8-4 p1sj3fj1-3 p9uv4zz-0 pdbw0x4-3
+257;2;34;f1600;Standard;Martín Castillo;78;69;81.6;81.6;81.6;81.6;66.8;66.4;100;4;4;360.0;1;2;5;p16kj01t-2 p1ql67o8-4 p9uv4zz-0 pdbw0x4-3 plkupgu-0
+257;2;48;f1605;Genk;Martín Castillo;78;59;81.6;81.6;81.2;81.2;74;73.2;100;4;4;360;0;5;2;p16kj01t-2 p1ql67o8-4 p1rz4853-1 p9uv4zz-0 pdbw0x4-3
+257;2;55;f1610;Gent;Martín Castillo;78;63;81.6;81.6;81.6;81.4;70.4;70.4;98.987;4;4;382.0562;0;2;7;p16kj01t-2 p1ql67o8-4 p9uv4zz-0 pdbw0x4-3 plkupgu-0
+257;2;62;f1615;Antwerp;Martín Castillo;78;65;81.6;81.6;81.6;81.6;72.2;72.2;100;4;4;360.0;1;2;5;p16kj01t-2 p1ql67o8-4 p9uv4zz-0 pdbw0x4-3 plkupgu-0
+257;2;76;f1619;Union SG;Martín Castillo;78;75;81.8;81.8;81.4;81.4;79.2;79.2;100;4;4;360.0;0;3;5;p16kj01t-2 p1ql67o8-4 p1rz4853-1 p9uv4zz-0 pdbw0x4-3
+257;2;83;f1622;Anderlecht;Martín Castillo;78;64;81.8;81.8;81.4;81.4;74.6;74.6;100;4;4;360;0;4;2;p16kj01t-2 p1ql67o8-4 p1rz4853-1 p9uv4zz-0 pdbw0x4-3
+257;2;90;f1624;Standard;Martín Castillo;78;69;81.8;81.8;81.6;81.6;66.8;66.8;100;4;5;450;0;4;3;p16kj01t-2 p1ql67o8-4 p1sj3fj1-3 p9uv4zz-0 pdbw0x4-3
+257;2;104;f1629;Genk;Martín Castillo;78;59;81.8;81.8;81.6;81.6;74;74;100;4;5;450;0;6;2;p16kj01t-2 p1ql67o8-4 p1sj3fj1-3 p9uv4zz-0 pdbw0x4-3
+257;2;111;f1634;Gent;Martín Castillo;78;63;81.8;81.8;81.8;81.8;70.4;70.4;100;4;4;360;1;7;1;p16kj01t-2 p1ql67o8-4 p9uv4zz-0 pdbw0x4-3 plkupgu-0
+257;2;118;f1639;Antwerp;Martín Castillo;78;65;81.8;81.8;81.8;81.8;72.4;72.4;100;4;4;360;1;5;2;p16kj01t-2 p1ql67o8-4 p9uv4zz-0 pdbw0x4-3 plkupgu-0
+257;2;132;f1643;Union SG;Martín Castillo;78;75;81.8;81.8;81.6;81.6;79.4;79.2;100;4;5;450;0;6;2;p16kj01t-2 p1ql67o8-4 p1sj3fj1-3 p9uv4zz-0 pdbw0x4-3
+257;2;139;f1646;Anderlecht;Martín Castillo;78;64;81.8;81.8;81.6;81.6;74.6;74.6;100;4;5;450;0;3;3;p16kj01t-2 p1ql67o8-4 p1sj3fj1-3 p9uv4zz-0 pdbw0x4-3
+257;2;146;f1649;Sint-Truiden;Martín Castillo;78;56;81.8;81.8;81.8;81.8;70.8;70.8;100;4;4;300.5375;1;7;0;p16kj01t-2 p1ql67o8-4 p9uv4zz-0 pdbw0x4-3 plkupgu-0
+257;3;27;f1599;Antwerp;Martín Castillo;79;65;81.2;81.2;81;81;73.6;72.8;100;5;5;417.7906;0;3;3;p1dnc1sn-3 p1pvy7go-7 p1ql67o8-4 p1sj3fj1-3 p9uv4zz-0
+257;3;34;f1602;Gent;Martín Castillo;79;63;81.2;81.2;81;81;71.8;71.8;100;4;4;386.3656;0;3;5;p10yf4tg-3 p1dnc1sn-3 p1pvy7go-7 p1ql67o8-4 p9uv4zz-0
+257;3;48;f1605;Anderlecht;Martín Castillo;79;65;81.2;81.2;81;81;73.8;73.8;100;4;4;360;0;3;5;p10yf4tg-3 p1dnc1sn-3 p1pvy7go-7 p1ql67o8-4 p9uv4zz-0
+257;3;55;f1608;Union SG;Martín Castillo;79;75;81.4;81.4;81.2;81.2;78.8;78.6;100;4;5;420.1969;0;0;5;p1dnc1sn-3 p1pvy7go-7 p1ql67o8-4 p1sj3fj1-3 p9uv4zz-0
+257;3;62;f1613;Standard;Martín Castillo;79;80;81.4;81.4;81.4;81.4;70;69.6;100;4;4;360;1;6;1;p1dnc1sn-3 p1pvy7go-7 p1ql67o8-4 p1vej49w-2 p9uv4zz-0
+257;3;76;f1618;Westerlo;Martín Castillo;79;70;81.4;81.4;81.2;81.2;71.4;71.4;100;4;5;414.3875;0;2;1;p1dnc1sn-3 p1pvy7go-7 p1ql67o8-4 p1sj3fj1-3 p9uv4zz-0
+257;3;83;f1623;OH Leuven;Martín Castillo;79;54;81.4;81.4;81.2;81.2;65.2;65.2;100;4;4;358.5531;0;3;4;p10yf4tg-3 p1dnc1sn-3 p1pvy7go-7 p1ql67o8-4 p9uv4zz-0
+257;3;90;f1626;Gent;Martín Castillo;79;63;81.4;81.4;81.2;81.2;71.8;71.8;100;6;5;450;0;4;2;p1dnc1sn-3 p1pvy7go-7 p1ql67o8-4 p1sj3fj1-3 p9uv4zz-0
+257;3;104;f1629;Anderlecht;Martín Castillo;79;65;81.4;81.4;81.2;81.2;73.8;73.6;100;6;5;449.8281;0;5;1;p1dnc1sn-3 p1pvy7go-7 p1ql67o8-4 p1sj3fj1-3 p9uv4zz-0
+257;3;111;f1632;Union SG;Martín Castillo;79;75;81.4;81.4;81.2;81.2;78.8;78.8;100;6;5;405;0;2;5;p1dnc1sn-3 p1pvy7go-7 p1ql67o8-4 p1sj3fj1-3 p9uv4zz-0
+257;3;118;f1637;Standard;Martín Castillo;79;80;81.4;81.4;81.2;81.2;70;68.8;100;6;4;360;0;5;3;p10yf4tg-3 p1dnc1sn-3 p1pvy7go-7 p1ql67o8-4 p9uv4zz-0
+257;3;132;f1642;Westerlo;Martín Castillo;79;70;81.2;81.2;81;81;71.4;71;100;5;4;331.9187;0;2;3;p1dnc1sn-3 p1pvy7go-7 p1ql67o8-4 p1rp4mg4-0 p9uv4zz-0
+257;3;139;f1647;OH Leuven;Martín Castillo;79;54;81.2;81.2;81.2;81.2;65.2;65.2;100;5;5;439.0281;1;1;2;p1dnc1sn-3 p1pvy7go-7 p1ql67o8-4 p1sj3fj1-3 p9uv4zz-0
+257;3;146;f1651;Antwerp;Jelle Leclercq;50;65;81.2;81.2;81.2;81.2;73.6;73.6;100;5;4;388.5;1;3;5;p10yf4tg-3 p1dnc1sn-3 p1pvy7go-7 p1ql67o8-4 p9uv4zz-0
+257;4;27;f1596;Zulte Waregem;Ethan Leigh;59;72;82.8;82.8;82.8;82.8;69.6;69.4;100;4;5;450;1;4;2;p1dnc1sn-3 p1dzm8uc-1 p1oopze3-2 p1ql67o8-4 p9uv4zz-0
+257;4;34;f1601;Gent;Ethan Leigh;59;62;82.8;82.8;82.8;82.8;75.4;75.4;100;4;5;404.9844;1;2;3;p1dnc1sn-3 p1dzm8uc-1 p1oopze3-2 p1ql67o8-4 p9uv4zz-0
+257;4;48;f1606;Union SG;Ethan Leigh;59;74;82.8;82.8;82.8;82.8;79.4;79.2;100;4;5;450;1;3;5;p1dnc1sn-3 p1dzm8uc-1 p1oopze3-2 p1ql67o8-4 p9uv4zz-0
+257;4;55;f1611;Anderlecht;Ethan Leigh;59;64;82.8;82.8;82.8;82.8;73.4;73.4;100;4;5;450;1;5;3;p1dnc1sn-3 p1dzm8uc-1 p1oopze3-2 p1ql67o8-4 p9uv4zz-0
+257;4;62;f1615;OH Leuven;Ethan Leigh;59;54;82.8;82.8;82.4;82.4;66.8;66.8;99.859;4;4;398.5219;0;4;1;p1dzm8uc-1 p1oopze3-2 p1ql67o8-4 p9uv4zz-0 ptqwl01-3
+257;4;76;f1618;Westerlo;Ethan Leigh;59;70;82.8;82.8;82.4;82.4;72.4;71.4;100;4;4;405;0;3;4;p1dzm8uc-1 p1oopze3-2 p1ql67o8-4 p9uv4zz-0 ptqwl01-3
+257;4;83;f1621;Antwerp;Ethan Leigh;59;67;82.8;82.8;82.8;82.8;79;78.6;100;4;5;450;1;3;7;p1dnc1sn-3 p1dzm8uc-1 p1oopze3-2 p1ql67o8-4 p9uv4zz-0
+257;4;90;f1625;Gent;Ethan Leigh;59;62;80.4;80.4;80.2;80.2;75;74.8;100;4;4;360;0;2;6;p1dnc1sn-3 p1dzm8uc-1 p1ql67o8-4 p1rz4853-1 p9uv4zz-0
+257;4;104;f1630;Union SG;Jelle Leclercq;51;74;80.4;80.4;80.4;80.4;79.4;79.2;100;4;4;360;1;3;2;p1dnc1sn-3 p1dzm8uc-1 p1ql67o8-4 p9uv4zz-0 ptqwl01-3
+257;4;111;f1635;Anderlecht;Jelle Leclercq;51;64;80.4;80.4;80.4;80.4;73.4;73.4;100;4;4;360;1;1;5;p1dnc1sn-3 p1dzm8uc-1 p1ql67o8-4 p9uv4zz-0 ptqwl01-3
+257;4;118;f1639;OH Leuven;Harvey Cooper;63;54;80.4;80.4;80.2;80.2;66.8;66.8;100;4;4;360;0;5;0;p1dnc1sn-3 p1dzm8uc-1 p1ql67o8-4 p1rz4853-1 p9uv4zz-0
+257;4;132;f1642;Westerlo;Harvey Cooper;63;70;80.4;80.4;80.2;80.2;72.4;72.2;100;4;4;360;0;5;2;p1dnc1sn-3 p1dzm8uc-1 p1ql67o8-4 p1rz4853-1 p9uv4zz-0
+257;4;139;f1645;Antwerp;Harvey Cooper;63;67;80.4;79.2;79.2;79.2;78.4;78;100;3;3;270;0;6;1;p1dnc1sn-3 p1dzm8uc-1 p1ql67o8-4 p1rz4853-1 ptqwl01-3
+257;4;146;f1648;Zulte Waregem;Harvey Cooper;63;66;80.4;80.4;80.2;80.2;69.6;69.4;100;4;4;360;0;4;1;p1dnc1sn-3 p1dzm8uc-1 p1ql67o8-4 p1rz4853-1 p9uv4zz-0
+257;5;27;f2218;Mechelen;Harvey Cooper;63;66;80.2;80.2;79.6;79.6;70;69.8;100;3;5;439.1844;0;2;4;p16uilqs-5 p1dnc1sn-3 p1ql67o8-4 p1rz4853-1 p9uv4zz-0
+257;5;34;f2222;Gent;Harvey Cooper;63;60;80.2;80.2;80.2;80.2;72.6;72.6;100;3;4;360.0;1;2;4;p16uilqs-5 p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p9uv4zz-0
+257;5;48;f2226;Union SG;Harvey Cooper;63;74;80.2;80.2;80.2;80.2;78.4;78.4;100;4;4;360.0;1;2;3;p16uilqs-5 p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p9uv4zz-0
+257;5;55;f2230;Zulte Waregem;Harvey Cooper;63;60;80.2;80.2;80.2;80.2;69.4;69.4;100;4;4;379.5281;1;1;3;p16uilqs-5 p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p9uv4zz-0
+257;5;62;f2234;Westerlo;Harvey Cooper;63;69;80.2;80.2;80.2;80.2;71;71;100;4;4;360;1;5;2;p16uilqs-5 p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p9uv4zz-0
+257;5;76;f2238;Anderlecht;Harvey Cooper;63;64;80.2;80.2;80.2;80.2;76.6;76;100;4;4;360;1;2;2;p16uilqs-5 p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p9uv4zz-0
+257;5;83;f2242;Antwerp;Harvey Cooper;63;67;80.2;80.2;80.2;80.2;76.6;76.4;100;4;4;384.1719;1;3;7;p16uilqs-5 p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p9uv4zz-0
+257;5;90;f2246;Gent;Jelle Leclercq;51;60;80;80;80;80;72.6;72.6;100;4;3;270;1;4;3;p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p1sj3fj1-3 p9uv4zz-0
+257;5;104;f2250;Union SG;Jelle Leclercq;51;74;80;80;80;80;78.4;78.4;100;4;3;270.0;1;0;7;p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p1sj3fj1-3 p9uv4zz-0
+257;5;111;f2254;Zulte Waregem;Habib Ndiaye;71;60;80;80;80;80;69.4;69.4;100;4;3;295.5594;1;3;2;p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p1sj3fj1-3 p9uv4zz-0
+257;5;118;f2258;Westerlo;Habib Ndiaye;71;69;80;80;80;80;71.2;70.8;100;4;3;295.6;1;3;5;p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p1sj3fj1-3 p9uv4zz-0
+257;5;132;f2262;Anderlecht;Habib Ndiaye;71;64;80;80;80;80;76.2;76.2;99.981;4;3;271.2094;1;2;4;p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p1sj3fj1-3 p9uv4zz-0
+257;5;139;f2266;Antwerp;Habib Ndiaye;71;67;80;80;80;80;76.6;76.2;100;4;3;270;1;5;1;p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p1sj3fj1-3 p9uv4zz-0
+257;5;146;f2270;Mechelen;Habib Ndiaye;71;66;80;80;80;80;70;69.6;100;4;3;270.0;1;3;7;p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p1sj3fj1-3 p9uv4zz-0
+257;6;27;f2011;Standard;Daniel Kennedy;76;81;80.8;80.8;80.8;80.8;70;69.6;100;3;5;450;1;3;3;p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p9uv4zz-0 pygm4iu-0
+257;6;34;f2016;Dender;Daniel Kennedy;76;63;80.8;80.8;80.8;80.8;63;63;100;3;5;450;1;6;0;p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p9uv4zz-0 pygm4iu-0
+257;6;41;f2020;Beveren;Daniel Kennedy;76;72;80.8;75.8;75.8;75.8;70;69.4;100;2;3;270;0;5;3;p1bmou86-0 p1mpneux-6 p6w426z-1 p9uv4zz-0 pygm4iu-0
+257;6;55;f2023;OH Leuven;Daniel Kennedy;76;53;80.8;80.8;80.8;80.8;67;66.4;100;4;5;450;1;2;5;p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p9uv4zz-0 pygm4iu-0
+257;6;62;f2026;Cercle Brugge;Daniel Kennedy;76;53;80.8;80.8;80.8;80.8;65.8;65.2;100;4;5;450;1;7;1;p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p9uv4zz-0 pygm4iu-0
+257;6;70;f2029;RWDM;Daniel Kennedy;76;73;80.8;75.8;75.8;75.8;64;64;100;2;3;270;0;1;2;p1bmou86-0 p1mpneux-6 p6w426z-1 p9uv4zz-0 pygm4iu-0
+257;6;83;f2034;Beerschot;Daniel Kennedy;76;63;80.8;80.8;80.8;80.8;68.6;68.4;100;4;5;450;1;1;4;p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p9uv4zz-0 pygm4iu-0
+257;6;90;f2040;Dender;Daniel Kennedy;76;63;80.8;80.8;80.8;80.8;63;62.8;100;5;5;450;1;6;2;p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p9uv4zz-0 pygm4iu-0
+257;6;96;f2044;Beveren;Daniel Kennedy;76;72;80.8;77.8;77.8;77.8;70.2;70;100;3;3;270;0;2;2;p1bmou86-0 p1rp4mg4-0 p6w426z-1 p9uv4zz-0 pygm4iu-0
+257;6;111;f2047;OH Leuven;Daniel Kennedy;76;53;80.8;80.8;80.8;80.8;68.4;68;100;5;5;450;1;4;3;p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p9uv4zz-0 pygm4iu-0
+257;6;118;f2050;Cercle Brugge;Daniel Kennedy;76;53;80.8;80.8;80.8;80.8;65.8;65.2;100;5;5;442.9;1;1;2;p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p9uv4zz-0 pygm4iu-0
+257;6;132;f2053;RWDM;Daniel Kennedy;76;73;80.8;80.8;80.8;80.8;64;64;100;5;5;430.0281;1;2;6;p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p9uv4zz-0 pygm4iu-0
+257;6;139;f2058;Beerschot;Jelle Leclercq;51;63;80.8;80.8;80.8;80.8;68.6;68.4;100;5;5;427.1156;1;1;7;p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p9uv4zz-0 pygm4iu-0
+257;6;146;f2063;Standard;Jelle Leclercq;51;81;80.8;80.8;80.8;80.8;70;70;100;5;5;450;1;5;1;p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p9uv4zz-0 pygm4iu-0
+257;7;27;f2711;Standard;Wilfried Fofana;68;81;80.2;80.2;80.2;80.2;73;71.8;100;2;5;450;1;0;7;p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p1rz4853-1 p9uv4zz-0
+257;7;34;f2716;Dender;Wilfried Fofana;68;63;80.2;80.2;80.2;80.2;62.8;62.8;100;2;5;450;1;3;4;p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p1rz4853-1 p9uv4zz-0
+257;7;41;f2721;Union SG;Wilfried Fofana;68;57;80.2;75.2;75.2;75.2;78.6;77.6;100;0;3;270;0;3;2;p1bmou86-0 p1rz4853-1 p6w426z-1 p8w8nto-1 p9uv4zz-0
+257;7;55;f2725;OH Leuven;Wilfried Fofana;68;53;80.2;80.2;80.2;80.2;65.8;65.8;100;2;5;450;1;3;3;p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p1rz4853-1 p9uv4zz-0
+257;7;62;f2728;Genk;Wilfried Fofana;68;46;80.2;80.2;80.2;80.2;71.6;71.6;100;2;5;450;1;2;5;p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p1rz4853-1 p9uv4zz-0
+257;7;70;f2731;RWDM;Wilfried Fofana;68;73;80.2;75.2;75.2;75.2;62.6;62.6;100;1;3;270;0;3;2;p1bmou86-0 p1rz4853-1 p6w426z-1 p8w8nto-1 p9uv4zz-0
+257;7;83;f2734;Beveren;Wilfried Fofana;68;73;80.2;80.2;80.2;80.2;72;71.6;100;3;5;450;1;4;2;p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p1rz4853-1 p9uv4zz-0
+257;7;90;f2740;Dender;Wilfried Fofana;68;63;80.2;80.2;80.2;80.2;63.2;63.2;100;3;5;450;1;5;1;p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p1rz4853-1 p9uv4zz-0
+257;7;96;f2745;Union SG;Wilfried Fofana;68;71;80.2;80.2;80.2;80.2;78.6;78.6;100;4;5;450;1;2;4;p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p1rz4853-1 p9uv4zz-0
+257;7;111;f2749;OH Leuven;Wilfried Fofana;68;53;80.2;80.2;80.2;80.2;65.8;65.8;100;4;5;450;1;3;4;p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p1rz4853-1 p9uv4zz-0
+257;7;118;f2752;Genk;Wilfried Fofana;68;46;80.2;80.2;80.2;80.2;71.6;71.6;100;4;5;450;1;4;5;p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p1rz4853-1 p9uv4zz-0
+257;7;132;f2755;RWDM;Jelle Leclercq;51;57;80.2;80.2;80.2;80.2;62.6;62.6;100;4;5;450;1;7;2;p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p1rz4853-1 p9uv4zz-0
+257;7;139;f2758;Beveren;Jelle Leclercq;51;73;80.2;80.2;80.2;80.2;71.2;70.8;100;4;5;450;1;3;5;p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p1rz4853-1 p9uv4zz-0
+257;7;146;f2763;Standard;Désiré Legrand;69;81;80.2;80.2;80.2;80.2;73;72;100;4;5;450;1;3;3;p1bmou86-0 p1dnc1sn-3 p1ql67o8-4 p1rz4853-1 p9uv4zz-0
+257;8;27;f2736;OH Leuven;Désiré Legrand;69;54;73.8;73.8;73.8;73.8;67;66.6;100;4;5;450;1;2;4;p1bmou86-0 p1ql67o8-4 p1rz4853-1 p6w426z-1 pgr6o2n-0
+257;8;34;f2740;RWDM;Désiré Legrand;69;57;73.8;73.8;73;73;64.6;64.4;100;4;4;418.0656;0;2;1;p1bmou86-0 p1ql67o8-4 p1rz4853-1 p6w426z-1 p7qig6w-3
+257;8;41;f2743;Genk;Désiré Legrand;69;47;73.8;67.4;67.4;67.4;71.2;71.2;100;3;4;360;0;5;1;p1bmou86-0 p1rz4853-1 p6w426z-1 p7qig6w-3 pgr6o2n-0
+257;8;55;f2746;Sint-Truiden;Désiré Legrand;69;62;74.8;74.8;74.8;74.4;66.8;66.8;98.595;5;4;360;0;2;4;p1bmou86-0 p1o5v8eb-4 p1ql67o8-4 p1rz4853-1 p6w426z-1
+257;8;62;f2749;Beveren;Désiré Legrand;69;74;74.8;74.8;74.8;74.8;71.4;71.4;100;5;4;360;1;2;6;p1bmou86-0 p1o5v8eb-4 p1ql67o8-4 p1rz4853-1 p6w426z-1
+257;8;75;f2754;Westerlo;Désiré Legrand;69;69;74.8;74.8;74.8;74.8;76.6;76.6;100;6;4;360;0;4;5;p1bmou86-0 p1o5v8eb-4 p1ql67o8-4 p1rz4853-1 p6w426z-1
+257;8;83;f2759;Dender;Désiré Legrand;69;63;74.8;74.8;74.8;74.4;63.8;63.8;98.637;6;4;360;0;2;3;p1bmou86-0 p1o5v8eb-4 p1ql67o8-4 p1rz4853-1 p6w426z-1
+257;8;90;f2764;RWDM;Jelle Leclercq;50;57;74.8;74.8;74.8;74.8;64.6;64.4;100;6;4;360;1;3;6;p1bmou86-0 p1o5v8eb-4 p1ql67o8-4 p1rz4853-1 p6w426z-1
+257;8;96;f2767;Genk;Jelle Leclercq;50;55;74.8;74.8;74.8;74.8;71.2;71.2;100;5;4;360;1;1;5;p1bmou86-0 p1o5v8eb-4 p1ql67o8-4 p1rz4853-1 p6w426z-1
+257;8;111;f2770;Sint-Truiden;Jelle Leclercq;50;62;74.8;74.8;74.8;74.8;66.8;66.8;100;6;4;360;1;5;0;p1bmou86-0 p1o5v8eb-4 p1ql67o8-4 p1rz4853-1 p6w426z-1
+257;8;118;f2773;Beveren;Mohamed Maaloul;69;74;74.8;74.8;74.8;74.8;71.4;71.4;100;7;4;360;1;1;5;p1bmou86-0 p1o5v8eb-4 p1ql67o8-4 p1rz4853-1 p6w426z-1
+257;8;132;f2778;Westerlo;Mohamed Maaloul;69;69;75;75;75;75;76.6;76.4;100;7;4;360;0;1;3;p1bmou86-0 p1o5v8eb-4 p1ql67o8-4 p1rz4853-1 p6w426z-1
+257;8;139;f2783;Dender;Mohamed Maaloul;69;63;75;75;75;74.4;63.8;63.8;97.642;7;4;360;0;1;4;p1bmou86-0 p1o5v8eb-4 p1ql67o8-4 p1rz4853-1 p6w426z-1
+257;8;146;f2788;OH Leuven;Mohamed Maaloul;69;54;75;75;75;75;66.4;66.4;100;7;4;360;1;4;1;p1bmou86-0 p1o5v8eb-4 p1ql67o8-4 p1rz4853-1 p6w426z-1
+257;9;27;f1699;Lierse;Mohamed Maaloul;68;53;71.4;71.4;71.4;71.4;57;56.8;100;4;5;450;1;4;0;p1brh11o-1 p1o5v8eb-4 p1ql67o8-4 p1rz4853-1 p6w426z-1
+257;9;34;f1704;Francs Borains;Mohamed Maaloul;68;59;71.4;71.4;71.4;71.4;55;54.8;100;4;5;440.7781;1;3;0;p1brh11o-1 p1o5v8eb-4 p1ql67o8-4 p1rz4853-1 p6w426z-1
+257;9;41;f1709;Kortrijk;Mohamed Maaloul;68;56;71.4;65.8;65.8;65.8;57;56.8;100;2;4;360;0;1;2;p1brh11o-1 p1o5v8eb-4 p1rz4853-1 p6w426z-1 pgr6o2n-0
+257;9;55;f1714;Lokeren;Mohamed Maaloul;68;49;71.4;71.4;71.4;71.4;55.6;55.6;100;4;5;450;1;4;2;p1brh11o-1 p1o5v8eb-4 p1ql67o8-4 p1rz4853-1 p6w426z-1
+257;9;62;f1718;Patro Eisden;Mohamed Maaloul;68;63;71.4;71.4;71.4;71.4;56;56;100;4;5;450;1;6;2;p1brh11o-1 p1o5v8eb-4 p1ql67o8-4 p1rz4853-1 p6w426z-1
+257;9;70;f1721;Cercle Brugge;Mohamed Maaloul;68;54;71.4;65.8;65.8;65.8;63.8;63.8;100;2;4;360;0;2;3;p1brh11o-1 p1o5v8eb-4 p1rz4853-1 p6w426z-1 pgr6o2n-0
+257;9;83;f1724;Eupen;Mohamed Maaloul;68;57;71.4;71.4;71.4;71.4;60.4;60.2;100;4;5;450;1;1;3;p1brh11o-1 p1o5v8eb-4 p1ql67o8-4 p1rz4853-1 p6w426z-1
+257;9;90;f1728;Francs Borains;Mohamed Maaloul;68;59;71.4;71.4;71.4;71.4;55;55;100;4;5;450;1;2;1;p1brh11o-1 p1o5v8eb-4 p1ql67o8-4 p1rz4853-1 p6w426z-1
+257;9;96;f1733;Kortrijk;Mohamed Maaloul;68;56;71.4;71.4;71.4;71.4;57.2;57.2;100;4;5;450;1;4;1;p1brh11o-1 p1o5v8eb-4 p1ql67o8-4 p1rz4853-1 p6w426z-1
+257;9;111;f1738;Lokeren;Mohamed Maaloul;68;49;71.4;71.4;71.4;71.2;55.6;55.6;99.539;4;5;437.6906;0;3;0;p1brh11o-1 p1o5v8eb-4 p1ql67o8-4 p1rz4853-1 p6w426z-1
+257;9;118;f1742;Patro Eisden;Mohamed Maaloul;68;63;71.4;71.4;71.4;71.4;56;56;100;4;5;419.1062;1;4;1;p1brh11o-1 p1o5v8eb-4 p1ql67o8-4 p1rz4853-1 p6w426z-1
+257;9;132;f1745;Cercle Brugge;Mohamed Maaloul;68;54;71.4;71.4;71.4;71.4;63.8;63.8;100;4;5;450;1;2;3;p1brh11o-1 p1o5v8eb-4 p1ql67o8-4 p1rz4853-1 p6w426z-1
+257;9;139;f1748;Eupen;Mohamed Maaloul;68;57;71.4;71.4;71.4;71.4;60.4;60;100;5;5;420.25;1;3;2;p1brh11o-1 p1o5v8eb-4 p1ql67o8-4 p1rz4853-1 p6w426z-1
+257;9;146;f1751;Lierse;Mohamed Maaloul;68;53;71.4;71.4;71.4;71.4;57.8;57.2;100;5;5;450;1;5;1;p1brh11o-1 p1o5v8eb-4 p1ql67o8-4 p1rz4853-1 p6w426z-1
+257;10;27;f2204;Sint-Truiden;Mohamed Maaloul;68;65;70;70;70;70;67.8;67.8;100;6;5;450;1;1;2;p1a7vxub-4 p1o5v8eb-4 p1rz4853-1 p1szq5cu-7 po8b0ek-2
+257;10;34;f2209;Zulte Waregem;Mohamed Maaloul;68;60;70;70;69.4;69.4;71.2;71.2;100;6;4;405;0;3;2;p1o5v8eb-4 p1rz4853-1 p1szq5cu-7 po8b0ek-2 ptt6x7d-24
+257;10;41;f2213;Anderlecht;Mohamed Maaloul;68;56;70;70;69.4;69.4;74.2;72.8;100;6;4;407.9656;0;3;2;p1o5v8eb-4 p1rz4853-1 p1szq5cu-7 po8b0ek-2 ptt6x7d-24
+257;10;55;f2216;Dender;Mohamed Maaloul;68;69;70;70;69.4;69.4;64.6;64.4;100;6;4;381.1531;0;2;5;p1o5v8eb-4 p1rz4853-1 p1szq5cu-7 po8b0ek-2 ptt6x7d-24
+257;10;62;f2219;Union SG;Mohamed Maaloul;68;59;70;70;69.4;69.4;73.8;73.8;100;6;4;401.9563;0;2;3;p1o5v8eb-4 p1rz4853-1 p1szq5cu-7 po8b0ek-2 ptt6x7d-24
+257;10;70;f2222;OH Leuven;Mohamed Maaloul;68;56;70;70;69.4;69.4;67;66;100;6;4;360.0;0;2;7;p1o5v8eb-4 p1rz4853-1 p1szq5cu-7 po8b0ek-2 ptt6x7d-24
+257;10;83;f2227;Eupen;Mohamed Maaloul;68;57;70;70;69.4;69.4;61;60.8;100;6;4;406.4875;0;4;1;p1o5v8eb-4 p1rz4853-1 p1szq5cu-7 po8b0ek-2 ptt6x7d-24
+257;10;90;f2233;Zulte Waregem;Mohamed Maaloul;68;60;68.8;68.8;68.8;68.8;71.2;71.2;100;5;4;349.8344;0;0;4;p1a7vxub-4 p1o5v8eb-4 p1rz4853-1 po8b0ek-2 ptt6x7d-24
+257;10;96;f2237;Anderlecht;Mohamed Maaloul;68;56;68.8;68.8;68;68;74.2;72.8;100;5;3;315;0;1;2;p1brh11o-1 p1o5v8eb-4 p1rz4853-1 po8b0ek-2 ptt6x7d-24
+257;10;111;f2240;Dender;Mohamed Maaloul;68;69;68.8;68.8;68.6;68.2;64.6;64.4;97.929;5;4;360;0;1;1;p1a7vxub-4 p1brh11o-1 p1o5v8eb-4 p1rz4853-1 po8b0ek-2
+257;10;118;f2243;Union SG;Mohamed Maaloul;68;59;68.8;68.8;68.8;68.8;74;74;100;5;4;360;0;3;4;p1a7vxub-4 p1o5v8eb-4 p1rz4853-1 po8b0ek-2 ptt6x7d-24
+257;10;132;f2246;OH Leuven;Mohamed Maaloul;68;56;68.8;68.8;68.8;68.8;66.2;66.2;100;5;4;360;1;2;4;p1a7vxub-4 p1o5v8eb-4 p1rz4853-1 po8b0ek-2 ptt6x7d-24
+257;10;139;f2251;Eupen;Mohamed Maaloul;68;57;68.8;68.8;68;68;59.8;59.4;100;5;3;321.9219;0;4;1;p1brh11o-1 p1o5v8eb-4 p1rz4853-1 po8b0ek-2 ptt6x7d-24
+257;10;146;f2256;Sint-Truiden;Mohamed Maaloul;68;65;68.8;68.8;68.8;68.8;67.8;67.8;100;5;4;360;1;4;1;p1a7vxub-4 p1o5v8eb-4 p1rz4853-1 po8b0ek-2 ptt6x7d-24

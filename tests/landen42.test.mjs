@@ -17,7 +17,9 @@ test('Werkland en nationaliteit blijven afzonderlijk. Alle externe profs zijn te
  const all=direct(w),pool=I.pool42(w);
  for(const p of all){
   assert.ok(A.byCode[p.nat]);assert.ok(!seen.has(p.id));seen.add(p.id);
-  assert.ok(pool[p.nat].includes(p));
+  const represented=p.dual49?.rep??p.nat;
+  assert.ok([p.nat,p.dual49?.also].includes(represented));
+  assert.ok(pool[represented].includes(p));
  }
  assert.equal(seen.size,Object.values(pool).flat().length);
  const rows=Y.filter(w,w.teams.c0,{}),byId=new Map(rows.map(x=>[x.p.id,x]));
@@ -35,7 +37,7 @@ test('Werkland en nationaliteit blijven afzonderlijk. Alle externe profs zijn te
    assert.ok(p.young42&&!p.contract&&!p.origin42.initial);
   }
  }
- const immigrant=pro.find(p=>p.nat!==p.origin42.code),employer=byId.get(immigrant.id).club;
+ const immigrant=pro.find(p=>p.nat!==p.origin42.code&&!p.dual49),employer=byId.get(immigrant.id).club;
  const match=Y.filter(w,w.teams.c0,{country:employer.country,nat:immigrant.nat});
  assert.equal(match.find(x=>x.p.id===immigrant.id)?.club,employer);
  assert.ok(!I.eligibleNationals(w,'n'+employer.code).includes(immigrant));

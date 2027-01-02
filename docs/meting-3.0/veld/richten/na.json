@@ -1,0 +1,2255 @@
+{
+  "worker": "12300f6493807a2adfc4ce815659f1aaa4bdbb60febad40d6e3adf610ba15b06",
+  "node": "24.22.3",
+  "n_seeds": 16,
+  "results": {
+    "loopbaan": {
+      "Bayern–Helmond": {
+        "n": 64,
+        "win": 64,
+        "draw": 0,
+        "loss": 0,
+        "diff": 5.484375,
+        "range": [
+          1,
+          11
+        ],
+        "omit_one_diff": [
+          5.366666666666666,
+          5.65
+        ],
+        "omit_one_wins": [
+          60,
+          60
+        ],
+        "side": [
+          {
+            "n": 32,
+            "win": 32,
+            "draw": 0,
+            "loss": 0,
+            "diff": 5.59375,
+            "range": [
+              1,
+              11
+            ]
+          },
+          {
+            "n": 32,
+            "win": 32,
+            "draw": 0,
+            "loss": 0,
+            "diff": 5.375,
+            "range": [
+              1,
+              11
+            ]
+          }
+        ],
+        "first": [
+          {
+            "n": 32,
+            "win": 32,
+            "draw": 0,
+            "loss": 0,
+            "diff": 5.09375,
+            "range": [
+              1,
+              10
+            ]
+          },
+          {
+            "n": 32,
+            "win": 32,
+            "draw": 0,
+            "loss": 0,
+            "diff": 5.875,
+            "range": [
+              1,
+              11
+            ]
+          }
+        ],
+        "teams": [
+          {
+            "rating": 92.6625,
+            "trainer": 81.25,
+            "actions": 1298,
+            "open_play": 1154,
+            "moves_per_game": 20.28125,
+            "xg": 6.45334375,
+            "ready_seconds": 4.933,
+            "per_game": {
+              "attack": 11.906,
+              "on": 8.672,
+              "goal": 6.359,
+              "own": 0.047,
+              "miss": 0.406,
+              "bank": 13.016,
+              "counter": 0.625,
+              "clear": 7.125,
+              "success": 5.344,
+              "subs": 1.141,
+              "waste": 0.0
+            },
+            "per_move": {
+              "sight": 83.768,
+              "tactics": 84.046,
+              "depth": 55.661,
+              "tries": 166.489,
+              "aim": 0.422,
+              "power": 0.014,
+              "reply": 0.391
+            },
+            "conversion": [
+              342,
+              456
+            ],
+            "totals": {
+              "shots": 1298,
+              "attack": 762,
+              "on": 555,
+              "goal": 407,
+              "own": 3,
+              "bank": 833,
+              "counter": 40,
+              "miss": 26,
+              "waste": 0,
+              "sight": 108731.28352242925,
+              "tactics": 109092.35561060454,
+              "depth": 72248,
+              "tries": 216103,
+              "ready": 768369,
+              "aim": 547.6126686840058,
+              "power": 18.687238046344206,
+              "xg": 413014,
+              "clear": 456,
+              "success": 342,
+              "reply": 508,
+              "kick": 144,
+              "subs": 73
+            }
+          },
+          {
+            "rating": 44.2,
+            "trainer": 55,
+            "actions": 1314,
+            "open_play": 839,
+            "moves_per_game": 20.53125,
+            "xg": 0.775515625,
+            "ready_seconds": 2.084,
+            "per_game": {
+              "attack": 1.922,
+              "on": 1.422,
+              "goal": 0.844,
+              "own": 0.016,
+              "miss": 2.812,
+              "bank": 7.516,
+              "counter": 0.5,
+              "clear": 0.984,
+              "success": 0.688,
+              "subs": 0.578,
+              "waste": 0.0
+            },
+            "per_move": {
+              "sight": 43.567,
+              "tactics": 45.888,
+              "depth": 15.075,
+              "tries": 25.367,
+              "aim": 0.923,
+              "power": 0.031,
+              "reply": 0.922
+            },
+            "conversion": [
+              44,
+              63
+            ],
+            "totals": {
+              "shots": 1314,
+              "attack": 123,
+              "on": 91,
+              "goal": 54,
+              "own": 1,
+              "bank": 481,
+              "counter": 32,
+              "miss": 180,
+              "waste": 0,
+              "sight": 57247.60530712522,
+              "tactics": 60296.786618139115,
+              "depth": 19809,
+              "tries": 33332,
+              "ready": 328582,
+              "aim": 1212.3268744220711,
+              "power": 40.14645716289044,
+              "xg": 49633,
+              "clear": 63,
+              "success": 44,
+              "reply": 1212,
+              "kick": 475,
+              "subs": 37
+            }
+          }
+        ]
+      },
+      "Real–Barcelona": {
+        "n": 64,
+        "win": 32,
+        "draw": 2,
+        "loss": 30,
+        "diff": 0.421875,
+        "range": [
+          -9,
+          11
+        ],
+        "omit_one_diff": [
+          0.25,
+          0.6166666666666667
+        ],
+        "omit_one_wins": [
+          28,
+          31
+        ],
+        "side": [
+          {
+            "n": 32,
+            "win": 16,
+            "draw": 2,
+            "loss": 14,
+            "diff": 0.34375,
+            "range": [
+              -9,
+              6
+            ]
+          },
+          {
+            "n": 32,
+            "win": 16,
+            "draw": 0,
+            "loss": 16,
+            "diff": 0.5,
+            "range": [
+              -7,
+              11
+            ]
+          }
+        ],
+        "first": [
+          {
+            "n": 32,
+            "win": 14,
+            "draw": 1,
+            "loss": 17,
+            "diff": 0.125,
+            "range": [
+              -9,
+              8
+            ]
+          },
+          {
+            "n": 32,
+            "win": 18,
+            "draw": 1,
+            "loss": 13,
+            "diff": 0.71875,
+            "range": [
+              -7,
+              11
+            ]
+          }
+        ],
+        "teams": [
+          {
+            "rating": 91.9,
+            "trainer": 75.5,
+            "actions": 1205,
+            "open_play": 842,
+            "moves_per_game": 18.828125,
+            "xg": 4.594609375,
+            "ready_seconds": 3.661,
+            "per_game": {
+              "attack": 7.625,
+              "on": 6.031,
+              "goal": 4.547,
+              "own": 0.078,
+              "miss": 0.359,
+              "bank": 11.734,
+              "counter": 1.672,
+              "clear": 5.0,
+              "success": 3.781,
+              "subs": 1.016,
+              "waste": 0.0
+            },
+            "per_move": {
+              "sight": 82.419,
+              "tactics": 81.657,
+              "depth": 48.404,
+              "tries": 139.422,
+              "aim": 0.413,
+              "power": 0.015,
+              "reply": 0.591
+            },
+            "conversion": [
+              242,
+              320
+            ],
+            "totals": {
+              "shots": 1205,
+              "attack": 488,
+              "on": 386,
+              "goal": 291,
+              "own": 5,
+              "bank": 751,
+              "counter": 107,
+              "miss": 23,
+              "waste": 0,
+              "sight": 99315.45261266388,
+              "tactics": 98396.48780058067,
+              "depth": 58327,
+              "tries": 168003,
+              "ready": 529406,
+              "aim": 497.7601607256775,
+              "power": 17.96564777586097,
+              "xg": 294055,
+              "clear": 320,
+              "success": 242,
+              "reply": 712,
+              "kick": 363,
+              "subs": 65
+            }
+          },
+          {
+            "rating": 92.875,
+            "trainer": 82.5625,
+            "actions": 1213,
+            "open_play": 824,
+            "moves_per_game": 18.953125,
+            "xg": 4.2385,
+            "ready_seconds": 3.673,
+            "per_game": {
+              "attack": 7.578,
+              "on": 5.859,
+              "goal": 4.172,
+              "own": 0.125,
+              "miss": 0.25,
+              "bank": 12.172,
+              "counter": 1.531,
+              "clear": 4.578,
+              "success": 3.391,
+              "subs": 1.016,
+              "waste": 0.0
+            },
+            "per_move": {
+              "sight": 82.869,
+              "tactics": 83.875,
+              "depth": 50.53,
+              "tries": 144.111,
+              "aim": 0.43,
+              "power": 0.015,
+              "reply": 0.589
+            },
+            "conversion": [
+              217,
+              293
+            ],
+            "totals": {
+              "shots": 1213,
+              "attack": 485,
+              "on": 375,
+              "goal": 267,
+              "own": 8,
+              "bank": 779,
+              "counter": 98,
+              "miss": 16,
+              "waste": 0,
+              "sight": 100519.85216718122,
+              "tactics": 101740.10773132462,
+              "depth": 61293,
+              "tries": 174807,
+              "ready": 534679,
+              "aim": 521.2340204434427,
+              "power": 18.11659461353485,
+              "xg": 271264,
+              "clear": 293,
+              "success": 217,
+              "reply": 715,
+              "kick": 389,
+              "subs": 65
+            }
+          }
+        ]
+      },
+      "Real–Helmond": {
+        "n": 64,
+        "win": 61,
+        "draw": 2,
+        "loss": 1,
+        "diff": 5.5,
+        "range": [
+          -1,
+          13
+        ],
+        "omit_one_diff": [
+          5.35,
+          5.683333333333334
+        ],
+        "omit_one_wins": [
+          57,
+          58
+        ],
+        "side": [
+          {
+            "n": 32,
+            "win": 29,
+            "draw": 2,
+            "loss": 1,
+            "diff": 5.21875,
+            "range": [
+              -1,
+              13
+            ]
+          },
+          {
+            "n": 32,
+            "win": 32,
+            "draw": 0,
+            "loss": 0,
+            "diff": 5.78125,
+            "range": [
+              2,
+              10
+            ]
+          }
+        ],
+        "first": [
+          {
+            "n": 32,
+            "win": 30,
+            "draw": 1,
+            "loss": 1,
+            "diff": 5.1875,
+            "range": [
+              -1,
+              13
+            ]
+          },
+          {
+            "n": 32,
+            "win": 31,
+            "draw": 1,
+            "loss": 0,
+            "diff": 5.8125,
+            "range": [
+              0,
+              10
+            ]
+          }
+        ],
+        "teams": [
+          {
+            "rating": 91.95,
+            "trainer": 75.5,
+            "actions": 1309,
+            "open_play": 1163,
+            "moves_per_game": 20.453125,
+            "xg": 6.277328125,
+            "ready_seconds": 4.879,
+            "per_game": {
+              "attack": 11.766,
+              "on": 8.984,
+              "goal": 6.359,
+              "own": 0.094,
+              "miss": 0.438,
+              "bank": 12.672,
+              "counter": 0.688,
+              "clear": 6.828,
+              "success": 5.203,
+              "subs": 1.031,
+              "waste": 0.0
+            },
+            "per_move": {
+              "sight": 82.119,
+              "tactics": 81.378,
+              "depth": 52.552,
+              "tries": 159.772,
+              "aim": 0.414,
+              "power": 0.014,
+              "reply": 0.413
+            },
+            "conversion": [
+              333,
+              437
+            ],
+            "totals": {
+              "shots": 1309,
+              "attack": 753,
+              "on": 575,
+              "goal": 407,
+              "own": 6,
+              "bank": 811,
+              "counter": 44,
+              "miss": 28,
+              "waste": 0,
+              "sight": 107493.43588185144,
+              "tactics": 106524.26327394888,
+              "depth": 68790,
+              "tries": 209142,
+              "ready": 766370,
+              "aim": 541.5951964662902,
+              "power": 18.553586155124187,
+              "xg": 401749,
+              "clear": 437,
+              "success": 333,
+              "reply": 540,
+              "kick": 146,
+              "subs": 66
+            }
+          },
+          {
+            "rating": 44.2,
+            "trainer": 55,
+            "actions": 1319,
+            "open_play": 836,
+            "moves_per_game": 20.609375,
+            "xg": 0.79403125,
+            "ready_seconds": 2.106,
+            "per_game": {
+              "attack": 2.062,
+              "on": 1.469,
+              "goal": 0.781,
+              "own": 0.016,
+              "miss": 2.812,
+              "bank": 7.844,
+              "counter": 0.516,
+              "clear": 1.0,
+              "success": 0.609,
+              "subs": 0.469,
+              "waste": 0.0
+            },
+            "per_move": {
+              "sight": 43.488,
+              "tactics": 45.758,
+              "depth": 15.044,
+              "tries": 24.998,
+              "aim": 0.946,
+              "power": 0.032,
+              "reply": 0.916
+            },
+            "conversion": [
+              39,
+              64
+            ],
+            "totals": {
+              "shots": 1319,
+              "attack": 132,
+              "on": 94,
+              "goal": 50,
+              "own": 1,
+              "bank": 502,
+              "counter": 33,
+              "miss": 180,
+              "waste": 0,
+              "sight": 57360.54223758276,
+              "tactics": 60354.63627180801,
+              "depth": 19843,
+              "tries": 32972,
+              "ready": 333370,
+              "aim": 1247.7990408878907,
+              "power": 41.98533893518659,
+              "xg": 50818,
+              "clear": 64,
+              "success": 39,
+              "reply": 1208,
+              "kick": 483,
+              "subs": 30
+            }
+          }
+        ]
+      },
+      "Real–MVV": {
+        "n": 64,
+        "win": 61,
+        "draw": 2,
+        "loss": 1,
+        "diff": 6,
+        "range": [
+          -1,
+          12
+        ],
+        "omit_one_diff": [
+          5.816666666666666,
+          6.316666666666666
+        ],
+        "omit_one_wins": [
+          57,
+          59
+        ],
+        "side": [
+          {
+            "n": 32,
+            "win": 31,
+            "draw": 0,
+            "loss": 1,
+            "diff": 6.03125,
+            "range": [
+              -1,
+              12
+            ]
+          },
+          {
+            "n": 32,
+            "win": 30,
+            "draw": 2,
+            "loss": 0,
+            "diff": 5.96875,
+            "range": [
+              0,
+              11
+            ]
+          }
+        ],
+        "first": [
+          {
+            "n": 32,
+            "win": 30,
+            "draw": 1,
+            "loss": 1,
+            "diff": 5.65625,
+            "range": [
+              -1,
+              11
+            ]
+          },
+          {
+            "n": 32,
+            "win": 31,
+            "draw": 1,
+            "loss": 0,
+            "diff": 6.34375,
+            "range": [
+              0,
+              12
+            ]
+          }
+        ],
+        "teams": [
+          {
+            "rating": 91.95,
+            "trainer": 75.5,
+            "actions": 1295,
+            "open_play": 1160,
+            "moves_per_game": 20.234375,
+            "xg": 6.695484375,
+            "ready_seconds": 4.903,
+            "per_game": {
+              "attack": 12.234,
+              "on": 9.047,
+              "goal": 6.625,
+              "own": 0.062,
+              "miss": 0.297,
+              "bank": 12.656,
+              "counter": 0.406,
+              "clear": 7.188,
+              "success": 5.5,
+              "subs": 1.078,
+              "waste": 0.0
+            },
+            "per_move": {
+              "sight": 82.075,
+              "tactics": 81.402,
+              "depth": 52.82,
+              "tries": 161.321,
+              "aim": 0.423,
+              "power": 0.014,
+              "reply": 0.354
+            },
+            "conversion": [
+              352,
+              460
+            ],
+            "totals": {
+              "shots": 1295,
+              "attack": 783,
+              "on": 579,
+              "goal": 424,
+              "own": 4,
+              "bank": 810,
+              "counter": 26,
+              "miss": 19,
+              "waste": 0,
+              "sight": 106287.70643769995,
+              "tactics": 105415.72556024279,
+              "depth": 68402,
+              "tries": 208911,
+              "ready": 761955,
+              "aim": 547.7192183199124,
+              "power": 18.497378794446984,
+              "xg": 428511,
+              "clear": 460,
+              "success": 352,
+              "reply": 459,
+              "kick": 135,
+              "subs": 69
+            }
+          },
+          {
+            "rating": 43.0875,
+            "trainer": 58.6875,
+            "actions": 1315,
+            "open_play": 821,
+            "moves_per_game": 20.546875,
+            "xg": 0.655328125,
+            "ready_seconds": 2.124,
+            "per_game": {
+              "attack": 1.531,
+              "on": 1.094,
+              "goal": 0.594,
+              "own": 0.031,
+              "miss": 2.75,
+              "bank": 7.125,
+              "counter": 0.438,
+              "clear": 0.719,
+              "success": 0.453,
+              "subs": 0.672,
+              "waste": 0.016
+            },
+            "per_move": {
+              "sight": 44.609,
+              "tactics": 46.373,
+              "depth": 15.334,
+              "tries": 25.437,
+              "aim": 0.94,
+              "power": 0.031,
+              "reply": 0.933
+            },
+            "conversion": [
+              29,
+              46
+            ],
+            "totals": {
+              "shots": 1315,
+              "attack": 98,
+              "on": 70,
+              "goal": 38,
+              "own": 2,
+              "bank": 456,
+              "counter": 28,
+              "miss": 176,
+              "waste": 1,
+              "sight": 58661.190289779,
+              "tactics": 60981.064079044,
+              "depth": 20164,
+              "tries": 33450,
+              "ready": 335118,
+              "aim": 1236.0949455628731,
+              "power": 41.3555546084347,
+              "xg": 41941,
+              "clear": 46,
+              "success": 29,
+              "reply": 1227,
+              "kick": 494,
+              "subs": 43
+            }
+          }
+        ]
+      },
+      "Roda–Ajax": {
+        "n": 64,
+        "win": 11,
+        "draw": 2,
+        "loss": 51,
+        "diff": -2.765625,
+        "range": [
+          -9,
+          2
+        ],
+        "omit_one_diff": [
+          -2.9166666666666665,
+          -2.6166666666666667
+        ],
+        "omit_one_wins": [
+          9,
+          11
+        ],
+        "side": [
+          {
+            "n": 32,
+            "win": 7,
+            "draw": 0,
+            "loss": 25,
+            "diff": -3.03125,
+            "range": [
+              -9,
+              2
+            ]
+          },
+          {
+            "n": 32,
+            "win": 4,
+            "draw": 2,
+            "loss": 26,
+            "diff": -2.5,
+            "range": [
+              -7,
+              2
+            ]
+          }
+        ],
+        "first": [
+          {
+            "n": 32,
+            "win": 4,
+            "draw": 1,
+            "loss": 27,
+            "diff": -3.0625,
+            "range": [
+              -9,
+              2
+            ]
+          },
+          {
+            "n": 32,
+            "win": 7,
+            "draw": 1,
+            "loss": 24,
+            "diff": -2.46875,
+            "range": [
+              -7,
+              2
+            ]
+          }
+        ],
+        "teams": [
+          {
+            "rating": 52.9875,
+            "trainer": 58.625,
+            "actions": 1286,
+            "open_play": 956,
+            "moves_per_game": 20.09375,
+            "xg": 1.3115625,
+            "ready_seconds": 2.782,
+            "per_game": {
+              "attack": 3.344,
+              "on": 2.328,
+              "goal": 1.203,
+              "own": 0.0,
+              "miss": 2.406,
+              "bank": 9.344,
+              "counter": 0.703,
+              "clear": 1.469,
+              "success": 1.0,
+              "subs": 0.688,
+              "waste": 0.0
+            },
+            "per_move": {
+              "sight": 51.113,
+              "tactics": 52.146,
+              "depth": 20.878,
+              "tries": 45.201,
+              "aim": 0.88,
+              "power": 0.028,
+              "reply": 0.86
+            },
+            "conversion": [
+              64,
+              94
+            ],
+            "totals": {
+              "shots": 1286,
+              "attack": 214,
+              "on": 149,
+              "goal": 77,
+              "own": 0,
+              "bank": 598,
+              "counter": 45,
+              "miss": 154,
+              "waste": 0,
+              "sight": 65731.27527843833,
+              "tactics": 67059.50321511869,
+              "depth": 26849,
+              "tries": 58128,
+              "ready": 429371,
+              "aim": 1131.7208973650597,
+              "power": 36.34131110520876,
+              "xg": 83940,
+              "clear": 94,
+              "success": 64,
+              "reply": 1106,
+              "kick": 330,
+              "subs": 44
+            }
+          },
+          {
+            "rating": 74.225,
+            "trainer": 72.125,
+            "actions": 1289,
+            "open_play": 1126,
+            "moves_per_game": 20.140625,
+            "xg": 3.932796875,
+            "ready_seconds": 4.406,
+            "per_game": {
+              "attack": 8.594,
+              "on": 6.047,
+              "goal": 4.0,
+              "own": 0.031,
+              "miss": 0.844,
+              "bank": 11.641,
+              "counter": 0.688,
+              "clear": 4.438,
+              "success": 3.375,
+              "subs": 1.031,
+              "waste": 0.0
+            },
+            "per_move": {
+              "sight": 70.307,
+              "tactics": 70.093,
+              "depth": 40.338,
+              "tries": 112.207,
+              "aim": 0.623,
+              "power": 0.02,
+              "reply": 0.621
+            },
+            "conversion": [
+              216,
+              284
+            ],
+            "totals": {
+              "shots": 1289,
+              "attack": 550,
+              "on": 387,
+              "goal": 256,
+              "own": 2,
+              "bank": 745,
+              "counter": 44,
+              "miss": 54,
+              "waste": 0,
+              "sight": 90625.10646511156,
+              "tactics": 90350.49736416567,
+              "depth": 51996,
+              "tries": 144635,
+              "ready": 681499,
+              "aim": 802.6544305951509,
+              "power": 25.290106459848374,
+              "xg": 251699,
+              "clear": 284,
+              "success": 216,
+              "reply": 801,
+              "kick": 163,
+              "subs": 66
+            }
+          }
+        ]
+      },
+      "Roda–Helmond": {
+        "n": 64,
+        "win": 41,
+        "draw": 8,
+        "loss": 15,
+        "diff": 0.90625,
+        "range": [
+          -3,
+          4
+        ],
+        "omit_one_diff": [
+          0.75,
+          1.0166666666666666
+        ],
+        "omit_one_wins": [
+          37,
+          40
+        ],
+        "side": [
+          {
+            "n": 32,
+            "win": 23,
+            "draw": 4,
+            "loss": 5,
+            "diff": 1.0625,
+            "range": [
+              -3,
+              3
+            ]
+          },
+          {
+            "n": 32,
+            "win": 18,
+            "draw": 4,
+            "loss": 10,
+            "diff": 0.75,
+            "range": [
+              -3,
+              4
+            ]
+          }
+        ],
+        "first": [
+          {
+            "n": 32,
+            "win": 22,
+            "draw": 3,
+            "loss": 7,
+            "diff": 1.1875,
+            "range": [
+              -2,
+              4
+            ]
+          },
+          {
+            "n": 32,
+            "win": 19,
+            "draw": 5,
+            "loss": 8,
+            "diff": 0.625,
+            "range": [
+              -3,
+              4
+            ]
+          }
+        ],
+        "teams": [
+          {
+            "rating": 52.975,
+            "trainer": 58.625,
+            "actions": 1415,
+            "open_play": 1272,
+            "moves_per_game": 22.109375,
+            "xg": 1.962265625,
+            "ready_seconds": 3.73,
+            "per_game": {
+              "attack": 5.25,
+              "on": 3.266,
+              "goal": 1.875,
+              "own": 0.0,
+              "miss": 2.875,
+              "bank": 10.234,
+              "counter": 0.25,
+              "clear": 2.328,
+              "success": 1.656,
+              "subs": 0.828,
+              "waste": 0.0
+            },
+            "per_move": {
+              "sight": 51.027,
+              "tactics": 52.016,
+              "depth": 23.266,
+              "tries": 52.774,
+              "aim": 0.849,
+              "power": 0.028,
+              "reply": 0.813
+            },
+            "conversion": [
+              106,
+              149
+            ],
+            "totals": {
+              "shots": 1415,
+              "attack": 336,
+              "on": 209,
+              "goal": 120,
+              "own": 0,
+              "bank": 655,
+              "counter": 16,
+              "miss": 184,
+              "waste": 0,
+              "sight": 72203.20823318088,
+              "tactics": 73602.78816544825,
+              "depth": 32921,
+              "tries": 74675,
+              "ready": 633300,
+              "aim": 1201.4537165703662,
+              "power": 39.525305354855426,
+              "xg": 125585,
+              "clear": 149,
+              "success": 106,
+              "reply": 1150,
+              "kick": 143,
+              "subs": 53
+            }
+          },
+          {
+            "rating": 44.1875,
+            "trainer": 55,
+            "actions": 1431,
+            "open_play": 1240,
+            "moves_per_game": 22.359375,
+            "xg": 0.949875,
+            "ready_seconds": 2.955,
+            "per_game": {
+              "attack": 2.953,
+              "on": 1.781,
+              "goal": 0.984,
+              "own": 0.016,
+              "miss": 4.172,
+              "bank": 9.75,
+              "counter": 0.25,
+              "clear": 1.0,
+              "success": 0.719,
+              "subs": 0.484,
+              "waste": 0.0
+            },
+            "per_move": {
+              "sight": 43.643,
+              "tactics": 45.847,
+              "depth": 17.082,
+              "tries": 28.999,
+              "aim": 0.913,
+              "power": 0.031,
+              "reply": 0.906
+            },
+            "conversion": [
+              46,
+              64
+            ],
+            "totals": {
+              "shots": 1431,
+              "attack": 189,
+              "on": 114,
+              "goal": 63,
+              "own": 1,
+              "bank": 624,
+              "counter": 16,
+              "miss": 267,
+              "waste": 0,
+              "sight": 62453.64471833518,
+              "tactics": 65606.88567033673,
+              "depth": 24444,
+              "tries": 41498,
+              "ready": 507422,
+              "aim": 1306.5848926422018,
+              "power": 43.736196558044774,
+              "xg": 60792,
+              "clear": 64,
+              "success": 46,
+              "reply": 1296,
+              "kick": 191,
+              "subs": 31
+            }
+          }
+        ]
+      }
+    },
+    "los": {
+      "Bayern–Helmond": {
+        "n": 64,
+        "win": 62,
+        "draw": 1,
+        "loss": 1,
+        "diff": 5.875,
+        "range": [
+          -2,
+          11
+        ],
+        "omit_one_diff": [
+          5.75,
+          6.016666666666667
+        ],
+        "omit_one_wins": [
+          58,
+          59
+        ],
+        "side": [
+          {
+            "n": 32,
+            "win": 31,
+            "draw": 1,
+            "loss": 0,
+            "diff": 5.9375,
+            "range": [
+              0,
+              10
+            ]
+          },
+          {
+            "n": 32,
+            "win": 31,
+            "draw": 0,
+            "loss": 1,
+            "diff": 5.8125,
+            "range": [
+              -2,
+              11
+            ]
+          }
+        ],
+        "first": [
+          {
+            "n": 32,
+            "win": 30,
+            "draw": 1,
+            "loss": 1,
+            "diff": 5.3125,
+            "range": [
+              -2,
+              9
+            ]
+          },
+          {
+            "n": 32,
+            "win": 32,
+            "draw": 0,
+            "loss": 0,
+            "diff": 6.4375,
+            "range": [
+              2,
+              11
+            ]
+          }
+        ],
+        "teams": [
+          {
+            "rating": 93.7375,
+            "trainer": 81.25,
+            "actions": 1291,
+            "open_play": 1148,
+            "moves_per_game": 20.171875,
+            "xg": 6.854828125,
+            "ready_seconds": 4.967,
+            "per_game": {
+              "attack": 11.938,
+              "on": 9.125,
+              "goal": 6.75,
+              "own": 0.094,
+              "miss": 0.234,
+              "bank": 12.391,
+              "counter": 0.594,
+              "clear": 7.438,
+              "success": 5.609,
+              "subs": 0.375,
+              "waste": 0.0
+            },
+            "per_move": {
+              "sight": 84.186,
+              "tactics": 85.781,
+              "depth": 57.359,
+              "tries": 168.885,
+              "aim": 0.415,
+              "power": 0.014,
+              "reply": 0.371
+            },
+            "conversion": [
+              359,
+              476
+            ],
+            "totals": {
+              "shots": 1291,
+              "attack": 764,
+              "on": 584,
+              "goal": 432,
+              "own": 6,
+              "bank": 793,
+              "counter": 38,
+              "miss": 15,
+              "waste": 0,
+              "sight": 108684.32480229737,
+              "tactics": 110743.70565452233,
+              "depth": 74050,
+              "tries": 218030,
+              "ready": 769514,
+              "aim": 535.189098633714,
+              "power": 17.687554067007266,
+              "xg": 438709,
+              "clear": 476,
+              "success": 359,
+              "reply": 479,
+              "kick": 143,
+              "subs": 24
+            }
+          },
+          {
+            "rating": 44,
+            "trainer": 55,
+            "actions": 1307,
+            "open_play": 806,
+            "moves_per_game": 20.421875,
+            "xg": 0.77134375,
+            "ready_seconds": 2.084,
+            "per_game": {
+              "attack": 2.0,
+              "on": 1.375,
+              "goal": 0.828,
+              "own": 0.047,
+              "miss": 2.688,
+              "bank": 7.75,
+              "counter": 0.516,
+              "clear": 1.016,
+              "success": 0.672,
+              "subs": 0.672,
+              "waste": 0.0
+            },
+            "per_move": {
+              "sight": 42.856,
+              "tactics": 47.33,
+              "depth": 16.037,
+              "tries": 27.343,
+              "aim": 0.901,
+              "power": 0.033,
+              "reply": 0.916
+            },
+            "conversion": [
+              43,
+              65
+            ],
+            "totals": {
+              "shots": 1307,
+              "attack": 128,
+              "on": 88,
+              "goal": 53,
+              "own": 3,
+              "bank": 496,
+              "counter": 33,
+              "miss": 172,
+              "waste": 0,
+              "sight": 56012.24851851448,
+              "tactics": 61860.179964975134,
+              "depth": 20960,
+              "tries": 35737,
+              "ready": 326869,
+              "aim": 1177.3614899853258,
+              "power": 43.1032802150256,
+              "xg": 49366,
+              "clear": 65,
+              "success": 43,
+              "reply": 1197,
+              "kick": 501,
+              "subs": 43
+            }
+          }
+        ]
+      },
+      "Real–Barcelona": {
+        "n": 64,
+        "win": 28,
+        "draw": 2,
+        "loss": 34,
+        "diff": -0.3125,
+        "range": [
+          -7,
+          7
+        ],
+        "omit_one_diff": [
+          -0.5166666666666667,
+          -0.13333333333333333
+        ],
+        "omit_one_wins": [
+          24,
+          28
+        ],
+        "side": [
+          {
+            "n": 32,
+            "win": 15,
+            "draw": 0,
+            "loss": 17,
+            "diff": -0.15625,
+            "range": [
+              -6,
+              6
+            ]
+          },
+          {
+            "n": 32,
+            "win": 13,
+            "draw": 2,
+            "loss": 17,
+            "diff": -0.46875,
+            "range": [
+              -7,
+              7
+            ]
+          }
+        ],
+        "first": [
+          {
+            "n": 32,
+            "win": 14,
+            "draw": 1,
+            "loss": 17,
+            "diff": -0.28125,
+            "range": [
+              -7,
+              6
+            ]
+          },
+          {
+            "n": 32,
+            "win": 14,
+            "draw": 1,
+            "loss": 17,
+            "diff": -0.34375,
+            "range": [
+              -6,
+              7
+            ]
+          }
+        ],
+        "teams": [
+          {
+            "rating": 92.8,
+            "trainer": 75.5,
+            "actions": 1211,
+            "open_play": 835,
+            "moves_per_game": 18.921875,
+            "xg": 4.3898125,
+            "ready_seconds": 3.624,
+            "per_game": {
+              "attack": 7.469,
+              "on": 5.922,
+              "goal": 4.109,
+              "own": 0.125,
+              "miss": 0.391,
+              "bank": 11.781,
+              "counter": 1.734,
+              "clear": 4.797,
+              "success": 3.5,
+              "subs": 0.516,
+              "waste": 0.0
+            },
+            "per_move": {
+              "sight": 82.605,
+              "tactics": 82.968,
+              "depth": 49.329,
+              "tries": 139.438,
+              "aim": 0.415,
+              "power": 0.015,
+              "reply": 0.593
+            },
+            "conversion": [
+              224,
+              307
+            ],
+            "totals": {
+              "shots": 1211,
+              "attack": 478,
+              "on": 379,
+              "goal": 263,
+              "own": 8,
+              "bank": 754,
+              "counter": 111,
+              "miss": 25,
+              "waste": 0,
+              "sight": 100035.15433009299,
+              "tactics": 100474.7654832104,
+              "depth": 59737,
+              "tries": 168859,
+              "ready": 526674,
+              "aim": 502.22814872728696,
+              "power": 17.613582875637686,
+              "xg": 280948,
+              "clear": 307,
+              "success": 224,
+              "reply": 718,
+              "kick": 376,
+              "subs": 33
+            }
+          },
+          {
+            "rating": 93.7625,
+            "trainer": 80.6875,
+            "actions": 1206,
+            "open_play": 843,
+            "moves_per_game": 18.84375,
+            "xg": 4.54115625,
+            "ready_seconds": 3.751,
+            "per_game": {
+              "attack": 7.578,
+              "on": 5.969,
+              "goal": 4.375,
+              "own": 0.078,
+              "miss": 0.344,
+              "bank": 12.047,
+              "counter": 1.609,
+              "clear": 4.859,
+              "success": 3.734,
+              "subs": 0.688,
+              "waste": 0.0
+            },
+            "per_move": {
+              "sight": 85.116,
+              "tactics": 85.753,
+              "depth": 52.929,
+              "tries": 150.373,
+              "aim": 0.402,
+              "power": 0.015,
+              "reply": 0.563
+            },
+            "conversion": [
+              239,
+              311
+            ],
+            "totals": {
+              "shots": 1206,
+              "attack": 485,
+              "on": 382,
+              "goal": 280,
+              "own": 5,
+              "bank": 771,
+              "counter": 103,
+              "miss": 22,
+              "waste": 0,
+              "sight": 102649.80374309295,
+              "tactics": 103417.5544453074,
+              "depth": 63832,
+              "tries": 181350,
+              "ready": 542907,
+              "aim": 485.0898430075095,
+              "power": 17.518495028670234,
+              "xg": 290634,
+              "clear": 311,
+              "success": 239,
+              "reply": 679,
+              "kick": 363,
+              "subs": 44
+            }
+          }
+        ]
+      },
+      "Real–Helmond": {
+        "n": 64,
+        "win": 62,
+        "draw": 1,
+        "loss": 1,
+        "diff": 6.34375,
+        "range": [
+          -1,
+          12
+        ],
+        "omit_one_diff": [
+          6.116666666666666,
+          6.55
+        ],
+        "omit_one_wins": [
+          58,
+          59
+        ],
+        "side": [
+          {
+            "n": 32,
+            "win": 32,
+            "draw": 0,
+            "loss": 0,
+            "diff": 6.5,
+            "range": [
+              1,
+              12
+            ]
+          },
+          {
+            "n": 32,
+            "win": 30,
+            "draw": 1,
+            "loss": 1,
+            "diff": 6.1875,
+            "range": [
+              -1,
+              12
+            ]
+          }
+        ],
+        "first": [
+          {
+            "n": 32,
+            "win": 31,
+            "draw": 1,
+            "loss": 0,
+            "diff": 6.375,
+            "range": [
+              0,
+              12
+            ]
+          },
+          {
+            "n": 32,
+            "win": 31,
+            "draw": 0,
+            "loss": 1,
+            "diff": 6.3125,
+            "range": [
+              -1,
+              12
+            ]
+          }
+        ],
+        "teams": [
+          {
+            "rating": 92.8,
+            "trainer": 75.5,
+            "actions": 1326,
+            "open_play": 1171,
+            "moves_per_game": 20.71875,
+            "xg": 7.240828125,
+            "ready_seconds": 4.88,
+            "per_game": {
+              "attack": 12.422,
+              "on": 9.969,
+              "goal": 7.344,
+              "own": 0.109,
+              "miss": 0.547,
+              "bank": 13.281,
+              "counter": 0.484,
+              "clear": 8.016,
+              "success": 6.375,
+              "subs": 0.469,
+              "waste": 0.0
+            },
+            "per_move": {
+              "sight": 82.405,
+              "tactics": 82.815,
+              "depth": 53.8,
+              "tries": 162.514,
+              "aim": 0.413,
+              "power": 0.014,
+              "reply": 0.397
+            },
+            "conversion": [
+              408,
+              513
+            ],
+            "totals": {
+              "shots": 1326,
+              "attack": 795,
+              "on": 638,
+              "goal": 470,
+              "own": 7,
+              "bank": 850,
+              "counter": 31,
+              "miss": 35,
+              "waste": 0,
+              "sight": 109268.84987637533,
+              "tactics": 109812.45386884356,
+              "depth": 71339,
+              "tries": 215494,
+              "ready": 776476,
+              "aim": 547.5469567394936,
+              "power": 18.503944402428775,
+              "xg": 463413,
+              "clear": 513,
+              "success": 408,
+              "reply": 527,
+              "kick": 155,
+              "subs": 30
+            }
+          },
+          {
+            "rating": 44,
+            "trainer": 55,
+            "actions": 1333,
+            "open_play": 790,
+            "moves_per_game": 20.828125,
+            "xg": 0.884484375,
+            "ready_seconds": 1.948,
+            "per_game": {
+              "attack": 1.875,
+              "on": 1.422,
+              "goal": 0.906,
+              "own": 0.016,
+              "miss": 2.656,
+              "bank": 7.438,
+              "counter": 0.625,
+              "clear": 1.062,
+              "success": 0.75,
+              "subs": 0.656,
+              "waste": 0.016
+            },
+            "per_move": {
+              "sight": 42.714,
+              "tactics": 47.294,
+              "depth": 15.685,
+              "tries": 26.424,
+              "aim": 0.922,
+              "power": 0.032,
+              "reply": 0.916
+            },
+            "conversion": [
+              48,
+              68
+            ],
+            "totals": {
+              "shots": 1333,
+              "attack": 120,
+              "on": 91,
+              "goal": 58,
+              "own": 1,
+              "bank": 476,
+              "counter": 40,
+              "miss": 170,
+              "waste": 1,
+              "sight": 56937.71106332932,
+              "tactics": 63043.239246485624,
+              "depth": 20908,
+              "tries": 35223,
+              "ready": 311546,
+              "aim": 1228.789649153614,
+              "power": 42.144714619941944,
+              "xg": 56607,
+              "clear": 68,
+              "success": 48,
+              "reply": 1221,
+              "kick": 543,
+              "subs": 42
+            }
+          }
+        ]
+      },
+      "Real–MVV": {
+        "n": 64,
+        "win": 64,
+        "draw": 0,
+        "loss": 0,
+        "diff": 5.671875,
+        "range": [
+          1,
+          11
+        ],
+        "omit_one_diff": [
+          5.516666666666667,
+          5.8
+        ],
+        "omit_one_wins": [
+          60,
+          60
+        ],
+        "side": [
+          {
+            "n": 32,
+            "win": 32,
+            "draw": 0,
+            "loss": 0,
+            "diff": 5.8125,
+            "range": [
+              1,
+              10
+            ]
+          },
+          {
+            "n": 32,
+            "win": 32,
+            "draw": 0,
+            "loss": 0,
+            "diff": 5.53125,
+            "range": [
+              1,
+              11
+            ]
+          }
+        ],
+        "first": [
+          {
+            "n": 32,
+            "win": 32,
+            "draw": 0,
+            "loss": 0,
+            "diff": 5.65625,
+            "range": [
+              2,
+              10
+            ]
+          },
+          {
+            "n": 32,
+            "win": 32,
+            "draw": 0,
+            "loss": 0,
+            "diff": 5.6875,
+            "range": [
+              1,
+              11
+            ]
+          }
+        ],
+        "teams": [
+          {
+            "rating": 92.8,
+            "trainer": 75.5,
+            "actions": 1289,
+            "open_play": 1145,
+            "moves_per_game": 20.140625,
+            "xg": 6.80375,
+            "ready_seconds": 4.894,
+            "per_game": {
+              "attack": 12.219,
+              "on": 8.969,
+              "goal": 6.453,
+              "own": 0.047,
+              "miss": 0.391,
+              "bank": 12.734,
+              "counter": 0.547,
+              "clear": 7.266,
+              "success": 5.344,
+              "subs": 0.531,
+              "waste": 0.0
+            },
+            "per_move": {
+              "sight": 82.334,
+              "tactics": 82.695,
+              "depth": 53.83,
+              "tries": 162.6,
+              "aim": 0.418,
+              "power": 0.015,
+              "reply": 0.379
+            },
+            "conversion": [
+              342,
+              465
+            ],
+            "totals": {
+              "shots": 1289,
+              "attack": 782,
+              "on": 574,
+              "goal": 413,
+              "own": 3,
+              "bank": 815,
+              "counter": 35,
+              "miss": 25,
+              "waste": 0,
+              "sight": 106128.01338984675,
+              "tactics": 106594.40955243108,
+              "depth": 69387,
+              "tries": 209591,
+              "ready": 756965,
+              "aim": 538.7243312998562,
+              "power": 18.762059731066152,
+              "xg": 435440,
+              "clear": 465,
+              "success": 342,
+              "reply": 489,
+              "kick": 144,
+              "subs": 34
+            }
+          },
+          {
+            "rating": 45,
+            "trainer": 58.375,
+            "actions": 1307,
+            "open_play": 814,
+            "moves_per_game": 20.421875,
+            "xg": 0.842078125,
+            "ready_seconds": 2.162,
+            "per_game": {
+              "attack": 1.938,
+              "on": 1.312,
+              "goal": 0.75,
+              "own": 0.016,
+              "miss": 2.656,
+              "bank": 7.547,
+              "counter": 0.703,
+              "clear": 1.062,
+              "success": 0.688,
+              "subs": 0.672,
+              "waste": 0.0
+            },
+            "per_move": {
+              "sight": 44.623,
+              "tactics": 48.426,
+              "depth": 16.552,
+              "tries": 29.923,
+              "aim": 0.936,
+              "power": 0.032,
+              "reply": 0.917
+            },
+            "conversion": [
+              44,
+              68
+            ],
+            "totals": {
+              "shots": 1307,
+              "attack": 124,
+              "on": 84,
+              "goal": 48,
+              "own": 1,
+              "bank": 483,
+              "counter": 45,
+              "miss": 170,
+              "waste": 0,
+              "sight": 58322.72564404481,
+              "tactics": 63293.05239830841,
+              "depth": 21634,
+              "tries": 39109,
+              "ready": 339033,
+              "aim": 1222.9656969220582,
+              "power": 41.75260767812369,
+              "xg": 53893,
+              "clear": 68,
+              "success": 44,
+              "reply": 1199,
+              "kick": 493,
+              "subs": 43
+            }
+          }
+        ]
+      },
+      "Roda–Ajax": {
+        "n": 64,
+        "win": 5,
+        "draw": 7,
+        "loss": 52,
+        "diff": -2.75,
+        "range": [
+          -8,
+          4
+        ],
+        "omit_one_diff": [
+          -2.9,
+          -2.6333333333333333
+        ],
+        "omit_one_wins": [
+          4,
+          5
+        ],
+        "side": [
+          {
+            "n": 32,
+            "win": 4,
+            "draw": 5,
+            "loss": 23,
+            "diff": -2.21875,
+            "range": [
+              -6,
+              2
+            ]
+          },
+          {
+            "n": 32,
+            "win": 1,
+            "draw": 2,
+            "loss": 29,
+            "diff": -3.28125,
+            "range": [
+              -8,
+              4
+            ]
+          }
+        ],
+        "first": [
+          {
+            "n": 32,
+            "win": 3,
+            "draw": 2,
+            "loss": 27,
+            "diff": -3,
+            "range": [
+              -6,
+              4
+            ]
+          },
+          {
+            "n": 32,
+            "win": 2,
+            "draw": 5,
+            "loss": 25,
+            "diff": -2.5,
+            "range": [
+              -8,
+              2
+            ]
+          }
+        ],
+        "teams": [
+          {
+            "rating": 51,
+            "trainer": 58.625,
+            "actions": 1306,
+            "open_play": 992,
+            "moves_per_game": 20.40625,
+            "xg": 1.1134375,
+            "ready_seconds": 2.749,
+            "per_game": {
+              "attack": 2.984,
+              "on": 1.984,
+              "goal": 1.047,
+              "own": 0.0,
+              "miss": 2.469,
+              "bank": 8.797,
+              "counter": 0.547,
+              "clear": 1.359,
+              "success": 0.922,
+              "subs": 0.312,
+              "waste": 0.0
+            },
+            "per_move": {
+              "sight": 48.694,
+              "tactics": 52.52,
+              "depth": 20.804,
+              "tries": 45.294,
+              "aim": 0.896,
+              "power": 0.029,
+              "reply": 0.875
+            },
+            "conversion": [
+              59,
+              87
+            ],
+            "totals": {
+              "shots": 1306,
+              "attack": 191,
+              "on": 127,
+              "goal": 67,
+              "own": 0,
+              "bank": 563,
+              "counter": 35,
+              "miss": 158,
+              "waste": 0,
+              "sight": 63594.70223815482,
+              "tactics": 68591.65892331244,
+              "depth": 27170,
+              "tries": 59154,
+              "ready": 430841,
+              "aim": 1170.0661076135593,
+              "power": 38.49557754938498,
+              "xg": 71260,
+              "clear": 87,
+              "success": 59,
+              "reply": 1143,
+              "kick": 314,
+              "subs": 20
+            }
+          },
+          {
+            "rating": 74,
+            "trainer": 71.6875,
+            "actions": 1294,
+            "open_play": 1138,
+            "moves_per_game": 20.21875,
+            "xg": 3.897,
+            "ready_seconds": 4.339,
+            "per_game": {
+              "attack": 8.641,
+              "on": 5.828,
+              "goal": 3.844,
+              "own": 0.047,
+              "miss": 1.0,
+              "bank": 11.5,
+              "counter": 0.531,
+              "clear": 4.172,
+              "success": 3.156,
+              "subs": 0.375,
+              "waste": 0.0
+            },
+            "per_move": {
+              "sight": 68.38,
+              "tactics": 70.51,
+              "depth": 40.058,
+              "tries": 113.478,
+              "aim": 0.638,
+              "power": 0.02,
+              "reply": 0.625
+            },
+            "conversion": [
+              202,
+              267
+            ],
+            "totals": {
+              "shots": 1294,
+              "attack": 553,
+              "on": 373,
+              "goal": 246,
+              "own": 3,
+              "bank": 736,
+              "counter": 34,
+              "miss": 64,
+              "waste": 0,
+              "sight": 88484.20312134137,
+              "tactics": 91239.33823091617,
+              "depth": 51835,
+              "tries": 146841,
+              "ready": 673797,
+              "aim": 824.9619482156544,
+              "power": 26.213960729652502,
+              "xg": 249408,
+              "clear": 267,
+              "success": 202,
+              "reply": 809,
+              "kick": 156,
+              "subs": 24
+            }
+          }
+        ]
+      },
+      "Roda–Helmond": {
+        "n": 64,
+        "win": 34,
+        "draw": 14,
+        "loss": 16,
+        "diff": 0.703125,
+        "range": [
+          -3,
+          4
+        ],
+        "omit_one_diff": [
+          0.6333333333333333,
+          0.8166666666666667
+        ],
+        "omit_one_wins": [
+          30,
+          34
+        ],
+        "side": [
+          {
+            "n": 32,
+            "win": 13,
+            "draw": 9,
+            "loss": 10,
+            "diff": 0.40625,
+            "range": [
+              -2,
+              4
+            ]
+          },
+          {
+            "n": 32,
+            "win": 21,
+            "draw": 5,
+            "loss": 6,
+            "diff": 1,
+            "range": [
+              -3,
+              4
+            ]
+          }
+        ],
+        "first": [
+          {
+            "n": 32,
+            "win": 17,
+            "draw": 8,
+            "loss": 7,
+            "diff": 0.6875,
+            "range": [
+              -2,
+              3
+            ]
+          },
+          {
+            "n": 32,
+            "win": 17,
+            "draw": 6,
+            "loss": 9,
+            "diff": 0.71875,
+            "range": [
+              -3,
+              4
+            ]
+          }
+        ],
+        "teams": [
+          {
+            "rating": 51,
+            "trainer": 58.625,
+            "actions": 1430,
+            "open_play": 1296,
+            "moves_per_game": 22.34375,
+            "xg": 1.705234375,
+            "ready_seconds": 3.621,
+            "per_game": {
+              "attack": 5.562,
+              "on": 3.156,
+              "goal": 1.719,
+              "own": 0.016,
+              "miss": 2.922,
+              "bank": 10.422,
+              "counter": 0.156,
+              "clear": 1.969,
+              "success": 1.453,
+              "subs": 0.656,
+              "waste": 0.0
+            },
+            "per_move": {
+              "sight": 48.45,
+              "tactics": 52.35,
+              "depth": 23.151,
+              "tries": 53.135,
+              "aim": 0.859,
+              "power": 0.028,
+              "reply": 0.845
+            },
+            "conversion": [
+              93,
+              126
+            ],
+            "totals": {
+              "shots": 1430,
+              "attack": 356,
+              "on": 202,
+              "goal": 110,
+              "own": 1,
+              "bank": 667,
+              "counter": 10,
+              "miss": 187,
+              "waste": 0,
+              "sight": 69283.62697649954,
+              "tactics": 74859.83073662646,
+              "depth": 33106,
+              "tries": 75983,
+              "ready": 621414,
+              "aim": 1228.9798512288357,
+              "power": 39.44115268398411,
+              "xg": 109135,
+              "clear": 126,
+              "success": 93,
+              "reply": 1209,
+              "kick": 134,
+              "subs": 42
+            }
+          },
+          {
+            "rating": 44,
+            "trainer": 55,
+            "actions": 1435,
+            "open_play": 1258,
+            "moves_per_game": 22.421875,
+            "xg": 0.938796875,
+            "ready_seconds": 3.06,
+            "per_game": {
+              "attack": 2.984,
+              "on": 1.766,
+              "goal": 1.031,
+              "own": 0.031,
+              "miss": 3.938,
+              "bank": 9.609,
+              "counter": 0.25,
+              "clear": 1.047,
+              "success": 0.844,
+              "subs": 0.625,
+              "waste": 0.016
+            },
+            "per_move": {
+              "sight": 42.881,
+              "tactics": 47.421,
+              "depth": 18.328,
+              "tries": 31.705,
+              "aim": 0.93,
+              "power": 0.031,
+              "reply": 0.894
+            },
+            "conversion": [
+              54,
+              67
+            ],
+            "totals": {
+              "shots": 1435,
+              "attack": 191,
+              "on": 113,
+              "goal": 66,
+              "own": 2,
+              "bank": 615,
+              "counter": 16,
+              "miss": 252,
+              "waste": 1,
+              "sight": 61534.55310004368,
+              "tactics": 68048.68827996706,
+              "depth": 26300,
+              "tries": 45497,
+              "ready": 526947,
+              "aim": 1334.3039729870954,
+              "power": 44.52518174504447,
+              "xg": 60083,
+              "clear": 67,
+              "success": 54,
+              "reply": 1283,
+              "kick": 177,
+              "subs": 40
+            }
+          }
+        ]
+      }
+    }
+  }
+}

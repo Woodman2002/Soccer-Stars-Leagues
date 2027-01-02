@@ -1,0 +1,12 @@
+opening <5 clubjaren 49 verbod 28 fit17 {'8': 4, '5': 3, '9+': 11, '6': 3, '<5': 28} gemist 28
+opening 5 clubjaren 31 verbod 10 fit17 {'7': 4, '6': 1, '9+': 7, '5': 17, '8': 2} gemist 0
+opening 6 clubjaren 46 verbod 5 fit17 {'6': 23, '8': 3, '9+': 16, '7': 3, '5': 1} gemist 0
+opening 7 clubjaren 178 verbod 11 fit17 {'8': 32, '9+': 82, '7': 59, '6': 5} gemist 0
+opening 8 clubjaren 371 verbod 9 fit17 {'8': 154, '9+': 191, '7': 22, '6': 3, '5': 1} gemist 0
+opening 9+ clubjaren 2045 verbod 5 fit17 {'8': 176, '9+': 1819, '7': 49, '6': 1} gemist 0
+aftrap 5 {'duels': 110, 'bank0': 110, 'bank1': 0, 'onder2': 110, 'afwezig': 0, 'wissel1': 0, 'wissel2': 0, 'exact2': 0, 'beide': 0}
+aftrap 6 {'duels': 138, 'bank0': 6, 'bank1': 132, 'onder2': 138, 'afwezig': 6, 'wissel1': 32, 'wissel2': 0, 'exact2': 0, 'beide': 0}
+aftrap 7 {'duels': 1041, 'bank0': 9, 'bank1': 39, 'onder2': 48, 'afwezig': 48, 'wissel1': 451, 'wissel2': 14, 'exact2': 993, 'beide': 14}
+aftrap 8 {'duels': 3467, 'bank0': 1, 'bank1': 25, 'onder2': 26, 'afwezig': 165, 'wissel1': 1641, 'wissel2': 231, 'exact2': 139, 'beide': 6}
+aftrap 9+ {'duels': 38130, 'bank0': 1, 'bank1': 6, 'onder2': 7, 'afwezig': 2805, 'wissel1': 26244, 'wissel2': 7834, 'exact2': 155, 'beide': 4}
+Reglementair zonder aftrap 2

@@ -1,0 +1,6 @@
+﻿jaar;dag;id;club;definitief;schuld_open;krediet_in_kas;naar_boedel;via_boedel_voldaan;herstart;schuld_slot;overige_achterstand
+7;172;c234;Knokke;0;0;8000;0;0;8000;8000;68157
+7;172;c264;Portimonense;0;0;48000;29000;0;19000;19000;155558
+9;172;c32;MVV Maastricht;0;0;24000;0;0;24000;24000;36496
+10;172;c234;Knokke;0;3000;7000;1000;0;9000;9000;139718
+10;77;c264;Portimonense;0;9000;21000;9000;0;21000;21000;238560

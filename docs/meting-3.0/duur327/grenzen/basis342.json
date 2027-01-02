@@ -1,0 +1,648 @@
+{
+  "hash": "f134624df9859abc685e85c6992881aad81cbcd0727b0012cdc479d2d25cb631",
+  "seed": 23901,
+  "clubs": 256,
+  "tests": {
+    "league-start-3": {
+      "clubs": 256,
+      "plus": 256,
+      "both": 256,
+      "first": 177,
+      "extra": 66,
+      "example": {
+        "club": "c0",
+        "name": "PSV",
+        "id": "p11iec7e-1",
+        "player": "Bradley Dupont",
+        "fixture": "f1140",
+        "kind": "start",
+        "left": 3,
+        "social": 43,
+        "importance": 0.58,
+        "direct": 0.8599999999999994,
+        "indirect": 0.7753759999999943,
+        "total": 1.6353759999999937,
+        "intent": 0.8599999999999994,
+        "base": {
+          "importance": 0.58,
+          "points": 73.49096643930234,
+          "promised": 0,
+          "five": [
+            "p11sdxwd-0",
+            "p118eqif-2",
+            "pzugq1k-7",
+            "p10ofj4h-4",
+            "p10yf4tg-3"
+          ],
+          "starts": false,
+          "mins": 0
+        },
+        "directOnly": {
+          "importance": 0.58,
+          "points": 74.35096643930234,
+          "promised": 0.86,
+          "five": [
+            "p11sdxwd-0",
+            "p118eqif-2",
+            "pzugq1k-7",
+            "p10ofj4h-4",
+            "p10yf4tg-3"
+          ],
+          "starts": false,
+          "mins": 0
+        },
+        "active": {
+          "importance": 0.58,
+          "points": 75.12634243930233,
+          "promised": 0.86,
+          "five": [
+            "p11iec7e-1",
+            "p118eqif-2",
+            "pzugq1k-7",
+            "p10ofj4h-4",
+            "p10yf4tg-3"
+          ],
+          "starts": true,
+          "mins": 0
+        }
+      }
+    },
+    "friendly-start-3": {
+      "clubs": 256,
+      "plus": 256,
+      "both": 256,
+      "first": 122,
+      "extra": 66,
+      "example": {
+        "club": "c0",
+        "name": "PSV",
+        "id": "p11iec7e-1",
+        "player": "Bradley Dupont",
+        "fixture": "proef",
+        "kind": "start",
+        "left": 3,
+        "social": 43,
+        "importance": 0.16,
+        "direct": 0.8599999999999994,
+        "indirect": 0.9487519999999989,
+        "total": 1.8087519999999984,
+        "intent": 0.8599999999999994,
+        "base": {
+          "importance": 0.16,
+          "points": 73.41892166796622,
+          "promised": 0,
+          "five": [
+            "p11sdxwd-0",
+            "p118eqif-2",
+            "pzugq1k-7",
+            "p10ofj4h-4",
+            "p10yf4tg-3"
+          ],
+          "starts": false,
+          "mins": 0
+        },
+        "directOnly": {
+          "importance": 0.16,
+          "points": 74.27892166796622,
+          "promised": 0.86,
+          "five": [
+            "p11sdxwd-0",
+            "p118eqif-2",
+            "pzugq1k-7",
+            "p10ofj4h-4",
+            "p10yf4tg-3"
+          ],
+          "starts": false,
+          "mins": 0
+        },
+        "active": {
+          "importance": 0.16,
+          "points": 75.22767366796622,
+          "promised": 0.86,
+          "five": [
+            "p11iec7e-1",
+            "p118eqif-2",
+            "pzugq1k-7",
+            "p10ofj4h-4",
+            "p10yf4tg-3"
+          ],
+          "starts": true,
+          "mins": 0
+        }
+      }
+    },
+    "league-start-1": {
+      "clubs": 256,
+      "plus": 256,
+      "both": 256,
+      "first": 248,
+      "extra": 34,
+      "example": {
+        "club": "c3",
+        "name": "AZ",
+        "id": "p1txmiil-7",
+        "player": "Siem Vos",
+        "fixture": "f1140",
+        "kind": "start",
+        "left": 1,
+        "social": 58,
+        "importance": 0.58,
+        "direct": 3.480000000000004,
+        "indirect": 3.1375680000000017,
+        "total": 6.617568000000006,
+        "intent": 3.480000000000004,
+        "base": {
+          "importance": 0.58,
+          "points": 66.72559807142538,
+          "promised": 0,
+          "five": [
+            "p1sto3qp-3",
+            "p1s9owcr-1",
+            "p1sjoi1q-2",
+            "p1rzpans-0",
+            "p1t3npfo-4"
+          ],
+          "starts": false,
+          "mins": 0
+        },
+        "directOnly": {
+          "importance": 0.58,
+          "points": 70.20559807142538,
+          "promised": 3.4799999999999995,
+          "five": [
+            "p1sto3qp-3",
+            "p1s9owcr-1",
+            "p1sjoi1q-2",
+            "p1rzpans-0",
+            "p1t3npfo-4"
+          ],
+          "starts": false,
+          "mins": 0
+        },
+        "active": {
+          "importance": 0.58,
+          "points": 73.34316607142539,
+          "promised": 3.4799999999999995,
+          "five": [
+            "p1sto3qp-3",
+            "p1txmiil-7",
+            "p1sjoi1q-2",
+            "p1rzpans-0",
+            "p1t3npfo-4"
+          ],
+          "starts": true,
+          "mins": 0
+        }
+      }
+    },
+    "friendly-start-1": {
+      "clubs": 256,
+      "plus": 256,
+      "both": 256,
+      "first": 193,
+      "extra": 46,
+      "example": {
+        "club": "c2",
+        "name": "Ajax",
+        "id": "p1p6i135-6",
+        "player": "Jackson Boyle",
+        "fixture": "proef",
+        "kind": "start",
+        "left": 1,
+        "social": 57,
+        "importance": 0.16,
+        "direct": 3.4200000000000017,
+        "indirect": 3.7729439999999954,
+        "total": 7.192943999999997,
+        "intent": 3.4200000000000017,
+        "base": {
+          "importance": 0.16,
+          "points": 66.71074092115015,
+          "promised": 0,
+          "five": [
+            "p1pqh8h3-0",
+            "p1q0gu62-3",
+            "p1qagfv1-2",
+            "p1omitp7-4",
+            "p1pghms4-1"
+          ],
+          "starts": false,
+          "mins": 0
+        },
+        "directOnly": {
+          "importance": 0.16,
+          "points": 70.13074092115015,
+          "promised": 3.42,
+          "five": [
+            "p1pqh8h3-0",
+            "p1q0gu62-3",
+            "p1qagfv1-2",
+            "p1omitp7-4",
+            "p1pghms4-1"
+          ],
+          "starts": false,
+          "mins": 0
+        },
+        "active": {
+          "importance": 0.16,
+          "points": 73.90368492115014,
+          "promised": 3.42,
+          "five": [
+            "p1pqh8h3-0",
+            "p1omitp7-4",
+            "p1qagfv1-2",
+            "p1pghms4-1",
+            "p1p6i135-6"
+          ],
+          "starts": true,
+          "mins": 0
+        }
+      }
+    },
+    "league-minutes-3": {
+      "clubs": 256,
+      "plus": 256,
+      "both": 0,
+      "first": 142,
+      "extra": 142,
+      "example": {
+        "club": "c0",
+        "name": "PSV",
+        "id": "p11iec7e-1",
+        "player": "Bradley Dupont",
+        "fixture": "f1140",
+        "kind": "minutes",
+        "left": 3,
+        "social": 43,
+        "importance": 0.58,
+        "direct": 0,
+        "indirect": 1.5627733333333396,
+        "total": 1.5627733333333396,
+        "intent": 1.7333333333333343,
+        "base": {
+          "importance": 0.58,
+          "points": 73.49096643930234,
+          "promised": 0,
+          "five": [
+            "p11sdxwd-0",
+            "p118eqif-2",
+            "pzugq1k-7",
+            "p10ofj4h-4",
+            "p10yf4tg-3"
+          ],
+          "starts": false,
+          "mins": 0
+        },
+        "directOnly": {
+          "importance": 0.58,
+          "points": 73.49096643930234,
+          "promised": 0,
+          "five": [
+            "p11sdxwd-0",
+            "p118eqif-2",
+            "pzugq1k-7",
+            "p10ofj4h-4",
+            "p10yf4tg-3"
+          ],
+          "starts": false,
+          "mins": 0.1242222222222222
+        },
+        "active": {
+          "importance": 0.58,
+          "points": 75.05373977263568,
+          "promised": 0,
+          "five": [
+            "p11iec7e-1",
+            "p118eqif-2",
+            "pzugq1k-7",
+            "p10ofj4h-4",
+            "p10yf4tg-3"
+          ],
+          "starts": true,
+          "mins": 0.1242222222222222
+        }
+      }
+    },
+    "friendly-minutes-3": {
+      "clubs": 256,
+      "plus": 256,
+      "both": 0,
+      "first": 104,
+      "extra": 104,
+      "example": {
+        "club": "c0",
+        "name": "PSV",
+        "id": "p11iec7e-1",
+        "player": "Bradley Dupont",
+        "fixture": "proef",
+        "kind": "minutes",
+        "left": 3,
+        "social": 43,
+        "importance": 0.16,
+        "direct": 0,
+        "indirect": 1.9122133333333409,
+        "total": 1.9122133333333409,
+        "intent": 1.7333333333333343,
+        "base": {
+          "importance": 0.16,
+          "points": 73.41892166796622,
+          "promised": 0,
+          "five": [
+            "p11sdxwd-0",
+            "p118eqif-2",
+            "pzugq1k-7",
+            "p10ofj4h-4",
+            "p10yf4tg-3"
+          ],
+          "starts": false,
+          "mins": 0
+        },
+        "directOnly": {
+          "importance": 0.16,
+          "points": 73.41892166796622,
+          "promised": 0,
+          "five": [
+            "p11sdxwd-0",
+            "p118eqif-2",
+            "pzugq1k-7",
+            "p10ofj4h-4",
+            "p10yf4tg-3"
+          ],
+          "starts": false,
+          "mins": 0.1242222222222222
+        },
+        "active": {
+          "importance": 0.16,
+          "points": 75.33113500129956,
+          "promised": 0,
+          "five": [
+            "p11iec7e-1",
+            "p118eqif-2",
+            "pzugq1k-7",
+            "p10ofj4h-4",
+            "p10yf4tg-3"
+          ],
+          "starts": true,
+          "mins": 0.1242222222222222
+        }
+      }
+    },
+    "league-minutes-1": {
+      "clubs": 256,
+      "plus": 256,
+      "both": 0,
+      "first": 229,
+      "extra": 229,
+      "example": {
+        "club": "c0",
+        "name": "PSV",
+        "id": "p11iec7e-1",
+        "player": "Bradley Dupont",
+        "fixture": "f1140",
+        "kind": "minutes",
+        "left": 1,
+        "social": 43,
+        "importance": 0.58,
+        "direct": 0,
+        "indirect": 4.6883200000000045,
+        "total": 4.6883200000000045,
+        "intent": 5.200000000000003,
+        "base": {
+          "importance": 0.58,
+          "points": 73.49096643930234,
+          "promised": 0,
+          "five": [
+            "p11sdxwd-0",
+            "p118eqif-2",
+            "pzugq1k-7",
+            "p10ofj4h-4",
+            "p10yf4tg-3"
+          ],
+          "starts": false,
+          "mins": 0
+        },
+        "directOnly": {
+          "importance": 0.58,
+          "points": 73.49096643930234,
+          "promised": 0,
+          "five": [
+            "p11sdxwd-0",
+            "p118eqif-2",
+            "pzugq1k-7",
+            "p10ofj4h-4",
+            "p10yf4tg-3"
+          ],
+          "starts": false,
+          "mins": 0.37266666666666665
+        },
+        "active": {
+          "importance": 0.58,
+          "points": 78.17928643930235,
+          "promised": 0,
+          "five": [
+            "p11iec7e-1",
+            "p118eqif-2",
+            "pzugq1k-7",
+            "p10ofj4h-4",
+            "p10yf4tg-3"
+          ],
+          "starts": true,
+          "mins": 0.37266666666666665
+        }
+      }
+    },
+    "friendly-minutes-1": {
+      "clubs": 256,
+      "plus": 256,
+      "both": 0,
+      "first": 189,
+      "extra": 189,
+      "example": {
+        "club": "c0",
+        "name": "PSV",
+        "id": "p11iec7e-1",
+        "player": "Bradley Dupont",
+        "fixture": "proef",
+        "kind": "minutes",
+        "left": 1,
+        "social": 43,
+        "importance": 0.16,
+        "direct": 0,
+        "indirect": 5.736640000000008,
+        "total": 5.736640000000008,
+        "intent": 5.200000000000003,
+        "base": {
+          "importance": 0.16,
+          "points": 73.41892166796622,
+          "promised": 0,
+          "five": [
+            "p11sdxwd-0",
+            "p118eqif-2",
+            "pzugq1k-7",
+            "p10ofj4h-4",
+            "p10yf4tg-3"
+          ],
+          "starts": false,
+          "mins": 0
+        },
+        "directOnly": {
+          "importance": 0.16,
+          "points": 73.41892166796622,
+          "promised": 0,
+          "five": [
+            "p11sdxwd-0",
+            "p118eqif-2",
+            "pzugq1k-7",
+            "p10ofj4h-4",
+            "p10yf4tg-3"
+          ],
+          "starts": false,
+          "mins": 0.37266666666666665
+        },
+        "active": {
+          "importance": 0.16,
+          "points": 79.15556166796623,
+          "promised": 0,
+          "five": [
+            "p11iec7e-1",
+            "p118eqif-2",
+            "pzugq1k-7",
+            "p10ofj4h-4",
+            "p10yf4tg-3"
+          ],
+          "starts": true,
+          "mins": 0.37266666666666665
+        }
+      }
+    }
+  },
+  "friendly": {
+    "name": "PSV",
+    "player": "Bradley Dupont",
+    "day": 2,
+    "before": {
+      "kind": "start",
+      "hard": true,
+      "coach": "M23901c0",
+      "by42": "Tygo van Vliet",
+      "club": "c0",
+      "start": 180,
+      "season": 1,
+      "count14": 9,
+      "injury14": 0,
+      "cash14": 6650.838,
+      "day14": 0,
+      "left": 3,
+      "total": 0,
+      "goal": 1
+    },
+    "after": {
+      "kind": "start",
+      "hard": true,
+      "coach": "M23901c0",
+      "by42": "Tygo van Vliet",
+      "club": "c0",
+      "start": 180,
+      "season": 1,
+      "count14": 9,
+      "injury14": 0,
+      "cash14": 6650.838,
+      "day14": 0,
+      "left": 3,
+      "total": 0,
+      "goal": 1
+    },
+    "history": [],
+    "advice": {
+      "importance": 0.16,
+      "points": 75.22206262225922,
+      "promised": 0.86,
+      "five": [
+        "p11iec7e-1",
+        "p118eqif-2",
+        "pzugq1k-7",
+        "p10ofj4h-4",
+        "p10yf4tg-3"
+      ],
+      "starts": true,
+      "mins": 0
+    },
+    "actual": [
+      "p11iec7e-1",
+      "p118eqif-2",
+      "pzugq1k-7",
+      "p10ofj4h-4",
+      "p10yf4tg-3"
+    ],
+    "score": [
+      3,
+      2
+    ]
+  },
+  "league": {
+    "name": "PSV",
+    "player": "Bradley Dupont",
+    "day": 27,
+    "before": {
+      "kind": "start",
+      "hard": true,
+      "coach": "M23901c0",
+      "by42": "Tygo van Vliet",
+      "club": "c0",
+      "start": 180,
+      "season": 1,
+      "count14": 9,
+      "injury14": 0,
+      "cash14": 6650.838,
+      "day14": 0,
+      "left": 3,
+      "total": 0,
+      "goal": 1
+    },
+    "after": null,
+    "history": [
+      {
+        "kind": "start",
+        "kept": true,
+        "routine": false,
+        "reason": "In de basis gestart",
+        "from": 180,
+        "season": 1,
+        "end": 207,
+        "hard": true,
+        "coach": "M23901c0",
+        "by42": "Tygo van Vliet",
+        "club": "c0",
+        "goal": 1,
+        "day": 27,
+        "year": 1,
+        "startDay34": 0
+      }
+    ],
+    "advice": {
+      "importance": 0.58,
+      "points": 74.92456489702045,
+      "promised": 0.86,
+      "five": [
+        "p11iec7e-1",
+        "p118eqif-2",
+        "pzugq1k-7",
+        "p10ofj4h-4",
+        "p10yf4tg-3"
+      ],
+      "starts": true,
+      "mins": 0
+    },
+    "actual": [
+      "p11iec7e-1",
+      "p118eqif-2",
+      "pzugq1k-7",
+      "p10ofj4h-4",
+      "p10yf4tg-3"
+    ],
+    "score": [
+      3,
+      3
+    ]
+  }
+}

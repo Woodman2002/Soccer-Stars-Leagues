@@ -1,0 +1,899 @@
+﻿proef;jaar;club;naam;speler;naam_speler;dag28;registratie28;eigenaar28;verzoek28;afspraak28;volgende;zelfde;divisieverschil;sportief_volgende;verzoek_volgende;blad;keuze_dag0;vlag14;vlag_aftrap27;zomer;later;einde
+2.41;2;c0;PSV;p11sdxwd-0;Lars Brouwer;geen;c0;;;promotion;c0;1;-1;0;;27 league 1;1;1;1;;;
+2.41;2;c0;PSV;p118eqif-2;Boaz Kuipers;geen;c0;;;promotion;c0;1;-1;0;;27 league 1;1;1;1;;;
+2.41;2;c0;PSV;p96gv5l-5;Vinícius Dias;wens;c0;;Transfer;promotion;c0;1;-1;0;;27 league 1;1;1;1;;;
+2.41;2;c0;PSV;p10ofj4h-4;Nicolas Diomandé;weg;c245;c0;;;c0;1;-1;0;;;1;andere club;andere club;6 Huur c245;172 Terug na huur c0;
+2.41;2;c0;PSV;p10yf4tg-3;Stijn Vos;weg;c104;c0;;;ontbreekt;0;-1;0;;;1;andere club;andere club;2 Huur c104;172 Terug na huur c0;2
+2.41;2;c9;Sparta Rotterdam;pxehhxa-0;Jesse de Vries;wens;c9;;Transfer;sale;c9;1;0;0;;27 league 1;1;1;1;;;
+2.41;2;c9;Sparta Rotterdam;pxoh3m9-1;Melle van der Heijden;wens;c9;;Transfer;sale;c9;1;0;0;;27 league 1;1;1;1;;;
+2.41;2;c9;Sparta Rotterdam;px4hw8b-3;Orri Kristjánsson;wens;c9;;Transfer;;c9;1;0;0;;27 league 0;1;1;1;;172 Verlenging c9;
+2.41;2;c9;Sparta Rotterdam;pwuiajc-2;Dirk Smits;geen;c9;;;;c9;1;0;0;Transfer;27 league 0;0;0;0;1 Verlenging c9;;4
+2.41;2;c18;Telstar;p1x8l1ae-0;Mitchell Wilson;geen;c18;;;promotion;c18;1;0;0;;27 league 1;1;1;1;;;6
+2.41;2;c18;Telstar;p1xikmzd-1;Eloy Janga;geen;c18;;;promotion;c18;1;0;1;Transfer;27 league 1;1;1;1;;;
+2.41;2;c18;Telstar;p1vngddm-4;Moritz Klein;wens;c18;;Transfer;promotion;c18;1;0;1;Transfer;27 league 1;1;1;1;;;
+2.41;2;c18;Telstar;p1woltwg-2;Joey Blom;geen;c18;;;promotion;c18;1;0;1;Transfer;27 league 0;1;1;1;;;5
+2.41;2;c18;Telstar;p1wylflf-3;Tygo van Beek;wens;c18;;Transfer;;c18;1;0;1;Transfer;27 league 1;1;1;1;;;
+2.41;2;c18;Telstar;p1ycjg2a-4;Fabian Fuchs;wens;c18;;Transfer;promotion;c18;1;0;1;Transfer;27 league 1;1;1;1;;;
+2.41;2;c26;Vitesse;pisztx7-0;Rami Djebbar;wens;c26;;Transfer;;c26;1;-1;0;;18 cup 1;1;1;;;;9
+2.41;2;c26;Vitesse;pjcz1b5-2;Siem Veenstra;geen;c26;;;;c26;1;-1;0;;18 cup 1;1;1;;;33 Verlenging c26;
+2.41;2;c26;Vitesse;pgl30df-8;Dion Haps;geen;c26;;;;c26;1;-1;0;Verhuur;18 cup 0;0;0;;;;
+2.41;2;c28;VVV-Venlo;p18wjpgo-4;Boaz Willems;wens;c28;;Transfer;promotion;c28;1;-1;0;;18 cup 1;1;1;;;172 Verlenging c28;
+2.41;2;c28;VVV-Venlo;pzhlg8y-1;Ryan Schouten;geen;c28;;;promotion;c28;1;-1;0;;18 cup 1;1;1;;;;
+2.41;2;c39;Manchester United;pmfjt77-0;Facundo Pereyra;geen;c39;;;promotion;c39;1;1;1;Transfer;27 league 1;1;1;1;;32 Verlenging c39;
+2.41;2;c48;Leeds United;p1xek3eb-0;George White;wens;c48;;Transfer;promotion;c48;1;0;0;;27 league 1;1;1;1;;;
+2.41;2;c48;Leeds United;p1x4khpc-1;Jarell Cooper;weg;c40;;;;c72;0;0;0;;;1;andere club;andere club;1 Contract c40 | 1 Transfer c40;165 Contract c72 | 165 Transfer c72;7
+2.41;2;c52;Sunderland;pnoljng-0;Oliver Stevens;wens;c52;;Transfer;sale;c52;1;-1;0;;27 league 1;1;1;1;;;
+2.41;2;c52;Sunderland;pnyl5cf-1;George Jones;wens;c52;;Transfer;;c52;1;-1;0;;27 league 1;1;1;1;;85 Verlenging c52;9
+2.41;2;c52;Sunderland;p1dnl1-6;Marcus Wood;wens;c52;;Transfer;sale;c52;1;-1;0;;27 league 1;1;1;1;;;10
+2.41;2;c52;Sunderland;pn4mc9i-6;Jack Marsh;weg;c197;c52;;;c52;1;-1;0;Transfer;;0;andere club;andere club;1 Huur c197;172 Terug na huur c52;
+2.41;2;c71;RB Leipzig;p1dzm8uc-1;Damian Malinowski;geen;c71;;;promotion;c71;1;0;0;;27 league 1;1;1;1;;;8
+2.41;2;c71;RB Leipzig;p1d5nfrf-4;Christoph Lechner;geen;c71;;Transfer;promotion;c71;1;0;0;;27 league 1;1;1;1;;;
+2.41;2;c71;RB Leipzig;p1cvnu2g-5;Moussa Mayele;weg;c3;c71;;;c71;1;0;1;Transfer;;1;andere club;andere club;1 Huur c3;172 Terug na huur c71;
+2.41;2;c71;RB Leipzig;p1dpmn5d-6;Pape Fotso;weg;c218;c71;;;c71;1;0;0;;;0;andere club;andere club;4 Huur c218;172 Terug na huur c71;
+2.41;2;c74;Eintracht Frankfurt;p10exdng-0;Žiga Krajnc;wens;c74;;Transfer;promotion;c74;1;0;0;;27 league 1;1;1;1;;;7
+2.41;2;c74;Eintracht Frankfurt;p10owzcf-1;Saman Asadi;wens;c74;;Transfer;promotion;c74;1;0;0;;27 league 1;1;1;1;;;7
+2.41;2;c78;Borussia Mönchengladbach;p15f4bv4-0;Brecht Michiels;geen;c78;;;;c78;1;-1;0;;27 league 1;1;1;1;;;
+2.41;2;c78;Borussia Mönchengladbach;p15z3j92-2;Sebastian Hartmann;geen;c78;;;;c78;1;-1;0;;27 league 1;0;0;0;;;
+2.41;2;c78;Borussia Mönchengladbach;p15p3xk3-1;Luca Wagner;wens;c78;;Transfer;sale;c78;1;-1;0;;27 league 1;1;1;1;;;10
+2.41;2;c78;Borussia Mönchengladbach;p802gyv-5;Óscar Sanz;weg;c138;;;;c158;0;-1;0;;;1;1;andere club;14 Contract c138 | 14 Transfer c138;167 Contract c158 | 167 Transfer c158;10
+2.41;2;c78;Borussia Mönchengladbach;p17n15ew-8;Matthias Graf;weg;c268;c78;;;c78;1;-1;0;Transfer;;0;andere club;andere club;1 Huur c268;172 Terug na huur c78;
+2.41;2;c82;1. FC Köln;p1nd2yzh-0;Fabian Schwarz;weg;c39;;;;c80;0;0;0;;;1;andere club;andere club;4 Contract c39 | 4 Transfer c39;171 Contract c80 | 171 Transfer c80;10
+2.41;2;c82;1. FC Köln;p1sfqxyw-5;Seo Seol-young;geen;c82;;;;c82;1;0;0;;27 league 1;0;0;0;;;9
+2.41;2;c91;Nürnberg;p1yxeekt-0;Lukas Meyer;geen;c91;;;promotion;c91;1;0;0;;27 league 1;1;1;1;;41 Verlenging c91;
+2.41;2;c91;Nürnberg;p1ynesvu-1;Malick Köhler;wens;c91;;Transfer;promotion;c91;1;0;0;;27 league 1;1;1;1;;97 Verlenging c91;
+2.41;2;c91;Nürnberg;p1xtfzsx-4;Jamal Köhler;geen;c91;;;;c91;1;0;0;;27 league 0;0;0;0;5 Verlenging c91;;
+2.41;2;c91;Nürnberg;p1wphl11-8;Jannik Graf;wens;c91;;Transfer;;c91;1;0;0;;27 league 0;1;1;1;;;
+2.41;2;c96;Karlsruher SC;p1u26vdo-0;Benedikt Müller;geen;c96;;;;c96;1;-1;0;;18 cup 1;0;0;;3 Verlenging c96;;
+2.41;2;c96;Karlsruher SC;p9nblwc-0;Julian Maier;weg;c191;c86;;;c86;0;-1;0;;;1;andere club;andere club;1 Contract c86 | 1 Transfer c86 | 14 Huur c191;172 Terug na huur c86;
+2.41;2;c96;Karlsruher SC;pa7ataa-2;Nico Richter;weg;c118;c96;;;c96;1;-1;0;;18 cup 1;1;1;andere club;19 Huur c118;172 Terug na huur c96;
+2.41;2;c98;Dynamo Dresden;p1ujhylq-0;Philipp Becker;wens;c98;;Transfer;promotion;vrij;0;0;0;;18 cup 1;1;1;;;172 Contract afgelopen c98;9
+2.41;2;c98;Dynamo Dresden;p1ph0yxa-6;Abdou Dieng;wens;c98;;Transfer;promotion;c98;1;0;0;;18 cup 1;1;1;;;;
+2.41;2;c98;Dynamo Dresden;p1djptbq-2;Nacho Castro;geen;c98;;;promotion;c98;1;0;0;;18 cup 0;0;0;;0 Verlenging c98;;
+2.41;2;c109;Valencia;plfhgyl-8;Karl Sow;geen;c109;;;;c109;1;-1;0;;27 league 0;0;0;0;;;
+2.41;2;c112;Sevilla;pfl0o4t-0;Fernando Ortiz;geen;c112;;;;c112;1;0;0;;27 league 1;1;1;1;;;6
+2.41;2;c112;Sevilla;pfb12fu-1;Alejandro Oyarzabal;wens;c112;;Transfer;sale;c112;1;0;0;;27 league 1;1;1;1;;;
+2.41;2;c112;Sevilla;pf11gqv-2;Aleix Vidal;wens;c112;;Transfer;;c112;1;0;0;;27 league 0;1;1;1;;140 Verlenging c112;
+2.41;2;c112;Sevilla;p1xktsfx-4;Tyler Brown;weg;c83;c112;;;c112;1;0;0;;;1;andere club;andere club;2 Huur c83;172 Terug na huur c112;
+2.41;2;c112;Sevilla;pdd3ul1-8;Aleix Martín;weg;c247;c112;;;c112;1;0;0;Transfer;;1;1;andere club;15 Huur c247;172 Terug na huur c112;
+2.41;2;c116;Mallorca;pxrrtko-3;Dani Moreno;wens;c116;;Transfer;sale;c116;1;1;1;Transfer;27 league 1;1;1;1;;;9
+2.41;2;c116;Mallorca;pbxy0g9-8;Jorge Gallego;wens;c116;;Transfer;sale;c116;1;1;1;Transfer;27 league 1;1;1;1;;;
+2.41;2;c118;Levante;p1rljqn3-0;Mikel Calvo;wens;c118;;Transfer;sale;c118;1;0;1;Transfer;27 league 1;1;1;1;;;
+2.41;2;c118;Levante;p1rbk4y4-1;Piotr Wróbel;wens;c118;;Transfer;;c118;1;0;0;;27 league 1;1;1;1;;35 Verlenging c118;8
+2.41;2;c118;Levante;p18a65e8-4;Jordan Stevens;wens;c118;;Transfer;sale;c118;1;0;1;Transfer;27 league 1;1;1;1;;;
+2.41;2;c118;Levante;p1q7lq68-5;Cyle Ross;weg;c186;;;;c186;0;0;0;;;1;andere club;andere club;12 Contract c186 | 12 Transfer c186;;
+2.41;2;c124;Eibar;p16t2cbz-5;Philipp Weber;geen;c124;;;promotion;c124;1;0;0;;27 league 1;1;1;1;;;
+2.41;2;c124;Eibar;p1j6t50m-2;Carlos Muñoz;weg;c175;c124;;;c124;1;0;0;;;1;andere club;andere club;9 Huur c175;172 Terug na huur c124;9
+2.41;2;c131;Cádiz;p1nfyzce-0;Mario León;wens;c131;;Transfer;promotion;c131;1;-1;0;;18 cup 1;1;1;;;;
+2.41;2;c131;Cádiz;peybblj-6;Alexandre Laurent;geen;c131;;;promotion;c131;1;-1;0;;18 cup 0;1;1;;;;10
+2.41;2;c138;AC Milan;p1rtvfbh-0;Mattia Marchetti;geen;c138;;;;c138;1;0;0;;27 league 1;0;0;0;1 Verlenging c138;;6
+2.41;2;c138;AC Milan;p1rjvtmi-1;Tommaso Bianchi;weg;c44;;;;c44;0;0;0;;;1;andere club;andere club;0 Contract c44 | 0 Transfer c44;;
+2.41;2;c138;AC Milan;p1qzwm8k-3;Nicolai Petersen;wens;c138;;Transfer;promotion;c138;1;0;0;;27 league 1;1;1;1;;;
+2.41;2;c138;AC Milan;p1qpx0jl-4;Stefano Bianco;weg;c136;;;;c136;0;0;0;;;1;andere club;andere club;2 Contract c136 | 2 Transfer c136;;8
+2.41;2;c148;Udinese;p1ozyh1q-7;Dylan Vaughan;wens;c148;;Transfer;sale;c148;1;-1;0;;27 league 1;1;1;1;;;
+2.41;2;c148;Udinese;pl4593e-0;Antonio Ferrari;wens;c148;;Transfer;;c148;1;-1;0;;27 league 1;1;1;1;;;
+2.41;2;c148;Udinese;pkk61pg-2;Jesper Johansson;wens;c148;;Transfer;;c148;1;-1;0;;27 league 1;1;1;1;;172 Verlenging c148;
+2.41;2;c148;Udinese;pku5nef-3;Sékou Batubinsika;geen;c148;;;;c148;1;-1;0;;27 league 1;1;1;1;;;
+2.41;2;c152;Sassuolo;pqmj2gm-1;Krzysztof Michalski;wens;c152;;Transfer;promotion;c152;1;0;1;Transfer;27 league 1;1;1;1;;;9
+2.41;2;c152;Sassuolo;pfd92up-3;Julian Lehmann;geen;c152;;;promotion;c152;1;0;0;;27 league 1;1;1;1;;31 Verlenging c152;7
+2.41;2;c152;Sassuolo;pq2jv2o-3;Fabio Serra;weg;c71;;;;c71;0;0;0;;;1;andere club;andere club;8 Contract c71 | 8 Transfer c71;;
+2.41;2;c152;Sassuolo;pqcjgrn-2;Martin Benko;weg;c243;;;;c243;0;0;0;;;1;andere club;andere club;4 Contract c53 | 4 Transfer c53 | 16 Contract c243 | 16 Transfer c243;;9
+2.41;2;c152;Sassuolo;ps0h2xh-4;Leonardo Bruno;geen;c152;;;;c152;1;0;0;Transfer;27 league 0;0;0;0;15 Verlenging c152;;
+2.41;2;c157;Cremonese;p1egic3i-0;Pietro Costa;wens;c157;;Transfer;sale;c157;1;0;1;Transfer;27 league 1;1;1;1;;;
+2.41;2;c157;Cremonese;pjuhnal-3;Simon Dahl;wens;c157;;Transfer;sale;c157;1;0;1;Transfer;27 league 0;1;1;1;;;
+2.41;2;c160;Modena;pjcsank-0;Gianluca Lombardi;wens;c160;;Transfer;;vrij;0;0;0;;18 cup 1;1;1;;;172 Contract afgelopen c160;10
+2.41;2;c160;Modena;p1yvlnfx-2;Íñigo Pérez;wens;c160;;Transfer;;c160;1;0;0;;18 cup 0;1;1;;;99 Verlenging c160;
+2.41;2;c160;Modena;pjmrwcj-1;Alessandro Martinelli;wens;c160;;Transfer;;vrij;0;0;0;;18 cup 1;1;1;;;172 Contract afgelopen c160;8
+2.41;2;c160;Modena;pkgqpfg-4;Tommaso Giordano;geen;c160;;;;c160;1;0;0;;18 cup 0;0;0;;;;7
+2.41;2;c164;Juve Stabia;pbs5hdw-0;Destiny Coppola;wens;c164;;Transfer;promotion;c164;1;-1;0;;18 cup 1;1;1;;;;
+2.41;2;c164;Juve Stabia;pc2532v-1;Lorenzo Bianchi;geen;c164;;;promotion;c164;1;-1;0;;18 cup 0;1;1;;;;10
+2.41;2;c164;Juve Stabia;pcc4oru-2;Giacomo Ferraro;wens;c164;;Transfer;promotion;c164;1;-1;0;;18 cup 1;1;1;;;;
+2.41;2;c164;Juve Stabia;pao72m0-4;Renan Vieira;geen;c164;;Transfer;;vrij;0;-1;0;;18 cup 0;0;0;;;172 Contract afgelopen c164;
+2.41;2;c172;Monaco;peda2dd-2;Nathan Vincent;wens;c172;;Transfer;promotion;c172;1;-1;0;;27 league 1;1;1;1;;53 Verlenging c172;
+2.41;2;c172;Monaco;pex99rb-4;André Camara;weg;c114;c172;;;c172;1;-1;0;;;1;andere club;andere club;2 Huur c114;172 Terug na huur c172;7
+2.41;2;c172;Monaco;pfh8h59-6;Pape Kakuta;weg;c57;c172;;;c172;1;-1;0;Transfer;;1;andere club;andere club;4 Huur c57;172 Terug na huur c172;
+2.41;2;c175;Lens;p13i5vk0-2;Florian Diallo;geen;c175;;;promotion;vrij;0;1;0;;27 league 1;1;1;1;;172 Contract afgelopen c175;
+2.41;2;c175;Lens;p10hvz32-5;Jordan Wright;geen;c175;;;promotion;vrij;0;1;0;;27 league 1;1;1;1;;172 Contract afgelopen c175;4
+2.41;2;c175;Lens;p13s5h8z-3;Habib Agbadou;geen;c175;;;promotion;c175;1;1;1;Transfer;27 league 1;1;1;1;;;
+2.41;2;c181;Paris FC;pjeltqq-1;Wesley François;wens;c181;;Transfer;sale;c181;1;-1;0;;27 league 1;1;1;1;;;
+2.41;2;c181;Paris FC;plwi8zh-8;Mathis Mathieu;weg;c112;;;;c112;0;-1;0;Verhuur;;1;1;andere club;17 Contract c112 | 17 Transfer c112;;
+2.41;2;c185;Saint-Étienne;p1c7no1s-2;Warren Coulibaly;wens;c185;;Transfer;promotion;c185;1;1;1;Transfer;27 league 1;1;1;1;;59 Verlenging c185;
+2.41;2;c185;Saint-Étienne;p11vckvk-3;Nicolas Nkomo;weg;c195;c185;;;c185;1;1;1;Transfer;;1;1;andere club;17 Huur c195;172 Terug na huur c185;9
+2.41;2;c185;Saint-Étienne;p125c6kj-2;Karim Gharbi;geen;c185;;;;c185;1;1;1;Transfer;27 league 0;1;1;1;;;10
+2.41;2;c193;Dunkerque;pphrvg4-2;Moussa Thomas;wens;c193;;Transfer;sale;c193;1;1;1;Transfer;27 league 1;1;1;1;;;
+2.41;2;c193;Dunkerque;pfggatd-1;Louis Mercier;wens;c193;;Transfer;sale;c193;1;1;1;Transfer;27 league 1;1;1;1;;;5
+2.41;2;c194;Bordeaux;p1et3n8w-1;Lamine Ngamaleu;wens;c194;;Transfer;promotion;c194;1;-1;0;;18 cup 1;1;1;;;;7
+2.41;2;c194;Bordeaux;p1fd2umu-3;Louis Simon;geen;c194;;;minutes;c194;1;-1;0;;18 cup 1;0;0;;;89 Verlenging c194;
+2.41;2;c196;Dijon;pn44w31-3;Magnus Jacobsen;wens;c196;;Transfer;;c196;1;-1;0;;18 cup 1;1;1;;;172 Verlenging c196;5
+2.41;2;c196;Dijon;pql0qz7-2;Antoine Bertrand;geen;c196;;;;c196;1;-1;0;;18 cup 1;1;1;;;172 Verlenging c196;7
+2.41;2;c206;Anderlecht;pskn4ah-0;Maxime Fournier;wens;c206;;Transfer;sale;c206;1;-1;0;;27 league 1;1;1;1;;;
+2.41;2;c206;Anderlecht;psanili-1;Nicolas Compaoré;geen;c206;;;;ontbreekt;0;-1;0;;27 league 1;0;0;0;;;2
+2.41;2;c206;Anderlecht;prqob7k-3;Romain De Smet;geen;c206;;;;c206;1;-1;0;;27 league 1;0;0;0;;;7
+2.41;2;c206;Anderlecht;p1omitp7-4;Dirk de Haan;wens;c206;;Transfer;;c206;1;-1;0;;27 league 1;1;1;1;;84 Verlenging c206;9
+2.41;2;c206;Anderlecht;ptolj2d-4;Théo Mathieu;weg;c78;c206;;;c206;1;-1;0;;;1;andere club;andere club;6 Huur c78;172 Terug na huur c206;10
+2.41;2;c206;Anderlecht;ptelxde-5;Franck Sissoko;weg;c99;c206;;;c206;1;-1;0;Transfer;;1;andere club;andere club;5 Huur c99;172 Terug na huur c206;
+2.41;2;c210;Sint-Truiden;psgewc1-1;Arkadiusz Wójcik;wens;c210;;Transfer;sale;c210;1;0;0;;27 league 1;1;1;1;;;
+2.41;2;c210;Sint-Truiden;prmg394-2;Jonas Mertens;wens;c210;;Transfer;sale;c210;1;0;0;;27 league 1;1;1;1;;;8
+2.41;2;c216;Zulte Waregem;p4iblrb-1;Jonas Lambert;wens;c216;;Transfer;;c216;1;-1;0;;27 league 1;1;1;1;;;
+2.41;2;c216;Zulte Waregem;p3ed6zf-5;Raphaël Leroy;wens;c216;;Transfer;;c216;1;-1;0;Transfer;27 league 0;1;1;1;;172 Verlenging c216;10
+2.41;2;c216;Zulte Waregem;pdqw16t-7;Yari Lemmens;wens;c216;;Transfer;;c216;1;-1;0;Transfer;27 league 0;1;1;1;;;9
+2.41;2;c221;Kortrijk;p67qlw6-0;Senne De Clercq;wens;c221;;Transfer;sale;c221;1;-1;0;;27 league 1;1;1;1;;;
+2.41;2;c221;Kortrijk;p6hq7l5-1;Ismael Dräger;geen;c221;;;;c221;1;-1;0;;27 league 1;1;1;1;;92 Verlenging c221;4
+2.41;2;c221;Kortrijk;p5nrei8-2;Pontus Sandberg;geen;c221;;;;c221;1;-1;0;;27 league 1;0;0;0;;;8
+2.41;2;c221;Kortrijk;p5xr077-3;Antoine Leroy;wens;c221;;Transfer;;c221;1;-1;0;;27 league 1;1;1;1;;172 Verlenging c221;7
+2.41;2;c221;Kortrijk;p7bp0o2-4;Agustín Álvarez;wens;c221;;Transfer;sale;c221;1;-1;0;;27 league 1;1;1;1;;;
+2.41;2;c221;Kortrijk;pvam0hi-5;Geovany Monteiro;geen;c221;;;;c221;1;-1;0;Transfer;27 league 0;0;0;0;;;6
+2.41;2;c222;Lommel;pvzahdz-0;Fidan Cikalleshi;geen;c222;;;promotion;c222;1;1;1;Transfer;27 league 1;1;1;1;;;5
+2.41;2;c222;Lommel;pvpavp0-1;Matisse Claes;wens;c222;;Transfer;promotion;vrij;0;1;0;;27 league 1;1;1;1;;172 Contract afgelopen c222;
+2.41;2;c222;Lommel;pwj9orx-2;Théo Simon;wens;c222;;Transfer;promotion;c222;1;1;1;Transfer;27 league 0;1;1;1;;;8
+2.41;2;c222;Lommel;pw9a32y-3;Loïs Renard;weg;c250;;;;c18;0;1;1;Transfer;;1;1;andere club;18 Contract c250 | 18 Transfer c250;167 Contract c18 | 167 Transfer c18;
+2.41;2;c235;Deinze;p810s6v-0;Olivier Kana;geen;c235;;;;c235;1;-1;0;;18 cup 1;0;0;;9 Verlenging c235;;
+2.41;2;c241;Braga;p955d98-0;Marek Kováč;wens;c241;;Transfer;promotion;c241;1;-1;0;;27 league 1;1;1;1;;;4
+2.41;2;c241;Braga;p9f4yy7-1;Tiago Oliveira;geen;c241;;;;c241;1;-1;0;;27 league 1;0;0;0;;;
+2.41;2;c241;Braga;p1rers5p-5;Felipe Paquetá;wens;c241;;Transfer;promotion;c241;1;-1;0;;27 league 1;1;1;1;;;9
+2.41;2;c241;Braga;p8b6k6b-5;André Almeida;weg;c0;c241;;;c241;1;-1;0;Transfer;;1;andere club;andere club;7 Huur c0;172 Terug na huur c241;3
+2.41;2;c241;Braga;p8v5rk9-7;Bruno Martins;geen;c241;;;;c241;1;-1;0;;27 league 0;0;0;0;;;
+2.41;2;c242;Famalicão;pkhdl6f-4;Nico Friedrich;geen;c242;;;promotion;c242;1;0;1;Transfer;27 league 1;1;1;1;;;
+2.41;2;c242;Famalicão;pjish99-4;Bebé Monteiro;geen;c242;;;;c242;1;0;0;;27 league 0;0;0;0;;;
+2.41;2;c246;Moreirense;p1yf85xp-0;Riechedly Hooi;wens;c246;;Transfer;promotion;vrij;0;0;0;;27 league 1;1;1;1;;172 Contract afgelopen c246;10
+2.41;2;c246;Moreirense;p1y58k8q-1;Willy Fernandes;wens;c246;;Transfer;promotion;c246;1;0;1;Transfer;27 league 1;1;1;1;;64 Verlenging c246;8
+2.41;2;c246;Moreirense;p1xv8yjr-2;Eduardo Moura;weg;c82;c246;;;c246;1;0;0;;;1;1;andere club;22 Huur c82;97 Terug na huur c246;4
+2.41;2;c246;Moreirense;p1xl9cus-3;Logan Pina;wens;c246;;Transfer;promotion;c246;1;0;0;;27 league 1;1;1;1;;;
+2.41;2;c252;Tondela;p1khzbq7-1;Manuel Ruiz;wens;c252;;Transfer;sale;c252;1;0;1;Transfer;27 league 1;1;1;1;;;
+2.41;2;c252;Tondela;p1kryxf6-2;Reo Watanabe;wens;c252;;Transfer;;vrij;0;0;0;;27 league 1;1;1;1;;172 Contract afgelopen c252;
+2.41;2;c256;Torreense;p1c4ug7v-0;Malo Diaby;wens;c256;;Transfer;sale;c256;1;0;1;Transfer;27 league 1;1;1;1;;;
+2.41;2;c256;Torreense;p2h4klt-3;Kaio Cavalcanti;wens;c256;;Transfer;sale;c256;1;0;0;;27 league 1;1;1;1;;;
+2.41;2;c260;Chaves;p1fcwf2x-0;Ricardo Ramos;wens;c260;;Transfer;sale;c260;1;0;0;;27 league 1;1;1;1;;;
+2.41;2;c262;Felgueiras;p49vnoj-0;Tomás Pereira;wens;c262;;Transfer;promotion;c262;1;-1;0;;18 cup 1;1;1;;;172 Verlenging c262;
+2.41;2;c262;Felgueiras;p3zw1zk-1;Ricardo Pires;wens;c262;;Transfer;promotion;c262;1;-1;0;;18 cup 1;1;1;;;;
+2.41;2;c262;Felgueiras;p4tuv2h-2;Fábio Jesus;wens;c262;;Transfer;promotion;c262;1;-1;0;Transfer;18 cup 1;1;1;;;;
+2.41;2;c262;Felgueiras;p6hsh8b-8;Renato Pires;geen;c262;;;;vrij;0;-1;0;;18 cup 0;0;0;;;172 Contract afgelopen c262;5
+2.41;2;c267;Belenenses;pnn9umb-1;Ricardo Pinto;wens;c267;;Transfer;;vrij;0;0;0;;18 cup 1;1;1;;;172 Contract afgelopen c267;6
+2.41;2;c267;Belenenses;pnx9gba-2;João Fonseca;geen;c267;;;;c267;1;0;0;;18 cup 1;1;1;;;;
+2.41;2;c267;Belenenses;p1q68uwd-8;Niels Hendriks;wens;c267;;Transfer;;c267;1;0;0;;18 cup 1;1;1;;;;
+2.41;2;c267;Belenenses;ppl72h4-8;Ricardo Coelho;geen;c267;;;;c267;1;0;0;;18 cup 0;0;0;;;;8
+2.41;3;c3;AZ;p1sto3qp-3;Tariq Badu;wens;c3;;Transfer;promotion;c3;1;-1;0;;27 league 1;1;1;1;;122 Verlenging c3;
+2.41;3;c3;AZ;p1sjoi1q-2;Sem Blom;weg;c107;;;;c107;0;-1;0;Verhuur;;1;andere club;andere club;7 Contract c107 | 7 Transfer c107;;
+2.41;3;c3;AZ;p1s9owcr-1;Fidan Uzuni;weg;c176;;;;c48;0;-1;0;;;1;1;andere club;19 Contract c176 | 19 Transfer c176;164 Contract c48 | 164 Transfer c48;6
+2.41;3;c3;AZ;pbl54wx-0;Daniel Alves;weg;c91;c3;;;c3;1;-1;0;;;1;andere club;andere club;0 Huur c91;172 Terug na huur c3;
+2.41;3;c3;AZ;p1tdnb4n-5;Jorge Villamíl;weg;c143;c3;;;c3;1;-1;0;Transfer;;1;andere club;andere club;9 Huur c143;172 Terug na huur c3;10
+2.41;3;c3;AZ;p1prsh40-8;Dirk Hendriks;geen;c3;;;promotion;vrij;0;-1;0;;27 league 0;1;1;1;;172 Contract afgelopen c3;
+2.41;3;c19;FC Volendam;pxk8d-0;Joep Vos;wens;c19;;Transfer;promotion;vrij;0;0;0;;27 league 1;1;1;1;;172 Contract afgelopen c19;
+2.41;3;c19;FC Volendam;p1x3ctpb-7;Pedro Santos;wens;c19;;Transfer;promotion;c19;1;0;1;Transfer;27 league 1;1;1;1;;;
+2.41;3;c39;Manchester United;pm5k7i8-1;Josh Ellis;geen;c39;;;promotion;c39;1;-1;0;;27 league 1;1;1;1;;;
+2.41;3;c39;Manchester United;pmfjt77-0;Facundo Pereyra;weg;c37;;;;c37;0;-1;0;;;1;andere club;andere club;2 Contract c37 | 2 Transfer c37;;
+2.41;3;c39;Manchester United;p8wh9gm-4;Ibrahima N'Guessan;wens;c39;;Transfer;promotion;c39;1;-1;0;;27 league 1;1;1;1;;;
+2.41;3;c39;Manchester United;pmpjew6-3;Ryan Hill;geen;c39;;;promotion;c39;1;-1;0;;27 league 1;1;1;1;;;6
+2.41;3;c39;Manchester United;pnji7z3-4;Archie Murray;geen;c39;;;promotion;c39;1;-1;0;;27 league 1;1;1;1;;29 Verlenging c39;
+2.41;3;c39;Manchester United;p1r4ru9t-5;Freddie Wood;geen;c39;;;;c39;1;-1;0;;27 league 1;0;0;0;4 Verlenging c39;;8
+2.41;3;c39;Manchester United;pomumpo-0;Tom Harris;weg;c106;;;;c106;0;-1;0;;;1;andere club;andere club;6 Contract c106 | 6 Transfer c106;;
+2.41;3;c39;Manchester United;pongmqz-8;Brodie Kelly;weg;c7;c39;;;c39;1;-1;0;;;1;andere club;andere club;0 Huur c7;172 Terug na huur c39;
+2.41;3;c53;Coventry City;pl3v0ko-1;Tyler Hill;wens;c53;;Transfer;sale;c77;0;-1;0;;27 league 1;1;1;1;;164 Contract c1 | 164 Transfer c1 | 169 Contract c77 | 169 Transfer c77;
+2.41;3;c53;Coventry City;p15rf9xm-2;Morgan Holt;geen;c53;;;;c53;1;-1;0;;27 league 1;1;1;1;;;9
+2.41;3;c53;Coventry City;pldum9n-0;Ryan Thompson;geen;c53;;;;c53;1;-1;0;;27 league 1;0;0;0;;33 Verlenging c53;9
+2.41;3;c53;Coventry City;p1hsosvd-4;Eoin Ryan;wens;c53;;Transfer;sale;c53;1;-1;0;;27 league 1;1;1;1;;;
+2.41;3;c53;Coventry City;pj36kpn-2;Evan Byrne;weg;c155;c53;;;c53;1;-1;0;;;1;andere club;andere club;9 Huur c155;172 Terug na huur c53;
+2.41;3;c53;Coventry City;plxttnl-2;Samuel Yeboah;weg;c81;;;;c81;0;-1;0;;;1;1;andere club;25 Contract c81 | 25 Transfer c81;;
+2.41;3;c53;Coventry City;plnu7ym-3;Aaron Williams;geen;c53;;;;c53;1;-1;0;Transfer;27 league 0;0;0;0;;56 Verlenging c53;7
+2.41;3;c54;Southampton;p1bwofx5-1;Even Sørensen;geen;c54;;;promotion;c54;1;0;1;Transfer;27 league 0;1;1;1;;;7
+2.41;3;c54;Southampton;p1b2pmu8-2;Harvey Murray;weg;c44;;;;c206;0;0;0;;;1;andere club;andere club;12 Contract c44 | 12 Transfer c44;164 Contract c206 | 164 Transfer c206;
+2.41;3;c54;Southampton;pbepxwy-4;Jayson Kavanagh;weg;c243;c54;;;c54;1;0;0;;;1;andere club;andere club;9 Huur c243;172 Terug na huur c54;
+2.41;3;c54;Southampton;p1ph7swc-8;Bradley Bernard;geen;c54;;;promotion;c54;1;0;0;;27 league 1;1;1;1;;;
+2.41;3;c54;Southampton;p1bcp8j7-3;Mason Stevens;wens;c54;;Transfer;promotion;c54;1;0;1;Transfer;27 league 0;1;1;1;;38 Verlenging c54;
+2.41;3;c54;Southampton;pz07inb-3;Even Pedersen;weg;c216;c244;;;c244;0;0;0;;;1;andere club;andere club;1 Contract c244 | 1 Transfer c244 | 7 Huur c216;172 Terug na huur c244;
+2.41;3;c61;Portsmouth;p1syzqen-3;Oliver Johnson;geen;c61;;;;c61;1;-1;0;;18 cup 1;1;1;;;;10
+2.41;3;c61;Portsmouth;p1sf0j0p-5;Ryan Stevens;geen;c61;;Transfer;;c61;1;-1;0;;18 cup 0;0;0;;;;
+2.41;3;c62;Leicester City;p1amaslv-0;Conor Bennett;geen;c62;;;;c62;1;-1;0;;18 cup 1;0;0;;;126 Verlenging c62;
+2.41;3;c62;Leicester City;p1acb6ww-1;Jordan Barnes;geen;c62;;;;c62;1;-1;0;;18 cup 1;1;1;;;;10
+2.41;3;c62;Leicester City;p1awaeau-3;Josh Wilson;wens;c62;;Transfer;promotion;c62;1;-1;0;Transfer;18 cup 0;1;1;;;;
+2.41;3;c81;Union Berlin;pet9vgr-1;Tobias Seidel;weg;c76;;;;c76;0;-1;0;;;1;1;andere club;15 Contract c76 | 15 Transfer c76;;8
+2.41;3;c85;Paderborn;p14ib44o-2;Paul Schmidt;weg;c74;;;;c74;0;1;0;;;1;1;andere club;18 Contract c74 | 18 Transfer c74;;
+2.41;3;c87;Schalke 04;p1dxgplm-0;Klaus Bytyqi;geen;c87;;;;c87;1;0;0;;27 league 1;1;1;1;;28 Verlenging c87;
+2.41;3;c87;Schalke 04;p1t9pr1t-6;Boubacar Batubinsika;weg;c172;c87;;;c87;1;0;0;;;1;andere club;andere club;7 Huur c172;172 Terug na huur c87;
+2.41;3;c101;Preußen Münster;pza2cy6-3;Endri Bajrami;wens;c101;;Transfer;promotion;c101;1;-1;0;;18 cup 1;1;1;;;164 Verlenging c101;
+2.41;3;c105;Real Betis;pe5uu01-0;Sergio Gutiérrez;wens;c105;;Transfer;sale;c105;1;0;1;Transfer;27 league 1;1;1;1;;;
+2.41;3;c105;Real Betis;pdlvmm3-2;Lyndon Fraser;wens;c105;;Transfer;;vrij;0;0;0;;27 league 1;1;1;1;;172 Contract afgelopen c105;
+2.41;3;c105;Real Betis;pdbw0x4-3;Christian Palacios;weg;c139;;;;c139;0;0;1;Transfer;;1;andere club;andere club;10 Contract c139 | 10 Transfer c139;;
+2.41;3;c105;Real Betis;pydx9zs-4;Renan Carvalho;wens;c105;;Transfer;sale;c105;1;0;1;Transfer;27 league 1;1;1;1;;;
+2.41;3;c116;Mallorca;pxrrtko-3;Dani Moreno;wens;c116;;Transfer;promotion;c116;1;0;0;;27 league 1;1;1;1;;172 Verlenging c116;9
+2.41;3;c116;Mallorca;pbxy0g9-8;Jorge Gallego;wens;c116;;Transfer;promotion;c180;0;0;1;Transfer;27 league 1;1;1;1;;164 Contract c180 | 164 Transfer c180;
+2.41;3;c116;Mallorca;p1qe0cu9-1;Adrián Serrano;wens;c116;;Transfer;promotion;c116;1;0;1;Transfer;27 league 1;1;1;1;;;
+2.41;3;c116;Mallorca;plcuyz-8;Kenneth Boateng;weg;c188;c116;;;c116;1;0;1;Transfer;;1;andere club;andere club;6 Huur c188;172 Terug na huur c116;
+2.41;3;c135;Zaragoza;py4xu8q-2;David Serrano;geen;c135;;;;c135;1;0;0;;18 cup 1;1;1;;;;
+2.41;3;c143;Atalanta;pqwc9j7-0;Maxime Lefebvre;wens;c143;;Transfer;sale;c143;1;-1;0;;27 league 1;1;1;1;;;
+2.41;3;c143;Atalanta;p1m0icul-4;Josh Wright;wens;c143;;Transfer;;c143;1;-1;0;;27 league 1;1;1;1;;172 Verlenging c143;7
+2.41;3;c154;Venezia;p1vwe4s5-2;Francesco Conti;wens;c154;;Transfer;;c154;1;0;0;;27 league 1;1;1;1;;46 Verlenging c154;
+2.41;3;c163;Cesena;pdwmutj-3;Nicolò D'Angelo;weg;c183;;;;c183;0;0;0;;;1;andere club;andere club;4 Contract c183 | 4 Transfer c183;;
+2.41;3;c163;Cesena;p1smsqyf-4;Gianluca Fabbri;geen;c163;;;promotion;c163;1;0;0;;27 league 1;1;1;1;;89 Verlenging c163;
+2.41;3;c167;Bari;p1bcegt5-0;Luca Parisi;wens;c167;;Transfer;;c167;1;-1;0;;18 cup 1;1;1;;;;10
+2.41;3;c175;Lens;p1po0cwh-0;Adrien Bonnet;wens;c175;;Transfer;promotion;vrij;0;0;0;;27 league 1;1;1;1;;172 Contract afgelopen c175;
+2.41;3;c175;Lens;pju3it7-7;Jorge Gallego;wens;c175;;Transfer;promotion;c175;1;0;0;;27 league 1;1;1;1;;;5
+2.41;3;c175;Lens;p13s5h8z-3;Habib Agbadou;wens;c175;;Transfer;promotion;vrij;0;0;0;;27 league 1;1;1;1;;172 Contract afgelopen c175;
+2.41;3;c175;Lens;p14w3w0v-7;Wilfried Mendy;weg;c247;c175;;;c175;1;0;0;Transfer;;1;andere club;andere club;11 Huur c247;172 Terug na huur c175;
+2.41;3;c185;Saint-Étienne;p12fbs9i-1;Serge Touré;geen;c185;;;promotion;c185;1;1;1;Transfer;27 league 1;1;1;1;;29 Verlenging c185;7
+2.41;3;c185;Saint-Étienne;p1c7no1s-2;Warren Coulibaly;weg;c145;c204;;;c204;0;1;0;Transfer;;1;andere club;andere club;10 Contract c204 | 10 Transfer c204 | 10 Huur c145;80 Terug na huur c204;
+2.41;3;c185;Saint-Étienne;p3mnn7x-3;Raphaël Legrand;weg;c119;c185;;;c185;1;1;1;Transfer;;1;1;andere club;22 Huur c119;172 Terug na huur c185;10
+2.41;3;c185;Saint-Étienne;p125c6kj-2;Karim Gharbi;wens;c185;;Transfer;promotion;c185;1;1;0;Transfer;27 league 0;1;1;1;;;10
+2.41;3;c185;Saint-Étienne;p11vckvk-3;Nicolas Nkomo;weg;c159;c185;;;c185;1;1;1;Transfer;;1;1;andere club;19 Huur c159;172 Terug na huur c185;9
+2.41;3;c192;Rodez;p7kasgf-2;Habib Abena;wens;c192;;Transfer;;c192;1;0;0;;27 league 1;1;1;1;;;
+2.41;3;c192;Rodez;p7uae5e-1;Alexandre Morel;wens;c192;;Transfer;;c192;1;0;0;;27 league 1;1;1;1;;52 Verlenging c192;7
+2.41;3;c192;Rodez;p70bl2h-4;Vincent Bakambu;wens;c192;;Transfer;sale;c192;1;0;0;;27 league 0;1;1;1;;;
+2.41;3;c193;Dunkerque;pphrvg4-2;Moussa Thomas;weg;c149;c193;;;c193;1;0;1;Transfer;18 cup 1;1;1;andere club;19 Huur c149;172 Terug na huur c193;
+2.41;3;c193;Dunkerque;pfggatd-1;Louis Mercier;geen;c193;;;;vrij;0;0;0;;18 cup 1;1;1;;;172 Contract afgelopen c193;5
+2.41;3;c193;Dunkerque;pemhhqg-2;Adrien François;geen;c193;;;;vrij;0;0;0;;18 cup 1;1;1;;;172 Contract afgelopen c193;
+2.41;3;c199;Grenoble;p1g3ipsx-2;Désiré Guerin;wens;c199;;Transfer;promotion;c199;1;-1;0;;18 cup 1;1;1;;;;
+2.41;3;c199;Grenoble;p150xlkq-4;Riccardo Lombardi;geen;c199;;;promotion;c199;1;-1;0;;18 cup 1;1;1;;;;
+2.41;3;c199;Grenoble;p19rohuw-0;Wesley Leroy;geen;c199;;;promotion;c199;1;-1;0;;18 cup 1;0;0;;;;
+2.41;3;c211;Antwerp;pt4mbof-6;Cédric Hermans;weg;c51;c211;;;c211;1;1;1;Transfer;;1;andere club;andere club;9 Huur c51;172 Terug na huur c211;
+2.41;3;c219;Beerschot;p16qby89-6;Garry Gomes;wens;c219;;Transfer;promotion;c219;1;-1;0;Transfer;27 league 0;1;1;1;;;10
+2.41;3;c222;Lommel;p14yxcyq-5;Gustavo Costa;wens;c222;;Transfer;promotion;c222;1;0;1;Transfer;18 cup 1;1;1;;;;
+2.41;3;c222;Lommel;pvzahdz-0;Fidan Cikalleshi;geen;c222;;;promotion;c222;1;0;1;Transfer;18 cup 1;1;1;;;;5
+2.41;3;c222;Lommel;pwj9orx-2;Théo Simon;wens;c222;;Transfer;promotion;c222;1;0;1;Transfer;18 cup 1;1;1;;;;8
+2.41;3;c222;Lommel;ptrdnu7-8;Malo Thomas;geen;c222;;;promotion;c222;1;0;1;Transfer;18 cup 0;1;1;;;;
+2.41;3;c227;Lierse;pzxueyc-6;Alessandro Serra;wens;c227;;Transfer;;c227;1;-1;0;;27 league 1;1;1;1;;172 Verlenging c227;8
+2.41;3;c227;Lierse;p1rcyrpz-6;Nuno Mendes;wens;c227;;Transfer;;c227;1;-1;0;;27 league 1;1;1;1;;;9
+2.41;3;c229;Lokeren;pvsflrp-5;Brecht Lemaire;wens;c229;;Transfer;promotion;c229;1;-1;0;;27 league 1;1;1;1;;172 Verlenging c229;10
+2.41;3;c229;Lokeren;p3zob8e-0;Maksym Petrenko;wens;c229;;Transfer;promotion;c229;1;-1;0;;27 league 1;1;1;1;;172 Verlenging c229;
+2.41;3;c229;Lokeren;p6fxhns-2;Rhys Simpson;wens;c229;;Transfer;promotion;c229;1;-1;0;;27 league 1;1;1;1;;;
+2.41;3;c229;Lokeren;p3popjf-3;Benjamin Morel;geen;c229;;;;c229;1;-1;0;;27 league 0;1;1;1;;;6
+2.41;3;c232;Heist;p19ofa7e-0;Eoin O'Brien;geen;c232;;;;c232;1;-1;0;;18 cup 1;0;0;;;172 Verlenging c232;9
+2.41;3;c232;Heist;p194g2tg-2;Ibrahim Koné;wens;c232;;Transfer;promotion;c232;1;-1;0;;18 cup 1;1;1;;;172 Verlenging c232;
+2.41;3;c232;Heist;p19efoif-3;Lander De Smet;geen;c232;;;;c232;1;-1;0;;18 cup 1;1;1;;;172 Verlenging c232;9
+2.41;3;c245;Santa Clara;p12lub-8;Adrián Rodríguez;wens;c245;;Transfer;;c245;1;1;1;Transfer;27 league 1;1;1;1;;42 Verlenging c245;
+2.41;3;c245;Santa Clara;pplfgq0-0;Nélson Rodrigues;wens;c245;;Transfer;;c245;1;1;1;Transfer;27 league 1;1;1;1;;;
+2.41;3;c250;Casa Pia;p10oymyi-0;Nuno Mota;wens;c250;;Transfer;sale;c250;1;0;0;;27 league 1;1;1;1;;;8
+2.41;3;c250;Casa Pia;p10yy8nh-1;Nuno Ferreira;wens;c250;;Transfer;;c250;1;0;0;;27 league 0;1;1;1;;64 Verlenging c250;
+2.41;3;c250;Casa Pia;p10ez19j-3;Tiago Monteiro;wens;c250;;Transfer;sale;c250;1;0;0;;27 league 1;1;1;1;;;
+2.41;3;c251;Nacional;p1b56je3-0;Sebastian Schulz;weg;c125;;;;c125;0;0;0;;;1;1;andere club;24 Contract c125 | 24 Transfer c125;;
+2.41;3;c255;Leiria;p16gccja-7;Azzedine Jemal;geen;c255;;;promotion;c255;1;0;0;;27 league 1;1;1;1;;;
+2.41;3;c255;Leiria;pac2dgq-1;João Correia;geen;c255;;;promotion;c255;1;0;0;;27 league 1;1;1;1;;;
+2.41;3;c255;Leiria;pa22rrr-2;Allan;geen;c255;;;promotion;c255;1;0;0;;27 league 0;1;1;1;;;8
+2.41;3;c255;Leiria;p9s362s-3;Tiago Gomes;geen;c255;;Transfer;promotion;c217;0;0;0;;27 league 0;1;1;1;;164 Contract c217 | 164 Transfer c217;10
+2.41;3;c258;Vizela;pp8vhpe-0;Rodrigo Carvalho;geen;c258;;;;c258;1;-1;0;;27 league 1;0;0;0;1 Verlenging c258;;
+2.41;3;c258;Vizela;po4x2xi-4;Geovany Nunes;wens;c258;;Transfer;sale;c258;1;-1;0;Transfer;27 league 1;1;1;1;;;
+2.41;4;c7;sc Heerenveen;phwac34-3;Willy Semedo;weg;c139;;;;c44;0;0;0;;;1;;;5 Contract c139 | 5 Transfer c139;172 Contract c44 | 172 Transfer c44;
+2.41;4;c7;sc Heerenveen;p1cde09x-3;Mats van der Meer;geen;c7;;;promotion;c7;1;0;0;;27 league 1;1;;;;;
+2.41;4;c7;sc Heerenveen;p17n15ew-8;Matthias Graf;weg;c158;c7;;;c7;1;0;1;Transfer;;1;;;13 Huur c158;172 Terug na huur c7;
+2.41;4;c7;sc Heerenveen;p13obqi6-2;Harvey Barnes;geen;c7;;Transfer;promotion;c7;1;0;0;;27 league 0;1;;;;85 Verlenging c7;
+2.41;4;c7;sc Heerenveen;p1azfzt2-6;Sven Kok;geen;c7;;Transfer;promotion;vrij;0;0;0;;27 league 0;1;;;;172 Contract afgelopen c7;
+2.41;4;c10;FC Groningen;p1uo568e-0;Ruben Huisman;wens;c10;;Transfer;promotion;c10;1;-1;0;;27 league 1;1;;;;172 Verlenging c10;9
+2.41;4;c10;FC Groningen;p16r2fdf-3;Niels Jansen;wens;c10;;Transfer;promotion;vrij;0;-1;0;;27 league 1;1;;;;172 Contract afgelopen c10;
+2.41;4;c11;Fortuna Sittard;p1nocfnm-1;Mehdi Alaoui;geen;c11;;;;c11;1;-1;0;;27 league 1;0;;;;;
+2.41;4;c14;Excelsior;penr2s2-0;Ties Jacobs;geen;c14;;;minutes;c14;1;1;1;Transfer;27 league 1;1;;;;;
+2.41;4;c20;Almere City;p112lyos-1;Kofi Nwosu;wens;c20;;Transfer;sale;c20;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;4;c20;Almere City;p1dsr3rg-2;Yassine Khenissi;wens;c20;;Transfer;;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c20;8
+2.41;4;c20;Almere City;p1avamst-0;Jesse Dekker;wens;c20;;Transfer;;c20;1;0;0;;27 league 1;1;;;;35 Verlenging c20;
+2.41;4;c20;Almere City;pnuxh8j-7;Simon Keïta;weg;c231;c20;;;c20;1;0;1;Transfer;;0;;;16 Huur c231;172 Terug na huur c20;7
+2.41;4;c25;FC Emmen;p272ubh-1;Sebastian Graf;geen;c25;;;;c25;1;-1;0;;18 cup 1;0;;;;;
+2.41;4;c25;FC Emmen;p1x38mi-0;Noah Schouten;geen;c25;;;;c25;1;-1;0;;18 cup 1;0;;;;;
+2.41;4;c25;FC Emmen;p1ll4ba1-5;Jovan Veljković;wens;c25;;Transfer;promotion;c25;1;-1;0;;18 cup 1;1;;;;;
+2.41;4;c27;FC Den Bosch;pyd9jlh-0;Pedro Lopes;wens;c27;;Transfer;sale;c27;1;0;0;;27 league 0;1;;;;;
+2.41;4;c27;FC Den Bosch;p12hcnar-4;Borja Pérez;wens;c27;;Transfer;;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c27;
+2.41;4;c40;Tottenham;padie29-2;Reece King;weg;c39;;;;c39;0;0;0;;;1;;;1 Contract c39 | 1 Transfer c39;;
+2.41;4;c43;Bournemouth;p1ryqncq-0;Rúben Nunes;wens;c43;;Transfer;;c43;1;-1;0;;27 league 1;1;;;;165 Verlenging c43;8
+2.41;4;c43;Bournemouth;p1s8q91p-1;Morgan Hughes;wens;c43;;Transfer;;c43;1;-1;0;;27 league 1;1;;;;;
+2.41;4;c43;Bournemouth;p1ror1nr-3;Josh Robinson;wens;c43;;Transfer;sale;c43;1;-1;0;;27 league 1;1;;;;;
+2.41;4;c43;Bournemouth;p1rerfys-2;Alfie Robinson;wens;c43;;Transfer;;c43;1;-1;0;;27 league 1;1;;;;172 Verlenging c43;
+2.41;4;c43;Bournemouth;p1qus8ku-4;Abdelhamid Rahimi;wens;c43;;Transfer;;c43;1;-1;0;;27 league 1;1;;;;117 Verlenging c43;9
+2.41;4;c43;Bournemouth;p1qat16w-6;Oussama Kaci;weg;c35;;;;c46;0;-1;0;;;1;;;4 Contract c35 | 4 Transfer c35;167 Contract c46 | 167 Transfer c46;
+2.41;4;c51;Wolves;p4r4zj2-2;Nico Walter;weg;c69;;;;c69;0;0;0;;;1;;;0 Contract c69 | 0 Transfer c69;;
+2.41;4;c51;Wolves;p1wgvdo1-0;Harry Davies;weg;c2;;;;c2;0;0;1;Transfer;;1;;;10 Contract c2 | 10 Transfer c2;;9
+2.41;4;c51;Wolves;p1w6vrz2-1;Jonas Johansen;wens;c51;;Transfer;;c51;1;0;0;;27 league 1;1;;;;165 Verlenging c51;
+2.41;4;c51;Wolves;p1vmwkl4-3;Kobbie Evans;weg;c239;;;;c239;0;0;0;Transfer;;1;;;8 Contract c239 | 8 Transfer c239;;
+2.41;4;c51;Wolves;p1xkber2-3;Tom Zimmermann;weg;c68;c51;;;c176;0;0;0;;;1;;;7 Huur c68;52 Terug na huur c51 | 164 Contract c176 | 164 Transfer c176;
+2.41;4;c51;Wolves;ppeoxmm-3;Ryan Hall;weg;c141;;;;c141;0;0;0;Verhuur;;1;;;13 Contract c141 | 13 Transfer c141;;9
+2.41;4;c52;Sunderland;pnoljng-0;Oliver Stevens;wens;c52;;Transfer;;c52;1;0;0;;27 league 1;1;;;;38 Verlenging c52;
+2.41;4;c52;Sunderland;p1dnl1-6;Marcus Wood;wens;c52;;Transfer;;c52;1;0;0;;27 league 1;1;;;;90 Verlenging c52;10
+2.41;4;c69;Borussia Dortmund;p5xy12l-1;Okay Öztürk;weg;c40;;;;c40;0;-1;0;;;1;;;1 Contract c40 | 1 Transfer c40;;
+2.41;4;c69;Borussia Dortmund;p53z7zo-2;Ivan Novak;wens;c69;;Transfer;promotion;c69;1;-1;0;;27 league 1;1;;;;;
+2.41;4;c69;Borussia Dortmund;p3g1ltu-8;Matthias Wagner;weg;c111;c2;;;c2;0;-1;1;Transfer;;1;;;7 Contract c2 | 7 Transfer c2 | 10 Huur c111;172 Terug na huur c2;
+2.41;4;c69;Borussia Dortmund;pfh8h59-6;Pape Kakuta;weg;c8;c69;;;c69;1;-1;0;;;1;;;3 Huur c8;172 Terug na huur c69;
+2.41;4;c76;Werder Bremen;p4i4cjn-4;Nico Klein;wens;c76;;Transfer;;c76;1;0;0;;27 league 1;1;;;;;
+2.41;4;c80;Wolfsburg;ppbsdw4-3;Tim Neumann;geen;c80;;;promotion;c80;1;-1;0;;27 league 1;1;;;;30 Verlenging c80;
+2.41;4;c80;Wolfsburg;pca27l3-0;Maximilian Vogel;wens;c80;;Transfer;promotion;c80;1;-1;0;;27 league 1;1;;;;;
+2.41;4;c80;Wolfsburg;pck1ta2-3;Keito Matsumoto;weg;c148;c80;;;c80;1;-1;0;Transfer;;0;;;2 Huur c148;172 Terug na huur c80;
+2.41;4;c83;Hamburger SV;pzkh4cl-8;Wout de Vries;wens;c83;;Transfer;sale;c83;1;1;1;Transfer;27 league 1;1;;;;;
+2.41;4;c85;Paderborn;powiuzb-2;Mert Özkan;wens;c85;;Transfer;;c85;1;-1;0;;27 league 1;1;;;;172 Verlenging c85;
+2.41;4;c96;Karlsruher SC;p1u26vdo-0;Benedikt Müller;weg;c111;;;;c111;0;-1;0;;;1;;;16 Contract c111 | 16 Transfer c111;;
+2.41;4;c96;Karlsruher SC;pa7ataa-2;Nico Richter;wens;c96;;Transfer;;vrij;0;-1;0;;18 cup 1;1;;;;172 Contract afgelopen c96;
+2.41;4;c100;Greuther Fürth;p1smry89-1;Jan Schneider;geen;c100;;;;c100;1;0;0;;18 cup 1;0;;;;;
+2.41;4;c109;Valencia;p1nnj47l-1;Abdul Okeke;weg;c143;;;;c143;0;0;0;Verhuur;;1;;;12 Contract c143 | 12 Transfer c143;;
+2.41;4;c113;Alavés;pdrk37q-0;David Calvo;wens;c113;;Transfer;promotion;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c113;
+2.41;4;c115;Espanyol;pe188oz-2;Jorge Gómez;weg;c46;;;;c46;0;0;0;;;1;;;6 Contract c46 | 6 Transfer c46;;
+2.41;4;c115;Espanyol;p1pek202-2;Hugo Herrera;weg;c109;;;;c109;0;0;0;;;1;;;18 Contract c109 | 18 Transfer c109;;
+2.41;4;c122;Racing Santander;phtmmxy-5;Mikel Sanz;geen;c122;;;extend;c122;1;0;0;;27 league 1;0;;;;172 Verlenging c122;9
+2.41;4;c129;Sporting Gijón;p1azihmz-0;Rodrigo Calvo;geen;c129;;;;c129;1;0;0;;27 league 1;0;;;1 Verlenging c129;;
+2.41;4;c129;Sporting Gijón;plwi8zh-8;Mathis Mathieu;weg;c124;c129;;;c129;1;0;1;Transfer;;1;;;17 Huur c124;172 Terug na huur c129;
+2.41;4;c139;Juventus;p1po1a06-0;Mathias Dupont;weg;c141;;;;c141;0;0;0;;;1;;;4 Contract c141 | 4 Transfer c141;;7
+2.41;4;c139;Juventus;p1pe1ob7-3;Matteo Rinaldi;weg;c204;;;;c204;0;0;0;;;1;;;16 Contract c204 | 16 Transfer c204;172 Verlenging c204;9
+2.41;4;c139;Juventus;pdbw0x4-3;Christian Palacios;wens;c139;;Transfer;promotion;c139;1;0;0;;27 league 1;1;;;;;
+2.41;4;c139;Juventus;ppfx2b3-7;Harry Roberts;wens;c139;;Transfer;promotion;c139;1;0;0;;27 league 1;1;;;;;
+2.41;4;c151;Parma;p1qazs07-1;Domenico De Luca;geen;c151;;;minutes;c151;1;1;1;Transfer;27 league 1;0;;;;;
+2.41;4;c159;Pisa;p1wquzd0-7;Morgan King;wens;c159;;Transfer;promotion;c159;1;0;0;;27 league 1;1;;;;;
+2.41;4;c159;Pisa;p1tfeug5-3;Alessandro Ferraro;geen;c159;;;;c159;1;0;0;;27 league 1;0;;;;;
+2.41;4;c164;Juve Stabia;pcc4oru-2;Giacomo Ferraro;wens;c164;;Transfer;promotion;vrij;0;-1;0;;18 cup 1;1;;;;172 Contract afgelopen c164;
+2.41;4;c177;Strasbourg;p1wpa6pn-1;Kim Dong-gyeong;geen;c177;;;;c177;1;-1;0;;27 league 1;0;;;1 Verlenging c177;;
+2.41;4;c177;Strasbourg;peztn2y-5;Martin Diallo;geen;c177;;;;c177;1;-1;0;;27 league 1;0;;;;;10
+2.41;4;c177;Strasbourg;p1x99e3l-3;Georges Kvaratskhelia;weg;c146;;;;c146;0;-1;0;;;1;;;15 Contract c146 | 15 Transfer c146;;
+2.41;4;c177;Strasbourg;p1xj8zsk-4;Nayef Jemal;weg;c78;;;;c78;0;-1;0;;;1;;;0 Contract c78 | 0 Transfer c78;;
+2.41;4;c180;Toulouse;p1f51ogz-5;Kristian Johnsen;wens;c180;;Transfer;sale;c180;1;-1;0;;27 league 1;1;;;;;
+2.41;4;c180;Toulouse;phbxifh-0;Pietro Romano;wens;c180;;Transfer;sale;c180;1;-1;0;;27 league 1;1;;;;;
+2.41;4;c180;Toulouse;pbxy0g9-8;Jorge Gallego;weg;c113;;;;c113;0;-1;0;;;1;;;0 Contract c113 | 0 Transfer c113;;
+2.41;4;c180;Toulouse;p1ucg9h-5;Joey Visser;weg;c78;;;;c78;0;-1;0;;;1;;;21 Contract c78 | 21 Transfer c78;;
+2.41;4;c185;Saint-Étienne;p12fbs9i-1;Serge Touré;geen;c185;;;;vrij;0;-1;0;;18 cup 1;0;;;;172 Contract afgelopen c185;7
+2.41;4;c185;Saint-Étienne;p3mnn7x-3;Raphaël Legrand;wens;c185;;Transfer;promotion;vrij;0;-1;0;;18 cup 1;1;;;;172 Contract afgelopen c185;10
+2.41;4;c185;Saint-Étienne;p11vckvk-3;Nicolas Nkomo;geen;c185;;;promotion;c185;1;-1;0;;18 cup 1;1;;;;172 Verlenging c185;9
+2.41;4;c185;Saint-Étienne;p13ja71e-5;Stian Johnsen;weg;c203;c185;;;c185;1;-1;0;Transfer;;0;;;17 Huur c203;172 Terug na huur c185;
+2.41;4;c186;Troyes;p2sou50-0;Jordan Mathieu;weg;c184;c186;;;c186;1;0;0;;;1;;;8 Huur c184;172 Terug na huur c186;
+2.41;4;c186;Troyes;p1q7lq68-5;Cyle Ross;wens;c186;;Transfer;;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c186;
+2.41;4;c186;Troyes;p1oqfd4-4;Fabian Weber;wens;c186;;Transfer;;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c186;
+2.41;4;c186;Troyes;p100fr3o-2;Alejandro Santos;weg;c248;c186;;;c248;0;0;0;;;1;;;19 Huur c248;164 Contract c248 | 164 Koopoptie c248;
+2.41;4;c186;Troyes;pks0l8-8;Selim El Idrissi;wens;c186;;Transfer;sale;c186;1;0;0;Transfer;27 league 0;1;;;;;
+2.41;4;c189;Montpellier;pu7ha5i-2;Ethan Shaw;wens;c189;;Transfer;;c189;1;-1;0;;27 league 1;1;;;;;
+2.41;4;c189;Montpellier;pu8bswn-2;Christ Nkoudou;wens;c189;;Transfer;;c189;1;-1;0;;27 league 1;1;;;;172 Optie gelicht c189;
+2.41;4;c209;Charleroi;p1c1agv5-3;Lukas Fischer;weg;c116;c51;;;c51;0;1;0;;;1;;;20 Contract c51 | 20 Transfer c51 | 20 Huur c116;172 Terug na huur c51;
+2.41;4;c209;Charleroi;p9e8gol-3;Daniel Sánchez;weg;c132;c209;;;c209;1;1;1;Transfer;;1;;;8 Huur c132;172 Terug na huur c209;
+2.41;4;c211;Antwerp;pt4mbof-6;Cédric Hermans;wens;c211;;Transfer;promotion;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c211;
+2.41;4;c220;La Louvière;p7h7zfb-2;Jusuf Salihović;wens;c220;;Transfer;promotion;c220;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;4;c220;La Louvière;p7r7l4a-1;Ismaïla Boni;wens;c220;;Transfer;promotion;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c220;
+2.41;4;c220;La Louvière;p1apge43-5;Yasin Pettersson;wens;c220;;Transfer;promotion;c220;1;0;1;Transfer;27 league 1;1;;;;53 Verlenging c220;10
+2.41;4;c220;La Louvière;p14oxr9r-6;Bilal Tazi;wens;c220;;Transfer;promotion;c220;1;0;1;Transfer;27 league 1;1;;;;53 Verlenging c220;
+2.41;4;c220;La Louvière;p5tad9h-8;Siebe Dumont;geen;c220;;;promotion;c220;1;0;1;Transfer;27 league 0;1;;;;122 Verlenging c220;10
+2.41;4;c231;Seraing;p6bmh46-4;Aleix Vidal;wens;c231;;Transfer;promotion;c231;1;-1;0;;27 league 1;1;;;;;9
+2.41;4;c237;Roeselare;pgl30df-8;Dion Haps;wens;c237;;Transfer;;c237;1;-1;0;;18 cup 1;1;;;;;
+2.41;4;c245;Santa Clara;p12lub-8;Adrián Rodríguez;wens;c245;;Transfer;sale;c245;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;4;c245;Santa Clara;pplfgq0-0;Nélson Rodrigues;wens;c245;;Transfer;;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c245;
+2.41;4;c245;Santa Clara;pq5eo3y-2;Nuno Coelho;wens;c245;;Transfer;;c245;1;0;0;;27 league 1;1;;;;55 Verlenging c245;10
+2.41;4;c245;Santa Clara;pqfe9sx-3;Femi Ibrahim;geen;c245;;;;c245;1;0;0;;27 league 1;0;;;;80 Verlenging c245;7
+2.41;4;c246;Moreirense;p1xl9cus-3;Logan Pina;wens;c246;;Transfer;promotion;c246;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;4;c246;Moreirense;p1y58k8q-1;Willy Fernandes;geen;c246;;;promotion;c246;1;0;0;;27 league 1;1;;;;31 Verlenging c246;8
+2.41;4;c246;Moreirense;p1x1a5gu-5;Bruno Ribeiro;wens;c246;;Transfer;promotion;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c246;
+2.41;4;c246;Moreirense;p1xv8yjr-2;Eduardo Moura;geen;c246;;;promotion;ontbreekt;0;0;0;;27 league 1;1;;;;31 Verlenging c246;4
+2.41;4;c248;Rio Ave;p1u1lha4-4;Ermir Shehu;weg;c207;c71;;;c71;0;-1;0;;;1;;;14 Contract c71 | 14 Transfer c71 | 21 Huur c207;172 Terug na huur c71;
+2.41;4;c248;Rio Ave;pyl8y78-1;Simon Diatta;wens;c248;;Transfer;sale;c248;1;-1;0;;27 league 1;1;;;;;
+2.41;4;c249;Estoril;p1638fdw-0;João;wens;c249;;Transfer;;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c249;
+2.41;4;c249;Estoril;p1hvnaal-1;Moussa Mbaye;wens;c249;;Transfer;sale;c249;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;4;c268;Mafra;pzcj5a8-2;Pedro Silva;wens;c268;;Transfer;promotion;vrij;0;-1;0;;18 cup 1;1;;;;172 Contract afgelopen c268;
+2.41;4;c268;Mafra;p1qszkc1-0;Michail Gray;geen;c268;;;promotion;c268;1;-1;0;;18 cup 1;1;;;;172 Verlenging c268;
+2.41;5;c2;Ajax;p1wgvdo1-0;Harry Davies;wens;c2;;Transfer;;c2;1;-1;0;;27 league 1;1;;;;120 Verlenging c2;9
+2.41;5;c2;Ajax;p1pqh8h3-0;Ritsu Hashimoto;geen;c2;;;;c2;1;-1;0;;27 league 1;0;;;1 Verlenging c2;;10
+2.41;5;c2;Ajax;p1pghms4-1;Sofiane Ferhat;weg;c43;;;;vrij;0;-1;0;;;1;;;14 Contract c43 | 14 Transfer c43;172 Contract afgelopen c43;10
+2.41;5;c2;Ajax;p3g1ltu-8;Matthias Wagner;weg;c51;;;;c51;0;-1;0;;;1;;;3 Contract c51 | 3 Transfer c51;;
+2.41;5;c2;Ajax;pawzus-8;Sebastian Zimmermann;weg;c252;c2;;;c2;1;-1;0;Transfer;;0;;;2 Huur c252;172 Terug na huur c2;
+2.41;5;c14;Excelsior;p1mm73af-4;Jari van Vliet;wens;c14;;Transfer;promotion;c14;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;5;c14;Excelsior;p12l8j8z-0;Ludvig Persson;wens;c14;;Transfer;promotion;c14;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;5;c14;Excelsior;penr2s2-0;Ties Jacobs;geen;c14;;;promotion;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c14;
+2.41;5;c14;Excelsior;p15y6wy6-1;Terem Kyereh;weg;c265;;;;c265;0;0;0;;;1;;;1 Contract c265 | 1 Transfer c265;;
+2.41;5;c17;NAC Breda;pvtn9rq-3;Ties Vermeulen;wens;c17;;Transfer;sale;c17;1;0;0;;27 league 0;1;;;;;
+2.41;5;c18;Telstar;p1xikmzd-1;Eloy Janga;geen;c18;;;promotion;c18;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;5;c18;Telstar;p1ycjg2a-4;Fabian Fuchs;wens;c18;;Transfer;promotion;c18;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;5;c18;Telstar;pw9a32y-3;Loïs Renard;wens;c18;;Transfer;promotion;c18;1;0;1;Transfer;27 league 1;1;;;;64 Verlenging c18;
+2.41;5;c18;Telstar;p1vngddm-4;Moritz Klein;wens;c18;;Transfer;promotion;c18;1;0;1;Transfer;27 league 0;1;;;;;
+2.41;5;c37;Chelsea;pmfjt77-0;Facundo Pereyra;geen;c37;;;;c37;1;0;0;;27 league 1;1;;;;29 Verlenging c37;
+2.41;5;c49;Fulham;paq6mh9-3;Reece Evans;weg;c171;;;;c171;0;-1;0;;;1;;;6 Contract c171 | 6 Transfer c171;;
+2.41;5;c49;Fulham;pag70sa-2;Harvey Dawson;weg;c106;;;;c106;0;-1;0;;;1;;;8 Contract c106 | 8 Transfer c106;;
+2.41;5;c49;Fulham;pa67f3b-1;Freddie Clarke;weg;c2;;;;c2;0;-1;0;;;1;;;13 Contract c2 | 13 Transfer c2;172 Verlenging c2;6
+2.41;5;c56;Middlesbrough;p14r8t7f-1;Shane Duffy;wens;c56;;Transfer;;c176;0;0;0;;27 league 1;1;;;;169 Contract c176 | 169 Transfer c176;
+2.41;5;c56;Middlesbrough;p3mxfuy-7;Wout Goossens;wens;c56;;Transfer;sale;c56;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;5;c56;Middlesbrough;p1518ewe-2;Ollie Barnes;wens;c56;;Transfer;sale;c56;1;0;1;Transfer;27 league 0;1;;;;;
+2.41;5;c56;Middlesbrough;p9ggeqq-2;Jesús Borja;weg;c212;c56;;;c56;1;0;0;;;1;;;8 Huur c212;172 Terug na huur c56;
+2.41;5;c58;Sheffield United;p1u4rqyi-1;Andre Gray;wens;c58;;Transfer;promotion;vrij;0;0;0;;18 cup 1;1;;;;172 Contract afgelopen c58;
+2.41;5;c58;Sheffield United;pg77vxm-6;Bence Mészáros;geen;c58;;;;c58;1;0;0;;18 cup 1;0;;;20 Verlenging c58;;7
+2.41;5;c58;Sheffield United;p11ewle7-2;Ben Walker;geen;c58;;;;c58;1;0;0;;18 cup 1;0;;;;;
+2.41;5;c58;Sheffield United;p1pr0km9-7;Brahim Bennani;weg;c1;c58;;;c58;1;0;0;;;0;;;11 Huur c1;172 Terug na huur c58;
+2.41;5;c70;Bayer Leverkusen;p1gv7h48-0;Domagoj Blažević;geen;c70;;;promotion;c70;1;-1;0;;27 league 1;1;;;;172 Verlenging c70;8
+2.41;5;c70;Bayer Leverkusen;p1qfxeum-5;Otar Kvaratskhelia;weg;c106;c70;;;c4;0;-1;0;;;1;;;1 Huur c106;52 Terug na huur c70 | 164 Contract c4 | 164 Transfer c4;
+2.41;5;c75;Hoffenheim;ppjxpkx-4;Tom Maier;geen;c75;;;promotion;c75;1;0;0;;27 league 1;1;;;;172 Verlenging c75;
+2.41;5;c79;Augsburg;p1nzgjvr-2;Marco Wagner;weg;c63;c73;;;c73;0;0;0;;;1;;;25 Contract c73 | 25 Transfer c73 | 25 Huur c63;172 Terug na huur c73;
+2.41;5;c79;Augsburg;p121xuwj-4;Julian Fuchs;weg;c141;;;;c141;0;0;0;;;1;;;22 Contract c141 | 22 Transfer c141;;
+2.41;5;c79;Augsburg;patcql3-0;Tom Friedrich;wens;c79;;Transfer;promotion;c79;1;0;1;Transfer;27 league 1;1;;;;84 Verlenging c79;
+2.41;5;c79;Augsburg;p13s048p-0;Maximilian Hoffmann;weg;c91;c79;;;c79;1;0;0;;;1;;;3 Huur c91;172 Terug na huur c79;
+2.41;5;c83;Hamburger SV;pzkh4cl-8;Wout de Vries;wens;c83;;Transfer;;vrij;0;-1;0;;27 league 1;1;;;;172 Contract afgelopen c83;
+2.41;5;c83;Hamburger SV;pkgm65k-3;Tyrone Fer;wens;c83;;Transfer;sale;c83;1;-1;0;;27 league 1;1;;;;;
+2.41;5;c83;Hamburger SV;plh49hs-2;Benedikt Graf;wens;c83;;Transfer;sale;c83;1;-1;0;;27 league 1;1;;;;;9
+2.41;5;c86;Elversberg;p16laemm-1;Kai Müller;wens;c86;;Transfer;promotion;c86;1;0;0;;27 league 1;1;;;;;
+2.41;5;c86;Elversberg;p1bfymbi-2;Kai Lehmann;geen;c86;;;promotion;c86;1;0;1;Transfer;27 league 1;1;;;;31 Verlenging c86;
+2.41;5;c101;Preußen Münster;pza2cy6-3;Endri Bajrami;weg;c258;;;;c258;0;-1;0;;;1;;;3 Contract c258 | 3 Transfer c258;;
+2.41;5;c106;Villarreal;p14yo9ci-2;Pedro Prieto;weg;c0;;;;c0;0;-1;0;;;1;;;7 Contract c0 | 7 Transfer c0;;
+2.41;5;c106;Villarreal;p14oonnj-1;Facundo De León;weg;c139;;;;c139;0;-1;0;Transfer;;1;;;4 Contract c139 | 4 Transfer c139;;
+2.41;5;c106;Villarreal;pomumpo-0;Tom Harris;geen;c106;c0;;;c0;0;-1;0;;27 league 1;1;;;0 Contract c0 | 0 Transfer c0 | 7 Huur c106;172 Terug na huur c0;
+2.41;5;c106;Villarreal;p1gy3acr-0;David Cano;weg;c104;c106;;;c45;0;-1;1;Transfer;;1;;;2 Huur c104;112 Terug na huur c106 | 164 Contract c45 | 164 Transfer c45;
+2.41;5;c117;Girona;p1lj0rol-2;Luis Mosquera;weg;c132;c117;;;c117;1;0;0;;;1;;;2 Huur c132;172 Terug na huur c117;
+2.41;5;c119;Elche;p1wujjvl-7;Jhojan Gómez;weg;c147;;;;c147;0;0;1;Transfer;;1;;;4 Contract c147 | 4 Transfer c147;;
+2.41;5;c125;Real Oviedo;pgi8y31-1;Andrés Rivera;weg;c78;;;;c78;0;0;0;;;1;;;4 Contract c78 | 4 Transfer c78;;
+2.41;5;c125;Real Oviedo;po1uj52-8;Sékou Ba;wens;c125;;Transfer;sale;c125;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;5;c125;Real Oviedo;pgsozk2-3;Óscar Aguirre;weg;c96;c125;;;c125;1;0;0;;;1;;;20 Huur c96;172 Terug na huur c125;
+2.41;5;c125;Real Oviedo;pz335lk-3;Camilo Martínez;weg;c257;c125;;;c125;1;0;0;Transfer;;1;;;12 Huur c257;172 Terug na huur c125;
+2.41;5;c125;Real Oviedo;p1b56je3-0;Sebastian Schulz;weg;c185;c125;;;c125;1;0;0;Transfer;;0;;;16 Huur c185;172 Terug na huur c125;
+2.41;5;c134;Huesca;p1fvkyhy-1;Rodrigo Martínez;wens;c134;;Transfer;;c134;1;-1;0;;18 cup 1;1;;;;172 Verlenging c134;
+2.41;5;c147;Genoa;p1hwofc2-7;Themba Khumalo;geen;c147;;;;c147;1;1;1;Transfer;27 league 0;0;;;1 Verlenging c147;;8
+2.41;5;c148;Udinese;pyikrw9-0;Lorenzo Rinaldi;geen;c148;;;;c148;1;0;0;;27 league 1;1;;;;;
+2.41;5;c148;Udinese;pkk61pg-2;Jesper Johansson;weg;c151;;;;c151;0;0;0;;;1;;;8 Contract c151 | 8 Transfer c151;;
+2.41;5;c148;Udinese;p1askhnh-4;Nico Scholz;wens;c148;;Transfer;;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c148;
+2.41;5;c151;Parma;p1iqn8ez-8;Matisse Laurent;wens;c151;;Transfer;promotion;c151;1;-1;0;;27 league 1;1;;;;;
+2.41;5;c151;Parma;p1qazs07-1;Domenico De Luca;geen;c151;;;promotion;c151;1;-1;0;;27 league 1;1;;;;;
+2.41;5;c151;Parma;p1quyze5-3;Sandro Valentini;weg;c171;;;;c171;0;-1;0;Verhuur;;1;;;17 Contract c171 | 17 Transfer c171;;
+2.41;5;c151;Parma;ppwid78-8;Wilfred Onuoha;weg;c221;c151;;;c151;1;-1;0;;;0;;;2 Huur c221;172 Terug na huur c151;
+2.41;5;c163;Cesena;prxkfog-2;Antonio Galli;geen;c163;;;extend;vrij;0;-1;0;;18 cup 1;0;;;;172 Contract afgelopen c163;
+2.41;5;c163;Cesena;p1smsqyf-4;Gianluca Fabbri;geen;c163;;;;c163;1;-1;0;;18 cup 1;1;;;;;
+2.41;5;c166;Sampdoria;p1dnh3wn-3;Hayato Mori;geen;c166;;;promotion;c166;1;-1;0;;18 cup 1;1;;;;;10
+2.41;5;c166;Sampdoria;pd6wtsv-5;Elias Simon;wens;c166;;Transfer;promotion;c166;1;-1;0;;18 cup 1;1;;;;;
+2.41;5;c168;Carrarese;pfslz6z-0;Manuel Correa;geen;c168;;;;c168;1;0;0;;27 league 1;0;;;;;
+2.41;5;c175;Lens;pju3it7-7;Jorge Gallego;geen;c175;;;promotion;ontbreekt;0;0;0;;27 league 1;1;;;;;5
+2.41;5;c175;Lens;p1563hpu-4;Bradley Dubois;wens;c175;;Transfer;promotion;c175;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;5;c175;Lens;pixics5-1;Matt Anderson;wens;c175;;Transfer;promotion;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c175;
+2.41;5;c175;Lens;p1mt3rlj-2;Florian Wagner;geen;c175;;;;c175;1;0;0;;27 league 1;0;;;;;
+2.41;5;c175;Lens;p8l65va-6;Wesley Campos;geen;c175;;;;ontbreekt;0;0;0;;27 league 0;0;;;;;5
+2.41;5;c175;Lens;p16a1whq-8;Moussa Petit;weg;c245;c175;;;c175;1;0;1;Transfer;;1;;;17 Huur c245;172 Terug na huur c175;
+2.41;5;c181;Paris FC;pjeltqq-1;Wesley François;wens;c181;;Transfer;;c181;1;0;0;;27 league 1;1;;;;58 Verlenging c181;
+2.41;5;c181;Paris FC;p1r55f26-6;Christoph Gruber;weg;c1;;;;c1;0;0;0;;;1;;;6 Contract c1 | 6 Transfer c1;;
+2.41;5;c182;Lorient;p13i5vk0-2;Florian Diallo;wens;c182;;Transfer;promotion;c182;1;0;0;;27 league 1;1;;;;;
+2.41;5;c182;Lorient;p1xo3fo2-2;Nico Wolf;geen;c182;;;;c182;1;0;0;;27 league 1;0;;;;;
+2.41;5;c182;Lorient;panb93n-1;Hugo Bertrand;geen;c182;;;promotion;c182;1;0;1;Transfer;27 league 1;1;;;;28 Verlenging c182;
+2.41;5;c182;Lorient;pi3m8mx-4;Óscar Gómez;geen;c182;;;promotion;c182;1;0;0;;27 league 0;0;;;;;9
+2.41;5;c192;Rodez;poivb5y-8;Lamine Kapuadi;wens;c192;;Transfer;;vrij;0;-1;0;;18 cup 1;1;;;;172 Contract afgelopen c192;
+2.41;5;c192;Rodez;p70bl2h-4;Vincent Bakambu;wens;c192;;Transfer;;c192;1;-1;0;;18 cup 1;1;;;;;
+2.41;5;c192;Rodez;p7uae5e-1;Alexandre Morel;wens;c192;;Transfer;;c192;1;-1;0;;18 cup 1;1;;;;172 Verlenging c192;7
+2.41;5;c209;Charleroi;p1brav66-2;Senne Pauwels;wens;c209;;Transfer;promotion;c209;1;-1;0;;27 league 1;1;;;;172 Verlenging c209;
+2.41;5;c209;Charleroi;p1q106b8-0;Fabio Santoro;geen;c209;;;promotion;c209;1;-1;0;;27 league 1;1;;;;;10
+2.41;5;c209;Charleroi;p9e8gol-3;Daniel Sánchez;wens;c209;;Transfer;promotion;c209;1;-1;0;;27 league 1;1;;;;;
+2.41;5;c209;Charleroi;ptcsbzi-1;Hakan Akın;geen;c209;;;minutes;vrij;0;-1;0;;27 league 0;0;;;;172 Contract afgelopen c209;7
+2.41;5;c209;Charleroi;p18zeu8g-8;Arthur Hermans;geen;c209;;;;c209;1;-1;0;;27 league 0;0;;;;164 Verlenging c209;
+2.41;5;c218;Beveren;p1t663br-0;Pedro García;weg;c116;;;;c116;0;-1;0;;;1;;;6 Contract c116 | 6 Transfer c116;;
+2.41;5;c218;Beveren;p1s5uxqq-4;Gustav Højbjerg;weg;c182;;;;c182;0;-1;0;Verhuur;;1;;;11 Contract c182 | 11 Transfer c182;;
+2.41;5;c224;RWDM;po2owsl-2;Thibaut Verhaegen;wens;c224;;Transfer;promotion;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c224;
+2.41;5;c224;RWDM;p11q8732-3;Amadou Kayembe;wens;c224;;Transfer;promotion;c224;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;5;c224;RWDM;pbgoo4r-0;Archie Stevens;wens;c224;;Transfer;promotion;c224;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;5;c227;Lierse;p1rcyrpz-6;Nuno Mendes;wens;c227;;Transfer;;c227;1;0;0;;27 league 1;1;;;;172 Verlenging c227;9
+2.41;5;c232;Heist;pgmq5ru-3;Giacomo De Luca;wens;c232;;Transfer;promotion;c232;1;-1;0;;18 cup 1;1;;;;;
+2.41;5;c232;Heist;p1ri853h-4;Yari Pauwels;wens;c232;;Transfer;promotion;c232;1;-1;0;;18 cup 1;1;;;;;
+2.41;5;c235;Deinze;p1roaa9z-4;Maximilian Weber;wens;c235;;Transfer;promotion;vrij;0;0;0;;18 cup 1;1;;;;172 Contract afgelopen c235;8
+2.41;5;c243;Vitória SC;pqcjgrn-2;Martin Benko;geen;c243;;;;c243;1;1;1;Transfer;27 league 1;0;;;;;9
+2.41;5;c243;Vitória SC;ppemt25-1;Igor Freitas;geen;c243;;;;c243;1;1;1;Transfer;27 league 1;1;;;11 Verlenging c243;;
+2.41;5;c243;Vitória SC;pp4n7d6-0;Hamza Boudjema;geen;c243;;;extend;vrij;0;1;0;;27 league 1;0;;;;172 Contract afgelopen c243;
+2.41;5;c243;Vitória SC;po0osla-4;Sebastián Lucumí;weg;c130;c243;;;c243;1;1;1;Transfer;;1;;;5 Huur c130;172 Terug na huur c243;
+2.41;5;c243;Vitória SC;p1y5zpqh-2;Robin Walter;weg;c266;c243;;;c243;1;1;0;Transfer;;0;;;26 Huur c266;172 Terug na huur c243;
+2.41;5;c250;Casa Pia;p10yy8nh-1;Nuno Ferreira;wens;c250;;Transfer;;c250;1;0;0;;27 league 1;1;;;;;
+2.41;5;c250;Casa Pia;p10oymyi-0;Nuno Mota;wens;c250;;Transfer;;c250;1;0;0;;27 league 1;1;;;;56 Verlenging c250;8
+2.41;5;c250;Casa Pia;p10ez19j-3;Tiago Monteiro;wens;c250;;Transfer;;c250;1;0;0;;27 league 0;1;;;;;
+2.41;5;c253;Académico Viseu;p1i4ufn5-2;Logan Gomes;wens;c253;;Transfer;;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c253;
+2.41;5;c253;Académico Viseu;p1vrvfyr-1;Rodrigo Almeida;wens;c253;;Transfer;;c253;1;0;0;;27 league 1;1;;;;;
+2.41;5;c262;Felgueiras;p49vnoj-0;Tomás Pereira;wens;c262;;Transfer;promotion;c262;1;-1;0;;18 cup 1;1;;;;172 Verlenging c262;
+2.41;5;c262;Felgueiras;p4tuv2h-2;Fábio Jesus;wens;c262;;Transfer;promotion;c262;1;-1;0;;18 cup 1;1;;;;;
+2.41;5;c262;Felgueiras;p3zw1zk-1;Ricardo Pires;wens;c262;;Transfer;promotion;c262;1;-1;0;;18 cup 1;1;;;;172 Verlenging c262;
+2.41;5;c262;Felgueiras;p12zazng-7;Ibrahim Moreau;wens;c262;;Transfer;promotion;c262;1;-1;0;;18 cup 1;1;;;;172 Verlenging c262;
+2.41;6;c8;Go Ahead Eagles;pq2b6ya-1;Sem Visser;wens;c8;;Transfer;promotion;c8;1;0;0;;27 league 0;1;;;;40 Verlenging c8;
+2.41;6;c11;Fortuna Sittard;p1nectyn-2;Melle Veenstra;geen;c11;;;;c11;1;1;1;Transfer;27 league 1;1;;;;42 Verlenging c11;
+2.41;6;c13;Heracles Almelo;pg3sz58-1;Thomas Blom;wens;c13;;Transfer;promotion;vrij;0;-1;0;;27 league 1;1;;;;172 Contract afgelopen c13;
+2.41;6;c13;Heracles Almelo;p1havmk8-1;Vitaliy Boyko;geen;c13;;;promotion;c13;1;-1;0;;27 league 1;1;;;;43 Verlenging c13;8
+2.41;6;c13;Heracles Almelo;p122blsy-2;Melle Janssen;wens;c13;;Transfer;promotion;c13;1;-1;0;;27 league 1;1;;;;172 Verlenging c13;
+2.41;6;c13;Heracles Almelo;p1clfu4l-2;Douglas Barbosa;wens;c13;;Transfer;promotion;c13;1;-1;0;;27 league 1;1;;;;172 Verlenging c13;10
+2.41;6;c29;FC Dordrecht;p1rv06pa-0;Rens Dijkstra;wens;c29;;Transfer;promotion;c29;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;6;c42;Brighton;pew88kg-8;Loïs Michiels;wens;c42;;Transfer;;vrij;0;-1;0;;27 league 1;1;;;;172 Contract afgelopen c42;
+2.41;6;c42;Brighton;p1kckqor-2;Reece Palmer;wens;c42;;Transfer;sale;c42;1;-1;0;;27 league 1;1;;;;;
+2.41;6;c42;Brighton;p1k2l4zs-3;Kobbie Wood;geen;c42;;;;c42;1;-1;0;;27 league 1;1;;;;32 Verlenging c42;
+2.41;6;c45;Everton;pt6xdm3-1;Jamie Jackson;wens;c45;;Transfer;;c45;1;-1;0;;27 league 1;1;;;;172 Verlenging c45;
+2.41;6;c45;Everton;ptgwzb2-2;Exequiel Molina;wens;c45;;Transfer;sale;c45;1;-1;0;;27 league 1;1;;;;;
+2.41;6;c45;Everton;ptqwl01-3;Christian Lee;geen;c45;;;;c45;1;-1;0;;27 league 1;1;;;;172 Verlenging c45;
+2.41;6;c45;Everton;p1gy3acr-0;David Cano;wens;c45;;Transfer;sale;c45;1;-1;0;;27 league 1;1;;;;;
+2.41;6;c45;Everton;p10hk3ga-1;Jordan Robinson;geen;c45;;;;c45;1;-1;0;;27 league 0;0;;;;;
+2.41;6;c45;Everton;pkggrdb-1;Callum Holt;weg;c38;c45;;;c45;1;-1;0;Transfer;;1;;;2 Huur c38;172 Terug na huur c45;
+2.41;6;c52;Sunderland;pnoljng-0;Oliver Stevens;geen;c52;;;promotion;c52;1;0;1;Transfer;18 cup 1;1;;;19 Verlenging c52;;
+2.41;6;c52;Sunderland;p1dnl1-6;Marcus Wood;geen;c52;;;promotion;vrij;0;0;0;;18 cup 1;1;;;;172 Contract afgelopen c52;10
+2.41;6;c52;Sunderland;p1bdbc3m-0;Mason Roberts;weg;c78;;;;c78;0;0;0;Transfer;18 cup 1;1;;;19 Contract c78 | 19 Transfer c78;;
+2.41;6;c52;Sunderland;p15p3xk3-1;Luca Wagner;wens;c52;;Transfer;promotion;vrij;0;0;0;;18 cup 1;1;;;;172 Contract afgelopen c52;10
+2.41;6;c53;Coventry City;pu0w6p0-4;Rasmus Lehtonen;wens;c53;;Transfer;promotion;c53;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;6;c53;Coventry City;p1hsosvd-4;Eoin Ryan;wens;c53;;Transfer;promotion;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c53;
+2.41;6;c53;Coventry City;p15rf9xm-2;Morgan Holt;geen;c53;;;;c53;1;0;0;;27 league 1;0;;;0 Verlenging c53;;9
+2.41;6;c53;Coventry City;pj36kpn-2;Evan Byrne;wens;c53;;Transfer;promotion;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c53;
+2.41;6;c53;Coventry City;pqpysla-8;Marco Weber;weg;c78;;;;c78;0;0;1;Transfer;;1;;;4 Contract c78 | 4 Transfer c78;;
+2.41;6;c73;Freiburg;pq3wwyv-2;Nicolai Nielsen;weg;c72;;;;c72;0;0;0;;;1;;;2 Contract c72 | 2 Transfer c72;;
+2.41;6;c81;Union Berlin;plxttnl-2;Samuel Yeboah;wens;c81;;Transfer;;c81;1;0;0;;27 league 1;1;;;;73 Verlenging c81;
+2.41;6;c81;Union Berlin;p1rvy3jy-8;Pietro Coppola;weg;c48;;;;c48;0;0;0;;;1;;;20 Contract c48 | 20 Transfer c48;;
+2.41;6;c81;Union Berlin;pecols3-2;Nemanja Ristić;wens;c81;;Transfer;sale;c81;1;0;0;;27 league 1;1;;;;;
+2.41;6;c89;St. Pauli;pmk1bhg-1;Luka Horvat;weg;c81;;;;c81;0;0;0;;;1;;;23 Contract c81 | 23 Transfer c81;;
+2.41;6;c89;St. Pauli;p6f7k79-2;Tobias Schmidt;geen;c89;;;;c89;1;0;0;;27 league 1;1;;;;;
+2.41;6;c98;Dynamo Dresden;ppqlfoh-3;Idrissa Dembélé;weg;c162;c98;;;c98;1;-1;0;;18 cup 1;1;;;21 Huur c162;172 Terug na huur c98;
+2.41;6;c98;Dynamo Dresden;p1ph0yxa-6;Abdou Dieng;wens;c98;;Transfer;;c98;1;-1;0;;18 cup 1;1;;;;;
+2.41;6;c98;Dynamo Dresden;p1djptbq-2;Nacho Castro;wens;c98;;Transfer;;c98;1;-1;0;;18 cup 1;1;;;;83 Verlenging c98;
+2.41;6;c99;Fortuna Düsseldorf;p1qv0bix-2;Sofiane El Idrissi;wens;c99;;Transfer;;vrij;0;0;0;;18 cup 1;1;;;;172 Contract afgelopen c99;
+2.41;6;c99;Fortuna Düsseldorf;p1yq123-5;Aurélien Touré;wens;c99;;Transfer;;vrij;0;0;0;;18 cup 1;1;;;;172 Contract afgelopen c99;
+2.41;6;c99;Fortuna Düsseldorf;pk4u06l-4;Moussa Camara;wens;c99;;Transfer;;c99;1;0;0;;18 cup 1;1;;;;;
+2.41;6;c99;Fortuna Düsseldorf;p1mxc1xr-2;Ivo Petrović;geen;c99;;;;c99;1;0;0;;18 cup 1;0;;;;;
+2.41;6;c99;Fortuna Düsseldorf;p9n3h39-2;Moritz Fuchs;wens;c99;;Transfer;;vrij;0;0;0;;18 cup 1;1;;;;172 Contract afgelopen c99;
+2.41;6;c107;Athletic Bilbao;p1gdu9ov-8;Mikel Peña;geen;c107;;;promotion;c107;1;-1;0;;27 league 1;1;;;;;
+2.41;6;c107;Athletic Bilbao;p8wh9gm-4;Ibrahima N'Guessan;geen;c107;;;promotion;c107;1;-1;0;;27 league 1;1;;;;;
+2.41;6;c111;Rayo Vallecano;p9290bf-5;Dominik Grgić;wens;c111;;Transfer;;c145;0;0;0;;27 league 1;1;;;;164 Contract c145 | 164 Transfer c145;
+2.41;6;c111;Rayo Vallecano;p763nvy-2;Óscar Ortega;wens;c111;;Transfer;;c111;1;0;0;;27 league 1;1;;;;43 Verlenging c111;8
+2.41;6;c111;Rayo Vallecano;p6w426z-1;Iván Cruz;wens;c111;;Transfer;;c111;1;0;0;;27 league 1;1;;;;36 Verlenging c111;
+2.41;6;c122;Racing Santander;p1plylrp-8;Salvatore Santoro;geen;c122;;;promotion;c122;1;-1;0;;27 league 1;1;;;;;
+2.41;6;c122;Racing Santander;phtmmxy-5;Mikel Sanz;geen;c122;;;;c122;1;-1;0;;27 league 1;1;;;;172 Verlenging c122;9
+2.41;6;c122;Racing Santander;p1xau6qy-5;Kyle Thompson;wens;c122;;Transfer;promotion;c122;1;-1;0;;27 league 1;1;;;;172 Verlenging c122;
+2.41;6;c122;Racing Santander;pqro43-0;Jorge Gallego;weg;c194;c122;;;c122;1;-1;0;;;1;;;2 Huur c194;172 Terug na huur c122;
+2.41;6;c122;Racing Santander;p9m7vac-1;Aleix Calvo;weg;c141;;;;c240;0;-1;0;;;1;;;4 Contract c141 | 4 Transfer c141;167 Contract c240 | 167 Transfer c240;
+2.41;6;c122;Racing Santander;p1soq80l-2;Mikel Serrano;geen;c122;;;promotion;c122;1;-1;0;;27 league 0;1;;;;28 Verlenging c122;
+2.41;6;c133;Mirandés;p7tz6jn-1;Óscar Cortés;geen;c133;;;;c133;1;-1;0;;18 cup 1;1;;;;;
+2.41;6;c145;Fiorentina;p1iongpu-1;Antonio Bruno;weg;c136;;;;c136;0;0;0;;;1;;;1 Contract c136 | 1 Transfer c136;;
+2.41;6;c147;Genoa;p1po0cwh-0;Adrien Bonnet;wens;c147;;Transfer;promotion;c147;1;0;0;;27 league 1;1;;;;172 Optie gelicht c147;
+2.41;6;c147;Genoa;p1wujjvl-7;Jhojan Gómez;wens;c147;;Transfer;promotion;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c147;
+2.41;6;c147;Genoa;p1hwofc2-7;Themba Khumalo;weg;c144;;;;c117;0;0;0;;;1;;;1 Contract c144 | 1 Transfer c144;169 Contract c117 | 169 Transfer c117;8
+2.41;6;c157;Cremonese;poaovb4-4;Josh Walker;wens;c157;;Transfer;;c157;1;-1;0;;18 cup 1;1;;;;172 Optie gelicht c157;
+2.41;6;c158;Verona;p802gyv-5;Óscar Sanz;geen;c158;;;;c158;1;0;0;;27 league 1;1;;;;172 Verlenging c158;10
+2.41;6;c158;Verona;p1mzscnx-4;Mattia Lombardi;geen;c158;;;;c158;1;0;0;;27 league 1;0;;;0 Verlenging c158;;
+2.41;6;c162;Empoli;pstsr8c-3;Gabriele Longo;weg;c111;;;;c111;0;-1;0;;;1;;;21 Contract c111 | 21 Transfer c111;;
+2.41;6;c167;Bari;p1bcegt5-0;Luca Parisi;geen;c167;;;;c167;1;-1;0;;18 cup 1;1;;;;170 Verlenging c167;10
+2.41;6;c167;Bari;plk7hc7-1;Antonio Villa;wens;c167;;Transfer;;c167;1;-1;0;;18 cup 1;1;;;;;
+2.41;6;c167;Bari;p1pt230t-3;Hélio Varela;wens;c167;;Transfer;;c167;1;-1;0;;18 cup 1;1;;;;;
+2.41;6;c184;Reims;pix0b4h-0;Benedikt Krüger;weg;c171;c184;;;c184;1;0;0;;;1;;;7 Huur c171;172 Terug na huur c184;
+2.41;6;c190;Metz;p1j4wg2i-2;Vincent Sow;wens;c190;;Transfer;;c190;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;6;c190;Metz;pfeqz37-4;Hugo Prieto;wens;c190;;Transfer;;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c190;
+2.41;6;c190;Metz;p1doz6zr-1;Olivier Mbuku;wens;c190;;Transfer;minutes;c190;1;0;0;;27 league 1;1;;;;;
+2.41;6;c201;Amiens;p1q7lq68-5;Cyle Ross;wens;c201;;Transfer;sale;c201;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;6;c207;Genk;p13smz43-8;Rafael Silva;wens;c207;;Transfer;;c207;1;0;0;;27 league 1;1;;;;172 Verlenging c207;
+2.41;6;c207;Genk;p3wx1jx-6;Marcos Prieto;wens;c207;;Transfer;;c207;1;0;0;;27 league 1;1;;;;;
+2.41;6;c207;Genk;p1ev22s0-4;Désiré Legrand;wens;c207;;Transfer;;ontbreekt;0;0;0;;27 league 0;1;;;;64 Verlenging c207;6
+2.41;6;c207;Genk;p14w3w0v-7;Wilfried Mendy;geen;c207;;Transfer;;c207;1;0;0;Transfer;27 league 0;1;;;;71 Verlenging c207;
+2.41;6;c211;Antwerp;pl48ld1-0;Wannes Verhaegen;weg;c245;c211;;;c211;1;0;1;Transfer;;1;;;9 Huur c245;172 Terug na huur c211;
+2.41;6;c211;Antwerp;p134rqi-4;Théo Michel;wens;c211;;Transfer;promotion;c211;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;6;c211;Antwerp;p509aq0-3;Cédric Mertens;geen;c211;;;;vrij;0;0;0;;27 league 0;0;;;;172 Contract afgelopen c211;
+2.41;6;c217;OH Leuven;p1rqoa2b-0;Toon Maes;wens;c217;;Transfer;;c217;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;6;c217;OH Leuven;p1sumou7-4;Toon Leclercq;geen;c217;;;;c217;1;0;0;;27 league 1;0;;;;;
+2.41;6;c219;Beerschot;p190v7j5-0;Adrián Herrera;geen;c219;;;;c219;1;-1;0;;27 league 1;1;;;;;
+2.41;6;c219;Beerschot;p1yo9tiy-7;Jamal Lange;wens;c219;;Transfer;promotion;c219;1;-1;0;;27 league 1;1;;;;81 Verlenging c219;
+2.41;6;c219;Beerschot;p16qby89-6;Garry Gomes;wens;c219;;Transfer;promotion;vrij;0;-1;0;;27 league 0;1;;;;172 Contract afgelopen c219;10
+2.41;6;c237;Roeselare;pgl30df-8;Dion Haps;wens;c237;;Transfer;;c237;1;0;0;;18 cup 1;1;;;;172 Optie gelicht c237;
+2.41;6;c243;Vitória SC;ppemt25-1;Igor Freitas;geen;c243;;;;c243;1;0;0;;27 league 1;1;;;;;
+2.41;6;c243;Vitória SC;p1t2zovr-1;Ilias Chaalali;weg;c248;c243;;;c243;1;0;0;;;1;;;9 Huur c248;172 Terug na huur c243;
+2.41;6;c243;Vitória SC;p16va0bl-0;Lukas Schröder;wens;c243;;Transfer;promotion;c243;1;0;0;;27 league 1;1;;;;45 Verlenging c243;7
+2.41;6;c243;Vitória SC;pex0il7-1;Antoine Koné;geen;c243;;;;c243;1;0;0;;27 league 1;0;;;;;
+2.41;6;c243;Vitória SC;pqcjgrn-2;Martin Benko;weg;c136;c243;;;c243;1;0;0;;;0;;;2 Verlenging c243 | 26 Huur c136;35 Terug na huur c243;9
+2.41;6;c243;Vitória SC;p1ecl8wv-6;Mathis Lambert;geen;c243;;;;c243;1;0;0;Transfer;27 league 0;0;;;;29 Verlenging c243;10
+2.41;6;c243;Vitória SC;po0osla-4;Sebastián Lucumí;wens;c243;;Transfer;promotion;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c243;
+2.41;6;c247;Arouca;phnl5rm-1;Mason Reyna;wens;c247;;Transfer;sale;c247;1;-1;0;;27 league 1;1;;;;;
+2.41;6;c247;Arouca;p16r2fdf-3;Niels Jansen;wens;c247;;Transfer;sale;c247;1;-1;0;;27 league 1;1;;;;;
+2.41;6;c247;Arouca;p1vzeexf-3;Yan Nunes;weg;c23;c247;;;c247;1;-1;0;Transfer;;0;;;7 Huur c23;172 Terug na huur c247;
+2.41;6;c260;Chaves;p1fcwf2x-0;Ricardo Ramos;wens;c260;;Transfer;;c260;1;-1;0;;18 cup 1;1;;;;172 Verlenging c260;
+2.41;6;c260;Chaves;ptpbaax-0;Iker Romero;wens;c260;;Transfer;;c260;1;-1;1;Transfer;18 cup 1;1;;;;;
+2.41;6;c260;Chaves;peu1bo0-3;Mason Wright;wens;c260;;Transfer;;c260;1;-1;0;;18 cup 1;1;;;;172 Verlenging c260;
+2.41;6;c260;Chaves;p1esx7oz-2;Bruno Machado;geen;c260;;Transfer;;c260;1;-1;0;;18 cup 0;0;;;;172 Verlenging c260;9
+2.41;6;c266;Feirense;p1mke0vq-5;Thomas Hendriks;wens;c266;;Transfer;promotion;c266;1;1;1;Transfer;27 league 1;1;;;;;
+2.41;6;c267;Belenenses;p1q68uwd-8;Niels Hendriks;wens;c267;;Transfer;;c267;1;-1;0;;18 cup 1;1;;;;;
+2.41;6;c267;Belenenses;pndin68-8;Rafael Dias;wens;c267;;Transfer;;c267;1;-1;0;;18 cup 1;1;;;;;
+2.41;6;c267;Belenenses;pnx9gba-2;João Fonseca;geen;c267;;;;c267;1;-1;0;;18 cup 1;0;;;;172 Verlenging c267;
+2.41;6;c270;Amarante;pc6884g-1;Duarte Rocha;wens;c270;;Transfer;promotion;c90;0;0;0;;27 league 1;1;;;;164 Contract c90 | 164 Transfer c90;
+2.41;6;c270;Amarante;p17r6wog-6;Kevin Coulibaly;wens;c270;;Transfer;promotion;c270;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;6;c270;Amarante;pio6jvg-4;Lars de Bruijn;wens;c270;;Transfer;promotion;c270;1;0;0;;27 league 1;1;;;;165 Verlenging c270;
+2.41;7;c3;AZ;pepu1dz-6;Mathias Pettersen;weg;c38;;;;c38;0;0;0;;;1;;;0 Contract c38 | 0 Transfer c38;172 Verlenging c38;
+2.41;7;c3;AZ;p1sto3qp-3;Tariq Badu;weg;c63;c4;;;c4;0;0;0;;;1;;;0 Contract c4 | 0 Transfer c4 | 1 Huur c63;172 Terug na huur c4;
+2.41;7;c3;AZ;p10wc7pr-7;Johan Advíncula;weg;c142;;;;c77;0;0;0;;;1;;;8 Contract c142 | 8 Transfer c142;168 Contract c77 | 168 Transfer c77;
+2.41;7;c3;AZ;p1utbhyz-0;Rúben;weg;c214;c3;;;c3;1;0;0;;;1;;;17 Huur c214;172 Terug na huur c3;
+2.41;7;c3;AZ;pbl54wx-0;Daniel Alves;weg;c120;c3;;;c3;1;0;1;Transfer;;1;;;9 Huur c120;172 Terug na huur c3;
+2.41;7;c11;Fortuna Sittard;p1nocfnm-1;Mehdi Alaoui;geen;c11;;;promotion;c11;1;-1;0;;27 league 1;1;;;;172 Verlenging c11;
+2.41;7;c11;Fortuna Sittard;p1nectyn-2;Melle Veenstra;wens;c11;;Transfer;promotion;c11;1;-1;0;;27 league 1;1;;;;172 Verlenging c11;
+2.41;7;c12;PEC Zwolle;p5f71n4-4;Harvey Ward;weg;c208;c74;;;c74;0;0;0;;;1;;;17 Contract c74 | 17 Transfer c74 | 17 Huur c208;172 Terug na huur c74;
+2.41;7;c16;ADO Den Haag;psp086u-1;Julián Barco;wens;c16;;Transfer;promotion;c16;1;-1;0;;27 league 1;1;;;;;
+2.41;7;c16;ADO Den Haag;pxz9it2-1;Dirk Koster;wens;c16;;Transfer;promotion;c16;1;-1;0;;27 league 1;1;;;;;
+2.41;7;c16;ADO Den Haag;p172fg1w-0;Nico Koch;wens;c16;;Transfer;promotion;c16;1;-1;0;;27 league 1;1;;;;80 Verlenging c16;
+2.41;7;c27;FC Den Bosch;puk9npk-4;Lars de Graaf;wens;c27;;Transfer;promotion;c27;1;0;0;;27 league 1;1;;;;73 Verlenging c27;
+2.41;7;c27;FC Den Bosch;pu30phn-0;Tygo Dekker;geen;c27;;;;c27;1;0;0;;27 league 1;1;;;;;
+2.41;7;c38;Aston Villa;p1rjvtmi-1;Tommaso Bianchi;weg;c72;;;;c72;0;0;0;;;1;;;22 Contract c72 | 22 Transfer c72;;
+2.41;7;c38;Aston Villa;p1w0kqso-4;George Thompson;wens;c38;;Transfer;;c38;1;0;0;;27 league 1;1;;;;172 Verlenging c38;
+2.41;7;c46;Crystal Palace;p111v6h0-3;Andreas Knudsen;wens;c46;;Transfer;promotion;c46;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;7;c46;Crystal Palace;p11bus5z-2;George Hall;wens;c46;;Transfer;promotion;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c46;
+2.41;7;c46;Crystal Palace;p1y9bzex-4;Jamie Murray;wens;c46;;Transfer;promotion;c38;0;0;0;;27 league 1;1;;;;164 Contract c38 | 164 Transfer c38;
+2.41;7;c49;Fulham;ppfx2b3-7;Harry Roberts;geen;c49;;;;c49;1;-1;0;;27 league 1;1;;;3 Contract c136 | 3 Transfer c136 | 20 Contract c49 | 20 Transfer c49;172 Verlenging c49;
+2.41;7;c49;Fulham;p1umrh1e-1;Maximilian Schmidt;weg;c72;;;;c72;0;-1;0;;;1;;;0 Contract c72 | 0 Transfer c72;;
+2.41;7;c49;Fulham;p1yxjads-2;Ryan Brouwer;weg;c240;;;;c240;0;-1;0;Transfer;;1;;;13 Contract c240 | 13 Transfer c240;;9
+2.41;7;c49;Fulham;p1bcp8j7-3;Mason Stevens;weg;c173;c49;;;c49;1;-1;0;Transfer;;1;;;0 Huur c173;172 Terug na huur c49;
+2.41;7;c69;Borussia Dortmund;p4r4zj2-2;Nico Walter;geen;c69;;;;c69;1;0;0;;27 league 1;0;;;12 Verlenging c69;;
+2.41;7;c69;Borussia Dortmund;p1u1lha4-4;Ermir Shehu;wens;c69;;Transfer;promotion;c51;0;0;1;Transfer;27 league 1;1;;;;164 Contract c51 | 164 Transfer c51;
+2.41;7;c76;Werder Bremen;p1fug0dg-2;Cenk Uçar;geen;c76;;;;c76;1;-1;0;;27 league 1;0;;;;;
+2.41;7;c76;Werder Bremen;p19y8pl4-4;Habib Batubinsika;wens;c76;;Transfer;;c76;1;-1;0;;27 league 1;1;;;;172 Verlenging c76;
+2.41;7;c76;Werder Bremen;p1cw8sdo-2;Riccardo Rizzo;geen;c76;;;;c76;1;-1;0;;27 league 0;0;;;;;
+2.41;7;c78;Borussia Mönchengladbach;pgi8y31-1;Andrés Rivera;geen;c78;;;;c78;1;0;0;;27 league 1;1;;;;;
+2.41;7;c78;Borussia Mönchengladbach;p1ucg9h-5;Joey Visser;weg;c176;;;;c176;0;0;1;Transfer;;1;;;18 Contract c176 | 18 Transfer c176;;
+2.41;7;c78;Borussia Mönchengladbach;pqpysla-8;Marco Weber;weg;c64;c78;;;c78;1;0;1;Transfer;;1;;;10 Huur c64;172 Terug na huur c78;
+2.41;7;c78;Borussia Mönchengladbach;p3b9di6-3;Vojtěch Sedláček;weg;c143;;;;c143;0;0;0;;;1;;;4 Contract c143 | 4 Transfer c143;;
+2.41;7;c78;Borussia Mönchengladbach;p95n68n-3;Jannik Müller;weg;c131;c78;;;c78;1;0;1;Transfer;;1;;;2 Huur c131;172 Terug na huur c78;
+2.41;7;c90;Hannover 96;p1btesvz-1;Bartosz Adamczyk;geen;c90;;;promotion;c90;1;0;0;;27 league 1;1;;;;172 Verlenging c90;
+2.41;7;c91;Nürnberg;p1yt98n2-2;Yoon Dong-gyeong;weg;c170;c111;;;c156;0;-1;0;;;1;;;1 Contract c111 | 1 Transfer c111 | 2 Huur c170;35 Terug na huur c111 | 164 Contract c156 | 164 Transfer c156;
+2.41;7;c91;Nürnberg;p1v6380s-4;Nawaf Al-Hajri;geen;c91;;;promotion;c91;1;-1;0;;18 cup 1;1;;;;;
+2.41;7;c91;Nürnberg;p12v6ryf-3;Rodrigo Ferreira;geen;c91;;;;c91;1;-1;0;;18 cup 1;0;;;;;
+2.41;7;c97;Arminia Bielefeld;pxmhois-3;Gianluca Santoro;wens;c97;;Transfer;sale;c97;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;7;c97;Arminia Bielefeld;pudp04c-0;Marco Krüger;wens;c97;;Transfer;;c97;1;0;0;;27 league 1;1;;;;35 Verlenging c97;
+2.41;7;c106;Villarreal;pag70sa-2;Harvey Dawson;weg;c119;;;;c119;0;0;0;;;1;;;4 Contract c119 | 4 Transfer c119;172 Verlenging c119;
+2.41;7;c125;Real Oviedo;p14g0p62-1;Diego Domínguez;geen;c125;;;;c125;1;-1;0;;18 cup 1;0;;;;172 Optie gelicht c125;
+2.41;7;c125;Real Oviedo;plh49hs-2;Benedikt Graf;wens;c125;;Transfer;promotion;c125;1;-1;0;;18 cup 1;1;;;;;9
+2.41;7;c125;Real Oviedo;pgsozk2-3;Óscar Aguirre;geen;c125;;;promotion;c125;1;-1;0;;18 cup 1;1;;;19 Verlenging c125;;
+2.41;7;c125;Real Oviedo;pz335lk-3;Camilo Martínez;weg;c128;c125;;;c125;1;-1;0;;;1;;;3 Huur c128;28 Terug na huur c125;
+2.41;7;c125;Real Oviedo;p85f133-1;Mamadou Seri;weg;c191;c125;;;c125;1;-1;0;;;0;;;18 Huur c191;172 Terug na huur c125;
+2.41;7;c125;Real Oviedo;p1bf7l05-4;Moussa Mbemba;geen;c125;;;promotion;vrij;0;-1;0;;18 cup 0;0;;;;172 Contract afgelopen c125;
+2.41;7;c126;Granada;p1gbq9vq-3;Raúl Santos;wens;c126;;Transfer;promotion;c126;1;-1;1;Transfer;27 league 1;1;;;;;
+2.41;7;c126;Granada;p1z0aexq-0;Ibrahima Mukau;weg;c3;;;;c3;0;-1;0;;;1;;;9 Contract c3 | 9 Transfer c3;;
+2.41;7;c126;Granada;pnx8q17-4;Maxime Van Damme;weg;c57;c106;;;c106;0;-1;0;;;1;;;8 Contract c106 | 8 Transfer c106 | 11 Huur c57;172 Terug na huur c106;
+2.41;7;c128;Leganés;p1dmmzf0-0;Adrián Fernández;geen;c128;;;;c128;1;0;0;;27 league 1;0;;;0 Verlenging c128;;
+2.41;7;c143;Atalanta;pqwc9j7-0;Maxime Lefebvre;geen;c143;;;;c143;1;0;0;;27 league 1;0;;;;172 Verlenging c143;
+2.41;7;c143;Atalanta;pkomvq3-2;Pietro Rossi;geen;c143;;;;c143;1;0;0;;27 league 1;1;;;;;
+2.41;7;c153;Lecce;pm4jsbe-5;Bram Kuipers;wens;c153;;Transfer;;c153;1;-1;0;;27 league 1;1;;;;80 Verlenging c153;
+2.41;7;c153;Lecce;py8oz4l-1;Stefano Leone;weg;c172;;;;c172;0;-1;0;;;1;;;17 Contract c172 | 17 Transfer c172;;
+2.41;7;c156;Palermo;prtk54p-1;Daniel Muñoz;weg;c115;;;;c115;0;0;0;;;1;;;17 Contract c115 | 17 Transfer c115;;
+2.41;7;c166;Sampdoria;p1ndnwrj-4;Giacomo Colombo;weg;c228;c166;;;c166;1;-1;0;;;1;;;1 Huur c228;172 Terug na huur c166;
+2.41;7;c166;Sampdoria;pd6wtsv-5;Elias Simon;wens;c166;;Transfer;;c166;1;-1;0;;18 cup 1;1;;;;;
+2.41;7;c175;Lens;p16a1whq-8;Moussa Petit;wens;c175;;Transfer;promotion;c175;1;-1;0;;18 cup 1;1;;;;;
+2.41;7;c182;Lorient;p13i5vk0-2;Florian Diallo;geen;c182;;;promotion;c182;1;0;0;;27 league 1;1;;;;67 Verlenging c182;
+2.41;7;c182;Lorient;p1xo3fo2-2;Nico Wolf;geen;c182;;;promotion;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c182;
+2.41;7;c182;Lorient;padbneo-0;Rayan Rousseau;wens;c182;;Transfer;promotion;ontbreekt;0;0;0;;27 league 1;1;;;;62 Verlenging c182;7
+2.41;7;c182;Lorient;panb93n-1;Hugo Bertrand;wens;c182;;Transfer;promotion;c182;1;0;1;Transfer;27 league 1;1;;;;62 Verlenging c182;
+2.41;7;c182;Lorient;pi3m8mx-4;Óscar Gómez;geen;c182;;;promotion;c182;1;0;0;;27 league 0;0;;;;35 Verlenging c182;9
+2.41;7;c183;Auxerre;p762jf8-3;Lamine Atangana;weg;c205;;;;c205;0;1;0;Verhuur;;1;;;8 Contract c205 | 8 Transfer c205;;
+2.41;7;c197;Pau;p1hlpq3f-3;Kevin Smit;wens;c197;;Transfer;sale;c197;1;0;0;;27 league 1;1;;;;;
+2.41;7;c197;Pau;p1qlpuq9-2;Warren Bonnet;wens;c197;;Transfer;;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c197;
+2.41;7;c197;Pau;pyh69c5-1;Louis Michel;geen;c197;;;;c197;1;0;0;;27 league 0;0;;;0 Verlenging c197;;
+2.41;7;c197;Pau;pzedp51-1;Rayan Michel;wens;c197;;Transfer;;c197;1;0;0;;27 league 1;1;;;;;
+2.41;7;c197;Pau;p164w8ox-3;Shea Lavery;wens;c197;;Transfer;;vrij;0;0;0;;27 league 0;1;;;;172 Contract afgelopen c197;
+2.41;7;c208;Gent;pphrvg4-2;Moussa Thomas;geen;c208;;;;c208;1;0;0;;27 league 1;0;;;;172 Optie gelicht c208;
+2.41;7;c218;Beveren;pyl8y78-1;Simon Diatta;geen;c218;;;;c218;1;1;1;Transfer;27 league 1;0;;;0 Verlenging c218;;
+2.41;7;c218;Beveren;p1uirzlc-4;Robin Hofmann;weg;c266;c218;;;c218;1;1;1;Transfer;;0;;;5 Huur c266;172 Terug na huur c218;
+2.41;7;c218;Beveren;p1g5065s-1;Florian Weber;weg;c261;c218;;;c218;1;1;1;Transfer;;0;;;23 Huur c261;172 Terug na huur c218;
+2.41;7;c221;Kortrijk;p7bp0o2-4;Agustín Álvarez;wens;c221;;Transfer;;c221;1;0;1;Transfer;27 league 1;1;;;;140 Verlenging c221;
+2.41;7;c222;Lommel;pysfie5-5;Jesse Verhoeven;wens;c222;;Transfer;promotion;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c222;8
+2.41;7;c222;Lommel;pznqrdr-8;Danny Lloyd;wens;c222;;Transfer;promotion;c222;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;7;c222;Lommel;p8nxzmk-4;Kwame Onuoha;geen;c222;;;promotion;c222;1;0;0;;27 league 1;1;;;;172 Verlenging c222;
+2.41;7;c244;Gil Vicente;peda2dd-2;Nathan Vincent;wens;c244;;Transfer;promotion;c244;1;0;0;;27 league 1;1;;;;;
+2.41;7;c244;Gil Vicente;p1mvs2kn-4;Carlos Aguilar;wens;c244;;Transfer;promotion;c244;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;7;c244;Gil Vicente;p1hapg8z-6;Nicolai Olsen;geen;c244;;;;c244;1;0;0;;27 league 1;0;;;;172 Verlenging c244;
+2.41;7;c244;Gil Vicente;pz07inb-3;Even Pedersen;weg;c138;;;;c146;0;0;0;;;1;;;2 Contract c138 | 2 Transfer c138;170 Contract c146 | 170 Transfer c146;
+2.41;7;c244;Gil Vicente;pfh1wao-3;Callum Cole;weg;c164;c244;;;c244;1;0;1;Transfer;;0;;;4 Verlenging c244 | 4 Huur c164;172 Terug na huur c244;
+2.41;7;c248;Rio Ave;p1rljqn3-0;Mikel Calvo;weg;c106;;;;c106;0;1;0;;;1;;;15 Contract c106 | 15 Transfer c106;;
+2.41;7;c248;Rio Ave;p1l6jvyl-8;Mattia Fabbri;weg;c128;c248;;;c248;1;1;1;Transfer;;1;;;10 Huur c128;172 Terug na huur c248;
+2.41;7;c248;Rio Ave;p12lub-8;Adrián Rodríguez;geen;c248;;;;c248;1;1;1;Transfer;27 league 1;1;;;14 Verlenging c248;;
+2.41;7;c254;Marítimo;p1e2ln7w-7;Leonardo Carvalho;geen;c254;;;promotion;c254;1;0;0;;27 league 1;1;;;;;
+2.41;7;c262;Felgueiras;p49vnoj-0;Tomás Pereira;wens;c262;;Transfer;;vrij;0;0;0;;18 cup 1;1;;;;172 Contract afgelopen c262;
+2.41;7;c262;Felgueiras;p3zw1zk-1;Ricardo Pires;wens;c262;;Transfer;;vrij;0;0;0;;18 cup 1;1;;;;172 Contract afgelopen c262;
+2.41;7;c262;Felgueiras;p4tuv2h-2;Fábio Jesus;wens;c262;;Transfer;;c262;1;0;1;Transfer;18 cup 1;1;;;;;
+2.41;7;c262;Felgueiras;p12zazng-7;Ibrahim Moreau;wens;c262;;Transfer;;vrij;0;0;0;;18 cup 1;1;;;;172 Contract afgelopen c262;
+2.41;7;c266;Feirense;pbsrzcy-6;Milot Zhegrova;geen;c266;;;;c266;1;-1;0;;27 league 1;0;;;;172 Verlenging c266;10
+2.41;7;c266;Feirense;p1mke0vq-5;Thomas Hendriks;wens;c266;;Transfer;;c266;1;-1;0;;27 league 1;1;;;;172 Verlenging c266;
+2.41;7;c268;Mafra;p1n8p1yp-8;Morgan Holt;geen;c268;;;promotion;c268;1;1;1;Transfer;27 league 1;1;;;;;
+2.41;7;c268;Mafra;pq39t0m-1;Kevin Badiashile;geen;c268;;;promotion;c268;1;1;1;Transfer;27 league 1;1;;;;;
+2.41;7;c271;Boavista;p1sg8com-8;Wout Koster;wens;c271;;Transfer;;c271;1;-1;0;;18 cup 1;1;;;;;
+2.41;8;c9;Sparta Rotterdam;pxoh3m9-1;Melle van der Heijden;geen;c9;;;promotion;c9;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;8;c9;Sparta Rotterdam;p1yq123-5;Aurélien Touré;wens;c9;;Transfer;promotion;c9;1;0;1;Transfer;27 league 0;1;;;;;
+2.41;8;c23;Roda JC Kerkrade;p1jf813z-2;Mees de Bruijn;wens;c23;;Transfer;sale;c23;1;0;0;Transfer;27 league 1;1;;;;;
+2.41;8;c23;Roda JC Kerkrade;p1xkbqxz-8;Marco Marino;geen;c23;;;;c23;1;0;0;;27 league 1;0;;;3 Verlenging c23;;
+2.41;8;c23;Roda JC Kerkrade;pp7iga3-2;Toon Dupont;geen;c23;;;;c23;1;0;0;;27 league 0;0;;;;;
+2.41;8;c30;TOP Oss;pihk7ap-4;David Sedláček;wens;c30;;Transfer;promotion;c30;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;8;c30;TOP Oss;p16ig8ny-6;Dion Brandon;geen;c30;;;promotion;c17;0;0;0;;27 league 1;1;;;;164 Contract c17 | 164 Transfer c17;
+2.41;8;c39;Manchester United;padie29-2;Reece King;weg;c104;;;;c36;0;1;0;;;1;;;0 Contract c104 | 0 Transfer c104;164 Contract c36 | 164 Transfer c36;
+2.41;8;c39;Manchester United;p1cvnu2g-5;Moussa Mayele;weg;c205;;;;c205;0;1;0;;;1;;;0 Contract c205 | 0 Transfer c205;;
+2.41;8;c40;Tottenham;p5xy12l-1;Okay Öztürk;wens;c40;;Transfer;;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c40;
+2.41;8;c40;Tottenham;pquzl0t-4;Mason King;wens;c40;;Transfer;sale;c40;1;0;0;;27 league 1;1;;;;;
+2.41;8;c42;Brighton;p1kckqor-2;Reece Palmer;wens;c42;;Transfer;;c42;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;8;c42;Brighton;p1k2l4zs-3;Kobbie Wood;wens;c42;;Transfer;;c42;1;0;0;;27 league 1;1;;;;87 Verlenging c42;
+2.41;8;c45;Everton;pt6xdm3-1;Jamie Jackson;wens;c45;;Transfer;;c45;1;0;0;;27 league 1;1;;;;57 Verlenging c45;
+2.41;8;c45;Everton;p1gy3acr-0;David Cano;wens;c45;;Transfer;;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c45;
+2.41;8;c45;Everton;po8rlbf-1;Martim Alves;weg;c181;c45;;;c45;1;0;1;Transfer;;1;;;3 Huur c181;172 Terug na huur c45;
+2.41;8;c54;Southampton;p10vjvdm-1;Yassine Belkacem;weg;c141;;;;c141;0;0;1;Transfer;;1;;;4 Contract c141 | 4 Transfer c141;;
+2.41;8;c54;Southampton;pj36kpn-2;Evan Byrne;weg;c50;;;;c50;0;0;0;;;1;;;23 Contract c50 | 23 Transfer c50;;
+2.41;8;c54;Southampton;p1dwrs53-4;Aaron Wood;wens;c54;;Transfer;sale;c54;1;0;0;;27 league 1;1;;;;;
+2.41;8;c54;Southampton;pbepxwy-4;Jayson Kavanagh;weg;c151;c108;;;c108;0;0;0;;;1;;;1 Contract c108 | 1 Transfer c108 | 18 Huur c151;172 Terug na huur c108;
+2.41;8;c54;Southampton;p14r8t7f-1;Shane Duffy;weg;c126;c54;;;c54;1;0;0;;;1;;;2 Huur c126;172 Terug na huur c54;
+2.41;8;c60;Stoke City;p17d1jpx-7;Abdülkerim Şimşek;wens;c60;;Transfer;;c60;1;-1;0;;18 cup 1;1;;;;162 Verlenging c60;
+2.41;8;c63;Bristol City;p1pqdgbb-0;Tasos Kyriakou;wens;c63;;Transfer;;c63;1;-1;0;;27 league 1;1;;;;57 Verlenging c63;
+2.41;8;c67;Plymouth Argyle;p1szp7wu-1;Benedikt Hofmann;wens;c67;;Transfer;promotion;vrij;0;-1;0;;18 cup 1;1;;;;172 Contract afgelopen c67;
+2.41;8;c67;Plymouth Argyle;p32hdgf-0;Ben Simpson;weg;c110;c239;;;c239;0;-1;0;;;1;;;13 Contract c239 | 13 Transfer c239 | 13 Huur c110;42 Terug na huur c239;
+2.41;8;c67;Plymouth Argyle;p1g0iv2p-8;Rafael Silva;wens;c67;;Transfer;promotion;c67;1;-1;0;;18 cup 1;1;;;;;
+2.41;8;c94;Holstein Kiel;p1ynesvu-1;Malick Köhler;wens;c94;;Transfer;sale;c94;1;0;0;;27 league 1;1;;;;;
+2.41;8;c108;Real Sociedad;pd69w3o-0;Mario Moreno;geen;c108;;;;c108;1;-1;0;;27 league 1;0;;;;;
+2.41;8;c110;Celta Vigo;p1pfqvay-0;Aaron Ward;weg;c180;;;;c180;0;0;0;;;1;;;11 Contract c180 | 11 Transfer c180;;
+2.41;8;c110;Celta Vigo;p4i4cjn-4;Nico Klein;weg;c216;c110;;;c110;1;0;0;;;1;;;1 Huur c216;172 Terug na huur c110;
+2.41;8;c115;Espanyol;pk6gaft-2;Luis Gómez;weg;c139;;;;c139;0;0;0;;;1;;;2 Contract c139 | 2 Transfer c139;;
+2.41;8;c115;Espanyol;p104gbqj-6;Stijn Dijkstra;weg;c103;;;;c103;0;0;0;;;1;;;7 Contract c103 | 7 Transfer c103;;
+2.41;8;c123;Las Palmas;pdwa6gy-2;Sergio López;wens;c123;;Transfer;sale;c123;1;0;0;;27 league 1;1;;;;;
+2.41;8;c123;Las Palmas;pbnq0ie-1;Georges Touré;geen;c123;;;;c123;1;0;0;;27 league 1;1;;;;30 Verlenging c123;
+2.41;8;c134;Huesca;p1fvkyhy-1;Rodrigo Martínez;wens;c134;;Transfer;;c134;1;-1;0;;18 cup 1;1;;;;;
+2.41;8;c139;Juventus;ppzw9p1-5;Callum Murray;wens;c139;;Transfer;promotion;c139;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;8;c139;Juventus;pdbw0x4-3;Christian Palacios;weg;c140;;;;c140;0;0;0;;;1;;;0 Contract c140 | 0 Transfer c140;;
+2.41;8;c139;Juventus;p1yyglu4-4;Ismael Godoy;weg;c112;c73;;;c73;0;0;0;;;0;;;8 Contract c73 | 8 Transfer c73 | 9 Huur c112;172 Terug na huur c73;
+2.41;8;c150;Frosinone;p1bx3v2r-1;Jordan Morel;geen;c150;;;promotion;c150;1;-1;0;;27 league 1;1;;;;30 Verlenging c150;
+2.41;8;c150;Frosinone;p1nne475-4;João Oliveira;wens;c150;;Transfer;promotion;c150;1;-1;0;;27 league 1;1;;;;;
+2.41;8;c150;Frosinone;pt6abx1-1;Pablo Pérez;weg;c54;;;;c54;0;-1;0;;;1;;;20 Contract c54 | 20 Transfer c54;;
+2.41;8;c150;Frosinone;p1fkgeoh-5;Khvicha Lobjanidze;weg;c108;c150;;;c150;1;-1;0;;;1;;;1 Huur c108;172 Terug na huur c150;
+2.41;8;c151;Parma;p1iqn8ez-8;Matisse Laurent;geen;c151;;;promotion;c151;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;8;c151;Parma;pch4pjy-0;Sebastian Brandt;weg;c176;c44;;;c44;0;0;0;;;1;;;11 Contract c44 | 11 Transfer c44 | 11 Huur c176;172 Terug na huur c44;
+2.41;8;c154;Venezia;p1vwe4s5-2;Francesco Conti;wens;c154;;Transfer;promotion;c154;1;-1;0;;27 league 0;1;;;;172 Verlenging c154;
+2.41;8;c154;Venezia;p7nflo9-3;Luca Vitale;wens;c154;;Transfer;promotion;c154;1;-1;0;;27 league 1;1;;;;172 Optie gelicht c154;
+2.41;8;c154;Venezia;p1u8gimb-4;Brenden Turner;geen;c154;;;promotion;c154;1;-1;0;;27 league 0;1;;;;172 Verlenging c154;
+2.41;8;c154;Venezia;p1uzsfqf-2;Sandro Grasso;weg;c201;c121;;;c121;0;-1;0;;;1;;;15 Contract c121 | 15 Transfer c121 | 19 Huur c201;172 Terug na huur c121;
+2.41;8;c154;Venezia;p11hoqry-2;Austin Scott;geen;c154;;;promotion;c154;1;-1;0;Transfer;27 league 0;0;;;;;
+2.41;8;c164;Juve Stabia;pbs5hdw-0;Destiny Coppola;wens;c164;;Transfer;;c164;1;0;0;;18 cup 1;1;;;;;
+2.41;8;c176;Rennes;p1udo5tp-2;Karl Kaboré;wens;c176;;Transfer;sale;c176;1;-1;0;;27 league 1;1;;;;;
+2.41;8;c176;Rennes;p1ucg9h-5;Joey Visser;weg;c108;;;;c122;0;-1;0;;;1;;;8 Contract c108 | 8 Transfer c108;165 Contract c122 | 165 Transfer c122;
+2.41;8;c179;Nice;plcuyz-8;Kenneth Boateng;wens;c179;;Transfer;sale;c179;1;1;1;Transfer;27 league 1;1;;;;;
+2.41;8;c179;Nice;p1espp5h-1;Jean Agbadou;wens;c179;;Transfer;sale;c179;1;1;1;Transfer;27 league 1;1;;;;;
+2.41;8;c183;Auxerre;pqp0ydc-8;George Johnson;wens;c183;;Transfer;;c183;1;0;0;;27 league 1;1;;;;172 Verlenging c183;
+2.41;8;c183;Auxerre;pxokxai-0;Felipe Carvalho;weg;c74;;;;c74;0;0;0;;;1;;;13 Contract c74 | 13 Transfer c74;;
+2.41;8;c185;Saint-Étienne;p1yh53u8-5;Moritz Graf;wens;c185;;Transfer;;c216;0;-1;0;;18 cup 1;1;;;;164 Contract c216 | 164 Transfer c216;
+2.41;8;c185;Saint-Étienne;p4jj3os-4;Jonas Hoffmann;wens;c185;;Transfer;;c185;1;-1;0;;18 cup 1;1;;;;;
+2.41;8;c185;Saint-Étienne;p11vckvk-3;Nicolas Nkomo;geen;c185;;;;c187;0;-1;0;;18 cup 1;1;;;;164 Contract c187 | 164 Transfer c187;9
+2.41;8;c185;Saint-Étienne;p13ja71e-5;Stian Johnsen;geen;c185;;;;c185;1;-1;0;;18 cup 1;0;;;;164 Verlenging c185;
+2.41;8;c200;Laval;p1gtotoe-0;Lamine Diakité;weg;c110;;;;c110;0;-1;0;;;1;;;3 Contract c110 | 3 Transfer c110;;
+2.41;8;c200;Laval;pfddwi2-3;Hugo Coulibaly;weg;c15;;;;c15;0;-1;0;Transfer;;1;;;11 Contract c15 | 11 Transfer c15;;
+2.41;8;c215;Cercle Brugge;p115d80w-1;Marko Savić;wens;c215;;Transfer;promotion;c215;1;0;0;;27 league 1;1;;;;;
+2.41;8;c215;Cercle Brugge;p11a0e6x-4;Luca Mariani;wens;c215;;Transfer;promotion;c215;1;0;0;;27 league 1;1;;;;;
+2.41;8;c218;Beveren;py6dvbj-1;Kevin Coulibaly;weg;c8;c112;;;c112;0;0;0;;;1;;;0 Contract c112 | 0 Transfer c112 | 0 Huur c8;172 Terug na huur c112;
+2.41;8;c218;Beveren;p3fg7w-2;Tino Shaw;wens;c218;;Transfer;promotion;c218;1;0;1;Transfer;27 league 1;1;;;;54 Verlenging c218;
+2.41;8;c218;Beveren;pyl8y78-1;Simon Diatta;weg;c212;c110;;;c110;0;0;0;;;1;;;15 Contract c110 | 15 Transfer c110 | 22 Huur c212;172 Terug na huur c110;
+2.41;8;c218;Beveren;pmrsmqi-7;Ethan King;wens;c218;;Transfer;promotion;c218;1;0;1;Transfer;27 league 0;1;;;;;
+2.41;8;c218;Beveren;p1g5065s-1;Florian Weber;wens;c218;;Transfer;promotion;c218;1;0;1;Transfer;27 league 0;1;;;;;
+2.41;8;c218;Beveren;p1uirzlc-4;Robin Hofmann;weg;c203;c218;;;c218;1;0;1;Transfer;;1;;;23 Huur c203;172 Terug na huur c218;
+2.41;8;c218;Beveren;po4x2xi-4;Geovany Nunes;geen;c218;;;;c218;1;0;0;Transfer;27 league 0;0;;;;35 Verlenging c218;
+2.41;8;c218;Beveren;pk9x726-4;Wannes De Backer;geen;c218;;;;c218;1;0;0;Verhuur;27 league 0;0;;;;35 Verlenging c218;
+2.41;8;c223;Dender;pag5smc-2;Andrea Romano;wens;c223;;Transfer;promotion;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c223;
+2.41;8;c223;Dender;p1rvu2oh-1;Youssouf Coulibaly;wens;c223;;Transfer;promotion;c223;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;8;c225;Patro Eisden;p1p5vmr0-3;Aaron Roberts;geen;c225;;;;c225;1;0;0;;27 league 1;0;;;;;
+2.41;8;c225;Patro Eisden;pslg9fb-1;Freddie Stevens;geen;c225;;;promotion;vrij;0;0;0;;27 league 0;1;;;;172 Contract afgelopen c225;
+2.41;8;c225;Patro Eisden;p112jehl-2;Arthur Cools;wens;c225;;Transfer;promotion;c225;1;0;1;Transfer;27 league 0;1;;;;;
+2.41;8;c229;Lokeren;p9dhqww-3;Philipp Schwarz;geen;c229;;;promotion;c229;1;-1;0;;27 league 1;1;;;;;
+2.41;8;c229;Lokeren;pvsflrp-5;Brecht Lemaire;wens;c229;;Transfer;promotion;c229;1;-1;0;;27 league 1;1;;;;37 Verlenging c229;10
+2.41;8;c229;Lokeren;p3zob8e-0;Maksym Petrenko;wens;c229;;Transfer;promotion;c229;1;-1;0;;27 league 1;1;;;;;
+2.41;8;c234;Knokke;pllux2h-1;Soufiane Chraibi;wens;c234;;Transfer;;vrij;0;0;0;;18 cup 1;1;;;;172 Contract afgelopen c234;
+2.41;8;c243;Vitória SC;p1t2zovr-1;Ilias Chaalali;weg;c74;;;;c74;0;-1;0;;;1;;;12 Contract c74 | 12 Transfer c74;;
+2.41;8;c243;Vitória SC;pex0il7-1;Antoine Koné;geen;c243;;;promotion;c243;1;-1;0;;27 league 1;1;;;;;
+2.41;8;c243;Vitória SC;pqcjgrn-2;Martin Benko;geen;c243;;;;c243;1;-1;0;;27 league 1;0;;;13 Verlenging c243;;9
+2.41;8;c248;Rio Ave;p1l6jvyl-8;Mattia Fabbri;weg;c110;;;;c45;0;0;0;;;1;;;23 Contract c110 | 23 Transfer c110;164 Contract c45 | 164 Transfer c45;
+2.41;8;c248;Rio Ave;p12lub-8;Adrián Rodríguez;weg;c86;c151;;;c151;0;0;0;;;1;;;16 Contract c151 | 16 Transfer c151 | 17 Huur c86;172 Terug na huur c151;
+2.41;8;c248;Rio Ave;p100fr3o-2;Alejandro Santos;weg;c48;;;;c48;0;0;0;Verhuur;;1;;;7 Contract c48 | 7 Transfer c48;;
+2.41;8;c248;Rio Ave;pij2i8x-3;Pedro Gomes;wens;c248;;Transfer;;c64;0;0;0;;27 league 0;1;;;;172 Contract c64 | 172 Transfer c64;
+2.41;8;c248;Rio Ave;pxrrtko-3;Dani Moreno;wens;c248;;Transfer;;c188;0;0;0;;27 league 0;1;;;;170 Contract c188 | 170 Transfer c188;9
+2.41;8;c259;Penafiel;po9v8r8-0;Domenico Ferri;weg;c123;;;;c123;0;0;0;;;1;;;26 Contract c123 | 26 Transfer c123;;
+2.41;8;c268;Mafra;pq39t0m-1;Kevin Badiashile;wens;c268;;Transfer;;vrij;0;0;0;;18 cup 1;1;;;;172 Contract afgelopen c268;
+2.41;8;c268;Mafra;p1n8p1yp-8;Morgan Holt;wens;c268;;Transfer;;c268;1;0;1;Transfer;18 cup 1;1;;;;;
+2.41;9;c5;N.E.C.;prnpd5p-5;Rocky Wakanumune;wens;c5;;Transfer;sale;c5;1;1;1;Transfer;27 league 1;1;;;;;
+2.41;9;c5;N.E.C.;p1467wbk-1;Rui Carvalho;weg;c115;;;;c115;0;1;0;;;1;;;14 Contract c115 | 14 Transfer c115;;
+2.41;9;c8;Go Ahead Eagles;psh8b5g-0;Thijs de Jong;wens;c8;;Transfer;;c8;1;-1;0;;27 league 1;1;;;;172 Optie gelicht c8;
+2.41;9;c11;Fortuna Sittard;p1nyc1cl-0;Andreas Andersen;geen;c11;;;;c11;1;-1;0;;27 league 1;0;;;;172 Verlenging c11;
+2.41;9;c11;Fortuna Sittard;p1nocfnm-1;Mehdi Alaoui;wens;c11;;Transfer;;c11;1;-1;0;;27 league 1;1;;;;;
+2.41;9;c11;Fortuna Sittard;p1nectyn-2;Melle Veenstra;wens;c11;;Transfer;;c11;1;-1;0;;27 league 1;1;;;;;
+2.41;9;c29;FC Dordrecht;p1rv06pa-0;Rens Dijkstra;wens;c29;;Transfer;promotion;c29;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;9;c29;FC Dordrecht;p19ynbuz-3;Myenty Brandon;geen;c29;;;promotion;c29;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;9;c39;Manchester United;p1u1lha4-4;Ermir Shehu;weg;c106;;;;c106;0;-1;0;;;1;;;18 Contract c106 | 18 Transfer c106;;
+2.41;9;c39;Manchester United;popt7q-2;Sander Bakken;wens;c39;;Transfer;;c39;1;-1;0;;27 league 1;1;;;;;
+2.41;9;c41;Newcastle United;pcqna5b-1;Aaron Baker;weg;c37;;;;c37;0;0;0;;;1;;;0 Contract c37 | 0 Transfer c37;;
+2.41;9;c41;Newcastle United;pd0mvua-2;Jesús Campbell;weg;c47;;;;c47;0;0;0;;;1;;;0 Contract c36 | 0 Transfer c36 | 10 Contract c47 | 10 Transfer c47;;
+2.41;9;c51;Wolves;p1w6vrz2-1;Jonas Johansen;weg;c171;;;;c171;0;-1;0;;;1;;;0 Contract c171 | 0 Transfer c171;;
+2.41;9;c51;Wolves;p1fy7jbw-5;Bruno Barbosa;wens;c51;;Transfer;promotion;c51;1;-1;0;;27 league 1;1;;;;67 Verlenging c51;
+2.41;9;c51;Wolves;p15z3j92-2;Sebastian Hartmann;weg;c102;;;;c102;0;-1;0;;;1;;;0 Contract c102 | 0 Transfer c102;;
+2.41;9;c51;Wolves;p7lmd4j-8;Antonio Johannessen;weg;c170;;;;c170;0;-1;0;;;1;;;2 Contract c170 | 2 Transfer c170;;
+2.41;9;c51;Wolves;p1u8yk49-8;Aaron Johnson;weg;c257;c51;;;c51;1;-1;0;Transfer;;1;;;1 Huur c257;172 Terug na huur c51;
+2.41;9;c57;West Brom;p1ol0gj1-1;Even Strand;weg;c177;;;;c177;0;0;0;;;1;;;4 Contract c177 | 4 Transfer c177;;
+2.41;9;c57;West Brom;p1hc5jsr-8;Gustavo Oliveira;weg;c171;c57;;;c57;1;0;0;;;1;;;0 Huur c171;172 Terug na huur c57;
+2.41;9;c66;Oxford United;pa7ataa-2;Nico Richter;weg;c47;;;;c47;0;0;0;Transfer;;1;;;17 Contract c47 | 17 Transfer c47;;
+2.41;9;c66;Oxford United;po1uj52-8;Sékou Ba;wens;c66;;Transfer;promotion;c66;1;0;1;Transfer;27 league 1;1;;;;134 Verlenging c66;
+2.41;9;c83;Hamburger SV;p1py1o55-2;Óscar Iglesias;wens;c83;;Transfer;sale;c83;1;-1;0;;27 league 1;1;;;;;
+2.41;9;c88;Kaiserslautern;p15x92jj-4;Patrik Marek;weg;c82;;;;c82;0;1;0;;;0;;;21 Contract c82 | 21 Transfer c82;;
+2.41;9;c90;Hannover 96;p1m7n2e0-1;Julian Lange;geen;c90;;;;c90;1;-1;0;;18 cup 1;0;;;;;
+2.41;9;c90;Hannover 96;p1btesvz-1;Bartosz Adamczyk;geen;c90;;;;c90;1;-1;0;;18 cup 1;0;;;;;
+2.41;9;c90;Hannover 96;p1g5ds4p-1;Milan Hendriks;geen;c90;;;;c90;1;-1;0;;18 cup 1;0;;;;;
+2.41;9;c96;Karlsruher SC;perkz5r-0;Kobbie Thompson;geen;c96;;;;c127;0;-1;0;;18 cup 1;0;;;;164 Contract c127 | 164 Transfer c127;
+2.41;9;c96;Karlsruher SC;p1twiqh1-4;Jens Meijer;geen;c96;;;;c96;1;-1;0;;18 cup 1;0;;;;;
+2.41;9;c96;Karlsruher SC;p1agnm0p-1;Malick Schmidt;geen;c96;;;;c96;1;-1;0;;18 cup 1;0;;;;;
+2.41;9;c106;Villarreal;pnx8q17-4;Maxime Van Damme;geen;c106;;;promotion;c106;1;0;1;Transfer;27 league 1;1;;;;31 Verlenging c106;
+2.41;9;c117;Girona;p1grcsyl-1;Luca Schröder;weg;c46;;;;c73;0;0;0;;;1;;;5 Contract c46 | 5 Transfer c46;164 Contract c73 | 164 Transfer c73;
+2.41;9;c124;Eibar;p1b07zs2-1;Fermín Cano;wens;c124;;Transfer;;c124;1;-1;0;;18 cup 1;1;;;;;
+2.41;9;c124;Eibar;p1cfhcjv-2;Rubén Ramírez;geen;c124;;;;c124;1;-1;0;;18 cup 1;0;;;;172 Optie gelicht c124;
+2.41;9;c124;Eibar;pil7csn-3;Martín Castillo;wens;c124;;Transfer;;c124;1;-1;0;;18 cup 1;1;;;;;
+2.41;9;c127;Málaga;pbihwbz-1;Borja Navarro;geen;c127;;;;c127;1;1;1;Transfer;27 league 1;0;;;;;
+2.41;9;c132;Tenerife;p357r4j-0;Mohamed Chaïbi;wens;c132;;Transfer;;c132;1;0;0;;27 league 1;1;;;;43 Verlenging c132;
+2.41;9;c133;Mirandés;p1jcn8d0-0;Óscar Delgado;wens;c133;;Transfer;;c123;0;0;0;;18 cup 1;1;;;;165 Contract c123 | 165 Transfer c123;
+2.41;9;c141;Como;p14oonnj-1;Facundo De León;wens;c141;;Transfer;;c141;1;0;0;;27 league 1;1;;;;172 Verlenging c141;
+2.41;9;c141;Como;p10vjvdm-1;Yassine Belkacem;wens;c141;;Transfer;;c82;0;0;0;;27 league 1;1;;;;86 Verlenging c141 | 169 Contract c82 | 169 Transfer c82;
+2.41;9;c141;Como;p121xuwj-4;Julian Fuchs;weg;c138;;;;c105;0;0;0;;;1;;;5 Contract c138 | 5 Transfer c138;164 Contract c105 | 164 Transfer c105;
+2.41;9;c141;Como;p1lsxg7d-4;Luca Gentile;weg;c194;c141;;;c141;1;0;0;;;1;;;2 Huur c194;172 Terug na huur c141;
+2.41;9;c146;Torino;p3i86cf-6;Veljko Mitrović;geen;c146;;;promotion;ontbreekt;0;1;0;;27 league 1;1;;;;28 Verlenging c146;9
+2.41;9;c146;Torino;pz07inb-3;Even Pedersen;weg;c21;c146;;;c146;1;1;1;Transfer;;0;;;1 Huur c21;172 Terug na huur c146;
+2.41;9;c161;Catanzaro;pbdf2ys-2;Tommaso Galli;wens;c161;;Transfer;sale;c161;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;9;c161;Catanzaro;p1butcdx-3;Omar Abdelaziz;wens;c161;;Transfer;sale;c161;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;9;c161;Catanzaro;p1i4wl79-0;Sékou Fall;wens;c161;;Transfer;;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c161;
+2.41;9;c161;Catanzaro;pjvjl-0;Fabian Hartmann;weg;c149;;;;c149;0;0;0;Transfer;;1;;;26 Contract c149 | 26 Transfer c149;;
+2.41;9;c161;Catanzaro;p1pr0km9-7;Brahim Bennani;geen;c161;;;;c161;1;0;0;;27 league 0;0;;;;;
+2.41;9;c171;Marseille;poi1z1i-0;Christoph Lang;wens;c171;;Transfer;;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c171;
+2.41;9;c171;Marseille;paq6mh9-3;Reece Evans;weg;c44;;;;c239;0;0;0;;;1;;;4 Contract c44 | 4 Transfer c44;164 Contract c239 | 164 Transfer c239;
+2.41;9;c171;Marseille;p1m8mina-1;Juan Pablo Rondón;wens;c171;;Transfer;sale;c171;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;9;c171;Marseille;ppeoxmm-3;Ryan Hall;weg;c145;c122;;;ontbreekt;0;0;0;;;1;;;15 Contract c122 | 15 Transfer c122 | 21 Huur c145;172 Terug na huur c122;9
+2.41;9;c175;Lens;p16a1whq-8;Moussa Petit;wens;c175;;Transfer;promotion;c184;0;0;0;;18 cup 1;1;;;;165 Contract c184 | 165 Transfer c184;
+2.41;9;c179;Nice;plcuyz-8;Kenneth Boateng;weg;c148;;;;c148;0;0;0;;;1;;;25 Contract c148 | 25 Transfer c148;;
+2.41;9;c179;Nice;pa2s6z9-2;Rodrigo Molina;wens;c179;;Transfer;;c179;1;0;0;;27 league 1;1;;;;38 Verlenging c179;
+2.41;9;c179;Nice;p1espp5h-1;Jean Agbadou;weg;c141;;;;c141;0;0;0;;;1;;;22 Contract c141 | 22 Transfer c141;;
+2.41;9;c179;Nice;po685rf-2;Ramadan Attia;geen;c179;;;;c179;1;0;0;;27 league 1;1;;;;;
+2.41;9;c188;Le Havre;p5icyvt-4;Nathan Legrand;wens;c188;;Transfer;sale;c188;1;0;0;;27 league 1;1;;;;;
+2.41;9;c188;Le Havre;psyufdi-0;Osman Acheampong;weg;c171;c188;;;c188;1;0;0;Transfer;;1;;;11 Huur c171;172 Terug na huur c188;
+2.41;9;c202;Bastia;p1ehna82-1;Francesco Fontana;wens;c202;;Transfer;sale;c202;1;0;0;;27 league 1;1;;;;;
+2.41;9;c211;Antwerp;p134rqi-4;Théo Michel;wens;c211;;Transfer;promotion;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c211;
+2.41;9;c211;Antwerp;pjgaz77-6;Arne Pauwels;wens;c211;;Transfer;promotion;c211;1;0;0;;27 league 1;1;;;;;
+2.41;9;c211;Antwerp;p14oxr9r-6;Bilal Tazi;wens;c211;;Transfer;promotion;c211;1;0;0;;27 league 1;1;;;;172 Verlenging c211;
+2.41;9;c211;Antwerp;pyuwa1g-1;Benedikt Krause;wens;c211;;Transfer;promotion;c211;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;9;c212;Standard;pcc4oru-2;Giacomo Ferraro;wens;c212;;Transfer;promotion;vrij;0;0;0;;27 league 0;1;;;;172 Contract afgelopen c212;
+2.41;9;c212;Standard;pb8w0ni-4;Conor Cullen;wens;c212;;Transfer;promotion;c212;1;0;0;;27 league 1;1;;;;56 Verlenging c212;
+2.41;9;c222;Lommel;p8nxzmk-4;Kwame Onuoha;geen;c222;;;promotion;vrij;0;-1;0;;18 cup 1;1;;;;172 Contract afgelopen c222;
+2.41;9;c222;Lommel;ptrdnu7-8;Malo Thomas;geen;c222;;;promotion;c222;1;-1;0;;18 cup 1;1;;;;;
+2.41;9;c222;Lommel;pw5z6w6-4;João;wens;c222;;Transfer;promotion;c222;1;-1;0;;18 cup 1;1;;;;;
+2.41;9;c241;Braga;p1goh3gy-0;Gonzalo Ramos;geen;c241;;;;c241;1;0;0;;27 league 1;0;;;2 Verlenging c241;;
+2.41;9;c241;Braga;p1xkj0ta-1;Moussa Perrin;weg;c53;c149;;;c149;0;0;0;;;1;;;13 Contract c149 | 13 Transfer c149 | 14 Huur c53;172 Terug na huur c149;
+2.41;9;c241;Braga;pek774a-4;Conor Johnson;weg;c101;c241;;;c241;1;0;0;;;0;;;3 Huur c101;172 Terug na huur c241;
+2.41;9;c241;Braga;p9n3ty6-0;Destiny Giordano;weg;c147;;;;c147;0;0;0;;;1;;;1 Contract c147 | 1 Transfer c147;;
+2.41;9;c266;Feirense;p1mke0vq-5;Thomas Hendriks;wens;c266;;Transfer;promotion;c266;1;0;0;;27 league 1;1;;;;;
+2.41;9;c266;Feirense;p1n25znm-1;Camilo Rodríguez;wens;c266;;Transfer;promotion;c266;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;10;c5;N.E.C.;prnpd5p-5;Rocky Wakanumune;wens;c5;;Transfer;;c5;1;-1;0;;27 league 1;1;;;;172 Verlenging c5;
+2.41;10;c5;N.E.C.;phaej4y-2;Thomas Vos;geen;c5;;;;vrij;0;-1;0;;27 league 1;0;;;;172 Contract afgelopen c5;
+2.41;10;c5;N.E.C.;pffhb6b-2;Quinten de Jong;wens;c5;;Transfer;;c5;1;-1;0;;27 league 1;1;;;;172 Verlenging c5;
+2.41;10;c5;N.E.C.;p1uirzlc-4;Robin Hofmann;geen;c5;;;;c5;1;-1;0;;27 league 1;0;;;;;
+2.41;10;c10;FC Groningen;p11v8s44-1;Stijn de Haan;wens;c10;;Transfer;;c10;1;0;1;Transfer;27 league 0;1;;;;;
+2.41;10;c13;Heracles Almelo;p122blsy-2;Melle Janssen;geen;c13;;;promotion;c13;1;0;1;Transfer;27 league 1;1;;;;35 Verlenging c13;
+2.41;10;c13;Heracles Almelo;pj2o5op-8;Teun Bos;wens;c13;;Transfer;promotion;vrij;0;0;0;;27 league 0;1;;;;172 Contract afgelopen c13;
+2.41;10;c19;FC Volendam;p18cwbrl-3;Nathan De Clercq;wens;c19;;Transfer;promotion;c19;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;10;c19;FC Volendam;pqw2zqh-3;Lorenzo Mancini;wens;c19;;Transfer;promotion;c19;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;10;c22;Willem II;p136os9j-1;Bradley Legrand;weg;c189;c22;;;c22;1;-1;0;;;1;;;9 Huur c189;172 Terug na huur c22;
+2.41;10;c22;Willem II;p1s8k1wh-1;Manuel Coppola;wens;c22;;Transfer;promotion;vrij;0;-1;0;;27 league 0;1;;;;172 Contract afgelopen c22;
+2.41;10;c25;FC Emmen;p1ycjg2a-4;Fabian Fuchs;wens;c25;;Transfer;promotion;c25;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;10;c25;FC Emmen;p1yne8ji-2;Ren Matsumoto;wens;c25;;Transfer;promotion;c25;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;10;c25;FC Emmen;pwizzs8-0;Jonas Schmidt;wens;c25;;Transfer;promotion;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c25;
+2.41;10;c25;FC Emmen;p1738hr0-2;Mason Bennett;wens;c25;;Transfer;promotion;c25;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;10;c44;Brentford;p53z7zo-2;Ivan Novak;weg;c238;;;;c238;0;0;0;;;1;;;0 Contract c238 | 0 Transfer c238;;
+2.41;10;c44;Brentford;p1qdwhil-2;Jordan Harris;weg;c77;;;;c77;0;0;0;;;1;;;0 Contract c77 | 0 Transfer c77;;
+2.41;10;c44;Brentford;pqkjcri-3;Mason Bennett;weg;c71;;;;c71;0;0;0;;;1;;;6 Contract c171 | 6 Transfer c171 | 9 Contract c71 | 9 Transfer c71;;
+2.41;10;c52;Sunderland;pnoljng-0;Oliver Stevens;wens;c52;;Transfer;;c52;1;0;0;;;1;;;;;
+2.41;10;c52;Sunderland;ph4m4w2-1;Lennart Richter;wens;c52;;Transfer;;c52;1;0;1;Transfer;;1;;;;;
+2.41;10;c52;Sunderland;pf94enx-0;Eric Nkoudou;wens;c52;;Transfer;;vrij;0;0;0;;;1;;;;172 Contract afgelopen c52;
+2.41;10;c61;Portsmouth;p1yqk5sv-4;Malo Petit;geen;c61;;;promotion;c61;1;0;1;Transfer;27 league 1;1;;;;30 Verlenging c61;
+2.41;10;c67;Plymouth Argyle;p1g0iv2p-8;Rafael Silva;wens;c67;;Transfer;;c67;1;0;0;;18 cup 1;1;;;;;
+2.41;10;c80;Wolfsburg;ppbsdw4-3;Tim Neumann;geen;c80;;;promotion;c80;1;-1;0;;27 league 1;1;;;;43 Verlenging c80;
+2.41;10;c80;Wolfsburg;pfzw31l-1;Guillermo Machado;geen;c80;;;;c80;1;-1;0;;27 league 1;1;;;;;
+2.41;10;c82;1. FC Köln;p1esvqk2-3;Benedikt Braun;weg;c111;;;;c111;0;-1;1;Transfer;;1;;;17 Contract c111 | 17 Transfer c111;;
+2.41;10;c82;1. FC Köln;p134cbff-1;Fabian Kaiser;geen;c82;;;;c82;1;-1;0;Transfer;27 league 0;0;;;;;
+2.41;10;c88;Kaiserslautern;pnqi3t6-2;Kobbie Cooper;geen;c88;;;promotion;c88;1;-1;0;;27 league 1;1;;;;28 Verlenging c88;
+2.41;10;c88;Kaiserslautern;p17t772n-4;Raoul Vitale;weg;c53;c69;;;c69;0;-1;0;;;1;;;0 Contract c69 | 0 Transfer c69 | 10 Huur c53;172 Terug na huur c69;
+2.41;10;c88;Kaiserslautern;pg356nv-1;Jules Fournier;wens;c88;;Transfer;promotion;c88;1;-1;0;;27 league 1;1;;;;;
+2.41;10;c88;Kaiserslautern;p1vf9x5t-2;Jamal Weber;weg;c192;c88;;;c88;1;-1;0;;;0;;;4 Huur c192;172 Terug na huur c88;
+2.41;10;c88;Kaiserslautern;pkxxezr-4;Antoine Camara;weg;c201;c88;;;c88;1;-1;0;;;0;;;12 Huur c201;28 Terug na huur c88;
+2.41;10;c100;Greuther Fürth;p1qlpuq9-2;Warren Bonnet;geen;c100;;;;c100;1;-1;0;;27 league 1;1;;;;28 Verlenging c100;
+2.41;10;c110;Celta Vigo;p7njkva-3;Claudio Cabrera;weg;c122;;;;c122;0;0;0;;;1;;;1 Contract c122 | 1 Transfer c122;;
+2.41;10;c110;Celta Vigo;p123bog3-4;Gianluca Fabbri;wens;c110;;Transfer;promotion;c110;1;0;0;;27 league 1;1;;;;;
+2.41;10;c110;Celta Vigo;p4i4cjn-4;Nico Klein;weg;c206;;;;c84;0;0;0;;;1;;;2 Contract c206 | 2 Transfer c206;164 Contract c84 | 164 Transfer c84;
+2.41;10;c121;Almería;p1y4xbq7-4;Oliver Evans;weg;c179;;;;c179;0;0;0;;;1;;;8 Contract c179 | 8 Transfer c179;;
+2.41;10;c121;Almería;p1uzsfqf-2;Sandro Grasso;weg;c118;c137;;;c137;0;0;0;;;1;;;4 Contract c137 | 4 Transfer c137 | 26 Huur c118;172 Terug na huur c137;
+2.41;10;c121;Almería;p1acyuc2-2;Luuk van der Meer;weg;c198;c121;;;c121;1;0;0;;;0;;;20 Huur c198;172 Terug na huur c121;
+2.41;10;c127;Málaga;pbihwbz-1;Borja Navarro;weg;c85;;;;c85;0;0;0;;;1;;;19 Contract c85 | 19 Transfer c85;;
+2.41;10;c143;Atalanta;pkomvq3-2;Pietro Rossi;geen;c143;;;promotion;c143;1;0;0;;27 league 1;1;;;;;
+2.41;10;c146;Torino;p1563hpu-4;Bradley Dubois;geen;c146;;;;c146;1;0;0;;27 league 1;0;;;0 Verlenging c146;;
+2.41;10;c146;Torino;p1rbo7ht-4;David Černý;weg;c103;;;;c103;0;0;0;Transfer;;1;;;0 Contract c103 | 0 Transfer c103;;
+2.41;10;c146;Torino;pbxy0g9-8;Jorge Gallego;wens;c146;;Transfer;promotion;c146;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;10;c146;Torino;p13s5h8z-3;Habib Agbadou;weg;c107;;;;c174;0;0;0;;;1;;;16 Contract c107 | 16 Transfer c107;166 Contract c174 | 166 Transfer c174;
+2.41;10;c146;Torino;pz07inb-3;Even Pedersen;wens;c146;;Transfer;promotion;c146;1;0;1;Transfer;27 league 1;1;;;;133 Verlenging c146;
+2.41;10;c172;Monaco;p1p172m2-2;Wilfried David;weg;c93;c172;;;c172;1;1;1;Transfer;;0;;;0 Huur c93;172 Terug na huur c172;
+2.41;10;c180;Toulouse;p1c0bgp4-3;Alejandro Rubio;wens;c180;;Transfer;sale;c180;1;0;0;;27 league 1;1;;;;;
+2.41;10;c180;Toulouse;pc8chsa-8;Vinícius Gomes;wens;c180;;Transfer;;c180;1;0;0;;27 league 1;1;;;;60 Verlenging c180;
+2.41;10;c180;Toulouse;p1rf50r5-7;Fernando Moreno;wens;c180;;Transfer;sale;c180;1;0;0;;27 league 1;1;;;;;
+2.41;10;c180;Toulouse;pv9q8ky-3;Javier Ruiz;weg;c171;c180;;;c180;1;0;0;;;1;;;26 Huur c171;172 Terug na huur c180;
+2.41;10;c180;Toulouse;p1pfqvay-0;Aaron Ward;weg;c4;c180;;;c180;1;0;0;;;1;;;9 Huur c4;172 Terug na huur c180;
+2.41;10;c180;Toulouse;phbxifh-0;Pietro Romano;weg;c172;c180;;;c180;1;0;0;Transfer;;1;;;0 Huur c172;172 Terug na huur c180;
+2.41;10;c180;Toulouse;p1f4x121-3;Rubén Méndez;weg;c69;c180;;;c69;0;0;0;Transfer;;1;;;1 Huur c69;164 Contract c69 | 164 Koopoptie c69;
+2.41;10;c199;Grenoble;p1g3ipsx-2;Désiré Guerin;geen;c199;;;promotion;vrij;0;1;0;;27 league 1;1;;;;172 Contract afgelopen c199;
+2.41;10;c208;Gent;pphrvg4-2;Moussa Thomas;wens;c208;;Transfer;;vrij;0;0;0;;27 league 1;1;;;;172 Contract afgelopen c208;
+2.41;10;c208;Gent;pkljfby-0;Exequiel González;wens;c208;;Transfer;;c208;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;10;c208;Gent;phqo7kw-7;Théo Lefebvre;wens;c208;;Transfer;;c208;1;0;0;;27 league 1;1;;;;162 Verlenging c208;
+2.41;10;c208;Gent;p1oedxwg-1;Andrea Romano;weg;c71;;;;c71;0;0;0;;;1;;;20 Contract c71 | 20 Transfer c71;;
+2.41;10;c210;Sint-Truiden;p1wujjvl-7;Jhojan Gómez;weg;c140;;;;c140;0;0;0;;;1;;;0 Contract c140 | 0 Transfer c140;;
+2.41;10;c210;Sint-Truiden;pzkh4cl-8;Wout de Vries;weg;c103;;;;c239;0;0;0;;;1;;;1 Contract c103 | 1 Transfer c103;165 Contract c239 | 165 Transfer c239;
+2.41;10;c210;Sint-Truiden;psgewc1-1;Arkadiusz Wójcik;weg;c180;;;;c176;0;0;0;;;1;;;6 Contract c180 | 6 Transfer c180;164 Contract c176 | 164 Transfer c176;
+2.41;10;c221;Kortrijk;p7bp0o2-4;Agustín Álvarez;wens;c221;;Transfer;;vrij;0;0;0;;;1;;;;172 Contract afgelopen c221;
+2.41;10;c231;Seraing;pz09tpe-3;Christian Dembélé;wens;c231;;Transfer;promotion;c231;1;0;1;Transfer;27 league 1;1;;;;;
+2.41;10;c231;Seraing;p165x2ls-0;Thibaut Martin;wens;c231;;Transfer;promotion;c231;1;0;0;;27 league 1;1;;;;;
+2.41;10;c237;Roeselare;pmxcko1-3;Jordi Dupont;wens;c237;;Transfer;;c237;1;-1;1;Transfer;27 league 1;1;;;;;
+2.41;10;c237;Roeselare;pgl30df-8;Dion Haps;geen;c237;;;;c237;1;-1;0;;27 league 1;1;;;;172 Verlenging c237;
+2.41;10;c242;Famalicão;pq7gt9z-2;Francisco Gomes;wens;c242;;Transfer;;c242;1;-1;0;;27 league 1;1;;;;;
+2.41;10;c242;Famalicão;phm65v4-1;Adrián Hernández;wens;c242;;Transfer;;c242;1;-1;0;;27 league 1;1;;;;172 Verlenging c242;
+2.41;10;c242;Famalicão;p166s2ir-3;Pedro Pinto;geen;c242;;;;c242;1;-1;0;;27 league 1;1;;;;;
+2.41;10;c252;Tondela;p1khzbq7-1;Manuel Ruiz;wens;c252;;Transfer;;c252;1;0;0;;27 league 1;1;;;;58 Verlenging c252;
+2.41;10;c258;Vizela;p1pewn65-1;Bernardo Mota;wens;c258;;Transfer;;c258;1;-1;0;;27 league 1;1;;;;172 Verlenging c258;
+2.41;10;c258;Vizela;pza2cy6-3;Endri Bajrami;wens;c258;;Transfer;;c258;1;-1;0;;27 league 1;1;;;;;
+2.41;10;c263;Académica;p17vzigm-7;Cédric Goossens;wens;c263;;Transfer;;c263;1;-1;0;Transfer;27 league 1;1;;;;172 Verlenging c263;

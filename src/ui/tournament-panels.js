@@ -30,21 +30,9 @@ function nationalCentre(w,country,page,fixtureRow,standingsHtml){
  }).join('');
  const standings=group<0?'':'<details><summary>Kwalificatie · groep '+(group+1-(tournament?.start||0))+'</summary>'+standingsHtml(table(w.natGroups[group],w.fixtures.filter(f=>f.type==='intl'&&f.group===group),{}))+'</details>';
  return travel+'<h3>'+esc(tournament?.title||fixtures[0]?.code||'Interlands')+'</h3><div class="actions">'+btn('nationaljob',w.coach?'Bondscoach · '+esc(name(w.coach)):'Bondscoach kiezen')+(w.coach?btn('nationals','Interlandselectie'):'')+'</div>'+selector+team+standings+
- '<div class="list">'+(fixtures.map(fixtureRow).join('')||'<p>Geen wedstrijden in dit toernooi.</p>')+'</div><details><summary>Wereldranglijst</summary>'+rows.slice(start,start+12).map(([id,v],i)=>'<div class="row"><small>'+(start+i+1)+'</small>'+crest(byId[id])+'<b class="grow">'+esc(name(id))+'</b>'+v+' '+btn('focusnation:'+id,'Volgen','tiny')+'</div>').join('')+nav+'</details><h3>Toernooien</h3>'+menu+'<details><summary>Interlandpauzes en uitstel</summary><p>Divisie 1 is vrij tijdens de interlandperiodes. Lagere divisies spelen door. Een opgeroepen speler is tijdelijk afwezig. Bij minder dan vijf inzetbare spelers of minstens drie internationals van wie twee basisspelers volgt uitstel.</p></details>';
+ '<div class="list">'+(fixtures.map(fixtureRow).join('')||'<p>Geen wedstrijden in dit toernooi.</p>')+'</div><details><summary>Wereldranglijst</summary>'+rows.slice(start,start+12).map(([id,v],i)=>'<div class="row"><small>'+(start+i+1)+'</small>'+crest(byId[id])+'<b class="grow">'+esc(name(id))+'</b>'+v+' '+btn('focusnation:'+id,'Volgen','tiny')+'</div>').join('')+nav+'</details><h3>Toernooien</h3>'+menu+'<details><summary>Interlandpauzes en uitstel</summary><p>Divisie 1 is vrij tijdens de interlandperiodes. Lagere divisies spelen door. Een opgeroepen speler is tijdelijk afwezig. Je competitieduel wordt uitgesteld als je door oproepen minder dan vijf spelers kunt inzetten, of als er minstens drie opgeroepen zijn van wie minstens twee vaste basisspelers.</p><p>De bond kijkt naar het aandeel basisplaatsen in de duels waarin een speler dit seizoen bij deze club inzetbaar was. De verwachte speeltijd telt mee als één duel. De volgorde in de selectie maakt geen verschil.</p></details>';
 }
-function archiveView(w,year,focus){
- const h=w.history.find(y=>y.year===year)||w.history[0];
- if(!h)return '<p>Het archief opent na het eerste seizoen.</p>';
- const season='<label>Seizoen<select id="archiveyear">'+options(w.history.map(x=>[String(x.year),'Seizoen '+x.year]),String(h.year))+'</select></label>';
- const clubs='<label>Club of land<select id="archiveclub">'+options(Object.keys({...w.teams,...w.elo}).map(id=>[id,name(id)]).sort((a,b)=>a[1].localeCompare(b[1],'nl')),focus)+'</select></label>';
- const matches=[];
- (h.reports||[]).forEach((f,i)=>{if([f.h,f.a].includes(focus))matches.push([f,'oldreport:'+h.year+':'+i])});
- (h.scores||[]).forEach((r,i)=>{if(r[0]===focus||r[1]===focus)matches.push([scoreRecord(r),'archscore:'+h.year+':'+i])});
- const games=matches.sort(([a],[b])=>a.day-b.day).map(([f,key])=>'<div class="row">'+crest(byId[f.h])+'<div class="grow"><b>'+esc(name(f.h))+' – '+esc(name(f.a))+'</b><small>'+esc(dateLabel(h,f.day))+' · '+esc(fixtureName(f))+'</small></div><b>'+f.sc.join('–')+'</b>'+btn(key,f.stats?'Cijfers':'Uitslag','tiny')+'</div>').join('');
- const titles=Object.entries({...Object.fromEntries(Object.entries(h.champions).map(([c,id])=>['Landskampioen '+c,id])),...h.winners});
- return season+clubs+modUiCompetitionGuide.finalRanks44(h,w.teams[focus]?.country)+'<h3>Wedstrijden · '+esc(name(focus))+'</h3><div class="list">'+(games||'<p>Geen duels voor deze ploeg vastgelegd.</p>')+'</div><details><summary>Prijswinnaars</summary>'+titles.map(([t,id])=>'<div class="row"><span class="grow">'+esc(t)+'</span>'+crest(byId[id])+esc(name(id))+'</div>').join('')+'</details>';
-}
+// include tournament-panels/jaarboek.js
 
-
-return {archiveView,nationalCentre,scoreRecord};
+return {archiveView,nationalCentre,scoreRecord,title33,final33};
 })();

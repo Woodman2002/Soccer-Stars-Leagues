@@ -206,8 +206,11 @@ def import_formation(browser, directory, source, target):
 
     def check_card(page):
         expect(page.locator('#current31')).to_have_text(title)
-        page.locator('.layouts31 summary').tap()
-        card = page.locator('#choices22 .preset21').filter(has_text=title)
+        if page.locator('.library345').count():
+            card = page.locator('#choices22 .tpl345').filter(has_text=title)
+        else:
+            page.locator('.layouts31 summary').tap()
+            card = page.locator('#choices22 .preset21').filter(has_text=title)
         expect(card).to_have_count(1)
         expect(card).to_have_attribute('data-layout', title)
         expect(card.locator('span')).to_have_text(title)

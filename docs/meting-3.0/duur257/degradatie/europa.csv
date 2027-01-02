@@ -1,0 +1,640 @@
+proef,id,club,begin,jaar,aankopen,vergelijkbaar,boven,hoogste,dag,naam,bedrag,marktwaarde
+121,c2,Ajax,3,3,1,1,0,0.745,172,Moritz Fuchs,1804000,2422000
+121,c2,Ajax,3,4,0,0,0,,,,,
+121,c2,Ajax,3,5,1,1,0,0.638,20,Elias Larsen,1244000,1949000
+121,c2,Ajax,5,5,1,1,0,0.638,20,Elias Larsen,1244000,1949000
+121,c2,Ajax,5,6,0,0,0,,,,,
+121,c2,Ajax,5,7,1,1,0,0.234,11,José Villasanti,4542000,19448000
+121,c3,AZ,5,5,0,0,0,,,,,
+121,c3,AZ,5,6,0,0,0,,,,,
+121,c3,AZ,5,7,0,0,0,,,,,
+121,c3,AZ,8,8,0,0,0,,,,,
+121,c3,AZ,8,9,1,1,0,0.929,164,Serge Sawadogo,1273000,1370000
+121,c3,AZ,8,10,5,5,0,0.863,164,Siem Vos,3721000,4313000
+121,c4,FC Twente,2,2,3,3,1,1.039,164,Salvatore Ferrara,534000,514000
+121,c4,FC Twente,2,3,2,2,0,0.889,164,Lander Pauwels,822000,925000
+121,c4,FC Twente,2,4,0,0,0,,,,,
+121,c7,sc Heerenveen,2,2,2,2,0,0.836,0,Marco Esposito,1268000,1517000
+121,c7,sc Heerenveen,2,3,0,0,0,,,,,
+121,c7,sc Heerenveen,2,4,1,1,0,0.424,26,Wilfried Lambert,746000,1761000
+121,c7,sc Heerenveen,4,4,1,1,0,0.424,26,Wilfried Lambert,746000,1761000
+121,c7,sc Heerenveen,4,5,2,2,1,1.168,164,Javain Campbell,3893000,3332000
+121,c7,sc Heerenveen,4,6,0,0,0,,,,,
+121,c10,FC Groningen,3,3,1,1,0,0.825,164,Niklas Wagner,993000,1203000
+121,c10,FC Groningen,3,4,2,2,0,0.821,164,Stefan Dimitrievski,822000,1001000
+121,c10,FC Groningen,3,5,2,2,0,0.745,164,Romain Wouters,228000,306000
+121,c13,Heracles Almelo,4,4,1,1,0,0.762,166,Cameron Smith,2221000,2913000
+121,c13,Heracles Almelo,4,5,2,2,1,1.139,164,Facundo Olivera,1861000,1634000
+121,c13,Heracles Almelo,4,6,1,1,0,0.87,10,Adrián Serrano,1975000,2270000
+121,c13,Heracles Almelo,6,6,1,1,0,0.87,10,Adrián Serrano,1975000,2270000
+121,c13,Heracles Almelo,6,7,3,3,0,0.632,164,Filip Marković,684000,1083000
+121,c13,Heracles Almelo,6,8,0,0,0,,,,,
+121,c35,Manchester City,4,4,2,2,1,1.59,1,Ángelo Arboleda,34768000,21869000
+121,c35,Manchester City,4,5,1,1,1,1.204,4,Arijan Velkovski,34747000,28870000
+121,c35,Manchester City,4,6,2,2,0,0.789,171,Filip Kamiński,42846000,54319000
+121,c36,Liverpool,5,5,1,1,0,0.936,166,Matías Pérez,19174000,20484000
+121,c36,Liverpool,5,6,1,1,0,0.87,15,Gabriele Coppola,5530000,6356000
+121,c36,Liverpool,5,7,3,3,2,1.288,166,Hu Lin,20356000,15803000
+121,c38,Aston Villa,4,4,0,0,0,,,,,
+121,c38,Aston Villa,4,5,2,2,0,0.82,10,Morgan Wood,52218000,63651000
+121,c38,Aston Villa,4,6,3,3,1,1.076,10,Mikel Serrano,25815000,24001000
+121,c38,Aston Villa,7,7,0,0,0,,,,,
+121,c38,Aston Villa,7,8,2,2,2,1.124,164,Tim Weber,12175000,10834000
+121,c38,Aston Villa,7,9,0,0,0,,,,,
+121,c40,Tottenham,3,3,3,3,1,1.134,3,Connor Smith,5522000,4870000
+121,c40,Tottenham,3,4,1,1,0,0.851,2,Nicolò Bianchi,16899000,19853000
+121,c40,Tottenham,3,5,4,4,1,1.11,26,Archie Murray,13312000,11993000
+121,c41,Newcastle United,5,5,3,3,2,1.281,18,Carlos Gómez,17204000,13428000
+121,c41,Newcastle United,5,6,2,2,0,0.819,164,Ao Shimizu,303000,370000
+121,c41,Newcastle United,5,7,2,2,0,0.988,164,Kevin Bianchi,18288000,18512000
+121,c42,Brighton,3,3,1,1,0,0.706,166,Johan Advíncula,3838000,5434000
+121,c42,Brighton,3,4,0,0,0,,,,,
+121,c42,Brighton,3,5,2,2,1,1.116,164,Karim Kharbouch,5404000,4843000
+121,c46,Crystal Palace,6,6,3,3,2,1.412,20,Nathan Legrand,29603000,20968000
+121,c46,Crystal Palace,6,7,4,4,4,2.094,5,Julian Weber,40854000,19508000
+121,c46,Crystal Palace,6,8,7,7,5,1.86,10,Unai Oyarzabal,38042000,20449000
+121,c46,Crystal Palace,8,8,7,7,5,1.86,10,Unai Oyarzabal,38042000,20449000
+121,c46,Crystal Palace,8,9,1,1,0,0.534,26,David Navarro,593000,1111000
+121,c46,Crystal Palace,8,10,2,2,2,1.526,8,Bruno Cardoso,13961000,9150000
+121,c47,Nottingham Forest,3,3,1,1,0,0.921,12,Yuto Kimura,8321000,9031000
+121,c47,Nottingham Forest,3,4,2,2,0,0.407,172,Louis François,1270000,3123000
+121,c47,Nottingham Forest,3,5,2,2,1,1.095,25,Álvaro Suárez,18509000,16902000
+121,c48,Leeds United,5,5,1,1,0,0.392,172,Ryan Thompson,1280000,3267000
+121,c48,Leeds United,5,6,1,1,0,0.907,164,Sofiane Touati,4796000,5288000
+121,c48,Leeds United,5,7,1,1,0,0.616,0,Morgan Stevens,3961000,6425000
+121,c55,Burnley,4,4,2,2,0,0.787,24,Ben Wood,735000,934000
+121,c55,Burnley,4,5,0,0,0,,,,,
+121,c55,Burnley,4,6,2,2,0,0.816,2,Nico Friedrich,6411000,7861000
+121,c55,Burnley,7,7,1,1,0,0.898,1,Moussa Simon,2399000,2672000
+121,c55,Burnley,7,8,1,1,0,0.376,164,Thibaut Wouters,432000,1150000
+121,c55,Burnley,7,9,2,2,0,0.985,6,Charlie Williams,4428000,4496000
+121,c70,Bayer Leverkusen,3,3,3,3,0,0.879,21,Simone Esposito,3546000,4033000
+121,c70,Bayer Leverkusen,3,4,1,1,0,0.995,167,Mathias Dupont,11496000,11551000
+121,c70,Bayer Leverkusen,3,5,2,2,0,0.869,11,Arthur Willems,8747000,10061000
+121,c70,Bayer Leverkusen,6,6,2,2,0,0.878,26,Barış Şimşek,9663000,11011000
+121,c70,Bayer Leverkusen,6,7,0,0,0,,,,,
+121,c70,Bayer Leverkusen,6,8,1,1,0,0.648,164,Alfie Jones,12618000,19459000
+121,c71,RB Leipzig,8,8,0,0,0,,,,,
+121,c71,RB Leipzig,8,9,3,3,0,0.918,7,Matthias Wagner,13055000,14228000
+121,c71,RB Leipzig,8,10,3,3,1,1.022,6,Dominik Seidel,13478000,13194000
+121,c72,VfB Stuttgart,2,2,1,1,1,1.067,21,Alessandro Esposito,6291000,5898000
+121,c72,VfB Stuttgart,2,3,3,3,0,0.932,12,Facundo De León,11618000,12462000
+121,c72,VfB Stuttgart,2,4,1,1,0,0.753,20,Rodrigo Oyarzabal,13568000,18023000
+121,c72,VfB Stuttgart,5,5,1,1,1,1.025,2,Raúl Peña,6905000,6734000
+121,c72,VfB Stuttgart,5,6,1,1,0,0.511,4,Josh Fletcher,6898000,13494000
+121,c72,VfB Stuttgart,5,7,3,3,2,1.108,26,Bartosz Adamczyk,1125000,1015000
+121,c76,Werder Bremen,5,5,1,1,0,0.666,172,Dafydd Lewis,2870000,4310000
+121,c76,Werder Bremen,5,6,0,0,0,,,,,
+121,c76,Werder Bremen,5,7,1,1,0,0.948,4,Pedro Iglesias,1209000,1275000
+121,c77,Mainz 05,2,2,0,0,0,,,,,
+121,c77,Mainz 05,2,3,1,1,0,0.996,164,Ahn Hyun-woo,3827000,3842000
+121,c77,Mainz 05,2,4,2,2,0,0.894,4,Vincent Traoré,11055000,12364000
+121,c80,Wolfsburg,6,6,0,0,0,,,,,
+121,c80,Wolfsburg,6,7,1,1,0,0.768,4,Diego Gutiérrez,4161000,5415000
+121,c80,Wolfsburg,6,8,1,1,0,0.664,3,Barış Şimşek,5588000,8421000
+121,c81,Union Berlin,3,3,4,4,0,0.994,172,Rodrigo Molina,3674000,3696000
+121,c81,Union Berlin,3,4,1,1,0,0.777,164,Ren Matsumoto,358000,461000
+121,c81,Union Berlin,3,5,1,1,0,0.762,164,Thomas Vos,2033000,2667000
+121,c82,1. FC Köln,8,8,1,1,0,0.954,166,Arthur Silva,2250000,2359000
+121,c82,1. FC Köln,8,9,2,2,0,0.873,166,Marcus Turner,4735000,5426000
+121,c82,1. FC Köln,8,10,2,2,1,1.123,164,Luke Evans,5484000,4883000
+121,c93,Darmstadt,4,4,1,1,0,0.74,165,Francesco D'Angelo,1528000,2064000
+121,c93,Darmstadt,4,5,2,2,0,0.757,164,Alex Asante,1948000,2574000
+121,c93,Darmstadt,4,6,0,0,0,,,,,
+121,c103,Real Madrid,3,3,1,1,0,0.877,19,Jarell Cooper,11517000,13129000
+121,c103,Real Madrid,3,4,2,2,1,1.005,169,Vincent Traoré,14152000,14078000
+121,c103,Real Madrid,3,5,1,1,1,1.006,170,Bilal Rekik,39469000,39245000
+121,c104,Atlético Madrid,2,2,0,0,0,,,,,
+121,c104,Atlético Madrid,2,3,1,1,0,0.474,172,Raphael Nwabali,38129000,80523000
+121,c104,Atlético Madrid,2,4,1,1,0,0.535,164,Giovanni Rizzo,7218000,13495000
+121,c105,Real Betis,2,2,1,1,0,0.174,2,Harvey Dawson,1940000,11178000
+121,c105,Real Betis,2,3,3,3,0,0.301,22,Sun Chen,782000,2596000
+121,c105,Real Betis,2,4,2,2,0,0.22,11,Gabriele Esposito,4512000,20544000
+121,c105,Real Betis,4,4,2,2,0,0.22,11,Gabriele Esposito,4512000,20544000
+121,c105,Real Betis,4,5,2,2,0,0.806,10,Nico Müller,16048000,19899000
+121,c105,Real Betis,4,6,2,2,1,1.251,164,Alfie Cole,25290000,20211000
+121,c105,Real Betis,6,6,2,2,1,1.251,164,Alfie Cole,25290000,20211000
+121,c105,Real Betis,6,7,2,2,0,0.894,164,Ibrahim Durand,2366000,2648000
+121,c105,Real Betis,6,8,2,2,2,1.538,172,Nathan Legrand,37399000,24318000
+121,c106,Villarreal,8,8,0,0,0,,,,,
+121,c106,Villarreal,8,9,1,1,0,0.259,0,Ben Baker,1210000,4677000
+121,c106,Villarreal,8,10,3,3,2,2.119,24,Jorge Cortés,25676000,12119000
+121,c107,Athletic Bilbao,5,5,3,3,0,0.989,4,Javain Campbell,3199000,3235000
+121,c107,Athletic Bilbao,5,6,3,3,0,0.97,4,Luca Wagner,4156000,4285000
+121,c107,Athletic Bilbao,5,7,3,3,1,1.281,15,Dafydd Lewis,4978000,3885000
+121,c108,Real Sociedad,3,3,4,4,1,1.346,25,Gustavo Oliveira,20271000,15062000
+121,c108,Real Sociedad,3,4,2,2,0,0.705,23,Gonzalo Hurtado,17452000,24748000
+121,c108,Real Sociedad,3,5,1,1,0,0.73,5,Tommaso Rizzo,127000,174000
+121,c108,Real Sociedad,6,6,1,1,0,0.943,1,Seppe Michiels,11845000,12555000
+121,c108,Real Sociedad,6,7,2,2,0,0.791,164,Ben Jackson,1900000,2401000
+121,c108,Real Sociedad,6,8,0,0,0,,,,,
+121,c109,Valencia,4,4,0,0,0,,,,,
+121,c109,Valencia,4,5,2,2,0,0.797,11,Stefano Bianco,19260000,24163000
+121,c109,Valencia,4,6,2,2,1,1.234,7,Rory Kennedy,18177000,14732000
+121,c109,Valencia,7,7,0,0,0,,,,,
+121,c109,Valencia,7,8,2,2,1,1.332,170,Rubén Castro,46355000,34803000
+121,c109,Valencia,7,9,1,1,0,0.229,15,Luca Wagner,929000,4052000
+121,c114,Osasuna,5,5,2,2,0,0.901,164,Arthur Willems,8216000,9114000
+121,c114,Osasuna,5,6,1,1,0,0.819,164,Sofiane Akhomach,952000,1162000
+121,c114,Osasuna,5,7,1,1,0,0.93,164,Vincent Traoré,10571000,11372000
+121,c114,Osasuna,8,8,3,3,0,0.878,5,Raúl Iglesias,1129000,1286000
+121,c114,Osasuna,8,9,2,2,0,0.841,169,Simone Esposito,2593000,3082000
+121,c114,Osasuna,8,10,1,1,0,0.706,26,Josh Robinson,15973000,22626000
+121,c130,Valladolid,2,2,4,4,1,1.035,169,Philipp Hofmann,1141000,1102000
+121,c130,Valladolid,2,3,0,0,0,,,,,
+121,c130,Valladolid,2,4,0,0,0,,,,,
+121,c136,Inter,8,8,5,5,0,0.919,164,Diego Cruz,10289000,11196000
+121,c136,Inter,8,9,5,5,1,1.061,25,Calum Reid,6364000,5997000
+121,c136,Inter,8,10,1,1,0,0.877,168,Óscar Enciso,8389000,9567000
+121,c137,Roma,4,4,2,2,2,1.484,166,Adrián Serrano,18090000,12192000
+121,c137,Roma,4,5,5,5,2,1.05,15,Simone Esposito,3876000,3692000
+121,c137,Roma,4,6,2,2,1,1.085,26,Aleix Herrera,13159000,12128000
+121,c137,Roma,6,6,2,2,1,1.085,26,Aleix Herrera,13159000,12128000
+121,c137,Roma,6,7,4,4,2,1.223,168,Martín Pereira,23809000,19463000
+121,c137,Roma,6,8,2,2,0,0.985,16,Jesús Campbell,24146000,24526000
+121,c138,AC Milan,3,3,4,4,0,0.808,14,Ciaron Ballard,298000,369000
+121,c138,AC Milan,3,4,0,0,0,,,,,
+121,c138,AC Milan,3,5,1,1,1,1.674,164,Magnus Karlsen,45792000,27351000
+121,c139,Juventus,5,5,1,1,0,0.774,164,Nicolai Petersen,15615000,20165000
+121,c139,Juventus,5,6,2,2,1,1.06,164,Martín Rubio,4517000,4262000
+121,c139,Juventus,5,7,9,9,3,1.448,3,George Lloyd,15253000,10536000
+121,c140,Napoli,3,3,1,1,0,0.479,2,Rodrigo Oyarzabal,7437000,15539000
+121,c140,Napoli,3,4,1,1,1,1.163,164,Luiz Ribeiro,26070000,22421000
+121,c140,Napoli,3,5,0,0,0,,,,,
+121,c142,Lazio,7,7,1,1,1,1.296,23,Irakli Gelashvili,22088000,17042000
+121,c142,Lazio,7,8,1,1,0,0.262,6,Owen Thomas,9903000,37826000
+121,c142,Lazio,7,9,4,4,2,1.185,9,Matthias Maier,12671000,10690000
+121,c144,Bologna,2,2,0,0,0,,,,,
+121,c144,Bologna,2,3,2,2,0,0.994,164,Bright Bello,4230000,4257000
+121,c144,Bologna,2,4,3,3,0,0.786,168,Ola Mensah,7186000,9141000
+121,c144,Bologna,6,6,3,3,0,0.898,164,Christ Niakaté,7296000,8127000
+121,c144,Bologna,6,7,0,0,0,,,,,
+121,c144,Bologna,6,8,3,3,0,0.853,16,Jamie Shaw,1099000,1288000
+121,c149,Cagliari,5,5,0,0,0,,,,,
+121,c149,Cagliari,5,6,1,1,0,0.728,164,Théo Mathieu,2251000,3090000
+121,c149,Cagliari,5,7,1,1,0,0.785,2,Carlos Santos,3215000,4095000
+121,c149,Cagliari,7,7,1,1,0,0.785,2,Carlos Santos,3215000,4095000
+121,c149,Cagliari,7,8,0,0,0,,,,,
+121,c149,Cagliari,7,9,2,2,1,1.181,164,Antoine Petit,1284000,1087000
+121,c170,Paris Saint-Germain,3,3,0,0,0,,,,,
+121,c170,Paris Saint-Germain,3,4,1,1,0,0.995,23,Serge Camara,19519000,19619000
+121,c170,Paris Saint-Germain,3,5,3,3,0,0.809,19,Ianis Gheorghe,9104000,11258000
+121,c171,Marseille,5,5,0,0,0,,,,,
+121,c171,Marseille,5,6,2,2,1,1.989,21,Kobbie Davies,46012000,23135000
+121,c171,Marseille,5,7,0,0,0,,,,,
+121,c173,Lyon,3,3,2,2,0,0.785,164,Jarell Ward,8191000,10438000
+121,c173,Lyon,3,4,1,1,0,0.611,25,Frederik Poulsen,3470000,5675000
+121,c173,Lyon,3,5,5,5,2,1.023,171,Sebastián Correa,30533000,29857000
+121,c174,Lille,2,2,2,2,0,0.653,21,Khvicha Lobjanidze,1409000,2159000
+121,c174,Lille,2,3,5,5,0,0.854,12,Junya Ito,7982000,9350000
+121,c174,Lille,2,4,1,1,0,0.448,164,Aurélien Rousseau,800000,1787000
+121,c177,Strasbourg,7,7,1,1,0,0.739,25,Malick Graf,442000,598000
+121,c177,Strasbourg,7,8,1,1,0,0.449,8,Federico Colombo,2121000,4724000
+121,c177,Strasbourg,7,9,0,0,0,,,,,
+121,c178,Brest,5,5,1,1,0,0.41,0,Nacho Molina,446000,1089000
+121,c178,Brest,5,6,3,3,1,1.116,164,Karim Benjelloun,704000,631000
+121,c178,Brest,5,7,0,0,0,,,,,
+121,c179,Nice,8,8,0,0,0,,,,,
+121,c179,Nice,8,9,0,0,0,,,,,
+121,c179,Nice,8,10,0,0,0,,,,,
+121,c180,Toulouse,2,2,2,2,0,0.857,2,Eric Diakité,2230000,2603000
+121,c180,Toulouse,2,3,1,1,0,0.56,6,Craig Kerr,2789000,4981000
+121,c180,Toulouse,2,4,1,1,0,0.758,26,Lars Brouwer,3615000,4769000
+121,c180,Toulouse,6,6,1,1,1,1.118,164,Kai Koch,7216000,6455000
+121,c180,Toulouse,6,7,1,1,0,0.757,16,Fernando Hernández,8479000,11198000
+121,c180,Toulouse,6,8,0,0,0,,,,,
+121,c181,Paris FC,6,6,1,1,0,0.898,164,Wilfred Opoku,2978000,3315000
+121,c181,Paris FC,6,7,1,1,0,0.287,4,Josh Marsh,1930000,6720000
+121,c181,Paris FC,6,8,1,1,0,0.432,164,Martim Mendes,117000,271000
+121,c184,Reims,4,4,1,1,0,0.142,0,Harvey Barnes,292000,2062000
+121,c184,Reims,4,5,1,1,0,0.683,2,Elias Van Damme,2987000,4375000
+121,c184,Reims,4,6,3,3,0,0.906,0,Bryan Konan,2160000,2384000
+121,c186,Troyes,2,2,3,3,2,1.165,164,Wesley Mathieu,982000,843000
+121,c186,Troyes,2,3,2,2,1,1.073,4,Duarte Ferreira,1165000,1086000
+121,c186,Troyes,2,4,2,2,0,0.363,164,Leon Schröder,706000,1947000
+121,c204,Union SG,3,3,0,0,0,,,,,
+121,c204,Union SG,3,4,0,0,0,,,,,
+121,c204,Union SG,3,5,0,0,0,,,,,
+121,c206,Anderlecht,3,3,1,1,0,0.85,166,Reo Yamada,4131000,4858000
+121,c206,Anderlecht,3,4,0,0,0,,,,,
+121,c206,Anderlecht,3,5,1,1,0,0.658,26,Zakaria Mathlouthi,1330000,2022000
+121,c208,Gent,4,4,2,2,0,0.894,20,Ryan Hall,2814000,3147000
+121,c208,Gent,4,5,1,1,1,1.004,164,Niklas Wolf,1575000,1569000
+121,c208,Gent,4,6,4,4,1,1.161,3,Óscar Vega,2233000,1923000
+121,c209,Charleroi,2,2,2,2,0,0.82,164,Riechedly Pieternella,2549000,3107000
+121,c209,Charleroi,2,3,0,0,0,,,,,
+121,c209,Charleroi,2,4,2,2,0,0.76,2,Hamza Boudjema,1370000,1802000
+121,c209,Charleroi,6,6,1,1,0,0.682,164,Nicolas Konan,2830000,4150000
+121,c209,Charleroi,6,7,1,1,0,0.937,164,Ren Matsumoto,384000,410000
+121,c209,Charleroi,6,8,1,1,0,0.691,164,Daniel Toal,1453000,2104000
+121,c209,Charleroi,8,8,1,1,0,0.691,164,Daniel Toal,1453000,2104000
+121,c209,Charleroi,8,9,3,3,1,1.003,167,Bryan Kalulu,8060000,8034000
+121,c209,Charleroi,8,10,1,1,0,0.628,1,Kai Koch,3200000,5095000
+121,c210,Sint-Truiden,2,2,1,1,1,1.091,170,Berat Dervishi,2238000,2052000
+121,c210,Sint-Truiden,2,3,1,1,1,1.525,164,Rubén Cano,1235000,810000
+121,c210,Sint-Truiden,2,4,3,3,0,0.943,23,Cédric Wouters,1308000,1387000
+121,c211,Antwerp,8,8,2,2,0,0.872,164,Raphaël Fournier,82000,94000
+121,c211,Antwerp,8,9,2,2,0,0.853,0,Mattéo Blanc,1443000,1691000
+121,c211,Antwerp,8,10,1,1,0,0.846,1,Carlos Muñoz,374000,442000
+121,c212,Standard,4,4,0,0,0,,,,,
+121,c212,Standard,4,5,1,1,0,0.686,2,Saud Al-Dhaheri,1845000,2691000
+121,c212,Standard,4,6,1,1,0,0.356,8,Warren Perrin,382000,1072000
+121,c218,Beveren,3,3,0,0,0,,,,,
+121,c218,Beveren,3,4,2,2,0,0.501,168,Aitor Prieto,1543000,3079000
+121,c218,Beveren,3,5,0,0,0,,,,,
+121,c218,Beveren,5,5,0,0,0,,,,,
+121,c218,Beveren,5,6,0,0,0,,,,,
+121,c218,Beveren,5,7,0,0,0,,,,,
+121,c223,Dender,7,7,1,1,0,0.857,164,Diego Guerrero,2588000,3019000
+121,c223,Dender,7,8,0,0,0,,,,,
+121,c223,Dender,7,9,0,0,0,,,,,
+121,c238,Benfica,5,5,1,1,0,0.785,26,Aleix Herrera,9458000,12041000
+121,c238,Benfica,5,6,1,1,0,0.88,164,Simone Rinaldi,11168000,12692000
+121,c238,Benfica,5,7,0,0,0,,,,,
+121,c238,Benfica,8,8,3,3,0,0.849,3,Hugo Sanz,3239000,3815000
+121,c238,Benfica,8,9,2,2,0,0.641,16,Callum Murray,5669000,8841000
+121,c238,Benfica,8,10,0,0,0,,,,,
+121,c240,Porto,3,3,2,2,0,0.864,166,Aaron Evans,7252000,8393000
+121,c240,Porto,3,4,1,1,0,0.737,2,Martín Rubio,3522000,4777000
+121,c240,Porto,3,5,0,0,0,,,,,
+121,c240,Porto,8,8,2,2,0,0.604,26,Martín Rubio,2393000,3960000
+121,c240,Porto,8,9,1,1,0,0.665,22,Shamar Cephas,2743000,4123000
+121,c240,Porto,8,10,2,2,0,0.923,15,Bradley Diallo,19785000,21446000
+121,c241,Braga,2,2,1,1,0,0.683,26,Tihomir Velkovski,5447000,7977000
+121,c241,Braga,2,3,4,4,1,1.271,164,Fábio Oliveira,9911000,7798000
+121,c241,Braga,2,4,1,1,0,0.684,168,Gonzalo Molina,1933000,2826000
+121,c242,Famalicão,3,3,0,0,0,,,,,
+121,c242,Famalicão,3,4,1,1,0,0.342,164,Lukas Fischer,329000,962000
+121,c242,Famalicão,3,5,0,0,0,,,,,
+121,c244,Gil Vicente,4,4,2,2,0,0.696,6,Kobe Coppens,2157000,3100000
+121,c244,Gil Vicente,4,5,1,1,0,0.642,164,Tiago Correia,2572000,4005000
+121,c244,Gil Vicente,4,6,0,0,0,,,,,
+121,c244,Gil Vicente,7,7,1,1,0,0.817,171,Jesús Jiménez,2248000,2751000
+121,c244,Gil Vicente,7,8,3,3,0,0.8,9,Paddy Hume,200000,250000
+121,c244,Gil Vicente,7,9,1,1,0,0.892,22,Tom Koné,659000,739000
+121,c245,Santa Clara,5,5,3,3,0,0.72,1,Adam Aouar,426000,592000
+121,c245,Santa Clara,5,6,0,0,0,,,,,
+121,c245,Santa Clara,5,7,0,0,0,,,,,
+121,c245,Santa Clara,7,7,0,0,0,,,,,
+121,c245,Santa Clara,7,8,0,0,0,,,,,
+121,c245,Santa Clara,7,9,0,0,0,,,,,
+121,c247,Arouca,4,4,0,0,0,,,,,
+121,c247,Arouca,4,5,3,3,0,0.802,2,Martim Mendes,207000,258000
+121,c247,Arouca,4,6,1,1,0,0.641,164,Cédric Goossens,132000,206000
+121,c247,Arouca,7,7,0,0,0,,,,,
+121,c247,Arouca,7,8,5,5,0,0.993,164,Malick Hofmann,734000,739000
+121,c247,Arouca,7,9,0,0,0,,,,,
+121,c249,Estoril,6,6,0,0,0,,,,,
+121,c249,Estoril,6,7,0,0,0,,,,,
+121,c249,Estoril,6,8,0,0,0,,,,,
+121,c250,Casa Pia,5,5,0,0,0,,,,,
+121,c250,Casa Pia,5,6,2,2,0,0.759,2,Endri Bajrami,1946000,2564000
+121,c250,Casa Pia,5,7,0,0,0,,,,,
+121,c250,Casa Pia,8,8,1,1,0,0.899,6,Malick Graf,611000,680000
+121,c250,Casa Pia,8,9,2,2,1,1.218,164,Orlando Davis,576000,473000
+121,c250,Casa Pia,8,10,3,3,0,0.874,10,Tom Roberts,2449000,2803000
+257,c0,PSV,8,8,0,0,0,,,,,
+257,c0,PSV,8,9,1,1,1,1.189,164,Jayson Kavanagh,5532000,4652000
+257,c0,PSV,8,10,0,0,0,,,,,
+257,c2,Ajax,3,3,1,1,0,0.761,164,Ibrahima Mendy,4865000,6396000
+257,c2,Ajax,3,4,1,1,0,0.61,164,Jalen Jackson,4046000,6632000
+257,c2,Ajax,3,5,0,0,0,,,,,
+257,c2,Ajax,6,6,0,0,0,,,,,
+257,c2,Ajax,6,7,3,3,1,1.068,164,Bryan Tuanzebe,4994000,4676000
+257,c2,Ajax,6,8,1,1,0,0.513,164,Bryan Gomis,243000,474000
+257,c3,AZ,3,3,1,1,0,0.745,14,Siebe Mertens,1156000,1551000
+257,c3,AZ,3,4,1,1,0,0.787,26,Luka Herceg,2641000,3357000
+257,c3,AZ,3,5,1,1,1,1.103,169,Kerem Erdoğan,5975000,5416000
+257,c4,FC Twente,2,2,1,1,0,0.845,164,Robbe Laurent,375000,444000
+257,c4,FC Twente,2,3,2,2,0,0.896,164,Brenden Freeman,2501000,2792000
+257,c4,FC Twente,2,4,0,0,0,,,,,
+257,c5,N.E.C.,2,2,1,1,0,0.238,13,Karol Majewski,929000,3910000
+257,c5,N.E.C.,2,3,2,2,0,0.492,26,Tim Weber,633000,1287000
+257,c5,N.E.C.,2,4,0,0,0,,,,,
+257,c5,N.E.C.,5,5,2,2,0,0.77,0,Tobias Haas,1736000,2254000
+257,c5,N.E.C.,5,6,0,0,0,,,,,
+257,c5,N.E.C.,5,7,0,0,0,,,,,
+257,c6,FC Utrecht,7,7,0,0,0,,,,,
+257,c6,FC Utrecht,7,8,0,0,0,,,,,
+257,c6,FC Utrecht,7,9,2,2,0,0.415,10,Fernando Delgado,872000,2100000
+257,c7,sc Heerenveen,6,6,1,1,0,0.207,164,Danley Etienne,611000,2948000
+257,c7,sc Heerenveen,6,7,0,0,0,,,,,
+257,c7,sc Heerenveen,6,8,0,0,0,,,,,
+257,c8,Go Ahead Eagles,7,7,0,0,0,,,,,
+257,c8,Go Ahead Eagles,7,8,1,1,1,1.402,164,Sem Hoekstra,2438000,1739000
+257,c8,Go Ahead Eagles,7,9,0,0,0,,,,,
+257,c11,Fortuna Sittard,4,4,1,1,1,1.181,172,Ibrahima Kakuta,1470000,1245000
+257,c11,Fortuna Sittard,4,5,2,2,0,0.734,3,Luke Harris,661000,900000
+257,c11,Fortuna Sittard,4,6,0,0,0,,,,,
+257,c15,SC Cambuur,3,3,2,2,0,0.842,172,Clément Robert,2403000,2854000
+257,c15,SC Cambuur,3,4,0,0,0,,,,,
+257,c15,SC Cambuur,3,5,0,0,0,,,,,
+257,c23,Roda JC Kerkrade,8,8,1,1,0,0.674,7,Sékou Bissouma,1391000,2063000
+257,c23,Roda JC Kerkrade,8,9,0,0,0,,,,,
+257,c23,Roda JC Kerkrade,8,10,1,1,0,0.319,164,Théo André,248000,777000
+257,c29,FC Dordrecht,2,2,0,0,0,,,,,
+257,c29,FC Dordrecht,2,3,1,1,1,1.962,11,Nabil Bennani,2256000,1150000
+257,c29,FC Dordrecht,2,4,1,1,0,0.71,8,Bryan Kanté,726000,1023000
+257,c36,Liverpool,3,3,3,3,0,0.671,1,Reece King,35020000,52191000
+257,c36,Liverpool,3,4,0,0,0,,,,,
+257,c36,Liverpool,3,5,1,1,0,0.388,164,Teun Koster,868000,2237000
+257,c36,Liverpool,5,5,1,1,0,0.388,164,Teun Koster,868000,2237000
+257,c36,Liverpool,5,6,0,0,0,,,,,
+257,c36,Liverpool,5,7,2,2,0,0.875,5,Callum Mills,18052000,20638000
+257,c36,Liverpool,7,7,2,2,0,0.875,5,Callum Mills,18052000,20638000
+257,c36,Liverpool,7,8,2,2,1,1.364,22,Jesús Campbell,35627000,26114000
+257,c36,Liverpool,7,9,2,2,0,0.977,26,Aitor Alonso,24730000,25302000
+257,c38,Aston Villa,4,4,2,2,1,1.263,164,Ole Hagen,37296000,29535000
+257,c38,Aston Villa,4,5,5,5,1,1.034,13,Kenan Kara,31680000,30638000
+257,c38,Aston Villa,4,6,1,1,0,0.557,1,Martín Castillo,7054000,12656000
+257,c38,Aston Villa,6,6,1,1,0,0.557,1,Martín Castillo,7054000,12656000
+257,c38,Aston Villa,6,7,0,0,0,,,,,
+257,c38,Aston Villa,6,8,1,1,0,0.771,164,Raúl González,17486000,22687000
+257,c41,Newcastle United,7,7,1,1,0,0.58,164,Ioan Jones,8646000,14916000
+257,c41,Newcastle United,7,8,2,2,0,0.853,170,Álvaro Moreno,21915000,25704000
+257,c41,Newcastle United,7,9,4,4,0,0.412,5,Juan Pablo Aguilera,7942000,19257000
+257,c46,Crystal Palace,4,4,2,2,0,0.421,24,Tygo de Groot,7259000,17254000
+257,c46,Crystal Palace,4,5,0,0,0,,,,,
+257,c46,Crystal Palace,4,6,1,1,0,0.988,164,Sandro Ferrari,61781000,62518000
+257,c47,Nottingham Forest,3,3,0,0,0,,,,,
+257,c47,Nottingham Forest,3,4,2,2,0,1.0,164,Stijn Vos,7651000,7654000
+257,c47,Nottingham Forest,3,5,0,0,0,,,,,
+257,c48,Leeds United,3,3,0,0,0,,,,,
+257,c48,Leeds United,3,4,6,6,1,1.054,164,Rodrigo Molina,3631000,3444000
+257,c48,Leeds United,3,5,4,4,2,1.697,166,Freddie Clarke,37569000,22135000
+257,c48,Leeds United,8,8,1,1,0,0.277,0,Raphaël David,998000,3604000
+257,c48,Leeds United,8,9,1,1,0,0.496,1,Andreas Knudsen,8646000,17434000
+257,c48,Leeds United,8,10,2,2,0,0.353,164,Thibaut De Smet,1079000,3053000
+257,c55,Burnley,6,6,0,0,0,,,,,
+257,c55,Burnley,6,7,3,3,0,0.827,164,Marco Werner,1167000,1411000
+257,c55,Burnley,6,8,1,1,0,0.506,164,Ben Baker,2205000,4360000
+257,c64,Derby County,2,2,2,2,1,1.111,164,Maximilian Hofmann,572000,515000
+257,c64,Derby County,2,3,5,5,2,1.112,164,Julien Hendrickx,1081000,972000
+257,c64,Derby County,2,4,0,0,0,,,,,
+257,c68,Bayern München,4,4,1,1,0,0.508,19,Kevin Hurtado,23814000,46909000
+257,c68,Bayern München,4,5,0,0,0,,,,,
+257,c68,Bayern München,4,6,3,3,1,2.044,23,Yassine Tazi,26008000,12721000
+257,c68,Bayern München,6,6,3,3,1,2.044,23,Yassine Tazi,26008000,12721000
+257,c68,Bayern München,6,7,0,0,0,,,,,
+257,c68,Bayern München,6,8,0,0,0,,,,,
+257,c69,Borussia Dortmund,2,2,0,0,0,,,,,
+257,c69,Borussia Dortmund,2,3,2,2,1,1.044,165,Stefano Bianco,26894000,25750000
+257,c69,Borussia Dortmund,2,4,3,3,0,0.966,22,Andrea Bianco,8773000,9079000
+257,c70,Bayer Leverkusen,2,2,1,1,0,0.992,4,Mattéo Garnier,9939000,10020000
+257,c70,Bayer Leverkusen,2,3,1,1,0,0.173,1,Gabriele Esposito,3564000,20600000
+257,c70,Bayer Leverkusen,2,4,0,0,0,,,,,
+257,c71,RB Leipzig,4,4,2,2,0,0.859,164,Álvaro Suárez,13131000,15291000
+257,c71,RB Leipzig,4,5,0,0,0,,,,,
+257,c71,RB Leipzig,4,6,2,2,0,0.902,18,David Cano,15109000,16755000
+257,c71,RB Leipzig,7,7,0,0,0,,,,,
+257,c71,RB Leipzig,7,8,4,4,1,1.425,6,Lamine Traoré,13299000,9331000
+257,c71,RB Leipzig,7,9,5,5,1,1.037,25,Dominik Seidel,15568000,15010000
+257,c72,VfB Stuttgart,7,7,2,2,0,0.5,26,Andrea Bianco,3111000,6221000
+257,c72,VfB Stuttgart,7,8,2,2,1,1.028,164,Caio Militão,6626000,6448000
+257,c72,VfB Stuttgart,7,9,1,1,1,1.206,164,Íñigo Blanco,12137000,10068000
+257,c73,Freiburg,8,8,9,9,3,1.505,9,Junior Kouyaté,7754000,5151000
+257,c73,Freiburg,8,9,1,1,0,0.681,164,Malo Martin,4281000,6284000
+257,c73,Freiburg,8,10,0,0,0,,,,,
+257,c74,Eintracht Frankfurt,6,6,1,1,0,0.403,0,Désiré Dupont,696000,1729000
+257,c74,Eintracht Frankfurt,6,7,1,1,0,0.844,17,Sebastian Brandt,9202000,10906000
+257,c74,Eintracht Frankfurt,6,8,3,3,0,0.886,26,Lucas Brouwer,8330000,9400000
+257,c75,Hoffenheim,6,6,1,1,0,0.351,164,Dirk Hoekstra,707000,2014000
+257,c75,Hoffenheim,6,7,0,0,0,,,,,
+257,c75,Hoffenheim,6,8,3,3,0,0.338,164,Jonas Johansen,3125000,9253000
+257,c76,Werder Bremen,2,2,2,2,0,0.889,164,Moussa Richard,297000,334000
+257,c76,Werder Bremen,2,3,2,2,0,0.807,164,Jamie Jackson,8908000,11037000
+257,c76,Werder Bremen,2,4,3,3,1,1.329,164,Daizen Kobayashi,9191000,6916000
+257,c77,Mainz 05,3,3,0,0,0,,,,,
+257,c77,Mainz 05,3,4,0,0,0,,,,,
+257,c77,Mainz 05,3,5,2,2,1,1.134,2,Dominik Seidel,14129000,12455000
+257,c77,Mainz 05,6,6,2,2,0,0.773,164,Kobbie Roberts,15118000,19557000
+257,c77,Mainz 05,6,7,0,0,0,,,,,
+257,c77,Mainz 05,6,8,1,1,1,1.325,164,Jorge Álvarez,19468000,14696000
+257,c79,Augsburg,5,5,0,0,0,,,,,
+257,c79,Augsburg,5,6,2,2,1,1.179,12,Yari Wouters,4128000,3500000
+257,c79,Augsburg,5,7,0,0,0,,,,,
+257,c80,Wolfsburg,3,3,2,2,0,0.971,172,Habib Owona,4453000,4585000
+257,c80,Wolfsburg,3,4,1,1,0,0.641,7,Warren Coulibaly,8520000,13287000
+257,c80,Wolfsburg,3,5,1,1,0,0.44,4,Julian Weber,14787000,33576000
+257,c80,Wolfsburg,8,8,0,0,0,,,,,
+257,c80,Wolfsburg,8,9,0,0,0,,,,,
+257,c80,Wolfsburg,8,10,2,2,1,1.045,168,Stefano Ferraro,9443000,9037000
+257,c81,Union Berlin,5,5,0,0,0,,,,,
+257,c81,Union Berlin,5,6,0,0,0,,,,,
+257,c81,Union Berlin,5,7,0,0,0,,,,,
+257,c81,Union Berlin,8,8,1,1,0,0.317,164,Ryan Brouwer,2299000,7250000
+257,c81,Union Berlin,8,9,1,1,0,0.91,164,Jasir Bytyqi,446000,490000
+257,c81,Union Berlin,8,10,0,0,0,,,,,
+257,c85,Paderborn,4,4,1,1,0,0.244,18,Moritz Fuchs,470000,1926000
+257,c85,Paderborn,4,5,1,1,0,0.47,0,Álvaro Gallego,3351000,7126000
+257,c85,Paderborn,4,6,0,0,0,,,,,
+257,c96,Karlsruher SC,3,3,0,0,0,,,,,
+257,c96,Karlsruher SC,3,4,2,2,0,0.728,24,David Serrano,1414000,1943000
+257,c96,Karlsruher SC,3,5,1,1,0,0.469,1,Íñigo Gil,654000,1393000
+257,c102,FC Barcelona,7,7,2,2,0,0.611,0,Luke Wood,16144000,26438000
+257,c102,FC Barcelona,7,8,0,0,0,,,,,
+257,c102,FC Barcelona,7,9,1,1,0,0.899,12,Alex Abubakar,21305000,23691000
+257,c103,Real Madrid,2,2,1,1,0,0.803,23,Lamine Mballa,1183000,1474000
+257,c103,Real Madrid,2,3,0,0,0,,,,,
+257,c103,Real Madrid,2,4,0,0,0,,,,,
+257,c104,Atlético Madrid,6,6,3,3,3,1.173,169,Aitor Rubio,40141000,34233000
+257,c104,Atlético Madrid,6,7,0,0,0,,,,,
+257,c104,Atlético Madrid,6,8,2,2,2,1.33,9,Simon Kalulu,25322000,19040000
+257,c106,Villarreal,3,3,2,2,0,0.772,3,Sam Hill,2312000,2994000
+257,c106,Villarreal,3,4,0,0,0,,,,,
+257,c106,Villarreal,3,5,1,1,0,0.75,10,Rodrigo,23615000,31493000
+257,c106,Villarreal,5,5,1,1,0,0.75,10,Rodrigo,23615000,31493000
+257,c106,Villarreal,5,6,0,0,0,,,,,
+257,c106,Villarreal,5,7,4,4,3,1.232,171,Lukáš Benko,48087000,39022000
+257,c108,Real Sociedad,2,2,2,2,0,0.985,164,Jackson Taylor,7189000,7296000
+257,c108,Real Sociedad,2,3,0,0,0,,,,,
+257,c108,Real Sociedad,2,4,1,1,0,0.839,3,Callum Holt,5048000,6020000
+257,c108,Real Sociedad,5,5,1,1,0,0.944,164,Gonzalo Hurtado,19655000,20825000
+257,c108,Real Sociedad,5,6,1,1,1,1.053,166,Fernando Serrano,13097000,12438000
+257,c108,Real Sociedad,5,7,1,1,1,1.195,168,Rodrigo,30212000,25275000
+257,c108,Real Sociedad,8,8,0,0,0,,,,,
+257,c108,Real Sociedad,8,9,0,0,0,,,,,
+257,c108,Real Sociedad,8,10,1,1,0,0.509,0,Nawaf Abdulsalam,13431000,26380000
+257,c109,Valencia,4,4,3,3,1,1.007,170,Armin Karić,27206000,27030000
+257,c109,Valencia,4,5,2,2,1,1.064,164,Sandro Bianchi,11431000,10742000
+257,c109,Valencia,4,6,0,0,0,,,,,
+257,c111,Rayo Vallecano,3,3,1,1,0,0.692,164,Maxime Fournier,2784000,4023000
+257,c111,Rayo Vallecano,3,4,3,3,0,0.915,164,Ibrahim Roux,3650000,3990000
+257,c111,Rayo Vallecano,3,5,2,2,0,0.681,16,Vincent Ba,3950000,5797000
+257,c111,Rayo Vallecano,5,5,2,2,0,0.681,16,Vincent Ba,3950000,5797000
+257,c111,Rayo Vallecano,5,6,1,1,0,0.537,171,Stijn Vos,3016000,5619000
+257,c111,Rayo Vallecano,5,7,1,1,0,0.786,164,Diego Domínguez,6200000,7886000
+257,c111,Rayo Vallecano,7,7,1,1,0,0.786,164,Diego Domínguez,6200000,7886000
+257,c111,Rayo Vallecano,7,8,2,2,0,0.87,164,Kofi Okafor,3600000,4138000
+257,c111,Rayo Vallecano,7,9,0,0,0,,,,,
+257,c115,Espanyol,6,6,1,1,0,0.64,172,Diego Gutiérrez,3223000,5034000
+257,c115,Espanyol,6,7,0,0,0,,,,,
+257,c115,Espanyol,6,8,0,0,0,,,,,
+257,c119,Elche,6,6,1,1,0,0.329,164,Philipp Weber,540000,1641000
+257,c119,Elche,6,7,2,2,0,0.924,164,Jasir Bytyqi,464000,502000
+257,c119,Elche,6,8,1,1,0,0.216,164,Fernando Méndez,467000,2161000
+257,c126,Granada,8,8,0,0,0,,,,,
+257,c126,Granada,8,9,3,3,0,0.871,165,Luca Hoffmann,2888000,3316000
+257,c126,Granada,8,10,3,3,0,0.337,0,Mario Jiménez,2244000,6654000
+257,c136,Inter,5,5,1,1,1,1.52,164,Borja Vázquez,45837000,30153000
+257,c136,Inter,5,6,1,1,0,0.821,164,Diego Moreno,15290000,18613000
+257,c136,Inter,5,7,1,1,0,0.473,1,Martín Molina,5683000,12005000
+257,c138,AC Milan,4,4,1,1,1,1.084,2,Unai Iglesias,15021000,13858000
+257,c138,AC Milan,4,5,3,3,1,1.026,164,Nacho Ruiz,1431000,1395000
+257,c138,AC Milan,4,6,3,3,0,0.992,13,Håkon Johnsen,16690000,16823000
+257,c139,Juventus,2,2,0,0,0,,,,,
+257,c139,Juventus,2,3,1,1,0,0.99,164,Aurélien Fofana,3019000,3051000
+257,c139,Juventus,2,4,4,4,1,1.739,164,Benjamin Girard,22169000,12747000
+257,c140,Napoli,6,6,1,1,0,0.867,172,Gabriele Bruno,6976000,8050000
+257,c140,Napoli,6,7,2,2,1,1.91,24,Sergio Suárez,38343000,20070000
+257,c140,Napoli,6,8,3,3,2,1.61,164,Stefano Bianco,33758000,20963000
+257,c142,Lazio,4,4,2,2,0,0.862,16,Nico Graf,14251000,16535000
+257,c142,Lazio,4,5,0,0,0,,,,,
+257,c142,Lazio,4,6,1,1,1,1.098,5,Lucas Ugarte,14799000,13482000
+257,c142,Lazio,8,8,1,1,1,1.141,166,Alex Osei,21972000,19257000
+257,c142,Lazio,8,9,1,1,0,0.95,166,César Gómez,17942000,18881000
+257,c142,Lazio,8,10,1,1,1,1.313,7,Kevin Méndez,36790000,28012000
+257,c144,Bologna,5,5,0,0,0,,,,,
+257,c144,Bologna,5,6,4,4,0,0.807,164,Tom Harris,8092000,10023000
+257,c144,Bologna,5,7,2,2,1,1.383,5,Lennart Koch,17487000,12640000
+257,c145,Fiorentina,3,3,0,0,0,,,,,
+257,c145,Fiorentina,3,4,2,2,0,0.74,5,Wilmar Mina,4252000,5746000
+257,c145,Fiorentina,3,5,1,1,0,0.981,169,Damion Pinnock,5697000,5810000
+257,c148,Udinese,4,4,0,0,0,,,,,
+257,c148,Udinese,4,5,3,3,1,1.01,164,Lukas Krüger,1846000,1828000
+257,c148,Udinese,4,6,2,2,0,0.433,10,Gabriele Parisi,1291000,2983000
+257,c149,Cagliari,3,3,0,0,0,,,,,
+257,c149,Cagliari,3,4,2,2,0,0.569,18,Sékou Compaoré,3192000,5606000
+257,c149,Cagliari,3,5,2,2,2,1.167,164,Sem van Dijk,4657000,3991000
+257,c149,Cagliari,7,7,1,1,0,0.507,3,Sheraldo Sitaram,5794000,11428000
+257,c149,Cagliari,7,8,2,2,1,1.073,7,Iker Medina,4415000,4114000
+257,c149,Cagliari,7,9,0,0,0,,,,,
+257,c152,Sassuolo,6,6,1,1,0,0.516,12,Sam Hill,1621000,3141000
+257,c152,Sassuolo,6,7,2,2,0,0.961,2,Alessandro D'Angelo,2314000,2409000
+257,c152,Sassuolo,6,8,1,1,0,0.44,164,Aaron Johnson,1422000,3231000
+257,c170,Paris Saint-Germain,2,2,0,0,0,,,,,
+257,c170,Paris Saint-Germain,2,3,0,0,0,,,,,
+257,c170,Paris Saint-Germain,2,4,2,2,2,1.337,24,Reece King,66787000,49963000
+257,c170,Paris Saint-Germain,6,6,2,2,0,0.97,17,Tim Maier,14528000,14974000
+257,c170,Paris Saint-Germain,6,7,1,1,1,1.069,4,Lucas Méndez,50824000,47529000
+257,c170,Paris Saint-Germain,6,8,0,0,0,,,,,
+257,c171,Marseille,4,4,2,2,0,0.833,166,Bryan Yotún,9901000,11883000
+257,c171,Marseille,4,5,1,1,1,1.188,168,Daniele Russo,21168000,17817000
+257,c171,Marseille,4,6,3,3,1,2.001,7,Melle Vos,36977000,18476000
+257,c171,Marseille,7,7,0,0,0,,,,,
+257,c171,Marseille,7,8,1,1,0,0.463,22,Nacho Iglesias,1116000,2412000
+257,c171,Marseille,7,9,1,1,0,0.348,13,Gianluca Ferri,9405000,26988000
+257,c172,Monaco,4,4,0,0,0,,,,,
+257,c172,Monaco,4,5,0,0,0,,,,,
+257,c172,Monaco,4,6,2,2,0,0.774,172,Moussa Thomas,3691000,4768000
+257,c172,Monaco,6,6,2,2,0,0.774,172,Moussa Thomas,3691000,4768000
+257,c172,Monaco,6,7,0,0,0,,,,,
+257,c172,Monaco,6,8,0,0,0,,,,,
+257,c173,Lyon,3,3,1,1,0,0.85,26,Francesco Bianco,11068000,13015000
+257,c173,Lyon,3,4,1,1,0,0.862,164,Seppe Michiels,9945000,11541000
+257,c173,Lyon,3,5,1,1,0,0.562,11,Harvey Dawson,6025000,10716000
+257,c173,Lyon,5,5,1,1,0,0.562,11,Harvey Dawson,6025000,10716000
+257,c173,Lyon,5,6,2,2,0,0.82,26,Arthur Rodrigues,10642000,12978000
+257,c173,Lyon,5,7,3,3,0,0.849,24,Warren Coulibaly,11249000,13246000
+257,c173,Lyon,8,8,2,2,0,0.829,20,Adrien Laurent,3204000,3867000
+257,c173,Lyon,8,9,0,0,0,,,,,
+257,c173,Lyon,8,10,3,3,0,0.989,0,Benedikt Müller,20127000,20342000
+257,c174,Lille,3,3,1,1,0,0.741,1,Tommaso Bianchi,10756000,14515000
+257,c174,Lille,3,4,1,1,0,0.589,25,Davit Kiteishvili,2723000,4627000
+257,c174,Lille,3,5,0,0,0,,,,,
+257,c174,Lille,5,5,0,0,0,,,,,
+257,c174,Lille,5,6,3,3,0,0.869,18,Jan Scholz,5821000,6699000
+257,c174,Lille,5,7,2,2,1,1.132,5,Stefano Ferraro,9710000,8575000
+257,c178,Brest,2,2,2,2,0,0.765,22,Pedro,296000,387000
+257,c178,Brest,2,3,1,1,0,0.689,15,Daan de Jong,1143000,1660000
+257,c178,Brest,2,4,0,0,0,,,,,
+257,c180,Toulouse,7,7,0,0,0,,,,,
+257,c180,Toulouse,7,8,2,2,0,0.395,2,Louis Robert,1824000,4620000
+257,c180,Toulouse,7,9,0,0,0,,,,,
+257,c183,Auxerre,8,8,0,0,0,,,,,
+257,c183,Auxerre,8,9,0,0,0,,,,,
+257,c183,Auxerre,8,10,0,0,0,,,,,
+257,c184,Reims,2,2,1,1,0,0.724,170,Benjamin Richard,3093000,4271000
+257,c184,Reims,2,3,1,1,0,0.874,23,Bradley Dubois,3438000,3934000
+257,c184,Reims,2,4,0,0,0,,,,,
+257,c186,Troyes,4,4,0,0,0,,,,,
+257,c186,Troyes,4,5,1,1,0,0.853,164,Wilfried Lambert,1940000,2274000
+257,c186,Troyes,4,6,0,0,0,,,,,
+257,c198,Clermont,3,3,2,2,1,1.335,164,Oliver Thompson,1736000,1300000
+257,c198,Clermont,3,4,1,1,1,1.601,164,Kevon Hector,1308000,817000
+257,c198,Clermont,3,5,0,0,0,,,,,
+257,c200,Laval,5,5,1,1,0,0.219,164,Nico Richter,440000,2010000
+257,c200,Laval,5,6,2,2,0,0.394,0,Aurélien Rousseau,545000,1385000
+257,c200,Laval,5,7,0,0,0,,,,,
+257,c204,Union SG,2,2,0,0,0,,,,,
+257,c204,Union SG,2,3,0,0,0,,,,,
+257,c204,Union SG,2,4,1,1,0,0.119,0,Luca Romano,1267000,10635000
+257,c204,Union SG,7,7,3,3,0,0.822,13,Óscar Calvo,9847000,11984000
+257,c204,Union SG,7,8,1,1,0,0.258,1,Taras Kravchenko,1207000,4676000
+257,c204,Union SG,7,9,2,2,0,0.547,1,Raphaël Dubois,329000,602000
+257,c205,Club Brugge,2,2,0,0,0,,,,,
+257,c205,Club Brugge,2,3,1,1,0,0.219,0,Alfie Jones,2676000,12211000
+257,c205,Club Brugge,2,4,1,1,0,0.52,26,Christian Lee,3171000,6100000
+257,c205,Club Brugge,4,4,1,1,0,0.52,26,Christian Lee,3171000,6100000
+257,c205,Club Brugge,4,5,0,0,0,,,,,
+257,c205,Club Brugge,4,6,0,0,0,,,,,
+257,c208,Gent,4,4,2,2,0,0.774,164,Kou Tanaka,394000,509000
+257,c208,Gent,4,5,1,1,0,0.77,2,Hamza Boudjema,1469000,1907000
+257,c208,Gent,4,6,1,1,0,0.394,21,Wilfred Opoku,1488000,3776000
+257,c208,Gent,6,6,1,1,0,0.394,21,Wilfred Opoku,1488000,3776000
+257,c208,Gent,6,7,1,1,0,0.399,0,Destiny Giordano,2479000,6209000
+257,c208,Gent,6,8,1,1,0,0.202,0,Shamar Cephas,813000,4031000
+257,c209,Charleroi,7,7,0,0,0,,,,,
+257,c209,Charleroi,7,8,1,1,0,0.933,164,Rodrigo Molina,1682000,1803000
+257,c209,Charleroi,7,9,1,1,1,1.009,164,Raúl Iglesias,2368000,2346000
+257,c211,Antwerp,5,5,1,1,0,0.246,164,Aaron Palmer,749000,3047000
+257,c211,Antwerp,5,6,2,2,0,0.881,20,Kyle Shaw,4484000,5092000
+257,c211,Antwerp,5,7,0,0,0,,,,,
+257,c212,Standard,6,6,1,1,0,0.772,164,Noussair Benali,1403000,1817000
+257,c212,Standard,6,7,2,2,0,0.974,167,Iker Muñoz,4440000,4558000
+257,c212,Standard,6,8,1,1,0,0.97,169,Kerem Erdoğan,5859000,6038000
+257,c212,Standard,8,8,1,1,0,0.97,169,Kerem Erdoğan,5859000,6038000
+257,c212,Standard,8,9,0,0,0,,,,,
+257,c212,Standard,8,10,1,1,1,1.598,169,Oliver Fletcher,5655000,3538000
+257,c213,Mechelen,3,3,1,1,0,0.262,19,Wesley,714000,2724000
+257,c213,Mechelen,3,4,1,1,1,1.371,164,Luka Janković,2985000,2178000
+257,c213,Mechelen,3,5,0,0,0,,,,,
+257,c213,Mechelen,5,5,0,0,0,,,,,
+257,c213,Mechelen,5,6,2,2,0,0.862,165,Sam Hill,2434000,2823000
+257,c213,Mechelen,5,7,0,0,0,,,,,
+257,c213,Mechelen,8,8,1,1,0,0.804,165,Mats van der Meer,1873000,2330000
+257,c213,Mechelen,8,9,1,1,0,0.839,172,Eoin Ryan,5491000,6548000
+257,c213,Mechelen,8,10,1,1,0,0.153,0,Fidan Uzuni,454000,2962000
+257,c214,Westerlo,3,3,1,1,0,0.722,164,Rubén Cano,543000,752000
+257,c214,Westerlo,3,4,1,1,0,0.155,0,Mattia Fabbri,428000,2760000
+257,c214,Westerlo,3,5,0,0,0,,,,,
+257,c214,Westerlo,5,5,0,0,0,,,,,
+257,c214,Westerlo,5,6,1,1,0,0.296,164,Sékou Sangaré,368000,1245000
+257,c214,Westerlo,5,7,0,0,0,,,,,
+257,c218,Beveren,4,4,2,2,0,0.858,168,Domenico De Luca,2199000,2564000
+257,c218,Beveren,4,5,2,2,0,0.719,19,Mathis Garnier,790000,1099000
+257,c218,Beveren,4,6,0,0,0,,,,,
+257,c240,Porto,4,4,2,2,0,0.867,4,Jarell Cooper,10147000,11708000
+257,c240,Porto,4,5,2,2,1,1.145,164,Hu Lin,24775000,21631000
+257,c240,Porto,4,6,1,1,1,1.346,19,Morgan Holt,20894000,15528000
+257,c240,Porto,6,6,1,1,1,1.346,19,Morgan Holt,20894000,15528000
+257,c240,Porto,6,7,0,0,0,,,,,
+257,c240,Porto,6,8,1,1,0,0.655,6,Matthias Wagner,8894000,13576000
+257,c243,Vitória SC,5,5,0,0,0,,,,,
+257,c243,Vitória SC,5,6,1,1,0,0.372,164,Martin Abena,705000,1895000
+257,c243,Vitória SC,5,7,0,0,0,,,,,
+257,c243,Vitória SC,8,8,0,0,0,,,,,
+257,c243,Vitória SC,8,9,1,1,0,0.382,14,Ibrahim Durand,1175000,3077000
+257,c243,Vitória SC,8,10,3,3,0,0.87,5,Íñigo Hernández,703000,808000
+257,c245,Santa Clara,2,2,0,0,0,,,,,
+257,c245,Santa Clara,2,3,0,0,0,,,,,
+257,c245,Santa Clara,2,4,2,2,0,0.328,164,Nico Friedrich,2252000,6875000
+257,c245,Santa Clara,7,7,2,2,0,0.838,2,Kai Herrmann,3337000,3982000
+257,c245,Santa Clara,7,8,0,0,0,,,,,
+257,c245,Santa Clara,7,9,0,0,0,,,,,
+257,c246,Moreirense,6,6,2,2,1,1.061,164,Mateusz Dąbrowski,1838000,1733000
+257,c246,Moreirense,6,7,0,0,0,,,,,
+257,c246,Moreirense,6,8,1,1,0,0.307,164,Loïs Michiels,196000,639000
+257,c247,Arouca,8,8,1,1,0,0.978,164,Thomas Vos,2820000,2883000
+257,c247,Arouca,8,9,2,2,0,0.874,1,Vanja Gorenc,1438000,1645000
+257,c247,Arouca,8,10,0,0,0,,,,,

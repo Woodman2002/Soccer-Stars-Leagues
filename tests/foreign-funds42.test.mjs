@@ -12,10 +12,12 @@ function desk(day=86){
 }
 // Onafhankelijke kasopstelling in duizenden euro's. Alleen de middelen
 // variëren. De oorspronkelijke spelers, contracten en lonen blijven staan.
-const wages=(t,after=0)=>round(t.roster.reduce((sum,p)=>sum+(p.contract>after?52*Q.wage(p):0),0));
+// Reserve voor het seizoen van de school is los van tekengeld, eenmalig
+// en identiek voor de lopende en de toekomstige loonperiode.
+const operations=(t,after=0)=>round(Y.overhead(t).teaching+t.roster.reduce((sum,p)=>sum+(p.contract>after?52*Q.wage(p):0),0));
 function budget(t,cash,closing){
  t.cash=round(cash);
- t.receipts42=round(wages(t)+closing-t.cash);
+ t.receipts42=round(operations(t)+closing-t.cash);
  assert.ok(t.receipts42>0);
 }
 function free(w,t,years,sign){
@@ -52,7 +54,7 @@ test('Vrije speler halverwege het jaar kost tekengeld nu en nog 26 weken loon ui
  assert.ok(t.roster.includes(p)&&!w.free.includes(p));
  assert.equal(t.cash,0);
  assert.equal(t.fees42,deal.fee);
- assert.equal(round(wages(t)+t.payAdjustment),t.receipts42);
+ assert.equal(round(operations(t)+t.payAdjustment),t.receipts42);
 });
 test('Zonder tekenpremie kan een lege kas volstaan bij een gedekt loon. Er wordt geen omzet vooruitgeboekt',()=>{
  const {w,t}=desk(),{p,deal,check}=free(w,t,1,0);
@@ -60,7 +62,7 @@ test('Zonder tekenpremie kan een lege kas volstaan bij een gedekt loon. Er wordt
  assert.ok(check());
  assert.ok(B.signFree42(w,t,p,deal));
  assert.equal(t.cash,0);
- assert.equal(round(wages(t)+t.payAdjustment),t.receipts42);
+ assert.equal(round(operations(t)+t.payAdjustment),t.receipts42);
 });
 test('Buitenlandse koop betaalt transfersom en tekengeld direct, plus alleen de resterende loonweken dit jaar',()=>{
  const {w,s,t}=desk(26),p=s.roster.find(a=>a.id==='p55z64n-5'); // Nicolai Nielsen
@@ -81,7 +83,7 @@ test('Buitenlandse koop betaalt transfersom en tekengeld direct, plus alleen de 
  B.settle42(w);
  assert.equal(s.cash,round(before+fee));assert.equal(t.cash,0);
  assert.ok(!s.roster.includes(p)&&t.roster.includes(p));
- assert.equal(round(wages(t)+t.payAdjustment),t.receipts42);
+ assert.equal(round(operations(t)+t.payAdjustment),t.receipts42);
 });
 test('De eigen opleiding gebruikt dezelfde kas en kalender bij het voorstel en het eerste contract',()=>{
  const {w}=desk(),t=B.employer42(w,'extARG'),p=t.intake14.players.find(a=>a.id==='p1na85mx-0');
@@ -99,7 +101,7 @@ test('De eigen opleiding gebruikt dezelfde kas en kalender bij het voorstel en h
  assert.equal(t.roster.filter(a=>a===p).length,1);
  assert.equal(p.week17,q.weekly);assert.equal(p.contract,q.years);
  assert.equal(t.cash,0);
- assert.equal(round(wages(t)+t.payAdjustment),t.receipts42);
+ assert.equal(round(operations(t)+t.payAdjustment),t.receipts42);
 });
 test('Een voorwaardelijk aanbod betaalt niets vooruit, een voorcontract alleen de tekenpremie en geen huidig loon',()=>{
  const {w,s,t}=desk(),{p,bid}=portugal(w,t,s);
@@ -108,13 +110,13 @@ test('Een voorwaardelijk aanbod betaalt niets vooruit, een voorcontract alleen d
  assert.ok(B.submit42(w,t,s,p,conditional).reason);
  assert.ok(M.preBid42(w,t,s,p,bid).reason);
  // De kas kan nu de premie dragen, maar in het nieuwe loonjaar mist één euro.
- const future=round(wages(t,1)+52*bid.weekly-.001);
- budget(t,wages(t)+bid.sign-future,bid.sign);
+ const future=round(operations(t,1)+52*bid.weekly-.001);
+ budget(t,operations(t)+bid.sign-future,bid.sign);
  assert.ok(t.cash>=bid.sign);
  assert.ok(B.submit42(w,t,s,p,conditional).reason);
  assert.ok(M.preBid42(w,t,s,p,bid).reason);
  budget(t,bid.sign,bid.sign);
- const annual=round(t.receipts42-wages(t,1));
+ const annual=round(t.receipts42-operations(t,1));
  assert.ok(annual>=52*bid.weekly);
  assert.ok(B.submit42(w,t,s,p,conditional).expiry);
  assert.equal(t.cash,bid.sign);
@@ -126,7 +128,7 @@ test('Een voorwaardelijk aanbod betaalt niets vooruit, een voorcontract alleen d
  w.day=proposal.due;M.resolvePre42(w);
  assert.equal(M.agreement14(w,p)?.to,t.id);
  assert.ok(s.roster.includes(p)&&!t.roster.includes(p));
- assert.equal(t.cash,0);assert.equal(wages(t),t.receipts42);
+ assert.equal(t.cash,0);assert.equal(operations(t),t.receipts42);
  assert.equal(B.preRoom42(w,t).annual,round(annual-52*bid.weekly));
 });
 test('Een al getekend voorcontract telt volgend jaar mee en de betaalde tekenpremie wordt niet nog eens gereserveerd',()=>{
@@ -139,8 +141,8 @@ test('Een al getekend voorcontract telt volgend jaar mee en de betaalde tekenpre
  const now=round(deal.fee+52*deal.weekly*(1-D.portion11(w)));
  // Dit jaar sluit op nul. Volgend jaar ontbreekt precies één euro
  // door de twee al bekende lonen naast de doorlopende contracten.
- t.receipts42=round(wages(t,1)+52*(bid.weekly+deal.weekly)-.001);
- t.cash=round(wages(t)+now-t.receipts42);
+ t.receipts42=round(operations(t,1)+52*(bid.weekly+deal.weekly)-.001);
+ t.cash=round(operations(t)+now-t.receipts42);
  assert.ok(t.cash>=deal.fee);
  assert.equal(B.preRoom42(w,t).annual,round(now+52*deal.weekly-.001));
  assert.ok(!check());
@@ -155,8 +157,8 @@ for(const day of [86,164])test('Ook zonder voorcontract telt de eerste volle loo
  // Na de laatste heropening is het volgende jaar bij één jaar looptijd inbegrepen.
  const now=round(deal.fee+52*deal.weekly*(1-D.portion11(w)));
  t.receipts42=0;
- t.cash=round(wages(t)+wages(t,1)+now+52*deal.weekly-.001);
- assert.ok(t.cash>wages(t)+now);
+ t.cash=round(operations(t)+operations(t,1)+now+52*deal.weekly-.001);
+ assert.ok(t.cash>operations(t)+now);
  assert.ok(!check());
  assert.equal(B.signFree42(w,t,p,deal),false);
  t.cash=round(t.cash+.001);

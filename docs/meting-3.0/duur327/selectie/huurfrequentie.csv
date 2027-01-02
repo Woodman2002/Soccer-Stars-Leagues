@@ -1,0 +1,273 @@
+club;naam;zonder;hoogste;minstens_vier;verloop
+c0;PSV;2;0;0;0 0
+c1;Feyenoord;2;0;0;0 0
+c10;FC Groningen;2;0;0;0 0
+c100;Greuther Fürth;2;0;0;0 0
+c101;Preußen Münster;2;0;0;0 0
+c102;FC Barcelona;1;1;0;0 1
+c103;Real Madrid;1;1;0;1 0
+c104;Atlético Madrid;0;1;0;1 1
+c105;Real Betis;0;2;0;2 1
+c106;Villarreal;1;1;0;1 0
+c107;Athletic Bilbao;1;1;0;0 1
+c108;Real Sociedad;1;1;0;1 0
+c109;Valencia;2;0;0;0 0
+c11;Fortuna Sittard;1;1;0;1 0
+c110;Celta Vigo;0;2;0;1 2
+c111;Rayo Vallecano;0;2;0;2 1
+c112;Sevilla;1;1;0;0 1
+c113;Alavés;1;2;0;2 0
+c114;Osasuna;2;0;0;0 0
+c115;Espanyol;1;1;0;0 1
+c116;Mallorca;1;2;0;2 0
+c117;Girona;0;2;0;2 1
+c118;Levante;2;0;0;0 0
+c119;Elche;2;0;0;0 0
+c12;PEC Zwolle;0;1;0;1 1
+c120;Getafe;1;1;0;1 0
+c121;Almería;1;2;0;0 2
+c122;Racing Santander;1;1;0;1 0
+c123;Las Palmas;1;1;0;0 1
+c124;Eibar;1;1;0;0 1
+c125;Real Oviedo;2;0;0;0 0
+c126;Granada;1;1;0;0 1
+c127;Málaga;2;0;0;0 0
+c128;Leganés;2;0;0;0 0
+c129;Sporting Gijón;1;1;0;0 1
+c13;Heracles Almelo;1;1;0;0 1
+c130;Valladolid;0;1;0;1 1
+c131;Cádiz;1;1;0;1 0
+c132;Tenerife;0;1;0;1 1
+c134;Huesca;2;0;0;0 0
+c135;Zaragoza;1;1;0;0 1
+c136;Inter;2;0;0;0 0
+c137;Roma;1;2;0;0 2
+c138;AC Milan;1;1;0;0 1
+c139;Juventus;2;0;0;0 0
+c14;Excelsior;2;0;0;0 0
+c140;Napoli;1;2;0;0 2
+c141;Como;1;2;0;0 2
+c142;Lazio;2;0;0;0 0
+c143;Atalanta;1;1;0;0 1
+c144;Bologna;2;0;0;0 0
+c145;Fiorentina;2;0;0;0 0
+c146;Torino;2;0;0;0 0
+c147;Genoa;1;1;0;1 0
+c148;Udinese;1;1;0;0 1
+c149;Cagliari;2;0;0;0 0
+c15;SC Cambuur;2;0;0;0 0
+c150;Frosinone;0;1;0;1 1
+c151;Parma;2;0;0;0 0
+c152;Sassuolo;1;3;0;0 3
+c153;Lecce;1;1;0;0 1
+c154;Venezia;2;0;0;0 0
+c155;Monza;1;1;0;1 0
+c156;Palermo;2;0;0;0 0
+c157;Cremonese;0;1;0;1 1
+c158;Verona;2;0;0;0 0
+c159;Pisa;1;1;0;0 1
+c16;ADO Den Haag;2;0;0;0 0
+c160;Modena;1;1;0;1 0
+c161;Catanzaro;2;0;0;0 0
+c162;Empoli;2;0;0;0 0
+c163;Cesena;2;0;0;0 0
+c164;Juve Stabia;2;0;0;0 0
+c165;Spezia;2;0;0;0 0
+c166;Sampdoria;2;0;0;0 0
+c167;Bari;1;1;0;0 1
+c168;Carrarese;2;0;0;0 0
+c169;Brescia;1;2;0;0 2
+c17;NAC Breda;1;1;0;0 1
+c170;Paris Saint-Germain;2;0;0;0 0
+c171;Marseille;2;0;0;0 0
+c172;Monaco;1;2;0;0 2
+c173;Lyon;2;0;0;0 0
+c174;Lille;1;1;0;0 1
+c175;Lens;1;1;0;1 0
+c176;Rennes;2;0;0;0 0
+c177;Strasbourg;0;1;0;1 1
+c178;Brest;2;0;0;0 0
+c179;Nice;2;0;0;0 0
+c18;Telstar;2;0;0;0 0
+c180;Toulouse;1;1;0;1 0
+c181;Paris FC;1;1;0;0 1
+c182;Lorient;1;1;0;0 1
+c183;Auxerre;0;2;0;2 1
+c184;Reims;0;1;0;1 1
+c185;Saint-Étienne;1;1;0;0 1
+c186;Troyes;0;1;0;1 1
+c187;Nantes;2;0;0;0 0
+c188;Le Havre;1;2;0;0 2
+c189;Montpellier;1;1;0;0 1
+c19;FC Volendam;2;0;0;0 0
+c190;Metz;1;1;0;0 1
+c191;Annecy;0;1;0;1 1
+c192;Rodez;1;1;0;1 0
+c193;Dunkerque;1;1;0;0 1
+c194;Bordeaux;2;0;0;0 0
+c195;Guingamp;1;2;0;0 2
+c196;Dijon;1;1;0;1 0
+c197;Pau;2;0;0;0 0
+c198;Clermont;1;2;0;0 2
+c199;Grenoble;2;0;0;0 0
+c2;Ajax;1;2;0;0 2
+c20;Almere City;1;1;0;0 1
+c200;Laval;2;0;0;0 0
+c201;Amiens;2;0;0;0 0
+c202;Bastia;2;0;0;0 0
+c203;Caen;2;0;0;0 0
+c204;Union SG;2;0;0;0 0
+c205;Club Brugge;1;1;0;1 0
+c206;Anderlecht;1;1;0;0 1
+c207;Genk;2;0;0;0 0
+c208;Gent;1;1;0;0 1
+c209;Charleroi;1;1;0;1 0
+c21;RKC Waalwijk;2;0;0;0 0
+c210;Sint-Truiden;1;1;0;0 1
+c211;Antwerp;1;1;0;1 0
+c212;Standard;2;0;0;0 0
+c213;Mechelen;0;1;0;1 1
+c214;Westerlo;1;1;0;1 0
+c215;Cercle Brugge;2;0;0;0 0
+c216;Zulte Waregem;0;1;0;1 1
+c217;OH Leuven;1;1;0;0 1
+c218;Beveren;1;1;0;0 1
+c219;Beerschot;2;0;0;0 0
+c22;Willem II;2;0;0;0 0
+c220;La Louvière;1;1;0;0 1
+c221;Kortrijk;1;1;0;0 1
+c222;Lommel;2;0;0;0 0
+c223;Dender;1;1;0;0 1
+c224;RWDM;0;2;0;2 2
+c225;Patro Eisden;2;0;0;0 0
+c226;Eupen;2;0;0;0 0
+c227;Lierse;2;0;0;0 0
+c228;Francs Borains;2;0;0;0 0
+c229;Lokeren;2;0;0;0 0
+c23;Roda JC Kerkrade;2;0;0;0 0
+c230;Virton;1;1;0;0 1
+c231;Seraing;1;1;0;1 0
+c232;Heist;1;1;0;1 0
+c233;Tubize;2;0;0;0 0
+c234;Knokke;2;0;0;0 0
+c235;Deinze;2;0;0;0 0
+c236;Oostende;2;0;0;0 0
+c237;Roeselare;2;0;0;0 0
+c238;Benfica;1;1;0;0 1
+c239;Sporting CP;2;0;0;0 0
+c24;De Graafschap;2;0;0;0 0
+c240;Porto;1;1;0;1 0
+c241;Braga;2;0;0;0 0
+c242;Famalicão;2;0;0;0 0
+c243;Vitória SC;1;1;0;1 0
+c244;Gil Vicente;0;1;0;1 1
+c245;Santa Clara;0;3;0;1 3
+c246;Moreirense;2;0;0;0 0
+c247;Arouca;1;1;0;1 0
+c248;Rio Ave;1;1;0;0 1
+c249;Estoril;1;1;0;1 0
+c25;FC Emmen;1;1;0;1 0
+c250;Casa Pia;2;0;0;0 0
+c251;Nacional;2;0;0;0 0
+c252;Tondela;2;0;0;0 0
+c253;Académico Viseu;2;0;0;0 0
+c254;Marítimo;1;1;0;1 0
+c255;Leiria;1;1;0;0 1
+c256;Torreense;2;0;0;0 0
+c257;Farense;1;1;0;1 0
+c258;Vizela;1;1;0;1 0
+c259;Penafiel;1;1;0;0 1
+c26;Vitesse;2;0;0;0 0
+c260;Chaves;1;1;0;0 1
+c261;Leixões;1;1;0;0 1
+c262;Felgueiras;2;0;0;0 0
+c263;Académica;2;0;0;0 0
+c264;Portimonense;1;2;0;0 2
+c265;Paços de Ferreira;2;0;0;0 0
+c266;Feirense;0;1;0;1 1
+c267;Belenenses;2;0;0;0 0
+c268;Mafra;2;0;0;0 0
+c269;Oliveirense;2;0;0;0 0
+c27;FC Den Bosch;2;0;0;0 0
+c270;Amarante;2;0;0;0 0
+c271;Boavista;2;0;0;0 0
+c28;VVV-Venlo;2;0;0;0 0
+c29;FC Dordrecht;2;0;0;0 0
+c3;AZ;2;0;0;0 0
+c30;TOP Oss;2;0;0;0 0
+c31;FC Eindhoven;2;0;0;0 0
+c32;MVV Maastricht;1;1;0;0 1
+c33;Helmond Sport;2;0;0;0 0
+c34;Arsenal;1;1;0;1 0
+c35;Manchester City;0;2;0;2 1
+c36;Liverpool;1;1;0;0 1
+c37;Chelsea;1;1;0;0 1
+c38;Aston Villa;0;2;0;2 1
+c39;Manchester United;1;1;0;0 1
+c4;FC Twente;0;1;0;1 1
+c40;Tottenham;1;2;0;0 2
+c41;Newcastle United;1;1;0;0 1
+c42;Brighton;2;0;0;0 0
+c43;Bournemouth;2;0;0;0 0
+c44;Brentford;2;0;0;0 0
+c45;Everton;1;1;0;0 1
+c46;Crystal Palace;1;1;0;0 1
+c47;Nottingham Forest;0;3;0;3 2
+c48;Leeds United;1;1;0;1 0
+c49;Fulham;0;3;0;1 3
+c5;N.E.C.;1;1;0;1 0
+c50;West Ham;2;0;0;0 0
+c51;Wolves;2;0;0;0 0
+c52;Sunderland;1;1;0;0 1
+c53;Coventry City;1;1;0;1 0
+c54;Southampton;1;1;0;1 0
+c55;Burnley;0;2;0;1 2
+c56;Middlesbrough;1;1;0;1 0
+c57;West Brom;2;0;0;0 0
+c58;Sheffield United;2;0;0;0 0
+c59;Norwich City;2;0;0;0 0
+c6;FC Utrecht;2;0;0;0 0
+c60;Stoke City;2;0;0;0 0
+c61;Portsmouth;2;0;0;0 0
+c62;Leicester City;2;0;0;0 0
+c63;Bristol City;1;1;0;0 1
+c64;Derby County;2;0;0;0 0
+c65;Watford;2;0;0;0 0
+c68;Bayern München;2;0;0;0 0
+c69;Borussia Dortmund;1;1;0;1 0
+c7;sc Heerenveen;1;1;0;1 0
+c70;Bayer Leverkusen;1;1;0;0 1
+c71;RB Leipzig;1;1;0;1 0
+c72;VfB Stuttgart;0;2;0;1 2
+c73;Freiburg;2;0;0;0 0
+c74;Eintracht Frankfurt;0;1;0;1 1
+c75;Hoffenheim;1;1;0;1 0
+c76;Werder Bremen;1;1;0;1 0
+c77;Mainz 05;0;2;0;2 2
+c78;Borussia Mönchengladbach;1;1;0;0 1
+c79;Augsburg;0;2;0;2 1
+c8;Go Ahead Eagles;1;1;0;1 0
+c80;Wolfsburg;0;1;0;1 1
+c81;Union Berlin;2;0;0;0 0
+c82;1. FC Köln;1;1;0;0 1
+c83;Hamburger SV;2;0;0;0 0
+c84;Hertha BSC;1;1;0;0 1
+c85;Paderborn;1;1;0;1 0
+c86;Elversberg;2;0;0;0 0
+c87;Schalke 04;1;2;0;0 2
+c88;Kaiserslautern;0;1;0;1 1
+c89;St. Pauli;2;0;0;0 0
+c9;Sparta Rotterdam;0;3;0;3 1
+c90;Hannover 96;1;1;0;1 0
+c900066;Ipswich Town;1;1;0;0 1
+c900067;Hull City;2;0;0;0 0
+c900133;Deportivo La Coruña;1;1;0;1 0
+c91;Nürnberg;0;2;0;1 2
+c92;Bochum;0;1;0;1 1
+c93;Darmstadt;2;0;0;0 0
+c94;Holstein Kiel;2;0;0;0 0
+c95;Magdeburg;1;1;0;0 1
+c96;Karlsruher SC;1;1;0;0 1
+c97;Arminia Bielefeld;1;1;0;0 1
+c98;Dynamo Dresden;2;0;0;0 0
+c99;Fortuna Düsseldorf;1;2;0;0 2

@@ -1,0 +1,39 @@
+S;dag;id;club;speler;code;van;naar;soort;bedrag
+4;13;c234;Knokke;Hugo Coppens;p1hfv6h7-0;free;Knokke;Transfervrij;0
+4;10;c234;Knokke;Thomas Timmermans;p19q4ed0-7;free;Knokke;Transfervrij;0
+4;8;c234;Knokke;Koen Hendriks;pyd8750-5;free;Knokke;Transfervrij;0
+4;4;c234;Knokke;Kobe Bogaert;pb6lm5q-2;Knokke;Catanzaro;Transfer;72000
+4;21;c236;Oostende;Tomás Teixeira;paxx5v2-7;Tubize;Oostende;Transfer;2000
+4;19;c236;Oostende;Rhys Dawson;pvl4h4v-5;free;Oostende;Transfervrij;0
+4;3;c29;FC Dordrecht;Thomas Hendriks;p1mke0vq-5;FC Dordrecht;extCUW;Huur;63000
+4;0;c29;FC Dordrecht;Mario Castillo;p9hwsph-7;free;FC Dordrecht;Transfervrij;0
+4;0;c29;FC Dordrecht;Thomas Hendriks;p1mke0vq-5;free;FC Dordrecht;Transfervrij;0
+4;0;c29;FC Dordrecht;Marcus Johnson;pqol79c-0;free;FC Dordrecht;Transfervrij;0
+5;21;c234;Knokke;Mees Schouten;p1ex1v0j-1;PEC Zwolle;Knokke;Huur;22000
+5;9;c234;Knokke;Jens Visser;p2ay8xc-0;free;Knokke;Transfervrij;0
+5;9;c234;Knokke;Dirk van Vliet;p17lcllm-4;free;Knokke;Transfervrij;0
+5;9;c234;Knokke;Franck Kaboré;pxx71y7-3;free;Knokke;Transfervrij;0
+5;6;c234;Knokke;Enner Estupiñán;pduq7sv-9;Knokke;extBIH;Transfer;197000
+5;164;c236;Oostende;Thomas Timmermans;p19q4ed0-7;Oostende;Bastia;Transfer;19000
+5;164;c236;Oostende;Ismaïla Abena;piw0g9e-4;Oostende;Lierse;Transfer;16000
+5;56;c236;Oostende;Finn van Dijk;p9th71t-8;free;Oostende;Transfervrij;0
+5;23;c236;Oostende;Kelechi Adewale;pwgt22i-6;free;Oostende;Transfervrij;0
+5;20;c236;Oostende;Arthur Jacobs;ph82u3k-2;Oostende;Kortrijk;Transfer;11000
+5;11;c236;Oostende;Elias Renard;p7r16hw-1;free;Oostende;Transfervrij;0
+5;5;c236;Oostende;Tomás Teixeira;paxx5v2-7;Oostende;Plymouth Argyle;Transfer;2000
+5;5;c236;Oostende;Thomas Timmermans;p19q4ed0-7;free;Oostende;Transfervrij;0
+5;2;c236;Oostende;Adrien Guerin;pqywa08-0;free;Oostende;Transfervrij;0
+5;1;c236;Oostende;Geovany Coelho;plbntqd-2;Feirense;Oostende;Transfer;106000
+6;0;c236;Oostende;Facundo Araújo;p8e55lx-8;free;Oostende;Transfervrij;0
+7;164;c236;Oostende;Rhys Dawson;pvl4h4v-5;Oostende;Lommel;Transfer;27000
+7;21;c236;Oostende;Thibaut Verstraete;p1pcam3t-1;Oostende;Académica;Transfer;21000
+8;164;c234;Knokke;Jules Morin;herstart-pvn8nhu-1;Knokke;RWDM;Transfer;11000
+8;1;c234;Knokke;Tomás Teixeira;paxx5v2-7;FC Den Bosch;Knokke;Transfer;2000
+8;21;c236;Oostende;Diogo Ferreira;herstart-p60f6yc-5;FC Den Bosch;Oostende;Transfer;15000
+8;20;c236;Oostende;Kobe Wouters;pic18vg-6;free;Oostende;Transfervrij;0
+8;164;c29;FC Dordrecht;Quinten van Leeuwen;herstart-pk0a3m8-3;FC Dordrecht;Zaragoza;Transfer;18000
+8;117;c29;FC Dordrecht;Sem van Beek;p1rll0kq-0;free;FC Dordrecht;Transfervrij;0
+8;10;c29;FC Dordrecht;Dirk Vermeulen;herstart-p1uqb32t-4;free;FC Dordrecht;Transfervrij;0
+8;5;c29;FC Dordrecht;Tomás Rodrigues;pff21lj-5;free;FC Dordrecht;Transfervrij;0
+8;2;c29;FC Dordrecht;Noah Meijer;herstart-p91i71v-0;free;FC Dordrecht;Transfervrij;0
+8;1;c29;FC Dordrecht;Kevin Traoré;p2ekoss-1;free;FC Dordrecht;Transfervrij;0

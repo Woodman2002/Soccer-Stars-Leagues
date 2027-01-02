@@ -1,0 +1,48 @@
+﻿jaar;aanleiding;club;speler;id;einde;oud;rol_oud;rol;jaren;premie;vraag;minimum;getekend;tekengeld;vorige_rol;een_jaar;zonder_premies;bod_zonder_extra_druk;oud_geweigerd;gebruikelijk_bod_geweigerd
+2;duurder bij één jaar;FC Barcelona;Raúl López;p1kuz5fc-0;95924;95924;7;7;2;europe28;70933;68805;69548;213000;70933;72976;71016;69548;0;0
+2;duurder bij vorige rol;FC Barcelona;Héctor Quintero;p1l4yr4b-1;87052;87052;6;7;3;europe28;62269;56029;58207;213000;62518;64757;63097;58207;0;0
+2;duurder zonder premies;FC Barcelona;Raúl López;p1kuz5fc-0;95924;95924;7;7;2;europe28;70933;68805;69548;213000;70933;72976;71016;69548;0;0
+2;oude loon afgewezen;Mallorca;Ahn Seol-young;pidlubw-3;8318;7320;5;7;1;title28,promotion;7247;6330;6330;15000;7630;7247;7565;7070;1;1
+2;druk tot minimum;Mallorca;Ahn Seol-young;pidlubw-3;8318;7320;5;7;1;title28,promotion;7247;6330;6330;15000;7630;7247;7565;7070;1;1
+2;daling pas na vraag;Udinese;Jesper Johansson;pkk61pg-2;5294;5294;5;5;3;;5336;4751;4757;18000;5336;5577;5336;4757;0;0
+2;verandering door niveau;Mallorca;Ahn Seol-young;pidlubw-3;8318;7320;5;7;1;title28,promotion;7247;6330;6330;15000;7630;7247;7565;7070;1;1
+2;richting keert om;Kortrijk;Antoine Leroy;p5xr077-3;1092;1223;5;5;2;;1295;1180;1190;4000;1295;1366;1295;1190;0;0
+3;duurder bij één jaar;FC Barcelona;Martín Cano;p1lyxk78-4;54136;54136;5;6;3;europe28;50942;44314;46627;164000;52761;56321;51514;46627;0;0
+3;duurder bij vorige rol;FC Barcelona;Martín Cano;p1lyxk78-4;54136;54136;5;6;3;europe28;50942;44314;46627;164000;52761;56321;51514;46627;0;0
+3;duurder zonder premies;FC Barcelona;Martín Cano;p1lyxk78-4;54136;54136;5;6;3;europe28;50942;44314;46627;164000;52761;56321;51514;46627;0;0
+3;oude loon afgewezen;Mallorca;Dani Moreno;pxrrtko-3;6146;6146;5;5;1;title28,promotion;6430;5661;5661;12000;6430;6430;6604;6282;1;1
+3;druk tot minimum;Mallorca;Dani Moreno;pxrrtko-3;6146;6146;5;5;1;title28,promotion;6430;5661;5661;12000;6430;6430;6604;6282;1;1
+3;daling pas na vraag;Mallorca;Dani Moreno;pxrrtko-3;6146;6146;5;5;1;title28,promotion;6430;5661;5661;12000;6430;6430;6604;6282;1;1
+3;verandering door niveau;Huesca;Unai Serrano;p1hcldx-4;1324;1483;4;4;1;;1261;1153;1188;3000;1261;1261;1261;1188;0;0
+3;richting keert om;Lokeren;Brecht Lemaire;pvsflrp-5;1470;1646;7;7;3;title28,promotion;1628;1540;1582;6000;1628;1729;1671;1582;0;0
+4;duurder bij één jaar;FC Groningen;Ruben Huisman;p1uo568e-0;2874;2874;7;7;3;;2515;2370;2456;9000;2515;2547;2515;2456;0;0
+4;duurder bij vorige rol;FC Groningen;Mees de Boer;p1w236p9-5;1438;1438;3;5;2;;901;797;859;2000;938;968;901;859;0;0
+4;duurder zonder premies;Real Madrid;Matías Pérez;p1ibrhjo-1;44121;44121;7;7;2;europe28;43128;36969;37874;108000;43128;45706;43425;37874;0;0
+4;oude loon afgewezen;TOP Oss;Sander Hendriks;p1axi7yr-4;1493;1493;7;6;2;;945;812;834;2000;898;1008;945;834;1;0
+4;daling pas na vraag;Greuther Fürth;Marco Meyer;pr3apzk-2;604;604;1;3;1;;627;578;595;1000;698;627;627;595;0;0
+4;verandering door niveau;PEC Zwolle;Daniele Russo;p160dmcm-5;1844;2065;2;3;2;title28;1540;1404;1437;5000;1584;1653;1572;1437;0;0
+4;richting keert om;SC Cambuur;Gonzalo Torres;p2lb05t-8;596;668;0;1;4;;607;545;600;3000;628;536;607;600;0;0
+5;duurder bij één jaar;FC Barcelona;Héctor Quintero;p1l4yr4b-1;58207;58207;7;7;4;europe28;53378;49343;50751;220000;53378;59155;54088;50751;0;0
+5;duurder bij vorige rol;PEC Zwolle;Vincent Essomba;piw8fjm-8;1588;1588;1;2;3;title28;1442;1273;1314;5000;1503;1503;1442;1314;0;0
+5;duurder zonder premies;Preußen Münster;Luca Schwarz;punnsnx-0;1169;1169;5;4;1;promotion;1085;948;1053;2000;1039;1085;1105;1053;0;0
+5;oude loon afgewezen;Rayo Vallecano;André Camara;pex99rb-4;11924;10493;5;5;1;goal28;10382;9824;9824;23000;10382;10382;10505;10115;1;1
+5;druk tot minimum;Rayo Vallecano;André Camara;pex99rb-4;11924;10493;5;5;1;goal28;10382;9824;9824;23000;10382;10382;10505;10115;1;1
+5;daling pas na vraag;Levante;Érick Sanabria;p1qrkxk6-7;2402;2402;2;2;2;promotion;2484;2238;2243;7000;2484;2658;2530;2243;0;0
+5;verandering door niveau;Rayo Vallecano;André Camara;pex99rb-4;11924;10493;5;5;1;goal28;10382;9824;9824;23000;10382;10382;10505;10115;1;1
+5;richting keert om;Huesca;Florian Brandon;pxt8zr2-3;204;228;2;2;1;;232;220;224;1000;232;232;232;224;0;0
+6;duurder bij één jaar;FC Barcelona;Martín Cano;p1lyxk78-4;46627;46627;6;6;2;europe28;40144;34550;36502;101000;40144;42411;40503;36502;0;0
+6;duurder bij vorige rol;Sevilla;Mohamed Bouzid;p1souiwv-3;4881;4881;1;3;3;;3588;3013;3254;11000;3890;3616;3588;3254;0;0
+6;duurder zonder premies;Preußen Münster;Julian Hartmann;p54phra-3;2754;2754;7;7;4;promotion;2635;2279;2416;10000;2635;2507;2665;2416;0;0
+6;oude loon afgewezen;Schalke 04;Josh Mills;p10mcm0s-6;7041;7041;6;7;2;;4639;4324;4324;13000;4691;4847;4639;4478;1;0
+6;druk tot minimum;Schalke 04;Josh Mills;p10mcm0s-6;7041;7041;6;7;2;;4639;4324;4324;13000;4691;4847;4639;4478;1;0
+6;daling pas na vraag;PEC Zwolle;Mees Schouten;p1ex1v0j-1;1580;1390;3;3;2;title28,promotion;1456;1231;1285;4000;1456;1509;1474;1285;0;0
+6;verandering door niveau;PEC Zwolle;Mees Schouten;p1ex1v0j-1;1580;1390;3;3;2;title28,promotion;1456;1231;1285;4000;1456;1509;1474;1285;0;0
+6;richting keert om;Bari;Raoul Bianco;p1cgcvl1-4;1042;1167;5;5;3;goal28;1157;1074;1111;4000;1157;1212;1168;1111;0;0
+7;duurder bij één jaar;FC Groningen;Ruben Huisman;p1uo568e-0;2456;2456;7;5;2;;2240;2058;2166;6000;;2359;2240;2166;0;0
+7;duurder bij vorige rol;Real Madrid;Salvatore Santoro;p12wpa71-3;12334;12334;3;4;1;europe28;10918;10429;10501;24000;11086;10918;10918;10501;0;0
+7;duurder zonder premies;Greuther Fürth;Marco Weber;pk0ypwd-4;2049;2049;5;5;3;goal28;1861;1706;1761;7000;1861;2046;1893;1761;0;0
+7;oude loon afgewezen;Virton;Soufiane Rekik;p1tp1lyt-3;613;613;6;6;3;;466;447;447;2000;466;469;466;458;1;0
+7;druk tot minimum;Virton;Soufiane Rekik;p1tp1lyt-3;613;613;6;6;3;;466;447;447;2000;466;469;466;458;1;0
+7;daling pas na vraag;Greuther Fürth;Kevin Graf;p1scscja-0;1553;1553;6;5;3;;1704;1401;1509;5000;1690;1793;1704;1509;0;0
+7;verandering door niveau;Udinese;Dirk de Haan;p1omitp7-4;4004;4484;5;3;1;;3663;3378;3617;8000;3421;3663;3663;3617;0;0
+7;richting keert om;St. Pauli;Ahn Tae-hwan;p11v6ls5-1;3611;4044;3;4;3;;3995;3410;3895;13000;4049;4216;3995;3895;0;0

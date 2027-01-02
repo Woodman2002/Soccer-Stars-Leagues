@@ -65,13 +65,20 @@ def table(header, rows):
 
 # Only the final local snapshot from this very test worker is needed. Verify
 # each archival record independently of the observer's stop and route events.
-ARCHIVE = """
+FINAL_WORLD = """
 const {readFileSync}=require('node:fs'),{deserialize}=require('node:v8');
 const [path,build,end]=process.argv.slice(1);
 const a=deserialize(readFileSync(path)),w=a.w;
 if(a.build!==build || w.seed!==23901 || w.year!==Number(end) || w.day!==0 ||
   !w.exact || w.perHalf!==20 || !w.unemployed20 || w.coach || w.owner21?.active)
   throw Error('Verkeerde eindtoestand');
+"""
+PASSPORTS = FINAL_WORLD + """
+for(const t of Object.values(w.teams)){
+ for(const p of t.roster)console.log(JSON.stringify([p.id,p.nat,t.id,p.age,p.name]));
+}
+"""
+ARCHIVE = FINAL_WORLD + """
 for(const row of w.globe20.retired){
  const p=JSON.parse(row[9]);
  if(!p.end26 || p.end26>=w.year)continue;
@@ -136,7 +143,29 @@ class Study:
                 pid = p['id']
                 check(self.nat.setdefault(pid,p['nat'])==p['nat'], 'Paspoort '+pid)
                 self.history[pid][s] = p.get('actualClubMinutes') or 0
-        check(all(pid in self.nat for r in self.reg.values() for pid in r), 'Ontbrekend paspoort')
+        # A player joining during the final summer may have no season
+        # report. The opening report used to omit domestic passports.
+        # Read only actual roster entries in the very same final world.
+        missing = {pid for r in self.reg.values() for pid in r if pid not in self.nat}
+        if missing:
+            raw = subprocess.check_output(['node','-e',PASSPORTS,str(self.src/f'after-{self.end-1}.v8'),
+                                           self.build,str(self.end)])
+            self.complete_passports(missing,[json.loads(line) for line in raw.splitlines()])
+
+    def complete_passports(self, missing, roster):
+        found = {}
+        for pid,passport,club,age,name in roster:
+            if pid not in missing:
+                continue
+            current = self.reg[self.end].get(pid)
+            check(pid not in found and current and (current[0],current[2],self.names[pid])==(club,age,name),
+                  'Afwijkende identiteit bij laatste opening '+pid)
+            check(isinstance(passport,str) and re.fullmatch('[A-Z]{3}',passport), 'Ontbrekend paspoort '+pid)
+            found[pid] = passport
+        check(set(found)==missing, 'Ontbrekend paspoort '+', '.join(sorted(missing-set(found))))
+        self.nat.update(found)
+        self.text.append('Bij de laatste opening zijn '+str(len(found))+
+                         ' paspoorten afzonderlijk aangesloten op de opgeslagen selectie.')
 
     def name(self, pid):
         return self.names.get(pid,self.pupils.get(pid,{}).get('naam',pid))

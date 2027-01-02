@@ -1,0 +1,248 @@
+jaar;club;naam;id;speler;eigenaar;verhuurder;niet_inzetbaar;inzetbaar;basis;ingevallen;niet_ingevallen;minstens_vijf_sterker;reserve_vijf_sterker;reserve_minder_dan_vijf_sterker;doel_percentage;kans_minuten;gespeeld_minuten;tekort_minuten;gemist;rust_of_roulatie;uitval_tijdens;gewisselde_starts;tijd_gemist_basis;tijd_gemist_bank;eindreden;vervolg
+1;c7;sc Heerenveen;p1ukkb6z-7;André Bangoura;c171;Marseille;0;16;16;0;0;0;0;0;75;1440;1440;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c7;sc Heerenveen;p7yaljj-9;Evan Doyle;c49;Fulham;0;9;9;0;0;0;0;0;68;810;810;0;0;0;0;0;0;0;normal;buiten de 272
+1;c9;Sparta Rotterdam;p6vt5ds-9;Ryan Jansen;c6;FC Utrecht;0;15;15;0;0;0;0;0;81;1350;1350;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c11;Fortuna Sittard;p71nhxi-7;Gianluca Greco;c147;Genoa;1;7;6;1;0;0;0;1;81;630;564.79375;0;0;1;0;1;25.89375;39.3125;normal;verhuurder
+1;c18;Telstar;prisvfl-5;Sem Hoekstra;c5;N.E.C.;0;17;17;0;0;0;0;0;84;1560;1560;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c35;Manchester City;p1psoe5z-6;Hugo Koné;c170;Paris Saint-Germain;0;18;18;0;0;0;0;0;81;1620;1615.259375;0;0;0;0;1;4.740625;0;seizoenseinde;verhuurder
+1;c38;Aston Villa;pf67u9f-9;Morgan Wood;c34;Arsenal;0;16;16;0;0;0;0;0;77;1440;1440;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c38;Aston Villa;p1y6uzgn-6;Ermedin Dedić;c68;Bayern München;0;16;16;0;0;0;0;0;73;1440;1386.353125;0;0;0;0;3;53.646875;0;seizoenseinde;verhuurder
+1;c38;Aston Villa;pis2oa2-6;Lukáš Pokorný;c34;Arsenal;0;16;16;0;0;0;0;0;74;1440;1432.78125;0;0;0;0;2;7.21875;0;seizoenseinde;verhuurder
+1;c40;Tottenham;p1h7t2rs-5;Arijan Velkovski;c103;Real Madrid;0;9;9;0;0;0;0;0;76;810;810;0;0;0;0;0;0;0;normal;huurder
+1;c40;Tottenham;p1xeir9j-1;Anass Cherif;c38;Aston Villa;0;8;3;5;0;0;0;5;79;720;431.534375;137.265625;1;2;0;1;11.29375;277.171875;recall;verhuurder
+1;c41;Newcastle United;p1wkjy6m-6;Hamdi Fahmy;c38;Aston Villa;0;17;16;1;0;0;0;1;78;1530;1491.2625;0;0;0;0;2;10.75;27.9875;seizoenseinde;verhuurder
+1;c44;Brentford;pj229z1-7;Filip Kamiński;c34;Arsenal;2;13;13;0;0;0;0;0;82;1170;1170;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c47;Nottingham Forest;ppzw9p1-5;Callum Murray;c36;Liverpool;0;16;16;0;0;0;0;0;70;1440;1440;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c48;Leeds United;p1p9y2qp-6;Marko Kostić;c44;Brentford;1;14;14;0;0;0;0;0;66;1260;1183.125;0;0;0;0;5;76.875;0;seizoenseinde;verhuurder
+1;c54;Southampton;p1mj45wk-3;Malick Krause;c82;1. FC Köln;0;16;14;2;0;0;0;2;73;1440;1272.41875;0;0;2;0;1;15.534375;152.046875;seizoenseinde;verhuurder
+1;c55;Burnley;pjg7mxk-6;Alessandro D'Angelo;c148;Udinese;0;16;16;0;0;0;0;0;66;1470;1465.765625;0;0;0;0;1;4.234375;0;seizoenseinde;verhuurder
+1;c56;Middlesbrough;p1bwofx5-1;Even Sørensen;c54;Southampton;1;14;14;0;0;0;0;0;72;1290;1239.396875;0;0;0;0;2;50.603125;0;seizoenseinde;verhuurder
+1;c69;Borussia Dortmund;p1q2nzuy-5;Idrissa Mbaye;c170;Paris Saint-Germain;0;17;17;0;0;0;0;0;78;1530;1530;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c71;RB Leipzig;p4a0ewr-7;Florent Shehu;c69;Borussia Dortmund;0;15;15;0;0;0;0;0;83;1350;1317.140625;0;0;0;0;3;32.859375;0;seizoenseinde;verhuurder
+1;c72;VfB Stuttgart;p1xyhynh-3;Juan Pablo Romero;c38;Aston Villa;0;16;16;0;0;0;0;0;79;1440;1440;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c75;Hoffenheim;p1pvy7go-7;Sandro Ferrari;c138;AC Milan;0;18;18;0;0;0;0;0;80;1620;1620;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c76;Werder Bremen;p3g1ltu-8;Matthias Wagner;c69;Borussia Dortmund;0;16;16;0;0;0;0;0;79;1440;1414.353125;0;0;0;0;2;25.646875;0;seizoenseinde;verhuurder
+1;c76;Werder Bremen;ppvzzid-5;Alexander Steiner;c72;VfB Stuttgart;0;8;8;0;0;0;0;0;72;720;668.646875;0;0;0;0;2;51.353125;0;normal;verhuurder
+1;c77;Mainz 05;p1l6jjro-7;Reece Stevens;c42;Brighton;0;17;17;0;0;0;0;0;70;1530;1487.5;0;0;0;0;3;42.5;0;seizoenseinde;verhuurder
+1;c77;Mainz 05;p13kq8vn-5;Hiroki Ogawa;c106;Villarreal;2;15;14;1;0;0;0;1;70;1350;1205.434375;0;0;1;0;4;88.196875;56.36875;seizoenseinde;verhuurder
+1;c78;Borussia Mönchengladbach;p763nvy-2;Óscar Ortega;c111;Rayo Vallecano;0;16;16;0;0;0;0;0;77;1440;1371.05625;0;0;0;0;1;68.94375;0;seizoenseinde;verhuurder
+1;c80;Wolfsburg;ph9nfk0-7;Facundo Barco;c109;Valencia;0;15;15;0;0;0;0;0;79;1350;1247.25625;0;0;0;0;4;102.74375;0;seizoenseinde;verhuurder
+1;c82;1. FC Köln;pqpysla-8;Marco Weber;c72;VfB Stuttgart;0;15;15;0;0;0;0;0;78;1350;1350;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c83;Hamburger SV;p4w66ta-9;Giovanni Bianco;c141;Como;0;8;8;0;0;0;0;0;65;720;720;0;0;0;0;0;0;0;normal;buiten de 272
+1;c90;Hannover 96;pf39h5q-2;Dominik Koch;c81;Union Berlin;0;16;16;0;0;0;0;0;76;1440;1406.5125;0;0;0;0;1;33.4875;0;seizoenseinde;verhuurder
+1;c92;Bochum;pllvto8-5;Tiago Costa;c244;Gil Vicente;0;17;9;3;5;17;8;0;65;1560;581.103125;432.896875;1;4;0;7;287.94375;690.953125;seizoenseinde;verhuurder
+1;c93;Darmstadt;pofzat1-8;Armando Dresevic;c73;Freiburg;0;16;16;0;0;0;0;0;88;1440;1440;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c104;Atlético Madrid;p1w0kqso-4;George Thompson;c38;Aston Villa;0;19;19;0;0;0;0;0;59;1710;1676.925;0;0;0;0;2;33.075;0;seizoenseinde;verhuurder
+1;c104;Atlético Madrid;pcn06dr-8;Ole Hagen;c35;Manchester City;0;9;0;8;1;9;9;0;12;810;138.728125;0;0;0;0;0;0;671.271875;normal;andere club
+1;c105;Real Betis;pp5ga9o-5;Eduardo Silva;c136;Inter;0;16;16;0;0;0;0;0;57;1440;1434.890625;0;0;0;0;2;5.109375;0;seizoenseinde;verhuurder
+1;c110;Celta Vigo;p3wx1jx-6;Marcos Prieto;c107;Athletic Bilbao;0;16;3;13;0;16;13;0;69;1440;753.85;239.75;1;4;0;1;4.8125;681.3375;seizoenseinde;verhuurder
+1;c111;Rayo Vallecano;ppzrqzv-3;Jesús Moreno;c108;Real Sociedad;2;14;13;0;1;0;0;1;75;1260;816.79375;128.20625;1;1;0;9;353.20625;90;seizoenseinde;verhuurder
+1;c111;Rayo Vallecano;p1dfn1ge-7;Florian Klein;c71;RB Leipzig;0;16;3;13;0;0;0;13;70;1440;772.909375;235.090625;1;1;0;0;0;667.090625;seizoenseinde;verhuurder
+1;c111;Rayo Vallecano;p4tzmap-5;Dominik Klein;c69;Borussia Dortmund;0;16;16;0;0;0;0;0;79;1440;1436.684375;0;0;0;0;1;3.315625;0;seizoenseinde;verhuurder
+1;c113;Alavés;p1r6zpm2-2;Pontus Karlsson;c238;Benfica;2;13;13;0;0;0;0;0;70;1170;1170;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c116;Mallorca;pc6o2rd-7;Kyle Robinson;c41;Newcastle United;0;16;16;0;0;0;0;0;60;1470;1470;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c117;Girona;pd7kvts-2;Fernando Rubio;c113;Alavés;0;16;11;5;0;0;0;5;68;1440;1156.83125;0;0;5;0;5;81.478125;201.690625;seizoenseinde;verhuurder
+1;c120;Getafe;p1qpm3dc-10;Rory Kennedy;c39;Manchester United;0;16;16;0;0;0;0;0;79;1440;1440;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c123;Las Palmas;p1pt1p57-5;Diego;c238;Benfica;0;15;15;0;0;0;0;0;75;1350;1350;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c124;Eibar;pb3qt4g-3;Rodrigo Martínez;c123;Las Palmas;0;15;15;0;0;0;0;0;84;1350;1350;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c128;Leganés;plfhgyl-8;Karl Sow;c109;Valencia;0;18;18;0;0;0;0;0;79;1650;1650;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c130;Valladolid;pqjqydt-1;Manuel Méndez;c108;Real Sociedad;0;15;15;0;0;0;0;0;80;1350;1350;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c132;Tenerife;p1lxcjux-0;Ben Johnson;c900067;Hull City;0;9;9;0;0;0;0;0;70;810;805.2375;0;0;0;0;1;4.7625;0;normal;buiten de 272
+1;c900133;Deportivo La Coruña;phtmmxy-5;Mikel Sanz;c109;Valencia;0;17;17;0;0;0;0;0;80;1560;1556.78125;0;0;0;0;1;3.21875;0;seizoenseinde;verhuurder
+1;c136;Inter;p1leycta-2;Jorge Ortega;c102;FC Barcelona;0;17;8;7;2;0;0;9;53;1530;815.846875;0;0;5;0;3;92.95;621.203125;seizoenseinde;verhuurder
+1;c147;Genoa;p12wpa71-3;Salvatore Santoro;c142;Lazio;0;16;16;0;0;0;0;0;80;1440;1440;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c150;Frosinone;p1qb144z-0;Raphaël Mendy;c187;Nantes;0;15;15;0;0;0;0;0;72;1350;1350;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c154;Venezia;p1c3eeky-2;Luis Fernando Advíncula;c7;sc Heerenveen;0;16;16;0;0;0;0;0;77;1440;1440;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c158;Verona;pnyl5cf-1;George Jones;c52;Sunderland;0;15;15;0;0;0;0;0;67;1350;1350;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c160;Modena;pmfumr5-6;Garry Duarte;c244;Gil Vicente;0;16;16;0;0;0;0;0;75;1440;1440;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c160;Modena;pit7nw8-0;Aurélien Coulibaly;c211;Antwerp;0;16;16;0;0;0;0;0;0;1440;1440;0;;0;0;0;0;0;seizoenseinde;verhuurder
+1;c177;Strasbourg;p1wgvdo1-0;Harry Davies;c51;Wolves;0;9;9;0;0;0;0;0;0;810;810;0;;0;0;0;0;0;normal;huurder
+1;c184;Reims;p10xdcuq-7;Álvaro Blanco;c121;Almería;0;17;8;9;0;16;9;0;61;1560;848.39375;103.20625;1;0;0;4;186.45;525.15625;seizoenseinde;verhuurder
+1;c188;Le Havre;p1sfqxyw-5;Seo Seol-young;c176;Rennes;2;14;14;0;0;0;0;0;64;1320;1320;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c191;Annecy;p36k0u6-7;Daniel Suárez;c110;Celta Vigo;0;17;11;6;0;0;0;6;71;1560;1126.29375;0;0;4;0;2;66.1125;367.59375;seizoenseinde;verhuurder
+1;c206;Anderlecht;prnpd5p-5;Rocky Wakanumune;c108;Real Sociedad;0;18;18;0;0;0;0;0;76;1620;1608.1375;0;0;0;0;1;11.8625;0;seizoenseinde;verhuurder
+1;c209;Charleroi;pkrx0lb-8;Felipe Barros;c244;Gil Vicente;0;19;19;0;0;0;0;0;67;1710;1690.453125;0;0;0;0;1;19.546875;0;seizoenseinde;verhuurder
+1;c211;Antwerp;pa3j4k7-8;Gianluca Esposito;c147;Genoa;0;17;11;6;0;0;0;6;81;1530;1051.11875;188.18125;1;4;0;4;133.678125;345.203125;seizoenseinde;verhuurder
+1;c214;Westerlo;p1cl5gu-7;Carlos Reyna;c900133;Deportivo La Coruña;0;15;13;1;1;0;0;2;74;1350;1072.225;0;0;1;0;6;152.19375;125.58125;seizoenseinde;verhuurder
+1;c217;OH Leuven;p1wpa6pn-1;Adam Sliti;c177;Strasbourg;0;17;17;0;0;0;0;0;0;1530;1530;0;;0;0;0;0;0;seizoenseinde;verhuurder
+1;c224;RWDM;py8gb07-7;Maxime François;c9;Sparta Rotterdam;0;15;15;0;0;0;0;0;77;1380;1380;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c231;Seraing;p1fmw0rw-7;Francisco;c260;Chaves;0;8;8;0;0;0;0;0;82;720;719.428125;0;0;0;0;1;0.571875;0;normal;andere club
+1;c231;Seraing;pdts9p5-5;Tygo Mulder;c14;Excelsior;0;8;8;0;0;0;0;0;71;720;718.5125;0;0;0;0;1;1.4875;0;normal;buiten de 272
+1;c234;Knokke;p1zjxcj-6;Andrej Tomić;c64;Derby County;0;16;16;0;0;0;0;0;69;1440;1440;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c240;Porto;p13m9bxg-9;Luis Fernando Sequeira;extCRC;extCRC;0;16;16;0;0;15;0;0;0;1440;1058.803125;0;;0;0;12;381.196875;0;seizoenseinde;buiten de 272
+1;c243;Vitória SC;p1x448a4-0;Dominik Klein;c85;Paderborn;0;8;8;0;0;0;0;0;0;750;750;0;;0;0;0;0;0;normal;andere club
+1;c243;Vitória SC;pck1ta2-3;Keito Matsumoto;c80;Wolfsburg;0;15;15;0;0;0;0;0;74;1380;1358.84375;0;0;0;0;2;21.15625;0;seizoenseinde;buiten de 272
+1;c244;Gil Vicente;pjcsank-0;Gianluca Lombardi;c160;Modena;0;15;15;0;0;0;0;0;79;1350;1350;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c245;Santa Clara;pzkykkj-5;Jamal Schwarz;c74;Eintracht Frankfurt;0;18;18;0;0;0;0;0;83;1620;1620;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c245;Santa Clara;pxjygwv-9;Arthur Rodrigues;c137;Roma;0;18;18;0;0;0;0;0;77;1620;1620;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c247;Arouca;p1hapg8z-6;Simone Esposito;c145;Fiorentina;0;8;8;0;0;0;0;0;74;750;750;0;0;0;0;0;0;0;normal;andere club
+1;c249;Estoril;pmztu53-0;Allan Correia;c244;Gil Vicente;0;16;7;9;0;0;0;9;72;1440;968.0375;68.7625;1;0;0;0;0;471.9625;seizoenseinde;verhuurder
+1;c254;Marítimo;pwkrtyt-6;Duarte Ferreira;c248;Rio Ave;0;16;16;0;0;0;0;0;78;1470;1470;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c257;Farense;p1xbjgng-6;Julian Becker;c90;Hannover 96;0;15;15;0;0;0;0;0;75;1350;1350;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+1;c258;Vizela;p49vnoj-0;Tomás Pereira;c262;Felgueiras;0;9;9;0;0;0;0;0;0;840;836.36875;0;;0;0;1;3.63125;0;normal;andere club
+1;c261;Leixões;p1988dh0-9;Maxime Dupont;c183;Auxerre;0;9;9;0;0;0;0;0;75;810;810;0;0;0;0;0;0;0;normal;andere club
+1;c266;Feirense;p1whay2w-7;Maximilian Fischer;c246;Moreirense;0;8;8;0;0;0;0;0;64;720;720;0;0;0;0;0;0;0;normal;andere club
+2;c0;PSV;p96gv5l-5;Simone Rinaldi;c140;Napoli;0;8;8;0;0;0;0;0;76;720;720;0;0;0;0;0;0;0;normal;buiten de 272
+2;c2;Ajax;pe1g7mx-0;Toni Kovačić;c174;Lille;1;20;20;0;0;0;0;0;74;1860;1834.653125;0;0;0;0;1;25.346875;0;seizoenseinde;verhuurder
+2;c4;FC Twente;p1qhlbv7-4;Amadou Fofana;c118;Levante;0;16;16;0;0;0;0;0;0;1440;1440;0;;0;0;0;0;0;seizoenseinde;verhuurder
+2;c5;N.E.C.;panb93n-1;Hugo Bertrand;c182;Lorient;0;19;19;0;0;0;0;0;79;1740;1671.734375;0;0;0;0;4;68.265625;0;seizoenseinde;verhuurder
+2;c6;FC Utrecht;pgyb2x-2;Alfie Lloyd;c171;Marseille;0;21;21;0;0;0;0;0;73;1920;1881.603125;0;0;0;0;1;38.396875;0;seizoenseinde;verhuurder
+2;c9;Sparta Rotterdam;phaej4y-2;Thomas Vos;c5;N.E.C.;0;17;17;0;0;0;0;0;82;1560;1560;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c11;Fortuna Sittard;p1kcuki-4;Tyrese Janga;c1;Feyenoord;0;16;16;0;0;0;0;0;65;1440;1440;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c12;PEC Zwolle;p75sr2r-8;Koen de Groot;c6;FC Utrecht;0;15;8;4;3;0;0;7;82;1350;856.553125;250.446875;1;2;0;1;21.3;472.146875;seizoenseinde;verhuurder
+2;c18;Telstar;p1518ewe-2;Ollie Barnes;c56;Middlesbrough;0;15;15;0;0;0;0;0;85;1350;1333.796875;0;0;0;0;1;16.203125;0;seizoenseinde;verhuurder
+2;c18;Telstar;pylkyar-1;Georges Niakaté;c191;Annecy;0;15;15;0;0;0;0;0;78;1350;1347.390625;0;0;0;0;1;2.609375;0;seizoenseinde;verhuurder
+2;c20;Almere City;p1f9tvah-4;Nayef Alaoui;c130;Valladolid;0;16;16;0;0;0;0;0;72;1440;1414.2125;0;0;0;0;1;25.7875;0;seizoenseinde;verhuurder
+2;c20;Almere City;p4gspl2-7;Oumar Keïta;c132;Tenerife;2;14;14;0;0;0;0;0;69;1225.8875;1200.409375;0;0;0;1;2;25.478125;0;seizoenseinde;verhuurder
+2;c24;De Graafschap;p9th71t-8;Finn van Dijk;c15;SC Cambuur;0;16;16;0;0;0;0;0;69;1440;1425.20625;0;0;0;0;1;14.79375;0;seizoenseinde;verhuurder
+2;c26;Vitesse;pr9d2vu-6;Igor Gomes;c245;Santa Clara;0;17;17;0;0;0;0;0;73;1530;1530;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c35;Manchester City;p1qat16w-6;Oussama Kaci;c43;Bournemouth;0;22;0;0;22;22;22;0;0;1980;0;0;;0;0;0;0;1980;option;huurder
+2;c37;Chelsea;p1hrsa5q-7;Raúl Martín;c103;Real Madrid;0;17;17;0;0;0;0;0;69;1530;1530;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c38;Aston Villa;pdgyzgo-5;Reece Stevens;c35;Manchester City;0;8;4;3;1;0;0;4;43;720;276.03125;33.56875;1;0;0;4;175.9875;267.98125;normal;buiten de 272
+2;c38;Aston Villa;peaxsjl-6;Jarell Cooper;c35;Manchester City;0;15;8;7;0;0;0;7;60;1350;1057.34375;0;0;2;0;0;0;292.65625;seizoenseinde;verhuurder
+2;c41;Newcastle United;p708bvh-3;Alexis Pereyra;c104;Atlético Madrid;0;10;1;7;2;10;9;0;62;900;272.56875;285.43125;1;1;0;1;45;582.43125;recall;andere club
+2;c41;Newcastle United;pis2oa2-6;Lukáš Pokorný;c34;Arsenal;1;23;23;0;0;0;0;0;80;2100;2075.171875;0;0;0;0;2;24.828125;0;seizoenseinde;verhuurder
+2;c44;Brentford;p1kckqor-2;Reece Palmer;c42;Brighton;0;15;15;0;0;0;0;0;0;1350;1350;0;;0;0;0;0;0;seizoenseinde;verhuurder
+2;c45;Everton;p1ij53a2-6;Matthias Herrmann;c70;Bayer Leverkusen;0;16;16;0;0;0;0;0;66;1440;1440;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c46;Crystal Palace;pe0y6um-7;Sam Wilson;c35;Manchester City;0;20;20;0;0;0;0;0;69;1800;1800;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c49;Fulham;prnpd5p-5;Rocky Wakanumune;c108;Real Sociedad;0;8;8;0;0;0;0;0;84;720;661.428125;0;0;0;0;3;58.571875;0;normal;huurder
+2;c49;Fulham;p12wpa71-3;Salvatore Santoro;c142;Lazio;0;16;16;0;0;0;0;0;84;1440;1440;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c51;Wolves;pztey2u-3;Álvaro Suárez;c121;Almería;0;15;15;0;0;0;0;0;0;1350;1350;0;;0;0;0;0;0;seizoenseinde;verhuurder
+2;c53;Coventry City;pmwcjvg-2;Nicolò Costa;c138;AC Milan;0;15;13;1;1;1;1;1;74;1350;1131.66875;0;0;1;0;4;88.478125;129.853125;seizoenseinde;verhuurder
+2;c55;Burnley;p1o00jh4-7;Archie Johnson;c241;Braga;0;16;16;0;0;0;0;0;73;1440;1440;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c56;Middlesbrough;p1bwofx5-1;Even Sørensen;c54;Southampton;0;16;16;0;0;0;0;0;73;1440;1400.6;0;0;0;0;3;39.4;0;seizoenseinde;verhuurder
+2;c56;Middlesbrough;p1hsosvd-4;Eoin Ryan;c900066;Ipswich Town;0;16;16;0;0;0;0;0;73;1440;1435.125;0;0;0;0;1;4.875;0;seizoenseinde;verhuurder
+2;c62;Leicester City;pm5v126-7;Amadou Kalulu;c244;Gil Vicente;0;4;0;2;2;0;0;4;78;360;83.578125;197.221875;1;0;0;0;0;276.421875;recall;andere club
+2;c900066;Ipswich Town;p1ofz9ns-5;Jack Hall;c44;Brentford;0;15;15;0;0;0;0;0;78;1350;1276.6375;0;0;0;0;1;73.3625;0;seizoenseinde;verhuurder
+2;c900066;Ipswich Town;p1lqir5m-5;Taras Kravchenko;c47;Nottingham Forest;3;12;12;0;0;0;0;0;75;1080;1068.50625;0;0;0;0;1;11.49375;0;seizoenseinde;verhuurder
+2;c69;Borussia Dortmund;p1qzwm8k-3;Nicolai Petersen;c138;AC Milan;0;19;19;0;0;0;0;0;78;1740;1740;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c69;Borussia Dortmund;p1q2nzuy-5;Idrissa Mbaye;c170;Paris Saint-Germain;0;19;19;0;0;0;0;0;78;1740;1740;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c70;Bayer Leverkusen;p1xeir9j-1;Anass Cherif;c38;Aston Villa;0;15;15;0;0;0;0;0;77;1350;1332.103125;0;0;0;0;1;17.896875;0;seizoenseinde;verhuurder
+2;c71;RB Leipzig;p1wujjvl-7;Harry Fletcher;c38;Aston Villa;0;9;9;0;0;0;0;0;79;810;789.190625;0;0;0;0;1;20.809375;0;normal;andere club
+2;c72;VfB Stuttgart;p11vtzjx-0;Marcus Robinson;c46;Crystal Palace;0;19;19;0;0;0;0;0;85;1710;1710;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c73;Freiburg;pwnc13l-0;Song Min-kyu;c108;Real Sociedad;0;17;17;0;0;0;0;0;78;1560;1560;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c75;Hoffenheim;pzuy69i-6;Jan Kučera;c0;PSV;0;15;15;0;0;0;0;0;69;1350;1346.240625;0;0;0;0;2;3.759375;0;seizoenseinde;verhuurder
+2;c75;Hoffenheim;p4tzmap-5;Dominik Klein;c69;Borussia Dortmund;0;15;15;0;0;0;0;0;78;1350;1350;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c76;Werder Bremen;p1it4oz1-7;Daizen Kobayashi;c70;Bayer Leverkusen;0;15;15;0;0;0;0;0;65;1350;1317.43125;0;0;0;0;2;32.56875;0;seizoenseinde;verhuurder
+2;c78;Borussia Mönchengladbach;ppc0s4f-7;Fabian Maier;c72;VfB Stuttgart;1;14;14;0;0;0;0;0;69;1260;1188.2625;0;0;0;0;2;71.7375;0;seizoenseinde;verhuurder
+2;c78;Borussia Mönchengladbach;p3g1ltu-8;Matthias Wagner;c69;Borussia Dortmund;0;15;15;0;0;0;0;0;72;1350;1350;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c79;Augsburg;p1g5sj0d-0;Dominik Seidel;c72;VfB Stuttgart;0;17;17;0;0;0;0;0;79;1560;1560;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c80;Wolfsburg;p14ib44o-2;Paul Schmidt;c85;Paderborn;0;15;14;1;0;0;0;1;81;1350;1199.1375;0;0;0;0;3;83.559375;67.303125;seizoenseinde;verhuurder
+2;c84;Hertha BSC;p16ucffj-2;George Green;c156;Palermo;0;16;16;0;0;0;0;0;70;1440;1410.971875;0;0;0;0;1;29.028125;0;seizoenseinde;verhuurder
+2;c89;St. Pauli;pz76hpw-0;Javier León;c75;Hoffenheim;0;17;17;0;0;0;0;0;75;1530;1530;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c92;Bochum;pccr6qw-8;Stefano Mariani;c146;Torino;0;8;7;0;1;8;1;0;72;720;577.1125;0;0;0;0;3;52.8875;90;normal;huurder
+2;c93;Darmstadt;pzdxkb6-9;Jayson Fitzgerald;c46;Crystal Palace;0;17;17;0;0;0;0;0;84;1530;1530;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c95;Magdeburg;p1nja3eh-0;Callum Holt;c900066;Ipswich Town;0;19;19;0;0;0;0;0;80;1710;1683.38125;0;0;0;0;1;26.61875;0;seizoenseinde;verhuurder
+2;c96;Karlsruher SC;pg6i6hu-1;Nico Brandt;c69;Borussia Dortmund;0;3;3;0;0;0;0;0;81;270;270;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c97;Arminia Bielefeld;popywi0-7;Felix Wagner;c73;Freiburg;0;21;21;0;0;0;0;0;78;1890;1890;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c100;Greuther Fürth;p1xjge3y-5;Florian Meyer;c91;Nürnberg;0;15;15;0;0;0;0;0;77;1350;1350;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c102;FC Barcelona;pew88kg-8;Christian Skov;c34;Arsenal;0;25;7;6;12;16;14;4;6;2250;470.9625;0;0;1;0;7;239.16875;1539.86875;seizoenseinde;verhuurder
+2;c102;FC Barcelona;p1psoe5z-6;Hugo Koné;c170;Paris Saint-Germain;0;11;11;0;0;0;0;0;58;990;939.1;0;0;0;0;2;50.9;0;normal;andere club
+2;c104;Atlético Madrid;p1oopze3-2;Bilal Rekik;c170;Paris Saint-Germain;0;22;22;0;0;0;0;0;71;1980;1980;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c106;Villarreal;p4a0ewr-7;Florent Shehu;c69;Borussia Dortmund;0;24;23;1;0;0;0;1;82;2160;2099.39375;0;0;0;0;1;22.18125;38.425;seizoenseinde;verhuurder
+2;c106;Villarreal;p1qs55y8-5;Álvaro Rubio;c70;Bayer Leverkusen;0;24;24;0;0;0;0;0;69;2160;2160;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c108;Real Sociedad;p1pqh8h3-0;Ritsu Hashimoto;c2;Ajax;0;3;0;3;0;0;0;3;62;270;160.540625;6.859375;1;1;0;0;0;109.459375;mutual;verhuurder
+2;c108;Real Sociedad;p1pdyjxz-2;Amari'i Latibeaudiere;c37;Chelsea;0;20;15;5;0;0;0;5;71;1800;1566.2;0;0;2;0;1;5.31875;228.48125;seizoenseinde;verhuurder
+2;c108;Real Sociedad;p1leycta-2;Jorge Ortega;c102;FC Barcelona;0;12;12;0;0;0;0;0;67;1080;1080;0;0;0;0;0;0;0;normal;buiten de 272
+2;c108;Real Sociedad;p1l4yr4b-1;Héctor Quintero;c102;FC Barcelona;0;20;20;0;0;0;0;0;67;1800;1800;0;0;0;0;0;0;0;mutual;verhuurder
+2;c108;Real Sociedad;p1ygul5m-5;Julian Weber;c68;Bayern München;0;19;19;0;0;0;0;0;62;1710;1710;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c111;Rayo Vallecano;pq9rcou-0;Fernando Hernández;c108;Real Sociedad;0;15;15;0;0;0;0;0;76;1350;1350;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c113;Alavés;polh2vq-3;Andrea Bruno;c136;Inter;3;14;14;0;0;0;0;0;66;1260;1260;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c113;Alavés;p1pvy7go-7;Sandro Ferrari;c138;AC Milan;0;17;17;0;0;0;0;0;77;1530;1515.328125;0;0;0;0;1;14.671875;0;seizoenseinde;verhuurder
+2;c115;Espanyol;p8ci22o-6;Jóhann Traustason;c109;Valencia;0;16;16;0;0;0;0;0;0;1440;1440;0;;0;0;0;0;0;seizoenseinde;verhuurder
+2;c116;Mallorca;pc6o2rd-7;Kyle Robinson;c41;Newcastle United;0;16;16;0;0;0;0;0;75;1440;1340.11875;0;0;0;0;3;99.88125;0;seizoenseinde;verhuurder
+2;c116;Mallorca;p14u17se-5;Aurélien Thomas;c174;Lille;0;16;16;0;0;0;0;0;75;1440;1426.0125;0;0;0;0;1;13.9875;0;seizoenseinde;verhuurder
+2;c121;Almería;pbepxwy-4;Jayson Kavanagh;c54;Southampton;1;14;14;0;0;0;0;0;72;1174.9875;1155.0125;0;0;0;1;1;19.975;0;seizoenseinde;verhuurder
+2;c121;Almería;pb3qt4g-3;Rodrigo Martínez;c50;West Ham;0;15;15;0;0;0;0;0;69;1350;1350;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c121;Almería;pidlubw-3;Ahn Seol-young;c109;Valencia;0;15;15;0;0;0;0;0;77;1350;1350;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c123;Las Palmas;p13kq8vn-5;Hiroki Ogawa;c106;Villarreal;0;18;18;0;0;0;0;0;73;1620;1620;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c123;Las Palmas;p1hc5jsr-8;Gustavo Oliveira;c239;Sporting CP;0;18;18;0;0;0;0;0;80;1620;1620;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c123;Las Palmas;pzjfcdv-0;Alejandro Navarro;c121;Almería;2;16;16;0;0;0;0;0;0;1418.271875;1418.271875;0;;0;1;0;0.0;0;seizoenseinde;verhuurder
+2;c124;Eibar;p1i220zz-1;Stanislav Kováč;c5;N.E.C.;2;14;14;0;0;0;0;0;86;1290;1290;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c126;Granada;pwdtt3t-8;Carlos Santos;c116;Mallorca;0;17;17;0;0;0;0;0;79;1530;1530;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c127;Málaga;pme1o0b-4;Jan Fuchs;c93;Darmstadt;0;16;8;6;2;0;0;8;0;1440;803.55;0;;3;0;2;60.703125;575.746875;seizoenseinde;verhuurder
+2;c127;Málaga;p6vt5ds-9;Ryan Jansen;c6;FC Utrecht;0;8;8;0;0;0;0;0;68;720;670.3375;0;0;0;0;2;49.6625;0;normal;andere club
+2;c900133;Deportivo La Coruña;p1yztp4-1;Alessandro Esposito;c107;Athletic Bilbao;0;16;16;0;0;0;0;0;66;1440;1395.23125;0;0;0;0;2;44.76875;0;seizoenseinde;verhuurder
+2;c900133;Deportivo La Coruña;p1563hpu-4;Bradley Dubois;c175;Lens;0;16;16;0;0;0;0;0;66;1440;1440;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c136;Inter;pke2q75-5;Rodrigo;c104;Atlético Madrid;0;22;0;6;16;22;22;0;13;1980;110.175;147.225;1;0;0;0;0;1869.825;seizoenseinde;verhuurder
+2;c136;Inter;pfew7bh-2;Amadou Bakambu;c37;Chelsea;0;22;22;0;0;0;0;0;0;1980;1638.709375;0;;0;0;11;341.290625;0;seizoenseinde;verhuurder
+2;c137;Roma;po1z1u8-2;Geovany;c36;Liverpool;0;20;20;0;0;0;0;0;68;1830;1829.75625;0;0;0;0;1;0.24375;0;seizoenseinde;verhuurder
+2;c138;AC Milan;p1veyyix-8;Matthias Pichler;c68;Bayern München;0;15;15;0;0;0;0;0;76;1350;1350;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c139;Juventus;pp5ga9o-5;Eduardo Silva;c136;Inter;0;25;25;0;0;0;0;0;71;2280;2280;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c140;Napoli;pf67u9f-9;Morgan Wood;c34;Arsenal;0;21;21;0;0;0;0;0;77;1920;1920;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c140;Napoli;povgokp-2;Samuel Acheampong;c136;Inter;0;21;16;4;1;1;0;5;63;1920;1585.55625;0;0;0;0;3;109.303125;225.140625;seizoenseinde;verhuurder
+2;c141;Como;pbhgsu5-6;Samuel Danso;c139;Juventus;0;15;15;0;0;0;0;0;70;1350;1350;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c142;Lazio;pjk3x48-6;Carlos Gómez;c104;Atlético Madrid;0;23;3;17;3;23;20;0;53;2100;942.825;170.175;1;0;0;2;73.265625;1083.909375;option;huurder
+2;c142;Lazio;p1m0icul-4;Josh Wright;c42;Brighton;0;23;23;0;0;0;0;0;46;2100;1632.790625;0;0;0;0;12;467.209375;0;seizoenseinde;verhuurder
+2;c143;Atalanta;pc8chsa-8;Vinícius Gomes;c140;Napoli;0;8;8;0;0;0;0;0;73;720;594.6;0;0;0;0;4;125.4;0;normal;buiten de 272
+2;c144;Bologna;pfl0o4t-0;Fernando Ortiz;c112;Sevilla;1;14;14;0;0;0;0;0;70;1260;1214.7;0;0;0;0;1;45.3;0;seizoenseinde;verhuurder
+2;c144;Bologna;p1wkjy6m-6;Hamdi Fahmy;c38;Aston Villa;0;15;15;0;0;0;0;0;72;1350;1350;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c146;Torino;pi3m8mx-4;Óscar Gómez;c109;Valencia;0;17;17;0;0;0;0;0;0;1530;1493.228125;0;;0;0;2;36.771875;0;seizoenseinde;verhuurder
+2;c147;Genoa;p1s5xp8x-9;Luca Romano;c139;Juventus;0;19;19;0;0;0;0;0;69;1740;1740;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c150;Frosinone;phtmmxy-5;Mikel Sanz;c109;Valencia;0;16;16;0;0;0;0;0;74;1440;1437.115625;0;0;0;0;1;2.884375;0;seizoenseinde;verhuurder
+2;c150;Frosinone;paaf9xh-1;Tommaso Lombardi;c140;Napoli;0;16;16;0;0;0;0;0;73;1440;1440;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c152;Sassuolo;p14h97ig-0;Morgan Lloyd;c56;Middlesbrough;0;16;16;0;0;0;0;0;87;1440;1440;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c153;Lecce;p1ki2rvz-1;Giacomo Martini;c155;Monza;0;16;11;1;4;0;0;5;77;1440;997.971875;110.828125;1;4;0;1;23.996875;418.03125;seizoenseinde;verhuurder
+2;c153;Lecce;p1gtshnz-1;Jari Willems;c5;N.E.C.;0;16;16;0;0;0;0;0;27;1440;1332.315625;0;0;0;0;6;107.684375;0;seizoenseinde;verhuurder
+2;c156;Palermo;p1rblmz4-6;Oliver Holt;c900066;Ipswich Town;0;15;15;0;0;0;0;0;69;1350;1299.203125;0;0;0;0;4;50.796875;0;option;huurder
+2;c157;Cremonese;p1a8la9j-6;Julian Wagner;c77;Mainz 05;0;15;15;0;0;0;0;0;66;1350;1350;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c159;Pisa;p1pr0km9-7;Brahim Bennani;c151;Parma;0;15;15;0;0;0;0;0;70;1350;1350;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c160;Modena;p2gjk8q-3;Nacho Guerrero;c900133;Deportivo La Coruña;0;14;14;0;0;0;0;0;0;1260;1260;0;;0;0;0;0;0;seizoenseinde;verhuurder
+2;c168;Carrarese;p9dc07d-7;Moritz Krause;c96;Karlsruher SC;1;16;16;0;0;0;0;0;72;1440;1440;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c168;Carrarese;pvig02q-4;Loïs De Backer;c218;Beveren;0;17;17;0;0;0;0;0;78;1530;1530;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c173;Lyon;pzutnkc-8;Mattia Galli;c142;Lazio;0;19;19;0;0;0;0;0;82;1710;1680.775;0;0;0;0;2;29.225;0;seizoenseinde;verhuurder
+2;c173;Lyon;pdamhj9-3;Tyler Hill;c41;Newcastle United;0;18;18;0;0;0;0;0;77;1620;1620;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c174;Lille;p1m8x5w7-5;César Gómez;c102;FC Barcelona;0;22;22;0;0;0;0;0;72;1980;1980;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c177;Strasbourg;p1c1p0zj-8;Barış Şimşek;c71;RB Leipzig;3;12;12;0;0;0;0;0;87;1080;1080;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c178;Brest;prhjptz-5;Paul Seidel;c92;Bochum;0;1;0;0;1;1;1;0;83;90;0;74.7;1;0;0;0;0;90;recall;verhuurder
+2;c178;Brest;p1imkhns-10;Florian Roux;c172;Monaco;0;15;15;0;0;0;0;0;75;1350;1341.63125;0;0;0;0;1;8.36875;0;seizoenseinde;verhuurder
+2;c179;Nice;pqjqydt-1;Manuel Méndez;c108;Real Sociedad;2;16;16;0;0;0;0;0;74;1440;1427.025;0;0;0;0;1;12.975;0;seizoenseinde;verhuurder
+2;c179;Nice;p1ev22s0-4;Désiré Legrand;c173;Lyon;0;18;17;1;0;0;0;1;66;1620;1592.80625;0;0;0;0;0;0;27.19375;seizoenseinde;verhuurder
+2;c180;Toulouse;p1qb144z-0;Raphaël Mendy;c187;Nantes;0;8;8;0;0;0;0;0;76;720;720;0;0;0;0;0;0;0;normal;andere club
+2;c180;Toulouse;peztn2y-5;Martin Diallo;c105;Real Betis;0;15;15;0;0;0;0;0;73;1350;1304.940625;0;0;0;0;4;45.059375;0;seizoenseinde;verhuurder
+2;c180;Toulouse;p1udo5tp-2;Karl Kaboré;c176;Rennes;0;15;15;0;0;0;0;0;66;1350;1346.178125;0;0;0;0;1;3.821875;0;seizoenseinde;verhuurder
+2;c180;Toulouse;p1rljqn3-0;Mikel Calvo;c118;Levante;0;15;13;2;0;0;0;2;0;1350;1274.075;0;;1;0;1;28.74375;47.18125;seizoenseinde;verhuurder
+2;c182;Lorient;p1u26vdo-0;Benedikt Müller;c73;Freiburg;0;15;15;0;0;0;0;0;83;1350;1350;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c183;Auxerre;pk75ncb-2;Diego Martínez;c116;Mallorca;0;17;17;0;0;0;0;0;73;1530;1455.25625;0;0;0;0;5;74.74375;0;seizoenseinde;verhuurder
+2;c184;Reims;p6hoajk-5;Moussa Ndao;c147;Genoa;0;16;16;0;0;0;0;0;85;1470;1470;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c184;Reims;p1ukkb6z-7;André Bangoura;c171;Marseille;0;8;8;0;0;0;0;0;82;750;750;0;0;0;0;0;0;0;normal;buiten de 272
+2;c185;Saint-Étienne;p1p71d8b-5;Manuel Grasso;c151;Parma;0;8;8;0;0;0;0;0;76;720;685.496875;0;0;0;0;3;34.503125;0;normal;andere club
+2;c186;Troyes;pyvq8ck-7;Guillermo Pérez;c116;Mallorca;0;16;16;0;0;0;0;0;78;1440;1440;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c188;Le Havre;p19p44j9-1;Krépin Toko;c184;Reims;0;17;17;0;0;0;0;0;76;1560;1560;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c188;Le Havre;p1c0bgp4-3;Alejandro Rubio;c123;Las Palmas;0;17;17;0;0;0;0;0;76;1560;1520.015625;0;0;0;0;2;39.984375;0;seizoenseinde;verhuurder
+2;c189;Montpellier;ps3b20m-0;Ibrahim Simon;c180;Toulouse;0;16;16;0;0;0;0;0;79;1470;1450.75;0;0;0;0;1;19.25;0;seizoenseinde;verhuurder
+2;c190;Metz;pv6tthy-3;Francisco Ferreira;c248;Rio Ave;0;15;8;5;2;0;0;7;65;1350;731.2625;146.2375;1;1;0;5;142.6625;476.075;seizoenseinde;verhuurder
+2;c191;Annecy;p1kkt53z-3;Raphaël Dupont;c179;Nice;0;16;16;0;0;0;0;0;83;1470;1470;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c191;Annecy;p1yhzrd2-2;Nicolò Bianchi;c155;Monza;0;4;0;3;1;4;4;0;80;390;25.403125;286.596875;1;0;0;0;0;364.596875;recall;verhuurder
+2;c191;Annecy;ppvf2ez-1;Rodrigo Gomes;c245;Santa Clara;0;16;16;0;0;0;0;0;77;1470;1435.0875;0;0;0;0;2;34.9125;0;seizoenseinde;verhuurder
+2;c193;Dunkerque;phtjy09-5;Sergio Fernández;c122;Racing Santander;0;18;18;0;0;0;0;0;79;1650;1648.496875;0;0;0;0;1;1.503125;0;seizoenseinde;verhuurder
+2;c197;Pau;pruqjhm-4;Warren Blanc;c180;Toulouse;0;18;18;0;0;0;0;0;82;1650;1650;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c198;Clermont;pphrvg4-2;Moussa Thomas;c177;Strasbourg;0;19;19;0;0;0;0;0;68;1710;1710;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c198;Clermont;p2cafg-4;Jordan Leroy;c184;Reims;0;19;19;0;0;0;0;0;74;1710;1704.996875;0;0;0;0;1;5.003125;0;seizoenseinde;verhuurder
+2;c200;Laval;ppwid78-8;Lucas Barbosa;c81;Union Berlin;0;2;2;0;0;0;0;0;77;180;180;0;0;0;0;0;0;0;normal;andere club
+2;c202;Bastia;p1rgoodc-1;Lucas Martin;c217;OH Leuven;0;17;17;0;0;0;0;0;73;1560;1560;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c205;Club Brugge;p118ro17-5;Fabio Caruso;c142;Lazio;0;16;16;0;0;0;0;0;79;1440;1279.11875;0;0;0;0;7;160.88125;0;seizoenseinde;verhuurder
+2;c205;Club Brugge;p1p9y2qp-6;Marko Kostić;c44;Brentford;0;16;16;0;0;0;0;0;75;1440;1367.515625;0;0;0;0;5;72.484375;0;seizoenseinde;verhuurder
+2;c208;Gent;p6w426z-1;Iván Cruz;c111;Rayo Vallecano;1;17;17;0;0;0;0;0;78;1530;1478.24375;0;0;0;0;2;51.75625;0;seizoenseinde;verhuurder
+2;c209;Charleroi;p1goetgd-1;Lasha Kiteishvili;c76;Werder Bremen;0;19;19;0;0;0;0;0;73;1710;1710;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c209;Charleroi;pqjgjby-20;Vincent Agbadou;c150;Frosinone;0;19;19;0;0;0;0;0;83;1710;1710;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c211;Antwerp;p1i9pt1-0;Sam Moore;c53;Coventry City;0;10;7;2;1;0;0;3;73;930;514.20625;164.69375;1;1;0;6;236.525;179.26875;recall;verhuurder
+2;c212;Standard;p7bn3mh-6;Federico Giordano;c147;Genoa;0;15;15;0;0;0;0;0;80;1350;1323.1125;0;0;0;0;1;26.8875;0;seizoenseinde;verhuurder
+2;c212;Standard;p103ejrt-2;Cyle Campbell;c121;Almería;0;15;15;0;0;0;0;0;0;1350;1350;0;;0;0;0;0;0;seizoenseinde;verhuurder
+2;c215;Cercle Brugge;p1dwml3z-1;Javier Vázquez;c128;Leganés;0;22;9;0;13;0;0;13;71;1980;452.946875;952.853125;1;0;0;8;357.053125;1170;seizoenseinde;verhuurder
+2;c215;Cercle Brugge;p1velw9c-1;Josh Cole;c51;Wolves;0;22;22;0;0;0;0;0;83;1980;1962.025;0;0;0;0;1;17.975;0;seizoenseinde;verhuurder
+2;c215;Cercle Brugge;pevihzm-4;Carlos López;c113;Alavés;0;22;22;0;0;0;0;0;76;1980;1980;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c217;OH Leuven;p1ph7swc-8;Bradley Bernard;c205;Club Brugge;0;15;15;0;0;0;0;0;62;1350;1350;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c217;OH Leuven;p1cde09x-3;Mats van der Meer;c7;sc Heerenveen;0;15;15;0;0;0;0;0;69;1350;1350;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c217;OH Leuven;p1hapg8z-6;Simone Esposito;c76;Werder Bremen;0;15;15;0;0;0;0;0;63;1350;1317.228125;0;0;0;0;2;32.771875;0;seizoenseinde;verhuurder
+2;c224;RWDM;psxrhqb-0;Ibrahim Garcia;c212;Standard;1;16;16;0;0;0;0;0;86;1440;1440;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c232;Heist;p1qp0x83-7;Jordan Holt;c58;Sheffield United;0;16;16;0;0;0;0;0;83;1470;1470;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c239;Sporting CP;pj229z1-7;Filip Kamiński;c34;Arsenal;0;12;12;0;0;0;0;0;79;1080;1080;0;0;0;0;0;0;0;normal;verhuurder
+2;c243;Vitória SC;pd1o0z9-4;Hugo Fernández;c123;Las Palmas;0;19;19;0;0;0;0;0;81;1710;1685.2125;0;0;0;0;2;24.7875;0;seizoenseinde;verhuurder
+2;c244;Gil Vicente;pf5i3ol-5;Javier Gil;c113;Alavés;0;18;18;0;0;0;0;0;75;1620;1620;0;0;0;0;0;0;0;option;huurder
+2;c244;Gil Vicente;p1yd7svh-7;Fermín Santos;c241;Braga;0;18;18;0;0;0;0;0;79;1620;1620;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c245;Santa Clara;pjcsank-0;Gianluca Lombardi;c160;Modena;0;16;16;0;0;0;0;0;78;1440;1440;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c247;Arouca;p13wm2gr-3;Leon Herrmann;c85;Paderborn;0;15;11;1;3;0;0;4;64;1350;816.45625;47.54375;1;2;0;8;197.859375;335.684375;seizoenseinde;verhuurder
+2;c247;Arouca;p8l65va-6;Duarte Coelho;c241;Braga;0;15;15;0;0;0;0;0;77;1350;1295.38125;0;0;0;0;3;54.61875;0;seizoenseinde;verhuurder
+2;c251;Nacional;pka6g0h-5;Davide Bruno;c148;Udinese;0;15;15;0;0;0;0;0;71;1350;1350;0;0;0;0;0;0;0;seizoenseinde;verhuurder
+2;c271;Boavista;pmfumr5-6;Garry Duarte;c244;Gil Vicente;0;15;15;0;0;0;0;0;75;1350;1350;0;0;0;0;0;0;0;seizoenseinde;verhuurder

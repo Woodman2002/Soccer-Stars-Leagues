@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import {engine} from '../tests/bundle.mjs';
 
-const {world_career:C,world_deals:D,world_licence:V,world_finance:F,world_competitions:K,world_recruitment:R,talent29:T}=await engine();
+const {world_career:C,world_deals:D,world_licence:V,world_market:M,world_finance:F,world_competitions:K,world_recruitment:R,talent29:T}=await engine();
 const euro=x=>Math.round(x*1000);
 const w=C.createWorld('c0',23901),clubs=['c233','c235','c234'].map(id=>w.teams[id]);
 w.year=9;D.init20(w);
@@ -92,6 +92,58 @@ for(w.day=1;w.day<=end;w.day++){
 }
 w.day=end;
 assert.equal(week,53);
+// Take one independent copy after the last payday. The regular probe
+// must retain its original contracts and the old hearing comparisons.
+if(process.argv.includes('--slotronde27')){
+ const copy=structuredClone(w),direct=structuredClone(w),result=[];
+ const {retention20,renewPlan20}=D;
+ for(const original of clubs){
+  const t=copy.teams[original.id],q=journeys.get(t.id),before=t.cash;
+  const old=copy.estates22.find(x=>x.id===t.id);
+  assert.ok(old.restarted43===copy.year&&old.unpaid11>0&&!V.banned(t,copy.year));
+  const rows=t.roster.map(p=>({id:p.id,naam:p.name,weekloon:euro(p.week17),besproken:0}));
+  D.retention20=(a,b,p,...args)=>{
+   if(b===t)rows.find(x=>x.id===p.id).besproken++;
+   return retention20(a,b,p,...args);
+  };
+  D.renewPlan20=(a,b,p,decision,pending)=>{
+   const review={variants44:[]};
+   const deal=renewPlan20(a,b,p,decision,pending,review);
+   const item=rows.find(x=>x.id===p.id);
+   if(deal){
+    const plan=F.commitment42(a,b,p,{...deal,renew:true});
+    item.jaarbegroting=plan.rows.map(r=>euro(r.cash));
+    item.tekengeld=euro(deal.fee);
+   }else{
+    item.redenen=[...new Set(review.variants44.map(v=>v.reason||v.decision).filter(Boolean))];
+   }
+   return deal;
+  };
+  try{M.finalReview42(copy,t)}finally{Object.assign(D,{retention20,renewPlan20})}
+  M.finalReview42(direct,direct.teams[t.id]);
+  assert.deepEqual(t.roster,direct.teams[t.id].roster);
+  assert.equal(t.cash,direct.teams[t.id].cash);
+  assert.equal(rows.length,7);
+  for(const [i,p] of t.roster.entries()){
+   const row=rows[i];
+   assert.ok(row.besproken>=1);
+   row.jaren=p.contract;row.nieuw_weekloon=euro(p.week17);
+   if(row.jaarbegroting)assert.ok(p.contract>1);
+   if(p.contract===1)assert.equal(row.weekloon,row.nieuw_weekloon);
+  }
+  assert.equal(euro(before-t.cash),rows.reduce((n,r)=>n+(r.tekengeld||0),0));
+  const signed=rows.filter(x=>x.jaren>1).length;
+  assert.ok(signed>0);
+  result.push({club:t.name,jaar:copy.year,dag:copy.day,oude_boedel_open:old.unpaid11>0,
+   nieuwe_lening:euro(old.loan),jaarloon:euro(opening.get(original).plan.weekly*52),
+   scouting:q&&{dag:q.day,terug:q.due,kosten:q.price,kennis:q.score},
+   kas_na_week_52:euro(before),kas_na_besluiten:euro(t.cash),doorlopend:signed,spelers:rows});
+ }
+ const file=process.argv[process.argv.indexOf('--slotronde27')+1];
+ assert.ok(file&&!file.startsWith('--'),'Geef na --slotronde27 een JSON-bestandsnaam.');
+ (await import('node:fs')).writeFileSync(file,JSON.stringify(result,null,2)+'\n');
+}
+
 for(const t of clubs){
  const before=t.cash,sponsor=F.paidSponsor11(w,t),forecast=F.budgetForecast(w,t).closing;
  F.endSales9(w,t);

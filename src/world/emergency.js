@@ -23,7 +23,7 @@ function shortage14(w,f,pool){
   // If neither club can play, prefer the existing first-leg advantage,
   // then the smaller shortfall and prior sporting results. No re-draw.
   const numbers=sides.map(t=>{
-   const games=w.fixtures.filter(x=>x.sc&&!x.withdrawn22&&x.day<f.day&&x.type!=='friendly'&&(x.h===t.id||x.a===t.id));
+   const games=w.fixtures.filter(x=>x.sc&&!x.withdrawn22&&x.day<f.day&&x.type!=='friendly'&&!modWorldInternational.practice49(x)&&(x.h===t.id||x.a===t.id));
    let pts=0,diff=0,gf=0;
    for(const g of games){
     const s=+(g.a===t.id),d=g.sc[s]-g.sc[1-s];
@@ -73,7 +73,7 @@ function settle14(w,f,info,teams){
  // No attendance, player goals, bonuses for appearances, or phantom
  // minutes. Unsatisfied season-ticket obligations stay in deferred revenue
  // and are refunded by endSales9. Competition prizes follow qualification.
- teams.forEach((t,s)=>{if(w.teams[t.id])modWorldFinance.creditPrize(w.teams[t.id],f,s)});
+ teams.forEach((t,s)=>{if(w.teams[t.id])modWorldFinance.creditPrize(w.teams[t.id],f,s,w.fixtures)});
  if(!w.custom){
   modWorldDeals.match20(w,f,teams,{teams,forfeit14:info});hall32.match(w,f,teams,null);
   if(!w.unemployed20&&f.type==='league'&&[f.h,f.a].includes(w.club))modWorldBoard.boardMeeting(w);

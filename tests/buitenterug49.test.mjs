@@ -1,0 +1,87 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {engine} from './bundle.mjs';
+globalThis.window={addEventListener(){}};
+globalThis.matchMedia=()=>({matches:false,addEventListener(){}});
+globalThis.document={addEventListener(){},documentElement:{classList:{toggle(){}}}};
+globalThis.location=new URL('https://localhost/');
+const {world_storage:S}=await engine('ui/game.js','ui/month.js');
+const {world_prices:P,world_career:C,world_international:I,world_international_duty:D,core_formations:F,
+ core_ai:A,core_match_stats:M,world_training:H,world_abroad:B,world_competitions:K,world_deals:L,talent29:Y,hall32}=await engine();
+const byId=(w,uid)=>I.registered42(w).get(uid);
+const keys=list=>list.map(x=>x.id);
+const reload=async w=>(await S.readBackupFile(await S.backupFile({format:'ssl-backup-1',w}))).w;
+const euro=n=>Math.round(n*1000);
+function single(w,id){
+ const people=[...Object.values(w.teams),...B.schools42(w),{roster:w.free}].flatMap(t=>t.roster.filter(p=>p.id===id));
+ assert.equal(people.length,1);assert.equal(people[0],byId(w,id));return people[0];
+}
+function propose(w,buyer,seller,p){
+ const q=B.contract42(w,buyer,seller,p,3);
+ assert.ok(q.willing,q.reason);
+ const fee=seller.outside42?B.quote42(w,seller,p,buyer).ask:P.terms28(w,seller,p,0,buyer).ask;
+ const bid={role:q.role,years:q.years,weekly:q.weekly,sign:q.fee,fee};
+ const answer=B.submit42(w,buyer,seller,p,bid);assert.equal(answer.reason,'');
+ return {bid,day:answer.due};
+}
+test('X-09 · Reo Watanabe, scouting, land, twee echte bieders, blessure, contract en terugkeer',async()=>{
+ const base=C.createWorld('c0',23901),jp='nJPN',uid='p1ph7o09-0';
+ const school=B.employer42(base,'extJPN'),student=school.roster.find(p=>p.id===uid);
+ const birth=structuredClone(student.birth);
+ base.day=30;
+ const offer=Y.ask(base,school,school,student,undefined,3);
+ assert.equal(Y.offer(base,school,school,student,offer.weekly,offer.years,true),'');
+ assert.ok(Y.conclude(base,school,student));assert.equal(student.school29[4],school.id);
+ base.day=34;
+ const viewer=base.teams.c0,budget=viewer.cash;
+ assert.ok(Y.start(base,'Japan','mass',null,0,{},uid));
+ base.day=Y.orders42(base)[0].due;Y.complete(base);Y.complete(base);
+ assert.equal(euro(budget-viewer.cash),500);
+ assert.equal(base.reports15.length,1);assert.ok(base.reports15[0].focused21);
+ assert.ok(JSON.stringify(base.reports15[0].rows).includes(uid));
+ // A calendar fixture for this test only. The match engine plays it in full.
+ base.day=161;base.coach=jp;hall32.sync(base);
+ const f=K.fixture(base,162,jp,'nAUS','intl','Azië Cup',6,true);
+ const choices=[uid,...keys(I.eligibleNationals(base,jp)).filter(k=>k!==uid).slice(0,8)];
+ assert.ok(I.chooseNationals(base,jp,choices));
+ base.day=162;D.prepareDuty(base);
+ assert.ok(C.nationalPlan44(base,f,choices.slice(0,5),F.forms.Breed,'Breed'));
+ const match=A.simulate(C.matchFor(base,f));assert.ok(C.commitMatch(base,f,match.score,match.winner,match));
+ const minutes=student.life20.countryMin21;
+ assert.ok(minutes>0);assert.equal(student.caps15,1);
+ base.day=164;D.prepareDuty(base);
+ const before=[viewer,base.teams.c1,school].map(t=>euro(t.cash));
+ const offers=[viewer,base.teams.c1].map(t=>propose(base,t,school,student));
+ assert.equal(base.crossBids42.length,2);
+ assert.equal(offers[0].day,offers[1].day);
+ assert.equal(offers[0].bid.fee,offers[1].bid.fee);
+ base.day=165;
+ H.health21.injury(base,student,{days:5,kind:'Enkelklacht'},school,'Interlandtraining');
+ const medical=structuredClone(student.med12.injuries[0]);
+ const w=await reload(base);
+ w.day=offers[0].day;D.prepareDuty(w);B.settle42(w);B.settle42(w);
+ const p=single(w,uid),t=w.teams.c1,b=B.employer42(w,'extJPN');
+ assert.ok(t.roster.includes(p));assert.equal(p.injuredUntil,170);
+ assert.deepEqual(p.med12.injuries[0],medical);
+ assert.equal(euro(w.teams.c0.cash),before[0]);
+ assert.equal(euro(t.cash),before[1]-euro(offers[1].bid.fee+offers[1].bid.sign));
+ assert.equal(euro(b.cash),before[2]+euro(offers[1].bid.fee));
+ assert.equal(p.week17,offers[1].bid.weekly);
+ w.day=169;
+ const costs=[euro(b.cash),euro(t.cash)],back=propose(w,b,t,p);
+ assert.ok(back.day>=p.injuredUntil);
+ const pending=await reload(w);
+ pending.day=back.day;B.settle42(pending);B.settle42(pending);
+ const result=await reload(pending),u=single(result,uid),home=B.employer42(result,'extJPN');
+ assert.ok(home.roster.includes(u));
+ assert.equal(euro(home.cash),costs[0]-euro(back.bid.fee+back.bid.sign));
+ assert.equal(euro(result.teams.c1.cash),costs[1]+euro(back.bid.fee));
+ assert.equal(result.foreignFlows42.filter(x=>x.id===uid).length,2);
+ assert.equal(u.life20.events.filter(x=>x[2]==='Transfer').length,2);
+ assert.equal(u.week17,back.bid.weekly);assert.deepEqual(u.birth,birth);
+ assert.equal(u.caps15,1);assert.equal(u.life20.countryMin21,minutes);
+ assert.equal(I.nation49(u),'JPN');assert.equal(u.school29[0],home.id);
+ assert.deepEqual(u.med12.injuries[0],medical);assert.equal(u.fit,p.fit);
+ assert.ok(u.injuredUntil<=result.day);
+ console.log('Reo',minutes,offers,back,'fitheid',u.fit);
+});

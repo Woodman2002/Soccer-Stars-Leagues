@@ -1,18 +1,19 @@
 // Een terugbelproef vereist een betaalbare indicatie. Beide begrotingen blijven actief.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {voorDuurEnClubs49} from './clubstart49.mjs';
 import {engine} from './bundle.mjs';
 globalThis.window={addEventListener(){}};
 globalThis.matchMedia=()=>({matches:false,addEventListener(){}});
 globalThis.document={addEventListener(){},documentElement:{classList:{toggle(){}}}};
 globalThis.location=new URL('https://localhost/');
-const {world_storage:S}=await engine('ui/game.js','ui/month.js');
-const {world_career:C,world_deals:D,talent29:Y}=await engine();
+const {world_storage:S,ui_desk:UI}=await engine('ui/game.js','ui/month.js');
+const {data_clubs:K,world_finance:F,world_career:C,world_deals:D,talent29:Y}=await engine();
 const sample=C.createWorld('c0',23903);
 sample.day=1;C.academy14.open(sample);
 const id='p1lkchag-2';
-function fixture(age=18,key=id,funded=true){
- const w=structuredClone(sample);w.day=164;
+function fixture(age=18,key=id,funded=true,source=sample){
+ const w=structuredClone(source);w.day=164;
  // Kas van deze twee clubs in de oorspronkelijke start 23903. De kandidaat,
  // concurrentie, loonkosten en alle controles zijn van de actuele wereld.
  if(funded){
@@ -35,12 +36,22 @@ function first({w,t,p}){
  Y.openContacts45(w);
 }
 test('JT13 · Zonder dekking maken PSV en Monaco in de actuele opening geen terugbelafspraak',()=>{
- for(const funded of [false,true]){
-  const {w,t,p}=fixture(18,id,funded);
+ const prior=voorDuurEnClubs49(C,F,K,'c0',23903);
+ prior.day=1;C.academy14.open(prior);
+ for(const stage of ['opening','voor-duur','voor-loonstap','gedekt']){
+  const funded=stage==='gedekt';
+  const {w,t,p}=fixture(18,id,funded,stage==='voor-duur'?prior:sample);
   const buyer=w.teams.c172;
-  if(!funded){
-   assert.equal(t.cash,846.069);
-   assert.equal(buyer.cash,-520.206);
+  if(stage==='opening'){
+   assert.equal(t.cash,852.087);
+   assert.equal(buyer.cash,-534.176);
+  }else if(stage==='voor-duur'){
+   assert.equal(t.cash,746.308);
+   assert.equal(buyer.cash,-238.499);
+  }else if(stage==='voor-loonstap'){
+   // Herhaal ook de vorige kasgrenzen met de huidige kandidaat.
+   t.cash=846.069;
+   buyer.cash=-520.206;
   }
   assert.equal(Y.canContact45(w,t,t,p),funded);
   assert.equal(Y.canContact45(w,buyer,t,p,true),funded);
@@ -257,4 +268,73 @@ test('JT12 · Eigenaar met en zonder trainersbaan kan zelf bellen of de eigen je
    assert.deepEqual(p.contact45.clubs,[t.id]);
   }
  }
+});
+
+test('JT14 · Terugbelbericht opent de juiste jeugdspeler bij de bevoegde club, ook bij een buitenlandse opleiding',()=>{
+ for(const external of [false,true]){
+  const a=fixture(19,external?'p7ul4l0-0':id),{w,t,p}=a,mine=w.teams.c0;
+  assert.ok(Y.contact45(w,mine,t,p));
+  w.nextEntries41=[[mine.id],[],[]];
+  assert.equal(Y.route42(w,t,p,2,true,{before:87,after:87}),'stay');
+  first(a);
+  const n=w.news.find(x=>x.youth29===p.id);
+  assert.equal(n.office32,mine.id);assert.match(n.msg,/Champions League/);
+  const old={...n,msg:p.name+' · Het Champions League-ticket van PSV is bevestigd. Bekijk vandaag bij Scouting › Jeugd opnieuw of je een voorstel wilt doen.'};
+  delete old.office32;
+  const link='academy14:inspect:'+p.id;
+  for(const source of [n,old]){
+   assert.ok(UI.letter(w,source).includes(link));
+   assert.doesNotMatch(UI.letter(w,source),/vandaag|openbids/);
+  }
+  assert.ok(!UI.letter(w,{...n,office32:'c1'}).includes(link));
+  if(external){
+   // Two present desks, one old letter without an office ID. Player
+   // identity alone cannot tell us which club received that message.
+   const other=w.teams.c172;
+   D.owner21(w).active=other.id;
+   p.contact45.clubs.push(other.id);w.entries[0].push(other.id);
+   assert.doesNotMatch(UI.letter(w,old),/office42:|academy14:/);
+   assert.ok(UI.letter(w,n).includes(link));
+   p.contact45.clubs.shift();
+   assert.ok(UI.letter(w,old).includes('office42:Jeugd:'+p.id));
+   p.contact45.clubs=[mine.id];w.entries[0]=[mine.id];
+   delete w.owner21.active;
+  }
+  const owner={...n,owner32:true};
+  D.owner21(w).active=mine.id;
+  assert.ok(UI.letter(w,owner).includes('office42:Jeugd:'+p.id));
+  delete w.owner21.active;
+  assert.doesNotMatch(UI.letter(w,owner),/office42:|academy14:/);
+  assert.doesNotMatch(UI.letter(w,{...n,youth29:'onbekend'}),/academy14:/);
+  w.day=1;
+  assert.ok(!Y.returning45(w,p,mine));
+  if(external)assert.ok(!UI.letter(w,n).includes(link));
+  assert.doesNotMatch(UI.letter(w,old),/vandaag/);
+  assert.ok(old.msg.includes('vandaag'));
+ }
+});
+test('JT15 · De verjaardag op de dag van het nieuwe seizoen telt vóór het terugbelbericht',async()=>{
+ const {world_birthdays:B}=await engine();
+ for(const key of [705,706]){
+  const a=fixture(20),{w,t,p}=a;
+  p.birth={key,year:2006};
+  assert.ok(Y.contact45(w,t,t,p));assert.equal(closing(a),'stay');
+  w.entries=w.nextEntries41;delete w.nextEntries41;
+  w.year++;t.intake14.year=w.year;w.day=0;
+  B.birthdays(w,true);
+  assert.equal(p.age,key===705?21:20);
+  Y.openContacts45(w);
+  assert.equal(w.news.some(n=>n.youth29===p.id),key===706);
+  assert.equal(!!p.contact45,key===706);
+ }
+});
+test('JT16 · Gespreksverzoek of uitgesteld besluit gaat naar overleg, een bestuurswissel naar de bestuurskamer',()=>{
+ const {w,t}=fixture();
+ const note={year:w.year,day:w.day,office32:t.id};
+ for(const text of ['Een voorstel. Bekijk Bestuur › Overleg.','Een voorstel. Ga naar Overleg in de bestuurskamer.','Jeugdproject · Akkoord.']){
+  const n={...note,msg:'Bestuur · '+text};
+  assert.match(UI.letter(w,n),/go15:Bestuur:Overleg/);
+  assert.doesNotMatch(UI.letter(w,{...n,office32:'c1'}),/go15:Bestuur:Overleg/);
+ }
+ assert.match(UI.letter(w,{...note,msg:'Bestuur · De voorzitter vertrekt. De lopende afspraken blijven geldig.'}),/office:Bestuur/);
 });

@@ -114,7 +114,12 @@ test('Bekerpubliek maakt de gewone prognose niet onbetrouwbaar. Prijzengeld en e
  const regular=close(150),packed=close(150,900),short=close(125),prize=close(150,0,100);
  assert.equal(regular.book.outlook42.actual,800);
  assert.equal(regular.book.outlook42.error,0);
- assert.equal(packed.book.closing-regular.book.closing,900);
+ // The ledger uses fractional thousands. Subtracting two large closing
+ // balances can introduce one binary rounding step even for € 900.000.
+ const {closing:high}=packed.book,{closing:low}=regular.book;
+ assert.ok(Math.abs((high-low)-900)<=Number.EPSILON*Math.max(Math.abs(high),Math.abs(low)));
+ assert.equal(Math.round(high*100000)-Math.round(low*100000),90000000);
+ assert.equal(packed.book.net-regular.book.net,900);
  assert.deepEqual(packed.plan.outlook,regular.plan.outlook);
  assert.equal(short.book.outlook42.error,-25);
  assert.equal(prize.book.outlook42.error,60);

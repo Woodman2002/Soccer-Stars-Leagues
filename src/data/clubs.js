@@ -445,7 +445,7 @@ const clubs = [
   "id": "c55",
   "name": "Burnley",
   "country": "Engeland",
-  "division": 2,
+  "division": 3,
   "rating": 67,
   "logo": "./logos/burnley.webp"
  },
@@ -461,7 +461,7 @@ const clubs = [
   "id": "c57",
   "name": "West Brom",
   "country": "Engeland",
-  "division": 2,
+  "division": 3,
   "rating": 65,
   "logo": "./logos/west-brom.webp"
  },
@@ -517,7 +517,7 @@ const clubs = [
   "id": "c64",
   "name": "Derby County",
   "country": "Engeland",
-  "division": 3,
+  "division": 4,
   "rating": 61,
   "logo": "./logos/derby-county.webp"
  },
@@ -525,25 +525,29 @@ const clubs = [
   "id": "c65",
   "name": "Watford",
   "country": "Engeland",
-  "division": 3,
+  "division": 4,
   "rating": 60,
   "logo": "./logos/watford.webp"
  },
  {
-  "id": "c66",
-  "name": "Oxford United",
+  "id": "c900066",
+  "name": "Ipswich Town",
+  "scoreName": "Ipswich",
+  "abbr": "IPS",
   "country": "Engeland",
-  "division": 4,
-  "rating": 60,
-  "logo": "./logos/oxford-united.webp"
+  "division": 2,
+  "rating": 69,
+  "logo": "./logos/ipswich-town.webp"
  },
  {
-  "id": "c67",
-  "name": "Plymouth Argyle",
+  "id": "c900067",
+  "name": "Hull City",
+  "scoreName": "Hull",
+  "abbr": "HUL",
   "country": "Engeland",
-  "division": 4,
-  "rating": 57,
-  "logo": "./logos/plymouth-argyle.webp"
+  "division": 2,
+  "rating": 69,
+  "logo": "./logos/hull-city.webp"
  },
  {
   "id": "c68",
@@ -1005,7 +1009,7 @@ const clubs = [
   "id": "c125",
   "name": "Real Oviedo",
   "country": "Spanje",
-  "division": 2,
+  "division": 3,
   "rating": 67,
   "logo": "./logos/real-oviedo.webp"
  },
@@ -1066,12 +1070,14 @@ const clubs = [
   "logo": "./logos/tenerife.webp"
  },
  {
-  "id": "c133",
-  "name": "Mirandés",
+  "id": "c900133",
+  "name": "Deportivo La Coruña",
+  "scoreName": "Deportivo",
+  "abbr": "DEP",
   "country": "Spanje",
-  "division": 3,
-  "rating": 62,
-  "logo": "./logos/mirandes.webp"
+  "division": 2,
+  "rating": 70,
+  "logo": "./logos/deportivo-la-coruna.webp"
  },
  {
   "id": "c134",
@@ -2196,7 +2202,7 @@ const openingRivals=[
  ['c68','c91'],['c74','c93'],['c95','c98'],['c97','c101'],['c85','c97'],['c102','c103'],
  ['c103','c104'],['c102','c115'],['c105','c112'],['c109','c118'],['c106','c109'],['c107','c108'],
  ['c107','c113'],['c108','c124'],['c125','c129'],['c123','c132'],['c120','c128'],['c126','c127'],
- ['c121','c127'],['c134','c135'],['c114','c135'],['c133','c135'],['c102','c117'],['c136','c138'],
+ ['c121','c127'],['c134','c135'],['c114','c135'],['c900133','c110'],['c102','c117'],['c136','c138'],
  ['c137','c142'],['c139','c146'],['c147','c166'],['c136','c139'],['c145','c139'],['c140','c139'],
  ['c137','c140'],['c143','c169'],['c144','c145'],['c144','c151'],['c144','c160'],['c152','c160'],
  ['c153','c167'],['c145','c162'],['c149','c156'],['c159','c165'],['c165','c168'],['c170','c171'],
@@ -2209,7 +2215,16 @@ const openingRivals=[
  ['c255','c263'],['c248','c261'],['c37','c40'],['c34','c39'],['c4','c8'],['c6','c2'],
  ['c24','c8'],['c28','c32'],['c48','c37'],['c60','c57'],['c60','c51'],['c77','c88'],
  ['c141','c155'],['c138','c139'],['c149','c140'],['c205','c211'],['c232','c214'],['c232','c213'],
- ['c245','c254']
+ ['c245','c254'],['c900066','c59'],['c900067','c48']
 ];
-return {clubs,openingRivals};
+// IDs of retired clubs are never reassigned. Saved careers, match films
+// and local cups can still look them up without adding them to a new draw.
+const former=[
+ {"id":"c66","name":"Oxford United","country":"Engeland","division":4,"rating":60,"logo":"./logos/oxford-united.webp"},
+ {"id":"c67","name":"Plymouth Argyle","country":"Engeland","division":4,"rating":57,"logo":"./logos/plymouth-argyle.webp"},
+ {"id":"c133","name":"Mirandés","country":"Spanje","division":3,"rating":62,"logo":"./logos/mirandes.webp"}
+];
+const formerPedigree={"c66":[47.2,0.0,0.0],"c67":[42.6,0.0,0.0],"c133":[54.4,0.0,0.0]};
+const formerRivals=[['c133','c135']];
+return {clubs,openingRivals,former,formerPedigree,formerRivals};
 })();

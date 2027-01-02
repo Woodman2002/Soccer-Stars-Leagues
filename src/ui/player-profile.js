@@ -14,13 +14,41 @@ const use={
  stamina:'Kan vaker krachtig schieten voordat zijn fitheid sterk terugloopt.'
 };
 const fmt=(v,d=0)=>v.toLocaleString('nl-NL',{maximumFractionDigits:d});
+// Temporary ratings summarise the four qualities only. Never feed an
+// average back into launch speed, legal angles, energy or the turn limit.
+const directions=p=>Math.round(2*Math.PI/angleIncrement(p));
+const onePlace=new Intl.NumberFormat('nl-NL',{maximumFractionDigits:1});
+const point=n=>onePlace.format(n);
+const seconds=n=>n.toFixed(2).replace('.',',')+' s';
+function field49(group,m){
+ const players=group.filter(p=>p&&!p.out21);
+ const avg=fn=>players.length?point(players.reduce((s,p)=>s+fn(p),0)/players.length):'–';
+ const ticks=modCoreClock.fieldTicks(players,m?.relaxedAim);
+ const clock=m?.series?'Strafschoppen':m?.practice&&!m.decider?'Vrij':players.length?seconds(ticks/modCorePhysics.HZ):'–';
+ return {fixed:avg(overall),actual:avg(p=>overall(effective12(p))),fit:avg(p=>p.fit??100),clock};
+}
+function fieldLine49(group,m){
+ if(!group.some(p=>p&&!p.out21))return 'Geen actieve veldspelers.';
+ const f=field49(group,m);
+ return 'Gemiddelde rating bij volledige fitheid '+f.fixed+' · nu '+f.actual+' · '+f.fit+'% fit · ploegklok '+f.clock+(m?.relaxedAim&&!(m.practice&&!m.decider)&&!m.series?' (× 1,5)':'');
+}
+function specialties49(pair){
+ const [a,b]=pair;
+ const long=freeRange(powerLimit(a))-freeRange(powerLimit(b)),fine=directions(a)-directions(b);
+ const first=p=>p.name.split(' ')[0];
+ const who=n=>{const p=n>0?a:b;return first(a)!==first(b)?first(p):p.name};
+ const count=Math.abs(fine);
+ return (long?who(long)+' heeft bij volle kracht '+Math.abs(long)+' procentpunt meer bereik. ':'Het afgeronde bereik is gelijk. ')+
+  (fine?who(fine)+' heeft '+count+(count===1?' richting':' richtingen')+' meer om te mikken.':'Beiden hebben evenveel richtingen.')+
+  ' Het bereik geldt zonder botsing. 100% is één veldlengte.';
+}
 const change=v=>v==null?'–':(v>0?'+':'')+fmt(v,1);
 const delta=v=>'<b class="'+(v>0?'plus12':v<0?'minus12':'neutral12')+'">'+change(v)+'</b>';
 const fold=(title,body,open=false)=>'<details class="fold12"'+(open?' open':'')+'><summary>'+title+'</summary>'+body+'</details>';
 const cells=(rows,cls='')=>'<div class="cells12 '+cls+'">'+rows.map(([label,v])=>'<span><small>'+label+'</small><b>'+esc(v)+'</b></span>').join('')+'</div>';
 const line=(label,v)=>'<div class="line12"><span>'+label+'</span><b>'+esc(v)+'</b></div>';
 const note=s=>'<p class="note12">'+esc(s)+'</p>';
-const ring=n=>'<span class="ring12" style="--pct:'+Math.max(0,Math.min(100,n))+'%">'+Math.round(n)+'%</span>';
+const ring=n=>'<span class="ring12" style="--pct:'+Math.max(0,Math.min(100,n))+'%">'+esc(modUiShared.fitness49(n))+'%</span>';
 const meter=(v,base=v)=>'<span class="rail12" aria-hidden="true"><i style="width:'+Math.min(base,100)+'%"></i><i style="width:'+Math.min(v,100)+'%"></i></span>';
 const clubMinutes=(w,p)=>{
  const logged=(p.life20?.years||[]).filter(row=>row[0]===w.year).reduce((sum,row)=>sum+(row[4]||0),0);
@@ -43,21 +71,26 @@ function outlook44(w,p){
  const a=modWorldDeals.outlook44(w,w.teams[w.club],p);
  const direction=a.mid>a.now?'groei':a.mid<a.now?'terugval':'stabiel';
  return fold('Over een jaar · '+direction+' · '+a.low+'–'+a.high,
-  line('Rating nu → verwacht',a.now+' → '+a.mid)+
+  line('Bij volledige fitheid',a.now)+line('Verwacht over een jaar',a.mid)+
   fields.map(([key,label],i)=>{
    const m=a.marks[i];
    return line(label,m.now+' → '+m.mid+' ('+m.low+'–'+m.high+')');
-  }).join('')+note('Bij vergelijkbare inzet. Tussen haakjes staat de geschatte marge. '+a.caution));
+  }).join('')+note('Bij vergelijkbare inzet. Tussen haakjes staat de geschatte marge. '+a.caution)+
+  note('Aanleg verschilt per vaardigheid en beïnvloedt wat hij kan leren. Training van één vaardigheid en wedstrijdminuten geven leerkansen. Leeftijd en uitval kunnen de winst tenietdoen. De scout ziet die aanleg niet rechtstreeks. Nieuwe waarnemingen, minuten en voor eigen spelers ook eerdere groei kunnen de raming bijstellen.'));
 }
 function projection(w,p){
  const a=modWorldDeals.potential12(w,w.teams[w.club],p);
- return '<div class="proj12">'+line('Geschat potentieel',a.low+'–'+a.high)+
- '<div class="scale12" aria-hidden="true"><i style="left:'+a.low+'%;width:'+(a.high-a.low)+'%"></i><b style="left:'+a.estimate+'%"></b></div>'+
- '<small>'+esc(a.label)+' · scoutvertrouwen '+a.confidence+'%</small>'+
- note('De scout ziet een mogelijke piek rond '+a.estimate+'. Dit is geen plafond. De marge kan onder de huidige rating vallen doordat de scout de piek en de huidige vorm apart schat. Het vertrouwen geeft aan hoeveel informatie hij heeft.')+outlook44(w,p)+'</div>';
+ const own=!w.unemployed20&&w.teams[w.club]?.roster.includes(p);
+ return '<div class="proj12">'+line(own?'Potentie volgens je staf':'Geschat potentieel',own?a.estimate:a.low+'–'+a.high)+
+ (own?'':'<div class="scale12" aria-hidden="true"><i style="left:'+a.low+'%;width:'+(a.high-a.low)+'%"></i></div>')+
+ '<small>'+esc(a.label)+' · vertrouwen in de raming '+a.confidence+'%</small>'+
+ (own?note('Je staf schat zijn mogelijke piek met de gegevens van nu.')+
+  fold('Hoe zeker is deze schatting?',line('Geschatte marge',a.low+'–'+a.high)+
+   note('Training, speeltijd en herstel kunnen de raming veranderen. Zijn uiteindelijke rating kan ook buiten deze marge liggen.')):
+  note('De scout schat de huidige rating en de mogelijke piek apart. De speler kan ook buiten de marge uitkomen.'))+outlook44(w,p)+'</div>';
 }
 function mind24(w,p,team){
- const q=modWorldDeals.persona20(p),e=modWorldDeals.evidence24(p);
+ const q=modWorldDeals.persona20(p,w.day),e=modWorldDeals.evidence24(p);
  const level=x=>x>=.8?'Zeer sterk':x>=.6?'Sterk':x>=.4?'Gemiddeld':x>=.2?'Bescheiden':'Laag';
  const mark=x=>x==null?'–':x.toFixed(1).replace('.',',');
  const features=[['Leiderschap',modWorldDeals.relations21.leadership(p)],['Professionaliteit',q.pro],['Veerkracht',q.resilience],['Wedstrijdmentaliteit',q.fight],['Aanpassing',q.adapt],['Geduld',q.patience]];
@@ -76,27 +109,77 @@ function mind24(w,p,team){
  'Een kleinere spreiding betekent stabielere cijfers. Tegenstand, rol en minuten verschillen. Deze cijfers veranderen geen schoten.'))+
  '</div>';
 }
-function ability(p){
- const now=effective12(p),full=freeRange(powerLimit(p,100)),range=freeRange(now.speed);
+// Dezelfde schaal voor alle spelers. De lichte markering is één veldlengte.
+const reachScale49=Math.max(100,freeRange(powerLimit({power:99,fit:100})));
+function playingRange49(p,now,tired){
+ const reach=(label,n)=>'<div><span>'+label+'</span><b>'+n+'%</b>'+
+  '<i aria-hidden="true" style="--run:'+100*n/reachScale49+'%"></i></div>';
+ const full=freeRange(powerLimit(p,100));
+ return '<div class="reach12"><h4>Hoe ver glijdt zijn schijf?</h4>'+
+  '<div class="rangePair49" style="--field:'+10000/reachScale49+'%">'+
+  reach('Volle kracht',freeRange(now.speed))+reach('Halve kracht',freeRange(now.speed*.5))+'</div>'+
+  note('Afstand tot de schijf stopt als hij niets raakt. Het witte streepje is één veldlengte (100%).'+(tired?' Volledig fit haalt hij '+full+'% bij volle kracht.':''))+
+  '<div class="turnShare49">'+line('Bedenktijd per beurt','+'+seconds(now.time))+
+  (tired?line('Volledig fit','+'+seconds(modCorePlayers.timeContribution({...p,fit:100}))):'')+
+  note('Zijn bijdrage telt mee zolang hij op het veld staat.')+'</div></div>';
+}
+// include player-profile/presentatie.js
+function ability(p,stats){
+ const now=effective12(p);
  const order=Object.keys(attributes).sort((a,b)=>p[b]-p[a]),best=order[0],last=order.at(-1);
- const bars='<div class="skills12"><small>Eigenschap</small><span></span><small>Basis</small><small>Nu</small>'+
- fields.map(([field,label])=>'<span>'+label+'</span>'+meter(now[field],p[field])+'<span>'+p[field]+'</span><b>'+fmt(now[field],1)+'</b>').join('')+'</div>';
- const explain=p[best]-p[last]<5?'De vier basiskwaliteiten liggen dicht bij elkaar.':use[best]+(p[best]-p[last]>=5?' Laagste score voor '+attributes[last].toLowerCase()+'.':'');
- return bars+note(explain)+
- '<div class="reach12">'+line('Vrij bereik',range+'% van het veld')+meter(range,full)+
- note('Zonder botsing bij maximale inzet.'+(p.fit<100?' Volledig fit haalt hij '+full+'%.':''))+
- line('Spelinzicht',modCorePlayers.insight(p)+'/99')+
- line('Actietijd nu','+'+fmt(now.time,2)+' s')+line('Volledig fit','+'+fmt(modCorePlayers.timeContribution({...p,fit:100}),2)+' s')+'</div>'+
- fold('Wat kan deze schijf op het veld?',
- line('Bij halve kracht',freeRange(now.speed*.5)+'% van het veld')+
- line('Maximale richtlijn',fmt(100*now.range/W,1)+'% van het veld')+
- line('Richtingen rondom',fmt(Math.round(Math.PI*2/angleIncrement(p)))+' stappen')+
- line('Gewicht t.o.v. de bal',fmt(bodyMass(p)/.68,1)+' × zo zwaar')+
- note('De rating is het afgeronde gemiddelde van de vier basiswaarden. Een zware schijf is lastiger weg te duwen, ook door een medespeler. Conditie vertraagt het verlies van fitheid.')+
- note('Meer stappen helpen nauwkeurig richten. Vermoeidheid beperkt kracht, precisie en bedenktijd. Massa blijft gelijk. De vijf spelers dragen samen bij aan de bedenktijd, afhankelijk van precisie en spelinzicht ('+insight(p)+').'));
+ const tired=p.fit<100;
+ const bars='<div class="skills12 abilityGrid49'+(tired?'':' rested49')+'"><small>Eigenschap</small><span></span>'+
+  (tired?'<small>Volledig fit</small><small>Nu</small>':'<small>Volledig fit</small>')+
+  fields.map(([field,label])=>'<span>'+glyph344(field)+label+'</span>'+meter(now[field],p[field])+
+   (tired?'<span>'+p[field]+'</span>':'')+'<b>'+fmt(now[field],1)+'</b>').join('')+'</div>';
+ const styles={Afmaker:'schotkracht',Regisseur:'precisie',Loper:'conditie',Anker:'massa'};
+ const trait=styles[p.profile];
+ const profile=trait?'Bij het profiel '+p.profile+' staat '+trait+' centraal.':
+  p.profile==='Allrounder'?'Een allrounder heeft een gelijkmatige verdeling van kwaliteiten.':'Een veelzijdige speler combineert meerdere kwaliteiten.';
+ const explain=p[best]-p[last]<5?'De vier basiskwaliteiten liggen dicht bij elkaar.':use[best]+' Zijn laagste score is '+attributes[last].toLowerCase()+'.';
+ const sum=fields.reduce((n,[k])=>n+p[k],0);
+ const fit=p.fit>=100?'Hij is volledig fit.':overall(now)===overall(p)?
+  'Door vermoeidheid nemen zijn schotkracht en precisie af. Zijn afgeronde rating blijft gelijk.':
+  'Vermoeidheid verlaagt zijn schotkracht en precisie.';
+ return '<div class="values344">'+bars+'</div>'+stats+(tired?'<div class="fitnessImpact49">'+line('Rating bij volledige fitheid',overall(p))+line('Huidige rating',overall(now))+note(fit)+'</div>':'')+
+ fold('Hoe lees ik deze cijfers?',
+   (tired?'':line('Rating bij volledige fitheid',overall(p))+note('Hij is volledig fit. Zijn huidige rating is gelijk aan zijn basisrating.'))+note(profile+' Je kiest zelf zijn plek op het veld.')+note(explain)+
+ note('De vier eigenschappen tellen even zwaar. Zijn rating bij volledige fitheid is '+sum+' ÷ 4 = '+fmt(sum/4,2)+(sum%4?', afgerond '+overall(p):'')+'.')+
+ note('Vermoeidheid verlaagt schotkracht en precisie. Massa en conditie blijven gelijk. De rating zelf geeft geen extra schotkracht.')+
+ fold('Invloed van fitheid',note('Hij gebruikt nu '+fmt(modCorePlayers.capacity12(p.fit)*100,1)+'% van zijn schotkracht en precisie. Dat percentage volgt uit de wortel van zijn fitheid. Bij 64% fitheid houdt hij bijvoorbeeld 80% over.')+
+ note('De huidige rating gebruikt de waarden vóór afronding. Bij uitputting kan een eigenschap onder 1 komen. Ook met dezelfde huidige schotkracht kan het bereik verschillen. De startsnelheid hangt af van zowel de oorspronkelijke kracht als de fitheid.')))+
+ playingRange49(p,now,tired)+
+ fold('Mikken en botsen',
+ line('Hoek per richtstap',fmt(360/directions(p),2)+'°')+
+ line('Mogelijke richtingen',fmt(directions(p)))+
+ (tired?line('Richtingen als hij fit is',fmt(directions({...p,fit:100}))):'')+
+ line('Lengte van de richtlijn',fmt(100*now.range/W,1)+'%')+
+ note('Hoe kleiner de stap, hoe nauwkeuriger je kunt mikken. De lengte van de richtlijn is een deel van de veldlengte. De schijf kan verder uitrollen.')+
+ line('Gewicht vergeleken met de bal',fmt(bodyMass(p)/.68,1)+' ×')+
+ note('Een zware schijf is lastiger weg te duwen, ook door een medespeler. Een goede conditie helpt om langer fit te blijven.'))+
+ fold('Hoe telt zijn bedenktijd mee?',
+ line('Precisie als hij fit is',p.aim)+line('Spelinzicht',insight(p)+'/99')+
+ note('Precisie telt voor 60% mee en spelinzicht voor 40%. De ploegklok telt de bijdragen van de spelers op het veld bij elkaar op. Een wissel telt vanaf je volgende beurt.')+
+ note('Volledig fit krijgt hij 1,02 s plus 0,0125 s per punt van de gewogen score ('+fmt(.6*p.aim+.4*insight(p),1)+'). De bijdrage wordt vermenigvuldigd met de vierde machtswortel van het fitte deel. We ronden zijn tijd af op 0,01 s en de som op 1/120 s.'));
 }
 function context12(w,p,a){
  return !a.cleared?a.kind||'Geblesseerd':p.suspended20>w.day?'Geschorst':modWorldInternationalDuty.awayOnDuty(w,p)?'Op interlandreis':a.phrase;
+}
+function availability49(w,t,p){
+ const day=modWorldRecruitment.nextFixtureDay(w,t,w.day);
+ if(!Number.isFinite(day))return note('Er staat nog geen volgend clubduel op de kalender.');
+ const interval=modWorldTraining.health21.interval14(t,p,w.day);
+ const move=modWorldMarket.agreement14(w,p);
+ const reason=p.loan?.end42<=day?'Huur afgelopen':
+  move&&!move.summer42&&move.start<=day?'Vertrokken vóór de aftrap':
+  p.suspended20>day?'Geschorst':
+  modWorldInternationalDuty.awayOnDuty(w,p)&&w.nationalCamp.end>=day?'Op interlandreis':
+  interval.low>day-w.day?'Waarschijnlijk nog geblesseerd':
+  interval.high>day-w.day?'Terugkeer onzeker':
+  !interval.high&&day===w.day?'Inzetbaar':'Naar verwachting inzetbaar';
+ const date=d=>modWorldCareer.dateLabel(w,d);
+ const hint=interval.high?'De medische staf verwacht een rentree tussen '+date(w.day+interval.low)+' en '+date(w.day+interval.high)+'. Controleer dit bij de aftrap.':'';
+ return '<div class="nextFit49">'+line('Volgend clubduel · '+date(day),reason)+(hint?note(hint):'')+'</div>';
 }
 function fitness(w,t,p,a){
  const h=p.med12||{},work=h.recent||[],entries=h.injuries||[];
@@ -105,11 +188,12 @@ function fitness(w,t,p,a){
  const log=work.map(x=>'<div class="work12"><small>'+esc(stamp(x))+'</small><span>'+esc(x.type)+(x.minutes?' · '+minuteText21(x.minutes)+'′':'')+'</span><b>−'+fmt(x.effort,1)+'</b>'+meter(x.effort/peak*100)+'</div>').join('');
  const injuries=entries.map((x,i)=>'<div class="injury12">'+line(esc(x.kind),i===0&&!a.cleared?'Lopend':x.days+(x.days===1?' dag':' dagen'))+'<small>'+[stamp(x),w.teams[x.club]?.name,x.context,x.recurrence?'Terugkerende klacht':''].filter(Boolean).map(esc).join(' · ')+'</small></div>').join('');
  return '<div class="care12'+(!a.cleared||a.warning?' watch12':'')+'">'+line('Medische staf',a.cleared?'Vrijgegeven':a.phrase)+
- (a.warning?'<strong>'+esc(a.warning)+'</strong>':'')+note(a.text)+
+ (a.warning?'<strong>'+esc(a.warning)+'</strong>':'')+note(a.text)+availability49(w,t,p)+
  (p.mood17?.promise20?.kind==='recover'?note('Afgesproken bij terugkeer · maximaal 45 minuten'):'')+
- (!w.unemployed20&&p.mood17?btn('topic21:'+esc(p.id)+':health','Belasting bespreken','tiny'):'')+'</div>'+
- cells([['Conditie',p.stamina],['Fitheid',Math.round(p.fit)+'%'],['Ritme',Math.round(a.rhythm)+'%']])+
+ (!w.unemployed20&&modWorldDeals.world42(w)===w&&p.mood17?btn('topic21:'+esc(p.id)+':health','Belasting bespreken','tiny'):'')+'</div>'+
+ cells([['Conditie',p.stamina],['Fitheid',modUiShared.fitness49(p.fit)+'%'],['Ritme',Math.round(a.rhythm)+'%']])+
  note('Conditie bepaalt hoe lang hij inspanning volhoudt. Rust herstelt zijn fitheid. Wedstrijdritme bouwt hij op met speelminuten.')+
+ (p.fit<95?note('Een fitte invaller houdt zijn eigen volle kracht, precisie en bedenktijd. Vergelijk ook zijn richtlijn bij Kwaliteit.'):'')+
  fold('Blessurehistorie · '+entries.length,injuries||note('Nog geen blessures met een diagnose vastgelegd.'),!a.cleared||a.rehab)+
  fold('Recente belasting',log?note('Verbruik per inspanning in fitheidspunten, vóór herstel. De langste balk is de zwaarste inspanning hieronder.')+log:note('Nog geen inspanningen geregistreerd.'),!!log);
 }
@@ -155,9 +239,11 @@ function season12(w,p){
  (start?'':note('Nog geen beginmeting voor dit seizoen.'))+
  cells([['Club',minuteText21(clubMinutes(w,p))+'′'],['Interlands',s.intl!=null?minuteText21(s.intl)+'′':!w.day?'0′':'–'],['Clubduels',p.seasonStats?.year===w.year?p.seasonStats.games||0:0]])+
  (s.outside42>0?note(estimated44(s.outside42)+'. Dit zijn geen officiële clubminuten.'):'')+
- (loan?note(loan.outside42?'Op huurbasis bij '+loan.name+'.':'Bij '+loan.name+' · '+minuteText21(s.loanMinutes||0)+' minuten op huurbasis. De totalen hierboven omvatten het hele seizoen.'):'')+
+ (loan?note(loan.outside42?'Op huurbasis bij '+loan.name+'.':'Bij '+loan.name+' · '+modUiShared.minuteLabel49(s.loanMinutes||0)+' op huurbasis. De totalen hierboven omvatten het hele seizoen.'):'')+
  (mentor?line('Mentor',mentor.name):'')+
- (s.extra?.some(Boolean)?note((p.school29?'Extra training in sessies · ':'Extra sessies · ')+fields.map(([,label],i)=>s.extra[i]?label.toLowerCase()+' '+s.extra[i].toLocaleString('nl-NL',{maximumFractionDigits:1}):'').filter(Boolean).join(' · ')):'')+
+ (s.work42?note('Over '+s.work42[0]+' bijgehouden dagen kwam zijn oefentijd overeen met '+fmt(s.work42[2],1)+' volledige trainingsdagen. Uitval en interlandreizen tellen niet mee.'):'')+
+ (s.extra?.some(Boolean)?note((p.school29?'Gerichte oefenbelasting · ':'Extra sessies · ')+fields.map(([,label],i)=>s.extra[i]?label.toLowerCase()+' '+s.extra[i].toLocaleString('nl-NL',{maximumFractionDigits:1}):'').filter(Boolean).join(' · ')):'')+
+ (s.replaced49?.length?note('Daarvan vervangen door gerichte training · '+s.replaced49.map(([i,,a])=>fields[i][1].toLowerCase()+' '+fmt(a,1)+(a===1?' dag':' dagen')).join(' · ')+'.'):'')+
  '</div>'+projection(w,p)+
  (past?'<h3>Ratingverloop</h3>'+trend(p)+fold('Ontwikkeling per seizoen',past):note('Na de eerste seizoensbeoordeling verschijnt hier de ratinghistorie.'));
 }
@@ -172,11 +258,10 @@ function archive12(w,l){
 function rosterRow12(w,t,p,i,mode){
  const growth=mode==='Groei',a=growth?null:modWorldTraining.health21.advice(w,t,p);
  const n=Math.round(p.fit),warn=!growth&&(!a.cleared||a.warning||n<72);
- const info=growth?modWorldDeals.potential12(w,w.teams[w.club],p):null;
  const detail=growth?'Rating '+overall(p)+' · '+p.age+' jaar · '+minuteText21(clubMinutes(w,p))+'′ club':'Conditie '+p.stamina+' · Ritme '+Math.round(a.rhythm)+'%';
- const text=growth?'Potentie '+info.low+'–'+info.high+' · '+info.label:context12(w,p,a);
+ const text=growth?'Potentie volgens je staf · '+modUiTransferTerms.grade20(w,p,'potential'):context12(w,p,a);
  return btn('player:'+i,'<span class="rosterId12"><b>'+esc(p.name)+'</b><small>'+detail+'</small><strong>'+esc(text)+'</strong></span>'+
- (growth?'<span class="gain12">'+delta(gain12(w,p))+'<small>Groei</small></span>':ring(n))+
+ (growth?'<span class="gain12">'+delta(gain12(w,p))+'<small>Groei</small></span>':ring(p.fit))+
  (a?.warning||a?.estimate?'<small class="rosterWarn12">'+esc(a.estimate||a.warning)+'</small>':''),'roster12'+(warn?' watch12':''));
 }
 function career12(p){
@@ -189,6 +274,12 @@ function moveDate42(w,d){
 }
 function waiting45(w,o){
  return !!w.teams[o.from]?.insolvent22&&w.free.some(p=>p.id===o.id);
+}
+// A free registration and availability to sign are distinct. A player
+// released from the estate can already be bound to a new employer.
+function unattached49(w,p,fallback='Transfervrij'){
+ const deal=modWorldMarket.agreement14(w,p);
+ return deal?.summer42?'Voorcontract getekend':deal?'Overstap vastgelegd':fallback;
 }
 function moveText42(w,d){
  const employer=id=>w.teams[id]?.name||modWorldAbroad.employer42(w,id)?.name;
@@ -206,63 +297,99 @@ function preDue42(w,t,p){
 }
 function playerDetails(p,w,focus,manage={}){
  const team=w.teams[w.club],external=!team?.roster.includes(p);
- const requested=!p.contract&&team;
- const weekly=requested?modWorldDeals.proposal(w,team,p,undefined,3).weekly:
-  external?modCorePlayers.scale11(modUiTransferTerms.guess20(w,p,'rating')[2]):wage(p);
  const estimate=external?modWorldRecruitment.report9(w,team,p):p;
- const money=cells([[external?'Geschatte marktwaarde':'Marktwaarde',cash(value(estimate))],[requested?'Looneis per week':external?'Schatting weekloon':'Weekloon',cash(weekly)],['Contract',p.contract?p.contract+(p.contract===1?' seizoen':' seizoenen'):'Vrij']],'money12')+modUiLicensing.salary11(weekly*52,requested?'Looneis bij drie seizoenen':external?'Indicatie per periode':'Salaris per periode');
+ const length=p.contract?modUiShared.quantity(p.contract,'seizoen','seizoenen'):unattached49(w,p,'Vrij');
+ const money=external?line('Contract',length):cells([['Marktwaarde',cash(value(p))],['Weekloon',cash(wage(p))],['Contract',length]],'money12')+
+  modUiLicensing.salary11(wage(p)*52,'Salaris per periode');
  const deal=modWorldMarket.agreement14(w,p);
  const due=external?null:preDue42(w,team,p);
- const move=deal?note(moveText42(w,deal)):due!=null?'<div class="preNote42 pendingDeal14"><b>Interesse in een voorcontract</b>'+
+ const move=deal?note(moveText42(w,deal)):!external&&modWorldDeals.signedToday49(w,team,p)?note('Vandaag getekend'):due!=null&&modWorldPlayerDialogue.canDiscuss49(w,p)?'<div class="preNote42 pendingDeal14"><b>Interesse in een voorcontract</b>'+
   '<small>De speler beslist '+(due===w.day?'vandaag':'op '+modWorldCareer.dateLabel(w,due))+'. Je kunt nog een verlenging aanbieden.</small>'+
   btn('renew:'+team.roster.indexOf(p),'Verlenging bespreken','a21-film')+'</div>':'';
  const scout=modUiTransferTerms.knowledge20(w,p,focus);
  const info=flag(p.nat)+' '+p.age+' jaar · <span class="dob12">'+birthLabel(w,p)+'</span>';
  const compare='<div id="compareplayer"></div>';
- if(external)return move+scout+
-  '<div class="passport"><div>'+info+'<br>'+esc(estimate.profile)+' · '+(p.injuredUntil>w.day?'Geblesseerd':p.suspended20>w.day?'Geschorst':modWorldInternationalDuty.awayOnDuty(w,p)?'Op interlandreis':'Beschikbaar')+'</div></div>'+
-  money+projection(w,p)+cells(fields.map(([k,label])=>[label,modUiTransferTerms.grade20(w,p,k)]))+
-  note('Een proefschot gebruikt de inschatting van je scout. Beide spelers beginnen volledig fit.')+compare+career12(p);
+ const employer=external?(Object.values(w.teams).find(t=>t.roster.includes(p))||
+  Object.values(w.globe20?.nations||{}).find(n=>n.depth21?.includes(p))?.employer42):team;
+ const owner=p.loan&&employer44(w,p.loan.owner);
+ const job=(external||p.loan)&&employer?note('Speelt bij '+employer.name+(owner?' · Onder contract bij '+owner.name:'')):'';
+ if(external){
+  const passport=
+  '<div class="passport"><div>'+info+'<br>'+esc(estimate.profile)+' · '+(p.injuredUntil>w.day?'Geblesseerd':p.suspended20>w.day?'Geschorst':modWorldInternationalDuty.awayOnDuty(w,p)?'Op interlandreis':deal?'Geen gemelde uitval':'Beschikbaar')+'</div></div>';
+  const quality=projection(w,p)+cells(fields.map(([k,label])=>[label,modUiTransferTerms.grade20(w,p,k)]));
+  const trial=note('Een proefschot gebruikt de inschatting van je scout. Beide spelers beginnen volledig fit.');
+  if(manage.sections)return {move,job,passport,money,quality,trial,compare,scout};
+  return move+job+scout+passport+money+quality+trial+compare+career12(p);
+ }
  const a=modWorldTraining.health21.advice(w,team,p);
- const f=p.life20?.form||0,c=modWorldDeals.confidence12(w,p);
+ const f=p.life20?.form||0,c=modWorldDeals.confidence12(w,p,team);
  const squad=!w.custom&&p.mood17;
- const head='<div class="playerTop12"><strong>'+overall(p)+'</strong><div><b>'+(squad?'#'+squad14.numbers(team)[p.id]+' · ':'')+esc(p.profile)+'</b><small>'+info+'</small><small>'+esc(context12(w,p,a))+'</small></div>'+ring(p.fit)+'</div>';
- const field=ability(p)+compare; const character31=(squad?mind24(w,p,team):"")+(w.custom?'':cells([['Vorm',!p.life20?.gp?'Onbekend':f>.3?'Goed':f<-.3?'Matig':'Stabiel'],['Zelfvertrouwen',c<40?'Kwetsbaar':c>60?'Sterk':'Stabiel']])+note('Vorm en zelfvertrouwen zijn momentopnamen. De rating toont zijn vaste kwaliteiten.'))+
+ const head=identity49(w,p,team,{own:true,number:squad?squad14.numbers(team)[p.id]:null,role:p.profile});
+ const field=ability(p,season344(w,team,p))+compare; const character31=(squad?mind24(w,p,team):"")+(w.custom?'':cells([['Vorm',!p.life20?.gp?'Onbekend':f>.3?'Goed':f<-.3?'Matig':'Stabiel'],['Zelfvertrouwen',c<40?'Kwetsbaar':c>60?'Sterk':'Stabiel']])+note('Vorm en zelfvertrouwen zijn momentopnamen. Gesprekken en vertrouwen kunnen zijn keuzes beïnvloeden. Vorm, vertrouwen en aanvoerderschap geven geen verborgen schotbonus.'))+
  scout+modUiTransferTerms.mood17(w,p); const record31=line('Interlands',p.caps15||0)+line('Clubduels dit seizoen',p.seasonStats?.year===w.year?p.seasonStats.games:p.starts||0)+career12(p);
  const contract=(manage.contract||'')+money+modUiTransferTerms.signed20(p)+(p.sellOn?note('Bij de volgende verkoop gaat '+p.sellOn.percent+'% van de winst boven '+cash(p.sellOn.price)+' naar '+(w.teams[p.sellOn.club]?.name||'de vorige club')+'.'):'')+(manage.lineup||'');
- const panels={Speler:field,Fitheid:fitness(w,team,p,a),Groei:season12(w,p)+(manage.training||''),
+ const links=w.globe20&&p.id?'<div class="gameLinks49 quick344">'+btn('story20:'+esc(p.id)+':stats',glyph344('games')+'Statistieken')+btn('story20:'+esc(p.id)+':clubs',glyph344('grade')+'Loopbaan')+'</div>':'';
+ const panels={Speler:links+field,Fitheid:fitness(w,team,p,a),Groei:season12(w,p)+(manage.training||''),
   ...(squad?{Speeltijd:squad14.participation(w,team,p),Groep:squad14.social(w,team,p)}:{}),Beheer:contract,...(character31?{Karakter:character31}:{}),Historie:record31};
  const page={Contracten:'Beheer',Waarde:'Beheer',Prestaties:'Speeltijd',Kleedkamer:'Groep',Rollen:'Groep'}[manage.page]||manage.page;
  const selected=Object.hasOwn(panels,page)?page:'Speler';
  const story=w.globe20&&p.id?modUiShared.btn('story20:'+p.id,'Loopbaan · '+modUiShared.quantity(p.life20?.gp||0,'clubduel')+' en '+modUiShared.quantity(p.life20?.goals||0,'goal')+' ›','a21-film'):'';
  panels.Historie=story+panels.Historie;
  if(w.globe20&&p.id)panels.Prijzen=modUiShared.btn('case32:'+esc(p.id),'Prijzenkast bekijken','a21-film');
- const snap='<div class="identity31"><div>'+modUiShared.crest(team)+'<span><b>'+esc(team.name)+'</b><small>'+esc(squad?modWorldDeals.roles17[p.mood17.role]:'')+(squad?' · '+modWorldDeals.relations21.satisfaction(team,p)+'/100 tevreden':'')+'</small></span></div><div><span><b>'+cash(value(p))+'</b><small>'+(p.loan?.end42?'Huur tot '+modUiTransferTerms.returnDate42(w,p):p.loan?'Huur':modUiShared.quantity(p.contract,'seizoen','seizoenen'))+'</small></span></div></div>';
- const talk=squad&&!w.unemployed20&&modWorldDeals.world42(w)===w?modUiShared.btn('talk20:'+esc(p.id),p.rel21?.ask?'Reageer op gesprek':'Gesprek starten','primary talk31'):'';
- return '<div class="player12">'+head+snap+talk+move+'<div role="group" aria-label="Spelersdossier" class="tabs12'+(squad?' sqTabs':'')+'">'+Object.keys(panels).map(k=>
- '<button type="button" aria-controls="pd12-'+k+'" aria-pressed="'+(k===selected)+'" data-player12="'+k+'">'+({Speler:'Kwaliteit',Groei:'Ontwikkeling',Groep:'Groep',Beheer:'Contract',Historie:'Cijfers & carrière'}[k]||k)+'</button>').join('')+'</div>'+
- Object.entries(panels).map(([k,body])=>'<section id="pd12-'+k+'" aria-label="'+k+'"'+(k===selected?'':' hidden')+'>'+body+'</section>').join('')+'</div>';
+ const talk=squad&&!w.unemployed20&&modWorldDeals.world42(w)===w?modUiShared.btn('talk20:'+esc(p.id),p.rel21?.ask?'Reageren':'Gesprek',p.rel21?.ask?'primary talk31':'talk31'):'';
+ const status=[squad?modWorldDeals.roles17[p.mood17.role]:'',p.loan?.end42?'Huur tot '+modUiTransferTerms.returnDate42(w,p):p.loan?'Huur':''].filter(Boolean).join(' · ');
+ const snap='<div class="playerClub49"><div class="energy49">'+ring(p.fit)+'<div><b>'+esc(context12(w,p,a))+'</b><small>'+esc(status)+'</small></div></div>'+talk+'</div>';
+ panels.Beheer=line('Geboortedatum',birthLabel(w,p))+panels.Beheer;
+ const heading=k=>({Speler:'Overzicht',Beheer:'Contract',Historie:'Loopbaan'}[k]||k);
+ const tab=k=>'<button type="button" aria-controls="pd12-'+k+'" aria-pressed="'+(k===selected)+'" data-player12="'+k+'">'+heading(k)+'</button>';
+ const keys=Object.keys(panels);
+ const more='<button type="button" class="morePlayer49" aria-label="Alle onderdelen van het spelersdossier" aria-controls="moreDossier49" aria-expanded="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true"><circle cx="4" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="20" cy="12" r="2"/></svg></button>';
+ return '<div class="player12">'+head+snap+job+move+'<div role="group" aria-label="Spelersdossier" class="tabs12">'+keys.slice(0,3).map(tab).join('')+more+
+  '<div id="moreDossier49" hidden>'+keys.slice(3).map(tab).join('')+'</div></div>'+
+  '<h3 class="sectionName49" hidden></h3>'+
+  Object.entries(panels).map(([k,body])=>'<section id="pd12-'+k+'" aria-label="'+k+'"'+(k===selected?'':' hidden')+'>'+body+'</section>').join('')+'</div>';
 }
 function bindProfile12(){
  const root=document.querySelector('#sheet .player12');
  if(!root)return;
- const switches=root.querySelectorAll('[data-player12]');
+ bindSeason344(root);
+ const switches=root.querySelectorAll('[data-player12]'),extra=root.querySelector('#moreDossier49');
+ const button=root.querySelector('.morePlayer49'),heading=root.querySelector('.sectionName49');
  const chosen=[...switches].find(b=>b.getAttribute('aria-pressed')==='true');
- if(chosen){const tabs=chosen.parentNode,r=tabs.getBoundingClientRect(),b=chosen.getBoundingClientRect();if(b.right>r.right)tabs.scrollLeft+=b.right-r.right+8}
+ function expand(open){
+  extra.hidden=!open;
+  button.setAttribute('aria-expanded',String(open));
+ }
+ function title(key){
+  const nested=extra.contains(key);
+  button.classList.toggle('selected49',nested);
+  heading.hidden=!nested;
+  heading.textContent=nested?key.textContent:'';
+ }
+ if(chosen)title(chosen);
+ button.onclick=()=>expand(extra.hidden);
+ root.querySelector('.tabs12').onkeydown=e=>{
+  if(e.key==='Escape'&&!extra.hidden){e.preventDefault();e.stopPropagation();expand(false);button.focus()}
+ };
  for(const key of switches)key.onclick=()=>{
-  key.scrollIntoView({block:'nearest',inline:'center'});
+  if(extra.contains(key))button.focus({preventScroll:true});
   for(const k of switches){
    k.setAttribute('aria-pressed',String(key===k));
    root.querySelector('#'+k.getAttribute('aria-controls')).hidden=k!==key;
   }
+  title(key);expand(false);
+  root.querySelector('.tabs12').scrollIntoView({block:'nearest'});
  };
 }
 function preview12(players){
  return '<div class="preview12"><small>Speler</small><small>Fit</small><small>Kracht</small><small>Precisie</small><small>Conditie</small>'+
  players.map(p=>{
   const e=effective12(p);
-  return '<span>'+esc(p.name)+'</span><b>'+Math.round(p.fit)+'%</b><span>'+fmt(e.power,1)+'</span><span>'+fmt(e.aim,1)+'</span><span>'+e.stamina+'</span>';
- }).join('')+'</div>';
+  return '<span>'+esc(p.name)+'</span><b>'+modUiShared.fitness49(p.fit)+'%</b><span>'+point(e.power)+'</span><span>'+point(e.aim)+'</span><span>'+e.stamina+'</span>';
+ }).join('')+'</div>'+fold('Bereik, richting en bijdrage per speler',players.map(p=>{
+  const e=effective12(p);
+  return '<div class="five49"><b>'+esc(p.name)+'</b><span>Rating bij volledige fitheid '+overall(p)+' · nu '+overall(e)+' · massa '+e.mass+'</span><small>Bereik '+freeRange(e.speed)+'% · '+directions(p)+' richtingen · +'+seconds(e.time)+'</small></div>';
+ }).join(''));
 }
-return {outlook44,waiting45,moveDate42,moveText42,preDue42,playerDetails,bindProfile12,archive12,rosterRow12,gain12,season12,preview12};
+return {portrait49,identity49,observed344,season344,bindSeason344,ability,point,seconds,directions,specialties49,field49,fieldLine49,outlook44,waiting45,unattached49,moveDate42,moveText42,preDue42,playerDetails,bindProfile12,archive12,rosterRow12,gain12,season12,preview12};
 })();

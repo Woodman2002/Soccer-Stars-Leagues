@@ -1,0 +1,6 @@
+Beantwoord|285|C gekozen. Een diploma kan een club overtuigen. Iedere trainer mag op elk niveau werken.
+Beantwoord|286|Ja gekozen. De opleiding geeft kennis die pas bij toepassing doorwerkt. Een afgeronde opleiding levert het diploma op.
+Beantwoord|05-29|De ruil van twee volledige trainers in 2.41 is gereproduceerd. In 141 paren met minstens tien punten verschil is het 411 / 141 = 2,91. De overeenkomstige groep in de proef van 3.0 telt 150 paren en geeft 1,02. Zie meting-3.0/veld/trainerproef.
+Beantwoord|H-022|Licentiestatus en jeugdscouting. Beide functies zijn afzonderlijk en samen beproefd. De oorspronkelijke losse patch is hier niet aangetroffen.
+Beantwoord|VID-19-03|Geen aparte scoutingsamenwerking. Wel vrijwillige clubafspraken over jeugd, ontwikkeling en ervaring via huur. Ook zonder overeenkomst kan de verstandhouding verbeteren of verslechteren.
+Beantwoord|VID-12-04 en VID-11-03|Geen gekoppelde huurafspraken. Onderzoek bij alle clubs het belang van de eerste speler, vrijwillige beloften en de gevolgen voor alle partijen. Volendam is een voorbeeld.

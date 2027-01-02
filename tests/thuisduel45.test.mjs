@@ -1,12 +1,17 @@
+import {calendar48} from './kalender48.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
 const {world_career:C,world_finance:F,world_facilities:G,world_training:T,world_market:M}=await engine();
 const sample=C.createWorld('c0',23901),round=F.round9;
-sample.day=18;F.saleDay9(sample);sample.day=35;
+// The original medical sample needs all seven home dates before
+// normal recovery, one after early recovery. Exercise both calendars.
+const distributed=structuredClone(sample);
+calendar48(sample,'c246');
+for(const w of [sample,distributed]){w.day=18;F.saleDay9(w);w.day=35}
 const terms={years:1,weekly:.068,fee:0};
-function fixture(){
- const w=structuredClone(sample),t=w.teams.c246,p=w.free[0];
+function fixture(source=sample){
+ const w=structuredClone(source),t=w.teams.c246,p=w.free[0];
  // Real tariffs, issued passes, pay dates and construction records.
  // A small injured squad with binding wages and no current arrears.
  t.roster.splice(5);t.roster[0].injuredUntil=148;
@@ -126,4 +131,26 @@ test('Variabele sponsoring, abonnementen en losse verkoop blijven verschillende 
  F.endSales9(w,t);assert.equal(t.cash,round(cash-s.money));assert.equal(t.gateIncome,round(prior-s.money));
  F.endSales9(w,t);assert.equal(t.cash,round(cash-s.money));
  assert.equal(F.passes45(w,t).refund,0);assert.equal(F.gatePlan41(w,t,true),0);
+});
+
+test('Een gespreid programma dekt ook de late thuisbeurten zodra het herstel dat toelaat',()=>{
+ const {w,t,p,home,s}=fixture(distributed);
+ const interval=T.health21.interval14(t,t.roster[0],w.day);
+ const remaining=key=>home.filter(f=>f.day>=w.day+interval[key]).length;
+ const normal=remaining('estimate'),early=remaining('low');
+ assert.equal(home.length,7);
+ assert.ok(normal>0&&early>normal&&early<home.length);
+ const refund=count=>{
+  let amount=s.deferred;
+  for(let i=0;i<count;i++)amount=round(amount-round(amount/(7-i)));
+  return amount;
+ };
+ const expected=refund(normal);
+ assert.deepEqual(F.passes45(w,t),{dates:normal,refund:expected,risk45:7-normal,atRisk45:expected,early45:refund(early)});
+ assert.equal(F.passes45(w,t,p,terms).refund,0);
+ assert.equal(F.budgetForecast(w,t).refund45,expected);
+ assert.ok(F.gatePlan41(w,t,true)>0);
+ const last=home.at(-1),arrival=w.teams.c1.roster[0];
+ w.forward14=[{id:arrival.id,from:'c1',to:t.id,start:last.day,weekly:1,fee:0,signing:0}];
+ assert.equal(F.passes45(w,t).dates,normal);
 });

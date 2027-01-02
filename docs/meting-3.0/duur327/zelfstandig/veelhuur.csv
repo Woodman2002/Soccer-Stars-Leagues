@@ -1,0 +1,6 @@
+jaar;id;naam;start;eigen;huur;huursommen;minuten;kans;gemist;ongebruikt;som_ongebruikt;hele_jaar_in;hele_jaar_uit;betaald;ontvangen;volgende;partnerhuur;onder_kwart;spelers
+1;c38;Aston Villa;8;3;4;4920000;6454.95312;6840.0;0;0;0;4;5;4920000;6914000;9;0;0;Morgan Wood, Ermedin Dedić, Lukáš Pokorný, Désiré Robert
+2;c38;Aston Villa;9;4;5;16116000;7404.30937;8190.0;1;0;0;5;5;16116000;7881000;9;0;1;Eduardo Silva, Aitor Rubio, Morgan Wood, Raphael Nwabali, Idrissa Mbaye
+2;c41;Newcastle United;9;7;4;9247000;4971.69375;5670.0;0;0;0;4;3;9247000;2195000;10;0;0;James Robinson, Reece Palmer, Lukáš Pokorný, Filip Kamiński
+2;c108;Real Sociedad;10;3;4;9124000;4310.64062;4860.0;0;0;0;4;6;9124000;5657000;9;0;1;César Gómez, Malick Richter, Sergio Gutiérrez, Carlos Gómez
+2;c189;Montpellier;8;7;4;397000;4322.41562;5850.0;2;0;0;4;0;397000;0;9;0;0;Berat Dervishi, Raphaël David, Jari Willems, Robin Hartmann

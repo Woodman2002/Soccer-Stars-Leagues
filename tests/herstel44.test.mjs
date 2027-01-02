@@ -183,11 +183,11 @@ test('Nieuwe en oude exploitatiecontracten overleven een geldige opslag, een teg
  assert.ok(G.endService44(w,t));assert.ok(valid());
 });
 test('Het toezichtscherm geeft de eerste kritieke dag en beide kasramingen, ook bij minder dan vijf spelers',()=>{
- const w=structuredClone(sample),t=w.teams.c32;
+ const w=C.createWorld('c32',23901),t=w.teams.c32;
  t.cash=-3;t.roster.length=4;
  const original=JSON.stringify(t),html=L.clubReport11(w,t);
  assert.match(html,/Eerste minstand in de raming/);
- assert.match(html,/S1 · dag 0/);
+ assert.match(html,/5 jul 2026/);
  assert.match(html,/zonder deelname .*met deelname/);
  assert.match(html,/Herstelmogelijkheden/);
  assert.doesNotMatch(html,/undefined|NaN|Infinity/);
@@ -243,7 +243,7 @@ test('Later verdiende inkomsten kunnen een nieuwe termijn op dag één niet voor
  const plan=F.commitment42(w,t,p,{...terms,instalment});
  assert.ok(plan.rows[1].dayOne44<0&&plan.rows[1].cash>0);
  assert.equal(plan.ok,false);
- assert.match(plan.reason,/dag 1/);
+ assert.match(plan.reason,/op 6 jul 2027 onvoldoende geld voor de betaling/);
  const covered=F.commitment42(w,t,p,{...terms,instalment:Math.floor(base.rows[1].dayOne44)});
  assert.ok(covered.ok&&covered.rows[1].dayOne44>=0);
  w.owner21={active:t.id,portfolio:{[t.id]:{pct:51}}};

@@ -1,0 +1,273 @@
+id;club;land;start;divisies;titeljaren;failliet;snel;terugval;titels;titelreeks;klassereeks;drie_lager;nog_lager;terug_na_drie
+c0;PSV;Nederland;1;1 2 1 1 1 1 1 1 1 1;8;;0;0;1;1;8;0;0;0
+c1;Feyenoord;Nederland;1;1 1 1 1 1 1 1 2 2 2;4 5;;0;0;2;2;7;1;1;0
+c2;Ajax;Nederland;1;1 1 1 1 1 1 1 1 1 1;1 6 7 10;;0;0;4;2;10;0;0;0
+c3;AZ;Nederland;1;1 1 1 1 1 1 2 1 1 1;3 9;;0;0;2;1;6;0;0;0
+c4;FC Twente;Nederland;1;1 1 1 1 1 1 1 1 1 1;;;0;0;0;0;10;0;0;0
+c5;N.E.C.;Nederland;1;1 1 1 2 2 2 2 1 2 1;2;;0;0;1;1;4;1;0;1
+c6;FC Utrecht;Nederland;1;1 1 2 2 2 1 1 1 1 1;;;0;0;0;0;5;1;0;1
+c7;sc Heerenveen;Nederland;1;1 2 2 2 1 1 1 1 1 1;;;0;0;0;0;6;1;0;1
+c8;Go Ahead Eagles;Nederland;2;2 1 1 1 2 2 1 2 2 2;;;0;0;0;0;3;1;1;0
+c9;Sparta Rotterdam;Nederland;2;2 3 3 3 3 3 3 3 3 2;;;0;0;0;0;8;1;0;1
+c10;FC Groningen;Nederland;2;2 2 2 1 1 2 2 2 1 2;;;0;0;0;0;3;1;0;1
+c11;Fortuna Sittard;Nederland;2;2 2 2 3 3 3 3 – – –;;10;0;0;0;0;4;0;0;0
+c12;PEC Zwolle;Nederland;2;2 2 3 4 4 4 4 4 4 3;;;0;1;0;0;6;1;1;1
+c13;Heracles Almelo;Nederland;2;2 2 3 3 3 3 3 3 4 4;;;0;0;0;0;6;1;1;0
+c14;Excelsior;Nederland;2;2 2 2 1 1 2 2 2 3 3;;;0;0;0;0;3;1;1;0
+c15;SC Cambuur;Nederland;2;2 1 1 2 2 2 2 2 2 1;;;0;0;0;0;6;1;0;1
+c16;ADO Den Haag;Nederland;3;3 3 3 4 4 3 3 3 3 3;;;0;0;0;0;5;0;0;0
+c17;NAC Breda;Nederland;3;3 3 2 3 2 2 2 2 2 3;;;0;0;0;0;5;0;0;0
+c18;Telstar;Nederland;3;3 3 3 2 3 4 3 3 – 5;;9;0;1;0;0;3;0;0;0
+c19;FC Volendam;Nederland;3;3 3 4 4 – 5 4 4 4 4;;5;0;0;0;0;4;0;0;0
+c20;Almere City;Nederland;3;3 4 3 3 3 3 2 2 3 2;;;0;0;0;0;4;0;0;0
+c21;RKC Waalwijk;Nederland;3;3 2 2 2 2 3 3 2 2 3;;;0;0;0;0;4;0;0;0
+c22;Willem II;Nederland;3;3 3 2 2 2 1 2 3 2 2;;;0;1;0;0;3;1;1;0
+c23;Roda JC Kerkrade;Nederland;3;3 3 3 2 2 2 1 1 1 2;;;0;0;0;0;3;0;0;0
+c24;De Graafschap;Nederland;4;4 3 4 4 4 4 4 3 3 3;;;0;0;0;0;5;1;0;1
+c25;FC Emmen;Nederland;4;4 4 4 3 3 2 3 3 3 3;;;0;0;0;0;4;1;1;0
+c26;Vitesse;Nederland;4;4 5 4 5 4 4 4 4 4 4;;;0;0;0;0;6;0;0;0
+c27;FC Den Bosch;Nederland;4;4 4 4 4 4 4 4 4 3 3;;;0;0;0;0;8;0;0;0
+c28;VVV-Venlo;Nederland;4;4 4 3 3 3 3 3 – 5 5;;8;0;0;0;0;5;0;0;0
+c29;FC Dordrecht;Nederland;4;4 4 4 3 3 3 – 5 4 4;;7;0;0;0;0;3;0;0;0
+c30;TOP Oss;Nederland;4;4 4 4 4 4 4 4 3 2 2;;;1;0;0;0;7;0;0;0
+c31;FC Eindhoven;Nederland;4;4 4 5 4 4 4 5 5 4 4;;;0;0;0;0;3;0;0;0
+c32;MVV Maastricht;Nederland;5;5 4 4 5 – 5 4 4 4 4;;5;0;0;0;0;4;0;0;0
+c33;Helmond Sport;Nederland;5;5 5 5 4 4 4 4 4 3 4;;;0;0;0;0;5;0;0;0
+c34;Arsenal;Engeland;1;1 1 1 1 1 1 1 1 1 1;1 5 7;;0;0;3;1;10;0;0;0
+c35;Manchester City;Engeland;1;1 1 1 1 2 2 1 2 2 1;3 10;;0;0;2;1;4;0;0;0
+c36;Liverpool;Engeland;1;1 1 1 1 2 1 1 1 1 1;;;0;0;0;0;5;0;0;0
+c37;Chelsea;Engeland;1;1 1 1 2 1 2 2 2 2 3;;;0;0;0;0;4;1;1;0
+c38;Aston Villa;Engeland;1;1 1 1 1 1 1 1 1 1 1;4 6;;0;0;2;1;10;0;0;0
+c39;Manchester United;Engeland;1;1 2 2 2 2 2 3 3 2 2;;;0;0;0;0;5;1;1;0
+c40;Tottenham;Engeland;1;1 2 2 2 3 2 2 2 2 3;;;0;0;0;0;4;1;1;0
+c41;Newcastle United;Engeland;1;1 1 1 2 1 1 1 1 2 2;2;;0;0;1;1;4;0;0;0
+c42;Brighton;Engeland;2;2 2 2 2 2 2 2 2 2 2;;;0;0;0;0;10;0;0;0
+c43;Bournemouth;Engeland;2;2 2 2 2 2 2 2 2 2 2;;;0;0;0;0;10;0;0;0
+c44;Brentford;Engeland;2;2 3 3 3 2 3 2 3 3 4;;;0;0;0;0;3;1;1;1
+c45;Everton;Engeland;2;2 1 2 1 1 1 2 1 1 1;;;0;0;0;0;3;0;0;0
+c46;Crystal Palace;Engeland;2;2 2 2 1 1 1 1 1 1 1;9;;0;0;1;1;7;0;0;0
+c47;Nottingham Forest;Engeland;2;2 2 1 1 1 1 1 1 2 2;;;0;0;0;0;6;0;0;0
+c48;Leeds United;Engeland;2;2 1 1 1 1 1 1 1 1 1;8;;0;0;1;1;9;0;0;0
+c49;Fulham;Engeland;2;2 3 3 3 3 3 3 4 4 4;;;0;0;0;0;6;1;1;0
+c50;West Ham;Engeland;3;3 2 3 2 2 2 3 2 3 2;;;0;0;0;0;3;0;0;0
+c51;Wolves;Engeland;3;3 3 3 3 3 3 3 4 4 4;;;0;0;0;0;7;1;1;0
+c52;Sunderland;Engeland;3;3 3 3 4 4 4 4 4 4 3;;;0;0;0;0;6;1;0;1
+c53;Coventry City;Engeland;3;3 3 2 3 3 3 4 3 3 3;;;0;0;0;0;3;1;1;0
+c54;Southampton;Engeland;3;3 3 4 4 4 3 3 3 3 4;;;0;0;0;0;4;1;0;1
+c55;Burnley;Engeland;4;4 3 3 3 3 3 2 2 1 1;;;0;0;0;0;5;0;0;0
+c56;Middlesbrough;Engeland;3;3 4 3 3 3 4 4 4 4 4;;;0;0;0;0;5;1;1;0
+c57;West Brom;Engeland;4;4 4 5 4 4 4 4 4 3 3;;;0;0;0;0;5;0;0;0
+c58;Sheffield United;Engeland;4;4 5 4 3 4 4 5 4 5 5;;;1;0;0;0;2;1;1;0
+c59;Norwich City;Engeland;4;4 4 5 4 4 4 5 4 4 5;;;0;0;0;0;3;0;0;0
+c60;Stoke City;Engeland;4;4 4 4 4 5 4 4 3 3 3;;;0;0;0;0;4;0;0;0
+c61;Portsmouth;Engeland;4;4 4 4 5 5 4 4 5 4 4;;;0;0;0;0;3;0;0;0
+c62;Leicester City;Engeland;4;4 4 4 4 4 3 3 3 3 3;;;0;0;0;0;5;0;0;0
+c63;Bristol City;Engeland;4;4 3 3 4 3 3 3 3 3 2;;;0;0;0;0;5;0;0;0
+c64;Derby County;Engeland;5;5 4 4 3 3 4 3 3 4 3;;;0;0;0;0;2;0;0;0
+c65;Watford;Engeland;5;5 5 4 4 4 5 4 5 5 4;;;0;0;0;0;3;0;0;0
+c900066;Ipswich Town;Engeland;3;3 2 2 2 2 2 2 2 1 2;;;0;0;0;0;7;0;0;0
+c900067;Hull City;Engeland;3;3 4 4 5 4 5 4 4 4 4;;;0;0;0;0;4;1;1;0
+c68;Bayern München;Duitsland;1;1 1 1 1 1 2 1 1 1 1;2 4 7 9;;0;0;4;1;5;0;0;0
+c69;Borussia Dortmund;Duitsland;1;1 1 1 1 1 2 2 2 2 2;3;;0;0;1;1;5;1;1;0
+c70;Bayer Leverkusen;Duitsland;1;1 1 1 2 3 2 2 1 1 2;;;0;1;0;0;3;1;0;1
+c71;RB Leipzig;Duitsland;1;1 1 1 1 1 1 1 1 2 2;;;0;0;0;0;8;0;0;0
+c72;VfB Stuttgart;Duitsland;1;1 2 2 2 2 2 2 1 2 1;;;0;0;0;0;6;1;0;1
+c73;Freiburg;Duitsland;1;1 1 2 2 2 2 2 3 3 2;1;;0;0;1;1;5;1;1;0
+c74;Eintracht Frankfurt;Duitsland;1;1 1 1 1 1 1 1 2 1 1;;;0;0;0;0;7;0;0;0
+c75;Hoffenheim;Duitsland;1;1 2 2 1 1 1 1 2 1 1;;;0;0;0;0;4;0;0;0
+c76;Werder Bremen;Duitsland;2;2 1 1 2 2 3 3 3 4 4;;;0;0;0;0;3;1;1;0
+c77;Mainz 05;Duitsland;2;2 2 1 1 2 1 1 1 1 1;6;;0;0;1;1;5;0;0;0
+c78;Borussia Mönchengladbach;Duitsland;2;2 2 2 3 3 3 3 2 3 3;;;0;0;0;0;4;1;0;1
+c79;Augsburg;Duitsland;2;2 2 3 4 3 2 3 3 2 3;;;1;1;0;0;2;1;0;1
+c80;Wolfsburg;Duitsland;2;2 1 1 1 1 1 1 1 1 1;5 8 10;;0;0;3;1;9;0;0;0
+c81;Union Berlin;Duitsland;2;2 2 2 2 1 1 1 1 1 1;;;0;0;0;0;6;0;0;0
+c82;1. FC Köln;Duitsland;2;2 2 2 2 2 3 3 3 3 3;;;0;0;0;0;5;1;1;0
+c83;Hamburger SV;Duitsland;2;2 3 3 3 4 4 4 4 4 3;;;0;0;0;0;5;1;1;1
+c84;Hertha BSC;Duitsland;3;3 3 2 2 3 3 3 4 3 3;;;0;0;0;0;3;1;1;0
+c85;Paderborn;Duitsland;3;3 3 2 1 1 1 2 2 2 3;;;1;0;0;0;3;1;1;0
+c86;Elversberg;Duitsland;3;3 3 3 3 2 2 2 2 3 2;;;0;0;0;0;4;0;0;0
+c87;Schalke 04;Duitsland;3;3 4 4 5 4 5 4 4 4 4;;;0;0;0;0;4;1;1;0
+c88;Kaiserslautern;Duitsland;3;3 2 3 3 3 3 4 4 3 4;;;0;0;0;0;4;1;1;0
+c89;St. Pauli;Duitsland;3;3 3 3 4 3 4 4 3 2 2;;;1;0;0;0;3;0;0;0
+c90;Hannover 96;Duitsland;3;3 4 4 4 5 4 4 4 – 5;;9;0;0;0;0;3;0;0;0
+c91;Nürnberg;Duitsland;3;3 3 4 4 4 4 4 4 4 4;;;0;0;0;0;8;1;1;0
+c92;Bochum;Duitsland;4;4 4 3 2 2 2 1 1 1 1;;;1;0;0;0;4;0;0;0
+c93;Darmstadt;Duitsland;4;4 3 3 3 2 1 2 2 2 2;;;1;0;0;0;4;1;1;0
+c94;Holstein Kiel;Duitsland;4;4 5 4 4 4 4 3 3 3 3;;;0;0;0;0;4;0;0;0
+c95;Magdeburg;Duitsland;4;4 3 3 3 3 3 3 3 3 3;;;0;0;0;0;9;0;0;0
+c96;Karlsruher SC;Duitsland;4;4 4 4 3 4 3 2 3 4 4;;;1;1;0;0;3;1;1;0
+c97;Arminia Bielefeld;Duitsland;4;4 4 4 3 3 3 3 2 2 2;;;0;0;0;0;4;0;0;0
+c98;Dynamo Dresden;Duitsland;4;4 5 5 4 4 4 4 4 4 4;;;0;0;0;0;7;0;0;0
+c99;Fortuna Düsseldorf;Duitsland;4;4 4 4 4 4 4 4 4 4 4;;;0;0;0;0;10;0;0;0
+c100;Greuther Fürth;Duitsland;5;5 4 5 4 5 5 – 5 5 5;;7;0;0;0;0;3;0;0;0
+c101;Preußen Münster;Duitsland;5;5 4 4 5 4 4 5 – – 5;;9;0;0;0;0;2;0;0;0
+c102;FC Barcelona;Spanje;1;1 1 1 1 1 1 1 1 1 1;1 9;;0;0;2;1;10;0;0;0
+c103;Real Madrid;Spanje;1;1 1 1 1 1 1 1 1 2 1;;;0;0;0;0;8;0;0;0
+c104;Atlético Madrid;Spanje;1;1 1 1 1 1 1 1 1 2 2;2 4;;0;0;2;1;8;0;0;0
+c105;Real Betis;Spanje;1;1 1 2 2 2 1 2 2 2 2;;;0;0;0;0;4;1;1;1
+c106;Villarreal;Spanje;1;1 1 1 1 1 1 1 1 1 1;6 7;;0;0;2;2;10;0;0;0
+c107;Athletic Bilbao;Spanje;1;1 2 1 1 1 2 2 2 3 3;;;0;0;0;0;3;1;1;0
+c108;Real Sociedad;Spanje;1;1 1 1 2 1 1 2 1 1 1;5 8;;0;0;2;1;3;0;0;0
+c109;Valencia;Spanje;1;1 1 2 1 2 2 2 2 2 1;;;0;0;0;0;5;1;0;1
+c110;Celta Vigo;Spanje;2;2 2 2 2 2 2 2 1 1 1;;;0;0;0;0;7;0;0;0
+c111;Rayo Vallecano;Spanje;2;2 2 1 1 1 1 1 1 1 1;3 10;;0;0;2;1;8;0;0;0
+c112;Sevilla;Spanje;2;2 3 3 3 2 2 1 2 1 2;;;0;0;0;0;3;1;0;1
+c113;Alavés;Spanje;2;2 2 2 3 3 4 4 4 4 4;;;0;0;0;0;5;1;1;0
+c114;Osasuna;Spanje;2;2 2 2 2 2 2 2 3 3 2;;;0;0;0;0;7;0;0;0
+c115;Espanyol;Spanje;2;2 1 1 1 1 1 1 1 1 1;;;0;0;0;0;9;0;0;0
+c116;Mallorca;Spanje;2;2 2 2 3 3 3 4 4 4 3;;;0;0;0;0;3;1;1;1
+c117;Girona;Spanje;2;2 2 3 3 2 3 3 2 1 2;;;1;0;0;0;2;0;0;0
+c118;Levante;Spanje;3;3 3 4 4 5 4 4 4 4 4;;;0;0;0;0;5;1;1;0
+c119;Elche;Spanje;3;3 3 3 3 3 2 3 3 2 2;;;0;0;0;0;5;0;0;0
+c120;Getafe;Spanje;3;3 2 2 2 3 3 3 3 3 4;;;0;0;0;0;5;1;1;0
+c121;Almería;Spanje;3;3 3 3 4 4 4 3 2 3 3;;;1;0;0;0;3;1;0;1
+c122;Racing Santander;Spanje;3;3 3 3 3 3 3 2 2 2 2;;;0;0;0;0;6;0;0;0
+c123;Las Palmas;Spanje;3;3 3 3 2 3 2 1 2 2 3;;;1;0;0;0;3;1;1;0
+c124;Eibar;Spanje;3;3 4 4 5 5 4 5 5 5 5;;;0;0;0;0;4;1;1;0
+c125;Real Oviedo;Spanje;4;4 5 5 4 4 5 – – 5 4;;8;0;0;0;0;2;0;0;0
+c126;Granada;Spanje;4;4 4 4 4 4 3 4 3 3 3;;;0;0;0;0;5;0;0;0
+c127;Málaga;Spanje;4;4 4 4 4 4 4 4 4 4 4;;;0;0;0;0;10;0;0;0
+c128;Leganés;Spanje;4;4 3 3 2 2 3 3 3 2 3;;;0;0;0;0;3;1;0;1
+c129;Sporting Gijón;Spanje;4;4 4 4 4 4 3 3 4 3 3;;;0;0;0;0;5;0;0;0
+c130;Valladolid;Spanje;4;4 4 4 4 3 3 3 3 4 4;;;0;0;0;0;4;0;0;0
+c131;Cádiz;Spanje;4;4 4 4 4 4 4 4 4 4 4;;;0;0;0;0;10;0;0;0
+c132;Tenerife;Spanje;4;4 4 3 3 3 4 3 3 3 2;;;0;0;0;0;3;0;0;0
+c900133;Deportivo La Coruña;Spanje;3;3 3 2 2 2 2 2 3 3 3;;;0;0;0;0;5;1;1;0
+c134;Huesca;Spanje;5;5 4 5 5 4 4 4 4 4 4;;;0;0;0;0;6;0;0;0
+c135;Zaragoza;Spanje;5;5 5 4 3 4 5 4 4 4 5;;;1;1;0;0;3;1;1;0
+c136;Inter;Italië;1;1 1 1 1 1 1 1 1 1 1;2;;0;0;1;1;10;0;0;0
+c137;Roma;Italië;1;1 1 1 1 1 2 1 1 2 2;3;;0;0;1;1;5;0;0;0
+c138;AC Milan;Italië;1;1 1 1 1 1 1 1 1 1 1;5;;0;0;1;1;10;0;0;0
+c139;Juventus;Italië;1;1 1 1 2 1 1 2 2 1 1;;;0;0;0;0;3;0;0;0
+c140;Napoli;Italië;1;1 1 1 1 2 1 1 1 1 1;8;;0;0;1;1;5;0;0;0
+c141;Como;Italië;1;1 1 2 2 2 2 2 3 3 4;;;0;0;0;0;5;1;1;0
+c142;Lazio;Italië;1;1 1 1 1 1 1 1 1 1 1;1 4 6;;0;0;3;1;10;0;0;0
+c143;Atalanta;Italië;1;1 2 2 3 2 3 3 3 3 3;;;0;0;0;0;5;1;1;0
+c144;Bologna;Italië;2;2 1 1 1 1 1 1 1 1 1;7 9 10;;0;0;3;2;9;0;0;0
+c145;Fiorentina;Italië;2;2 2 2 3 3 3 2 2 2 2;;;0;0;0;0;4;1;0;1
+c146;Torino;Italië;2;2 2 2 2 3 3 3 2 3 3;;;0;0;0;0;4;1;0;1
+c147;Genoa;Italië;2;2 2 2 2 2 2 2 2 2 2;;;0;0;0;0;10;0;0;0
+c148;Udinese;Italië;2;2 3 2 1 2 2 3 3 4 4;;;1;0;0;0;2;1;1;0
+c149;Cagliari;Italië;2;2 2 1 1 1 1 1 1 1 2;;;0;0;0;0;7;0;0;0
+c150;Frosinone;Italië;2;2 2 3 2 2 1 2 2 3 2;;;0;0;0;0;2;1;1;0
+c151;Parma;Italië;2;2 3 3 3 2 2 2 2 2 1;;;0;0;0;0;5;1;0;1
+c152;Sassuolo;Italië;3;3 2 2 2 1 2 2 2 2 1;;;0;0;0;0;4;1;0;1
+c153;Lecce;Italië;3;3 4 4 4 4 4 4 3 2 3;;;1;0;0;0;6;1;0;1
+c154;Venezia;Italië;3;3 2 2 2 3 2 1 2 2 2;;;1;0;0;0;3;1;1;0
+c155;Monza;Italië;3;3 3 3 3 3 2 2 1 1 2;;;0;0;0;0;5;0;0;0
+c156;Palermo;Italië;3;3 3 3 3 3 3 3 3 2 3;;;0;0;0;0;8;0;0;0
+c157;Cremonese;Italië;3;3 3 4 4 4 4 5 4 5 5;;;0;0;0;0;4;1;1;0
+c158;Verona;Italië;3;3 3 3 3 3 3 4 4 4 4;;;0;0;0;0;6;1;1;0
+c159;Pisa;Italië;3;3 3 3 4 4 4 4 5 4 5;;;0;0;0;0;4;1;1;0
+c160;Modena;Italië;4;4 4 4 4 4 4 3 4 3 3;;;0;0;0;0;6;0;0;0
+c161;Catanzaro;Italië;4;4 5 4 4 4 5 4 4 5 4;;;0;0;0;0;3;0;0;0
+c162;Empoli;Italië;4;4 4 4 3 4 3 3 3 3 3;;;0;0;0;0;5;0;0;0
+c163;Cesena;Italië;4;4 4 5 4 5 4 4 4 4 3;;;0;0;0;0;4;0;0;0
+c164;Juve Stabia;Italië;4;4 4 4 5 4 4 4 4 3 4;;;0;0;0;0;4;0;0;0
+c165;Spezia;Italië;4;4 4 3 3 3 3 3 3 4 4;;;0;0;0;0;6;0;0;0
+c166;Sampdoria;Italië;4;4 3 3 2 2 3 3 3 3 2;;;0;0;0;0;4;1;0;1
+c167;Bari;Italië;4;4 4 5 4 4 4 4 4 4 4;;;0;0;0;0;7;0;0;0
+c168;Carrarese;Italië;5;5 5 4 5 5 5 5 5 4 3;;;1;0;0;0;5;1;0;1
+c169;Brescia;Italië;5;5 4 4 4 3 4 4 4 4 4;;;0;0;0;0;5;1;1;0
+c170;Paris Saint-Germain;Frankrijk;1;1 1 1 1 1 1 1 1 1 1;6 7;;0;0;2;2;10;0;0;0
+c171;Marseille;Frankrijk;1;1 1 1 1 1 1 1 1 1 1;4;;0;0;1;1;10;0;0;0
+c172;Monaco;Frankrijk;1;1 2 1 1 1 1 1 2 2 3;;;0;0;0;0;5;1;1;0
+c173;Lyon;Frankrijk;1;1 1 1 1 1 1 1 1 1 1;5 8 9;;0;0;3;2;10;0;0;0
+c174;Lille;Frankrijk;1;1 2 1 1 1 1 1 1 1 1;3 10;;0;0;2;1;8;0;0;0
+c175;Lens;Frankrijk;1;1 1 1 1 1 2 2 2 2 1;;;0;0;0;0;5;1;0;1
+c176;Rennes;Frankrijk;1;1 1 1 1 2 2 2 2 1 1;1 2;;0;0;2;2;4;1;0;1
+c177;Strasbourg;Frankrijk;1;1 1 2 1 1 1 2 2 2 3;;;0;0;0;0;3;1;1;0
+c178;Brest;Frankrijk;2;2 1 1 2 3 3 4 – 5 5;;8;0;1;0;0;2;0;0;0
+c179;Nice;Frankrijk;2;2 3 2 3 3 3 3 3 3 3;;;0;0;0;0;7;1;1;0
+c180;Toulouse;Frankrijk;2;2 2 2 2 1 1 1 2 1 1;;;0;0;0;0;4;0;0;0
+c181;Paris FC;Frankrijk;2;2 2 3 4 3 3 2 2 3 4;;;0;1;0;0;2;1;0;1
+c182;Lorient;Frankrijk;2;2 3 3 4 4 4 4 4 4 4;;;0;0;0;0;7;1;1;0
+c183;Auxerre;Frankrijk;2;2 2 2 2 2 1 1 1 1 1;;;0;0;0;0;5;0;0;0
+c184;Reims;Frankrijk;2;2 1 2 2 2 2 1 1 2 2;;;0;0;0;0;4;1;0;1
+c185;Saint-Étienne;Frankrijk;2;2 2 2 3 2 2 2 3 3 3;;;0;0;0;0;3;1;1;0
+c186;Troyes;Frankrijk;3;3 3 3 2 2 2 3 2 2 2;;;0;0;0;0;3;0;0;0
+c187;Nantes;Frankrijk;3;3 3 3 3 3 3 3 3 2 2;;;0;0;0;0;8;0;0;0
+c188;Le Havre;Frankrijk;3;3 3 3 3 4 3 3 3 2 2;;;0;0;0;0;4;0;0;0
+c189;Montpellier;Frankrijk;3;3 3 3 2 2 2 2 1 2 2;;;0;0;0;0;4;0;0;0
+c190;Metz;Frankrijk;3;3 2 2 2 2 2 2 1 1 2;;;0;0;0;0;6;0;0;0
+c191;Annecy;Frankrijk;3;3 2 2 2 2 3 4 4 4 4;;;0;1;0;0;4;1;1;0
+c192;Rodez;Frankrijk;3;3 3 3 3 3 2 3 3 3 3;;;0;0;0;0;5;1;1;0
+c193;Dunkerque;Frankrijk;3;3 4 4 4 5 4 4 4 4 4;;;0;0;0;0;5;1;1;0
+c194;Bordeaux;Frankrijk;4;4 5 4 4 4 4 4 4 4 3;;;0;0;0;0;7;0;0;0
+c195;Guingamp;Frankrijk;4;4 4 5 5 4 4 3 3 3 3;;;0;0;0;0;4;0;0;0
+c196;Dijon;Frankrijk;4;4 4 4 5 5 5 5 5 5 4;;;0;0;0;0;6;1;0;1
+c197;Pau;Frankrijk;4;4 4 3 3 3 3 3 3 4 –;;10;0;0;0;0;6;0;0;0
+c198;Clermont;Frankrijk;4;4 3 4 4 4 3 2 2 3 3;;;1;0;0;0;3;1;0;1
+c199;Grenoble;Frankrijk;4;4 5 5 4 4 5 4 4 4 4;;;0;0;0;0;4;0;0;0
+c200;Laval;Frankrijk;4;4 4 4 3 3 4 4 3 3 2;;;0;0;0;0;3;0;0;0
+c201;Amiens;Frankrijk;4;4 4 4 3 4 4 4 4 4 4;;;0;0;0;0;6;1;1;0
+c202;Bastia;Frankrijk;5;5 4 4 4 3 4 5 4 4 4;;;0;1;0;0;3;1;1;0
+c203;Caen;Frankrijk;5;5 4 4 4 4 4 3 4 3 2;;;1;0;0;0;5;0;0;0
+c204;Union SG;België;1;1 1 1 1 1 1 2 3 2 2;2;;0;1;1;1;6;1;1;0
+c205;Club Brugge;België;1;1 1 1 1 1 2 2 2 3 2;;;0;0;0;0;5;1;1;0
+c206;Anderlecht;België;1;1 1 1 1 1 1 1 1 1 2;;;0;0;0;0;9;0;0;0
+c207;Genk;België;1;1 1 2 2 2 3 2 2 2 3;;;0;0;0;0;3;1;1;0
+c208;Gent;België;1;1 1 1 1 1 1 1 1 1 1;4 9;;0;0;2;1;10;0;0;0
+c209;Charleroi;België;1;1 2 2 2 2 1 1 1 1 1;7 8;;0;0;2;2;5;1;0;1
+c210;Sint-Truiden;België;1;1 1 2 2 2 3 3 2 2 2;;;0;0;0;0;3;1;1;0
+c211;Antwerp;België;1;1 1 1 1 1 1 1 1 2 1;1 3;;0;0;2;1;8;0;0;0
+c212;Standard;België;2;2 1 1 2 2 2 2 1 1 1;10;;0;0;1;1;4;1;0;1
+c213;Mechelen;België;2;2 2 2 2 1 1 1 1 1 1;5;;0;0;1;1;6;0;0;0
+c214;Westerlo;België;2;2 2 1 1 1 1 1 2 1 1;6;;0;0;1;1;5;0;0;0
+c215;Cercle Brugge;België;2;2 2 3 2 3 2 3 3 3 3;;;0;0;0;0;4;1;1;0
+c216;Zulte Waregem;België;2;2 3 2 1 1 1 1 1 2 2;;;1;0;0;0;5;0;0;0
+c217;OH Leuven;België;2;2 2 1 1 2 2 2 2 2 2;;;0;0;0;0;6;1;1;0
+c218;Beveren;België;2;2 2 2 3 2 2 2 2 1 1;;;0;0;0;0;4;0;0;0
+c219;Beerschot;België;2;2 2 2 2 2 2 1 1 1 1;;;0;0;0;0;6;0;0;0
+c220;La Louvière;België;3;3 3 4 4 4 4 4 3 4 3;;;0;0;0;0;5;1;0;1
+c221;Kortrijk;België;3;3 3 4 4 4 4 4 4 3 4;;;0;0;0;0;6;1;0;1
+c222;Lommel;België;3;3 4 3 4 3 3 3 4 4 –;;;0;0;0;0;3;0;0;0
+c223;Dender;België;3;3 3 3 3 3 2 2 2 2 2;;;0;0;0;0;5;0;0;0
+c224;RWDM;België;3;3 2 2 2 2 2 2 2 2 3;;;0;0;0;0;8;0;0;0
+c225;Patro Eisden;België;3;3 3 3 3 3 3 3 3 3 3;;;0;0;0;0;10;0;0;0
+c226;Eupen;België;3;3 3 3 3 3 3 3 3 3 2;;;0;0;0;0;9;0;0;0
+c227;Lierse;België;3;3 3 3 3 4 3 3 3 3 3;;;0;0;0;0;5;0;0;0
+c228;Francs Borains;België;4;4 4 3 3 3 3 3 4 3 3;;;0;0;0;0;5;0;0;0
+c229;Lokeren;België;4;4 4 4 3 4 4 4 3 3 3;;;0;0;0;0;3;1;0;1
+c230;Virton;België;4;4 4 4 4 4 4 4 – 5 4;;8;0;0;0;0;7;0;0;0
+c231;Seraing;België;4;4 3 3 3 3 3 – 5 4 4;;7;0;0;0;0;5;0;0;0
+c232;Heist;België;4;4 4 4 4 3 – 5 4 4 4;;6;0;0;0;0;4;0;0;0
+c233;Tubize;België;4;4 4 4 4 4 4 4 4 4 4;;;0;0;0;0;10;0;0;0
+c234;Knokke;België;4;4 5 4 4 5 – – 5 4 4;;7;0;0;0;0;2;0;0;0
+c235;Deinze;België;4;4 4 5 5 4 4 4 4 4 4;;;0;0;0;0;6;0;0;0
+c236;Oostende;België;5;5 5 4 5 – – 5 5 5 5;;6 9;0;0;0;0;4;0;0;0
+c237;Roeselare;België;5;5 4 5 4 4 4 3 3 4 4;;;0;0;0;0;3;0;0;0
+c238;Benfica;Portugal;1;1 1 1 1 1 1 1 1 1 1;4 5 6 7;;0;0;4;4;10;0;0;0
+c239;Sporting CP;Portugal;1;1 1 1 1 1 1 1 1 1 1;1 2 3 8 10;;0;0;5;3;10;0;0;0
+c240;Porto;Portugal;1;1 1 1 1 1 1 1 1 1 1;;;0;0;0;0;10;0;0;0
+c241;Braga;Portugal;1;1 2 2 2 2 2 2 2 3 3;;;0;0;0;0;7;1;1;0
+c242;Famalicão;Portugal;1;1 1 1 1 2 2 2 2 – 5;;9;0;0;0;0;4;0;0;0
+c243;Vitória SC;Portugal;1;1 1 1 1 1 1 1 1 1 2;;;0;0;0;0;9;0;0;0
+c244;Gil Vicente;Portugal;1;1 1 2 2 2 2 1 2 2 1;;;0;0;0;0;4;1;0;1
+c245;Santa Clara;Portugal;1;1 1 1 1 1 1 1 1 1 1;9;;0;0;1;1;10;0;0;0
+c246;Moreirense;Portugal;2;2 2 1 1 1 2 2 1 1 2;;;0;0;0;0;3;0;0;0
+c247;Arouca;Portugal;2;2 2 2 2 1 1 1 1 1 1;;;0;0;0;0;6;0;0;0
+c248;Rio Ave;Portugal;2;2 2 2 2 2 2 3 4 4 4;;;0;1;0;0;6;1;1;0
+c249;Estoril;Portugal;2;2 1 1 2 2 1 2 3 3 2;;;0;1;0;0;2;1;1;0
+c250;Casa Pia;Portugal;2;2 2 2 3 4 4 4 4 4 4;;;0;1;0;0;6;1;1;0
+c251;Nacional;Portugal;2;2 2 3 2 2 2 2 2 2 2;;;0;0;0;0;7;0;0;0
+c252;Tondela;Portugal;2;2 3 3 4 4 3 2 2 2 2;;;1;0;0;0;4;1;0;1
+c253;Académico Viseu;Portugal;2;2 2 2 3 2 2 3 3 3 3;;;0;0;0;0;4;1;1;0
+c254;Marítimo;Portugal;3;3 3 3 3 3 3 3 3 2 2;;;0;0;0;0;8;0;0;0
+c255;Leiria;Portugal;3;3 3 3 3 2 3 3 3 3 3;;;0;0;0;0;5;1;1;0
+c256;Torreense;Portugal;3;3 4 4 4 4 4 4 4 4 4;;;0;0;0;0;9;1;1;0
+c257;Farense;Portugal;3;3 3 3 4 4 4 3 3 4 4;;;0;0;0;0;3;1;0;1
+c258;Vizela;Portugal;3;3 3 3 3 3 3 3 3 3 3;;;0;0;0;0;10;0;0;0
+c259;Penafiel;Portugal;3;3 2 2 1 1 1 1 1 2 1;;;0;0;0;0;5;0;0;0
+c260;Chaves;Portugal;3;3 4 4 4 3 4 4 3 3 3;;;0;0;0;0;3;1;0;1
+c261;Leixões;Portugal;3;3 3 3 3 4 3 3 3 2 3;;;0;0;0;0;4;0;0;0
+c262;Felgueiras;Portugal;4;4 4 4 4 4 4 5 4 4 4;;;0;0;0;0;6;0;0;0
+c263;Académica;Portugal;4;4 4 4 3 3 3 3 2 1 1;;;1;0;0;0;4;0;0;0
+c264;Portimonense;Portugal;4;4 5 4 5 5 5 4 4 3 3;;;0;0;0;0;3;1;0;1
+c265;Paços de Ferreira;Portugal;4;4 3 4 4 3 4 4 4 4 3;;;0;0;0;0;4;1;0;1
+c266;Feirense;Portugal;4;4 4 3 2 3 2 2 2 2 2;;;1;0;0;0;5;0;0;0
+c267;Belenenses;Portugal;4;4 3 2 2 3 3 4 4 3 4;;;1;0;0;0;2;1;1;0
+c268;Mafra;Portugal;4;4 4 5 5 – 5 4 5 5 5;;5 9;0;0;0;0;3;1;1;0
+c269;Oliveirense;Portugal;4;4 4 4 3 3 3 2 2 2 2;;;0;0;0;0;4;0;0;0
+c270;Amarante;Portugal;5;5 4 4 4 4 4 5 – – 5;;9;0;0;0;0;5;0;0;0
+c271;Boavista;Portugal;5;5 5 5 4 4 4 4 4 4 4;;;0;0;0;0;7;0;0;0

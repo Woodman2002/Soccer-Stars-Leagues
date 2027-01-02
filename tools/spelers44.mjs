@@ -11,11 +11,11 @@ mkdirSync(out,{recursive:true});
 let duration=0;
 while(duration<10&&existsSync(join(src,'after-'+(duration+1)+'.v8')))duration++;
 assert(duration>0,'Een volledige jaargrens is vereist');
-let build;
+let build,worldSeed;
 const input=(year,stage)=>{
  const x=JSON.parse(gunzipSync(readFileSync(join(src,'season-'+year+'-'+stage+'.json.gz'))));
  build??=x.build;
- assert.equal(x.build,build);assert.equal(x.year,year);assert.equal(x.seed,23901);
+ assert.equal(x.build,build);assert.equal(x.year,year);worldSeed??=x.seed;assert.ok(Number.isInteger(worldSeed));assert.equal(x.seed,worldSeed);
  return x;
 };
 async function* records(file,filter){
@@ -59,7 +59,7 @@ function draw(club,cohort,education,raw,year,day,reconstructed=false){
  assert(Number.isInteger(cohort)&&cohort>=0&&cohort<=duration);
  const index=arrivals.get(key)||0;
  arrivals.set(key,index+1);
- const seed=hash(abroad?[23901,cohort+1,club,index,'instroom'].join('/'):[23901,cohort,club,20+index,'youth'].join('/'));
+ const seed=hash(abroad?[worldSeed,cohort+1,club,index,'instroom'].join('/'):[worldSeed,cohort,club,20+index,'youth'].join('/'));
  const address=key+'/'+seed;
  assert(!entryRaw.has(address),address+' dubbele trekking');
  entryRaw.set(address,{raw,education,cohort,club,year,day,index,reconstructed});
@@ -103,10 +103,10 @@ for(let y=1;y<=duration+1;y++){
  for(const t of s.externalEconomy42){
   // Opening external intake was already present when observation began.
   if(y!==1)continue;
-  const r=random(hash([23901,t.id,1,'opleiding buitenland'].join('/')));
+  const r=random(hash([worldSeed,t.id,1,'opleiding buitenland'].join('/')));
   const cap=t.reach*(.5+r());
   for(let wait=-Math.log(1-r());wait<cap;wait-=Math.log(1-r())){
-   const raw=Y.entry42({seed:23901},t.id,0,t.education,r);
+   const raw=Y.entry42({seed:worldSeed},t.id,0,t.education,r);
    draw(t.id,0,t.education,raw,1,0,true);
   }
  }
@@ -175,18 +175,19 @@ for(let year=1;year<=duration;year++){
     activity.push([y,d,id,t,minutes,prior,observed]);break;
    }
    case 'opleiding extern':{
-    const [close,receipts,payroll,fee,scouts,proceeds,reach,education,graduates,use,trials,lost]=rest;
+    const [close,receipts,payroll,fee,scouts,proceeds,reach,education,graduates,use,trials,lost,teaching=0]=rest;
     const start=beforeClose.get(id),next=years[y].eco.find(a=>a.id===id);
     assert.deepEqual([next.last.opening,next.last.closing,next.reach,next.education],[t,close,reach,education]);
     const total=sum([...(estimated.get(id)?.values()||[])]);
     assert.ok(Math.abs(use-total)<1e-8&&use<=graduates+1e-8,id+' geschatte doorstroom');
-    assert.ok(Math.abs(t+receipts-payroll-fee-scouts+proceeds-close)<.002,id+' kas');
+    assert.equal(next.last.teaching??0,teaching,id+' opleidingskosten');
+    assert.ok(Math.abs(t+receipts-payroll-teaching-fee-scouts+proceeds-close)<.002,id+' kas');
     const net=+(close-t).toFixed(3);
     const capacity=Math.min(net,close);
     for(const delta of [reach-start.reach,education-start.education])
      assert.ok(capacity===0?delta===0:capacity*delta>=0,id+' opleiding');
     schools.push([y,id,t,close,net,receipts,payroll,fee,scouts,proceeds,start.reach,reach,start.education,education,
-     graduates,use,(use+.5)/(graduates+1),trials,lost]);break;
+     graduates,use,(use+.5)/(graduates+1),trials,lost,teaching]);break;
    }
    case 'vrij extern':outsideFree.push([y,d,id,t,...rest]);break;
    case 'tekent':signs.push({year:y,day:d,id,team:t,renew:rest[0],nat:rest[1],wage:rest[2],years:rest[3],fee:rest[4],free:rest[5],school:rest[6]});break;
@@ -206,8 +207,8 @@ for(let year=1;year<=duration;year++){
     const lost=continuing?prior.calls.filter(p=>!calls.includes(p)):[];
     if(key==='kamp')lastCamp.set(id,{d,calls});
     else if(key==='opening'){
-     for(const [pid] of t){
-      assert(!seenCodes.has(pid));seenCodes.add(pid);get(pid).nat??=id.slice(1);
+     for(const [pid,,,passport] of t){
+      assert(!seenCodes.has(pid));seenCodes.add(pid);get(pid).nat??=passport??id.slice(1);
      }
     }
     const row={y,d,id,agenda:opponents,key,calls,fresh,lost,changes,excluded:t.filter(p=>p[2]),start:!continuing};
@@ -426,7 +427,7 @@ assert.equal(matchedDraws.size,entryRaw.size,'ongekoppelde trekkingen');
 csv('instroom','lichting|id|opleider|rating|opleiding|basis|ruw kracht|ruw precisie|ruw massa|ruw conditie|kracht|precisie|massa|conditie|afgerond op 99|afgekapt op 99|99 totaal|bron basis|jaar trekking|dag trekking|volgnummer bij opleider in lichting|eerste kenmerken waargenomen',gifts);
 csv('ontwikkeling','jaar|speler|leeftijd|niveau|activiteit|eigenschap|begin|aanleg|ruimtefactor|extra|gewogen oefendagen|voor jaarafrekening|eerdere uitdaging|gemeten uitdaging|eind|verschil|eindprofiel',parts);
 assert.equal(schools.length,years.slice(0,-1).reduce((n,r)=>n+r.eco.length,0),'buitenlandse schoolrekeningen');
-csv('schoolbudget','jaar|werkgever|begin k€|eind k€|netto k€|ontvangsten|loon|transfers en premies|scouting|overige opbrengst|begin bereik|eind bereik|begin opleiding|eind opleiding|eigen promoties cumulatief|verwachte debutanten cumulatief|doorstroomraming|contract na vrije route cumulatief|elders getekend cumulatief',schools);
+csv('schoolbudget','jaar|werkgever|begin k€|eind k€|netto k€|ontvangsten|loon|transfers en premies|scouting|overige opbrengst|begin bereik|eind bereik|begin opleiding|eind opleiding|eigen promoties cumulatief|verwachte debutanten cumulatief|doorstroomraming|contract na vrije route cumulatief|elders getekend cumulatief|opleidingskosten k€',schools);
 csv('schoolkansen','jaar|dag|werkgever|id|minutenraming|eerder geschatte kans|bijgewerkte kans',activity);
 csv('extern','jaar|werkgever|begin|gebleven|toegevoegd|uitgestroomd|eind|gelijktijdige afloop|verlengd|momenten|naar vrij|gestopt|uit vrij|eerste contract|huur in|huur uit|kas in k€|inkomsten in k€|kas voor afrekening in k€|bereik|opleiding|instroom|70+|90+|direct contract',external);
 csv('paspoort','jaar|land|extern begin|instroom|uitstroom|extern eind|andere externe werkgever|uit vrij|naar vrij',employers);
@@ -463,7 +464,7 @@ const weighted=[['alle',...compare(paired)],['specialisten',...compare(paired.fi
  ['jonger dan 25',...compare(paired.filter(x=>+x[0]<25))],['25 t/m 30',...compare(paired.filter(x=>+x[0]>=25&&+x[0]<=30))],
  ['ouder dan 30',...compare(paired.filter(x=>+x[0]>30))]];
 say('# Spelers en landen in '+readFileSync(new URL('../VERSION',import.meta.url),'utf8').trim(),
- 'Startwaarde 23901, '+duration+' afgesloten seizoenen en '+(duration+1)+' openingen. De berekening leest de dagwaarnemingen, de registraties en de jaarafrekeningen. Elke code komt per opening één keer voor. Alle CSV-bestanden in dit hoofdstuk beginnen met `spelers44-`. Een lege cel staat voor een ontbrekende of niet toepasselijke meting.',
+ 'Startwaarde '+worldSeed+', '+duration+' afgesloten seizoenen en '+(duration+1)+' openingen. De berekening leest de dagwaarnemingen, de registraties en de jaarafrekeningen. Elke code komt per opening één keer voor. Alle CSV-bestanden in dit hoofdstuk beginnen met `spelers44-`. Een lege cel staat voor een ontbrekende of niet toepasselijke meting.',
  '## Beroepsmarkt, leeftijd en uitstroom');
 table('Opening|Prof en vrij|85+|90+|93+|95+|Top 10|Top 50|Club|U21|Beste vijf jr|Overige jr|Extern|Vrij',worldRows);
 say('De kwaliteitsgroepen overlappen. `kwaliteit.csv` geeft per grens ook de vrije spelers, twee opeenvolgende vrije registraties, betaalde banen na een vrije registratie en ontbrekende beoordelingen. Iemand die op twee openingen vrij was kan daar tussendoor hebben gewerkt. Geen clubinzet betekent hier nul officiële clubminuten én geen geraamde buitenlandse activiteit in het daaropvolgende seizoen. Een interland is geen clubminuut. De slotopening heeft geen vervolgjaar.');

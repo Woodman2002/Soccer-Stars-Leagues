@@ -15,12 +15,13 @@ from tempo import mobile_page
 from wacht import wacht
 
 
-def proef(browser, site, url, soort):
+def start(browser, site, url):
     p, errors = mobile_page(browser, site)
     p.unroute("**/ui/game.js")
     names = json.loads((ROOT / "src/bundles.json").read_text())["ui/game.js"]
     suffix = "".join(f"\nwindow.{alias}=module{names.index(src + '.js')};" for alias, src in [
-        ("live", "ui/live"), ("clock", "core/clock"), ("ai", "core/ai"),
+        ("clubs", "data/clubs"), ("players", "core/players"), ("career", "world/career"),
+        ("events49", "world/competitions"), ("live", "ui/live"), ("clock", "core/clock"), ("ai", "core/ai"),
         ("hand", "core/execution"), ("match", "core/match"), ("chance", "core/chance")])
     suffix += """
     window.current=live.liveState;
@@ -49,6 +50,7 @@ def proef(browser, site, url, soort):
     window.Worker=class extends Worker{
       postMessage(data,...rest){
         if(data.job==='shot'){
+          window.before49=structuredClone(current().m);
           window.planned=data.m.clock.aim;
           window.prepared=data.m;
           window.level=data.level;
@@ -78,6 +80,10 @@ def proef(browser, site, url, soort):
     act(p, "newfree")
     expect(p.locator("#board")).to_be_visible()
     act(p, "pause")
+    return p,errors
+
+def proef(browser, site, url, soort):
+    p,errors=start(browser,site,url)
     p.evaluate("""soort=>{
       window.controlNow=performance.now();
       const s=current(),m=s.m;

@@ -1,0 +1,27 @@
+jaar;dag;duel;club;naam;reeks;start;zomer;aanwezig;bank;gehuurd;verhuurd;afwezig;interland;blessure;schorsing;ontbrekend
+1;41;f64;c45;Everton;league;8;8;8;1;0;1;2;2;0;0;Rasmus Lehtonen, Christian Lee
+1;41;f66;c44;Brentford;league;8;8;8;1;1;1;2;2;0;0;Dylan Vaughan, Filip Kamiński
+1;70;f77;c44;Brentford;league;8;8;8;1;1;1;2;2;0;0;Dylan Vaughan, Filip Kamiński
+1;70;f79;c45;Everton;league;8;8;8;1;0;1;2;2;0;0;Rasmus Lehtonen, Christian Lee
+1;70;f79;c48;Leeds United;league;9;9;9;1;1;1;3;3;0;0;Raphaël Dupont, Kenneth Boateng, Marko Kostić
+1;41;f294;c144;Bologna;league;9;7;7;0;0;2;2;2;0;0;Leonidas Bianchi, Frederik Poulsen
+1;70;f306;c144;Bologna;league;9;7;7;1;0;2;1;1;0;0;Leonidas Bianchi
+1;41;f521;c113;Alavés;league;7;8;8;1;1;2;2;2;0;0;Pontus Karlsson, Calvin Okeke
+1;70;f534;c113;Alavés;league;7;8;8;1;1;2;2;2;0;0;Pontus Karlsson, Calvin Okeke
+1;41;f976;c178;Brest;league;7;7;7;1;0;0;1;1;0;0;Willum Einarsson
+1;70;f988;c178;Brest;league;7;7;7;1;0;0;1;1;0;0;Willum Einarsson
+1;90;f996;c178;Brest;league;7;7;7;1;0;0;1;0;1;0;Jørgen Pedersen
+1;41;f1433;c246;Moreirense;league;8;7;7;1;0;1;1;1;0;0;Riechedly Hooi
+2;96;f89;c40;Tottenham;league;8;8;7;1;2;4;1;1;0;0;Gonzalo Hurtado
+2;41;f292;c141;Como;league;7;8;8;1;0;1;2;2;0;0;Armin Karić, Jorge Díaz
+2;70;f304;c141;Como;league;7;8;8;1;0;1;2;2;0;0;Armin Karić, Jorge Díaz
+2;70;f305;c148;Udinese;league;8;7;7;1;0;1;1;1;0;0;Jesper Johansson
+2;48;f466;c102;FC Barcelona;league;9;7;7;1;0;2;1;0;1;0;Mohamed Zerouali
+2;55;f469;c102;FC Barcelona;league;9;7;7;1;0;2;1;0;1;0;Mohamed Zerouali
+2;41;f522;c108;Real Sociedad;league;10;7;7;0;4;6;2;2;0;0;Nemanja Marković, César Gómez
+2;96;f546;c108;Real Sociedad;league;10;7;7;1;3;5;1;1;0;0;César Gómez
+2;18;f1593;c271;Boavista;cup;5;9;5;0;0;0;0;0;0;0;
+2;37;f1842;c170;Paris Saint-Germain;euro;10;6;6;1;0;4;0;0;0;0;
+2;27;f1958;c170;Paris Saint-Germain;league;10;6;6;1;0;4;0;0;0;0;
+2;34;f1963;c170;Paris Saint-Germain;league;10;6;6;1;0;4;0;0;0;0;
+2;51;f2235;c102;FC Barcelona;cup;9;7;7;1;0;2;1;0;1;0;Mohamed Zerouali

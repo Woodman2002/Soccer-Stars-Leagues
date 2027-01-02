@@ -1,0 +1,74 @@
+﻿speler_id;naam;rating;herkomst;eerdere_club;vertrekreden;vrij_d172;vrij_d27;d27_regulier;eerste_dag_ondertekening;eerste_werkgever
+p180ho1k-6;Robbe Lemmens;38;club;c232;mutual;1;1;;;
+p8b0dvu-3;Olivier Touré;35;club;c235;mutual;1;0;c264;7;c264
+p17gignm-8;Cédric Laurent;33;club;c232;mutual;1;0;c236;22;c236
+p1r2z610-7;Willy;43;club;c268;mutual;1;1;;32;c207
+p17bczwn-7;Sander de Graaf;37;club;c29;request49;0;0;c60;11;c60
+p2vrs78-8;Hugo Durand;37;club;c30;clubChoice49;0;1;;;
+pml2o9o-6;Paul Fuchs;62;club;c83;clubChoice49;0;0;c132;5;c132
+pckjmml-7;Dries Peeters;34;club;c234;clubChoice49;0;0;c232;20;c232
+pi21n6h-1;Junior Bamba;36;club;c236;talks49;0;0;c101;10;c101
+p1welbbk-2;Thijs van den Broek;63;opleiding;c0;;0;0;c93;2;c93
+p1v6380s-4;Riechedly Floranus;63;opleiding;c4;;0;0;c14;4;c14
+p1nwhy4n-1;Lirim Vojvoda;39;opleiding;c4;;0;0;c195;19;c195
+p9zp6nv-3;Sem de Jong;54;opleiding;c12;;0;0;c218;3;c218
+p1i9pt1-0;Sam Moore;67;opleiding;c36;;0;0;c89;2;c89
+pk3xx76-4;Jahmali Lowe;59;opleiding;c45;;0;0;c131;1;c131
+pl1v57q-3;Mason Evans;55;opleiding;c50;;0;0;c64;12;c64
+p1scdnes-4;Lewis Shaw;55;opleiding;c54;;0;0;c216;1;c216
+p1ryghnw-2;Alfie Jones;57;opleiding;c55;;0;0;c169;3;c169
+p126t9oa-1;Charlie Cole;57;opleiding;c57;;0;0;c261;2;c261
+pf4sm6q-0;Dexter Nicholson;58;opleiding;c60;;0;0;c57;3;c57
+p6fxhns-2;Rhys Simpson;52;opleiding;c60;;0;0;c20;10;c20
+p1b56je3-0;Sebastian Schulz;59;opleiding;c78;;0;0;c135;1;c135
+p1okai8q-3;Tobias Walter;53;opleiding;c90;;0;0;c130;1;c130
+pj2zd3f-2;David Cruz;57;opleiding;c106;;0;0;c45;2;c45
+p1lhbkn-4;Fernando Romero;55;opleiding;c107;;0;0;c258;4;c258
+plzijk0-3;Fermín Prieto;60;opleiding;c108;;0;0;c47;1;c47
+p1qpfrj7-1;Rodrigo Alonso;58;opleiding;c119;;0;0;c262;3;c262
+p12hcnar-4;Borja Pérez;47;opleiding;c120;;0;0;c101;14;c101
+pqkyprd-2;Javier Gallego;59;opleiding;c120;;0;0;c155;2;c155
+p8gsmi9-1;Borja Sánchez;52;opleiding;c122;;0;0;c169;4;c169
+p1m56mxg-1;Mario Cortés;50;opleiding;c123;;0;0;c28;16;c28
+p8fi4n3-3;Rubén García;50;opleiding;c123;;0;0;c41;7;c41
+po1wvdb-0;Raúl Romero;51;opleiding;c130;;0;0;c131;2;c131
+p1j147nk-4;Daniele Leone;66;opleiding;c138;;0;0;c10;2;c10
+pgi9lr7-4;Stefano Giordano;63;opleiding;c155;;0;0;c186;1;c186
+p150xlkq-4;Riccardo Lombardi;57;opleiding;c158;;0;0;c138;7;c138
+p156ylsg-3;Gianluca Moretti;59;opleiding;c161;;0;0;c247;1;c247
+p1y1kjub-0;Tommaso Rizzo;46;opleiding;c162;;0;0;c13;3;c13
+p11y960-2;Mathis Diaby;49;opleiding;c178;;0;0;c193;6;c193
+puz7b3d-4;Malo Rousseau;44;opleiding;c178;;0;0;c254;10;c254
+ph2hzzf-3;Maxime Coulibaly;55;opleiding;c179;;0;0;c87;6;c87
+pq75hop-1;Noussair Benali;65;opleiding;c188;;0;0;c89;1;c89
+p1x1045v-2;Kevin Garnier;58;opleiding;c191;;0;0;c266;2;c266
+p18bfktb-1;Florian Durand;47;opleiding;c192;;0;0;c222;2;c222
+p1gvjc8n-4;Julien De Backer;45;opleiding;c213;;0;1;;28;c29
+p13l13yl-3;Diogo;69;opleiding;c238;;0;0;c14;1;c14
+plcu13d-4;Douglas Carvalho;73;opleiding;c239;;0;0;c2;2;c2
+pq96s1s-0;João Pires;60;opleiding;c241;;0;0;c266;4;c86
+p12pwft0-0;Daniel Costa;51;opleiding;c252;;0;0;c249;3;c249
+p16lgykt-4;Ricardo;51;opleiding;c257;;0;0;c118;2;c118
+p1na85mx-0;Alexis Paz;55;opleiding;extARG;;0;0;c93;4;c93
+ps6uy9t-1;Thijs de Boer;56;opleiding;extNED;;0;0;c214;2;c214
+psxu2pn-15;Lucas Méndez;91;extern;extURU;noDeal;0;0;c136;0;c136
+p8pjsnx-8;Marcel Lang;56;extern;extAUT;notNeeded;0;0;c262;1;c262
+p1fsp9vs-0;Gonzalo Hurtado;81;opleiding;extECU;;0;0;c111;1;c105
+pmyy7f4-8;Mohammed Chukwu;62;extern;extNGA;notNeeded;0;0;c173;4;c173
+p4b1p8p-2;Christian N'Guessan;59;opleiding;extCIV;;0;0;c244;3;c244
+p1l3ngry-1;Ruslan Ponomarenko;58;opleiding;extUKR;;0;0;c53;0;c53
+p1r521mc-5;Fotis Christodoulou;57;extern;extGRE;notNeeded;0;0;c210;12;c210
+p1ds7s7j-16;Héctor Medel;59;extern;extCHI;notNeeded;0;0;c224;2;c224
+p7hlw8n-4;Karim Mansour;60;extern;extPER;notNeeded;0;0;;1;extSCO
+p1tx1uss-0;Kevin Yotún;57;opleiding;extPER;;0;0;c145;4;c145
+p141houc-29;Ionuț Stan;61;extern;extROU;notNeeded;0;0;c14;2;c14
+pni2wcn-0;Alexandru Sârbu;59;opleiding;extROU;;0;0;c85;2;c85
+pyrl8ul-13;Frantzdy Deedson;61;extern;extTUN;notNeeded;0;0;c210;2;c210
+p1gocrq4-0;Nayef Dräger;47;opleiding;extTUN;;0;0;c263;20;c263
+ppmquc9-9;Hussein Kareem;53;extern;extIRQ;funds;0;0;c118;2;c118
+p21ghe0-20;Noah Roth;60;extern;extALB;notNeeded;0;0;c17;6;c17
+porp21u-9;Ravel Gray;56;extern;extJAM;notNeeded;0;0;c21;2;c21
+p1k9h4d7-4;Rasmus Lehtinen;45;extern;extFIN;notNeeded;0;0;c64;5;c64
+pmalyqs-2;Bryan Touré;52;extern;extOMA;notNeeded;0;0;c151;12;c151
+p67daj-0;Josué Nazon;53;opleiding;extHAI;;0;0;c218;1;c218
+p191jqfu-11;Malakai Dau;48;extern;extFIJ;notNeeded;0;0;c64;3;c64

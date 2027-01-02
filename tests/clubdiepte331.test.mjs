@@ -1,0 +1,45 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {serialize,deserialize} from 'node:v8';
+import {engine} from './bundle.mjs';
+import {observeLineups} from '../tools/lineup-audit.mjs';
+
+test('Een uitgeleende speler telt bij de eigenaar en kan alleen voor de huurder starten. De meting verandert het duel niet',async ()=>{
+ const {world_career:C,world_loans:L,world_tactics:tactics,world_deals:deals,
+  world_international_duty:duty,core_players:players}=await engine();
+ const w=C.createWorld('c0',123),{c0:t,c1:s}=w.teams,p=s.roster[7];
+ const five=xs=>xs.map(players.overall).sort((a,b)=>b-a).slice(0,5).reduce((a,b)=>a+b)/5;
+ const first=five(s.roster),size=s.roster.length;
+ t.roster.splice(4);p.contract=3;p.available20=w.year;
+ assert.ok(L.borrow(w,s.id,p.id,.75,false,{goal:95,rights:0}));
+ const f=w.fixtures.find(x=>x.type==='league'&&[x.h,x.a].includes(t.id)&&[x.h,x.a].includes(s.id));
+ assert.ok(f);
+ w.day=f.day;
+ const copy=structuredClone(w);
+ C.simulateFixture(copy,copy.fixtures.find(x=>x.id===f.id));
+ const {rows,absences}=observeLineups({tactics,deals,players,duty,depth331:true});
+ C.simulateFixture(w,f);
+ assert.deepEqual(w,copy);
+ const find=t=>rows.get(f.id).teams.find(x=>x.club===t.id);
+ assert.deepEqual(find(s).away,[{id:p.id,at:t.id,rating:players.overall(p)}]);
+ assert.equal(find(s).ownedFive,first);
+ assert.equal(find(s).owned,size);
+ assert.equal(find(t).owned,4);
+ assert.equal(find(t).ownedFive,null);
+ assert.equal(find(t).entries.filter(e=>e.start&&e.owner===s.id).length,1);
+ assert.equal(find(t).entries.filter(e=>e.start).length,5);
+ assert.equal(find(t).bench,0);
+ const next=w.fixtures.find(x=>x.type==='league'&&x.day>w.day&&[x.h,x.a].includes(t.id));
+ assert.ok(next);
+ w.day=next.day;
+ p.injuredUntil=w.day+3;
+ C.simulateFixture(w,next);
+ assert.ok(next.forfeit14);
+ assert.equal(rows.has(next.id),false);
+ const restored=deserialize(serialize({rows,absences}));
+ assert.deepEqual(restored.rows,rows);
+ const absent=restored.absences.get(next.id).find(x=>x.id===t.id);
+ assert.equal(absent.ownedFive,null);
+ assert.equal(absent.roster.filter(a=>a.available).length,4);
+ assert.equal(absent.roster.find(a=>a.id===p.id).owner,s.id);
+});

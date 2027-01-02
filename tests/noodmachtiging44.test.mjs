@@ -35,7 +35,7 @@ for(const [id,balance,asset,price] of [['c14',-9,'academy',27],['c133',-12,'scou
 test('N1. '+id+' krijgt bij een nieuw tekort dezelfde afweging na voorafgaande toestemming',()=>{
  const results=[];
  for(const controlled of [false,true]){
-  const {w,t}=fixture(id,controlled?51:0);
+  const {w,t}=fixture(id,controlled?51:0,id==='c133'?oudeBeginstand(23901,null):sample);
   if(controlled){
    t.cash=10000;
    assert.ok(F.budgetForecast(w,t).closing>0);

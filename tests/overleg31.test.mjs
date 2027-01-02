@@ -1,0 +1,58 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {C,D,bench,office} from './balie31.mjs';
+test('Een ontevreden reserve bespreken geeft een toelichting, geen belofte of opgelegde opstelling',()=>{
+ const {w,t,p}=bench();
+ const before=JSON.stringify([p,t.cash,t.formation,t.boss20,t.roster.map(x=>x.id),t.policy21.relation]);
+ const text=D.talkOwner21(w,t,'player',p.id);
+ console.log(text);
+ assert.match(text,/ontevreden/i);assert.match(text,/reserve/i);
+ assert.match(text,/0%/);assert.match(text,/19%/);
+ assert.match(text,/Ik bepaal de opstelling/);assert.match(text,/Jij beslist/);
+ assert.equal(w.owner21.talks[0].player31,p.id);
+ assert.equal(w.owner21.talks[0].reply,'toelichting');
+ assert.equal(JSON.stringify([p,t.cash,t.formation,t.boss20,t.roster.map(x=>x.id),t.policy21.relation]),before);
+ const count=w.owner21.talks.length;
+ assert.equal(D.talkOwner21(w,t,'player',w.teams[w.club].roster[0].id),'Kies een speler.');
+ assert.equal(w.owner21.talks.length,count);
+});
+test('Overleg houdt oude doelpunten en een onvolledige meting uit het huidige seizoenstotaal',()=>{
+ const {w,t}=office(),p=t.roster[0];
+ p.seasonStats={year:w.year-1,games:19,measured:19,goals:32};
+ const discuss=()=>D.talkOwner21(w,t,'player',p.id);
+ assert.doesNotMatch(discuss(),/19 duels|32 goals/);
+ p.seasonStats={year:w.year,games:3,measured:1,goals:2};
+ assert.match(discuss(),/3 clubduels.*doelpunten.*onvolledig/);
+ p.seasonStats={year:w.year,games:1,measured:1,goals:1};
+ assert.match(discuss(),/1 clubduel en 1 doelpunt\./);
+});
+test('De bespreking van het volgende en vorige duel volgt de echte kalender en een echte gespeelde wedstrijd',()=>{
+ const {w,t}=office();
+ const first=w.fixtures.filter(f=>f.type!=='intl'&&[f.h,f.a].includes(t.id)).sort((a,b)=>a.day-b.day)[0];
+ assert.ok(first);const i=Number(t.id===first.a),rival=w.teams[i?first.h:first.a];
+ assert.ok(D.talkOwner21(w,t,'preview').includes(rival.name));
+ assert.equal(D.talkOwner21(w,t,'report'),'Nog geen wedstrijd gespeeld.');
+ w.day=first.day;C.simulateFixture(w,first);
+ assert.equal(first.trainers22[t.id],t.boss20.id);
+ const report=D.talkOwner21(w,t,'report');console.log(t.name,report);
+ assert.ok(report.includes(rival.name)&&report.includes(first.sc[i]+'–'+first.sc[1-i]));
+ const reaction=D.talkOwner21(w,t,'credit');
+ assert.ok(reaction.includes(rival.name));
+ assert.equal(D.talkOwner21(w,t,'question'),'Dit duel is al beoordeeld.');
+});
+test('De eigenaar kan terugkomen op het laatste officiële duel van dezelfde trainer vóór de overname.',()=>{
+ const {w,t}=office();
+ const f=w.fixtures.filter(f=>f.type==='league'&&[f.h,f.a].includes(t.id)).sort((a,b)=>a.day-b.day)[0];
+ w.day=f.day;
+ const p=t.policy21;delete t.policy21;C.simulateFixture(w,f);t.policy21=p;
+ assert.equal(f.trainers22?.[t.id],undefined);
+ const who=f.summary23[0][Number(f.a===t.id)];
+ assert.equal(who[0],t.boss20.id);
+ who[0]='voorganger';
+ assert.match(D.talkOwner21(w,t,'report'),/trainer van toen/);
+ assert.match(D.talkOwner21(w,t,'credit'),/alleen officiële/);
+ who[0]=t.boss20.id;
+ assert.doesNotMatch(D.talkOwner21(w,t,'report'),/trainer van toen/);
+ assert.doesNotMatch(D.talkOwner21(w,t,'credit'),/alleen officiële/);
+ assert.equal(D.talkOwner21(w,t,'question'),'Dit duel is al beoordeeld.');
+});

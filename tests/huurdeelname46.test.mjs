@@ -3,13 +3,13 @@ import {oudeBeginstand} from './beginstand.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
-const {world_career:C,world_deals:D,world_loans:L,world_recruitment:R,world_competitions:K,world_finance:F}=await engine();
+const {world_career:C,world_deals:D,world_loans:L,world_recruitment:R,world_competitions:K,world_finance:F,core_players:Q}=await engine();
 
 // Two separate day-zero dossiers. Only the four returning contracts are
 // present in the waiting room. There is no draw for that club yet.
 // Prices, accounts, preferences and all four playing attributes are original.
 const opening=oudeBeginstand(23901,null);
-const receive={buyer:'c134',owner:'c230',player:'p1sb3lhy-6',name:'Seppe Lemmens',fee:4,share:1,held:10.248};
+const receive={buyer:'c134',owner:'c230',player:'p1sb3lhy-6',name:'Seppe Lemmens',fee:6,share:.5,held:10.248};
 const release={buyer:'c25',owner:'c32',player:'p1gibhy2-0',name:'Emre Bulut',fee:0,share:.75,held:0};
 const euro=x=>Math.round(x*1000);
 function fixture(example,role){
@@ -88,14 +88,28 @@ function verify({w,buyer,p,idle,owner,initial,example}){
  }
 }
 test('Huur vóór inschrijving 1. De AI haalt ook na herbeoordeling een vijfde speler en Huesca wordt ingeschreven',()=>{
- const x=fixture(receive);
+ const x=fixture(receive),{w,p,buyer,owner}=x;
+ // Vier concrete voorstellen. Bij gelijkblijvende inzetbaarheid en voldoende
+ // geld is de laagste huursom hier de op een na duurste afspraak.
+ const salary=Q.wage(p)*52*L.remaining42(w,p);
+ const quotes=[1,.75,.5,0].map(share=>{
+  const fee=L.loanFee12(w,p,share,false,owner,buyer);
+  assert.ok(L.loanPermit11(w,buyer,p,{fee,share,end42:L.halfLoanEnd42(w)}).ok);
+  return [share,fee,euro(fee+salary*share)];
+ });
+ assert.deepEqual(quotes,[[1,4,8524],[.75,5,8393],[.5,6,8262],[0,9,9000]]);
+ const cheapest=quotes.toSorted((a,b)=>a[2]-b[2])[0];
+ assert.deepEqual(cheapest.slice(0,2),[receive.share,receive.fee]);
  D.rent20(x.w,shortlist(x));
  verify(x);
 });
 test('Huur vóór inschrijving 2. Huesca kan dezelfde vijfde man handmatig aantrekken',()=>{
- const x=fixture(receive,'buyer');
- assert.ok(L.borrow(x.w,x.owner.id,x.p.id,receive.share,false));
- verify(x);
+ // Zowel hetzelfde contract als de vroegere verdeling blijven mogelijk.
+ for(const [share,fee] of [[receive.share,receive.fee],[1,4]]){
+  const x=fixture(receive,'buyer');
+  assert.ok(L.borrow(x.w,x.owner.id,x.p.id,share,false));
+  verify({...x,example:{...receive,fee,share}});
+ }
 });
 test('Huur vóór inschrijving 3. De AI kan de beschikbare speler van MVV huren terwijl MVV zelf nog spelers zoekt',()=>{
  const x=fixture(release);
@@ -161,4 +175,15 @@ test('Huur vóór inschrijving 8. Vrijwillig wachten en terugtrekking blijven ui
   assert.ok(!p.loan&&owner.roster.includes(p)&&buyer.roster.length===4);
   assert.deepEqual([euro(owner.cash),euro(buyer.cash)],initial);
  }
+});
+
+test('Een uitnodiging om te bieden verhuist niet mee met huurling Emre Bulut',async()=>{
+ const {world_listings:A}=await engine();
+ const {w,p,buyer,owner}=fixture(release,'owner');
+ assert.ok(A.invite49(w,p.id));
+ assert.ok(L.lend(w,p.id,buyer.id,release.share,false));
+ assert.ok(buyer.roster.includes(p)&&p.loan.owner===owner.id);
+ assert.equal(p.available20,undefined);
+ assert.equal(p.recovery43,undefined);
+ assert.equal(A.saleListings(w).length,0);
 });

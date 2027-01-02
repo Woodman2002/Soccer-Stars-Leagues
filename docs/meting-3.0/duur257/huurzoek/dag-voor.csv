@@ -1,0 +1,8 @@
+worker,jaar,club,spelers,huur,inzetbaar,kort,inzetbaar_volgende_inschrijving,tekort_nu,tekort_later,bezettingscontrole,gewone_aandacht,huurlijst,huurvoorstellen,koopalternatieven,speler,schatting,sterkte,score,huursom_k,loonaandeel,doel_pct,aandeel_club,minuten_speler,minuten_vergelijking,huur_na
+dc394cfc5215,1,sc Heerenveen,11,5,11,1,7,0,0.872,1,0,1,0,,,,,,,,,,,,5
+dc394cfc5215,1,Valladolid,11,5,11,1,7,0,0.962,1,0,1,1,0,Christ Touré,68,65,0.839,7,0.75,79,0.962,535.017,1350,6
+dc394cfc5215,1,Manchester United,9,1,9,0,12,0,0,0,1,1,1,0,,,,,,,,,,,1
+dc394cfc5215,1,Westerlo,10,2,10,0,7,0,1.539,1,1,1,1,0,Óscar Zubimendi,68,66,0.72,12,1,62,0.755,515.458,1350,3
+dc394cfc5215,1,Arouca,8,1,8,0,6,0.185,2.23,1,0,1,2,0,Gianluca Esposito,67,66,1.962,74,0.5,63,0.773,992.384,1350,2
+dc394cfc5215,2,PSV,8,4,8,1,8,0,0,0,0,0,0,,,,,,,,,,,,4
+dc394cfc5215,2,Udinese,11,5,11,1,7,0,0.799,1,0,1,2,0,Tihomir Velkovski,78,76,0.267,528,0.5,79,0.993,670.476,990,6

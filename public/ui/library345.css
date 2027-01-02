@@ -1,0 +1,256 @@
+/* Named career formations. Keep the saved five below the editor in both
+   the tactics tab and the pre-match sheet, clear of the movable discs. */
+#coach22 .library345 {
+  --mark: var(--pitch-accent,#65eed1);
+  --mark-text: var(--pitch-ink,#071d27);
+  --rim: var(--ssl-line);
+  container-type:inline-size;
+  border:1px solid var(--rim);
+  border-radius:14px;
+  padding:0 10px 4px;
+  margin:12px 0;
+  background:var(--ssl-card);
+  color:#f3f8ff;
+  min-width:0;
+  max-width:100%;
+  overflow-wrap:anywhere;
+  scroll-margin-block:72px;
+}
+#coach22 .bookHead345 {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:4px;
+  padding-block:6px;
+}
+#coach22 #book49 {
+  color:inherit;
+  font:630 .94rem/1.2 var(--ssl-font);
+}
+#coach22 .library345 button {
+  min-height:44px;
+  min-width:0;
+  line-height:1.28;
+  font-size:13px;
+  font-weight:570;
+  color:inherit;
+  border-radius:10px;
+  padding:7px 10px;
+  border:1px solid var(--rim);
+  background:#12283e;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+#coach22 #new17 {
+  color:var(--mark);
+  background:transparent;
+  margin-left:auto;
+  padding:6px 9px;
+  font-size:14px;
+}
+#coach22 #choices22 {
+  display:grid;
+  min-width:0;
+  grid-auto-flow:column;
+  grid-auto-columns:max(86px,calc((100% - 14px)/3));
+  gap:7px;
+  overflow:auto hidden;
+  overscroll-behavior-x:contain;
+  scroll-snap-type:x proximity;
+  scrollbar-color:var(--rim) transparent;
+  scrollbar-width:thin;
+  padding:3px 1px 5px;
+  scroll-padding-inline:1px;
+}
+#coach22 #choices22.moreCards345 {grid-auto-columns:max(92px,calc((100% - 38px)/3))}
+#coach22 .tile345 {
+  position:relative;
+  min-width:0;
+  scroll-snap-align:start;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+}
+#coach22 .library345 .tpl345 {
+  display:flex;
+  align-items:center;
+  flex-direction:column;
+  gap:3px;
+  padding:7px 4px 8px;
+  background:linear-gradient(#0a1c2a,#031421);
+  border-radius:11px;
+  width:100%;
+  font-size:13px;
+  min-height:94px;
+}
+#coach22 .library345 .tpl345[aria-pressed=true] {
+  border-color:var(--mark);
+  background:linear-gradient(160deg,color-mix(in srgb,var(--mark) 15%,#0d1e30),#071626);
+  box-shadow:inset 0 0 0 1px var(--mark);
+}
+#coach22 .tpl345 .shape345 {
+  width:40px;
+  height:35px;
+  margin-bottom:3px;
+  color:#cee7ff;
+  fill:currentColor;
+}
+#coach22 .tpl345 .shape345 path{fill:none;stroke:currentColor;stroke-width:3;opacity:.5}
+#coach22 .tile345:has(.more345) .shape345 {
+  margin-right:32px;
+  width:min(38px,calc(100% - 32px));
+}
+#coach22 .library345 .initial345 :is(.shape345,small),
+#coach22 .library345 .tpl345[aria-pressed=true] .shape345 {color:var(--mark)}
+#coach22 .tpl345 span {
+  width:100%;
+  text-align:center;
+}
+#coach22 .tpl345 small {font-size:12px;color:#c5d6e8;line-height:1.2}
+#coach22 .library345 .more345 {
+  position:absolute;
+  right:0;
+  top:0;
+  width:44px;
+  height:44px;
+  min-width:44px;
+  padding:0;
+  display:grid;
+  place-items:center;
+  background:none;
+  color:#f6fbff;
+  border:none;
+}
+#coach22 .more345 svg {width:19px;height:19px;fill:currentColor}
+#coach22 .library345 .foot22 {
+  display:flex;
+  flex-wrap:wrap;
+  margin:3px 0;
+  padding:0 0 8px;
+  position:static;
+  box-shadow:none;
+  background:none;
+}
+#coach22 .library345 .foot22 button {flex:1 1 7rem;font-size:14px}
+#coach22 .library345 #apply22,#coach22 .library345 #once17,
+#coach22 .library345 #submit345,#coach22 .library345 #yes22 {
+  background:var(--mark);
+  border-color:transparent;
+  color:var(--mark-text);
+  font-weight:630;
+}
+#coach22 .library345 #apply22.current345 {color:#b4cadf;background:#102338;border-color:var(--rim);font-weight:550;opacity:1}
+#coach22 .foot22:has(#once17) #apply22 {
+  border-color:var(--rim);
+  color:inherit;
+  background:#12283e;
+}
+#coach22 .library345 details {
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  border-top:1px solid #293e53;
+  background:none;
+}
+#coach22 .library345 details[open] {padding-bottom:8px}
+#coach22 .library345 summary {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  color:inherit;
+  font-size:14px;
+  padding:10px 2px;
+  min-height:44px;
+}
+#coach22 .library345 details summary::before {content:none;display:none}
+#coach22 .library345 summary::after {
+  content:"";
+  display:block;
+  flex:none;
+  width:8px;
+  height:8px;
+  margin:0 6px;
+  transform:rotate(45deg);
+  position:static;
+  border:solid var(--mark);
+  border-width:0 2px 2px 0;
+}
+#coach22 .library345 details[open]>summary:after {transform:rotate(225deg)}
+#coach22 .library345 .preset21[aria-pressed=true] {border-color:var(--mark);color:var(--mark)}
+#coach22 .library345 .preset21 span {white-space:normal;font-size:13px;overflow-wrap:anywhere}
+#coach22 .library345 .presets21 .preset21 {position:relative;flex:0 0 116px;padding-inline:6px;gap:6px}
+#coach22 .library345 .preset21 svg {width:64px;height:53px}
+#coach22 .library345 .preset21 i {position:absolute;right:5px;top:3px;color:var(--mark)}
+#coach22 #settings345 button {width:100%;margin-top:5px}
+#coach22 .library345 .bind17 {
+  color:inherit;
+  font:550 14px/1.3 Inter,sans-serif;
+  min-height:44px;
+  margin:0;
+}
+#coach22 .library345 .bind17:not([hidden]) {display:flex;align-items:center;gap:12px;padding-inline:3px;cursor:pointer}
+#coach22 :is(#name345,#settings345) input[type=checkbox] {
+  flex:0 0 21px;
+  min-height:21px;
+  min-width:21px;
+  width:21px;
+  height:21px;
+  margin:0;
+  accent-color:var(--mark);
+}
+#coach22 .library345 details p {color:#cedaea;font-size:13px;line-height:1.45}
+#coach22 .libraryDialog345 {
+  width:min(360px,calc(100vw - 28px));
+  max-width:calc(100vw - 28px);
+  max-height:calc(100dvh - 24px);
+  margin:auto;
+  border:1px solid var(--rim);
+  border-top:3px solid var(--mark);
+  background:#0f2034;
+  color:#f0f7ff;
+  border-radius:16px;
+  box-shadow:0 16px 70px #000b;
+  padding:16px;
+  overscroll-behavior:contain;
+}
+#coach22 .libraryDialog345::backdrop {background:#010a17d9}
+#coach22 .libraryDialog345 #caption345 {
+  margin:0 0 11px;
+  font:670 1.14rem/1.2 var(--ssl-font);
+  color:inherit;
+}
+#coach22 .libraryDialog345 button {width:100%;font-size:15px;margin-top:6px}
+#coach22 .libraryDialog345 #formname {
+  width:100%;
+  margin:4px 0 8px;
+  border-radius:9px;
+  padding:10px;
+  color:inherit;
+  background:#071222;
+  font:550 16px/1.4 Inter,sans-serif;
+}
+#coach22 .libraryDialog345 #formname:focus {outline:2px solid var(--mark)}
+#coach22 .libraryDialog345 #actions22 button {font-size:15px;min-height:44px}
+#coach22 .libraryDialog345 #delete22 {color:#ffbcb9}
+#coach22 .libraryDialog345 #no22 {background:transparent}
+#coach22 .libraryDialog345 #confirm22:not([hidden]) {
+  display:block;
+  background:none;
+  border:0;
+  padding:0;
+  position:static;
+}
+#coach22 .libraryDialog345 #confirm22 span {
+  display:block;
+  font-size:15px;
+  line-height:1.48;
+  margin:4px 0 8px;
+}
+#coach22 #libraryError345:not(:empty) {padding:8px 0;font-size:14px;color:#ffbbb6}
+@container (min-width:398px) {
+  #coach22 #choices22.moreCards345 {grid-auto-columns:calc((100% - 21px)/4)}
+}
+@container (min-width:700px) {
+  #coach22 #choices22.moreCards345 {grid-auto-columns:calc((100% - 35px)/6)}
+}

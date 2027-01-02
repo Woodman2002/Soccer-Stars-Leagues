@@ -1,0 +1,273 @@
+jaar;id;club;opening;bezetting;te_kort_opening;tekort_dag17;verbod17;uitgesloten_op17;bezet_op17;duels;positie;apart;teruggetrokken;jaarbesluit;kas;tekort;dekking;ruimte;boedel;voldaan_op_zitting;kas_volgend;bezet_volgend
+7;c0;PSV;1;9;0;0;False;False;10;15;True;False;False;ok;779984;;;;;;779984;9
+7;c1;Feyenoord;1;13;0;0;False;False;15;21;True;False;False;ok;11491996;;;;;;11491996;13
+7;c2;Ajax;1;12;0;0;False;False;10;24;True;False;False;ok;15185483;;;;;;15185483;10
+7;c3;AZ;1;10;0;0;False;False;13;16;True;False;False;watch;1698846;;;;;;1698846;10
+7;c4;FC Twente;1;11;0;0;False;False;11;15;True;False;False;ok;1017627;;;;;;1017627;10
+7;c5;N.E.C.;1;12;0;0;False;False;11;17;True;False;False;ok;3416607;;;;;;3416607;9
+7;c6;FC Utrecht;2;11;0;0;False;False;9;17;True;False;False;ok;1988878;;;;;;1988878;11
+7;c7;sc Heerenveen;1;11;0;0;False;False;10;16;True;False;False;ok;5299398;;;;;;5299398;9
+7;c8;Go Ahead Eagles;3;8;0;0;False;False;10;18;True;False;False;clear;363315;;;;;;363315;9
+7;c9;Sparta Rotterdam;3;9;0;0;False;False;9;17;True;False;False;watch;35586;;;;;;35586;12
+7;c10;FC Groningen;2;9;0;0;False;False;9;15;True;False;False;watch;5905;;;;;;5905;8
+7;c11;Fortuna Sittard;3;11;0;0;True;False;11;15;True;False;False;clear;43572;;;;;;43572;10
+7;c12;PEC Zwolle;2;10;0;0;False;False;11;15;True;False;False;oversight;-76916;76916;9477000;9400084;;;-76916;9
+7;c13;Heracles Almelo;1;11;0;0;False;False;12;19;True;False;False;watch;779022;;;;;;779022;12
+7;c14;Excelsior;2;6;0;0;True;False;6;15;True;False;False;points;-22103;382051;3998000;3615949;;;-22103;3
+7;c15;SC Cambuur;3;12;0;0;False;False;12;19;True;False;False;ok;2010812;;;;;;2010812;9
+7;c16;ADO Den Haag;4;9;0;0;False;False;9;16;True;False;False;ok;124472;;;;;;124472;8
+7;c17;NAC Breda;3;10;0;0;False;False;10;16;True;False;False;oversight;-31426;31426;8963000;8931574;;;-31426;10
+7;c18;Telstar;2;10;0;0;False;False;10;17;True;False;False;ban;0;265176;16205000;15939824;;;0;5
+7;c19;FC Volendam;5;7;0;0;False;False;12;4;True;False;False;watch;9437;;;;;;9437;8
+7;c20;Almere City;4;10;0;0;False;False;10;16;True;False;False;watch;108329;;;;;;108329;8
+7;c21;RKC Waalwijk;2;10;0;0;False;False;12;17;True;False;False;ok;1084251;;;;;;1084251;11
+7;c22;Willem II;5;7;0;0;False;False;11;4;True;False;False;ok;47930;;;;;;47930;9
+7;c23;Roda JC Kerkrade;2;10;0;0;False;False;10;15;True;False;False;ok;22175;;;;;;22175;10
+7;c24;De Graafschap;3;8;0;0;False;False;11;18;True;False;False;ok;669235;;;;;;669235;13
+7;c25;FC Emmen;4;5;0;0;False;False;9;13;True;False;False;limit;-32488;33735;1496000;1462265;;;-32488;5
+7;c26;Vitesse;4;10;0;0;False;False;10;13;True;False;False;oversight;-1287;1287;1659000;1657713;;;-1287;11
+7;c27;FC Den Bosch;4;5;0;0;False;False;9;13;True;False;False;oversight;-2442;2442;1393000;1390558;;;-2442;9
+7;c28;VVV-Venlo;3;5;0;0;False;False;5;15;True;False;False;oversight;-35219;35219;2785000;2749781;;;-35219;4
+7;c29;FC Dordrecht;2;2;3;3;True;True;2;0;False;True;False;bankrupt;-57090;412938;402000;-10938;412938;0;17000;7
+7;c30;TOP Oss;4;7;0;0;True;False;7;14;True;False;False;watch;11338;;;;;;11338;7
+7;c31;FC Eindhoven;3;9;0;0;False;False;9;15;True;False;False;limit;-24466;41313;1829000;1787687;;;-24466;9
+7;c32;MVV Maastricht;4;7;0;0;True;False;7;14;True;False;False;points;0;28812;1506000;1477188;;;0;11
+7;c33;Helmond Sport;4;6;0;0;False;False;8;14;True;False;False;ok;50509;;;;;;50509;11
+7;c34;Arsenal;1;10;0;0;False;False;8;21;True;False;False;ok;270666309;;;;;;270666309;11
+7;c35;Manchester City;1;12;0;0;False;False;8;16;True;False;False;ok;53515390;;;;;;53515390;8
+7;c36;Liverpool;2;10;0;0;False;False;8;23;True;False;False;ok;21861309;;;;;;21861309;14
+7;c37;Chelsea;2;10;0;0;False;False;13;15;True;False;False;ok;27467135;;;;;;27467135;14
+7;c38;Aston Villa;1;12;0;0;False;False;10;18;True;False;False;ok;30169073;;;;;;30169073;11
+7;c39;Manchester United;2;13;0;0;False;False;11;16;True;False;False;ok;34661892;;;;;;34661892;9
+7;c40;Tottenham;1;8;0;0;False;False;8;18;True;False;False;ok;39527929;;;;;;39527929;12
+7;c41;Newcastle United;1;11;0;0;False;False;12;26;True;False;False;ok;41046216;;;;;;41046216;12
+7;c42;Brighton;2;10;0;0;False;False;11;15;True;False;False;ok;12562515;;;;;;12562515;12
+7;c43;Bournemouth;2;10;0;0;False;False;10;15;True;False;False;ok;3875668;;;;;;3875668;9
+7;c44;Brentford;2;10;0;0;False;False;8;18;True;False;False;ok;31448806;;;;;;31448806;10
+7;c45;Everton;3;11;0;0;False;False;8;15;True;False;False;ok;11461316;;;;;;11461316;9
+7;c46;Crystal Palace;1;13;0;0;False;False;11;22;True;False;False;ok;38803801;;;;;;38803801;11
+7;c47;Nottingham Forest;3;10;0;0;False;False;9;16;True;False;False;ok;4173034;;;;;;4173034;9
+7;c48;Leeds United;1;10;0;0;False;False;14;20;True;False;False;ok;9418481;;;;;;9418481;9
+7;c49;Fulham;3;11;0;0;False;False;11;17;True;False;False;ok;5216517;;;;;;5216517;9
+7;c50;West Ham;4;11;0;0;False;False;10;16;True;False;False;ok;8187521;;;;;;8187521;10
+7;c51;Wolves;2;10;0;0;False;False;12;15;True;False;False;ok;6861032;;;;;;6861032;10
+7;c52;Sunderland;3;12;0;0;False;False;14;16;True;False;False;ok;2877084;;;;;;2877084;10
+7;c53;Coventry City;2;10;0;0;False;False;10;16;True;False;False;ok;2559909;;;;;;2559909;8
+7;c54;Southampton;3;10;0;0;False;False;10;15;True;False;False;ok;3499595;;;;;;3499595;10
+7;c55;Burnley;1;6;0;0;False;False;9;15;True;False;False;ok;2765449;;;;;;2765449;8
+7;c56;Middlesbrough;5;10;0;0;False;False;8;3;True;False;False;clear;1787702;;;;;;1787702;8
+7;c57;West Brom;5;8;0;0;False;False;7;4;True;False;False;watch;742947;;;;;;742947;4
+7;c58;Sheffield United;4;9;0;0;False;False;10;16;True;False;False;ok;759861;;;;;;759861;12
+7;c59;Norwich City;4;11;0;0;False;False;10;19;True;False;False;ok;315647;;;;;;315647;13
+7;c60;Stoke City;4;10;0;0;False;False;10;16;True;False;False;ok;898485;;;;;;898485;10
+7;c61;Portsmouth;4;6;0;0;True;False;6;15;True;False;False;points;0;489776;8222000;7732224;;;0;3
+7;c62;Leicester City;4;10;0;0;False;False;10;18;True;False;False;watch;633570;;;;;;633570;11
+7;c63;Bristol City;3;11;0;0;False;False;11;16;True;False;False;ok;3890700;;;;;;3890700;9
+7;c64;Derby County;3;11;0;0;False;False;11;16;True;False;False;ok;932441;;;;;;932441;8
+7;c65;Watford;4;10;0;0;False;False;10;16;True;False;False;ok;254761;;;;;;254761;9
+7;c66;Oxford United;3;11;0;0;False;False;11;15;True;False;False;ok;1685497;;;;;;1685497;11
+7;c67;Plymouth Argyle;4;7;0;0;False;False;10;16;True;False;False;plan;-8044;44044;5178504;5134460;;;-8044;10
+7;c68;Bayern München;1;11;0;0;False;False;9;24;True;False;False;ok;71875437;;;;;;71875437;10
+7;c69;Borussia Dortmund;2;13;0;0;False;False;10;15;True;False;False;ok;26933873;;;;;;26933873;12
+7;c70;Bayer Leverkusen;1;9;0;0;False;False;9;21;True;False;False;ok;12792627;;;;;;12792627;12
+7;c71;RB Leipzig;1;13;0;0;False;False;9;16;True;False;False;ok;5676725;;;;;;5676725;13
+7;c72;VfB Stuttgart;1;11;0;0;False;False;8;17;True;False;False;ok;17715863;;;;;;17715863;10
+7;c73;Freiburg;2;9;0;0;False;False;9;16;True;False;False;ok;10433796;;;;;;10433796;12
+7;c74;Eintracht Frankfurt;2;10;0;0;False;False;12;15;True;False;False;watch;17881596;;;;;;17881596;12
+7;c75;Hoffenheim;2;9;0;0;False;False;11;16;True;False;False;ok;1783667;;;;;;1783667;10
+7;c76;Werder Bremen;2;10;0;0;False;False;12;16;True;False;False;ok;9153365;;;;;;9153365;9
+7;c77;Mainz 05;1;11;0;0;False;False;9;18;True;False;False;ok;11815650;;;;;;11815650;9
+7;c78;Borussia Mönchengladbach;3;9;0;0;False;False;13;19;True;False;False;ok;3352299;;;;;;3352299;11
+7;c79;Augsburg;4;11;0;0;False;False;11;15;True;False;False;watch;256310;;;;;;256310;9
+7;c80;Wolfsburg;1;11;0;0;False;False;12;25;True;False;False;ok;13753010;;;;;;13753010;9
+7;c81;Union Berlin;2;11;0;0;False;False;11;19;True;False;False;ok;2770901;;;;;;2770901;10
+7;c82;1. FC Köln;2;8;0;0;False;False;10;16;True;False;False;ok;827844;;;;;;827844;9
+7;c83;Hamburger SV;4;4;1;0;False;False;8;16;True;False;False;ok;140618;;;;;;140618;10
+7;c84;Hertha BSC;1;10;0;0;False;False;11;15;True;False;False;ok;4036518;;;;;;4036518;10
+7;c85;Paderborn;3;9;0;0;False;False;8;15;True;False;False;watch;161752;;;;;;161752;8
+7;c86;Elversberg;2;10;0;0;False;False;10;16;True;False;False;ok;2093778;;;;;;2093778;10
+7;c87;Schalke 04;4;10;0;0;False;False;9;16;True;False;False;watch;233715;;;;;;233715;7
+7;c88;Kaiserslautern;3;8;0;0;False;False;10;18;True;False;False;ok;634111;;;;;;634111;10
+7;c89;St. Pauli;3;10;0;0;False;False;11;16;True;False;False;ok;699041;;;;;;699041;9
+7;c90;Hannover 96;4;8;0;0;False;False;10;16;True;False;False;ok;257811;;;;;;257811;11
+7;c91;Nürnberg;3;8;0;0;False;False;9;16;True;False;False;ok;363494;;;;;;363494;10
+7;c92;Bochum;3;11;0;0;False;False;11;15;True;False;False;ok;1131522;;;;;;1131522;10
+7;c93;Darmstadt;4;10;0;0;False;False;12;15;True;False;False;watch;305331;;;;;;305331;11
+7;c94;Holstein Kiel;4;7;0;0;False;False;7;15;True;False;False;oversight;-29814;29814;14191000;14161186;;;-29814;5
+7;c95;Magdeburg;3;9;0;0;False;False;10;15;True;False;False;ok;191559;;;;;;191559;9
+7;c96;Karlsruher SC;3;10;0;0;False;False;11;17;True;False;False;ok;316306;;;;;;316306;13
+7;c97;Arminia Bielefeld;1;12;0;0;False;False;14;16;True;False;False;ok;2536271;;;;;;2536271;12
+7;c98;Dynamo Dresden;4;10;0;0;False;False;10;15;True;False;False;ok;66653;;;;;;66653;8
+7;c99;Fortuna Düsseldorf;5;8;0;0;False;False;9;3;True;False;False;ok;1548450;;;;;;1548450;7
+7;c100;Greuther Fürth;4;8;0;0;False;False;11;15;True;False;False;oversight;-62885;103885;4475000;4371115;;;-62885;9
+7;c101;Preußen Münster;5;8;0;0;False;False;8;7;True;False;False;oversight;-50092;92;4867000;4866908;;;-50092;10
+7;c102;FC Barcelona;1;10;0;0;False;False;10;17;True;False;False;ok;12786362;;;;;;12786362;9
+7;c103;Real Madrid;2;12;0;0;False;False;10;16;True;False;False;ok;20690349;;;;;;20690349;10
+7;c104;Atlético Madrid;1;14;0;0;False;False;9;19;True;False;False;ok;93842643;;;;;;93842643;10
+7;c105;Real Betis;1;8;0;0;False;False;8;24;True;False;False;ok;8331846;;;;;;8331846;9
+7;c106;Villarreal;1;9;0;0;False;False;9;17;True;False;False;ok;15021852;;;;;;15021852;10
+7;c107;Athletic Bilbao;1;10;0;0;False;False;13;19;True;False;False;ok;14388066;;;;;;14388066;12
+7;c108;Real Sociedad;1;9;0;0;False;False;9;26;True;False;False;ok;25156413;;;;;;25156413;10
+7;c109;Valencia;1;14;0;0;False;False;10;19;True;False;False;ok;35479670;;;;;;35479670;11
+7;c110;Celta Vigo;2;9;0;0;False;False;9;16;True;False;False;ok;1441273;;;;;;1441273;10
+7;c111;Rayo Vallecano;4;5;0;0;False;False;5;16;True;False;False;oversight;72256;10600;17193000;17182400;;;72256;8
+7;c112;Sevilla;2;12;0;0;False;False;10;15;True;False;False;ok;1689727;;;;;;1689727;9
+7;c113;Alavés;3;10;0;0;False;False;10;16;True;False;False;ok;230440;;;;;;230440;10
+7;c114;Osasuna;1;11;0;0;False;False;11;19;True;False;False;ok;1695435;;;;;;1695435;11
+7;c115;Espanyol;2;11;0;0;False;False;9;18;True;False;False;watch;1263434;;;;;;1263434;10
+7;c116;Mallorca;3;10;0;0;False;False;11;16;True;False;False;ok;10305952;;;;;;10305952;11
+7;c117;Girona;2;9;0;0;False;False;8;17;True;False;False;ok;4691574;;;;;;4691574;8
+7;c118;Levante;3;7;0;0;False;False;10;16;True;False;False;ok;1031527;;;;;;1031527;11
+7;c119;Elche;2;9;0;0;False;False;9;16;True;False;False;ok;888401;;;;;;888401;10
+7;c120;Getafe;3;9;0;0;False;False;10;15;True;False;False;watch;293791;;;;;;293791;9
+7;c121;Almería;2;8;0;0;False;False;8;16;True;False;False;ok;934803;;;;;;934803;9
+7;c122;Racing Santander;2;10;0;0;False;False;10;15;True;False;False;ok;2606907;;;;;;2606907;9
+7;c123;Las Palmas;3;10;0;0;False;False;10;16;True;False;False;ok;2666810;;;;;;2666810;11
+7;c124;Eibar;4;11;0;0;False;False;10;15;True;False;False;watch;16931;;;;;;16931;10
+7;c125;Real Oviedo;3;9;0;0;False;False;10;15;True;False;False;ok;147110;;;;;;147110;10
+7;c126;Granada;4;12;0;0;False;False;14;16;True;False;False;watch;413107;;;;;;413107;8
+7;c127;Málaga;4;11;0;0;False;False;11;17;True;False;False;ok;484191;;;;;;484191;11
+7;c128;Leganés;3;9;0;0;False;False;10;16;True;False;False;watch;2017634;;;;;;2017634;8
+7;c129;Sporting Gijón;4;11;0;0;False;False;12;16;True;False;False;watch;390671;;;;;;390671;10
+7;c130;Valladolid;3;10;0;0;False;False;12;15;True;False;False;ok;343100;;;;;;343100;12
+7;c131;Cádiz;4;5;0;0;False;False;5;16;True;False;False;limit;-71826;76316;14275000;14198684;;;-71826;2
+7;c132;Tenerife;4;10;0;0;False;False;11;16;True;False;False;ok;315861;;;;;;315861;9
+7;c133;Mirandés;4;5;0;0;True;False;5;16;True;False;False;ban;-29750;144412;6886576;6742164;;;-29750;9
+7;c134;Huesca;5;10;0;0;False;False;10;4;True;False;False;watch;126784;;;;;;126784;6
+7;c135;Zaragoza;5;9;0;0;False;False;9;3;True;False;False;watch;174849;;;;;;174849;5
+7;c136;Inter;1;11;0;0;False;False;11;16;True;False;False;ok;2755134;;;;;;2755134;11
+7;c137;Roma;1;11;0;0;False;False;8;20;True;False;False;ok;2033321;;;;;;2033321;14
+7;c138;AC Milan;1;12;0;0;False;False;9;18;True;False;False;ok;17562642;;;;;;17562642;13
+7;c139;Juventus;2;11;0;0;False;False;12;15;True;False;False;ok;20016754;;;;;;20016754;10
+7;c140;Napoli;1;11;0;0;False;False;9;23;True;False;False;ok;18964840;;;;;;18964840;13
+7;c141;Como;3;11;0;0;False;False;8;16;True;False;False;ok;10428910;;;;;;10428910;9
+7;c142;Lazio;1;12;0;0;False;False;9;17;True;False;False;ok;23965277;;;;;;23965277;12
+7;c143;Atalanta;1;10;0;0;False;False;10;18;True;False;False;ok;4116122;;;;;;4116122;9
+7;c144;Bologna;2;10;0;0;False;False;10;24;True;False;False;ok;5254440;;;;;;5254440;11
+7;c145;Fiorentina;3;15;0;0;False;False;13;16;True;False;False;watch;766521;;;;;;766521;9
+7;c146;Torino;1;9;0;0;False;False;10;15;True;False;False;ok;1720893;;;;;;1720893;8
+7;c147;Genoa;2;10;0;0;False;False;11;17;True;False;False;ok;847640;;;;;;847640;11
+7;c148;Udinese;3;12;0;0;False;False;11;18;True;False;False;ok;4443208;;;;;;4443208;11
+7;c149;Cagliari;1;11;0;0;False;False;13;15;True;False;False;ok;3697879;;;;;;3697879;10
+7;c150;Frosinone;4;9;0;0;False;False;8;16;True;False;False;ok;461741;;;;;;461741;6
+7;c151;Parma;2;10;0;0;False;False;11;15;True;False;False;ok;633139;;;;;;633139;9
+7;c152;Sassuolo;3;9;0;0;False;False;8;16;True;False;False;watch;253193;;;;;;253193;6
+7;c153;Lecce;4;8;0;0;False;False;11;16;True;False;False;ok;943569;;;;;;943569;10
+7;c154;Venezia;2;8;0;0;False;False;7;16;True;False;False;ok;1660148;;;;;;1660148;9
+7;c155;Monza;2;11;0;0;False;False;11;15;True;False;False;ok;584148;;;;;;584148;10
+7;c156;Palermo;4;12;0;0;False;False;13;16;True;False;False;ok;1198059;;;;;;1198059;10
+7;c157;Cremonese;3;10;0;0;False;False;11;15;True;False;False;ok;150649;;;;;;150649;7
+7;c158;Verona;2;11;0;0;False;False;13;15;True;False;False;ok;3120187;;;;;;3120187;10
+7;c159;Pisa;3;8;0;0;False;False;9;15;True;False;False;ok;747706;;;;;;747706;7
+7;c160;Modena;5;7;0;0;False;False;8;3;True;False;False;watch;864711;;;;;;864711;10
+7;c161;Catanzaro;5;8;0;0;False;False;7;4;True;False;False;ok;249027;;;;;;249027;7
+7;c162;Empoli;4;9;0;0;False;False;9;18;True;False;False;ok;602564;;;;;;602564;13
+7;c163;Cesena;4;5;0;0;True;False;5;16;True;False;False;oversight;-51847;51847;4209000;4157153;;;-51847;11
+7;c164;Juve Stabia;4;8;0;0;False;False;10;18;True;False;False;ok;285588;;;;;;285588;11
+7;c165;Spezia;3;8;0;0;False;False;9;18;True;False;False;watch;220152;;;;;;220152;12
+7;c166;Sampdoria;3;10;0;0;False;False;11;15;True;False;False;ok;509660;;;;;;509660;11
+7;c167;Bari;4;12;0;0;False;False;12;15;True;False;False;plan;4691;42309;10431973;10389664;;;4691;13
+7;c168;Carrarese;2;10;0;0;False;False;11;15;True;False;False;ok;468985;;;;;;468985;12
+7;c169;Brescia;4;12;0;0;False;False;11;15;True;False;False;watch;43921;;;;;;43921;10
+7;c170;Paris Saint-Germain;1;12;0;0;False;False;9;19;True;False;False;ok;24313797;;;;;;24313797;12
+7;c171;Marseille;1;10;0;0;False;False;8;19;True;False;False;ok;3515816;;;;;;3515816;10
+7;c172;Monaco;3;10;0;0;False;False;11;16;True;False;False;watch;1179146;;;;;;1179146;9
+7;c173;Lyon;1;12;0;0;False;False;7;24;True;False;False;ok;29843596;;;;;;29843596;11
+7;c174;Lille;1;9;0;0;False;False;10;18;True;False;False;ok;5082879;;;;;;5082879;11
+7;c175;Lens;2;8;0;0;False;False;8;16;True;False;False;watch;195738;;;;;;195738;7
+7;c176;Rennes;1;9;0;0;False;False;10;16;True;False;False;ok;1610805;;;;;;1610805;9
+7;c177;Strasbourg;3;10;0;0;False;False;11;19;True;False;False;ok;5507315;;;;;;5507315;13
+7;c178;Brest;2;12;0;0;False;False;10;15;True;False;False;ok;2981176;;;;;;2981176;11
+7;c179;Nice;1;10;0;0;False;False;11;15;True;False;False;ok;2514270;;;;;;2514270;11
+7;c180;Toulouse;1;10;0;0;False;False;9;22;True;False;False;ok;7862045;;;;;;7862045;11
+7;c181;Paris FC;1;9;0;0;False;False;11;20;True;False;False;ok;7581577;;;;;;7581577;11
+7;c182;Lorient;4;9;0;0;False;False;9;17;True;False;False;watch;174679;;;;;;174679;7
+7;c183;Auxerre;2;11;0;0;False;False;11;15;True;False;False;ok;1480692;;;;;;1480692;11
+7;c184;Reims;2;11;0;0;False;False;11;16;True;False;False;ok;2221066;;;;;;2221066;12
+7;c185;Saint-Étienne;4;5;0;0;False;False;10;16;True;False;False;watch;56229;;;;;;56229;9
+7;c186;Troyes;3;11;0;0;False;False;13;15;True;False;False;watch;-947540;;;;;;-947540;11
+7;c187;Nantes;2;10;0;0;False;False;13;18;True;False;False;ok;2087709;;;;;;2087709;9
+7;c188;Le Havre;2;13;0;0;False;False;14;15;True;False;False;ok;1636532;;;;;;1636532;8
+7;c189;Montpellier;3;8;0;0;False;False;8;16;True;False;False;ok;492794;;;;;;492794;9
+7;c190;Metz;2;10;0;0;False;False;10;15;True;False;False;ok;1256377;;;;;;1256377;11
+7;c191;Annecy;3;11;0;0;False;False;12;18;True;False;False;ok;497535;;;;;;497535;11
+7;c192;Rodez;4;3;2;0;False;False;11;16;True;False;False;ok;172308;;;;;;172308;12
+7;c193;Dunkerque;4;10;0;0;False;False;10;15;True;False;False;ok;20536;;;;;;20536;9
+7;c194;Bordeaux;4;10;0;0;False;False;10;15;True;False;False;oversight;-76352;112352;7057439;6945087;;;-76352;11
+7;c195;Guingamp;3;10;0;0;False;False;11;15;True;False;False;ok;932636;;;;;;932636;11
+7;c196;Dijon;5;7;0;0;False;False;8;3;True;False;False;oversight;21124;21876;2566000;2544124;;;21124;5
+7;c197;Pau;3;10;0;0;False;False;10;15;True;False;False;watch;79549;;;;;;79549;5
+7;c198;Clermont;2;12;0;0;False;False;10;15;True;False;False;ok;1818566;;;;;;1818566;11
+7;c199;Grenoble;4;11;0;0;False;False;10;17;True;False;False;ok;790433;;;;;;790433;9
+7;c200;Laval;3;14;0;0;False;False;15;15;True;False;False;oversight;-18614;18614;13291000;13272386;;;-18614;11
+7;c201;Amiens;4;11;0;0;False;False;10;15;True;False;False;ok;370708;;;;;;370708;7
+7;c202;Bastia;5;9;0;0;False;False;9;6;True;False;False;watch;46732;;;;;;46732;7
+7;c203;Caen;4;10;0;0;False;False;11;16;True;False;False;watch;91436;;;;;;91436;8
+7;c204;Union SG;1;6;0;0;False;False;8;16;True;False;False;watch;77234;;;;;;77234;7
+7;c205;Club Brugge;1;11;0;0;False;False;10;16;True;False;False;ok;12634623;;;;;;12634623;9
+7;c206;Anderlecht;1;11;0;0;False;False;12;23;True;False;False;ok;7584835;;;;;;7584835;12
+7;c207;Genk;2;4;1;0;False;False;11;17;True;False;False;clear;298747;;;;;;298747;12
+7;c208;Gent;1;11;0;0;False;False;8;20;True;False;False;ok;4632364;;;;;;4632364;12
+7;c209;Charleroi;1;10;0;0;False;False;11;24;True;False;False;ok;5040874;;;;;;5040874;12
+7;c210;Sint-Truiden;2;9;0;0;False;False;11;16;True;False;False;watch;518515;;;;;;518515;11
+7;c211;Antwerp;2;13;0;0;False;False;14;16;True;False;False;ok;876681;;;;;;876681;11
+7;c212;Standard;2;11;0;0;False;False;11;17;True;False;False;ok;1068748;;;;;;1068748;11
+7;c213;Mechelen;2;10;0;0;False;False;10;15;True;False;False;watch;546960;;;;;;546960;7
+7;c214;Westerlo;1;10;0;0;False;False;10;17;True;False;False;ok;798618;;;;;;798618;11
+7;c215;Cercle Brugge;2;8;0;0;False;False;9;16;True;False;False;ok;264410;;;;;;264410;10
+7;c216;Zulte Waregem;2;10;0;0;False;False;12;18;True;False;False;ok;1397795;;;;;;1397795;10
+7;c217;OH Leuven;3;9;0;0;False;False;10;15;True;False;False;ok;342280;;;;;;342280;8
+7;c218;Beveren;1;11;0;0;False;False;9;17;True;False;False;watch;826093;;;;;;826093;7
+7;c219;Beerschot;1;11;0;0;False;False;11;15;True;False;False;watch;44096;;;;;;44096;9
+7;c220;La Louvière;4;8;0;0;True;False;8;17;True;False;False;watch;22628;;;;;;22628;5
+7;c221;Kortrijk;3;6;0;0;False;False;9;16;True;False;False;ok;123615;;;;;;123615;11
+7;c222;Lommel;3;10;0;0;False;False;10;15;True;False;False;watch;599074;;;;;;599074;10
+7;c223;Dender;2;12;0;0;False;False;12;19;True;False;False;watch;123639;;;;;;123639;13
+7;c224;RWDM;3;11;0;0;False;False;11;16;True;False;False;watch;295546;;;;;;295546;7
+7;c225;Patro Eisden;3;8;0;0;True;False;8;17;True;False;False;watch;14404;;;;;;14404;10
+7;c226;Eupen;3;10;0;0;False;False;10;16;True;False;False;ok;20409;;;;;;20409;9
+7;c227;Lierse;4;5;0;0;True;False;5;15;True;False;False;clear;509558;;;;;;509558;4
+7;c228;Francs Borains;3;11;0;0;False;False;11;15;True;False;False;watch;52272;;;;;;52272;9
+7;c229;Lokeren;3;8;0;0;True;False;8;15;True;False;False;ban;-38922;57922;1725705;1667783;;;-38922;6
+7;c230;Virton;4;10;0;0;False;False;9;16;True;False;False;ok;65824;;;;;;65824;11
+7;c231;Seraing;4;5;0;0;True;False;5;15;True;False;False;points;-34437;34841;1021000;986159;;;-34437;10
+7;c232;Heist;5;7;0;0;False;False;7;15;True;False;False;ban;-17034;31007;607382;576375;;;-17034;10
+7;c233;Tubize;4;7;0;0;True;False;7;15;True;False;False;points;-6376;64149;1295000;1230851;;;-6376;5
+7;c234;Knokke;5;4;1;1;True;True;4;0;False;True;False;bankrupt;-7774;218424;195000;-23424;218424;0;5000;7
+7;c235;Deinze;4;6;0;0;True;False;6;16;True;False;False;points;-44080;117966;1128000;1010034;;;-44080;2
+7;c236;Oostende;4;4;1;1;True;True;4;0;False;True;False;bankrupt;-49042;160466;140000;-20466;160466;0;5000;7
+7;c237;Roeselare;4;3;2;0;False;False;11;15;True;False;False;oversight;-12074;12074;527000;514926;;;-12074;6
+7;c238;Benfica;1;11;0;0;False;False;10;19;True;False;False;ok;24723112;;;;;;24723112;9
+7;c239;Sporting CP;1;15;0;0;False;False;13;24;True;False;False;ok;35820782;;;;;;35820782;13
+7;c240;Porto;1;9;0;0;False;False;10;17;True;False;False;ok;9021468;;;;;;9021468;9
+7;c241;Braga;2;10;0;0;False;False;8;17;True;False;False;watch;480270;;;;;;480270;9
+7;c242;Famalicão;2;10;0;0;False;False;10;15;True;False;False;ban;0;84046;14895000;14810954;;;0;8
+7;c243;Vitória SC;2;10;0;0;False;False;9;16;True;False;False;watch;-176753;;;;;;-176753;8
+7;c244;Gil Vicente;1;9;0;0;False;False;8;20;True;False;False;ok;1474808;;;;;;1474808;10
+7;c245;Santa Clara;1;12;0;0;False;False;12;16;True;False;False;ok;1683186;;;;;;1683186;11
+7;c246;Moreirense;3;10;0;0;False;False;10;15;True;False;False;ok;3020;;;;;;3020;9
+7;c247;Arouca;1;11;0;0;False;False;13;19;True;False;False;ok;2404144;;;;;;2404144;11
+7;c248;Rio Ave;4;8;0;0;False;False;9;15;True;False;False;watch;42722;;;;;;42722;9
+7;c249;Estoril;1;9;0;0;False;False;12;19;True;False;False;ok;1581938;;;;;;1581938;12
+7;c250;Casa Pia;1;14;0;0;False;False;14;19;True;False;False;ok;3378584;;;;;;3378584;12
+7;c251;Nacional;3;9;0;0;True;False;8;17;True;False;False;watch;3280;;;;;;3280;11
+7;c252;Tondela;3;10;0;0;False;False;10;16;True;False;False;ok;89251;;;;;;89251;6
+7;c253;Académico Viseu;2;10;0;0;False;False;10;16;True;False;False;watch;194003;;;;;;194003;6
+7;c254;Marítimo;2;10;0;0;False;False;11;16;True;False;False;watch;0;;;;;;0;10
+7;c255;Leiria;2;9;0;0;False;False;9;15;True;False;False;plan;-5285;38285;10964717;10926432;;;-5285;12
+7;c256;Torreense;4;11;0;0;False;False;10;15;True;False;False;ban;0;79146;3894000;3814854;;;0;11
+7;c257;Farense;4;9;0;0;False;False;9;17;True;False;False;watch;310055;;;;;;310055;6
+7;c258;Vizela;2;10;0;0;False;False;10;15;True;False;False;ok;234628;;;;;;234628;8
+7;c259;Penafiel;2;9;0;0;False;False;9;15;True;False;False;ok;143702;;;;;;143702;9
+7;c260;Chaves;4;13;0;0;False;False;13;17;True;False;False;ok;246399;;;;;;246399;11
+7;c261;Leixões;3;9;0;0;False;False;8;18;True;False;False;ok;949085;;;;;;949085;11
+7;c262;Felgueiras;4;8;0;0;False;False;9;15;True;False;False;watch;0;;;;;;0;9
+7;c263;Académica;4;7;0;0;True;False;7;15;True;False;False;clear;4077;;;;;;4077;9
+7;c264;Portimonense;5;7;0;0;False;False;7;4;True;False;False;watch;103845;;;;;;103845;1
+7;c265;Paços de Ferreira;3;10;0;0;False;False;10;16;True;False;False;ok;111747;;;;;;111747;9
+7;c266;Feirense;3;9;0;0;False;False;10;16;True;False;False;watch;29322;;;;;;29322;11
+7;c267;Belenenses;4;9;0;0;False;False;9;15;True;False;False;ok;21197;;;;;;21197;9
+7;c268;Mafra;4;6;0;0;True;False;6;17;True;False;False;ban;0;8007;293054;285047;;;0;2
+7;c269;Oliveirense;3;9;0;0;False;False;10;17;True;False;False;oversight;-17910;17910;3887000;3869090;;;-17910;10
+7;c270;Amarante;3;5;0;0;True;False;5;15;True;False;False;clear;55501;;;;;;55501;11
+7;c271;Boavista;5;7;0;0;False;False;8;4;True;False;False;ok;19807;;;;;;19807;8

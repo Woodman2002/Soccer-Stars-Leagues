@@ -1,0 +1,12 @@
+Versie d4ede470668f3ab5aa01de540b22fe5dcb7bcd2855ff663a388a206de0d6de79 clubs 272 nieuwe duels 16 contracten op dag 18 272 wereld 89239a9cd9e8a3c9149a6933890c67518c7f142edab8f41d186b007d1b9d6a4d
+Versie ca8cbfdecfc72fd487271d75b603bdd6a1aa7af2dce283f4d33ddbb3ad558dbb clubs 272 nieuwe duels 16 contracten op dag 18 272 wereld 89239a9cd9e8a3c9149a6933890c67518c7f142edab8f41d186b007d1b9d6a4d
+Beide werelden zijn volledig gelijk aan de waarneming van seizoen 1 tussen 17 en 19.
+Versie d4ede470668f3ab5aa01de540b22fe5dcb7bcd2855ff663a388a206de0d6de79 clubs 272 nieuwe duels 0 contracten op dag 18 272 wereld fcf516bba2756643dc28f2c6f10e2c5c00ba6eed9b96ff4accb55b433c42ede8
+Versie ca8cbfdecfc72fd487271d75b603bdd6a1aa7af2dce283f4d33ddbb3ad558dbb clubs 272 nieuwe duels 0 contracten op dag 18 272 wereld fcf516bba2756643dc28f2c6f10e2c5c00ba6eed9b96ff4accb55b433c42ede8
+Beide werelden zijn volledig gelijk aan de waarneming van seizoen 1 tussen 19 en 22.
+Versie d4ede470668f3ab5aa01de540b22fe5dcb7bcd2855ff663a388a206de0d6de79 clubs 272 nieuwe duels 0 contracten op dag 18 272 wereld ae53d8bbb65d5efff0ca8c765b7ef82a1140dd0a193d13cf1e08e4f843d1d5da
+Versie ca8cbfdecfc72fd487271d75b603bdd6a1aa7af2dce283f4d33ddbb3ad558dbb clubs 272 nieuwe duels 0 contracten op dag 18 272 wereld ae53d8bbb65d5efff0ca8c765b7ef82a1140dd0a193d13cf1e08e4f843d1d5da
+Beide werelden zijn volledig gelijk aan de waarneming van seizoen 1 tussen 172 en 172-close.
+Versie d4ede470668f3ab5aa01de540b22fe5dcb7bcd2855ff663a388a206de0d6de79 clubs 272 nieuwe duels 0 contracten op dag 18 272 wereld 3192e91d70f4034f5e8e55e1ac678d45efdc6c1cf01608f1f337ea3c6d94960d
+Versie ca8cbfdecfc72fd487271d75b603bdd6a1aa7af2dce283f4d33ddbb3ad558dbb clubs 272 nieuwe duels 0 contracten op dag 18 272 wereld 3192e91d70f4034f5e8e55e1ac678d45efdc6c1cf01608f1f337ea3c6d94960d
+Beide werelden zijn volledig gelijk aan de waarneming van seizoen 1 tussen 172-close en after.

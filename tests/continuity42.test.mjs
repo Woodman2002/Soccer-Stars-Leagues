@@ -86,3 +86,23 @@ test('Een geschatte groeimarge kan de keuze beïnvloeden voor iemand die voorlop
  assert.ok(R.recruitScore(t,prospect,0,need)>R.recruitScore(t,x,0,need));
  assert.equal(R.recruitScore(t,prospect,0,need,true),R.recruitScore(t,x,0,need,true));
 });
+test('26-18 · op dezelfde winterdag telt een echte gegadigde, de laatste contractmaanden alleen bij een aflopend contract',()=>{
+ const w=structuredClone(sample),t=w.teams.c36,p=t.roster.find(a=>a.id==='pppwo02-4');
+ // Hold the sporting assessment and the financial offer fixed. Only compare the
+ // small time component, independent of next season's yet unplayed fixtures.
+ const d=D.retention20(w,t,p),offer={renew:true,weekly:p.week17,years:3,fee:2};
+ w.day=164;w.follow28={};
+ assert.ok(d.starter&&d.access>0);
+ const compare=n=>{p.contract=n;return D.continuity42(w,t,p,d,offer)};
+ const ending=compare(1);
+ assert.ok(M.preOpen42(w,p));
+ const secure=compare(2);
+ assert.ok(!M.preOpen42(w,p));
+ assert.ok(secure.value<ending.value,'Twee contractjaren hebben nog geen dreiging van een vrij voorcontract');
+ w.follow28[p.id]={c38:w.day};
+ const competition=compare(2);
+ assert.ok(competition.value>secure.value);
+ assert.ok(compare(1).value>competition.value);
+ delete w.follow28[p.id];
+ assert.deepEqual(compare(2),secure);
+});

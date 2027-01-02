@@ -1,0 +1,7 @@
+jaar;id;club;dag;eerste_van_jaar;eerder_in_de_reeks;kas;spelers;trainer;post;jaarbesluit;kas_zitting;loon_zitting
+4;c29;FC Dordrecht;172;0;0;-6671;0;3000;Doelpremie 1000, Promotiepremie 2000;volgen;;
+5;c29;FC Dordrecht;172;0;1;0;373568;16000;Salaris 192, Doelpremie 1000, Promotiepremie 2000;verbod;0;387568
+5;c234;Knokke;172;0;0;-12555;30187;1346;Salaris 135;puntenaftrek;-12555;31533
+6;c29;FC Dordrecht;172;0;1;0;169109;23000;Salaris 135;verbod;0;192109
+6;c234;Knokke;172;0;1;-351;67651;8346;Salaris 135;hogere licentie geweigerd;-12351;75997
+6;c236;Oostende;172;0;1;-47294;25343;5308;Salaris 115;verbod;-47294;30651

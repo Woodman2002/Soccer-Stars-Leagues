@@ -1,0 +1,249 @@
+{
+  "voor": "c1dee821266657fd34d33f190b58082ed4fd82c844700b5f4d3f4c193f4576f4",
+  "na": "6c414090a6b32608b20247967a4a2cece0ec41f48e8dc6e672d62b3fb2ade201",
+  "zaad": 813277,
+  "duels": 200,
+  "paren": 20,
+  "zetten": 6347,
+  "pogingen": 2464,
+  "goals": 1095,
+  "eigen": 11,
+  "uitgebreid": 1742,
+  "cpuMsPerDuel": {
+    "oldUs": 27.805,
+    "newUs": 39.943
+  },
+  "oud": {
+    "som": 1137.25,
+    "kwadratischeFout": 0.0520565,
+    "goalsOpEen": 160,
+    "goalsOpNul": 1,
+    "missersOpNul": 696,
+    "missersOpEen": 0,
+    "overigeZettenOpNul": 3453
+  },
+  "nieuw": {
+    "som": 1137.171,
+    "kwadratischeFout": 0.0520346,
+    "goalsOpEen": 101,
+    "goalsOpNul": 0,
+    "missersOpNul": 670,
+    "missersOpEen": 0,
+    "overigeZettenOpNul": 3435
+  },
+  "eerste": {
+    "alle": {
+      "aantal": 1018,
+      "old": {
+        "gemiddeld": 0.0036008,
+        "maximum": 0.0556641,
+        "vanafEenProcentpunt": 145
+      },
+      "x": {
+        "gemiddeld": 0.0033639,
+        "maximum": 0.0556641,
+        "vanafEenProcentpunt": 131
+      }
+    },
+    "pogingen": {
+      "aantal": 380,
+      "old": {
+        "gemiddeld": 0.0073173,
+        "maximum": 0.0556641,
+        "vanafEenProcentpunt": 108
+      },
+      "x": {
+        "gemiddeld": 0.006753,
+        "maximum": 0.0556641,
+        "vanafEenProcentpunt": 96
+      }
+    },
+    "oudeNul": {
+      "aantal": 681,
+      "old": {
+        "gemiddeld": 0.0001749,
+        "maximum": 0.0268555,
+        "vanafEenProcentpunt": 3
+      },
+      "x": {
+        "gemiddeld": 0.000127,
+        "maximum": 0.0098555,
+        "vanafEenProcentpunt": 0
+      }
+    },
+    "oudeEen": {
+      "aantal": 21,
+      "old": {
+        "gemiddeld": 0.0061384,
+        "maximum": 0.0214844,
+        "vanafEenProcentpunt": 5
+      },
+      "x": {
+        "gemiddeld": 0.0019628,
+        "maximum": 0.0066484,
+        "vanafEenProcentpunt": 0
+      }
+    },
+    "nieuweNul": {
+      "aantal": 674,
+      "old": {
+        "gemiddeld": 7.04e-05,
+        "maximum": 0.0073242,
+        "vanafEenProcentpunt": 0
+      },
+      "x": {
+        "gemiddeld": 9.56e-05,
+        "maximum": 0.0209961,
+        "vanafEenProcentpunt": 1
+      }
+    },
+    "nieuweEen": {
+      "aantal": 12,
+      "old": {
+        "gemiddeld": 0.0015055,
+        "maximum": 0.003418,
+        "vanafEenProcentpunt": 0
+      },
+      "x": {
+        "gemiddeld": 0.0015055,
+        "maximum": 0.003418,
+        "vanafEenProcentpunt": 0
+      }
+    },
+    "missersOpNul": {
+      "aantal": 108,
+      "old": {
+        "gemiddeld": 0.0002035,
+        "maximum": 0.0039062,
+        "vanafEenProcentpunt": 0
+      },
+      "x": {
+        "gemiddeld": 0.0002035,
+        "maximum": 0.0039062,
+        "vanafEenProcentpunt": 0
+      }
+    },
+    "gewijzigd": {
+      "aantal": 59,
+      "old": {
+        "gemiddeld": 0.0140095,
+        "maximum": 0.0353516,
+        "vanafEenProcentpunt": 35
+      },
+      "x": {
+        "gemiddeld": 0.0099212,
+        "maximum": 0.040918,
+        "vanafEenProcentpunt": 21
+      }
+    }
+  },
+  "apartZaad": 881493,
+  "apartDuels": 40,
+  "referentie": 2048,
+  "apart": {
+    "alle": {
+      "aantal": 1278,
+      "old": {
+        "gemiddeld": 0.0032755,
+        "maximum": 0.0374023,
+        "vanafEenProcentpunt": 170
+      },
+      "x": {
+        "gemiddeld": 0.0031603,
+        "maximum": 0.0374023,
+        "vanafEenProcentpunt": 157
+      }
+    },
+    "pogingen": {
+      "aantal": 466,
+      "old": {
+        "gemiddeld": 0.0069273,
+        "maximum": 0.0374023,
+        "vanafEenProcentpunt": 128
+      },
+      "x": {
+        "gemiddeld": 0.00683,
+        "maximum": 0.0374023,
+        "vanafEenProcentpunt": 121
+      }
+    },
+    "oudeNul": {
+      "aantal": 890,
+      "old": {
+        "gemiddeld": 0.0001948,
+        "maximum": 0.0229492,
+        "vanafEenProcentpunt": 6
+      },
+      "x": {
+        "gemiddeld": 0.0001526,
+        "maximum": 0.0314453,
+        "vanafEenProcentpunt": 4
+      }
+    },
+    "oudeEen": {
+      "aantal": 27,
+      "old": {
+        "gemiddeld": 0.0047743,
+        "maximum": 0.0253906,
+        "vanafEenProcentpunt": 4
+      },
+      "x": {
+        "gemiddeld": 0.0029722,
+        "maximum": 0.0333984,
+        "vanafEenProcentpunt": 1
+      }
+    },
+    "nieuweNul": {
+      "aantal": 880,
+      "old": {
+        "gemiddeld": 9.4e-05,
+        "maximum": 0.0166992,
+        "vanafEenProcentpunt": 3
+      },
+      "x": {
+        "gemiddeld": 7.71e-05,
+        "maximum": 0.0131836,
+        "vanafEenProcentpunt": 1
+      }
+    },
+    "nieuweEen": {
+      "aantal": 18,
+      "old": {
+        "gemiddeld": 0.0013835,
+        "maximum": 0.0058594,
+        "vanafEenProcentpunt": 0
+      },
+      "x": {
+        "gemiddeld": 0.0013835,
+        "maximum": 0.0058594,
+        "vanafEenProcentpunt": 0
+      }
+    },
+    "missersOpNul": {
+      "aantal": 141,
+      "old": {
+        "gemiddeld": 0.000232,
+        "maximum": 0.0131836,
+        "vanafEenProcentpunt": 1
+      },
+      "x": {
+        "gemiddeld": 0.000232,
+        "maximum": 0.0131836,
+        "vanafEenProcentpunt": 1
+      }
+    },
+    "gewijzigd": {
+      "aantal": 74,
+      "old": {
+        "gemiddeld": 0.0124103,
+        "maximum": 0.0326172,
+        "vanafEenProcentpunt": 41
+      },
+      "x": {
+        "gemiddeld": 0.010422,
+        "maximum": 0.0365234,
+        "vanafEenProcentpunt": 28
+      }
+    }
+  }
+}

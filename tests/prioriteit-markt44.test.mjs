@@ -176,26 +176,46 @@ test('Alle overige 358 werkgevers kunnen dezelfde prof een eigen baan voorleggen
  console.log('Benadering',p.name,'aanvaardbaar',terms.filter(q=>q.willing).length,'afwijzingen',terms.filter(q=>!q.willing).length);
 });
 test('Een vrij toptalent kan tussen echte AI-pakketten kiezen. De verliezer houdt zijn geld, de speler kan sportief afhaken',()=>{
- for(const reversed of [true,false]){
+ for(const study of ['current','oldReports','star'])for(const reversed of [true,false]){
   const w=oudeBeginstand(23901),p=w.free.find(x=>x.id==='pp8a5z2-0');
   const teams=[w.teams.c36,w.teams.c136],prior=teams.map(t=>t.cash);
   assert.equal(p.age,18);assert.equal(Y.overall(p),88);
   assert.match(D.proposal(w,w.teams.c237,p,null,3).reason,/competitieniveau/i);
   const desks=teams.map(t=>{
    const report=R.report9(w,t,p),need=R.recruitmentNeed(t,R.depth12(w,t));
-   const deal=D.aiDeal(w,t,p,null,0),sport=R.recruitScore(t,report,0,need);
+   // Compare the two original reports and the explicitly negotiated
+   // star offer with today's observations. Do not prescribe a winner
+   // or a role to the live recruitment code.
+   const inter=t===teams[1],current=study==='current';
+   if(!current){
+    [report.power,report.aim,report.mass,report.stamina]=inter?[87,89,87,86]:[89,89,87,85];
+    report.profile=Y.shape24(report);
+    report.week17=Y.scale11(Y.overall(report));
+   }
+   assert.equal(Y.overall(report),current?(inter?88:86):(inter?87:88));
+   let deal=current?D.aiDeal(w,t,p,null,0):D.aiDeal(w,t,p,null,0,0,null,0,report);
+   assert.equal(deal.role,current?(inter?7:4):6);
+   if(inter&&study==='star'){
+    const original=D.negotiate20(w,t,p,D.proposal(w,t,p,null,2,7),
+      {extend:p.age<23&&t.board20?.youth>.6,adjust:t.board20?.finance>.5});
+    assert.equal(original.minimum,32.854);
+    assert.ok(D.response42(w,t,p,original,36.775).agreed);
+    deal={...original,weekly:36.775,opening42:36.775};
+   }
+   const sport=R.recruitScore(t,report,0,need);
    const fit=R.strategy42(w,t,report,need,sport,{deal,fee:0}).score;
    assert.ok(fit>0);
    return {buyer:t,choices:[{p,seller:null,fee:0,deal,fit}]};
   });
-  assert.deepEqual(desks.map(d=>d.choices[0].deal.weekly),[35.271,36.775]);
-  assert.equal(desks[1].choices[0].deal.fee,208);
+  assert.deepEqual(desks.map(d=>d.choices[0].deal.weekly),[study==='current'?33:35,study==='oldReports'?37.5:study==='star'?36.775:36.5]);
+  const signing=study==='oldReports'?213:207;
+  assert.equal(desks[1].choices[0].deal.fee,signing);
   assert.deepEqual(teams.map(t=>Y.quality(t)),[89,87]);
   R.resolveBids42(w,reversed?desks.reverse():desks);
   assert.deepEqual(w.tenders28.map(x=>x.due),[2,2]);assert.ok(w.free.includes(p));
   w.day=2;M.resolve28(w,true);M.resolve28(w,true);
   assert.equal(w.moves,1);assert.equal(p.mood17.club,'c136');
-  assert.equal(teams[0].cash,prior[0]);assert.equal(teams[1].cash,prior[1]-208);
+  assert.equal(teams[0].cash,prior[0]);assert.equal(teams[1].cash,prior[1]-signing);
   assert.deepEqual(teams.map(t=>Y.quality(t)),[89,87.6]);
  }
 });

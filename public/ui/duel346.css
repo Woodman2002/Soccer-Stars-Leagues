@@ -1,0 +1,391 @@
+/* Live. Keep fitArena22 in sole charge of the board and its four docks.
+   The player, practice drill and observer all use these same controls. */
+body.match{
+ --live-mint:#54efce;
+ --live-shine:linear-gradient(112deg,#22e2c6,#8af7c8);
+ --live-panel:linear-gradient(145deg,#10293e,#071829);
+ --live-kit:linear-gradient(110deg,color-mix(in srgb,var(--home-shirt346) 35%,transparent),transparent 40% 60%,color-mix(in srgb,var(--away-shirt346) 35%,transparent));
+ --live-text:#f2f7ff;
+ font-family:var(--ssl-font);
+}
+body.match:has(#arena22){background:#02111b}
+body.match #arena22{
+ background:radial-gradient(ellipse at center,#153a46 10%,#071a27 62%,#020f1b 92%);
+ color:var(--live-text);font-family:var(--ssl-font);
+}
+#arena22 #board{background:#071a27}
+#arena22 .top22{
+ background:var(--live-kit),linear-gradient(180deg,#0e273b,#041322);
+ box-shadow:inset 0 -1px #55829e8c;
+}
+#arena22 #homebadge{--shirt:var(--home-shirt346);--trim:var(--home-accent346)}
+#arena22 #awaybadge{--shirt:var(--away-shirt346);--trim:var(--away-accent346)}
+#arena22 .team22 .crest{filter:drop-shadow(0 1px 2px #00121e)}
+#arena22 .team22.possession .crest{filter:drop-shadow(0 1px 1px #06141b) drop-shadow(0 0 4px var(--shirt))}
+#arena22 .team22 b{color:#f7fbff;text-shadow:0 1px 3px #011321;letter-spacing:-.01em}
+#arena22 .team22.possession b{color:#ffebaf}
+#arena22 .team22.possession .way49{color:#031421;background:#ffdc81}
+#arena22 .score22{
+ background:linear-gradient(#041320,#06192b);
+ box-shadow:inset 0 0 0 1px #52789361,0 1px 3px #0003;
+ border-radius:7px;gap:0;min-width:76px;
+}
+#arena22 .score22 b{font:700 clamp(22px,6vw,27px)/1 var(--ssl-title);letter-spacing:.04em}
+#arena22 .score22 small{font-weight:600;line-height:1.18;font-variant-numeric:tabular-nums;color:#c5ddec}
+#arena22 .turnmeter{background:#1b3c50}
+#arena22 .turnmeter i{background:linear-gradient(90deg,#ff9941,#ffdb8d)}
+#arena22 .turnmeter output{font-variant-numeric:tabular-nums;font-weight:700;color:#ffe0a2}
+body[data-possession=human] #arena22 .turnmeter i{background:linear-gradient(90deg,#04c2b9,#7bf2b7)}
+body[data-possession=human] #arena22 .turnmeter output,body[data-possession=human] #arena22 #turn{color:#81ffdb}
+#arena22[data-dock=side] .score22{gap:.42rem}
+#arena22[data-dock=side] .team22{border-left:3px solid var(--shirt);padding-left:4px}
+#arena22[data-dock=side] #awaybadge{border:0;border-right:3px solid var(--shirt);padding:0 4px 0 0}
+
+/* Aim and effort values are actual values. The maximum mark and line
+   keep their full travel, including next to the rails. */
+body.match #arena22 :is(#info,.aux22,#matchtools,#pause22) button{
+ background:var(--live-panel);border:1px solid #335571;
+ box-shadow:inset 0 1px 0 #ffffff10;border-radius:10px;
+ color:var(--live-text);font:700 clamp(15px,4vw,17px)/1.08 var(--ssl-title);
+}
+body.match #arena22 :is(#info,.aux22,#matchtools,#pause22) svg{flex:none;pointer-events:none}
+body.match #arena22 :is(#info,.aux22,#matchtools,#pause22) button:focus-visible,
+body.match :is(#plan21,#sheet) button:focus-visible{outline:2px solid var(--ssl-focus);outline-offset:-3px}
+body.match #arena22 #matchtools button[data-act=plan21]{
+ background:linear-gradient(120deg,#0d4443,#0a2a35);color:var(--live-mint);border-color:#218477;
+}
+body.match #arena22 #pause22 button:before{margin-right:1px;color:#b9d1e6;height:11px}
+body.match #arena22 #matchtools button.primary,
+body.match #sheet button.primary:not(:disabled),body.match #penaction button.primary:not(:disabled){
+ background:var(--live-shine);border-color:transparent;color:#031e20;
+}
+body.match #arena22 #extra22 button[data-act=pass21]{background:linear-gradient(110deg,#3b3024,#231f20);color:#ffd196;border-color:#785736}
+body.match #arena22 #matchtools .subs49{font-family:var(--ssl-font)}
+body.match #arena22 #matchtools .swapPair49 svg{color:var(--live-mint)}
+body.match #arena22 #info button.live14{background:linear-gradient(105deg,#123f43,#0a263b);border-color:#327a7c;gap:1px}
+body.match #arena22 #info .live14 b{font:700 clamp(14px,3.8vw,16px)/1.07 var(--ssl-title)}
+body.match #arena22 #info .live14 small{font:600 clamp(10px,2.78vw,12px)/1.18 var(--ssl-font);letter-spacing:-.025em}
+body.match #arena22 .matchmeta{
+ border-radius:9px;background:linear-gradient(#0e2538,#071624);
+ box-shadow:inset 0 0 0 1px #3b5567;color:#e6f4fe;
+}
+#arena22 .matchmeta .ssl-gauge{color:#d7e7f6;font-weight:550;letter-spacing:-.01em}
+#arena22 .matchmeta .ssl-gauge .heading42{color:white;font-weight:720}
+#arena22 .matchmeta .ssl-gauge .powertrack{background:#45576a}
+#arena22 .matchmeta .ssl-gauge #pfill{background:linear-gradient(90deg,#ff9836,#ffe698)}
+#arena22 .matchmeta .ssl-gauge #pmax{background:white}
+#arena22 .matchmeta .ssl-gauge #travel{color:var(--live-mint)}
+#arena22 .matchmeta .ssl-gauge #pvalue{color:#ffda8d}
+body.match #arena22[data-tiny="1"] #matchtools button[data-act=plan21]{font-size:15px}
+#arena22[data-tiny="1"] #matchtools button[data-act=plan21] svg,
+#arena22[data-tiny="1"] #matchtools button[data-act=second] svg{display:none}
+#arena22[data-dock=side] .given346,#arena22[data-tiny="1"] .given346{display:none}
+@media(max-width:529px){
+ #arena22 .given346{display:none}
+}
+@media(max-height:350px){
+ body.match #arena22[data-dock=side] .team22{padding-inline:0;border:0}
+}
+
+/* Score, pause, device options, metrics and reports. */
+body.match #sheet,body.match #plan21,body.match #penaction{
+ background:linear-gradient(148deg,#0e263a,#061724 72%);color:var(--live-text);
+ border:var(--ssl-border);border-radius:16px;
+}
+body.match #sheet>header,body.match #plan21 .planTop21{background:linear-gradient(105deg,#14324b,#071929);border-color:#32526e}
+body.match #sheet>header h2{font:700 1.34rem/1.1 var(--ssl-title)}
+body.match #sheet .sheetbody{overflow-wrap:anywhere}
+body.match #sheet .sheetbody h3,body.match #plan21 h2{font:700 1.18rem/1.17 var(--ssl-title);letter-spacing:.008em}
+body.match #sheet .sheetbody p{font-size:.91rem;line-height:1.42}
+body.match #sheet :is(.pauseScore21,.ssl-result){
+ background:var(--live-kit),#071523;
+ border:var(--ssl-border);border-radius:12px;
+}
+body.match #sheet :is(.pauseScore21,.ssl-result)>strong{
+ font:700 clamp(25px,7vw,34px)/1 var(--ssl-title);white-space:nowrap;letter-spacing:.015em;
+}
+body.match #sheet .pauseScore21>div,body.match #sheet .ssl-result>div b{font:700 1.03rem/1.18 var(--ssl-title);letter-spacing:.01em}
+body.match #sheet .pauseScore21+.context23{margin:.46rem 0 .76rem;font-weight:700;color:var(--live-mint);font-variant-numeric:tabular-nums}
+body.match #sheet :is(.pausedTools346,.deviceButtons){
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6rem),1fr));
+ gap:.42rem;
+}
+body.match #sheet :is(.pauseMenu21,.pausedTools346,.deviceButtons,.actions) button:not(.primary,.danger),
+body.match #penaction button:not(.primary),body.match #plan21 button:not(.primary,.formdot,[aria-pressed=true]){
+ background:var(--live-panel);color:var(--live-text);border-color:#35566e;
+}
+body.match #sheet :is(.pauseMenu21,.pausedTools346,.deviceButtons,.actions) button{
+ min-height:44px;min-width:0;overflow-wrap:anywhere;
+ font:650 .88rem/1.24 var(--ssl-font);padding:.52rem .45rem;border-radius:10px;
+}
+body.match #sheet .pauseMenu21 button.primary{font:700 1.15rem/1.12 var(--ssl-title)}
+body.match #sheet .pauseMenu21 .danger{border-color:#854a4a;background:#331e24;color:#ffb5af}
+body.match #sheet #deviceSettings{margin-top:1rem;border-color:var(--ssl-line)}
+body.match #sheet #deviceSettings .deviceStatus{color:var(--ssl-muted);font-size:.83rem}
+body.match #sheet .profile22{background:var(--live-panel);border-color:#40617c}
+body.match #sheet .profile22 strong,body.match #sheet .ssl-player>strong,body.match #sheet .breakChoice21>strong{
+ color:var(--ssl-rating-ink);background:var(--ssl-rating);border-radius:7px;
+ font:700 1.17rem/1.14 var(--ssl-title);text-align:center;min-width:1.7rem;padding:.18rem .1rem;
+ font-variant-numeric:tabular-nums;
+}
+body.match #sheet .profile22 strong{font-size:1.55rem;padding:.36rem .5rem}
+body.match #sheet .liveStats12 th{color:#cbdeec}
+body.match #sheet .liveStats12 tbody td:first-of-type{color:var(--live-mint);font-weight:700}
+body.match #sheet .ssl-report :is(.tabs23,.ssl-x){background:#04131f;border:1px solid #2a435b;border-radius:11px}
+body.match #sheet .ssl-report .tabs23 button.on23{background:var(--live-mint);color:#001a20}
+body.match #sheet .ssl-report .tabs23 button{min-height:44px;border-radius:9px}
+body.match #sheet .ssl-report .match-stats tr:nth-child(even){background:#96caff09}
+body.match #arena22 #goalbanner{--winner:var(--home-shirt346)}
+body.match #arena22 #goalbanner[data-side="1"]{--winner:var(--away-shirt346)}
+body.match #arena22 .goalcard{
+ background:linear-gradient(112deg,color-mix(in srgb,var(--winner) 45%,transparent),transparent 70%),#041221f7;
+ border:1px solid #c9efebcc;box-shadow:0 6px 24px #020e1cb3;border-radius:13px;
+}
+body.match #arena22 .goalcard b{font:700 clamp(20px,5.9vw,30px)/1 var(--ssl-title);letter-spacing:.04em}
+body.match #arena22 .goalcard button,body.match #arena22 #goalShape17{min-height:44px}
+
+/* Select a side, compare substitutions or edit the next kickoff. */
+body.match #sheet :is(.ssl-player,.breakChoice21,.ssl-tabs button){
+ background:var(--live-panel);border:var(--ssl-border);color:var(--live-text);border-radius:10px;
+}
+body.match #sheet .ssl-player{grid-template-columns:max-content minmax(0,1fr) max-content;gap:.55rem}
+body.match #sheet :is(.ssl-player,.breakChoice21)>span{font-size:.88rem;font-weight:700}
+body.match #sheet :is(.ssl-player,.breakChoice21) small{font-size:.77rem;line-height:1.4;color:#bcd3e6}
+body.match #sheet .ssl-player>span small,body.match #sheet .breakChoice21>span small{margin-top:.1rem}
+body.match #sheet :is(.ssl-player,.breakChoice21)[aria-pressed=true],body.match #sheet .ssl-tabs .chosen{
+ background:linear-gradient(105deg,#123c40,#0a2835);border-color:var(--live-mint);
+}
+body.match #sheet .ssl-tabs button{min-height:44px;overflow-wrap:anywhere}
+body.match #sheet .ssl-player>b{font:700 1.04rem/1.1 var(--ssl-title);color:#f2f7ff}
+body.match #sheet .ssl-player>b small{font:.75rem var(--ssl-font)}
+body.match #sheet :is(.qualities12 em,.team49,.ssl-tabs .chosen small){color:var(--live-mint)}
+body.match #sheet :is(#subdelta,#subprofile):not(:empty){
+ font-size:.84rem;line-height:1.35;padding:.58rem;border-radius:10px;background:#10293e;
+ color:#f0f7ff;overflow-wrap:anywhere;
+}
+body.match #sheet:has(#subprofile) .ssl-ok,body.match #sheet:has(#halfPitch) .ssl-ok{background:#071825}
+body.match #sheet :is(.halfStatus22,.breakLabel21){color:var(--ssl-muted)}
+body.match #sheet #halfPitch,body.match #plan21 #edit21{
+ background:radial-gradient(ellipse at 60% 20%,#b4ff7c13,transparent 70%),repeating-linear-gradient(#146e42 0 12.5%,#0d613a 12.5% 25%);
+ box-shadow:inset 0 0 0 2px #d5f2d4b8;
+}
+body.match :is(#sheet #halfPitch,#plan21 #edit21) button:not(.chosen,.on,.illegal,.edge17,.moving){
+ background:radial-gradient(ellipse at 35% 20%,#254158,#031224 80%);
+ border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--club),0 3px 4px #041c23b3;
+}
+body.match #plan21{border-color:color-mix(in srgb,var(--accent) 45%,var(--ssl-line))}
+body.match #plan21 .planTop21{margin-inline:-.75rem;padding-inline:.75rem}
+body.match #plan21 .planTop21 small,body.match #plan21 #next17{color:var(--accent)}
+body.match #plan21 .current21 span{background:#05121f;border:1px solid #2a4256}
+body.match #plan21 .hint21{color:#bdd0e3;font-size:.81rem}
+body.match #plan21 :is(#closePlan21,.side21 button,.planFoot21 button,#line21 button){min-height:44px}
+body.match #plan21 #closePlan21{min-width:44px}
+body.match #plan21 .planFoot21{background:#061724}
+body.match #plan21 .planFoot21 .primary{background:var(--accent);color:var(--on-accent);border-color:transparent}
+body.match #plan21 [aria-pressed=true]{background:var(--panel-hi);border-color:var(--accent);color:var(--ink)}
+body.match #plan21 :is(.custom21 input,.wide){background:#071625;color:var(--live-text);border-color:#3a5771}
+body.match #plan21 .tools17>button{padding-inline:.25rem}
+body.match #plan21 .side21 button{min-width:0;overflow-wrap:anywhere}
+body.match #app[data-pen21] .scorebar{background:var(--live-kit),#061727;color:white;border:var(--ssl-border)}
+
+/* These controls always refer to the displayed match, including after
+   coming back from the full player, club or replay. */
+#sheet .ssl-report :is(.chance346,.goalTime346,.reportName346){
+ border:0;background:none;color:var(--ssl-focus,#63e9dc);font:inherit;line-height:1.28;
+ padding:0;min-height:44px;min-width:44px;border-radius:6px;max-width:100%;
+ overflow-wrap:anywhere;white-space:normal;text-align:inherit;
+ text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:.21em;
+}
+#sheet .ssl-report .goalAssist346{display:block;font-size:.86rem;color:#c5dbea;font-weight:500;overflow-wrap:anywhere}
+#sheet .ssl-report .goalAssist346 .reportName346{font-size:inherit;color:var(--ssl-good,#53f5c2)}
+#sheet .ssl-report .goalTime346{font-variant-numeric:tabular-nums;white-space:nowrap;color:#c5e1fc}
+#sheet .ssl-report .chance346{color:inherit;text-align:center;white-space:nowrap;font-weight:800}
+#sheet .ssl-report :is(.ssl-goals,.previewGoals49) li{padding-block:.04rem;margin-block:.1rem}
+#sheet .ssl-report .pick23 label{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.8em),1fr));gap:.32rem}
+#sheet .ssl-report .pick23 label select{margin:0}
+#sheet .ssl-report .lab23 .pick23,#sheet .ssl-report .lab23 .filters23 label{font-size:.875rem}
+#sheet .ssl-report .lab23 .tabs23 button,#sheet .ssl-report button.a21-film{
+ font:700 1rem/1.2 var(--ssl-title);border:1px solid var(--ssl-line);border-radius:9px;
+ min-width:0;min-height:44px;background:linear-gradient(135deg,#142c40,#081c2c);color:#eff7ff
+}
+#sheet .ssl-report .lab23 .tabs23 button.on23{background:var(--ssl-accent);border-color:var(--ssl-accent);color:var(--ssl-ink)}
+#sheet .ssl-report .lab23 .reportName346{width:100%;display:block;text-align:center}
+#sheet .ssl-report .star23{width:100%;text-align:left}
+#sheet .ssl-report .star23 span{min-width:0;overflow-wrap:anywhere}
+#sheet .ssl-report .proof346{padding:0;margin:0;border:0;border-radius:0;background:none}
+#sheet .ssl-report .proof346>summary.bar23{
+ list-style:none;display:grid;min-height:44px;font-weight:600;line-height:1.24;cursor:pointer;margin:0;
+ padding:.43rem 0;gap:.31rem .14rem;border:none;border-radius:0;background:none;
+}
+#sheet .ssl-report .proof346>summary::-webkit-details-marker{display:none}
+#sheet .ssl-report .proof346>summary span{font-size:.84rem;overflow-wrap:anywhere}
+#sheet .ssl-report .proof346>summary span:after{
+ content:'';display:inline-block;width:.4em;height:.4em;margin:0 0 .23em .54em;
+ border:solid currentColor;border-width:0 .13em .13em 0;transform:rotate(45deg);color:var(--ssl-focus);
+}
+#sheet .ssl-report .proof346[open]>summary span:after{transform:rotate(225deg);vertical-align:-.2em}
+#sheet .ssl-report .proof346>summary:before,#sheet .ssl-report .proof346>summary:after{display:none}
+#sheet .ssl-report .lab23 .bar23:not(summary){min-height:44px;margin:0;padding:.43rem 0;gap:.31rem .14rem}
+#sheet .ssl-report .lab23 .bar23:not(summary) span{font-size:.84rem}
+#sheet .ssl-report .sources346{margin:.14rem 0 .6rem;padding:.3rem .6rem .45rem;border:1px solid #28465c;background:#041625;border-radius:11px}
+#sheet .ssl-report .sources346 h5{margin:.5rem 0 .2rem;text-align:left;font:700 1rem/1.26 var(--ssl-title)}
+#sheet .ssl-report .sources346 button.contribution346{
+ display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:.5rem;align-items:center;
+ width:100%;min-height:44px;overflow-wrap:anywhere;text-align:left;
+ border:0;border-radius:0;border-bottom:1px solid #213549;background:none;padding:.2rem 0;font:580 .88rem/1.27 var(--ssl-font);
+}
+#sheet .ssl-report .contribution346>b{font-variant-numeric:tabular-nums;color:var(--ssl-focus)}
+#sheet .ssl-report .contribution346>b:after{content:' ›';color:#b2c9dc}
+#sheet .ssl-report :is([data-player346],.lab23){scroll-margin-top:70px}
+#sheet .ssl-report .tiles23 .shotTile346{
+ min-width:0;text-align:left;background:#0d3140;border:1px solid #296273;border-radius:11px;
+ padding:9px;color:#c9e6ef;font:550 .77rem/1.26 var(--ssl-font);overflow-wrap:anywhere;
+}
+#sheet .ssl-report .tiles23 .shotTile346 b{color:var(--ssl-focus);line-height:1.55}
+#sheet .ssl-report .tiles23 .shotTile346 b:after{content:' ›';color:#b2c9dc}
+#sheet .fixture-pair strong .score346{
+ background:none;border:none;min-height:44px;min-width:44px;white-space:nowrap;
+ padding:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:.2em;
+ text-decoration-thickness:1px;text-decoration-color:var(--ssl-focus);
+}
+#sheet .ssl-report .allGoals49{scroll-margin-top:70px}
+#sheet .op37 :is(.analysisName346,.reportName346,[data-compare346]){
+ min-width:44px;min-height:44px;padding:0;border:0;background:none;color:var(--ssl-focus);
+ font:inherit;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px;
+ overflow-wrap:anywhere;white-space:normal;
+}
+#sheet .op37 .compare37>div{margin-top:0}
+#sheet .op37 .compare37 button{white-space:nowrap;font-variant-numeric:tabular-nums}
+#sheet .op37 .sources37{scroll-margin-top:70px}
+
+/* Uitslag in de kalender en in het archief. De twee clubkleuren blijven
+   op de schijven. De vaste kleuren in de vergelijking duiden thuis en uit aan. */
+#sheet .sheetbody:has(>.result346){container:fixture49 / inline-size;padding:9px;overflow-wrap:anywhere}
+#sheet .result346,#sheet .ssl-report>.ssl-result{
+ border:2px solid var(--ssl-accent);border-radius:14px;overflow:hidden;text-align:center;
+ background:linear-gradient(180deg,#00111cbf 0 17%,#04101e26 43%,#000f1ab3 80%,#01111f 100%),url(wedstrijd.webp) center/cover;
+ color:#f8fbff;text-shadow:0 2px 6px #000;margin-bottom:9px
+}
+#sheet .result346 .matchStamp49{
+ display:flex;align-items:center;justify-content:center;gap:8px;
+ margin:0;padding:7px 10px;background:#051a2bc7;border-bottom:1px solid #c2eaff44;
+ font:600 1.02rem/1.2 var(--ssl-title);color:white
+}
+#sheet .matchStamp49 svg{color:var(--ssl-accent);flex:none}
+#sheet .result346 .fixture-pair,#sheet .ssl-report>.ssl-result{
+ display:grid;grid-template-columns:minmax(0,1fr) max-content minmax(0,1fr);align-items:start;
+ gap:5px;margin:0;padding:10px 6px 9px
+}
+#sheet .result346 .fixture-pair>div,#sheet .result346 .inlineClub345,#sheet .ssl-report>.ssl-result>div{
+ display:grid;grid-template-columns:minmax(0,1fr);width:100%;margin:0;gap:6px;min-width:0;
+ place-items:center;text-align:center;background:none;padding:0;border:0;box-shadow:none
+}
+#sheet .result346 .fixture-pair .ticket-crest,#sheet .ssl-report>.ssl-result .crest{
+ --disc:clamp(48px,17cqi,68px);width:var(--disc);height:var(--disc);object-fit:contain;box-sizing:border-box;padding:6px;
+ border:2px solid #dae7f0;border-radius:50%;background:radial-gradient(circle at 54% 36%,#fff 28%,#f4f6fb 54%,#bdc9d5 79%);
+ box-shadow:inset 0 0 0 2px var(--kit346,#8499ab),0 3px #778894,0 6px 6px #000d
+}
+body:not(.match) #sheet:not(:has(.dossier345,.identity344)) .sheetbody .result346 .fixture-pair b,
+#sheet .ssl-report>.ssl-result b{
+ font:700 1.16rem/1.1 var(--ssl-title);color:#fff;text-shadow:0 1px 5px #000;white-space:normal;
+ max-width:100%;overflow-wrap:anywhere;text-wrap:balance
+}
+#sheet .result346 .fixture-pair strong,#sheet .ssl-report>.ssl-result strong{
+ align-self:start;margin-top:5px;font:700 clamp(1.7rem,11cqi,3rem)/1.1 var(--ssl-title);
+ letter-spacing:.015em;font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff;text-shadow:0 2px 6px #000;
+ padding:1px 9px 4px;background:#031324c9;border:1px solid #9dc5dc80;border-radius:12px
+}
+#sheet .result346 .score346{text-decoration:none;border-bottom:2px solid var(--ssl-accent);border-radius:0}
+#sheet .result346 .halfTime49{
+ margin:0 auto 8px;display:table;padding:3px 12px;color:#dfebf6;background:#03131fbf;border:1px solid #a6c1d255;
+ font:500 .98rem/1.15 var(--ssl-title);border-radius:16px
+}
+#sheet .result346 :is(p:not(.matchStamp49,.halfTime49),h3){margin:0 5px 8px;font:600 1rem/1.2 var(--ssl-title)}
+#sheet .ssl-report :is(.previewGoals49,.ssl-goals){
+ margin:0 0 8px;overflow:hidden;border:var(--ssl-border);background:var(--ssl-card);border-radius:12px
+}
+#sheet .ssl-report :is(.previewGoals49,.ssl-goals) li{
+ --side:#87f4ca;display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;
+ align-items:center;gap:8px;padding:3px 9px 3px 6px;margin:0;font:600 1.1rem/1.15 var(--ssl-title);
+ border:0;border-left:3px solid var(--side);min-height:48px
+}
+#sheet .ssl-report :is(.previewGoals49,.ssl-goals) .side1{--side:#ffb778}
+#sheet .ssl-report :is(.previewGoals49,.ssl-goals) li+li{border-top:1px solid #28465c}
+#sheet .ssl-report :is(.previewGoals49,.ssl-goals) li>b{
+ font:700 1.12rem/1.2 var(--ssl-title);border-radius:8px;background:#031321;color:var(--side);padding:4px 8px
+}
+#sheet .ssl-report :is(.previewGoals49,.ssl-goals) :is(time,.goalTime346){
+ font:600 1rem/1.16 var(--ssl-title);color:#f3f9ff;white-space:nowrap;font-variant-numeric:tabular-nums
+}
+#sheet .ssl-report :is(.previewGoals49,.ssl-goals) .goalTime346{
+ display:grid;place-items:center;align-content:center;gap:3px;border-radius:8px;background:#19354b;border:1px solid #456581;
+ text-decoration:none;padding:4px
+}
+#sheet .ssl-report .goalTime346:before{
+ content:"";width:13px;height:13px;background:var(--side);
+ clip-path:polygon(0 40%,38% 40%,38% 0,100% 50%,38% 100%,38% 60%,0 60%)
+}
+#sheet .ssl-report :is(.previewGoals49,.ssl-goals) li>span{display:block;min-width:0;overflow-wrap:anywhere;text-align:left}
+#sheet .ssl-report :is(.previewGoals49,.ssl-goals) .reportName346{
+ text-decoration:none;color:#f6fbff;text-align:left;white-space:normal;overflow-wrap:anywhere;padding-block:4px
+}
+#sheet .ssl-report :is(.previewGoals49,.ssl-goals) .reportName346:after,#sheet .ssl-report .chance346:after{
+ content:'›';margin-left:.33em;color:var(--ssl-focus);font-weight:600;line-height:1
+}
+#sheet .ssl-report :is(.previewGoals49,.ssl-goals) .goalAssist346{
+ color:#bccfdd;font:500 .98rem/1.15 var(--ssl-title);border-top:1px solid #8daccc36;margin:0
+}
+#sheet .ssl-report :is(.previewGoals49,.ssl-goals) .goalAssist346 button{color:var(--ssl-focus);font-weight:600}
+#sheet .ssl-report .ssl-x{
+ padding:4px 8px;gap:6px;background:var(--ssl-card);border:var(--ssl-border);border-radius:11px;margin:7px 0;
+ font:600 1.08rem/1.1 var(--ssl-title);color:#f5fbff
+}
+#sheet .ssl-report .ssl-x small{font:500 .91rem/1.2 var(--ssl-title);color:var(--ssl-muted)}
+#sheet .ssl-report .ssl-x strong{font:700 1.46rem/1.15 var(--ssl-title)}
+#sheet .ssl-report .ssl-x strong:first-child{color:#86f4ca}
+#sheet .ssl-report .ssl-x strong:last-child{color:#ffb778}
+#sheet .ssl-report .ssl-x .chance346{font:inherit;text-decoration:none}
+#sheet .ssl-report .chance346:after{font-size:.77em;color:inherit}
+#sheet .ssl-report .noXg49{font:500 .95rem/1.25 var(--ssl-title);padding-inline:6px;color:#c6d9e7}
+#sheet .sheetbody button.a21-film{
+ font:700 1.06rem/1.25 var(--ssl-title);background:linear-gradient(110deg,#16e5c4,#6af5b8);
+ color:#00201b;width:100%;border:0;margin:3px 0 10px;min-height:44px;
+ font-variant-emoji:text;overflow-wrap:anywhere;white-space:normal;border-radius:10px
+}
+#sheet .ssl-report .lab23{
+ --box:#10283a;--line:#28455c;--fade:#bcd1de;--ink:#f4faff;
+ --mint:#86f4ca;--peach:#ffb778;font:500 1rem/1.24 var(--ssl-title);
+ background:var(--ssl-card);border:var(--ssl-border);border-radius:13px;padding:7px
+}
+#sheet .ssl-report .lab23 .tabs23{background:none;gap:5px;padding:0;border:0}
+#sheet .ssl-report .lab23 .tabs23 button{flex:1 0 calc((100% - 10px)/3);min-width:max-content;padding:6px 4px}
+#sheet .ssl-report .lab23 .legend23{font:700 1.03rem/1.12 var(--ssl-title);margin:10px 0 2px;padding:9px 5px;border-block:1px solid var(--ssl-line)}
+#sheet .ssl-report .lab23 .bar23{padding:7px 3px;gap:5px}
+#sheet .ssl-report .lab23 .bar23 b{font:700 1.1rem/1 var(--ssl-title)}
+#sheet .ssl-report .lab23 .bar23 span{font:500 1rem/1.1 var(--ssl-title);color:#eaf1f7}
+#sheet .ssl-report .lab23 .bar23 i{height:6px}
+#sheet .ssl-report .lab23 :is(h4,summary:not(.bar23)),#sheet .ssl-report>details>summary{font:700 1.08rem/1.22 var(--ssl-title)}
+@container fixture49 (max-width:16rem){
+ #sheet .result346 .fixture-pair,#sheet .ssl-report>.ssl-result{grid-template-columns:minmax(0,1fr);justify-items:center}
+ #sheet .result346 .fixture-pair .inlineClub345{grid-template-columns:48px minmax(0,1fr)}
+ #sheet .result346 .fixture-pair strong{margin:0}
+ #sheet .ssl-report :is(.previewGoals49,.ssl-goals) li{grid-template-columns:max-content minmax(0,1fr)}
+ #sheet .ssl-report :is(.previewGoals49,.ssl-goals) li>span{grid-row:2;grid-column:1/-1}
+ #sheet .ssl-report :is(.previewGoals49,.ssl-goals) li>b{justify-self:end}
+}
+#sheet .sheetbody button.a21-film:before,#sheet .lab23 button[data-set23=play]:before{
+ content:"";display:inline-block;width:.78em;height:.85em;background:currentColor;clip-path:polygon(5% 0,100% 50%,5% 100%);margin:0 .55em -.045em 0
+}
+#sheet .ssl-report .lab23 .moment346 label{
+ display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:12px;margin:9px 0
+}
+#sheet .ssl-report .lab23 .moment346 select{margin:0}
+#sheet .ssl-report .lab23 :is(.filters23 label, label, .pick23 label){font:600 .97rem/1.26 var(--ssl-title)}
+#sheet .ssl-report .lab23 :is(p, .pick23 p, .tiles23 span,.line23,.pick23 .action23){font:500 1rem/1.32 var(--ssl-title)}
+#sheet .ssl-report .lab23 :is(small,.pick23 small,summary small){font:500 .93rem/1.25 var(--ssl-title)}
+#sheet .ssl-report .lab23 .pick23{padding:10px;border-color:#41617a}
+#sheet .ssl-report .lab23 .pick23>b{font:700 1.15rem/1.25 var(--ssl-title)}
+#sheet .ssl-report .lab23 .pitch23{background:radial-gradient(ellipse at 50% 50%,#14432c,#093222);border-radius:8px}
+#sheet .ssl-report .lab23 .mark23{min-width:2.5em;text-align:center;margin:0 0 3px 4px;font:700 1.09rem/1.2 var(--ssl-title)}
+#sheet .ssl-report .lab23 .goals06 .side230{color:var(--mint)}
+#sheet .ssl-report .lab23 .goals06 .side231{color:var(--peach)}

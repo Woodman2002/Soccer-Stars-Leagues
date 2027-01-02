@@ -1,0 +1,276 @@
+{
+  "huur": [
+    {
+      "van": 18458,
+      "tot": 18461,
+      "regels": [
+        "function borrower49(w,club,p,report){\n",
+        " const b=profile27(club);\n"
+      ]
+    },
+    {
+      "van": 18482,
+      "tot": 18482,
+      "regels": [
+        " const competition=missedMinutes42(w,club,report);\n",
+        " // A last-year loan ends before the second half. Keep the scout's\n",
+        " // estimate, but do not promise time after the player has returned.\n",
+        " const chance=p.contract===1?module35.minutes42(w,club,report,undefined,'now',undefined,halfLoanEnd42(w)).share:impact.share;\n",
+        " return {b,chance,blockedGrowth,gap,atRisk,report,competition,blocked:blocked&&!blocked.loan?blocked:null};\n",
+        "}\n",
+        "function review42(w,parent,club,p,report=module35.report9(w,club,p)){\n",
+        " const a=profile27(parent),borrower=borrower49(w,club,p,report);\n",
+        " const path=pathway42(w,parent,club,p),home=path.home;\n"
+      ]
+    },
+    {
+      "van": 18497,
+      "tot": 18503,
+      "regels": [
+        " return {...borrower,a,home,guidance,needParent:need,mem:memory27(w,parent,club),pathway};\n"
+      ]
+    },
+    {
+      "van": 18574,
+      "tot": 18575,
+      "regels": [
+        " // The desk must be able to fund this quote. Compare the full rental\n",
+        " // price and wage split in tenant42, once. A higher fee in exchange for\n",
+        " // a lower salary share cannot reduce the same player's football value.\n",
+        " const R=module35;\n",
+        " const interest=fee>R.spending44(buyer,need.depth)?-Infinity:\n",
+        "  R.recruitScore(buyer,report,0,need,true)-Math.max(0,place-5)*.4;\n"
+      ]
+    },
+    {
+      "van": 18620,
+      "tot": 18620,
+      "regels": [
+        "function service49(w,buyer,report,need,chance,cost,retention,access,school){\n",
+        " const d=need.depth,R=module35;\n",
+        " const share=clamp27(chance/module22.target17[2]);\n",
+        " if(share===1)return {idle:0,overlap:0,work:1};\n",
+        " const x=R.marginal42(buyer,report,need);\n",
+        " const ready=d.ready42??need.players.length;\n",
+        " const urgent=Math.min(x.shifts?.now||0,Math.max(0,5-ready));\n",
+        " // Keeping his contract only protects the *additional* role that the\n",
+        " // scout expects once the registered departures and returns take effect.\n",
+        " // Neither an obligation nor an option can fill the same job twice.\n",
+        " const now=Math.max(urgent,share);\n",
+        " const later=retention>0?clamp27(access/module22.target17[2]):0;\n",
+        " const unused=Math.max(0,1-now-retention*Math.max(0,later-now));\n",
+        " const reference=52*(1-module22.portion11(w))*module3.scale11(overall(report));\n",
+        " const idle=unused*cost/Math.max(.001,reference);\n",
+        " const overlap=unused*d.plan.insight*R.overlap49(w,buyer,report,need,school,true,true);\n",
+        " // Part of the emergency duty is already carried by reserves who\n",
+        " // rank ahead. An unavailable colleague cannot help. The remaining\n",
+        " // need includes the board's forecast of absences, rest and rotation.\n",
+        " const open=need.coverPlan?.immediate||0;\n",
+        " let before=x.rank;\n",
+        " if(x.rank>5&&ready>5){\n",
+        "  const date=d.coverDay42,returns=d.absences42?.returnDays;\n",
+        "  for(let i=0;i<x.rank;i++){\n",
+        "   const q=need.ranked[i].p;\n",
+        "   if(returns?.get(q.id)>date||q.loan?.end42<=date)before--;\n",
+        "  }\n",
+        " }\n",
+        " const ahead=Math.max(0,Math.min(before,ready)-5);\n",
+        " const work=ahead?1-unused*ahead/(ahead+open):1;\n",
+        " return {idle,overlap,work};\n",
+        "}\n"
+      ]
+    },
+    {
+      "van": 18640,
+      "tot": 18641,
+      "regels": [
+        "   review.future={conviction,uncertainty,access};\n"
+      ]
+    },
+    {
+      "van": 18663,
+      "tot": 18664,
+      "regels": [
+        " const {idle,overlap,work}=service49(w,buyer,report,need,chance,terms.fee+weekly*52*fraction,retention,review.future?.access??0,review.school);\n",
+        " // Test the same outlay against two budgets. A wealthy club can afford\n",
+        " // an unused player but still find better uses for his salary and fee.\n",
+        " const value=(Math.max(0,interest-overlap)*work+pact.priority)*service;\n",
+        " const score=value-Math.max(burden,idle)*(1+plan.finance)+upside-loss-continuity-opportunity;\n"
+      ]
+    },
+    {
+      "van": 18680,
+      "tot": 18681,
+      "regels": [
+        " return {score:unfunded?-Infinity:score-(timing?.penalty??0),loss,interest,burden,continuity,opportunity,resources,roomAfter,extra,unfunded,timing,idle,overlap,work};\n"
+      ]
+    },
+    {
+      "van": 19142,
+      "tot": 19143,
+      "regels": [
+        "return {pendingLoan44,refundRoom44,halfLoanEnd42,finishShort42,remaining42,resources42,pathway42,foregone42,valid42,securityDemand42,returns42,security42,triggers42,deposit42,upfront42,due42,clauses42,budget42,settlement42,mutual42,invitation44,answer44,resolve42,tenant42,matches42,preference42,interest42,borrower49,review42,canLend29,priced28,deposit28,optionDeal14,refund27,sign27,offer27,labels27,progress27,eligible27,talk27,end27,controlled27,review27,memory27,optionDay14,optionPermit14,loanCalendar42,hasLoanFixtures14,handoff12,loanFee12,loanPermit11,loanChange22,onLoan22,availablePlaces,borrow,buyLoan,lend,loanDestinations,loanTerms,outgoingLoans,returnLoans,reviewLoanOptions};\n"
+      ]
+    },
+    {
+      "van": 21073,
+      "tot": 21073,
+      "regels": [
+        "  let review;\n"
+      ]
+    },
+    {
+      "van": 21079,
+      "tot": 21082,
+      "regels": [
+        "   // Only the employer is abroad. The borrower still has the same\n",
+        "   // scout, other targets, payroll and opportunities for its own bench.\n",
+        "   // There is no domestic partnership, recall right or purchase option.\n",
+        "   const L=module25;\n",
+        "   review??={...L.borrower49(w,t,p,report),depth:d,need,held:reserve,\n",
+        "    heldBids:pledges?.held,heldPay:pledges?.heldPay,delayedPay:pledges?.delayedPay,school:pledges?.school};\n",
+        "   const fit=L.tenant42(w,t,p,{priority:0},bid,review).score;\n"
+      ]
+    },
+    {
+      "van": 24278,
+      "tot": 24278,
+      "regels": [
+        "function overlap49(w,t,p,need,school,loan,ends){\n",
+        " const d=need.depth;\n",
+        " if(!(need.coverPlan?.immediate>0))return 0;\n",
+        " const pending=new Set(),date=d.coverDay42;\n",
+        " function include(o,due){\n",
+        "  if(o.id===p.id||o.year!=null&&o.year!==w.year||o.until<w.day||!(due>=w.day&&due<=date))return;\n",
+        "  const earlier=o.from?module27.employer42(w,o.from)?.roster.find(a=>a.id===o.id):\n",
+        "   module36.registeredPlayer(w,o.owner,o.id);\n",
+        "  if(!earlier||earlier.loan||w.nationalCamp?.end>=date&&module29.awayOnDuty(w,earlier))return;\n",
+        "  // Use the buyer's current estimate, including publicly known bans.\n",
+        "  const seen=report9(w,t,earlier);\n",
+        "  if(!(seen.injuredUntil>date||seen.suspended20>date))pending.add(o.id);\n",
+        " }\n",
+        " for(const o of w.tenders28||[])if(o.buyer===t.id&&!module36.deferred14(w,o.owner))include(o,o.due);\n",
+        " for(const o of w.crossBids42||[])if(o.to===t.id)include(o,o.due);\n",
+        " for(const o of module41.both42(w))if(o.buyer===t.id&&!module36.deferred14(w,o.owner))include(o,o.until);\n",
+        " const count=pending.size+(school?.filter(o=>o.day>=w.day&&o.day<=date).length||0);\n",
+        " if(!count)return 0;\n",
+        " // No penalty for an imagined surplus. At most the current gap\n",
+        " // and the urgency it generated can be lost to concurrent bids.\n",
+        " const plan=need.coverPlan,covered=Math.min(count,plan.immediate);\n",
+        " const together={...need,depth:{...d,pressure:d.pressure-Math.min(covered,Math.max(0,d.pressure))},\n",
+        "  coverPlan:{...plan,immediate:plan.immediate-covered},changes:new WeakMap()};\n",
+        " const loss=recruitScore(t,p,0,need,loan,false,ends)-recruitScore(t,p,0,together,loan,false,ends);\n",
+        " return Math.max(0,loss);\n",
+        "}\n"
+      ]
+    },
+    {
+      "van": 24406,
+      "tot": 24410,
+      "regels": [
+        " // The other bid can fall through. Never book it as an arrival.\n"
+      ]
+    },
+    {
+      "van": 24411,
+      "tot": 24436,
+      "regels": [
+        " if(idle>0&&!future){\n",
+        "  const loss=overlap49(w,t,p,need,school,false,deal.years===1);\n",
+        "  if(loss>0)overlap=Math.max(0,Math.min(sport,loss))*policy.insight*(1-use)*(1-reserve);\n"
+      ]
+    },
+    {
+      "van": 25471,
+      "tot": 25472,
+      "regels": [
+        "return {saleGroup49,optionStarter49,roster42,nextFixtureDay,coverAt,fixtureRisk46,spending44,bidDepth44,entryGap44,combinations44,package44,entryDay43,entryGroup43,registration43,placement42,handover42,spread42,watchCover42,coverPlan42,relief42,preCandidate42,summerRoster42,externalFuture42,resale45,overlap49,strategy42,building42,payment42,stillPossible42,resolveBids42,funding42,initiative42,allocation42,responses42,signal42,known42,observation42,squad42,impact42,minutes42,marginal42,extras29,depth12,opening14,preference9,mandate14,fixtures14,attention14,exposure14,plans14,withFixtureIndex,withViews14,invalidate14,view14,reserve14,report9,matchOffers9,recruitBetweenSeasons,recruitScore,recruitmentNeed};\n"
+      ]
+    }
+  ],
+  "dubbel": [
+    {
+      "van": 18577,
+      "tot": 18583,
+      "regels": [
+        " const interest=module35.recruitScore(buyer,report,fee,need,true)-Math.max(0,place-5)*.4;\n"
+      ]
+    }
+  ],
+  "tussen": [
+    {
+      "van": 18623,
+      "tot": 18624,
+      "regels": [
+        "function service49(w,buyer,report,need,chance,cost,retention,school){\n"
+      ]
+    },
+    {
+      "van": 18626,
+      "tot": 18627,
+      "regels": [
+        " if(share===1||retention>=1)return {idle:0,overlap:0,work:1};\n"
+      ]
+    },
+    {
+      "van": 18630,
+      "tot": 18636,
+      "regels": [
+        " const unused=(1-Math.max(urgent,share))*(1-retention);\n"
+      ]
+    },
+    {
+      "van": 18675,
+      "tot": 18676,
+      "regels": [
+        "   review.future={conviction,uncertainty};\n"
+      ]
+    },
+    {
+      "van": 18698,
+      "tot": 18699,
+      "regels": [
+        " const {idle,overlap,work}=service49(w,buyer,report,need,chance,terms.fee+weekly*52*fraction,retention,review.school);\n"
+      ]
+    }
+  ],
+  "eerste": [
+    {
+      "van": 18626,
+      "tot": 18630,
+      "regels": [
+        " if(share===1||retention>=1)return {idle:0,overlap:0};\n",
+        " const shifts=R.marginal42(buyer,report,need).shifts;\n",
+        " const urgent=Math.min(shifts?.now||0,Math.max(0,5-(d.ready42??need.players.length)));\n"
+      ]
+    },
+    {
+      "van": 18634,
+      "tot": 18649,
+      "regels": [
+        " return {idle,overlap};\n"
+      ]
+    },
+    {
+      "van": 18693,
+      "tot": 18694,
+      "regels": [
+        " const {idle,overlap}=service49(w,buyer,report,need,chance,terms.fee+weekly*52*fraction,retention,review.school);\n"
+      ]
+    },
+    {
+      "van": 18696,
+      "tot": 18697,
+      "regels": [
+        " const value=(Math.max(0,interest-overlap)+pact.priority)*service;\n"
+      ]
+    },
+    {
+      "van": 18714,
+      "tot": 18715,
+      "regels": [
+        " return {score:unfunded?-Infinity:score-(timing?.penalty??0),loss,interest,burden,continuity,opportunity,resources,roomAfter,extra,unfunded,timing,idle,overlap};\n"
+      ]
+    }
+  ]
+}

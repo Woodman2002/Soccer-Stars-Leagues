@@ -1,0 +1,289 @@
+id;club;land;vanaf;tot;loon;spelers;trainer;kas_loon;bron;krediet;toets;tekort;kas_toets;loon_toets;reden;maatregel;type;grond;waarschuwing;failliet;grond_loon
+c82;1. FC Köln;Duitsland;1;10;S5 d172;0;7785;0;jaarafrekening;S6 d0;opening;7785;0;7785;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;;;;;;Doelpremie 7785
+c138;AC Milan;Italië;1;10;S1 d3;158989;9385;-656538;hearing-voor;S1 d0;opening;883386;-883386;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d7;uitgavenbeperking;Openstaand loon € 330.947 · Roodstand € 511.689 · Verwacht kastekort € 1.879.415 · Onvoldoende dekking voor € 842.636;;;Roodstand bij eerste gemiste betaling
+c16;ADO Den Haag;Nederland;1;10;S4 d3;12507;385;-10901;hearing-voor;S4 d0;opening;21714;-21714;0;Zonder extra ontvangsten kan de club de eerste termijn bij de jaarafsluiting niet betalen.;S4 d7;uitgavenbeperking;Openstaand loon € 23.849 · Verwacht kastekort € 86.607 · Onvoldoende dekking voor € 23.849;;;Roodstand bij eerste gemiste betaling
+c3;AZ;Nederland;1;10;;;;;;;;;;;;;;;;;
+c263;Académica;Portugal;1;10;S7 d3;7388;423;-745;hearing-voor;S7 d0;opening;14268;-14268;0;Zonder extra ontvangsten kan de club de eerste termijn bij de jaarafsluiting niet betalen.;S6 d172;toezicht;Roodstand € 14.268 · Verwacht kastekort € 14.268 · Onvoldoende dekking voor € 14.268;;;Roodstand bij eerste gemiste betaling
+c253;Académico Viseu;Portugal;1;9;S8 d93;3091;1116;0;hearing-voor;S8 d105;toezicht;23163;0;23163;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S8 d126;uitgavenbeperking;Openstaand loon € 25.528 · Verwacht kastekort € 349.650 · Onvoldoende dekking voor € 25.528;;9;Kas uitgeput bij eerste gemiste betaling
+c253;Académico Viseu;Portugal;10;10;;;;;;;;;;;;S10 d172;toezicht;Roodstand € 1.492 · Verwacht kastekort € 1.492 · Onvoldoende dekking voor € 1.492;;;
+c2;Ajax;Nederland;1;10;;;;;;;;;;;;;;;;;
+c113;Alavés;Spanje;1;10;S7 d13;11394;2769;0;hearing-voor;S7 d14;toezicht;14163;0;14163;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S7 d14;uitgavenbeperking;Openstaand loon € 14.163 · Verwacht kastekort € 1.194.088 · Onvoldoende dekking voor € 14.163;;;Kas uitgeput bij eerste gemiste betaling
+c20;Almere City;Nederland;1;10;S9 d89;5915;442;0;hearing-voor;S9 d91;toezicht;6357;0;6357;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S9 d91;uitgavenbeperking;Openstaand loon € 6.357 · Verwacht kastekort € 258.077 · Onvoldoende dekking voor € 6.357;;;Kas uitgeput bij eerste gemiste betaling
+c121;Almería;Spanje;1;10;;;;;;;;;;;;;;;;;
+c270;Amarante;Portugal;1;10;S4 d10;1419;77;0;hearing-voor;S4 d14;toezicht;4647;0;4647;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S4 d14;uitgavenbeperking;Openstaand loon € 4.647 · Verwacht kastekort € 173.229 · Onvoldoende dekking voor € 4.647;;;Kas uitgeput bij eerste gemiste betaling
+c201;Amiens;Frankrijk;1;10;S5 d155;4258;808;0;hearing-voor;S5 d161;toezicht;15337;0;15337;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S5 d161;uitgavenbeperking;Openstaand loon € 15.337 · Verwacht kastekort € 57.354 · Onvoldoende dekking voor € 15.337;;;Kas uitgeput bij eerste gemiste betaling
+c206;Anderlecht;België;1;10;;;;;;;;;;;;;;;;;
+c191;Annecy;Frankrijk;1;10;S4 d13;6803;942;0;hearing-voor;S4 d14;toezicht;7745;0;7745;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S4 d14;uitgavenbeperking;Openstaand loon € 7.745 · Verwacht kastekort € 693.240 · Onvoldoende dekking voor € 7.745;;;Kas uitgeput bij eerste gemiste betaling
+c211;Antwerp;België;1;10;;;;;;;;;;;;;;;;;
+c97;Arminia Bielefeld;Duitsland;1;10;;;;;;;;;;;;;;;;;
+c247;Arouca;Portugal;1;10;S4 d99;3720;2769;0;hearing-voor;S4 d119;toezicht;9152;0;9152;Zonder extra ontvangsten kan de club de eerste termijn bij de jaarafsluiting niet betalen.;S4 d119;uitgavenbeperking;Openstaand loon € 9.152 · Verwacht kastekort € 149.675 · Onvoldoende dekking voor € 9.152;;;Kas uitgeput bij eerste gemiste betaling
+c34;Arsenal;Engeland;1;10;;;;;;;;;;;;;;;;;
+c38;Aston Villa;Engeland;1;10;;;;;;;;;;;;;;;;;
+c143;Atalanta;Italië;1;10;;;;;;;;;;;;;;;;;
+c107;Athletic Bilbao;Spanje;1;10;;;;;;;;;;;;;;;;;
+c104;Atlético Madrid;Spanje;1;10;;;;;;;;;;;;;;;;;
+c79;Augsburg;Duitsland;1;10;S5 d3;43630;1308;-293348;hearing-voor;S5 d7;toezicht;359116;-269241;89875;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S5 d7;uitgavenbeperking;Openstaand loon € 89.875 · Roodstand € 269.241 · Verwacht kastekort € 1.718.128 · Onvoldoende dekking voor € 359.116;;;Roodstand bij eerste gemiste betaling
+c183;Auxerre;Frankrijk;1;10;;;;;;;;;;;;;;;;;
+c167;Bari;Italië;1;10;S3 d172;0;2000;-9945;jaarafrekening;S2 d0;opening;15296;-15296;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d172;herstelplan;Roodstand € 15.296 · Verwacht kastekort € 15.296 · Onvoldoende dekking voor € 15.296;;;Doelpremie 2000
+c202;Bastia;Frankrijk;1;10;S8 d172;0;4000;-17880;jaarafrekening;S9 d0;opening;21880;-17880;4000;Zonder extra ontvangsten kan de club de eerste termijn bij de jaarafsluiting niet betalen.;S8 d172;toezicht;Roodstand € 12.880 · Verwacht kastekort € 12.880 · Onvoldoende dekking voor € 12.880;;;Doelpremie 1000, Promotiepremie 3000
+c70;Bayer Leverkusen;Duitsland;1;10;;;;;;;;;;;;;;;;;
+c68;Bayern München;Duitsland;1;10;;;;;;;;;;;;;;;;;
+c219;Beerschot;België;1;10;S1 d3;19144;635;-214172;hearing-voor;S1 d0;opening;227979;-227979;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S1 d7;uitgavenbeperking;Openstaand loon € 39.213 · Roodstand € 196.366 · Verwacht kastekort € 520.141 · Onvoldoende dekking voor € 235.579;;;Roodstand bij eerste gemiste betaling
+c267;Belenenses;Portugal;1;10;S1 d3;6819;231;-86174;hearing-voor;S1 d0;opening;90966;-90966;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S1 d7;uitgavenbeperking;Openstaand loon € 14.100 · Roodstand € 79.366 · Verwacht kastekort € 224.406 · Onvoldoende dekking voor € 93.466;;;Roodstand bij eerste gemiste betaling
+c238;Benfica;Portugal;1;10;;;;;;;;;;;;;;;;;
+c218;Beveren;België;1;10;S8 d159;36899;3000;0;hearing-voor;S8 d161;toezicht;39899;0;39899;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S8 d161;uitgavenbeperking;Openstaand loon € 39.899 · Verwacht kastekort € 57.994 · Onvoldoende dekking voor € 39.899;;;Kas uitgeput bij eerste gemiste betaling
+c271;Boavista;Portugal;1;6;S1 d3;364;19;-44729;hearing-voor;S1 d0;opening;43985;-43985;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S1 d7;uitgavenbeperking;Openstaand loon € 766 · Roodstand € 36.472 · Verwacht kastekort € 100.359 · Onvoldoende dekking voor € 37.238;;6;Roodstand bij eerste gemiste betaling
+c271;Boavista;Portugal;7;10;S10 d10;284;58;0;hearing-voor;S10 d14;toezicht;754;0;754;Eerst de lopende lening aflossen. Samenvoegen is niet toegestaan.;S10 d14;uitgavenbeperking;Openstaand loon € 754 · Verwacht kastekort € 18.044 · Onvoldoende dekking voor € 754;;;Kas uitgeput bij eerste gemiste betaling
+c92;Bochum;Duitsland;1;10;;;;;;;;;;;;;;;;;
+c144;Bologna;Italië;1;10;;;;;;;;;;;;;;;;;
+c194;Bordeaux;Frankrijk;1;10;S4 d152;807;712;0;hearing-voor;S4 d161;toezicht;4898;0;4898;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S5 d172;herstelplan;Roodstand € 12.223 · Verwacht kastekort € 12.223 · Onvoldoende dekking voor € 12.223;;;Kas uitgeput bij eerste gemiste betaling
+c69;Borussia Dortmund;Duitsland;1;10;;;;;;;;;;;;;;;;;
+c78;Borussia Mönchengladbach;Duitsland;1;10;;;;;;;;;;;;;;;;;
+c43;Bournemouth;Engeland;1;10;S1 d3;173097;6827;-973765;hearing-voor;S1 d0;opening;1091086;-1091086;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;;;;;;Roodstand bij eerste gemiste betaling
+c241;Braga;Portugal;1;10;;;;;;;;;;;;;;;;;
+c44;Brentford;Engeland;1;10;;;;;;;;;;;;;;;;;
+c169;Brescia;Italië;1;10;S1 d3;5578;173;-80768;hearing-voor;S1 d0;opening;84705;-84705;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S1 d7;uitgavenbeperking;Openstaand loon € 11.502 · Roodstand € 71.832 · Verwacht kastekort € 113.255 · Onvoldoende dekking voor € 83.334;;;Roodstand bij eerste gemiste betaling
+c178;Brest;Frankrijk;1;10;S1 d3;69905;923;-1310649;hearing-voor;S1 d0;opening;1351283;-1351283;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S1 d7;uitgavenbeperking;Openstaand loon € 141.656 · Roodstand € 935.984 · Verwacht kastekort € 2.649.045 · Onvoldoende dekking voor € 1.077.640;;;Roodstand bij eerste gemiste betaling
+c42;Brighton;Engeland;1;10;;;;;;;;;;;;;;;;;
+c63;Bristol City;Engeland;1;10;;;;;;;;;;;;;;;;;
+c55;Burnley;Engeland;1;10;;;;;;;;;;;;;;;;;
+c203;Caen;Frankrijk;1;10;S5 d7;1891;519;0;hearing-voor;S5 d7;toezicht;2410;0;2410;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S3 d172;toezicht;Roodstand € 18.554 · Verwacht kastekort € 18.554 · Onvoldoende dekking voor € 18.554;;;Kas uitgeput bij eerste gemiste betaling
+c149;Cagliari;Italië;1;10;;;;;;;;;;;;;;;;;
+c168;Carrarese;Italië;1;10;S10 d152;0;2589;0;hearing-voor;S10 d154;toezicht;2589;0;2589;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S10 d154;uitgavenbeperking;Openstaand loon € 2.589 · Verwacht kastekort € 98.133 · Onvoldoende dekking voor € 2.589;;;Kas uitgeput bij eerste gemiste betaling
+c250;Casa Pia;Portugal;1;10;;;;;;;;;;;;;;;;;
+c161;Catanzaro;Italië;1;10;S3 d3;16029;173;-2404;hearing-voor;S3 d0;opening;8499;-8499;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S2 d172;toezicht;Roodstand € 8.499 · Verwacht kastekort € 8.499 · Onvoldoende dekking voor € 8.499;;;Roodstand bij eerste gemiste betaling
+c110;Celta Vigo;Spanje;1;10;S1 d172;1315;3942;0;hearing-voor;S7 d0;opening;229201;-201201;28000;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S7 d7;uitgavenbeperking;Openstaand loon € 200.068 · Roodstand € 73.468 · Verwacht kastekort € 1.273.845 · Onvoldoende dekking voor € 273.536;;;Kas uitgeput bij eerste gemiste betaling
+c215;Cercle Brugge;België;1;10;;;;;;;;;;;;;;;;;
+c163;Cesena;Italië;1;10;S1 d7;0;42;0;hearing-voor;S1 d7;toezicht;42;0;42;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d7;uitgavenbeperking;Openstaand loon € 42 · Verwacht kastekort € 400.368 · Onvoldoende dekking voor € 42;;;Kas uitgeput bij eerste gemiste betaling
+c209;Charleroi;België;1;10;;;;;;;;;;;;;;;;;
+c260;Chaves;Portugal;1;10;S5 d165;2109;77;0;hearing-voor;S5 d168;toezicht;2186;0;2186;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;;;;;;Kas uitgeput bij eerste gemiste betaling
+c37;Chelsea;Engeland;1;10;;;;;;;;;;;;;;;;;
+c198;Clermont;Frankrijk;1;10;S1 d3;16442;423;-111867;hearing-voor;S1 d0;opening;121221;-121221;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d14;uitgavenbeperking;Openstaand loon € 5.217 · Verwacht kastekort € 321.201 · Onvoldoende dekking voor € 5.217;;;Roodstand bij eerste gemiste betaling
+c205;Club Brugge;België;1;10;;;;;;;;;;;;;;;;;
+c141;Como;Italië;1;10;;;;;;;;;;;;;;;;;
+c53;Coventry City;Engeland;1;10;;;;;;;;;;;;;;;;;
+c157;Cremonese;Italië;1;10;;;;;;;;;;;;;;;;;
+c46;Crystal Palace;Engeland;1;10;;;;;;;;;;;;;;;;;
+c131;Cádiz;Spanje;1;10;S6 d79;14933;1154;0;hearing-voor;S6 d84;toezicht;39246;0;39246;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S6 d105;uitgavenbeperking;Openstaand loon € 22.204 · Verwacht kastekort € 593.858 · Onvoldoende dekking voor € 22.204;;10;Kas uitgeput bij eerste gemiste betaling
+c93;Darmstadt;Duitsland;1;10;S1 d3;23703;769;-131545;hearing-voor;S1 d0;opening;147633;-147633;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d7;uitgavenbeperking;Openstaand loon € 48.944 · Roodstand € 113.457 · Verwacht kastekort € 664.060 · Onvoldoende dekking voor € 162.401;;;Roodstand bij eerste gemiste betaling
+c24;De Graafschap;Nederland;1;10;S10 d17;2744;481;0;hearing-voor;;;;;;;S10 d172;toezicht;Roodstand € 7.268 · Verwacht kastekort € 7.268 · Onvoldoende dekking voor € 7.268;;;Kas uitgeput bij eerste gemiste betaling
+c235;Deinze;België;1;8;S1 d3;1379;77;-33984;hearing-voor;S1 d0;opening;33551;-33551;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S1 d7;uitgavenbeperking;Openstaand loon € 2.912 · Roodstand € 32.417 · Verwacht kastekort € 69.068 · Onvoldoende dekking voor € 35.329;;8;Roodstand bij eerste gemiste betaling
+c235;Deinze;België;9;10;;;;;;;;;;;;S9 d172;toezicht;Roodstand € 5.850 · Verwacht kastekort € 5.850 · Onvoldoende dekking voor € 5.850;;;
+c223;Dender;België;1;10;S1 d7;53;384;0;hearing-voor;S1 d7;toezicht;437;0;437;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d7;uitgavenbeperking;Openstaand loon € 437 · Verwacht kastekort € 315.672 · Onvoldoende dekking voor € 437;;;Kas uitgeput bij eerste gemiste betaling
+c64;Derby County;Engeland;1;10;S1 d3;17809;654;-262093;hearing-voor;S1 d0;opening;275102;-275102;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S1 d7;uitgavenbeperking;Openstaand loon € 36.926 · Roodstand € 247.084 · Verwacht kastekort € 673.548 · Onvoldoende dekking voor € 284.010;;;Roodstand bij eerste gemiste betaling
+c196;Dijon;Frankrijk;1;10;S2 d129;6111;692;0;hearing-voor;S2 d133;toezicht;14125;0;14125;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S4 d91;uitgavenbeperking;Openstaand loon € 6.015 · Verwacht kastekort € 226.384 · Onvoldoende dekking voor € 6.015;;;Kas uitgeput bij eerste gemiste betaling
+c193;Dunkerque;Frankrijk;1;10;S5 d103;1922;231;0;hearing-voor;S5 d105;toezicht;2153;0;2153;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S5 d172;toezicht;Roodstand € 19.318 · Verwacht kastekort € 19.318 · Onvoldoende dekking voor € 19.318;;;Kas uitgeput bij eerste gemiste betaling
+c98;Dynamo Dresden;Duitsland;1;10;S5 d172;0;5000;-10007;jaarafrekening;S6 d0;opening;15007;-10007;5000;Zonder extra ontvangsten kan de club de eerste termijn bij de jaarafsluiting niet betalen.;S5 d172;toezicht;Roodstand € 65.007 · Verwacht kastekort € 65.007 · Onvoldoende dekking voor € 65.007;;;Doelpremie 1000, Promotiepremie 4000
+c124;Eibar;Spanje;1;10;S1 d3;29418;2365;-69931;hearing-voor;S1 d0;opening;96511;-96511;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d7;uitgavenbeperking;Openstaand loon € 63.567 · Roodstand € 41.350 · Verwacht kastekort € 337.333 · Onvoldoende dekking voor € 104.917;;;Roodstand bij eerste gemiste betaling
+c74;Eintracht Frankfurt;Duitsland;1;10;S8 d162;57305;3173;0;hearing-voor;S8 d168;toezicht;154947;0;154947;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S8 d168;uitgavenbeperking;Openstaand loon € 154.947 · Verwacht kastekort € 693.124 · Onvoldoende dekking voor € 154.947;;;Kas uitgeput bij eerste gemiste betaling
+c119;Elche;Spanje;1;10;;;;;;;;;;;;;;;;;
+c86;Elversberg;Duitsland;1;10;;;;;;;;;;;;;;;;;
+c162;Empoli;Italië;1;10;S5 d10;1845;154;0;hearing-voor;S5 d14;toezicht;12904;0;12904;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S4 d172;toezicht;Roodstand € 8.282 · Verwacht kastekort € 8.282 · Onvoldoende dekking voor € 8.282;;;Kas uitgeput bij eerste gemiste betaling
+c115;Espanyol;Spanje;1;10;S9 d17;27161;3654;0;hearing-voor;;;;;;;;;;;;Kas uitgeput bij eerste gemiste betaling
+c249;Estoril;Portugal;1;10;S6 d3;45335;1269;-177266;hearing-voor;S6 d7;toezicht;115514;-25559;89955;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S6 d7;uitgavenbeperking;Openstaand loon € 89.955 · Roodstand € 25.559 · Verwacht kastekort € 621.566 · Onvoldoende dekking voor € 115.514;;;Roodstand bij eerste gemiste betaling
+c226;Eupen;België;1;10;S4 d172;0;4000;-67876;jaarafrekening;S5 d0;opening;71876;-67876;4000;Zonder extra ontvangsten kan de club de eerste termijn bij de jaarafsluiting niet betalen.;;;;;;Titelpremie 2000, Promotiepremie 2000
+c45;Everton;Engeland;1;10;;;;;;;;;;;;;;;;;
+c14;Excelsior;Nederland;1;8;S1 d3;14541;596;-227492;hearing-voor;S1 d0;opening;237394;-237394;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S1 d7;uitgavenbeperking;Openstaand loon € 30.274 · Roodstand € 215.590 · Verwacht kastekort € 467.507 · Onvoldoende dekking voor € 245.864;;8;Roodstand bij eerste gemiste betaling
+c14;Excelsior;Nederland;9;10;S10 d149;1825;173;0;hearing-voor;S10 d147;toezicht;366;-366;0;Eerst de lopende lening aflossen. Samenvoegen is niet toegestaan.;S10 d147;herstelplan;Roodstand € 366 · Verwacht kastekort € 2.491 · Onvoldoende dekking voor € 366;;;Kas uitgeput bij eerste gemiste betaling
+c102;FC Barcelona;Spanje;1;10;;;;;;;;;;;;;;;;;
+c27;FC Den Bosch;Nederland;1;10;S1 d3;4431;58;-39250;hearing-voor;S1 d0;opening;41209;-41209;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d7;uitgavenbeperking;Openstaand loon € 8.977 · Roodstand € 35.291 · Verwacht kastekort € 122.516 · Onvoldoende dekking voor € 44.268;;;Roodstand bij eerste gemiste betaling
+c29;FC Dordrecht;Nederland;1;7;S4 d169;11842;193;0;hearing-voor;S5 d0;opening;9671;-6671;3000;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S5 d7;uitgavenbeperking;Openstaand loon € 33.171 · Verwacht kastekort € 577.698 · Onvoldoende dekking voor € 33.171;;7;Kas uitgeput bij eerste gemiste betaling
+c29;FC Dordrecht;Nederland;8;10;S8 d17;0;47;0;hearing-voor;S8 d133;toezicht;167;0;167;Eerst de lopende lening aflossen. Samenvoegen is niet toegestaan.;S8 d133;uitgavenbeperking;Openstaand loon € 167 · Onvoldoende dekking voor € 167;;;Kas uitgeput bij eerste gemiste betaling
+c31;FC Eindhoven;Nederland;1;10;S3 d119;399;77;0;sale-voor;S3 d119;toezicht;476;0;476;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S2 d172;toezicht;Roodstand € 1.367 · Verwacht kastekort € 1.367 · Onvoldoende dekking voor € 1.367;;;Kas uitgeput bij eerste gemiste betaling
+c25;FC Emmen;Nederland;1;9;S4 d3;4263;154;-23221;hearing-voor;S4 d0;opening;39887;-39887;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S3 d172;toezicht;Roodstand € 39.887 · Verwacht kastekort € 39.887 · Onvoldoende dekking voor € 39.887;;9;Roodstand bij eerste gemiste betaling
+c25;FC Emmen;Nederland;10;10;;;;;;;;;;;;;;;;;
+c10;FC Groningen;Nederland;1;10;S6 d13;15585;634;0;hearing-voor;S6 d14;toezicht;16219;0;16219;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S6 d14;uitgavenbeperking;Openstaand loon € 16.219 · Verwacht kastekort € 1.117.451 · Onvoldoende dekking voor € 16.219;;;Kas uitgeput bij eerste gemiste betaling
+c4;FC Twente;Nederland;1;10;;;;;;;;;;;;;;;;;
+c6;FC Utrecht;Nederland;1;10;;;;;;;;;;;;;;;;;
+c19;FC Volendam;Nederland;1;6;S3 d159;3040;307;0;hearing-voor;S3 d161;toezicht;3347;0;3347;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S3 d161;uitgavenbeperking;Openstaand loon € 3.347 · Verwacht kastekort € 101.296 · Onvoldoende dekking voor € 3.347;;6;Kas uitgeput bij eerste gemiste betaling
+c19;FC Volendam;Nederland;7;10;S8 d169;887;193;0;hearing-voor;S10 d147;toezicht;3155;-1000;2155;Eerst de lopende lening aflossen. Samenvoegen is niet toegestaan.;S10 d147;uitgavenbeperking;Openstaand loon € 2.155 · Roodstand € 1.000 · Verwacht kastekort € 38.479 · Onvoldoende dekking voor € 3.155;;;Kas uitgeput bij eerste gemiste betaling
+c242;Famalicão;Portugal;1;10;S1 d3;38553;2154;-1141109;hearing-voor;S1 d0;opening;1178426;-1178426;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S1 d7;uitgavenbeperking;Openstaand loon € 81.414 · Roodstand € 1.101.791 · Verwacht kastekort € 1.296.267 · Onvoldoende dekking voor € 1.183.205;;;Roodstand bij eerste gemiste betaling
+c257;Farense;Portugal;1;10;S4 d3;10055;346;-45552;hearing-voor;S4 d7;toezicht;59307;-38505;20802;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S4 d7;uitgavenbeperking;Openstaand loon € 20.802 · Roodstand € 38.505 · Verwacht kastekort € 333.815 · Onvoldoende dekking voor € 59.307;;;Roodstand bij eerste gemiste betaling
+c266;Feirense;Portugal;1;10;S4 d103;0;123;0;hearing-voor;S4 d105;toezicht;123;0;123;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S4 d105;uitgavenbeperking;Openstaand loon € 123 · Verwacht kastekort € 328.651 · Onvoldoende dekking voor € 123;;;Kas uitgeput bij eerste gemiste betaling
+c262;Felgueiras;Portugal;1;10;S3 d3;2446;365;0;hearing-voor;S2 d0;opening;5052;-5052;0;Zonder extra ontvangsten kan de club de eerste termijn bij de jaarafsluiting niet betalen.;S1 d172;herstelplan;Roodstand € 5.052 · Verwacht kastekort € 5.052 · Onvoldoende dekking voor € 5.052;;;Kas uitgeput bij eerste gemiste betaling
+c1;Feyenoord;Nederland;1;10;;;;;;;;;;;;;;;;;
+c145;Fiorentina;Italië;1;10;;;;;;S9 d0;opening;50178;-50178;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S8 d172;toezicht;Roodstand € 50.178 · Verwacht kastekort € 50.178 · Onvoldoende dekking voor € 50.178;;;
+c99;Fortuna Düsseldorf;Duitsland;1;10;S1 d3;14797;788;-124302;hearing-voor;S1 d0;opening;136492;-136492;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d7;uitgavenbeperking;Openstaand loon € 31.171 · Roodstand € 110.111 · Verwacht kastekort € 519.005 · Onvoldoende dekking voor € 141.282;;;Roodstand bij eerste gemiste betaling
+c11;Fortuna Sittard;Nederland;1;10;S7 d3;3221;865;0;hearing-voor;S7 d7;toezicht;18138;0;18138;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S6 d172;toezicht;Roodstand € 18.499 · Verwacht kastekort € 18.499 · Onvoldoende dekking voor € 18.499;;;Kas uitgeput bij eerste gemiste betaling
+c228;Francs Borains;België;1;10;;;;;;;;;;;;S10 d172;toezicht;Roodstand € 14.009 · Verwacht kastekort € 14.009 · Onvoldoende dekking voor € 14.009;;;
+c73;Freiburg;Duitsland;1;10;S3 d172;0;125000;-2462656;jaarafrekening;S4 d0;opening;2587656;-2462656;125000;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S4 d7;uitgavenbeperking;Openstaand loon € 416.391 · Roodstand € 11.007.499 · Verwacht kastekort € 13.418.594 · Onvoldoende dekking voor € 11.423.890;;;Doelpremie 15000, Titelpremie 55000, Promotiepremie 55000
+c150;Frosinone;Italië;1;10;;;;;;;;;;;;;;;;;
+c49;Fulham;Engeland;1;10;;;;;;;;;;;;;;;;;
+c207;Genk;België;1;10;;;;;;;;;;;;S6 d172;toezicht;Roodstand € 53.695 · Verwacht kastekort € 53.695 · Onvoldoende dekking voor € 53.695;;;
+c147;Genoa;Italië;1;10;S6 d169;11689;3884;0;hearing-voor;;;;;;;;;;;;Kas uitgeput bij eerste gemiste betaling
+c208;Gent;België;1;10;;;;;;;;;;;;;;;;;
+c120;Getafe;Spanje;1;10;S8 d79;16176;3500;0;hearing-voor;S8 d98;toezicht;8978;-8978;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S8 d98;toezicht;Roodstand € 8.978 · Verwacht kastekort € 875.243 · Onvoldoende dekking voor € 8.978;;;Kas uitgeput bij eerste gemiste betaling
+c244;Gil Vicente;Portugal;1;10;S5 d7;11911;2943;0;hearing-voor;S5 d7;toezicht;14854;0;14854;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S5 d7;uitgavenbeperking;Openstaand loon € 14.854 · Verwacht kastekort € 1.249.912 · Onvoldoende dekking voor € 14.854;;;Kas uitgeput bij eerste gemiste betaling
+c117;Girona;Spanje;1;10;;;;;;;;;;;;;;;;;
+c8;Go Ahead Eagles;Nederland;1;10;S5 d132;7675;423;0;hearing-voor;S5 d140;toezicht;1059;0;1059;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S6 d7;uitgavenbeperking;Openstaand loon € 10.457 · Verwacht kastekort € 561.503 · Onvoldoende dekking voor € 10.457;;;Kas uitgeput bij eerste gemiste betaling
+c126;Granada;Spanje;1;10;;;;;;;;;;;;;;;;;
+c199;Grenoble;Frankrijk;1;10;;;;;;;;;;;;;;;;;
+c100;Greuther Fürth;Duitsland;1;9;S1 d3;13568;308;-129227;hearing-voor;S1 d0;opening;137832;-137832;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S1 d42;uitgavenbeperking;Openstaand loon € 441 · Verwacht kastekort € 163.276 · Onvoldoende dekking voor € 441;;9;Roodstand bij eerste gemiste betaling
+c100;Greuther Fürth;Duitsland;10;10;;;;;;;;;;;;;;;;;
+c195;Guingamp;Frankrijk;1;10;;;;;;;;;;;;;;;;;
+c83;Hamburger SV;Duitsland;1;10;S6 d165;13142;1288;0;hearing-voor;S6 d168;toezicht;14430;0;14430;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S6 d168;uitgavenbeperking;Openstaand loon € 14.430 · Verwacht kastekort € 393.364 · Onvoldoende dekking voor € 14.430;;;Kas uitgeput bij eerste gemiste betaling
+c90;Hannover 96;Duitsland;1;10;S8 d169;15694;327;0;hearing-voor;S10 d0;opening;2279;0;2279;Zonder extra ontvangsten kan de club de eerste termijn bij de jaarafsluiting niet betalen.;;;;;;Kas uitgeput bij eerste gemiste betaling
+c232;Heist;België;1;5;S1 d3;2811;77;-32241;hearing-voor;S1 d0;opening;46597;-46597;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S1 d7;uitgavenbeperking;Openstaand loon € 5.705 · Roodstand € 29.886 · Verwacht kastekort € 102.700 · Onvoldoende dekking voor € 35.591;;5;Roodstand bij eerste gemiste betaling
+c232;Heist;België;6;10;S7 d86;334;19;0;hearing-voor;S7 d91;toezicht;2929;-2000;929;Eerst de lopende lening aflossen. Samenvoegen is niet toegestaan.;S7 d91;uitgavenbeperking;Openstaand loon € 929 · Roodstand € 2.000 · Verwacht kastekort € 39.512 · Onvoldoende dekking voor € 2.929;;;Kas uitgeput bij eerste gemiste betaling
+c33;Helmond Sport;Nederland;1;10;;;;;;;;;;;;;;;;;
+c13;Heracles Almelo;Nederland;1;10;;;;;;;;;;;;;;;;;
+c84;Hertha BSC;Duitsland;1;10;;;;;;;;;;;;;;;;;
+c75;Hoffenheim;Duitsland;1;10;;;;;;;;;;;;;;;;;
+c94;Holstein Kiel;Duitsland;1;10;S8 d3;25800;1135;-11573;hearing-voor;S8 d0;opening;29814;-29814;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S7 d172;toezicht;Roodstand € 29.814 · Verwacht kastekort € 29.814 · Onvoldoende dekking voor € 29.814;;;Roodstand bij eerste gemiste betaling
+c134;Huesca;Spanje;1;10;;;;;;;;;;;;;;;;;
+c136;Inter;Italië;1;10;;;;;;;;;;;;;;;;;
+c164;Juve Stabia;Italië;1;10;S3 d172;0;2000;-17909;jaarafrekening;S4 d0;opening;19909;-17909;2000;Zonder extra ontvangsten kan de club de eerste termijn bij de jaarafsluiting niet betalen.;S3 d172;toezicht;Roodstand € 17.909 · Verwacht kastekort € 17.909 · Onvoldoende dekking voor € 17.909;;;Doelpremie 2000
+c139;Juventus;Italië;1;10;;;;;;;;;;;;;;;;;
+c88;Kaiserslautern;Duitsland;1;10;S5 d172;0;52000;-234007;jaarafrekening;S6 d0;opening;286007;-234007;52000;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S6 d7;uitgavenbeperking;Openstaand loon € 143.576 · Roodstand € 80.150 · Verwacht kastekort € 643.261 · Onvoldoende dekking voor € 223.726;;;Doelpremie 6000, Titelpremie 23000, Promotiepremie 23000
+c96;Karlsruher SC;Duitsland;1;10;S3 d83;8547;289;0;hearing-voor;S3 d84;toezicht;8836;0;8836;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S3 d84;uitgavenbeperking;Openstaand loon € 8.836 · Verwacht kastekort € 422.017 · Onvoldoende dekking voor € 8.836;;;Kas uitgeput bij eerste gemiste betaling
+c234;Knokke;België;1;7;S5 d136;215;134;0;hearing-voor;S5 d0;opening;9401;-9401;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S4 d172;toezicht;Roodstand € 9.401 · Verwacht kastekort € 9.401 · Onvoldoende dekking voor € 9.401;;7;Kas uitgeput bij eerste gemiste betaling
+c234;Knokke;België;8;10;S8 d159;628;57;-1137;hearing-voor;S8 d161;toezicht;1822;-1137;685;Eerst de lopende lening aflossen. Samenvoegen is niet toegestaan.;S8 d161;uitgavenbeperking;Openstaand loon € 685 · Roodstand € 1.137 · Verwacht kastekort € 6.711 · Onvoldoende dekking voor € 1.822;;;Roodstand bij eerste gemiste betaling
+c221;Kortrijk;België;1;10;;;;;;;;;;;;;;;;;
+c220;La Louvière;België;1;10;S1 d3;11776;404;-75045;hearing-voor;S1 d0;opening;82317;-82317;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d7;uitgavenbeperking;Openstaand loon € 24.360 · Roodstand € 65.773 · Verwacht kastekort € 339.876 · Onvoldoende dekking voor € 90.133;;;Roodstand bij eerste gemiste betaling
+c123;Las Palmas;Spanje;1;10;;;;;;;;;;;;;;;;;
+c200;Laval;Frankrijk;1;10;S5 d7;187;693;0;hearing-voor;S5 d7;toezicht;880;0;880;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S5 d7;uitgavenbeperking;Openstaand loon € 880 · Verwacht kastekort € 382.152 · Onvoldoende dekking voor € 880;;;Kas uitgeput bij eerste gemiste betaling
+c142;Lazio;Italië;1;10;;;;;;;;;;;;;;;;;
+c188;Le Havre;Frankrijk;1;10;;;;;;;;;;;;;;;;;
+c153;Lecce;Italië;1;10;;;;;;;;;;;;;;;;;
+c48;Leeds United;Engeland;1;10;;;;;;;;;;;;;;;;;
+c128;Leganés;Spanje;1;10;S1 d3;27918;1038;-41947;hearing-voor;S1 d0;opening;61290;-61290;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d7;uitgavenbeperking;Openstaand loon € 57.913 · Roodstand € 20.603 · Verwacht kastekort € 627.792 · Onvoldoende dekking voor € 78.516;;;Roodstand bij eerste gemiste betaling
+c62;Leicester City;Engeland;1;10;;;;;;;;;;;;;;;;;
+c255;Leiria;Portugal;1;10;S1 d3;9670;538;0;hearing-voor;S1 d0;opening;5104;-5104;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d7;uitgavenbeperking;Openstaand loon € 13.229 · Verwacht kastekort € 288.355 · Onvoldoende dekking voor € 13.229;;;Kas uitgeput bij eerste gemiste betaling
+c261;Leixões;Portugal;1;10;;;;;;;;;;;;;;;;;
+c175;Lens;Frankrijk;1;10;S8 d13;38907;2308;0;hearing-voor;S8 d14;toezicht;41215;0;41215;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S8 d14;uitgavenbeperking;Openstaand loon € 41.215 · Verwacht kastekort € 3.147.474 · Onvoldoende dekking voor € 41.215;;;Kas uitgeput bij eerste gemiste betaling
+c118;Levante;Spanje;1;10;;;;;;;;;;;;;;;;;
+c227;Lierse;België;1;10;S7 d3;4129;135;-20788;hearing-voor;S7 d0;opening;22135;-22135;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S6 d172;toezicht;Roodstand € 22.135 · Verwacht kastekort € 22.135 · Onvoldoende dekking voor € 22.135;;;Roodstand bij eerste gemiste betaling
+c174;Lille;Frankrijk;1;10;;;;;;;;;;;;;;;;;
+c36;Liverpool;Engeland;1;10;;;;;;;;;;;;;;;;;
+c229;Lokeren;België;1;9;S5 d13;2471;134;0;hearing-voor;S5 d14;toezicht;2605;0;2605;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S5 d14;uitgavenbeperking;Openstaand loon € 2.605 · Verwacht kastekort € 193.705 · Onvoldoende dekking voor € 2.605;;9;Kas uitgeput bij eerste gemiste betaling
+c229;Lokeren;België;10;10;;;;;;;;;;;;S10 d172;toezicht;Roodstand € 3.354 · Verwacht kastekort € 3.354 · Onvoldoende dekking voor € 3.354;;;
+c222;Lommel;België;1;10;S3 d3;10166;58;-9688;hearing-voor;S3 d0;opening;24759;-24759;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S2 d172;waarschuwing;Roodstand € 24.759 · Verwacht kastekort € 24.759;S2 d172;;Roodstand bij eerste gemiste betaling
+c182;Lorient;Frankrijk;1;10;S7 d136;25236;211;0;hearing-voor;S7 d140;toezicht;11283;-11283;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S7 d140;toezicht;Roodstand € 11.283 · Verwacht kastekort € 575.548 · Onvoldoende dekking voor € 11.283;;;Kas uitgeput bij eerste gemiste betaling
+c173;Lyon;Frankrijk;1;10;;;;;;;;;;;;;;;;;
+c32;MVV Maastricht;Nederland;1;10;S1 d3;2056;77;-24859;hearing-voor;S1 d0;opening;25250;-25250;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S1 d7;uitgavenbeperking;Openstaand loon € 4.171 · Roodstand € 6.468 · Verwacht kastekort € 16.521 · Onvoldoende dekking voor € 10.639;;;Roodstand bij eerste gemiste betaling
+c268;Mafra;Portugal;1;10;S2 d63;0;212;0;sale-voor;S2 d63;toezicht;212;0;212;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S2 d161;uitgavenbeperking;Openstaand loon € 2.217 · Onvoldoende dekking voor € 2.217;;;Kas uitgeput bij eerste gemiste betaling
+c95;Magdeburg;Duitsland;1;10;S5 d7;2881;1134;0;hearing-voor;S2 d0;opening;14354;-14354;0;Zonder extra ontvangsten kan de club de eerste termijn bij de jaarafsluiting niet betalen.;S1 d172;toezicht;Roodstand € 14.354 · Verwacht kastekort € 14.354 · Onvoldoende dekking voor € 14.354;;;Kas uitgeput bij eerste gemiste betaling
+c77;Mainz 05;Duitsland;1;10;;;;;;;;;;;;;;;;;
+c116;Mallorca;Spanje;1;10;;;;;;;;;;;;;;;;;
+c35;Manchester City;Engeland;1;10;;;;;;;;;;;;;;;;;
+c39;Manchester United;Engeland;1;10;;;;;;;;;;;;;;;;;
+c171;Marseille;Frankrijk;1;10;;;;;;;;;;;;;;;;;
+c254;Marítimo;Portugal;1;10;S7 d172;0;1597;0;jaarafrekening;S8 d0;opening;1597;0;1597;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S8 d7;uitgavenbeperking;Openstaand loon € 21.034 · Verwacht kastekort € 511.686 · Onvoldoende dekking voor € 21.034;;;Doelpremie 1597
+c213;Mechelen;België;1;10;;;;;;;;;;;;;;;;;
+c190;Metz;Frankrijk;1;10;;;;;;;;;;;;;;;;;
+c56;Middlesbrough;Engeland;1;10;S7 d112;6312;1250;0;sale-voor;S7 d112;toezicht;7562;0;7562;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S6 d172;toezicht;Roodstand € 54.193 · Verwacht kastekort € 54.193 · Onvoldoende dekking voor € 54.193;;;Kas uitgeput bij eerste gemiste betaling
+c133;Mirandés;Spanje;1;10;S1 d3;21625;654;-310442;hearing-voor;S1 d0;opening;324643;-324643;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S1 d7;uitgavenbeperking;Openstaand loon € 44.558 · Roodstand € 294.241 · Verwacht kastekort € 707.484 · Onvoldoende dekking voor € 338.799;;;Roodstand bij eerste gemiste betaling
+c160;Modena;Italië;1;10;;;;;;;;;;;;;;;;;
+c172;Monaco;Frankrijk;1;10;;;;;;S10 d0;opening;45540;-45540;0;Zonder extra ontvangsten kan de club de eerste termijn bij de jaarafsluiting niet betalen.;;;;;;
+c189;Montpellier;Frankrijk;1;10;;;;;;;;;;;;;;;;;
+c155;Monza;Italië;1;10;;;;;;;;;;;;;;;;;
+c246;Moreirense;Portugal;1;10;S1 d3;25310;1000;-40000;hearing-voor;S1 d0;opening;56633;-56633;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d7;uitgavenbeperking;Openstaand loon € 52.620 · Roodstand € 21.366 · Verwacht kastekort € 617.713 · Onvoldoende dekking voor € 73.986;;;Roodstand bij eerste gemiste betaling
+c127;Málaga;Spanje;1;10;;;;;;;;;;;;;;;;;
+c5;N.E.C.;Nederland;1;10;;;;;;;;;;;;;;;;;
+c17;NAC Breda;Nederland;1;10;S4 d13;5886;442;0;hearing-voor;S4 d14;toezicht;6328;0;6328;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S4 d14;uitgavenbeperking;Openstaand loon € 6.328 · Verwacht kastekort € 430.299 · Onvoldoende dekking voor € 6.328;;;Kas uitgeput bij eerste gemiste betaling
+c251;Nacional;Portugal;1;10;S7 d10;7777;520;0;hearing-voor;S7 d14;toezicht;16625;0;16625;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S2 d172;herstelplan;Roodstand € 302 · Verwacht kastekort € 302 · Onvoldoende dekking voor € 302;;;Kas uitgeput bij eerste gemiste betaling
+c187;Nantes;Frankrijk;1;10;S3 d3;33888;1596;-902133;hearing-voor;S3 d7;toezicht;942712;-871744;70968;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S3 d7;uitgavenbeperking;Openstaand loon € 70.968 · Roodstand € 700.744 · Verwacht kastekort € 1.068.393 · Onvoldoende dekking voor € 771.712;;;Roodstand bij eerste gemiste betaling
+c140;Napoli;Italië;1;10;;;;;;;;;;;;;;;;;
+c41;Newcastle United;Engeland;1;10;;;;;;;;;;;;;;;;;
+c179;Nice;Frankrijk;1;10;;;;;;;;;;;;;;;;;
+c59;Norwich City;Engeland;1;10;S7 d10;12619;885;0;hearing-voor;S7 d14;toezicht;30807;0;30807;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S7 d14;uitgavenbeperking;Openstaand loon € 30.807 · Verwacht kastekort € 1.068.253 · Onvoldoende dekking voor € 30.807;;;Kas uitgeput bij eerste gemiste betaling
+c47;Nottingham Forest;Engeland;1;10;;;;;;;;;;;;;;;;;
+c91;Nürnberg;Duitsland;1;10;S1 d3;27539;1212;-168778;hearing-voor;S1 d0;opening;191723;-191723;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d7;uitgavenbeperking;Openstaand loon € 57.501 · Roodstand € 143.833 · Verwacht kastekort € 662.316 · Onvoldoende dekking voor € 201.334;;;Roodstand bij eerste gemiste betaling
+c217;OH Leuven;België;1;10;S9 d10;3247;442;0;hearing-voor;S9 d14;toezicht;10976;0;10976;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S9 d14;uitgavenbeperking;Openstaand loon € 10.976 · Verwacht kastekort € 436.583 · Onvoldoende dekking voor € 10.976;;;Kas uitgeput bij eerste gemiste betaling
+c269;Oliveirense;Portugal;1;10;S3 d159;0;263;0;hearing-voor;S3 d161;toezicht;263;0;263;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S7 d172;toezicht;Roodstand € 17.910 · Verwacht kastekort € 17.910 · Onvoldoende dekking voor € 17.910;;;Kas uitgeput bij eerste gemiste betaling
+c236;Oostende;België;1;7;S4 d3;608;38;-3224;hearing-voor;S4 d0;opening;2478;-2478;0;Zonder extra ontvangsten kan de club de eerste termijn bij de jaarafsluiting niet betalen.;S3 d172;toezicht;Roodstand € 10.478 · Verwacht kastekort € 10.478 · Onvoldoende dekking voor € 10.478;;7;Roodstand bij eerste gemiste betaling
+c236;Oostende;België;8;10;S9 d3;0;90;0;hearing-voor;S9 d7;toezicht;754;0;754;Eerst de lopende lening aflossen. Samenvoegen is niet toegestaan.;S9 d7;uitgavenbeperking;Openstaand loon € 754 · Verwacht kastekort € 42.490 · Onvoldoende dekking voor € 754;;;Kas uitgeput bij eerste gemiste betaling
+c114;Osasuna;Spanje;1;10;;;;;;;;;;;;;;;;;
+c66;Oxford United;Engeland;1;10;;;;;;;;;;;;;;;;;
+c12;PEC Zwolle;Nederland;1;10;;;;;;S8 d0;opening;76916;-76916;0;Zonder extra ontvangsten kan de club de eerste termijn bij de jaarafsluiting niet betalen.;S7 d172;toezicht;Roodstand € 76.916 · Verwacht kastekort € 76.916 · Onvoldoende dekking voor € 76.916;;;
+c0;PSV;Nederland;1;10;;;;;;;;;;;;S10 d172;toezicht;Roodstand € 163.757 · Verwacht kastekort € 163.757 · Onvoldoende dekking voor € 163.757;;;
+c85;Paderborn;Duitsland;1;10;S7 d13;5367;1461;0;hearing-voor;S7 d14;toezicht;6828;0;6828;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S7 d14;uitgavenbeperking;Openstaand loon € 6.828 · Verwacht kastekort € 1.482.519 · Onvoldoende dekking voor € 6.828;;;Kas uitgeput bij eerste gemiste betaling
+c156;Palermo;Italië;1;10;;;;;;;;;;;;;;;;;
+c181;Paris FC;Frankrijk;1;10;;;;;;;;;;;;;;;;;
+c170;Paris Saint-Germain;Frankrijk;1;10;;;;;;;;;;;;;;;;;
+c151;Parma;Italië;1;10;;;;;;;;;;;;;;;;;
+c225;Patro Eisden;België;1;10;S4 d3;14077;538;-54623;hearing-voor;S4 d7;toezicht;75151;-45920;29231;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S4 d7;uitgavenbeperking;Openstaand loon € 29.231 · Roodstand € 45.920 · Verwacht kastekort € 432.173 · Onvoldoende dekking voor € 75.151;;;Roodstand bij eerste gemiste betaling
+c197;Pau;Frankrijk;1;10;S5 d13;0;940;0;hearing-voor;S10 d0;opening;23285;-19285;4000;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;;;;;;Kas uitgeput bij eerste gemiste betaling
+c265;Paços de Ferreira;Portugal;1;10;;;;;;;;;;;;;;;;;
+c259;Penafiel;Portugal;1;10;S1 d3;12092;558;0;hearing-voor;S1 d0;opening;6616;-6616;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d7;uitgavenbeperking;Openstaand loon € 16.682 · Verwacht kastekort € 250.492 · Onvoldoende dekking voor € 16.682;;;Kas uitgeput bij eerste gemiste betaling
+c159;Pisa;Italië;1;10;;;;;;;;;;;;;;;;;
+c67;Plymouth Argyle;Engeland;1;10;S3 d73;904;250;0;hearing-voor;S3 d77;toezicht;7478;0;7478;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S3 d98;uitgavenbeperking;Openstaand loon € 959 · Verwacht kastekort € 197.842 · Onvoldoende dekking voor € 959;;10;Kas uitgeput bij eerste gemiste betaling
+c264;Portimonense;Portugal;1;10;S7 d3;1525;38;0;hearing-voor;S7 d7;toezicht;5083;0;5083;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S7 d7;uitgavenbeperking;Openstaand loon € 5.083 · Verwacht kastekort € 202.437 · Onvoldoende dekking voor € 5.083;;;Kas uitgeput bij eerste gemiste betaling
+c240;Porto;Portugal;1;10;;;;;;;;;;;;;;;;;
+c61;Portsmouth;Engeland;1;8;S2 d3;26484;904;-118746;hearing-voor;S2 d112;toezicht;12231;0;12231;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S2 d112;uitgavenbeperking;Openstaand loon € 12.231 · Verwacht kastekort € 350.841 · Onvoldoende dekking voor € 12.231;;8;Roodstand bij eerste gemiste betaling
+c61;Portsmouth;Engeland;9;10;S9 d122;0;113;0;hearing-voor;S9 d126;toezicht;242;0;242;Eerst de lopende lening aflossen. Samenvoegen is niet toegestaan.;S9 d126;uitgavenbeperking;Openstaand loon € 242 · Verwacht kastekort € 942 · Onvoldoende dekking voor € 242;;;Kas uitgeput bij eerste gemiste betaling
+c101;Preußen Münster;Duitsland;1;10;S3 d13;5190;769;0;hearing-voor;S3 d14;toezicht;5959;0;5959;Eerst de lopende lening aflossen. Samenvoegen is niet toegestaan.;S3 d14;uitgavenbeperking;Openstaand loon € 5.959 · Verwacht kastekort € 371.462 · Onvoldoende dekking voor € 5.959;;;Kas uitgeput bij eerste gemiste betaling
+c71;RB Leipzig;Duitsland;1;10;;;;;;;;;;;;;;;;;
+c21;RKC Waalwijk;Nederland;1;10;S2 d10;7808;480;0;hearing-voor;S2 d14;toezicht;20217;0;20217;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S2 d14;uitgavenbeperking;Openstaand loon € 20.217 · Verwacht kastekort € 582.916 · Onvoldoende dekking voor € 20.217;;;Kas uitgeput bij eerste gemiste betaling
+c224;RWDM;België;1;10;S2 d17;5;462;0;hearing-voor;S5 d0;opening;11427;-11427;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S4 d172;toezicht;Roodstand € 43.427 · Verwacht kastekort € 43.427 · Onvoldoende dekking voor € 43.427;;;Kas uitgeput bij eerste gemiste betaling
+c122;Racing Santander;Spanje;1;10;;;;;;;;;;;;;;;;;
+c111;Rayo Vallecano;Spanje;1;10;S7 d83;1884;366;0;hearing-voor;S7 d105;toezicht;29753;0;29753;Zonder extra ontvangsten kan de club de eerste termijn bij de jaarafsluiting niet betalen.;S7 d172;toezicht;Roodstand € 10.600 · Verwacht kastekort € 10.600 · Onvoldoende dekking voor € 10.600;;;Kas uitgeput bij eerste gemiste betaling
+c105;Real Betis;Spanje;1;10;;;;;;;;;;;;;;;;;
+c103;Real Madrid;Spanje;1;10;;;;;;;;;;;;;;;;;
+c125;Real Oviedo;Spanje;1;10;;;;;;;;;;;;;;;;;
+c108;Real Sociedad;Spanje;1;10;S10 d17;0;8570;0;hearing-voor;;;;;;;;;;;;Kas uitgeput bij eerste gemiste betaling
+c184;Reims;Frankrijk;1;10;;;;;;;;;;;;;;;;;
+c176;Rennes;Frankrijk;1;10;;;;;;;;;;;;;;;;;
+c248;Rio Ave;Portugal;1;10;S8 d172;3834;308;0;hearing-voor;S7 d0;opening;77453;-77453;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S6 d172;toezicht;Roodstand € 98.453 · Verwacht kastekort € 98.453 · Onvoldoende dekking voor € 98.453;;;Kas uitgeput bij eerste gemiste betaling
+c23;Roda JC Kerkrade;Nederland;1;10;S5 d3;3181;500;0;hearing-voor;S5 d7;toezicht;5766;0;5766;Zonder extra ontvangsten kan de club de eerste termijn bij de jaarafsluiting niet betalen.;S5 d7;uitgavenbeperking;Openstaand loon € 5.766 · Verwacht kastekort € 173.236 · Onvoldoende dekking voor € 5.766;;;Kas uitgeput bij eerste gemiste betaling
+c192;Rodez;Frankrijk;1;10;S6 d17;1796;519;0;hearing-voor;S6 d42;toezicht;5291;0;5291;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S6 d147;uitgavenbeperking;Openstaand loon € 9.048 · Verwacht kastekort € 124.999 · Onvoldoende dekking voor € 9.048;;;Kas uitgeput bij eerste gemiste betaling
+c237;Roeselare;België;1;10;S3 d172;0;688;0;jaarafrekening;S4 d0;opening;688;0;688;Zonder extra ontvangsten kan de club de eerste termijn bij de jaarafsluiting niet betalen.;S3 d172;toezicht;Roodstand € 7.688 · Verwacht kastekort € 7.688 · Onvoldoende dekking voor € 7.688;;;Promotiepremie 688
+c137;Roma;Italië;1;10;;;;;;;;;;;;;;;;;
+c15;SC Cambuur;Nederland;1;10;;;;;;;;;;;;;;;;;
+c185;Saint-Étienne;Frankrijk;1;10;S5 d109;20997;962;0;hearing-voor;S5 d112;toezicht;1385;0;1385;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S5 d168;uitgavenbeperking;Openstaand loon € 40.707 · Verwacht kastekort € 331.097 · Onvoldoende dekking voor € 40.707;;;Kas uitgeput bij eerste gemiste betaling
+c166;Sampdoria;Italië;1;10;S1 d3;12622;423;-262402;hearing-voor;S1 d0;opening;271856;-271856;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S1 d7;uitgavenbeperking;Openstaand loon € 26.090 · Roodstand € 250.948 · Verwacht kastekort € 595.112 · Onvoldoende dekking voor € 277.038;;;Roodstand bij eerste gemiste betaling
+c245;Santa Clara;Portugal;1;10;;;;;;;;;;;;;;;;;
+c152;Sassuolo;Italië;1;10;S1 d17;0;1263;0;hearing-voor;S1 d0;opening;40074;-40074;0;Zonder extra ontvangsten kan de club de eerste termijn bij de jaarafsluiting niet betalen.;;;;;;Kas uitgeput bij eerste gemiste betaling
+c87;Schalke 04;Duitsland;1;10;;;;;;;;;;;;;;;;;
+c231;Seraing;België;1;10;S3 d3;874;115;0;hearing-voor;S3 d0;opening;5123;-5123;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S2 d172;toezicht;Roodstand € 5.123 · Verwacht kastekort € 5.123 · Onvoldoende dekking voor € 5.123;;;Kas uitgeput bij eerste gemiste betaling
+c112;Sevilla;Spanje;1;10;;;;;;;;;;;;;;;;;
+c58;Sheffield United;Engeland;1;10;S6 d3;12088;673;-46049;hearing-voor;S6 d0;opening;98933;-98933;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S5 d172;toezicht;Roodstand € 149.933 · Verwacht kastekort € 149.933 · Onvoldoende dekking voor € 149.933;;;Roodstand bij eerste gemiste betaling
+c210;Sint-Truiden;België;1;10;S8 d159;11404;1307;0;hearing-voor;S8 d161;toezicht;12711;0;12711;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S8 d172;toezicht;Roodstand € 180.553 · Verwacht kastekort € 180.553 · Onvoldoende dekking voor € 180.553;;;Kas uitgeput bij eerste gemiste betaling
+c54;Southampton;Engeland;1;10;;;;;;;;;;;;;;;;;
+c9;Sparta Rotterdam;Nederland;1;10;S8 d13;7887;539;0;hearing-voor;S8 d14;toezicht;8426;0;8426;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S8 d14;uitgavenbeperking;Openstaand loon € 8.426 · Verwacht kastekort € 582.972 · Onvoldoende dekking voor € 8.426;;;Kas uitgeput bij eerste gemiste betaling
+c165;Spezia;Italië;1;10;S3 d142;4195;1347;0;hearing-voor;S3 d154;toezicht;10414;0;10414;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S4 d7;uitgavenbeperking;Openstaand loon € 1.894 · Verwacht kastekort € 232.990 · Onvoldoende dekking voor € 1.894;;;Kas uitgeput bij eerste gemiste betaling
+c239;Sporting CP;Portugal;1;10;;;;;;;;;;;;;;;;;
+c129;Sporting Gijón;Spanje;1;10;;;;;;;;;;;;;;;;;
+c89;St. Pauli;Duitsland;1;10;;;;;;;;;;;;;;;;;
+c212;Standard;België;1;10;;;;;;;;;;;;;;;;;
+c60;Stoke City;Engeland;1;10;;;;;;S4 d0;opening;23375;-23375;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S3 d172;herstelplan;Roodstand € 102.375 · Verwacht kastekort € 102.375 · Onvoldoende dekking voor € 102.375;;;
+c177;Strasbourg;Frankrijk;1;10;;;;;;;;;;;;;;;;;
+c52;Sunderland;Engeland;1;10;;;;;;;;;;;;;;;;;
+c30;TOP Oss;Nederland;1;10;S2 d3;3538;192;0;hearing-voor;S2 d7;toezicht;5296;0;5296;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S2 d7;uitgavenbeperking;Openstaand loon € 5.296 · Verwacht kastekort € 102.842 · Onvoldoende dekking voor € 5.296;;;Kas uitgeput bij eerste gemiste betaling
+c18;Telstar;Nederland;1;10;S5 d3;18140;962;0;hearing-voor;S5 d7;toezicht;31607;0;31607;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S5 d7;uitgavenbeperking;Openstaand loon € 31.607 · Verwacht kastekort € 453.090 · Onvoldoende dekking voor € 31.607;;;Kas uitgeput bij eerste gemiste betaling
+c132;Tenerife;Spanje;1;10;;;;;;;;;;;;;;;;;
+c252;Tondela;Portugal;1;10;S8 d172;0;1712;0;jaarafrekening;S9 d0;opening;1712;0;1712;Zonder extra ontvangsten kan de club de eerste termijn bij de jaarafsluiting niet betalen.;S5 d172;toezicht;Roodstand € 3.545 · Verwacht kastekort € 3.545 · Onvoldoende dekking voor € 3.545;;;Doelpremie 1712
+c146;Torino;Italië;1;10;S8 d76;25704;3808;0;hearing-voor;S8 d77;toezicht;29512;0;29512;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S8 d77;uitgavenbeperking;Openstaand loon € 29.512 · Verwacht kastekort € 1.544.156 · Onvoldoende dekking voor € 29.512;;;Kas uitgeput bij eerste gemiste betaling
+c256;Torreense;Portugal;1;10;S2 d13;1157;673;0;hearing-voor;S2 d14;toezicht;1830;0;1830;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d172;toezicht;Roodstand € 3.542 · Verwacht kastekort € 3.542 · Onvoldoende dekking voor € 3.542;;;Kas uitgeput bij eerste gemiste betaling
+c40;Tottenham;Engeland;1;10;;;;;;;;;;;;;;;;;
+c180;Toulouse;Frankrijk;1;10;;;;;;;;;;;;;;;;;
+c186;Troyes;Frankrijk;1;10;S7 d172;0;14000;-947540;jaarafrekening;S8 d0;opening;961540;-947540;14000;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S8 d7;uitgavenbeperking;Openstaand loon € 139.269 · Roodstand € 363.661 · Verwacht kastekort € 1.809.235 · Onvoldoende dekking voor € 502.930;;;Doelpremie 2000, Titelpremie 6000, Promotiepremie 6000
+c233;Tubize;België;1;10;S2 d76;649;58;0;hearing-voor;S2 d77;toezicht;707;0;707;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S2 d105;uitgavenbeperking;Openstaand loon € 932 · Verwacht kastekort € 45.599 · Onvoldoende dekking voor € 932;;;Kas uitgeput bij eerste gemiste betaling
+c148;Udinese;Italië;1;10;S1 d3;44252;2577;-112232;hearing-voor;S1 d0;opening;149034;-149034;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d7;uitgavenbeperking;Openstaand loon € 92.489 · Roodstand € 55.430 · Verwacht kastekort € 675.386 · Onvoldoende dekking voor € 147.919;;;Roodstand bij eerste gemiste betaling
+c81;Union Berlin;Duitsland;1;10;;;;;;;;;;;;;;;;;
+c204;Union SG;België;1;10;S1 d172;0;85000;-175980;jaarafrekening;S2 d0;opening;260980;-175980;85000;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d172;toezicht;Roodstand € 53.980 · Verwacht kastekort € 53.980 · Onvoldoende dekking voor € 53.980;;;Doelpremie 22000, Europapremie 63000
+c28;VVV-Venlo;Nederland;1;10;S6 d83;5339;173;0;hearing-voor;S6 d84;toezicht;5512;0;5512;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S6 d98;uitgavenbeperking;Openstaand loon € 7.186 · Verwacht kastekort € 272.537 · Onvoldoende dekking voor € 7.186;;10;Kas uitgeput bij eerste gemiste betaling
+c109;Valencia;Spanje;1;10;;;;;;;;;;;;;;;;;
+c130;Valladolid;Spanje;1;10;S3 d3;9723;1346;0;hearing-voor;S3 d7;toezicht;35516;0;35516;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S3 d7;uitgavenbeperking;Openstaand loon € 35.516 · Verwacht kastekort € 1.357.966 · Onvoldoende dekking voor € 35.516;;;Kas uitgeput bij eerste gemiste betaling
+c154;Venezia;Italië;1;10;;;;;;;;;;;;;;;;;
+c158;Verona;Italië;1;10;;;;;;;;;;;;;;;;;
+c72;VfB Stuttgart;Duitsland;1;10;;;;;;;;;;;;;;;;;
+c106;Villarreal;Spanje;1;10;S1 d3;133929;9327;-201717;hearing-voor;S1 d0;opening;313498;-313498;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d7;uitgavenbeperking;Openstaand loon € 277.679 · Roodstand € 64.901 · Verwacht kastekort € 1.203.330 · Onvoldoende dekking voor € 342.580;;;Roodstand bij eerste gemiste betaling
+c230;Virton;België;1;4;S3 d3;5293;77;-22001;hearing-voor;S3 d0;opening;22708;-22708;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S2 d172;toezicht;Roodstand € 22.708 · Verwacht kastekort € 22.708 · Onvoldoende dekking voor € 22.708;;4;Roodstand bij eerste gemiste betaling
+c230;Virton;België;5;10;S10 d109;1408;116;0;hearing-voor;S6 d0;opening;120;-120;0;Eerst de lopende lening aflossen. Samenvoegen is niet toegestaan.;S5 d172;toezicht;Roodstand € 120 · Verwacht kastekort € 120 · Onvoldoende dekking voor € 120;;;Kas uitgeput bij eerste gemiste betaling
+c26;Vitesse;Nederland;1;5;S3 d119;4007;153;-1434;hearing-voor;S3 d119;toezicht;5594;-1434;4160;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d172;herstelplan;Roodstand € 5.495 · Verwacht kastekort € 5.495 · Onvoldoende dekking voor € 5.495;;5;Roodstand bij eerste gemiste betaling
+c26;Vitesse;Nederland;6;10;S8 d139;0;59;0;hearing-voor;S8 d0;opening;1287;-1287;0;Eerst de lopende lening aflossen. Samenvoegen is niet toegestaan.;S7 d172;toezicht;Roodstand € 1.287 · Verwacht kastekort € 1.287 · Onvoldoende dekking voor € 1.287;;;Kas uitgeput bij eerste gemiste betaling
+c243;Vitória SC;Portugal;1;10;S7 d172;11399;904;0;hearing-voor;S8 d0;opening;188753;-176753;12000;Zonder extra ontvangsten kan de club de eerste termijn bij de jaarafsluiting niet betalen.;S8 d14;uitgavenbeperking;Openstaand loon € 16.832 · Verwacht kastekort € 410.402 · Onvoldoende dekking voor € 16.832;;;Kas uitgeput bij eerste gemiste betaling
+c258;Vizela;Portugal;1;10;S5 d172;0;3081;-18000;jaarafrekening;S6 d0;opening;21081;-18000;3081;Zonder extra ontvangsten kan de club de eerste termijn bij de jaarafsluiting niet betalen.;;;;;;Promotiepremie 3081
+c65;Watford;Engeland;1;10;;;;;;S5 d0;opening;66396;-66396;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S4 d172;toezicht;Roodstand € 110.396 · Verwacht kastekort € 110.396 · Onvoldoende dekking voor € 110.396;;;
+c76;Werder Bremen;Duitsland;1;10;;;;;;;;;;;;;;;;;
+c57;West Brom;Engeland;1;10;S5 d172;0;1000;-45889;jaarafrekening;S6 d0;opening;46889;-45889;1000;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S5 d172;toezicht;Roodstand € 45.889 · Verwacht kastekort € 45.889 · Onvoldoende dekking voor € 45.889;;;Doelpremie 1000
+c50;West Ham;Engeland;1;10;S1 d3;14841;2154;0;hearing-voor;S1 d7;toezicht;38033;0;38033;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d7;uitgavenbeperking;Openstaand loon € 38.033 · Verwacht kastekort € 1.512.221 · Onvoldoende dekking voor € 38.033;;;Kas uitgeput bij eerste gemiste betaling
+c214;Westerlo;België;1;10;S7 d10;0;1483;0;hearing-voor;S7 d0;opening;25254;-25254;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S7 d14;uitgavenbeperking;Openstaand loon € 8.253 · Verwacht kastekort € 182.390 · Onvoldoende dekking voor € 8.253;;;Kas uitgeput bij eerste gemiste betaling
+c22;Willem II;Nederland;1;6;S1 d3;6961;423;-13773;hearing-voor;S1 d0;opening;18977;-18977;0;Zonder extra ontvangsten kan de club de eerste termijn bij de jaarafsluiting niet betalen.;S3 d42;uitgavenbeperking;Openstaand loon € 658 · Verwacht kastekort € 216.732 · Onvoldoende dekking voor € 658;;6;Roodstand bij eerste gemiste betaling
+c22;Willem II;Nederland;7;10;S10 d126;0;36;0;hearing-voor;S10 d126;toezicht;36;0;36;Eerst de lopende lening aflossen. Samenvoegen is niet toegestaan.;S10 d126;uitgavenbeperking;Openstaand loon € 36 · Verwacht kastekort € 41.112 · Onvoldoende dekking voor € 36;;;Kas uitgeput bij eerste gemiste betaling
+c80;Wolfsburg;Duitsland;1;10;;;;;;;;;;;;;;;;;
+c51;Wolves;Engeland;1;10;;;;;;;;;;;;;;;;;
+c135;Zaragoza;Spanje;1;10;S2 d96;5816;538;0;hearing-voor;S2 d112;toezicht;17034;0;17034;Zonder extra ontvangsten kan de club de eerste termijn bij de jaarafsluiting niet betalen.;S2 d172;toezicht;Roodstand € 69.244 · Verwacht kastekort € 69.244 · Onvoldoende dekking voor € 69.244;;;Kas uitgeput bij eerste gemiste betaling
+c216;Zulte Waregem;België;1;10;S10 d159;34169;1231;0;hearing-voor;S10 d161;toezicht;35400;0;35400;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S10 d161;uitgavenbeperking;Openstaand loon € 35.400 · Verwacht kastekort € 313.503 · Onvoldoende dekking voor € 35.400;;;Kas uitgeput bij eerste gemiste betaling
+c7;sc Heerenveen;Nederland;1;10;S3 d33;195;2250;0;hearing-voor;S3 d35;toezicht;8445;-6000;2445;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;;;;;;Kas uitgeput bij eerste gemiste betaling

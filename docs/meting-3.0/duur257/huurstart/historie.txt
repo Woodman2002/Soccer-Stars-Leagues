@@ -1,0 +1,10 @@
+Failliet 22 geen deelname 28 beide 20
+Kleiner dan vijf bij opening 28 verbod bij opening 26 verbod d17 25
+Failliet met deelname [('9', 'Oostende', '5'), ('9', 'Mafra', '1')]
+('7', 'c125') Real Oviedo fit 3 → 2 bank 0 uitspraak refuse ['0', 'Huur', 'pgsozk2-3', 'c210', '125000']
+('7', 'c29') FC Dordrecht fit 2 → 1 bank 0 uitspraak bankrupt ['1', 'Huur', 'p17rr84e-7', 'c252', '43000']
+('8', 'c101') Preußen Münster fit 4 → 2 bank 0 uitspraak refuse ['3', 'Huur', 'p1bq2ojc-0', 'c248', '84000'] ['15', 'Huur', 'p1g71npr-4', 'extISR', '0']
+('8', 'c270') Amarante fit 4 → 3 bank 0 uitspraak refuse ['4', 'Transfer', 'p19lt99o-6', 'c157', '123000']
+('9', 'c242') Famalicão fit 4 → 2 bank 0 uitspraak bankrupt ['0', 'Huur', 'p1s9owcr-1', 'c10', '47000'] ['9', 'Huur', 'pwas89u-7', 'extFIN', '17000']
+Aantal 7
+Schuld bij opening is apart van loonachterstand [('8', 'Brest', '43000')]

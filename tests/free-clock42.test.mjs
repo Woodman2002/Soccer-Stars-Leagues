@@ -7,10 +7,10 @@ const {core_random:X,world_career:C,world_deals:D,world_market:M,world_prices:P,
 const sample=freeWorld(C,23901);
 const delayed=[
  // These three offers used to get a different answer via "Vandaag".
- ['p38ri6n-0',[],53,2.221,30],
- ['p8nbnxy-2',['c1'],52,2.394,22],
+ ['p38ri6n-0',[],53,2.228,30],
+ ['p8nbnxy-2',['c1'],52,2.393,23],
  // Two live leads increase Barnes’ negotiating position, including his interest in salary.
- ['p127x62s-3',['c1','c2'],53,1.027,14],
+ ['p127x62s-3',['c1','c2'],53,1.023,14],
 ];
 const roles=['trainer','eigenaar','naast werkgever'];
 function control(w,t,mode){
@@ -129,7 +129,7 @@ test('Een eigen contact, verlopen of niet-bestaande interesse en een dubbele vol
    desk.watchlist=[{id:p.id}];
    const o=submit(desk,p.id,deal,true);
    assert.equal(o.due,51);assert.equal(w.moves,1);
-   assert.deepEqual(signed(w,t,p.id),[51,2.066,29,3,0]);
+   assert.deepEqual(signed(w,t,p.id),[51,2.063,29,3,0]);
   }
  }
 });

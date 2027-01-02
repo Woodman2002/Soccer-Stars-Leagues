@@ -1,0 +1,314 @@
+﻿plan;jaar;dag;duel;tegen;id;speler;niveau;basis;minuten
+behoud;2;27;f743;Elversberg;p1xmvs2p-0;Gio Martinez;98;1;90
+behoud;2;27;f743;Elversberg;p1yqu6ul-4;Cody Rodriguez;90;1;90
+behoud;2;27;f743;Elversberg;p1x2wkor-2;Leon Hartmann;97;1;90
+behoud;2;27;f743;Elversberg;p1xcw6dq-1;Filip Matić;94;1;90
+behoud;2;27;f743;Elversberg;p1wswyzs-3;Vanja Božič;96;1;90
+behoud;2;27;f743;Elversberg;p1veyyix-8;Matthias Pichler;84;0;0
+behoud;2;27;f743;Elversberg;p4lzyqp-3;Rúben Oliveira;67;0;0
+behoud;2;27;f743;Elversberg;p55z64n-5;Nicolai Nielsen;63;0;0
+behoud;2;34;f747;Werder Bremen;p1xmvs2p-0;Gio Martinez;98;1;90
+behoud;2;34;f747;Werder Bremen;p1yqu6ul-4;Cody Rodriguez;90;1;73.81875
+behoud;2;34;f747;Werder Bremen;p1x2wkor-2;Leon Hartmann;97;1;90
+behoud;2;34;f747;Werder Bremen;p1xcw6dq-1;Filip Matić;94;1;90
+behoud;2;34;f747;Werder Bremen;p1wswyzs-3;Vanja Božič;96;1;90
+behoud;2;34;f747;Werder Bremen;p1veyyix-8;Matthias Pichler;84;0;16.18125
+behoud;2;34;f747;Werder Bremen;p4lzyqp-3;Rúben Oliveira;67;0;0
+behoud;2;34;f747;Werder Bremen;p55z64n-5;Nicolai Nielsen;63;0;0
+behoud;2;46;f750;1. FC Köln;p1xmvs2p-0;Gio Martinez;98;1;90
+behoud;2;46;f750;1. FC Köln;p1yqu6ul-4;Cody Rodriguez;90;1;88.41875
+behoud;2;46;f750;1. FC Köln;p1x2wkor-2;Leon Hartmann;97;1;90
+behoud;2;46;f750;1. FC Köln;p1xcw6dq-1;Filip Matić;94;1;90
+behoud;2;46;f750;1. FC Köln;p1wswyzs-3;Vanja Božič;96;1;90
+behoud;2;46;f750;1. FC Köln;p1veyyix-8;Matthias Pichler;84;0;1.58125
+behoud;2;46;f750;1. FC Köln;p4lzyqp-3;Rúben Oliveira;67;0;0
+behoud;2;46;f750;1. FC Köln;p55z64n-5;Nicolai Nielsen;63;0;0
+behoud;2;51;f2013;Hannover 96;p1xmvs2p-0;Gio Martinez;98;1;90
+behoud;2;51;f2013;Hannover 96;p1yqu6ul-4;Cody Rodriguez;90;1;90
+behoud;2;51;f2013;Hannover 96;p1x2wkor-2;Leon Hartmann;97;1;90
+behoud;2;51;f2013;Hannover 96;p1xcw6dq-1;Filip Matić;94;1;90
+behoud;2;51;f2013;Hannover 96;p1wswyzs-3;Vanja Božič;96;1;90
+behoud;2;51;f2013;Hannover 96;p1veyyix-8;Matthias Pichler;84;0;0
+behoud;2;51;f2013;Hannover 96;p4lzyqp-3;Rúben Oliveira;67;0;0
+behoud;2;51;f2013;Hannover 96;p55z64n-5;Nicolai Nielsen;63;0;0
+behoud;2;55;f753;Union Berlin;p1xmvs2p-0;Gio Martinez;98;1;90
+behoud;2;55;f753;Union Berlin;p1yqu6ul-4;Cody Rodriguez;90;1;90
+behoud;2;55;f753;Union Berlin;p1x2wkor-2;Leon Hartmann;97;1;90
+behoud;2;55;f753;Union Berlin;p1xcw6dq-1;Filip Matić;94;1;90
+behoud;2;55;f753;Union Berlin;p1wswyzs-3;Vanja Božič;96;1;90
+behoud;2;55;f753;Union Berlin;p1veyyix-8;Matthias Pichler;84;0;0
+behoud;2;55;f753;Union Berlin;p14ttd8j-1;Paul Müller;75;0;0
+behoud;2;55;f753;Union Berlin;p4lzyqp-3;Rúben Oliveira;67;0;0
+behoud;2;55;f753;Union Berlin;p55z64n-5;Nicolai Nielsen;63;0;0
+behoud;2;62;f756;Borussia Mönchengladbach;p1xmvs2p-0;Gio Martinez;98;1;90
+behoud;2;62;f756;Borussia Mönchengladbach;p1yqu6ul-4;Cody Rodriguez;90;1;90
+behoud;2;62;f756;Borussia Mönchengladbach;p1x2wkor-2;Leon Hartmann;97;1;90
+behoud;2;62;f756;Borussia Mönchengladbach;p1xcw6dq-1;Filip Matić;94;1;90
+behoud;2;62;f756;Borussia Mönchengladbach;p1wswyzs-3;Vanja Božič;96;1;90
+behoud;2;62;f756;Borussia Mönchengladbach;p1veyyix-8;Matthias Pichler;84;0;0
+behoud;2;62;f756;Borussia Mönchengladbach;p14ttd8j-1;Paul Müller;75;0;0
+behoud;2;62;f756;Borussia Mönchengladbach;p4lzyqp-3;Rúben Oliveira;67;0;0
+behoud;2;62;f756;Borussia Mönchengladbach;p55z64n-5;Nicolai Nielsen;63;0;0
+behoud;2;75;f761;Hertha BSC;p1xmvs2p-0;Gio Martinez;98;1;90
+behoud;2;75;f761;Hertha BSC;p1yqu6ul-4;Cody Rodriguez;90;1;90
+behoud;2;75;f761;Hertha BSC;p1x2wkor-2;Leon Hartmann;97;1;90
+behoud;2;75;f761;Hertha BSC;p1xcw6dq-1;Filip Matić;94;1;90
+behoud;2;75;f761;Hertha BSC;p1wswyzs-3;Vanja Božič;96;1;90
+behoud;2;75;f761;Hertha BSC;p1veyyix-8;Matthias Pichler;84;0;0
+behoud;2;75;f761;Hertha BSC;p14ttd8j-1;Paul Müller;75;0;0
+behoud;2;75;f761;Hertha BSC;p4lzyqp-3;Rúben Oliveira;67;0;0
+behoud;2;75;f761;Hertha BSC;p55z64n-5;Nicolai Nielsen;63;0;0
+behoud;2;79;f2120;Hoffenheim;p1xmvs2p-0;Gio Martinez;98;1;90
+behoud;2;79;f2120;Hoffenheim;p1yqu6ul-4;Cody Rodriguez;90;1;90
+behoud;2;79;f2120;Hoffenheim;p1x2wkor-2;Leon Hartmann;97;1;90
+behoud;2;79;f2120;Hoffenheim;p1xcw6dq-1;Filip Matić;94;1;90
+behoud;2;79;f2120;Hoffenheim;p1wswyzs-3;Vanja Božič;96;1;90
+behoud;2;79;f2120;Hoffenheim;p1veyyix-8;Matthias Pichler;84;0;0
+behoud;2;79;f2120;Hoffenheim;p14ttd8j-1;Paul Müller;75;0;0
+behoud;2;79;f2120;Hoffenheim;p4lzyqp-3;Rúben Oliveira;67;0;0
+behoud;2;79;f2120;Hoffenheim;p55z64n-5;Nicolai Nielsen;63;0;0
+behoud;2;83;f766;Hoffenheim;p1xmvs2p-0;Gio Martinez;98;1;90
+behoud;2;83;f766;Hoffenheim;p1yqu6ul-4;Cody Rodriguez;90;1;90
+behoud;2;83;f766;Hoffenheim;p1x2wkor-2;Leon Hartmann;97;1;90
+behoud;2;83;f766;Hoffenheim;p1xcw6dq-1;Filip Matić;94;1;90
+behoud;2;83;f766;Hoffenheim;p1wswyzs-3;Vanja Božič;96;1;90
+behoud;2;83;f766;Hoffenheim;p1veyyix-8;Matthias Pichler;84;0;0
+behoud;2;83;f766;Hoffenheim;p14ttd8j-1;Paul Müller;75;0;0
+behoud;2;83;f766;Hoffenheim;p4lzyqp-3;Rúben Oliveira;67;0;0
+behoud;2;83;f766;Hoffenheim;p55z64n-5;Nicolai Nielsen;63;0;0
+behoud;2;90;f771;Werder Bremen;p1xmvs2p-0;Gio Martinez;98;1;90
+behoud;2;90;f771;Werder Bremen;p1yqu6ul-4;Cody Rodriguez;90;1;90
+behoud;2;90;f771;Werder Bremen;p1x2wkor-2;Leon Hartmann;97;1;90
+behoud;2;90;f771;Werder Bremen;p1xcw6dq-1;Filip Matić;94;1;90
+behoud;2;90;f771;Werder Bremen;p1wswyzs-3;Vanja Božič;96;1;90
+behoud;2;90;f771;Werder Bremen;p1veyyix-8;Matthias Pichler;84;0;0
+behoud;2;90;f771;Werder Bremen;p14ttd8j-1;Paul Müller;75;0;0
+behoud;2;90;f771;Werder Bremen;p4lzyqp-3;Rúben Oliveira;67;0;0
+behoud;2;90;f771;Werder Bremen;p55z64n-5;Nicolai Nielsen;63;0;0
+behoud;2;96;f774;1. FC Köln;p1xmvs2p-0;Gio Martinez;98;1;90
+behoud;2;96;f774;1. FC Köln;p1yqu6ul-4;Cody Rodriguez;90;1;90
+behoud;2;96;f774;1. FC Köln;p1x2wkor-2;Leon Hartmann;97;1;90
+behoud;2;96;f774;1. FC Köln;p1xcw6dq-1;Filip Matić;94;1;90
+behoud;2;96;f774;1. FC Köln;p1wswyzs-3;Vanja Božič;96;1;90
+behoud;2;96;f774;1. FC Köln;p14ttd8j-1;Paul Müller;75;0;0
+behoud;2;96;f774;1. FC Köln;p4lzyqp-3;Rúben Oliveira;67;0;0
+behoud;2;96;f774;1. FC Köln;p55z64n-5;Nicolai Nielsen;63;0;0
+behoud;2;107;f2171;Kaiserslautern;p1xmvs2p-0;Gio Martinez;98;1;90
+behoud;2;107;f2171;Kaiserslautern;p1yqu6ul-4;Cody Rodriguez;90;1;90
+behoud;2;107;f2171;Kaiserslautern;p1x2wkor-2;Leon Hartmann;97;1;90
+behoud;2;107;f2171;Kaiserslautern;p1xcw6dq-1;Filip Matić;94;1;90
+behoud;2;107;f2171;Kaiserslautern;p1wswyzs-3;Vanja Božič;96;1;90
+behoud;2;107;f2171;Kaiserslautern;p1veyyix-8;Matthias Pichler;84;0;0
+behoud;2;107;f2171;Kaiserslautern;p14ttd8j-1;Paul Müller;75;0;0
+behoud;2;107;f2171;Kaiserslautern;p4lzyqp-3;Rúben Oliveira;67;0;0
+behoud;2;107;f2171;Kaiserslautern;p55z64n-5;Nicolai Nielsen;63;0;0
+behoud;2;111;f777;Union Berlin;p1xmvs2p-0;Gio Martinez;98;1;90
+behoud;2;111;f777;Union Berlin;p1yqu6ul-4;Cody Rodriguez;90;1;90
+behoud;2;111;f777;Union Berlin;p1x2wkor-2;Leon Hartmann;97;1;90
+behoud;2;111;f777;Union Berlin;p1xcw6dq-1;Filip Matić;94;1;90
+behoud;2;111;f777;Union Berlin;p1wswyzs-3;Vanja Božič;96;1;90
+behoud;2;111;f777;Union Berlin;p1veyyix-8;Matthias Pichler;84;0;0
+behoud;2;111;f777;Union Berlin;p14ttd8j-1;Paul Müller;75;0;0
+behoud;2;111;f777;Union Berlin;p4lzyqp-3;Rúben Oliveira;67;0;0
+behoud;2;111;f777;Union Berlin;p55z64n-5;Nicolai Nielsen;63;0;0
+behoud;2;118;f780;Borussia Mönchengladbach;p1xmvs2p-0;Gio Martinez;98;1;90
+behoud;2;118;f780;Borussia Mönchengladbach;p1yqu6ul-4;Cody Rodriguez;90;1;90
+behoud;2;118;f780;Borussia Mönchengladbach;p1x2wkor-2;Leon Hartmann;97;1;90
+behoud;2;118;f780;Borussia Mönchengladbach;p1xcw6dq-1;Filip Matić;94;1;90
+behoud;2;118;f780;Borussia Mönchengladbach;p1wswyzs-3;Vanja Božič;96;1;90
+behoud;2;118;f780;Borussia Mönchengladbach;p1veyyix-8;Matthias Pichler;84;0;0
+behoud;2;118;f780;Borussia Mönchengladbach;p14ttd8j-1;Paul Müller;75;0;0
+behoud;2;118;f780;Borussia Mönchengladbach;p4lzyqp-3;Rúben Oliveira;67;0;0
+behoud;2;118;f780;Borussia Mönchengladbach;p55z64n-5;Nicolai Nielsen;63;0;0
+behoud;2;132;f785;Hertha BSC;p1xmvs2p-0;Gio Martinez;98;1;90
+behoud;2;132;f785;Hertha BSC;p1yqu6ul-4;Cody Rodriguez;90;1;90
+behoud;2;132;f785;Hertha BSC;p1x2wkor-2;Leon Hartmann;97;1;90
+behoud;2;132;f785;Hertha BSC;p1xcw6dq-1;Filip Matić;94;1;90
+behoud;2;132;f785;Hertha BSC;p1wswyzs-3;Vanja Božič;96;1;90
+behoud;2;132;f785;Hertha BSC;p1veyyix-8;Matthias Pichler;84;0;0
+behoud;2;132;f785;Hertha BSC;p14ttd8j-1;Paul Müller;75;0;0
+behoud;2;132;f785;Hertha BSC;p4lzyqp-3;Rúben Oliveira;67;0;0
+behoud;2;132;f785;Hertha BSC;p55z64n-5;Nicolai Nielsen;63;0;0
+behoud;2;139;f790;Hoffenheim;p1xmvs2p-0;Gio Martinez;98;1;90
+behoud;2;139;f790;Hoffenheim;p1yqu6ul-4;Cody Rodriguez;90;1;90
+behoud;2;139;f790;Hoffenheim;p1x2wkor-2;Leon Hartmann;97;1;90
+behoud;2;139;f790;Hoffenheim;p1xcw6dq-1;Filip Matić;94;1;90
+behoud;2;139;f790;Hoffenheim;p1wswyzs-3;Vanja Božič;96;1;90
+behoud;2;139;f790;Hoffenheim;p1veyyix-8;Matthias Pichler;84;0;0
+behoud;2;139;f790;Hoffenheim;p14ttd8j-1;Paul Müller;75;0;0
+behoud;2;139;f790;Hoffenheim;p4lzyqp-3;Rúben Oliveira;67;0;0
+behoud;2;139;f790;Hoffenheim;p55z64n-5;Nicolai Nielsen;63;0;0
+behoud;2;146;f795;Elversberg;p1xmvs2p-0;Gio Martinez;98;1;90
+behoud;2;146;f795;Elversberg;p1yqu6ul-4;Cody Rodriguez;90;1;90
+behoud;2;146;f795;Elversberg;p1x2wkor-2;Leon Hartmann;97;1;90
+behoud;2;146;f795;Elversberg;p1xcw6dq-1;Filip Matić;94;1;90
+behoud;2;146;f795;Elversberg;p1wswyzs-3;Vanja Božič;96;1;90
+behoud;2;146;f795;Elversberg;p1veyyix-8;Matthias Pichler;84;0;0
+behoud;2;146;f795;Elversberg;p14ttd8j-1;Paul Müller;75;0;0
+behoud;2;146;f795;Elversberg;p4lzyqp-3;Rúben Oliveira;67;0;0
+behoud;2;146;f795;Elversberg;p55z64n-5;Nicolai Nielsen;63;0;0
+behoud;3;27;f685;Borussia Dortmund;p1xmvs2p-0;Gio Martinez;98;1;90
+behoud;3;27;f685;Borussia Dortmund;p1wswyzs-3;Vanja Božič;96;1;90
+behoud;3;27;f685;Borussia Dortmund;p1x2wkor-2;Leon Hartmann;97;1;90
+behoud;3;27;f685;Borussia Dortmund;p1y6uzgn-6;Ermedin Dedić;91;1;90
+behoud;3;27;f685;Borussia Dortmund;p1ij53a2-6;Matthias Herrmann;85;1;90
+behoud;3;27;f685;Borussia Dortmund;pfh8h59-6;Junya Ito;76;0;0
+behoud;3;27;f685;Borussia Dortmund;p14ttd8j-1;Paul Müller;75;0;0
+behoud;3;27;f685;Borussia Dortmund;p14g0p62-1;Diego Domínguez;73;0;0
+behoud;3;27;f685;Borussia Dortmund;p1xnc139-5;Nuno Rodrigues;63;0;0
+herbouw;2;27;f743;Elversberg;p1xmvs2p-0;Gio Martinez;98;1;90
+herbouw;2;27;f743;Elversberg;p1yqu6ul-4;Cody Rodriguez;90;1;90
+herbouw;2;27;f743;Elversberg;p1x2wkor-2;Leon Hartmann;97;1;90
+herbouw;2;27;f743;Elversberg;p1xcw6dq-1;Filip Matić;94;1;90
+herbouw;2;27;f743;Elversberg;p1wswyzs-3;Vanja Božič;96;1;90
+herbouw;2;27;f743;Elversberg;p1veyyix-8;Matthias Pichler;84;0;0
+herbouw;2;27;f743;Elversberg;p4lzyqp-3;Rúben Oliveira;67;0;0
+herbouw;2;27;f743;Elversberg;p55z64n-5;Nicolai Nielsen;63;0;0
+herbouw;2;34;f747;Werder Bremen;p1xmvs2p-0;Gio Martinez;98;1;90
+herbouw;2;34;f747;Werder Bremen;p1yqu6ul-4;Cody Rodriguez;90;1;73.81875
+herbouw;2;34;f747;Werder Bremen;p1x2wkor-2;Leon Hartmann;97;1;90
+herbouw;2;34;f747;Werder Bremen;p1xcw6dq-1;Filip Matić;94;1;90
+herbouw;2;34;f747;Werder Bremen;p1wswyzs-3;Vanja Božič;96;1;90
+herbouw;2;34;f747;Werder Bremen;p1veyyix-8;Matthias Pichler;84;0;16.18125
+herbouw;2;34;f747;Werder Bremen;p4lzyqp-3;Rúben Oliveira;67;0;0
+herbouw;2;34;f747;Werder Bremen;p55z64n-5;Nicolai Nielsen;63;0;0
+herbouw;2;46;f750;1. FC Köln;p1xmvs2p-0;Gio Martinez;98;1;90
+herbouw;2;46;f750;1. FC Köln;p1yqu6ul-4;Cody Rodriguez;90;1;88.41875
+herbouw;2;46;f750;1. FC Köln;p1x2wkor-2;Leon Hartmann;97;1;90
+herbouw;2;46;f750;1. FC Köln;p1xcw6dq-1;Filip Matić;94;1;90
+herbouw;2;46;f750;1. FC Köln;p1wswyzs-3;Vanja Božič;96;1;90
+herbouw;2;46;f750;1. FC Köln;p1veyyix-8;Matthias Pichler;84;0;1.58125
+herbouw;2;46;f750;1. FC Köln;p4lzyqp-3;Rúben Oliveira;67;0;0
+herbouw;2;46;f750;1. FC Köln;p55z64n-5;Nicolai Nielsen;63;0;0
+herbouw;2;51;f2013;Hannover 96;p1xmvs2p-0;Gio Martinez;98;1;90
+herbouw;2;51;f2013;Hannover 96;p1yqu6ul-4;Cody Rodriguez;90;1;90
+herbouw;2;51;f2013;Hannover 96;p1x2wkor-2;Leon Hartmann;97;1;90
+herbouw;2;51;f2013;Hannover 96;p1xcw6dq-1;Filip Matić;94;1;90
+herbouw;2;51;f2013;Hannover 96;p1wswyzs-3;Vanja Božič;96;1;90
+herbouw;2;51;f2013;Hannover 96;p1veyyix-8;Matthias Pichler;84;0;0
+herbouw;2;51;f2013;Hannover 96;p4lzyqp-3;Rúben Oliveira;67;0;0
+herbouw;2;51;f2013;Hannover 96;p55z64n-5;Nicolai Nielsen;63;0;0
+herbouw;2;55;f753;Union Berlin;p1xmvs2p-0;Gio Martinez;98;1;90
+herbouw;2;55;f753;Union Berlin;p1yqu6ul-4;Cody Rodriguez;90;1;90
+herbouw;2;55;f753;Union Berlin;p1x2wkor-2;Leon Hartmann;97;1;90
+herbouw;2;55;f753;Union Berlin;p1xcw6dq-1;Filip Matić;94;1;90
+herbouw;2;55;f753;Union Berlin;p1wswyzs-3;Vanja Božič;96;1;90
+herbouw;2;55;f753;Union Berlin;p1veyyix-8;Matthias Pichler;84;0;0
+herbouw;2;55;f753;Union Berlin;p14ttd8j-1;Paul Müller;75;0;0
+herbouw;2;55;f753;Union Berlin;p4lzyqp-3;Rúben Oliveira;67;0;0
+herbouw;2;55;f753;Union Berlin;p55z64n-5;Nicolai Nielsen;63;0;0
+herbouw;2;62;f756;Borussia Mönchengladbach;p1xmvs2p-0;Gio Martinez;98;1;90
+herbouw;2;62;f756;Borussia Mönchengladbach;p1yqu6ul-4;Cody Rodriguez;90;1;90
+herbouw;2;62;f756;Borussia Mönchengladbach;p1x2wkor-2;Leon Hartmann;97;1;90
+herbouw;2;62;f756;Borussia Mönchengladbach;p1xcw6dq-1;Filip Matić;94;1;90
+herbouw;2;62;f756;Borussia Mönchengladbach;p1wswyzs-3;Vanja Božič;96;1;90
+herbouw;2;62;f756;Borussia Mönchengladbach;p1veyyix-8;Matthias Pichler;84;0;0
+herbouw;2;62;f756;Borussia Mönchengladbach;p14ttd8j-1;Paul Müller;75;0;0
+herbouw;2;62;f756;Borussia Mönchengladbach;p4lzyqp-3;Rúben Oliveira;67;0;0
+herbouw;2;62;f756;Borussia Mönchengladbach;p55z64n-5;Nicolai Nielsen;63;0;0
+herbouw;2;75;f761;Hertha BSC;p1xmvs2p-0;Gio Martinez;98;1;90
+herbouw;2;75;f761;Hertha BSC;p1yqu6ul-4;Cody Rodriguez;90;1;90
+herbouw;2;75;f761;Hertha BSC;p1x2wkor-2;Leon Hartmann;97;1;90
+herbouw;2;75;f761;Hertha BSC;p1xcw6dq-1;Filip Matić;94;1;90
+herbouw;2;75;f761;Hertha BSC;p1wswyzs-3;Vanja Božič;96;1;90
+herbouw;2;75;f761;Hertha BSC;p1veyyix-8;Matthias Pichler;84;0;0
+herbouw;2;75;f761;Hertha BSC;p14ttd8j-1;Paul Müller;75;0;0
+herbouw;2;75;f761;Hertha BSC;p4lzyqp-3;Rúben Oliveira;67;0;0
+herbouw;2;75;f761;Hertha BSC;p55z64n-5;Nicolai Nielsen;63;0;0
+herbouw;2;79;f2120;Hoffenheim;p1xmvs2p-0;Gio Martinez;98;1;90
+herbouw;2;79;f2120;Hoffenheim;p1yqu6ul-4;Cody Rodriguez;90;1;90
+herbouw;2;79;f2120;Hoffenheim;p1x2wkor-2;Leon Hartmann;97;1;90
+herbouw;2;79;f2120;Hoffenheim;p1xcw6dq-1;Filip Matić;94;1;90
+herbouw;2;79;f2120;Hoffenheim;p1wswyzs-3;Vanja Božič;96;1;90
+herbouw;2;79;f2120;Hoffenheim;p1veyyix-8;Matthias Pichler;84;0;0
+herbouw;2;79;f2120;Hoffenheim;p14ttd8j-1;Paul Müller;75;0;0
+herbouw;2;79;f2120;Hoffenheim;p4lzyqp-3;Rúben Oliveira;67;0;0
+herbouw;2;79;f2120;Hoffenheim;p55z64n-5;Nicolai Nielsen;63;0;0
+herbouw;2;83;f766;Hoffenheim;p1xmvs2p-0;Gio Martinez;98;1;90
+herbouw;2;83;f766;Hoffenheim;p1yqu6ul-4;Cody Rodriguez;90;1;90
+herbouw;2;83;f766;Hoffenheim;p1x2wkor-2;Leon Hartmann;97;1;90
+herbouw;2;83;f766;Hoffenheim;p1xcw6dq-1;Filip Matić;94;1;90
+herbouw;2;83;f766;Hoffenheim;p1wswyzs-3;Vanja Božič;96;1;90
+herbouw;2;83;f766;Hoffenheim;p1veyyix-8;Matthias Pichler;84;0;0
+herbouw;2;83;f766;Hoffenheim;p14ttd8j-1;Paul Müller;75;0;0
+herbouw;2;83;f766;Hoffenheim;p4lzyqp-3;Rúben Oliveira;67;0;0
+herbouw;2;83;f766;Hoffenheim;p55z64n-5;Nicolai Nielsen;63;0;0
+herbouw;2;90;f771;Werder Bremen;p1xmvs2p-0;Gio Martinez;98;1;90
+herbouw;2;90;f771;Werder Bremen;p1yqu6ul-4;Cody Rodriguez;90;1;90
+herbouw;2;90;f771;Werder Bremen;p1x2wkor-2;Leon Hartmann;97;1;90
+herbouw;2;90;f771;Werder Bremen;p1xcw6dq-1;Filip Matić;94;1;90
+herbouw;2;90;f771;Werder Bremen;p1wswyzs-3;Vanja Božič;96;1;90
+herbouw;2;90;f771;Werder Bremen;p1veyyix-8;Matthias Pichler;84;0;0
+herbouw;2;90;f771;Werder Bremen;p14ttd8j-1;Paul Müller;75;0;0
+herbouw;2;90;f771;Werder Bremen;p4lzyqp-3;Rúben Oliveira;67;0;0
+herbouw;2;90;f771;Werder Bremen;p55z64n-5;Nicolai Nielsen;63;0;0
+herbouw;2;96;f774;1. FC Köln;p1xmvs2p-0;Gio Martinez;98;1;90
+herbouw;2;96;f774;1. FC Köln;p1yqu6ul-4;Cody Rodriguez;90;1;90
+herbouw;2;96;f774;1. FC Köln;p1x2wkor-2;Leon Hartmann;97;1;90
+herbouw;2;96;f774;1. FC Köln;p1xcw6dq-1;Filip Matić;94;1;90
+herbouw;2;96;f774;1. FC Köln;p1wswyzs-3;Vanja Božič;96;1;90
+herbouw;2;96;f774;1. FC Köln;p14ttd8j-1;Paul Müller;75;0;0
+herbouw;2;96;f774;1. FC Köln;p4lzyqp-3;Rúben Oliveira;67;0;0
+herbouw;2;96;f774;1. FC Köln;p55z64n-5;Nicolai Nielsen;63;0;0
+herbouw;2;107;f2171;Kaiserslautern;p1xmvs2p-0;Gio Martinez;98;1;90
+herbouw;2;107;f2171;Kaiserslautern;p1yqu6ul-4;Cody Rodriguez;90;1;90
+herbouw;2;107;f2171;Kaiserslautern;p1x2wkor-2;Leon Hartmann;97;1;90
+herbouw;2;107;f2171;Kaiserslautern;p1xcw6dq-1;Filip Matić;94;1;90
+herbouw;2;107;f2171;Kaiserslautern;p1wswyzs-3;Vanja Božič;96;1;90
+herbouw;2;107;f2171;Kaiserslautern;p1veyyix-8;Matthias Pichler;84;0;0
+herbouw;2;107;f2171;Kaiserslautern;p14ttd8j-1;Paul Müller;75;0;0
+herbouw;2;107;f2171;Kaiserslautern;p4lzyqp-3;Rúben Oliveira;67;0;0
+herbouw;2;107;f2171;Kaiserslautern;p55z64n-5;Nicolai Nielsen;63;0;0
+herbouw;2;111;f777;Union Berlin;p1xmvs2p-0;Gio Martinez;98;1;90
+herbouw;2;111;f777;Union Berlin;p1yqu6ul-4;Cody Rodriguez;90;1;90
+herbouw;2;111;f777;Union Berlin;p1x2wkor-2;Leon Hartmann;97;1;90
+herbouw;2;111;f777;Union Berlin;p1xcw6dq-1;Filip Matić;94;1;90
+herbouw;2;111;f777;Union Berlin;p1wswyzs-3;Vanja Božič;96;1;90
+herbouw;2;111;f777;Union Berlin;p1veyyix-8;Matthias Pichler;84;0;0
+herbouw;2;111;f777;Union Berlin;p14ttd8j-1;Paul Müller;75;0;0
+herbouw;2;111;f777;Union Berlin;p4lzyqp-3;Rúben Oliveira;67;0;0
+herbouw;2;111;f777;Union Berlin;p55z64n-5;Nicolai Nielsen;63;0;0
+herbouw;2;118;f780;Borussia Mönchengladbach;p1xmvs2p-0;Gio Martinez;98;1;90
+herbouw;2;118;f780;Borussia Mönchengladbach;p1yqu6ul-4;Cody Rodriguez;90;1;90
+herbouw;2;118;f780;Borussia Mönchengladbach;p1x2wkor-2;Leon Hartmann;97;1;90
+herbouw;2;118;f780;Borussia Mönchengladbach;p1xcw6dq-1;Filip Matić;94;1;90
+herbouw;2;118;f780;Borussia Mönchengladbach;p1wswyzs-3;Vanja Božič;96;1;90
+herbouw;2;118;f780;Borussia Mönchengladbach;p1veyyix-8;Matthias Pichler;84;0;0
+herbouw;2;118;f780;Borussia Mönchengladbach;p14ttd8j-1;Paul Müller;75;0;0
+herbouw;2;118;f780;Borussia Mönchengladbach;p4lzyqp-3;Rúben Oliveira;67;0;0
+herbouw;2;118;f780;Borussia Mönchengladbach;p55z64n-5;Nicolai Nielsen;63;0;0
+herbouw;2;132;f785;Hertha BSC;p1xmvs2p-0;Gio Martinez;98;1;90
+herbouw;2;132;f785;Hertha BSC;p1yqu6ul-4;Cody Rodriguez;90;1;90
+herbouw;2;132;f785;Hertha BSC;p1x2wkor-2;Leon Hartmann;97;1;90
+herbouw;2;132;f785;Hertha BSC;p1xcw6dq-1;Filip Matić;94;1;90
+herbouw;2;132;f785;Hertha BSC;p1wswyzs-3;Vanja Božič;96;1;90
+herbouw;2;132;f785;Hertha BSC;p1veyyix-8;Matthias Pichler;84;0;0
+herbouw;2;132;f785;Hertha BSC;p14ttd8j-1;Paul Müller;75;0;0
+herbouw;2;132;f785;Hertha BSC;p4lzyqp-3;Rúben Oliveira;67;0;0
+herbouw;2;132;f785;Hertha BSC;p55z64n-5;Nicolai Nielsen;63;0;0
+herbouw;2;139;f790;Hoffenheim;p1xmvs2p-0;Gio Martinez;98;1;90
+herbouw;2;139;f790;Hoffenheim;p1yqu6ul-4;Cody Rodriguez;90;1;90
+herbouw;2;139;f790;Hoffenheim;p1x2wkor-2;Leon Hartmann;97;1;90
+herbouw;2;139;f790;Hoffenheim;p1xcw6dq-1;Filip Matić;94;1;90
+herbouw;2;139;f790;Hoffenheim;p1wswyzs-3;Vanja Božič;96;1;90
+herbouw;2;139;f790;Hoffenheim;p1veyyix-8;Matthias Pichler;84;0;0
+herbouw;2;139;f790;Hoffenheim;p14ttd8j-1;Paul Müller;75;0;0
+herbouw;2;139;f790;Hoffenheim;p4lzyqp-3;Rúben Oliveira;67;0;0
+herbouw;2;139;f790;Hoffenheim;p55z64n-5;Nicolai Nielsen;63;0;0
+herbouw;2;146;f795;Elversberg;p1xmvs2p-0;Gio Martinez;98;1;90
+herbouw;2;146;f795;Elversberg;p1yqu6ul-4;Cody Rodriguez;90;1;90
+herbouw;2;146;f795;Elversberg;p1x2wkor-2;Leon Hartmann;97;1;90
+herbouw;2;146;f795;Elversberg;p1xcw6dq-1;Filip Matić;94;1;90
+herbouw;2;146;f795;Elversberg;p1wswyzs-3;Vanja Božič;96;1;90
+herbouw;2;146;f795;Elversberg;p1veyyix-8;Matthias Pichler;84;0;0
+herbouw;2;146;f795;Elversberg;p14ttd8j-1;Paul Müller;75;0;0
+herbouw;2;146;f795;Elversberg;p4lzyqp-3;Rúben Oliveira;67;0;0
+herbouw;2;146;f795;Elversberg;p55z64n-5;Nicolai Nielsen;63;0;0
+herbouw;3;27;f685;Borussia Dortmund;p1xmvs2p-0;Gio Martinez;98;1;90
+herbouw;3;27;f685;Borussia Dortmund;pdqyl5n-4;Raphael Nwabali;91;1;90
+herbouw;3;27;f685;Borussia Dortmund;p1yqu6ul-4;Cody Rodriguez;90;1;90
+herbouw;3;27;f685;Borussia Dortmund;p1x2wkor-2;Leon Hartmann;97;1;90
+herbouw;3;27;f685;Borussia Dortmund;p1wswyzs-3;Vanja Božič;96;1;90
+herbouw;3;27;f685;Borussia Dortmund;p14ttd8j-1;Paul Müller;75;0;0
+herbouw;3;27;f685;Borussia Dortmund;p14g0p62-1;Diego Domínguez;73;0;0
+herbouw;3;27;f685;Borussia Dortmund;p1xnc139-5;Nuno Rodrigues;63;0;0

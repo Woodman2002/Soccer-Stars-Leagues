@@ -5,7 +5,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
 const {world_career:C,world_international:I,world_deals:D,world_loans:L,world_abroad:A,
- world_recruitment:R,world_market:M,core_players:Q}=await engine();
+ world_recruitment:R,world_market:M,core_players:Q,world_prices:P,world_finance:F}=await engine();
 
 test('Verhuur – volledig aandeel van één wedstrijd kan veel minder waard zijn dan blijven',()=>{
  const w=C.createWorld('c0',123),{c0:t,c1:s}=w.teams,p=s.roster[0];
@@ -41,23 +41,94 @@ test('Huur – twee speeldagen in de wachtkamer kunnen genoeg zijn. Dezelfde ins
  assert.equal(R.minutes42(w,t,p,undefined,'now').games,2);
  assert.ok(path.minutesAway>path.minutesHome&&path.willing);
  const seen=new Set([id]),order={seen,discussed:seen,held:0,heldPay:0,pledged:new Set(),choices:[]};
- const before=t.cash;
+ const asking=()=>[Q.value(p),D.potential12(w,s,p).estimate,P.terms28(w,s,p,0,t).ask];
+ assert.deepEqual(asking(),[118,50,91]);
+ // The public reference and the owner's own report don't inherit the
+ // internal projection still present on this old roster.
+ const previous=p.potential;
+ p.potential=99;
+ assert.deepEqual(asking(),[118,50,91]);
+ p.potential=previous;
+ const before=t.cash,agreed=D.proposal(w,t,p,s,3,undefined,'option');
+ const payroll=(world,a,b)=>[a,b].map(x=>Math.round(F.playerCost11(world,x).payroll*1000));
+ const cost=payroll(w,t,s),homeCash=s.cash;
  D.rent20(w,new Map([[t,order]]));
  assert.ok(t.roster.includes(p)&&!s.roster.includes(p));
  assert.equal(p.loan.start,26);assert.equal(p.loan.owner,s.id);
  assert.equal(before-t.cash,p.loan.fee);
  assert.equal(w.deals.filter(x=>x.id===id).length,1);
- const manual=oudeBeginstand(123,'c32'),club=manual.teams.c32;
- club.cash=before;manual.day=26;
- const player=manual.teams.c19.roster.find(q=>q.id===id);
- assert.ok(L.borrow(manual,s.id,id,p.loan.share,false));
- assert.equal(player.loan.start,26);assert.equal(player.loan.fee,p.loan.fee);
- assert.equal(club.cash,t.cash);
- const late=oudeBeginstand(123,'c32');
- late.teams.c32.cash=before;late.day=27;
- assert.equal(M.windowOpen(late),false);
- assert.equal(L.borrow(late,s.id,id,p.loan.share,false),false);
- assert.ok(late.teams.c19.roster.some(q=>q.id===id));
+ // The manager can sign the same terms or omit the right to buy.
+ // Exercising the right would be a later, separate transaction.
+ assert.deepEqual([p.loan.fee,p.loan.share,p.loan.option],[13,1,91]);
+ assert.equal(s.cash,homeCash+13);
+ assert.deepEqual(payroll(w,t,s).map((v,i)=>v-cost[i]),[11308,-11308]);
+ assert.ok(!p.loan.must28&&p.loan.agreed17);
+ assert.equal(p.loan.agreed17.weekly,agreed.weekly);
+ for(const option of [false,true]){
+  const manual=oudeBeginstand(123,'c32'),club=manual.teams.c32,owner=manual.teams.c19;
+  const home=owner.cash,fee=option?p.loan.fee:6;
+  club.cash=before;manual.day=26;
+  const player=owner.roster.find(q=>q.id===id);
+  // A different manager can change the player's request for the
+  // subsequent employment contract. Honour each actual quoted wage.
+  const quoted=D.proposal(manual,club,player,owner,3,undefined,'option');
+  const costs=payroll(manual,club,owner);
+  const terms=L.loanTerms(manual,s.id,id,p.loan.share,option);
+  assert.deepEqual([terms.fee,terms.option],[fee,option?91:null]);
+  assert.ok(L.borrow(manual,s.id,id,p.loan.share,option));
+  assert.deepEqual(payroll(manual,club,owner).map((v,i)=>v-costs[i]),[11308,-11308]);
+  assert.equal(player.loan.start,26);assert.equal(player.loan.fee,fee);
+  assert.equal(player.loan.option,option?p.loan.option:null);
+  assert.equal(club.cash,before-fee);assert.equal(owner.cash,home+fee);
+  assert.equal(manual.deals.filter(x=>x.id===id).length,1);
+  if(option){
+   assert.equal(club.cash,t.cash);
+   assert.ok(quoted.willing);
+   assert.equal(player.loan.agreed17.weekly,quoted.weekly);
+   assert.equal(player.loan.agreed17.years,p.loan.agreed17.years);
+  }
+  const late=oudeBeginstand(123,'c32');
+  late.teams.c32.cash=before;late.day=27;
+  assert.equal(M.windowOpen(late),false);
+  assert.equal(L.borrow(late,s.id,id,p.loan.share,option),false);
+  assert.ok(late.teams.c19.roster.some(q=>q.id===id));
+  assert.equal(late.teams.c32.cash,before);
+ }
+});
+
+test('MVV kan de optie pas later lichten. De prijs blijft staan en een weigering vermeldt de beslissende reden',()=>{
+ const id='pnf7wj2-6';
+ for(const ask of [91,96]){
+  const start=oudeBeginstand(123,'c32'),{c32:t,c19:s}=start.teams,p=s.roster.find(x=>x.id===id);
+  start.day=26;t.cash=183.254;
+  const pact=L.offer27(start,s,t,p,1,true,null,2);
+  // Also sign for the former amount by choice. No editing after signing.
+  const offer=ask===96?{goal:pact.goal,rights:pact.rights,price28:ask}:null;
+  assert.ok(L.borrow(start,s.id,id,1,true,offer));
+  assert.deepEqual([p.loan.fee,p.loan.option],[13,ask]);
+  // Isolate the option date. Vary only the cash available that day.
+  for(const cash of [t.cash,300,350,400]){
+   const w=structuredClone(start),club=w.teams[t.id],owner=w.teams[s.id],player=club.roster.find(x=>x.id===id);
+   club.cash=cash;
+   const day=L.optionDay14(w),before=owner.cash,terms=player.loan.agreed17;
+   w.day=day-1;
+   assert.equal(L.buyLoan(w,id),false);
+   w.day=day;
+   const q=L.optionPermit14(w,club,player);
+   assert.equal(q.ok,cash===400||cash===350&&ask===91);
+   if(!q.ok)assert.match(q.reason,cash>=300?/bestuur.*reserve.*seizoen 2/:/tekort.*jaarafrekening/);
+   assert.equal(L.buyLoan(w,id),q.ok);
+   assert.equal(L.buyLoan(w,id),false);
+   const charge=q.ok?ask:0;
+   assert.deepEqual([club.cash,owner.cash],[cash-charge,before+charge]);
+   const deals=w.deals.filter(x=>x.id===id).map(x=>[x.day,x.type,x.fee]);
+   assert.deepEqual(deals,q.ok?[[day,'Koopoptie',ask],[26,'Huur',13]]:[[26,'Huur',13]]);
+   if(q.ok){
+    assert.ok(!player.loan);
+    assert.deepEqual([player.week17,player.contract],[terms.weekly,terms.years+1]);
+   }else assert.deepEqual([player.loan.option,player.week17],[ask,.257]);
+  }
+ }
 });
 
 test('Buitenlandse huur – actuele vergelijking, afrekening op dag 26 en geen tweede boeking',()=>{

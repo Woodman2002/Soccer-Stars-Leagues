@@ -41,7 +41,7 @@ with sync_playwright() as pw,TemporaryDirectory(dir=DIST) as temp:
     page.locator('summary').filter(has_text='Meerjarenbegroting').first.tap()
     payment=page.locator('summary').filter(has_text='Betaaldagen').first
     payment.tap()
-    expect(page.locator('body')).to_contain_text('Laagste ruimte')
+    expect(page.locator('body')).to_contain_text('Laagste saldo')
     for width in [320,360,390]:
         page.set_viewport_size(dict(width=width,height=670))
         fits(page,'Betaaldagen')

@@ -1,0 +1,81 @@
+﻿seed;seizoen;land;id;kampioen;vijf_na_zomer;vijf_slot;loon_pct
+23901;1;België;c208;Gent;70,2;70,4;44,19
+23901;1;Duitsland;c70;Bayer Leverkusen;85;85;62,59
+23901;1;Engeland;c38;Aston Villa;88,2;88,2;55,66
+23901;1;Frankrijk;c176;Rennes;76,2;76,2;47,9
+23901;1;Italië;c142;Lazio;83,2;83,4;62,91
+23901;1;Nederland;c6;FC Utrecht;69,2;69,6;53,29
+23901;1;Portugal;c238;Benfica;84,4;84,4;71,34
+23901;1;Spanje;c102;FC Barcelona;94,8;94,8;87,02
+23901;2;België;c208;Gent;72,4;73;29,38
+23901;2;Duitsland;c71;RB Leipzig;82,2;82,4;42,74
+23901;2;Engeland;c38;Aston Villa;87,6;87,6;36,35
+23901;2;Frankrijk;c176;Rennes;80,4;79;28,05
+23901;2;Italië;c137;Roma;85,4;85,4;43,82
+23901;2;Nederland;c1;Feyenoord;76,8;76,6;31,05
+23901;2;Portugal;c239;Sporting CP;85,4;85,6;40,61
+23901;2;Spanje;c104;Atlético Madrid;89,4;89;69,26
+23901;3;België;c204;Union SG;80,2;78,8;105,66
+23901;3;Duitsland;c68;Bayern München;95,4;95,4;54,5
+23901;3;Engeland;c42;Brighton;83,6;83,6;55,95
+23901;3;Frankrijk;c170;Paris Saint-Germain;93,2;94,2;79,06
+23901;3;Italië;c138;AC Milan;84,2;84,4;44,81
+23901;3;Nederland;c2;Ajax;77,6;77,6;50,73
+23901;3;Portugal;c239;Sporting CP;85,4;85,4;65,68
+23901;3;Spanje;c104;Atlético Madrid;89;90,2;27,44
+23901;4;België;c208;Gent;75,6;75,6;67,17
+23901;4;Duitsland;c70;Bayer Leverkusen;86,4;86,2;83,01
+23901;4;Engeland;c34;Arsenal;94;94;63,68
+23901;4;Frankrijk;c170;Paris Saint-Germain;93;93;50,01
+23901;4;Italië;c137;Roma;88;88;78,8
+23901;4;Nederland;c7;sc Heerenveen;73;73;74,04
+23901;4;Portugal;c244;Gil Vicente;72;72;87,37
+23901;4;Spanje;c102;FC Barcelona;90,2;90,2;35,67
+23901;5;België;c206;Anderlecht;76;76;55,87
+23901;5;Duitsland;c72;VfB Stuttgart;83,4;83,6;73,89
+23901;5;Engeland;c41;Newcastle United;86,6;85,2;61,11
+23901;5;Frankrijk;c171;Marseille;81,2;81,2;75,19
+23901;5;Italië;c138;AC Milan;86,6;85,2;42,25
+23901;5;Nederland;c3;AZ;75,2;75,2;90,55
+23901;5;Portugal;c238;Benfica;85,4;85,4;69,52
+23901;5;Spanje;c104;Atlético Madrid;91;91,2;54,11
+23901;6;België;c206;Anderlecht;76,8;76,8;42,31
+23901;6;Duitsland;c68;Bayern München;93,8;93,8;69,8
+23901;6;Engeland;c41;Newcastle United;89,8;89,8;93,79
+23901;6;Frankrijk;c180;Toulouse;76,6;76,8;64,54
+23901;6;Italië;c140;Napoli;87;88,2;66,17
+23901;6;Nederland;c2;Ajax;81;81;45,1
+23901;6;Portugal;c238;Benfica;85,4;85,4;48,42
+23901;6;Spanje;c104;Atlético Madrid;92,2;92,2;70,62
+23901;7;België;c208;Gent;78,4;78,4;79,41
+23901;7;Duitsland;c77;Mainz 05;84;84;73,09
+23901;7;Engeland;c41;Newcastle United;88,6;88;35,15
+23901;7;Frankrijk;c173;Lyon;81,4;81,6;39,25
+23901;7;Italië;c142;Lazio;83,6;85,6;72,36
+23901;7;Nederland;c2;Ajax;83,8;83,4;64,07
+23901;7;Portugal;c247;Arouca;68,4;69,4;47,75
+23901;7;Spanje;c104;Atlético Madrid;93;93;70,98
+23901;8;België;c209;Charleroi;77,2;76,2;110,01
+23901;8;Duitsland;c71;RB Leipzig;83;83;71,78
+23901;8;Engeland;c48;Leeds United;85;84,6;48,61
+23901;8;Frankrijk;c173;Lyon;84;84;59,33
+23901;8;Italië;c142;Lazio;89;89,2;72,83
+23901;8;Nederland;c2;Ajax;83,4;83,4;52,33
+23901;8;Portugal;c238;Benfica;82,8;84;82,96
+23901;8;Spanje;c104;Atlético Madrid;91,8;91,8;38,99
+23901;9;België;c209;Charleroi;76;75,6;46,69
+23901;9;Duitsland;c68;Bayern München;95,2;95,2;55,95
+23901;9;Engeland;c38;Aston Villa;89,6;89,6;63,18
+23901;9;Frankrijk;c170;Paris Saint-Germain;93;93;64,35
+23901;9;Italië;c142;Lazio;90;88,8;65,56
+23901;9;Nederland;c13;Heracles Almelo;72;72,6;90,23
+23901;9;Portugal;c250;Casa Pia;72;72;55,51
+23901;9;Spanje;c103;Real Madrid;89;89;53,9
+23901;10;België;c208;Gent;79,2;79,2;67,5
+23901;10;Duitsland;c70;Bayer Leverkusen;87,6;87,6;53,27
+23901;10;Engeland;c38;Aston Villa;88,2;88,2;52,81
+23901;10;Frankrijk;c178;Brest;73,2;73,2;55,75
+23901;10;Italië;c136;Inter;88,4;86,4;62,57
+23901;10;Nederland;c5;N.E.C.;75,8;75,8;69,65
+23901;10;Portugal;c238;Benfica;82,8;82,8;53,82
+23901;10;Spanje;c103;Real Madrid;89,8;89,8;53,73

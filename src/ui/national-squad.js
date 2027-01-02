@@ -8,7 +8,7 @@ function nationalSquad(w,pending){
  const pool=eligibleNationals(w,id),list=new Map(pool.map(p=>[p.id,p]));
  const ordered=w.nationalCamp?.squads[id]||w.nationalChoices?.[id]||[];
  const defaults=w.nationalCamp?.squads[id]?ordered.filter(k=>list.has(k)):[...new Set([...ordered.filter(k=>list.has(k)),...list.keys()])].slice(0,9);
- const choices=pool.map(p=>[p.id,p.name+' · '+overall(p)+' · '+Math.round(p.fit)+'% · '+p.profile]);
+ const choices=pool.map(p=>[p.id,p.name+' · '+overall(p)+' · '+modUiShared.fitness49(p.fit)+'% · '+p.profile]);
  const locked=!!w.nationalCamp?.squads[id];
  const prepare=pending?.type==='intl'&&[pending.h,pending.a].includes(id)?btn('prep','Kies je vijf','primary'):'';
  const rows=defaults.map((k,i)=>locked?'<p>'+esc(choices.find(x=>x[0]===k)?.[1])+'</p>':'<label>'+((i<5?'Basis ':'Bank ')+(i<5?i+1:i-4))+'<select data-national-slot>'+options(choices,k)+'</select></label>').join('');

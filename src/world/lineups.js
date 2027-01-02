@@ -68,6 +68,18 @@ function saveShape(w,title,points,players,previous=null){
   w.formationPlayers22={...w.formationPlayers22,[title]:ids};
  else if(w.formationPlayers22)delete w.formationPlayers22[title];
 }
+// A name change or an exact copy is independent of the match-day squad.
+// Retain the five original IDs, even if somebody is away or has moved on.
+function savedPlayers(w,title){
+ const ids=w.formationPlayers22?.[title];
+ if(!Array.isArray(ids)||ids.length!==5||new Set(ids).size!==5||ids.some(id=>typeof id!=='string'))return null;
+ return ids.map(id=>({id}));
+}
+function copyShape(w,source,title,rename=false){
+ const own=ownShapes(w);
+ if(!Object.hasOwn(own,source))throw Error('Kies de opstelling opnieuw.');
+ saveShape(w,title,own[source],savedPlayers(w,source),rename?source:null);
+}
 function deleteShape(w,title){
  if(!Object.hasOwn(ownShapes(w),title))return false;
  w.stars17=stars17(w).filter(k=>k!==title);
@@ -98,5 +110,5 @@ function positionsFor(w,title,points,on){
  return on.map(p=>points[placed.players.indexOf(p)].slice());
 }
 
-return {stars17,toggle17,goodName,ownShapes,saveShape,deleteShape,lineupFor,applyShape,positionsFor,lineupNames,saveLineup,useLineup};
+return {stars17,toggle17,goodName,ownShapes,saveShape,copyShape,savedPlayers,deleteShape,lineupFor,applyShape,positionsFor,lineupNames,saveLineup,useLineup};
 })();

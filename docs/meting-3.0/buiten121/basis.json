@@ -1,0 +1,41 @@
+{
+ "seed": 23901,
+ "sources": [
+  "9106a47e31e04e74aa656d60ebb519cab3ae0edcf1017bba284009375f4e3545",
+  "f8562ac4cc9409ff04a6ab7539982167d869acc8e2dd5944519be098240bc48d"
+ ],
+ "snapshot": "ddda0b1fa5d198cc0dd4f948108074474581303a10e1bd34e9482f93af8424e2",
+ "AE": {
+  "teams": 87,
+  "pro": 1002,
+  "leerlingen": 104,
+  "aflopend": 225
+ },
+ "eerste": {
+  "teams": 87,
+  "pro": 1002,
+  "leerlingen": 104,
+  "aflopend": 225
+ },
+ "derde": {
+  "teams": 87,
+  "pro": 919,
+  "leerlingen": 141,
+  "aflopend": 458
+ },
+ "gebleven": {
+  "zelfde": 772,
+  "wisseling": 65
+ },
+ "naar": {
+  "club": 55,
+  "vrij": 58,
+  "gestopt": 52
+ },
+ "uit": {
+  "vrij": 10,
+  "club": 42,
+  "externe leerling": 6,
+  "na opening verschenen": 24
+ }
+}

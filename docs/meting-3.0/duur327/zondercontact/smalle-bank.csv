@@ -1,0 +1,23 @@
+jaar;dag;duel;club;naam;reeks;start;zomer;aanwezig;bank;gehuurd;verhuurd;afwezig;interland;blessure;schorsing;ontbrekend
+1;41;f64;c45;Everton;league;8;8;8;1;0;1;2;2;0;0;Rasmus Lehtonen, Christian Lee
+1;41;f66;c44;Brentford;league;8;8;8;1;1;1;2;2;0;0;Dylan Vaughan, Filip Kamiński
+1;70;f77;c44;Brentford;league;8;8;8;1;1;1;2;2;0;0;Dylan Vaughan, Filip Kamiński
+1;70;f78;c43;Bournemouth;league;10;8;8;1;0;2;2;2;0;0;Abdelhamid Rahimi, Oussama Kaci
+1;27;f231;c138;AC Milan;league;8;6;6;1;0;3;0;0;0;0;
+1;41;f295;c150;Frosinone;league;8;8;8;1;0;0;2;1;1;0;Dimitris Christodoulou, Andrea Grasso
+1;70;f304;c147;Genoa;league;9;7;7;1;1;3;1;1;0;0;Nicolas Diouf
+1;70;f305;c150;Frosinone;league;8;8;8;1;0;0;2;1;1;0;Dimitris Christodoulou, Andrea Grasso
+1;70;f306;c144;Bologna;league;9;8;8;1;0;1;2;2;0;0;Leonidas Bianchi, Frederik Poulsen
+1;139;f505;c102;FC Barcelona;league;8;7;7;1;0;2;1;0;1;0;Martín Cano
+1;41;f521;c113;Alavés;league;7;8;8;1;1;2;2;2;0;0;Pontus Karlsson, Calvin Okeke
+1;70;f534;c113;Alavés;league;7;8;8;1;1;2;2;2;0;0;Pontus Karlsson, Calvin Okeke
+1;104;f947;c170;Paris Saint-Germain;league;9;7;7;1;0;3;1;0;1;0;Désiré Robert
+1;41;f976;c178;Brest;league;7;7;7;0;0;0;2;2;0;0;Willum Einarsson, Jørgen Pedersen
+1;70;f988;c178;Brest;league;7;7;7;0;0;0;2;2;0;0;Willum Einarsson, Jørgen Pedersen
+1;41;f1433;c246;Moreirense;league;8;7;7;1;0;1;1;1;0;0;Riechedly Hooi
+1;70;f1447;c246;Moreirense;league;8;7;7;1;0;1;1;1;0;0;Riechedly Hooi
+2;41;f67;c45;Everton;league;10;8;9;1;3;3;3;3;0;0;Exequiel Molina, Fábio Cruz, Ole Hagen
+2;70;f76;c45;Everton;league;10;8;9;1;3;3;3;3;0;0;Exequiel Molina, Fábio Cruz, Ole Hagen
+2;70;f77;c43;Bournemouth;league;10;8;8;1;0;1;2;2;0;0;Josh Robinson, Rúben Nunes
+2;41;f294;c146;Torino;league;9;7;7;1;0;3;1;1;0;0;Milot Zhegrova
+2;70;f306;c146;Torino;league;9;7;7;1;0;3;1;1;0;0;Milot Zhegrova

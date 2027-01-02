@@ -46,11 +46,17 @@ test('Een verliezend voorcontract kan dezelfde aanvaardbare verlenging niet alsn
 
 for(const external of [false,true])test('Dezelfde voorwaarden houden hun waarde tijdens de biedronde bij '+(external?'een externe werkgever':'een club uit de acht landen'),()=>{
  const {w,s,p,offer,quote,compare}=scenario(external);
- const base=quote(terms),bare=quote({sign28:5}),weekly=external?36:24;
+ // A checkbox asks for a fresh suggestion based on today's wage demand.
+ // Keep the accepted euro amount fixed when comparing identical packages.
+ const initial=quote(terms),fixed={...terms,appearance:initial.options20.appearance};
+ assert.ok(fixed.appearance>0);
+ const base=quote(fixed),bare=quote({sign28:5}),weekly=external?36:24;
  const outside=offer(external?'extPOL':'c35',5);
- const one=quote(terms);
+ const one=quote(fixed);
  const rival=offer(external?'c0':'extGER');
- const two=quote(terms);
+ const two=quote(fixed);
+ assert.deepEqual([one.options20.appearance,two.options20.appearance],[fixed.appearance,fixed.appearance]);
+ assert.ok(quote(terms).options20.appearance>fixed.appearance);
  assert.equal(D.agent28(w,s,p).offers,2);
  assert.ok(two.minimum>one.minimum&&one.minimum>base.minimum);
  assert.ok(D.response42(w,s,p,two,weekly).agreed);
@@ -60,16 +66,16 @@ for(const external of [false,true])test('Dezelfde voorwaarden houden hun waarde 
  assert.equal(compare(one,weekly),compare(base,weekly));
  assert.equal(compare(quote({sign28:5}),weekly),compare(bare,weekly));
  assert.notEqual(compare(two,weekly),compare(bare,weekly),'opties en variabele premies blijven meetellen');
- assert.ok(compare(quote({...terms,sign28:30}),weekly)>compare(two,weekly));
+ assert.ok(compare(quote({...fixed,sign28:30}),weekly)>compare(two,weekly));
  assert.ok(compare(two,weekly+1)>compare(two,weekly));
  assert.ok(!D.response42(w,s,p,two,F.round9(two.minimum-.001)).agreed);
  w.preBids42.reverse();
- assert.equal(compare(quote(terms),weekly),compare(two,weekly));
+ assert.equal(compare(quote(fixed),weekly),compare(two,weekly));
  rival.cash=0;
- assert.equal(quote(terms).minimum,one.minimum);
+ assert.equal(quote(fixed).minimum,one.minimum);
  assert.ok(M.preDrop42(w,outside,p.id));
- assert.equal(quote(terms).minimum,base.minimum);
- assert.equal(compare(quote(terms),weekly),compare(base,weekly));
+ assert.equal(quote(fixed).minimum,base.minimum);
+ assert.equal(compare(quote(fixed),weekly),compare(base,weekly));
 });
 
 test('De externe werkgever kan de speler behouden en een hoger bod kan de keuze keren',()=>{

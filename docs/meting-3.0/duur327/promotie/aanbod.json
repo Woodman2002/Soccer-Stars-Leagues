@@ -1,0 +1,89 @@
+{
+ "worker": "d4e6bda7624274ffbae9d47bac53107b7fb995c38cb0bcf96cbd0d2fab93539b",
+ "packed": "8ff8b0a6b00045781e5c1d93059137e8683a3f0f6ac99e5544848eb48002be19",
+ "cases": [
+  {
+   "ticket": true,
+   "waardering": [
+    {
+     "sport": 2.03406,
+     "bod": -4.70802
+    }
+   ],
+   "naam": "Carlos Gómez",
+   "speler": "pjk3x48-6",
+   "club": "Real Sociedad",
+   "van": "Atlético Madrid",
+   "kas": 10408731,
+   "prijs": 8257000,
+   "nu": 8257000,
+   "voorwaarden": {
+    "split": false,
+    "extra": 0,
+    "release": false,
+    "adjust": true,
+    "extend": false,
+    "appearance": false,
+    "promotion": false,
+    "title28": true,
+    "europe28": true,
+    "goal28": false,
+    "buyout": false,
+    "sign28": 21
+   },
+   "schatting": 72,
+   "verloop": "door",
+   "vaste_toets": {
+    "jaar": 2,
+    "rol": 4,
+    "week": 19200,
+    "tekenpremie": 21000,
+    "toestemming": true,
+    "houdbaar": true,
+    "reden": null,
+    "ruimte": 7095910,
+    "vrij": 2130731
+   },
+   "digest": "d86b0b0d4dd28ac994ed7c9e8e0a69b64ae770519cf2ef4c701375bf46ad87e5"
+  },
+  {
+   "ticket": false,
+   "waardering": [],
+   "naam": "Carlos Gómez",
+   "speler": "pjk3x48-6",
+   "club": "Real Sociedad",
+   "van": "Atlético Madrid",
+   "kas": 10408731,
+   "prijs": 8257000,
+   "nu": 8257000,
+   "voorwaarden": {
+    "split": false,
+    "extra": 0,
+    "release": false,
+    "adjust": true,
+    "extend": false,
+    "appearance": false,
+    "promotion": false,
+    "title28": true,
+    "europe28": true,
+    "goal28": false,
+    "buyout": false,
+    "sign28": 21
+   },
+   "schatting": 72,
+   "verloop": "wage",
+   "vaste_toets": {
+    "jaar": 2,
+    "rol": 4,
+    "week": 19200,
+    "tekenpremie": 21000,
+    "toestemming": true,
+    "houdbaar": true,
+    "reden": null,
+    "ruimte": 7035010,
+    "vrij": 2130731
+   },
+   "digest": "abad8b005362b95ea9d0c99efb00f48109ab57f1bb788bc1df4751ee10408807"
+  }
+ ]
+}

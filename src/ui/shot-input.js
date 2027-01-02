@@ -2,6 +2,13 @@
 const modUiShotInput=(()=>{
 // Distances use pitch units, including on rotated and high-DPI screens.
 const fullPull=153, engageRadius=22, minPower=.035, fineLever=1000;
+// Touch coordinates pass through single-precision CSS pixels on some
+// devices. Normalise only subpixel round-off at the engagement boundary.
+const pullTolerance=.0001;
+const pullLength=(x,y)=>{
+ const length=Math.hypot(x,y);
+ return Math.abs(length-engageRadius)<pullTolerance?engageRadius:length;
+};
 // Device preferences only affect gestures and feedback. Keep the dead zone,
 // angle and the legal power range unchanged, including during a shoot-out.
 const settings=[['normaal',1],['hoog',.75],['laag',1.25]];
@@ -24,15 +31,23 @@ function preferences(){
  return btn('sensitivity','Gevoeligheid · '+settings[sensitivity][0])+
   (canVibrate?btn('haptics','Trillingen '+(haptics?'aan':'uit')):'');
 }
+function store(key,value){
+ try{localStorage.setItem(key,value);return true}catch(error){warn('voorkeur bewaren',error);return false}
+}
 function changePreference(key){
  if(key==='sensitivity'){
   sensitivity=(sensitivity+1)%settings.length;
-  try{localStorage.setItem('ssl-sensitivity',settings[sensitivity][0])}catch(error){warn('gevoeligheid bewaren',error)}
- }else if(key==='haptics'&&canVibrate){
-  haptics=!haptics;
-  try{localStorage.setItem('ssl-haptics',haptics?'on':'off')}catch(error){warn('trillingsvoorkeur bewaren',error)}
-  if(haptics)pulse('shot');
+  return store('ssl-sensitivity',settings[sensitivity][0]);
  }
+ if(key==='haptics'&&canVibrate){
+  haptics=!haptics;
+  if(haptics)pulse('shot');
+  return store('ssl-haptics',haptics?'on':'off');
+ }
+}
+function resetControls(){
+ sensitivity=0;haptics=false;
+ return [store('ssl-sensitivity',settings[0][0]),store('ssl-haptics','off')].every(Boolean);
 }
 function pulse(event){
  if(!haptics||document.hidden)return;
@@ -51,7 +66,7 @@ function bindActionTap(button,enabled=()=>true){
  button.ontouchmove=e=>{if(e.touches.length!==1||!near(e.touches[0]))tap=null};
  button.ontouchend=e=>{
   const t=e.changedTouches[0];
-  const valid=!e.touches.length&&near(t)&&document.elementFromPoint(t.clientX,t.clientY)===button;
+  const valid=!e.touches.length&&near(t)&&button.contains(document.elementFromPoint(t.clientX,t.clientY));
   tap=null;
   if(valid&&e.cancelable&&enabled()){
    e.preventDefault();button.click();
@@ -88,12 +103,17 @@ function bindShotInput(canvas,{project,select,legal,preview,submit,deselect,cent
  }
  function wrap(angle){return Math.atan2(Math.sin(angle),Math.cos(angle))}
  function power(g,delta){g.power=Math.max(minPower,Math.min(1,g.power+delta))}
+ function holding(g,dx,dy){
+  const at=g.resume?.sight;
+  return at&&Math.hypot(dx-at.x,dy-at.y)<=Math.min(g.guard,engageRadius/2);
+ }
  function update(id,point){
   const g=grip;
   if(!point||!Number.isFinite(point.x)||!Number.isFinite(point.y)){cancel();return}
   if(id===g.pull){
-   const dx=g.origin.x-point.x,dy=g.origin.y-point.y,d=Math.hypot(dx,dy);
+   const dx=g.origin.x-point.x,dy=g.origin.y-point.y,d=pullLength(dx,dy);
    if(d<engageRadius){
+    if(holding(g,dx,dy))return;
     if(g.engaged)cancel();
     return;
    }
@@ -111,22 +131,22 @@ function bindShotInput(canvas,{project,select,legal,preview,submit,deselect,cent
     if(g.resume){
      // Retain the adjusted heading as an offset. Rotation is independent
      // of the radial dead zone, even when power is already at its limit.
-     const ref=g.resume,dr=d-ref.distance;
-     // While lifting the second finger the thumb can slip a pixel.
+     const ref=g.resume,dr=d-ref.distance,guard=g.guard;
+     // While lifting the second finger the thumb can slip a few pixels.
      // Keep the chosen direction near the hand-off, blend back to
      // normal steering on a deliberate drag. Only use pointer motion.
      if(ref.sight){
       const {x,y,angle}=ref.sight,travel=Math.hypot(dx-x,dy-y);
-      if(travel<=3)g.angle=angle;
-      else if(travel<6)g.angle=wrap(angle+wrap(g.rawAngle+ref.offset-angle)*(travel-3)/3);
+      if(travel<=guard)g.angle=angle;
+      else if(travel<2*guard)g.angle=wrap(angle+wrap(g.rawAngle+ref.offset-angle)*(travel-guard)/guard);
       else ref.sight=null;
      }
      if(!ref.sight)g.angle=wrap(g.rawAngle+ref.offset);
-     const change=Math.sign(dr)*Math.max(0,Math.abs(dr)-3);
+     const change=Math.sign(dr)*Math.max(0,Math.abs(dr)-guard);
      ref.distance+=change;
      power(g,change*(1-minPower)/g.span);
     }else{
-     g.power=minPower+(1-minPower)*Math.min(1,(d-engageRadius)/g.span);
+     g.power=d>=engageRadius+g.span-pullTolerance?1:minPower+(1-minPower)*(d-engageRadius)/g.span;
      g.angle=g.rawAngle;
     }
    }
@@ -173,6 +193,11 @@ function bindShotInput(canvas,{project,select,legal,preview,submit,deselect,cent
   const point=project(e);if(!point)return;
   if(grip){
    if(e.pointerType!=='touch'||!grip.touch||grip.sight||grip.hold!==grip.pull||e.pointerId===grip.pull)return;
+   // Only the return to a single contact needs protection. Three pitch
+   // units shrink to barely a pixel on a phone. Use the actual projection,
+   // including rotation and letterboxing, for this gesture only.
+   const offset=project({clientX:e.clientX+3,clientY:e.clientY});
+   grip.guard=Math.max(3,offset?Math.hypot(offset.x-point.x,offset.y-point.y)||0:0);
    if(grip.engaged){
     const b=center?.(grip.slot);
     const fineAngle=b&&Math.hypot(point.x-b.x,point.y-b.y)<=b.r?grip.angle:null;
@@ -195,7 +220,7 @@ function bindShotInput(canvas,{project,select,legal,preview,submit,deselect,cent
   // The first deliberate drag determines who pulls when the contacts overlap.
   if(e.pointerId===grip.hold&&grip.pull!==grip.hold&&!grip.engaged){
    const p=project(e),o=grip.home;grip.anchor31=p;
-   if(p&&Math.hypot(p.x-o.x,p.y-o.y)>=engageRadius){
+   if(p&&pullLength(p.x-o.x,p.y-o.y)>=engageRadius){
     grip.sight={id:grip.pull,start:grip.origin};
     grip.pull=grip.hold;grip.origin=o;
    }
@@ -203,16 +228,17 @@ function bindShotInput(canvas,{project,select,legal,preview,submit,deselect,cent
   if(e.pointerId===grip.hold&&grip.pull!==grip.hold)grip.anchor31=project(e);
   if(e.pointerId===grip.pull||e.pointerId===grip.sight?.id)update(e.pointerId,project(e));
  };
+ // The first contact may shift slightly when the second finger lifts.
+ // Preserve the last visible vector on all three kinds of hand-off.
+ function resumeDrag(g){
+  g.resume={distance:g.distance,offset:g.angle-g.rawAngle,sight:{
+   x:g.distance*Math.cos(g.rawAngle),y:g.distance*Math.sin(g.rawAngle),angle:g.angle
+  }};
+ }
  canvas.onpointerup=e=>{
   if(!grip||!consistent())return;
   if(e.pointerId===grip.sight?.id){
-   if(grip.sight.moved||grip.sight.fineAngle!=null){
-    const g=grip;
-    g.resume={distance:g.distance,offset:g.angle-g.rawAngle};
-    if(g.sight.fineAngle!=null)g.resume.sight={
-     x:g.distance*Math.cos(g.rawAngle),y:g.distance*Math.sin(g.rawAngle),angle:g.angle
-    };
-   }
+   if(grip.sight.moved||grip.sight.fineAngle!=null)resumeDrag(grip);
    grip.sight=null;return;
   }
   if(e.pointerId===grip.pull&&grip.hold!==grip.pull){
@@ -222,7 +248,7 @@ function bindShotInput(canvas,{project,select,legal,preview,submit,deselect,cent
    if(g.engaged){
     const p=g.anchor31||g.home;
     g.origin={x:p.x+g.distance*Math.cos(g.rawAngle),y:p.y+g.distance*Math.sin(g.rawAngle)};
-    g.resume={distance:g.distance,offset:g.angle-g.rawAngle};
+    resumeDrag(g);
    }else g.origin=g.home;
    return;
   }
@@ -234,7 +260,9 @@ function bindShotInput(canvas,{project,select,legal,preview,submit,deselect,cent
   // Submit exactly the visible preview. A lift alone cannot create a shot
   // or rotate it. Returning into the neutral area still cancels on release.
   const g=grip,p=project(e);
-  if(!p||!Number.isFinite(p.x+p.y)||(g.engaged&&Math.hypot(p.x-g.origin.x,p.y-g.origin.y)<engageRadius)){cancel();return}
+  if(!p||!Number.isFinite(p.x+p.y)){cancel();return}
+  const dx=g.origin.x-p.x,dy=g.origin.y-p.y;
+  if(g.engaged&&pullLength(dx,dy)<engageRadius&&!holding(g,dx,dy)){cancel();return}
   reset();
   if(g.action&&legal())submit(g.action,e);
   else if(g.repeat||g.hold!==g.pull||g.engaged)deselect();
@@ -245,6 +273,6 @@ function bindShotInput(canvas,{project,select,legal,preview,submit,deselect,cent
  reset.cancel=cancel;
  return reset;
 }
-const aimHelp='<p>Trek eerst de pijl tevoorschijn. Leg voor <b>fijn richten</b> je tweede vinger op het schijfje. Schuif dwars op de pijl. De punt draait langzaam mee en de kracht blijft gelijk. Laat je eerste vinger los om zo te schieten.</p><p>Wil je verder richten? Til je tweede vinger op. Voor een grotere draai zet je die vinger <b>naast</b> het schijfje en draai je eromheen. Schuif naar buiten voor meer kracht of naar binnen voor minder.</p>';
-return {bindActionTap,bindShotInput,pickDisc,preferences,changePreference,pulse,aimHelp,sensitivity:()=>settings[sensitivity][0]};
+const aimHelp='<p>Inzet is hoe ver je trekt. Op de balk is het witte streepje de maximale schotkracht van deze speler. Bij volle inzet raakt het geel de streep. Vrij bereik is hoe ver de schijf zonder botsing zou rollen. 100% is één veldlengte.</p><p>Trek eerst de pijl tevoorschijn. Leg voor <b>fijn richten</b> je tweede vinger op het schijfje. Schuif dwars op de pijl. De punt draait langzaam mee en de kracht blijft gelijk. Laat je eerste vinger los om zo te schieten.</p><p>Wil je verder richten? Til je tweede vinger op. Voor een grotere draai zet je die vinger <b>naast</b> het schijfje en draai je eromheen. Schuif naar buiten voor meer kracht of naar binnen voor minder.</p>';
+return {bindActionTap,bindShotInput,pickDisc,preferences,changePreference,resetControls,canVibrate,pulse,aimHelp,sensitivity:()=>settings[sensitivity][0]};
 })();

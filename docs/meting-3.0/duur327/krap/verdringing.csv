@@ -1,0 +1,30 @@
+dag,club,club_id,komst,komst_id,eerder,eerder_id,doel_pct,al_gespeeld,al_inzetbaar,inzetbaar,ervoor,met_rapport,met_werkelijk_niveau,nodig,extra_tekort,minuten_team_per_duel,duels_te_veel_toegezegd,einde_gespeeld,einde_inzetbaar,doel_gehaald
+2,Penafiel,c259,Amine Mathlouthi,p1fivyvk-20,Bruno Carvalho,pne8wje-3,82,0,0,630,629.99,629.95,629.95,516.6,0,595.35,14,720,720,ja
+3,Braga,c241,Mason Jones,pd1hznc-5,Danny Cole,ps4ksxm-0,90,0,0,810,809.43,806.86,806.89,729.0,0,569.38,17,990,990,ja
+4,Hamburger SV,c83,Simone Rinaldi,pepflt6-3,Florian Koch,pd8izwp-1,78,0,0,630,629.86,629.35,629.35,491.4,0,591.3,7,802.01,810,ja
+4,Villarreal,c106,Fraser Anderson,ph11mp4-0,Jarell Williams,pya4rpw-5,69,0,0,1530,1198.74,823.89,816.28,1055.7,231.81,513.45,17,1680.54,1800,ja
+5,Lecce,c153,André Simões,p81k1ms-3,Moritz König,p1cnb696-6,75,0,0,1260,1260.0,1250.0,1250.0,945.0,0,343.9,0,1041.56,1041.55625,ja
+6,Go Ahead Eagles,c8,Hamza Jaziri,p1j6ag1f-0,Leonardo Costa,p1hzgp9w-7,79,0,0,630,629.92,629.45,629.45,497.7,0,467.55,7,777,810,ja
+7,West Ham,c50,Ethan Morgan,puy9je8-9,Serge Traoré,p56xhkc-0,74,0,0,630,629.86,629.36,629.36,466.2,0,516.15,14,810,810,ja
+8,Newcastle United,c41,Pablo Ramos,pjwf099-7,Endri Zhegrova,p1o6u0ta-4,63,0,0,1530,854.14,423.1,425.83,963.9,431.03,439.65,0,0,180,nee
+10,Go Ahead Eagles,c8,Quinten van der Heijden,p11wf8as-7,Leonardo Costa,p1hzgp9w-7,79,0,0,630,629.45,620.34,621.26,497.7,0,541.35,7,777,810,ja
+14,Antwerp,c211,Mathis Perrin,p1w7chbs-0,Robin Berger,p7cbl9d-4,75,0,0,1260,1244.51,1229.44,1229.44,945.0,0,541.8,7,1348.65,1380,ja
+14,Osasuna,c114,Ivo Grgić,p60pehq-2,Georges Mbuku,p1c2m2rp-8,76,0,0,630,624.74,582.58,582.58,478.8,0,515.7,14,704.69,810,ja
+15,Deportivo La Coruña,c900133,Marcos Garrido,p19455h4-3,Andreas Sørensen,piezn5z-5,73,0,0,1260,1259.96,1259.87,1259.87,919.8,0,583.2,14,1170,1170,ja
+16,Manchester United,c39,Nemanja Kostić,p19l2b11-1,Marko Pavić,p7dy2tj-4,72,0,0,810,808.86,805.6,805.82,583.2,0,547.76,17,900,900,ja
+17,Strasbourg,c177,Pedro Antunes,p1fg9ty1-2,Fraser Wallace,pwew6l4-4,72,0,0,1530,1268.53,964.73,1083.52,1101.6,136.87,424.35,0,1158.13,1800,nee
+18,Rayo Vallecano,c111,Sergio Blanco,pjmfeka-6,Lennart Friedrich,pecheol-5,76,0,0,1260,1238.94,1200.55,1200.55,957.6,0,544.5,7,1380.38,1440,ja
+21,Tondela,c252,Warren Durand,p1qpg6ja-3,Yari De Clercq,p1o4jya5-0,72,0,0,1350,1331.57,1290.66,1291.5,972.0,0,549.9,15,1574.65,1620,ja
+22,Monza,c155,Hamza Berrada,pdvr7bk-7,Joep de Bruijn,ph28oux-1,69,0,0,1350,1341.2,1320.05,1320.15,931.5,0,520.65,15,1470,1470,ja
+22,Paris FC,c181,Íñigo Cano,pfjothe-1,Ante Kovačević,pf6bcvf-7,70,0,0,1350,1330.62,1285.75,1288.22,945.0,0,475.2,15,1350,1350,ja
+23,Hoffenheim,c75,Kristóf Fekete,p3hhqm2-3,Jarell Moore,p1yvft68-8,77,0,0,1350,1341.12,1324.29,1325.12,1039.5,0,513.0,15,1428.06,1440,ja
+23,Inter,c136,Ismaël Roy,pqm6kod-4,Jorge Castro,p145rknk-3,74,0,0,1620,1607.46,1551.28,1554.69,1198.8,0,455.4,18,2057.6,2070,ja
+24,Derby County,c64,Thiago Batista,pc9qpwf-6,Niklas Meyer,p1mc037m-4,83,90,90,1260,1259.84,1259.36,1259.36,1030.5,0,588.25,14,1350,1350,ja
+24,Belenenses,c267,Henrique Machado,p1j0uqq5-6,Antonio Fabbri,prjksl5-6,75,90,90,1350,1349.9,1349.76,1349.76,990.0,0,625.35,15,1440,1440,ja
+24,Eibar,c124,Romain Janssens,p1s59r30-7,Noah Schouten,p5n9teg-5,85,0,0,1350,1347.77,1344.28,1345.43,1147.5,0,586.8,15,1556.49,1560,ja
+25,Hamburger SV,c83,Raúl Serrano,pepq0eh-4,Florian Koch,pd8izwp-1,78,0,0,720,711.57,693.14,695.91,561.6,0,595.8,15,802.01,810,ja
+25,Hamburger SV,c83,Raúl Serrano,pepq0eh-4,Simone Rinaldi,pepflt6-3,72,0,0,720,707.86,681.72,685.61,518.4,0,595.8,15,758.1,810,ja
+25,Newcastle United,c41,Niklas Klein,p1jck531-4,Endri Zhegrova,p1o6u0ta-4,63,0,0,1620,502.48,235.59,233.57,1020.6,266.89,492.75,18,0,180,nee
+25,Newcastle United,c41,Niklas Klein,p1jck531-4,Pablo Ramos,pjwf099-7,78,0,0,1620,1585.57,1532.09,1531.25,1263.6,0,492.75,18,1594.87,1620,ja
+26,Arouca,c247,Nuno Carvalho,p1ijfwnu-5,Antoine Traoré,p16as7jn-4,67,0,0,1350,1346.51,1203.71,1238.04,904.5,0,483.75,15,1271.16,1350,ja
+26,Cremonese,c157,Rubén López,p1of13xi-6,Arne Desmet,p19a4pal-2,61,0,0,1350,1340.29,1329.94,1334.83,823.5,0,519.3,15,1313.37,1350,ja

@@ -1,0 +1,101 @@
+alle voor {'clubseizoenen': 126, 'verbod': 43, 'kas≤0': 60, 'loonruimte≤0': 58, 'doel<7': 1, 'zomer<7': 10, 'planning': 126, 'aandacht': 126, 'actief': 83, 'bekeken': 16277, 'huurgesprekken': 274, 'opties': 40, 'huurkeuze': 3, 'lopend': 21, 'instroom': 25, 'uitstroom': 4, 'zeven': 8}
+alle na {'clubseizoenen': 126, 'verbod': 43, 'kas≤0': 60, 'loonruimte≤0': 58, 'doel<7': 0, 'zomer<7': 0, 'planning': 126, 'aandacht': 126, 'actief': 83, 'bekeken': 16596, 'huurgesprekken': 274, 'opties': 40, 'huurkeuze': 3, 'lopend': 19, 'instroom': 27, 'uitstroom': 3, 'zeven': 10}
+zes voor {'clubseizoenen': 46, 'verbod': 5, 'kas≤0': 11, 'loonruimte≤0': 23, 'doel<7': 0, 'zomer<7': 1, 'planning': 46, 'aandacht': 46, 'actief': 41, 'bekeken': 7232, 'huurgesprekken': 135, 'opties': 17, 'huurkeuze': 1, 'lopend': 9, 'instroom': 8, 'uitstroom': 1, 'zeven': 8}
+zes na {'clubseizoenen': 46, 'verbod': 5, 'kas≤0': 11, 'loonruimte≤0': 23, 'doel<7': 0, 'zomer<7': 0, 'planning': 46, 'aandacht': 46, 'actief': 41, 'bekeken': 7387, 'huurgesprekken': 135, 'opties': 17, 'huurkeuze': 1, 'lopend': 7, 'instroom': 10, 'uitstroom': 1, 'zeven': 10}
+vijf voor {'clubseizoenen': 31, 'verbod': 10, 'kas≤0': 16, 'loonruimte≤0': 15, 'doel<7': 0, 'zomer<7': 2, 'planning': 31, 'aandacht': 31, 'actief': 21, 'bekeken': 3961, 'huurgesprekken': 67, 'opties': 11, 'huurkeuze': 0, 'lopend': 7, 'instroom': 4, 'uitstroom': 0, 'zeven': 0}
+vijf na {'clubseizoenen': 31, 'verbod': 10, 'kas≤0': 16, 'loonruimte≤0': 15, 'doel<7': 0, 'zomer<7': 0, 'planning': 31, 'aandacht': 31, 'actief': 21, 'bekeken': 4062, 'huurgesprekken': 67, 'opties': 11, 'huurkeuze': 0, 'lopend': 7, 'instroom': 4, 'uitstroom': 0, 'zeven': 0}
+minder voor {'clubseizoenen': 49, 'verbod': 28, 'kas≤0': 33, 'loonruimte≤0': 20, 'doel<7': 1, 'zomer<7': 7, 'planning': 49, 'aandacht': 49, 'actief': 21, 'bekeken': 5084, 'huurgesprekken': 72, 'opties': 12, 'huurkeuze': 2, 'lopend': 5, 'instroom': 13, 'uitstroom': 3, 'zeven': 0}
+minder na {'clubseizoenen': 49, 'verbod': 28, 'kas≤0': 33, 'loonruimte≤0': 20, 'doel<7': 0, 'zomer<7': 0, 'planning': 49, 'aandacht': 49, 'actief': 21, 'bekeken': 5147, 'huurgesprekken': 72, 'opties': 12, 'huurkeuze': 2, 'lopend': 5, 'instroom': 13, 'uitstroom': 2, 'zeven': 0}
+ruimte voor {'clubseizoenen': 42, 'verbod': 0, 'kas≤0': 0, 'loonruimte≤0': 0, 'doel<7': 0, 'zomer<7': 1, 'planning': 42, 'aandacht': 42, 'actief': 42, 'bekeken': 8488, 'huurgesprekken': 140, 'opties': 33, 'huurkeuze': 2, 'lopend': 15, 'instroom': 23, 'uitstroom': 1, 'zeven': 8}
+ruimte na {'clubseizoenen': 42, 'verbod': 0, 'kas≤0': 0, 'loonruimte≤0': 0, 'doel<7': 0, 'zomer<7': 0, 'planning': 42, 'aandacht': 42, 'actief': 42, 'bekeken': 8656, 'huurgesprekken': 140, 'opties': 33, 'huurkeuze': 2, 'lopend': 14, 'instroom': 24, 'uitstroom': 1, 'zeven': 9}
+exposure 118
+target 1
+next 10
+risk 2
+computed 1
+buy 7
+loan 1
+live 2
+4 c134 Huesca ['pcbv6bx-2'] → []
+7 c250 Casa Pia ['p19ofa7e-0'] → []
+got 2
+4 c134 Huesca [] → [['p7r16hw-1', None]]
+7 c250 Casa Pia [] → [['p1l6xsz6-1', None]]
+lost 1
+9 c242 Famalicão ['p1s9owcr-1'] → []
+post 3
+9 edada7d1 Fidan Uzuni FC Groningen
+9 cf25d2c7 Fidan Uzuni Famalicão
+3 ADO Den Haag {'budget': 10, 'wage': 4} 4 149 []
+3 Dynamo Dresden {} 3 79 []
+5 Sparta Rotterdam {} 3 91 []
+5 PEC Zwolle {'wage': 2, 'budget': 9, 'player': 3} 3 141 []
+5 Virton {} 3 128 []
+5 Tubize {} 3 129 []
+5 Casa Pia {'budget': 11, 'wage': 2} 3 162 []
+5 Torreense {} 3 103 []
+5 Portimonense {'budget': 6, 'player': 1, 'wage': 4} 3 127 []
+≤6 {'clubs': 126, 'eerder onder zeven': 1, 'basis': 537, 'lager': 0, 'hoger': 0, 'overtallig': 0, 'aangeboden': 0, 'wacht': 0, 'bodem': 0, 'overige': 46}
+7 {'clubs': 178, 'eerder onder zeven': 0, 'basis': 890, 'lager': 0, 'hoger': 44, 'overtallig': 0, 'aangeboden': 0, 'wacht': 0, 'bodem': 44, 'overige': 356}
+Basis en mediane toename in euro 0 2000.0
+8 {'clubs': 371, 'eerder onder zeven': 2, 'basis': 1855, 'lager': 0, 'hoger': 15, 'overtallig': 0, 'aangeboden': 0, 'wacht': 0, 'bodem': 15, 'overige': 1113}
+Basis en mediane toename in euro 10 303000
+prijs [1, 'c7', 'sc Heerenveen', 7, ['p1azfzt2-6', 'Sven Kok', 0, 0, 0, 0, 1164, 1317], [0, 0, 0, 1165, 1318]]
+prijs [1, 'c53', 'Coventry City', 7, ['pn1s8fh-6', 'Ryan White', 0, 0, 0, 0, 2010, 2282], [0, 0, 0, 2015, 2288]]
+prijs [1, 'c53', 'Coventry City', 7, ['pm7tfck-5', 'Oliver Fletcher', 0, 0, 0, 0, 738, 838], [0, 0, 0, 741, 841]]
+prijs [1, 'c61', 'Portsmouth', 7, ['p1sf0j0p-5', 'Ryan Stevens', 0, 0, 0, 0, 482, 553], [0, 0, 0, 483, 554]]
+prijs [1, 'c61', 'Portsmouth', 7, ['p1rl1pxs-6', 'Jamie Harris', 0, 0, 0, 0, 480, 551], [0, 0, 0, 481, 552]]
+prijs [1, 'c900066', 'Ipswich Town', 7, ['p1s5kg21-5', 'Serge Wissa', 0, 0, 0, 0, 1997, 2313], [0, 0, 0, 1998, 2314]]
+prijs [1, 'c900066', 'Ipswich Town', 7, ['p1rblmz4-6', 'Oliver Holt', 0, 0, 0, 0, 3693, 4277], [0, 0, 0, 3694, 4279]]
+prijs [1, 'c74', 'Eintracht Frankfurt', 7, ['pzuy69i-6', 'Jan Kučera', 0, 0, 0, 0, 11607, 12240], [0, 0, 0, 11644, 12279]]
+prijs [1, 'c74', 'Eintracht Frankfurt', 7, ['pzkykkj-5', 'Jamal Schwarz', 0, 0, 0, 0, 8739, 9215], [0, 0, 0, 8757, 9234]]
+prijs [1, 'c130', 'Valladolid', 7, ['p1epunwj-6', 'Marcos Lozano', 0, 0, 0, 0, 828, 912], [0, 0, 0, 829, 913]]
+prijs [1, 'c162', 'Empoli', 7, ['p10rt819-5', 'Sandro Mariani', 0, 0, 0, 0, 1986, 2076], [0, 0, 0, 1987, 2077]]
+prijs [1, 'c178', 'Brest', 7, ['p1ecl8wv-6', 'Mathis Lambert', 0, 0, 1, 0, 3782, 3979], [0, 1, 0, 3789, 3986]]
+prijs [1, 'c178', 'Brest', 7, ['p1emkulu-5', 'Benjamin Legrand', 0, 0, 1, 0, 2329, 2450], [0, 1, 0, 2330, 2451]]
+prijs [1, 'c189', 'Montpellier', 7, ['ptecztq-5', 'Jean Tshibola', 0, 0, 0, 0, 1356, 1403], [0, 0, 0, 1358, 1405]]
+prijs [1, 'c189', 'Montpellier', 7, ['pt4de4r-6', 'Caio Ramos', 0, 0, 0, 0, 585, 605], [0, 0, 0, 586, 606]]
+prijs [1, 'c204', 'Union SG', 8, ['p1giqev7-0', 'Olivier Boni', 1, 0, 0, 0, 132684, 149581], [0, 0, 0, 134945, 152130]]
+prijs [1, 'c204', 'Union SG', 8, ['p1hmotn3-4', 'Nathan De Smet', 1, 0, 0, 0, 52530, 59220], [0, 0, 0, 53215, 59992]]
+prijs [1, 'c204', 'Union SG', 8, ['p1g8qt68-1', 'Cédric Peeters', 1, 0, 0, 0, 18376, 20716], [0, 0, 0, 18638, 21012]]
+prijs [1, 'c204', 'Union SG', 8, ['p1h2pm95-2', 'Carlos Quiñónez', 1, 0, 0, 0, 39729, 44788], [0, 0, 0, 40973, 46191]]
+prijs [1, 'c204', 'Union SG', 8, ['p1gsq0k6-3', 'Lander Claes', 1, 0, 0, 0, 10635, 11989], [0, 0, 0, 10820, 12198]]
+prijs [1, 'c204', 'Union SG', 8, ['p1i6o111-6', 'Aurélien Fofana', 0, 0, 0, 0, 6248, 7044], [0, 0, 0, 6405, 7221]]
+prijs [1, 'c204', 'Union SG', 8, ['p1hcp7y4-5', 'Arne Hermans', 0, 0, 0, 0, 6551, 7385], [0, 0, 0, 6674, 7524]]
+prijs [1, 'c204', 'Union SG', 8, ['p1hwofc2-7', 'Piotr Majewski', 0, 0, 0, 0, 7322, 8254], [0, 0, 0, 7404, 8347]]
+prijs [1, 'c245', 'Santa Clara', 7, ['pqzdh6v-5', 'Fábio Lopes', 0, 0, 0, 0, 1075, 1150], [0, 0, 0, 1076, 1151]]
+prijs [1, 'c245', 'Santa Clara', 7, ['pr9d2vu-6', 'Igor Gomes', 0, 0, 0, 0, 749, 801], [0, 0, 0, 750, 802]]
+prijs [1, 'c256', 'Torreense', 7, ['p313rzr-5', 'Hélio Pina', 0, 0, 0, 0, 422, 435], [0, 0, 0, 423, 437]]
+prijs [2, 'c135', 'Zaragoza', 7, ['p9nhpfu-8', 'Pablo Molina', 0, 0, 0, 0, 720, 801], [0, 0, 0, 721, 803]]
+prijs [2, 'c181', 'Paris FC', 7, ['pi0nt9v-6', 'Georges Diallo', 0, 0, 0, 0, 1504, 1678], [0, 0, 0, 1513, 1688]]
+prijs [2, 'c181', 'Paris FC', 7, ['pianeyu-5', 'Mehdi Chaalali', 0, 0, 0, 0, 1056, 1178], [0, 0, 0, 1061, 1184]]
+prijs [2, 'c205', 'Club Brugge', 8, ['p1ql67o8-4', 'Dries Mertens', 1, 0, 0, 1, 254970, 299670], [0, 0, 1, 257368, 302488]]
+prijs [2, 'c205', 'Club Brugge', 8, ['p9uv4zz-0', 'Sergio Castro', 1, 0, 0, 0, 76839, 90310], [0, 0, 0, 77594, 91197]]
+prijs [2, 'c205', 'Club Brugge', 8, ['p1sj3fj1-3', 'Cheikh Tuanzebe', 1, 0, 0, 0, 24711, 29043], [0, 0, 0, 25082, 29479]]
+prijs [2, 'c205', 'Club Brugge', 8, ['p1rz4853-1', 'Louis Thomas', 1, 0, 0, 0, 16074, 18892], [0, 0, 0, 16332, 19195]]
+prijs [2, 'c205', 'Club Brugge', 8, ['p1rp4mg4-0', 'Rhys Clarke', 1, 0, 0, 0, 13600, 15984], [0, 0, 0, 13929, 16371]]
+prijs [2, 'c205', 'Club Brugge', 8, ['p1s93tu2-2', 'Nathan David', 0, 0, 0, 0, 7241, 8510], [0, 0, 0, 7353, 8642]]
+prijs [2, 'c205', 'Club Brugge', 8, ['p1qv5td7-5', 'Ibrahim Legrand', 0, 0, 0, 0, 6149, 7227], [0, 0, 0, 6189, 7274]]
+prijs [2, 'c223', 'Dender', 7, ['pg8znb-5', 'Jelle Mertens', 0, 0, 1, 0, 334, 346], [0, 1, 0, 335, 347]]
+prijs [2, 'c246', 'Moreirense', 7, ['p1yf85xp-0', 'Riechedly Hooi', 0, 0, 0, 0, 2116, 2433], [0, 0, 0, 2117, 2434]]
+prijs [2, 'c246', 'Moreirense', 7, ['p1wrajrv-6', 'Bruno Gomes', 0, 0, 0, 0, 1015, 1167], [0, 0, 0, 1016, 1168]]
+prijs [3, 'c53', 'Coventry City', 7, ['pldum9n-0', 'Ryan Thompson', 0, 0, 0, 0, 5211, 5905], [0, 0, 0, 5217, 5912]]
+prijs [3, 'c53', 'Coventry City', 7, ['p17x0r3v-9', 'Bram van den Broek', 0, 0, 0, 0, 2330, 2640], [0, 0, 0, 2333, 2644]]
+prijs [4, 'c81', 'Union Berlin', 7, ['po90afi-8', 'Kai Hofmann', 0, 0, 0, 0, 1917, 2091], [0, 0, 0, 1926, 2101]]
+prijs [4, 'c81', 'Union Berlin', 7, ['p6rpta4-6', 'Leo Heikkinen', 0, 0, 0, 0, 231, 252], [0, 0, 0, 232, 253]]
+prijs [5, 'c95', 'Magdeburg', 7, ['pi31i1k-3', 'Kevin Friedrich', 0, 0, 0, 0, 2274, 2493], [0, 0, 0, 2276, 2495]]
+prijs [5, 'c95', 'Magdeburg', 7, ['ptypgbz-12', 'Roman Petrenko', 0, 0, 1, 0, 1550, 1625], [0, 1, 0, 1555, 1630]]
+prijs [6, 'c43', 'Bournemouth', 7, ['p1rwqy92-4', 'Pedro Teixeira', 0, 0, 1, 0, 2965, 3015], [0, 1, 0, 2982, 3033]]
+prijs [6, 'c43', 'Bournemouth', 7, ['pwavsxc-3', 'Milan Janssen', 0, 0, 0, 0, 1475, 1525], [0, 0, 0, 1477, 1527]]
+prijs [7, 'c113', 'Alavés', 7, ['pme1o0b-4', 'Jan Fuchs', 0, 0, 1, 0, 825, 897], [0, 1, 0, 828, 900]]
+prijs [8, 'c207', 'Genk', 7, ['p1fcyepf-8', 'Daichi Watanabe', 0, 0, 0, 0, 483, 531], [0, 0, 0, 486, 534]]
+prijs [8, 'c207', 'Genk', 7, ['pxz3vy2-2', 'Levi Vos', 0, 0, 1, 0, 255, 268], [0, 1, 0, 257, 270]]
+prijs [9, 'c84', 'Hertha BSC', 7, ['psgi6gw-9', 'Malick Hofmann', 0, 0, 0, 0, 838, 883], [0, 0, 0, 840, 885]]
+prijs [10, 'c5', 'N.E.C.', 7, ['p1ydf76v-2', 'Felix Schwarz', 0, 0, 0, 0, 2132, 2384], [0, 0, 0, 2140, 2393]]
+prijs [10, 'c5', 'N.E.C.', 7, ['p1hb5ycc-0', 'Habib Owona', 0, 0, 1, 0, 1415, 1499], [0, 1, 0, 1426, 1510]]
+prijs [10, 'c48', 'Leeds United', 7, ['p14nm496-1', 'Aleix Ortega', 0, 0, 0, 0, 3521, 4061], [0, 0, 0, 3522, 4063]]
+prijs [10, 'c48', 'Leeds United', 7, ['p3s7s1e-5', 'Tommaso Ferrari', 0, 0, 0, 0, 10573, 12196], [0, 0, 0, 10576, 12199]]
+prijs [10, 'c241', 'Braga', 7, ['p16zl1if-3', 'Mathis Diallo', 0, 0, 1, 0, 416, 448], [0, 1, 0, 417, 449]]
+prijs [10, 'c241', 'Braga', 7, ['pzziyrm-6', 'Wesley Camara', 0, 0, 1, 0, 231, 249], [0, 1, 0, 232, 250]]
+prijs [10, 'c257', 'Farense', 7, ['p17dsxl2-4', 'Bernardo Cruz', 0, 0, 1, 0, 541, 567], [0, 1, 0, 544, 570]]
+prijs [10, 'c257', 'Farense', 7, ['p12c8z8e-1', 'Siebe Hendrickx', 0, 0, 1, 0, 68, 71], [0, 1, 0, 69, 72]]

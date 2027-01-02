@@ -1,0 +1,273 @@
+{"seed":23901,"clubs":272,"worker":"05b2c093a876e3cb524e2d040995d7160fe5183c46636d84070f0b1895089f0e"}
+{"club":"c0","name":"PSV","country":"Nederland","division":0,"status":"Getekend","coach":"me"}
+{"club":"c1","name":"Feyenoord","country":"Nederland","division":0,"status":"Getekend","coach":"me"}
+{"club":"c2","name":"Ajax","country":"Nederland","division":0,"status":"Getekend","coach":"me"}
+{"club":"c3","name":"AZ","country":"Nederland","division":0,"status":"Getekend","coach":"me"}
+{"club":"c4","name":"FC Twente","country":"Nederland","division":0,"status":"Getekend","coach":"me"}
+{"club":"c5","name":"N.E.C.","country":"Nederland","division":0,"status":"Getekend","coach":"me"}
+{"club":"c6","name":"FC Utrecht","country":"Nederland","division":0,"status":"Getekend","coach":"me"}
+{"club":"c7","name":"sc Heerenveen","country":"Nederland","division":0,"status":"Getekend","coach":"me"}
+{"club":"c8","name":"Go Ahead Eagles","country":"Nederland","division":1,"status":"Getekend","coach":"me"}
+{"club":"c9","name":"Sparta Rotterdam","country":"Nederland","division":1,"status":"Getekend","coach":"me"}
+{"club":"c10","name":"FC Groningen","country":"Nederland","division":1,"status":"Getekend","coach":"me"}
+{"club":"c11","name":"Fortuna Sittard","country":"Nederland","division":1,"status":"Getekend","coach":"me"}
+{"club":"c12","name":"PEC Zwolle","country":"Nederland","division":1,"status":"Getekend","coach":"me"}
+{"club":"c13","name":"Heracles Almelo","country":"Nederland","division":1,"status":"Getekend","coach":"me"}
+{"club":"c14","name":"Excelsior","country":"Nederland","division":1,"status":"Getekend","coach":"me"}
+{"club":"c15","name":"SC Cambuur","country":"Nederland","division":1,"status":"Getekend","coach":"me"}
+{"club":"c16","name":"ADO Den Haag","country":"Nederland","division":2,"status":"Getekend","coach":"me"}
+{"club":"c17","name":"NAC Breda","country":"Nederland","division":2,"status":"Getekend","coach":"me"}
+{"club":"c18","name":"Telstar","country":"Nederland","division":2,"status":"Getekend","coach":"me"}
+{"club":"c19","name":"FC Volendam","country":"Nederland","division":2,"status":"Getekend","coach":"me"}
+{"club":"c20","name":"Almere City","country":"Nederland","division":2,"status":"Getekend","coach":"me"}
+{"club":"c21","name":"RKC Waalwijk","country":"Nederland","division":2,"status":"Getekend","coach":"me"}
+{"club":"c22","name":"Willem II","country":"Nederland","division":2,"status":"Getekend","coach":"me"}
+{"club":"c23","name":"Roda JC Kerkrade","country":"Nederland","division":2,"status":"Getekend","coach":"me"}
+{"club":"c24","name":"De Graafschap","country":"Nederland","division":3,"status":"Getekend","coach":"me"}
+{"club":"c25","name":"FC Emmen","country":"Nederland","division":3,"status":"Getekend","coach":"me"}
+{"club":"c26","name":"Vitesse","country":"Nederland","division":3,"status":"Getekend","coach":"me"}
+{"club":"c27","name":"FC Den Bosch","country":"Nederland","division":3,"status":"Getekend","coach":"me"}
+{"club":"c28","name":"VVV-Venlo","country":"Nederland","division":3,"status":"Getekend","coach":"me"}
+{"club":"c29","name":"FC Dordrecht","country":"Nederland","division":3,"status":"Getekend","coach":"me"}
+{"club":"c30","name":"TOP Oss","country":"Nederland","division":3,"status":"Getekend","coach":"me"}
+{"club":"c31","name":"FC Eindhoven","country":"Nederland","division":3,"status":"Getekend","coach":"me"}
+{"club":"c32","name":"MVV Maastricht","country":"Nederland","division":4,"status":"Getekend","coach":"me"}
+{"club":"c33","name":"Helmond Sport","country":"Nederland","division":4,"status":"Getekend","coach":"me"}
+{"club":"c34","name":"Arsenal","country":"Engeland","division":0,"status":"Getekend","coach":"me"}
+{"club":"c35","name":"Manchester City","country":"Engeland","division":0,"status":"Getekend","coach":"me"}
+{"club":"c36","name":"Liverpool","country":"Engeland","division":0,"status":"Getekend","coach":"me"}
+{"club":"c37","name":"Chelsea","country":"Engeland","division":0,"status":"Getekend","coach":"me"}
+{"club":"c38","name":"Aston Villa","country":"Engeland","division":0,"status":"Getekend","coach":"me"}
+{"club":"c39","name":"Manchester United","country":"Engeland","division":0,"status":"Getekend","coach":"me"}
+{"club":"c40","name":"Tottenham","country":"Engeland","division":0,"status":"Getekend","coach":"me"}
+{"club":"c41","name":"Newcastle United","country":"Engeland","division":0,"status":"Getekend","coach":"me"}
+{"club":"c42","name":"Brighton","country":"Engeland","division":1,"status":"Getekend","coach":"me"}
+{"club":"c43","name":"Bournemouth","country":"Engeland","division":1,"status":"Getekend","coach":"me"}
+{"club":"c44","name":"Brentford","country":"Engeland","division":1,"status":"Getekend","coach":"me"}
+{"club":"c45","name":"Everton","country":"Engeland","division":1,"status":"Getekend","coach":"me"}
+{"club":"c46","name":"Crystal Palace","country":"Engeland","division":1,"status":"Getekend","coach":"me"}
+{"club":"c47","name":"Nottingham Forest","country":"Engeland","division":1,"status":"Getekend","coach":"me"}
+{"club":"c48","name":"Leeds United","country":"Engeland","division":1,"status":"Getekend","coach":"me"}
+{"club":"c49","name":"Fulham","country":"Engeland","division":1,"status":"Getekend","coach":"me"}
+{"club":"c50","name":"West Ham","country":"Engeland","division":2,"status":"Getekend","coach":"me"}
+{"club":"c51","name":"Wolves","country":"Engeland","division":2,"status":"Getekend","coach":"me"}
+{"club":"c52","name":"Sunderland","country":"Engeland","division":2,"status":"Getekend","coach":"me"}
+{"club":"c53","name":"Coventry City","country":"Engeland","division":2,"status":"Getekend","coach":"me"}
+{"club":"c54","name":"Southampton","country":"Engeland","division":2,"status":"Getekend","coach":"me"}
+{"club":"c55","name":"Burnley","country":"Engeland","division":2,"status":"Getekend","coach":"me"}
+{"club":"c56","name":"Middlesbrough","country":"Engeland","division":2,"status":"Getekend","coach":"me"}
+{"club":"c57","name":"West Brom","country":"Engeland","division":2,"status":"Getekend","coach":"me"}
+{"club":"c58","name":"Sheffield United","country":"Engeland","division":3,"status":"Getekend","coach":"me"}
+{"club":"c59","name":"Norwich City","country":"Engeland","division":3,"status":"Getekend","coach":"me"}
+{"club":"c60","name":"Stoke City","country":"Engeland","division":3,"status":"Getekend","coach":"me"}
+{"club":"c61","name":"Portsmouth","country":"Engeland","division":3,"status":"Getekend","coach":"me"}
+{"club":"c62","name":"Leicester City","country":"Engeland","division":3,"status":"Getekend","coach":"me"}
+{"club":"c63","name":"Bristol City","country":"Engeland","division":3,"status":"Getekend","coach":"me"}
+{"club":"c64","name":"Derby County","country":"Engeland","division":3,"status":"Getekend","coach":"me"}
+{"club":"c65","name":"Watford","country":"Engeland","division":3,"status":"Getekend","coach":"me"}
+{"club":"c66","name":"Oxford United","country":"Engeland","division":4,"status":"Getekend","coach":"me"}
+{"club":"c67","name":"Plymouth Argyle","country":"Engeland","division":4,"status":"Getekend","coach":"me"}
+{"club":"c68","name":"Bayern München","country":"Duitsland","division":0,"status":"Getekend","coach":"me"}
+{"club":"c69","name":"Borussia Dortmund","country":"Duitsland","division":0,"status":"Getekend","coach":"me"}
+{"club":"c70","name":"Bayer Leverkusen","country":"Duitsland","division":0,"status":"Getekend","coach":"me"}
+{"club":"c71","name":"RB Leipzig","country":"Duitsland","division":0,"status":"Getekend","coach":"me"}
+{"club":"c72","name":"VfB Stuttgart","country":"Duitsland","division":0,"status":"Getekend","coach":"me"}
+{"club":"c73","name":"Freiburg","country":"Duitsland","division":0,"status":"Getekend","coach":"me"}
+{"club":"c74","name":"Eintracht Frankfurt","country":"Duitsland","division":0,"status":"Getekend","coach":"me"}
+{"club":"c75","name":"Hoffenheim","country":"Duitsland","division":0,"status":"Getekend","coach":"me"}
+{"club":"c76","name":"Werder Bremen","country":"Duitsland","division":1,"status":"Getekend","coach":"me"}
+{"club":"c77","name":"Mainz 05","country":"Duitsland","division":1,"status":"Getekend","coach":"me"}
+{"club":"c78","name":"Borussia Mönchengladbach","country":"Duitsland","division":1,"status":"Getekend","coach":"me"}
+{"club":"c79","name":"Augsburg","country":"Duitsland","division":1,"status":"Getekend","coach":"me"}
+{"club":"c80","name":"Wolfsburg","country":"Duitsland","division":1,"status":"Getekend","coach":"me"}
+{"club":"c81","name":"Union Berlin","country":"Duitsland","division":1,"status":"Getekend","coach":"me"}
+{"club":"c82","name":"1. FC Köln","country":"Duitsland","division":1,"status":"Getekend","coach":"me"}
+{"club":"c83","name":"Hamburger SV","country":"Duitsland","division":1,"status":"Getekend","coach":"me"}
+{"club":"c84","name":"Hertha BSC","country":"Duitsland","division":2,"status":"Getekend","coach":"me"}
+{"club":"c85","name":"Paderborn","country":"Duitsland","division":2,"status":"Getekend","coach":"me"}
+{"club":"c86","name":"Elversberg","country":"Duitsland","division":2,"status":"Getekend","coach":"me"}
+{"club":"c87","name":"Schalke 04","country":"Duitsland","division":2,"status":"Getekend","coach":"me"}
+{"club":"c88","name":"Kaiserslautern","country":"Duitsland","division":2,"status":"Getekend","coach":"me"}
+{"club":"c89","name":"St. Pauli","country":"Duitsland","division":2,"status":"Getekend","coach":"me"}
+{"club":"c90","name":"Hannover 96","country":"Duitsland","division":2,"status":"Getekend","coach":"me"}
+{"club":"c91","name":"Nürnberg","country":"Duitsland","division":2,"status":"Getekend","coach":"me"}
+{"club":"c92","name":"Bochum","country":"Duitsland","division":3,"status":"Getekend","coach":"me"}
+{"club":"c93","name":"Darmstadt","country":"Duitsland","division":3,"status":"Getekend","coach":"me"}
+{"club":"c94","name":"Holstein Kiel","country":"Duitsland","division":3,"status":"Getekend","coach":"me"}
+{"club":"c95","name":"Magdeburg","country":"Duitsland","division":3,"status":"Getekend","coach":"me"}
+{"club":"c96","name":"Karlsruher SC","country":"Duitsland","division":3,"status":"Getekend","coach":"me"}
+{"club":"c97","name":"Arminia Bielefeld","country":"Duitsland","division":3,"status":"Getekend","coach":"me"}
+{"club":"c98","name":"Dynamo Dresden","country":"Duitsland","division":3,"status":"Getekend","coach":"me"}
+{"club":"c99","name":"Fortuna Düsseldorf","country":"Duitsland","division":3,"status":"Getekend","coach":"me"}
+{"club":"c100","name":"Greuther Fürth","country":"Duitsland","division":4,"status":"Getekend","coach":"me"}
+{"club":"c101","name":"Preußen Münster","country":"Duitsland","division":4,"status":"Getekend","coach":"me"}
+{"club":"c102","name":"FC Barcelona","country":"Spanje","division":0,"status":"Getekend","coach":"me"}
+{"club":"c103","name":"Real Madrid","country":"Spanje","division":0,"status":"Getekend","coach":"me"}
+{"club":"c104","name":"Atlético Madrid","country":"Spanje","division":0,"status":"Getekend","coach":"me"}
+{"club":"c105","name":"Real Betis","country":"Spanje","division":0,"status":"Getekend","coach":"me"}
+{"club":"c106","name":"Villarreal","country":"Spanje","division":0,"status":"Getekend","coach":"me"}
+{"club":"c107","name":"Athletic Bilbao","country":"Spanje","division":0,"status":"Getekend","coach":"me"}
+{"club":"c108","name":"Real Sociedad","country":"Spanje","division":0,"status":"Getekend","coach":"me"}
+{"club":"c109","name":"Valencia","country":"Spanje","division":0,"status":"Getekend","coach":"me"}
+{"club":"c110","name":"Celta Vigo","country":"Spanje","division":1,"status":"Getekend","coach":"me"}
+{"club":"c111","name":"Rayo Vallecano","country":"Spanje","division":1,"status":"Getekend","coach":"me"}
+{"club":"c112","name":"Sevilla","country":"Spanje","division":1,"status":"Getekend","coach":"me"}
+{"club":"c113","name":"Alavés","country":"Spanje","division":1,"status":"Getekend","coach":"me"}
+{"club":"c114","name":"Osasuna","country":"Spanje","division":1,"status":"Getekend","coach":"me"}
+{"club":"c115","name":"Espanyol","country":"Spanje","division":1,"status":"Getekend","coach":"me"}
+{"club":"c116","name":"Mallorca","country":"Spanje","division":1,"status":"Getekend","coach":"me"}
+{"club":"c117","name":"Girona","country":"Spanje","division":1,"status":"Getekend","coach":"me"}
+{"club":"c118","name":"Levante","country":"Spanje","division":2,"status":"Getekend","coach":"me"}
+{"club":"c119","name":"Elche","country":"Spanje","division":2,"status":"Getekend","coach":"me"}
+{"club":"c120","name":"Getafe","country":"Spanje","division":2,"status":"Getekend","coach":"me"}
+{"club":"c121","name":"Almería","country":"Spanje","division":2,"status":"Getekend","coach":"me"}
+{"club":"c122","name":"Racing Santander","country":"Spanje","division":2,"status":"Getekend","coach":"me"}
+{"club":"c123","name":"Las Palmas","country":"Spanje","division":2,"status":"Getekend","coach":"me"}
+{"club":"c124","name":"Eibar","country":"Spanje","division":2,"status":"Getekend","coach":"me"}
+{"club":"c125","name":"Real Oviedo","country":"Spanje","division":2,"status":"Getekend","coach":"me"}
+{"club":"c126","name":"Granada","country":"Spanje","division":3,"status":"Getekend","coach":"me"}
+{"club":"c127","name":"Málaga","country":"Spanje","division":3,"status":"Getekend","coach":"me"}
+{"club":"c128","name":"Leganés","country":"Spanje","division":3,"status":"Getekend","coach":"me"}
+{"club":"c129","name":"Sporting Gijón","country":"Spanje","division":3,"status":"Getekend","coach":"me"}
+{"club":"c130","name":"Valladolid","country":"Spanje","division":3,"status":"Getekend","coach":"me"}
+{"club":"c131","name":"Cádiz","country":"Spanje","division":3,"status":"Getekend","coach":"me"}
+{"club":"c132","name":"Tenerife","country":"Spanje","division":3,"status":"Getekend","coach":"me"}
+{"club":"c133","name":"Mirandés","country":"Spanje","division":3,"status":"Getekend","coach":"me"}
+{"club":"c134","name":"Huesca","country":"Spanje","division":4,"status":"Getekend","coach":"me"}
+{"club":"c135","name":"Zaragoza","country":"Spanje","division":4,"status":"Getekend","coach":"me"}
+{"club":"c136","name":"Inter","country":"Italië","division":0,"status":"Getekend","coach":"me"}
+{"club":"c137","name":"Roma","country":"Italië","division":0,"status":"Getekend","coach":"me"}
+{"club":"c138","name":"AC Milan","country":"Italië","division":0,"status":"Getekend","coach":"me"}
+{"club":"c139","name":"Juventus","country":"Italië","division":0,"status":"Getekend","coach":"me"}
+{"club":"c140","name":"Napoli","country":"Italië","division":0,"status":"Getekend","coach":"me"}
+{"club":"c141","name":"Como","country":"Italië","division":0,"status":"Getekend","coach":"me"}
+{"club":"c142","name":"Lazio","country":"Italië","division":0,"status":"Getekend","coach":"me"}
+{"club":"c143","name":"Atalanta","country":"Italië","division":0,"status":"Getekend","coach":"me"}
+{"club":"c144","name":"Bologna","country":"Italië","division":1,"status":"Getekend","coach":"me"}
+{"club":"c145","name":"Fiorentina","country":"Italië","division":1,"status":"Getekend","coach":"me"}
+{"club":"c146","name":"Torino","country":"Italië","division":1,"status":"Getekend","coach":"me"}
+{"club":"c147","name":"Genoa","country":"Italië","division":1,"status":"Getekend","coach":"me"}
+{"club":"c148","name":"Udinese","country":"Italië","division":1,"status":"Getekend","coach":"me"}
+{"club":"c149","name":"Cagliari","country":"Italië","division":1,"status":"Getekend","coach":"me"}
+{"club":"c150","name":"Frosinone","country":"Italië","division":1,"status":"Getekend","coach":"me"}
+{"club":"c151","name":"Parma","country":"Italië","division":1,"status":"Getekend","coach":"me"}
+{"club":"c152","name":"Sassuolo","country":"Italië","division":2,"status":"Getekend","coach":"me"}
+{"club":"c153","name":"Lecce","country":"Italië","division":2,"status":"Getekend","coach":"me"}
+{"club":"c154","name":"Venezia","country":"Italië","division":2,"status":"Getekend","coach":"me"}
+{"club":"c155","name":"Monza","country":"Italië","division":2,"status":"Getekend","coach":"me"}
+{"club":"c156","name":"Palermo","country":"Italië","division":2,"status":"Getekend","coach":"me"}
+{"club":"c157","name":"Cremonese","country":"Italië","division":2,"status":"Getekend","coach":"me"}
+{"club":"c158","name":"Verona","country":"Italië","division":2,"status":"Getekend","coach":"me"}
+{"club":"c159","name":"Pisa","country":"Italië","division":2,"status":"Getekend","coach":"me"}
+{"club":"c160","name":"Modena","country":"Italië","division":3,"status":"Getekend","coach":"me"}
+{"club":"c161","name":"Catanzaro","country":"Italië","division":3,"status":"Getekend","coach":"me"}
+{"club":"c162","name":"Empoli","country":"Italië","division":3,"status":"Getekend","coach":"me"}
+{"club":"c163","name":"Cesena","country":"Italië","division":3,"status":"Getekend","coach":"me"}
+{"club":"c164","name":"Juve Stabia","country":"Italië","division":3,"status":"Getekend","coach":"me"}
+{"club":"c165","name":"Spezia","country":"Italië","division":3,"status":"Getekend","coach":"me"}
+{"club":"c166","name":"Sampdoria","country":"Italië","division":3,"status":"Getekend","coach":"me"}
+{"club":"c167","name":"Bari","country":"Italië","division":3,"status":"Getekend","coach":"me"}
+{"club":"c168","name":"Carrarese","country":"Italië","division":4,"status":"Getekend","coach":"me"}
+{"club":"c169","name":"Brescia","country":"Italië","division":4,"status":"Getekend","coach":"me"}
+{"club":"c170","name":"Paris Saint-Germain","country":"Frankrijk","division":0,"status":"Getekend","coach":"me"}
+{"club":"c171","name":"Marseille","country":"Frankrijk","division":0,"status":"Getekend","coach":"me"}
+{"club":"c172","name":"Monaco","country":"Frankrijk","division":0,"status":"Getekend","coach":"me"}
+{"club":"c173","name":"Lyon","country":"Frankrijk","division":0,"status":"Getekend","coach":"me"}
+{"club":"c174","name":"Lille","country":"Frankrijk","division":0,"status":"Getekend","coach":"me"}
+{"club":"c175","name":"Lens","country":"Frankrijk","division":0,"status":"Getekend","coach":"me"}
+{"club":"c176","name":"Rennes","country":"Frankrijk","division":0,"status":"Getekend","coach":"me"}
+{"club":"c177","name":"Strasbourg","country":"Frankrijk","division":0,"status":"Getekend","coach":"me"}
+{"club":"c178","name":"Brest","country":"Frankrijk","division":1,"status":"Getekend","coach":"me"}
+{"club":"c179","name":"Nice","country":"Frankrijk","division":1,"status":"Getekend","coach":"me"}
+{"club":"c180","name":"Toulouse","country":"Frankrijk","division":1,"status":"Getekend","coach":"me"}
+{"club":"c181","name":"Paris FC","country":"Frankrijk","division":1,"status":"Getekend","coach":"me"}
+{"club":"c182","name":"Lorient","country":"Frankrijk","division":1,"status":"Getekend","coach":"me"}
+{"club":"c183","name":"Auxerre","country":"Frankrijk","division":1,"status":"Getekend","coach":"me"}
+{"club":"c184","name":"Reims","country":"Frankrijk","division":1,"status":"Getekend","coach":"me"}
+{"club":"c185","name":"Saint-Étienne","country":"Frankrijk","division":1,"status":"Getekend","coach":"me"}
+{"club":"c186","name":"Troyes","country":"Frankrijk","division":2,"status":"Getekend","coach":"me"}
+{"club":"c187","name":"Nantes","country":"Frankrijk","division":2,"status":"Getekend","coach":"me"}
+{"club":"c188","name":"Le Havre","country":"Frankrijk","division":2,"status":"Getekend","coach":"me"}
+{"club":"c189","name":"Montpellier","country":"Frankrijk","division":2,"status":"Getekend","coach":"me"}
+{"club":"c190","name":"Metz","country":"Frankrijk","division":2,"status":"Getekend","coach":"me"}
+{"club":"c191","name":"Annecy","country":"Frankrijk","division":2,"status":"Getekend","coach":"me"}
+{"club":"c192","name":"Rodez","country":"Frankrijk","division":2,"status":"Getekend","coach":"me"}
+{"club":"c193","name":"Dunkerque","country":"Frankrijk","division":2,"status":"Getekend","coach":"me"}
+{"club":"c194","name":"Bordeaux","country":"Frankrijk","division":3,"status":"Getekend","coach":"me"}
+{"club":"c195","name":"Guingamp","country":"Frankrijk","division":3,"status":"Getekend","coach":"me"}
+{"club":"c196","name":"Dijon","country":"Frankrijk","division":3,"status":"Getekend","coach":"me"}
+{"club":"c197","name":"Pau","country":"Frankrijk","division":3,"status":"Getekend","coach":"me"}
+{"club":"c198","name":"Clermont","country":"Frankrijk","division":3,"status":"Getekend","coach":"me"}
+{"club":"c199","name":"Grenoble","country":"Frankrijk","division":3,"status":"Getekend","coach":"me"}
+{"club":"c200","name":"Laval","country":"Frankrijk","division":3,"status":"Getekend","coach":"me"}
+{"club":"c201","name":"Amiens","country":"Frankrijk","division":3,"status":"Getekend","coach":"me"}
+{"club":"c202","name":"Bastia","country":"Frankrijk","division":4,"status":"Getekend","coach":"me"}
+{"club":"c203","name":"Caen","country":"Frankrijk","division":4,"status":"Getekend","coach":"me"}
+{"club":"c204","name":"Union SG","country":"België","division":0,"status":"Getekend","coach":"me"}
+{"club":"c205","name":"Club Brugge","country":"België","division":0,"status":"Getekend","coach":"me"}
+{"club":"c206","name":"Anderlecht","country":"België","division":0,"status":"Getekend","coach":"me"}
+{"club":"c207","name":"Genk","country":"België","division":0,"status":"Getekend","coach":"me"}
+{"club":"c208","name":"Gent","country":"België","division":0,"status":"Getekend","coach":"me"}
+{"club":"c209","name":"Charleroi","country":"België","division":0,"status":"Getekend","coach":"me"}
+{"club":"c210","name":"Sint-Truiden","country":"België","division":0,"status":"Getekend","coach":"me"}
+{"club":"c211","name":"Antwerp","country":"België","division":0,"status":"Getekend","coach":"me"}
+{"club":"c212","name":"Standard","country":"België","division":1,"status":"Getekend","coach":"me"}
+{"club":"c213","name":"Mechelen","country":"België","division":1,"status":"Getekend","coach":"me"}
+{"club":"c214","name":"Westerlo","country":"België","division":1,"status":"Getekend","coach":"me"}
+{"club":"c215","name":"Cercle Brugge","country":"België","division":1,"status":"Getekend","coach":"me"}
+{"club":"c216","name":"Zulte Waregem","country":"België","division":1,"status":"Getekend","coach":"me"}
+{"club":"c217","name":"OH Leuven","country":"België","division":1,"status":"Getekend","coach":"me"}
+{"club":"c218","name":"Beveren","country":"België","division":1,"status":"Getekend","coach":"me"}
+{"club":"c219","name":"Beerschot","country":"België","division":1,"status":"Getekend","coach":"me"}
+{"club":"c220","name":"La Louvière","country":"België","division":2,"status":"Getekend","coach":"me"}
+{"club":"c221","name":"Kortrijk","country":"België","division":2,"status":"Getekend","coach":"me"}
+{"club":"c222","name":"Lommel","country":"België","division":2,"status":"Getekend","coach":"me"}
+{"club":"c223","name":"Dender","country":"België","division":2,"status":"Getekend","coach":"me"}
+{"club":"c224","name":"RWDM","country":"België","division":2,"status":"Getekend","coach":"me"}
+{"club":"c225","name":"Patro Eisden","country":"België","division":2,"status":"Getekend","coach":"me"}
+{"club":"c226","name":"Eupen","country":"België","division":2,"status":"Getekend","coach":"me"}
+{"club":"c227","name":"Lierse","country":"België","division":2,"status":"Getekend","coach":"me"}
+{"club":"c228","name":"Francs Borains","country":"België","division":3,"status":"Getekend","coach":"me"}
+{"club":"c229","name":"Lokeren","country":"België","division":3,"status":"Getekend","coach":"me"}
+{"club":"c230","name":"Virton","country":"België","division":3,"status":"Getekend","coach":"me"}
+{"club":"c231","name":"Seraing","country":"België","division":3,"status":"Getekend","coach":"me"}
+{"club":"c232","name":"Heist","country":"België","division":3,"status":"Getekend","coach":"me"}
+{"club":"c233","name":"Tubize","country":"België","division":3,"status":"Getekend","coach":"me"}
+{"club":"c234","name":"Knokke","country":"België","division":3,"status":"Getekend","coach":"me"}
+{"club":"c235","name":"Deinze","country":"België","division":3,"status":"Getekend","coach":"me"}
+{"club":"c236","name":"Oostende","country":"België","division":4,"status":"Getekend","coach":"me"}
+{"club":"c237","name":"Roeselare","country":"België","division":4,"status":"Getekend","coach":"me"}
+{"club":"c238","name":"Benfica","country":"Portugal","division":0,"status":"Getekend","coach":"me"}
+{"club":"c239","name":"Sporting CP","country":"Portugal","division":0,"status":"Getekend","coach":"me"}
+{"club":"c240","name":"Porto","country":"Portugal","division":0,"status":"Getekend","coach":"me"}
+{"club":"c241","name":"Braga","country":"Portugal","division":0,"status":"Getekend","coach":"me"}
+{"club":"c242","name":"Famalicão","country":"Portugal","division":0,"status":"Getekend","coach":"me"}
+{"club":"c243","name":"Vitória SC","country":"Portugal","division":0,"status":"Getekend","coach":"me"}
+{"club":"c244","name":"Gil Vicente","country":"Portugal","division":0,"status":"Getekend","coach":"me"}
+{"club":"c245","name":"Santa Clara","country":"Portugal","division":0,"status":"Getekend","coach":"me"}
+{"club":"c246","name":"Moreirense","country":"Portugal","division":1,"status":"Getekend","coach":"me"}
+{"club":"c247","name":"Arouca","country":"Portugal","division":1,"status":"Getekend","coach":"me"}
+{"club":"c248","name":"Rio Ave","country":"Portugal","division":1,"status":"Getekend","coach":"me"}
+{"club":"c249","name":"Estoril","country":"Portugal","division":1,"status":"Getekend","coach":"me"}
+{"club":"c250","name":"Casa Pia","country":"Portugal","division":1,"status":"Getekend","coach":"me"}
+{"club":"c251","name":"Nacional","country":"Portugal","division":1,"status":"Getekend","coach":"me"}
+{"club":"c252","name":"Tondela","country":"Portugal","division":1,"status":"Getekend","coach":"me"}
+{"club":"c253","name":"Académico Viseu","country":"Portugal","division":1,"status":"Getekend","coach":"me"}
+{"club":"c254","name":"Marítimo","country":"Portugal","division":2,"status":"Getekend","coach":"me"}
+{"club":"c255","name":"Leiria","country":"Portugal","division":2,"status":"Getekend","coach":"me"}
+{"club":"c256","name":"Torreense","country":"Portugal","division":2,"status":"Getekend","coach":"me"}
+{"club":"c257","name":"Farense","country":"Portugal","division":2,"status":"Getekend","coach":"me"}
+{"club":"c258","name":"Vizela","country":"Portugal","division":2,"status":"Getekend","coach":"me"}
+{"club":"c259","name":"Penafiel","country":"Portugal","division":2,"status":"Getekend","coach":"me"}
+{"club":"c260","name":"Chaves","country":"Portugal","division":2,"status":"Getekend","coach":"me"}
+{"club":"c261","name":"Leixões","country":"Portugal","division":2,"status":"Getekend","coach":"me"}
+{"club":"c262","name":"Felgueiras","country":"Portugal","division":3,"status":"Getekend","coach":"me"}
+{"club":"c263","name":"Académica","country":"Portugal","division":3,"status":"Getekend","coach":"me"}
+{"club":"c264","name":"Portimonense","country":"Portugal","division":3,"status":"Getekend","coach":"me"}
+{"club":"c265","name":"Paços de Ferreira","country":"Portugal","division":3,"status":"Getekend","coach":"me"}
+{"club":"c266","name":"Feirense","country":"Portugal","division":3,"status":"Getekend","coach":"me"}
+{"club":"c267","name":"Belenenses","country":"Portugal","division":3,"status":"Getekend","coach":"me"}
+{"club":"c268","name":"Mafra","country":"Portugal","division":3,"status":"Getekend","coach":"me"}
+{"club":"c269","name":"Oliveirense","country":"Portugal","division":3,"status":"Getekend","coach":"me"}
+{"club":"c270","name":"Amarante","country":"Portugal","division":4,"status":"Getekend","coach":"me"}
+{"club":"c271","name":"Boavista","country":"Portugal","division":4,"status":"Getekend","coach":"me"}

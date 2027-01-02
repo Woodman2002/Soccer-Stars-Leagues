@@ -1,0 +1,4 @@
+jaar;id;club;bij_aanvang;speler_begin;trainer_begin;kas_ochtend17;achterstand_ochtend17;kas_besluit17;achterstand_besluit17;prognose_na17;inkomsten;voorschot;locatie;media;verkopen;aankopen;contractkosten;licentie;spelersloon;betaald;trainer_betaald;vóór_slot;exploitatie;onderhoud;staf;rente;slot;spelers_open;trainer_open;rood;overig;contracten;rechten;boedel;ruimte;tot;betaald_aan_schuldeisers;nog_open
+7;c29;FC Dordrecht;0;169109;23000;0;178716;0;174869;-412938;0;38493;0;0;0;0;0;2000;193232;36493;0;0;2800;13796;2000;1;-57090;325848;30000;57090;0;1;402000;412938;-10938;8;0;412938
+7;c234;Knokke;-351;67651;8346;0;85003;0;86667;-218424;5926;5926;5926;0;0;0;0;2000;137228;3575;0;0;3800;2971;1000;3;-7774;201304;9346;7774;0;1;195000;218424;-23424;8;0;218424
+7;c236;Oostende;-47294;25343;5308;-43115;37982;-41570;39814;-218338;0;7724;0;0;48000;0;0;2000;84203;6430;0;0;2800;36613;1000;905;-49042;103116;8308;49042;0;1;140000;160466;-20466;8;13000;147466

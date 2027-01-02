@@ -1,0 +1,545 @@
+﻿versie;id;club;groep;niveau;sportief;definitief;kas_voor;loon_voor;loon_na;weg;heen;kas_nieuw;eigen;achterstand;licentie
+oud;c0;PSV;overige blijvers;2;2;2;4072012;4443816;5044364;1;1;6896929;11;0;ok
+oud;c1;Feyenoord;overige blijvers;1;1;1;8174973;5503212;5668572;0;1;7730045;11;0;ok
+oud;c2;Ajax;overige blijvers;1;1;1;6040548;3966612;4416672;2;3;9369619;10;0;ok
+oud;c3;AZ;overige blijvers;2;2;2;4788315;2767596;3528668;1;1;2343508;12;0;ok
+oud;c4;FC Twente;overige blijvers;1;1;1;1891287;3137992;3268148;2;3;2407244;11;0;ok
+oud;c5;N.E.C.;overige dalers;1;2;2;1028998;2260908;2294968;0;0;807019;10;0;ok
+oud;c6;FC Utrecht;overige blijvers;1;1;1;3681714;2210676;2565992;1;2;2786983;9;0;ok
+oud;c7;sc Heerenveen;overige blijvers;1;1;1;931611;1965028;2069184;1;2;1011561;10;0;ok
+oud;c8;Go Ahead Eagles;stijgers;3;2;2;788072;1401868;1446120;0;1;504028;10;0;watch
+oud;c9;Sparta Rotterdam;overige blijvers;3;3;3;590567;1424124;1424124;0;2;427325;10;0;watch
+oud;c10;FC Groningen;overige blijvers;1;1;1;514960;2262104;2286440;1;2;855925;10;0;ok
+oud;c11;Fortuna Sittard;overige blijvers;2;2;2;217369;977756;1062724;1;1;562212;10;0;ok
+oud;c12;PEC Zwolle;stijgers;2;1;1;273366;1001936;1002508;3;1;1244809;9;0;ok
+oud;c13;Heracles Almelo;overige blijvers;2;2;2;794812;986804;1009476;0;0;723419;10;0;ok
+oud;c14;Excelsior;overige dalers;2;3;3;0;790868;790868;0;0;10658;8;0;watch
+oud;c15;SC Cambuur;overige blijvers;1;1;1;1191648;1077960;1197924;1;0;1513538;11;0;ok
+oud;c16;ADO Den Haag;overige dalers;2;3;3;774524;1179256;1185704;2;1;1084483;11;0;ok
+oud;c17;NAC Breda;overige blijvers;2;2;2;194345;612300;630188;0;1;165182;12;0;ok
+oud;c18;Telstar;overige blijvers;3;3;3;507824;851500;1036984;2;1;1168231;12;0;ok
+oud;c19;FC Volendam;stijgers;4;3;3;96499;623220;623220;0;0;-1750;9;0;watch
+oud;c20;Almere City;overige blijvers;3;3;3;221060;482456;483288;1;1;272048;9;0;ok
+oud;c21;RKC Waalwijk;overige blijvers;3;3;3;79636;797784;784732;0;0;14062;10;0;watch
+oud;c22;Willem II;overige blijvers;3;3;3;196396;439972;454324;0;0;118331;10;0;ok
+oud;c23;Roda JC Kerkrade;stijgers;3;2;2;89268;470392;588536;0;1;16089;11;0;watch
+oud;c24;De Graafschap;overige dalers;3;4;4;70968;285272;266968;2;1;182867;9;0;ok
+oud;c25;FC Emmen;overige blijvers;4;4;4;56635;363636;345540;0;0;1652;10;0;watch
+oud;c26;Vitesse;stijgers;5;4;4;50006;111280;149396;1;0;12014;8;0;watch
+oud;c27;FC Den Bosch;stijgers;5;4;4;113926;133328;218920;0;1;68384;10;0;watch
+oud;c28;VVV-Venlo;overige blijvers;4;4;4;187061;300768;325572;0;0;121920;11;0;ok
+oud;c29;FC Dordrecht;overige blijvers;4;4;4;110240;400556;460460;2;1;211161;11;0;ok
+oud;c30;TOP Oss;overige blijvers;4;4;4;35021;284440;343044;1;1;35984;10;0;ok
+oud;c31;FC Eindhoven;wachtkamer;4;5;5;11797;199836;199836;1;0;43367;10;0;ok
+oud;c32;MVV Maastricht;overige blijvers;4;4;4;25756;208052;202384;0;1;1380;11;0;watch
+oud;c33;Helmond Sport;wachtkamer;4;5;5;90523;189696;189696;0;0;61829;12;0;ok
+oud;c34;Arsenal;overige blijvers;1;1;1;32253791;31490108;32838676;0;0;33142062;12;0;ok
+oud;c35;Manchester City;overige blijvers;1;1;1;29867708;31925868;30620668;0;0;28747805;8;0;ok
+oud;c36;Liverpool;overige dalers;1;2;2;20502058;16617536;16835728;0;0;20481371;9;0;ok
+oud;c37;Chelsea;overige blijvers;1;1;1;19202741;10420228;11360388;0;0;18754154;9;0;ok
+oud;c38;Aston Villa;overige blijvers;1;1;1;14472584;9736324;11385608;0;2;13379937;10;0;ok
+oud;c39;Manchester United;overige blijvers;1;1;1;11132379;10669152;11656996;1;1;22727565;12;0;ok
+oud;c40;Tottenham;overige dalers;2;3;3;7050093;9992580;10599004;0;0;6424663;12;0;ok
+oud;c41;Newcastle United;overige blijvers;1;1;1;4520085;7222748;7222748;0;2;5642707;10;0;ok
+oud;c42;Brighton;overige blijvers;2;2;2;1780377;10749596;10096580;2;0;9408903;9;0;ok
+oud;c43;Bournemouth;overige dalers;2;3;3;1637929;7582484;7069660;1;0;5998539;7;0;ok
+oud;c44;Brentford;overige blijvers;2;2;2;4971495;10303280;10701028;1;0;6506485;11;0;ok
+oud;c45;Everton;stijgers;2;1;1;8167298;7726160;8212672;0;0;8507403;9;0;ok
+oud;c46;Crystal Palace;overige dalers;1;2;2;13715271;6125236;7063420;1;1;15402067;11;0;ok
+oud;c47;Nottingham Forest;stijgers;3;2;2;13580615;5576272;6289140;0;1;6596651;10;0;ok
+oud;c48;Leeds United;stijgers;2;1;1;2477183;6598124;7154888;2;3;7313319;10;0;ok
+oud;c49;Fulham;overige blijvers;2;2;2;6468574;4499456;4824716;1;0;12934558;8;0;ok
+oud;c50;West Ham;overige blijvers;3;3;3;1558886;4191772;4083872;1;0;2179066;10;0;ok
+oud;c51;Wolves;overige dalers;3;4;4;7234748;4705324;4705324;0;0;6751908;9;0;ok
+oud;c52;Sunderland;stijgers;3;2;2;2939101;3541824;4096560;0;0;2586649;9;0;ok
+oud;c53;Coventry City;overige blijvers;3;3;3;1224959;3020524;2994836;0;0;789085;9;0;ok
+oud;c54;Southampton;stijgers;4;3;3;5843944;2303652;2946216;0;1;2188135;13;0;watch
+oud;c55;Burnley;overige blijvers;2;2;2;1813052;3102320;3521856;2;2;9757124;10;0;ok
+oud;c56;Middlesbrough;overige blijvers;3;3;3;1380774;2127268;2589028;2;1;3635398;10;0;ok
+oud;c57;West Brom;overige blijvers;3;3;3;241060;1772628;1971164;4;3;2776481;10;0;ok
+oud;c58;Sheffield United;overige blijvers;4;4;4;1648074;1644292;1648088;0;0;1405243;9;0;ok
+oud;c59;Norwich City;wachtkamer;5;5;5;924534;964964;1074996;2;1;1447889;8;0;ok
+oud;c60;Stoke City;overige blijvers;4;4;4;1099505;1107652;1440816;1;1;959228;10;0;ok
+oud;c61;Portsmouth;overige blijvers;4;4;4;221375;1347112;1643252;2;2;938427;9;0;ok
+oud;c62;Leicester City;overige blijvers;4;4;4;497057;1046032;1495884;1;1;683846;9;0;ok
+oud;c63;Bristol City;overige blijvers;4;4;4;984428;1513096;1605656;1;2;1117141;10;0;ok
+oud;c64;Derby County;overige blijvers;3;3;3;207043;1137500;1232712;1;3;48043;10;0;ok
+oud;c65;Watford;wachtkamer;4;5;5;381928;787436;857532;2;1;1016509;9;0;ok
+oud;c66;Oxford United;stijgers;5;4;4;105494;531596;727324;0;1;49101;9;0;watch
+oud;c67;Plymouth Argyle;overige blijvers;4;4;4;254526;812448;825292;0;0;150333;9;0;ok
+oud;c68;Bayern München;stijgers;2;1;1;27521842;26267124;25888928;0;2;25790451;11;0;ok
+oud;c69;Borussia Dortmund;overige blijvers;1;1;1;12771045;9024964;10631504;0;1;7121840;11;0;ok
+oud;c70;Bayer Leverkusen;overige blijvers;1;1;1;6882027;14947504;16870256;2;1;22854599;10;0;ok
+oud;c71;RB Leipzig;overige blijvers;1;1;1;9687178;9401028;10386376;0;1;6174167;14;0;ok
+oud;c72;VfB Stuttgart;overige blijvers;1;1;1;18878651;8874684;9315800;1;1;22818204;10;0;ok
+oud;c73;Freiburg;overige blijvers;1;1;1;7293266;9060636;9013576;0;0;7185354;14;0;ok
+oud;c74;Eintracht Frankfurt;overige dalers;1;2;2;11113677;8250008;9356568;0;0;10153969;9;0;ok
+oud;c75;Hoffenheim;overige blijvers;2;2;2;4592384;4095624;4286672;1;0;6614870;11;0;ok
+oud;c76;Werder Bremen;overige blijvers;2;2;2;753272;4578392;4901156;2;1;1746667;10;0;ok
+oud;c77;Mainz 05;overige blijvers;1;1;1;1190618;5013112;5806008;0;1;1716683;10;0;ok
+oud;c78;Borussia Mönchengladbach;overige blijvers;2;2;2;7245643;2707952;2739568;0;0;6711868;7;0;ok
+oud;c79;Augsburg;overige blijvers;3;3;3;841630;2227888;2170896;1;1;1114816;8;0;watch
+oud;c80;Wolfsburg;overige blijvers;1;1;1;5029288;3503396;3592836;0;0;5848812;11;0;ok
+oud;c81;Union Berlin;overige blijvers;2;2;2;920264;2561728;2840552;0;1;614852;9;0;ok
+oud;c82;1. FC Köln;overige blijvers;2;2;2;1000139;3142516;3259568;0;0;744742;10;0;watch
+oud;c83;Hamburger SV;overige blijvers;3;3;3;302405;2128308;2464332;1;1;916167;9;0;ok
+oud;c84;Hertha BSC;overige dalers;2;3;3;933039;2096068;2159976;0;1;452252;11;0;ok
+oud;c85;Paderborn;stijgers;3;2;2;2357650;2555904;2695264;0;0;2303527;10;0;ok
+oud;c86;Elversberg;overige blijvers;2;2;2;1657230;1470924;1853956;0;1;370918;11;0;ok
+oud;c87;Schalke 04;overige dalers;3;4;4;1194022;1886872;2029248;1;1;1658355;10;0;ok
+oud;c88;Kaiserslautern;overige blijvers;3;3;3;1238805;1616680;1708980;0;1;883446;10;0;ok
+oud;c89;St. Pauli;stijgers;4;3;3;1581357;1989676;2521532;0;1;-3223044;14;25000;ok
+oud;c90;Hannover 96;overige dalers;3;4;4;507729;1968824;1946516;0;1;165209;9;0;ok
+oud;c91;Nürnberg;overige blijvers;4;4;4;802343;1447576;1616264;2;0;1505847;11;0;ok
+oud;c92;Bochum;stijgers;4;3;3;2780464;2134496;2404480;0;0;2447078;11;0;ok
+oud;c93;Darmstadt;overige blijvers;4;4;4;1643900;1480076;1739452;0;1;1397375;10;0;ok
+oud;c94;Holstein Kiel;overige blijvers;3;3;3;229767;1598272;1566500;1;1;752055;9;0;ok
+oud;c95;Magdeburg;overige blijvers;4;4;4;140423;870636;870636;0;1;51873;9;0;clear
+oud;c96;Karlsruher SC;overige blijvers;4;4;4;398469;1069744;1363908;1;1;1463787;9;0;ok
+oud;c97;Arminia Bielefeld;overige blijvers;3;3;3;727872;1421056;1749020;2;2;197489;11;0;ok
+oud;c98;Dynamo Dresden;stijgers;5;4;4;526210;729716;886028;0;0;327726;9;0;watch
+oud;c99;Fortuna Düsseldorf;wachtkamer;4;5;5;441918;916084;869440;1;1;544112;9;0;ok
+oud;c100;Greuther Fürth;wachtkamer;5;5;5;36346;438308;437632;0;0;-34728;6;0;oversight
+oud;c101;Preußen Münster;overige blijvers;4;4;4;164143;736580;722956;1;0;111158;9;0;ok
+oud;c102;FC Barcelona;overige blijvers;1;1;1;11159925;24794640;24715288;0;0;7924734;9;0;ok
+oud;c103;Real Madrid;overige blijvers;1;1;1;44092517;24801660;24011936;0;0;41179700;9;0;ok
+oud;c104;Atlético Madrid;overige blijvers;1;1;1;25556520;12420512;15541084;2;3;22953932;12;0;ok
+oud;c105;Real Betis;overige blijvers;1;1;1;5644871;6502236;6384196;1;0;9127647;9;0;ok
+oud;c106;Villarreal;stijgers;2;1;1;5400745;5624944;6302972;1;1;3759654;10;0;ok
+oud;c107;Athletic Bilbao;overige dalers;1;2;2;15471904;7906964;8218912;1;1;25140050;10;0;ok
+oud;c108;Real Sociedad;overige blijvers;1;1;1;8284781;8346780;7873944;2;1;24607059;7;0;ok
+oud;c109;Valencia;overige blijvers;1;1;1;5941375;6580132;6695104;1;0;10232755;15;0;ok
+oud;c110;Celta Vigo;overige blijvers;1;1;1;2307512;5548764;5199376;1;1;3383435;10;0;ok
+oud;c111;Rayo Vallecano;overige blijvers;2;2;2;3360733;3973476;4330040;1;1;7367192;9;0;ok
+oud;c112;Sevilla;overige blijvers;2;2;2;3301918;4335344;4217668;2;2;8767797;9;0;ok
+oud;c113;Alavés;stijgers;3;2;2;4451616;3421912;3586752;0;0;4396527;10;0;ok
+oud;c114;Osasuna;overige dalers;2;3;3;2862803;3339232;3844932;0;0;2557972;12;0;ok
+oud;c115;Espanyol;overige dalers;2;3;3;585744;3547908;3667716;0;0;362935;9;0;ok
+oud;c116;Mallorca;overige blijvers;2;2;2;2411809;3306160;3292692;1;0;5275765;7;0;ok
+oud;c117;Girona;overige blijvers;2;2;2;2864865;3183960;3667924;0;0;2875486;10;0;ok
+oud;c118;Levante;overige blijvers;3;3;3;1918734;3087552;3231540;0;0;1573296;10;0;ok
+oud;c119;Elche;stijgers;3;2;2;1105358;2972892;3279120;0;1;977897;9;0;ok
+oud;c120;Getafe;overige blijvers;3;3;3;1880571;2758704;3073148;0;1;1798004;9;0;ok
+oud;c121;Almería;overige blijvers;3;3;3;2391279;2665156;3462576;1;1;2129439;11;0;ok
+oud;c122;Racing Santander;overige blijvers;3;3;3;4196516;3876444;4434976;0;0;3994405;11;0;ok
+oud;c123;Las Palmas;overige blijvers;2;2;2;2264612;2920944;3178084;0;0;2259922;10;0;ok
+oud;c124;Eibar;overige blijvers;4;4;4;124848;1404728;1404728;0;0;-42611;8;0;oversight
+oud;c125;Real Oviedo;overige dalers;3;4;4;984288;1878032;1993992;0;0;670870;11;0;ok
+oud;c126;Granada;stijgers;4;3;3;79671;1850940;1850940;0;0;73687;11;0;watch
+oud;c127;Málaga;overige blijvers;4;4;4;1184572;1444248;1398280;1;1;1425520;7;0;ok
+oud;c128;Leganés;overige blijvers;4;4;4;237756;1331928;1423136;0;1;155929;10;0;ok
+oud;c129;Sporting Gijón;overige blijvers;4;4;4;685945;1070992;1371916;1;0;897296;10;0;ok
+oud;c130;Valladolid;overige blijvers;3;3;3;623781;1286064;1484132;1;0;2217728;10;0;ok
+oud;c131;Cádiz;stijgers;5;4;4;449029;932932;1217632;1;0;499677;8;0;ok
+oud;c132;Tenerife;overige blijvers;4;4;4;154746;1102504;1188252;1;1;456442;10;0;ok
+oud;c133;Mirandés;wachtkamer;5;5;5;265274;802984;887120;2;2;543612;9;0;ok
+oud;c134;Huesca;wachtkamer;4;5;5;174337;894868;894868;1;1;295759;9;0;ok
+oud;c135;Zaragoza;overige blijvers;4;4;4;0;868504;859040;1;0;-2;8;2000;plan
+oud;c136;Inter;overige blijvers;1;1;1;12693183;14526616;15504060;0;1;10730085;9;0;ok
+oud;c137;Roma;overige blijvers;1;1;1;12570342;10791768;11425856;0;0;11474026;10;0;ok
+oud;c138;AC Milan;overige blijvers;1;1;1;12727540;8100820;8981596;0;0;11900934;9;0;ok
+oud;c139;Juventus;overige dalers;1;2;2;11236325;8188336;8519524;0;0;11645678;10;0;ok
+oud;c140;Napoli;overige blijvers;1;1;1;13413812;8343868;9047844;0;1;12299662;9;0;ok
+oud;c141;Como;overige blijvers;2;2;2;2924943;5425472;5581628;0;1;2596300;9;0;ok
+oud;c142;Lazio;overige blijvers;1;1;1;12839869;9242636;9962576;1;0;16779533;9;0;ok
+oud;c143;Atalanta;overige blijvers;2;2;2;6842175;4905368;4959552;0;2;6146835;10;0;ok
+oud;c144;Bologna;overige blijvers;1;1;1;5380692;6318104;7136792;0;0;5280171;10;0;ok
+oud;c145;Fiorentina;overige blijvers;1;1;1;3128671;3696004;3907020;2;2;5547468;10;0;ok
+oud;c146;Torino;overige blijvers;3;3;3;1973616;3008460;3086772;1;2;3778630;10;0;ok
+oud;c147;Genoa;overige blijvers;2;2;2;2373314;4280380;4622540;0;0;2235438;12;0;ok
+oud;c148;Udinese;overige blijvers;2;2;2;2806074;2591212;3212196;1;0;4517035;9;0;ok
+oud;c149;Cagliari;stijgers;2;1;1;5283872;1798524;2239588;0;1;2809652;10;0;ok
+oud;c150;Frosinone;stijgers;3;2;2;686287;2490904;2693444;1;0;1208936;8;0;ok
+oud;c151;Parma;overige dalers;2;3;3;1643898;2492828;2492828;0;0;1207554;11;0;ok
+oud;c152;Sassuolo;overige blijvers;2;2;2;2134788;3255252;3054012;3;1;4175268;10;0;ok
+oud;c153;Lecce;overige blijvers;3;3;3;605204;1399008;1534728;1;2;790883;8;0;ok
+oud;c154;Venezia;stijgers;3;2;2;1040045;1797588;2081560;1;0;2352725;9;0;ok
+oud;c155;Monza;overige dalers;2;3;3;2816828;2752828;3060252;2;1;4653798;10;0;ok
+oud;c156;Palermo;overige blijvers;3;3;3;2065964;1727180;1824992;1;0;2832892;11;0;ok
+oud;c157;Cremonese;stijgers;4;3;3;365399;1273844;1567436;1;1;717837;10;0;ok
+oud;c158;Verona;overige dalers;3;4;4;1250099;1846364;1898676;1;0;1775588;9;0;ok
+oud;c159;Pisa;overige dalers;3;4;4;546958;1630720;1465672;1;2;2061952;8;0;ok
+oud;c160;Modena;overige blijvers;3;3;3;1044276;1483456;1942356;1;0;1295203;12;0;ok
+oud;c161;Catanzaro;wachtkamer;4;5;5;321063;877552;877552;0;0;183610;10;0;ok
+oud;c162;Empoli;overige blijvers;4;4;4;103361;766896;980772;1;0;113252;8;0;ok
+oud;c163;Cesena;overige blijvers;4;4;4;457014;1292772;1350180;1;1;434506;11;0;ok
+oud;c164;Juve Stabia;wachtkamer;4;5;5;244958;1027520;1027520;2;1;965561;10;0;ok
+oud;c165;Spezia;stijgers;5;4;4;85514;675584;928772;0;0;52701;7;0;watch
+oud;c166;Sampdoria;overige blijvers;4;4;4;195242;1176448;1164384;2;0;1014222;9;0;ok
+oud;c167;Bari;stijgers;4;3;3;607637;760916;888264;2;2;359037;11;0;ok
+oud;c168;Carrarese;overige blijvers;4;4;4;177965;704600;711828;0;0;121322;12;0;ok
+oud;c169;Brescia;stijgers;5;4;4;51420;262600;416676;1;1;64863;10;0;ok
+oud;c170;Paris Saint-Germain;overige blijvers;1;1;1;63022556;29358836;31100212;0;1;58277798;12;0;ok
+oud;c171;Marseille;overige blijvers;1;1;1;20710980;5966896;5870436;1;0;24740273;10;0;ok
+oud;c172;Monaco;overige blijvers;2;2;2;5795075;5730504;5766540;0;0;5302887;11;0;ok
+oud;c173;Lyon;overige blijvers;1;1;1;5086210;8911812;8790496;1;0;8217322;10;0;ok
+oud;c174;Lille;overige blijvers;1;1;1;4471556;6901856;7163468;1;1;7090910;10;0;ok
+oud;c175;Lens;overige blijvers;2;2;2;1710725;4024800;4192448;0;0;1091208;10;0;watch
+oud;c176;Rennes;overige blijvers;1;1;1;7366062;4861688;4930952;2;0;13621752;9;0;ok
+oud;c177;Strasbourg;overige blijvers;1;1;1;2843771;5177224;5243628;0;0;2962354;12;0;ok
+oud;c178;Brest;overige blijvers;2;2;2;1455569;2659800;2750592;1;1;987172;13;0;clear
+oud;c179;Nice;overige dalers;1;2;2;4031957;4150692;3994692;1;0;7482413;11;0;ok
+oud;c180;Toulouse;overige blijvers;1;1;1;3777895;4228536;4621032;0;1;642967;12;0;ok
+oud;c181;Paris FC;overige blijvers;2;2;2;5370549;2512328;3488940;0;1;1256536;13;0;ok
+oud;c182;Lorient;overige dalers;2;3;3;1589730;2728284;2789280;0;0;1444146;9;0;ok
+oud;c183;Auxerre;stijgers;2;1;1;614952;1970176;2005692;1;1;1625634;8;0;ok
+oud;c184;Reims;overige blijvers;3;3;3;7096066;1830972;2370940;2;2;5709911;13;0;ok
+oud;c185;Saint-Étienne;overige blijvers;3;3;3;218449;1249508;2012452;2;2;1439423;11;0;ok
+oud;c186;Troyes;stijgers;3;2;2;831445;1296568;1653340;1;2;125907;10;0;ok
+oud;c187;Nantes;overige blijvers;2;2;2;897593;2900872;2973672;1;0;786096;11;0;ok
+oud;c188;Le Havre;overige blijvers;3;3;3;783021;1200212;1224236;0;1;592255;8;0;ok
+oud;c189;Montpellier;overige blijvers;3;3;3;932567;1221480;1327404;1;1;1049513;8;0;ok
+oud;c190;Metz;overige blijvers;2;2;2;1420160;1287000;1734512;1;1;97849;11;0;ok
+oud;c191;Annecy;overige blijvers;4;4;4;216247;881036;1068236;2;4;153405;11;0;watch
+oud;c192;Rodez;overige blijvers;3;3;3;291672;1223144;1349556;1;2;254859;9;0;watch
+oud;c193;Dunkerque;overige blijvers;3;3;3;110434;797888;972192;2;1;922043;10;0;ok
+oud;c194;Bordeaux;wachtkamer;4;5;5;261394;696592;696592;0;0;52016;8;0;watch
+oud;c195;Guingamp;overige blijvers;4;4;4;1196259;894140;1075880;2;0;1499408;10;0;ok
+oud;c196;Dijon;overige blijvers;4;4;4;252356;924144;945048;1;0;408287;9;0;ok
+oud;c197;Pau;overige blijvers;4;4;4;278747;823888;894608;0;0;209208;9;0;watch
+oud;c198;Clermont;overige blijvers;4;4;4;182799;1011452;999908;0;0;117429;11;0;ok
+oud;c199;Grenoble;wachtkamer;5;5;5;131930;518440;518440;0;0;28528;8;0;watch
+oud;c200;Laval;overige dalers;3;4;4;311084;1144052;1144052;0;0;147630;12;0;ok
+oud;c201;Amiens;stijgers;4;3;3;132596;764868;939068;1;0;259944;10;0;ok
+oud;c202;Bastia;overige blijvers;4;4;4;230149;439244;424996;0;1;156748;10;0;ok
+oud;c203;Caen;stijgers;5;4;4;69380;319540;426764;0;0;27056;10;0;watch
+oud;c204;Union SG;overige blijvers;1;1;1;3965832;8245276;8779732;1;1;4005012;11;0;ok
+oud;c205;Club Brugge;overige blijvers;1;1;1;5693417;7594340;7660380;0;1;5176846;11;0;ok
+oud;c206;Anderlecht;overige blijvers;1;1;1;1831597;2432300;3171220;1;1;3093737;11;0;ok
+oud;c207;Genk;overige dalers;1;2;2;2943437;3082872;3305796;1;0;3127364;9;0;ok
+oud;c208;Gent;overige blijvers;1;1;1;1782119;2783768;3078036;0;2;1005517;11;0;ok
+oud;c209;Charleroi;overige dalers;1;2;2;1046064;2920892;2920892;0;1;1051473;10;0;ok
+oud;c210;Sint-Truiden;overige blijvers;2;2;2;1401271;1692288;2118480;3;5;3164193;11;0;ok
+oud;c211;Antwerp;overige blijvers;2;2;2;1146772;2363088;2277808;1;0;1605431;9;0;ok
+oud;c212;Standard;stijgers;2;1;1;977012;1541020;1574092;1;0;1352595;10;0;ok
+oud;c213;Mechelen;overige blijvers;1;1;1;2789231;1610596;1771848;0;0;3010795;9;0;ok
+oud;c214;Westerlo;overige blijvers;2;2;2;50467;1434784;1752088;5;2;1629230;9;0;ok
+oud;c215;Cercle Brugge;overige blijvers;1;1;1;432557;1582932;1662128;0;2;331586;10;0;ok
+oud;c216;Zulte Waregem;stijgers;2;1;1;1055033;1666496;1798212;2;0;2993187;8;0;ok
+oud;c217;OH Leuven;overige blijvers;2;2;2;2232417;851396;1036100;2;4;671754;8;0;ok
+oud;c218;Beveren;overige blijvers;3;3;3;1104139;1500148;1500148;0;0;1003312;14;0;ok
+oud;c219;Beerschot;overige dalers;2;3;3;386559;1442480;1442480;0;0;341607;9;0;ok
+oud;c220;La Louvière;overige blijvers;3;3;3;416261;918580;964912;0;0;266009;10;0;ok
+oud;c221;Kortrijk;overige blijvers;3;3;3;745806;643396;660556;0;0;595530;10;0;ok
+oud;c222;Lommel;overige blijvers;3;3;3;38483;678288;675116;0;0;-50667;8;0;oversight
+oud;c223;Dender;overige blijvers;2;2;2;159645;833144;851968;1;1;476260;11;0;ok
+oud;c224;RWDM;overige blijvers;3;3;3;2821303;679172;787488;0;1;1645390;12;0;ok
+oud;c225;Patro Eisden;overige blijvers;4;4;4;134637;600548;600548;0;0;24882;9;0;watch
+oud;c226;Eupen;overige dalers;3;4;4;242422;493688;493688;1;0;275028;9;0;ok
+oud;c227;Lierse;stijgers;3;2;2;89589;359060;379132;0;0;113031;8;0;ok
+oud;c228;Francs Borains;overige blijvers;3;3;3;85472;275288;246844;1;1;171571;10;0;ok
+oud;c229;Lokeren;stijgers;4;3;3;45337;221936;221936;0;0;7625;9;0;watch
+oud;c230;Virton;stijgers;5;4;4;35147;202228;239616;0;0;7850;7;0;watch
+oud;c231;Seraing;overige blijvers;4;4;4;122026;370292;416624;3;3;148344;12;0;ok
+oud;c232;Heist;overige blijvers;4;4;4;0;235300;235300;0;0;-9664;8;45843;ban
+oud;c233;Tubize;stijgers;5;4;4;206869;308100;329264;2;2;96818;10;0;ok
+oud;c234;Knokke;overige blijvers;4;4;4;8332;207220;207220;0;0;10164;10;0;watch
+oud;c235;Deinze;wachtkamer;4;5;5;174150;153348;155896;1;0;170448;12;0;ok
+oud;c236;Oostende;overige blijvers;4;4;4;13380;97396;96408;1;0;-11336;11;0;oversight
+oud;c237;Roeselare;wachtkamer;4;5;5;58191;85956;85956;2;0;29563;9;0;ok
+oud;c238;Benfica;overige blijvers;1;1;1;6047159;8146008;9103900;0;2;4626277;9;0;ok
+oud;c239;Sporting CP;overige blijvers;1;1;1;7373414;11027900;12479844;0;0;6699045;9;0;ok
+oud;c240;Porto;overige blijvers;1;1;1;6995144;6981520;7951892;0;0;5918812;9;0;ok
+oud;c241;Braga;overige blijvers;1;1;1;4870924;4684316;4495296;1;0;7218488;10;0;ok
+oud;c242;Famalicão;overige blijvers;1;1;1;1148513;2638428;2683876;2;2;2480770;10;0;ok
+oud;c243;Vitória SC;overige dalers;1;2;2;3476821;3539796;3594448;1;0;4435882;12;0;ok
+oud;c244;Gil Vicente;overige blijvers;2;2;2;950915;1547988;1759888;1;0;1088775;12;0;ok
+oud;c245;Santa Clara;overige blijvers;1;1;1;1126141;1669044;1779804;0;1;1402650;10;0;ok
+oud;c246;Moreirense;overige dalers;3;4;4;1058568;950560;927524;0;2;827625;8;0;ok
+oud;c247;Arouca;overige dalers;2;3;3;194164;1237548;1237548;1;2;333401;10;0;ok
+oud;c248;Rio Ave;overige blijvers;2;2;2;1023832;1617356;2073656;1;1;1907694;11;0;ok
+oud;c249;Estoril;overige blijvers;2;2;2;491990;1501136;1611272;1;1;797314;10;0;ok
+oud;c250;Casa Pia;overige blijvers;2;2;2;431892;1205568;1276548;1;1;949890;8;0;ok
+oud;c251;Nacional;overige blijvers;2;2;2;261226;800592;867360;1;1;480683;9;0;ok
+oud;c252;Tondela;stijgers;2;1;1;403562;897000;993564;0;0;547255;10;0;ok
+oud;c253;Académico Viseu;overige blijvers;1;1;1;510353;1340300;1577524;1;2;184081;12;0;ok
+oud;c254;Marítimo;overige blijvers;3;3;3;394106;839176;892788;0;1;358975;10;0;ok
+oud;c255;Leiria;overige blijvers;3;3;3;567464;865852;915304;0;0;429250;12;0;ok
+oud;c256;Torreense;overige blijvers;3;3;3;97076;647608;697112;1;0;549315;9;0;ok
+oud;c257;Farense;overige blijvers;4;4;4;584874;657020;657020;0;1;491361;7;0;ok
+oud;c258;Vizela;overige blijvers;2;2;2;343606;716924;773604;0;2;210912;10;0;ok
+oud;c259;Penafiel;stijgers;3;2;2;251766;825136;1034020;1;0;340724;10;0;ok
+oud;c260;Chaves;overige blijvers;3;3;3;180231;551980;647088;1;0;346088;9;0;ok
+oud;c261;Leixões;overige blijvers;3;3;3;425890;731380;779584;1;0;431828;12;0;ok
+oud;c262;Felgueiras;overige blijvers;4;4;4;172031;422916;501384;0;0;77458;12;0;ok
+oud;c263;Académica;overige blijvers;4;4;4;205939;396136;462436;0;0;64008;11;0;ok
+oud;c264;Portimonense;overige blijvers;4;4;4;237651;335192;349076;0;0;171957;9;0;ok
+oud;c265;Paços de Ferreira;stijgers;4;3;3;407355;544232;714792;0;1;-11975;11;0;ok
+oud;c266;Feirense;overige blijvers;3;3;3;956424;854880;890708;0;2;897440;11;0;ok
+oud;c267;Belenenses;overige blijvers;4;4;4;269225;465816;463892;1;0;305940;11;0;ok
+oud;c268;Mafra;stijgers;5;4;4;16492;225524;298272;0;0;17357;9;0;oversight
+oud;c269;Oliveirense;wachtkamer;5;5;5;26959;188500;188500;1;0;47197;7;0;watch
+oud;c270;Amarante;overige blijvers;4;4;4;12926;315432;371280;2;1;38921;9;0;ok
+oud;c271;Boavista;wachtkamer;4;5;5;66213;101816;101816;2;0;-2908;5;0;oversight
+nieuw;c0;PSV;overige blijvers;2;2;2;4072012;4443816;5044364;1;1;6896929;11;0;ok
+nieuw;c1;Feyenoord;overige blijvers;1;1;1;8174973;5503212;5668572;0;1;7730045;11;0;ok
+nieuw;c2;Ajax;overige blijvers;1;1;1;6040548;3966612;4417036;2;3;9369612;10;0;ok
+nieuw;c3;AZ;overige blijvers;2;2;2;4788315;2767596;3527628;1;1;2343543;12;0;ok
+nieuw;c4;FC Twente;overige blijvers;1;1;1;1891287;3137992;3267160;2;3;2405268;11;0;ok
+nieuw;c5;N.E.C.;overige dalers;1;2;2;1028998;2260908;2294968;0;0;807019;10;0;ok
+nieuw;c6;FC Utrecht;overige blijvers;1;1;1;3681714;2210676;2562976;1;2;2790983;9;0;ok
+nieuw;c7;sc Heerenveen;overige blijvers;1;1;1;931611;1965028;2069184;1;2;1011561;10;0;ok
+nieuw;c8;Go Ahead Eagles;stijgers;3;2;2;788072;1401868;1446120;0;1;504028;10;0;watch
+nieuw;c9;Sparta Rotterdam;overige blijvers;3;3;3;590567;1424124;1424124;0;2;427325;10;0;watch
+nieuw;c10;FC Groningen;overige blijvers;1;1;1;514960;2262104;2286440;1;2;855925;10;0;ok
+nieuw;c11;Fortuna Sittard;overige blijvers;2;2;2;217369;977756;1124188;0;1;78620;11;0;ok
+nieuw;c12;PEC Zwolle;stijgers;2;1;1;273366;1001936;960076;3;1;1249809;8;0;ok
+nieuw;c13;Heracles Almelo;overige blijvers;2;2;2;794812;986804;1009476;0;0;723419;10;0;ok
+nieuw;c14;Excelsior;overige dalers;2;3;3;0;790868;790868;0;0;10658;8;0;watch
+nieuw;c15;SC Cambuur;overige blijvers;1;1;1;1191648;1077960;1198028;1;0;1513538;11;0;ok
+nieuw;c16;ADO Den Haag;overige dalers;2;3;3;774524;1179256;1185704;2;1;1084483;11;0;ok
+nieuw;c17;NAC Breda;overige blijvers;2;2;2;194345;612300;630188;0;1;165182;12;0;ok
+nieuw;c18;Telstar;overige blijvers;3;3;3;507824;851500;1017484;1;1;78891;12;0;watch
+nieuw;c19;FC Volendam;stijgers;4;3;3;96499;623220;623220;0;0;-1750;9;0;watch
+nieuw;c20;Almere City;overige blijvers;3;3;3;221060;482456;483288;1;1;272048;9;0;ok
+nieuw;c21;RKC Waalwijk;overige blijvers;3;3;3;79636;797784;784732;0;0;14062;10;0;watch
+nieuw;c22;Willem II;overige blijvers;3;3;3;196396;439972;454324;0;0;118331;10;0;ok
+nieuw;c23;Roda JC Kerkrade;stijgers;3;2;2;89268;470392;588536;0;1;16089;11;0;watch
+nieuw;c24;De Graafschap;overige dalers;3;4;4;70968;285272;266968;2;1;182867;9;0;ok
+nieuw;c25;FC Emmen;overige blijvers;4;4;4;56635;363636;345540;0;0;1652;10;0;watch
+nieuw;c26;Vitesse;stijgers;5;4;4;50006;111280;149396;1;0;12014;8;0;watch
+nieuw;c27;FC Den Bosch;stijgers;5;4;4;113926;133328;218920;0;1;73384;10;0;watch
+nieuw;c28;VVV-Venlo;overige blijvers;4;4;4;187061;300768;325572;0;0;121920;11;0;ok
+nieuw;c29;FC Dordrecht;overige blijvers;4;4;4;110240;400556;460460;2;1;211161;11;0;ok
+nieuw;c30;TOP Oss;overige blijvers;4;4;4;35021;284440;343044;1;1;35984;10;0;ok
+nieuw;c31;FC Eindhoven;wachtkamer;4;5;5;11797;199836;199836;1;0;43367;10;0;ok
+nieuw;c32;MVV Maastricht;overige blijvers;4;4;4;25756;208052;202384;0;1;1380;11;0;watch
+nieuw;c33;Helmond Sport;wachtkamer;4;5;5;90523;189696;189696;0;0;61829;12;0;ok
+nieuw;c34;Arsenal;overige blijvers;1;1;1;32253791;31490108;32838676;0;0;33142062;12;0;ok
+nieuw;c35;Manchester City;overige blijvers;1;1;1;29867708;31925868;30620668;0;0;28747805;8;0;ok
+nieuw;c36;Liverpool;overige dalers;1;2;2;20502058;16617536;16835728;0;0;20481371;9;0;ok
+nieuw;c37;Chelsea;overige blijvers;1;1;1;19202741;10420228;11360388;0;0;18754154;9;0;ok
+nieuw;c38;Aston Villa;overige blijvers;1;1;1;14472584;9736324;11385608;0;2;13379937;10;0;ok
+nieuw;c39;Manchester United;overige blijvers;1;1;1;11132379;10669152;11656996;1;1;22727565;12;0;ok
+nieuw;c40;Tottenham;overige dalers;2;3;3;7050093;9992580;10599004;0;0;6424663;12;0;ok
+nieuw;c41;Newcastle United;overige blijvers;1;1;1;4520085;7222748;7222748;0;2;5642707;10;0;ok
+nieuw;c42;Brighton;overige blijvers;2;2;2;1780377;10749596;10631868;1;0;2743903;10;0;ok
+nieuw;c43;Bournemouth;overige dalers;2;3;3;1637929;7582484;7069660;1;0;5998539;7;0;ok
+nieuw;c44;Brentford;overige blijvers;2;2;2;4971495;10303280;10701028;1;0;6506485;11;0;ok
+nieuw;c45;Everton;stijgers;2;1;1;8167298;7726160;8212672;0;0;8507403;9;0;ok
+nieuw;c46;Crystal Palace;overige dalers;1;2;2;13715271;6125236;7063420;1;1;15402067;11;0;ok
+nieuw;c47;Nottingham Forest;stijgers;3;2;2;13580615;5576272;6607536;0;1;2898819;10;0;ok
+nieuw;c48;Leeds United;stijgers;2;1;1;2477183;6598124;7154888;2;3;7313319;10;0;ok
+nieuw;c49;Fulham;overige blijvers;2;2;2;6468574;4499456;4824716;1;0;12934558;8;0;ok
+nieuw;c50;West Ham;overige blijvers;3;3;3;1558886;4191772;4083872;1;0;2175066;10;0;ok
+nieuw;c51;Wolves;overige dalers;3;4;4;7234748;4705324;4705324;0;0;6751908;9;0;ok
+nieuw;c52;Sunderland;stijgers;3;2;2;2939101;3541824;4096560;0;0;2586649;9;0;ok
+nieuw;c53;Coventry City;overige blijvers;3;3;3;1224959;3020524;2994836;0;0;789085;9;0;ok
+nieuw;c54;Southampton;stijgers;4;3;3;5843944;2303652;2723084;0;1;1376003;12;0;watch
+nieuw;c55;Burnley;overige blijvers;2;2;2;1813052;3102320;3416556;2;2;11718124;10;0;ok
+nieuw;c56;Middlesbrough;overige blijvers;3;3;3;1380774;2127268;2589028;2;1;3635398;10;0;ok
+nieuw;c57;West Brom;overige blijvers;3;3;3;241060;1772628;1970384;4;3;2753474;10;0;ok
+nieuw;c58;Sheffield United;overige blijvers;4;4;4;1648074;1644292;1648088;0;0;1405243;9;0;ok
+nieuw;c59;Norwich City;wachtkamer;5;5;5;924534;964964;1074996;2;1;1447889;8;0;ok
+nieuw;c60;Stoke City;overige blijvers;4;4;4;1099505;1107652;1440816;1;1;959228;10;0;ok
+nieuw;c61;Portsmouth;overige blijvers;4;4;4;221375;1347112;1643252;2;2;938427;9;0;ok
+nieuw;c62;Leicester City;overige blijvers;4;4;4;497057;1046032;1495884;1;1;683846;9;0;ok
+nieuw;c63;Bristol City;overige blijvers;4;4;4;984428;1513096;1605656;1;2;1117141;10;0;ok
+nieuw;c64;Derby County;overige blijvers;3;3;3;207043;1137500;1232868;1;3;48466;10;0;ok
+nieuw;c65;Watford;wachtkamer;4;5;5;381928;787436;857532;2;1;1016509;9;0;ok
+nieuw;c66;Oxford United;stijgers;5;4;4;105494;531596;727324;0;1;49101;9;0;watch
+nieuw;c67;Plymouth Argyle;overige blijvers;4;4;4;254526;812448;825292;0;0;150333;9;0;ok
+nieuw;c68;Bayern München;stijgers;2;1;1;27521842;26267124;25888928;0;2;25790451;11;0;ok
+nieuw;c69;Borussia Dortmund;overige blijvers;1;1;1;12771045;9024964;10631504;0;1;7121840;11;0;ok
+nieuw;c70;Bayer Leverkusen;overige blijvers;1;1;1;6882027;14947504;16870256;2;1;22854599;10;0;ok
+nieuw;c71;RB Leipzig;overige blijvers;1;1;1;9687178;9401028;10384556;0;1;6175167;14;0;ok
+nieuw;c72;VfB Stuttgart;overige blijvers;1;1;1;18878651;8874684;9315800;1;1;22818204;10;0;ok
+nieuw;c73;Freiburg;overige blijvers;1;1;1;7293266;9060636;9013576;0;0;7185354;14;0;ok
+nieuw;c74;Eintracht Frankfurt;overige dalers;1;2;2;11113677;8250008;9356568;0;0;10153969;9;0;ok
+nieuw;c75;Hoffenheim;overige blijvers;2;2;2;4592384;4095624;4286672;1;0;6614870;11;0;ok
+nieuw;c76;Werder Bremen;overige blijvers;2;2;2;753272;4578392;4900740;2;1;1746677;10;0;ok
+nieuw;c77;Mainz 05;overige blijvers;1;1;1;1190618;5013112;5806008;0;1;1716683;10;0;ok
+nieuw;c78;Borussia Mönchengladbach;overige blijvers;2;2;2;7245643;2707952;2739568;0;0;6711868;7;0;ok
+nieuw;c79;Augsburg;overige blijvers;3;3;3;841630;2227888;2265796;0;1;420558;9;0;watch
+nieuw;c80;Wolfsburg;overige blijvers;1;1;1;5029288;3503396;3592836;0;0;5848812;11;0;ok
+nieuw;c81;Union Berlin;overige blijvers;2;2;2;920264;2561728;2840552;0;1;614852;9;0;ok
+nieuw;c82;1. FC Köln;overige blijvers;2;2;2;1000139;3142516;3259568;0;0;744742;10;0;watch
+nieuw;c83;Hamburger SV;overige blijvers;3;3;3;302405;2128308;2464332;1;1;915737;9;0;ok
+nieuw;c84;Hertha BSC;overige dalers;2;3;3;933039;2096068;2159976;0;1;452252;11;0;ok
+nieuw;c85;Paderborn;stijgers;3;2;2;2357650;2555904;2695264;0;0;2303527;10;0;ok
+nieuw;c86;Elversberg;overige blijvers;2;2;2;1657230;1470924;1628952;0;0;1595360;10;0;ok
+nieuw;c87;Schalke 04;overige dalers;3;4;4;1194022;1886872;2029248;1;1;1658355;10;0;ok
+nieuw;c88;Kaiserslautern;overige blijvers;3;3;3;1238805;1616680;1708980;0;1;883446;10;0;ok
+nieuw;c89;St. Pauli;stijgers;4;3;3;1581357;1989676;2521532;0;1;-3223044;14;25000;ok
+nieuw;c90;Hannover 96;overige dalers;3;4;4;507729;1968824;1812876;1;1;1656066;8;0;ok
+nieuw;c91;Nürnberg;overige blijvers;4;4;4;802343;1447576;1616264;2;0;1505847;11;0;ok
+nieuw;c92;Bochum;stijgers;4;3;3;2780464;2134496;2404480;0;0;2447078;11;0;ok
+nieuw;c93;Darmstadt;overige blijvers;4;4;4;1643900;1480076;1739452;0;1;1397375;10;0;ok
+nieuw;c94;Holstein Kiel;overige blijvers;3;3;3;229767;1598272;1566500;1;1;752055;9;0;ok
+nieuw;c95;Magdeburg;overige blijvers;4;4;4;140423;870636;870636;0;1;51873;9;0;clear
+nieuw;c96;Karlsruher SC;overige blijvers;4;4;4;398469;1069744;1363908;1;1;1463787;9;0;ok
+nieuw;c97;Arminia Bielefeld;overige blijvers;3;3;3;727872;1421056;1749800;2;2;195489;11;0;ok
+nieuw;c98;Dynamo Dresden;stijgers;5;4;4;526210;729716;886028;0;0;327726;9;0;watch
+nieuw;c99;Fortuna Düsseldorf;wachtkamer;4;5;5;441918;916084;869440;1;1;544112;9;0;ok
+nieuw;c100;Greuther Fürth;wachtkamer;5;5;5;36346;438308;437632;0;0;-34728;6;0;oversight
+nieuw;c101;Preußen Münster;overige blijvers;4;4;4;164143;736580;722956;1;0;111158;9;0;ok
+nieuw;c102;FC Barcelona;overige blijvers;1;1;1;11159925;24794640;24715288;0;0;7924734;9;0;ok
+nieuw;c103;Real Madrid;overige blijvers;1;1;1;44092517;24801660;24011936;0;0;41179700;9;0;ok
+nieuw;c104;Atlético Madrid;overige blijvers;1;1;1;25556520;12420512;15541864;2;3;22953906;12;0;ok
+nieuw;c105;Real Betis;overige blijvers;1;1;1;5644871;6502236;6384196;1;0;9127647;9;0;ok
+nieuw;c106;Villarreal;stijgers;2;1;1;5400745;5624944;6302972;1;1;3759654;10;0;ok
+nieuw;c107;Athletic Bilbao;overige dalers;1;2;2;15471904;7906964;8218912;1;1;25140050;10;0;ok
+nieuw;c108;Real Sociedad;overige blijvers;1;1;1;8284781;8346780;7873944;2;1;24607059;7;0;ok
+nieuw;c109;Valencia;overige blijvers;1;1;1;5941375;6580132;6695104;1;0;10232755;15;0;ok
+nieuw;c110;Celta Vigo;overige blijvers;1;1;1;2307512;5548764;5199376;1;1;3389435;10;0;ok
+nieuw;c111;Rayo Vallecano;overige blijvers;2;2;2;3360733;3973476;4330040;1;1;7367192;9;0;ok
+nieuw;c112;Sevilla;overige blijvers;2;2;2;3301918;4335344;4217668;2;2;8767797;9;0;ok
+nieuw;c113;Alavés;stijgers;3;2;2;4451616;3421912;3586752;0;0;4396527;10;0;ok
+nieuw;c114;Osasuna;overige dalers;2;3;3;2862803;3339232;3844932;0;0;2557972;12;0;ok
+nieuw;c115;Espanyol;overige dalers;2;3;3;585744;3547908;3667716;0;0;362935;9;0;ok
+nieuw;c116;Mallorca;overige blijvers;2;2;2;2411809;3306160;3165136;2;1;6644044;7;0;ok
+nieuw;c117;Girona;overige blijvers;2;2;2;2864865;3183960;3667924;0;0;2875486;10;0;ok
+nieuw;c118;Levante;overige blijvers;3;3;3;1918734;3087552;3231540;0;0;1572796;10;0;ok
+nieuw;c119;Elche;stijgers;3;2;2;1105358;2972892;3279120;0;1;977897;9;0;ok
+nieuw;c120;Getafe;overige blijvers;3;3;3;1880571;2758704;3073148;0;1;1798004;9;0;ok
+nieuw;c121;Almería;overige blijvers;3;3;3;2391279;2665156;3151408;1;1;1646471;10;0;ok
+nieuw;c122;Racing Santander;overige blijvers;3;3;3;4196516;3876444;4434976;0;0;3994405;11;0;ok
+nieuw;c123;Las Palmas;overige blijvers;2;2;2;2264612;2920944;3178084;0;0;2259922;10;0;ok
+nieuw;c124;Eibar;overige blijvers;4;4;4;124848;1404728;1404728;0;0;-42611;8;0;oversight
+nieuw;c125;Real Oviedo;overige dalers;3;4;4;984288;1878032;1993992;0;0;670870;11;0;ok
+nieuw;c126;Granada;stijgers;4;3;3;79671;1850940;1850940;0;0;73687;11;0;watch
+nieuw;c127;Málaga;overige blijvers;4;4;4;1184572;1444248;1398280;1;1;1418690;7;0;ok
+nieuw;c128;Leganés;overige blijvers;4;4;4;237756;1331928;1423136;0;1;155929;10;0;ok
+nieuw;c129;Sporting Gijón;overige blijvers;4;4;4;685945;1070992;1371916;1;0;897296;10;0;ok
+nieuw;c130;Valladolid;overige blijvers;3;3;3;623781;1286064;1484132;1;0;2217728;10;0;ok
+nieuw;c131;Cádiz;stijgers;5;4;4;449029;932932;1217632;1;0;499677;8;0;ok
+nieuw;c132;Tenerife;overige blijvers;4;4;4;154746;1102504;1188252;1;1;456442;10;0;ok
+nieuw;c133;Mirandés;wachtkamer;5;5;5;265274;802984;887120;2;2;543612;9;0;ok
+nieuw;c134;Huesca;wachtkamer;4;5;5;174337;894868;894868;1;1;295759;9;0;ok
+nieuw;c135;Zaragoza;overige blijvers;4;4;4;0;868504;859040;1;0;-2;8;2000;plan
+nieuw;c136;Inter;overige blijvers;1;1;1;12693183;14526616;15504060;0;1;10730085;9;0;ok
+nieuw;c137;Roma;overige blijvers;1;1;1;12570342;10791768;11425856;0;0;11474026;10;0;ok
+nieuw;c138;AC Milan;overige blijvers;1;1;1;12727540;8100820;8981596;0;0;11900934;9;0;ok
+nieuw;c139;Juventus;overige dalers;1;2;2;11236325;8188336;8519524;0;0;11645678;10;0;ok
+nieuw;c140;Napoli;overige blijvers;1;1;1;13413812;8343868;9047844;0;1;12299662;9;0;ok
+nieuw;c141;Como;overige blijvers;2;2;2;2924943;5425472;5581628;0;1;2596300;9;0;ok
+nieuw;c142;Lazio;overige blijvers;1;1;1;12839869;9242636;9962576;1;0;16779533;9;0;ok
+nieuw;c143;Atalanta;overige blijvers;2;2;2;6842175;4905368;4959552;0;2;6146835;10;0;ok
+nieuw;c144;Bologna;overige blijvers;1;1;1;5380692;6318104;7021976;1;0;6027907;9;0;ok
+nieuw;c145;Fiorentina;overige blijvers;1;1;1;3128671;3696004;3906864;2;2;5545471;10;0;ok
+nieuw;c146;Torino;overige blijvers;3;3;3;1973616;3008460;3086772;1;2;3777630;10;0;ok
+nieuw;c147;Genoa;overige blijvers;2;2;2;2373314;4280380;4622540;0;0;2235438;12;0;ok
+nieuw;c148;Udinese;overige blijvers;2;2;2;2806074;2591212;3212196;1;0;4518035;9;0;ok
+nieuw;c149;Cagliari;stijgers;2;1;1;5283872;1798524;2241148;0;1;2809607;10;0;ok
+nieuw;c150;Frosinone;stijgers;3;2;2;686287;2490904;2693444;1;0;1208936;8;0;ok
+nieuw;c151;Parma;overige dalers;2;3;3;1643898;2492828;2492828;0;0;1207554;11;0;ok
+nieuw;c152;Sassuolo;overige blijvers;2;2;2;2134788;3255252;3099512;2;0;3534156;10;0;ok
+nieuw;c153;Lecce;overige blijvers;3;3;3;605204;1399008;1591148;0;2;376526;9;0;ok
+nieuw;c154;Venezia;stijgers;3;2;2;1040045;1797588;2081560;1;0;2352725;9;0;ok
+nieuw;c155;Monza;overige dalers;2;3;3;2816828;2752828;3060252;2;1;4653798;10;0;ok
+nieuw;c156;Palermo;overige blijvers;3;3;3;2065964;1727180;1824992;1;0;2834892;11;0;ok
+nieuw;c157;Cremonese;stijgers;4;3;3;365399;1273844;1567436;1;1;717837;10;0;ok
+nieuw;c158;Verona;overige dalers;3;4;4;1250099;1846364;1898676;1;0;1775588;9;0;ok
+nieuw;c159;Pisa;overige dalers;3;4;4;546958;1630720;1465672;1;2;2214952;8;0;ok
+nieuw;c160;Modena;overige blijvers;3;3;3;1044276;1483456;1942356;1;0;1295203;12;0;ok
+nieuw;c161;Catanzaro;wachtkamer;4;5;5;321063;877552;877552;0;0;183610;10;0;ok
+nieuw;c162;Empoli;overige blijvers;4;4;4;103361;766896;981240;1;0;113252;8;0;ok
+nieuw;c163;Cesena;overige blijvers;4;4;4;457014;1292772;1350128;1;1;434508;11;0;ok
+nieuw;c164;Juve Stabia;wachtkamer;4;5;5;244958;1027520;1027520;2;1;965561;10;0;ok
+nieuw;c165;Spezia;stijgers;5;4;4;85514;675584;928772;0;0;52701;7;0;watch
+nieuw;c166;Sampdoria;overige blijvers;4;4;4;195242;1176448;1164384;2;0;1014222;9;0;ok
+nieuw;c167;Bari;stijgers;4;3;3;607637;760916;1031160;2;2;332046;12;0;ok
+nieuw;c168;Carrarese;overige blijvers;4;4;4;177965;704600;711828;0;0;121322;12;0;ok
+nieuw;c169;Brescia;stijgers;5;4;4;51420;262600;388960;1;1;63863;10;0;ok
+nieuw;c170;Paris Saint-Germain;overige blijvers;1;1;1;63022556;29358836;31100212;0;1;57890798;12;0;ok
+nieuw;c171;Marseille;overige blijvers;1;1;1;20710980;5966896;5087784;2;0;35444324;9;0;ok
+nieuw;c172;Monaco;overige blijvers;2;2;2;5795075;5730504;5766540;0;0;5302887;11;0;ok
+nieuw;c173;Lyon;overige blijvers;1;1;1;5086210;8911812;8790496;1;0;8217322;10;0;ok
+nieuw;c174;Lille;overige blijvers;1;1;1;4471556;6901856;7163468;1;1;7090910;10;0;ok
+nieuw;c175;Lens;overige blijvers;2;2;2;1710725;4024800;4192448;0;0;1091208;10;0;watch
+nieuw;c176;Rennes;overige blijvers;1;1;1;7366062;4861688;4930952;2;0;13621752;9;0;ok
+nieuw;c177;Strasbourg;overige blijvers;1;1;1;2843771;5177224;5243628;0;0;2962354;12;0;ok
+nieuw;c178;Brest;overige blijvers;2;2;2;1455569;2659800;2750592;1;1;987172;13;0;clear
+nieuw;c179;Nice;overige dalers;1;2;2;4031957;4150692;3994692;1;0;7487413;11;0;ok
+nieuw;c180;Toulouse;overige blijvers;1;1;1;3777895;4228536;4621032;0;1;642967;12;0;ok
+nieuw;c181;Paris FC;overige blijvers;2;2;2;5370549;2512328;3489304;0;1;1251529;13;0;ok
+nieuw;c182;Lorient;overige dalers;2;3;3;1589730;2728284;2789280;0;0;1444146;9;0;ok
+nieuw;c183;Auxerre;stijgers;2;1;1;614952;1970176;2005692;1;1;1625634;8;0;ok
+nieuw;c184;Reims;overige blijvers;3;3;3;7096066;1830972;2343900;2;2;5594098;14;0;ok
+nieuw;c185;Saint-Étienne;overige blijvers;3;3;3;218449;1249508;2012452;2;2;1439423;11;0;ok
+nieuw;c186;Troyes;stijgers;3;2;2;831445;1296568;1653080;1;2;125919;10;0;ok
+nieuw;c187;Nantes;overige blijvers;2;2;2;897593;2900872;2973672;1;0;786096;11;0;ok
+nieuw;c188;Le Havre;overige blijvers;3;3;3;783021;1200212;1224236;0;1;592255;8;0;ok
+nieuw;c189;Montpellier;overige blijvers;3;3;3;932567;1221480;1327404;1;1;1049513;8;0;ok
+nieuw;c190;Metz;overige blijvers;2;2;2;1420160;1287000;1722292;1;1;362050;11;0;ok
+nieuw;c191;Annecy;overige blijvers;4;4;4;216247;881036;1068652;2;4;153393;11;0;watch
+nieuw;c192;Rodez;overige blijvers;3;3;3;291672;1223144;1240512;2;2;1199480;8;0;ok
+nieuw;c193;Dunkerque;overige blijvers;3;3;3;110434;797888;972192;2;1;922043;10;0;ok
+nieuw;c194;Bordeaux;wachtkamer;4;5;5;261394;696592;696592;0;0;52016;8;0;watch
+nieuw;c195;Guingamp;overige blijvers;4;4;4;1196259;894140;1075880;2;0;1499408;10;0;ok
+nieuw;c196;Dijon;overige blijvers;4;4;4;252356;924144;945048;1;0;408287;9;0;ok
+nieuw;c197;Pau;overige blijvers;4;4;4;278747;823888;852020;1;0;485208;8;0;ok
+nieuw;c198;Clermont;overige blijvers;4;4;4;182799;1011452;999908;0;0;117429;11;0;ok
+nieuw;c199;Grenoble;wachtkamer;5;5;5;131930;518440;518440;0;0;28528;8;0;watch
+nieuw;c200;Laval;overige dalers;3;4;4;311084;1144052;1144052;0;0;147630;12;0;ok
+nieuw;c201;Amiens;stijgers;4;3;3;132596;764868;939068;1;0;259944;10;0;ok
+nieuw;c202;Bastia;overige blijvers;4;4;4;230149;439244;424996;0;1;156748;10;0;ok
+nieuw;c203;Caen;stijgers;5;4;4;69380;319540;426764;0;0;27056;10;0;watch
+nieuw;c204;Union SG;overige blijvers;1;1;1;3965832;8245276;8779732;1;1;4005012;11;0;ok
+nieuw;c205;Club Brugge;overige blijvers;1;1;1;5693417;7594340;7660380;0;1;5176846;11;0;ok
+nieuw;c206;Anderlecht;overige blijvers;1;1;1;1831597;2432300;3487484;1;2;960134;12;0;ok
+nieuw;c207;Genk;overige dalers;1;2;2;2943437;3082872;3424616;0;0;2554364;10;0;ok
+nieuw;c208;Gent;overige blijvers;1;1;1;1782119;2783768;2768012;1;1;2893864;9;0;ok
+nieuw;c209;Charleroi;overige dalers;1;2;2;1046064;2920892;2920892;0;1;1051473;10;0;ok
+nieuw;c210;Sint-Truiden;overige blijvers;2;2;2;1401271;1692288;2014584;3;4;3849189;10;0;ok
+nieuw;c211;Antwerp;overige blijvers;2;2;2;1146772;2363088;2368392;0;0;926689;10;0;ok
+nieuw;c212;Standard;stijgers;2;1;1;977012;1541020;1687660;2;1;1480858;10;0;ok
+nieuw;c213;Mechelen;overige blijvers;1;1;1;2789231;1610596;1771848;0;0;3010795;9;0;ok
+nieuw;c214;Westerlo;overige blijvers;2;2;2;50467;1434784;1752088;5;2;1630230;9;0;ok
+nieuw;c215;Cercle Brugge;overige blijvers;1;1;1;432557;1582932;1662128;0;2;331586;10;0;ok
+nieuw;c216;Zulte Waregem;stijgers;2;1;1;1055033;1666496;1798212;2;0;2993187;8;0;ok
+nieuw;c217;OH Leuven;overige blijvers;2;2;2;2232417;851396;1036256;2;4;695194;8;0;ok
+nieuw;c218;Beveren;overige blijvers;3;3;3;1104139;1500148;1500148;0;0;1003312;14;0;ok
+nieuw;c219;Beerschot;overige dalers;2;3;3;386559;1442480;1442480;0;0;341607;9;0;ok
+nieuw;c220;La Louvière;overige blijvers;3;3;3;416261;918580;964912;0;0;266009;10;0;ok
+nieuw;c221;Kortrijk;overige blijvers;3;3;3;745806;643396;660556;0;0;595530;10;0;ok
+nieuw;c222;Lommel;overige blijvers;3;3;3;38483;678288;675116;0;0;-50667;8;0;oversight
+nieuw;c223;Dender;overige blijvers;2;2;2;159645;833144;851968;1;1;476260;11;0;ok
+nieuw;c224;RWDM;overige blijvers;3;3;3;2821303;679172;682084;0;0;2748924;11;0;ok
+nieuw;c225;Patro Eisden;overige blijvers;4;4;4;134637;600548;600548;0;0;24882;9;0;watch
+nieuw;c226;Eupen;overige dalers;3;4;4;242422;493688;493688;1;0;275028;9;0;ok
+nieuw;c227;Lierse;stijgers;3;2;2;89589;359060;379132;0;0;113031;8;0;ok
+nieuw;c228;Francs Borains;overige blijvers;3;3;3;85472;275288;246844;1;1;171571;10;0;ok
+nieuw;c229;Lokeren;stijgers;4;3;3;45337;221936;221936;0;0;7625;9;0;watch
+nieuw;c230;Virton;stijgers;5;4;4;35147;202228;239616;0;0;7850;7;0;watch
+nieuw;c231;Seraing;overige blijvers;4;4;4;122026;370292;416624;3;3;148344;12;0;ok
+nieuw;c232;Heist;overige blijvers;4;4;4;0;235300;235300;0;0;-9664;8;45843;ban
+nieuw;c233;Tubize;stijgers;5;4;4;206869;308100;329264;2;2;96818;10;0;ok
+nieuw;c234;Knokke;overige blijvers;4;4;4;8332;207220;207220;0;0;10164;10;0;watch
+nieuw;c235;Deinze;wachtkamer;4;5;5;174150;153348;155896;1;0;170448;12;0;ok
+nieuw;c236;Oostende;overige blijvers;4;4;4;13380;97396;96408;1;0;-11336;11;0;oversight
+nieuw;c237;Roeselare;wachtkamer;4;5;5;58191;85956;85956;2;0;29563;9;0;ok
+nieuw;c238;Benfica;overige blijvers;1;1;1;6047159;8146008;9103900;0;2;4626277;9;0;ok
+nieuw;c239;Sporting CP;overige blijvers;1;1;1;7373414;11027900;12479844;0;0;6699045;9;0;ok
+nieuw;c240;Porto;overige blijvers;1;1;1;6995144;6981520;7951892;0;0;5918812;9;0;ok
+nieuw;c241;Braga;overige blijvers;1;1;1;4870924;4684316;4495296;1;0;7214488;10;0;ok
+nieuw;c242;Famalicão;overige blijvers;1;1;1;1148513;2638428;2695784;2;2;2458358;10;0;ok
+nieuw;c243;Vitória SC;overige dalers;1;2;2;3476821;3539796;3594448;1;0;4437882;12;0;ok
+nieuw;c244;Gil Vicente;overige blijvers;2;2;2;950915;1547988;1759888;1;0;1088775;12;0;ok
+nieuw;c245;Santa Clara;overige blijvers;1;1;1;1126141;1669044;1779804;0;1;1402650;10;0;ok
+nieuw;c246;Moreirense;overige dalers;3;4;4;1058568;950560;927524;0;2;827625;8;0;ok
+nieuw;c247;Arouca;overige dalers;2;3;3;194164;1237548;1237548;1;2;333401;10;0;ok
+nieuw;c248;Rio Ave;overige blijvers;2;2;2;1023832;1617356;1757496;0;1;818498;10;0;ok
+nieuw;c249;Estoril;overige blijvers;2;2;2;491990;1501136;1611272;1;1;797314;10;0;ok
+nieuw;c250;Casa Pia;overige blijvers;2;2;2;431892;1205568;1276548;1;1;949890;8;0;ok
+nieuw;c251;Nacional;overige blijvers;2;2;2;261226;800592;867360;1;1;480683;9;0;ok
+nieuw;c252;Tondela;stijgers;2;1;1;403562;897000;993564;0;0;547255;10;0;ok
+nieuw;c253;Académico Viseu;overige blijvers;1;1;1;510353;1340300;1555944;1;2;374243;12;0;ok
+nieuw;c254;Marítimo;overige blijvers;3;3;3;394106;839176;892788;0;1;358975;10;0;ok
+nieuw;c255;Leiria;overige blijvers;3;3;3;567464;865852;915304;0;0;429250;12;0;ok
+nieuw;c256;Torreense;overige blijvers;3;3;3;97076;647608;697112;1;0;549315;9;0;ok
+nieuw;c257;Farense;overige blijvers;4;4;4;584874;657020;616408;1;2;717396;7;0;ok
+nieuw;c258;Vizela;overige blijvers;2;2;2;343606;716924;773604;0;2;210912;10;0;ok
+nieuw;c259;Penafiel;stijgers;3;2;2;251766;825136;1034020;1;0;340724;10;0;ok
+nieuw;c260;Chaves;overige blijvers;3;3;3;180231;551980;647088;1;0;346088;9;0;ok
+nieuw;c261;Leixões;overige blijvers;3;3;3;425890;731380;779584;1;0;431828;12;0;ok
+nieuw;c262;Felgueiras;overige blijvers;4;4;4;172031;422916;501384;0;0;77458;12;0;ok
+nieuw;c263;Académica;overige blijvers;4;4;4;205939;396136;462436;0;0;64008;11;0;ok
+nieuw;c264;Portimonense;overige blijvers;4;4;4;237651;335192;349076;0;0;171957;9;0;ok
+nieuw;c265;Paços de Ferreira;stijgers;4;3;3;407355;544232;714792;0;1;-12975;11;0;ok
+nieuw;c266;Feirense;overige blijvers;3;3;3;956424;854880;890708;0;2;897440;11;0;ok
+nieuw;c267;Belenenses;overige blijvers;4;4;4;269225;465816;463892;1;0;305940;11;0;ok
+nieuw;c268;Mafra;stijgers;5;4;4;16492;225524;298116;0;0;17357;9;0;oversight
+nieuw;c269;Oliveirense;wachtkamer;5;5;5;26959;188500;188500;1;0;47197;7;0;watch
+nieuw;c270;Amarante;overige blijvers;4;4;4;12926;315432;371436;2;1;38921;9;0;ok
+nieuw;c271;Boavista;wachtkamer;4;5;5;66213;101816;101816;2;0;-2908;5;0;oversight

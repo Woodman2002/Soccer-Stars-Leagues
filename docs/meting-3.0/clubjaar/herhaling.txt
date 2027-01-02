@@ -1,0 +1,89 @@
+dist/site/world/game-worker.js 79e36dd0a78321a434f922a91a04d31495fcc40fa874632feaf7749a87da074b
+dist/Soccer-Stars-Leagues-3.0-Pages.zip fc2898b910b24d16b4816f05b66262635e58c9608ae037dfc9edf0c9b6602839
+
+gericht
+node --test --test-concurrency=1 tests/{leenkosten44,withdraw-aid42,media44,clausulebedragen42,premiepad,payment-choice42,competitie49,ticketbelofte,eindstand45}.test.mjs
+✔ LK8. Opname vergt dezelfde kredietruimte en actuele bevoegdheid. Toezicht en de eigen begroting blijven geldig (87.902323ms)
+ℹ tests 84
+ℹ suites 0
+ℹ pass 84
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 50848.542181
+
+breed26
+node --test --test-concurrency=1 tests/{uitstraling49,budget43,coach-dismissal,bankdekking44,jeugdbetaling44,scouting49,staf49,coach-finance,facilities,ground-income42,herstel44,hersteldag44,prijsgeld45,huurpremie45,trainerpremie47,stand-right42,stand-sale42,prioriteit-fin44,strategie42,veldhuur44,leenkosten44,licenties46,loan-path42,eurobegroting44,kasboek49,kosten49,afkoop45,contractkosten,sponsoradvies49,sponsortaak}.test.mjs
+Oostende zonder duel {"cash":26309,"fixed":2160,"premium":0,"receipts":0,"net":0,"rights":34,"venue":8.384,"service":18.502,"operating":3.084,"maintenance":18.564,"care":1.636,"staff":0,"samples":[[3,0,815,24298],[23,291,5706,24521],[26,332,6521,24550],[43,540,10596,24701],[172,2160,42384,25877]]}
+Oostende beker {"cash":26309,"fixed":2160,"premium":479,"receipts":4632,"net":2471,"attendance":1544,"cost":2.894,"rights":34,"venue":8.384,"service":18.502,"operating":3.084,"maintenance":18.564,"care":1.636,"staff":0,"samples":[[3,0,815,24298],[23,291,5706,24521],[26,332,6521,27021],[43,540,10596,27172],[172,2160,42384,28348]]}
+Oostende uitgesteld {"cash":26309,"fixed":2160,"premium":479,"receipts":4632,"net":2471,"attendance":1544,"cost":2.894,"rights":34,"venue":8.384,"service":18.502,"operating":3.084,"maintenance":18.564,"care":1.636,"staff":0,"samples":[[3,0,815,24298],[23,291,5706,24521],[26,332,6521,24550],[43,540,10596,27172],[172,2160,42384,28348]]}
+Oostende uitgesloten {"cash":26309,"fixed":0,"premium":0,"receipts":0,"net":0,"rights":0,"venue":8.384,"service":0,"operating":9,"maintenance":20.2,"care":0,"staff":0,"samples":[[3,0,161,23644],[23,0,1129,19653],[26,0,1290,18987],[43,0,2096,15661],[172,0,8384,0]]}
+MVV exploitatie, onderhoud, zaal- en veldcontract, staat tribune [ 11000, 30514, 22340, 93.04 ] [ 9938, 23495, 22340, 92.344 ] [ 10292, 23495, 22340, 92.344 ]
+✔ LK8. Opname vergt dezelfde kredietruimte en actuele bevoegdheid. Toezicht en de eigen begroting blijven geldig (494.140746ms)
+ℹ tests 276
+ℹ suites 0
+ℹ pass 276
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 190906.446935
+
+sponsoradvies49
+Trainer [['Haven Krediet', '€\xa0530.000', '€\xa0530.000'], ['Gras Sport', '€\xa0315.900', '€\xa0616.742'], ['Aero Reizen', '€\xa0517.000', '€\xa0517.000']]
+Trainer zeven schermformaten en dubbele tekst
+Eigenaar [['Haven Krediet', '€\xa0530.000', '€\xa0530.000'], ['Gras Sport', '€\xa0315.900', '€\xa0616.742'], ['Aero Reizen', '€\xa0517.000', '€\xa0517.000']]
+Eigenaar zeven schermformaten en dubbele tekst
+Drie voorstellen, advies intrekken en wijzigen, jaarwaarden gelijk, geen voortijdig geld.
+
+uitbetaling49
+Bediening · voorkeuren lezen niet beschikbaar (ReferenceError)
+Overname {"speler":"Joel Doekhi","huur":54,"depot":1796,"termijn":898,"prijs":3592,"overname":898,"tekenen":0}
+Vastgelegd {"speler":"Jean Mbemba","prijs":103363,"tekenen":52,"depot":103415}
+Halve finale zonder titel of finalegeld 10900
+Koopplicht zeven schermformaten en dubbele tekst
+Overname en resterende termijn {'speler': 'Joel Doekhi', 'huur': 54, 'depot': 1796, 'termijn': 898, 'prijs': 3592, 'overname': 898, 'tekenen': 0}
+Toegezegde transfer zeven schermformaten en dubbele tekst
+Premies zeven schermformaten en dubbele tekst
+Premies per ronde sluiten aan op de vijf geboekte bedragen
+
+tvmarkt44
+winst Vast tv-geld
+Vóór afdracht aan een belegger
+€ 3.536.126
+Hierin verrekend voor Europese prestaties
+€ 1.126
+Dit bedrag geldt bij inschrijving. Europese duels van clubs uit jouw land tegen buitenlandse clubs tellen vanaf volgend seizoen vijf jaar mee. Winst verhoogt het landelijke deel, verlies verlaagt het. De uitslagen van vandaag veranderen je lopende contract niet. Europees prijzengeld staat apart.
+Hoe verandert het bedrag?
+
+Je eigen publiek en de sterkte van de divisie bepalen de basis. Alleen het vaste landelijke deel kan door Europese resultaten tot 6,5% stijgen of dalen. Voor winst tellen 20 punten in de Champions League, 12 in de Europa League en 7 in de Conference League. Bij verlies trekken we evenveel punten af. Een gelijkspel telt voor nul. Alleen gespeelde wedstrijden tellen.
+
+We delen de jaarsom door 20 keer het aantal duels. Bij minder dan negen rekenen we met negen, zodat één wedstrijd weinig verschil maakt. Elk seizoen telt voor een vijfde. Na vijf jaar vervalt de oudste jaarsom. In een begroting tellen alleen al afgesloten seizoenen mee.
+verlies Vast tv-geld
+Vóór afdracht aan een belegger
+€ 3.533.874
+Hierin verrekend voor Europese prestaties
+−€ 1.126
+Voor de belegger
+−€ 530.081
+Voor de club
+€ 3.003.793
+Dit bedrag geldt bij inschrijving. Europese duels van clubs uit jouw land tegen buitenlandse clubs tellen vanaf volgend seizoen vijf jaar mee. Winst verhoogt het landelijke deel, verlies verlaagt het. De uitslagen van vandaag veranderen je lopende contract niet. Europees prijzengeld staat apart.
+Hoe verandert het bedrag?
+
+Je eigen publiek en de sterkte van de divisie bepalen de basis. Alleen het vaste landelijke deel kan door Europese resultaten tot 6,5% stijgen of dalen. Voor winst tellen 20 punten in de Champions League, 12 in de Europa League en 7 in de Conference League. Bij verlies trekken we evenveel punten af. Een gelijkspel telt voor nul. Alleen gespeelde wedstrijden tellen.
+
+We delen de jaarsom door 20 keer het aantal duels. Bij minder dan negen rekenen we met negen, zodat één wedstrijd weinig verschil maakt. Elk seizoen telt voor een vijfde. Na vijf jaar vervalt de oudste jaarsom. In een begroting tellen alleen al afgesloten seizoenen mee.
+
+bondsloon49
+Roeselare {"earn":21892,"expected":9382,"payments":[[20,1082],[86,4691],[172,9382]],"ruimte":7702,"huidig":7702,"huidige_dienst":19077,"huidige_veldvergoeding":5440,"huidig_loon":21892}
+✔ H-050 · Roeselare met een oude toezegging, de huidige dienst en de ruimte voor een nieuw seizoen (2029.393258ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2341.058

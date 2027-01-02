@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 import shutil
 import tempfile
+import unicodedata
 from threading import Thread
 from time import monotonic
 from zipfile import ZipFile
@@ -29,11 +30,19 @@ def expect_fit(page, screen):
       const shown = x => x.clientWidth && x.clientHeight && x.getClientRects().length;
       const all = [...document.querySelectorAll('button,summary,h1,h2,h3,b,strong,small,span')].filter(shown);
       const tiny = all.filter(x => x.matches('button,summary') && Math.min(x.offsetHeight,x.offsetWidth)<24);
-      const cut = all.filter(x => x.scrollWidth > x.clientWidth+2 && getComputedStyle(x).overflowX === 'hidden');
+      // An absolute 1 px label clipped to an empty rectangle is still
+      // part of the button's accessible name. Test that name separately.
+      const cut = all.filter(x => {
+        if(x.scrollWidth <= x.clientWidth+2) return false;
+        const css = getComputedStyle(x);
+        const label = x.matches('span') && css.position === 'absolute' &&
+          x.clientWidth === 1 && x.clientHeight === 1 && css.clipPath === 'inset(100%)';
+        return !label && css.overflowX === 'hidden';
+      });
       return {width: innerWidth, height: innerHeight, dpr:devicePixelRatio,
         excess:document.documentElement.scrollWidth-innerWidth,
         clipped:cut.slice(0,6).map(x=>x.innerText.slice(0,55)),under24:tiny.length,
-        grammar:[...document.body.innerText.matchAll(/(?<![\d.,])1 (spelers|kandidaten|dagen|beoordelingen|filters|wedstrijden|duels|seizoenen)\b/g)].map(m=>m[0])};
+        grammar:[...document.body.innerText.matchAll(/(?<![\d.,])1 (spelers|kandidaten|dagen|beoordelingen|filters|wedstrijden|duels|seizoenen|wissels|minuten|contracten|biedingen|punten|clubs|doelpunten|goals|weken|plaatsen|titels|beschikbare duels|gemeten duels)\b/g)].map(m=>m[0])};
     }""")
     report(screen, **result)
     assert result["excess"] <= 1, (screen, result)
@@ -77,13 +86,13 @@ def career(page, evidence, inspect):
     act(page, "go15:Scout:")
     expect_fit(page, "Scouting")
     if not inspect:
-        page.locator(".find20 summary").tap()
+        page.locator(".find20 > summary").tap()
         page.locator('[data-find20="minage"]').fill("21")
-        act(page, "find20")
-        expect(page.locator(".find20 summary")).to_contain_text("1 filter")
-        assert "1 filters" not in page.locator(".find20 summary").inner_text()
+        act(page, "applyFind49")
+        expect(page.locator(".find20 > summary")).to_contain_text("1 filter")
+        assert "1 filters" not in page.locator(".find20 > summary").inner_text()
     act(page, "go15:Scout:Jeugd")
-    youth = page.locator(".panel").first
+    youth = page.locator(".academy346, .panel").first
     expect(youth).to_contain_text("in de eerste lichting")
     line = next(s for s in youth.inner_text().splitlines() if 'eerste lichting' in s)
     report("Lichting", text=line, seed=123)
@@ -122,11 +131,12 @@ def career(page, evidence, inspect):
             act(page,"go15:"+hub+":")
         for tab in tabs:
             page.locator(f'.rail15 [data-act="go15:{hub}:{tab}"]').tap()
-            expect(page.locator(".rail15 .on")).to_contain_text(tab)
+            expect(page.locator(".rail15 .on")).to_contain_text("Verlanglijst" if tab=="Shortlist" else tab)
             result=expect_fit(page, hub+" / "+tab)
             if hub=="Scout" and tab in ("Rapporten","Shortlist"):
-                # Both entries lead to the same dossier under Transfers.
-                expect(page.locator('.rail15 .on')).to_have_attribute('data-act','go15:Transfers:'+tab)
+                # Reports stay in Scouting. The shortlist uses the transfer desk.
+                target="Transfers" if tab=="Shortlist" else "Scout"
+                expect(page.locator('.rail15 .on')).to_have_attribute('data-act','go15:'+target+':'+tab)
                 act(page,'tab:Menu')
                 act(page,'go15:Scout:')
             if not inspect and hub=="Selectie" and tab=="Planning":
@@ -145,15 +155,24 @@ def career(page, evidence, inspect):
                 expect(summary).to_contain_text("kandidaten")
                 # Names are not unique. Match a player and his club together.
                 act(page,"dealview:buy")
-                card=page.locator('.offer16:has(.tags16 img)').first
+                card=page.locator('.offer16:has(.findBio49)').first
                 player=card.locator(".offerhead16 strong").inner_text()
-                club=card.locator(".tags16").evaluate("e => e.querySelector('img').nextSibling.textContent")
+                parts=card.locator(".findBio49").inner_text().split(" · ")
+                assert len(parts)==3 and parts[-1].strip(),parts
+                club=parts[-1].strip()
                 name=player+" "+club
                 page.locator("#markettext").fill(name)
                 act(page,"findmarket")
                 # Discovery includes unscouted names. Listing is separate from knowing the player.
                 expect(summary).to_have_text("1 kandidaat")
                 expect(page.locator(".offer16")).to_have_count(1)
+                expect(page.locator(".offer16")).to_contain_text(player)
+                # This may be an external employer whose work country
+                # is shown on the card. Search exactly what was visible.
+                query=unicodedata.normalize("NFD",club+"   "+player)
+                page.locator("#markettext").fill("".join(c for c in query if not unicodedata.combining(c)))
+                page.locator("#markettext").press("Enter")
+                expect(summary).to_have_text("1 kandidaat")
                 expect(page.locator(".offer16")).to_contain_text(player)
                 page.locator("#markettext").fill("Geen voetballer met deze onmogelijke naam")
                 act(page,"findmarket")
@@ -234,30 +253,37 @@ def editor(page):
     page.locator('#editTools17 [data-edit17=mirror]').tap()
     expect(page.locator("#hint22")).to_contain_text("gespiegeld")
     assert read()!=original
-    page.locator('#editTools17 [data-edit17=reset]').tap()
+    page.locator('#cancel22').tap()
     expect(page.locator("#hint22")).to_contain_text("hersteld")
     assert read()==original
     for i in [0,1]:
-        page.locator(f'[data-assignment="{i}"]').tap()
+        page.locator(f'[data-assignment="{i}"] .switch345').tap()
     expect(page.locator("#hint22")).to_contain_text("omgewisseld")
-    assert read()[0][2][4:]==original[1][2][4:]
-    page.locator("#subs22 summary").tap()
-    page.locator("#reserves22 button").first.tap()
+    assert read()[0][2]==original[1][2]
+    page.locator("#reserves22 .switch345").first.tap()
     expect(page.locator("#hint22")).to_contain_text("op plek")
     shape=read()
-    names=[s[2][4:] for s in shape]
-    assert len(set(names))==5 and len(set(names)-{s[2][4:] for s in original})==1
-    page.fill("#formname","Testopstelling")
+    names=[s[2].split(" · ")[1] for s in shape]
+    assert len(set(names))==5 and len(set(names)-{s[2].split(" · ")[1] for s in original})==1
     page.locator("#save22").tap()
+    expect(page.locator("#formname")).to_be_focused()
+    page.fill("#formname","Testopstelling")
+    page.locator("#submit345").tap()
     expect(page.locator("#current31")).to_have_text("Testopstelling")
-    page.locator(".layouts31 summary").tap()
+    page.locator("#settings345 summary").tap()
     page.locator("#star17").tap()
     expect(page.locator("#star17")).to_have_attribute("aria-pressed","true")
+    page.locator("#settings345 summary").tap()
+    page.locator('[data-manage="Testopstelling"]').tap()
     page.locator("#duplicate22").tap()
+    expect(page.locator('#formname')).to_have_value('Testopstelling 2')
+    page.locator("#submit345").tap()
     expect(page.locator("#current31")).to_have_text("Testopstelling 2")
+    page.locator('[data-manage="Testopstelling 2"]').tap()
     page.locator("#delete22").tap()
     page.locator("#no22").tap()
     expect(page.locator("#current31")).to_have_text("Testopstelling 2")
+    page.locator('[data-manage="Testopstelling 2"]').tap()
     page.locator("#delete22").tap()
     page.locator("#yes22").tap()
     expect(page.locator('#choices22 [data-layout="Testopstelling 2"]')).to_have_count(0)
@@ -290,7 +316,7 @@ def free_editor(page, evidence):
     read = lambda: page.locator("#form").evaluate("el=>el.plan33")
     career = read()
     home.locator('[data-layout="Aanvallend"]').tap()
-    home.locator("summary").tap()
+    home.locator("summary",has_text="Eigen opstelling maken").tap()
     board = home.locator(".formboard")
     board.evaluate('e=>e.scrollIntoView({block:"center"})')
     expect(board.locator(".lanes33 path")).to_have_count(3)
@@ -616,16 +642,16 @@ def live(page,evidence):
     assert {"bed","tribune","fullBed","smallBed"}.intersection(audio["played"]) and {"goal","thuis","roar","uitbarsting","stadiongoal"}.intersection(audio["played"]),audio
 
 
-def match_record(page,fixture=""):
+def match_record(page,fixture="",key="match/free"):
     # Prepare a deterministic scene in our disposable profile, never a real save.
     # This is the game's direct-shot drill in a live duel. Scoring, substitutions,
     # halftime and the restart all run in the actual game, without simulation mocks.
-    return page.evaluate("""fixture=>new Promise((resolve,reject)=>{
+    return page.evaluate("""([fixture,key])=>new Promise((resolve,reject)=>{
         const req=indexedDB.open('soccer-stars-leagues-v1',1);
         req.onsuccess=()=>{
             const db=req.result;
             const tx=db.transaction("records",fixture?"readwrite":"readonly");
-            const store=tx.objectStore("records"), get=store.get("match/free");
+            const store=tx.objectStore("records"), get=store.get(key);
             let before;
             get.onsuccess=()=>{
                 const s=get.result,m=s.m;
@@ -643,13 +669,13 @@ def match_record(page,fixture=""):
                     m.teams[0].roster[4].name='Alexandrovitsj van den Groot';
                 }
                 if (fixture==='final') m.occasion='Bekerfinale';
-                if (fixture) store.put(s,"match/free");
+                if (fixture) store.put(s,key);
             };
             tx.oncomplete=()=>{db.close();resolve(before)};
             tx.onabort=()=>reject(tx.error);
         };
         req.onerror=()=>reject(req.error);
-    })""",fixture)
+    })""",[fixture,key])
 
 
 def monitor_audio(page):

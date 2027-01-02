@@ -1,0 +1,15 @@
+# Wat de eigenaar en de trainer met elkaar bespreken
+
+De trainer noemde bij een speler alleen duel- en doelpuntentotalen en de rol die hij voor hem zag. Bij Leon Kaiser miste de reden voor zijn onvrede. In een tweede proef verschenen zelfs cijfers van het vorige seizoen. Beide gevallen faalden vóór de wijziging in `overleg31.test.mjs`.
+
+In **Eigendom → Overleg** herken je een speler aan zijn rugnummer, afgesproken rol en stemming. Het antwoord gebruikt dezelfde minutenregistratie als het spelersdossier. Het noemt de tijd die de speler in de laatste beschikbare duels gemiddeld kreeg, het richtpunt bij de afspraken en de inschatting van de trainer. Bij een huur of getekende overstap blijft de afspraak gelden. Een gesprek over speeltijd verandert de opstelling en de verbintenis niet. Het verslag bewaart het spelersnummer en de trainer die toen antwoordde.
+
+## Herhaalbare controles
+
+Bouw de Pages-versie met `python3 tools/build.py --release`. Voer de drie volgende proeven uit in de projectmap. De browser leest de spelbestanden uit de ZIP. Met `PROEFZIP` is een ander pad voor de ZIP mogelijk.
+
+- `node --test --test-concurrency=1 tests/overleg31.test.mjs` controleert een ontevreden reserve, verouderde en gedeeltelijke doelpuntmetingen en de wedstrijd van Magdeburg tegen Arminia Bielefeld. Vooraf stond de juiste tegenstander in het antwoord. Na het gesimuleerde 2–2 kon de eigenaar één keer oordelen over het duel.
+- `python3 tests/overleg31.py` opent Magdeburg vanuit een baan elders. Voor de reserve zijn beschikbare duels zonder minuten ingevoerd via de gewone speeltijdregistratie. De bespreking van Leon Kaiser liet 0% tegen een richtpunt van 19% zien. De trainer bleef beslissen over opstelling en wissels. De weergave paste bij 320 × 568, 390 × 844 en 832 × 384. In de tweede proef trok de eigenaar het jeugdmandaat in. Hij kon het voorstel aan Philipp Zimmermann alsnog zelf tekenen voor € 5.750 per week en twee seizoenen. In de geëxporteerde carrière stond de jeugdspeler precies één keer in de selectie. De werkgever en zijn kas waren ongewijzigd.
+- `python3 tests/meekijken31.py` gebruikt de eerste competitiewedstrijd van PSV in wereld 23901. Zowel bij volledige liveweergave als simulatie stond Hamza Lahlou als verantwoordelijke trainer bij de 6–2 tegen AZ. Bij live kijken werkten 2×, 4× en de rust met de opstellingen. De eigenaar kon de spelers of de bespreking niet overnemen. Het overleg achteraf vermeldde AZ en de echte uitslag. Na ontslag bleef het gesprek gekoppeld aan Lahlou. Na zelf aanstellen vanuit dezelfde beginsituatie was **Zelf spelen** beschikbaar met de sportieve knoppen. De proef controleert elk verslag tegen het eigen wedstrijdrecord en eist geen vaste uitslag of gelijkheid tussen spelvormen.
+
+Dit zijn gerichte scenario’s met testkapitaal voor de overname en een gekozen speeldag. De proef over de jeugd gebruikt daarnaast € 2.479.000 clubkas om de beslissing betaalbaar te maken. Dit bewijs zegt niets over de tijd die een beginnend trainer normaal nodig heeft om eigenaar te worden.

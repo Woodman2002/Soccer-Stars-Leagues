@@ -3,7 +3,7 @@
 // Changes go through careerAction, the same write lock and save flow as transfers.
 // include career/selectie.js
 const modUiCareer=(()=>{
-const {quantity}=modUiShared;
+const {quantity,readEuros49}=modUiShared;
 let coachView22={};
 const traitsLabel22={ambition:'Ambitie',loyalty:'Loyaliteit',discipline:'Professionaliteit',stubborn:'Eigenzinnigheid',pressure:'Omgaan met druk',leadership:'Leiderschap',risk:'Risico',direct:'Direct spel',security:'Zekerheid',academy:'Jeugdvertrouwen',experienced:'Ervaring waarderen',patience:'Geduld',thrift:'Spaarzaamheid',learning:'Leervermogen'};
 const skillLabel22={attack:'Aanval',defence:'Verdediging',management:'Tactisch inzicht',youth:'Spelersontwikkeling',market:'Transferkennis',adapt:'Aanpassingsvermogen',social:'Spelersmanagement',finance:'Financiële kennis'};
@@ -32,22 +32,31 @@ function repertoire18(b){
 // include career/overzicht.js
 // include career/wedstrijdgroep.js
 // include career/agenda.js
+// include career/oefenduels.js
 // include career/biedingen.js
+// include career/spelersbod.js
 // include career/voorcontracten.js
 // include career/transfermarkt.js
 // include career/competitie.js
 // include career/loopbanen.js
+// include career/jaarboek.js
 // include career/records.js
+// include career/scoutarchief.js
 // include career/scouting.js
 // include career/eigendom.js
+// include career/favorieten.js
 // include career/navigatie.js
 // include career/financien.js
 // include career/toernooien.js
 // include career/trainerscontract.js
+// include career/opleidingen.js
 // include career/weergave.js
 // include career/verwerken.js
 // include career/kleedkamer.js
 // include career/huur.js
+// include career/clubrelaties.js
+// include career/trainschema.js
+// include career/ontbinding.js
 // include career/acties.js
 return {careerAction,getW,openCareer,resumeWorldMatch};
 })();

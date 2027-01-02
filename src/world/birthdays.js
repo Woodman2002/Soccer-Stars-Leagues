@@ -35,20 +35,39 @@ function birthLabel(w,p){
  const {key,year}=birthday(w,p);
  return new Date(Date.UTC(year,Math.floor(key/100)-1,key%100)).toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
 }
-function birthdays(w,initial=false){
+function age49(p,year,key){
+ return year-p.birth.year-Number(key<p.birth.key);
+}
+function openingAge49(w,p){
+ // A missing birth date is first anchored to the player's recorded
+ // age at the new opening. Even an old August calendar resumes in July.
+ if(!p.birth)return p.age;
+ const date=new Date(epoch16({year:w.year+1}));
+ return age49(p,date.getUTCFullYear(),dateKey(date));
+}
+function birthdayMessage(p,age,today){
+ return p.birth.key===dateKey(today)?p.name+' is vandaag '+age+' geworden.':p.name+' werd '+age+' in de seizoenspauze.';
+}
+// Keep the public list of message strings intact. A calendar advance also
+// needs the receiving office, which cannot be inferred from a player name.
+function birthdays(w,initial=false,notify){
  if(w.custom)return [];
  const date=new Date(epoch16(w)+w.day*86400000);
  const key=dateKey(date),year=date.getUTCFullYear(),messages=[];
- function update(p,own){
+ function update(p,office){
   p.birth??=birthday(w,p);
   if(!initial&&p.birth.key!==key)return;
-  const age=year-p.birth.year-Number(key<p.birth.key);
-  if(age>p.age&&own&&!initial)messages.push(p.name+' is vandaag '+age+' geworden.');
+  const age=age49(p,year,key);
+  if(age>p.age&&office&&!initial){
+   const msg=birthdayMessage(p,age,date);
+   messages.push(msg);
+   notify?.(msg,office,p.id);
+  }
   p.age=age;
  }
  for(const t of Object.values(w.teams)){
-  const own=modWorldDeals.controls42(w,t);
-  for(const p of t.roster)update(p,own);
+  const office=modWorldDeals.controls42(w,t)?t.id:null;
+  for(const p of t.roster)update(p,office);
  }
  for(const t of Object.values(w.teams))if(t.intake14?.year===w.year)for(const p of t.intake14.players)update(p,false);
  for(const p of w.free)update(p,false);
@@ -57,5 +76,5 @@ function birthdays(w,initial=false){
  return messages;
 }
 
-return {birthLabel,birthday,birthdays,playerRegistry};
+return {birthLabel,birthday,birthdayMessage,birthdays,openingAge49,playerRegistry};
 })();

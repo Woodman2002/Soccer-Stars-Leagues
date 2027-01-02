@@ -15,15 +15,16 @@ function clampPoint(x,y){
  const minY=Math.max(32,480*.023+Math.sqrt(Math.max(0,38**2-((.5-x)*840)**2)))/480;
  return [x,clamp(y,minY,1-minY)];
 }
+function fits(p,others,limit=others.length){
+ if(!Array.isArray(p)||p.length!==2||!Number.isFinite(p[0])||!Number.isFinite(p[1]))return false;
+ const [x,y]=clampPoint(...p);
+ if(p[0]!==x||p[1]!==y)return false;
+ for(let j=0;j<limit;j++)if(Math.hypot((x-others[j][0])*840,(y-others[j][1])*480)<55)return false;
+ return true;
+}
 function legal(points){
  if(!Array.isArray(points)||points.length!==5)return false;
- for(let i=0;i<5;i++){
-  const p=points[i];
-  if(!Array.isArray(p)||p.length!==2||!Number.isFinite(p[0])||!Number.isFinite(p[1]))return false;
-  const [x,y]=clampPoint(...p);
-  if(p[0]!==x||p[1]!==y)return false;
-  for(let j=0;j<i;j++)if(Math.hypot((x-points[j][0])*840,(y-points[j][1])*480)<55)return false;
- }
+ for(let i=0;i<5;i++)if(!fits(points[i],points,i))return false;
  return true;
 }
 function teamForm(team){
@@ -387,5 +388,5 @@ function adapt21(m,s,opening=false){
  }else if(m.pending21?.[s]&&cost(m.pending21[s].points)>base)plan21(m,s,null);
 }
 
-return {centreLanes,shapeLine,roleAt,validBook18,layouts18,maxBook18,same18,name18,evidence18,mirror17,clampPoint,forms,legal,teamForm,label21,plan21,restart21,adapt21};
+return {centreLanes,shapeLine,roleAt,validBook18,layouts18,maxBook18,same18,name18,evidence18,mirror17,clampPoint,fits,forms,legal,teamForm,label21,plan21,restart21,adapt21};
 })();

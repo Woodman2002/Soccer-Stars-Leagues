@@ -1,0 +1,66 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {engine} from './bundle.mjs';
+globalThis.window={addEventListener(){}};
+globalThis.matchMedia=()=>({matches:false,addEventListener(){}});
+globalThis.document={addEventListener(){},documentElement:{classList:{toggle(){}}}};
+globalThis.location=new URL('https://localhost/');
+globalThis.localStorage={getItem(){return null}};
+const ui=await engine('ui/game.js','ui/month.js');
+const {world_storage:S}=ui;
+const worker=await engine();
+const sample=worker.world_career.createWorld('c0',123);
+const euro=n=>Math.round((n||0)*1000);
+const restore=async w=>{
+ assert.ok(S.validWorld(w));
+ const file=await S.backupFile({format:'ssl-backup-1',w});
+ const restored=(await S.readBackupFile(file)).w;
+ assert.ok(S.validWorld(restored));
+ return restored;
+};
+test('Een al betaalde oudere doorverkoop blijft bij import ongewijzigd. Een open recht volgt de afgesproken winst bij levering.',async()=>{
+ let w=structuredClone(sample);
+ w.day=35;
+ const {world_market:M,world_deals:D,world_prices:P,world_finance:F,world_licence:V}=worker;
+ const {c0:buyer,c26:seller,c271:prior}=w.teams,p=seller.roster.find(a=>a.id==='p1uheia2-0');
+ const fee=P.askingPrice(w,seller,p,0,buyer),deal=D.aiDeal(w,buyer,p,seller,fee);
+ assert.ok(fee>=5&&deal);
+ p.sellOn={holder:seller.id,club:prior.id,percent:10,price:fee-5};
+ // Before the correction a five-thousand euro profit yielded a payment
+ // rounded to a whole thousand. Settled history is never repriced.
+ const old={year:1,day:15,id:'historisch',name:'Eerder overgedragen',from:'c95',to:'c199',
+  fee:9,type:'Transfer',share:1,beneficiary:prior.id};
+ (w.deals??=[]).push(old);
+ const cash=state=>[prior,seller,buyer].map(t=>euro(state.teams[t.id].cash));
+ const balances=cash(w);
+ assert.ok(M.schedule14(w,buyer,seller,p,fee,deal));
+ const deposited=cash(w);
+ assert.deepEqual(deposited,[balances[0],balances[1],balances[2]-euro(fee+deal.fee)]);
+ const estimate=F.budgetForecast(w,seller);
+ assert.equal(estimate.proceeds,fee-.5);
+ assert.equal(V.report11(w,seller).recovery43.secured44,fee-.5);
+ w=await restore(w);
+ assert.deepEqual(cash(w),deposited);
+ assert.deepEqual(w.deals.find(x=>x.id===old.id),old);
+ const pending=w.teams[seller.id].roster.find(a=>a.id===p.id);
+ assert.deepEqual(pending.sellOn,p.sellOn);
+ assert.equal(ui.world_deals.resaleShare(pending,seller.id,fee),.5);
+ const canceled=structuredClone(w);
+ M.cancelClub14(canceled,canceled.teams[seller.id]);
+ assert.deepEqual(cash(canceled),balances);
+ assert.equal(F.budgetForecast(canceled,canceled.teams[seller.id]).proceeds,0);
+ assert.equal(canceled.teams[prior.id].flows.sales,undefined);
+ w.day=164;
+ ui.world_market.processForward14(w);
+ const delivered=[balances[0]+500,balances[1]+euro(fee)-500,deposited[2]];
+ assert.deepEqual(cash(w),delivered);
+ assert.equal(euro(w.teams[prior.id].flows.sales),500);
+ assert.equal(euro(w.teams[seller.id].flows.sales),euro(fee)-500);
+ assert.equal(euro(w.teams[buyer.id].flows.signings),euro(fee));
+ assert.equal(w.teams[buyer.id].roster.find(a=>a.id===p.id).sellOn,undefined);
+ w=await restore(w);
+ M.processForward14(w);
+ assert.deepEqual(cash(w),delivered);
+ assert.deepEqual(w.deals.find(x=>x.id===old.id),old);
+ assert.deepEqual(w.deals.filter(x=>x.id===p.id).map(x=>[x.share,x.beneficiary]),[[.5,prior.id]]);
+});

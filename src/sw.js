@@ -12,13 +12,13 @@ async function verified(key,response){
 const files=new Set(ASSETS);
 const scope=self.registration.scope;
 
-async function download(key){
+async function download(key,reuse=false){
  const controller=new AbortController();
  const timeout=setTimeout(()=>controller.abort(),15000);
  try{
   // Pages redirects /index.html. Never cache a followed redirect for navigation.
   const url=new URL(key===home?'./':key,scope);
-  const response=await fetch(new Request(url.href,{cache:'reload',signal:controller.signal,redirect:'error'}));
+  const response=await fetch(new Request(url.href,{cache:reuse?'force-cache':'reload',signal:controller.signal,redirect:'error'}));
   if(response.status!==200||response.redirected)throw Error(key);
   if(key!==home&&response.headers.get('content-type')?.includes('text/html'))throw Error(key);
   if(!await verified(key,response))throw Error('Versieverschil '+key);
@@ -60,7 +60,10 @@ async function copyVerified(key,cache,previous){
     if(other!==cache)await cache.put(key,hit);
     return true;
    }
-  }catch{/* An unreadable old entry is not a usable update. */}
+  }catch(error){
+   // Downloading the same bytes again cannot solve a full cache.
+   if(error.name==='QuotaExceededError')throw error;
+  }
  }
  return false;
 }
@@ -76,7 +79,11 @@ async function populate(cache,keys,previous,kind){
  await batches(missing,async key=>{
   for(let attempt=1;attempt<=3;attempt++){
    try{
-    await cache.put(key,await download(key));
+    // On first install the browser may already have the exact bytes
+    // of the boot page, styles, fonts and script in its HTTP cache.
+    // Always check the manifest and bypass that cache on every retry.
+    const reuse=attempt===1&&kind==='offlineProgress'&&previous.length===1;
+    await cache.put(key,await download(key,reuse));
     received+=bytes.get(key);last++;
     if(last%8===0||last===missing.length)await status();
     return;
@@ -96,9 +103,13 @@ async function install(){
   const present=await cache.keys();
   const urls=new Set(present.map(r=>r.url));
   if(core.some(k=>!urls.has(new URL(k,scope).href)))throw Error('Onvolledige installatie');
- }catch(error){await caches.delete(CACHE);throw error}
+ }catch(error){
+  console.warn('Offline-installatie afgebroken',error.name,error.message);
+  await caches.delete(CACHE);throw error;
+ }
  // Carry forward existing club audio if possible. Never fetch it on install.
- if(previous.length)try{await batches(songs,key=>copyVerified(key,cache,previous))}catch{}
+ if(previous.length)try{await batches(songs,key=>copyVerified(key,cache,previous))}
+ catch(error){console.warn('Clubliederen onvolledig overgezet',error.name)}
 }
 async function audioStatus(){
  const cache=await caches.open(CACHE);
@@ -118,7 +129,7 @@ async function handleAudio(event){
   try{
    const cache=await caches.open(CACHE);
    await populate(cache,songs,[cache],'songProgress');
-  }catch{failed=true}
+  }catch(error){failed=true;console.warn('Clubliederen onderbroken',error.name,error.message)}
   finally{audioJob=null}
   await announce({...await audioStatus(),failed});
  })();
@@ -183,23 +194,35 @@ function recovery(){
  }catch{}
  </script></html>`,{headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store'}});
 }
-async function loadFile(key){
+async function loadFile(key,boot=false){
  let cache;
  try{
   cache=await caches.open(CACHE);
   const hit=await cache.match(key);
-  if(hit?.status===200&&!hit.redirected)return hit;
+  if(hit){
+   // Validate the entry page and main script together on navigation.
+   // Check a club song only on playback, never the entire pack at boot.
+   // A transient read exception is not evidence of a bad checksum.
+   if(hit.status===200&&!hit.redirected&&!boot&&!optional.has(key))return hit;
+   if(await verified(key,hit))return hit;
+   await cache.delete(key);
+   console.warn('Beschadigd spelbestand verwijderd',key);
+   if(optional.has(key))await announce({...await audioStatus(),failed:true});
+  }
  }catch{/* Online-only operation if the browser blocks storage. */}
  if(optional.has(key))return new Response(null,{status:404});
- const fresh=await download(key);
- if(cache)try{await cache.put(key,fresh.clone())}catch{}
+ let fresh;
+ try{fresh=await download(key)}
+ catch(error){console.warn('Spelbestand niet beschikbaar',key,error.name);throw error}
+ if(cache)try{await cache.put(key,fresh.clone())}
+ catch(error){console.warn('Spelbestand alleen online beschikbaar',key,error.name)}
  return fresh;
 }
 async function serve(key){
  if(key!==home)return loadFile(key);
  try{
   // Boot cannot run its update check without the main bundle.
-  const [html]=await Promise.all([loadFile(home),loadFile('./ui/game.js')]);
+  const [html]=await Promise.all([loadFile(home,true),loadFile('./ui/game.js',true)]);
   return html;
  }catch{return recovery()}
 }

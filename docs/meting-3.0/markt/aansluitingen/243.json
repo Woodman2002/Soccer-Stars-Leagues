@@ -1,0 +1,1117 @@
+{
+ "build": "f8562ac4cc9409ff04a6ab7539982167d869acc8e2dd5944519be098240bc48d",
+ "seed": 23901,
+ "year": 1,
+ "ilias": [
+  [
+   1,
+   0,
+   "Verlenging",
+   "c230",
+   0.632,
+   "Sleutelspeler · 3 jr"
+  ]
+ ],
+ "fields": [
+  "id",
+  "naam",
+  "dag",
+  "vorige club",
+  "nieuwe club",
+  "weekloon",
+  "jaar inschrijving",
+  "dag inschrijving"
+ ],
+ "rows": [
+  [
+   "p10ofj4h-4",
+   "Nicolas Diomandé",
+   89,
+   "c0",
+   "extCPV",
+   14788,
+   2,
+   0
+  ],
+  [
+   "p11fl5nf-12",
+   "Jan Herrmann",
+   106,
+   "extGER",
+   "extECU",
+   33309,
+   2,
+   0
+  ],
+  [
+   "p11iec7e-1",
+   "Bradley Dupont",
+   87,
+   "c0",
+   "extNZL",
+   19647,
+   2,
+   0
+  ],
+  [
+   "p11ukgda-6",
+   "László Nagy",
+   113,
+   "extIRN",
+   "extCHN",
+   2912,
+   2,
+   0
+  ],
+  [
+   "p12b17mg-1",
+   "Willy Pina",
+   100,
+   "extCPV",
+   "extSVK",
+   4086,
+   2,
+   0
+  ],
+  [
+   "p12dk2oi-23",
+   "Mihai Radu",
+   88,
+   "extROU",
+   "c243",
+   3525,
+   2,
+   0
+  ],
+  [
+   "p12jjkfb-16",
+   "Julian Walter",
+   162,
+   "extGER",
+   "extGUI",
+   4466,
+   2,
+   0
+  ],
+  [
+   "p12pll9j-0",
+   "Martín Méndez",
+   157,
+   "c104",
+   "extSVK",
+   2950,
+   2,
+   0
+  ],
+  [
+   "p12xe2fa-22",
+   "Willian Yeboah",
+   94,
+   "extECU",
+   "extDEN",
+   23768,
+   2,
+   0
+  ],
+  [
+   "p13w8xmf-8",
+   "Luis Fernando Brenes",
+   90,
+   "extCRC",
+   "extGER",
+   14887,
+   2,
+   0
+  ],
+  [
+   "p141houc-29",
+   "Ionuț Stan",
+   122,
+   "extROU",
+   "c63",
+   2098,
+   2,
+   0
+  ],
+  [
+   "p144g2be-0",
+   "Alexandre Morel",
+   163,
+   "c271",
+   "c235",
+   243,
+   2,
+   0
+  ],
+  [
+   "p14ha5sc-11",
+   "Faisal Waad",
+   105,
+   "extQAT",
+   "c231",
+   797,
+   2,
+   0
+  ],
+  [
+   "p14sb6b1-5",
+   "Gonçalo Rodrigues",
+   101,
+   "c169",
+   "c229",
+   817,
+   2,
+   0
+  ],
+  [
+   "p14yxcyq-5",
+   "Gustavo Costa",
+   87,
+   "c215",
+   "c201",
+   1146,
+   2,
+   0
+  ],
+  [
+   "p15b8yv9-12",
+   "Salem Waad",
+   102,
+   "extQAT",
+   "c251",
+   1212,
+   2,
+   0
+  ],
+  [
+   "p1656toa-6",
+   "Junya Ito",
+   102,
+   "c56",
+   "extCUW",
+   1672,
+   2,
+   0
+  ],
+  [
+   "p16f6fd9-7",
+   "Clément Bertrand",
+   94,
+   "c56",
+   "extCHN",
+   1669,
+   2,
+   0
+  ],
+  [
+   "p19cfiwm-7",
+   "Darius Marin",
+   99,
+   "extROU",
+   "extSVK",
+   2130,
+   2,
+   0
+  ],
+  [
+   "p19hsbwf-9",
+   "He Li",
+   89,
+   "extCHN",
+   "c255",
+   3231,
+   2,
+   0
+  ],
+  [
+   "p19weqak-1",
+   "Cristian Neagu",
+   142,
+   "extROU",
+   "extPAN",
+   1182,
+   2,
+   0
+  ],
+  [
+   "p1alqqob-5",
+   "Lee Jin-su",
+   93,
+   "extCHN",
+   "extFIN",
+   1160,
+   2,
+   0
+  ],
+  [
+   "p1atjfp6-2",
+   "Djevencio Ramsaran",
+   126,
+   "extSUR",
+   "extBFA",
+   4140,
+   2,
+   0
+  ],
+  [
+   "p1bbw7tn-3",
+   "Fredrik Nilsen",
+   116,
+   "extNOR",
+   "extISL",
+   11314,
+   2,
+   0
+  ],
+  [
+   "p1c6o1m4-6",
+   "George Davies",
+   129,
+   "c54",
+   "extCHN",
+   2694,
+   2,
+   0
+  ],
+  [
+   "p1c9j3fs-6",
+   "Maximilian Hofmann",
+   90,
+   "c87",
+   "c93",
+   3240,
+   2,
+   0
+  ],
+  [
+   "p1ca8erp-6",
+   "Kasey Bell",
+   96,
+   "c62",
+   "extUZB",
+   1140,
+   2,
+   0
+  ],
+  [
+   "p1cvnu2g-5",
+   "Moussa Mayele",
+   86,
+   "c71",
+   "extURU",
+   9971,
+   2,
+   0
+  ],
+  [
+   "p1e0jxku-4",
+   "Leo Benko",
+   86,
+   "extNCL",
+   "c128",
+   679,
+   2,
+   0
+  ],
+  [
+   "p1ekrbak-13",
+   "Ayman Shahin",
+   106,
+   "extUAE",
+   "c177",
+   3246,
+   2,
+   0
+  ],
+  [
+   "p1f0baiz-28",
+   "Kelechi Onuoha",
+   129,
+   "extCPV",
+   "c149",
+   4512,
+   2,
+   0
+  ],
+  [
+   "p1foy32j-0",
+   "Junior Ngamaleu",
+   93,
+   "c245",
+   "c206",
+   2275,
+   2,
+   0
+  ],
+  [
+   "p1g6v85u-5",
+   "Teun Kuipers",
+   91,
+   "c260",
+   "c231",
+   886,
+   2,
+   0
+  ],
+  [
+   "p1g8qt68-1",
+   "Cédric Peeters",
+   90,
+   "c204",
+   "extGRE",
+   20598,
+   2,
+   0
+  ],
+  [
+   "p1gsb3n1-1",
+   "Jens Kok",
+   147,
+   "c32",
+   "c31",
+   472,
+   2,
+   0
+  ],
+  [
+   "p1h3o1y-10",
+   "Luka Janković",
+   119,
+   "extSRB",
+   "c72",
+   5133,
+   2,
+   0
+  ],
+  [
+   "p1hiy846-7",
+   "Milad Jahanbakhsh",
+   103,
+   "extPAR",
+   "extCIV",
+   13866,
+   2,
+   0
+  ],
+  [
+   "p1jo0ina-6",
+   "Rafael Santos",
+   111,
+   "c252",
+   "c29",
+   915,
+   2,
+   0
+  ],
+  [
+   "p1lb4pl2-4",
+   "Samuel Jesus",
+   97,
+   "c271",
+   "c29",
+   1136,
+   2,
+   0
+  ],
+  [
+   "p1m0eths-7",
+   "Alexander Gustafsson",
+   116,
+   "c11",
+   "extCHN",
+   690,
+   2,
+   0
+  ],
+  [
+   "p1m10e9r-9",
+   "Mattia Bianchi",
+   111,
+   "extUAE",
+   "extPER",
+   5537,
+   2,
+   0
+  ],
+  [
+   "p1n6j622-10",
+   "Rodolfo Algarañaz",
+   94,
+   "extBOL",
+   "c181",
+   2210,
+   2,
+   0
+  ],
+  [
+   "p1nbpvm-7",
+   "Antonio Marino",
+   91,
+   "c165",
+   "c128",
+   715,
+   2,
+   0
+  ],
+  [
+   "p1o7rje5-6",
+   "David Sanz",
+   101,
+   "c114",
+   "c130",
+   3365,
+   2,
+   0
+  ],
+  [
+   "p1opyvcr-4",
+   "Aaron Evans",
+   87,
+   "c44",
+   "c2",
+   16073,
+   2,
+   0
+  ],
+  [
+   "p1oswf7h-3",
+   "Akram Al-Hammadi",
+   123,
+   "extUAE",
+   "extBEL",
+   6812,
+   2,
+   0
+  ],
+  [
+   "p1q80he4-6",
+   "Yassine Kharbouch",
+   86,
+   "c139",
+   "extNOR",
+   9310,
+   2,
+   0
+  ],
+  [
+   "p1r521mc-5",
+   "Fotis Christodoulou",
+   108,
+   "extGRE",
+   "extIRQ",
+   1418,
+   2,
+   0
+  ],
+  [
+   "p1r55f26-6",
+   "Christoph Gruber",
+   95,
+   "c205",
+   "c106",
+   11916,
+   2,
+   0
+  ],
+  [
+   "p1s2squb-3",
+   "Youssef Berrada",
+   132,
+   "c100",
+   "c261",
+   1743,
+   2,
+   0
+  ],
+  [
+   "p1t4maj6-7",
+   "Kenneth Nwabali",
+   103,
+   "c217",
+   "c221",
+   1277,
+   2,
+   0
+  ],
+  [
+   "p1vvqug9-4",
+   "Olivier Kakuta",
+   89,
+   "extCOD",
+   "extGER",
+   15980,
+   2,
+   0
+  ],
+  [
+   "p1wa5f77-5",
+   "Cheikh Kouamé",
+   89,
+   "c85",
+   "c127",
+   1051,
+   2,
+   0
+  ],
+  [
+   "p1wu4snp-8",
+   "Levi Visser",
+   97,
+   "c19",
+   "c262",
+   847,
+   2,
+   0
+  ],
+  [
+   "p1x44eco-7",
+   "Daan Smit",
+   99,
+   "c19",
+   "c257",
+   547,
+   2,
+   0
+  ],
+  [
+   "p1xau6qy-5",
+   "Kyle Thompson",
+   146,
+   "c207",
+   "extNOR",
+   2231,
+   2,
+   0
+  ],
+  [
+   "p1y5i9qd-5",
+   "Filip Pavlović",
+   86,
+   "c245",
+   "c247",
+   2567,
+   2,
+   0
+  ],
+  [
+   "p1yf85xp-0",
+   "Riechedly Hooi",
+   106,
+   "c246",
+   "c95",
+   4494,
+   2,
+   0
+  ],
+  [
+   "p2hb82j-4",
+   "Barnabás Kovács",
+   87,
+   "extHUN",
+   "c159",
+   3664,
+   2,
+   0
+  ],
+  [
+   "p3v98je-3",
+   "Callum Balogh",
+   119,
+   "extHUN",
+   "c243",
+   4738,
+   2,
+   0
+  ],
+  [
+   "p5bjffl-0",
+   "Rafael Nascimento",
+   100,
+   "extBRA",
+   "extISL",
+   4320,
+   2,
+   0
+  ],
+  [
+   "p5nhigo-8",
+   "Emre Ünal",
+   89,
+   "c89",
+   "extISL",
+   2102,
+   2,
+   0
+  ],
+  [
+   "p6i0st-8",
+   "Simon Wissa",
+   124,
+   "extCOD",
+   "extUKR",
+   9608,
+   2,
+   0
+  ],
+  [
+   "p7o5agg-4",
+   "Atonio Radrodro",
+   141,
+   "extFIJ",
+   "c98",
+   2000,
+   2,
+   0
+  ],
+  [
+   "p7od7on-11",
+   "Nacho León",
+   96,
+   "extESP",
+   "extCHI",
+   11440,
+   2,
+   0
+  ],
+  [
+   "p802gyv-5",
+   "Óscar Sanz",
+   101,
+   "c111",
+   "extSVK",
+   2625,
+   2,
+   0
+  ],
+  [
+   "p9jodxp-1",
+   "Ondrej Polák",
+   86,
+   "extSVK",
+   "c94",
+   4697,
+   2,
+   0
+  ],
+  [
+   "panxk63-4",
+   "Rodrigo Rocha",
+   88,
+   "c271",
+   "c237",
+   98,
+   2,
+   0
+  ],
+  [
+   "paohjc3-29",
+   "Antonio Kristiansen",
+   100,
+   "extNOR",
+   "extPER",
+   9726,
+   2,
+   0
+  ],
+  [
+   "pb9ng6c-6",
+   "Liam Henderson",
+   126,
+   "c65",
+   "c165",
+   567,
+   2,
+   0
+  ],
+  [
+   "pbi5vox-7",
+   "Domenico Caruso",
+   139,
+   "c215",
+   "c234",
+   888,
+   2,
+   0
+  ],
+  [
+   "pbrtzbh-8",
+   "Raphaël Mathieu",
+   120,
+   "c202",
+   "c234",
+   755,
+   2,
+   0
+  ],
+  [
+   "peacdcq-26",
+   "Maksym Hrytsenko",
+   118,
+   "extNOR",
+   "c80",
+   6270,
+   2,
+   0
+  ],
+  [
+   "pel38im-2",
+   "Diogo Monteiro",
+   105,
+   "c270",
+   "extCHN",
+   599,
+   2,
+   0
+  ],
+  [
+   "pf7ud1o-0",
+   "Sandro Greco",
+   104,
+   "c97",
+   "c132",
+   1164,
+   2,
+   0
+  ],
+  [
+   "pff21lj-5",
+   "Tomás Rodrigues",
+   157,
+   "c270",
+   "c33",
+   345,
+   2,
+   0
+  ],
+  [
+   "pfx7uzq-7",
+   "Yan Fonseca",
+   99,
+   "c161",
+   "extCHN",
+   1208,
+   2,
+   0
+  ],
+  [
+   "pg8znb-5",
+   "Jelle Mertens",
+   113,
+   "c223",
+   "c226",
+   726,
+   2,
+   0
+  ],
+  [
+   "pgh7hml-7",
+   "Robin Hartmann",
+   88,
+   "c81",
+   "extPAN",
+   3666,
+   2,
+   0
+  ],
+  [
+   "phtjy09-5",
+   "Sergio Fernández",
+   88,
+   "c122",
+   "extQAT",
+   2443,
+   2,
+   0
+  ],
+  [
+   "pj31k7j-6",
+   "Renato Sousa",
+   89,
+   "c259",
+   "c231",
+   875,
+   2,
+   0
+  ],
+  [
+   "pl4m7wq-0",
+   "Samuel Almeida",
+   124,
+   "c271",
+   "c235",
+   515,
+   2,
+   0
+  ],
+  [
+   "plfhgyl-8",
+   "Karl Sow",
+   127,
+   "c109",
+   "c128",
+   4709,
+   2,
+   0
+  ],
+  [
+   "pmalyqs-2",
+   "Bryan Touré",
+   163,
+   "extOMA",
+   "c267",
+   922,
+   2,
+   0
+  ],
+  [
+   "pnqno9n-2",
+   "Elias Bogaert",
+   105,
+   "extBEL",
+   "extCIV",
+   8753,
+   2,
+   0
+  ],
+  [
+   "poom0dx-0",
+   "Koen Bakker",
+   129,
+   "c32",
+   "c233",
+   415,
+   2,
+   0
+  ],
+  [
+   "poq7llp-0",
+   "Mathias Verhaegen",
+   133,
+   "extISL",
+   "c211",
+   1291,
+   2,
+   0
+  ],
+  [
+   "ppzw9p1-5",
+   "Callum Murray",
+   92,
+   "c36",
+   "extPOL",
+   16842,
+   2,
+   0
+  ],
+  [
+   "pqjgjby-20",
+   "Vincent Agbadou",
+   86,
+   "extCIV",
+   "c146",
+   9018,
+   2,
+   0
+  ],
+  [
+   "pqm0p-4",
+   "Jayden Gauthier",
+   122,
+   "extCAN",
+   "extBEL",
+   4913,
+   2,
+   0
+  ],
+  [
+   "prlku33-0",
+   "Alfie Harris",
+   101,
+   "c66",
+   "c163",
+   2862,
+   2,
+   0
+  ],
+  [
+   "pskymcw-8",
+   "Riccardo Colombo",
+   101,
+   "c168",
+   "c29",
+   1257,
+   2,
+   0
+  ],
+  [
+   "pu0gi1z-7",
+   "Cade Freeman",
+   88,
+   "extUSA",
+   "extBIH",
+   8323,
+   2,
+   0
+  ],
+  [
+   "puiaqdc-25",
+   "Luca Longo",
+   96,
+   "extITA",
+   "extNED",
+   17011,
+   2,
+   0
+  ],
+  [
+   "pusvfwo-0",
+   "Stefano Villa",
+   91,
+   "c168",
+   "c29",
+   2233,
+   2,
+   0
+  ],
+  [
+   "pv3zrg1-4",
+   "Ilias Hendrickx",
+   86,
+   "c219",
+   "c133",
+   1494,
+   2,
+   0
+  ],
+  [
+   "pv94f3r-5",
+   "Olivier Kaboré",
+   104,
+   "extALG",
+   "extMAR",
+   18672,
+   2,
+   0
+  ],
+  [
+   "pvb5viv-22",
+   "Antoine Chukwu",
+   93,
+   "extCAN",
+   "extVEN",
+   11651,
+   2,
+   0
+  ],
+  [
+   "pvcunam-2",
+   "Francesco Rossi",
+   107,
+   "c168",
+   "extIRQ",
+   1290,
+   2,
+   0
+  ],
+  [
+   "pvl5h7u-21",
+   "Adrien Michel",
+   93,
+   "extCAN",
+   "extCUW",
+   3994,
+   2,
+   0
+  ],
+  [
+   "pvws8um-10",
+   "Sverrir Ólafsson",
+   118,
+   "extISL",
+   "c18",
+   484,
+   2,
+   0
+  ],
+  [
+   "pwy18yh-6",
+   "Maxime Garnier",
+   125,
+   "c200",
+   "c133",
+   955,
+   2,
+   0
+  ],
+  [
+   "pxa51j5-5",
+   "Jelle Lemaire",
+   90,
+   "c225",
+   "c27",
+   590,
+   2,
+   0
+  ],
+  [
+   "pyf7yms-9",
+   "Leonardo Ferri",
+   96,
+   "extITA",
+   "extNIR",
+   7518,
+   2,
+   0
+  ],
+  [
+   "pyrq991-9",
+   "Kire Serafimov",
+   92,
+   "extMKD",
+   "extUKR",
+   6213,
+   2,
+   0
+  ],
+  [
+   "pysfie5-5",
+   "Jesse Verhoeven",
+   89,
+   "c9",
+   "c250",
+   1419,
+   2,
+   0
+  ],
+  [
+   "pzkh4cl-8",
+   "Wout de Vries",
+   93,
+   "c0",
+   "extHAI",
+   5348,
+   2,
+   0
+  ],
+  [
+   "pzrnjhl-18",
+   "Jan Scholz",
+   90,
+   "extGER",
+   "extSCO",
+   8919,
+   2,
+   0
+  ],
+  [
+   "pzugq1k-7",
+   "Milan Hoekstra",
+   93,
+   "c0",
+   "c112",
+   7243,
+   2,
+   0
+  ]
+ ]
+}

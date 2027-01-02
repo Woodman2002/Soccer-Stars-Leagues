@@ -1,0 +1,1050 @@
+{
+  "build": "99e825dc4a1599e30c8ef087c4d000fc438ed255fb026dde808d7e570f447510",
+  "worker": "0a3e09a6b9545222e0577eacda07c0761d5d7efcd40ab848915c8d9c27db9191",
+  "input": "59f1810311de696fcdfc2da05b9199f74581bf9de6d6369ab607e2ddea2385ab",
+  "year": 1,
+  "checked": 272,
+  "clubs": 26,
+  "contracts": {
+    "title": 27,
+    "europe": 62,
+    "promotion": 44
+  },
+  "amount": {
+    "title": 1469000,
+    "europe": 4562000,
+    "promotion": 1166000
+  },
+  "details": [
+    {
+      "id": "c3",
+      "name": "AZ",
+      "opening": 0,
+      "title": 0,
+      "europe": 108000,
+      "promotion": 0,
+      "players": [
+        [
+          "p1rzpans-0",
+          "Sheraldo Sitaram",
+          0,
+          34000,
+          0
+        ],
+        [
+          "p1sto3qp-3",
+          "Tariq Badu",
+          0,
+          36000,
+          0
+        ],
+        [
+          "p1t3npfo-4",
+          "Dirk de Wit",
+          0,
+          17000,
+          0
+        ],
+        [
+          "p1sjoi1q-2",
+          "Sem Blom",
+          0,
+          16000,
+          0
+        ],
+        [
+          "p1prsh40-8",
+          "Dirk Hendriks",
+          0,
+          5000,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "c18",
+      "name": "Telstar",
+      "opening": 0,
+      "title": 21000,
+      "europe": 0,
+      "promotion": 24000,
+      "players": [
+        [
+          "p1x8l1ae-0",
+          "Mitchell Wilson",
+          15000,
+          0,
+          18000
+        ],
+        [
+          "p1ymj1r9-5",
+          "Kevin van den Heuvel",
+          3000,
+          0,
+          3000
+        ],
+        [
+          "p1u5sa2m-0",
+          "Bram Koster",
+          3000,
+          0,
+          3000
+        ]
+      ]
+    },
+    {
+      "id": "c35",
+      "name": "Manchester City",
+      "opening": 0,
+      "title": 0,
+      "europe": 291000,
+      "promotion": 0,
+      "players": [
+        [
+          "pekxe8k-1",
+          "Rui Santos",
+          0,
+          140000,
+          0
+        ],
+        [
+          "pe0y6um-7",
+          "Sam Wilson",
+          0,
+          81000,
+          0
+        ],
+        [
+          "pcn06dr-8",
+          "Ole Hagen",
+          0,
+          70000,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "c38",
+      "name": "Aston Villa",
+      "opening": -234000,
+      "title": 213000,
+      "europe": 127000,
+      "promotion": 0,
+      "players": [
+        [
+          "p1w0kqso-4",
+          "George Thompson",
+          171000,
+          102000,
+          0
+        ],
+        [
+          "p1wakchn-5",
+          "Henrik Andreassen",
+          42000,
+          25000,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "c39",
+      "name": "Manchester United",
+      "opening": 0,
+      "title": 0,
+      "europe": 376000,
+      "promotion": 0,
+      "players": [
+        [
+          "pmfjt77-0",
+          "Facundo Pereyra",
+          0,
+          90000,
+          0
+        ],
+        [
+          "pm5k7i8-1",
+          "Josh Ellis",
+          0,
+          58000,
+          0
+        ],
+        [
+          "pmzj0l5-2",
+          "Gustavo Ramos",
+          0,
+          54000,
+          0
+        ],
+        [
+          "pmpjew6-3",
+          "Ryan Hill",
+          0,
+          55000,
+          0
+        ],
+        [
+          "pn9ima4-5",
+          "Vanja Ristić",
+          0,
+          38000,
+          0
+        ],
+        [
+          "pnji7z3-4",
+          "Archie Murray",
+          0,
+          35000,
+          0
+        ],
+        [
+          "pnthto2-7",
+          "Rubin Morgan",
+          0,
+          26000,
+          0
+        ],
+        [
+          "po3hfd1-6",
+          "Nabil Kaci",
+          0,
+          20000,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "c48",
+      "name": "Leeds United",
+      "opening": -238000,
+      "title": 370000,
+      "europe": 0,
+      "promotion": 443000,
+      "players": [
+        [
+          "p1xek3eb-0",
+          "George White",
+          187000,
+          0,
+          224000
+        ],
+        [
+          "p1xyjas9-2",
+          "Aaron Simpson",
+          93000,
+          0,
+          111000
+        ],
+        [
+          "p1y8iwh8-5",
+          "Mason Walker",
+          30000,
+          0,
+          36000
+        ],
+        [
+          "p1ysi3v6-7",
+          "Taiwo Akinola",
+          27000,
+          0,
+          32000
+        ],
+        [
+          "plcuyz-8",
+          "Kenneth Boateng",
+          33000,
+          0,
+          40000
+        ]
+      ]
+    },
+    {
+      "id": "c68",
+      "name": "Bayern München",
+      "opening": 0,
+      "title": 0,
+      "europe": 552000,
+      "promotion": 0,
+      "players": [
+        [
+          "p1x2wkor-2",
+          "Leon Hartmann",
+          0,
+          280000,
+          0
+        ],
+        [
+          "p1wswyzs-3",
+          "Vanja Božič",
+          0,
+          272000,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "c70",
+      "name": "Bayer Leverkusen",
+      "opening": 0,
+      "title": 337000,
+      "europe": 0,
+      "promotion": 0,
+      "players": [
+        [
+          "p1hz5vw4-4",
+          "Nathan Sissoko",
+          91000,
+          0,
+          0
+        ],
+        [
+          "p1it4oz1-7",
+          "Daizen Kobayashi",
+          64000,
+          0,
+          0
+        ],
+        [
+          "p1tazl8v-0",
+          "Sebastián Correa",
+          113000,
+          0,
+          0
+        ],
+        [
+          "p1p9y2qp-6",
+          "Marko Kostić",
+          69000,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "c77",
+      "name": "Mainz 05",
+      "opening": 0,
+      "title": 80000,
+      "europe": 0,
+      "promotion": 334000,
+      "players": [
+        [
+          "p1askhnh-4",
+          "Nico Scholz",
+          0,
+          0,
+          71000
+        ],
+        [
+          "p18un9so-3",
+          "Kai Koch",
+          0,
+          0,
+          63000
+        ],
+        [
+          "p1aikvyi-5",
+          "Oumar Camara",
+          0,
+          0,
+          23000
+        ],
+        [
+          "p1xuf0hv-0",
+          "Wilfried Robert",
+          80000,
+          0,
+          96000
+        ],
+        [
+          "p1p5jljk-0",
+          "Tino Moore",
+          0,
+          0,
+          81000
+        ]
+      ]
+    },
+    {
+      "id": "c101",
+      "name": "Preußen Münster",
+      "opening": 0,
+      "title": 0,
+      "europe": 0,
+      "promotion": 35000,
+      "players": [
+        [
+          "punnsnx-0",
+          "Luca Schwarz",
+          0,
+          0,
+          21000
+        ],
+        [
+          "ptjpdw1-4",
+          "Stijn Brouwer",
+          0,
+          0,
+          8000
+        ],
+        [
+          "pszq6i3-6",
+          "İsmail Aydın",
+          0,
+          0,
+          3000
+        ],
+        [
+          "p1qh0no-0",
+          "Jari van Beek",
+          0,
+          0,
+          3000
+        ]
+      ]
+    },
+    {
+      "id": "c102",
+      "name": "FC Barcelona",
+      "opening": 0,
+      "title": 0,
+      "europe": 1155000,
+      "promotion": 0,
+      "players": [
+        [
+          "p1kuz5fc-0",
+          "Raúl López",
+          0,
+          417000,
+          0
+        ],
+        [
+          "p1loxyi9-3",
+          "Mohamed Zerouali",
+          0,
+          259000,
+          0
+        ],
+        [
+          "p1m8x5w7-5",
+          "César Gómez",
+          0,
+          122000,
+          0
+        ],
+        [
+          "p1mswda5-7",
+          "Mario Peña",
+          0,
+          105000,
+          0
+        ],
+        [
+          "p1fd9qjy-0",
+          "Marcos Vidal",
+          0,
+          187000,
+          0
+        ],
+        [
+          "p1miwrl6-6",
+          "Borja Vázquez",
+          0,
+          65000,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "c103",
+      "name": "Real Madrid",
+      "opening": 0,
+      "title": 0,
+      "europe": 442000,
+      "promotion": 0,
+      "players": [
+        [
+          "p1ilr38n-0",
+          "Rubén Marín",
+          0,
+          197000,
+          0
+        ],
+        [
+          "p1ibrhjo-1",
+          "Matías Pérez",
+          0,
+          153000,
+          0
+        ],
+        [
+          "p1h7t2rs-5",
+          "Arijan Velkovski",
+          0,
+          92000,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "c107",
+      "name": "Athletic Bilbao",
+      "opening": 0,
+      "title": 0,
+      "europe": 81000,
+      "promotion": 0,
+      "players": [
+        [
+          "p28zfe3-0",
+          "Diego Moreno",
+          0,
+          81000,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "c123",
+      "name": "Las Palmas",
+      "opening": 0,
+      "title": 0,
+      "europe": 0,
+      "promotion": 50000,
+      "players": [
+        [
+          "pd1o0z9-4",
+          "Hugo Fernández",
+          0,
+          0,
+          33000
+        ],
+        [
+          "pdvmu26-9",
+          "Diego Romero",
+          0,
+          0,
+          17000
+        ]
+      ]
+    },
+    {
+      "id": "c136",
+      "name": "Inter",
+      "opening": 0,
+      "title": 0,
+      "europe": 503000,
+      "promotion": 0,
+      "players": [
+        [
+          "pobhh6r-0",
+          "Alessandro Marchetti",
+          0,
+          135000,
+          0
+        ],
+        [
+          "po1hvhs-1",
+          "Elseid Kola",
+          0,
+          127000,
+          0
+        ],
+        [
+          "povgokp-2",
+          "Samuel Acheampong",
+          0,
+          87000,
+          0
+        ],
+        [
+          "pp5ga9o-5",
+          "Eduardo Silva",
+          0,
+          80000,
+          0
+        ],
+        [
+          "p1oa0563-6",
+          "Rúnar Skúlason",
+          0,
+          26000,
+          0
+        ],
+        [
+          "ppzf3cl-6",
+          "Dániel Szilágyi",
+          0,
+          48000,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "c142",
+      "name": "Lazio",
+      "opening": 0,
+      "title": 402000,
+      "europe": 241000,
+      "promotion": 0,
+      "players": [
+        [
+          "p122qh44-0",
+          "Rami Alaoui",
+          164000,
+          98000,
+          0
+        ],
+        [
+          "p12mpoi2-2",
+          "Francesco Bruno",
+          148000,
+          89000,
+          0
+        ],
+        [
+          "p1wa5f77-5",
+          "Cheikh Kouamé",
+          8000,
+          5000,
+          0
+        ],
+        [
+          "pmwqdte-8",
+          "Samuel Pereira",
+          12000,
+          7000,
+          0
+        ],
+        [
+          "p118ro17-5",
+          "Fabio Caruso",
+          70000,
+          42000,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "c152",
+      "name": "Sassuolo",
+      "opening": 0,
+      "title": 0,
+      "europe": 0,
+      "promotion": 193000,
+      "players": [
+        [
+          "pqwio5l-0",
+          "Seppe Michiels",
+          0,
+          0,
+          58000
+        ],
+        [
+          "ps0h2xh-4",
+          "Leonardo Bruno",
+          0,
+          0,
+          46000
+        ],
+        [
+          "pq2jv2o-3",
+          "Fabio Serra",
+          0,
+          0,
+          34000
+        ],
+        [
+          "pqcjgrn-2",
+          "Martin Benko",
+          0,
+          0,
+          18000
+        ],
+        [
+          "pr6i9uk-7",
+          "Domenico Rinaldi",
+          0,
+          0,
+          17000
+        ],
+        [
+          "pt4fhpd-8",
+          "Jordan Mitchell",
+          0,
+          0,
+          10000
+        ],
+        [
+          "pqou2co-6",
+          "Noah Bos",
+          0,
+          0,
+          10000
+        ]
+      ]
+    },
+    {
+      "id": "c166",
+      "name": "Sampdoria",
+      "opening": -14000,
+      "title": 46000,
+      "europe": 0,
+      "promotion": 54000,
+      "players": [
+        [
+          "p1iel636-0",
+          "Gianluca Bianchi",
+          14000,
+          0,
+          17000
+        ],
+        [
+          "p1hulyp8-2",
+          "Boubacar Tolo",
+          10000,
+          0,
+          12000
+        ],
+        [
+          "p1i4lke7-3",
+          "Tommaso Parisi",
+          10000,
+          0,
+          12000
+        ],
+        [
+          "p1gqnjxc-6",
+          "Shunsuke Yamazaki",
+          5000,
+          0,
+          5000
+        ],
+        [
+          "prjb71d-0",
+          "Milan van Vliet",
+          1000,
+          0,
+          1000
+        ],
+        [
+          "p1xbbkl-6",
+          "Simone Ferraro",
+          3000,
+          0,
+          3000
+        ],
+        [
+          "pbjn1vb-7",
+          "Archie Palmer",
+          3000,
+          0,
+          4000
+        ]
+      ]
+    },
+    {
+      "id": "c173",
+      "name": "Lyon",
+      "opening": 0,
+      "title": 0,
+      "europe": 131000,
+      "promotion": 0,
+      "players": [
+        [
+          "p1fz0hjw-0",
+          "Aurélien Traoré",
+          0,
+          75000,
+          0
+        ],
+        [
+          "p1gizoxu-2",
+          "Kasey Palmer",
+          0,
+          32000,
+          0
+        ],
+        [
+          "p1f51ogz-5",
+          "Kristian Johnsen",
+          0,
+          24000,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "c176",
+      "name": "Rennes",
+      "opening": -144000,
+      "title": 0,
+      "europe": 176000,
+      "promotion": 0,
+      "players": [
+        [
+          "p1ttoyfr-0",
+          "Benjamin Guerin",
+          0,
+          47000,
+          0
+        ],
+        [
+          "p1udo5tp-2",
+          "Karl Kaboré",
+          0,
+          39000,
+          0
+        ],
+        [
+          "p1spqjnv-4",
+          "Jean Sow",
+          0,
+          30000,
+          0
+        ],
+        [
+          "p1tjpcqs-1",
+          "Boubacar Wan-Bissaka",
+          0,
+          24000,
+          0
+        ],
+        [
+          "p1u3ok4q-3",
+          "Mattéo Mathieu",
+          0,
+          24000,
+          0
+        ],
+        [
+          "p1t9pr1t-6",
+          "Boubacar Batubinsika",
+          0,
+          12000,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "c177",
+      "name": "Strasbourg",
+      "opening": 0,
+      "title": 0,
+      "europe": 40000,
+      "promotion": 0,
+      "players": [
+        [
+          "p1xj8zsk-4",
+          "Nayef Jemal",
+          0,
+          40000,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "c202",
+      "name": "Bastia",
+      "opening": -3000,
+      "title": 0,
+      "europe": 0,
+      "promotion": 11000,
+      "players": [
+        [
+          "p99xk2q-1",
+          "Maxime Richard",
+          0,
+          0,
+          7000
+        ],
+        [
+          "p85z5au-5",
+          "Eric Mayele",
+          0,
+          0,
+          2000
+        ],
+        [
+          "pbrtzbh-8",
+          "Raphaël Mathieu",
+          0,
+          0,
+          2000
+        ]
+      ]
+    },
+    {
+      "id": "c204",
+      "name": "Union SG",
+      "opening": -99000,
+      "title": 0,
+      "europe": 122000,
+      "promotion": 0,
+      "players": [
+        [
+          "p1hmotn3-4",
+          "Nathan De Smet",
+          0,
+          53000,
+          0
+        ],
+        [
+          "p1g8qt68-1",
+          "Cédric Peeters",
+          0,
+          37000,
+          0
+        ],
+        [
+          "p1gsq0k6-3",
+          "Lander Claes",
+          0,
+          32000,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "c208",
+      "name": "Gent",
+      "opening": -33000,
+      "title": 0,
+      "europe": 82000,
+      "promotion": 0,
+      "players": [
+        [
+          "p18lq17b-0",
+          "Désiré Traoré",
+          0,
+          34000,
+          0
+        ],
+        [
+          "p17hrmff-4",
+          "Siem Hoekstra",
+          0,
+          18000,
+          0
+        ],
+        [
+          "p195p8l9-2",
+          "Faisal Boudiaf",
+          0,
+          14000,
+          0
+        ],
+        [
+          "p18vpmwa-3",
+          "Chinedu Adewale",
+          0,
+          12000,
+          0
+        ],
+        [
+          "p17rr84e-7",
+          "Bryan Kanté",
+          0,
+          4000,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "c238",
+      "name": "Benfica",
+      "opening": -160000,
+      "title": 0,
+      "europe": 135000,
+      "promotion": 0,
+      "players": [
+        [
+          "p1rgzbb1-3",
+          "Tiago Machado",
+          0,
+          77000,
+          0
+        ],
+        [
+          "p1r6zpm2-2",
+          "Pontus Karlsson",
+          0,
+          38000,
+          0
+        ],
+        [
+          "p1qd0wj5-7",
+          "Murilo Campos",
+          0,
+          20000,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "c270",
+      "name": "Amarante",
+      "opening": -3000,
+      "title": 0,
+      "europe": 0,
+      "promotion": 22000,
+      "players": [
+        [
+          "pe1414o-0",
+          "Diogo Teixeira",
+          0,
+          0,
+          5000
+        ],
+        [
+          "pev2u7l-3",
+          "Pedro Tavares",
+          0,
+          0,
+          3000
+        ],
+        [
+          "pf52fwk-4",
+          "Jordy Souttar",
+          0,
+          0,
+          2000
+        ],
+        [
+          "peb3mtn-1",
+          "André Ribeiro",
+          0,
+          0,
+          2000
+        ],
+        [
+          "pff21lj-5",
+          "Tomás Rodrigues",
+          0,
+          0,
+          1000
+        ],
+        [
+          "pygtzi6-7",
+          "Melle Vos",
+          0,
+          0,
+          3000
+        ],
+        [
+          "p1pnehky-0",
+          "Yaser Muñoz",
+          0,
+          0,
+          2000
+        ],
+        [
+          "p108719-7",
+          "Fabian Zimmermann",
+          0,
+          0,
+          4000
+        ]
+      ]
+    }
+  ]
+}

@@ -135,6 +135,10 @@ test('Een laat afgemelde international wordt alleen vervangen door een bestaande
  const w=world(),game={id:'test',day:40,type:'intl',h:'nNCL',a:'nNED'};
  w.day=39;w.fixtures=[game];
  const count=I.registered42(w).size;
+ // Preserve this five-person injury case independently of dual nationals.
+ const available=I.eligibleNationals(w,'nNCL');
+ assert.ok(available.length>=5);
+ for(const p of available.slice(5))p.suspended20=45;
  N.prepareDuty(w);
  const first=I.callups(w),small=first.nNCL.roster,large=first.nNED.roster;
  assert.equal(small.length,5);assert.equal(large.length,9);

@@ -1,17 +1,25 @@
 # Technische kaart van Soccer Stars Leagues
 
+## Mobiele interface en carrièreklok in 3.0
+
+- De clubidentiteit komt uit `src/data/identity.js`. In `src/ui/prestige.js` kiest `palette346` ook de leesbare voorgrond voor het accent. `career/weergave.js` deelt de kleuren met de clubkop, de pagina en de navigatie. Club- en spelersdossiers gebruiken de bezochte club. `public/ui/ssl346.css` bevat de gemeenschappelijke stijl. De CSS voor duel, markt en competities vult de gedeelde regels aan. Menu-illustraties komen uit één WebP, met aparte bestanden voor brede achtergronden.
+- `src/ui/career/navigatie.js` bewaart de context van een route. `src/ui/shared.js` verzorgt het openen en terugzetten van dialoogvensters. Het overzicht selecteert bij openen van de eigen stand steeds land én divisie van de eigen club. Rapporten verwijzen naar de eigen opdracht en het bijbehorende kantoor. Oude brieven zonder eenduidige koppeling openen de lijst.
+- `src/world/market/speeldag.js` berekent kloktijd, reactietijden en geplande post. Zonder `minute346` is de tijd 09.00 uur. Een aanbod met `at346` op 1440 heeft de deadline gemist. Dit is geen speelbaar tijdstip. `src/world/career/speeldag.js` verwerkt alle gelijktijdige gebeurtenissen vóór een stop. De kalenderselectie filtert onderbrekingen. De normale dagverwerking blijft verantwoordelijk voor de kalenderdag. Vóór de eerste stap in een nieuw seizoen of op een nieuwe dag vervalt de oude tijd.
+- `src/core/player-events.js` volgt de balcontacten van een nieuwe zet. `src/core/match-stats.js` houdt de speler van de poging en de doelpuntenmaker uit elkaar. In het compacte verslag blijft veld 2 de schutter en veld 12 de aangever van de kans. Het optionele veld 13 bewaart een andere afmaker. Een oude zet zonder `credit346` houdt de oorspronkelijke toeschrijving.
+- [Schermregister](interface-3.0.md) · [Controle en beperkingen](interface-controle-3.0.md)
+
 ## Van bron naar browser
 
 De oorspronkelijke distributie bevat drie direct uitvoerbare JavaScriptbundels. De bron is hersteld op de aanwezige modulegrenzen. Hierdoor kan één aanpassing in bijvoorbeeld `src/core/physics.js` alle drie de uitvoerbestanden bereiken. De browser blijft dezelfde drie bundels op dezelfde relatieve paden laden. Er zijn geen extra netwerkverzoeken, spelafhankelijkheden of opstartstappen voor de speler.
 
-| Uitvoer | Modules in 2.36 | Rol en ingang |
+| Uitvoer | Modules in 3.0 | Rol en ingang |
 | --- | ---: | --- |
-| `ui/game.js` | 105 | Startscherm, opslag, weergave, bediening, carrière en lokale simulatie. Ingang `src/ui/app.js` |
-| `world/game-worker.js` | 51 | AI-zet en verwerking van een carrièreopdracht. Ingang `src/world/worker.js` |
-| `world/game-round.js` | 15 | Simuleert een afzonderlijk duel voor kalender of toernooi. Ingang `src/world/round-worker.js` |
+| `ui/game.js` | 119 | Startscherm, opslag, weergave, bediening, carrière en lokale simulatie. Ingang `src/ui/app.js` |
+| `world/game-worker.js` | 52 | AI-zet en verwerking van een carrièreopdracht. Ingang `src/world/worker.js` |
+| `world/game-round.js` | 16 | Simuleert een afzonderlijk duel voor kalender of toernooi. Ingang `src/world/round-worker.js` |
 | `sw.js` | apart | Offline-installatie, herstel en navigatie. Sjabloon in `src/sw.js` |
 
-De 171 moduleposities gebruiken samen 109 bestanden. Voor de bundels staan de gedeelde hulpfuncties uit `src/shared/`. Coaching en kalender komen overal voor, de carrièrehistorie alleen in het hoofdprogramma en de carrièreworker. De build neemt deze volgorde over. Houd initialisatie in dezelfde volgorde en let op functies die pas na het laden een later gedefinieerde module raadplegen.
+De 187 moduleposities gebruiken samen 123 bestanden. De ingevoegde deelbestanden onder meer in `src/ui/career/` en `src/world/deals/` hebben geen eigen modulepositie. Voor de bundels staan de gedeelde hulpfuncties uit `src/shared/`. Coaching en kalender komen overal voor, de carrièrehistorie alleen in het hoofdprogramma en de carrièreworker. De build neemt deze volgorde over. Houd initialisatie in dezelfde volgorde en let op functies die pas na het laden een later gedefinieerde module raadplegen.
 
 [tools/build.py](../tools/build.py) leest [bundles.json](../src/bundles.json) per doel van boven naar beneden. De afzonderlijke bestanden behouden hun bestaande direct uitgevoerde functie en return-object. Een verwijzing als `modCoreMatch` krijgt per bundel het oorspronkelijke nummer. De omzetting is tekstueel. Reserveer woorden die beginnen met `mod` plus hoofdletter voor deze verwijzingen, ook in commentaar of strings. Voeg een nieuwe module toe aan ieder benodigd doel en controleer de afhankelijkheden. Worker-URL’s worden relatief aan het uiteindelijke bestand gemaakt. Houd de bestaande schrijfwijze van `new URL` aan.
 
@@ -23,6 +31,21 @@ Na het bouwen toont `dist/modules.json` per bronbestand het uitvoerpad, de begin
 - `src/world/coach-market.worker.js` gebruikt in één zin “redding” waar de UI “doelreddend blok” gebruikt. Beide teksten blijven behouden.
 
 De bouwstap voegt de gedeelde code van spelers en trainers per regel met `// include` in dezelfde functie in. Dat geldt ook voor de onderwerpen onder `ui/career/` en `world/deals/`. De volgorde in het hoofdbestand bepaalt de initialisatie. Bij onderhoud aan deze bestanden controleert `tests/test_release.py` de overeenkomst buiten de bekende verschillen. Werk gedeelde code in het bijbehorende deelbestand bij. De oudere 1.3.1-code heeft een andere indeling en hoort uitsluitend bij de herstelgeschiedenis.
+
+## Wijzigingen en gerichte controles in 3.0
+
+| Gebied | Gedeelde code en risico | Gerichte proeven in tests/ |
+| --- | --- | --- |
+| Kalender | `world/competitions.js` verdeelt thuis en uit bij aanleg. Een opgeslagen kalender blijft staan. | `thuis-uit46.test.mjs`, `eigen-competitie.test.mjs` |
+| Beslissen over verkoop | `world/deals/verkoopbeleid.js` vergelijkt een vertrek met de inzetbaarheid per datum uit `world/recruitment.js`. De invoer op de transfermarkt en bij huur, de afkoopsom en de verkopende club hebben elk hun eigen controle. | `speelbaar46.test.mjs`, `release-risk42.test.mjs`, `verkoopprijs45.test.mjs` |
+| Onderhoud | `world/finance.js` berekent bij toelating een onderhoudsafspraak, `world/facilities.js` beëindigt die bij verkoop. Het nettobedrag loopt via begroting en jaarafrekening. | `ground-income42.test.mjs`, `speelbaar46.test.mjs`, `uitleg-geld.test.mjs` |
+| Opslag | `world/storage.js` bewaart de wereld en de verslagen in IndexedDB. De herstelkeuze en laatste carrière lopen via `ui/saves.js` en `ui/app.js`. | `opslag49.test.mjs`, `opslag49.py`, `hervat49.py`, `historie49.py` |
+| Lokale modi | `ui/friends-cup.js`, `ui/live.js`, `ui/shootout.js` en `ui/app.js` delen de gewone wedstrijdregels. Training, losse wedstrijd en beker krijgen afzonderlijke opslagplaatsen. | `vriendenbeker.test.mjs`, `bekervensters.py`, `oefenslot.py`, `modusroutes.py` |
+| Clubschermen | `ui/club-start.js`, `ui/accounts.js`, de delen onder `ui/career/` en `world/incoming.js` koppelen beslissingen en bedragen aan de juiste club, rol en dag. | `besluiten.test.mjs`, `beslisagenda.py`, `eerste-stappen.py`, `finance_plan.py` |
+| Clubpagina | `ui/club-dossier.js` en de bijbehorende delen krijgen dezelfde wereld als de ranglijst. Clubkleuren en trainerhistorie komen via `ui/prestige.js`. Interne informatie vereist de juiste bevoegdheid, ook in het archief. | `clubpagina345.test.mjs`, `clubpagina345.py`, `clubwereld345.py`, `clubschatting49.py --alle-clubs` |
+| Selectievergelijking | `ui/club-squad.js` gebruikt de bestaande scouting en koppelt de speeltijdregistratie aan de wedstrijdcijfers. Profiel, tabel en lijst delen de controle op volledige goaltotalen. Kolomkeuzes horen per wereld bij de kijker en de bezochte club. | `clubselectie345.test.mjs`, `clubselectie345.py`, `profielcijfers344.py` |
+| Tactiek | `ui/team-sheet.js` en de delen onder `ui/team-sheet/` bewaren een concept los van de carrière. `world/lineups.js` koppelt een opgeslagen vorm eventueel aan vijf spelers. In een lopend duel gebruikt `ui/substitutions.js` alleen de posities. | `bibliotheek345.test.mjs`, `bibliotheek345.py`, `tactiek345.py`, `uitduel49.py` |
+| Onderzoek | `tools/voortgang.py` leest de opdracht, `tools/wachtkamer.mjs` bewaart metingen bij de passieve proef in dist/. Geen van beide hoort bij de site. | `checklist.py`, `tools/simulate.mjs --audit --passive` |
 
 ## Waar een wijziging thuishoort
 
@@ -330,6 +353,7 @@ De spelwereld en de interface gebruiken dezelfde vier aanvullingen. De bestaande
 - `world/coach-talk.js` houdt de dialoog bij in `applications`. `jobOffer` verwijst voor de kalender naar het eerst aflopende concrete voorstel of de getekende toekomstige aanstelling. `private21.contract` is de actuele arbeidsovereenkomst, `private21.next` de getekende volgende. Alleen ondertekenen verandert die laatste. Voor de eerste onderhandeling vervangt `first34` het standaardcontract en staat de kalender stil. Een rechtstreekse vrije start via `createWorld(null, seed)` gebruikt een clubcode als navigatiesleutel. `unemployed20.boss` is dan de persoon en de club heeft een eigen trainer.
 - `world/jobs.js` beoordeelt belangstelling en vertrek, deelt de vergelijking van kandidaten met beide varianten van `coach-market` en regelt de overdracht. Een interim krijgt een eigen identiteit, aanstellingsdatum en loon. Bij de jaarlijkse afsluiting worden de leidinggevenden van het seizoen vóór de wissel vastgelegd. Een reeds vrijgegeven trainer raakt bij faillissement van een toekomstige werkgever beschikbaar.
 - `world/coach-finance.js` gebruikt de kas, loon- en schuldboekingen van `deals.js`. Het betaalde deel bij aanstelling corrigeert voor de verstreken periode. `settlement34` staat op de schuld zelf. `finishSeason` beoordeelt de vastgelegde premieclaims na de licentie- en ticketbesluiten. `owner21.portfolio` en `owner21.book` blijven de bron voor belangen en resultaat. De liquiditeit van externe aandeelhouders wordt los van de clubkas bijgehouden.
+- `world/loans.js` legt bij nieuwe betaalde huur tussen twee competitieclubs zonder koopverplichting het beding `pact27.firstChance49` vast. Bij een verzoek van de eigenaar berekent `settlement42` de teruggave ook voor een gezamenlijk akkoord. Tot de eerste officiële inzetbaarheid krijgt de huurder de hele huursom terug. Dezelfde registratie van beschikbare minuten als bij de speelafspraak trekt een eerder verblijf af. De opzegvergoeding staat hier los van. Contracten zonder het beding houden hun bestaande regels. Zie [de afrekening met Mainz](meting-3.0/duur327/reactie/waarborg334.md).
 - `world/player-dialogue.js` bewaart het actuele persoonlijke onderhandelingsresultaat en de argumenten. De bestaande transfer-, huur- en verlengingspaden in `market.js` en `deals.js` beslissen over registratie en geld. De persoonlijke toezeggingen bij `mood17.promise20` worden bij vertrek afgesloten. Reeds getekende clubverplichtingen blijven staan.
 
 De overeenkomstige modules onder `src/ui` tonen de gegevens binnen de bestaande carrièreweergave. `world/storage.js` controleert de extra velden. De algemene tests staan in de README. Voer voor de trainersroutes aanvullend de volgende opdrachten uit, steeds met de actuele uitgepakte build.

@@ -1,0 +1,87 @@
+﻿"Seizoen";"Dag";"Code";"Bond";"Inzetbaar";"Wijziging";"Speler-ID";"Naam";"Reden";"Na laatste duel van deze reis"
+1;165;"AUS";"Australië";25;"Uitgevallen";"p7jcsm6-22";"Josh Baker";"letsel";0
+1;165;"AUS";"Australië";25;"Nieuw opgeroepen";"psgcy04-18";"Jackson Baker";;0
+1;73;"CRC";"Costa Rica";12;"Uitgevallen";"p13w8xmf-8";"Luis Fernando Brenes";"letsel";1
+1;73;"CRC";"Costa Rica";12;"Nieuw opgeroepen";"pv169tw-23";"Santiago Vargas";;1
+1;41;"CRO";"Kroatië";20;"Uitgevallen";"p53z7zo-2";"Ivan Novak";"letsel";0
+1;41;"CRO";"Kroatië";20;"Nieuw opgeroepen";"ppe0y9p-16";"Mateo Kovačević";;0
+1;70;"CUW";"Curaçao";16;"Uitgevallen";"p1yoed9z-10";"Jearl Pieternella";"letsel";0
+1;70;"CUW";"Curaçao";16;"Nieuw opgeroepen";"p158wynp-4";"Livano Kuwas";;0
+1;70;"ENG";"Engeland";294;"Uitgevallen";"phe4nt7-1";"Mason Thompson";"letsel";1
+1;70;"ENG";"Engeland";294;"Nieuw opgeroepen";"p1hp6a75-3";"Harvey Holt";;1
+1;98;"GUI";"Guinee";20;"Uitgevallen";"p1f68y6d-21";"Andrés Zapata";"letsel";1
+1;98;"GUI";"Guinee";20;"Nieuw opgeroepen";"p1gjrl87-4";"Krépin Guilavogui";;1
+1;70;"IRQ";"Irak";11;"Uitgevallen";"praogi3-3";"Dávid Tóth";"letsel";1
+1;70;"IRQ";"Irak";11;"Nieuw opgeroepen";"ppmquc9-9";"Hussein Kareem";;1
+1;70;"ISL";"IJsland";16;"Uitgevallen";"p1742cz-13";"Ísak Guðmundsson";"letsel";1
+1;70;"ISL";"IJsland";16;"Nieuw opgeroepen";"p1dulnry-8";"Birkir Skúlason";;1
+1;44;"MAR";"Marokko";30;"Uitgevallen";"p1loxyi9-3";"Mohamed Zerouali";"letsel";1
+1;44;"MAR";"Marokko";30;"Nieuw opgeroepen";"p1pr0km9-7";"Brahim Bennani";;1
+1;70;"MAR";"Marokko";31;"Uitgevallen";"p1qus8ku-4";"Abdelhamid Rahimi";"letsel";0
+1;70;"MAR";"Marokko";31;"Nieuw opgeroepen";"p1wfssjl-31";"Amine El Fassi";;0
+1;70;"POR";"Portugal";286;"Uitgevallen";"povxux5-1";"Fábio Cruz";"letsel";1
+1;70;"POR";"Portugal";286;"Nieuw opgeroepen";"p1eu94k0-1";"Rui Fonseca";;1
+1;73;"SEN";"Senegal";31;"Uitgevallen";"ph45248-0";"Lamine Sow";"letsel";1
+1;73;"SEN";"Senegal";31;"Nieuw opgeroepen";"p8flied-2";"Nicolas Diouf";;1
+1;44;"SRB";"Servië";30;"Uitgevallen";"p14ep1yk-0";"Andrija Ilić";"letsel";1
+1;44;"SRB";"Servië";30;"Nieuw opgeroepen";"p196cy9r-2";"Jovan Savić";;1
+2;41;"BIH";"Bosnië en Herzegovina";13;"Uitgevallen";"p1y6uzgn-6";"Ermedin Dedić";"letsel";0
+2;41;"BIH";"Bosnië en Herzegovina";13;"Nieuw opgeroepen";"p1ks5g72-7";"Amar Begić";;0
+2;70;"DEN";"Denemarken";30;"Uitgevallen";"p1qx03x3-1";"Nicolai Skov";"letsel";1
+2;70;"DEN";"Denemarken";30;"Nieuw opgeroepen";"p111v6h0-3";"Andreas Knudsen";;1
+2;41;"ISL";"IJsland";17;"Uitgevallen";"p1742cz-13";"Ísak Guðmundsson";"letsel";1
+2;41;"ISL";"IJsland";17;"Nieuw opgeroepen";"p15znsd1-1";"Sverrir Árnason";;1
+2;70;"NED";"Nederland";365;"Uitgevallen";"phgt83y-7";"Melle Vos";"letsel";1
+2;70;"NED";"Nederland";365;"Nieuw opgeroepen";"p1rzpans-0";"Sheraldo Sitaram";;1
+2;165;"POR";"Portugal";320;"Uitgevallen";"pekxe8k-1";"Rui Santos";"letsel";0
+2;165;"POR";"Portugal";320;"Nieuw opgeroepen";"p1ryqncq-0";"Rúben Nunes";;0
+2;41;"UKR";"Oekraïne";26;"Uitgevallen";"p1415iwu-8";"Oleksandr Kovalchuk";"letsel";0
+2;41;"UKR";"Oekraïne";26;"Nieuw opgeroepen";"p1pqdgbb-0";"Serhiy Kuzmenko";;0
+3;44;"ALG";"Algerije";13;"Uitgevallen";"pvj40sq-6";"Azzedine Djebbar";"letsel";1
+3;44;"ALG";"Algerije";13;"Nieuw opgeroepen";"pp4n7d6-0";"Hamza Boudjema";;1
+3;70;"AUS";"Australië";22;"Uitgevallen";"pe1g7mx-0";"Toni Kovačić";"letsel";1
+3;70;"AUS";"Australië";22;"Nieuw opgeroepen";"p8xat31-27";"Aiden Brown";;1
+3;41;"CZE";"Tsjechië";21;"Uitgevallen";"pis2oa2-6";"Lukáš Pokorný";"letsel";0
+3;41;"CZE";"Tsjechië";21;"Nieuw opgeroepen";"p9xos0h-2";"Antonín Sedláček";;0
+3;44;"CZE";"Tsjechië";20;"Uitgevallen";"pd3u233-10";"Lukáš Jelínek";"letsel";1
+3;44;"CZE";"Tsjechië";20;"Nieuw opgeroepen";"psaaa02-7";"Adam Horák";;1
+3;44;"DEN";"Denemarken";29;"Uitgevallen";"p1qzwm8k-3";"Nicolai Petersen";"letsel";1
+3;44;"DEN";"Denemarken";29;"Nieuw opgeroepen";"p1w6vrz2-1";"Jonas Johansen";;1
+3;70;"GEO";"Georgië";16;"Uitgevallen";"p11luduy-1";"Irakli Gelashvili";"letsel";1
+3;70;"GEO";"Georgië";16;"Nieuw opgeroepen";"p11fp7ij-2";"Giorgi Lochoshvili";;1
+3;70;"KOS";"Kosovo";24;"Uitgevallen";"p1qsg6jd-9";"Felix Krüger";"letsel";1
+3;70;"KOS";"Kosovo";24;"Nieuw opgeroepen";"p1tkc7h3-7";"Myrto Shala";;1
+3;163;"KSA";"Saoedi-Arabië";10;"Uitgevallen";"p1obndhp-3";"Khalid Al-Najei";"letsel";0
+3;163;"KSA";"Saoedi-Arabië";10;"Nieuw opgeroepen";"p1mxpd0u-6";"Hassan Al-Dawsari";;0
+3;44;"POR";"Portugal";326;"Uitgevallen";"povxux5-1";"Fábio Cruz";"letsel";1
+3;44;"POR";"Portugal";326;"Nieuw opgeroepen";"p1rgzbb1-3";"Tiago Machado";;1
+3;70;"SWE";"Zweden";27;"Uitgevallen";"p1olwnqo-4";"Ludvig Olsson";"letsel";1
+3;70;"SWE";"Zweden";27;"Nieuw opgeroepen";"p1rxrw2c-8";"Viktor Olofsson";;1
+4;73;"BIH";"Bosnië en Herzegovina";11;"Uitgevallen";"p1ote2s4-0";"Sead Mujić";"letsel";1
+4;73;"BIH";"Bosnië en Herzegovina";11;"Nieuw opgeroepen";"p1ks5g72-7";"Amar Begić";;1
+4;70;"FRA";"Frankrijk";413;"Uitgevallen";"p1psoe5z-6";"Hugo Koné";"letsel";1
+4;70;"FRA";"Frankrijk";413;"Nieuw opgeroepen";"p1fz0hjw-0";"Aurélien Traoré";;1
+4;98;"GHA";"Ghana";26;"Uitgevallen";"plcuyz-8";"Kenneth Boateng";"letsel";1
+4;98;"GHA";"Ghana";26;"Nieuw opgeroepen";"pyhln5m-12";"Tariq Appiah";;1
+4;41;"ITA";"Italië";369;"Uitgevallen";"p12mpoi2-2";"Francesco Bruno";"letsel";0
+4;41;"ITA";"Italië";369;"Nieuw opgeroepen";"p10ys2c8-4";"Nicolò Martinelli";;0
+4;98;"JPN";"Japan";35;"Uitgevallen";"p1pqh8h3-0";"Ritsu Hashimoto";"letsel";1
+4;98;"JPN";"Japan";35;"Nieuw opgeroepen";"p18zxx8i-3";"Kaito Maeda";;1
+4;70;"MAR";"Marokko";37;"Uitgevallen";"p1qus8ku-4";"Abdelhamid Rahimi";"letsel";0
+4;70;"MAR";"Marokko";37;"Nieuw opgeroepen";"p1bq97dr-4";"Amine Zerouali";;0
+4;44;"NOR";"Noorwegen";31;"Uitgevallen";"pobynj7-3";"Mathias Haugen";"letsel";1
+4;44;"NOR";"Noorwegen";31;"Nieuw opgeroepen";"p1bbw7tn-3";"Fredrik Nilsen";;1
+4;41;"PER";"Peru";12;"Uitgevallen";"pjti9sb-11";"Diego Guerrero";"letsel";0
+4;41;"PER";"Peru";12;"Nieuw opgeroepen";"p8a22nu-6";"Luis Fernando Sonne";;0
+4;44;"PER";"Peru";12;"Uitgevallen";"p3vr280-9";"Héctor Quispe";"letsel";1
+4;44;"PER";"Peru";12;"Nieuw opgeroepen";"pjti9sb-11";"Diego Guerrero";;1
+4;44;"POR";"Portugal";361;"Uitgevallen";"p1ryqncq-0";"Rúben Nunes";"letsel";1
+4;44;"POR";"Portugal";361;"Nieuw opgeroepen";"p420rcr-1";"Rodrigo Martins";;1
+4;44;"QAT";"Qatar";9;"Uitgevallen";"p1vvrbnf-0";"Faisal Ali";"letsel";1
+4;44;"QAT";"Qatar";9;"Nieuw opgeroepen";"p14ha5sc-11";"Faisal Waad";;1
+4;73;"SUI";"Zwitserland";27;"Uitgevallen";"pb26aeg-4";"Yvon Zimmermann";"letsel";1
+4;73;"SUI";"Zwitserland";27;"Nieuw opgeroepen";"p1v2ezib-8";"Kristjan Gashi";;1
+4;44;"SVK";"Slowakije";19;"Uitgevallen";"p1i220zz-1";"Stanislav Kováč";"letsel";1
+4;44;"SVK";"Slowakije";19;"Nieuw opgeroepen";"p7vqrrv-7";"Tomáš Šimko";;1
+4;98;"SVN";"Slovenië";19;"Uitgevallen";"p6c56x-15";"Nejc Gorenc";"letsel";1
+4;98;"SVN";"Slovenië";19;"Nieuw opgeroepen";"px6fzn-2";"Domen Potočnik";;1

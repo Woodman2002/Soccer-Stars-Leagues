@@ -2,7 +2,21 @@
 const end16=w=>w.long16?320:172;
 const finals16=w=>w.long16?300:162;
 const epoch16=w=>Date.UTC(2025+w.year,w.aug16?7:6,5);
-const contract16=(w,n)=>new Date(epoch16(n===1?w:{year:w.year+n-1})+(n===1?end16(w):172)*86400000).toLocaleDateString('nl-NL',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+// Creating a formatter for every payment and every keystroke is expensive.
+// Reuse only the Dutch date formats, never a particular career's dates.
+const dayFormat49=new Intl.DateTimeFormat('nl-NL',{day:'numeric',month:'short',timeZone:'UTC'});
+const fullFormat49=new Intl.DateTimeFormat('nl-NL',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+function calendarDate49(time,format=dayFormat49){
+ const date=new Date(time);
+ return Number.isFinite(date.getTime())?format.format(date):'–';
+}
+// A migrated August start or extended schedule applies to the running season only.
+const seasonAt49=(w,year)=>year===w.year?w:{year};
+const fullDay49=(w,year,day)=>calendarDate49(epoch16(seasonAt49(w,year))+day*86400000,fullFormat49);
+function contract16(w,n){
+ const year=w.year+n-1;
+ return fullDay49(w,year,end16(seasonAt49(w,year)));
+}
 function migrate16(w){
  if(w.calendar16)return;
  w.calendar16=true;w.aug16=true;

@@ -1,0 +1,1922 @@
+{
+  "seed": 23901,
+  "old": "99e825dc4a1599e30c8ef087c4d000fc438ed255fb026dde808d7e570f447510",
+  "round": "9f1c13a1e6077636f4cc4280899e8bb8cceef94e11d8c72eefa02475a6773f42",
+  "former": "b6b05c69d69584e66a85f1b50f3f4b557da9b71671e352a49b94d27c5b634cca",
+  "current": "bfdff603f3bcda180375f73ce0d87e614e03093537ad997115d74a2d15517743",
+  "checks": [
+    [
+      19,
+      "9bdc6ae8332588ab3276943b2adc2fdb98db0b926410708a564c56662d967d43"
+    ],
+    [
+      27,
+      "cf55c2710818e0a33a6bbfaac24877220cddd417f68486b976f78ef744a193e6"
+    ]
+  ],
+  "year": 4,
+  "first": 19,
+  "day": 27,
+  "calls": 1978,
+  "finite": 1978,
+  "later": 116,
+  "positive": 14,
+  "lower": 1,
+  "clubs": 2,
+  "key": "92cde410b95ac3afe675ec0dab96a1bdc1b6876b0b586d6e6a75c160131a66a8",
+  "affected": [
+    {
+      "day": 19,
+      "club": "Chaves",
+      "id": "c260",
+      "player": "p11zhvhp-8",
+      "name": "Thijs van der Meer",
+      "price": 64000,
+      "now": 64000,
+      "sign": 0,
+      "salary": 217,
+      "years": 2,
+      "ending": 5,
+      "later": 0,
+      "opening": 5805,
+      "cost": 85338,
+      "oldRisk": 0,
+      "newRisk": 5805,
+      "oldGrade": 7.8643711521060595,
+      "newGrade": 7.8209114562183615,
+      "warning": "De betaling op dag 1 van seizoen 5 is niet volledig gedekt.",
+      "bills": [
+        {
+          "year": 5,
+          "day": 1,
+          "player": "Clément Touré",
+          "recipient": "Vizela",
+          "amount": 14000
+        },
+        {
+          "year": 5,
+          "day": 1,
+          "player": "Dries Janssens",
+          "recipient": "FC Emmen",
+          "amount": 16000
+        }
+      ],
+      "before": [
+        {
+          "year": 4,
+          "opening": null,
+          "closing": 100249
+        },
+        {
+          "year": 5,
+          "opening": 68249,
+          "closing": 270517
+        },
+        {
+          "year": 6,
+          "opening": 268517,
+          "closing": 538593
+        },
+        {
+          "year": 7,
+          "opening": 536593,
+          "closing": 1007441
+        }
+      ],
+      "rows": [
+        {
+          "year": 4,
+          "opening": null,
+          "prior": 0,
+          "closing": 26195,
+          "pay": 316255,
+          "fixed": 115598,
+          "instalments": 0,
+          "income": 412656
+        },
+        {
+          "year": 5,
+          "opening": -5805,
+          "prior": 5805,
+          "closing": 185179,
+          "pay": 279864,
+          "fixed": 119329,
+          "instalments": 30000,
+          "income": 588177
+        },
+        {
+          "year": 6,
+          "opening": 183179,
+          "prior": 0,
+          "closing": 453255,
+          "pay": 200772,
+          "fixed": 119329,
+          "instalments": 0,
+          "income": 588177
+        },
+        {
+          "year": 7,
+          "opening": 451255,
+          "prior": 0,
+          "closing": 922103,
+          "pay": 0,
+          "fixed": 119329,
+          "instalments": 0,
+          "income": 588177
+        }
+      ]
+    },
+    {
+      "day": 19,
+      "club": "Chaves",
+      "id": "c260",
+      "player": "p1s89hnx-6",
+      "name": "Robbe Simon",
+      "price": 61000,
+      "now": 31000,
+      "sign": 0,
+      "salary": 268,
+      "years": 1,
+      "ending": 4,
+      "later": 5168,
+      "opening": 5168,
+      "cost": 73417,
+      "oldRisk": 0,
+      "newRisk": 5168,
+      "oldGrade": 4.162983823596886,
+      "newGrade": 4.110330696951497,
+      "warning": "De betaling op dag 1 van seizoen 5 is niet volledig gedekt.",
+      "bills": [
+        {
+          "year": 5,
+          "day": 1,
+          "player": "Clément Touré",
+          "recipient": "Vizela",
+          "amount": 14000
+        },
+        {
+          "year": 5,
+          "day": 1,
+          "player": "Dries Janssens",
+          "recipient": "FC Emmen",
+          "amount": 16000
+        }
+      ],
+      "before": [
+        {
+          "year": 4,
+          "opening": null,
+          "closing": 100249
+        },
+        {
+          "year": 5,
+          "opening": 68249,
+          "closing": 270517
+        },
+        {
+          "year": 6,
+          "opening": 268517,
+          "closing": 538593
+        },
+        {
+          "year": 7,
+          "opening": 536593,
+          "closing": 1007441
+        }
+      ],
+      "rows": [
+        {
+          "year": 4,
+          "opening": null,
+          "prior": 0,
+          "closing": 56832,
+          "pay": 318618,
+          "fixed": 115598,
+          "instalments": 0,
+          "income": 412656
+        },
+        {
+          "year": 5,
+          "opening": -5168,
+          "prior": 0,
+          "closing": 197100,
+          "pay": 268580,
+          "fixed": 119329,
+          "instalments": 60000,
+          "income": 588177
+        },
+        {
+          "year": 6,
+          "opening": 195100,
+          "prior": 0,
+          "closing": 465176,
+          "pay": 200772,
+          "fixed": 119329,
+          "instalments": 0,
+          "income": 588177
+        },
+        {
+          "year": 7,
+          "opening": 463176,
+          "prior": 0,
+          "closing": 934024,
+          "pay": 0,
+          "fixed": 119329,
+          "instalments": 0,
+          "income": 588177
+        }
+      ]
+    },
+    {
+      "day": 19,
+      "club": "Chaves",
+      "id": "c260",
+      "player": "p1fed366-4",
+      "name": "Sem Schouten",
+      "price": 75000,
+      "now": 75000,
+      "sign": 0,
+      "salary": 334,
+      "years": 1,
+      "ending": 4,
+      "later": 22226,
+      "opening": 22226,
+      "cost": 90475,
+      "oldRisk": 2525,
+      "newRisk": 22226,
+      "oldGrade": 6.902970879997305,
+      "newGrade": 6.728228834862147,
+      "warning": "De betaling op dag 1 van seizoen 5 is niet volledig gedekt.",
+      "bills": [
+        {
+          "year": 5,
+          "day": 1,
+          "player": "Clément Touré",
+          "recipient": "Vizela",
+          "amount": 14000
+        },
+        {
+          "year": 5,
+          "day": 1,
+          "player": "Dries Janssens",
+          "recipient": "FC Emmen",
+          "amount": 16000
+        }
+      ],
+      "before": [
+        {
+          "year": 4,
+          "opening": null,
+          "closing": 100249
+        },
+        {
+          "year": 5,
+          "opening": 68249,
+          "closing": 270517
+        },
+        {
+          "year": 6,
+          "opening": 268517,
+          "closing": 538593
+        },
+        {
+          "year": 7,
+          "opening": 536593,
+          "closing": 1007441
+        }
+      ],
+      "rows": [
+        {
+          "year": 4,
+          "opening": null,
+          "prior": 0,
+          "closing": 9774,
+          "pay": 321676,
+          "fixed": 115598,
+          "instalments": 0,
+          "income": 412656
+        },
+        {
+          "year": 5,
+          "opening": -22226,
+          "prior": 0,
+          "closing": 180042,
+          "pay": 268580,
+          "fixed": 119329,
+          "instalments": 30000,
+          "income": 588177
+        },
+        {
+          "year": 6,
+          "opening": 178042,
+          "prior": 0,
+          "closing": 448118,
+          "pay": 200772,
+          "fixed": 119329,
+          "instalments": 0,
+          "income": 588177
+        },
+        {
+          "year": 7,
+          "opening": 446118,
+          "prior": 0,
+          "closing": 916966,
+          "pay": 0,
+          "fixed": 119329,
+          "instalments": 0,
+          "income": 588177
+        }
+      ]
+    },
+    {
+      "day": 19,
+      "club": "Chaves",
+      "id": "c260",
+      "player": "p3vr9i-6",
+      "name": "Sander van Vliet",
+      "price": 66000,
+      "now": 66000,
+      "sign": 0,
+      "salary": 238,
+      "years": 1,
+      "ending": 4,
+      "later": 8778,
+      "opening": 8778,
+      "cost": 77027,
+      "oldRisk": 0,
+      "newRisk": 8778,
+      "oldGrade": 7.6486925968074,
+      "newGrade": 7.561661417227127,
+      "warning": "De betaling op dag 1 van seizoen 5 is niet volledig gedekt.",
+      "bills": [
+        {
+          "year": 5,
+          "day": 1,
+          "player": "Clément Touré",
+          "recipient": "Vizela",
+          "amount": 14000
+        },
+        {
+          "year": 5,
+          "day": 1,
+          "player": "Dries Janssens",
+          "recipient": "FC Emmen",
+          "amount": 16000
+        }
+      ],
+      "before": [
+        {
+          "year": 4,
+          "opening": null,
+          "closing": 100249
+        },
+        {
+          "year": 5,
+          "opening": 68249,
+          "closing": 270517
+        },
+        {
+          "year": 6,
+          "opening": 268517,
+          "closing": 538593
+        },
+        {
+          "year": 7,
+          "opening": 536593,
+          "closing": 1007441
+        }
+      ],
+      "rows": [
+        {
+          "year": 4,
+          "opening": null,
+          "prior": 0,
+          "closing": 23222,
+          "pay": 317228,
+          "fixed": 115598,
+          "instalments": 0,
+          "income": 412656
+        },
+        {
+          "year": 5,
+          "opening": -8778,
+          "prior": 0,
+          "closing": 193490,
+          "pay": 268580,
+          "fixed": 119329,
+          "instalments": 30000,
+          "income": 588177
+        },
+        {
+          "year": 6,
+          "opening": 191490,
+          "prior": 0,
+          "closing": 461566,
+          "pay": 200772,
+          "fixed": 119329,
+          "instalments": 0,
+          "income": 588177
+        },
+        {
+          "year": 7,
+          "opening": 459566,
+          "prior": 0,
+          "closing": 930414,
+          "pay": 0,
+          "fixed": 119329,
+          "instalments": 0,
+          "income": 588177
+        }
+      ]
+    },
+    {
+      "day": 19,
+      "club": "Chaves",
+      "id": "c260",
+      "player": "p7r16hw-1",
+      "name": "Elias Renard",
+      "price": 69000,
+      "now": 69000,
+      "sign": 0,
+      "salary": 293,
+      "years": 1,
+      "ending": 4,
+      "later": 14326,
+      "opening": 14326,
+      "cost": 82576,
+      "oldRisk": 0,
+      "newRisk": 14326,
+      "oldGrade": 5.448403558686034,
+      "newGrade": 5.311881414323846,
+      "warning": "De betaling op dag 1 van seizoen 5 is niet volledig gedekt.",
+      "bills": [
+        {
+          "year": 5,
+          "day": 1,
+          "player": "Clément Touré",
+          "recipient": "Vizela",
+          "amount": 14000
+        },
+        {
+          "year": 5,
+          "day": 1,
+          "player": "Dries Janssens",
+          "recipient": "FC Emmen",
+          "amount": 16000
+        }
+      ],
+      "before": [
+        {
+          "year": 4,
+          "opening": null,
+          "closing": 100249
+        },
+        {
+          "year": 5,
+          "opening": 68249,
+          "closing": 270517
+        },
+        {
+          "year": 6,
+          "opening": 268517,
+          "closing": 538593
+        },
+        {
+          "year": 7,
+          "opening": 536593,
+          "closing": 1007441
+        }
+      ],
+      "rows": [
+        {
+          "year": 4,
+          "opening": null,
+          "prior": 0,
+          "closing": 17674,
+          "pay": 319776,
+          "fixed": 115598,
+          "instalments": 0,
+          "income": 412656
+        },
+        {
+          "year": 5,
+          "opening": -14326,
+          "prior": 0,
+          "closing": 187942,
+          "pay": 268580,
+          "fixed": 119329,
+          "instalments": 30000,
+          "income": 588177
+        },
+        {
+          "year": 6,
+          "opening": 185942,
+          "prior": 0,
+          "closing": 456018,
+          "pay": 200772,
+          "fixed": 119329,
+          "instalments": 0,
+          "income": 588177
+        },
+        {
+          "year": 7,
+          "opening": 454018,
+          "prior": 0,
+          "closing": 924866,
+          "pay": 0,
+          "fixed": 119329,
+          "instalments": 0,
+          "income": 588177
+        }
+      ]
+    },
+    {
+      "day": 19,
+      "club": "Chaves",
+      "id": "c260",
+      "player": "pdvcyh-7",
+      "name": "Rens Hendriks",
+      "price": 64000,
+      "now": 64000,
+      "sign": 0,
+      "salary": 252,
+      "years": 1,
+      "ending": 4,
+      "later": 7427,
+      "opening": 7427,
+      "cost": 75676,
+      "oldRisk": 0,
+      "newRisk": 7427,
+      "oldGrade": 3.6811585649001737,
+      "newGrade": 3.6067786908229946,
+      "warning": "De betaling op dag 1 van seizoen 5 is niet volledig gedekt.",
+      "bills": [
+        {
+          "year": 5,
+          "day": 1,
+          "player": "Clément Touré",
+          "recipient": "Vizela",
+          "amount": 14000
+        },
+        {
+          "year": 5,
+          "day": 1,
+          "player": "Dries Janssens",
+          "recipient": "FC Emmen",
+          "amount": 16000
+        }
+      ],
+      "before": [
+        {
+          "year": 4,
+          "opening": null,
+          "closing": 100249
+        },
+        {
+          "year": 5,
+          "opening": 68249,
+          "closing": 270517
+        },
+        {
+          "year": 6,
+          "opening": 268517,
+          "closing": 538593
+        },
+        {
+          "year": 7,
+          "opening": 536593,
+          "closing": 1007441
+        }
+      ],
+      "rows": [
+        {
+          "year": 4,
+          "opening": null,
+          "prior": 0,
+          "closing": 24573,
+          "pay": 317877,
+          "fixed": 115598,
+          "instalments": 0,
+          "income": 412656
+        },
+        {
+          "year": 5,
+          "opening": -7427,
+          "prior": 0,
+          "closing": 194841,
+          "pay": 268580,
+          "fixed": 119329,
+          "instalments": 30000,
+          "income": 588177
+        },
+        {
+          "year": 6,
+          "opening": 192841,
+          "prior": 0,
+          "closing": 462917,
+          "pay": 200772,
+          "fixed": 119329,
+          "instalments": 0,
+          "income": 588177
+        },
+        {
+          "year": 7,
+          "opening": 460917,
+          "prior": 0,
+          "closing": 931765,
+          "pay": 0,
+          "fixed": 119329,
+          "instalments": 0,
+          "income": 588177
+        }
+      ]
+    },
+    {
+      "day": 19,
+      "club": "Chaves",
+      "id": "c260",
+      "player": "pyn7stz-4",
+      "name": "Thomas Smit",
+      "price": 68000,
+      "now": 68000,
+      "sign": 0,
+      "salary": 330,
+      "years": 1,
+      "ending": 4,
+      "later": 15041,
+      "opening": 15041,
+      "cost": 83290,
+      "oldRisk": 0,
+      "newRisk": 15041,
+      "oldGrade": 4.329122769761479,
+      "newGrade": 4.186490917758734,
+      "warning": "De betaling op dag 1 van seizoen 5 is niet volledig gedekt.",
+      "bills": [
+        {
+          "year": 5,
+          "day": 1,
+          "player": "Clément Touré",
+          "recipient": "Vizela",
+          "amount": 14000
+        },
+        {
+          "year": 5,
+          "day": 1,
+          "player": "Dries Janssens",
+          "recipient": "FC Emmen",
+          "amount": 16000
+        }
+      ],
+      "before": [
+        {
+          "year": 4,
+          "opening": null,
+          "closing": 100249
+        },
+        {
+          "year": 5,
+          "opening": 68249,
+          "closing": 270517
+        },
+        {
+          "year": 6,
+          "opening": 268517,
+          "closing": 538593
+        },
+        {
+          "year": 7,
+          "opening": 536593,
+          "closing": 1007441
+        }
+      ],
+      "rows": [
+        {
+          "year": 4,
+          "opening": null,
+          "prior": 0,
+          "closing": 16959,
+          "pay": 321491,
+          "fixed": 115598,
+          "instalments": 0,
+          "income": 412656
+        },
+        {
+          "year": 5,
+          "opening": -15041,
+          "prior": 0,
+          "closing": 187227,
+          "pay": 268580,
+          "fixed": 119329,
+          "instalments": 30000,
+          "income": 588177
+        },
+        {
+          "year": 6,
+          "opening": 185227,
+          "prior": 0,
+          "closing": 455303,
+          "pay": 200772,
+          "fixed": 119329,
+          "instalments": 0,
+          "income": 588177
+        },
+        {
+          "year": 7,
+          "opening": 453303,
+          "prior": 0,
+          "closing": 924151,
+          "pay": 0,
+          "fixed": 119329,
+          "instalments": 0,
+          "income": 588177
+        }
+      ]
+    },
+    {
+      "day": 19,
+      "club": "Chaves",
+      "id": "c260",
+      "player": "pz5eemx-3",
+      "name": "Nicolas Aké",
+      "price": 79000,
+      "now": 79000,
+      "sign": 0,
+      "salary": 248,
+      "years": 3,
+      "ending": 6,
+      "later": 0,
+      "opening": 22241,
+      "cost": 116283,
+      "oldRisk": 2540,
+      "newRisk": 22241,
+      "oldGrade": 8.441355555116647,
+      "newGrade": 8.328302926547575,
+      "warning": "De betaling op dag 1 van seizoen 5 is niet volledig gedekt.",
+      "bills": [
+        {
+          "year": 5,
+          "day": 1,
+          "player": "Clément Touré",
+          "recipient": "Vizela",
+          "amount": 14000
+        },
+        {
+          "year": 5,
+          "day": 1,
+          "player": "Dries Janssens",
+          "recipient": "FC Emmen",
+          "amount": 16000
+        }
+      ],
+      "before": [
+        {
+          "year": 4,
+          "opening": null,
+          "closing": 100249
+        },
+        {
+          "year": 5,
+          "opening": 68249,
+          "closing": 270517
+        },
+        {
+          "year": 6,
+          "opening": 268517,
+          "closing": 538593
+        },
+        {
+          "year": 7,
+          "opening": 536593,
+          "closing": 1007441
+        }
+      ],
+      "rows": [
+        {
+          "year": 4,
+          "opening": null,
+          "prior": 0,
+          "closing": 9759,
+          "pay": 317691,
+          "fixed": 115598,
+          "instalments": 0,
+          "income": 412656
+        },
+        {
+          "year": 5,
+          "opening": -22241,
+          "prior": 22241,
+          "closing": 167131,
+          "pay": 281476,
+          "fixed": 119329,
+          "instalments": 30000,
+          "income": 588177
+        },
+        {
+          "year": 6,
+          "opening": 165131,
+          "prior": 0,
+          "closing": 422311,
+          "pay": 213668,
+          "fixed": 119329,
+          "instalments": 0,
+          "income": 588177
+        },
+        {
+          "year": 7,
+          "opening": 420311,
+          "prior": 0,
+          "closing": 891159,
+          "pay": 0,
+          "fixed": 119329,
+          "instalments": 0,
+          "income": 588177
+        }
+      ]
+    },
+    {
+      "day": 19,
+      "club": "Chaves",
+      "id": "c260",
+      "player": "p1w78ng8-6",
+      "name": "Hugo Sousa",
+      "price": 63000,
+      "now": 32000,
+      "sign": 0,
+      "salary": 227,
+      "years": 3,
+      "ending": 6,
+      "later": 0,
+      "opening": 5268,
+      "cost": 97126,
+      "oldRisk": 0,
+      "newRisk": 5268,
+      "oldGrade": 7.969876619776684,
+      "newGrade": 7.936848966763871,
+      "warning": "De betaling op dag 1 van seizoen 5 is niet volledig gedekt.",
+      "bills": [
+        {
+          "year": 5,
+          "day": 1,
+          "player": "Clément Touré",
+          "recipient": "Vizela",
+          "amount": 14000
+        },
+        {
+          "year": 5,
+          "day": 1,
+          "player": "Dries Janssens",
+          "recipient": "FC Emmen",
+          "amount": 16000
+        }
+      ],
+      "before": [
+        {
+          "year": 4,
+          "opening": null,
+          "closing": 100249
+        },
+        {
+          "year": 5,
+          "opening": 68249,
+          "closing": 270517
+        },
+        {
+          "year": 6,
+          "opening": 268517,
+          "closing": 538593
+        },
+        {
+          "year": 7,
+          "opening": 536593,
+          "closing": 1007441
+        }
+      ],
+      "rows": [
+        {
+          "year": 4,
+          "opening": null,
+          "prior": 0,
+          "closing": 57732,
+          "pay": 316718,
+          "fixed": 115598,
+          "instalments": 0,
+          "income": 412656
+        },
+        {
+          "year": 5,
+          "opening": -5268,
+          "prior": 5268,
+          "closing": 185196,
+          "pay": 280384,
+          "fixed": 119329,
+          "instalments": 61000,
+          "income": 588177
+        },
+        {
+          "year": 6,
+          "opening": 183196,
+          "prior": 0,
+          "closing": 441468,
+          "pay": 212576,
+          "fixed": 119329,
+          "instalments": 0,
+          "income": 588177
+        },
+        {
+          "year": 7,
+          "opening": 439468,
+          "prior": 0,
+          "closing": 910316,
+          "pay": 0,
+          "fixed": 119329,
+          "instalments": 0,
+          "income": 588177
+        }
+      ]
+    },
+    {
+      "day": 19,
+      "club": "Chaves",
+      "id": "c260",
+      "player": "p1f4dhh7-7",
+      "name": "Koen Dekker",
+      "price": 60000,
+      "now": 30000,
+      "sign": 0,
+      "salary": 267,
+      "years": 2,
+      "ending": 5,
+      "later": 0,
+      "opening": 4122,
+      "cost": 86255,
+      "oldRisk": 0,
+      "newRisk": 4122,
+      "oldGrade": 7.512531723375209,
+      "newGrade": 7.481372441373713,
+      "warning": "De betaling op dag 1 van seizoen 5 is niet volledig gedekt.",
+      "bills": [
+        {
+          "year": 5,
+          "day": 1,
+          "player": "Clément Touré",
+          "recipient": "Vizela",
+          "amount": 14000
+        },
+        {
+          "year": 5,
+          "day": 1,
+          "player": "Dries Janssens",
+          "recipient": "FC Emmen",
+          "amount": 16000
+        }
+      ],
+      "before": [
+        {
+          "year": 4,
+          "opening": null,
+          "closing": 100249
+        },
+        {
+          "year": 5,
+          "opening": 68249,
+          "closing": 270517
+        },
+        {
+          "year": 6,
+          "opening": 268517,
+          "closing": 538593
+        },
+        {
+          "year": 7,
+          "opening": 536593,
+          "closing": 1007441
+        }
+      ],
+      "rows": [
+        {
+          "year": 4,
+          "opening": null,
+          "prior": 0,
+          "closing": 57878,
+          "pay": 318572,
+          "fixed": 115598,
+          "instalments": 0,
+          "income": 412656
+        },
+        {
+          "year": 5,
+          "opening": -4122,
+          "prior": 4122,
+          "closing": 184262,
+          "pay": 282464,
+          "fixed": 119329,
+          "instalments": 60000,
+          "income": 588177
+        },
+        {
+          "year": 6,
+          "opening": 182262,
+          "prior": 0,
+          "closing": 452338,
+          "pay": 200772,
+          "fixed": 119329,
+          "instalments": 0,
+          "income": 588177
+        },
+        {
+          "year": 7,
+          "opening": 450338,
+          "prior": 0,
+          "closing": 921186,
+          "pay": 0,
+          "fixed": 119329,
+          "instalments": 0,
+          "income": 588177
+        }
+      ]
+    },
+    {
+      "day": 19,
+      "club": "Chaves",
+      "id": "c260",
+      "player": "pcektxi-1",
+      "name": "Martín Oyarzabal",
+      "price": 0,
+      "now": 0,
+      "sign": 3000,
+      "salary": 1929,
+      "years": 3,
+      "ending": 6,
+      "later": 0,
+      "opening": 24128,
+      "cost": 292993,
+      "oldRisk": 4427,
+      "newRisk": 24128,
+      "oldGrade": 23.027686830521787,
+      "newGrade": 22.916511558169077,
+      "warning": "De betaling op dag 1 van seizoen 5 is niet volledig gedekt.",
+      "bills": [
+        {
+          "year": 5,
+          "day": 1,
+          "player": "Clément Touré",
+          "recipient": "Vizela",
+          "amount": 14000
+        },
+        {
+          "year": 5,
+          "day": 1,
+          "player": "Dries Janssens",
+          "recipient": "FC Emmen",
+          "amount": 16000
+        }
+      ],
+      "before": [
+        {
+          "year": 4,
+          "opening": null,
+          "closing": 100249
+        },
+        {
+          "year": 5,
+          "opening": 68249,
+          "closing": 270517
+        },
+        {
+          "year": 6,
+          "opening": 268517,
+          "closing": 538593
+        },
+        {
+          "year": 7,
+          "opening": 536593,
+          "closing": 1007441
+        }
+      ],
+      "rows": [
+        {
+          "year": 4,
+          "opening": null,
+          "prior": 0,
+          "closing": 7872,
+          "pay": 395578,
+          "fixed": 115598,
+          "instalments": 0,
+          "income": 412656
+        },
+        {
+          "year": 5,
+          "opening": -24128,
+          "prior": 24128,
+          "closing": 77832,
+          "pay": 368888,
+          "fixed": 119329,
+          "instalments": 30000,
+          "income": 588177
+        },
+        {
+          "year": 6,
+          "opening": 75832,
+          "prior": 0,
+          "closing": 245600,
+          "pay": 301080,
+          "fixed": 119329,
+          "instalments": 0,
+          "income": 588177
+        },
+        {
+          "year": 7,
+          "opening": 243600,
+          "prior": 0,
+          "closing": 714448,
+          "pay": 0,
+          "fixed": 119329,
+          "instalments": 0,
+          "income": 588177
+        }
+      ]
+    },
+    {
+      "day": 19,
+      "club": "Gent",
+      "id": "c208",
+      "player": "phjkcba-4",
+      "name": "Gonzalo Molina",
+      "price": 2773000,
+      "now": 2773000,
+      "sign": 14000,
+      "salary": 5645,
+      "years": 3,
+      "ending": 6,
+      "later": 0,
+      "opening": 1658504,
+      "cost": 3635632,
+      "oldRisk": 748161,
+      "newRisk": 1658504,
+      "oldGrade": -0.8023386300059951,
+      "newGrade": -1.0825122373988996,
+      "warning": "De betaling op dag 1 van seizoen 5 is niet volledig gedekt.",
+      "bills": [
+        {
+          "year": 5,
+          "day": 1,
+          "player": "André Bangoura",
+          "recipient": "Sunderland",
+          "amount": 2333000
+        }
+      ],
+      "before": [
+        {
+          "year": 4,
+          "opening": null,
+          "closing": 3725048
+        },
+        {
+          "year": 5,
+          "opening": 1390048,
+          "closing": 3652129
+        },
+        {
+          "year": 6,
+          "opening": 3650129,
+          "closing": 8499366
+        },
+        {
+          "year": 7,
+          "opening": 8497366,
+          "closing": 14097535
+        }
+      ],
+      "rows": [
+        {
+          "year": 4,
+          "opening": null,
+          "prior": 0,
+          "closing": 676496,
+          "pay": 5556921,
+          "fixed": 705320,
+          "instalments": 0,
+          "income": 3646988
+        },
+        {
+          "year": 5,
+          "opening": -1658504,
+          "prior": 1658504,
+          "closing": 310037,
+          "pay": 3631628,
+          "fixed": 725782,
+          "instalments": 2333000,
+          "income": 6323951
+        },
+        {
+          "year": 6,
+          "opening": 308037,
+          "prior": 0,
+          "closing": 4863734,
+          "pay": 1044472,
+          "fixed": 725782,
+          "instalments": 0,
+          "income": 6323951
+        },
+        {
+          "year": 7,
+          "opening": 4861734,
+          "prior": 0,
+          "closing": 10461903,
+          "pay": 0,
+          "fixed": 725782,
+          "instalments": 0,
+          "income": 6323951
+        }
+      ]
+    },
+    {
+      "day": 19,
+      "club": "Gent",
+      "id": "c208",
+      "player": "p8k1oct-7",
+      "name": "Pablo Molina",
+      "price": 1294000,
+      "now": 1294000,
+      "sign": 6000,
+      "salary": 4473,
+      "years": 2,
+      "ending": 5,
+      "later": 0,
+      "opening": 117201,
+      "cost": 1739845,
+      "oldRisk": 0,
+      "newRisk": 117201,
+      "oldGrade": -2.0376317383540314,
+      "newGrade": -2.1016632037313174,
+      "warning": "De betaling op dag 1 van seizoen 5 is niet volledig gedekt.",
+      "bills": [
+        {
+          "year": 5,
+          "day": 1,
+          "player": "André Bangoura",
+          "recipient": "Sunderland",
+          "amount": 2333000
+        }
+      ],
+      "before": [
+        {
+          "year": 4,
+          "opening": null,
+          "closing": 3725048
+        },
+        {
+          "year": 5,
+          "opening": 1390048,
+          "closing": 3652129
+        },
+        {
+          "year": 6,
+          "opening": 3650129,
+          "closing": 8499366
+        },
+        {
+          "year": 7,
+          "opening": 8497366,
+          "closing": 14097535
+        }
+      ],
+      "rows": [
+        {
+          "year": 4,
+          "opening": null,
+          "prior": 0,
+          "closing": 2217799,
+          "pay": 5502618,
+          "fixed": 705320,
+          "instalments": 0,
+          "income": 3646988
+        },
+        {
+          "year": 5,
+          "opening": -117201,
+          "prior": 117201,
+          "closing": 1912284,
+          "pay": 3570684,
+          "fixed": 725782,
+          "instalments": 2333000,
+          "income": 6323951
+        },
+        {
+          "year": 6,
+          "opening": 1910284,
+          "prior": 0,
+          "closing": 6759521,
+          "pay": 750932,
+          "fixed": 725782,
+          "instalments": 0,
+          "income": 6323951
+        },
+        {
+          "year": 7,
+          "opening": 6757521,
+          "prior": 0,
+          "closing": 12357690,
+          "pay": 0,
+          "fixed": 725782,
+          "instalments": 0,
+          "income": 6323951
+        }
+      ]
+    },
+    {
+      "day": 19,
+      "club": "Gent",
+      "id": "c208",
+      "player": "p8k1oct-7",
+      "name": "Pablo Molina",
+      "price": 1294000,
+      "now": 647000,
+      "sign": 6000,
+      "salary": 4473,
+      "years": 2,
+      "ending": 5,
+      "later": 0,
+      "opening": 117201,
+      "cost": 1739845,
+      "oldRisk": 0,
+      "newRisk": 117201,
+      "oldGrade": -1.978728831578484,
+      "newGrade": -2.0427602969557697,
+      "warning": "De betaling op dag 1 van seizoen 5 is niet volledig gedekt.",
+      "bills": [
+        {
+          "year": 5,
+          "day": 1,
+          "player": "André Bangoura",
+          "recipient": "Sunderland",
+          "amount": 2333000
+        }
+      ],
+      "before": [
+        {
+          "year": 4,
+          "opening": null,
+          "closing": 3725048
+        },
+        {
+          "year": 5,
+          "opening": 1390048,
+          "closing": 3652129
+        },
+        {
+          "year": 6,
+          "opening": 3650129,
+          "closing": 8499366
+        },
+        {
+          "year": 7,
+          "opening": 8497366,
+          "closing": 14097535
+        }
+      ],
+      "rows": [
+        {
+          "year": 4,
+          "opening": null,
+          "prior": 0,
+          "closing": 2864799,
+          "pay": 5502618,
+          "fixed": 705320,
+          "instalments": 0,
+          "income": 3646988
+        },
+        {
+          "year": 5,
+          "opening": -117201,
+          "prior": 117201,
+          "closing": 1912284,
+          "pay": 3570684,
+          "fixed": 725782,
+          "instalments": 2980000,
+          "income": 6323951
+        },
+        {
+          "year": 6,
+          "opening": 1910284,
+          "prior": 0,
+          "closing": 6759521,
+          "pay": 750932,
+          "fixed": 725782,
+          "instalments": 0,
+          "income": 6323951
+        },
+        {
+          "year": 7,
+          "opening": 6757521,
+          "prior": 0,
+          "closing": 12357690,
+          "pay": 0,
+          "fixed": 725782,
+          "instalments": 0,
+          "income": 6323951
+        }
+      ]
+    },
+    {
+      "day": 19,
+      "club": "Gent",
+      "id": "c208",
+      "player": "p2b2h4v-17",
+      "name": "Jovan Veljković",
+      "price": 2352000,
+      "now": 2352000,
+      "sign": 5000,
+      "salary": 7605,
+      "years": 1,
+      "ending": 4,
+      "later": 1319317,
+      "opening": 1319317,
+      "cost": 2709365,
+      "oldRisk": 192626,
+      "newRisk": 1319317,
+      "oldGrade": -2.8581050840557554,
+      "newGrade": -3.3702343656071423,
+      "warning": "De betaling op dag 1 van seizoen 5 is niet volledig gedekt.",
+      "bills": [
+        {
+          "year": 5,
+          "day": 1,
+          "player": "André Bangoura",
+          "recipient": "Sunderland",
+          "amount": 2333000
+        }
+      ],
+      "before": [
+        {
+          "year": 4,
+          "opening": null,
+          "closing": 3725048
+        },
+        {
+          "year": 5,
+          "opening": 1390048,
+          "closing": 3652129
+        },
+        {
+          "year": 6,
+          "opening": 3650129,
+          "closing": 8499366
+        },
+        {
+          "year": 7,
+          "opening": 8497366,
+          "closing": 14097535
+        }
+      ],
+      "rows": [
+        {
+          "year": 4,
+          "opening": null,
+          "prior": 0,
+          "closing": 1015683,
+          "pay": 5647734,
+          "fixed": 705320,
+          "instalments": 0,
+          "income": 3646988
+        },
+        {
+          "year": 5,
+          "opening": -1319317,
+          "prior": 0,
+          "closing": 942764,
+          "pay": 3338088,
+          "fixed": 725782,
+          "instalments": 2333000,
+          "income": 6323951
+        },
+        {
+          "year": 6,
+          "opening": 940764,
+          "prior": 0,
+          "closing": 5790001,
+          "pay": 750932,
+          "fixed": 725782,
+          "instalments": 0,
+          "income": 6323951
+        },
+        {
+          "year": 7,
+          "opening": 5788001,
+          "prior": 0,
+          "closing": 11388170,
+          "pay": 0,
+          "fixed": 725782,
+          "instalments": 0,
+          "income": 6323951
+        }
+      ]
+    },
+    {
+      "day": 19,
+      "club": "Gent",
+      "id": "c208",
+      "player": "p1bbw7tn-3",
+      "name": "Fredrik Nilsen",
+      "price": 2595000,
+      "now": 2595000,
+      "sign": 9000,
+      "salary": 9056,
+      "years": 1,
+      "ending": 4,
+      "later": 1633547,
+      "opening": 1633547,
+      "cost": 3023595,
+      "oldRisk": 506856,
+      "newRisk": 1633547,
+      "oldGrade": 0.014182584674345744,
+      "newGrade": -0.4297334196033975,
+      "warning": "De betaling op dag 1 van seizoen 5 is niet volledig gedekt.",
+      "bills": [
+        {
+          "year": 5,
+          "day": 1,
+          "player": "André Bangoura",
+          "recipient": "Sunderland",
+          "amount": 2333000
+        }
+      ],
+      "before": [
+        {
+          "year": 4,
+          "opening": null,
+          "closing": 3725048
+        },
+        {
+          "year": 5,
+          "opening": 1390048,
+          "closing": 3652129
+        },
+        {
+          "year": 6,
+          "opening": 3650129,
+          "closing": 8499366
+        },
+        {
+          "year": 7,
+          "opening": 8497366,
+          "closing": 14097535
+        }
+      ],
+      "rows": [
+        {
+          "year": 4,
+          "opening": null,
+          "prior": 0,
+          "closing": 701453,
+          "pay": 5714964,
+          "fixed": 705320,
+          "instalments": 0,
+          "income": 3646988
+        },
+        {
+          "year": 5,
+          "opening": -1633547,
+          "prior": 0,
+          "closing": 628534,
+          "pay": 3338088,
+          "fixed": 725782,
+          "instalments": 2333000,
+          "income": 6323951
+        },
+        {
+          "year": 6,
+          "opening": 626534,
+          "prior": 0,
+          "closing": 5475771,
+          "pay": 750932,
+          "fixed": 725782,
+          "instalments": 0,
+          "income": 6323951
+        },
+        {
+          "year": 7,
+          "opening": 5473771,
+          "prior": 0,
+          "closing": 11073940,
+          "pay": 0,
+          "fixed": 725782,
+          "instalments": 0,
+          "income": 6323951
+        }
+      ]
+    },
+    {
+      "day": 19,
+      "club": "Gent",
+      "id": "c208",
+      "player": "p1nhb9bp-0",
+      "name": "Lennart Krause",
+      "price": 2876000,
+      "now": 2876000,
+      "sign": 12000,
+      "salary": 7921,
+      "years": 2,
+      "ending": 5,
+      "later": 0,
+      "opening": 1864958,
+      "cost": 3666898,
+      "oldRisk": 1073120,
+      "newRisk": 1864958,
+      "oldGrade": -2.80012429007477,
+      "newGrade": -3.0401191994083563,
+      "warning": "Voor seizoen 5 zijn extra inkomsten of besparingen nodig.",
+      "bills": [
+        {
+          "year": 5,
+          "day": 1,
+          "player": "André Bangoura",
+          "recipient": "Sunderland",
+          "amount": 2333000
+        }
+      ],
+      "before": [
+        {
+          "year": 4,
+          "opening": null,
+          "closing": 3725048
+        },
+        {
+          "year": 5,
+          "opening": 1390048,
+          "closing": 3652129
+        },
+        {
+          "year": 6,
+          "opening": 3650129,
+          "closing": 8499366
+        },
+        {
+          "year": 7,
+          "opening": 8497366,
+          "closing": 14097535
+        }
+      ],
+      "rows": [
+        {
+          "year": 4,
+          "opening": null,
+          "prior": 0,
+          "closing": 470042,
+          "pay": 5662375,
+          "fixed": 705320,
+          "instalments": 0,
+          "income": 3646988
+        },
+        {
+          "year": 5,
+          "opening": -1864958,
+          "prior": 1864958,
+          "closing": -14769,
+          "pay": 3749980,
+          "fixed": 725782,
+          "instalments": 2333000,
+          "income": 6323951
+        },
+        {
+          "year": 6,
+          "opening": -16769,
+          "prior": 0,
+          "closing": 4832468,
+          "pay": 750932,
+          "fixed": 725782,
+          "instalments": 0,
+          "income": 6323951
+        },
+        {
+          "year": 7,
+          "opening": 4830468,
+          "prior": 0,
+          "closing": 10430637,
+          "pay": 0,
+          "fixed": 725782,
+          "instalments": 0,
+          "income": 6323951
+        }
+      ]
+    },
+    {
+      "day": 19,
+      "club": "Gent",
+      "id": "c208",
+      "player": "pukg90h-2",
+      "name": "Cameron Smith",
+      "price": 2258000,
+      "now": 2258000,
+      "sign": 13000,
+      "salary": 3941,
+      "years": 4,
+      "ending": 7,
+      "later": 0,
+      "opening": 1063552,
+      "cost": 3068396,
+      "oldRisk": 63990,
+      "newRisk": 1063552,
+      "oldGrade": 0.5117384666296103,
+      "newGrade": 0.1499735968856073,
+      "warning": "De betaling op dag 1 van seizoen 5 is niet volledig gedekt.",
+      "bills": [
+        {
+          "year": 5,
+          "day": 1,
+          "player": "André Bangoura",
+          "recipient": "Sunderland",
+          "amount": 2333000
+        }
+      ],
+      "before": [
+        {
+          "year": 4,
+          "opening": null,
+          "closing": 3725048
+        },
+        {
+          "year": 5,
+          "opening": 1390048,
+          "closing": 3652129
+        },
+        {
+          "year": 6,
+          "opening": 3650129,
+          "closing": 8499366
+        },
+        {
+          "year": 7,
+          "opening": 8497366,
+          "closing": 14097535
+        },
+        {
+          "year": 8,
+          "opening": 14095535,
+          "closing": 19697147
+        }
+      ],
+      "rows": [
+        {
+          "year": 4,
+          "opening": null,
+          "prior": 0,
+          "closing": 1271448,
+          "pay": 5477969,
+          "fixed": 705320,
+          "instalments": 0,
+          "income": 3646988
+        },
+        {
+          "year": 5,
+          "opening": -1063552,
+          "prior": 1063552,
+          "closing": 993597,
+          "pay": 3543020,
+          "fixed": 725782,
+          "instalments": 2333000,
+          "income": 6323951
+        },
+        {
+          "year": 6,
+          "opening": 991597,
+          "prior": 0,
+          "closing": 5635902,
+          "pay": 955864,
+          "fixed": 725782,
+          "instalments": 0,
+          "income": 6323951
+        },
+        {
+          "year": 7,
+          "opening": 5633902,
+          "prior": 0,
+          "closing": 11029139,
+          "pay": 204932,
+          "fixed": 725782,
+          "instalments": 0,
+          "income": 6323951
+        },
+        {
+          "year": 8,
+          "opening": 11027139,
+          "prior": 0,
+          "closing": 16628751,
+          "pay": 0,
+          "fixed": 725782,
+          "instalments": 0,
+          "income": 6325394
+        }
+      ]
+    },
+    {
+      "day": 19,
+      "club": "Gent",
+      "id": "c208",
+      "player": "ppeoxmm-3",
+      "name": "Ryan Hall",
+      "price": 2814000,
+      "now": 2814000,
+      "sign": 11000,
+      "salary": 4060,
+      "years": 4,
+      "ending": 7,
+      "later": 0,
+      "opening": 1623065,
+      "cost": 3646473,
+      "oldRisk": 629539,
+      "newRisk": 1623065,
+      "oldGrade": 1.9599250055321944,
+      "newGrade": 1.6643990504513164,
+      "warning": "De betaling op dag 1 van seizoen 5 is niet volledig gedekt.",
+      "bills": [
+        {
+          "year": 5,
+          "day": 1,
+          "player": "André Bangoura",
+          "recipient": "Sunderland",
+          "amount": 2333000
+        }
+      ],
+      "before": [
+        {
+          "year": 4,
+          "opening": null,
+          "closing": 3725048
+        },
+        {
+          "year": 5,
+          "opening": 1390048,
+          "closing": 3652129
+        },
+        {
+          "year": 6,
+          "opening": 3650129,
+          "closing": 8499366
+        },
+        {
+          "year": 7,
+          "opening": 8497366,
+          "closing": 14097535
+        },
+        {
+          "year": 8,
+          "opening": 14095535,
+          "closing": 19697147
+        }
+      ],
+      "rows": [
+        {
+          "year": 4,
+          "opening": null,
+          "prior": 0,
+          "closing": 711935,
+          "pay": 5483482,
+          "fixed": 705320,
+          "instalments": 0,
+          "income": 3646988
+        },
+        {
+          "year": 5,
+          "opening": -1623065,
+          "prior": 1623065,
+          "closing": 427896,
+          "pay": 3549208,
+          "fixed": 725782,
+          "instalments": 2333000,
+          "income": 6323951
+        },
+        {
+          "year": 6,
+          "opening": 425896,
+          "prior": 0,
+          "closing": 5064013,
+          "pay": 962052,
+          "fixed": 725782,
+          "instalments": 0,
+          "income": 6323951
+        },
+        {
+          "year": 7,
+          "opening": 5062013,
+          "prior": 0,
+          "closing": 10451062,
+          "pay": 211120,
+          "fixed": 725782,
+          "instalments": 0,
+          "income": 6323951
+        },
+        {
+          "year": 8,
+          "opening": 10449062,
+          "prior": 0,
+          "closing": 16050674,
+          "pay": 0,
+          "fixed": 725782,
+          "instalments": 0,
+          "income": 6325394
+        }
+      ]
+    }
+  ]
+}

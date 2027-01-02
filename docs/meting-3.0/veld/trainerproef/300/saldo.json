@@ -1,0 +1,362 @@
+{
+  "1": {
+    "kick": {
+      "n": 128,
+      "home": 52,
+      "away": 55,
+      "changed": 75,
+      "diff": -0.0859375,
+      "margin": 0.7111507327104405
+    },
+    "unequal": {
+      "n": 120,
+      "before": 51,
+      "after": 5,
+      "opening": 20,
+      "later": -16,
+      "changed": 120,
+      "wins": 57,
+      "equal": 13,
+      "losses": 50,
+      "total": 46,
+      "mean": 0.38333333333333336,
+      "margin": 0.7619993138109549,
+      "interaction": 0.43333333333333335,
+      "nonadditive": 112,
+      "leave_one_club_out": [
+        0.2773109243697479,
+        0.48739495798319327
+      ]
+    },
+    "ten": {
+      "n": 50,
+      "before": 51,
+      "after": 2,
+      "opening": 28,
+      "later": -36,
+      "changed": 50,
+      "wins": 25,
+      "equal": 7,
+      "losses": 18,
+      "total": 49,
+      "mean": 0.98,
+      "margin": 1.0348490904474912,
+      "interaction": 1.22,
+      "nonadditive": 48,
+      "leave_one_club_out": [
+        0.7755102040816326,
+        1.1224489795918366
+      ]
+    },
+    "ai": {
+      "n": 120,
+      "before": 51,
+      "after": 5,
+      "opening": 20,
+      "later": -16,
+      "changed": 120,
+      "wins": 57,
+      "equal": 13,
+      "losses": 50,
+      "total": 46,
+      "mean": 0.38333333333333336,
+      "margin": 0.7619993138109549,
+      "interaction": 0.43333333333333335,
+      "nonadditive": 112,
+      "leave_one_club_out": [
+        0.2773109243697479,
+        0.48739495798319327
+      ]
+    },
+    "ten_ai": {
+      "n": 50,
+      "before": 51,
+      "after": 2,
+      "opening": 28,
+      "later": -36,
+      "changed": 50,
+      "wins": 25,
+      "equal": 7,
+      "losses": 18,
+      "total": 49,
+      "mean": 0.98,
+      "margin": 1.0348490904474912,
+      "interaction": 1.22,
+      "nonadditive": 48,
+      "leave_one_club_out": [
+        0.7755102040816326,
+        1.1224489795918366
+      ]
+    }
+  },
+  "2": {
+    "kick": {
+      "n": 128,
+      "home": 54,
+      "away": 55,
+      "changed": 76,
+      "diff": -0.15625,
+      "margin": 0.7348191214442895
+    },
+    "unequal": {
+      "n": 122,
+      "before": 18,
+      "after": -22,
+      "opening": 28,
+      "later": 32,
+      "changed": 122,
+      "wins": 58,
+      "equal": 10,
+      "losses": 54,
+      "total": 40,
+      "mean": 0.32786885245901637,
+      "margin": 0.7194296522710494,
+      "interaction": -0.5245901639344263,
+      "nonadditive": 113,
+      "leave_one_club_out": [
+        0.24793388429752067,
+        0.4380165289256198
+      ]
+    },
+    "ten": {
+      "n": 47,
+      "before": 23,
+      "after": -45,
+      "opening": -2,
+      "later": -24,
+      "changed": 47,
+      "wins": 29,
+      "equal": 1,
+      "losses": 17,
+      "total": 68,
+      "mean": 1.446808510638298,
+      "margin": 1.196444460614043,
+      "interaction": 0.0851063829787234,
+      "nonadditive": 46,
+      "leave_one_club_out": [
+        1.2608695652173914,
+        1.673913043478261
+      ]
+    },
+    "ai": {
+      "n": 122,
+      "before": 18,
+      "after": -22,
+      "opening": 28,
+      "later": 32,
+      "changed": 122,
+      "wins": 58,
+      "equal": 10,
+      "losses": 54,
+      "total": 40,
+      "mean": 0.32786885245901637,
+      "margin": 0.7194296522710494,
+      "interaction": -0.5245901639344263,
+      "nonadditive": 113,
+      "leave_one_club_out": [
+        0.24793388429752067,
+        0.4380165289256198
+      ]
+    },
+    "ten_ai": {
+      "n": 47,
+      "before": 23,
+      "after": -45,
+      "opening": -2,
+      "later": -24,
+      "changed": 47,
+      "wins": 29,
+      "equal": 1,
+      "losses": 17,
+      "total": 68,
+      "mean": 1.446808510638298,
+      "margin": 1.196444460614043,
+      "interaction": 0.0851063829787234,
+      "nonadditive": 46,
+      "leave_one_club_out": [
+        1.2608695652173914,
+        1.673913043478261
+      ]
+    }
+  },
+  "3": {
+    "kick": {
+      "n": 128,
+      "home": 52,
+      "away": 57,
+      "changed": 74,
+      "diff": -0.25,
+      "margin": 0.6892031516555684
+    },
+    "unequal": {
+      "n": 124,
+      "before": 35,
+      "after": -26,
+      "opening": 51,
+      "later": -41,
+      "changed": 124,
+      "wins": 61,
+      "equal": 11,
+      "losses": 52,
+      "total": 61,
+      "mean": 0.49193548387096775,
+      "margin": 0.7020809529721491,
+      "interaction": -0.008064516129032258,
+      "nonadditive": 118,
+      "leave_one_club_out": [
+        0.4065040650406504,
+        0.5772357723577236
+      ]
+    },
+    "ten": {
+      "n": 53,
+      "before": 17,
+      "after": -19,
+      "opening": 52,
+      "later": -29,
+      "changed": 53,
+      "wins": 28,
+      "equal": 6,
+      "losses": 19,
+      "total": 36,
+      "mean": 0.6792452830188679,
+      "margin": 1.1172765858804785,
+      "interaction": -0.4716981132075472,
+      "nonadditive": 52,
+      "leave_one_club_out": [
+        0.5,
+        0.8846153846153846
+      ]
+    },
+    "ai": {
+      "n": 124,
+      "before": 35,
+      "after": -26,
+      "opening": 51,
+      "later": -41,
+      "changed": 124,
+      "wins": 61,
+      "equal": 11,
+      "losses": 52,
+      "total": 61,
+      "mean": 0.49193548387096775,
+      "margin": 0.7020809529721491,
+      "interaction": -0.008064516129032258,
+      "nonadditive": 118,
+      "leave_one_club_out": [
+        0.4065040650406504,
+        0.5772357723577236
+      ]
+    },
+    "ten_ai": {
+      "n": 53,
+      "before": 17,
+      "after": -19,
+      "opening": 52,
+      "later": -29,
+      "changed": 53,
+      "wins": 28,
+      "equal": 6,
+      "losses": 19,
+      "total": 36,
+      "mean": 0.6792452830188679,
+      "margin": 1.1172765858804785,
+      "interaction": -0.4716981132075472,
+      "nonadditive": 52,
+      "leave_one_club_out": [
+        0.5,
+        0.8846153846153846
+      ]
+    }
+  },
+  "all": {
+    "kick": {
+      "n": 384,
+      "home": 158,
+      "away": 167,
+      "changed": 225,
+      "diff": -0.1640625,
+      "margin": 0.4100355332580182
+    },
+    "unequal": {
+      "n": 366,
+      "before": 104,
+      "after": -43,
+      "opening": 99,
+      "later": -25,
+      "changed": 366,
+      "wins": 176,
+      "equal": 34,
+      "losses": 156,
+      "total": 147,
+      "mean": 0.4016393442622951,
+      "margin": 0.41903088958209483,
+      "interaction": -0.03551912568306011,
+      "nonadditive": 343,
+      "leave_one_club_out": [
+        0.34710743801652894,
+        0.45179063360881544
+      ]
+    },
+    "ten": {
+      "n": 150,
+      "before": 91,
+      "after": -62,
+      "opening": 78,
+      "later": -89,
+      "changed": 150,
+      "wins": 82,
+      "equal": 14,
+      "losses": 54,
+      "total": 153,
+      "mean": 1.02,
+      "margin": 0.6421359736691983,
+      "interaction": 0.26666666666666666,
+      "nonadditive": 146,
+      "leave_one_club_out": [
+        0.8979591836734694,
+        1.1428571428571428
+      ]
+    },
+    "ai": {
+      "n": 366,
+      "before": 104,
+      "after": -43,
+      "opening": 99,
+      "later": -25,
+      "changed": 366,
+      "wins": 176,
+      "equal": 34,
+      "losses": 156,
+      "total": 147,
+      "mean": 0.4016393442622951,
+      "margin": 0.41903088958209483,
+      "interaction": -0.03551912568306011,
+      "nonadditive": 343,
+      "leave_one_club_out": [
+        0.34710743801652894,
+        0.45179063360881544
+      ]
+    },
+    "ten_ai": {
+      "n": 150,
+      "before": 91,
+      "after": -62,
+      "opening": 78,
+      "later": -89,
+      "changed": 150,
+      "wins": 82,
+      "equal": 14,
+      "losses": 54,
+      "total": 153,
+      "mean": 1.02,
+      "margin": 0.6421359736691983,
+      "interaction": 0.26666666666666666,
+      "nonadditive": 146,
+      "leave_one_club_out": [
+        0.8979591836734694,
+        1.1428571428571428
+      ]
+    }
+  }
+}

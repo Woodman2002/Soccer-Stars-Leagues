@@ -1,0 +1,101 @@
+../slot337 c94c9ab7e9327dd9ba96972a47acc43473f6e643d2e7c1d1e9f8ab144fd0f3be 23901
+S1 t/m d172, gesloten=True. D27 huur per club [(0, 191), (1, 68), (2, 11), (3, 2)] hoogstens een 259 huur totaal 96 partners 20 bij partner 0 waarvan bij veelhuurders 0
+3 of meer in meerdere zomers: []
+uitleningen incl buitenwereld per club [(0, 180), (1, 55), (2, 21), (3, 10), (4, 5), (5, 1)]
+afloop {'actief': 82, 'normal': 11, 'recall': 2, 'return': 1} doelen {'gehaald': 78, 'onder': 15}
+aandeel huurminuten 6.04 ploegduels 4208
+  Sparta Rotterdam aantal d27 eigen/gehuurd/uit 6 3 2 beste vijf start/d27/d27-eigen 64.4 67.6 63.6 huurminuten 3838.65 56.87 volgende opening 9
+   huursom betaald/ontvangen, jaarloon/ruimte, kas d27 225000 194000 1392560 1690570 635992
+    volgend jaar kwaliteit, jaarloon/ruimte, kas, schuld, achterstand 65.6 1213160 1619974 479920 0 0
+    duels, bank minimaal, 3+ en 4+ huurlingen in de basis 15 2 13 0
+    Ryan Jansen 1 66 doel 81 inzet 1324.64 1350 98.12 actief groei 0
+    Hiroki Ogawa 6 76 doel 71 inzet 1170 1170 100.0 actief groei 0
+    Tom Wilson 22 64 doel 78 inzet 1344.01 1350 99.56 actief groei 0
+    eigen Orri Kristjánsson 22 63 minuten 161.45
+  Nottingham Forest aantal d27 eigen/gehuurd/uit 6 3 3 beste vijf start/d27/d27-eigen 79.8 84 79.6 huurminuten 4035.47 56.05 volgende opening 10
+   huursom betaald/ontvangen, jaarloon/ruimte, kas d27 825000 1393000 7855900 8654990 2975576
+    volgend jaar kwaliteit, jaarloon/ruimte, kas, schuld, achterstand 80 6562816 10987998 790690 0 0
+    duels, bank minimaal, 3+ en 4+ huurlingen in de basis 16 2 14 0
+    Callum Murray 0 84 doel 70 inzet 1440 1440 100.0 actief groei 0
+    Hamdi Fahmy 5 82 doel 75 inzet 1245.47 1260 98.85 actief groei 0
+    Filip Kamiński 9 87 doel 77 inzet 1350 1350 100.0 actief groei 0
+    eigen Ibrahima Mendy 17 72 minuten 0
+S1, één huur tussen clubs met speeldoel, ervaring volgende opening {('gehaald', 'positief'): 75, ('onder', 'positief'): 7, ('onder', 'negatief'): 8, ('gehaald', 'negatief'): 1}
+vervolgdoelen, aparte toezeggingen bij lopende huur op de meetdag {'onder': 2}
+S2 t/m d153, gesloten=False. D27 huur per club [(0, 164), (1, 84), (2, 21), (3, 3)] hoogstens een 248 huur totaal 135 partners 121 bij partner 8 waarvan bij veelhuurders 0
+3 of meer in meerdere zomers: []
+uitleningen incl buitenwereld per club [(0, 168), (1, 58), (2, 25), (3, 17), (4, 3), (5, 1)]
+afloop {'actief': 118, 'closing': 3, 'normal': 13, 'recall': 1} doelen {'onder': 10, 'gehaald': 117}
+  Fulham aantal d27 eigen/gehuurd/uit 8 3 0 beste vijf start/d27/d27-eigen 77.4 78.6 73.4 huurminuten None None volgende opening None
+   huursom betaald/ontvangen, jaarloon/ruimte, kas d27 5586000 0 4508400 6062470 2128766
+    Sam Wilson 1 88 doel 75 inzet 1260 1260 100.0 actief groei 0
+    Álvaro Suárez 20 77 doel geen inzet 1436.12 1440 99.73 actief groei 0
+    Raúl Peña 25 77 doel 71 inzet 1427.33 1440 99.12 actief groei 0
+    eigen Alfie Brown 20 72 minuten None
+    eigen Nacho Serrano 18 65 minuten None
+    eigen Carlos Santos 19 71 minuten None
+    eigen Freddie Dawson 19 62 minuten None
+  Sassuolo aantal d27 eigen/gehuurd/uit 8 3 0 beste vijf start/d27/d27-eigen 68.2 70.8 68.2 huurminuten None None volgende opening None
+   huursom betaald/ontvangen, jaarloon/ruimte, kas d27 1125000 0 2358200 2572821 4752450
+    Destiny Gallo 0 69 doel 82 inzet 976.52 1530 63.83 actief groei 0
+    Magnus Larsen 1 70 doel 87 inzet 1530 1530 100.0 actief groei 0
+    Alfredo Grimaldo 2 71 doel 85 inzet 1359.02 1530 88.82 actief groei 0
+    eigen Krzysztof Michalski 18 66 minuten None
+    eigen Lorenzo De Luca 20 63 minuten None
+  Santa Clara aantal d27 eigen/gehuurd/uit 7 3 1 beste vijf start/d27/d27-eigen 74 76.2 74.2 huurminuten None None volgende opening None
+   huursom betaald/ontvangen, jaarloon/ruimte, kas d27 970000 516000 3409900 3374620 1667664
+    Jorge Navarro 2 67 doel 70 inzet 0 90 0.0 recall groei 0
+    Raúl González 17 74 doel 70 inzet 1342.11 1350 99.42 actief groei 1
+    Josh Thompson 21 74 doel 81 inzet 1348.57 1350 99.89 actief groei 0
+    eigen Magnus Karlsen 20 81 minuten None
+    eigen Fábio Mendes 21 71 minuten None
+    eigen Igor Gomes 18 58 minuten None
+vervolgdoelen, aparte toezeggingen bij lopende huur op de meetdag {'onder': 4}
+   teruggehaald Jorge Navarro c112 c245 28 [2, -0.4141, 0.4948, 1]
+  vervolg César Gómez Manchester City [180.840625, 1268.459375, 57] 0.34 389.71 1988.459375 19.6 29.01 0
+  vervolg Garry Duarte Kaiserslautern [90, 180, 75] 0.7 420.47 1350 31.15 28.25 1
+  vervolg Ibrahima Mendy Lorient None 0.74 1350.0 1470 91.84 None 1
+  vervolg Moussa Ndao Reims [135, 180, 88] 0.85 865.48 1350 64.11 62.43 0
+  vervolg Iván Cruz Anderlecht [117.3, 180, 83] 0.76 1129.39 1530 73.82 74.97 0
+../zonder337 c94c9ab7e9327dd9ba96972a47acc43473f6e643d2e7c1d1e9f8ab144fd0f3be 23901
+S1 t/m d172, gesloten=True. D27 huur per club [(0, 196), (1, 63), (2, 9), (3, 3), (4, 1)] hoogstens een 259 huur totaal 94 partners 0 bij partner 0 waarvan bij veelhuurders 0
+3 of meer in meerdere zomers: []
+uitleningen incl buitenwereld per club [(0, 178), (1, 55), (2, 24), (3, 11), (4, 4)]
+afloop {'actief': 81, 'normal': 10, 'return': 2, 'recall': 1} doelen {'gehaald': 80, 'onder': 11}
+aandeel huurminuten 5.98 ploegduels 4208
+  Sparta Rotterdam aantal d27 eigen/gehuurd/uit 6 3 2 beste vijf start/d27/d27-eigen 64.4 68.2 63.8 huurminuten 4057.46 56.35 volgende opening 9
+   huursom betaald/ontvangen, jaarloon/ruimte, kas d27 305000 178000 1434810 1709621 525467
+    volgend jaar kwaliteit, jaarloon/ruimte, kas, schuld, achterstand 65.2 1178060 1521317 328188 0 0
+    duels, bank minimaal, 3+ en 4+ huurlingen in de basis 16 3 14 0
+    Ryan Jansen 1 66 doel 81 inzet 1368.43 1440 95.03 actief groei 0
+    Hiroki Ogawa 6 76 doel 71 inzet 1260 1260 100.0 actief groei 0
+    Pablo Martín 24 67 doel 70 inzet 1429.03 1440 99.24 actief groei 1
+    eigen Melle van der Heijden 22 64 minuten 317.06
+  Aston Villa aantal d27 eigen/gehuurd/uit 5 3 3 beste vijf start/d27/d27-eigen 85.6 87.2 83.6 huurminuten 3807.53 44.53 volgende opening 11
+   huursom betaald/ontvangen, jaarloon/ruimte, kas d27 2112000 2892000 11107200 14850612 7167368
+    volgend jaar kwaliteit, jaarloon/ruimte, kas, schuld, achterstand 86 11164400 16532176 14897420 0 0
+    duels, bank minimaal, 3+ en 4+ huurlingen in de basis 19 3 0 0
+    Morgan Wood 4 89 doel 77 inzet 1710 1710 100.0 actief groei 0
+    Ermedin Dedić 12 87 doel 73 inzet 1474.04 1710 86.2 actief groei 0
+    Samuel Acheampong 26 85 doel 30 inzet 623.48 1710 36.46 return groei 0
+    eigen Archie Clarke 17 87 minuten 1492.41
+    eigen Harry Fletcher 19 83 minuten 4.53
+  Nottingham Forest aantal d27 eigen/gehuurd/uit 5 3 4 beste vijf start/d27/d27-eigen 79.8 84 78.4 huurminuten 4316.63 52.32 volgende opening 11
+   huursom betaald/ontvangen, jaarloon/ruimte, kas d27 825000 2308000 7127900 8563886 3918576
+    volgend jaar kwaliteit, jaarloon/ruimte, kas, schuld, achterstand 79.2 6141200 7805790 1986351 0 0
+    duels, bank minimaal, 3+ en 4+ huurlingen in de basis 18 1 13 0
+    Callum Murray 0 84 doel 70 inzet 1650 1650 100.0 actief groei 0
+    Hamdi Fahmy 5 82 doel 75 inzet 1380 1380 100.0 actief groei 0
+    Filip Kamiński 9 87 doel 77 inzet 1286.63 1286.63 100.0 actief groei 0
+    eigen Ibrahima Mendy 17 72 minuten 0
+  Alavés aantal d27 eigen/gehuurd/uit 4 4 4 beste vijf start/d27/d27-eigen 76 78.8 None huurminuten 5000.13 64.1 volgende opening 9
+   huursom betaald/ontvangen, jaarloon/ruimte, kas d27 4382000 2610000 3646233 4361462 3225277
+    volgend jaar kwaliteit, jaarloon/ruimte, kas, schuld, achterstand 76.8 4160000 3884694 731460 0 0
+    duels, bank minimaal, 3+ en 4+ huurlingen in de basis 17 1 14 7
+    Pontus Karlsson 1 78 doel 70 inzet 1364.19 1380 98.85 actief groei 0
+    Giovanni Bianco 4 78 doel 66 inzet 808.45 810 99.81 normal groei 0
+    Marko Kostić 11 79 doel 74 inzet 1380 1380 100.0 actief groei 0
+    Nico Graf 12 80 doel 71 inzet 1447.49 1470 98.47 actief groei 0
+    eigen Rubén Sánchez 22 74 minuten 508.98
+S1, één huur tussen clubs met speeldoel, ervaring volgende opening {('gehaald', 'positief'): 78, ('onder', 'negatief'): 7, ('gehaald', 'neutraal'): 1, ('onder', 'positief'): 3}
+vervolgdoelen, aparte toezeggingen bij lopende huur op de meetdag {'onder': 1}

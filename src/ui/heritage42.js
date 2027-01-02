@@ -57,7 +57,7 @@ const modUiHeritage42=(()=>{
  function year({rows,id,t,w},selected){
   if(!rows.length)return note('Na de eerste afsluiting staat hier per seizoen de eindstand, de ontwikkeling van de club en de jaarrekening.');
   const r=rows.find(x=>x.year===selected)||rows.at(-1),d=r.data;
-  const lines=R.archiveLines(r.h,id);
+  const lines=modUiCompetitionGuide.archiveLines49(w,r.h,id);
   const honours=Object.entries(r.h.winners||{}).filter(([,winner])=>winner===id).map(([name])=>name===t.country?'Beker '+name:name);
   if(r.rec?.place===1&&!r.rec.uncontested22&&!r.rec.withdrawn11)honours.unshift(r.rec.division===0?'Landskampioen':'Winnaar '+modWorldCompetitions.divName(r.rec.division));
   const places=Object.entries(d.site||{}).map(([k,[level,state]])=>line(F.buildings[k],level?'Niv. '+level+' · '+state+'%':'Afwezig')).join('');
@@ -116,7 +116,7 @@ const modUiHeritage42=(()=>{
   for(const r of rows)for(const pid of r.data.squad||[])get(pid,w.hall32?.names?.[pid]).years.add(r.year);
   function add(pid,name,l,school,role){
    const games=l?.years?.filter(a=>a[1]===id)||[];
-   const events=l?.events?.filter(e=>e[3]===id&&['Contract','Verlenging','Jeugdcontract','Terug na huur','Contract afgelopen','Faillissement'].includes(e[2]))||[];
+   const events=l?.events?.filter(e=>e[3]===id&&['Contract','Verlenging','Jeugdcontract','Terug na huur','Contract afgelopen','Contract ontbonden','Faillissement'].includes(e[2]))||[];
    if(!games.length&&!events.length&&!role&&school?.[0]!==id&&!pool.has(pid))return;
    const p=get(pid,name);
    p.name=name;p.home=school?.[0]===id?school[1]:null;p.role=role;
@@ -142,14 +142,14 @@ const modUiHeritage42=(()=>{
    '<div id="haPlayers"></div>'+note('Alleen officiële clubduels. De genoemde seizoenen bevatten een registratie, contract, overgang of speelbeurt. Ook opgeleide jongeren zonder profcontract staan in dit overzicht.')+btn('records26:'+esc(id),'Alle spelerrecords','tiny');
  }
  function playerRows(all,key,query,start=0){
-  const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-  const group=all.filter(p=>(key==='all'||(key==='then'?p.years.length&&!p.role:key==='school'?p.home:p.role===key))&&norm(p.name||p.id).includes(norm(query.trim())));
+  const norm=talent29.searchKey49,search=norm(query);
+  const group=all.filter(p=>(key==='all'||(key==='then'?p.years.length&&!p.role:key==='school'?p.home:p.role===key))&&norm(p.name||p.id).includes(search));
   const part=group.slice(start,start+12);
   return '<small aria-live="polite">'+(group.length?(start+1)+'–'+(start+part.length)+' van '+group.length:'Geen spelers gevonden')+'</small>'+
    part.map(p=>{
     const route=p.role==='now'?'Selectie':p.role==='loan'?'Uitgeleend':p.role==='school'?'In opleiding':p.years.length?'Oud-speler':'Uit de opleiding';
     const details=(p.home?'Jeugd S'+p.home+' · ':'')+p.years.map(y=>'S'+y).join(', ');
-    const html='<b>'+esc(p.name||p.id)+'</b><small>'+route+' · '+fmt(p.games)+' duels · '+fmt(p.goals)+' goals</small><small>'+esc(details.replace(/ · $/,''))+'</small>';
+    const html='<b>'+esc(p.name||p.id)+'</b><small>'+route+' · '+modUiShared.quantity(p.games,'duel')+' · '+modUiShared.quantity(p.goals,'goal')+'</small><small>'+esc(details.replace(/ · $/,''))+'</small>';
     return p.role==='school'?'<div class="haName">'+html+'</div>':btn('story20:'+esc(p.id),html,'haName');
    }).join('')+'<div class="haNext">'+(start?'<button data-ha-start="'+(start-12)+'">Vorige</button>':'')+(start+12<group.length?'<button data-ha-start="'+(start+12)+'">Volgende</button>':'')+'</div>';
  }
@@ -162,6 +162,7 @@ const modUiHeritage42=(()=>{
   return '<section id="ha42" data-ha-club="'+esc(t.id)+'">'+(clubs.length>1?'<label class="haSelect">Club<select id="haClub">'+options(clubs.map(c=>[c.id,c.name]),t.id)+'</select></label>':'')+
    '<div class="haHead" style="--ha-color:'+modUiPrestige.color(t)+'">'+crest(t)+'<div><small>'+esc([f?.place,t.country].filter(Boolean).join(' · '))+'</small><h3>'+esc(t.name)+'</h3><span>'+
    (f?'Opgericht in S'+fmt(f.year)+' · dag '+fmt(f.day):'Clubarchief')+(!context.live?' · opgeheven in S'+fmt(t.year):'')+'</span></div></div>'+
+   btn('clubpage:'+esc(t.id)+':identity','Clubprofiel en erelijst')+
    '<div class="haNav">'+Object.entries(views).map(([v,s])=>'<button data-ha="'+v+'" aria-pressed="'+(v==='home')+'">'+s+'</button>').join('')+
    '</div><div id="haView">'+home(context)+'</div></section>';
  }

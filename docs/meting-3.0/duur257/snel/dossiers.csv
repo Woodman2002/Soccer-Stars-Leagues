@@ -1,0 +1,9 @@
+﻿jaar;id;naam;herkomst;eerder;eerste;koper;rating;start;vertrek;duur;koper_gezien;eerdere_vrije_bieders;koper_verloor_vrij;afkoop;procent;som;teken_eerst;loon;saldo;teken_koper;speler;pakket_koper;later;saldo_met_aandeel
+3;p1u1lha4-4;Saman Jahanbakhsh;opleiding;Lyon;Lens;Coventry City;72;6;9;3;5;1;1;1;0;1784000;112000;6875.0;1665125.0;10000;128875.0;3266000.0;0;1665125.0
+4;pf67u9f-9;Morgan Wood;einde contract;Arsenal;Arsenal;Roma;89;10;14;4;14;0;0;1;0;26209000;405000;57500.0;25746500.0;127000;589500.0;34454625.0;0;25746500.0
+4;p1wp4u9e-3;Fernando Hernández;opleiding;Rayo Vallecano;Porto;Bologna;67;5;20;15;20;0;0;1;0;1039000;26000;16875.0;996125.0;5000;47875.0;1614000.0;0;996125.0
+7;pa3isda-3;Kieran Sinclair;einde contract;Marseille;Crystal Palace;Villarreal;87;9;26;17;17;0;0;0;10;45544000;432000;304000.0;44808000.0;158000;894000.0;57602000.0;9100;44817100.0
+8;p6cp79r-0;Nacho Iglesias;opleiding;Almería;Sassuolo;Marseille;65;4;22;18;22;1;0;1;0;1116000;28000;19229.17;1068770.83;10000;57229.17;1850800.0;0;1068770.83
+9;p11538s6-3;Fernando Delgado;opleiding;Mallorca;Granada;FC Utrecht;64;1;10;9;1;2;1;1;0;872000;17000;9333.33;845666.67;9000;35333.33;1567750.0;0;845666.67
+9;pfa3wed-0;David Navarro;opleiding;Real Betis;Vitória SC;Granada;68;1;12;11;11;0;0;1;0;1458000;59000;14333.33;1384666.67;16000;89333.33;2495666.67;0;1384666.67
+10;p1d7aauc-0;Mattéo André;ontbinding;La Louvière;Bastia;Hannover 96;53;139;164;25;6;0;0;1;0;69000;4000;6900.0;58100.0;2000;12900.0;229333.33;0;58100.0

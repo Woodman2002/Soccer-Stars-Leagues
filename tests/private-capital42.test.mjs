@@ -1,9 +1,10 @@
-import {oudeBeginstand} from './beginstand.mjs';
+import {voorDuurEnClubs49} from './clubstart49.mjs';
+import {oudeBeginstand,fondsenBeginstand} from './beginstand.mjs';
 // De oorspronkelijke dividendruimte is nodig voor de proef met €52.000 lokale herinleg. De nieuwe opening rekent ook een fractie af.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
-const {world_career:C,world_finance:F,world_deals:D,world_coach_finance:I,world_facilities:G,world_market:M}=await engine();
+const {data_clubs:K,world_career:C,world_finance:F,world_deals:D,world_coach_finance:I,world_facilities:G,world_market:M}=await engine();
 const sample=C.createWorld(null,123);
 const wallet=(w,t)=>w.owner21?.investors34?.[t.id]||0;
 const total=(w,t)=>F.round9(t.cash+wallet(w,t)+(w.owner21?.market42||0)+w.private21.cash);
@@ -46,7 +47,7 @@ test('Eigen middelen ontstaan pas na betaling. Dividend, marktfonds en kas sluit
  assert.equal(I.validate(saved),false);
 });
 test('Dividend bij lagere loonruimte laat de niet herbelegde €200 op naam van de aandeelhouders staan',()=>{
- const {w,t}=profitable(),sum=total(w,t),cash=t.cash;
+ const {w,t}=profitable(fondsenBeginstand()),sum=total(w,t),cash=t.cash;
  D.shareholderDay42(w,t);
  assert.equal(t.flows.dividend21,-63);
  assert.equal(t.cash,F.round9(cash-63));
@@ -60,9 +61,49 @@ test('Dividend bij lagere loonruimte laat de niet herbelegde €200 op naam van 
  assert.equal(total(w,t),sum);
  assert.ok(I.validate(JSON.parse(JSON.stringify(w))));
 });
+test('De huidige dividendruimte van € 17.692 begrenst de uitkering tot € 11.000',()=>{
+ const {w,t}=profitable(),sum=total(w,t),cash=t.cash;
+ const {prudent29,payroll,maintenance}=F.budgetForecast(w,t);
+ assert.equal(cash,3796.452);
+ assert.equal(F.round9(Math.min(cash,prudent29)-payroll/2-maintenance),17.692);
+ D.shareholderDay42(w,t);
+ assert.equal(t.flows.dividend21,-11);
+ assert.equal(t.cash,F.round9(cash-11));
+ assert.equal(wallet(w,t),4.4);
+ assert.equal(w.owner21.market42,6.6);
+ assert.equal(total(w,t),sum);
+ assert.ok(I.validate(JSON.parse(JSON.stringify(w))));
+});
+test('Lagere kas bij een nieuwe loopbaan houdt het dividend tegen ondanks dezelfde eerdere winst',()=>{
+ const {w,t}=profitable(voorDuurEnClubs49(C,F,K,null,123)),sum=total(w,t),cash=t.cash;
+ const room=()=>{
+  const {prudent29,payroll,maintenance}=F.budgetForecast(w,t);
+  assert.equal(F.dueNow42(w,t),0);
+  return Math.min(t.cash,prudent29)-payroll/2-maintenance;
+ };
+ assert.equal(F.round9(room()),-442.437);
+ D.shareholderDay42(w,t);
+ assert.ok(!t.flows.dividend21);
+ assert.equal(t.cash,cash);
+ assert.equal(wallet(w,t),0);
+ assert.equal(F.privateRoom42(w,t),0);
+ assert.equal(total(w,t),sum);
+ // Same current contracts and profit, now with extra retained cash.
+ // The existing payroll and maintenance still limit distributions.
+ t.cash=F.round9(cash+500);
+ const available=room();
+ assert.ok(available>2&&available<t.ledger.balance9.profit);
+ const payout=Math.floor(Math.floor(available)*.65+1e-8);
+ D.shareholderDay42(w,t);
+ assert.equal(t.flows.dividend21,-payout);
+ assert.equal(wallet(w,t),F.round9(payout*.4));
+ assert.equal(w.owner21.market42,F.round9(payout*.6));
+ assert.equal(total(w,t),F.round9(sum+500));
+ assert.ok(I.validate(JSON.parse(JSON.stringify(w))));
+});
 test('Geen dividend bij schuld, verlies, gebrek aan dekking of ledenbezit',()=>{
  for(const condition of [{debt20:1},{playerDue11:1},{owner20:'Ledenvereniging'},{ledger:{year:1,balance9:{profit:-1}}},{cash:1}]){
-  const {w,t}=profitable();
+  const {w,t}=profitable(fondsenBeginstand());
   Object.assign(t,condition);
   D.shareholderDay42(w,t);
   assert.equal(wallet(w,t),0);
@@ -70,10 +111,12 @@ test('Geen dividend bij schuld, verlies, gebrek aan dekking of ledenbezit',()=>{
  }
 });
 test('Een externe meerderheid kan acute achterstanden werkelijk betalen en haar inleg verliezen',()=>{
- const {w,t}=profitable();
+ const {w,t}=profitable(fondsenBeginstand());
  D.shareholderDay42(w,t);
  w.day=7;t.cash=-1;t.playerDue11=5;
  const initial=wallet(w,t),sum=total(w,t);
+ assert.equal(initial,25.2);
+ assert.equal(F.privateRoom42(w,t),6);
  assert.ok(F.bridge42(w,t));
  assert.equal(t.cash,0);assert.equal(t.playerDue11,0);
  assert.equal(t.flows.playerPaid11,5);assert.equal(t.flows.ownerCapital21,6);

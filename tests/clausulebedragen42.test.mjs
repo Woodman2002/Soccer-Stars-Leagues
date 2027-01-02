@@ -35,7 +35,16 @@ test('Individuele voorstellen volgen het dienstverband en de club. Een andere in
  assert.notEqual(short.dropPrice42,x.dropPrice42);
  const high=ask({...both,releasePrice28:90000,dropPrice42:74000});
  const low=ask({...both,releasePrice28:1000,dropPrice42:900});
- assert.ok(low.weekly<high.weekly);
+ // The player's private threshold moves even when both proposals
+ // still round to the same €500 step. Test one on either side as well.
+ assert.equal(p.name,'Jean Mbemba');
+ assert.deepEqual([low.weekly,high.weekly],[21.5,21.5]);
+ assert.deepEqual([low.minimum,high.minimum],[19.289,19.509]);
+ const second=own(1);
+ const a=second.ask({...both,releasePrice28:1000,dropPrice42:900});
+ const b=second.ask({...both,releasePrice28:90000,dropPrice42:74000});
+ assert.ok(a.minimum<b.minimum&&a.weekly<b.weekly);
+ assert.deepEqual([a.weekly,b.weekly],[12.2,12.9]);
  // A general buyout of 1000 already gives the same right after relegation.
  assert.equal(ask({...both,releasePrice28:1000,dropPrice42:1200}).weekly,ask({buyout:true,releasePrice28:1000}).weekly);
  assert.equal(ask({release:true,dropPrice42:10}).options20.buyout,0);

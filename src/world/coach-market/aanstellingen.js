@@ -52,7 +52,9 @@ function canApproach(w,t,now){
   if(w.finished||c.until<w.year||!Number.isSafeInteger(c.buy)||c.buy<0||modWorldCoachTalk.current(w,t.id))return false;
   if(c.start===w.year&&c.startDay34===w.day||t.coachAppointment?.year===w.year&&t.coachAppointment.day===w.day)return false;
  }else if(c.until!==w.year)return false;
- return !retiring25(w,b,b.age+Number(!w.finished))
+ // Searching the market is not a conversation with the coach. Only
+ // an announced departure rules out a start in the following season.
+ return now||b.retirementNotice49!==w.year
 }
 function recentlyLeft(w,t,b){
  const last=b.record22?.at(-1);
@@ -65,8 +67,8 @@ function interimBudget(w,t,q){
  const due=c?Math.max(0,d.accrual10(c.pay,portion)-(c.paidYear===w.year?c.paid||0:0)):0;
  const room=modWorldFinance.round9(t.cash-due-(t.playerDue11||0)-(t.salaryDue22||0));
  const limit=Math.min(t.cash*.10,valueFrom(q)*.065,room);
- function fits(pay,buy){
-  const price=buy+Math.round(pay*.04);
+ function fits(pay,buy,sign=Math.round(pay*.04)){
+  const price=buy+sign;
   return price<=limit&&modWorldFinance.round9(price+pay-d.accrual10(pay,portion))<=room
  }
  return {limit,fits}
@@ -81,7 +83,7 @@ function targetStyle(t){
 // A manager with a job weighs the gain over staying. A larger employer
 // can offer a sporting step, while a longer deal or more freedom can also
 // make a smaller project attractive. A buy-out alone never buys consent.
-function moveInterest(w,t,src,x,offer,traits,standing,target){
+function moveInterest(w,t,src,x,offer,traits,standing,target,info){
  const c=x.deal21;
  const step=(standing-modWorldJobs.prospectsLevel(w,src))*(.25+traits.ambition/160);
  const project=((t.academy||0)-(src.academy||0))*x.craft32.youth/230+
@@ -90,23 +92,58 @@ function moveInterest(w,t,src,x,offer,traits,standing,target){
  const loyalty=traits.loyalty*.09+hall32.affinity(w,x.id,src.id)-hall32.affinity(w,x.id,t.id);
  const conditions=(offer.years-(c.until-w.year+1))*traits.security/50+
   (offer.freedom-(c.freedom??1))*2+Math.log(offer.pay/Math.max(1,c.pay))*4;
+ if(info)info.comparison=[
+  [step,'Het sportieve perspectief bij mijn club weegt zwaar.'],
+  [project,'Ik hecht veel waarde aan de trainingsvelden en opleiding die ik hier heb.'],
+  [fit,'Ik kan mijn speelwijze bij mijn huidige club beter kwijt.'],
+  [conditions,'Ik ben beter af met mijn huidige contract en bevoegdheden.'],
+  [-loyalty,'Mijn band met mijn huidige club weegt zwaar.']
+ ];
  return step+project+fit+conditions-loyalty;
 }
-function acceptsOffer(w,t,x,contract,standing,target,src=null,terms=modWorldJobs.expectations(w,t,x)){
+function acceptsOffer(w,t,x,contract,standing,target,src=null,terms=modWorldJobs.expectations(w,t,x),info=null){
+ // This is the coach's own reply. A temporary role that ends with the
+ // current season remains possible even for somebody planning to stop.
+ if((contract.until??w.year+contract.years-1)>w.year&&retiring25(w,x,x.age+Number(!w.finished))){
+  if(info)info.reason='Ik wil na dit seizoen met pensioen.';
+  return false
+ }
  const individual=x.id||x.name;
  const skills=modCoreStrategy.staff20({manager:x.rating,boss20:x,formSeed:individual});
  const traits=modCoreStrategy.traits22(x,x.style),gap=terms.level-standing;
  const project=(t.facilities?.training||0)*.35+(t.academy||0)*skills.youth/230;
- let interest=12+project+hall32.affinity(w,x.id,t.id)-(src||x.source32?traits.loyalty*.13:0)-gap*(.78+traits.ambition/190)-13*Math.abs(x.style-target)+
-  2*t.support20/100+modWorldJobs.wageInterest(individual,traits,contract.pay,terms.pay)+(contract.years-2)*traits.security/50;
- if(src)interest=Math.min(interest,moveInterest(w,t,src,x,contract,traits,standing,target));
- if(x.origin22&&x.origin22!==t.country)interest+=5*((hash(individual+'buitenland')%100)/100-.7);
+ const club=hall32.affinity(w,x.id,t.id),loyalty=src||x.source32?traits.loyalty*.13:0;
+ const level=gap*(.78+traits.ambition/190),style=13*Math.abs(x.style-target);
+ const salary=modWorldJobs.wageInterest(individual,traits,contract.pay,terms.pay);
+ const duration=(contract.years-2)*traits.security/50;
+ let interest=12+project+club-loyalty-level-style+2*t.support20/100+salary+duration;
+ const current=src?moveInterest(w,t,src,x,contract,traits,standing,target,info):Infinity;
+ const abroad=x.origin22&&x.origin22!==t.country?5*((hash(individual+'buitenland')%100)/100-.7):0;
+ if(info){
+  // Report only a genuine adverse factor from the binding comparison.
+  const factors=current<interest?info.comparison:[
+   [club,'Onze eerdere samenwerking zit me dwars.'],
+   [-loyalty,'Ik ben gehecht aan mijn huidige club.'],
+   [-level,'Ik zoek een hoger sportief niveau.'],
+   [-style,'Mijn speelwijze sluit minder goed aan bij jullie plannen.'],
+   [salary,'Het salaris weegt voor mij zwaar.'],
+   [duration,'Ik wil meer zekerheid over de duur van mijn contract.']
+  ];
+  factors.push([abroad,'Een baan in het buitenland spreekt me minder aan.']);
+  const worst=factors.sort((a,b)=>a[0]-b[0])[0];
+  info.reason=worst[0]<0?worst[1]:'De voordelen van een overstap overtuigen me onvoldoende.';
+  delete info.comparison
+ }
+ interest=Math.min(interest,current)+abroad;
  const roll=random(hash([w.seed,w.year,individual,t.id,'interesse'].join('/')))();
  return roll<1/(1+Math.exp(-interest/3));
 }
-function acceptsMove(w,t,src,offer){
- if(t===src||!canApproach(w,src,true))return false;
- return acceptsOffer(w,t,{...src.boss20,rating:src.manager,style:src.style},offer,modWorldJobs.prospectsLevel(w,t),targetStyle(t),src)
+function acceptsMove(w,t,src,offer,info=null){
+ if(t===src||!canApproach(w,src,true)){
+  if(info)info.reason='Een overstap is nu niet mogelijk.';
+  return false
+ }
+ return acceptsOffer(w,t,{...src.boss20,rating:src.manager,style:src.style},offer,modWorldJobs.prospectsLevel(w,t),targetStyle(t),src,undefined,info)
 }
 // Both employers have already agreed the terms. Close the old appointment
 // before replacing it, so any final pay goes to the right person.
@@ -119,6 +156,7 @@ function takeCoach(w,t,src,now=true){
    modWorldDeals.post20(src,'coach21',buy);
    modWorldDeals.settleSalary22(w,src);
   }
+  modWorldEducation.detach(w,src,b,true);
   b.deal21.released=true;
   const r=b.record22?.at(-1);
   if(r?.year===w.year&&r.club===src.id){r.shared=true;r.end34=w.day}
@@ -179,9 +217,9 @@ function coachReview(w,t,place,expected,now=false){
   if(!x.craft32){craft32.identity(x,x.rating,x.style)}
   const style=x.style??.5;
   const contract=modWorldDeals.draftCoach21(w,t,start,x);
-  const upfront=Math.round(contract.pay*.04);
+  const upfront=modWorldCoachFinance.signing49(w,t,x,contract.pay,contract.until);
   const price=upfront+(x.buyout||0);
-  if(price>reserve||budget&&!budget.fits(contract.pay,x.buyout||0))continue;
+  if(price>reserve||budget&&!budget.fits(contract.pay,x.buyout||0,upfront))continue;
   const fit=modWorldJobs.suitability(w,t,x,style)-price/Math.max(1,reserve)*4;
   const track=w.hall32?.watch.find(v=>v.id===x.id&&v.c===t.id);
   affordable.push({...x,style,upfront,contract,fit:fit+(track?.stage||0)*board.skill*.45})
@@ -225,13 +263,19 @@ function coachReview(w,t,place,expected,now=false){
  }
  g.coaches=g.coaches.filter(x=>x.id!==best.id);
  t.boss20=moved||{craft32:best.craft32,values32:best.values32,learn32:best.learn32,book18:best.book18,record22:best.record22,reputation:best.reputation,origin22:best.origin22,id:best.id||'M'+t.id+'-'+w.year,name:best.name,age:best.age||36+Math.floor(rng()*19),jobs:best.jobs||[],wins:best.wins||0,cups:best.cups||0};
- t.boss20.year=start;t.boss20.earned21=modWorldFinance.round9(((moved||best).earned21||0)+best.upfront);
+ t.boss20.year=start;t.boss20.earned21=modWorldFinance.round9(((moved||best).earned21||0)+(now?best.upfront:0));
  const repertoire=modCoreFormations.layouts18(t.boss20);
  const familiar=repertoire.slice().sort((a,b)=>b.uses-a.uses)[0];
  if(familiar)t.formation=structuredClone(familiar.points);
  else delete t.formation;
  delete t.shapeName22;
  t.boss20.deal21=best.contract;
+ // The previous season has not closed yet. A future appointment
+ // reserves its fee now. Only direct appointments change hands today.
+ if(!now&&best.upfront){
+  best.contract.sign=best.upfront;
+  best.contract.arrival49=true
+ }
  if(now){
   modWorldCoachFinance.start(w,t,best.contract);
   modWorldPlayerDialogue.handover(w,t)
@@ -239,7 +283,8 @@ function coachReview(w,t,place,expected,now=false){
  modWorldDeals.news20(w,'Trainers',t.name+' stelt '+best.name+' aan na '+(retires?'het pensioen':old.caretaker21?'de interim-periode':dissatisfied?'het vertrek':'het ontslag')+' van '+(old?.name||'de trainer')+'.',t.id);
  const record={year:start,day:now?w.day:0,name:best.name,previous:t.manager,rating:best.rating,style:best.style,fee:best.upfront,reason:retires?'Pensioen':old.caretaker21?'Einde interim':dissatisfied?'Vertrek na het seizoen':'Resultaat onder verwachting'};
  if(best.source32)Object.assign(record,{id:best.id,from:best.source32,buyout:best.buyout});
- t.cash-=best.upfront;flow(t,'coach',best.upfront);t.manager=best.rating;t.style=best.style;t.coachAppointment=record;
+ if(now){t.cash-=best.upfront;flow(t,'coach',best.upfront)}
+ t.manager=best.rating;t.style=best.style;t.coachAppointment=record;
  t.coachingHistory??=[];t.coachingHistory.unshift(record);return record;
 }
 function interimSearch(w){

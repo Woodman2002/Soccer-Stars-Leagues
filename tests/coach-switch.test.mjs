@@ -6,7 +6,7 @@ globalThis.matchMedia=()=>({matches:false,addEventListener(){}});
 globalThis.document={addEventListener(){},documentElement:{classList:{toggle(){}}}};
 globalThis.location=new URL('https://localhost/');
 const {world_career:C,world_deals:D,world_jobs:J,world_coach_market:M,world_coach_record:R,
- world_coach_talk:T,world_finance:F,hall32:H}=await engine();
+ world_coach_talk:T,world_education:E,world_finance:F,hall32:H}=await engine();
 const {world_storage:S,world_jobs:browser}=await engine('ui/game.js','ui/desk.js');
 
 // Isolate a vacancy at a club on target. The candidate performed well at
@@ -152,4 +152,44 @@ test('Bij een geërfde achterstand weegt alleen het eigen werk sinds de aanstell
   assert.equal(!!job,fire);
   assert.equal(club.boss20.id===id,!fire);
  }
+});
+
+test('17-17 · De lesvervanger neemt bij een directe overstap over. Terugbetaling, salaris en afkoop sluiten elk één keer aan.',()=>{
+ const w=vacancy(),src=w.teams.c13,b=src.boss20,t=w.teams.c0,c=b.deal21;
+ const {round9:round}=F;
+ src.board20.finance=.95;
+ D.payroll21(w,D.portion11(w),src);
+ const q=E.offer(w,b.id,'tactics',50,true);
+ assert.ok(q.ok&&q.share&&q.leave&&q.bound);
+ assert.ok(E.enrol(w,q).ok);
+ const p=E.current(w,b.id)[0];
+ J.coachInterest(w);
+ w.day=p.due;E.day(w);E.closeDay(w);
+ const substitute=src.assistant40.id;
+ assert.equal(p.done,1);
+ w.day=70;follow(w);
+ const old=src.cash,buyer=t.cash,own=E.funds(w,b),portion=D.portion11(w);
+ const salary=D.dueSalary10(w,c,portion),interim=D.dueSalary10(w,t.boss20.deal21,portion);
+ const refund=E.repayment(w,p);
+ assert.ok(refund>0&&refund<p.clubPaid);
+ J.coachInterest(w);
+ const job=t.coachAppointment;
+ assert.equal(t.boss20.id,b.id);
+ assert.equal(src.boss20.id,substitute);
+ assert.equal(p.state,'paused');
+ assert.equal(p.repaid,refund);
+ assert.equal(p.refunds.length,1);
+ assert.equal(round(src.cash-old),round(c.buy-salary+refund));
+ assert.equal(round(buyer-t.cash),round(job.fee+c.buy+interim));
+ assert.equal(round(E.funds(w,t.boss20)-own),round(salary+job.fee-refund));
+ const saved=reload(w);
+ H.sync(saved);E.day(saved);E.closeDay(saved);
+ const jobs=saved.hall32.spells.filter(s=>s.id===b.id);
+ assert.deepEqual(jobs.map(x=>x.why),['Overstap',undefined]);
+ assert.equal(jobs[0].end,jobs[1].start);
+ assert.equal(saved.teams[src.id].cash,src.cash);
+ assert.equal(saved.teams[t.id].cash,t.cash);
+ assert.equal(E.current(saved,b.id)[0].refunds.length,1);
+ assert.equal(E.funds(saved,saved.teams[t.id].boss20),E.funds(w,t.boss20));
+ assert.ok(S.validWorld(saved));
 });

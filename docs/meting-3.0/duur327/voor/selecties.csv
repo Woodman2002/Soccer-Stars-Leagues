@@ -1,0 +1,19 @@
+jaar,id,club,begin,eigen,huur,totaal,volgend,partnerhuur,gemist
+1,c79,Augsburg,8,6,5,11,10,0,1
+1,c105,Real Betis,8,5,4,9,10,0,1
+1,c168,Carrarese,7,7,0,7,6,0,0
+1,c178,Brest,7,7,0,7,4,0,0
+2,c26,Vitesse,9,9,0,9,3,0,0
+2,c101,Preußen Münster,7,8,0,8,6,0,0
+2,c114,Osasuna,11,8,4,12,11,0,2
+2,c123,Las Palmas,9,9,4,13,12,0,1
+2,c125,Real Oviedo,8,8,0,8,6,0,0
+2,c141,Como,8,6,1,7,6,0,0
+2,c164,Juve Stabia,7,7,0,7,3,0,0
+2,c165,Spezia,9,8,0,8,4,0,0
+2,c171,Marseille,11,4,4,8,12,0,0
+2,c194,Bordeaux,9,9,0,9,5,0,0
+2,c227,Lierse,9,9,0,9,6,0,0
+2,c232,Heist,7,7,0,7,6,0,0
+2,c246,Moreirense,7,7,0,7,5,0,0
+2,c256,Torreense,9,9,0,9,4,0,0

@@ -33,16 +33,19 @@ def check(p):
         for width,height in [(390,844),(320,568),(412,915),(844,390)]:
             p.set_viewport_size(dict(width=width,height=height))
             skip=p.locator('#skip17')
+            height_skip=skip.bounding_box()['height']
             skip.tap()
             target=p.locator(field)
-            print(kind,width,'sprong',skip.bounding_box()['height'],'veld',target.bounding_box(),flush=True)
+            print(kind,width,'sprong',height_skip,'veld',target.bounding_box(),flush=True)
             expect(target).to_be_in_viewport(ratio=1)
             assert target.evaluate("""e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+4))}""")
-            assert skip.bounding_box()['height']>=44
+            assert height_skip>=44
             assert target.bounding_box()['height']>=44
             assert target.evaluate("e=>e.closest('label')===document.activeElement")
             p.keyboard.press('Tab')
             expect(target).to_be_focused()
+            p.locator('.bidBack49 button').tap()
+            expect(skip).to_be_visible()
         click(p,'close')
     click(p,'tab:Menu')
     click(p,'go15:Selectie:')

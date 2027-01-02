@@ -4,7 +4,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
 
-const {world_career:C,world_market:M,world_deals:D,world_abroad:B,world_finance:F}=await engine();
+const {world_career:C,world_prices:P,world_market:M,world_deals:D,world_abroad:B,world_finance:F}=await engine();
 globalThis.window??={addEventListener(){}};
 globalThis.matchMedia??=()=>({matches:false,addEventListener(){}});
 globalThis.document??={addEventListener(){},documentElement:{classList:{toggle(){}}}};
@@ -82,23 +82,29 @@ test('Slotdag · een bewuste keuze om te wachten wordt geen automatische verleng
  assert.equal(w.closingReview42,undefined);
 });
 
-function lastTransfer42(manual,id,pid,fee,role,weekly){
+function lastTransfer42(manual,id,pid,role,weekly,short=false){
  const w=structuredClone(sample),buyer=w.teams.c35,seller=w.teams[id];
  const p=seller.roster.find(a=>a.id===pid);
  w.day=171;
  if(!manual)w.unemployed20={year:w.year};
  w.follow28={[pid]:{c20:172,c21:172,c22:172,c23:172,c24:172}};
  const deal=D.negotiate20(w,buyer,p,D.proposal(w,buyer,p,seller,3,role),{});
+ // The office uses the price available on the bidding day. Keep the
+ // salary, decision date and role fixed across the two desks.
+ const fee=short?615:P.askingPrice(w,seller,p,0,buyer);
+ assert.ok(Number.isSafeInteger(fee)&&fee>0);
  if(manual)assert.ok(M.offer(w,id,pid,fee,3,0,role,weekly));
  else assert.ok(M.hold28(w,buyer,{seller,p,fee,deal:{...deal,weekly}},true));
  assert.equal((manual?w.offers[0]:w.tenders28[0]).due,172);
  w.day=172;
- assert.ok(manual?M.strongest14(w,p):M.live28(w,p));
+ const minimum=P.acceptance28(w,seller,p,buyer,{}).min;
+ assert.equal(fee<minimum,short);
+ assert.equal(!!(manual?M.strongest14(w,p):M.live28(w,p)),!short);
  return {w,buyer,seller,p};
 }
 
 test('Slotdag · twee gelijke kooproutes zonder contractwijziging of dubbele premie vóór de verkoop',()=>{
- for(const offer of [['c5','prisvfl-5',615,0,1.307],['c6','pa7odpg-5',703,2,1.915]]){
+ for(const offer of [['c5','prisvfl-5',0,1.307],['c6','pa7odpg-5',2,1.915]]){
   const results=[];
   for(const manual of [true,false]){
    const {w,buyer,seller,p}=lastTransfer42(manual,...offer);
@@ -118,7 +124,7 @@ test('Slotdag · twee gelijke kooproutes zonder contractwijziging of dubbele pre
 
 test('Slotdag · een weggevallen koopvoorstel kan ook zonder voorcontract tot verlenging leiden',()=>{
  for(const manual of [true,false]){
-  const {w,buyer,seller,p}=lastTransfer42(manual,'c5','prisvfl-5',615,0,1.307);
+  const {w,buyer,seller,p}=lastTransfer42(manual,'c5','prisvfl-5',0,1.307);
   M.finalReview42(w,seller);assert.equal(p.contract,1);
   buyer.cash=0;
   if(manual)M.settleOffers(w);else M.resolve28(w,true);
@@ -133,7 +139,7 @@ test('Slotdag · alleen een uitvoerbaar internationaal bod stelt een eigen bespr
   const w=structuredClone(sample),seller=w.teams.c0,buyer=B.employer42(w,'extESP');
   const p=seller.roster.find(a=>a.id==='pzugq1k-7');
   w.day=171;
-  const bid={weekly:5.776,sign:12,role:2,years:3,fee:3969};
+  const bid={weekly:5.776,sign:12,role:2,years:3,fee:P.askingPrice(w,seller,p,0,buyer)};
   const offer=B.submit42(w,buyer,seller,p,bid);
   assert.ok(!offer.reason,offer.reason);
   assert.equal(w.crossBids42[0].due,172);
@@ -149,4 +155,34 @@ test('Slotdag · alleen een uitvoerbaar internationaal bod stelt een eigen bespr
   assert.equal(seller.roster.includes(p),withdraw);
   assert.ok(p.contract>1);
  }
+});
+
+test('Slotdag · een te laag bod op aflopend recht blokkeert de eigen bespreking niet',()=>{
+ for(const manual of [true,false]){
+  const {w,buyer,seller,p}=lastTransfer42(manual,'c5','prisvfl-5',0,1.307,true);
+  const balance=buyer.cash;
+  assert.equal(!!M.activeSale42(w,seller,p),false);
+  M.finalReview42(w,seller);
+  assert.ok(p.contract>1);
+  if(manual)M.settleOffers(w);else M.resolve28(w,true);
+  M.resolvePre42(w);
+  assert.ok(seller.roster.includes(p)&&!buyer.roster.includes(p));
+  assert.equal(buyer.cash,balance);
+ }
+});
+
+test('Slotdag · ontoereikende buitenlandse vergoeding is geen concurrerend bod',()=>{
+ const w=structuredClone(sample),seller=w.teams.c0,buyer=B.employer42(w,'extESP');
+ const p=seller.roster.find(a=>a.id==='pzugq1k-7');
+ w.day=171;
+ const bid={weekly:5.776,sign:12,role:2,years:3,fee:3969};
+ assert.ok(P.acceptance28(w,seller,p,buyer,{}).min>bid.fee);
+ const before=buyer.cash;
+ assert.match(B.submit42(w,buyer,seller,p,bid).reason,/hogere vergoeding/);
+ assert.equal(w.crossBids42?.length||0,0);
+ w.day=172;
+ assert.ok(!M.activeSale42(w,seller,p));
+ M.finalReview42(w,seller);
+ assert.ok(p.contract>1&&seller.roster.includes(p));
+ assert.equal(buyer.cash,before);
 });

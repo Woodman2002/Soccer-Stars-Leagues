@@ -1,13 +1,13 @@
 const euros17=n=>Math.max(1,Math.round(n*1000))/1000;
 const rank17=(t,p)=>1+t.roster.filter(x=>x!==p&&(overall(x)>overall(p)||overall(x)===overall(p)&&x.id<p.id)).length;
-function fitRole(t,p){
+function fitRole(t,p,players=t.roster){
  // Competition for minutes is continuous. Tied players see equivalent
  // opportunities, with no quota of stars, starters or backup players.
  const here=p.mood17?.club===t.id;
  const rating=overall(p),form=here?(p.life20?.form||0):0;
  let competition=0;
- for(const x of t.roster)if(x!==p)competition+=bound20(.5+(overall(x)-rating-form*.55)/6);
- const demand=competition-(here&&p.mood17.recent.length?(rate17(p)-.5)*.8:0);
+ for(const x of players)if(x!==p)competition+=bound20(.5+(overall(x)-rating-form*.55)/6);
+ const demand=competition-(here&&p.mood17.recent?.length?(rate17(p)-.5)*.8:0);
  if(demand<.8&&rating>=(t.prestige??rating))return 7;
  if(demand<1.8)return 6;
  if(demand<3.6)return 5;
@@ -23,7 +23,7 @@ function initialWage12(t,p,role=fitRole(t,p),elapsed=0){
  const seniority=Math.tanh((p.age-23)/5);
  const ageAtSigning=p.age-elapsed,security=elapsed*(.5-trait17(p,'zeker'));
  const background=(ageAtSigning<21?-.046:ageAtSigning>29?.026:0)*elapsed;
- return euros17(base17(p)*Math.exp(.035*seniority+.023*(role-4)+background+
+ return modCorePlayers.weeklyOffer49(base17(p)*Math.exp(.035*seniority+.023*(role-4)+background+
   .26*(trait17(p,'loon')-.5)+.028*security));
 }
 function init17(w,legacy=false,history=null){
@@ -48,7 +48,7 @@ function init17(w,legacy=false,history=null){
  if(!w.market17){
   w.market17=1;
   for(const o of w.offers){
-   const a=w.teams[o.owner],p=(a?.roster||w.free).find(x=>x.id===o.id);
+   const a=w.teams[o.owner],p=modWorldMarket.registeredPlayer(w,o.owner,o.id);
    if(p){o.week17=euros17(base17(p)*(o.premium||1));o.role17=fitRole(w.teams[w.club],p)}
   }
  }
@@ -70,7 +70,7 @@ function track17(w,t,p,fraction,minutes,started=false,injuredInMatch=false){
  m.minutes=addMinutes21(m.minutes,played);m.eligible++;
  m.recent.push(fraction);
  if(m.recent.length>10)m.recent.shift();
- if(w.globe20)relations21.update(w,t,p,fraction,{minutes:played,started,injured:injuredInMatch});
+ if(w.globe20)relations21.update(w,t,p,fraction,{minutes:played,available:minutes,started,injured:injuredInMatch});
  const prev=m.state,rate=rate17(p),target=target17[m.role];
  const u=persona20(p),deficit=target-rate,patience=bound20(u.patience*.6+u.resilience*.25+staff20(t).social*.002-u.minutes*.08);
  if((!m.promise20||m.promise20.kind)&&m.recent.length<(m.role===0?8:4))return;
@@ -84,7 +84,7 @@ function track17(w,t,p,fraction,minutes,started=false,injuredInMatch=false){
    const kept=a.total>=Math.max(1,3*target*.85);
    if(kept){m.run=0;m.state=0;if(!m.departure42)delete m.request}else{m.state=3;m.run=12;departure42(w,t,p,'Gemiste speeltijdafspraak');m.request='Transfer'}
    if(p.life20)p.life20.trust=bound20(p.life20.trust+(kept?9:-18),0,100);
-   if(controls42(w,t))modWorldMarket.note(w,p.name+(kept?' is tevreden met zijn minuten.':' vindt dat je de afspraak hebt geschonden en wil vertrekken.'));
+   if(controls42(w,t))modWorldMarket.note(w,p.name+(kept?' is tevreden met zijn minuten.':' vindt dat je de afspraak hebt geschonden en wil vertrekken.'),t.id);
    delete m.promise20;m.spoken20=w.year;if(!kept){w.requests17=(w.requests17||0)+1;if(controls42(w,t))w.alert16=true}return
   }
  }
@@ -112,7 +112,7 @@ function track17(w,t,p,fraction,minutes,started=false,injuredInMatch=false){
    if(!m.sport41&&!p.loan)departure42(w,t,p,thin?'Te weinig minuten':'Onvrede over de samenwerking');
    else if(p.loan)m.request='Transfer';
   }else if(m.departure42?.status!=='open')delete m.request;
-  if(m.recent.length>=8&&m.role<5&&rate>target+.26&&p.life20.form>.5&&!m.raise){m.raise=true;if(controls42(w,t))modWorldMarket.note(w,p.name+' wil bij zijn volgende contract een grotere rol.')}
+  if(m.recent.length>=8&&m.role<5&&rate>target+.26&&p.life20.form>.5&&!m.raise){m.raise=true;if(controls42(w,t))modWorldMarket.note(w,p.name+' wil bij zijn volgende contract een grotere rol.',t.id)}
  }
  if(prev===m.state)return;
  if(m.state===3&&m.request)w.requests17=(w.requests17||0)+1;
@@ -122,7 +122,7 @@ function track17(w,t,p,fraction,minutes,started=false,injuredInMatch=false){
   [m.request?'voelt zich beter, maar houdt zijn verzoek aan.':'is weer tevreden.', thin?'vraagt om meer speeltijd.':'wil zijn situatie bespreken.', thin?'is ontevreden over zijn rol.':'is ontevreden over zijn situatie.'][m.state];
  const why=thin||!m.state?roles17[m.role]+' · '+Math.round(rate*100)+'% gespeeld, '+Math.round(target*100)+'% als richtpunt.':
   relations21.summary(w,t,p).reasons.find(x=>x.startsWith('− ')&&x!=='− '+states17[m.state])?.slice(2)||'Bespreek zijn verwachtingen.';
- modWorldMarket.note(w,p.name+' '+text+' '+why);
+ modWorldMarket.note(w,p.name+' '+text+' '+why,t.id);
  w.news[0].player17=p.id;if(m.state>0&&!p.rel21?.ask)relations21.request(w,t,p,m.state===3?(m.request==='Verhuur'?'loan':'sale'):thin?'minutes':p.rel21?.rival?'conflict':p.contract===1?'extend':'role');if(m.state>=2)w.alert16=true;
 }
 function playTime(w,t,played,s,appeared){

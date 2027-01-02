@@ -1,4 +1,5 @@
 import {oudeBeginstand} from './beginstand.mjs';
+import {voorClubwissels49} from './clubstart49.mjs';
 // H5 herhaalt het oude concrete gesprek met de toenmalige concurrentie om speelminuten.
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
@@ -14,7 +15,7 @@ globalThis.location=new URL('https://localhost/');
 const {world_storage:S}=await engine('ui/game.js','ui/month.js');
 const {world_career:C,world_deals:D,world_abroad:B,world_international:I,world_competitions:K,
  world_recruitment:R,world_international_duty:N,world_market:M,world_loans:L,world_training:H,
- world_birthdays:Birth,core_players:P,talent29:T}=await engine();
+ world_birthdays:Birth,core_players:P,talent29:T,data_clubs:Clubs}=await engine();
 const sample=C.createWorld('c0',23901),world=()=>structuredClone(sample);
 const save=async w=>(await S.readBackupFile(await S.backupFile({format:'ssl-backup-1',w}))).w;
 const profession=w=>B.schools42(w).flatMap(t=>t.roster.filter(p=>!p.young42).map(p=>[p,t]));
@@ -119,6 +120,14 @@ for(const version of ['2.46.1','actueel'])test('H5 '+version+' · Een eerdere on
  assert.equal(T.blocked(w,target,source,p,q),'');
  const stranger=desks.find(t=>!visible.has(t.id));
  assert.match(T.blocked(w,stranger,source,p,T.ask(w,stranger,source,p)),/ontdekt/);
+ // De salarisschaal hangt af van de waarneming per club. Bepaal de twee
+ // voorstellen los van de uitnodiging en vóór de eerste onderhandeling.
+ const expected=version==='actueel'?['c38','extPOL'].map(id=>{
+  const t=desks.find(x=>x.id===id),d=R.view14(w,t);
+  const proposal=T.approach42(w,t,source,p,t.outside42?{...d,wageRoom:B.room42(w,t)/52}:d);
+  assert.ok(proposal?.q.weekly>0);assert.equal(proposal.q.years,3);
+  return [id,proposal.q.weekly,proposal.q.years];
+ }):[];
  const bids=[],request=T.offer;
  T.offer=(world,t,origin,player,...args)=>{
   if(player===p){bids.push([t.id,...args.slice(0,2)]);assert.ok(visible.has(t.id))}
@@ -127,11 +136,20 @@ for(const version of ['2.46.1','actueel'])test('H5 '+version+' · Een eerdere on
  try{T.review(w);T.review(w)}finally{T.offer=request}
  assert.ok(bids.length);
  if(version==='actueel'){
-  assert.deepEqual(bids,[['c38',64.665,3],['extPOL',70.219,3]]);
+  assert.deepEqual(bids,expected);
+  assert.deepEqual(p.race29.offers.map(o=>[o.club,o.weekly,o.years]),expected);
   assert.equal(p.race29.due,172);assert.ok(T.list(w,source).includes(p));
+  assert.equal(p.school29[4],undefined);
   // Alleen de beslisdag van de twee concrete biedingen, zonder verdere kalenderverwerking.
-  w.day=p.race29.due;T.conclude(w,source,p);
-  assert.equal(p.week17,64.665);assert.equal(p.race29,undefined);
+  w.day=p.race29.due;
+  const before=w.youth;
+  assert.equal(T.conclude(w,source,p),true);
+  assert.equal(T.conclude(w,source,p),false);assert.equal(w.youth,before+1);
+  assert.equal(p.week17,expected[0][1]);
+  // Bij ondertekening op dag 172 loopt eerst het huidige seizoen af.
+  assert.equal(p.contract-1,expected[0][2]);
+  assert.equal(p.race29,undefined);
+  assert.equal(desks.flatMap(t=>t.roster).filter(x=>x.id===p.id).length,1);
  }
  const signed=version==='actueel'?w.teams.c38:target;
  assert.equal(p.school29[4],signed.id);
@@ -406,11 +424,19 @@ test('H12 Zelfde leeftijd, rating, inzet en begeleiding bij vier specialismen en
  console.log('Specialisten, volgorde kracht, precisie, massa en conditie',JSON.stringify({n:ids.length,means,high}));
 });
 
-for(const [version,count] of [['2.46.1',2448],['actueel',2397]])test('H13 '+version+' · Eerste vijf, bank, leeftijden, contract en geschat verleden blijven per identiteit na import',async()=>{
- const w=version==='actueel'?world():oudeBeginstand(23901);
+for(const [version,count] of [['2.46.1',2448],['voor clubwissels',2397],['actueel',2399]])test('H13 '+version+' · Eerste vijf, bank, leeftijden, contract en geschat verleden blijven per identiteit na import',async()=>{
+ const w=version==='actueel'?world():version==='voor clubwissels'?voorClubwissels49(C,Clubs):oudeBeginstand(23901);
+ assert.equal(Object.keys(w.teams).length,272);
+ if(version==='voor clubwissels'){
+  const replaced=['c66','c67','c133'];
+  assert.deepEqual(replaced.map(id=>w.teams[id].roster.length),[8,8,9]);
+  assert.deepEqual(['c900066','c900067','c900133'].map(id=>sample.teams[id].roster.length),[7,10,10]);
+  for(const [id,t] of Object.entries(w.teams))if(!replaced.includes(id))assert.equal(sample.teams[id].roster.length,t.roster.length,id);
+ }
  const rows=v=>Object.values(v.teams).flatMap(t=>t.roster.slice().sort((a,b)=>P.overall(b)-P.overall(a)||a.id.localeCompare(b.id,'en'))
   .map((p,i)=>[t.id,i<5,p.id,p.age,p.contract,p.exposure42,P.overall(p)]));
  const original=rows(w);
+ assert.equal(new Set(original.map(row=>row[2])).size,count);
  const old=w.teams.c0.roster[0];delete old.exposure42;
  const saved=await save(w);D.init17(saved);D.init20(saved);
  assert.equal(saved.teams.c0.roster[0].exposure42,undefined);assert.deepEqual(rows(saved),rows(w));
@@ -422,4 +448,30 @@ for(const [version,count] of [['2.46.1',2448],['actueel',2397]])test('H13 '+vers
  });
  assert.equal(original.length,count);assert.ok(groups.every(g=>g.terms.every(n=>n>0)));
  console.log('Basis en bank',JSON.stringify(groups));
+});
+
+test('H-P12 · vrije speler van een externe werkgever tekent bij een competitieteam met behoud van oproep',async()=>{
+ let w=world(),s=team(w,'extBRA'),t=w.teams.c1,p=s.roster.find(a=>!a.young42);
+ const id=p.id,nat=call(w,p),prior=t.cash,abroad=s.cash;
+ release(w,s,p);w.day=26;
+ assert.equal(p.prior20.club,s.id);
+ const deal=B.contract42(w,t,null,p,3);
+ assert.ok(deal.willing);
+ assert.ok(M.hold28(w,t,{seller:null,p,fee:0,deal},true));
+ w=await save(w);t=w.teams.c1;
+ const offer=w.tenders28.find(a=>a.id===id);
+ assert.equal(offer.owner,'free');assert.equal(offer.fee,0);
+ w.day=offer.due;
+ t.cash=0;assert.equal(M.tender28(w,offer),undefined);
+ t.cash=prior;assert.ok(M.tender28(w,offer));
+ M.resolve28(w,true);
+ w=await save(w);M.resolve28(w,true);t=w.teams.c1;
+ const rows=t.roster.filter(a=>a.id===id);assert.equal(rows.length,1);
+ assert.ok(!w.free.some(a=>a.id===id));
+ assert.equal(team(w,'extBRA').cash,abroad);
+ assert.equal(t.cash,+(prior-deal.fee).toFixed(3));
+ assert.equal(rows[0].week17,deal.weekly);
+ assert.equal(I.callups(w)[nat].roster[0],rows[0]);
+ assert.equal(w.hall32.buys[t.id+'|'+id].signing,deal.fee);
+ console.log('Vrij naar de competitie',JSON.stringify({id,club:t.id,weekly:deal.weekly,signing:deal.fee,nat}));
 });

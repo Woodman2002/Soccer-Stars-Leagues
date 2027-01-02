@@ -44,11 +44,11 @@ writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
         expect(p.locator('#apply22')).to_have_count(0)
         expect(p.locator('#once17')).to_be_visible()
         p.locator('#order44').tap()
+        p.locator('#display345').select_option('fit')
         expect(p.locator('#starter22')).to_contain_text('100%')
-        p.locator('#subs22 summary').tap()
-        p.locator('#reserves22 [data-assignment]').first.tap()
-        p.locator('.layouts31 summary').tap()
-        p.locator('#choices22 [data-layout="Breed"]').tap()
+        p.locator('#reserves22 .switch345').first.tap()
+        p.locator('#examples345 > summary').tap()
+        p.locator('#presets345 [data-layout="Breed"]').tap()
         if p.locator('#yes22').is_visible():
             p.locator('#yes22').tap()
         expect(p.locator('#current31')).to_contain_text('Breed')
@@ -56,7 +56,7 @@ writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
         if shots:
             p.locator('#sheet').evaluate('e=>e.scrollTop=0')
             p.screenshot(path=shots/('bondscoach-'+job+'.png'))
-        names=p.locator('#starter22 button span').evaluate_all("a=>a.map(e=>e.firstChild.textContent)")
+        names=p.locator('#starter22 button span').evaluate_all("a=>a.map(e=>e.title)")
         p.locator('#once17').tap()
         expect(p.locator('#sheet')).to_contain_text('Alleen dit duel · Breed')
         for name in names:

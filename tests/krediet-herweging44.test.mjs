@@ -99,21 +99,27 @@ function seller(cash){
  return {w,t,s,p};
 }
 test('Krediet bij herbeoordeling 4. Een haalbare tegenvraag voor Rodrigo Nascimento kan tot koop leiden',()=>{
- for(const cash of [-.001,0,.001,100]){
+ // Keep the old star contract alongside the new starting role. The
+ // lower promise changes the requested package, not the seller's price.
+ for(const role of [undefined,7])for(const cash of [-.001,0,.001,100]){
   const {w,t,s,p}=seller(cash);
   const price=V.acceptance28(w,s,p,t,{});
-  const deal=D.negotiate20(w,t,p,D.proposal(w,t,p,s,3),{});
+  const deal=D.negotiate20(w,t,p,D.proposal(w,t,p,s,3,role),{});
   const x={buyer:t.id,id:p.id,owner:s.id,year:w.year,fee:price.ask,deal,due:w.day,until:w.day};
   assert.ok(M.tender28(w,x));
-  assert.equal(price.ask,431);assert.equal(deal.fee,2);
+  assert.equal(D.potential12(w,s,p).estimate,58);
+  assert.deepEqual([price.min,price.ask],[425,434]);
+  assert.equal(deal.role,role??5);
+  assert.equal(deal.weekly,role===7?1.175:1.225);
+  assert.equal(deal.fee,role===7?2:3);
   x.fee=price.min-1;
-  assert.equal(x.fee,421);
+  assert.equal(x.fee,424);
   const limit=V.buyerLimit28(w,t,p);
   w.tenders28=[x];
   M.resolve28(w,true);
   console.log('koop',p.name,cash,limit,x.fee,t.cash);
   assert.equal(x.fee,price.ask);
-  assert.equal(t.cash,F.round9(cash-433));
+  assert.equal(t.cash,F.round9(cash-price.ask-deal.fee));
   assert.ok(t.roster.includes(p)&&!s.roster.includes(p));
  }
 });

@@ -115,7 +115,7 @@ test('Gratis 75 naast een eigen 52 – tijdelijke winst, verloren ontwikkeling e
  const w=C.createWorld('c0',123),{c0:t,c1:s}=w.teams,p=s.roster.at(-1);
  const set=(x,v)=>Object.assign(x,{power:v,aim:v,mass:v,stamina:v,fit:100,contract:3,injuredUntil:0,suspended20:0,week17:1});
  t.roster=t.roster.slice(0,6);
- for(const q of t.roster){set(q,52);q.potential=80;q.age=20;q.mood17.role=7}
+ for(const q of t.roster){set(q,52);q.development=[{before:48,after:52,minutes:500}];q.age=20;q.mood17.role=7}
  t.board20.youth=.9;t.board20.patience=.8;
  const review=level=>{
   const report=set(R.report9(w,t,p),level);report.potential=79;
@@ -131,7 +131,7 @@ test('Gratis 75 naast een eigen 52 – tijdelijke winst, verloren ontwikkeling e
  t.search28={[alternative.id]:['free',28]};
  const competing=review(75);
  assert.ok(competing.continuity>0&&competing.score<at75.score);
- for(const q of t.roster){q.potential=52;q.age=33;q.mood17.role=0}
+ for(const q of t.roster){q.development=[{before:52,after:52,minutes:500}];q.age=33;q.mood17.role=0}
  const senior=review(75);
  assert.ok(senior.opportunity<competing.opportunity&&senior.score>competing.score);
 });

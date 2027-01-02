@@ -1,0 +1,13 @@
+/* One independent colour scale for a displayed rating, never a club colour.
+   Both plain text on the dark surface and numbers on badges use these tokens. */
+.ssl-rating346{
+ --ssl-rating:#c6d3e2;
+ --ssl-rating-ink:#051522;
+ font-variant-numeric:tabular-nums;
+ white-space:nowrap;
+}
+.ssl-coral346{--ssl-rating:#ff988a}
+.ssl-orange346{--ssl-rating:#ffb36b}
+.ssl-gold346{--ssl-rating:#ffdb58}
+.ssl-green346{--ssl-rating:#74df86}
+.ssl-mint346{--ssl-rating:#5be6c7}

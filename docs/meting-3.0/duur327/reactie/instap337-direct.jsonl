@@ -1,0 +1,12 @@
+{"year":5,"club":"FC Volendam","source":"PEC Zwolle","player":"Martim Mendes","branch":"day","ready":2,"search":[{"seen":241,"selected":false,"bids":[]}],"before":2,"entered":false,"after":2,"signed":false}
+{"year":5,"club":"FC Volendam","source":"PEC Zwolle","player":"Martim Mendes","branch":"none","ready":2,"signed":false,"eligible":false,"entered":false}
+{"year":5,"club":"FC Volendam","source":"PEC Zwolle","player":"Martim Mendes","branch":"ai","ready":2,"listed":false,"known":false,"bids":[],"signed":false,"eligible":false,"entered":false}
+{"year":5,"club":"FC Volendam","source":"PEC Zwolle","player":"Martim Mendes","branch":"partner","ready":2,"tip":"Martim Mendes","listed":false,"known":false,"bids":[],"signed":false,"eligible":false,"entered":false}
+{"year":5,"club":"FC Volendam","source":"PEC Zwolle","player":"Martim Mendes","branch":"owner","ready":2,"request":false,"signed":false,"eligible":false,"entered":false}
+{"year":5,"club":"FC Volendam","source":"PEC Zwolle","player":"Martim Mendes","branch":"owner83","ready":2,"request":false,"signed":false,"eligible":false,"entered":false}
+{"year":8,"club":"Fortuna Sittard","source":"Heist","player":"Vincent Bissouma","branch":"day","ready":4,"search":[{"seen":224,"selected":true,"bids":[]}],"before":4,"entered":false,"after":4,"signed":false}
+{"year":8,"club":"Fortuna Sittard","source":"Heist","player":"Vincent Bissouma","branch":"none","ready":4,"signed":false,"eligible":false,"entered":false}
+{"year":8,"club":"Fortuna Sittard","source":"Heist","player":"Vincent Bissouma","branch":"ai","ready":4,"listed":true,"known":false,"bids":[["Vincent Bissouma",0,0,72]],"signed":true,"goal":72,"cost":[0,0],"eligible":true,"entered":true}
+{"year":8,"club":"Fortuna Sittard","source":"Heist","player":"Vincent Bissouma","branch":"partner","ready":4,"tip":"Vincent Bissouma","listed":true,"known":false,"bids":[["Vincent Bissouma",0,0,72]],"signed":true,"goal":72,"cost":[0,0],"eligible":true,"entered":true}
+{"year":8,"club":"Fortuna Sittard","source":"Heist","player":"Vincent Bissouma","branch":"owner","ready":4,"request":true,"signed":true,"goal":0,"cost":[0,0],"eligible":true,"entered":true}
+{"year":8,"club":"Fortuna Sittard","source":"Heist","player":"Vincent Bissouma","branch":"owner83","ready":4,"request":true,"signed":true,"goal":83,"cost":[0,0],"eligible":true,"entered":true}

@@ -1,0 +1,2 @@
+SSL 3.0 · Mobiele interface en bediening
+152 van de 164 interfacepunten zijn getoetst. De controle van alle detailroutes en de proeven op een echte telefoon en iPad staan nog open. De 2.118 eerdere punten en de onderzoekstand op dag 153 zijn behouden.

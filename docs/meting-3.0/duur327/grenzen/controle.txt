@@ -1,0 +1,82 @@
+{
+  quotes: 79,
+  cash: 2839.789,
+  due: 750,
+  arrivals: [
+    [ 'pwnc13l-0', 19.4, undefined, undefined, undefined ],
+    [ 'pwmeeum-8', 0.85, 0.75, 26, 532 ],
+    [ 'p1focov5-5', 0.125, 1, 0, undefined ],
+    [ 'p2vrs78-8', 0.13, 1, 3, undefined ],
+    [ 'p1sb3lhy-6', 0.19, 1, 5, undefined ]
+  ]
+}
+[
+  [
+    'Tunde Nwosu',
+    0.4356334974741233,
+    0.2879452065684085,
+    true,
+    false,
+    false
+  ],
+  [
+    'Tajon Campbell',
+    0.9511793301247072,
+    0.554605882327086,
+    false,
+    true,
+    false
+  ],
+  [ 'Rodrigo Gómez', 1, 0.9108263320863788, false, true, true ]
+]
+{
+  before: [ 71.125, 60.75, 54.875, 47.75, 44.5 ],
+  after: [ 51.97884875970237, 60.75, 54.875, 47.75, 56.01902452589346 ],
+  rights: [ 468908, 308107, 281843, 225902, 134499 ]
+}
+{ min: 0.85, max: 1.15, c32: 1.029, c0: 0.897 }
+MVV Maastricht [ 1, 13, 37, 61, 99 ]
+PSV [ 1, 37, 61, 84, 99 ]
+Ajax [ 1, 38, 62, 86, 99 ]
+Real Madrid [ 3, 51, 75, 95, 99 ]
+✔ Vrije speler en vier huren op één dag. Naam of beginrating wijzigt geen prijs, toestemming, registratie of betaling (1190.073526ms)
+✔ Werkelijke beperkingen blijven gelden bij transferverbod, kalender en registratie (42.126155ms)
+✔ Drie vrije spelers van 61 bij dezelfde wachtclub stellen eigen sportieve eisen (64.292086ms)
+✔ Competitiemarkt kan in beide richtingen bewegen en wisselen van volgorde. Mediabasis volgt de pakketten (65.954171ms)
+✔ Blijvende lokale vraag verschilt tussen ID’s. Alleen de naam veranderen doet niets (1.101149ms)
+✔ Dezelfde speelbare school kan talent boven en onder de meetgroepen voortbrengen (54.862312ms)
+{ used: 68, notExact: 62, notFirst: 47, withMinutes: 50 }
+{
+  played: 34,
+  changed: 34,
+  oldSquad: [ 72.8, 64.4 ],
+  otherSquad: [ 93, 64.4 ]
+}
+{"fixtures":34,"corrected":34,"exact":34,"labelsExact":6,"reversed":9,"labels":[["f1843","nPOL","nIRL",[79,77],[78.8,71.8],["Laag blok · centraal","Dubbel anker · compact"],["Laag blok · centraal","Middenblok · compact"]],["f1860","nNIR","nSRB",[68,74],[65.6,83],["Middenblok · centraal","Drie voorin · breed"],["Laag blok · centraal","Drie voorin · breed"]],["f1879","nCMR","nEGY",[73,78],[79.2,75.8],["Counter · centraal","Laag blok · centraal"],["Middenblok · centraal","Laag blok · centraal"]],["f1889","nCOD","nALG",[75,77],[85.2,76],["Laag blok · centraal","Middenblok · breed"],["Laag blok · centraal","Laag blok · breed"]],["f1899","nMLI","nNGA",[74,77],[68,80],["Laag blok · centraal","Middenblok · compact"],["Laag blok · compact","Middenblok · compact"]],["f1927","nJAM","nPAN",[68,74],[72.8,64.4],["Laag blok · centraal","Counter · compact"],["Laag blok · centraal","Laag blok · compact"]],["f1937","nCRC","nCAN",[70,81],[79.4,79.4],["Middenblok · centraal","Middenblok · breed"],["Hoge druk · centraal","Middenblok · breed"]]]}
+✔ Interland gebruikt vijf hoogste openbare indrukken van de oproep, zonder eigen rapport, keuzevolgorde of historische score (171.741502ms)
+✔ Voorbereiding van interlands reageert op de opgeroepenen, historische cijfers laten plan en aftrap ongewijzigd (170.925741ms)
+✔ Clubduel gebruikt nog steeds de actuele vijf uit het openbare clubprofiel (30.6575ms)
+✔ Zelfde opgeroepenen en aftrap tegen de vorige werkversie (443.486695ms)
+{
+  groupCounts: [ 39, 133, 90, 10 ],
+  clubs: 272,
+  leads: 11763,
+  free: 1094,
+  talks: 200,
+  desks: 58,
+  loans: 1,
+  freeMoves: 4,
+  competing: 8,
+  both: 8
+}
+[["c29","FC Dordrecht","Maximilian Fischer",4.431055572564279,"Enzo Richard","free",10.887601356416347,null],["c108","Real Sociedad","Rodrigo Oyarzabal",4.360732002193915,"Nicolò Martinelli","free",5.2617880190595585,null],["c71","RB Leipzig","Reece Palmer",2.0667828785849265,"Ravel Latibeaudiere","free",4.866438070102889,null],["c47","Nottingham Forest","Callum Murray",7.807577810352796,"Sergio Castro","free",5.774565883348361,"Callum Murray"],["c90","Hannover 96","Tom Wilson",2.3860150814619194,"Kevin Krüger","free",5.373436327252188,null],["c7","sc Heerenveen","Taras Kravchenko",2.603374644654677,"Sead Mujić","free",8.361594713663337,null],["c77","Mainz 05","Marcus Wood",1.701802288021679,"Wilfried Robert","free",5.759484482165183,null],["c214","Westerlo","Carlos Reyna",6.104719510236614,"Jorge Alonso","free",7.387277760471607,null]]
+[[1,0,"pnzu788-0","Dani Pérez","free","c193",0,"Transfervrij",72],[1,0,"p1tlcewm-0","Nacho Fernández","free","extCRO",0,"Transfervrij",80],[1,0,"ppzw9p1-5","Callum Murray","c36","c47",551,"Huur",84],[1,0,"pptyt3u-0","Paul Becker","free","c63",0,"Transfervrij",62],[1,0,"pv7i4b5-0","Jamal Berger","free","c5",0,"Transfervrij",59],[1,0,"ppb7gs5-7","Pedro Fernandes","c267","c264",56,"Transfer",44]]
+✔ Andere beginratings na het aanmaken van de carrière. Eén echte AI-marktdag houdt dezelfde gesprekken en afspraken (8298.177322ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14699.449326

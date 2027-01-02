@@ -4,12 +4,19 @@ const {byId}=modUiShared;
 const images=new Map(),skins=new Map();
 const metal=[['#c5f8e5','#679990','#244d4e'],['#ffe9d0','#bb7953','#573c37']];
 function circle(c,x,y,r){c.beginPath();c.arc(x,y,r,0,Math.PI*2)}
+globalThis.window?.addEventListener?.('online',()=>{
+ for(const [path,im] of images)modUiShared.reconnectCrest49(im,()=>images.get(path)===im);
+});
 function crest(t){
  // The same team id can identify a different founding club in another save.
  const custom=typeof t.logo==='string'&&/^data:image\/svg\+xml(?:,|;)/i.test(t.logo)?t.logo:null;
  const path=custom||byId[t.id]?.logo;if(!path)return null;
  if(images.size>128&&!images.has(path))images.clear();
- if(!images.has(path)){const im=new Image();im.src=path;images.set(path,im)}
+ if(!images.has(path)){
+  const im=new Image();
+  if(!custom)modUiShared.retryCrest(im,()=>images.get(path)===im);
+  im.src=path;images.set(path,im);
+ }
  return images.get(path);
 }
 function enamel(im,defaultColor){
@@ -52,38 +59,54 @@ function kitFace42(c,kit,r){
 const clubPalette=new Map();
 function supporterColor(t,s){
  const kit=apparel42(t,s);if(kit)return kit.shirt;
+ // Use the registered colour even before a crest arrives. A tournament
+ // or national side without a club identity still uses its own badge.
+ if(modDataIdentity.clubs[t.id]||modDataIdentity.former[t.id])return modUiPrestige.color(t);
  const im=crest(t),ready=!!(im?.complete&&im.naturalWidth),key=(im?.src||t.id||t.name)+'/'+s+'/'+ready;
  if(clubPalette.size>192)clubPalette.clear();
  if(!clubPalette.has(key))clubPalette.set(key,enamel(ready?im:null,metal[s][1]));
  return clubPalette.get(key);
 }
+function stripe346(t,s){
+ const strip=apparel42(t,s);
+ return {shirt:strip?.shirt||supporterColor(t,s),accent:strip?.accent||modUiPrestige.trim49(t)};
+}
 function skin(t,s,r,im){
  const size=r*2+16,scale=3,canvas=document.createElement('canvas');
  canvas.width=canvas.height=Math.ceil(size*scale);
  const c=canvas.getContext('2d');c.scale(scale,scale);c.translate(size/2,size/2);
- const kit=apparel42(t,s),[light,mid,dark]=metal[s],club=kit?.shirt||enamel(im,mid);
+ const kit=apparel42(t,s),{shirt,accent}=stripe346(t,s);
  c.shadowColor='#06181c99';c.shadowBlur=3*scale;c.shadowOffsetY=2*scale;
  circle(c,0,1.8,r);c.fillStyle='#13292b';c.fill();c.shadowColor='transparent';c.shadowBlur=c.shadowOffsetY=0;
- const ring=c.createLinearGradient(-r,-r,r*.55,r);ring.addColorStop(0,'#fffdf4');ring.addColorStop(.21,light);ring.addColorStop(.47,mid);ring.addColorStop(.62,'#eff0d9');ring.addColorStop(1,dark);
+ const ring=c.createLinearGradient(-r,-r,r*.55,r);ring.addColorStop(0,'#dae9ec');ring.addColorStop(.21,'#385566');ring.addColorStop(.47,'#122733');ring.addColorStop(.62,'#72939e');ring.addColorStop(1,'#0a1d2b');
  circle(c,0,0,r-.5);c.fillStyle=ring;c.fill();
- circle(c,0,-.8,r-3);c.fillStyle=dark;c.fill();
- circle(c,0,-1,r-4.1);c.fillStyle=club;c.fill();
- circle(c,0,-1,r-6.3);const face=c.createLinearGradient(0,-r,0,r);
+ circle(c,0,0,r-3.7);c.fillStyle=shirt;c.fill();
+ c.lineWidth=2; c.strokeStyle=accent;
+ for(const a of [-.35,Math.PI-.35]){
+  c.beginPath();c.arc(0,0,r-5.8,a,a+.70);c.stroke();
+ }
+ circle(c,0,0,r-7.5);const face=c.createLinearGradient(0,-r,0,r);
  face.addColorStop(0,'#fffdf4');face.addColorStop(.62,'#f1efe1');face.addColorStop(1,'#c7cbbd');c.fillStyle=face;c.fill();
  if(kit)kitFace42(c,kit,r);
  if(im){
-  const w=r*(kit?1.26:1.58)/Math.max(im.naturalWidth,im.naturalHeight);
-  c.save();circle(c,0,-1,r-5.8);c.clip();c.drawImage(im,-im.naturalWidth*w/2,-1-im.naturalHeight*w/2,im.naturalWidth*w,im.naturalHeight*w);c.restore();
+  const w=(kit?r*1.26:2*r-15.5)/Math.max(im.naturalWidth,im.naturalHeight);
+  c.save();circle(c,0,0,r-6.8);c.clip();c.drawImage(im,-im.naturalWidth*w/2,-im.naturalHeight*w/2,im.naturalWidth*w,im.naturalHeight*w);c.restore();
  }else{
   c.fillStyle='#1b3035';c.textAlign='center';c.font='bold '+r*.6+'px sans-serif';c.fillText(t.name.slice(0,2).toUpperCase(),0,r*.18);
  }
- c.beginPath();c.arc(0,-1,r-1.6,3.55,5.25);c.strokeStyle='#ffffffdb';c.lineWidth=1.1;c.stroke();
- if(s){c.strokeStyle='#fff3d4';c.lineWidth=1.5;for(let j=0;j<3;j++){c.beginPath();c.arc(0,-.5,r-2,1.30+j*.19,1.39+j*.19);c.stroke()}}
+ // The away side keeps one light rim, even when both kits match.
+ // The inner edge stays outside the badge and the outer one inside the disc.
+ if(s){
+  circle(c,0,0,r-4.35);c.lineWidth=.6;c.strokeStyle='#49372c';c.stroke();
+  circle(c,0,0,r-2.3);c.lineWidth=3.9;c.strokeStyle='#fff8e6';c.stroke();
+ }else{
+  c.beginPath();c.arc(0,-1,r-1.6,3.55,5.25);c.strokeStyle='#ffffffdb';c.lineWidth=1.1;c.stroke();
+ }
  return canvas;
 }
 function drawDisc(c,p,t,s,selected,turn,rotate){
  const im=crest(t),ready=im?.complete&&im.naturalWidth,kit=apparel42(t,s);
- const key=[im?.src||t.id||t.name,s,p.r,ready?1:0,kit?.shirt,kit?.accent,kit?.design].join('/');
+ const key=[t.id,im?.src||t.name,s,p.r,ready?1:0,kit?.shirt,kit?.accent,kit?.design].join('/');
  if(!skins.has(key)){
   if(skins.size>96)skins.clear();
   const layer=skin(t,s,p.r,ready?im:null);
@@ -97,5 +120,11 @@ function drawDisc(c,p,t,s,selected,turn,rotate){
  c.drawImage(skins.get(key),-size/2,-size/2,size,size);c.restore();
 }
 
-return {drawDisc,supporterColor};
+// A resting practice board does not have a frame timer.
+function watchCrests(teams,paint){
+ const pictures=teams.map(crest).filter(im=>im&&!im.naturalWidth);
+ for(const im of pictures)im.addEventListener('load',paint,{once:true});
+ return ()=>{for(const im of pictures)im.removeEventListener('load',paint)};
+}
+return {drawDisc,supporterColor,stripe346,watchCrests};
 })();

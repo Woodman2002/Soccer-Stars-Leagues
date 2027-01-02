@@ -1,0 +1,42 @@
+route;dag;fase;kas;trainer;spelers_open;lening;voorschot;spelersloon;trainer_betaald;bezetting;gemis;verbod;toezicht;selectie
+origineel;7;na zitting;0;63124;0;0;35579;21424;10299;2;3;0;5;Ricardo Ramos | Loïs Michiels
+lening;7;afspraak;876;0;0;64000;35579;21424;73423;2;3;0;1;Ricardo Ramos | Loïs Michiels
+lening;8;voor jeugd;571;0;0;64000;35579;21424;73423;2;3;0;1;Ricardo Ramos | Loïs Michiels
+lening;8;na jeugd;571;0;0;64000;35579;21424;73423;2;3;0;1;Ricardo Ramos | Loïs Michiels
+lening;9;voor jeugd;571;0;0;64000;35579;21424;73423;2;3;0;1;Ricardo Ramos | Loïs Michiels
+lening;9;na jeugd;571;0;0;64000;35579;21424;73423;2;3;0;1;Ricardo Ramos | Loïs Michiels
+zelfstandig;10;voor jeugd;11696;0;0;64000;53369;27839;73673;2;3;0;1;Ricardo Ramos | Loïs Michiels
+zelfstandig;10;na jeugd;11696;0;0;64000;53369;27839;73673;2;3;0;1;Ricardo Ramos | Loïs Michiels
+zelfstandig;11;voor jeugd;11696;0;0;64000;53369;27839;73673;3;2;0;1;Ricardo Ramos | Loïs Michiels | Domenico Santoro
+zelfstandig;11;na jeugd;11696;0;0;64000;53369;27839;73673;3;2;0;1;Ricardo Ramos | Loïs Michiels | Domenico Santoro
+zelfstandig;12;voor jeugd;11696;0;0;64000;53369;27839;73673;3;2;0;1;Ricardo Ramos | Loïs Michiels | Domenico Santoro
+zelfstandig;12;na jeugd;8696;0;0;64000;53369;27839;73673;4;1;0;1;Ricardo Ramos | Loïs Michiels | Domenico Santoro | Kobbie Mills
+zelfstandig;13;voor jeugd;19200;0;0;64000;71158;34874;73923;5;0;0;1;Ricardo Ramos | Loïs Michiels | Domenico Santoro | Kobbie Mills | Sven van der Meer
+zelfstandig;13;na jeugd;19200;0;0;64000;71158;34874;73923;5;0;0;1;Ricardo Ramos | Loïs Michiels | Domenico Santoro | Kobbie Mills | Sven van der Meer
+zelfstandig;14;voor jeugd;18200;0;0;64000;71158;34874;73923;6;0;0;1;Ricardo Ramos | Loïs Michiels | Domenico Santoro | Kobbie Mills | Sven van der Meer | Wout Prins
+zelfstandig;14;na jeugd;18200;0;0;64000;71158;34874;73923;6;0;0;1;Ricardo Ramos | Loïs Michiels | Domenico Santoro | Kobbie Mills | Sven van der Meer | Wout Prins
+zelfstandig;15;voor jeugd;15200;0;0;64000;71158;34874;73923;8;0;0;;Ricardo Ramos | Loïs Michiels | Domenico Santoro | Kobbie Mills | Sven van der Meer | Wout Prins | Yasser Al-Rushaidi | Baptiste Gauthier
+zelfstandig;15;na jeugd;14200;0;0;64000;71158;34874;73923;9;0;0;;Ricardo Ramos | Loïs Michiels | Domenico Santoro | Kobbie Mills | Sven van der Meer | Wout Prins | Yasser Al-Rushaidi | Baptiste Gauthier | Danny Hill
+zelfstandig;16;voor jeugd;14200;0;0;64000;71158;34874;73923;9;0;0;;Ricardo Ramos | Loïs Michiels | Domenico Santoro | Kobbie Mills | Sven van der Meer | Wout Prins | Yasser Al-Rushaidi | Baptiste Gauthier | Danny Hill
+zelfstandig;16;na jeugd;14200;0;0;64000;71158;34874;73923;9;0;0;;Ricardo Ramos | Loïs Michiels | Domenico Santoro | Kobbie Mills | Sven van der Meer | Wout Prins | Yasser Al-Rushaidi | Baptiste Gauthier | Danny Hill
+zelfstandig;17;voor jeugd;20192;0;0;64000;88948;46422;74173;10;0;0;;Ricardo Ramos | Loïs Michiels | Domenico Santoro | Kobbie Mills | Sven van der Meer | Wout Prins | Yasser Al-Rushaidi | Baptiste Gauthier | Danny Hill | Demarai Bailey
+zelfstandig;17;na jeugd;20192;0;0;64000;88948;46422;74173;10;0;0;;Ricardo Ramos | Loïs Michiels | Domenico Santoro | Kobbie Mills | Sven van der Meer | Wout Prins | Yasser Al-Rushaidi | Baptiste Gauthier | Danny Hill | Demarai Bailey
+zelfstandig;17;voor inschrijving;20192;0;0;64000;88948;46422;74173;10;0;0;;Ricardo Ramos | Loïs Michiels | Domenico Santoro | Kobbie Mills | Sven van der Meer | Wout Prins | Yasser Al-Rushaidi | Baptiste Gauthier | Danny Hill | Demarai Bailey
+aanvullend;10;voor jeugd;11696;0;0;64000;53369;27839;73673;2;3;0;1;Ricardo Ramos | Loïs Michiels
+aanvullend;10;na jeugd;11696;0;0;64000;53369;27839;73673;2;3;0;1;Ricardo Ramos | Loïs Michiels
+aanvullend;10;na aanvullende voorstellen;11696;0;0;64000;53369;27839;73673;2;3;0;1;Ricardo Ramos | Loïs Michiels
+aanvullend;11;voor jeugd;11696;0;0;64000;53369;27839;73673;3;2;0;1;Ricardo Ramos | Loïs Michiels | Domenico Santoro
+aanvullend;11;na jeugd;11696;0;0;64000;53369;27839;73673;3;2;0;1;Ricardo Ramos | Loïs Michiels | Domenico Santoro
+aanvullend;12;voor jeugd;11696;0;0;64000;53369;27839;73673;3;2;0;1;Ricardo Ramos | Loïs Michiels | Domenico Santoro
+aanvullend;12;na jeugd;8696;0;0;64000;53369;27839;73673;5;0;0;1;Ricardo Ramos | Loïs Michiels | Domenico Santoro | Kobbie Mills | Marcus Ellis
+aanvullend;13;voor jeugd;19160;0;0;64000;71158;34914;73923;6;0;0;1;Ricardo Ramos | Loïs Michiels | Domenico Santoro | Kobbie Mills | Marcus Ellis | Sven van der Meer
+aanvullend;13;na jeugd;19160;0;0;64000;71158;34914;73923;6;0;0;1;Ricardo Ramos | Loïs Michiels | Domenico Santoro | Kobbie Mills | Marcus Ellis | Sven van der Meer
+aanvullend;14;voor jeugd;18160;0;0;64000;71158;34914;73923;7;0;0;1;Ricardo Ramos | Loïs Michiels | Domenico Santoro | Kobbie Mills | Marcus Ellis | Sven van der Meer | Wout Prins
+aanvullend;14;na jeugd;18160;0;0;64000;71158;34914;73923;7;0;0;1;Ricardo Ramos | Loïs Michiels | Domenico Santoro | Kobbie Mills | Marcus Ellis | Sven van der Meer | Wout Prins
+aanvullend;15;voor jeugd;18160;0;0;64000;71158;34914;73923;9;0;0;;Ricardo Ramos | Loïs Michiels | Domenico Santoro | Kobbie Mills | Marcus Ellis | Sven van der Meer | Wout Prins | Yasser Al-Rushaidi | Gagame Dau
+aanvullend;15;na jeugd;17160;0;0;64000;71158;34914;73923;10;0;0;;Ricardo Ramos | Loïs Michiels | Domenico Santoro | Kobbie Mills | Marcus Ellis | Sven van der Meer | Wout Prins | Yasser Al-Rushaidi | Gagame Dau | Danny Hill
+aanvullend;16;voor jeugd;17160;0;0;64000;71158;34914;73923;10;0;0;;Ricardo Ramos | Loïs Michiels | Domenico Santoro | Kobbie Mills | Marcus Ellis | Sven van der Meer | Wout Prins | Yasser Al-Rushaidi | Gagame Dau | Danny Hill
+aanvullend;16;na jeugd;17160;0;0;64000;71158;34914;73923;10;0;0;;Ricardo Ramos | Loïs Michiels | Domenico Santoro | Kobbie Mills | Marcus Ellis | Sven van der Meer | Wout Prins | Yasser Al-Rushaidi | Gagame Dau | Danny Hill
+aanvullend;17;voor jeugd;5979;0;0;64000;88948;46635;74173;11;0;0;;Ricardo Ramos | Loïs Michiels | Domenico Santoro | Kobbie Mills | Marcus Ellis | Sven van der Meer | Wout Prins | Yasser Al-Rushaidi | Gagame Dau | Danny Hill | Demarai Bailey
+aanvullend;17;na jeugd;5979;0;0;64000;88948;46635;74173;11;0;0;;Ricardo Ramos | Loïs Michiels | Domenico Santoro | Kobbie Mills | Marcus Ellis | Sven van der Meer | Wout Prins | Yasser Al-Rushaidi | Gagame Dau | Danny Hill | Demarai Bailey
+aanvullend;17;voor inschrijving;5979;0;0;64000;88948;46635;74173;11;0;0;;Ricardo Ramos | Loïs Michiels | Domenico Santoro | Kobbie Mills | Marcus Ellis | Sven van der Meer | Wout Prins | Yasser Al-Rushaidi | Gagame Dau | Danny Hill | Demarai Bailey

@@ -79,7 +79,7 @@ function dailyNews(w){
    delete t.course12;
    if(!outcome)continue;
    const {before}=outcome;
-   if(t.id===w.owner21?.active)item={msg:t.name+' · '+p.name+' · '+b.trained21+' sessies · '+modCorePlayers.attributes[b.attr]+' '+before+' → '+p[b.attr]+'.'};
+   if(t.id===w.owner21?.active)item={msg:t.name+' · '+p.name+' · '+modWorldTraining.sessionCount49(outcome.sessions)+' · '+modCorePlayers.attributes[b.attr]+' '+before+' → '+p[b.attr]+'.'};
   }
  }
  return item;

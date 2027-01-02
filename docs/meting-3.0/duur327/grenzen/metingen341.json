@@ -1,0 +1,292 @@
+{
+  "kern": "6a32d8df6e74ade5babf464f5b0cadea0fa64b0c917e781aae530d03ea9a77e1",
+  "bezetting": {
+    "club": "PSV",
+    "huurling": "Joel Doekhi",
+    "tot": 86,
+    "claims": {
+      "role": 52.199999999999996,
+      "personal": 47,
+      "loan": 90,
+      "demand": 90
+    },
+    "days": [
+      {
+        "day": 70,
+        "fit": 86,
+        "old": 0.30894005149039205,
+        "candidate": 0.6701514212156582,
+        "before": 0.4160004739027403
+      },
+      {
+        "day": 72,
+        "fit": 95.9443469879518,
+        "old": 0.5347467069872275,
+        "candidate": 0.6378933275732532,
+        "before": 0.6352379315010107
+      },
+      {
+        "day": 79,
+        "fit": 100,
+        "old": 0.625,
+        "candidate": 0.625,
+        "before": 0.7142857142857142
+      },
+      {
+        "day": 86,
+        "fit": 100,
+        "old": 0.7142857142857142,
+        "candidate": 0,
+        "before": 0.7142857142857142
+      },
+      {
+        "day": 93,
+        "fit": 100,
+        "old": 0.7142857142857142,
+        "candidate": 0,
+        "before": 0.7142857142857142
+      }
+    ],
+    "zero": {
+      "games": 3,
+      "next": false,
+      "minutes": 173.97402739100204,
+      "share": 0.6443482495963039,
+      "firstFive": 0,
+      "credibility": 0.9736,
+      "role": 5,
+      "official49": {
+        "available": 2,
+        "minutes": 113.6603994815928
+      },
+      "available": 3,
+      "otherClaims": 5.139999999999999,
+      "overload": 0.3299999999999996,
+      "overbooked": 2,
+      "claim49": 17.1,
+      "conflict49": 0.09488846939974871,
+      "warnings49": [
+        {
+          "name": "Joel Doekhi",
+          "id": "pe2mbee-9",
+          "kind": "follow",
+          "goal": 80,
+          "prior": 250.0285566922338,
+          "after": 232.94863220027906,
+          "total": 450,
+          "loss": 17.079924491954728
+        }
+      ],
+      "spells": [
+        {
+          "count": 1,
+          "share": 0.6378933275732532
+        },
+        {
+          "count": 1,
+          "share": 0.625
+        }
+      ]
+    },
+    "promised": {
+      "games": 3,
+      "next": false,
+      "minutes": 173.97402739100204,
+      "share": 0.6443482495963039,
+      "firstFive": 0,
+      "credibility": 0.5383766057554724,
+      "role": 5,
+      "official49": {
+        "available": 2,
+        "minutes": 113.6603994815928
+      },
+      "available": 3,
+      "otherClaims": 5.139999999999999,
+      "overload": 1.0899999999999994,
+      "overbooked": 2,
+      "claim49": 85.5,
+      "conflict49": 0.09488846939974871,
+      "warnings49": [
+        {
+          "name": "Joel Doekhi",
+          "id": "pe2mbee-9",
+          "kind": "follow",
+          "goal": 80,
+          "prior": 250.0285566922338,
+          "after": 232.94863220027906,
+          "total": 450,
+          "loss": 17.079924491954728
+        }
+      ],
+      "spells": [
+        {
+          "count": 1,
+          "share": 0.6378933275732532
+        },
+        {
+          "count": 1,
+          "share": 0.625
+        }
+      ]
+    }
+  },
+  "ontwikkeling": {
+    "basis": {
+      "prior": 0,
+      "games": 900,
+      "experience": 0.7495799033063207,
+      "available": 1,
+      "wear": 1.4257179578868013,
+      "trauma": 0,
+      "gain": 0.7592029463228083,
+      "loss": 1.4257179578868013
+    },
+    "schatting": {
+      "prior": 2600,
+      "games": 900,
+      "experience": 0.48303321366055335,
+      "available": 1,
+      "wear": 1.4257179578868013,
+      "trauma": 0,
+      "gain": 0.6318410306902585,
+      "loss": 1.4257179578868013
+    },
+    "echt": {
+      "prior": 2600,
+      "games": 900,
+      "experience": 0.48303321366055335,
+      "available": 1,
+      "wear": 1.567953026065211,
+      "trauma": 0,
+      "gain": 0.6318410306902585,
+      "loss": 1.567953026065211
+    },
+    "gemengd": {
+      "prior": 2600,
+      "games": 900,
+      "experience": 0.48303321366055335,
+      "available": 1,
+      "wear": 1.567953026065211,
+      "trauma": 0,
+      "gain": 0.6318410306902585,
+      "loss": 1.567953026065211
+    },
+    "letsel": {
+      "prior": 0,
+      "games": 900,
+      "experience": 0.7495799033063207,
+      "available": 0.8837209302325582,
+      "wear": 1.4257179578868013,
+      "trauma": 0.011049836186584975,
+      "gain": 0.6912155006397444,
+      "loss": 1.428415473849288
+    },
+    "oudeStand": {
+      "prior": 0,
+      "games": 900,
+      "experience": 0.7495799033063207,
+      "available": 0.8837209302325582,
+      "wear": 1.4257179578868013,
+      "trauma": 0.011049836186584975,
+      "gain": 0.6710751917858123,
+      "loss": 1.428415473849288
+    },
+    "halveToegang": {
+      "prior": 0,
+      "games": 900,
+      "experience": 0.7495799033063207,
+      "available": 0.5,
+      "wear": 1.4257179578868013,
+      "trauma": 0,
+      "gain": 0.4376747316408058,
+      "loss": 1.4257179578868013
+    },
+    "jong": {
+      "prior": 0,
+      "games": 900,
+      "experience": 0.7495799033063207,
+      "available": 1,
+      "wear": 0.004279637710953504,
+      "trauma": 0,
+      "gain": 3.012004495521023,
+      "loss": 0.004279637710953504
+    }
+  },
+  "pensioen": {
+    "aantal": 1000,
+    "stopt": [
+      391,
+      301,
+      257,
+      41
+    ]
+  },
+  "toezicht": {
+    "kas": 100,
+    "reserve": 70,
+    "niveaus": [
+      [
+        3,
+        true,
+        false,
+        true,
+        true
+      ],
+      [
+        4,
+        false,
+        false,
+        true,
+        true
+      ],
+      [
+        5,
+        false,
+        false,
+        false,
+        true
+      ],
+      [
+        6,
+        false,
+        false,
+        false,
+        false
+      ]
+    ]
+  },
+  "inzet": {
+    "negen": [
+      false,
+      false,
+      true
+    ],
+    "vierBijOproep": [
+      0,
+      3
+    ],
+    "beideVier": [
+      0,
+      0
+    ]
+  },
+  "veld": {
+    "fit": {
+      "fit": 100,
+      "tijd": 1.64,
+      "snelheid": 787.3699999999999,
+      "stap": 0.6293706293706294,
+      "massa": 1.9185972359009142,
+      "spreiding": 0.8300000000000001
+    },
+    "moe": {
+      "fit": 64,
+      "tijd": 1.46,
+      "snelheid": 629.896,
+      "stap": 1.0465116279069768,
+      "massa": 1.9185972359009142,
+      "spreiding": 1.0892
+    },
+    "ticks": 962
+  }
+}

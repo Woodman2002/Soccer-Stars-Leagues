@@ -1,0 +1,62 @@
+route;dag;fase;speler;sterkte;referentie;positief;vrije_plek;verdrongen;geraamd_percentage;week;tekengeld;blokkade;antwoorddag
+lening;7;afspraak;Kobbie Mills;52;61;1;1;;0,00;670;2000;De directe betaling en opeisbare verplichtingen zijn niet gedekt.;
+lening;7;afspraak;Danny Hill;45;61;1;1;;0,00;290;1000;De directe betaling en opeisbare verplichtingen zijn niet gedekt.;
+lening;7;afspraak;Marcus Ellis;36;61;0;1;;0,00;120;0;;
+lening;7;afspraak;Kevon Bell;28;61;0;1;;0,00;51;0;;
+lening;8;voor jeugd;Kobbie Mills;52;61;1;1;;0,00;670;2000;De directe betaling en opeisbare verplichtingen zijn niet gedekt.;
+lening;8;voor jeugd;Danny Hill;45;61;1;1;;0,00;290;1000;De directe betaling en opeisbare verplichtingen zijn niet gedekt.;
+lening;8;voor jeugd;Marcus Ellis;36;61;0;1;;0,00;120;0;;
+lening;8;voor jeugd;Kevon Bell;28;61;0;1;;0,00;51;0;;
+lening;9;voor jeugd;Kobbie Mills;52;61;1;1;;0,00;670;2000;De directe betaling en opeisbare verplichtingen zijn niet gedekt.;
+lening;9;voor jeugd;Danny Hill;45;61;1;1;;0,00;290;1000;De directe betaling en opeisbare verplichtingen zijn niet gedekt.;
+lening;9;voor jeugd;Marcus Ellis;36;61;0;1;;0,00;120;0;;
+lening;9;voor jeugd;Kevon Bell;28;61;0;1;;0,00;51;0;;
+zelfstandig;10;voor jeugd;Kobbie Mills;52;61;1;1;;0,00;670;2000;;
+zelfstandig;10;voor jeugd;Danny Hill;45;61;1;1;;0,00;290;1000;;
+zelfstandig;10;voor jeugd;Marcus Ellis;36;61;0;1;;0,00;120;0;;
+zelfstandig;10;voor jeugd;Kevon Bell;28;61;0;1;;0,00;51;0;;
+zelfstandig;11;voor jeugd;Kobbie Mills;52;44;1;1;;50,00;720;2000;;12
+zelfstandig;11;voor jeugd;Danny Hill;45;44;1;1;;50,00;320;1000;;
+zelfstandig;11;voor jeugd;Marcus Ellis;36;44;1;1;;50,00;120;0;;
+zelfstandig;11;voor jeugd;Kevon Bell;28;44;1;1;;50,00;54;0;;
+zelfstandig;12;voor jeugd;Kobbie Mills;52;44;1;1;;50,00;720;2000;;12
+zelfstandig;12;voor jeugd;Danny Hill;45;44;1;1;;50,00;320;1000;;
+zelfstandig;12;voor jeugd;Marcus Ellis;36;44;1;1;;50,00;120;0;;
+zelfstandig;12;voor jeugd;Kevon Bell;28;44;1;1;;50,00;54;0;;
+zelfstandig;13;voor jeugd;Danny Hill;45;44;1;0;Domenico Santoro;33,20;310;1000;;
+zelfstandig;13;voor jeugd;Marcus Ellis;36;44;0;0;;0,40;120;0;;
+zelfstandig;13;voor jeugd;Kevon Bell;28;44;0;0;;0,00;51;0;;
+zelfstandig;14;voor jeugd;Danny Hill;45;42;1;0;Domenico Santoro;31,25;320;1000;;15
+zelfstandig;14;voor jeugd;Marcus Ellis;36;42;0;0;;0,01;120;0;;
+zelfstandig;14;voor jeugd;Kevon Bell;28;42;0;0;;0,00;51;0;;
+zelfstandig;15;voor jeugd;Danny Hill;45;52;0;0;;0,01;300;1000;;15
+zelfstandig;15;voor jeugd;Marcus Ellis;36;52;0;0;;0,00;120;0;;
+zelfstandig;15;voor jeugd;Kevon Bell;28;52;0;0;;0,00;51;0;;
+zelfstandig;16;voor jeugd;Marcus Ellis;36;52;0;0;;0,00;120;0;;
+zelfstandig;16;voor jeugd;Kevon Bell;28;52;0;0;;0,00;51;0;;
+zelfstandig;17;voor jeugd;Marcus Ellis;36;53;0;0;;0,00;120;0;;
+zelfstandig;17;voor jeugd;Kevon Bell;28;53;0;0;;0,00;51;0;;
+aanvullend;10;voor jeugd;Kobbie Mills;52;61;1;1;;0,00;670;2000;;
+aanvullend;10;voor jeugd;Danny Hill;45;61;1;1;;0,00;290;1000;;
+aanvullend;10;voor jeugd;Marcus Ellis;36;61;0;1;;0,00;120;0;;
+aanvullend;10;voor jeugd;Kevon Bell;28;61;0;1;;0,00;51;0;;
+aanvullend;10;na aanvullende voorstellen;Kobbie Mills;52;61;1;1;;0,00;670;2000;;12
+aanvullend;10;na aanvullende voorstellen;Danny Hill;45;61;1;1;;0,00;290;1000;;12
+aanvullend;10;na aanvullende voorstellen;Marcus Ellis;36;61;0;1;;0,00;120;0;;12
+aanvullend;10;na aanvullende voorstellen;Kevon Bell;28;61;0;1;;0,00;51;0;;
+aanvullend;11;voor jeugd;Kobbie Mills;52;44;1;1;;50,00;720;2000;;12
+aanvullend;11;voor jeugd;Danny Hill;45;44;1;1;;50,00;320;1000;;12
+aanvullend;11;voor jeugd;Marcus Ellis;36;44;1;1;;50,00;120;0;;12
+aanvullend;11;voor jeugd;Kevon Bell;28;44;1;1;;50,00;54;0;;
+aanvullend;12;voor jeugd;Kobbie Mills;52;44;1;1;;50,00;720;2000;;12
+aanvullend;12;voor jeugd;Danny Hill;45;44;1;1;;50,00;320;1000;;12
+aanvullend;12;voor jeugd;Marcus Ellis;36;44;1;1;;50,00;120;0;;12
+aanvullend;12;voor jeugd;Kevon Bell;28;44;1;1;;50,00;54;0;;
+aanvullend;13;voor jeugd;Danny Hill;45;36;1;0;Domenico Santoro;33,20;310;1000;;
+aanvullend;13;voor jeugd;Kevon Bell;28;36;1;0;;0,00;51;0;;
+aanvullend;14;voor jeugd;Danny Hill;45;42;1;0;Domenico Santoro;31,25;320;1000;;15
+aanvullend;14;voor jeugd;Kevon Bell;28;42;0;0;;0,00;51;0;;
+aanvullend;15;voor jeugd;Danny Hill;45;52;0;0;;0,00;300;1000;;15
+aanvullend;15;voor jeugd;Kevon Bell;28;52;0;0;;0,00;51;0;;
+aanvullend;16;voor jeugd;Kevon Bell;28;52;0;0;;0,00;51;0;;
+aanvullend;17;voor jeugd;Kevon Bell;28;55;0;0;;0,00;51;0;;

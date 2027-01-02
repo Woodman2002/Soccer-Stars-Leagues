@@ -1,0 +1,65 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {engine} from './bundle.mjs';
+import {oudeBeginstand} from './beginstand.mjs';
+
+globalThis.window={addEventListener(){}};
+globalThis.matchMedia=()=>({matches:false,addEventListener(){}});
+globalThis.document={addEventListener(){},documentElement:{classList:{toggle(){}}}};
+globalThis.location=new URL('https://localhost/');
+globalThis.localStorage={getItem:()=>null};
+const {ui_desk:B,world_storage:S}=await engine('ui/game.js','ui/career.js');
+const {world_career:C,world_market:M,world_deals:D,talent29:T}=await engine();
+const K=M.clock346;
+const reload=async w=>(await S.readBackupFile(await S.backupFile({format:'ssl-backup-1',w}))).w;
+
+test('Geërfde betaalde reis krijgt bij afronding een sleutel, oude brief biedt alleen het overzicht',async()=>{
+ const w=oudeBeginstand(23901);
+ w.day=1;
+ C.academy14.open(w);
+ assert.ok(T.start(w,'Nederland','aim'));
+ const t=w.teams[w.club],paid=t.flows.missions29;
+ delete w.scout.study346;
+ delete t.studySerial346;
+ const a=await reload(w);
+ a.day=a.scout.due;
+ T.complete(a);
+ K.plan(a);
+ const report=a.reports15[0];
+ assert.ok(report.study346>0);
+ const b=await reload(a);
+ assert.equal(b.post346.find(x=>x.msg.startsWith('Scoutingrapport')).study346,report.study346);
+ b.minute346=720;assert.equal(K.deliver(b),true);assert.equal(K.deliver(b),false);
+ const saved=await reload(b),letter=saved.news.find(n=>n.study346===report.study346);
+ assert.equal(saved.teams[saved.club].flows.missions29,paid);
+ assert.ok(B.letter(saved,letter).includes('data-study346="'+report.study346+'"'));
+ const legacy={...letter};delete legacy.study346;
+ assert.match(B.letter(saved,legacy),/Bekijk rapporten/);
+ assert.doesNotMatch(B.letter(saved,legacy),/data-study346/);
+ saved.year++;
+ assert.match(B.letter(saved,letter),/data-study346/);
+ saved.reports15=[{...report,study346:report.study346+1}];
+ assert.match(B.letter(saved,letter),/niet meer in het clubarchief/);
+ assert.doesNotMatch(B.letter(saved,letter),/Scout:Rapporten|data-study346/);
+});
+
+test('Hetzelfde opdrachtnummer, dezelfde dag, twee kantoren. Geen kruisverwijzing bij verkoop of vertrek',()=>{
+ const w=C.createWorld('c34',23901),t=w.teams[w.club],o=w.teams.c0;
+ w.owner21={active:o.id,portfolio:{[o.id]:{pct:100}}};
+ const desk=D.office42(w,o);
+ const mine={year:w.year,day:w.day,club:t.id,study346:1,rows:[]};
+ const other={...mine,club:o.id};
+ w.reports15=[mine];desk.reports15=[other];
+ const note=view=>Object.assign(M.note(view,'Geen spelers gevonden. Nederland · Schotkracht.'),{study346:1});
+ const work=note(w),owner=note(desk);
+ assert.equal(B.category(owner.msg,owner),'Transfers');
+ assert.match(B.letter(w,work),/go15:Scout:Rapporten" data-study346="1"/);
+ assert.match(B.letter(w,owner),/office42:Scout:Rapporten" data-study346="1"/);
+ desk.reports15=[mine];
+ assert.doesNotMatch(B.letter(w,owner),/Scout:Rapporten/);
+ desk.reports15=[other];
+ w.owner21.active=null;
+ assert.doesNotMatch(B.letter(w,owner),/Scout:Rapporten/);
+ w.unemployed20={};
+ assert.doesNotMatch(B.letter(w,work),/Scout:Rapporten/);
+});

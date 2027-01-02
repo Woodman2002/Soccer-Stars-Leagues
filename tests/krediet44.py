@@ -48,7 +48,18 @@ for(const mode of ['rood','verplicht','loon']){
                     d.locator('summary').tap()
             for word in ['Wat er per seizoen overblijft','loon','aan het eind van het seizoen','Rood staan','4%']:
                 assert word in detail.inner_text(), word
-            if mode=='rood':expect(detail).to_contain_text('1.000.000')
+            payments=detail.locator('.payments49')
+            for label in ['Wat moet wanneer betaald zijn?','Spelersloon','Trainersloon','Loonronde','dag 22','dag 23']:
+                expect(payments).to_contain_text(label)
+            if mode=='rood':
+                expect(payments).to_contain_text('1.000.000')
+                expect(payments).to_contain_text('Door de bank meegeteld')
+            if mode=='verplicht':
+                expect(payments.locator('.amount11').first).to_contain_text('dag 22')
+                expect(payments.locator('.amount11').first).to_contain_text('10.000.000')
+            if mode=='loon':
+                expect(payments.locator('.amount11').first).to_contain_text('nu te betalen')
+                expect(payments.locator('.amount11').first).to_contain_text('100')
             if mode=='verplicht':expect(detail).to_contain_text('Nog te dekken')
             if mode=='loon':expect(detail).to_contain_text('vervallen lonen')
             for width in [320,360,390]:

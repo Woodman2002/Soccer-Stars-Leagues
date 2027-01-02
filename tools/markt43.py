@@ -1,6 +1,6 @@
 """Read-only market analysis. Run from the project after one or more complete seasons.
 Use only your own trusted after-N.v8 checkpoints from tools/simulate.mjs.
-Optional arguments: simulation directory and report directory.
+Optional arguments: simulation directory, report directory and expected seed (default 23901).
 """
 import csv
 import gzip
@@ -17,6 +17,7 @@ from pathlib import Path
 src=Path(sys.argv[1] if len(sys.argv)>1 else 'dist/sim-23901-20')
 out=Path(sys.argv[2] if len(sys.argv)>2 else '../Onderzoek-2.43/data')
 out.mkdir(exist_ok=True,parents=True)
+expected_seed=int(sys.argv[3]) if len(sys.argv)>3 else 23901
 end=0
 while end<10 and (src/f'after-{end+1}.v8').exists() and (src/f'season-{end+2}-opening.json.gz').exists():
     end+=1
@@ -31,7 +32,7 @@ def load(y,stage):
         obj=json.load(f)
     if not build:
         build=obj['build']
-    assert obj['build']==build and obj['year']==y and obj['seed']==23901
+    assert obj['build']==build and obj['year']==y and obj['seed']==expected_seed
     return obj
 
 def write(key,fields,rows):
@@ -90,7 +91,7 @@ assert sha256((site/'world/game-worker.js').read_bytes()).hexdigest()==build
 extract="""
 const {w,build}=require('node:v8').deserialize(require('fs').readFileSync(process.argv[1]));
 const g=w.globe20,records={},abroad={};
-const keep=new Set(['Contract afgelopen','Einde contract','Faillissement','Terug na huur','Koopoptie',
+const keep=new Set(['Contract afgelopen','Einde contract','Contract ontbonden','Faillissement','Terug na huur','Koopoptie',
  'Jeugdopleiding verlaten','Jeugdopleiding onderbroken','Optie gelicht','Verlenging','Voorcontract',
  'Contract','Transfervrij','Jeugdcontract','Einde huur']);
 function person(id,name,nat,life,caps){
@@ -112,7 +113,7 @@ const releases=(w.estates22||[]).flatMap(e=>(e.released11||[]).map(id=>[id,e.yea
 process.stdout.write(JSON.stringify({build,year:w.year,day:w.day,seed:w.seed,records,abroad,releases,tx:(g.transfers||[]).slice().reverse()}));
 """
 world=json.loads(subprocess.check_output(['node','-e',extract,str(src/f'after-{end}.v8')]))
-assert (world['build'],world['seed'],world['year'],world['day'])==(build,23901,end+1,0)
+assert (world['build'],world['seed'],world['year'],world['day'])==(build,expected_seed,end+1,0)
 people=world['records']
 names={k:'Extern · '+v for k,v in world['abroad'].items()}
 names.update({'free':'Vrij'})
@@ -272,7 +273,7 @@ for p,(name,nat,caps,first,last,events,played) in people.items():
         y,d,kind,t,value,detail=e[:6]
         if y>end:
             continue
-        if kind in ('Contract afgelopen','Einde contract','Faillissement','Jeugdopleiding verlaten','Jeugdopleiding onderbroken'):
+        if kind in ('Contract afgelopen','Einde contract','Contract ontbonden','Faillissement','Jeugdopleiding verlaten','Jeugdopleiding onderbroken'):
             if kind=='Faillissement':
                 estate.add((p,y,d,t))
             release.append([p,y,d,t,kind])
@@ -388,7 +389,7 @@ for p,y,d,t,reason in sorted(release,key=lambda x:(x[1],x[2],x[0])):
     first,who=people[p][0],a and a['c']
     spells.append((p,y,d,t,kind,a))
     closed='getekend' if a else 'gestopt' if people[p][4] else 'nog vrij'
-    priority=origins.get((y+1,p),[None,None,None])[1] if reason not in ['Startvoorraad','Faillissement'] else None
+    priority=origins.get((y+1,p),[None,None,None])[1] if reason not in ['Startvoorraad','Faillissement','Contract ontbonden'] else None
     bidders=sorted(participation.get((a['y'],a['d'],p),[])) if a else []
     history=[p,first,kind,reason,y,d,t,label(t),priority,closed,
         a and a['y'],a and a['d'],who,label(who),amount(a and a['weekly']),amount(a and a['bonus']),
@@ -436,7 +437,7 @@ selected=[a for a in all_tx if a['role'] in (2,3,4) and not ext(a['c'])]
 strong=[a for a in selected if a['rating']>=75]
 sections=[f"""# Transfers, werkzoekenden en geld in de markt
 
-De reeks omvat S1 t/m S{end}, startwaarde 23901, inclusief de aansluitingen uit getekende voorcontracten op dag 0 van S{end+1}. Een carrière geeft voorbeelden en verhoudingen binnen die wereld. We kunnen er niet uit afleiden wat iedere andere carrière zal opleveren. Alle bedragen staan in euro's.
+De reeks omvat S1 t/m S{end}, startwaarde {expected_seed}, inclusief de aansluitingen uit getekende voorcontracten op dag 0 van S{end+1}. Een carrière geeft voorbeelden en verhoudingen binnen die wereld. We kunnen er niet uit afleiden wat iedere andere carrière zal opleveren. Alle bedragen staan in euro's.
 
 ## Wat tekenden de clubs?
 
@@ -489,7 +490,7 @@ if quick:
     days,old,new=quick[0]
     sections.append(f"De kortste waargenomen tussenperiode is {days} dagen. In S{old['y']} tekende {old['name']} op dag {old['d']} bij {label(old['c'])} voor {money(old['weekly'])} per week en {money(old['bonus'])} tekengeld. Op dag {new['d']} nam {label(new['c'])} hem over voor {money(new['price'])}. Het nieuwe contract vermeldt {money(new['weekly'])} per week en {money(new['bonus'])} tekengeld.")
 source_rows=[]
-for reason in ['Startvoorraad','Contractafloop','Extern afgelopen','Uit opleiding','Faillissement','Voorcontract']:
+for reason in ['Startvoorraad','Contractafloop','Extern afgelopen','Uit opleiding','Contract ontbonden','Faillissement','Voorcontract']:
     rows=[r for r in spells if r[4]==reason]
     moved=[r[-1] for r in rows if r[-1]]
     source_rows.append([reason,len(rows),len({r[0] for r in rows}),
@@ -516,7 +517,7 @@ if expiries:
     same=sum(r[5]['c']==r[3] for r in signed)
     sections.append(f"Op {n(len(expiries))} gewone aflopende contracten bij speelbare clubs met ten minste één volgend meetseizoen volgden {n(len(signed))} nieuwe contracten. Daarvan waren er {n(same)} bij dezelfde en {n(len(signed)-same)} bij een andere werkgever. Uiterlijk op dag 26 van het volgende seizoen waren {n(sum(r[5]['y']==r[1]+1 and r[5]['d']<=26 for r in signed))} overeenkomsten ondertekend. Voorcontracten en faillissementen tellen afzonderlijk.")
 cases=[]
-for cause in ('Startvoorraad','Contractafloop','Faillissement','Extern afgelopen','Uit opleiding','Voorcontract'):
+for cause in ('Startvoorraad','Contractafloop','Contract ontbonden','Faillissement','Extern afgelopen','Uit opleiding','Voorcontract'):
     examples=[r for r in spells if r[4]==cause and r[-1] and r[-1]['rivals'] and not ext(r[-1]['c'])]
     if not examples:
         continue

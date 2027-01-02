@@ -1,0 +1,218 @@
+{
+  "build": "d082b05b007693d2074cdbb9f93b58de20de595b7230af101cba09e1b7a94ba0",
+  "seed": 23901,
+  "year": 5,
+  "day": 17,
+  "retired": 2077,
+  "people": 63,
+  "clubs": {
+    "geen clubfunctie": {
+      "count": 26,
+      "nu": {
+        "bondscoach": 2,
+        "vrij": 24
+      },
+      "beëindigd": {
+        "2": 1,
+        "3": 1,
+        "4": 24
+      },
+      "laagste": {
+        "id": "exp1j3p8be-4",
+        "name": "Medon Dervishi",
+        "age": 34,
+        "nat": "ALB",
+        "rating": 32,
+        "peak": 73,
+        "year": 4,
+        "club": false,
+        "national": false,
+        "now": "vrij"
+      },
+      "hoogste": {
+        "id": "exp1d2ns12-6",
+        "name": "Adrián Zubimendi",
+        "age": 37,
+        "nat": "ESP",
+        "rating": 82,
+        "peak": 54,
+        "year": 4,
+        "club": false,
+        "national": false,
+        "now": "vrij"
+      }
+    },
+    "clubfunctie": {
+      "count": 37,
+      "nu": {
+        "bondscoach": 1,
+        "club": 27,
+        "vrij": 8,
+        "uit de markt": 1
+      },
+      "beëindigd": {
+        "1": 12,
+        "2": 11,
+        "3": 14
+      },
+      "laagste": {
+        "id": "expkrfgf1-31",
+        "name": "Ryan Rodrigues",
+        "age": 36,
+        "nat": "CPV",
+        "rating": 36,
+        "peak": 72,
+        "year": 1,
+        "club": true,
+        "national": false,
+        "now": "club"
+      },
+      "hoogste": {
+        "id": "exp167el4r-3",
+        "name": "Thijs Vos",
+        "age": 33,
+        "nat": "NED",
+        "rating": 85,
+        "peak": 43,
+        "year": 3,
+        "club": true,
+        "national": false,
+        "now": "club"
+      }
+    }
+  },
+  "periods": 992,
+  "ends": {
+    "Ontslag": 199,
+    "lopend": 359,
+    "Vrijwillig vertrek": 24,
+    "Overstap": 95,
+    "Einde interim": 266,
+    "Overstap na contract": 21,
+    "Pensioen": 5,
+    "Einde contract": 9,
+    "Einde dienstverband": 14
+  },
+  "ontslag": {
+    "totaal": 199,
+    "opvolger": {
+      "interim": 146,
+      "anders": 53
+    },
+    "volgende": {
+      "geen nieuwe functie": 85,
+      "club": 103,
+      "bondscoach": 11
+    },
+    "voorbeeld": [
+      {
+        "id": "M23901c1",
+        "c": "c1",
+        "start": 20639,
+        "partial": false,
+        "end": 21482,
+        "why": "Ontslag",
+        "trainer": "Teun Verhoeven",
+        "ploeg": "Feyenoord"
+      },
+      {
+        "id": "M23901c1",
+        "c": "c226",
+        "start": 21496,
+        "partial": false,
+        "trainer": "Teun Verhoeven",
+        "ploeg": "Eupen"
+      },
+      {
+        "id": "Ic1-3-112",
+        "c": "c1",
+        "start": 21482,
+        "partial": false,
+        "end": 21496,
+        "why": "Einde interim",
+        "trainer": "Alex Adeyemi",
+        "ploeg": "Feyenoord"
+      }
+    ]
+  },
+  "interim": {
+    "totaal": 277,
+    "afloop": {
+      "Einde interim": 266,
+      "Pensioen": 1,
+      "lopend": 10
+    },
+    "personen": 171,
+    "herhaling": [
+      {
+        "id": "Ic230-1-21",
+        "c": "c230",
+        "start": 20660,
+        "partial": false,
+        "end": 20674,
+        "why": "Einde interim",
+        "trainer": "Matisse Mertens",
+        "ploeg": "Virton"
+      },
+      {
+        "id": "Ic230-1-21",
+        "c": "c230",
+        "start": 20779,
+        "partial": false,
+        "end": 20793,
+        "why": "Einde interim",
+        "trainer": "Matisse Mertens",
+        "ploeg": "Virton"
+      },
+      {
+        "id": "Ic230-1-21",
+        "c": "c230",
+        "start": 21806,
+        "partial": false,
+        "end": 21819,
+        "why": "Einde interim",
+        "trainer": "Matisse Mertens",
+        "ploeg": "Virton"
+      }
+    ]
+  },
+  "wissel": {
+    "totaal": 116,
+    "volgende": {
+      "club": 110,
+      "bondscoach": 6
+    },
+    "voorbeeld": [
+      {
+        "id": "M23901c18",
+        "c": "c18",
+        "start": 20639,
+        "partial": false,
+        "end": 21482,
+        "why": "Overstap",
+        "trainer": "Tim van Leeuwen",
+        "ploeg": "Telstar"
+      },
+      {
+        "id": "M23901c18",
+        "c": "c36",
+        "start": 21482,
+        "partial": false,
+        "end": 21798,
+        "why": "Ontslag",
+        "trainer": "Tim van Leeuwen",
+        "ploeg": "Liverpool"
+      },
+      {
+        "id": "Ic18-3-112",
+        "c": "c18",
+        "start": 21482,
+        "partial": false,
+        "end": 21756,
+        "why": "Einde interim",
+        "trainer": "Luuk Jansen",
+        "ploeg": "Telstar"
+      }
+    ]
+  }
+}

@@ -78,7 +78,10 @@ function precisionBoard(m){
 // Neighbouring physically possible executions are evaluated from the launch
 // state. No match RNG draws or observations from the actual shot are used.
 function chance21(m,a,p){
- if(m.kick||m.decider||m.practice||!m.expected)return null;
+ // A recorded drill can be compared to its film. The same pre-release
+ // forecast is used, without pressure or a second set of career totals.
+ // Detached trials without a film do not require a report.
+ if(m.kick||m.decider||m.practice&&!m.recordReplays||!m.expected)return null;
  return modCoreChance.estimateChance(m.board,m.turn,a.intent??a,p,
   modCoreExecution.spread(p,modCoreExecution.pressure(m)));
 }
@@ -95,12 +98,21 @@ function canAct(m){
 }
 function shoot(m,a){
  if(a?.skip21)return skip21(m);
- if(!a||!canAct(m)||!Number.isInteger(a.slot)||a.slot<0||a.slot>9||(a.slot<5?0:1)!==m.turn||m.board[a.slot]?.off21||active(m,a.slot).out21||!Number.isFinite(a.angle)||!Number.isFinite(a.power)||a.power<.035||a.power>1)return false;
+ if(!a||!canAct(m)||!Number.isInteger(a.slot)||a.slot<0||a.slot>9||(a.slot<5?0:1)!==m.turn||m.board[a.slot]?.off21||active(m,a.slot).out21||!Number.isFinite(a.angle)||!Number.isFinite(a.power)||a.power<modCoreExecution.minPower||a.power>1)return false;
  restoreDiscs(m.board);
  const p=active(m,a.slot),prior21=chance21(m,a,p);launch(m.board,{...a,angle:releaseAngle(p,a.angle)},powerLimit(p));
  if(m.recordReplays){
   m.currentShot=recordShot(m.board,a.slot,p,a,m.turn,m.kick);
   m.currentShot.time21=clockText(m);m.currentShot.half=m.half;m.currentShot.on=m.on.map(row=>row.slice());
+  // The actual plan is public after the restart. Never include a
+  // pending order, the coach's book or notes. No entry for a drill.
+  const prior=m.shots20?.at(-1);
+  if(!m.practice&&!m.decider&&(m.kick||prior?.half!==m.half||prior?.number!==m.count)&&
+     m.active21?.length===2&&m.active21.every(v=>modCoreFormations.legal(v?.points))){
+   m.currentShot.plans49=m.active21.map(v=>({
+    points:v.points.map(p=>p.slice()),name:v.name||modCoreFormations.label21(v.points)
+   }));
+  }
   m.currentShot.fitness=m.on.map((ids,s)=>ids.map(i=>m.teams[s].roster[i].fit));
  }
  m.opening23??=m.active21?.map(x=>x?.name);

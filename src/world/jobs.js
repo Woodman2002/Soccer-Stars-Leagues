@@ -8,9 +8,45 @@ function reputation17(w){
  const b=hall32.me(w);
  return clamp((b?.reputation??w.unemployed20?.rep??50)-Math.min(6,(w.year-(w.unemployed20?.year??w.year))*1.1),1,99)
 }
+// A board gives weight to evidence that addresses an above-average
+// priority of this job. A second certificate does not stack on the first.
+// This is a hiring judgement only, never a change to skills or reputation.
+function diploma49(w,t,b){
+ const held=modWorldEducation.diplomas(w,b.id);
+ if(!held.length)return;
+ const board=t.board20,goal=modWorldBoard.currentGoal45(w,t);
+ const urgency=goal?.type==='stay'?1-board.risk:goal?.type==='europe'?board.europe:
+  goal?.type==='up'||goal?.type==='rank'&&goal.target===1?board.ambition:0;
+ const size=Math.max(1,t.roster.length);
+ let young=0,unhappy=0,expiry=0;
+ for(const p of t.roster){
+  if(p.age<=22)young++;
+  if(p.mood17?.state>=2)unhappy++;
+  if(p.contract===1||p.loan)expiry++;
+ }
+ const need={
+  tactics:board.immediate*(1+urgency),
+  youth:board.youth*(1+young/size),
+  social:board.patience*(1+unhappy/size),
+  market:board.investment*(1+expiry/size)
+ };
+ const keys=Object.keys(need);
+ let key;
+ for(const k of keys)if(held.includes(k)&&(!key||need[k]>need[key]))key=k;
+ if(!key)return;
+ const mean=Object.values(need).reduce((sum,n)=>sum+n,0)/keys.length;
+ const alignment=need[key]>mean?1-mean/need[key]:0;
+ const uncertainty=modWorldCoachRecord.unfamiliarity49(w,b);
+ const project={tactics:'onze sportieve opdracht',youth:'de ontwikkeling van jong talent',
+  social:'de begeleiding van de groep',market:'de opbouw van de selectie'}[key];
+ // Use the ordinary club-fit scale and shrink it with the same prior
+ // as performance. Results and previous employers are never scored again.
+ return {key,name:modWorldEducation.courses[key].name,project,uncertainty,weight:alignment*4*uncertainty}
+}
+const impression49=(w,t,id)=>(noise(w,t,id,'inschatting')-.5)*(1-t.board20.skill)*12;
 // Compare the work done, the proposed football and the employer's actual
 // circumstances. The ranking and the overall trainer rating are not inputs.
-function suitability(w,t,b,style=b.style??.5){
+function suitability(w,t,b,style=b.style??.5,review){
  const board=t.board20,q=quality(t),identity=t.clubStyle??t.style;
  const skills=b.craft32||craft32.scores(b.id,55),track=modWorldCoachRecord.track(w,b.id);
  const record=(b.record22||[]).slice(-5);
@@ -20,9 +56,11 @@ function suitability(w,t,b,style=b.style??.5){
  const expectations=clamp((q-55)*.17,-3,6)*(1-Math.min(1,games/24));
  const focus=(skills.youth-55)*board.youth+(skills.social-55)*board.immediate+
   ((identity<.4?skills.defence:identity>.6?skills.attack:skills.adapt)-55)*.6;
- const opinion=(noise(w,t,b.id,'inschatting')-.5)*(1-board.skill)*12;
+ const opinion=impression49(w,t,b.id);
+ const diploma=diploma49(w,t,b);
+ if(review)review.diploma=diploma;
  return (track-50)*.36+experience-expectations+clamp(focus*.07,-4,4)
-  +hall32.affinity(w,b.id,t.id)+opinion-7*Math.abs(style-identity)
+  +hall32.affinity(w,b.id,t.id)+opinion-7*Math.abs(style-identity)+(diploma?.weight||0)
 }
 // The strength of a competition is revised from the clubs competing there.
 // Neither a tier label nor a club name sets the appeal of a coaching job.
@@ -84,7 +122,10 @@ function leaveProfession(w,b){
 // attractive through security, loyalty, support or a credible route back.
 function declinesRenewal(w,t,offer){
  const b=t.boss20,d=b?.deal21;
- if(!d||d.until>w.year||d.renew22||b.caretaker21||b.id==='me')return false;
+ if(!d||d.renew22||b.caretaker21||b.id==='me')return false;
+ // Ordinary annual reviews wait for expiry. A binding longer term
+ // offered by the owner still needs this coach's agreement.
+ if(d.until>w.year&&!(offer.start===w.year+1&&offer.start+offer.years-1>d.until))return false;
  const a=modCoreStrategy.traits22(b,t.style);
  const q=quality(t),out=expectations(w,t,b,t.manager,t.style);
  const league=w.strength[t.country][t.division];
@@ -97,7 +138,7 @@ function declinesRenewal(w,t,offer){
 }
 function prospects25(w,t,reputation,expected,place){
  const b=t.boss20,d=b?.deal21;
- const turnover=!!(b?.caretaker21||modWorldCoachMarket.retiring25(w,b,b?.age+1)||
+ const turnover=!!(b?.caretaker21||b?.retirementNotice49===w.year||
   d&&d.until<=w.year&&declinesRenewal(w,t,modWorldDeals.draftCoach21(w,t,w.year+1)));
  const gap=place-expected,opinion=suitability(w,t,hall32.me(w)),change=noise(w,t,'me','interesse bestuur');
  return {turnover,change,opinion,gap,interest:(turnover||gap>=2)&&change<1/(1+Math.exp(-(opinion+3)/3))};
@@ -118,7 +159,8 @@ function vacancy(w,t,orders={}){
  const turnover=interim||w.day>=105&&prospects25(w,t,0,expected,place).turnover;
  const urgent=interim||gap>=3+Math.round(t.board20.patience)&&w.day>=75&&t.support20<55;
  if(!turnover&&gap<2)return;
- const reason=interim?'Interim-trainer in functie':urgent?'Bestuur overweegt direct ingrijpen':turnover?'Mogelijk vertrek na dit seizoen':'Onder de sportieve verwachting';
+ const reason=interim?'Interim-trainer in functie':urgent?'Bestuur overweegt direct ingrijpen':
+  b.retirementNotice49===w.year?'De trainer heeft zijn pensioen aangekondigd':turnover?'Mogelijk vertrek na dit seizoen':'Onder de sportieve verwachting';
  return {t,place,rank:place,expected,gap,reason,now:!w.finished&&urgent&&w.day<finals16(w),urgent}
 }
 function openings15(w){
@@ -139,9 +181,11 @@ function currentSpell(w,t){
  if(!since)return null;
  return (hall32.current(w).form[id]||[]).filter(r=>r[1]===t.id&&r[0]>=since&&r[5]!=null)
 }
-function dismissal(w){
- if(w.custom||!w.finished||w.unemployed20||w.owner21?.active===w.club||w.quit20||w.private21?.resign)return null;
- const me=w.teams[w.club],r=boardReport(w),c=w.private21?.contract;
+function dismissal(w,report){
+ // Notice given during the season takes precedence. A click on the final
+ // screen cannot retrospectively turn a dismissal into a resignation.
+ if(w.custom||!w.finished||w.unemployed20||w.owner21?.active===w.club||w.private21?.resign)return null;
+ const me=w.teams[w.club],r=report??boardReport(w),c=w.private21?.contract;
  const own=(me.boss20?.record22||[]).filter(x=>x.club===w.club&&x.year===w.year);
  const games=own.reduce((n,x)=>n+x.w+x.d+x.l,0);
  if(c?.until<=w.year&&w.private21.next?.club!==w.club||r.played<10||games<7||r.goals[0].met)return null;
@@ -152,6 +196,20 @@ function dismissal(w){
  const threshold=48-13*r.patience-Math.min(6,injured*1.5)-Math.min(6,cost/Math.max(1,c?.pay||0)*2);
  if(pressure<3||r.trust>threshold)return null;
  return 'Het bestuur beëindigt je contract na plaats '+r.rank+' en een vertrouwen van '+r.trust+'/100.';
+}
+function option49(w,report){
+ const a=w.private21,c=a?.contract;
+ return !!(c?.extend&&c.until===w.year&&!a.resign&&!a.next&&!w.jobOffer?.signed&&
+  report.trust>=35-Math.round(w.teams[w.club].board20.patience*6));
+}
+function closingChoice49(w,report){
+ const a=w.private21,c=a?.contract,signed=!!w.jobOffer?.signed;
+ if(!w.finished||w.custom||w.unemployed20||!c||c.club!==w.club||c.released)return {signed,canQuit:false};
+ report??=boardReport(w);
+ const reason=dismissal(w,report),resigned=!!(a.resign&&!a.next&&!signed),option=option49(w,report);
+ const expires=!signed&&!a.next&&!resigned&&!option&&c.until<=w.year;
+ const canQuit=!signed&&!a.next&&!resigned&&!reason&&!expires;
+ return {signed,reason,resigned,option,expires,canQuit};
 }
 // A board can act on its latest league result. Assess only games managed by
 // this coach. In particular, a successor does not inherit a losing streak.
@@ -264,17 +322,21 @@ function standDown(w,t){
  const {deal21,...person}=b;
  if(!w.finished||!modWorldCoachMarket.retiring25(w,b))t.assistant40={...person,rating:t.manager,style:t.style,ageYear40:w.year+Number(!!w.finished)};
 }
+// Preview the club's real deputy without appointing anyone or changing a
+// save. Once the deputy teaches, keep this person available for later cover.
+function deputy49(w,t,year=w.year,day=w.day){
+ if(t.assistant40)return t.assistant40;
+ const id='I'+t.id+'-'+year+'-'+day;
+ return {id,...modWorldCoachRecord.person(w,t,id),age:31+Math.floor(noise(w,t,id,'leeftijd assistent')*25),jobs:[],
+  rating:modWorldCoachMarket.entrant25(w,id),style:t.clubStyle??t.style,ageYear40:year,
+  assistant40:true,caretaker21:true,cover11:true};
+}
 function cover(w,t,year=w.year,initial=false){
- const back=t.assistant40;
+ const back=deputy49(w,t,year);
  delete t.assistant40;
- if(back){
-  back.age+=Math.max(0,year-back.ageYear40);
-  delete back.ageYear40
- }
- const id=back?.id??'I'+t.id+'-'+year+'-'+w.day;
- t.manager=back?.rating??modWorldCoachMarket.entrant25(w,id);
- t.style=back?.style??t.clubStyle??t.style;
- const person=back||{id,...modWorldCoachRecord.person(w,t,id),age:31+Math.floor(noise(w,t,id,'leeftijd assistent')*25),jobs:[]};
+ const {ageYear40,rating,style,...person}=back;
+ person.age+=Math.max(0,year-ageYear40);
+ t.manager=rating;t.style=style;
  t.boss20={...person,year,caretaker21:true,cover11:true,assistant40:true};
  modWorldPlayerDialogue.handover(w,t,initial);
  if(year===w.year)t.boss20.deal21=modWorldDeals.interimContract22(w,t);
@@ -282,6 +344,7 @@ function cover(w,t,year=w.year,initial=false){
  (t.coachingHistory??=[]).unshift(t.coachAppointment)
 }
 function clearDesk(w){
+ if(w.club!==w.owner21?.active)modWorldLoans.closeRentDesk49(w,w.teams[w.club]);
  // The employer paid for scouting. Neither the work nor another club's
  // contacts disappear when this manager leaves.
  talent29.leaveScouts42(w,w.teams[w.club],w);
@@ -289,9 +352,14 @@ function clearDesk(w){
  for(const o of w.offers||[])modWorldMarket.logBid(w,o,'Trainer vertrokken');
  const kept=Object.fromEntries(Object.entries(w.saleListings||{}).filter(([,x])=>x.owner===w.owner21?.active));
  Object.assign(w,{watchlist:[],offers:[],saleListings:kept,incoming:null,scout:null});
- for(const k of ['inbox28','pitches28','invitation'])delete w[k];
+ for(const k of ['inbox28','pitches28','invitation','friendlyRequests'])delete w[k];
  const a=w.private21;
- if(a){delete a.invite;delete a.resign;a.extra={}}
+ if(a){
+  // Paid services outlive the employment. An unapproved request expires
+  // with the mandate and cannot revive after a later reappointment.
+  for(const x of a.talks||[])if(x.club===w.club&&x.due!=null&&!x.closed)x.closed=true;
+  delete a.invite;delete a.resign;a.extra={}
+ }
 }
 function changeEmployer(w,destination,reason,now=false){
  const from=w.teams[w.club],to=w.teams[destination],free=w.unemployed20;
@@ -299,14 +367,14 @@ function changeEmployer(w,destination,reason,now=false){
  const year=w.year+Number(!now),day=now?w.day:0;
  if(!free){
   if(w.year-from.boss20.year>=5&&from.boss20.cups>=2)from.iconCoach20=true;
-  from.support20=Math.max(2,from.support20-(reason?1:from.iconCoach20?10:4));
+  modWorldDeals.support49(w,from,Math.max(0,from.support20-(reason?1:from.iconCoach20?10:4)),'coach',from.boss20.name);
   cover(w,from,year)
  }
  const prev=to.boss20;
  if(prev){
   standDown(w,to);
   hall32.leave(w,prev,prev.caretaker21?'Einde interim':prev.deal21?.until<=w.year&&!now?'Einde contract':'Vervangen door opvolger');
-  if(!prev.caretaker21&&prev.id!=='me'&&!modWorldCoachMarket.retiring25(w,prev)&&!w.globe20.coaches.some(x=>x.id===prev.id))
+  if(!prev.caretaker21&&prev.id!=='me'&&(!w.finished||!modWorldCoachMarket.retiring25(w,prev))&&!w.globe20.coaches.some(x=>x.id===prev.id))
    w.globe20.coaches.push({...prev,rating:to.manager,style:to.style,jobs:[...(prev.jobs||[]),to.id]})
  }
  clearDesk(w);
@@ -323,11 +391,21 @@ function changeEmployer(w,destination,reason,now=false){
  modWorldPlayerDialogue.handover(w,to);
 }
 function apply15(w,id){return modWorldCoachTalk.apply(w,id)}
-function coachInterest(w){
+function coachInterest(w,duty){
  const notice=inSeason40(w);
- const message=modWorldCoachTalk.daily(w,prospects25);
+ // Ask at the weekly staffing review once succession planning starts.
+ // Save a public answer on the person. Opening a vacancy list must
+ // neither conduct this meeting nor consult the year-end decision.
+ if(!w.custom&&!w.finished&&w.day>=105&&w.day%7===0){
+  for(const t of Object.values(w.teams)){
+   const b=t.boss20;
+   if(!b||b.caretaker21||b.year>w.year||t.insolvent22||t.pending22||b.retirementNotice49===w.year)continue;
+   if(modWorldCoachMarket.retiring25(w,b,b.age+1))b.retirementNotice49=w.year;
+  }
+ }
+ const message=modWorldCoachTalk.daily(w,prospects25,duty);
  if(notice&&message)modWorldMarket.note(w,message);
  return notice||message
 }
-return {prospectsLevel,yearsFree,expectations,wageInterest,leaveProfession,declinesRenewal,currentSpell,reputation17,apply15,openings15,changeEmployer,coachInterest,dismissal,vacancies,vacancy,allowed,cover,standDown,clearDesk,suitability};
+return {prospectsLevel,yearsFree,expectations,wageInterest,leaveProfession,declinesRenewal,currentSpell,reputation17,apply15,openings15,changeEmployer,coachInterest,dismissal,option49,closingChoice49,vacancies,vacancy,allowed,cover,deputy49,standDown,clearDesk,suitability,diploma49,impression49};
 })();

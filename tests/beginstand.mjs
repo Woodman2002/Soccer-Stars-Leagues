@@ -33,3 +33,12 @@ export function oudeBeginstand(seed,club='c0'){
  const {w}=JSON.parse(data);
  return club==='c0'?w:aanstelling(w,club);
 }
+
+// The dividend boundary relies on the exact opening payroll and cash
+// reserves of 2.48. Reproduce the input with tools/fondsopening49.mjs.
+// Every calculation and posting still runs in the current game.
+export function fondsenBeginstand(){
+ const bytes=gunzipSync(readFileSync(new URL('./beginstanden/fondsen123.json.gz',import.meta.url)));
+ assert.equal(createHash('sha256').update(bytes).digest('hex'),'83027cd5e28e10e275c473121ad019d449eae6ce119a04f17dfaa575c282a8e6');
+ return JSON.parse(bytes);
+}

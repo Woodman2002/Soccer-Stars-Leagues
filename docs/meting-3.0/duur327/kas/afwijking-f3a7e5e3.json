@@ -1,0 +1,65 @@
+{
+  "bron": "f3a7e5e333368b78a9cac3d8650b3a750f99d7530821f949a4d63652361eb004",
+  "jaar": 1,
+  "afwijkingen": 7,
+  "waargenomen": [
+    {
+      "S": 1,
+      "dag": null,
+      "id": "c36",
+      "soort": "verschil",
+      "euro": -1,
+      "oorzaak": "Dagtotaal sales"
+    },
+    {
+      "S": 1,
+      "dag": null,
+      "id": "c2",
+      "soort": "verschil",
+      "euro": -1,
+      "oorzaak": "Kas volgende werkstand"
+    },
+    {
+      "S": 1,
+      "dag": 0,
+      "id": "c3",
+      "soort": "verschil",
+      "euro": -1,
+      "oorzaak": "Openingsstand cash wijkt af"
+    },
+    {
+      "S": 1,
+      "dag": null,
+      "id": "c1",
+      "soort": "verschil",
+      "euro": -1,
+      "oorzaak": "Openstaande vorderingen"
+    },
+    {
+      "S": 1,
+      "dag": 172,
+      "id": "c0",
+      "soort": "verschil",
+      "euro": -1,
+      "oorzaak": "Rente over hoofdsom wijkt af"
+    },
+    {
+      "S": 1,
+      "dag": 1,
+      "id": "extRSA",
+      "soort": "verschil",
+      "euro": 1,
+      "oorzaak": "Transferrichting extern"
+    }
+  ],
+  "gevolg": [
+    {
+      "S": 1,
+      "dag": null,
+      "id": "c1",
+      "soort": "verschil",
+      "euro": 1,
+      "oorzaak": "Activa"
+    }
+  ]
+}

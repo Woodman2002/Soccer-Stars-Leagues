@@ -1,0 +1,11 @@
+jaar;id;club;klasse;duels;uitspraak;tekort;dekking;boedel;kas_volgend;klasse_volgend;spelers_volgend;loonschuld_volgend;duels_volgend;uitspraak_volgend;marge
+1;c232;Heist;4;16;toezicht;1799;922000;0;-1799;4;10;0;16;puntenaftrek;920201
+2;c271;Boavista;5;4;toezicht;20619;218000;0;-2619;4;4;0;15;volgen;197381
+3;c236;Oostende;5;3;toezicht;10478;376000;0;-2478;4;6;0;16;hersteld;365522
+4;c232;Heist;4;15;degradatie;160408;162000;0;-18217;5;1;131191;0;failliet;1592
+5;c271;Boavista;5;4;hogere licentie geweigerd;129410;264000;0;-74110;5;3;55300;0;failliet;134590
+6;c236;Oostende;4;16;verbod;77945;454000;0;-47294;4;4;30651;0;failliet;376055
+7;c268;Mafra;4;17;verbod;8007;293054;0;0;4;2;8007;16;hersteld;285047
+8;c232;Heist;4;13;uitgavenbeperking;4643;620523;0;-849;4;7;3794;16;volgen;615880
+9;c28;VVV-Venlo;5;0;hogere licentie geweigerd;578939;640000;0;-128429;5;1;450510;0;failliet;61061
+10;c271;Boavista;5;3;verbod;14675;164000;0;6325;4;5;0;;;149325

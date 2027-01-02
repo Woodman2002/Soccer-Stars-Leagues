@@ -101,14 +101,24 @@ test('Weekherstel · bij verkoop van twee onderdelen vervalt hetzelfde veldinkom
 test('Hersteladvies · koop op dag 164 telt alleen voor het nog te betalen deel tot de volgende loonronde',()=>{
  // Neither day 162 nor day 164 is a regular weekly hearing. Use the same
  // advice available to the owner between hearings, then execute real terms.
- const base=oudeBeginstand(123); // De in deze overeenkomst getoetste koopoptie bedraagt € 2.560.000.
- for(const security42 of ['half','part','paid']){
+ const base=oudeBeginstand(123);
+ // The earlier binding price stays valid. For a fresh offer the assessment
+ // must not read the private growth forecast, even via the market value.
+ for(const price28 of [2560,undefined])for(const security42 of ['half','part','paid']){
   const w=structuredClone(base),t=w.teams.c0,s=w.teams.c1,p=s.roster[7];
   t.cash=8766.396;t.roster.splice(4);p.contract=3;p.available20=w.year;
-  assert.ok(L.borrow(w,s.id,p.id,.75,true,{must28:true,goal:0,rights:0,security42,split42:true}));
+  const terms={must28:true,goal:0,rights:0,security42,split42:true,price28};
+  const copy=structuredClone(w);
+  copy.teams.c1.roster[7].potential=99;
+  assert.ok(L.borrow(w,s.id,p.id,.75,true,terms));
+  assert.ok(L.borrow(copy,s.id,p.id,.75,true,terms));
   const {option,purchase42:{deposit,advance,later}}=p.loan;
-  assert.equal(option,2560);assert.equal(deposit+advance,security42==='paid'?2560:1280);
-  assert.equal(later,security42==='paid'?0:640);
+  const price=price28??2536,first=price/2;
+  assert.equal(option,price);
+  assert.equal(copy.teams.c0.roster.find(a=>a.id===p.id).loan.option,price);
+  assert.equal(deposit,security42==='half'?first:0);
+  assert.equal(advance,security42==='paid'?price:security42==='part'?first:0);
+  assert.equal(later,security42==='paid'?0:price/4);
   const now=option-deposit-advance-later;
   pay(w,49);late(w,t,20);assert.equal(w.day,162);
   const advice=G.recoveryPlan44(w,t);

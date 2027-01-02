@@ -1,0 +1,4 @@
+﻿jaar;dag;id;club;klasse;duels;kas_begin;loon_begin;laagste_kas;eerste_signaal;eerste_loon;termijn;afstoting;tekort;dekking;spelerrechten;gebouwen;kas_slot;spelers;trainer;roodstand;hoofdsom;transfers;vorderingen;betaald;open;krediet_nieuw;herstart;opgeheven
+4;172;c230;Virton;5;5;-28656;35555;-30656;172;0;false;0;138561;85000;85000;0;-19395;117012;2154;19395;0;0;138561;0;138561;5000;5;false
+5;172;c26;Vitesse;4;0;-116840;1000;-118840;7;0;false;0;215567;69000;69000;0;-142605;68962;4000;142605;0;0;215567;0;215567;17000;6;false
+5;35;c232;Heist;5;0;-18217;131191;-20217;21;0;true;0;153154;67000;0;0;-24496;128681;9077;24496;0;0;162254;0;162254;5000;6;false

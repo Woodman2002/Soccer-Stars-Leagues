@@ -48,4 +48,11 @@ test('Herhalingen gebruiken dezelfde grensnotatie als de schotkaart',async()=>{
  globalThis.document={addEventListener(){},documentElement:{classList:{toggle(){}}}};
  const {ui_shared:S}=await engine('ui/game.js','ui/install.js');
  assert.deepEqual([0,2,5,497,994,995,1000].map(S.shotChance),['<0,01','<0,01','0,01','0,50','0,99','>0,99','>0,99']);
+ assert.deepEqual([15,145,285,495,575].map(S.shotChance),['0,02','0,15','0,29','0,50','0,58']);
+ assert.equal(S.shotLabel(100),'xG 0,10 · geschatte scoringskans 10%');
+ assert.equal(S.shotLabel(0),'xG <0,01 · geen treffers in de proef');
+ assert.equal(S.shotLabel(2),'xG <0,01 · geschatte scoringskans 0,2%');
+ assert.equal(S.shotLabel(998),'xG >0,99 · geschatte scoringskans 99,8%');
+ assert.equal(S.shotLabel(1000),'xG >0,99 · alle proeven raak');
+ assert.equal(S.shotLabel(null),'geen kansmeting');
 });

@@ -17,6 +17,22 @@ import {writeFileSync} from 'node:fs';
 const {world_career:C,world_competitions:K}=await engine();
 const w=C.createWorld('c204',23901);
 const group=K.division(w,'België',Number(process.argv[2]));
+// Laat de vier hoogste teams elk een andere zege boeken. De nummers 1,
+// 2 en 4 liggen zo op punten en doelsaldo vast, zonder de invoervolgorde
+// te gebruiken als sportieve uitslag bij acht keer nul punten.
+const events=[];
+for(const d of new Set([0,Number(process.argv[2])])){
+ const league=K.division(w,'België',d);
+ for(let i=0;i<4;i++){
+  const match=w.fixtures.find(f=>f.type==='league'&&f.h===league[i]&&f.a===league[7-i]);
+  events.push({match,goals:4-i});
+ }
+}
+for(const {match,goals} of events.sort((a,b)=>a.match.day-b.match.day)){
+ w.day=match.day;
+ C.commitMatch(w,match,[goals,0],0);
+}
+if(K.standings(w,'België',Number(process.argv[2]))[3].id!==group[3])throw Error('Geen vierde plek');
 w.winners['België']=group[3];
 writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
 """,str(save),str(tier)],check=True)
@@ -45,7 +61,7 @@ writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
         help=p.locator('details.qualification').filter(has_text='Europese plaatsen voor S2')
         help.locator('summary').tap()
         expect(help).to_contain_text('Bekerwinnaar')
-        expect(help).to_contain_text('dag 17')
+        expect(help).to_contain_text('22 jul 2027')
         expect(help).to_contain_text('2027/28')
         expect(help).to_contain_text('Wint nummer 4 de beker?')
         expect(help).to_contain_text('nummer 2 naar de Conference League')

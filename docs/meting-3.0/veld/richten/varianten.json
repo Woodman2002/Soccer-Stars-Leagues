@@ -1,0 +1,632 @@
+[
+  {
+    "worker": "12300f6493807a2adfc4ce815659f1aaa4bdbb60febad40d6e3adf610ba15b06",
+    "version": "v24.22.3",
+    "first": 74123,
+    "count": 2,
+    "cases": [
+      [
+        "c103",
+        "c33"
+      ],
+      [
+        "c23",
+        "c33"
+      ],
+      [
+        "c103",
+        "c102"
+      ],
+      [
+        "c68",
+        "c33"
+      ],
+      [
+        "c23",
+        "c2"
+      ],
+      [
+        "c103",
+        "c32"
+      ]
+    ],
+    "N": 256,
+    "variant": "samen",
+    "all": {
+      "games": 48,
+      "turns": 1530,
+      "changes": 275,
+      "distribution": [
+        114,
+        69,
+        92
+      ],
+      "delta": -7.17578125,
+      "totals": {
+        "original": {
+          "exact": 139,
+          "played": 90,
+          "goals": 22619,
+          "own": 493
+        },
+        "combined": {
+          "exact": 106,
+          "played": 74,
+          "goals": 20564,
+          "own": 275
+        }
+      }
+    },
+    "seeds": {
+      "74123": {
+        "games": 24,
+        "turns": 753,
+        "changes": 136,
+        "distribution": [
+          60,
+          40,
+          36
+        ],
+        "delta": -5.69921875,
+        "totals": {
+          "original": {
+            "exact": 65,
+            "played": 37,
+            "goals": 9548,
+            "own": 122
+          },
+          "combined": {
+            "exact": 47,
+            "played": 30,
+            "goals": 8135,
+            "own": 168
+          }
+        }
+      },
+      "74124": {
+        "games": 24,
+        "turns": 777,
+        "changes": 139,
+        "distribution": [
+          54,
+          29,
+          56
+        ],
+        "delta": -1.4765625,
+        "totals": {
+          "original": {
+            "exact": 74,
+            "played": 53,
+            "goals": 13071,
+            "own": 371
+          },
+          "combined": {
+            "exact": 59,
+            "played": 44,
+            "goals": 12429,
+            "own": 107
+          }
+        }
+      }
+    },
+    "play_on": {
+      "original": {
+        "games": 24,
+        "turns": 764,
+        "changes": 140,
+        "distribution": [
+          56,
+          40,
+          44
+        ],
+        "delta": -3.80078125,
+        "totals": {
+          "original": {
+            "exact": 76,
+            "played": 49,
+            "goals": 11757,
+            "own": 133
+          },
+          "combined": {
+            "exact": 55,
+            "played": 42,
+            "goals": 10747,
+            "own": 96
+          }
+        }
+      },
+      "combined": {
+        "games": 24,
+        "turns": 766,
+        "changes": 135,
+        "distribution": [
+          58,
+          29,
+          48
+        ],
+        "delta": -3.375,
+        "totals": {
+          "original": {
+            "exact": 63,
+            "played": 41,
+            "goals": 10862,
+            "own": 360
+          },
+          "combined": {
+            "exact": 51,
+            "played": 32,
+            "goals": 9817,
+            "own": 179
+          }
+        }
+      }
+    },
+    "teams": {
+      "c103/c33": {
+        "games": 8,
+        "turns": 256,
+        "changes": 61,
+        "distribution": [
+          25,
+          14,
+          22
+        ],
+        "delta": -0.97265625,
+        "totals": {
+          "original": {
+            "exact": 29,
+            "played": 18,
+            "goals": 4586,
+            "own": 128
+          },
+          "combined": {
+            "exact": 23,
+            "played": 15,
+            "goals": 4213,
+            "own": 4
+          }
+        }
+      },
+      "c23/c33": {
+        "games": 8,
+        "turns": 316,
+        "changes": 10,
+        "distribution": [
+          3,
+          5,
+          2
+        ],
+        "delta": -0.45703125,
+        "totals": {
+          "original": {
+            "exact": 4,
+            "played": 3,
+            "goals": 636,
+            "own": 0
+          },
+          "combined": {
+            "exact": 3,
+            "played": 2,
+            "goals": 526,
+            "own": 7
+          }
+        }
+      },
+      "c103/c102": {
+        "games": 8,
+        "turns": 206,
+        "changes": 57,
+        "distribution": [
+          22,
+          13,
+          22
+        ],
+        "delta": -2.23046875,
+        "totals": {
+          "original": {
+            "exact": 32,
+            "played": 25,
+            "goals": 5666,
+            "own": 97
+          },
+          "combined": {
+            "exact": 27,
+            "played": 19,
+            "goals": 5181,
+            "own": 183
+          }
+        }
+      },
+      "c68/c33": {
+        "games": 8,
+        "turns": 250,
+        "changes": 55,
+        "distribution": [
+          24,
+          17,
+          14
+        ],
+        "delta": -1.76953125,
+        "totals": {
+          "original": {
+            "exact": 29,
+            "played": 14,
+            "goals": 3981,
+            "own": 164
+          },
+          "combined": {
+            "exact": 18,
+            "played": 10,
+            "goals": 3417,
+            "own": 53
+          }
+        }
+      },
+      "c23/c2": {
+        "games": 8,
+        "turns": 259,
+        "changes": 38,
+        "distribution": [
+          22,
+          6,
+          10
+        ],
+        "delta": -1.4296875,
+        "totals": {
+          "original": {
+            "exact": 15,
+            "played": 9,
+            "goals": 2515,
+            "own": 39
+          },
+          "combined": {
+            "exact": 10,
+            "played": 6,
+            "goals": 2137,
+            "own": 27
+          }
+        }
+      },
+      "c103/c32": {
+        "games": 8,
+        "turns": 243,
+        "changes": 54,
+        "distribution": [
+          18,
+          14,
+          22
+        ],
+        "delta": -0.31640625,
+        "totals": {
+          "original": {
+            "exact": 30,
+            "played": 21,
+            "goals": 5235,
+            "own": 65
+          },
+          "combined": {
+            "exact": 25,
+            "played": 22,
+            "goals": 5090,
+            "own": 1
+          }
+        }
+      }
+    }
+  },
+  {
+    "worker": "12300f6493807a2adfc4ce815659f1aaa4bdbb60febad40d6e3adf610ba15b06",
+    "version": "v24.22.3",
+    "first": 74123,
+    "count": 2,
+    "cases": [
+      [
+        "c103",
+        "c33"
+      ],
+      [
+        "c23",
+        "c33"
+      ],
+      [
+        "c103",
+        "c102"
+      ],
+      [
+        "c68",
+        "c33"
+      ],
+      [
+        "c23",
+        "c2"
+      ],
+      [
+        "c103",
+        "c32"
+      ]
+    ],
+    "N": 256,
+    "variant": "gedraaid",
+    "all": {
+      "games": 48,
+      "turns": 1536,
+      "changes": 147,
+      "distribution": [
+        63,
+        39,
+        45
+      ],
+      "delta": -2.2421875,
+      "totals": {
+        "original": {
+          "exact": 65,
+          "played": 47,
+          "goals": 10376,
+          "own": 327
+        },
+        "combined": {
+          "exact": 49,
+          "played": 34,
+          "goals": 9566,
+          "own": 91
+        }
+      }
+    },
+    "seeds": {
+      "74123": {
+        "games": 24,
+        "turns": 757,
+        "changes": 75,
+        "distribution": [
+          33,
+          21,
+          21
+        ],
+        "delta": -1.0,
+        "totals": {
+          "original": {
+            "exact": 28,
+            "played": 17,
+            "goals": 4279,
+            "own": 237
+          },
+          "combined": {
+            "exact": 22,
+            "played": 13,
+            "goals": 3842,
+            "own": 56
+          }
+        }
+      },
+      "74124": {
+        "games": 24,
+        "turns": 779,
+        "changes": 72,
+        "distribution": [
+          30,
+          18,
+          24
+        ],
+        "delta": -1.2421875,
+        "totals": {
+          "original": {
+            "exact": 37,
+            "played": 30,
+            "goals": 6097,
+            "own": 90
+          },
+          "combined": {
+            "exact": 27,
+            "played": 21,
+            "goals": 5724,
+            "own": 35
+          }
+        }
+      }
+    },
+    "play_on": {
+      "original": {
+        "games": 24,
+        "turns": 764,
+        "changes": 60,
+        "distribution": [
+          24,
+          16,
+          20
+        ],
+        "delta": -0.40625,
+        "totals": {
+          "original": {
+            "exact": 25,
+            "played": 18,
+            "goals": 3685,
+            "own": 54
+          },
+          "combined": {
+            "exact": 16,
+            "played": 14,
+            "goals": 3530,
+            "own": 3
+          }
+        }
+      },
+      "combined": {
+        "games": 24,
+        "turns": 772,
+        "changes": 87,
+        "distribution": [
+          39,
+          23,
+          25
+        ],
+        "delta": -1.8359375,
+        "totals": {
+          "original": {
+            "exact": 40,
+            "played": 29,
+            "goals": 6691,
+            "own": 273
+          },
+          "combined": {
+            "exact": 33,
+            "played": 20,
+            "goals": 6036,
+            "own": 88
+          }
+        }
+      }
+    },
+    "teams": {
+      "c103/c33": {
+        "games": 8,
+        "turns": 259,
+        "changes": 29,
+        "distribution": [
+          12,
+          11,
+          6
+        ],
+        "delta": -0.9765625,
+        "totals": {
+          "original": {
+            "exact": 12,
+            "played": 8,
+            "goals": 1642,
+            "own": 45
+          },
+          "combined": {
+            "exact": 7,
+            "played": 5,
+            "goals": 1349,
+            "own": 2
+          }
+        }
+      },
+      "c23/c33": {
+        "games": 8,
+        "turns": 318,
+        "changes": 1,
+        "distribution": [
+          1,
+          0,
+          0
+        ],
+        "delta": -0.03515625,
+        "totals": {
+          "original": {
+            "exact": 1,
+            "played": 1,
+            "goals": 77,
+            "own": 0
+          },
+          "combined": {
+            "exact": 1,
+            "played": 0,
+            "goals": 68,
+            "own": 0
+          }
+        }
+      },
+      "c103/c102": {
+        "games": 8,
+        "turns": 206,
+        "changes": 33,
+        "distribution": [
+          14,
+          10,
+          9
+        ],
+        "delta": -0.875,
+        "totals": {
+          "original": {
+            "exact": 15,
+            "played": 12,
+            "goals": 2856,
+            "own": 0
+          },
+          "combined": {
+            "exact": 14,
+            "played": 10,
+            "goals": 2632,
+            "own": 0
+          }
+        }
+      },
+      "c68/c33": {
+        "games": 8,
+        "turns": 249,
+        "changes": 29,
+        "distribution": [
+          14,
+          6,
+          9
+        ],
+        "delta": -0.4296875,
+        "totals": {
+          "original": {
+            "exact": 15,
+            "played": 9,
+            "goals": 1910,
+            "own": 239
+          },
+          "combined": {
+            "exact": 9,
+            "played": 4,
+            "goals": 1649,
+            "own": 88
+          }
+        }
+      },
+      "c23/c2": {
+        "games": 8,
+        "turns": 262,
+        "changes": 22,
+        "distribution": [
+          8,
+          8,
+          6
+        ],
+        "delta": 0.42578125,
+        "totals": {
+          "original": {
+            "exact": 7,
+            "played": 5,
+            "goals": 1370,
+            "own": 0
+          },
+          "combined": {
+            "exact": 8,
+            "played": 5,
+            "goals": 1479,
+            "own": 0
+          }
+        }
+      },
+      "c103/c32": {
+        "games": 8,
+        "turns": 242,
+        "changes": 33,
+        "distribution": [
+          14,
+          4,
+          15
+        ],
+        "delta": -0.3515625,
+        "totals": {
+          "original": {
+            "exact": 15,
+            "played": 12,
+            "goals": 2521,
+            "own": 43
+          },
+          "combined": {
+            "exact": 10,
+            "played": 10,
+            "goals": 2389,
+            "own": 1
+          }
+        }
+      }
+    }
+  }
+]

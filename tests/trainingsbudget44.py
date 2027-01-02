@@ -19,7 +19,7 @@ const w=oudeBeginstand(23901),t=w.teams.c0;
 w.day=1;t.cash=Number(process.argv[2]);
 const i=t.roster.findIndex(a=>T.trainingFee(a)===9);
 const q=F.payPressure44(w,t,null,{fee:9});
-console.log(JSON.stringify({i,cash:t.cash,q}));
+console.log(JSON.stringify({i,cash:t.cash,q,date:q&&C.dateLabel(w,q.day)}));
 writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
 """,str(backup),'99.449' if risk else '200']))
     with install(browser,ZIP,touch=True) as page:
@@ -33,9 +33,13 @@ writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
         block=page.locator('#sheet .manage15').filter(has_text='Extra training')
         expect(block).to_contain_text('9.000')
         if risk:
-            assert facts['q']['extra']>0
-            expect(block).to_contain_text('dag '+str(facts['q']['day']))
-            expect(block).to_contain_text(f"{round(1000*facts['q']['extra']):,}".replace(',','.'))
+            # De vaste beginstand van 5 juli 2026 bereikt op speeldag 17 het eerste tekort.
+            q=facts['q']
+            assert q['first']==q['day']==17 and facts['date']=='22 jul'
+            assert q['without']==0 and q['peak']==q['extra']>0
+            amount=f"{round(1000*q['extra']):,}".replace(',','.')
+            expect(block).to_contain_text(f"Op {facts['date']} 2026 komt de club naar verwachting € {amount} tekort.")
+            expect(block).to_contain_text('Zonder deze keuze kan de club die betaling wel doen.')
             expect(block).to_contain_text('Je kunt de training uitstellen')
         else:
             assert not facts['q']

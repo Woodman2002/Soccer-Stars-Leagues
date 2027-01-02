@@ -1,0 +1,9 @@
+﻿versie;id;club;groep;niveau;sportief;definitief;kas_voor;loon_voor;loon_na;weg;heen;kas_nieuw;eigen;achterstand;licentie
+oud;c33;Helmond Sport;wachtkamer;4;5;5;90523;189696;189696;0;0;61829;12;0;ok
+oud;c99;Fortuna Düsseldorf;wachtkamer;4;5;5;441918;916084;869440;1;1;544112;9;0;ok
+oud;c164;Juve Stabia;wachtkamer;4;5;5;244958;1027520;1027520;2;1;965561;10;0;ok
+oud;c271;Boavista;wachtkamer;4;5;5;66213;101816;101816;2;0;-2908;5;0;oversight
+nieuw;c33;Helmond Sport;wachtkamer;4;5;5;90523;189696;189696;0;0;61829;12;0;ok
+nieuw;c99;Fortuna Düsseldorf;wachtkamer;4;5;5;441918;916084;869440;1;1;544112;9;0;ok
+nieuw;c164;Juve Stabia;wachtkamer;4;5;5;244958;1027520;1027520;2;1;965561;10;0;ok
+nieuw;c271;Boavista;wachtkamer;4;5;5;66213;101816;101816;2;0;-2908;5;0;oversight

@@ -1,0 +1,7 @@
+S;id;club;land;opening;dag;keuze;type;kas;loon_open;voorstel;opbrengst;restkas;loon_betaald;verschil_onderhoud;verschil_exploitatie;huur;service_afkoop;herbouw;herbouw_dagen;bezwaar
+5;c19;FC Volendam;Nederland;D3;0;stand;serviceQuote;-21860;81288;1;;;;19748;;12760;19748;;;Onvoldoende kas na reservering voor vaste termijnen, seizoenkaarten en de eerstvolgende loonbetaling
+5;c19;FC Volendam;Nederland;D3;20;stand;serviceQuote;0;91405;1;;;;19748;;12760;19748;;;Onvoldoende kas na reservering voor vaste termijnen, seizoenkaarten en de eerstvolgende loonbetaling
+5;c19;FC Volendam;Nederland;D3;91;stand;serviceQuote;0;161674;1;;;;19748;;12760;19748;;;Onvoldoende kas na reservering voor vaste termijnen, seizoenkaarten en de eerstvolgende loonbetaling
+5;c268;Mafra;Portugal;W;0;stand;serviceQuote;-12942;108657;1;;;;4559;;605;4559;;;Onvoldoende kas na reservering voor vaste termijnen, seizoenkaarten en de eerstvolgende loonbetaling
+5;c268;Mafra;Portugal;W;20;stand;serviceQuote;-5043;110923;1;;;;4559;;605;4559;;;Onvoldoende kas na reservering voor vaste termijnen, seizoenkaarten en de eerstvolgende loonbetaling
+5;c268;Mafra;Portugal;W;91;stand;serviceQuote;-5043;118855;1;;;;4559;;605;4559;;;Onvoldoende kas na reservering voor vaste termijnen, seizoenkaarten en de eerstvolgende loonbetaling

@@ -77,7 +77,12 @@ def run(browser, url, output):
     dialogue, draft = '.coachDialogue', '#sheet .coachDraft'
     check('aanbod', dialogue)
     p.locator('.coachDialogue summary', has_text='Alle voorwaarden').tap()
-    expect(p.locator('.coachDialogue .ctRow', has_text='Gemiddeld per loonweek')).to_contain_text('€')
+    annual = int(p.locator('.coachRate strong').last.inner_text().split('€')[1].strip().replace('.',''))
+    unit, extra = divmod(annual,52)
+    payments = f"{52-extra} × € {unit:,}".replace(',','.')
+    if extra:
+        payments += f" en {extra} × € {unit+1:,}".replace(',','.')
+    expect(p.locator('.coachDialogue .ctRow', has_text='Volledig loonjaar').locator('b')).to_have_text(payments)
     check('voorwaarden', dialogue, '.coachDialogue summary')
     p.locator('.coachDialogue summary', has_text='Alle voorwaarden').tap()
     rate = p.locator('.coachRate strong')
@@ -86,9 +91,18 @@ def run(browser, url, output):
 
     tap('ct34:edit:c0')
     pay = p.locator('#ct-pay')
+    expect(draft_box:=p.locator('.coachDraft')).not_to_contain_text('× € 1.000')
+    expect(draft_box).to_contain_text('stappen van € 1.000')
+    expect(pay).to_have_value(str(annual))
     expect(p.locator('output[for=ct-pay]')).to_have_text(initial)
     expect(p.locator('.coachReview .coachPairs')).to_have_count(0)
-    pay.fill('1000000')
+    for wrong in ['','0','330','3.30.000','330.504','1.000.001.000','1e6','−3.000']:
+        pay.fill(wrong)
+        assert not pay.evaluate('e=>e.validity.valid'),wrong
+        expect(p.locator('.coachReview')).to_contain_text('Controleer')
+    tap('ct34:propose:c0')
+    expect(pay).to_be_visible()
+    pay.fill('1000000000')
     expect(p.locator('output[for=ct-pay]')).to_have_text('€ 1.000.000.000')
     check('maximum', draft)
     # A refused first bid returns to a draft. The previous reason stays visible.
@@ -100,14 +114,14 @@ def run(browser, url, output):
     check('afwijzing', dialogue)
 
     tap('ct34:edit:c0')
-    pay.fill('330')
+    pay.fill('€ 330.000')
     p.locator('#ct-years').select_option('3')
     expect(p.locator('output[for=ct-pay]')).to_have_text('€ 330.000')
     check('voorstel', draft)
     bonus = p.locator('#sheet summary', has_text='Premies en salarisaanpassing')
     bonus.tap()
-    p.locator('#ct-stay34').fill('10')
-    p.locator('#ct-cup34').fill('30')
+    p.locator('#ct-stay34').fill('10000')
+    p.locator('#ct-cup34').fill('30000')
     p.locator('#ct-raise34').fill('31')
     bonus.tap()
     tap('ct34:propose:c0')

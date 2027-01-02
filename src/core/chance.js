@@ -36,27 +36,42 @@ function chanceValue([miss,depth,clear,travel]){
 // seed, the drawn errors, the actual release or the score. For manual shots
 // the same spread is a reference for comparison, never a change to the input.
 //
-// Positive half of the 40 normal midpoint quantiles, rounded to 9 places:
-// statistics.NormalDist().inv_cdf((i + .5) / 40) for i = 20,...,39.
-// The fixed lattice pairs angle stratum i with power stratum (11*i+5)%40.
-// The stride is coprime to 40, covers each marginal exactly once, pairs
-// opposite errors and places ten samples in each quadrant. The bounded
-// cost is independent of the number of near misses or successful trials.
+// Normal midpoint quantiles, positive half of 120 equal strata, i = 60..119.
+// statistics.NormalDist().inv_cdf((i + .5) / 120), rounded to nine places.
+// Start with 40 pairs. They coincide exactly with indices 3k+1 on both
+// axes of the denser lattice since 11(3k+1)+5 = 3(11k+5)+1. Thus the
+// extra probes fill the gaps without repeating or reweighting old rows.
 const halfNormal=[
- .031337982,.094137414,.157310685,.221118713,.285840875,
- .351784345,.419295753,.488776411,.560703032,.635657014,
- .714367440,.797776846,.887146559,.984234960,1.091620367,
- 1.213339622,1.356311745,1.534120544,1.780464342,2.241402728
+ 0.010444474,0.031337982,0.052245180,0.073175243,0.094137414,
+ 0.115141037,0.136195583,0.157310685,0.178496164,0.199762071,
+ 0.221118713,0.242576699,0.264146977,0.285840875,0.307670153,
+ 0.329647051,0.351784345,0.374095410,0.396594286,0.419295753,
+ 0.442215414,0.465369787,0.488776411,0.512453961,0.536422381,
+ 0.560703032,0.585318864,0.610294610,0.635657014,0.661435083,
+ 0.687660394,0.714367440,0.741594044,0.769381839,0.797776846,
+ 0.826830159,0.856598768,0.887146559,0.918545531,0.950877299,
+ 0.984234960,1.018725436,1.054472452,1.091620367,1.130339175,
+ 1.170831119,1.213339622,1.258161561,1.305664526,1.356311745,
+ 1.410699178,1.469612744,1.534120544,1.605729606,1.686670816,
+ 1.780464342,1.893184535,2.036834132,2.241402728,2.638257273
 ];
 const quantiles=halfNormal.map(x=>-x).reverse().concat(halfNormal);
+const coarse=quantiles.length/3;
 function estimateChance(board,turn,aimed,p,spread=modCoreExecution.spread(p)){
  const speed=modCorePlayers.powerLimit(p),tick=modCorePlayers.angleIncrement(p);
  const axis=modCorePlayers.releaseAngle(p,aimed.angle),b=board[10],d=board[aimed.slot];
+ // Use errors relative to the attack, so mirroring the pitch mirrors every
+ // angle/power pair. For a ball exactly on the centre line the shooter's
+ // side breaks the tie, then the rest of the formation in slot order.
+ const lateral=b.y-H/2||d.y-H/2||board.find(z=>z.y!==H/2)?.y-H/2||Math.sin(aimed.angle);
+ const side=(turn?-1:1)*Math.sign(lateral||1);
  const start=Math.hypot((turn?0:W)-b.x,Math.max(0,Math.abs(b.y-H/2)-GOAL));
- const counts=[0,0,0],trials=new Map(),samples=quantiles.length;
- let near=Infinity,close=0,wide=0;
- for(let i=0;i<samples;i++){
-  const sample=modCoreExecution.vary(aimed,p,spread,quantiles[i],quantiles[(11*i+5)%samples]);
+ const counts=[0,0,0],trials=new Map();
+ let near=Infinity,close=0,wide=0,samples=coarse;
+ for(let j=0;j<samples;j++){
+  const k=j-coarse;
+  const i=k<0?3*j+1:3*Math.floor(k/2)+2*(k%2);
+  const sample=modCoreExecution.vary(aimed,p,spread,side*quantiles[i],quantiles[(11*i+5)%quantiles.length]);
   // Snapping the angle and clipping power give some launches real mass,
   // especially at full power. Count each occurrence but settle it only once.
   const key=sample.angle+','+sample.power;
@@ -72,6 +87,12 @@ function estimateChance(board,turn,aimed,p,spread=modCoreExecution.spread(p)){
    if(r.near<20)close++;
    if(r.near<75)wide++;
    near=Math.min(near,r.near);
+  }
+  if(j===coarse-1){
+   // A narrow opening can fall between trials. Refine possible near misses
+   // and apparently perfect shots. Never consult the real release or score.
+   const goals=counts[0]+counts[1]+counts[2];
+   if(goals>=coarse-1||goals===1||(!goals&&wide))samples=quantiles.length;
   }
  }
  // Keep the compact report: goals on the same direction, one step away,

@@ -1,0 +1,13 @@
+id;club;bron;kas;speler;trainer;prognose_oud;prognose_nu;krediet;verbod;tekort_spelers;onvolledig;beperking;herstel;besluit_oud;besluit_nu
+c14;Excelsior;before-8-0.v8.gz;-22103;298794;63154;-321459;-321459;0;True;2;True;Transferverbod. Ook nieuwe huur- en vrije contracten zijn uitgesloten.;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;;
+c14;Excelsior;before-8-17.v8.gz;0;187588;65923;-96762;-96762;0;True;3;True;Transferverbod. Ook nieuwe huur- en vrije contracten zijn uitgesloten.;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;;
+c14;Excelsior;before-8-172-close.v8.gz;0;651054;99154;-856172;-856172;0;True;;;;;bankrupt;bankrupt
+c14;Excelsior;before-7-172-close.v8.gz;0;298794;61154;-384051;-384051;0;True;;;;;;
+c61;Portsmouth;before-8-0.v8.gz;0;416853;72923;-208284;-208284;0;True;2;True;Transferverbod. Ook nieuwe huur- en vrije contracten zijn uitgesloten.;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;;
+c61;Portsmouth;before-8-17.v8.gz;0;0;40875;338233;338233;41000;False;3;True;;;;
+c61;Portsmouth;before-8-172-close.v8.gz;0;429191;41500;-691292;-691292;0;True;;;;;bankrupt;bankrupt
+c61;Portsmouth;before-7-172-close.v8.gz;0;450830;72923;-489776;-489776;0;True;;;;;;
+c235;Deinze;before-8-0.v8.gz;-44080;72790;1096;-194368;-194368;0;True;3;True;Transferverbod. Ook nieuwe huur- en vrije contracten zijn uitgesloten.;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;;
+c235;Deinze;before-8-17.v8.gz;-37050;83806;1327;-194104;-194104;0;True;3;True;Transferverbod. Ook nieuwe huur- en vrije contracten zijn uitgesloten.;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;;
+c235;Deinze;before-8-172-close.v8.gz;-34792;215998;4096;-305911;-305911;0;True;;;;;bankrupt;bankrupt
+c235;Deinze;before-7-172-close.v8.gz;0;72790;1096;-117966;-117966;0;True;;;;;;

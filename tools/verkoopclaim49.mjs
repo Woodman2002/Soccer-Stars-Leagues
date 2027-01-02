@@ -1,0 +1,20 @@
+// Bewaar de doorverkoopclausule vóór de overdracht.
+import assert from 'node:assert/strict';
+import {deserialize} from 'node:v8';
+import {createHash} from 'node:crypto';
+import {readFileSync as file,writeFileSync,mkdirSync} from 'node:fs';
+import {gunzipSync,gzipSync} from 'node:zlib';
+const [src,out]=process.argv.slice(2);
+assert.ok(src&&out,'BRON UIT');
+const hash=x=>createHash('sha256').update(x).digest('hex');
+const worker='99e825dc4a1599e30c8ef087c4d000fc438ed255fb026dde808d7e570f447510';
+const data=file(src+'/before-3-164.v8.gz'),{w,build}=deserialize(gunzipSync(data));
+assert.deepEqual([build,w.seed,w.year,w.day],[worker,23901,3,164]);
+const id='pcbv6bx-2',p=w.teams.c95.roster.find(x=>x.id===id);
+const transfer=w.forward14.find(x=>x.id===id);
+const result={worker,hash:hash(data),id,name:p.name,clause:p.sellOn,day:transfer?.start,from:transfer?.from,to:transfer?.to,fee:transfer?.fee};
+console.log(result);
+assert.deepEqual([p.sellOn.club,p.sellOn.holder,p.sellOn.price],['c271','c95',4]);
+assert.equal(Math.round((9-p.sellOn.price)*p.sellOn.percent/100),1);
+mkdirSync(out,{recursive:true});
+writeFileSync(out+'/verkoopclaim.json.gz',gzipSync(JSON.stringify(result)));

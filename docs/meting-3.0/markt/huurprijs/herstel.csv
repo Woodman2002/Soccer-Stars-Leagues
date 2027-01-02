@@ -1,0 +1,13 @@
+uitgave,tegenproef,kas_eur,eerste_duel,tijd,extra_vacature,bestaande_vacature_meegenomen,sportieve_druk,verlichting,koopgesprek,huur_getekend,huursom_eur,uitlener_ontvangt_eur
+121,False,-1000000,27,27,1,0,2.525365,2.41,False,True,502000,502000
+121,False,0,27,27,1,0,2.525365,0.46,False,True,1406000,1406000
+194,False,-1000000,27,27,1,0,2.525365,2.41,False,True,502000,502000
+194,False,0,27,27,1,0,2.525365,0.46,False,True,1406000,1406000
+206,False,-1000000,27,17,1,1,1.425267,3.36,True,True,502000,502000
+206,False,0,27,27,1,0,2.525365,0.46,False,True,1406000,1406000
+310,False,-1000000,27,17,1,1,1.425267,3.36,True,True,502000,502000
+310,False,0,27,27,1,0,2.525365,0.46,False,True,1406000,1406000
+313,False,-1000000,27,17,1,1,1.425267,3.36,True,True,502000,502000
+313,False,0,27,27,1,0,2.525365,0.46,False,True,1406000,1406000
+310,True,-1000000,27,17,1,0,2.696933,2.41,False,True,502000,502000
+310,True,0,27,27,1,0,2.525365,0.46,False,True,1406000,1406000

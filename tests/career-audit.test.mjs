@@ -23,6 +23,10 @@ test('Metingen volgen de echte basis en markt zonder de wereld, wedstrijd of her
  marketSnapshot(w,{players,finance,jobs},dir,'test','opening');
  const read=path=>JSON.parse(gunzipSync(readFileSync(dir+'/season-1-'+path+'.json.gz')));
  const opening=read('opening');
+ // Summer entrants at the last opening have no later season report.
+ for(const club of Object.values(w.teams)){
+  assert.deepEqual(opening.clubs[club.id].roster.map(p=>[p.id,p.nat]),club.roster.map(p=>[p.id,p.nat]));
+ }
  assert.equal(opening.clubs[left.id].quality,null);
  assert.equal(opening.clubs[left.id].mean,null);
  assert.equal(opening.coaches.length,w.globe20.coaches.length);

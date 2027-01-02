@@ -18,6 +18,7 @@ function school(cash=17){
 test('De eerste profaanbieding weegt de betaaldata, ook als het jaarbudget volstaat',()=>{
  const {w,t,p,d}=school();
  const q=T.ask(w,t,t,p,1.383,3);
+ assert.equal(q.weekly,1.383);
  // The earlier wage remains available to a human. Different projected
  // minutes change the current proposal, never a submitted amount.
  const earlier=T.ask(w,t,t,p,1.424,3);
@@ -31,53 +32,58 @@ test('De eerste profaanbieding weegt de betaaldata, ook als het jaarbudget volst
  assert.ok(!p.race29&&t.cash===17);
  t.cash=100;
  const offer=T.approach42(w,t,t,p,R.view14(w,t));
- assert.equal(offer.q.years,3);assert.equal(offer.q.weekly,1.383);assert.equal(offer.q.fee,3);
+ assert.equal(offer.q.years,3);assert.equal(offer.q.weekly,1.375);assert.equal(offer.q.fee,3);
  assert.equal(offer.q.role,q.role);assert.equal(q.role,1);
 });
-test('Een open jeugdvoorstel reserveert alleen eigen middelen en bij vervangen nooit dubbel',()=>{
- const {w,t,p,d}=school(100);
- const bid=T.approach42(w,t,t,p,d).q;
- assert.equal(F.liveOffers44(w,t).held,0);
- assert.equal(T.offer(w,t,t,p,bid.weekly,bid.years,true),'');
- assert.equal(p.race29.due,6);
- const check=(v,fee,pay)=>{
-  const t=v.teams.c93,a=F.liveOffers44(v,t),b=F.liveOffers44(v,t,p.id);
-  assert.deepEqual([a.held,a.heldPay,b.held,b.heldPay],[fee,pay,0,0]);
-  assert.equal(F.liveOffers44(v,v.teams.c95).held,0);
- };
- check(w,3,1.383);
- check(JSON.parse(JSON.stringify(w)),3,1.383);
- assert.equal(T.offer(w,t,t,p,1.424,3,true),'');
- check(w,3,1.424);
- check(JSON.parse(JSON.stringify(w)),3,1.424);
- assert.equal(T.offer(w,t,t,p,1.5,3,true),'');
- check(w,3,1.5);
- const date=p.race29.due;
- w.day=date+1;check(w,0,0);
- w.day=date;
- assert.equal(T.conclude(w,t,p),true);
- assert.equal(t.cash,97);assert.equal(p.week17,1.5);
- check(w,0,0);
-});
-test('Bij een tweede keuze tellen het tekengeld en de lonen pas vanaf de afgesproken beslisdag',()=>{
- const {w,t,p,d}=school(100);
- const q=T.approach42(w,t,t,p,d).q;
- assert.equal(T.offer(w,t,t,p,q.weekly,q.years,true),'');
- t.cash=20;
- const before=F.payPressure44(w,t,null,{fee:1});
- assert.ok(before);
- const mean=F.paymentCalendar43(w,t,p,{...q,start:p.race29.due})[0].events.find(x=>x.day===17&&x.kind==='pay');
- assert.ok(mean.cash<0);
- assert.equal(before.without,-mean.cash);assert.equal(before.extra,1);
- assert.equal(before.reserved,3);assert.equal(before.reservedPay,1.383);
- const other=t.roster[0],renew={weekly:other.week17,fee:1,renew:true};
- assert.equal(D.continuity42(w,t,other,D.retention20(w,t,other),renew).timing.without,before.without);
- assert.deepEqual(F.payPressure44(w,t,null,{fee:1},F.liveOffers44(w,t)),before);
- assert.equal(F.payPressure44(w,t,null,{fee:1},{held:0,heldPay:0}),null);
- t.cash=6;
- const low=F.payPressure44(w,t,null,{fee:1});
- assert.ok(low.first>=p.race29.due);
-});
+for(const exact of [null,1.383]){
+ const label=exact?'eerder loon':'nieuw voorstel';
+ test('Een open jeugdvoorstel reserveert alleen eigen middelen en bij vervangen nooit dubbel · '+label,()=>{
+  const {w,t,p,d}=school(100);
+  const bid=T.approach42(w,t,t,p,d).q;
+  const offered=exact??bid.weekly;
+  assert.equal(F.liveOffers44(w,t).held,0);
+  assert.equal(T.offer(w,t,t,p,offered,bid.years,true),'');
+  assert.equal(p.race29.due,6);
+  const check=(v,fee,pay)=>{
+   const t=v.teams.c93,a=F.liveOffers44(v,t),b=F.liveOffers44(v,t,p.id);
+   assert.deepEqual([a.held,a.heldPay,b.held,b.heldPay],[fee,pay,0,0]);
+   assert.equal(F.liveOffers44(v,v.teams.c95).held,0);
+  };
+  check(w,3,exact??1.375);
+  check(JSON.parse(JSON.stringify(w)),3,exact??1.375);
+  assert.equal(T.offer(w,t,t,p,1.424,3,true),'');
+  check(w,3,1.424);
+  check(JSON.parse(JSON.stringify(w)),3,1.424);
+  assert.equal(T.offer(w,t,t,p,1.5,3,true),'');
+  check(w,3,1.5);
+  const date=p.race29.due;
+  w.day=date+1;check(w,0,0);
+  w.day=date;
+  assert.equal(T.conclude(w,t,p),true);
+  assert.equal(t.cash,97);assert.equal(p.week17,1.5);
+  check(w,0,0);
+ });
+ test('Bij een tweede keuze tellen het tekengeld en de lonen pas vanaf de afgesproken beslisdag · '+label,()=>{
+  const {w,t,p,d}=school(100);
+  const q=T.approach42(w,t,t,p,d).q;
+  const offered=exact??q.weekly;
+  assert.equal(T.offer(w,t,t,p,offered,q.years,true),'');
+  t.cash=20;
+  const before=F.payPressure44(w,t,null,{fee:1});
+  assert.ok(before);
+  const mean=F.paymentCalendar43(w,t,p,{...q,weekly:offered,start:p.race29.due})[0].events.find(x=>x.day===17&&x.kind==='pay');
+  assert.ok(mean.cash<0);
+  assert.equal(before.without,-mean.cash);assert.equal(before.extra,1);
+  assert.equal(before.reserved,3);assert.equal(before.reservedPay,exact??1.375);
+  const other=t.roster[0],renew={weekly:other.week17,fee:1,renew:true};
+  assert.equal(D.continuity42(w,t,other,D.retention20(w,t,other),renew).timing.without,before.without);
+  assert.deepEqual(F.payPressure44(w,t,null,{fee:1},F.liveOffers44(w,t)),before);
+  assert.equal(F.payPressure44(w,t,null,{fee:1},{held:0,heldPay:0}),null);
+  t.cash=6;
+  const low=F.payPressure44(w,t,null,{fee:1});
+  assert.ok(low.first>=p.race29.due);
+ });
+}
 function red(user){
  const w=structuredClone(sample),t=w.teams.c0,s=w.teams.c1,p=T.list(w,t)[0];
  w.day=17; K.registration22(w);w.registered42=w.year;

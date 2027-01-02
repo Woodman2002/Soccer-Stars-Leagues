@@ -1,0 +1,11 @@
+99e825dc4a1599e30c8ef087c4d000fc438ed255fb026dde808d7e570f447510 → b361f12fd3ab67985e66120a8720c578faecb1ccdea608eed26a3ec52989cf0f
+S1 10 wijzigingsdagen. Vóór een duel 4 → 4 en na het laatste duel 5 → 0 · in de waarneming speelden 1 vervangers 13.9 minuten
+S2 8 wijzigingsdagen. Vóór een duel 0 → 0 en na het laatste duel 8 → 0 · in de waarneming speelden 0 vervangers 0 minuten
+S3 7 wijzigingsdagen. Vóór een duel 6 → 6 en na het laatste duel 1 → 0 · in de waarneming speelden 0 vervangers 0 minuten
+S4 6 wijzigingsdagen. Vóór een duel 2 → 2 en na het laatste duel 4 → 0 · in de waarneming speelden 0 vervangers 0 minuten
+S5 11 wijzigingsdagen. Vóór een duel 4 → 4 en na het laatste duel 7 → 0 · in de waarneming speelden 1 vervangers 7.659375 minuten
+S6 6 wijzigingsdagen. Vóór een duel 3 → 3 en na het laatste duel 3 → 0 · in de waarneming speelden 0 vervangers 0 minuten
+S7 13 wijzigingsdagen. Vóór een duel 6 → 6 en na het laatste duel 6 → 0 · in de waarneming speelden 1 vervangers 28.453125 minuten
+S8 10 wijzigingsdagen. Vóór een duel 2 → 2 en na het laatste duel 7 → 0 · in de waarneming speelden 1 vervangers 25.265625 minuten
+S9 5 wijzigingsdagen. Vóór een duel 3 → 3 en na het laatste duel 1 → 0 · in de waarneming speelden 0 vervangers 0 minuten
+S10 9 wijzigingsdagen. Vóór een duel 2 → 2 en na het laatste duel 7 → 0 · in de waarneming speelden 0 vervangers 0 minuten

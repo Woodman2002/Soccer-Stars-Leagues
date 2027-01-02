@@ -1,0 +1,307 @@
+/* Trainer / club en banenmarkt. Houd de clubkleur van het bekeken dossier
+   lokaal, ook als het dossier in de markt van een andere club openstaat. */
+body:not(.match) #app .panel:not(.accent):has(> .coach346){
+  border:0;background:none;box-shadow:none;padding:0;
+}
+body:not(.match) #app .panel:not(.accent):has(> .coach346)>h2:first-child{
+  display:none;
+}
+.staff32.coach346{
+  --staff-dark:#031322;
+  container-type:inline-size;min-width:0;max-width:100%;
+  color:#f4f9ff;overflow-wrap:anywhere;scroll-margin-block:72px;
+}
+:is(#app,#sheet) .staff32.coach346 .hero32{
+  display:flex;flex-wrap:wrap;gap:7px;align-items:center;
+  position:relative;isolation:isolate;overflow:hidden;
+  border:1px solid color-mix(in srgb,var(--ssl-accent) 60%,#29455d);
+  border-radius:14px;padding:10px 11px 10px 7px;
+  background:linear-gradient(112deg,color-mix(in srgb,var(--ssl-shade) 58%,var(--staff-dark)),#091e30 54%,var(--staff-dark));
+}
+.staff32.coach346 .hero32:before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(119deg,transparent 71%,color-mix(in srgb,var(--ssl-accent) 15%,transparent) 71.4% 73%,transparent 73.3% 74%,color-mix(in srgb,var(--ssl-accent) 8%,transparent) 74.4% 95%,transparent 95.2%);
+}
+.staff32.coach346 .portrait346{
+  flex:0 0 clamp(58px,22cqi,106px);width:clamp(58px,22cqi,106px);
+  height:auto;align-self:flex-end;margin-bottom:-10px;color:var(--ssl-accent);
+}
+.staff32.coach346 .hero32 .coachName346{flex:1 1 36%;min-width:0;display:grid;gap:3px}
+:is(#app,#sheet) .staff32.coach346 .hero32 h3{
+  font:700 clamp(21px,6.6cqi,30px)/1.04 var(--ssl-title);letter-spacing:.01em;text-transform:none;
+  color:#f6fbff;margin:0 0 2px;padding:0;overflow-wrap:anywhere;
+}
+.staff32.coach346 .hero32 .coachName346 span{
+  line-height:1.26;font-size:.79rem;letter-spacing:0;color:#d4e4f2;
+}
+.staff32.coach346 .coachName346 .origin34 img{vertical-align:middle;object-fit:contain}
+body:not(.match) :is(#app,#sheet) .staff32.coach346 .hero32 .coachName346 .coachEmployer346{
+  display:flex;align-items:center;gap:5px;font:620 .81rem/1.26 var(--ssl-font);color:#fff;
+  text-align:left;padding:0;min-width:0;min-height:44px;margin:-4px 0;background:none;border:0;
+}
+body:not(.match) :is(#app,#sheet) .coach346 .hero32 button.coachEmployer346:hover{color:var(--ssl-accent)}
+.staff32.coach346 .coachEmployer346 .crest{flex:none;width:18px;height:18px;object-fit:contain}
+:is(#app,#sheet) .coach346 .hero32>b.coachLevel346{
+  display:grid;place-items:center;gap:2px;align-self:center;flex:none;
+  font:720 clamp(35px,10.5cqi,52px)/1 var(--ssl-title);color:var(--ssl-rating);
+  padding:3px 1px 3px 9px;min-width:58px;margin-left:auto;
+  border-radius:0;border-left:1px solid #a6c3e34d;background:none;
+}
+:is(#app,#sheet) .coach346 .hero32>b.coachLevel346 small{
+  color:#d5e6f4;font:540 .76rem/1.2 var(--ssl-font);
+}
+.staff32.coach346 .nav32{display:block;min-width:0;padding:0;margin:8px 0;background:none;border-radius:0}
+/* Trainer subpages use the same local tint and illustration system as
+   the profile. A grid keeps every destination visible without a half tab. */
+body:not(.match) :is(#app,#sheet) .staff32.coach346 .trainerTabs346{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
+ border:0;overflow:visible
+}
+body:not(.match) :is(#app,#sheet) .staff32.coach346 .nav32 button{
+ margin:0;padding:4px 2px;white-space:normal;overflow-wrap:anywhere;min-width:0;
+ font:600 1rem/1.1 var(--ssl-title);min-height:44px;
+ color:#cedfec;border:var(--ssl-border);background:#071825;border-radius:8px
+}
+body:not(.match) :is(#app,#sheet) .staff32.coach346 .nav32 button[aria-pressed=true]{
+ color:var(--ssl-ink);background:var(--ssl-accent);border-color:transparent;box-shadow:none
+}
+@container(min-width:800px){
+ body:not(.match) :is(#app,#sheet) .staff32.coach346 .trainerTabs346{grid-template-columns:repeat(9,minmax(0,1fr))}
+}
+.staff32.coach346 .trainerTabs346 button:focus-visible{outline-offset:-3px}
+.staff32.coach346 .profileGrid346{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.9rem),1fr));gap:7px;margin:9px 0;
+}
+.staff32.coach346 .trainerCard346{
+  display:flex;flex-direction:column;gap:7px;min-width:0;
+  background:var(--ssl-card);border:var(--ssl-border);border-radius:12px;padding:0 9px 10px;
+}
+.staff32.coach346 .trainerCard346.full346{grid-column:1/-1}
+:is(#app,#sheet) .coach346 .trainerCard346 button[data-coach-tab346]{
+  display:flex;align-items:center;gap:7px;border-radius:0;
+  border:0;border-bottom:1px solid #355368;background:none;
+  color:#fff;font:650 .91rem/1.2 var(--ssl-font);text-align:left;
+  min-height:44px;min-width:0;width:100%;padding:5px 0;
+}
+.coach346 .trainerCard346 button[data-coach-tab346] span{min-width:0}
+.coach346 .trainerCard346 button[data-coach-tab346] svg{width:18px;height:18px;flex:none;color:var(--ssl-accent)}
+.coach346 .trainerCard346 button[data-coach-tab346] svg:last-child{margin-left:auto;width:15px;height:15px}
+:is(#app,#sheet) .coach346 .trainerCard346 .coachClub346{
+  display:flex;align-items:center;min-height:44px;gap:7px;min-width:0;max-width:100%;
+  border:none;border-radius:4px;background:none;color:#f5fbff;text-align:left;
+  font:620 .86rem/1.22 var(--ssl-font);padding:0;
+}
+.coach346 .coachClub346 span{min-width:0}
+.coach346 .coachClub346 img{width:27px;height:29px;flex:none;object-fit:contain}
+.coach346 .coachClub346:focus-visible,.coach346 .coachClub346:hover{outline:1px solid var(--ssl-accent)}
+.coach346 .coachPair346{
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;justify-content:space-between;
+  color:#d3e2ee;font-size:.8rem;line-height:1.2;
+}
+.coach346 .coachPair346 strong{margin-left:auto;color:#fff;font-weight:640;font-variant-numeric:tabular-nums}
+body:not(.match) :is(#app,#sheet) .coach346 .trainerCard346 small{
+  display:block;color:#b9cddd;font:460 .78rem/1.32 var(--ssl-font);margin:0;
+}
+.coach346 .trainerCard346 .coachClub346 small{margin-top:3px}
+.coach346 .barCoach346{min-width:0}
+.coach346 .barCoach346 i{display:block;height:4px;margin-top:4px;border-radius:5px;background:#314759}
+.coach346 .barCoach346 i:before{content:"";display:block;width:var(--level346);height:100%;background:var(--ssl-good);border-radius:5px}
+.staff32.coach346 .coachNumbers49 .cells32{
+  display:flex;flex-wrap:wrap;gap:10px 0;padding:0;margin:2px 0 0;background:none;
+}
+.staff32.coach346 .coachNumbers49 .cells32>div{flex:1 1 16%;min-width:max-content;padding:0 4px;gap:4px}
+.staff32.coach346 .coachNumbers49 .cells32>div+div{border-left:1px solid #324a60}
+.staff32.coach346 .coachNumbers49 .cells32 small{font-size:.77rem;line-height:1.25;color:#c9ddec;white-space:nowrap}
+.staff32.coach346 .coachNumbers49 .cells32 b{
+  font:700 1.28rem/1.12 var(--ssl-title);font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.staff32.coach346 .form32{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:5px 0 0}
+:is(#app,#sheet) .coach346 .grade32>div,
+:is(#app,#sheet) .coach346 :is(.deal32,.trend32),
+:is(#app,#sheet) .coach346>.cells32>div{border:var(--ssl-border);background:var(--ssl-card)}
+:is(#app,#sheet) .coach346 .grade32 i{background:var(--ssl-good)}
+:is(#app,#sheet) .coach346 .grade32 b{color:#f4f8ff}
+:is(#app,#sheet) .coach346 .caption32{color:#becfe0;line-height:1.42;font-size:.83rem;margin:10px 2px}
+:is(#app,#sheet) .coach346 .deal32 .crest,:is(#app,#sheet) .coachCandidate346 .crest{
+  width:24px;height:24px;object-fit:contain;vertical-align:middle;margin-right:6px;
+}
+:is(#app,#sheet) .coach346 [data-act="profile34:edit"]{color:var(--ssl-accent);background:var(--staff-dark);border:var(--ssl-border);min-height:44px}
+/* Compact employer cards and the conversation they open. */
+:is(#app,#sheet) .ct34 .ctHeading,#app .coachVacancy49,:is(#app,#sheet) .ct34 .ctCompact,
+#sheet .coachDraft .coachOpening49{
+  color:#f5f9ff;border:var(--ssl-border);border-left:3px solid var(--ssl-accent);
+  background:linear-gradient(120deg,color-mix(in srgb,var(--ssl-accent) 8%,transparent),transparent 60%),var(--ssl-panel);
+}
+#sheet .coachDraft .coachOpening49{padding:9px;border-radius:12px}
+#app .coachVacancy49{border-radius:11px;padding:0 10px;margin:6px 0}
+#app .coachVacancy49 summary{gap:10px}
+#app .coachVacancy49 summary:before{display:none}
+#app .coachVacancy49 summary:after{
+  content:"";display:block;position:static;width:8px;height:8px;flex:none;
+  border:solid currentColor;color:var(--ssl-accent);border-width:0 2px 2px 0;
+  transform:rotate(45deg);margin:0 7px;
+}
+#app .coachVacancy49[open] summary:after{transform:rotate(225deg)}
+#app .coachVacancy49 summary b{font:650 .93rem/1.2 var(--ssl-font)}
+#app .coachVacancy49 summary small{font:480 .8rem/1.25 var(--ssl-font)}
+#app .coachVacancy49[open]{padding-bottom:6px}
+#app .coachVacancy49 .viewEmployer346{background:none;color:var(--ssl-accent);min-height:44px;border:0;padding:0}
+#app .coachVacancy49 .ctButtons{margin-top:4px}
+:is(#app,#sheet) .ct34 .ctCompact{flex-wrap:wrap}
+:is(#app,#sheet) .ct34 .ctCompact span{flex:1 1 8rem;min-width:0}
+:is(#app,#sheet) .ct34 .ctCompact strong{color:var(--ssl-accent);margin-left:auto;max-width:100%;white-space:normal}
+:is(#app,#sheet) .ct34 .ctButtons button.primary{
+  background:var(--ssl-accent);color:var(--ssl-ink);border-color:transparent;
+}
+:is(#app,#sheet) .ct34 .ctButtons button.primary small{color:inherit}
+:is(#app,#sheet) .ct34 .ctStatus strong{color:#f0f7ff}
+:is(#app,#sheet) .ct34 .ctMoney b{color:#fff}
+#app .cmGrid22 .coachCandidate346{border:var(--ssl-border);background:var(--ssl-card)}
+#app .cmGrid22 .coachCandidate346 .ssl-rating346{
+  display:inline-block;min-width:2.1em;background:var(--ssl-rating);color:var(--ssl-rating-ink);
+  padding:.2em .35em;border-radius:7px;text-align:center;font-size:.93rem;
+}
+#app .cmWrap22 .cmFacts22 span{line-height:1.35}
+@container(max-width:325px){
+  .staff32.coach346 .portrait346{flex-basis:54px;width:54px}
+  .staff32.coach346 .trainerCard346{padding-inline:7px}
+  :is(#app,#sheet) .coach346 .trainerCard346 button[data-coach-tab346]{font-size:.82rem;gap:5px}
+  .coach346 .trainerCard346 button[data-coach-tab346] svg{width:15px;height:15px}
+  .coach346 .trainerCard346 button[data-coach-tab346] svg:last-child{width:12px}
+  :is(#app,#sheet) .staff32.coach346 .hero32{padding:8px 8px 8px 5px}
+  :is(#app,#sheet) .coach346 .hero32>b.coachLevel346{padding-left:6px}
+  .staff32.coach346 .coachNumbers49 .cells32>div{flex-basis:32%}
+  .staff32.coach346 .coachNumbers49 .cells32>div:nth-child(4){border-left:0}
+}
+@container(min-width:635px){
+  .staff32.coach346 .profileGrid346{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .staff32.coach346 .trainerCard346:nth-child(3){grid-column:span 2}
+  .staff32.coach346 .trainerCard346:last-child{grid-column:span 2}
+}
+
+.coach346 .recordCoach346{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
+body:not(.match) #app .panel>.coach346 [data-act="profile34:edit"],
+body:not(.match) #app .panel:has(>.coach346)>[data-act="nationaljob"]{min-height:44px;width:100%;margin:3px 0}
+
+:is(#app,#sheet) .coach346 .skillProfile34>div>span{
+  font:570 .84rem/1.26 var(--ssl-font);color:#f3f8ff;
+}
+:is(#app,#sheet) .coach346 .grade32>div{grid-template-columns:minmax(0,1fr) max-content}
+:is(#app,#sheet) .coach346 .skillProfile34>div>small{
+  display:block;color:#b9cddd;font:450 .8rem/1.38 var(--ssl-font);
+}
+:is(#app,#sheet) .coach346 .skillProfile34>div>small:first-of-type{color:var(--ssl-accent)}
+:is(#app,#sheet) .ranks34 .rankRow34{
+  background:var(--ssl-card);border:var(--ssl-border);border-radius:11px;
+}
+:is(#app,#sheet) .ranks34 .rankRow34.me34{border-color:var(--ssl-accent)}
+:is(#app,#sheet) .ranks34 .rankPoints34{color:var(--ssl-accent)}
+@container(max-width:550px){
+ .coach346 .filters32 label:last-child:nth-child(odd){grid-column:1/-1}
+}
+@container(max-width:400px){
+ :is(#app,#sheet) .coach346 .skillProfile34>div{grid-template-columns:minmax(0,1fr);gap:4px}
+ :is(#app,#sheet) .coach346 .skillProfile34>div>span{font-size:.79rem}
+}
+@container(max-width:338px){
+ :is(#app,#sheet) .coach346 .skillProfile34{grid-template-columns:minmax(0,1fr)}
+ :is(#app,#sheet) .coach346 .skillProfile34>div{grid-template-columns:minmax(0,1fr) max-content}
+}
+:is(#app,#sheet) .coach346 .trainerCard346 button[data-coach-value346]{
+ display:grid;place-items:center;gap:2px;min-width:0;width:100%;margin:0;padding:2px 0;
+ min-height:44px;background:transparent;color:inherit;border:0;border-radius:4px
+}
+:is(#app,#sheet) .coach346 .trainerCard346 button[data-coach-value346] b{
+ text-decoration:underline;text-decoration-color:#8fb6c788;text-underline-offset:.2em
+}
+.staff32.coach346 .form32{align-items:center}
+:is(#app,#sheet) .coach346 .form32 .coachResult346{
+ display:grid;place-items:center;background:transparent;color:inherit;border:none;border-radius:8px;
+ padding:0;min-width:38px;min-height:44px
+}
+:is(#app,#sheet) .coach346 .trainerCard346 :is(.coachResult346,[data-coach-value346]):is(:active,:focus-visible){
+ background:#21405b
+}
+body:not(.match) #app .panel.coachPage346{
+ --coach-pad:clamp(10px,2.7vw,16px);
+ padding:var(--coach-pad);min-width:0;border:var(--ssl-border);border-radius:var(--ssl-round);background:var(--ssl-card)
+}
+body:not(.match) #app .panel.coachPage346>h2{
+ position:relative;display:flex;align-items:center;min-height:56px;height:auto;width:auto;
+ overflow:hidden;clip-path:none;white-space:normal;overflow-wrap:anywhere;
+ margin:calc(-1 * var(--coach-pad)) calc(-1 * var(--coach-pad)) 8px;
+ border-radius:var(--ssl-round) var(--ssl-round) 0 0;padding:9px 74px 9px var(--coach-pad);
+ color:white;font:700 1.41rem/1.14 var(--ssl-title);border-bottom:var(--ssl-border);
+ background:linear-gradient(116deg,color-mix(in srgb,var(--ssl-accent) 9%,transparent),transparent 59%,
+ color-mix(in srgb,var(--ssl-accent) 11%,transparent) 59% 65%,transparent 65% 67%,
+ color-mix(in srgb,var(--ssl-accent) 19%,transparent) 67% 68%,transparent 68%),var(--ssl-panel)
+}
+#app .panel.coachPage346>h2 .art346{position:absolute;width:60px;right:9px;top:50%;transform:translateY(-50%)}
+#app .coachPage346 .replyState346{margin-block:14px;line-height:1.35;color:#fff}
+#app .coachPage346 .replyState346 strong{font:650 1.04rem/1.2 var(--ssl-title)}
+#app .coachPage346 .replyState346 p{margin:4px 0}
+#app .coachPage346 .ctButtons button[data-act="go15:Trainer:Vacatures"]{width:100%;margin:0}
+#app .coachPage346 .ranks34 .standing34{
+ min-width:0;background:#071b2c;gap:0;color:#d6e5f3;border:var(--ssl-border);border-radius:9px
+}
+#app .coachPage346 .ranks34 .standing34 span+span{border-left:var(--ssl-border)}
+#app .coachPage346 .ranks34 .standing34 b,
+#app .coachPage346 .ranks34 :is(.rankPosition34,.rankPoints34,.rankHelp49 summary){color:var(--ssl-accent)}
+#app .coachPage346 .ranks34 .standing34 b{font:700 1.42rem/1.22 var(--ssl-title)}
+#app .coachPage346 .ranks34 .rankRow34 small{font-size:.79rem}
+#app .coachPage346 .ranks34 .rankRow34{grid-template-columns:minmax(2.5rem,auto) minmax(0,1fr) minmax(2.4rem,auto)}
+#app .coachPage346 .ranks34 .rankRow34 :is(.rankPosition34,.rankPoints34){max-width:5rem;overflow-wrap:anywhere}
+#app .coachPage346 .ranks34 .rankRow34.me34{background:color-mix(in srgb,var(--ssl-accent) 11%,#061624)}
+#app .coachPage346 .ranks34 .rankRow34 .rankPoints34 small{font-size:.78rem}
+#app .coachPage346 .studyInfo346{margin:0 0 8px}
+:is(#app,#sheet) .studyGrid49{gap:9px}
+:is(#app,#sheet) .studyCard49{
+ background:linear-gradient(135deg,color-mix(in srgb,var(--ssl-accent) 8%,transparent),transparent 61%),#081b2c;
+ padding:10px 11px;border:var(--ssl-border);border-radius:11px
+}
+:is(#app,#sheet) .studyCard49>small{font:550 .81rem/1.35 var(--ssl-font);color:#c6d9eb}
+:is(#app,#sheet) .studyCard49 h3,#sheet .lessonDates346 h3{
+ display:flex;align-items:center;gap:7px;margin:0 0 4px;color:#fff;
+ font:650 1.17rem/1.12 var(--ssl-title);text-transform:none;overflow-wrap:anywhere;min-width:0
+}
+:is(#app,#sheet) .studyCard49 h3 svg,#sheet .lessonDates346 svg{
+ width:1.1em;height:1.1em;flex-shrink:0;color:var(--ssl-accent)
+}
+:is(#app,#sheet) .studyCard49 p,#sheet .studySheet49 p{
+ color:#d5e5f4;line-height:1.45;font-size:.88rem;margin:.39rem 0 .58rem
+}
+body:not(.match) :is(#app,#sheet) .studyCard49 button.studyLink346{
+ display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:3px 8px;
+ min-width:0;margin-top:auto;padding:6px 9px;color:#fff;background:#031524;
+ font:550 .9rem/1.24 var(--ssl-font);border:var(--ssl-border);border-radius:8px
+}
+:is(#app,#sheet) .studyLink346 span{flex:1 1 7rem;min-width:0;text-align:left;overflow-wrap:anywhere}
+:is(#app,#sheet) .studyLink346 b{white-space:nowrap;margin-left:auto;color:var(--ssl-accent)}
+:is(#app,#sheet) .studyLink346 svg{color:var(--ssl-accent);width:1em;height:1em;flex:none}
+#sheet .studySheet49 .courseUse346{
+ border-left:3px solid var(--ssl-accent);background:var(--ssl-card);
+ padding:8px 11px;border-radius:0 9px 9px 0
+}
+#sheet .studySheet49 .courseUse346 b{color:var(--ssl-accent)}
+#sheet .studySheet49 .lessonDates346{margin:12px 0}
+#sheet .studySheet49 .lessonDates346 ol{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,4.3rem),1fr));
+ gap:4px;margin:7px 0;padding:0;list-style:none
+}
+#sheet .studySheet49 .lessonDates346 li{
+ background:#081a2b;color:#e3eef9;border:var(--ssl-border);border-radius:7px;
+ font:550 .82rem/1.3 var(--ssl-font);padding:6px 3px;text-align:center
+}
+/* At large text sizes, put complete amounts below their labels instead
+   of squeezing the number into half a row. */
+#app[data-hub="Trainer"] .pages15 :is(.item15,.savePrompt10,.hcLegend21,.privateHead10){
+ flex-wrap:wrap;row-gap:5px;max-width:100%
+}
+#app[data-hub="Trainer"] .pages15 :is(.savePrompt10,.salaryGuide10,.privateHead10) :is(span,summary,button){
+ min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere
+}
+#app[data-hub="Trainer"] .pages15 .savePrompt10 span{flex:1 1 11em}
+#app[data-hub="Trainer"] .pages15 .item15>span{flex:1 1 min(8em,100%)}
+#app[data-hub="Trainer"] .pages15 .item15>strong{
+ max-width:100%;margin-left:auto;overflow-wrap:anywhere;white-space:normal
+}

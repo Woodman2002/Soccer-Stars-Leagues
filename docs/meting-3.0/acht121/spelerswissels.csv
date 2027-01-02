@@ -1,0 +1,2130 @@
+S;stap;id;van;bron;naar;doel
+1;instroom;p10g32fe-4;jeugd;c35;extern;extAUT
+1;instroom;p17ov3y7-0;jeugd;c209;extern;extGEO
+1;instroom;p17xko27-0;externe jeugd;extMEX;extern;extMEX
+1;instroom;p183rai2-0;jeugd;c103;extern;extBFA
+1;instroom;p1c7no1s-2;jeugd;c170;extern;extCIV
+1;instroom;p1czc927-0;externe jeugd;extURU;extern;extURU
+1;instroom;p1hkmd09-5;club;c166;extern;extSCO
+1;instroom;p1i220zz-1;externe jeugd;extGEO;extern;extGEO
+1;instroom;p1kgnh69-0;externe jeugd;extMKD;extern;extMKD
+1;instroom;p1ote2s4-0;vrij;replacement;extern;extNOR
+1;instroom;p1v8bup0-10;club;c88;extern;extIRQ
+1;instroom;p1w38xej-1;externe jeugd;extHON;extern;extHON
+1;instroom;p1yqxyjy-0;externe jeugd;extGEO;extern;extGEO
+1;instroom;p76h12g-0;externe jeugd;extSCO;extern;extSCO
+1;instroom;pccr6qw-8;club;c146;extern;extRSA
+1;instroom;pe1g7mx-0;vrij;funds;extern;extNED
+1;instroom;peojgni-0;vrij;funds;extern;extCIV
+1;instroom;pgi8y31-1;jeugd;c103;extern;extSWE
+1;instroom;phytew2-2;jeugd;c248;extern;extUSA
+1;instroom;prwp43c-0;vrij;funds;extern;extSOL
+1;instroom;pulvodp-0;vrij;funds;extern;extCHN
+1;instroom;pvam0hi-5;club;c264;extern;extSVK
+1;instroom;pvvj9nb-0;externe jeugd;extIRQ;extern;extIRQ
+1;uitstroom;p1eajj9t-5;extern;extNCL;club;c169
+1;uitstroom;p1gxo2c6-14;extern;extSEN;club;c40
+1;uitstroom;p1mm9406-4;extern;extHAI;club;c90
+1;uitstroom;p1n6j622-10;extern;extBOL;club;c120
+1;zomer_in;p1dulnry-8;club;c54;extern;extCHN
+1;zomer_in;p1emkulu-5;club;c178;extern;extRSA
+1;zomer_in;p1ph7swc-8;club;c205;extern;extISR
+1;zomer_in;p1rbsj70-9;club;c176;extern;extMKD
+1;zomer_in;p1v4zcty-9;club;c68;extern;extAUT
+1;zomer_in;p53z7zo-2;club;c69;extern;extGER
+1;zomer_in;p565si9-8;club;c141;extern;extSUR
+1;zomer_in;p9290bf-5;club;c49;extern;extWAL
+1;zomer_in;p9w7tec-0;club;c49;extern;extBIH
+1;zomer_in;pbisdnz-5;club;c146;extern;extSCO
+1;zomer_in;pc199ki-6;club;c182;extern;extFIN
+1;zomer_in;pc2rl1x-7;club;c146;extern;extNOR
+1;zomer_in;pobu4u1-9;club;c108;extern;extTUR
+1;zomer_in;pvmu8zl-3;club;c168;extern;extUZB
+1;zomer_uit;p12njodh-22;extern;extROU;gestopt;einde loopbaan
+1;zomer_uit;p14ha5sc-11;extern;extQAT;club;c229
+1;zomer_uit;p1569dzz-11;extern;extGHA;club;c242
+1;zomer_uit;p16agror-2;extern;extSOL;club;c27
+1;zomer_uit;p18xnccj-16;extern;extSUR;gestopt;einde loopbaan
+1;zomer_uit;p191jqfu-11;extern;extFIJ;vrij;notNeeded
+1;zomer_uit;p19cfiwm-7;extern;extROU;vrij;funds
+1;zomer_uit;p19rm5fg-13;extern;extSUR;gestopt;einde loopbaan
+1;zomer_uit;p1a9k8b8-0;extern;extSUR;vrij;funds
+1;zomer_uit;p1alqqob-5;extern;extCHN;club;c22
+1;zomer_uit;p1amym7o-1;extern;extJPN;gestopt;einde loopbaan
+1;zomer_uit;p1avqcda-6;extern;extCHN;gestopt;einde loopbaan
+1;zomer_uit;p1b3j1e5-3;extern;extSUR;gestopt;einde loopbaan
+1;zomer_uit;p1blvtim-0;extern;extNOR;gestopt;einde loopbaan
+1;zomer_uit;p1ceb5jb-8;extern;extROU;vrij;funds
+1;zomer_uit;p1ds7s7j-16;extern;extCHI;vrij;notNeeded
+1;zomer_uit;p1e0jxku-4;extern;extNCL;club;c263
+1;zomer_uit;p1ekrbak-13;extern;extUAE;vrij;notNeeded
+1;zomer_uit;p1h7u0fp-5;extern;extDEN;gestopt;einde loopbaan
+1;zomer_uit;p1i220zz-1;extern;extGEO;club;c91
+1;zomer_uit;p1j3p8be-4;extern;extALB;club;c79
+1;zomer_uit;p1n2278y-23;extern;extPAR;gestopt;einde loopbaan
+1;zomer_uit;p1oscuqb-25;extern;extPOL;gestopt;einde loopbaan
+1;zomer_uit;p1rp190a-7;extern;extGRE;gestopt;einde loopbaan
+1;zomer_uit;p1w38xej-1;extern;extHON;club;c183
+1;zomer_uit;p1yoed9z-10;extern;extCUW;gestopt;einde loopbaan
+1;zomer_uit;p1yqxyjy-0;extern;extGEO;club;c185
+1;zomer_uit;p21ghe0-20;extern;extALB;vrij;notNeeded
+1;zomer_uit;p4cf8mc-12;extern;extSOL;vrij;funds
+1;zomer_uit;p4hkmco-3;extern;extBRA;club;c40
+1;zomer_uit;p50plpe-0;extern;extQAT;gestopt;einde loopbaan
+1;zomer_uit;p6donnb-3;extern;extWAL;gestopt;einde loopbaan
+1;zomer_uit;p8fpz5t-5;extern;extSVK;vrij;funds
+1;zomer_uit;p8ppkus-2;extern;extSVK;gestopt;einde loopbaan
+1;zomer_uit;p8zp6jr-3;extern;extSVK;vrij;funds
+1;zomer_uit;p9jodxp-1;extern;extSVK;club;c130
+1;zomer_uit;pa9n0v6-8;extern;extJOR;club;c177
+1;zomer_uit;pb3ko7s-12;extern;extJAM;gestopt;einde loopbaan
+1;zomer_uit;pbifnja-16;extern;extNIR;club;c90
+1;zomer_uit;pcctwps-2;extern;extRSA;gestopt;einde loopbaan
+1;zomer_uit;pcriadm-14;extern;extJAM;gestopt;einde loopbaan
+1;zomer_uit;pe0rivm-4;extern;extRSA;club;c52
+1;zomer_uit;pfw75rf-22;extern;extNZL;gestopt;einde loopbaan
+1;zomer_uit;pgwu0q0-5;extern;extNED;gestopt;einde loopbaan
+1;zomer_uit;phx4ccj-19;extern;extGRE;gestopt;einde loopbaan
+1;zomer_uit;pjxgnc4-32;extern;extCPV;gestopt;einde loopbaan
+1;zomer_uit;pjzwilq-14;extern;extVEN;gestopt;einde loopbaan
+1;zomer_uit;pkrfgf1-31;extern;extCPV;gestopt;einde loopbaan
+1;zomer_uit;plduj2l-11;extern;extVEN;gestopt;einde loopbaan
+1;zomer_uit;pmalyqs-2;extern;extOMA;vrij;notNeeded
+1;zomer_uit;pmyy7f4-8;extern;extNGA;vrij;notNeeded
+1;zomer_uit;pnqno9n-2;extern;extBEL;club;c175
+1;zomer_uit;poq7llp-0;extern;extISL;club;c129
+1;zomer_uit;porp21u-9;extern;extJAM;vrij;notNeeded
+1;zomer_uit;pqjgjby-20;extern;extCIV;club;c243
+1;zomer_uit;ps375er-13;extern;extMLI;club;c214
+1;zomer_uit;psemv9z-7;extern;extIRQ;gestopt;einde loopbaan
+1;zomer_uit;psxu2pn-15;extern;extURU;vrij;noDeal
+1;zomer_uit;ptpbiwy-12;extern;extISR;gestopt;einde loopbaan
+1;zomer_uit;puiaqdc-25;extern;extITA;club;c139
+1;zomer_uit;pujvu81-16;extern;extPOL;gestopt;einde loopbaan
+1;zomer_uit;pulvodp-0;extern;extCHN;gestopt;einde loopbaan
+1;zomer_uit;pun8vs9-19;extern;extIRL;gestopt;einde loopbaan
+1;zomer_uit;pyhqnk2-8;extern;extMKD;gestopt;einde loopbaan
+1;zomer_uit;pyrl8ul-13;extern;extTUN;vrij;notNeeded
+2;instroom;p11qro2l-4;jeugd;c106;extern;extUZB
+2;instroom;p158kff7-1;jeugd;c44;extern;extISL
+2;instroom;p1gy3acr-0;jeugd;c102;extern;extENG
+2;instroom;p1hvnaal-1;jeugd;c249;extern;extISL
+2;instroom;p1o10os8-3;externe jeugd;extVEN;extern;extVEN
+2;instroom;p1pewn65-1;jeugd;c244;extern;extHAI
+2;instroom;p1s8zkqt-0;externe jeugd;extPAR;extern;extPAR
+2;instroom;p2u6vta-1;externe jeugd;extVEN;extern;extVEN
+2;instroom;pbvd07e-0;externe jeugd;extIRQ;extern;extIRQ
+2;instroom;pg0jbu1-0;externe jeugd;extECU;extern;extECU
+2;instroom;phbxifh-0;jeugd;c143;extern;extCHI
+2;instroom;phnimpo-1;jeugd;c39;extern;extARG
+2;instroom;powiuzb-2;jeugd;c85;extern;extKOR
+2;instroom;psfjpe2-1;externe jeugd;extFIN;extern;extFIN
+2;uitstroom;p13rcvi7-25;extern;extECU;club;c35
+2;uitstroom;p8c23h6-2;extern;extUKR;club;c81
+2;uitstroom;p8fk6yy-9;extern;extAUT;club;c183
+2;uitstroom;pq5n2ip-4;extern;extJAM;club;c79
+2;uitstroom;ps5abvi-8;extern;extCRO;club;c41
+2;zomer_in;p11rc5xn-8;club;c121;extern;extFIN
+2;zomer_in;p125c6kj-2;club;c239;extern;extCIV
+2;zomer_in;p12lub-8;club;c107;extern;extHON
+2;zomer_in;p17c0b2o-5;club;c240;extern;extNOR
+2;zomer_in;p17z8f3h-4;club;c86;extern;extFIJ
+2;zomer_in;p1g8bw93-3;club;c32;extern;extCHN
+2;zomer_in;p1hz5vw4-4;club;c70;extern;extALG
+2;zomer_in;p1iongpu-1;club;c145;extern;extWAL
+2;zomer_in;p1of3ooc-8;club;c238;extern;extCOL
+2;zomer_in;p1rers5p-5;club;c144;extern;extEGY
+2;zomer_in;p1wa5f77-5;club;c142;extern;extFIJ
+2;zomer_in;p1x5d7v-1;club;c256;extern;extCHN
+2;zomer_in;p1ygul5m-5;club;c68;extern;extENG
+2;zomer_in;p1ys724g-9;club;c107;extern;extNZL
+2;zomer_in;p2k0t45-9;club;c50;extern;extKOR
+2;zomer_in;p2u0et4-6;club;c50;extern;extJPN
+2;zomer_in;p388kng-7;club;c38;extern;extGRE
+2;zomer_in;p3zikg6-0;club;c36;extern;extFRA
+2;zomer_in;p4hy0yy-0;club;c50;extern;extARG
+2;zomer_in;pbsytc0-0;club;c212;extern;extNOR
+2;zomer_in;pc8chsa-8;club;c140;extern;extMEX
+2;zomer_in;pe5mfr5-8;club;c123;extern;extGEO
+2;zomer_in;pfoqks6-7;club;c53;extern;extMLI
+2;zomer_in;pkgxg31-6;club;c26;extern;extCHN
+2;zomer_in;pl0pwte-6;club;c160;extern;extCHN
+2;zomer_in;ppzrqzv-3;club;c108;extern;extBEL
+2;zomer_uit;p100m3eh-18;extern;extNGA;vrij;notNeeded
+2;zomer_uit;p10pjb0p-31;extern;extROU;vrij;funds
+2;zomer_uit;p10zm27n-24;extern;extROU;vrij;notNeeded
+2;zomer_uit;p10zn2st-1;extern;extMKD;gestopt;einde loopbaan
+2;zomer_uit;p127329n-9;extern;extCHI;vrij;notNeeded
+2;zomer_uit;p12iiin8-17;extern;extNGA;vrij;notNeeded
+2;zomer_uit;p12oj9g7-1;extern;extIRN;vrij;noDeal
+2;zomer_uit;p12si4c7-16;extern;extNGA;vrij;notNeeded
+2;zomer_uit;p133mtod-4;extern;extGEO;vrij;funds
+2;zomer_uit;p13500pd-2;extern;extCPV;vrij;funds
+2;zomer_uit;p141houc-29;extern;extROU;club;c1
+2;zomer_uit;p14w9sb0-10;extern;extGHA;vrij;funds
+2;zomer_uit;p1584fch-5;extern;extCUW;vrij;funds
+2;zomer_uit;p15i411g-2;extern;extCUW;gestopt;einde loopbaan
+2;zomer_uit;p181nerg-8;extern;extSUR;vrij;notNeeded
+2;zomer_uit;p18rk4qv-12;extern;extFIJ;club;c165
+2;zomer_uit;p18rkbl5-17;extern;extBIH;vrij;notNeeded
+2;zomer_uit;p19hsbwf-9;extern;extCHN;club;c11
+2;zomer_uit;p1amg2xk-10;extern;extBFA;vrij;funds
+2;zomer_uit;p1bo9dii-9;extern;extSRB;vrij;noDeal
+2;zomer_uit;p1cm8lb2-12;extern;extGUI;vrij;funds
+2;zomer_uit;p1cwlisy-8;extern;extNCL;vrij;funds
+2;zomer_uit;p1d67sp0-14;extern;extGUI;club;c59
+2;zomer_uit;p1d7ttgj-3;extern;extECU;gestopt;einde loopbaan
+2;zomer_uit;p1di86ik-17;extern;extCHI;vrij;notNeeded
+2;zomer_uit;p1dq702y-16;extern;extGUI;club;c188
+2;zomer_uit;p1earpll-14;extern;extGUI;club;c90
+2;zomer_uit;p1f4qioi-11;extern;extUAE;club;c122
+2;zomer_uit;p1fzsdu9-2;extern;extGUI;vrij;notNeeded
+2;zomer_uit;p1g7ycsh-27;extern;extCZE;gestopt;einde loopbaan
+2;zomer_uit;p1g9rzj8-5;extern;extGUI;gestopt;einde loopbaan
+2;zomer_uit;p1gstgip-15;extern;extNZL;vrij;notNeeded
+2;zomer_uit;p1h7no15-15;extern;extSEN;gestopt;einde loopbaan
+2;zomer_uit;p1hfrm5k-2;extern;extALB;club;c54
+2;zomer_uit;p1hiy846-7;extern;extPAR;club;c177
+2;zomer_uit;p1hmmxx9-18;extern;extUAE;vrij;noDeal
+2;zomer_uit;p1hzqtji-0;extern;extALB;vrij;noDeal
+2;zomer_uit;p1jzhio8-5;extern;extFIN;vrij;funds
+2;zomer_uit;p1k9h4d7-4;extern;extFIN;vrij;notNeeded
+2;zomer_uit;p1kjgq26-7;extern;extFIN;gestopt;einde loopbaan
+2;zomer_uit;p1ks5g72-7;extern;extBIH;vrij;funds
+2;zomer_uit;p1lougv0-9;extern;extNIR;vrij;notNeeded
+2;zomer_uit;p1lte8po-1;extern;extSCO;club;c86
+2;zomer_uit;p1lxeqj1-2;extern;extFIN;vrij;funds
+2;zomer_uit;p1ly3sh2-27;extern;extSCO;club;c184
+2;zomer_uit;p1m04f23-4;extern;extGHA;vrij;funds
+2;zomer_uit;p1mnd1sl-2;extern;extSCO;club;c90
+2;zomer_uit;p1mw8pp5-5;extern;extHAI;vrij;notNeeded
+2;zomer_uit;p1n42ttz-0;extern;extGHA;vrij;funds
+2;zomer_uit;p1n9mm8v-0;extern;extURU;gestopt;einde loopbaan
+2;zomer_uit;p1o6qw3r-0;extern;extNIR;vrij;noDeal
+2;zomer_uit;p1q13mug-1;extern;extGRE;gestopt;einde loopbaan
+2;zomer_uit;p1q7iv1s-22;extern;extSWE;gestopt;einde loopbaan
+2;zomer_uit;p1q83y0t-9;extern;extHAI;gestopt;einde loopbaan
+2;zomer_uit;p1s1sps7-10;extern;extSVK;gestopt;einde loopbaan
+2;zomer_uit;p1sdm1ha-22;extern;extKOS;vrij;notNeeded
+2;zomer_uit;p1tacls4-6;extern;extKOS;vrij;notNeeded
+2;zomer_uit;p1v8bup0-10;extern;extIRQ;vrij;notNeeded
+2;zomer_uit;p1vr7rf9-18;extern;extSWE;vrij;noDeal
+2;zomer_uit;p1w17d48-17;extern;extSWE;gestopt;einde loopbaan
+2;zomer_uit;p1wkrv0x-3;extern;extGER;club;c136
+2;zomer_uit;p1x5nq3j-12;extern;extFRA;gestopt;einde loopbaan
+2;zomer_uit;p1y6e8go-14;extern;extITA;vrij;noDeal
+2;zomer_uit;p1yeerl0-11;extern;extCUW;vrij;funds
+2;zomer_uit;p1yngzs3-17;extern;extSVN;vrij;notNeeded
+2;zomer_uit;p38gtug-16;extern;extSOL;gestopt;einde loopbaan
+2;zomer_uit;p3mrl8j-7;extern;extQAT;vrij;funds
+2;zomer_uit;p3sg18e-14;extern;extSOL;club;c221
+2;zomer_uit;p4meubb-13;extern;extSOL;vrij;notNeeded
+2;zomer_uit;p5clwmw-14;extern;extROU;club;c213
+2;zomer_uit;p5lj14k-7;extern;extBRA;gestopt;einde loopbaan
+2;zomer_uit;p6gkbes-10;extern;extROU;vrij;notNeeded
+2;zomer_uit;p6z4mmj-14;extern;extENG;club;c143
+2;zomer_uit;p71ryoy-8;extern;extSVK;club;c225
+2;zomer_uit;p7vqrrv-7;extern;extSVK;club;c215
+2;zomer_uit;p8pjsnx-8;extern;extAUT;vrij;notNeeded
+2;zomer_uit;p923axb-1;extern;extFIJ;gestopt;einde loopbaan
+2;zomer_uit;p931c9q-17;extern;extOMA;vrij;noDeal
+2;zomer_uit;p9m2ib9-3;extern;extFIJ;vrij;notNeeded
+2;zomer_uit;pb00is4-8;extern;extFIJ;gestopt;einde loopbaan
+2;zomer_uit;pbvd07e-0;extern;extIRQ;club;c213
+2;zomer_uit;pbxgbsq-29;extern;extJAM;vrij;noDeal
+2;zomer_uit;pcv269y-16;extern;extHUN;vrij;noDeal
+2;zomer_uit;pcwdo05-13;extern;extNIR;club;c187
+2;zomer_uit;pedlwhy-15;extern;extKOR;vrij;notNeeded
+2;zomer_uit;penli6x-14;extern;extKOR;vrij;funds
+2;zomer_uit;pf7h3jn-19;extern;extCPV;vrij;funds
+2;zomer_uit;pgr6l33-13;extern;extMEX;gestopt;einde loopbaan
+2;zomer_uit;phwohwr-0;extern;extSUI;vrij;noDeal
+2;zomer_uit;piiya00-4;extern;extTUR;club;c106
+2;zomer_uit;pisxvoz-5;extern;extTUR;vrij;notNeeded
+2;zomer_uit;pisyx9t-16;extern;extWAL;club;c210
+2;zomer_uit;pj2xhdy-6;extern;extNCL;club;c217
+2;zomer_uit;pj3bj99-17;extern;extCPV;vrij;funds
+2;zomer_uit;plemb9n-0;extern;extBFA;vrij;funds
+2;zomer_uit;pmias1x-8;extern;extISL;club;c166
+2;zomer_uit;pnm96tt-4;extern;extISL;club;c214
+2;zomer_uit;pnsvpll-6;extern;extTUN;gestopt;einde loopbaan
+2;zomer_uit;pofixoz-10;extern;extKOS;vrij;notNeeded
+2;zomer_uit;poijiij-5;extern;extCIV;vrij;notNeeded
+2;zomer_uit;poop1xc-18;extern;extHON;vrij;notNeeded
+2;zomer_uit;powu4dh-2;extern;extTUN;vrij;noDeal
+2;zomer_uit;pp9kfug-1;extern;extHON;vrij;notNeeded
+2;zomer_uit;ppelafh-4;extern;extBEL;vrij;notNeeded
+2;zomer_uit;pps5geb-11;extern;extEGY;vrij;noDeal
+2;zomer_uit;ppygird-17;extern;extJPN;vrij;noDeal
+2;zomer_uit;pqxi20a-7;extern;extHON;vrij;notNeeded
+2;zomer_uit;pr63gv6-16;extern;extEGY;vrij;notNeeded
+2;zomer_uit;pr7hnp9-6;extern;extHON;club;c80
+2;zomer_uit;psx5yho-16;extern;extMLI;vrij;notNeeded
+2;zomer_uit;pt5cbj0-10;extern;extISR;vrij;funds
+2;zomer_uit;px6ubqf-0;extern;extCMR;vrij;notNeeded
+2;zomer_uit;pxqtj4d-2;extern;extCMR;vrij;notNeeded
+2;zomer_uit;py5emif-20;extern;extISR;vrij;funds
+2;zomer_uit;pzlp2by-4;extern;extMKD;vrij;noDeal
+2;zomer_uit;pzz68pv-1;extern;extCHI;vrij;notNeeded
+3;instroom;p10vjvdm-1;club;c47;extern;extNED
+3;instroom;p10xdcuq-7;club;c85;extern;extALB
+3;instroom;p10zm27n-24;vrij;notNeeded;extern;extGER
+3;instroom;p11vckvk-3;club;c185;extern;extUKR
+3;instroom;p12iiin8-17;vrij;notNeeded;extern;extFIJ
+3;instroom;p13gor6c-2;externe jeugd;extIRQ;extern;extIRQ
+3;instroom;p13ijjer-4;vrij;;extern;extUSA
+3;instroom;p15lduxk-0;externe jeugd;extUAE;extern;extUAE
+3;instroom;p16mlvic-8;club;c106;extern;extNGA
+3;instroom;p17nxj19-0;externe jeugd;extCRC;extern;extCRC
+3;instroom;p1b3nqt9-0;externe jeugd;extHAI;extern;extHAI
+3;instroom;p1cea7ju-4;jeugd;c205;extern;extRSA
+3;instroom;p1espp5h-1;jeugd;c179;extern;extUZB
+3;instroom;p1gapgxx-3;vrij;;extern;extUZB
+3;instroom;p1hzqtji-0;vrij;noDeal;extern;extHON
+3;instroom;p1i0fu1d-3;jeugd;c205;extern;extBEL
+3;instroom;p1j4wg2i-2;jeugd;c174;extern;extHUN
+3;instroom;p1j8w40r-1;externe jeugd;extIRQ;extern;extIRQ
+3;instroom;p1ks5g72-7;vrij;funds;extern;extMLI
+3;instroom;p1qf1bj4-6;club;c58;extern;extAUT
+3;instroom;p1sbl51y-8;vrij;refusedRole;extern;extSVK
+3;instroom;p1y6e8go-14;vrij;noDeal;extern;extFIN
+3;instroom;p1yngzs3-17;vrij;notNeeded;extern;extMLI
+3;instroom;p4rxmnx-1;club;c244;extern;extMAR
+3;instroom;p6rgjxs-0;externe jeugd;extMKD;extern;extMKD
+3;instroom;p85f133-1;jeugd;c125;extern;extISL
+3;instroom;pbdrvt2-0;externe jeugd;extCOD;extern;extCOD
+3;instroom;pbpmi6u-0;externe jeugd;extJOR;extern;extJOR
+3;instroom;pbtmnka-4;club;c174;extern;extRSA
+3;instroom;pbxpa4a-4;club;c107;extern;extARG
+3;instroom;pdnub3g-1;externe jeugd;extHAI;extern;extHAI
+3;instroom;pklm9t6-0;externe jeugd;extSUR;extern;extSUR
+3;instroom;pny6axs-3;jeugd;c114;extern;extNZL
+3;instroom;pp9nd2p-2;club;c213;extern;extCOL
+3;instroom;ppvxfh2-0;externe jeugd;extAUS;extern;extAUS
+3;instroom;ppygird-17;vrij;noDeal;extern;extPOL
+3;instroom;pqxi20a-7;vrij;notNeeded;extern;extOMA
+3;instroom;pudp04c-0;jeugd;c71;extern;extJPN
+3;instroom;pw8h62z-0;externe jeugd;extUAE;extern;extUAE
+3;instroom;pzkjzi6-4;club;c49;extern;extBRA
+3;uitstroom;p12dev1c-20;extern;extECU;club;c40
+3;uitstroom;p12mdqsz-10;extern;extALB;club;c3
+3;uitstroom;p3z03ap-19;extern;extCMR;club;c145
+3;uitstroom;p5bjffl-0;extern;extBRA;club;c107
+3;uitstroom;p822hs7-1;extern;extUKR;club;c88
+3;uitstroom;pdgsbho-6;extern;extRSA;club;c96
+3;uitstroom;pg0jbu1-0;extern;extECU;club;c136
+3;uitstroom;pz1puy0-6;extern;extMKD;club;c176
+3;zomer_in;p10hvz32-5;club;c46;extern;extCMR
+3;zomer_in;p11ry97k-5;club;c175;extern;extMLI
+3;zomer_in;p13rcvi7-25;club;c35;extern;extSVN
+3;zomer_in;p16dt7nj-8;club;c208;extern;extISL
+3;zomer_in;p18vpmwa-3;club;c208;extern;extMKD
+3;zomer_in;p1asf9f7-2;club;c167;extern;extCHN
+3;zomer_in;p1c27eoe-5;club;c55;extern;extISL
+3;zomer_in;p1cvnu2g-5;club;c71;extern;extKOR
+3;zomer_in;p1eqhxsh-1;club;c157;extern;extMLI
+3;zomer_in;p1f51ogz-5;club;c173;extern;extAUT
+3;zomer_in;p1kcuki-4;club;c1;extern;extNZL
+3;zomer_in;p1m9ubjc-1;club;c114;extern;extPAR
+3;zomer_in;p1mswda5-7;club;c102;extern;extAUS
+3;zomer_in;p1ndsqb8-5;club;c114;extern;extMKD
+3;zomer_in;p1pp82vh-8;club;c99;extern;extQAT
+3;zomer_in;p1pr7elb-9;club;c205;extern;extNOR
+3;zomer_in;p1pt1p57-5;club;c238;extern;extNED
+3;zomer_in;p1q2nzuy-5;club;c170;extern;extALB
+3;zomer_in;p1qv5td7-5;club;c205;extern;extSWE
+3;zomer_in;p1r6zpm2-2;club;c238;extern;extCZE
+3;zomer_in;p1s93tu2-2;club;c105;extern;extPOR
+3;zomer_in;p1sfqxyw-5;club;c176;extern;extTUR
+3;zomer_in;p1u3ok4q-3;club;c176;extern;extCIV
+3;zomer_in;p1vww6a3-2;club;c51;extern;extTUR
+3;zomer_in;p1wakchn-5;club;c38;extern;extBRA
+3;zomer_in;p1wsdldy-8;club;c126;extern;extNOR
+3;zomer_in;p1x99e3l-3;club;c70;extern;extUKR
+3;zomer_in;p1xt8lhj-5;club;c177;extern;extKOR
+3;zomer_in;p3400i3-7;club;c214;extern;extJAM
+3;zomer_in;p3nhjid-0;club;c221;extern;extGEO
+3;zomer_in;p6sulyu-4;club;c37;extern;extENG
+3;zomer_in;p7lmpbg-1;club;c147;extern;extAUT
+3;zomer_in;p8b6k6b-5;club;c241;extern;extCIV
+3;zomer_in;p9dc07d-7;club;c96;extern;extPAN
+3;zomer_in;pd9t2b7-7;club;c164;extern;extUZB
+3;zomer_in;pkgm65k-3;club;c4;extern;extFIN
+3;zomer_in;pkps6kx-0;club;c34;extern;extSWE
+3;zomer_in;plwi8zh-8;club;c181;extern;extRSA
+3;zomer_in;po8vfjf-7;club;c94;extern;extCHN
+3;zomer_in;povgokp-2;club;c136;extern;extRSA
+3;zomer_in;pp8cdvd-4;club;c8;extern;extTUR
+3;zomer_in;ptkdb3x-5;club;c120;extern;extQAT
+3;zomer_in;pz7w32p-7;club;c137;extern;extWAL
+3;zomer_uit;p106mu7g-8;extern;extIRN;gestopt;einde loopbaan
+3;zomer_uit;p1095ueu-2;extern;extCHI;vrij;funds
+3;zomer_uit;p10fjpbq-30;extern;extROU;club;c244
+3;zomer_uit;p115pltk-3;extern;extGEO;club;c206
+3;zomer_uit;p11al8zc-4;extern;extIRN;gestopt;einde loopbaan
+3;zomer_uit;p11nm69l-12;extern;extIRQ;vrij;funds
+3;zomer_uit;p12ejnr8-0;extern;extIRN;vrij;noDeal
+3;zomer_uit;p132hq16-15;extern;extNGA;gestopt;einde loopbaan
+3;zomer_uit;p136cy6x-12;extern;extCHI;vrij;noDeal
+3;zomer_uit;p14ek6kw-11;extern;extUSA;vrij;funds
+3;zomer_uit;p160h5zs-3;extern;extSOL;gestopt;einde loopbaan
+3;zomer_uit;p174fkro-7;extern;extSOL;club;c227
+3;zomer_uit;p183rai2-0;extern;extBFA;club;c179
+3;zomer_uit;p187kxcx-14;extern;extFIJ;vrij;noDeal
+3;zomer_uit;p18nz7eb-20;extern;extSUI;gestopt;einde loopbaan
+3;zomer_uit;p191jxa4-10;extern;extBIH;vrij;funds
+3;zomer_uit;p195ltjc-4;extern;extSUR;vrij;notNeeded
+3;zomer_uit;p19viqd1-13;extern;extBIH;vrij;funds
+3;zomer_uit;p1awfomj-11;extern;extBFA;club;c244
+3;zomer_uit;p1bbw7tn-3;extern;extROU;club;c81
+3;zomer_uit;p1cxwr7k-9;extern;extGUI;gestopt;einde loopbaan
+3;zomer_uit;p1dgswio-17;extern;extUAE;vrij;noDeal
+3;zomer_uit;p1em9qsf-23;extern;extCHI;club;c182
+3;zomer_uit;p1f0baiz-28;extern;extCPV;club;c178
+3;zomer_uit;p1fft6gb-0;extern;extGUI;gestopt;einde loopbaan
+3;zomer_uit;p1gitutq-14;extern;extNZL;vrij;funds
+3;zomer_uit;p1h3qsm5-6;extern;extGUI;vrij;notNeeded
+3;zomer_uit;p1hkmd09-5;extern;extSCO;gestopt;einde loopbaan
+3;zomer_uit;p1hz5vw4-4;extern;extALG;vrij;noDeal
+3;zomer_uit;p1iho0tp-22;extern;extHUN;gestopt;einde loopbaan
+3;zomer_uit;p1ijq0xg-6;extern;extCPV;club;c79
+3;zomer_uit;p1j0i5vg-11;extern;extHAI;gestopt;einde loopbaan
+3;zomer_uit;p1j2ire1-23;extern;extCRO;vrij;notNeeded
+3;zomer_uit;p1jdou0d-5;extern;extALB;vrij;noDeal
+3;zomer_uit;p1je7fq7-8;extern;extGHA;vrij;funds
+3;zomer_uit;p1jnfbg7-12;extern;extTUR;vrij;notNeeded
+3;zomer_uit;p1k868t4-5;extern;extBIH;club;c74
+3;zomer_uit;p1kpftxs-5;extern;extSCO;vrij;notNeeded
+3;zomer_uit;p1l6xsz6-1;extern;extPAN;vrij;funds
+3;zomer_uit;p1ldfj53-0;extern;extFIN;vrij;funds
+3;zomer_uit;p1lnf4u2-3;extern;extFIN;club;c255
+3;zomer_uit;p1lqwj8x-4;extern;extIRL;vrij;noDeal
+3;zomer_uit;p1m0w4xw-3;extern;extIRL;vrij;notNeeded
+3;zomer_uit;p1ma40r2-7;extern;extGHA;club;c132
+3;zomer_uit;p1mk3mg1-6;extern;extGHA;vrij;funds
+3;zomer_uit;p1mu3850-1;extern;extGHA;vrij;funds
+3;zomer_uit;p1muz7co-4;extern;extEGY;vrij;funds
+3;zomer_uit;p1mxpd0u-6;extern;extKSA;vrij;notNeeded
+3;zomer_uit;p1n2shbv-4;extern;extNIR;vrij;notNeeded
+3;zomer_uit;p1n7oypt-7;extern;extKSA;vrij;notNeeded
+3;zomer_uit;p1ne2fiy-3;extern;extGHA;vrij;funds
+3;zomer_uit;p1njm7xu-3;extern;extURU;vrij;notNeeded
+3;zomer_uit;p1nou87x-8;extern;extPAN;vrij;funds
+3;zomer_uit;p1nw3xhg-7;extern;extBOL;club;c48
+3;zomer_uit;p1ote2s4-0;extern;extNOR;club;c208
+3;zomer_uit;p1p3bsam-5;extern;extCPV;vrij;funds
+3;zomer_uit;p1phjfsn-8;extern;extURU;gestopt;einde loopbaan
+3;zomer_uit;p1qh9srh-0;extern;extUZB;vrij;funds
+3;zomer_uit;p1qhraam-7;extern;extMAR;vrij;notNeeded
+3;zomer_uit;p1r521mc-5;extern;extGRE;vrij;notNeeded
+3;zomer_uit;p1rm3z15-6;extern;extESP;vrij;notNeeded
+3;zomer_uit;p1rvparh-2;extern;extMAR;vrij;notNeeded
+3;zomer_uit;p1s3mfsb-21;extern;extKOS;vrij;funds
+3;zomer_uit;p1tyvyrs-3;extern;extVEN;gestopt;einde loopbaan
+3;zomer_uit;p1u4bev1-5;extern;extKOS;vrij;funds
+3;zomer_uit;p1udz39r-12;extern;extKSA;gestopt;einde loopbaan
+3;zomer_uit;p1wbox0m-15;extern;extFRA;vrij;notNeeded
+3;zomer_uit;p1wfq1u7-2;extern;extCOD;gestopt;einde loopbaan
+3;zomer_uit;p1wvo4ek-13;extern;extFRA;vrij;notNeeded
+3;zomer_uit;p1x5d7v-1;extern;extCHN;club;c227
+3;zomer_uit;p1y7vuww-7;extern;extCAN;vrij;notNeeded
+3;zomer_uit;p1ygdu5n-15;extern;extITA;vrij;noDeal
+3;zomer_uit;p1yhvglv-6;extern;extCAN;club;c70
+3;zomer_uit;p1yngzs3-17;extern;extMLI;vrij;funds
+3;zomer_uit;p3p2gxd-8;extern;extSVN;gestopt;einde loopbaan
+3;zomer_uit;p3u4smq-8;extern;extENG;vrij;notNeeded
+3;zomer_uit;p3v98je-3;extern;extHUN;vrij;funds
+3;zomer_uit;p3vr280-9;extern;extISL;club;c214
+3;zomer_uit;p3wr6xi-4;extern;extQAT;vrij;funds
+3;zomer_uit;p3zdp8t-27;extern;extALB;gestopt;einde loopbaan
+3;zomer_uit;p3zikg6-0;extern;extFRA;gestopt;einde loopbaan
+3;zomer_uit;p4gqebg-2;extern;extQAT;vrij;funds
+3;zomer_uit;p4zqn6g-6;extern;extWAL;club;c149
+3;zomer_uit;p51jtqm-1;extern;extBRA;vrij;notNeeded
+3;zomer_uit;p53oyna-5;extern;extAUT;club;c208
+3;zomer_uit;p55z64n-5;extern;extPOR;vrij;notNeeded
+3;zomer_uit;p5tpg9d-5;extern;extWAL;vrij;funds
+3;zomer_uit;p5u5o8f-9;extern;extUKR;club;c4
+3;zomer_uit;p63p1yc-2;extern;extWAL;vrij;funds
+3;zomer_uit;p6no9ca-0;extern;extWAL;vrij;funds
+3;zomer_uit;p79iot-12;extern;extCUW;club;c263
+3;zomer_uit;p7hlw8n-4;extern;extPER;vrij;notNeeded
+3;zomer_uit;p7pnma8-7;extern;extMLI;vrij;funds
+3;zomer_uit;p7wzfwy-11;extern;extIRN;vrij;noDeal
+3;zomer_uit;p7zn7z7-6;extern;extMLI;gestopt;einde loopbaan
+3;zomer_uit;p8bica4-30;extern;extJAM;gestopt;einde loopbaan
+3;zomer_uit;p8m1p65-3;extern;extUKR;vrij;notNeeded
+3;zomer_uit;p8s3p8c-0;extern;extFIJ;club;c64
+3;zomer_uit;p8tm124-3;extern;extMLI;vrij;notNeeded
+3;zomer_uit;p9290bf-5;extern;extWAL;vrij;funds
+3;zomer_uit;p9nku51-0;extern;extMLI;vrij;funds
+3;zomer_uit;pc199ki-6;extern;extFIN;club;c61
+3;zomer_uit;pc9v906-17;extern;extCZE;vrij;funds
+3;zomer_uit;pcjuup5-16;extern;extCZE;vrij;notNeeded
+3;zomer_uit;pcwt43q-0;extern;extRSA;vrij;noDeal
+3;zomer_uit;pddtns2-13;extern;extCZE;vrij;notNeeded
+3;zomer_uit;pf7kpkv-12;extern;extKOR;club;c183
+3;zomer_uit;pfes2o0-9;extern;extSUI;vrij;notNeeded
+3;zomer_uit;pfhkb9u-11;extern;extKOR;vrij;funds
+3;zomer_uit;pfx7s06-14;extern;extMEX;club;c140
+3;zomer_uit;pg1bavf-4;extern;extISR;vrij;funds
+3;zomer_uit;phllg8j-19;extern;extPER;vrij;funds
+3;zomer_uit;piizbku-17;extern;extWAL;gestopt;einde loopbaan
+3;zomer_uit;pio4hxo-8;extern;extCOL;gestopt;einde loopbaan
+3;zomer_uit;pjdhfy6-34;extern;extUKR;club;c244
+3;zomer_uit;pkp0da9-13;extern;extGRE;vrij;notNeeded
+3;zomer_uit;pkwny9x-9;extern;extOMA;vrij;noDeal
+3;zomer_uit;pl0pwte-6;extern;extCHN;gestopt;einde loopbaan
+3;zomer_uit;pl6njyw-6;extern;extOMA;gestopt;einde loopbaan
+3;zomer_uit;plsqgeu-9;extern;extBEL;vrij;noDeal
+3;zomer_uit;pm2q23t-8;extern;extBEL;club;c176
+3;zomer_uit;pm8b6cy-9;extern;extISL;vrij;funds
+3;zomer_uit;pmsadqw-7;extern;extISL;gestopt;einde loopbaan
+3;zomer_uit;pmskbqi-7;extern;extBFA;gestopt;einde loopbaan
+3;zomer_uit;pmul64q-0;extern;extOMA;club;c93
+3;zomer_uit;po0n9ym-1;extern;extALB;gestopt;einde loopbaan
+3;zomer_uit;pomuioi-3;extern;extTUN;gestopt;einde loopbaan
+3;zomer_uit;pou1qvr-14;extern;extCRO;vrij;funds
+3;zomer_uit;pp1onqt-8;extern;extHAI;club;c245
+3;zomer_uit;ppmquc9-9;extern;extIRQ;vrij;funds
+3;zomer_uit;ppygird-17;extern;extPOL;vrij;notNeeded
+3;zomer_uit;pq2523a-12;extern;extEGY;vrij;notNeeded
+3;zomer_uit;pqifq5b-11;extern;extJPN;gestopt;einde loopbaan
+3;zomer_uit;pqwlvh4-10;extern;extHON;vrij;notNeeded
+3;zomer_uit;prgl2v2-12;extern;extHON;vrij;notNeeded
+3;zomer_uit;ps4n9l0-6;extern;extIRQ;vrij;funds
+3;zomer_uit;psgcy04-18;extern;extJPN;club;c208
+3;zomer_uit;psomgyy-4;extern;extIRQ;club;c243
+3;zomer_uit;psvcpu1-17;extern;extISR;club;c213
+3;zomer_uit;psvjd17-15;extern;extCRC;club;c177
+3;zomer_uit;pt6hoz2-0;extern;extUSA;gestopt;einde loopbaan
+3;zomer_uit;pt75k6n-17;extern;extMLI;club;c10
+3;zomer_uit;ptqgwd0-6;extern;extUSA;vrij;noDeal
+3;zomer_uit;pun5qaa-21;extern;extIRL;vrij;notNeeded
+3;zomer_uit;pusac2b-24;extern;extSUR;vrij;funds
+3;zomer_uit;puv36ch-19;extern;extMLI;vrij;notNeeded
+3;zomer_uit;pv3cqb4-5;extern;extITA;gestopt;einde loopbaan
+3;zomer_uit;pvd952s-18;extern;extISR;gestopt;einde loopbaan
+3;zomer_uit;pvl5h7u-21;extern;extPAN;club;c10
+3;zomer_uit;pvla8xz-6;extern;extNZL;gestopt;einde loopbaan
+3;zomer_uit;pvmu8zl-3;extern;extUZB;vrij;funds
+3;zomer_uit;pvn8qrr-19;extern;extISR;vrij;funds
+3;zomer_uit;pvvj9nb-0;extern;extIRQ;vrij;funds
+3;zomer_uit;pw2vwyj-4;extern;extCMR;club;c111
+3;zomer_uit;px3nmor-15;extern;extTUN;club;c1
+4;instroom;p11rrpt0-4;jeugd;c71;extern;extCPV
+4;instroom;p11xe5w9-1;externe jeugd;extCOD;extern;extCOD
+4;instroom;p125e85h-3;jeugd;c142;extern;extSUI
+4;instroom;p127329n-9;vrij;refusedRole;extern;extCUW
+4;instroom;p12ejnr8-0;vrij;noDeal;extern;extCIV
+4;instroom;p17bfuct-1;externe jeugd;extCRO;extern;extSVK
+4;instroom;p1896qbb-3;jeugd;c79;extern;extBFA
+4;instroom;p18lmjee-1;jeugd;c66;extern;extCUW
+4;instroom;p1dgswio-17;vrij;noDeal;extern;extFRA
+4;instroom;p1dj65lx-3;jeugd;c186;extern;extGEO
+4;instroom;p1hz5vw4-4;vrij;noDeal;extern;extCOD
+4;instroom;p1j2ire1-23;vrij;notNeeded;extern;extKSA
+4;instroom;p1j91d8o-0;externe jeugd;extCOD;extern;extCOD
+4;instroom;p1je7fq7-8;vrij;funds;extern;extJAM
+4;instroom;p1l776fo-0;vrij;refusedRole;extern;extSCO
+4;instroom;p1leiyjy-1;externe jeugd;extECU;extern;extECU
+4;instroom;p1lqwj8x-4;vrij;noDeal;extern;extJAM
+4;instroom;p1nswy52-8;club;c144;extern;extPOR
+4;instroom;p1p2f621-3;vrij;;extern;extGUI
+4;instroom;p1piorrm-3;vrij;;extern;extSCO
+4;instroom;p1pqttsy-8;club;c72;extern;extCMR
+4;instroom;p1qb2q6l-2;jeugd;c106;extern;extSVK
+4;instroom;p1qhraam-7;vrij;notNeeded;extern;extPOL
+4;instroom;p1qop6g5-3;jeugd;c48;extern;extCHN
+4;instroom;p1u4bev1-5;vrij;funds;extern;extPOL
+4;instroom;p1wbox0m-15;vrij;notNeeded;extern;extNOR
+4;instroom;p1wvo4ek-13;vrij;notNeeded;extern;extGER
+4;instroom;p1ygdu5n-15;vrij;noDeal;extern;extAUS
+4;instroom;p3o4lvv-1;jeugd;c38;extern;extROU
+4;instroom;p3u4smq-8;vrij;notNeeded;extern;extRSA
+4;instroom;p7pjy2g-1;externe jeugd;extFIJ;extern;extFIJ
+4;instroom;p9290bf-5;vrij;funds;extern;extSEN
+4;instroom;paedset-3;jeugd;c43;extern;extCMR
+4;instroom;pbxz944-0;externe jeugd;extALG;extern;extALG
+4;instroom;pch95uu-3;jeugd;c144;extern;extKOR
+4;instroom;pcwt43q-0;vrij;noDeal;extern;extGRE
+4;instroom;pju0wi5-2;externe jeugd;extNOR;extern;extCUW
+4;instroom;pl5f6bx-9;vrij;notNeeded;extern;extBFA
+4;instroom;plsqgeu-9;vrij;noDeal;extern;extAUS
+4;instroom;po0osla-4;club;c243;extern;extMAR
+4;instroom;po2owsl-2;jeugd;c208;extern;extARG
+4;instroom;pofzat1-8;club;c73;extern;extSVN
+4;instroom;pq4zgoe-3;jeugd;c106;extern;extKOR
+4;instroom;pqtqk2s-6;club;c108;extern;extBRA
+4;instroom;pusac2b-24;vrij;funds;extern;extVEN
+4;instroom;px8jfo5-0;externe jeugd;extIRL;extern;extIRL
+4;instroom;py6udt7-4;vrij;noDeal;extern;extSOL
+4;uitstroom;p1xoq9st-7;extern;extGER;club;c106
+4;uitstroom;p8exg81-12;extern;extECU;club;c35
+4;uitstroom;pg66rge-21;extern;extNZL;club;c55
+4;uitstroom;phnimpo-1;extern;extARG;club;c46
+4;uitstroom;plq04kd-3;extern;extCOL;club;c107
+4;uitstroom;pyrq991-9;extern;extMKD;club;c125
+4;zomer_in;p12wsojf-1;club;c46;extern;extIRL
+4;zomer_in;p13pvh2d-2;club;c208;extern;extGRE
+4;zomer_in;p144yjvt-0;club;c120;extern;extNGA
+4;zomer_in;p15p3xk3-1;club;c78;extern;extCAN
+4;zomer_in;p19i7z5z-8;club;c172;extern;extCRC
+4;zomer_in;p19nxo09-3;club;c123;extern;extIRL
+4;zomer_in;p1a5sgnm-4;club;c169;extern;extGEO
+4;zomer_in;p1cbg8fm-3;club;c13;extern;extHAI
+4;zomer_in;p1ev22s0-4;club;c173;extern;extAUT
+4;zomer_in;p1f338xv-0;club;c194;extern;extOMA
+4;zomer_in;p1fp0vux-7;club;c208;extern;extBEL
+4;zomer_in;p1goetgd-1;club;c76;extern;extJAM
+4;zomer_in;p1nq63k5-1;club;c263;extern;extKOS
+4;zomer_in;p1p3yy90-3;club;c37;extern;extAUS
+4;zomer_in;p1r1zah1-5;club;c139;extern;extALG
+4;zomer_in;p1rjvtmi-1;club;c138;extern;extCOL
+4;zomer_in;p1tjpcqs-1;club;c238;extern;extKSA
+4;zomer_in;p1ucg9h-5;club;c78;extern;extKOR
+4;zomer_in;p1x0c7d4-1;club;c75;extern;extTUN
+4;zomer_in;p1xub0g1-2;club;c70;extern;extCRC
+4;zomer_in;p1yf85xp-0;club;c53;extern;extJAM
+4;zomer_in;p1yiii67-4;club;c48;extern;extURU
+4;zomer_in;p1yo9tiy-7;club;c75;extern;extEGY
+4;zomer_in;p1yqu6ul-4;club;c68;extern;extSWE
+4;zomer_in;p1ysi3v6-7;club;c36;extern;extMKD
+4;zomer_in;p2s0qe3-3;club;c170;extern;extCRC
+4;zomer_in;p6cj6ms-2;club;c73;extern;extFRA
+4;zomer_in;p8s9emg-4;club;c102;extern;extOMA
+4;zomer_in;p95ynl-1;club;c126;extern;extUSA
+4;zomer_in;paotkl2-2;club;c103;extern;extPOL
+4;zomer_in;pcb8v9h-7;club;c186;extern;extTUN
+4;zomer_in;pg5zn0s-5;club;c238;extern;extSUR
+4;zomer_in;ph169rm-3;club;c21;extern;extOMA
+4;zomer_in;phjn18z-6;club;c109;extern;extFRA
+4;zomer_in;pi4ugse-1;club;c102;extern;extJAM
+4;zomer_in;pidlubw-3;club;c109;extern;extSVN
+4;zomer_in;plfhgyl-8;club;c109;extern;extPOL
+4;zomer_in;pnelxyh-7;club;c52;extern;extMEX
+4;zomer_in;po1uj52-8;club;c38;extern;extNZL
+4;zomer_in;prezk24-7;club;c67;extern;extCHN
+4;zomer_in;pruqjhm-4;club;c180;extern;extMKD
+4;zomer_in;pt0e3pz-7;club;c210;extern;extPER
+4;zomer_in;ptyc77o-3;club;c189;extern;extNIR
+4;zomer_in;pusvfwo-0;club;c211;extern;extUSA
+4;zomer_in;pwj91hc-6;club;c197;extern;extCHN
+4;zomer_in;py8oz4l-1;club;c153;extern;extHON
+4;zomer_uit;p10pnh3u-0;extern;extMKD;vrij;notNeeded
+4;zomer_uit;p1134nhr-5;extern;extCHI;vrij;funds
+4;zomer_uit;p119lnwm-27;extern;extROU;vrij;noDeal
+4;zomer_uit;p11d496q-6;extern;extCHI;vrij;notNeeded
+4;zomer_uit;p11fp7ij-2;extern;extGEO;club;c13
+4;zomer_uit;p11ry97k-5;extern;extMLI;vrij;funds
+4;zomer_uit;p11ukgda-6;extern;extSVK;club;c13
+4;zomer_uit;p11yjb9a-11;extern;extNGA;vrij;notNeeded
+4;zomer_uit;p12iiin8-17;extern;extFIJ;gestopt;einde loopbaan
+4;zomer_uit;p137ecd-13;extern;extITA;club;c209
+4;zomer_uit;p13m9bxg-9;extern;extCRC;club;c240
+4;zomer_uit;p15b8yv9-12;extern;extQAT;club;c267
+4;zomer_uit;p15g8zoy-12;extern;extGHA;club;c129
+4;zomer_uit;p16kgddq-1;extern;extSOL;gestopt;einde loopbaan
+4;zomer_uit;p17c0b2o-5;extern;extNOR;gestopt;einde loopbaan
+4;zomer_uit;p18f1snw-9;extern;extJPN;gestopt;einde loopbaan
+4;zomer_uit;p18hkj1w-13;extern;extFIJ;vrij;notNeeded
+4;zomer_uit;p196cy9r-2;extern;extSRB;vrij;noDeal
+4;zomer_uit;p19bjc4t-10;extern;extFIJ;vrij;notNeeded
+4;zomer_uit;p19flf8b-5;extern;extSUR;club;c86
+4;zomer_uit;p19lj4o2-12;extern;extBIH;club;c141
+4;zomer_uit;p1alkyid-10;extern;extSUR;club;c213
+4;zomer_uit;p1b5py29-7;extern;extCHN;vrij;funds
+4;zomer_uit;p1bgxfal-2;extern;extJPN;vrij;notNeeded
+4;zomer_uit;p1cc8zm3-11;extern;extGUI;vrij;funds
+4;zomer_uit;p1dg7edz-15;extern;extGUI;vrij;funds
+4;zomer_uit;p1dgkq6w-6;extern;extNCL;vrij;funds
+4;zomer_uit;p1dj65lx-3;extern;extGEO;vrij;funds
+4;zomer_uit;p1dulnry-8;extern;extCHN;vrij;funds
+4;zomer_uit;p1ec6zlh-14;extern;extCHI;vrij;notNeeded
+4;zomer_uit;p1eca53g-22;extern;extCHI;club;c180
+4;zomer_uit;p1ekj4ys-2;extern;extNCL;gestopt;einde loopbaan
+4;zomer_uit;p1emkulu-5;extern;extRSA;club;c85
+4;zomer_uit;p1eqhxsh-1;extern;extMLI;vrij;funds
+4;zomer_uit;p1euiqnr-3;extern;extNCL;vrij;funds
+4;zomer_uit;p1euqwzj-12;extern;extUAE;vrij;noDeal
+4;zomer_uit;p1fjwe9v-3;extern;extDEN;vrij;funds
+4;zomer_uit;p1fpss5a-3;extern;extGUI;vrij;funds
+4;zomer_uit;p1g8bw93-3;extern;extCHN;gestopt;einde loopbaan
+4;zomer_uit;p1gdlpg9-20;extern;extSEN;club;c70
+4;zomer_uit;p1ghxyhg-20;extern;extCZE;vrij;funds
+4;zomer_uit;p1gtr6x6-7;extern;extGUI;vrij;funds
+4;zomer_uit;p1hms9lm-10;extern;extGUI;club;c212
+4;zomer_uit;p1hvnaal-1;extern;extISL;club;c9
+4;zomer_uit;p1iongpu-1;extern;extWAL;club;c112
+4;zomer_uit;p1itpmmf-7;extern;extALB;club;c84
+4;zomer_uit;p1jcid30-24;extern;extCRO;vrij;notNeeded
+4;zomer_uit;p1kcyzw9-4;extern;extPAN;gestopt;einde loopbaan
+4;zomer_uit;p1kk2mi8-32;extern;extPAR;club;c80
+4;zomer_uit;p1kqgdjv-29;extern;extCRO;vrij;funds
+4;zomer_uit;p1ks5g72-7;extern;extMLI;vrij;funds
+4;zomer_uit;p1kwy7a7-2;extern;extPAN;vrij;funds
+4;zomer_uit;p1l47wjq-9;extern;extBOL;vrij;noDeal
+4;zomer_uit;p1l9rqv0-8;extern;extKSA;vrij;funds
+4;zomer_uit;p1lc4nl0-1;extern;extBIH;gestopt;einde loopbaan
+4;zomer_uit;p1le1fl5-31;extern;extPAR;vrij;notNeeded
+4;zomer_uit;p1lgxeo5-0;extern;extPAN;vrij;funds
+4;zomer_uit;p1mc9ib7-7;extern;extHAI;club;c63
+4;zomer_uit;p1mddg3m-3;extern;extSCO;club;c63
+4;zomer_uit;p1mfnt5y-7;extern;extURU;vrij;notNeeded
+4;zomer_uit;p1mnprbv-5;extern;extKSA;vrij;notNeeded
+4;zomer_uit;p1muuy0t-0;extern;extIRL;gestopt;einde loopbaan
+4;zomer_uit;p1mwjkd3-13;extern;extBOL;vrij;noDeal
+4;zomer_uit;p1n68be4-2;extern;extHAI;vrij;funds
+4;zomer_uit;p1o074h1-1;extern;extHAI;club;c117
+4;zomer_uit;p1o36ezn-8;extern;extGRE;vrij;notNeeded
+4;zomer_uit;p1oswf7h-3;extern;extUAE;vrij;noDeal
+4;zomer_uit;p1oul795-14;extern;extCOL;club;c177
+4;zomer_uit;p1pet1db-20;extern;extURU;vrij;notNeeded
+4;zomer_uit;p1pr7elb-9;extern;extNOR;gestopt;einde loopbaan
+4;zomer_uit;p1pvpm8j-29;extern;extKOS;vrij;funds
+4;zomer_uit;p1py4cbu-8;extern;extHAI;vrij;funds
+4;zomer_uit;p1q7a72i-1;extern;extUZB;club;c60
+4;zomer_uit;p1qhraam-7;extern;extPOL;vrij;notNeeded
+4;zomer_uit;p1qigkue-8;extern;extKOS;vrij;funds
+4;zomer_uit;p1rf1nbb-4;extern;extGRE;gestopt;einde loopbaan
+4;zomer_uit;p1rlpp2i-3;extern;extMAR;vrij;notNeeded
+4;zomer_uit;p1rtmu3c-20;extern;extKOS;vrij;funds
+4;zomer_uit;p1rvgh7m-24;extern;extSWE;gestopt;einde loopbaan
+4;zomer_uit;p1sg2s42-3;extern;extMEX;club;c71
+4;zomer_uit;p1skxyax-8;extern;extVEN;club;c139
+4;zomer_uit;p1sqdee6-0;extern;extKOS;vrij;funds
+4;zomer_uit;p1strnj0-10;extern;extMAR;gestopt;einde loopbaan
+4;zomer_uit;p1t16n2y-13;extern;extJOR;vrij;noDeal
+4;zomer_uit;p1tiw8e8-8;extern;extGER;vrij;notNeeded
+4;zomer_uit;p1u3ok4q-3;extern;extCIV;gestopt;einde loopbaan
+4;zomer_uit;p1vbxj9o-29;extern;extMAR;vrij;notNeeded
+4;zomer_uit;p1vh85qa-19;extern;extSWE;vrij;notNeeded
+4;zomer_uit;p1vlx4yn-28;extern;extMAR;vrij;notNeeded
+4;zomer_uit;p1vww6a3-2;extern;extTUR;gestopt;einde loopbaan
+4;zomer_uit;p1y6e8go-14;extern;extFIN;vrij;funds
+4;zomer_uit;p1ygdu5n-15;extern;extAUS;vrij;noDeal
+4;zomer_uit;p1yji88x-12;extern;extDEN;vrij;funds
+4;zomer_uit;p1z0d1jl-17;extern;extITA;gestopt;einde loopbaan
+4;zomer_uit;p214urj-6;extern;extSVN;vrij;noDeal
+4;zomer_uit;p2lfory-22;extern;extALB;gestopt;einde loopbaan
+4;zomer_uit;p2tn06u-9;extern;extBRA;vrij;notNeeded
+4;zomer_uit;p2u0et4-6;extern;extWAL;vrij;funds
+4;zomer_uit;p2v1oit-15;extern;extSRB;gestopt;einde loopbaan
+4;zomer_uit;p3400i3-7;extern;extJAM;gestopt;einde loopbaan
+4;zomer_uit;p3f2v8e-9;extern;extSVN;gestopt;einde loopbaan
+4;zomer_uit;p3nhjid-0;extern;extGEO;vrij;notNeeded
+4;zomer_uit;p3s15ns-0;extern;extMEX;club;c70
+4;zomer_uit;p420rcr-1;extern;extGER;gestopt;einde loopbaan
+4;zomer_uit;p4jpr9c-7;extern;extAUT;vrij;funds
+4;zomer_uit;p4lzyqp-3;extern;extPOR;gestopt;einde loopbaan
+4;zomer_uit;p53z7zo-2;extern;extGER;gestopt;einde loopbaan
+4;zomer_uit;p5d1tlc-19;extern;extECU;gestopt;einde loopbaan
+4;zomer_uit;p5dokc9-4;extern;extAUT;gestopt;einde loopbaan
+4;zomer_uit;p5jpuke-4;extern;extWAL;club;c208
+4;zomer_uit;p5jzv4p-2;extern;extEGY;club;c107
+4;zomer_uit;p5tzgto-5;extern;extEGY;vrij;funds
+4;zomer_uit;p621m6i-0;extern;extNZL;club;c89
+4;zomer_uit;p6c17vh-1;extern;extENG;vrij;notNeeded
+4;zomer_uit;p6c56x-15;extern;extSVN;vrij;noDeal
+4;zomer_uit;p6dnhgr-0;extern;extPER;club;c114
+4;zomer_uit;p6hmz45-0;extern;extAUT;vrij;funds
+4;zomer_uit;p6xxvlk-9;extern;extEGY;vrij;funds
+4;zomer_uit;p77jxi8-34;extern;extJAM;gestopt;einde loopbaan
+4;zomer_uit;p783opa-6;extern;extUKR;vrij;funds
+4;zomer_uit;p78mf96-8;extern;extQAT;vrij;funds
+4;zomer_uit;p7f9kre-10;extern;extBRA;vrij;notNeeded
+4;zomer_uit;p7i3ae9-7;extern;extUKR;vrij;notNeeded
+4;zomer_uit;p7od7on-11;extern;extROU;club;c123
+4;zomer_uit;p7p3bsv-18;extern;extOMA;vrij;notNeeded
+4;zomer_uit;p7s2w38-0;extern;extUKR;vrij;funds
+4;zomer_uit;p7zk7vb-1;extern;extKOR;vrij;notNeeded
+4;zomer_uit;p81lw34-27;extern;extCUW;club;c198
+4;zomer_uit;p8dblp3-25;extern;extAUS;club;c77
+4;zomer_uit;p8jmfd5-4;extern;extMLI;vrij;funds
+4;zomer_uit;p8n28sd-12;extern;extENG;vrij;notNeeded
+4;zomer_uit;p8qqs18-10;extern;extCMR;vrij;funds
+4;zomer_uit;p8t1qkr-14;extern;extOMA;vrij;funds
+4;zomer_uit;p9apzf6-12;extern;extCMR;vrij;notNeeded
+4;zomer_uit;p9kpl45-13;extern;extCMR;club;c204
+4;zomer_uit;p9n0jno-11;extern;extOMA;gestopt;einde loopbaan
+4;zomer_uit;pagzcql-12;extern;extOMA;vrij;funds
+4;zomer_uit;paynll0-18;extern;extCMR;vrij;notNeeded
+4;zomer_uit;pb8g1ub-15;extern;extNIR;vrij;funds
+4;zomer_uit;pbsytc0-0;extern;extNOR;vrij;notNeeded
+4;zomer_uit;pbvhnot-8;extern;extMLI;vrij;notNeeded
+4;zomer_uit;pc2eux8-10;extern;extNIR;vrij;noDeal
+4;zomer_uit;pcb2yw0-14;extern;extHUN;vrij;noDeal
+4;zomer_uit;pchjuey-0;extern;extJOR;gestopt;einde loopbaan
+4;zomer_uit;pcjblli-10;extern;extCOD;club;c205
+4;zomer_uit;pcrjg3x-1;extern;extJOR;gestopt;einde loopbaan
+4;zomer_uit;pcwt43q-0;extern;extGRE;vrij;noDeal
+4;zomer_uit;pd6spsp-1;extern;extRSA;vrij;funds
+4;zomer_uit;peacdcq-26;extern;extALB;vrij;funds
+4;zomer_uit;pear4kl-5;extern;extRSA;vrij;notNeeded
+4;zomer_uit;pf4pxni-8;extern;extNIR;vrij;funds
+4;zomer_uit;pfoqks6-7;extern;extMLI;vrij;funds
+4;zomer_uit;ph59pnb-0;extern;extISR;club;c152
+4;zomer_uit;pj2yiys-11;extern;extWAL;vrij;funds
+4;zomer_uit;pjcx32x-7;extern;extCPV;club;c85
+4;zomer_uit;pjmxqcq-13;extern;extWAL;vrij;funds
+4;zomer_uit;pk7g913-33;extern;extCPV;vrij;notNeeded
+4;zomer_uit;pkdhh69-13;extern;extPER;vrij;notNeeded
+4;zomer_uit;pkf0rla-12;extern;extGRE;vrij;notNeeded
+4;zomer_uit;plq232p-10;extern;extNIR;vrij;funds
+4;zomer_uit;plsqgeu-9;extern;extAUS;gestopt;einde loopbaan
+4;zomer_uit;plsys25-17;extern;extGRE;gestopt;einde loopbaan
+4;zomer_uit;pm0md1t-5;extern;extOMA;vrij;funds
+4;zomer_uit;pm6cupl-9;extern;extGUI;club;c120
+4;zomer_uit;pn1nmao-9;extern;extHON;vrij;notNeeded
+4;zomer_uit;pnbn7zn-8;extern;extHON;club;c185
+4;zomer_uit;pnel3qn-9;extern;extCIV;vrij;notNeeded
+4;zomer_uit;pobu4u1-9;extern;extTUR;club;c110
+4;zomer_uit;podiyoj-13;extern;extCAN;club;c139
+4;zomer_uit;polg5z6-11;extern;extCIV;vrij;notNeeded
+4;zomer_uit;povfro5-10;extern;extCIV;vrij;funds
+4;zomer_uit;powiuzb-2;extern;extKOR;club;c141
+4;zomer_uit;pp7hrrg-16;extern;extUSA;club;c132
+4;zomer_uit;ppciblg-0;extern;extNCL;vrij;funds
+4;zomer_uit;ppe0y9p-16;extern;extCRO;gestopt;einde loopbaan
+4;zomer_uit;pq1gkud-15;extern;extCAN;vrij;notNeeded
+4;zomer_uit;pq3gjut-16;extern;extKOS;vrij;funds
+4;zomer_uit;pqc4ns9-13;extern;extEGY;vrij;notNeeded
+4;zomer_uit;pqm0p-4;extern;extKSA;club;c63
+4;zomer_uit;pqusn4q-6;extern;extNGA;gestopt;einde loopbaan
+4;zomer_uit;pqw3v67-15;extern;extEGY;vrij;notNeeded
+4;zomer_uit;pqxi20a-7;extern;extOMA;vrij;noDeal
+4;zomer_uit;pr9lhal-0;extern;extJAM;gestopt;einde loopbaan
+4;zomer_uit;prhtwle-31;extern;extPOL;club;c37
+4;zomer_uit;ps1dwr4-14;extern;extISR;vrij;notNeeded
+4;zomer_uit;psbdig3-15;extern;extISR;gestopt;einde loopbaan
+4;zomer_uit;psd6r3q-10;extern;extMLI;vrij;funds
+4;zomer_uit;psfjpe2-1;extern;extFIN;vrij;funds
+4;zomer_uit;psmihl4-2;extern;extUSA;vrij;funds
+4;zomer_uit;psym2nx-5;extern;extIRQ;vrij;notNeeded
+4;zomer_uit;pt7sne-12;extern;extITA;vrij;noDeal
+4;zomer_uit;ptkdb3x-5;extern;extQAT;gestopt;einde loopbaan
+4;zomer_uit;ptr4rkl-15;extern;extMLI;vrij;funds
+4;zomer_uit;pu0gi1z-7;extern;extGER;vrij;funds
+4;zomer_uit;pud9a3a-18;extern;extIRL;vrij;notNeeded
+4;zomer_uit;pul3kni-18;extern;extMLI;vrij;notNeeded
+4;zomer_uit;puoxwho-9;extern;extCMR;gestopt;einde loopbaan
+4;zomer_uit;pv3v1lz-10;extern;extPOL;vrij;funds
+4;zomer_uit;pv94f3r-5;extern;extBEL;club;c174
+4;zomer_uit;pvt3mhp-7;extern;extWAL;club;c63
+4;zomer_uit;pwfp25-18;extern;extFRA;gestopt;einde loopbaan
+4;zomer_uit;pxgtxfe-3;extern;extCMR;vrij;funds
+4;zomer_uit;pxp4iey-14;extern;extIRL;vrij;notNeeded
+4;zomer_uit;py8fucp-12;extern;extALB;vrij;funds
+4;zomer_uit;pysf1qn-14;extern;extALB;club;c84
+5;instroom;p101bhaj-0;externe jeugd;extCRC;extern;extCRC
+5;instroom;p10nf2pm-0;vrij;;extern;extROU
+5;instroom;p10pnh3u-0;vrij;notNeeded;extern;extSVK
+5;instroom;p1134nhr-5;vrij;funds;extern;extVEN
+5;instroom;p11k7nod-0;externe jeugd;extHON;extern;extHON
+5;instroom;p11p5qdx-7;club;c192;extern;extBIH
+5;instroom;p133mtod-4;club;c24;extern;extIRQ
+5;instroom;p135rkfe-2;externe jeugd;extECU;extern;extBOL
+5;instroom;p141houc-29;vrij;noDeal;extern;extFIN
+5;instroom;p153y4jo-2;vrij;refusedRole;extern;extVEN
+5;instroom;p15sq2fx-0;externe jeugd;extARG;extern;extGEO
+5;instroom;p160fo4v-0;jeugd;c225;extern;extWAL
+5;instroom;p16mgvz9-3;club;c117;extern;extSWE
+5;instroom;p16rmjv3-1;externe jeugd;extFIJ;extern;extFIJ
+5;instroom;p17bczwn-7;vrij;refusedRole;extern;extMLI
+5;instroom;p196cy9r-2;vrij;noDeal;extern;extBEL
+5;instroom;p19p44j9-1;vrij;refusedRole;extern;extGHA
+5;instroom;p1ai7wz2-6;vrij;refusedRole;extern;extBIH
+5;instroom;p1aqja7n-3;vrij;;extern;extCRO
+5;instroom;p1b07zs2-1;vrij;;extern;extBIH
+5;instroom;p1dlvrx9-0;externe jeugd;extHUN;extern;extHON
+5;instroom;p1euqwzj-12;vrij;noDeal;extern;extIRL
+5;instroom;p1fjwe9v-3;vrij;funds;extern;extJOR
+5;instroom;p1ftt2of-2;vrij;notNeeded;extern;extGHA
+5;instroom;p1ghxyhg-20;vrij;funds;extern;extMAR
+5;instroom;p1gqnjxc-6;vrij;noDeal;extern;extMLI
+5;instroom;p1j6v4n4-6;club;c179;extern;extCPV
+5;instroom;p1j85czs-0;externe jeugd;extBFA;extern;extBFA
+5;instroom;p1jvwqa4-3;externe jeugd;extALG;extern;extALG
+5;instroom;p1l6xsz6-1;vrij;funds;extern;extMLI
+5;instroom;p1mfnt5y-7;vrij;notNeeded;extern;extROU
+5;instroom;p1mnprbv-5;vrij;notNeeded;extern;extIRQ
+5;instroom;p1mv1i9i-1;jeugd;c233;extern;extIRQ
+5;instroom;p1ngihf2-0;externe jeugd;extFIJ;extern;extFIJ
+5;instroom;p1nlzgfb-1;vrij;;extern;extALB
+5;instroom;p1ntwroc-1;externe jeugd;extWAL;extern;extWAL
+5;instroom;p1o36ezn-8;vrij;notNeeded;extern;extCRO
+5;instroom;p1oqh4sb-0;vrij;refusedRole;extern;extFIN
+5;instroom;p1py4cbu-8;vrij;funds;extern;extGHA
+5;instroom;p1qjosg9-0;externe jeugd;extMLI;extern;extMLI
+5;instroom;p1qmecga-3;vrij;;extern;extSVK
+5;instroom;p1t02w3p-2;jeugd;c35;extern;extENG
+5;instroom;p1t16n2y-13;vrij;noDeal;extern;extVEN
+5;instroom;p1uirzlc-4;jeugd;c69;extern;extUZB
+5;instroom;p1uzfbhl-1;vrij;;extern;extGUI
+5;instroom;p1y82t4k-3;vrij;noDeal;extern;extEGY
+5;instroom;p1ygdu5n-15;vrij;noDeal;extern;extJOR
+5;instroom;p1yjf00b-1;externe jeugd;extBIH;extern;extBIH
+5;instroom;p1yji88x-12;vrij;funds;extern;extSEN
+5;instroom;p1yuj177-2;club;c134;extern;extGEO
+5;instroom;p2ff2gk-0;vrij;refusedRole;extern;extESP
+5;instroom;p3nhjid-0;vrij;notNeeded;extern;extNCL
+5;instroom;p4fq87a-4;jeugd;c140;extern;extROU
+5;instroom;p5m70r3-4;jeugd;c116;extern;extBIH
+5;instroom;p5nhigo-8;vrij;refusedRole;extern;extISR
+5;instroom;p6bvnjm-2;vrij;;extern;extISR
+5;instroom;p6c17vh-1;vrij;notNeeded;extern;extNZL
+5;instroom;p6c56x-15;vrij;noDeal;extern;extSWE
+5;instroom;p6d9knf-6;vrij;refusedRole;extern;extCUW
+5;instroom;p6lsfsf-0;externe jeugd;extCRO;extern;extCRO
+5;instroom;p6m4gi0-0;vrij;noDeal;extern;extSVN
+5;instroom;p7zk7vb-1;vrij;notNeeded;extern;extBIH
+5;instroom;p8gsmi9-1;vrij;notNeeded;extern;extCUW
+5;instroom;p8qqs18-10;vrij;funds;extern;extCPV
+5;instroom;p96cqr8-1;vrij;;extern;extGHA
+5;instroom;p99rmfe-0;externe jeugd;extUAE;extern;extUAE
+5;instroom;p9apzf6-12;vrij;notNeeded;extern;extIRQ
+5;instroom;p9frvxs-4;vrij;;extern;extJAM
+5;instroom;p9lf6k5-2;externe jeugd;extAUT;extern;extGHA
+5;instroom;p9m2ib9-3;vrij;mutual;extern;extPAN
+5;instroom;pa2m160-0;externe jeugd;extCRC;extern;extCRC
+5;instroom;pa4xeab-1;jeugd;c160;extern;extBIH
+5;instroom;pd1lag4-0;externe jeugd;extCAN;extern;extCAN
+5;instroom;pde45ik-0;externe jeugd;extCPV;extern;extALB
+5;instroom;pdf3arg-3;vrij;;extern;extBIH
+5;instroom;pdsrwwb-2;jeugd;c137;extern;extCUW
+5;instroom;pduq7sv-9;club;c234;extern;extBIH
+5;instroom;pea0b5c-2;vrij;;extern;extSVK
+5;instroom;pear4kl-5;vrij;notNeeded;extern;extUZB
+5;instroom;pebeasf-1;externe jeugd;extCHI;extern;extCHI
+5;instroom;pek774a-4;vrij;;extern;extSVK
+5;instroom;pgm1g0y-4;vrij;;extern;extSCO
+5;instroom;picjq3g-1;externe jeugd;extMKD;extern;extMKD
+5;instroom;pii6c2v-0;jeugd;c108;extern;extURU
+5;instroom;piqbvtp-2;externe jeugd;extALG;extern;extALG
+5;instroom;pjftugy-0;vrij;noDeal;extern;extIRN
+5;instroom;pksiv9c-3;vrij;;extern;extBFA
+5;instroom;pktbw03-0;externe jeugd;extNOR;extern;extNOR
+5;instroom;plq232p-10;vrij;funds;extern;extBFA
+5;instroom;plurjpx-3;jeugd;c50;extern;extSOL
+5;instroom;pnz7xz7-0;externe jeugd;extNGA;extern;extNGA
+5;instroom;pounwxt-0;externe jeugd;extALB;extern;extALB
+5;instroom;pp7iga3-2;jeugd;c209;extern;extSOL
+5;instroom;pq6sxbs-2;club;c180;extern;extITA
+5;instroom;pq83wjs-3;jeugd;c185;extern;extHAI
+5;instroom;pqpdvhw-4;club;c245;extern;extITA
+5;instroom;pqrxjn2-1;club;c224;extern;extFIN
+5;instroom;pqw3v67-15;vrij;notNeeded;extern;extHON
+5;instroom;prarc3o-6;vrij;notNeeded;extern;extISR
+5;instroom;psqxre7-2;jeugd;c63;extern;extNCL
+5;instroom;pu4hzlv-3;vrij;notNeeded;extern;extHON
+5;instroom;pud9a3a-18;vrij;notNeeded;extern;extGHA
+5;instroom;pv3v1lz-10;vrij;funds;extern;extGER
+5;instroom;pv8e7em-3;vrij;notNeeded;extern;extBFA
+5;instroom;pvetww5-1;externe jeugd;extECU;extern;extKOR
+5;instroom;pvh0bm6-3;vrij;;extern;extGHA
+5;instroom;pvj9wld-3;jeugd;c57;extern;extGUI
+5;instroom;pw2d0hj-4;vrij;refusedRole;extern;extSCO
+5;instroom;pxkms0t-1;jeugd;c87;extern;extPAN
+5;uitstroom;ptrsvsk-10;extern;extSEN;club;c174
+5;zomer_in;p10wc7pr-7;club;c42;extern;extUAE
+5;zomer_in;p117cyjp-6;club;c121;extern;extHUN
+5;zomer_in;p119lnwm-27;club;c50;extern;extBOL
+5;zomer_in;p13s5h8z-3;club;c175;extern;extSUI
+5;zomer_in;p14tyiup-5;club;c56;extern;extROU
+5;zomer_in;p1569dzz-11;club;c242;extern;extAUS
+5;zomer_in;p17vc7al-5;club;c22;extern;extFIN
+5;zomer_in;p18ah9qj-7;club;c67;extern;extUSA
+5;zomer_in;p1b4ragl-1;club;c214;extern;extMLI
+5;zomer_in;p1ddhi7o-2;club;c87;extern;extIRN
+5;zomer_in;p1dpmn5d-6;club;c71;extern;extJPN
+5;zomer_in;p1e6m6sy-2;club;c128;extern;extMAR
+5;zomer_in;p1fr0o3g-4;club;c63;extern;extCRC
+5;zomer_in;p1j6t50m-2;club;c153;extern;extCZE
+5;zomer_in;p1m0eths-7;club;c4;extern;extNIR
+5;zomer_in;p1mjtx8b-0;club;c114;extern;extJAM
+5;zomer_in;p1mxpd0u-6;club;c196;extern;extCRC
+5;zomer_in;p1nq0xs5-8;club;c37;extern;extSVN
+5;zomer_in;p1nxrxp6-7;club;c74;extern;extBIH
+5;zomer_in;p1p6i135-6;club;c40;extern;extCPV
+5;zomer_in;p1q0tfhx-9;club;c43;extern;extIRN
+5;zomer_in;p1r4b2w1-2;club;c231;extern;extALB
+5;zomer_in;p1sjoi1q-2;club;c3;extern;extBFA
+5;zomer_in;p1u8gimb-4;club;c154;extern;extHON
+5;zomer_in;p1ue5kjf-3;club;c14;extern;extSCO
+5;zomer_in;p1x4khpc-1;club;c103;extern;extARG
+5;zomer_in;p1xktsfx-4;club;c51;extern;extBFA
+5;zomer_in;p3gjmj5-6;club;c148;extern;extTUN
+5;zomer_in;p47yf9z-3;club;c50;extern;extUAE
+5;zomer_in;p67jdkt-1;club;c99;extern;extAUS
+5;zomer_in;p9u4o1t-3;club;c255;extern;extGHA
+5;zomer_in;p9zp6nv-3;club;c21;extern;extUZB
+5;zomer_in;phvs00n-2;club;c168;extern;extALB
+5;zomer_in;piry8v9-3;club;c115;extern;extFIJ
+5;zomer_in;pk434i6-4;club;c104;extern;extPAR
+5;zomer_in;pl67o88-4;club;c124;extern;extCZE
+5;zomer_in;plcu13d-4;club;c175;extern;extAUT
+5;zomer_in;pnqno9n-2;club;c143;extern;extGRE
+5;zomer_in;pq7yc94-3;club;c20;extern;extIRQ
+5;zomer_in;psk9vp1-6;club;c204;extern;extCOL
+5;zomer_in;pszq6i3-6;club;c83;extern;extHAI
+5;zomer_in;pwbve6n-1;club;c69;extern;extSUI
+5;zomer_in;pxjygwv-9;club;c137;extern;extALG
+5;zomer_in;pzl086m-4;club;c244;extern;extMEX
+5;zomer_uit;p105k3mr-33;extern;extROU;vrij;notNeeded
+5;zomer_uit;p10ae3ls-5;extern;extCRC;club;c52
+5;zomer_uit;p10j5g3t-3;extern;extCHI;vrij;funds
+5;zomer_uit;p10kz4dk-6;extern;extPOL;gestopt;einde loopbaan
+5;zomer_uit;p10tzgkf-11;extern;extNED;vrij;funds
+5;zomer_uit;p10vjvdm-1;extern;extNED;vrij;funds
+5;zomer_uit;p114cwop-6;extern;extAUS;gestopt;einde loopbaan
+5;zomer_uit;p11ek3vc-13;extern;extNGA;vrij;notNeeded
+5;zomer_uit;p11exxgh-5;extern;extPOL;vrij;notNeeded
+5;zomer_uit;p11tkvak-21;extern;extNIR;club;c62
+5;zomer_uit;p1238b21-1;extern;extARG;gestopt;einde loopbaan
+5;zomer_uit;p12b17mg-1;extern;extMLI;club;c198
+5;zomer_uit;p13pvh2d-2;extern;extGRE;vrij;noDeal
+5;zomer_uit;p140br9u-17;extern;extPAR;vrij;funds
+5;zomer_uit;p14abcyt-16;extern;extAUS;gestopt;einde loopbaan
+5;zomer_uit;p158iznt-12;extern;extCAN;gestopt;einde loopbaan
+5;zomer_uit;p17bczwn-7;extern;extMLI;gestopt;einde loopbaan
+5;zomer_uit;p17yedul-4;extern;extSOL;vrij;funds
+5;zomer_uit;p18793rx-20;extern;extSRB;vrij;notNeeded
+5;zomer_uit;p18mdqvt-4;extern;extSRB;vrij;notNeeded
+5;zomer_uit;p18p1ecv-8;extern;extJPN;vrij;funds
+5;zomer_uit;p18vpmwa-3;extern;extMKD;vrij;notNeeded
+5;zomer_uit;p19weqak-1;extern;extSVK;vrij;funds
+5;zomer_uit;p1a1lr4f-12;extern;extSUR;vrij;notNeeded
+5;zomer_uit;p1a5sgnm-4;extern;extGEO;gestopt;einde loopbaan
+5;zomer_uit;p1cw8701-13;extern;extGUI;gestopt;einde loopbaan
+5;zomer_uit;p1dctan-8;extern;extHUN;club;c42
+5;zomer_uit;p1espp5h-1;extern;extUZB;vrij;funds
+5;zomer_uit;p1f6ito3-20;extern;extPER;gestopt;einde loopbaan
+5;zomer_uit;p1ftt2of-2;extern;extGHA;vrij;funds
+5;zomer_uit;p1ftvzyu-0;extern;extDEN;vrij;funds
+5;zomer_uit;p1g3vlnt-1;extern;extDEN;club;c171
+5;zomer_uit;p1gjrl87-4;extern;extGUI;vrij;notNeeded
+5;zomer_uit;p1goetgd-1;extern;extJAM;vrij;noDeal
+5;zomer_uit;p1hlzirb-32;extern;extCZE;vrij;funds
+5;zomer_uit;p1hnp7qs-21;extern;extBFA;vrij;funds
+5;zomer_uit;p1hz5vw4-4;extern;extSRB;gestopt;einde loopbaan
+5;zomer_uit;p1imwmw2-3;extern;extPAR;gestopt;einde loopbaan
+5;zomer_uit;p1j4wg2i-2;extern;extHUN;club;c141
+5;zomer_uit;p1je7fq7-8;extern;extJAM;vrij;notNeeded
+5;zomer_uit;p1kau91w-9;extern;extPAR;vrij;funds
+5;zomer_uit;p1kcuki-4;extern;extNZL;gestopt;einde loopbaan
+5;zomer_uit;p1kktuqv-8;extern;extPAR;vrij;funds
+5;zomer_uit;p1l9f1bq-7;extern;extSCO;vrij;notNeeded
+5;zomer_uit;p1mpneux-6;extern;extURU;vrij;notNeeded
+5;zomer_uit;p1mssvmw-5;extern;extNIR;vrij;notNeeded
+5;zomer_uit;p1no217x-2;extern;extGHA;vrij;funds
+5;zomer_uit;p1nro63r-1;extern;extKSA;gestopt;einde loopbaan
+5;zomer_uit;p1o0me68-17;extern;extCOL;vrij;notNeeded
+5;zomer_uit;p1o63j6f-6;extern;extBOL;vrij;notNeeded
+5;zomer_uit;p1og34ve-5;extern;extBOL;club;c184
+5;zomer_uit;p1olwnqo-4;extern;extSWE;gestopt;einde loopbaan
+5;zomer_uit;p1ph7swc-8;extern;extISR;club;c126
+5;zomer_uit;p1ppv2ik-0;extern;extSWE;vrij;funds
+5;zomer_uit;p1q9u9wi-2;extern;extSWE;vrij;funds
+5;zomer_uit;p1qb38jf-0;extern;extGRE;vrij;notNeeded
+5;zomer_uit;p1qf1bj4-6;extern;extAUT;vrij;noDeal
+5;zomer_uit;p1rbsj70-9;extern;extMKD;vrij;noDeal
+5;zomer_uit;p1rxrw2c-8;extern;extSWE;vrij;notNeeded
+5;zomer_uit;p1s5g2wl-25;extern;extSWE;vrij;notNeeded
+5;zomer_uit;p1s636f3-0;extern;extESP;club;c106
+5;zomer_uit;p1s6gfkt-18;extern;extCOL;vrij;notNeeded
+5;zomer_uit;p1s93tu2-2;extern;extPOR;gestopt;einde loopbaan
+5;zomer_uit;p1tjpcqs-1;extern;extKSA;vrij;funds
+5;zomer_uit;p1ttzvvt-14;extern;extKSA;vrij;funds
+5;zomer_uit;p1u3xsz-9;extern;extPOR;vrij;notNeeded
+5;zomer_uit;p1u8vkgr-2;extern;extVEN;gestopt;einde loopbaan
+5;zomer_uit;p1udzzyv-8;extern;extISL;club;c166
+5;zomer_uit;p1uh3yj8-21;extern;extJPN;vrij;funds
+5;zomer_uit;p1usurup-0;extern;extVEN;gestopt;einde loopbaan
+5;zomer_uit;p1v4zcty-9;extern;extAUT;club;c76
+5;zomer_uit;p1vmtkxm-5;extern;extVEN;club;c205
+5;zomer_uit;p1w5qg58-3;extern;extUSA;club;c149
+5;zomer_uit;p1was9by-2;extern;extGER;vrij;notNeeded
+5;zomer_uit;p1wppnj6-1;extern;extCOD;vrij;funds
+5;zomer_uit;p1x0c7d4-1;extern;extTUN;gestopt;einde loopbaan
+5;zomer_uit;p1x4r2ev-5;extern;extGER;gestopt;einde loopbaan
+5;zomer_uit;p1x99e3l-3;extern;extUKR;vrij;funds
+5;zomer_uit;p1xye4in-6;extern;extUKR;vrij;funds
+5;zomer_uit;p1yqu6ul-4;extern;extSWE;club;c107
+5;zomer_uit;p1yuj177-2;extern;extGEO;gestopt;einde loopbaan
+5;zomer_uit;p1yxglh2-14;extern;extNOR;gestopt;einde loopbaan
+5;zomer_uit;p27bmdk-5;extern;extHUN;vrij;funds
+5;zomer_uit;p33mlvt-8;extern;extBRA;gestopt;einde loopbaan
+5;zomer_uit;p3nhjid-0;extern;extNCL;gestopt;einde loopbaan
+5;zomer_uit;p444ebp-9;extern;extENG;vrij;notNeeded
+5;zomer_uit;p56e1p9-11;extern;extSOL;gestopt;einde loopbaan
+5;zomer_uit;p5i2esk-2;extern;extALB;vrij;funds
+5;zomer_uit;p5xnrq7-2;extern;extBOL;gestopt;einde loopbaan
+5;zomer_uit;p6c56x-15;extern;extSWE;vrij;funds
+5;zomer_uit;p6i0st-8;extern;extBRA;vrij;notNeeded
+5;zomer_uit;p6m4gi0-0;extern;extSVN;club;c52
+5;zomer_uit;p6ny9wl-6;extern;extSVK;club;c97
+5;zomer_uit;p6p50xk-15;extern;extENG;vrij;noDeal
+5;zomer_uit;p77xhaj-8;extern;extEGY;vrij;notNeeded
+5;zomer_uit;p7im0y5-9;extern;extQAT;gestopt;einde loopbaan
+5;zomer_uit;p8jjf99-3;extern;extCPV;gestopt;einde loopbaan
+5;zomer_uit;p8qqs18-10;extern;extCPV;club;c89
+5;zomer_uit;p9d0xyp-16;extern;extOMA;vrij;funds
+5;zomer_uit;p9fn21y-18;extern;extJAM;vrij;notNeeded
+5;zomer_uit;p9m2ib9-3;extern;extPAN;gestopt;einde loopbaan
+5;zomer_uit;p9pji8y-21;extern;extJAM;vrij;noDeal
+5;zomer_uit;pba04h3-9;extern;extFIJ;vrij;notNeeded
+5;zomer_uit;pbdrvt2-0;extern;extCOD;vrij;funds
+5;zomer_uit;pc2rl1x-7;extern;extCPV;vrij;funds
+5;zomer_uit;pcb8v9h-7;extern;extTUN;gestopt;einde loopbaan
+5;zomer_uit;pccr6qw-8;extern;extRSA;vrij;funds
+5;zomer_uit;pchioon-17;extern;extJAM;vrij;notNeeded
+5;zomer_uit;pdqrx6n-7;extern;extRSA;vrij;funds
+5;zomer_uit;pe1g7mx-0;extern;extPOL;club;c45
+5;zomer_uit;pebeasf-1;extern;extCHI;vrij;funds
+5;zomer_uit;pg5zn0s-5;extern;extSUR;club;c87
+5;zomer_uit;pg77dp5-15;extern;extJPN;vrij;noDeal
+5;zomer_uit;pgbawke-7;extern;extOMA;vrij;funds
+5;zomer_uit;phbxifh-0;extern;extCHI;club;c146
+5;zomer_uit;phezt1r-6;extern;extMEX;club;c40
+5;zomer_uit;phgt83y-7;extern;extNED;club;c137
+5;zomer_uit;phozeqq-5;extern;extIRL;club;c208
+5;zomer_uit;pi4ugse-1;extern;extJAM;gestopt;einde loopbaan
+5;zomer_uit;pj6phpv-8;extern;extGHA;vrij;funds
+5;zomer_uit;pj86yf-11;extern;extITA;vrij;noDeal
+5;zomer_uit;pjv1k7c-10;extern;extGRE;vrij;notNeeded
+5;zomer_uit;pkgxg31-6;extern;extCHN;gestopt;einde loopbaan
+5;zomer_uit;pkps6kx-0;extern;extSWE;vrij;funds
+5;zomer_uit;pmikq1j-4;extern;extBFA;vrij;funds
+5;zomer_uit;pmklkfr-3;extern;extOMA;vrij;funds
+5;zomer_uit;pnhhr7a-15;extern;extCIV;vrij;notNeeded
+5;zomer_uit;po8vfjf-7;extern;extCHN;club;c164
+5;zomer_uit;pok256s-15;extern;extCZE;club;c180
+5;zomer_uit;povgokp-2;extern;extRSA;club;c52
+5;zomer_uit;ppbo9fs-7;extern;extOMA;vrij;funds
+5;zomer_uit;pphhdgf-17;extern;extCAN;vrij;noDeal
+5;zomer_uit;pq3j8xd-2;extern;extHON;club;c63
+5;zomer_uit;pqhcppo-6;extern;extSEN;gestopt;einde loopbaan
+5;zomer_uit;pqw3v67-15;extern;extHON;vrij;funds
+5;zomer_uit;pqykvfa-8;extern;extNIR;vrij;funds
+5;zomer_uit;pr6lh63-11;extern;extHON;gestopt;einde loopbaan
+5;zomer_uit;praogi3-3;extern;extISL;gestopt;einde loopbaan
+5;zomer_uit;prwp43c-0;extern;extSOL;gestopt;einde loopbaan
+5;zomer_uit;ps029y3-19;extern;extEGY;vrij;notNeeded
+5;zomer_uit;psqxre7-2;extern;extNCL;club;c16
+5;zomer_uit;psz844g-27;extern;extIRL;vrij;notNeeded
+5;zomer_uit;ptj7bie-25;extern;extIRL;vrij;notNeeded
+5;zomer_uit;pu1shhj-11;extern;extURU;vrij;notNeeded
+5;zomer_uit;pu560bv-1;extern;extALG;vrij;funds
+5;zomer_uit;pudp04c-0;extern;extJPN;club;c208
+5;zomer_uit;puf5m0u-2;extern;extALG;vrij;funds
+5;zomer_uit;pusvfwo-0;extern;extUSA;vrij;noDeal
+5;zomer_uit;pvdcc03-4;extern;extITA;vrij;notNeeded
+5;zomer_uit;pwhaqrz-0;extern;extITA;vrij;noDeal
+5;zomer_uit;pwl63n2-10;extern;extIRL;vrij;notNeeded
+5;zomer_uit;pwwuq1g-1;extern;extCMR;vrij;funds
+5;zomer_uit;px6fzn-2;extern;extSVN;vrij;notNeeded
+5;zomer_uit;pxf4wpz-17;extern;extCPV;vrij;notNeeded
+5;zomer_uit;pxvf0tg-21;extern;extISR;gestopt;einde loopbaan
+5;zomer_uit;py8oz4l-1;extern;extHON;vrij;funds
+5;zomer_uit;pye4l14-11;extern;extRSA;vrij;notNeeded
+5;zomer_uit;pz7w32p-7;extern;extWAL;club;c208
+5;zomer_uit;pz83e41-12;extern;extRSA;vrij;notNeeded
+5;zomer_uit;pzq11sj-15;extern;extNED;vrij;funds
+5;zomer_uit;pzwdgij-18;extern;extALB;vrij;funds
+6;instroom;p10tzgkf-11;vrij;funds;extern;extROU
+6;instroom;p111orum-7;vrij;notNeeded;extern;extCHN
+6;instroom;p115d80w-1;jeugd;c146;extern;extPAN
+6;instroom;p11exxgh-5;vrij;notNeeded;extern;extBIH
+6;instroom;p11ruhxl-0;externe jeugd;extUSA;extern;extUSA
+6;instroom;p11uiezd-3;vrij;;extern;extPOL
+6;instroom;p1229djf-2;club;c233;extern;extMLI
+6;instroom;p12601rj-4;jeugd;c114;extern;extPOL
+6;instroom;p13nd5sm-1;externe jeugd;extFIN;extern;extFIN
+6;instroom;p13pvh2d-2;vrij;noDeal;extern;extBOL
+6;instroom;p13q6zp9-4;club;c33;extern;extFIN
+6;instroom;p143zjqj-0;externe jeugd;extAUT;extern;extAUT
+6;instroom;p1518ewe-2;vrij;refusedRole;extern;extPOL
+6;instroom;p15um5x6-2;vrij;refusedRole;extern;extIRQ
+6;instroom;p16s43lj-2;externe jeugd;extAUS;extern;extAUS
+6;instroom;p17gocwi-0;vrij;;extern;extKSA
+6;instroom;p17mvfqr-0;externe jeugd;extUSA;extern;extUSA
+6;instroom;p18p1ecv-8;vrij;funds;extern;extKOR
+6;instroom;p191q5q2-1;vrij;;extern;extAUT
+6;instroom;p19obuqs-1;externe jeugd;extECU;extern;extECU
+6;instroom;p1a9k8b8-0;vrij;refusedRole;extern;extPOL
+6;instroom;p1b3vwtr-0;externe jeugd;extGEO;extern;extGEO
+6;instroom;p1bit1uw-4;jeugd;c44;extern;extENG
+6;instroom;p1cu7m5n-8;vrij;refusedRole;extern;extCUW
+6;instroom;p1dj65lx-3;vrij;funds;extern;extPAN
+6;instroom;p1dmytph-1;jeugd;c77;extern;extMLI
+6;instroom;p1e9bb3c-3;externe jeugd;extMLI;extern;extMLI
+6;instroom;p1ftt2of-2;vrij;funds;extern;extMLI
+6;instroom;p1g92ti-2;vrij;;extern;extIRL
+6;instroom;p1gazvhe-6;vrij;refusedRole;extern;extMLI
+6;instroom;p1grcsyl-1;club;c77;extern;extENG
+6;instroom;p1h14s9m-4;jeugd;c145;extern;extMEX
+6;instroom;p1hfhn07-3;vrij;;extern;extMLI
+6;instroom;p1hjneqx-1;externe jeugd;extISL;extern;extISL
+6;instroom;p1hlzirb-32;vrij;funds;extern;extMLI
+6;instroom;p1hnp7qs-21;vrij;funds;extern;extGUI
+6;instroom;p1icq3ux-0;externe jeugd;extGUI;extern;extGUI
+6;instroom;p1k0ry3j-5;vrij;refusedRole;extern;extISR
+6;instroom;p1l565fp-8;club;c179;extern;extIRQ
+6;instroom;p1leq8c2-0;club;c114;extern;extEGY
+6;instroom;p1lhbkn-4;vrij;notNeeded;extern;extGUI
+6;instroom;p1lve8ze-0;externe jeugd;extQAT;extern;extQAT
+6;instroom;p1mzdk0s-4;jeugd;c212;extern;extQAT
+6;instroom;p1otjvu5-0;externe jeugd;extWAL;extern;extWAL
+6;instroom;p1ppv2ik-0;vrij;funds;extern;extPER
+6;instroom;p1q9u9wi-2;vrij;funds;extern;extWAL
+6;instroom;p1qpfrj7-1;vrij;refusedRole;extern;extEGY
+6;instroom;p1rbsj70-9;vrij;noDeal;extern;extGRE
+6;instroom;p1rc2rjc-4;jeugd;c36;extern;extCRO
+6;instroom;p1rxrw2c-8;vrij;notNeeded;extern;extMEX
+6;instroom;p1sd8of8-3;vrij;;extern;extPAN
+6;instroom;p1u4vr07-1;vrij;notNeeded;extern;extISL
+6;instroom;p1vom28i-1;vrij;mutual;extern;extMLI
+6;instroom;p1wppnj6-1;vrij;funds;extern;extCAN
+6;instroom;p1x8j6v0-1;jeugd;c183;extern;extHAI
+6;instroom;p1x99e3l-3;vrij;funds;extern;extBIH
+6;instroom;p1yhzrd2-2;vrij;notNeeded;extern;extKOS
+6;instroom;p26awa1-4;vrij;;extern;extMEX
+6;instroom;p4fnfit-0;externe jeugd;extCHN;extern;extCHN
+6;instroom;p52at59-3;vrij;refusedRole;extern;extROU
+6;instroom;p67daj-0;vrij;refusedRole;extern;extGEO
+6;instroom;p6c56x-15;vrij;funds;extern;extURU
+6;instroom;p6i0st-8;vrij;notNeeded;extern;extWAL
+6;instroom;p6p50xk-15;vrij;noDeal;extern;extURU
+6;instroom;p7px0wc-0;vrij;refusedRole;extern;extSOL
+6;instroom;p8kndhm-3;externe jeugd;extEGY;extern;extEGY
+6;instroom;p9fn21y-18;vrij;notNeeded;extern;extISR
+6;instroom;pa77brr-0;externe jeugd;extFIN;extern;extFIN
+6;instroom;paaf9xh-1;club;c173;extern;extESP
+6;instroom;pag5smc-2;club;c129;extern;extSRB
+6;instroom;pawzohg-3;jeugd;c264;extern;extSOL
+6;instroom;pbdrvt2-0;vrij;funds;extern;extNOR
+6;instroom;pbfvdnd-0;externe jeugd;extSWE;extern;extFIN
+6;instroom;pbifnja-16;club;c191;extern;extHAI
+6;instroom;pbxgbsq-29;vrij;notNeeded;extern;extNCL
+6;instroom;pc2rl1x-7;vrij;funds;extern;extBIH
+6;instroom;pdkdb4o-3;vrij;refusedRole;extern;extSVN
+6;instroom;pdwl4ag-1;externe jeugd;extGUI;extern;extGUI
+6;instroom;pe5cvp1-2;externe jeugd;extFIJ;extern;extCRO
+6;instroom;pg77vxm-6;vrij;noDeal;extern;extGUI
+6;instroom;phqfve5-0;externe jeugd;extBEL;extern;extISR
+6;instroom;phrj89m-3;externe jeugd;extECU;extern;extECU
+6;instroom;piqwfh0-1;externe jeugd;extEGY;extern;extEGY
+6;instroom;piummcs-3;vrij;refusedRole;extern;extGEO
+6;instroom;piv0buy-0;jeugd;c76;extern;extWAL
+6;instroom;pj86yf-11;vrij;noDeal;extern;extJPN
+6;instroom;pjgziif-6;vrij;noDeal;extern;extQAT
+6;instroom;pk9i4p7-2;club;c109;extern;extESP
+6;instroom;pkps6kx-0;vrij;funds;extern;extSUI
+6;instroom;pkwljr-9;vrij;refusedRole;extern;extEGY
+6;instroom;plckngz-2;vrij;;extern;extUSA
+6;instroom;pm0md1t-5;vrij;notNeeded;extern;extEGY
+6;instroom;pmikq1j-4;vrij;funds;extern;extUZB
+6;instroom;pn8q7fm-2;vrij;;extern;extPAN
+6;instroom;pnpqbaj-2;externe jeugd;extECU;extern;extECU
+6;instroom;ppbo9fs-7;vrij;funds;extern;extUKR
+6;instroom;pphhdgf-17;vrij;noDeal;extern;extCIV
+6;instroom;pprusbf-4;vrij;;extern;extCHN
+6;instroom;pqxi20a-7;vrij;noDeal;extern;extMLI
+6;instroom;prqckmj-0;externe jeugd;extSUR;extern;extSUR
+6;instroom;ps029y3-19;vrij;notNeeded;extern;extGUI
+6;instroom;psqei10-6;club;c1;extern;extIRL
+6;instroom;ptlhxuf-1;externe jeugd;extMEX;extern;extMEX
+6;instroom;pu1shhj-11;vrij;notNeeded;extern;extHAI
+6;instroom;pusvfwo-0;vrij;noDeal;extern;extNIR
+6;instroom;putiawi-4;vrij;;extern;extCRO
+6;instroom;pv8ehc6-7;club;c190;extern;extIRQ
+6;instroom;pvcqcs3-4;jeugd;c137;extern;extKOS
+6;instroom;pvdcc03-4;vrij;notNeeded;extern;extISL
+6;instroom;pvgtf6x-2;vrij;refusedRole;extern;extVEN
+6;instroom;pvidt3l-2;club;c84;extern;extMEX
+6;instroom;pvqitf8-4;jeugd;c215;extern;extUKR
+6;instroom;pwhaqrz-0;vrij;noDeal;extern;extBIH
+6;instroom;px6fzn-2;vrij;notNeeded;extern;extFIN
+6;instroom;pxf4wpz-17;vrij;notNeeded;extern;extPAN
+6;instroom;pxmoqzi-2;vrij;noDeal;extern;extMLI
+6;instroom;pxyw7eo-6;club;c207;extern;extGUI
+6;instroom;pxz9it2-1;vrij;refusedRole;extern;extUSA
+6;instroom;py4lp0z-2;jeugd;c36;extern;extNCL
+6;instroom;py8oz4l-1;vrij;funds;extern;extISR
+6;instroom;pyrl8ul-13;vrij;refusedRole;extern;extKOS
+6;instroom;pz44h4d-2;vrij;refusedRole;extern;extMLI
+6;instroom;pznrej6-3;jeugd;c233;extern;extWAL
+6;uitstroom;p15p3xk3-1;extern;extCAN;club;c107
+6;uitstroom;p1leiyjy-1;extern;extECU;club;c68
+6;uitstroom;p1otto4s-9;extern;extMAR;club;c1
+6;uitstroom;p1qs55y8-5;extern;extECU;club;c68
+6;uitstroom;p7t3fpg-11;extern;extENG;club;c107
+6;uitstroom;p7yctdm-12;extern;extESP;club;c138
+6;zomer_in;p103ejrt-2;club;c121;extern;extMEX
+6;zomer_in;p10hk3ga-1;club;c44;extern;extJAM
+6;zomer_in;p10rp65n-4;club;c55;extern;extCRO
+6;zomer_in;p1540thd-4;club;c107;extern;extCRC
+6;zomer_in;p1584fch-5;club;c159;extern;extAUS
+6;zomer_in;p15qk6yw-1;club;c70;extern;extMAR
+6;zomer_in;p19hp2yv-1;club;c116;extern;extCIV
+6;zomer_in;p19ynbuz-3;club;c28;extern;extMLI
+6;zomer_in;p1avmwms-4;club;c161;extern;extCUW
+6;zomer_in;p1d8fb0c-4;club;c35;extern;extUAE
+6;zomer_in;p1g9038v-1;club;c173;extern;extPOL
+6;zomer_in;p1ion4ix-8;club;c42;extern;extKSA
+6;zomer_in;p1l0ika9-4;club;c94;extern;extMLI
+6;zomer_in;p1lnos6x-0;club;c37;extern;extPAN
+6;zomer_in;p1mke0vq-5;club;c29;extern;extNCL
+6;zomer_in;p1n3mxj-3;club;c25;extern;extAUT
+6;zomer_in;p1n6j622-10;club;c141;extern;extMLI
+6;zomer_in;p1nne475-4;club;c152;extern;extWAL
+6;zomer_in;p1oul795-14;club;c177;extern;extPOL
+6;zomer_in;p1owife6-7;club;c2;extern;extSCO
+6;zomer_in;p1sm0db-8;club;c3;extern;extUSA
+6;zomer_in;p1tgqrb6-4;club;c21;extern;extDEN
+6;zomer_in;p1vej49w-2;club;c171;extern;extSEN
+6;zomer_in;p1vl3dov-5;club;c119;extern;extARG
+6;zomer_in;p49nwxd-1;club;c224;extern;extSWE
+6;zomer_in;p5bjffl-0;club;c107;extern;extNOR
+6;zomer_in;p6x8s1d-4;club;c47;extern;extKOS
+6;zomer_in;p6xxvlk-9;club;c146;extern;extISR
+6;zomer_in;p70bl2h-4;club;c192;extern;extMLI
+6;zomer_in;p7tz6jn-1;club;c133;extern;extUZB
+6;zomer_in;p8n28sd-12;club;c55;extern;extUAE
+6;zomer_in;p8slw8y-4;club;c94;extern;extGHA
+6;zomer_in;pac2dgq-1;club;c255;extern;extKOS
+6;zomer_in;pbha26k-4;club;c239;extern;extUSA
+6;zomer_in;peec47l-0;club;c209;extern;extKOS
+6;zomer_in;pewh3ff-3;club;c96;extern;extISR
+6;zomer_in;pfiaizh-4;club;c148;extern;extMEX
+6;zomer_in;ph2ol91-2;club;c125;extern;extGEO
+6;zomer_in;pie9z1x-1;club;c227;extern;extGHA
+6;zomer_in;pobu4u1-9;club;c102;extern;extSCO
+6;zomer_in;ppzf3cl-6;club;c77;extern;extURU
+6;zomer_in;psumpzg-7;club;c206;extern;extTUR
+6;zomer_in;pt6xdm3-1;club;c45;extern;extECU
+6;zomer_in;pumum40-1;club;c141;extern;extISR
+6;zomer_in;pyaa3yv-8;club;c209;extern;extSCO
+6;zomer_in;pyvkjzq-2;club;c174;extern;extTUN
+6;zomer_in;pzuztvl-5;club;c221;extern;extNED
+6;zomer_uit;p10g32fe-4;extern;extCHI;club;c240
+6;zomer_uit;p10hvz32-5;extern;extCMR;gestopt;einde loopbaan
+6;zomer_uit;p10tnd6o-11;extern;extIRQ;vrij;notNeeded
+6;zomer_uit;p10tzgkf-11;extern;extROU;club;c49
+6;zomer_uit;p10zm27n-24;extern;extGER;vrij;notNeeded
+6;zomer_uit;p111orum-7;extern;extCHN;gestopt;einde loopbaan
+6;zomer_uit;p115ljyg-13;extern;extGER;vrij;notNeeded
+6;zomer_uit;p119lnwm-27;extern;extBOL;gestopt;einde loopbaan
+6;zomer_uit;p11dynyd-13;extern;extNED;vrij;noDeal
+6;zomer_uit;p11zoewh-0;extern;extSUR;vrij;funds
+6;zomer_uit;p1229djf-2;extern;extMLI;vrij;notNeeded
+6;zomer_uit;p125c6kj-2;extern;extHUN;vrij;noDeal
+6;zomer_uit;p127329n-9;extern;extCUW;gestopt;einde loopbaan
+6;zomer_uit;p12ejnr8-0;extern;extCIV;club;c5
+6;zomer_uit;p12q0lvh-9;extern;extNOR;gestopt;einde loopbaan
+6;zomer_uit;p12xe2fa-22;extern;extDEN;club;c206
+6;zomer_uit;p13q6zp9-4;extern;extFIN;vrij;funds
+6;zomer_uit;p13s5h8z-3;extern;extSUI;vrij;noDeal
+6;zomer_uit;p1415iwu-8;extern;extSUI;vrij;noDeal
+6;zomer_uit;p141houc-29;extern;extUZB;gestopt;einde loopbaan
+6;zomer_uit;p16ufz2p-0;extern;extSOL;vrij;funds
+6;zomer_uit;p17ef6gn-6;extern;extSOL;vrij;funds
+6;zomer_uit;p17xlbny-15;extern;extFIJ;vrij;notNeeded
+6;zomer_uit;p18bn0gf-9;extern;extSUR;vrij;notNeeded
+6;zomer_uit;p18lmjee-1;extern;extCUW;vrij;funds
+6;zomer_uit;p18sgbio-5;extern;extROU;vrij;notNeeded
+6;zomer_uit;p196cy9r-2;extern;extBEL;club;c184
+6;zomer_uit;p197my1i-15;extern;extSUR;vrij;funds
+6;zomer_uit;p19i7z5z-8;extern;extCRC;gestopt;einde loopbaan
+6;zomer_uit;p19p44j9-1;extern;extGHA;club;c62
+6;zomer_uit;p19zkmm9-7;extern;extSUR;vrij;funds
+6;zomer_uit;p1ablcte-11;extern;extSUR;vrij;funds
+6;zomer_uit;p1ajju07-1;extern;extSUR;vrij;funds
+6;zomer_uit;p1b4ragl-1;extern;extMLI;gestopt;einde loopbaan
+6;zomer_uit;p1b6fabi-12;extern;extBFA;vrij;notNeeded
+6;zomer_uit;p1bpp5g7-1;extern;extCHN;vrij;notNeeded
+6;zomer_uit;p1c7no1s-2;extern;extHUN;club;c1
+6;zomer_uit;p1cieva8-21;extern;extCPV;vrij;noDeal
+6;zomer_uit;p1d88ktl-10;extern;extJAM;gestopt;einde loopbaan
+6;zomer_uit;p1e1smjg-6;extern;extDEN;club;c174
+6;zomer_uit;p1e6m6sy-2;extern;extMAR;vrij;notNeeded
+6;zomer_uit;p1ev22s0-4;extern;extAUT;gestopt;einde loopbaan
+6;zomer_uit;p1f338xv-0;extern;extOMA;vrij;notNeeded
+6;zomer_uit;p1f51ogz-5;extern;extMKD;gestopt;einde loopbaan
+6;zomer_uit;p1g1tlop-9;extern;extJPN;gestopt;einde loopbaan
+6;zomer_uit;p1gdv7cs-6;extern;extCRO;gestopt;einde loopbaan
+6;zomer_uit;p1ghxyhg-20;extern;extMAR;gestopt;einde loopbaan
+6;zomer_uit;p1gnogn7-17;extern;extSEN;gestopt;einde loopbaan
+6;zomer_uit;p1gqnjxc-6;extern;extUSA;gestopt;einde loopbaan
+6;zomer_uit;p1h3o1y-10;extern;extSRB;vrij;notNeeded
+6;zomer_uit;p1h5ndl-0;extern;extNIR;club;c120
+6;zomer_uit;p1hhn9q4-12;extern;extSEN;vrij;noDeal
+6;zomer_uit;p1hwrval-11;extern;extGRE;vrij;funds
+6;zomer_uit;p1hzqtji-0;extern;extHON;club;c87
+6;zomer_uit;p1j6v4n4-6;extern;extCPV;vrij;funds
+6;zomer_uit;p1jmhyrz-25;extern;extRSA;vrij;notNeeded
+6;zomer_uit;p1kggruw-28;extern;extNED;vrij;noDeal
+6;zomer_uit;p1kmy4h1-8;extern;extBIH;gestopt;einde loopbaan
+6;zomer_uit;p1kzffmr-4;extern;extSCO;gestopt;einde loopbaan
+6;zomer_uit;p1l3fxg4-1;extern;extFIN;gestopt;einde loopbaan
+6;zomer_uit;p1l41tw6-30;extern;extPAR;vrij;funds
+6;zomer_uit;p1l6xsz6-1;extern;extCRO;vrij;notNeeded
+6;zomer_uit;p1l776fo-0;extern;extSCO;vrij;funds
+6;zomer_uit;p1le4l34-25;extern;extPAR;vrij;funds
+6;zomer_uit;p1lm499z-0;extern;extPAR;vrij;funds
+6;zomer_uit;p1mnprbv-5;extern;extIRQ;vrij;notNeeded
+6;zomer_uit;p1neyeqm-6;extern;extUAE;gestopt;einde loopbaan
+6;zomer_uit;p1nm4bsh-0;extern;extBOL;club;c250
+6;zomer_uit;p1nt6tao-9;extern;extGRE;gestopt;einde loopbaan
+6;zomer_uit;p1obanyf-8;extern;extSCO;vrij;funds
+6;zomer_uit;p1okllk6-15;extern;extCOL;vrij;funds
+6;zomer_uit;p1oqh4sb-0;extern;extFIN;gestopt;einde loopbaan
+6;zomer_uit;p1piorrm-3;extern;extSCO;vrij;funds
+6;zomer_uit;p1pp82vh-8;extern;extQAT;vrij;funds
+6;zomer_uit;p1py4cbu-8;extern;extGHA;vrij;funds
+6;zomer_uit;p1qop6g5-3;extern;extCHN;club;c162
+6;zomer_uit;p1qv5td7-5;extern;extSWE;club;c48
+6;zomer_uit;p1r6zpm2-2;extern;extCZE;club;c2
+6;zomer_uit;p1r9dw17-10;extern;extJAM;club;c62
+6;zomer_uit;p1rbq3dj-0;extern;extMAR;gestopt;einde loopbaan
+6;zomer_uit;p1rjvtmi-1;extern;extNOR;club;c2
+6;zomer_uit;p1sfqxyw-5;extern;extCHI;gestopt;einde loopbaan
+6;zomer_uit;p1t16n2y-13;extern;extVEN;vrij;noDeal
+6;zomer_uit;p1ue5kjf-3;extern;extSCO;vrij;funds
+6;zomer_uit;p1uiv65q-1;extern;extTUR;gestopt;einde loopbaan
+6;zomer_uit;p1uxyanp-10;extern;extKSA;vrij;funds
+6;zomer_uit;p1w5t6um-30;extern;extMAR;vrij;notNeeded
+6;zomer_uit;p1wa5f77-5;extern;extFIJ;gestopt;einde loopbaan
+6;zomer_uit;p1wfssjl-31;extern;extMAR;vrij;notNeeded
+6;zomer_uit;p1xfnbsi-11;extern;extBEL;gestopt;einde loopbaan
+6;zomer_uit;p1ydhe34-16;extern;extHON;club;c245
+6;zomer_uit;p1yhzrd2-2;extern;extKOS;gestopt;einde loopbaan
+6;zomer_uit;p1yiii67-4;extern;extURU;vrij;noDeal
+6;zomer_uit;p1yo9tiy-7;extern;extEGY;gestopt;einde loopbaan
+6;zomer_uit;p212vfw-16;extern;extSRB;vrij;notNeeded
+6;zomer_uit;p2b2h4v-17;extern;extSRB;gestopt;einde loopbaan
+6;zomer_uit;p388kng-7;extern;extGRE;gestopt;einde loopbaan
+6;zomer_uit;p3u4smq-8;extern;extRSA;gestopt;einde loopbaan
+6;zomer_uit;p47yf9z-3;extern;extUAE;vrij;noDeal
+6;zomer_uit;p565si9-8;extern;extPOL;gestopt;einde loopbaan
+6;zomer_uit;p5hnsmk-8;extern;extSUR;vrij;funds
+6;zomer_uit;p5nhigo-8;extern;extISR;gestopt;einde loopbaan
+6;zomer_uit;p5wl40u-16;extern;extROU;vrij;notNeeded
+6;zomer_uit;p65i8ii-5;extern;extBRA;vrij;notNeeded
+6;zomer_uit;p6c17vh-1;extern;extNZL;vrij;noDeal
+6;zomer_uit;p6c56x-15;extern;extURU;gestopt;einde loopbaan
+6;zomer_uit;p6i0st-8;extern;extWAL;gestopt;einde loopbaan
+6;zomer_uit;p75lese-6;extern;extCUW;vrij;funds
+6;zomer_uit;p7edlzo-10;extern;extESP;gestopt;einde loopbaan
+6;zomer_uit;p7kyn54-11;extern;extECU;club;c46
+6;zomer_uit;p7rlhxm-7;extern;extPER;gestopt;einde loopbaan
+6;zomer_uit;p86z1lx-10;extern;extIRN;vrij;notNeeded
+6;zomer_uit;p8gr6c9-17;extern;extCMR;gestopt;einde loopbaan
+6;zomer_uit;p8s9emg-4;extern;extOMA;club;c213
+6;zomer_uit;p9290bf-5;extern;extSEN;gestopt;einde loopbaan
+6;zomer_uit;p9apzf6-12;extern;extIRQ;gestopt;einde loopbaan
+6;zomer_uit;p9dl8g2-1;extern;extPAR;vrij;funds
+6;zomer_uit;p9fjwjz-22;extern;extJAM;vrij;notNeeded
+6;zomer_uit;p9pmnqx-19;extern;extJAM;gestopt;einde loopbaan
+6;zomer_uit;p9x05cn-10;extern;extOMA;vrij;funds
+6;zomer_uit;pa5nm4t-14;extern;extSUI;gestopt;einde loopbaan
+6;zomer_uit;pa77brr-0;extern;extFIN;club;c222
+6;zomer_uit;pb8n79z-19;extern;extIRN;club;c80
+6;zomer_uit;pbsf989-17;extern;extNIR;club;c155
+6;zomer_uit;pcme2b6-12;extern;extNIR;club;c1
+6;zomer_uit;pfrbp6g-5;extern;extISR;vrij;notNeeded
+6;zomer_uit;pg2v7n3-8;extern;extNED;club;c72
+6;zomer_uit;piummcs-3;extern;extGEO;club;c216
+6;zomer_uit;piwpw0w-9;extern;extBFA;vrij;funds
+6;zomer_uit;piy43mn-9;extern;extCOL;gestopt;einde loopbaan
+6;zomer_uit;pk515wb-11;extern;extGRE;vrij;funds
+6;zomer_uit;pkgm65k-3;extern;extCHI;gestopt;einde loopbaan
+6;zomer_uit;pkyzyz8-14;extern;extGRE;vrij;funds
+6;zomer_uit;pl4mpko-1;extern;extBFA;vrij;funds
+6;zomer_uit;plq232p-10;extern;extBFA;vrij;funds
+6;zomer_uit;plwi8zh-8;extern;extRSA;club;c250
+6;zomer_uit;pn2jxfh-6;extern;extNOR;vrij;notNeeded
+6;zomer_uit;po8jwtk-4;extern;extCIV;gestopt;einde loopbaan
+6;zomer_uit;poamvnl-0;extern;extBEL;vrij;notNeeded
+6;zomer_uit;poy8vnb-7;extern;extITA;gestopt;einde loopbaan
+6;zomer_uit;pp4loqi-5;extern;extBEL;gestopt;einde loopbaan
+6;zomer_uit;ppgumnv-1;extern;extITA;vrij;noDeal
+6;zomer_uit;pq4zgoe-3;extern;extKOR;vrij;funds
+6;zomer_uit;pq7yc94-3;extern;extIRQ;vrij;notNeeded
+6;zomer_uit;pqkrqjb-8;extern;extCHI;club;c80
+6;zomer_uit;pqnigbb-4;extern;extHON;vrij;notNeeded
+6;zomer_uit;pqrxjn2-1;extern;extGEO;gestopt;einde loopbaan
+6;zomer_uit;pr3cl7x-18;extern;extQAT;gestopt;einde loopbaan
+6;zomer_uit;pr7uawf-32;extern;extPAR;club;c42
+6;zomer_uit;ps029y3-19;extern;extGUI;gestopt;einde loopbaan
+6;zomer_uit;psuj3bx-17;extern;extHON;vrij;notNeeded
+6;zomer_uit;pszq6i3-6;extern;extHAI;vrij;notNeeded
+6;zomer_uit;pt97ptf-26;extern;extPOR;gestopt;einde loopbaan
+6;zomer_uit;ptt6x7d-24;extern;extIRL;vrij;noDeal
+6;zomer_uit;ptzwmu3-14;extern;extPOL;vrij;noDeal
+6;zomer_uit;pud9a3a-18;extern;extGHA;vrij;notNeeded
+6;zomer_uit;puhbu63-2;extern;extNZL;vrij;funds
+6;zomer_uit;pv8e7em-3;extern;extBFA;vrij;funds
+6;zomer_uit;pw2d0hj-4;extern;extSCO;vrij;funds
+6;zomer_uit;px4go0-12;extern;extSRB;club;c74
+6;zomer_uit;pxkms0t-1;extern;extPAN;vrij;funds
+6;zomer_uit;pxyw7eo-6;extern;extGUI;vrij;funds
+6;zomer_uit;py6udt7-4;extern;extSOL;vrij;funds
+6;zomer_uit;py8oz4l-1;extern;extISR;gestopt;einde loopbaan
+6;zomer_uit;pyf7yms-9;extern;extCIV;gestopt;einde loopbaan
+6;zomer_uit;pz44h4d-2;extern;extMLI;gestopt;einde loopbaan
+6;zomer_uit;pzbpgmz-7;extern;extMKD;vrij;funds
+6;zomer_uit;pzrnjhl-18;extern;extHUN;club;c141
+6;zomer_uit;pzvkhxs-32;extern;extROU;gestopt;einde loopbaan
+7;instroom;p109tqsd-1;club;c103;extern;extCRO
+7;instroom;p11dynyd-13;vrij;noDeal;extern;extKOS
+7;instroom;p125c6kj-2;vrij;noDeal;extern;extAUS
+7;instroom;p126t9oa-1;vrij;refusedRole;extern;extNED
+7;instroom;p12fohml-2;vrij;;extern;extHUN
+7;instroom;p13s5h8z-3;vrij;noDeal;extern;extSWE
+7;instroom;p159bk4m-3;vrij;noDeal;extern;extCOD
+7;instroom;p17i587k-1;vrij;refusedRole;extern;extCOD
+7;instroom;p17rr84e-7;vrij;noDeal;extern;extRSA
+7;instroom;p18mtu2v-0;externe jeugd;extITA;extern;extITA
+7;instroom;p191jxa4-10;club;c60;extern;extRSA
+7;instroom;p197mjj-3;vrij;;extern;extQAT
+7;instroom;p19v832k-0;externe jeugd;extNCL;extern;extNCL
+7;instroom;p1a72x0s-0;vrij;refusedRole;extern;extCUW
+7;instroom;p1acyuc2-2;jeugd;c4;extern;extCOD
+7;instroom;p1advgmx-1;vrij;refusedRole;extern;extCHI
+7;instroom;p1b69zzt-2;vrij;refusedRole;extern;extNIR
+7;instroom;p1bcsqct-0;externe jeugd;extRSA;extern;extRSA
+7;instroom;p1ceb5jb-8;vrij;mutual;extern;extALG
+7;instroom;p1chdbi8-2;jeugd;c3;extern;extSWE
+7;instroom;p1cieva8-21;vrij;noDeal;extern;extPOL
+7;instroom;p1ctiatq-4;vrij;refusedRole;extern;extMLI
+7;instroom;p1e2z73o-0;externe jeugd;extSWE;extern;extSWE
+7;instroom;p1ev5xrp-0;externe jeugd;extCOD;extern;extCOD
+7;instroom;p1fs9xzz-2;club;c185;extern;extCHI
+7;instroom;p1fwvmgv-6;vrij;refusedRole;extern;extNIR
+7;instroom;p1hc5jsr-8;club;c46;extern;extECU
+7;instroom;p1hhn9q4-12;vrij;noDeal;extern;extCRC
+7;instroom;p1hwrval-11;vrij;funds;extern;extUSA
+7;instroom;p1iv75eo-1;vrij;;extern;extEGY
+7;instroom;p1jguqc3-7;vrij;refusedRole;extern;extDEN
+7;instroom;p1kggruw-28;vrij;noDeal;extern;extIRL
+7;instroom;p1kktuqv-8;vrij;notNeeded;extern;extCHI
+7;instroom;p1kxgj8t-0;externe jeugd;extJOR;extern;extJOR
+7;instroom;p1kyhl0w-2;vrij;;extern;extNED
+7;instroom;p1lm499z-0;vrij;funds;extern;extKOS
+7;instroom;p1lv2zci-0;externe jeugd;extUKR;extern;extUKR
+7;instroom;p1lw20m6-3;externe jeugd;extSWE;extern;extSWE
+7;instroom;p1ly3sh2-27;vrij;noDeal;extern;extSWE
+7;instroom;p1n5zdnf-3;vrij;noDeal;extern;extDEN
+7;instroom;p1odbf37-3;vrij;;extern;extCIV
+7;instroom;p1okai8q-3;club;c186;extern;extCZE
+7;instroom;p1p422m8-2;club;c139;extern;extESP
+7;instroom;p1pqu5zv-3;club;c179;extern;extROU
+7;instroom;p1q0su2a-1;vrij;;extern;extBOL
+7;instroom;p1rv06pa-0;club;c6;extern;extEGY
+7;instroom;p1s0nvra-3;vrij;refusedRole;extern;extNIR
+7;instroom;p1scyjdx-1;vrij;notNeeded;extern;extISR
+7;instroom;p1t16n2y-13;vrij;noDeal;extern;extMLI
+7;instroom;p1u1lha4-4;vrij;noDeal;extern;extNED
+7;instroom;p1uq3w4t-4;jeugd;c173;extern;extEGY
+7;instroom;p1uzsfqf-2;jeugd;c143;extern;extCIV
+7;instroom;p1vb3zzk-4;vrij;;extern;extRSA
+7;instroom;p1w5t6um-30;vrij;notNeeded;extern;extRSA
+7;instroom;p1wnbqo3-0;externe jeugd;extRSA;extern;extRSA
+7;instroom;p1wvxroa-0;externe jeugd;extEGY;extern;extEGY
+7;instroom;p1xtilee-0;externe jeugd;extHON;extern;extHON
+7;instroom;p1yiii67-4;vrij;noDeal;extern;extMEX
+7;instroom;p40ryhj-0;externe jeugd;extCZE;extern;extCZE
+7;instroom;p4gdcez-2;externe jeugd;extCPV;extern;extCPV
+7;instroom;p4pzd3p-2;vrij;;extern;extAUT
+7;instroom;p4wwaqw-2;vrij;;extern;extUZB
+7;instroom;p503vkr-2;vrij;;extern;extRSA
+7;instroom;p5hnsmk-8;vrij;funds;extern;extBOL
+7;instroom;p5wl40u-16;vrij;notNeeded;extern;extNOR
+7;instroom;p6c17vh-1;vrij;noDeal;extern;extCRC
+7;instroom;p7h8tbw-2;externe jeugd;extNED;extern;extNED
+7;instroom;p7i454-0;club;c71;extern;extARG
+7;instroom;p7lkdi1-0;vrij;refusedRole;extern;extAUS
+7;instroom;p7njkva-3;jeugd;c110;extern;extEGY
+7;instroom;p7r16hw-1;vrij;refusedRole;extern;extQAT
+7;instroom;p86z1lx-10;vrij;notNeeded;extern;extUZB
+7;instroom;p8tcstf-5;vrij;notNeeded;extern;extMLI
+7;instroom;p9dl8g2-1;vrij;funds;extern;extDEN
+7;instroom;p9rdtlx-0;externe jeugd;extNGA;extern;extNGA
+7;instroom;pazc2nd-2;jeugd;c208;extern;extUKR
+7;instroom;pdpekrk-2;jeugd;c209;extern;extSWE
+7;instroom;pdqsfrw-1;vrij;;extern;extJPN
+7;instroom;per2a5q-2;externe jeugd;extCZE;extern;extCZE
+7;instroom;pfiio29-0;externe jeugd;extSEN;extern;extSEN
+7;instroom;pg24nns-2;club;c203;extern;extCHI
+7;instroom;pg3sz58-1;club;c171;extern;extSWE
+7;instroom;pgdeone-2;jeugd;c42;extern;extENG
+7;instroom;phtjy09-5;club;c129;extern;extCOD
+7;instroom;piwpw0w-9;vrij;funds;extern;extNIR
+7;instroom;pjgtret-0;externe jeugd;extAUT;extern;extAUT
+7;instroom;pkgqpfg-4;club;c160;extern;extTUN
+7;instroom;pkqqb4f-5;vrij;noDeal;extern;extNIR
+7;instroom;pkyzyz8-14;vrij;funds;extern;extWAL
+7;instroom;pl75k55-0;externe jeugd;extCRC;extern;extCRC
+7;instroom;ple4t9c-1;externe jeugd;extAUS;extern;extAUS
+7;instroom;pn5rboi-3;jeugd;c83;extern;extCZE
+7;instroom;pni2wcn-0;vrij;refusedRole;extern;extJPN
+7;instroom;pnupxf0-3;jeugd;c209;extern;extBOL
+7;instroom;ppgumnv-1;vrij;noDeal;extern;extNOR
+7;instroom;pps39kr-3;vrij;noDeal;extern;extHUN
+7;instroom;ppvjcny-0;externe jeugd;extPER;extern;extPER
+7;instroom;pq5qt3s-1;vrij;refusedRole;extern;extWAL
+7;instroom;pq87cte-3;vrij;notNeeded;extern;extNED
+7;instroom;prxkfog-2;vrij;noDeal;extern;extNOR
+7;instroom;pt57ynf-1;externe jeugd;extECU;extern;extECU
+7;instroom;ptzwmu3-14;vrij;noDeal;extern;extROU
+7;instroom;puk0k23-6;vrij;refusedRole;extern;extDEN
+7;instroom;puqo1dv-1;externe jeugd;extNED;extern;extNED
+7;instroom;pusjxu9-8;vrij;noDeal;extern;extCIV
+7;instroom;pwh7zxo-1;externe jeugd;extJPN;extern;extJPN
+7;instroom;pwizzs8-0;vrij;;extern;extRSA
+7;instroom;pwptq1v-1;jeugd;c176;extern;extNCL
+7;instroom;pyvq8ck-7;club;c112;extern;extWAL
+7;instroom;pz0t6w4-1;vrij;refusedRole;extern;extDEN
+7;instroom;pz2um6k-2;club;c93;extern;extIRL
+7;instroom;pz47pwf-3;vrij;refusedRole;extern;extCZE
+7;instroom;pzfjrdo-4;vrij;refusedRole;extern;extNCL
+7;instroom;pzp3o9h-1;jeugd;c137;extern;extBIH
+7;uitstroom;p137do49-23;extern;extECU;club;c46
+7;uitstroom;p1wsdldy-8;extern;extNOR;club;c76
+7;uitstroom;p1ygul5m-5;extern;extENG;club;c46
+7;uitstroom;pvb5viv-22;extern;extCAN;club;c51
+7;zomer_in;p10zm27n-24;club;c120;extern;extBOL
+7;zomer_in;p124u07n-1;club;c241;extern;extURU
+7;zomer_in;p13l13yl-3;club;c42;extern;extCIV
+7;zomer_in;p140br9u-17;club;c2;extern;extSWE
+7;zomer_in;p1415iwu-8;club;c41;extern;extCIV
+7;zomer_in;p174fkro-7;club;c227;extern;extITA
+7;zomer_in;p18l5prd-5;club;c163;extern;extIRN
+7;zomer_in;p1a8p4p8-4;club;c135;extern;extCOL
+7;zomer_in;p1azfzt2-6;club;c245;extern;extNZL
+7;zomer_in;p1b9i3by-3;club;c102;extern;extCIV
+7;zomer_in;p1bbk67n-1;club;c239;extern;extTUN
+7;zomer_in;p1dy9px-2;club;c48;extern;extALG
+7;zomer_in;p1eqhllk-6;club;c205;extern;extCZE
+7;zomer_in;p1guz2vc-8;club;c252;extern;extBEL
+7;zomer_in;p1h7t2rs-5;club;c35;extern;extCRC
+7;zomer_in;p1imkhns-10;club;c172;extern;extNED
+7;zomer_in;p1katjf0-2;club;c10;extern;extHUN
+7;zomer_in;p1lqir5m-5;club;c115;extern;extPOL
+7;zomer_in;p1nnj47l-1;club;c174;extern;extSVN
+7;zomer_in;p1oa0563-6;club;c240;extern;extCOD
+7;zomer_in;p1p4kgb3-1;club;c52;extern;extCZE
+7;zomer_in;p1qd0wj5-7;club;c173;extern;extITA
+7;zomer_in;p1sf0j0p-5;club;c193;extern;extALG
+7;zomer_in;p1szq5cu-7;club;c68;extern;extUKR
+7;zomer_in;p1t3npfo-4;club;c3;extern;extAUT
+7;zomer_in;p1t5f8r6-2;club;c10;extern;extMKD
+7;zomer_in;p1ydhe34-16;club;c245;extern;extHON
+7;zomer_in;p4zqn6g-6;club;c149;extern;extCOD
+7;zomer_in;p7i3ae9-7;club;c175;extern;extUZB
+7;zomer_in;p7oazuk-8;club;c49;extern;extVEN
+7;zomer_in;p8c23h6-2;club;c150;extern;extGUI
+7;zomer_in;p8ilsjn-3;club;c21;extern;extSUR
+7;zomer_in;p9m87pd-7;club;c136;extern;extPOL
+7;zomer_in;pafon3f-3;club;c87;extern;extPER
+7;zomer_in;pao3kbt-3;club;c104;extern;extNOR
+7;zomer_in;pb8srz0-4;club;c102;extern;extURU
+7;zomer_in;pcic3h9-9;club;c241;extern;extHUN
+7;zomer_in;peb3mtn-1;club;c99;extern;extBFA
+7;zomer_in;pem11fw-3;club;c104;extern;extMAR
+7;zomer_in;penli6x-14;club;c62;extern;extMLI
+7;zomer_in;peoki04-8;club;c139;extern;extENG
+7;zomer_in;pgtlvog-3;club;c104;extern;extUKR
+7;zomer_in;pku5nef-3;club;c48;extern;extAUT
+7;zomer_in;pky1xl3-3;club;c104;extern;extESP
+7;zomer_in;pldum9n-0;club;c48;extern;extUKR
+7;zomer_in;pmxlmu4-3;club;c127;extern;extBEL
+7;zomer_in;pn1s8fh-6;club;c52;extern;extPOL
+7;zomer_in;pn2jxfh-6;club;c190;extern;extIRN
+7;zomer_in;pno4hi5-3;club;c38;extern;extCRO
+7;zomer_in;ppciblg-0;club;c164;extern;extNZL
+7;zomer_in;ppctubb-3;club;c18;extern;extMLI
+7;zomer_in;ppqlfoh-3;club;c99;extern;extCRO
+7;zomer_in;ppusmos-3;club;c104;extern;extGER
+7;zomer_in;pq0fejy-4;club;c39;extern;extVEN
+7;zomer_in;pqkjcri-3;club;c44;extern;extITA
+7;zomer_in;pvh1xgl-0;club;c174;extern;extFRA
+7;zomer_in;pvrskp1-0;club;c264;extern;extCHI
+7;zomer_in;pz9fqow-1;club;c238;extern;extPOR
+7;zomer_uit;p10846mq-0;extern;extBRA;vrij;noDeal
+7;zomer_uit;p10nf2pm-0;extern;extROU;vrij;funds
+7;zomer_uit;p10rp65n-4;extern;extCRO;gestopt;einde loopbaan
+7;zomer_uit;p10t51ss-4;extern;extKOS;gestopt;einde loopbaan
+7;zomer_uit;p11oc42n-0;extern;extAUT;club;c1
+7;zomer_uit;p11pot7i-1;extern;extGEO;club;c129
+7;zomer_uit;p123kgzj-20;extern;extCIV;gestopt;einde loopbaan
+7;zomer_uit;p125c6kj-2;extern;extAUS;gestopt;einde loopbaan
+7;zomer_uit;p12jjkfb-16;extern;extKOS;vrij;funds
+7;zomer_uit;p13chbq5-14;extern;extIRN;club;c51
+7;zomer_uit;p13rcvi7-25;extern;extSVN;gestopt;einde loopbaan
+7;zomer_uit;p13s5h8z-3;extern;extSWE;gestopt;einde loopbaan
+7;zomer_uit;p14460kl-9;extern;extCUW;gestopt;einde loopbaan
+7;zomer_uit;p1540thd-4;extern;extCRC;gestopt;einde loopbaan
+7;zomer_uit;p1569dzz-11;extern;extWAL;gestopt;einde loopbaan
+7;zomer_uit;p1584fch-5;extern;extAUS;gestopt;einde loopbaan
+7;zomer_uit;p15sq2fx-0;extern;extGEO;vrij;funds
+7;zomer_uit;p16dt7nj-8;extern;extISL;gestopt;einde loopbaan
+7;zomer_uit;p17ov3y7-0;extern;extGEO;vrij;funds
+7;zomer_uit;p17vc7al-5;extern;extFIN;gestopt;einde loopbaan
+7;zomer_uit;p18ah9qj-7;extern;extUSA;gestopt;einde loopbaan
+7;zomer_uit;p19ddbjj-14;extern;extNOR;club;c122
+7;zomer_uit;p19ncx8i-17;extern;extJOR;gestopt;einde loopbaan
+7;zomer_uit;p1asf9f7-2;extern;extCHN;vrij;funds
+7;zomer_uit;p1bfpjr8-0;extern;extCHN;vrij;funds
+7;zomer_uit;p1ctiatq-4;extern;extMLI;gestopt;einde loopbaan
+7;zomer_uit;p1dgswio-17;extern;extFRA;gestopt;einde loopbaan
+7;zomer_uit;p1dj65lx-3;extern;extPAN;vrij;funds
+7;zomer_uit;p1euqwzj-12;extern;extUAE;vrij;noDeal
+7;zomer_uit;p1fp0vux-7;extern;extBEL;vrij;funds
+7;zomer_uit;p1ftt2of-2;extern;extMLI;vrij;notNeeded
+7;zomer_uit;p1g3m3ra-21;extern;extSEN;gestopt;einde loopbaan
+7;zomer_uit;p1g9038v-1;extern;extPOL;gestopt;einde loopbaan
+7;zomer_uit;p1gazvhe-6;extern;extMLI;vrij;notNeeded
+7;zomer_uit;p1hhn9q4-12;extern;extCRC;gestopt;einde loopbaan
+7;zomer_uit;p1hlzirb-32;extern;extMLI;vrij;noDeal
+7;zomer_uit;p1hpr7uj-3;extern;extALB;vrij;funds
+7;zomer_uit;p1i0fu1d-3;extern;extBEL;vrij;funds
+7;zomer_uit;p1jj06tc-7;extern;extPAN;vrij;funds
+7;zomer_uit;p1jszsib-6;extern;extPAR;vrij;notNeeded
+7;zomer_uit;p1k2ze7a-5;extern;extPAN;vrij;funds
+7;zomer_uit;p1k7eiu5-10;extern;extTUR;gestopt;einde loopbaan
+7;zomer_uit;p1kgnh69-0;extern;extMKD;club;c177
+7;zomer_uit;p1le7i8p-8;extern;extBOL;gestopt;einde loopbaan
+7;zomer_uit;p1ljrcjz-9;extern;extKSA;vrij;funds
+7;zomer_uit;p1lqwj8x-4;extern;extPAR;vrij;notNeeded
+7;zomer_uit;p1ly3sh2-27;extern;extSWE;gestopt;einde loopbaan
+7;zomer_uit;p1m9ubjc-1;extern;extNOR;vrij;funds
+7;zomer_uit;p1mfnt5y-7;extern;extROU;vrij;funds
+7;zomer_uit;p1mswda5-7;extern;extCAN;club;c106
+7;zomer_uit;p1mxpd0u-6;extern;extCRC;gestopt;einde loopbaan
+7;zomer_uit;p1n3mxj-3;extern;extAUT;gestopt;einde loopbaan
+7;zomer_uit;p1ndsqb8-5;extern;extMKD;vrij;funds
+7;zomer_uit;p1ngihf2-0;extern;extFIJ;club;c165
+7;zomer_uit;p1p2f621-3;extern;extGUI;club;c223
+7;zomer_uit;p1pnazok-3;extern;extIRQ;gestopt;einde loopbaan
+7;zomer_uit;p1q0tfhx-9;extern;extIRN;vrij;noDeal
+7;zomer_uit;p1q2nzuy-5;extern;extALB;club;c84
+7;zomer_uit;p1qmecga-3;extern;extSVK;vrij;funds
+7;zomer_uit;p1r1ho4p-21;extern;extARG;gestopt;einde loopbaan
+7;zomer_uit;p1rc4dc6-7;extern;extESP;vrij;notNeeded
+7;zomer_uit;p1rers5p-5;extern;extJAM;vrij;funds
+7;zomer_uit;p1rwgtvu-19;extern;extCOL;gestopt;einde loopbaan
+7;zomer_uit;p1rxrw2c-8;extern;extMEX;gestopt;einde loopbaan
+7;zomer_uit;p1sd8of8-3;extern;extPAN;vrij;funds
+7;zomer_uit;p1sm0db-8;extern;extUSA;vrij;noDeal
+7;zomer_uit;p1sq2dt1-2;extern;extESP;vrij;notNeeded
+7;zomer_uit;p1t7kuk7-25;extern;extNGA;vrij;noDeal
+7;zomer_uit;p1u3zhks-13;extern;extKSA;vrij;funds
+7;zomer_uit;p1ucg9h-5;extern;extKOR;vrij;funds
+7;zomer_uit;p1vom28i-1;extern;extMLI;vrij;notNeeded
+7;zomer_uit;p1vqt1y0-0;extern;extGER;vrij;funds
+7;zomer_uit;p1vwt6ml-4;extern;extSUR;club;c198
+7;zomer_uit;p1wakchn-5;extern;extBRA;vrij;notNeeded
+7;zomer_uit;p1wbox0m-15;extern;extNOR;gestopt;einde loopbaan
+7;zomer_uit;p1wmouck-0;extern;extFRA;gestopt;einde loopbaan
+7;zomer_uit;p1wufpqr-2;extern;extITA;gestopt;einde loopbaan
+7;zomer_uit;p1wvo4ek-13;extern;extGER;gestopt;einde loopbaan
+7;zomer_uit;p1xgnnfh-3;extern;extFRA;gestopt;einde loopbaan
+7;zomer_uit;p1y82t4k-3;extern;extEGY;vrij;notNeeded
+7;zomer_uit;p1ygdu5n-15;extern;extJOR;gestopt;einde loopbaan
+7;zomer_uit;p1yidbwl-4;extern;extSEN;vrij;notNeeded
+7;zomer_uit;p1yiii67-4;extern;extMEX;gestopt;einde loopbaan
+7;zomer_uit;p1yji88x-12;extern;extSEN;gestopt;einde loopbaan
+7;zomer_uit;p1yrv2au-5;extern;extJAM;club;c187
+7;zomer_uit;p32m8ne-9;extern;extCAN;vrij;notNeeded
+7;zomer_uit;p3gjmj5-6;extern;extTUN;vrij;funds
+7;zomer_uit;p49nwxd-1;extern;extSWE;vrij;notNeeded
+7;zomer_uit;p5pydil-7;extern;extPOR;club;c239
+7;zomer_uit;p5s20hj-3;extern;extENG;vrij;notNeeded
+7;zomer_uit;p63z2in-4;extern;extCPV;club;c245
+7;zomer_uit;p66kppt-17;extern;extROU;vrij;funds
+7;zomer_uit;p6fhu7h-4;extern;extBRA;vrij;notNeeded
+7;zomer_uit;p6o4hbc-4;extern;extROU;gestopt;einde loopbaan
+7;zomer_uit;p6xxvlk-9;extern;extISR;vrij;noDeal
+7;zomer_uit;p76h12g-0;extern;extSCO;vrij;funds
+7;zomer_uit;p7j3u0h-16;extern;extENG;vrij;noDeal
+7;zomer_uit;p7lr62w-6;extern;extSVK;vrij;notNeeded
+7;zomer_uit;p7mzu7z-12;extern;extVEN;gestopt;einde loopbaan
+7;zomer_uit;p7o5agg-4;extern;extFIJ;vrij;funds
+7;zomer_uit;p7tz6jn-1;extern;extUZB;gestopt;einde loopbaan
+7;zomer_uit;p7uy8u3-10;extern;extECU;gestopt;einde loopbaan
+7;zomer_uit;p7zk7vb-1;extern;extBIH;gestopt;einde loopbaan
+7;zomer_uit;p86rkna-16;extern;extCMR;club;c80
+7;zomer_uit;p95ynl-1;extern;extUSA;vrij;funds
+7;zomer_uit;p9frvxs-4;extern;extJAM;vrij;funds
+7;zomer_uit;p9w7tec-0;extern;extUAE;vrij;noDeal
+7;zomer_uit;pa2m160-0;extern;extCRC;vrij;funds
+7;zomer_uit;paohjc3-29;extern;extPER;club;c177
+7;zomer_uit;pbha26k-4;extern;extUSA;vrij;funds
+7;zomer_uit;pbifnja-16;extern;extHAI;vrij;notNeeded
+7;zomer_uit;pbisdnz-5;extern;extSCO;vrij;funds
+7;zomer_uit;pc2rl1x-7;extern;extBIH;gestopt;einde loopbaan
+7;zomer_uit;pch95uu-3;extern;extKOR;vrij;funds
+7;zomer_uit;pd3u233-10;extern;extJAM;club;c250
+7;zomer_uit;pde45ik-0;extern;extALB;vrij;funds
+7;zomer_uit;pdnt9h1-12;extern;extCZE;gestopt;einde loopbaan
+7;zomer_uit;pduq7sv-9;extern;extBIH;vrij;notNeeded
+7;zomer_uit;peec47l-0;extern;extKOS;vrij;funds
+7;zomer_uit;pek774a-4;extern;extSVK;club;c24
+7;zomer_uit;pfwxswn-19;extern;extIRL;gestopt;einde loopbaan
+7;zomer_uit;pg24nns-2;extern;extCHI;vrij;notNeeded
+7;zomer_uit;pglai9d-6;extern;extISR;vrij;notNeeded
+7;zomer_uit;pgm1g0y-4;extern;extSCO;vrij;funds
+7;zomer_uit;ph5ebeg-10;extern;extCPV;vrij;funds
+7;zomer_uit;phn4qnk-18;extern;extGRE;vrij;funds
+7;zomer_uit;phzd4hd-13;extern;extCPV;vrij;funds
+7;zomer_uit;pjgziif-6;extern;extQAT;gestopt;einde loopbaan
+7;zomer_uit;pk434i6-4;extern;extPAR;club;c37
+7;zomer_uit;pklm9t6-0;extern;extSUR;club;c56
+7;zomer_uit;pktbw03-0;extern;extNOR;vrij;funds
+7;zomer_uit;pl67o88-4;extern;extCHN;vrij;noDeal
+7;zomer_uit;plurjpx-3;extern;extSOL;club;c270
+7;zomer_uit;pm0md1t-5;extern;extEGY;gestopt;einde loopbaan
+7;zomer_uit;pm8l4ck-5;extern;extGRE;club;c123
+7;zomer_uit;pmg3d6-19;extern;extFRA;gestopt;einde loopbaan
+7;zomer_uit;pn8q7fm-2;extern;extPAN;club;c200
+7;zomer_uit;pngo2ko-3;extern;extBEL;vrij;funds
+7;zomer_uit;pnz7xz7-0;extern;extNGA;club;c177
+7;zomer_uit;po1uj52-8;extern;extNZL;club;c245
+7;zomer_uit;po68e7r-2;extern;extISL;vrij;notNeeded
+7;zomer_uit;pokmhck-7;extern;extBEL;gestopt;einde loopbaan
+7;zomer_uit;popijdy-13;extern;extTUR;club;c158
+7;zomer_uit;pounwxt-0;extern;extALB;vrij;funds
+7;zomer_uit;pp7iga3-2;extern;extSOL;club;c16
+7;zomer_uit;ppbo9fs-7;extern;extUKR;gestopt;einde loopbaan
+7;zomer_uit;ppndwmr-3;extern;extCRC;gestopt;einde loopbaan
+7;zomer_uit;pqatfqs-4;extern;extMEX;vrij;notNeeded
+7;zomer_uit;pqtcziy-19;extern;extCIV;vrij;notNeeded
+7;zomer_uit;pqxi20a-7;extern;extMLI;vrij;notNeeded
+7;zomer_uit;prjw28s-18;extern;extURU;vrij;notNeeded
+7;zomer_uit;ps0ka90-14;extern;extKOS;gestopt;einde loopbaan
+7;zomer_uit;psajvxz-15;extern;extHON;vrij;notNeeded
+7;zomer_uit;psk9vp1-6;extern;extSVN;vrij;funds
+7;zomer_uit;pt0e3pz-7;extern;extPER;vrij;funds
+7;zomer_uit;ptfbx7z-11;extern;extISR;gestopt;einde loopbaan
+7;zomer_uit;ptyc77o-3;extern;extQAT;gestopt;einde loopbaan
+7;zomer_uit;pujgz71-13;extern;extURU;vrij;noDeal
+7;zomer_uit;pux5bz9-20;extern;extIRL;vrij;notNeeded
+7;zomer_uit;pvdcc03-4;extern;extISL;club;c15
+7;zomer_uit;pvh0bm6-3;extern;extGHA;club;c91
+7;zomer_uit;pvj40sq-6;extern;extFRA;vrij;noDeal
+7;zomer_uit;pwj91hc-6;extern;extCHN;vrij;funds
+7;zomer_uit;px6fzn-2;extern;extFIN;club;c127
+7;zomer_uit;pxf4wpz-17;extern;extUKR;gestopt;einde loopbaan
+7;zomer_uit;pxjygwv-9;extern;extALG;club;c80
+7;zomer_uit;pyp7kbr-8;extern;extITA;gestopt;einde loopbaan
+7;zomer_uit;pyrl8ul-13;extern;extKOS;gestopt;einde loopbaan
+7;zomer_uit;pyvkjzq-2;extern;extTUN;vrij;notNeeded
+7;zomer_uit;pyy3sf2-13;extern;extNZL;vrij;funds
+7;zomer_uit;pzfjrdo-4;extern;extNCL;club;c261
+7;zomer_uit;pzuztvl-5;extern;extNED;vrij;notNeeded
+7;zomer_uit;pzvoo0x-5;extern;extMKD;vrij;funds
+8;instroom;p10846mq-0;vrij;noDeal;extern;extITA
+8;instroom;p10r5mk8-3;vrij;;extern;extFIN
+8;instroom;p111guhc-3;vrij;;extern;extCMR
+8;instroom;p114gp7q-2;externe jeugd;extCHI;extern;extCHI
+8;instroom;p11sqvf5-7;club;c142;extern;extNED
+8;instroom;p13kcrwn-0;externe jeugd;extSVK;extern;extSVK
+8;instroom;p13kky3s-0;vrij;;extern;extWAL
+8;instroom;p13tm56k-0;externe jeugd;extSOL;extern;extSOL
+8;instroom;p14q8d24-0;externe jeugd;extQAT;extern;extQAT
+8;instroom;p15jk7yd-1;vrij;;extern;extQAT
+8;instroom;p168awi1-3;vrij;;extern;extTUR
+8;instroom;p16ceoxl-1;club;c204;extern;extPAR
+8;instroom;p16vo1dh-1;vrij;refusedRole;extern;extTUR
+8;instroom;p16zl1if-3;vrij;;extern;extSOL
+8;instroom;p17azsdx-0;externe jeugd;extALB;extern;extALB
+8;instroom;p17ub5xe-4;jeugd;c108;extern;extAUS
+8;instroom;p190ab1f-1;vrij;;extern;extGUI
+8;instroom;p192o4s5-2;club;c170;extern;extENG
+8;instroom;p19rohuw-0;vrij;notNeeded;extern;extFIN
+8;instroom;p19uvprz-0;externe jeugd;extHON;extern;extHON
+8;instroom;p1c2sqzo-1;vrij;noDeal;extern;extOMA
+8;instroom;p1e4se5r-4;jeugd;c253;extern;extSOL
+8;instroom;p1euqwzj-12;vrij;noDeal;extern;extRSA
+8;instroom;p1fp0vux-7;vrij;funds;extern;extVEN
+8;instroom;p1fq23b9-2;jeugd;c8;extern;extCPV
+8;instroom;p1gbq9vq-3;club;c116;extern;extPOL
+8;instroom;p1hyu4j8-0;externe jeugd;extNGA;extern;extNGA
+8;instroom;p1i6o111-6;vrij;notNeeded;extern;extCOL
+8;instroom;p1j147nk-4;vrij;noDeal;extern;extAUS
+8;instroom;p1j9q4m6-3;jeugd;c34;extern;extENG
+8;instroom;p1jsy83a-1;jeugd;c142;extern;extMAR
+8;instroom;p1jszsib-6;vrij;notNeeded;extern;extOMA
+8;instroom;p1jy04c9-7;club;c153;extern;extOMA
+8;instroom;p1k0chv8-0;vrij;;extern;extOMA
+8;instroom;p1klvx16-2;externe jeugd;extUAE;extern;extUAE
+8;instroom;p1kryxf6-2;vrij;mutual;extern;extHAI
+8;instroom;p1l41tw6-30;vrij;funds;extern;extOMA
+8;instroom;p1ljrcjz-9;vrij;funds;extern;extBIH
+8;instroom;p1lqwj8x-4;vrij;notNeeded;extern;extUZB
+8;instroom;p1mnprbv-5;vrij;notNeeded;extern;extOMA
+8;instroom;p1mu1das-4;vrij;;extern;extGHA
+8;instroom;p1ndsqb8-5;vrij;funds;extern;extBFA
+8;instroom;p1nf45bd-1;vrij;refusedRole;extern;extGHA
+8;instroom;p1q0tfhx-9;vrij;noDeal;extern;extAUT
+8;instroom;p1qac9t4-1;vrij;refusedRole;extern;extFIN
+8;instroom;p1rc4dc6-7;vrij;notNeeded;extern;extBOL
+8;instroom;p1rqrwya-0;vrij;;extern;extTUR
+8;instroom;p1rtvfbh-0;club;c138;extern;extESP
+8;instroom;p1sfekdo-0;vrij;;extern;extSOL
+8;instroom;p1slg1d8-0;club;c155;extern;extCMR
+8;instroom;p1stv0ob-0;externe jeugd;extBEL;extern;extBEL
+8;instroom;p1t7kuk7-25;vrij;noDeal;extern;extJPN
+8;instroom;p1tnblfp-1;club;c137;extern;extECU
+8;instroom;p1ucg9h-5;vrij;funds;extern;extCOD
+8;instroom;p1vqt1y0-0;vrij;funds;extern;extSUI
+8;instroom;p1wkjy6m-6;club;c38;extern;extENG
+8;instroom;p1xgbs7j-0;externe jeugd;extPAR;extern;extPAR
+8;instroom;p1y7ncmx-0;externe jeugd;extHON;extern;extHON
+8;instroom;p1y82t4k-3;vrij;notNeeded;extern;extCPV
+8;instroom;p1yidbwl-4;vrij;notNeeded;extern;extJPN
+8;instroom;p1yn11fk-0;externe jeugd;extALG;extern;extALG
+8;instroom;p1yqt2hc-0;externe jeugd;extCHI;extern;extCHI
+8;instroom;p2bbv1w-2;externe jeugd;extPAR;extern;extPAR
+8;instroom;p3s7s1e-5;club;c40;extern;extITA
+8;instroom;p55z64n-5;vrij;noDeal;extern;extOMA
+8;instroom;p5vviwd-3;jeugd;c32;extern;extQAT
+8;instroom;p72x086-3;vrij;;extern;extCMR
+8;instroom;p7z13hw-0;externe jeugd;extALB;extern;extALB
+8;instroom;p86velu-0;club;c144;extern;extDEN
+8;instroom;p92455s-2;jeugd;c103;extern;extESP
+8;instroom;p9l2kts-2;jeugd;c44;extern;extNED
+8;instroom;p9w7tec-0;vrij;noDeal;extern;extDEN
+8;instroom;pa2m160-0;vrij;funds;extern;extBFA
+8;instroom;pa3bfxd-0;externe jeugd;extFIN;extern;extFIN
+8;instroom;pani7k8-3;vrij;noDeal;extern;extALG
+8;instroom;pbha26k-4;vrij;funds;extern;extWAL
+8;instroom;pc199ki-6;vrij;noDeal;extern;extOMA
+8;instroom;pd8f6oc-2;vrij;;extern;extOMA
+8;instroom;pdczae5-0;externe jeugd;extBFA;extern;extBFA
+8;instroom;pedrh33-3;vrij;refusedRole;extern;extJAM
+8;instroom;peh934o-0;externe jeugd;extCAN;extern;extCAN
+8;instroom;perb1zs-1;vrij;refusedRole;extern;extNIR
+8;instroom;pf43nse-1;externe jeugd;extPAR;extern;extPAR
+8;instroom;pg24nns-2;vrij;notNeeded;extern;extALB
+8;instroom;ph5ebeg-10;vrij;funds;extern;extIRN
+8;instroom;ph682hk-4;vrij;;extern;extISR
+8;instroom;phaej4y-2;club;c81;extern;extCZE
+8;instroom;phe6b6n-1;externe jeugd;extCPV;extern;extCPV
+8;instroom;pk6r3qh-3;vrij;noDeal;extern;extHAI
+8;instroom;pkr094m-1;externe jeugd;extALB;extern;extALB
+8;instroom;pl3v0ko-1;club;c53;extern;extARG
+8;instroom;ploiagm-4;club;c112;extern;extGUI
+8;instroom;plxykjh-3;vrij;refusedRole;extern;extOMA
+8;instroom;pm24lch-1;externe jeugd;extALG;extern;extALG
+8;instroom;pmvq06r-1;vrij;;extern;extGHA
+8;instroom;pmwz9a9-2;jeugd;c69;extern;extOMA
+8;instroom;pnel3qn-9;vrij;refusedRole;extern;extCPV
+8;instroom;po1wvdb-0;club;c216;extern;extOMA
+8;instroom;po94brx-0;externe jeugd;extFIJ;extern;extFIJ
+8;instroom;pom9iv-4;jeugd;c72;extern;extJAM
+8;instroom;pp60cnm-1;vrij;refusedRole;extern;extQAT
+8;instroom;pqatfqs-4;vrij;notNeeded;extern;extIRN
+8;instroom;pqjgjby-20;club;c64;extern;extCOD
+8;instroom;pqw3v67-15;vrij;notNeeded;extern;extNIR
+8;instroom;ps5fm5h-0;externe jeugd;extPOR;extern;extPOR
+8;instroom;ps8hl51-0;club;c144;extern;extBRA
+8;instroom;psfjpe2-1;vrij;mutual;extern;extIRL
+8;instroom;psk9vp1-6;vrij;funds;extern;extMEX
+8;instroom;pt4mbof-6;club;c206;extern;extCRO
+8;instroom;pujgz71-13;vrij;noDeal;extern;extHUN
+8;instroom;pux5bz9-20;vrij;notNeeded;extern;extNOR
+8;instroom;px3nmor-15;club;c136;extern;extPAR
+8;instroom;pz0volo-1;vrij;;extern;extGER
+8;instroom;pz2yt62-3;jeugd;c241;extern;extGEO
+8;instroom;pz9025a-3;vrij;;extern;extPAR
+8;instroom;pzuztvl-5;vrij;notNeeded;extern;extQAT
+8;uitstroom;p1nne475-4;extern;extWAL;club;c47
+8;uitstroom;p1nwraes-1;extern;extNIR;club;c244
+8;uitstroom;p1u40e9w-9;extern;extESP;club;c46
+8;uitstroom;p582t3l-5;extern;extENG;club;c173
+8;uitstroom;plwd90m-8;extern;extBRA;club;c205
+8;zomer_in;herstart-p9vh04s-5;club;c131;extern;extMKD
+8;zomer_in;herstart-ply7bh1-4;club;c29;extern;extALB
+8;zomer_in;p10vjvdm-1;club;c145;extern;extCIV
+8;zomer_in;p10yf4tg-3;club;c0;extern;extARG
+8;zomer_in;p11d496q-6;club;c261;extern;extOMA
+8;zomer_in;p123qd79-3;club;c131;extern;extBOL
+8;zomer_in;p15tj5mo-4;club;c71;extern;extJPN
+8;zomer_in;p168qfm0-1;club;c97;extern;extUAE
+8;zomer_in;p19weqak-1;club;c122;extern;extNIR
+8;zomer_in;p1ce3x9k-4;club;c242;extern;extEGY
+8;zomer_in;p1ff1a5y-6;club;c42;extern;extCOD
+8;zomer_in;p1g0wer7-3;club;c162;extern;extSOL
+8;zomer_in;p1hmmxx9-18;club;c107;extern;extWAL
+8;zomer_in;p1i6xb3o-8;club;c173;extern;extROU
+8;zomer_in;p1kasobv-3;club;c103;extern;extUSA
+8;zomer_in;p1l47wjq-9;club;c131;extern;extIRQ
+8;zomer_in;p1loa5sz-2;club;c72;extern;extSWE
+8;zomer_in;p1nou87x-8;club;c113;extern;extCPV
+8;zomer_in;p1okllk6-15;club;c48;extern;extGER
+8;zomer_in;p1s9owcr-1;club;c158;extern;extVEN
+8;zomer_in;p1tacls4-6;club;c27;extern;extCHN
+8;zomer_in;p1tdnb4n-5;club;c77;extern;extARG
+8;zomer_in;p1velw9c-1;club;c68;extern;extSEN
+8;zomer_in;p1vlx4yn-28;club;c114;extern;extJPN
+8;zomer_in;p1y8iwh8-5;club;c106;extern;extTUN
+8;zomer_in;p77xhaj-8;club;c69;extern;extGUI
+8;zomer_in;p95n68n-3;club;c84;extern;extSRB
+8;zomer_in;p9i3kdt-4;club;c122;extern;extFRA
+8;zomer_in;p9tj6ob-0;club;c105;extern;extECU
+8;zomer_in;pa4ud74-0;club;c37;extern;extPAR
+8;zomer_in;pbwfoyu-9;club;c54;extern;extRSA
+8;zomer_in;pbxpm7d-0;club;c107;extern;extCZE
+8;zomer_in;pcz8oui-2;club;c177;extern;extJPN
+8;zomer_in;pd6spsp-1;club;c126;extern;extNCL
+8;zomer_in;ph59pnb-0;club;c152;extern;extALG
+8;zomer_in;pnkxvjk-6;club;c163;extern;extMKD
+8;zomer_in;po82dcj-3;club;c72;extern;extCHI
+8;zomer_in;pob8d2p-0;club;c199;extern;extMLI
+8;zomer_in;ppc0s4f-7;club;c175;extern;extCRO
+8;zomer_in;pq3wwyv-2;club;c80;extern;extIRL
+8;zomer_in;prqob7k-3;club;c144;extern;extCOD
+8;zomer_in;ptjpdw1-4;club;c98;extern;extCPV
+8;zomer_in;ptqgwd0-6;club;c185;extern;extMLI
+8;zomer_in;pu8wne-3;club;c90;extern;extIRQ
+8;zomer_in;pvig02q-4;club;c200;extern;extCMR
+8;zomer_in;pwl63n2-10;club;c82;extern;extFIJ
+8;zomer_in;pxtv15e-4;club;c122;extern;extMEX
+8;zomer_in;pxz6ma9-0;club;c104;extern;extCHI
+8;zomer_in;pzvoo0x-5;club;c73;extern;extHON
+8;zomer_uit;p10846mq-0;extern;extITA;gestopt;einde loopbaan
+8;zomer_uit;p10hk3ga-1;extern;extJAM;club;c241
+8;zomer_uit;p10wc7pr-7;extern;extDEN;gestopt;einde loopbaan
+8;zomer_uit;p10zm27n-24;extern;extBOL;gestopt;einde loopbaan
+8;zomer_uit;p117cyjp-6;extern;extHUN;vrij;funds
+8;zomer_uit;p11ruhxl-0;extern;extUSA;vrij;funds
+8;zomer_uit;p11t8pd2-0;extern;extPOR;club;c38
+8;zomer_uit;p11uiezd-3;extern;extPOL;vrij;noDeal
+8;zomer_uit;p12x744y-4;extern;extITA;gestopt;einde loopbaan
+8;zomer_uit;p133mtod-4;extern;extIRQ;vrij;funds
+8;zomer_uit;p13gor6c-2;extern;extIRQ;club;c130
+8;zomer_uit;p13pvh2d-2;extern;extCHI;gestopt;einde loopbaan
+8;zomer_uit;p140br9u-17;extern;extSWE;vrij;noDeal
+8;zomer_uit;p1415iwu-8;extern;extCIV;gestopt;einde loopbaan
+8;zomer_uit;p158kff7-1;extern;extISL;club;c172
+8;zomer_uit;p15qk6yw-1;extern;extMAR;gestopt;einde loopbaan
+8;zomer_uit;p15um5x6-2;extern;extIRQ;vrij;funds
+8;zomer_uit;p17sexsw-7;extern;extSRB;gestopt;einde loopbaan
+8;zomer_uit;p17z8f3h-4;extern;extFIJ;vrij;notNeeded
+8;zomer_uit;p18l5prd-5;extern;extIRN;gestopt;einde loopbaan
+8;zomer_uit;p191jxa4-10;extern;extRSA;vrij;notNeeded
+8;zomer_uit;p1atjfp6-2;extern;extHAI;club;c250
+8;zomer_uit;p1b3vwtr-0;extern;extGEO;club;c130
+8;zomer_uit;p1bzor56-2;extern;extCHN;vrij;notNeeded
+8;zomer_uit;p1cieva8-21;extern;extPOL;vrij;notNeeded
+8;zomer_uit;p1ddhi7o-2;extern;extSUR;vrij;notNeeded
+8;zomer_uit;p1dqkbvv-7;extern;extNED;vrij;notNeeded
+8;zomer_uit;p1eqhllk-6;extern;extCZE;gestopt;einde loopbaan
+8;zomer_uit;p1f4iccq-0;extern;extNCL;vrij;funds
+8;zomer_uit;p1fr0o3g-4;extern;extCRC;vrij;notNeeded
+8;zomer_uit;p1gy3acr-0;extern;extCAN;club;c80
+8;zomer_uit;p1hwrval-11;extern;extUSA;club;c82
+8;zomer_uit;p1i1mh42-10;extern;extSEN;gestopt;einde loopbaan
+8;zomer_uit;p1i6o111-6;extern;extCOL;gestopt;einde loopbaan
+8;zomer_uit;p1j8w40r-1;extern;extIRQ;vrij;funds
+8;zomer_uit;p1jszsib-6;extern;extOMA;gestopt;einde loopbaan
+8;zomer_uit;p1k0ry3j-5;extern;extISR;vrij;funds
+8;zomer_uit;p1k4c40-8;extern;extFIJ;club;c91
+8;zomer_uit;p1l565fp-8;extern;extIRQ;vrij;funds
+8;zomer_uit;p1lqir5m-5;extern;extPOL;gestopt;einde loopbaan
+8;zomer_uit;p1lve8ze-0;extern;extQAT;club;c197
+8;zomer_uit;p1mzdk0s-4;extern;extQAT;club;c217
+8;zomer_uit;p1n5zdnf-3;extern;extDEN;gestopt;einde loopbaan
+8;zomer_uit;p1n6j622-10;extern;extMLI;vrij;noDeal
+8;zomer_uit;p1nc4q3i-1;extern;extAUS;gestopt;einde loopbaan
+8;zomer_uit;p1ndsqb8-5;extern;extBFA;vrij;funds
+8;zomer_uit;p1o8x7tj-1;extern;extTUN;vrij;funds
+8;zomer_uit;p1oq2qkd-4;extern;extBOL;vrij;notNeeded
+8;zomer_uit;p1otjvu5-0;extern;extWAL;vrij;noDeal
+8;zomer_uit;p1oul795-14;extern;extSVN;gestopt;einde loopbaan
+8;zomer_uit;p1p422m8-2;extern;extESP;gestopt;einde loopbaan
+8;zomer_uit;p1pqu5zv-3;extern;extROU;vrij;funds
+8;zomer_uit;p1pxs2wo-5;extern;extMAR;vrij;notNeeded
+8;zomer_uit;p1qac9t4-1;extern;extFIN;vrij;notNeeded
+8;zomer_uit;p1r39qx-11;extern;extSRB;vrij;notNeeded
+8;zomer_uit;p1r592k-7;extern;extUSA;vrij;noDeal
+8;zomer_uit;p1rbsj70-9;extern;extRSA;vrij;noDeal
+8;zomer_uit;p1rc4dc6-7;extern;extBOL;vrij;funds
+8;zomer_uit;p1rn8mm3-14;extern;extJOR;gestopt;einde loopbaan
+8;zomer_uit;p1s0nvra-3;extern;extNIR;vrij;funds
+8;zomer_uit;p1s6e708-2;extern;extKOS;vrij;notNeeded
+8;zomer_uit;p1sjoi1q-2;extern;extIRL;vrij;notNeeded
+8;zomer_uit;p1t16n2y-13;extern;extMLI;vrij;funds
+8;zomer_uit;p1t3r97z-11;extern;extMAR;vrij;notNeeded
+8;zomer_uit;p1tgqrb6-4;extern;extDEN;gestopt;einde loopbaan
+8;zomer_uit;p1u4bev1-5;extern;extPOL;gestopt;einde loopbaan
+8;zomer_uit;p1u4vr07-1;extern;extISL;club;c223
+8;zomer_uit;p1u8gimb-4;extern;extHON;vrij;funds
+8;zomer_uit;p1vbrn2b-6;extern;extCOD;gestopt;einde loopbaan
+8;zomer_uit;p1vqt1y0-0;extern;extSUI;gestopt;einde loopbaan
+8;zomer_uit;p1wpvjqj-24;extern;extMAR;gestopt;einde loopbaan
+8;zomer_uit;p1x8j6v0-1;extern;extHAI;vrij;funds
+8;zomer_uit;p1x99e3l-3;extern;extBIH;gestopt;einde loopbaan
+8;zomer_uit;p1y82t4k-3;extern;extCPV;gestopt;einde loopbaan
+8;zomer_uit;p1ydhe34-16;extern;extHON;gestopt;einde loopbaan
+8;zomer_uit;p3clucd-8;extern;extCAN;vrij;notNeeded
+8;zomer_uit;p4fq87a-4;extern;extROU;club;c154
+8;zomer_uit;p55z64n-5;extern;extOMA;gestopt;einde loopbaan
+8;zomer_uit;p6c17vh-1;extern;extUKR;gestopt;einde loopbaan
+8;zomer_uit;p7oazuk-8;extern;extVEN;gestopt;einde loopbaan
+8;zomer_uit;p8c23h6-2;extern;extGUI;gestopt;einde loopbaan
+8;zomer_uit;p8ilsjn-3;extern;extSUR;vrij;notNeeded
+8;zomer_uit;p8n28sd-12;extern;extUAE;vrij;funds
+8;zomer_uit;p8tcstf-5;extern;extMLI;vrij;funds
+8;zomer_uit;p9fn21y-18;extern;extISR;vrij;notNeeded
+8;zomer_uit;p9loeqv-16;extern;extFRA;gestopt;einde loopbaan
+8;zomer_uit;p9w7tec-0;extern;extDEN;gestopt;einde loopbaan
+8;zomer_uit;pawzohg-3;extern;extSOL;club;c256
+8;zomer_uit;pbxgbsq-29;extern;extNCL;vrij;funds
+8;zomer_uit;pd9t2b7-7;extern;extUZB;vrij;funds
+8;zomer_uit;pea0b5c-2;extern;extSVK;club;c165
+8;zomer_uit;peojgni-0;extern;extCIV;vrij;notNeeded
+8;zomer_uit;pewh3ff-3;extern;extISR;gestopt;einde loopbaan
+8;zomer_uit;phmow7s-1;extern;extSUI;vrij;funds
+8;zomer_uit;pignpap-2;extern;extSUI;vrij;funds
+8;zomer_uit;piry8v9-3;extern;extFIJ;vrij;noDeal
+8;zomer_uit;piwpw0w-9;extern;extNIR;vrij;funds
+8;zomer_uit;pk3hvha-12;extern;extBFA;vrij;funds
+8;zomer_uit;pkgqpfg-4;extern;extTUN;vrij;funds
+8;zomer_uit;pl62vor-12;extern;extCAN;vrij;noDeal
+8;zomer_uit;pldum9n-0;extern;extUKR;vrij;funds
+8;zomer_uit;pn8xt43-9;extern;extNGA;vrij;notNeeded
+8;zomer_uit;pnelxyh-7;extern;extUKR;gestopt;einde loopbaan
+8;zomer_uit;pniw3wm-7;extern;extTUN;club;c7
+8;zomer_uit;pnqno9n-2;extern;extGRE;vrij;notNeeded
+8;zomer_uit;pnw8sis-3;extern;extISL;vrij;noDeal
+8;zomer_uit;poa2jht-12;extern;extIRN;gestopt;einde loopbaan
+8;zomer_uit;pobu4u1-9;extern;extCRO;gestopt;einde loopbaan
+8;zomer_uit;ppctubb-3;extern;extMLI;club;c255
+8;zomer_uit;ppgumnv-1;extern;extNOR;vrij;funds
+8;zomer_uit;ppjk1jf-0;extern;extHON;vrij;funds
+8;zomer_uit;pq0tu1t-3;extern;extNGA;gestopt;einde loopbaan
+8;zomer_uit;pq5qt3s-1;extern;extWAL;vrij;noDeal
+8;zomer_uit;pqas4uc-9;extern;extIRQ;vrij;funds
+8;zomer_uit;pqjgjby-20;extern;extCOD;club;c151
+8;zomer_uit;pql38la-16;extern;extGER;gestopt;einde loopbaan
+8;zomer_uit;pqw3v67-15;extern;extNIR;gestopt;einde loopbaan
+8;zomer_uit;prqkok1-13;extern;extHON;vrij;funds
+8;zomer_uit;ptzwmu3-14;extern;extROU;vrij;funds
+8;zomer_uit;pujgz71-13;extern;extHUN;club;c211
+8;zomer_uit;puk0k23-6;extern;extDEN;vrij;notNeeded
+8;zomer_uit;pumum40-1;extern;extISR;vrij;funds
+8;zomer_uit;pusac2b-24;extern;extVEN;gestopt;einde loopbaan
+8;zomer_uit;pusjxu9-8;extern;extCIV;vrij;funds
+8;zomer_uit;pusvfwo-0;extern;extNIR;gestopt;einde loopbaan
+8;zomer_uit;pv8ehc6-7;extern;extIRQ;vrij;funds
+8;zomer_uit;pwhaqrz-0;extern;extBIH;gestopt;einde loopbaan
+8;zomer_uit;pxmoqzi-2;extern;extMLI;vrij;funds
+8;zomer_uit;pxnmu2p-17;extern;extTUN;vrij;funds
+8;zomer_uit;py4lp0z-2;extern;extNCL;club;c257
+8;zomer_uit;py7m1gn-11;extern;extTUN;vrij;funds
+8;zomer_uit;pyhln5m-12;extern;extTUN;vrij;funds
+8;zomer_uit;pzl086m-4;extern;extMEX;gestopt;einde loopbaan

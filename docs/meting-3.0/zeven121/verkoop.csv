@@ -1,0 +1,5 @@
+S;id;club;land;opening;dag;type;gebouw;voor;ontvangst;toezicht_voor;toezicht_na;gedwongen;jaarafsluiting;loon_betaald;erna;plaatsen;plaatsen_na;onderhoud;onderhoud_na;huur_na;bouwrecht_na;steun;steun_na;opnieuw_rood_dag;later_rood
+4;c29;FC Dordrecht;Nederland;D4;172;sale;stand;-7110;45000;1;1;False;True;25561;12329;4000;3000;7444;15879;10833;45000;64,49647477352394;59,49647477352394;;5
+4;c236;Oostende;België;D4;172;sale;stand;-3972;231000;1;1;False;True;0;227028;8000;3000;14948;36613;33653;231000;56,69552761300413;55,69552761300413;;6
+5;c29;FC Dordrecht;Nederland;D3;20;sale;training;0;6000;5;5;False;False;6000;0;3000;3000;15941;14775;10833;45000;67,49647477352394;67,49647477352394;;6
+5;c29;FC Dordrecht;Nederland;D3;91;sale;scouting;0;3000;6;6;False;False;3000;0;3000;3000;14775;13793;10833;45000;73,87574409475165;73,87574409475165;;6

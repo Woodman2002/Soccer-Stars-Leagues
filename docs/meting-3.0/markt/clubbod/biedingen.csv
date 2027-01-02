@@ -1,0 +1,12 @@
+proef;boddag;club;naam;speler;loonbod;tekengeldbod;geldig
+oorspronkelijk;19;c224;RWDM;Hamza Amrani;1173;8000;1
+oorspronkelijk;19;c230;Virton;Hamza Amrani;1199;16000;1
+oorspronkelijk;20;c28;VVV-Venlo;Hamza Amrani;1245;15000;1
+oorspronkelijk;20;c262;Felgueiras;Hamza Amrani;1217;10000;1
+zonder c230 dag 19;19;c224;RWDM;Hamza Amrani;1173;8000;1
+zonder c230 dag 19;20;c262;Felgueiras;Hamza Amrani;1251;9000;1
+zonder c230 dag 19;20;c230;Virton;Hamza Amrani;1258;17000;1
+zonder c230 dag 19;20;c28;VVV-Venlo;Hamza Amrani;1209;14000;1
+zonder c28 dag 20;19;c224;RWDM;Hamza Amrani;1173;8000;1
+zonder c28 dag 20;19;c230;Virton;Hamza Amrani;1199;16000;1
+zonder c28 dag 20;20;c262;Felgueiras;Hamza Amrani;1217;10000;1

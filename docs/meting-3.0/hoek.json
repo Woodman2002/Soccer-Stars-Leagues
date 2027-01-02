@@ -1,0 +1,190 @@
+{
+  "actor": "Maxime Durand",
+  "step": 1.3432835820895521,
+  "results": [
+    {
+      "delta": -1.5,
+      "degrees": 49.701493,
+      "hits": [
+        "disc",
+        "rail"
+      ],
+      "score": [
+        0,
+        1
+      ]
+    },
+    {
+      "delta": -1,
+      "degrees": 49.701493,
+      "hits": [
+        "disc",
+        "rail"
+      ],
+      "score": [
+        0,
+        1
+      ]
+    },
+    {
+      "delta": -0.5,
+      "degrees": 51.044776,
+      "hits": [
+        "disc",
+        "rail"
+      ],
+      "score": [
+        1,
+        1
+      ]
+    },
+    {
+      "delta": 0,
+      "degrees": 51.044776,
+      "hits": [
+        "disc",
+        "rail"
+      ],
+      "score": [
+        1,
+        1
+      ]
+    },
+    {
+      "delta": 0.5,
+      "degrees": 51.044776,
+      "hits": [
+        "disc",
+        "rail"
+      ],
+      "score": [
+        1,
+        1
+      ]
+    },
+    {
+      "delta": 1,
+      "degrees": 52.38806,
+      "hits": [
+        "disc",
+        "rail"
+      ],
+      "score": [
+        1,
+        1
+      ]
+    },
+    {
+      "delta": 1.5,
+      "degrees": 52.38806,
+      "hits": [
+        "disc",
+        "rail"
+      ],
+      "score": [
+        1,
+        1
+      ]
+    }
+  ],
+  "blocked": {
+    "degrees": 51.044776,
+    "hits": [
+      "disc",
+      "rail",
+      "disc"
+    ],
+    "score": [
+      0,
+      1
+    ]
+  },
+  "others": [
+    {
+      "slot": 4,
+      "angle": 0.9143441305224025,
+      "power": 0.7228515625,
+      "role": "bal via band",
+      "robust": {
+        "scores": 5,
+        "concede": 0,
+        "samples": 5,
+        "reserve": 131.77884336018212,
+        "hand": {
+          "goals": 4,
+          "own": 0,
+          "tries": 4
+        }
+      },
+      "goals": 7
+    },
+    {
+      "slot": 4,
+      "angle": 0.9143441305224025,
+      "power": 0.87109375,
+      "role": "bal via band",
+      "robust": {
+        "scores": 5,
+        "concede": 0,
+        "samples": 5,
+        "reserve": 338.18087829105866,
+        "hand": {
+          "goals": 4,
+          "own": 0,
+          "tries": 4
+        }
+      },
+      "goals": 7
+    },
+    {
+      "slot": 4,
+      "angle": 0.9143441305224025,
+      "power": 1,
+      "role": "bal via band",
+      "robust": {
+        "scores": 5,
+        "concede": 0,
+        "samples": 5,
+        "reserve": 510.2078472870781,
+        "hand": {
+          "goals": 4,
+          "own": 0,
+          "tries": 4
+        }
+      },
+      "goals": 7
+    },
+    {
+      "slot": 4,
+      "angle": 0.9143441305224025,
+      "power": 0.671875,
+      "role": "controle",
+      "robust": {
+        "scores": 4,
+        "concede": 0,
+        "samples": 5,
+        "reserve": 59.04488610756347,
+        "hand": {
+          "goals": 2,
+          "own": 0,
+          "tries": 4
+        }
+      },
+      "goals": 5
+    },
+    {
+      "slot": 4,
+      "angle": 0.9143441305224025,
+      "power": 0.60859375,
+      "role": "controle",
+      "goals": 2
+    },
+    {
+      "slot": 4,
+      "angle": 0.9143441305224025,
+      "power": 0.57421875,
+      "role": "plaatsen",
+      "goals": 0
+    }
+  ]
+}

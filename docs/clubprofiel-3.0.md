@@ -1,0 +1,33 @@
+# Clubprofiel, achterban en historie in 3.0
+
+Een praktische route gaat via **Wereld → Clubprestige → Portugal → Wachtkamer → Boavista**. Open **Verloop en reacties** en **Trainersgeschiedenis**. Bij een bewaarde aanstelling leidt de naam naar het dossier van die trainer. Met **Terug** krijg je weer de geopende onderdelen van de club. Na het sluiten van het clubvenster blijven zoekterm, land, niveau en scrollpositie staan. **Naar mijn plek** verwijdert de filters en brengt je bij de eigen club.
+
+## Club en prestaties
+
+| Onderdelen | Wat de proef controleert |
+| --- | --- |
+| 325, 330, 331, 19-01, 19-02, 19-11, S-079 | Alle 272 beginclubs hebben een afkorting, plaats, kleur en stadion. De naam van de plaats staat eenmaal in de kop als plaats en regio gelijk zijn. De twee speelschijven gebruiken de wedstrijdweergave en het echte embleem. Een zelf gekozen afkorting blijft bij de oprichting. Een kapotte afbeelding krijgt de letters van de club. De kop, bestuurspagina en financiële pagina gebruiken dezelfde selectie, spelreputatie en kas. |
+| 326, 336–338, 19-03, 19-10 | Oude hoofdprijzen staan bij de historische achtergrond. De prijzenkast gebruikt alleen prijzen in deze carrière, inclusief beide supercups. In de proef met een nieuw opgerichte club krijgen 88 eigen optredens wel en 87 geen onderscheiding. De controle gebruikt vastgezette spelersdossiers op die grens. De eerste aanhang en sponsor staan apart in `tests/preparation42.test.mjs`. De echte opheffing en het behoud van de bekeruitslag staan in `tests/oprichting30.test.mjs`. |
+| 328, 329, 335 | In het clubdossier staan speelvoorkeur, hoofddoel en opleiding, traditie of groei naast de feitelijke trainerswissels en mijlpalen. In de eigen club zijn ook de afgesproken tussendoelen, bestuursafwegingen en interne financiële planning zichtbaar. Elders blijven het openbare saldo en historische jaarcijfers beschikbaar. |
+| 327, 339, 340, 19-04, 19-05, 19-14, 19-15, S-013, S-015 | De ranglijst toont de bijdragen van de nationale competitie, Europa, historie en selectie. De onderliggende clubreputatie heeft eigen onderdelen. Een zoekactie bewaart de wereldpositie, ook als clubs een waarde delen. Een omgedraaide prestigelijst liet spelkeuzen en acties ongemoeid in `tests/prestige.test.mjs`. Die proef bevat ook tachtig meetjaren en een oude carrière. |
+
+In `tests/identiteit49.py` liep een gecontroleerde kalender met een gesimuleerde 1–1 van Roda JC en een 1–1 van Boavista tegen Amarante. In het Boavista-dossier was de vorige trainer Bruno Gonçalves bereikbaar. De 1–1 bleef na de jaarwisseling zichtbaar. De overgang gebruikt vaste eindstanden. De proef voorspelt geen eindrang. In een andere carrière zijn twee bijna gelijknamige oprichtingen afzonderlijk geopend. De 273 actieve clubs staan op de ranglijst. De club met het oudere nummer hoort bij **Opgeheven clubs** en krijgt geen rang.
+
+### Wat succes kan veranderen
+
+Voor 19-04 en V-3.13 gebruikt `tests/uitstraling49.test.mjs` gecontroleerde prestatiemetingen van MVV en Real Madrid. Bij negen beoordelingen schuiven de competitie en positie op. Alleen de herinnering in de reputatie gaat mee. Werkelijke selecties en geld blijven bij die negen metingen gelijk. Daarna volgen nog een beoordeling, een echte jaarovergang en de eerste betalingen. De berekening vergelijkt elke club op hetzelfde nieuwe niveau, eenmaal met haar oude en eenmaal met haar nieuwe reputatie.
+
+| Club | Spelreputatie | Marktinkomen per jaar met oude reputatie | Met nieuwe reputatie |
+| --- | --- | --- | --- |
+| MVV Maastricht | 45 naar 68,4 | € 1.323.490 | € 2.374.882 |
+| Real Madrid | 93 naar 67,1 | € 1.690.442 | € 711.834 |
+
+Bij MVV werd het verschil met het door dezelfde vrije speler gewenste niveau kleiner. Bij Real Madrid nam het voordeel af. De speler beoordeelt ook speeltijd, ambitie en andere voorwaarden. De raming van marktinkomen is nog geen kasontvangst. Bij MVV stond op de eerste afrekening € 5.543 aan vaste ontvangsten, € 4.428 betaald spelersloon en € 808 voor de trainer. Dit is een gevoeligheidsproef, geen vrije simulatie van tien seizoenen.
+
+## Derby en achterban
+
+- **332, 333, 19-06, 19-07, 19-08, 19-13.** Per club staan hoogstens twee hoofdrivalen bovenaan. Elk ander historisch duel is van beide kanten te vinden. Roda–MVV, Roda–Fortuna en Twente–Heracles staan aan beide kanten bij de hoofdrivalen. De onderlinge balans telt gespeelde officiële duels uit beide archiefformaten. Een strafschoppenserie verandert de score op het veld niet. Een forfait en een oefenpartij tellen niet mee. De spanning kan groeien na titelstrijd en gespeelde finales en weer afnemen. Een reglementaire halve finale of finale gaf eerst ook extra rivaliteit. De afzonderlijke controle verwacht nu nul.
+- **334, 19-09, 19-12, S-078.** De laatste tien reacties gebruiken de gemeten stemming bij de gebeurtenis. Onderwerpen worden gewogen binnen dat venster. Een ouder effect neemt per officieel duel af. Het eerdere seizoensverloop komt uit bestaande jaargegevens. Het verhaal in het nieuws beïnvloedt het vertrouwen niet een tweede keer. De prijsraming wijzigt niets. Bij echte kaartverkoop tellen alle entrees voor de kas. Het uitvak telt niet voor de aanwas van de ontvangende club. Terugkerende abonnementhouders blijven bij de bestaande aanhang. Het vertrek van een eigen doorgebroken talent telt alleen bij daadwerkelijke verkoop en nooit nog eens bovenop het vertrek van een icoon.
+- **KV-11.** Kaatsvoetbal 17.0 onderscheidt in `achterban17.js` reacties op uitslagen, kaartprijzen, voorzieningen en transfers en toetst in `talk16.js` afspraken achteraf. SSL verbindt de laatste reacties rechtstreeks aan de gespeelde uitslag, de eigen kaartverkoop en de vastgelegde overdracht. Een nagekomen afspraak blijft bij de eigen beoordeling van het bestuur. In de proef met PSV bleef het doel top 2 bij het beoordeelde seizoen en werd de kasbelofte na het tegenvoorstel nagekomen. Het interview bij PSV–Ajax 5–4 op dag 55 behield na de jaarwisseling de datum en het toen gemeten vertrouwen van 54/100. Het verwijst naar het oorspronkelijke verslag.
+
+In `tests/achterban49.test.mjs` gaven verder gelijke omstandigheden bij Roda–MVV 1.308 aanwezigen zonder de actuele rivaliteit en 1.629 met rivaliteit. Er waren nog lege plaatsen. In de aparte reisproef met 714 uitfans bleven van 1.629 aanwezigen 915 thuisbezoekers over. De vergoeding bleef gelijk aan het aantal betaalde kaartjes maal de prijs. Dezelfde proefreeks controleert een eerdere prijsreactie, een eigen jeugddebutant, promotie, een vertrekkend icoon, een lening en de uitersten van het vertrouwen. Voor stadioncomfort bestaan ook de proeven in `tests/comfort.test.mjs` en `tests/ground-income42.test.mjs`.

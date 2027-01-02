@@ -1,3 +1,4 @@
+import {voorLoonstap49} from './startloon49.mjs';
 import {originalApplicants} from './original-applicants.mjs';
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
@@ -10,23 +11,26 @@ const wood=w=>B.employer42(w,'extNZL').roster.find(a=>a.id==='p1gitutq-14');
 // Same employee, buyer, notice, roster and term. Only the day on which
 // the prospective job is discussed changes.
 test('Een aflopend contract is geen periode zonder werk. De kalender geeft geen loonkorting bij een bod voor volgend jaar',()=>{
- const w=fixture(),p=wood(w),t=B.employer42(w,'extHON'),s=B.employer42(w,'extNZL');
- assert.equal(p.contract,1);assert.equal(p.week17,2.817);
- const bid={expiry:true,years:1,role:5,sign:30,weekly:2.685,fee:0};
- let first;
- for(const d of [47,90,133,164,172]){
-  w.day=d;w.finished=d===172;
-  const q=B.contract42(w,t,null,p,1,bid.role,bid.sign);
-  const path=R.minutes42(w,t,p,bid.role,'next');
-  assert.ok(q.willing);
-  assert.equal(q.games42,path.games);assert.equal(q.share42,path.share);
-  const terms=[q.weekly,q.minimum,q.fee];
-  first??=terms;assert.deepEqual(terms,first);
-  assert.ok(q.minimum>bid.weekly);
-  if(!w.finished)assert.match(B.submit42(w,t,s,p,bid).reason,/contractvoorstel af/);
+ for(const [w,weekly] of [[voorLoonstap49('c0'),2.817],[fixture(),2.8]]){
+  const p=wood(w),t=B.employer42(w,'extHON'),s=B.employer42(w,'extNZL');
+  assert.equal(p.contract,1);assert.equal(p.week17,weekly);
+  const bid={expiry:true,years:1,role:5,sign:30,weekly:2.685,fee:0};
+  let first;
+  for(const d of [47,90,133,164,172]){
+   w.day=d;w.finished=d===172;
+   const q=B.contract42(w,t,null,p,1,bid.role,bid.sign);
+   const path=R.minutes42(w,t,p,bid.role,'next');
+   assert.ok(q.willing);
+   assert.equal(q.games42,path.games);assert.equal(q.share42,path.share);
+   const terms=[q.weekly,q.minimum,q.fee];
+   first??=terms;assert.deepEqual(terms,first);
+   assert.ok(q.minimum>bid.weekly);
+   if(!w.finished)assert.match(B.submit42(w,t,s,p,bid).reason,/contractvoorstel af/);
+  }
+  assert.equal(w.expiring42?.length||0,0);
+  assert.ok(s.roster.includes(p)&&!w.free.includes(p));
+  assert.equal(p.week17,weekly);
  }
- assert.equal(w.expiring42?.length||0,0);
- assert.ok(s.roster.includes(p)&&!w.free.includes(p));
 });
 
 test('Werkelijk loon is een referentie, geen garantie bij afloop. Een nieuw bod laat het oude contract intact',()=>{

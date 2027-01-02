@@ -4,6 +4,12 @@ Nederlandstalig schijfjesvoetbal met clubcarrière, los duel, pass & play, oefen
 
 [Zo speel je](docs/spel.md) · [Onderzoeksarchief](docs/archief/README.md) · [Ontwikkelen en testen](#ontwikkelen-en-testen)
 
+## Versie 3.0 in ontwikkeling
+
+De clubkleuren komen terug in het carrièreoverzicht, het menu en de profielen. **Verder** stopt bij de volgende gebeurtenis of aan het begin van de volgende dag. Kies in de kalender een datum om verder vooruit te gaan. Bekijk in een uitslag de maker van een doelpunt, een eventuele assist en de bijbehorende zet.
+
+[Speluitleg](docs/spel.md) · [Schermen en routes](docs/interface-3.0.md) · [Wat is getest](docs/interface-controle-3.0.md) · [Interactieve checklist](docs/voortgang.html)
+
 ## Versie 2.48
 
 Kies **Zo speel je** om zelf te schieten, te wisselen en een speler een contract aan te bieden. In de carrière laat **Jij bent aan zet** zien welke beslissing als eerste nodig is. Via **Nieuws** kun je clubs volgen en zien welke geruchten uitkwamen.

@@ -1,0 +1,19 @@
+id;club;motor;dag;bank;reden;verbod;tekort;vrij;huur;verhuurd;jeugd;vrij_toegestaan;reden_jeugd
+c28;VVV-Venlo;121;0;0;Alleen voor actieve clubs met een inschrijving.;True;4;Transferverbod. Ook nieuwe huur- en vrije contracten zijn uitgesloten.;Transferverbod. Ook nieuwe huur- en vrije contracten zijn uitgesloten.;0;0;0;
+c28;VVV-Venlo;actueel;0;0;Alleen voor actieve clubs met een inschrijving.;True;4;Transferverbod. Ook nieuwe huur- en vrije contracten zijn uitgesloten.;Transferverbod. Ook nieuwe huur- en vrije contracten zijn uitgesloten.;0;0;0;
+c67;Plymouth Argyle;121;0;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;True;4;Transferverbod. Ook nieuwe huur- en vrije contracten zijn uitgesloten.;Transferverbod. Ook nieuwe huur- en vrije contracten zijn uitgesloten.;0;1;0;Los eerst de financiële problemen op.
+c67;Plymouth Argyle;actueel;0;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;True;4;Transferverbod. Ook nieuwe huur- en vrije contracten zijn uitgesloten.;Transferverbod. Ook nieuwe huur- en vrije contracten zijn uitgesloten.;0;1;0;Transferverbod wegens financiële problemen. Ook een eerste profcontract is nu uitgesloten.
+c131;Cádiz;121;0;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;False;0;;;0;4;0;Los eerst de financiële problemen op.
+c131;Cádiz;actueel;0;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;False;0;;;0;4;0;Vanwege de financiële problemen mag de club tijdens het herstelplan geen eerste profcontract aanbieden.
+c28;VVV-Venlo;121;17;0;Alleen voor actieve clubs met een inschrijving.;True;4;Transferverbod. Ook nieuwe huur- en vrije contracten zijn uitgesloten.;Transferverbod. Ook nieuwe huur- en vrije contracten zijn uitgesloten.;0;0;0;
+c28;VVV-Venlo;actueel;17;0;Alleen voor actieve clubs met een inschrijving.;True;4;Transferverbod. Ook nieuwe huur- en vrije contracten zijn uitgesloten.;Transferverbod. Ook nieuwe huur- en vrije contracten zijn uitgesloten.;0;0;0;
+c67;Plymouth Argyle;121;17;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;True;4;Transferverbod. Ook nieuwe huur- en vrije contracten zijn uitgesloten.;Transferverbod. Ook nieuwe huur- en vrije contracten zijn uitgesloten.;0;1;0;Los eerst de financiële problemen op.
+c67;Plymouth Argyle;actueel;17;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;True;4;Transferverbod. Ook nieuwe huur- en vrije contracten zijn uitgesloten.;Transferverbod. Ook nieuwe huur- en vrije contracten zijn uitgesloten.;0;1;0;Transferverbod wegens financiële problemen. Ook een eerste profcontract is nu uitgesloten.
+c131;Cádiz;121;17;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;True;0;Transferverbod. Ook nieuwe huur- en vrije contracten zijn uitgesloten.;Transferverbod. Ook nieuwe huur- en vrije contracten zijn uitgesloten.;0;4;0;Los eerst de financiële problemen op.
+c131;Cádiz;actueel;17;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;True;0;Transferverbod. Ook nieuwe huur- en vrije contracten zijn uitgesloten.;Transferverbod. Ook nieuwe huur- en vrije contracten zijn uitgesloten.;0;4;0;Transferverbod wegens financiële problemen. Ook een eerste profcontract is nu uitgesloten.
+c28;VVV-Venlo;121;172;0;Alleen voor actieve clubs met een inschrijving.;True;;;;0;0;0;
+c28;VVV-Venlo;actueel;172;0;Alleen voor actieve clubs met een inschrijving.;True;;;;0;0;0;
+c67;Plymouth Argyle;121;172;0;Alleen voor actieve clubs met een inschrijving.;True;;;;0;0;0;
+c67;Plymouth Argyle;actueel;172;0;Alleen voor actieve clubs met een inschrijving.;True;;;;0;0;0;
+c131;Cádiz;121;172;0;De jaarafsluiting is begonnen.;True;;;;0;0;0;
+c131;Cádiz;actueel;172;0;De jaarafsluiting is begonnen.;True;;;;0;0;0;

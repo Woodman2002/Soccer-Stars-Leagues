@@ -3,7 +3,13 @@ import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
 globalThis.window={addEventListener(){}};
 globalThis.matchMedia=()=>({matches:false,addEventListener(){}});
-const sheet={open:true,querySelector(){return null},querySelectorAll(){return []}};
+const title={focus(){document.activeElement=this}};
+const sheet={
+ open:true,contains(node){return node===title},
+ setAttribute(key,value){assert.equal(key,'aria-labelledby');this.label=value},
+ querySelector(selector){return selector==='#sheetTitle49'?title:null},
+ querySelectorAll(){return []}
+};
 globalThis.document={addEventListener(){},documentElement:{classList:{toggle(){}}},querySelector:q=>q==='#sheet'?sheet:null};
 globalThis.location=new URL('https://localhost/');
 const {core_match:M,core_penalties:P,world_career:C,ui_team_sheet:S}=await engine('ui/game.js','ui/month.js');
@@ -17,7 +23,12 @@ const start=(n,side=0)=>{
 };
 function render(m,side=0){
  const restored=JSON.parse(JSON.stringify(m)),old=structuredClone(restored);
+ document.activeElement=null;
  S.teamSheet(w,f,restored,side,true);
+ assert.equal(sheet.label,'sheetTitle49');
+ assert.match(sheet.innerHTML,/<h2 id="sheetTitle49">[^<]+<\/h2>/);
+ assert.equal(document.activeElement,title);
+ assert.equal(title.tabIndex,-1);
  assert.deepEqual(restored,old);
  return sheet.innerHTML;
 }

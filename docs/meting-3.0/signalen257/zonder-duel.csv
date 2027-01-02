@@ -1,0 +1,8 @@
+jaar;id;club;fit17;verbod17;loon_opening;kas_opening;besluitdag;op_dat_moment;erkende_dekking;ruimte_bij_besluit;tekort_na_afrekening;besluit
+5;c19;FC Volendam;2;False;81288;-21860;172;319458;279000;-40458;319458;failliet
+5;c32;MVV Maastricht;4;True;57864;-27896;172;236170;0;-236170;236170;failliet
+5;c236;Oostende;2;True;7339;-9479;172;73311;119000;45689;73311;hogere licentie geweigerd
+5;c268;Mafra;1;True;108657;-12942;172;154387;123000;-31387;154387;failliet
+6;c232;Heist;3;True;135460;-8185;172;212288;0;-212288;212288;failliet
+6;c234;Knokke;3;True;48877;-1326;172;96732;147000;50268;96732;hogere licentie geweigerd
+6;c236;Oostende;2;True;42719;-30592;140;103887;101000;-2887;120567;failliet

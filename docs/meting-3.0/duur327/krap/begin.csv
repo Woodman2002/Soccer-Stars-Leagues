@@ -1,0 +1,21 @@
+begin;situatie;n;<5;5;6;7+
+5;alle;31;0;11;0;20
+5;kas niet positief;3;0;2;0;1
+5;loon open;13;0;7;0;6
+5;negatieve raming;7;0;2;0;5
+5;overige;8;0;0;0;8
+6;alle;46;0;2;13;31
+6;kas niet positief;4;0;0;1;3
+6;loon open;7;0;1;3;3
+6;negatieve raming;18;0;1;9;8
+6;overige;17;0;0;0;17
+7+;alle;2322;0;0;5;2317
+7+;kas niet positief;73;0;0;3;70
+7+;loon open;83;0;0;1;82
+7+;negatieve raming;652;0;0;1;651
+7+;overige;1514;0;0;0;1514
+<5;alle;49;29;1;1;18
+<5;kas niet positief;3;1;0;0;2
+<5;loon open;30;27;1;0;2
+<5;negatieve raming;3;1;0;0;2
+<5;overige;13;0;0;1;12

@@ -43,7 +43,7 @@ def test(browser, archive=ZIP):
                 page.locator('summary').filter(has_text='Meerjarenbegroting').first.tap()
                 payment=page.locator('summary').filter(has_text='Betaaldagen').first
                 payment.tap()
-                expect(page.locator('body')).to_contain_text('Laagste ruimte')
+                expect(page.locator('body')).to_contain_text('Laagste saldo')
                 for width,height in [(320,568),(832,384)]:
                     page.set_viewport_size(dict(width=width,height=height))
                     fits(page,'Betaaldagen')

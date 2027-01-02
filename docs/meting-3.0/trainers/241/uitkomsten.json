@@ -1,0 +1,94 @@
+{
+  "637_alleen_einde": [
+    26,
+    28,
+    68,
+    75,
+    135,
+    137
+  ],
+  "637_alleen_start": [
+    649,
+    1742,
+    1896,
+    1897,
+    1911,
+    1912
+  ],
+  "637_gemeenschappelijk": 631,
+  "assistent_begonnen_1_10_einde": {
+    "Einde interim": 635,
+    "Pensioen": 1,
+    "loopt": 1
+  },
+  "assistent_begonnen_1_10_na": {
+    "Einde contract": 1,
+    "Ontslag": 416,
+    "Overstap": 184,
+    "Overstap na contract": 31,
+    "Vrijwillig vertrek": 5
+  },
+  "bij_jaarwisseling_10": {
+    "Einde interim": 4,
+    "Gestopt": 1,
+    "Ontslag": 18,
+    "Overstap na contract": 5,
+    "Pensioen": 5
+  },
+  "clubbanen": 1751,
+  "clubpeilingen": 5712,
+  "direct_vervangen": 416,
+  "ontslagen_personen": 348,
+  "perioden": 1967,
+  "ploegen_in_competitieduels": 35840,
+  "tijdelijk_gestart_1_10": 647,
+  "tijdelijk_inclusief_opening_11": {
+    "Einde interim": 641,
+    "Gestopt": 2,
+    "Pensioen": 1,
+    "loopt": 9
+  },
+  "tijdelijk_zonder_assistentmelding": {
+    "Einde interim": 6,
+    "Gestopt": 2,
+    "loopt": 3
+  },
+  "tot_en_met_opening_11": {
+    "Einde contract": 1,
+    "Einde dienstverband": 3,
+    "Einde interim": 641,
+    "Gestopt": 2,
+    "Ontslag": 554,
+    "Overstap": 184,
+    "Overstap na contract": 36,
+    "Pensioen": 23,
+    "Vrijwillig vertrek": 35,
+    "loopt": 272
+  },
+  "tot_slotdag_10": {
+    "Einde contract": 1,
+    "Einde dienstverband": 3,
+    "Einde interim": 637,
+    "Gestopt": 1,
+    "Ontslag": 536,
+    "Overstap": 184,
+    "Overstap na contract": 31,
+    "Pensioen": 18,
+    "Vrijwillig vertrek": 35
+  },
+  "vervolg_na_ontslag": {
+    "onbekend / bond": 34,
+    "onbekend / club": 107,
+    "onbekend / geen": 9,
+    "vrij gezien / bond": 11,
+    "vrij gezien / club": 230,
+    "vrij gezien / geen": 163
+  },
+  "volgende_baan_wanneer": {
+    "geen": 172,
+    "jaarwisseling": 16,
+    "later": 366
+  },
+  "volgende_baan_zelfde_club": 5,
+  "wissels_op_dag_28_na_peiling": 10
+}

@@ -1,0 +1,41 @@
+{
+  "bron": "b361f12fd3ab67985e66120a8720c578faecb1ccdea608eed26a3ec52989cf0f",
+  "jaar": 8,
+  "wereld": "5d8b3eecaed60f1da3a5395b7b314fe1b79bc941ca3156c9c5441b6bbb2c5b8e",
+  "clubs": 272,
+  "boedels": 13,
+  "restarts": [
+    {
+      "id": "c125",
+      "begin": 0,
+      "mutatie": 98,
+      "boedel": 0,
+      "krediet": 98,
+      "slot": 98
+    },
+    {
+      "id": "c178",
+      "begin": 43,
+      "mutatie": 46,
+      "boedel": 32,
+      "krediet": 57,
+      "slot": 57
+    },
+    {
+      "id": "c230",
+      "begin": 0,
+      "mutatie": 5,
+      "boedel": 0,
+      "krediet": 5,
+      "slot": 5
+    },
+    {
+      "id": "c28",
+      "begin": 0,
+      "mutatie": 17,
+      "boedel": 0,
+      "krediet": 17,
+      "slot": 17
+    }
+  ]
+}

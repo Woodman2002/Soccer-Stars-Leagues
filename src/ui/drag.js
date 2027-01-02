@@ -7,6 +7,23 @@ const vertical=()=>matchMedia('(orientation: portrait)').matches;
 const position=(x,y)=>'left:'+200*x+'%;top:'+100*y+'%;--forward:'+200*x+'%;--across:'+100*y+'%';
 const fromScreen=(u,v)=>vertical()?[(1-v)/2,u]:[u/2,v];
 const point=(r,e)=>clampPoint(...fromScreen((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height));
+function boundary(x,y){
+ if(x>.465)return 'Houd afstand tot de middenlijn en de bal.';
+ if(x<32/840||y<32/480||y>1-32/480)return 'Houd de schijf vrij van de rand en doelpalen.';
+ return 'Laat de hoeken bij de middenlijn vrij.';
+}
+// A step follows the screen axes. Its distance is the same at every zoom.
+function step(points,i,key){
+ const dx=(key==='right')-(key==='left'),dy=(key==='down')-(key==='up');
+ const [a,b]=points[i],portrait=vertical();
+ const x=a+(portrait?-dy:dx)/840,y=b+(portrait?dx:dy)/480;
+ const [cx,cy]=clampPoint(x,y);
+ if(cx!==x||cy!==y)return boundary(x,y);
+ const next=[x,y];
+ if(!modCoreFormations.fits(next,points.filter((_,k)=>i!==k)))return 'Te dicht bij een andere schijf.';
+ points[i]=next;
+ return '';
+}
 function dragLineup(board,read,finish,preview){
  board.classList.add("tacticalPitch");
  board.setAttribute("aria-label","Eigen speelhelft, aanval richting de middenstip");
@@ -28,7 +45,8 @@ function dragLineup(board,read,finish,preview){
   node.classList.add('moving');node.classList.toggle('illegal',bad);node.classList.toggle('edge17',edge);
   if(!bad)preview?.(g.trial);
   node.style.cssText=position(x,y);
-  const signal=board.dataset.signal31=bad?'Te dicht bij een speler':edge?'Veldgrens':node.getAttribute('aria-label')||String(slot+1);if(caption)caption.textContent=signal;
+  g.warning=edge?boundary(tx,ty):'';
+  const signal=board.dataset.signal31=bad?'Te dicht bij een speler':edge?g.warning:node.getAttribute('aria-label')||String(slot+1);if(caption)caption.textContent=signal;
  }
  board.onpointerdown=e=>{
   if(drag||e.button!==0||e.isPrimary===false)return;
@@ -47,22 +65,40 @@ function dragLineup(board,read,finish,preview){
   if(!node||node.disabled)return;
   const slot=+(node.dataset.slot??node.dataset.pos);
   try{node.setPointerCapture(e.pointerId)}catch{return}
-  drag={id:e.pointerId,x:e.clientX,y:e.clientY,node,slot,r,initial};
+  const events=new AbortController(),settings={signal:events.signal};
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,node,slot,r,initial,events};
+  // Switching apps doesn't always send a pointercancel. Release only this
+  // gesture, including transient previews, before a late pointerup arrives.
+  const interrupt=()=>{
+   if(!drag||drag.events!==events)return;
+   drag.abort=true;
+   end({type:'interrupt',pointerId:e.pointerId});
+   if(node.hasPointerCapture(e.pointerId))node.releasePointerCapture(e.pointerId);
+  };
+  for(const key of ['blur','pagehide','resize'])window.addEventListener(key,interrupt,settings);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)interrupt()},settings);
+  // A replaced editor can lose the pointer target before its final event.
+  window.addEventListener('pointerup',up=>{if(up.pointerId===e.pointerId)interrupt()},settings);
  };
  board.onpointermove=move;
- board.onpointerup=board.onpointercancel=board.onlostpointercapture=e=>{
+ board.onpointerup=board.onpointercancel=board.onlostpointercapture=end;
+ function end(e){
   if(!drag||drag.id!==e.pointerId)return;
   if(e.type==='pointerup')move(e);
-  const {slot,trial,node,abort}=drag;drag=null;delete board.dataset.signal31;
+  drag.events.abort();
+  const {slot,trial,node,abort,warning}=drag;drag=null;delete board.dataset.signal31;
   node.classList.remove('moving','illegal','edge17');if(caption)caption.textContent='Aanval';
   if(!trial&&!abort)return;
   suppress=true;
   const released=!abort&&e.type==='pointerup',valid=released&&legal(trial);
-  if(node.isConnected)finish(slot,valid?trial:null,released&&!valid);
+  if(node.isConnected){
+   finish(slot,valid?trial:null,released&&!valid);
+   if(valid&&warning)modUiShared.toast(warning);
+  }
  };
  board.addEventListener('click',e=>{
   if(suppress&&e.detail!==0){suppress=false;e.stopImmediatePropagation();e.preventDefault()}
  },true);
 }
-return {dragLineup,position,point};
+return {dragLineup,position,point,step};
 })();

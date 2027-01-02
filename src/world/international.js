@@ -28,7 +28,43 @@ function originSpec42(w,spec,seed,young){
   const contact=n.size*(1+Number(n.k===home.k)*Math.sqrt(nations.length));
   weight+=contact;if(r()*weight<contact)nat=n.c;
  }
- return {...spec,nat};
+ // In this route a pupil arrives with the family. A passport alone
+ // (including the separate club contact route) gives no such information.
+ return young&&nat!==home.c?{...spec,nat,family49:home.c}:{...spec,nat};
+}
+// A second family origin is sampled only when a new person is generated.
+// It never follows from the country of a later club, passport migration,
+// training location, a shortage at a national team or a loan.
+function family49(p,also){
+ if(also!==p.nat&&byCode[also]&&!p.dual49)p.dual49={also,rep:p.nat};
+}
+const nation49=p=>p.dual49?.rep??p.nat;
+// Before the first official cap the player considers a change at the season
+// boundary. Compare a starting place, the bench and missing out. The same
+// sporting shortlist is used for both countries, with no Elo preference.
+// Resolve simultaneously, so no player depends on the order of the nations.
+function associations49(w){
+ if(!w.globe20)return;
+ const candidates=new Map(),interested=[];
+ function add(code,p){
+  if(!candidates.has(code))candidates.set(code,[]);
+  candidates.get(code).push(p);
+ }
+ for(const p of registered42(w).values()){
+  add(nation49(p),p);
+  if(p.dual49&&!p.caps15){
+   const other=nation49(p)===p.nat?p.dual49.also:p.nat;
+   add(other,p);interested.push([p,other]);
+  }
+ }
+ if(!interested.length)return;
+ const prospects=new Map();
+ function role(code,p){
+  if(!prospects.has(code))prospects.set(code,nationalPool(w,'n'+code,candidates.get(code)).roster.slice(0,9));
+  const index=prospects.get(code).indexOf(p);
+  return index<0?0:index<5?2:1;
+ }
+ for(const [p,other] of interested)if(role(other,p)>role(nation49(p),p))p.dual49.rep=other;
 }
 // The established migration routes for a playable league are prior
 // information. A school's network and current contacts change the odds.
@@ -42,6 +78,8 @@ function pupil42(w,t,p,seed){
  const nat=modDataNations.pickNat(t.country,t.division,{r,youth:true,
   need:code=>code===local?1:reach*(1+Math.log1p(contacts.get(code)||0))});
  if(p.nat!==nat){p.nat=nat;p.name=modDataNations.nameFor(nat,r)}
+ if(nat!==local)family49(p,modDataNations.pickNat(t.country,t.division,{r:random(hash(seed+'/tweede ouder')),youth:true,
+  need:code=>code===local?1:reach*(1+Math.log1p(contacts.get(code)||0))}));
 }
 // Sample previous intakes only when creating a brand-new career. Each
 // earlier intake contributes surviving professionals, never a prescribed
@@ -72,6 +110,7 @@ function opening42(w,spec,seed){
   const group=27+53*education**1.35;
   const level=entry+observed*(spec.rating-group);
   const p=modCorePlayers.player(origin,key,level,i,false,key);
+  if(p.nat!==spec.nat)family49(p,originSpec42(w,spec,hash(key+'/tweede ouder'),false).nat);
   p.age=age;
   p.potential=modCorePlayers.estimate12(p,null);
   roster.push(p);
@@ -212,7 +251,8 @@ const available42=(w,p)=>p&&!(p.injuredUntil>w.day||p.suspended20>w.day);
 function pool42(w,people=registered42(w)){
  const lists={};
  for(const p of people.values()){
-  if(available42(w,p)&&byCode[p.nat])(lists[p.nat]??=[]).push(p);
+  const code=nation49(p);
+  if(available42(w,p)&&byCode[code])(lists[code]??=[]).push(p);
  }
  return lists;
 }
@@ -226,6 +266,15 @@ function chooseNationals(w,id,ids){
  if(ids.length!==Math.min(9,pool.size)||!ids.every(k=>pool.has(k)))return false;
  w.nationalChoices??={};w.nationalChoices[id]=ids.slice();return true;
 }
+// The public view of the current call-ups has no club's private
+// scouting reports. Use the same first impression for both managers,
+// independently of the person running or watching this career.
+function publicSquad49(w,t){
+ if(t.roster.length<5)return null;
+ const publicView={seed:w.seed,club:'international'};
+ const ratings=t.roster.map(p=>modWorldMarket.guess20(publicView,p,'rating',0)[2]);
+ return ratings.sort((a,b)=>b-a).slice(0,5).reduce((a,b)=>a+b,0)/5;
+}
 function callups(w){
  const lists=pool42(w),pool={};
  for(const n of nations)pool['n'+n.c]=generateNational(w,'n'+n.c,lists[n.c]||[]);
@@ -233,6 +282,7 @@ function callups(w){
 }
 function setupInternational(w,initial=false){
  depth21(w,initial);
+ associations49(w);
  const year=2026+w.year;
  w.natGroups=[];
  w.tournaments=[];
@@ -251,7 +301,7 @@ function setupInternational(w,initial=false){
   groups.forEach((g,i)=>{
    w.natGroups.push(g);
    rounds(g,false).forEach((list,k)=>{
-    for(const [h,a] of list)fixture(w,[40,43,69,72,97][k],h,a,'intl',title,k,false,{group:start+i});
+    for(const [h,a] of list)fixture(w,dates49[k][1],h,a,'intl',title,k,false,{group:start+i});
    });
   });
  }
@@ -306,7 +356,7 @@ function qualification(w,tour){
 
 function afterInternational(w,day){
  // Preserve the single tournament already in progress in older careers.
- const tours=w.tournaments??(w.intTitle==='Interlandserie'?[]:[{
+ const tours=w.tournaments??=(w.intTitle==='Interlandserie'?[]:[{
   title:w.intTitle,places:w.intTitle==='Wereldkampioenschap'?32:16,start:0,count:w.natGroups.length
  }]);
  for(const tour of tours){
@@ -346,11 +396,49 @@ function afterInternational(w,day){
   }
  }
 }
+// Only use a regular international date with two clear days around it.
+// A squad can be finalised once, before the window, and uses the same
+// travel, medical and return rules as all other international matches.
+const windows49=[[39,44],[68,73],[96,98]];
+const dates49=windows49.flatMap(([start,end])=>[...new Set([start+1,end-1])].map(day=>[start,day]));
+const practice49=f=>f.type==='intl'&&f.code==='Oefeninterland';
+function validPractice49(w,f){
+ return !w.custom&&!f.ko&&!f.tie21&&f.group==null&&dates49.some(([,day])=>day===f.day)&&
+  [f.h,f.a].every(id=>id?.startsWith('n')&&Object.hasOwn(byCode,id.slice(1)))&&
+  !w.fixtures.some(g=>g!==f&&g?.type==='intl'&&Math.abs(g.day-f.day)<3&&[g.h,g.a].some(id=>id===f.h||id===f.a));
+}
+function practiceOptions49(w){
+ if(w.custom||!w.coach||!w.globe20?.nations?.[w.coach]||w.finished)return [];
+ const options=[],people=registered42(w);
+ for(const [start,day] of dates49){
+  if(w.day>=start)continue;
+  const occupied=new Set();
+  for(const f of w.fixtures)if(f.type==='intl'&&Math.abs(f.day-day)<3){occupied.add(f.h);occupied.add(f.a)}
+  if(occupied.has(w.coach))continue;
+  const pool=pool42({day},people);
+  const available=id=>!occupied.has(id)&&pool[id.slice(1)]?.length>=5;
+  if(!available(w.coach))continue;
+  const opponents=nations.map(n=>'n'+n.c).filter(id=>id!==w.coach&&available(id));
+  if(opponents.length)options.push({day,opponents});
+ }
+ return options;
+}
+function bookPractice49(w,day,id,away=false){
+ if(!practiceOptions49(w).some(s=>s.day===day&&s.opponents.includes(id)))return null;
+ return fixture(w,day,away?id:w.coach,away?w.coach:id,'intl','Oefeninterland');
+}
+function cancelPractice49(w,id){
+ const f=w.fixtures.find(g=>g.id===id);
+ if(!f||!practice49(f)||f.sc||![f.h,f.a].includes(w.coach)||!dates49.some(([start,day])=>day===f.day&&w.day<start))return false;
+ w.fixtures.splice(w.fixtures.indexOf(f),1);
+ return true;
+}
 function updateElo(w,f){
+ if(practice49(f))return;
  const expected=1/(1+10**((w.elo[f.a]-w.elo[f.h])/400));
  const actual=f.sc[0]===f.sc[1]?.5:f.sc[0]>f.sc[1]?1:0;
  const delta=Math.round((f.ko?30:18)*(actual-expected));w.elo[f.h]+=delta;w.elo[f.a]-=delta;
 }
 
-return {priorJobs42,registered42,pool42,available42,originSpec42,pupil42,depth21,finishDepth12,return21,afterInternational,callups,chooseNationals,eligibleNationals,generateNational,initNations,nationalSpec,setupInternational,updateElo};
+return {publicSquad49,windows49,validPractice49,family49,nation49,associations49,practice49,practiceOptions49,bookPractice49,cancelPractice49,priorJobs42,registered42,pool42,available42,originSpec42,pupil42,depth21,finishDepth12,return21,afterInternational,callups,chooseNationals,eligibleNationals,generateNational,initNations,nationalSpec,setupInternational,updateElo};
 })();

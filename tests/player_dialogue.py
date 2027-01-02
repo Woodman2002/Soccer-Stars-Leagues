@@ -12,6 +12,7 @@ from zipfile import ZipFile
 from playwright.sync_api import expect, sync_playwright
 from browser import DIST, Handler, ZIP
 from mobile import act, seed_next_draw
+from coach_upgrade import export
 
 
 def run(page, url, evidence):
@@ -31,6 +32,17 @@ def run(page, url, evidence):
     act(page, "newcareer")
     expect(page.locator("body")).not_to_have_attribute("aria-busy","true")
     act(page, "ct34:sign:c0")
+    # Read the agreed previous wage from this career. A current wage
+    # demand and a proposal from an older release are different amounts.
+    with tempfile.TemporaryDirectory(dir=DIST) as temp:
+        w=export(page,Path(temp)/"begin.json.gz",download_timeout=60000)
+    [robert]=[p for p in w["free"] if p["id"]=="p1xuf0hv-0"]
+    previous=robert["prior20"]
+    assert robert["name"]=="Wilfried Robert" and previous["year"]==0
+    assert w["teams"][previous["club"]]["name"]=="Paris FC"
+    salary=round(previous["wage"]*1000)
+    assert salary>0 and salary/1000==previous["wage"]
+    print("Vorig contract Wilfried Robert",salary,flush=True)
 
     def navigate(section, tab):
         act(page, "tab:Menu")
@@ -70,9 +82,9 @@ def run(page, url, evidence):
     page.locator('.hero31 [data-act^="load:"]').tap()
     navigate("Selectie","Kleedkamer")
     page.locator('.openTalks34 [data-act="renew:0"]').tap()
-    expect(pay).to_have_value("10500")
-    expect(page.locator('[data-bonus34="goal28"]')).to_have_value("12000")
-    expect(page.locator('#sign28')).to_have_value("7000")
+    expect(pay).to_have_value("10.500")
+    expect(page.locator('[data-bonus34="goal28"]')).to_have_value("12.000")
+    expect(page.locator('#sign28')).to_have_value("7.000")
     act(page,"playerTalk34:copy")
     act(page,"playerTalk34:offer")
     expect(talk).to_contain_text("Persoonlijk akkoord")
@@ -82,7 +94,7 @@ def run(page, url, evidence):
         talk.scroll_into_view_if_needed()
         fits(f"akkoord-{width}")
     page.set_viewport_size(dict(width=412,height=915))
-    amount=pay.input_value()
+    amount=pay.input_value().replace('.','')
     pay.fill(str(int(amount)+1))
     expect(sign).to_be_hidden()
     pay.fill(amount)
@@ -104,6 +116,8 @@ def run(page, url, evidence):
     navigate("Transfers","Markt")
     act(page,"dealview:free")
     page.locator('.offer16[data-act^="bid:free:"]').first.tap()
+    page.locator("#skip17").tap()
+    page.locator("#talkJump").tap()
     expect(talk).to_contain_text("Concept")
     act(page,"playerTalk34:offer")
     # The first scout recommendation can prefer another project. Check
@@ -118,9 +132,13 @@ def run(page, url, evidence):
     page.locator("#markettext").press("Enter")
     act(page, "bid:free:p1xuf0hv-0")
     expect(page.locator("#sheet")).to_contain_text("Vrij bij de start · geschatte voorgeschiedenis")
-    expect(page.locator("#sheet")).to_contain_text("laatste club Paris FC")
-    expect(page.locator("#sheet")).to_contain_text("13.357 per week")
+    expect(page.locator("#sheet .freeCard49 summary")).to_have_text("Vertrek bij Paris FC")
+    page.locator("#sheet .freeCard49 summary").click()
+    expect(page.locator("#sheet .freeCard49 p")).to_be_visible()
+    expect(page.locator("#sheet")).to_contain_text("destijds € "+f"{salary:,}".replace(",",".")+" per week")
     expect(page.locator("#sheet")).to_contain_text("De club kon de verlenging niet betalen.")
+    page.locator("#skip17").tap()
+    page.locator("#talkJump").tap()
     expect(talk).to_contain_text("Concept")
     act(page,"playerTalk34:offer")
     expect(talk).to_contain_text("Persoonlijk akkoord")
@@ -133,6 +151,21 @@ def run(page, url, evidence):
     act(page,"playerTalk34:offer")
     expect(talk).to_contain_text("Persoonlijk akkoord")
     confirm=page.locator('[data-act^="makebid:"]')
+    expect(confirm).to_be_enabled()
+    page.locator('#reviewTerms').tap()
+    expect(confirm).to_be_visible()
+    expect(page.locator('#personalBid49')).to_contain_text('Afgesproken met de speler')
+    page.locator('#focusPay').tap()
+    wage=page.locator('#weekly17')
+    base=int(wage.input_value().replace('.',''))
+    wage.fill(str(base+1))
+    page.locator('[data-bid-step=review]').tap()
+    expect(confirm).to_be_hidden()
+    expect(page.locator('.beforeBid49')).to_be_visible()
+    expect(page.locator('#personalBid49')).to_contain_text('Gewijzigd voorstel')
+    page.locator('#focusPay').tap()
+    wage.fill(str(base))
+    page.locator('[data-bid-step=review]').tap()
     expect(confirm).to_be_enabled()
     confirm.scroll_into_view_if_needed()
     confirm.tap()

@@ -1,0 +1,1071 @@
+{
+  "reference": "d4ede470668f3ab5aa01de540b22fe5dcb7bcd2855ff663a388a206de0d6de79",
+  "candidate": "c7a20d231e013d64472bb14f8fd6f7e97f58e684d4deea1a21d11c26ffd479ad",
+  "seed": 23901,
+  "year": 3,
+  "day": 3,
+  "club": "c164",
+  "id": "p185z45l-6",
+  "original": {
+    "start": "316efe062c540b1cac1ca28c4c1acb17f1ebb9723a7951fcb94707908f86b1db",
+    "offers": [
+      {
+        "fee": 67000,
+        "share": 1,
+        "option": null,
+        "start": 2122742,
+        "price": null,
+        "confirmed": true,
+        "close": 1194980,
+        "open": 1192980,
+        "contingent": 0,
+        "gap": null,
+        "score": 3.370281869447047
+      },
+      {
+        "fee": 147000,
+        "share": 1,
+        "option": 1667000,
+        "start": 2122742,
+        "price": 1843000,
+        "confirmed": true,
+        "close": 1114980,
+        "open": 1112980,
+        "contingent": 0,
+        "gap": null,
+        "score": 3.3208404295411595
+      },
+      {
+        "fee": 67000,
+        "share": 1,
+        "option": 1565000,
+        "trigger": "promotion",
+        "start": 2122742,
+        "price": 1843000,
+        "confirmed": true,
+        "close": 1194838,
+        "open": 1192838,
+        "contingent": 1565000,
+        "gap": null,
+        "score": 3.385143846700813
+      },
+      {
+        "fee": 95000,
+        "share": 0.75,
+        "option": null,
+        "start": 2122742,
+        "price": 1843000,
+        "confirmed": true,
+        "close": 1195259,
+        "open": 1193259,
+        "contingent": 0,
+        "gap": null,
+        "score": 3.3403285534033627
+      },
+      {
+        "fee": 176000,
+        "share": 0.75,
+        "option": 1667000,
+        "start": 2122742,
+        "price": 1843000,
+        "confirmed": true,
+        "close": 1114259,
+        "open": 1112259,
+        "contingent": 0,
+        "gap": null,
+        "score": 3.2602144509692037
+      },
+      {
+        "fee": 95000,
+        "share": 0.75,
+        "option": 1565000,
+        "trigger": "promotion",
+        "start": 2122742,
+        "price": 1843000,
+        "confirmed": true,
+        "close": 1195117,
+        "open": 1193117,
+        "contingent": 1565000,
+        "gap": null,
+        "score": 3.3271978235354487
+      },
+      {
+        "fee": 123000,
+        "share": 0.5,
+        "option": null,
+        "start": 2122742,
+        "price": 1843000,
+        "confirmed": true,
+        "close": 1195539,
+        "open": 1193539,
+        "contingent": 0,
+        "gap": null,
+        "score": 3.3103752373596773
+      },
+      {
+        "fee": 204000,
+        "share": 0.5,
+        "option": 1667000,
+        "start": 2122742,
+        "price": 1843000,
+        "confirmed": true,
+        "close": 1114539,
+        "open": 1112539,
+        "contingent": 0,
+        "gap": null,
+        "score": 3.2014306219689166
+      },
+      {
+        "fee": 123000,
+        "share": 0.5,
+        "option": 1565000,
+        "trigger": "promotion",
+        "start": 2122742,
+        "price": 1843000,
+        "confirmed": true,
+        "close": 1195397,
+        "open": 1193397,
+        "contingent": 1565000,
+        "gap": null,
+        "score": 3.2692518003700846
+      },
+      {
+        "fee": 180000,
+        "share": 0,
+        "option": null,
+        "start": 2122742,
+        "price": 1843000,
+        "confirmed": true,
+        "close": 1195098,
+        "open": 1193098,
+        "contingent": 0,
+        "gap": null,
+        "score": 3.2487883894057745
+      },
+      {
+        "fee": 261000,
+        "share": 0,
+        "option": 1667000,
+        "start": 2122742,
+        "price": 1843000,
+        "confirmed": true,
+        "close": 1114098,
+        "open": 1112098,
+        "contingent": 0,
+        "gap": null,
+        "score": 3.0812282790052263
+      },
+      {
+        "fee": 180000,
+        "share": 0,
+        "option": 1565000,
+        "trigger": "promotion",
+        "start": 2122742,
+        "price": 1843000,
+        "confirmed": true,
+        "close": 1194956,
+        "open": 1192956,
+        "contingent": 1565000,
+        "gap": null,
+        "score": 3.150679798632763
+      },
+      {
+        "fee": 67000,
+        "share": 1,
+        "option": null,
+        "start": 2107912,
+        "price": null,
+        "confirmed": true,
+        "close": 1194980,
+        "open": 1192980,
+        "contingent": 0,
+        "gap": null,
+        "score": 2.4968411985601495
+      },
+      {
+        "fee": 147000,
+        "share": 1,
+        "option": 1667000,
+        "start": 2107912,
+        "price": 1832000,
+        "confirmed": true,
+        "close": 1114980,
+        "open": 1112980,
+        "contingent": 0,
+        "gap": null,
+        "score": 2.4796204027749535
+      },
+      {
+        "fee": 67000,
+        "share": 1,
+        "option": 1565000,
+        "trigger": "promotion",
+        "start": 2107912,
+        "price": 1832000,
+        "confirmed": true,
+        "close": 1194838,
+        "open": 1192838,
+        "contingent": 1565000,
+        "gap": null,
+        "score": 2.5450346797052195
+      },
+      {
+        "fee": 95000,
+        "share": 0.75,
+        "option": null,
+        "start": 2107912,
+        "price": 1832000,
+        "confirmed": true,
+        "close": 1195259,
+        "open": 1193259,
+        "contingent": 0,
+        "gap": null,
+        "score": 2.4666771484512404
+      },
+      {
+        "fee": 176000,
+        "share": 0.75,
+        "option": 1667000,
+        "start": 2107912,
+        "price": 1832000,
+        "confirmed": true,
+        "close": 1114259,
+        "open": 1112259,
+        "contingent": 0,
+        "gap": null,
+        "score": 2.4180007063663833
+      },
+      {
+        "fee": 95000,
+        "share": 0.75,
+        "option": 1565000,
+        "trigger": "promotion",
+        "start": 2107912,
+        "price": 1832000,
+        "confirmed": true,
+        "close": 1195117,
+        "open": 1193117,
+        "contingent": 1565000,
+        "gap": null,
+        "score": 2.4867098439930055
+      },
+      {
+        "fee": 123000,
+        "share": 0.5,
+        "option": null,
+        "start": 2107912,
+        "price": 1832000,
+        "confirmed": true,
+        "close": 1195539,
+        "open": 1193539,
+        "contingent": 0,
+        "gap": null,
+        "score": 2.4365130983423313
+      },
+      {
+        "fee": 204000,
+        "share": 0.5,
+        "option": 1667000,
+        "start": 2107912,
+        "price": 1832000,
+        "confirmed": true,
+        "close": 1114539,
+        "open": 1112539,
+        "contingent": 0,
+        "gap": null,
+        "score": 2.3581877021480384
+      },
+      {
+        "fee": 123000,
+        "share": 0.5,
+        "option": 1565000,
+        "trigger": "promotion",
+        "start": 2107912,
+        "price": 1832000,
+        "confirmed": true,
+        "close": 1195397,
+        "open": 1193397,
+        "contingent": 1565000,
+        "gap": null,
+        "score": 2.4283850082807916
+      },
+      {
+        "fee": 180000,
+        "share": 0,
+        "option": null,
+        "start": 2107912,
+        "price": 1832000,
+        "confirmed": true,
+        "close": 1195098,
+        "open": 1193098,
+        "contingent": 0,
+        "gap": null,
+        "score": 2.3744929632868974
+      },
+      {
+        "fee": 261000,
+        "share": 0,
+        "option": 1667000,
+        "start": 2107912,
+        "price": 1832000,
+        "confirmed": true,
+        "close": 1114098,
+        "open": 1112098,
+        "contingent": 0,
+        "gap": null,
+        "score": 2.2359443290146865
+      },
+      {
+        "fee": 180000,
+        "share": 0,
+        "option": 1565000,
+        "trigger": "promotion",
+        "start": 2107912,
+        "price": 1832000,
+        "confirmed": true,
+        "close": 1194956,
+        "open": 1192956,
+        "contingent": 1565000,
+        "gap": null,
+        "score": 2.3090375596757724
+      }
+    ],
+    "days": [
+      {
+        "day": 1,
+        "cash": 1797172,
+        "count": 11,
+        "loan": null,
+        "sha": "9108f8592ea115dc4bd77fb4ce9e108e316fbbd29a045d16c817ce2aff07a549"
+      },
+      {
+        "day": 2,
+        "cash": 1570742,
+        "count": 11,
+        "loan": null,
+        "sha": "847383fca195df8f109c5aeea670b8e86f85be8ffa481fb40026dabce435b292"
+      },
+      {
+        "day": 3,
+        "cash": 2122742,
+        "count": 10,
+        "loan": null,
+        "sha": "1d2c17bc65e663d60d4fe42cb08a7a3670dca832d4df93171c2ca82421eedf14"
+      },
+      {
+        "day": 4,
+        "cash": 2040912,
+        "count": 11,
+        "loan": {
+          "owner": "c213",
+          "share": 1,
+          "fee": 67000,
+          "option": 1565000,
+          "trigger": "promotion"
+        },
+        "sha": "36dd17db49732e5bd52b0915f8f8f2ca41e6a8bf392c20b2758b373b5df07548"
+      },
+      {
+        "day": 5,
+        "cash": 1620912,
+        "count": 12,
+        "loan": {
+          "owner": "c213",
+          "share": 1,
+          "fee": 67000,
+          "option": 1565000,
+          "trigger": "promotion"
+        },
+        "sha": "e45705fb17e0c99d7ca924586dec13e26eb5c404ff708a90da30fb9991a93744"
+      },
+      {
+        "day": 6,
+        "cash": 1620912,
+        "count": 12,
+        "loan": {
+          "owner": "c213",
+          "share": 1,
+          "fee": 67000,
+          "option": 1565000,
+          "trigger": "promotion"
+        },
+        "sha": "ef786c528f8015e17aac12d70bb62b0b8beaf2153d51c659254d2852025063b3"
+      },
+      {
+        "day": 7,
+        "cash": 1433912,
+        "count": 13,
+        "loan": {
+          "owner": "c213",
+          "share": 1,
+          "fee": 67000,
+          "option": 1565000,
+          "trigger": "promotion"
+        },
+        "sha": "8d63a95c6b7f934332ab32f064fab736b16ecaa21ca95069bd468991ac8749d0"
+      },
+      {
+        "day": 8,
+        "cash": 1414995,
+        "count": 13,
+        "loan": {
+          "owner": "c213",
+          "share": 1,
+          "fee": 67000,
+          "option": 1565000,
+          "trigger": "promotion"
+        },
+        "sha": "74b4995c7dc4f2dbb4aa212c8506b59eb9c68f923bdc84af105a35e66143c36d"
+      },
+      {
+        "day": 9,
+        "cash": 1406995,
+        "count": 13,
+        "loan": {
+          "owner": "c213",
+          "share": 1,
+          "fee": 67000,
+          "option": 1565000,
+          "trigger": "promotion"
+        },
+        "sha": "d4d2ad67877ad1ae4851eabcd928e72511a7d6a3e2f6dd3b8b3854a536ffbfeb"
+      },
+      {
+        "day": 10,
+        "cash": 1406995,
+        "count": 13,
+        "loan": {
+          "owner": "c213",
+          "share": 1,
+          "fee": 67000,
+          "option": 1565000,
+          "trigger": "promotion"
+        },
+        "sha": "3605676a3991c4b533d4f3c392baee46e5ed15eb20e5d3f93e5a627162c6103e"
+      },
+      {
+        "day": 11,
+        "cash": 1383748,
+        "count": 13,
+        "loan": {
+          "owner": "c213",
+          "share": 1,
+          "fee": 67000,
+          "option": 1565000,
+          "trigger": "promotion"
+        },
+        "sha": "9b6c79bf679ea04472bd2e1a416c4b7e4e0d105bee7101f7f105325d4f6eb886"
+      },
+      {
+        "day": 12,
+        "cash": 1383318,
+        "count": 13,
+        "loan": {
+          "owner": "c213",
+          "share": 1,
+          "fee": 67000,
+          "option": 1565000,
+          "trigger": "promotion"
+        },
+        "sha": "3609e16a95f74710927ad0db972fdf04b47f350eb76a8b5628ce9bf405903c3b"
+      },
+      {
+        "day": 13,
+        "cash": 1383318,
+        "count": 13,
+        "loan": {
+          "owner": "c213",
+          "share": 1,
+          "fee": 67000,
+          "option": 1565000,
+          "trigger": "promotion"
+        },
+        "sha": "4d8b31e5e083aa627d1074f5b5ecf866b1d1b97a29b26b120a81618bceabbc71"
+      },
+      {
+        "day": 14,
+        "cash": 1542641,
+        "count": 12,
+        "loan": {
+          "owner": "c213",
+          "share": 1,
+          "fee": 67000,
+          "option": 1565000,
+          "trigger": "promotion"
+        },
+        "sha": "0ec2b50601e513f0a550d96c6e7f57cb08d34ee6542c065839d9c5626ca73c7f"
+      },
+      {
+        "day": 15,
+        "cash": 1542641,
+        "count": 12,
+        "loan": {
+          "owner": "c213",
+          "share": 1,
+          "fee": 67000,
+          "option": 1565000,
+          "trigger": "promotion"
+        },
+        "sha": "92820717808e522b32a46c0f58218ba61d0dc1f31298b5c98c83ca3b46fcc3d7"
+      },
+      {
+        "day": 16,
+        "cash": 1542641,
+        "count": 12,
+        "loan": {
+          "owner": "c213",
+          "share": 1,
+          "fee": 67000,
+          "option": 1565000,
+          "trigger": "promotion"
+        },
+        "sha": "145348273e18909eff60148220d2b2acfe0f8e2a4c97d74e6898ea8be8e4e948"
+      },
+      {
+        "day": 17,
+        "cash": 1542641,
+        "count": 12,
+        "loan": {
+          "owner": "c213",
+          "share": 1,
+          "fee": 67000,
+          "option": 1565000,
+          "trigger": "promotion"
+        },
+        "sha": "a1d8b52d683f3e4ebd9e4a0605a53ccddee04dfd427158b6e518425ac6366439"
+      }
+    ]
+  },
+  "alternative": {
+    "start": "316efe062c540b1cac1ca28c4c1acb17f1ebb9723a7951fcb94707908f86b1db",
+    "offers": [
+      {
+        "fee": 67000,
+        "share": 1,
+        "option": null,
+        "start": 2122742,
+        "price": null,
+        "confirmed": true,
+        "close": 1194980,
+        "open": 1192980,
+        "contingent": 0,
+        "gap": null,
+        "score": 3.370281869447047
+      },
+      {
+        "fee": 147000,
+        "share": 1,
+        "option": 1667000,
+        "start": 2122742,
+        "price": 1843000,
+        "confirmed": true,
+        "close": 1114980,
+        "open": 1112980,
+        "contingent": 0,
+        "gap": null,
+        "score": 3.3208404295411595
+      },
+      {
+        "fee": 67000,
+        "share": 1,
+        "option": 1565000,
+        "trigger": "promotion",
+        "start": 2122742,
+        "price": 1843000,
+        "confirmed": true,
+        "close": 1194838,
+        "open": 1192838,
+        "contingent": 1565000,
+        "chance": 0.6121428107597554,
+        "gap": 372162,
+        "penalty": 0.056015639127115546,
+        "score": 3.3287018658912073
+      },
+      {
+        "fee": 95000,
+        "share": 0.75,
+        "option": null,
+        "start": 2122742,
+        "price": 1843000,
+        "confirmed": true,
+        "close": 1195259,
+        "open": 1193259,
+        "contingent": 0,
+        "gap": null,
+        "score": 3.3403285534033627
+      },
+      {
+        "fee": 176000,
+        "share": 0.75,
+        "option": 1667000,
+        "start": 2122742,
+        "price": 1843000,
+        "confirmed": true,
+        "close": 1114259,
+        "open": 1112259,
+        "contingent": 0,
+        "gap": null,
+        "score": 3.2602144509692037
+      },
+      {
+        "fee": 95000,
+        "share": 0.75,
+        "option": 1565000,
+        "trigger": "promotion",
+        "start": 2122742,
+        "price": 1843000,
+        "confirmed": true,
+        "close": 1195117,
+        "open": 1193117,
+        "contingent": 1565000,
+        "chance": 0.6121428107597554,
+        "gap": 371883,
+        "penalty": 0.055973645685236835,
+        "score": 3.2716008556884715
+      },
+      {
+        "fee": 123000,
+        "share": 0.5,
+        "option": null,
+        "start": 2122742,
+        "price": 1843000,
+        "confirmed": true,
+        "close": 1195539,
+        "open": 1193539,
+        "contingent": 0,
+        "gap": null,
+        "score": 3.3103752373596773
+      },
+      {
+        "fee": 204000,
+        "share": 0.5,
+        "option": 1667000,
+        "start": 2122742,
+        "price": 1843000,
+        "confirmed": true,
+        "close": 1114539,
+        "open": 1112539,
+        "contingent": 0,
+        "gap": null,
+        "score": 3.2014306219689166
+      },
+      {
+        "fee": 123000,
+        "share": 0.5,
+        "option": 1565000,
+        "trigger": "promotion",
+        "start": 2122742,
+        "price": 1843000,
+        "confirmed": true,
+        "close": 1195397,
+        "open": 1193397,
+        "contingent": 1565000,
+        "chance": 0.6121428107597554,
+        "gap": 371603,
+        "penalty": 0.055931501729229526,
+        "score": 3.214499995999864
+      },
+      {
+        "fee": 180000,
+        "share": 0,
+        "option": null,
+        "start": 2122742,
+        "price": 1843000,
+        "confirmed": true,
+        "close": 1195098,
+        "open": 1193098,
+        "contingent": 0,
+        "gap": null,
+        "score": 3.2487883894057745
+      },
+      {
+        "fee": 261000,
+        "share": 0,
+        "option": 1667000,
+        "start": 2122742,
+        "price": 1843000,
+        "confirmed": true,
+        "close": 1114098,
+        "open": 1112098,
+        "contingent": 0,
+        "gap": null,
+        "score": 3.0812282790052263
+      },
+      {
+        "fee": 180000,
+        "share": 0,
+        "option": 1565000,
+        "trigger": "promotion",
+        "start": 2122742,
+        "price": 1843000,
+        "confirmed": true,
+        "close": 1194956,
+        "open": 1192956,
+        "contingent": 1565000,
+        "chance": 0.6121428107597554,
+        "gap": 372044,
+        "penalty": 0.05599787845994103,
+        "score": 3.09749633584193
+      },
+      {
+        "fee": 67000,
+        "share": 1,
+        "option": null,
+        "start": 2107912,
+        "price": null,
+        "confirmed": true,
+        "close": 1194980,
+        "open": 1192980,
+        "contingent": 0,
+        "gap": null,
+        "score": 2.4968411985601495
+      },
+      {
+        "fee": 147000,
+        "share": 1,
+        "option": 1667000,
+        "start": 2107912,
+        "price": 1832000,
+        "confirmed": true,
+        "close": 1114980,
+        "open": 1112980,
+        "contingent": 0,
+        "gap": null,
+        "score": 2.4796204027749535
+      },
+      {
+        "fee": 67000,
+        "share": 1,
+        "option": 1565000,
+        "trigger": "promotion",
+        "start": 2107912,
+        "price": 1832000,
+        "confirmed": true,
+        "close": 1194838,
+        "open": 1192838,
+        "contingent": 1565000,
+        "chance": 0.6121428107597554,
+        "gap": 372162,
+        "penalty": 0.056015639127115546,
+        "score": 2.4876365266981795
+      },
+      {
+        "fee": 95000,
+        "share": 0.75,
+        "option": null,
+        "start": 2107912,
+        "price": 1832000,
+        "confirmed": true,
+        "close": 1195259,
+        "open": 1193259,
+        "contingent": 0,
+        "gap": null,
+        "score": 2.4666771484512404
+      },
+      {
+        "fee": 176000,
+        "share": 0.75,
+        "option": 1667000,
+        "start": 2107912,
+        "price": 1832000,
+        "confirmed": true,
+        "close": 1114259,
+        "open": 1112259,
+        "contingent": 0,
+        "gap": null,
+        "score": 2.4180007063663833
+      },
+      {
+        "fee": 95000,
+        "share": 0.75,
+        "option": 1565000,
+        "trigger": "promotion",
+        "start": 2107912,
+        "price": 1832000,
+        "confirmed": true,
+        "close": 1195117,
+        "open": 1193117,
+        "contingent": 1565000,
+        "chance": 0.6121428107597554,
+        "gap": 371883,
+        "penalty": 0.055973645685236835,
+        "score": 2.4301615255723537
+      },
+      {
+        "fee": 123000,
+        "share": 0.5,
+        "option": null,
+        "start": 2107912,
+        "price": 1832000,
+        "confirmed": true,
+        "close": 1195539,
+        "open": 1193539,
+        "contingent": 0,
+        "gap": null,
+        "score": 2.4365130983423313
+      },
+      {
+        "fee": 204000,
+        "share": 0.5,
+        "option": 1667000,
+        "start": 2107912,
+        "price": 1832000,
+        "confirmed": true,
+        "close": 1114539,
+        "open": 1112539,
+        "contingent": 0,
+        "gap": null,
+        "score": 2.3581877021480384
+      },
+      {
+        "fee": 123000,
+        "share": 0.5,
+        "option": 1565000,
+        "trigger": "promotion",
+        "start": 2107912,
+        "price": 1832000,
+        "confirmed": true,
+        "close": 1195397,
+        "open": 1193397,
+        "contingent": 1565000,
+        "chance": 0.6121428107597554,
+        "gap": 371603,
+        "penalty": 0.055931501729229526,
+        "score": 2.372686674960657
+      },
+      {
+        "fee": 180000,
+        "share": 0,
+        "option": null,
+        "start": 2107912,
+        "price": 1832000,
+        "confirmed": true,
+        "close": 1195098,
+        "open": 1193098,
+        "contingent": 0,
+        "gap": null,
+        "score": 2.3744929632868974
+      },
+      {
+        "fee": 261000,
+        "share": 0,
+        "option": 1667000,
+        "start": 2107912,
+        "price": 1832000,
+        "confirmed": true,
+        "close": 1114098,
+        "open": 1112098,
+        "contingent": 0,
+        "gap": null,
+        "score": 2.2359443290146865
+      },
+      {
+        "fee": 180000,
+        "share": 0,
+        "option": 1565000,
+        "trigger": "promotion",
+        "start": 2107912,
+        "price": 1832000,
+        "confirmed": true,
+        "close": 1194956,
+        "open": 1192956,
+        "contingent": 1565000,
+        "chance": 0.6121428107597554,
+        "gap": 372044,
+        "penalty": 0.05599787845994103,
+        "score": 2.2549173833833933
+      }
+    ],
+    "days": [
+      {
+        "day": 1,
+        "cash": 1797172,
+        "count": 11,
+        "loan": null,
+        "sha": "9108f8592ea115dc4bd77fb4ce9e108e316fbbd29a045d16c817ce2aff07a549"
+      },
+      {
+        "day": 2,
+        "cash": 1570742,
+        "count": 11,
+        "loan": null,
+        "sha": "847383fca195df8f109c5aeea670b8e86f85be8ffa481fb40026dabce435b292"
+      },
+      {
+        "day": 3,
+        "cash": 2122742,
+        "count": 10,
+        "loan": null,
+        "sha": "1d2c17bc65e663d60d4fe42cb08a7a3670dca832d4df93171c2ca82421eedf14"
+      },
+      {
+        "day": 4,
+        "cash": 2040912,
+        "count": 11,
+        "loan": {
+          "owner": "c213",
+          "share": 1,
+          "fee": 67000,
+          "option": null
+        },
+        "sha": "3bc25d4f5ca0dc47f2b0b0486f53af95aeadc5fe193672046a5d3b9244efb5bf"
+      },
+      {
+        "day": 5,
+        "cash": 1620912,
+        "count": 12,
+        "loan": {
+          "owner": "c213",
+          "share": 1,
+          "fee": 67000,
+          "option": null
+        },
+        "sha": "29f08f14c792d10186c42e421460abe4674f0f7830929a0442c05333fec66a5e"
+      },
+      {
+        "day": 6,
+        "cash": 1620912,
+        "count": 12,
+        "loan": {
+          "owner": "c213",
+          "share": 1,
+          "fee": 67000,
+          "option": null
+        },
+        "sha": "2d97628ada863739df7bd1fd5457c5f6782009a5565b1a384d4d2f271f7e938e"
+      },
+      {
+        "day": 7,
+        "cash": 1433912,
+        "count": 13,
+        "loan": {
+          "owner": "c213",
+          "share": 1,
+          "fee": 67000,
+          "option": null
+        },
+        "sha": "e1b225a40e5336d7c8be1872fa0dfda79c97042d2d6d5a2c7b8a7066c2f8b9cb"
+      },
+      {
+        "day": 8,
+        "cash": 1414995,
+        "count": 13,
+        "loan": {
+          "owner": "c213",
+          "share": 1,
+          "fee": 67000,
+          "option": null
+        },
+        "sha": "a222c14a91f0b375d4fcf436b411a95e4a8a86140eba7102b08d851186dfdde9"
+      },
+      {
+        "day": 9,
+        "cash": 1406995,
+        "count": 13,
+        "loan": {
+          "owner": "c213",
+          "share": 1,
+          "fee": 67000,
+          "option": null
+        },
+        "sha": "760bc0577f1eeda4856e1740d0116b6efa525c482d6fd40df43e49fe3e3155a5"
+      },
+      {
+        "day": 10,
+        "cash": 1406995,
+        "count": 13,
+        "loan": {
+          "owner": "c213",
+          "share": 1,
+          "fee": 67000,
+          "option": null
+        },
+        "sha": "e18a3ed562b72c3ed39830e346a397b17942a2ab9dd3114d60fbbe37147c9a31"
+      },
+      {
+        "day": 11,
+        "cash": 1383748,
+        "count": 13,
+        "loan": {
+          "owner": "c213",
+          "share": 1,
+          "fee": 67000,
+          "option": null
+        },
+        "sha": "c3a049e2e0d11abdfd5ee2bd2fdd0a4b4f790f5d903a76576e76ccf145629434"
+      },
+      {
+        "day": 12,
+        "cash": 1383318,
+        "count": 13,
+        "loan": {
+          "owner": "c213",
+          "share": 1,
+          "fee": 67000,
+          "option": null
+        },
+        "sha": "81dbe901cea8d1e5d8373008f66fb7a744e80e5701d370b5ca364a68d2e6bf50"
+      },
+      {
+        "day": 13,
+        "cash": 1383318,
+        "count": 13,
+        "loan": {
+          "owner": "c213",
+          "share": 1,
+          "fee": 67000,
+          "option": null
+        },
+        "sha": "faacb90e08d759cfad0769a7634ef40738858613b58dff9307b8563bff226ae2"
+      },
+      {
+        "day": 14,
+        "cash": 1542641,
+        "count": 12,
+        "loan": {
+          "owner": "c213",
+          "share": 1,
+          "fee": 67000,
+          "option": null
+        },
+        "sha": "415bbdd2377f31ed9a2ee790e996beead5c53951d2b46c82dd4ea6d7a2174b3c"
+      },
+      {
+        "day": 15,
+        "cash": 1542641,
+        "count": 12,
+        "loan": {
+          "owner": "c213",
+          "share": 1,
+          "fee": 67000,
+          "option": null
+        },
+        "sha": "557370cee44ecb69fb213aaedaf950fa998c13c757919add75d2d92b8ff50863"
+      },
+      {
+        "day": 16,
+        "cash": 1542641,
+        "count": 12,
+        "loan": {
+          "owner": "c213",
+          "share": 1,
+          "fee": 67000,
+          "option": null
+        },
+        "sha": "8e8b0fcaade771e1ad0dc4161ee2d17cd6f47141c3c8c0d71911c68353d5894f"
+      },
+      {
+        "day": 17,
+        "cash": 1542641,
+        "count": 12,
+        "loan": {
+          "owner": "c213",
+          "share": 1,
+          "fee": 67000,
+          "option": null
+        },
+        "sha": "fd1bc2d390132e17055f7f071a6219405f463bba34da0d3a4364af91706617da"
+      }
+    ]
+  }
+}

@@ -93,7 +93,9 @@ test('BS3. N.E.C. kan de eerste saneringstermijn betalen, maar niet een geboekte
  const old=structuredClone([t,w.globe20.bills,w.private21]);
  const q=F.agree11(w,t);
  assert.equal(q.ok,false);
- assert.match(q.reason,/dag 1.*S3/);
+ // The bank also reserves the cost of replacing departing starters.
+ // The regular budget above and the cautious bank review are distinct.
+ assert.match(q.reason,/6 jul 2028.*491\.850/);
  assert.equal(F.agree11(w,t,true).ok,false);
  assert.deepEqual([t,w.globe20.bills,w.private21],old);
  // A financially manageable instalment remains permissible.

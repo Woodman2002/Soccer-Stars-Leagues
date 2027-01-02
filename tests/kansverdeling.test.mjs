@@ -21,8 +21,10 @@ test('xG telt de verdeling op het beginbord, ook na afronding en begrenzing',()=
  const {launch}=P,{release,vary}=E;
  try{
   E.release=()=>assert.fail('de schatter mag de hand niet trekken');
-  for(const power of [.035,.284,1]){
-   const aimed=Object.freeze({slot:0,power,angle:.05}),sigma=Object.freeze(E.spread(player));
+  // Buiten bereik, gemengd, rakelings mis en vrije baan. Ook de twee
+  // krachtgrenzen krijgen hun werkelijke kansmassa.
+  for(const [power,angle,n] of [[.035,.05,40],[.284,.05,40],[.284,.33,120],[1,.05,120],[1,.22,40]]){
+   const aimed=Object.freeze({slot:0,power,angle}),sigma=Object.freeze(E.spread(player));
    const samples=[],paths=new Set();
    E.vary=(a,p,spread,z,f)=>{
     assert.equal(a,aimed);assert.equal(p,player);assert.equal(spread,sigma);
@@ -39,16 +41,19 @@ test('xG telt de verdeling op het beginbord, ook na afronding en begrenzing',()=
     assert.ok(!paths.has(key));paths.add(key);
    };
    const value=Q.estimateChance(board,0,aimed,player,sigma);
-   assert.equal(samples.length,40);assert.equal(value.samples,samples.length);
+   assert.equal(samples.length,n);assert.equal(value.samples,n);
+   assert.equal(value.test23.at(-1),n);
    for(const axis of ['z','f']){
     const values=samples.map(v=>v[axis]).sort((a,b)=>a-b);
-    assert.equal(new Set(values).size,40);
-    assert.ok(values.every((v,i)=>v===-values[39-i]&&v!==0));
+    assert.equal(new Set(values).size,n);
+    assert.ok(values.every((v,i)=>v===-values[n-1-i]&&v!==0));
+    if(n===120)assert.deepEqual(samples.slice(0,40).map(v=>v[axis]).sort((a,b)=>a-b),
+     values.filter((_,i)=>i%3===1));
    }
    for(const z of [-1,1])for(const f of [-1,1])
-    assert.equal(samples.filter(v=>v.z*z>0&&v.f*f>0).length,10);
+    assert.equal(samples.filter(v=>v.z*z>0&&v.f*f>0).length,n/4);
    if(power===.035||power===1){
-    assert.equal(samples.filter(v=>v.shot.power===power).length,20);
+    assert.equal(samples.filter(v=>v.shot.power===power).length,n/2);
     assert.ok(paths.size<samples.length);
    }
    // Independent count with the live tick, including duplicate legal launches.
@@ -59,7 +64,7 @@ test('xG telt de verdeling op het beginbord, ook na afronding en begrenzing',()=
     for(let i=0;i<1200&&end===-2;i++)end=P.step(trial);
     assert.notEqual(end,-2);goals+=+(end===0);
    }
-   assert.equal(goals,value.goals);assert.equal(value.xg,goals*25);
+   assert.equal(goals,value.goals);assert.equal(value.xg,Math.round(goals*1000/n));
    assert.deepEqual(board,original);
   }
  }finally{P.launch=launch;E.vary=vary;E.release=release}

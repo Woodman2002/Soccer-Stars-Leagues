@@ -20,13 +20,17 @@ function confirmOrder(m,s,order=m.series.orders[s]){
  if(p.ready.every(Boolean))setupAttempt(m);
  return true;
 }
-function nextStriker12(m,s){
+function remainingTakers(m,s){
  const p=m.series;
  // A withdrawn player must not cause another to skip a turn.
  const taken=new Map();
  for(const a of p.attempts)if(a.side===s)taken.set(a.player,(taken.get(a.player)||0)+1);
  const count=i=>taken.get(playerAt(m,s*5+i).id)||0;
- return s*5+p.orders[s].reduce((best,i)=>count(i)<count(best)?i:best);
+ const previous=Math.min(...p.orders[s].map(count));
+ return {previous,slots:p.orders[s].filter(i=>count(i)===previous).map(i=>s*5+i)};
+}
+function nextStriker12(m,s){
+ return remainingTakers(m,s).slots[0];
 }
 // A penalty taker can start closer to the ball. Choose a short approach
 // when even a full straight strike cannot physically reach an empty goal.
@@ -131,7 +135,7 @@ function dive12(m){
 }
 function penaltyShot(m,a){
  const p=m.series;
- if(p.stage!=='aim'||!a||!Number.isFinite(a.angle)||!Number.isFinite(a.power)||a.power<.035||a.power>1)return false;
+ if(p.stage!=='aim'||!a||!Number.isFinite(a.angle)||!Number.isFinite(a.power)||a.power<modCoreExecution.minPower||a.power>1)return false;
  const player=playerAt(m,p.striker);
  launch(m.board,{slot:p.striker,angle:releaseAngle(player,a.angle),power:a.power},powerLimit(player));
  modCoreMatch.physical21(m,player,m.turn,modCorePlayers.kickCost12(a.power));
@@ -198,5 +202,5 @@ function automateSeries(m){
  if(p.stage==='result')nextAttempt(m);
 }
 
-return {aiKeeper,aiPenalty,nextStriker12,keeperWait21,suggested,automateSeries,beginSeries,confirmOrder,directions,keeperChoice,nextAttempt,penaltyShot,penaltyTick,playerAt,recordAttempt,revealTaker,setupAttempt};
+return {aiKeeper,aiPenalty,remainingTakers,nextStriker12,keeperWait21,suggested,automateSeries,beginSeries,confirmOrder,directions,keeperChoice,nextAttempt,penaltyShot,penaltyTick,playerAt,recordAttempt,revealTaker,setupAttempt};
 })();

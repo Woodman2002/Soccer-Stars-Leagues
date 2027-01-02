@@ -1,5 +1,6 @@
 """Eerste kennismaking, besluiten en clubkeuze in een offline Pages-ZIP."""
 from argparse import ArgumentParser
+from subprocess import check_output
 from pathlib import Path
 from shutil import which
 from tempfile import TemporaryDirectory
@@ -48,6 +49,7 @@ def exercise(p,shots):
     learn(p,'replace')
     expect(p.locator('#learnStage')).to_contain_text(player)
     expect(p.locator('#learnStage')).to_contain_text('Wissel gelukt')
+    expect(p.locator('#learnStage')).to_contain_text('Je hebt nog 1 wissel.')
     fit(p,shots,'gewisseld')
     learn(p,'2')
     expect(p.locator('#learnPay')).to_be_visible(timeout=45000)
@@ -76,6 +78,8 @@ def club(p,shots,club):
     tap(p,'previewClub')
     card=p.locator('#sheet .challengeBrief')
     expect(card).to_contain_text('Bestuur')
+    expect(card).to_contain_text('Licentiekosten · 6 jul · € 2.000')
+    expect(card).to_contain_text('t/m de loonronde op 8 jul')
     preview=card.text_content()
     fit(p,shots,'clubkeuze')
     tap(p,'newcareer')
@@ -96,14 +100,49 @@ def run(p,width,folder,shots):
     expect(p.locator('#learn')).not_to_be_visible()
     selected='c14' if width==320 else 'c2'
     club(p,shots,selected)
+    alert=p.locator('.turnMoney')
+    expect(alert).to_contain_text('Licentiekosten · 6 jul · € 2.000')
+    expect(alert).to_contain_text('t/m de loonronde op 8 jul')
+    expect(alert).not_to_contain_text('≈')
     if selected=='c14':
-        expect(p.locator('.turnDesk li').first).to_contain_text('te ontbreken bij de betaling')
+        expect(p.locator('.turnDesk li').first).to_contain_text('Kas nu onvoldoende')
+        expect(alert).not_to_contain_text('lijkt gedekt')
     else:
-        expect(p.locator('.turnMoney')).to_contain_text('lijkt gedekt')
-        expect(p.locator('.turnMoney')).to_contain_text('aan het eind van dit seizoen · ≈')
+        expect(alert).to_contain_text('lijkt gedekt')
     before=export(p,folder/'voor.gz')
     assert before['club']==selected and before['seed']==23901
+    value=check_output(['node','--input-type=module','-e',"""
+import {engine} from './tests/bundle.mjs';
+import {readFileSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
+const {world_licence:Q,world_finance:F}=await engine();
+const bytes=readFileSync(process.argv[1]);
+const {w}=JSON.parse(bytes[0]===31?gunzipSync(bytes):bytes);
+const q=Q.report11(w,w.teams[w.club]);
+const amount=w.club==='c2'?q.deficit:q.liquidity44.shortage;
+if(!(amount>0))throw Error('Controleer de onderliggende raming voor '+w.club);
+process.stdout.write(F.cash(amount));
+""",str(folder/'voor.gz')],text=True)
+    label='aan het eind van dit seizoen' if selected=='c2' else 'Zonder inschrijving verwacht de bank een tekort t/m de loonronde op 8 jul'
+    expect(alert).to_contain_text(label+' · '+value)
+    assert ' '.join(alert.inner_text().split()).count(' '.join(value.split()))==1
+    # Herinnering, eenmalige uitleg en concrete betaaldag zijn drie aparte keuzes.
+    warning=p.locator('.turnDesk').inner_text()
+    tap(p,'guideSkip')
+    expect(p.locator('.careerGuide')).to_have_count(0)
+    tap(p,'rulesworld')
+    expect(p.locator('#manual49 #helpBody')).not_to_be_visible()
+    p.locator('#backupNotice').uncheck()
+    tap(p,'close')
+    assert warning==p.locator('.turnDesk').inner_text()
+    tap(p,'tab:Menu')
+    tap(p,'guideAgain')
+    expect(p.locator('.careerGuide')).to_contain_text('1 van 5')
     tap(p,'tryGuide')
+    if width==390:
+        # The previous career left this independent lesson at the bench.
+        expect(p.locator('#learnOut')).to_be_visible()
+        learn(p,'0')
     exercise(p,shots)
     assert p.evaluate("localStorage.getItem('ssl.shot-measurement.v1')")=='[]'
     after=export(p,folder/'na.gz')
@@ -115,8 +154,20 @@ def run(p,width,folder,shots):
     expect(p.locator('#learnOut')).to_be_visible()
     learn(p,'skip')
     tap(p,'tab:Overzicht')
-    p.locator('.turnDesk [data-act="go15:Geld:Overzicht"]').tap()
+    p.locator('.turnMoney [data-act="go15:Geld:Overzicht"]').tap()
+    expect(p.locator('.moneyBrief')).to_have_count(0)
+    expect(p.locator('.vault31')).to_contain_text('Gereserveerd')
+    expect(p.locator('.payment49')).to_be_visible()
+    expect(p.locator('.payDate49')).to_have_text('6 jul')
+    expect(p.locator('.payLine49')).to_contain_text('Licentiekosten')
+    expect(p.locator('.payLine49')).to_contain_text('€ 2.000')
+    expect(p.locator('.payState49')).to_contain_text('Kas nu onvoldoende' if selected=='c14' else 'Gedekt uit kas')
+    fit(p,shots,'geld-nu')
+    p.locator('.payRoutes49 [data-act="go15:Geld:Prognose"]').tap()
+    expect(p.locator('#app')).to_contain_text('Zonder toekomstige kaartverkoop')
     expect(p.locator('.moneyBrief')).to_contain_text('Controleer de betaaldag' if selected=='c14' else 'tekort')
+    expect(p.locator('.moneyBrief')).to_contain_text('Licentiekosten · 6 jul · € 2.000')
+    expect(p.locator('.moneyBrief')).to_contain_text('t/m de loonronde op 8 jul')
     fit(p,shots,'geld')
     p.locator('.moneyBrief summary').tap()
     expect(p.locator('.moneyBrief dl')).to_contain_text('Spelerslonen')
@@ -137,6 +188,12 @@ def run(p,width,folder,shots):
     p.locator('.hero31 [data-act^="load:"]').first.tap()
     expect(p.locator('.turnDesk')).to_be_visible(timeout=45000)
     expect(p.locator('.careerGuide')).to_have_count(0)
+    assert warning==p.locator('.turnDesk').inner_text()
+    tap(p,'rulesworld')
+    expect(p.locator('#backupNotice')).not_to_be_checked()
+    p.locator('#backupNotice').check()
+    tap(p,'close')
+    assert before==export(p,folder/'hersteld.gz')
     print('Ongewijzigde carrière en meetreeks, werkelijke uitdaging, besluit, kas en vertrekreden',width)
 
 

@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
+import {voorLoonstap49} from './startloon49.mjs';
 const {world_career:C,world_abroad:B,world_market:M,world_deals:D,world_recruitment:R,world_finance:F,core_random:X}=await engine();
 const sample=C.createWorld('c0',23901);
 const club=(w,id)=>w.teams[id]||B.employer42(w,id);
@@ -11,12 +12,16 @@ const search=(w,day)=>{
  B.buyers42(w);
  R.recruitBetweenSeasons(w,X.random(X.hash([w.seed,w.year,day,'transfers'].join('/'))),true);
 };
-test('Beide AI-markten vinden spelers aan weerszijden van de grens na opening van de laatste zes maanden',()=>{
- const first=structuredClone(sample);
+const allRoutes=['acht-acht','acht-extern','extern-acht','extern-extern'];
+function opening(start){
+ const first=structuredClone(start);
  search(first,85);
  assert.equal(first.preBids42?.length||0,0);
- const w=structuredClone(sample);
+ const w=structuredClone(start);
  search(w,86);
+ return w;
+}
+function checkedRoutes(w){
  const pairs=new Set(),routes=new Set();
  for(const x of w.preBids42){
   const s=club(w,x.from),t=club(w,x.to),p=registered(s,x.id);
@@ -35,7 +40,53 @@ test('Beide AI-markten vinden spelers aan weerszijden van de grens na opening va
   // No second bid can be produced for the same pair while awaiting an answer.
   assert.equal(R.preCandidate42(w,t,s,p,null,null),undefined);
  }
- assert.deepEqual([...routes].sort(),['acht-acht','acht-extern','extern-acht','extern-extern']);
+ return [...routes].sort();
+}
+test('Beide AI-markten vinden spelers aan weerszijden van de grens na opening van de laatste zes maanden',()=>{
+ // Keep the four submitted routes on the opening date for the original
+ // player pool, and independently for a current career.
+ assert.deepEqual(checkedRoutes(opening(voorLoonstap49('c0'))),allRoutes);
+ assert.deepEqual(checkedRoutes(opening(C.createWorld('c0',123))),allRoutes);
+});
+test('Actuele 23901 · een beter aanbod na afloop kan een mogelijk voorcontract verdringen',()=>{
+ // Observe both proposals without changing their order, scores or replies.
+ const early=new Map(),late=new Map();
+ function record(fn,out){
+  return function(...args){
+   const x=fn.apply(this,args);
+   const [,buyer,seller,p]=args;
+   if(args[0].day===86&&buyer.outside42&&seller?.outside42&&x?.fit>0)out.set(buyer.id+'/'+p.id,x.fit);
+   return x;
+  };
+ }
+ const candidate=R.preCandidate42,expiry=B.expiryCandidate42;
+ let w;
+ try{
+  R.preCandidate42=record(candidate,early);
+  B.expiryCandidate42=record(expiry,late);
+  w=opening(sample);
+ }finally{
+  R.preCandidate42=candidate;
+  B.expiryCandidate42=expiry;
+ }
+ const routes=new Set(checkedRoutes(w));
+ for(const key of allRoutes.slice(0,3))assert.ok(routes.has(key),key);
+ const alternatives=w.expiring42.filter(o=>early.has(o.to+'/'+o.id));
+ assert.ok(alternatives.length);
+ for(const o of alternatives){
+  const key=o.to+'/'+o.id;
+  assert.ok(late.get(key)>early.get(key),key);
+  assert.ok(!w.preBids42.some(b=>b.to===o.to&&b.id===o.id));
+ }
+ // Search contacts rotate daily. Keep identical squads and resources for
+ // every date. Only the external desks are needed for this additional route.
+ for(let day=87;day<=92;day++){
+  const other=structuredClone(sample);
+  other.day=day;
+  B.buyers42(other);
+  for(const key of checkedRoutes(other))routes.add(key);
+ }
+ assert.deepEqual([...routes].sort(),allRoutes);
 });
 function portugal(){
  const w=structuredClone(sample);w.day=86;

@@ -103,3 +103,32 @@ test('Bankplanning · actuele beginselectie met acht profs telt de eerste twee u
  assert.equal(second.depth.available,6);
  assert.ok(second.coverPlan.immediate>first.coverPlan.immediate&&second.coverPlan.immediate>=1);
 });
+
+test('Bankplanning · vijf om te spelen en ruimte voor twee wissels in beide ramingen',()=>{
+ const w=C.createWorld(null,23901);
+ let extra=0;
+ for(const t of Object.values(w.teams)){
+  const d=R.depth12(w,t),later=R.opening14(w,t,d);
+  assert.ok(d.target>=7&&later.target>=7,t.name);
+  assert.ok(later.gap>=7-later.expected,t.name);
+  const a=R.exposure14(w,t,d);
+  assert.ok(a.gap>=7-a.expected,t.name);
+  if(d.target>7)extra++;
+  const current={...t,roster:t.roster.slice(0,6)};
+  const six=R.depth12(w,current);
+  assert.ok(six.pressure>=1&&six.thin,t.name);
+  assert.equal(current.roster.length,6);
+ }
+ assert.ok(extra>0);
+});
+test('Bankplanning · een wissel tekort is geen reden voor uitsluiting of een gratis contract',()=>{
+ for(const size of [4,5,6,7,9]){
+  const {w,t}=squad(size);
+  const before=JSON.stringify(t),current=R.registration43(w,t,0);
+  assert.equal(current.missing,Math.max(0,5-size));
+  assert.equal(current.bench.length,Math.max(0,size-5));
+  const plan=R.depth12(w,t);
+  assert.ok(plan.target>=7);
+  assert.equal(JSON.stringify(t),before);
+ }
+});

@@ -29,10 +29,25 @@ function pack21(m){
   return [header,board.map(b=>[b.x,b.y,b.vx,b.vy,b.r,b.m,b.restartSeed??null,b.returns||0,+!!b.off21])];
  });
 }
+// Menus can check a recording without unpacking every position in it.
+// Partly damaged legacy recordings may still contain usable turns.
+function savedTurn49(entry){
+ if(!Array.isArray(entry)||!entry[0]||typeof entry[0]!=='object')return false;
+ const raw=entry[1];
+ if(!Array.isArray(raw)||raw.length!==11)return false;
+ for(let i=0;i<11;i++){
+  const b=raw[i];
+  if(!Array.isArray(b)||b.length<6)return false;
+  for(let k=0;k<6;k++)if(!Number.isFinite(b[k]))return false;
+ }
+ return true;
+}
+const hasFilm49=f=>Array.isArray(f.film21)&&f.film21.some(savedTurn49);
 function load21(f){
  const shots20=[],penReplays21=[];
- for(const [h,raw] of f.film21){
-  if(!Array.isArray(raw)||raw.length!==11)continue;
+ for(const entry of Array.isArray(f.film21)?f.film21:[]){
+  if(!savedTurn49(entry))continue;
+  const [h,raw]=entry;
   const board=raw.map(([x,y,vx,vy,r,m,seed,returns,off],i)=>({x,y,vx,vy,r,m,slot:i<10?i%5:i,side:i<10?Math.floor(i/5):-1,...(seed!=null?{restartSeed:seed}:{}),...(returns?{returns}:{}),...(off?{off21:true}:{})}));
   (h.goalie==null?shots20:penReplays21).push({...h,board});
  }
@@ -84,5 +99,5 @@ function replayFrames(record,contacts=null){
  throw Error('Onvolledige schotherhaling');
 }
 
-return {digest23,mark23,pack21,load21,recordShot,replayFrames};
+return {digest23,mark23,pack21,load21,recordShot,replayFrames,hasFilm49};
 })();

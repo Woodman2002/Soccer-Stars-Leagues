@@ -1,0 +1,316 @@
+/* Shared visual language of the club's recruitment department. */
+#app :is(.market346,.observe346,.academy346,.searchHub49,.links346,.reports346,.prospects346){
+ --edge346:color-mix(in srgb,var(--ssl-accent) 28%,var(--ssl-line));
+ --aura346:color-mix(in srgb,var(--ssl-accent) 9%,transparent);
+ --face346:2.55rem;--measure346:3.72rem;
+ min-width:0;font-family:var(--ssl-font);font-variant-numeric:tabular-nums;
+}
+#app :is(.profile346,.prospect346,.discover346,.info346,.links346,.meter346){min-width:0;overflow-wrap:anywhere}
+#app .face346{display:block;width:var(--face346,2.4rem);max-width:100%;flex:none;align-self:center}
+#app .face346 .portrait49{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#fff,#a9bdcd 38%,#364b60 64%,#edf6ff 90%);box-shadow:0 2px 6px #0005}
+#app .face346 .portrait49 svg{display:block;margin:0;width:92%;height:92%;border-radius:50%;background:linear-gradient(124deg,var(--kit) 48%,var(--trim) 49%);box-shadow:inset 0 0 0 2px #122032}
+#app .face346 .junior346{width:100%;margin:0;fill:var(--kit);stroke:#f6fafdd0;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
+#app .face346 .junior346 path:nth-child(2){fill:var(--trim);stroke:none}
+#app .face346 .junior346 path:last-child{stroke:var(--trim);fill:none}
+#app .profile346{display:grid;gap:.12rem;text-align:left;align-content:center}
+#app :is(.profile346,.findBio49) img.flag{margin:0 .25em 0 0;vertical-align:-.03em;width:1.2em;height:.85em;object-fit:contain}
+#app .links346{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.6rem),1fr));gap:.42rem;margin:.72rem 0}
+#app .links346 button.link346{display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.45rem .26rem;width:100%;min-height:44px;background:var(--ssl-card);color:#eaf3ff;border:var(--ssl-border);border-radius:10px;font:700 1rem/1.1 var(--ssl-title)}
+#app .links346 button.link346 svg{color:var(--ssl-accent);width:1.07rem;height:1.07rem;flex:none}
+#app :is(.links346,.market346,.observe346,.academy346,.reports346) :is(button,summary):focus-visible,
+#app .market346 .codes346 label:focus-within{outline:2px solid var(--ssl-focus);outline-offset:-2px}
+/* Transfer market toolbar. The period is the game's actual window. */
+body:not(.match) #app .pages15 .panel.market346:not(.accent){margin:0;padding:0;box-shadow:none;background:none;border:0}
+#app .market346 .clock31{margin:0 0 .4rem;border:1px solid var(--edge346);border-radius:11px;background:linear-gradient(104deg,var(--aura346),transparent 90%),var(--ssl-panel)}
+#app .market346 .clock31>summary{padding:.32rem .62rem;color:#deebf8;line-height:1.23;font:500 1rem/1.18 var(--ssl-title);gap:.18rem .6rem}
+#app .market346 .clock31>summary :is(b,span){align-items:center}
+#app .market346 .clock31>summary>b,#app .market346 .clock31>summary>span{display:flex;align-items:center;gap:.36rem;margin-left:0;max-width:100%}
+#app .market346 .clock31>summary svg{color:var(--ssl-accent);width:1.13rem;height:1.13rem;flex:none}
+#app .market346 .clock31>summary .cashSum49{color:var(--ssl-good);font:700 .94rem/1.24 var(--ssl-font)}
+#app .market346 .clock31>summary .negative346 .cashSum49{color:var(--ssl-bad)}
+#app .market346 .clock31>summary>span::after{flex:none;margin:0 .1rem .15rem 0}
+#app .market346 .clock31[open]{padding-bottom:.55rem}
+#app .market346 .clock31>:not(summary){margin-inline:.55rem}
+#app .market346 .deal-quick{display:flex;gap:.25rem;margin:0 0 .55rem}
+#app .market346 .deal-quick button{padding:.24rem .46rem;min-width:40px;line-height:1.12;border-radius:10px;color:#e4edf7;background:var(--ssl-card);border:var(--ssl-border);font:700 1rem/1.16 var(--ssl-title)}
+#app .market346 .deal-quick button.active{background:var(--ssl-accent);color:var(--ssl-ink);border-color:var(--ssl-accent)}
+#app .market346 .marketFind49{gap:.4rem}
+#app .market346 .marketTools8 .marketToggle8{background:var(--ssl-card);border:var(--ssl-border);border-radius:10px;font:700 1rem/1.2 var(--ssl-title)}
+#app .market346 .marketTools8 .marketToggle8[aria-expanded=true]{border-color:var(--ssl-accent);color:var(--ssl-accent)}
+#app .market346 .market-summary{margin:0;gap:.24rem .52rem}
+#app .market346 .market-summary :is(.viewMarket,.sort31){font:700 .96rem/1.2 var(--ssl-title);color:#e3effb}
+#app .market346 .market-summary :is(.viewMarket,.sort31) svg{color:var(--ssl-accent);flex:none}
+#app .market346 .market-summary small{font:600 .85rem/1.25 var(--ssl-font);letter-spacing:-.025em}
+#app .market346 #more-filters{margin:.5rem 0;border:1px solid var(--edge346);border-radius:11px;background:var(--ssl-card);padding:.55rem}
+#app .market346 .codes346{
+ display:grid;grid-template-columns:minmax(0,1fr) repeat(2,var(--measure346)) 44px;
+ align-items:center;color:#ddedff;padding-left:.57rem;min-height:44px;
+ border:var(--ssl-border);border-radius:11px 11px 0 0;background:linear-gradient(120deg,var(--aura346),transparent),#102539;
+ font:700 1rem/1.18 var(--ssl-title);overflow-wrap:anywhere;
+}
+#app .market346 .codes346 label{position:relative;display:flex;align-items:center;justify-content:center;gap:.08rem;min-width:0;min-height:44px;font:inherit;color:var(--ssl-accent);margin:0;cursor:pointer}
+#app .market346 .codes346 select{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+#app .market346 .codes346 label svg{width:.75rem;height:.85rem;transform:rotate(90deg);stroke-width:2.8;flex:none}
+#app .market346 .codes346>svg{width:1rem;height:1rem;justify-self:center}
+#app .market346 .list{display:block;margin:0;padding:0}
+#app .market346 .prospect346{position:relative;margin:0;background:var(--ssl-panel);border:var(--ssl-border);border-top:0}
+#app .market346 .prospect346:last-of-type{border-radius:0 0 11px 11px}
+#app .market346 .prospect346:is(:hover,:focus-within){background:#102c40}
+#app .market346 .prospect346 .offer16{
+ display:block;color:#f7fbff;width:calc(100% - 44px);min-height:58px;font:500 .84rem/1.27 var(--ssl-font);
+ background:none;padding:.46rem 0 .46rem .44rem;border:0;border-radius:8px;margin:0;
+}
+#app .market346 .prospect346 .offerhead16.marketName49{
+ display:flex;flex-wrap:wrap;gap:.42rem;align-items:center;
+}
+#app .market346 .marketName49 .findName49 strong{font:700 1.08rem/1.12 var(--ssl-title);letter-spacing:.01em;color:white;text-wrap:pretty}
+#app .market346 .marketName49 .findBio49{font:500 .925rem/1.18 var(--ssl-title);color:#c7d9ec}
+#app .market346 .numbers346{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;max-width:100%}
+#app .market346 .num346{display:flex;align-items:center;justify-content:center;flex:auto;min-width:var(--measure346);color:#f6faff;font:700 1.04rem/1.14 var(--ssl-title);text-align:center;letter-spacing:0}
+#app :is(.market346,.searchHub49,.hub29) b.grade346{
+ display:block;min-width:0;max-width:100%;padding:.17rem .31rem;line-height:1.16;text-align:center;letter-spacing:0;
+ font:700 1.04rem/1.18 var(--ssl-title);color:var(--ssl-rating-ink);background:var(--ssl-rating);border-radius:.38rem;
+}
+#app .market346 .prospect346 .star346{
+ position:absolute;right:0;top:.28rem;display:grid;place-items:center;min-height:44px;height:44px;width:44px;
+ margin:0;padding:0;background:none;border:0;box-shadow:none;color:#b8cce1;
+}
+#app .market346 .star346 svg{width:1.35rem;height:1.35rem;fill:none;stroke-width:1.8}
+#app .market346 .star346[aria-pressed=true] svg{color:#ffd75a;fill:currentColor}
+#app .market346 .marketPrice49{gap:.18rem .6rem;margin-top:.32rem;padding-top:0;border:0;color:#e7f2ff;font-size:.81rem}
+#app .market346 .marketPrice49 small{font-size:.8rem;color:var(--ssl-muted)}
+#app .market346 .tags16:not(:empty){margin-top:.34rem;gap:.25rem}
+#app .market346 .prospect346 .tags16 em{font-size:.77rem;line-height:1.3}
+#app .market346 .full346{border:var(--ssl-border);border-radius:12px;margin-bottom:.54rem}
+#app .market346 .full346 .marketName49>b.grade346:before{font:500 .8rem/1.1 var(--ssl-title);color:inherit}
+#app .market346 .full346 .marketPrice49{padding-top:.48rem;border-top:1px solid #ffffff24}
+#app .market346 .full346 .abilities16{font-variant-numeric:tabular-nums}
+@container market-search (max-width:22rem){
+ #app .market346 .prospect346,#app .market346 .codes346{--face346:2rem;--measure346:3.12rem}
+ #app .market346 .prospect346 .offer16{padding-left:.24rem}
+ #app .market346 .prospect346 .offerhead16.marketName49{gap:.28rem}
+ #app .market346 .deal-quick button{font-size:.935rem;padding-inline:.18rem}
+ #app .market346 .market-summary small{font:500 1rem/1.15 var(--ssl-title)}
+ #app .market346 .marketName49 .findName49 strong{font-size:1rem}
+ #app .market346 .clock31>summary{font-size:.9rem;gap:.15rem .3rem;padding-inline:.4rem}
+ #app .market346 .clock31>summary>b,#app .market346 .clock31>summary>span{gap:.25rem}
+ #app .market346 .clock31>summary .cashSum49{font-size:.84rem}
+ #app .market346 .codes346 label{font-size:.9rem}
+ #app .market346 .codes346 label svg{width:.63rem}
+}
+/* Give ranges their natural width. In enlarged type both columns drop
+   below the name together instead of splitting a number. */
+#app .market346 .prospect346 .profile346{flex:1 1 4.9rem}
+#app .market346 .numbers346,#app .market346 .marketName49>b.grade346{margin-inline-start:auto}
+#app .market346 .num346>*{flex:none;min-width:max-content;white-space:nowrap}
+#app .market346 .codes346 label{flex-wrap:wrap}
+@container market-search (min-width:32rem){
+ #app .market346 .prospect346,#app .market346 .codes346{--measure346:min(10rem,16cqw)}
+}
+@container market-search (width < 17em){
+ #app .market346 .codes346{grid-template-columns:repeat(2,minmax(0,1fr));padding-left:0}
+ #app .market346 .codes346>span,#app .market346 .codes346>svg{display:none}
+}
+/* Real campus intake, facilities and trips. */
+#app :is(.academy346,.reports346,.prospects346){container:network346 / inline-size;text-align:left;overflow-wrap:anywhere}
+#app :is(.academy346,.reports346,.searchHub49){margin-top:0;padding-top:0}
+#app .meters346{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.42rem;margin:.5rem 0 .58rem}
+#app .meter346{
+ min-width:0;position:relative;display:grid;justify-items:center;align-content:center;
+ grid-template-rows:auto 1fr auto auto;gap:.22rem;padding:.45rem .28rem;
+ color:var(--ssl-muted);background:var(--ssl-card);border:var(--ssl-border);border-radius:11px;
+ font:500 .97rem/1.1 var(--ssl-title);text-align:center;overflow-wrap:anywhere;
+}
+#app .meter346>svg,#app .meter346>.art346{margin:0;width:1.55rem;height:1.55rem;color:var(--ssl-accent)}
+#app .meter346>.art346{mask-image:radial-gradient(closest-side,black 63%,transparent 100%);transform:scale(1.7)}
+#app .meter346>b{font:700 1.16rem/1.13 var(--ssl-title);color:#fff;max-width:100%;margin:0}
+#app .meter346>span{max-width:100%}
+#app .meter346:last-child:not(:has(.meterBar346))>b{color:var(--ssl-good);grid-row:3/5;align-self:center}
+#app .meterBar346{display:block;width:90%;height:5px;border-radius:4px;background:#30465a;margin:.16rem 0 0}
+#app .meterBar346>i{display:block;height:100%;background:var(--ssl-good);border-radius:inherit}
+#app .academy346{display:flex;flex-direction:column}
+#app .academy346 .academyHero346{
+ isolation:isolate;position:relative;overflow:hidden;padding:.66rem .8rem;
+ min-height:6.25rem;display:grid;align-content:center;gap:.3rem;
+ background:#081d2e;border:1px solid var(--edge346);border-radius:13px;
+}
+#app .academyHero346::before{
+ content:"";position:absolute;inset:0;z-index:-1;background:
+ linear-gradient(90deg,rgba(0,10,20,.96) 1%,rgba(0,12,22,.86) 44%,rgba(1,13,22,.05) 98%),
+ url(jeugd.webp) right 36%/cover no-repeat;
+}
+#app .academyHero346::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,var(--aura346),transparent 70%);border-inline-start:4px solid var(--ssl-accent)}
+#app .academyHero346 h2{
+ display:flex;align-items:center;gap:.45rem;margin:0;padding:0;border:0;
+ color:white;font:700 1.38rem/1.1 var(--ssl-title);text-shadow:0 2px 6px #000;
+}
+#app .academyHero346 h2 svg{color:var(--ssl-accent);height:1.65rem;width:1.65rem}
+#app .academyHero346 p,#app .academyHero346>span{width:min(75%,26rem);margin:0;color:#e5f4fe;text-shadow:0 1px 5px #000;font:500 .955rem/1.21 var(--ssl-title)}
+#app .academyHero346>span{color:var(--ssl-accent)}
+#app .school346 .support35{margin-top:0;align-items:center;grid-template-columns:minmax(0,1fr) auto;gap:.16rem .6rem;border-color:var(--edge346);background:linear-gradient(120deg,var(--aura346),transparent),var(--ssl-panel)}
+#app .school346 .support35 strong{font:700 1.14rem/1.13 var(--ssl-title)}
+#app .school346 .support35 small{font:500 .92rem/1.23 var(--ssl-title);grid-column:1}
+#app .school346 .support35 footer{grid-column:2;grid-row:1/3}
+#app .school346 .support35 button{font:700 1rem/1.14 var(--ssl-title);color:var(--ssl-ink);background:var(--ssl-accent);border:0}
+#app :is(.academy346,.reports346) details.fold29,#app .reports346 details.advicePast21{border:var(--ssl-border);border-radius:10px;background:var(--ssl-card);margin:.42rem 0;padding-inline:.7rem}
+#app :is(.academy346,.reports346) details.fold29>summary,#app .reports346 details.advicePast21>summary{
+ min-height:44px;padding:.65rem 0;font:600 1.04rem/1.2 var(--ssl-title);color:#eaf4ff;
+}
+#app :is(.academy346,.reports346) details.fold29>summary::marker{color:var(--ssl-accent)}
+#app :is(.academy346,.reports346) :is(h3,.reports346>h2){margin:.78rem 0 .48rem;padding:0;color:#fff;font:700 1.2rem/1.1 var(--ssl-title)}
+#app .reports346>h3{font-size:1.04rem;color:var(--ssl-accent)}
+#app .reports346 .orders346{display:flex;flex-wrap:wrap;gap:.45rem;margin:.56rem 0}
+#app .reports346 .orders346>button{
+ display:flex;justify-content:center;align-items:center;flex:1 1 auto;min-height:44px;
+ gap:.37rem;padding:.48rem .3rem;margin:0;font:700 .99rem/1.15 var(--ssl-title);border-radius:10px;
+}
+#app .reports346 .orders346 button svg{width:1.11rem;height:1.11rem;flex:none}
+#app .reports346 .orders346 .primary{background:#53eaca;color:#002825}
+#app .reports346 .ongoing49>summary{display:flex;gap:.45rem;align-items:center}
+#app .reports346 .ongoing49>summary::before{content:"";width:.44rem;height:.44rem;transform:rotate(45deg);border:solid var(--ssl-accent);border-width:2px 2px 0 0;flex:none}
+#app .reports346 .ongoing49[open]>summary::before{transform:rotate(135deg)}
+#app .reports346 .journey346{display:flex;align-items:baseline;justify-content:space-between;gap:.25rem .4rem;flex-wrap:wrap;flex:1;min-width:0}
+#app .reports346 .journey346 :is(b,span){min-width:0;text-align:left;white-space:normal;overflow-wrap:anywhere}
+#app .reports346 .journey346 b{font:700 1.1rem/1.14 var(--ssl-title);color:white}
+#app .reports346 .journey346 span{font:500 .96rem/1.12 var(--ssl-title);color:var(--ssl-muted)}
+#app .reports346 .journey346 .meterBar346{width:100%}
+#app .hub29 button.discover346{
+ display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-start;column-gap:.43rem;row-gap:.3rem;
+ min-height:56px;width:100%;max-width:100%;margin:0;padding:.58rem .49rem;text-align:left;
+ border:var(--ssl-border);background:var(--ssl-panel);border-radius:10px;box-shadow:none;
+ color:white;font:500 .94rem/1.16 var(--ssl-title);overflow-wrap:anywhere;white-space:normal
+}
+#app .hub29 .discover346:has(+.discover346){border-bottom-left-radius:0;border-bottom-right-radius:0}
+#app .hub29 .discover346+.discover346{border-top:0;border-top-left-radius:0;border-top-right-radius:0}
+#app .hub29 .discover346:hover{background:#173047}
+#app .hub29 .discover346 .face346{width:2.28rem;flex:none}
+#app .discover346 .profile346{flex:1 1 5.38rem}
+#app .discover346 .profile346>b{font:700 1.075rem/1.12 var(--ssl-title);color:white}
+#app .discover346 .profile346>span{font:500 .94rem/1.2 var(--ssl-title);color:#c6d6e5}
+#app .discover346 .saved346 svg{color:#ffd75a;width:.95em;height:.95em;fill:currentColor;vertical-align:-.05em;margin-right:.16rem}
+#app .discover346 .notes346{flex:1 1 100%;min-width:0;color:#c5d6e7;font:500 .92rem/1.17 var(--ssl-title)}
+#app .hub29 .discover346 .marks346{flex:0 0 auto;margin-left:auto;display:flex;flex-wrap:wrap;align-items:stretch;gap:.6rem;max-width:100%;text-align:center}
+#app .discover346 .marks346>span{display:grid;justify-items:center;align-items:center;gap:.24rem;color:#c9d8e8;min-width:0;font:500 .82rem/1.16 var(--ssl-title)}
+#app .discover346 .marks346>span b{font:700 1.06rem/1.16 var(--ssl-title);white-space:nowrap}
+#app .discover346 .marks346>span:last-child b{color:#90eddb}
+#app .discover346 .judgment49{padding:.32rem .46rem;margin:.32rem 0 0;gap:.12rem .45rem}
+#app .discover346 .judgment49 span{display:flex;align-items:baseline;flex-wrap:wrap;gap:.13rem .28rem}
+#app .discover346 .judgment49 b{font:700 1rem/1.12 var(--ssl-title)}
+#sheet .juniorProfile346{container:dossier344 / inline-size}
+@container network346 (max-width:21rem){
+ #app .hub29 .discover346 .face346{width:1.95rem}
+ #app .hub29 button.discover346{padding:.45rem .35rem;column-gap:.32rem}
+ #app .hub29 .discover346 .marks346{gap:.43rem}
+ #app .academyHero346 p,#app .academyHero346>span{width:85%}
+ #app .reports346 .orders346>button{font-size:.94rem}
+}
+@container network346 (max-width:32rem){
+ #app .academy346 .talents346:has(.discover346){order:1}
+ #app .academy346 .school346{order:2}
+ #app .academy346 .school346 .support35{margin-top:.55rem}
+ #app .academy346 .talents346 h3{margin-top:.14rem}
+}
+@container network346 (width < 17em){
+ #app .school346 .support35{grid-template-columns:1fr}
+ #app .school346 .support35 footer{grid-column:1;grid-row:auto}
+}
+@media (max-height:680px){
+ #app .academy346 .talents346:has(.discover346){order:1}
+ #app .academy346:has(.talents346 .discover346) .meters346{order:2}
+ #app .academy346:has(.talents346 .discover346) .school346{order:3}
+ #app .academy346 .talents346 h3{margin-top:.45rem}
+}
+#app .pages15 .searchList49 button.findRow49{
+ grid-template-columns:var(--face346) minmax(0,1fr) max-content;gap:.21rem .48rem;
+ padding:.68rem .6rem;background:var(--ssl-card);border:var(--ssl-border);border-radius:12px;
+}
+#app .pages15 .searchList49 .face346{grid-column:1;grid-row:1/3}
+#app .findRow49>strong{grid-column:3;font:700 1.14rem/1.16 var(--ssl-title)}
+#app .findRow49 .findName49 b{font:700 1.09rem/1.15 var(--ssl-title);letter-spacing:normal}
+#app .findRow49 .findBio49,#app .findInfo49,#app .findTerms49{font:500 .96rem/1.18 var(--ssl-title);color:#c6daed}
+#app .findInfo49{margin-top:.22rem;padding-top:.45rem}
+#app .findInfo49 b{font:700 1rem/1.18 var(--ssl-title)}
+#app .quickFind49 .sendScout49{background:#53eaca;color:#062620}
+@container scout-search (width < 21rem){
+ #app .pages15 .searchList49 button.findRow49{--face346:2.09rem;gap:.28rem .4rem}
+ #app .findRow49>strong{min-width:3.72rem}
+}
+@container scout-search (width < 17em){
+ #app .pages15 .searchList49 button.findRow49{grid-template-columns:var(--face346) minmax(0,1fr)}
+ #app .findRow49>strong{grid-column:1/-1;grid-row:auto}
+}
+@container network346 (width < 17em){
+ #app .meters346{grid-template-columns:1fr}
+}
+@container scout-search (width < 17em){
+ #app .meters346{grid-template-columns:1fr}
+}
+/* A cost and its unit stay together when the label needs a second row. */
+#app :is(.academy346,.reports346) .stat29,
+#sheet .juniorProfile346 .stat29{display:flex;flex-wrap:wrap;align-items:baseline;gap:.24em .65em}
+#app :is(.academy346,.reports346) .stat29>span,
+#sheet .juniorProfile346 .stat29>span{flex:1 1 8em;min-width:0}
+#app :is(.academy346,.reports346) .stat29>b,
+#sheet .juniorProfile346 .stat29>b{max-width:100%;margin-left:auto;flex:none;white-space:normal;overflow-wrap:normal}
+/* One step indicator across the transfer and foreign offer sheets.
+   Use the same buttons when revisiting a step, even with text enlarged. */
+#sheet .bidPages49 .bidBack49 button[data-bid-step]{
+ font:700 1rem/1.18 var(--ssl-title);gap:.33rem
+}
+#sheet .bidPages49 .bidSteps49{
+ gap:.2rem;padding:.19rem;background:#061321;border:var(--ssl-border);border-radius:11px
+}
+#sheet .bidPages49 .bidSteps49 button[data-bid-step]{
+ flex:1 0 auto;min-width:44px;max-width:100%;margin:0;padding:.24rem .26rem;
+ font:700 1rem/1.12 var(--ssl-title);color:#c6d9eb;overflow-wrap:anywhere;white-space:normal;
+}
+#sheet .bidPages49 .bidSteps49 button[data-bid-step] small{
+ font:600 .78rem/1.18 var(--ssl-font);color:inherit
+}
+#sheet .bidPages49 .bidSteps49 button[aria-pressed=true]{
+ color:#002825;background:#65f0cd;box-shadow:none
+}
+#sheet .bidPages49 [data-bid-page]>h3{
+ margin:.75rem 0;font:700 1.25rem/1.14 var(--ssl-title);letter-spacing:normal;color:white
+}
+#sheet .bidPages49 [data-bid-page="contract"]>details>summary{
+ min-height:44px;padding:.65rem 0;line-height:1.25;color:#caf4ee
+}
+#sheet .bidPages49 [data-bid-page] button.primary.bidGo49{
+ font:700 1.075rem/1.2 var(--ssl-title)
+}
+/* Rental deadlines stay visible. Keep full terms close without burying loans. */
+#app .leasePeriod346{
+ padding:0;background:var(--ssl-card);border:var(--ssl-border);border-radius:.68rem
+}
+#app .leasePeriod346>summary{
+ display:flex;align-items:center;min-height:44px;gap:.5rem;
+ padding:.45rem .6rem;color:#f5fbff;font:600 1.04rem/1.16 var(--ssl-title)
+}
+#app .leasePeriod346>summary svg,#app .leaseLinks346 svg{width:1.06rem;height:1.06rem;flex:none}
+#app .leasePeriod346>summary svg{color:var(--ssl-accent)}
+#app .leasePeriod346 .marketClock14{border:0;background:transparent;margin:0;padding:.1rem .75rem .65rem}
+#app .leaseLinks346{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.35rem),1fr));gap:.42rem;margin:.75rem 0}
+#app .leaseLinks346 button{
+ display:flex;align-items:center;justify-content:center;gap:.38rem;min-height:44px;margin:0;
+ padding:.4rem .3rem;border-radius:.6rem;font:700 1rem/1.16 var(--ssl-title)
+}
+#app .leaseLinks346 button:last-child{grid-column:1/-1}
+#app .leaseLinks346 button:not(.primary){border:var(--ssl-border);color:#f8fbff;background:var(--ssl-card)}
+#app .leaseLinks346 button:not(.primary) svg{color:var(--ssl-accent)}
+#sheet .sheetbody .hub29 .tripPlan49{background:var(--ssl-card);border:var(--ssl-border);gap:.4rem}
+#sheet .sheetbody .hub29 .tripPlan49>div{font:500 .98rem/1.15 var(--ssl-title);gap:.26rem}
+#sheet .sheetbody .hub29 .tripPlan49 b{font:700 1.12rem/1.12 var(--ssl-title)}
+#sheet .sheetbody .hub29 .tripPlan49 svg{color:var(--ssl-accent)}
+#sheet .sheetbody .pairCard49 .pairIdentity49{
+ border:var(--ssl-border);background:var(--ssl-card);border-radius:.75rem;
+ padding:.75rem;gap:.68rem
+}
+#sheet .sheetbody .pairIdentity49 .crest{width:2.15rem;height:2.15rem;flex:none}
+#sheet .sheetbody .pairIdentity49 b,#sheet .sheetbody .pairCard49 h3,#sheet .sheetbody .support35 strong{font:700 1.17rem/1.18 var(--ssl-title)}
+#sheet .sheetbody .pairCard49 .pairChoices49 button{font:700 1.07rem/1.17 var(--ssl-title);min-height:44px}
+#sheet .sheetbody section.support35{background:var(--ssl-card);border:var(--ssl-border);border-radius:.74rem}
+#sheet .sheetbody section.support35.chosen35{background:color-mix(in srgb,var(--ssl-accent) 8%,#061624);border-color:var(--ssl-accent)}
+#sheet .sheetbody section.support35.chosen35 strong{color:var(--ssl-accent)}
+#sheet .sheetbody section.support35 small{font:500 1rem/1.2 var(--ssl-title);margin:.23rem 0}
+#sheet .sheetbody section.support35 button{font:700 1.06rem/1.16 var(--ssl-title)}

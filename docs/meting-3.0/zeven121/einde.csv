@@ -1,0 +1,16 @@
+S;club;start;volgend;beschikbaar17;duels;loon_begin;eerste_loondag;besluit;tekort_na_verkoop;dekking;ruimte;kas_slot;loon_slot
+4;FC Dordrecht;4;3;10;16;0;169;volgen;;;;-6671;3000
+4;Knokke;4;4;10;15;0;;toezicht;9401;1218000;1208599;-9401;0
+4;Oostende;4;4;6;16;0;3;hersteld;;;;227028;0
+5;FC Dordrecht;3;2;9;16;3000;0;verbod;387568;3329000;2941432;0;389568
+5;Knokke;4;4;10;15;0;136;puntenaftrek;44088;1278000;1233912;-12555;31533
+5;Oostende;4;4;13;16;0;;volgen;;;;47248;0
+6;FC Dordrecht;2;2;5;15;389568;0;verbod;192109;2629420;2437311;0;192109
+6;Knokke;4;5;7;15;31533;0;hogere licentie geweigerd;88348;1131000;1042652;-351;75997
+6;Oostende;4;4;9;16;0;3;verbod;77945;454000;376055;-47294;30651
+7;FC Dordrecht;2;5;2;0;192109;0;failliet;412938;402000;-10938;17000;0
+7;Knokke;5;5;4;0;75997;0;failliet;218424;195000;-23424;5000;0
+7;Oostende;4;5;4;0;30651;0;failliet;160466;140000;-20466;5000;0
+8;FC Dordrecht;5;5;11;1;0;17;volgen;;;;9012;0
+8;Knokke;5;5;8;4;0;159;volgen;;;;1421;0
+8;Oostende;5;4;7;4;0;;volgen;;;;21099;0

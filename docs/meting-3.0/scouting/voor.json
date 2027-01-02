@@ -1,0 +1,691 @@
+{
+  "worker": "5b39044b4462cdfc57fa01e826b33c9b46accb71ce295fce943923ca47be88b8",
+  "cohorts": [
+    {
+      "seed": 23901,
+      "n": 2388,
+      "byKnowledge": [
+        {
+          "n": 0,
+          "below": 1048,
+          "center": 251,
+          "above": 1089,
+          "outsideLow": 0,
+          "outsideHigh": 0,
+          "absError": 6359,
+          "width": 42617,
+          "predicted": 255,
+          "symmetric": 2219
+        },
+        {
+          "n": 40,
+          "below": 954,
+          "center": 450,
+          "above": 984,
+          "outsideLow": 0,
+          "outsideHigh": 0,
+          "absError": 3516,
+          "width": 23814,
+          "predicted": 457,
+          "symmetric": 2343
+        },
+        {
+          "n": 70,
+          "below": 808,
+          "center": 754,
+          "above": 826,
+          "outsideLow": 0,
+          "outsideHigh": 0,
+          "absError": 2116,
+          "width": 14304,
+          "predicted": 763,
+          "symmetric": 2368
+        },
+        {
+          "n": 85,
+          "below": 375,
+          "center": 1662,
+          "above": 351,
+          "outsideLow": 0,
+          "outsideHigh": 0,
+          "absError": 723,
+          "width": 4772,
+          "predicted": 1665,
+          "symmetric": 2384
+        },
+        {
+          "n": 92,
+          "below": 375,
+          "center": 1662,
+          "above": 351,
+          "outsideLow": 0,
+          "outsideHigh": 0,
+          "absError": 723,
+          "width": 4772,
+          "predicted": 1665,
+          "symmetric": 2384
+        },
+        {
+          "n": 97,
+          "below": 375,
+          "center": 1662,
+          "above": 351,
+          "outsideLow": 0,
+          "outsideHigh": 0,
+          "absError": 723,
+          "width": 4772,
+          "predicted": 1665,
+          "symmetric": 2384
+        }
+      ],
+      "live": [
+        {
+          "day": 1,
+          "name": "Rafael Nascimento",
+          "id": "p5bjffl-0",
+          "real": 67,
+          "profile": "Veelzijdig",
+          "confidence": 40,
+          "ranges": {
+            "rating": [
+              62,
+              72,
+              67
+            ],
+            "power": [
+              68,
+              78,
+              73
+            ],
+            "aim": [
+              69,
+              79,
+              74
+            ],
+            "mass": [
+              46,
+              56,
+              51
+            ],
+            "stamina": [
+              65,
+              75,
+              70
+            ],
+            "potential": [
+              65,
+              85,
+              75
+            ]
+          }
+        },
+        {
+          "day": 7,
+          "name": "Rafael Nascimento",
+          "id": "p5bjffl-0",
+          "real": 67,
+          "profile": "Afmaker",
+          "confidence": 92,
+          "ranges": {
+            "rating": [
+              66,
+              68,
+              67
+            ],
+            "power": [
+              74,
+              76,
+              75
+            ],
+            "aim": [
+              70,
+              72,
+              71
+            ],
+            "mass": [
+              55,
+              57,
+              56
+            ],
+            "stamina": [
+              64,
+              66,
+              65
+            ],
+            "potential": [
+              67,
+              79,
+              73
+            ]
+          }
+        }
+      ],
+      "sameLevel": {
+        "0": {
+          "60–78": 11,
+          "55–73": 7,
+          "61–79": 4,
+          "57–75": 7,
+          "59–77": 6,
+          "56–74": 8,
+          "58–76": 5,
+          "65–83": 2,
+          "63–81": 2,
+          "62–80": 9,
+          "54–72": 7,
+          "51–69": 2,
+          "64–82": 1
+        },
+        "40": {
+          "63–73": 17,
+          "60–70": 13,
+          "64–74": 13,
+          "61–71": 11,
+          "62–72": 10,
+          "65–75": 3,
+          "58–68": 2,
+          "66–76": 2
+        },
+        "70": {
+          "65–71": 21,
+          "63–69": 22,
+          "64–70": 18,
+          "66–72": 6,
+          "61–67": 2,
+          "67–73": 1,
+          "62–68": 1
+        },
+        "85": {
+          "66–68": 57,
+          "67–69": 8,
+          "65–67": 6
+        },
+        "92": {
+          "66–68": 57,
+          "67–69": 8,
+          "65–67": 6
+        },
+        "97": {
+          "66–68": 57,
+          "67–69": 8,
+          "65–67": 6
+        }
+      },
+      "sameInterval": {
+        "40": {
+          "62": 2,
+          "64": 8,
+          "65": 9,
+          "66": 16,
+          "67": 10,
+          "68": 15,
+          "69": 10,
+          "70": 6,
+          "71": 1
+        },
+        "92": {
+          "66": 13,
+          "67": 57,
+          "68": 15
+        }
+      }
+    },
+    {
+      "seed": 23903,
+      "n": 2371,
+      "byKnowledge": [
+        {
+          "n": 0,
+          "below": 1012,
+          "center": 277,
+          "above": 1082,
+          "outsideLow": 0,
+          "outsideHigh": 2,
+          "absError": 6034,
+          "width": 42289,
+          "predicted": 289,
+          "symmetric": 2195
+        },
+        {
+          "n": 40,
+          "below": 919,
+          "center": 515,
+          "above": 937,
+          "outsideLow": 0,
+          "outsideHigh": 0,
+          "absError": 3377,
+          "width": 23624,
+          "predicted": 529,
+          "symmetric": 2313
+        },
+        {
+          "n": 70,
+          "below": 771,
+          "center": 819,
+          "above": 781,
+          "outsideLow": 0,
+          "outsideHigh": 1,
+          "absError": 2018,
+          "width": 14197,
+          "predicted": 827,
+          "symmetric": 2346
+        },
+        {
+          "n": 85,
+          "below": 360,
+          "center": 1657,
+          "above": 354,
+          "outsideLow": 0,
+          "outsideHigh": 0,
+          "absError": 710,
+          "width": 4737,
+          "predicted": 1661,
+          "symmetric": 2366
+        },
+        {
+          "n": 92,
+          "below": 360,
+          "center": 1657,
+          "above": 354,
+          "outsideLow": 0,
+          "outsideHigh": 0,
+          "absError": 710,
+          "width": 4737,
+          "predicted": 1661,
+          "symmetric": 2366
+        },
+        {
+          "n": 97,
+          "below": 360,
+          "center": 1657,
+          "above": 354,
+          "outsideLow": 0,
+          "outsideHigh": 0,
+          "absError": 710,
+          "width": 4737,
+          "predicted": 1661,
+          "symmetric": 2366
+        }
+      ],
+      "live": [
+        {
+          "day": 1,
+          "name": "Lucas Fonseca",
+          "id": "p1ivucqq-0",
+          "real": 83,
+          "profile": "Loper",
+          "confidence": 40,
+          "ranges": {
+            "rating": [
+              79,
+              89,
+              84
+            ],
+            "power": [
+              81,
+              91,
+              86
+            ],
+            "aim": [
+              77,
+              87,
+              82
+            ],
+            "mass": [
+              69,
+              79,
+              74
+            ],
+            "stamina": [
+              88,
+              98,
+              93
+            ],
+            "potential": [
+              85,
+              99,
+              94
+            ]
+          }
+        },
+        {
+          "day": 7,
+          "name": "Lucas Fonseca",
+          "id": "p1ivucqq-0",
+          "real": 83,
+          "profile": "Loper",
+          "confidence": 92,
+          "ranges": {
+            "rating": [
+              82,
+              84,
+              83
+            ],
+            "power": [
+              82,
+              84,
+              83
+            ],
+            "aim": [
+              82,
+              84,
+              83
+            ],
+            "mass": [
+              75,
+              77,
+              76
+            ],
+            "stamina": [
+              90,
+              92,
+              91
+            ],
+            "potential": [
+              85,
+              95,
+              90
+            ]
+          }
+        }
+      ],
+      "sameLevel": {
+        "0": {
+          "58–76": 11,
+          "60–78": 5,
+          "51–69": 1,
+          "56–74": 6,
+          "59–77": 7,
+          "57–75": 10,
+          "53–71": 5,
+          "54–72": 6,
+          "63–81": 1,
+          "55–73": 4,
+          "62–80": 4,
+          "61–79": 1,
+          "64–82": 1,
+          "66–84": 2
+        },
+        "40": {
+          "62–72": 18,
+          "63–73": 7,
+          "58–68": 1,
+          "64–74": 5,
+          "61–71": 13,
+          "60–70": 10,
+          "65–75": 2,
+          "59–69": 5,
+          "66–76": 2,
+          "67–77": 1
+        },
+        "70": {
+          "64–70": 29,
+          "65–71": 8,
+          "62–68": 7,
+          "63–69": 13,
+          "66–72": 6,
+          "67–73": 1
+        },
+        "85": {
+          "66–68": 44,
+          "65–67": 10,
+          "67–69": 10
+        },
+        "92": {
+          "66–68": 44,
+          "65–67": 10,
+          "67–69": 10
+        },
+        "97": {
+          "66–68": 44,
+          "65–67": 10,
+          "67–69": 10
+        }
+      },
+      "sameInterval": {
+        "40": {
+          "81": 2,
+          "82": 2,
+          "83": 1,
+          "84": 3,
+          "85": 2,
+          "87": 1
+        },
+        "92": {
+          "82": 3,
+          "83": 18,
+          "84": 3
+        }
+      }
+    },
+    {
+      "seed": 123,
+      "n": 2395,
+      "byKnowledge": [
+        {
+          "n": 0,
+          "below": 1067,
+          "center": 230,
+          "above": 1098,
+          "outsideLow": 3,
+          "outsideHigh": 0,
+          "absError": 6422,
+          "width": 42701,
+          "predicted": 253,
+          "symmetric": 2206
+        },
+        {
+          "n": 40,
+          "below": 979,
+          "center": 471,
+          "above": 945,
+          "outsideLow": 2,
+          "outsideHigh": 0,
+          "absError": 3589,
+          "width": 23869,
+          "predicted": 481,
+          "symmetric": 2339
+        },
+        {
+          "n": 70,
+          "below": 823,
+          "center": 773,
+          "above": 799,
+          "outsideLow": 0,
+          "outsideHigh": 0,
+          "absError": 2152,
+          "width": 14341,
+          "predicted": 784,
+          "symmetric": 2368
+        },
+        {
+          "n": 85,
+          "below": 375,
+          "center": 1631,
+          "above": 389,
+          "outsideLow": 0,
+          "outsideHigh": 0,
+          "absError": 763,
+          "width": 4788,
+          "predicted": 1632,
+          "symmetric": 2393
+        },
+        {
+          "n": 92,
+          "below": 375,
+          "center": 1631,
+          "above": 389,
+          "outsideLow": 0,
+          "outsideHigh": 0,
+          "absError": 763,
+          "width": 4788,
+          "predicted": 1632,
+          "symmetric": 2393
+        },
+        {
+          "n": 97,
+          "below": 375,
+          "center": 1631,
+          "above": 389,
+          "outsideLow": 0,
+          "outsideHigh": 0,
+          "absError": 763,
+          "width": 4788,
+          "predicted": 1632,
+          "symmetric": 2393
+        }
+      ],
+      "live": [
+        {
+          "day": 1,
+          "name": "Kaio Dias",
+          "id": "peuc9te-1",
+          "real": 43,
+          "profile": "Loper",
+          "confidence": 40,
+          "ranges": {
+            "rating": [
+              36,
+              46,
+              41
+            ],
+            "power": [
+              24,
+              34,
+              29
+            ],
+            "aim": [
+              29,
+              39,
+              34
+            ],
+            "mass": [
+              43,
+              53,
+              48
+            ],
+            "stamina": [
+              49,
+              59,
+              54
+            ],
+            "potential": [
+              32,
+              54,
+              43
+            ]
+          }
+        },
+        {
+          "day": 7,
+          "name": "Kaio Dias",
+          "id": "peuc9te-1",
+          "real": 43,
+          "profile": "Veelzijdig",
+          "confidence": 92,
+          "ranges": {
+            "rating": [
+              42,
+              44,
+              43
+            ],
+            "power": [
+              27,
+              29,
+              28
+            ],
+            "aim": [
+              37,
+              39,
+              38
+            ],
+            "mass": [
+              51,
+              53,
+              52
+            ],
+            "stamina": [
+              51,
+              53,
+              52
+            ],
+            "potential": [
+              39,
+              51,
+              45
+            ]
+          }
+        }
+      ],
+      "sameLevel": {
+        "0": {
+          "55–73": 12,
+          "59–77": 6,
+          "58–76": 5,
+          "63–81": 5,
+          "54–72": 3,
+          "57–75": 4,
+          "56–74": 9,
+          "61–79": 6,
+          "60–78": 6,
+          "53–71": 5,
+          "62–80": 4,
+          "64–82": 1,
+          "66–84": 2,
+          "65–83": 1,
+          "51–69": 1
+        },
+        "40": {
+          "60–70": 13,
+          "63–73": 11,
+          "62–72": 6,
+          "61–71": 15,
+          "65–75": 6,
+          "64–74": 10,
+          "59–69": 5,
+          "66–76": 3,
+          "58–68": 1
+        },
+        "70": {
+          "63–69": 24,
+          "64–70": 16,
+          "66–72": 8,
+          "62–68": 4,
+          "65–71": 16,
+          "67–73": 1,
+          "61–67": 1
+        },
+        "85": {
+          "66–68": 42,
+          "65–67": 13,
+          "67–69": 15
+        },
+        "92": {
+          "66–68": 42,
+          "65–67": 13,
+          "67–69": 15
+        },
+        "97": {
+          "66–68": 42,
+          "65–67": 13,
+          "67–69": 15
+        }
+      },
+      "sameInterval": {
+        "40": {
+          "40": 1,
+          "41": 1,
+          "42": 3,
+          "43": 1,
+          "44": 1,
+          "46": 1
+        },
+        "92": {
+          "42": 2,
+          "43": 11,
+          "44": 4
+        }
+      }
+    }
+  ]
+}

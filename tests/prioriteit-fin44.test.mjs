@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
 import {oudeBeginstand} from './beginstand.mjs';
-const {world_career:C,world_finance:F,world_facilities:G,world_deals:D,world_competitions:K,world_licence:V}=await engine();
+const {world_career:C,world_birthdays:B,core_players:Q,world_finance:F,world_facilities:G,world_deals:D,world_competitions:K,world_licence:V}=await engine();
 const sample=C.createWorld('c0',23901);
 const money=F.round9;
 
@@ -89,7 +89,8 @@ test('P4. Hersteltermijn eindigt op een toegestane beoordelingsdag of bij de jaa
 });
 test('P5. Een herstelde vorige wanbetaling wist de rechten bij een later nieuw tekort niet uit',()=>{
  // Spelersrechten verschillen per selectie. Eigendom, termijnen en sanctie moeten gelijk blijven.
- for(const [opening,rights] of [[oudeBeginstand(23901),63315],[sample,101701]])for(const paid of [true,false]){
+ for(const [opening,rights,player,price] of [[oudeBeginstand(23901),63352,'p1ysi3v6-7',2488],
+   [sample,101623,'plcuyz-8',5035]])for(const paid of [true,false]){
   const w=structuredClone(opening),t=w.teams.c48;
   w.year=3;w.day=0;
   t.licence={year:3,years:2,shortfall:5000,action:'drop'};
@@ -97,10 +98,21 @@ test('P5. Een herstelde vorige wanbetaling wist de rechten bij een later nieuw t
   if(paid){t.cash=0;assert.ok(V.recheck44(w,t))}
   t.ledger={payroll:0};t.cash=-6000;
   for(const p of t.roster){p.week17=50;p.contract=2}
-  w.day=172;w.finished=true;
+  w.day=172;
+  assert.equal(Q.value(t.roster.find(p=>p.id===player)),price);
+  assert.equal(t.roster.reduce((s,p)=>s+Q.value(p),0),rights);
+  assert.equal(V.report11(w,t).recovery43.players,rights);
+  // De licentiecommissie ziet geen verborgen aanleg. Ook een eerder
+  // bewaarde interne prognose mag de dekking niet laten veranderen.
+  const changed=structuredClone(w),other=changed.teams[t.id];
+  for(const p of other.roster)p.potential=99;
+  assert.equal(V.report11(changed,other).recovery43.players,rights);
+  w.finished=true;
   const r=V.report11(w,t).recovery43;
   assert.equal(r.property,4721);
-  assert.equal(r.players,rights);
+  const roster=t.roster.map(p=>({...p,contract:p.contract-1}));
+  B.birthdays({...w,teams:{[t.id]:{...t,roster}},globe20:{},free:[],day:0,year:w.year+1},true);
+  assert.equal(r.players,roster.reduce((s,p)=>s+Q.value(p),0));
   V.licenceReview(w,{},()=>{});
   assert.equal(t.licence.review43.failed,!paid);
   assert.equal(!!t.insolvent22,!paid);

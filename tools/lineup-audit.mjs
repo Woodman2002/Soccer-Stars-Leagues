@@ -7,18 +7,35 @@ import {gzipSync} from 'node:zlib';
 const mean=xs=>xs.reduce((a,b)=>a+b,0)/xs.length;
 const round=n=>Math.round(n*1000)/1000;
 
-export function observeLineups({players,tactics,deals,duty},rows=new Map()){
+export function observeLineups({players,tactics,deals,duty,depth331=false},rows=new Map(),absences=new Map()){
   // Both sequential and pooled matches pass through this method on the
   // calendar thread. Save scalar observations outside the game object.
   const opening=tactics.opening18;
-  const absences=new Map();
+  // Count every contracted professional once at the owner and once at
+  // the current employer. Reading raw rosters avoids building the live
+  // loan cache or attaching an employer record during a match.
+  function depth(w,t){
+    if(!depth331)return {};
+    const away=[];
+    function borrowed(a,id){
+      for(const p of a)if(p.loan?.owner===t.id){
+        assert(p.contract>0&&p.coverSlot==null&&t.id!==id);
+        away.push({id:p.id,at:id,rating:players.overall(p)});
+      }
+    }
+    for(const club of Object.values(w.teams))borrowed(club.roster,club.id);
+    for(const n of Object.values(w.globe20?.nations||{}))if(n.employer42)borrowed(n.depth21||[],n.employer42.id);
+    const present=t.roster.filter(p=>p.contract>0&&p.coverSlot==null);
+    const own=present.filter(p=>!p.loan).map(p=>players.overall(p)).concat(away.map(p=>p.rating));
+    return {away,owned:own.length,ownedFive:own.length<5?null:mean(own.sort((a,b)=>b-a).slice(0,5))};
+  }
   if(deals?.match20){
     const commit=deals.match20;
     deals.match20=function(w,f,teams,played){
       if(f.forfeit14)absences.set(f.id,teams.map(t=>{
         const club=w.teams[t.id],who=club||t;
-        return {id:t.id,name:t.name,cash:club?.cash,roster:who.roster.map(p=>({
-          id:p.id,name:p.name,contract:p.contract,owner:p.loan?.owner,
+        return {id:t.id,name:t.name,cash:club?.cash,...(club?depth(w,club):{}),roster:who.roster.map(p=>({
+          id:p.id,name:p.name,contract:p.contract,owner:p.loan?.owner,...(depth331?{rating:players.overall(p)}:{}),
           injury:p.injuredUntil,suspension:p.suspended20,duty:!!club&&!!duty?.awayOnDuty(w,p),
           fit:p.fit,available:t.roster.some(r=>r.id===p.id)
         }))};
@@ -36,12 +53,12 @@ export function observeLineups({players,tactics,deals,duty},rows=new Map()){
     const first=entries.filter(p=>p.start);
     assert.equal(first.length,5);
     const unavailable=club.roster.filter(p=>!entries.some(e=>e.id===p.id)).map(p=>({
-      id:p.id,name:p.name,age:p.age,rating:players.overall(p),injured:p.injuredUntil>w.day,suspended:p.suspended20>w.day,duty:!!duty?.awayOnDuty(w,p)
+      id:p.id,name:p.name,age:p.age,rating:players.overall(p),...(depth331?{owner:p.loan?.owner||t.id}:{}),injured:p.injuredUntil>w.day,suspended:p.suspended20>w.day,duty:!!duty?.awayOnDuty(w,p)
     }));
     return {
       club:club.id,name:club.name,division:club.division+1,coach:t.boss20?.id,coachName:t.boss20?.name,manager:t.manager,
       opening:m.open18?.[s]?.name,registered:club.roster.length,
-      top:players.quality(club),available:players.quality(t),
+      ...depth(w,club),top:players.quality(club),available:players.quality(t),
       starting:mean(first.map(p=>p.rating)),effective:mean(first.map(p=>p.effective)),
       fit:round(mean(first.map(p=>p.fit))),bench:entries.length-first.length,entries,unavailable
     };
@@ -58,8 +75,15 @@ export function observeLineups({players,tactics,deals,duty},rows=new Map()){
     deals.record20=function(w,t,p,f,m,s,i,minutes){
       const team=rows.get(f.id)?.teams[s];
       const entry=team?.entries.find(x=>x.id===p.id);
-      if(entry)entry.minutes=minutes;
-      return record.apply(this,arguments);
+      if(!entry)return record.apply(this,arguments);
+      entry.minutes=minutes;
+      entry.goals49=m?.playerEvents?.[s]?.[i]?.goals||0;
+      // Track the actual bonus entry at its payer, including a parent
+      // club during a loan. An external book is outside this sample.
+      const owner=w.teams[p.loan?.owner||t.id],before=owner?.flows?.bonus||0;
+      const result=record.apply(this,arguments);
+      entry.bonus49=owner?round(before-(owner.flows?.bonus||0)):null;
+      return result;
     };
   }
   function finish(w,dir,build){
@@ -90,5 +114,5 @@ export function observeLineups({players,tactics,deals,duty},rows=new Map()){
     rows.clear();absences.clear();
     return summary;
   }
-  return {rows,finish};
+  return {rows,absences,finish};
 }

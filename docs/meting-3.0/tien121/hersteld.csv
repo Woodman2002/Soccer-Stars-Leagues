@@ -1,0 +1,62 @@
+jaar;id;club;klasse;duels;uitspraak;tekort;dekking;boedel;kas_volgend;klasse_volgend;spelers_volgend;loonschuld_volgend;duels_volgend;uitspraak_volgend
+2;c95;Magdeburg;4;15;hersteld;0;0;0;92782;4;11;0;15;geen
+2;c163;Cesena;4;17;hersteld;0;0;0;224429;5;11;0;3;geen
+2;c167;Bari;4;17;hersteld;0;0;0;186533;4;10;0;16;toezicht
+2;c178;Brest;2;18;hersteld;0;0;0;785289;3;12;0;18;geen
+2;c204;Union SG;1;19;hersteld;0;0;0;7974105;1;8;0;15;geen
+2;c262;Felgueiras;4;15;hersteld;0;0;0;1717;4;9;0;16;volgen
+3;c135;Zaragoza;4;15;hersteld;0;0;0;84744;5;10;0;4;volgen
+3;c161;Catanzaro;5;5;hersteld;0;0;0;545352;5;5;0;3;volgen
+3;c222;Lommel;4;15;hersteld;0;0;0;500258;3;11;0;16;geen
+3;c231;Seraing;4;15;hersteld;0;0;0;205868;4;6;0;17;volgen
+3;c233;Tubize;4;17;hersteld;0;0;0;239008;5;7;0;3;toezicht
+3;c251;Nacional;3;16;hersteld;0;0;0;614;2;10;0;17;geen
+4;c25;FC Emmen;4;15;hersteld;0;0;0;542;4;7;0;15;toezicht
+4;c236;Oostende;4;16;hersteld;0;0;0;227028;4;9;0;16;volgen
+4;c237;Roeselare;4;16;hersteld;0;0;0;3150;4;8;0;15;toezicht
+4;c256;Torreense;4;16;hersteld;0;0;0;26048;4;7;0;17;geen
+5;c17;NAC Breda;2;16;hersteld;0;0;0;246766;3;11;0;15;geen
+5;c100;Greuther Fürth;5;7;hersteld;0;0;0;251223;5;12;0;4;geen
+5;c266;Feirense;2;15;hersteld;0;0;0;83454;2;11;0;16;volgen
+6;c25;FC Emmen;4;11;hersteld;0;0;0;200886;4;5;0;13;uitgavenbeperking
+6;c58;Sheffield United;5;3;hersteld;0;0;0;449354;4;9;0;16;geen
+6;c79;Augsburg;4;15;hersteld;0;0;0;124522;4;11;0;15;volgen
+6;c98;Dynamo Dresden;4;15;hersteld;0;0;0;118604;4;10;0;15;geen
+6;c135;Zaragoza;4;15;hersteld;0;0;0;819751;5;9;0;3;volgen
+6;c169;Brescia;4;15;hersteld;0;0;0;130936;4;12;0;15;volgen
+6;c193;Dunkerque;4;15;hersteld;0;0;0;11740;4;10;0;15;geen
+6;c194;Bordeaux;4;15;hersteld;0;0;0;570;4;10;0;15;toezicht
+6;c230;Virton;5;3;hersteld;0;0;0;17773;4;10;0;16;geen
+6;c237;Roeselare;4;15;hersteld;0;0;0;257679;4;3;0;15;toezicht
+6;c246;Moreirense;3;15;hersteld;0;0;0;19865;3;10;0;15;geen
+6;c262;Felgueiras;4;15;hersteld;0;0;0;165356;4;8;0;15;volgen
+7;c8;Go Ahead Eagles;3;18;hersteld;0;0;0;363315;3;9;0;16;toezicht
+7;c11;Fortuna Sittard;3;15;hersteld;0;0;0;43572;3;10;0;16;geen
+7;c56;Middlesbrough;5;3;hersteld;0;0;0;1787702;4;8;0;16;volgen
+7;c207;Genk;2;17;hersteld;0;0;0;298747;3;12;0;16;volgen
+7;c227;Lierse;4;15;hersteld;0;0;0;509558;4;4;0;13;toezicht
+7;c263;Académica;4;15;hersteld;0;0;0;4077;4;9;0;15;geen
+7;c270;Amarante;3;15;hersteld;0;0;0;55501;4;11;0;15;herstelplan
+8;c12;PEC Zwolle;2;17;hersteld;0;0;0;491711;2;9;0;16;volgen
+8;c31;FC Eindhoven;4;15;hersteld;0;0;0;8900;3;9;0;16;volgen
+8;c94;Holstein Kiel;4;15;hersteld;0;0;0;64352;3;11;0;16;geen
+8;c194;Bordeaux;5;5;hersteld;0;0;0;789820;4;10;0;15;toezicht
+8;c200;Laval;3;16;hersteld;0;0;0;127812;3;9;0;17;volgen
+8;c255;Leiria;3;15;hersteld;0;0;0;827172;3;9;0;17;volgen
+8;c256;Torreense;5;4;hersteld;0;0;0;720931;4;10;0;16;uitgavenbeperking
+8;c268;Mafra;4;16;hersteld;0;0;0;13198;4;9;0;16;geen
+9;c59;Norwich City;4;16;hersteld;0;0;0;101660;4;7;0;15;herstelplan
+9;c96;Karlsruher SC;3;16;hersteld;0;0;0;440328;2;10;0;15;geen
+9;c145;Fiorentina;3;15;hersteld;0;0;0;229820;3;10;0;16;toezicht
+9;c163;Cesena;4;18;hersteld;0;0;0;352965;5;13;0;5;verbod
+9;c202;Bastia;4;16;hersteld;0;0;0;11992;3;10;0;17;geen
+9;c227;Lierse;3;15;hersteld;0;0;0;26455;4;9;0;17;geen
+9;c231;Seraing;3;15;hersteld;0;0;0;10784;3;11;0;16;volgen
+9;c270;Amarante;5;15;hersteld;0;0;0;62722;4;8;0;19;geen
+10;c29;FC Dordrecht;4;19;hersteld;0;0;0;152021;4;10;0;;
+10;c99;Fortuna Düsseldorf;4;15;hersteld;0;0;0;2277727;4;8;0;;
+10;c120;Getafe;4;16;hersteld;0;0;0;187102;4;11;0;;
+10;c133;Mirandés;5;3;hersteld;0;0;0;80509;4;9;0;;
+10;c167;Bari;4;17;hersteld;0;0;0;557142;4;13;0;;
+10;c256;Torreense;4;15;hersteld;0;0;0;6402;4;8;0;;
+10;c263;Académica;4;18;hersteld;0;0;0;211129;3;12;0;;

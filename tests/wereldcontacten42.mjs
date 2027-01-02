@@ -1,10 +1,11 @@
+import {voorClubwissels49} from './clubstart49.mjs';
 import {oudeBeginstand} from './beginstand.mjs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
 import {openingO42} from './openingO42.mjs';
 
-const {core_random:X,world_career:C,world_abroad:B,world_deals:D,world_market:M,world_prices:P,world_recruitment:R}=await engine();
+const {data_clubs:K,core_random:X,world_career:C,world_abroad:B,world_deals:D,world_market:M,world_prices:P,world_recruitment:R}=await engine();
 const sample=C.createWorld('c0',23901);
 
 function contact(w,t,p){
@@ -91,8 +92,8 @@ test('Een buitenlandse werkgever kan buiten zijn geplande zoektocht reageren, ui
  }
 });
 
-for(const start of ['2.46.1','actueel'])test(start+' · Een buitenlands scoutoordeel kan echte belangstelling opleveren, zonder extra terugbelronde op de zoekdag',()=>{
- const w=start==='2.46.1'?oudeBeginstand(23901):structuredClone(sample),[p]=openingO42(w,'p12pll9j-0');
+for(const start of ['2.46.1','voor clubwissels','actueel'])test(start+' · Een buitenlands scoutoordeel kan echte belangstelling opleveren, zonder extra terugbelronde op de zoekdag',()=>{
+ const w=start==='2.46.1'?oudeBeginstand(23901):start==='voor clubwissels'?voorClubwissels49(C,K):structuredClone(sample),[p]=openingO42(w,'p12pll9j-0');
  // Eén historisch vrij dossier. Laat de buitenlandse werkgever zelf
  // scouten, kiezen en bieden, ook met de profs onder contract als optie.
  w.free=[p];
@@ -104,15 +105,42 @@ for(const start of ['2.46.1','actueel'])test(start+' · Een buitenlands scoutoor
  away.cash=10000;away.facilities.scouting=0;
  away.eyes29={[p.id]:[w.year,w.day,'free']};
  contact(w,home,p);
+ const earlier=start==='voor clubwissels';
+ const before=earlier?structuredClone(w):null;
  B.buyers42(w);
  assert.ok(w.follow28[p.id][away.id]>w.day);
- if(start==='actueel'){
+ if(start!=='2.46.1'){
   // Dezelfde scout volgt de vrije speler. Bij deze selectie scoort
-  // een huur uit de competitie hoger, dus voor Méndez volgt geen bod.
+  // een prof onder contract hoger. De wereldlijst wijzigt de alternatieven.
   const bids=w.crossBids42.filter(x=>x.to===away.id);
   assert.equal(bids.length,1);
   const [bid]=bids;
-  assert.ok(bid.loan&&bid.due>w.day);
+  assert.deepEqual([bid.from,bid.id,bid.loan,bid.due],earlier?['c54','p1e4l9gx-9',false,2]:['c13','p1dzdulg-9',false,3]);
+  if(earlier){
+   // De nieuwe prognose voor Walker maakt een koop aantrekkelijker.
+   // Alleen de kas halveren geeft wel een huurvoorstel. Zijn verborgen
+   // aanleg mag in geen van beide gevallen het voorstel veranderen.
+   assert.deepEqual([bid.fee,bid.years],[1896,4]);
+   for(const cash of [away.cash,away.cash/2]){
+    let first;
+    for(const peak of [52,67,95]){
+     const copy=structuredClone(before),employer=B.employer42(copy,away.id);
+     employer.cash=cash;
+     const candidate=copy.teams[bid.from].roster.find(x=>x.id===bid.id);
+     candidate.potential=peak;
+     assert.equal(R.report9(copy,employer,candidate).potential,66);
+     B.buyers42(copy);
+     const offers=copy.crossBids42.filter(x=>x.to===away.id);
+     assert.equal(offers.length,1);
+     const [offer]=offers;
+     if(cash===away.cash)assert.deepEqual(offer,bid);
+     else assert.deepEqual([offer.id,offer.from,offer.loan,offer.due],[bid.id,bid.from,true,2]);
+     first??=offer;
+     assert.deepEqual(offer,first);
+    }
+   }
+  }
+  assert.ok(bid.due>w.day);
   assert.ok(w.teams[bid.from].roster.some(x=>x.id===bid.id));
   assert.ok(!M.live28(w,p));
   assert.ok(!R.responses42(w).has(home.id));

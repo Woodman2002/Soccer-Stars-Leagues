@@ -1,0 +1,46 @@
+stap;jaar;club;id;speler;code;contract;week;signaal;toestand;onvrede;naar;werkgever;reden_of_naam
+naar het seizoen;8;FC Emmen;c25;Daichi Watanabe;p1fcyepf-8;1;2760;Competitieniveau;paused;0;vrij;;refusedRole
+naar het seizoen;8;FC Emmen;c25;Bram Janssen;pt4tum-4;2;1114;Achterstallig spelersloon;open;3;club;c25;FC Emmen
+naar het seizoen;8;FC Emmen;c25;Sven Peters;p1e2vq0s-1;2;528;Achterstallig spelersloon;open;3;club;c25;FC Emmen
+naar het seizoen;8;FC Emmen;c25;Gijs van den Heuvel;p95mgo-6;1;429;Achterstallig spelersloon;open;3;vrij;;refusedRole
+naar het seizoen;8;FC Emmen;c25;Boubacar Kapuadi;p1sv2svw-0;3;431;Achterstallig spelersloon;open;3;club;c25;FC Emmen
+naar het seizoen;8;VVV-Venlo;c28;Reo Ishikawa;p8y4czv-6;1;1655;Achterstallig spelersloon;open;3;vrij;;refusedRole
+naar het seizoen;8;VVV-Venlo;c28;Pedro Ferreira;pfsnfno-0;3;1453;Competitieniveau;open;3;club;c28;VVV-Venlo
+naar het seizoen;8;VVV-Venlo;c28;Diogo Silva;p8o4raw-7;2;1396;Achterstallig spelersloon;open;3;club;c28;VVV-Venlo
+naar het seizoen;8;VVV-Venlo;c28;Kofi Nwosu;p112lyos-1;1;1167;Competitieniveau;open;3;vrij;;refusedRole
+naar het seizoen;8;Greuther Fürth;c100;Bryan Dieng;p18b642e-4;2;4102;Degradatie;open;3;club;c100;Greuther Fürth
+naar het seizoen;8;Greuther Fürth;c100;Joe Cacace;pk7h9hx-1;1;1879;Achterstallig spelersloon;open;3;vrij;;noDeal
+naar het seizoen;8;Greuther Fürth;c100;Carlos Sánchez;p9rweeg-8;1;1826;Achterstallig spelersloon;open;3;vrij;;refusedRole
+naar het seizoen;8;Greuther Fürth;c100;Leon Lowe;p128fc6j-3;3;1518;Te weinig minuten;open;3;club;c100;Greuther Fürth
+naar het seizoen;8;Greuther Fürth;c100;Kevin Graf;p1scscja-0;1;1567;;;0;vrij;;noDeal
+naar het seizoen;8;Greuther Fürth;c100;Mason Davies;p8hrf8m-8;1;1278;Te weinig minuten;open;3;vrij;;refusedRole
+naar het seizoen;8;Greuther Fürth;c100;Kevin Hoekstra;p1afs2cl-5;2;294;Achterstallig spelersloon;open;3;club;c100;Greuther Fürth
+naar het seizoen;8;Greuther Fürth;c100;Koen Dekker;p1f4dhh7-7;2;213;Te weinig minuten;open;3;club;c100;Greuther Fürth
+naar het seizoen;8;Lokeren;c229;Toon Peeters;puaq0kg-0;1;1144;Degradatie;open;3;vrij;;refusedRole
+naar het seizoen;8;Lokeren;c229;Jere Laine;p1lxeqj1-2;2;1083;Achterstallig spelersloon;open;3;club;c229;Lokeren
+naar het seizoen;8;Lokeren;c229;Maksym Petrenko;p3zob8e-0;2;745;Degradatie;open;3;club;c229;Lokeren
+naar het seizoen;8;Lokeren;c229;Dion Sno;p1alb13u-1;2;547;Achterstallig spelersloon;open;2;club;c229;Lokeren
+naar het seizoen;8;Lokeren;c229;João Fonseca;pnx9gba-2;2;540;Achterstallig spelersloon;open;3;club;c229;Lokeren
+naar het seizoen;8;Lokeren;c229;Wilfried Bamba;p1p9f7jp-2;3;157;Achterstallig spelersloon;open;3;club;c229;Lokeren
+naar het seizoen;8;Académico Viseu;c253;Yaser Arias;p1tsvjpz-0;2;8527;Achterstallig spelersloon;open;3;club;c253;Académico Viseu
+naar het seizoen;8;Académico Viseu;c253;Enzo Vincent;p9gptdi-0;2;5173;Degradatie;open;3;club;c253;Académico Viseu
+naar het seizoen;8;Académico Viseu;c253;Leon Werner;pfx8a8n-5;1;4808;;;0;gestopt;;loopbaan beëindigd
+naar het seizoen;8;Académico Viseu;c253;Vitaliy Boyko;p1havmk8-1;1;3821;Achterstallig spelersloon;open;3;gestopt;;loopbaan beëindigd
+naar het seizoen;8;Académico Viseu;c253;Mamadou Ndiaye;p1c3gwev-4;1;3333;Te weinig minuten;open;3;vrij;;refusedRole
+naar het seizoen;8;Académico Viseu;c253;Renato Leite;p1rmydey-5;2;294;;;1;club;c253;Académico Viseu
+na het seizoen;9;FC Emmen;c25;Bram Janssen;pt4tum-4;1;1114;Achterstallig spelersloon;open;3;vrij;;insolvent
+na het seizoen;9;FC Emmen;c25;Sven Peters;p1e2vq0s-1;1;528;Achterstallig spelersloon;open;3;vrij;;insolvent
+na het seizoen;9;FC Emmen;c25;Boubacar Kapuadi;p1sv2svw-0;2;431;Achterstallig spelersloon;open;3;vrij;;insolvent
+na het seizoen;9;VVV-Venlo;c28;Pedro Ferreira;pfsnfno-0;2;1453;Competitieniveau;open;3;club;c28;VVV-Venlo
+na het seizoen;9;VVV-Venlo;c28;Diogo Silva;p8o4raw-7;1;1396;Achterstallig spelersloon;open;3;vrij;;refusedRole
+na het seizoen;9;Greuther Fürth;c100;Bryan Dieng;p18b642e-4;1;4102;Degradatie;closed;3;club;c163;Cesena
+na het seizoen;9;Greuther Fürth;c100;Leon Lowe;p128fc6j-3;2;1518;Te weinig minuten;open;3;vrij;;insolvent
+na het seizoen;9;Greuther Fürth;c100;Koen Dekker;p1f4dhh7-7;1;213;Te weinig minuten;open;3;vrij;;insolvent
+na het seizoen;9;Lokeren;c229;Jere Laine;p1lxeqj1-2;1;1083;Achterstallig spelersloon;open;3;vrij;;insolvent
+na het seizoen;9;Lokeren;c229;Maksym Petrenko;p3zob8e-0;1;745;Degradatie;open;3;vrij;;insolvent
+na het seizoen;9;Lokeren;c229;Dion Sno;p1alb13u-1;1;547;Achterstallig spelersloon;open;0;vrij;;insolvent
+na het seizoen;9;Lokeren;c229;João Fonseca;pnx9gba-2;1;540;Achterstallig spelersloon;open;3;vrij;;insolvent
+na het seizoen;9;Lokeren;c229;Wilfried Bamba;p1p9f7jp-2;2;157;Achterstallig spelersloon;open;3;vrij;;insolvent
+na het seizoen;9;Académico Viseu;c253;Yaser Arias;p1tsvjpz-0;1;8527;Achterstallig spelersloon;closed;3;club;c190;Metz
+na het seizoen;9;Académico Viseu;c253;Enzo Vincent;p9gptdi-0;1;5173;Degradatie;open;3;vrij;;insolvent
+na het seizoen;9;Académico Viseu;c253;Renato Leite;p1rmydey-5;1;294;Achterstallig spelersloon;open;3;vrij;;insolvent

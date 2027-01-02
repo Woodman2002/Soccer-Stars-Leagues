@@ -12,10 +12,11 @@ import {observeContinuity} from './continuity-audit.mjs';
 import {observeDecisions} from './decision-audit.mjs';
 import {observeLineups} from './lineup-audit.mjs';
 import {cashSnapshot,marketSnapshot,season} from './season-audit.mjs';
+import {waitingReport} from './wachtkamer.mjs';
 import {roundPool} from './round-pool.mjs';
 
 const {values:arg} = parseArgs({options:{
-  passive:{type:'boolean'}, observer:{type:'boolean'}, seed:{type:'string', default:'123'}, seasons:{type:'string', default:'1'},
+  compact:{type:'boolean'}, passive:{type:'boolean'}, observer:{type:'boolean'}, seed:{type:'string', default:'123'}, seasons:{type:'string', default:'1'},
   half:{type:'string'}, workers:{type:'string'}, steps:{type:'string'}, resume:{type:'boolean'}, audit:{type:'boolean'}, decisions:{type:'boolean'}, initial:{type:'string'}
 }});
 function number(key) {
@@ -28,6 +29,12 @@ const half = arg.half ? number('half') : undefined;
 // Passive audit = same unassigned trainer and full motor as observer, but
 // without writing a decision log and a full world at every licensing date.
 const passive=!!arg.passive,neutral=passive||arg.observer;
+// Full decision logs and weekly hearings, with selected recovery points
+// and the same waiting-room checks as the passive career. Restrict only
+// which complete binary copies are retained, never which days are played.
+const compact=!!arg.compact,trackWaiting=compact||passive;
+if(compact)assert(arg.observer&&arg.audit&&arg.decisions&&half===20&&!arg.initial&&arg.workers,
+  'Gebruik --compact met --observer --audit --decisions --half 20 en wedstrijdworkers');
 if(passive)assert(arg.audit&&!arg.initial&&!arg.observer&&!arg.decisions&&half===20,
   'Gebruik --passive met --half 20 --audit zonder andere observatiemodus');
 let steps = arg.steps ? number('steps') : Infinity;
@@ -47,22 +54,31 @@ const i = modules.indexOf('world/career.js');
 assert(i >= 0, 'Carrièremodule ontbreekt');
 const hash = data => createHash('sha256').update(data).digest('hex');
 const build = hash(code);
-const temp = mkdtempSync('dist/world-'), entry = temp + '/engine.mjs';
 globalThis.self = {};
 // Expose the same validation module as the browser for the optional audit.
 // Supply references to shared modules only, without booting the UI in Node.
 function diagnostics(){
-  const refs=['world/international.js','world/international-duty.js','world/competitions.js','world/licence.js','world/abroad.js','world/market.js','world/prices.js','world/recruitment.js','world/loans.js','core/players.js','core/match-stats.js','core/formations.js','world/deals.js','world/finance.js','world/facilities.js','world/coach-talk.js','world/coach-finance.js','world/player-dialogue.js','world/tactics.js','world/jobs.js'];
-  const aliases=refs.map(path=>{
-    const i=modules.indexOf(path);
-    assert(i>=0,path);
-    const id=path.split('.')[0].split(/[/-]/).map(s=>s[0].toUpperCase()+s.slice(1)).join('');
-    return 'const mod'+id+'=module'+i+';';
-  });
-  return '\n'+aliases.join('\n')+'\n'+readFileSync('src/world/storage.js','utf8')+
+  const refs=['data/nations.js','world/international.js','world/international-duty.js','world/competitions.js','world/licence.js','world/abroad.js','world/market.js','world/prices.js','world/recruitment.js','world/loans.js','core/players.js','core/match-stats.js','core/formations.js','world/deals.js','world/finance.js','world/facilities.js','world/coach-talk.js','world/coach-finance.js','world/player-dialogue.js','world/tactics.js','world/jobs.js','world/training.js','world/opposition.js'];
+  // Line-ups live only in the main bundle. Validate a saved plan and a
+  // training report with their real dependencies, even on a headless run.
+  const source=['lineups','storage'].map(name=>readFileSync('src/world/'+name+'.js','utf8')).join('\n');
+  // Follow the dependencies of the actual save validator, including any
+  // new career data that the observer does not itself need to inspect.
+  const dependencies=new Set(source.match(/\bmod(?:Core|World|Data)\w+/g));
+  const aliases=[];
+  for(const path of refs)assert(modules.includes(path),path);
+  for(const [index,path] of modules.entries()){
+    const name='mod'+path.split('.')[0].split(/[/-]/).map(s=>s[0].toUpperCase()+s.slice(1)).join('');
+    if(refs.includes(path)||dependencies.has(name))aliases.push('const '+name+'=module'+index+';');
+  }
+  const scope=aliases.join('\n')+'\n'+source;
+  for(const name of dependencies)
+    assert(scope.includes('const '+name+'='),'Ontbrekende controlemodule '+name);
+  return '\n'+scope+
     '\nexport const audit={international:modWorldInternational,duty:modWorldInternationalDuty,competitions:modWorldCompetitions,licence:modWorldLicence,abroad:modWorldAbroad,market:modWorldMarket,youth:talent29,deals:modWorldDeals,loans:modWorldLoans,prices:modWorldPrices,recruitment:modWorldRecruitment,jobs:modWorldJobs,tactics:modWorldTactics,players:modCorePlayers,finance:modWorldFinance,facilities:modWorldFacilities,storage:modWorldStorage};';
 }
 const auditCode=arg.audit?diagnostics():'';
+const temp = mkdtempSync('dist/world-'), entry = temp + '/engine.mjs';
 writeFileSync(entry, code + '\nexport default module' + i + ';\n'+auditCode);
 let career, audit;
 try { ({default:career,audit} = await import(pathToFileURL(entry))); }
@@ -77,6 +93,7 @@ if (arg.resume) {
   assert.equal(saved.node, process.versions.node, 'Gebruik dezelfde Node-versie');
   assert.equal(saved.seed, seed);
   assert.equal(saved.half, half);
+  assert.equal(!!saved.compact,compact,'Andere meetreeks, hervatten geweigerd');
   assert.equal(!!saved.passive,passive,'Andere waarnemingsmodus, hervatten geweigerd');
   if(saved.roundBuild&&pool)assert.equal(saved.roundBuild,pool.hash,'Andere wedstrijdworker, hervatten geweigerd');
   roundBuild??=saved.roundBuild;
@@ -129,15 +146,21 @@ while (w.year <= seasons && steps-- > 0) {
   async function measureBatch(matches){
     const stamp=performance.now();
     if(neutral)assert(matches.every(m=>!m.quick13));
+    if(trackWaiting)assert(matches.every(m=>m.clock.regular===120*240),'Afwijkende speelduur');
     const results=await pool.batch(matches);
     roundMs+=performance.now()-stamp;batched+=matches.length;
     return results;
   }
   if(audit&&day===0&&(year===1||arg.resume))marketSnapshot(w,audit,dir,build,'opening');
   function checkpoint44(){
+    if(compact&&!w.finished&&![0,17,19,22,27,164,172].includes(w.day))return;
     // Read-only replay inputs. Include the whole context, not only the distressed club.
     const save=serialize({build,roundBuild,seed,half,node:process.versions.node,w});
-    writeFileSync(dir+'/before-'+w.year+'-'+w.day+(w.finished?'-close':'')+'.v8.gz',gzipSync(save,{level:1}),{flag:'wx'});
+    const out=dir+'/before-'+w.year+'-'+w.day+(w.finished?'-close':'')+'.v8.gz';
+    if(trackWaiting){
+      writeFileSync(out+'.'+process.pid,gzipSync(save,{level:1}));
+      renameSync(out+'.'+process.pid,out);
+    }else writeFileSync(out,gzipSync(save,{level:1}),{flag:'wx'});
   }
   if(neutral){
     assert(w.exact && w.unemployed20 && !w.owner21?.active && !w.coach && w.perHalf===half);
@@ -149,16 +172,34 @@ while (w.year <= seasons && steps-- > 0) {
   // First market daily. Thereafter capture the remaining weekly hearings
   // (multiples of 14 are already saved at the beginning of each step).
   const hearings=[...Array.from({length:26},(_,i)=>i+1),35,49,63,77,86,91,105,119,133,147,161,164,172];
+  if(passive){
+    waitingReport(w,audit,dir,build);
+    for(const d of [16,17,18,22,23,26,27,164]){
+      if(day<d&&options.until>=d){
+        await advance({...options,until:d-1});
+        if(!w.finished){
+          assert.equal(w.day,d);
+          waitingReport(w,audit,dir,build);
+          if([17,22].includes(d))checkpoint44();
+        }
+      }
+    }
+  }
+  if(compact)waitingReport(w,audit,dir,build);
   if(arg.observer)for(const d of hearings){
     if(day<d&&options.until>=d){
       await advance({...options,until:d-1});
-      if(!w.finished){assert.equal(w.day,d);checkpoint44()}
+      if(!w.finished){
+        assert.equal(w.day,d);checkpoint44();
+        if(compact&&[16,17,18,22,23,26,164].includes(d))waitingReport(w,audit,dir,build);
+      }
     }
   }
   if(audit&&day<=26&&options.until>=26){
     await advance({...options,until:26});
     assert.equal(w.day,27);
     marketSnapshot(w,audit,dir,build,'deadline');
+    if(compact){waitingReport(w,audit,dir,build);checkpoint44()}
   }
   if(w.day<=options.until)await advance(options);
   if(w.finished)continuity?.record('before-close');
@@ -174,6 +215,7 @@ while (w.year <= seasons && steps-- > 0) {
     moves:w.moves, youth:w.youth, retired:w.retired};
   if (w.finished) {
     if(arg.observer)checkpoint44();
+    if(trackWaiting)waitingReport(w,audit,dir,build);
     assert.equal(played.length, w.fixtures.length);
     if(neutral)assert(played.every(f=>!f.quick13));
     if(audit){
@@ -195,6 +237,7 @@ while (w.year <= seasons && steps-- > 0) {
       summary.retiredAfter=w.retired;
       summary.closures=w.estates22?.filter(e=>e.year===year).length||0;
       summary.afterValid=audit.storage.validWorld(w);
+      if(trackWaiting)waitingReport(w,audit,dir,build);
       const h=w.history[0];
       const closing=Object.values(h.clubs).map(t=>t.money).filter(Boolean).concat(Object.values(h.unrankedMoney22||{}));
       summary.clubBooks=closing.length;
@@ -206,8 +249,8 @@ while (w.year <= seasons && steps-- > 0) {
   }
   summary.clubs=checkClubs();
   summary.applicants=summary.clubs-count;
-  const data = serialize({build, roundBuild, seed, half, passive, node:process.versions.node, w, lineups:lineups?.rows});
-  if(passive){
+  const data = serialize({build, roundBuild, seed, half, passive, compact, node:process.versions.node, w, lineups:lineups?.rows});
+  if(trackWaiting){
     // Persist the measured size separately from V8's restart format.
     // Atomic overwrite also makes a repeated segment idempotent.
     summary.rawBytes=Buffer.byteLength(JSON.stringify(w));
@@ -227,7 +270,7 @@ while (w.year <= seasons && steps-- > 0) {
       summary.withdrawals=(w.withdrawals22||[]).filter(e=>e.year===year).map(
         ({club,day,division})=>({club,day,division}));
     }
-    assert(!summary.finished||summary.valid&&summary.afterValid&&!summary.issues,
+    assert(!summary.finished||summary.valid&&summary.afterValid&&!summary.issues&&!summary.cash.issues.length&&summary.unexplained42===0,
       'Eindejaarscontrole mislukt in seizoen '+year);
     // Annual loan clauses settle after the last-match snapshot. The new
     // opening can already contain arrivals dated next year. Keep only the

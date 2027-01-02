@@ -1,0 +1,137 @@
+{
+  "build": "f642dc0fe4761fe25207048856ce75361fdec5e37fb7d1a595082e0d6c537c2c",
+  "seed": 23901,
+  "opening": {
+    "clubs": 272,
+    "players": 2399,
+    "assigned": 0,
+    "expires": 851,
+    "rights": 1548,
+    "guide": 9066798000,
+    "security": 9066798000
+  },
+  "through": 2,
+  "checked": 26711,
+  "distinct": 18652,
+  "submitted": 2,
+  "delivered": 2,
+  "bids": [
+    {
+      "id": "ppb7gs5-7",
+      "name": "Pedro Fernandes",
+      "from": "c267",
+      "to": "c264",
+      "key": "c264/c267/ppb7gs5-7",
+      "day": 0,
+      "seller": "Belenenses",
+      "buyer": "Portimonense",
+      "quote": {
+        "day": 0,
+        "estimate": 146000,
+        "asset": 84000,
+        "ask": 58000,
+        "start": 38000
+      },
+      "bid": 58000,
+      "held": false,
+      "split": false,
+      "sign": 1000,
+      "delivered": 0
+    },
+    {
+      "id": "p1focov5-5",
+      "name": "Wout van der Linden",
+      "from": "c32",
+      "to": "c270",
+      "key": "c270/c32/p1focov5-5",
+      "day": 1,
+      "seller": "MVV Maastricht",
+      "buyer": "Amarante",
+      "quote": {
+        "day": 1,
+        "estimate": 22000,
+        "asset": 26000,
+        "ask": 14000,
+        "start": 13000
+      },
+      "bid": 13000,
+      "held": false,
+      "split": false,
+      "sign": 0,
+      "delivered": 1
+    }
+  ],
+  "sales": [
+    {
+      "id": "ppb7gs5-7",
+      "name": "Pedro Fernandes",
+      "from": "c267",
+      "to": "c264",
+      "price": 58000,
+      "share": 0,
+      "day": 0,
+      "bid": {
+        "id": "ppb7gs5-7",
+        "name": "Pedro Fernandes",
+        "from": "c267",
+        "to": "c264",
+        "key": "c264/c267/ppb7gs5-7",
+        "day": 0,
+        "seller": "Belenenses",
+        "buyer": "Portimonense",
+        "quote": {
+          "day": 0,
+          "estimate": 146000,
+          "asset": 84000,
+          "ask": 58000,
+          "start": 38000
+        },
+        "bid": 58000,
+        "held": false,
+        "split": false,
+        "sign": 1000,
+        "delivered": 0
+      },
+      "net": 58000,
+      "now": 58000,
+      "later": 0,
+      "ifPromoted": 0
+    },
+    {
+      "id": "p1focov5-5",
+      "name": "Wout van der Linden",
+      "from": "c32",
+      "to": "c270",
+      "price": 13000,
+      "share": 0,
+      "day": 1,
+      "bid": {
+        "id": "p1focov5-5",
+        "name": "Wout van der Linden",
+        "from": "c32",
+        "to": "c270",
+        "key": "c270/c32/p1focov5-5",
+        "day": 1,
+        "seller": "MVV Maastricht",
+        "buyer": "Amarante",
+        "quote": {
+          "day": 1,
+          "estimate": 22000,
+          "asset": 26000,
+          "ask": 14000,
+          "start": 13000
+        },
+        "bid": 13000,
+        "held": false,
+        "split": false,
+        "sign": 0,
+        "delivered": 1
+      },
+      "net": 13000,
+      "now": 13000,
+      "later": 0,
+      "ifPromoted": 1000
+    }
+  ],
+  "repeated": "4b1377f7bc22f61198ee9a2437b7c28e02819284d7082ccbe34b6859ebd27690"
+}

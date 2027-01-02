@@ -1,0 +1,30 @@
+{
+  "kern": "2dfb89039df74d2bddeec34837cca1bb7d858db8f28770f45ab7a13470871cfa",
+  "start": 23901,
+  "result": [
+    {
+      "dag": 0,
+      "duels": 0,
+      "bytes": 2891322,
+      "wereld": "9f8956b8d9e1063051dd42da44184cf9c3ebf4977af95243b372c5adb38160e1"
+    },
+    {
+      "dag": 17,
+      "duels": 0,
+      "bytes": 4987044,
+      "wereld": "e7eb16e923bd8265a6a5d9158387f0416c792d068d4b68358d6c8b28ae29efa8"
+    },
+    {
+      "dag": 19,
+      "duels": 16,
+      "bytes": 5748181,
+      "wereld": "2acb326e39433926718d91138b232be3c6dda0569267e3b2e53956965c6c67ca"
+    },
+    {
+      "dag": 27,
+      "duels": 16,
+      "bytes": 6036247,
+      "wereld": "3fe3e4377b418b5a8f883188d64579a93be1f0ec0a53f936d403d51b733a4f70"
+    }
+  ]
+}

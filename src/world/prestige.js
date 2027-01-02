@@ -14,7 +14,7 @@ const modWorldPrestige=(()=>{
  const pack=(d,e,h,q)=>[d,e,h,q].map(x=>Math.round(1000*clamp(x))/1000);
  const score=a=>round(a[0]*.50+a[1]*.25+a[2]*.15+a[3]*.10);
  function base(t,legacy=false){
-  const data=!t.founded21&&!legacy&&modDataPedigree[t.id];
+  const data=!t.founded21&&!legacy&&(modDataPedigree[t.id]||modDataClubs.formerPedigree[t.id]);
   const d=t.founded21?0:clamp(72-15*t.division);
   return pack(...(data||[d,0,d*.6]),quality(t));
  }
@@ -65,9 +65,19 @@ const modWorldPrestige=(()=>{
    let prev=initial;
    for(const h of w.history.slice().reverse()){
     const stages=results(h),rows={};
+    // A partial import may still have the original readings, including
+    // clubs that closed later. Keep those data only for years they existed.
+    for(const [id,saved] of Object.entries(h.prestige36||{})){
+     const old=w.defunct22?.[id],club=w.teams[id]||old;
+     if(!club||club.founded21?.year>h.year||old?.year<h.year)continue;
+     if(Array.isArray(saved)&&saved.length===4&&saved.every(x=>Number.isFinite(x)&&x>=0&&x<=100))rows[id]=saved;
+    }
     for(const t of Object.values(w.teams)){
+     if(rows[t.id]||t.founded21?.year>h.year)continue;
      const r=h.clubs?.[t.id];
-     if(!r||t.founded21?.year>h.year)continue;
+     // The normal closing applies the same carry-over even when the
+     // club did not register. Do not lose that year on an old import.
+     if(!r&&!modWorldSeasonRecord.unranked49(h,t.id))continue;
      rows[t.id]=advance(prev[t.id]||initial[t.id],...season(t,r,h.winners||{},stages[t.id]),0);
     }
     h.prestige36=rows;prev=rows;

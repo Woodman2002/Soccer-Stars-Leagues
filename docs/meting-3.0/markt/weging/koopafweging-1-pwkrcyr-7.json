@@ -1,0 +1,138 @@
+{
+  "reference": "d4ede470668f3ab5aa01de540b22fe5dcb7bcd2855ff663a388a206de0d6de79",
+  "trial": "116a6139ba60face7871485d5a1a8a1f183a4e645df5758ab39fd77e2be1593e",
+  "round": "61dcb3302d77487f1e97fe138dcae2228ea26b344b904dfe1c08e8e382d9759c",
+  "year": 1,
+  "first": 164,
+  "last": 172,
+  "id": "pwkrcyr-7",
+  "club": "c47",
+  "stages": [
+    {
+      "day": 169,
+      "name": "Sandro Rizzo",
+      "seller": "AC Milan",
+      "buyer": "Nottingham Forest",
+      "route": "voorcontract",
+      "asked": true,
+      "same": true,
+      "role": 2,
+      "share": 6.09579065006231e-10,
+      "years": 3,
+      "weekly": 1531,
+      "sign": 15000,
+      "fee": 0,
+      "start": 173,
+      "age": 28,
+      "value": 59,
+      "current": 0.000006366768626973845,
+      "next": 0.000006366768626973845,
+      "before": {
+        "score": -0.5619409530009377,
+        "sport": 0.37735212811186924,
+        "penalty": 0.939293081112807,
+        "upfront": 15000,
+        "weeks": 156,
+        "cost": 253836,
+        "marketable": 6.341806681749031e-10,
+        "placement": 0,
+        "development": 0
+      },
+      "after": {
+        "score": -0.5368052195743651,
+        "sport": 0.4024878615384419,
+        "penalty": 0.939293081112807,
+        "upfront": 15000,
+        "weeks": 156,
+        "cost": 253836,
+        "marketable": 6.341806681749031e-10,
+        "placement": 0,
+        "development": 0
+      }
+    },
+    {
+      "day": 169,
+      "name": "Sandro Rizzo",
+      "seller": "AC Milan",
+      "buyer": "Nottingham Forest",
+      "route": "koop",
+      "asked": true,
+      "same": true,
+      "role": 2,
+      "share": 6.09579065006231e-10,
+      "years": 3,
+      "weekly": 1562,
+      "sign": 3000,
+      "fee": 393000,
+      "start": 169,
+      "age": 28,
+      "value": 59,
+      "current": 0.000006366768626973845,
+      "next": 0.000006366768626973845,
+      "before": {
+        "score": 0.5522214433661043,
+        "sport": 1.813447559171436,
+        "penalty": 1.2612261158053317,
+        "upfront": 397562,
+        "weeks": 157,
+        "cost": 641234,
+        "marketable": 6.317381871386709e-10,
+        "placement": 0,
+        "development": 0
+      },
+      "after": {
+        "score": -1.3276574230828133,
+        "sport": 0.4024878615384419,
+        "penalty": 1.7301452846212553,
+        "upfront": 397562,
+        "weeks": 157,
+        "cost": 641234,
+        "marketable": 6.317381871386709e-10,
+        "placement": 0,
+        "development": 0
+      }
+    }
+  ],
+  "balances": [
+    {
+      "day": 165,
+      "cash": 2988602,
+      "sha": "5f5e0ebf4372cac99d10792ef7800275ffa95e38504ed5bf3aea9f25e617c848"
+    },
+    {
+      "day": 166,
+      "cash": 2994011,
+      "sha": "21f9d61b75b46952b5ce409dcb99ad72a01dbe96c8a81f1d6914ce117995a9c4"
+    },
+    {
+      "day": 167,
+      "cash": 5113511,
+      "sha": "c28b1593d625fe8ba66cc69bf6ef5e3f63038ecaaf1daa45337851620ee101ea"
+    },
+    {
+      "day": 168,
+      "cash": 5113511,
+      "sha": "a84ab14f456459ea2645b3e6b2c42e483ecaa18a41c654a20835b750217e8007"
+    },
+    {
+      "day": 169,
+      "cash": 5113511,
+      "sha": "c55f0b9baf1269c1afa4bcb6cf468ac22e1cd8b75b95dfb9e218f9f22b0d2c3d"
+    },
+    {
+      "day": 170,
+      "cash": 4059155,
+      "sha": "39aa7c6bbaf97ed3dc8aaf003bf34828991b8acd762921ca9c9ce84e37aa30b9"
+    },
+    {
+      "day": 171,
+      "cash": 4059155,
+      "sha": "991d704bce9394b3e7928a6b57b870af1799d73e64894af8b155c5c9c6d271f8"
+    },
+    {
+      "day": 172,
+      "cash": 6568155,
+      "sha": "e52ffd40eb71a8c57b4db5ce91ab782e4a74bf567fa74c66f332491d71a2760c"
+    }
+  ]
+}

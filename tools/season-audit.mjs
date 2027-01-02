@@ -105,7 +105,7 @@ export function marketSnapshot(w,{players,finance,jobs},dir,build,stage){
       coachLevel:t.manager,interim:!!t.boss20?.caretaker21,...strength(t,players),
       annualCapacity:rounded(plan.capacity),annualWages:rounded(52*plan.weekly),cash:t.cash,
       arrears:(t.playerDue11||0)+(t.salaryDue22||0),debt:t.debt20||0,
-      roster:t.roster.map(p=>({id:p.id,name:p.name,age:p.age,rating:players.overall(p),
+      roster:t.roster.map(p=>({id:p.id,name:p.name,age:p.age,rating:players.overall(p),nat:p.nat,
         contract:p.contract,weekly:players.wage(p),academy:p.school29?.[0],owner:p.loan?.owner,share:p.loan?.share,
         request:p.mood17?.request,sporting:p.mood17?.sport41,promise:p.mood17?.promise20?.kind}))};
   }

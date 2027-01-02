@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "build": "d4ede470668f3ab5aa01de540b22fe5dcb7bcd2855ff663a388a206de0d6de79",
+    "roundBuild": "61dcb3302d77487f1e97fe138dcae2228ea26b344b904dfe1c08e8e382d9759c",
+    "source": "3cf94f9f1b2737c2bf80ff9eb1d242ff26f714d08bed1e097ac072dd0d377c3c",
+    "id": "c68",
+    "year": 2,
+    "node": "24.22.3",
+    "protocol": "Open verkoop voor hoogste lonen tot verschil met loonruimte is bereikt."
+  },
+  "match17": "31786b763f00cedc5dec457ccccbc1f78804b8ba46b9e5d5ef3ba9dfa7ffc1a1",
+  "choice": {
+    "gap": 11032710,
+    "annual": 12512500,
+    "listed": [
+      {
+        "id": "p1xmvs2p-0",
+        "name": "Gio Martinez",
+        "weekly": 128179
+      },
+      {
+        "id": "p1x2wkor-2",
+        "name": "Leon Hartmann",
+        "weekly": 112446
+      }
+    ]
+  },
+  "controls": [
+    {
+      "stage": "opening",
+      "equal": false,
+      "cash": 0,
+      "annual": 0,
+      "roster": true,
+      "tx": true
+    },
+    {
+      "stage": "dag17",
+      "equal": false,
+      "cash": 0,
+      "annual": 0,
+      "roster": true,
+      "tx": true
+    },
+    {
+      "stage": "dag18",
+      "equal": false,
+      "cash": 0,
+      "annual": 0,
+      "roster": true,
+      "tx": true
+    },
+    {
+      "stage": "dag22",
+      "equal": false,
+      "cash": 0,
+      "annual": 0,
+      "roster": true,
+      "tx": true
+    },
+    {
+      "stage": "dag27",
+      "equal": false,
+      "cash": 0,
+      "annual": 0,
+      "roster": true,
+      "tx": true
+    },
+    {
+      "stage": "dag164",
+      "equal": false,
+      "cash": 0,
+      "annual": 0,
+      "roster": true,
+      "tx": true
+    },
+    {
+      "stage": "dag172",
+      "equal": false,
+      "cash": 391268,
+      "annual": 925548,
+      "roster": true,
+      "tx": true
+    },
+    {
+      "stage": "einde",
+      "equal": false,
+      "cash": 373469,
+      "annual": 925548,
+      "roster": true,
+      "tx": true
+    },
+    {
+      "stage": "volgend",
+      "equal": false,
+      "cash": 373469,
+      "annual": 925548,
+      "roster": true,
+      "tx": true
+    },
+    {
+      "stage": "inschrijving",
+      "equal": false,
+      "cash": 1307318,
+      "annual": -1135023,
+      "roster": false,
+      "tx": false
+    },
+    {
+      "stage": "toelating",
+      "equal": false,
+      "cash": 1300032,
+      "annual": -1145836,
+      "roster": false,
+      "tx": false
+    },
+    {
+      "stage": "voorwedstrijd",
+      "equal": false,
+      "cash": -39586166,
+      "annual": -1304943,
+      "roster": false,
+      "tx": false
+    }
+  ],
+  "tweede_seizoen": [
+    {
+      "played": 2277,
+      "team": 17,
+      "results": "dd4bff9fe1b2f4d227a5788a90f0929ebbd234fa4e4f6774a95ed93c3898045e",
+      "lineups": "5074e6beab815afbdbcdc3a8338e6814a290e8fa433ffb6ae1aac7996cea7b75"
+    },
+    {
+      "played": 2277,
+      "team": 17,
+      "results": "dd4bff9fe1b2f4d227a5788a90f0929ebbd234fa4e4f6774a95ed93c3898045e",
+      "lineups": "5074e6beab815afbdbcdc3a8338e6814a290e8fa433ffb6ae1aac7996cea7b75"
+    }
+  ],
+  "eerste_duel": [
+    {
+      "played": 2324,
+      "team": 19,
+      "results": "1538cf82af95d78bf56b72506feaebe48249361cba544d3917d3dce8cd72e632",
+      "lineups": "762093f528f0d4bb8c80f88f562d048576835f0885477856de5d0a2f28de5f2e"
+    },
+    {
+      "played": 152,
+      "team": 1,
+      "results": "e6b7ae37762555041d68881616f095610027cb4043c9d31d8dabe7575339139a",
+      "lineups": "5805825f24ec325e50da708dd076740e4041f95b3fc7c5c2cc2b5a04b6cb231a"
+    }
+  ]
+}

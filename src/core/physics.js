@@ -190,7 +190,7 @@ function fitsCorner(x,y,r){
  const dx=CORNER-Math.min(x,W-x),dy=CORNER-Math.min(y,H-y);
  return dx<=0||dy<=0||bend.every(n=>dx*n.x+dy*n.y<=CORNER-r+1e-8);
 }
-function bendHit(b,dt){
+function bendHit(b,dt,r=b.r){
  const sx=b.x<W/2?1:-1,sy=b.y<H/2?1:-1;
  const dx=(sx>0?b.x:W-b.x)-CORNER,dy=(sy>0?b.y:H-b.y)-CORNER;
  const u=b.vx*sx,v=b.vy*sy;
@@ -198,7 +198,7 @@ function bendHit(b,dt){
  for(const n of bend){
   const closing=-(u*n.x+v*n.y);
   if(closing<=SPEED_EPS)continue;
-  const gap=CORNER-b.r+dx*n.x+dy*n.y;
+  const gap=CORNER-r+dx*n.x+dy*n.y;
   // A pre-8 save may start behind the new cushion. Allow it to leave
   // freely, but reflect further inward motion without relocating the body.
   const t=gap/closing;
@@ -407,15 +407,34 @@ function freeSteps(board){
   if(a.off21||(!vx&&!vy))continue;
   moving=true;
   const r=a.r+1e-6;
-  if(a.x<=r||a.x>=W-r)return 0;
-  if(vx<0)seconds=Math.min(seconds,(r-a.x)/vx);
-  else if(vx>0)seconds=Math.min(seconds,(W-r-a.x)/vx);
+  if(a.x<=r||a.x>=W-r){
+   // The strip between the inner post tangents also clears both sides
+   // of the net. End the batch before exiting that strip or reaching
+   // the scoring line (ball) or the back of the net (disc).
+   const lo=top+POST+r,hi=bottom-POST-r;
+   if(a.y<=lo||a.y>=hi)return 0;
+   if(vy<0)seconds=Math.min(seconds,(lo-a.y)/vy);
+   else if(vy>0)seconds=Math.min(seconds,(hi-a.y)/vy);
+   const end=a.side<0?-a.r+1e-6:r-DEPTH;
+   if(vx<0)seconds=Math.min(seconds,(end-a.x)/vx);
+   else if(vx>0)seconds=Math.min(seconds,(W-end-a.x)/vx);
+  }else{
+   if(vx<0)seconds=Math.min(seconds,(r-a.x)/vx);
+   else if(vx>0)seconds=Math.min(seconds,(W-r-a.x)/vx);
+  }
   if(vy<0)seconds=Math.min(seconds,(r-a.y)/vy);
   else if(vy>0)seconds=Math.min(seconds,(H-r-a.y)/vy);
   // Stop batching before entering a corner square, even if neither
   // straight rail is in reach yet.
   const dx=Math.min(a.x,W-a.x)-CORNER,dy=Math.min(a.y,H-a.y)-CORNER;
-  if(dx<=Math.abs(vx)*seconds&&dy<=Math.abs(vy)*seconds){
+  if(dx<=0&&dy<=0){
+   // Stay in this quadrant so the corner's inward normals remain valid.
+   // The inflated radius stops batching before the actual cushion.
+   if(vx)seconds=Math.min(seconds,(W/2-CORNER)/Math.abs(vx));
+   if(vy)seconds=Math.min(seconds,(H/2-CORNER)/Math.abs(vy));
+   const hit=bendHit(a,seconds,r);
+   if(hit)seconds=hit.t;
+  }else if(dx<=Math.abs(vx)*seconds&&dy<=Math.abs(vy)*seconds){
    seconds=Math.min(seconds,Math.max(dx>0?dx/Math.abs(vx):0,dy>0?dy/Math.abs(vy):0));
   }
   if(seconds<2*DT)return 0;

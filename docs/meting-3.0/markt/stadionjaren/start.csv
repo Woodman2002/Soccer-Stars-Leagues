@@ -1,0 +1,817 @@
+﻿proef;id;club;land;klasse;spelers;kas
+240;c0;PSV;Nederland;1;9;15771000
+240;c1;Feyenoord;Nederland;1;9;10490000
+240;c2;Ajax;Nederland;1;9;9164000
+240;c3;AZ;Nederland;1;9;7006000
+240;c4;FC Twente;Nederland;1;9;6131000
+240;c5;N.E.C.;Nederland;1;9;3628000
+240;c6;FC Utrecht;Nederland;1;9;3191000
+240;c7;sc Heerenveen;Nederland;1;9;3191000
+240;c8;Go Ahead Eagles;Nederland;2;9;2190000
+240;c9;Sparta Rotterdam;Nederland;2;9;1939000
+240;c10;FC Groningen;Nederland;2;9;1939000
+240;c11;Fortuna Sittard;Nederland;2;9;1939000
+240;c12;PEC Zwolle;Nederland;2;9;1530000
+240;c13;Heracles Almelo;Nederland;2;9;1530000
+240;c14;Excelsior;Nederland;2;9;1364000
+240;c15;SC Cambuur;Nederland;2;9;1220000
+240;c16;ADO Den Haag;Nederland;3;9;1220000
+240;c17;NAC Breda;Nederland;3;9;1094000
+240;c18;Telstar;Nederland;3;9;1094000
+240;c19;FC Volendam;Nederland;3;9;890000
+240;c20;Almere City;Nederland;3;9;807000
+240;c21;RKC Waalwijk;Nederland;3;9;807000
+240;c22;Willem II;Nederland;3;9;735000
+240;c23;Roda JC Kerkrade;Nederland;3;9;618000
+240;c24;De Graafschap;Nederland;4;9;570000
+240;c25;FC Emmen;Nederland;4;9;529000
+240;c26;Vitesse;Nederland;4;9;529000
+240;c27;FC Den Bosch;Nederland;4;9;529000
+240;c28;VVV-Venlo;Nederland;4;9;493000
+240;c29;FC Dordrecht;Nederland;4;9;434000
+240;c30;TOP Oss;Nederland;4;9;434000
+240;c31;FC Eindhoven;Nederland;4;9;410000
+240;c32;MVV Maastricht;Nederland;5;9;410000
+240;c33;Helmond Sport;Nederland;5;9;389000
+240;c34;Arsenal;Engeland;1;9;164090000
+240;c35;Manchester City;Engeland;1;9;94351000
+240;c36;Liverpool;Engeland;1;9;71566000
+240;c37;Chelsea;Engeland;1;9;35908000
+240;c38;Aston Villa;Engeland;1;9;35908000
+240;c39;Manchester United;Engeland;1;9;31292000
+240;c40;Tottenham;Engeland;1;9;31292000
+240;c41;Newcastle United;Engeland;1;9;31292000
+240;c42;Brighton;Engeland;2;9;31292000
+240;c43;Bournemouth;Engeland;2;9;31292000
+240;c44;Brentford;Engeland;2;9;23775000
+240;c45;Everton;Engeland;2;9;20730000
+240;c46;Crystal Palace;Engeland;2;9;20730000
+240;c47;Nottingham Forest;Engeland;2;9;18079000
+240;c48;Leeds United;Engeland;2;9;18079000
+240;c49;Fulham;Engeland;2;9;15771000
+240;c50;West Ham;Engeland;3;9;10490000
+240;c51;Wolves;Engeland;3;9;9164000
+240;c52;Sunderland;Engeland;3;9;9164000
+240;c53;Coventry City;Engeland;3;9;6131000
+240;c54;Southampton;Engeland;3;9;5370000
+240;c55;Burnley;Engeland;3;9;3628000
+240;c56;Middlesbrough;Engeland;3;9;3628000
+240;c57;West Brom;Engeland;3;9;2810000
+240;c58;Sheffield United;Engeland;4;9;2479000
+240;c59;Norwich City;Engeland;4;9;2479000
+240;c60;Stoke City;Engeland;4;9;2479000
+240;c61;Portsmouth;Engeland;4;9;2190000
+240;c62;Leicester City;Engeland;4;9;1939000
+240;c63;Bristol City;Engeland;4;9;1939000
+240;c64;Derby County;Engeland;4;9;1720000
+240;c65;Watford;Engeland;4;9;1530000
+240;c66;Oxford United;Engeland;5;9;1530000
+240;c67;Plymouth Argyle;Engeland;5;9;1094000
+240;c68;Bayern München;Duitsland;1;9;142881000
+240;c69;Borussia Dortmund;Duitsland;1;9;41210000
+240;c70;Bayer Leverkusen;Duitsland;1;9;31292000
+240;c71;RB Leipzig;Duitsland;1;9;27274000
+240;c72;VfB Stuttgart;Duitsland;1;9;20730000
+240;c73;Freiburg;Duitsland;1;9;18079000
+240;c74;Eintracht Frankfurt;Duitsland;1;9;15771000
+240;c75;Hoffenheim;Duitsland;1;9;10490000
+240;c76;Werder Bremen;Duitsland;2;9;9164000
+240;c77;Mainz 05;Duitsland;2;9;8010000
+240;c78;Borussia Mönchengladbach;Duitsland;2;9;7006000
+240;c79;Augsburg;Duitsland;2;9;7006000
+240;c80;Wolfsburg;Duitsland;2;9;6131000
+240;c81;Union Berlin;Duitsland;2;9;6131000
+240;c82;1. FC Köln;Duitsland;2;9;5370000
+240;c83;Hamburger SV;Duitsland;2;9;5370000
+240;c84;Hertha BSC;Duitsland;3;9;4707000
+240;c85;Paderborn;Duitsland;3;9;4707000
+240;c86;Elversberg;Duitsland;3;9;4707000
+240;c87;Schalke 04;Duitsland;3;9;3628000
+240;c88;Kaiserslautern;Duitsland;3;9;3191000
+240;c89;St. Pauli;Duitsland;3;9;3191000
+240;c90;Hannover 96;Duitsland;3;9;2810000
+240;c91;Nürnberg;Duitsland;3;9;2810000
+240;c92;Bochum;Duitsland;4;9;2810000
+240;c93;Darmstadt;Duitsland;4;9;2479000
+240;c94;Holstein Kiel;Duitsland;4;9;2479000
+240;c95;Magdeburg;Duitsland;4;9;2479000
+240;c96;Karlsruher SC;Duitsland;4;9;2190000
+240;c97;Arminia Bielefeld;Duitsland;4;9;2190000
+240;c98;Dynamo Dresden;Duitsland;4;9;1720000
+240;c99;Fortuna Düsseldorf;Duitsland;4;9;1530000
+240;c100;Greuther Fürth;Duitsland;5;9;1530000
+240;c101;Preußen Münster;Duitsland;5;9;1094000
+240;c102;FC Barcelona;Spanje;1;9;142881000
+240;c103;Real Madrid;Spanje;1;9;124418000
+240;c104;Atlético Madrid;Spanje;1;9;54297000
+240;c105;Real Betis;Spanje;1;9;23775000
+240;c106;Villarreal;Spanje;1;9;18079000
+240;c107;Athletic Bilbao;Spanje;1;9;15771000
+240;c108;Real Sociedad;Spanje;1;9;15771000
+240;c109;Valencia;Spanje;1;9;10490000
+240;c110;Celta Vigo;Spanje;2;9;10490000
+240;c111;Rayo Vallecano;Spanje;2;9;10490000
+240;c112;Sevilla;Spanje;2;9;9164000
+240;c113;Alavés;Spanje;2;9;9164000
+240;c114;Osasuna;Spanje;2;9;8010000
+240;c115;Espanyol;Spanje;2;9;8010000
+240;c116;Mallorca;Spanje;2;9;8010000
+240;c117;Girona;Spanje;2;9;7006000
+240;c118;Levante;Spanje;3;9;7006000
+240;c119;Elche;Spanje;3;9;7006000
+240;c120;Getafe;Spanje;3;9;6131000
+240;c121;Almería;Spanje;3;9;6131000
+240;c122;Racing Santander;Spanje;3;9;5370000
+240;c123;Las Palmas;Spanje;3;9;4707000
+240;c124;Eibar;Spanje;3;9;3628000
+240;c125;Real Oviedo;Spanje;3;9;3628000
+240;c126;Granada;Spanje;4;9;3191000
+240;c127;Málaga;Spanje;4;9;3191000
+240;c128;Leganés;Spanje;4;9;2810000
+240;c129;Sporting Gijón;Spanje;4;9;2810000
+240;c130;Valladolid;Spanje;4;9;2190000
+240;c131;Cádiz;Spanje;4;9;2190000
+240;c132;Tenerife;Spanje;4;9;2190000
+240;c133;Mirandés;Spanje;4;9;1939000
+240;c134;Huesca;Spanje;5;9;1720000
+240;c135;Zaragoza;Spanje;5;9;1364000
+240;c136;Inter;Italië;1;9;54297000
+240;c137;Roma;Italië;1;9;35908000
+240;c138;AC Milan;Italië;1;9;27274000
+240;c139;Juventus;Italië;1;9;27274000
+240;c140;Napoli;Italië;1;9;27274000
+240;c141;Como;Italië;1;9;27274000
+240;c142;Lazio;Italië;1;9;23775000
+240;c143;Atalanta;Italië;1;9;20730000
+240;c144;Bologna;Italië;2;9;18079000
+240;c145;Fiorentina;Italië;2;9;12013000
+240;c146;Torino;Italië;2;9;7006000
+240;c147;Genoa;Italië;2;9;7006000
+240;c148;Udinese;Italië;2;9;5370000
+240;c149;Cagliari;Italië;2;9;5370000
+240;c150;Frosinone;Italië;2;9;5370000
+240;c151;Parma;Italië;2;9;4707000
+240;c152;Sassuolo;Italië;3;9;4707000
+240;c153;Lecce;Italië;3;9;4130000
+240;c154;Venezia;Italië;3;9;4130000
+240;c155;Monza;Italië;3;9;4130000
+240;c156;Palermo;Italië;3;9;3191000
+240;c157;Cremonese;Italië;3;9;3191000
+240;c158;Verona;Italië;3;9;2810000
+240;c159;Pisa;Italië;3;9;2810000
+240;c160;Modena;Italië;4;9;2190000
+240;c161;Catanzaro;Italië;4;9;1720000
+240;c162;Empoli;Italië;4;9;1530000
+240;c163;Cesena;Italië;4;9;1530000
+240;c164;Juve Stabia;Italië;4;9;1530000
+240;c165;Spezia;Italië;4;9;1364000
+240;c166;Sampdoria;Italië;4;9;1220000
+240;c167;Bari;Italië;4;9;1220000
+240;c168;Carrarese;Italië;5;9;1220000
+240;c169;Brescia;Italië;5;9;672000
+240;c170;Paris Saint-Germain;Frankrijk;1;9;188453000
+240;c171;Marseille;Frankrijk;1;9;15771000
+240;c172;Monaco;Frankrijk;1;9;15771000
+240;c173;Lyon;Frankrijk;1;9;15771000
+240;c174;Lille;Frankrijk;1;9;15771000
+240;c175;Lens;Frankrijk;1;9;10490000
+240;c176;Rennes;Frankrijk;1;9;10490000
+240;c177;Strasbourg;Frankrijk;1;9;10490000
+240;c178;Brest;Frankrijk;2;9;8010000
+240;c179;Nice;Frankrijk;2;9;7006000
+240;c180;Toulouse;Frankrijk;2;9;7006000
+240;c181;Paris FC;Frankrijk;2;9;7006000
+240;c182;Lorient;Frankrijk;2;9;5370000
+240;c183;Auxerre;Frankrijk;2;9;4707000
+240;c184;Reims;Frankrijk;2;9;3191000
+240;c185;Saint-Étienne;Frankrijk;2;9;3191000
+240;c186;Troyes;Frankrijk;3;9;3191000
+240;c187;Nantes;Frankrijk;3;9;2810000
+240;c188;Le Havre;Frankrijk;3;9;2810000
+240;c189;Montpellier;Frankrijk;3;9;2479000
+240;c190;Metz;Frankrijk;3;9;2479000
+240;c191;Annecy;Frankrijk;3;9;1939000
+240;c192;Rodez;Frankrijk;3;9;1720000
+240;c193;Dunkerque;Frankrijk;3;9;1720000
+240;c194;Bordeaux;Frankrijk;4;9;1530000
+240;c195;Guingamp;Frankrijk;4;9;1530000
+240;c196;Dijon;Frankrijk;4;9;1364000
+240;c197;Pau;Frankrijk;4;9;1364000
+240;c198;Clermont;Frankrijk;4;9;1220000
+240;c199;Grenoble;Frankrijk;4;9;1220000
+240;c200;Laval;Frankrijk;4;9;1220000
+240;c201;Amiens;Frankrijk;4;9;1094000
+240;c202;Bastia;Frankrijk;5;9;985000
+240;c203;Caen;Frankrijk;5;9;807000
+240;c204;Union SG;België;1;9;23775000
+240;c205;Club Brugge;België;1;9;20730000
+240;c206;Anderlecht;België;1;9;7006000
+240;c207;Genk;België;1;9;7006000
+240;c208;Gent;België;1;9;4707000
+240;c209;Charleroi;België;1;9;4130000
+240;c210;Sint-Truiden;België;1;9;4130000
+240;c211;Antwerp;België;1;9;2810000
+240;c212;Standard;België;2;9;2810000
+240;c213;Mechelen;België;2;9;2810000
+240;c214;Westerlo;België;2;9;2810000
+240;c215;Cercle Brugge;België;2;9;2190000
+240;c216;Zulte Waregem;België;2;9;2190000
+240;c217;OH Leuven;België;2;9;1939000
+240;c218;Beveren;België;2;9;1939000
+240;c219;Beerschot;België;2;9;1530000
+240;c220;La Louvière;België;3;9;1364000
+240;c221;Kortrijk;België;3;9;1220000
+240;c222;Lommel;België;3;9;1220000
+240;c223;Dender;België;3;9;1220000
+240;c224;RWDM;België;3;9;807000
+240;c225;Patro Eisden;België;3;9;807000
+240;c226;Eupen;België;3;9;672000
+240;c227;Lierse;België;3;9;529000
+240;c228;Francs Borains;België;4;9;529000
+240;c229;Lokeren;België;4;9;461000
+240;c230;Virton;België;4;9;461000
+240;c231;Seraing;België;4;9;434000
+240;c232;Heist;België;4;9;389000
+240;c233;Tubize;België;4;9;371000
+240;c234;Knokke;België;4;9;371000
+240;c235;Deinze;België;4;9;303000
+240;c236;Oostende;België;5;9;290000
+240;c237;Roeselare;België;5;9;285000
+240;c238;Benfica;Portugal;1;9;31292000
+240;c239;Sporting CP;Portugal;1;9;31292000
+240;c240;Porto;Portugal;1;9;27274000
+240;c241;Braga;Portugal;1;9;10490000
+240;c242;Famalicão;Portugal;1;9;4707000
+240;c243;Vitória SC;Portugal;1;9;3628000
+240;c244;Gil Vicente;Portugal;1;9;3628000
+240;c245;Santa Clara;Portugal;1;9;3191000
+240;c246;Moreirense;Portugal;2;9;2810000
+240;c247;Arouca;Portugal;2;9;2810000
+240;c248;Rio Ave;Portugal;2;9;2190000
+240;c249;Estoril;Portugal;2;9;2190000
+240;c250;Casa Pia;Portugal;2;9;1720000
+240;c251;Nacional;Portugal;2;9;1720000
+240;c252;Tondela;Portugal;2;9;1720000
+240;c253;Académico Viseu;Portugal;2;9;1720000
+240;c254;Marítimo;Portugal;3;9;1364000
+240;c255;Leiria;Portugal;3;9;1364000
+240;c256;Torreense;Portugal;3;9;1364000
+240;c257;Farense;Portugal;3;9;1220000
+240;c258;Vizela;Portugal;3;9;1220000
+240;c259;Penafiel;Portugal;3;9;1094000
+240;c260;Chaves;Portugal;3;9;890000
+240;c261;Leixões;Portugal;3;9;890000
+240;c262;Felgueiras;Portugal;4;9;890000
+240;c263;Académica;Portugal;4;9;807000
+240;c264;Portimonense;Portugal;4;9;735000
+240;c265;Paços de Ferreira;Portugal;4;9;735000
+240;c266;Feirense;Portugal;4;9;735000
+240;c267;Belenenses;Portugal;4;9;735000
+240;c268;Mafra;Portugal;4;9;735000
+240;c269;Oliveirense;Portugal;4;9;570000
+240;c270;Amarante;Portugal;5;9;570000
+240;c271;Boavista;Portugal;5;9;290000
+68;c0;PSV;Nederland;1;9;6965714
+68;c1;Feyenoord;Nederland;1;8;2825228
+68;c2;Ajax;Nederland;1;10;1253944
+68;c3;AZ;Nederland;1;10;1083627
+68;c4;FC Twente;Nederland;1;10;1300580
+68;c5;N.E.C.;Nederland;1;7;1176899
+68;c6;FC Utrecht;Nederland;1;10;1047753
+68;c7;sc Heerenveen;Nederland;1;7;1837608
+68;c8;Go Ahead Eagles;Nederland;2;10;457586
+68;c9;Sparta Rotterdam;Nederland;2;8;653457
+68;c10;FC Groningen;Nederland;2;8;441608
+68;c11;Fortuna Sittard;Nederland;2;10;382195
+68;c12;PEC Zwolle;Nederland;2;9;435375
+68;c13;Heracles Almelo;Nederland;2;10;319344
+68;c14;Excelsior;Nederland;2;9;-237394
+68;c15;SC Cambuur;Nederland;2;10;196764
+68;c16;ADO Den Haag;Nederland;3;7;292891
+68;c17;NAC Breda;Nederland;3;10;151000
+68;c18;Telstar;Nederland;3;7;54759
+68;c19;FC Volendam;Nederland;3;10;348248
+68;c20;Almere City;Nederland;3;8;60162
+68;c21;RKC Waalwijk;Nederland;3;8;124613
+68;c22;Willem II;Nederland;3;10;-18977
+68;c23;Roda JC Kerkrade;Nederland;3;8;80335
+68;c24;De Graafschap;Nederland;4;9;92764
+68;c25;FC Emmen;Nederland;4;10;88582
+68;c26;Vitesse;Nederland;4;8;21662
+68;c27;FC Den Bosch;Nederland;4;7;-41209
+68;c28;VVV-Venlo;Nederland;4;10;40343
+68;c29;FC Dordrecht;Nederland;4;9;90958
+68;c30;TOP Oss;Nederland;4;9;61868
+68;c31;FC Eindhoven;Nederland;4;8;56279
+68;c32;MVV Maastricht;Nederland;5;9;-25250
+68;c33;Helmond Sport;Nederland;5;9;63686
+68;c34;Arsenal;Engeland;1;10;33272447
+68;c35;Manchester City;Engeland;1;9;7821726
+68;c36;Liverpool;Engeland;1;9;15653844
+68;c37;Chelsea;Engeland;1;9;6009810
+68;c38;Aston Villa;Engeland;1;8;6096437
+68;c39;Manchester United;Engeland;1;11;5398394
+68;c40;Tottenham;Engeland;1;9;2681613
+68;c41;Newcastle United;Engeland;1;10;2606316
+68;c42;Brighton;Engeland;2;9;2286896
+68;c43;Bournemouth;Engeland;2;10;-1091086
+68;c44;Brentford;Engeland;2;8;3572516
+68;c45;Everton;Engeland;2;8;5073999
+68;c46;Crystal Palace;Engeland;2;11;1176203
+68;c47;Nottingham Forest;Engeland;2;8;2651311
+68;c48;Leeds United;Engeland;2;9;1174340
+68;c49;Fulham;Engeland;2;10;2643938
+68;c50;West Ham;Engeland;3;10;10036
+68;c51;Wolves;Engeland;3;9;1381134
+68;c52;Sunderland;Engeland;3;10;1801880
+68;c53;Coventry City;Engeland;3;7;1160307
+68;c54;Southampton;Engeland;3;10;740451
+68;c55;Burnley;Engeland;3;10;1981400
+68;c56;Middlesbrough;Engeland;3;9;1216734
+68;c57;West Brom;Engeland;3;9;171878
+68;c58;Sheffield United;Engeland;4;8;449859
+68;c59;Norwich City;Engeland;4;10;122952
+68;c60;Stoke City;Engeland;4;8;1254488
+68;c61;Portsmouth;Engeland;4;7;506949
+68;c62;Leicester City;Engeland;4;9;74452
+68;c63;Bristol City;Engeland;4;9;956021
+68;c64;Derby County;Engeland;4;8;-275102
+68;c65;Watford;Engeland;4;9;8131
+68;c66;Oxford United;Engeland;5;8;213928
+68;c67;Plymouth Argyle;Engeland;5;8;77473
+68;c68;Bayern München;Duitsland;1;10;13875800
+68;c69;Borussia Dortmund;Duitsland;1;9;4713037
+68;c70;Bayer Leverkusen;Duitsland;1;8;7792949
+68;c71;RB Leipzig;Duitsland;1;9;4847414
+68;c72;VfB Stuttgart;Duitsland;1;9;2507942
+68;c73;Freiburg;Duitsland;1;10;1813271
+68;c74;Eintracht Frankfurt;Duitsland;1;7;4862260
+68;c75;Hoffenheim;Duitsland;1;10;1073552
+68;c76;Werder Bremen;Duitsland;2;7;995130
+68;c77;Mainz 05;Duitsland;2;7;1740700
+68;c78;Borussia Mönchengladbach;Duitsland;2;10;1591734
+68;c79;Augsburg;Duitsland;2;8;1646018
+68;c80;Wolfsburg;Duitsland;2;8;2599335
+68;c81;Union Berlin;Duitsland;2;9;1071728
+68;c82;1. FC Köln;Duitsland;2;9;1144978
+68;c83;Hamburger SV;Duitsland;2;9;968263
+68;c84;Hertha BSC;Duitsland;3;10;1379958
+68;c85;Paderborn;Duitsland;3;10;1171585
+68;c86;Elversberg;Duitsland;3;11;910163
+68;c87;Schalke 04;Duitsland;3;10;555153
+68;c88;Kaiserslautern;Duitsland;3;11;261415
+68;c89;St. Pauli;Duitsland;3;9;534205
+68;c90;Hannover 96;Duitsland;3;7;536668
+68;c91;Nürnberg;Duitsland;3;9;-191723
+68;c92;Bochum;Duitsland;4;7;556564
+68;c93;Darmstadt;Duitsland;4;7;-147633
+68;c94;Holstein Kiel;Duitsland;4;9;575641
+68;c95;Magdeburg;Duitsland;4;8;171220
+68;c96;Karlsruher SC;Duitsland;4;8;178337
+68;c97;Arminia Bielefeld;Duitsland;4;8;74812
+68;c98;Dynamo Dresden;Duitsland;4;11;268096
+68;c99;Fortuna Düsseldorf;Duitsland;4;9;-136492
+68;c100;Greuther Fürth;Duitsland;5;9;-137832
+68;c101;Preußen Münster;Duitsland;5;8;190326
+68;c102;FC Barcelona;Spanje;1;8;8031439
+68;c103;Real Madrid;Spanje;1;9;5003699
+68;c104;Atlético Madrid;Spanje;1;8;17533213
+68;c105;Real Betis;Spanje;1;8;4931055
+68;c106;Villarreal;Spanje;1;10;-313498
+68;c107;Athletic Bilbao;Spanje;1;10;374633
+68;c108;Real Sociedad;Spanje;1;10;7969351
+68;c109;Valencia;Spanje;1;10;1776160
+68;c110;Celta Vigo;Spanje;2;9;1053856
+68;c111;Rayo Vallecano;Spanje;2;8;4338051
+68;c112;Sevilla;Spanje;2;10;1823662
+68;c113;Alavés;Spanje;2;7;4756372
+68;c114;Osasuna;Spanje;2;11;982255
+68;c115;Espanyol;Spanje;2;8;163680
+68;c116;Mallorca;Spanje;2;9;634121
+68;c117;Girona;Spanje;2;9;1214295
+68;c118;Levante;Spanje;3;9;1072550
+68;c119;Elche;Spanje;3;8;124900
+68;c120;Getafe;Spanje;3;8;1009870
+68;c121;Almería;Spanje;3;10;461328
+68;c122;Racing Santander;Spanje;3;10;1650622
+68;c123;Las Palmas;Spanje;3;10;307838
+68;c124;Eibar;Spanje;3;9;-96511
+68;c125;Real Oviedo;Spanje;3;9;126313
+68;c126;Granada;Spanje;4;9;111287
+68;c127;Málaga;Spanje;4;10;598597
+68;c128;Leganés;Spanje;4;9;-61290
+68;c129;Sporting Gijón;Spanje;4;8;505350
+68;c130;Valladolid;Spanje;4;7;533198
+68;c131;Cádiz;Spanje;4;9;369670
+68;c132;Tenerife;Spanje;4;8;774823
+68;c133;Mirandés;Spanje;4;9;-324643
+68;c134;Huesca;Spanje;5;9;877438
+68;c135;Zaragoza;Spanje;5;9;146369
+68;c136;Inter;Italië;1;7;9093921
+68;c137;Roma;Italië;1;10;2214480
+68;c138;AC Milan;Italië;1;8;-883386
+68;c139;Juventus;Italië;1;10;5286978
+68;c140;Napoli;Italië;1;10;3328504
+68;c141;Como;Italië;1;11;125208
+68;c142;Lazio;Italië;1;9;918023
+68;c143;Atalanta;Italië;1;11;1642215
+68;c144;Bologna;Italië;2;9;2847531
+68;c145;Fiorentina;Italië;2;10;3441472
+68;c146;Torino;Italië;2;10;2107367
+68;c147;Genoa;Italië;2;9;2331850
+68;c148;Udinese;Italië;2;9;-149034
+68;c149;Cagliari;Italië;2;10;1953092
+68;c150;Frosinone;Italië;2;8;3269096
+68;c151;Parma;Italië;2;8;668921
+68;c152;Sassuolo;Italië;3;9;-40074
+68;c153;Lecce;Italië;3;10;1727272
+68;c154;Venezia;Italië;3;8;1100964
+68;c155;Monza;Italië;3;9;882437
+68;c156;Palermo;Italië;3;9;768451
+68;c157;Cremonese;Italië;3;8;1457070
+68;c158;Verona;Italië;3;8;730353
+68;c159;Pisa;Italië;3;10;463504
+68;c160;Modena;Italië;4;8;217985
+68;c161;Catanzaro;Italië;4;9;489049
+68;c162;Empoli;Italië;4;7;80240
+68;c163;Cesena;Italië;4;9;25101
+68;c164;Juve Stabia;Italië;4;7;272203
+68;c165;Spezia;Italië;4;9;292796
+68;c166;Sampdoria;Italië;4;8;-271856
+68;c167;Bari;Italië;4;9;74802
+68;c168;Carrarese;Italië;5;7;143822
+68;c169;Brescia;Italië;5;8;-84705
+68;c170;Paris Saint-Germain;Frankrijk;1;9;42877035
+68;c171;Marseille;Frankrijk;1;11;2688665
+68;c172;Monaco;Frankrijk;1;11;2457113
+68;c173;Lyon;Frankrijk;1;10;2972058
+68;c174;Lille;Frankrijk;1;8;1507138
+68;c175;Lens;Frankrijk;1;7;2350730
+68;c176;Rennes;Frankrijk;1;10;1577074
+68;c177;Strasbourg;Frankrijk;1;10;2158462
+68;c178;Brest;Frankrijk;2;7;-1351283
+68;c179;Nice;Frankrijk;2;10;1780678
+68;c180;Toulouse;Frankrijk;2;8;2651232
+68;c181;Paris FC;Frankrijk;2;10;1174368
+68;c182;Lorient;Frankrijk;2;8;1517301
+68;c183;Auxerre;Frankrijk;2;10;493750
+68;c184;Reims;Frankrijk;2;8;198599
+68;c185;Saint-Étienne;Frankrijk;2;9;304814
+68;c186;Troyes;Frankrijk;3;9;1024816
+68;c187;Nantes;Frankrijk;3;8;168330
+68;c188;Le Havre;Frankrijk;3;11;895834
+68;c189;Montpellier;Frankrijk;3;7;618241
+68;c190;Metz;Frankrijk;3;10;441930
+68;c191;Annecy;Frankrijk;3;9;115305
+68;c192;Rodez;Frankrijk;3;7;180231
+68;c193;Dunkerque;Frankrijk;3;8;720514
+68;c194;Bordeaux;Frankrijk;4;9;93931
+68;c195;Guingamp;Frankrijk;4;9;308403
+68;c196;Dijon;Frankrijk;4;8;112347
+68;c197;Pau;Frankrijk;4;7;228107
+68;c198;Clermont;Frankrijk;4;10;-121221
+68;c199;Grenoble;Frankrijk;4;9;279639
+68;c200;Laval;Frankrijk;4;9;113719
+68;c201;Amiens;Frankrijk;4;8;33357
+68;c202;Bastia;Frankrijk;5;9;129117
+68;c203;Caen;Frankrijk;5;7;112198
+68;c204;Union SG;België;1;8;1009570
+68;c205;Club Brugge;België;1;10;4227673
+68;c206;Anderlecht;België;1;10;894798
+68;c207;Genk;België;1;9;808503
+68;c208;Gent;België;1;10;842264
+68;c209;Charleroi;België;1;8;1436710
+68;c210;Sint-Truiden;België;1;8;511108
+68;c211;Antwerp;België;1;8;838380
+68;c212;Standard;België;2;9;208863
+68;c213;Mechelen;België;2;8;675488
+68;c214;Westerlo;België;2;7;645541
+68;c215;Cercle Brugge;België;2;9;153568
+68;c216;Zulte Waregem;België;2;8;1255771
+68;c217;OH Leuven;België;2;8;1077479
+68;c218;Beveren;België;2;10;751666
+68;c219;Beerschot;België;2;8;-227979
+68;c220;La Louvière;België;3;9;-82317
+68;c221;Kortrijk;België;3;9;762190
+68;c222;Lommel;België;3;8;320700
+68;c223;Dender;België;3;9;9428
+68;c224;RWDM;België;3;8;30280
+68;c225;Patro Eisden;België;3;9;163937
+68;c226;Eupen;België;3;9;125730
+68;c227;Lierse;België;3;9;51673
+68;c228;Francs Borains;België;4;7;206007
+68;c229;Lokeren;België;4;9;14763
+68;c230;Virton;België;4;8;64756
+68;c231;Seraing;België;4;8;90865
+68;c232;Heist;België;4;9;-46597
+68;c233;Tubize;België;4;8;110038
+68;c234;Knokke;België;4;10;92575
+68;c235;Deinze;België;4;8;-33551
+68;c236;Oostende;België;5;8;26309
+68;c237;Roeselare;België;5;7;53514
+68;c238;Benfica;Portugal;1;9;4019543
+68;c239;Sporting CP;Portugal;1;9;2270624
+68;c240;Porto;Portugal;1;8;6659483
+68;c241;Braga;Portugal;1;9;4013295
+68;c242;Famalicão;Portugal;1;9;-1178426
+68;c243;Vitória SC;Portugal;1;9;1575453
+68;c244;Gil Vicente;Portugal;1;10;1576420
+68;c245;Santa Clara;Portugal;1;7;1693209
+68;c246;Moreirense;Portugal;2;8;-56633
+68;c247;Arouca;Portugal;2;7;654600
+68;c248;Rio Ave;Portugal;2;8;684203
+68;c249;Estoril;Portugal;2;8;1982570
+68;c250;Casa Pia;Portugal;2;8;220827
+68;c251;Nacional;Portugal;2;9;496181
+68;c252;Tondela;Portugal;2;10;367446
+68;c253;Académico Viseu;Portugal;2;9;659924
+68;c254;Marítimo;Portugal;3;10;129884
+68;c255;Leiria;Portugal;3;9;-5104
+68;c256;Torreense;Portugal;3;7;190515
+68;c257;Farense;Portugal;3;7;157408
+68;c258;Vizela;Portugal;3;8;628094
+68;c259;Penafiel;Portugal;3;8;-6616
+68;c260;Chaves;Portugal;3;9;294691
+68;c261;Leixões;Portugal;3;9;143767
+68;c262;Felgueiras;Portugal;4;9;82030
+68;c263;Académica;Portugal;4;10;77992
+68;c264;Portimonense;Portugal;4;9;177757
+68;c265;Paços de Ferreira;Portugal;4;9;241536
+68;c266;Feirense;Portugal;4;10;229200
+68;c267;Belenenses;Portugal;4;10;-90966
+68;c268;Mafra;Portugal;4;9;25849
+68;c269;Oliveirense;Portugal;4;9;16539
+68;c270;Amarante;Portugal;5;8;217382
+68;c271;Boavista;Portugal;5;8;-43985
+121;c0;PSV;Nederland;1;9;6965714
+121;c1;Feyenoord;Nederland;1;8;2825228
+121;c2;Ajax;Nederland;1;10;1253944
+121;c3;AZ;Nederland;1;10;1083627
+121;c4;FC Twente;Nederland;1;10;1300580
+121;c5;N.E.C.;Nederland;1;7;1176899
+121;c6;FC Utrecht;Nederland;1;10;1047753
+121;c7;sc Heerenveen;Nederland;1;7;1837608
+121;c8;Go Ahead Eagles;Nederland;2;10;457586
+121;c9;Sparta Rotterdam;Nederland;2;8;653457
+121;c10;FC Groningen;Nederland;2;8;441608
+121;c11;Fortuna Sittard;Nederland;2;10;382195
+121;c12;PEC Zwolle;Nederland;2;9;435375
+121;c13;Heracles Almelo;Nederland;2;10;319344
+121;c14;Excelsior;Nederland;2;9;-237394
+121;c15;SC Cambuur;Nederland;2;10;196764
+121;c16;ADO Den Haag;Nederland;3;7;292891
+121;c17;NAC Breda;Nederland;3;10;151000
+121;c18;Telstar;Nederland;3;7;54759
+121;c19;FC Volendam;Nederland;3;10;348248
+121;c20;Almere City;Nederland;3;8;60162
+121;c21;RKC Waalwijk;Nederland;3;8;124613
+121;c22;Willem II;Nederland;3;10;-18977
+121;c23;Roda JC Kerkrade;Nederland;3;8;80335
+121;c24;De Graafschap;Nederland;4;9;92764
+121;c25;FC Emmen;Nederland;4;10;88582
+121;c26;Vitesse;Nederland;4;8;21662
+121;c27;FC Den Bosch;Nederland;4;7;-41209
+121;c28;VVV-Venlo;Nederland;4;10;40343
+121;c29;FC Dordrecht;Nederland;4;9;90958
+121;c30;TOP Oss;Nederland;4;9;61868
+121;c31;FC Eindhoven;Nederland;4;8;56279
+121;c32;MVV Maastricht;Nederland;5;9;-25250
+121;c33;Helmond Sport;Nederland;5;9;63686
+121;c34;Arsenal;Engeland;1;10;33272447
+121;c35;Manchester City;Engeland;1;9;7821726
+121;c36;Liverpool;Engeland;1;9;15653844
+121;c37;Chelsea;Engeland;1;9;6009810
+121;c38;Aston Villa;Engeland;1;8;6096437
+121;c39;Manchester United;Engeland;1;11;5398394
+121;c40;Tottenham;Engeland;1;9;2681613
+121;c41;Newcastle United;Engeland;1;10;2606316
+121;c42;Brighton;Engeland;2;9;2286896
+121;c43;Bournemouth;Engeland;2;10;-1091086
+121;c44;Brentford;Engeland;2;8;3572516
+121;c45;Everton;Engeland;2;8;5073999
+121;c46;Crystal Palace;Engeland;2;11;1176203
+121;c47;Nottingham Forest;Engeland;2;8;2651311
+121;c48;Leeds United;Engeland;2;9;1174340
+121;c49;Fulham;Engeland;2;10;2643938
+121;c50;West Ham;Engeland;3;10;10036
+121;c51;Wolves;Engeland;3;9;1381134
+121;c52;Sunderland;Engeland;3;10;1801880
+121;c53;Coventry City;Engeland;3;7;1160307
+121;c54;Southampton;Engeland;3;10;740451
+121;c55;Burnley;Engeland;3;10;1981400
+121;c56;Middlesbrough;Engeland;3;9;1216734
+121;c57;West Brom;Engeland;3;9;171878
+121;c58;Sheffield United;Engeland;4;8;449859
+121;c59;Norwich City;Engeland;4;10;122952
+121;c60;Stoke City;Engeland;4;8;1254488
+121;c61;Portsmouth;Engeland;4;7;506949
+121;c62;Leicester City;Engeland;4;9;74452
+121;c63;Bristol City;Engeland;4;9;956021
+121;c64;Derby County;Engeland;4;8;-275102
+121;c65;Watford;Engeland;4;9;8131
+121;c66;Oxford United;Engeland;5;8;213928
+121;c67;Plymouth Argyle;Engeland;5;8;77473
+121;c68;Bayern München;Duitsland;1;10;13875800
+121;c69;Borussia Dortmund;Duitsland;1;9;4713037
+121;c70;Bayer Leverkusen;Duitsland;1;8;7792949
+121;c71;RB Leipzig;Duitsland;1;9;4847414
+121;c72;VfB Stuttgart;Duitsland;1;9;2507942
+121;c73;Freiburg;Duitsland;1;10;1813271
+121;c74;Eintracht Frankfurt;Duitsland;1;7;4862260
+121;c75;Hoffenheim;Duitsland;1;10;1073552
+121;c76;Werder Bremen;Duitsland;2;7;995130
+121;c77;Mainz 05;Duitsland;2;7;1740700
+121;c78;Borussia Mönchengladbach;Duitsland;2;10;1591734
+121;c79;Augsburg;Duitsland;2;8;1646018
+121;c80;Wolfsburg;Duitsland;2;8;2599335
+121;c81;Union Berlin;Duitsland;2;9;1071728
+121;c82;1. FC Köln;Duitsland;2;9;1144978
+121;c83;Hamburger SV;Duitsland;2;9;968263
+121;c84;Hertha BSC;Duitsland;3;10;1379958
+121;c85;Paderborn;Duitsland;3;10;1171585
+121;c86;Elversberg;Duitsland;3;11;910163
+121;c87;Schalke 04;Duitsland;3;10;555153
+121;c88;Kaiserslautern;Duitsland;3;11;261415
+121;c89;St. Pauli;Duitsland;3;9;534205
+121;c90;Hannover 96;Duitsland;3;7;536668
+121;c91;Nürnberg;Duitsland;3;9;-191723
+121;c92;Bochum;Duitsland;4;7;556564
+121;c93;Darmstadt;Duitsland;4;7;-147633
+121;c94;Holstein Kiel;Duitsland;4;9;575641
+121;c95;Magdeburg;Duitsland;4;8;171220
+121;c96;Karlsruher SC;Duitsland;4;8;178337
+121;c97;Arminia Bielefeld;Duitsland;4;8;74812
+121;c98;Dynamo Dresden;Duitsland;4;11;268096
+121;c99;Fortuna Düsseldorf;Duitsland;4;9;-136492
+121;c100;Greuther Fürth;Duitsland;5;9;-137832
+121;c101;Preußen Münster;Duitsland;5;8;190326
+121;c102;FC Barcelona;Spanje;1;8;8031439
+121;c103;Real Madrid;Spanje;1;9;5003699
+121;c104;Atlético Madrid;Spanje;1;8;17533213
+121;c105;Real Betis;Spanje;1;8;4931055
+121;c106;Villarreal;Spanje;1;10;-313498
+121;c107;Athletic Bilbao;Spanje;1;10;374633
+121;c108;Real Sociedad;Spanje;1;10;7969351
+121;c109;Valencia;Spanje;1;10;1776160
+121;c110;Celta Vigo;Spanje;2;9;1053856
+121;c111;Rayo Vallecano;Spanje;2;8;4338051
+121;c112;Sevilla;Spanje;2;10;1823662
+121;c113;Alavés;Spanje;2;7;4756372
+121;c114;Osasuna;Spanje;2;11;982255
+121;c115;Espanyol;Spanje;2;8;163680
+121;c116;Mallorca;Spanje;2;9;634121
+121;c117;Girona;Spanje;2;9;1214295
+121;c118;Levante;Spanje;3;9;1072550
+121;c119;Elche;Spanje;3;8;124900
+121;c120;Getafe;Spanje;3;8;1009870
+121;c121;Almería;Spanje;3;10;461328
+121;c122;Racing Santander;Spanje;3;10;1650622
+121;c123;Las Palmas;Spanje;3;10;307838
+121;c124;Eibar;Spanje;3;9;-96511
+121;c125;Real Oviedo;Spanje;3;9;126313
+121;c126;Granada;Spanje;4;9;111287
+121;c127;Málaga;Spanje;4;10;598597
+121;c128;Leganés;Spanje;4;9;-61290
+121;c129;Sporting Gijón;Spanje;4;8;505350
+121;c130;Valladolid;Spanje;4;7;533198
+121;c131;Cádiz;Spanje;4;9;369670
+121;c132;Tenerife;Spanje;4;8;774823
+121;c133;Mirandés;Spanje;4;9;-324643
+121;c134;Huesca;Spanje;5;9;877438
+121;c135;Zaragoza;Spanje;5;9;146369
+121;c136;Inter;Italië;1;7;9093921
+121;c137;Roma;Italië;1;10;2214480
+121;c138;AC Milan;Italië;1;8;-883386
+121;c139;Juventus;Italië;1;10;5286978
+121;c140;Napoli;Italië;1;10;3328504
+121;c141;Como;Italië;1;11;125208
+121;c142;Lazio;Italië;1;9;918023
+121;c143;Atalanta;Italië;1;11;1642215
+121;c144;Bologna;Italië;2;9;2847531
+121;c145;Fiorentina;Italië;2;10;3441472
+121;c146;Torino;Italië;2;10;2107367
+121;c147;Genoa;Italië;2;9;2331850
+121;c148;Udinese;Italië;2;9;-149034
+121;c149;Cagliari;Italië;2;10;1953092
+121;c150;Frosinone;Italië;2;8;3269096
+121;c151;Parma;Italië;2;8;668921
+121;c152;Sassuolo;Italië;3;9;-40074
+121;c153;Lecce;Italië;3;10;1727272
+121;c154;Venezia;Italië;3;8;1100964
+121;c155;Monza;Italië;3;9;882437
+121;c156;Palermo;Italië;3;9;768451
+121;c157;Cremonese;Italië;3;8;1457070
+121;c158;Verona;Italië;3;8;730353
+121;c159;Pisa;Italië;3;10;463504
+121;c160;Modena;Italië;4;8;217985
+121;c161;Catanzaro;Italië;4;9;489049
+121;c162;Empoli;Italië;4;7;80240
+121;c163;Cesena;Italië;4;9;25101
+121;c164;Juve Stabia;Italië;4;7;272203
+121;c165;Spezia;Italië;4;9;292796
+121;c166;Sampdoria;Italië;4;8;-271856
+121;c167;Bari;Italië;4;9;74802
+121;c168;Carrarese;Italië;5;7;143822
+121;c169;Brescia;Italië;5;8;-84705
+121;c170;Paris Saint-Germain;Frankrijk;1;9;42877035
+121;c171;Marseille;Frankrijk;1;11;2688665
+121;c172;Monaco;Frankrijk;1;11;2457113
+121;c173;Lyon;Frankrijk;1;10;2972058
+121;c174;Lille;Frankrijk;1;8;1507138
+121;c175;Lens;Frankrijk;1;7;2350730
+121;c176;Rennes;Frankrijk;1;10;1577074
+121;c177;Strasbourg;Frankrijk;1;10;2158462
+121;c178;Brest;Frankrijk;2;7;-1351283
+121;c179;Nice;Frankrijk;2;10;1780678
+121;c180;Toulouse;Frankrijk;2;8;2651232
+121;c181;Paris FC;Frankrijk;2;10;1174368
+121;c182;Lorient;Frankrijk;2;8;1517301
+121;c183;Auxerre;Frankrijk;2;10;493750
+121;c184;Reims;Frankrijk;2;8;198599
+121;c185;Saint-Étienne;Frankrijk;2;9;304814
+121;c186;Troyes;Frankrijk;3;9;1024816
+121;c187;Nantes;Frankrijk;3;8;168330
+121;c188;Le Havre;Frankrijk;3;11;895834
+121;c189;Montpellier;Frankrijk;3;7;618241
+121;c190;Metz;Frankrijk;3;10;441930
+121;c191;Annecy;Frankrijk;3;9;115305
+121;c192;Rodez;Frankrijk;3;7;180231
+121;c193;Dunkerque;Frankrijk;3;8;720514
+121;c194;Bordeaux;Frankrijk;4;9;93931
+121;c195;Guingamp;Frankrijk;4;9;308403
+121;c196;Dijon;Frankrijk;4;8;112347
+121;c197;Pau;Frankrijk;4;7;228107
+121;c198;Clermont;Frankrijk;4;10;-121221
+121;c199;Grenoble;Frankrijk;4;9;279639
+121;c200;Laval;Frankrijk;4;9;113719
+121;c201;Amiens;Frankrijk;4;8;33357
+121;c202;Bastia;Frankrijk;5;9;129117
+121;c203;Caen;Frankrijk;5;7;112198
+121;c204;Union SG;België;1;8;1009570
+121;c205;Club Brugge;België;1;10;4227673
+121;c206;Anderlecht;België;1;10;894798
+121;c207;Genk;België;1;9;808503
+121;c208;Gent;België;1;10;842264
+121;c209;Charleroi;België;1;8;1436710
+121;c210;Sint-Truiden;België;1;8;511108
+121;c211;Antwerp;België;1;8;838380
+121;c212;Standard;België;2;9;208863
+121;c213;Mechelen;België;2;8;675488
+121;c214;Westerlo;België;2;7;645541
+121;c215;Cercle Brugge;België;2;9;153568
+121;c216;Zulte Waregem;België;2;8;1255771
+121;c217;OH Leuven;België;2;8;1077479
+121;c218;Beveren;België;2;10;751666
+121;c219;Beerschot;België;2;8;-227979
+121;c220;La Louvière;België;3;9;-82317
+121;c221;Kortrijk;België;3;9;762190
+121;c222;Lommel;België;3;8;320700
+121;c223;Dender;België;3;9;9428
+121;c224;RWDM;België;3;8;30280
+121;c225;Patro Eisden;België;3;9;163937
+121;c226;Eupen;België;3;9;125730
+121;c227;Lierse;België;3;9;51673
+121;c228;Francs Borains;België;4;7;206007
+121;c229;Lokeren;België;4;9;14763
+121;c230;Virton;België;4;8;64756
+121;c231;Seraing;België;4;8;90865
+121;c232;Heist;België;4;9;-46597
+121;c233;Tubize;België;4;8;110038
+121;c234;Knokke;België;4;10;92575
+121;c235;Deinze;België;4;8;-33551
+121;c236;Oostende;België;5;8;26309
+121;c237;Roeselare;België;5;7;53514
+121;c238;Benfica;Portugal;1;9;4019543
+121;c239;Sporting CP;Portugal;1;9;2270624
+121;c240;Porto;Portugal;1;8;6659483
+121;c241;Braga;Portugal;1;9;4013295
+121;c242;Famalicão;Portugal;1;9;-1178426
+121;c243;Vitória SC;Portugal;1;9;1575453
+121;c244;Gil Vicente;Portugal;1;10;1576420
+121;c245;Santa Clara;Portugal;1;7;1693209
+121;c246;Moreirense;Portugal;2;8;-56633
+121;c247;Arouca;Portugal;2;7;654600
+121;c248;Rio Ave;Portugal;2;8;684203
+121;c249;Estoril;Portugal;2;8;1982570
+121;c250;Casa Pia;Portugal;2;8;220827
+121;c251;Nacional;Portugal;2;9;496181
+121;c252;Tondela;Portugal;2;10;367446
+121;c253;Académico Viseu;Portugal;2;9;659924
+121;c254;Marítimo;Portugal;3;10;129884
+121;c255;Leiria;Portugal;3;9;-5104
+121;c256;Torreense;Portugal;3;7;190515
+121;c257;Farense;Portugal;3;7;157408
+121;c258;Vizela;Portugal;3;8;628094
+121;c259;Penafiel;Portugal;3;8;-6616
+121;c260;Chaves;Portugal;3;9;294691
+121;c261;Leixões;Portugal;3;9;143767
+121;c262;Felgueiras;Portugal;4;9;82030
+121;c263;Académica;Portugal;4;10;77992
+121;c264;Portimonense;Portugal;4;9;177757
+121;c265;Paços de Ferreira;Portugal;4;9;241536
+121;c266;Feirense;Portugal;4;10;229200
+121;c267;Belenenses;Portugal;4;10;-90966
+121;c268;Mafra;Portugal;4;9;25849
+121;c269;Oliveirense;Portugal;4;9;16539
+121;c270;Amarante;Portugal;5;8;217382
+121;c271;Boavista;Portugal;5;8;-43985

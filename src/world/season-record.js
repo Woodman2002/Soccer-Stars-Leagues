@@ -29,10 +29,16 @@ function clubSeasonRecords(w){
  }));
  return records;
 }
-function archiveLines(h,id){
+// A separate closing account proves that the club existed without a
+// league finish. Missing rows alone prove nothing in an older save.
+function unranked49(h,id){
+ const book=h.unrankedMoney22?.[id];
+ return !h.clubs?.[id]&&!(h.club===id&&h.rank>0)&&Array.isArray(book)&&book.some(Number.isFinite);
+}
+function archiveLines(h,id,decision){
  const record=h.clubs?.[id]||(h.club===id&&h.rank>0?{division:h.division,place:h.rank,next:h.nextDivision}:null);
  if(!record)return [];
- const lines=[record.withdrawn11?divName(record.division)+' · teruggetrokken op dag '+record.withdrawn11:record.uncontested22?'Geen tegenstander in de wachtcompetitie':'Plaats '+record.place+' · '+divName(record.division)];
+ const lines=[record.unregistered49?'Niet ingeschreven voor de competitie. Geen eindklassering.':record.withdrawn11?divName(record.division)+' · teruggetrokken op dag '+record.withdrawn11:record.uncontested22?'Geen tegenstander in de wachtcompetitie':'Plaats '+record.place+' · '+divName(record.division)];
  if(!record.withdrawn11&&record.division!==record.next)lines.push((record.division>record.next?'Promotie naar ':'Degradatie naar ')+divName(record.next));
  if(record.points42){
   const q=record.points42;
@@ -41,7 +47,8 @@ function archiveLines(h,id){
  if(record.playoff42)lines.push('Play-off '+(record.playoff42.won?'gewonnen':'verloren'));
  if(record.sport42!=null&&record.sport42!==record.next)lines.push('Sportief recht vóór toetsing · '+divName(record.sport42));
  if(record.admitted42===false)lines.push('Geen inschrijving bij de controle');
- if(record.licence)lines.push(licenceText(record.licence));
+ if(record.unregistered49)lines.push(decision||'Failliet verklaard op dag '+record.withdrawn11+'.'+(record.licence?.closed22?' De club is opgeheven.':''));
+ else if(record.licence)lines.push(licenceText(record.licence));
  if(record.policy11){
   const q=record.policy11;
   lines.push('Na degradatie · spelerslonen '+modWorldMarket.cash(q.before)+' → '+modWorldMarket.cash(q.after)+' per seizoen');
@@ -52,7 +59,7 @@ function archiveLines(h,id){
  return lines;
 }
 const isPair=(f,a,b)=>f.h===a&&f.a===b||f.a===a&&f.h===b;
-const decisive=f=>f.type==='playoff'||f.type==='wait'&&!f.pool21&&f.stage===1||f.type==='cup'&&f.stage===5||f.type==='euro'&&f.stage===5;
+const decisive=f=>f.type==='supercup'||f.type==='playoff'||f.type==='wait'&&!f.pool21&&f.stage===1||f.type==='cup'&&f.stage===5||f.type==='euro'&&f.stage===5;
 function fixtureStories(w,f){
  if(!f||!w.teams[f.h]||!w.teams[f.a])return [];
  const stories=[];
@@ -86,19 +93,27 @@ function compactResult(f){
  const line=[f.h,f.a,...f.sc,f.day,f.type,f.code,f.stage];
  // The compact archive must still connect both legs. A return-leg
  // forfeit can determine advancement regardless of the aggregate score.
- const pair=f.leg||f.type==='euro'&&f.stage===3||f.type==='wait'&&!f.pool21&&f.stage===0;
+ const pair=f.type==='supercup'||f.leg||f.type==='euro'&&f.stage===3||f.type==='wait'&&!f.pool21&&f.stage===0;
  if(f.prizes||f.gate||f.forfeit14||pair)line.push(f.prizes||null,f.gate||0);
  if(f.forfeit14||pair)line.push(f.forfeit14||null);
  if(pair)line.push([f.id,f.leg||null,f.aggregate||null,f.winner||null]);
- if(f.summary23){while(line.length<12)line.push(null);line.push([f.expected,f.stats,f.summary23,f.pens||null,f.source21||null])}
+ if(f.summary23){
+  while(line.length<12)line.push(null);
+  const extra=[f.expected,f.stats,f.summary23,f.pens||null,f.source21||null];
+  // Retain a known extra-time decision without adding a field to other
+  // games. A missing flag in an older season tells us nothing about it.
+  if(f.resolution==='Verlenging')extra.push(1);
+  line.push(extra);
+ }
  return line;
 }
 function scoreRecord([h,a,home,away,day,type,code,stage,prizes,gate,forfeit14,pair,extra]){
  const f={h,a,sc:[home,away],day,type,code,stage};
  if(extra)[f.expected,f.stats,f.summary23,f.pens,f.source21]=extra;
+ if(extra?.[5]===1)f.resolution='Verlenging';
  if(prizes)f.prizes=prizes;
  if(gate)f.gate=gate;
- if(pair){f.id=pair[0];if(pair[1]){f.leg=pair[1];f.aggregate=pair[2];f.winner=pair[3]}}
+ if(pair){f.id=pair[0];if(type==='supercup'){f.ko=true;f.winner=pair[3]}if(pair[1]){f.leg=pair[1];f.aggregate=pair[2];f.winner=pair[3]}}
  if(forfeit14)Object.assign(f,{forfeit14,outcome:forfeit14.reason,resolution:'Reglementaire uitslag',winner:forfeit14.winner==null?null:[h,a][forfeit14.winner]});
  return f;
 }
@@ -118,6 +133,7 @@ function preserve42(w,h){
   const t=w.teams[id];
   if(!t?.founded21||h.year!==w.year||h.heritage42?.[id])continue;
   const row=heritage42(w,t);
+  if(t.founded21.wait42===h.year)row.preparing49=true;
   // A pre-entry season can have no ranking. Its actual closing accounts
   // are still relevant. The manager's own books are already in h.finance.
   if(t.ledger?.year===h.year&&!(h.club===id&&h.finance?.year===h.year)){
@@ -128,5 +144,5 @@ function preserve42(w,h){
   (h.heritage42??={})[id]=row;
  }
 }
-return {heritage42,preserve42,archiveLines,clubSeasonRecords,compactResult,fixtureStories,scoreRecord};
+return {heritage42,preserve42,archiveLines,unranked49,clubSeasonRecords,compactResult,fixtureStories,scoreRecord};
 })();

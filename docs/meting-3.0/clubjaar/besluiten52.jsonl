@@ -1,0 +1,7 @@
+{"year": 1, "day": 0, "event": "signed", "club": "c23", "player": "p11wef60-0", "contract": 1, "prior": "c23", "exit45": 0, "weekly": 1247, "years": 3, "signing": 4000, "role": 7}
+{"year": 1, "day": 6, "event": "signed", "club": "c192", "player": "p1cannr1-0", "contract": 0, "prior": "c23", "exit45": 0, "weekly": 558, "years": 1, "signing": 2000, "role": 2}
+{"year": 1, "day": 9, "event": "signed", "club": "c23", "player": "p1jf813z-2", "contract": 4, "exit45": 0, "weekly": 949, "years": 3, "signing": 4000, "role": 6}
+{"year": 1, "day": 24, "event": "loan", "club": "c23"}
+{"year": 1, "day": 164, "event": "signed", "club": "c23", "player": "p12gdmjy-2", "contract": 2, "prior": "c23", "exit45": 0, "weekly": 985, "years": 3, "signing": 3000, "role": 5}
+{"year": 1, "day": 171, "event": "transfer-proposal", "club": "c31", "player": "p13kc1bu-6", "contract": 2, "exit45": 0, "prior": "c23", "sellOn": 0, "fee": 61000, "weekly": 426, "signing": 0, "years": 1, "role": 6}
+{"year": 1, "day": 171, "event": "signed", "club": "c31", "player": "p13kc1bu-6", "contract": 2, "prior": "c23", "exit45": 0, "weekly": 426, "years": 2, "signing": 0, "role": 6}

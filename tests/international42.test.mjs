@@ -70,32 +70,54 @@ test('Transfer met oproep, echte keuze, afwijzing en tegenbod. Geen tweede boeki
  assert.ok(S.validWorld(w));w=reload(w);B.settle42(w);assert.equal(w.foreignFlows42.length,1);
  console.log(JSON.stringify({test:'BRA-23901',id,name:p.name,from:s.id,to:t.id,level:P.overall(p),bid,day:answer.due,club,abroad,after:[w.teams.c0.cash,brazil(w).cash]}));
 });
-test('Herinschrijving in het buitenland en terugkeer uit huur houden dezelfde speler en werkgever',()=>{
+test('Herinschrijving in het buitenland en terugkeer uit huur houden dezelfde speler en werkgever',async()=>{
  const w=world(),s=brazil(w),t=w.teams.c0;t.cash=s.cash=500000;
+ const verify=async(p,seller,buyer,beforeSeller,beforeBuyer)=>{
+  const row=w.foreignFlows42.find(x=>x.id===p.id);
+  assert.equal(row.from,seller.id);assert.equal(row.to,buyer.id);
+  assert.equal(seller.cash,money(beforeSeller+row.price));
+  assert.equal(buyer.cash,money(beforeBuyer-row.price-row.signing));
+  const saved=(await S.readBackupFile(await S.backupFile({format:'ssl-backup-1',w}))).w;
+  B.settle42(saved);
+  assert.equal(saved.foreignFlows42.filter(x=>x.id===p.id).length,1);
+  const a=membership(saved,p.id);assert.equal(a.length,1);
+  assert.equal(I.callups(saved)['n'+p.nat].roster[0],a[0]);
+  assert.equal(B.employer42(saved,'extBRA').cash,s.cash);
+  assert.equal(saved.teams.c0.cash,t.cash);
+  console.log('Grenscontrole',JSON.stringify(row));
+ };
+ const call=p=>{
+  const id=w.coach='n'+p.nat;
+  const chosen=[p,...I.eligibleNationals(w,id).filter(x=>x!==p)].slice(0,9);
+  assert.ok(I.chooseNationals(w,id,chosen.map(x=>x.id)));
+ };
+ const own=t.cash,abroad=s.cash;
  let rented;
  for(const p of s.roster){
   const q=B.quote42(w,s,p,t,true);
   if(q.reason)continue;
   const a=B.submit42(w,t,s,p,{fee:q.ask,loan:true,share:1});
   if(a.reason)continue;
-  w.day=a.due;B.settle42(w);if(p.loan){rented=p;break}
+  call(p);w.day=a.due;B.settle42(w);if(p.loan){rented=p;break}
  }
  assert.ok(rented);assert.equal(rented.loan.owner,s.id);
  assert.ok(S.validWorld(reload(w)));
+ await verify(rented,s,t,abroad,own);
  L.returnLoans(w);
  assert.equal(membership(w,rented.id).length,1);assert.ok(s.roster.includes(rented));
  assert.ok(!rented.loan);assert.ok(S.validWorld(reload(w)));
- const old=t.roster.slice();let signed;
+ const old=t.roster.slice(),beforeHome=t.cash,beforeForeign=s.cash;let signed;
  for(const p of old){
   const q=B.contract42(w,s,t,p);
   if(!q.willing)continue;
   const result=B.submit42(w,s,t,p,{fee:10000,sign:q.fee,weekly:q.weekly,years:q.years,role:q.role});
   if(!result.reason){
    assert.ok(B.decide42(w,p.id,s.id,true));
-   w.day=result.due;B.settle42(w);if(s.roster.includes(p)){signed=p;break}
+   call(p);w.day=result.due;B.settle42(w);if(s.roster.includes(p)){signed=p;break}
   }
  }
  assert.ok(signed);assert.equal(membership(w,signed.id).length,1);
+ await verify(signed,t,s,beforeHome,beforeForeign);
  assert.equal(T.sourceOf(w,signed.id).t,s);assert.ok(S.validWorld(reload(w)));
 });
 test('Klein land, vrije speler, blessure en een te kleine selectie zonder extra spelers',()=>{

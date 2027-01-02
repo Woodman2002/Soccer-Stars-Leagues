@@ -1,0 +1,7 @@
+route;dag;opleiding;speler;beoogde_dag;aantal_voor;aantal_na;kas_voor;kas_na;week;tekengeld;rol;geraamd_percentage;akkoord_speler;beletsel;aantal_bieders;bij_Portsmouth
+zelfstandig;12;Portsmouth;Kobbie Mills;12;3;4;11696;8696;720;3000;4;50,00;1;;1;1
+zelfstandig;15;Portsmouth;Danny Hill;15;8;9;15200;14200;320;1000;0;0,01;1;;1;1
+aanvullend;12;Portsmouth;Kobbie Mills;12;3;4;11696;8696;720;3000;4;50,00;1;;1;1
+aanvullend;12;Portsmouth;Danny Hill;12;4;4;8696;8696;290;1000;5;82,44;0;;1;0
+aanvullend;12;Portsmouth;Marcus Ellis;12;4;5;8696;8696;120;0;4;50,40;1;;1;1
+aanvullend;15;Portsmouth;Danny Hill;15;9;10;18160;17160;320;1000;0;0,00;1;;1;1

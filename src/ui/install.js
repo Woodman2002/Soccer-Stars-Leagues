@@ -25,7 +25,8 @@ function songs(){
   (pack.failed?'Opnieuw proberen':'Clubliederen downloaden')+' · '+mb(pack.totalBytes);
  const explain=$('#songsHint');
  explain.textContent=pack.failed?'Download onderbroken. Je kunt gewoon offline spelen. Controleer je verbinding en vrije ruimte.':
-  pack.ready?'Ook offline te horen bij thuiswedstrijden.':'Optioneel. Het spel werkt ook zonder clubliederen.';
+  pack.ready?'Ook offline te horen op de thuistribune en in het uitvak.':
+  pack.busy?'Je kunt ondertussen spelen.':'Optioneel voor offline gezang en doelmuziek.';
 }
 function inspectSongs(){
  const worker=navigator.serviceWorker?.controller;
@@ -38,8 +39,13 @@ function refresh(){
  if(target)target.textContent=promptEvent?'App installeren':'Op je startscherm';
  if(!('serviceWorker' in navigator))el.textContent='Online spelen · open in je browser voor offline gebruik';
  else if(registration?.waiting)el.textContent='Update klaar · sluit andere spelvensters om bij te werken';
- else if(registration?.active?.state==='activated')el.textContent='Gereed voor offline spelen'+(registration.installing?' · update laden '+progress:'');
+ else if(registration?.active?.state==='activated'){
+  el.textContent='Gereed voor offline spelen'+(registration.installing?' · update laden '+progress:
+   failure?' · Update onderbroken. Deze versie blijft beschikbaar.':'');
+ }
  else el.textContent=failure||'Offlinebestanden laden… '+progress;
+ const retry=$('#retryOffline');
+ if(retry)retry.hidden=!failure||!!registration?.waiting||!!registration?.installing;
  songs();
  if(idle())registration?.waiting?.postMessage({kind:'idleHome'});
 }
@@ -56,8 +62,22 @@ function installArea(){
  if(!el)return;
  const box=document.createElement('section');
  box.className='songInstall';
- box.innerHTML='<button hidden id="sslSongs" aria-describedby="songsHint"></button><small id="songsHint" role="status"></small>';
- el.parentElement.after(box);
+ box.innerHTML='<button hidden id="retryOffline">Offlinebestanden opnieuw controleren</button><button hidden id="sslSongs" aria-describedby="songsHint"></button><small id="songsHint" role="status"></small>';
+ // Keep the optional pack separate from the core offline install. Reserve
+ // its position before the worker replies, so the first tap stays put.
+ const hero=$('.landing31 .hero31');
+ if(hero){
+  hero.after(box);
+  box.classList.add('songsHome49');
+  if(!pack&&navigator.serviceWorker)$('#songsHint').textContent='Clubliederen zijn apart te downloaden zodra het spel offline gereed is.';
+ }else el.parentElement.after(box);
+ $('#retryOffline').onclick=async event=>{
+  const button=event.currentTarget;
+  if(navigator.onLine===false){toast('Maak verbinding om de offlinebestanden opnieuw te controleren.');return}
+  button.disabled=true;
+  clearTimeout(retryTimer);retryTimer=null;attempts=0;
+  try{await checkAgain()}finally{button.disabled=false}
+ };
  $('#sslSongs').onclick=()=>{
   const worker=navigator.serviceWorker?.controller;
   if(!worker||!pack||pack.busy)return;
@@ -96,11 +116,17 @@ function watch(reg){
  registration=reg;failure='';
  function track(){
   const worker=reg.installing;
+  if(worker){failure='';progress=''}
+  let activated=false;
   worker?.addEventListener('statechange',()=>{
-   if(worker.state==='redundant'&&!reg.active){
-    failure='Offline laden onderbroken · controleer je verbinding';retryLater();
+   // A previous, successfully activated worker also becomes redundant
+   // when replaced. Only signal an installation that did not finish.
+   if(worker.state==='redundant'&&!activated){
+    failure='Offline laden onderbroken · controleer je verbinding en vrije ruimte';
+    if(!reg.active)retryLater();
    }
-   if(worker.state==='activated'){inspectSongs();attempts=0;clearTimeout(retryTimer);retryTimer=null}
+
+   if(worker.state==='activated'){activated=true;inspectSongs();attempts=0;clearTimeout(retryTimer);retryTimer=null}
    setTimeout(refresh,0);
   });
   refresh();
@@ -140,7 +166,10 @@ if('serviceWorker' in navigator){
   try{
    if(!registration||(!registration.active&&!registration.installing)){
     watch(await sw.register('./sw.js',{updateViaCache:'none'}));
-   }else if(!registration.installing&&!registration.waiting)await registration.update();
+   }else if(!registration.installing&&!registration.waiting){
+    await registration.update();
+    if(!registration.installing&&!registration.waiting){failure='';refresh()}
+   }
   }catch{failure='Offline laden onderbroken · probeer opnieuw bij verbinding';refresh();retryLater()}
  }
  checkAgain=check;check();

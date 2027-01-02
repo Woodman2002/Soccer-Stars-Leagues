@@ -1,0 +1,162 @@
+{
+  "hash": "2dfb89039df74d2bddeec34837cca1bb7d858db8f28770f45ab7a13470871cfa",
+  "seeds": 128,
+  "beoordeling": [
+    {
+      "initial": 35,
+      "lower": 20,
+      "equal": 70,
+      "higher": 38
+    },
+    {
+      "initial": 60,
+      "lower": 18,
+      "equal": 74,
+      "higher": 36
+    },
+    {
+      "initial": 85,
+      "lower": 18,
+      "equal": 85,
+      "higher": 25
+    }
+  ],
+  "samen": [
+    {
+      "initial": 35,
+      "extra": 515,
+      "included": 215,
+      "aiExtra": 525,
+      "aiIncluded": 205,
+      "identical": 4,
+      "loadDifference": 26,
+      "representative": {
+        "seed": 5,
+        "ordinary": {
+          "attack": 35,
+          "defence": 34,
+          "management": 36,
+          "youth": 40,
+          "social": 32,
+          "market": 38,
+          "finance": 33,
+          "adapt": 38
+        },
+        "final": {
+          "attack": 35,
+          "defence": 34,
+          "management": 36,
+          "youth": 40,
+          "social": 34,
+          "market": 38,
+          "finance": 33,
+          "adapt": 38
+        },
+        "credit": {
+          "attack": 0,
+          "defence": 0,
+          "management": 0,
+          "adapt": 1,
+          "youth": 2,
+          "social": 0,
+          "market": 0,
+          "finance": 0
+        },
+        "reputation": 38.091639365066925,
+        "assessment": 60
+      }
+    },
+    {
+      "initial": 60,
+      "extra": 468,
+      "included": 155,
+      "aiExtra": 497,
+      "aiIncluded": 139,
+      "identical": 4,
+      "loadDifference": 28,
+      "representative": {
+        "seed": 5,
+        "ordinary": {
+          "attack": 60,
+          "defence": 59,
+          "management": 61,
+          "youth": 65,
+          "social": 57,
+          "market": 63,
+          "finance": 58,
+          "adapt": 63
+        },
+        "final": {
+          "attack": 60,
+          "defence": 59,
+          "management": 61,
+          "youth": 65,
+          "social": 58,
+          "market": 63,
+          "finance": 58,
+          "adapt": 63
+        },
+        "credit": {
+          "attack": 0,
+          "defence": 0,
+          "management": 0,
+          "adapt": 1,
+          "youth": 1,
+          "social": 0,
+          "market": 0,
+          "finance": 0
+        },
+        "reputation": 61.36663936506692,
+        "assessment": 60
+      }
+    },
+    {
+      "initial": 85,
+      "extra": 340,
+      "included": 66,
+      "aiExtra": 347,
+      "aiIncluded": 64,
+      "identical": 12,
+      "loadDifference": 28,
+      "representative": {
+        "seed": 5,
+        "ordinary": {
+          "attack": 85,
+          "defence": 84,
+          "management": 85,
+          "youth": 87,
+          "social": 85,
+          "market": 82,
+          "finance": 88,
+          "adapt": 83
+        },
+        "final": {
+          "attack": 85,
+          "defence": 84,
+          "management": 85,
+          "youth": 87,
+          "social": 85,
+          "market": 82,
+          "finance": 88,
+          "adapt": 84
+        },
+        "credit": {
+          "attack": 0,
+          "defence": 0,
+          "management": 0,
+          "adapt": 0,
+          "youth": 1,
+          "social": 0,
+          "market": 0,
+          "finance": 0
+        },
+        "reputation": 84.64163936506692,
+        "assessment": 60
+      }
+    }
+  ],
+  "replay": {
+    "n": 229,
+    "extra": 0
+  }
+}

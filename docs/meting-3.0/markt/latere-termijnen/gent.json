@@ -1,0 +1,367 @@
+{
+  "seed": 23901,
+  "year": 4,
+  "first": 19,
+  "stop": 22,
+  "club": "c208",
+  "build": "bfdff603f3bcda180375f73ce0d87e614e03093537ad997115d74a2d15517743",
+  "round": "9f1c13a1e6077636f4cc4280899e8bb8cceef94e11d8c72eefa02475a6773f42",
+  "snapshot": "9bdc6ae8332588ab3276943b2adc2fdb98db0b926410708a564c56662d967d43",
+  "same": false,
+  "firstChanges": [
+    {
+      "path": "w.teams.c208.search28.p1bbw7tn-3",
+      "from": "c81,26",
+      "to": "undefined"
+    },
+    {
+      "path": "w.globe20.activity.bids",
+      "from": 2683,
+      "to": 2682
+    }
+  ],
+  "before": {
+    "weight": false,
+    "costs": [
+      {
+        "day": 19,
+        "id": "phjkcba-4",
+        "name": "Gonzalo Molina",
+        "price": 2773000,
+        "sign": 14000,
+        "wage": 5645,
+        "years": 3,
+        "sport": 3.1453534263884078,
+        "gap": 1658504,
+        "exposed": 748161,
+        "assessment": -0.8023386300059951
+      },
+      {
+        "day": 19,
+        "id": "px6ubqf-0",
+        "name": "Abdou Ebanga",
+        "price": 847000,
+        "sign": 2000,
+        "wage": 2336,
+        "years": 3,
+        "sport": 1.6305123918732352,
+        "gap": 0,
+        "exposed": 0,
+        "assessment": -1.681617926681834
+      },
+      {
+        "day": 19,
+        "id": "px6ubqf-0",
+        "name": "Abdou Ebanga",
+        "price": 862000,
+        "sign": 2000,
+        "wage": 2336,
+        "years": 3,
+        "sport": 1.6305123918732352,
+        "gap": 0,
+        "exposed": 0,
+        "assessment": -1.6625772019364544
+      },
+      {
+        "day": 19,
+        "id": "p8k1oct-7",
+        "name": "Pablo Molina",
+        "price": 1294000,
+        "sign": 6000,
+        "wage": 4473,
+        "years": 2,
+        "sport": 1.9215692369284472,
+        "gap": 117201,
+        "exposed": 0,
+        "assessment": -2.0376317383540314
+      },
+      {
+        "day": 19,
+        "id": "p8k1oct-7",
+        "name": "Pablo Molina",
+        "price": 1294000,
+        "sign": 6000,
+        "wage": 4473,
+        "years": 2,
+        "sport": 1.9215692369284472,
+        "gap": 117201,
+        "exposed": 0,
+        "assessment": -1.978728831578484
+      },
+      {
+        "day": 19,
+        "id": "p2b2h4v-17",
+        "name": "Jovan Veljković",
+        "price": 2352000,
+        "sign": 5000,
+        "wage": 7605,
+        "years": 1,
+        "sport": 0.6793665295493692,
+        "gap": 1319317,
+        "exposed": 192626,
+        "assessment": -2.8581050840557554
+      },
+      {
+        "day": 19,
+        "id": "p1bbw7tn-3",
+        "name": "Fredrik Nilsen",
+        "price": 2595000,
+        "sign": 9000,
+        "wage": 9056,
+        "years": 1,
+        "sport": 2.721414616876966,
+        "gap": 1633547,
+        "exposed": 506856,
+        "assessment": 0.014182584674345744
+      },
+      {
+        "day": 19,
+        "id": "p1nhb9bp-0",
+        "name": "Lennart Krause",
+        "price": 2876000,
+        "sign": 12000,
+        "wage": 7921,
+        "years": 2,
+        "sport": 1.6108288293386022,
+        "gap": 1864958,
+        "exposed": 1073120,
+        "assessment": -2.80012429007477
+      },
+      {
+        "day": 19,
+        "id": "pukg90h-2",
+        "name": "Cameron Smith",
+        "price": 2258000,
+        "sign": 13000,
+        "wage": 3941,
+        "years": 4,
+        "sport": 2.6887210806416926,
+        "gap": 1063552,
+        "exposed": 63990,
+        "assessment": 0.5117384666296103
+      },
+      {
+        "day": 19,
+        "id": "ppeoxmm-3",
+        "name": "Ryan Hall",
+        "price": 2814000,
+        "sign": 11000,
+        "wage": 4060,
+        "years": 4,
+        "sport": 4.677971486356592,
+        "gap": 1623065,
+        "exposed": 629539,
+        "assessment": 1.9599250055321944
+      },
+      {
+        "day": 19,
+        "id": "p3n77zi-3",
+        "name": "Benedikt Schneider",
+        "price": 1183000,
+        "sign": 6000,
+        "wage": 2358,
+        "years": 4,
+        "sport": 2.9581945138008994,
+        "gap": 0,
+        "exposed": 0,
+        "assessment": 1.397783915762948
+      }
+    ],
+    "ordered": [
+      {
+        "day": 19,
+        "id": "ppeoxmm-3",
+        "name": "Ryan Hall",
+        "price": 2814000,
+        "retained": true
+      }
+    ],
+    "transfers": [
+      {
+        "day": 20,
+        "id": "ppeoxmm-3",
+        "name": "Ryan Hall",
+        "from": "c51",
+        "to": "c208",
+        "price": 2814000,
+        "kind": "Transfer"
+      }
+    ],
+    "before": 6078749,
+    "after": 3220197,
+    "source": "99e825dc4a1599e30c8ef087c4d000fc438ed255fb026dde808d7e570f447510",
+    "final": "09738f8dbe4c321ff332b097e73f7e1f615940096e7a67f88a52201e9cfb7426"
+  },
+  "after": {
+    "weight": true,
+    "costs": [
+      {
+        "day": 19,
+        "id": "phjkcba-4",
+        "name": "Gonzalo Molina",
+        "price": 2773000,
+        "sign": 14000,
+        "wage": 5645,
+        "years": 3,
+        "sport": 3.1453534263884078,
+        "gap": 1658504,
+        "exposed": 1658504,
+        "assessment": -1.0825122373988996
+      },
+      {
+        "day": 19,
+        "id": "px6ubqf-0",
+        "name": "Abdou Ebanga",
+        "price": 847000,
+        "sign": 2000,
+        "wage": 2336,
+        "years": 3,
+        "sport": 1.6305123918732352,
+        "gap": 0,
+        "exposed": 0,
+        "assessment": -1.681617926681834
+      },
+      {
+        "day": 19,
+        "id": "px6ubqf-0",
+        "name": "Abdou Ebanga",
+        "price": 862000,
+        "sign": 2000,
+        "wage": 2336,
+        "years": 3,
+        "sport": 1.6305123918732352,
+        "gap": 0,
+        "exposed": 0,
+        "assessment": -1.6625772019364544
+      },
+      {
+        "day": 19,
+        "id": "p8k1oct-7",
+        "name": "Pablo Molina",
+        "price": 1294000,
+        "sign": 6000,
+        "wage": 4473,
+        "years": 2,
+        "sport": 1.9215692369284472,
+        "gap": 117201,
+        "exposed": 117201,
+        "assessment": -2.1016632037313174
+      },
+      {
+        "day": 19,
+        "id": "p8k1oct-7",
+        "name": "Pablo Molina",
+        "price": 1294000,
+        "sign": 6000,
+        "wage": 4473,
+        "years": 2,
+        "sport": 1.9215692369284472,
+        "gap": 117201,
+        "exposed": 117201,
+        "assessment": -2.0427602969557697
+      },
+      {
+        "day": 19,
+        "id": "p2b2h4v-17",
+        "name": "Jovan Veljković",
+        "price": 2352000,
+        "sign": 5000,
+        "wage": 7605,
+        "years": 1,
+        "sport": 0.6793665295493692,
+        "gap": 1319317,
+        "exposed": 1319317,
+        "assessment": -3.3702343656071423
+      },
+      {
+        "day": 19,
+        "id": "p1bbw7tn-3",
+        "name": "Fredrik Nilsen",
+        "price": 2595000,
+        "sign": 9000,
+        "wage": 9056,
+        "years": 1,
+        "sport": 2.721414616876966,
+        "gap": 1633547,
+        "exposed": 1633547,
+        "assessment": -0.4297334196033975
+      },
+      {
+        "day": 19,
+        "id": "p1nhb9bp-0",
+        "name": "Lennart Krause",
+        "price": 2876000,
+        "sign": 12000,
+        "wage": 7921,
+        "years": 2,
+        "sport": 1.6108288293386022,
+        "gap": 1864958,
+        "exposed": 1864958,
+        "assessment": -3.0401191994083563
+      },
+      {
+        "day": 19,
+        "id": "pukg90h-2",
+        "name": "Cameron Smith",
+        "price": 2258000,
+        "sign": 13000,
+        "wage": 3941,
+        "years": 4,
+        "sport": 2.6887210806416926,
+        "gap": 1063552,
+        "exposed": 1063552,
+        "assessment": 0.1499735968856073
+      },
+      {
+        "day": 19,
+        "id": "ppeoxmm-3",
+        "name": "Ryan Hall",
+        "price": 2814000,
+        "sign": 11000,
+        "wage": 4060,
+        "years": 4,
+        "sport": 4.677971486356592,
+        "gap": 1623065,
+        "exposed": 1623065,
+        "assessment": 1.6643990504513164
+      },
+      {
+        "day": 19,
+        "id": "p3n77zi-3",
+        "name": "Benedikt Schneider",
+        "price": 1183000,
+        "sign": 6000,
+        "wage": 2358,
+        "years": 4,
+        "sport": 2.9581945138008994,
+        "gap": 0,
+        "exposed": 0,
+        "assessment": 1.397783915762948
+      }
+    ],
+    "ordered": [
+      {
+        "day": 19,
+        "id": "ppeoxmm-3",
+        "name": "Ryan Hall",
+        "price": 2814000,
+        "retained": true
+      }
+    ],
+    "transfers": [
+      {
+        "day": 20,
+        "id": "ppeoxmm-3",
+        "name": "Ryan Hall",
+        "from": "c51",
+        "to": "c208",
+        "price": 2814000,
+        "kind": "Transfer"
+      }
+    ],
+    "before": 6078749,
+    "after": 3220197,
+    "source": "99e825dc4a1599e30c8ef087c4d000fc438ed255fb026dde808d7e570f447510",
+    "final": "25ca2e683f3f8913edea0278866f806fd613380439360b379387501a25840485"
+  }
+}

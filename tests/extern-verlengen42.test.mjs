@@ -25,7 +25,7 @@ test('Een schaarse prof kan verlengen zonder verzonnen speelminuten of aanvullin
  const {w,t,players:[p]}=club();
  const {share,gain,bench}=R.impact42(w,t,p,'next');
  assert.deepEqual([share,gain,bench],[0,0,0]);
- const cash=money(t.cash+t.receipts42-52*p.week17),growth=structuredClone(p.growth12);
+ const cash=money(t.cash+t.receipts42-B.tuition(t)-52*p.week17),growth=structuredClone(p.growth12);
  const bid=D.bid42;
  let d;
  D.bid42=(...args)=>d=bid(...args);
@@ -82,7 +82,7 @@ test('Een echt beter aanbod verhoogt de inzet voor behoud, een onbetaalbare belo
    weekly:salary,role:q.role,sign:q.fee,expiry:true}];
   // The cash-poor employers both end with exactly the signing fee.
   // Only one of them has receipts left after paying the incumbents.
-  const payroll=money(fixed.reduce((s,x)=>s+52*Q.wage(x),0));
+  const payroll=money(B.tuition(rival)+fixed.reduce((s,x)=>s+52*Q.wage(x),0));
   if(!funded)rival.receipts42=payroll;
   if(situation!=='cash')rival.cash=rival.opening42=money(q.fee-rival.receipts42+payroll);
   const bid=D.bid42;

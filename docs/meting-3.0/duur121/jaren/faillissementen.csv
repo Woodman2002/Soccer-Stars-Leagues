@@ -1,0 +1,20 @@
+﻿seed;seizoen;id;club;land;failliet_dag;definitief_gesloten;onbetaald_eur;schuld_eur;teruggetrokken_dag;niveau_bij_uitval
+23901;4;c230;Virton;België;172;False;138561;0;;
+23901;5;c232;Heist;België;35;False;162254;0;35;5
+23901;5;c26;Vitesse;Nederland;172;False;215567;0;;
+23901;6;c19;FC Volendam;Nederland;172;False;344602;0;;
+23901;6;c22;Willem II;Nederland;172;False;361576;0;;
+23901;6;c271;Boavista;Portugal;91;False;192320;0;91;5
+23901;7;c234;Knokke;België;172;False;218424;0;;
+23901;7;c236;Oostende;België;172;False;160466;0;;
+23901;7;c29;FC Dordrecht;Nederland;172;False;412938;0;;
+23901;8;c14;Excelsior;Nederland;172;False;856172;0;;
+23901;8;c235;Deinze;België;172;False;305911;0;;
+23901;8;c61;Portsmouth;Engeland;172;False;691292;0;;
+23901;9;c100;Greuther Fürth;Duitsland;172;False;512968;0;;
+23901;9;c229;Lokeren;België;172;False;145383;0;;
+23901;9;c25;FC Emmen;Nederland;172;False;211963;0;;
+23901;9;c253;Académico Viseu;Portugal;172;False;606280;0;;
+23901;10;c131;Cádiz;Spanje;172;False;175057;0;;
+23901;10;c28;VVV-Venlo;Nederland;35;False;538297;0;35;5
+23901;10;c67;Plymouth Argyle;Engeland;172;False;404163;0;;

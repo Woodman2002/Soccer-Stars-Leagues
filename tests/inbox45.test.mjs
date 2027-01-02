@@ -193,7 +193,7 @@ for(const [part,api] of [['worker',worker],['browser',ui]]){
    if(role!=='coach')copy.unemployed20=free.unemployed20;
    if(role==='owner'||role==='andere eigenaar')copy.owner21={active:role==='owner'?'c1':'c2'};
    const result=L.reviewLoanOptions(copy);
-   assert.equal(result.some(msg=>msg.includes(p.name)),role==='coach'||role==='owner');
+   assert.deepEqual(result.filter(n=>n.msg.includes(p.name)).map(n=>n.office32),role==='coach'?[buyer.id]:role==='owner'?[seller.id]:[]);
    assert.equal(L.reviewLoanOptions(copy).length,0);
    assert.equal(buyer.flows.depot14,0);
    assert.equal((cancel?seller:buyer).roster.find(a=>a.id===p.id).loan,undefined);

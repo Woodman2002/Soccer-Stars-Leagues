@@ -1,0 +1,273 @@
+id;club;land;vanaf;tot;loon;spelers;trainer;kas_loon;bron;krediet;toets;tekort;kas_toets;loon_toets;reden;maatregel;type;grond;waarschuwing;failliet;grond_loon
+c82;1. FC Köln;Duitsland;1;1;;;;;;;;;;;;;;;;;
+c138;AC Milan;Italië;1;1;S1 d3;160300;9442;-709676;beforeReview;S1 d0;opening;852524;-852524;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d7;uitgavenbeperking;Openstaand loon € 335.985 · Roodstand € 564.827 · Verwacht kastekort € 1.939.011 · Onvoldoende dekking voor € 900.812;;;Roodstand bij de meting
+c16;ADO Den Haag;Nederland;1;1;;;;;;;;;;;;;;;;;
+c3;AZ;Nederland;1;1;;;;;;;;;;;;;;;;;
+c263;Académica;Portugal;1;1;;;;;;;;;;;;;;;;;
+c253;Académico Viseu;Portugal;1;1;;;;;;;;;;;;;;;;;
+c2;Ajax;Nederland;1;1;;;;;;;;;;;;;;;;;
+c113;Alavés;Spanje;1;1;;;;;;;;;;;;;;;;;
+c20;Almere City;Nederland;1;1;;;;;;;;;;;;;;;;;
+c121;Almería;Spanje;1;1;;;;;;;;;;;;;;;;;
+c270;Amarante;Portugal;1;1;;;;;;;;;;;;S1 d172;toezicht;Roodstand € 13.466 · Verwacht kastekort € 13.466 · Onvoldoende dekking voor € 13.466;;;
+c201;Amiens;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c206;Anderlecht;België;1;1;;;;;;;;;;;;;;;;;
+c191;Annecy;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c211;Antwerp;België;1;1;;;;;;;;;;;;;;;;;
+c97;Arminia Bielefeld;Duitsland;1;1;;;;;;;;;;;;;;;;;
+c247;Arouca;Portugal;1;1;;;;;;;;;;;;;;;;;
+c34;Arsenal;Engeland;1;1;;;;;;;;;;;;;;;;;
+c38;Aston Villa;Engeland;1;1;;;;;;;;;;;;;;;;;
+c143;Atalanta;Italië;1;1;;;;;;;;;;;;;;;;;
+c107;Athletic Bilbao;Spanje;1;1;;;;;;;;;;;;;;;;;
+c104;Atlético Madrid;Spanje;1;1;;;;;;;;;;;;;;;;;
+c79;Augsburg;Duitsland;1;1;;;;;;;;;;;;;;;;;
+c183;Auxerre;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c167;Bari;Italië;1;1;;;;;;;;;;;;;;;;;
+c202;Bastia;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c70;Bayer Leverkusen;Duitsland;1;1;;;;;;;;;;;;;;;;;
+c68;Bayern München;Duitsland;1;1;;;;;;;;;;;;;;;;;
+c219;Beerschot;België;1;1;S1 d3;19220;635;-215619;beforeReview;S1 d0;opening;229426;-229426;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S1 d7;uitgavenbeperking;Openstaand loon € 39.709 · Roodstand € 199.813 · Verwacht kastekort € 550.970 · Onvoldoende dekking voor € 239.522;;;Roodstand bij de meting
+c267;Belenenses;Portugal;1;1;S1 d3;6515;231;-31129;beforeReview;S1 d0;opening;91921;-91921;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S1 d7;uitgavenbeperking;Openstaand loon € 13.492 · Roodstand € 24.321 · Verwacht kastekort € 151.351 · Onvoldoende dekking voor € 37.813;;;Roodstand bij de meting
+c238;Benfica;Portugal;1;1;;;;;;;;;;;;;;;;;
+c218;Beveren;België;1;1;;;;;;;;;;;;;;;;;
+c271;Boavista;Portugal;1;1;S1 d3;364;19;-44661;beforeReview;S1 d0;opening;43917;-43917;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S1 d7;uitgavenbeperking;Openstaand loon € 766 · Roodstand € 36.404 · Verwacht kastekort € 100.288 · Onvoldoende dekking voor € 37.170;;;Roodstand bij de meting
+c92;Bochum;Duitsland;1;1;;;;;;;;;;;;;;;;;
+c144;Bologna;Italië;1;1;;;;;;;;;;;;;;;;;
+c194;Bordeaux;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c69;Borussia Dortmund;Duitsland;1;1;;;;;;;;;;;;;;;;;
+c78;Borussia Mönchengladbach;Duitsland;1;1;;;;;;;;;;;;;;;;;
+c43;Bournemouth;Engeland;1;1;S1 d3;173300;6808;-983385;beforeReview;S1 d0;opening;1100706;-1100706;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d14;uitgavenbeperking;Openstaand loon € 63.785 · Verwacht kastekort € 2.206.148 · Onvoldoende dekking voor € 63.785;;;Roodstand bij de meting
+c241;Braga;Portugal;1;1;;;;;;;;;;;;;;;;;
+c44;Brentford;Engeland;1;1;;;;;;;;;;;;;;;;;
+c169;Brescia;Italië;1;1;S1 d3;5760;173;-78773;beforeReview;S1 d0;opening;82710;-82710;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S1 d7;uitgavenbeperking;Openstaand loon € 11.866 · Roodstand € 69.837 · Verwacht kastekort € 120.644 · Onvoldoende dekking voor € 81.703;;;Roodstand bij de meting
+c178;Brest;Frankrijk;1;1;S1 d3;70150;923;-1313994;beforeReview;S1 d0;opening;1354628;-1354628;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S1 d7;uitgavenbeperking;Openstaand loon € 142.146 · Roodstand € 939.329 · Verwacht kastekort € 2.665.263 · Onvoldoende dekking voor € 1.081.475;;;Roodstand bij de meting
+c42;Brighton;Engeland;1;1;;;;;;;;;;;;;;;;;
+c63;Bristol City;Engeland;1;1;;;;;;;;;;;;;;;;;
+c55;Burnley;Engeland;1;1;;;;;;;;;;;;;;;;;
+c203;Caen;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c149;Cagliari;Italië;1;1;;;;;;;;;;;;;;;;;
+c168;Carrarese;Italië;1;1;;;;;;;;;;;;;;;;;
+c250;Casa Pia;Portugal;1;1;;;;;;;;;;;;;;;;;
+c161;Catanzaro;Italië;1;1;;;;;;;;;;;;;;;;;
+c110;Celta Vigo;Spanje;1;1;;;;;;;;;;;;;;;;;
+c215;Cercle Brugge;België;1;1;;;;;;;;;;;;;;;;;
+c163;Cesena;Italië;1;1;S1 d17;0;230;0;beforeReview;S1 d17;beforeReview;230;0;230;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;;;;;;Kas uitgeput bij de meting
+c209;Charleroi;België;1;1;;;;;;;;;;;;;;;;;
+c260;Chaves;Portugal;1;1;;;;;;;;;;;;;;;;;
+c37;Chelsea;Engeland;1;1;;;;;;;;;;;;;;;;;
+c198;Clermont;Frankrijk;1;1;S1 d3;16430;423;-109434;beforeReview;S1 d0;opening;118788;-118788;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d14;uitgavenbeperking;Openstaand loon € 2.731 · Verwacht kastekort € 317.943 · Onvoldoende dekking voor € 2.731;;;Roodstand bij de meting
+c205;Club Brugge;België;1;1;;;;;;;;;;;;;;;;;
+c141;Como;Italië;1;1;;;;;;;;;;;;;;;;;
+c53;Coventry City;Engeland;1;1;;;;;;;;;;;;;;;;;
+c157;Cremonese;Italië;1;1;;;;;;;;;;;;;;;;;
+c46;Crystal Palace;Engeland;1;1;;;;;;;;;;;;;;;;;
+c131;Cádiz;Spanje;1;1;;;;;;;;;;;;;;;;;
+c93;Darmstadt;Duitsland;1;1;S1 d3;23720;712;-221173;beforeReview;S1 d0;opening;237261;-237261;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S1 d7;uitgavenbeperking;Openstaand loon € 48.863 · Roodstand € 203.085 · Verwacht kastekort € 755.157 · Onvoldoende dekking voor € 251.948;;;Roodstand bij de meting
+c24;De Graafschap;Nederland;1;1;;;;;;;;;;;;;;;;;
+c235;Deinze;België;1;1;S1 d3;1381;77;-31072;beforeReview;S1 d0;opening;30639;-30639;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S1 d7;uitgavenbeperking;Openstaand loon € 2.916 · Roodstand € 29.505 · Verwacht kastekort € 66.143 · Onvoldoende dekking voor € 32.421;;;Roodstand bij de meting
+c223;Dender;België;1;1;S1 d7;1063;384;0;beforeReview;S1 d7;beforeReview;1447;0;1447;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d7;uitgavenbeperking;Openstaand loon € 1.447 · Verwacht kastekort € 317.232 · Onvoldoende dekking voor € 1.447;;;Kas uitgeput bij de meting
+c900133;Deportivo La Coruña;Spanje;1;1;;;;;;;;;;;;;;;;;
+c64;Derby County;Engeland;1;1;S1 d3;15090;423;-105788;beforeReview;S1 d0;opening;116931;-116931;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;;;;;;Roodstand bij de meting
+c196;Dijon;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c193;Dunkerque;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c98;Dynamo Dresden;Duitsland;1;1;;;;;;;;;;;;;;;;;
+c124;Eibar;Spanje;1;1;;;;;;;;;;;;;;;;;
+c74;Eintracht Frankfurt;Duitsland;1;1;;;;;;;;;;;;;;;;;
+c119;Elche;Spanje;1;1;;;;;;;;;;;;;;;;;
+c86;Elversberg;Duitsland;1;1;;;;;;;;;;;;;;;;;
+c162;Empoli;Italië;1;1;;;;;;;;;;;;;;;;;
+c115;Espanyol;Spanje;1;1;;;;;;;;;;;;;;;;;
+c249;Estoril;Portugal;1;1;;;;;;;;;;;;;;;;;
+c226;Eupen;België;1;1;;;;;;;;;;;;;;;;;
+c45;Everton;Engeland;1;1;;;;;;;;;;;;;;;;;
+c14;Excelsior;Nederland;1;1;S1 d3;14465;596;-226764;beforeReview;S1 d0;opening;236666;-236666;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S1 d7;uitgavenbeperking;Openstaand loon € 30.122 · Roodstand € 214.862 · Verwacht kastekort € 462.798 · Onvoldoende dekking voor € 244.984;;;Roodstand bij de meting
+c102;FC Barcelona;Spanje;1;1;;;;;;;;;;;;;;;;;
+c27;FC Den Bosch;Nederland;1;1;S1 d3;4480;58;-38886;beforeReview;S1 d0;opening;40845;-40845;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d7;uitgavenbeperking;Openstaand loon € 9.075 · Roodstand € 34.927 · Verwacht kastekort € 124.686 · Onvoldoende dekking voor € 44.002;;;Roodstand bij de meting
+c29;FC Dordrecht;Nederland;1;1;;;;;;;;;;;;;;;;;
+c31;FC Eindhoven;Nederland;1;1;;;;;;;;;;;;;;;;;
+c25;FC Emmen;Nederland;1;1;;;;;;;;;;;;;;;;;
+c10;FC Groningen;Nederland;1;1;;;;;;;;;;;;;;;;;
+c4;FC Twente;Nederland;1;1;;;;;;;;;;;;;;;;;
+c6;FC Utrecht;Nederland;1;1;;;;;;;;;;;;;;;;;
+c19;FC Volendam;Nederland;1;1;;;;;;;;;;;;;;;;;
+c242;Famalicão;Portugal;1;1;S1 d3;38625;2135;-1156512;beforeReview;S1 d0;opening;1193829;-1193829;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S1 d7;uitgavenbeperking;Openstaand loon € 81.519 · Roodstand € 1.117.194 · Verwacht kastekort € 1.315.030 · Onvoldoende dekking voor € 1.198.713;;;Roodstand bij de meting
+c257;Farense;Portugal;1;1;;;;;;;;;;;;;;;;;
+c266;Feirense;Portugal;1;1;;;;;;;;;;;;;;;;;
+c262;Felgueiras;Portugal;1;1;;;;;;;;;;;;;;;;;
+c1;Feyenoord;Nederland;1;1;;;;;;;;;;;;;;;;;
+c145;Fiorentina;Italië;1;1;;;;;;;;;;;;;;;;;
+c99;Fortuna Düsseldorf;Duitsland;1;1;S1 d3;14475;865;-57118;beforeReview;S1 d0;opening;69308;-69308;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d7;uitgavenbeperking;Openstaand loon € 30.681 · Roodstand € 42.927 · Verwacht kastekort € 436.390 · Onvoldoende dekking voor € 73.608;;;Roodstand bij de meting
+c11;Fortuna Sittard;Nederland;1;1;;;;;;;;;;;;;;;;;
+c228;Francs Borains;België;1;1;;;;;;;;;;;;;;;;;
+c73;Freiburg;Duitsland;1;1;;;;;;;;;;;;;;;;;
+c150;Frosinone;Italië;1;1;;;;;;;;;;;;;;;;;
+c49;Fulham;Engeland;1;1;;;;;;;;;;;;;;;;;
+c207;Genk;België;1;1;;;;;;;;;;;;;;;;;
+c147;Genoa;Italië;1;1;;;;;;;;;;;;;;;;;
+c208;Gent;België;1;1;;;;;;;;;;;;;;;;;
+c120;Getafe;Spanje;1;1;;;;;;;;;;;;;;;;;
+c244;Gil Vicente;Portugal;1;1;;;;;;;;;;;;;;;;;
+c117;Girona;Spanje;1;1;;;;;;;;;;;;;;;;;
+c8;Go Ahead Eagles;Nederland;1;1;;;;;;;;;;;;;;;;;
+c126;Granada;Spanje;1;1;;;;;;;;;;;;;;;;;
+c199;Grenoble;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c100;Greuther Fürth;Duitsland;1;1;S1 d3;13565;308;-128811;beforeReview;S1 d0;opening;137416;-137416;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S1 d172;toezicht;Roodstand € 34.921 · Verwacht kastekort € 34.921 · Onvoldoende dekking voor € 34.921;;;Roodstand bij de meting
+c195;Guingamp;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c83;Hamburger SV;Duitsland;1;1;;;;;;;;;;;;;;;;;
+c90;Hannover 96;Duitsland;1;1;;;;;;;;;;;;;;;;;
+c232;Heist;België;1;1;S1 d3;2940;58;-55757;beforeReview;S1 d0;opening;56113;-56113;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S1 d7;uitgavenbeperking;Openstaand loon € 5.995 · Roodstand € 50.402 · Verwacht kastekort € 131.231 · Onvoldoende dekking voor € 56.397;;;Roodstand bij de meting
+c33;Helmond Sport;Nederland;1;1;;;;;;;;;;;;;;;;;
+c13;Heracles Almelo;Nederland;1;1;;;;;;;;;;;;;;;;;
+c84;Hertha BSC;Duitsland;1;1;;;;;;;;;;;;;;;;;
+c75;Hoffenheim;Duitsland;1;1;;;;;;;;;;;;;;;;;
+c94;Holstein Kiel;Duitsland;1;1;;;;;;;;;;;;;;;;;
+c134;Huesca;Spanje;1;1;;;;;;;;;;;;;;;;;
+c900067;Hull City;Engeland;1;1;S1 d3;45100;1731;-257363;beforeReview;S1 d0;opening;293200;-293200;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d7;uitgavenbeperking;Openstaand loon € 93.662 · Roodstand € 219.525 · Verwacht kastekort € 990.593 · Onvoldoende dekking voor € 313.187;;;Roodstand bij de meting
+c136;Inter;Italië;1;1;;;;;;;;;;;;;;;;;
+c900066;Ipswich Town;Engeland;1;1;;;;;;;;;;;;;;;;;
+c164;Juve Stabia;Italië;1;1;;;;;;;;;;;;;;;;;
+c139;Juventus;Italië;1;1;;;;;;;;;;;;;;;;;
+c88;Kaiserslautern;Duitsland;1;1;;;;;;;;;;;;;;;;;
+c96;Karlsruher SC;Duitsland;1;1;;;;;;;;;;;;;;;;;
+c234;Knokke;België;1;1;;;;;;;;;;;;;;;;;
+c221;Kortrijk;België;1;1;;;;;;;;;;;;;;;;;
+c220;La Louvière;België;1;1;S1 d3;11780;462;-6281;beforeReview;S1 d0;opening;13553;-13553;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d7;uitgavenbeperking;Openstaand loon € 21.492 · Verwacht kastekort € 271.684 · Onvoldoende dekking voor € 21.492;;;Roodstand bij de meting
+c123;Las Palmas;Spanje;1;1;;;;;;;;;;;;;;;;;
+c200;Laval;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c142;Lazio;Italië;1;1;;;;;;;;;;;;;;;;;
+c188;Le Havre;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c153;Lecce;Italië;1;1;;;;;;;;;;;;;;;;;
+c48;Leeds United;Engeland;1;1;;;;;;;;;;;;;;;;;
+c128;Leganés;Spanje;1;1;S1 d3;28495;1173;-46175;beforeReview;S1 d0;opening;66922;-66922;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d7;uitgavenbeperking;Openstaand loon € 59.336 · Roodstand € 23.428 · Verwacht kastekort € 585.545 · Onvoldoende dekking voor € 82.764;;;Roodstand bij de meting
+c62;Leicester City;Engeland;1;1;S1 d3;20285;692;-259967;beforeReview;S1 d0;opening;276700;-276700;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S1 d7;uitgavenbeperking;Openstaand loon € 41.955 · Roodstand € 241.234 · Verwacht kastekort € 575.308 · Onvoldoende dekking voor € 283.189;;;Roodstand bij de meting
+c255;Leiria;Portugal;1;1;S1 d3;13235;500;-61349;beforeReview;S1 d0;opening;70024;-70024;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d7;uitgavenbeperking;Openstaand loon € 27.383 · Roodstand € 50.674 · Verwacht kastekort € 352.257 · Onvoldoende dekking voor € 78.057;;;Roodstand bij de meting
+c261;Leixões;Portugal;1;1;;;;;;;;;;;;;;;;;
+c175;Lens;Frankrijk;1;1;S1 d172;13691;5500;0;beforeReview;S1 d172;beforeReview;19191;0;19191;De jaarafsluiting is begonnen.;;;;;;Kas uitgeput bij de meting
+c118;Levante;Spanje;1;1;;;;;;;;;;;;;;;;;
+c227;Lierse;België;1;1;;;;;;;;;;;;;;;;;
+c174;Lille;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c36;Liverpool;Engeland;1;1;;;;;;;;;;;;;;;;;
+c229;Lokeren;België;1;1;;;;;;;;;;;;;;;;;
+c222;Lommel;België;1;1;;;;;;;;;;;;;;;;;
+c182;Lorient;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c173;Lyon;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c32;MVV Maastricht;Nederland;1;1;S1 d3;1970;77;-12982;beforeReview;S1 d0;opening;26373;-26373;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S1 d7;uitgavenbeperking;Openstaand loon € 4.052 · Roodstand € 3.591 · Verwacht kastekort € 11.757 · Onvoldoende dekking voor € 7.643;;;Roodstand bij de meting
+c268;Mafra;Portugal;1;1;;;;;;;;;;;;;;;;;
+c95;Magdeburg;Duitsland;1;1;;;;;;;;;;;;;;;;;
+c77;Mainz 05;Duitsland;1;1;;;;;;;;;;;;;;;;;
+c116;Mallorca;Spanje;1;1;;;;;;;;;;;;;;;;;
+c35;Manchester City;Engeland;1;1;;;;;;;;;;;;;;;;;
+c39;Manchester United;Engeland;1;1;;;;;;;;;;;;;;;;;
+c171;Marseille;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c254;Marítimo;Portugal;1;1;;;;;;;;;;;;;;;;;
+c213;Mechelen;België;1;1;;;;;;;;;;;;;;;;;
+c190;Metz;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c56;Middlesbrough;Engeland;1;1;;;;;;;;;;;;;;;;;
+c160;Modena;Italië;1;1;;;;;;;;;;;;;;;;;
+c172;Monaco;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c189;Montpellier;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c155;Monza;Italië;1;1;;;;;;;;;;;;;;;;;
+c246;Moreirense;Portugal;1;1;S1 d3;15677;1000;0;beforeReview;S1 d0;opening;50843;-50843;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d7;uitgavenbeperking;Openstaand loon € 21.843 · Verwacht kastekort € 504.198 · Onvoldoende dekking voor € 21.843;;;Kas uitgeput bij de meting
+c127;Málaga;Spanje;1;1;;;;;;;;;;;;;;;;;
+c5;N.E.C.;Nederland;1;1;;;;;;;;;;;;;;;;;
+c17;NAC Breda;Nederland;1;1;;;;;;;;;;;;;;;;;
+c251;Nacional;Portugal;1;1;;;;;;;;;;;;;;;;;
+c187;Nantes;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c140;Napoli;Italië;1;1;;;;;;;;;;;;;;;;;
+c41;Newcastle United;Engeland;1;1;;;;;;;;;;;;;;;;;
+c179;Nice;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c59;Norwich City;Engeland;1;1;;;;;;;;;;;;;;;;;
+c47;Nottingham Forest;Engeland;1;1;;;;;;;;;;;;;;;;;
+c91;Nürnberg;Duitsland;1;1;S1 d3;27575;1212;-171222;beforeReview;S1 d0;opening;194167;-194167;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d7;uitgavenbeperking;Openstaand loon € 57.573 · Roodstand € 146.277 · Verwacht kastekort € 666.730 · Onvoldoende dekking voor € 203.850;;;Roodstand bij de meting
+c217;OH Leuven;België;1;1;;;;;;;;;;;;;;;;;
+c269;Oliveirense;Portugal;1;1;;;;;;;;;;;;;;;;;
+c236;Oostende;België;1;1;;;;;;;;;;;;S1 d172;toezicht;Roodstand € 5.020 · Verwacht kastekort € 5.020 · Onvoldoende dekking voor € 5.020;;;
+c114;Osasuna;Spanje;1;1;;;;;;;;;;;;;;;;;
+c12;PEC Zwolle;Nederland;1;1;;;;;;;;;;;;;;;;;
+c0;PSV;Nederland;1;1;;;;;;;;;;;;;;;;;
+c85;Paderborn;Duitsland;1;1;;;;;;;;;;;;;;;;;
+c156;Palermo;Italië;1;1;;;;;;;;;;;;;;;;;
+c181;Paris FC;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c170;Paris Saint-Germain;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c151;Parma;Italië;1;1;;;;;;;;;;;;;;;;;
+c225;Patro Eisden;België;1;1;;;;;;;;;;;;;;;;;
+c197;Pau;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c265;Paços de Ferreira;Portugal;1;1;;;;;;;;;;;;;;;;;
+c259;Penafiel;Portugal;1;1;S1 d3;12520;558;-1008;beforeReview;S1 d0;opening;8592;-8592;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d7;uitgavenbeperking;Openstaand loon € 17.578 · Verwacht kastekort € 224.390 · Onvoldoende dekking voor € 17.578;;;Roodstand bij de meting
+c159;Pisa;Italië;1;1;;;;;;;;;;;;;;;;;
+c264;Portimonense;Portugal;1;1;;;;;;;;;;;;;;;;;
+c240;Porto;Portugal;1;1;;;;;;;;;;;;;;;;;
+c61;Portsmouth;Engeland;1;1;;;;;;;;;;;;;;;;;
+c101;Preußen Münster;Duitsland;1;1;;;;;;;;;;;;S1 d172;toezicht;Roodstand € 12.495 · Verwacht kastekort € 12.495 · Onvoldoende dekking voor € 12.495;;;
+c71;RB Leipzig;Duitsland;1;1;;;;;;;;;;;;;;;;;
+c21;RKC Waalwijk;Nederland;1;1;;;;;;;;;;;;;;;;;
+c224;RWDM;België;1;1;;;;;;;;;;;;;;;;;
+c122;Racing Santander;Spanje;1;1;;;;;;;;;;;;;;;;;
+c111;Rayo Vallecano;Spanje;1;1;;;;;;;;;;;;;;;;;
+c105;Real Betis;Spanje;1;1;;;;;;;;;;;;;;;;;
+c103;Real Madrid;Spanje;1;1;;;;;;;;;;;;;;;;;
+c125;Real Oviedo;Spanje;1;1;;;;;;;;;;;;;;;;;
+c108;Real Sociedad;Spanje;1;1;;;;;;;;;;;;;;;;;
+c184;Reims;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c176;Rennes;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c248;Rio Ave;Portugal;1;1;;;;;;;;;;;;;;;;;
+c23;Roda JC Kerkrade;Nederland;1;1;;;;;;;;;;;;;;;;;
+c192;Rodez;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c237;Roeselare;België;1;1;;;;;;;;;;;;;;;;;
+c137;Roma;Italië;1;1;;;;;;;;;;;;;;;;;
+c15;SC Cambuur;Nederland;1;1;;;;;;;;;;;;;;;;;
+c185;Saint-Étienne;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c166;Sampdoria;Italië;1;1;S1 d3;12655;423;-261560;beforeReview;S1 d0;opening;271014;-271014;0;Het tekort is groter dan de kredietruimte op basis van vaste inkomsten.;S1 d7;uitgavenbeperking;Openstaand loon € 26.156 · Roodstand € 250.106 · Verwacht kastekort € 595.952 · Onvoldoende dekking voor € 276.262;;;Roodstand bij de meting
+c245;Santa Clara;Portugal;1;1;;;;;;;;;;;;;;;;;
+c152;Sassuolo;Italië;1;1;S1 d17;0;929;0;beforeReview;S1 d0;opening;29021;-29021;0;Zonder extra ontvangsten kan de club de eerste termijn bij de jaarafsluiting niet betalen.;;;;;;Kas uitgeput bij de meting
+c87;Schalke 04;Duitsland;1;1;;;;;;;;;;;;;;;;;
+c231;Seraing;België;1;1;;;;;;;;;;;;;;;;;
+c112;Sevilla;Spanje;1;1;;;;;;;;;;;;;;;;;
+c58;Sheffield United;Engeland;1;1;;;;;;;;;;;;;;;;;
+c210;Sint-Truiden;België;1;1;;;;;;;;;;;;;;;;;
+c54;Southampton;Engeland;1;1;;;;;;;;;;;;;;;;;
+c9;Sparta Rotterdam;Nederland;1;1;;;;;;;;;;;;;;;;;
+c165;Spezia;Italië;1;1;S1 d172;0;2000;-36993;jaarafrekening;;;;;;;S1 d172;toezicht;Roodstand € 36.993 · Verwacht kastekort € 36.993 · Onvoldoende dekking voor € 36.993;;;Voor het eerst bij de jaarafrekening gemeten
+c239;Sporting CP;Portugal;1;1;;;;;;;;;;;;;;;;;
+c129;Sporting Gijón;Spanje;1;1;;;;;;;;;;;;;;;;;
+c89;St. Pauli;Duitsland;1;1;;;;;;;;;;;;;;;;;
+c212;Standard;België;1;1;;;;;;;;;;;;;;;;;
+c60;Stoke City;Engeland;1;1;;;;;;;;;;;;;;;;;
+c177;Strasbourg;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c52;Sunderland;Engeland;1;1;;;;;;;;;;;;;;;;;
+c30;TOP Oss;Nederland;1;1;;;;;;;;;;;;;;;;;
+c18;Telstar;Nederland;1;1;;;;;;;;;;;;;;;;;
+c132;Tenerife;Spanje;1;1;;;;;;;;;;;;;;;;;
+c252;Tondela;Portugal;1;1;;;;;;;;;;;;;;;;;
+c146;Torino;Italië;1;1;;;;;;;;;;;;;;;;;
+c256;Torreense;Portugal;1;1;;;;;;;;;;;;;;;;;
+c40;Tottenham;Engeland;1;1;;;;;;;;;;;;;;;;;
+c180;Toulouse;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c186;Troyes;Frankrijk;1;1;;;;;;;;;;;;;;;;;
+c233;Tubize;België;1;1;;;;;;;;;;;;;;;;;
+c148;Udinese;Italië;1;1;S1 d3;44283;2558;-116288;beforeReview;S1 d0;opening;153090;-153090;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d7;uitgavenbeperking;Openstaand loon € 93.148 · Roodstand € 77.486 · Verwacht kastekort € 766.126 · Onvoldoende dekking voor € 170.634;;;Roodstand bij de meting
+c81;Union Berlin;Duitsland;1;1;;;;;;;;;;;;;;;;;
+c204;Union SG;België;1;1;;;;;;;;;;;;;;;;;
+c28;VVV-Venlo;Nederland;1;1;;;;;;;;;;;;;;;;;
+c109;Valencia;Spanje;1;1;;;;;;;;;;;;;;;;;
+c130;Valladolid;Spanje;1;1;;;;;;;;;;;;;;;;;
+c154;Venezia;Italië;1;1;S1 d169;1347;1943;0;beforeReview;S1 d169;beforeReview;3290;0;3290;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;;;;;;Kas uitgeput bij de meting
+c158;Verona;Italië;1;1;;;;;;;;;;;;;;;;;
+c72;VfB Stuttgart;Duitsland;1;1;;;;;;;;;;;;;;;;;
+c106;Villarreal;Spanje;1;1;S1 d3;133600;9481;-92686;beforeReview;S1 d0;opening;204467;-204467;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d7;uitgavenbeperking;Openstaand loon € 265.032 · Verwacht kastekort € 1.782.285 · Onvoldoende dekking voor € 265.032;;;Roodstand bij de meting
+c230;Virton;België;1;1;;;;;;;;;;;;;;;;;
+c26;Vitesse;Nederland;1;1;;;;;;;;;;;;;;;;;
+c243;Vitória SC;Portugal;1;1;;;;;;;;;;;;;;;;;
+c258;Vizela;Portugal;1;1;;;;;;;;;;;;;;;;;
+c65;Watford;Engeland;1;1;;;;;;;;;;;;;;;;;
+c76;Werder Bremen;Duitsland;1;1;;;;;;;;;;;;;;;;;
+c57;West Brom;Engeland;1;1;;;;;;;;;;;;;;;;;
+c50;West Ham;Engeland;1;1;S1 d3;76300;2385;-930;beforeReview;S1 d0;opening;51435;-51435;0;Ook na omzetting blijft er te weinig ruimte voor een volledig jaar rente en aflossing.;S1 d7;uitgavenbeperking;Openstaand loon € 105.763 · Verwacht kastekort € 1.944.872 · Onvoldoende dekking voor € 105.763;;;Roodstand bij de meting
+c214;Westerlo;België;1;1;S1 d172;16289;865;0;beforeReview;S1 d172;beforeReview;17154;0;17154;De jaarafsluiting is begonnen.;;;;;;Kas uitgeput bij de meting
+c22;Willem II;Nederland;1;1;S1 d3;6965;423;-13781;beforeReview;S1 d0;opening;18985;-18985;0;Zonder extra ontvangsten kan de club de eerste termijn bij de jaarafsluiting niet betalen.;S1 d7;uitgavenbeperking;Openstaand loon € 14.776 · Roodstand € 6.561 · Verwacht kastekort € 132.424 · Onvoldoende dekking voor € 21.337;;;Roodstand bij de meting
+c80;Wolfsburg;Duitsland;1;1;;;;;;;;;;;;;;;;;
+c51;Wolves;Engeland;1;1;;;;;;;;;;;;;;;;;
+c135;Zaragoza;Spanje;1;1;;;;;;;;;;;;;;;;;
+c216;Zulte Waregem;België;1;1;;;;;;;;;;;;;;;;;
+c7;sc Heerenveen;Nederland;1;1;;;;;;;;;;;;;;;;;

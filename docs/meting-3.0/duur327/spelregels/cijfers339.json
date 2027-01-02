@@ -1,0 +1,153 @@
+{
+  "kern": "51f4e554f043857c3d153041521981a5179758dbe1666f73fa927e6543f4b254",
+  "H059": {
+    "club": "Magdeburg",
+    "speler": "Philipp Zimmermann",
+    "trainerMag": [
+      false,
+      true,
+      false,
+      false
+    ],
+    "dag": 3,
+    "begin": 2479000,
+    "betaling": 19000,
+    "eind": 2460000
+  },
+  "H069": {
+    "id": "p1gmrbub-1",
+    "instroom": 70,
+    "waarnemingsdag": 1,
+    "waargenomen": 70,
+    "contractdag": 3,
+    "eersteContract": 70,
+    "debuut": null
+  },
+  "H060": {
+    "vierdeJaar": 2340000,
+    "eindkas": 1784039,
+    "reden": "Het bestuur wil meer reserve houden voor seizoen 4."
+  },
+  "H061": {
+    "quality": 77,
+    "level": 71.125,
+    "before": {
+      "vorm": 0.7269428335024737,
+      "plek": 2.91,
+      "raming": 7152645
+    },
+    "losses": {
+      "vorm": 0.3230857037788772,
+      "plek": 5.74,
+      "raming": 5790272
+    },
+    "ticket": {
+      "vorm": 0.3230857037788772,
+      "plek": 5.74,
+      "raming": 10090272
+    }
+  },
+  "H062": {
+    "europees": 4850000,
+    "beker": 270000,
+    "totaal": 5120000
+  },
+  "H063": {
+    "naam": "Joel Doekhi",
+    "huur": 231000,
+    "koop": 3592000,
+    "depot": 1796000,
+    "bijOvername": 898000,
+    "later": 898000
+  },
+  "H064": {
+    "speler": "Milan Hoekstra",
+    "loon": 9800,
+    "betaald": 20000,
+    "dag": 31
+  },
+  "H065": {
+    "nieuw": 0.7495799033063207,
+    "zelfde": 0.48303321366055335,
+    "anders": 0.5585878021709617
+  },
+  "H075": {
+    "negentien": 0,
+    "twintig": 0.011049836186584975,
+    "eerder": 0
+  },
+  "H066": {
+    "naam": "Boaz Kuipers",
+    "leeftijd": 35,
+    "start": 16.523679091561544,
+    "season": 1260,
+    "past": 0.07444677967578173,
+    "role": 0.79,
+    "fraction": 0.11118643002803036,
+    "geschat": 2588,
+    "officieel": 0
+  },
+  "H067": {
+    "start": 2399,
+    "zeventien": 69,
+    "lopenSindsEerder": 0
+  },
+  "H068": {
+    "basis": 53.59377913863856,
+    "afwijking": 0.30895939394831656,
+    "waarde": 53.90273853258687
+  },
+  "H070": {
+    "bereik": 0.3066,
+    "niveau": 1,
+    "assistent": false,
+    "days": 7,
+    "price": 432
+  },
+  "H071": {
+    "minuten": 45,
+    "inzetbaar": 90,
+    "duels": 1,
+    "plan": 3,
+    "reden": "Trainerswissel"
+  },
+  "H072": {
+    "weeks": 26,
+    "loon": 3300,
+    "druk": [
+      42900,
+      42900,
+      16900
+    ]
+  },
+  "H073": {
+    "speler": "Teun Bos",
+    "contant": 397000,
+    "beleid": 0.618,
+    "wait": 0.04072,
+    "gespreid": 413000
+  },
+  "H074": {
+    "club": "AZ",
+    "plekken": 4,
+    "onbezet": 3,
+    "jaarlonen": [
+      598294,
+      280569,
+      312623
+    ],
+    "raming": 1191486
+  },
+  "H076": {
+    "speler": "Wout de Vries",
+    "huur": 426000,
+    "terug": 428000,
+    "akkoord": 426000,
+    "naKans": 2000
+  },
+  "veld": {
+    "rating": 68,
+    "snelheid": 552.192,
+    "richtlijn": 129.76512
+  }
+}

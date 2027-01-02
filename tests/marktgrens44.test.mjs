@@ -26,26 +26,30 @@ test('Eerdere afwijzing geeft ruimte voor andere namen tot informatie of betaalm
  assert.equal(t.quoted43.reasons44.filter(x=>x==='player').length,10);
  assert.equal(t.quoted43.reasons44.filter(x=>x==='permit').length,3);
  assert.equal(t.quoted43.reasons44[t.quoted43.ids.indexOf('pss0wty-0')],'player');
- let firstRetry;
+ // Bij twee spelers liggen vijf plaatsen open voor de vijf starters en twee wissels.
+ // Een ruimere marktverkenning verandert ook welke spelers worden gebeld.
+ assert.equal(R.exposure14(w,t).gap,5);
  const original=D.aiDeal;
- for(const reason of ['zelfde','kas','rol','datum','loon','geen geheugen']){
+ function search(day,change){
   const copy=JSON.parse(JSON.stringify(w)),u=copy.teams.c32;
-  copy.day=1;
-  if(reason==='kas')u.cash+=.001;
-  if(reason==='rol')u.roster[0].mood17.role--;
-  if(reason==='datum')copy.day=u.quoted43.until;
-  if(reason==='loon')u.roster[0].week17=.01;
-  if(reason==='geen geheugen')delete u.quoted43;
+  copy.day=day;
+  change(u);
   const calls=new Set();
   D.aiDeal=(...args)=>{if(!args[3])calls.add(args[2].id);return original(...args)};
   try{R.recruitBetweenSeasons(copy,()=>.999,true)}finally{D.aiDeal=original}
-  assert.equal(calls.size,18,reason);
-  const old=[...calls].filter(id=>originalIds.has(id));
-  assert.equal(old.length,reason==='zelfde'?0:reason==='datum'?11:10,reason);
-  if(reason==='kas')firstRetry=new Set(old);
-  if(reason==='datum')assert.deepEqual(new Set(old),new Set([...firstRetry,'pf7ud1o-0']));
-  else if(reason!=='zelfde')assert.deepEqual(new Set(old),firstRetry,reason);
+  assert.equal(calls.size,20);
+  return new Set([...calls].filter(id=>originalIds.has(id)));
  }
+ const clear=u=>{delete u.quoted43};
+ for(const day of [1,t.quoted43.until-1,t.quoted43.until]){
+  const without=search(day,clear);
+  assert.equal(without.size,10);
+  assert.deepEqual(search(day,()=>{}),day<t.quoted43.until?new Set():without);
+ }
+ const retry=search(1,clear);
+ assert.deepEqual(search(1,u=>u.cash+=.001),retry);
+ assert.deepEqual(search(1,u=>u.roster[0].mood17.role--),retry);
+ assert.deepEqual(search(1,u=>u.roster[0].week17=.01),retry);
 });
 test('Een vrije speler kan twee dagen later van werkgever veranderen, mits de nieuwe voorwaarden hem bevallen',()=>{
  const w=oudeBeginstand(23901),first=w.teams.c0,second=w.teams.c1,p=w.free.find(x=>x.id==='pvjfsde-0');
@@ -56,7 +60,7 @@ test('Een vrije speler kan twee dagen later van werkgever veranderen, mits de ni
  assert.ok(M.offer(w,'free',p.id,0,3,0,undefined,undefined,{today14:true}));
  M.settleOffers(w);
  assert.equal(first.cash,firstCash-6);
- assert.equal(p.week17,.694);assert.equal(p.contract,3);
+ assert.equal(p.week17,.69);assert.equal(p.contract,3);
  assert.equal(first.roster.includes(p),true);
  assert.equal(w.free.includes(p),false);
  w.day=26;w.club=second.id;

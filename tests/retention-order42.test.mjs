@@ -47,7 +47,15 @@ test('Ook in de wachtkamer geldt dezelfde laatste contractsdag voor trainer, eig
  const {w,t,p}=setup();
  const q=D.renewPlan20(w,t,p,D.retention20(w,t,p));
  assert.ok(q?.years>1&&q.years<=4);
- const capture=x=>[x.role42?.day,x.mood17.role,x.week17,x.contract,x.terms20];
+ // The offer includes a personal promise. At signature it must be
+ // actionable exactly once, separate from the continuing buyout terms.
+ assert.equal(q.options20.pact49,'guide');
+ const capture=x=>{
+  assert.ok(!Object.hasOwn(x.terms20,'pact49'));
+  const a=x.mood17.promise20;
+  assert.deepEqual([a?.club,a?.season,a?.day14,a?.left,a?.total],[team,w.year,w.day,3,0]);
+  return [x.role42?.day,x.mood17.role,x.week17,x.contract,{...x.terms20,pact49:a.kind}];
+ };
  D.planWindow20(w);
  assert.deepEqual(capture(p),[w.day,q.role,q.weekly,q.years,q.options20]);
  for(const mode of ['trainer','eigenaar','naast werkgever']){

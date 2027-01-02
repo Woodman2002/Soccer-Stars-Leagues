@@ -20,28 +20,77 @@ function railPath21(c,i,shape){
  c.beginPath();c.moveTo(k,i);c.lineTo(W-k,i);c.lineTo(W-i,k);c.lineTo(W-i,H-k);
  c.lineTo(W-k,H-i);c.lineTo(k,H-i);c.lineTo(i,H-k);c.lineTo(i,k);c.closePath();
 }
-function pitch(c,shape){
- c.fillStyle='#102637';c.fillRect(-72,-32,W+144,H+64);
- stands(c);
- const grass=c.createLinearGradient(0,0,W,H);grass.addColorStop(0,'#23684d');grass.addColorStop(.48,'#398752');grass.addColorStop(1,'#195d46');c.save();railPath21(c,0,shape);c.clip();c.fillStyle=grass;c.fillRect(0,0,W,H);
- for(let i=0;i<10;i+=2){c.fillStyle='#efffde0e';c.fillRect(i*W/10,0,W/10,H)}
- // A fixed mowing pattern is cached once. It never consumes match RNG.
- let grain=48931;const sample=()=>{grain=(Math.imul(grain,1664525)+1013904223)>>>0;return grain/4294967296};
- for(let i=0;i<12500;i++){const x=sample()*W,y=sample()*H;c.fillStyle=i%2?'#f0ffd20c':'#001f1a0e';c.fillRect(x,y,1+sample()*2,1)}
- c.restore();c.lineWidth=5;c.strokeStyle='#8caaa2';railPath21(c,-c.lineWidth/2,shape);c.stroke();
- c.lineWidth=2.1;c.strokeStyle='#e2f5dab8';railPath21(c,4,shape);c.stroke();line(c,W/2,4,W/2,H-4);circle(c,W/2,H/2,65);c.stroke();
- for(const x of [0,W]){
-  const dir=x===0?1:-1;c.strokeRect(x,H/2-132,dir*112,264);c.strokeRect(x,H/2-65,dir*39,130);
-  c.beginPath();c.arc(x+dir*85,H/2,50,x===0?-1.0:Math.PI-1,x===0?1:Math.PI+1);c.stroke();
-  c.fillStyle='#e4f2dc';circle(c,x+dir*85,H/2,2.4);c.fill();
-  const net=shape>=10?GOAL-modCorePhysics.POST:GOAL;
-  c.fillStyle='#183a44';c.fillRect(x,H/2-net,-dir*DEPTH,2*net);
-  c.save();c.strokeStyle='#9dc4ca82';c.lineWidth=1.3;
-  for(let i=0;i<=2*net;i+=10)line(c,x,H/2-net+i,x-dir*DEPTH,H/2-net+i);
-  for(let i=0;i<=DEPTH;i+=7)line(c,x-dir*i,H/2-net,x-dir*i,H/2+net);
-  c.strokeStyle='#c2dae0';c.lineWidth=3;c.strokeRect(x,H/2-net,-dir*DEPTH,2*net);c.restore();
-  for(const y of [H/2-GOAL,H/2+GOAL]){circle(c,x+(x===0?-4:4),y,4);c.fillStyle='#f5ecd0';c.fill()}
+// The pitch is cached per ruleset and stand allocation. Texture uses its
+// own fixed sequence, independent of the teams, simulation or live clock.
+function turf346(c,shape){
+ c.save();railPath21(c,0,shape);c.clip();
+ const grass=c.createRadialGradient(W*.44,H*.4,H*.08,W*.46,H*.5,W*.58);
+ grass.addColorStop(0,'#2d914f');grass.addColorStop(.58,'#187647');grass.addColorStop(1,'#0b4a36');
+ c.fillStyle=grass;c.fillRect(0,0,W,H);
+ for(let i=0;i<12;i++){
+  const x=i*W/12;
+  const strip=c.createLinearGradient(x,0,x+W/12,H*.04);
+  strip.addColorStop(0,i%2?'#0c321519':'#c6f77319');strip.addColorStop(1,i%2?'#092f1610':'#bdf8880f');
+  c.fillStyle=strip;c.fillRect(x,0,W/12,H);
  }
+ let grain=48931;const sample=()=>{grain=(Math.imul(grain,1664525)+1013904223)>>>0;return grain/4294967296};
+ for(const tint of ['#031c1b16','#ebff9e14']){
+  c.fillStyle=tint;
+  for(let i=0;i<21000;i++)c.fillRect(sample()*W,sample()*H,.8+sample()*2.2,.7+sample()*.8);
+ }
+ c.lineWidth=7;c.strokeStyle='#071d2242';railPath21(c,3,shape);c.stroke();
+ c.restore();
+ const rail=c.createLinearGradient(0,0,0,H);
+ rail.addColorStop(0,'#a4bdbe');rail.addColorStop(.06,'#57787a');rail.addColorStop(.78,'#34565f');rail.addColorStop(1,'#142d37');
+ c.lineWidth=5;c.strokeStyle=rail;railPath21(c,-2.5,shape);c.stroke();
+ c.lineWidth=2.2;c.strokeStyle='#efffebce';railPath21(c,1.1,shape);c.stroke();
+ line(c,W/2,1,W/2,H-1);circle(c,W/2,H/2,65);c.stroke();
+ c.fillStyle='#f0ffeb';circle(c,W/2,H/2,2.4);c.fill();
+}
+function goal346(c,x,shape){
+ const {POST}=modCorePhysics,dir=x? -1:1,mid=H/2;
+ const net=shape>=10?GOAL-POST:GOAL,postX=shape? -POST:0;
+ c.save();c.translate(x,mid);c.scale(dir,1);
+ // Frame and side walls sit outside the legal net. Leave a single thin
+ // painted goal line at x = 0, not a second rail across the goal mouth.
+ c.lineWidth=2.1;c.strokeStyle='#efffebce';
+ for(const [depth,half] of [[112,132],[39,65]]){
+  c.beginPath();c.moveTo(1,-half);c.lineTo(depth,-half);c.lineTo(depth,half);c.lineTo(1,half);c.stroke();
+ }
+ const arc=Math.acos((112-85)/50);
+ c.beginPath();c.arc(85,0,50,-arc,arc);c.stroke();
+ c.fillStyle='#edfbe9';circle(c,85,0,2.4);c.fill();
+ const mesh=c.createLinearGradient(0,0,-DEPTH,0);
+ mesh.addColorStop(0,'#356356');mesh.addColorStop(.35,'#193d42');mesh.addColorStop(1,'#0b222e');
+ c.fillStyle=mesh;c.fillRect(-DEPTH,-net,DEPTH,2*net);
+ c.save();c.beginPath();c.rect(-DEPTH,-net,DEPTH,2*net);c.clip();
+ c.strokeStyle='#d3eded88';c.lineWidth=1.15;
+ c.beginPath();
+ for(let i=-net-DEPTH;i<=net;i+=13){
+  c.moveTo(-DEPTH,i);c.lineTo(0,i+DEPTH);
+  c.moveTo(0,i);c.lineTo(-DEPTH,i+DEPTH);
+ }
+ c.stroke();c.restore();
+ // The painted line follows the exact legal rectangle. Draw the posts
+ // in world coordinates too, so both sides share the same light source.
+ c.restore();
+ c.save();
+ c.strokeStyle='#f9fff8cc';c.lineWidth=1.6;c.strokeRect(x,mid-net,-dir*DEPTH,2*net);
+ c.lineWidth=3.4;c.strokeStyle='#d3e1e3';c.lineJoin='round';
+ const px=x+dir*postX,back=x-dir*(DEPTH+1.7);
+ c.beginPath();c.moveTo(px,mid-net-1.7);c.lineTo(back,mid-net-1.7);
+ c.lineTo(back,mid+net+1.7);c.lineTo(px,mid+net+1.7);c.stroke();
+ for(const y of [mid-GOAL,mid+GOAL]){
+  const cap=c.createRadialGradient(px-1,y-1,0,px,y,POST);
+  cap.addColorStop(0,'#ffffff');cap.addColorStop(.7,'#fff6df');cap.addColorStop(1,'#c4b799');
+  c.fillStyle=cap;circle(c,px,y,POST);c.fill();
+ }
+ c.restore();
+}
+function pitch(c,shape,crowd){
+ c.fillStyle='#071a27';c.fillRect(-72,-32,W+144,H+64);
+ stands(c,crowd);turf346(c,shape);
+ for(const x of [0,W])goal346(c,x,shape);
 }
 // The 12 black panels sit at the vertices of an icosahedron. Cutting
 // each edge into thirds gives both the pentagons and the white seams.
@@ -107,8 +156,8 @@ function pattern(c,r,[w,x,y,z]){
  for(const [p,t] of seams)if(p.depth>0||t.depth>0){
   c.moveTo(p.u,p.v);c.lineTo(t.u,t.v);
  }
- c.lineWidth=.65;c.strokeStyle='#657276';c.stroke();
- c.fillStyle='#192b38';
+ c.lineWidth=.76;c.strokeStyle='#526773';c.stroke();
+ c.fillStyle='#0b1c2b';
  for(const face of panels){
   if(!face.some(p=>p.depth>0))continue;
   c.beginPath();
@@ -122,7 +171,10 @@ function ball(c,b,q){
  const leather=c.createRadialGradient(-r*.34,-r*.42,0,0,0,r);
  leather.addColorStop(0,'#ffffff');leather.addColorStop(.7,'#f3f5e8');leather.addColorStop(1,'#9aaab0');
  circle(c,0,0,r);c.fillStyle=leather;c.fill();c.clip();
- pattern(c,r,quietMotion()?upright:q);c.restore();
+ pattern(c,r,quietMotion()?upright:q);
+ const gleam=c.createRadialGradient(-r*.34,-r*.42,0,-r*.27,-r*.32,r*.66);
+ gleam.addColorStop(0,'#ffffff80');gleam.addColorStop(1,'#ffffff00');
+ c.fillStyle=gleam;c.fillRect(-r,-r,r*2,r*2);c.restore();
 }
 function guide(c,m,shot){
  if(!shot||shot.power<.035)return;
@@ -147,30 +199,65 @@ function guide(c,m,shot){
  c.restore();
 }
 const backdrops=[];
-function drawPitch(c,shape){
+function drawPitch(c,shape,crowd){
  let backdrop=backdrops[shape];
- if(!backdrop){
+ if(!backdrop||backdrop.crowd!==crowd){
   const scale=2;backdrop=document.createElement('canvas');backdrop.width=(W+144)*scale;backdrop.height=(H+64)*scale;
   // Na grafisch herstel is het canvas nog geldig, maar zijn de pixels weg.
   backdrop.addEventListener('contextlost',()=>{
    if(backdrops[shape]===backdrop)delete backdrops[shape];
   },{once:true});
-  const ctx=backdrop.getContext('2d');ctx.scale(scale,scale);ctx.translate(72,32);pitch(ctx,shape);backdrops[shape]=backdrop;
+  const ctx=backdrop.getContext('2d');ctx.scale(scale,scale);ctx.translate(72,32);pitch(ctx,shape,crowd);backdrop.crowd=crowd;backdrops[shape]=backdrop;
  }
  c.drawImage(backdrop,-72,-32,W+144,H+64);
 }
-function draw(canvas,m,{selected=-1,shot=null,rotate=false,celebration=null,visible=null,effects=null,occasion='',spot21=false}={}){
+// Draw only the portion already played. Keep the line behind the discs,
+// trace every bounce and fade in groups instead of stroking every sample.
+function replayTrail(c,{frames,step,all,striker}){
+ if(striker!=null){
+  c.save();c.lineCap='round';c.lineJoin='round';c.setLineDash([6,8]);
+  c.lineWidth=4;c.strokeStyle='#e2f7ff';c.beginPath();
+  for(const v of frames){
+   if(v.step>step)break;
+   const player=v.board[striker];
+   c.lineTo(player.x,player.y);
+  }
+  c.stroke();c.restore();
+ }
+ const length=modCorePhysics.HZ*1.5;
+ const begin=all?0:Math.max(0,step-length);
+ c.save();c.lineJoin='round';c.lineCap='round';
+ let prev,band=-1;
+ function stroke(){
+  if(band<0)return;
+  c.globalAlpha=all?.87:.08+.82*(band+1)/8;
+  c.lineWidth=7;c.strokeStyle='#123942';c.stroke();
+  c.lineWidth=3.5;c.strokeStyle='#fff4a8';c.stroke();
+ }
+ for(const v of frames){
+  if(v.step>step)break;
+  const ball=v.board[10];
+  if(prev&&v.step>=begin&&(ball.x!==prev.x||ball.y!==prev.y)){
+   const next=all?7:Math.max(0,7-Math.floor((step-v.step)*8/length));
+   if(next!==band){stroke();band=next;c.beginPath();c.moveTo(prev.x,prev.y)}
+   c.lineTo(ball.x,ball.y);
+  }
+  prev=ball;
+ }
+ stroke();c.restore();
+}
+function draw(canvas,m,{selected=-1,shot=null,rotate=false,celebration=null,visible=null,effects=null,occasion='',spot21=false,crowd}={}){
  const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;
  const d=Math.min(devicePixelRatio||1,2),cw=Math.round(rect.width*d),ch=Math.round(rect.height*d);
  if(canvas.width!==cw||canvas.height!==ch){canvas.width=cw;canvas.height=ch}
  const c=canvas.getContext('2d');const dir=spot21&&m.turn===1?-1:1,mid=spot21?(m.turn===1?150:W-150):W/2;
  const vw=spot21?440:W+144,vh=spot21?320:H+36,scale=Math.min(cw/(rotate?vh:vw),ch/(rotate?vw:vh));
- c.setTransform(1,0,0,1,0,0);c.fillStyle='#102637';c.fillRect(0,0,cw,ch);c.translate(cw/2,ch/2);c.scale(scale,scale);if(rotate)c.rotate(-dir*Math.PI/2);c.translate(-mid,-H/2);
+ c.setTransform(1,0,0,1,0,0);c.fillStyle='#071a27';c.fillRect(0,0,cw,ch);c.translate(cw/2,ch/2);c.scale(scale,scale);if(rotate)c.rotate(-dir*Math.PI/2);c.translate(-mid,-H/2);
  const bodies=celebration?.board||m.board;
  const rules=m.replayRules??(m.series?.stage==='rolling'?m.series.rules13??4:
   m.phase==='rolling'?m.currentShot?.rules??m.rules13??4:modCorePhysics.RULES);
  const shape=rules>=10?10:rules>=8?8:rules===4?4:0;
- drawPitch(c,shape);if(celebration)celebrationFrame(c,celebration);scarves(c,m.teams.map(supporterColor),performance.now(),quietMotion(),celebration?.side,occasion);bodies.slice(0,10).forEach((b,i)=>{if(!b.off21&&(!visible||visible.includes(i)))drawDisc(c,b,m.teams[b.side],b.side,selected===i,b.side===m.turn,rotate?dir:0)});
+ drawPitch(c,shape,crowd);if(m.path49)replayTrail(c,m.path49);if(celebration&&!quietMotion())celebrationFrame(c,celebration,crowd);scarves(c,m.teams.map(supporterColor),performance.now(),quietMotion(),celebration?.side,occasion,crowd);bodies.slice(0,10).forEach((b,i)=>{if(!b.off21&&(!visible||visible.includes(i)))drawDisc(c,b,m.teams[b.side],b.side,selected===i,b.side===m.turn,rotate?dir:0)});
  // A nearby disc should not hide the requested direction. Keep the ball on top.
  guide(c,m,shot);ball(c,bodies[10],m.ballRotation??ballPose(canvas,bodies[10]));if(!quietMotion())effects?.paint(c);
  return e=>{
@@ -183,5 +270,5 @@ function draw(canvas,m,{selected=-1,shot=null,rotate=false,celebration=null,visi
  };
 }
 
-return {draw,ballRotations};
+return {draw,ballRotations,replayTrail};
 })();

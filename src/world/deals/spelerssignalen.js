@@ -1,12 +1,23 @@
  function update(w,t,p,fraction,details){
   const r=ensure(w,t,p),m=p.mood17,q=persona20(p);
-  m.seen21=stamp(w);r.met++;r.settled=cap(r.settled+(.6+q.adapt*3+(r.mate?1:0))*(1-r.settled/115));
-  if(r.due&&stamp(w)>r.due)delete r.due;
+  mark49(w,m,'seen21');r.met++;r.settled=cap(r.settled+(.6+q.adapt*3+(r.mate?1:0))*(1-r.settled/115));
+  if(r.due&&since49(w,r,'due')>0){delete r.due;delete r.dueDate49}
   if(r.mentor){
    const a=t.roster.find(x=>x.id===r.mentor);
    if(!a||a.mood17?.state>=2)delete r.mentor;
-   else if(a.injuredUntil>w.day){r.absent=stamp(w)}
-   else {r.learning=Math.min(16,(r.learning||0)+1);r.settled=cap(r.settled+2)}
+   else if(!modWorldEmergency.playable(w,t,a)){r.absent=stamp(w)}
+   else {
+    // Older long seasons share a stamp after day 179. A previous
+    // absence must not cancel the mentoring delivered in this match.
+    delete r.absent;
+    // Guidance delivered before a transfer still counts at year end.
+    // Keep an aggregate, with the old carryover as the initial weight.
+    const c=cycle12(w,p),prior=Math.min(12,r.learning||0),quality=leadership(a);
+    const record=c.mentor49??=[prior,prior*quality,a.id];
+    record[0]++;record[1]+=quality;
+    if(record[2]!==a.id)record[2]='';
+    r.learning=Math.min(16,(r.learning||0)+1);r.settled=cap(r.settled+2);
+   }
   }
   if((r.ask==='minutes'||r.ask==='loan'||r.ask==='sale')&&m.state===0&&!m.request)delete r.ask;
   if(r.ask==='bid'&&!bid29(w,t,p))delete r.ask;
@@ -16,7 +27,7 @@
  }
  function request(w,t,p,key){
   const r=ensure(w,t,p),m=p.mood17;
-  if(!key||!issues[key]||forwardBlocks14(w,p,key)||r.ask||m.promise20||r.spoke!=null&&stamp(w)-r.spoke<21)return;
+  if(!key||!issues[key]||forwardBlocks14(w,p,key)||r.ask||m.promise20||r.spoke!=null&&since49(w,r,'spoke')<21)return;
   if(r.lastKey===key&&r.lastYear===w.year)return;
   r.ask=key;r.lastKey=key;r.lastYear=w.year;
   if(own(w,t)&&!['happy','guide'].includes(key)&&!w.news.slice(0,6).some(n=>n.year===w.year&&n.day===w.day&&n.player17===p.id))notice(w,t,p,issues[key],key==='sale'||key==='leave');
@@ -84,7 +95,7 @@
     speak(w,t,diff>0?'praise':diff<0?(wisdom>60?'support':'critical'):wisdom>65?'calm':'demand',diff,'wedstrijd/'+w.year+'/'+f.id);
    }
    const problems=t.roster.filter(p=>p.mood17?.state>=2).length;
-   const used=p=>p.mood17?.recent.at(-1)>0&&p.mood17?.seen21===stamp(w);
+   const used=p=>p.mood17?.recent.at(-1)>0&&since49(w,p.mood17,'seen21')===0;
    for(const p of t.roster){
     const m=p.mood17;if(!m)continue;
     const r=ensure(w,t,p),q=persona20(p);
@@ -99,7 +110,7 @@
      if(m.state>=2&&q.fight>.61&&q.patience<.55){
       const other=t.roster.find(x=>x!==p&&used(x)&&x.profile===p.profile&&x.id!==r.mate);
       if(other)r.rival=other.id;
-     }else if(m.state===0||!t.roster.some(x=>x.id===r.rival))delete r.rival;
+     }else if(r.rival&&(m.state===0||!peer11(t,p,r.rival)))endConflict11(r);
      const event=playedNow?diff*(2+3*q.fight)+(p.life20.form||0)*2:m.state?-3:0;
      const medical=changed?-(13-6*q.resilience):0;
      if(changed)r.medical=p.injuredUntil;

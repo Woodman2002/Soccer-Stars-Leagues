@@ -10,7 +10,7 @@ from facilities import DIST, ZIP, install, tap
 from mobile import expect_fit
 
 
-def fixture(archive, folder):
+def fixture(archive, folder, *, expires=True):
     path = folder / 'eigenaar.json'
     target = 'world/game-worker.js'
     with ZipFile(archive) as source:
@@ -25,6 +25,7 @@ const price=D.shareQuote22(w,t,51).ask;
 D.payPrivate21(w,price,'Voorafgaand dienstverband','c1');
 D.tradeOwner21(w,t,51,price);
 if(w.owner21.active!==t.id)throw Error('Geen eigendom');
+if(process.argv[2]==='yes')Object.assign(t.boss20.deal21,{until:w.year,years:1});
 // A separate staff record exercises the profile after a caretaker returns.
 const u=w.teams.c68,old={boss20:u.boss20,manager:u.manager,style:u.style};
 w.day=25;
@@ -37,7 +38,7 @@ J.standDown(w,u);
 Object.assign(u,old);
 H.sync(w);
 writeFileSync(process.argv[1],JSON.stringify({format:'ssl-backup-1',w}));
-""", str(path)], env={**environ, 'SSL_SITE': str(folder)}, check=True)
+""", str(path), "yes" if expires else "no"], env={**environ, 'SSL_SITE': str(folder)}, check=True)
     return path
 
 
@@ -56,6 +57,29 @@ def approach(page, name, key, club):
     tap(page, 'own21:invite:' + key)
     expect(page.locator('#ownSalary21')).to_be_visible()
     expect(page.locator('#app')).to_contain_text('Afkoopsom aan ' + club)
+    salary=page.locator('#ownSalary21')
+    original=salary.input_value()
+    check=page.locator('#coachOffer49')
+    expect(check).to_contain_text('Je bod voor '+name)
+    expect(check).to_contain_text('nog af te rekenen loon')
+    salary.fill('-1')
+    expect(page.locator('[data-act="own21:hire"]')).to_be_disabled()
+    assert int(original)>=1000 and int(original)%1000==0
+    salary.fill(str(int(original)+1))
+    expect(page.locator('[data-act="own21:hire"]')).to_be_disabled()
+    expect(check).to_contain_text('stappen van € 1.000')
+    expect(page.locator('.salaryPreview11')).to_be_empty()
+    salary.fill(str(int(original)+1000))
+    page.select_option('#ownDuration21','3')
+    expect(check).to_contain_text('Jaarloon van')
+    expect(check).to_contain_text('3 seizoenen')
+    tap(page,'coach22:ask:salary')
+    expect(salary).to_have_value(str(int(original)+1000))
+    expect(page.locator('#ownDuration21')).to_have_value('3')
+    salary.fill(original)
+    page.select_option('#ownDuration21','2')
+    expect(check).not_to_contain_text('Jaarloon van')
+    print(check.inner_text(),flush=True)
     assert not expect_fit(page, 'Trainer in dienst')['clipped']
     tap(page, 'own21:hire')
 
@@ -69,6 +93,33 @@ def test(browser, archive=ZIP):
         picker.value.set_files(backup)
         page.locator('.hero31 [data-act^="load:"]').tap()
         staff(page)
+        renew=page.locator('summary').filter(has_text='Contract loopt af · verlengen')
+        renew.tap()
+        details=page.locator('#coachOffer49')
+        expect(details).to_contain_text('Verlenging voor Joey Vos')
+        expect(details).to_contain_text('Vanaf seizoen 2 t/m 3')
+        page.select_option('#ownDuration21','3')
+        expect(details).to_contain_text('Vanaf seizoen 2 t/m 4')
+        print(details.inner_text(),flush=True)
+        page.select_option('#ownDuration21','4')
+        expect(details).to_contain_text('Vanaf seizoen 2 t/m 5')
+        expect(details).to_contain_text('Geen tekengeld.')
+        renew.tap()
+        page.locator('.cmSearch22 summary').tap()
+        page.select_option('#cm_state', 'contract')
+        page.fill('#cm_name','Leopold Reiter')
+        tap(page,'coach22:filter')
+        tap(page,'own21:invite:M123c93')
+        expect(page.locator('#app')).to_contain_text('Afkoopsom aan Darmstadt')
+        expect(page.locator('blockquote[role=status]')).not_to_contain_text('pensioen')
+        tap(page,'coach22:ask:salary')
+        expect(page.locator('blockquote[role=status]')).to_contain_text('met pensioen')
+        tap(page,'own21:hire')
+        expect(page.locator('.ownNote21')).to_contain_text('met pensioen')
+        page.select_option('#ownDuration21','1')
+        expect(page.locator('[data-act="own21:hire"]')).to_be_enabled()
+        tap(page,'own21:invite')
+        expect(page.locator('.cmHead22')).to_contain_text('Joey Vos')
         approach(page, 'Thijs de Haan', 'M123c1', 'Feyenoord')
         expect(page.locator('.ownNote21')).to_contain_text('Ik blijf liever bij Feyenoord')
         expect(page.locator('[data-act="own21:hire"]')).to_have_count(0)

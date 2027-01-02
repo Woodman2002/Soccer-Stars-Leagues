@@ -1,0 +1,178 @@
+[
+  [
+    {
+      "id": "p1k868t4-5",
+      "name": "Jusuf Salihović",
+      "from": "c177",
+      "source": "Strasbourg",
+      "fee": 2420000,
+      "minutes": 1260,
+      "known": false,
+      "willing": true,
+      "variants": [
+        {
+          "goal": 0,
+          "preference": -0.5083068089488063,
+          "owner": -0.005462142147288587,
+          "tenant": 0.61526,
+          "ok": false,
+          "permit": false
+        },
+        {
+          "goal": 83,
+          "preference": -0.49200868157106964,
+          "owner": -0.005462142147288587,
+          "tenant": 0.61526,
+          "ok": false,
+          "permit": false
+        },
+        {
+          "goal": 100,
+          "preference": -0.4886705109033405,
+          "owner": -0.005462142147288587,
+          "tenant": 0.61526,
+          "ok": false,
+          "permit": false
+        }
+      ],
+      "listed": false,
+      "fit": 100,
+      "team": [
+        [
+          "Jamiro Rodrigues",
+          98.2982462291223
+        ],
+        [
+          "Andrés Rivera",
+          100
+        ],
+        [
+          "Olivier Wan-Bissaka",
+          100
+        ],
+        [
+          "Jusuf Salihović",
+          100
+        ],
+        [
+          "Nayef Jemal",
+          100
+        ],
+        [
+          "James Wilson",
+          100
+        ],
+        [
+          "Lewis Hall",
+          100
+        ],
+        [
+          "Harry Smith",
+          100
+        ],
+        [
+          "David Cano",
+          100
+        ],
+        [
+          "Óscar Cortés",
+          100
+        ]
+      ],
+      "rested": 733.6547005328019,
+      "minutesHome": 754.2316602414912,
+      "standby": 0.035954100657606985,
+      "gain": 0.40140344425278474,
+      "home": 0.5985965557472153,
+      "parentGap": 0,
+      "build": "51f4e554f043857c3d153041521981a5179758dbe1666f73fa927e6543f4b254"
+    },
+    {
+      "id": "p1k868t4-5",
+      "name": "Jusuf Salihović",
+      "from": "c177",
+      "source": "Strasbourg",
+      "fee": 2420000,
+      "minutes": 1260,
+      "known": false,
+      "willing": true,
+      "variants": [
+        {
+          "goal": 0,
+          "preference": -0.47583824513047585,
+          "owner": 0.01470199561692069,
+          "tenant": 0.61526,
+          "ok": false,
+          "permit": false
+        },
+        {
+          "goal": 83,
+          "preference": -0.4557846253889792,
+          "owner": 0.01470199561692069,
+          "tenant": 0.61526,
+          "ok": false,
+          "permit": false
+        },
+        {
+          "goal": 100,
+          "preference": -0.45167725749011844,
+          "owner": 0.01470199561692069,
+          "tenant": 0.61526,
+          "ok": false,
+          "permit": false
+        }
+      ],
+      "listed": false,
+      "fit": 100,
+      "team": [
+        [
+          "Jamiro Rodrigues",
+          98.2982462291223
+        ],
+        [
+          "Andrés Rivera",
+          100
+        ],
+        [
+          "Olivier Wan-Bissaka",
+          100
+        ],
+        [
+          "Jusuf Salihović",
+          100
+        ],
+        [
+          "Nayef Jemal",
+          100
+        ],
+        [
+          "James Wilson",
+          100
+        ],
+        [
+          "Lewis Hall",
+          100
+        ],
+        [
+          "Harry Smith",
+          100
+        ],
+        [
+          "David Cano",
+          100
+        ],
+        [
+          "Óscar Cortés",
+          100
+        ]
+      ],
+      "rested": 733.6547005328019,
+      "minutesHome": 733.6547005328019,
+      "standby": 0.035954100657606985,
+      "gain": 0.4177343646565064,
+      "home": 0.5822656353434936,
+      "parentGap": 0,
+      "build": "6a32d8df6e74ade5babf464f5b0cadea0fa64b0c917e781aae530d03ea9a77e1"
+    }
+  ]
+]

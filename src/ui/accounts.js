@@ -1,13 +1,22 @@
 // ui/accounts.js
 const modUiAccounts=(()=>{
 const {riskPanel}=modUiLicensing;
-const {cash}=modUiShared;
+const {cash,changeCash49}=modUiShared;
 const {budgetForecast,europeanRates}=modWorldFinance;
 const {euros}=modWorldCompetitions;
 const {esc,metric,crest}=modUiShared;
 
-const row=(label,n,force=false)=>!n&&!force?'':'<div class="moneyrow"><span>'+esc(label)+'</span><b class="'+(n<0?'minus':'plus')+'">'+cash(n||0)+'</b></div>';
-const sheet=(heading,body,open=false,id='')=>'<details class="budget-sheet"'+(id?' id="'+esc(id)+'"':'')+(open?' open':'')+'><summary>'+esc(heading)+'</summary>'+body+'</details>';
+const row=(label,n,force=false,change=false)=>!n&&!force?'':'<div class="moneyrow"><span>'+esc(label)+'</span><b class="'+(n<0?'minus':'plus')+'">'+(Number.isFinite(n)?(change?changeCash49(n):cash(n)):'Onbekend')+'</b></div>';
+function transferReceipts49(b){
+ const prior=b.resale49||0,refund=b.refund49||0;
+ const own=modWorldFinance.round9((b.proceeds||0)-prior-refund);
+ return [...(own?[[own<0?'Nog te betalen bij een overstap':'Nog te ontvangen bij een overstap',own]]:[]),
+  ...(prior?[['Aandeel in de doorverkoopwinst',prior]]:[]),
+  ...(refund?[['Terugbetaling als de overdracht vervalt',refund]]:[])];
+}
+function transferRows49(b){return transferReceipts49(b).map(([label,n])=>row(label,n)).join('')}
+const changeRow49=(k,n,force=false)=>row(k,n,force,true);
+const sheet=(heading,body,open=false,id='',part='')=>'<details class="budget-sheet"'+(part?' data-plan-part="'+esc(part)+'"':'')+(id?' id="'+esc(id)+'"':'')+(open?' open':'')+'><summary>'+esc(heading)+'</summary>'+body+'</details>';
 function europe(b){
  const earned=(b.entry||0)+(b.result||0)+(b.title||0);
  return sheet('Europees voetbal · '+cash(earned),row('Start- en rondegelden',b.entry,true)+row('Wedstrijdpremies',b.result,true)+row('Titelpremie',b.title,true)+
@@ -20,17 +29,80 @@ function europe(b){
 }
 const count9=n=>Math.round(n||0).toLocaleString('nl-NL');
 const label9=(l,v)=>'<div class="moneyrow"><span>'+esc(l)+'</span><b>'+esc(String(v))+'</b></div>';
-const balanceRows9=v=>row('Bank',Math.max(0,v.cash),true)+row('Accommodatie en bouw',v.buildings,true)+row('Te ontvangen termijnen',v.claim)+row('Transferdepot',v.depot14)+
- row('Totaal bezittingen',v.assets,true)+row('Roodstand',-Math.max(0,-v.cash))+row('Lening',-v.debt)+row('Te betalen termijnen',-v.due)+row('Vooruitontvangen kaarten',-v.deferred)+(v.mediaAdvance44?row('Vooruitontvangen mediarechten',-v.mediaAdvance44):'')+row('Te betalen trainersvergoeding',-v.salaryDue)+row('Te betalen spelersloon',-v.playerDue)+
- row('Eigen vermogen',v.equity,true)+(v.profit!=null?row('Eigen vermogen bij opening',v.opening,true)+row('Kapitaal en dividend',v.funding)+row('Geboekt resultaat',v.profit,true):'<p>De openingsbalans ontbreekt in deze oudere carrière.</p>');
-function debtSchedule10(d){
+// Keep booked cash separate from the bank's assessment of future
+// receipts. A transfer invoice or salary arrears may already be part
+// of the very first payment. Never reserve it a second time.
+function available49(w,t,q,plan){
+ const F=modWorldFinance;
+ const payments=modUiLicensing.paymentEvents49(w,t,q.liquidity44);
+ const invoices=plan?.reserved??F.reserved44(w,t);
+ const outstanding=F.round9((t.playerDue11||0)+(t.salaryDue22||0));
+ const reserved=F.round9(invoices+outstanding);
+ // A legacy balance can contain cents. This view does not rebook it.
+ const free=t.cash-reserved,first=payments?.first||[];
+ const pending=F.round9(first.reduce((sum,e)=>sum+(e.reserved?0:e.n),0));
+ const sum=payments?.summary||0,covered=F.round9(sum-pending);
+ // The booked balance already has all receipts through today. Only
+ // the part of the next payment outside existing reservations still
+ // needs cash. The same calculation also works for a mixed deadline.
+ const after=F.euroValue(free-pending)/1000;
+ // The opening preview, decision desk and accounts refer to the
+ // same first payment, even if several bills fall on one day.
+ const enough=after>=0,shortNow=first.length?Math.max(0,F.euroValue(sum-t.cash)/1000):0;
+ const dayLabel=!first.length?'':first[0].day<=w.day?'Vandaag':modWorldCareer.dateLabel(w,first[0].day);
+ const title=!first.length?'':first.every(e=>e.name===first[0].name)?first[0].name:'Meerdere betalingen';
+ const warning=!!first.length&&!!(shortNow||!enough||q.arrears);
+ const status=!first.length?'':q.arrears?'Achterstand':shortNow?'Kas nu onvoldoende':!enough?'Raakt andere reservering':
+  covered===sum?'Volledig gereserveerd':'Gedekt uit kas';
+ return {invoices,outstanding,reserved,free,first,sum,pending,covered,after,enough,shortNow,dayLabel,title,warning,status};
+}
+// A reservation is not an expense. The forecast starts with the
+// booked balance and counts each invoice in its own season. A transfer
+// from escrow and a returned advance have different counterparties.
+function payrollForecast49(w,t,b){
+ const F=modWorldFinance;
+ const wages=t.flows?.playerCost11||0,late=t.playerDue11||0;
+ const bills=(w.globe20?.bills||[]).filter(x=>x.year===w.year&&(x.to===t.id||x.from===t.id)&&F.billDue29(w,x));
+ const incoming=bills.reduce((n,x)=>n+(x.from===t.id?x.amount:0),0);
+ const outgoing=bills.reduce((n,x)=>n+(x.to===t.id?x.amount:0),0);
+ const repay=b.repay45||0,refund=F.round9(b.instalments-incoming+outgoing+repay);
+ return sheet('Hoe tellen lonen en termijnen mee?',
+  '<p>De prognose begint bij de geboekte clubkas. Een reservering zet geld apart. Alleen de betaling komt in de berekening.</p>'+
+  '<h4>Spelersloon</h4>'+row('Loon over het hele seizoen',b.payroll,true)+
+  row('Al als loonkosten geboekt',-wages,true)+row('Daarvan nog onbetaald',late,true)+
+  row('Nog te betalen',b.remaining11,true)+
+  '<p>Dit restant gaat nog van de clubkas af. Het jaarloon houdt rekening met de startdatum en het loonaandeel bij huur. Wie halverwege het seizoen tekent, krijgt alleen de resterende weken betaald.</p>'+
+  '<h4>Transfertermijnen in S'+w.year+'</h4>'+changeRow49('Te ontvangen',incoming,true)+changeRow49('Te betalen',-outgoing,true)+
+  changeRow49('Terug te krijgen voorschot',refund)+changeRow49('Terug te betalen voorschot',-repay)+
+  changeRow49('Per saldo',b.instalments,true)+
+  '<p>Latere seizoenen tellen hier niet mee. Verplichte overnames en bedragen uit depot staan apart. Een ontvangst telt pas als beschikbare kas wanneer de betaler heeft betaald.</p>');
+}
+function balance49(v){
+ const rows=[
+  ['Bank',Math.max(0,v.cash),true],['Accommodatie en bouw',v.buildings,true],['Te ontvangen termijnen',v.claim],['Transferdepot',v.depot14],
+  ['Totaal bezittingen',v.assets,true],['Roodstand',-Math.max(0,-v.cash)],['Lening',-v.debt],['Te betalen termijnen',-v.due],
+  ['Vooruitontvangen kaarten',-v.deferred],['Vooruitontvangen mediarechten',-v.mediaAdvance44],['Te betalen trainersvergoeding',-v.salaryDue],
+  ['Te betalen spelersloon',-v.playerDue],['Eigen vermogen',v.equity,true],
+  ['Eigen vermogen bij opening',v.opening,true],['Kapitaal en dividend',v.funding,false,true],['Geboekt resultaat',v.profit,true,true]
+ ];
+ return rows.filter(([,n,force])=>force||!!n);
+}
+const balanceRows9=v=>balance49(v).map(r=>row(...r)).join('')+
+ (v.profit==null?'<p>De openingsbalans ontbreekt in deze oudere carrière.</p>':'');
+function debtSchedule10(w,d){
  if(!d.schedule.length)return '';
- const seasons=d.schedule;
- return '<details class="bankCalendar10"><summary>Aflossingsschema · t/m S'+seasons[seasons.length-1].year+'</summary>'+
- '<p>Bij gelijkblijvende afspraken, zonder extra aflossingen. De bedragen zijn exclusief roodstand.</p>'+
- seasons.map(x=>'<div class="bankRow10"><div><b>S'+x.year+'</b><strong>'+cash(x.due+x.interest)+'</strong><span>Rest '+cash(x.closing)+'</span></div>'+
- '<div class="biz9-bar"><i style="width:'+(d.principal?100*x.closing/d.principal:0)+'%"></i></div>'+
+ const seasons=d.schedule,last=seasons.at(-1),principal=d.principal??d.amount;
+ return '<details class="bankCalendar10"><summary>Betalen in '+seasons.length+(seasons.length===1?' termijn':' termijnen')+'</summary>'+
+ '<p>Zonder extra aflossingen of rente op roodstand. Je laatste betaling valt op '+contract16(w,last.year-w.year+1)+'.</p>'+
+ seasons.map(x=>'<div class="bankRow10"><div><b>'+contract16(w,x.year-w.year+1)+'</b><strong>'+cash(x.due+x.interest)+'</strong><span>Restschuld <em>'+cash(x.closing)+'</em></span></div>'+
+ '<div class="biz9-bar"><i style="width:'+(principal?100*x.closing/principal:0)+'%"></i></div>'+
  '<small>'+cash(x.due)+' aflossing · '+cash(x.interest)+' rente</small></div>').join('')+'</details>';
+}
+// A trainer can request a budget review only at the current employer.
+// Never send a shareholder to the board of an unrelated club.
+function trainer31(w,t){
+ return !w.custom&&!w.finished&&!w.unemployed20&&!t.insolvent22&&w.club===t.id&&
+  w.private21?.contract?.club===t.id&&w.owner21?.active!==t.id&&modWorldDeals.controls42(w,t);
 }
 function debtCard10(w,t,manage=false,advice=null){
  if(w.custom||!t)return '';
@@ -44,21 +116,22 @@ function debtCard10(w,t,manage=false,advice=null){
   (x&&(d.overdraft||overdue||x.shortage||x.line)?
    '<details class="line44"'+(x.shortage||d.overdraft?' open':'')+'><summary>Rood staan · '+
     (overdue?'loon open':x.shortage?'tekort verwacht':x.backed?'betalingen gedekt':'controleer de dekking')+'</summary>'+
-    label9('Saldo na betalingen'+(x.day!=null?' · dag '+x.day:''),cash(x.secured))+
+    label9('Saldo na betalingen'+(x.day!=null?' op '+modWorldCareer.dateLabel(w,x.day):''),cash(x.secured))+
     label9('Toegestane roodstand',cash(x.line))+
     '<p>'+(x.reason?esc(x.reason)+' ':'')+'Dit is de ruimte om rood te staan. Bij elke nieuwe uitgave kijkt de bank opnieuw. Bij Toezicht zie je wat je wanneer moet betalen.</p></details>':'')+
-  (due?'<div class="privateTotal10"><span>Te betalen eind S'+year+'</span><b>'+cash(due)+'</b></div><small>Rente en aflossing zijn al van het verwachte saldo afgetrokken.</small>':'')+
+  (due?'<div class="privateTotal10"><span>Te betalen op '+contract16(w,year-w.year+1)+'</span><b>'+cash(due)+'</b></div><small>Rente en aflossing zijn al van het verwachte saldo afgetrokken.</small>':'')+
   (held?'<p>Over de ontslagvergoeding loopt nog overleg. Houd '+cash(held)+' vrij tot er een besluit is.</p>':'')+
   (overdue?'<p class="unpaid10">'+cash(overdue)+' aan lonen staat nog open naast deze schuld.</p>':'')+
-  (d.principal||d.overdraft||due?'<details><summary>Rente en aflossing · S'+year+'</summary>'+
+  (d.principal||d.overdraft||due?'<details><summary>Rente en aflossing · '+contract16(w,year-w.year+1)+'</summary>'+
     label9('Aflossing',cash(d.due))+label9('Leenrente',cash(d.interest))+label9('Roodstandsrente',cash(d.overdraftInterest))+
     '<p>Hiervan is '+cash(d.accrued+d.overdraftAccrued)+' rente opgebouwd. We rekenen vanaf vandaag met dezelfde lening en roodstand.</p></details>':'')+
-  debtSchedule10(d)+
+  debtSchedule10(w,d)+
+  (trainer31(w,t)?'<p>Het bestuur beslist over lenen. Als trainer kun je de lening bekijken.</p>':'')+
   '<details'+(manage?' id="loanEntry44"':'')+'><summary>'+(d.limit?'Voorlopige limiet · '+cash(d.limit):'Geen nieuwe lening')+'</summary>'+
   (d.reason?'<p>'+esc(d.reason)+'</p>':'')+
-  (cap?'<p>Je betaalt 5,5% rente per seizoen. De eerste betaling is aan het eind van dit seizoen.</p>'+
+  (cap?'<p>De rente is 5,5% per seizoen. Je betaalt de eerste termijn op '+contract16(w,1)+'.</p>'+
    (advice?'<p>Je bestuur adviseert '+cash(advice.amount)+' voor de komende betalingen. Je kiest zelf.</p><button data-money44="suggest" data-amount="'+advice.amount+'">Vul adviesbedrag in · '+cash(advice.amount)+'</button>':'')+
-   '<label>Leenbedrag (× € 1.000)<input id="biz9loan" type="number" inputmode="numeric" min="1" step="1" max="'+cap+'" placeholder="1 – '+cap+'"></label>'+
+   '<label>Leenbedrag in euro’s<input id="biz9loan" type="number" inputmode="numeric" min="1000" step="1000" max="'+(1000*cap)+'" placeholder="Vanaf 1000" aria-describedby="loanStep49"></label><p id="loanStep49">Kies een veelvoud van € 1.000. De bank beoordeelt het gekozen bedrag opnieuw.</p>'+
    '<button data-act="fund9">Lening bekijken</button>':'')+
   '<details><summary>Hoe rekent de bank?</summary>'+
   '<p>De rente telt per dag. Je betaalt 5,5% per seizoen over de lening en 4% als je rood staat. Elk seizoen betaal je 24% van de resterende lening terug, afgerond op € 1.000, plus € 1.000. De laatste keer betaal je alleen wat je nog schuldig bent.</p>'+
@@ -66,42 +139,56 @@ function debtCard10(w,t,manage=false,advice=null){
   '<p>Als je leent, stijgen je saldo en je schuld evenveel. Als je terugbetaalt, dalen beide. Alleen de rente verlaagt je winst.</p>'+
   '</details></details></section>';
 }
-// Only the club balance, bank exposure and cash-flow register change on borrowing.
-// Quote against copies so cancelling a review never creates a ledger entry.
+// Render the very same offer the owner signs. Its cash figure already
+// includes immediate wage payments. Opening this sheet makes no posting.
 function previewLoan10(w,t,n,q){
- if(!t||!modWorldFinance.human9(w,t)||!Number.isSafeInteger(n)||n<1||n>modWorldFinance.credit9(w,t))return '';
+ if(!t||!modWorldFinance.human9(w,t)||!Number.isSafeInteger(n)||n<1)return '';
  q??=modWorldFinance.loanQuote44(w,t,n);
- if(!q.serviceable)return '<div id="loanRefused44" class="bank10"><b>De bank weigert '+cash(n)+'</b><p>'+esc(q.reason)+'</p><p>De bank toetst de hele looptijd. Een andere som, een betaalde factuur of een getekende garantie kan de beoordeling veranderen.</p></div>';
- const copy={...t,flows:{...t.flows},bank10:t.bank10&&{...t.bank10}};
- modWorldFinance.borrow9(w,copy,n);
- const d=modWorldFinance.debt10(w,copy),interest=d.schedule.reduce((s,x)=>s+x.interest,0);
- return '<div class="bank10"><div class="privateHead10"><span>LENING</span><strong>'+esc(t.name)+'</strong></div>'+
-  label9('Naar de clubkas',cash(n))+
-  label9('Eerste betaling eind S'+w.year,cash(d.due+d.interest))+
-  label9('Leenrente hele looptijd',cash(interest))+
-  label9('Totaal terug te betalen',cash(n+interest))+
-  (q.peak44>0?'<p class="unpaid10" id="loanPeak44"><b>Ook met deze lening kom je op dag '+q.peakDay44+' nog '+cash(q.peak44)+' tekort.</b> Je kunt pas opnieuw lenen als deze lening is afgelost.</p>':'')+
-  (d.accrued?'<p>Inclusief '+cash(d.accrued)+' eerder opgebouwde rente.</p>':'')+
-  '<p>5,5% rente per seizoen, ook bij degradatie. Rood staan kost extra. Je kunt geen winst uitkeren zolang de lening loopt.</p>'+
-  '<details class="loanMath44"><summary>Hoe is dit berekend?</summary>'+
-  label9('Saldo na opname',cash(copy.cash))+
-  label9('Aflossing eind S'+w.year,cash(d.due))+label9('Leenrente eind S'+w.year,cash(d.interest))+
-  label9('Laagste verwachte saldo bij een seizoenseinde',cash(q.bankLow))+
-  '<p>'+(w.day<18&&w.registered42!==w.year&&!(t.site37?.desk42?.year===w.year&&t.site37.desk42.confirmed)?'Voor de loonbetalingen rekent het bestuur al op deelname. De bank telt die inkomsten voor roodstand pas mee na inschrijving. ':'')+'De rente telt vanaf de dag dat je leent. De bank verwacht een normale kaartverkoop. Minder publiek of duurdere vervangers kunnen je in de problemen brengen. Tot de kaartverkoop kijkt de club ook naar de lonen en rekeningen per betaaldag.</p></details>'+
-  debtSchedule10(d)+'</div>';
+ if(n>q.limit||q.ok&&n!==q.amount)return '';
+ if(!q.serviceable){
+  const r=q.refusal;
+  return '<div id="loanRefused44" class="bank10 loanDesk49"><b>De bank weigert '+cash(n)+'</b>'+
+   (r?'<p>De bank verwacht dat de club op '+fullDay49(w,r.year,r.day)+' niet alles kan betalen.</p>'+
+    label9('Verwacht tekort',cash(-r.cash))+
+    (q.entry49?.blocked?'<p>De basisvoorzieningen zijn niet op tijd klaar voor de inschrijving.</p>':''):
+    '<p>'+esc(q.reason)+'</p>')+
+   '<p>Je hebt niets geleend. Je kunt het bedrag aanpassen en opnieuw laten controleren.</p></div>';
+ }
+ const date=contract16(w,1),interest=modWorldFinance.round9(q.totalInterest-q.accrued49);
+ const paid=modWorldFinance.round9(t.cash+n-q.afterDraw49);
+ return '<div class="bank10 loanDesk49">'+
+  '<div class="loanMain49">'+label9('Je leent',cash(n))+
+  label9('Kas na opname',cash(q.afterDraw49))+'</div>'+
+  (paid>0?'<p>De club betaalt meteen '+cash(paid)+' aan achterstallig loon.</p>':'')+
+  label9('Eerste betaling · '+date,cash(q.due+q.interest))+
+  label9('Rente op deze lening',cash(interest))+
+  label9('Totaal terug te betalen',cash(n+q.totalInterest))+
+  (q.accrued49?'<p>De eerste betaling en het totaal bevatten ook '+cash(q.accrued49)+' rente over een eerdere lening.</p>':'')+
+  modUiLicensing.loanEntry49(q)+
+  (q.peak44>0?'<p class="unpaid10" id="loanPeak44"><b>De club verwacht op '+fullDay49(w,w.year,q.peakDay44)+' nog '+cash(q.peak44)+' tekort.</b> Je kunt pas opnieuw lenen als deze lening is afgelost.</p>':'')+
+  '<p>De rente is 5,5% per seizoen. Zolang de lening loopt, mag je geen winst uitkeren.</p>'+
+  debtSchedule10(w,q)+
+  '<details class="loanMath44"><summary>Hoe rekent de bank?</summary>'+
+  label9('Aflossing · '+date,cash(q.due))+label9('Rente · '+date,cash(q.interest))+
+  label9('Laagste verwachte eindsaldo',cash(q.bankLow))+
+  '<p>De rente loopt vanaf vandaag. Rood staan kost extra. De bank rekent met een normale kaartverkoop.</p>'+
+  (w.day<18&&w.registered42!==w.year&&!(t.site37?.desk42?.year===w.year&&t.site37.desk42.confirmed)?
+   '<p>De club rekent bij de loonbetaling al op inkomsten uit deelname. De bank telt die voor roodstand pas mee na inschrijving.</p>':'')+
+  '</details></div>';
 }
-function payText44(q){
+function payText44(q,w){
  if(!q)return '';
- return (q.reserved||q.reservedPay?'Ook je andere biedingen zijn meegerekend. ':'')+
-  (q.first!==q.day?'Vanaf dag '+q.first+' neemt het risico toe. ':'')+
-  'Op dag '+q.day+' kom je naar verwachting '+cash(q.peak)+' tekort'+
-  (q.without?', waarvan '+cash(q.extra)+' door deze keuze.':'. Zonder deze uitgave is die betaling gedekt.');
+ const when=day=>fullDay49(w,w.year,day);
+ return (q.first<q.day?'Al op '+when(q.first)+' kan de club door deze keuze geld tekortkomen. ':'')+
+  'Op '+when(q.day)+' komt de club naar verwachting '+cash(q.peak)+' tekort. '+
+  (q.without?'Deze keuze vergroot dat tekort met '+cash(q.extra)+'.':'Zonder deze keuze kan de club die betaling wel doen.')+
+  (q.reserved||q.reservedPay?' Ook je andere biedingen zijn meegerekend.':'');
 }
 function confirm42(w,t,p,terms){
  if(w.owner21?.active!==t.id||terms.delegated)return true;
  const plan=modWorldFinance.commitment42(w,t,p,terms);
  if(plan.hard&&!terms.dependent)return false;
- const date=payText44(modWorldFinance.payPressure44(w,t,p,terms));
+ const date=payText44(modWorldFinance.payPressure44(w,t,p,terms),w);
  if(!plan.warning&&!plan.hard&&!date)return true;
  const low=Math.min(...plan.rows.map(r=>r.downside-r.conditional));
  const facts=[date,plan.hard||plan.warning,'Saldo direct na betaling '+cash(plan.today)+'.'];
@@ -110,6 +197,30 @@ function confirm42(w,t,p,terms){
   facts.push('Pas als je niet meer kunt betalen en herstel onhaalbaar is, dreigt faillissement.');
  if(date)facts.push('Je kunt extra geld regelen of het voorstel aanpassen.');
  return window.confirm(facts.filter(Boolean).join('\n')+'\nToch akkoord gaan?');
+}
+function indexedPay49(w,t,plan,r){
+ if(!r.level49||w.reseated42===w.year)return '';
+ const {count,change}=r.level49;
+ const note=(title,body)=>'<p><strong>'+esc(title)+'</strong><br>'+esc(body)+'</p>';
+ const next=plan.outlook.field49?.division;
+ const clause=count===1?'1 niveauclausule':count+' niveauclausules';
+ if(next==null)return r.year===w.year+1?
+  note(clause,'Niveau nog open · huidig loon gebruikt'):'';
+ if(next===t.division)return r.year===w.year+1?note(clause,'Zelfde klasse · loon gelijk'):'';
+ const suffix=next<t.division?' bij promotie':' bij degradatie';
+ if(!change)return note(clause+suffix,'Loon gelijk na afronding');
+ return note(clause+suffix,cash(Math.abs(change))+(change<0?' minder':' meer')+' loon');
+}
+function projectedLeague49(w,o,detailed=false){
+ const f=o.field49;
+ if(!f)return '';
+ const name=modWorldCompetitions.divName(f.division);
+ const source=w.reseated42===w.year?'De licentiebesluiten zijn verwerkt.':
+  'Gebaseerd op de sportieve uitslag. De licentiebesluiten kunnen de indeling nog wijzigen.';
+ return '<p><b>Raming S'+(w.year+1)+' · '+esc(name)+'</b><br>'+source+'</p>'+
+  (detailed?row('Verwachte tv-rechten',f.rights,true)+row('Nieuwe sponsor, schatting',f.sponsor,true)+
+   row((f.home===1?'Eén thuisduel':f.home+' thuisduels')+' in dit schema',f.gates,true)+
+   row('Geschat plaatsingsgeld',f.merit,true):'');
 }
 function scenario42(w,t,plan,next,terms,p){
  const o=plan.outlook,source=t.outlook42,previous=t.ledger?.outlook42;
@@ -130,54 +241,70 @@ function scenario42(w,t,plan,next,terms,p){
    '<p>Voor volgend seizoen telt alleen het startgeld van je ticket. Zonder ticket rekenen we op € 0 uit Europa.</p>':
    row('Europa volgend seizoen, schatting',o.repeat)+
    '<p>De plaatsen zijn nog niet verdeeld. Dit bedrag kan ook op € 0 uitkomen.</p>')+
+  projectedLeague49(w,o,true)+
   row('Jaaropbrengst voorzichtig',o.cautious,true)+row('Jaaropbrengst verwacht',o.normal,true)+
   row('Jaaropbrengst optimistisch',o.ambitious,true)+row('Waarmee de club rekent',o.estimated,true)+
   row('Verschil rechten bij promotie',o.advance)+row('Verschil rechten bij degradatie',-o.setback)+
   (source?.year===w.year?row('Begrote omzet bij seizoensstart',source.income)+row('Begrote loonlast bij seizoensstart',-source.wages):'')+
-  (previous?row('Omzet versus vorige begroting',previous.error):'')+
+  (previous?changeRow49('Omzet versus vorige begroting',previous.error):'')+
   (next&&departing.length?'<h3>Kern behouden of afbouwen</h3><p>'+esc(departing.map(x=>x.name).join(', '))+
    ' kan vertrekken. Vergelijk bij gelijk loon en zonder tekengeld, onder voorbehoud van akkoord.</p>'+
    label9('Zonder verlenging',staffing(core))+row('Loon komend jaar',-next.payroll)+row('Kas zonder verlenging',next.cash,true)+
    label9('Allemaal behouden',staffing(core+departing.length))+row('Loon bij verlengen',-next.payroll-keep)+
-   row('Kas bij verlengen',next.cash-keep,true):''));
+   row('Kas bij verlengen',next.cash-keep,true):''),false,'','scenario');
 }
 function paymentCalendar43(w,t,p=null,terms={},preview=null){
  const seasons=modWorldFinance.paymentCalendar43(w,t,p,terms,preview);
  if(!seasons.length)return '';
  const urgent=seasons.find(s=>s.first);
- const date=e=>(e.kind==='close'?'afrekening · ':'')+'dag '+e.day;
- const heading=urgent?'Eerste minstand · S'+urgent.year+' · '+date(urgent.first):'Geen minstand verwacht';
+ const date=(year,e)=>(e.kind==='close'?'afrekening · ':'')+fullDay49(w,year,e.day);
+ const heading=urgent?'Eerste minstand · '+date(urgent.year,urgent.first)+' · '+cash(urgent.first.cash):'Geen minstand verwacht';
  return sheet('Betaaldagen · '+heading,
-  '<p>Zo staat de club ervoor na de rekeningen en lonen. Nog te innen transfertermijnen en extra kredietruimte tellen hier niet mee. Een minstand hoeft dus geen betalingsprobleem te zijn. We tellen onzekere kaartverkoop en premies pas mee bij de schatting voor het hele seizoen. Daarna nemen we dezelfde divisie aan.</p>'+
+  '<p>Verwacht saldo na rekeningen en lonen, zonder extra krediet of nog te innen transfertermijnen. Kaartverkoop en premies tellen pas mee bij de afrekening. Voor latere seizoenen gaan we uit van dezelfde divisie.</p>'+
   seasons.map(({year,first,deepest,recovery,events})=>{
    const end=events.at(-1),pay=events.find(e=>e.kind==='pay');
-   return '<h4>S'+year+'</h4>'+
-    (pay?row('Loonronde · '+date(pay),pay.cash,true):'')+
-    (first&&first!==deepest?row('Eerste minstand · '+date(first),first.cash,true):'')+
-    row('Laagste ruimte · '+date(deepest),deepest.cash,true)+
+   return '<h4>Seizoen '+year+'</h4>'+
+    (pay?row('Loonronde · '+date(year,pay),pay.cash,true):'')+
+    (first&&first!==deepest?row('Eerste minstand · '+date(year,first),first.cash,true):'')+
+    row('Laagste saldo · '+date(year,deepest),deepest.cash,true)+
     (p?row('Zonder dit voorstel op dat moment',deepest.without,true):'')+
-    (first?label9('Weer op nul of hoger',recovery?date(recovery):'Dit seizoen nog niet'):'')+
-    (p?row('Saldo aan het eind van het seizoen zonder dit voorstel',end.without,true)+row('Saldo aan het eind van het seizoen met dit voorstel',end.cash,true)+
-       row('Verschil opgeteld t/m S'+year,end.delta,true):row('Bij afrekening',end.cash,true));
+    (first?label9('Weer op nul of hoger',recovery?date(year,recovery):'Dit seizoen nog niet'):'')+
+    (p?row('Eindsaldo zonder voorstel',end.without,true)+row('Eindsaldo met voorstel',end.cash,true)+
+       changeRow49('Totaal verschil t/m seizoen '+year,end.delta,true):row('Bij afrekening',end.cash,true));
   }).join('')+
-  '<small>Verwachte verkoop telt niet als beschikbaar geld. Vergelijk bij een tekort ook een korter contract of minder tekengeld. Controleer de kas opnieuw na ieder akkoord.</small>');
+  '<small>Verwachte verkoop telt niet als beschikbaar geld. Vergelijk bij een tekort ook een korter contract of minder tekengeld. Controleer de kas opnieuw na ieder akkoord.</small>',false,'','payments');
 }
-function seasonTickets45(b){
- if(!b.refund45)return '';
+function ticketRisk49(b){
  const {risk45:n,atRisk45:atRisk}=b.passes45||{};
- return row(n?'Verwachte terugbetaling seizoenkaarten':'Terug te betalen seizoenkaarten',-b.refund45)+
-  (n?'<p class="warning17">Met de huidige selectie '+(n===1?'loopt 1 thuisduel':'lopen '+n+' thuisduels')+
-   ' gevaar. Speel je '+(n===1?'dit duel':'deze duels')+' toch, dan hoef je naar schatting '+cash(atRisk)+' minder terug te betalen.</p>':'');
+ if(!n||!b.refund45)return '';
+ return '<p class="warning17">'+(n===1?'1 thuisduel in gevaar':' '+n+' thuisduels in gevaar')+
+  ' door spelerstekort. Kun je toch spelen, dan betaal je '+cash(atRisk)+' minder terug voor seizoenkaarten.</p>';
+}
+function seasonTickets45(b,withWarning=true){
+ if(!b.refund45)return '';
+ return row(b.passes45?.risk45?'Verwachte terugbetaling seizoenkaarten':'Terug te betalen seizoenkaarten',-b.refund45)+
+  (withWarning?ticketRisk49(b):'');
 }
 function homeSaving45(h){
  if(!h?.dates||!(h.refund>0))return '';
  return '<p class="warning17">Met deze speler kun je mogelijk '+h.dates+(h.dates===1?' extra thuisduel':' extra thuisduels')+
-  ' spelen. Het contract kost dit seizoen '+cash(h.cost)+'. Je hoeft dan naar schatting '+cash(h.refund)+
-  ' minder terug te betalen voor seizoenkaarten. Er komt nu geen geld bij.'+
+  ' spelen. Dan betaal je '+cash(h.refund)+' minder terug voor seizoenkaarten. Het contract kost dit seizoen '+cash(h.cost)+
+  '. Er komt nu geen geld bij.'+
   (h.appearances?' Reken ook op maximaal '+cash(h.appearances)+' aan wedstrijdpremies voor de huidige selectie bij de geplande extra duels.':'')+
   (h.loss?' De organisatie kost naar schatting '+cash(h.loss)+' meer dan de losse kaartverkoop oplevert.':'')+'</p>';
 }
-function commitment42(w,t,p=null,terms={},preview=null){
+function allowance31(w,t,transfer){
+ const key=transfer?'reserve':'wages',chair=t.board20.name;
+ const granted=w.private21?.extra?.[key],label=transfer?'Ruimte voor aankopen':'Ruimte voor loon';
+ const prior=w.private21?.talks?.find(r=>r.key===key&&r.year===w.year&&r.club===t.id);
+ const message=granted?.year===w.year&&granted.club===t.id?'Het bestuur heeft de extra ruimte voor dit seizoen al meegerekend.':
+  prior?.due!=null&&!prior.closed?'Het bestuur behandelt je verzoek op '+fullDay49(w,prior.year,prior.due)+'.':
+  prior?'Bekijk het antwoord van '+prior.chair+' in het overleg. Bespreek het opnieuw als de omstandigheden veranderen.':
+  'Je kunt voorzitter '+chair+' om herziening vragen bij ‘'+label+'’. Het bestuur beoordeelt je verzoek binnen de bestaande clubkas.';
+ return '<aside class="ask31"><p>'+esc(message)+'</p>'+
+  '<button type="button" class="primary" data-act="go15:Bestuur:Overleg">Naar overleg zonder te tekenen</button></aside>';
+}
+function commitment42(w,t,p=null,terms={},preview=null,bid=null){
  if(!t||w.custom||t.insolvent22||!w.strength?.[t.country]||
     (p&&!(terms.weekly>0)&&!terms.loan)||!Number.isFinite(terms.fee??0))return '';
  // Let the same desk decide the wage cap, licence and priority as it
@@ -188,11 +315,14 @@ function commitment42(w,t,p=null,terms={},preview=null){
  const free=plan.free-(terms.instalment||0)-loan;
  const booked=Math.max(0,-(t.flows?.depot14||0));
  const warning=next?.cover.openings.length>=2?'<p class="warning17">'+next.cover.openings.length+
-  ' basisplaatsen komen deze zomer vrij. '+(next.cover.missing?'Nog '+next.cover.missing+' plekken zonder opvolger.':'De eigen reserves en aanwinsten kunnen doorschuiven.')+'</p>':'';
+  ' basisplaatsen komen deze zomer vrij. '+(next.cover.missing?'Nog '+modUiShared.quantity(next.cover.missing,'plek','plekken')+' zonder opvolger.':'De eigen reserves en aanwinsten kunnen doorschuiven.')+'</p>':'';
+ let replacement=0;
  const report=plan.rows.map(r=>{
   const c=r.cover;
-  const detail=(r.dayOne44!=null?row('Kas dag 1 na licentie en termijnen',r.dayOne44,true):'')+row('Gewone inkomsten',r.income,true)+row('Vaste lasten buiten spelersloon',-r.fixed,true)+
-   row('Contractloon inclusief huuraandelen',-r.payroll,true)+row('Vaste termijnen',-r.instalments)+
+  replacement=modWorldFinance.round9(replacement+(r.annual||0));
+  const detail=(r.dayOne44!=null?row('Kas op '+fullDay49(w,r.year,1)+' na licentie en termijnen',r.dayOne44,true):'')+row('Gewone inkomsten',r.income,true)+row('Vaste lasten buiten spelersloon',-r.fixed,true)+
+   row('Contractloon inclusief huuraandelen',-r.payroll,true)+indexedPay49(w,t,plan,r)+
+   row('Vaste termijnen',-r.instalments)+
    row('Verwachte kas zonder nieuwe deals',r.cash,true)+row('Kas bij tegenvallers',r.downside,true)+row('Kas bij meevallers',r.upside,true)+
    row('Apart bij lichten clubopties',-r.option)+row('Voorwaardelijke bedragen',-r.conditional)+
    (c?label9('Vrijgekomen basisplaatsen',c.openings.length)+label9('Zonder opvolger',c.missing)+
@@ -203,53 +333,88 @@ function commitment42(w,t,p=null,terms={},preview=null){
      return '<p>'+esc(player?.name||'Basisplaats')+' → '+esc(heir?.name||(x.successor?'Aanwinst':'Nog open'))+
        '<br>Vergelijkbaar jaarloon '+cash(x.annual)+'</p>';
     }).join('')+row('Open basisplaatsen',-c.starters)+row('Kwaliteitsverschil bij doorschuiven',-c.upgrade)+
-    row('Herstel van de bank',-c.rotation)+row('Vervangingsraming per jaar',-r.annual,true):'');
-  return sheet('S'+r.year+(r.remaining?' · resterend':'')+' · '+cash(r.fixed+r.payroll+r.instalments)+' lasten',detail);
+    row('Herstel van de bank',-c.rotation)+row('Vervangingsraming per jaar',-r.annual,true)+
+    (replacement?row('Kas met vervanging tot en met S'+r.year,r.cash-replacement,true):''):'');
+  return sheet('S'+r.year+(r.remaining?' · resterend':'')+' · '+cash(r.fixed+r.payroll+r.instalments)+' lasten',detail,false,'','year-'+r.year);
  }).join('');
  const headline=p?'Na betaling en reserveringen':'Meerjarenbegroting';
- const caution=plan.hard?'Directe betaling onmogelijk. '+plan.hard:
-  consent&&!consent.ok&&!review.plan?(review.cap?'Mandaat. ':'Licentievoorwaarden. ')+consent.reason:
+ const coach=p&&trainer31(w,t);
+ const ban=p&&!terms.renew&&!p.loan?.must28&&modWorldLicence.banned(t,w.year);
+ const rejected=bid&&!bid.ok;
+ const caution=ban?'De bond heeft een transferverbod opgelegd. Ook de voorzitter kan geen nieuwe huur- of vrije contracten toestaan.':
+  plan.hard?'Directe betaling onmogelijk. '+plan.hard+(coach?' De voorzitter kan de betaalplicht niet opzijzetten.':''):
+  rejected?bid.reason:
+  consent&&!consent.ok&&!review.plan?(review.cap?'De eigenaar bepaalt de loongrens. ':'Licentievoorwaarden. ')+consent.reason+
+   (coach?' Het bestuur kan hier geen uitzondering op maken.':''):
   p&&!plan.ok?'Het bestuur geeft geen toestemming. '+plan.reason:
   plan.warning?plan.warning+(p&&plan.owner?' Jij beslist als eigenaar.':''):'';
- const date=p&&!plan.hard?payText44(modWorldFinance.payPressure44(w,t,p,terms)):'';
- return (date?'<p class="warning17">'+esc(date)+'</p>':'')+(caution?'<p class="warning17">'+esc(caution)+'</p>':'')+(p?homeSaving45(plan.rows[0]?.home45):'')+warning+sheet(headline+' · '+(free<0?cash(-free)+' te dekken':cash(free)+' vrij in kas'),
+ const discuss=coach&&!ban&&!rejected&&!plan.hard&&!plan.ok&&(!consent||review.plan)&&!terms.delegated;
+ const advice=discuss?allowance31(w,t,bid?.price>0):'';
+ const date=p&&!plan.hard?payText44(modWorldFinance.payPressure44(w,t,p,terms),w):'';
+ return (date?'<p class="warning17">'+esc(date)+'</p>':'')+(caution?'<p class="warning17">'+esc(caution)+'</p>':'')+advice+(p?homeSaving45(plan.rows[0]?.home45):'')+warning+sheet(headline+' · '+(free<0?cash(-free)+' te dekken':cash(free)+' vrij in kas'),
   row('Kas nu',t.cash,true)+row('Directe uitgave en nieuw depot',-plan.upfront)+row('Bestaande termijnen',-plan.reserved)+row('Nieuwe vaste termijn',-terms.instalment)+row('Verplichte overname na depot en voorschot',-loan)+
   row('Openstaande salarissen',-modWorldCoachFinance.arrears45(w,t))+
   (modWorldCoachFinance.held45(w,t)?row('Ontslagvergoeding in overleg',-modWorldCoachFinance.held45(w,t)):'')+row('Vrij na reserveringen',free,true)+
-  row('Loonruimte vóór spelersloon per jaar',plan.recurring,true)+
+  projectedLeague49(w,plan.outlook)+row('Loonruimte vóór spelersloon per jaar',plan.recurring,true)+
   paymentCalendar43(w,t,p,terms,plan)+
   (booked?'<p>'+cash(booked)+' staat al in depot en is van de kas af.</p>':'')+
   scenario42(w,t,plan,next,terms,p)+
   '<p>Raming op basis van resultaten, selectie, contracten, publiek, sponsor en inschatting van het bestuur. De verwachting wordt niet uitbetaald. Vaste lasten omvatten staf, onderhoud, geplande opleveringen, rente en aflossing. De lage raming laat onzekere inkomsten weg.</p>'+
-  report+'<p>Opties, voorwaardelijke betalingen en vervanging staan apart. De vervangingsraming vergelijkt jaarlonen per open plek na intern doorschuiven. Daar komen eventuele transferkosten en tekengeld bij. Premies per goal of wedstrijd hangen af van het spelverloop.</p>');
+  report+'<p>Opties, voorwaardelijke betalingen en vervanging staan apart. De vervangingsraming vergelijkt jaarlonen per open plek na intern doorschuiven. De kas met vervanging trekt die lonen ook voor alle eerdere begrotingsjaren af. Daar komen eventuele transferkosten en tekengeld bij. Premies per goal of wedstrijd hangen af van het spelverloop.</p>',false,'','outlook');
+}
+// The existing four-week observations already carry cumulative result.
+// Subtract only consecutive observations. Lost periods in older careers
+// are unknown, even when today's bank balance is known.
+function months49(w,t){
+ const records=t.period9?.year===w.year?t.period9.balances||[]:[];
+ const diff=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)?modWorldFinance.round9(a-b):null;
+ return records.flatMap((v,i)=>{
+  if(!v||!Number.isInteger(v[0])||v[0]>w.day)return [];
+  const [day,bank,equity,result]=v,prior=records[i-1];
+  const period=day>0&&prior?.[0]===day-28;
+  return [{day,bank,label:'Dag '+day+' · '+modWorldCareer.dateLabel(w,day),rows:[
+   ['Clubkas',bank,true],['Eigen vermogen',equity,true],
+   ...(day===0?[]:[
+    ['Kasverandering in vier weken',period?diff(bank,prior[1]):null,true,true],
+    ['Resultaat in vier weken',period?diff(result,prior[3]):null,true,true]
+   ])
+  ]}];
+ });
 }
 function clubBalance9(w,t,plan){
  const v=modWorldFinance.snapshot9(w,t),b=budgetForecast(w,t);
- const months=t.period9?.year===w.year?t.period9.balances.filter(Boolean):[];
+ const months=months49(w,t);
  const wages=plan?.rows.reduce((s,r)=>s+(r.remaining?0:r.payroll),0)??0;
- const peak=Math.max(1,...months.map(a=>Math.abs(a[1])));
- return sheet('Balans en kasstroom',balanceRows9(v)+row('Saldo aan het begin van het seizoen',t.opening,true)+row('Verandering in saldo',modWorldFinance.round9(t.cash-(t.opening??t.cash)),true)+
+ const peak=Math.max(1,...months.map(a=>Number.isFinite(a.bank)?Math.abs(a.bank):0));
+ return sheet('Balans en kasstroom',balanceRows9(v)+row('Saldo aan het begin van het seizoen',t.opening,true)+changeRow49('Verandering in saldo',Number.isFinite(t.opening)?modWorldFinance.round9(t.cash-t.opening):null,true)+
   '<p>Accommodaties en lopende bouw staan tegen bouwkosten op de balans. Herstel komt bij oplevering ten laste van het resultaat. Dit is geen verkoopwaarde. Bij een toekomstige transfer blijft het depot een bezitting. Kosten en opbrengsten tellen bij de overstap. Het resultaat is de verandering van het eigen vermogen zonder kapitaalstortingen of dividend. Loonkosten tellen per loonweek mee. Openstaande bedragen zijn verplichtingen van de club.</p>'+
-  (months.length?sheet('Kas en vermogen per vier weken','<p>Clubkas per vier weken. De bedragen tonen de bankstand en het eigen vermogen op dezelfde dag.</p>'+months.map(([day,c,e])=>label9('Dag '+day,cash(c)+' / '+cash(e))+'<div class="biz9-bar"><i style="width:'+Math.abs(100*c/peak)+'%;background:'+(c<0?'#ec967e':'#64e1c0')+'"></i></div>').join('')):'')+
+  (months.length?sheet('Kas en vermogen per vier weken','<p>Iedere 28 speeldagen vergelijken we de kas en het resultaat met de vorige meting. Inleg en dividend veranderen de kas en tellen niet mee als winst.</p>'+
+   months.map(({day,bank,label,rows})=>sheet(label+' · '+(Number.isFinite(bank)?cash(bank):'Onbekend'),
+    rows.map(r=>row(...r)).join(''))+(Number.isFinite(bank)?'<div class="biz9-bar"><i style="width:'+Math.abs(100*bank/peak)+'%;background:'+(bank<0?'#ec967e':'#64e1c0')+'"></i></div>':'')).join('')):'')+
   (t.projects9?.length?sheet('Investeringen',t.projects9.slice().reverse().map(([year,day,k,level,value,,type])=>row('S'+year+' · dag '+day+' · '+modWorldFacilities.buildings[k]+' '+level+(type?' · '+modWorldFacilities.works[type]:''),-value)).join('')):''))+
- sheet('Vaste lasten en verplichtingen',row('Spelerslonen nog te betalen',-b.remaining11,true)+(b.committed14?label9('Toegezegd aan aanwinsten per week',cash(b.committed14)):'')+row('Lonen na dit seizoen¹',-Math.round(wages))+row('Onderhoud',-b.maintenance,true)+
-  (b.proceeds?row('Uit depot bij overstap',b.proceeds):'')+row('Voorwaardelijke transfers',-v.optional)+row('Lening',-v.debt)+row('Aflossing en leenrente',b.financing)+row('Roodstandsrente',-b.interest)+row('Verwacht saldo aan het eind van het seizoen',b.closing,true)+
+ sheet('Vaste lasten en verplichtingen',row('Spelerslonen nog te betalen',-b.remaining11,true)+(b.committed14?label9('Toegezegd aan aanwinsten per week',cash(b.committed14)):'')+row('Lonen na dit seizoen¹',-modWorldFinance.round9(wages))+row('Onderhoud',-b.maintenance,true)+
+  transferRows49(b)+row('Voorwaardelijke transfers',-v.optional)+row('Lening',-v.debt)+row('Aflossing en leenrente',b.financing)+row('Roodstandsrente',-b.interest)+row('Verwacht saldo aan het eind van het seizoen',b.closing,true)+
   (b.closing<0?'<p class="biz9-alert">Verwacht tekort van '+cash(-b.closing)+'. De raming telt toekomstige thuisduels en onbevestigde verkoopopbrengsten nog niet mee.</p>':'')+
-  '<p>Jaarlijkse bondslicentie '+cash(2)+' · '+(t.licenceYear9===w.year?'betaald, volgende betaling op dag 1 van seizoen '+(w.year+1):'nog te betalen op '+(w.day>1?'de jaarafrekening':'dag 1'))+'.</p>'+
+  '<p>Jaarlijkse bondslicentie '+cash(2)+' · '+(t.licenceYear9===w.year?'betaald. Volgende betaling op '+fullDay49(w,w.year+1,1):'nog te betalen op '+(w.day>1?'de jaarafrekening':fullDay49(w,w.year,1)))+'.</p>'+
   (wages?'<p>¹ Contracten na dit seizoen, inclusief terugkerende huurlingen, koopverplichtingen en getekende transfers. Niet-gelichte opties tellen niet mee.</p>':''));
 }
 // These are three alternatives for this season. Never reveal what a
 // sponsor would accept before the owner actually makes a counteroffer.
-function sponsorCard(x){
+function sponsorCard(x,club=null,choice=null){
  const title='<small>'+esc(x.channel)+'</small><h4>'+esc(x.name)+'</h4>';
  if(x.reply==null)return '<article class="offerGone">'+title+'<p>Teruggetrokken na je tegenbod van +'+x.asked+'%.</p></article>';
  const publicDeal=x.partner==='publiek';
  const bonus=publicDeal?'Bij een vol stadion tot '+cash(modWorldFinance.round9(.62*x.deal))+' extra. Minder publiek betekent minder bonus.':
   x.variable?cash(x.variable)+' extra per uitverkocht Europees thuisduel. Bij halfvolle tribunes krijg je de helft.':'Het bedrag blijft gelijk, ook bij minder publiek.';
  const changed=x.asked!=null;
- return '<article>'+title+'<div class="offerSum"><b>'+cash(x.guarantee)+'</b><small>vast bij inschrijving</small></div>'+
+ const chosen=choice===x.id;
+ const details=title+'<div class="offerSum"><b>'+cash(x.guarantee)+'</b><small>vast bij inschrijving</small></div>'+
   '<p>'+bonus+'</p>'+
-  (publicDeal||x.variable?'<div class="offerTotal">Verwacht totaal <b>'+modUiShared.shortEstimate(x.expected)+'</b></div>':'')+
+  '<div class="offerTotal">Verwacht tot seizoenseinde <b>'+cash(x.expected)+'</b></div>';
+ if(club)return '<article'+(chosen?' class="advised49"':'')+'>'+details+
+  (changed?'<p>Er is al onderhandeld.</p>':'<button data-act="advies49:'+esc(club)+':'+(chosen?'uit':x.id)+'">'+
+   (chosen?'Advies intrekken':'Adviseer dit bod te behouden')+'</button>')+'</article>';
+ return '<article>'+details+
   (changed?'<p class="sponsorReply">Jij vroeg +'+x.asked+'%. '+esc(x.name)+' biedt +'+x.reply+'%.</p>':'')+
   '<button class="primary" data-act="sponsor42:sign:'+x.id+'">Tekenen voor '+cash(x.guarantee)+' vast</button>'+
   (changed?'':'<div class="sponsorBid"><label>Extra vragen (%)<input type="number" min="1" max="100" inputmode="numeric" id="askSponsor42-'+x.id+'" value="5" data-base="'+x.price+'" data-share="'+(publicDeal?.54:1)+'" aria-describedby="askValue-'+x.id+'"></label>'+
@@ -280,6 +445,14 @@ function sponsorDesk42(w,t,s,active){
   (delegated?'Hoofdsponsor weer zelf kiezen':'Hoofdsponsor aan bestuur overlaten')+'</button></aside>':'';
  const head='<section class="biz9 sponsors42" id="sponsors42"><small>HOOFDSPONSOR · S'+w.year+'</small>';
  const end=control+'</section>';
+ if(!owner&&w.day<18&&modWorldFinance.sponsorTrainer49(w,t)){
+  const offers=modWorldFinance.sponsors42(w,t),choice=desk?.advice49,selected=offers.find(x=>x.id===choice);
+  if(offers.length)return head+'<h3>Het bestuur tekent</h3>'+
+   '<p>Tot '+modWorldCareer.dateLabel(w,18)+' kun je als trainer adviseren over één contract voor dit seizoen.</p>'+
+   '<p>Vraag om één bod te behouden zonder het met een tegenbod te riskeren. Het bestuur weegt de vaste bijdrage en de verwachte inkomsten. Het mag een andere sponsor kiezen.</p>'+
+   (selected?'<p><b>Jouw advies</b> · '+esc(selected.name)+'</p>':'')+
+   '<div class="sponsorOffers">'+offers.map(x=>sponsorCard(x,t.id,choice)).join('')+'</div>'+end;
+ }
  if(active||signed||!owner)return head+'<h3>'+esc(s.brand42||signed?.name||(active&&s.deal?'Lopend contract':'Geen getekend contract'))+'</h3>'+
   row('Vastgelegd',escrow,true)+row('Ontvangen',paid,true)+
   row('Verwacht restant',modWorldFinance.round9(modWorldFinance.sponsor9(w,t)-paid),true)+
@@ -292,7 +465,7 @@ function sponsorDesk42(w,t,s,active){
   '<button class="primary" data-act="sponsor42:search">Laat voorstellen ophalen</button>'+end;
  const offers=modWorldFinance.sponsors42(w,t);
  return head+'<h3>Kies je hoofdsponsor</h3><small>Eén contract voor dit seizoen. Reageer vóór '+modWorldCareer.dateLabel(w,18)+'. Je kunt per sponsor één keer meer vragen. De sponsor kan dan afhaken.</small>'+
-  (offers.length?'<div class="sponsorOffers">'+offers.map(sponsorCard).join('')+'</div>':
+  (offers.length?'<div class="sponsorOffers">'+offers.map(x=>sponsorCard(x)).join('')+'</div>':
    '<p>Nog geen voorstel. Het bereik en het aantal supporters bepalen de belangstelling.</p>')+end;
 }
 function policies9(w,t,s,active){
@@ -309,7 +482,9 @@ function policies9(w,t,s,active){
   '<small>Hoger risico laat de club voor dit seizoen rekenen op meer onzekere inkomsten en een groter deel van de reserves. Dit verandert geen uitslag of betaling.</small>'+
   '<div class="commercial42" data-commercial42="'+t.id+'"></div>'+
   '<p>'+(active?'Contract en seizoenkaarten liggen vast. Losse prijzen gelden voor volgende thuisduels.':'De verkoop van abonnementen begint op '+modWorldCareer.dateLabel(w,18)+'. Sponsoring regel je apart.')+'</p>'+
-  '<button class="primary" data-act="business9">Bewaar prijzen en beleid</button>':'<p>Het bestuur bepaalt de prijzen en contracten.</p>'),false,'commercial42');
+  '<button class="primary" data-act="business9">Bewaar prijzen en beleid</button>':trainer31(w,t)?
+   '<p>De verkoopprijzen en het financiële risico vallen onder het bestuur. Als trainer kun je hierover geen tegenbod doen.</p>':
+   '<p>Het bestuur bepaalt de prijzen en contracten.</p>'),false,'commercial42');
 }
 function readPrices42(t){
  const val=id=>document.getElementById(id)?.value;
@@ -321,9 +496,105 @@ function readPrices42(t){
 function applyBusiness9(w,k){
  const t=w.teams[w.owner21?.active],val=id=>document.getElementById('biz9'+id)?.value;
  const number=id=>val(id)?.trim()?Number(val(id)):NaN;
- if(k==='fund9')return modWorldFinance.borrow9(w,t,number('loan'));
+ if(k==='fund9')return modWorldFinance.borrow9(w,t,number('loan')/1000);
  return modWorldFinance.prices9(w,t,readPrices42(t));
 }
+// A promotion clause always refers to the buyer. After the division
+// change it can remain in the register until the contractual payment day.
+function billLine49(w,t,x){
+ const buyer=x.to===t.id,future=x.year>w.year;
+ const due=modWorldFinance.billDue29(w,x);
+ const cancelled=!future&&!due;
+ const note=!x.conditional?'':future?(buyer?'Bij promotie':'Bij promotie van de koper'):
+  cancelled?'Vervallen · geen promotie':buyer?'Promotie behaald':'Koper gepromoveerd';
+ const estate=x.estate22&&w.estates22?.[x.estate22-1];
+ const recipient=x.estate22?(estate?.name?'Boedel van '+estate.name:'Faillissementsboedel'):'';
+ return {buyer,note,cancelled,recipient,amount:cancelled?0:buyer?-x.amount:x.amount};
+}
+// Bills use "to" for the buying club. The former club may since
+// have disappeared. In that case the estate alone receives the money.
+function billNames49(w,t,x){
+ const {recipient}=billLine49(w,t,x);
+ return {payer:w.teams[x.to]?.name||'Koper',receiver:recipient||w.teams[x.from]?.name||'Verkoper'};
+}
+function bankPayment49(w,t){
+ if(w.custom||w.finished||t.insolvent22||t.bank10?.year===w.year&&t.bank10.closed)return null;
+ const {due,interest,overdraftInterest}=modWorldFinance.charges10(w,t);
+ const amount=modWorldFinance.round9(due+interest+overdraftInterest);
+ if(!amount)return null;
+ const detail=[[due,'aflossing'],[interest,'leenrente'],[overdraftInterest,'rente op roodstand']]
+  .filter(([n])=>n>0).map(([n,label])=>cash(n)+' '+label).join(' · ');
+ return {year:w.year,day:end16(w),amount,detail,
+  basis:'Dit bedrag geldt als de lening en de roodstand tot het seizoenseinde gelijk blijven.'};
+}
+function bankLine49(w,t){
+ const bank=bankPayment49(w,t);
+ if(!bank)return null;
+ return {year:bank.year,day:bank.day,name:'Bank · raming',amount:-bank.amount,
+  note:t.name+' → bank · '+bank.detail+'. '+bank.basis};
+}
+function paymentDate49(w,{year,day}){
+ day??=1;
+ // Only use a historical date when its calendar is known.
+ if(year<w.year){
+  const h=w.history?.find(h=>h.year===year);
+  if(h?.aug16==null&&!w.lastAug16)return 'Seizoen '+year+' · dag '+day;
+  return fullDay49({year,aug16:h?.aug16??(year<=w.lastAug16)},year,day);
+ }
+ return fullDay49(w,year,day);
+}
+// Payments from a signed loan become ordinary bills after purchase.
+// Before that, keep the undated purchase separate from the dated instalment.
+function instalments49(w,t,bank=null,loansOnly=false){
+ const list=bank?[bank]:[],pending=[],clauses=[],L=modWorldLoans;
+ // The dated commitments come first. An unmet clause has no payment
+ // day yet. Never make one up by using the earliest transfer date.
+ function add(year,day,name,amount,note='',showZero=false){
+  if(amount||showZero)(day==null?pending:list).push({year,day,name,amount,note});
+ }
+ if(!loansOnly)for(const x of w.globe20?.bills||[])if(x.to===t.id||x.from===t.id){
+  const {amount,note,cancelled}=billLine49(w,t,x);
+  if(cancelled)continue;
+  const {payer,receiver}=billNames49(w,t,x);
+  add(x.year,x.day??1,x.name||'Termijn',amount,(note||'Transfertermijn')+' · '+payer+' → '+receiver);
+ }
+ function payment(p,selling){
+  const l=p.loan;
+  if(!l?.purchase42&&!l?.must28)return;
+  const advance=l.purchase42?.advance||0,later=l.purchase42?.later||0;
+  if(L.blockedPurchase49(w,p)){
+   add(null,null,p.name,selling?-advance:advance+L.deposit42(l),'Terugbetaling als de koop vervalt');
+   return;
+  }
+  const {date,net,condition}=modUiTransferTerms.loanPurchase49(w,p,l,selling);
+  const title=selling?'Netto bij verkoop':'Bij overname';
+  if(!l.must28){
+   // One condition applies to both amounts. Keep them together, even
+   // when the second payment has a fixed date and the first does not.
+   clauses.push('<section class="payClause49"><strong>'+esc(p.name)+'</strong><small>'+esc(condition)+'</small>'+
+    row(title,net,true)+row('Restant op '+fullDay49(w,w.year+1,1),selling?later:-later)+'</section>');
+   return;
+  }
+  add(w.year,date,p.name,net,title,true);
+  add(w.year+1,1,p.name,selling?later:-later,'Latere termijn');
+ }
+ for(const p of t.roster)payment(p,false);
+ for(const p of L.onLoan22(w,t))payment(p,true);
+ // The previous club sees its own binding claim, never the other terms.
+ for(const p of L.resaleLoans49(w,t)||[]){
+  const l=p.loan;
+  if(!l?.must28||p.sellOn?.club!==t.id||!w.teams[l.owner]||L.blockedPurchase49(w,p))continue;
+  const share=modWorldDeals.resaleShare(p,l.owner,l.option),date=L.optionDay14(w);
+  add(w.year,w.day<=date?date:null,p.name,share,'Aandeel in de doorverkoopwinst');
+ }
+ return list.sort((a,b)=>a.year-b.year||a.day-b.day).concat(pending).map(x=>{
+  const date=x.day==null?'':'<time>'+esc(paymentDate49(w,x))+'</time>';
+  const note=x.note?'<small>'+esc(x.note)+'</small>':'';
+  return '<div class="moneyrow payItem49"><span>'+esc(x.name)+date+note+'</span>'+
+   '<b class="'+(x.amount<0?'minus':'plus')+'">'+cash(x.amount)+'</b></div>';
+ }).join('')+clauses.join('');
+}
+
 // A what-if sheet never reserves money or signs a contract. The first
 // full-year row already contains guaranteed returning players and bills.
 function cashLab42(w,t,plan){
@@ -336,19 +607,18 @@ function cashLab42(w,t,plan){
  const delta=plan.rows[0].cash-next.fixed-next.payroll-next.instalments;
  const incomes=[['Voorzichtig',o.cautious],['Verwacht',o.normal],['Optimistisch',o.ambitious]];
  const available=plan.today-plan.due-(t.playerDue11||0)-(t.salaryDue22||0);
- const owed=t.roster.filter(x=>x.loan?.purchase42||x.loan?.must28);
- const payments=(w.globe20?.bills||[]).filter(x=>x.to===t.id||x.from===t.id);
+ const payments=instalments49(w,t,bankLine49(w,t));
  const placement=(name,value)=>'<option value="'+modWorldFinance.round9(value)+'">'+name+'</option>';
  return '<section class="biz9 cashLab42" id="planCash42" data-lab42 data-core="'+owned+'" data-start="'+delta+'" data-wages="'+next.payroll+'">'+
   '<header><div><small>CLUBKAS · S'+w.year+'</small><h3>'+cash(t.cash)+'</h3></div><div><small>Direct beschikbaar</small><strong'+(available<0?' class="loss44"':'')+'>'+cash(available)+'</strong></div></header>'+
   '<div class="schedule42">'+row('Wat je nu moet betalen',available-t.cash,true)+
   row('Nog te betalen spelersloon',-(plan.rows[0].payroll-(t.playerDue11||0)),true)+
   row('Bestuursverwachting voor het einde van dit seizoen',plan.rows[0].cash,true)+'</div><small>Hier telt het bestuur ook de verwachte kaartverkoop mee. Het schat zelf hoeveel sponsor- en prijzengeld nog haalbaar is.</small>'+
-  (payments.length||owed.length?sheet('Betaalkalender',payments.map(x=>row((x.name||'Termijn')+' · S'+x.year+' dag '+(x.day||1)+(x.conditional?' · voorwaardelijk':''),x.amount*(x.to===t.id?-1:1))).join('')+
-    owed.map(({name,loan:l})=>row(name+(l.must28?' · overname':' · bij prestatie'),-(modWorldLoans.due42(l)-(l.purchase42?.later||0)),true)+row(name+' · dag 1 daarna',-l.purchase42?.later)).join('')):'')+
-  '<h3>Reken vooruit naar S'+next.year+'</h3><div class="scenarios42">'+
+  (payments?sheet('Betaalkalender',payments):'')+
+  '<h3>Reken vooruit naar S'+next.year+'</h3>'+projectedLeague49(w,o)+'<div class="scenarios42">'+
   incomes.map(([name,value],i)=>'<div data-movement="'+o.movement[i]+'" data-income="'+value+'"><span>'+name+'</span><i><em></em></i><b>'+cash(delta+value)+'</b></div>').join('')+'</div>'+
   '<small>Verwacht saldo aan het eind van het seizoen bij elk scenario. Dit rekenblad verandert je contracten en budgetten niet.</small>'+
+  (o.field49?'<small>Met de keuzelijst pas je alleen de tv-rechten aan. De andere posten blijven gelijk.</small>':'')+
   '<div class="labInputs42"><label>Rechten volgend jaar<select data-change42>'+
    '<option value="">Laat het bestuur inschatten</option>'+placement('Zelfde divisie',0)+(t.division>0?placement('Promotie',o.advance):'')+
    (t.division<4?placement('Degradatie',-o.setback):'')+'</select></label>'+
@@ -365,7 +635,7 @@ function bindCash42(w){
  }
  const loan=document.getElementById('biz9loan');
  if(loan)loan.oninput=()=>{
-  const n=loan.valueAsNumber,button=document.querySelector('[data-act="fund9"]');
+  const n=loan.valueAsNumber/1000,button=document.querySelector('[data-act="fund9"]');
   if(button)button.textContent=loan.validity.valid&&Number.isSafeInteger(n)?'Bekijk lening van '+cash(n):'Lening bekijken';
  };
  for(const button of document.querySelectorAll('[data-money44]')){
@@ -375,7 +645,7 @@ function bindCash42(w){
    if(!el)return;
    if(el.tagName==='DETAILS')el.open=true;
    if(ref==='suggest'&&loan){
-    loan.value=button.dataset.amount;
+    loan.value=String(Number(button.dataset.amount)*1000);
     loan.oninput();
    }
    el.scrollIntoView({block:'start'});
@@ -390,7 +660,13 @@ function bindCash42(w){
     q.shirt<23||q.scarf<6){preview.textContent='Controleer de prijzen en inkoopkosten.';return}
    const options=modWorldFinance.commercial42(w,t,q),choice=options.find(x=>x.activity===q.activity);
    if(!choice)return;
-   preview.innerHTML='<small>RAMING · GEWOON THUISDUEL</small>'+
+   const notice=!choice.dates?'Er staat geen thuisduel op het abonnement. Je verkoopt geen seizoenkaarten.':
+    choice.discontent>.4?'Veel supporters vinden dit te duur. Je riskeert protest en lege plaatsen.':
+    choice.discontent?'De prijs kan supporters kosten. Niet alle losse kaarten gaan weg.':
+    'Bij deze opkomst verwachten we geen klachten over de losse prijs.';
+   preview.innerHTML='<small>RAMING · '+(choice.dates?'GEWOON THUISDUEL':'ALS JE THUIS SPEELT')+'</small>'+
+    '<p class="priceNotice" role="status">'+notice+'</p>'+
+    label9('Los bij topduel',cash(choice.premiumPrice/1000))+
     label9('Bezoekers',count9(choice.attendance))+label9('Seizoenkaarten',count9(choice.members))+
     row('Abonnementen per seizoen',choice.turnover,true)+row('Losse verkoop',choice.gate,true)+
     row('Winkelmarge',choice.retail,true)+row('Horecamarge',choice.hospitality,true)+row('Organisatie',-choice.expense,true)+
@@ -445,8 +721,8 @@ function mediaPanel44(w,t,decision){
    (a.lower!==a.base?row('Bij degradatie',-a.lower,true):'')+
    '<small>Dit zijn schattingen. Ook de Europese resultaten van je land tellen mee. Zonder tv-geld betaal je niets.</small>':'')+
   (offered&&q?'<p><b>Bestuursadvies · '+(q.sign?'aannemen':'afwijzen')+'</b><br>'+advice+'</p>'+
-   (missing>0?'<p class="warn44">Ook met dit bod kom je'+(q.peakDay44?' op dag '+q.peakDay44:'')+' nog '+cash(missing)+' tekort.'+(w.day<18&&w.registered42!==w.year&&!(t.site37?.desk42?.year===w.year&&t.site37.desk42.confirmed)?' Je bestuur rekent al op deelname.':'')+'</p>':''):'')+
-  (offered?'<small>'+(F.human9(w,t)?(w.day===a.until?'Laatste dag. Zonder akkoord vervalt het bod.':w.day>a.until?'De termijn is voorbij.':'Beslis van dag 2 tot en met dag '+a.until+'. Zonder akkoord vervalt het bod.'):'Het bestuur beslist van dag 2 tot en met dag '+a.until+'.')+'</small>':'')+
+   (missing>0?'<p class="warn44">Ook met dit bod kom je'+(q.peakDay44!=null?' op '+modWorldCareer.dateLabel(w,q.peakDay44):'')+' nog '+cash(missing)+' tekort.'+(w.day<18&&w.registered42!==w.year&&!(t.site37?.desk42?.year===w.year&&t.site37.desk42.confirmed)?' Je bestuur rekent al op deelname.':'')+'</p>':''):'')+
+  (offered?'<small>'+(F.human9(w,t)?(w.day===a.until?'Laatste dag. Zonder akkoord vervalt het bod.':w.day>a.until?'De termijn is voorbij.':'Beslis van dag 2 tot en met dag '+a.until+'. Zonder akkoord vervalt het bod.'):'Het bestuur beslist van dag 2 tot en met dag '+a.until+'.'+(trainer31(w,t)?' Je kunt als trainer geen tegenbod doen voor de mediarechten.':''))+'</small>':'')+
   (own?'<div class="actions"><button data-act="media44:yes:'+key+'">Teken voor '+cash(a.advance)+'</button><button data-act="media44:no:'+key+'">Afwijzen</button></div>':'')+
   '<details id="compare44" class="budget-sheet"><summary>'+(offered?'Vergelijk met lenen':'Afspraak en berekening')+'</summary>'+
   '<p>Alleen de vaste landelijke mediarechten tellen mee. Bekers, bezoekers en plaatsgeld blijven bij de club. Na een bestuurswissel blijft een getekende afspraak gelden.</p>'+
@@ -455,14 +731,14 @@ function mediaPanel44(w,t,decision){
    (a.higher!==a.base?row('Eén divisie hoger',-a.higher,true):''):'')+
   (q?(!offered?'<p>Advies bij de beslissing · '+(q.sign?'aannemen':'afwijzen')+'. '+advice+'</p>':'')+
    (q.projected!=null?'<p>Het bestuur schat ook hoeveel de club nog aan kaarten en prijzengeld kan verdienen.</p>'+row('Saldo eind dit seizoen zonder voorschot',q.projected,true)+label9('Bij eerstvolgende betaling tekort',cash(q.imminent))+
-    (q.peak44>q.imminent?label9('Grootste tekort vóór kaartverkoop op dag '+q.peakDay44,cash(q.peak44)):'')+
+    (q.peak44>q.imminent?label9('Grootste tekort vóór kaartverkoop op '+modWorldCareer.dateLabel(w,q.peakDay44),cash(q.peak44)):'')+
     label9('Verwachte kosten voor vervangers',cash(q.replacement))+
     row('Saldo eind volgend seizoen zonder voorschot',q.cashNext,true):'')+
    row('Saldo eind volgend seizoen met voorschot',q.future,true)+row('Maximaal aan te vragen bij de bank',q.credit,true)+
    (q.bank?.ok?row('Lening voor hetzelfde bedrag',q.bank.amount,true)+
     row('Eerste aflossing en rente',F.round9(q.bank.due+q.bank.interest),true)+
     row('Rente hele looptijd',q.bank.totalInterest,true)+row('Saldo eind volgend seizoen met lening',q.bank.next,true)+
-    '<small>De bank rondt af op hele duizenden euro’s. Als je volgens plan terugbetaalt, duurt deze lening '+q.bank.term+' seizoen(en). De rente over de looptijd betreft de nieuwe lening. De bank telt de getekende contracten mee en schat de kosten van vervangers. '+
+    '<small>De bank rondt af op hele duizenden euro’s. Als je volgens plan terugbetaalt, duurt deze lening '+modUiShared.quantity(q.bank.term,'seizoen','seizoenen')+'. De rente over de looptijd geldt voor de nieuwe lening. De bank telt de getekende contracten mee en schat de kosten van vervangers. '+
     (q.bank.serviceable?'De verwachte kas dekt de termijnen.':'Bank weigert. '+esc(q.bank.reason||'Onvoldoende dekking.'))+' De aflossing blijft verplicht bij degradatie.</small>':
     q.bank?'<small>De bank biedt onvoldoende krediet voor een gelijkwaardig bedrag.</small>':'')+
    (q.imminent&&q.funding&&q.funding.amount!==q.bank?.amount?
@@ -503,13 +779,15 @@ function fixedDetails42(w,t){
   '<small>De zaalhuur zit in de vaste inkomsten. '+(t.site37?.letting42?.independent44?'De overeenkomst loopt ook zonder competitieduels door. ':'')+'Bij verkoop telt de huur tot de verhuizing mee.</small>':'')+
   (aid?row('Loondekking dit seizoen',aid)+
    '<small>Na de kostendeling gebruikt de bond het restant van de ingehouden nationale rechten van de club en de licentiegelden. De bijdrage dekt hooguit de helft van de verschuldigde lonen naar rato van de ontbrekende speeldagen. Het maximum staat bij inschrijving vast. De raming telt mee in de jaarinkomsten van dit seizoen en vervalt bij promotie.</small>':'')+
+  (s.groundCare46?row('Stadiononderhoud via de bond',s.groundCare46,true)+
+   '<small>Al afgetrokken van het onderhoud. Bij een kort programma koopt de bond vanaf inschrijving basisonderhoud in met het ongebruikte deel van de ingehouden rechten. Er komt geen geld in kas. Na verkoop van het stadion stopt deze dienst.</small>':'')+
   (s.relief42?row('Gezamenlijke bondsdiensten',s.relief42)+
    '<small>Bij een korte wachtcompetitie betaalt de bond een deel van de administratie en exploitatie uit licentiegelden en het ingehouden deel van de landelijke rechten. De raming is al van de kosten afgetrokken en vervalt zonder inschrijving.</small>':'');
  return parts?sheet('Al verrekend in de begroting · S'+w.year,parts):'';
 }
-function business9(w,t){
+function business9(w,t,preview=null){
  if(w.custom||!t)return '';
- const plan=!t.insolvent22&&w.strength?.[t.country]?modWorldFinance.commitment42(w,t):null;
+ const plan=!t.insolvent22&&w.strength?.[t.country]?preview??modWorldFinance.commitment42(w,t):null;
  const s=modWorldFinance.preview9(w,t),active=s.year===w.year;
  const games=w.fixtures.filter(f=>f.h===t.id&&f.sales9);
  const pct=s.seats?Math.round(s.total*100/s.seats):0,holders=active?s.members:0;
@@ -528,29 +806,68 @@ function business9(w,t){
  label9('Verwachte abonnementen',count9(s.members))+row('Verwachte opbrengst',s.money,true))+
  row('Losse verkoop',s.loose,true)+row('Shirts en sjaals',s.shop,true)+row('Horeca en hospitality',s.hospitality)+label9('Stuks verkocht',count9(s.shirts)+' / '+count9(s.scarves))+row('Inkoop',-s.cost)+row('Organisatie',-s.organisation,true)+
  '<p>Seizoenkaarten gelden voor de reguliere thuiscompetitie. Gereserveerde stoelen blijven vrij bij afwezigheid. Voor afgelaste duels wordt het ongebruikte deel bij de jaarafrekening terugbetaald.</p>'+
- games.slice().reverse().map(f=>{const x=f.sales9;return sheet('Dag '+f.day+' · '+(w.teams[f.a]?.name||f.a)+' · '+count9(f.attendance),label9('Opkomst abonnementen',count9(x.served)+' / '+count9(x.holders))+label9('Los verkocht',count9(x.single)+' × '+cash(x.price/1000))+row('Losse verkoop',x.net,true)+row('Verdiend uit abonnementen',x.released)+row('Winkelmarge',x.revenue-x.cost)+row('Organisatie',-x.organisation)+row('Verdiende sponsorbonus',x.sponsor42))}).join(''))+
+ games.slice().reverse().map(f=>{const x=f.sales9;return sheet(fullDay49(w,w.year,f.day)+' · '+(w.teams[f.a]?.name||f.a)+' · '+count9(f.attendance)+' bezoekers',label9('Opkomst abonnementen',count9(x.served)+' / '+count9(x.holders))+label9('Los verkocht',count9(x.single)+' × '+cash(x.price/1000))+modUiShared.crowdReport(f)+row('Losse verkoop',x.net,true)+row('Verdiend uit abonnementen',x.released)+row('Winkelmarge',x.revenue-x.cost)+row('Organisatie',-x.organisation)+row('Verdiende sponsorbonus',x.sponsor42))}).join(''))+
  history+commitment42(w,t,null,{},plan)+clubBalance9(w,t,plan)+'</section>';
 }
-function movements(b,emit=row){
+// A deposit moves cash even though the club still owns the asset.
+// Use exactly the same net movement on the shares and transfer pages.
+function transferCash346(b){
+ return (b.sales||0)-(b.signings||0)-(b.fees||0)+(b.depot14||0)+(b.term20||0);
+}
+// Older investors and advances on TV rights share one ledger key. The
+// compact seven-value archive alone cannot distinguish the two.
+const mediaLabel346='Verkoop toekomstige mediarechten';
+function mediaReceipt346(a,year,n,id=a?.club){
+ return !!a&&Number.isInteger(year)&&a.year===year&&a.club===id&&a.advance===n&&n>0&&['signed','settled','lost'].includes(a.status);
+}
+function historicFunding346(w,h,id,n){
+ const t=w.teams[id]||w.defunct22?.[id];
+ const books=[h.club===id&&h.finance,h.heritage42?.[id]?.ledger,t?.ledger]
+  .filter(b=>b&&b.year===h.year&&!b.preEntry11&&b.investor===n);
+ if(books.some(b=>mediaReceipt346(b.media44,h.year,n,id))||mediaReceipt346(t?.media44,h.year,n,id))return mediaLabel346;
+ return books.length?'Investeerder':'Investeerder of mediarechten';
+}
+function movements(b,emit=changeRow49){
+ const media=mediaReceipt346(b.media44,b.year??b.media44?.year,b.investor);
  return (!b.year?emit('Vaste inkomsten ontvangen',b.fixed11)+emit('Spelersloon betaald',-b.playerPaid11):'')+emit('Noodverkoop accommodatie',b.liquidation)+emit('Afkoop stadionservice',-b.serviceExit44)+emit('Dagelijkse clubzaken',(b.clubEvents||0)+(b.serviceExit44||0))+emit('Verkoop en verhuur',b.sales)+emit('Aankoop en huur',-b.signings)+emit('Contractkosten',-b.fees)+emit('Gereserveerd in depot',b.depot14)+
   emit('Opleiding, training en bouw',-b.projects)+emit('Nieuwe trainer',-b.coach)+emit('Losse verkoop en seizoenkaarten',b.gate)+emit('Winkelomzet',b.merch9)+emit('Horeca en hospitality',b.catering37)+emit('Incidenteel herstel',b.repairs37)+emit('Inkoop',b.goods9)+emit('Wedstrijdorganisatie',b.event9)+emit('Oprichting',b.registration9)+emit('Startaccommodatie',b.stadium9)+emit('Bondslicentie',b.licence9)+emit('Afwikkeling schulden',b.writeoff22)+
   emit('Bekerpremies',b.cup)+emit('Europese premies',b.europe)+emit('Overig prijzengeld',b.prizes-(b.europe||0)-(b.cup||0))+
-  emit('Sponsoring',b.sponsor20)+emit('Personeel',b.staff20)+emit('Hoofdtrainer en afkoopsommen',b.coach21)+emit('Spelersbonussen',b.bonus)+emit('Termijncorrecties',b.term20)+emit('Leningen en aflossingen',b.principal20)+emit('Leenrente',b.finance20)+emit('Overname',b.takeover20)+emit('Inleg van eigenaren',b.ownerCapital21)+emit('Dividend',b.dividend21)+emit(b.media44?'Verkoop toekomstige mediarechten':'Investeerder',b.investor)+emit('Schuldafwikkeling en doorstart',b.rescue);
+  emit('Sponsoring',b.sponsor20)+emit('Personeel',b.staff20)+emit('Hoofdtrainer en afkoopsommen',b.coach21)+emit('Spelersbonussen',b.bonus)+emit('Termijncorrecties',b.term20)+emit('Leningen en aflossingen',b.principal20)+emit('Lening uit eerder boekjaar',b.loan20)+emit('Leenrente',b.finance20)+emit('Overname',b.takeover20)+emit('Inleg van eigenaren',b.ownerCapital21)+emit('Dividend',b.dividend21)+emit(media?mediaLabel346:'Investeerder',b.investor)+emit('Schuldafwikkeling en doorstart',b.rescue);
+}
+// One list for the dashboard, bookkeeping, selected year and standalone
+// exports. A closed ledger already includes interim accruals in its totals.
+function cashRows49(b){
+ const rows=[];
+ movements(b,(name,n)=>{if(n)rows.push([name,n]);return ''});
+ if(b.year)rows.push(...[
+  ['Vaste inkomsten',b.income,true],['Eindstand',b.merit],['Divisiewissel',b.transition],
+  ['Spelersloon betaald',-b.payroll,true],['Exploitatie',-b.operating],['Onderhoud',-b.maintenance],
+  ['Roodstandsrente',-b.interest],['Licentieboete',-b.fine],['Overig',b.other]
+ ].filter(([,n,force])=>force||!!n));
+ return rows;
+}
+function yearRows49(b){
+ return [['Saldo aan het begin van het seizoen',b.opening,true],
+  ...cashRows49(b).map(([k,n,force])=>[k,n,force,true]),
+  ['Verandering in saldo',b.net,true,true],['Saldo aan het eind van het seizoen',b.closing,true]];
 }
 function report(b){
- return (b.opening!=null?row('Saldo aan het begin van het seizoen',b.opening,true):'')+movements(b)+row('Vaste inkomsten',b.income,true)+row('Eindstand',b.merit)+row('Divisiewissel',b.transition)+
-  row('Spelersloon betaald',-b.payroll,true)+row('Exploitatie',-b.operating)+row('Onderhoud',-b.maintenance)+row('Roodstandsrente',-b.interest)+row('Licentieboete',-b.fine)+row('Overig',b.other)+
-  (b.net!=null?row('Verandering in saldo',b.net,true):'')+(b.closing!=null?row('Saldo aan het eind van het seizoen',b.closing,true):'')+(b.balance9?sheet('Balans en resultaat',balanceRows9(b.balance9)):'');
+ return yearRows49(b).map(a=>row(...a)).join('')+
+  (b.balance9?sheet('Balans en resultaat',balanceRows9(b.balance9)):'');
+}
+function current49(t,year=t.bank10?.year){
+ const b=t.flows||{};
+ const media44=mediaReceipt346(t.media44,year,b.investor,t.id)?t.media44:null;
+ return {...b,media44,prizes:t.prize||0,gate:t.gateIncome||0,europe:(b.entry||0)+(b.result||0)+(b.title||0)};
 }
 function accounts(w,t){
  const b=budgetForecast(w,t);
  if(!b)return '';
- const live={...t.flows,prizes:t.prize||0,gate:t.gateIncome||0};
- live.europe=(live.entry||0)+(live.result||0)+(live.title||0);
+ const live=current49(t,w.year);
  const old=w.history.filter(h=>h.club===t.id&&h.finance&&h.year!==t.ledger?.year);
  if(t.ledger?.year===w.year)return riskPanel(w,t)+debtCard10(w,t)+sheet('Afgesloten boekjaar · S'+w.year,report(t.ledger))+europe(t.ledger)+old.map(h=>sheet('Seizoen '+h.year,report(h.finance))).join('');
  return riskPanel(w,t)+debtCard10(w,t)+commitment42(w,t)+
-  sheet('Begroting bij huidige selectie',row('Clubkas nu',t.cash,true)+row('Vaste inkomsten die je nog krijgt',b.income-(b.fixed11||0),true)+row('Premie eindstand',b.merit)+(b.bonuses45?row('Verdiende premies voor spelers en trainer',-b.bonuses45):'')+seasonTickets45(b)+row('Spelerslonen nog te betalen',-b.remaining11,true)+row('Bondslicentie',-b.licence)+row('Exploitatie',-b.operations+(b.planned37||0))+row('Na oplevering',-b.planned37)+row('Onderhoud',-b.maintenance)+row('Roodstandsrente',-b.interest)+row('Restant sponsoring min personeel',b.commercial)+row('Aflossing en leenrente',b.financing)+row('Termijnen',b.instalments)+row('Verplichte overnames na aanbetaling',-b.purchases)+(b.proceeds?row('Uit depot bij overstap',b.proceeds):'')+row('Verwacht saldo aan het eind van het seizoen',b.closing,true)+
+  sheet('Begroting bij huidige selectie',row('Clubkas nu',t.cash,true)+row('Vaste inkomsten die je nog krijgt',b.income-(b.fixed11||0),true)+row('Premie eindstand',b.merit)+(b.bonuses45?row('Verdiende premies voor spelers en trainer',-b.bonuses45):'')+seasonTickets45(b)+row('Spelerslonen nog te betalen',-b.remaining11,true)+row('Bondslicentie',-b.licence)+row('Exploitatie',-b.operations+(b.planned37||0))+row('Na oplevering',-b.planned37)+row('Onderhoud',-b.maintenance)+row('Roodstandsrente',-b.interest)+row('Restant sponsoring min personeel',b.commercial)+row('Aflossing en leenrente',b.financing)+row('Termijnen',b.instalments)+row('Verplichte overnames na aanbetaling',-b.purchases)+transferRows49(b)+row('Verwacht saldo aan het eind van het seizoen',b.closing,true)+
    '<p>Inclusief loonverdeling bij huur. De exploitatie hangt af van competitieniveau, capaciteit en selectieomvang. De eindstand telt mee zodra de ranglijst vaststaat. Nieuwe premies, transfers en een eventuele divisiewissel kunnen de raming veranderen.</p>')+
   sheet('Ontvangsten en uitgaven · S'+w.year,(t.opening!=null?row('Saldo aan het begin van het seizoen',t.opening,true):'')+movements(live)+row('Clubkas nu',t.cash,true))+
   europe(live)+(t.ledger&&!t.ledger.preEntry11?sheet('Afgelopen boekjaar',report(t.ledger)):'')+
@@ -559,12 +876,16 @@ function accounts(w,t){
 function financesOf(w,team){
  const money=h=>h.clubs?.[team.id]?.money??h.unrankedMoney22?.[team.id];
  const years=w.history.filter(money);
- return '<div class="metrics">'+metric('Clubkas',cash(team.cash))+metric('Spelreputatie',Math.round(team.prestige))+'</div>'+accounts(w,team)+
+ const internal=w.custom||modWorldDeals.controls42(w,team);
+ const detail=internal?accounts(w,team):'<p>De clubkas en afgesloten jaarcijfers zijn openbaar. De lopende begroting en verplichtingen zie je alleen bij je eigen club.</p>'+modUiShared.btn('toezicht11:club:'+esc(team.id),'Openbaar clubrapport');
+ const last=years[0],result=last&&modUiLicensing.profit44(last,team);
+ return '<div class="metrics">'+metric('Clubkas',Number.isFinite(team.cash)?cash(team.cash):'–')+
+  (result!=null?metric('Jaarresultaat S'+last.year,modUiShared.changeCash49(result)):'')+'</div>'+detail+
   (years.length?'<h3>Club door de jaren</h3>'+years.map(h=>{
    const [balance,wages,eu,income,fees,rescue,investment]=money(h);
    const result=modUiLicensing.profit44(h,team);
    const note=h.clubs?.[team.id]?.money?'':' · geen inschrijving';
-   return sheet('Seizoen '+h.year+note+' · '+cash(balance),(result!=null?row('Jaarresultaat',result,true):'')+row('Lonen',-wages,true)+row('Europees voetbal',eu,true)+row('Verkoop en verhuur',income)+row('Aankoop en huur',-fees)+row('Sanering',rescue)+row('Investeerder',investment));
+   return sheet('Seizoen '+h.year+note+' · '+cash(balance),(result!=null?changeRow49('Jaarresultaat',result,true):'')+row('Lonen',-wages,true)+row('Europees voetbal',eu,true)+row('Verkoop en verhuur',income)+row('Aankoop en huur',-fees)+row('Sanering',rescue)+row(historicFunding346(w,h,team.id,investment),investment));
   }).join(''):'');
 }
 
@@ -604,5 +925,5 @@ function worldAccounts(w){
   '<p>Kies een land en daarna een club voor de begroting en de licentiestatus.</p>'+league);
 }
 
-return {seasonTickets45,payText44,bindCash42,confirm42,commitment42,paymentCalendar43,licenceHistory11,debtCard10,previewLoan10,business9,applyBusiness9,accounts,financesOf,worldAccounts,row,movements,report};
+return {transferCash346,historicFunding346,transferReceipts49,instalments49,billLine49,bankLine49,bankPayment49,billNames49,paymentDate49,transferRows49,available49,payrollForecast49,months49,current49,cashRows49,yearRows49,balance49,ticketRisk49,seasonTickets45,payText44,bindCash42,confirm42,commitment42,paymentCalendar43,licenceHistory11,debtCard10,previewLoan10,business9,applyBusiness9,accounts,financesOf,worldAccounts,row,movements,report};
 })();

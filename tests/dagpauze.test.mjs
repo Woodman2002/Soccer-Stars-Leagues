@@ -1,7 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {engine} from './bundle.mjs';
-const {world_career:C,world_simulation_jobs:J,world_prices:P,world_recruitment:R,core_random:rng}=await engine();
+import {voorKasduur49} from './startkas49.mjs';
+const {world_deals:D,world_career:C,world_finance:F,world_simulation_jobs:J,world_prices:P,world_loans:L,world_recruitment:R,core_random:rng}=await engine();
 
 function small(){
  const w=C.createWorld('c0',123,['c0','c1','c2','c3']);
@@ -125,10 +126,22 @@ test('Eenzelfde bod gebruikt de laatste waardering. De volgende offerte leest de
  R.withFixtureIndex(w,()=>assert.ok(R.fixtures14(w,t).includes(newGame)));
 });
 
-test('Promotieprognose wordt per koper hergebruikt binnen één zoekronde. Betaalvormen blijven afzonderlijke afwegingen',()=>{
- const w=C.createWorld(null,23901);
+function promotionSearch(w){
  const visits=new Map(),sample=new Set();
- const view=P.promotionView42,evaluate=P.acceptance28;
+ const view=P.promotionView42,evaluate=P.acceptance28,tenant=L.tenant42;
+ const rentals=new Set();
+ L.tenant42=(...args)=>{
+  const result=tenant(...args);
+  const [world,buyer,,,terms]=args;
+  if(terms.purchase42?.trigger==='promotion'&&result.purchase49){
+   rentals.add(buyer.id);
+   assert.equal(result.purchase49.chance,view(world,buyer));
+   // An independent valuation with an uncached sporting condition
+   // must make the same financial assessment, including any gap.
+   assert.deepEqual(result,tenant(...args.slice(0,6),()=>view(world,buyer)));
+  }
+  return result;
+ };
  P.promotionView42=(world,buyer)=>{
   visits.set(buyer.id,1+(visits.get(buyer.id)||0));
   return view(world,buyer);
@@ -150,5 +163,44 @@ test('Promotieprognose wordt per koper hergebruikt binnen één zoekronde. Betaa
   assert.ok(sample.size>1&&quotes>sample.size);
   assert.ok([...visits.values()].every(n=>n===1));
   assert.ok([...sample].every(id=>visits.has(id)));
- }finally{P.acceptance28=evaluate;P.promotionView42=view}
+  return {buyers:sample.size,quotes,leases:rentals.size,both:[...rentals].filter(id=>sample.has(id))};
+ }finally{P.acceptance28=evaluate;P.promotionView42=view;L.tenant42=tenant}
+}
+test('Promotieprognose wordt per koper hergebruikt binnen één zoekronde. Betaalvormen blijven afzonderlijke afwegingen',()=>{
+ // Run both unrestricted openings. The club may now discuss a known
+ // player who was never advertised, using one of its existing contacts.
+ const first=promotionSearch(voorKasduur49(C,F));
+ const second=promotionSearch(voorKasduur49(C,F,null,717));
+ // Keep the earlier, narrower set of leads as an independent test case.
+ // No quote, promotion probability, fee or strategy is supplied. This
+ // fixture must still reach a loan and a purchase for the same buyer.
+ const original=D.loanSearch42;
+ let removed=0;
+ D.loanSearch42=(...args)=>{
+  const search=original(...args),shortlist=search.shortlist;
+  const listed=new Set(search.offers.map(x=>x.p.id));
+  search.shortlist=(buyer,depth,need,orders,promotion)=>{
+   const seen=orders.seen;
+   try{
+    orders.seen=new Set([...seen].filter(id=>listed.has(id)));
+    removed+=seen.size-orders.seen.size;
+    return shortlist(buyer,depth,need,orders,promotion);
+   }finally{orders.seen=seen}
+  };
+  return search;
+ };
+ try{
+  const overlap=promotionSearch(voorKasduur49(C,F,null,717));
+  assert.ok(removed>0);
+  assert.ok(overlap.both.length>0,'Een koper vergelijkt kopen met huur onder een promotievoorwaarde.');
+  assert.ok(overlap.both.includes('c125'),'Oviedo bespreekt beide betalingsvormen met de eerdere contactlijst.');
+  console.log('Eerdere openingsbudgetten',first,second,overlap);
+ }finally{D.loanSearch42=original}
+});
+test('Nieuwe kassen en twee vrije markten. Iedere promotieprognose blijft aan de eigen koper gebonden',()=>{
+ const results=[23901,44110].map(seed=>promotionSearch(C.createWorld(null,seed)));
+ console.log('Huidige opening',results);
+ // A new crop of free agents need not lead to a conditional rental.
+ // The same freshness and per-buyer check applies to every actual quote.
+ for(const market of results)assert.ok(market.buyers>1&&market.quotes>market.buyers);
 });

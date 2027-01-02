@@ -11,7 +11,7 @@ function cycle12(w,p){
 const {ability12,estimate12}=modCorePlayers;
 function environment12(t){
  if(!t)return 0;
- const coach=staff20(t),facility=modWorldFacilities.effective(t,'training')/10;
+ const coach=t.lesson49?.id===t.boss20?.id&&t.lesson49||staff20(t),facility=modWorldFacilities.effective(t,'training')/10;
  // Use the skills for this task. A coach's overall rating already
  // includes the same youth and interpersonal skills.
  return bound20(.42*facility+.4*coach.youth/100+.18*coach.social/100)
@@ -26,12 +26,26 @@ function trainingDay42(w,p,coaching,access){
  // [days observed, fit days, access, instruction]. No daily log in saves.
  const a=c.work42??=[0,0,0,0];
  a[0]++;
+ // A session displaces at most one ordinary day for this skill.
+ // Settle against the actual access today, after transfers and call-ups.
+ // Academy loads can be fractional. Their training dose and the number
+ // of ordinary days they displaced are intentionally separate.
+ let displaced;
+ if(c.focus49){
+  const [day,j,dose]=c.focus49;
+  delete c.focus49;
+  if(day===w.day){
+   const rows=c.replaced49??=[];
+   displaced=rows.find(x=>x[0]===j);
+   if(!displaced){displaced=[j,0,0,0];rows.push(displaced)}
+   displaced[1]+=dose;
+  }
+ }
  if(p.injuredUntil>w.day)return;
  a[1]++;
- const back=w.nationalCamp?.released42;
- if(c.lastCapDay42===w.day||modWorldInternationalDuty.awayOnDuty(w,p)||
-    back?.day===w.day&&back.ids.includes(p.id))return;
+ if(modWorldTraining.health21.onDuty49(w,p))return;
  a[2]+=access;a[3]+=access*coaching;
+ if(displaced){displaced[2]+=access;displaced[3]+=access*coaching}
  return c;
 }
 // Estimated club activity abroad is never a recorded appearance, a paid
@@ -73,16 +87,29 @@ function instructionDay42(w){
 const learningRate42=a=>.10+.65*a+(1.52*a)**4;
 const room42=(p,key)=>Math.sqrt(Math.max(0,1-(p[key]/99)**2));
 const gain42=(amount,r)=>Math.floor(amount+r());
-function practice12(w,t,p,key,sessions=1){
+function sessionGain49(p,key,sessions,prior,instruction,aptitude,work){
+ const retention=learningRate42(aptitude)*(.32+.67*instruction+.36*work);
+ const effective=Math.log1p(sessions/(7+prior))*7;
+ return effective*retention*room42(p,key)/7;
+}
+// Neutral illustration at current strength, before stochastic rounding.
+// Never read the player's hidden aptitude, motivation or actual draw.
+function practiceForecast49(w,t,p,key,sessions){
+ const j=areas12.indexOf(key);
+ if(j<0||!t.roster.includes(p)||!Number.isInteger(sessions)||sessions<0||sessions>7)return;
+ const prior=p.growth12?.year===w.year?p.growth12.extra[j]:0;
+ return Math.min(99-p[key],sessionGain49(p,key,sessions,prior,environment12(t),.5,.5));
+}
+function practice12(w,t,p,key,sessions=1,deferred=false){
  const j=areas12.indexOf(key);
  if(j<0||!Number.isFinite(sessions)||sessions<=0)return 0;
+ if(!deferred&&w.practice49)modWorldCoachRecord.study49.session(w,t,p,sessions);
  const cycle=cycle12(w,p),prior=cycle.extra[j];
  cycle.extra[j]+=sessions;
+ if(!deferred&&w.day>0&&cycle.day42!==w.day)cycle.focus49=[w.day,j,sessions];
  const r=modCoreRandom.random(modCoreRandom.hash([w.seed,w.year,p.id,key,prior,'oefenen'].join('/')));
  const q=persona20(p),instruction=t?.intake14?.players.includes(p)?talent29.staff(t).education:environment12(t);
- const retention=learningRate42(ability12(p,key))*(.32+.67*instruction+.36*q.pro);
- const effective=Math.log1p(sessions/(7+prior))*7;
- const gain=gain42(effective*retention*room42(p,key)/7,r);
+ const gain=gain42(sessionGain49(p,key,sessions,prior,instruction,ability12(p,key),q.pro),r);
  const old=p[key];p[key]=Math.min(99,old+gain);
  p.profile=modCorePlayers.shape24(p);p.potential=estimate12(p,t);return p[key]-old
 }
@@ -137,7 +164,8 @@ function context12(w,t,p){
  const available=bound20((work+legacy*access)/span);
  const instruction=(hours+legacy*access*staff)/Math.max(1,work+legacy*access);
  const guide=p.rel21?.mentor&&t?.roster.find(a=>a.id===p.rel21.mentor);
- const mentorship=guide&&guide.mood17?.state<2?Math.min(1,(p.rel21.learning||0)/12)*relations21.leadership(guide):0;
+ const mentorship=c.mentor49?c.mentor49[1]/Math.max(12,c.mentor49[0]):
+  guide&&guide.mood17?.state<2?Math.min(1,(p.rel21.learning||0)/12)*relations21.leadership(guide):0;
  const settlement=bound20((p.rel21?.settled??75)/100);
  const practice=available*(.22+.58*instruction+.32*q.pro+.21*mentorship)*(.8+.2*settlement);
  // Long inactivity is distinct from a temporary rhythm dip, injury or
@@ -145,9 +173,10 @@ function context12(w,t,p){
  const last=p.development?.at(-1);
  const idle=last&&last.year===w.year-1&&p.age>21?
   Math.exp(-(games+(last.minutes||0)+(last.intl||0)+(last.outside42||0))/240)*(1-days/span)*bound20(1-(last.lost42||0)/span):0;
- return {l,c,q,practice,days,minutes,mentorship,prior,games,opposition,measured,idle}
+ return {l,c,q,practice,days,minutes,mentorship,prior,games,opposition,measured,idle,
+  settlement,span,available,instruction,work:work+legacy*access}
 }
-function grow20(w,t,p,key,r,ctx=context12(w,t,p)){
+function grow20(w,t,p,key,r,ctx=context12(w,t,p),trace){
  const {l,q,practice,prior,games,opposition,idle,c}=ctx;
  const technical=key==='aim',physical=key==='stamina'||key==='power',weight=key==='mass';
  const age=Math.max(0,p.age-15),aptitude=ability12(p,key),j=areas12.indexOf(key);
@@ -157,7 +186,15 @@ function grow20(w,t,p,key,r,ctx=context12(w,t,p)){
  // A successful session replaces that day's routine for this skill only.
  // It was already credited directly, so it cannot earn a second gain
  // through the match component.
- const drills=practice*Math.max(0,1-(c.extra[j]||0)/end16(w));
+ const replacement=c.replaced49?.find(x=>x[0]===j);
+ // Old saves only know a number of earlier sessions. Keep that estimate
+ // for the unknown part only. Today's measured instruction is removable
+ // even when a player spent the rest of the year at a different club.
+ const legacy=Math.max(0,(c.extra[j]||0)-(replacement?.[1]||0));
+ const displaced=replacement?
+  ((.22+.32*q.pro+.21*ctx.mentorship)*replacement[2]+.58*replacement[3]*Math.min(1,ctx.work))*
+   (.8+.2*ctx.settlement)/ctx.span:0;
+ const drills=Math.max(0,practice*(1-legacy/ctx.span)-displaced);
  const prepared=-Math.expm1(-1.6*practice);
  // Prior encounters overlap less when the actual task changes. Repeated
  // exposure builds familiarity sublinearly, not a growing minute debt.
@@ -180,13 +217,17 @@ function grow20(w,t,p,key,r,ctx=context12(w,t,p)){
  const trauma=(p.med12?.injuries||[]).reduce((s,x)=>s+(x.year===w.year&&x.days>=20?Math.log1p((x.days-19)/90):0),0);
  const loss=wear+rust+trauma*(1-q.resilience)*(physical?.9:.15);
  const gained=gain42(gain,r),lost=r()<-Math.expm1(-loss)?1+Math.floor(r()*3):0;
+ // Optional test observer. No extra random draw, save field or UI access.
+ if(trace)trace({key,aptitude,learning,prior,games,challenge,familiar,experience,match,prepared,
+  practice,available:ctx.available,instruction:ctx.instruction,mentorship:ctx.mentorship,
+  displaced,legacy,drills,application,effort,gain,wear,rust,trauma,loss,gained,lost});
  return bound20(p[key]+gained-lost,1,99)
 }
-function develop12(w,t,p){
+function develop12(w,t,p,trace){
  if(p.development?.at(-1)?.year===w.year)return p.development.at(-1);
  const ctx=context12(w,t,p),{l,c,minutes,days,mentorship}=ctx;
  const before=Math.round(avg20(c.base));
- const attrs=areas12.map(key=>grow20(w,t,p,key,modCoreRandom.random(modCoreRandom.hash([w.seed,w.year,p.id,key,'ontwikkeling'].join('/'))),ctx));
+ const attrs=areas12.map(key=>grow20(w,t,p,key,modCoreRandom.random(modCoreRandom.hash([w.seed,w.year,p.id,key,'ontwikkeling'].join('/'))),ctx,trace));
  areas12.forEach((key,i)=>p[key]=attrs[i]);p.profile=modCorePlayers.shape24(p);
  const after=overall(p),delta=attrs.map((a,i)=>a-c.base[i]),reasons=[];
  if(ctx.opposition){
@@ -202,7 +243,11 @@ function develop12(w,t,p){
  if(minutes+c.intl>=900)reasons.push('Veel wedstrijdminuten');
  if(ctx.games<240)reasons.push('Weinig wedstrijdritme');
  if(days)reasons.push(days+' dagen uit de roulatie');
- if(mentorship)reasons.push('Begeleiding door '+t.roster.find(a=>a.id===p.rel21.mentor).name);
+ if(mentorship){
+  const guide=c.mentor49?c.mentor49[2]:p.rel21?.mentor;
+  const name=guide&&t?.roster.find(a=>a.id===guide)?.name;
+  reasons.push(name?'Begeleiding door '+name:'Begeleiding door een mentor');
+ }
  if(c.extra.some(n=>n>0))reasons.push('Extra training');
  if((delta[0]<0||delta[3]<0)&&p.age>30)reasons.push('Fysieke terugval');
  const row={year:w.year,before,after,starts:p.starts||0,club:t?.id||'',minutes,intl:c.intl,attrs,delta,reasons};
@@ -212,7 +257,7 @@ function develop12(w,t,p){
  (p.development??=[]).push(row);
  p.potential=estimate12(p,t);
  l.peak=Math.max(l.peak||0,after);
- if(controls42(w,t)&&before!==after)modWorldMarket.note(w,p.name+' · seizoensontwikkeling '+before+' → '+after);
+ if(controls42(w,t)&&before!==after)modWorldMarket.note(w,p.name+' · seizoensontwikkeling '+before+' → '+after,t.id);
  // Carryover from an injury is accounted for in summer(), after this step.
  l.lost=0;l.form=(l.form||0)*.38;
  if(p.rel21?.learning)p.rel21.learning=Math.round(p.rel21.learning*.4);

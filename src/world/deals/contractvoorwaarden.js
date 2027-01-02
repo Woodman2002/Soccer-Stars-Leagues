@@ -15,11 +15,11 @@ function clauseReference42(p,q){
 const acquisition45=kind=>['Transfervrij','Aankoop','Verkoop','Transfer','Concurrerend bod','Koopoptie'].includes(kind);
 function clauseAmounts42(w,t,p,q,guaranteed=0,signing){
  const u=persona20(p),board=t.board20||{};
- const years=q?.years??Math.max(1,p.contract||1);
+ const weeks=payWeeks49(q??{years:p.contract});
  const work=q?.access42??target17[q?.role??p.mood17?.role]??.5;
  const {wageOffer,fee}=clauseReference42(p,q);
  const annual=52*wageOffer;
- const commitment=annual*years+(signing??fee);
+ const commitment=wageOffer*weeks+(signing??fee);
  const career=Math.log1p(Math.max(0,32-p.age));
  const continuity=work*((board.ambition??.5)+(board.negotiation??.5));
  const future=career*(board.youth??.5)*(.5+work);
@@ -52,7 +52,7 @@ function promotionOffer42(t,p){
  const investment=(board.youth??.5)*Math.tanh((29-p.age)/7);
  return Math.max(1,Math.round(52*payroll/Math.max(1,pros.length)*ambition*(1+investment)/(1+(board.finance??.5))));
 }
-function options20(w,t,p,flags={},bases=modWorldPlayerDialogue.amounts(p),q,guaranteed=0){
+function options20(w,t,p,flags={},bases=modWorldPlayerDialogue.amounts(wage(p)),q,guaranteed=0){
  const x={appearance:0,promotion:0,adjust:!!flags.adjust,release:!!flags.release,extend:!!flags.extend,buyout:0,split:!!flags.split,
   extra:flags.extra===true?promotionOffer42(t,p):flags.extra||0};
  const buyout=flags.releasePrice28??(flags.buyout===true?null:flags.buyout);
@@ -68,11 +68,13 @@ function options20(w,t,p,flags={},bases=modWorldPlayerDialogue.amounts(p),q,guar
  if(flags.sign28!=null)x.sign28=flags.sign28;
  if(x.buyout)x.releasePrice28=x.buyout;
  if(flags.step42!=null)x.step42=flags.step42;
+ if(flags.pact49)x.pact49=flags.pact49;
  return x
 }
 function negotiate20(w,t,p,q,flags,guaranteed=0){
  if(!q||!flags)return q;
- const bases=modWorldPlayerDialogue.amounts(p);
+ if(Object.hasOwn(flags,'pact49')&&!modWorldPlayerDialogue.pactChoices49(w,t,p).includes(flags.pact49))return null;
+ const bases=modWorldPlayerDialogue.amounts(q.weekly);
  const money=n=>Number.isSafeInteger(n)&&n>0&&Number.isSafeInteger(n*1000);
  // A checked box requests a suggestion. The desk also reuses already
  // negotiated numeric options as input, with zero meaning not selected.
@@ -98,26 +100,28 @@ function negotiate20(w,t,p,q,flags,guaranteed=0){
     flags.buyout&&!money(x.buyout)||x.release&&!money(x.dropPrice42)||x.extra&&!money(x.extra))return null;
  for(const key of Object.keys(bases)){
   const amount=flags[key];
-  if(amount!=null&&typeof amount!=='boolean'&&(!Number.isSafeInteger(amount)||amount<0||!Number.isSafeInteger(amount*1000)))return null;
+  if(amount!=null&&typeof amount!=='boolean'&&!modWorldPlayerDialogue.premium49(amount))return null;
  }
  const quote=package42(t,p,{...q,options20:x,fee});
  const unilaterallyRetained=x.extend?(.04+.045*u.ambition)*(1-u.security*.45):0;
  // Compare affordability against actual guaranteed pay. A more expensive
  // relegation right adds nothing if a cheaper general exit already exists.
  const original=clauseReference42(p,q);
- const fixed=52*q.years*original.wageOffer+(flags.sign28??original.fee);
+ const weeks=payWeeks49(q),signing=weeklySigning49(q.fee,weeks);
+ const fixed=weeks*original.wageOffer+(flags.sign28??original.fee);
  const option=amount=>amount?fixed/(fixed+amount):0;
  const general=option(x.buyout),drop=option(x.dropPrice42);
  const mobility=.09*u.ambition*general+.032*u.risk*Math.max(0,drop-general);
  const divisionRisk=x.adjust?.12*(.5-.4*Math.tanh((q.stage42??0)/10))*u.security:0;
  const leverage=1+unilaterallyRetained+divisionRisk-mobility;
- const reference42=(q.reference42??q.weekly+q.fee/(52*q.years))*leverage;
+ const reference42=(q.reference42??q.weekly+signing)*leverage;
  const certainty=quote.guarantee*(.88+.12*u.money);
  // Speculative rewards have diminishing utility and never replace all fixed pay.
  const offset=certainty+quote.bonus/(1+quote.bonus/Math.max(.001,q.weekly*(.12+.35*u.risk)));
- const weekly=euros17(Math.max(reference42-offset,q.weekly/(1+u.money+u.risk)));
- const minimum=euros17(Math.max((q.minimum+q.fee/(52*q.years))*leverage-offset,q.minimum/(1+u.money+u.risk)));
- return {...q,fee,options20:x,weekly:Math.max(minimum,weekly),minimum,reference42,
+ const requested=Math.max(reference42-offset,q.weekly/(1+u.money+u.risk));
+ const minimum=euros17(Math.max((q.minimum+signing)*leverage-offset,q.minimum/(1+u.money+u.risk)));
+ const weekly=modCorePlayers.weeklyOffer49(requested,minimum);
+ return {...q,fee,options20:x,weekly,minimum,reference42,
   ...(q.comparisonReference42!=null?{comparisonReference42:q.comparisonReference42*leverage}:{})};
 }
 function spread20(w,buyer,seller,p,bid,x){
@@ -133,12 +137,16 @@ function due20(w,t){return (w.globe20?.bills||[]).reduce((s,x)=>s+(x.to===t.id&&
 function employer42(w,id){
  return w.teams[id]||modWorldAbroad.employer42(w,id)
 }
+// Shared with archive headlines. Only use the rating at the time of sale.
+const majorDeal346=(fee,rating)=>rating>84||fee>9000;
 function move20(w,p,from,to,fee,type,loan){
+ modWorldListings.close49(w,p);
  const g=w.globe20;if(!g)return;
  const source=employer42(w,from),t=employer42(w,to),a=g.activity;
  modWorldPrices.moved28(w,p,source,t,fee,loan);
  log20(w,p,type,to,fee,from);
  const tx=[w.year,w.day,p.id,p.name,from,to,fee,type,overall(p)];
+ if(w.minute346!=null)tx.push(w.minute346);
  (g.transfers??=[]).unshift(tx);
  if(!loan&&source&&fee){
   const price=modCorePlayers.value(p);a.fees=(a.fees||0)+fee;a.paidValue=(a.paidValue||0)+price;
@@ -147,9 +155,17 @@ function move20(w,p,from,to,fee,type,loan){
  if(loan)a.loans++;else if(!source)a.free++;else a.paid++;
  if(!loan&&source){
   best20(w,'Duurste transfer',p,fee,t);
-  if(p.icon20===from&&!source.outside42){source.support20=Math.max(2,source.support20-7);rival20(w,from,to,2)}
-  if(p.icon20===to&&!t.outside42)t.support20=Math.min(98,t.support20+8);
+  if(p.icon20===from&&!source.outside42){
+   support49(w,source,Math.max(0,source.support20-7),'icon',p.name,to);
+   rival20(w,from,to,2)
+  }else if(!source.outside42&&fee>0&&p.school29?.[0]===from&&p.school29[4]===from&&p.school29[5]){
+   // Only the selling club's own graduate with a senior appearance.
+   // An established icon is already counted above. Loans are excluded.
+   const loss=1+2*(source.culture20?.youth??.5);
+   support49(w,source,Math.max(0,source.support20-loss),'academy',p.name,to);
+  }
+  if(p.icon20===to&&!t.outside42)support49(w,t,Math.min(100,t.support20+8),'return',p.name,from);
   if(fee>=modCorePlayers.valueFrom(source.prestige)*1.6)rival20(w,from,to,1)
  }
- if(t&&(p.icon20===to||p.icon20===from||overall(p)>84||fee>9000))news20(w,'Transfers',p.name+(p.icon20===to?' keert terug bij ':' naar ')+t.name+' · '+(fee?modWorldMarket.cash(fee):loan?'zonder huursom':'transfervrij'),t.id,p.id)
+ if(t&&(p.icon20===to||p.icon20===from||majorDeal346(fee,tx[8])))news20(w,'Transfers',p.name+(p.icon20===to?' keert terug bij ':' naar ')+t.name+' · '+(fee?modWorldMarket.cash(fee):loan?'zonder huursom':'transfervrij'),t.id,p.id)
 }

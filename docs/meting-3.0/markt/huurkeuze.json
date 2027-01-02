@@ -1,0 +1,105 @@
+{
+  "input": "6d2ffbe33dc1d09505796cc74a37987f1f7e51c14773f9845801dc4407248475",
+  "build": "c4a2533854ea92d48b4a0ee88bfb9ef28da30430ea109f2ffba85cd93752f712",
+  "decisions": [
+    {
+      "key": "Weber",
+      "withLoan": false,
+      "id": "pqpysla-8",
+      "name": "Marco Weber",
+      "origin": "VfB Stuttgart",
+      "price": 1819,
+      "weekly": 8.375,
+      "fee": 19,
+      "plan": "Er dreigt een tekort bij de jaarafrekening.",
+      "placed": true,
+      "signed": false,
+      "archive": "Er dreigt een tekort bij de jaarafrekening.",
+      "news": [
+        "Contract afgewezen · Marco Weber · Er dreigt een tekort bij de jaarafrekening.",
+        "Bod uitgebracht op Marco Weber"
+      ]
+    },
+    {
+      "key": "Onuoha",
+      "withLoan": false,
+      "id": "p2jj4qh-4",
+      "name": "Victor Onuoha",
+      "origin": "Derby County",
+      "price": 773,
+      "weekly": 1.955,
+      "fee": 5,
+      "plan": "gedekt",
+      "placed": true,
+      "signed": true,
+      "news": [
+        "Victor Onuoha tekent voor 3 seizoenen.",
+        "Bod uitgebracht op Victor Onuoha"
+      ]
+    },
+    {
+      "key": "Carvalho",
+      "withLoan": false,
+      "id": "plcu13d-4",
+      "name": "Douglas Carvalho",
+      "age": 18,
+      "level": 73,
+      "price": 0,
+      "years": 2,
+      "weekly": 5.95,
+      "fee": 13,
+      "reason": "",
+      "registered": true
+    },
+    {
+      "key": "Weber",
+      "withLoan": true,
+      "id": "pqpysla-8",
+      "name": "Marco Weber",
+      "origin": "VfB Stuttgart",
+      "price": 1819,
+      "weekly": 8.376,
+      "fee": 19,
+      "plan": "Er dreigt een tekort bij de jaarafrekening.",
+      "placed": true,
+      "signed": false,
+      "archive": "Er dreigt een tekort bij de jaarafrekening.",
+      "news": [
+        "Contract afgewezen · Marco Weber · Er dreigt een tekort bij de jaarafrekening.",
+        "Bod uitgebracht op Marco Weber"
+      ]
+    },
+    {
+      "key": "Onuoha",
+      "withLoan": true,
+      "id": "p2jj4qh-4",
+      "name": "Victor Onuoha",
+      "origin": "Derby County",
+      "price": 773,
+      "weekly": 1.955,
+      "fee": 5,
+      "plan": "Er dreigt een tekort bij de jaarafrekening.",
+      "placed": true,
+      "signed": false,
+      "archive": "Er dreigt een tekort bij de jaarafrekening.",
+      "news": [
+        "Contract afgewezen · Victor Onuoha · Er dreigt een tekort bij de jaarafrekening.",
+        "Bod uitgebracht op Victor Onuoha"
+      ]
+    },
+    {
+      "key": "Carvalho",
+      "withLoan": true,
+      "id": "plcu13d-4",
+      "name": "Douglas Carvalho",
+      "age": 18,
+      "level": 73,
+      "price": 0,
+      "years": 2,
+      "weekly": 5.95,
+      "fee": 13,
+      "reason": "Er dreigt een tekort bij de jaarafrekening.",
+      "registered": false
+    }
+  ]
+}

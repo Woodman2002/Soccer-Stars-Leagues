@@ -10,7 +10,7 @@ import {engine} from '../tests/bundle.mjs';
 const dir=process.argv[2]||'dist/sim-23901-20',out=process.argv[3]||'../Onderzoek-2.43/data';
 mkdirSync(out,{recursive:true});
 const {world_career:C,world_finance:F,world_licence:V}=await engine();
-const check=createHash('sha256').update(readFileSync('dist/site/world/game-worker.js')).digest('hex');
+const check=createHash('sha256').update(readFileSync((process.env.SSL_SITE||'dist/site')+'/world/game-worker.js')).digest('hex');
 const rows=[],byYear=[];
 for(let n=0;n<=10;n++){
  const file=dir+'/after-'+n+'.v8';

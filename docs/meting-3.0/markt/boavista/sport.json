@@ -1,0 +1,211 @@
+{
+  "seed": 23901,
+  "build": "d4ede470668f3ab5aa01de540b22fe5dcb7bcd2855ff663a388a206de0d6de79",
+  "round": "61dcb3302d77487f1e97fe138dcae2228ea26b344b904dfe1c08e8e382d9759c",
+  "checks": [
+    {
+      "file": "before-1-19.v8.gz",
+      "source": "0e71215d4a71f49e8036bf888e3089426330b97db8777a9f429bc83f5b39d8aa"
+    },
+    {
+      "file": "before-1-27.v8.gz",
+      "source": "8fc48126a8af2daa19fc5be109d0fb2b642e78d7d25443a94ad773978486fce7"
+    },
+    {
+      "file": "before-1-172-close.v8.gz",
+      "source": "97beae72447bd76b86a6aa58c3403d43d4ec0689bcee90a9f3797bbf1b358511"
+    },
+    {
+      "file": "after-1.v8",
+      "source": "9ba190e8ae105125f1d2c4ceb5ccfc4ed25a738111cabbea43d746114f8e126e"
+    }
+  ],
+  "placement": {
+    "place": 2,
+    "from": 5,
+    "sport": 4,
+    "final": 4,
+    "winner": true,
+    "opponent": "Oliveirense",
+    "licence": "watch",
+    "vacancy": null
+  },
+  "details": [
+    {
+      "player": "p1yqah1u-8",
+      "name": "Thomas Mulder",
+      "from": "FC Emmen",
+      "day": 26,
+      "fee": 106000,
+      "age": 32,
+      "years": 1,
+      "weekly": 522,
+      "role": 6,
+      "games": 3,
+      "minutes": 270,
+      "goals": 0,
+      "events": [
+        [
+          1,
+          26,
+          "Contract",
+          "c271",
+          0.522,
+          "Sleutelspeler · 1 jr"
+        ],
+        [
+          1,
+          26,
+          "Transfer",
+          "c271",
+          106,
+          "c25"
+        ]
+      ],
+      "next": false
+    },
+    {
+      "player": "p1pkbnk-7",
+      "name": "Harry Evans",
+      "from": "Derby County",
+      "day": 24,
+      "fee": 344000,
+      "age": 32,
+      "years": 1,
+      "weekly": 1507,
+      "role": 7,
+      "games": 3,
+      "minutes": 270,
+      "goals": 1,
+      "events": [
+        [
+          1,
+          24,
+          "Contract",
+          "c271",
+          1.507,
+          "Sterspeler · 1 jr"
+        ],
+        [
+          1,
+          24,
+          "Transfer",
+          "c271",
+          344,
+          "c64"
+        ],
+        [
+          1,
+          91,
+          "Voorcontract",
+          "c25",
+          1.453,
+          "Vanaf seizoen 2"
+        ]
+      ],
+      "next": false
+    },
+    {
+      "player": "p1je0wyb-5",
+      "name": "Danilo Pereira",
+      "from": "Tondela",
+      "day": 22,
+      "fee": 245000,
+      "age": 30,
+      "years": 2,
+      "weekly": 1524,
+      "role": 7,
+      "games": 3,
+      "minutes": 270,
+      "goals": 1,
+      "events": [
+        [
+          1,
+          22,
+          "Contract",
+          "c271",
+          1.524,
+          "Sterspeler · 2 jr"
+        ],
+        [
+          1,
+          22,
+          "Transfer",
+          "c271",
+          245,
+          "c252"
+        ],
+        [
+          1,
+          45,
+          "Blessure",
+          "c271",
+          1,
+          ""
+        ]
+      ],
+      "next": true
+    }
+  ],
+  "matches": [
+    {
+      "day": 18,
+      "home": "Boavista",
+      "away": "Académica",
+      "type": "cup",
+      "score": [
+        0,
+        2
+      ],
+      "result": "Académica gaat door naar de volgende ronde",
+      "known": false,
+      "winner": "Académica",
+      "own": 0,
+      "other": 2
+    },
+    {
+      "day": 153,
+      "home": "Amarante",
+      "away": "Boavista",
+      "type": "wait",
+      "score": [
+        1,
+        0
+      ],
+      "known": true,
+      "winner": "Amarante",
+      "own": 0,
+      "other": 1
+    },
+    {
+      "day": 157,
+      "home": "Boavista",
+      "away": "Amarante",
+      "type": "wait",
+      "score": [
+        0,
+        5
+      ],
+      "result": "Amarante wint het beslissende duel",
+      "known": true,
+      "winner": "Amarante",
+      "own": 0,
+      "other": 5
+    },
+    {
+      "day": 161,
+      "home": "Oliveirense",
+      "away": "Boavista",
+      "type": "playoff",
+      "score": [
+        1,
+        2
+      ],
+      "result": "Boavista promoveert",
+      "known": false,
+      "winner": "Boavista",
+      "own": 2,
+      "other": 1
+    }
+  ]
+}

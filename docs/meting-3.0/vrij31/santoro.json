@@ -1,0 +1,93 @@
+{
+  "waarnemingen": [
+    {
+      "closing": true,
+      "club": "c20",
+      "naam": "Domenico Santoro",
+      "division": 2,
+      "omvang": 8,
+      "achterstand": 119.649,
+      "loon": 15.848999999999998,
+      "factor": 3.2016106764785945,
+      "pressure": 1.7051952525261287,
+      "hard": false,
+      "cause": "Achterstallig spelersloon",
+      "career": 0.000004124019724105666,
+      "stage": 56.98500410712705,
+      "rise": 0,
+      "offers": 0,
+      "doubt": 0,
+      "belief": 0,
+      "attachment": 4.392272322816774,
+      "security": -0.5872856661580073,
+      "trust": 84,
+      "continental": false,
+      "payment": 6.870177785165172,
+      "project": 0,
+      "setbackGoal": 0,
+      "league": {
+        "step": 0,
+        "pressure": 0,
+        "preference": 0,
+        "hard": false,
+        "label": "",
+        "reason": ""
+      },
+      "europe": {
+        "preference": 0.0010209630471090597,
+        "pressure": 0.000004124019724105666,
+        "discount": 0,
+        "reason": "",
+        "label": "",
+        "hard": false,
+        "qualified": false
+      }
+    },
+    {
+      "closing": false,
+      "club": "c20",
+      "naam": "Domenico Santoro",
+      "division": 2,
+      "omvang": 5,
+      "achterstand": 119.649,
+      "loon": 10.063,
+      "factor": 3.2016106764785945,
+      "pressure": 3.01977900740315,
+      "hard": false,
+      "cause": "Achterstallig spelersloon",
+      "career": 0.0000039607796098184,
+      "stage": 57.158632184347816,
+      "rise": 0,
+      "offers": 0,
+      "doubt": 0,
+      "belief": 0,
+      "attachment": 4.392272322816774,
+      "security": -0.5872856661580073,
+      "trust": 84,
+      "continental": false,
+      "payment": 8.184761703282307,
+      "project": 0,
+      "setbackGoal": 0,
+      "league": {
+        "step": 0,
+        "pressure": 0,
+        "preference": 0,
+        "hard": false,
+        "label": "",
+        "reason": ""
+      },
+      "europe": {
+        "preference": 0.0010005527624791625,
+        "pressure": 0.0000039607796098184,
+        "discount": 0,
+        "reason": "",
+        "label": "",
+        "hard": false,
+        "qualified": false
+      }
+    }
+  ],
+  "afloop": "refusedRole",
+  "herhaling": "2cbc379ada3a54063552c4e31bb05abaac5ad35d2941863c7b6cac0f8203a53e",
+  "bewaard": "2cbc379ada3a54063552c4e31bb05abaac5ad35d2941863c7b6cac0f8203a53e"
+}

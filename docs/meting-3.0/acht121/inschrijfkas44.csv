@@ -1,0 +1,11 @@
+S;id;club;land;opening;feitelijk;scenario;dag;kas;uitkomst;rechten;verhuur;sponsor;recettes;gemeente;velduren;rechten_bruto;afgestaan;exploitatie;onderhoud;staf;speler_rest;diensten;loonsteun;licentie;eerder_open;verschil_deelname
+8;c14;Excelsior;Nederland;D2;Geen;entered;17;0;6047;710700;0;107880;102809;0;0;710700;0;52970;31826;12000;651054;0;0;0;248126;862219
+8;c14;Excelsior;Nederland;D2;Geen;absent;17;0;-856172;0;0;0;0;0;0;0;0;2800;31826;2000;651054;0;0;0;248126;862219
+8;c28;VVV-Venlo;Nederland;D3;Geen;entered;17;0;91923;319787;0;76560;113463;0;0;319787;0;40773;40923;6000;294362;0;0;0;28306;468914
+8;c28;VVV-Venlo;Nederland;D3;Geen;absent;17;0;-376991;0;0;0;0;0;0;0;0;3877;40923;2000;294362;0;0;0;28306;468914
+8;c61;Portsmouth;Engeland;D4;Geen;entered;17;0;468668;925057;0;164720;130435;0;0;925057;0;57052;120853;14000;429191;0;0;0;29750;1159960
+8;c61;Portsmouth;Engeland;D4;Geen;absent;17;0;-691292;0;0;0;0;0;0;0;0;2800;120853;7000;429191;0;0;0;29750;1159960
+8;c235;Deinze;België;D4;Geen;entered;17;-34792;-143287;117395;0;20880;50735;0;0;117395;0;28186;34520;2000;215998;0;0;0;87944;162624
+8;c235;Deinze;België;D4;Geen;absent;17;-34792;-305911;0;0;0;0;0;0;0;0;2800;34520;1000;215998;0;0;0;87944;162624
+8;c268;Mafra;Portugal;D4;D4;entered;17;3408;156752;311201;0;41760;44624;0;0;311201;0;21690;8127;5000;174981;0;0;0;0;375695
+8;c268;Mafra;Portugal;D4;D4;absent;17;3408;-218943;0;0;0;0;0;0;0;0;2800;8127;2000;174981;0;0;0;0;375695

@@ -1,0 +1,17 @@
+{"type":"open","old":1000,"oldFirst":1000,"forecast":1000,"actual":1,"half":1,"reference":1,"error":0,"count":4096,"hits":4096,"lower":2045,"upper":2051,"same":0}
+{"type":"schuin","old":0,"oldFirst":0,"forecast":0,"actual":0,"half":0.002441,"reference":0.001953,"error":-0.001953,"count":4096,"hits":8,"lower":2045,"upper":2051,"same":0}
+{"type":"voorbereiding","old":0,"oldFirst":0,"forecast":0,"actual":0,"half":0.000977,"reference":0.001221,"error":-0.001221,"count":4096,"hits":5,"lower":2045,"upper":2051,"same":0}
+{"type":"gedekt","old":1,"oldFirst":2,"forecast":0,"actual":0,"half":0,"reference":0,"error":0,"count":4096,"hits":0,"lower":2045,"upper":2051,"same":0}
+{"type":"eigen doel","old":0,"oldFirst":0,"forecast":0,"actual":0,"half":0,"reference":0,"error":0,"count":4096,"hits":0,"lower":2045,"upper":2051,"same":0}
+{"type":"blok","source":[892871,7,6],"old":10,"oldFirst":72,"forecast":0,"actual":0,"half":0,"reference":0,"error":0,"count":4096,"hits":0,"lower":2045,"upper":0,"same":2051}
+{"type":"oude misser","source":[892871,7,11],"old":999,"oldFirst":976,"forecast":650,"actual":0,"half":0.645996,"reference":0.645264,"error":0.004736,"count":4096,"hits":2643,"lower":2045,"upper":0,"same":2051}
+{"type":"paal","source":[892871,8,11],"old":1000,"oldFirst":999,"forecast":450,"actual":0,"half":0.418457,"reference":0.419434,"error":0.030566,"count":4096,"hits":1718,"lower":2045,"upper":0,"same":2051}
+{"type":"afbuiging","source":[892871,8,24],"old":1000,"oldFirst":998,"forecast":992,"actual":1,"half":0.993164,"reference":0.993164,"error":-0.001164,"count":4096,"hits":4068,"lower":2045,"upper":2051,"same":0}
+{"type":"moeilijke treffer","source":[892871,14,39],"old":1000,"oldFirst":998,"forecast":250,"actual":1,"half":0.265625,"reference":0.266357,"error":-0.016357,"count":4096,"hits":1091,"lower":2045,"upper":0,"same":2051}
+{"type":"via de paal","source":[892871,38,9],"old":9,"oldFirst":64,"forecast":200,"actual":1,"half":0.195801,"reference":0.195068,"error":0.004932,"count":4096,"hits":799,"lower":2045,"upper":2051,"same":0}
+{"type":"dubbele band","source":[892871,77,9],"old":12,"oldFirst":84,"forecast":125,"actual":1,"half":0.10498,"reference":0.104492,"error":0.020508,"count":4096,"hits":428,"lower":2045,"upper":0,"same":2051}
+{"type":"smalle treffer","source":[892871,202,15],"old":8,"oldFirst":61,"forecast":8,"actual":1,"half":0.004883,"reference":0.005859,"error":0.002141,"count":4096,"hits":24,"lower":2045,"upper":2051,"same":0}
+{"type":"twee lange banden","source":["geometrie"],"old":1000,"oldFirst":1000,"forecast":625,"actual":1,"half":0.634277,"reference":0.634766,"error":-0.009766,"count":4096,"hits":2600,"lower":2045,"upper":0,"same":2051}
+{"type":"grens volle kracht","source":[73186,27,7],"old":46,"oldFirst":996,"forecast":425,"actual":0,"half":0.444336,"reference":0.445557,"error":-0.020557,"count":4096,"hits":1825,"lower":2045,"upper":0,"same":2051}
+{"type":"terugkaats","source":["geometrie"],"old":1000,"oldFirst":1000,"forecast":1000,"actual":1,"half":1,"reference":1,"error":0,"count":4096,"hits":4096,"lower":2045,"upper":0,"same":2051}
+{"type":"dunne kaats","source":["geometrie"],"old":1000,"oldFirst":999,"forecast":800,"actual":1,"half":0.789063,"reference":0.78833,"error":0.01167,"count":4096,"hits":3229,"lower":2045,"upper":0,"same":2051}

@@ -73,6 +73,7 @@ test('Jeugdmandaat is beperkt, intrekbaar en vereist een nieuwe handtekening voo
   if(agree)assert.equal(T.offer(D.office42(w,t),t,t,p,o.weekly,o.years),'');
   else T.finishReplies42(w);
   assert.equal(t.roster.includes(p),agree);assert.equal(T.list(w,t).includes(p),!agree);
+  if(agree)assert.equal(p.role42.by,'Eigenaar');
   assert.equal(opening>t.cash,agree);assert.equal(w.youthReply42,undefined);assert.ok(S.validWorld(w));
  }
 });

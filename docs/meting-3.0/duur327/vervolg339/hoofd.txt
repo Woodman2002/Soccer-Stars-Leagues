@@ -1,0 +1,19 @@
+../scratch/controle327/slot339@2-172 51f4e554 23901 S 1 dag 172 slot huur 96 overige bewegingen 0
+oordeel {'gehaald': 78, 'gemist': 15, 'geen': 3}
+nul {'gespeeld': 96}
+vervolg {'geen': 94, 'gemist': 2}
+veldcontrole {'gelijk': 96}
+gemist ondanks elke keer speeltijd 4 ongebruikte beurten 57 waarvan 5 sterkere 55
+Adrián Morales Coventry City slot doel 63 → 65 voor 375.696875 / 1260 na 25.365625 / 90 log% None gemist
+Carlos Suárez Auxerre slot doel 81 → 81 voor 251.375 / 450 na 813.66875 / 1260 log% None gemist
+../scratch/controle327/slot339@2-172 51f4e554 23901 S 2 dag 172 slot huur 135 overige bewegingen 0
+oordeel {'gemist': 10, 'gehaald': 117, 'geen': 8}
+nul {'gespeeld': 134, 'ongebruikt': 1}
+vervolg {'geen': 131, 'gemist': 4}
+veldcontrole {'gelijk': 135}
+gemist ondanks elke keer speeltijd 3 ongebruikte beurten 29 waarvan 5 sterkere 23
+César Gómez Manchester City slot doel 34 → 57 voor 180.840625 / 1268.459375 na 208.865625 / 720.000000 log% None gemist
+Garry Duarte Kaiserslautern slot doel 70 → 75 voor 90 / 180 na 330.471875 / 1170 log% None gemist
+Moussa Ndao Reims slot doel 85 → 88 voor 135 / 180 na 820.484375 / 1260 log% None gemist
+Iván Cruz Anderlecht slot doel 76 → 83 voor 117.3 / 180 na 1012.090625 / 1350 log% None gemist
+Jorge Navarro Santa Clara recall 0 / 90 doel 70 huursom 235000 verrekening 0 boete 0 f1371@27(7)  bank bij terugkeer 14 minuten 0 c112→c179@164 €2260000 

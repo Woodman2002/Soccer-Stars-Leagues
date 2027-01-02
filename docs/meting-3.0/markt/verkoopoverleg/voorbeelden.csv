@@ -1,0 +1,17 @@
+day;event;player;club;from;oldYears;status;request;cause;arrears;listed;accepted;reason;weiger;fee;weekly;signing;years;role
+0;retention;p29jj1i-5;c64;;;;;;0;False;;;;;;;;
+0;retention;p29jj1i-5;c64;;;;;;0;False;;;;;;;;
+0;renewal;p29jj1i-5;c64;;1;;;;0;False;False;signing+funding+negotiation;;;;;;
+0;retention;pjish99-4;c242;;;;;;0;False;;;;;;;;
+0;renewal;pjish99-4;c242;;1;;;;0;False;False;refused;Hij overweegt na dit seizoen te stoppen en wil nu niet voor volgend seizoen tekenen.;;;;;
+1;international-offer;p29jj1i-5;extNCL;c64;;;;;;;;;;98;2.143;;;
+11;retention;p29jj1i-5;c64;;;open;Transfer;Achterstallig spelersloon;53.427;True;;;;;;;;
+26;retention;p29jj1i-5;c64;;;open;Transfer;Achterstallig spelersloon;0;True;;;;;;;;
+26;retention;pjish99-4;c242;;;;;;0;True;;;;;;;;
+26;renewal;pjish99-4;c242;;1;;;;0;True;False;refused;Hij overweegt na dit seizoen te stoppen en wil nu niet voor volgend seizoen tekenen.;;;;;
+47;retention;p29jj1i-5;c64;;;closed;;Achterstallig spelersloon;0;True;;;;;;;;
+47;renewal;p29jj1i-5;c64;;1;;;;0;True;True;mogelijk;;;1.708;6;3;3
+47;signed;p29jj1i-5;c64;;;;;;;;;;;;1.708;6;3;3
+82;retention;pjish99-4;c242;;;;;;0;True;;;;;;;;
+82;renewal;pjish99-4;c242;;1;;;;0;True;True;mogelijk;;;7.592;20;3;7
+82;signed;pjish99-4;c242;;;;;;;;;;;;7.592;20;3;7

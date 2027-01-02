@@ -1,0 +1,340 @@
+[
+  {
+    "naam": "Josh Thompson",
+    "id": "p1a81q3f-0",
+    "jaar": 1,
+    "eerste": "Hannover 96",
+    "tweede": "Bochum",
+    "vrij": {
+      "club": "c90",
+      "dag_bod": 1,
+      "dag_komst": 2,
+      "schatting": 60,
+      "informatie": 62,
+      "rol": 2,
+      "loon": 1664,
+      "tekengeld": 17000,
+      "jaren": 3,
+      "akkoord": true,
+      "een_euro": false
+    },
+    "koop": {
+      "club": "c92",
+      "dag_bod": 22,
+      "dag_komst": 22,
+      "schatting": 58,
+      "informatie": 55,
+      "rol": 2,
+      "loon": 1550,
+      "tekengeld": 4000,
+      "jaren": 3,
+      "akkoord": true,
+      "een_euro": false
+    },
+    "bieders": [
+      "c214",
+      "c60",
+      "c90"
+    ],
+    "zichtbaar_vanaf": 10,
+    "eerder": [],
+    "afkoop": 253000,
+    "som": 253000,
+    "loonweken": 6.0,
+    "loon": 9984.0,
+    "netto": 226016.0,
+    "speler_tot_verkoop_met_tweede_premie": 30984.0,
+    "koper_vast": 488466.67,
+    "beoordeling": [
+      {
+        "dag": 22,
+        "sport": 4.002,
+        "aftrek": 3.372,
+        "totaal": 0.63
+      }
+    ],
+    "andere_beoordeling": [
+      {
+        "dag": 22,
+        "sport": 4.002,
+        "aftrek": 5.093,
+        "totaal": -1.091
+      }
+    ],
+    "andere_club": "c90",
+    "andere_start": 22,
+    "bron": "99e825dc4a1599e30c8ef087c4d000fc438ed255fb026dde808d7e570f447510",
+    "vergelijking": "dc6862b3ab3a9db332ec5342a4ae76554df7e0cacb2e34770553570594322d3c"
+  },
+  {
+    "naam": "Pape Ndzana",
+    "id": "ptjf886-0",
+    "jaar": 1,
+    "eerste": "FC Dordrecht",
+    "tweede": "MVV Maastricht",
+    "vrij": {
+      "club": "c29",
+      "dag_bod": 1,
+      "dag_komst": 1,
+      "schatting": 46,
+      "informatie": 47,
+      "rol": 5,
+      "loon": 362,
+      "tekengeld": 2000,
+      "jaren": 1,
+      "akkoord": true,
+      "een_euro": false
+    },
+    "koop": {
+      "club": "c32",
+      "dag_bod": 22,
+      "dag_komst": 23,
+      "schatting": 46,
+      "informatie": 42,
+      "rol": 7,
+      "loon": 444,
+      "tekengeld": 1000,
+      "jaren": 2,
+      "akkoord": true,
+      "een_euro": false
+    },
+    "bieders": [
+      "c270",
+      "c29"
+    ],
+    "zichtbaar_vanaf": 3,
+    "eerder": [],
+    "afkoop": 0,
+    "som": 56000,
+    "loonweken": 6.666667,
+    "loon": 2413.33,
+    "netto": 51586.67,
+    "speler_tot_verkoop_met_tweede_premie": 5413.33,
+    "koper_vast": 100068,
+    "beoordeling": [
+      {
+        "dag": 22,
+        "sport": 10.607,
+        "aftrek": 2.103,
+        "totaal": 8.504
+      }
+    ],
+    "andere_beoordeling": [
+      {
+        "dag": 22,
+        "sport": 10.607,
+        "aftrek": 2.103,
+        "totaal": 8.504
+      }
+    ],
+    "andere_club": "c32",
+    "andere_start": 22,
+    "bron": "99e825dc4a1599e30c8ef087c4d000fc438ed255fb026dde808d7e570f447510",
+    "vergelijking": "dc6862b3ab3a9db332ec5342a4ae76554df7e0cacb2e34770553570594322d3c"
+  },
+  {
+    "naam": "Jesse van der Veen",
+    "id": "p1o6rlyi-0",
+    "jaar": 2,
+    "eerste": "Juve Stabia",
+    "tweede": "Rayo Vallecano",
+    "vrij": {
+      "club": "c164",
+      "dag_bod": 0,
+      "dag_komst": 2,
+      "schatting": 57,
+      "informatie": 59,
+      "rol": 0,
+      "loon": 1395,
+      "tekengeld": 17000,
+      "jaren": 3,
+      "akkoord": true,
+      "een_euro": false
+    },
+    "koop": {
+      "club": "c111",
+      "dag_bod": 5,
+      "dag_komst": 5,
+      "schatting": 58,
+      "informatie": 97,
+      "rol": 0,
+      "loon": 1669,
+      "tekengeld": 2000,
+      "jaren": 3,
+      "akkoord": true,
+      "een_euro": false
+    },
+    "bieders": [
+      "c164"
+    ],
+    "zichtbaar_vanaf": 0,
+    "eerder": [
+      {
+        "dag": 0,
+        "geldig": true,
+        "een_euro": false,
+        "beslisdag": 0,
+        "getekend": true
+      },
+      {
+        "dag": 1,
+        "geldig": true,
+        "een_euro": false,
+        "beslisdag": 2,
+        "getekend": null
+      },
+      {
+        "dag": 2,
+        "geldig": true,
+        "een_euro": false,
+        "beslisdag": 2,
+        "getekend": true
+      }
+    ],
+    "afkoop": 262000,
+    "som": 262000,
+    "loonweken": 0.833333,
+    "loon": 1162.5,
+    "netto": 243837.5,
+    "speler_tot_verkoop_met_tweede_premie": 20162.5,
+    "koper_vast": 521860.5,
+    "beoordeling": [
+      {
+        "dag": 5,
+        "sport": 2.909,
+        "aftrek": 2.497,
+        "totaal": 0.411
+      }
+    ],
+    "andere_beoordeling": [],
+    "andere_club": "c111",
+    "andere_start": 0,
+    "bron": "99e825dc4a1599e30c8ef087c4d000fc438ed255fb026dde808d7e570f447510",
+    "vergelijking": "dc6862b3ab3a9db332ec5342a4ae76554df7e0cacb2e34770553570594322d3c"
+  },
+  {
+    "naam": "Daniel Costa",
+    "id": "p12pwft0-0",
+    "jaar": 2,
+    "eerste": "Stoke City",
+    "tweede": "Elche",
+    "vrij": {
+      "club": "c60",
+      "dag_bod": 1,
+      "dag_komst": 2,
+      "schatting": 51,
+      "informatie": 65,
+      "rol": 0,
+      "loon": 678,
+      "tekengeld": 1000,
+      "jaren": 3,
+      "akkoord": true,
+      "een_euro": false
+    },
+    "koop": {
+      "club": "c119",
+      "dag_bod": 23,
+      "dag_komst": 23,
+      "schatting": 50,
+      "informatie": 73,
+      "rol": 0,
+      "loon": 665,
+      "tekengeld": 1000,
+      "jaren": 3,
+      "akkoord": true,
+      "een_euro": false
+    },
+    "bieders": [
+      "c249",
+      "c60"
+    ],
+    "zichtbaar_vanaf": 23,
+    "eerder": [],
+    "afkoop": 154000,
+    "som": 154000,
+    "loonweken": 6.333333,
+    "loon": 4294.0,
+    "netto": 148706.0,
+    "speler_tot_verkoop_met_tweede_premie": 6294.0,
+    "koper_vast": 254085,
+    "beoordeling": [
+      {
+        "dag": 23,
+        "sport": 1.768,
+        "aftrek": 1.043,
+        "totaal": 0.725
+      }
+    ],
+    "andere_beoordeling": [
+      {
+        "dag": 23,
+        "sport": 1.768,
+        "aftrek": 2.106,
+        "totaal": -0.338
+      }
+    ],
+    "andere_club": "c60",
+    "andere_start": 22,
+    "bron": "99e825dc4a1599e30c8ef087c4d000fc438ed255fb026dde808d7e570f447510",
+    "vergelijking": "dc6862b3ab3a9db332ec5342a4ae76554df7e0cacb2e34770553570594322d3c"
+  },
+  {
+    "naam": "Robin Hoffmann",
+    "id": "ploiagm-4",
+    "jaar": 3,
+    "eerste": "Lyon",
+    "tweede": "Sevilla",
+    "vrij": {
+      "club": "c173",
+      "dag_bod": 0,
+      "dag_komst": 2,
+      "schatting": 66,
+      "informatie": 70,
+      "rol": 0,
+      "loon": 3963,
+      "tekengeld": 60000,
+      "jaren": 3,
+      "akkoord": true,
+      "een_euro": false
+    },
+    "koop": {
+      "club": "c112",
+      "dag_bod": 10,
+      "dag_komst": 10,
+      "schatting": 67,
+      "informatie": 68,
+      "rol": 0,
+      "loon": 3986,
+      "tekengeld": 10000,
+      "jaren": 3,
+      "akkoord": true,
+      "een_euro": false
+    },
+    "bieders": [
+      "c162",
+      "c173"
+    ],
+    "zichtbaar_vanaf": 10,
+    "eerder": [],
+    "afkoop": 1297000,
+    "som": 1297000,
+    "loonweken": 2.333333,
+    "loon": 9247.0,
+    "netto": 1227753.0,
+    "speler_tot_verkoop_met_tweede_premie": 79247.0,
+    "koper_vast": 1916858,
+    "beoordeling": [
+      {
+        "dag": 10,
+        "sport": 2.003,
+        "aftrek": 1.118,
+        "totaal": 0.885
+      }
+    ],
+    "andere_beoordeling": [],
+    "andere_club": "c173",
+    "andere_start": 0,
+    "bron": "99e825dc4a1599e30c8ef087c4d000fc438ed255fb026dde808d7e570f447510",
+    "vergelijking": "dc6862b3ab3a9db332ec5342a4ae76554df7e0cacb2e34770553570594322d3c"
+  }
+]

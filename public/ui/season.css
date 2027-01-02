@@ -27,10 +27,47 @@ body:not(.match) .play-grid button{display:flex;align-items:center;text-align:le
 .play-grid i{margin-left:auto;font-style:normal;color:var(--faint)}.wide{width:100%;margin:12px auto}
 .picker{margin:8px 0}.pick-list{display:grid;gap:5px}
 .pick-head,.pick-grid button,.pick-list button,button.picked{display:flex;align-items:center;text-align:left;gap:9px;font-size:14px;padding:10px;min-height:47px}
-.pick-head{padding-inline:0;margin-bottom:8px}
-.picker .flag,.picker .crest{width:26px;height:26px;object-fit:contain}
-button.picked{width:100%;padding:12px}.picked small{display:block;font-size:11px}
-.picked .crest{width:38px;height:38px}.picker span{flex:1}.picker strong{color:var(--ice)}
+.pick-head{padding-inline:0;margin-bottom:8px;flex-wrap:wrap}
+.pick-head b{margin-right:auto}
+.picker .flag,.picker .crest{width:26px;height:26px;object-fit:contain;flex:none}
+button.picked{width:100%;padding:10px 12px}
+.picked small,.pick-list small{display:block;font-size:12px;line-height:1.35;color:#b9cddd;font-weight:500}
+.picked small{margin-bottom:3px}
+.picker .picked .crest{width:34px;height:34px}
+.picker :is(button,input){min-height:44px;overflow-wrap:anywhere}
+.picker button span{flex:1;min-width:0}
+.picker strong,.pickSelect49 strong{color:var(--ice);font-weight:750;font-variant-numeric:tabular-nums}
+.pickLabels49{margin:0}
+.pickLabels49 summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:5px 5px;font-size:13px;font-weight:600;color:#c0d3e7;list-style:none;overflow-wrap:anywhere}
+.pickLabels49 summary::-webkit-details-marker{display:none}
+.pickLabels49 summary span:last-child{margin-left:auto;text-align:right;color:var(--ice)}
+.pickLabels49 summary span:last-child:after{content:"";display:inline-block;width:6px;height:6px;margin:0 2px 3px 8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.pickLabels49[open] summary span:last-child:after{transform:rotate(225deg);margin-bottom:0}
+button.picked:after,.pickSelect49>span:after{content:"";display:block;width:6px;height:6px;margin-right:2px;flex:none;border:solid #8cebcf;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.pickSelect49>span:after{transform:rotate(135deg);margin-bottom:3px}
+.pickSelect49{display:block;position:relative;margin-top:6px;min-width:0}
+.pickSelect49>span{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid #2c435a;border-radius:10px;background:#101c2c;color:#f8fbff;font-size:16px;line-height:1.35;font-weight:500;min-height:46px}
+.pickSelect49>span>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.pickSelect49 .crest{width:24px;height:24px;flex:none;object-fit:contain}
+.pickSelect49:focus-within{outline:2px solid #7af2ce;outline-offset:2px;border-radius:10px}
+#sheet .pickSelect49 select{position:absolute;inset:0;width:100%;height:100%;min-width:0;margin:0;opacity:0;cursor:pointer;font-size:16px}
+#sheet .picker button.pickBack49{min-height:44px;min-width:44px;padding:8px 10px;font-size:13px}
+#sheet .picker .findTeam49{margin:0;width:100%;font-size:16px}
+#sheet .picker .findTeam49::placeholder{color:#abc0d5;opacity:1}
+#sheet .picker [data-act="pickcancel"]{margin-top:8px}
+#sheet .customTeams49>div{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px;margin-bottom:6px}
+#sheet .customTeams49 button{display:flex;align-items:center;justify-content:center;min-height:44px;padding:7px;gap:8px;overflow-wrap:anywhere}
+#sheet .customTeams49 button span{flex:1;min-width:0;text-align:left}
+#sheet .customTeams49 button strong{color:var(--ice)}
+#sheet .customTeams49 button[aria-pressed=true]{border-color:#68ecc6;background:#133e46}
+#sheet .customTeams49 button small{display:block;color:var(--ice)}
+#sheet .picker+.wide{margin:2px auto}
+#sheet .pick-grid{display:flex;flex-wrap:wrap}
+#sheet .pick-grid button{flex:1 1 max(8.5em,calc(50% - 4px));min-width:0}
+#sheet .picker i{display:flex;align-items:center;gap:8px;font-style:normal}
+#sheet .picker [data-act^="pickdivision:"]{flex-wrap:wrap}
+#sheet .picker [data-act^="pickdivision:"] span{flex:1 1 5em}
+#sheet .picker [data-act^="pickdivision:"] i{margin-left:auto}
 body:not(.match) .pick-list button{background:#19293e;border-color:#243952}
 body:has(.career-dateline) .mast{display:none}
 body:not(.match) .career-dateline{padding:10px 0 4px;margin:0;font-size:13px}
@@ -99,3 +136,30 @@ body:not(.match) .calendar-jump{display:flex;align-items:center;width:100%;paddi
 .project-budget{display:grid;grid-template-columns:1fr auto;gap:12px;padding:13px 10px;background:#0a1422;align-items:center;border-radius:10px;margin-bottom:12px}
 .project-budget b{font-size:14px;text-align:right}
 .project-budget b:last-child{color:var(--ice)}
+
+/* Historische reeks met een vast bereik en een zelfstandig aanraakvlak per jaar. */
+/* Keep both controls in reach, then let labels wrap on enlarged text. */
+#app .archivePanel49>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0}
+.archivePick49{display:flex;flex-wrap:wrap;gap:.45rem .7rem;align-items:end}
+#app .archivePick49 label{flex:1 1 5.3rem;display:grid;min-width:0;margin:0;gap:.3rem;color:#bacbdb;font-size:.875rem}
+#app .archivePick49 label+label{flex:6 1 9.5rem}
+#app .archivePick49 select{width:100%;min-width:0;min-height:44px;margin:0;font-size:1rem;padding-inline:.65rem 1.8rem;text-overflow:ellipsis}
+.summary33{min-width:0;margin-block:1rem}
+#app .summary33>h3{font-size:1.13rem;line-height:1.28;font-weight:720;letter-spacing:-.015em;margin:0 0 .6rem;color:#f3f9ff;overflow-wrap:anywhere}
+.summary33>h3 .crest{width:1.95rem;height:1.95rem}
+.archiveFacts49{list-style:none;padding:0;margin:0 0 .7rem;font-size:.91rem;line-height:1.45;color:#d5e0eb}
+.archiveFacts49 li{position:relative;padding:0 0 .48rem 1.1rem;overflow-wrap:anywhere;text-wrap:pretty}
+.archiveFacts49 li:last-child{padding-bottom:0}
+.archiveFacts49 li::before{content:"";position:absolute;left:.12rem;top:.48rem;width:.44rem;height:.44rem;background:#6be4c6;border-radius:50%}
+.archiveFacts49 li:not(:last-child)::after{content:"";position:absolute;top:1.05rem;bottom:-.36rem;left:.3rem;border-left:1px solid #39625f}
+#app .summary33>.archiveFacts49+details{border-top:1px solid #284158}
+#app .summary33 .item15 strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+.summary33 h3{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.summary33 p{margin:.45rem 0}
+.historyTrend33{margin-block:1rem}
+.historyTrend33 .values33{display:flex;align-items:stretch;gap:6px;max-width:100%;overflow-x:auto;padding:5px 3px 10px;overscroll-behavior-inline:contain}
+.historyTrend33 button{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:8px;min-width:54px;font-variant-numeric:tabular-nums}
+.historyTrend33 button[aria-pressed=true]{border-color:#79ebce;color:#79ebce;background:#193d40}
+.historyTrend33 button span{display:flex;align-items:flex-end;width:18px;height:76px;border-radius:4px;background:#ffffff16;overflow:hidden}
+.historyTrend33 button i{width:100%;border-radius:3px;background:#7ed7c7}
+[data-rival33][hidden]{display:none}

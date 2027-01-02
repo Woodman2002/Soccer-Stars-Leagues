@@ -6,9 +6,13 @@ const sample=C.createWorld('c0',23901);
 
 test('Betaalvorm kan na een afgewezen begroting veranderen, met een nieuwe openbare prijs maar dezelfde kandidaat',()=>{
  const w=structuredClone(sample),buyer=w.teams.c1,seller=w.teams.c2,p=seller.roster.at(-1);
- const first=1,limit=1e6,sellOn=0,conditional=false;
+ const limit=1e6,sellOn=0,conditional=false;
  const direct=P.acceptance28(w,seller,p,buyer,{flags:{split:false}});
  const later=P.acceptance28(w,seller,p,buyer,{flags:{split:true}});
+ // A token offer is rejected before either budget review. Compare
+ // payment plans only when the seller is willing to make a counter.
+ const first=direct.min-1;
+ assert.equal(R.payment42(w,buyer,seller,p,{first:1,limit,split:true,alternate:true,sellOn,conditional},()=>assert.fail('Geen tegenvoorstel')),null);
  assert.ok(later.ask>direct.ask&&direct.min>first);
  const seen=[];
  const pick=R.payment42(w,buyer,seller,p,{first,limit,split:true,alternate:true,sellOn,conditional},(terms,state)=>{
@@ -72,11 +76,14 @@ test('Een promotiepremie kan betalingsruimte vrijmaken en vervalt bij een al aan
  assert.equal(propose(first,{conditional:false}).fee,plain.ask);
  const half=Math.floor(plain.min/2);
  buyer.board20.risk=0;
- const safe=propose(half);
+ assert.equal(propose(half),null);
+ const opening=Math.floor(plain.min*.8);
+ const safe=propose(opening);
  assert.equal(safe.fee,plain.ask);
  assert.equal(safe.extra,undefined);
  buyer.board20.risk=1;
- const risk=propose(half);
+ assert.equal(propose(half),null);
+ const risk=propose(opening);
  assert.ok(risk.fee<safe.fee&&risk.fee>=quote(risk.extra).min);
  assert.ok(risk.extra>0&&risk.extra!==offer.extra);
  const published=propose(half,{requested:true,ask:plain.ask});

@@ -7,6 +7,7 @@ const {W,H,R,BALL,DEPTH,GOAL,cloneBoard,launch,settle,restoreDiscs}=modCorePhysi
 const {powerLimit,releaseAngle,angleIncrement}=modCorePlayers;
 const {active,autoSub,shoot,tick,resumeHalf,advanceAim}=modCoreMatch;
 const {clamp}=modCoreRandom;
+const {minPower}=modCoreExecution;
 const dist=(a,b)=>{const dx=a.x-b.x,dy=a.y-b.y;return Math.sqrt(dx*dx+dy*dy)};
 function distanceToSegment(p,a,b){
  const dx=b.x-a.x,dy=b.y-a.y,t=clamp(((p.x-a.x)*dx+(p.y-a.y)*dy)/(dx*dx+dy*dy||1),0,1);
@@ -100,7 +101,9 @@ function approachPower(distance,speed){
   const v=(lo+hi)/2,range=table[v]||=rollingRange(speed*v/256);
   if(range<distance)lo=v;else hi=v;
  }
- return clamp(hi/256,.10,1);
+ // Even a few percent can carry a powerful disc past a nearby ball.
+ // Only the shared release limit applies to a short approach.
+ return clamp(hi/256,minPower,1);
 }
 // Invert free rolling on each side of an impact separately. The remaining
 // range of the disc at contact plus its run-up gives the initial range.
@@ -266,6 +269,9 @@ function railTargets(ball,gx,r){
 }
 function blockers(board,start,end,ignore,radius){return blockersExcept(board,start,end,ignore,-1,radius)}
 const nearAttackingRail=(ball,gx)=>Math.min(ball.y,H-ball.y)<68&&Math.abs(gx-ball.x)<W*.44;
+function moveKey(a){
+ return (a.slot*10000000+Math.round(a.angle*1e6))*10001+Math.round(a.power*1e4);
+}
 function candidates(m,board,s,level,plan=positionPlan(m,s),deep=true){
  const R=board[s*5].r,ball=board[10],gx=s?0:W,ox=W-gx;
  const moves=[],rails=deep?railTargets(ball,gx,R):[];
@@ -280,7 +286,7 @@ function candidates(m,board,s,level,plan=positionPlan(m,s),deep=true){
    // avoid spending all trials on different cuts one disc cannot reach.
    rank+=Math.max(0,dist(b,target)-range-2)*.22;
    const angle=releaseAngle(p,Math.atan2(target.y-b.y,target.x-b.x));
-   moves.push({slot:i,angle,power:clamp(power,.08,1),rank,type});
+   moves.push({slot:i,angle,power:clamp(power,minPower,1),rank,type});
   };
   if(!m.decider){
    challenges(m,board,s,i,plan,add);
@@ -385,8 +391,9 @@ function candidates(m,board,s,level,plan=positionPlan(m,s),deep=true){
      add(reflected,1,7+dist(b,reflected)*.05,'netkaats');
     // Unfold both walls. Each reflection damps its own normal component,
     // so the order depends on which wall is reached first. Ignore virtual
-    // side contacts outside the net. The normal simulation tests the posts.
-    if(!deep||(targetX-wallX)*forward<0||Math.abs(targetY-H/2)>half)continue;
+    // side contacts outside the net. A coach can recognise the same
+    // rebound in a reply. The normal simulation tests the posts.
+    if((targetX-wallX)*forward<0||Math.abs(targetY-H/2)>half)continue;
     for(const wing of [-1,1]){
      const wallY=H/2+wing*half;
      const both={x:reflected.x,y:wallY+(wallY-targetY)/.8};
@@ -463,7 +470,8 @@ function candidates(m,board,s,level,plan=positionPlan(m,s),deep=true){
  }
  const seen=new Set();
  return moves.sort((a,b)=>a.rank-b.rank).filter(a=>{
-  const key=(a.slot*1000000+Math.round(a.angle*1e5))*101+Math.round(a.power*100);
+  // Preserve distinct short approaches below one percentage point.
+  const key=moveKey(a);
   if(seen.has(key))return false;
   seen.add(key);return true;
  });
@@ -574,7 +582,10 @@ function explore(m,b,s,search,budget,kick,weights,plan,{deep=false,spent=0}={}){
  const shortlist=[],seen=new Set();
  function offer(a){
   if(!a)return;
-  const key=(a.slot*10000000+Math.round(a.angle*1e6))*10001+Math.round(a.power*1e4);
+  // Relative refinements can fall below the shortest legal pull.
+  // Simulate the legal input, not a weaker, unplayable one.
+  if(a.power<minPower)a={...a,power:minPower};
+  const key=moveKey(a);
   if(seen.has(key))return;
   seen.add(key);shortlist.push(a);
  }
@@ -948,6 +959,41 @@ function followUp42(m,entry,reply,side,search,weights,plan,both,budget){
  const view={...m,teams,board:reply.copy};
  return explore(view,reply.copy,side,search,budget,false,weights,{...plan,ranges},{spent:entry.steps+reply.steps+both})[0];
 }
+// Every leading move seems to give away a goal. Retry the recognised
+// counters on previously considered positions, within the time and
+// reading budget. A changed position can defeat a particular shot and
+// still be unsafe. Newly shortlisted moves go through the full ordinary
+// reply search. No future turn, execution error or actual board is read.
+function reconsiderCover49(m,ranked,finalists,counters,replyTime,left,{read},budget,trace){
+ const initial=finalists.length,limit=Math.round(budget*read);
+ // Pay for the normal reply shortlist for every additional branch.
+ // Use the time needed by the earlier alternatives as a bound as well.
+ const cost=Math.round(10+11*read);
+ let checked=0,reserved=0;
+ next:for(const e of ranked){
+  if(e.goal>=0||finalists.includes(e))continue;
+  const slot=e.a.slot;
+  const last=e.steps+replyTime>=left;
+  if(finalists.some(o=>o.a.slot===slot&&(o.steps+replyTime>=left)===last&&
+     dist(o.copy[10],e.copy[10])<BALL&&dist(o.copy[slot],e.copy[slot])<R))continue;
+  if(last){
+   // A legal shot may roll past the whistle. It needs no reply
+   // probes but still gets the usual risk test for shorter rolls.
+   finalists.push(e);break;
+  }
+  if(checked+reserved+cost+counters.length>limit)continue;
+  for(const r of counters){
+   const trial=cloneBoard(e.copy);
+   launch(trial,r,powerLimit(active(m,r.slot)));
+   checked++;
+   if(settle(trial).goal===1-m.turn)continue next;
+  }
+  reserved+=cost;
+  finalists.push(e);
+ }
+ if(trace)trace.coverSearch={initial,threats:counters.length,limit,checked,reserved,extra:finalists.length-initial};
+}
+
 // Extra analysis is spent on off-centre contacts and further replies.
 // Everyone can still see the same pitch and try a direct shot or bank.
 function chooseShot(m,level=null,weights=defaultWeights,trace=null){
@@ -984,6 +1030,9 @@ function chooseShot(m,level=null,weights=defaultWeights,trace=null){
  const replyTime=modCoreClock.reaction(m,1-side),both=replyTime+modCoreClock.reaction(m,side);
  const left=m.decider||!m.clock?Infinity:boundary(m)-m.clock.elapsed;
  if(trace){
+  // Requested by decision diagnostics only. Copy the observed positions
+  // before the search results leave this call. Never append them to m.
+  trace.observed=board.map(b=>[b.x,b.y]);
   trace.plan={...plan20};delete trace.plan.ranges;
   trace.sight=sight;trace.tactics=level;trace.level=level;trace.grid=coarse;trace.localGrid=grid;trace.study=study;trace.budget=budget;trace.left=left;trace.trials=ranked.map(e=>({...e.a,score:e.score,goal:e.goal,steps:e.steps}));
  }
@@ -1138,7 +1187,10 @@ function chooseShot(m,level=null,weights=defaultWeights,trace=null){
   if(trace)entry.threat=danger;
   entry.score-=replyWeight*danger;
  }
- for(const entry of finalists){
+ const initialCount=finalists.length;
+ const counters=[];
+ for(let index=0;index<finalists.length;index++){
+  const entry=finalists[index];
   if(entry.goal>=0)continue;
   // Even a gentle pass can leave an opponent unmarked in front of goal.
   const a=entry.a,player=active(m,a.slot);
@@ -1231,9 +1283,17 @@ function chooseShot(m,level=null,weights=defaultWeights,trace=null){
   }
   const next=replies.find(x=>x.a.slot!==reply.a.slot||dist(x.copy[10],reply.copy[10])>2*BALL);
   if(next?.goal<0&&reply.goal<0&&next.score>=reply.score-60)entry.second=next;
+  if(!m.kick&&read>0&&index<initialCount&&reply.goal===1-side&&(index===0||counters.length)){
+   for(const {a:r,goal} of replies){
+    if(goal!==1-side)continue;
+    if(!counters.some(q=>q.slot===r.slot&&q.angle===r.angle&&q.power===r.power))counters.push(r);
+   }
+  }
   const danger=reply.goal===1-side?counterThreat(m,entry.copy,1-side,replies,opposition,weights,read>.5?contactSpread:0):
    reply.goal===side?-90:next?.goal<0 ? .8*reply.score+.2*next.score : reply.score;
   weighReply(entry,danger);
+  if(index===initialCount-1&&counters.length&&finalists.every(e=>e.reply?.goal===1-side))
+   reconsiderCover49(m,ranked,finalists,counters,replyTime,left,search,budget,trace);
  }
  finalists.sort((a,b)=>b.score-a.score);
  // A third ply only for credible continuations. No access to the actual

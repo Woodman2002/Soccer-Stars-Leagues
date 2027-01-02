@@ -1,0 +1,126 @@
+seed;jaar;club;id;naam;selectie;plaats_van;plaats_tot;sterkte;vijfde;eigen_hele_jaar;minuten
+23901;1;Arsenal;pii32l3-5;Gregor Bühler;8;6;6;92;93;1;435.96875
+23901;1;Arsenal;pew88kg-8;Christian Skov;8;7;7;88;93;1;0
+23901;1;Manchester City;peaxsjl-6;Jarell Cooper;7;6;6;86;88;1;389.096875
+23901;1;Manchester City;pdgyzgo-5;Reece Stevens;7;7;7;85;88;1;0
+23901;1;Liverpool;povxux5-1;Fábio Cruz;8;6;6;88;89;1;1402.38125
+23901;1;Liverpool;ppfx2b3-7;Harry Roberts;8;7;7;84;89;1;0
+23901;1;Chelsea;p1ojzqv2-5;Toon Lemmens;9;6;6;77;82;1;0
+23901;1;Chelsea;p1nq0xs5-8;Habib Kayembe;9;7;7;76;82;1;0
+23901;1;Aston Villa;p1w0kqso-4;George Thompson;8;6;6;86;87;1;1024.98125
+23901;1;Aston Villa;pcn06dr-8;Ole Hagen;8;7;7;84;87;0;
+23901;1;Bayern München;p1xwvdro-7;Felix Schneider;8;6;7;84;90;1;0
+23901;1;Bayern München;p1veyyix-8;Matthias Pichler;8;6;7;84;90;1;0
+23901;1;FC Barcelona;p1leycta-2;Jorge Ortega;7;6;6;89;91;1;201.034375
+23901;1;FC Barcelona;p1m8x5w7-5;César Gómez;7;7;7;88;91;1;90.5875
+23901;1;Real Madrid;p1hrsa5q-7;Raúl Martín;7;6;6;89;91;1;376.309375
+23901;1;Real Madrid;p1gdu9ov-8;Karl Batubinsika;7;7;7;85;91;1;0
+23901;1;Atlético Madrid;pli14z1-1;Borja Rubio;8;6;6;85;86;1;569.9125
+23901;1;Atlético Madrid;pke2q75-5;Rodrigo;8;7;7;84;86;1;74.9125
+23901;1;Inter;polh2vq-3;Andrea Bruno;7;6;6;85;88;1;4.915625
+23901;1;Inter;ppzf3cl-6;Dániel Szilágyi;7;7;7;80;88;1;0
+23901;1;Paris Saint-Germain;p1oopze3-2;Bilal Rekik;7;5;6;89;89;1;540.83125
+23901;1;Paris Saint-Germain;p1piosh0-7;Clément Blanc;7;5;6;89;89;1;1373.6
+23901;1;Paris Saint-Germain;piyu157-3;Bradley Diallo;7;7;7;83;89;0;
+23901;2;Arsenal;pf67u9f-9;Morgan Wood;8;6;6;89;93;1;147.19375
+23901;2;Arsenal;pew88kg-8;Christian Skov;8;7;7;88;93;0;
+23901;2;Manchester City;p1veyyix-8;Matthias Pichler;8;6;6;85;90;0;
+23901;2;Manchester City;pgefsm-0;Jens Postma;8;7;7;72;90;0;
+23901;2;Liverpool;pppwo02-4;Ross Hamilton;7;4;6;89;89;1;1084.55625
+23901;2;Liverpool;povxux5-1;Fábio Cruz;7;4;6;89;89;1;1262.259375
+23901;2;Liverpool;pqtv2ry-8;Rhys Wood;7;7;7;85;89;1;90
+23901;2;Liverpool;p1m8x5w7-5;César Gómez;7;4;6;89;89;0;
+23901;2;Chelsea;p1ojzqv2-5;Toon Lemmens;7;6;6;77;85;1;745.528125
+23901;2;Chelsea;p1lkw3op-3;Marcus Fletcher;7;7;7;74;85;0;
+23901;2;Aston Villa;p1w0kqso-4;George Thompson;9;6;7;85;87;1;1289.45
+23901;2;Aston Villa;pdgyzgo-5;Reece Stevens;9;6;7;85;87;0;
+23901;2;Bayern München;p1yqu6ul-4;Cody Rodriguez;7;5;6;90;90;1;346.1875
+23901;2;Bayern München;p1wkrv0x-3;Ermir Gjasula;7;5;6;90;90;1;1834.03125
+23901;2;Bayern München;pphrvg4-2;Moussa Thomas;7;7;7;69;90;0;
+23901;2;FC Barcelona;p1mswda5-7;Mario Peña;8;7;7;88;91;1;7.640625
+23901;2;FC Barcelona;padie29-2;Reece King;8;6;6;89;91;0;
+23901;2;Real Madrid;p1hhsogr-4;Hugo Iglesias;8;4;6;91;91;1;1461.878125
+23901;2;Real Madrid;p1ibrhjo-1;Matías Pérez;8;4;6;91;91;1;1481.49375
+23901;2;Real Madrid;p1i1rvup-6;Íñigo Molina;8;4;6;91;91;1;683.65
+23901;2;Real Madrid;p1hrsa5q-7;Raúl Martín;8;7;7;89;91;1;112.465625
+23901;2;Atlético Madrid;pju3it7-7;Jorge Gallego;8;7;7;80;84;0;
+23901;2;Atlético Madrid;p708bvh-3;Aitor Alonso;8;6;6;81;84;0;
+23901;2;Inter;pobhh6r-0;Alessandro Marchetti;7;4;6;89;89;1;1060.8875
+23901;2;Inter;p3zikg6-0;Andreas Sørensen;7;4;6;89;89;1;751.98125
+23901;2;Inter;p1h7t2rs-5;Arijan Velkovski;7;7;7;88;89;0;
+23901;2;Inter;p1oopze3-2;Bilal Rekik;7;4;6;89;89;0;
+23901;2;AC Milan;p1qfxeum-5;Otar Kvaratskhelia;9;6;6;78;79;1;120.778125
+23901;2;AC Milan;p1dnl1-6;Marcus Wood;9;7;7;76;79;0;
+23901;2;Paris Saint-Germain;p1q2nzuy-5;Idrissa Mbaye;8;6;7;89;92;1;43.890625
+23901;2;Paris Saint-Germain;p1leycta-2;Jorge Ortega;8;6;7;89;92;0;
+23901;2;Benfica;p1of3ooc-8;Jamiro Rodrigues;10;6;7;76;82;1;122.965625
+23901;2;Benfica;p1pt1p57-5;Diego;10;6;7;76;82;1;0
+717;1;Arsenal;p2c86fv-1;Karl Kayembe;7;5;6;90;90;1;1338.81875
+717;1;Arsenal;p3q66wq-6;Gonzalo Gallego;7;5;6;90;90;1;603.075
+717;1;Arsenal;p3g6l7r-5;Reece Robinson;7;7;7;87;90;1;22.10625
+717;1;Manchester City;p1w9u6lb-8;Mason Fletcher;7;7;7;85;89;1;4.503125
+717;1;Manchester City;p405slp-7;Oliver Hall;7;6;6;87;89;0;
+717;1;Liverpool;pbfl10e-8;Moussa Traoré;11;6;6;85;86;1;575.83125
+717;1;Liverpool;pi69wzv-10;Aaron Edwards;11;7;7;83;86;1;0
+717;1;Chelsea;p9x6dlt-4;Freddie Bennett;9;6;6;84;85;1;702.15625
+717;1;Chelsea;p9d767v-6;Brodie Leckie;9;7;7;78;85;1;0
+717;1;Aston Villa;p1fupung-8;Ties van der Heijden;8;6;6;79;83;1;56.040625
+717;1;Aston Villa;p1h8nv4b-5;Elijah Tuiloma;8;7;8;76;83;1;0
+717;1;Aston Villa;p1hsn2i9-7;Jan Schmidt;8;7;8;76;83;1;0
+717;1;Newcastle United;parxjd-7;Rhys Wood;7;6;6;81;84;1;163.49375
+717;1;Newcastle United;p1yrws4j-5;James Wilson;7;7;7;80;84;1;98.6
+717;1;Bayern München;p1j2kje2-5;Jannik Maier;8;6;8;84;88;1;51.4875
+717;1;Bayern München;p1iilc04-7;Ismael Haddad;8;6;8;84;88;1;0
+717;1;Bayern München;p1g0owrd-8;Matthias Lehmann;8;6;8;84;88;1;0
+717;1;RB Leipzig;p2nixj5-6;Lamine Kanté;7;7;7;77;87;1;0
+717;1;RB Leipzig;p1yvft68-8;Jarell Moore;7;6;6;83;87;0;
+717;1;FC Barcelona;pjcfsvb-5;Alejandro Delgado;7;6;6;89;93;1;71.39375
+717;1;FC Barcelona;pjmfeka-6;Sergio Blanco;7;7;7;82;93;1;0
+717;1;Real Madrid;pfmvrii-3;Iker Romero;10;6;6;90;93;1;96.190625
+717;1;Real Madrid;peswyfl-6;Santiago Rojas;10;7;7;89;93;1;0
+717;1;Atlético Madrid;p1haa9j1-1;Guillermo Rodríguez;7;4;6;88;88;1;1343.08125
+717;1;Atlético Madrid;p1fwc926-4;Brahim Achouri;7;4;6;88;88;1;574.14375
+717;1;Atlético Madrid;p1fcd1o8-6;Fermín Guerrero;7;7;7;81;88;1;0
+717;1;Atlético Madrid;pq27daf-6;Malo Coulibaly;7;4;6;88;88;0;
+717;1;Inter;ponikvt-2;Matteo Colombo;8;6;6;86;89;1;775.253125
+717;1;Inter;pprgznp-6;Stefano Marino;8;7;7;81;89;1;0
+717;1;Paris Saint-Germain;pqm6kod-4;Ismaël Roy;7;5;6;91;91;1;684.134375
+717;1;Paris Saint-Germain;pqc6yze-5;Aurélien Martin;7;5;6;91;91;1;1176.875
+717;1;Paris Saint-Germain;pnabccp-8;DeAndre Wright;7;7;7;86;91;1;0
+717;2;Arsenal;p3g6l7r-5;Reece Robinson;7;6;6;87;90;1;292.403125
+717;2;Arsenal;p1fortd6-0;Luke Walker;7;7;7;85;90;1;0
+717;2;Manchester City;p1x3szo8-5;Freddie Lloyd;7;6;6;84;89;1;0
+717;2;Manchester City;p1xns726-7;Josh Roberts;7;7;7;82;89;1;0
+717;2;Liverpool;p8np02o-2;Ibrahim Richard;7;5;6;85;85;1;1094.1375
+717;2;Liverpool;pbfl10e-8;Moussa Traoré;7;5;6;85;85;1;489.0875
+717;2;Liverpool;palm7xh-5;Liam Quinn;7;7;7;82;85;1;95.875
+717;2;Chelsea;p9x6dlt-4;Freddie Bennett;10;6;6;83;85;1;494.728125
+717;2;Chelsea;p9d767v-6;Brodie Leckie;10;7;7;79;85;0;
+717;2;Aston Villa;p1icm9w7-1;Chinedu Nnamdi;8;5;6;85;85;1;1530
+717;2;Aston Villa;p1gyo9fc-4;Jayson Ryan;8;5;6;85;85;1;980.725
+717;2;Aston Villa;p1h8nv4b-5;Elijah Tuiloma;8;7;8;77;85;1;0
+717;2;Aston Villa;p1hsn2i9-7;Jan Schmidt;8;7;8;77;85;1;0
+717;2;Newcastle United;p14qqma-2;Stian Kristoffersen;8;6;6;85;86;1;338.553125
+717;2;Newcastle United;p1o6u0ta-4;Endri Zhegrova;8;7;7;84;86;0;
+717;2;Bayern München;p1iskxp3-6;Marco Brandt;8;6;6;85;88;0;
+717;2;Bayern München;p1iilc04-7;Ismael Haddad;8;7;8;84;88;1;0
+717;2;Bayern München;p1g0owrd-8;Matthias Lehmann;8;7;8;84;88;1;0.409375
+717;2;Borussia Dortmund;p1oqt878-2;Paul Koch;11;6;6;85;86;1;899.9375
+717;2;Borussia Dortmund;p1nmutfc-6;Borna Lučić;11;7;7;79;86;1;0
+717;2;RB Leipzig;p2nixj5-6;Lamine Kanté;9;7;7;78;88;1;83.06875
+717;2;RB Leipzig;pnqb9ac-14;Santiago Palacios;9;6;6;82;88;1;744.8125
+717;2;FC Barcelona;px3uxr8-4;Rubén Muñoz;6;6;6;77;93;1;0
+717;2;Real Madrid;peixcqm-7;Raphaël Girard;9;7;7;84;89;1;0
+717;2;Real Madrid;pdyy5co-5;Óscar Serrano;9;6;6;85;89;1;0
+717;2;Atlético Madrid;p1fmcnd7-7;Rui Rodrigues;9;5;6;85;85;1;1248.575
+717;2;Atlético Madrid;p1gqb253-3;Pablo Suárez;9;7;8;83;85;1;0.584375
+717;2;Atlético Madrid;p1g6bur5-5;João Almeida;9;7;8;83;85;0;
+717;2;Atlético Madrid;p1w9u6lb-8;Mason Fletcher;9;5;6;85;85;0;
+717;2;Inter;pp7hs9r-4;Michael Thomas;7;5;6;89;89;1;1043.0625
+717;2;Inter;pp4qfeq-0;Matthias Köhler;7;5;6;89;89;1;1187.659375
+717;2;Inter;pprgznp-6;Stefano Marino;7;7;7;80;89;1;0
+717;2;Roma;pbdva2-2;Giovanni D'Angelo;8;6;6;84;85;1;1281.459375
+717;2;Roma;p1y8jiha-6;Agon Atanasov;8;7;7;80;85;1;0
+717;2;Paris Saint-Germain;pqc6yze-5;Aurélien Martin;9;5;6;91;91;1;1151.840625
+717;2;Paris Saint-Germain;pps7rlg-7;Désiré Girard;9;5;6;91;91;1;943.3125
+717;2;Paris Saint-Germain;pq27daf-6;Malo Coulibaly;9;7;7;88;91;1;12.084375

@@ -80,7 +80,7 @@ def audit(p):
                 result=p.evaluate(CHECK)
                 if sub=='Opstelling':
                     # Keep discs to scale and check the separate actions for saving a formation.
-                    for name in ['new17','duplicate22','delete22']:
+                    for name in ['new17','save22','cancel22','apply22']:
                         control=p.locator('#'+name)
                         expect(control).to_be_visible()
                         assert control.evaluate('e=>Math.min(e.offsetHeight,e.offsetWidth)>=44'),(name,width,scale)

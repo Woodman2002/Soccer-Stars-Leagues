@@ -1,0 +1,13 @@
+jaar,id,club,begin,eigen,huur,totaal,volgend,partnerhuur,gemist
+1,c38,Aston Villa,8,3,4,7,9,0,0
+1,c169,Brescia,8,9,1,10,6,0,0
+1,c178,Brest,7,7,0,7,4,0,0
+1,c233,Tubize,8,10,0,10,6,0,0
+1,c271,Boavista,8,11,0,11,5,0,0
+2,c2,Ajax,8,6,4,10,11,0,1
+2,c127,Málaga,7,8,0,8,6,0,0
+2,c141,Como,7,6,1,7,6,0,0
+2,c164,Juve Stabia,7,7,0,7,3,0,0
+2,c222,Lommel,8,8,0,8,6,0,0
+2,c232,Heist,11,11,0,11,6,0,0
+2,c271,Boavista,5,5,0,5,4,0,0

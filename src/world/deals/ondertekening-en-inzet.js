@@ -1,4 +1,4 @@
-function sign17(p,t,w,deal){
+function sign17(p,t,w,deal,approvedBy49){
  if(w.preBids42?.length)modWorldMarket.clearPre42(w,p.id,'Hij tekent bij '+t.name+'.');
  modWorldPlayerDialogue.complete(t,p);
  talent29.graduate(w,t,p);
@@ -6,13 +6,29 @@ function sign17(p,t,w,deal){
   const renew=p.mood17?.club===t.id&&!p.loan;
   if(!renew)p.intent32={club:t.id,sign:deal.fee||deal.signing||0};
   p.terms20=deal.options20||options20(w,t,p,{});
-  p.role42={club:t.id,coach:t.boss20?.id||t.id,by:t.id===w.owner21?.active?'Eigenaar':t.boss20?.name||t.name,
+  // Keep the offer intact for the market log. A voluntary undertaking
+  // has one lifecycle, in the dressing room, not in the buyout clauses.
+  if(p.terms20.pact49){p.terms20={...p.terms20};delete p.terms20.pact49}
+  p.role42={club:t.id,coach:t.boss20?.id||t.id,by:approvedBy49??(t.id===w.owner21?.active?'Eigenaar':t.boss20?.name||t.name),
    year:w.year,day:w.day,role:deal.role,years:deal.years,rating42:overall(p)};
-  delete p.lead29;delete p.free20;delete p.prior20;delete p.available20;delete p.review29;delete p.recovery43;delete p.exit20;if(renew)w.globe20.activity.renew++;
+  delete p.lead29;delete p.free20;delete p.prior20;delete p.exit20;
+  // A human seller can keep an invitation open at renewal. A transfer
+  // or an AI renewal cancels the previous club's sale review as before.
+  if(!(renew&&p.available20===w.year&&controls42(w,t))){
+   delete p.available20;delete p.review29;delete p.recovery43;
+  }
+  if(renew)w.globe20.activity.renew++;
   const prior=p.mood17?.club&&employer42(w,p.mood17.club);
-  if(!renew&&prior)relations21.exit(w,prior,p,false);
+  // A loan becoming permanent is a new contract in the same squad.
+  if(prior&&prior.id!==t.id)relations21.exit(w,prior,p,false);
   log20(w,p,renew?'Verlenging':'Contract',t.id,deal.weekly,roles17[deal.role]+' · '+deal.years+' jr');
-  if(renew&&p.terms20.step42)log20(w,p,'Stap hoger afgesproken',t.id,0,'Meewerken aan een sportieve stap hoger');
+  if(renew&&p.terms20.step42){
+   // The contract already carries club, signatory, date and term. Save
+   // its reason here before closing the request. A later one may replace it.
+   const request=p.mood17.departure42;
+   p.role42.stepCause49=request?.sporting&&request.status==='open'?request.cause:'Contractverlenging';
+   log20(w,p,'Stap hoger afgesproken',t.id,0,'Meewerken aan een sportieve stap hoger');
+  }
  }
  if(deal.years>0&&p.mood17?.club!==t.id)p.joined17=w.year;p.week17=deal.weekly;p.contract=deal.years+Number(!deal.renew&&!w.finished&&(w.day>=164||!!p.loan));delete p.salaryFactor;
  const old=p.mood17;
@@ -26,11 +42,16 @@ function sign17(p,t,w,deal){
   }
   if(deal.role>old.role)delete old.raise;old.run=Math.max(0,old.run-1);old.role=deal.role}
  else reset17(p,deal.role,t.id,w.year);
- if(w.globe20){relations21.ensure(w,t,p);relations21.check(w,t,p,'contract')}
+ if(w.globe20){
+  relations21.ensure(w,t,p);relations21.check(w,t,p,'contract');
+  const kind=deal.options20?.pact49;
+  if(kind)relations21.pact(w,t,p,kind,true,null,deal);
+ }
 }
 function aiDeal(w,t,p,source,fee,relief=0,flags=null,guaranteed=fee,report,review=null,duration){
- // The optional observer receives only the actual first obstacle. It
- // never reruns a negotiation, changes an offer or enters the save.
+ // A review reports the actual first obstacle and any appointment.
+ // A preview never books a call or modifies the terms of a live bid.
+ if(review){delete review.contact49;delete review.draft49;delete review.cashDue}
  const reject=(rejection,reason)=>{
   if(review)Object.assign(review,{rejection,reason});
   return null;
@@ -45,41 +66,52 @@ function aiDeal(w,t,p,source,fee,relief=0,flags=null,guaranteed=fee,report,revie
  if(!q?.willing)return reject('player',q?.reason);
  // Contract options change what the player will accept. Agree on those
  // before negotiating the wage, just as in an offer from the manager.
- q=negotiate20(w,t,p,q,flags??{extend:p.age<23&&t.board20?.youth>.6,adjust:t.board20?.finance>.5},source?guaranteed:0);
+ const personal=flags??{extend:p.age<23&&t.board20?.youth>.6,adjust:t.board20?.finance>.5};
+ const promise=(!flags||review)&&!personal.pact49&&modWorldPlayerDialogue.aiPact49(w,t,p,q,report);
+ q=negotiate20(w,t,p,q,promise?{...personal,pact49:promise}:personal,source?guaranteed:0);
  if(!q)return reject('options');
  const policy=modWorldRecruitment.plans14(w,t),judgment=staff20(t).market/100;
  const deadline=modWorldPrices.urgency28(w,modWorldRecruitment.view14(w,t)),confidence=policy.confidence;
  const patience=modCoreStrategy.traits22(t.boss20||t,t.style).patience/100;
  const haste=policy.ambition*(1-judgment)*(deadline+policy.pressure*confidence)*(1.3-.6*patience);
  const premium=haste*(1-policy.finance)*policy.risk;
- q=bid42(w,t,p,q,report,{urgency:deadline,premium,owner:source?.id||'free'});
+ q=bid42(w,t,p,q,report,{urgency:deadline,premium,owner:source?.id||'free',review});
  if(!q)return reject('wage');
  const weekly=q.weekly;
  const start=source&&modWorldMarket.deferred14(w,source.id)?164:w.day;
  const terms={...q,instalment:Math.max(0,guaranteed-fee)};
  if(review)Object.assign(review,{proposedWeekly:weekly,proposedSigning:q.fee});
  const permit=modWorldMarket.permitBid11(w,t,guaranteed,q.fee,weekly,false,false,terms.instalment,review);
- if(!permit.ok)return reject('permit',permit.reason);
+ if(!permit.ok){
+  // Keep the actual unaltered personal terms only for a buyer considering
+  // a sale. This result is still a refusal to sign or spend anything.
+  if(review?.checkSale49&&review.cashDue!=null&&withinOwner21(t,guaranteed,weekly,w))review.draft49=q;
+  return reject('permit',permit.reason);
+ }
  if(!withinOwner21(t,guaranteed,weekly,w))return reject('owner');
  if(!modWorldFinance.sustainableSigning(w,t,{...p,week17:weekly},fee+q.fee+due20(w,t),relief,start,null,terms))return reject('budget');
  return q;
 }
 // A coach may value continuity or a young reserve more highly than a
 // colleague. This only ranks candidates, never modifies match attributes.
-function rotation17(w,t,p,staff=staff20(t),traits=modCoreStrategy.traits22(t.boss20||{id:t.formSeed??t.id},t.style)){
+function rotation17(w,t,p,staff=staff20(t),traits=modCoreStrategy.traits22(t.boss20||{id:t.formSeed??t.id},t.style),official=true){
  const brief=t.policy21,m=p.mood17;
  const played=m?.club===t.id&&m.recent?.length?rate17(p):null;
  const debt=played===null?0:Math.max(0,(target17[m.role]||0)-played);
  const habit=played===null?0:played*(traits.stubborn*.036+traits.loyalty*.014);
  const promise=m?.promise20?.kind;
- const intent=promise==='minutes'?Math.max(0,m.promise20.goal-m.promise20.total)/Math.max(1,m.promise20.left)/90*6:promise==='recover'?-7:0;
+ // A friendly is useful for fitness and development. It cannot
+ // satisfy a personal start, minutes or loan target. Medical caution
+ // still applies whenever this player takes part.
+ const intent=promise==='recover'?-7:!official?0:promise==='minutes'?Math.max(0,m.promise20.goal-m.promise20.total)/Math.max(1,m.promise20.left)/90*6:
+  promise==='start'?6*(staff.social/100)/Math.max(1,m.promise20.left):0;
  const current=modCorePlayers.effective12(p);
  const skill=(current.power+current.aim+p.mass+p.stamina)/4;
  const attention=.7+staff.adapt*.003-traits.stubborn*.002;
  const ability=overall(p)*(1-attention)+skill*attention;
  const youth=p.age<=22?(brief?.young||0)+(staff.youth-50)*.027+(traits.academy-50)*.022:p.age>=28?(traits.experienced-50)*.025:0;
  const fitStyle=((t.style??.5)-.5)*(current.power-p.mass)*.12;
- const plan=p.loan?.pact27;
+ const plan=official&&p.loan?.pact27;
  let agreement=0;
  if(plan){
   const q=modWorldLoans.progress27(w,t,p);
@@ -92,20 +124,27 @@ function rotation17(w,t,p,staff=staff20(t),traits=modCoreStrategy.traits22(t.bos
 }
 
 function resaleProfit45(price,percent,fee){
- return Math.round(Math.max(0,fee-price)*percent/100);
+ // Transfer bids are whole thousands. A profit share is a payment
+ // in euros. Rounding the percentage to a new bid would erase small
+ // claims and double a €500 entitlement on a €5,000 profit.
+ return modWorldFinance.round9(Math.max(0,fee-price)*percent/100);
 }
 function resaleShare(p,from,fee){
  const c=p.sellOn;
  return c&&c.holder===from?resaleProfit45(c.price,c.percent,fee):0;
 }
 function recordDeal(w,p,from,to,fee,type,by32){
+ delete p.rentList49;
+ const base=world42(w);
  const loan=type==='Huur'||type==='Verhuur';
+ if(base.rentRequests49)modWorldLoans.endRequests49(base,p,to,loan);
  move20(w,p,from,to,fee,type,loan);const c=p.sellOn,beneficiary=c&&w.teams[c.club];
  const share=!loan&&beneficiary&&w.teams[from]?resaleShare(p,from,fee):0;
  if(share){
   modWorldMarket.cashDay44(w,w.teams[from],share,beneficiary);
   w.teams[from].cash-=share;beneficiary.cash+=share;flow(beneficiary,'sales',share);
-  if([from,c.club].some(id=>controls42(w,id)))w.news.unshift({day:w.day,year:w.year,msg:'Doorverkoop · '+p.name+' · '+beneficiary.name+' ontvangt € '+(share*1000).toLocaleString('nl-NL')});
+  const desk=[from,c.club].find(id=>controls42(w,id));
+  if(desk)modWorldMarket.note(w,'Doorverkoop · '+p.name+' · '+beneficiary.name+' ontvangt € '+(share*1000).toLocaleString('nl-NL'),desk);
  }
  if(!loan)delete p.sellOn;
  if(!loan)talent29.sale(w,p,from,fee-share);
@@ -128,7 +167,10 @@ function contractQuote(player,years=3){
  const base=base17(player);
  const premium=years===1?1.12:years===2?1.05:years===4&&player.age<26?1.10:1;
  const signing=player.contract===0?Math.max(3,8-Math.max(0,player.age-28)*.55):0;
- return {years,weekly:base*premium,fee:Math.round(base*premium*((years-1)*.7+signing)),premium};
+ // This is the club's own editable opening offer, not an estimate of
+ // the agent's demand. Use the same payable terms on both desks.
+ const weekly=modCorePlayers.weeklyOffer49(base*premium);
+ return {years,weekly,fee:Math.round(weekly*((years-1)*.7+signing)),premium};
 }
 function needsScore(p,need){
  if(need==='anchor')return .62*p.mass+.28*p.stamina+.10*p.aim;

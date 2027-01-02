@@ -4,11 +4,15 @@ const attributes={power:'Schotkracht',aim:'Precisie',mass:'Massa',stamina:'Condi
 // Four independent inclinations with common variation in specialisation.
 // A label describes the resulting shape. It never sets an attribute.
 function shape24(p){
- const keys=Object.keys(attributes),sorted=keys.slice().sort((a,b)=>p[b]-p[a]);
- const [a,b]=sorted;
- if(p[a]-p[sorted[3]]<8)return 'Allrounder';
- if(p[a]-p[b]<3)return 'Veelzijdig';
- return {power:'Afmaker',aim:'Regisseur',mass:'Anker',stamina:'Loper'}[a];
+ const {power,aim,mass,stamina}=p;
+ const first=Math.max(power,aim),last=Math.max(mass,stamina);
+ if(Math.max(first,last)-Math.min(power,aim,mass,stamina)<8)return 'Allrounder';
+ // A specialist must lead all three other attributes by at least three.
+ if(power-Math.max(aim,last)>=3)return 'Afmaker';
+ if(aim-Math.max(power,last)>=3)return 'Regisseur';
+ if(mass-Math.max(first,stamina)>=3)return 'Anker';
+ if(stamina-Math.max(first,mass)>=3)return 'Loper';
+ return 'Veelzijdig';
 }
 function skills24(p,base,r){
  const scale=6+14*r();

@@ -3,6 +3,7 @@ const modWorldTraining=(()=>{
 const {flow}=modWorldFinance;
 const {attributes,wage}=modCorePlayers;
 const {note,cash}=modWorldMarket;
+const sessionCount49=n=>Number.isFinite(n)?n+(n===1?' sessie':' sessies'):'Aantal sessies onbekend';
 
 // health21 keeps the five legacy slots and an optional sixth for exertion.
 // Minutes build match rhythm. Tissue strain and recovery are driven by
@@ -54,6 +55,7 @@ const health21=(()=>{
   if(history.clear===until&&entries[0]?.day===w.day&&entries[0].year===w.year)return;
   const h=read(w,p),kind=result?.kind||'Blessure',recurrence=!!result?.recurrence;
   const club=t?.id||p.mood17?.club||'';
+  delete history.period49;
   history.clear=p.injuredUntil=until;
   history.returnSpan=Math.ceil(Math.sqrt(days)*(2.2+trait(p,'hervatten'))*(1-.26*careOf(t)));
   p.health21=[w.year,w.day,round(h.rhythm),round(h.load),days,round(h.acute)];
@@ -64,9 +66,12 @@ const health21=(()=>{
    if(days>=20)log.inj=(log.inj||0)+1;
    modWorldDeals.log20(w,p,'Blessure',club,days);
   }
-  if(!w.unemployed20&&w.teams?.[w.club]?.roster.includes(p)||w.teams?.[w.owner21?.active]?.roster.includes(p)){
+  // During international duty the medical staff can belong to a country.
+  // Route the notice to the player's current club, not the manager's open desk.
+  const recipient=[w.unemployed20?null:w.club,w.owner21?.active].find(id=>id&&w.teams?.[id]?.roster.includes(p));
+  if(recipient){
    w.hurt16=w.day;
-   note(w,p.name+' · '+kind.toLowerCase()+' tijdens '+context.toLowerCase()+(recurrence?' (terugval)':'')+'. '+advice(w,t,p).estimate+'.');
+   note(w,p.name+' · '+kind.toLowerCase()+' tijdens '+context.toLowerCase()+(recurrence?' (terugval)':'')+'. '+advice(w,t,p).estimate+'.',recipient).medical32=true;
   }
  }
  function rate(t,p){
@@ -127,8 +132,13 @@ const health21=(()=>{
    rehab:h.rebound,kind:h.rehab?p.med12?.injuries?.[0]?.kind||'':''};
  }
  const risk=(w,t,p)=>ready(w,t,p).risk;
+ function onDuty49(w,p){
+  const back=w.nationalCamp?.released42;
+  return p.growth12?.year===w.year&&p.growth12.lastCapDay42===w.day||
+   modWorldInternationalDuty.awayOnDuty(w,p)||back?.day===w.day&&back.ids.includes(p.id);
+ }
  function session12(w,t,p,attr,effort=2,r){
-  if(!p||!(effort>0)||p.injuredUntil>w.day||modWorldInternationalDuty.awayOnDuty(w,p))return false;
+  if(!p||!(effort>0)||p.injuredUntil>w.day||onDuty49(w,p))return false;
   const actor={id:p.id,age:p.age,fit:p.fit,stamina:p.stamina,readiness12:ready(w,t,p)};
   const spend=modCorePlayers.exert12(actor,effort);
   if(!spend)return false;
@@ -146,33 +156,64 @@ const health21=(()=>{
   const t=w.teams[b.club];
   if(!t?.roster.some(p=>p.id===b.id)){
    w.training=null;
-   note(w,'Trainingsblok beëindigd · '+b.name+' is vertrokken');
+   note(w,'Trainingsblok beëindigd · '+b.name+' is vertrokken. '+sessionCount49(b.trained21??0)+' voltooid. De club krijgt geen geld terug.');
    return;
   }
   prepareBlock12(w,t,b);
  }
+ // The same calendar and medical decision applies to a human or AI.
+ function conflict49(w,t,day){
+  return w.fixtures.find(f=>!f.sc&&!f.withdrawn22&&f.day>=day&&f.day<=day+1&&(f.h===t.id||f.a===t.id));
+ }
+ function pause49(w,t,p){
+  if(t.absent9?.includes('training')||t.insolvent22)return 'v';
+  if(p.injuredUntil>w.day)return 'b';
+  if(onDuty49(w,p))return 'i';
+  const h=read(w,p);
+  if(h.rehab)return 'r';
+  if(p.fit<77||h.acute>32)return 'h';
+  if(conflict49(w,t,w.day))return 'w';
+ }
  function prepareBlock12(w,t,b){
   if(!b||!Number.isFinite(b.start21)||w.day<=b.start21||w.day>b.due||(w.day-b.start21)%4||b.checked21===w.day)return;
-  b.checked21=w.day;
   const p=t?.roster.find(q=>q.id===b.id);if(!p)return;
+  const j=(w.day-b.start21)/4-1,slots=slots49(w,b).split('');
+  b.checked21=w.day;
   modWorldCareer.recover(w,t);
-  const h=read(w,p);
-  const pause=t.absent9?.includes('training')||p.injuredUntil>w.day||p.fit<77||h.rehab||h.acute>32||modWorldInternationalDuty.awayOnDuty(w,p)||
-   w.fixtures.some(f=>!f.sc&&f.day>=w.day&&f.day<=w.day+1&&(f.h===t.id||f.a===t.id));
-  if(pause){b.rest21++;return}
-  b.doneOn21=w.day;
-  if(session12(w,t,p,b.attr)){
-   b.before42??=p[b.attr];
-   modWorldDeals.practice12(w,t,p,b.attr,1);
-   b.trained21++;b.credited42=(b.credited42||0)+1;
+  const pause=pause49(w,t,p);
+  if(pause||slots[j]==='-'){
+   slots[j]=pause||'o';b.rest21=(b.rest21||0)+1;
+  }else{
+   b.doneOn21=w.day;
+   if(session12(w,t,p,b.attr)){
+    b.before42??=p[b.attr];
+    modWorldDeals.practice12(w,t,p,b.attr,1);
+    b.trained21=(b.trained21||0)+1;b.credited42=(b.credited42||0)+1;
+    slots[j]='g';
+   }else{
+    // Physical work was incurred, learning was not. Keep this event
+    // separate from both completed work and voluntary rest.
+    slots[j]='x';
+   }
   }
+  b.slots49=slots.join('');
  }
  const priority=f=>!f?0:f.ko||f.type==='playoff'?1:f.type==='euro'?.88:f.type==='friendly'?.16:.58;
  // Scores below are a coach's estimates, expressed as differences in perceived
  // quality. No score, hypothetical load or anticipation is written to players.
  // The physical engine still decides the cost of each actual action.
+ // Both the match plan and a longer minutes forecast may use observed
+ // fatigue, never a player's hidden recovery trait. Keep the two forecasts
+ // on the same scale. Only the match engine performs actual recovery.
+ function recoveryView49(t,p,h){
+  const pace=(2.12+.043*p.stamina+.055*facility(t,'training')+.76*centre(t))/
+    (1+Math.max(0,(p.age??24)-27)*.015+Math.sqrt(p.life20?.inj||0)*.016);
+  const factor=1-h.acute/(h.acute+38)*.36-h.rebound*.2;
+  return days=>pace*days*factor;
+ }
  function plan14(w,t,valid,f,rotate=false,explain=false){
   const day=f?.day??w.day,side=Number(f?.a===t.id);
+  const official=f?.type!=='friendly'&&f?.type!=='intl';
   const opponent=f&&w.teams?.[side?f.h:f.a];
   const context=opponent&&f.type?modWorldStakes.matchContext(w,f)?.[side]:null;
   const person=modCoreStrategy.traits22(t.boss20||t,t.style),staff=modCoreStrategy.staff20(t);
@@ -185,8 +226,12 @@ const health21=(()=>{
   const policy=modWorldRecruitment.plans14(w,t),youth=policy.youth;
   const readGame=staff.adapt/100,trust=person.stubborn/100;
   const planning=(staff.management/100*.65+careOf(t)*.24+.32)*(1+(t.policy21?.rest||0))*(1.25-policy.risk*.5);
-  // Public indications, never the opponent's hidden attributes or next XI.
-  const gap=clamp(((t.prestige??50)-(opponent?.prestige??t.prestige??50))/24,-1,1);
+  // Same public strength as matchFor, even when the editor passes a
+  // match-day selection. Neither club prestige nor today's hidden XI
+  // describes the quality of the registered five.
+  const own=opponent&&w.teams[t.id];
+  const gap=own?.roster.length&&opponent.roster.length?
+    clamp((modCorePlayers.quality(own)-modCorePlayers.quality(opponent))/24,-1,1):0;
   const pressure=clamp(((t.style??.5)-.5)*.8+((context?.push||0)+gap*.5)*readGame,-1,1);
   const next=[];
   const camps=[];
@@ -208,25 +253,26 @@ const health21=(()=>{
    const effort=(forms.reduce((s,x)=>s+(x.effort||0),0)+prior)/(1+sample/90);
    // Estimate recovery using observable condition, staff and previous work.
    // The engine's hidden vulnerability and exact recovery genes are not read.
-   const pace=(2.12+.043*p.stamina+.055*facility(t,'training')+.76*centre(t))/
-     (1+Math.max(0,p.age-27)*.015+Math.sqrt(p.life20?.inj||0)*.016);
+   const restBy=recoveryView49(t,p,h);
    let risk=0;
    const look=(g,chance)=>{
     const gap=g.day-day;
-    const capacity=pace*gap*(1-h.acute/(h.acute+38)*.36-h.rebound*.2);
+    const capacity=restBy(gap);
     const shortfall=Math.min(effort,Math.max(0,100-p.fit+effort-capacity));
     risk+=chance*priority(g)*shortfall/(1+gap*.25);
    };
    for(const g of next)look(g,1);
-   if(p.caps15)for(const g of camps)if(g.h==='n'+p.nat||g.a==='n'+p.nat)look(g,.5);
+   if(p.caps15)for(const g of camps)if(g.h==='n'+modWorldInternational.nation49(p)||g.a==='n'+modWorldInternational.nation49(p))look(g,.5);
    const fatigue=Math.max(0,90-p.fit)*.09+h.acute*.08+h.rebound*5.4;
    const rest=planning*((.98-importance*.57)*fatigue+risk*(.45-.30*importance));
    const a=p.mood17,played=a?.recent?.slice(-3)||[];
    const use=played.length?played.reduce((s,n)=>s+n,0)/played.length:0;
    const promise=a?.promise20;
-   const promised=promise?.kind==='start'?staff.social/100*6/Math.max(1,promise.left||1):0;
+   // Expose the reason to the adviser. The weight belongs in rotation17
+   // alone, not once for the candidate and again for the position.
+   const promised=official&&promise?.kind==='start';
    const plan=a?.plan14!=null?(a.plan14-a.role)*.45:0;
-   const choices=modWorldDeals.rotation17(w,t,p,staff,rotationTraits)-modCorePlayers.overall(now);
+   const choices=modWorldDeals.rotation17(w,t,p,staff,rotationTraits,official)-modCorePlayers.overall(now);
    const continuity=(h.rhythm-40)*.019*importance;
    const roomForGrowth=clamp((25-p.age)/7,0,1);
    const growth=roomForGrowth*(1-importance)*youth*(f?.type==='friendly'?13:5);
@@ -236,7 +282,7 @@ const health21=(()=>{
    const familiarity=use*trust+(1-known)*(1-readGame)*policy.confidence;
    const duels=modWorldDeals.experience24(p),experience=duels/(duels+40);
    const preference=experience*(1-2*youth)*(1+familiarity*2+importance*policy.pressure);
-   const personnel=choices*(1.18-.48*importance)+continuity+growth+promised+plan-rotation+preference;
+   const personnel=choices*(1.18-.48*importance)+continuity+growth+plan-rotation+preference;
    const tactical=shape.map(([x,y])=>{
     const location=clamp((x-.27)*4.8,-1,1),wide=Math.abs(y-.5)*2;
     const advance=(now.power+now.aim)/2-now.mass;
@@ -274,10 +320,10 @@ const health21=(()=>{
    // Attribute an omission to rest only if it could change the decision.
    if(!five.includes(p)&&five.some((q,i)=>row.scores[i]+row.rest+row.rotation>rows.find(x=>x.p===q).scores[i]+1e-8))rest.push(p.id);
    priorities[p.id]={care:row.rest,rotation:row.rotation,
-     recovery:task?.kind==='recover',minutes:task?.kind==='minutes'?
+     recovery:task?.kind==='recover',minutes:official&&task?.kind==='minutes'?
       Math.max(0,(task.goal||0)-(task.total||0))/(90*Math.max(1,task.left||1))*(staff.social/100):0};
   }
-  return {players,rest,priorities,...(explain?{importance,rows,next:next[0],context,opponent,pressure}:null)};
+  return {players,rest,priorities,...(explain?{official,importance,rows,next:next[0],context,opponent,pressure}:null)};
  }
  function arrange(w,t,valid,f){
   const mine=t.id===w.club&&!w.unemployed20&&valid.length>=5;
@@ -311,18 +357,35 @@ const health21=(()=>{
   if(care>=.4&&fit<99&&!h.days)text+=' Verwacht na een rustdag '+tomorrow+'% fit.';
   return {...h,phrase,text,tomorrow,cleared:h.days===0,kind,estimate,warning};
  }
- // Forecasts see the same rounded clinical interval that is communicated
- // to the player. The clearance test on matchday itself remains exact.
- function interval14(t,p,today){
-  const days=Math.max(0,(p.injuredUntil||0)-today),care=careOf(t);
-  if(!days)return {low:0,high:0,estimate:0,text:''};
-  const span=Math.max(1,days*(.34-.23*care));
-  const unit=days>=85?30:days>=11?7:1;
-  const low=Math.max(1,Math.floor((days-span)/unit)),high=Math.ceil((days+span)/unit);
-  const text='Verwachte terugkeer over '+low+'–'+high+' '+(unit===30?'maanden':unit===7?'weken':'dagen');
-  return {low:low*unit,high:high*unit,estimate:Math.round(unit*(low+high)*.5),text};
+ // A diagnosis books the whole layoff once. Until clearance the observer
+ // has only seen the days already missed. The start can lie in last season.
+ function knownDays49(p,event,today){
+  if(event!==p.med12?.injuries?.[0]||!(p.injuredUntil>0)||p.injuredUntil<=today)return event.days;
+  return Number.isInteger(today)?Math.max(0,event.days-(p.injuredUntil-today)):0;
  }
- return {careOf,interval14,read,used,injury,summer,recovery,risk,ready,session12,prepare,prepareBlock12,arrange,plan14,advice};
+ function longHistory49(p,today){
+  const total=p.life20?.inj||0,last=p.med12?.injuries?.[0];
+  return total&&last?.days>=20&&knownDays49(p,last,today)<20?total-1:total;
+ }
+ // Round the original clinical finding once for this staff. Re-rounding
+ // the hidden time left each day would reveal differences inside that band.
+ // Legacy careers without a diagnosis use the interval at first load.
+ // There is no inferred start date or new item in the injury history.
+ function interval14(t,p,today){
+  const remaining=(p.injuredUntil||0)-today;
+  if(remaining<=0)return {low:0,high:0,estimate:0,text:''};
+  const initial=p.med12?.injuries?.[0]?.days??p.med12?.period49??p.health21?.[4];
+  const days=Number.isInteger(initial)&&initial>=remaining?initial:remaining;
+  const elapsed=days-remaining;
+  const span=Math.max(1,days*(.34-.23*careOf(t)));
+  const unit=days>=85?30:days>=11?7:1;
+  const low=Math.max(1,Math.max(1,Math.floor((days-span)/unit))*unit-elapsed);
+  const high=Math.max(low,Math.ceil((days+span)/unit)*unit-elapsed);
+  const scale=low%unit||high%unit?1:unit;
+  const text='Verwachte terugkeer over '+low/scale+'–'+high/scale+' '+(scale===30?'maanden':scale===7?'weken':'dagen');
+  return {low,high,estimate:Math.round((low+high)*.5),text};
+ }
+ return {recoveryView49,knownDays49,longHistory49,onDuty49,conflict49,careOf,interval14,read,used,injury,summer,recovery,risk,ready,session12,prepare,prepareBlock12,arrange,plan14,advice};
 })();
 const trainingFee=p=>Math.max(8,Math.round(wage(p)*2));
 // A new club can start work on its own site before its first draw.
@@ -347,34 +410,56 @@ function guidance42(w,club,p){
   // A session already completed also counts after an injury. With none
   // so far, the last session falls on the due date itself.
   if(plan.due<=end16(w)&&((plan.trained21??7)>0||
-    plan.checked21!==plan.due&&!(p.injuredUntil>plan.due)&&!club.absent9?.includes('training')))return true;
+    plan.checked21!==plan.due&&!(p.injuredUntil>plan.due)&&!club.absent9?.includes('training')&&
+     (!plan.slots49||Array.from(plan.slots49).some((k,i)=>k==='+'&&
+      plan.start21+4*(i+1)>=Math.max(w.day,p.injuredUntil||0)))))return true;
   // Closing an unproductive block still uses one of this year's places.
   if(p.trainingYear===w.year&&p.blocks>=1)return false;
  }
  const start=Math.max(w.day,p.injuredUntil||0,busy?plan.due:0);
  return p.age<=25&&Object.keys(attributes).some(attr=>blockFits42(w,club,p,attr,start));
 }
+// A seven-character block, never a permanent training diary. Prior days of
+// an imported programme may have totals without a day-by-day explanation.
+const steps49={g:'Getraind',x:'Uitgevallen bij training',i:'Interlandreis',h:'Belasting te hoog',
+ r:'Revalidatie',b:'Geblesseerd',v:'Trainingsveld dicht',w:'Wedstrijd op dezelfde of de volgende dag',
+ o:'Extra sessie overgeslagen','?':'Niet bijgehouden'};
+const slots49=(w,b)=>b?.slots49??Array.from({length:7},(_,i)=>{
+ const day=b?.start21+(i+1)*4;
+ return day<w.day||day===b?.checked21?'?':'+';
+}).join('');
+const validPlan49=s=>typeof s==='string'&&/^[+-]{7}$/.test(s);
+function changeTraining49(w,p,requested){
+ const b=w.training,t=w.teams[w.club];
+ if(!b||b.club!==t?.id||!t?.roster.includes(p)||w.unemployed20||modWorldDeals.world42(w)!==w||
+    w.finished||w.custom||b.id!==p.id||!Number.isFinite(b.start21)||!validPlan49(requested))return false;
+ const previous=slots49(w,b);
+ const next=Array.from(previous,(key,i)=>'+-'.includes(key)&&b.start21+4*(i+1)>w.day?requested[i]:key).join('');
+ if(previous===next)return false;
+ b.slots49=next;
+ return true;
+}
 // Shared execution for either coach. The booking itself, including
 // payment and the number of sessions, never depends on the controller.
-function bookTraining42(w,club,p,attr){
- if(!blockFits42(w,club,p,attr,w.day)||modWorldDeals.world42(w)!==w||
+function bookTraining42(w,club,p,attr,slots='+++++++'){
+ if(!validPlan49(slots)||!slots.includes('+')||!blockFits42(w,club,p,attr,w.day)||modWorldDeals.world42(w)!==w||
     w.training?.club===club.id||club.course12)return false;
  const fee=trainingFee(p);
  if(club.cash<fee||!modWorldLicence.permit11(w,club,'project',fee,0).ok)return false;
  const manual=!w.unemployed20&&w.club===club.id;
  if(manual&&w.training)return false;
  club.cash-=fee;flow(club,'projects',fee);
- const plan={year:w.year,id:p.id,name:p.name,attr,due:w.day+28,club:club.id,starts:p.starts||0,start21:w.day,trained21:0,rest21:0};
+ const plan={year:w.year,id:p.id,name:p.name,attr,due:w.day+28,club:club.id,starts:p.starts||0,start21:w.day,trained21:0,rest21:0,slots49:slots,paid49:fee};
  if(manual){
   w.training=plan;
   note(w,p.name+' begint vier weken '+attributes[attr].toLowerCase()+' · '+cash(fee));
  }else club.course12=plan;
  return true;
 }
-function scheduleTraining(w,id,attr){
+function scheduleTraining(w,id,attr,slots){
  if(w.unemployed20)return false;
  const club=w.teams[w.club],p=club?.roster.find(q=>q.id===id);
- return bookTraining42(w,club,p,attr);
+ return bookTraining42(w,club,p,attr,slots);
 }
 function releaseTraining12(w){
  const plan=w.training,t=w.teams[plan?.club];
@@ -408,10 +493,11 @@ function finishBlock12(w,t,plan){
  const trained=sessions>0;
  if(trained){
   const pending=sessions-(plan.credited42||0);
-  if(pending>0)modWorldDeals.practice12(w,t,p,plan.attr,pending);
+  if(pending>0)modWorldDeals.practice12(w,t,p,plan.attr,pending,true);
   modWorldDeals.relations21.check(w,t,p,'training');
  }
- if(p.life20)p.life20.block24={year:w.year,day:w.day,club:t.id,attr:plan.attr,sessions,rest:plan.rest21||0,before,after:p[plan.attr],trained};
+ if(p.life20)p.life20.block24={year:w.year,day:w.day,club:t.id,attr:plan.attr,sessions,rest:plan.rest21||0,before,after:p[plan.attr],trained,
+  ...(plan.slots49?{slots49:plan.slots49,paid49:plan.paid49}:{})};
  return {before,after:p[plan.attr],sessions};
 }
 function completeTraining(w){
@@ -419,11 +505,12 @@ function completeTraining(w){
  if(!plan||w.day<plan.due)return;
  w.training=null;
  const t=w.teams[plan.club],p=t?.roster.find(q=>q.id===plan.id);
- if(!p){note(w,'Trainingsblok beëindigd · '+plan.name+' is vertrokken');return}
+ if(!p){note(w,'Trainingsblok beëindigd · '+plan.name+' is vertrokken. '+sessionCount49(plan.trained21??0)+' voltooid. De club krijgt geen geld terug.');return}
  const {before,sessions}=finishBlock12(w,t,plan);
+ const injuries=plan.slots49?.split('x').length-1||0;
  const result=before===p[plan.attr]?'geen meetbare verandering':before+' → '+p[plan.attr];
- note(w,'Trainingsrapport · '+p.name+' · '+attributes[plan.attr]+' · '+result+(plan.trained21==null?'':' · '+sessions+' sessies, '+plan.rest21+' rustmomenten'));
+ modWorldMarket.clock346.report(w,'Trainingsrapport · '+p.name+' · '+attributes[plan.attr]+' · '+result+(plan.trained21==null?'':' · '+sessionCount49(sessions)+', '+(plan.rest21??0)+' overgeslagen'+(injuries?' · '+injuries+' uitgevallen':'')),16);
 }
 
-return {preparing42,completeTraining,scheduleTraining,bookTraining42,guidance42,trainingFee,health21,finishBlock12,releaseTraining12};
+return {steps49,slots49,sessionCount49,changeTraining49,preparing42,completeTraining,scheduleTraining,bookTraining42,guidance42,trainingFee,health21,finishBlock12,releaseTraining12};
 })();

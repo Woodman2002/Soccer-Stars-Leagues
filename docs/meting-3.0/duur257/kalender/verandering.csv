@@ -1,0 +1,100 @@
+selectie;basis;start;van;tot;n;omhoog;gelijk;omlaag;verandering
+drie openingen;niveau;alles;1;6;263;190;5;68;2.06844
+drie openingen;niveau;alles;6;11;263;131;5;127;-0.54981
+drie openingen;niveau;alles;1;11;263;170;2;91;1.51863
+drie openingen;niveau;1;1;6;64;41;2;21;1.12187
+drie openingen;niveau;1;6;11;64;27;1;36;-1.3375
+drie openingen;niveau;1;1;11;64;34;0;30;-0.21563
+drie openingen;niveau;2;1;6;64;47;0;17;1.66563
+drie openingen;niveau;2;6;11;64;28;1;35;-0.9625
+drie openingen;niveau;2;1;11;64;38;0;26;0.70312
+drie openingen;niveau;3;1;6;61;43;1;17;1.87541
+drie openingen;niveau;3;6;11;61;32;2;27;-0.11148
+drie openingen;niveau;3;1;11;61;42;2;17;1.76393
+drie openingen;niveau;4;1;6;59;47;2;10;2.85424
+drie openingen;niveau;4;6;11;59;37;0;22;0.09492
+drie openingen;niveau;4;1;11;59;44;0;15;2.94915
+drie openingen;niveau;5;1;6;15;12;0;3;5.52
+drie openingen;niveau;5;6;11;15;7;1;7;0.25333
+drie openingen;niveau;5;1;11;15;12;0;3;5.77333
+drie openingen;groep;alles;1;6;263;190;5;68;2.06844
+drie openingen;groep;alles;6;11;263;131;5;127;-0.54981
+drie openingen;groep;alles;1;11;263;170;2;91;1.51863
+drie openingen;groep;55 tot 70;1;6;123;92;3;28;2.26667
+drie openingen;groep;55 tot 70;6;11;123;70;3;50;-0.41951
+drie openingen;groep;55 tot 70;1;11;123;90;2;31;1.84715
+drie openingen;groep;70 tot 85;1;6;97;67;1;29;1.25155
+drie openingen;groep;70 tot 85;6;11;97;39;2;56;-1.16701
+drie openingen;groep;70 tot 85;1;11;97;52;0;45;0.08454
+drie openingen;groep;85 en hoger;1;6;11;3;1;7;-0.74545
+drie openingen;groep;85 en hoger;6;11;11;4;0;7;-0.36364
+drie openingen;groep;85 en hoger;1;11;11;3;0;8;-1.10909
+drie openingen;groep;onder 55;1;6;32;28;0;4;4.75
+drie openingen;groep;onder 55;6;11;32;18;0;14;0.75625
+drie openingen;groep;onder 55;1;11;32;25;0;7;5.50625
+drie zonder faillissement;niveau;alles;1;6;246;180;5;61;2.27805
+drie zonder faillissement;niveau;alles;6;11;246;128;4;114;0.0439
+drie zonder faillissement;niveau;alles;1;11;246;167;2;77;2.32195
+drie zonder faillissement;niveau;1;1;6;63;40;2;21;1.11746
+drie zonder faillissement;niveau;1;6;11;63;27;1;35;-0.80317
+drie zonder faillissement;niveau;1;1;11;63;34;0;29;0.31429
+drie zonder faillissement;niveau;2;1;6;62;46;0;16;1.80323
+drie zonder faillissement;niveau;2;6;11;62;28;1;33;-0.23871
+drie zonder faillissement;niveau;2;1;11;62;38;0;24;1.56452
+drie zonder faillissement;niveau;3;1;6;58;42;1;15;2.27931
+drie zonder faillissement;niveau;3;6;11;58;31;2;25;0.15172
+drie zonder faillissement;niveau;3;1;11;58;42;2;14;2.43103
+drie zonder faillissement;niveau;4;1;6;52;42;2;8;3.11154
+drie zonder faillissement;niveau;4;6;11;52;36;0;16;1.16538
+drie zonder faillissement;niveau;4;1;11;52;42;0;10;4.27692
+drie zonder faillissement;niveau;5;1;6;11;10;0;1;7.65455
+drie zonder faillissement;niveau;5;6;11;11;6;0;5;0.61818
+drie zonder faillissement;niveau;5;1;11;11;11;0;0;8.27273
+drie zonder faillissement;groep;alles;1;6;246;180;5;61;2.27805
+drie zonder faillissement;groep;alles;6;11;246;128;4;114;0.0439
+drie zonder faillissement;groep;alles;1;11;246;167;2;77;2.32195
+drie zonder faillissement;groep;55 tot 70;1;6;116;88;3;25;2.37931
+drie zonder faillissement;groep;55 tot 70;6;11;116;70;2;44;0.42759
+drie zonder faillissement;groep;55 tot 70;1;11;116;90;2;24;2.8069
+drie zonder faillissement;groep;70 tot 85;1;6;95;66;1;28;1.36842
+drie zonder faillissement;groep;70 tot 85;6;11;95;39;2;54;-0.68421
+drie zonder faillissement;groep;70 tot 85;1;11;95;52;0;43;0.68421
+drie zonder faillissement;groep;85 en hoger;1;6;11;3;1;7;-0.74545
+drie zonder faillissement;groep;85 en hoger;6;11;11;4;0;7;-0.36364
+drie zonder faillissement;groep;85 en hoger;1;11;11;3;0;8;-1.10909
+drie zonder faillissement;groep;onder 55;1;6;24;23;0;1;6.775
+drie zonder faillissement;groep;onder 55;6;11;24;15;0;9;1.25833
+drie zonder faillissement;groep;onder 55;1;11;24;22;0;2;8.03333
+alle peildagen zonder faillissement;niveau;alles;1;6;231;172;4;55;2.24502
+alle peildagen zonder faillissement;niveau;alles;6;11;231;123;4;104;0.20779
+alle peildagen zonder faillissement;niveau;alles;1;11;231;161;2;68;2.45281
+alle peildagen zonder faillissement;niveau;1;1;6;63;40;2;21;1.11746
+alle peildagen zonder faillissement;niveau;1;6;11;63;27;1;35;-0.80317
+alle peildagen zonder faillissement;niveau;1;1;11;63;34;0;29;0.31429
+alle peildagen zonder faillissement;niveau;2;1;6;60;45;0;15;1.81
+alle peildagen zonder faillissement;niveau;2;6;11;60;28;1;31;-0.11
+alle peildagen zonder faillissement;niveau;2;1;11;60;38;0;22;1.7
+alle peildagen zonder faillissement;niveau;3;1;6;56;42;1;13;2.41429
+alle peildagen zonder faillissement;niveau;3;6;11;56;31;2;23;0.44286
+alle peildagen zonder faillissement;niveau;3;1;11;56;42;2;12;2.85714
+alle peildagen zonder faillissement;niveau;4;1;6;44;37;1;6;3.37727
+alle peildagen zonder faillissement;niveau;4;6;11;44;33;0;11;1.85909
+alle peildagen zonder faillissement;niveau;4;1;11;44;39;0;5;5.23636
+alle peildagen zonder faillissement;niveau;5;1;6;8;8;0;0;6.975
+alle peildagen zonder faillissement;niveau;5;6;11;8;4;0;4;-0.175
+alle peildagen zonder faillissement;niveau;5;1;11;8;8;0;0;6.8
+alle peildagen zonder faillissement;groep;alles;1;6;231;172;4;55;2.24502
+alle peildagen zonder faillissement;groep;alles;6;11;231;123;4;104;0.20779
+alle peildagen zonder faillissement;groep;alles;1;11;231;161;2;68;2.45281
+alle peildagen zonder faillissement;groep;55 tot 70;1;6;105;83;2;20;2.57524
+alle peildagen zonder faillissement;groep;55 tot 70;6;11;105;66;2;37;0.74857
+alle peildagen zonder faillissement;groep;55 tot 70;1;11;105;86;2;17;3.32381
+alle peildagen zonder faillissement;groep;70 tot 85;1;6;93;65;1;27;1.36344
+alle peildagen zonder faillissement;groep;70 tot 85;6;11;93;39;2;52;-0.61075
+alle peildagen zonder faillissement;groep;70 tot 85;1;11;93;52;0;41;0.75269
+alle peildagen zonder faillissement;groep;85 en hoger;1;6;11;3;1;7;-0.74545
+alle peildagen zonder faillissement;groep;85 en hoger;6;11;11;4;0;7;-0.36364
+alle peildagen zonder faillissement;groep;85 en hoger;1;11;11;3;0;8;-1.10909
+alle peildagen zonder faillissement;groep;onder 55;1;6;22;21;0;1;5.89091
+alle peildagen zonder faillissement;groep;onder 55;6;11;22;14;0;8;1.37273
+alle peildagen zonder faillissement;groep;onder 55;1;11;22;20;0;2;7.26364

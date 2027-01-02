@@ -17,7 +17,7 @@ async function executeJob({job,w,saved,options},progress=()=>{},pause){
    if(saved.controls?.length)f.human22=saved.m.teams[saved.controls[0]].id;const finished=simulate(saved.m);commitMatch(w,f,finished.score,finished.winner,finished);
   }else if(f)simulateFixture(w,f,true);
  }else if(job==='season'){
-  if(!newSeason(w,options?.destination))throw Error('De bestuursbeslissing is niet meer beschikbaar');
+  if(!newSeason(w,options?.destination,options?.quit===true))throw Error('De bestuursbeslissing is niet meer beschikbaar');
  }else throw Error('Onbekende spelopdracht');
  return w;
 }
@@ -48,26 +48,38 @@ async function runJob(data,notify=()=>{},create=()=>new Worker(new URL('../world
  }
  // A fallback starts over with the untouched input. A click must not
  // rewind a previously acknowledged day or skip the requested boundary.
- let worker,timer,earliest=data.w?.day;
+ let worker,timer,earliest=data.w?.day,acknowledged=-1,closed=false;
  const pause=day=>signal?.aborted&&day>=earliest;
  try{
   worker=create();
   const result=await new Promise((ok,fail)=>{
-   const touch=()=>{clearTimeout(timer);timer=setTimeout(()=>ok(null),90000)};
+   function finish(result,error){
+    if(closed)return;
+    closed=true;clearTimeout(timer);
+    if(error)fail(error);else ok(result);
+   }
+   const touch=()=>{clearTimeout(timer);timer=setTimeout(()=>finish(null),90000)};
    worker.onmessage=({data})=>{
-    if(data.progress){
+    if(closed)return;
+    if(data?.progress){
+     if(data.progress.dayDone){
+      // Do not acknowledge one day twice or extend the timeout on a
+      // repeated completion. The next day may already be in progress.
+      if(data.progress.day<=acknowledged)return;
+      acknowledged=data.progress.day;
+     }
      touch();notify(data.progress);
      if(checkDay&&data.progress.dayDone){
       const day=data.progress.day,pauseAfterDay=pause(day);
       earliest=pauseAfterDay?day:day+1;
-      try{worker.postMessage({pauseAfterDay})}catch{ok(null)}
+      try{worker.postMessage({pauseAfterDay})}catch{finish(null)}
      }
      return
     }
-    if(data.error)fail(new Error(data.error));else ok(data.w||null);
+    if(data?.error)finish(null,new Error(data.error));else finish(data?.w||null);
    };
-   worker.onmessageerror=worker.onerror=e=>{e.preventDefault?.();ok(null)};
-   touch();try{worker.postMessage(checkDay?{...request,checkDay}:request)}catch{ok(null)}
+   worker.onmessageerror=worker.onerror=e=>{e.preventDefault?.();finish(null)};
+   touch();try{worker.postMessage(checkDay?{...request,checkDay}:request)}catch{finish(null)}
   });
   if(result)return complete(result);
  }catch(error){if(worker)throw error}

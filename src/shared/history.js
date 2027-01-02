@@ -33,6 +33,11 @@ const hall32=(()=>{
    if((r.national?w.coach:obj?.c)===r.c&&(!r.national||r.id==='me')&&!(w.coach===r.c&&r.id!=='me')){open.set(r.c,r);continue}
    r.end=Math.max(r.start,h.checkYear===w.year-1?h.check:now);
    r.why=r.national?'Einde bondsperiode':h.ends?.[r.id]||(!obj?'Gestopt':obj.c?'Overstap':'Einde dienstverband');
+   // Close sponsorship at the same handover as the outgoing job. A
+   // voluntary move already settled against the original pay packet.
+   // detach skips settled plans and agreements with another employer.
+   if(w.teams[r.c]&&w.education49?.people?.[r.id])
+    modWorldEducation.detach(w,w.teams[r.c],obj?.b||{id:r.id});
    if(!r.national&&w.teams[r.c])link(w,r.id,'c',r.c,r.why.includes('ntslag')?-13:obj?.c?-3:1,r.why,true);
   }
   delete h.ends;
@@ -86,7 +91,18 @@ const hall32=(()=>{
    if(m===month(w)&&report)y.samples[k]=(y.samples[k]||0)+1;
   }
  }
- function leave(w,b,why){if(!b||!w.globe20)return;const h=data(w);(h.ends??={})[b.id]=why}
+ function leave(w,b,why){
+  if(!b||!w.globe20)return;
+  const h=data(w);(h.ends??={})[b.id]=why;
+  const c=b.deal21;
+  // Record only a term which took effect. An unstarted renewal is
+  // separate. The personal trainer already has a contract ledger.
+  if(!c||b.id==='me'||b.caretaker21||c.start>w.year)return;
+  const until=c.renew22?c.start+c.years-1:c.until;
+  if(until<=w.year||!Number.isSafeInteger(until))return;
+  const spell=h.spells.findLast(s=>!s.end&&!s.national&&s.id===b.id&&s.c===c.club);
+  if(spell)spell.contractUntil49=until
+ }
  function value(w,id,type,target,reverse=false){
   const l=w.hall32?.links[id]?.[type+target];if(!l)return 0;
   return Math.round((reverse?l.back:l.val)*Math.exp(-Math.max(0,stamp(w)-l.last)/(Math.abs(l.val)>20?2300:860)))
@@ -108,7 +124,10 @@ const hall32=(()=>{
  }
  function contact(w,t,p,score,msg){
   if(!t?.boss20||!score||!p)return;
-  modWorldCoachRecord.social(w,t.boss20.id,p,score);
+  if(!t.lesson49||!modWorldCoachRecord.study49.cover(w,t)){
+   modWorldCoachRecord.social(w,t.boss20.id,p,score);
+   if(w.practice49)modWorldCoachRecord.study49.contact(w,t,score)
+  }
   name(w,p);link(w,t.boss20.id,'p',p.id,Math.sign(score)*Math.ceil(Math.abs(score)*.6),msg,false,Math.round(score*1.6))
  }
  function transaction(w,p,from,to,fee,type,by,net=fee){
@@ -134,6 +153,7 @@ const hall32=(()=>{
   if(!loan)p.purchase32={id,c:to,start:row.start,fee,cost:fee+signing+52*row.wage};
   const prior=h.buys[to+'|'+p.id];
   if(prior)closeBuy(w,prior);
+  if(w.practice49)modWorldCoachRecord.study49.transfer(w,t,row);
   h.buys[to+'|'+p.id]=row;
   if(value(w,id,'p',p.id)>4)link(w,id,'p',p.id,4,'Opnieuw samengewerkt bij '+t.name,true,6)
  }
@@ -180,6 +200,7 @@ const hall32=(()=>{
    if(y.progress?.[r.id])y.progress[r.id][2]=assessment(y,r.id).now
   }
   modWorldCoachRecord.development(w,by);
+  if(w.practice49)modWorldCoachRecord.study49.review(w);
  }
  function wrapBuys(w){
   for(const [k,r] of entries(data(w).buys)){
@@ -225,6 +246,7 @@ const hall32=(()=>{
    if(t&&!f.forfeit14){follow(w,t,f,rows);modWorldCoachRecord.young(w,t,rows)}
    if(b&&!(f.human22===c&&b.id!=='me')){
     ids[s]=b.id;name(w,b);
+    if(w.practice49)modWorldCoachRecord.study49.match(w,t,b,f,s,rows);
     const r=[f.day,c,k,f.sc[s],f.sc[1-s],...mark(w,t,w.teams[o.id],f,s,teams),o.id,+!!f.forfeit14?.double,f.pens?f.winner===c?1:-1:0,f.type==='decider'?-1:+!!f.pool21];
     r.push(s);if(f.type==='euro')r.push(f.stage);
     (y.form[b.id]??=[]).push(r);
@@ -277,9 +299,14 @@ const hall32=(()=>{
     (.26*g+.24*created+.21*def+.24*star)/(games+2.6)*level;
  }
  const regional=(w,c)=>w.teams[c]?.country||(modDataNations.nations.find(n=>'n'+n.c===c)?.k==='UEFA'?'UEFA':null);
+ // The yearbook and the actual election must rank the same eligible
+ // players in the given competition. Never substitute global form.
+ function nominees33(board,m=0){
+  return entries(board).filter(([,r])=>r[2]>=(m?75:45)&&r[4]&&(!m||r[1]>=2))
+   .sort(([,a],[,b])=>playerScore(b)-playerScore(a)||b[2]-a[2]||b[7]-a[7]);
+ }
  function winners(w,k,board,coaches,m=0){
-  const y=current(w),pool=entries(board).filter(([,r])=>r[2]>=(m?75:45)&&r[4]&&(!m||r[1]>=2));
-  pool.sort(([,a],[,b])=>playerScore(b)-playerScore(a)||b[2]-a[2]||b[7]-a[7]);
+  const y=current(w),pool=nominees33(board,m);
   const award=(type,id,c,val)=>{if(id)y.prizes.push([k,type,id,c,m,val])};
   for(const [type,who] of [['P',pool[0]],['Y',pool.find(([id])=>y.elig[id]<=20)]])if(who){
    const [id,r]=who;award(type,id,r[0],type==='Y'?y.elig[id]:Math.round(r[5]/r[4]))
@@ -366,6 +393,7 @@ const hall32=(()=>{
     if(delta)link(w,id,'b',c+'|'+t.board20.name,Math.round(delta*.65),'Evaluatie · plaats '+x.place,false,Math.round(delta))
    }
   }
+  for(const f of w.fixtures)if(f.type==='supercup'&&f.winner)title(key(f),f.winner);
   for(const [k,c] of entries(w.winners))if(w.globe20.nations[c])title('intl/'+k,c);
   function title(k,c,type='C'){
    const who=lastCoach(w,y,k,c,type);
@@ -397,8 +425,9 @@ const hall32=(()=>{
  }
  function grow(w,b,level,style,games,load){
   const y=current(w);identity(b,level,style);
-  // Personal estimates settle after annual player development, once per season.
-  if(b.id==='me'||b.learn32===w.year)return mean(b.craft32);
+  // Every coach learns here. Older saves can have a completed personal
+  // review without a learn32 marker. Never teach that season twice.
+  if(b.learn32===w.year||b.id==='me'&&y.skills34)return mean(b.craft32);
   const r=modCoreRandom.random(modCoreRandom.hash(w.seed+'/'+b.id+'/'+w.year+'/vak')),v=modCoreStrategy.traits22(b,style);
   const exp=y.form[b.id]||[],n=exp.length||games||0,transfers=y.grade[b.id],jobs=new Set(exp.map(x=>x[1])).size;
   if(!n&&!transfers)return level;
@@ -519,9 +548,10 @@ const hall32=(()=>{
    for(const {b,score,buy} of shortlist){
     if(index>=4)break;
     const contract=modWorldDeals.draftCoach21(w,t,start,b);
-    if(budget&&b.id!=='me'&&!budget.fits(contract.pay,buy))continue;
+    const sign=b.id==='me'?0:modWorldCoachFinance.signing49(w,t,b,contract.pay,contract.until);
+    if(budget&&b.id!=='me'&&!budget.fits(contract.pay,buy,sign))continue;
     const exit=t.boss20.deal21?.until>=start?t.boss20.deal21.exit:0;
-    const fee=buy+(exit||0)+(b.id==='me'?0:Math.round(contract.pay*.04));
+    const fee=buy+(exit||0)+sign;
     if(!modWorldDeals.coachPermit11(w,t,fee,contract.pay).ok)continue;
     const last=old.find(z=>z.c===t.id&&z.id===b.id&&z.at===b.at);
     const stage=Math.min(index>=2?2:index?3:4,(last?.stage||0)+Number(last?.day!==w.day));
@@ -549,5 +579,5 @@ const hall32=(()=>{
   }
   return a
  }
- return {sync,development,leave,live,me,value,link,affinity,contact,transaction,outcome,match,assessment,finish,review,archive,align,grow,scout,endMonth,totals,stamp,month,age,years,current,data,key,playerScore}
+ return {sync,development,leave,live,me,value,link,affinity,contact,transaction,outcome,match,assessment,finish,review,archive,align,grow,scout,endMonth,totals,stamp,month,age,years,current,data,key,playerScore,nominees33}
 })();

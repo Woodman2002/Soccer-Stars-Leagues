@@ -45,19 +45,27 @@ test('Geen opgelegde carrièreladder. Een 91 wil in de vierde divisie praten, ee
 });
 
 test('Open contracten geven onzekerheid over speeltijd. Getekende vertrekkers tellen niet meer als concurrent',()=>{
- const w=fixture(oudeBeginstand(23901)),p=peak(w),t=w.teams.c36;
- const ask=()=>B.contract42(w,t,null,p,3);
- const q=ask(),path=R.minutes42(w,t,p,q.role,'next');
- assert.equal(q.share42,path.share);assert.ok(q.access42<q.share42);
- const rights=t.roster.filter(x=>x.contract===1);
- assert.ok(rights.length);
- w.summer42=rights.map(x=>({year:w.year,day:w.day,from:t.id,to:'c3',id:x.id,years:3,weekly:x.week17,
-   role:x.mood17.role,signing:0,fee:0,start:173,summer42:true}));
- const certain=ask();
- assert.equal(certain.share42,q.share42);
- assert.ok(certain.access42>q.access42&&certain.weekly<q.weekly);
- assert.equal(certain.games42,q.games42);
- assert.ok(rights.every(x=>t.roster.includes(x)&&x.contract===1));
+ const w=fixture(oudeBeginstand(23901)),p=peak(w);
+ for(const id of ['c36','c37']){
+  const t=w.teams[id];
+  const ask=()=>B.contract42(w,t,null,p,3);
+  const q=ask(),path=R.minutes42(w,t,p,q.role,'next');
+  assert.equal(q.share42,path.share);assert.ok(q.access42<q.share42);
+  const rights=t.roster.filter(x=>x.contract===1);
+  assert.ok(rights.length);
+  w.summer42=rights.map(x=>({year:w.year,day:w.day,from:t.id,to:'c3',id:x.id,years:3,weekly:x.week17,
+    role:x.mood17.role,signing:0,fee:0,start:173,summer42:true}));
+  const certain=ask();
+  assert.equal(certain.share42,q.share42);
+  assert.ok(certain.access42>q.access42);
+  assert.ok(certain.minimum<q.minimum);
+  // The reservation wage falls in both cases. With Liverpool both requests
+  // still fall on the same €100 step. With Chelsea the opening price changes.
+  assert.deepEqual([q.weekly,certain.weekly],id==='c36'?[12.7,12.7]:[14.3,14.1]);
+  assert.equal(certain.games42,q.games42);
+  assert.ok(rights.every(x=>t.roster.includes(x)&&x.contract===1));
+  delete w.summer42;
+ }
  const other=B.employer42(w,'extHON'),a=player(B.employer42(w,'extNZL'),'p1gitutq-14');
  const outside=B.contract42(w,other,null,a,1,5);
  assert.equal(outside.share42,R.minutes42(w,other,a,5,'next').share);

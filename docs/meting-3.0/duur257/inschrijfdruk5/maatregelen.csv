@@ -1,0 +1,16 @@
+S;id;club;land;opening;dag;niveau;maatregel;van;kas;loon_open;dag_gedekt;terugval;jaarbesluit
+4;c19;FC Volendam;Nederland;D4;0;5;uitgavenlimiet;-1;-58028;12361;;;points
+4;c19;FC Volendam;Nederland;D4;7;6;verbod;5;-52590;25010;;;points
+4;c32;MVV Maastricht;Nederland;W;7;1;volgen;0;45079;0;10;105;ban
+4;c32;MVV Maastricht;Nederland;W;105;5;uitgavenlimiet;1;0;3413;;;ban
+4;c32;MVV Maastricht;Nederland;W;133;6;verbod;5;0;28385;;;ban
+4;c236;Oostende;België;W;0;1;volgen;-1;10847;0;0;133;ban
+4;c236;Oostende;België;W;133;5;uitgavenlimiet;1;0;670;;;ban
+4;c236;Oostende;België;W;161;6;verbod;5;-85;4282;;;ban
+4;c268;Mafra;Portugal;W;0;6;verbod;-1;-730;84224;;;refuse
+5;c19;FC Volendam;Nederland;D3;0;6;verbod;-1;-21860;81288;;;bankrupt
+5;c19;FC Volendam;Nederland;D3;14;5;uitgavenlimiet;6;0;91477;;;bankrupt
+5;c19;FC Volendam;Nederland;D3;21;6;verbod;5;0;91405;;;bankrupt
+5;c32;MVV Maastricht;Nederland;W;0;6;verbod;-1;-27896;57864;;;bankrupt
+5;c236;Oostende;België;D4;0;6;verbod;-1;-9479;7339;;;refuse
+5;c268;Mafra;Portugal;W;0;6;verbod;-1;-12942;108657;;;bankrupt

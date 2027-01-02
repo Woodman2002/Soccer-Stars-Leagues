@@ -1,0 +1,374 @@
+{
+  "bron": "99e825dc4a1599e30c8ef087c4d000fc438ed255fb026dde808d7e570f447510",
+  "vergelijking": "3e30c1985f22bc1024efe372256a77cf08c4b3dd3edd4fec0133205d78c4f8bb",
+  "dossiers": [
+    {
+      "naam": "Josh Thompson",
+      "id": "p1a81q3f-0",
+      "jaar": 1,
+      "vrije_biedingen": [
+        {
+          "club": "c90",
+          "dag": 1,
+          "loon": 1725,
+          "tekengeld": 17000,
+          "rol": 2,
+          "duur": 3
+        },
+        {
+          "club": "c7",
+          "dag": 1,
+          "loon": 1675,
+          "tekengeld": 3000,
+          "rol": 2,
+          "duur": 3
+        },
+        {
+          "club": "c214",
+          "dag": 1,
+          "loon": 1825,
+          "tekengeld": 3000,
+          "rol": 2,
+          "duur": 3
+        },
+        {
+          "club": "c60",
+          "dag": 2,
+          "loon": 2000,
+          "tekengeld": 2000,
+          "rol": 4,
+          "duur": 3
+        }
+      ],
+      "vrije_komst": {
+        "club": "c90",
+        "dag": 1,
+        "loon": 1725,
+        "tekengeld": 17000,
+        "rol": 2,
+        "duur": 3,
+        "komst": 2,
+        "afkoop": 254000
+      },
+      "start_vergelijking": 22,
+      "laatste_dag": 22,
+      "beoogde_koper": "c92",
+      "prijsverkenning": [
+        {
+          "dag": 22,
+          "schatting": 59,
+          "vraag": 253000,
+          "overweging": 253000
+        }
+      ],
+      "bod_koper": [],
+      "beoordeling": [
+        {
+          "dag": 22,
+          "sport": 4.172,
+          "aftrek": 4.883,
+          "totaal": -0.711
+        }
+      ],
+      "transacties_koper": [
+        {
+          "dag": 22,
+          "type": "Huur",
+          "speler": "Sem Hoekstra",
+          "van": "c5",
+          "bedrag": 28000
+        }
+      ],
+      "club_na_vergelijking": "c90"
+    },
+    {
+      "naam": "Pape Ndzana",
+      "id": "ptjf886-0",
+      "jaar": 1,
+      "vrije_biedingen": [],
+      "vrije_komst": null,
+      "start_vergelijking": 22,
+      "laatste_dag": 23,
+      "beoogde_koper": "c32",
+      "prijsverkenning": [
+        {
+          "dag": 22,
+          "schatting": 46,
+          "vraag": 51000,
+          "overweging": 56000
+        }
+      ],
+      "bod_koper": [
+        {
+          "dag": 22,
+          "prijs": 56000,
+          "loon": 460,
+          "tekengeld": 1000
+        }
+      ],
+      "beoordeling": [
+        {
+          "dag": 22,
+          "sport": 10.874,
+          "aftrek": 2.142,
+          "totaal": 8.731
+        }
+      ],
+      "transacties_koper": [
+        {
+          "dag": 23,
+          "type": "Transfer",
+          "speler": "Bilal El Mansouri",
+          "van": "c233",
+          "bedrag": 23000
+        },
+        {
+          "dag": 23,
+          "type": "Transfer",
+          "speler": "Jens Mulder",
+          "van": "c21",
+          "bedrag": 154000
+        }
+      ],
+      "club_na_vergelijking": "c29"
+    },
+    {
+      "naam": "Jesse van der Veen",
+      "id": "p1o6rlyi-0",
+      "jaar": 2,
+      "vrije_biedingen": [
+        {
+          "club": "c32",
+          "dag": 0,
+          "loon": 1825,
+          "tekengeld": 34000,
+          "rol": 7,
+          "duur": 4
+        },
+        {
+          "club": "c111",
+          "dag": 0,
+          "loon": 1475,
+          "tekengeld": 2000,
+          "rol": 0,
+          "duur": 3
+        },
+        {
+          "club": "c248",
+          "dag": 1,
+          "loon": 1575,
+          "tekengeld": 19000,
+          "rol": 0,
+          "duur": 3
+        }
+      ],
+      "vrije_komst": {
+        "club": "c248",
+        "dag": 1,
+        "loon": 1575,
+        "tekengeld": 19000,
+        "rol": 0,
+        "duur": 3,
+        "komst": 2,
+        "afkoop": 537000
+      },
+      "start_vergelijking": 0,
+      "laatste_dag": 5,
+      "beoogde_koper": "c111",
+      "prijsverkenning": [],
+      "bod_koper": [
+        {
+          "dag": 0,
+          "prijs": 0,
+          "loon": 1475,
+          "tekengeld": 2000
+        }
+      ],
+      "beoordeling": [],
+      "transacties_koper": [
+        {
+          "dag": 2,
+          "type": "Huur",
+          "speler": "Callum Holt",
+          "van": "c45",
+          "bedrag": 293000
+        },
+        {
+          "dag": 2,
+          "type": "Transfervrij",
+          "speler": "Elvis Šehić",
+          "van": "free",
+          "bedrag": 0
+        },
+        {
+          "dag": 4,
+          "type": "Huur",
+          "speler": "Jesús Moreno",
+          "van": "c108",
+          "bedrag": 837000
+        },
+        {
+          "dag": 5,
+          "type": "Huur",
+          "speler": "Moussa Mayele",
+          "van": "c71",
+          "bedrag": 417000
+        }
+      ],
+      "club_na_vergelijking": "c248"
+    },
+    {
+      "naam": "Daniel Costa",
+      "id": "p12pwft0-0",
+      "jaar": 2,
+      "vrije_biedingen": [
+        {
+          "club": "c249",
+          "dag": 0,
+          "loon": 700,
+          "tekengeld": 1000,
+          "rol": 0,
+          "duur": 3
+        },
+        {
+          "club": "c60",
+          "dag": 1,
+          "loon": 750,
+          "tekengeld": 1000,
+          "rol": 0,
+          "duur": 3
+        }
+      ],
+      "vrije_komst": {
+        "club": "c60",
+        "dag": 1,
+        "loon": 750,
+        "tekengeld": 1000,
+        "rol": 0,
+        "duur": 3,
+        "komst": 2,
+        "afkoop": 156000
+      },
+      "start_vergelijking": 22,
+      "laatste_dag": 23,
+      "beoogde_koper": "c119",
+      "prijsverkenning": [
+        {
+          "dag": 23,
+          "schatting": 52,
+          "vraag": 154000,
+          "overweging": 154000
+        }
+      ],
+      "bod_koper": [],
+      "beoordeling": [
+        {
+          "dag": 23,
+          "sport": 2.235,
+          "aftrek": 2.322,
+          "totaal": -0.087
+        }
+      ],
+      "transacties_koper": [],
+      "club_na_vergelijking": "c60"
+    },
+    {
+      "naam": "Robin Hoffmann",
+      "id": "ploiagm-4",
+      "jaar": 3,
+      "vrije_biedingen": [
+        {
+          "club": "c173",
+          "dag": 0,
+          "loon": 3600,
+          "tekengeld": 60000,
+          "rol": 0,
+          "duur": 3
+        },
+        {
+          "club": "c162",
+          "dag": 0,
+          "loon": 4550,
+          "tekengeld": 80000,
+          "rol": 6,
+          "duur": 3
+        }
+      ],
+      "vrije_komst": {
+        "club": "c173",
+        "dag": 0,
+        "loon": 3600,
+        "tekengeld": 60000,
+        "rol": 0,
+        "duur": 3,
+        "komst": 2,
+        "afkoop": 1291000
+      },
+      "start_vergelijking": 0,
+      "laatste_dag": 10,
+      "beoogde_koper": "c112",
+      "prijsverkenning": [
+        {
+          "dag": 10,
+          "schatting": 68,
+          "vraag": 1291000,
+          "overweging": 1291000
+        }
+      ],
+      "bod_koper": [],
+      "beoordeling": [
+        {
+          "dag": 10,
+          "sport": 0.911,
+          "aftrek": 1.373,
+          "totaal": -0.462
+        }
+      ],
+      "transacties_koper": [
+        {
+          "dag": 0,
+          "type": "Huur",
+          "speler": "Nathan Legrand",
+          "van": "c171",
+          "bedrag": 1067000
+        },
+        {
+          "dag": 2,
+          "type": "Transfer",
+          "speler": "Morgan Hall",
+          "van": "c174",
+          "bedrag": 1447000
+        },
+        {
+          "dag": 3,
+          "type": "Huur",
+          "speler": "Rubén Sánchez",
+          "van": "c113",
+          "bedrag": 667000
+        },
+        {
+          "dag": 3,
+          "type": "Transfer",
+          "speler": "Junya Ito",
+          "van": "c172",
+          "bedrag": 5838000
+        },
+        {
+          "dag": 8,
+          "type": "Transfer",
+          "speler": "Gianluca Esposito",
+          "van": "c147",
+          "bedrag": 2150000
+        },
+        {
+          "dag": 9,
+          "type": "Huur",
+          "speler": "Rúnar Skúlason",
+          "van": "c240",
+          "bedrag": 664000
+        }
+      ],
+      "club_na_vergelijking": "c173"
+    }
+  ]
+}

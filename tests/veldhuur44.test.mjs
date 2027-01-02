@@ -6,7 +6,7 @@ globalThis.matchMedia=()=>({matches:false,addEventListener(){}});
 globalThis.document={addEventListener(){},documentElement:{classList:{toggle(){}}}};
 globalThis.location=new URL('https://localhost/');
 const {world_storage:S}=await engine('ui/game.js','ui/month.js');
-const {world_career:C,world_finance:F,world_deals:D,world_facilities:G,
+const {world_career:C,world_finance:F,world_deals:D,world_facilities:G,core_players:Q,
  world_competitions:K,world_licence:V}=await engine();
 const sample=C.createWorld(null,23901);
 const money=F.round9;
@@ -252,14 +252,44 @@ function restart(w,ids){
 }
 test('VH9. Eén lokale proefgroep, geen betaalgarantie. Wisselende spelerskeuze bij omgekeerde volgorde van doorstarts',()=>{
  const ids=['c233','c235','c234'],w=insolvency(9,ids);
- const before=structuredClone(w),x=restart(w,ids);
- const reverse=restart(before,ids.slice().reverse());
+ const before=structuredClone(w),recorded=structuredClone(w);
+ // Independent replay with only the former whole-euro quote for new
+ // contracts. Check against the actual 7f445440cb9b restart, including
+ // the seven individual salaries. Never apply this to the live run.
+ const step=Q.weeklyOffer49;
+ let old;
+ try{
+  Q.weeklyOffer49=amount=>Math.max(1,Math.round(amount*1000))/1000;
+  old=restart(recorded,ids);
+ }finally{Q.weeklyOffer49=step}
+ const salaries=(world,id)=>world.teams[id].roster.map(p=>Math.round(p.week17*1000));
+ assert.equal(old.c234.initial,38.792);
+ assert.equal(old.c234.pay,33.904);
+ assert.equal(old.c234.cheapest,32.76);
+ assert.deepEqual(salaries(recorded,'c234'),[87,120,112,69,115,53,96]);
+ assert.equal(old.c233.initial,35.776);
+ assert.equal(old.c233.pay,35.672);
+ assert.ok(old.c233.pay<old.c233.initial&&old.c233.basis>old.c233.initialFive);
+ const x=restart(w,ids),reverse=restart(before,ids.slice().reverse());
  assert.deepEqual(x,reverse);
  assert.equal(x.c233.dates,4);
  assert.equal(x.c234.initial,38.792);
- assert.equal(x.c234.pay,33.904);
+ assert.equal(x.c234.pay,33.8);
+ assert.equal(x.c234.cheapest,32.812);
+ assert.deepEqual(x.c234.players,old.c234.players);
+ assert.deepEqual(salaries(w,'c234'),[87,120,110,69,115,53,96]);
+ assert.equal(w.teams.c234.roster[2].name,'Thibaut Pauwels');
+ // With the new quotes Tubize's former seven now cost more than the
+ // starting squad. They are no longer a saving. A different candidate
+ // can secure a cheaper but weaker team. Neither budget is guaranteed.
+ const prior=recorded.teams.c233;
+ const repriced=prior.roster.map(p=>D.initialWage12(prior,p,D.fitRole(prior,p)));
+ assert.equal(money(52*repriced.reduce((a,b)=>a+b,0)),35.776);
+ assert.equal(x.c233.initial,35.724);
+ assert.equal(x.c233.pay,31.824);
+ assert.equal(x.c233.players.filter(id=>!old.c233.players.includes(id)).length,1);
+ assert.ok(x.c233.pay<x.c233.initial&&x.c233.basis<x.c233.initialFive);
  assert.equal(x.c235.cheapest,x.c235.initial);
- assert.ok(x.c233.pay<x.c233.initial&&x.c233.basis>x.c233.initialFive);
  assert.ok(x.c234.pay>x.c234.cheapest&&x.c234.basis<x.c234.initialFive);
  assert.ok(x.c235.cheapest>x.c235.room);
  const seen=ids.flatMap(id=>x[id].players);

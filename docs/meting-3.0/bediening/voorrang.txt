@@ -1,0 +1,68 @@
+voor hervatten SEIZOEN 1 PSV  Nederland · Divisie 1  Uitnodiging FC Twente · t/m 18 jul Carrière hervatten →
+{"spel": "voor", "taak": "hervat", "zoek_ms": 27, "knop": 3, "direct": true, "tekst": "Carrière hervatten\n→"}
+{"versie": "voor", "taak": "hervat", "ms": 1355, "acties": 1, "route": ["load:ssl-4273990699-import"]}
+{"spel": "voor", "taak": "open-kalender", "zoek_ms": 64, "knop": 8, "direct": true, "tekst": "Kalender"}
+{"versie": "voor", "taak": "open-kalender", "ms": 431, "acties": 1, "route": ["tab:Kalender"]}
+{"spel": "voor", "taak": "acties", "zoek_ms": 18, "knop": 20, "direct": true, "tekst": "Acties 2"}
+{"versie": "voor", "taak": "acties", "ms": 312, "acties": 1, "route": ["agenda:actions"]}
+{"spel": "voor", "taak": "omweg", "zoek_ms": 8, "knop": 4, "direct": true, "tekst": "Inbox\n10"}
+{"versie": "voor", "taak": "omweg", "ms": 318, "acties": 1, "route": ["go15:Inbox:"]}
+{"spel": "voor", "taak": "herstel", "zoek_ms": 152, "knop": 10, "direct": true, "tekst": "Terug"}
+context na omweg True
+{"versie": "voor", "taak": "herstel", "ms": 523, "acties": 1, "route": ["back15"], "verloren": 0}
+{"spel": "voor", "taak": "terug", "zoek_ms": 24, "knop": 10, "direct": true, "tekst": "Terug"}
+{"versie": "voor", "taak": "terug", "ms": 360, "acties": 1, "route": ["back15"]}
+{"spel": "voor", "taak": "waarschuwing", "zoek_ms": 20, "knop": 16, "direct": true, "tekst": "Eén dag verder"}
+{"versie": "voor", "taak": "waarschuwing", "ms": 319, "acties": 1, "route": ["nextday"]}
+{"spel": "voor", "taak": "bekijken", "zoek_ms": 22, "knop": 34, "direct": true, "tekst": "Tegenvoorstel van Feyenoord bekijken"}
+{"versie": "voor", "taak": "bekijken", "ms": 241, "acties": 1, "route": ["sparOffer:c1"]}
+{"spel": "voor", "taak": "sluiten", "zoek_ms": 29, "knop": 33, "direct": true, "tekst": "Sluiten"}
+{"versie": "voor", "taak": "sluiten", "ms": 439, "acties": 1, "route": ["close"]}
+{"spel": "voor", "taak": "laten-verlopen", "zoek_ms": 16, "knop": 16, "direct": true, "tekst": "Eén dag verder"}
+{"versie": "voor", "taak": "laten-verlopen", "ms": 17778, "acties": 2, "route": ["nextday", "expire21:nextday"]}
+voor na herladen SEIZOEN 1 PSV  Nederland · Divisie 1  Uitnodiging FC Twente · t/m 18 jul Carrière hervatten →
+verlopen hervatten SEIZOEN 1 PSV  Nederland · Divisie 1  Oefenduel · tegenvoorstel van Feyenoord · vandaag Carrière hervatten →
+{"spel": "verlopen", "taak": "hervat", "zoek_ms": 12, "knop": 3, "direct": true, "tekst": "Carrière hervatten\n→"}
+{"versie": "verlopen", "taak": "hervat", "ms": 662, "acties": 1, "route": ["load:ssl-3795329060-import"]}
+{"spel": "verlopen", "taak": "open-kalender", "zoek_ms": 16, "knop": 8, "direct": true, "tekst": "Kalender"}
+{"versie": "verlopen", "taak": "open-kalender", "ms": 314, "acties": 1, "route": ["tab:Kalender"]}
+{"spel": "verlopen", "taak": "acties", "zoek_ms": 14, "knop": 20, "direct": true, "tekst": "Acties 2"}
+{"versie": "verlopen", "taak": "acties", "ms": 303, "acties": 1, "route": ["agenda:actions"]}
+{"spel": "verlopen", "taak": "omweg", "zoek_ms": 8, "knop": 4, "direct": true, "tekst": "Inbox\n10"}
+{"versie": "verlopen", "taak": "omweg", "ms": 167, "acties": 1, "route": ["go15:Inbox:"]}
+{"spel": "verlopen", "taak": "herstel", "zoek_ms": 36, "knop": 10, "direct": true, "tekst": "Terug"}
+context na omweg True
+{"versie": "verlopen", "taak": "herstel", "ms": 171, "acties": 1, "route": ["back15"], "verloren": 0}
+{"spel": "verlopen", "taak": "terug", "zoek_ms": 7, "knop": 10, "direct": true, "tekst": "Terug"}
+{"versie": "verlopen", "taak": "terug", "ms": 187, "acties": 1, "route": ["back15"]}
+{"spel": "verlopen", "taak": "waarschuwing", "zoek_ms": 17, "knop": 16, "direct": true, "tekst": "Eén dag verder"}
+{"versie": "verlopen", "taak": "waarschuwing", "ms": 213, "acties": 1, "route": ["nextday"]}
+{"spel": "verlopen", "taak": "bekijken", "zoek_ms": 11, "knop": 34, "direct": true, "tekst": "Tegenvoorstel van Feyenoord bekijken"}
+{"versie": "verlopen", "taak": "bekijken", "ms": 191, "acties": 1, "route": ["sparOffer:c1"]}
+{"spel": "verlopen", "taak": "sluiten", "zoek_ms": 11, "knop": 33, "direct": true, "tekst": "Sluiten"}
+{"versie": "verlopen", "taak": "sluiten", "ms": 145, "acties": 1, "route": ["close"]}
+{"spel": "verlopen", "taak": "laten-verlopen", "zoek_ms": 46, "knop": 16, "direct": true, "tekst": "Eén dag verder"}
+{"versie": "verlopen", "taak": "laten-verlopen", "ms": 14155, "acties": 2, "route": ["nextday", "expire21:nextday"]}
+verlopen na herladen SEIZOEN 1 PSV  Nederland · Divisie 1  Uitnodiging FC Twente · t/m 18 jul Carrière hervatten →
+inplannen hervatten SEIZOEN 1 PSV  Nederland · Divisie 1  Oefenduel · tegenvoorstel van Feyenoord · vandaag Carrière hervatten →
+Bestaande kaart herberekend zonder opslagwijziging
+{"spel": "inplannen", "taak": "hervat", "zoek_ms": 224, "knop": 3, "direct": true, "tekst": "Carrière hervatten\n→"}
+{"versie": "inplannen", "taak": "hervat", "ms": 1199, "acties": 1, "route": ["load:ssl-3444634747-import"]}
+{"spel": "inplannen", "taak": "open-kalender", "zoek_ms": 39, "knop": 8, "direct": true, "tekst": "Kalender"}
+{"versie": "inplannen", "taak": "open-kalender", "ms": 486, "acties": 1, "route": ["tab:Kalender"]}
+{"spel": "inplannen", "taak": "acties", "zoek_ms": 10, "knop": 20, "direct": true, "tekst": "Acties 2"}
+{"versie": "inplannen", "taak": "acties", "ms": 114, "acties": 1, "route": ["agenda:actions"]}
+{"spel": "inplannen", "taak": "omweg", "zoek_ms": 2, "knop": 4, "direct": true, "tekst": "Inbox\n10"}
+{"versie": "inplannen", "taak": "omweg", "ms": 153, "acties": 1, "route": ["go15:Inbox:"]}
+{"spel": "inplannen", "taak": "herstel", "zoek_ms": 8, "knop": 10, "direct": true, "tekst": "Terug"}
+context na omweg True
+{"versie": "inplannen", "taak": "herstel", "ms": 184, "acties": 1, "route": ["back15"], "verloren": 0}
+{"spel": "inplannen", "taak": "terug", "zoek_ms": 10, "knop": 10, "direct": true, "tekst": "Terug"}
+{"versie": "inplannen", "taak": "terug", "ms": 171, "acties": 1, "route": ["back15"]}
+{"spel": "inplannen", "taak": "waarschuwing", "zoek_ms": 9, "knop": 16, "direct": true, "tekst": "Eén dag verder"}
+{"versie": "inplannen", "taak": "waarschuwing", "ms": 325, "acties": 1, "route": ["nextday"]}
+{"spel": "inplannen", "taak": "bekijken", "zoek_ms": 10, "knop": 34, "direct": true, "tekst": "Tegenvoorstel van Feyenoord bekijken"}
+{"versie": "inplannen", "taak": "bekijken", "ms": 138, "acties": 1, "route": ["sparOffer:c1"]}
+{"spel": "inplannen", "taak": "inplannen", "zoek_ms": 12, "knop": 34, "direct": true, "tekst": "Inplannen"}
+{"versie": "inplannen", "taak": "inplannen", "ms": 339, "acties": 1, "route": ["sparYes:c1"]}
+inplannen na herladen SEIZOEN 1 PSV  Nederland · Divisie 1  14 jul · Thuis tegen Feyenoord Carrière hervatten →

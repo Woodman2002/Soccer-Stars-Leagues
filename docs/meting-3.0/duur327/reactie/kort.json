@@ -1,0 +1,431 @@
+{
+  "hash": "329f59832f795bb0767ba4c7b09cac03265508d67fdb73413bb08c03f566453c",
+  "seed": 23901,
+  "node": "24.22.3",
+  "simultaneous": {
+    "first": {
+      "bids": [
+        {
+          "player": "Gustavo Oliveira",
+          "from": "Sporting CP",
+          "to": "Fulham",
+          "fee": 269,
+          "share": 0.5,
+          "goal": 82,
+          "rights": 3,
+          "refund42": "rest",
+          "cause42": "minutes",
+          "penalty42": 0,
+          "option": null,
+          "week": 12.1,
+          "salaryRelief": 314600,
+          "playerScore": 1.3467669884157054,
+          "ownerScore": 1.3407187804120086,
+          "tenantScore": 4.535181071667433
+        },
+        {
+          "player": "Gustavo Oliveira",
+          "from": "Sporting CP",
+          "to": "Borussia Mönchengladbach",
+          "fee": 330,
+          "share": 0.5,
+          "goal": 72,
+          "rights": 1,
+          "refund42": "rest",
+          "cause42": "minutes",
+          "penalty42": 0,
+          "option": null,
+          "week": 12.1,
+          "salaryRelief": 314600,
+          "playerScore": 1.0309756012677427,
+          "ownerScore": 1.1095001423733408,
+          "tenantScore": 5.734761263442954
+        },
+        {
+          "player": "Karl Sow",
+          "from": "Valencia",
+          "to": "Borussia Mönchengladbach",
+          "fee": 99,
+          "share": 0,
+          "goal": 72,
+          "rights": 1,
+          "refund42": "rest",
+          "cause42": "minutes",
+          "penalty42": 0,
+          "option": null,
+          "week": 5.6,
+          "salaryRelief": 0,
+          "playerScore": 0.6069969744799286,
+          "ownerScore": 1.408307277144643,
+          "tenantScore": 0.6042331341802116
+        }
+      ],
+      "winners": [
+        "Fulham"
+      ]
+    },
+    "autoSecond": {
+      "bids": [
+        {
+          "player": "Karl Sow",
+          "from": "Valencia",
+          "to": "Borussia Mönchengladbach",
+          "fee": 99,
+          "share": 0,
+          "goal": 72,
+          "rights": 1,
+          "refund42": "rest",
+          "cause42": "minutes",
+          "penalty42": 0,
+          "option": null,
+          "week": 5.6,
+          "salaryRelief": 0,
+          "playerScore": 0.6069969744799286,
+          "ownerScore": 1.408307277144643,
+          "tenantScore": 0.6042331341802116
+        }
+      ],
+      "winners": [
+        "Borussia Mönchengladbach"
+      ]
+    },
+    "humanSecond": {
+      "bids": [
+        {
+          "player": "Gustavo Oliveira",
+          "from": "Sporting CP",
+          "to": "Borussia Mönchengladbach",
+          "fee": 330,
+          "share": 0.5,
+          "goal": 72,
+          "rights": 1,
+          "refund42": "rest",
+          "cause42": "minutes",
+          "penalty42": 0,
+          "option": null,
+          "week": 12.1,
+          "salaryRelief": 314600,
+          "playerScore": 1.0309756012677427,
+          "ownerScore": 1.1095001423733408,
+          "tenantScore": 5.734761263442954
+        },
+        {
+          "player": "Karl Sow",
+          "from": "Valencia",
+          "to": "Borussia Mönchengladbach",
+          "fee": 99,
+          "share": 0,
+          "goal": 72,
+          "rights": 1,
+          "refund42": "rest",
+          "cause42": "minutes",
+          "penalty42": 0,
+          "option": null,
+          "week": 5.6,
+          "salaryRelief": 0,
+          "playerScore": 0.6069969744799286,
+          "ownerScore": 1.408307277144643,
+          "tenantScore": 0.6042331341802116
+        }
+      ],
+      "winners": [
+        "Borussia Mönchengladbach"
+      ]
+    },
+    "auto": [
+      "Fulham",
+      "Borussia Mönchengladbach"
+    ],
+    "open": [
+      "Sporting CP",
+      "Valencia"
+    ],
+    "choices": [
+      {
+        "buyer": "Fulham",
+        "day": 0,
+        "fee": 269,
+        "share": 0.5,
+        "goal": 82,
+        "cashDelta": [
+          -269000,
+          269000
+        ],
+        "location": [
+          "Fulham",
+          "Valencia"
+        ]
+      },
+      {
+        "buyer": "Borussia Mönchengladbach",
+        "day": 0,
+        "fee": 330,
+        "share": 0.5,
+        "goal": 72,
+        "cashDelta": [
+          -330000,
+          330000
+        ],
+        "location": [
+          "Borussia Mönchengladbach",
+          "Valencia"
+        ]
+      }
+    ],
+    "direct": {
+      "fee": 330,
+      "share": 0.5,
+      "goal": 72,
+      "location": [
+        "Borussia Mönchengladbach",
+        "Valencia"
+      ]
+    }
+  },
+  "delayed": {
+    "trace": [
+      {
+        "day": 0,
+        "role": "AI",
+        "player": "Gustavo Oliveira",
+        "from": "Sporting CP",
+        "to": "Fulham",
+        "fee": 583,
+        "share": 0,
+        "goal": 82,
+        "rights": 1,
+        "refund42": "rest",
+        "cause42": "minutes",
+        "penalty42": 0,
+        "option": null,
+        "week": 12.1,
+        "salaryRelief": 0,
+        "playerScore": 1.445982435607612,
+        "ownerScore": 1.4657031025860239,
+        "tenantScore": 4.402015234525929
+      },
+      {
+        "day": 0,
+        "role": "mens",
+        "player": "Gustavo Oliveira",
+        "from": "Sporting CP",
+        "to": "Fulham",
+        "fee": 583,
+        "share": 0,
+        "goal": 82,
+        "rights": 1,
+        "refund42": "rest",
+        "cause42": "minutes",
+        "penalty42": 0,
+        "option": null,
+        "week": 12.1,
+        "salaryRelief": 0,
+        "playerScore": 1.445982435607612,
+        "ownerScore": 1.4657031025860239,
+        "tenantScore": 4.402015234525929
+      },
+      {
+        "day": 1,
+        "role": "mens",
+        "player": "Gustavo Oliveira",
+        "from": "Sporting CP",
+        "to": "Borussia Mönchengladbach",
+        "fee": 639,
+        "share": 0,
+        "goal": 72,
+        "rights": 1,
+        "refund42": "rest",
+        "cause42": "minutes",
+        "penalty42": 0,
+        "option": null,
+        "week": 12.1,
+        "salaryRelief": 0,
+        "playerScore": 1.0309756012677427,
+        "ownerScore": 1.1130841324346077,
+        "tenantScore": 5.757690275340355
+      }
+    ],
+    "auto": "Fulham",
+    "now": {
+      "buyer": "Fulham",
+      "day": 0,
+      "fee": 583,
+      "share": 0,
+      "goal": 82,
+      "cashDelta": [
+        -583000,
+        583000
+      ]
+    },
+    "offers": [
+      {
+        "id": "p1hc5jsr-8",
+        "owner": "c239",
+        "buyer": "c49",
+        "year": 1,
+        "day": 0,
+        "until": 7,
+        "fee": 583,
+        "share": 0,
+        "option": null,
+        "weekly": 12.1,
+        "goal": 82,
+        "rights": 1,
+        "refund42": "rest",
+        "cause42": "minutes",
+        "penalty42": 0
+      },
+      {
+        "id": "p1hc5jsr-8",
+        "owner": "c239",
+        "buyer": "c78",
+        "year": 1,
+        "day": 1,
+        "until": 8,
+        "fee": 639,
+        "share": 0,
+        "option": null,
+        "weekly": 12.1,
+        "goal": 72,
+        "rights": 1,
+        "refund42": "rest",
+        "cause42": "minutes",
+        "penalty42": 0
+      }
+    ],
+    "wait": [
+      {
+        "buyer": "Fulham",
+        "day": 1,
+        "fee": 583,
+        "share": 0,
+        "goal": 82,
+        "cashDelta": [
+          -583000,
+          583000
+        ]
+      },
+      {
+        "buyer": "Borussia Mönchengladbach",
+        "day": 1,
+        "fee": 639,
+        "share": 0,
+        "goal": 72,
+        "cashDelta": [
+          -639000,
+          639000
+        ]
+      }
+    ],
+    "afterImmediate": "Fulham"
+  },
+  "frozen": {
+    "day": 26,
+    "knownBidders": 25,
+    "first": "Lyon",
+    "other": "Monaco",
+    "alternative": "Nathan Legrand",
+    "id": "p1voipyv-3",
+    "closing": true,
+    "offers": [
+      {
+        "player": "Gustavo Oliveira",
+        "from": "Sporting CP",
+        "to": "Monaco",
+        "fee": 445,
+        "share": 0,
+        "goal": 73,
+        "rights": 1,
+        "refund42": "full",
+        "cause42": "minutes",
+        "penalty42": 0,
+        "option": null,
+        "week": 12.1,
+        "salaryRelief": 0,
+        "playerScore": 1.334739085890617,
+        "ownerScore": 1.3925311718811213,
+        "tenantScore": 1.9090815533064576
+      },
+      {
+        "player": "Nathan Legrand",
+        "from": "Marseille",
+        "to": "Monaco",
+        "fee": 395,
+        "share": 0.75,
+        "goal": 73,
+        "rights": 1,
+        "refund42": "none",
+        "cause42": "minutes",
+        "penalty42": 0,
+        "option": null,
+        "week": 11.5,
+        "salaryRelief": 379500,
+        "playerScore": 0.3400017483301411,
+        "ownerScore": 1.4148992665715645,
+        "tenantScore": 0.40891714599031387
+      },
+      {
+        "player": "Gustavo Oliveira",
+        "from": "Sporting CP",
+        "to": "Lyon",
+        "fee": 484,
+        "share": 0,
+        "goal": 79,
+        "rights": 1,
+        "refund42": "rest",
+        "cause42": "minutes",
+        "penalty42": 0,
+        "option": null,
+        "week": 12.1,
+        "salaryRelief": 0,
+        "playerScore": 1.379539365675888,
+        "ownerScore": 1.3818332374436795,
+        "tenantScore": 0.20683547852087453
+      }
+    ],
+    "ai": [
+      "Lyon",
+      "Monaco"
+    ],
+    "human": [
+      "Lyon",
+      "Marseille"
+    ],
+    "requests": [
+      {
+        "id": "p1hc5jsr-8",
+        "owner": "c239",
+        "buyer": "c173",
+        "year": 1,
+        "day": 26,
+        "until": 26,
+        "fee": 484,
+        "share": 0,
+        "option": null,
+        "weekly": 12.1,
+        "goal": 79,
+        "rights": 1,
+        "refund42": "rest",
+        "cause42": "minutes",
+        "penalty42": 0
+      },
+      {
+        "id": "p1hc5jsr-8",
+        "owner": "c239",
+        "buyer": "c172",
+        "year": 1,
+        "day": 26,
+        "until": 26,
+        "fee": 445,
+        "share": 0,
+        "option": null,
+        "weekly": 12.1,
+        "goal": 73,
+        "rights": 1,
+        "refund42": "full",
+        "cause42": "minutes",
+        "penalty42": 0
+      }
+    ]
+  }
+}

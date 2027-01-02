@@ -1,0 +1,40 @@
+{
+ "build": "99e825dc4a1599e30c8ef087c4d000fc438ed255fb026dde808d7e570f447510",
+ "worker": "abc3cf05450d69edbe0df11aef43cf6836e8c3f96fa87443a4cb1f5aeb541862",
+ "file": "f8115f9a0ccbe3569464adbf634c6b4267c5b9c7066ed37e6f5babc0c94ed7ff",
+ "seed": 23901,
+ "year": 7,
+ "agreements": 239,
+ "signed": 21940000,
+ "employers": 162,
+ "checked": 2,
+ "registered": 238,
+ "lost": [
+  {
+   "id": "p1n3mxj-3",
+   "name": "Niels Smit",
+   "from": "extAUT",
+   "to": "extGUI",
+   "bonus": 0,
+   "y": 7,
+   "d": 172,
+   "reason": "Speler met pensioen"
+  }
+ ],
+ "player": {
+  "id": "p1t52ekv-1",
+  "name": "Ilias Michiels",
+  "from": "c58",
+  "to": "c58",
+  "events": [
+   [
+    7,
+    0,
+    "Verlenging",
+    "c58",
+    0.549,
+    "Reserve · 2 jr"
+   ]
+  ]
+ }
+}

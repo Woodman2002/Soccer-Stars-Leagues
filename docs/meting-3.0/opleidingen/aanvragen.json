@@ -1,0 +1,435 @@
+{
+  "scenarios": [
+    {
+      "year": 1,
+      "day": 17,
+      "observed": {
+        "matches": 0,
+        "explicit": 0,
+        "sheet": 0,
+        "current": 0,
+        "replaced": 0,
+        "interim": 0,
+        "unknown": 0,
+        "owner": 0
+      },
+      "changed": {
+        "total": 0,
+        "interim": 0,
+        "example": null
+      },
+      "results": {
+        "Gedeeltelijk": 487,
+        "Alleen verlof": 492,
+        "Geweigerd": 53,
+        "Uitgesteld": 43,
+        "Volledig": 13
+      },
+      "examples": [
+        {
+          "club": "Aston Villa",
+          "course": "Leiderschap",
+          "answer": "Tegenvoorstel",
+          "reason": "Er blijft weinig contracttijd over om de nieuwe kennis hier toe te passen. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        },
+        {
+          "club": "Everton",
+          "course": "Talentontwikkeling",
+          "answer": "Tegenvoorstel",
+          "reason": "De club weegt de bruikbaarheid voor deze selectie en je resterende contract af. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": false
+        },
+        {
+          "club": "Bayern München",
+          "course": "Talentontwikkeling",
+          "answer": "Tegenvoorstel",
+          "reason": "De club weegt de bruikbaarheid voor deze selectie en je resterende contract af. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": false
+        },
+        {
+          "club": "Bayer Leverkusen",
+          "course": "Leiderschap",
+          "answer": "Tegenvoorstel",
+          "reason": "Er blijft weinig contracttijd over om de nieuwe kennis hier toe te passen. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        },
+        {
+          "club": "Eintracht Frankfurt",
+          "course": "Talentontwikkeling",
+          "answer": "Tegenvoorstel",
+          "reason": "Er blijft weinig contracttijd over om de nieuwe kennis hier toe te passen. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        },
+        {
+          "club": "Eintracht Frankfurt",
+          "course": "Leiderschap",
+          "answer": "Tegenvoorstel",
+          "reason": "Er blijft weinig contracttijd over om de nieuwe kennis hier toe te passen. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        },
+        {
+          "club": "Atlético Madrid",
+          "course": "Talentontwikkeling",
+          "answer": "Tegenvoorstel",
+          "reason": "Er blijft weinig contracttijd over om de nieuwe kennis hier toe te passen. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        },
+        {
+          "club": "Atlético Madrid",
+          "course": "Leiderschap",
+          "answer": "Tegenvoorstel",
+          "reason": "Er blijft weinig contracttijd over om de nieuwe kennis hier toe te passen. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        },
+        {
+          "club": "Athletic Bilbao",
+          "course": "Talentontwikkeling",
+          "answer": "Tegenvoorstel",
+          "reason": "De club weegt de bruikbaarheid voor deze selectie en je resterende contract af. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": false
+        },
+        {
+          "club": "Valencia",
+          "course": "Talentontwikkeling",
+          "answer": "Tegenvoorstel",
+          "reason": "De club weegt de bruikbaarheid voor deze selectie en je resterende contract af. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        },
+        {
+          "club": "Roma",
+          "course": "Leiderschap",
+          "answer": "Tegenvoorstel",
+          "reason": "De club weegt de bruikbaarheid voor deze selectie en je resterende contract af. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": false
+        },
+        {
+          "club": "Paris Saint-Germain",
+          "course": "Talentontwikkeling",
+          "answer": "Tegenvoorstel",
+          "reason": "De club weegt de bruikbaarheid voor deze selectie en je resterende contract af. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": false
+        },
+        {
+          "club": "Lyon",
+          "course": "Leiderschap",
+          "answer": "Tegenvoorstel",
+          "reason": "Er blijft weinig contracttijd over om de nieuwe kennis hier toe te passen. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        }
+      ]
+    },
+    {
+      "year": 1,
+      "day": 164,
+      "observed": {
+        "matches": 1792,
+        "explicit": 0,
+        "sheet": 3584,
+        "current": 2878,
+        "replaced": 706,
+        "interim": 1,
+        "unknown": 0,
+        "owner": 0
+      },
+      "changed": {
+        "total": 799,
+        "interim": 4,
+        "example": {
+          "club": "PSV",
+          "coach": "Marko Matić",
+          "course": "Tactiek",
+          "control": [
+            65,
+            true,
+            "Dit vak past bij de doelen en bezetting van de club."
+          ],
+          "actual": [
+            57,
+            true,
+            "De recente resultaten maken de directie terughoudend."
+          ]
+        }
+      },
+      "results": {
+        "Gedeeltelijk": 1025,
+        "Geweigerd": 13,
+        "Alleen verlof": 39,
+        "Volledig": 10,
+        "Uitgesteld": 1
+      },
+      "examples": [
+        {
+          "club": "Bayern München",
+          "course": "Talentontwikkeling",
+          "answer": "Tegenvoorstel",
+          "reason": "De club weegt de bruikbaarheid voor deze selectie en je resterende contract af. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        },
+        {
+          "club": "Real Madrid",
+          "course": "Scouting",
+          "answer": "Tegenvoorstel",
+          "reason": "De club weegt de bruikbaarheid voor deze selectie en je resterende contract af. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        },
+        {
+          "club": "Villarreal",
+          "course": "Talentontwikkeling",
+          "answer": "Tegenvoorstel",
+          "reason": "De club weegt de bruikbaarheid voor deze selectie en je resterende contract af. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        },
+        {
+          "club": "Villarreal",
+          "course": "Scouting",
+          "answer": "Tegenvoorstel",
+          "reason": "De club weegt de bruikbaarheid voor deze selectie en je resterende contract af. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        },
+        {
+          "club": "Athletic Bilbao",
+          "course": "Scouting",
+          "answer": "Tegenvoorstel",
+          "reason": "De club weegt de bruikbaarheid voor deze selectie en je resterende contract af. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        },
+        {
+          "club": "Roma",
+          "course": "Scouting",
+          "answer": "Tegenvoorstel",
+          "reason": "De club weegt de bruikbaarheid voor deze selectie en je resterende contract af. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        },
+        {
+          "club": "Napoli",
+          "course": "Tactiek",
+          "answer": "Tegenvoorstel",
+          "reason": "De recente resultaten maken de directie terughoudend. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        },
+        {
+          "club": "Napoli",
+          "course": "Talentontwikkeling",
+          "answer": "Tegenvoorstel",
+          "reason": "De recente resultaten maken de directie terughoudend. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        },
+        {
+          "club": "Napoli",
+          "course": "Scouting",
+          "answer": "Tegenvoorstel",
+          "reason": "De recente resultaten maken de directie terughoudend. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        },
+        {
+          "club": "Lille",
+          "course": "Scouting",
+          "answer": "Tegenvoorstel",
+          "reason": "De club weegt de bruikbaarheid voor deze selectie en je resterende contract af. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        }
+      ]
+    },
+    {
+      "year": 2,
+      "day": 17,
+      "observed": {
+        "matches": 0,
+        "explicit": 0,
+        "sheet": 0,
+        "current": 0,
+        "replaced": 0,
+        "interim": 0,
+        "unknown": 0,
+        "owner": 0
+      },
+      "changed": {
+        "total": 0,
+        "interim": 0,
+        "example": null
+      },
+      "results": {
+        "Gedeeltelijk": 552,
+        "Alleen verlof": 419,
+        "Geweigerd": 59,
+        "Volledig": 12,
+        "Uitgesteld": 46
+      },
+      "examples": [
+        {
+          "club": "FC Utrecht",
+          "course": "Leiderschap",
+          "answer": "Tegenvoorstel",
+          "reason": "Er blijft weinig contracttijd over om de nieuwe kennis hier toe te passen. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        },
+        {
+          "club": "Aston Villa",
+          "course": "Tactiek",
+          "answer": "Tegenvoorstel",
+          "reason": "Er blijft weinig contracttijd over om de nieuwe kennis hier toe te passen. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        },
+        {
+          "club": "Aston Villa",
+          "course": "Leiderschap",
+          "answer": "Tegenvoorstel",
+          "reason": "Er blijft weinig contracttijd over om de nieuwe kennis hier toe te passen. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        },
+        {
+          "club": "Brighton",
+          "course": "Talentontwikkeling",
+          "answer": "Tegenvoorstel",
+          "reason": "Er blijft weinig contracttijd over om de nieuwe kennis hier toe te passen. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        },
+        {
+          "club": "Brentford",
+          "course": "Tactiek",
+          "answer": "Tegenvoorstel",
+          "reason": "Er blijft weinig contracttijd over om de nieuwe kennis hier toe te passen. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        },
+        {
+          "club": "Brentford",
+          "course": "Leiderschap",
+          "answer": "Tegenvoorstel",
+          "reason": "Er blijft weinig contracttijd over om de nieuwe kennis hier toe te passen. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        },
+        {
+          "club": "Bayern München",
+          "course": "Talentontwikkeling",
+          "answer": "Tegenvoorstel",
+          "reason": "Er blijft weinig contracttijd over om de nieuwe kennis hier toe te passen. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        },
+        {
+          "club": "Atlético Madrid",
+          "course": "Tactiek",
+          "answer": "Tegenvoorstel",
+          "reason": "Er blijft weinig contracttijd over om de nieuwe kennis hier toe te passen. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        },
+        {
+          "club": "Atlético Madrid",
+          "course": "Talentontwikkeling",
+          "answer": "Tegenvoorstel",
+          "reason": "Er blijft weinig contracttijd over om de nieuwe kennis hier toe te passen. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        },
+        {
+          "club": "Atlético Madrid",
+          "course": "Leiderschap",
+          "answer": "Tegenvoorstel",
+          "reason": "Er blijft weinig contracttijd over om de nieuwe kennis hier toe te passen. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        },
+        {
+          "club": "Villarreal",
+          "course": "Talentontwikkeling",
+          "answer": "Tegenvoorstel",
+          "reason": "Er blijft weinig contracttijd over om de nieuwe kennis hier toe te passen. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        },
+        {
+          "club": "Torino",
+          "course": "Talentontwikkeling",
+          "answer": "Tegenvoorstel",
+          "reason": "Er blijft weinig contracttijd over om de nieuwe kennis hier toe te passen. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        }
+      ]
+    },
+    {
+      "year": 2,
+      "day": 164,
+      "observed": {
+        "matches": 1792,
+        "explicit": 0,
+        "sheet": 3584,
+        "current": 2934,
+        "replaced": 650,
+        "interim": 5,
+        "unknown": 0,
+        "owner": 0
+      },
+      "changed": {
+        "total": 861,
+        "interim": 20,
+        "example": {
+          "club": "PSV",
+          "coach": "Muhamed Šehić",
+          "course": "Tactiek",
+          "control": [
+            64,
+            true,
+            "De club weegt de bruikbaarheid voor deze selectie en je resterende contract af."
+          ],
+          "actual": [
+            69,
+            true,
+            "De club weegt de bruikbaarheid voor deze selectie en je resterende contract af."
+          ]
+        }
+      },
+      "results": {
+        "Gedeeltelijk": 1000,
+        "Alleen verlof": 48,
+        "Geweigerd": 30,
+        "Uitgesteld": 9,
+        "Volledig": 1
+      },
+      "examples": [
+        {
+          "club": "Torino",
+          "course": "Talentontwikkeling",
+          "answer": "Tegenvoorstel",
+          "reason": "De club weegt de bruikbaarheid voor deze selectie en je resterende contract af. De staf kan de trainingsdagen nu niet vrijmaken. Doordat je zelf de training blijft geven, kan de club meer lesgeld overnemen.",
+          "leave": false,
+          "repayment": true
+        }
+      ]
+    }
+  ],
+  "total": 4352,
+  "full": 36,
+  "source": "99e825dc4a1599e30c8ef087c4d000fc438ed255fb026dde808d7e570f447510"
+}

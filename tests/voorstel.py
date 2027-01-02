@@ -1,9 +1,10 @@
 """Spelersgesprek en onderhandeling via de geïnstalleerde ZIP, zonder spelklok."""
 from argparse import ArgumentParser
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from shutil import which
 from playwright.sync_api import sync_playwright,expect
-from coach_upgrade import install,click,seed_next_draw,ZIP
+from coach_upgrade import install,click,seed_next_draw,ZIP,DIST,export
 from mobile import act
 
 def role(p,section,sub):
@@ -18,6 +19,7 @@ def start(p):
     p.locator('#sheet [data-act^="pickdivision:"]').first.tap()
     click(p,'pickteam:c0')
     seed_next_draw(p,23901)
+    if p.locator('[data-act=previewClub]:visible').count():click(p,'previewClub')
     click(p,'newcareer')
     click(p,'ct34:sign:c0')
     expect(p.locator('.bar15')).to_contain_text('PSV')
@@ -34,6 +36,15 @@ def bid(p):
     p.locator('#skip17').tap()
 
 def check(p,shots):
+    # A new club budget may change between editions. Read the actual world,
+    # then compute each payment independently from the amounts we entered.
+    with TemporaryDirectory(dir=DIST) as folder:
+        state=export(p,Path(folder)/'voor.gz',download_timeout=90000)
+    assert state['club']=='c0' and state['day']==0
+    opening=round(state['teams']['c0']['cash']*1000)
+    def remaining(amount):
+        return f'{opening-amount:,}'.replace(',','.')
+    print('PSV, uitgangskas',opening,flush=True)
     def snap(name,anchor=None):
         for width,height in [(320,568),(390,844)]:
             p.set_viewport_size(dict(width=width,height=height))
@@ -59,18 +70,24 @@ def check(p,shots):
     sign=p.locator('#sign28')
     accept=p.locator('[data-act^="signrenew:"]')
     desk=p.locator('.offerDesk')
-    expect(desk).to_contain_text('14.784 per week')
-    expect(quote).to_contain_text('€ 13.041')
+    expect(desk).to_contain_text('14.800 per week')
+    expect(p.locator('#roleRoom17 p')).not_to_be_visible()
+    expect(p.locator('#agent17')).not_to_contain_text('€')
+    p.locator('#roleRoom17 summary').tap()
+    expect(p.locator('#roleRoom17')).to_contain_text('367 toegezegd')
+    expect(p.locator('#roleRoom17 p')).to_be_visible()
+    p.locator('#roleRoom17 summary').tap()
+    expect(quote).to_contain_text('€ 13.000')
     expect(quote).to_contain_text('€ 41.000')
-    expect(bill).to_contain_text('€ 6.924.714')
+    expect(bill.locator('div').filter(has_text='Kas na betaling')).to_contain_text('€ '+remaining(41000))
     expect(accept).to_be_hidden()
     snap('verlenging')
     p.set_viewport_size(dict(width=320,height=568))
     p.locator('#focusPay').tap()
-    for discount,euros in [(15,'11085'),(5,'12389'),(0,'13041'),(10,'11737')]:
+    for discount,euros in [(15,'11050'),(5,'12350'),(0,'13000'),(10,'11700')]:
         option=p.locator(f'[data-pay-less="{discount}"]')
         option.tap()
-        expect(pay).to_have_value(euros)
+        expect(pay).to_have_value(f'{int(euros):,}'.replace(',','.'))
         expect(option).to_have_attribute('aria-pressed','true')
     pay.fill('12000.2')
     expect(bill).to_contain_text('geldige bedragen')
@@ -83,7 +100,7 @@ def check(p,shots):
     expect(p.locator('[data-act="playerTalk34:offer"]')).to_be_disabled()
     sign.fill('7000')
     expect(quote).to_contain_text('Jouw tekengeld')
-    expect(bill).to_contain_text('€ 6.958.714')
+    expect(bill.locator('div').filter(has_text='Kas na betaling')).to_contain_text('€ '+remaining(7000))
     snap('invoer','.terms17')
     p.locator('.terms28 summary').tap()
     p.locator('[data-clause20="goal28"]').check()
@@ -135,17 +152,34 @@ def check(p,shots):
     bid(p)
     amount=p.locator('#amount')
     expect(amount).to_be_in_viewport()
-    snap('aankoop','.offerDesk')
+    snap('aankoop','[data-bid-page=club]')
     amount.fill('123000')
+    p.select_option('#resale','20')
+    p.locator('#focusPay').tap()
     p.locator('.terms28 summary').tap()
     p.locator('[data-clause20="split"]').check()
     pay.fill('1337')
     sign.fill('7000')
+    p.locator('[data-bid-page=contract] details > summary').filter(has_text='Kosten van het voorstel').tap()
     for key,n in [('Transfersom nu','62.000'),('Tekengeld','7.000'),('Direct te betalen','69.000'),
-                  ('Kas na betaling','6.896.714'),('Later te betalen','61.000'),('Loon per volledig seizoen','69.524')]:
+                  ('Kas na betaling',remaining(69000)),('Later te betalen','61.000'),('Loon per volledig seizoen','69.524')]:
         expect(bill.locator('div').filter(has_text=key)).to_contain_text('€ '+n)
     expect(p.locator('[data-act^="makebid:"]')).to_be_hidden()
+    total=p.locator('#costpreview')
+    for key,n in [('Hele transfersom','123.000'),('Eerste termijn','62.000'),('Tekengeld','7.000'),('Direct te betalen','69.000'),
+                  ('Kas na betaling',remaining(69000)),('Termijn op 6 jul 2027','61.000'),('Loon per volledig seizoen','69.524')]:
+        expect(total.locator('div').filter(has_text=key)).to_contain_text('€ '+n)
+    expect(total).not_to_contain_text('Verwacht')
+    for section in (bill,total):
+        expect(section).to_contain_text('20% van de winst')
     snap('kosten','#fixedTerms')
+    p.locator('[data-bid-step=review]').tap()
+    expect(total).to_be_visible()
+    p.locator('.bidSteps49 [data-bid-step=club]').tap()
+    expect(amount).to_have_value('123.000')
+    p.select_option('#resale','0')
+    for section in (bill,total):
+        expect(section).not_to_contain_text('Bij doorverkoop')
     amount.fill('123001')
     expect(bill).to_contain_text('geldige bedragen')
     expect(p.locator('#costpreview')).to_contain_text('hele duizenden')
@@ -156,7 +190,9 @@ def check(p,shots):
     p.locator('#markettext').fill('Wilfried Robert')
     p.locator('#markettext').press('Enter')
     act(p,'bid:free:p1xuf0hv-0')
-    expect(desk).to_contain_text('Geen transfersom')
+    expect(p.locator('.bidCard49')).to_contain_text('Transfervrij')
+    p.locator('#skip17').tap()
+    expect(p.locator('[data-bid-page=contract]')).to_contain_text('Je betaalt geen transfersom')
     expect(bill).not_to_contain_text('Transfersom nu')
     p.locator('#talkJump').tap()
     act(p,'playerTalk34:offer')
@@ -166,10 +202,14 @@ def check(p,shots):
     snap('transfervrij','#dialogue34')
     for width,height in [(320,568),(390,844)]:
         p.set_viewport_size(dict(width=width,height=height))
+        p.locator('#talkJump').tap()
         p.locator('#reviewTerms').tap()
         expect(p.locator('#costpreview')).to_be_focused()
         expect(submit).to_be_enabled()
         expect(p.locator('#today14')).to_be_attached()
+    expect(total).not_to_contain_text('Voor de club')
+    expect(total).to_contain_text('Kas na betaling')
+    snap('afrekening','#costpreview')
     print('PSV 23901 dag 0. Tegenbod, belofte en gesplitste aankoop. Geen definitief bod of ondertekening.')
 
 if __name__=='__main__':

@@ -4,6 +4,7 @@ from pathlib import Path
 from shutil import which
 from tempfile import TemporaryDirectory
 from playwright.sync_api import sync_playwright,expect
+from browser import VERSION
 from coach_upgrade import install,click,export,seed_next_draw,DIST,ZIP
 
 def check(p):
@@ -27,6 +28,7 @@ def run(browser,previous,folder):
         click(p,'nextday')
         a=export(p,backup)
     with install(browser,ZIP,touch=True) as p:
+        expect(p.locator('.bottomnote')).to_contain_text(VERSION)
         p.set_default_timeout(7000)
         p.on('pageerror',lambda e: print(e))
         with p.expect_file_chooser() as picker:
@@ -59,6 +61,7 @@ def run(browser,previous,folder):
         expect(p.locator('#sheet')).to_contain_text('MVV Maastricht')
         check(p)
         p.screenshot(path=DIST/'roda36.png')
+        p.locator('#sheet summary').filter(has_text='Clubhistorie en rivalen').tap()
         p.locator('#sheet [data-act="clubpage:c32:identity"]').tap()
         expect(p.locator('#sheet')).to_contain_text('Roda JC')
         click(p,'clubpage:c32:prestige')
@@ -79,7 +82,7 @@ def run(browser,previous,folder):
         p.locator('.hero31 [data-act^="load:"]').click()
         c=export(p,folder/'third.gz')
         assert c['day']>b['day'] and c['prestige36']==b['prestige36']
-        print('2.35 → 2.36 offline, filters, mijn club, profiel, rivalen en hervatten geslaagd')
+        print(f'2.35 → {VERSION} offline, filters, mijn club, profiel, rivalen en hervatten geslaagd')
 
 if __name__=='__main__':
     args=ArgumentParser()

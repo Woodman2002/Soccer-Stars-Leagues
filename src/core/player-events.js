@@ -10,16 +10,24 @@ function selectedPlayer(m,slot,power){
  // Freeze the roster index at launch. A disc slot can later be occupied
  // by a substitute. Deflections do not start a new action.
  m.tracking.shooter42=[side,player];
+ // Version the shot, not the career. A saved shot already in motion
+ // must finish with its original rule, including earlier direct deflections.
+ m.tracking.credit346=true;
  m.tracking.selected=slot;m.tracking.direct=false;r.turns++;r.power+=Math.round(power*100);
 }
 function playerTouchedBall(m,disc){
  if(!m.playerEvents||!m.tracking||!disc||disc.side<0)return;
  const t=m.tracking,side=disc.side,slot=disc.slot%5,index=m.on[side][slot];
  t.lastTouch=[side,index];
+ if(t.credit346&&side===m.turn)t.finish346=t.lastTouch;
  if(!t.direct&&t.selected===side*5+slot){row(m,side,index).direct++;t.direct=true}
 }
 function scorer21(m,scoredBy){
  const t=m.tracking;
+ // The last attacking player to touch the ball finishes the move.
+ // Opponents cannot take the goal away. A shot into the other net is
+ // always an own goal for the initiator, even after several contacts.
+ if(t?.credit346&&scoredBy===m.turn&&t.finish346)return t.finish346;
  // A shot already rolling in a pre-2.42 save has no shooter42. Finish
  // that one under its original attribution, like the archived goals.
  if(t?.shooter42)return t.shooter42;

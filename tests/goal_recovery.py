@@ -86,6 +86,16 @@ def run(browser, url, site, args):
         expect(banner).to_be_visible(timeout=6000)
         expected = [(i+1)//2, (i+2)//2]
         assert page.evaluate('currentMatch().score') == expected
+        if args.reopen and i%2==0:
+            # Close during the celebration, after the last contact and before kickoff.
+            fields="()=>{const {count,score,goals,stats,turn,kick,changes,injuries21}=currentMatch();return {count,score,goals,stats,turn,kick,changes,injuries21}}"
+            previous=page.evaluate(fields)
+            assert previous['kick'] and len(previous['goals'])==i+1
+            page.reload()
+            page.locator('[data-act=resumefree]').first.tap()
+            expect(page.locator('#board')).to_be_visible()
+            assert previous==page.evaluate(fields)
+            expect(page.locator('#goalbanner')).not_to_be_visible()
         if args.gpu and i==0:
             browser.new_browser_cdp_session().send('Browser.crashGpuProcess')
             wacht(page, "loss.some(([id,ev])=>id==='board'&&ev==='contextrestored')", timeout=12000)
@@ -157,6 +167,7 @@ if __name__ == "__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--archive",type=Path,default=ZIP)
     parser.add_argument("--solo",action="store_true")
+    parser.add_argument("--reopen", action="store_true")
     parser.add_argument("--gpu",action="store_true")
     parser.add_argument("--goals",type=int,default=4)
     parser.add_argument("--seed",type=int,default=123)

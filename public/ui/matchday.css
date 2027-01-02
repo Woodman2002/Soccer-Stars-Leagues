@@ -82,3 +82,5 @@ body:not(.match) .scout-card{border:1px solid #31495f;border-radius:16px;padding
 .matchmeta .ssl-gauge .powertrack{display:block;width:100%;height:4px;margin:3px 0;overflow:hidden}
 .matchmeta strong{min-width:0;overflow-wrap:anywhere}
 @media(max-height:550px) and (orientation:landscape){.matchmeta .ssl-gauge{flex:0 0 auto;width:min(100%,130px);align-self:center}}
+.ssl-gauge .powertrack{position:relative}
+.ssl-gauge .powertrack #pmax{position:absolute;top:0;bottom:0;width:2px;transform:translateX(-2px);background:#fff;box-shadow:-1px 0 #122432}

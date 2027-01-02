@@ -1,0 +1,45 @@
+// Neutrale wereldochtend na dag 34. Breng alleen de trainer onder bij
+// de koper. Doorloop daarna de gewone verwerking van de licentiezitting.
+import {readFileSync as file,writeFileSync as write} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {deserialize} from 'node:v8';
+import {gunzipSync as unpack} from 'node:zlib';
+import assert from 'node:assert/strict';
+import {engine} from '../tests/bundle.mjs';
+
+const [path,output]=process.argv.slice(2);
+const digest=x=>createHash('sha256').update(x).digest('hex');
+const build=digest(file((process.env.SSL_SITE||'dist/site')+'/world/game-worker.js'));
+const {world_career:C,world_jobs:J,world_finance:F}=await engine();
+globalThis.window={addEventListener(){}};
+globalThis.matchMedia=()=>({matches:false,addEventListener(){}});
+globalThis.document={addEventListener(){},documentElement:{classList:{toggle(){}}}};
+globalThis.location=new URL('https://localhost/');
+const {world_storage:S,ui_desk:D}=await engine('ui/game.js','ui/month.js');
+const raw=file(path),data=deserialize(unpack(raw)),{w}=data;
+assert.equal(data.build,'99e825dc4a1599e30c8ef087c4d000fc438ed255fb026dde808d7e570f447510');
+assert.ok(w.day===35&&w.year===5&&w.seed===23901&&w.unemployed20);
+const seller=w.teams.c232,buyer=w.teams.c16,p=seller.roster[0],x=w.forward14.find(x=>x.id===p.id);
+assert.equal(x.to,buyer.id);assert.equal(x.from,seller.id);
+assert.ok(F.depositIndex44(w,buyer,x)>=0);
+J.changeEmployer(w,buyer.id,false,true);
+assert.equal(w.club,buyer.id);
+assert.ok(S.validWorld(w));
+C.advance(w,{until:35,stop:false});
+assert.equal(w.day,36);assert.equal(w.club,buyer.id);assert.ok(!w.unemployed20);
+const entries=w.news.filter(n=>n.msg.includes('De overstap van '+p.name+' vervalt'));
+assert.equal(entries.length,1);
+const [n]=entries;
+assert.equal(n.office32,buyer.id);
+assert.equal(F.depositIndex44(w,buyer,x),-1);
+assert.ok(w.free.some(a=>a.id===p.id));
+assert.ok(S.validWorld(w));
+const copy=await S.backupFile({format:'ssl-backup-1',w});
+const back=(await S.readBackupFile(copy)).w;
+const record=back.news[w.news.indexOf(n)];
+assert.deepEqual(record,n);
+assert.equal(back.club,buyer.id);
+assert.equal(back.teams[buyer.id].cash,buyer.cash);
+if(output)write(output,Buffer.from(await copy.arrayBuffer()),{flag:'wx'});
+console.log(JSON.stringify({build,club:buyer.id,day:w.day,email:n,kind:D.category(n.msg),button:D.letter(w,n).match(/data-act="([^"]*)"/)?.[1],balance:Math.round(buyer.cash*1000),player:p.id}));
+assert.ok(raw.equals(file(path)));

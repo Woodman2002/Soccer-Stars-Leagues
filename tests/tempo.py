@@ -11,7 +11,8 @@ from zipfile import ZipFile
 from playwright.sync_api import sync_playwright, expect
 from wacht import wacht
 from browser import Handler, ROOT, DIST, ZIP
-from mobile import act, seed_next_draw
+from mobile import act, seed_next_draw, monitor_audio
+from camera49 import monitor,results
 
 
 def mobile_page(browser, site, width=360, height=780):
@@ -47,6 +48,7 @@ def run(browser, url, site):
       }
     }""")
     page.goto(url)
+    monitor_audio(page)
     seed_next_draw(page, 0)
     act(page, "setup:local")
     seed_next_draw(page, 123)
@@ -55,6 +57,22 @@ def run(browser, url, site):
     act(page, "pause")
     expect(page.get_by_text("Wat staat er op het spel?")).to_have_count(0)
     expect(page.get_by_text("Virtuele stand")).to_have_count(0)
+    # Closing between two paints must not spend any of the time inside
+    # a dialog. Simulate a slow synchronous layout in a disposable page.
+    elapsed=page.evaluate("""async()=>{
+      const dialog=document.querySelector('#sheet'),clock=current().m.clock;
+      const before=clock.elapsed;
+      const start=performance.now();
+      while(performance.now()-start<180){}
+      const resumed=performance.now();
+      dialog.close();
+      document.querySelector('[data-act="pause"]').click();
+      await Promise.resolve();
+      if(!dialog.open)throw Error('Niet opnieuw gepauzeerd');
+      return {delta:clock.elapsed-before,live:performance.now()-resumed};
+    }""")
+    print('Sluitpauze',elapsed,flush=True)
+    assert elapsed['delta']<=elapsed['live']*0.12+1,elapsed
     act(page, "close")
     page.evaluate("""() => {
       const m=current().m;
@@ -76,10 +94,12 @@ def run(browser, url, site):
     page.evaluate("""()=>{
       current().controls=[1];current().m.clock.aim=0;
     }""")
+    monitor(page)
     act(page, "close")
     wacht(page, "window.deliver && current().m.clock.aim>planned+10", timeout=20000)
     assert page.evaluate("swaps===1 && current().m.subs[0]===0")
     assert page.evaluate("plannedSwap.turn===16 && current().m.lastSub?.[0]==null")
+    assert not page.evaluate("samples.played.includes('applause')")
     page.evaluate("deliver()")
     wacht(page, "current().m.subs[0]===1", timeout=20000)
     assert page.evaluate("current().m.changes.length===1 && current().m.clock.aim<clock.turnLimit(current().m)")
@@ -95,8 +115,52 @@ def run(browser, url, site):
         JSON.stringify(recorded)===JSON.stringify(expected);
     }""")
     assert not errors, errors
+    wacht(page,"current().m.count>16",timeout=20000)
+    camera=results(page,'uitvoering computerzet')
+    assert len(camera['moving'])==1 and not camera['errors']
+    assert page.evaluate("samples.played.filter(k=>k==='applause').length>=1"),page.evaluate("samples.played")
     print("OK beide voorwaarden, mobiel pauzescherm en vertraagde beslissing met één wissel")
     page.close()
+
+
+def return_match(browser,url,site):
+    page,errors=mobile_page(browser,site,width=320,height=568)
+    page.goto(url)
+    seed_next_draw(page,0)
+    act(page,'setup:local')
+    seed_next_draw(page,123)
+    act(page,'newfree')
+    expect(page.locator('#board')).to_be_visible()
+    sheet=page.locator('#sheet')
+    for half,score,golden,leading,trailing in (
+       (1,[0,0],False,'2 goals voor verlenging','Deze stand volstaat'),
+       (2,[1,0],False,'1 goal voor verlenging','Deze stand volstaat'),
+       (2,[2,0],False,'Bij deze stand volgt verlenging','Bij deze stand volgt verlenging'),
+       (2,[3,0],False,'Deze stand volstaat','1 goal voor verlenging'),
+       (3,[2,0],False,'Bij deze stand volgen strafschoppen','Bij deze stand volgen strafschoppen'),
+       (4,[2,1],False,'1 goal voor strafschoppen','Deze stand volstaat'),
+       (3,[2,0],True,'De volgende goal beslist','De volgende goal beslist')):
+        page.evaluate("""([half,score,golden])=>{
+          const m=current().m;
+          Object.assign(m,{leg:true,ko:true,half,score,agg:[1,3],goldenGoal:golden,kick:false});
+          m.clock.elapsed=Math.round(m.clock.regular*[0,.2,.7,1.05,1.22][half]);m.clock.aim=0;
+        }""",[half,score,golden])
+        act(page,'pause')
+        expect(sheet.locator('.context23').first).to_contain_text('Totaal '+str(score[0]+1)+'–'+str(score[1]+3))
+        frozen=page.evaluate("JSON.stringify(current().m)")
+        summary=sheet.get_by_text('Wat staat er op het spel?')
+        expect(summary).to_have_count(1)
+        summary.tap()
+        rows=sheet.locator('details[open] .read16')
+        expect(rows.nth(0)).to_contain_text(leading)
+        expect(rows.nth(1)).to_contain_text(trailing)
+        assert page.evaluate("JSON.stringify(current().m)") == frozen
+        assert sheet.evaluate('e=>e.scrollWidth<=e.clientWidth+1')
+        if half==2 and score==[1,0]:page.screenshot(path=DIST/'tweeluik-320.png')
+        act(page,'close')
+    assert not errors,errors
+    page.close()
+    print('OK zeven tussenstanden in return inclusief verlenging en Golden Goal',flush=True)
 
 
 def standings(browser, url, site, cup):
@@ -170,6 +234,7 @@ if __name__ == "__main__":
         browser = pw.chromium.launch(executable_path=shutil.which("google-chrome") or shutil.which("chromium"))
         try:
             url = f"http://127.0.0.1:{server.server_port}/"
+            return_match(browser,url,site)
             run(browser, url, site)
             standings(browser, url, site, True)
             standings(browser, url, site, False)

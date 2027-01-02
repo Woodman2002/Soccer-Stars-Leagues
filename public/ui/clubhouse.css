@@ -15,7 +15,7 @@ html,body{overscroll-behavior:none}
 .match .turnmeter{position:relative;height:5px;width:min(88%,570px);margin:2px auto 8px;background:#385655;border-radius:4px}
 .turnmeter i{height:100%;display:block;background:linear-gradient(90deg,#ff9e43,#f3e5a0);transform-origin:left;border-radius:4px}
 .turnmeter output{position:absolute;right:0;bottom:6px;color:#ffe9a8;font:700 12px system-ui;background:#16332e;padding:1px 5px;border-radius:3px}
-#fieldnotice{position:absolute;top:17%;left:50%;transform:translateX(-50%);z-index:2;pointer-events:none;color:#fff4ce;background:#112c2aeb;padding:.45rem 1rem;border-radius:.5rem;text-align:center;min-width:45%;opacity:0;font-weight:800}
+#fieldnotice{position:absolute;top:17%;left:50%;transform:translateX(-50%);z-index:2;pointer-events:none;color:#fff4ce;background:#112c2aeb;padding:.45rem .8rem;border-radius:.5rem;text-align:center;width:max-content;max-width:min(94%,24rem);box-sizing:border-box;overflow-wrap:anywhere;text-wrap:balance;font-size:.875rem;line-height:1.35;opacity:0;font-weight:700}
 @media(orientation:landscape) and (max-height:550px){.match .turnmeter{grid-column:2;width:85%;align-self:center}.match .boardbox{grid-row:1/6}}
 :root{color-scheme:dark;--base:#09101d;--surface:#121e31;--raised:#1a293e;--line:#30405a;--faint:#a5b6cd;--ice:#62ecd3;--lit:#93aaff}
 body:not(.match){min-height:100dvh;background:radial-gradient(ellipse at 86% 0,#22305a 0,transparent 46rem),var(--base);color:#eff5ff;font-family:Inter,system-ui,sans-serif}
@@ -118,11 +118,19 @@ button.subtile[aria-pressed=true]{border-color:#75e3b4;background:#193d35}.subti
 .forecast strong{display:block;font:800 clamp(25px,6vw,35px) Barlow,sans-serif;letter-spacing:.015em}
 .forecast p{margin:6px 0 0;font-size:13px}
 .budget-sheet{padding:10px 0;border-bottom:1px solid #ffffff20}
-.budget-sheet summary{padding:6px 0;font-weight:720;cursor:pointer}
+.budget-sheet>summary{min-height:44px;box-sizing:border-box;padding:10px 0;font-weight:720;cursor:pointer}
 .budget-sheet h4{margin:16px 0 2px;color:#f8cc83}
-.moneyrow{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding:8px 0;border-bottom:1px solid #ffffff0f;color:#c5d5df}
-.moneyrow b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.moneyrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 8px;font-size:13px;padding:8px 0;border-bottom:1px solid #ffffff0f;color:#c5d5df}
+.moneyrow span,.budget-sheet{overflow-wrap:anywhere}
+.moneyrow b{margin-left:auto;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .moneyrow .minus{color:#ffb1a3}.moneyrow .plus{color:#97f2c7}
+.payItem49{align-items:flex-start;gap:4px 12px}
+.payItem49 span{min-width:0;flex:1 1 9em;font-weight:650}
+.payItem49 time,.payItem49 small{display:block;color:var(--muted,#bbcddd);font-weight:400;font-size:1em;line-height:1.35;margin-top:3px}
+.payItem49 time{white-space:nowrap;font-variant-numeric:tabular-nums}
+.payClause49{padding:10px 0 0;font-size:13px;overflow-wrap:anywhere}
+.payClause49>small{display:block;color:var(--muted,#bbcddd);margin:3px 0 5px}
+.payClause49 .moneyrow span{color:inherit}
 .europa{--accent:#94cbff;--start:#29468a;margin:15px 0;padding-bottom:6px}
 .europa.cup-1{--accent:#ffd2a6;--start:#87451f}.europa.cup-2{--accent:#99f5c5;--start:#155b50}
 .euro-cap{padding:14px 16px;border-radius:14px;background:linear-gradient(112deg,var(--start),#111c32 97%);border-left:4px solid var(--accent)}
@@ -268,6 +276,16 @@ button.subtile[aria-pressed=true]{border-color:#75e3b4;background:#193d35}.subti
 #sheet .coachDraft .coachInput output{font:700 18px/1.3 Barlow,sans-serif;color:#86f4d6;white-space:nowrap;min-width:90px;text-align:right}
 #sheet .coachDraft .coachInput input:invalid{border-color:#ffb8a8}
 #sheet .coachDraft .coachInput input:invalid+output{color:#ffb8a8}
+#sheet .coachDraft .coachEuros49{grid-template-columns:minmax(0,1fr);gap:4px;position:relative}
+#sheet .coachDraft .coachEuros49 input{width:100%;font-variant-numeric:tabular-nums}
+#sheet .coachDraft .coachEuros49 output{min-width:0;text-align:left;font-size:1rem}
+#sheet .coachEuros49 input:invalid+output{font-size:.875rem;line-height:1.45;font-weight:500;white-space:normal}
+#sheet .coachEuros49 input:valid:not(:focus){color:transparent}
+#sheet .coachEuros49 input:valid:not(:focus)+output{position:absolute;inset:0;display:flex;align-items:center;padding-inline:.75rem;pointer-events:none}
+#sheet .coachEuros49 input:valid:focus+output{display:none}
+#sheet .coachEuros49 input:disabled+output{color:#b4cadf}
+.ct34 .coachExtras,.ct34 .coachRate{grid-template-columns:repeat(auto-fit,minmax(min(6.7rem,100%),1fr))}
+.ct34 .coachExtras b,.ct34 .coachRate strong{font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:355px){
  .ct34.coachDialogue .ctStatus{padding-block:3px}
  .ct34 .coachVoice.ctSpeech{margin-block:2px 6px;padding-block:7px}
@@ -285,3 +303,58 @@ button.subtile[aria-pressed=true]{border-color:#75e3b4;background:#193d35}.subti
  .ct34 .coachPairs>div:not(:first-child)::after{left:calc(69.7% - 4px)}
  .ct34 .coachPairs>div>small,.ct34 .coachPairs>div:first-child{font-size:14px}
 }
+
+.oa42 .oaRoom31{display:flex;gap:4px 12px;flex-wrap:wrap;justify-content:space-between;font-size:13px;margin:10px 0;color:#d4e5ee}
+.oa42 .oaRoom31 b{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.europa .euroClub49>summary{font-weight:700;overflow-wrap:anywhere;line-height:1.45}
+.euroClub49>summary small{display:block;color:var(--accent);font-weight:500;font-variant-numeric:tabular-nums;margin-left:1.1em}
+.euroClub49[open]{padding-bottom:12px}
+.euroClub49>.tiny{max-width:100%;min-height:44px;white-space:normal;overflow-wrap:anywhere}
+
+/* Saved public profiles, kept apart from scouting and contract offers. */
+#pins49{border:1px solid var(--line);border-radius:14px;background:#102338;margin:10px 0;padding:0 12px;color:var(--ice31);overflow-wrap:anywhere}
+#pins49>summary{min-height:44px;padding:12px 0;cursor:pointer;font-weight:700;color:var(--mint)}
+#pins49>div{padding-bottom:10px}
+#pins49 h3{margin:18px 0 6px}
+#pins49 .pin49{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
+#pins49 .pin49>:first-child{flex:1 1 10rem;display:grid;min-width:0;text-align:left;gap:4px}
+#pins49 .pin49 button,#app .star49,#sheet .star49{min-height:44px;max-width:100%;margin:0;white-space:normal;overflow-wrap:anywhere;line-height:1.35;font-size:.88rem}
+#pins49 .pin49 button:last-child{padding:9px;color:var(--quiet31);background:transparent}
+#pins49 small{font-weight:500;color:var(--quiet31);font-size:.84rem}
+#app .star49,#sheet .star49{display:block;color:var(--mint);background:transparent;border:1px solid var(--line);margin:10px 0;text-align:left}
+#app .star49[aria-pressed=true],#sheet .star49[aria-pressed=true]{background:#153b3e}
+
+/* Trainer · cursussen en gesprekskaart */
+.studyGrid49{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.75rem}
+.studyCard49,.studySheet49{min-width:0;overflow-wrap:anywhere;line-height:1.45}
+.studyCard49{padding:1rem;background:var(--raised);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;align-items:stretch}
+.studyCard49+.studyCard49:not(.studyGrid49>*){margin-top:.7rem}
+.studyCard49 h3,.studySheet49 h3{margin:.25rem 0;font-size:1.14rem}
+.studyCard49>small{color:var(--ice);font-weight:700}
+.studyCard49>p,.studySheet49>p{margin:.4rem 0 .75rem}
+.studyCard49 progress{width:100%;height:.55rem;accent-color:var(--ice)}
+.studyCard49>button{margin-top:auto}
+.studyCard49 button,.studySheet49 button{white-space:normal;min-height:44px;max-width:100%;overflow-wrap:anywhere}
+.studySheet49 label{display:grid;gap:.45rem;margin:.75rem 0;min-width:0}
+.studySheet49 select{min-width:0;max-width:100%;width:100%}
+
+/* Clubrelaties. Houd land, looptijd en acties leesbaar bij smalle kaarten. */
+.pairPanel49,.pairCard49{min-width:0;overflow-wrap:anywhere}
+.pairFind49 input{display:block;width:100%;margin-top:12px}
+#pairResult49{max-height:46dvh;overflow:auto;overscroll-behavior:contain}
+.pairPanel49 .pairClub49,.pairIdentity49,.pairCard49 .historyLine49{display:flex;align-items:center;gap:10px;width:100%;padding:12px 0;text-align:left;background:none;border:0;border-bottom:1px solid var(--line,#30465b);border-radius:0}
+.pairPanel49 .pairClub49:last-child{border-bottom:0}
+.pairPanel49 .pairClub49:hover,.pairPanel49 .pairClub49:focus-visible{background:rgb(105 238 206 / .08)}
+.pairClub49>span,.pairIdentity49>span,.historyLine49>span{display:grid;min-width:0;flex:1;gap:3px}
+.pairPanel49 .pairClub49 b,.pairCard49 b,.pairCard49 strong{font-size:.95rem;line-height:1.35}
+.pairPanel49 .pairClub49 small,.pairCard49 small{font-size:.84rem;line-height:1.45;color:#bfd0de}
+.pairClub49 img,.pairIdentity49 img{width:30px;height:30px;object-fit:contain;flex:none}
+.pairIdentity49 img+img{margin-left:-7px}
+.pairCard49 .historyLine49{flex-wrap:wrap}
+.historyLine49>span{flex-basis:10em}
+.pairCard49 p[role=status]{border-left:3px solid #68f0cb;padding:9px 12px;color:#b9ffeb;background:#12343c}
+.pairChoices49,.pairIdea49{display:grid;gap:8px;margin:12px 0}
+.pairIdea49{border-radius:14px;background:#193549;padding:13px}
+.pairCard49 details{margin:12px 0}
+.pairCard49 summary{min-height:44px;padding-block:10px;box-sizing:border-box}
+.pairCard49 button{white-space:normal;overflow-wrap:anywhere}

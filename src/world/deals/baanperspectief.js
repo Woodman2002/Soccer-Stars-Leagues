@@ -6,7 +6,8 @@ function searchYears41(w,p){
  const departure=p.prior20&&p.life20?.events?.findLast(e=>e[0]===p.prior20.year&&e[3]===p.prior20.club&&
   (e[2]==='Contract afgelopen'||e[2]==='Faillissement'));
  // A release at the season boundary has zero search time on opening day.
- const elapsed=departure?.[2]==='Faillissement'?Math.min(1,departure[1]/end16(w)):Number(!!p.prior20);
+ const elapsed=p.prior20?.exit42==='mutual'?Math.min(1,p.prior20.day/end16(w)):
+  departure?.[2]==='Faillissement'?Math.min(1,departure[1]/end16(w)):Number(!!p.prior20);
  const duration=Math.max(0,w.year-(p.free20??p.prior20?.year??w.year)+w.day/end16(w)-elapsed);
  if(!duration)return 0;
  // Search time can increase the need for work, but the opportunity to
@@ -96,6 +97,35 @@ function prospect42(w,t,p,path,u,pending41){
  const caution=(1-u.risk+u.security+evidence)/3;
  return access*(1-caution*Math.max(0,1-crowded/path.share));
 }
+// Keep family residence, familiarity and a player's own sporting reference
+// separate. A cap, a surname or training abroad cannot establish kinship.
+// Only completed senior spells with minutes count. A past starting job
+// gradually carries less weight as the player builds a new career.
+function personalFit49(w,t,p,u,r){
+ const {LEAGUE,byCode}=modDataNations;
+ const country=t.code||LEAGUE[t.country];
+ const address=p.origin42?.family49;
+ const family49=typeof address==='string'&&Object.hasOwn(byCode,address)?address:undefined;
+ let preference49,experience=0,self49=0;
+ for(const [year,id,level,,minutes] of p.life20?.years||[]){
+  if(!(year<w.year&&minutes>0))continue;
+  const weight=minutes/(minutes+900*(w.year-year));
+  if(weight>experience){
+   const old=w.teams[id]||w.defunct22?.[id];
+   const outside=typeof id==='string'&&id.startsWith('ext')&&w.globe20?.nations?.['n'+id.slice(3)]?.employer42;
+   const place=old?.code||LEAGUE[old?.country]||outside?.code;
+   if(place&&Object.hasOwn(byCode,place)){
+    experience=weight;
+    preference49=place;
+   }
+  }
+  if(level>r&&level<=100)self49=Math.max(self49,weight*Math.log1p(level-r)*u.ambition);
+ }
+ const family=family49&&country===family49?u.home*(1+u.loyal):0;
+ const familiar=preference49&&country===preference49?experience*(u.home+1-u.adapt):0;
+ // Family and familiarity may refer to exactly the same place.
+ return {family49,preference49,self49,appeal:Math.max(family,familiar)};
+}
 function outlook(w,t,p,source,search=source?0:searchYears41(w,p),
  league=league41(w,t,p,source,persona20(p),search),europe=europe41(w,t,p,source,nextSeason41(w,t,source)),purpose,u=persona20(p),access){
  const r=overall(p),m=p.mood17,role=fitRole(t,p);
@@ -106,7 +136,7 @@ function outlook(w,t,p,source,search=source?0:searchYears41(w,p),
  const rep=t.rep20;
  const home=p.nat===(t.code||modDataNations.LEAGUE[t.country]),returning=p.life20?.first===t.id||p.icon20===t.id;
  // The applicant sees enforcement and actual wage arrears, not a private bank balance.
- const overdraft=t.watch11?.level>=3||t.licence?.ban?u.security*2:0;
+ const overdraft=modWorldLicence.restricted49(t,w.year)?u.security*2:0;
  const risk=Math.max(overdraft,source===t?0:payRisk42(t,u));
  const status=(rating??strength)*.47+strength*.20+t.prestige*.25+(rep?.world||strength)*.08+(home?u.home*.9:-(1-u.adapt)*.95)+(returning&&p.age>=29?u.loyal*4:0)+bound20((t.manager-(rating??strength))*.035,-1,1)-risk;
  const owner=source&&source!==t&&purpose!=='academy'?source:null,renew=source===t&&purpose!=='academy';
@@ -147,7 +177,8 @@ function outlook(w,t,p,source,search=source?0:searchYears41(w,p),
   const gap=Math.max(0,Math.min(r,prior.played42)-strength);
   pressure=Math.max(pressure,gap*previousShare*ambition/(1+search));
  }
- const diff=r-draw+(renew?Math.max(0,move.pressure):pressure+europe.pressure);
+ const fit=personalFit49(w,t,p,u,r);
+ const diff=r-draw+fit.self49-fit.appeal+(renew?Math.max(0,move.pressure):pressure+europe.pressure);
  const allowance=6.1+5*(1-ambition)+
   (need&&!m?.sport41?4:0)+(m?.state===3&&!m.sport41?2:0)+(p.age>=31?2:0)+
   (source?Math.min(higher,5)*ambition:employed?0:2+Math.log1p(search)*(5-3*u.patience));
@@ -187,5 +218,6 @@ function outlook(w,t,p,source,search=source?0:searchYears41(w,p),
   ['Doorbraak','Competitieniveau','Concreet aanbod','Degradatie','Europees ticket gemist','Promotiedoel gemist'].includes(request.cause)?
   {pressure:move.pressure,trust:relations21.bond(t,p)}:null;
  return {role,listed,settled,blocked,need,elite,diff,ambition,loyal,renew,reason:sporting||reason,
+   family49:fit.family49,preference49:fit.preference49,self49:fit.self49,
    ...(stepReview42?{stepReview42}:{})};
 }

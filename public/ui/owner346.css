@@ -1,0 +1,66 @@
+/* The three dossier links stay in the current office. */
+#app .oaBanner42 header h2,#app .oaLead42>h3{margin:0;min-width:0;flex:1}
+#app .oa42 button.oaRoute346{
+ width:100%;min-width:0;min-height:44px;margin:0;padding:0;
+ display:flex;align-items:center;gap:.45rem;white-space:normal;
+ text-align:left;text-shadow:inherit;overflow-wrap:anywhere;box-shadow:none;
+ font:700 1.16rem/1.16 var(--ssl-title);background:transparent;
+ color:#f8fbff;border:0;border-radius:8px;
+}
+#app .oa42 button.oaRoute346:focus-visible{outline:2px solid var(--ssl-focus);outline-offset:3px}
+#app .oa42 button.oaRoute346:is(:hover,:active){background:#b4edff0f}
+#app .oa42 button.oaRoute346 svg{width:1.04rem;height:1.04rem;color:var(--ssl-accent);flex:none}
+#app .oa42 :is(.oaCoach346,.oaIdentity346)>span{
+ min-width:0;flex:auto;display:grid;gap:.19rem;font:700 1.32rem/1.12 var(--ssl-title);color:#fff
+}
+#app .oa42 .oaIdentity346>span :is(small,em){
+ color:#d5e2ef;font:500 .97rem/1.16 var(--ssl-title);margin:0
+}
+#app .oa42 .oaIdentity346>span em{color:var(--ssl-accent)}
+#app .oa42 button.oaFixture42{flex-wrap:wrap;margin-top:.5rem;gap:.34rem}
+#app .oa42 button.oaFixture42 :is(span,small){
+ flex-shrink:1;max-width:100%;color:#cadbed;font:500 .96rem/1.12 var(--ssl-title);margin:0
+}
+#app .oa42 button.oaFixture42 .crest{flex:none;width:1.5rem;height:1.5rem;margin-inline-start:auto}
+#app .oa42 button.oaFixture42 b{
+ flex:0 1 auto;min-width:0;max-width:100%;white-space:normal;overflow:visible;text-align:left;
+ font:700 1.03rem/1.14 var(--ssl-title)
+}
+/* A wide amount may take a whole row. Keep its digits together. */
+#app .oa42 .oaStats42{
+ display:flex;flex-wrap:wrap;gap:3px;margin-top:.5rem;
+ border:0;background:transparent;
+}
+#app .oa42 .oaStats42 button.oaStat42{
+ flex:1 0 max-content;max-width:100%;padding:.46rem .38rem;
+ border:var(--ssl-border);background:#05152480;
+}
+#app .oa42 .oaStats42 small{font:500 .94rem/1.1 var(--ssl-title)}
+#app .oa42 .oaRoom31{font:500 .96rem/1.16 var(--ssl-title)}
+#app .oa42 :is(.oaStats42,.oaRoom31) b{white-space:nowrap;letter-spacing:normal}
+#app .oa42 .oaRoom31 b{margin-left:auto}
+#app .oa42 :is(.oaUnit42,.oaLead42){
+ background:var(--ssl-card);border:var(--ssl-border);border-radius:13px;
+}
+#app .oa42 .oaUnit42>h3{font:700 1.18rem/1.14 var(--ssl-title);letter-spacing:0}
+#app .oa42 .oaUnit42>div{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.95em),1fr));
+ gap:.37rem;
+}
+#app .oa42 .oaUnit42 button.oaTile42{
+ background:#132b3f;color:#f8fbff;font:700 1.04rem/1.12 var(--ssl-title);
+ letter-spacing:0;gap:.22rem;padding:.54rem .22rem;border-radius:10px;
+}
+#app .oa42 .oaUnit42 button.oaTile42:is(:hover,:active){background:#19364c;border-color:var(--ssl-accent)}
+#app .oa42 button.oaTile42 small{font:500 .94rem/1.15 var(--ssl-title);color:#c6d8e9}
+#app .oa42 button.oaTile42 svg{color:var(--ssl-accent)}
+
+#app .oa42 > :is(.oaBanner42,.pause49){grid-column:1/-1}
+/* Grow owner summaries with real amounts and labels, including the minus. */
+#app[data-hub=Eigendom] .nums15{display:flex;flex-wrap:wrap;gap:.42rem}
+#app[data-hub=Eigendom] .nums15>div{
+ flex:1 0 max-content;min-width:0;max-width:100%;
+ padding:.55rem .5rem;background:var(--ssl-panel);border:var(--ssl-border);border-radius:.68rem
+}
+#app[data-hub=Eigendom] .nums15>div small{font:500 .95rem/1.18 var(--ssl-title);color:var(--ssl-muted)}
+#app[data-hub=Eigendom] .nums15>div b{font:700 1.06rem/1.18 var(--ssl-title);white-space:nowrap;letter-spacing:0}

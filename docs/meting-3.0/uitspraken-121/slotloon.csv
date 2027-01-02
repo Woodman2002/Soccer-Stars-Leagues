@@ -1,0 +1,40 @@
+﻿jaar;id;club;dag;eerste_van_jaar;eerder_in_de_reeks;kas;spelers;trainer;post;jaarbesluit;kas_zitting;loon_zitting
+1;c178;Brest;172;0;0;0;1019227;48000;Salaris 923;verbod;0;1067227
+1;c204;Union SG;172;1;0;-175980;0;85000;Doelpremie 22000, Europapremie 63000;toezicht;-53980;0
+2;c135;Zaragoza;172;0;0;-69244;0;2000;Doelpremie 2000;toezicht;-69244;0
+2;c232;Heist;172;0;1;-9390;13411;462;Salaris 77;puntenaftrek;-9214;13873
+3;c32;MVV Maastricht;172;0;1;-13383;0;1000;Doelpremie 1000;puntenaftrek;-13383;0
+3;c73;Freiburg;172;1;0;-2462656;0;125000;Doelpremie 15000, Titelpremie 55000, Promotiepremie 55000;geen;;
+3;c164;Juve Stabia;172;1;0;-17909;0;2000;Doelpremie 2000;toezicht;-17909;0
+3;c167;Bari;172;1;0;-9945;0;2000;Doelpremie 2000;toezicht;-9945;0
+3;c230;Virton;172;0;0;-28656;34401;1154;Salaris 96;hogere licentie geweigerd;-39656;35555
+3;c232;Heist;172;0;1;-21853;103695;4462;Salaris 77;hogere licentie geweigerd;-21853;108157
+3;c237;Roeselare;172;1;0;0;0;688;Promotiepremie 688;toezicht;-7688;0
+4;c17;NAC Breda;172;0;0;-13470;0;11000;Doelpremie 1000, Titelpremie 5000, Promotiepremie 5000;toezicht;-55470;0
+4;c19;FC Volendam;172;0;1;-38633;132700;7692;Salaris 385;verbod;-38633;140392
+4;c26;Vitesse;172;1;1;-116840;0;1000;Doelpremie 1000;toezicht;-116840;0
+4;c29;FC Dordrecht;172;0;0;-6671;0;3000;Doelpremie 1000, Promotiepremie 2000;volgen;;
+4;c32;MVV Maastricht;172;0;1;-30176;30751;5962;Salaris 192;hogere licentie geweigerd;-30176;36713
+4;c164;Juve Stabia;172;0;1;0;0;1648;Doelpremie 1648;volgen;;
+4;c169;Brescia;172;0;1;-51710;6181;3000;Salaris 231;verbod;-51710;9181
+4;c194;Bordeaux;172;0;0;-21703;0;9000;Doelpremie 2000, Promotiepremie 7000;volgen;;
+4;c226;Eupen;172;1;0;-67876;0;4000;Titelpremie 2000, Promotiepremie 2000;volgen;-17876;0
+4;c232;Heist;172;0;1;-18217;122729;8462;Salaris 77;degradatie;-29217;131191
+4;c233;Tubize;172;1;1;-1;0;1000;Promotiepremie 1000;toezicht;-5001;0
+4;c266;Feirense;172;0;0;0;100879;18595;Salaris 788, Doelpremie 2000;verbod;0;117474
+5;c19;FC Volendam;172;0;1;-15874;82943;27692;Salaris 365, Doelpremie 1000;verbod;-15874;109635
+5;c25;FC Emmen;172;1;1;-6533;0;1000;Doelpremie 1000;toezicht;-6533;0
+5;c29;FC Dordrecht;172;0;1;0;373568;16000;Salaris 192, Doelpremie 1000, Promotiepremie 2000;verbod;0;387568
+5;c57;West Brom;172;1;0;-45889;0;1000;Doelpremie 1000;toezicht;-45889;0
+5;c82;1. FC Köln;172;1;0;0;0;7785;Doelpremie 7785;volgen;;
+5;c88;Kaiserslautern;172;1;0;-234007;0;52000;Doelpremie 6000, Titelpremie 23000, Promotiepremie 23000;volgen;;
+5;c96;Karlsruher SC;172;1;1;-21214;0;14000;Doelpremie 3000, Promotiepremie 11000;volgen;;
+5;c98;Dynamo Dresden;172;1;0;-10007;0;5000;Doelpremie 1000, Promotiepremie 4000;toezicht;-65007;0
+5;c135;Zaragoza;172;1;1;-26653;0;3000;Doelpremie 3000;toezicht;-26653;0
+5;c163;Cesena;172;1;1;-29941;0;2000;Doelpremie 2000;toezicht;-29941;0
+5;c194;Bordeaux;172;0;1;-12223;0;2000;Doelpremie 2000;herstelplan;-12223;0
+5;c234;Knokke;172;0;0;-12555;30187;1346;Salaris 135;puntenaftrek;-12555;31533
+5;c258;Vizela;172;1;0;-18000;0;3081;Promotiepremie 3081;volgen;;
+5;c268;Mafra;172;0;1;0;18165;9481;Salaris 288, Doelpremie 1000, Promotiepremie 3000;verbod;0;40646
+5;c270;Amarante;172;0;1;-33676;33431;3558;Salaris 365, Doelpremie 1000;uitgavenbeperking;-33676;35989
+5;c271;Boavista;172;0;1;-74110;52300;3000;Salaris 58;hogere licentie geweigerd;-74110;55300

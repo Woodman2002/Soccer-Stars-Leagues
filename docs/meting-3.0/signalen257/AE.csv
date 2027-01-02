@@ -1,0 +1,18 @@
+club;id;S_AE;AE_kas_faillissementsjaar;AE_loon_faillissementsjaar;AE_herhaling;AE_S1_loon_dag;AE_S1_krediet_dag;AE_S1_maatregel_dag;loon_121;krediet_121;maatregel_121;type_121;failliet_121;loon_257;krediet_257;maatregel_257;type_257;failliet_257
+Boavista;c271;3;negatief;onbekend;;3;0;7;S1 d3;S1 d0;S1 d7;uitgavenbeperking;6;S1 d3;S1 d0;S1 d7;uitgavenbeperking;
+Virton;c230;3;negatief;onbekend;;;;;S3 d3;S3 d0;S2 d172;toezicht;4;S2 d3;S2 d0;S1 d172;toezicht;
+Heist;c232;5;negatief;onbekend;;3;0;7;S1 d3;S1 d0;S1 d7;uitgavenbeperking;5;S1 d3;S1 d0;S1 d7;uitgavenbeperking;6
+Beerschot;c219;6;negatief;onbekend;;;;;S1 d3;S1 d0;S1 d7;uitgavenbeperking;;S1 d3;S1 d0;S1 d7;uitgavenbeperking;
+FC Dordrecht;c29;7;negatief;onbekend;;;;;S4 d169;S5 d0;S5 d7;uitgavenbeperking;7;S4 d169;S5 d7;S5 d7;uitgavenbeperking;
+VVV-Venlo;c28;7;negatief;onbekend;;;;;S6 d83;S6 d84;S6 d98;uitgavenbeperking;10;S6 d3;S6 d0;S5 d172;toezicht;
+Amarante;c270;8;negatief;onbekend;;;;;S4 d10;S4 d14;S4 d14;uitgavenbeperking;;S3 d3;S3 d0;S2 d172;toezicht;
+Bordeaux;c194;8;negatief;onbekend;;;;;S4 d152;S4 d161;S5 d172;herstelplan;;S2 d139;S2 d140;S4 d172;toezicht;
+FC Volendam;c19;8;negatief;onbekend;;;;;S3 d159;S3 d161;S3 d161;uitgavenbeperking;6;S3 d17;S3 d56;S3 d56;uitgavenbeperking;5
+Juve Stabia;c164;8;-42704;57471;;;;;S3 d172;S4 d0;S3 d172;toezicht;;S2 d172;S3 d0;S2 d172;herstelplan;
+Lokeren;c229;8;negatief;onbekend;;;;;S5 d13;S5 d14;S5 d14;uitgavenbeperking;9;S4 d3;S4 d0;S4 d7;uitgavenbeperking;
+Bari;c167;9;negatief;onbekend;;3;0;7;S3 d172;S2 d0;S1 d172;herstelplan;;S5 d172;S6 d0;S5 d172;toezicht;
+Deinze;c235;9;negatief;onbekend;10;3;0;7;S1 d3;S1 d0;S1 d7;uitgavenbeperking;8;S1 d3;S1 d0;S1 d7;uitgavenbeperking;
+Knokke;c234;9;0;52790;;;;;S5 d136;S5 d0;S4 d172;toezicht;7;S3 d3;S3 d7;S3 d7;uitgavenbeperking;
+Oostende;c236;9;negatief;onbekend;;3;0;7;S4 d3;S4 d0;S3 d172;toezicht;7;S2 d3;S2 d0;S1 d172;toezicht;6
+Tubize;c233;9;negatief;onbekend;10;;;;S2 d76;S2 d77;S2 d105;uitgavenbeperking;;S3 d169;S5 d0;S4 d172;toezicht;
+Eupen;c226;10;201824;0;;;;;S4 d172;S5 d0;;;;;;;;

@@ -11,7 +11,8 @@ const {values:arg} = parseArgs({options:{
   seed:{type:'string', default:'538931'}, games:{type:'string', default:'15'},
   site:{type:'string',default:'dist/site'}, reference:{type:'string'},
   timing:{type:'boolean'}, study:{type:'boolean'}, boundary:{type:'boolean'}, standard:{type:'boolean'},
-  probes:{type:'boolean'}, paired:{type:'boolean'}, validate:{type:'boolean'}, world:{type:'string'}
+  probes:{type:'boolean'}, paired:{type:'boolean'}, validate:{type:'boolean'}, world:{type:'string'},
+  fine:{type:'string'}, only:{type:'string'}, mirror:{type:'boolean'}
 }});
 const seed=Number(arg.seed), games=Number(arg.games);
 assert(Number.isSafeInteger(seed) && Number.isSafeInteger(games) && games>0);
@@ -84,12 +85,48 @@ function validate(board,s,a,p,spread){
       assert.equal(result.test23[13],result.samples);
       assert.equal(result.test23[0]+result.test23[1]+result.test23[2],result.goals);
       assert.equal(result.xg,Math.round(1000*result.goals/result.samples));
+      if(arg.mirror){
+        P.launch=launch;
+        const reflected=P.cloneBoard(board);
+        for(const disc of reflected){disc.y=P.H-disc.y;disc.vy=-disc.vy}
+        const mirror=current(reflected,s,{...a,angle:-a.angle},p,spread);
+        assert.deepEqual([mirror.samples,mirror.goals,mirror.xg],[result.samples,result.goals,result.xg]);
+      }
     }else assert.equal(seen.size-1,12+2*(result.test23.length-13));
     return result;
   }finally{P.launch=launch}
 }
 assert(!arg.validate||!arg.timing,'Measure timing and validate in separate runs');
+assert(!arg.mirror||arg.validate,'--mirror vereist --validate');
 const estimate=arg.validate ? validate : current;
+// This independent integral is deliberately test-only. Sample every normal
+// turn of a chosen batch, before knowing if it will be an attempt or a goal.
+const fine=Number(arg.fine||0);
+const only=arg.only==null?null:Number(arg.only);
+assert(only==null||Number.isSafeInteger(only)&&only>=0&&only<games);
+assert(!arg.fine||Number.isSafeInteger(fine)&&fine>1&&!arg.timing&&execution);
+function halton(i,base){
+  let value=0,place=1;
+  while(i){place/=base;value+=place*(i%base);i=Math.floor(i/base)}
+  return value;
+}
+const draws=Array.from({length:fine},(_,i)=>{
+  const r=Math.sqrt(-2*Math.log(halton(i+1,2))),a=2*Math.PI*halton(i+1,3);
+  return [r*Math.cos(a),r*Math.sin(a)];
+});
+function integral(board,side,a,p,sigma){
+  const speed=players.powerLimit(p);
+  let hits=0,half;
+  for(let i=0;i<fine;i++){
+    const [z,r]=draws[i],copy=P.cloneBoard(board);
+    const power=Math.max(.035,Math.min(1,a.power+sigma.power*r));
+    const angle=players.releaseAngle(p,a.angle+sigma.angle*z);
+    P.launch(copy,{slot:a.slot,power,angle},speed);
+    if(P.settle(copy,side).goal===side)hits++;
+    if(i===Math.floor(fine/2)-1)half=hits;
+  }
+  return {fine,hits,half};
+}
 // Main-thread CPU time in microseconds. Alternate measurement order by game.
 const cpu=()=>{const {user,system}=process.threadCpuUsage();return user+system};
 function timed(fn,board,s,a,p,spread){
@@ -105,7 +142,7 @@ function analyse(report,expected) {
     total[s]+=x;
     if(data[4]&256){assert.equal(x,0);continue}
     const [same,one,two,wide,close,near,refined]=data[8];
-    rows.push({s,x,y:+(a[9]===s),own:+!!(a[8]&256),bank:+!!(a[8]&4),contact:data[5].length/3,
+    rows.push({s,x,y:+(a[9]===s),shot:+!!(a[8]&1),on:+!!(a[8]&2),own:+!!(a[8]&256),bank:+!!(a[8]&4),contact:data[5].length/3,
       pow:data[2],dist:Math.abs((s?0:P.W)-a[5]),angle:Math.abs(a[6]-P.H/2),cover:a[10],
       open:data[10],same,one,two,wide,close,...(near>2?{samples:near}:{near,refined})});
   }
@@ -127,12 +164,13 @@ if(arg.world){
   }
   process.exitCode=0;
 }else{
-  log({seed,games,timing:!!arg.timing,standard:!!arg.standard,boundary:!!arg.boundary,worker:worker.hash,reference:ref.hash,paired:!!arg.paired,study:!!arg.study,synthetic:!!arg.probes,validate:!!arg.validate});
+  log({seed,games,timing:!!arg.timing,standard:!!arg.standard,mirror:!!arg.mirror,boundary:!!arg.boundary,worker:worker.hash,reference:ref.hash,paired:!!arg.paired,study:!!arg.study,synthetic:!!arg.probes,validate:!!arg.validate});
   const teams=Object.values(career.createWorld('c0', seed).teams);
   const next=random.random(seed);
   for(let i=0;i<games;i++){
     const home=Math.floor(next()*teams.length);
     const away=(home+1+Math.floor(next()*(teams.length-1)))%teams.length;
+    if(only!=null&&i!==only)continue;
     const perHalf=arg.standard?20:[6,10,16,20,25][i%5],level=arg.standard?null:[40,65,92,null][i%4];
     const game=()=>{
       const m=M.createMatch(teams[home],teams[away],{seed:random.hash(seed+'/'+i),perHalf,ko:!arg.standard&&i%7===0});
@@ -154,7 +192,8 @@ if(arg.world){
         old=reference===estimate ? result.xg : reference(board,s,a,p,spread).xg;
       }
       const [, , , , , , ,range,fit,precision,power,mass,speed]=result.test23;
-      input.push({...study(board,s,a,p,result),...timing,old,kind:a.type,range,fit,precision,power,mass,speed,spread});
+      const check=fine?integral(board,s,a,p,spread):null;
+      input.push({...study(board,s,a,p,result),...timing,...check,old,kind:a.type,range,fit,precision,power,mass,speed,spread});
       if(arg.probes){
         const alternatives=AI.candidates(m,board,s,level??m.teams[s].manager);
         // Legal geometric aims, without ranking them on any simulated result.

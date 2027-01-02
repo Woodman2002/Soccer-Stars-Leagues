@@ -1,0 +1,2038 @@
+﻿year;day;route;id;name;winner;bidder;club;small;valid;sent;weekly;bonus;role;years
+1;2;vrij;p101hord-0;Luke Evans;c79;c210;Sint-Truiden;False;True;0;7907.0;44000.0;7;3
+1;2;vrij;p101hord-0;Luke Evans;c79;c245;Santa Clara;False;True;1;9181.0;12000.0;7;3
+1;2;vrij;p101hord-0;Luke Evans;c79;c4;FC Twente;False;True;1;8994.0;15000.0;6;3
+1;2;vrij;p101hord-0;Luke Evans;c79;c79;Augsburg;False;True;2;9407.0;46000.0;7;3
+1;3;vrij;p102v9jj-0;Adrián Álvarez;c74;c74;Eintracht Frankfurt;False;True;2;64946.0;596000.0;7;1
+1;3;vrij;p102v9jj-0;Adrián Álvarez;c74;c140;Napoli;False;True;3;61985.0;548000.0;7;1
+1;1;vrij;p10kd9c6-0;Calvin Okeke;c110;c136;Inter;False;True;0;13520.0;33000.0;2;2
+1;1;vrij;p10kd9c6-0;Calvin Okeke;c110;c174;Lille;False;True;0;14783.0;36000.0;6;2
+1;1;vrij;p10kd9c6-0;Calvin Okeke;c110;c110;Celta Vigo;False;True;1;16506.0;82000.0;6;1
+1;1;vrij;p10kd9c6-0;Calvin Okeke;c110;c108;Real Sociedad;False;True;1;14276.0;30000.0;7;1
+1;1;vrij;p10r6gwr-0;Brian Píriz;c191;c191;Annecy;False;True;0;2653.0;16000.0;7;1
+1;1;vrij;p10r6gwr-0;Brian Píriz;c191;c60;Stoke City;False;True;0;2406.0;18000.0;7;3
+1;2;vrij;p13swuhv-0;Caio Melo;c222;c167;Bari;True;True;0;1486.0;10000.0;7;4
+1;2;vrij;p13swuhv-0;Caio Melo;c222;c222;Lommel;False;True;2;1575.0;12000.0;6;3
+1;20;vrij;p144g2be-0;Alexandre Morel;c97;c97;Arminia Bielefeld;False;True;19;164.0;2000.0;2;2
+1;6;vrij;p15e8bnn-0;Archie Cole;c211;c258;Vizela;True;True;4;5880.0;64000.0;7;1
+1;6;vrij;p15e8bnn-0;Archie Cole;c211;c214;Westerlo;False;True;4;5404.0;39000.0;7;1
+1;6;vrij;p15e8bnn-0;Archie Cole;c211;c211;Antwerp;False;True;5;5960.0;37000.0;7;2
+1;6;vrij;p15e8bnn-0;Archie Cole;c211;c60;Stoke City;False;True;6;6095.0;48000.0;7;1
+1;6;vrij;p15e8bnn-0;Archie Cole;c211;c175;Lens;False;True;6;4942.0;32000.0;2;2
+1;28;vrij;p15q898m-0;Arnór Skúlason;c271;c271;Boavista;True;True;27;174.0;2000.0;5;1
+1;1;vrij;p17kj2q9-0;Patrick Semedo;c172;c80;Wolfsburg;False;True;0;19978.0;270000.0;7;1
+1;1;vrij;p17kj2q9-0;Patrick Semedo;c172;extPOL;Extern · Polen;;True;1;17487.0;196000.0;6;1
+1;1;vrij;p17kj2q9-0;Patrick Semedo;c172;c172;Monaco;False;True;1;17564.0;207000.0;6;1
+1;1;vrij;p17kj2q9-0;Patrick Semedo;c172;c79;Augsburg;False;True;1;19346.0;293000.0;7;1
+1;2;vrij;p18fj69t-0;Sven Kuipers;c7;c164;Juve Stabia;False;True;0;1665.0;2000.0;3;1
+1;2;vrij;p18fj69t-0;Sven Kuipers;c7;c10;FC Groningen;False;True;2;1534.0;2000.0;2;1
+1;2;vrij;p18fj69t-0;Sven Kuipers;c7;c7;sc Heerenveen;False;True;2;1611.0;2000.0;2;1
+1;2;vrij;p18fxx1y-0;Nicolò Martinelli;c69;c45;Everton;False;False;;28552.0;231000.0;7;2
+1;2;vrij;p18fxx1y-0;Nicolò Martinelli;c69;c105;Real Betis;False;True;1;25774.0;155000.0;7;1
+1;2;vrij;p18fxx1y-0;Nicolò Martinelli;c69;c69;Borussia Dortmund;False;True;2;29320.0;161000.0;7;2
+1;2;vrij;p196qlqi-0;Magnus Karlsen;c172;c172;Monaco;False;True;0;19880.0;35000.0;7;3
+1;2;vrij;p196qlqi-0;Magnus Karlsen;c172;c74;Eintracht Frankfurt;False;True;0;19174.0;27000.0;6;3
+1;2;vrij;p196qlqi-0;Magnus Karlsen;c172;c71;RB Leipzig;False;True;1;19682.0;222000.0;5;4
+1;2;vrij;p196qlqi-0;Magnus Karlsen;c172;c80;Wolfsburg;False;True;2;20187.0;308000.0;7;2
+1;2;vrij;p1a81q3f-0;Josh Thompson;c90;c90;Hannover 96;False;True;1;1664.0;17000.0;2;3
+1;2;vrij;p1a81q3f-0;Josh Thompson;c90;c214;Westerlo;False;True;1;1666.0;2000.0;2;3
+1;2;vrij;p1a81q3f-0;Josh Thompson;c90;c60;Stoke City;False;True;2;1973.0;2000.0;5;3
+1;2;vrij;p1bs2xvu-0;Duarte Mota;c95;c192;Rodez;False;True;0;723.0;1000.0;2;3
+1;2;vrij;p1bs2xvu-0;Duarte Mota;c95;c95;Magdeburg;False;True;1;789.0;8000.0;2;3
+1;6;vrij;p1cannr1-0;Jens Blom;c192;c192;Rodez;False;True;4;558.0;2000.0;2;1
+1;6;vrij;p1cannr1-0;Jens Blom;c192;c201;Amiens;True;True;4;575.0;2000.0;2;1
+1;1;vrij;p1ccvg3o-0;Senne Cools;c10;c130;Valladolid;False;True;0;4499.0;71000.0;7;2
+1;1;vrij;p1ccvg3o-0;Senne Cools;c10;c222;Lommel;False;True;0;4964.0;103000.0;7;3
+1;1;vrij;p1ccvg3o-0;Senne Cools;c10;c57;West Brom;False;True;0;4544.0;64000.0;6;3
+1;1;vrij;p1ccvg3o-0;Senne Cools;c10;c214;Westerlo;False;True;0;4558.0;69000.0;6;2
+1;1;vrij;p1ccvg3o-0;Senne Cools;c10;c10;FC Groningen;False;True;1;5420.0;96000.0;7;3
+1;6;vrij;p1e9qbgk-0;Hugo Romero;c165;c28;VVV-Venlo;True;True;4;1252.0;6000.0;7;1
+1;6;vrij;p1e9qbgk-0;Hugo Romero;c165;c165;Spezia;False;True;5;1207.0;0.0;4;1
+1;1;vrij;p1fb83ua-0;Maximilian Krüger;c9;c197;Pau;True;False;;2492.0;22000.0;7;1
+1;1;vrij;p1fb83ua-0;Maximilian Krüger;c9;c9;Sparta Rotterdam;False;True;0;2603.0;19000.0;5;2
+1;1;vrij;p1fb83ua-0;Maximilian Krüger;c9;c57;West Brom;False;True;1;2394.0;21000.0;3;3
+1;5;vrij;p1g4aw5l-0;Tom Durand;c247;c164;Juve Stabia;False;False;;661.0;4000.0;2;3
+1;5;vrij;p1g4aw5l-0;Tom Durand;c247;c247;Arouca;False;True;3;655.0;4000.0;2;3
+1;1;vrij;p1grz6ck-0;Jorge Marín;c203;c203;Caen;True;True;0;1138.0;7000.0;7;1
+1;3;vrij;p1hpwksb-0;Kevin Willems;c228;c228;Francs Borains;True;True;1;769.0;1000.0;6;3
+1;19;vrij;p1hzz2q9-0;Felipe Militão;c233;c233;Tubize;True;True;17;327.0;1000.0;6;2
+1;3;vrij;p1i5n42j-0;Jean Traoré;c214;c214;Westerlo;False;True;2;2488.0;4000.0;1;3
+1;3;vrij;p1i5n42j-0;Jean Traoré;c214;c15;SC Cambuur;False;True;2;2642.0;4000.0;7;2
+1;3;vrij;p1i5n42j-0;Jean Traoré;c214;c165;Spezia;False;True;3;2412.0;33000.0;6;3
+1;0;vrij;p1ifsdf6-0;Marcus Davies;c144;c4;FC Twente;False;True;0;14239.0;66000.0;7;1
+1;0;vrij;p1ifsdf6-0;Marcus Davies;c144;c144;Bologna;False;True;0;12959.0;24000.0;6;1
+1;2;vrij;p1iua4bn-0;Martín Suárez;c90;c90;Hannover 96;False;True;0;3563.0;34000.0;5;1
+1;2;vrij;p1iua4bn-0;Martín Suárez;c90;c165;Spezia;False;True;2;3949.0;52000.0;7;1
+1;2;vrij;p1jd986-0;Nuno Pinto;c19;c18;Telstar;True;True;0;699.0;9000.0;0;4
+1;2;vrij;p1jd986-0;Nuno Pinto;c19;c19;FC Volendam;True;True;1;973.0;11000.0;5;3
+1;2;vrij;p1jd986-0;Nuno Pinto;c19;c234;Knokke;True;True;2;1179.0;1000.0;7;3
+1;1;vrij;p1jj6o5c-0;Georges Mayele;c134;c19;FC Volendam;True;True;0;2379.0;23000.0;7;2
+1;1;vrij;p1jj6o5c-0;Georges Mayele;c134;c200;Laval;True;True;0;2105.0;16000.0;7;3
+1;1;vrij;p1jj6o5c-0;Georges Mayele;c134;c134;Huesca;True;True;1;2768.0;17000.0;6;1
+1;4;vrij;p1jzcoyw-0;Duje Grgić;c224;c224;RWDM;True;True;3;842.0;8000.0;5;1
+1;0;vrij;p1kb37e4-0;Sékou Mbuku;c16;c16;ADO Den Haag;True;True;0;1629.0;5000.0;6;1
+1;0;vrij;p1kb37e4-0;Sékou Mbuku;c16;c21;RKC Waalwijk;True;True;0;1537.0;6000.0;7;1
+1;2;vrij;p1l8ytqr-0;Lander Peeters;c57;c247;Arouca;False;False;;4460.0;66000.0;7;2
+1;2;vrij;p1l8ytqr-0;Lander Peeters;c57;c60;Stoke City;False;True;1;4995.0;73000.0;7;2
+1;2;vrij;p1l8ytqr-0;Lander Peeters;c57;c211;Antwerp;False;True;2;5152.0;63000.0;5;2
+1;2;vrij;p1l8ytqr-0;Lander Peeters;c57;c57;West Brom;False;True;2;5440.0;62000.0;6;2
+1;3;vrij;p1o02ojp-0;Jannik Meyer;c200;c76;Werder Bremen;False;True;1;2304.0;26000.0;2;1
+1;3;vrij;p1o02ojp-0;Jannik Meyer;c200;c200;Laval;True;True;2;2597.0;39000.0;7;3
+1;4;vrij;p1oqh4sb-0;Freddie Mills;c228;c228;Francs Borains;True;True;2;507.0;2000.0;6;1
+1;2;vrij;p1ote2s4-0;Sead Mujić;extNOR;extNOR;Extern · Noorwegen;;True;0;9836.0;63000.0;6;3
+1;2;vrij;p1ote2s4-0;Sead Mujić;extNOR;c5;N.E.C.;False;True;0;9620.0;94000.0;7;2
+1;2;vrij;p1ote2s4-0;Sead Mujić;extNOR;c244;Gil Vicente;False;True;0;10339.0;9000.0;7;3
+1;2;vrij;p1ote2s4-0;Sead Mujić;extNOR;c245;Santa Clara;False;True;0;9603.0;12000.0;7;2
+1;2;vrij;p1ote2s4-0;Sead Mujić;extNOR;c182;Lorient;False;True;1;10433.0;118000.0;7;4
+1;2;vrij;p1ote2s4-0;Sead Mujić;extNOR;c7;sc Heerenveen;False;True;1;11744.0;16000.0;7;3
+1;2;vrij;p1ote2s4-0;Sead Mujić;extNOR;c4;FC Twente;False;True;2;11516.0;13000.0;6;3
+1;4;vrij;p1p5jljk-0;Tino Moore;c77;c5;N.E.C.;False;True;3;13132.0;213000.0;7;2
+1;4;vrij;p1p5jljk-0;Tino Moore;c77;c117;Girona;False;True;3;13767.0;182000.0;7;2
+1;4;vrij;p1p5jljk-0;Tino Moore;c77;c7;sc Heerenveen;False;True;4;14116.0;240000.0;7;2
+1;4;vrij;p1p5jljk-0;Tino Moore;c77;c79;Augsburg;False;True;4;13813.0;210000.0;7;2
+1;4;vrij;p1p5jljk-0;Tino Moore;c77;c182;Lorient;False;True;4;13793.0;239000.0;6;3
+1;4;vrij;p1p5jljk-0;Tino Moore;c77;c4;FC Twente;False;True;4;13934.0;216000.0;5;2
+1;4;vrij;p1p5jljk-0;Tino Moore;c77;c175;Lens;False;True;4;12791.0;176000.0;6;3
+1;4;vrij;p1p5jljk-0;Tino Moore;c77;c176;Rennes;False;True;4;12992.0;167000.0;7;2
+1;4;vrij;p1p5jljk-0;Tino Moore;c77;c3;AZ;False;True;4;13156.0;207000.0;7;3
+1;4;vrij;p1p5jljk-0;Tino Moore;c77;c77;Mainz 05;False;True;4;13449.0;199000.0;6;2
+1;4;vrij;p1p5jljk-0;Tino Moore;c77;c110;Celta Vigo;False;True;4;13147.0;180000.0;4;2
+1;3;vrij;p1pnehky-0;Yaser Muñoz;c270;c101;Preußen Münster;True;True;1;293.0;3000.0;2;4
+1;3;vrij;p1pnehky-0;Yaser Muñoz;c270;c270;Amarante;True;True;2;424.0;3000.0;6;3
+1;3;vrij;p1q7s5tn-0;Rodrigo Correa;c19;c19;FC Volendam;True;True;2;1158.0;13000.0;6;3
+1;7;vrij;p1qh0no-0;Jari van Beek;c101;c101;Preußen Münster;True;True;5;481.0;4000.0;2;1
+1;3;vrij;p1s1ultx-0;Wilfried Diallo;c111;c186;Troyes;False;False;;6258.0;9000.0;6;3
+1;3;vrij;p1s1ultx-0;Wilfried Diallo;c111;extBFA;Extern · Burkina Faso;;True;3;6902.0;22000.0;7;2
+1;3;vrij;p1s1ultx-0;Wilfried Diallo;c111;c111;Rayo Vallecano;False;True;3;7044.0;9000.0;5;3
+1;3;vrij;p1s1ultx-0;Wilfried Diallo;c111;c244;Gil Vicente;False;True;3;6668.0;9000.0;7;3
+1;3;vrij;p1s1ultx-0;Wilfried Diallo;c111;c44;Brentford;False;True;3;5776.0;9000.0;0;3
+1;3;vrij;p1tazl8v-0;Sebastián Correa;c70;c175;Lens;False;True;1;20804.0;171000.0;7;3
+1;3;vrij;p1tazl8v-0;Sebastián Correa;c70;c71;RB Leipzig;False;True;2;21499.0;122000.0;6;4
+1;3;vrij;p1tazl8v-0;Sebastián Correa;c70;c70;Bayer Leverkusen;False;True;3;22616.0;87000.0;4;2
+1;3;vrij;p1tazl8v-0;Sebastián Correa;c70;c74;Eintracht Frankfurt;False;True;3;25742.0;41000.0;7;3
+1;3;vrij;p1tazl8v-0;Sebastián Correa;c70;c171;Marseille;False;True;3;26701.0;33000.0;7;3
+1;3;vrij;p1tazl8v-0;Sebastián Correa;c70;c79;Augsburg;False;True;3;23652.0;290000.0;7;4
+1;3;vrij;p1u5sa2m-0;Bram Koster;c18;c18;Telstar;True;True;3;490.0;4000.0;2;2
+1;2;vrij;p1udu5qe-0;Riccardo Valentini;c9;c9;Sparta Rotterdam;False;True;1;4484.0;63000.0;7;1
+1;8;vrij;p1wefo88-0;Thiago Melo;c258;c258;Vizela;True;True;7;378.0;1000.0;0;2
+1;1;vrij;p1wmgtmm-0;Milan van der Heijden;c108;c108;Real Sociedad;False;True;0;50189.0;893000.0;7;2
+1;1;vrij;p1wmgtmm-0;Milan van der Heijden;c108;c69;Borussia Dortmund;False;True;0;46538.0;778000.0;7;3
+1;1;vrij;p1wmgtmm-0;Milan van der Heijden;c108;c71;RB Leipzig;False;True;0;47451.0;878000.0;7;3
+1;5;vrij;p1xah4j6-0;Niels Hendriks;c165;c165;Spezia;False;True;4;1680.0;11000.0;5;1
+1;0;vrij;p1xuf0hv-0;Wilfried Robert;c77;extPOL;Extern · Polen;;True;0;16412.0;180000.0;6;3
+1;0;vrij;p1xuf0hv-0;Wilfried Robert;c77;c77;Mainz 05;False;True;0;19623.0;284000.0;7;3
+1;0;vrij;p1xuf0hv-0;Wilfried Robert;c77;c79;Augsburg;False;True;0;17845.0;297000.0;7;4
+1;0;vrij;p1xuf0hv-0;Wilfried Robert;c77;c175;Lens;False;True;0;18792.0;228000.0;7;3
+1;20;vrij;p23su5z-0;Nathan Coulibaly;c20;c117;Girona;False;True;19;1367.0;17000.0;2;1
+1;20;vrij;p23su5z-0;Nathan Coulibaly;c20;c29;FC Dordrecht;True;True;19;1527.0;29000.0;6;1
+1;20;vrij;p23su5z-0;Nathan Coulibaly;c20;c255;Leiria;False;True;20;1798.0;21000.0;5;1
+1;20;vrij;p23su5z-0;Nathan Coulibaly;c20;c115;Espanyol;False;True;20;1525.0;19000.0;2;1
+1;20;vrij;p23su5z-0;Nathan Coulibaly;c20;c261;Leixões;True;True;20;1672.0;20000.0;6;1
+1;20;vrij;p23su5z-0;Nathan Coulibaly;c20;c20;Almere City;True;True;20;1810.0;23000.0;7;1
+1;20;vrij;p23su5z-0;Nathan Coulibaly;c20;c262;Felgueiras;True;True;20;1750.0;24000.0;7;1
+1;1;vrij;p2ff2gk-0;Samuel Leite;c182;c182;Lorient;False;True;0;10431.0;126000.0;7;4
+1;1;vrij;p2ff2gk-0;Samuel Leite;c182;c5;N.E.C.;False;True;1;10324.0;135000.0;7;3
+1;5;vrij;p3k2w5v-0;Sem van der Veen;c210;c105;Real Betis;False;True;3;4756.0;54000.0;2;2
+1;5;vrij;p3k2w5v-0;Sem van der Veen;c210;c245;Santa Clara;False;True;3;5290.0;60000.0;6;1
+1;5;vrij;p3k2w5v-0;Sem van der Veen;c210;c211;Antwerp;False;True;4;6571.0;73000.0;5;2
+1;5;vrij;p3k2w5v-0;Sem van der Veen;c210;c60;Stoke City;False;True;5;7014.0;105000.0;7;2
+1;5;vrij;p3k2w5v-0;Sem van der Veen;c210;c210;Sint-Truiden;False;True;5;6370.0;76000.0;6;3
+1;5;vrij;p3k2w5v-0;Sem van der Veen;c210;c216;Zulte Waregem;False;True;5;6886.0;102000.0;7;2
+1;5;vrij;p3l9lg1-0;Carlos Sornoza;c76;c162;Empoli;False;False;;941.0;5000.0;2;3
+1;5;vrij;p3l9lg1-0;Carlos Sornoza;c76;c76;Werder Bremen;False;True;4;885.0;2000.0;2;2
+1;1;vrij;p3zikg6-0;Andreas Sørensen;c36;c36;Liverpool;False;True;0;48690.0;147000.0;6;2
+1;1;vrij;p3zikg6-0;Andreas Sørensen;c36;c136;Inter;False;True;1;51888.0;253000.0;6;1
+1;21;vrij;p4q96k1-0;Davide Ferrara;c18;c18;Telstar;True;True;19;349.0;2000.0;2;2
+1;21;vrij;p4q96k1-0;Davide Ferrara;c18;c26;Vitesse;True;True;21;320.0;2000.0;5;1
+1;3;vrij;p5xgag3-0;Javier González;c155;c155;Monza;False;True;2;16592.0;169000.0;7;1
+1;3;vrij;p5xgag3-0;Javier González;c155;c218;Beveren;False;True;3;17869.0;236000.0;7;1
+1;3;vrij;p5xgag3-0;Javier González;c155;c176;Rennes;False;True;3;14707.0;86000.0;7;1
+1;3;vrij;p5xgag3-0;Javier González;c155;c80;Wolfsburg;False;True;3;14954.0;134000.0;7;1
+1;31;vrij;p7avj8d-0;Rami Zerrouki;c27;c27;FC Den Bosch;True;True;29;34.0;0.0;2;2
+1;4;vrij;p7px0wc-0;Rafael;c67;c270;Amarante;True;False;;553.0;4000.0;6;3
+1;4;vrij;p7px0wc-0;Rafael;c67;c67;Plymouth Argyle;True;True;4;425.0;2000.0;2;2
+1;2;vrij;p86deko-0;Sitiveni Rua;c21;c256;Torreense;True;True;0;1364.0;2000.0;6;3
+1;2;vrij;p86deko-0;Sitiveni Rua;c21;c162;Empoli;False;True;0;1324.0;4000.0;1;4
+1;2;vrij;p86deko-0;Sitiveni Rua;c21;c21;RKC Waalwijk;True;True;1;1510.0;6000.0;7;2
+1;3;vrij;p97ekpx-0;Luiz Rodrigues;c159;c113;Alavés;False;True;2;2026.0;3000.0;0;3
+1;3;vrij;p97ekpx-0;Luiz Rodrigues;c159;c159;Pisa;False;True;3;2386.0;3000.0;5;2
+1;3;vrij;p97ekpx-0;Luiz Rodrigues;c159;c214;Westerlo;False;True;3;2359.0;3000.0;0;3
+1;2;vrij;p9rrtaf-0;Jorge Alonso;c183;c183;Auxerre;False;True;0;6647.0;9000.0;6;4
+1;2;vrij;p9uv4zz-0;Sergio Castro;c45;c47;Nottingham Forest;False;False;;19130.0;64000.0;7;3
+1;2;vrij;p9uv4zz-0;Sergio Castro;c45;c45;Everton;False;True;1;22125.0;43000.0;6;2
+1;2;vrij;p9uv4zz-0;Sergio Castro;c45;c44;Brentford;False;True;1;21547.0;40000.0;6;2
+1;2;vrij;p9uv4zz-0;Sergio Castro;c45;c205;Club Brugge;False;True;1;22427.0;129000.0;7;3
+1;1;vrij;pcicin8-0;Daniele Giordano;c80;c70;Bayer Leverkusen;False;True;0;15284.0;126000.0;4;1
+1;1;vrij;pcicin8-0;Daniele Giordano;c80;c80;Wolfsburg;False;True;1;14701.0;192000.0;7;1
+1;1;vrij;pcicin8-0;Daniele Giordano;c80;c176;Rennes;False;True;1;13846.0;135000.0;7;1
+1;2;vrij;pds04av-0;Íñigo Vázquez;c54;c7;sc Heerenveen;False;True;0;10473.0;41000.0;7;1
+1;2;vrij;pds04av-0;Íñigo Vázquez;c54;c211;Antwerp;False;True;0;10503.0;50000.0;7;2
+1;2;vrij;pds04av-0;Íñigo Vázquez;c54;c54;Southampton;False;True;2;11978.0;44000.0;7;2
+1;2;vrij;pds04av-0;Íñigo Vázquez;c54;c5;N.E.C.;False;True;2;12874.0;39000.0;7;1
+1;2;vrij;pds04av-0;Íñigo Vázquez;c54;c0;PSV;False;True;2;9393.0;9000.0;7;2
+1;0;vrij;pe1g7mx-0;Toni Kovačić;extNED;extNED;Extern · Nederland;;True;0;11162.0;102000.0;4;3
+1;5;vrij;peojgni-0;Ruben Prins;extCIV;c247;Arouca;False;True;4;2659.0;13000.0;2;3
+1;5;vrij;peojgni-0;Ruben Prins;extCIV;extCIV;Extern · Ivoorkust;;True;5;3183.0;13000.0;3;3
+1;5;vrij;peojgni-0;Ruben Prins;extCIV;c175;Lens;False;True;5;2892.0;13000.0;2;3
+1;1;vrij;pguk0me-0;Finn van den Broek;c63;c189;Montpellier;False;True;0;4192.0;4000.0;6;3
+1;1;vrij;pguk0me-0;Finn van den Broek;c63;c63;Bristol City;False;True;1;5102.0;5000.0;7;3
+1;2;vrij;pgxztly-0;Ravel Latibeaudiere;c45;c44;Brentford;False;True;0;21506.0;33000.0;7;3
+1;2;vrij;pgxztly-0;Ravel Latibeaudiere;c45;c105;Real Betis;False;True;0;21003.0;40000.0;6;3
+1;2;vrij;pgxztly-0;Ravel Latibeaudiere;c45;c171;Marseille;False;True;1;26575.0;33000.0;7;3
+1;2;vrij;pgxztly-0;Ravel Latibeaudiere;c45;c45;Everton;False;True;2;26967.0;36000.0;6;3
+1;2;vrij;pgxztly-0;Ravel Latibeaudiere;c45;c39;Manchester United;False;True;2;22095.0;80000.0;6;3
+1;3;vrij;pjftugy-0;Destiny Marchetti;c15;c226;Eupen;True;True;1;1670.0;3000.0;7;3
+1;3;vrij;pjftugy-0;Destiny Marchetti;c15;c247;Arouca;False;True;1;1294.0;15000.0;0;3
+1;3;vrij;pjftugy-0;Destiny Marchetti;c15;c225;Patro Eisden;True;False;;1458.0;20000.0;7;4
+1;3;vrij;pjftugy-0;Destiny Marchetti;c15;c15;SC Cambuur;False;True;3;1910.0;2000.0;6;4
+1;1;vrij;pjzxv1m-0;Ben Williams;c192;c192;Rodez;False;True;1;524.0;4000.0;2;2
+1;4;vrij;pk0gtsb-0;Dirk van der Veen;c225;c225;Patro Eisden;True;True;2;738.0;7000.0;4;2
+1;3;vrij;plk66ix-0;Nicolas Sow;c164;c164;Juve Stabia;False;True;1;868.0;4000.0;2;3
+1;3;vrij;plk66ix-0;Nicolas Sow;c164;c162;Empoli;False;True;1;941.0;4000.0;2;3
+1;2;vrij;pmbwr14-0;Jonas Schröder;c89;c89;St. Pauli;False;True;0;6908.0;87000.0;7;4
+1;2;vrij;pmbwr14-0;Jonas Schröder;c89;c53;Coventry City;False;False;;5745.0;6000.0;4;2
+1;2;vrij;pmbwr14-0;Jonas Schröder;c89;c118;Levante;False;True;1;7048.0;10000.0;6;3
+1;2;vrij;pmbwr14-0;Jonas Schröder;c89;c245;Santa Clara;False;True;2;7239.0;8000.0;7;3
+1;4;vrij;pmq6mfu-0;Kenneth Kerk;c234;c228;Francs Borains;True;True;3;272.0;1000.0;3;2
+1;4;vrij;pmq6mfu-0;Kenneth Kerk;c234;c234;Knokke;True;True;4;303.0;1000.0;6;3
+1;23;vrij;pntya39-0;Ruben Willems;c234;c93;Darmstadt;False;True;21;420.0;3000.0;2;2
+1;23;vrij;pntya39-0;Ruben Willems;c234;c64;Derby County;False;True;21;368.0;3000.0;2;2
+1;23;vrij;pntya39-0;Ruben Willems;c234;c234;Knokke;True;True;22;525.0;5000.0;5;1
+1;0;vrij;pppzfrv-0;Destiny Ricci;c29;c29;FC Dordrecht;True;True;0;986.0;12000.0;7;3
+1;11;vrij;prjb71d-0;Milan van Vliet;c166;c166;Sampdoria;True;True;10;191.0;2000.0;2;3
+1;3;vrij;prwp43c-0;Rami El Idrissi;extSOL;extSOL;Extern · Salomonseilanden;;True;1;1947.0;27000.0;7;3
+1;3;vrij;prwp43c-0;Rami El Idrissi;extSOL;c127;Málaga;False;True;1;1592.0;21000.0;2;2
+1;3;vrij;prwp43c-0;Rami El Idrissi;extSOL;c90;Hannover 96;False;True;2;1835.0;21000.0;2;2
+1;3;vrij;prwp43c-0;Rami El Idrissi;extSOL;c19;FC Volendam;True;True;3;1980.0;31000.0;6;3
+1;0;vrij;pryh0as-0;Serge Moutoussamy;c67;c67;Plymouth Argyle;True;True;0;299.0;3000.0;0;3
+1;1;vrij;ptjf886-0;Pape Ndzana;c29;c270;Amarante;True;True;0;374.0;3000.0;6;2
+1;1;vrij;ptjf886-0;Pape Ndzana;c29;c29;FC Dordrecht;True;True;1;362.0;2000.0;5;1
+1;2;vrij;ptlblni-0;Elias Dahl;c61;c63;Bristol City;False;True;0;4882.0;69000.0;7;1
+1;2;vrij;ptlblni-0;Elias Dahl;c61;c61;Portsmouth;False;True;1;4831.0;71000.0;7;3
+1;21;vrij;ptnwx9w-0;Francisco Cunha;c26;c26;Vitesse;True;True;19;41.0;0.0;2;2
+1;0;vrij;pulvodp-0;David Gutiérrez;extCHN;extCHN;Extern · China;;True;0;2441.0;27000.0;7;1
+1;5;vrij;pv7i4b5-0;Jamal Berger;c5;c5;N.E.C.;False;True;4;1886.0;18000.0;0;3
+1;2;vrij;pvrskp1-0;Kelechi Ansah;c264;c264;Portimonense;True;True;0;827.0;1000.0;6;2
+1;23;vrij;pvy7xg9-0;Noah Veenstra;c27;c27;FC Den Bosch;True;True;21;123.0;0.0;2;2
+1;2;vrij;pwnc13l-0;Song Min-kyu;c70;c74;Eintracht Frankfurt;False;True;1;23696.0;41000.0;7;3
+1;2;vrij;pwnc13l-0;Song Min-kyu;c70;c175;Lens;False;True;2;21632.0;227000.0;7;3
+1;2;vrij;pwnc13l-0;Song Min-kyu;c70;c205;Club Brugge;False;True;2;22177.0;236000.0;7;3
+1;2;vrij;pwnc13l-0;Song Min-kyu;c70;c70;Bayer Leverkusen;False;True;2;19125.0;131000.0;3;2
+1;1;vrij;px2hcfy-0;Alessandro D'Angelo;c163;c163;Cesena;False;True;0;2707.0;13000.0;7;3
+1;1;vrij;px2hcfy-0;Alessandro D'Angelo;c163;c10;FC Groningen;False;True;0;2469.0;8000.0;6;1
+1;1;vrij;px2hcfy-0;Alessandro D'Angelo;c163;c160;Modena;False;True;0;2431.0;7000.0;7;1
+1;3;vrij;py6ht1q-0;Bright Bello;c205;c107;Athletic Bilbao;False;True;2;15491.0;157000.0;6;3
+1;3;vrij;py6ht1q-0;Bright Bello;c205;c136;Inter;False;True;2;11284.0;124000.0;2;1
+1;3;vrij;py6ht1q-0;Bright Bello;c205;extCOL;Extern · Colombia;;True;3;16005.0;159000.0;6;1
+1;3;vrij;py6ht1q-0;Bright Bello;c205;c211;Antwerp;False;True;3;18260.0;287000.0;7;2
+1;3;vrij;py6ht1q-0;Bright Bello;c205;c205;Club Brugge;False;True;3;17042.0;177000.0;7;1
+1;3;vrij;pz76hpw-0;Javier León;c210;c44;Brentford;False;False;;5424.0;8000.0;2;3
+1;3;vrij;pz76hpw-0;Javier León;c210;c210;Sint-Truiden;False;True;3;6046.0;63000.0;7;3
+2;5;vrij;paxx5v2-7;Tomás Teixeira;c237;c237;Roeselare;True;True;4;19.0;0.0;0;3
+2;3;vrij;p180ho1k-6;Robbe Lemmens;c168;c237;Roeselare;True;True;1;195.0;2000.0;7;3
+2;3;vrij;p180ho1k-6;Robbe Lemmens;c168;c168;Carrarese;True;True;3;196.0;0.0;2;3
+1;118;vrij;p1wphl11-8;Jannik Graf;c67;c223;Dender;True;True;117;1276.0;20000.0;6;2
+1;118;vrij;p1wphl11-8;Jannik Graf;c67;c174;Lille;False;True;117;1256.0;20000.0;2;3
+1;118;vrij;p1wphl11-8;Jannik Graf;c67;c67;Plymouth Argyle;True;True;118;1623.0;25000.0;5;2
+1;121;vrij;p1zjxcj-6;Byron Torres;c227;c228;Francs Borains;True;True;119;2097.0;33000.0;6;1
+1;121;vrij;p1zjxcj-6;Byron Torres;c227;c24;De Graafschap;True;True;119;2066.0;30000.0;6;1
+1;121;vrij;p1zjxcj-6;Byron Torres;c227;c134;Huesca;True;True;119;1802.0;16000.0;6;1
+1;121;vrij;p1zjxcj-6;Byron Torres;c227;c243;Vitória SC;False;True;119;1595.0;14000.0;2;1
+1;121;vrij;p1zjxcj-6;Byron Torres;c227;c174;Lille;False;True;119;1601.0;15000.0;2;2
+1;121;vrij;p1zjxcj-6;Byron Torres;c227;c135;Zaragoza;True;True;120;2298.0;20000.0;6;1
+1;121;vrij;p1zjxcj-6;Byron Torres;c227;c227;Lierse;True;True;120;2405.0;30000.0;7;1
+1;122;vrij;p1l153w3-7;Hugo Tavares;c232;c232;Heist;True;True;121;675.0;11000.0;6;3
+1;141;vrij;p108719-7;Fabian Zimmermann;c230;c29;FC Dordrecht;True;True;139;710.0;6000.0;5;1
+1;141;vrij;p108719-7;Fabian Zimmermann;c230;c224;RWDM;True;True;139;578.0;5000.0;2;3
+1;141;vrij;p108719-7;Fabian Zimmermann;c230;c230;Virton;True;True;140;823.0;8000.0;6;1
+1;141;vrij;p108719-7;Fabian Zimmermann;c230;c127;Málaga;False;True;141;685.0;6000.0;2;3
+1;143;vrij;pd9t2b7-7;Vincent Kouamé;c224;c224;RWDM;True;True;142;868.0;7000.0;6;3
+1;143;vrij;pd9t2b7-7;Vincent Kouamé;c224;c21;RKC Waalwijk;True;True;143;842.0;7000.0;5;3
+1;147;vrij;p1kkr5hh-7;Pedro Cano;c160;c199;Grenoble;False;False;;1767.0;5000.0;7;2
+1;147;vrij;p1kkr5hh-7;Pedro Cano;c160;c254;Marítimo;False;True;145;1972.0;4000.0;5;1
+1;147;vrij;p1kkr5hh-7;Pedro Cano;c160;c244;Gil Vicente;False;True;145;1630.0;3000.0;2;1
+1;147;vrij;p1kkr5hh-7;Pedro Cano;c160;c17;NAC Breda;True;False;;1547.0;8000.0;6;2
+1;147;vrij;p1kkr5hh-7;Pedro Cano;c160;c131;Cádiz;False;True;145;1485.0;4000.0;2;2
+1;147;vrij;p1kkr5hh-7;Pedro Cano;c160;c250;Casa Pia;False;True;145;1540.0;3000.0;2;1
+1;147;vrij;p1kkr5hh-7;Pedro Cano;c160;c264;Portimonense;True;False;;1889.0;11000.0;7;1
+1;147;vrij;p1kkr5hh-7;Pedro Cano;c160;c200;Laval;True;True;145;1643.0;5000.0;4;3
+1;147;vrij;p1kkr5hh-7;Pedro Cano;c160;c261;Leixões;True;False;;1703.0;5000.0;5;1
+1;147;vrij;p1kkr5hh-7;Pedro Cano;c160;c116;Mallorca;False;True;145;1478.0;3000.0;2;1
+1;147;vrij;p1kkr5hh-7;Pedro Cano;c160;c226;Eupen;True;False;;1851.0;11000.0;6;1
+1;147;vrij;p1kkr5hh-7;Pedro Cano;c160;c223;Dender;True;False;;2074.0;7000.0;7;1
+1;147;vrij;p1kkr5hh-7;Pedro Cano;c160;c221;Kortrijk;True;True;147;2189.0;7000.0;2;1
+1;147;vrij;p1kkr5hh-7;Pedro Cano;c160;c160;Modena;False;True;147;1949.0;4000.0;2;1
+1;147;vrij;p1kkr5hh-7;Pedro Cano;c160;c57;West Brom;False;True;147;1806.0;5000.0;2;2
+1;147;vrij;p1kkr5hh-7;Pedro Cano;c160;c243;Vitória SC;False;True;147;1677.0;4000.0;2;3
+1;147;vrij;p1kkr5hh-7;Pedro Cano;c160;c89;St. Pauli;False;True;147;1699.0;5000.0;2;2
+1;147;vrij;p1kkr5hh-7;Pedro Cano;c160;c260;Chaves;True;True;147;2089.0;6000.0;2;1
+1;147;vrij;p1kkr5hh-7;Pedro Cano;c160;c227;Lierse;True;True;147;2089.0;12000.0;2;1
+1;147;vrij;p1kkr5hh-7;Pedro Cano;c160;c263;Académica;True;True;147;2104.0;14000.0;2;1
+1;155;vrij;pk9ry83-5;Rens van Leeuwen;c271;c271;Boavista;True;True;153;224.0;1000.0;5;1
+1;166;vrij;p1d2ns12-6;Adrián Zubimendi;c30;c259;Penafiel;True;True;164;1039.0;8000.0;3;1
+1;166;vrij;p1d2ns12-6;Adrián Zubimendi;c30;c30;TOP Oss;True;True;165;1187.0;15000.0;6;1
+1;166;vrij;p1d2ns12-6;Adrián Zubimendi;c30;c192;Rodez;False;True;165;1014.0;8000.0;2;1
+1;166;vrij;p1d2ns12-6;Adrián Zubimendi;c30;c115;Espanyol;False;True;165;1072.0;8000.0;2;1
+1;95;voorcontract;p109ikgl-7;Désiré Girard;c263;c263;Académica;True;True;;1678.0;25000.0;7;2
+1;101;voorcontract;p10glsod-9;Alessandro Ferrari;c124;c124;Eibar;False;True;;1616.0;12000.0;2;3
+1;97;voorcontract;p119lnwm-27;Ionuț Mihai;c179;c179;Nice;False;True;;6616.0;49000.0;6;1
+1;104;voorcontract;p11fl5nf-12;Jan Herrmann;extECU;extNED;Extern · Nederland;;True;;30395.0;148000.0;7;2
+1;104;voorcontract;p11fl5nf-12;Jan Herrmann;extECU;extARG;Extern · Argentinië;;True;;27689.0;108000.0;6;2
+1;104;voorcontract;p11fl5nf-12;Jan Herrmann;extECU;extCAN;Extern · Canada;;True;;26289.0;221000.0;7;3
+1;104;voorcontract;p11fl5nf-12;Jan Herrmann;extECU;extCOD;Extern · DR Congo;;True;;30232.0;233000.0;7;2
+1;104;voorcontract;p11fl5nf-12;Jan Herrmann;extECU;extECU;Extern · Ecuador;;True;;33368.0;113000.0;6;2
+1;104;voorcontract;p11fl5nf-12;Jan Herrmann;extECU;extESP;Extern · Spanje;;True;;30371.0;108000.0;7;2
+1;104;voorcontract;p11fl5nf-12;Jan Herrmann;extECU;extPOR;Extern · Portugal;;True;;25018.0;125000.0;6;3
+1;104;voorcontract;p11fl5nf-12;Jan Herrmann;extECU;c104;Atlético Madrid;False;True;;28508.0;94000.0;5;1
+1;145;voorcontract;p11ukgda-6;László Nagy;extISL;extISL;Extern · IJsland;;True;;2738.0;21000.0;6;4
+2;23;vrij;p11y960-2;Mathis Diaby;c270;c32;MVV Maastricht;True;False;;808.0;13000.0;5;4
+2;23;vrij;p11y960-2;Mathis Diaby;c270;c270;Amarante;True;True;23;683.0;12000.0;5;4
+2;3;vrij;p126t9oa-1;Charlie Cole;c67;c67;Plymouth Argyle;False;True;1;1354.0;5000.0;6;3
+2;5;vrij;p12hcnar-4;Borja Pérez;c29;c225;Patro Eisden;True;True;4;403.0;3000.0;0;4
+2;5;vrij;p12hcnar-4;Borja Pérez;c29;c29;FC Dordrecht;True;True;5;558.0;3000.0;4;4
+1;122;voorcontract;p12jjkfb-16;Julian Walter;extGHA;extGHA;Extern · Ghana;;True;;4511.0;51000.0;7;3
+1;122;voorcontract;p12jjkfb-16;Julian Walter;extGHA;extWAL;Extern · Wales;;True;;3997.0;34000.0;6;2
+1;122;voorcontract;p12jjkfb-16;Julian Walter;extGHA;extISR;Extern · Israël;;True;;4295.0;45000.0;6;3
+1;94;voorcontract;p12xe2fa-22;Willian Yeboah;extDEN;extKSA;Extern · Saoedi-Arabië;;True;;21301.0;219000.0;7;2
+1;94;voorcontract;p12xe2fa-22;Willian Yeboah;extDEN;extARG;Extern · Argentinië;;True;;15788.0;97000.0;6;2
+1;94;voorcontract;p12xe2fa-22;Willian Yeboah;extDEN;extCIV;Extern · Ivoorkust;;True;;21515.0;171000.0;7;2
+1;94;voorcontract;p12xe2fa-22;Willian Yeboah;extDEN;extCOD;Extern · DR Congo;;True;;16681.0;124000.0;7;2
+1;94;voorcontract;p12xe2fa-22;Willian Yeboah;extDEN;extCRC;Extern · Costa Rica;;True;;16489.0;136000.0;7;2
+1;94;voorcontract;p12xe2fa-22;Willian Yeboah;extDEN;extCRO;Extern · Kroatië;;True;;18457.0;106000.0;6;2
+1;94;voorcontract;p12xe2fa-22;Willian Yeboah;extDEN;extDEN;Extern · Denemarken;;True;;23282.0;129000.0;7;3
+1;94;voorcontract;p12xe2fa-22;Willian Yeboah;extDEN;extNOR;Extern · Noorwegen;;True;;17671.0;141000.0;7;3
+1;94;voorcontract;p12xe2fa-22;Willian Yeboah;extDEN;extPER;Extern · Peru;;True;;21393.0;174000.0;7;3
+1;94;voorcontract;p12xe2fa-22;Willian Yeboah;extDEN;extPOL;Extern · Polen;;True;;18874.0;121000.0;7;2
+1;103;voorcontract;p13w8xmf-8;Luis Fernando Brenes;extMAR;extMAR;Extern · Marokko;;True;;17258.0;114000.0;6;3
+2;3;vrij;p141houc-29;Ionuț Stan;c198;c254;Marítimo;False;True;1;2324.0;2000.0;7;1
+2;3;vrij;p141houc-29;Ionuț Stan;c198;c198;Clermont;False;True;3;2618.0;1000.0;7;1
+2;3;vrij;p141houc-29;Ionuț Stan;c198;c14;Excelsior;False;True;3;2407.0;3000.0;7;3
+2;1;vrij;p14erj7z-0;Vladyslav Tkachenko;c7;c92;Bochum;False;True;0;2463.0;33000.0;1;3
+2;1;vrij;p14erj7z-0;Vladyslav Tkachenko;c7;c7;sc Heerenveen;False;True;0;2467.0;4000.0;0;4
+2;17;vrij;p14ha5sc-11;Faisal Waad;c28;c28;VVV-Venlo;True;True;15;927.0;13000.0;6;1
+2;1;vrij;p14vl6s1-3;Matteo Serra;c261;c261;Leixões;True;True;0;1228.0;2000.0;6;3
+2;6;vrij;p150xlkq-4;Riccardo Lombardi;c223;c9;Sparta Rotterdam;False;True;4;1431.0;2000.0;0;3
+2;6;vrij;p150xlkq-4;Riccardo Lombardi;c223;c134;Huesca;False;True;5;1746.0;2000.0;4;3
+2;6;vrij;p150xlkq-4;Riccardo Lombardi;c223;c223;Dender;False;True;6;1766.0;14000.0;6;4
+1;91;voorcontract;p1569dzz-11;Joseph Ansah;c242;c7;sc Heerenveen;False;True;;5503.0;52000.0;6;2
+1;91;voorcontract;p1569dzz-11;Joseph Ansah;c242;extSUR;Extern · Suriname;;True;;5367.0;54000.0;7;1
+1;91;voorcontract;p1569dzz-11;Joseph Ansah;c242;c242;Famalicão;False;True;;5563.0;53000.0;5;3
+2;1;vrij;p156ylsg-3;Gianluca Moretti;c163;c163;Cesena;False;True;0;1937.0;15000.0;1;4
+1;115;voorcontract;p15um5x6-2;Baptiste Coulibaly;c199;c222;Lommel;False;True;;1377.0;19000.0;4;4
+1;115;voorcontract;p15um5x6-2;Baptiste Coulibaly;c199;c199;Grenoble;False;True;;1452.0;17000.0;6;3
+1;115;voorcontract;p15um5x6-2;Baptiste Coulibaly;c199;c254;Marítimo;False;True;;1300.0;17000.0;4;3
+1;93;voorcontract;p163tlyk-9;Benjamin Sissoko;c211;c211;Antwerp;False;True;;2106.0;7000.0;2;3
+1;88;voorcontract;p1656toa-6;Junya Ito;extPAN;extPAN;Extern · Panama;;True;;1740.0;11000.0;4;2
+2;0;vrij;p16agror-2;Malakai Mana;c29;c29;FC Dordrecht;True;True;0;646.0;4000.0;6;1
+2;3;vrij;p16lgykt-4;Ricardo;c9;c9;Sparta Rotterdam;False;True;2;659.0;1000.0;0;3
+1;87;voorcontract;p16ucffj-2;George Green;c163;c166;Sampdoria;True;True;;3777.0;70000.0;7;3
+1;87;voorcontract;p16ucffj-2;George Green;c163;c163;Cesena;False;True;;4047.0;70000.0;7;3
+1;94;voorcontract;p1759m0k-7;Benedikt Hartmann;c257;c257;Farense;True;True;;1620.0;12000.0;5;2
+2;4;vrij;p17bczwn-7;Sander de Graaf;c233;c233;Tubize;True;True;3;157.0;1000.0;4;1
+2;6;vrij;p17gignm-8;Cédric Laurent;c233;c233;Tubize;True;True;4;104.0;1000.0;2;1
+1;105;voorcontract;p17sexsw-7;Uroš Ristić;c177;c177;Strasbourg;False;True;;8041.0;46000.0;4;3
+1;115;voorcontract;p17xlbny-15;Clayton Dunadamu;c21;c21;RKC Waalwijk;True;True;;1348.0;11000.0;4;2
+2;3;vrij;p191jqfu-11;Malakai Dau;c261;c261;Leixões;True;True;1;596.0;8000.0;2;2
+1;141;voorcontract;p1988dh0-9;Maxime Dupont;c11;c11;Fortuna Sittard;False;True;;2376.0;27000.0;6;2
+1;136;voorcontract;p19weqak-1;Cristian Neagu;extNCL;extNCL;Extern · Nieuw-Caledonië;;True;;1440.0;6000.0;7;4
+1;126;voorcontract;p1anim9s-5;Luuk van Leeuwen;c229;c229;Lokeren;True;True;;1034.0;12000.0;7;2
+1;92;voorcontract;p1b88llh-8;Kevin Brouwer;c75;c75;Hoffenheim;False;True;;2247.0;24000.0;2;3
+1;93;voorcontract;p1bbw7tn-3;Fredrik Nilsen;extSUI;extPOL;Extern · Polen;;True;;10593.0;54000.0;6;1
+1;93;voorcontract;p1bbw7tn-3;Fredrik Nilsen;extSUI;extNZL;Extern · Nieuw-Zeeland;;True;;10306.0;96000.0;7;1
+1;93;voorcontract;p1bbw7tn-3;Fredrik Nilsen;extSUI;extROU;Extern · Roemenië;;True;;10957.0;86000.0;7;1
+1;93;voorcontract;p1bbw7tn-3;Fredrik Nilsen;extSUI;extSUI;Extern · Zwitserland;;True;;11093.0;55000.0;5;1
+1;94;voorcontract;p1bs7szf-6;Tom Wilson;c113;c113;Alavés;False;True;;3189.0;20000.0;0;2
+2;2;vrij;p1butcdx-3;Kasper Friis;c67;c67;Plymouth Argyle;False;True;0;4488.0;77000.0;7;3
+1;91;voorcontract;p1cjip4r-7;Raphaël Morel;c261;c261;Leixões;True;True;;1668.0;7000.0;7;1
+1;89;voorcontract;p1cyn8g0-3;Wilmar Mina;extPER;extPER;Extern · Peru;;True;;10238.0;128000.0;7;3
+1;87;voorcontract;p1d0mup1-5;Archie Cooper;c257;c257;Farense;True;True;;2453.0;30000.0;7;2
+1;92;voorcontract;p1dnh3wn-3;Hayato Mori;c119;c119;Elche;False;True;;2211.0;30000.0;2;2
+2;13;vrij;p1ds7s7j-16;Héctor Medel;c178;c178;Brest;False;True;11;2201.0;19000.0;7;1
+2;13;vrij;p1ds7s7j-16;Héctor Medel;c178;c114;Osasuna;False;True;12;2279.0;23000.0;2;2
+2;13;vrij;p1ds7s7j-16;Héctor Medel;c178;c202;Bastia;True;True;12;2483.0;28000.0;7;1
+1;88;voorcontract;p1dsm1ix-0;Théo Petit;extSVN;extSVN;Extern · Slovenië;;True;;18674.0;129000.0;7;2
+1;112;voorcontract;p1dulnry-8;Birkir Skúlason;c75;c75;Hoffenheim;False;True;;1508.0;13000.0;2;3
+1;107;voorcontract;p1e0jxku-4;Leo Benko;c10;c10;FC Groningen;False;True;;727.0;8000.0;2;3
+1;105;voorcontract;p1e9qbgk-0;Hugo Romero;c195;c195;Guingamp;True;True;;980.0;0.0;2;1
+1;86;voorcontract;p1emkulu-5;Benjamin Legrand;c192;c192;Rodez;False;True;;4987.0;81000.0;7;3
+2;3;vrij;p1fsp9vs-0;Gonzalo Hurtado;c180;c75;Hoffenheim;False;True;2;30482.0;488000.0;6;4
+2;3;vrij;p1fsp9vs-0;Gonzalo Hurtado;c180;c180;Toulouse;False;True;2;34363.0;29000.0;7;4
+2;3;vrij;p1fsp9vs-0;Gonzalo Hurtado;c180;c139;Juventus;False;True;3;26088.0;347000.0;6;4
+2;7;vrij;p1gocrq4-0;Nayef Dräger;c178;c178;Brest;False;True;7;458.0;1000.0;0;4
+2;20;vrij;p1grz6ck-0;Jorge Marín;c203;c222;Lommel;True;True;19;1035.0;5000.0;2;1
+2;20;vrij;p1grz6ck-0;Jorge Marín;c203;c262;Felgueiras;True;True;20;1214.0;7000.0;7;1
+2;20;vrij;p1grz6ck-0;Jorge Marín;c203;c203;Caen;True;True;20;1236.0;6000.0;6;1
+2;32;vrij;p1gvjc8n-4;Julien De Backer;c181;c181;Paris FC;False;True;30;428.0;1000.0;0;3
+1;119;voorcontract;p1h35qau-6;Joël Bianchi;c259;c259;Penafiel;True;True;;246.0;2000.0;2;2
+1;93;voorcontract;p1hiy846-7;Milad Jahanbakhsh;extMEX;c111;Rayo Vallecano;False;True;;11960.0;150000.0;6;2
+1;93;voorcontract;p1hiy846-7;Milad Jahanbakhsh;extMEX;extENG;Extern · Engeland;;True;;10936.0;126000.0;7;2
+1;93;voorcontract;p1hiy846-7;Milad Jahanbakhsh;extMEX;extGER;Extern · Duitsland;;True;;11803.0;136000.0;6;2
+1;93;voorcontract;p1hiy846-7;Milad Jahanbakhsh;extMEX;extMEX;Extern · Mexico;;True;;11915.0;136000.0;6;3
+1;93;voorcontract;p1hiy846-7;Milad Jahanbakhsh;extMEX;extNOR;Extern · Noorwegen;;True;;11547.0;142000.0;7;3
+1;93;voorcontract;p1hiy846-7;Milad Jahanbakhsh;extMEX;extSEN;Extern · Senegal;;True;;12468.0;135000.0;6;1
+2;30;vrij;p1hkmd09-5;Eric Mbarga;c29;c43;Bournemouth;False;True;28;1012.0;7000.0;2;1
+2;30;vrij;p1hkmd09-5;Eric Mbarga;c29;c29;FC Dordrecht;True;True;29;1242.0;14000.0;5;1
+1;87;voorcontract;p1i220zz-1;Stanislav Kováč;c159;c159;Pisa;False;True;;5078.0;28000.0;7;3
+2;8;vrij;p1iby0xk-1;Tom Koné;c88;c88;Kaiserslautern;False;True;6;1454.0;3000.0;0;4
+1;88;voorcontract;p1jj6o5c-0;Georges Mayele;c166;c166;Sampdoria;True;True;;2250.0;15000.0;7;2
+1;116;voorcontract;p1k1xhzk-9;Unai Torres;c242;c242;Famalicão;False;True;;3971.0;44000.0;2;3
+1;116;voorcontract;p1k1xhzk-9;Unai Torres;c242;c55;Burnley;False;True;;3701.0;43000.0;3;1
+1;151;voorcontract;p1k2ze7a-5;Mason Thompson;c120;c120;Getafe;False;True;;893.0;8000.0;2;3
+1;87;voorcontract;p1kbx3oj-8;Borja Vidal;c127;c127;Málaga;False;True;;3330.0;28000.0;6;2
+1;99;voorcontract;p1kwka9m-9;Alessandro Serra;c158;c158;Verona;False;True;;5846.0;66000.0;7;3
+2;0;vrij;p1l3ngry-1;Ruslan Ponomarenko;c185;c185;Saint-Étienne;False;True;0;1356.0;9000.0;0;3
+1;96;voorcontract;p1ldfj53-0;Alexis Moreno;c165;c165;Spezia;False;True;;1650.0;8000.0;6;2
+2;27;vrij;p1lhbkn-4;Fernando Romero;c267;c267;Belenenses;True;True;25;1241.0;2000.0;5;4
+2;27;vrij;p1lhbkn-4;Fernando Romero;c267;c29;FC Dordrecht;True;True;25;1171.0;21000.0;5;4
+1;90;voorcontract;p1lkrfsv-6;Christian Sørensen;c247;c247;Arouca;False;True;;1121.0;2000.0;2;1
+1;154;voorcontract;p1m10e9r-9;Mattia Bianchi;extKSA;extAUT;Extern · Oostenrijk;;True;;4799.0;46000.0;4;4
+1;154;voorcontract;p1m10e9r-9;Mattia Bianchi;extKSA;extGRE;Extern · Griekenland;;True;;5116.0;49000.0;6;4
+1;154;voorcontract;p1m10e9r-9;Mattia Bianchi;extKSA;extJAM;Extern · Jamaica;;True;;5744.0;47000.0;5;3
+1;154;voorcontract;p1m10e9r-9;Mattia Bianchi;extKSA;extKSA;Extern · Saoedi-Arabië;;True;;5986.0;52000.0;6;4
+1;154;voorcontract;p1m10e9r-9;Mattia Bianchi;extKSA;extMKD;Extern · Noord-Macedonië;;True;;5431.0;48000.0;5;3
+1;154;voorcontract;p1m10e9r-9;Mattia Bianchi;extKSA;extNZL;Extern · Nieuw-Zeeland;;True;;5551.0;56000.0;6;4
+2;22;vrij;p1m56mxg-1;Mario Cortés;c101;c270;Amarante;True;True;21;850.0;6000.0;5;3
+2;22;vrij;p1m56mxg-1;Mario Cortés;c101;c101;Preußen Münster;False;True;22;823.0;7000.0;4;4
+2;2;vrij;p1mb3ew4-0;Sékou Compaoré;c159;c254;Marítimo;False;True;0;6749.0;8000.0;7;3
+2;2;vrij;p1mb3ew4-0;Sékou Compaoré;c159;c159;Pisa;False;True;2;5765.0;7000.0;5;2
+2;2;vrij;p1mb3ew4-0;Sékou Compaoré;c159;c94;Holstein Kiel;False;True;2;5435.0;7000.0;6;3
+2;2;vrij;p1mb3ew4-0;Sékou Compaoré;c159;c223;Dender;False;True;2;6187.0;87000.0;7;3
+1;116;voorcontract;p1mddg3m-3;Stuart Stewart;c125;c125;Real Oviedo;False;True;;3881.0;51000.0;5;4
+1;145;voorcontract;p1mk3mg1-6;Tochukwu Kyereh;c63;c63;Bristol City;False;True;;1790.0;4000.0;5;2
+1;103;voorcontract;p1muz7co-4;Saud Lima;extSVK;extSVK;Extern · Slowakije;;True;;5256.0;51000.0;7;2
+2;7;vrij;p1na85mx-0;Alexis Paz;c166;c166;Sampdoria;False;True;6;1028.0;16000.0;0;3
+2;2;vrij;p1nsq6f2-4;Nicolò Santoro;c19;c200;Laval;False;True;1;1531.0;12000.0;5;4
+2;2;vrij;p1nsq6f2-4;Nicolò Santoro;c19;c19;FC Volendam;True;True;2;1653.0;16000.0;5;3
+1;94;voorcontract;p1nswy52-8;Andrea Bianco;extUSA;extUSA;Extern · Verenigde Staten;;True;;9301.0;156000.0;7;3
+2;18;vrij;p1nwhy4n-1;Lirim Vojvoda;c228;c228;Francs Borains;True;True;17;179.0;2000.0;0;3
+1;87;voorcontract;p1o7rje5-6;David Sanz;c127;c127;Málaga;False;True;;3569.0;37000.0;6;1
+2;2;vrij;p1okai8q-3;Tobias Walter;c110;c110;Celta Vigo;False;True;2;926.0;1000.0;0;3
+1;112;voorcontract;p1oqq3hp-2;Shane Hume;extSVK;extSVK;Extern · Slowakije;;True;;582.0;4000.0;1;4
+1;91;voorcontract;p1pkbnk-7;Harry Evans;c25;c25;FC Emmen;True;True;;1453.0;10000.0;7;1
+1;125;voorcontract;p1pnazok-3;Firas Al-Otaibi;c18;c18;Telstar;True;True;;1304.0;6000.0;5;3
+1;96;voorcontract;p1pr0km9-7;Brahim Bennani;c243;c243;Vitória SC;False;True;;5463.0;62000.0;5;2
+1;93;voorcontract;p1pr7elb-9;Luuk de Haan;extNOR;extNOR;Extern · Noorwegen;;True;;6642.0;19000.0;6;1
+1;93;voorcontract;p1pr7elb-9;Luuk de Haan;extNOR;extHAI;Extern · Haïti;;True;;7068.0;35000.0;7;1
+1;93;voorcontract;p1pr7elb-9;Luuk de Haan;extNOR;c247;Arouca;False;True;;7239.0;59000.0;7;2
+1;90;voorcontract;p1q80he4-6;Stefano Ferraro;extGUI;c151;Parma;False;True;;6995.0;31000.0;7;3
+1;90;voorcontract;p1q80he4-6;Stefano Ferraro;extGUI;extGUI;Extern · Guinee;;True;;8028.0;48000.0;7;2
+1;88;voorcontract;p1qd0wj5-7;Murilo Campos;extGER;extGER;Extern · Duitsland;;True;;9593.0;126000.0;6;3
+1;88;voorcontract;p1qd0wj5-7;Murilo Campos;extGER;c38;Aston Villa;False;True;;7700.0;113000.0;0;2
+1;104;voorcontract;p1qi0333-7;Savinho;extSCO;extSCO;Extern · Schotland;;True;;8891.0;101000.0;7;2
+2;15;vrij;p1qpfrj7-1;Rodrigo Alonso;c178;c97;Arminia Bielefeld;False;True;14;1591.0;3000.0;0;3
+2;15;vrij;p1qpfrj7-1;Rodrigo Alonso;c178;c178;Brest;False;True;15;1879.0;2000.0;6;4
+1;98;voorcontract;p1qs55y8-5;Álvaro Rubio;extGER;extCOL;Extern · Colombia;;True;;21394.0;260000.0;7;4
+1;98;voorcontract;p1qs55y8-5;Álvaro Rubio;extGER;extAUS;Extern · Australië;;True;;21686.0;232000.0;7;2
+1;98;voorcontract;p1qs55y8-5;Álvaro Rubio;extGER;extCRO;Extern · Kroatië;;True;;21892.0;232000.0;7;3
+1;98;voorcontract;p1qs55y8-5;Álvaro Rubio;extGER;extGER;Extern · Duitsland;;True;;22125.0;202000.0;7;3
+1;98;voorcontract;p1qs55y8-5;Álvaro Rubio;extGER;extNED;Extern · Nederland;;True;;21416.0;195000.0;7;3
+1;98;voorcontract;p1qs55y8-5;Álvaro Rubio;extGER;extPOL;Extern · Polen;;True;;23481.0;241000.0;7;2
+1;98;voorcontract;p1qs55y8-5;Álvaro Rubio;extGER;extSEN;Extern · Senegal;;True;;22577.0;254000.0;7;2
+1;98;voorcontract;p1qs55y8-5;Álvaro Rubio;extGER;extURU;Extern · Uruguay;;True;;21074.0;205000.0;7;3
+2;24;vrij;p1r521mc-5;Fotis Christodoulou;c198;c198;Clermont;False;True;22;1693.0;22000.0;2;2
+2;24;vrij;p1r521mc-5;Fotis Christodoulou;c198;c224;RWDM;True;True;23;1900.0;28000.0;5;3
+1;99;voorcontract;p1r55f26-6;Christoph Gruber;extUSA;extUSA;Extern · Verenigde Staten;;True;;8533.0;28000.0;7;1
+1;101;voorcontract;p1rbsj70-9;Clément Blanc;extISR;extISR;Extern · Israël;;True;;6424.0;82000.0;7;3
+2;6;vrij;p1ryghnw-2;Alfie Jones;c186;c186;Troyes;False;True;4;1360.0;2000.0;0;3
+2;6;vrij;p1ryghnw-2;Alfie Jones;c186;c223;Dender;False;True;5;1422.0;14000.0;5;4
+1;109;voorcontract;p1s93tu2-2;Nathan David;c76;extENG;Extern · Engeland;;True;;10696.0;130000.0;7;2
+1;109;voorcontract;p1s93tu2-2;Nathan David;c76;c76;Werder Bremen;False;True;;12158.0;166000.0;6;2
+2;2;vrij;p1scdnes-4;Lewis Shaw;c218;c218;Beveren;False;True;1;1039.0;7000.0;0;4
+2;2;vrij;p1scdnes-4;Lewis Shaw;c218;c78;Borussia Mönchengladbach;False;True;2;1084.0;1000.0;0;4
+1;141;voorcontract;p1t9pr1t-6;Boubacar Batubinsika;c193;c193;Dunkerque;False;True;;4608.0;58000.0;7;1
+2;8;vrij;p1tqqd05-5;Lennart Neumann;c32;c101;Preußen Münster;False;True;6;828.0;0.0;5;1
+2;8;vrij;p1tqqd05-5;Lennart Neumann;c32;c32;MVV Maastricht;True;True;7;918.0;4000.0;7;1
+2;8;vrij;p1tx1uss-0;Kevin Yotún;c185;c185;Saint-Étienne;False;True;6;1416.0;9000.0;0;3
+1;101;voorcontract;p1uh3yj8-21;Ren Kobayashi;extSVK;extSVK;Extern · Slowakije;;True;;2965.0;42000.0;7;3
+1;93;voorcontract;p1v4jikx-5;Yaser Rodríguez;c105;c105;Real Betis;False;True;;5086.0;86000.0;2;3
+1;89;voorcontract;p1w38xej-1;Kervin Arboleda;extNIR;extNIR;Extern · Noord-Ierland;;True;;10442.0;182000.0;7;3
+2;8;vrij;p1welbbk-2;Thijs van den Broek;c89;c89;St. Pauli;False;True;7;3536.0;32000.0;5;3
+2;8;vrij;p1welbbk-2;Thijs van den Broek;c89;c178;Brest;False;True;8;3869.0;4000.0;7;3
+1;146;voorcontract;p1wk56yq-9;Mats Dijkstra;c33;c33;Helmond Sport;True;True;;787.0;9000.0;7;1
+2;5;vrij;p1x1045v-2;Kevin Garnier;c9;c9;Sparta Rotterdam;False;True;3;1468.0;2000.0;0;3
+1;87;voorcontract;p1x448a4-0;Dominik Klein;c204;c146;Torino;False;True;;11300.0;69000.0;7;3
+1;87;voorcontract;p1x448a4-0;Dominik Klein;c204;c204;Union SG;False;True;;10803.0;48000.0;5;4
+1;108;voorcontract;p1xbbkl-6;Simone Ferraro;c230;c230;Virton;True;True;;711.0;3000.0;5;1
+1;88;voorcontract;p1xy37fl-4;Roshon Isenia;c247;c247;Arouca;False;True;;767.0;11000.0;2;3
+2;5;vrij;p1y1kjub-0;Tommaso Rizzo;c89;c89;St. Pauli;False;True;3;466.0;6000.0;0;3
+1;104;voorcontract;p1y3f15k-0;Siebe Vandenberghe;c90;c90;Hannover 96;False;True;;5864.0;26000.0;6;2
+1;91;voorcontract;p1y4am50-5;Martin Boni;c91;c91;Nürnberg;False;True;;4516.0;26000.0;6;4
+1;90;voorcontract;p1yd7svh-7;Fermín Santos;c186;c186;Troyes;False;True;;6236.0;59000.0;7;3
+1;112;voorcontract;p1yh53u8-5;Moritz Graf;c119;c119;Elche;False;True;;1312.0;5000.0;2;2
+1;112;voorcontract;p1yh53u8-5;Moritz Graf;c119;c252;Tondela;False;True;;1245.0;4000.0;5;1
+2;2;vrij;p1yqah1u-8;Thomas Mulder;c236;c236;Oostende;True;True;0;489.0;6000.0;7;2
+1;129;voorcontract;p1zjxcj-6;Byron Torres;c201;c201;Amiens;True;True;;1784.0;16000.0;6;1
+1;129;voorcontract;p1zjxcj-6;Byron Torres;c201;c11;Fortuna Sittard;False;True;;1620.0;15000.0;6;2
+2;12;vrij;p21ghe0-20;Noah Roth;c261;c178;Brest;False;True;10;1853.0;2000.0;7;1
+2;12;vrij;p21ghe0-20;Noah Roth;c261;c261;Leixões;True;True;11;1953.0;6000.0;5;3
+1;115;voorcontract;p2i7vxi-1;Jan Fischer;c255;c255;Leiria;False;True;;1020.0;9000.0;0;3
+2;3;vrij;p2o1f7r-1;Matteo Gallo;c254;c221;Kortrijk;True;True;1;2963.0;3000.0;7;3
+2;3;vrij;p2o1f7r-1;Matteo Gallo;c254;c254;Marítimo;False;True;3;2896.0;4000.0;7;3
+1;89;voorcontract;p31vvvr-8;Paul Berger;c216;c216;Zulte Waregem;False;True;;1292.0;10000.0;2;1
+1;106;voorcontract;p388kng-7;Luca Serra;extNZL;extNZL;Extern · Nieuw-Zeeland;;True;;6627.0;80000.0;7;2
+1;87;voorcontract;p49vnoj-0;Tomás Pereira;c64;c64;Derby County;False;True;;2479.0;38000.0;6;3
+2;5;vrij;p4b1p8p-2;Christian N'Guessan;c67;c14;Excelsior;False;True;4;1854.0;12000.0;6;4
+2;5;vrij;p4b1p8p-2;Christian N'Guessan;c67;c67;Plymouth Argyle;False;True;5;2189.0;13000.0;5;3
+2;5;vrij;p4b1p8p-2;Christian N'Guessan;c67;c167;Bari;True;True;5;1868.0;14000.0;6;4
+2;21;vrij;p4cf8mc-12;Joses Fa'arodo;c231;c231;Seraing;True;True;19;169.0;2000.0;2;3
+1;90;voorcontract;p4hkmco-3;Renan Dias;c35;c35;Manchester City;False;True;;142949.0;1396000.0;7;1
+1;89;voorcontract;p4tzmap-5;Dominik Klein;extNOR;extNOR;Extern · Noorwegen;;True;;17294.0;108000.0;0;3
+1;89;voorcontract;p4tzmap-5;Dominik Klein;extNOR;c105;Real Betis;False;True;;13918.0;82000.0;6;3
+1;89;voorcontract;p4tzmap-5;Dominik Klein;extNOR;extGRE;Extern · Griekenland;;True;;17007.0;155000.0;7;4
+1;88;voorcontract;p53ib2q-6;Dominik Schulz;c193;c193;Dunkerque;False;True;;1463.0;0.0;4;1
+1;86;voorcontract;p5bjffl-0;Rafael Nascimento;extPAN;extPAN;Extern · Panama;;True;;4441.0;41000.0;7;2
+2;2;vrij;p67daj-0;Josué Nazon;c191;c191;Annecy;False;True;1;916.0;2000.0;0;4
+2;9;vrij;p6fxhns-2;Rhys Simpson;c224;c224;RWDM;True;True;7;922.0;9000.0;3;4
+1;92;voorcontract;p6ny9wl-6;Boubacar Kaboré;extBIH;extSVK;Extern · Slowakije;;True;;4915.0;55000.0;7;4
+1;92;voorcontract;p6ny9wl-6;Boubacar Kaboré;extBIH;extBIH;Extern · Bosnië en Herzegovina;;True;;5300.0;39000.0;6;4
+1;92;voorcontract;p6ny9wl-6;Boubacar Kaboré;extBIH;extGHA;Extern · Ghana;;True;;5242.0;56000.0;7;3
+1;92;voorcontract;p6ny9wl-6;Boubacar Kaboré;extBIH;extMKD;Extern · Noord-Macedonië;;True;;4756.0;39000.0;5;3
+1;92;voorcontract;p6ny9wl-6;Boubacar Kaboré;extBIH;extSUR;Extern · Suriname;;True;;5029.0;39000.0;7;2
+1;132;voorcontract;p6xnv19-1;Rubin Powell;c82;c82;1. FC Köln;False;True;;4037.0;51000.0;5;2
+1;125;voorcontract;p6z4mmj-14;Daniele Rinaldi;extBRA;extBRA;Extern · Brazilië;;True;;4198.0;26000.0;4;3
+2;9;vrij;p75lese-6;Ahn Tae-hwan;c259;c124;Eibar;False;True;8;1965.0;16000.0;2;2
+2;9;vrij;p75lese-6;Ahn Tae-hwan;c259;c259;Penafiel;True;True;8;2099.0;17000.0;4;2
+1;94;voorcontract;p778dqc-3;Jordi Pauwels;c20;c11;Fortuna Sittard;False;True;;1265.0;11000.0;4;3
+1;94;voorcontract;p778dqc-3;Jordi Pauwels;c20;c20;Almere City;True;True;;1511.0;14000.0;7;2
+2;3;vrij;p7hlw8n-4;Karim Mansour;c12;c12;PEC Zwolle;False;True;3;2044.0;5000.0;6;1
+1;101;voorcontract;p7o5agg-4;Atonio Radrodro;c161;c161;Catanzaro;False;True;;1724.0;24000.0;4;3
+1;92;voorcontract;p7od7on-11;Nacho León;extMAR;extWAL;Extern · Wales;;True;;9796.0;94000.0;7;3
+1;92;voorcontract;p7od7on-11;Nacho León;extMAR;extAUT;Extern · Oostenrijk;;True;;9576.0;70000.0;7;3
+1;92;voorcontract;p7od7on-11;Nacho León;extMAR;extGRE;Extern · Griekenland;;True;;10241.0;89000.0;7;4
+1;92;voorcontract;p7od7on-11;Nacho León;extMAR;extIRL;Extern · Ierland;;True;;9479.0;69000.0;7;3
+1;92;voorcontract;p7od7on-11;Nacho León;extMAR;extMAR;Extern · Marokko;;True;;10415.0;79000.0;6;4
+1;92;voorcontract;p7od7on-11;Nacho León;extMAR;extROU;Extern · Roemenië;;True;;10150.0;103000.0;7;3
+1;125;voorcontract;p88cf2l-13;Marcos Prieto;extCIV;extCIV;Extern · Ivoorkust;;True;;5252.0;24000.0;7;3
+1;120;voorcontract;p8b0dvu-3;Olivier Touré;c231;c231;Seraing;True;True;;118.0;1000.0;2;3
+1;91;voorcontract;p8ci22o-6;Jóhann Traustason;extISL;extALB;Extern · Albanië;;True;;10976.0;86000.0;7;2
+1;91;voorcontract;p8ci22o-6;Jóhann Traustason;extISL;extISL;Extern · IJsland;;True;;11351.0;116000.0;7;2
+2;1;vrij;p8fi4n3-3;Rubén García;c101;c101;Preußen Münster;False;True;0;559.0;5000.0;1;4
+2;3;vrij;p8fpz5t-5;Ivan Molnár;c168;c29;FC Dordrecht;True;True;1;787.0;4000.0;5;3
+2;3;vrij;p8fpz5t-5;Ivan Molnár;c168;c168;Carrarese;True;True;2;698.0;2000.0;3;2
+2;2;vrij;p8gsmi9-1;Borja Sánchez;c270;c270;Amarante;True;True;0;990.0;4000.0;7;3
+2;2;vrij;p8gsmi9-1;Borja Sánchez;c270;c110;Celta Vigo;False;True;1;715.0;1000.0;0;3
+1;128;voorcontract;p8hrf8m-8;Mason Davies;c227;c227;Lierse;True;True;;1238.0;19000.0;6;2
+1;122;voorcontract;p8n28sd-12;Conor Hill;extIRQ;extIRQ;Extern · Irak;;True;;3408.0;44000.0;7;3
+2;10;vrij;p8pjsnx-8;Marcel Lang;c178;c178;Brest;False;True;9;1337.0;11000.0;7;2
+2;10;vrij;p8pjsnx-8;Marcel Lang;c178;c261;Leixões;True;True;9;1479.0;12000.0;5;1
+1;123;voorcontract;p9290bf-5;Dominik Grgić;c111;c111;Rayo Vallecano;False;True;;4444.0;27000.0;3;1
+1;122;voorcontract;p9cklmk-6;Rúben Oliveira;c232;c232;Heist;True;True;;1056.0;10000.0;7;2
+1;90;voorcontract;p9w7tec-0;Kyle Shaw;c74;c74;Eintracht Frankfurt;False;True;;10000.0;37000.0;2;1
+1;90;voorcontract;p9w7tec-0;Kyle Shaw;c74;extROU;Extern · Roemenië;;True;;10099.0;66000.0;7;2
+1;139;voorcontract;pa6jeph-5;Hayato Suzuki;c230;c230;Virton;True;True;;854.0;12000.0;5;2
+1;92;voorcontract;pa9n0v6-8;Yuto Kimura;c177;c177;Strasbourg;False;True;;10428.0;97000.0;6;4
+1;92;voorcontract;paohjc3-29;Antonio Kristiansen;extPER;extSUI;Extern · Zwitserland;;True;;9309.0;41000.0;6;2
+1;92;voorcontract;paohjc3-29;Antonio Kristiansen;extPER;extALB;Extern · Albanië;;True;;8934.0;61000.0;7;2
+1;92;voorcontract;paohjc3-29;Antonio Kristiansen;extPER;extJOR;Extern · Jordanië;;True;;8794.0;54000.0;7;3
+1;92;voorcontract;paohjc3-29;Antonio Kristiansen;extPER;extPER;Extern · Peru;;True;;9933.0;51000.0;6;4
+2;1;vrij;pbnu1kc-4;Riccardo Ferri;c200;c200;Laval;False;True;0;1270.0;8000.0;3;4
+2;1;vrij;pbnu1kc-4;Riccardo Ferri;c200;c191;Annecy;False;True;0;1015.0;2000.0;0;3
+2;1;vrij;pbnu1kc-4;Riccardo Ferri;c200;c153;Lecce;False;False;;887.0;1000.0;0;2
+2;1;vrij;pbnu1kc-4;Riccardo Ferri;c200;c89;St. Pauli;False;True;1;1145.0;8000.0;0;3
+1;93;voorcontract;pbwoh2e-6;Kristian Jørgensen;extUKR;extUKR;Extern · Oekraïne;;True;;14603.0;113000.0;7;1
+1;97;voorcontract;pc199ki-6;Ibrahima Kakuta;c13;c13;Heracles Almelo;False;True;;2100.0;17000.0;6;3
+1;104;voorcontract;pc2rl1x-7;Lorenzo Longo;c164;c164;Juve Stabia;False;True;;2759.0;10000.0;6;3
+1;116;voorcontract;pcbdg80-8;Mojmír Fiala;c98;c98;Dynamo Dresden;False;True;;2617.0;21000.0;6;2
+1;138;voorcontract;pdkqm3w-8;André Teixeira;c234;c234;Knokke;True;True;;477.0;7000.0;6;1
+1;93;voorcontract;pe0rivm-4;Khuliso Ngcobo;c1;c175;Lens;False;True;;13939.0;163000.0;6;2
+1;93;voorcontract;pe0rivm-4;Khuliso Ngcobo;c1;c1;Feyenoord;False;True;;16182.0;190000.0;7;1
+1;125;voorcontract;peacdcq-26;Maksym Hrytsenko;c145;c145;Fiorentina;False;True;;5795.0;26000.0;5;3
+1;96;voorcontract;pen9o2c-5;Jules Perrin;extJAM;extJAM;Extern · Jamaica;;True;;7241.0;30000.0;6;1
+2;6;vrij;pf4sm6q-0;Dexter Nicholson;c91;c91;Nürnberg;False;True;4;1850.0;20000.0;0;4
+2;6;vrij;pf4sm6q-0;Dexter Nicholson;c91;c254;Marítimo;False;True;5;2104.0;3000.0;4;3
+2;6;vrij;pf4sm6q-0;Dexter Nicholson;c91;c220;La Louvière;True;True;6;2502.0;3000.0;6;3
+1;92;voorcontract;pg2v7n3-8;Ruben Timmermans;extBEL;extARG;Extern · Argentinië;;True;;19189.0;238000.0;6;2
+1;92;voorcontract;pg2v7n3-8;Ruben Timmermans;extBEL;extPOL;Extern · Polen;;True;;23504.0;310000.0;7;2
+1;92;voorcontract;pg2v7n3-8;Ruben Timmermans;extBEL;extBEL;Extern · België;;True;;25934.0;359000.0;7;3
+1;92;voorcontract;pg2v7n3-8;Ruben Timmermans;extBEL;extBRA;Extern · Brazilië;;True;;23135.0;276000.0;7;3
+1;92;voorcontract;pg2v7n3-8;Ruben Timmermans;extBEL;extCHI;Extern · Chili;;True;;27353.0;452000.0;7;3
+1;92;voorcontract;pg2v7n3-8;Ruben Timmermans;extBEL;extCMR;Extern · Kameroen;;True;;26514.0;421000.0;7;4
+1;92;voorcontract;pg2v7n3-8;Ruben Timmermans;extBEL;extCOD;Extern · DR Congo;;True;;22870.0;319000.0;7;2
+1;92;voorcontract;pg2v7n3-8;Ruben Timmermans;extBEL;extCOL;Extern · Colombia;;True;;21704.0;318000.0;7;3
+1;92;voorcontract;pg2v7n3-8;Ruben Timmermans;extBEL;extENG;Extern · Engeland;;True;;20586.0;308000.0;7;3
+1;92;voorcontract;pg2v7n3-8;Ruben Timmermans;extBEL;extITA;Extern · Italië;;True;;22924.0;340000.0;7;2
+1;92;voorcontract;pg2v7n3-8;Ruben Timmermans;extBEL;extSEN;Extern · Senegal;;True;;22700.0;327000.0;7;2
+1;92;voorcontract;pg2v7n3-8;Ruben Timmermans;extBEL;extSVN;Extern · Slovenië;;True;;24382.0;422000.0;6;3
+1;92;voorcontract;pg2v7n3-8;Ruben Timmermans;extBEL;extURU;Extern · Uruguay;;True;;22165.0;269000.0;7;3
+1;103;voorcontract;pg77gop-6;Francesco Serra;c17;c263;Académica;True;True;;1126.0;13000.0;6;3
+1;103;voorcontract;pg77gop-6;Francesco Serra;c17;c17;NAC Breda;True;True;;1147.0;10000.0;6;3
+1;87;voorcontract;ph169rm-3;Destiny Leone;c21;c129;Sporting Gijón;False;True;;1174.0;3000.0;2;2
+1;87;voorcontract;ph169rm-3;Destiny Leone;c21;c21;RKC Waalwijk;True;True;;1321.0;4000.0;5;3
+2;18;vrij;ph2hzzf-3;Maxime Coulibaly;c226;c226;Eupen;True;True;16;1376.0;2000.0;6;4
+1;106;voorcontract;phtjy09-5;Sergio Fernández;c130;c130;Valladolid;False;True;;2428.0;13000.0;6;3
+3;0;vrij;pi7klxq-5;Julien Renard;c230;c230;Virton;True;True;0;16.0;0.0;2;3
+2;2;vrij;pim0ukf-7;Senne Dubois;c236;c236;Oostende;True;True;2;51.0;0.0;5;1
+1;111;voorcontract;pix0b4h-0;Benedikt Krüger;c85;c85;Paderborn;False;True;;6559.0;78000.0;7;1
+1;87;voorcontract;pj2yiys-11;Joe Evans;extCHN;extCHN;Extern · China;;True;;1634.0;10000.0;7;2
+2;9;vrij;pj2zd3f-2;David Cruz;c223;c202;Bastia;True;True;7;1353.0;3000.0;7;3
+2;9;vrij;pj2zd3f-2;David Cruz;c223;c223;Dender;False;True;9;1460.0;6000.0;5;4
+2;5;vrij;pk3xx76-4;Jahmali Lowe;c200;c266;Feirense;True;True;4;2087.0;2000.0;5;3
+2;5;vrij;pk3xx76-4;Jahmali Lowe;c200;c200;Laval;False;True;5;2260.0;20000.0;5;4
+1;172;voorcontract;pk9ry83-5;Rens van Leeuwen;c235;c235;Deinze;True;True;;226.0;2000.0;6;3
+1;86;voorcontract;pks0l8-8;Vincent Koné;c10;c10;FC Groningen;False;True;;1558.0;14000.0;2;1
+1;119;voorcontract;pkzdxr7-10;Julian Schwarz;c193;c193;Dunkerque;False;True;;910.0;8000.0;0;3
+2;3;vrij;plz7xnz-0;Lucas van Beek;c236;c236;Oostende;True;True;1;313.0;4000.0;7;4
+2;7;vrij;plzijk0-3;Fermín Prieto;c183;c183;Auxerre;False;True;6;1757.0;3000.0;0;4
+2;21;vrij;pmalyqs-2;Bryan Touré;c234;c234;Knokke;True;True;20;1190.0;15000.0;6;1
+2;21;vrij;pmalyqs-2;Bryan Touré;c234;c262;Felgueiras;True;True;21;1102.0;11000.0;7;1
+1;104;voorcontract;pml2o9o-6;Paul Fuchs;c216;c216;Zulte Waregem;False;True;;2226.0;6000.0;4;1
+2;6;vrij;pmyy7f4-8;Mohammed Chukwu;c12;c135;Zaragoza;False;True;4;3095.0;28000.0;6;1
+2;6;vrij;pmyy7f4-8;Mohammed Chukwu;c12;c12;PEC Zwolle;False;True;5;3031.0;27000.0;5;1
+2;6;vrij;pmyy7f4-8;Mohammed Chukwu;c12;c59;Norwich City;True;True;5;3381.0;28000.0;5;1
+2;1;vrij;pni2wcn-0;Alexandru Sârbu;c184;c184;Reims;False;True;0;1757.0;21000.0;0;4
+1;99;voorcontract;pnqno9n-2;Elias Bogaert;extARG;c111;Rayo Vallecano;False;True;;7145.0;55000.0;5;1
+1;99;voorcontract;pnqno9n-2;Elias Bogaert;extARG;extARG;Extern · Argentinië;;True;;6974.0;50000.0;4;1
+1;99;voorcontract;pnqno9n-2;Elias Bogaert;extARG;extTUR;Extern · Turkije;;True;;7754.0;67000.0;7;3
+1;88;voorcontract;pnyvtug-6;Fabian Lehmann;c130;c130;Valladolid;False;True;;1065.0;9000.0;2;2
+1;87;voorcontract;pobu4u1-9;Hugo Oyarzabal;c120;c120;Getafe;False;True;;7934.0;47000.0;6;2
+1;142;voorcontract;poq7llp-0;Mathias Verhaegen;c21;c21;RKC Waalwijk;True;True;;1449.0;12000.0;4;2
+1;92;voorcontract;porp21u-9;Ravel Gray;extUZB;extUZB;Extern · Oezbekistan;;True;;1021.0;5000.0;6;4
+1;144;voorcontract;pou1qvr-14;Petar Grgić;extSCO;extSCO;Extern · Schotland;;True;;2622.0;15000.0;4;3
+1;133;voorcontract;poycs6e-5;Sven van der Meer;c18;extNCL;Extern · Nieuw-Caledonië;;True;;1028.0;10000.0;6;3
+1;133;voorcontract;poycs6e-5;Sven van der Meer;c18;c18;Telstar;True;True;;1176.0;10000.0;3;4
+1;117;voorcontract;ppciblg-0;Junior Diakité;extGEO;extGEO;Extern · Georgië;;True;;1136.0;3000.0;4;3
+1;89;voorcontract;ppfx2b3-7;Harry Roberts;c105;c105;Real Betis;False;True;;22666.0;1000.0;7;1
+2;1;vrij;pq96s1s-0;João Pires;c167;c167;Bari;True;True;0;2333.0;33000.0;7;4
+1;88;voorcontract;pqjgjby-20;Vincent Agbadou;c243;c243;Vitória SC;False;True;;9173.0;69000.0;7;2
+2;8;vrij;pqkyprd-2;Javier Gallego;c14;c14;Excelsior;False;True;6;2451.0;31000.0;6;4
+2;8;vrij;pqkyprd-2;Javier Gallego;c14;c261;Leixões;True;True;8;2569.0;2000.0;5;3
+1;154;voorcontract;pqm0p-4;Jayden Gauthier;extWAL;extWAL;Extern · Wales;;True;;4715.0;19000.0;6;3
+1;154;voorcontract;pqm0p-4;Jayden Gauthier;extWAL;extBOL;Extern · Bolivia;;True;;4264.0;17000.0;6;2
+2;5;vrij;pqtv2ry-8;Rhys Wood;c205;c205;Club Brugge;False;True;4;39883.0;243000.0;7;3
+2;5;vrij;pqtv2ry-8;Rhys Wood;c205;c136;Inter;False;True;5;35627.0;137000.0;4;2
+1;142;voorcontract;prbl8e4-1;Bobby Cephas;c222;c222;Lommel;False;True;;2123.0;21000.0;6;2
+2;20;vrij;prnalxt-6;Boubacar Diatta;c114;c271;Boavista;True;True;19;354.0;1000.0;5;1
+2;20;vrij;prnalxt-6;Boubacar Diatta;c114;c237;Roeselare;True;True;20;367.0;2000.0;6;1
+2;20;vrij;prnalxt-6;Boubacar Diatta;c114;c114;Osasuna;False;True;20;279.0;1000.0;2;1
+2;0;vrij;ps375er-13;Youssouf Coulibaly;c92;c247;Arouca;False;True;0;1050.0;12000.0;2;2
+2;0;vrij;ps375er-13;Youssouf Coulibaly;c92;c7;sc Heerenveen;False;True;0;1036.0;12000.0;2;1
+2;0;vrij;ps375er-13;Youssouf Coulibaly;c92;c92;Bochum;False;True;0;1090.0;11000.0;2;1
+1;108;voorcontract;psk7m71-8;Abdelhamid Hamidi;extIRQ;extIRQ;Extern · Irak;;True;;1029.0;12000.0;5;3
+1;94;voorcontract;psthiva-2;Oliver Marsh;c219;c219;Beerschot;False;True;;2149.0;8000.0;5;4
+2;0;vrij;psxu2pn-15;Lucas Méndez;c35;c103;Real Madrid;False;True;0;56861.0;172000.0;4;3
+2;0;vrij;psxu2pn-15;Lucas Méndez;c35;c136;Inter;False;True;0;59069.0;226000.0;6;2
+2;0;vrij;psxu2pn-15;Lucas Méndez;c35;c35;Manchester City;False;True;0;63935.0;199000.0;4;3
+1;99;voorcontract;ptitmrg-6;Théo André;c192;c8;Go Ahead Eagles;False;True;;2082.0;25000.0;4;3
+1;99;voorcontract;ptitmrg-6;Théo André;c192;c192;Rodez;False;True;;2097.0;22000.0;3;2
+1;97;voorcontract;puavsdz-5;Ben King;extHAI;extHAI;Extern · Haïti;;True;;7232.0;57000.0;7;1
+1;88;voorcontract;puiaqdc-25;Luca Longo;extVEN;c171;Marseille;False;True;;16990.0;47000.0;7;2
+1;88;voorcontract;puiaqdc-25;Luca Longo;extVEN;extCRC;Extern · Costa Rica;;True;;16035.0;60000.0;7;2
+1;88;voorcontract;puiaqdc-25;Luca Longo;extVEN;extENG;Extern · Engeland;;True;;16297.0;30000.0;7;2
+1;88;voorcontract;puiaqdc-25;Luca Longo;extVEN;extESP;Extern · Spanje;;True;;17086.0;29000.0;5;2
+1;88;voorcontract;puiaqdc-25;Luca Longo;extVEN;extGER;Extern · Duitsland;;True;;19422.0;30000.0;7;2
+1;88;voorcontract;puiaqdc-25;Luca Longo;extVEN;extMAR;Extern · Marokko;;True;;17869.0;67000.0;7;3
+1;88;voorcontract;puiaqdc-25;Luca Longo;extVEN;extNED;Extern · Nederland;;True;;17093.0;19000.0;6;1
+1;88;voorcontract;puiaqdc-25;Luca Longo;extVEN;extURU;Extern · Uruguay;;True;;17188.0;41000.0;7;3
+1;88;voorcontract;puiaqdc-25;Luca Longo;extVEN;extVEN;Extern · Venezuela;;True;;19233.0;58000.0;7;3
+1;88;voorcontract;puiaqdc-25;Luca Longo;extVEN;c107;Athletic Bilbao;False;True;;17054.0;52000.0;6;4
+1;88;voorcontract;pusvfwo-0;Stefano Villa;c166;c166;Sampdoria;True;True;;3007.0;12000.0;7;2
+2;22;vrij;puz7b3d-4;Malo Rousseau;c32;c231;Seraing;True;True;20;345.0;2000.0;3;3
+2;22;vrij;puz7b3d-4;Malo Rousseau;c32;c234;Knokke;True;False;;450.0;1000.0;6;4
+2;22;vrij;puz7b3d-4;Malo Rousseau;c32;c32;MVV Maastricht;True;True;22;459.0;3000.0;5;4
+1;104;voorcontract;pvj40sq-6;Azzedine Djebbar;extDEN;extMKD;Extern · Noord-Macedonië;;True;;12211.0;188000.0;7;2
+1;104;voorcontract;pvj40sq-6;Azzedine Djebbar;extDEN;extBEL;Extern · België;;True;;11294.0;143000.0;6;3
+1;104;voorcontract;pvj40sq-6;Azzedine Djebbar;extDEN;extCOL;Extern · Colombia;;True;;10300.0;141000.0;6;3
+1;104;voorcontract;pvj40sq-6;Azzedine Djebbar;extDEN;extDEN;Extern · Denemarken;;True;;13169.0;139000.0;3;2
+1;104;voorcontract;pvj40sq-6;Azzedine Djebbar;extDEN;extMEX;Extern · Mexico;;True;;11725.0;136000.0;4;2
+1;104;voorcontract;pvj40sq-6;Azzedine Djebbar;extDEN;extNOR;Extern · Noorwegen;;True;;10329.0;150000.0;6;3
+1;104;voorcontract;pvj40sq-6;Azzedine Djebbar;extDEN;extPER;Extern · Peru;;True;;11825.0;154000.0;5;3
+1;94;voorcontract;pvl5h7u-21;Adrien Michel;extCUW;extCUW;Extern · Curaçao;;True;;3998.0;46000.0;7;3
+1;155;voorcontract;pvmu8zl-3;Gabriele Grasso;c257;c257;Farense;True;True;;1332.0;12000.0;4;2
+1;92;voorcontract;pvt3mhp-7;Hamza Rahmani;extBIH;extBIH;Extern · Bosnië en Herzegovina;;True;;7304.0;57000.0;6;3
+1;92;voorcontract;pvt3mhp-7;Hamza Rahmani;extBIH;extJPN;Extern · Japan;;True;;6598.0;50000.0;6;1
+1;124;voorcontract;px4qkcp-5;Gabriele Giordano;c165;c165;Spezia;False;True;;2339.0;26000.0;6;2
+2;2;vrij;pxydd64-0;Romain Cools;c237;c237;Roeselare;True;True;0;220.0;1000.0;7;4
+2;18;vrij;pyrl8ul-13;Frantzdy Deedson;c178;c195;Guingamp;True;True;16;2549.0;21000.0;6;1
+2;18;vrij;pyrl8ul-13;Frantzdy Deedson;c178;c178;Brest;False;True;18;2631.0;20000.0;6;1
+1;88;voorcontract;pz7w32p-7;Francesco Bruno;extBEL;extBEL;Extern · België;;True;;13196.0;63000.0;7;3
+2;3;vrij;pzji63r-4;Moritz Fuchs;c143;c143;Atalanta;False;True;1;516.0;1000.0;0;3
+1;118;voorcontract;pznqrdr-8;Danny Lloyd;c223;c223;Dender;True;True;;1519.0;16000.0;6;1
+1;122;voorcontract;pzz7lnm-10;Elias Larsen;c59;c59;Norwich City;False;True;;5659.0;47000.0;7;1
+2;53;vrij;p1reaol0-5;Louis Michiels;c187;c187;Nantes;False;True;51;207.0;1000.0;2;1
+2;67;vrij;p116gcae-8;Henrique Pereira;c237;c237;Roeselare;True;True;66;481.0;6000.0;6;3
+2;143;vrij;p2vrs78-8;Hugo Durand;c233;c237;Roeselare;True;True;141;152.0;2000.0;4;1
+2;143;vrij;p2vrs78-8;Hugo Durand;c233;c233;Tubize;True;True;142;168.0;2000.0;3;1
+2;68;vrij;p19vsuyn-7;Ruben Jacobs;c139;c231;Seraing;True;True;66;807.0;9000.0;6;1
+2;68;vrij;p19vsuyn-7;Ruben Jacobs;c139;c139;Juventus;False;True;68;755.0;8000.0;2;3
+2;105;vrij;p194g2tg-2;Ibrahim Koné;c1;c1;Feyenoord;False;True;105;325.0;3000.0;2;1
+2;88;vrij;pur5o1y-2;Ollie Hill;c239;c239;Sporting CP;False;True;87;915.0;1000.0;2;1
+2;88;vrij;pur5o1y-2;Ollie Hill;c239;c169;Brescia;True;True;87;1077.0;2000.0;7;1
+2;94;vrij;pj2o5op-8;Teun Bos;c27;c27;FC Den Bosch;True;True;94;2591.0;22000.0;7;1
+2;97;vrij;p1guz2vc-8;Djevencio Doekhi;c174;c174;Lille;False;True;96;1234.0;14000.0;2;3
+3;8;vrij;p1eaeoea-8;Sander Huisman;c100;c100;Greuther Fürth;True;True;8;94.0;0.0;2;3
+2;109;vrij;p168gmyz-5;Elvis Salihović;c231;c231;Seraing;True;True;107;1563.0;22000.0;6;1
+2;116;vrij;p1q06hsw-7;Kevin Lopes;c65;c24;De Graafschap;True;True;115;1690.0;21000.0;6;1
+2;116;vrij;p1q06hsw-7;Kevin Lopes;c65;c65;Watford;False;True;115;1964.0;16000.0;4;1
+2;116;vrij;p1q06hsw-7;Kevin Lopes;c65;c58;Sheffield United;False;True;116;1693.0;16000.0;2;1
+2;116;vrij;p1q06hsw-7;Kevin Lopes;c65;c221;Kortrijk;True;True;116;1811.0;18000.0;5;1
+2;120;vrij;p1fmw0rw-7;Francisco;c169;c169;Brescia;True;True;119;851.0;8000.0;6;1
+2;142;vrij;p17coudw-5;Tobias Brunner;c233;c233;Tubize;True;True;141;1387.0;24000.0;7;1
+2;142;vrij;p17coudw-5;Tobias Brunner;c233;c27;FC Den Bosch;True;True;141;1209.0;17000.0;5;1
+2;169;vrij;p13g7e0a-5;Arthur Laurent;c269;c269;Oliveirense;True;True;168;217.0;3000.0;5;3
+2;148;vrij;pbr9nvj-5;Amadou Bakambu;c160;c199;Grenoble;True;True;147;1748.0;7000.0;6;1
+2;148;vrij;pbr9nvj-5;Amadou Bakambu;c160;c27;FC Den Bosch;True;True;147;1938.0;18000.0;6;1
+2;148;vrij;pbr9nvj-5;Amadou Bakambu;c160;c191;Annecy;False;True;147;1504.0;7000.0;2;1
+2;148;vrij;pbr9nvj-5;Amadou Bakambu;c160;c20;Almere City;True;True;147;1794.0;9000.0;2;1
+2;148;vrij;pbr9nvj-5;Amadou Bakambu;c160;c99;Fortuna Düsseldorf;False;True;147;1438.0;7000.0;2;2
+2;148;vrij;pbr9nvj-5;Amadou Bakambu;c160;c160;Modena;False;True;148;1731.0;8000.0;2;1
+2;148;vrij;pbr9nvj-5;Amadou Bakambu;c160;c168;Carrarese;True;True;148;1744.0;8000.0;2;1
+3;30;vrij;pf52fwk-4;Jordy Souttar;c33;c33;Helmond Sport;True;True;29;451.0;4000.0;5;1
+3;21;vrij;p100m3eh-18;Tunde Chukwu;c236;c236;Oostende;True;True;19;563.0;6000.0;6;3
+2;91;voorcontract;p104gbqj-6;Stijn Dijkstra;extROU;extROU;Extern · Roemenië;;True;;12416.0;144000.0;7;3
+2;110;voorcontract;p10fnvev-3;Agon Atanasov;c120;c120;Getafe;False;True;;2406.0;4000.0;2;3
+3;14;vrij;p10vjvdm-1;Yassine Belkacem;c90;c125;Real Oviedo;False;True;12;10332.0;167000.0;6;4
+3;14;vrij;p10vjvdm-1;Yassine Belkacem;c90;c86;Elversberg;False;True;12;10565.0;137000.0;7;3
+3;14;vrij;p10vjvdm-1;Yassine Belkacem;c90;c90;Hannover 96;False;True;14;11516.0;211000.0;7;3
+3;41;vrij;p112lyos-1;Kofi Nwosu;c5;c5;N.E.C.;False;True;40;1089.0;8000.0;0;3
+3;4;vrij;p119a0bq-1;Bram de Haan;c230;c230;Virton;True;True;3;381.0;1000.0;1;3
+3;0;vrij;p11qro2l-4;Hugo Marín;c260;c260;Chaves;True;True;0;220.0;0.0;0;3
+3;66;vrij;p11s9rug-3;Romain Leclercq;c55;c55;Burnley;False;True;64;197.0;0.0;2;1
+3;2;vrij;p127329n-9;Santiago Guerrero;extFIN;extFIN;Extern · Finland;;True;0;1936.0;8000.0;7;1
+3;39;vrij;p12iiin8-17;Joe Nwabali;c104;c49;Fulham;False;True;38;1868.0;14000.0;2;1
+3;39;vrij;p12iiin8-17;Joe Nwabali;c104;c104;Atlético Madrid;False;True;39;1889.0;15000.0;2;1
+2;94;voorcontract;p12lub-8;Felipe Lima;extSUR;extSUR;Extern · Suriname;;True;;5580.0;72000.0;6;1
+3;43;vrij;p12si4c7-16;Victor Chukwu;c75;c75;Hoffenheim;False;True;41;1233.0;11000.0;2;1
+2;167;voorcontract;p12zazng-7;Ibrahim Moreau;c193;c95;Magdeburg;False;True;;1869.0;16000.0;5;2
+2;167;voorcontract;p12zazng-7;Ibrahim Moreau;c193;c193;Dunkerque;False;True;;2040.0;15000.0;4;1
+3;4;vrij;p133mtod-4;Ezgjan Bejtulai;c220;c220;La Louvière;True;True;2;700.0;1000.0;0;3
+3;6;vrij;p13500pd-2;Steven Semedo;c203;c203;Caen;True;True;4;1763.0;9000.0;7;1
+2;110;voorcontract;p13ciho-5;Federico Galli;c33;c33;Helmond Sport;True;True;;585.0;5000.0;6;3
+3;21;vrij;p13i9i7v-3;Ricardo Sousa;c32;c32;MVV Maastricht;True;True;20;356.0;3000.0;5;4
+3;1;vrij;p13ijjer-4;Luca Hartmann;c45;c45;Everton;False;True;1;4666.0;6000.0;0;3
+3;7;vrij;p13joh21-2;Orlando Waterman;c261;c261;Leixões;True;True;6;144.0;0.0;0;3
+2;115;voorcontract;p13q6zp9-4;Louis Michel;c235;c235;Deinze;True;True;;398.0;4000.0;5;2
+3;1;vrij;p13rcvi7-25;Enner Caicedo;c102;c102;FC Barcelona;False;True;0;17985.0;161000.0;2;2
+3;1;vrij;p13rcvi7-25;Enner Caicedo;c102;extPOL;Extern · Polen;;True;0;21460.0;197000.0;7;1
+2;144;voorcontract;p14tbjs-8;Stefano Mancini;extNIR;extNIR;Extern · Noord-Ierland;;True;;3804.0;20000.0;5;2
+3;27;vrij;p14w9sb0-10;Kelechi Boateng;c169;c169;Brescia;True;True;25;1296.0;8000.0;6;1
+3;19;vrij;p1584fch-5;Tyrese Antonia;c268;c100;Greuther Fürth;True;True;18;699.0;3000.0;2;3
+3;19;vrij;p1584fch-5;Tyrese Antonia;c268;c268;Mafra;True;True;19;1020.0;3000.0;6;1
+3;19;vrij;p1584fch-5;Tyrese Antonia;c268;c27;FC Den Bosch;True;True;19;849.0;4000.0;6;1
+2;113;voorcontract;p158kff7-1;Jørgen Nilsen;c160;c160;Modena;False;True;;2680.0;18000.0;5;3
+4;6;vrij;p15l3x36-2;Clément Michel;c196;c196;Dijon;True;True;4;427.0;6000.0;0;3
+2;140;voorcontract;p16dt7nj-8;Nathan Desmet;extMLI;extMLI;Extern · Mali;;True;;2840.0;22000.0;6;2
+3;65;vrij;p16ufz2p-0;Rusiate Totori;c267;c267;Belenenses;True;True;63;282.0;0.0;0;3
+2;111;voorcontract;p1761om-1;Andraž Kotnik;extNZL;extNZL;Extern · Nieuw-Zeeland;;True;;7265.0;47000.0;6;3
+3;70;vrij;p17ef6gn-6;Micah Kaltack;c28;c28;VVV-Venlo;True;True;68;405.0;6000.0;2;2
+3;6;vrij;p17g0g90-2;Liam Byrne;c51;c51;Wolves;False;True;4;1906.0;21000.0;0;4
+3;9;vrij;p17i587k-1;Gonçalo Matos;c135;c135;Zaragoza;False;True;7;2377.0;11000.0;6;3
+3;9;vrij;p17i587k-1;Gonçalo Matos;c135;c248;Rio Ave;False;True;8;2193.0;11000.0;0;3
+2;89;voorcontract;p17n15ew-8;Matthias Graf;c216;c216;Zulte Waregem;False;True;;6227.0;87000.0;6;2
+2;109;voorcontract;p17nlpyz-16;Clayton Naivalu;extNCL;extNCL;Extern · Nieuw-Caledonië;;True;;796.0;3000.0;4;3
+2;95;voorcontract;p17z8f3h-4;Kevin Schulz;c127;c127;Málaga;False;True;;3402.0;14000.0;5;2
+3;68;vrij;p181nerg-8;Olivier Bouchard;c270;c270;Amarante;True;True;66;1034.0;11000.0;5;3
+2;109;voorcontract;p18huuhs-2;Gijs van den Heuvel;c262;c262;Felgueiras;True;True;;1152.0;1000.0;7;1
+3;6;vrij;p18ngj8i-2;Pape Jakobs;c250;c250;Casa Pia;False;True;4;1278.0;2000.0;0;3
+2;171;voorcontract;p18rkbl5-17;Anel Omerović;c52;c52;Sunderland;False;True;;2013.0;13000.0;2;1
+3;19;vrij;p18xfuui-0;Julián Ortiz;c95;c95;Magdeburg;False;True;17;4453.0;33000.0;6;3
+3;19;vrij;p18xfuui-0;Julián Ortiz;c95;c170;Paris Saint-Germain;False;True;19;3941.0;4000.0;0;3
+3;20;vrij;p195ltjc-4;Jaïro Bisoen;c100;c100;Greuther Fürth;True;True;19;1343.0;12000.0;5;3
+2;88;voorcontract;p19hsbwf-9;He Li;c200;c200;Laval;False;True;;3982.0;44000.0;6;3
+3;2;vrij;p19nxo09-3;Jorge Blanco;c45;c45;Everton;False;True;0;7951.0;10000.0;0;3
+3;2;vrij;p19nxo09-3;Jorge Blanco;c45;c74;Eintracht Frankfurt;False;False;;9248.0;13000.0;0;3
+4;6;vrij;p19q4ed0-7;Thomas Timmermans;c226;c226;Eupen;True;True;4;146.0;2000.0;2;1
+2;100;voorcontract;p1a5sgnm-4;Lucas Verhoeven;c226;c226;Eupen;True;True;;1145.0;2000.0;6;1
+3;42;vrij;p1aifnq8-3;Alexandre Moreau;c75;c75;Hoffenheim;False;True;40;1019.0;14000.0;2;3
+2;86;voorcontract;p1b2pmu8-2;Harvey Murray;c166;c166;Sampdoria;False;True;;9758.0;203000.0;7;3
+3;77;vrij;p1b58fvx-1;Oliver Pedersen;c229;c229;Lokeren;True;True;75;569.0;1000.0;5;4
+2;88;voorcontract;p1bhhfcp-6;Yari Mertens;c164;c164;Juve Stabia;False;True;;1045.0;6000.0;0;2
+2;115;voorcontract;p1bplppp-7;Mathis Durand;c267;c267;Belenenses;True;True;;1257.0;18000.0;5;3
+3;6;vrij;p1c2sqzo-1;Ethan Hall;c228;c228;Francs Borains;True;True;4;1284.0;2000.0;6;3
+3;40;vrij;p1ck56g7-3;Ivo Matić;c5;c5;N.E.C.;False;True;39;738.0;6000.0;0;3
+3;31;vrij;p1cm8lb2-12;Olivier Fofana;c64;c64;Derby County;False;True;30;1877.0;24000.0;2;3
+2;125;voorcontract;p1cs3mcz-8;Jordan Garcia;c270;c270;Amarante;True;True;;752.0;3000.0;5;3
+4;4;vrij;p1cwlisy-8;Jerry Totori;c264;c264;Portimonense;True;True;2;532.0;5000.0;2;2
+2;89;voorcontract;p1d65tga-1;Rhys Dawson;c92;c92;Bochum;False;True;;5463.0;40000.0;5;1
+2;121;voorcontract;p1d67sp0-14;Boubacar Touré;c89;c97;Arminia Bielefeld;False;True;;3431.0;45000.0;6;3
+2;121;voorcontract;p1d67sp0-14;Boubacar Touré;c89;c89;St. Pauli;False;True;;4275.0;47000.0;6;3
+3;21;vrij;p1dc46n-4;Dávid Kováčik;c66;c66;Oxford United;False;True;19;2005.0;33000.0;4;2
+2;109;voorcontract;p1dq702y-16;Krépin Conté;c89;c183;Auxerre;False;True;;2814.0;23000.0;2;1
+2;109;voorcontract;p1dq702y-16;Krépin Conté;c89;c89;St. Pauli;False;True;;3778.0;29000.0;5;2
+2;109;voorcontract;p1dq702y-16;Krépin Conté;c89;c191;Annecy;False;True;;3734.0;28000.0;6;1
+2;136;voorcontract;p1dqkbvv-7;Emile Tidjite;extSOL;extSOL;Extern · Salomonseilanden;;True;;1169.0;6000.0;6;3
+3;3;vrij;p1eajj9t-5;Brice Lalie;c227;c227;Lierse;True;True;2;489.0;2000.0;2;1
+2;144;voorcontract;p1ekrbak-13;Ayman Shahin;extKOR;extKOR;Extern · Zuid-Korea;;True;;3457.0;6000.0;6;2
+2;89;voorcontract;p1ftt2of-2;Marcos Jiménez;c59;c59;Norwich City;True;True;;2705.0;23000.0;5;2
+2;172;voorcontract;p1fugckd-5;Destiny Ferrara;c164;c164;Juve Stabia;False;True;;2716.0;23000.0;4;2
+3;45;vrij;p1fx4snf-0;Aitor Castillo;c49;c49;Fulham;False;True;43;982.0;1000.0;0;4
+3;12;vrij;p1fzsdu9-2;Idrissa Cissé;c270;c270;Amarante;True;True;11;1197.0;16000.0;6;2
+4;85;vrij;p1g6v85u-5;Pedro Vieira;c246;c246;Moreirense;True;True;84;828.0;10000.0;3;2
+4;15;vrij;p1gapgxx-3;Malo Morel;c260;c260;Chaves;True;True;13;307.0;0.0;0;3
+2;93;voorcontract;p1ggutut-4;Rui Reis;c233;c233;Tubize;True;True;;1496.0;27000.0;7;2
+2;96;voorcontract;p1ghxyhg-20;Ondřej Novák;c51;c51;Wolves;False;True;;10688.0;74000.0;5;2
+3;82;vrij;p1grz6ck-0;Jorge Marín;c229;c235;Deinze;True;True;81;1265.0;19000.0;6;1
+3;82;vrij;p1grz6ck-0;Jorge Marín;c229;c229;Lokeren;True;True;82;1211.0;8000.0;6;1
+3;71;vrij;p1gsb3n1-1;Jens Kok;c53;c53;Coventry City;False;True;69;237.0;2000.0;2;1
+3;4;vrij;p1gstgip-15;Callan Payne;c133;c133;Mirandés;True;True;2;2559.0;21000.0;6;1
+3;4;vrij;p1h59k7k-0;Edon Muçi;c43;c43;Bournemouth;False;True;2;2130.0;3000.0;0;3
+2;169;voorcontract;p1hd5bzt-7;Senne Van den Bossche;c95;c95;Magdeburg;False;True;;343.0;2000.0;2;3
+2;169;voorcontract;p1hd5bzt-7;Senne Van den Bossche;c95;c269;Oliveirense;True;;;327.0;2000.0;5;3
+2;108;voorcontract;p1hfrm5k-2;Nedim Gashi;c80;c80;Wolfsburg;False;True;;7709.0;61000.0;4;1
+2;101;voorcontract;p1hkp1xy-5;Francesco Greco;extCPV;extCPV;Extern · Kaapverdië;;True;;6304.0;57000.0;6;1
+3;0;vrij;p1hms9lm-10;Tyler Rufer;extBEL;extBEL;Extern · België;;True;0;5882.0;18000.0;3;3
+2;99;voorcontract;p1hxotfr-20;Gergő Kovács;extWAL;extALG;Extern · Algerije;;True;;10093.0;89000.0;6;2
+2;99;voorcontract;p1hxotfr-20;Gergő Kovács;extWAL;extKSA;Extern · Saoedi-Arabië;;True;;10868.0;135000.0;7;4
+2;99;voorcontract;p1hxotfr-20;Gergő Kovács;extWAL;extROU;Extern · Roemenië;;True;;10630.0;129000.0;7;3
+2;99;voorcontract;p1hxotfr-20;Gergő Kovács;extWAL;extTUN;Extern · Tunesië;;True;;10701.0;103000.0;6;2
+2;99;voorcontract;p1hxotfr-20;Gergő Kovács;extWAL;extWAL;Extern · Wales;;True;;10898.0;119000.0;7;3
+3;1;vrij;p1hzqtji-0;Arlind Dervishi;c183;c183;Auxerre;False;True;0;7468.0;9000.0;7;3
+3;1;vrij;p1hzqtji-0;Arlind Dervishi;c183;c55;Burnley;False;True;1;7467.0;9000.0;6;2
+2;114;voorcontract;p1k7eiu5-10;Can Erdoğan;c243;c243;Vitória SC;False;True;;5820.0;19000.0;5;2
+2;114;voorcontract;p1k7eiu5-10;Can Erdoğan;c243;extRSA;Extern · Zuid-Afrika;;True;;4749.0;21000.0;7;3
+3;3;vrij;p1kawht8-0;Habib Kacou;c230;c165;Spezia;False;True;1;487.0;1000.0;0;3
+3;3;vrij;p1kawht8-0;Habib Kacou;c230;c230;Virton;True;True;2;641.0;1000.0;4;3
+2;108;voorcontract;p1kk2mi8-32;Santiago Velázquez;c241;c241;Braga;False;True;;12624.0;161000.0;5;3
+2;172;voorcontract;p1kkr5hh-7;Pedro Cano;c101;c101;Preußen Münster;False;True;;2267.0;3000.0;5;1
+2;97;voorcontract;p1kmyll8-3;Kevon Hector;c160;c160;Modena;False;True;;2289.0;9000.0;4;2
+2;97;voorcontract;p1kmyll8-3;Kevon Hector;c160;extOMA;Extern · Oman;;True;;2220.0;8000.0;6;2
+3;4;vrij;p1ks5g72-7;Amar Begić;c115;c115;Espanyol;False;True;3;2298.0;20000.0;2;2
+3;0;vrij;p1l47wjq-9;Johan Montaño;c2;c2;Ajax;False;True;0;2061.0;3000.0;2;1
+3;1;vrij;p1l4yr4b-1;Héctor Quintero;c103;c103;Real Madrid;False;True;0;53167.0;341000.0;3;2
+3;1;vrij;p1l4yr4b-1;Héctor Quintero;c103;c102;FC Barcelona;False;True;1;53656.0;341000.0;4;2
+3;21;vrij;p1leycta-2;Jorge Ortega;c41;c41;Newcastle United;False;True;20;51872.0;632000.0;6;1
+3;42;vrij;p1lkrfsv-6;Christian Sørensen;c139;c139;Juventus;False;True;40;940.0;2000.0;2;2
+3;42;vrij;p1lkrfsv-6;Christian Sørensen;c139;c23;Roda JC Kerkrade;True;True;42;1008.0;1000.0;3;1
+3;25;vrij;p1lougv0-9;Craig Thompson;c257;c257;Farense;True;True;23;1893.0;9000.0;6;1
+2;89;voorcontract;p1lte8po-1;Ross Fraser;c92;c92;Bochum;False;True;;5620.0;70000.0;6;1
+3;0;vrij;p1ly3sh2-27;Johan Martínez;extRSA;extRSA;Extern · Zuid-Afrika;;True;0;6557.0;46000.0;7;1
+3;37;vrij;p1m86dsf-3;Gyliano Ramsaran;c17;c17;NAC Breda;False;True;36;1660.0;16000.0;4;4
+3;0;vrij;p1mdo1z6-4;Joep de Haan;c209;c209;Charleroi;False;True;0;939.0;6000.0;0;4
+3;8;vrij;p1mm9406-4;Luis Lampe;c267;c267;Belenenses;True;True;7;1587.0;14000.0;6;1
+2;87;voorcontract;p1mnd1sl-2;Alex Asante;extSUR;c56;Middlesbrough;False;;;7077.0;55000.0;6;1
+2;87;voorcontract;p1mnd1sl-2;Alex Asante;extSUR;extSUR;Extern · Suriname;;True;;7985.0;61000.0;7;1
+2;87;voorcontract;p1mnd1sl-2;Alex Asante;extSUR;c248;Rio Ave;False;;;8056.0;92000.0;6;1
+2;87;voorcontract;p1mnd1sl-2;Alex Asante;extSUR;c63;Bristol City;False;;;8028.0;96000.0;7;2
+3;7;vrij;p1mpi3z0-1;Yan Ramos;c155;c155;Monza;False;True;5;1195.0;13000.0;0;4
+2;166;voorcontract;p1mpw59z-9;Bruno Fonseca;c270;c270;Amarante;True;True;;1164.0;7000.0;6;3
+3;2;vrij;p1mqrt5d-2;Leonardo D'Angelo;c9;c166;Sampdoria;False;False;;2169.0;28000.0;6;3
+3;2;vrij;p1mqrt5d-2;Leonardo D'Angelo;c9;c259;Penafiel;False;False;;2600.0;32000.0;6;4
+3;2;vrij;p1mqrt5d-2;Leonardo D'Angelo;c9;c214;Westerlo;False;True;0;2399.0;3000.0;1;3
+3;2;vrij;p1mqrt5d-2;Leonardo D'Angelo;c9;c9;Sparta Rotterdam;False;True;2;2790.0;3000.0;6;3
+3;10;vrij;p1mw8pp5-5;Diego Araujo;c135;c135;Zaragoza;False;True;9;756.0;7000.0;2;3
+2;113;voorcontract;p1mxc1xr-2;Ivo Petrović;c260;c260;Chaves;True;True;;1748.0;18000.0;6;2
+3;24;vrij;p1mxpd0u-6;Hassan Al-Dawsari;c159;c159;Pisa;False;True;22;986.0;6000.0;2;2
+3;22;vrij;p1n42ttz-0;Chinedu Kudus;c159;c203;Caen;True;True;20;1499.0;6000.0;6;2
+3;22;vrij;p1n42ttz-0;Chinedu Kudus;c159;c159;Pisa;False;True;21;1328.0;5000.0;2;2
+2;172;voorcontract;p1n6j622-10;Rodolfo Algarañaz;c145;c145;Fiorentina;False;True;;2759.0;21000.0;2;3
+3;55;vrij;p1nbpvm-7;Antonio Marino;c199;c199;Grenoble;True;True;55;555.0;6000.0;2;3
+3;2;vrij;p1neyeqm-6;Fahad Canedo;extJOR;c1;Feyenoord;False;True;0;7883.0;87000.0;2;1
+3;2;vrij;p1neyeqm-6;Fahad Canedo;extJOR;extJOR;Extern · Jordanië;;True;0;9243.0;92000.0;7;1
+3;1;vrij;p1nne475-4;Tommaso Colombo;c97;c97;Arminia Bielefeld;False;True;0;6465.0;6000.0;6;4
+2;106;voorcontract;p1nyxm4k-0;Eldor Urunov;extBFA;extBFA;Extern · Burkina Faso;;True;;4447.0;14000.0;5;3
+2;172;voorcontract;p1obndhp-3;Khalid Al-Najei;c88;c88;Kaiserslautern;False;True;;4893.0;28000.0;6;2
+2;87;voorcontract;p1of3ooc-8;Jamiro Rodrigues;c136;c136;Inter;False;True;;12974.0;173000.0;0;2
+2;86;voorcontract;p1ojzqv2-5;Toon Lemmens;extMAR;extMAR;Extern · Marokko;;True;;18718.0;162000.0;6;3
+3;38;vrij;p1ok7kc6-4;Choi Jun-ho;c104;c104;Atlético Madrid;False;True;38;391.0;1000.0;0;3
+2;120;voorcontract;p1oq2qkd-4;Arthur Lima;extGHA;extGHA;Extern · Ghana;;True;;2127.0;6000.0;5;2
+3;22;vrij;p1piorrm-3;Louis Faure;c104;c104;Atlético Madrid;False;True;21;1971.0;3000.0;0;3
+2;92;voorcontract;p1po0cwh-0;Adrien Bonnet;c173;c173;Lyon;False;True;;41456.0;448000.0;7;3
+2;92;voorcontract;p1po0cwh-0;Adrien Bonnet;c173;c180;Toulouse;False;True;;38302.0;557000.0;7;4
+2;86;voorcontract;p1pqttsy-8;Ben Baker;c55;c55;Burnley;False;True;;13833.0;96000.0;6;2
+3;2;vrij;p1pr7elb-9;Luuk de Haan;extMKD;extCOL;Extern · Colombia;;True;0;6923.0;17000.0;4;1
+3;2;vrij;p1pr7elb-9;Luuk de Haan;extMKD;extMKD;Extern · Noord-Macedonië;;True;0;7879.0;28000.0;7;1
+3;59;vrij;p1pz0r94-3;João Lopes;c203;c203;Caen;True;True;58;1214.0;17000.0;6;2
+2;94;voorcontract;p1q31au6-6;Miguel Silva;extNED;extARG;Extern · Argentinië;;True;;10529.0;66000.0;6;2
+2;94;voorcontract;p1q31au6-6;Miguel Silva;extNED;extNED;Extern · Nederland;;True;;9801.0;67000.0;4;3
+2;144;voorcontract;p1q68uwd-8;Niels Hendriks;extSCO;extSCO;Extern · Schotland;;True;;1181.0;5000.0;4;1
+3;12;vrij;p1q9u9wi-2;Sebastian Karlsson;c57;c57;West Brom;False;True;10;7135.0;88000.0;6;3
+3;12;vrij;p1q9u9wi-2;Sebastian Karlsson;c57;c158;Verona;False;True;11;6925.0;118000.0;6;3
+2;114;voorcontract;p1qu5avt-4;Javier Sanz;c220;c220;La Louvière;True;True;;4459.0;60000.0;7;1
+2;90;voorcontract;p1r4ru9t-5;Freddie Wood;c49;extBRA;Extern · Brazilië;;True;;20918.0;234000.0;6;3
+2;90;voorcontract;p1r4ru9t-5;Freddie Wood;c49;c49;Fulham;False;True;;19066.0;213000.0;6;3
+3;4;vrij;p1r592k-7;Žiga Gorenc;c250;c250;Casa Pia;False;True;3;5217.0;58000.0;6;1
+3;4;vrij;p1r592k-7;Žiga Gorenc;c250;c214;Westerlo;False;False;;4817.0;51000.0;6;2
+2;90;voorcontract;p1r904m1-5;Ethan Baker;c130;c130;Valladolid;False;True;;1297.0;14000.0;2;3
+2;94;voorcontract;p1r9dw17-10;Leandro González;extEGY;extEGY;Extern · Egypte;;True;;9997.0;123000.0;6;1
+3;2;vrij;p1rrhom-8;Jordi Simon;c26;c26;Vitesse;True;True;0;110.0;1000.0;2;2
+3;0;vrij;p1rvgh7m-24;Ermedin Dedić;extGER;extGER;Extern · Duitsland;;True;0;7915.0;1000.0;2;1
+2;93;voorcontract;p1rvy3jy-8;Pietro Coppola;c122;extSWE;Extern · Zweden;;True;;15001.0;133000.0;6;1
+2;93;voorcontract;p1rvy3jy-8;Pietro Coppola;c122;c122;Racing Santander;False;True;;16809.0;206000.0;6;1
+3;4;vrij;p1sb3lhy-6;Seppe Lemmens;c27;c27;FC Den Bosch;True;True;3;168.0;2000.0;2;2
+3;6;vrij;p1sdm1ha-22;Elseid Hadergjonaj;c221;c221;Kortrijk;True;True;4;3258.0;43000.0;7;1
+3;21;vrij;p1sjtph6-3;André Henrique;c69;c104;Atlético Madrid;False;True;20;4192.0;7000.0;0;3
+3;21;vrij;p1sjtph6-3;André Henrique;c69;c69;Borussia Dortmund;False;True;21;4039.0;44000.0;0;3
+3;21;vrij;p1sjtph6-3;André Henrique;c69;c253;Académico Viseu;False;True;21;5172.0;5000.0;3;3
+2;161;voorcontract;p1smry89-1;Jan Schneider;c168;c168;Carrarese;True;True;;3836.0;41000.0;6;1
+3;3;vrij;p1sv2svw-0;Boubacar Kapuadi;c127;c127;Málaga;False;True;2;491.0;5000.0;2;2
+2;92;voorcontract;p1tnblfp-1;Jamal Schulz;extAUS;extAUS;Extern · Australië;;True;;25735.0;388000.0;7;3
+3;7;vrij;p1u1lha4-4;Saman Jahanbakhsh;extIRL;extIRL;Extern · Ierland;;True;6;9920.0;142000.0;6;4
+3;7;vrij;p1u1lha4-4;Saman Jahanbakhsh;extIRL;c123;Las Palmas;False;True;7;10367.0;156000.0;4;4
+3;9;vrij;p1u8ga1x-4;Olivier Wan-Bissaka;c212;c212;Standard;False;True;7;421.0;1000.0;0;4
+2;87;voorcontract;p1ujhylq-0;Philipp Becker;c224;c224;RWDM;True;True;;1855.0;29000.0;6;3
+3;48;vrij;p1v3cglz-9;Chris Carter;c201;c201;Amiens;False;True;47;1343.0;15000.0;3;1
+3;43;vrij;p1v3h5zo-6;Luca Wagner;c23;c23;Roda JC Kerkrade;True;True;41;902.0;2000.0;5;3
+3;31;vrij;p1v8bup0-10;Dominik Müller;c76;c76;Werder Bremen;False;True;29;795.0;9000.0;2;3
+2;101;voorcontract;p1vmtkxm-5;Anthony Graterol;c107;extALG;Extern · Algerije;;True;;14162.0;78000.0;6;2
+2;101;voorcontract;p1vmtkxm-5;Anthony Graterol;c107;c107;Athletic Bilbao;False;True;;14694.0;82000.0;3;3
+2;146;voorcontract;p1vr7rf9-18;Jamie Walker;extOMA;extOMA;Extern · Oman;;True;;2677.0;36000.0;6;3
+3;6;vrij;p1w8he96-3;Ollie Wilson;c223;c223;Dender;False;True;6;2634.0;20000.0;5;4
+3;41;vrij;p1wa5f77-5;Cheikh Kouamé;c139;c139;Juventus;False;True;39;2234.0;32000.0;2;3
+3;2;vrij;p1wbox0m-15;Nicolas Ndao;extGRE;extGRE;Extern · Griekenland;;True;0;8260.0;106000.0;7;2
+2;154;voorcontract;p1wquzd0-7;Morgan King;extIRQ;extIRQ;Extern · Irak;;True;;2261.0;0.0;5;1
+2;96;voorcontract;p1wu4snp-8;Levi Visser;c233;c233;Tubize;True;True;;988.0;11000.0;6;2
+2;88;voorcontract;p1wujjvl-7;Harry Fletcher;extBRA;extBRA;Extern · Brazilië;;True;;34783.0;600000.0;7;4
+2;165;voorcontract;p1x44eco-7;Daan Smit;c162;c162;Empoli;False;True;;652.0;8000.0;2;3
+2;172;voorcontract;p1xau6qy-5;Kyle Thompson;c185;c185;Saint-Étienne;False;True;;3987.0;40000.0;6;2
+2;105;voorcontract;p1xbbkl-6;Simone Ferraro;c235;c235;Deinze;True;True;;626.0;6000.0;7;3
+2;91;voorcontract;p1xcw6dq-1;Filip Matić;c70;c70;Bayer Leverkusen;False;True;;97755.0;974000.0;7;2
+2;90;voorcontract;p1xktsfx-4;Tyler Brown;c211;c211;Antwerp;False;True;;7398.0;64000.0;6;3
+2;90;voorcontract;p1xktsfx-4;Tyler Brown;c211;c153;Lecce;False;True;;6360.0;45000.0;7;2
+3;41;vrij;p1y6e8go-14;Christ Touré;c83;c83;Hamburger SV;False;True;40;2517.0;43000.0;2;3
+2;158;voorcontract;p1yeerl0-11;Tyrese Floranus;c133;c133;Mirandés;True;True;;1585.0;16000.0;3;2
+2;87;voorcontract;p1ynesvu-1;Malick Köhler;c94;c94;Holstein Kiel;False;True;;5181.0;72000.0;6;3
+3;4;vrij;p1yngzs3-17;Vanja Gorenc;c191;c191;Annecy;False;True;2;3516.0;42000.0;6;1
+3;7;vrij;p1ys20ii-1;Gijs van den Heuvel;c26;c26;Vitesse;True;True;6;903.0;7000.0;6;1
+3;172;vrij;p2haiyj-8;Lorenzo Galli;c27;c27;FC Den Bosch;True;True;171;643.0;8000.0;6;1
+3;4;vrij;p2j6wge-1;Enzo Badiashile;c206;c206;Anderlecht;False;True;3;1714.0;3000.0;0;4
+3;10;vrij;p2nurwy-0;David Vázquez;c115;c115;Espanyol;False;True;9;1622.0;23000.0;0;4
+2;104;voorcontract;p32m8ne-9;Victor Okeke;extIRQ;extIRQ;Extern · Irak;;True;;5183.0;24000.0;7;3
+2;103;voorcontract;p32y8h0-5;David Martín;extENG;extENG;Extern · Engeland;;True;;8149.0;82000.0;6;2
+2;113;voorcontract;p3b3doq-6;Henrique Vieira;extCHN;extCHN;Extern · China;;True;;466.0;2000.0;2;1
+3;0;vrij;p3mrl8j-7;Mohammed Khoukhi;c264;c264;Portimonense;True;True;0;1252.0;15000.0;7;1
+2;109;voorcontract;p3nhjid-0;Santiago Juárez;c224;c224;RWDM;True;True;;1525.0;0.0;5;1
+2;115;voorcontract;p3sg18e-14;Christopher Jonah;c168;c168;Carrarese;True;True;;1264.0;14000.0;5;3
+3;5;vrij;p3xoxcv-1;Zakaria Mathlouthi;c43;c43;Bournemouth;False;True;4;2605.0;3000.0;0;3
+2;99;voorcontract;p3zdp8t-27;Berat Kryeziu;c179;c179;Nice;False;True;;10484.0;25000.0;6;1
+2;127;voorcontract;p5clwmw-14;Bogdan Ene;extTUR;extTUR;Extern · Turkije;;True;;3548.0;14000.0;2;3
+3;2;vrij;p5nlfho-4;Marco Schulz;c115;c115;Espanyol;False;True;1;2608.0;32000.0;0;3
+3;2;vrij;p5nlfho-4;Marco Schulz;c115;c214;Westerlo;False;True;2;3535.0;4000.0;4;3
+3;5;vrij;p5nyfdm-0;Okay Aydın;c142;c142;Lazio;False;True;4;52438.0;316000.0;7;4
+2;87;voorcontract;p5pydil-7;Rafael Marques;c35;c35;Manchester City;False;True;;105599.0;1472000.0;6;3
+3;3;vrij;p5tzgto-5;Mohamed Ashraf;c157;c157;Cremonese;False;True;1;2733.0;35000.0;2;2
+3;3;vrij;p5tzgto-5;Mohamed Ashraf;c157;c254;Marítimo;False;True;1;2580.0;37000.0;5;3
+3;3;vrij;p5tzgto-5;Mohamed Ashraf;c157;c183;Auxerre;False;True;1;2464.0;33000.0;2;3
+2;87;voorcontract;p6gcdoj-6;Enzo Guerin;c231;c231;Seraing;True;True;;2693.0;43000.0;6;1
+3;21;vrij;p6gkbes-10;Érick Concha;c78;c78;Borussia Mönchengladbach;False;True;19;1994.0;10000.0;2;1
+2;87;voorcontract;p6lm7eg-4;Harry Boyle;c148;c148;Udinese;False;True;;10044.0;133000.0;7;3
+2;112;voorcontract;p71ryoy-8;Denis Benko;c16;c16;ADO Den Haag;True;True;;2604.0;18000.0;5;1
+3;2;vrij;p75p2vw-1;Fabian Hofmann;c27;c27;FC Den Bosch;True;True;2;503.0;1000.0;6;2
+3;0;vrij;p783opa-6;Volodymyr Kuzmenko;c82;c82;1. FC Köln;False;True;0;3667.0;15000.0;2;2
+3;30;vrij;p7ab6rg-3;Clément François;c76;c76;Werder Bremen;False;True;30;1703.0;11000.0;2;1
+4;37;vrij;p7avj8d-0;Rami Zerrouki;c238;c238;Benfica;False;True;35;23.0;0.0;2;1
+2;87;voorcontract;p7hlw8n-4;Karim Mansour;c261;c261;Leixões;True;True;;2044.0;6000.0;5;1
+2;87;voorcontract;p7q2v9w-4;Unai Herrera;c253;c253;Académico Viseu;False;True;;6865.0;21000.0;7;2
+2;155;voorcontract;p7vqrrv-7;Tomáš Šimko;c167;c167;Bari;True;True;;2178.0;20000.0;6;3
+3;31;vrij;p86l64t-2;Iker Martín;c7;c7;sc Heerenveen;False;True;30;1077.0;1000.0;0;3
+3;31;vrij;p86l64t-2;Iker Martín;c7;c104;Atlético Madrid;False;True;31;1104.0;2000.0;0;2
+2;90;voorcontract;p8mhnrn-7;Giovanni Bianchi;c152;c152;Sassuolo;False;True;;13666.0;74000.0;6;3
+3;2;vrij;p8op6wz-9;Elias Verstraete;c26;c26;Vitesse;True;True;1;129.0;0.0;2;2
+2;148;voorcontract;p8xat31-27;Aiden Brown;extPAR;extPAR;Extern · Paraguay;;True;;6582.0;29000.0;6;2
+2;123;voorcontract;p9290bf-5;Dominik Grgić;c130;c130;Valladolid;False;True;;7188.0;46000.0;7;1
+2;169;voorcontract;p931c9q-17;Firas Al-Saadi;c95;c95;Magdeburg;False;True;;1164.0;8000.0;2;2
+2;92;voorcontract;p96gv5l-5;Simone Rinaldi;c173;extWAL;Extern · Wales;;True;;20408.0;213000.0;7;2
+2;92;voorcontract;p96gv5l-5;Simone Rinaldi;c173;c173;Lyon;False;True;;19656.0;127000.0;6;3
+2;103;voorcontract;p9dl8g2-1;Karl Samassékou;c187;c187;Nantes;False;True;;3158.0;19000.0;4;2
+2;87;voorcontract;p9jodxp-1;Ondrej Polák;c219;c219;Beerschot;False;True;;5121.0;17000.0;6;1
+2;87;voorcontract;p9mk7bj-7;Pedro;c270;c270;Amarante;True;True;;1448.0;5000.0;6;2
+3;42;vrij;p9mkg0p-0;Josh Robinson;c98;c98;Dynamo Dresden;False;True;40;1759.0;21000.0;4;4
+3;42;vrij;p9mkg0p-0;Josh Robinson;c98;c122;Racing Santander;False;True;40;1405.0;2000.0;0;3
+3;43;vrij;p9pji8y-21;Javain Palmer;c202;c202;Bastia;True;True;42;2166.0;3000.0;6;3
+2;104;voorcontract;p9pmnqx-19;José Andrade;c184;c184;Reims;False;True;;7280.0;66000.0;7;2
+2;88;voorcontract;pa7odpg-5;Milan Meijer;c193;c193;Dunkerque;False;True;;1983.0;20000.0;5;2
+3;41;vrij;pacby1t-1;Ethan Williams;c151;c151;Parma;False;True;40;840.0;1000.0;0;4
+3;41;vrij;pacby1t-1;Ethan Williams;c151;c122;Racing Santander;False;True;41;809.0;1000.0;0;4
+3;7;vrij;pbcfxf9-2;Archie Davies;extCIV;extCIV;Extern · Ivoorkust;;True;6;9117.0;146000.0;5;3
+3;12;vrij;pbr9nvj-5;Amadou Bakambu;c134;c134;Huesca;True;True;11;1814.0;6000.0;5;1
+3;1;vrij;pbxgbsq-29;Anthony Venegas;c66;c66;Oxford United;False;True;0;2190.0;31000.0;6;3
+2;150;voorcontract;pc9v906-17;Matěj Černý;extKSA;extCOL;Extern · Colombia;;True;;6261.0;59000.0;4;2
+2;150;voorcontract;pc9v906-17;Matěj Černý;extKSA;extKSA;Extern · Saoedi-Arabië;;True;;8496.0;75000.0;7;1
+2;87;voorcontract;pcic3h9-9;Tihomir Velkovski;c147;c147;Genoa;False;True;;15561.0;132000.0;7;3
+2;164;voorcontract;pckjmml-7;Dries Peeters;c269;c269;Oliveirense;True;True;;100.0;0.0;2;1
+3;1;vrij;pcs5aln-4;Mees Visser;c158;c158;Verona;False;True;1;760.0;6000.0;0;4
+3;11;vrij;pcv93bp-2;Matteo Caruso;extRSA;extRSA;Extern · Zuid-Afrika;;True;9;2055.0;31000.0;1;4
+3;30;vrij;pd0g736-4;Cédric Van den Bossche;c64;c64;Derby County;False;True;28;1024.0;8000.0;0;3
+2;88;voorcontract;pdgyzgo-5;Reece Stevens;extSEN;extSEN;Extern · Senegal;;True;;38157.0;247000.0;7;2
+2;88;voorcontract;pdgyzgo-5;Reece Stevens;extSEN;extARG;Extern · Argentinië;;True;;32941.0;142000.0;7;2
+2;131;voorcontract;pds04av-0;Íñigo Vázquez;c118;c118;Levante;False;True;;12611.0;13000.0;7;1
+2;131;voorcontract;pds04av-0;Íñigo Vázquez;c118;extPOL;Extern · Polen;;True;;12139.0;1000.0;6;1
+2;125;voorcontract;pdvcyh-7;Rens Hendriks;c235;c235;Deinze;True;True;;293.0;1000.0;4;2
+2;137;voorcontract;pe5mfr5-8;Kou Tanaka;c164;c164;Juve Stabia;False;True;;1435.0;9000.0;2;3
+3;4;vrij;pedlwhy-15;Kim Seung-ho;c209;c250;Casa Pia;False;True;2;1423.0;1000.0;2;1
+3;4;vrij;pedlwhy-15;Kim Seung-ho;c209;c209;Charleroi;False;True;3;1598.0;3000.0;2;3
+2;156;voorcontract;pen9o2c-5;Jules Perrin;c243;c243;Vitória SC;False;True;;7420.0;26000.0;5;1
+2;110;voorcontract;penli6x-14;Paik Jun-ho;extGRE;extGRE;Extern · Griekenland;;True;;4122.0;34000.0;7;3
+3;6;vrij;perb1zs-1;Ahmed Fahmy;c101;c101;Preußen Münster;False;True;4;2848.0;30000.0;6;4
+3;15;vrij;pf1r5k0-1;Jules Faure;c254;c254;Marítimo;False;True;14;1787.0;2000.0;3;3
+2;170;voorcontract;pf6gp4e-0;Alexandre Garnier;c167;c167;Bari;True;True;;2754.0;27000.0;5;1
+2;86;voorcontract;pfew7bh-2;Amadou Bakambu;extFRA;extENG;Extern · Engeland;;True;;44400.0;586000.0;7;3
+2;86;voorcontract;pfew7bh-2;Amadou Bakambu;extFRA;extFRA;Extern · Frankrijk;;True;;50209.0;529000.0;7;2
+4;5;vrij;pfz18zh-7;Logan Brito;c226;c226;Eupen;True;True;5;67.0;0.0;2;1
+3;20;vrij;pgetlid-3;Matteo Lombardi;c165;c165;Spezia;False;True;19;636.0;6000.0;0;3
+2;92;voorcontract;pgh72do-1;Vincent Ebanga;c93;c93;Darmstadt;False;True;;4920.0;37000.0;6;3
+2;126;voorcontract;ph9nfk0-7;Facundo Barco;extNZL;extNOR;Extern · Noorwegen;;True;;7663.0;21000.0;4;3
+2;126;voorcontract;ph9nfk0-7;Facundo Barco;extNZL;extNZL;Extern · Nieuw-Zeeland;;True;;9912.0;36000.0;6;3
+3;2;vrij;phwohwr-0;Ardian Morina;extOMA;extOMA;Extern · Oman;;True;0;2802.0;39000.0;6;3
+2;161;voorcontract;pi0nt9v-6;Georges Diallo;c214;c214;Westerlo;False;True;;3399.0;20000.0;5;1
+3;38;vrij;pibtv89-1;Nicolò Rossi;c49;c49;Fulham;False;True;37;1105.0;1000.0;0;4
+2;88;voorcontract;piiya00-4;Berkan Şimşek;extIRL;extPOR;Extern · Portugal;;True;;21698.0;1000.0;7;1
+2;88;voorcontract;piiya00-4;Berkan Şimşek;extIRL;extCAN;Extern · Canada;;True;;23890.0;1000.0;7;1
+2;88;voorcontract;piiya00-4;Berkan Şimşek;extIRL;extIRL;Extern · Ierland;;True;;25764.0;56000.0;7;1
+2;88;voorcontract;piiya00-4;Berkan Şimşek;extIRL;extITA;Extern · Italië;;True;;22635.0;9000.0;7;1
+2;88;voorcontract;piiya00-4;Berkan Şimşek;extIRL;c144;Bologna;False;True;;21613.0;1000.0;6;1
+3;100;vrij;pisxvoz-5;Semih Akın;c70;c70;Bayer Leverkusen;False;True;98;740.0;9000.0;2;2
+2;112;voorcontract;piwpw0w-9;Martin Tapsoba;extCUW;extCUW;Extern · Curaçao;;True;;1945.0;11000.0;7;3
+2;88;voorcontract;pj229z1-7;Filip Kamiński;c44;extESP;Extern · Spanje;;True;;47083.0;358000.0;7;3
+2;88;voorcontract;pj229z1-7;Filip Kamiński;c44;c44;Brentford;False;True;;54201.0;465000.0;7;2
+3;56;vrij;pj3bj99-17;Dailon Monteiro;c260;c260;Chaves;True;True;55;1512.0;22000.0;6;1
+2;127;voorcontract;pj6phpv-8;Serge Sawadogo;extPAR;extPAR;Extern · Paraguay;;True;;2833.0;9000.0;4;2
+2;116;voorcontract;pj86yf-11;Domenico Greco;extEGY;extRSA;Extern · Zuid-Afrika;;True;;4022.0;23000.0;7;3
+2;116;voorcontract;pj86yf-11;Domenico Greco;extEGY;extEGY;Extern · Egypte;;True;;4396.0;20000.0;6;2
+2;97;voorcontract;pjcx32x-7;Mert Kaya;c176;c176;Rennes;False;True;;7955.0;106000.0;2;2
+2;97;voorcontract;pjcx32x-7;Mert Kaya;c176;extROU;Extern · Roemenië;;True;;9086.0;139000.0;7;3
+2;97;voorcontract;pjcx32x-7;Mert Kaya;c176;c148;Udinese;False;True;;8842.0;126000.0;6;3
+3;24;vrij;pjdqlvk-5;Carlos Mena;c233;c233;Tubize;True;True;22;300.0;3000.0;2;1
+3;2;vrij;pjzscj4-4;Mats van der Veen;c66;c169;Brescia;True;True;0;1375.0;2000.0;7;3
+3;2;vrij;pjzscj4-4;Mats van der Veen;c66;c66;Oxford United;False;True;1;1303.0;15000.0;5;3
+3;156;vrij;pk748bb-0;Hassan Al-Malki;c239;c239;Sporting CP;False;True;155;368.0;5000.0;0;4
+3;71;vrij;pk7peyh-6;Gonçalo Jesus;c222;c222;Lommel;True;True;69;223.0;3000.0;2;4
+2;99;voorcontract;pkgm65k-3;Tyrone Fer;c16;c120;Getafe;False;True;;4681.0;2000.0;2;1
+2;99;voorcontract;pkgm65k-3;Tyrone Fer;c16;c16;ADO Den Haag;True;True;;6005.0;25000.0;7;1
+3;58;vrij;pkp0da9-13;Konstantinos Athanasiou;c46;c46;Crystal Palace;False;True;58;1038.0;9000.0;2;1
+3;9;vrij;pks0l8-8;Vincent Koné;c135;c135;Zaragoza;False;True;8;1898.0;16000.0;5;1
+2;170;voorcontract;pku45u-6;Giovanni Martini;c127;c127;Málaga;False;True;;1508.0;8000.0;2;2
+3;4;vrij;pl3qrb0-0;Levi Blom;c169;c169;Brescia;True;True;3;886.0;8000.0;7;2
+3;4;vrij;pl3qrb0-0;Levi Blom;c169;c26;Vitesse;True;True;3;834.0;10000.0;7;2
+2;110;voorcontract;pl62vor-12;Rafael Ramos;extCOD;extCOD;Extern · DR Congo;;True;;27841.0;294000.0;7;2
+2;110;voorcontract;pl62vor-12;Rafael Ramos;extCOD;extARG;Extern · Argentinië;;True;;24395.0;227000.0;6;2
+2;110;voorcontract;pl62vor-12;Rafael Ramos;extCOD;extBRA;Extern · Brazilië;;True;;25749.0;297000.0;7;3
+2;110;voorcontract;pl62vor-12;Rafael Ramos;extCOD;extNED;Extern · Nederland;;True;;25611.0;239000.0;6;2
+3;2;vrij;plemb9n-0;Ibrahima Traoré;c62;c62;Leicester City;False;True;0;3636.0;56000.0;6;3
+3;2;vrij;ploiagm-4;Robin Hoffmann;c157;c157;Cremonese;False;True;0;5411.0;6000.0;6;4
+3;2;vrij;ploiagm-4;Robin Hoffmann;c157;c43;Bournemouth;False;True;0;4282.0;5000.0;0;3
+2;88;voorcontract;pm6cupl-9;Jordan Campbell;extGUI;extOMA;Extern · Oman;;True;;7724.0;84000.0;7;3
+2;88;voorcontract;pm6cupl-9;Jordan Campbell;extGUI;extGUI;Extern · Guinee;;True;;8497.0;73000.0;7;2
+2;88;voorcontract;pm6cupl-9;Jordan Campbell;extGUI;extKSA;Extern · Saoedi-Arabië;;True;;7274.0;65000.0;7;4
+2;88;voorcontract;pm6cupl-9;Jordan Campbell;extGUI;extUSA;Extern · Verenigde Staten;;True;;6692.0;55000.0;6;3
+2;169;voorcontract;pmklkfr-3;Ayman Al-Yahyaei;c95;c95;Magdeburg;False;True;;536.0;8000.0;0;3
+2;165;voorcontract;pmumqkj-5;Callum Wright;c210;c210;Sint-Truiden;False;True;;4709.0;34000.0;6;2
+2;95;voorcontract;pmv29yn-7;Lamine Mballa;extMKD;extMKD;Extern · Noord-Macedonië;;True;;4964.0;66000.0;5;1
+3;26;vrij;pn2jxfh-6;André Wooh;c167;c167;Bari;False;True;25;4771.0;62000.0;6;2
+3;2;vrij;pn3qk5n-2;Martim Mendes;c153;c153;Lecce;False;True;0;442.0;1000.0;0;3
+3;29;vrij;pnddtu4-4;Érick Álvarez;c241;c5;N.E.C.;False;True;27;2619.0;30000.0;0;4
+3;29;vrij;pnddtu4-4;Érick Álvarez;c241;c241;Braga;False;True;28;2551.0;30000.0;0;4
+3;147;vrij;pnel3qn-9;Youssouf Essomba;c227;c227;Lierse;True;True;147;1039.0;3000.0;2;2
+2;88;voorcontract;pnf1hcl-5;Rey Vojvoda;c178;c178;Brest;False;True;;4480.0;51000.0;5;2
+2;86;voorcontract;pnm96tt-4;Orri Skúlason;c91;c82;1. FC Köln;False;True;;6312.0;15000.0;6;1
+2;86;voorcontract;pnm96tt-4;Orri Skúlason;c91;c91;Nürnberg;False;True;;6907.0;30000.0;7;1
+2;86;voorcontract;pnm96tt-4;Orri Skúlason;c91;c94;Holstein Kiel;False;True;;5419.0;22000.0;7;1
+2;136;voorcontract;pnqno9n-2;Elias Bogaert;extIRN;extNGA;Extern · Nigeria;;True;;9147.0;75000.0;4;2
+2;136;voorcontract;pnqno9n-2;Elias Bogaert;extIRN;extIRN;Extern · Iran;;True;;9625.0;72000.0;4;1
+2;136;voorcontract;pnqno9n-2;Elias Bogaert;extIRN;extKSA;Extern · Saoedi-Arabië;;True;;10080.0;115000.0;7;2
+2;168;voorcontract;pnuxh8j-7;Simon Keïta;c228;c228;Francs Borains;True;True;;866.0;10000.0;5;1
+2;87;voorcontract;po0n9ym-1;Jelle Janssens;c73;c73;Freiburg;False;True;;35309.0;483000.0;6;1
+2;90;voorcontract;po1z1u8-2;Geovany;c204;c204;Union SG;False;True;;51519.0;502000.0;7;1
+3;58;vrij;pob8d2p-0;Mario Castro;c46;c46;Crystal Palace;False;True;56;1219.0;2000.0;0;3
+3;5;vrij;poewomh-5;Yan Teixeira;c124;c124;Eibar;False;True;3;1105.0;1000.0;2;2
+3;21;vrij;pofixoz-10;Jasir Bytyqi;c66;c66;Oxford United;False;True;20;2266.0;23000.0;5;3
+3;21;vrij;poijiij-5;Ibrahima Ouattara;c100;c100;Greuther Fürth;True;True;20;755.0;8000.0;2;3
+3;62;vrij;poop1xc-18;Romell Romero;c233;c233;Tubize;True;True;60;532.0;4000.0;5;1
+2;105;voorcontract;pozyi6z-6;Tunde Okeke;extCPV;extCPV;Extern · Kaapverdië;;True;;10379.0;147000.0;7;2
+2;108;voorcontract;pp1onqt-8;Kevon Campbell;c52;c52;Sunderland;False;True;;12897.0;143000.0;6;1
+2;108;voorcontract;pp1onqt-8;Kevon Campbell;c52;extEGY;Extern · Egypte;;True;;12286.0;123000.0;7;1
+2;108;voorcontract;pp1onqt-8;Kevon Campbell;c52;extPAR;Extern · Paraguay;;True;;12190.0;122000.0;7;1
+2;108;voorcontract;pp1onqt-8;Kevon Campbell;c52;c117;Girona;False;True;;11973.0;133000.0;7;1
+3;73;vrij;pp9kfug-1;Theo Campbell;c234;c234;Knokke;True;True;71;1272.0;19000.0;6;1
+3;73;vrij;pp9kfug-1;Theo Campbell;c234;c259;Penafiel;False;True;71;877.0;11000.0;2;3
+2;91;voorcontract;pp9y3vy-5;Fabian Brandt;extBOL;extBOL;Extern · Bolivia;;True;;8014.0;83000.0;6;2
+3;21;vrij;ppbo9fs-7;José Flores;c258;c258;Vizela;True;True;19;1255.0;10000.0;2;1
+3;12;vrij;ppc4bfm-2;Demarai Bailey;extCHN;extCHN;Extern · China;;True;10;891.0;10000.0;5;2
+2;147;voorcontract;pphhdgf-17;Baptiste Gauthier;extNZL;extAUT;Extern · Oostenrijk;;True;;5774.0;63000.0;4;3
+2;147;voorcontract;pphhdgf-17;Baptiste Gauthier;extNZL;extCIV;Extern · Ivoorkust;;True;;6426.0;65000.0;6;3
+2;147;voorcontract;pphhdgf-17;Baptiste Gauthier;extNZL;extNZL;Extern · Nieuw-Zeeland;;True;;6867.0;73000.0;4;4
+2;86;voorcontract;ppzf3cl-6;Dániel Szilágyi;extARG;extARG;Extern · Argentinië;;True;;18869.0;33000.0;2;1
+2;89;voorcontract;ppzrqzv-3;Jesús Moreno;extWAL;extWAL;Extern · Wales;;True;;14753.0;148000.0;7;3
+2;88;voorcontract;ppzw9p1-5;Callum Murray;extNOR;c46;Crystal Palace;False;True;;34432.0;304000.0;6;3
+2;88;voorcontract;ppzw9p1-5;Callum Murray;extNOR;c204;Union SG;False;True;;37796.0;467000.0;7;4
+2;88;voorcontract;ppzw9p1-5;Callum Murray;extNOR;extNOR;Extern · Noorwegen;;True;;38784.0;469000.0;7;3
+2;168;voorcontract;pq5n2ip-4;Jahmali Moore;c4;c4;FC Twente;False;True;;1353.0;10000.0;0;3
+2;135;voorcontract;pql0qz7-2;Antoine Bertrand;c214;c214;Westerlo;False;True;;1902.0;20000.0;2;2
+2;87;voorcontract;pqtqk2s-6;Luis Fernando Velázquez;c112;c112;Sevilla;False;True;;13399.0;193000.0;6;2
+3;55;vrij;pqxi20a-7;Romell Arriaga;c225;c225;Patro Eisden;True;True;54;1703.0;29000.0;6;1
+3;24;vrij;pr63gv6-16;Krépin Essomba;c83;extNOR;Extern · Noorwegen;;True;23;2661.0;16000.0;2;2
+3;24;vrij;pr63gv6-16;Krépin Essomba;c83;c83;Hamburger SV;False;True;24;2967.0;15000.0;2;1
+3;0;vrij;praogi3-3;Dávid Tóth;c210;c210;Sint-Truiden;False;True;0;4214.0;3000.0;2;1
+2;88;voorcontract;prmg394-2;Jonas Mertens;c163;c128;Leganés;False;True;;4094.0;53000.0;2;2
+2;88;voorcontract;prmg394-2;Jonas Mertens;c163;c163;Cesena;False;True;;5208.0;75000.0;6;3
+2;88;voorcontract;prmg394-2;Jonas Mertens;c163;c127;Málaga;False;True;;4124.0;53000.0;6;2
+2;88;voorcontract;prmg394-2;Jonas Mertens;c163;c214;Westerlo;False;True;;4759.0;54000.0;5;1
+2;89;voorcontract;prtof9m-7;Destiny Marini;c91;c91;Nürnberg;False;True;;3279.0;45000.0;4;3
+3;4;vrij;prxkfog-2;Antonio Galli;c157;c157;Cremonese;False;True;2;951.0;2000.0;0;4
+3;41;vrij;ps375er-13;Youssouf Coulibaly;c139;c139;Juventus;False;True;41;995.0;11000.0;2;2
+2;168;voorcontract;ps5abvi-8;Mateo Vidović;c41;c41;Newcastle United;False;True;;5508.0;63000.0;0;3
+2;123;voorcontract;psd6r3q-10;Jacob Murray;c16;c16;ADO Den Haag;True;True;;2093.0;12000.0;3;2
+2;151;voorcontract;psev7zk-2;Claudio Rodríguez;extJAM;extJAM;Extern · Jamaica;;True;;2170.0;7000.0;6;1
+2;87;voorcontract;psomgyy-4;Aymen Bahjat;c56;c63;Bristol City;False;True;;10128.0;73000.0;7;1
+2;87;voorcontract;psomgyy-4;Aymen Bahjat;c56;extRSA;Extern · Zuid-Afrika;;True;;9528.0;27000.0;7;1
+2;87;voorcontract;psomgyy-4;Aymen Bahjat;c56;c56;Middlesbrough;False;True;;9618.0;38000.0;6;1
+2;87;voorcontract;psu9he0-9;Giacomo Marini;c82;c153;Lecce;False;True;;9349.0;54000.0;7;3
+2;87;voorcontract;psu9he0-9;Giacomo Marini;c82;c82;1. FC Köln;False;True;;10454.0;38000.0;7;3
+2;94;voorcontract;pswxrx4-0;Festy Walsh;extCHI;extCHI;Extern · Chili;;True;;24272.0;281000.0;7;1
+2;94;voorcontract;pswxrx4-0;Festy Walsh;extCHI;extENG;Extern · Engeland;;True;;20103.0;192000.0;7;1
+2;94;voorcontract;pswxrx4-0;Festy Walsh;extCHI;c107;Athletic Bilbao;False;True;;20400.0;223000.0;5;3
+3;4;vrij;psx5yho-16;Idrissa Coulibaly;c169;c169;Brescia;True;True;4;551.0;2000.0;6;1
+2;131;voorcontract;psz844g-27;Darragh Doherty;extRSA;extRSA;Extern · Zuid-Afrika;;True;;2056.0;26000.0;4;2
+3;61;vrij;pt5cbj0-10;Oscar Yosef;c265;c265;Paços de Ferreira;True;True;60;2104.0;27000.0;6;3
+3;41;vrij;pt6hoz2-0;Jalen Clark;c75;c75;Hoffenheim;False;True;39;4363.0;34000.0;2;1
+3;41;vrij;pt6hoz2-0;Jalen Clark;c75;c83;Hamburger SV;False;True;41;4558.0;39000.0;2;1
+2;109;voorcontract;pt7sne-12;Barış Şahin;extMLI;extMLI;Extern · Mali;;True;;5728.0;77000.0;7;2
+3;10;vrij;pta0lry-0;Guillermo Galdames;c51;c121;Almería;False;True;8;7130.0;7000.0;3;3
+3;10;vrij;pta0lry-0;Guillermo Galdames;c51;c51;Wolves;False;True;8;7394.0;70000.0;3;4
+3;5;vrij;ptcwsp-2;Marco Santoro;c221;c221;Kortrijk;True;True;3;1648.0;11000.0;5;1
+3;54;vrij;ptpvtoz-1;Krépin Ewane;c232;c232;Heist;True;True;54;128.0;2000.0;0;3
+2;88;voorcontract;ptqwl01-3;Christian Lee;extBEL;extBEL;Extern · België;;True;;20881.0;3000.0;7;1
+2;88;voorcontract;ptqwl01-3;Christian Lee;extBEL;c0;PSV;False;True;;18003.0;65000.0;6;2
+2;92;voorcontract;puaq0kg-0;Toon Peeters;c231;c231;Seraing;True;True;;760.0;8000.0;5;3
+2;99;voorcontract;puuuzrx-7;Paul Koch;c0;c0;PSV;False;True;;11461.0;195000.0;4;3
+2;107;voorcontract;puz4tes-4;Selim Touati;extCMR;extCMR;Extern · Kameroen;;True;;15255.0;97000.0;6;3
+3;1;vrij;pv169tw-23;Santiago Vargas;c94;c94;Holstein Kiel;False;True;0;4394.0;6000.0;5;3
+3;25;vrij;pv5bob2-7;Malo Blanc;c234;c234;Knokke;True;True;23;911.0;10000.0;6;1
+2;137;voorcontract;pvgqum9-9;Alexandre Durand;c18;c18;Telstar;False;True;;1892.0;29000.0;5;3
+3;21;vrij;pvv42tu-6;George Wood;c27;c222;Lommel;True;True;19;276.0;2000.0;2;1
+3;21;vrij;pvv42tu-6;George Wood;c27;c27;FC Den Bosch;True;True;21;317.0;2000.0;3;1
+3;7;vrij;pvy7xg9-0;Noah Veenstra;c236;c236;Oostende;True;True;5;103.0;1000.0;3;3
+3;3;vrij;pw5z6w6-4;João;c219;c219;Beerschot;False;True;2;506.0;5000.0;0;4
+3;0;vrij;pxnmu2p-17;Yassine Bouguerra;extCIV;extCIV;Extern · Ivoorkust;;True;0;4226.0;61000.0;4;3
+2;123;voorcontract;pxp4iey-14;Rory McCarthy;c176;c176;Rennes;False;True;;2155.0;11000.0;2;2
+3;24;vrij;pxqtj4d-2;André Owona;c257;c257;Farense;True;True;22;2003.0;6000.0;7;1
+3;16;vrij;py5emif-20;Oscar Gabay;c22;c22;Willem II;True;True;16;1802.0;23000.0;7;3
+3;7;vrij;py7m1gn-11;Marwan Ragab;c65;c65;Watford;True;True;6;4055.0;41000.0;6;1
+3;1;vrij;pyf7yms-9;Leonardo Ferri;extJPN;extJPN;Extern · Japan;;True;0;5433.0;30000.0;7;1
+2;129;voorcontract;pz3vlvf-3;Marco Colombo;c256;c256;Torreense;True;True;;1822.0;26000.0;6;3
+3;29;vrij;pz47pwf-3;Diego Díaz;c116;c7;sc Heerenveen;False;True;28;902.0;1000.0;0;3
+3;29;vrij;pz47pwf-3;Diego Díaz;c116;c116;Mallorca;False;True;28;851.0;1000.0;0;4
+3;38;vrij;pz5eemx-3;Nicolas Aké;c222;c222;Lommel;True;True;36;200.0;3000.0;0;4
+2;93;voorcontract;pz5k5op-3;Wilfried Mercier;c184;c184;Reims;False;True;;4098.0;15000.0;6;2
+3;30;vrij;pzhqq5s-3;Simone Barbieri;c227;c227;Lierse;True;True;29;2270.0;33000.0;5;3
+2;87;voorcontract;pzz7lnm-10;Elias Larsen;c87;c87;Schalke 04;False;True;;7009.0;40000.0;6;2
+2;87;voorcontract;pzz7lnm-10;Elias Larsen;c87;c57;West Brom;False;True;;7009.0;28000.0;5;1
+4;6;vrij;piw0g9e-4;Ismaïla Abena;c246;c246;Moreirense;True;True;4;64.0;1000.0;2;2
+3;157;vrij;p1sbl51y-8;Wilfried Tchakounté;c234;c235;Deinze;True;True;155;1003.0;16000.0;6;3
+3;157;vrij;p1sbl51y-8;Wilfried Tchakounté;c234;c234;Knokke;True;True;156;944.0;12000.0;2;3
+3;53;vrij;phi2fsj-3;Thibaut Coppens;c232;c236;Oostende;True;False;;159.0;2000.0;2;1
+3;53;vrij;phi2fsj-3;Thibaut Coppens;c232;c232;Heist;True;True;53;150.0;2000.0;2;3
+3;54;vrij;p1lp5ctn-6;Jamal Fuchs;c111;c111;Rayo Vallecano;False;True;52;1652.0;5000.0;2;1
+3;54;vrij;p1lz4yim-5;Tobias Lange;c232;c232;Heist;True;True;52;2840.0;23000.0;7;2
+3;160;vrij;p1i7452q-2;Loïs Laurent;c161;c161;Catanzaro;True;True;159;703.0;8000.0;2;1
+3;58;vrij;pur5o1y-2;Ollie Hill;c46;c46;Crystal Palace;False;True;57;752.0;0.0;2;1
+3;67;vrij;p1kryxf6-2;Pedro Ramos;c108;c108;Real Sociedad;False;True;65;1471.0;15000.0;2;2
+4;22;vrij;p3fp3ug-2;Antoine Michel;c246;c246;Moreirense;True;True;21;349.0;5000.0;2;2
+4;35;vrij;p49nwxd-1;Ilias Martin;c228;c228;Francs Borains;True;True;35;298.0;2000.0;2;2
+3;84;vrij;p1tjpcqs-1;Boubacar Wan-Bissaka;c94;c239;Sporting CP;False;True;84;8015.0;38000.0;2;1
+3;84;vrij;p1tjpcqs-1;Boubacar Wan-Bissaka;c94;c120;Getafe;False;True;84;9805.0;47000.0;6;1
+3;84;vrij;p1tjpcqs-1;Boubacar Wan-Bissaka;c94;c188;Le Havre;False;True;84;10149.0;76000.0;6;1
+3;84;vrij;p1tjpcqs-1;Boubacar Wan-Bissaka;c94;c94;Holstein Kiel;False;True;84;10249.0;79000.0;6;1
+3;84;vrij;p1tjpcqs-1;Boubacar Wan-Bissaka;c94;c10;FC Groningen;False;True;84;10758.0;70000.0;6;1
+3;165;vrij;p1ftz8zo-5;Siebe Mertens;c216;c216;Zulte Waregem;False;True;164;523.0;4000.0;2;2
+4;2;vrij;p14o6g18-9;Clément Lambert;c151;c151;Parma;False;True;0;619.0;6000.0;2;3
+3;106;vrij;p1ctiatq-4;Leon Hoffmann;c246;c246;Moreirense;True;True;105;4004.0;59000.0;5;1
+3;133;vrij;p1welbbk-2;Thijs van den Broek;c174;c174;Lille;False;True;132;2334.0;25000.0;0;3
+4;2;vrij;pt4de4r-6;Caio Ramos;c30;c30;TOP Oss;True;True;0;1738.0;25000.0;7;3
+3;154;vrij;pj8svka-5;Luis Alderete;c262;c262;Felgueiras;True;True;152;1330.0;5000.0;2;1
+4;120;vrij;p1c9j3fs-6;Maximilian Hofmann;c220;c220;La Louvière;True;True;119;1531.0;16000.0;2;1
+4;23;vrij;px80ung-1;Abdelhamid Achouri;extNCL;extNCL;Extern · Nieuw-Caledonië;;True;21;1331.0;10000.0;5;2
+3;87;voorcontract;p101uw5m-2;Sandro Bianchi;c107;c107;Athletic Bilbao;False;True;;30852.0;321000.0;7;3
+4;73;vrij;p105k3mr-33;Florin Dinu;c26;c26;Vitesse;True;True;73;2119.0;30000.0;5;1
+3;103;voorcontract;p10846mq-0;Michal Jelínek;c52;c52;Sunderland;False;True;;12987.0;114000.0;6;1
+3;114;voorcontract;p10ae3ls-5;Joel Fer;extCOL;extNGA;Extern · Nigeria;;True;;20481.0;58000.0;7;2
+3;114;voorcontract;p10ae3ls-5;Joel Fer;extCOL;extCAN;Extern · Canada;;True;;20528.0;14000.0;7;1
+3;114;voorcontract;p10ae3ls-5;Joel Fer;extCOL;extCOL;Extern · Colombia;;True;;21219.0;34000.0;6;2
+3;114;voorcontract;p10ae3ls-5;Joel Fer;extCOL;extITA;Extern · Italië;;True;;18054.0;42000.0;7;1
+3;114;voorcontract;p10ae3ls-5;Joel Fer;extCOL;extPOL;Extern · Polen;;True;;21227.0;24000.0;6;1
+3;114;voorcontract;p10ae3ls-5;Joel Fer;extCOL;extUAE;Extern · Verenigde Arabische Emiraten;;True;;22333.0;90000.0;7;1
+3;88;voorcontract;p10exdng-0;Žiga Krajnc;c1;c1;Feyenoord;False;True;;23724.0;392000.0;6;2
+3;119;voorcontract;p10rp65n-4;Javier Lozano;extUKR;extUKR;Extern · Oekraïne;;True;;3493.0;0.0;7;1
+4;6;vrij;p10t51ss-4;Kevin Medel;c96;c96;Karlsruher SC;False;True;4;8234.0;55000.0;7;1
+3;95;voorcontract;p10xdcuq-7;Álvaro Blanco;c110;c110;Celta Vigo;False;True;;5497.0;59000.0;2;3
+4;22;vrij;p10y8ho0-3;Jesse de Wit;c246;c59;Norwich City;True;True;20;399.0;0.0;0;4
+4;22;vrij;p10y8ho0-3;Jesse de Wit;c246;c246;Moreirense;True;True;20;381.0;1000.0;1;3
+3;91;voorcontract;p115pltk-3;Orkun Tekin;c86;c86;Elversberg;False;True;;8494.0;66000.0;7;2
+4;71;vrij;p11ewle7-2;Ben Walker;c228;c228;Francs Borains;True;True;71;880.0;1000.0;6;4
+3;168;voorcontract;p11f64oy-6;Louis Bernard;c195;c195;Guingamp;True;True;;612.0;6000.0;2;3
+3;136;voorcontract;p11lnz8k-1;Gabriele Gallo;c66;c66;Oxford United;False;True;;4244.0;29000.0;6;1
+3;165;voorcontract;p11nm69l-12;Dostonbek Nematov;c189;c189;Montpellier;False;True;;2571.0;15000.0;5;1
+3;87;voorcontract;p11q8732-3;Justin Murray;c188;c259;Penafiel;False;True;;5968.0;72000.0;7;4
+3;87;voorcontract;p11q8732-3;Justin Murray;c188;c249;Estoril;False;True;;5591.0;53000.0;7;3
+3;87;voorcontract;p11q8732-3;Justin Murray;c188;c97;Arminia Bielefeld;False;True;;5596.0;44000.0;5;3
+3;87;voorcontract;p11q8732-3;Justin Murray;c188;c188;Le Havre;False;True;;5448.0;50000.0;7;3
+4;26;vrij;p11ry97k-5;Felix Scholz;c52;c52;Sunderland;False;True;24;2414.0;19000.0;2;1
+3;93;voorcontract;p12b17mg-1;Willy Pina;c87;c87;Schalke 04;False;True;;5152.0;23000.0;5;3
+4;22;vrij;p12c8z8e-1;Siebe Hendrickx;c161;c161;Catanzaro;True;True;20;230.0;0.0;2;2
+3;115;voorcontract;p12fbs9i-1;Serge Touré;c12;c12;PEC Zwolle;False;True;;4854.0;23000.0;7;1
+3;113;voorcontract;p12lub-8;Felipe Lima;c154;c154;Venezia;False;True;;5671.0;76000.0;6;2
+4;32;vrij;p12mv3q9-2;Mohammad Shirazi;c180;c180;Toulouse;False;True;32;593.0;1000.0;0;4
+4;39;vrij;p12si4c7-16;Victor Chukwu;c56;c56;Middlesbrough;False;True;39;927.0;7000.0;2;1
+4;123;vrij;p12zazng-7;Ibrahim Moreau;c80;c80;Wolfsburg;False;True;122;1550.0;10000.0;2;1
+4;8;vrij;p1324xw5-2;Malick Schneider;c160;c220;La Louvière;True;True;6;2043.0;3000.0;3;3
+4;8;vrij;p1324xw5-2;Malick Schneider;c160;c160;Modena;False;True;7;1809.0;2000.0;0;4
+4;2;vrij;p136cy6x-12;Jamie Taylor;extNZL;c41;Newcastle United;False;True;0;6627.0;1000.0;2;1
+4;2;vrij;p136cy6x-12;Jamie Taylor;extNZL;extNGA;Extern · Nigeria;;True;0;7042.0;1000.0;7;1
+4;2;vrij;p136cy6x-12;Jamie Taylor;extNZL;extNZL;Extern · Nieuw-Zeeland;;True;0;8420.0;1000.0;7;1
+3;107;voorcontract;p13ed5u6-0;Simon Ndao;c234;c234;Knokke;True;True;;1043.0;14000.0;5;2
+3;89;voorcontract;p13wm2gr-3;Leon Herrmann;c201;c201;Amiens;False;True;;4593.0;52000.0;6;4
+4;4;vrij;p14ek6kw-11;Gio Harris;c221;c221;Kortrijk;True;True;2;4853.0;99000.0;7;1
+4;1;vrij;p14mpu9c-1;Callum Hughes;c199;c199;Grenoble;True;True;1;361.0;1000.0;0;2
+4;2;vrij;p1624gi3-4;Mattéo Richard;c224;c224;RWDM;False;True;1;5164.0;61000.0;7;2
+4;149;vrij;p1656toa-6;Junya Ito;c16;c16;ADO Den Haag;False;True;147;2111.0;14000.0;2;2
+4;53;vrij;p16c4272-7;Simon Diallo;c161;c161;Catanzaro;True;True;52;475.0;1000.0;2;3
+3;145;voorcontract;p174fkro-7;Roy Hatagaya;c22;c22;Willem II;True;True;;2481.0;37000.0;7;3
+4;67;vrij;p17eze7f-0;Fabian Hoffmann;c259;c259;Penafiel;False;True;65;1101.0;15000.0;0;4
+4;99;vrij;p17ov3y7-0;Robbe De Clercq;c197;c197;Pau;False;True;99;1212.0;2000.0;0;3
+4;2;vrij;p17p8tei-5;Luca Meyer;extCHN;extCHN;Extern · China;;True;0;3373.0;31000.0;6;1
+4;19;vrij;p17u61e-2;Levi Veenstra;c166;c166;Sampdoria;True;True;19;435.0;2000.0;2;3
+3;142;voorcontract;p181o8mu-2;Louis Michiels;c263;c263;Académica;True;True;;899.0;10000.0;3;2
+3;91;voorcontract;p183rai2-0;Hugo Castillo;extIRN;extIRN;Extern · Iran;;True;;8515.0;62000.0;6;3
+4;16;vrij;p18793rx-20;Nemanja Lukić;c92;c92;Bochum;False;True;14;7658.0;80000.0;6;1
+4;16;vrij;p18793rx-20;Nemanja Lukić;c92;c187;Nantes;False;True;16;7315.0;97000.0;5;1
+4;1;vrij;p18bn0gf-9;Myenty Kerk;c12;c12;PEC Zwolle;False;True;1;2343.0;27000.0;2;2
+4;22;vrij;p18rupoa-1;Eric Kanté;c147;c147;Genoa;False;True;21;7238.0;56000.0;0;3
+4;22;vrij;p18xfagp-0;Rubén Ramírez;c9;c9;Sparta Rotterdam;False;True;21;1945.0;3000.0;4;3
+3;97;voorcontract;p19btnkp-1;Sem Vos;c227;c263;Académica;True;True;;1293.0;9000.0;6;3
+3;97;voorcontract;p19btnkp-1;Sem Vos;c227;c227;Lierse;True;True;;1387.0;6000.0;5;2
+4;1;vrij;p19hp2yv-1;Oston Khamrobekov;c249;c249;Estoril;False;True;0;6156.0;6000.0;7;3
+4;1;vrij;p19hp2yv-1;Oston Khamrobekov;c249;extJAM;Extern · Jamaica;;True;1;4884.0;30000.0;6;3
+4;1;vrij;p19hp2yv-1;Oston Khamrobekov;c249;c15;SC Cambuur;False;True;1;5774.0;5000.0;5;4
+3;100;voorcontract;p19ncx8i-17;Magnus Pettersen;c6;c6;FC Utrecht;False;True;;11222.0;88000.0;7;1
+4;33;vrij;p19p33tl-2;Federico Bianchi;c168;c168;Carrarese;True;True;32;1077.0;2000.0;1;3
+3;103;voorcontract;p19qt9zq-4;Julien Hendrickx;extJPN;extJPN;Extern · Japan;;True;;3229.0;10000.0;6;1
+4;4;vrij;p19rohuw-0;Wesley Leroy;c124;c124;Eibar;True;True;3;1897.0;8000.0;5;3
+3;129;voorcontract;p19viqd1-13;Benjamin Ahmetović;extJPN;extJPN;Extern · Japan;;True;;4900.0;71000.0;6;2
+4;55;vrij;p1a5sgnm-4;Lucas Verhoeven;c26;c26;Vitesse;True;True;53;1300.0;4000.0;6;1
+4;14;vrij;p1a8p4p8-4;Arthur Claes;c32;c32;MVV Maastricht;True;True;12;986.0;17000.0;7;4
+4;44;vrij;p1a9k8b8-0;Sander Huisman;c162;c162;Empoli;False;True;42;2873.0;46000.0;4;3
+4;11;vrij;p1aa3lqy-5;Sem Prins;c226;c226;Eupen;True;True;9;86.0;0.0;0;3
+4;11;vrij;p1aa3lqy-5;Sem Prins;c226;c31;FC Eindhoven;True;True;11;84.0;0.0;0;3
+4;9;vrij;p1advgmx-1;Kevin Robert;c191;c191;Annecy;False;True;7;3244.0;5000.0;6;3
+3;95;voorcontract;p1apge43-5;Yasin Pettersson;c245;c245;Santa Clara;False;True;;4548.0;37000.0;5;2
+3;104;voorcontract;p1atjfp6-2;Djevencio Ramsaran;extGUI;extGUI;Extern · Guinee;;True;;5933.0;24000.0;7;2
+3;133;voorcontract;p1awfomj-11;Amadou Tapsoba;c6;c6;FC Utrecht;False;True;;7623.0;94000.0;5;2
+4;18;vrij;p1b2ev46-1;Rodolfo Flores;c100;c100;Greuther Fürth;False;True;17;1721.0;5000.0;6;3
+4;2;vrij;p1bcegt5-0;Luca Parisi;c99;c99;Fortuna Düsseldorf;True;True;1;1336.0;19000.0;3;3
+4;40;vrij;p1bcp8j7-3;Mason Stevens;c217;c217;OH Leuven;False;True;38;4494.0;21000.0;5;3
+3;92;voorcontract;p1bfm40q-6;Birkir Einarsson;c262;c262;Felgueiras;True;True;;1128.0;12000.0;4;2
+4;4;vrij;p1bs2xvu-0;Duarte Mota;extSOL;extSOL;Extern · Salomonseilanden;;True;2;942.0;10000.0;6;3
+4;8;vrij;p1bwdo73-6;Lorenzo Longo;c60;c228;Francs Borains;True;False;;770.0;1000.0;6;2
+4;8;vrij;p1bwdo73-6;Lorenzo Longo;c60;c60;Stoke City;False;True;6;592.0;1000.0;0;3
+3;97;voorcontract;p1bwofx5-1;Even Sørensen;c7;c7;sc Heerenveen;False;True;;6608.0;34000.0;6;3
+4;29;vrij;p1c0oh1s-2;Antoine Petit;c147;c147;Genoa;False;True;27;3922.0;47000.0;0;4
+4;29;vrij;p1c0oh1s-2;Antoine Petit;c147;c13;Heracles Almelo;False;True;29;4938.0;6000.0;5;4
+3;93;voorcontract;p1c3eeky-2;Luis Fernando Advíncula;c128;c128;Leganés;False;True;;8146.0;64000.0;6;3
+3;93;voorcontract;p1c3eeky-2;Luis Fernando Advíncula;c128;c245;Santa Clara;False;True;;7428.0;39000.0;6;2
+3;114;voorcontract;p1c7no1s-2;Warren Coulibaly;extNGA;extCOL;Extern · Colombia;;True;;15680.0;186000.0;6;3
+3;114;voorcontract;p1c7no1s-2;Warren Coulibaly;extNGA;extENG;Extern · Engeland;;True;;15787.0;187000.0;7;3
+3;114;voorcontract;p1c7no1s-2;Warren Coulibaly;extNGA;extNGA;Extern · Nigeria;;True;;16354.0;195000.0;6;3
+3;101;voorcontract;p1cgnnb3-7;Willian Estupiñán;c248;c248;Rio Ave;False;True;;3024.0;35000.0;4;2
+4;15;vrij;p1ctiatq-4;Leon Hoffmann;c255;c255;Leiria;False;True;14;4071.0;55000.0;5;1
+3;91;voorcontract;p1d65tga-1;Rhys Dawson;c266;c64;Derby County;False;True;;4434.0;28000.0;6;2
+3;91;voorcontract;p1d65tga-1;Rhys Dawson;c266;c266;Feirense;False;True;;5352.0;59000.0;6;2
+3;89;voorcontract;p1dfn1ge-7;Florian Klein;extUSA;extUSA;Extern · Verenigde Staten;;True;;18613.0;80000.0;7;3
+4;0;vrij;p1di86ik-17;Nicolás Soulé;extNOR;extNOR;Extern · Noorwegen;;True;0;4546.0;47000.0;5;1
+4;3;vrij;p1dkbacx-8;Gabriele Rinaldi;c200;c200;Laval;False;True;1;1049.0;11000.0;2;4
+3;120;voorcontract;p1ds7s7j-16;Héctor Medel;c202;c202;Bastia;True;True;;2031.0;20000.0;6;1
+3;86;voorcontract;p1dsm1ix-0;Théo Petit;c73;c73;Freiburg;False;True;;23454.0;59000.0;6;2
+4;123;vrij;p1dw0961-4;Ben Thompson;c24;c24;De Graafschap;True;True;122;1361.0;2000.0;7;1
+4;73;vrij;p1dzdulg-9;Cheikh Traoré;c229;c229;Lokeren;True;True;71;2044.0;15000.0;5;1
+4;3;vrij;p1earpll-14;Saud Al-Dhaheri;c112;c112;Sevilla;False;True;1;5938.0;12000.0;2;1
+4;54;vrij;p1ekdtdv-3;Rui;c197;c197;Pau;False;True;54;254.0;0.0;0;3
+3;87;voorcontract;p1ekj4ys-2;Kevin Ulile;c254;c254;Marítimo;False;True;;3550.0;2000.0;6;1
+4;22;vrij;p1em9qsf-23;Carlos Isla;c58;c185;Saint-Étienne;False;True;20;7230.0;24000.0;6;1
+4;22;vrij;p1em9qsf-23;Carlos Isla;c58;c58;Sheffield United;True;True;21;9055.0;40000.0;7;1
+4;22;vrij;p1em9qsf-23;Carlos Isla;c58;c130;Valladolid;False;True;21;7522.0;14000.0;6;1
+3;139;voorcontract;p1et3n8w-1;Lamine Ngamaleu;c67;c67;Plymouth Argyle;False;True;;3344.0;38000.0;6;2
+4;8;vrij;p1etue7t-4;Wesley Pereira;c169;c169;Brescia;True;True;6;431.0;1000.0;0;3
+4;0;vrij;p1ewmgnj-3;Melle de Graaf;c269;c269;Oliveirense;True;True;0;765.0;9000.0;6;3
+3;102;voorcontract;p1f0baiz-28;Kelechi Onuoha;extKSA;extKSA;Extern · Saoedi-Arabië;;True;;6943.0;23000.0;6;4
+3;114;voorcontract;p1f4qioi-11;Musab Canedo;extSWE;extSWE;Extern · Zweden;;True;;7021.0;33000.0;2;1
+4;2;vrij;p1f65soe-19;Jorge Sánchez;c152;c242;Famalicão;False;True;0;10380.0;88000.0;6;3
+4;2;vrij;p1f65soe-19;Jorge Sánchez;c152;c152;Sassuolo;False;True;0;9796.0;87000.0;5;3
+4;2;vrij;p1f65soe-19;Jorge Sánchez;c152;c119;Elche;False;True;1;9205.0;87000.0;4;2
+3;94;voorcontract;p1f68y6d-21;Andrés Zapata;extSUI;extSUI;Extern · Zwitserland;;True;;11470.0;39000.0;6;1
+4;0;vrij;p1fj4d7m-2;Fabian Weber;c162;c162;Empoli;False;True;0;3175.0;10000.0;6;3
+4;9;vrij;p1fjznap-2;Jelle Dumont;extSVK;c32;MVV Maastricht;True;True;8;844.0;13000.0;7;4
+4;9;vrij;p1fjznap-2;Jelle Dumont;extSVK;extSVK;Extern · Slowakije;;True;9;790.0;11000.0;3;3
+3;127;voorcontract;p1fov1qt-19;Finn Bell;c187;c187;Nantes;False;True;;8261.0;74000.0;7;2
+3;164;voorcontract;p1fug0dg-2;Cenk Uçar;c119;c119;Elche;False;True;;10701.0;4000.0;6;1
+3;134;voorcontract;p1g3m3ra-21;Michael Méndez;c74;c74;Eintracht Frankfurt;False;True;;18186.0;176000.0;4;1
+3;134;voorcontract;p1g3m3ra-21;Michael Méndez;c74;extGRE;Extern · Griekenland;;True;;17595.0;268000.0;6;2
+4;1;vrij;p1g5065s-1;Magnus Lund;c37;c37;Chelsea;False;True;1;2945.0;4000.0;0;3
+4;5;vrij;p1gxo2c6-14;Georges Mbaye;c88;c88;Kaiserslautern;False;True;3;4259.0;45000.0;6;2
+4;6;vrij;p1h3qsm5-6;Nawaf Juma;extSCO;extSCO;Extern · Schotland;;True;5;858.0;8000.0;6;1
+4;141;vrij;p1hfv6h7-0;Hugo Coppens;c252;c252;Tondela;False;True;140;298.0;0.0;0;3
+4;10;vrij;p1hg9797-1;Connor Smith;c113;c92;Bochum;False;True;8;7408.0;34000.0;5;3
+4;10;vrij;p1hg9797-1;Connor Smith;c113;c113;Alavés;False;True;10;6885.0;35000.0;0;4
+4;9;vrij;p1hhn9q4-12;Franck Seck;c151;c151;Parma;False;True;7;8484.0;103000.0;5;1
+4;22;vrij;p1hkt8mp-8;Rodrigo Matos;c33;c33;Helmond Sport;True;True;22;287.0;1000.0;6;3
+4;24;vrij;p1hux88p-1;Edon Morina;c198;c198;Clermont;False;True;22;316.0;1000.0;0;3
+3;103;voorcontract;p1hwrval-11;Kosta Old;c218;c218;Beveren;False;True;;4817.0;82000.0;5;3
+4;92;vrij;p1i4ufn5-2;Logan Gomes;c227;c227;Lierse;True;True;91;2075.0;27000.0;6;1
+3;151;voorcontract;p1igwwsn-9;Ibrahim Roux;c55;c55;Burnley;False;True;;9833.0;32000.0;5;1
+4;3;vrij;p1ihwbga-1;Martín Álvarez;extCUW;extCUW;Extern · Curaçao;;True;3;218.0;2000.0;1;3
+4;17;vrij;p1ijq0xg-6;Tomás Rocha;c178;c178;Brest;False;True;15;6593.0;69000.0;5;1
+4;0;vrij;p1itpmmf-7;Klaus Gjasula;extKOR;extKOR;Extern · Zuid-Korea;;True;0;5211.0;49000.0;7;3
+3;89;voorcontract;p1ivqoxm-3;Aitor Rubio;c140;c140;Napoli;False;True;;62952.0;700000.0;7;2
+4;19;vrij;p1j2ire1-23;Kobe Lemaire;c7;c80;Wolfsburg;False;True;17;4838.0;71000.0;2;2
+4;19;vrij;p1j2ire1-23;Kobe Lemaire;c7;c7;sc Heerenveen;False;True;18;6210.0;87000.0;6;2
+4;2;vrij;p1j3p8be-4;Medon Dervishi;extGRE;extGRE;Extern · Griekenland;;True;0;9522.0;78000.0;6;1
+4;2;vrij;p1j3p8be-4;Medon Dervishi;extGRE;extPOL;Extern · Polen;;True;0;8187.0;51000.0;3;1
+4;54;vrij;p1j8suf1-6;João Soares;c99;c99;Fortuna Düsseldorf;True;True;52;583.0;6000.0;2;3
+3;152;voorcontract;p1jd986-0;Nuno Pinto;c234;c234;Knokke;True;True;;931.0;14000.0;4;3
+4;30;vrij;p1jdou0d-5;Ermir Cikalleshi;c224;c224;RWDM;False;True;28;5750.0;89000.0;6;1
+4;53;vrij;p1je0wyb-5;Danilo Pereira;c26;c26;Vitesse;True;True;52;1383.0;19000.0;5;1
+4;120;vrij;p1je7fq7-8;Jan Wojciechowski;c26;c227;Lierse;True;True;118;2432.0;15000.0;6;1
+4;120;vrij;p1je7fq7-8;Jan Wojciechowski;c26;c26;Vitesse;True;True;119;2883.0;28000.0;5;1
+3;130;voorcontract;p1jmhyrz-25;Martin Brkić;c45;c45;Everton;False;True;;9020.0;26000.0;4;2
+3;165;voorcontract;p1jy04c9-7;João Marques;c270;c203;Caen;True;True;;1572.0;13000.0;5;2
+3;165;voorcontract;p1jy04c9-7;João Marques;c270;c270;Amarante;True;True;;1594.0;16000.0;6;3
+4;8;vrij;p1k22bc9-0;Sander Hansen;c66;c66;Oxford United;False;True;6;2500.0;35000.0;6;3
+4;24;vrij;p1k6tfc0-3;Tino Smith;c117;c23;Roda JC Kerkrade;True;True;22;2460.0;23000.0;5;1
+4;24;vrij;p1k6tfc0-3;Tino Smith;c117;c117;Girona;False;True;24;2426.0;14000.0;2;1
+3;124;voorcontract;p1k7zq18-0;Diego Moura;c262;c262;Felgueiras;True;True;;2217.0;45000.0;6;3
+3;90;voorcontract;p1k868t4-5;Jusuf Salihović;c113;c113;Alavés;False;True;;24222.0;381000.0;7;2
+3;90;voorcontract;p1k868t4-5;Jusuf Salihović;c113;extAUS;Extern · Australië;;True;;23590.0;307000.0;6;2
+3;90;voorcontract;p1k868t4-5;Jusuf Salihović;c113;extAUT;Extern · Oostenrijk;;True;;21698.0;324000.0;7;3
+3;90;voorcontract;p1k868t4-5;Jusuf Salihović;c113;extGRE;Extern · Griekenland;;True;;24218.0;441000.0;7;3
+3;90;voorcontract;p1k868t4-5;Jusuf Salihović;c113;extPOR;Extern · Portugal;;True;;21593.0;279000.0;6;2
+3;90;voorcontract;p1k868t4-5;Jusuf Salihović;c113;extROU;Extern · Roemenië;;True;;24359.0;449000.0;7;3
+3;90;voorcontract;p1k868t4-5;Jusuf Salihović;c113;extSWE;Extern · Zweden;;True;;24947.0;338000.0;2;2
+3;90;voorcontract;p1k868t4-5;Jusuf Salihović;c113;c52;Sunderland;False;True;;23555.0;334000.0;7;2
+3;90;voorcontract;p1k868t4-5;Jusuf Salihović;c113;c238;Benfica;False;True;;23040.0;298000.0;4;2
+3;86;voorcontract;p1karjsi-6;David Medina;c67;c67;Plymouth Argyle;False;True;;2528.0;16000.0;6;2
+4;30;vrij;p1kcyzw9-4;Jalen Thompson;c94;c94;Holstein Kiel;False;True;30;1818.0;1000.0;2;1
+3;104;voorcontract;p1kggruw-28;Mislav Lučić;extGRE;extENG;Extern · Engeland;;True;;15969.0;95000.0;7;2
+3;104;voorcontract;p1kggruw-28;Mislav Lučić;extGRE;extAUS;Extern · Australië;;True;;15123.0;101000.0;4;2
+3;104;voorcontract;p1kggruw-28;Mislav Lučić;extGRE;extGRE;Extern · Griekenland;;True;;17955.0;176000.0;7;2
+4;32;vrij;p1kmy4h1-8;Patrick Lynch;c100;c100;Greuther Fürth;False;True;32;2714.0;34000.0;6;2
+4;26;vrij;p1kvq1da-1;Fisayo Ofori;c12;c12;PEC Zwolle;False;True;24;846.0;1000.0;0;3
+4;42;vrij;p1kw2axb-2;Rodrigo Jiménez;c84;c84;Hertha BSC;False;True;40;1023.0;1000.0;0;3
+4;22;vrij;p1kwy7a7-2;Orlando Carrasquilla;c207;c207;Genk;False;True;20;645.0;1000.0;0;3
+3;170;voorcontract;p1l6jvyl-8;Mattia Fabbri;c159;c159;Pisa;False;True;;8140.0;133000.0;6;2
+4;15;vrij;p1l6xsz6-1;Adalberto Andrade;c236;c236;Oostende;True;True;14;511.0;4000.0;6;1
+4;39;vrij;p1leq8c2-0;Brenden Freeman;c40;c40;Tottenham;False;True;39;1055.0;12000.0;0;4
+4;10;vrij;p1lg1pzi-2;Wout Coppens;c169;c169;Brescia;True;True;9;948.0;1000.0;5;3
+3;115;voorcontract;p1ljrcjz-9;Salem Al-Ghannam;extMLI;extMLI;Extern · Mali;;True;;4895.0;55000.0;6;2
+4;82;vrij;p1lougv0-9;Craig Thompson;c169;c169;Brescia;True;True;80;1568.0;9000.0;6;1
+3;148;voorcontract;p1lp5ctn-6;Jamal Fuchs;extKOR;extKOR;Extern · Zuid-Korea;;True;;1679.0;6000.0;4;2
+3;119;voorcontract;p1lte8po-1;Ross Fraser;c97;c64;Derby County;False;True;;4969.0;65000.0;6;2
+3;119;voorcontract;p1lte8po-1;Ross Fraser;c97;c97;Arminia Bielefeld;False;True;;5685.0;63000.0;4;2
+4;7;vrij;p1lur1hu-5;Gustavo Ramos;c66;c66;Oxford United;False;True;7;1972.0;29000.0;6;3
+3;97;voorcontract;p1m0icul-4;Josh Wright;extNED;extNED;Extern · Nederland;;True;;33388.0;508000.0;7;2
+3;88;voorcontract;p1m8x5w7-5;César Gómez;extNED;extNED;Extern · Nederland;;True;;61052.0;815000.0;7;1
+3;98;voorcontract;p1ma40r2-7;Rayan Gauthier;c253;c253;Académico Viseu;False;True;;5119.0;65000.0;6;2
+3;101;voorcontract;p1mc9ib7-7;Josué Bellegarde;c81;c81;Union Berlin;False;True;;5365.0;43000.0;3;1
+3;86;voorcontract;p1mk3mg1-6;Tochukwu Kyereh;c11;c11;Fortuna Sittard;False;True;;2396.0;8000.0;5;3
+4;87;vrij;p1mke0vq-5;Thomas Hendriks;c216;c216;Zulte Waregem;False;True;86;1107.0;18000.0;2;3
+4;9;vrij;p1mm9406-4;Luis Lampe;c264;c264;Portimonense;True;True;8;1922.0;13000.0;7;1
+3;103;voorcontract;p1mnd1sl-2;Alex Asante;c118;c118;Levante;False;True;;7994.0;40000.0;6;1
+4;36;vrij;p1mu3850-1;Chukwuemeka Frimpong;c183;c183;Auxerre;False;True;35;2504.0;40000.0;3;3
+3;115;voorcontract;p1muuy0t-0;Finn Brennan;extCPV;extCPV;Extern · Kaapverdië;;True;;5267.0;1000.0;7;1
+3;91;voorcontract;p1muz7co-4;Saud Lima;extKOS;c126;Granada;False;True;;5556.0;58000.0;6;3
+3;91;voorcontract;p1muz7co-4;Saud Lima;extKOS;extKOS;Extern · Kosovo;;True;;6384.0;56000.0;6;2
+3;91;voorcontract;p1muz7co-4;Saud Lima;extKOS;extNIR;Extern · Noord-Ierland;;True;;6064.0;66000.0;7;2
+4;86;vrij;p1n7oypt-7;Harry Fletcher;c216;c216;Zulte Waregem;False;True;84;666.0;9000.0;2;2
+4;85;vrij;p1ne2fiy-3;Thomas Asamoah;c269;c269;Oliveirense;True;True;83;373.0;2000.0;2;3
+4;45;vrij;p1nf45bd-1;Marcos Guerrero;extQAT;extQAT;Extern · Qatar;;True;43;1284.0;16000.0;5;4
+4;2;vrij;p1nfh8te-3;Malick Schröder;c54;c54;Southampton;False;True;0;17457.0;320000.0;7;4
+4;21;vrij;p1nou87x-8;Alberto Córdoba;c207;c207;Genk;False;True;19;691.0;2000.0;2;2
+3;87;voorcontract;p1nw3xhg-7;Bryan Montaño;extMEX;c77;Mainz 05;False;True;;21762.0;166000.0;6;1
+3;87;voorcontract;p1nw3xhg-7;Bryan Montaño;extMEX;extMEX;Extern · Mexico;;True;;22159.0;155000.0;7;1
+3;87;voorcontract;p1nw3xhg-7;Bryan Montaño;extMEX;c147;Genoa;False;True;;24397.0;261000.0;7;1
+3;88;voorcontract;p1nxrxp6-7;Alejandro Prieto;c10;c186;Troyes;False;True;;5959.0;57000.0;6;2
+3;88;voorcontract;p1nxrxp6-7;Alejandro Prieto;c10;c10;FC Groningen;False;True;;6900.0;60000.0;6;3
+4;54;vrij;p1o10os8-3;Juan Pablo Herrera;c222;c222;Lommel;True;True;52;1522.0;22000.0;5;3
+4;0;vrij;p1o8x7tj-1;Mohammed Ramadan;extSWE;extSWE;Extern · Zweden;;True;0;4109.0;29000.0;4;1
+3;111;voorcontract;p1obanyf-8;Fraser Morrison;c127;c127;Málaga;False;True;;2730.0;16000.0;3;2
+3;96;voorcontract;p1og34ve-5;Andrés Paniagua;c121;c121;Almería;False;True;;11326.0;106000.0;6;2
+4;25;vrij;p1ogqhsq-3;Daniel Bradley;c117;c117;Girona;False;True;23;1608.0;20000.0;2;3
+3;87;voorcontract;p1p3bsam-5;Oston Ashurmatov;c97;c97;Arminia Bielefeld;False;True;;7410.0;71000.0;6;2
+3;87;voorcontract;p1p3bsam-5;Oston Ashurmatov;c97;c10;FC Groningen;False;True;;6558.0;69000.0;6;3
+4;53;vrij;p1p4df9d-0;Enzo Leroy;c267;c267;Belenenses;True;True;52;638.0;1000.0;0;3
+4;7;vrij;p1pe1ob7-3;Matteo Rinaldi;c140;c140;Napoli;False;True;6;34860.0;54000.0;5;2
+3;91;voorcontract;p1piosh0-7;Clément Blanc;extARG;extARG;Extern · Argentinië;;True;;64485.0;933000.0;7;2
+3;125;voorcontract;p1pp82vh-8;Kerem Yıldız;extCHN;extCHN;Extern · China;;True;;991.0;2000.0;7;2
+4;2;vrij;p1pr7elb-9;Luuk de Haan;extROU;extROU;Extern · Roemenië;;True;0;7879.0;21000.0;6;1
+3;101;voorcontract;p1pt1p57-5;Diego;extCAN;extCAN;Extern · Canada;;True;;13979.0;175000.0;7;2
+3;89;voorcontract;p1q2nzuy-5;Idrissa Mbaye;extALB;extALB;Extern · Albanië;;True;;66762.0;948000.0;7;1
+4;9;vrij;p1q7s5tn-0;Rodrigo Correa;c229;c229;Lokeren;True;True;8;1882.0;2000.0;6;3
+3;93;voorcontract;p1q80he4-6;Stefano Ferraro;c152;c79;Augsburg;False;True;;11597.0;81000.0;7;3
+3;93;voorcontract;p1q80he4-6;Stefano Ferraro;c152;extGRE;Extern · Griekenland;;True;;10618.0;60000.0;7;3
+3;93;voorcontract;p1q80he4-6;Stefano Ferraro;c152;c152;Sassuolo;False;True;;11640.0;50000.0;6;3
+4;60;vrij;p1qb38jf-0;Rodrigo Molina;c25;c25;FC Emmen;True;True;58;1207.0;11000.0;6;2
+4;3;vrij;p1qh9srh-0;Eldor Khamrobekov;c26;c26;Vitesse;True;True;3;1049.0;9000.0;6;1
+4;22;vrij;p1qhraam-7;Nabil Alaoui;c252;c10;FC Groningen;False;True;20;3418.0;36000.0;2;2
+4;22;vrij;p1qhraam-7;Nabil Alaoui;c252;c252;Tondela;False;True;21;4797.0;40000.0;5;1
+3;91;voorcontract;p1qi0333-7;Savinho;c125;c110;Celta Vigo;False;True;;10815.0;103000.0;5;2
+3;91;voorcontract;p1qi0333-7;Savinho;c125;c125;Real Oviedo;False;True;;13018.0;163000.0;7;2
+4;66;vrij;p1ql4tgs-3;Teun Koster;c133;c133;Mirandés;False;True;64;4782.0;70000.0;6;3
+4;56;vrij;p1qmecga-3;Kai Hartmann;c219;c219;Beerschot;False;True;54;1287.0;15000.0;0;4
+3;86;voorcontract;p1qv5td7-5;Ibrahim Legrand;extSUI;extSUI;Extern · Zwitserland;;True;;10133.0;67000.0;6;2
+4;2;vrij;p1qzo6ot-2;Kenny Mendes;c189;c189;Montpellier;False;True;0;5949.0;6000.0;6;3
+3;166;voorcontract;p1qzroie-2;Raphaël Gauthier;c225;c225;Patro Eisden;True;True;;1072.0;14000.0;5;3
+3;115;voorcontract;p1r55f26-6;Christoph Gruber;extIRL;c76;Werder Bremen;False;True;;9702.0;22000.0;5;1
+3;115;voorcontract;p1r55f26-6;Christoph Gruber;extIRL;extIRL;Extern · Ierland;;True;;10224.0;22000.0;6;1
+3;151;voorcontract;p1r9dw17-10;Leandro González;extTUN;extTUN;Extern · Tunesië;;True;;10663.0;139000.0;7;1
+4;69;vrij;p1re4i9r-2;David Pérez;c172;c172;Monaco;False;True;68;2691.0;26000.0;2;1
+4;20;vrij;p1rga23q-1;Charlie Hughes;c198;c198;Clermont;False;True;20;1084.0;2000.0;1;3
+3;132;voorcontract;p1rls4vz-8;Louis François;c130;c130;Valladolid;False;True;;6907.0;97000.0;6;3
+3;106;voorcontract;p1rrh8ab-5;João Teixeira;c186;c186;Troyes;False;True;;3967.0;28000.0;4;2
+3;119;voorcontract;p1rrsymj-0;Marcos Delgado;c64;c64;Derby County;False;True;;4304.0;41000.0;6;2
+4;0;vrij;p1rvgh7m-24;Ermedin Dedić;extJAM;extJAM;Extern · Jamaica;;True;0;6678.0;1000.0;2;1
+4;2;vrij;p1rvparh-2;Adam Bounou;c150;c41;Newcastle United;False;True;0;4341.0;37000.0;2;1
+4;2;vrij;p1rvparh-2;Adam Bounou;c150;extSUI;Extern · Zwitserland;;True;0;4742.0;37000.0;2;1
+4;2;vrij;p1rvparh-2;Adam Bounou;c150;c150;Frosinone;False;True;0;5081.0;44000.0;2;1
+4;92;vrij;p1s3mfsb-21;Ardian Krasniqi;c12;c12;PEC Zwolle;False;True;91;4997.0;80000.0;5;3
+3;106;voorcontract;p1s93tu2-2;Nathan David;c112;c112;Sevilla;False;True;;16531.0;187000.0;5;1
+4;55;vrij;p1sdm1ha-22;Elseid Hadergjonaj;c267;c267;Belenenses;True;True;53;2839.0;33000.0;6;1
+4;23;vrij;p1somjfy-2;Fermín Santos;c10;c154;Venezia;False;True;21;8760.0;111000.0;5;3
+4;23;vrij;p1somjfy-2;Fermín Santos;c10;c125;Real Oviedo;False;True;21;10554.0;147000.0;5;4
+4;23;vrij;p1somjfy-2;Fermín Santos;c10;c10;FC Groningen;False;True;23;9849.0;151000.0;6;4
+4;23;vrij;p1somjfy-2;Fermín Santos;c10;c84;Hertha BSC;False;True;23;10475.0;9000.0;5;3
+4;6;vrij;p1soq80l-2;Mikel Serrano;c139;c139;Juventus;False;True;4;18743.0;315000.0;6;4
+3;106;voorcontract;p1t7kuk7-25;Arber Muslija;c243;c243;Vitória SC;False;True;;11264.0;161000.0;6;2
+4;37;vrij;p1tacls4-6;Medon Krasniqi;c238;c238;Benfica;False;True;36;520.0;0.0;2;1
+4;30;vrij;p1twco19-0;Mason Lloyd;c105;c105;Real Betis;False;True;28;2427.0;4000.0;0;3
+3;95;voorcontract;p1u26vdo-0;Benedikt Müller;extPOR;extPOR;Extern · Portugal;;True;;13118.0;87000.0;6;3
+4;69;vrij;p1u3xsz-9;João Matos;c189;c189;Montpellier;False;True;68;8921.0;114000.0;6;1
+3;107;voorcontract;p1uiv65q-1;Anthony Romo;c38;extCAN;Extern · Canada;;True;;14693.0;114000.0;7;1
+3;107;voorcontract;p1uiv65q-1;Anthony Romo;c38;c38;Aston Villa;False;True;;13549.0;105000.0;5;1
+4;20;vrij;p1v3cglz-9;Chris Carter;c135;c135;Zaragoza;True;True;19;1381.0;15000.0;6;1
+4;44;vrij;p1vpet8g-2;Sebastian Hofmann;c249;c249;Estoril;False;True;42;4044.0;45000.0;5;1
+3;99;voorcontract;p1vsq19n-5;Théo Traoré;extPAR;extPAR;Extern · Paraguay;;True;;10307.0;149000.0;7;3
+3;89;voorcontract;p1vvqug9-4;Olivier Kakuta;extCHI;extCHI;Extern · Chili;;True;;29625.0;242000.0;7;3
+4;17;vrij;p1vvrbnf-0;Faisal Ali;c56;c56;Middlesbrough;False;True;15;13657.0;13000.0;5;2
+4;55;vrij;p1vxfz2l-5;Kai Lange;c99;c99;Fortuna Düsseldorf;True;True;53;742.0;8000.0;2;3
+3;100;voorcontract;p1w6vrz2-1;Jonas Johansen;c149;c149;Cagliari;False;True;;14129.0;56000.0;7;3
+4;62;vrij;p1was9by-2;Lasha Davitashvili;extNOR;extNOR;Extern · Noorwegen;;True;61;1892.0;4000.0;2;3
+3;90;voorcontract;p1whay2w-7;Maximilian Fischer;c259;c259;Penafiel;False;True;;3006.0;24000.0;6;2
+4;3;vrij;p1wphl11-8;Jannik Graf;c60;c60;Stoke City;False;True;3;1481.0;20000.0;2;2
+3;109;voorcontract;p1wquzd0-7;Morgan King;extISL;extFIJ;Extern · Fiji;;True;;1959.0;0.0;7;1
+3;109;voorcontract;p1wquzd0-7;Morgan King;extISL;extISL;Extern · IJsland;;True;;1796.0;0.0;7;1
+4;23;vrij;p1wr7uu6-4;Jamie Smith;c207;c207;Genk;False;True;21;507.0;4000.0;2;2
+3;132;voorcontract;p1wsdldy-8;Pedro Iglesias;c101;c101;Preußen Münster;False;True;;3694.0;21000.0;6;3
+4;42;vrij;p1wufpqr-2;Mamadou Diatta;c115;c115;Espanyol;False;True;40;3021.0;12000.0;2;1
+4;0;vrij;p1wvo4ek-13;Amadou Masuaku;extGRE;extGRE;Extern · Griekenland;;True;0;7031.0;94000.0;5;2
+4;0;vrij;p1wvo4ek-13;Amadou Masuaku;extGRE;c86;Elversberg;False;True;0;6703.0;102000.0;6;2
+4;84;vrij;p1wylflf-3;Tygo van Beek;c89;c89;St. Pauli;False;True;84;1442.0;14000.0;2;2
+4;0;vrij;p1x5d7v-1;Kai Weber;c199;c199;Grenoble;True;True;0;1039.0;0.0;5;1
+4;97;vrij;p1x91dsy-4;Volodymyr Kovalchuk;c37;c37;Chelsea;False;True;96;1111.0;2000.0;0;3
+3;86;voorcontract;p1xeir9j-1;Anass Cherif;c44;c44;Brentford;False;True;;37135.0;300000.0;7;2
+3;123;voorcontract;p1xfnbsi-11;Jules André;extCIV;c45;Everton;False;True;;7521.0;27000.0;2;2
+3;123;voorcontract;p1xfnbsi-11;Jules André;extCIV;extCIV;Extern · Ivoorkust;;True;;8600.0;34000.0;7;3
+4;2;vrij;p1xl6nx3-3;Renato Alves;extNCL;extNCL;Extern · Nieuw-Caledonië;;True;0;972.0;6000.0;6;3
+4;2;vrij;p1xl6nx3-3;Renato Alves;extNCL;c228;Francs Borains;True;True;0;1008.0;7000.0;7;2
+4;2;vrij;p1xl9cus-3;Logan Pina;c224;c224;RWDM;False;True;0;5711.0;61000.0;7;1
+3;116;voorcontract;p1xsk8oc-6;Mohamed Benlamri;c25;c25;FC Emmen;True;True;;1122.0;13000.0;5;3
+3;95;voorcontract;p1xt8lhj-5;Raphaël David;extCZE;extCZE;Extern · Tsjechië;;True;;4597.0;20000.0;6;3
+3;93;voorcontract;p1xz4kz1-10;Filip Lundberg;extJAM;extJAM;Extern · Jamaica;;True;;2733.0;12000.0;2;3
+4;0;vrij;p1y7vuww-7;Kyle Bouchard;c41;c41;Newcastle United;False;True;0;4134.0;56000.0;2;2
+4;2;vrij;p1ygdu5n-15;Jakub Němec;extKSA;extIRN;Extern · Iran;;True;0;11038.0;102000.0;5;1
+4;2;vrij;p1ygdu5n-15;Jakub Němec;extKSA;extJOR;Extern · Jordanië;;True;0;11708.0;109000.0;7;1
+4;2;vrij;p1ygdu5n-15;Jakub Němec;extKSA;extKSA;Extern · Saoedi-Arabië;;True;2;12168.0;124000.0;7;1
+4;2;vrij;p1ygdu5n-15;Jakub Němec;extKSA;c87;Schalke 04;False;True;2;12476.0;146000.0;6;1
+4;43;vrij;p1yh53u8-5;Moritz Graf;c83;c83;Hamburger SV;False;True;41;1333.0;1000.0;2;1
+3;86;voorcontract;p1yhvglv-6;Jere Mäkelä;extMEX;extMEX;Extern · Mexico;;True;;50244.0;422000.0;7;2
+3;93;voorcontract;p1yi2etj-2;Riechedly Rosaria;c193;c193;Dunkerque;False;True;;930.0;10000.0;2;1
+4;0;vrij;p1yqu6ul-4;Cody Rodriguez;c136;c136;Inter;False;True;0;50738.0;498000.0;6;1
+3;90;voorcontract;p1yrqa4y-0;Nathan Rousseau;c251;c190;Metz;False;True;;7568.0;117000.0;6;3
+3;90;voorcontract;p1yrqa4y-0;Nathan Rousseau;c251;c251;Nacional;False;True;;8260.0;163000.0;7;4
+3;90;voorcontract;p1yrqa4y-0;Nathan Rousseau;c251;c223;Dender;False;True;;7669.0;166000.0;6;3
+3;86;voorcontract;p1yrzd21-3;Andrea Lombardi;c215;c215;Cercle Brugge;False;True;;7540.0;87000.0;6;3
+4;24;vrij;p1yt98n2-2;Antoine Diallo;c117;c117;Girona;False;True;22;2799.0;38000.0;0;4
+4;43;vrij;p1yxglh2-14;David Mlakar;c5;c5;N.E.C.;False;True;41;3014.0;13000.0;2;1
+4;21;vrij;p272ubh-1;Sebastian Graf;c231;c231;Seraing;True;True;19;419.0;6000.0;5;3
+3;134;voorcontract;p27bmdk-5;Roland Farkas;extGER;extGER;Extern · Duitsland;;True;;9121.0;86000.0;3;2
+4;83;vrij;p2r46as-4;Nélson;c14;c14;Excelsior;True;True;83;1034.0;7000.0;2;2
+4;21;vrij;p388kng-7;Luca Serra;c10;c10;FC Groningen;False;True;19;7007.0;70000.0;6;1
+4;0;vrij;p3f2v8e-9;Miha Kovačič;c41;c41;Newcastle United;False;True;0;12372.0;76000.0;2;1
+4;9;vrij;p3u4smq-8;Rhys Smith;extFIJ;extFIJ;Extern · Fiji;;True;7;4151.0;44000.0;7;1
+3;89;voorcontract;p420rcr-1;Rodrigo Martins;extDEN;c102;FC Barcelona;False;True;;26249.0;3000.0;2;1
+3;89;voorcontract;p420rcr-1;Rodrigo Martins;extDEN;extBEL;Extern · België;;True;;35837.0;116000.0;7;1
+3;89;voorcontract;p420rcr-1;Rodrigo Martins;extDEN;extCOD;Extern · DR Congo;;True;;31378.0;65000.0;7;1
+3;89;voorcontract;p420rcr-1;Rodrigo Martins;extDEN;extDEN;Extern · Denemarken;;True;;39172.0;79000.0;7;1
+3;89;voorcontract;p420rcr-1;Rodrigo Martins;extDEN;extENG;Extern · Engeland;;True;;33428.0;86000.0;7;1
+3;89;voorcontract;p420rcr-1;Rodrigo Martins;extDEN;extURU;Extern · Uruguay;;True;;33336.0;64000.0;7;1
+3;104;voorcontract;p4rxmnx-1;Tom Murray;extPAR;extPAR;Extern · Paraguay;;True;;7323.0;83000.0;6;2
+4;97;vrij;p4tipdr-5;Serge Sacko;c37;c37;Chelsea;False;True;97;1349.0;5000.0;2;1
+3;90;voorcontract;p4zqn6g-6;Connor Davies;extRSA;c56;Middlesbrough;False;True;;6916.0;91000.0;5;2
+3;90;voorcontract;p4zqn6g-6;Connor Davies;extRSA;extRSA;Extern · Zuid-Afrika;;True;;7371.0;96000.0;7;3
+4;87;vrij;p51jtqm-1;Savinho Teixeira;c216;c216;Zulte Waregem;False;True;85;897.0;3000.0;2;2
+3;120;voorcontract;p55z64n-5;Nicolai Nielsen;extUSA;extUSA;Extern · Verenigde Staten;;True;;2288.0;6000.0;5;2
+3;101;voorcontract;p5bjffl-0;Rafael Nascimento;c153;c153;Lecce;False;True;;5146.0;53000.0;6;3
+3;133;voorcontract;p5u5o8f-9;Yevhen Marchenko;extEGY;extEGY;Extern · Egypte;;True;;6325.0;53000.0;7;2
+3;148;voorcontract;p5xnrq7-2;Philipp Gruber;c155;c155;Monza;False;True;;9788.0;98000.0;7;1
+3;148;voorcontract;p5xnrq7-2;Philipp Gruber;c155;extJOR;Extern · Jordanië;;True;;9427.0;80000.0;6;1
+3;104;voorcontract;p63z2in-4;Hossam Ashraf;c176;c176;Rennes;False;True;;13731.0;137000.0;6;2
+3;166;voorcontract;p69dyc-4;Brahim Zerrouki;c120;c120;Getafe;False;True;;1237.0;5000.0;2;2
+4;3;vrij;p6x2dez-4;Ismaïla Keïta;c269;c269;Oliveirense;True;True;1;221.0;1000.0;6;2
+3;101;voorcontract;p75sr2r-8;Koen de Groot;c223;c223;Dender;False;True;;3894.0;46000.0;6;2
+3;101;voorcontract;p75sr2r-8;Koen de Groot;c223;c11;Fortuna Sittard;False;True;;3463.0;42000.0;5;3
+4;8;vrij;p7ab6rg-3;Clément François;c169;c169;Brescia;True;True;8;1671.0;14000.0;7;1
+3;108;voorcontract;p7bn3mh-6;Federico Giordano;c158;c158;Verona;False;True;;6264.0;81000.0;6;2
+4;2;vrij;p7h1ksx-6;Lander Laurent;c31;c31;FC Eindhoven;True;True;0;59.0;0.0;2;1
+4;2;vrij;p7mzu7z-12;Sultan Khoukhi;c41;c41;Newcastle United;False;True;0;6820.0;67000.0;2;1
+4;2;vrij;p7mzu7z-12;Sultan Khoukhi;c41;extROU;Extern · Roemenië;;False;;7847.0;83000.0;6;2
+4;18;vrij;p7obhze-3;Malo Faure;c264;c264;Portimonense;True;True;17;1590.0;2000.0;6;3
+3;95;voorcontract;p7wzfwy-11;Illia Levchenko;extIRL;extIRL;Extern · Ierland;;True;;4612.0;26000.0;6;2
+3;93;voorcontract;p822hs7-1;Mykhailo Savchenko;extJOR;extJOR;Extern · Jordanië;;True;;5328.0;33000.0;5;1
+3;92;voorcontract;p84xuj2-13;Jordy Angulo;extCHI;extSVN;Extern · Slovenië;;True;;23183.0;254000.0;7;1
+3;92;voorcontract;p84xuj2-13;Jordy Angulo;extCHI;extAUS;Extern · Australië;;True;;20301.0;208000.0;6;2
+3;92;voorcontract;p84xuj2-13;Jordy Angulo;extCHI;extCHI;Extern · Chili;;True;;22910.0;260000.0;7;2
+3;92;voorcontract;p84xuj2-13;Jordy Angulo;extCHI;extCOD;Extern · DR Congo;;True;;20558.0;210000.0;6;2
+4;83;vrij;p86q56i-0;Takumi Yamamoto;c18;c18;Telstar;True;True;81;170.0;2000.0;0;4
+4;25;vrij;p88wh3k-3;Lennart Koch;c73;c73;Freiburg;False;True;23;2907.0;11000.0;0;4
+3;94;voorcontract;p8ci22o-6;Jóhann Traustason;c123;extCOD;Extern · DR Congo;;True;;12612.0;77000.0;5;2
+3;94;voorcontract;p8ci22o-6;Jóhann Traustason;c123;extTUN;Extern · Tunesië;;True;;13038.0;104000.0;7;2
+3;94;voorcontract;p8ci22o-6;Jóhann Traustason;c123;c119;Elche;False;True;;13559.0;104000.0;6;2
+3;94;voorcontract;p8ci22o-6;Jóhann Traustason;c123;c123;Las Palmas;False;True;;16556.0;104000.0;7;2
+3;94;voorcontract;p8ci22o-6;Jóhann Traustason;c123;c10;FC Groningen;False;True;;13460.0;137000.0;6;3
+4;3;vrij;p8gr6c9-17;Idrissa Nkoudou;extSVK;extSVK;Extern · Slowakije;;True;3;10031.0;128000.0;7;1
+3;120;voorcontract;p8ilsjn-3;Takumi Takahashi;c20;c20;Almere City;True;True;;1747.0;15000.0;5;2
+4;4;vrij;p8kzzkt-2;Moses Ogunleye;c33;c33;Helmond Sport;True;True;2;223.0;2000.0;5;2
+3;167;voorcontract;p8nxzmk-4;Nicolas Sacko;c191;c191;Annecy;False;True;;5264.0;50000.0;6;1
+3;167;voorcontract;p8nxzmk-4;Nicolas Sacko;c191;c120;Getafe;False;;;4051.0;38000.0;2;3
+3;111;voorcontract;p8s3p8c-0;Alex Naivalu;c215;c215;Cercle Brugge;False;True;;8582.0;135000.0;6;3
+4;5;vrij;p8tm124-3;Christ Haïdara;c92;c78;Borussia Mönchengladbach;False;True;3;1294.0;8000.0;2;3
+4;5;vrij;p8tm124-3;Christ Haïdara;c92;c92;Bochum;False;True;5;1450.0;9000.0;2;2
+4;15;vrij;p8uuzac-0;Tevita Dau;c9;c9;Sparta Rotterdam;False;True;14;880.0;2000.0;0;3
+3;169;voorcontract;p8v5rk9-7;Bruno Martins;c176;c176;Rennes;False;True;;3712.0;45000.0;2;1
+4;31;vrij;p93ceie-6;Tobias Lehmann;c95;c95;Magdeburg;False;True;30;3745.0;31000.0;6;3
+3;166;voorcontract;p9x05cn-10;Nawaf Al-Ghassani;c246;c246;Moreirense;True;True;;383.0;1000.0;5;2
+4;2;vrij;pa5nm4t-14;Sofiane Aouar;extJOR;c41;Newcastle United;False;True;0;7331.0;56000.0;2;1
+4;2;vrij;pa5nm4t-14;Sofiane Aouar;extJOR;extJOR;Extern · Jordanië;;True;0;8031.0;62000.0;6;1
+3;92;voorcontract;pag5smc-2;Andrea Romano;c90;c130;Valladolid;False;True;;4928.0;36000.0;6;3
+3;92;voorcontract;pag5smc-2;Andrea Romano;c90;c90;Hannover 96;False;True;;5794.0;40000.0;5;3
+4;157;vrij;pao72m0-4;Renan Vieira;extJAM;extJAM;Extern · Jamaica;;True;155;1605.0;8000.0;2;1
+4;4;vrij;pb78m4k-4;Raphaël Morin;c160;c160;Modena;False;True;3;642.0;1000.0;0;3
+4;9;vrij;pb7kh64-0;Moussa Koné;c100;c100;Greuther Fürth;False;True;8;1199.0;14000.0;3;4
+4;20;vrij;pb869zy-6;Daniele Marini;c246;c246;Moreirense;True;True;19;1345.0;10000.0;5;1
+3;94;voorcontract;pb8n79z-19;Franck Essomba;extMLI;extMLI;Extern · Mali;;True;;13746.0;189000.0;7;1
+3;86;voorcontract;pbd26t0-8;Liam Byrne;c266;c266;Feirense;False;True;;6007.0;66000.0;7;3
+4;59;vrij;pbgoo4r-0;Archie Stevens;c248;c248;Rio Ave;False;True;57;1925.0;22000.0;0;3
+4;3;vrij;pbifnja-16;Ciaron Ballard;c133;c133;Mirandés;False;True;2;910.0;7000.0;2;3
+3;147;voorcontract;pbr9nvj-5;Amadou Bakambu;c254;c254;Marítimo;False;True;;1530.0;6000.0;2;1
+3;110;voorcontract;pbsf989-17;Daniel Toal;c209;c209;Charleroi;False;True;;6185.0;19000.0;6;3
+3;110;voorcontract;pbsf989-17;Daniel Toal;c209;c86;Elversberg;False;True;;4761.0;13000.0;5;2
+3;110;voorcontract;pbsf989-17;Daniel Toal;c209;c127;Málaga;False;True;;5830.0;25000.0;7;2
+3;109;voorcontract;pc0wdjs-3;Lorenzo De Luca;c87;c87;Schalke 04;False;True;;3675.0;52000.0;0;3
+4;17;vrij;pc12m8c-2;Moritz Hofmann;c201;c201;Amiens;True;True;16;1155.0;1000.0;0;4
+4;5;vrij;pc6884g-1;Duarte Rocha;c117;c117;Girona;False;True;4;7347.0;78000.0;1;4
+3;166;voorcontract;pc6fant-8;Niklas Wolf;c210;c210;Sint-Truiden;False;True;;4518.0;24000.0;4;3
+3;91;voorcontract;pc9v906-17;Matěj Černý;c242;c242;Famalicão;False;True;;9000.0;69000.0;6;3
+4;1;vrij;pcb2yw0-14;Levente Horváth;c242;c242;Famalicão;False;True;0;7746.0;46000.0;4;2
+4;1;vrij;pcb2yw0-14;Levente Horváth;c242;extGRE;Extern · Griekenland;;True;0;6955.0;48000.0;5;2
+4;1;vrij;pcb2yw0-14;Levente Horváth;c242;extPOL;Extern · Polen;;True;0;5970.0;39000.0;2;1
+4;1;vrij;pcb2yw0-14;Levente Horváth;c242;extROU;Extern · Roemenië;;True;0;7574.0;49000.0;6;2
+4;20;vrij;pcc4oru-2;Giacomo Ferraro;extISL;extISL;Extern · IJsland;;True;18;2773.0;8000.0;5;1
+3;148;voorcontract;pccr6qw-8;Stefano Mariani;c148;c148;Udinese;False;True;;3386.0;18000.0;2;3
+3;91;voorcontract;pcm4agt-3;Cédric Vandenberghe;extBFA;extBFA;Extern · Burkina Faso;;True;;3557.0;9000.0;6;1
+3;146;voorcontract;pcmdrhh-3;Youssouf Camara;c203;c203;Caen;True;True;;2197.0;33000.0;7;3
+4;58;vrij;pcme2b6-12;Conor Patterson;c61;c61;Portsmouth;False;True;57;1745.0;23000.0;2;3
+4;34;vrij;pdqrx6n-7;Mihlali Nkosi;extFIN;extFIN;Extern · Finland;;True;33;2317.0;24000.0;5;2
+4;89;vrij;pe07lki-3;Bradley Legrand;c264;c264;Portimonense;True;True;87;1277.0;2000.0;6;3
+3;98;voorcontract;pe1g7mx-0;Toni Kovačić;extPOL;c204;Union SG;False;True;;19897.0;231000.0;5;4
+3;98;voorcontract;pe1g7mx-0;Toni Kovačić;extPOL;extALG;Extern · Algerije;;True;;21769.0;216000.0;2;2
+3;98;voorcontract;pe1g7mx-0;Toni Kovačić;extPOL;extARG;Extern · Argentinië;;True;;18130.0;165000.0;4;2
+3;98;voorcontract;pe1g7mx-0;Toni Kovačić;extPOL;extCAN;Extern · Canada;;True;;19439.0;191000.0;7;3
+3;98;voorcontract;pe1g7mx-0;Toni Kovačić;extPOL;extENG;Extern · Engeland;;True;;18988.0;195000.0;7;3
+3;98;voorcontract;pe1g7mx-0;Toni Kovačić;extPOL;extESP;Extern · Spanje;;True;;18979.0;187000.0;4;3
+3;98;voorcontract;pe1g7mx-0;Toni Kovačić;extPOL;extPOL;Extern · Polen;;True;;21968.0;193000.0;7;2
+3;170;voorcontract;pe4ciim-1;Gianluca Bianco;c130;c157;Cremonese;False;True;;6570.0;92000.0;5;3
+3;170;voorcontract;pe4ciim-1;Gianluca Bianco;c130;c130;Valladolid;False;True;;6792.0;85000.0;5;3
+4;6;vrij;pehp4cn-1;Wilfried Martin;extKOR;extKOR;Extern · Zuid-Korea;;True;5;5338.0;32000.0;5;4
+4;6;vrij;pehp4cn-1;Wilfried Martin;extKOR;c179;Nice;False;True;6;4715.0;7000.0;0;3
+4;1;vrij;peojgni-0;Ruben Prins;c64;c64;Derby County;False;True;0;3556.0;17000.0;6;3
+3;126;voorcontract;perkz5r-0;Kobbie Thompson;c93;extGER;Extern · Duitsland;;True;;7840.0;64000.0;3;3
+3;126;voorcontract;perkz5r-0;Kobbie Thompson;c93;c93;Darmstadt;False;True;;9362.0;121000.0;7;4
+4;9;vrij;peuwzxj-0;Owen Thomas;c68;c68;Bayern München;False;True;7;95325.0;129000.0;6;1
+3;94;voorcontract;pew88kg-8;Christian Skov;extCOD;extCOD;Extern · DR Congo;;True;;56730.0;811000.0;7;1
+3;94;voorcontract;pew88kg-8;Christian Skov;extCOD;c174;Lille;False;True;;53568.0;801000.0;7;3
+3;96;voorcontract;peyomkr-5;Martim;c235;c235;Deinze;True;True;;684.0;9000.0;6;3
+4;16;vrij;pf41a4a-0;Dirk Hoekstra;c165;c165;Spezia;False;True;16;1413.0;4000.0;5;3
+4;0;vrij;pfes2o0-9;Vedat Kola;c133;c41;Newcastle United;False;True;0;2788.0;24000.0;2;2
+4;0;vrij;pfes2o0-9;Vedat Kola;c133;c133;Mirandés;False;True;0;3685.0;30000.0;6;2
+3;101;voorcontract;pfhkb9u-11;Ahn Do-hyun;c209;c209;Charleroi;False;True;;6430.0;44000.0;6;3
+3;94;voorcontract;pfl0o4t-0;Fernando Ortiz;c105;c136;Inter;False;True;;29279.0;126000.0;5;2
+3;94;voorcontract;pfl0o4t-0;Fernando Ortiz;c105;c102;FC Barcelona;False;True;;24966.0;131000.0;2;3
+3;94;voorcontract;pfl0o4t-0;Fernando Ortiz;c105;c105;Real Betis;False;True;;29402.0;126000.0;6;2
+3;94;voorcontract;pfl0o4t-0;Fernando Ortiz;c105;c145;Fiorentina;False;True;;28638.0;232000.0;6;3
+3;90;voorcontract;pfoqks6-7;Carlos Aguirre;c167;c167;Bari;False;True;;2972.0;45000.0;6;3
+3;108;voorcontract;pfwxswn-19;Tamás Lakatos;c4;c4;FC Twente;False;True;;8083.0;50000.0;5;2
+3;116;voorcontract;pfx7uzq-7;Yan Fonseca;c165;c165;Spezia;False;True;;1489.0;19000.0;5;3
+4;0;vrij;pgcmn1m-2;Arthur Barbosa;extQAT;extQAT;Extern · Qatar;;True;0;546.0;3000.0;4;4
+4;96;vrij;phb5vgl-2;Salvatore Longo;c134;c134;Huesca;True;True;94;3246.0;25000.0;5;1
+3;101;voorcontract;phezt1r-6;Raúl Rodríguez;extAUS;extNED;Extern · Nederland;;True;;26970.0;207000.0;6;2
+3;101;voorcontract;phezt1r-6;Raúl Rodríguez;extAUS;extARG;Extern · Argentinië;;True;;24540.0;193000.0;5;2
+3;101;voorcontract;phezt1r-6;Raúl Rodríguez;extAUS;extAUS;Extern · Australië;;True;;28392.0;275000.0;6;3
+3;89;voorcontract;phozeqq-5;José Aguilar;extPOR;extSWE;Extern · Zweden;;True;;19519.0;239000.0;2;2
+3;89;voorcontract;phozeqq-5;José Aguilar;extPOR;extAUT;Extern · Oostenrijk;;True;;18633.0;263000.0;7;3
+3;89;voorcontract;phozeqq-5;José Aguilar;extPOR;extNOR;Extern · Noorwegen;;True;;18634.0;245000.0;6;3
+3;89;voorcontract;phozeqq-5;José Aguilar;extPOR;extPOR;Extern · Portugal;;True;;16786.0;212000.0;6;3
+3;89;voorcontract;phozeqq-5;José Aguilar;extPOR;extROU;Extern · Roemenië;;True;;21778.0;387000.0;7;3
+3;106;voorcontract;phqo7kw-7;Théo Lefebvre;extUKR;extUKR;Extern · Oekraïne;;True;;3185.0;2000.0;6;2
+3;96;voorcontract;phtmmxy-5;Mikel Sanz;extCRO;extCRO;Extern · Kroatië;;True;;15249.0;179000.0;7;3
+3;96;voorcontract;phtmmxy-5;Mikel Sanz;extCRO;extURU;Extern · Uruguay;;True;;12896.0;159000.0;7;3
+3;103;voorcontract;pi4ugse-1;Chukwuemeka Nnamdi;extHUN;extHUN;Extern · Hongarije;;True;;4638.0;38000.0;6;2
+3;102;voorcontract;piyt9vb-6;Matheus Teixeira;extNIR;extNIR;Extern · Noord-Ierland;;True;;4169.0;41000.0;6;3
+3;88;voorcontract;piyu157-3;Bradley Diallo;extHUN;extHUN;Extern · Hongarije;;True;;27348.0;303000.0;7;3
+3;99;voorcontract;pj2yiys-11;Joe Evans;c168;c168;Carrarese;True;True;;2252.0;15000.0;6;3
+4;67;vrij;pj3bj99-17;Dailon Monteiro;c260;c260;Chaves;True;True;66;1567.0;23000.0;5;1
+4;63;vrij;pj6zwtg-7;Leon Köhler;c14;c14;Excelsior;True;True;63;1420.0;0.0;5;1
+3;142;voorcontract;pjd15wi-5;Rafael Silva;extFIJ;extFIJ;Extern · Fiji;;True;;667.0;2000.0;5;2
+3;98;voorcontract;pjdhfy6-34;Kenny Andrade;extCAN;extCAN;Extern · Canada;;True;;5200.0;19000.0;6;2
+3;104;voorcontract;pjti9sb-11;Diego Guerrero;extALG;extALG;Extern · Algerije;;True;;28213.0;411000.0;7;2
+3;86;voorcontract;pju3it7-7;Jorge Gallego;c116;c116;Mallorca;False;True;;24077.0;255000.0;7;3
+3;94;voorcontract;pjywvg3-0;Morgan Stevens;c80;c80;Wolfsburg;False;True;;10506.0;133000.0;5;3
+3;105;voorcontract;pkgm65k-3;Tyrone Fer;extGEO;extGEO;Extern · Georgië;;True;;6159.0;1000.0;7;1
+3;89;voorcontract;pkjvpzo-12;Anthony Rincón;extMKD;extMKD;Extern · Noord-Macedonië;;True;;6551.0;87000.0;2;3
+3;95;voorcontract;pkqqb4f-5;Stefano Barbieri;c193;c193;Dunkerque;False;True;;2128.0;28000.0;4;2
+3;133;voorcontract;pku5nef-3;Sékou Batubinsika;c84;c84;Hertha BSC;False;True;;6957.0;27000.0;6;1
+4;0;vrij;pkylupn-2;Jonas Wagner;c267;c267;Belenenses;True;True;0;3112.0;2000.0;7;4
+4;3;vrij;ple5cbl-4;Charlie Cole;extKOR;c189;Montpellier;False;False;;3600.0;4000.0;6;3
+4;3;vrij;ple5cbl-4;Charlie Cole;extKOR;extKOR;Extern · Zuid-Korea;;True;2;3307.0;19000.0;4;4
+3;98;voorcontract;plminai-9;Georges Doumbia;extOMA;extOMA;Extern · Oman;;True;;4773.0;55000.0;7;1
+3;94;voorcontract;plnu7ym-3;Aaron Williams;c110;c110;Celta Vigo;False;True;;23777.0;179000.0;7;3
+3;94;voorcontract;plnu7ym-3;Aaron Williams;c110;extSWE;Extern · Zweden;;True;;23542.0;182000.0;2;2
+4;50;vrij;plsqgeu-9;Shane O'Brien;c93;c93;Darmstadt;False;True;48;4664.0;37000.0;5;1
+4;112;vrij;pm0md1t-5;Mohammed Saleh;extFIJ;extFIJ;Extern · Fiji;;True;110;2749.0;11000.0;5;1
+3;91;voorcontract;pmul64q-0;Sultan Al-Rushaidi;extISR;extISR;Extern · Israël;;True;;3486.0;18000.0;6;3
+4;2;vrij;pmv29yn-7;Lamine Mballa;extRSA;extRSA;Extern · Zuid-Afrika;;True;0;3732.0;48000.0;4;2
+4;92;vrij;pmztu53-0;Allan Correia;c135;c135;Zaragoza;True;True;90;4570.0;50000.0;6;1
+4;12;vrij;pngo2ko-3;Mathias Coppens;extCOL;extCOL;Extern · Colombia;;True;10;3747.0;42000.0;2;3
+4;44;vrij;pngpl7c-6;Maximilian Graf;c134;c134;Huesca;True;True;43;1249.0;3000.0;2;1
+4;55;vrij;pnuk2oo-2;Giovanni Conti;c161;c161;Catanzaro;True;True;54;210.0;0.0;0;3
+3;96;voorcontract;podiyoj-13;Ismaël Larin;c70;c70;Bayer Leverkusen;False;True;;28236.0;19000.0;5;1
+4;61;vrij;pokmhck-7;Clément Camara;c17;c17;NAC Breda;False;True;59;4114.0;43000.0;6;2
+3;88;voorcontract;ponikdi-10;Logan Wilson;extESP;extTUN;Extern · Tunesië;;True;;16060.0;216000.0;7;2
+3;88;voorcontract;ponikdi-10;Logan Wilson;extESP;extCOD;Extern · DR Congo;;True;;14842.0;152000.0;6;2
+3;88;voorcontract;ponikdi-10;Logan Wilson;extESP;extESP;Extern · Spanje;;True;;15273.0;148000.0;6;2
+3;88;voorcontract;ponikdi-10;Logan Wilson;extESP;extNOR;Extern · Noorwegen;;True;;15264.0;158000.0;6;3
+4;110;vrij;povskvi-3;Tom Evans;c84;c84;Hertha BSC;False;True;108;1353.0;2000.0;0;3
+3;140;voorcontract;pp7hrrg-16;Ethan Morin;extSWE;extSWE;Extern · Zweden;;True;;6803.0;41000.0;6;1
+3;109;voorcontract;ppe0y9p-16;Mateo Kovačević;extCIV;extITA;Extern · Italië;;True;;8359.0;1000.0;6;1
+3;109;voorcontract;ppe0y9p-16;Mateo Kovačević;extCIV;extCIV;Extern · Ivoorkust;;True;;9693.0;1000.0;7;1
+3;109;voorcontract;ppe0y9p-16;Mateo Kovačević;extCIV;extFIJ;Extern · Fiji;;True;;9449.0;56000.0;7;1
+4;67;vrij;ppelafh-4;Ardon Okafor;c14;c14;Excelsior;True;True;66;2605.0;25000.0;6;1
+4;2;vrij;ppeoxmm-3;Ryan Hall;c86;c86;Elversberg;False;True;1;3154.0;16000.0;1;4
+3;115;voorcontract;ppndwmr-3;Billy Kerr;extNOR;extNOR;Extern · Noorwegen;;True;;14567.0;63000.0;6;2
+3;103;voorcontract;ppvzzid-5;Alexander Steiner;extALG;extALG;Extern · Algerije;;True;;11142.0;28000.0;2;1
+4;26;vrij;ppygird-17;Ritsu Yamaguchi;c96;c96;Karlsruher SC;False;True;24;2121.0;12000.0;2;1
+4;135;vrij;pqaeq34-3;Niels van der Heijden;c249;c249;Estoril;False;True;133;321.0;1000.0;2;3
+4;75;vrij;pqatfqs-4;Habib Moutoussamy;c101;c101;Preußen Münster;True;True;73;3960.0;26000.0;6;1
+3;120;voorcontract;pqdiumc-5;Jalen Jackson;c178;c178;Brest;False;True;;5225.0;11000.0;5;1
+3;148;voorcontract;pqfqesr-0;Marco Ferraro;c179;extPAR;Extern · Paraguay;;True;;11822.0;49000.0;5;1
+3;148;voorcontract;pqfqesr-0;Marco Ferraro;c179;c179;Nice;False;True;;12877.0;70000.0;6;1
+3;105;voorcontract;pqkrqjb-8;Abdelhamid Saadi;extBRA;extARG;Extern · Argentinië;;True;;16669.0;176000.0;3;2
+3;105;voorcontract;pqkrqjb-8;Abdelhamid Saadi;extBRA;extALG;Extern · Algerije;;True;;17656.0;186000.0;7;2
+3;105;voorcontract;pqkrqjb-8;Abdelhamid Saadi;extBRA;extBRA;Extern · Brazilië;;True;;19600.0;193000.0;6;2
+3;105;voorcontract;pqkrqjb-8;Abdelhamid Saadi;extBRA;extURU;Extern · Uruguay;;True;;18411.0;207000.0;7;3
+3;105;voorcontract;pqkrqjb-8;Abdelhamid Saadi;extBRA;c1;Feyenoord;False;True;;20020.0;246000.0;5;3
+4;44;vrij;pqnigbb-4;Deiby García;c11;c11;Fortuna Sittard;False;True;42;669.0;6000.0;2;3
+4;63;vrij;pqwlvh4-10;Kevin Cruz;c263;c263;Académica;True;True;61;1357.0;8000.0;6;1
+3;107;voorcontract;pqxi20a-7;Romell Arriaga;c25;c25;FC Emmen;True;True;;2321.0;34000.0;7;2
+4;20;vrij;pr63gv6-16;Krépin Essomba;c250;c250;Casa Pia;False;True;19;2562.0;12000.0;2;1
+3;90;voorcontract;pr7hnp9-6;Anthony Lozano;c82;c82;1. FC Köln;False;True;;12068.0;27000.0;6;1
+3;90;voorcontract;pr7hnp9-6;Anthony Lozano;c82;c127;Málaga;False;True;;10636.0;74000.0;7;1
+3;86;voorcontract;praogi3-3;Dávid Tóth;c229;c229;Lokeren;True;True;;4790.0;30000.0;6;1
+3;86;voorcontract;prk3qqi-10;Jalal Jasim;c251;c251;Nacional;False;True;;3470.0;25000.0;7;1
+3;86;voorcontract;prk3qqi-10;Jalal Jasim;c251;c93;Darmstadt;False;True;;3521.0;25000.0;4;1
+4;27;vrij;pryiqd5-0;Fermín Jiménez;c32;c32;MVV Maastricht;True;True;25;468.0;5000.0;5;4
+3;142;voorcontract;ps029y3-19;Evidence Mabaso;extRSA;extCOL;Extern · Colombia;;True;;10726.0;32000.0;4;1
+3;142;voorcontract;ps029y3-19;Evidence Mabaso;extRSA;extRSA;Extern · Zuid-Afrika;;True;;12739.0;59000.0;7;1
+4;0;vrij;ps0ncja-3;Joey Dijkstra;c251;c251;Nacional;False;True;0;2383.0;4000.0;5;3
+4;3;vrij;psgcy04-18;Jackson Baker;c248;extCZE;Extern · Tsjechië;;True;1;6116.0;15000.0;6;1
+4;3;vrij;psgcy04-18;Jackson Baker;c248;c248;Rio Ave;False;True;2;8896.0;45000.0;7;1
+3;112;voorcontract;psvcpu1-17;Shon Friedman;c211;c211;Antwerp;False;True;;4040.0;37000.0;4;3
+3;97;voorcontract;psvjd17-15;Yeferson Campbell;extBEL;extBEL;Extern · België;;True;;16058.0;206000.0;6;3
+3;96;voorcontract;pswxrx4-0;Festy Walsh;c106;c106;Villarreal;False;True;;23373.0;181000.0;6;2
+3;96;voorcontract;pswxrx4-0;Festy Walsh;c106;extROU;Extern · Roemenië;;True;;21301.0;293000.0;7;1
+4;54;vrij;psx2ro6-3;Íñigo Gil;c165;c165;Spezia;False;True;52;2954.0;43000.0;7;3
+4;10;vrij;psyufdi-0;Osman Acheampong;c124;c124;Eibar;True;True;9;3261.0;22000.0;5;2
+3;164;voorcontract;pszq6i3-6;İsmail Aydın;c166;c166;Sampdoria;False;True;;538.0;2000.0;2;3
+4;2;vrij;pt75k6n-17;Amadou Diallo;c178;c178;Brest;False;True;0;3596.0;37000.0;4;1
+4;2;vrij;pt75k6n-17;Amadou Diallo;c178;c127;Málaga;False;True;2;3548.0;42000.0;5;1
+3;128;voorcontract;pth55vm-14;Mamadou Diarra;c255;c255;Leiria;False;True;;2855.0;17000.0;6;3
+3;95;voorcontract;ptpi644-10;Christian Borges;extCAN;extCAN;Extern · Canada;;True;;10479.0;79000.0;7;3
+3;95;voorcontract;ptpi644-10;Christian Borges;extCAN;extCOL;Extern · Colombia;;True;;10523.0;79000.0;6;3
+3;121;voorcontract;ptqwl01-3;Christian Lee;extALG;extALG;Extern · Algerije;;True;;13996.0;1000.0;6;1
+3;87;voorcontract;pu0gi1z-7;Cade Freeman;c77;c77;Mainz 05;False;True;;10305.0;90000.0;2;2
+3;93;voorcontract;pu8p20y-11;Roman Ponomarenko;extCMR;c242;Famalicão;False;True;;10657.0;49000.0;6;4
+3;93;voorcontract;pu8p20y-11;Roman Ponomarenko;extCMR;extARG;Extern · Argentinië;;True;;7301.0;25000.0;3;2
+3;93;voorcontract;pu8p20y-11;Roman Ponomarenko;extCMR;extCMR;Extern · Kameroen;;True;;10617.0;40000.0;5;4
+3;93;voorcontract;pu8p20y-11;Roman Ponomarenko;extCMR;extCZE;Extern · Tsjechië;;True;;7983.0;31000.0;7;3
+3;93;voorcontract;pu8p20y-11;Roman Ponomarenko;extCMR;extKOR;Extern · Zuid-Korea;;True;;8210.0;41000.0;7;4
+4;16;vrij;puad1c6-2;Matteo Romano;c178;c178;Brest;False;True;16;3142.0;5000.0;1;3
+4;21;vrij;puh62cz-1;Mason Thompson;c263;c263;Académica;True;True;19;1355.0;13000.0;5;1
+3;90;voorcontract;pumum40-1;Tiago Santos;c200;c200;Laval;False;True;;4336.0;43000.0;6;3
+3;90;voorcontract;pumum40-1;Tiago Santos;c200;c259;Penafiel;False;True;;3636.0;35000.0;6;3
+3;90;voorcontract;pumum40-1;Tiago Santos;c200;c193;Dunkerque;False;True;;3472.0;29000.0;6;2
+4;45;vrij;pusjdan-4;Mikel Zubimendi;c235;c235;Deinze;True;True;45;682.0;4000.0;7;4
+3;92;voorcontract;pv94f3r-5;Olivier Kaboré;extBEL;c46;Crystal Palace;False;True;;22989.0;157000.0;6;3
+3;92;voorcontract;pv94f3r-5;Olivier Kaboré;extBEL;extBEL;Extern · België;;True;;24848.0;193000.0;7;3
+3;92;voorcontract;pv94f3r-5;Olivier Kaboré;extBEL;extDEN;Extern · Denemarken;;True;;24538.0;168000.0;6;4
+3;92;voorcontract;pv94f3r-5;Olivier Kaboré;extBEL;extENG;Extern · Engeland;;True;;23105.0;153000.0;7;3
+3;92;voorcontract;pv94f3r-5;Olivier Kaboré;extBEL;extNOR;Extern · Noorwegen;;True;;24205.0;182000.0;7;3
+3;92;voorcontract;pv94f3r-5;Olivier Kaboré;extBEL;c204;Union SG;False;True;;24192.0;206000.0;6;4
+4;28;vrij;pvbdqpp-0;Santiago Acosta;c135;c135;Zaragoza;True;True;27;1716.0;9000.0;6;4
+4;30;vrij;pvsdesk-5;Julian Klein;c251;c251;Nacional;False;True;28;2910.0;4000.0;4;4
+3;109;voorcontract;pvvj9nb-0;Rebin Adnan;extHAI;extHAI;Extern · Haïti;;True;;2226.0;27000.0;4;4
+3;132;voorcontract;pw2vwyj-4;Habib Owona;extGRE;c205;Club Brugge;False;True;;9279.0;32000.0;2;2
+3;132;voorcontract;pw2vwyj-4;Habib Owona;extGRE;extGRE;Extern · Griekenland;;True;;11496.0;59000.0;7;1
+3;169;voorcontract;pw6tgdj-5;Destiny Lombardo;c195;c195;Guingamp;True;True;;787.0;10000.0;2;3
+3;97;voorcontract;pwhaqrz-0;Ivan Kováčik;c136;c136;Inter;False;True;;6607.0;36000.0;2;2
+4;20;vrij;pwj9orx-2;Théo Simon;c11;c11;Fortuna Sittard;False;True;19;1475.0;9000.0;2;2
+4;20;vrij;pwzsqow-4;Wout Dupont;c32;c32;MVV Maastricht;True;True;19;490.0;5000.0;6;4
+4;2;vrij;pxf4wpz-17;Budu Gelashvili;extISL;extISL;Extern · IJsland;;True;0;2345.0;0.0;7;1
+4;86;vrij;pxktldy-1;Felix Fuchs;c37;c37;Chelsea;False;True;84;1145.0;2000.0;0;3
+3;117;voorcontract;pxqtj4d-2;André Owona;c198;c198;Clermont;True;True;;2305.0;3000.0;6;1
+4;15;vrij;pxtnu34-7;Virgil Felida;c226;c226;Eupen;True;True;13;230.0;1000.0;0;3
+4;22;vrij;pxz3vy2-2;Levi Vos;c120;c120;Getafe;False;True;20;1264.0;2000.0;0;3
+4;22;vrij;pxz3vy2-2;Levi Vos;c120;c226;Eupen;True;True;21;1438.0;3000.0;7;3
+3;136;voorcontract;py1znqd-2;Wilfried Wissa;extISL;extISL;Extern · IJsland;;True;;1203.0;6000.0;4;3
+3;133;voorcontract;py43um2-0;Vincent Sissoko;c234;c234;Knokke;True;True;;2711.0;47000.0;6;2
+4;1;vrij;py4xint-2;Nabil Ezzalzouli;extSCO;extSCO;Extern · Schotland;;True;1;210.0;2000.0;1;3
+3;126;voorcontract;py6ht1q-0;Bright Bello;extPAR;extPAR;Extern · Paraguay;;True;;13593.0;126000.0;6;1
+4;2;vrij;pyf7yms-9;Leonardo Ferri;c64;c64;Derby County;False;True;1;5106.0;26000.0;6;1
+4;151;vrij;pyrl8ul-13;Frantzdy Deedson;c227;c227;Lierse;True;True;151;2228.0;19000.0;2;1
+3;93;voorcontract;pyxwhdq-6;Jackson Taylor;extROU;extROU;Extern · Roemenië;;True;;16996.0;39000.0;7;1
+4;31;vrij;pz5pk8d-0;Mislav Pavlović;extBOL;extBOL;Extern · Bolivia;;True;29;1967.0;29000.0;0;3
+3;88;voorcontract;pzrnjhl-18;Jan Scholz;extNZL;extNZL;Extern · Nieuw-Zeeland;;True;;12997.0;100000.0;7;3
+3;111;voorcontract;pzutnkc-8;Mattia Galli;c239;c239;Sporting CP;False;True;;17376.0;93000.0;2;3
+3;111;voorcontract;pzutnkc-8;Mattia Galli;c239;c145;Fiorentina;False;True;;15922.0;90000.0;6;3
+3;90;voorcontract;pzuy69i-6;Jan Kučera;c179;c179;Nice;False;True;;15332.0;175000.0;6;1
+4;23;vrij;pzuztvl-5;Rui Nunes;c261;c261;Leixões;True;True;22;480.0;1000.0;2;3
+3;105;voorcontract;pzvoo0x-5;Marjan Trajkovski;c242;c242;Famalicão;False;True;;8687.0;102000.0;5;3
+4;14;vrij;pzz68pv-1;Kevin Medel;extRSA;extRSA;Extern · Zuid-Afrika;;True;13;4706.0;34000.0;4;2
+4;16;vrij;p18rkbl5-17;Anel Omerović;c101;c101;Preußen Münster;True;True;16;1490.0;9000.0;2;1
+4;28;vrij;p1xoq9st-7;Kristjan Berisha;c4;c44;Brentford;False;True;26;5421.0;63000.0;2;2
+4;28;vrij;p1xoq9st-7;Kristjan Berisha;c4;c4;FC Twente;False;True;28;5434.0;68000.0;2;3
+4;135;vrij;pe1414o-0;Diogo Teixeira;c231;c231;Seraing;True;True;134;538.0;5000.0;6;1
+4;29;vrij;p97x70i-6;Mario Rubio;extJAM;extJAM;Extern · Jamaica;;True;27;1636.0;15000.0;2;1
+4;115;vrij;p1lf5r4o-7;Semih Aslan;c8;c8;Go Ahead Eagles;False;True;113;3261.0;27000.0;6;1
+4;55;vrij;p186nngt-6;Nico Schulz;c114;c114;Osasuna;False;True;54;1818.0;20000.0;2;3
+4;57;vrij;pbrvyxz-0;Rúben Gonçalves;c27;c27;FC Den Bosch;True;True;56;93.0;1000.0;2;2
+4;63;vrij;p1q1s2sz-9;Paul Werner;c162;c162;Empoli;False;True;61;4037.0;40000.0;6;2
+4;52;vrij;p1epunwj-6;Marcos Lozano;c21;c21;RKC Waalwijk;True;True;52;1995.0;11000.0;6;1
+4;90;vrij;pnelxyh-7;Cian Doherty;extIRQ;extIRQ;Extern · Irak;;True;90;3635.0;0.0;5;1
+4;156;vrij;p1a8la9j-6;Julian Wagner;c188;c188;Le Havre;False;True;156;7158.0;95000.0;2;1
+4;125;voorcontract;p10kd9c6-0;Calvin Okeke;extCZE;extCZE;Extern · Tsjechië;;True;;21405.0;66000.0;7;1
+4;125;voorcontract;p10kd9c6-0;Calvin Okeke;extCZE;c208;Gent;False;True;;20029.0;58000.0;7;1
+4;88;voorcontract;p10ndr5r-4;Jesper Persson;c82;c4;FC Twente;False;True;;24201.0;359000.0;7;2
+4;88;voorcontract;p10ndr5r-4;Jesper Persson;c82;c112;Sevilla;False;True;;22713.0;290000.0;6;2
+4;88;voorcontract;p10ndr5r-4;Jesper Persson;c82;c82;1. FC Köln;False;True;;25547.0;429000.0;7;3
+4;88;voorcontract;p10ndr5r-4;Jesper Persson;c82;c147;Genoa;False;True;;22723.0;340000.0;6;3
+4;115;voorcontract;p10rt819-5;Sandro Mariani;c159;c159;Pisa;False;True;;1747.0;9000.0;4;2
+4;88;voorcontract;p10t51ss-4;Kevin Medel;c120;c120;Getafe;False;True;;8571.0;28000.0;6;1
+4;104;voorcontract;p114cwop-6;Anthony Chacón;c173;c173;Lyon;False;True;;23821.0;171000.0;5;1
+4;91;voorcontract;p1156izz-5;Dexter Palmer;c166;c166;Sampdoria;True;True;;881.0;3000.0;6;3
+4;88;voorcontract;p11d496q-6;Máximo Torres;extGUI;extGUI;Extern · Guinee;;True;;2134.0;16000.0;2;2
+4;144;voorcontract;p11nm69l-12;Dostonbek Nematov;extFRA;extFRA;Extern · Frankrijk;;True;;2310.0;14000.0;4;2
+4;86;voorcontract;p11vtzjx-0;Marcus Robinson;c144;c144;Bologna;False;True;;49309.0;876000.0;7;3
+4;134;voorcontract;p11zoewh-0;Davit Mamardashvili;extMKD;extMKD;Extern · Noord-Macedonië;;True;;3547.0;15000.0;6;3
+4;93;voorcontract;p12jjkfb-16;Julian Walter;c97;c97;Arminia Bielefeld;False;True;;6348.0;55000.0;5;3
+4;168;voorcontract;p12wsojf-1;Tom Davies;c55;c55;Burnley;False;True;;8138.0;110000.0;6;2
+4;97;voorcontract;p12x744y-4;Nahuel Palacios;extPER;extAUS;Extern · Australië;;True;;13392.0;1000.0;6;1
+4;97;voorcontract;p12x744y-4;Nahuel Palacios;extPER;extIRN;Extern · Iran;;True;;13451.0;10000.0;7;1
+4;97;voorcontract;p12x744y-4;Nahuel Palacios;extPER;extNGA;Extern · Nigeria;;True;;13789.0;1000.0;7;1
+4;97;voorcontract;p12x744y-4;Nahuel Palacios;extPER;extPER;Extern · Peru;;True;;15084.0;27000.0;7;3
+4;88;voorcontract;p130ctxw-4;Melle Mulder;c27;c27;FC Den Bosch;True;True;;525.0;4000.0;4;1
+4;144;voorcontract;p136cy6x-12;Jamie Taylor;extGUI;extGUI;Extern · Guinee;;True;;7311.0;5000.0;2;1
+4;151;voorcontract;p13hd9t8-24;Jeremy Corozo;extSVN;extAUS;Extern · Australië;;True;;16006.0;240000.0;6;3
+4;151;voorcontract;p13hd9t8-24;Jeremy Corozo;extSVN;extCAN;Extern · Canada;;True;;16908.0;242000.0;5;2
+4;151;voorcontract;p13hd9t8-24;Jeremy Corozo;extSVN;extENG;Extern · Engeland;;True;;15539.0;233000.0;6;3
+4;151;voorcontract;p13hd9t8-24;Jeremy Corozo;extSVN;extSVN;Extern · Slovenië;;True;;18434.0;284000.0;7;2
+4;88;voorcontract;p13pvh2d-2;Malick Hoffmann;c3;c3;AZ;False;True;;11598.0;31000.0;7;2
+4;99;voorcontract;p14ek6kw-11;Gio Harris;c254;c254;Marítimo;False;True;;4648.0;77000.0;7;2
+4;86;voorcontract;p14ttd8j-1;Paul Müller;extSEN;extSEN;Extern · Senegal;;True;;10829.0;114000.0;0;2
+4;137;voorcontract;p14u17se-5;Aurélien Thomas;extSVN;extSVN;Extern · Slovenië;;True;;10725.0;47000.0;7;1
+4;94;voorcontract;p158iznt-12;Joe Amoah;c112;c112;Sevilla;False;True;;16999.0;1000.0;6;1
+4;94;voorcontract;p158iznt-12;Joe Amoah;c112;extCAN;Extern · Canada;;True;;15762.0;1000.0;7;1
+4;94;voorcontract;p158iznt-12;Joe Amoah;c112;extSWE;Extern · Zweden;;True;;14965.0;1000.0;6;1
+4;125;voorcontract;p15b80ld-3;Reece Murray;c62;c62;Leicester City;False;True;;6171.0;37000.0;6;3
+4;96;voorcontract;p15tj5mo-4;Edgar Cummings;extCZE;extCZE;Extern · Tsjechië;;True;;9529.0;81000.0;0;3
+4;88;voorcontract;p160dmcm-5;Daniele Russo;c217;c217;OH Leuven;False;True;;3624.0;51000.0;6;2
+4;102;voorcontract;p163tlyk-9;Benjamin Sissoko;extIRL;extIRL;Extern · Ierland;;True;;3185.0;4000.0;6;1
+4;165;voorcontract;p16rdsip-1;Finn van Dijk;c247;c247;Arouca;False;True;;384.0;0.0;2;1
+4;92;voorcontract;p174c14i-1;Alessandro Bianchi;extJAM;extJAM;Extern · Jamaica;;True;;2057.0;10000.0;6;3
+4;136;voorcontract;p17f97pj-6;Jan Fischer;extFRA;extFRA;Extern · Frankrijk;;True;;3648.0;48000.0;6;2
+4;120;voorcontract;p17sexsw-7;Uroš Ristić;c81;c81;Union Berlin;False;True;;7922.0;38000.0;6;1
+4;138;voorcontract;p18p1ecv-8;Wataru Fujita;extTUR;extTUR;Extern · Turkije;;True;;6210.0;49000.0;7;3
+4;113;voorcontract;p19cfiwm-7;Darius Marin;extUKR;extUKR;Extern · Oekraïne;;True;;2892.0;10000.0;6;3
+4;113;voorcontract;p1ajju07-1;Djevencio Nunnely;extCRO;extCRO;Extern · Kroatië;;True;;2030.0;7000.0;2;2
+4;165;voorcontract;p1bhhfcp-6;Yari Mertens;c247;c247;Arouca;False;True;;994.0;7000.0;5;3
+4;143;voorcontract;p1bpp5g7-1;Zhang Lin;extSVK;extSVK;Extern · Slowakije;;True;;223.0;1000.0;4;2
+4;121;voorcontract;p1bwp8z3-0;Duarte Soares;c165;c165;Spezia;False;True;;2151.0;13000.0;5;3
+4;88;voorcontract;p1ce3x9k-4;Daniel Suárez;c217;c217;OH Leuven;False;True;;4633.0;39000.0;6;2
+4;112;voorcontract;p1cyn8g0-3;Wilmar Mina;extCZE;extCZE;Extern · Tsjechië;;True;;13612.0;144000.0;6;1
+4;102;voorcontract;p1dc46n-4;Dávid Kováčik;c199;c199;Grenoble;True;True;;2023.0;31000.0;6;2
+4;100;voorcontract;p1dgswio-17;Wu Chen;extNZL;extNZL;Extern · Nieuw-Zeeland;;True;;6972.0;27000.0;6;3
+4;87;voorcontract;p1eca53g-22;Raúl Cortés;extSWE;extNOR;Extern · Noorwegen;;True;;14316.0;88000.0;7;3
+4;87;voorcontract;p1eca53g-22;Raúl Cortés;extSWE;extSWE;Extern · Zweden;;True;;16233.0;89000.0;7;2
+4;120;voorcontract;p1em9qsf-23;Carlos Isla;c212;c212;Standard;False;True;;6794.0;10000.0;6;1
+4;123;voorcontract;p1fs9xzz-2;Steven Semedo;extGER;extGER;Extern · Duitsland;;True;;2678.0;17000.0;0;3
+4;110;voorcontract;p1ft6y93-10;Enis Nikolov;extUAE;c75;Hoffenheim;False;True;;10483.0;102000.0;5;3
+4;110;voorcontract;p1ft6y93-10;Enis Nikolov;extUAE;extITA;Extern · Italië;;True;;10628.0;96000.0;6;2
+4;110;voorcontract;p1ft6y93-10;Enis Nikolov;extUAE;extUAE;Extern · Verenigde Arabische Emiraten;;True;;11484.0;96000.0;6;1
+4;121;voorcontract;p1ftmi2b-22;Jean Jakobs;extENG;extENG;Extern · Engeland;;True;;15866.0;126000.0;7;2
+4;99;voorcontract;p1gdlpg9-20;Jean Dieng;c136;c45;Everton;False;True;;38297.0;256000.0;6;2
+4;99;voorcontract;p1gdlpg9-20;Jean Dieng;c136;extARG;Extern · Argentinië;;True;;36316.0;217000.0;5;2
+4;99;voorcontract;p1gdlpg9-20;Jean Dieng;c136;extIRN;Extern · Iran;;True;;47648.0;480000.0;7;2
+4;99;voorcontract;p1gdlpg9-20;Jean Dieng;c136;c136;Inter;False;True;;43614.0;226000.0;6;2
+4;99;voorcontract;p1gdlpg9-20;Jean Dieng;c136;c204;Union SG;False;True;;45626.0;363000.0;6;2
+4;93;voorcontract;p1gdv7cs-6;Serge Diakité;extROU;extROU;Extern · Roemenië;;True;;13956.0;86000.0;7;2
+4;110;voorcontract;p1gvjbm2-2;Junior Badji;c269;c269;Oliveirense;True;True;;159.0;0.0;0;3
+4;124;voorcontract;p1gxueqq-4;Frederik Johansen;extCAN;extCAN;Extern · Canada;;True;;15165.0;142000.0;7;3
+4;95;voorcontract;p1h0uvm0-4;Danny Harris;extNOR;extNOR;Extern · Noorwegen;;True;;5979.0;49000.0;4;3
+4;86;voorcontract;p1hamrba-4;Salvatore Ferrara;c2;c2;Ajax;False;True;;1471.0;18000.0;2;2
+4;95;voorcontract;p1hf6oi6-2;Luca Wagner;c110;extURU;Extern · Uruguay;;True;;15262.0;157000.0;7;2
+4;95;voorcontract;p1hf6oi6-2;Luca Wagner;c110;c110;Celta Vigo;False;True;;16915.0;155000.0;6;1
+4;101;voorcontract;p1hhn9q4-12;Franck Seck;extJOR;extJOR;Extern · Jordanië;;True;;8581.0;95000.0;6;1
+4;92;voorcontract;p1hiy846-7;Milad Jahanbakhsh;extITA;extITA;Extern · Italië;;True;;18873.0;226000.0;7;2
+4;92;voorcontract;p1hiy846-7;Milad Jahanbakhsh;extITA;extCAN;Extern · Canada;;True;;18641.0;200000.0;7;2
+4;92;voorcontract;p1hiy846-7;Milad Jahanbakhsh;extITA;extENG;Extern · Engeland;;True;;20332.0;213000.0;2;2
+4;126;voorcontract;p1hn4xos-0;Wesley François;c226;c226;Eupen;True;True;;796.0;2000.0;6;1
+4;87;voorcontract;p1i220zz-1;Stanislav Kováč;c119;c119;Elche;False;True;;11758.0;29000.0;5;3
+4;101;voorcontract;p1igwwsn-9;Ibrahim Roux;c175;c175;Lens;False;True;;10196.0;37000.0;6;2
+4;94;voorcontract;p1it4oz1-7;Daizen Kobayashi;extCOL;extCOL;Extern · Colombia;;True;;15592.0;52000.0;6;2
+4;109;voorcontract;p1iwtjbn-1;Diego Gil;c186;c186;Troyes;False;True;;6528.0;94000.0;7;3
+4;86;voorcontract;p1j9yf75-3;Igor Alves;c246;c267;Belenenses;True;True;;1456.0;7000.0;7;3
+4;86;voorcontract;p1j9yf75-3;Igor Alves;c246;c246;Moreirense;True;True;;1724.0;5000.0;6;2
+4;121;voorcontract;p1k1xhzk-9;Unai Torres;c245;c245;Santa Clara;False;True;;3468.0;33000.0;2;1
+4;92;voorcontract;p1kkr5hh-7;Pedro Cano;c161;c161;Catanzaro;True;True;;1477.0;1000.0;7;1
+4;96;voorcontract;p1l47wjq-9;Johan Montaño;c55;c55;Burnley;False;True;;2545.0;2000.0;3;1
+4;165;voorcontract;p1l9rqv0-8;Toon Laurent;c159;c159;Pisa;False;True;;4627.0;61000.0;6;2
+4;92;voorcontract;p1lgxeo5-0;Cristian Córdoba;c131;c131;Cádiz;False;True;;5948.0;46000.0;6;1
+4;166;voorcontract;p1mypg9q-9;Ethan Ward;c58;c58;Sheffield United;True;True;;1193.0;6000.0;2;1
+4;96;voorcontract;p1nswy52-8;Andrea Bianco;c242;c242;Famalicão;False;True;;16098.0;262000.0;6;3
+4;120;voorcontract;p1nw3xhg-7;Bryan Montaño;extPAR;extPAR;Extern · Paraguay;;True;;21814.0;175000.0;7;1
+4;102;voorcontract;p1o074h1-1;Fafà Pierrot;extKOR;c244;Gil Vicente;False;True;;9144.0;116000.0;7;3
+4;102;voorcontract;p1o074h1-1;Fafà Pierrot;extKOR;extITA;Extern · Italië;;True;;8535.0;57000.0;6;3
+4;102;voorcontract;p1o074h1-1;Fafà Pierrot;extKOR;extKOR;Extern · Zuid-Korea;;True;;8977.0;69000.0;6;3
+4;130;voorcontract;p1oa0563-6;Rúnar Skúlason;c56;c56;Middlesbrough;False;True;;11546.0;43000.0;7;1
+4;134;voorcontract;p1oq2qkd-4;Arthur Lima;extJAM;extJAM;Extern · Jamaica;;True;;2055.0;2000.0;6;1
+4;99;voorcontract;p1oul795-14;Jorge Zapata;extURU;c176;Rennes;False;True;;16760.0;109000.0;6;2
+4;99;voorcontract;p1oul795-14;Jorge Zapata;extURU;extURU;Extern · Uruguay;;True;;17669.0;115000.0;7;2
+4;142;voorcontract;p1ox1rjc-4;Rui Oliveira;c252;c157;Cremonese;False;True;;8416.0;67000.0;6;1
+4;142;voorcontract;p1ox1rjc-4;Rui Oliveira;c252;c252;Tondela;False;True;;8565.0;63000.0;7;1
+4;94;voorcontract;p1p9y2qp-6;Marko Kostić;c123;c123;Las Palmas;False;True;;30496.0;485000.0;7;3
+4;95;voorcontract;p1pyjm11-10;Johan Borja;c39;c39;Manchester United;False;True;;33755.0;143000.0;6;2
+4;164;voorcontract;p1q06hsw-7;Kevin Lopes;c58;c58;Sheffield United;True;True;;1417.0;12000.0;5;1
+4;97;voorcontract;p1q2ctfb-0;Jamie Stevens;extGRE;extGRE;Extern · Griekenland;;True;;13280.0;181000.0;7;3
+4;126;voorcontract;p1q7a72i-1;Eldor Ashurmatov;c12;c12;PEC Zwolle;False;True;;5749.0;61000.0;7;1
+4;99;voorcontract;p1qrkxk6-7;Érick Sanabria;c9;c9;Sparta Rotterdam;False;True;;5202.0;84000.0;7;2
+4;99;voorcontract;p1qs55y8-5;Álvaro Rubio;c72;c72;VfB Stuttgart;False;True;;36000.0;299000.0;5;3
+4;99;voorcontract;p1qs55y8-5;Álvaro Rubio;c72;extCOD;Extern · DR Congo;;True;;35213.0;377000.0;6;2
+4;165;voorcontract;p1r1zah1-5;Wesley Nascimento;c115;c115;Espanyol;False;True;;15023.0;55000.0;6;1
+4;96;voorcontract;p1rbsj70-9;Clément Blanc;c88;c88;Kaiserslautern;False;True;;8061.0;85000.0;7;2
+4;125;voorcontract;p1rn8mm3-14;Amer Al-Naimat;extSVN;extSVN;Extern · Slovenië;;True;;3418.0;31000.0;7;2
+4;102;voorcontract;p1rszbzz-3;Tino Lloyd;c223;c223;Dender;False;True;;4859.0;39000.0;6;3
+4;113;voorcontract;p1s2yxoy-0;Jack Cole;c153;c153;Lecce;False;True;;7154.0;41000.0;6;2
+4;88;voorcontract;p1s8zkqt-0;José Herrera;c242;c242;Famalicão;False;True;;6061.0;46000.0;1;3
+4;100;voorcontract;p1s9owcr-1;Fidan Uzuni;c181;c181;Paris FC;False;True;;9713.0;93000.0;5;2
+4;100;voorcontract;p1s9owcr-1;Fidan Uzuni;c181;extKOR;Extern · Zuid-Korea;;True;;10405.0;122000.0;6;4
+4;94;voorcontract;p1sh82wh-0;Álvaro Moreno;c110;c122;Racing Santander;False;True;;21584.0;359000.0;7;3
+4;94;voorcontract;p1sh82wh-0;Álvaro Moreno;c110;c110;Celta Vigo;False;True;;20513.0;297000.0;7;3
+4;92;voorcontract;p1skxyax-8;José Villasanti;c137;extPOL;Extern · Polen;;True;;40915.0;171000.0;2;1
+4;92;voorcontract;p1skxyax-8;José Villasanti;c137;extALG;Extern · Algerije;;True;;39262.0;190000.0;2;1
+4;92;voorcontract;p1skxyax-8;José Villasanti;c137;extARG;Extern · Argentinië;;True;;36715.0;31000.0;5;1
+4;92;voorcontract;p1skxyax-8;José Villasanti;c137;extCOD;Extern · DR Congo;;True;;43569.0;133000.0;7;1
+4;92;voorcontract;p1skxyax-8;José Villasanti;c137;c204;Union SG;False;True;;40088.0;198000.0;6;2
+4;92;voorcontract;p1skxyax-8;José Villasanti;c137;c41;Newcastle United;False;True;;35857.0;56000.0;6;2
+4;92;voorcontract;p1skxyax-8;José Villasanti;c137;c137;Roma;False;True;;38577.0;78000.0;6;2
+4;92;voorcontract;p1skxyax-8;José Villasanti;c137;c174;Lille;False;True;;37156.0;155000.0;7;3
+4;108;voorcontract;p1slg1d8-0;Daniele Gentile;c251;c251;Nacional;False;True;;11645.0;182000.0;7;3
+4;86;voorcontract;p1sm0db-8;Borja Marín;c130;c130;Valladolid;False;True;;7422.0;51000.0;6;2
+4;142;voorcontract;p1syzqen-3;Oliver Johnson;extBOL;extBOL;Extern · Bolivia;;True;;5055.0;58000.0;5;2
+4;105;voorcontract;p1tspuwr-3;Charlie Brown;extSEN;extSEN;Extern · Senegal;;True;;4225.0;26000.0;0;2
+4;165;voorcontract;p1u3xsz-9;João Matos;c216;c216;Zulte Waregem;False;True;;9170.0;100000.0;7;1
+4;97;voorcontract;p1uh3yj8-21;Ren Kobayashi;c210;c210;Sint-Truiden;False;True;;6060.0;91000.0;6;3
+4;108;voorcontract;p1usurup-0;Uriel Cádiz;extUKR;extUKR;Extern · Oekraïne;;True;;4611.0;1000.0;2;1
+4;108;voorcontract;p1usurup-0;Uriel Cádiz;extUKR;extISR;Extern · Israël;;True;;4198.0;1000.0;2;1
+4;97;voorcontract;p1uthkap-1;Philipp Hartmann;c87;c87;Schalke 04;False;True;;1739.0;18000.0;2;3
+4;96;voorcontract;p1v1s1dc-7;Pape Sangaré;extCIV;extCIV;Extern · Ivoorkust;;True;;7781.0;19000.0;7;3
+4;139;voorcontract;p1v84dmc-6;Rasmus Lehtonen;extSUR;extSUR;Extern · Suriname;;True;;1086.0;0.0;2;1
+4;115;voorcontract;p1vqt1y0-0;Christian Diallo;extALG;extALG;Extern · Algerije;;True;;17202.0;223000.0;7;1
+4;132;voorcontract;p1vvi7ls-8;Lander Lambert;extALB;extALB;Extern · Albanië;;True;;1156.0;10000.0;2;2
+4;107;voorcontract;p1vwt6ml-4;Óscar Savarino;extPOR;extCRC;Extern · Costa Rica;;True;;14305.0;1000.0;6;1
+4;107;voorcontract;p1vwt6ml-4;Óscar Savarino;extPOR;extPOR;Extern · Portugal;;True;;13753.0;10000.0;5;2
+4;106;voorcontract;p1w38xej-1;Kervin Arboleda;c86;c86;Elversberg;False;True;;14681.0;257000.0;7;3
+4;150;voorcontract;p1wakchn-5;Henrik Andreassen;extCAN;extCAN;Extern · Canada;;True;;12636.0;51000.0;5;1
+4;164;voorcontract;p1wefo88-0;Thiago Melo;c59;c59;Norwich City;True;True;;429.0;2000.0;2;3
+4;89;voorcontract;p1wkrv0x-3;Ermir Gjasula;c140;c140;Napoli;False;True;;59803.0;623000.0;6;2
+4;129;voorcontract;p1wmouck-0;Tom Diallo;extCRC;extCRC;Extern · Costa Rica;;True;;14066.0;162000.0;6;1
+4;113;voorcontract;p1x0c7d4-1;Paik Jin-su;extRSA;extRSA;Extern · Zuid-Afrika;;True;;9770.0;33000.0;6;1
+4;113;voorcontract;p1x0c7d4-1;Paik Jin-su;extRSA;c86;Elversberg;False;True;;9001.0;42000.0;6;1
+4;94;voorcontract;p1x4khpc-1;Jarell Cooper;c136;c136;Inter;False;True;;19918.0;288000.0;2;2
+4;93;voorcontract;p1x4r2ev-5;Julian Lehmann;extCOL;extCRC;Extern · Costa Rica;;True;;25342.0;265000.0;7;1
+4;93;voorcontract;p1x4r2ev-5;Julian Lehmann;extCOL;extCOL;Extern · Colombia;;True;;26567.0;252000.0;7;1
+4;119;voorcontract;p1ygdu5n-15;Jakub Němec;c245;c245;Santa Clara;False;True;;10191.0;124000.0;7;1
+4;166;voorcontract;p1yh53u8-5;Moritz Graf;extUSA;extUSA;Extern · Verenigde Staten;;True;;1075.0;1000.0;6;1
+4;150;voorcontract;p1yuj177-2;Diego Pérez;c261;c261;Leixões;True;True;;997.0;0.0;5;1
+4;88;voorcontract;p24a5vk-3;Gabriele Esposito;extCOD;extCOD;Extern · DR Congo;;True;;27283.0;265000.0;7;2
+4;166;voorcontract;p28pmr2-6;Tom Martin;c196;c196;Dijon;True;True;;2123.0;16000.0;6;1
+4;88;voorcontract;p2i7vxi-1;Jan Fischer;c169;c169;Brescia;True;True;;1660.0;19000.0;7;3
+4;144;voorcontract;p36k0u6-7;Daniel Suárez;c219;c219;Beerschot;False;True;;4420.0;51000.0;6;3
+4;172;voorcontract;p3beglp-3;Kai Hartmann;c4;c4;FC Twente;False;True;;2969.0;11000.0;0;3
+4;92;voorcontract;p3clucd-8;Mohammed Musa;extTUN;extTUN;Extern · Tunesië;;True;;5449.0;38000.0;2;2
+4;88;voorcontract;p3l9lg1-0;Carlos Sornoza;c143;c143;Atalanta;False;True;;988.0;5000.0;2;2
+4;96;voorcontract;p3mnn7x-3;Raphaël Legrand;c211;c211;Antwerp;False;True;;5993.0;48000.0;6;2
+4;116;voorcontract;p3wti74-5;Rubén Martín;extBIH;extBIH;Extern · Bosnië en Herzegovina;;True;;1197.0;4000.0;2;3
+4;137;voorcontract;p49qk7r-0;Gonzalo Iglesias;c8;c8;Go Ahead Eagles;False;True;;4572.0;40000.0;7;4
+4;90;voorcontract;p49vnoj-0;Tomás Pereira;c17;c17;NAC Breda;False;True;;4807.0;81000.0;6;3
+4;170;voorcontract;p4c275a-0;Mamadou Tshibola;c89;c89;St. Pauli;False;True;;343.0;2000.0;0;3
+4;113;voorcontract;p4tzmap-5;Dominik Klein;c241;c171;Marseille;False;True;;21326.0;140000.0;7;3
+4;113;voorcontract;p4tzmap-5;Dominik Klein;c241;extENG;Extern · Engeland;;True;;21614.0;147000.0;2;3
+4;113;voorcontract;p4tzmap-5;Dominik Klein;c241;extITA;Extern · Italië;;True;;21967.0;182000.0;7;3
+4;113;voorcontract;p4tzmap-5;Dominik Klein;c241;c241;Braga;False;True;;23678.0;187000.0;7;3
+4;113;voorcontract;p4tzmap-5;Dominik Klein;c241;c174;Lille;False;True;;22824.0;127000.0;6;3
+4;93;voorcontract;p5jzv4p-2;Mohamed Hamdy;c47;c47;Nottingham Forest;False;True;;35587.0;508000.0;6;1
+4;114;voorcontract;p5no618-3;Andreas Schwarz;c80;c80;Wolfsburg;False;True;;16955.0;174000.0;6;3
+4;167;voorcontract;p5xr077-3;Antoine Leroy;c247;c247;Arouca;False;True;;882.0;9000.0;2;3
+4;153;voorcontract;p6c56x-15;Nejc Gorenc;extPAR;extPAR;Extern · Paraguay;;True;;13039.0;66000.0;6;1
+4;161;voorcontract;p6d9knf-6;Benjamin Coulibaly;extISR;extISR;Extern · Israël;;True;;818.0;4000.0;2;3
+4;96;voorcontract;p6dnhgr-0;Jorge Lapadula;c205;c205;Club Brugge;False;True;;25258.0;363000.0;7;2
+4;91;voorcontract;p708bvh-3;Aitor Alonso;c106;c106;Villarreal;False;True;;28257.0;200000.0;6;4
+4;111;voorcontract;p778dqc-3;Jordi Pauwels;c26;c26;Vitesse;True;True;;2223.0;29000.0;6;1
+4;127;voorcontract;p7jcsm6-22;Josh Baker;extENG;extENG;Extern · Engeland;;True;;16364.0;120000.0;7;2
+4;112;voorcontract;p7oazuk-8;Javier Cano;extALG;extALG;Extern · Algerije;;True;;10712.0;43000.0;6;1
+4;87;voorcontract;p802gyv-5;Óscar Sanz;extUKR;extUKR;Extern · Oekraïne;;True;;7124.0;15000.0;2;3
+4;149;voorcontract;p86rkna-16;Junior Tolo;extTUR;extTUR;Extern · Turkije;;True;;16091.0;150000.0;7;2
+4;149;voorcontract;p86rkna-16;Junior Tolo;extTUR;extSVN;Extern · Slovenië;;True;;15938.0;81000.0;7;1
+4;156;voorcontract;p88cf2l-13;Marcos Prieto;extTUR;extTUR;Extern · Turkije;;True;;6814.0;50000.0;7;4
+4;109;voorcontract;p8dblp3-25;Jordy Ryan;extBRA;extNED;Extern · Nederland;;True;;29441.0;212000.0;6;2
+4;109;voorcontract;p8dblp3-25;Jordy Ryan;extBRA;extBRA;Extern · Brazilië;;True;;31311.0;273000.0;7;3
+4;109;voorcontract;p8dblp3-25;Jordy Ryan;extBRA;c41;Newcastle United;False;True;;28325.0;213000.0;6;3
+4;109;voorcontract;p8dblp3-25;Jordy Ryan;extBRA;c137;Roma;False;True;;28591.0;225000.0;4;3
+4;109;voorcontract;p8dblp3-25;Jordy Ryan;extBRA;c174;Lille;False;True;;29621.0;241000.0;6;3
+4;114;voorcontract;p8fpz5t-5;Ivan Molnár;extCUW;extCUW;Extern · Curaçao;;True;;571.0;1000.0;5;3
+4;96;voorcontract;p8hpzyz-12;Bilal Meziani;extTUN;extTUN;Extern · Tunesië;;True;;12543.0;175000.0;2;3
+4;96;voorcontract;p8hpzyz-12;Bilal Meziani;extTUN;extTUR;Extern · Turkije;;True;;12750.0;208000.0;7;3
+4;139;voorcontract;p8jmfd5-4;Simon Samassékou;extUSA;extUSA;Extern · Verenigde Staten;;True;;440.0;1000.0;5;3
+4;172;voorcontract;p8qqs18-10;Martin Ngamaleu;c75;c75;Hoffenheim;False;True;;10866.0;42000.0;5;2
+4;167;voorcontract;p8xat31-27;Aiden Brown;c146;c146;Torino;False;True;;10227.0;59000.0;6;1
+4;168;voorcontract;p95ynl-1;Iker Cruz;c193;c193;Dunkerque;False;True;;5092.0;40000.0;5;1
+4;99;voorcontract;p9kpl45-13;Abdou Nkoudou;c74;extENG;Extern · Engeland;;True;;18597.0;240000.0;2;3
+4;99;voorcontract;p9kpl45-13;Abdou Nkoudou;c74;c74;Eintracht Frankfurt;False;True;;24472.0;244000.0;6;2
+4;99;voorcontract;p9kpl45-13;Abdou Nkoudou;c74;extBOL;Extern · Bolivia;;True;;23511.0;346000.0;7;2
+4;99;voorcontract;p9kpl45-13;Abdou Nkoudou;c74;extCZE;Extern · Tsjechië;;True;;22858.0;312000.0;7;2
+4;99;voorcontract;p9kpl45-13;Abdou Nkoudou;c74;extRSA;Extern · Zuid-Afrika;;True;;24641.0;356000.0;7;2
+4;99;voorcontract;p9kpl45-13;Abdou Nkoudou;c74;extSVN;Extern · Slovenië;;True;;22031.0;288000.0;2;2
+4;99;voorcontract;p9kpl45-13;Abdou Nkoudou;c74;extSWE;Extern · Zweden;;True;;21091.0;269000.0;6;2
+4;99;voorcontract;p9kpl45-13;Abdou Nkoudou;c74;c52;Sunderland;False;True;;22346.0;260000.0;7;2
+4;154;voorcontract;pa22rrr-2;Allan;c265;c265;Paços de Ferreira;True;True;;2241.0;28000.0;6;3
+4;96;voorcontract;padbneo-0;Rayan Rousseau;c6;c6;FC Utrecht;False;True;;16937.0;156000.0;6;1
+4;92;voorcontract;pafon3f-3;Josh Jackson;c105;c105;Real Betis;False;True;;1892.0;2000.0;2;2
+4;86;voorcontract;pb8n79z-19;Franck Essomba;c119;c119;Elche;False;True;;11877.0;62000.0;6;1
+4;116;voorcontract;pc2rl1x-7;Lorenzo Longo;extSCO;extSCO;Extern · Schotland;;True;;3880.0;0.0;7;1
+4;116;voorcontract;pc2rl1x-7;Lorenzo Longo;extSCO;extFIJ;Extern · Fiji;;True;;3552.0;8000.0;7;1
+4;116;voorcontract;pc2rl1x-7;Lorenzo Longo;extSCO;c14;Excelsior;True;True;;3572.0;17000.0;6;3
+4;127;voorcontract;pd3u233-10;Lukáš Jelínek;c126;c126;Granada;False;True;;11651.0;193000.0;6;3
+4;115;voorcontract;pdgyzgo-5;Reece Stevens;c71;c71;RB Leipzig;False;True;;33771.0;171000.0;7;3
+4;115;voorcontract;pdgyzgo-5;Reece Stevens;c71;extCOD;Extern · DR Congo;;True;;33484.0;191000.0;6;2
+4;115;voorcontract;pdgyzgo-5;Reece Stevens;c71;extCRC;Extern · Costa Rica;;True;;35500.0;261000.0;7;3
+4;115;voorcontract;pdgyzgo-5;Reece Stevens;c71;extENG;Extern · Engeland;;True;;32574.0;203000.0;2;2
+4;115;voorcontract;pdgyzgo-5;Reece Stevens;c71;extNED;Extern · Nederland;;True;;32326.0;142000.0;6;2
+4;115;voorcontract;pdgyzgo-5;Reece Stevens;c71;extURU;Extern · Uruguay;;True;;33546.0;250000.0;7;3
+4;115;voorcontract;pdgyzgo-5;Reece Stevens;c71;c204;Union SG;False;True;;33094.0;251000.0;6;2
+4;115;voorcontract;pdgyzgo-5;Reece Stevens;c71;c174;Lille;False;True;;33244.0;194000.0;7;3
+4;167;voorcontract;pebeasf-1;Diego Guerrero;c1;c1;Feyenoord;False;True;;5073.0;31000.0;0;3
+4;88;voorcontract;pebjalo-6;Rubén Sánchez;c242;c85;Paderborn;False;True;;12303.0;86000.0;7;3
+4;88;voorcontract;pebjalo-6;Rubén Sánchez;c242;c242;Famalicão;False;True;;13208.0;92000.0;7;4
+4;165;voorcontract;peec47l-0;Nicolò Valentini;c64;c64;Derby County;False;True;;6728.0;90000.0;6;2
+4;129;voorcontract;pefufp0-7;Davit Kiteishvili;extEGY;extEGY;Extern · Egypte;;True;;10880.0;1000.0;2;1
+4;99;voorcontract;pfiaizh-4;Hugo Svensson;c79;c79;Augsburg;False;True;;7082.0;11000.0;4;1
+4;89;voorcontract;pfn89ar-4;Alessandro Mancini;c13;c224;RWDM;False;True;;4727.0;50000.0;5;3
+4;89;voorcontract;pfn89ar-4;Alessandro Mancini;c13;c13;Heracles Almelo;False;True;;4468.0;44000.0;6;3
+4;162;voorcontract;pfx786p-4;Luke Moore;c15;c15;SC Cambuur;False;True;;4437.0;56000.0;4;3
+4;91;voorcontract;pg2v7n3-8;Ruben Timmermans;extSWE;c176;Rennes;False;True;;28552.0;409000.0;7;2
+4;91;voorcontract;pg2v7n3-8;Ruben Timmermans;extSWE;extSWE;Extern · Zweden;;True;;32040.0;455000.0;7;2
+4;91;voorcontract;pg2v7n3-8;Ruben Timmermans;extSWE;extURU;Extern · Uruguay;;True;;31061.0;452000.0;7;3
+4;110;voorcontract;pg77dp5-15;Óscar Vega;extKOS;extENG;Extern · Engeland;;True;;8665.0;39000.0;2;2
+4;110;voorcontract;pg77dp5-15;Óscar Vega;extKOS;extCRC;Extern · Costa Rica;;True;;8597.0;34000.0;4;1
+4;110;voorcontract;pg77dp5-15;Óscar Vega;extKOS;extFRA;Extern · Frankrijk;;True;;9309.0;33000.0;2;1
+4;110;voorcontract;pg77dp5-15;Óscar Vega;extKOS;extIRQ;Extern · Irak;;True;;9685.0;75000.0;7;1
+4;110;voorcontract;pg77dp5-15;Óscar Vega;extKOS;extKOS;Extern · Kosovo;;True;;10045.0;39000.0;7;1
+4;120;voorcontract;pg8znb-5;Jelle Mertens;extALB;extALB;Extern · Albanië;;True;;689.0;5000.0;0;3
+4;120;voorcontract;pgipdv3-0;Aitor León;extENG;extENG;Extern · Engeland;;True;;10898.0;166000.0;2;2
+4;89;voorcontract;ph59pnb-0;Omri Biton;c178;c178;Brest;False;True;;9960.0;109000.0;6;2
+4;149;voorcontract;ph8z4jj-2;Richie Larin;c155;c155;Monza;False;True;;25618.0;286000.0;7;4
+4;107;voorcontract;ph9kqmb-7;Óscar Zubimendi;extSEN;extSEN;Extern · Senegal;;True;;4171.0;16000.0;2;2
+4;164;voorcontract;phzd4hd-13;Jovane Fortes;c188;c188;Le Havre;False;True;;4895.0;56000.0;7;3
+4;124;voorcontract;pianeyu-5;Mehdi Chaalali;extOMA;extOMA;Extern · Oman;;True;;2798.0;38000.0;2;2
+4;92;voorcontract;pidlubw-3;Ahn Seol-young;extMEX;extMEX;Extern · Mexico;;True;;11365.0;87000.0;2;3
+4;111;voorcontract;piiya00-4;Berkan Şimşek;extPOL;c180;Toulouse;False;True;;27422.0;1000.0;6;1
+4;111;voorcontract;piiya00-4;Berkan Şimşek;extPOL;extPOL;Extern · Polen;;True;;27577.0;1000.0;7;1
+4;119;voorcontract;pix0b4h-0;Benedikt Krüger;extBOL;extBOL;Extern · Bolivia;;True;;8865.0;82000.0;7;1
+4;96;voorcontract;pixics5-1;Matt Anderson;extBEL;extBEL;Extern · België;;True;;8585.0;58000.0;6;3
+4;105;voorcontract;pj930bu-18;Érick González;extCAN;extCAN;Extern · Canada;;True;;7304.0;89000.0;6;3
+4;97;voorcontract;pjgziif-6;Leon Kaiser;c195;c195;Guingamp;True;True;;1128.0;4000.0;2;1
+4;89;voorcontract;pjish99-4;Bebé Monteiro;c182;c182;Lorient;False;True;;8648.0;34000.0;6;1
+4;168;voorcontract;pjlimel-0;Cheikh Seck;c236;c236;Oostende;True;True;;67.0;0.0;2;2
+4;92;voorcontract;pkvfkmy-8;Hugo Iglesias;extCIV;extCIV;Extern · Ivoorkust;;True;;4410.0;11000.0;6;3
+4;147;voorcontract;plxykjh-3;Arthur Desmet;extCPV;extCPV;Extern · Kaapverdië;;True;;684.0;5000.0;0;2
+4;100;voorcontract;pm6cupl-9;Jordan Campbell;c218;c218;Beveren;False;True;;8718.0;111000.0;7;3
+4;90;voorcontract;pm8l4ck-5;Abdou Sangaré;c177;c177;Strasbourg;False;True;;19369.0;189000.0;7;4
+4;102;voorcontract;pmeje0d-4;Quinten Meijer;extJOR;extJOR;Extern · Jordanië;;True;;5450.0;1000.0;5;1
+4;123;voorcontract;pmg3d6-19;Raphaël Camara;c174;c174;Lille;False;True;;23478.0;177000.0;6;2
+4;94;voorcontract;pmpu8g4-1;Willian Mena;c253;c253;Académico Viseu;False;True;;6211.0;15000.0;6;1
+4;142;voorcontract;pn44w31-3;Magnus Jacobsen;c15;c15;SC Cambuur;False;True;;4642.0;12000.0;6;2
+4;106;voorcontract;pngpl7c-6;Maximilian Graf;extCRO;extCRO;Extern · Kroatië;;True;;1313.0;3000.0;2;1
+4;115;voorcontract;pnqno9n-2;Elias Bogaert;extNGA;extNGA;Extern · Nigeria;;True;;9382.0;60000.0;6;1
+4;90;voorcontract;po1uj52-8;Sékou Ba;c85;c85;Paderborn;False;True;;11556.0;92000.0;7;3
+4;101;voorcontract;poa2jht-12;Dominik Perković;extCZE;c174;Lille;False;True;;24702.0;43000.0;6;3
+4;101;voorcontract;poa2jht-12;Dominik Perković;extCZE;extALG;Extern · Algerije;;True;;24946.0;67000.0;7;2
+4;101;voorcontract;poa2jht-12;Dominik Perković;extCZE;extCZE;Extern · Tsjechië;;True;;28351.0;123000.0;7;1
+4;101;voorcontract;poa2jht-12;Dominik Perković;extCZE;extURU;Extern · Uruguay;;True;;25370.0;63000.0;7;2
+4;101;voorcontract;poa2jht-12;Dominik Perković;extCZE;c137;Roma;False;True;;25392.0;18000.0;4;2
+4;101;voorcontract;poa2jht-12;Dominik Perković;extCZE;c74;Eintracht Frankfurt;False;True;;25636.0;3000.0;6;1
+4;101;voorcontract;poa2jht-12;Dominik Perković;extCZE;c204;Union SG;False;True;;25155.0;43000.0;6;2
+4;98;voorcontract;poiv18e-4;Tom Fuchs;c129;c129;Sporting Gijón;False;True;;3896.0;28000.0;4;2
+4;105;voorcontract;pok256s-15;Samuel Teixeira;c76;c76;Werder Bremen;False;True;;21483.0;313000.0;7;2
+4;128;voorcontract;popijdy-13;Armando Bytyqi;extSRB;c122;Racing Santander;False;True;;13444.0;104000.0;7;2
+4;128;voorcontract;popijdy-13;Armando Bytyqi;extSRB;extSRB;Extern · Servië;;True;;16043.0;79000.0;6;3
+4;128;voorcontract;popijdy-13;Armando Bytyqi;extSRB;c80;Wolfsburg;False;True;;15342.0;63000.0;5;2
+4;109;voorcontract;pozyi6z-6;Tunde Okeke;c75;c75;Hoffenheim;False;True;;10956.0;141000.0;4;3
+4;164;voorcontract;pp4loqi-5;Arne Mertens;c208;c208;Gent;False;True;;8559.0;108000.0;4;1
+4;94;voorcontract;pp8cdvd-4;Bilal Benjelloun;c202;c202;Bastia;True;True;;2881.0;12000.0;7;1
+4;114;voorcontract;ppe0y9p-16;Mateo Kovačević;extIRQ;extIRQ;Extern · Irak;;True;;9519.0;17000.0;7;1
+4;87;voorcontract;ppy04ds-0;Jack Barnes;c64;c64;Derby County;False;True;;8978.0;63000.0;7;3
+4;89;voorcontract;pqdiumc-5;Jalen Jackson;extCMR;extCMR;Extern · Kameroen;;True;;5322.0;16000.0;6;2
+4;153;voorcontract;pql0qz7-2;Antoine Bertrand;c100;c100;Greuther Fürth;False;True;;2007.0;21000.0;4;3
+4;101;voorcontract;pql38la-16;Raúl Fernández;extGER;extGER;Extern · Duitsland;;True;;10037.0;90000.0;2;2
+4;98;voorcontract;pqmcnu8-1;Giovanni Lombardo;extCZE;extCZE;Extern · Tsjechië;;True;;27271.0;189000.0;2;1
+4;124;voorcontract;pqtcziy-19;Moussa Kouamé;extFIN;extFIN;Extern · Finland;;True;;3121.0;11000.0;7;1
+4;113;voorcontract;pr63gv6-16;Krépin Essomba;c60;c60;Stoke City;False;True;;2390.0;11000.0;4;1
+4;109;voorcontract;praogi3-3;Dávid Tóth;c14;c14;Excelsior;True;True;;3898.0;12000.0;7;2
+4;100;voorcontract;prqb2m4-5;Ahn Hyun-woo;extPOL;extPOL;Extern · Polen;;True;;8693.0;29000.0;6;1
+4;172;voorcontract;prrjbiy-6;Jamal Fischer;c89;c89;St. Pauli;False;True;;1753.0;25000.0;2;3
+4;106;voorcontract;psgcy04-18;Jackson Baker;c251;c251;Nacional;False;True;;8132.0;30000.0;7;1
+4;90;voorcontract;psx5yho-16;Idrissa Coulibaly;extCUW;extCUW;Extern · Curaçao;;True;;474.0;2000.0;5;2
+4;164;voorcontract;pt75k6n-17;Amadou Diallo;c146;c146;Torino;False;True;;3144.0;35000.0;2;2
+4;94;voorcontract;pt7sne-12;Barış Şahin;c17;c17;NAC Breda;False;True;;5775.0;106000.0;6;3
+4;87;voorcontract;pt97ptf-26;Sékou Diomandé;c42;c42;Brighton;False;True;;83555.0;1153000.0;7;1
+4;88;voorcontract;ptjpdw1-4;Stijn Brouwer;c222;c222;Lommel;True;True;;1481.0;3000.0;4;3
+4;147;voorcontract;puf5m0u-2;Sofiane Touati;extBOL;extARG;Extern · Argentinië;;True;;15483.0;49000.0;5;1
+4;147;voorcontract;puf5m0u-2;Sofiane Touati;extBOL;extBOL;Extern · Bolivia;;True;;20420.0;141000.0;7;1
+4;147;voorcontract;puf5m0u-2;Sofiane Touati;extBOL;extSUI;Extern · Zwitserland;;True;;19860.0;62000.0;7;1
+4;112;voorcontract;puhbu63-2;Matthew Bell;c156;c156;Palermo;False;True;;5448.0;25000.0;6;1
+4;106;voorcontract;puiaqdc-25;Luca Longo;c139;c139;Juventus;False;True;;22993.0;30000.0;7;3
+4;106;voorcontract;puiaqdc-25;Luca Longo;c139;extPOL;Extern · Polen;;True;;23711.0;45000.0;7;2
+4;161;voorcontract;pul3kni-18;Karl Kouyaté;extEGY;extEGY;Extern · Egypte;;True;;544.0;1000.0;2;1
+4;142;voorcontract;pusac2b-24;Mattia Rizzo;extTUN;extTUN;Extern · Tunesië;;True;;5272.0;13000.0;5;1
+4;90;voorcontract;puygsos-6;Nathan Petit;c222;c222;Lommel;True;True;;1954.0;12000.0;6;3
+4;91;voorcontract;pvb5viv-22;Antoine Chukwu;extMAR;extMAR;Extern · Marokko;;True;;15515.0;187000.0;7;3
+4;92;voorcontract;pvl5h7u-21;Adrien Michel;c197;c197;Pau;False;True;;4469.0;44000.0;7;1
+4;92;voorcontract;pvsdoq4-1;Ibrahim Guerin;c193;c193;Dunkerque;False;True;;4342.0;32000.0;6;2
+4;117;voorcontract;pvt3mhp-7;Hamza Rahmani;extAUS;extAUS;Extern · Australië;;True;;7612.0;52000.0;5;1
+4;166;voorcontract;pw0smkv-4;Nuno Marques;c192;c192;Rodez;False;True;;3545.0;4000.0;4;1
+4;127;voorcontract;pwccw42-3;Ayoub Haddad;c9;c9;Sparta Rotterdam;False;True;;2707.0;33000.0;6;1
+4;106;voorcontract;pxf9ahw-2;Sander van den Heuvel;c162;c162;Empoli;False;True;;2906.0;15000.0;4;3
+4;135;voorcontract;pxp4iey-14;Rory McCarthy;extFRA;extFRA;Extern · Frankrijk;;True;;2263.0;9000.0;2;1
+4;129;voorcontract;pxygpb8-6;Wout Kuipers;c161;c161;Catanzaro;True;True;;610.0;1000.0;6;1
+4;91;voorcontract;pxz9it2-1;Dirk Koster;extHUN;extHUN;Extern · Hongarije;;True;;7242.0;35000.0;7;3
+4;124;voorcontract;pyifwp6-4;Quinten Brouwer;c132;c132;Tenerife;False;True;;5494.0;66000.0;6;3
+4;95;voorcontract;pyp7kbr-8;Gabriel Ramos;c1;c1;Feyenoord;False;True;;24361.0;48000.0;7;1
+4;95;voorcontract;pyp7kbr-8;Gabriel Ramos;c1;extRSA;Extern · Zuid-Afrika;;True;;23023.0;102000.0;7;1
+4;121;voorcontract;pyrq991-9;Kire Serafimov;c81;c81;Union Berlin;False;True;;6742.0;33000.0;6;1
+4;103;voorcontract;pysf1qn-14;Florent Krasniqi;c125;c125;Real Oviedo;False;True;;9239.0;134000.0;5;2
+4;88;voorcontract;pz5k5op-3;Wilfried Mercier;c224;c224;RWDM;False;True;;4353.0;20000.0;5;1
+4;98;voorcontract;pz7w32p-7;Francesco Bruno;extITA;c52;Sunderland;False;True;;13802.0;71000.0;6;2
+4;98;voorcontract;pz7w32p-7;Francesco Bruno;extITA;extITA;Extern · Italië;;True;;13247.0;78000.0;7;3
+4;117;voorcontract;pzuy69i-6;Jan Kučera;c180;c180;Toulouse;False;True;;12688.0;127000.0;5;2

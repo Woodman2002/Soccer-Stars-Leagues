@@ -1,0 +1,34 @@
+jaar;dag;duel;club;naam;reeks;start;zomer;aanwezig;bank;gehuurd;verhuurd;afwezig;interland;blessure;schorsing;ontbrekend
+1;41;f64;c45;Everton;league;8;8;8;1;0;1;2;2;0;0;Rasmus Lehtonen, Christian Lee
+1;41;f64;c42;Brighton;league;9;8;8;1;0;2;2;2;0;0;Reece Palmer, Taras Kravchenko
+1;41;f67;c46;Crystal Palace;league;11;9;9;1;0;2;3;3;0;0;Irakli Gelashvili, Samuel Bello, Jesús Jiménez
+1;41;f67;c47;Nottingham Forest;league;8;8;8;1;3;4;2;2;0;0;Hamdi Fahmy, Filip Kamiński
+1;70;f76;c47;Nottingham Forest;league;8;8;8;1;3;4;2;2;0;0;Hamdi Fahmy, Filip Kamiński
+1;70;f77;c46;Crystal Palace;league;11;9;9;1;0;2;3;3;0;0;Irakli Gelashvili, Andreas Knudsen, Jesús Jiménez
+1;41;f293;c151;Parma;league;8;7;7;1;0;1;1;1;0;0;Abdou Dieng
+1;41;f294;c144;Bologna;league;9;7;7;1;0;2;1;1;0;0;Leonidas Bianchi
+1;70;f306;c144;Bologna;league;9;7;7;1;0;2;1;1;0;0;Leonidas Bianchi
+1;70;f307;c151;Parma;league;8;7;7;1;0;1;1;1;0;0;Abdou Dieng
+1;96;f317;c151;Parma;league;8;7;7;1;0;1;1;1;0;0;Abdou Dieng
+1;146;f509;c106;Villarreal;league;10;7;7;1;0;3;1;0;1;0;Pedro Prieto
+1;41;f521;c113;Alavés;league;7;8;8;1;4;4;2;2;0;0;Pontus Karlsson, Marko Kostić
+1;70;f534;c113;Alavés;league;7;8;8;1;4;4;2;2;0;0;Pontus Karlsson, Marko Kostić
+1;90;f542;c113;Alavés;league;7;8;7;1;3;4;1;0;1;0;Nico Graf
+1;41;f976;c178;Brest;league;7;7;7;1;0;0;1;1;0;0;Willum Einarsson
+1;70;f988;c178;Brest;league;7;7;7;1;0;0;1;1;0;0;Willum Einarsson
+1;41;f1433;c246;Moreirense;league;8;7;7;1;0;1;1;1;0;0;Riechedly Hooi
+1;70;f1447;c246;Moreirense;league;8;7;7;1;0;1;1;1;0;0;Riechedly Hooi
+2;41;f64;c42;Brighton;league;10;8;8;1;0;2;2;2;0;0;Renan Freitas, Taras Kravchenko
+2;41;f65;c37;Chelsea;league;9;8;8;1;1;1;2;2;0;0;Jonas Kristiansen, Yassine Tazi
+2;41;f67;c43;Bournemouth;league;10;7;7;0;1;5;2;2;0;0;Rúben Nunes, Nicolás Paz
+2;70;f77;c43;Bournemouth;league;10;7;7;0;1;5;2;2;0;0;Rúben Nunes, Nicolás Paz
+2;70;f305;c148;Udinese;league;9;8;8;1;0;1;2;1;1;0;Jesper Johansson, Nicolò Grasso
+2;41;f1207;c9;Sparta Rotterdam;league;9;8;8;1;0;1;2;2;0;0;Orri Kristjánsson, Ondrej Polák
+2;70;f1217;c9;Sparta Rotterdam;league;9;8;8;1;0;1;2;2;0;0;Orri Kristjánsson, Ondrej Polák
+2;27;f1480;c246;Moreirense;league;6;6;6;1;0;0;0;0;0;0;
+2;34;f1485;c246;Moreirense;league;6;6;6;1;0;0;0;0;0;0;
+2;41;f1490;c246;Moreirense;league;6;6;6;1;0;0;0;0;0;0;
+2;55;f1495;c246;Moreirense;league;6;6;6;1;0;0;0;0;0;0;
+2;37;f1861;c173;Lyon;euro;10;8;9;1;1;1;3;0;3;0;Aurélien Traoré, Désiré Legrand, Sebastián Correa
+2;23;f1959;c68;Bayern München;supercup;9;8;6;1;0;3;0;0;0;0;
+2;51;f2063;c246;Moreirense;cup;6;6;6;1;0;0;0;0;0;0;

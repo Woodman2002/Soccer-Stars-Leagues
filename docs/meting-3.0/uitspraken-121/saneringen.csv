@@ -1,0 +1,197 @@
+﻿id;club;begin;eerste;vanaf;tot;einde;dagen;eerdere_opheffing;terugval_na_dagen;jaar
+c14;Excelsior;S1 d7;uitgavenbeperking;7;S1 d20;hersteld;13;;;1
+c27;FC Den Bosch;S1 d7;uitgavenbeperking;7;S1 d20;hersteld;13;;;1
+c32;MVV Maastricht;S1 d7;uitgavenbeperking;7;S1 d20;hersteld;13;;;1
+c50;West Ham;S1 d7;uitgavenbeperking;7;S1 d18;hersteld;11;;;1
+c64;Derby County;S1 d7;uitgavenbeperking;7;S1 d20;hersteld;13;;;1
+c91;Nürnberg;S1 d7;uitgavenbeperking;7;S1 d20;hersteld;13;;;1
+c93;Darmstadt;S1 d7;uitgavenbeperking;7;S1 d20;hersteld;13;;;1
+c99;Fortuna Düsseldorf;S1 d7;uitgavenbeperking;7;S1 d20;hersteld;13;;;1
+c106;Villarreal;S1 d7;uitgavenbeperking;7;S1 d18;hersteld;11;;;1
+c124;Eibar;S1 d7;uitgavenbeperking;7;S1 d12;hersteld;5;;;1
+c128;Leganés;S1 d7;uitgavenbeperking;7;S1 d18;hersteld;11;;;1
+c133;Mirandés;S1 d7;uitgavenbeperking;7;S1 d20;hersteld;13;;;1
+c138;AC Milan;S1 d7;uitgavenbeperking;7;S1 d20;hersteld;13;;;1
+c148;Udinese;S1 d7;uitgavenbeperking;7;S1 d18;hersteld;11;;;1
+c163;Cesena;S1 d7;uitgavenbeperking;7;S1 d18;hersteld;11;;;1
+c166;Sampdoria;S1 d7;uitgavenbeperking;7;S1 d8;hersteld;1;;;1
+c169;Brescia;S1 d7;uitgavenbeperking;7;S1 d20;hersteld;13;;;1
+c178;Brest;S1 d7;uitgavenbeperking;7;S2 d7;hersteld;172;;;1
+c219;Beerschot;S1 d7;uitgavenbeperking;7;S1 d20;hersteld;13;;;1
+c220;La Louvière;S1 d7;uitgavenbeperking;7;S1 d18;hersteld;11;;;1
+c223;Dender;S1 d7;uitgavenbeperking;7;S1 d18;hersteld;11;;;1
+c232;Heist;S1 d7;uitgavenbeperking;7;S1 d20;hersteld;13;;;1
+c235;Deinze;S1 d7;uitgavenbeperking;7;S1 d18;hersteld;11;;;1
+c242;Famalicão;S1 d7;uitgavenbeperking;7;S1 d20;hersteld;13;;;1
+c246;Moreirense;S1 d7;uitgavenbeperking;7;S1 d7;hersteld;0;;;1
+c255;Leiria;S1 d7;uitgavenbeperking;7;S1 d18;hersteld;11;;;1
+c259;Penafiel;S1 d7;uitgavenbeperking;7;S1 d18;hersteld;11;;;1
+c267;Belenenses;S1 d7;uitgavenbeperking;7;S1 d20;hersteld;13;;;1
+c271;Boavista;S1 d7;uitgavenbeperking;7;S1 d20;hersteld;13;;;1
+c198;Clermont;S1 d14;uitgavenbeperking;14;S1 d18;hersteld;4;;;1
+c232;Heist;S1 d35;uitgavenbeperking;35;S1 d42;hersteld;7;S1 d20;15;1
+c100;Greuther Fürth;S1 d42;uitgavenbeperking;42;S1 d49;hersteld;7;;;1
+c232;Heist;S1 d49;uitgavenbeperking;49;S1 d51;hersteld;2;S1 d42;7;1
+c100;Greuther Fürth;S1 d70;uitgavenbeperking;70;S1 d77;hersteld;7;S1 d49;21;1
+c100;Greuther Fürth;S1 d119;uitgavenbeperking;119;S1 d154;hersteld;35;S1 d77;42;1
+c100;Greuther Fürth;S1 d161;uitgavenbeperking;161;S1 d164;hersteld;3;S1 d154;7;1
+c163;Cesena;S1 d172;toezicht;172;S2 d9;hersteld;9;S1 d18;154;1
+c167;Bari;S1 d172;herstelplan;172;S2 d1;hersteld;1;;;1
+c204;Union SG;S1 d172;toezicht;172;S2 d18;hersteld;18;;;1
+c232;Heist;S1 d172;toezicht;172;S2 d2;hersteld;2;S1 d51;121;1
+c256;Torreense;S1 d172;toezicht;172;S2 d0;hersteld;0;;;1
+c26;Vitesse;S1 d172;herstelplan;172;S2 d0;hersteld;0;;;1
+c262;Felgueiras;S1 d172;herstelplan;172;S2 d2;hersteld;2;;;1
+c95;Magdeburg;S1 d172;toezicht;172;S2 d2;hersteld;2;;;1
+c30;TOP Oss;S2 d7;uitgavenbeperking;179;S2 d18;hersteld;11;;;2
+c21;RKC Waalwijk;S2 d14;uitgavenbeperking;186;S2 d18;hersteld;4;;;2
+c255;Leiria;S2 d14;uitgavenbeperking;186;S2 d18;hersteld;4;S1 d18;168;2
+c256;Torreense;S2 d14;verbod;186;S2 d18;hersteld;4;S2 d0;14;2
+c233;Tubize;S2 d105;uitgavenbeperking;277;S2 d164;hersteld;59;;;2
+c61;Portsmouth;S2 d112;uitgavenbeperking;284;S2 d119;hersteld;7;;;2
+c61;Portsmouth;S2 d126;uitgavenbeperking;298;S2 d172;hersteld;46;S2 d119;7;2
+c242;Famalicão;S2 d133;uitgavenbeperking;305;S2 d140;hersteld;7;S1 d20;285;2
+c232;Heist;S2 d161;verbod;333;S5 d35;failliet;390;S2 d2;159;2
+c242;Famalicão;S2 d161;uitgavenbeperking;333;S2 d162;hersteld;1;S2 d140;21;2
+c268;Mafra;S2 d161;uitgavenbeperking;333;S2 d168;hersteld;7;;;2
+c135;Zaragoza;S2 d172;toezicht;344;S3 d18;hersteld;18;;;2
+c161;Catanzaro;S2 d172;toezicht;344;S3 d7;hersteld;7;;;2
+c169;Brescia;S2 d172;toezicht;344;S3 d2;hersteld;2;S1 d20;324;2
+c222;Lommel;S2 d172;waarschuwing;344;S3 d18;hersteld;18;;;2
+c230;Virton;S2 d172;toezicht;344;S3 d20;hersteld;20;;;2
+c231;Seraing;S2 d172;toezicht;344;S3 d2;hersteld;2;;;2
+c233;Tubize;S2 d172;toezicht;344;S3 d18;hersteld;18;S2 d164;8;2
+c251;Nacional;S2 d172;herstelplan;344;S3 d0;hersteld;0;;;2
+c271;Boavista;S2 d172;toezicht;344;S3 d2;hersteld;2;S1 d20;324;2
+c31;FC Eindhoven;S2 d172;toezicht;344;S3 d0;hersteld;0;;;2
+c32;MVV Maastricht;S2 d172;toezicht;344;S3 d2;hersteld;2;S1 d20;324;2
+c130;Valladolid;S3 d7;uitgavenbeperking;351;S3 d18;hersteld;11;;;3
+c187;Nantes;S3 d7;uitgavenbeperking;351;S3 d20;hersteld;13;;;3
+c231;Seraing;S3 d7;verbod;351;S3 d18;hersteld;11;S3 d2;5;3
+c262;Felgueiras;S3 d7;uitgavenbeperking;351;S3 d18;hersteld;11;S2 d2;177;3
+c32;MVV Maastricht;S3 d14;verbod;358;S3 d18;hersteld;4;S3 d2;12;3
+c101;Preußen Münster;S3 d14;uitgavenbeperking;358;S3 d18;hersteld;4;;;3
+c242;Famalicão;S3 d14;uitgavenbeperking;358;S3 d18;hersteld;4;S2 d162;24;3
+c22;Willem II;S3 d42;uitgavenbeperking;386;S3 d49;hersteld;7;;;3
+c230;Virton;S3 d49;verbod;393;S3 d52;hersteld;3;S3 d20;29;3
+c230;Virton;S3 d70;verbod;414;S3 d91;hersteld;21;S3 d52;18;3
+c96;Karlsruher SC;S3 d84;uitgavenbeperking;428;S3 d91;hersteld;7;;;3
+c242;Famalicão;S3 d84;herstelplan;428;S3 d91;hersteld;7;S3 d18;66;3
+c22;Willem II;S3 d91;uitgavenbeperking;435;S3 d91;hersteld;0;S3 d49;42;3
+c163;Cesena;S3 d91;uitgavenbeperking;435;S3 d91;hersteld;0;S2 d9;254;3
+c22;Willem II;S3 d98;uitgavenbeperking;442;S3 d105;hersteld;7;S3 d91;7;3
+c67;Plymouth Argyle;S3 d98;uitgavenbeperking;442;S3 d172;hersteld;74;;;3
+c96;Karlsruher SC;S3 d98;uitgavenbeperking;442;S3 d105;hersteld;7;S3 d91;7;3
+c163;Cesena;S3 d98;uitgavenbeperking;442;S3 d105;hersteld;7;S3 d91;7;3
+c163;Cesena;S3 d112;uitgavenbeperking;456;S3 d172;hersteld;60;S3 d105;7;3
+c26;Vitesse;S3 d119;uitgavenbeperking;463;S3 d172;hersteld;53;S2 d0;291;3
+c96;Karlsruher SC;S3 d119;uitgavenbeperking;463;S3 d126;hersteld;7;S3 d105;14;3
+c242;Famalicão;S3 d119;uitgavenbeperking;463;S3 d172;hersteld;53;S3 d91;28;3
+c22;Willem II;S3 d126;uitgavenbeperking;470;S3 d133;hersteld;7;S3 d105;21;3
+c101;Preußen Münster;S3 d126;uitgavenbeperking;470;S3 d133;hersteld;7;S3 d18;108;3
+c161;Catanzaro;S3 d126;verbod;470;S3 d172;hersteld;46;S3 d7;119;3
+c230;Virton;S3 d133;toezicht;477;S4 d172;failliet;211;S3 d91;42;3
+c101;Preußen Münster;S3 d140;uitgavenbeperking;484;S3 d147;hersteld;7;S3 d133;7;3
+c96;Karlsruher SC;S3 d147;uitgavenbeperking;491;S3 d164;hersteld;17;S3 d126;21;3
+c19;FC Volendam;S3 d161;uitgavenbeperking;505;S3 d162;hersteld;1;;;3
+c133;Mirandés;S3 d161;uitgavenbeperking;505;S3 d164;hersteld;3;S1 d20;485;3
+c164;Juve Stabia;S3 d172;toezicht;516;S4 d18;hersteld;18;;;3
+c167;Bari;S3 d172;toezicht;516;S4 d1;hersteld;1;S2 d1;343;3
+c203;Caen;S3 d172;toezicht;516;S4 d0;hersteld;0;;;3
+c236;Oostende;S3 d172;toezicht;516;S4 d18;hersteld;18;;;3
+c237;Roeselare;S3 d172;toezicht;516;S4 d18;hersteld;18;;;3
+c25;FC Emmen;S3 d172;toezicht;516;S4 d18;hersteld;18;;;3
+c256;Torreense;S3 d172;toezicht;516;S4 d18;hersteld;18;S2 d18;326;3
+c60;Stoke City;S3 d172;herstelplan;516;S4 d0;hersteld;0;;;3
+c32;MVV Maastricht;S3 d172;puntenaftrek;516;S4 d18;hersteld;18;S3 d18;154;3
+c16;ADO Den Haag;S4 d7;uitgavenbeperking;523;S4 d18;hersteld;11;;;4
+c73;Freiburg;S4 d7;uitgavenbeperking;523;S4 d91;hersteld;84;;;4
+c165;Spezia;S4 d7;uitgavenbeperking;523;S4 d18;hersteld;11;;;4
+c225;Patro Eisden;S4 d7;uitgavenbeperking;523;S4 d20;hersteld;13;;;4
+c257;Farense;S4 d7;uitgavenbeperking;523;S4 d18;hersteld;11;;;4
+c17;NAC Breda;S4 d14;uitgavenbeperking;530;S4 d18;hersteld;4;;;4
+c191;Annecy;S4 d14;uitgavenbeperking;530;S4 d18;hersteld;4;;;4
+c270;Amarante;S4 d14;uitgavenbeperking;530;S4 d20;hersteld;6;;;4
+c32;MVV Maastricht;S4 d21;verbod;537;S4 d28;hersteld;7;S4 d18;3;4
+c32;MVV Maastricht;S4 d35;verbod;551;S4 d52;hersteld;17;S4 d28;7;4
+c242;Famalicão;S4 d35;uitgavenbeperking;551;S4 d37;hersteld;2;S3 d172;35;4
+c100;Greuther Fürth;S4 d63;uitgavenbeperking;579;S4 d91;hersteld;28;S1 d164;415;4
+c32;MVV Maastricht;S4 d70;verbod;586;S4 d71;hersteld;1;S4 d52;18;4
+c32;MVV Maastricht;S4 d77;verbod;593;S5 d18;hersteld;113;S4 d71;6;4
+c270;Amarante;S4 d84;uitgavenbeperking;600;S4 d91;hersteld;7;S4 d20;64;4
+c196;Dijon;S4 d91;uitgavenbeperking;607;S4 d91;hersteld;0;;;4
+c19;FC Volendam;S4 d98;uitgavenbeperking;614;S4 d105;hersteld;7;S3 d162;108;4
+c101;Preußen Münster;S4 d98;uitgavenbeperking;614;S4 d167;hersteld;69;S3 d147;123;4
+c266;Feirense;S4 d105;uitgavenbeperking;621;S5 d2;hersteld;69;;;4
+c19;FC Volendam;S4 d112;uitgavenbeperking;628;;lopend;;S4 d105;7;4
+c73;Freiburg;S4 d112;uitgavenbeperking;628;S4 d119;hersteld;7;S4 d91;21;4
+c100;Greuther Fürth;S4 d112;uitgavenbeperking;628;S4 d164;hersteld;52;S4 d91;21;4
+c247;Arouca;S4 d119;uitgavenbeperking;635;S4 d126;hersteld;7;;;4
+c165;Spezia;S4 d126;uitgavenbeperking;642;S4 d133;hersteld;7;S4 d18;108;4
+c196;Dijon;S4 d126;uitgavenbeperking;642;S4 d164;hersteld;38;S4 d91;35;4
+c31;FC Eindhoven;S4 d133;uitgavenbeperking;649;S4 d154;hersteld;21;S3 d0;305;4
+c169;Brescia;S4 d133;uitgavenbeperking;649;S5 d7;hersteld;46;S3 d2;303;4
+c165;Spezia;S4 d140;uitgavenbeperking;656;S4 d147;hersteld;7;S4 d133;7;4
+c256;Torreense;S4 d147;herstelplan;663;S4 d154;hersteld;7;S4 d18;129;4
+c31;FC Eindhoven;S4 d161;uitgavenbeperking;677;S4 d172;hersteld;11;S4 d154;7;4
+c61;Portsmouth;S4 d161;uitgavenbeperking;677;S4 d164;hersteld;3;S2 d172;333;4
+c165;Spezia;S4 d168;uitgavenbeperking;684;S4 d172;hersteld;4;S4 d147;21;4
+c100;Greuther Fürth;S4 d172;toezicht;688;S5 d2;hersteld;2;S4 d164;8;4
+c124;Eibar;S4 d172;toezicht;688;S5 d0;hersteld;0;S1 d12;676;4
+c162;Empoli;S4 d172;toezicht;688;S5 d0;hersteld;0;;;4
+c17;NAC Breda;S4 d172;toezicht;688;S5 d18;hersteld;18;S4 d18;154;4
+c224;RWDM;S4 d172;toezicht;688;S5 d18;hersteld;18;;;4
+c233;Tubize;S4 d172;toezicht;688;S5 d2;hersteld;2;S3 d18;326;4
+c234;Knokke;S4 d172;toezicht;688;S5 d2;hersteld;2;;;4
+c26;Vitesse;S4 d172;toezicht;688;S5 d172;failliet;172;S3 d172;172;4
+c271;Boavista;S4 d172;toezicht;688;;lopend;;S3 d2;342;4
+c65;Watford;S4 d172;toezicht;688;S5 d2;hersteld;2;;;4
+c18;Telstar;S5 d7;uitgavenbeperking;695;S5 d20;hersteld;13;;;5
+c23;Roda JC Kerkrade;S5 d7;uitgavenbeperking;695;S5 d18;hersteld;11;;;5
+c29;FC Dordrecht;S5 d7;uitgavenbeperking;695;;lopend;;;;5
+c79;Augsburg;S5 d7;uitgavenbeperking;695;S5 d20;hersteld;13;;;5
+c95;Magdeburg;S5 d7;uitgavenbeperking;695;S5 d18;hersteld;11;S2 d2;521;5
+c165;Spezia;S5 d7;uitgavenbeperking;695;S5 d18;hersteld;11;S4 d172;7;5
+c200;Laval;S5 d7;uitgavenbeperking;695;S5 d18;hersteld;11;;;5
+c203;Caen;S5 d7;uitgavenbeperking;695;S5 d18;hersteld;11;S4 d0;179;5
+c244;Gil Vicente;S5 d7;uitgavenbeperking;695;S5 d18;hersteld;11;;;5
+c162;Empoli;S5 d14;verbod;702;S5 d18;hersteld;4;S5 d0;14;5
+c229;Lokeren;S5 d14;uitgavenbeperking;702;S5 d18;hersteld;4;;;5
+c266;Feirense;S5 d14;uitgavenbeperking;702;S5 d18;hersteld;4;S5 d2;12;5
+c242;Famalicão;S5 d49;uitgavenbeperking;737;S5 d164;hersteld;115;S4 d37;184;5
+c162;Empoli;S5 d91;verbod;779;S5 d91;hersteld;0;S5 d18;73;5
+c229;Lokeren;S5 d105;uitgavenbeperking;793;S5 d172;hersteld;67;S5 d18;87;5
+c268;Mafra;S5 d112;uitgavenbeperking;800;;lopend;;S2 d168;460;5
+c162;Empoli;S5 d126;verbod;814;S5 d172;hersteld;46;S5 d91;35;5
+c234;Knokke;S5 d140;toezicht;828;;lopend;;S5 d2;138;5
+c101;Preußen Münster;S5 d147;toezicht;835;S5 d154;hersteld;7;S4 d167;152;5
+c224;RWDM;S5 d147;verbod;835;S5 d164;hersteld;17;S5 d18;129;5
+c133;Mirandés;S5 d154;uitgavenbeperking;842;S5 d172;hersteld;18;S3 d164;334;5
+c270;Amarante;S5 d154;uitgavenbeperking;842;;lopend;;S4 d91;235;5
+c101;Preußen Münster;S5 d161;uitgavenbeperking;849;S5 d172;hersteld;11;S5 d154;7;5
+c201;Amiens;S5 d161;uitgavenbeperking;849;S5 d162;hersteld;1;;;5
+c220;La Louvière;S5 d161;uitgavenbeperking;849;S5 d172;hersteld;11;S1 d18;831;5
+c256;Torreense;S5 d161;uitgavenbeperking;849;S5 d162;hersteld;1;S4 d154;179;5
+c185;Saint-Étienne;S5 d168;uitgavenbeperking;856;S5 d172;hersteld;4;;;5
+c135;Zaragoza;S5 d172;toezicht;860;;lopend;;S3 d18;498;5
+c163;Cesena;S5 d172;toezicht;860;;lopend;;S3 d172;344;5
+c167;Bari;S5 d172;herstelplan;860;;lopend;;S4 d1;343;5
+c169;Brescia;S5 d172;toezicht;860;;lopend;;S5 d7;165;5
+c193;Dunkerque;S5 d172;toezicht;860;;lopend;;;;5
+c194;Bordeaux;S5 d172;herstelplan;860;;lopend;;;;5
+c196;Dijon;S5 d172;toezicht;860;;lopend;;S4 d164;180;5
+c22;Willem II;S5 d172;toezicht;860;;lopend;;S3 d133;383;5
+c230;Virton;S5 d172;toezicht;860;;lopend;;;;5
+c237;Roeselare;S5 d172;toezicht;860;;lopend;;S4 d18;326;5
+c246;Moreirense;S5 d172;toezicht;860;;lopend;;S1 d7;853;5
+c25;FC Emmen;S5 d172;toezicht;860;;lopend;;S4 d18;326;5
+c252;Tondela;S5 d172;toezicht;860;;lopend;;;;5
+c262;Felgueiras;S5 d172;herstelplan;860;;lopend;;S3 d18;498;5
+c27;FC Den Bosch;S5 d172;toezicht;860;;lopend;;S1 d20;840;5
+c32;MVV Maastricht;S5 d172;herstelplan;860;;lopend;;S5 d18;154;5
+c57;West Brom;S5 d172;toezicht;860;;lopend;;;;5
+c58;Sheffield United;S5 d172;toezicht;860;;lopend;;;;5
+c67;Plymouth Argyle;S5 d172;toezicht;860;;lopend;;S3 d172;344;5
+c79;Augsburg;S5 d172;toezicht;860;;lopend;;S5 d20;152;5
+c98;Dynamo Dresden;S5 d172;toezicht;860;;lopend;;;;5
+c233;Tubize;S5 d172;puntenaftrek;860;;lopend;;S5 d2;170;5

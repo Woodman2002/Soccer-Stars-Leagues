@@ -43,9 +43,9 @@ def click(page,key):
     expect(page.locator('body')).not_to_have_attribute('aria-busy','true',timeout=90000)
 
 
-def export(page,path):
+def export(page,path,*,download_timeout=None):
     click(page,'rulesworld')
-    with page.expect_download() as save:
+    with page.expect_download(timeout=download_timeout) as save:
         click(page,'exportworld')
     save.value.save_as(path)
     click(page,'close')

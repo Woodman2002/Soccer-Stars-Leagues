@@ -1,0 +1,88 @@
+{
+ "build": "8409b96e54930dd9e0cc4de3895172f0d0a7d4ef3e821c63c8272e7f82a0a331",
+ "seed": 23901,
+ "measurements": [
+  {
+   "year": 1,
+   "day": 27,
+   "opponent": "c3",
+   "rep": 78,
+   "other": 72,
+   "contract": 2,
+   "food": 73.976,
+   "attendance": 25488,
+   "score": [
+    9,
+    1
+   ],
+   "trust": 62,
+   "rank": 1,
+   "played": 1,
+   "goals": [
+    [
+     "rank",
+     true
+    ],
+    [
+     "wins",
+     false
+    ]
+   ],
+   "patience": 0.772,
+   "dismissal": null,
+   "job": "in dienst",
+   "opening": 6965.714,
+   "closing": 6503.783,
+   "after": 2
+  },
+  {
+   "year": 2,
+   "day": 27,
+   "opponent": "c6",
+   "rep": 78.0935865,
+   "other": 66,
+   "contract": 2,
+   "food": 78.438,
+   "attendance": 26759,
+   "score": [
+    3,
+    3
+   ],
+   "trust": 61,
+   "rank": 1,
+   "played": 1,
+   "goals": [
+    [
+     "rank",
+     true
+    ],
+    [
+     "youth",
+     false
+    ]
+   ],
+   "patience": 0.772,
+   "dismissal": null,
+   "job": "in dienst",
+   "opening": 6503.783,
+   "closing": 7178.057,
+   "after": 3
+  }
+ ],
+ "period": {
+  "first": 6965.714,
+  "last": 7492.001,
+  "net": 526.287,
+  "profit": -34.214,
+  "flows": {
+   "ownerCapital21": 10.001,
+   "licence9": -2,
+   "fixed11": 612.009,
+   "playerCost11": 690.992,
+   "playerPaid11": 690.992,
+   "coach21": -37.231,
+   "coachPaid11": 37.231,
+   "sponsor20": 84
+  }
+ }
+}

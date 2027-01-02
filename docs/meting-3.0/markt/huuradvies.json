@@ -1,0 +1,27 @@
+{
+  "hash": "353dd951540f05bf8f956776009db68e4d30385f9650d7c89df6d41e9496c7da",
+  "source": "64a47649a46907a720f9aa62c59562ff0ed033eed13ebfc4321aaf81be7e7b67",
+  "club": "Sporting CP",
+  "report": 78,
+  "forecast": {
+    "games": 15,
+    "next": false,
+    "minutes": 418.44851834461406,
+    "share": 0.30996186544045484,
+    "firstFive": 0,
+    "credibility": 0.9877032851645572,
+    "role": 3,
+    "available": 15,
+    "otherClaims": 3.9,
+    "overload": 0,
+    "overbooked": 0
+  },
+  "alternative": [],
+  "terms": {
+    "rights": 3,
+    "goal": 28,
+    "refund42": "none",
+    "cause42": "any",
+    "fee28": 742
+  }
+}

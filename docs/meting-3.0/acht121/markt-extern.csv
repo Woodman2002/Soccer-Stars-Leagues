@@ -1,0 +1,187 @@
+dag;id;speler;soort;slot_S7;plaats_S7;bron_opening;plaats_opening;verkoper;werkgever;bedrag;al_in_opening;nieuw_extern;opening_S9;plaats_S9
+172;p1jsy83a-1;Riccardo Moretti;Transfer;geen registratie;;jeugd;c142;c142;extMAR;6377000;0;1;extern;extMAR
+134;pedrh33-3;Nabil Bennani;Transfervrij;vrij;;vrij;refusedRole;free;extJAM;0;0;1;extern;extJAM
+113;p1mnprbv-5;Kwon Hyeon-gyu;Transfervrij;vrij;;vrij;notNeeded;free;extOMA;0;0;1;extern;extOMA
+83;pd8f6oc-2;Paul Neumann;Transfervrij;jeugd;c86;vrij;;free;extOMA;0;0;1;extern;extOMA
+82;p1y82t4k-3;Lucas Prins;Transfervrij;extern;extEGY;vrij;notNeeded;free;extCPV;0;0;1;gestopt;einde loopbaan
+79;pc199ki-6;Ibrahima Kakuta;Transfervrij;club;c203;vrij;noDeal;free;extOMA;0;0;1;extern;extOMA
+75;p15jk7yd-1;Ole Berg;Transfervrij;jeugd;c59;vrij;;free;extQAT;0;0;1;extern;extQAT
+72;p1sfekdo-0;Jamal Lange;Transfervrij;jeugd;c98;vrij;;free;extSOL;0;0;1;extern;extSOL
+57;p1c2sqzo-1;Ethan Hall;Transfervrij;club;c238;vrij;noDeal;free;extOMA;0;0;1;extern;extOMA
+52;p1jy04c9-7;João Marques;Transfervrij;club;c153;club;c153;free;extOMA;0;0;1;extern;extOMA
+51;pnel3qn-9;Youssouf Essomba;Transfervrij;vrij;;vrij;refusedRole;free;extCPV;0;0;1;extern;extCPV
+50;px3nmor-15;Ismael Jemal;Transfervrij;club;c136;club;c136;free;extPAR;0;0;1;extern;extPAR
+50;pmvq06r-1;Wesley Guerin;Transfervrij;jeugd;c208;vrij;;free;extGHA;0;0;1;extern;extGHA
+50;ploiagm-4;Robin Hoffmann;Transfervrij;club;c112;club;c112;free;extGUI;0;0;1;extern;extGUI
+44;p1l41tw6-30;José Torres;Transfervrij;vrij;;vrij;funds;free;extOMA;0;0;1;extern;extOMA
+40;p55z64n-5;Nicolai Nielsen;Transfervrij;club;c135;vrij;noDeal;free;extOMA;0;0;1;gestopt;einde loopbaan
+39;pz9025a-3;Riccardo Coppola;Transfervrij;jeugd;c139;vrij;;free;extPAR;0;0;1;extern;extPAR
+38;pzuztvl-5;Rui Nunes;Transfervrij;extern;extNED;vrij;notNeeded;free;extQAT;0;0;1;extern;extQAT
+38;p19rohuw-0;Wesley Leroy;Transfervrij;club;c199;vrij;notNeeded;free;extFIN;0;0;1;extern;extFIN
+35;p1jszsib-6;Andrés Mora;Transfervrij;extern;extPAR;vrij;notNeeded;free;extOMA;0;0;1;gestopt;einde loopbaan
+34;ph682hk-4;Antonio Bianco;Transfervrij;jeugd;c142;vrij;;free;extISR;0;0;1;extern;extISR
+31;pp60cnm-1;Michaell Acosta;Transfervrij;club;c95;vrij;refusedRole;free;extQAT;0;0;1;extern;extQAT
+30;plxykjh-3;Arthur Desmet;Transfervrij;club;c193;vrij;refusedRole;free;extOMA;0;0;1;extern;extOMA
+26;po1wvdb-0;Raúl Romero;Transfer;club;c216;club;c216;c216;extOMA;298000;0;1;extern;extOMA
+26;p1wkjy6m-6;Hamdi Fahmy;Transfer;club;c38;club;c38;c38;extENG;26807000;0;1;extern;extENG
+26;p1m10e9r-9;Mattia Bianchi;Transfer;extern;extMAR;extern;extMAR;extMAR;extVEN;4790000;0;0;extern;extVEN
+25;pg24nns-2;Kevin Dubois;Transfervrij;extern;extCHI;vrij;notNeeded;free;extALB;0;0;1;extern;extJAM
+24;p1tnblfp-1;Jamal Schulz;Transfer;club;c137;club;c137;c136;extECU;16198000;0;1;extern;extECU
+22;p3s7s1e-5;Tommaso Ferrari;Transfer;club;c40;club;c40;c40;extITA;4083000;0;1;extern;extITA
+22;psfjpe2-1;Joel Hämäläinen;Transfervrij;vrij;;vrij;mutual;free;extIRL;0;0;1;extern;extIRL
+21;p16vo1dh-1;Harvey Barnes;Transfervrij;club;c184;vrij;refusedRole;free;extTUR;0;0;1;extern;extTUR
+17;p1rtvfbh-0;Mattia Marchetti;Transfer;club;c138;club;c138;c138;extESP;34718000;0;1;extern;extESP
+17;pk6r3qh-3;Federico Ferrari;Transfervrij;club;c150;vrij;noDeal;free;extHAI;0;0;1;extern;extHAI
+17;pqatfqs-4;Habib Moutoussamy;Transfervrij;extern;extMEX;vrij;notNeeded;free;extIRN;0;0;1;extern;extIRN
+16;p1134nhr-5;Edson Loyola;Transfer;extern;extVEN;extern;extVEN;extVEN;extAUS;3987000;0;0;extern;extAUS
+16;p10r5mk8-3;Gonzalo Peña;Transfervrij;jeugd;c71;vrij;;free;extFIN;0;0;1;extern;extFIN
+13;ps8hl51-0;Christ Niakaté;Transfer;club;c144;club;c144;c144;extBRA;8587000;0;1;extern;extBRA
+13;pqw3v67-15;Karim Saber;Transfervrij;club;c244;vrij;notNeeded;free;extNIR;0;0;1;gestopt;einde loopbaan
+12;pl3v0ko-1;Tyler Hill;Transfer;club;c53;club;c53;c53;extARG;2451000;0;1;extern;extARG
+12;p11exxgh-5;Sebastian Olszewski;Transfer;extern;extBIH;extern;extBIH;extBIH;extNIR;846000;0;0;extern;extNIR
+12;p1nf45bd-1;Marcos Guerrero;Transfervrij;vrij;;vrij;refusedRole;free;extGHA;0;0;1;extern;extGHA
+11;pqjgjby-20;Vincent Agbadou;Transfer;club;c64;club;c64;c64;extCOD;1065000;0;1;club;c151
+11;phaej4y-2;Thomas Vos;Transfer;club;c81;club;c81;c81;extCZE;2484000;0;1;extern;extCZE
+11;p86velu-0;Salvatore Longo;Transfer;club;c144;club;c144;c144;extDEN;3219000;0;1;extern;extDEN
+11;p1rqrwya-0;Théo Dubois;Transfervrij;jeugd;c170;vrij;;free;extTUR;0;0;1;extern;extTUR
+10;p192o4s5-2;Wesley Roux;Transfer;club;c170;club;c170;c170;extENG;14674000;0;1;extern;extENG
+9;pt4mbof-6;Cédric Hermans;Transfer;club;c206;club;c206;c206;extCRO;1805000;0;1;extern;extCRO
+9;p1gbq9vq-3;Raúl Santos;Transfer;club;c116;club;c116;c116;extPOL;3677000;0;1;extern;extPOL
+9;p1k0chv8-0;Harvey Brown;Transfervrij;jeugd;c63;vrij;;free;extOMA;0;0;1;extern;extOMA
+9;ph5ebeg-10;Sidny Fortes;Transfervrij;extern;extCPV;vrij;funds;free;extIRN;0;0;1;extern;extIRN
+7;pz0volo-1;Ardon Brunner;Transfervrij;jeugd;c38;vrij;;free;extGER;0;0;1;extern;extGER
+7;p190ab1f-1;Giovanni Lombardo;Transfervrij;jeugd;c148;vrij;;free;extGUI;0;0;1;extern;extGUI
+6;p16ceoxl-1;Oussama Hannachi;Transfer;club;c204;club;c204;c204;extPAR;912000;0;1;extern;extPAR
+6;p13kky3s-0;Jordan Turner;Transfervrij;jeugd;c42;vrij;;free;extWAL;0;0;1;extern;extWAL
+6;p1mu1das-4;Enzo François;Transfervrij;jeugd;c176;vrij;;free;extGHA;0;0;1;extern;extGHA
+5;p11sqvf5-7;Pape Coulibaly;Transfer;club;c142;club;c142;c142;extNED;4482000;0;1;extern;extNED
+5;p111guhc-3;Mikel Prieto;Transfervrij;jeugd;c102;vrij;;free;extCMR;0;0;1;extern;extCMR
+5;p1ndsqb8-5;Adrián Garrido;Transfervrij;extern;extMKD;vrij;funds;free;extBFA;0;0;1;vrij;funds
+5;p1kryxf6-2;Pedro Ramos;Transfervrij;vrij;;vrij;mutual;free;extHAI;0;0;1;extern;extHAI
+4;p1i6o111-6;Aurélien Fofana;Transfervrij;club;c35;vrij;notNeeded;free;extCOL;0;0;1;gestopt;einde loopbaan
+4;p72x086-3;Hugo Mertens;Transfervrij;jeugd;c218;vrij;;free;extCMR;0;0;1;extern;extCMR
+4;pux5bz9-20;Evan Molumby;Transfervrij;extern;extIRL;vrij;notNeeded;free;extNOR;0;0;1;extern;extNOR
+4;perb1zs-1;Ahmed Fahmy;Transfervrij;club;c52;vrij;refusedRole;free;extNIR;0;0;1;extern;extNIR
+3;p1qac9t4-1;Mattéo Blanc;Transfervrij;club;c270;vrij;refusedRole;free;extFIN;0;0;1;vrij;notNeeded
+3;p1j147nk-4;Daniele Leone;Transfervrij;club;c10;vrij;noDeal;free;extAUS;0;0;1;extern;extAUS
+3;pani7k8-3;Iker Martínez;Transfervrij;club;c241;vrij;noDeal;free;extALG;0;0;1;extern;extALG
+2;p1slg1d8-0;Daniele Gentile;Transfer;club;c155;club;c155;c155;extCMR;2385000;0;1;extern;extCMR
+2;pujgz71-13;Kevin Venegas;Transfervrij;extern;extURU;vrij;noDeal;free;extHUN;0;0;1;club;c211
+2;pa2m160-0;Jorge Campbell;Transfervrij;extern;extCRC;vrij;funds;free;extBFA;0;0;1;extern;extBFA
+2;p1yidbwl-4;Kwabena Oyelaran;Transfervrij;extern;extSEN;vrij;notNeeded;free;extJPN;0;0;1;extern;extJPN
+2;p1t7kuk7-25;Arber Muslija;Transfervrij;extern;extNGA;vrij;noDeal;free;extJPN;0;0;1;extern;extJPN
+2;p1rc4dc6-7;Sergio Jiménez;Transfervrij;extern;extESP;vrij;notNeeded;free;extBOL;0;0;1;vrij;funds
+2;p1q0tfhx-9;Jamie Robinson;Transfervrij;extern;extIRN;vrij;noDeal;free;extAUT;0;0;1;extern;extAUT
+2;p1euqwzj-12;Bryan Tuanzebe;Transfervrij;extern;extUAE;vrij;noDeal;free;extRSA;0;0;1;extern;extRSA
+0;p168awi1-3;Simone Gallo;Transfervrij;jeugd;c138;vrij;;free;extTUR;0;0;1;extern;extTUR
+0;p16zl1if-3;Mathis Diallo;Transfervrij;jeugd;c184;vrij;;free;extSOL;0;0;1;extern;extSOL
+0;psk9vp1-6;Davide Marchetti;Transfervrij;extern;extSVN;vrij;funds;free;extMEX;0;0;1;extern;extMEX
+0;pbha26k-4;Jordan Bernard;Transfervrij;extern;extUSA;vrij;funds;free;extWAL;0;0;1;extern;extCOL
+0;p9w7tec-0;Kyle Shaw;Transfervrij;extern;extUAE;vrij;noDeal;free;extDEN;0;0;1;gestopt;einde loopbaan
+0;p1vqt1y0-0;Christian Diallo;Transfervrij;extern;extGER;vrij;funds;free;extSUI;0;0;1;gestopt;einde loopbaan
+0;p1ucg9h-5;Joey Visser;Transfervrij;extern;extKOR;vrij;funds;free;extCOD;0;0;1;extern;extCOD
+0;p1lqwj8x-4;Adrián Zubimendi;Transfervrij;extern;extPAR;vrij;notNeeded;free;extUZB;0;0;1;extern;extUZB
+0;p1ljrcjz-9;Salem Al-Ghannam;Transfervrij;extern;extKSA;vrij;funds;free;extBIH;0;0;1;extern;extBIH
+0;p1fp0vux-7;Anass Ezzalzouli;Transfervrij;extern;extBEL;vrij;funds;free;extVEN;0;0;1;extern;extVEN
+0;p10846mq-0;Michal Jelínek;Transfervrij;extern;extBRA;vrij;noDeal;free;extITA;0;0;1;gestopt;einde loopbaan
+0;phb5sh1-11;Alexis Rodríguez;Transfervrij;extern;extGER;extern;extEGY;free;extEGY;0;1;0;extern;extEGY
+0;pn1s8fh-6;Ryan White;Transfervrij;club;c52;extern;extPOL;free;extPOL;0;1;0;extern;extPOL
+0;pfiaizh-4;Hugo Svensson;Transfervrij;extern;extMEX;extern;extCHI;free;extCHI;0;1;0;extern;extCHI
+0;pqdiumc-5;Jalen Jackson;Transfervrij;extern;extNOR;extern;extHON;free;extHON;0;1;0;extern;extHON
+0;pafon3f-3;Josh Jackson;Transfervrij;club;c87;extern;extPER;free;extPER;0;1;0;extern;extPER
+0;p1fov1qt-19;Finn Bell;Transfervrij;extern;extNZL;extern;extRSA;free;extRSA;0;1;0;extern;extRSA
+0;pku5nef-3;Sékou Batubinsika;Transfervrij;club;c48;extern;extAUT;free;extAUT;0;1;0;extern;extCZE
+0;p1a8p4p8-4;Arthur Claes;Transfervrij;club;c135;extern;extCOL;free;extCOL;0;1;0;extern;extCOL
+0;po2owsl-2;Thibaut Verhaegen;Transfervrij;extern;extARG;extern;extWAL;free;extWAL;0;1;0;extern;extWAL
+0;p1lqir5m-5;Taras Kravchenko;Transfervrij;club;c115;extern;extPOL;free;extPOL;0;1;0;gestopt;einde loopbaan
+0;p10gmfwf-9;Mohammad Mousavi;Transfervrij;extern;extGER;extern;extSWE;free;extSWE;0;1;0;extern;extSWE
+0;p18l5prd-5;Karl Tchakounté;Transfervrij;club;c163;extern;extIRN;free;extIRN;0;1;0;gestopt;einde loopbaan
+0;p1sf0j0p-5;Ryan Stevens;Transfervrij;club;c193;extern;extALG;free;extALG;0;1;0;extern;extALG
+0;pn2jxfh-6;André Wooh;Transfervrij;club;c190;extern;extIRN;free;extIRN;0;1;0;extern;extIRN
+0;p1jvwqa4-3;Nayef Haddad;Transfervrij;extern;extALG;extern;extNZL;free;extNZL;0;1;0;extern;extNZL
+0;p5no618-3;Andreas Schwarz;Transfervrij;extern;extCOL;extern;extMEX;free;extMEX;0;1;0;extern;extMEX
+0;p16rmjv3-1;Alex Vakarau;Transfervrij;extern;extFIJ;extern;extSVK;free;extSVK;0;1;0;extern;extSVK
+0;pq6sxbs-2;Youssouf Ndzana;Transfervrij;extern;extITA;extern;extSEN;free;extSEN;0;1;0;extern;extUAE
+0;p7i3ae9-7;Yevhen Tkachuk;Transfervrij;club;c175;extern;extUZB;free;extUZB;0;1;0;extern;extUZB
+0;pk3hvha-12;Maximiliano Ruiz;Transfervrij;extern;extCRO;extern;extBFA;free;extBFA;0;1;0;vrij;funds
+0;ph169rm-3;Destiny Leone;Transfervrij;extern;extCRO;extern;extBFA;free;extBFA;0;1;0;extern;extKSA
+0;p1guz2vc-8;Djevencio Doekhi;Transfervrij;club;c252;extern;extBEL;free;extBEL;0;1;0;extern;extBEL
+0;pqkjcri-3;Mason Bennett;Transfervrij;club;c44;extern;extITA;free;extITA;0;1;0;extern;extITA
+0;pmxlmu4-3;Rodrigo Molina;Transfervrij;club;c127;extern;extBEL;free;extBEL;0;1;0;extern;extBEL
+0;p8gsmi9-1;Borja Sánchez;Transfervrij;extern;extCUW;extern;extCHN;free;extCHN;0;1;0;extern;extCHN
+0;ppctubb-3;Hugo Lemmens;Transfervrij;club;c18;extern;extMLI;free;extMLI;0;1;0;club;c255
+0;p7oazuk-8;Javier Cano;Transfervrij;club;c49;extern;extVEN;free;extVEN;0;1;0;gestopt;einde loopbaan
+0;p1t5f8r6-2;Stefan Dimitrievski;Transfervrij;club;c10;extern;extMKD;free;extMKD;0;1;0;extern;extMKD
+0;p1rbsj70-9;Clément Blanc;Transfervrij;extern;extGRE;extern;extRSA;free;extRSA;0;1;0;vrij;noDeal
+0;p1cbg8fm-3;Ayoub Haddad;Transfervrij;extern;extHAI;extern;extSVK;free;extSVK;0;1;0;extern;extSVK
+0;ppzf3cl-6;Dániel Szilágyi;Transfervrij;extern;extURU;extern;extMEX;free;extMEX;0;1;0;extern;extMEX
+0;p101bhaj-0;Christian Brenes;Transfervrij;extern;extCRC;extern;extROU;free;extROU;0;1;0;extern;extROU
+0;p1obndhp-3;Khalid Al-Najei;Transfervrij;extern;extKSA;extern;extSWE;free;extSWE;0;1;0;extern;extSWE
+0;peb3mtn-1;André Ribeiro;Transfervrij;club;c99;extern;extBFA;free;extBFA;0;1;0;extern;extBFA
+0;p10xdcuq-7;Álvaro Blanco;Transfervrij;extern;extTUR;extern;extNOR;free;extNOR;0;1;0;extern;extNOR
+0;p1dy9px-2;Felix Kaiser;Transfervrij;club;c48;extern;extALG;free;extALG;0;1;0;extern;extALG
+0;p1qd0wj5-7;Murilo Campos;Transfervrij;club;c173;extern;extITA;free;extITA;0;1;0;extern;extITA
+0;p1oul795-14;Jorge Zapata;Transfervrij;extern;extPOL;extern;extSVN;free;extSVN;0;1;0;gestopt;einde loopbaan
+0;p1eqhllk-6;Yang Seung-ho;Transfervrij;club;c205;extern;extCZE;free;extCZE;0;1;0;gestopt;einde loopbaan
+0;piqbvtp-2;Bilal Saadi;Transfervrij;extern;extALG;extern;extCAN;free;extCAN;0;1;0;extern;extCAN
+0;p12x744y-4;Nahuel Palacios;Transfervrij;extern;extCRO;extern;extITA;free;extITA;0;1;0;gestopt;einde loopbaan
+0;penli6x-14;Paik Jun-ho;Transfervrij;club;c62;extern;extMLI;free;extMLI;0;1;0;extern;extMLI
+0;puz4tes-4;Selim Touati;Transfervrij;extern;extALG;extern;extURU;free;extURU;0;1;0;extern;extURU
+0;pjftugy-0;Destiny Marchetti;Transfervrij;extern;extIRN;extern;extITA;free;extITA;0;1;0;extern;extITA
+0;p1nswy52-8;Andrea Bianco;Transfervrij;extern;extPOR;extern;extIRL;free;extIRL;0;1;0;extern;extIRL
+0;p1ddhi7o-2;Malick Wolf;Transfervrij;extern;extIRN;extern;extSUR;free;extSUR;0;1;0;vrij;notNeeded
+0;p1dpmn5d-6;Pape Fotso;Transfervrij;extern;extJPN;extern;extJOR;free;extJOR;0;1;0;extern;extJOR
+0;p13pvh2d-2;Malick Hoffmann;Transfervrij;extern;extGRE;extern;extCHI;free;extCHI;0;1;0;gestopt;einde loopbaan
+0;pky1xl3-3;Junior Moutoussamy;Transfervrij;club;c104;extern;extESP;free;extESP;0;1;0;extern;extESP
+0;pvrskp1-0;Kelechi Ansah;Transfervrij;club;c264;extern;extCHI;free;extCHI;0;1;0;extern;extCHI
+0;pu4hzlv-3;Pape Ngono;Transfervrij;extern;extHON;extern;extGEO;free;extGEO;0;1;0;extern;extGEO
+0;p1b9i3by-3;Jorge Domínguez;Transfervrij;club;c102;extern;extCIV;free;extCIV;0;1;0;extern;extCIV
+0;p8ilsjn-3;Takumi Takahashi;Transfervrij;club;c21;extern;extSUR;free;extSUR;0;1;0;vrij;notNeeded
+0;pb8srz0-4;Nicolò Romano;Transfervrij;club;c102;extern;extURU;free;extURU;0;1;0;extern;extURU
+0;p1p4kgb3-1;Michał Król;Transfervrij;club;c52;extern;extCZE;free;extCZE;0;1;0;extern;extCZE
+0;p1h7t2rs-5;Arijan Velkovski;Transfervrij;club;c35;extern;extCRC;free;extCRC;0;1;0;extern;extSWE
+0;p10wc7pr-7;Johan Advíncula;Transfervrij;extern;extUAE;extern;extDEN;free;extDEN;0;1;0;gestopt;einde loopbaan
+0;pq0fejy-4;Josh Davies;Transfervrij;club;c39;extern;extVEN;free;extVEN;0;1;0;extern;extVEN
+0;p1ydhe34-16;Andraž Kotnik;Transfervrij;club;c245;extern;extHON;free;extHON;0;1;0;gestopt;einde loopbaan
+0;p140br9u-17;Ferdinand Kasanwirjo;Transfervrij;club;c2;extern;extSWE;free;extSWE;0;1;0;vrij;noDeal
+0;ppusmos-3;Iker Méndez;Transfervrij;club;c104;extern;extGER;free;extGER;0;1;0;extern;extGER
+0;p1ftmi2b-22;Jean Jakobs;Transfervrij;extern;extSEN;extern;extBIH;free;extBIH;0;1;0;extern;extBIH
+0;p1e27dwi-15;Guillermo Loyola;Transfervrij;extern;extCHI;extern;extNCL;free;extNCL;0;1;0;extern;extNCL
+0;p1761om-1;Andraž Kotnik;Transfervrij;extern;extKSA;extern;extTUN;free;extTUN;0;1;0;extern;extTUN
+0;pj2xf7l-8;Andrés Romero;Transfervrij;extern;extCMR;extern;extCZE;free;extCZE;0;1;0;extern;extNGA
+0;paq7po-3;Ethan Côté;Transfervrij;extern;extCAN;extern;extCOL;free;extCOL;0;1;0;extern;extCOL
+0;p1415iwu-8;Oleksandr Kovalchuk;Transfervrij;club;c41;extern;extCIV;free;extCIV;0;1;0;gestopt;einde loopbaan
+0;p1azfzt2-6;Sven Kok;Transfervrij;club;c245;extern;extNZL;free;extNZL;0;1;0;extern;extNZL
+0;pcic3h9-9;Tihomir Velkovski;Transfervrij;club;c241;extern;extHUN;free;extHUN;0;1;0;extern;extHUN
+0;pem11fw-3;Giovanni Rizzo;Transfervrij;club;c104;extern;extMAR;free;extMAR;0;1;0;extern;extMAR
+0;pobu4u1-9;Hugo Oyarzabal;Transfervrij;extern;extSCO;extern;extCRO;free;extCRO;0;1;0;gestopt;einde loopbaan
+0;p174fkro-7;Roy Hatagaya;Transfervrij;club;c227;extern;extITA;free;extITA;0;1;0;extern;extITA
+0;p1imkhns-10;Florian Roux;Transfervrij;club;c172;extern;extNED;free;extNED;0;1;0;extern;extNED
+0;p1518ewe-2;Ollie Barnes;Transfervrij;extern;extPOL;extern;extJPN;free;extJPN;0;1;0;extern;extJPN
+0;ppciblg-0;Junior Diakité;Transfervrij;club;c164;extern;extNZL;free;extNZL;0;1;0;extern;extNZL
+0;p9m87pd-7;Tino Shaw;Transfervrij;club;c136;extern;extPOL;free;extPOL;0;1;0;extern;extPOL
+0;p1nnj47l-1;Abdul Okeke;Transfervrij;club;c174;extern;extSVN;free;extSVN;0;1;0;extern;extSVN
+0;p1katjf0-2;Rayan Fofana;Transfervrij;club;c10;extern;extHUN;free;extHUN;0;1;0;extern;extHUN
+0;p1ft6y93-10;Enis Nikolov;Transfervrij;extern;extMKD;extern;extPER;free;extPER;0;1;0;extern;extPER
+0;pvh1xgl-0;Cho Tae-hwan;Transfervrij;club;c174;extern;extFRA;free;extFRA;0;1;0;extern;extFRA
+0;p4zqn6g-6;Connor Davies;Transfervrij;club;c149;extern;extCOD;free;extCOD;0;1;0;extern;extAUS
+0;pno4hi5-3;Marcus Taylor;Transfervrij;club;c38;extern;extCRO;free;extCRO;0;1;0;extern;extCRO
+0;p8b6k6b-5;André Almeida;Transfervrij;extern;extSUR;extern;extJPN;free;extJPN;0;1;0;extern;extJPN
+0;p2ff2gk-0;Samuel Leite;Transfervrij;extern;extESP;extern;extUAE;free;extUAE;0;1;0;extern;extUAE
+0;p1szq5cu-7;Louis Petit;Transfervrij;club;c68;extern;extUKR;free;extUKR;0;1;0;extern;extUKR
+0;pz9fqow-1;Marcos Calvo;Transfervrij;club;c238;extern;extPOR;free;extPOR;0;1;0;extern;extPOR
+0;p124u07n-1;Hwang Jun-ho;Transfervrij;club;c241;extern;extURU;free;extURU;0;1;0;extern;extURU
+0;pgtlvog-3;Íñigo Hernández;Transfervrij;club;c104;extern;extUKR;free;extUKR;0;1;0;extern;extUKR
+0;ppqlfoh-3;Idrissa Dembélé;Transfervrij;club;c99;extern;extCRO;free;extCRO;0;1;0;extern;extCRO
+0;peoki04-8;Orkun Yıldırım;Transfervrij;club;c139;extern;extENG;free;extENG;0;1;0;extern;extENG
+0;p13l13yl-3;Diogo;Transfervrij;club;c42;extern;extCIV;free;extCIV;0;1;0;extern;extCIV
+0;p10zm27n-24;Adrian Matei;Transfervrij;club;c120;extern;extBOL;free;extBOL;0;1;0;gestopt;einde loopbaan
+0;p6c17vh-1;Ethan Harris;Transfervrij;extern;extCRC;extern;extUKR;free;extUKR;0;1;0;gestopt;einde loopbaan
+0;p8c23h6-2;Vladyslav Bondarenko;Transfervrij;club;c150;extern;extGUI;free;extGUI;0;1;0;gestopt;einde loopbaan
+0;p1t3npfo-4;Dirk de Wit;Transfervrij;club;c3;extern;extAUT;free;extAUT;0;1;0;extern;extAUT
+0;pao3kbt-3;Martín Molina;Transfervrij;club;c104;extern;extNOR;free;extNOR;0;1;0;extern;extNOR
+0;p1vvqug9-4;Olivier Kakuta;Transfervrij;extern;extCOD;extern;extNED;free;extNED;0;1;0;extern;extNED
+0;pldum9n-0;Ryan Thompson;Transfervrij;club;c48;extern;extUKR;free;extUKR;0;1;0;vrij;funds
+0;p1bbk67n-1;Gustavo Nunes;Transfervrij;club;c239;extern;extTUN;free;extTUN;0;1;0;extern;extTUN
+0;p1oa0563-6;Rúnar Skúlason;Transfervrij;club;c240;extern;extCOD;free;extCOD;0;1;0;extern;extCOD
+0;p13w8xmf-8;Luis Fernando Brenes;Transfervrij;extern;extBEL;extern;extSVN;free;extSVN;0;1;0;extern;extSVN

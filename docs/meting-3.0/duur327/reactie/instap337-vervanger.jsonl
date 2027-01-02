@@ -1,0 +1,39 @@
+{"year":1,"source":"3a8e36681ea8eb7b404580c830844998efefab5ce22ea5881d0f3b99f94fc1be","partners":"7819697afc9c0922c4132945b45f53277cd258ce8575622ee4a38355fae19f09","clubs":272,"gaps":0}
+{"year":2,"source":"4549610d6b4158da28c584619309dc07f9583065110d3a0f8c6b5e759dc08385","partners":"aba45c5f4c927afae94aa48f4ca8b1b6263be68f337ec501beb8bd0f40469618","clubs":272,"gaps":0}
+{"year":3,"source":"85885773d41cf8e000d687a39089dcab28bf7c0cf20c50eab96d1e50144ee1d6","partners":"2becc46ba38a665d7408264eae0bd13af9b7f7f9b9403f6a4d9ea8938a63cfaa","clubs":272,"gaps":0}
+{"year":4,"source":"46d8d8a7b7ccdbf1b2bee5dae21abee640a4d9c05081e05c42b451b5ebcbe79c","partners":"f76adc780610a1ab5e0c391bb9423a622abd0bba5b118aa32abfe746c70b8761","clubs":272,"gaps":0}
+{"year":5,"id":"c19","club":"FC Volendam","ready":2,"banned":false,"active":[],"bids":[],"eligible":{"n":2453,"noMinutes":2453,"open":1434,"free":0,"min":1000,"trials":[{"goal":0,"player":107,"lender":0,"allThree":0,"budget":0,"known":0,"better":0,"gained":0,"lost":0,"budgetGained":0,"budgetLost":0},{"goal":83,"player":107,"lender":0,"allThree":0,"budget":0,"known":0,"better":0,"gained":0,"lost":0,"budgetGained":0,"budgetLost":0},{"goal":100,"player":107,"lender":0,"allThree":0,"budget":0,"known":0,"better":0,"gained":0,"lost":0,"budgetGained":0,"budgetLost":0}]},"advertised":{"n":1521,"noMinutes":1521,"open":1030,"free":0,"min":1000,"trials":[{"goal":0,"player":106,"lender":0,"allThree":0,"budget":0,"known":0,"better":0,"gained":0,"lost":0,"budgetGained":0,"budgetLost":0},{"goal":83,"player":106,"lender":0,"allThree":0,"budget":0,"known":0,"better":0,"gained":0,"lost":0,"budgetGained":0,"budgetLost":0},{"goal":100,"player":106,"lender":0,"allThree":0,"budget":0,"known":0,"better":0,"gained":0,"lost":0,"budgetGained":0,"budgetLost":0}]},"sample":{"id":"pn3qk5n-2","name":"Martim Mendes","from":"c12","source":"PEC Zwolle","fee":35000,"minutes":0,"known":false,"willing":true,"variants":[{"goal":0,"preference":-0.3556404316926632,"owner":-2.1582588236601934,"tenant":0.11439750000000001,"ok":false,"permit":false},{"goal":83,"preference":-0.3556404316926632,"owner":-2.407258823660193,"tenant":-1.1364125,"ok":false,"permit":false},{"goal":100,"preference":-0.3556404316926632,"owner":-2.458258823660193,"tenant":-1.3926025000000002,"ok":false,"permit":false}],"advertised":false,"live":false},"probe":{"tested":2453,"activeCandidates":0,"proposed":167,"unknown":41}}
+{"year":5,"id":"c32","club":"MVV Maastricht","ready":4,"banned":true,"active":["c25/c32"]}
+{"year":5,"id":"c236","club":"Oostende","ready":2,"banned":true,"active":[]}
+{"year":5,"id":"c268","club":"Mafra","ready":1,"banned":true,"active":[]}
+{"year":5,"source":"95ab5d8a125d6cf5d4fa6fad88e7b31c5b4bc29f634b4146be269dc1f454370f","partners":"d6ea5fd522aded79ea479dab7d7e31d4b5f1061fed3d342442493071fd2ba11c","clubs":272,"gaps":4}
+{"year":6,"id":"c232","club":"Heist","ready":3,"banned":true,"active":[]}
+{"year":6,"id":"c234","club":"Knokke","ready":3,"banned":true,"active":[]}
+{"year":6,"id":"c236","club":"Oostende","ready":2,"banned":true,"active":[]}
+{"year":6,"source":"c38e6d6f341bc48e9f7224196a9a2643f97f23942b2aa75953acf6a3f405cb72","partners":"877582054ccd4da89b074d70814bac037494a6ebf3666215d589315a1aaabdd1","clubs":272,"gaps":3}
+{"year":7,"id":"c29","club":"FC Dordrecht","ready":1,"banned":true,"active":[]}
+{"year":7,"id":"c100","club":"Greuther Fürth","ready":1,"banned":true,"active":[]}
+{"year":7,"id":"c125","club":"Real Oviedo","ready":2,"banned":true,"active":["c125/c28"]}
+{"year":7,"id":"c231","club":"Seraing","ready":4,"banned":true,"active":[]}
+{"year":7,"id":"c234","club":"Knokke","ready":1,"banned":true,"active":[]}
+{"year":7,"source":"21130bf252ae5ce5620255640c6686da5f9d96a73f6c05496a6bccc0dd164614","partners":"637b998a628aa8314aaa1e2127dc9534e460d36399f47cde216445260e736dee","clubs":272,"gaps":5}
+{"year":8,"id":"c11","club":"Fortuna Sittard","ready":4,"banned":false,"active":["c11/c8"],"bids":[],"eligible":{"n":2502,"noMinutes":0,"open":1443,"free":12,"min":0,"trials":[{"goal":0,"player":985,"lender":1299,"allThree":870,"budget":11,"known":0,"better":0,"gained":0,"lost":0,"budgetGained":0,"budgetLost":0,"first":"Julian Fuchs"},{"goal":83,"player":995,"lender":1307,"allThree":883,"budget":11,"known":0,"better":1629,"gained":13,"lost":0,"budgetGained":0,"budgetLost":0,"first":"Julian Fuchs"},{"goal":100,"player":995,"lender":1309,"allThree":886,"budget":11,"known":0,"better":1629,"gained":16,"lost":0,"budgetGained":0,"budgetLost":0,"first":"Julian Fuchs"}]},"advertised":{"n":1555,"noMinutes":0,"open":1048,"free":12,"min":0,"trials":[{"goal":0,"player":881,"lender":1164,"allThree":810,"budget":11,"known":0,"better":0,"gained":0,"lost":0,"budgetGained":0,"budgetLost":0,"first":"Julian Fuchs"},{"goal":83,"player":884,"lender":1169,"allThree":818,"budget":11,"known":0,"better":1322,"gained":8,"lost":0,"budgetGained":0,"budgetLost":0,"first":"Julian Fuchs"},{"goal":100,"player":885,"lender":1171,"allThree":821,"budget":11,"known":0,"better":1322,"gained":11,"lost":0,"budgetGained":0,"budgetLost":0,"first":"Julian Fuchs"}]},"sample":{"id":"pbu40z1-0","name":"Tygo Hoekstra","from":"c24","source":"De Graafschap","fee":50000,"minutes":1260,"known":false,"willing":true,"variants":[{"goal":0,"preference":0.18122288821430094,"owner":0.6173084147104269,"tenant":0.61526,"ok":true,"permit":false},{"goal":83,"preference":0.303927023845859,"owner":0.8300861417582404,"tenant":0.61526,"ok":true,"permit":false},{"goal":100,"preference":0.3290591962041299,"owner":0.8736671219969492,"tenant":0.61526,"ok":true,"permit":false}],"advertised":false,"live":false},"probe":{"tested":2502,"activeCandidates":10,"proposed":133,"unknown":16}}
+{"year":8,"id":"c28","club":"VVV-Venlo","ready":4,"banned":true,"active":[]}
+{"year":8,"id":"c101","club":"Preußen Münster","ready":2,"banned":true,"active":["c101/c246","c101/c59"]}
+{"year":8,"id":"c125","club":"Real Oviedo","ready":1,"banned":true,"active":[]}
+{"year":8,"id":"c178","club":"Brest","ready":3,"banned":true,"active":[]}
+{"year":8,"id":"c230","club":"Virton","ready":4,"banned":true,"active":["c221/c230"]}
+{"year":8,"id":"c270","club":"Amarante","ready":3,"banned":true,"active":[]}
+{"year":8,"source":"87588ca1bbfd654dc6905c9cfb3e618d2882f22648dc6522d1ee348297315a00","partners":"7dd3b54dcda98b074990af88e33da214802ba4a954923d6ee4e48ced4aa68520","clubs":272,"gaps":7}
+{"year":9,"id":"c11","club":"Fortuna Sittard","ready":3,"banned":true,"active":["c11/c8"]}
+{"year":9,"id":"c18","club":"Telstar","ready":4,"banned":true,"active":["c12/c18"]}
+{"year":9,"id":"c90","club":"Hannover 96","ready":3,"banned":true,"active":[]}
+{"year":9,"id":"c101","club":"Preußen Münster","ready":1,"banned":true,"active":[]}
+{"year":9,"id":"c242","club":"Famalicão","ready":2,"banned":true,"active":[]}
+{"year":9,"id":"c270","club":"Amarante","ready":1,"banned":true,"active":[]}
+{"year":9,"source":"b5499abf3fe8679217948dab9cb9f1316fc2605548bf407f64d9f9016b91db9d","partners":"f804c4ab588187cd10b2bf05d13143c8f3fbfd96fa432a2f0bc56f5dc57f36d1","clubs":272,"gaps":6}
+{"year":10,"id":"c11","club":"Fortuna Sittard","ready":2,"banned":true,"active":[]}
+{"year":10,"id":"c197","club":"Pau","ready":4,"banned":true,"active":[]}
+{"year":10,"id":"c222","club":"Lommel","ready":4,"banned":true,"active":[]}
+{"year":10,"source":"bd80d0b5ee83f05d1267e924c8f41c6bc23fb306a5c5068093c2b19746f03803","partners":"6f6cd98c9696affc3a927fb2e9ec0c68325d957a66d867e7d33f219bde037e33","clubs":272,"gaps":3}
+{"build":"f9bec27dd09eb8c56d93a94280947c86563906f7799b116c4e5a0b34a282034e","gaps":28,"banned":26}

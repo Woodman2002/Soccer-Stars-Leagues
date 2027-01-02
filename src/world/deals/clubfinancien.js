@@ -1,7 +1,19 @@
 function post20(t,kind,amount){
  if(!Number.isFinite(amount))throw Error('Ongeldige boeking '+kind);
  if(!amount)return;
- t.cash+=amount;modWorldFinance.flow(t,kind,amount)
+ t.cash+=amount;modWorldFinance.flow(t,kind,amount);
+ if(kind==='bonus'){
+  // Individual premiums are whole euros, but balances can already
+  // contain cents. Remove only arithmetic drift at a cent boundary.
+  // An exact final payment must not block a new licensing hearing.
+  const posted=n=>{
+   const cents=Math.round(n*100000)||0,exact=cents/100000;
+   const drift=Number.EPSILON*(Math.abs(n-amount)+Math.abs(amount)+Math.abs(n));
+   return Number.isSafeInteger(cents)&&Math.abs(n-exact)<=drift?exact:n;
+  };
+  t.cash=posted(t.cash);
+  t.flows.bonus=posted(t.flows.bonus);
+ }
 }
 // Only realised proceeds can cure arrears. An offer, add-on or future
 // instalment is never used for paying a wage early.
@@ -11,7 +23,7 @@ function clearArrears11(w,t,opening=false){
  if(t.salaryDue22)settleSalary22(w,t);
  const message=modWorldLicence.recheck44(w,t);
  // The morning desk already delivers its own notice via dutyNews.
- if(message&&!opening&&(controls42(w,t)||w.owner21?.portfolio?.[t.id]))modWorldMarket.note(w,message);
+ if(message&&!opening&&(controls42(w,t)||w.owner21?.portfolio?.[t.id]))modWorldMarket.note(w,message,t.id);
  return message;
 }
 // A restored pre-market desk can still hold yesterday's net proceeds.
@@ -46,7 +58,7 @@ function movement11(w,t,pos,signed){
  const up=pos&&pos.division>t.division,down=pos&&pos.division<t.division;
  t.change20=up?1:down?-1:0;
  if(up||down){
-  t.support20=bound20(t.support20+(up?8:-9),4,98);
+  support49(w,t,bound20(t.support20+(up?8:-9),0,100),up?'promotion':'relegation',t.division);
   for(const p of t.roster){const deal=p.terms20;if(!deal||signed?.has(p.id))continue;
    if(up)post20(t,'bonus',-(deal.promotion||0));
    // The promotion bonus was earned this year. A new pay rate and
@@ -55,12 +67,12 @@ function movement11(w,t,pos,signed){
    // Before a fixed sum was negotiable the contract specified 75% of
    // the value at relegation. Honour only that existing agreement.
    if(down&&deal.release)p.exit20=deal.dropPrice42??Math.round(modCorePlayers.value(p)*.75);
-   if(deal.adjust)p.week17=euros17(wage(p)*(up?1.12:.88))
+   if(deal.adjust)p.week17=modWorldFinance.levelPay49(wage(p),pos.division,t.division)
   }
  }
  // Only the licence decision establishes where the club will play.
  for(const p of t.roster){
-  if(p.mood17?.promise20?.kind==='promotion')relations21.check(w,t,p,'division',up);
+  if(p.mood17?.promise20?.kind==='promotion')relations21.check(w,t,p,'division',up,{from:pos?.division});
   if(p.mood17&&!p.loan&&!modWorldMarket.agreement14(w,p))reviewLevel41(w,t,p,true);
  }
 }

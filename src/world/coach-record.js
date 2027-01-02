@@ -84,6 +84,7 @@ const modWorldCoachRecord=(()=>{
   const v={y,year:w.year,national:w.coach,spells:h?.spells.length,years,honours,records:new Map()};
   views.set(w,v);return v
  }
+ const prior49=7;
  function track(w,id){
   const v=snapshot(w);
   if(v.records.has(id))return v.records.get(id).score;
@@ -102,10 +103,18 @@ const modWorldCoachRecord=(()=>{
    if(p[4]||p[1]==='T')continue;
    net+=.72**(w.year-year)*(p[1]==='D'?-1:p[1]==='U'?1.5:p[0].startsWith('euro/')?2:1)
   }
-  const score=clamp(50+40*net/(sample+7),0,100);
+  const score=clamp(50+40*net/(sample+prior49),0,100);
   // A candidate may have worked in strong competitions without a strong
   // record, or have delivered excellent results in a lower division.
-  v.records.set(id,{score,reach:(opposition+7*55)/(sample+7)});return score
+  v.records.set(id,{score,sample,reach:(opposition+prior49*55)/(sample+prior49)});return score
+ }
+ // A certificate can inform only the uncertain part of the assessment.
+ // Both ledgers include club work. Never count the same games twice.
+ function unfamiliarity49(w,b){
+  track(w,b.id);
+  const recent=snapshot(w).records.get(b.id).sample;
+  const club=(b.record22||[]).reduce((n,x)=>n+x.w+x.d+x.l,0);
+  return prior49/(prior49+Math.max(club,recent))
  }
  function reach(w,id){
   track(w,id);return snapshot(w).records.get(id).reach
@@ -228,27 +237,18 @@ const modWorldCoachRecord=(()=>{
  function development(w,by){
   const y=w.track32,b=hall32.me(w);if(!y||y.skills34||b?.id!=='me'||!b.craft32)return;
   y.skills34=evidence(y,by);delete y.contacts34;delete y.young34;
-  const result={...b.craft32},all=hall32.years(w).slice(-4);
-  for(const k of craft32.fields){
-   if(!y.skills34[k])continue;
-   let n=0,total=0;
-   for(const z of all){
-    const [count,sum]=z.skills34?.[k]||[0,0],weight=.75**(y.y-z.y);
-    n+=count*weight;total+=sum*weight
-   }
-   if(n<minimum[k])continue;
-   const target=60+35*total/(n+minimum[k]);
-   result[k]=craft32.bound(Math.round(result[k]+clamp((target-result[k])*.23,-5,5)))
-  }
-  const q=craft32.mean(result);b.craft32=result;
+  // Keep the observations for the manager's dossier. The annual review
+  // has already updated professional skills, reputation and job history.
+  // Refresh only the display records that survived a change of employer.
+  const q=craft32.mean(b.craft32);
   if(w.unemployed20)w.unemployed20.rating=q;else w.teams[w.club].manager=q;
   const r=b.record22?.at(-1);if(r?.year===w.year)r.skillEnd25=q;
   if(y.progress?.me)y.progress.me[0]=q;
-  if(w.hall32.people.me)Object.assign(w.hall32.people.me,{q,f:result})
+  if(w.hall32.people.me)Object.assign(w.hall32.people.me,{q,f:b.craft32})
  }
  function samples(w){
   // The number shown is the real number of observations. Qualification
-  // uses the same recency weights and completed reviews as development().
+  // reflects how recently those observations were made, not ability.
   const a={},all=hall32.years(w).filter(y=>y.skills34).slice(-4),last=all.at(-1)?.y;
   for(const y of all){
    for(const [k,[n]] of Object.entries(y.skills34)){
@@ -259,5 +259,6 @@ const modWorldCoachRecord=(()=>{
   }
   return a
  }
- return {person,code,migrate,personalise,track,reach,ranking,checkpoint,invalidate,recordFee,eligible,friendly,tickets,young,social,development,evidence,samples,minimum}
+// include coach-record/toepassing49.js
+ return {study49,person,code,migrate,personalise,track,reach,ranking,checkpoint,invalidate,recordFee,eligible,friendly,tickets,young,social,development,evidence,samples,minimum,unfamiliarity49}
 })();

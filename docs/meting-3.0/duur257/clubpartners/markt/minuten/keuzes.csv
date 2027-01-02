@@ -1,0 +1,403 @@
+versie,club,dag,speler,id,verhuurder,leeftijd,kosten,loonpercentage,eigen_voor,huur_voor,huur_na_markt,inschatting,achteraf,doel,verwacht,na_markt,onder_doel,geraakt,verdrongen_per_negentig
+eerder,Parma,0,Kyle Robinson,pc6o2rd-7,Newcastle United,20,354000,0,8,0,1,76,75,73,99.938,99.74,0,0,0
+eerder,Wolfsburg,0,Marco Weber,pqpysla-8,VfB Stuttgart,24,617000,50.0,8,0,3,77,75,74,99.995,99.987,0,0,0
+eerder,Arouca,0,Alessandro D'Angelo,pjg7mxk-6,Udinese,25,28000,75.0,7,0,3,67,67,68,93.845,75.187,0,0,0
+eerder,Seraing,0,Ibrahima Samassékou,pp17v36-6,Belenenses,26,0,75.0,8,0,2,52,48,78,99.779,68.467,1,0,0
+eerder,Nottingham Forest,0,Callum Murray,ppzw9p1-5,Liverpool,17,551000,100,8,0,3,86,84,70,100.0,99.566,0,0,0
+eerder,Roda JC Kerkrade,0,Roshon Isenia,p1xy37fl-4,FC Volendam,27,36000,75.0,8,0,2,54,52,68,95.963,53.464,1,0,0
+eerder,Bochum,0,Tiago Costa,pllvto8-5,Gil Vicente,21,186000,0,7,0,1,67,64,67,96.242,34.134,1,0,0
+eerder,Torreense,0,Iván Santos,p1k0ry3j-5,Eibar,20,55000,100,7,0,2,61,59,67,99.837,90.569,0,0,0
+eerder,Troyes,0,Ryan Jansen,p6vt5ds-9,FC Utrecht,18,113000,75.0,9,0,4,69,66,82,99.959,71.838,1,0,0
+eerder,Sparta Rotterdam,0,Luca Weber,p17wo1ru-7,Arminia Bielefeld,21,66000,100,8,0,4,66,62,77,99.836,40.281,1,0,0
+eerder,Montpellier,1,Adrián Garrido,p1ndsqb8-5,Osasuna,27,321000,0,7,0,1,67,67,78,99.093,99.119,0,0,0
+eerder,Hannover 96,1,Álvaro Blanco,p10xdcuq-7,Almería,21,79000,0,7,0,3,66,66,69,81.356,36.95,1,0,0
+eerder,Lommel,1,Finn Janssen,p1nikexb-8,Ajax,28,116000,50.0,8,0,2,63,63,72,99.955,99.695,0,0,0
+eerder,ADO Den Haag,1,Maxime François,py8gb07-7,Sparta Rotterdam,22,45000,50.0,7,0,1,58,58,67,98.837,98.454,0,0,0
+eerder,Brentford,1,Borja Vázquez,p1miwrl6-6,FC Barcelona,23,1933000,0,8,0,4,86,84,75,99.865,77.889,0,0,0
+eerder,Valladolid,1,Manuel Méndez,pqjqydt-1,Real Sociedad,20,184000,0,7,0,1,77,75,80,100.0,100.0,0,0,0
+eerder,RKC Waalwijk,1,Niels Hendriks,p1q68uwd-8,Fortuna Sittard,30,36000,100,8,0,3,58,56,70,99.989,83.824,0,0,0
+eerder,Deportivo La Coruña,1,Mikel Sanz,phtmmxy-5,Valencia,19,76000,75.0,10,0,1,75,72,80,99.949,99.298,0,0,0
+eerder,Everton,1,Filip Kamiński,pj229z1-7,Arsenal,21,402000,50.0,8,0,3,87,87,77,99.994,99.742,0,0,0
+eerder,Antwerp,1,Ollie Barnes,p1518ewe-2,Middlesbrough,17,151000,50.0,8,0,4,66,63,55,67.856,3.676,1,0,0
+eerder,OH Leuven,1,Alejandro Prieto,p1nxrxp6-7,Osasuna,23,217000,0,8,0,1,69,69,76,99.928,99.588,0,0,0
+eerder,Troyes,1,Vincent Ba,phjn18z-6,Valencia,17,129000,0,9,1,4,71,71,82,99.992,99.841,0,0,0
+eerder,Alavés,1,Jesús Moreno,ppzrqzv-3,Real Sociedad,20,979000,50.0,7,0,7,77,77,76,97.518,65.82,1,0,0
+eerder,Westerlo,1,Carlos Reyna,p1cl5gu-7,Deportivo La Coruña,17,30000,50.0,7,0,3,68,67,74,98.903,78.062,0,0,0
+eerder,Catanzaro,2,Stefano Mancini,p14tbjs-8,Monza,28,170000,50.0,9,0,1,64,63,74,99.845,99.029,0,0,0
+eerder,Lommel,2,Aurélien Touré,p1yq123-5,Troyes,26,63000,100,8,1,2,65,61,80,99.986,99.03,0,0,0
+eerder,Magdeburg,2,Fabian Brandt,pp9y3vy-5,Freiburg,20,50000,0,8,0,4,72,71,88,99.999,99.046,0,0,0
+eerder,Nottingham Forest,2,Morgan Wood,pf67u9f-9,Arsenal,17,0,0,8,1,3,89,89,77,100.0,99.999,0,0,0
+eerder,Hannover 96,2,Manuel Grasso,p1p71d8b-5,Parma,21,272000,0,7,1,3,68,69,73,95.079,92.428,0,1,7.687
+eerder,Modena,2,Désiré Vincent,p15wd55c-5,Auxerre,20,52000,0,8,0,3,62,63,77,96.434,88.395,0,0,0
+eerder,Wolfsburg,2,Davit Kiteishvili,pefufp0-7,Real Betis,32,307000,100,8,1,3,77,76,70,99.934,99.987,0,0,0
+eerder,Santa Clara,2,Jamal Schwarz,pzkykkj-5,Eintracht Frankfurt,18,184000,0,7,0,4,72,74,83,99.931,90.868,0,0,0
+eerder,Westerlo,2,Oliver Thomsen,py8vt3n-7,Genk,26,410000,0,7,1,3,68,68,67,94.147,74.44,0,0,0
+eerder,Feirense,2,Maximilian Fischer,p1whay2w-7,Moreirense,32,43000,100,10,0,1,64,63,64,100.0,100.0,0,0,0
+eerder,Auxerre,2,Kenan Arslan,pkwljr-9,Paderborn,18,190000,50.0,9,0,2,69,65,75,94.622,25.447,1,0,0
+eerder,Magdeburg,3,Felix Wagner,popywi0-7,Freiburg,17,49000,0,8,1,4,71,72,88,99.84,99.162,0,0,0
+eerder,Real Betis,3,Clément Blanc,p1piosh0-7,Paris Saint-Germain,18,1510000,0,8,0,3,89,89,74,99.977,99.138,0,0,0
+eerder,Santa Clara,3,Niklas Schulz,pp216fg-6,VfB Stuttgart,22,674000,0,8,1,4,80,77,74,100.0,99.619,0,0,0
+eerder,Troyes,3,Tino Robinson,p1o59dep-8,Hull City,30,111000,100,8,2,4,69,67,73,99.822,92.722,0,1,2.243
+eerder,Farense,4,Matheus Teixeira,piyt9vb-6,Famalicão,19,0,50.0,8,0,2,62,62,70,99.552,98.795,0,0,0
+eerder,Brighton,4,Ole Hagen,pcn06dr-8,Manchester City,20,1319000,50.0,9,0,1,84,84,70,99.621,99.754,0,0,0
+eerder,Tondela,4,Fábio Lopes,pqzdh6v-5,Santa Clara,33,93000,50.0,10,0,1,64,62,70,99.997,99.86,0,0,0
+eerder,Sparta Rotterdam,4,Clément Laurent,pjqz47e-5,Magdeburg,23,92000,100,7,1,4,65,62,70,99.421,51.628,1,0,21.165
+eerder,Bologna,4,Arthur Rodrigues,pxjygwv-9,Roma,18,411000,0,9,0,1,79,77,72,99.538,95.157,0,0,0
+eerder,Auxerre,4,Moussa Touré,p181qttd-6,Gent,24,182000,50.0,9,1,2,69,65,72,97.585,60.218,1,0,18.78
+eerder,Alavés,4,Javier Pérez,p16wlh7b-9,Villarreal,19,325000,100,7,1,7,78,76,66,96.048,21.006,1,0,0
+eerder,Lens,4,Olivier Toko,p1u0l3t1-9,Marseille,21,1127000,0,8,0,4,78,77,72,95.083,43.365,1,0,0
+eerder,Antwerp,4,Garry Duarte,pmfumr5-6,Gil Vicente,29,165000,0,9,1,4,67,63,69,93.96,19.142,1,0,1.491
+eerder,Troyes,4,Fábio Mendes,pqpdvhw-4,Santa Clara,20,427000,0,8,3,4,71,69,75,99.152,97.004,0,0,18.674
+eerder,Cesena,5,Luca Ricci,pbwfoyu-9,Cagliari,17,0,75.0,10,0,1,65,64,80,99.99,99.779,0,0,0
+eerder,Le Havre,5,Unai Guerrero,p1yprla4-9,Deportivo La Coruña,23,39000,100,11,0,2,69,66,68,99.991,99.191,0,0,0
+eerder,Bari,5,Moisés Angulo,piw8fjm-8,Udinese,30,28000,100,9,0,1,65,63,74,99.999,99.991,0,0,0
+eerder,Cádiz,5,Karl Sow,plfhgyl-8,Valencia,17,29000,0,9,0,2,70,71,78,99.974,99.966,0,0,0
+eerder,Eibar,5,Alfredo Castillo,p1rvjcc2-3,Levante,30,135000,100,10,0,1,71,68,85,99.951,94.713,0,0,0
+eerder,Alavés,5,Nathan Legrand,p1voipyv-3,Marseille,21,611000,50.0,7,2,7,76,76,60,77.156,57.724,1,0,0
+eerder,Middlesbrough,5,Mats van der Meer,p1cde09x-3,sc Heerenveen,27,429000,0,8,0,3,69,68,74,97.887,76.404,0,0,0
+eerder,Juventus,5,Barış Şimşek,p1c1p0zj-8,RB Leipzig,23,760000,75.0,10,0,1,79,79,70,80.993,64.499,1,0,0
+eerder,Zulte Waregem,5,Nathan Perrin,pyivesm-4,Genk,24,233000,75.0,8,0,2,69,68,64,99.85,88.71,0,0,0
+eerder,Paderborn,5,Nicolas Compaoré,psanili-1,Anderlecht,29,390000,0,9,0,1,71,70,89,99.45,97.908,0,0,0
+eerder,Porto,5,Song Min-kyu,pwnc13l-0,Real Betis,20,2674000,0,8,0,1,81,82,65,92.338,96.704,0,0,0
+eerder,Real Betis,6,Idrissa Mbaye,p1q2nzuy-5,Paris Saint-Germain,29,2584000,50.0,7,1,3,90,89,74,99.984,99.334,0,0,0
+eerder,Newcastle United,6,Reece Stevens,pdgyzgo-5,Manchester City,24,1547000,75.0,9,0,2,84,85,71,97.462,95.269,0,0,0
+eerder,FC Emmen,6,Hugo Tavares,p1l153w3-7,Leixões,28,4000,100,10,0,1,55,50,79,99.999,97.298,0,0,0
+eerder,Telstar,6,Sem Hoekstra,prisvfl-5,N.E.C.,17,0,0,8,0,1,65,63,84,99.997,99.948,0,0,0
+eerder,Sparta Rotterdam,6,Koen de Groot,p75sr2r-8,FC Utrecht,23,91000,100,7,2,4,66,63,80,98.331,58.194,1,0,34.477
+eerder,Mainz 05,6,Tom Maier,ppjxpkx-4,Freiburg,25,579000,75.0,8,0,3,77,76,83,99.032,73.169,1,0,0
+eerder,Everton,6,Harry Fletcher,p1wujjvl-7,Aston Villa,19,1274000,100,8,1,3,85,83,73,97.471,79.206,0,0,0
+eerder,Tottenham,6,Rhys Wood,pqtv2ry-8,Liverpool,26,1194000,100,9,0,1,84,84,73,96.409,96.158,0,0,0
+eerder,Genk,6,Destiny Gallo,p1h0puk0-7,Fiorentina,19,28000,100,7,0,2,69,69,58,80.83,41.399,1,0,0
+eerder,Rayo Vallecano,6,Carlos López,pevihzm-4,Alavés,29,844000,75.0,9,0,3,76,75,60,90.921,39.27,1,0,0
+eerder,Atlético Madrid,6,Matthias Pichler,p1veyyix-8,Bayern München,27,623000,100,7,0,2,87,84,67,95.924,41.158,1,0,0
+eerder,VfB Stuttgart,6,Jamie Jackson,pt6xdm3-1,Everton,26,1559000,0,7,0,1,82,80,73,91.198,52.676,1,0,0
+eerder,Leeds United,7,Marko Kostić,p1p9y2qp-6,Brentford,23,783000,100,8,0,2,80,79,73,91.671,68.644,1,0,0
+eerder,Union SG,7,Matthias Wagner,p3g1ltu-8,Borussia Dortmund,19,84000,0,8,0,2,78,78,83,94.054,70.565,1,0,0
+eerder,Mallorca,7,Samuel Danso,pbhgsu5-6,Tottenham,19,628000,100,8,0,1,82,79,80,99.99,99.593,0,0,0
+eerder,Wolves,7,Jordan Wright,p10hvz32-5,Crystal Palace,28,139000,100,9,0,1,74,74,86,99.592,97.798,0,0,0
+eerder,Levante,7,Hiroki Ogawa,p13kq8vn-5,Villarreal,30,566000,50.0,10,0,1,74,76,66,99.097,99.687,0,0,0
+eerder,Cádiz,7,Christ Nkoudou,pu8bswn-2,Montpellier,34,122000,100,9,1,2,68,63,77,99.634,76.396,1,0,0
+eerder,Middlesbrough,7,Hugo Iglesias,pkvfkmy-8,Racing Santander,23,221000,0,8,1,3,68,66,74,94.635,24.561,1,0,0
+eerder,Estoril,7,Nico Krause,p3zjwau-2,St. Pauli,28,332000,0,8,0,1,67,64,69,99.553,68.668,1,0,0
+eerder,Alavés,7,Christian Palacios,pdbw0x4-3,Real Betis,28,1485000,100,6,3,7,84,82,69,99.997,99.754,0,1,4.903
+eerder,Manchester United,8,Julian Weber,p1ygul5m-5,Bayern München,25,1786000,50.0,10,0,3,84,87,79,99.609,99.796,0,0,0
+eerder,Sporting Gijón,8,Mario Molina,pdx31yz-6,Sevilla,27,232000,0,8,0,2,69,68,78,99.918,98.522,0,0,0
+eerder,Antwerp,8,Bradley Bernard,p1ph7swc-8,Club Brugge,20,205000,100,9,2,4,69,71,70,98.285,98.732,0,0,13.409
+eerder,Real Betis,8,Eduardo Silva,pp5ga9o-5,Inter,26,2362000,75.0,6,2,3,85,85,48,77.21,81.21,0,0,0
+eerder,Brentford,8,Arijan Velkovski,p1h7t2rs-5,Real Madrid,28,1609000,100,7,1,4,87,87,75,99.948,99.649,0,0,0
+eerder,Augsburg,8,Moussa Mayele,p1cvnu2g-5,RB Leipzig,24,426000,0,9,0,3,73,72,77,87.759,55.126,1,0,0
+eerder,Paços de Ferreira,8,Rodrigo Sosa,p16d812v-1,Estoril,18,0,0,9,0,1,59,57,76,99.991,99.543,0,0,0
+eerder,Eintracht Frankfurt,8,Jarell Cooper,p1x4khpc-1,Leeds United,28,1301000,50.0,7,0,1,78,79,58,91.193,89.336,0,0,0
+eerder,Magdeburg,9,Abdou Dieng,p1ph0yxa-6,Parma,22,18000,100,7,2,4,70,69,78,97.115,80.06,0,0,0
+eerder,Mechelen,9,Pedro Molina,pcu1ez1-2,Wolfsburg,30,490000,75.0,9,0,1,74,72,77,99.989,99.803,0,0,0
+eerder,Almería,9,Fermín Vidal,p15dxq8n-3,Girona,25,193000,50.0,9,0,1,70,70,72,88.608,98.629,0,0,0
+eerder,Vitória SC,9,Raphaël Mendy,p1qb144z-0,Nantes,25,1585000,100,8,0,1,78,80,0,100.0,100.0,0,0,0
+eerder,Modena,9,Brahim Bennani,p1pr0km9-7,Parma,23,95000,0,8,1,3,67,69,76,99.912,99.999,0,0,0
+eerder,Union Berlin,9,Dominik Lehmann,pb63st7-4,Wolfsburg,29,556000,50.0,9,0,1,71,71,67,98.101,98.898,0,0,0
+eerder,Manchester United,10,Rodrigo,pke2q75-5,Atlético Madrid,26,667000,100,10,1,3,84,84,83,98.483,93.864,0,0,0
+eerder,Fiorentina,10,Rubén Sánchez,pebjalo-6,Alavés,22,202000,100,10,0,2,74,74,71,95.037,86.705,0,0,0
+eerder,Rayo Vallecano,10,Rúnar Skúlason,p1oa0563-6,Chelsea,28,242000,100,9,1,3,75,74,60,83.622,52.088,1,1,0.687
+eerder,Mainz 05,10,Alexander Steiner,ppvzzid-5,VfB Stuttgart,32,572000,50.0,8,1,3,79,77,75,99.761,92.504,0,0,0
+eerder,West Brom,10,Morgan Baker,p3dzm72-4,West Ham,29,27000,75.0,9,0,1,70,68,80,99.996,99.846,0,0,0
+eerder,Getafe,10,Iker Guerrero,pzfpfqi-5,Mallorca,20,81000,100,8,0,2,73,71,62,94.29,48.091,1,0,0
+eerder,RKC Waalwijk,10,Thomas Vos,phaej4y-2,N.E.C.,18,0,0,8,1,3,63,64,81,100.0,99.999,0,0,0
+eerder,Hertha BSC,10,Julian Fuchs,p121xuwj-4,Augsburg,25,274000,100,10,0,1,73,71,74,99.995,99.728,0,0,0
+eerder,Gil Vicente,10,Marcos Calvo,pz9fqow-1,Almería,21,233000,75.0,9,0,3,71,70,82,97.735,53.531,1,0,0
+eerder,Lorient,11,Boubacar Soumah,p14a20eg-7,Lille,30,541000,75.0,9,0,1,76,76,74,99.994,99.298,0,0,0
+eerder,Tenerife,11,Hamza El Fassi,p34dlag-4,Zulte Waregem,24,87000,100,8,0,1,64,62,63,92.149,70.647,0,0,0
+eerder,Fiorentina,11,Sandro Bianchi,p101uw5m-2,Roma,28,1413000,75.0,10,1,2,81,82,82,99.997,99.996,0,0,0
+eerder,Aston Villa,12,Ermedin Dedić,p1y6uzgn-6,Bayern München,19,201000,100,7,0,3,88,87,74,99.533,93.079,0,0,0
+eerder,Académico Viseu,12,Nayef Alaoui,p1f9tvah-4,Valladolid,27,98000,100,10,0,1,64,62,70,99.855,93.417,0,0,0
+eerder,Hoffenheim,12,Gabriele Coppola,p1i4o9bw-3,Fiorentina,18,275000,75.0,8,0,3,73,73,71,94.08,59.786,1,0,0
+eerder,Antwerp,12,Gianluca Esposito,pa3j4k7-8,Genoa,22,52000,100,8,3,4,71,66,81,99.107,59.886,1,0,6.369
+eerder,Arouca,12,Felipe Barros,pkrx0lb-8,Gil Vicente,25,248000,50.0,6,1,3,69,66,72,98.541,66.604,1,0,0
+eerder,Club Brugge,12,Giovanni Bianco,p4w66ta-9,Como,26,711000,75.0,10,0,2,80,78,65,96.81,72.709,0,0,0
+eerder,Empoli,12,Yasin Pettersson,p1apge43-5,sc Heerenveen,26,24000,50.0,7,0,1,69,66,83,100.0,99.989,0,0,0
+eerder,Newcastle United,12,Sergio Gutiérrez,pe5uu01-0,Real Betis,34,842000,100,8,1,2,80,79,21,29.357,32.364,0,0,0
+eerder,Le Havre,12,Jonas Michiels,p1bhb9h7-1,Charleroi,33,284000,0,11,1,2,68,64,66,98.949,63.113,1,0,0
+eerder,Hoffenheim,13,Luca Wagner,p1hf6oi6-2,Bayer Leverkusen,30,757000,100,8,1,3,79,79,74,99.97,99.061,0,0,0
+eerder,Napoli,13,Kieran Sinclair,pa3isda-3,Tottenham,18,919000,100,9,0,2,83,82,76,99.783,96.602,0,0,0
+eerder,Felgueiras,13,Mason Davies,p8hrf8m-8,Watford,28,33000,75.0,9,0,1,56,53,71,98.622,73.417,0,0,0
+eerder,Cremonese,13,Nélson Rodrigues,pplfgq0-0,Santa Clara,32,303000,50.0,8,0,3,68,68,67,99.101,92.355,0,0,0
+eerder,Arouca,13,Serge Wissa,p1s5kg21-5,Ipswich Town,26,19000,75.0,6,2,3,68,66,67,90.55,59.747,1,1,12.637
+eerder,Aston Villa,13,Samuel Acheampong,povgokp-2,Inter,29,1928000,100,7,1,3,86,85,46,69.093,61.581,0,0,0
+eerder,Frosinone,14,Davide Marchetti,psk9vp1-6,Atalanta,28,161000,100,8,0,1,76,74,70,99.989,99.767,0,0,0
+eerder,Augsburg,14,Benedikt Müller,p1u26vdo-0,Freiburg,17,0,0,8,1,3,73,75,75,85.977,93.351,0,1,1.328
+eerder,Burnley,14,Rhys Stevens,p15l7mac-4,Middlesbrough,22,228000,50.0,9,0,1,67,67,74,97.433,92.092,0,0,0
+eerder,sc Heerenveen,14,Leon Werner,pfx8a8n-5,Union Berlin,30,490000,0,7,0,4,72,70,69,98.854,62.412,1,0,0
+eerder,Torino,14,Keito Matsumoto,pck1ta2-3,Wolfsburg,30,825000,0,8,0,1,72,72,69,96.361,83.438,0,0,0
+eerder,Strasbourg,14,Harry Davies,p1wgvdo1-0,Wolves,19,1062000,75.0,9,0,1,77,78,0,99.918,99.793,0,0,0
+eerder,Nacional,15,Gonzalo Pérez,p1ezu9li-5,Valladolid,23,53000,50.0,9,0,2,63,61,71,95.734,44.695,1,0,0
+eerder,Westerlo,15,Duarte Coelho,p8l65va-6,Braga,18,33000,0,7,2,3,68,68,72,89.928,88.013,0,0,0
+eerder,Manchester City,15,Lukáš Pokorný,pis2oa2-6,Arsenal,21,380000,100,7,0,1,89,88,64,79.525,66.196,0,0,0
+eerder,Freiburg,15,Simone Rinaldi,p96gv5l-5,Napoli,24,911000,75.0,7,0,1,80,79,71,86.163,90.144,0,0,0
+eerder,Cremonese,15,Kevin Friedrich,pi31i1k-3,Magdeburg,25,276000,50.0,8,1,3,68,66,59,93.345,32.737,1,0,0
+eerder,Inter,15,Aitor Rubio,p1ivqoxm-3,Real Madrid,29,5125000,0,7,0,1,89,90,43,63.726,93.156,0,0,0
+eerder,Beerschot,16,Ritsu Watanabe,ps4q56l-5,Toulouse,22,0,0,8,0,1,65,63,88,99.916,96.834,0,0,0
+eerder,FC Groningen,16,Jovan Simić,pluk6mf-6,FC Twente,28,231000,50.0,10,0,1,68,66,72,99.995,99.411,0,0,0
+eerder,Roma,16,Anass Cherif,p1xeir9j-1,Aston Villa,26,1897000,0,8,0,1,85,84,71,96.342,91.337,0,0,0
+eerder,sc Heerenveen,16,Tino Shaw,p9m87pd-7,Fulham,27,487000,100,7,1,4,73,75,70,99.023,99.453,0,1,2.872
+eerder,Nantes,16,Kevin Gómez,p14252xy-0,Lens,33,1033000,0,8,0,2,78,75,71,100.0,100.0,0,0,0
+eerder,Lens,17,Tommaso Ferrari,p3s7s1e-5,Como,26,843000,0,7,1,4,80,77,64,98.839,49.266,1,1,4.36
+eerder,Sporting Gijón,17,Fermín González,p13zzprs-6,Girona,24,24000,50.0,8,1,2,68,65,86,98.911,86.415,0,0,0
+eerder,Wolfsburg,17,Florian Klein,p1dfn1ge-7,RB Leipzig,23,57000,75.0,6,2,3,81,77,83,100.0,99.999,0,0,0
+eerder,Zulte Waregem,17,Berat Dervishi,puikc5a-9,Anderlecht,27,100000,50.0,9,1,2,70,67,77,98.217,77.419,0,0,0
+eerder,Venezia,17,Bartosz Adamczyk,p1btesvz-1,sc Heerenveen,31,462000,0,8,0,1,70,68,78,99.889,97.495,0,0,0
+eerder,FC Twente,17,Marcos Torres,p1okl8x5-7,Espanyol,27,404000,50.0,10,0,2,70,70,63,83.792,53.994,1,0,0
+eerder,Atlético Madrid,17,Elseid Kola,po1hvhs-1,Inter,32,3428000,100,6,1,2,88,88,55,93.227,87.336,0,0,24.146
+eerder,Nottingham Forest,18,Hamdi Fahmy,p1wkjy6m-6,Aston Villa,19,149000,50.0,7,2,3,85,82,75,99.916,97.038,0,0,0
+eerder,Cremonese,19,Gianluca Rinaldi,p122a740-10,Atalanta,21,238000,100,8,2,3,76,73,70,99.999,99.971,0,0,17.877
+eerder,Torreense,19,Óscar Zubimendi,ph9kqmb-7,Racing Santander,21,35000,0,7,1,2,67,66,79,99.999,99.996,0,0,0
+eerder,Hamburger SV,19,Dominik Seidel,p1g5sj0d-0,VfB Stuttgart,19,267000,50.0,9,0,1,76,76,72,99.88,99.918,0,0,0
+eerder,Bordeaux,19,Leon Fischer,p1g5ds4p-1,Hannover 96,17,80000,0,9,0,1,63,63,77,99.859,99.808,0,0,0
+eerder,De Graafschap,19,Adrien Mendy,pgw3gqp-1,Caen,23,10000,100,9,0,1,56,50,69,99.939,76.349,0,0,0
+eerder,Lierse,19,Loïs Renard,pw9a32y-3,Lommel,33,79000,0,9,0,1,59,57,61,100.0,99.999,0,0,0
+eerder,RKC Waalwijk,19,Sven Kuipers,p18fj69t-0,FC Groningen,35,73000,50.0,8,2,3,59,60,76,99.674,99.913,0,0,0
+eerder,Charleroi,19,Aurélien Coulibaly,pit7nw8-0,Antwerp,24,423000,0,7,0,4,67,66,0,92.341,42.639,0,0,0
+eerder,Manchester United,19,Abdelhamid Rahimi,p1qus8ku-4,Bournemouth,24,2061000,75.0,8,2,3,86,84,0,98.548,96.22,0,0,0
+eerder,Union SG,20,Tom Wright,podh120-9,Manchester United,20,0,0,7,1,2,79,78,85,95.172,81.8,1,1,17.164
+eerder,Hannover 96,20,Aleksandar Lukić,pcmqsfv-9,Torino,25,270000,0,7,2,3,70,68,77,97.976,85.555,0,0,22.771
+eerder,Borussia Mönchengladbach,20,Karim Kharbouch,p1ff1a5y-6,Lyon,24,228000,75.0,10,0,1,74,72,66,98.561,89.901,0,0,0
+eerder,Charleroi,20,Cédric Wouters,p11uqn4a-8,Genk,32,156000,75.0,7,1,4,70,67,72,98.447,51.698,1,0,0
+eerder,Alavés,20,Alexandre Moreau,p565si9-8,Como,30,427000,100,5,4,7,78,77,59,89.417,47.053,1,2,46.211
+eerder,Knokke,20,Andrej Tomić,p1zjxcj-6,Derby County,33,17000,100,11,0,1,60,57,69,100.0,100.0,0,0,0
+eerder,sc Heerenveen,20,Gianluca Lombardi,pjcsank-0,Modena,25,715000,100,6,2,4,74,75,73,98.844,99.507,0,1,13.174
+eerder,Real Sociedad,20,Veljko Mitrović,p3i86cf-6,Como,26,615000,50.0,9,0,1,78,76,46,73.468,47.296,0,0,0
+eerder,Seraing,21,Jonas Dahl,pwmeeum-8,Beveren,18,4000,0,8,1,2,55,54,84,99.942,99.862,0,1,1.451
+eerder,Francs Borains,21,Dirk de Bruijn,p1exv9ag-0,Caen,31,26000,100,10,0,1,53,51,69,99.817,98.458,0,0,0
+eerder,Real Oviedo,21,Iván Cruz,p6w426z-1,Rayo Vallecano,27,222000,100,9,0,1,74,73,85,99.998,99.994,0,0,0
+eerder,Oliveirense,21,Javier Serrano,p1qyv9d9-0,Stoke City,35,25000,100,9,0,2,56,55,69,99.998,99.91,0,0,0
+eerder,Marseille,21,Fabio Caruso,p118ro17-5,Lazio,25,522000,100,9,0,2,78,78,66,83.573,89.178,0,0,0
+eerder,Leiria,21,Duarte Ferreira,pwkrtyt-6,Rio Ave,26,9000,100,9,0,1,64,61,78,99.92,98.906,0,0,0
+eerder,Werder Bremen,21,Bryan Yotún,po5zp42-9,Freiburg,22,201000,100,8,0,1,79,78,80,99.683,98.429,0,0,0
+eerder,Napoli,21,Rui Morais,p16kj01t-2,Porto,17,854000,100,8,1,2,81,80,65,88.755,77.562,0,0,0
+eerder,Middlesbrough,21,Even Sørensen,p1bwofx5-1,Southampton,21,220000,75.0,8,2,3,70,68,72,98.304,82.493,0,1,20.743
+eerder,MVV Maastricht,21,Teun Smit,pood6hf-6,Go Ahead Eagles,22,20000,100,8,0,1,55,55,82,100.0,100.0,0,0,0
+eerder,Brescia,21,Luca Serra,p388kng-7,Como,31,231000,75.0,8,0,1,71,71,66,100.0,100.0,0,0,0
+eerder,sc Heerenveen,21,Raphaël Rousseau,p1u7drgw-8,Strasbourg,18,215000,0,6,3,4,69,67,32,46.877,19.049,1,0,10.289
+eerder,Alavés,22,Vanja Ristić,pn9ima4-5,Manchester United,24,956000,0,5,5,7,79,79,75,91.475,80.746,0,0,46.443
+eerder,Santa Clara,22,Diego,p1pt1p57-5,Benfica,27,441000,100,5,2,4,76,76,72,99.795,98.4,0,0,0
+eerder,Club Brugge,22,Aaron Evans,p1opyvcr-4,Brentford,33,1927000,0,10,1,2,80,80,71,92.992,95.481,0,0,0
+eerder,Sparta Rotterdam,22,Aleix Prieto,p4sb7ga-2,Zulte Waregem,26,161000,100,7,3,4,65,64,69,98.603,90.496,0,0,44.354
+eerder,Roda JC Kerkrade,22,Sem Vos,p19btnkp-1,RKC Waalwijk,21,42000,100,8,1,2,58,53,64,98.161,63.647,1,1,38.57
+eerder,Farense,22,Nayef Trabelsi,p1ryyqat-6,Nantes,26,71000,50.0,8,1,2,62,58,73,97.445,34.224,1,0,0
+eerder,Lens,22,Sandro Ferrari,p1pvy7go-7,AC Milan,18,345000,50.0,7,2,4,78,77,67,86.784,59.58,1,2,27.422
+eerder,Charleroi,22,Gabriel Gomes,pn9tfu2-3,Gil Vicente,24,101000,100,7,2,4,68,64,57,73.22,7.94,1,1,11.048
+eerder,Sassuolo,22,Daniel Suárez,p36k0u6-7,Celta Vigo,23,77000,100,9,0,1,67,64,58,77.839,24.26,1,0,0
+eerder,Lecce,22,Riccardo Coppola,prgbgx5-2,Atalanta,33,533000,75.0,9,0,1,79,77,72,100.0,99.997,0,0,0
+eerder,Mainz 05,22,Marcos Prieto,p3wx1jx-6,Athletic Bilbao,24,588000,50.0,8,2,3,74,74,53,77.353,76.144,0,1,7.865
+eerder,Juve Stabia,22,Oliver Williams,p1ay8zwi-9,Burnley,27,42000,100,8,0,1,61,60,42,59.663,27.569,1,0,0
+eerder,Fortuna Sittard,22,Jens Postma,pgefsm-0,Feyenoord,27,422000,75.0,9,0,1,70,71,66,99.998,99.999,0,0,0
+eerder,Nacional,22,Melle van der Heijden,pxoh3m9-1,Sparta Rotterdam,22,163000,100,9,1,2,65,64,70,99.147,96.338,0,0,24.137
+eerder,Atalanta,22,Gustavo Ramos,pmzj0l5-2,Manchester United,23,1111000,100,7,0,1,80,82,72,92.007,96.782,0,0,0
+eerder,Como,22,Harvey Cole,p1pjxofo-1,Brentford,38,1054000,0,6,0,2,80,80,43,56.01,40.369,1,0,0
+eerder,Celta Vigo,22,Aurélien Thomas,p14u17se-5,Lille,32,617000,50.0,9,0,1,77,76,73,95.487,92.488,0,0,0
+eerder,Gil Vicente,22,Lennart Kaiser,pc02lw4-1,Wolfsburg,29,423000,100,8,1,3,71,73,70,97.371,99.262,0,1,5.219
+eerder,Ipswich Town,23,Marcus Taylor,panhzr8-5,Tottenham,24,108000,50.0,7,0,1,76,74,79,99.919,99.278,0,0,0
+eerder,Académica,23,Jesse Verhoeven,pysfie5-5,Sparta Rotterdam,33,91000,0,11,0,1,60,60,70,99.997,99.995,0,0,0
+eerder,Athletic Bilbao,23,Christian Lee,ptqwl01-3,Everton,33,993000,100,10,0,1,81,81,82,98.895,98.536,0,0,0
+eerder,Kaiserslautern,23,Jan Hoffmann,p1whknkj-3,Hannover 96,32,186000,0,11,0,1,64,61,72,97.641,74.533,0,0,0
+eerder,Kortrijk,23,Igor Batista,p1telw85-6,OH Leuven,28,172000,50.0,10,0,1,61,61,64,99.937,99.945,0,0,0
+eerder,Augsburg,23,Nacho Martínez,pdhkhir-3,Alavés,21,1044000,100,8,2,3,76,77,69,93.816,98.303,0,0,19.259
+eerder,Nantes,23,Ilias Lemaire,p1816idf-7,Reims,24,74000,50.0,7,1,2,65,63,81,95.537,71.826,1,0,0
+eerder,Brentford,23,Sam Wilson,pe0y6um-7,Manchester City,24,1202000,100,5,2,4,87,87,74,99.895,99.566,0,0,0
+eerder,Spezia,23,Abdou Kouyaté,pdkdb4o-3,Cagliari,19,123000,75.0,10,0,1,70,66,0,100.0,99.994,0,0,0
+eerder,Como,23,Festy Walsh,pswxrx4-0,Everton,35,1421000,75.0,6,1,2,81,81,52,66.975,65.436,0,1,9.581
+eerder,Oliveirense,24,Bruno Fonseca,p1mpw59z-9,Tondela,22,25000,0,8,1,2,53,53,81,99.372,98.587,0,0,0
+eerder,Hull City,24,Alfredo Grimaldo,pl5hv9m-9,Valencia,24,0,100,9,0,1,72,70,83,99.455,98.279,0,0,0
+eerder,Leixões,24,Paul Seidel,prhjptz-5,Bochum,21,34000,75.0,8,0,1,65,62,76,99.997,99.967,0,0,0
+eerder,Marseille,24,Reece Ellis,p116bteq-4,Nottingham Forest,31,1211000,50.0,8,1,2,79,78,56,75.396,76.105,0,0,0
+eerder,Bournemouth,24,Archie Murray,pnji7z3-4,Manchester United,20,33000,50.0,7,0,1,78,78,57,68.768,64.508,0,0,0
+eerder,Leeds United,24,Renan Freitas,p1kmkcdq-1,Brighton,25,905000,100,6,1,2,81,81,69,93.724,95.612,0,1,2.653
+eerder,RB Leipzig,24,Vinícius Gomes,pc8chsa-8,Napoli,20,696000,100,8,0,1,80,78,51,63.11,38.336,1,0,0
+eerder,N.E.C.,24,Lars van der Veen,p1bjf770-0,sc Heerenveen,24,240000,100,8,0,1,71,70,69,86.264,81.66,0,0,0
+eerder,Hoffenheim,24,Dominik Klein,p1x448a4-0,Paderborn,20,952000,0,8,2,3,78,76,78,95.947,89.044,0,1,23.632
+eerder,FC Twente,24,Iker Ortiz,p1bw5xfx-3,Getafe,33,656000,0,10,1,2,73,71,73,97.104,87.321,0,1,9.849
+eerder,Everton,24,Luke Wood,p1q3wvtm-3,Brentford,19,2094000,50.0,5,2,3,83,82,59,78.368,69.67,0,0,0
+eerder,Gil Vicente,25,Morgan Holt,p15rf9xm-2,Borussia Dortmund,19,0,0,8,2,3,76,75,83,99.233,98.918,0,0,29.185
+eerder,Penafiel,25,Maxime Coulibaly,p1n2ifzp-1,Montpellier,19,0,0,8,0,1,61,60,71,94.437,85.828,0,0,0
+eerder,Anderlecht,25,Alessandro Esposito,p1yztp4-1,Athletic Bilbao,26,428000,100,8,0,1,76,74,62,99.135,94.534,0,0,0
+eerder,Santa Clara,25,Javier Cano,p7oazuk-8,Fulham,28,290000,50.0,5,3,4,72,73,60,81.162,84.794,0,0,0
+eerder,Magdeburg,25,Matthias Graf,p17n15ew-8,Borussia Mönchengladbach,26,225000,50.0,6,3,4,70,68,67,86.661,46.941,1,1,4.523
+eerder,Rayo Vallecano,25,Mattéo Garnier,p1w8hxct-1,Marseille,26,1070000,50.0,6,2,3,76,78,51,68.082,90.044,0,1,16.435
+eerder,Málaga,25,Jonas Mertens,prmg394-2,Sint-Truiden,29,193000,50.0,10,0,1,67,65,57,93.444,61.937,0,0,0
+eerder,Brentford,25,Luiz Ribeiro,pzrvagn-1,Roma,21,1698000,100,4,3,4,84,83,77,95.204,84.72,0,1,17.454
+eerder,Charleroi,25,Wesley,pnjt1j1-2,Gil Vicente,30,344000,75.0,7,3,4,70,69,75,97.214,94.12,0,1,24.844
+eerder,Reims,26,Alfie Brown,p9c8m0e-6,Fulham,19,136000,50.0,7,0,1,73,72,77,99.849,99.244,0,0,0
+eerder,Lens,26,Aaron Baker,pcqna5b-1,Newcastle United,36,789000,75.0,7,3,4,80,80,67,95.091,96.447,0,1,43.692
+eerder,Pisa,26,Salvatore Esposito,pfm0fmu-3,Frosinone,27,307000,100,10,0,1,69,70,72,99.992,99.997,0,0,0
+eerder,Getafe,26,Jonas Becker,p135w9of-0,Augsburg,23,669000,0,7,1,2,74,73,68,92.684,89.21,0,1,17.534
+eerder,Modena,26,Unai Torres,p1k1xhzk-9,Osasuna,32,103000,100,8,2,3,70,66,83,99.996,99.75,0,0,0
+eerder,Grenoble,26,Ibrahim Girard,p3co1iy-2,Troyes,28,174000,100,9,0,1,66,66,77,100.0,100.0,0,0,0
+eerder,Alavés,26,Harry Roberts,ppfx2b3-7,Liverpool,37,1068000,50.0,4,6,7,84,84,69,99.885,99.893,0,1,60.523
+eerder,Genk,26,Louis Thomas,p1rz4853-1,Club Brugge,25,1011000,0,6,1,2,78,76,68,99.99,99.931,0,1,12.111
+huidig,Arouca,0,Alessandro D'Angelo,pjg7mxk-6,Udinese,25,28000,75.0,7,0,1,67,67,68,93.845,92.445,0,0,0
+huidig,Nottingham Forest,0,Callum Murray,ppzw9p1-5,Liverpool,17,551000,100,8,0,2,86,84,70,100.0,99.962,0,0,0
+huidig,Bochum,0,Tiago Costa,pllvto8-5,Gil Vicente,21,186000,0,7,0,1,67,64,67,96.242,34.807,1,0,0
+huidig,Torreense,0,Iván Santos,p1k0ry3j-5,Eibar,20,55000,100,7,0,1,61,59,67,99.837,96.547,0,0,0
+huidig,Montpellier,1,Adrián Garrido,p1ndsqb8-5,Osasuna,27,321000,0,7,0,1,67,67,78,99.093,99.336,0,0,0
+huidig,Hannover 96,1,Álvaro Blanco,p10xdcuq-7,Almería,21,79000,0,7,0,2,66,66,69,81.356,46.474,1,0,0
+huidig,Valladolid,1,Manuel Méndez,pqjqydt-1,Real Sociedad,20,184000,0,7,0,1,77,75,80,100.0,100.0,0,0,0
+huidig,Deportivo La Coruña,1,Mikel Sanz,phtmmxy-5,Valencia,19,76000,75.0,10,0,2,75,72,80,99.949,98.327,0,0,0
+huidig,Sparta Rotterdam,1,Ryan Jansen,p6vt5ds-9,FC Utrecht,18,104000,100,8,0,3,68,66,81,99.993,97.521,0,0,0
+huidig,Alavés,1,Jesús Moreno,ppzrqzv-3,Real Sociedad,20,979000,50.0,7,0,3,77,77,76,97.518,89.213,0,0,0
+huidig,Westerlo,1,Carlos Reyna,p1cl5gu-7,Deportivo La Coruña,17,30000,50.0,7,0,2,68,67,74,98.903,72.758,1,0,0
+huidig,Modena,2,Garry Duarte,pmfumr5-6,Gil Vicente,29,127000,0,8,0,1,64,63,75,99.921,99.897,0,0,0
+huidig,Celta Vigo,2,Niklas Schulz,pp216fg-6,VfB Stuttgart,22,683000,0,9,0,1,76,77,69,87.707,93.553,0,0,0
+huidig,Santa Clara,2,Jamal Schwarz,pzkykkj-5,Eintracht Frankfurt,18,184000,0,7,0,2,72,74,83,99.931,99.265,0,0,0
+huidig,Feirense,2,Maximilian Fischer,p1whay2w-7,Moreirense,32,43000,100,10,0,1,64,63,64,100.0,100.0,0,0,0
+huidig,Parma,3,Kyle Robinson,pc6o2rd-7,Newcastle United,20,149000,50.0,8,0,1,76,75,73,99.938,99.67,0,0,0
+huidig,RWDM,3,Maxime François,py8gb07-7,Sparta Rotterdam,22,18000,75.0,8,0,2,60,58,77,100.0,99.46,0,0,0
+huidig,Augsburg,3,Fernando Rubio,pd7kvts-2,Alavés,29,1171000,0,8,0,5,75,75,72,97.277,58.76,1,0,0
+huidig,Westerlo,3,Cédric Hermans,pt4mbof-6,Anderlecht,18,4000,0,8,1,2,69,68,82,94.806,82.979,0,1,1.088
+huidig,Aston Villa,4,Morgan Wood,pf67u9f-9,Arsenal,17,0,0,8,0,3,91,89,77,99.969,95.813,0,0,0
+huidig,sc Heerenveen,4,Abdou Dieng,p1ph0yxa-6,Parma,22,13000,100,8,0,2,69,69,64,90.699,62.94,1,0,0
+huidig,Antwerp,4,Kobe Coppens,pusjxu9-8,Anderlecht,26,280000,0,10,0,2,68,68,78,93.782,87.689,0,0,0
+huidig,Manchester City,4,Clément Blanc,p1piosh0-7,Paris Saint-Germain,18,600000,75.0,9,0,2,90,89,76,92.944,58.317,1,0,0
+huidig,Bologna,4,Arthur Rodrigues,pxjygwv-9,Roma,18,411000,0,9,0,1,79,77,72,99.538,97.15,0,0,0
+huidig,AZ,4,Boubacar Soumah,p14a20eg-7,Lille,30,562000,75.0,10,0,1,75,76,77,99.83,99.629,0,0,0
+huidig,Le Havre,5,Unai Guerrero,p1yprla4-9,Deportivo La Coruña,23,117000,50.0,11,0,2,69,66,68,99.991,98.467,0,0,0
+huidig,Eibar,5,Hugo Iglesias,pkvfkmy-8,Racing Santander,23,223000,0,9,0,1,68,66,85,98.961,82.956,1,0,0
+huidig,Newcastle United,5,Filip Kamiński,pj229z1-7,Arsenal,21,533000,50.0,9,0,1,88,87,80,99.952,99.776,0,0,0
+huidig,Bari,5,Moisés Angulo,piw8fjm-8,Udinese,30,28000,100,9,0,1,65,63,74,99.999,99.991,0,0,0
+huidig,Cádiz,5,Karl Sow,plfhgyl-8,Valencia,17,25000,0,9,0,1,70,71,78,99.974,99.985,0,0,0
+huidig,Brentford,5,Anass Cherif,p1xeir9j-1,Aston Villa,26,2021000,0,8,0,1,84,84,80,99.442,98.547,0,0,0
+huidig,Porto,5,Rodrigo,pke2q75-5,Atlético Madrid,26,1540000,50.0,8,0,2,83,84,80,99.819,98.878,0,0,0
+huidig,Real Betis,5,Rhys Wood,pqtv2ry-8,Liverpool,26,1197000,100,9,0,4,86,84,65,98.285,81.322,0,0,0
+huidig,Zulte Waregem,5,Nathan Perrin,pyivesm-4,Genk,24,167000,100,8,0,2,69,68,64,99.85,96.519,0,0,0
+huidig,Lens,5,André Bangoura,p1ukkb6z-7,Marseille,22,671000,0,8,0,1,77,74,66,86.968,34.798,1,0,0
+huidig,N.E.C.,6,Rocky Wakanumune,prnpd5p-5,Real Sociedad,24,445000,100,8,0,2,78,76,82,99.996,99.808,0,0,0
+huidig,Everton,6,Reece Stevens,pdgyzgo-5,Manchester City,24,1226000,100,8,0,1,85,85,69,99.386,99.118,0,0,0
+huidig,Annecy,6,Tom Wilson,p1bs7szf-6,sc Heerenveen,20,0,0,8,0,2,64,64,77,97.216,92.121,0,0,0
+huidig,Getafe,6,Rory Kennedy,p1qpm3dc-10,Manchester United,21,84000,0,8,0,1,76,76,79,99.738,99.829,0,0,0
+huidig,Paderborn,6,Bradley Dupont,p11iec7e-1,PSV,26,310000,100,10,0,1,75,74,74,99.994,99.931,0,0,0
+huidig,Sevilla,6,Carlos López,pevihzm-4,Alavés,29,844000,75.0,10,0,1,77,75,74,99.82,97.306,0,0,0
+huidig,Atlético Madrid,6,Samuel Acheampong,povgokp-2,Inter,29,1949000,100,7,0,1,84,85,24,38.619,58.091,0,0,0
+huidig,Leeds United,7,Marko Kostić,p1p9y2qp-6,Brentford,23,1129000,50.0,8,0,3,80,79,73,91.671,62.516,1,0,0
+huidig,Zulte Waregem,7,Moussa Ndao,p6hoajk-5,Genoa,24,26000,75.0,8,1,2,67,68,73,95.093,91.761,0,0,0
+huidig,Real Betis,7,Ole Hagen,pcn06dr-8,Manchester City,20,1023000,100,8,1,4,85,84,64,98.826,78.48,0,0,0
+huidig,Estoril,7,Allan Correia,pmztu53-0,Gil Vicente,30,349000,0,8,0,1,68,65,72,99.812,72.981,0,0,0
+huidig,Deportivo La Coruña,7,Alexander Steiner,ppvzzid-5,VfB Stuttgart,32,447000,100,7,1,2,74,77,74,99.107,99.824,0,0,0
+huidig,Verona,7,Riechedly Pieternella,prssh4k-2,N.E.C.,24,195000,100,7,0,2,68,69,76,98.408,96.793,0,0,0
+huidig,Espanyol,7,Borja Alonso,pinlg0v-2,Valencia,26,341000,50.0,7,0,2,74,72,67,80.454,17.361,1,0,0
+huidig,Alavés,7,Barış Şimşek,p1c1p0zj-8,RB Leipzig,23,814000,50.0,6,1,3,79,79,79,97.037,96.714,0,0,0
+huidig,Mechelen,7,Aurélien Coulibaly,pit7nw8-0,Antwerp,24,252000,100,8,0,1,69,66,0,99.523,79.109,0,0,0
+huidig,Vizela,7,Tomás Pereira,p49vnoj-0,Felgueiras,22,207000,0,9,0,1,64,62,0,99.831,96.903,0,0,0
+huidig,Le Havre,8,Louis François,p1rls4vz-8,Rennes,21,196000,50.0,11,1,2,71,69,64,99.981,99.735,0,0,0
+huidig,RB Leipzig,8,Florent Shehu,p4a0ewr-7,Borussia Dortmund,21,90000,75.0,7,0,1,83,82,84,98.752,94.274,0,0,0
+huidig,Sporting Gijón,8,Alejandro Prieto,p1nxrxp6-7,Osasuna,23,158000,0,8,0,1,66,69,84,99.209,99.93,0,0,0
+huidig,Pau,8,Ismaïla Ngono,puoh6zt-1,Beveren,20,0,100,8,0,2,60,58,74,87.905,14.941,1,0,0
+huidig,Nottingham Forest,8,Giovanni Bianco,p4w66ta-9,Como,26,808000,50.0,7,1,2,79,78,51,76.986,48.679,1,0,0
+huidig,VfB Stuttgart,8,Jamie Jackson,pt6xdm3-1,Everton,26,1022000,75.0,7,0,1,82,80,73,91.197,49.904,1,0,0
+huidig,Eintracht Frankfurt,8,Jarell Cooper,p1x4khpc-1,Leeds United,28,1317000,50.0,8,0,2,78,79,45,69.714,69.523,0,0,0
+huidig,Metz,9,Wesley François,pjeltqq-1,Paris FC,29,142000,100,9,0,1,68,66,71,99.904,98.839,0,0,0
+huidig,Union Berlin,9,Marco Weber,pqpysla-8,VfB Stuttgart,24,499000,0,9,0,1,77,75,72,99.995,99.925,0,0,0
+huidig,Alavés,9,César Gómez,p1m8x5w7-5,FC Barcelona,27,1708000,100,6,2,3,88,88,70,100.0,100.0,0,1,14.028
+huidig,Juventus,9,Luka Mikautadze,px9yv7w-8,Roma,29,763000,50.0,10,0,1,81,79,77,96.34,76.875,1,0,0
+huidig,Gil Vicente,9,Raphaël Mendy,p1qb144z-0,Nantes,25,1955000,50.0,8,0,2,81,80,0,100.0,99.98,0,0,0
+huidig,Augsburg,10,Tim Maier,pzayyvk-4,Eintracht Frankfurt,18,81000,50.0,8,1,5,78,78,87,99.871,96.868,0,0,0
+huidig,Farense,10,Moritz Krause,p9dc07d-7,Karlsruher SC,19,41000,50.0,7,0,2,66,62,74,99.946,90.625,0,0,0
+huidig,Mainz 05,10,Daizen Kobayashi,p1it4oz1-7,Bayer Leverkusen,28,701000,75.0,8,0,1,80,78,75,99.986,99.744,0,0,0
+huidig,Zaragoza,10,Oumar Keïta,p4gspl2-7,Tenerife,22,105000,0,9,0,1,60,59,74,99.719,99.495,0,0,0
+huidig,Leeds United,11,Hamdi Fahmy,p1wkjy6m-6,Aston Villa,18,765000,0,7,1,3,82,82,78,98.967,98.982,0,1,3.534
+huidig,Vitória SC,11,Benjamin Richard,p1k0txq1-5,Nice,21,147000,75.0,9,0,3,69,68,82,98.606,53.881,1,0,0
+huidig,Tenerife,11,Pape Diop,ptyc77o-3,Montpellier,26,168000,50.0,7,0,2,67,64,78,99.388,78.79,0,0,0
+huidig,Sparta Rotterdam,11,Freddie Dawson,p1bi87ag-7,Burnley,18,158000,0,7,1,3,65,62,68,95.703,20.18,1,0,0
+huidig,Roma,11,Abdelhamid Rahimi,p1qus8ku-4,Bournemouth,24,1842000,100,8,0,1,85,84,0,97.457,86.761,0,0,0
+huidig,Aston Villa,12,Ermedin Dedić,p1y6uzgn-6,Bayern München,19,643000,75.0,6,1,3,88,87,73,98.304,74.128,0,0,0
+huidig,Seraing,12,Jonas Dahl,pwmeeum-8,Beveren,18,6000,0,8,0,2,56,54,84,99.999,99.856,0,0,0
+huidig,Augsburg,12,Rubén Sánchez,pebjalo-6,Alavés,22,80000,100,8,2,5,75,74,68,91.976,62.091,1,0,0
+huidig,Académico Viseu,12,Nayef Alaoui,p1f9tvah-4,Valladolid,27,98000,100,10,0,2,64,62,70,99.855,80.71,0,0,0
+huidig,Felgueiras,12,Éverton,p1huuty6-3,Académico Viseu,30,19000,100,9,0,1,60,58,77,99.995,99.804,0,0,0
+huidig,Hoffenheim,13,Sandro Ferrari,p1pvy7go-7,AC Milan,18,158000,0,10,0,1,78,77,80,99.948,99.062,0,0,0
+huidig,Auxerre,13,Callum Wright,pmumqkj-5,Sunderland,31,202000,50.0,10,0,1,68,66,67,98.259,86.793,0,0,0
+huidig,Leeds United,13,Jarell Cooper,peaxsjl-6,Manchester City,23,1422000,75.0,7,2,3,86,86,73,99.99,99.992,0,0,38.678
+huidig,Genk,13,Tom Maier,ppjxpkx-4,Freiburg,25,608000,50.0,8,0,2,76,76,79,99.995,99.764,0,0,0
+huidig,Tenerife,13,Tomás Silva,poaoea9-5,Vitória SC,23,100000,75.0,7,1,2,65,64,60,86.554,53.281,1,1,2.273
+huidig,Porto,13,Christian Palacios,pdbw0x4-3,Real Betis,28,1431000,100,8,1,2,82,82,66,92.516,93.552,0,0,0
+huidig,Vitória SC,13,Malick Hoffmann,p13pvh2d-2,Augsburg,29,831000,0,8,1,3,75,73,80,99.987,98.04,0,0,0
+huidig,Burnley,14,George Jones,pnyl5cf-1,Sunderland,21,546000,0,8,0,1,70,70,65,99.822,98.924,0,0,0
+huidig,Rayo Vallecano,14,Fábio Oliveira,p16uilqs-5,Porto,23,152000,50.0,9,0,1,76,76,67,94.806,92.173,0,0,0
+huidig,Real Betis,14,Arijan Velkovski,p1h7t2rs-5,Real Madrid,28,2210000,0,7,2,4,87,87,65,98.718,97.788,0,0,0
+huidig,Osasuna,14,Robin Hartmann,pgh7hml-7,Union Berlin,20,195000,75.0,9,0,1,72,69,56,80.455,6.939,1,0,0
+huidig,Bastia,14,João,p1599maz-5,Estoril,21,89000,0,9,0,2,57,57,73,99.953,99.96,0,0,0
+huidig,Marítimo,14,Louis De Clercq,p6n96ce-5,La Louvière,23,0,50.0,10,0,1,58,54,76,90.797,43.422,1,0,0
+huidig,Strasbourg,14,Harry Davies,p1wgvdo1-0,Wolves,19,1239000,0,9,0,1,77,78,0,99.918,99.793,0,0,0
+huidig,Wolves,15,Carlos Lozano,peyk3p3-9,Newcastle United,35,1601000,0,9,0,1,82,80,78,100.0,99.999,0,0,0
+huidig,RWDM,15,Daniele Colombo,p1tygwxc-5,Venezia,17,0,0,8,1,2,68,64,87,100.0,99.939,0,0,0
+huidig,PSV,15,Jackson Taylor,pyxwhdq-6,Roma,35,1187000,0,8,0,1,79,80,75,97.805,97.911,0,0,0
+huidig,Freiburg,15,Simone Rinaldi,p96gv5l-5,Napoli,24,1338000,0,9,0,1,80,79,71,86.16,89.491,0,0,0
+huidig,Manchester City,15,Aitor Rubio,p1ivqoxm-3,Real Madrid,29,2781000,100,6,1,2,91,90,70,94.747,80.146,0,1,22.071
+huidig,Anderlecht,16,Arne Hermans,p1hcp7y4-5,Union SG,28,17000,50.0,8,0,2,74,73,75,99.071,83.384,0,0,0
+huidig,Empoli,16,Destiny Marini,prtof9m-7,Verona,22,19000,75.0,8,0,1,65,63,86,99.633,98.096,0,0,0
+huidig,Annecy,16,Daniel Suárez,p36k0u6-7,Celta Vigo,23,128000,50.0,8,1,2,67,64,69,96.624,53.992,1,0,0
+huidig,Middlesbrough,16,Alfredo Castillo,p1rvjcc2-3,Levante,30,192000,75.0,10,0,2,71,68,77,99.488,78.42,0,0,0
+huidig,Mallorca,16,Riccardo Coppola,prgbgx5-2,Atalanta,33,462000,100,8,0,1,77,77,77,98.802,96.426,0,0,0
+huidig,Lokeren,16,Wesley David,p1gny22l-6,Eupen,25,0,0,9,0,1,52,49,77,99.998,99.663,0,0,0
+huidig,Girona,17,Davide Marchetti,psk9vp1-6,Atalanta,28,379000,50.0,8,0,1,76,74,75,99.205,89.847,0,0,0
+huidig,Fulham,17,Vanja Ristić,pn9ima4-5,Manchester United,24,259000,50.0,10,0,1,79,79,86,96.41,94.224,0,0,0
+huidig,sc Heerenveen,18,Louis Petit,p1szq5cu-7,Rennes,19,287000,75.0,8,1,2,72,71,63,99.261,91.865,0,0,0
+huidig,Hertha BSC,18,Rhys Stevens,p15l7mac-4,Middlesbrough,22,297000,0,11,0,1,69,67,77,98.998,90.462,0,0,0
+huidig,Augsburg,18,Bryan Yotún,po5zp42-9,Freiburg,22,161000,75.0,7,3,5,79,78,87,99.814,98.367,0,0,0
+huidig,Vitória SC,18,Pedro Molina,pcu1ez1-2,Wolfsburg,30,506000,75.0,8,2,3,71,72,70,94.45,94.438,0,1,23.687
+huidig,Telstar,19,Sem Hoekstra,prisvfl-5,N.E.C.,17,0,0,9,0,1,65,63,84,99.991,99.949,0,0,0
+huidig,Bournemouth,19,Dániel Szilágyi,ppzf3cl-6,Inter,30,839000,75.0,9,0,1,82,80,62,98.698,96.567,0,0,0
+huidig,Manchester United,19,Rui Morais,p16kj01t-2,Porto,17,1414000,0,7,0,1,79,80,39,50.15,72.642,0,0,0
+huidig,Espanyol,19,Davit Kiteishvili,pefufp0-7,Real Betis,32,486000,50.0,7,1,2,76,76,70,93.976,92.131,0,0,34.394
+huidig,FC Dordrecht,20,Kevin van den Heuvel,p1ymj1r9-5,Telstar,23,4000,50.0,11,0,1,54,50,80,99.932,98.237,0,0,0
+huidig,Frosinone,20,Unai Herrera,p7q2v9w-4,Rayo Vallecano,29,351000,50.0,8,0,2,72,69,76,97.946,40.965,1,0,0
+huidig,Heracles Almelo,20,Hamza El Fassi,p34dlag-4,Zulte Waregem,24,80000,100,9,0,1,64,62,70,99.495,91.395,0,0,0
+huidig,Monaco,20,Hiroki Ogawa,p13kq8vn-5,Villarreal,30,281000,100,10,0,1,78,76,65,97.968,89.698,0,0,0
+huidig,Union SG,20,Fabio Caruso,p118ro17-5,Lazio,25,525000,100,7,0,1,76,78,71,83.95,97.272,0,0,0
+huidig,FC Eindhoven,20,Maxime Richard,p99xk2q-1,Bastia,30,131000,0,10,0,1,58,56,0,100.0,100.0,0,0,0
+huidig,Real Betis,20,Matthias Wagner,p3g1ltu-8,Borussia Dortmund,19,660000,50.0,5,3,4,79,78,7,9.636,6.056,1,0,0
+huidig,Oliveirense,21,Bruno Fonseca,p1mpw59z-9,Tondela,22,1000,75.0,9,0,1,53,53,82,99.894,99.747,0,0,0
+huidig,Brescia,21,Simon Tchakounté,p7pkhl1-1,Zaragoza,28,37000,100,8,0,2,53,52,66,99.425,89.827,0,0,0
+huidig,Seraing,21,Jordi De Smet,p3ycedd-7,Zulte Waregem,30,53000,0,8,1,2,56,56,69,99.97,99.944,0,0,0
+huidig,Antwerp,21,Gianluca Esposito,pa3j4k7-8,Genoa,22,86000,75.0,9,1,2,71,66,80,97.765,57.965,1,0,0
+huidig,Borussia Mönchengladbach,21,Jonas Becker,p135w9of-0,Augsburg,23,691000,0,9,0,1,74,73,69,96.329,91.229,0,0,0
+huidig,Eupen,21,Andrej Tomić,p1zjxcj-6,Derby County,33,21000,100,8,0,1,60,57,66,99.99,99.619,0,0,0
+huidig,Portsmouth,21,Jan Hoffmann,p1whknkj-3,Hannover 96,32,118000,75.0,8,0,1,63,61,63,75.387,53.867,1,0,0
+huidig,Middlesbrough,21,Even Sørensen,p1bwofx5-1,Southampton,21,236000,50.0,9,1,2,70,68,72,98.525,84.45,0,1,0.567
+huidig,Eintracht Frankfurt,21,Aaron Simpson,p1xyjas9-2,Leeds United,23,1564000,100,6,1,2,84,80,63,99.012,82.257,0,0,0
+huidig,Amiens,21,Willian Gomes,pugqqre-5,Nacional,18,77000,0,8,0,1,59,55,71,94.372,40.166,1,0,0
+huidig,Verona,21,Nacho Delgado,p1wkcus-1,Deportivo La Coruña,27,294000,75.0,6,1,2,71,70,68,98.055,95.88,0,0,0
+huidig,Real Oviedo,21,David Martín,p32y8h0-5,Athletic Bilbao,29,363000,100,9,0,1,75,73,70,99.999,99.995,0,0,0
+huidig,Werder Bremen,21,Pape Fotso,p1dpmn5d-6,RB Leipzig,26,245000,100,7,0,1,74,72,60,73.412,42.828,1,0,0
+huidig,RKC Waalwijk,21,Mikel Hernández,p6lm2t5-5,Zaragoza,29,37000,75.0,10,0,1,57,54,68,99.065,84.656,0,0,0
+huidig,Heist,22,Kenneth Nwabali,p1t4maj6-7,OH Leuven,30,39000,100,9,0,1,52,54,74,99.995,99.999,0,0,0
+huidig,Atalanta,22,Jamie Robinson,p1q0tfhx-9,Bournemouth,25,517000,75.0,8,0,1,79,77,56,76.249,49.075,1,0,0
+huidig,Hannover 96,22,Hamza Boudjema,pp4n7d6-0,Vitória SC,27,283000,50.0,8,1,2,70,67,68,94.522,53.296,1,0,21.533
+huidig,Fortuna Sittard,22,Tyrone Fer,pkgm65k-3,FC Twente,33,355000,50.0,11,0,1,72,68,68,100.0,99.991,0,0,0
+huidig,Bastia,22,Adam Aouar,pv6r8xa-8,Le Havre,23,92000,50.0,8,1,2,63,59,68,100.0,99.985,0,0,0
+huidig,Levante,22,Salvatore Esposito,pfm0fmu-3,Frosinone,27,537000,0,9,0,1,69,70,46,62.47,72.227,0,0,0
+huidig,Toulouse,23,Facundo Barco,ph9nfk0-7,Valencia,26,413000,75.0,9,0,2,74,72,78,99.486,83.783,0,0,0
+huidig,Spezia,23,Fabio Rizzo,p1fwrgws-4,Palermo,17,184000,0,11,0,1,66,63,86,99.978,99.119,0,0,0
+huidig,Bayer Leverkusen,23,Julian Weber,p1ygul5m-5,Bayern München,25,1211000,100,7,0,1,87,87,74,99.906,99.793,0,0,0
+huidig,Pau,23,Raphaël Rousseau,p1u7drgw-8,Strasbourg,18,58000,0,8,1,2,69,67,72,99.988,99.95,0,0,19.914
+huidig,Sassuolo,23,Aleksandar Lukić,pcmqsfv-9,Torino,25,190000,50.0,9,0,1,70,68,81,98.271,92.402,0,0,0
+huidig,Académica,23,Rodrigo Sosa,p16d812v-1,Estoril,18,7000,0,11,0,1,60,57,74,99.979,99.684,0,0,0
+huidig,Augsburg,23,Youssouf Roux,p1r4s6gq-4,Bologna,24,473000,75.0,6,4,5,75,75,65,84.978,84.055,0,2,19.901
+huidig,Académico Viseu,23,Dirk Smits,pwuiajc-2,Sparta Rotterdam,27,225000,50.0,9,1,2,63,63,58,87.765,89.532,0,0,0
+huidig,Farense,24,Francisco Martins,pkhxewc-9,Gil Vicente,25,55000,100,7,1,2,62,60,71,99.633,95.399,0,0,0
+huidig,Santa Clara,24,Diego,p1pt1p57-5,Benfica,27,437000,100,7,1,2,76,76,72,99.903,99.88,0,0,0
+huidig,Leixões,24,Matheus Teixeira,piyt9vb-6,Famalicão,19,8000,50.0,9,0,1,59,62,68,99.31,99.944,0,0,0
+huidig,Marseille,24,Kyle Shaw,p9w7tec-0,Fulham,28,468000,100,8,0,1,74,75,14,19.001,33.445,0,0,0
+huidig,N.E.C.,24,Dominik Koch,pf39h5q-2,Union Berlin,24,360000,50.0,7,1,2,71,70,52,68.179,65.701,0,0,0
+huidig,Sparta Rotterdam,24,Marco Ferraro,prjotkn-4,Verona,32,210000,75.0,6,2,3,67,65,81,99.782,95.228,0,0,24.293
+huidig,Brescia,24,Pietro Marchetti,pay6oaz-5,Juve Stabia,30,70000,75.0,9,1,2,59,58,67,99.985,99.958,0,0,0
+huidig,Gil Vicente,25,Morgan Holt,p15rf9xm-2,Borussia Dortmund,19,0,0,7,1,2,76,75,84,99.547,99.141,0,0,0
+huidig,Tondela,25,Paul Seidel,prhjptz-5,Bochum,21,11000,75.0,8,0,1,61,62,76,99.668,99.951,0,0,0
+huidig,Anderlecht,25,Jack Hall,p1ofz9ns-5,Brentford,26,100000,75.0,8,1,2,78,76,72,99.179,97.209,0,0,0
+huidig,Troyes,25,Aleix Rubio,p1oukum4-0,Espanyol,25,281000,75.0,10,0,1,72,71,78,99.972,99.94,0,0,0
+huidig,Juve Stabia,25,Nico Krause,p3zjwau-2,St. Pauli,28,256000,0,7,0,1,65,64,70,98.075,96.633,0,0,0
+huidig,Frosinone,25,Nacho Martínez,pdhkhir-3,Alavés,21,930000,100,7,1,2,76,77,65,99.932,99.966,0,1,31.402
+huidig,Fiorentina,26,Tommaso Ferrari,p3s7s1e-5,Como,26,314000,100,11,0,1,78,77,72,99.8,99.449,0,0,0
+huidig,Reims,26,Clément Blanc,p1rbsj70-9,Rennes,27,293000,50.0,8,0,1,71,71,70,99.517,98.793,0,0,0
+huidig,ADO Den Haag,26,Renato,pwas89u-7,Rio Ave,18,53000,50.0,9,0,1,62,61,72,99.761,99.209,0,0,0
+huidig,Virton,26,Jannik Neumann,p1swrjx8-6,Greuther Fürth,31,9000,75.0,9,0,1,53,53,71,99.675,99.36,0,0,0
+huidig,Sunderland,26,Alessandro Esposito,p1yztp4-1,Athletic Bilbao,26,515000,75.0,10,0,1,77,74,63,99.418,89.885,0,0,0
+huidig,Toulouse,26,Bradley Dubois,p1563hpu-4,Lens,31,349000,100,9,1,2,75,73,64,98.245,92.342,0,0,0
+huidig,Genk,26,Orkun Yıldırım,peoki04-8,Newcastle United,25,902000,0,7,1,2,78,77,71,99.953,99.894,0,0,0
+huidig,Karlsruher SC,26,Georges Niakaté,pylkyar-1,Annecy,28,123000,100,8,0,1,65,63,74,93.395,74.319,0,0,0
+huidig,Aston Villa,26,Sam Wilson,pe0y6um-7,Manchester City,24,856000,100,6,2,3,89,87,65,93.367,71.996,0,1,2.122

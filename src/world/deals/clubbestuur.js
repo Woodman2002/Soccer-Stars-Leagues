@@ -1,5 +1,5 @@
 function board20(w,t,reason){
- const id=w.seed+t.id+'/'+w.year+'/'+w.day+'/'+reason,b={year:w.year,day:w.day,name:name20(t,id),reason};
+ const id=w.seed+t.id+'/'+w.year+'/'+w.day+'/'+reason,b={year:w.year,day:w.day,aug16:!!w.aug16,name:name20(t,id),reason};
  for(const k of ['risk','patience','ambition','youth','finance','negotiation','growth','tradition','debt','skill','business','investment','europe','immediate'])b[k]=+(roll20(w,id+k)).toFixed(3);
  if(t.culture20){
   for(const k of ['youth','tradition','risk'])b[k]=.75*b[k]+.25*t.culture20[k];
@@ -9,7 +9,7 @@ function board20(w,t,reason){
   (t.boards20??=[]).unshift([prev.year,prev.name,vision20(prev),w.year,reason,t.owner20]);
   const text=t.name+' · '+b.name+' volgt '+prev.name+' op. '+reason+' · '+vision20(b)+'.';
   news20(w,'Bestuur',text,t.id);
-  if(controls42(w,t))modWorldMarket.note(w,'Bestuur · '+text+' De lopende afspraken blijven geldig.')
+  if(controls42(w,t))modWorldMarket.note(w,'Bestuur · '+text+' De lopende afspraken blijven geldig.',t.id)
  }
  b.until=w.year+3+Math.floor(roll20(w,id+'term')*6);t.board20=b;return b
 }
@@ -60,11 +60,22 @@ function init20(w,newCareer=false){
   openingBoard42(w,t);
   for(const p of t.roster){life20(p,t,w);relations21.ensure(w,t,p)}
  }
- if(first)for(const [a,b] of modDataClubs.openingRivals){
+ if(first)for(const [a,b] of [...modDataClubs.openingRivals,...modDataClubs.formerRivals]){
   if(w.teams[a]&&w.teams[b])g.rivals[pair20(a,b)]={base:0,n:7}
  }
  if(g.year!==w.year){g.year=w.year;g.activity={looked:0,priced:0,wages:0,closed:0,unwilling:0,bids:0,loans:0,free:0,paid:0,terms:0,renew:0,out:0};g.shortlist={};g.clubs={};g.leaders={};delete g.measure21;g.user={w:0,d:0,l:0,intl:0,goals:0};g.notes={}}
  initCareer21(w);
+}
+// Keep the change at its source, never in the news feed. A short sequence
+// explains today's mood. Older end-of-season levels already live in staff20.
+// [season, day, reason, before, after, ...facts] · mood in hundredths.
+function support49(w,t,value,kind,...facts){
+ const before=t.support20??50;
+ t.support20=value;
+ if(!w.globe20||kind!=='match'&&before===value)return;
+ const recent=t.pulse49??=[];
+ recent.push([w.year,w.day,kind,Math.round(before*100),Math.round(value*100),...facts]);
+ if(recent.length>10)recent.shift();
 }
 const pair20=(a,b)=>[a,b].sort().join('/');
 function rivalry20(w,a,b){return w.globe20?.rivals?.[pair20(a,b)]?.n||0}

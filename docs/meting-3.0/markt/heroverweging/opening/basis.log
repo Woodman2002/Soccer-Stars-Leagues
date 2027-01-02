@@ -1,0 +1,17 @@
+{"day":0,"hash":"bcc3e37129b831fcf27ef5b866be477da5b81e6e58197b4012ec96c262e81b0c","moves":7,"looked":12024,"positive":341,"ms":5210,"rows":0}
+{"day":1,"hash":"a430ffc4a5f8b50c35cfc0a30c0b0be2bf459ac9945880088c86f99cbbef5959","moves":22,"looked":23809,"positive":523,"ms":4224,"rows":0}
+{"day":2,"hash":"a5c02fd06320e7fb707a04f18202993467d1a1156b3762b1b731cef5e59c09b0","moves":45,"looked":35073,"positive":657,"ms":4174,"rows":0}
+{"day":3,"hash":"de4df1fcb6dc9f4e4d38dd2799a7b3dc3567ead47f5581cff1aa8b80cd8bc3cf","moves":63,"looked":45314,"positive":760,"ms":4029,"rows":0}
+{"day":4,"hash":"d2f8a2aecc63d81cf3448a9f52efaedbc864fcf3e83523b05f348fac48dc2cc3","moves":68,"looked":54090,"positive":816,"ms":2400,"rows":0}
+{"day":5,"hash":"1452820874d182d63d15dcfc1bf704b398206fdad47e579074a3b4205f8fa818","moves":73,"looked":63370,"positive":855,"ms":2287,"rows":0}
+{"day":6,"hash":"ff04f5ec5df417c14fd141323392d6a9e90a46df9ad576d16778bb3e0b6d6756","moves":80,"looked":73069,"positive":872,"ms":2211,"rows":0}
+{"day":7,"hash":"d37b554db0d939d71dd8cdc12701b7b689ff94df97e16d944b3206baf70ff405","moves":81,"looked":82914,"positive":891,"ms":2136,"rows":0}
+{"day":8,"hash":"37c3e34e16c59b291bdc473d9691524390635d0c3e75a59d5326ef534361e136","moves":84,"looked":92082,"positive":896,"ms":3346,"rows":0}
+{"day":9,"hash":"81f277175a85c683ab006ba4192c5ff3813dd8bb6267589db95e6b85c936392e","moves":84,"looked":101273,"positive":902,"ms":1941,"rows":0}
+{"day":10,"hash":"0104de5a8f2cce7a32f926fc8d554aec08ca92fa2a22ab011becaa7e87540a11","moves":87,"looked":111641,"positive":906,"ms":2015,"rows":0}
+{"day":11,"hash":"07f697b86a6b529b935b5abe03105428f38fd45b613ec6551de63c7f6c3f11b3","moves":87,"looked":120240,"positive":908,"ms":2286,"rows":0}
+{"day":12,"hash":"095fc81a18d3111c18dc707426dcb424bf8a1c930df52577eea24e33654cab33","moves":87,"looked":128631,"positive":908,"ms":2238,"rows":0}
+{"day":13,"hash":"7f3e9d09ae8b45d882e8f65d6bc3113187ba5bb73365a3f93452425f560d5ed8","moves":87,"looked":137705,"positive":912,"ms":1801,"rows":0}
+{"day":14,"hash":"4949b0742eba1b41f7a1a52071bd17fbd5b3db035b176319af09298ef9227b81","moves":87,"looked":146102,"positive":917,"ms":1673,"rows":0}
+{"day":15,"hash":"fa0eee682033b7ad2776cf54a9aea59081d6bbb4705c8c74d044ca833c1455b3","moves":88,"looked":155822,"positive":922,"ms":1840,"rows":0}
+{"day":16,"hash":"831ce85f2b1f95fa659a4715b1cd0f84e427e077ec6ab8b4b560e17397371080","moves":88,"looked":164610,"positive":923,"ms":2200,"rows":0}

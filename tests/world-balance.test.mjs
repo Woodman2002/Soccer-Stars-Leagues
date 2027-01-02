@@ -50,7 +50,11 @@ test('Een lange loongarantie kan de geldelijke CL-voorkeur afdekken terwijl de s
  const withoutTicket=D.proposal(w,t,p,t);
  assert.ok(withTicket.willing&&!withoutTicket.willing);
  assert.match(withoutTicket.reason,/alleen.*Champions League/);
- assert.equal(withTicket.weekly,withTicket.minimum);
+ // Both private thresholds are identical. The public request is the
+ // first wage step at or above the guaranteed minimum.
+ assert.equal(withTicket.minimum,withoutTicket.minimum);
+ assert.equal(withTicket.minimum,97.052);
+ assert.equal(withTicket.weekly,97.5);
  assert.equal(withoutTicket.weekly,withTicket.weekly);
  // Bij een lagere garantie verschilt naast bereidheid ook de looneis.
  assert.ok(weekly>63.995);

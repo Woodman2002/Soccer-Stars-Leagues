@@ -2,6 +2,12 @@
 
 Een speler kan vrij voor het doel staan en de bal bijna dwars raken. De meter schat de kans dat het team aan zet met die gekozen beweging scoort. Hij beoordeelt dus ook de richting en de kracht van de zet. Hij berekent geen theoretisch beste schot uit de positie. Daarbij kan een lastig uitziende kaats juist bij veel kleine afwijkingen in het doel belanden.
 
+## Schutter en afmaker in 3.0
+
+De kans hoort bij de speler die de zet begon. Het doelpunt kan bij een andere speler terechtkomen. Bij een kaats van nummer 2 via ploeggenoot 1 krijgt 2 de poging en de gemeten xG, 1 het doelpunt en 2 de assist. Een verdediger die het schot van 2 in zijn eigen doel laat afbuigen, verandert de doelpuntenmaker niet. Een eigen doelpunt kan alleen uit de eigen zet voortkomen.
+
+De laatste twee verschillende ploeggenoten in de contactreeks bepalen de maker en de assistgever. Een tussenliggende baltoets van de tegenstander verbreekt de voorbereiding. Een afbuiging door een tegenstander na de laatste eigen baltoets laat de bestaande toeschrijving staan. Historische uitslagen behouden hun geregistreerde maker. Eerdere versies hebben niet alle contacten opgeslagen.
+
 ## Vanaf 2.48
 
 De meter probeert veertig kleine variaties op het gekozen schot op een kopie van het veld. Hij wisselt zowel de richting als de kracht. Een voorbeeld met tien doelpunten uit veertig pogingen geeft 0,25 xG. De schijf houdt bij alle pogingen zijn eigen richtstappen en maximale kracht. Een aftrap telt niet mee.

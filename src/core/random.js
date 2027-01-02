@@ -3,7 +3,17 @@ const modCoreRandom=(()=>{
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 function hash(value) {
   let h = 2166136261;
-  for (const ch of String(value)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  // Same units as for…of + charCodeAt(0), including isolated surrogates.
+  // Read ASCII identifiers directly without allocating iterator entries.
+  const text = String(value);
+  for (let i=0; i<text.length; i++) {
+    const unit = text.charCodeAt(i);
+    h = Math.imul(h ^ unit, 16777619);
+    if (unit>=0xd800 && unit<=0xdbff) {
+      const next = text.charCodeAt(i+1);
+      if (next>=0xdc00 && next<=0xdfff) i++;
+    }
+  }
   return h >>> 0;
 }
 function random(seed) {

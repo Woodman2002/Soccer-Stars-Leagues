@@ -148,7 +148,7 @@ function finishShot(m,engine=M){
  return hits;
 }
 
-function goalTest(options,contacts,digest,assist=false){
+function goalTest(options,contacts,digest,{mateScores=false,creator}={}){
  const {m,shot}=position(options),side=m.turn,index=m.on[side][0],own=!!options.own;
  assert(M.shoot(m,shot));
  assert.deepEqual(m.tracking.shooter42,[side,index]);
@@ -160,16 +160,18 @@ function goalTest(options,contacts,digest,assist=false){
  assert.deepEqual(saved.goals,m.goals);
  assert.deepEqual(saved.playerEvents,m.playerEvents);
  const a=m.actions20[0],g=m.goals[0],v=m.playerEvents[side][index];
- assert.equal(g.player,m.teams[side].roster[index].name);
- assert.equal(g.player,m.lastShot.player);
+ const finisher=mateScores?1:index;
+ assert.equal(g.player,m.teams[side].roster[finisher].name);
+ assert.equal(m.lastShot.player,m.teams[side].roster[index].name);
+ assert.equal(a.scorer346,mateScores?1:undefined);
  assert.equal(g.side,own?1-side:side);
  assert.equal(g.own,own);
  assert.equal(!!g.pushed22,false);
  assert.equal(a.actor,index);
  assert.equal(a.converted,!own);
  assert.equal(a.ownGoal22,own);
- assert.equal(!!a.assist,assist);
- assert.equal(a.creator,assist?1:undefined);
+ assert.equal(!!a.assist,creator!=null);
+ assert.equal(a.creator,creator);
  if(!own){
   assert(a.on&&a.attack);
   assert.deepEqual(m.stats[side].slice(2,5),[1,1,0]);
@@ -177,25 +179,25 @@ function goalTest(options,contacts,digest,assist=false){
  }
  for(const s of [0,1])for(const [i,r] of Object.entries(m.playerEvents[s])){
   const starter=s===side&&+i===index;
-  assert.equal(r.goals,+(starter&&!own));
+  assert.equal(r.goals,+(s===side&&+i===finisher&&!own));
   assert.equal(r.ownGoals,+(starter&&own));
   assert.equal(r.pushed22||0,0);
-  assert.equal(r.assists21||0,+(assist&&s===side&&+i===1));
+  assert.equal(r.assists21||0,+(s===side&&+i===creator));
  }
  return m;
 }
 
 const push={def:[540,240]},pass={x:450,ball:550};
 
-test('doelpunt en poging op doel voor de schutter na afbuiging of duw, ook zonder eigen balcontact',()=>{
+test('laatste eigen balcontact geeft de goal, ook bij een duw, en de poging blijft van de starter',()=>{
  goalTest({def:[780,204]},[0,5],2134829416);
  goalTest({def:[760,372],y:336},[0,5],2463733892);
  const m=goalTest(push,[5],848479293);
  assert(m.actions20[0].detail23[4]&128); // the physical push was still observed
  assert.equal(m.playerEvents[0][0].direct,0);
  assert.equal(S.grade21(m.playerEvents[1][0],90),S.grade21({},90));
- goalTest({mate:[540,240]},[1],1128601959);
- goalTest({side:1,sub:true,mate:[540,240]},[6],736951078);
+ goalTest({mate:[540,240]},[1],1128601959,{mateScores:true});
+ goalTest({side:1,sub:true,mate:[540,240]},[6],736951078,{mateScores:true});
 });
 
 test('alleen de starter van de eigen beurt maakt een eigen doelpunt, ook na wissel of via de tegenstander',()=>{
@@ -210,12 +212,13 @@ test('alleen de starter van de eigen beurt maakt een eigen doelpunt, ook na wiss
  }
 });
 
-test('assist voor een directe terugkaats naar de schutter, ook na twee afbuigingen of een wissel',()=>{
- goalTest({...pass,mate:[665,241]},[0,1,0],758763438,true);
- goalTest({...pass,mate:[635,249]},[0,1,0,8,9],784334563,true);
- goalTest({...pass,mate:[690,241],side:1,sub:true},[5,6,5],2082877287,true);
- // Last teammate is not the shooter, or a rival intervened before the return.
- goalTest({...pass,mate:[590,241]},[0,1,0,1],1062829203);
+test('aangever en afmaker na een of meer kaatsen, een wissel of een afbuiging',()=>{
+ goalTest({mate:[780,204]},[0,1],1263074610,{mateScores:true,creator:0});
+ goalTest({...pass,mate:[665,241]},[0,1,0],758763438,{creator:1});
+ goalTest({...pass,mate:[635,249]},[0,1,0,8,9],784334563,{creator:1});
+ goalTest({...pass,mate:[690,241],side:1,sub:true},[5,6,5],2082877287,{creator:1});
+ // Alleen de laatste ononderbroken combinatie telt.
+ goalTest({...pass,mate:[590,241]},[0,1,0,1],1062829203,{mateScores:true,creator:0});
  goalTest({...pass,mate:[590,262]},[0,1,7,0],2572032122);
 });
 
@@ -259,7 +262,17 @@ test('competitie en loopbaan tellen de schutter en eventuele assistgever precies
   M.tick(m);
   assert.equal(m.phase,'rolling');
   // Restore the actual X tracking state including the original xG samples.
-  if(legacy)m.tracking=structuredClone(previous.afterTick);
+  if(legacy){
+   m.tracking=structuredClone(previous.afterTick);
+   // A modern shot with the archived tracking state has two extra plans.
+   // Verify them, then restore the historical input before completing it.
+   const modern=JSON.parse(JSON.stringify(m));
+   finishShot(modern);
+   const expanded=structuredClone(previous.film21);
+   expanded[0][0].plans49=m.active21.map(v=>({points:v.points,name:v.name||main.core_formations.label21(v.points)}));
+   assert.deepEqual(JSON.parse(JSON.stringify(R.pack21(modern))),expanded);
+   delete m.currentShot.plans49;
+  }
   const loaded=JSON.parse(JSON.stringify(m));
   finishShot(loaded);
   if(legacy){

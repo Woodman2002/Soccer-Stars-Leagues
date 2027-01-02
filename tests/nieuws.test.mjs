@@ -116,18 +116,19 @@ test('Supporterstand en echte trainerperiodes op de clubpagina. Oude gegevens bl
  const w=start(),t=w.teams.c32;
  const active=w.hall32.spells.find(s=>!s.end&&s.c===t.id);
  assert.ok(active);
- const initial=U.identity(w,t);
+ const dossier=()=>U.supporters(w,t)+U.coaches(w,t,true)+U.identity(w,t);
+ const initial=dossier();
  assert.ok(initial.includes(t.boss20.name));
  assert.match(initial,/Trainersgeschiedenis/);assert.match(initial,/5 jul 2026 – nu/);
  assert.ok(initial.includes(Math.round(t.support20)+'/100'));
  w.year++;w.history.push({year:1,clubs:{[t.id]:{staff20:['',0,45]}}});
  w.hall32.names.prior='Oude <trainer>';
  w.hall32.spells.unshift({id:'prior',c:t.id,start:active.start-60,end:active.start,partial:true,why:'Ontslag'});
- const after=U.identity(w,t);
+ const after=dossier();
  assert.match(after,/Oude &lt;trainer&gt;/);assert.match(after,/Bekend vanaf .* · Ontslag/);
  assert.match(after,/Eind seizoen 1 · 45\/100/);
  w.hall32.spells=[];t.coachingHistory=[{year:1,name:'Interim',reason:'Inval'}];
- assert.match(U.identity(w,t),/Interim.*Aangesteld in seizoen 1 · Inval/);
+ assert.match(dossier(),/Interim.*Aangesteld in seizoen 1 · Inval/);
 });
 
 test('Nieuws lezen en volgen laat de hervatte wereld en dezelfde daaropvolgende marktdag bytegelijk',()=>{
@@ -167,4 +168,76 @@ test('Herladen van oud nieuws houdt de verkoper, huur en eerdere uitkomst zichtb
  assert.equal(N.reports(renewed).length,100);
  assert.equal(S.preferences(w.id).rumours.length,100);
  assert.deepEqual(N.reports({...renewed,id:'nieuwe-import'}),[]);
+});
+
+test('Een trainerslink vraagt om de juiste club, periode en ondubbelzinnige naam',()=>{
+ const w=start(),team=w.teams.c32,coach=team.boss20;
+ const row={kind:'Trainers',title:team.name+' stelt '+coach.name+' aan.',year:w.year,date:w.day,teams:[team.id]};
+ const h=w.hall32,spell=h.spells.find(s=>s.id===coach.id&&s.c===team.id&&!s.end);
+ assert.ok(spell);
+ assert.deepEqual(N.coaches346(w,row),[{name:coach.name,id:coach.id}]);
+ assert.deepEqual(N.coaches346(w,{...row,teams:['c3']}),[]);
+ assert.deepEqual(N.coaches346(w,{...row,title:coach.name+'sen'}),[]);
+ h.spells.push({...spell,id:'oud',end:spell.start-1});
+ h.people.oud={...h.people[coach.id]};h.names.oud=coach.name;
+ assert.equal(N.coaches346(w,row).length,1);
+ h.spells.at(-1).end=spell.start;
+ assert.deepEqual(N.coaches346(w,row),[]);
+});
+
+test('Bekerwinst en dubbel blijven leesbaar als de kop verdwijnt uit de korte nieuwsfeed',()=>{
+ const w=start(),t=w.teams.c0,r=w.teams.c1;
+ const country=t.country, name=t.name, rival=r.name;
+ const f={id:'final',type:'cup',ko:true,stage:5,day:150,h:t.id,a:r.id,code:country,sc:[1,1],pens:[3,4],winner:r.id};
+ w.day=f.day;
+ w.fixtures=[f];
+ w.winners={[country]:r.id};
+ const today=N.events(w).filter(e=>e.link==='report:final');
+ assert.equal(today.length,1);
+ assert.ok(today[0].title.includes('Bekerwinnaar · '+rival));
+ assert.match(today[0].title,/strafschoppen 3–4/);
+ const h={year:1,clubs:{[t.id]:{},[r.id]:{}},champions:{[country]:t.id},winners:w.winners,reports:[f],
+  track32:{clubs:{[t.id]:[country,0,name],[r.id]:[country,0,rival]}}};
+ w.year=2;w.day=0;w.fixtures=[];w.winners={};w.history=[h];
+ r.name='Nieuwe clubnaam';
+ const before=fingerprint(w),items=N.events(w);
+ const row=items.find(x=>x.link==='oldreport:1:0');
+ assert.equal(row.date,150);
+ assert.equal(row.kind,'Competitie');
+ assert.deepEqual(row.teams,[t.id,r.id]);
+ assert.ok(row.title.includes('Bekerwinnaar · '+rival));
+ assert.equal(fingerprint(w),before);
+ h.champions[country]=r.id;
+ w.globe20.news=[[1,172,'Competitie',rival+' · '+country+' en Landskampioen',r.id,'']];
+ const refreshed=N.events(w);
+ const crown=refreshed.find(x=>x.link==='old20:1:'+r.id);
+ assert.equal(crown.title,rival+' · Beker van '+country+' en Landskampioen');
+ assert.equal(refreshed.filter(x=>x.link==='oldreport:1:0').length,1);
+ h.reports=[];
+ assert.equal(N.events(w).filter(x=>x.link==='oldreport:1:0').length,0);
+});
+
+test('Faillissement, herstart en opgeheven toezicht behouden hun eigen betekenis',()=>{
+ const w=start(),club=w.teams.c0;
+ w.globe20.news=['Failliet. De club is opgeheven.','Failliet. De eigen spelers komen vrij. Herstart vanuit de wachtkamer.',
+  'Faillissement · Opeisbare schulden blijven onbetaalbaar.','Financieel herstel. Het toezicht is opgeheven.',
+  'Bij verlies dreigt faillissement.'].map((text,i)=>[1,0,i===2?'Toezicht':'Bestuur',club.name+' · '+text,club.id,'']);
+ const rows=N.events(w).filter(x=>x.kind==='Bestuur'||x.kind==='Toezicht');
+ assert.deepEqual(rows.filter(x=>x.highlight==='Faillissement').map(x=>x.title),w.globe20.news.slice(0,3).map(x=>x[3]));
+});
+
+test('Transferregister behoudt een grote overname zonder private ratings of verzonnen bedragen',()=>{
+ const w=start(),p=w.teams.c0.roster[0];
+ w.globe20.transfers=[[1,0,p.id,p.name,'c0','c1',10076,'Transfer',78]];
+ const transfer=()=>N.events(w).find(e=>e.kind==='Transfers'&&e.link==='story20:'+p.id);
+ const deal=transfer();
+ assert.equal(deal.highlight,'Uitgelicht');
+ assert.match(deal.title,/€\s*10\.076\.000/);
+ assert.equal(deal.source,'Transferregister');
+ assert.ok(deal.title.includes(w.teams.c0.name));
+ w.globe20.transfers[0].splice(6,3,9000,'Transfer',84);
+ assert.equal(transfer().highlight,undefined);
+ w.globe20.transfers[0].splice(6,3,null,'Huur',85);
+ assert.equal(transfer().highlight,'Uitgelicht');
+ assert.doesNotMatch(transfer().title,/€|85|gratis|zonder huursom/);
 });

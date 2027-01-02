@@ -1,0 +1,99 @@
+{
+  "bron": "99e825dc4a1599e30c8ef087c4d000fc438ed255fb026dde808d7e570f447510",
+  "nu": "b361f12fd3ab67985e66120a8720c578faecb1ccdea608eed26a3ec52989cf0f",
+  "jaar": 6,
+  "aanvraag": {
+    "id": "pg77dp5-15",
+    "name": "Óscar Vega",
+    "from": "extJPN",
+    "to": "c2",
+    "fee": 0,
+    "weekly": 6.674,
+    "sign": 16,
+    "role": 2,
+    "years": 1,
+    "year": 5,
+    "day": 162,
+    "expiry": true
+  },
+  "tests": [
+    {
+      "dag": 0,
+      "club": "c2",
+      "loon": 6.674,
+      "teken": 16,
+      "som": 0,
+      "oud": {
+        "dag": 0,
+        "club": "Ajax",
+        "schatting": 69,
+        "kennis": 78,
+        "akkoord": true,
+        "geldig": true,
+        "ondergrens_boven_euro": true,
+        "een_euro": false
+      },
+      "nu": {
+        "dag": 0,
+        "club": "Ajax",
+        "schatting": 68,
+        "kennis": 78,
+        "akkoord": true,
+        "geldig": true,
+        "ondergrens_boven_euro": true,
+        "een_euro": false
+      }
+    },
+    {
+      "dag": 3,
+      "club": "c208",
+      "loon": 5.938,
+      "teken": 5,
+      "som": 2233,
+      "oud": {
+        "dag": 3,
+        "club": "Gent",
+        "schatting": 70,
+        "kennis": 68.20289312583762,
+        "akkoord": true,
+        "geldig": true,
+        "ondergrens_boven_euro": true,
+        "een_euro": false
+      },
+      "nu": {
+        "dag": 3,
+        "club": "Gent",
+        "schatting": 72,
+        "kennis": 68.20289312583762,
+        "akkoord": true,
+        "geldig": true,
+        "ondergrens_boven_euro": true,
+        "een_euro": false
+      }
+    }
+  ],
+  "transfers": [
+    [
+      6,
+      2,
+      "pg77dp5-15",
+      "Óscar Vega",
+      "free",
+      "c2",
+      0,
+      "Transfervrij",
+      69
+    ],
+    [
+      6,
+      3,
+      "pg77dp5-15",
+      "Óscar Vega",
+      "c2",
+      "c208",
+      2233,
+      "Transfer",
+      69
+    ]
+  ]
+}

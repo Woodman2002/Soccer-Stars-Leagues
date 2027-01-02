@@ -57,7 +57,8 @@ test('De verkoper kan bij +€ 1, nul én gedekt −€ 1 zelf een uitvoerbaar t
  }
 });
 test('Ruime eigen kas laat direct betalen toe. Onvoldoende ruimte blokkeert ook de eerste termijn',()=>{
- const direct=desk(500,-.001);
+ // Hermans remains the first choice at this balance and the full fee fits.
+ const direct=desk(250,-.001);
  assert.ok(direct.row&&!direct.row.deal17.options20.split);
  assert.ok(M.sell(direct.w,id));assert.equal(direct.w.globe20.bills.filter(x=>!x.conditional).length,1);
  const scarce=desk(5,.001);
@@ -68,4 +69,19 @@ test('Ruime eigen kas laat direct betalen toe. Onvoldoende ruimte blokkeert ook 
  assert.equal(M.saleQuote(w,id),null);assert.equal(M.sell(w,id),false);
  assert.equal(t.cash,28);assert.equal(s.cash,.001);assert.ok(s.roster.includes(p));
  assert.equal(w.globe20.bills.length,1);
+});
+
+test('Met de oorspronkelijke € 500.000 kan Leganés ook een duurdere speler kiezen en in termijnen betalen',()=>{
+ const {w,t,s}=desk(500,-.001);
+ const other=I.all28(w).find(o=>o.buyer===t.id);
+ assert.equal(other?.id,'pxu48x3-3'); // Matisse Dumont
+ assert.ok(other.deal17.options20.split);
+ const now=Math.ceil(other.price/2),start=t.cash,prior=s.cash;
+ assert.ok(M.sell(w,other.id));
+ assert.equal(F.round9(start-t.cash),now+other.deal17.fee);
+ assert.equal(F.round9(s.cash-prior),now);
+ const fixed=w.globe20.bills.filter(x=>!x.conditional);
+ assert.equal(fixed.length,2);
+ assert.equal(fixed.at(-1).amount,other.price-now);
+ assert.ok(s.roster.some(x=>x.id===id));
 });

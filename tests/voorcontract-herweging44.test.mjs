@@ -12,10 +12,10 @@ function parties(w,buyer='c23'){
 }
 // Antoine Durand has played the full game at Caen. Three interested
 // employers and a crowded selection at Roda make waiting worthwhile.
-function fixture(buyer='c23'){
+function fixture(buyer='c23',extensions=5){
  const x=parties(structuredClone(sample),buyer),{w,s,t,p,candidate}=x;
  w.day=97;p.mood17.recent=[1];w.follow28={[p.id]:{c12:125,c25:125,c31:130}};
- if(buyer==='c23')for(const q of t.roster.filter(q=>q.contract===1).slice(0,4))q.contract=2;
+ if(buyer==='c23')for(const q of t.roster.filter(q=>q.contract===1).slice(0,extensions))q.contract=2;
  for(const q of t.roster)q.mood17.role=7;
  const {bid}=candidate();
  return {...x,bid};
@@ -31,6 +31,31 @@ function wait({w,t,s,p,bid},offer=bid){
  assert.ok(!w.preBids42.length);
  w.day++;
 }
+test('Gevolg van de rolraming bij Roda. Dezelfde speeltijd met één sterbelofte minder kan voldoende zijn',()=>{
+ // The original desk offered another star role here. The revised
+ // recommendation is a starting place. Keep that case and also
+ // exercise a real rejection with the last open job renewed below.
+ const previous={years:2,role:7,weekly:.884,sign:9};
+ const prior=fixture('c23',4);
+ wait(prior,previous);
+ wait(fixture('c23',4),{...previous,weekly:.867});
+ // Keep the older offers. The staff now proposes a lower weekly wage for a starter.
+ wait(fixture('c23',4),{...previous,weekly:.868});
+ const {w,t,s,p,bid}=fixture('c23',4);
+ const path=R.minutes42(w,t,R.report9(w,t,p),bid.role,'next');
+ wait(fixture('c23',4),{...previous,weekly:.83});
+ assert.deepEqual(bid,{...previous,role:5,weekly:.83});
+ assert.equal(t.roster.filter(x=>x.contract===1).length,1);
+ assert.ok(path.share>.99);
+ // € 830 does not secure his signature in either role. Compare the
+ // same € 868 that he turned down with the extra star promise above.
+ wait(fixture('c23',4),bid);
+ const offer=M.preBid42(w,t,s,p,{...bid,weekly:.868});
+ assert.ok(offer.deal);
+ w.day=offer.due;
+ assert.equal(M.resolvePre42(w).get(p.id).choice,'move');
+ assert.equal(M.agreement14(w,p).to,t.id);
+});
 test('Na een echte afwijzing voor speeltijd herhaalt de club morgen geen identiek voorcontract',()=>{
  const x=fixture();wait(x);
  const {w,t,s,p,bid,candidate}=x;

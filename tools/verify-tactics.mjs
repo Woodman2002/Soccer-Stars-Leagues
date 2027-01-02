@@ -1,4 +1,4 @@
-// node tools/verify-tactics.mjs [output directory] [sample repetitions] [built site] [matrix|walls] [seconds per half].
+// node tools/verify-tactics.mjs [output directory] [sample repetitions] [built site] [matrix|walls] [seconds per half] [--legacy42].
 // Full physical matches, no changes to the worker or in-game RNG. Repetitions are per scenario.
 import {readFileSync,writeFileSync,mkdirSync,appendFileSync,unlinkSync,mkdtempSync,rmdirSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
@@ -6,7 +6,11 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {gzipSync} from 'node:zlib';
 
-const [out='dist/tactics',count='24',site='dist/site',mode='matrix',seconds]=process.argv.slice(2);
+// Select the old attribution explicitly for a pre-change worker. Never infer
+// the expected rule from the scorer reported by the implementation under test.
+const args=process.argv.slice(2),legacy=args.at(-1)==='--legacy42';
+if(legacy)args.pop();
+const [out='dist/tactics',count='24',site='dist/site',mode='matrix',seconds]=args;
 const fixed={30:6,60:10,90:16,120:20,150:25}[seconds];
 assert(seconds==null||Number.isInteger(fixed));
 const n=Number(count);
@@ -65,19 +69,21 @@ function inspect(m,a,shot,event,scenario){
  assert.equal(side,a.s);
  assert.equal(actor,a.actor);
  assert.equal(shot.player,m.teams[side].roster[actor].name);
- assert.equal(event.player,shot.player);
  assert.equal(event.own,side!==s);
  assert.equal(a.converted,side===s);
  if(!event.own)assert(a.attack&&a.on);
  // Independent pass reconstruction, using physical contacts before momentum exchange.
  const touches=hits.filter((h,i)=>!i||hits[i-1].side!==h.side||hits[i-1].slot!==h.slot);
  const end=touches.findLastIndex(h=>h.side===side),prev=touches[end-1];
- const assist=!event.own&&touches[end]?.slot===slot&&prev?.side===side;
- assert.equal(!!a.assist,assist);
- if(assist){
-  assert.equal(a.creator,shot.on[side][prev.slot]);
-  assert.notEqual(a.creator,actor);
- }
+ const scorer=legacy||event.own||end<0?actor:shot.on[side][touches[end].slot];
+ const assist=!event.own&&prev?.side===side&&(!legacy||touches[end].slot===slot)
+  ?shot.on[side][prev.slot]:null;
+ assert.equal(event.player,m.teams[side].roster[scorer].name);
+ assert.equal(event.assist346,legacy||assist===null?undefined:m.teams[side].roster[assist].name);
+ assert.equal(a.scorer346,scorer===actor?undefined:scorer);
+ assert.equal(!!a.assist,assist!==null);
+ assert.equal(a.creator,assist??undefined);
+ assert.notEqual(assist,scorer);
  // Keep deflections as physical descriptions, separate from goal credit.
  const causal=hits.findLastIndex(h=>h.side===s);
  const retained=causal!==-1&&causal<hits.length-1&&hits.slice(causal+1).every(h=>h.free===s);
@@ -87,8 +93,34 @@ function inspect(m,a,shot,event,scenario){
  const kind=event.own?'self':pushed?'pushed':causal<0?'indirect':last.side!==s&&!retained?'offTarget':
             retained?'onTarget':hits.length>1?'multiple':'single';
  goals.push({scenario,seed:m.seed,n:a.n,shot:a.kind,turn:a.s,side:s,player:event.player,
-  kind,actor,own:event.own,pushed,assist:assist?a.creator:null,hits,wire,rails,path,bank:a.bank,counter:a.counter});
+  kind,actor,scorer,own:event.own,pushed,assist,hits,wire,rails,path,bank:a.bank,counter:a.counter});
  films.push(shot);
+}
+function verifyAttribution(m,report,events){
+ // A roster index may be zero. Preserve it across the packed report and
+ // verify each player's counters, even when two players have the same name.
+ const restored=stats.unpackReport23(stats.packReport23(report));
+ assert(stats.validReport(restored));
+ const present=restored.rows.map(r=>[r.s,r.i]);
+ for(const row of restored.actions)if(row[9]<0)assert.equal(row[13],undefined);
+ const goalRows=restored.actions.filter(a=>a[9]>=0);
+ assert.equal(goalRows.length,events.length);
+ for(const [index,g] of events.entries()){
+  const row=goalRows[index];
+  assert.deepEqual([row[0],row[1],row[2],row[9],row[12]],[g.n,g.turn,g.actor,g.side,g.assist??-1]);
+  assert.equal(row[13],g.scorer===g.actor?undefined:g.scorer);
+  for(const id of [g.actor,g.scorer,g.assist])if(id!==null)assert(present.some(([s,i])=>s===g.turn&&i===id));
+ }
+ for(const {s,i,v} of restored.rows){
+  const credited=events.filter(g=>g.turn===s&&g.scorer===i);
+  const sumFor=key=>m.actions20.reduce((sum,a)=>sum+(a.s===s&&a[key]===i?a.xg||0:0),0);
+  assert.equal(v.goals||0,credited.filter(g=>!g.own).length);
+  assert.equal(v.ownGoals||0,credited.filter(g=>g.own).length);
+  assert.equal(v.bankGoals21||0,credited.filter(g=>!g.own&&g.bank).length);
+  assert.equal(v.assists21||0,events.filter(g=>g.turn===s&&g.assist===i).length);
+  assert.equal(v.xg21||0,sumFor('actor'));
+  assert.equal(v.xa21||0,sumFor('creator'));
+ }
 }
 function play(scenario,seed,perHalf,{pair=[0,1],shape,pattern,ko=false,reverse=false}={}){
  perHalf=fixed??perHalf;
@@ -99,7 +131,7 @@ function play(scenario,seed,perHalf,{pair=[0,1],shape,pattern,ko=false,reverse=f
  const halfSeconds=m.clock.regular/(2*P.HZ);
  if(fixed)assert.equal(halfSeconds,Number(seconds));
  m.recordReplays=true;m.coaches17=[true,true];
- const ctr={};
+ const ctr={},firstGoal=goals.length;
  while(m.phase!=='done'){
   assert(m.count<500);
   if(m.phase==='penalties'){PK.automateSeries(m);continue}
@@ -148,6 +180,7 @@ function play(scenario,seed,perHalf,{pair=[0,1],shape,pattern,ko=false,reverse=f
   }
  }
  const report=stats.report21(m);
+ verifyAttribution(m,report,goals.slice(firstGoal));
  const total=k=>report.rows.reduce((sum,r)=>sum+(r.v[k]||0),0);
  assert.equal(total('goals')+total('ownGoals'),m.score[0]+m.score[1]);
  assert.equal(total('ownGoals'),m.goals.filter(g=>g.own).length);
@@ -163,7 +196,7 @@ function play(scenario,seed,perHalf,{pair=[0,1],shape,pattern,ko=false,reverse=f
  appendFileSync(out+'/matches.jsonl',JSON.stringify({seed,scenario,perHalf,halfSeconds,pair,reverse,ko,...outcome})+'\n');
 }
 function flush(){
- const result={worker:digest,mode,node:process.versions.node,repetitions:n,teams:teams.map(c=>[c.name,c.rating]),
+ const result={worker:digest,mode,attribution:legacy?'legacy42':'current',node:process.versions.node,repetitions:n,teams:teams.map(c=>[c.name,c.rating]),
   elapsedSec:Math.round((performance.now()-start)/1000),groups,tried,chosen,goals:goals.length};
  writeFileSync(out+'/summary.json',JSON.stringify(result,null,2));
  writeFileSync(out+'/goals.jsonl',goals.map(g=>JSON.stringify(g)).join('\n')+'\n');

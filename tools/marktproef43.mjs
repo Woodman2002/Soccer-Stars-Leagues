@@ -67,9 +67,21 @@ for(const k of ['sellOn','loan','terms20','available20','week17','mood17','exit2
 z.free.push(free);unique(z);
 const terms=D.proposal(z,h,free,null,3);
 assert.ok(M.offer(z,'free',id,0,3,0,terms.role,terms.weekly,{today14:true}));
-M.settleOffers(z);M.settleOffers(z);unique(z);
-assert.ok(h.roster.includes(free));
+// A same-day reply can set a later binding decision date. Resolve on
+// that date and check duplicate processing, not an instant signature.
+const until=z.offers.find(x=>x.id===id).expires;
+const dates=[];
+do{
+ M.settleOffers(z);M.resolve28(z);M.resolve28(z,true);unique(z);
+ const next=z.offers.find(x=>x.id===id);
+ dates.push({day:z.day,state:next?.state,reason:next?.wait20,due:next?.due});
+ if(h.roster.includes(free)||next?.state!=='open'||!(next.due>z.day))break;
+ assert.ok(next.due<=until);
+ z.day=next.due;
+}while(true);
+M.settleOffers(z);M.resolve28(z,true);unique(z);
+assert.ok(h.roster.includes(free),JSON.stringify(dates));
 assert.equal(h.cash,+(t.cash-terms.fee).toFixed(3));
 assert.equal(e.cash,s.cash);
-result.free={fee:terms.fee,weekly:free.week17,cash:[h.cash,e.cash]};
+result.free={dates,fee:terms.fee,weekly:free.week17,cash:[h.cash,e.cash]};
 console.log(JSON.stringify(result));

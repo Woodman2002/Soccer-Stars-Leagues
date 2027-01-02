@@ -1,0 +1,522 @@
+[
+  {
+    "team": "Real Madrid",
+    "level": 50,
+    "rival": 50,
+    "decisions": [
+      {
+        "covered": 1,
+        "slot": 2,
+        "power": 0.4534425460544043,
+        "angle": -0.17813154221385427,
+        "level": 75.12056,
+        "sight": 87.92,
+        "budget": 52,
+        "risk": 15.168680538830195,
+        "reply": "snijden",
+        "follow": true,
+        "type": "controle"
+      },
+      {
+        "covered": 1,
+        "slot": 7,
+        "power": 0.7042003968178246,
+        "angle": -0.7729315258832031,
+        "level": 44.88789362811879,
+        "sight": 43.63393437073271,
+        "budget": 18,
+        "risk": 0,
+        "reply": "dieptepass",
+        "follow": false,
+        "type": "dekking"
+      },
+      {
+        "covered": 0,
+        "slot": 0,
+        "power": 0.7365411823188842,
+        "angle": -0.2945243112740431,
+        "level": 75.06416066013932,
+        "sight": 87.84893511125718,
+        "budget": 52,
+        "follow": false,
+        "type": "snijden"
+      },
+      {
+        "covered": 1,
+        "slot": 7,
+        "power": 1,
+        "angle": -0.643768986391351,
+        "level": 44.79365709958223,
+        "sight": 43.520125793784985,
+        "budget": 18,
+        "risk": 55.92370957942951,
+        "reply": "ruimen",
+        "follow": false,
+        "type": "doel"
+      },
+      {
+        "covered": 0,
+        "slot": 0,
+        "power": 1,
+        "angle": -0.2586451783075934,
+        "level": 74.93049253417934,
+        "sight": 87.68822318608963,
+        "budget": 52,
+        "follow": false,
+        "type": "snijden"
+      },
+      {
+        "covered": 1,
+        "slot": 7,
+        "power": 0.47486121017314664,
+        "angle": 1.2508192972626029,
+        "level": 44.40740161535862,
+        "sight": 43.05364864654285,
+        "budget": 18,
+        "risk": 0,
+        "reply": "dieptepass",
+        "follow": false,
+        "type": "breed leggen"
+      }
+    ],
+    "score": [
+      0,
+      0
+    ]
+  },
+  {
+    "team": "Real Madrid",
+    "level": 15,
+    "rival": 85,
+    "decisions": [
+      {
+        "covered": 1,
+        "slot": 2,
+        "power": 0.8415675460544043,
+        "angle": -0.5721801052929865,
+        "level": 63.920559999999995,
+        "sight": 87.92,
+        "budget": 42,
+        "risk": 7.638243381936778,
+        "reply": "dekking",
+        "follow": true,
+        "type": "doel"
+      },
+      {
+        "covered": 3,
+        "slot": 6,
+        "power": 1,
+        "angle": -0.30854927847756897,
+        "level": 56.09231761686773,
+        "sight": 43.63973420516764,
+        "budget": 26,
+        "risk": 0,
+        "reply": "controle",
+        "follow": false,
+        "type": "snijden"
+      },
+      {
+        "covered": 1,
+        "slot": 4,
+        "power": 0.9941771452833981,
+        "angle": 0.1161504326151156,
+        "level": 63.72156986953512,
+        "sight": 87.66926636522098,
+        "budget": 41,
+        "risk": 22.940089260950394,
+        "reply": "snijden",
+        "follow": true,
+        "type": "snijden"
+      },
+      {
+        "covered": 2,
+        "slot": 6,
+        "power": 1,
+        "angle": 2.0449989914876956,
+        "level": 55.92532523594477,
+        "sight": 43.42061943809026,
+        "budget": 25,
+        "risk": 0,
+        "reply": "snijden",
+        "follow": false,
+        "type": "schijf via band"
+      },
+      {
+        "covered": 1,
+        "slot": 1,
+        "power": 1,
+        "angle": 0.17756828042029266,
+        "level": 63.45756760909285,
+        "sight": 87.33999083339722,
+        "budget": 41,
+        "follow": false,
+        "type": "snijden"
+      },
+      {
+        "covered": 1,
+        "slot": 5,
+        "power": 1,
+        "angle": 2.46578493159664,
+        "level": 55.77750866600327,
+        "sight": 43.22646846913251,
+        "budget": 25,
+        "follow": false,
+        "type": "controle"
+      }
+    ],
+    "score": [
+      0,
+      0
+    ]
+  },
+  {
+    "team": "Real Madrid",
+    "level": 85,
+    "rival": 15,
+    "decisions": [
+      {
+        "covered": 1,
+        "slot": 3,
+        "power": 1,
+        "angle": 1.3962634015954636,
+        "level": 86.32056,
+        "sight": 87.92,
+        "budget": 62,
+        "risk": 48.143920309516716,
+        "reply": "langs de paal ruimen",
+        "follow": true,
+        "type": "ruimen"
+      },
+      {
+        "covered": 3,
+        "slot": 5,
+        "power": 0.7583666653828268,
+        "angle": -1.9908930188446945,
+        "level": 33.68732915497508,
+        "sight": 43.63318718138113,
+        "budget": 16,
+        "risk": 0,
+        "reply": "dieptepass",
+        "follow": false,
+        "type": "breed leggen"
+      },
+      {
+        "covered": 1,
+        "slot": 0,
+        "power": 0.8740724323188842,
+        "angle": -0.25157284921324513,
+        "level": 86.0759548240731,
+        "sight": 87.61890921006315,
+        "budget": 62,
+        "follow": false,
+        "type": "snijden"
+      },
+      {
+        "covered": 2,
+        "slot": 9,
+        "power": 0.90702430413608,
+        "angle": 2.5918139392115793,
+        "level": 33.51072351168241,
+        "sight": 43.40468989980816,
+        "budget": 16,
+        "risk": 96.81771945640793,
+        "reply": "langs de paal ruimen",
+        "follow": false,
+        "type": "controle"
+      },
+      {
+        "covered": 1,
+        "slot": 2,
+        "power": 0.3916704057312691,
+        "angle": 0.19972324430038205,
+        "level": 85.89827586194521,
+        "sight": 87.40525350619244,
+        "budget": 61,
+        "risk": 4.532598268712956,
+        "reply": "doellijn ruimen",
+        "follow": true,
+        "type": "snijden"
+      },
+      {
+        "covered": 2,
+        "slot": 5,
+        "power": 0.5042108791285534,
+        "angle": 1.1355154169601662,
+        "level": 33.38112186956836,
+        "sight": 43.2355294103357,
+        "budget": 16,
+        "risk": 0.03398510603904947,
+        "reply": "controle",
+        "follow": false,
+        "type": "langs de paal ruimen"
+      }
+    ],
+    "score": [
+      1,
+      0
+    ]
+  },
+  {
+    "team": "Roda JC Kerkrade",
+    "level": 50,
+    "rival": 50,
+    "decisions": [
+      {
+        "covered": 3,
+        "slot": 1,
+        "power": 0.9205288730489062,
+        "angle": -0.39269908169872414,
+        "level": 49.463480000000004,
+        "sight": 48.84,
+        "budget": 22,
+        "risk": 18.059464767129462,
+        "reply": "dieptepass",
+        "follow": false,
+        "type": "doel"
+      },
+      {
+        "covered": 1,
+        "slot": 5,
+        "power": 1,
+        "angle": -2.8049934407051724,
+        "level": 49.04829818268277,
+        "sight": 53.477744502781505,
+        "budget": 24,
+        "follow": false,
+        "type": "snijden"
+      },
+      {
+        "covered": 3,
+        "slot": 1,
+        "power": 0.9886422514652029,
+        "angle": 0.7940289124457719,
+        "level": 49.29985646941761,
+        "sight": 48.63483829963512,
+        "budget": 22,
+        "risk": 0,
+        "reply": "langs de paal ruimen",
+        "follow": false,
+        "type": "bal via band"
+      },
+      {
+        "covered": 1,
+        "slot": 7,
+        "power": 0.27379136981405205,
+        "angle": 0.9292034609209248,
+        "level": 48.870619623693976,
+        "sight": 53.28099778268695,
+        "budget": 23,
+        "risk": 12.583549406675075,
+        "reply": "hoek opzoeken",
+        "follow": false,
+        "type": "dubbele band"
+      },
+      {
+        "covered": 3,
+        "slot": 1,
+        "power": 0.6821352139389103,
+        "angle": 0.529687133454093,
+        "level": 49.12590100186865,
+        "sight": 48.41672175256462,
+        "budget": 22,
+        "risk": 0,
+        "reply": "bal via band",
+        "follow": false,
+        "type": "hoek opzoeken"
+      },
+      {
+        "covered": 2,
+        "slot": 7,
+        "power": 0.9157102512217549,
+        "angle": 1.4823007590881419,
+        "level": 48.84749739840789,
+        "sight": 53.25267088026671,
+        "budget": 23,
+        "risk": 50.790005883984314,
+        "reply": "breed leggen",
+        "follow": false,
+        "type": "doel"
+      }
+    ],
+    "score": [
+      0,
+      0
+    ]
+  },
+  {
+    "team": "Roda JC Kerkrade",
+    "level": 15,
+    "rival": 85,
+    "decisions": [
+      {
+        "covered": 4,
+        "slot": 4,
+        "power": 0.6618640606962175,
+        "angle": -0.7391982714328925,
+        "level": 38.26348,
+        "sight": 48.84,
+        "budget": 17,
+        "risk": 23.699656901797784,
+        "reply": "blok openbreken",
+        "follow": false,
+        "type": "hoek opzoeken"
+      },
+      {
+        "covered": 2,
+        "slot": 9,
+        "power": 1,
+        "angle": 1.0721308262250882,
+        "level": 60.24846354937357,
+        "sight": 53.47825966084421,
+        "budget": 32,
+        "risk": 20.95900137080617,
+        "reply": "snijden",
+        "follow": true,
+        "type": "snijden"
+      },
+      {
+        "covered": 4,
+        "slot": 0,
+        "power": 0.5571779924858468,
+        "angle": 1.8907733563271902,
+        "level": 38.18169771056962,
+        "sight": 48.748152962214775,
+        "budget": 16,
+        "risk": 2.162440660682104,
+        "reply": "controle",
+        "follow": false,
+        "type": "hoek opzoeken"
+      },
+      {
+        "covered": 2,
+        "slot": 8,
+        "power": 1,
+        "angle": 3.141592653589793,
+        "level": 60.07678223075234,
+        "sight": 53.27929732430346,
+        "budget": 32,
+        "risk": 0,
+        "reply": "snijden",
+        "follow": true,
+        "type": "snijden"
+      },
+      {
+        "covered": 4,
+        "slot": 2,
+        "power": 1,
+        "angle": 2.2530613980290437,
+        "level": 38.13419266037403,
+        "sight": 48.686516730951546,
+        "budget": 17,
+        "risk": 0,
+        "reply": "dieptepass",
+        "follow": false,
+        "type": "dubbele band"
+      },
+      {
+        "covered": 2,
+        "slot": 9,
+        "power": 0.992146701595338,
+        "angle": 2.670353755551324,
+        "level": 59.89663118713912,
+        "sight": 53.07109807673756,
+        "budget": 32,
+        "risk": 0,
+        "reply": "snijden",
+        "follow": true,
+        "type": "snijden"
+      }
+    ],
+    "score": [
+      0,
+      0
+    ]
+  },
+  {
+    "team": "Roda JC Kerkrade",
+    "level": 85,
+    "rival": 15,
+    "decisions": [
+      {
+        "covered": 4,
+        "slot": 4,
+        "power": 0.5563953106962175,
+        "angle": -0.6698984334860588,
+        "level": 60.66348000000001,
+        "sight": 48.84,
+        "budget": 30,
+        "risk": 0,
+        "reply": "doel",
+        "follow": true,
+        "type": "snijden"
+      },
+      {
+        "covered": 1,
+        "slot": 7,
+        "power": 0.9105376395373038,
+        "angle": -0.9955751367009907,
+        "level": 37.85003999999999,
+        "sight": 53.480000000000004,
+        "budget": 18,
+        "risk": 10.474804877890888,
+        "reply": "dieptepass",
+        "follow": false,
+        "type": "dieptepass"
+      },
+      {
+        "covered": 4,
+        "slot": 4,
+        "power": 0.9875798129228325,
+        "angle": -0.6798969175679404,
+        "level": 60.603649940269435,
+        "sight": 48.7728067996746,
+        "budget": 30,
+        "risk": 0,
+        "reply": "snijden",
+        "follow": true,
+        "type": "snijden"
+      },
+      {
+        "covered": 1,
+        "slot": 7,
+        "power": 1,
+        "angle": -2.578919342499084,
+        "level": 37.68038047455508,
+        "sight": 53.27521961454816,
+        "budget": 18,
+        "risk": 48.828681660252954,
+        "reply": "ruimen",
+        "follow": false,
+        "type": "doel"
+      },
+      {
+        "covered": 3,
+        "slot": 3,
+        "power": 1,
+        "angle": -0.21419949910839498,
+        "level": 60.42845119386567,
+        "sight": 48.576046767729416,
+        "budget": 30,
+        "risk": 49.062618991101246,
+        "reply": "ruimen",
+        "follow": true,
+        "type": "snijden"
+      },
+      {
+        "covered": 1,
+        "slot": 8,
+        "power": 1,
+        "angle": -2.0943951023931957,
+        "level": 37.48012250309527,
+        "sight": 53.03442157423865,
+        "budget": 18,
+        "follow": false,
+        "type": "bal via band"
+      }
+    ],
+    "score": [
+      0,
+      1
+    ]
+  }
+]

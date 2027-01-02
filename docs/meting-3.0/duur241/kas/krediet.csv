@@ -1,0 +1,13 @@
+﻿S;id;club;schuld_start;voor_slot;opgenomen;afgelost;dag_boedel;bank_naar_boedel;alle_open_claims;doorstartlening;schuld_eind;voor_slot_failliet
+6;c33;Helmond Sport;0;0;0;0;172;0;111346;17000;17000;0
+7;c33;Helmond Sport;17000;17000;0;5000;;0;0;0;12000;0
+7;c58;Sheffield United;0;4000;4000;2000;;0;0;0;2000;0
+8;c33;Helmond Sport;12000;12000;0;4000;172;8000;202585;17000;17000;0
+8;c58;Sheffield United;2000;2000;0;1000;;0;0;0;1000;0
+9;c33;Helmond Sport;17000;17000;0;5000;;0;0;0;12000;0
+9;c58;Sheffield United;1000;1000;0;1000;;0;0;0;0;0
+9;c262;Felgueiras;0;0;0;0;35;0;10836;15000;15000;1
+9;c268;Mafra;0;0;0;0;172;0;12919;15000;15000;0
+10;c33;Helmond Sport;12000;12000;0;4000;172;8000;228141;17000;17000;0
+10;c262;Felgueiras;15000;15000;0;5000;;0;0;0;10000;0
+10;c268;Mafra;15000;15000;0;5000;;0;0;0;10000;0

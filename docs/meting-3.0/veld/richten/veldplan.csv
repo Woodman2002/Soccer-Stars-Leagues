@@ -1,0 +1,65 @@
+duel,ploeg,situatie,beurten,krachtverschil,druk,druk_andere_kwaliteiten,afsluiten,balans,aanvallen,ander_plan_andere_kwaliteiten,andere_keuze_andere_lezing,pogingen,op_doel,voor,tegen,andere_lezing_pogingen,andere_lezing_op_doel,andere_lezing_voor,andere_lezing_tegen
+Bayern–Helmond,Bayern,achter,2,48.786,0.727,0.427,0,0,2,0,2,2,2,2,0,2,1,1,0
+Bayern–Helmond,Bayern,alle,147,49.703,-0.130,-0.390,51,64,32,66,144,84,66,56,1,70,51,29,0
+Bayern–Helmond,Bayern,gelijk,31,49.980,0.462,0.070,0,1,30,30,30,19,12,10,0,13,6,2,0
+Bayern–Helmond,Bayern,laat voor,34,49.353,-0.683,-0.825,34,0,0,0,34,17,14,11,1,11,10,5,0
+Bayern–Helmond,Bayern,voor,114,49.644,-0.305,-0.530,51,63,0,36,112,63,52,44,1,55,44,26,0
+Bayern–Helmond,Helmond,achter,74,-49.428,0.525,0.739,0,26,48,23,70,13,8,4,0,18,11,7,0
+Bayern–Helmond,Helmond,alle,103,-49.438,0.254,0.516,23,32,48,47,96,19,12,6,0,25,17,12,0
+Bayern–Helmond,Helmond,gelijk,27,-49.522,-0.419,-0.029,21,6,0,23,24,6,4,2,0,7,6,5,0
+Bayern–Helmond,Helmond,laat achter,25,-48.912,0.842,0.959,0,0,25,0,22,3,1,0,0,4,2,1,0
+Bayern–Helmond,Helmond,voor,2,-48.706,-0.702,-0.405,2,0,0,1,2,0,0,0,0,0,0,0,0
+Real–Barcelona,Barcelona,achter,23,1.591,0.579,0.571,0,3,20,0,12,15,13,11,1,13,11,8,0
+Real–Barcelona,Barcelona,alle,106,0.832,-0.195,-0.201,46,40,20,0,52,54,50,39,1,54,49,38,0
+Real–Barcelona,Barcelona,gelijk,31,1.107,-0.067,-0.077,2,29,0,0,14,14,14,12,0,14,13,12,0
+Real–Barcelona,Barcelona,laat achter,5,2.261,0.859,0.848,0,0,5,0,2,3,2,1,0,3,2,1,0
+Real–Barcelona,Barcelona,laat voor,19,0.011,-0.875,-0.875,19,0,0,0,11,11,10,7,0,13,12,7,0
+Real–Barcelona,Barcelona,voor,52,0.332,-0.614,-0.616,44,8,0,0,26,25,23,16,0,27,25,18,0
+Real–Barcelona,Real,achter,45,-0.282,0.706,0.708,0,3,42,0,19,23,19,15,0,25,22,18,0
+Real–Barcelona,Real,alle,101,-0.696,0.213,0.218,16,43,42,0,53,53,40,30,2,53,41,32,1
+Real–Barcelona,Real,gelijk,30,-0.811,0.053,0.062,0,30,0,0,17,18,15,11,1,16,11,9,1
+Real–Barcelona,Real,laat achter,17,0.107,0.926,0.924,0,0,17,0,8,7,6,5,0,8,7,6,0
+Real–Barcelona,Real,laat voor,6,-1.349,-0.832,-0.825,6,0,0,0,3,4,3,2,0,4,3,2,0
+Real–Barcelona,Real,voor,26,-1.279,-0.456,-0.449,16,10,0,0,17,12,6,4,1,12,8,5,0
+Real–Helmond,Helmond,achter,90,-48.170,0.466,0.689,1,31,58,18,79,17,12,8,0,19,15,12,0
+Real–Helmond,Helmond,alle,103,-48.228,0.377,0.618,6,39,58,25,91,19,14,9,1,22,18,14,0
+Real–Helmond,Helmond,gelijk,12,-48.590,-0.249,0.129,5,7,0,7,11,2,2,1,1,3,3,2,0
+Real–Helmond,Helmond,laat achter,27,-48.186,0.842,0.958,0,0,27,0,24,4,3,2,0,5,4,3,0
+Real–Helmond,Helmond,voor,1,-49.059,-0.177,0.096,0,1,0,0,1,0,0,0,0,0,0,0,0
+Real–Helmond,Real,achter,2,49.170,0.702,0.400,0,0,2,0,2,1,1,1,0,1,1,1,0
+Real–Helmond,Real,alle,149,48.171,-0.193,-0.429,60,71,18,45,146,90,73,56,0,72,56,30,0
+Real–Helmond,Real,gelijk,14,49.309,0.525,0.147,0,0,14,14,14,12,9,8,0,6,4,3,0
+Real–Helmond,Real,laat voor,37,48.109,-0.702,-0.830,37,0,0,0,36,24,18,13,0,22,18,11,0
+Real–Helmond,Real,voor,133,48.036,-0.283,-0.503,60,71,2,31,130,77,63,47,0,65,51,26,0
+Real–MVV,MVV,achter,80,-47.171,0.390,0.623,1,34,45,20,72,12,11,8,0,17,13,10,0
+Real–MVV,MVV,alle,102,-47.097,0.176,0.442,21,36,45,34,91,16,12,8,0,21,15,12,0
+Real–MVV,MVV,gelijk,22,-46.829,-0.602,-0.215,20,2,0,14,19,4,1,0,0,4,2,2,0
+Real–MVV,MVV,laat achter,26,-47.213,0.769,0.908,0,0,26,0,24,4,3,3,0,5,5,4,0
+Real–MVV,Real,alle,143,47.298,-0.139,-0.390,53,64,26,52,137,92,73,56,1,72,55,30,2
+Real–MVV,Real,gelijk,23,47.104,0.484,0.094,0,0,23,23,21,17,14,11,0,14,11,4,0
+Real–MVV,Real,laat voor,34,47.267,-0.687,-0.823,34,0,0,0,31,19,14,12,0,13,11,8,0
+Real–MVV,Real,voor,120,47.335,-0.258,-0.483,53,64,3,29,116,75,59,45,1,58,44,26,2
+Roda–Ajax,Ajax,achter,29,21.742,0.659,0.517,0,1,28,6,27,13,7,5,0,11,10,7,0
+Roda–Ajax,Ajax,alle,138,21.620,-0.064,-0.224,47,58,33,20,132,66,44,30,0,60,43,25,1
+Roda–Ajax,Ajax,gelijk,41,21.647,0.136,-0.096,0,36,5,6,40,22,13,8,0,23,13,7,0
+Roda–Ajax,Ajax,laat achter,5,21.883,0.865,0.790,0,0,5,0,5,1,1,1,0,2,1,0,0
+Roda–Ajax,Ajax,laat voor,26,21.422,-0.789,-0.870,26,0,0,0,26,13,10,8,0,15,13,5,1
+Roda–Ajax,Ajax,voor,68,21.553,-0.493,-0.617,47,21,0,8,65,31,24,17,0,26,20,11,1
+Roda–Ajax,Roda,achter,55,-21.258,0.526,0.644,0,14,41,6,54,13,9,4,0,16,11,5,1
+Roda–Ajax,Roda,alle,122,-21.423,-0.025,0.133,49,32,41,30,113,31,22,10,0,33,24,13,1
+Roda–Ajax,Roda,gelijk,40,-21.488,-0.376,-0.150,27,13,0,22,34,12,9,4,0,13,9,5,0
+Roda–Ajax,Roda,laat achter,20,-21.265,0.797,0.865,0,0,20,0,20,5,5,2,0,6,3,1,0
+Roda–Ajax,Roda,laat voor,4,-21.852,-0.986,-0.919,4,0,0,0,4,1,1,0,0,0,0,0,0
+Roda–Ajax,Roda,voor,27,-21.662,-0.627,-0.491,22,5,0,2,25,6,4,2,0,4,4,3,0
+Roda–Helmond,Helmond,achter,46,-8.174,0.748,0.787,0,3,43,1,29,4,3,2,0,5,3,2,0
+Roda–Helmond,Helmond,alle,160,-8.196,0.050,0.117,40,77,43,13,110,24,15,9,0,23,14,8,0
+Roda–Helmond,Helmond,gelijk,73,-9.273,-0.048,0.054,10,63,0,10,52,17,10,6,0,14,8,5,0
+Roda–Helmond,Helmond,laat achter,20,-8.084,0.944,0.961,0,0,20,0,13,1,1,1,0,1,1,1,0
+Roda–Helmond,Helmond,laat voor,11,-6.885,-0.904,-0.881,11,0,0,0,5,1,0,0,0,1,0,0,0
+Roda–Helmond,Helmond,voor,41,-6.302,-0.560,-0.523,30,11,0,2,29,3,2,1,0,4,3,1,0
+Roda–Helmond,Roda,achter,41,6.360,0.641,0.602,0,4,37,3,29,14,7,3,0,12,5,3,0
+Roda–Helmond,Roda,alle,158,8.329,-0.018,-0.087,44,70,44,11,122,37,21,12,0,34,19,10,0
+Roda–Helmond,Roda,gelijk,72,9.486,0.030,-0.072,0,65,7,7,63,14,9,5,0,13,9,3,0
+Roda–Helmond,Roda,laat achter,12,6.809,0.904,0.880,0,0,12,0,9,4,3,1,0,3,1,1,0
+Roda–Helmond,Roda,laat voor,18,8.092,-0.840,-0.864,18,0,0,0,11,0,0,0,0,0,0,0,0
+Roda–Helmond,Roda,voor,45,8.272,-0.696,-0.738,44,1,0,1,30,9,5,4,0,9,5,4,0

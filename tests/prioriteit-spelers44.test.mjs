@@ -1,3 +1,5 @@
+import {voorClubwissels49} from './clubstart49.mjs';
+import {voorLoonstap49} from './startloon49.mjs';
 import {oudeBeginstand} from './beginstand.mjs';
 // Beide aantallen profs zijn vastgelegd voor dezelfde seed. De schoolinschrijvingen staan daar los van.
 import {test} from 'node:test';
@@ -7,7 +9,7 @@ import {mkdtempSync,readdirSync,readFileSync,rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {gunzipSync} from 'node:zlib';
 import {observePlayers44} from '../tools/players44-audit.mjs';
-const {world_career:C,world_deals:D,world_abroad:B,world_international:I,world_competitions:K,
+const {world_career:C,world_deals:D,world_abroad:B,world_international:I,world_competitions:K,data_clubs:Clubs,
  world_recruitment:R,core_players:P,talent29:T}=await engine();
 const sample=C.createWorld(null,23901);
 sample.day=1;C.academy14.open(sample);
@@ -100,7 +102,7 @@ test('V3 Een nieuwe omzetraming is nog geen resultaat voor de buitenlandse schoo
   const t=B.employer42(w,'extECU');
   t.market42=P.quality(t)+offset;
   const payroll=round(t.roster.reduce((s,p)=>s+52*P.wage(p),0));
-  t.receipts42=round(payroll+margin);t.reach42=reach;
+  t.receipts42=round(B.tuition(t)+payroll+margin);t.reach42=reach;
   t.fees42=fee;t.scoutCost42=scouts;t.cash=round(t.opening42-fee-scouts);
   const teaching=t.education42;
   I.finishDepth12(w);
@@ -177,9 +179,10 @@ const distribution=values=>{
  return {n:sorted.length,median:sorted[Math.floor(sorted.length/2)],thresholds:Object.fromEntries(levels.map(k=>[k,sorted.filter(x=>x>=k).length]))};
 };
 
-for(const start of ['2.46.1','actueel'])test('V6 '+start+' · De openingsmarkt en de schoolinschrijvingen zijn afzonderlijke populaties',()=>{
- const w=start==='2.46.1'?oudeBeginstand(23901,null):world();
- if(start==='2.46.1'){w.day=1;C.academy14.open(w);}
+for(const start of ['2.46.1','voor loonstappen','voor clubwissels','actueel'])test('V6 '+start+' · De openingsmarkt en de schoolinschrijvingen zijn afzonderlijke populaties',()=>{
+ const w=start==='2.46.1'?oudeBeginstand(23901,null):start==='voor loonstappen'?voorLoonstap49():
+  start==='voor clubwissels'?voorClubwissels49(C,Clubs,null):world();
+ if(start!=='actueel'){w.day=1;C.academy14.open(w);}
  const people=students(w);
  const adults=Object.values(w.teams).concat(B.schools42(w)).flatMap(t=>t.roster.filter(p=>!p.young42)).concat(w.free);
  const registered=I.registered42(w);
@@ -194,9 +197,28 @@ for(const start of ['2.46.1','actueel'])test('V6 '+start+' · De openingsmarkt e
  const abroad=distribution(people.filter(([,t])=>t.outside42).map(([p])=>P.overall(p)));
  const atLimit=people.reduce((s,[p])=>s+keys.filter(k=>p[k]===99).length,0);
  console.log('Verdeling op dezelfde datum',JSON.stringify({members,opening,abroad,atLimit}));
- assert.equal(opening.n,656);assert.equal(abroad.n,104);
+ assert.equal(opening.n,start==='actueel'?661:656);assert.equal(abroad.n,104);
+ const counts=t=>[t.roster.filter(p=>!p.young42).length,T.list(w,t).length];
+ if(start==='voor clubwissels'){
+  assert.deepEqual(['c66','c67','c133'].map(id=>counts(w.teams[id])),[[8,1],[8,1],[9,1]]);
+  for(const [id,t] of Object.entries(w.teams)){
+   if(!['c66','c67','c133'].includes(id))assert.deepEqual(counts(t),counts(sample.teams[id]),id);
+  }
+ }
+ if(start==='actueel'){
+  assert.deepEqual(['c900066','c900067','c900133'].map(id=>counts(w.teams[id])),[[7,3],[10,2],[10,3]]);
+  assert.equal(registered.size,4141);
+ }
  if(start==='2.46.1')assert.equal(members.n,3550);
- else assert.equal(members.n,3485);
+ else{
+  // Salary negotiations alter which previous employees open as free agents.
+  const [employed,free,total]={
+   'voor loonstappen':[3399,86,3485],'voor clubwissels':[3399,77,3476],'actueel':[3401,79,3480]
+  }[start];
+  assert.equal(members.n-w.free.length,employed);
+  assert.equal(w.free.length,free);
+  assert.equal(members.n,total);
+ }
  assert.ok(opening.median<members.median);
  assert.ok(opening.thresholds[85]/opening.n<members.thresholds[85]/members.n);
  assert.ok(opening.thresholds[90]>0&&opening.thresholds[95]<opening.thresholds[90]);
@@ -290,12 +312,14 @@ test('V8 Identieke aanleg en speelruimte bij verschillende leeftijden laten plaa
 
 test('V9 De buitenlandse jaarafsluiting en eerste speelkans zijn identiek met en zonder registratie',async context=>{
  const dir=mkdtempSync('dist/doorstroom-');
+ let offered;
  context.after(()=>rmSync(dir,{recursive:true,force:true}));
  const trial=async enabled=>{
   const {world_abroad:B,world_international:I,world_deals:D,talent29:T,core_players:P}=await engine();
   const w=world(),school=B.employer42(w,'extECU'),p=school.intake14.players[0];
   const audit=enabled?observePlayers44({international:I,youth:T,deals:D,abroad:B,players:P},w,dir):null;
   const q=T.ask(w,school,school,p,undefined,2);
+  if(enabled)offered=q;
   assert.equal(T.offer(w,school,school,p,q.weekly,2,true),'');
   w.day=p.race29.due;
   assert.ok(T.conclude(w,school,p));
@@ -320,9 +344,12 @@ test('V9 De buitenlandse jaarafsluiting en eerste speelkans zijn identiek met en
  assert.ok(activity[1][6]>activity[0][6]&&activity[1][6]<1);
  assert.equal(outlook.find(r=>r[3]==='extECU')[14],activity[1][6]);
  const offers=data.filter(r=>r[2]==='bod');
- assert.equal(offers.length,1);assert.equal(offers[0][10],48);
- for(const [, , , ,opening,closing,receipts,payroll,fees,scouts,proceeds] of outlook)
-  close(round(opening+receipts-payroll-fees-scouts+proceeds),closing);
+ assert.equal(offers.length,1);assert.equal(offers[0][10],offered.fee);
+ assert.equal(offered.fee,49);assert.equal(offers[0][6],offered.weekly);
+ for(const [, , , id,opening,closing,receipts,payroll,fees,scouts,proceeds,,,,,,,teaching] of outlook){
+  assert.equal(teaching,B.tuition(B.employer42(after,id)));
+  close(round(opening+receipts-payroll-teaching-fees-scouts+proceeds),closing);
+ }
  console.log('Waarnemer',JSON.stringify({employers:schools.length,activity,agreements:offers.length}));
 });
 
