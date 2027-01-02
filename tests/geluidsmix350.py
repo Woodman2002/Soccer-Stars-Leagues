@@ -10,7 +10,7 @@ from zipfile import ZipFile
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-JAVASCRIPT = r"""async ({zaad,club,capaciteit,publiek,gebeurtenis,intensiteit,modus,hz})=>{
+JAVASCRIPT = r"""async ({zaad,club,capaciteit,publiek,gebeurtenis,intensiteit,modus,hz,uitvak,derby})=>{
  // Isoleer uitsluitend de tijd van de audiorandomisatie. De speler gebruikt deze
  // zelfde Web Audio-knooppunten, MP3-decodering, panoramakanalen en compressor.
  const performance={now:()=>zaad},localStorage={getItem:()=>null,setItem(){}};
@@ -52,7 +52,7 @@ JAVASCRIPT = r"""async ({zaad,club,capaciteit,publiek,gebeurtenis,intensiteit,mo
  if(modus==='liederen uit')api.toggleSongs();
  if(modus==='publiek uit')api.cycleCrowd();
  if(modus==='zacht'){api.cycleCrowd();api.cycleCrowd()}
- api.homeCrowd({m:{teams:[{id:club},{id:'c0'}]}},{attendance:publiek,capacity:capaciteit,away:0});
+ api.homeCrowd({m:{teams:[{id:club},{id:'c0'}]}},{attendance:publiek,capacity:capaciteit,away:uitvak,atmosphere36:derby});
  api.unlockSound();
  await api.loadSamples(ctx);
  for(let t=0;t<500&&decodes.length<verwacht;t++)await new Promise(r=>setTimeout(r,5));
@@ -99,9 +99,9 @@ def proef(archive):
         reacties = set()
         pieken = []
         def meet(zaad, club='c23', capaciteit=40000, publiek=40000, gebeurtenis='goal',
-                 intensiteit=1, modus='aan', hz=44100):
+                 intensiteit=1, modus='aan', hz=44100, uitvak=0, derby=0):
             invoer = locals().copy()
-            res = p.evaluate(script, {k: invoer[k] for k in ('zaad','club','capaciteit','publiek','gebeurtenis','intensiteit','modus','hz')})
+            res = p.evaluate(script, {k: invoer[k] for k in ('zaad','club','capaciteit','publiek','gebeurtenis','intensiteit','modus','hz','uitvak','derby')})
             gepland = [s for s in res['starts'] if s[0]=='rodaGoal.mp3']
             verwacht = (club=='c23' and gebeurtenis=='goal' and publiek>0 and
                         modus not in ('geen pakket','liederen uit','publiek uit'))
@@ -127,6 +127,12 @@ def proef(archive):
         for n in range(1,9):
             meet(n*739,publiek=2300,capaciteit=2800)
         meet(45,gebeurtenis='awayGoal')
+        opnamen = set()
+        for n in range(1,13):
+            r = meet(n*171, gebeurtenis='awayGoal', uitvak=2000, derby=.85)
+            opnamen.add(r['starts'][-1][0])
+        assert opnamen=={'awayGoal.mp3','uit.mp3'}, opnamen
+        print('Uitvak',sorted(opnamen))
         meet(47,club='c0')
         meet(90,publiek=0)
         for label in ('geen pakket','liederen uit','zacht','publiek uit','pauze','tegengoal'):

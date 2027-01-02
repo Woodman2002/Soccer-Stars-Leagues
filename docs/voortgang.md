@@ -1,8 +1,8 @@
 # Soccer Stars Leagues · 2.48 → 3.0
 
-## SSL 3.0 · Bediening en herstel
+## SSL 3.0 · Stadiongeluid en eindcontrole
 
-De doelpuntkaart past bij grote tekst. Bieden en bladeren in een tweede clubkantoor zijn opnieuw getest. Bekijk de twaalf punten van de eindronde of filter op de resterende interfacepunten. Echte toestelproeven en luisteren blijven apart. Het spelonderzoek staat op seizoen 1, dag 153.
+De nieuwste speelversie is a5a791a8. De tribunes reageren op spanning, rivaliteit, de stand en recente nederlagen. Controleer bij de resterende interfacepunten wat per route is bewezen en wat op telefoon en iPad nog moet worden beoordeeld. Het onderzoek wacht bij seizoen 1, dag 153.
 
 **2.086 van 2.282 afgevinkt** · 63 bezig · 130 open · 2 geblokkeerd · 0 besluit nodig · 1 buiten opdracht
 
@@ -29,10 +29,10 @@ Geen open vragen
 
 ## Nu in onderzoek
 
-- **UI-04-01**  Op 3cad5fe5 is voor 5.914 actieve ingangen de eerste reactie vastgelegd. De meettabel vermeldt de 24 tijdelijk onbeschikbare elementen apart. Er is nog geen bewijs voor het eindresultaat van alle mogelijke vervolgkeuzes. Zie interface-vervolg-3.0.md.
-- **UI-26-11**  In 3cad5fe5 zijn extra routes via de tweede club, een bod in een verouderd venster, het herstelbestand, 64 afgewezen gesprekken, 36 verlengingen en 36 weigeringen beproefd. Deze uitkomsten bewijzen de onderzochte trajecten. Voor andere handelingen en combinaties van rechten en spelstanden ontbreekt nog sluitend bewijs.
-- **UI-28-01**  In Chromium zijn 114 bestemmingen op twee telefoon- en zes tabletformaten gemeten. Ook een eigen club, tactiek, opstelling, onderhandeling, opslaan en hervatten zijn beproefd. Het geïntegreerde oordeel vereist nog een echte telefoon en iPad en de resterende vervolgkeuzes.
-- **UI-20-05**  3cad5fe5. Zes doelpuntproeven, acht hervattingen of overgeslagen vieringen, verslag, speler, film, score en het audiosignaal zijn getest. De hoorbare balans, vertraging en sfeer op telefoon en iPad moeten nog op de echte toestellen worden beoordeeld.
+- **UI-20-05**  a5a791a8. De wedstrijdweergave is door de eigenaar positief beoordeeld. Een kaatsgoal, assist, eigen goal, premie en kaartverkoop zijn via de spelmotor en boekhouding gecontroleerd. De 50 digitale mixproeven en de zangproeven zijn geslaagd. Luister op telefoon en iPad naar het uitvak, Roda, ADO en de derby. Zie stap 8 van de toestelproef.
+- **UI-28-01**  De volledige route in Chromium omvat nu ook een nieuwe carrière, een met aanraking gespeeld duel, verslag, herhaling, export en het offline heropende kalenderverslag. De geïntegreerde beoordeling op de fysieke telefoon en iPad en de overige relevante vervolgkeuzes staan nog open.
+- **UI-26-11**  Tweede club, verloren meerderheid, volle selectie, verboden en uitgestelde transfers, bedraggrenzen, twee vensters, terugbetaling, geannuleerde huur en hervatten zijn aanvullend getest. De getoetste gevallen zijn beschreven in interface-stadion-3.0.md. Andere combinaties van rollen en vervolgkeuzes blijven afzonderlijk te bewijzen.
+- **UI-04-01**  Op twee telefoonbreedtes zijn 5.914 actieve ingangen en 24 inactieve knoppen geïnventariseerd. De 24 veranderen bij bladeren, een andere maand of een opstellingswijziging. De eerste reactie en de bevestigde vervolgproeven staan apart. Een volledig eindresultaat voor elke geneste keuze is nog niet aangetoond.
 - **00-09**  Voor de reparatie van het kooprisico zijn 4.279 clubuitslagen en 544 clubjaren gecontroleerd. De nieuwe reeks krijgt een eigen kalendercontrole. De historische vraag H-K04 blijft apart staan.
 - **08-09, 08-15, VID-12-01, 169, 624**  Testversie 8eb6abc5. Het vernieuwde profiel, koop, huur, scouting en terugkeer naar het bod zijn op telefoonformaten getest. De 14 profielgevallen zijn ook met grotere tekst bekeken. De overige routes, eerdere carrières en nieuwe schermvoorbeelden volgen nog.
 - **VID-11-03**  De eerste veldmeting in 883c5570 telt 4.208 opstellingen. Veertien keer waren er minder dan zeven inzetbare spelers. Ik controleer ook welke spelers daadwerkelijk invallen en waarom clubs toch uitlenen.

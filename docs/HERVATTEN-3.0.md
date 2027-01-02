@@ -1,3 +1,15 @@
+# SSL 3.0 · Checkpoint a5a791a8
+
+Ga verder vanaf `checkpoint/ssl-3.0-a5a791a8`. De spelbestanden zijn gelijk aan `d02cfacf3d2acd22b3c25a0d992ba93d61d48076`. De overdrachtscommit omvat ook de bijgewerkte tests en documentatie. Controleer de SHA-256 van `Soccer-Stars-Leagues-3.0-Pages.zip` na het bouwen.
+
+```
+a5a791a80377445227db1554f3428e9aa7315341f230901fcceb01d26c28c5bd
+```
+
+Open [actuele controle](interface-stadion-3.0.md), [checklist](voortgang.html), [toestelproef](toestelproef-3.0.html) en [volledige werkopdracht](werkopdracht.md). Het doel is de bestaande spelstand en vormgeving te behouden. Het oorspronkelijke duuronderzoek staat stil bij seizoen 1, dag 153. Vraag de eigenaar bij een nieuwe opdracht welke reeks wordt hervat als dat nog niet duidelijk is.
+
+## Historische handleiding bij 3cad5fe5
+
 # Soccer Stars Leagues 3.0 · Overdracht na de hertest
 
 Deze uitgave is te herkennen aan SHA-256 `3cad5fe57515b77b7caa9609551c90d62697b9e28c0f3c9c59bc1889420c232a`. De spelbestanden zijn gelijk aan de lokale tussencommit `bcbe3af0`. De complete stand met het bewijs staat op tak `overdracht/ssl-3.0-3cad5fe5`, als vervolg op `checkpoint/ssl-3.0-558c058e` (`680bc440`). Controleer de exacte commit in BEGIN-HIER.md van het overdrachtspakket en de ZIP opnieuw. Houd `main` en de publieke speelversie ongemoeid.
